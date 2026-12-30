@@ -35,7 +35,7 @@ class Painted:
 def face(k):
     c, r = k % FACES, k//FACES % 2
     y = 2*BAND+r*FACE_H
-    return (c+.03)/FACES, (y+.02)/METRES, (c+.97)/FACES, (y+FACE_H-.02)/METRES
+    return (c+.03)/FACES, 1-(y+.02)/METRES, (c+.97)/FACES, 1-(y+FACE_H-.02)/METRES          # v runs up, the picture down
 
 
 def border(m, mat, surface, out, t0, t1, which=0, col=1., off=.014, step=.4, rows=2, shift=0.):
@@ -48,7 +48,7 @@ def border(m, mat, surface, out, t0, t1, which=0, col=1., off=.014, step=.4, row
     X = np.array([[surface(u, t0+(t1-t0)*t) for u in U] for t in T], float)+way/np.linalg.norm(way, axis=-1, keepdims=True)*off
     right = np.cross((0, 0, 1.), way[0, 0]) @ (X[0, 1]-X[0, 0]) > 0
     e = .004
-    UV = np.array([[(shift+(u if right else -u)*turns, (which*BAND+e+(BAND-2*e)*(1-t))/METRES) for u in U] for t in T])
+    UV = np.array([[(shift+(u if right else -u)*turns, 1-(which*BAND+e+(BAND-2*e)*(1-t))/METRES) for u in U] for t in T])
     c = np.array([[np.asarray(col(u, t) if callable(col) else col, float)*np.ones(3) for u in U] for t in T])
     m.grid(mat, X, UV, c, True, flip=bool(np.cross(X[0, 1]-X[0, 0], X[1, 0]-X[0, 0]) @ way[0, 0] < 0))
     return m

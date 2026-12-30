@@ -91,7 +91,7 @@ def lay(m, mat, points, size=.9, z=.02, seed=0, kinds=("scatter", "thick", "scat
         x, y = np.array([math.cos(a), math.sin(a), 0])*s/2, np.array([-math.sin(a), math.cos(a), 0])*s/2*(.72 if w is not None else 1)
         cx, cy = CELL[k]
         e = .006
-        u0, u1, v0, v1 = cx/2+e, cx/2+.5-e, cy/2+e, cy/2+.5-e
+        u0, u1, v0, v1 = cx/2+e, cx/2+.5-e, 1-cy/2-e, .5-cy/2+e
         if g.random() < .5:
             u0, u1 = u1, u0
         c = np.asarray(col, float)*g.uniform(.78, 1.12)

@@ -88,30 +88,53 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
     return m
 
 
-def wicker(m, S, out, P, age=.2, seed=0, course=.185, stake=.40, deep=.050, two=.30, patches=(), foot=0.):
-    """two: how much darker every fourth course is. patches: (u, t, how wide, how high) in metres, mended with this year's cane."""
-    F, g = P.fibre, np.random.default_rng(seed+9)
+def wicker(m, S, out, P, age=.2, seed=0, patches=(), foot=0.):
+    """patches: (u, t, how wide, how high) in metres, mended with this year's cane."""
     U, a, T, b = _measure(S, .35)
-    n, k = max(8, 2*round(a[-1]/stake)), max(3, round(b[-1]/course))
-    us = np.interp(np.linspace(0, a[-1], n+1), a, U)
+    return _withies(m, S, out, P, age, seed, U, a, T, b, patches, foot)
+
+
+def _withies(m, S, out, P, age, seed, U, a, T, b, patches, foot, size=1.7):
+    """The weave itself is on the sheet, each withy as thick as two thumbs; the mesh gives what a hand-made wall has besides: broad swellings between its stakes, courses that
+    sag, a thick cord of three withies every metre, ends that have sprung, and patches of this year's cane."""
+    g, F = np.random.default_rng(seed+9), P.fibre
+    n, k = max(12, round(a[-1]/.42)), max(5, round(b[-1]/.34))
+    us, ts = np.interp(np.linspace(0, a[-1], n+1), a, U), np.interp(np.linspace(0, b[-1], k+1), b, T)
+    ph = g.uniform(0, 6, 4)
+    lap = max(1, round(a[-1]/size))                             # a whole number of sheets, so that a round wall closes
     H = max(float(np.asarray(S(.5, t), float)[2]) for t in (.5, .95))
-    f0 = lambda j: P.age(age)*(1-two*(j % 4 == 1))*g.uniform(.74, 1.06)
-    A = np.arange(n+1)
-    for j in range(k):
-        t = np.interp(b[-1]*(j+np.array([-.04, .5, 1.04]))/k, b, T)
-        sway = np.cos(math.pi*(A+j))*deep*.62                       # before one stake, behind the next
-        O = np.array([np.asarray(out(u, t[1]), float) for u in us])
-        W = np.array([[np.asarray(S(u, q), float) for u in us] for q in t])
-        for r, e in enumerate((-.55, .75, -.55)):
-            W[r] += O*(sway*(1. if r == 1 else .55)+deep*e)[:, None]
-        tone, new = f0(j), P.age(0.)*1.12
-        c = np.array([[(new if any(abs((us[i]-pu)*a[-1]) < pw/2 and abs((t[1]-pt)*b[-1]) < ph/2 for pu, pt, pw, ph in patches) else tone)*(1.10 if r == 1 else .40)*(.78+.26*(sway[i] > 0))*wet(W[r, i, 2]-foot, us[i]*40, j, .8, .45)*smoked(W[r, i, 2]-foot, H, .45)
-                       for i in range(n+1)] for r in range(3)])
-        va, vb, u0 = F.v("reed", .05), F.v("reed", .62), g.random()
-        x = np.linspace(0, a[-1], n+1)/F.metres
-        UV = np.array([[(u0+q, v) for q in x] for v in (va, (va+vb)/2, vb)])
-        o = O[0]
-        m.grid(F.mat, W, UV, c, True, flip=bool(np.cross(W[1, 1]-W[1, 0], W[2, 0]-W[1, 0]) @ o < 0))
+    def at(u, t, d=0.):
+        q = u*TAU
+        s = .035*math.sin(q*5+ph[0]+t*4)*math.sin(t*9+ph[1])+.020*math.sin(q*11+ph[2])*math.sin(t*17+ph[3])
+        return np.asarray(S(u, t), float)+np.asarray(out(u, t), float)*(.03+s*math.sin(math.pi*min(1, 5*t, 5*(1-t))/2)+d)
+    def tone(u, t):
+        p = np.asarray(S(u, t), float)
+        w = .84+.17*math.sin(u*TAU*3+ph[1]+t*5)+.10*math.sin(u*TAU*8+ph[0])*math.sin(t*11)
+        return P.age(age)*V(1.42, 1.34, 1.22)*w*wet(p[2]-foot, u*40, t*9, .8, .45)*smoked(p[2]-foot, H, .40)
+    X = np.array([[at(u, t) for u in us] for t in ts])
+    f = bool(np.cross(X[1, 1]-X[1, 0], X[2, 0]-X[1, 0]) @ np.asarray(out(us[0], ts[1]), float) < 0)
+    m.grid(P.wicker, X, np.array([[(i/n*lap, j/k*b[-1]/size) for i in range(n+1)] for j in range(k+1)]), np.clip([[tone(u, t) for u in us] for t in ts], 0, 1.2), True, flip=f)
+    for j in range(1, int(b[-1]/1.15)+1):                       # the binding courses
+        t = float(np.interp(j*1.15, b, T))
+        for d in (-.030, .022):
+            cover.bundle(m, [at(u, min(1, t+d/b[-1]), .012+.012*math.sin(i*math.pi/2+(d > 0)*2)) for i, u in enumerate(np.linspace(0, 1, 2*n//3+1))], .030, F, tie=9, sides=4, row="bark", col=P.age(age)*.80, rope=0, pinch=1., seed=seed+j)
+    for i in range(60):                                         # ends that have sprung out of the weave
+        u, t = g.random(), g.uniform(.05, .92)
+        p, o = at(u, t), np.asarray(out(u, t), float)
+        w = at(min(1, u+.004), t)-p
+        w = unit(w)*g.choice((-1, 1))
+        cover.bundle(m, [p-o*.01, p+w*.14+o*.05, p+w*g.uniform(.24, .42)+o*g.uniform(.08, .16)+Z*g.uniform(-.06, .08)], [.012, .010, .004], F, tie=9, sides=3, row="bark", col=P.age(age*.6)*g.uniform(.6, 1.1), rope=0, pinch=1.)
+    for pu, pt, pw, ph_ in patches:                             # let in this year, wider apart and pale
+        for i in range(int(pw/.055)):
+            x = pu+(i*.055-pw/2+g.uniform(-.01, .01))/a[-1]
+            h = ph_/2*(1-.5*abs(2*i*.055/pw-1)**3)*g.uniform(.85, 1.1)
+            q = [at(x+.003*math.sin(z*9), float(np.clip(pt+z*h/b[-1], 0, 1)), .045+.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 8))]
+            cover.bundle(m, q, .014, F, tie=9, sides=3, row="cane", col=P.age(0)*g.uniform(.85, 1.15), rope=0, pinch=1.)
+        for i in range(int(ph_/.075)):
+            y = float(np.clip(pt+(i*.075-ph_/2+g.uniform(-.01, .01))/b[-1], 0, 1))
+            w = pw/2*(1-.4*abs(2*i*.075/ph_-1)**3)*g.uniform(.9, 1.12)
+            q = [at(pu+z*w/a[-1], y, .058-.012*(-1)**(i+s)) for s, z in enumerate(np.linspace(-1, 1, 9))]
+            cover.bundle(m, q, .015, F, tie=9, sides=3, row="cane", col=P.age(0)*g.uniform(.75, 1.10), rope=0, pinch=1.)
     return m
 
 
@@ -183,7 +206,8 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
         m.tris(mat or st.mat, X, UV, C, N)
     if not stitch:
         return m
-    done, pitch = set(), stitch*.62
+    from shapely import STRtree, Point
+    done, pitch, near = set(), stitch*.62, STRtree(polys)
     for i, q in enumerate(polys):
         L = q.exterior.length
         for s in np.arange(g.uniform(0, pitch), L, pitch):
@@ -191,13 +215,15 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
             key = (round(p[0]/pitch*1.1), round(p[1]/pitch*1.1))
             if key in done or np.linalg.norm(r-p) < 1e-4 or g.random() < .05:
                 continue
+            if len(near.query(Point(p), 'dwithin', .02)) < 2:          # an outer edge is sewn to nothing
+                continue
             done.add(key)
             f = (r-p)/np.linalg.norm(r-p)
             c = V(-f[1], f[0])*g.uniform(.020, .031)+f*g.uniform(.006, .016)          # every stitch leans the same way, as a hand sews
             a, b, w = p-c, p+c, f*.0052
             n = unit(np.asarray(way(*p), float))
-            E = [np.asarray(at(*v), float)+n*(lap+h) for v, h in ((a-w, .008), (a+w, .008), (b+w, .008), (b-w, .008))]
-            M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+.024) for k in (-1, 1)]
+            E = [np.asarray(at(*v), float)+n*(lap+h) for v, h in ((a-w, .001), (a+w, .001), (b+w, .001), (b-w, .001))]
+            M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+.016) for k in (-1, 1)]
             fv = P.fibre.v("rope", .3), P.fibre.v("rope", .7)
             for quad in ((E[0], E[1], M[1], M[0]), (M[0], M[1], E[2], E[3])):
                 ok = np.cross(quad[1]-quad[0], quad[2]-quad[0]) @ n > 0
@@ -208,7 +234,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
 HIDES = ((.46, .29, .17), (.30, .17, .09), (.17, .10, .06), (.60, .44, .30), (.27, .19, .13), (.40, .20, .09), (.13, .085, .06))
 
 
-def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=None, foot=0., bays=0, stitch=.13, damp=True, sag=.07, cell=.34):
+def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=None, foot=0., bays=0, stitch=.20, damp=True, sag=.07, cell=.34):
     """bays: ribs behind it, between which it is drawn in. shape(L, H): the part of the rectangle that is covered, in metres."""
     U, a, T, b = _measure(S, .3)
     L, H = a[-1], b[-1]

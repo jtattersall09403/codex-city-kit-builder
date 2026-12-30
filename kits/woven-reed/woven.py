@@ -246,7 +246,7 @@ def leaf(P, w=DOOR_W, h=DOOR_H, seed=0, kind=None):
         q = np.interp(z, [r[1] for r in L[:7]], [abs(r[0]) for r in L[:7]])
         works.pole(m, (-q, -.045, z), (q, -.045, z), .024, P.wood, seed=seed+3, sides=5, caps=(False, False), col=.75)
         for x in (-q, q):
-            craft.turns(m, (x, -.012, z), (0, 0, 1), .085, .12, 3, .010, P.fibre)
+            craft.wrap(m, (x, -.012, z), (0, 0, 1), .085, .12, 3, P.fibre, .010)
     works.pole(m, (w/2-.20, -.085, .92), (w/2-.20, -.085, 1.22), .018, P.wood, sides=5, col=1.)           # the pull
     for z in (.94, 1.20):
         works.pole(m, (w/2-.20, -.085, z), (w/2-.20, -.02, z), .012, P.wood, sides=4, caps=(False, False))
@@ -638,7 +638,7 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
                 works.pole(m, a-unit(b-a)*.08, b+unit(b-a)*.08, .034, P.wood, sides=5, caps=(False, False), seed=seed+int(s*50), col=.50)
         for i in range(1, path.bays):                       # tied where they cross, at the height of an eye and over it
             for s in (.16, .29, .71, .84):
-                craft.turns(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .30 if kind == "reed" else .24, .16, 4, .012, P.fibre)
+                craft.wrap(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .30 if kind == "reed" else .24, .16, 2, P.fibre, .012)
     for i in range(path.bays):                              # a low wall of matting behind the frame, where backs lean
         for s in (0, 1):
             u0, u1 = i/path.bays, (i+1)/path.bays
@@ -784,6 +784,8 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
+    if cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
+        cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)
     if top and cut >= 1:
         finial(m, P, T.at(0, .985)*V(0, 0, 1)+T.mid(1), min(1.5, .35*h), .17, seed)
     N = max(8, bays)
@@ -834,7 +836,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         for k in range(bays):
             if i < 2:
                 a = d0+(k+.5)*TAU/bays
-                craft.turns(m, T.at(a, t, -.07), V(-math.sin(a), math.cos(a), 0), .26, .20, 3, .012, P.fibre)
+                craft.wrap(m, T.at(a, t, -.07), V(-math.sin(a), math.cos(a), 0), .26, .20, 2, P.fibre, .016)
     R = r-wall
     N = 24
     disc = [spin(a)*(R+.05) for a in np.linspace(0, TAU, N, endpoint=False)]
@@ -897,6 +899,8 @@ def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
     UV = np.array([[(i/n*w/st.metres+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])
     C = np.array([[P.age(.45)*row_tone*(.50+.45*math.sin(math.pi*min(1, max(0, i/n)))**.5*math.sin(math.pi*j/k*.9+.15)**.5)*g.uniform(.86, 1.1) for i in range(n+1)] for j in range(k+1)])
     m.grid(st.mat, G, UV, C, True)
+    rim = [*G[0], *G[1:, -1], *G[-1, -2::-1], *G[-2:0:-1, 0], G[0, 0]]          # its edge has a thickness, and curls where feet have caught it
+    cover.bundle(m, [q+Z*.006 for q in rim], .011, st, tie=.45, sides=4, row="bark", col=P.age(.5)*row_tone*.7, rope=0, pinch=.9, seed=seed)
     for j in (0, k):
         for i in range(n):
             a, b = G[j, i]+Z*.004, G[j, i+1]+Z*.004
@@ -910,7 +914,7 @@ def rafters(m, P, T, z, top, n=9, seed=0, age=.6):
         a = (i+.5)*TAU/n
         p = T.at(a, T.height(z), -.10)
         works.pole(m, p-unit(c-p)*.12, c+spin(a)*.16+Z*.02, .036, P.wood, sides=6, seed=seed+i, col=.42)
-        craft.turns(m, p, unit(c-p), .13, .13, 3, .011, P.fibre)
+        craft.wrap(m, p, unit(c-p), .13, .13, 3, P.fibre, .011)
     cover.bundle(m, [c+spin(a)*.19-Z*.03 for a in np.linspace(0, TAU, 13)], .035, P.fibre, tie=.3, sides=6, col=P.age(age), rope=.010)
 
 
@@ -925,7 +929,7 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         X = np.sqrt(np.maximum(0, R*R-np.clip(Y, -R, R)**2))
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
-        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), P.age(age+.2)*(.70-.08*(i % 2)), True)
+        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.70-.08*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
 
 

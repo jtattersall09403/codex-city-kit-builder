@@ -28,7 +28,7 @@ def spin(a): return V(math.cos(a), math.sin(a), 0)
 def _pole(m, P, a, b, r=.035, seed=0, **k): works.pole(m, a, b, r, P.wood, seed=seed, sides=k.pop("sides", 6), **k)
 
 
-def _tie(m, P, at, axis, w=.10, h=.10, n=3, r=.011): craft.turns(m, at, axis, w, h, n, r, P.fibre)
+def _tie(m, P, at, axis, w=.10, h=.10, n=2, r=.015): craft.wrap(m, at, axis, w, h, n, P.fibre, r)
 
 
 def reed_top(m, P, x0, x1, y0, y1, z, seed=0, r=.030, age=.15, along="x"):
@@ -43,14 +43,12 @@ def reed_top(m, P, x0, x1, y0, y1, z, seed=0, r=.030, age=.15, along="x"):
         o = np.cross(unit(b-a), Z)
         va, vb = st.v("reed", .1), st.v("reed", .1+.12)
         craft._quad(m, st.mat, [a-Z*2*r, b-Z*2*r, b, a], [(0, va), (np.linalg.norm(b-a)/2, va), (np.linalg.norm(b-a)/2, vb), (0, vb)], P.age(age)*.7, [o]*4)
-    for a, b in ((c[0], c[1]), (c[3], c[2])) if along == "x" else ((c[0], c[3]), (c[1], c[2])):
-        pass
 
 
 def hearth(P, r=.62, seed=0, stones=0, pot=True):
     """A clay bowl of a hearth, ringed and cracked, its bed .20 up; a three-legged crane over it to hang a pot from. The fire is a row: kind cook, width 2*r*.62."""
     m, g = Mesh(), np.random.default_rng(seed)
-    n = 18
+    n = 28
     prof = [(1.16, 0.), (1.13, .16), (1.02, .25), (.90, .26), (.80, .22), (.70, .13), (.40, .10), (0., .10)]
     G = np.array([[spin(a)*q*r*(1+.03*math.sin(3*a+seed)+.012*g.normal())+Z*z for a in np.linspace(0, TAU, n+1)] for q, z in prof])
     G[:, -1] = G[:, 0]
@@ -64,9 +62,21 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
     foot = np.array([[spin(a)*r*(q+.09*k*math.sin(5*a+seed)*math.cos(3*a)+.05*k*g.normal())+Z*z for a in A_] for q, z, k in ((1.12, .055, 0), (1.26, .024, .5), (1.46, .004, 1))])          # clay and soot trodden out round its foot
     foot[:, -1] = foot[:, 0]
     m.grid(P.earth, foot, np.array([[(a, q) for a in A_] for q in (0, .1, .25)]), np.array([.16, .22, .20])[:, None]*np.ones(17), True)
-    for i in range(5):                                      # charred ends of what burns
-        a = i*TAU/5+g.uniform(-.2, .2)
-        _pole(m, P, spin(a)*r*.66+Z*.16, spin(a+.5)*r*.08+Z*.22, .036, i, sides=6, col=.16)
+    for i in range(9):                                      # what burns: split logs and branches laid in to the middle, black where the fire has them, and embers between
+        a, k = i*TAU/9+g.uniform(-.25, .25), g.uniform(.62, .86)
+        o, q = spin(a)*r*k+Z*g.uniform(.17, .22), spin(a+g.uniform(-.9, .9))*r*.10+Z*g.uniform(.20, .30)
+        b = o+(q-o)*g.uniform(.30, .5)
+        w = g.uniform(.020, .040)
+        _pole(m, P, o, b, w, i, sides=6, col=g.uniform(.35, .75)), _pole(m, P, b-(q-o)*.02, q, w*.97, i, sides=6, col=.10)
+    for i in range(14):
+        a, k, e = g.uniform(0, TAU), g.uniform(.12, .62), g.uniform(.018, .042)
+        c = spin(a)*r*k+Z*(.175-.03*k)
+        m.tris(P.earth, [q for j in range(5) for q in (c+Z*e*.8, c+spin(j*TAU/5)*e, c+spin((j+1)*TAU/5)*e)], [(0, 0), (.03, 0), (.03, .03)]*5, V(.10, .085, .08)*g.uniform(.6, 2.2))
+    for i in range(stones):                                 # stones set round it, sooty on the side of the fire
+        a, e = (i+g.uniform(-.2, .2))*TAU/stones, r*math.pi*1.24/stones*g.uniform(.82, 1.08)
+        c = spin(a)*r*1.27+Z*e*.42
+        q = np.array([[c+spin(b+a)*e*math.cos(h)*(1+.14*math.sin(2*b+i)+.08*math.sin(3*b+2*i))+Z*e*.72*math.sin(h) for b in np.linspace(0, TAU, 10)] for h in (-1.2, -.5, .1, .7, 1.2, 1.55)])
+        m.grid(P.earth, q, np.array([[(b/3+i*.3, h/3) for b in np.linspace(0, TAU, 10)] for h in np.linspace(0, 1, 6)]), np.array([[V(.70, .72, .74)*(.72+.12*(i % 4))*(.40+.60*max(0, min(1, .6+.7*math.cos(b))))*(.6+.4*min(1, k/2)) for b in np.linspace(0, TAU, 10)] for k in range(6)]), True)
     if pot:
         top = Z*1.52
         for a in (.3, .3+TAU/3, .3+2*TAU/3):
@@ -94,7 +104,10 @@ def berth(P, l=2.1, w=.95, h=.42, seed=0, net=False):
     X = lambda u, t: V(-l/2+.10+(l-.2)*u, -w/2+.03+(w-.06)*t, h+.035+.012*math.sin(9*u+seed)*math.sin(5*t))
     cover.skin(m, X, P.fibre, "mat", (0, 0, 1), wide=.5, high=.3, col=P.age(.05)*.92, seed=seed)
     cover.skin(m, lambda u, t: V(-l/2+.10+(l-.2)*u, -w/2+.03, h+.035*t), P.fibre, "cane", (0, -1, 0), wide=2., col=P.age(.2)*.6)
-    cover.bundle(m, [V(-l/2+.24, -w/2+.14, h+.11), V(-l/2+.24, w/2-.14, h+.11)], .088, P.fibre, tie=.34, sides=7, seed=seed, col=P.age(.1), rope=.010, row="mat")
+    cover.bundle(m, [V(-l/2+.24, -w/2+.14, h+.11), V(-l/2+.24, w/2-.14, h+.11)], .088, P.fibre, tie=.34, sides=12, seed=seed, col=P.age(.1), rope=.010, row="mat", pinch=.93)
+    for s in (-1, 1):                                         # its turns, seen at either end
+        y = s*(w/2-.14+.034)
+        craft.rope(m, [V(-l/2+.24+.082*a/(3*TAU)*math.cos(a), y, h+.11+.082*a/(3*TAU)*math.sin(a)) for a in np.linspace(.5, 3*TAU, 26)], .0065, P.fibre, "bark", sides=3, col=.5, tail=False)
     m.solid((0, 0, h/2+.02), (l, w, h+.04))
     return m, [dict(role="berth", size=[l, w, 1.2], z=h+.05, head="left")]
 
@@ -143,11 +156,11 @@ def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
     """A table for people who sit on the floor: canes on two hoops, or a round one on a drum of bound reed."""
     m = Mesh()
     if round:
-        cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.04)], w*.30, P.fibre, tie=.22, sides=9, seed=seed, col=P.age(.2), rope=.014)
-        ring = [spin(a)*w/2+Z*(h-.035) for a in np.linspace(0, TAU, 15)]
+        cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.04)], w*.30, P.fibre, tie=.22, sides=14, seed=seed, col=P.age(.2), rope=.014)
+        ring = [spin(a)*w/2+Z*(h-.035) for a in np.linspace(0, TAU, 25)]
         cover.bundle(m, ring, .035, P.fibre, tie=.4, sides=5, seed=seed, col=P.age(.1), rope=.008)
         for z, s in ((h, 1), (h-.05, -1)):
-            q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 14, endpoint=False)]
+            q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 24, endpoint=False)]
             q = q if s > 0 else q[::-1]
             m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.1)*(.95 if s > 0 else .4))
         m.solid((0, 0, h/2), (w*.75, w*.75, h))
@@ -381,36 +394,6 @@ def strip(m, P, at, l, yaw, g, r=.03):
     for d in (1, -1):
         G = np.array([[at+c*(j*w*b+.02*math.sin(z*14))+s*y+(s*(.004*np.sign(y)) if y else Z*.004)*d+Z*z for j in (-.5, .5)] for y, z, b in prof])
         m.grid(P.skin.mat, G, np.array([[(z, P.skin.v("hide", .3+.2*j)) for j in (0, 1)] for _, z, _ in prof]), col*(1. if d > 0 else .6), True, flip=d < 0)
-
-
-def split_fish(m, P, at, l, yaw, g):
-    """One fish opened flat and hung by its tail: two leaves of flesh, bent. 14 triangles."""
-    c, s = math.cos(yaw), math.sin(yaw)
-    R = lambda x, y, z: at+V(c*x-s*y, s*x+c*y, z)
-    w = l*.17
-    tone = V(.50, .34, .22)*g.uniform(.65, 1.05)
-    v = P.skin.v
-    prof = [(0, .16), (-.12, .34), (-.45, 1.), (-.78, .82), (-1., .12)]
-    b = g.uniform(.03, .10)
-    for q in (-1, 1):
-        for (z0, k0), (z1, k1) in zip(prof, prof[1:]):
-            p = [R(0, -.02, z0*l), R(q*w*k0, b*k0*-1, z0*l), R(q*w*k1, b*k1*-1, z1*l), R(0, -.02, z1*l)]
-            uv = [(z0*l, v("hide", .4)), (z0*l, v("hide", .4+.1*k0)), (z1*l, v("hide", .4+.1*k1)), (z1*l, v("hide", .4))]
-            n = unit(np.cross(p[1]-p[0], p[3]-p[0])+1e-9)
-            for d, t in ((1, 1.), (-1, .62)):
-                craft._quad(m, P.skin.mat, [e+n*d*.003 for e in p], uv, [tone*t*.55, tone*t, tone*t, tone*t*.55], [n*d]*4)
-
-
-def haunch(m, P, at, l, yaw, g):
-    """A joint of meat on its cord, dark and dry."""
-    a = at-Z*.10
-    craft.rope(m, [at+Z*.04, a], .010, P.fibre, sides=3, tail=False)
-    q = spin(yaw)*.06
-    L = [a, a-Z*l*.10+q*.1, a-Z*l*.26+q*.4, a-Z*l*.44+q*.8, a-Z*l*.62+q, a-Z*l*.79+q*.9, a-Z*l*.92+q*.6, a-Z*l*1.0+q*.4]
-    w = l*.155
-    k = V(.30, .20, .15)*g.uniform(.75, 1.25)
-    cover.bundle(m, L[1:], [.028, .055, w*.80, w*1.06, w*1.0, w*.62, .012], P.skin, tie=l*.36, sides=8, row="hide", col=k, rope=0, pinch=.985, seed=int(g.integers(999)))
-    cover.bundle(m, L[:3], [.030, .021, .024], P.skin, tie=1., sides=5, row="bone", col=(.88, .82, .70), rope=0, pinch=1.)
 
 
 def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):

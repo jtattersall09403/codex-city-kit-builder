@@ -93,7 +93,10 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
                 else:
                     z, dark = -s**.9*h[i], .85*dark
                 ring.append(V(k*w[i]*(1+o), y, base+z))
-                col.append(BONE*V(1., .93, .80)*.80*dark*(.62+.38*min(1, (z+.02*l)/(.10*l)) if not low else .7))
+                blot = .5+.5*math.sin(q*23+3*math.sin(j*.7+q*9))*math.sin(j*1.1+4*math.sin(q*7))          # rain, blood and green have been into it
+                dark *= .60+.44*blot
+                stain = V(1., .97, .90)*blot+V(.86, .80, .60)*(1-blot)
+                col.append(BONE*stain*V(1., .93, .80)*.92*dark*(.62+.38*min(1, (z+.02*l)/(.10*l)) if not low else .7))
             rows.append(ring)
             uv.append([(y/2, P.skin.v("bone", .05+.9*abs((j/9) % 2-1))) for j in range(n+1)])
         G = np.array(rows)

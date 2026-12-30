@@ -70,12 +70,12 @@
  ],
  "bounds": {
   "lo": [
-   -3.717,
+   -3.719,
    -3.701,
    -2.6
   ],
   "hi": [
-   3.717,
+   3.719,
    3.701,
    5.16
   ]
@@ -482,8 +482,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.669,
-    1.762,
+    -1.66,
+    1.768,
     0.735
    ],
    "yaw": -0.36059,
@@ -497,8 +497,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.558,
-    1.84,
+    -1.48,
+    1.894,
     0.735
    ],
    "yaw": -0.45129,
@@ -512,8 +512,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.447,
-    1.917,
+    -1.3,
+    2.02,
     0.735
    ],
    "yaw": -0.78997,
@@ -527,8 +527,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.336,
-    1.994,
+    -1.119,
+    2.146,
     0.735
    ],
    "yaw": -0.6585,
@@ -542,8 +542,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.226,
-    2.071,
+    -1.687,
+    1.883,
     0.735
    ],
    "yaw": -0.36568,
@@ -557,8 +557,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.115,
-    2.148,
+    -1.507,
+    2.009,
     0.735
    ],
    "yaw": -0.56908,
@@ -572,8 +572,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.695,
-    1.878,
+    -1.326,
+    2.135,
     0.735
    ],
    "yaw": -0.59663,
@@ -587,8 +587,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.585,
-    1.955,
+    -1.146,
+    2.261,
     0.735
    ],
    "yaw": -0.40505,
@@ -597,67 +597,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8d5179824ea0c434",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.474,
-    2.032,
-    0.735
-   ],
-   "yaw": -0.74995,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/511e41b530cb2ab2",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.363,
-    2.109,
-    0.735
-   ],
-   "yaw": -0.37741,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/bf04ad8ff6cc19da",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.253,
-    2.187,
-    0.735
-   ],
-   "yaw": -0.54394,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/702e06743fb8cc68",
-   "mesh": "ARGWfHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.142,
-    2.264,
-    0.735
-   ],
-   "yaw": -0.61925,
-   "scale": 1.0,
-   "section": "tower-and-shell/BasketRoom",
-   "taken": true
-  },
-  {
-   "id": "show-woven-floating/d7e3a3462bc7ca85",
+   "id": "show-woven-floating/bac49f182052fafc",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -672,7 +612,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/bf156ebe1ba523ed",
+   "id": "show-woven-floating/6e23e093fc0f2a97",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -687,7 +627,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/8a6ca4f2e73d6078",
+   "id": "show-woven-floating/85f3f107a26cbe12",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -702,7 +642,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/a9dbb85af9c6c362",
+   "id": "show-woven-floating/ce451fe20c636815",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -717,7 +657,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/6e21520bd0eccb84",
+   "id": "show-woven-floating/305cff7854c149ad",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -732,7 +672,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/d5ba3112759ae86a",
+   "id": "show-woven-floating/a7d449e09f0161f5",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -748,9 +688,9 @@
   }
  ],
  "cost": {
-  "triangles": 36283,
-  "draws": 8,
-  "placed": 20,
+  "triangles": 38295,
+  "draws": 9,
+  "placed": 16,
   "models": 2,
   "solids": 64
  }

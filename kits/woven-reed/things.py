@@ -13,6 +13,7 @@ import numpy as np
 
 from lite import cover, craft
 from lite.mesh import Mesh
+from sheets import hung
 
 TAU, Z = math.tau, np.array([0, 0, 1.])
 HOOK = "hook:"
@@ -54,15 +55,13 @@ def _made(f):
 
 def _fish(k):
     def f(m, P):
-        import fittings as F
-        import lived as L
-        g = np.random.default_rng(k+3)
         craft.rope(m, [(0, 0, .015), (0, 0, -.05)], .006, P.fibre, sides=3, tail=False)
-        if k in (0, 3): L.whole_fish(m, P, V(0, 0, -.05), (.40, 0, 0, .33)[k], 0., (0, 0, 0, 2)[k])
-        elif k == 1: F.split_fish(m, P, V(0, 0, 0), .42, 0., g)
+        if k in (0, 3):
+            craft.bind(m, V(0, 0, -.075), Z, .016, 2, P.fibre, .006, sides=5)
+            hung.fish(m, P.hung, V(0, 0, .015), (.43, 0, 0, .37)[k], 0., k//3)
         else:
-            for x, l, a in ((-.075, .36, .2), (.075, .46, -.15)):
-                F.split_fish(m, P, V(x, .004, 0), l, a, g)
+            for x, y, l, a in ((0, 0, .39, 0.),) if k == 1 else ((-.085, 0, .36, .2), (.085, .02, .42, -.15)):
+                hung.split(m, P.hung, V(x, y, .02), l, a)
     return f
 
 
@@ -70,7 +69,12 @@ def _meat(k):
     def f(m, P):
         import fittings as F
         g = np.random.default_rng(k+5)
-        if k < 2: F.haunch(m, P, V(0, 0, 0), (.62, 1.0)[k], 0., g)
+        if k < 2:
+            l = (.62, 1.0)[k]
+            craft.rope(m, [V(0, 0, .04), V(0, 0, -.12)], .010, P.fibre, sides=3, tail=False)
+            for s in range(4):                                  # the net drawn together over it
+                craft.rope(m, [V(0, 0, -.09), spin(s*TAU/4)*.045*l/.62+Z*(-.10-l*.13)], .006, P.fibre, sides=3, tail=False)
+            hung.joint(m, P.hung, V(0, 0, -.12), l*.86, k)
         else:
             for x in (-.11, .0, .11):
                 F.strip(m, P, V(x, 0, .012), float(g.uniform(.34, .62)), float(g.uniform(-.2, .2)), g, .026)
@@ -79,11 +83,11 @@ def _meat(k):
 
 def _herb(k):
     def f(m, P):
-        import lived as L
-        L.herb(m, P, V(0, 0, 0), .85 if k == 4 else .50, k % 4)
+        w = (0, 3, 2, 1, 3)[k]
+        hung.bunch(m, P.hung, V(0, 0, .012), .92 if k == 4 else .56, k, w, cards=3+(k == 4))
         if k == 4:
-            L.herb(m, P, V(.05, .03, -.02), .70, 1)
-            L.herb(m, P, V(-.04, .05, .0), .62, 0)
+            hung.bunch(m, P.hung, V(.07, .03, -.02), .72, 1, 0), hung.bunch(m, P.hung, V(-.06, .05, .0), .66, 2, 1)
+        craft.bind(m, V(0, 0, -.075*(1.6 if k == 4 else 1)), Z, .020+.012*(k == 4), 3, P.fibre, .006, sides=6)
     return f
 
 
@@ -143,5 +147,14 @@ def moss_on(m, P, line, n=30, seed=0, long=(.10, .34), wide=(.16, .34), col=.95)
     L = np.asarray(line, float)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
     t = np.concatenate([np.clip(c+g.normal(0, .35, max(1, n//6)), 0, s[-1]) for c in g.uniform(0, s[-1], 6)])
-    cover.moss(m, np.array([[np.interp(q, s, L[:, k]) for k in range(3)] for q in t])+g.normal(0, .02, (len(t), 3)), P.roots, seed=seed, long=long, wide=wide, col=col)
+    for q in t:                                               # locks of a few strands each: a wide card seen near reads as a plank
+        p = np.array([np.interp(q, s, L[:, k]) for k in range(3)])
+        u = np.array([np.interp(min(q+.05, s[-1]), s, L[:, k])-np.interp(max(q-.05, 0), s, L[:, k]) for k in range(3)])
+        u = unit(u+1e-6)
+        o = np.cross(u, Z)
+        for _ in range(2):
+            e, w = p+u*g.normal(0, .06)+g.normal(0, .015, 3), g.uniform(*wide)*.28
+            k = g.uniform(*long)
+            for n in (o, -o):                               # it begins at the lip, and is seen from the water and from the boards
+                cover.fringe(m, e-u*w-Z*k*.32, e+u*w-Z*k*.32, -Z, k, n, P.fibre, V(.46, .54, .26)*col*g.uniform(.6, 1.4), g, lift=.004)
     return m

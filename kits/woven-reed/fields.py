@@ -85,7 +85,7 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
             tip = p+o*thick*.36+Z*(H-.12)+q_
             for z_ in (.27, .60):                           # tied twice, hard, a hand's breadth of cord
                 c_ = p+o*thick*(.45-.05*z_)+Z*H*z_+q_*z_*.9
-                craft.turns(m, c_, unit(Z+q_*.3), w*1.72, w*1.72, 3, .014, F)
+                craft.wrap(m, c_, unit(Z+q_*.3), w*1.72, w*1.72, 3, F, .014)
             for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
                 b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
                 cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)
@@ -122,7 +122,7 @@ def weir(P, line, z0=-1.4, z1=.8, seed=0, walk=False, broken=.0, gap=.5):
     L = np.array(line, float)
     for i, (a, b) in enumerate(zip(L, L[1:])):
         t0, t1 = np.interp([i, i+1], [0, len(L)-1], np.broadcast_to(np.asarray(z1, float), 2) if np.ndim(z1) else [z1, z1])
-        cover.wattle(m, a, b, min(-.12, z0+.8), (t0+t1)/2, P.fibre, P.wood, gap=gap, seed=seed+i, broken=broken, col=np.array(P.age(.6)))
+        _woven(m, P, a, b, max(z0, -1.1), t0, t1, gap, seed+i, broken)
         works.pole(m, V(*a, z0), V(*a, t0+.34), .06, P.wood, seed=seed+i, sides=6, tide=.12)
         d = b-a
         m.solid(V(*(a+b)/2, (z0+(t0+t1)/2)/2), (np.hypot(*d), .16, (t0+t1)/2-z0), math.atan2(d[1], d[0]))
@@ -130,6 +130,39 @@ def weir(P, line, z0=-1.4, z1=.8, seed=0, walk=False, broken=.0, gap=.5):
             craft.member(m, V(*a, t0+.10), V(*b, t1+.10), .34, .05, P.wood, f"board{i % 4}", seed=seed+i, col=.86)
     works.pole(m, V(*L[-1], z0), V(*L[-1], (z1 if np.ndim(z1) == 0 else z1[-1])+.34), .06, P.wood, seed=seed, sides=6, tide=.12)
     return m
+
+
+def _woven(m, P, a, b, z0, z1, z2, gap, seed, broken, size=1.35):
+    """One length of a fence of withies: the weave from the sheet on both its sides, its top let go in single withies, a stake at every gap, weed where the water stands."""
+    g = np.random.default_rng(seed+77)
+    L = float(np.hypot(*(b-a)))
+    u, o = V(*(b-a)/L, 0), V((b-a)[1]/L, -(b-a)[0]/L, 0)
+    n = max(2, round(L/gap))
+    S = np.linspace(0, L, 2*n+1)
+    dip = [.10*broken/.15*max(0, math.sin(s*2.3+seed*1.7))**2 if broken else 0 for s in S]
+    top = [z1+(z2-z1)*s/L-.10-d+.02*math.sin(s*7+seed) for s, d in zip(S, dip)]
+    bow = [.028*(-1)**(i//2)*(i % 2) for i in range(len(S))]
+    T = np.linspace(0, 1, 5)
+    col = lambda z: V(1.25, 1.18, 1.08)*(.42 if z < .0 else .55+.45*min(1, z/.35))*(V(.62, .84, .52) if z < .16 else V(1, 1, 1))
+    for sd in (1, -1):
+        G = np.array([[V(*a, 0)+u*s+o*(e+sd*(.022+.010*math.sin(t*20)))+Z*(z0+(h-z0)*t) for s, h, e in zip(S, top, bow)] for t in T])
+        m.grid(P.wicker, G, np.array([[(s/size, -q[2]/size) for s, q in zip(S, r)] for r in G]), np.array([[col(q[2])*g.uniform(.86, 1.08) for q in r] for r in G]), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o*sd < 0))
+    for i in range(3):                                        # the last withies, each on its own
+        for sd in (-1, 1):
+            j0, j1 = (0, len(S)-1) if g.random() < .6 else sorted(g.choice(len(S), 2, replace=False))
+            if j1-j0 < 2:
+                continue
+            q = [V(*a, 0)+u*S[j]+o*(.034*(-1)**(j//2+i+(sd > 0))*(1 if j % 2 == 0 else .2))+Z*(top[j]+.030+.036*i+.012*sd) for j in range(j0, j1+1)]
+            q = [q[0]-u*g.uniform(.05, .22)+Z*g.uniform(-.03, .06), *q, q[-1]+u*g.uniform(.05, .25)+Z*g.uniform(-.03, .08)]
+            cover.bundle(m, q, .017, P.fibre, tie=9 if len(q) < 4 else .5, sides=4, row="bark", col=P.age(.45)*g.uniform(.7, 1.1), rope=0, pinch=1., seed=seed+i)
+    for i in range(1, n):
+        s = L*i/n
+        p = V(*a, 0)+u*s
+        works.pole(m, p+Z*z0, p+u*g.uniform(-.04, .04)+Z*(z1+(z2-z1)*s/L+g.uniform(.06, .24)), g.uniform(.028, .036), P.wood, seed=seed+i, sides=6, tide=.12)
+    for _ in range(round(L*5)):                               # weed left on it by high water: a few wet strands in a lock
+        s, sd = g.uniform(0, L), g.choice((-1, 1))
+        p, w = V(*a, 0)+u*s+o*sd*.048+Z*g.uniform(.06, .42), g.uniform(.05, .11)
+        cover.fringe(m, p-u*w, p+u*w, -Z+o*sd*.08, g.uniform(.12, .38), o*sd, P.fibre, V(.30, .40, .16)*g.uniform(.6, 1.5), g)
 
 
 def stook(P, h=1.9, seed=0, age=.1):

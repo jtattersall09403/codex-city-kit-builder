@@ -1,16 +1,14 @@
 # Lessons of the woven and floating show
 
-What worked after it had first failed. The newest last.
-
-| What went wrong | What worked | Where it is |
-| --- | --- | --- |
-| Every wall and floor looked new, whatever its sheet | `lite.weather` laid over each finished model and room, with a row of points every half metre to carry it | `place.py`, `wear` |
-| Blankets of `cloth.cloth` stood on a bed like boards, and fur made of fringe cards read as shredded card | Wool and a skin from `sheets/soft.py`, their folds held down at every edge, hanging straight past the side of the bed | `kits/woven-reed/lived.py`, `blanket`, `pelt` |
-| Bowls, books and fish were cast into tables and racks | Tables by `goods` rows; what hangs leaves a hook in the mesh, and a small model is stood there when the scene is whole | `kits/woven-reed/things.py`, `hang`, `hooks` |
-| Seams of a lit hide read as wood grain | The sheet is painted at the wall's own shape and squeezed at the end | `sheets/hide.py`, `Hide.tall` |
-| Sockets on a skull were discs stuck on it | The bone inside each rim is taken out of both skins, and a bowl set behind | `kits/woven-reed/bones.py`, `skull` |
-| Black blots at the waist of a painted tower | The dark base lies 6 cm behind a faceted skin where the wall is hollow | `kits/woven-reed/paint.py`, `planes` |
-| Readers' verdicts stood still for two rounds of cures over all scenes | One room taken alone to its study showed what was missing in all: soft goods, full corners, wear | [the work log](../../docs/identities/woven-floating/worklog.md) |
-| Lines of washing and swags of net ended in the air | Each cord runs on into what it is tied to, or ends in a knot | `lived.line`, `swag`, `on=` |
-| A room's doors would have stood seventy times too near its middle | `turns` in `room.json` says "metres" when its `refs` are in metres | `place.py`, `record` |
-| A build that had failed was drawn again as if it had worked | `set -o pipefail` before any build is piped, and the count of written models read each time | `round.sh` |
+| Date | Problem | What failed | What worked | File and function | Cost | Picture |
+| --- | --- | --- | --- | --- | --- | --- |
+| 30 December 2026 | Every wall and floor looked new, whatever its sheet | a dirtier sheet | `lite.weather` over each finished model and room, on a row of points every half metre | `place.py`, `wear` | +3 in 100 triangles | book-bells-7 |
+| 30 December 2026 | Blankets stood on beds like boards; fur read as shredded card | `cloth.cloth`; cards of fringe | wool and a skin from `sheets/soft.py`, their folds held down at each edge, hanging straight past the side of the bed | `kits/woven-reed/lived.py`, `blanket`, `pelt` | 300 triangles | reed-island-8 |
+| 30 December 2026 | Fish and herbs read as lozenges and strips | modelling them in the hide and reed sheets | one sheet with their scales, fins and leaves, on a small body or bent cards; a hook in the mesh, and a small model to harvest hung there | `sheets/hung.py`; `things.py`, `hang`, `hooks` | 50 to 200 triangles | leviathan-camp-8 |
+| 30 December 2026 | A painted frieze read as scraps of paper, carved faces as eggs | shapes cut from the wall's mesh; paint by the vertex | both painted on one sheet, flaked by its cut-out | `sheets/painted.py`, `border`, `face` | 2 triangles a step | book-bells-6 |
+| 30 December 2026 | Loose reed on a floor read as sticks | single modelled stems | cards of strewn straw and dust, laid only where all four corners are borne | `sheets/strewn.py`, `lay`; `place.py`, `strew` | 2 triangles a card | leviathan-camp-3 |
+| 30 December 2026 | Leather looked like stained paper | cloudy tone and thin drawn creases | crumpled noise, `1-abs(noise)`, lit by its own slope, with folds in the height as well | `sheets/hide.py`, `hide` | none | leviathan-camp-3 |
+| 30 December 2026 | A woven house read as corrugated iron | one ridge of mesh a course | the weave from `root.wicker`, and in mesh only swellings, binding cords, sprung ends and patches | `skins.py`, `wicker` | 22,000 triangles, was 38,000 | tower-and-shell-1 |
+| 30 December 2026 | Weed on a fence read as planks | wide cards of moss | locks of narrow fringe, two to a place | `things.py`, `moss_on` | 4 triangles a lock | tower-and-shell-1 |
+| 30 December 2026 | New sheets hung upside down | v counted from the top of the picture | v runs up: 1 less the picture's own row | `sheets/hung.py`, `box` | none |  |
+| 30 December 2026 | A failed build was drawn as if it had worked | commands joined by `;` | the drawing starts only when the build has ended well, and one drawing runs at a time | the round's own script | none |  |

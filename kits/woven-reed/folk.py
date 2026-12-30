@@ -34,6 +34,9 @@ class Folk:
     soft: str = ""                              # wool blankets, plait and a skin on one sheet (sheets/soft.py)
     straw: str = ""                             # loose straw and dust, cut out, for a floor (sheets/strewn.py)
     painted: str = ""                           # painted friezes and carved faces on one sheet (sheets/painted.py)
+    hung: str = ""                              # fish, joints and herbs, cut out (sheets/hung.py)
+    wicker: str = ""                            # withies woven on stakes, 1.2 m a sheet (sheets/root.py wicker)
+    mud: str = ""                               # trodden marsh mud (sheets/root.py mud), 2.4 m a sheet
     new: tuple = (1., 1., 1.)
     old: tuple = (.66, .69, .76)
     rot: tuple = (.30, .32, .34)

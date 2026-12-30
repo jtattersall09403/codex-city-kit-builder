@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from fittings import _pole, _tie, creel, split_fish
+from fittings import _pole, _tie, creel
 from lite import cover, craft, wares, works
 from lite.mesh import Mesh
 
@@ -129,10 +129,10 @@ def across(m, P, T, a0, a1, z, what, seed=0, off=.30, **k):
 def drum(P, r=.20, h=.36, seed=0):
     """A seat for one: a stub of bound reed with a mat sewn on it."""
     m = Mesh()
-    cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.03)], r, P.fibre, tie=.15, sides=10, seed=seed, col=P.age(.2), rope=.012)
-    q = [spin(a)*r*.98+Z*h for a in np.linspace(0, TAU, 13)[:-1]]
+    cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.03)], r, P.fibre, tie=.15, sides=16, seed=seed, col=P.age(.2), rope=.012)
+    q = [spin(a)*r*.98+Z*h for a in np.linspace(0, TAU, 17)[:-1]]
     m.poly(P.fibre.mat, q, [(.3+e[0]/2, P.fibre.v("mat", .5+e[1]*.9)) for e in q], P.age(.1)*.9)
-    cover.bundle(m, [spin(a)*r*.98+Z*(h-.02) for a in np.linspace(0, TAU, 13)], .028, P.fibre, tie=.2, sides=5, rope=.006, col=P.age(.1))
+    cover.bundle(m, [spin(a)*r*.98+Z*(h-.02) for a in np.linspace(0, TAU, 17)], .028, P.fibre, tie=.2, sides=5, rope=.006, col=P.age(.1))
     m.solid((0, 0, h/2), (r*1.8, r*1.8, h))
     return m
 
@@ -146,7 +146,7 @@ def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
     m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
     st = P.skin
     for i in range(n):
-        a, z, r = TAU*(i+g.uniform(0, .8))/n, g.uniform(z0+.05, z1-.05), g.uniform(.018, .044)
+        a, z, r = TAU*(i+g.uniform(0, .8))/n, g.uniform(z0+.07, z1-.07), g.uniform(.030, .072)
         p, o = T.at(a, T.height(z), off-.056), -T.out(a, T.height(z))
         x = V(-math.sin(a), math.cos(a), 0)
         y = np.cross(o, x)
@@ -244,48 +244,6 @@ def _small_net(P, seed=0):
     return m
 
 
-HERBS = ((.34, .40, .17), (.46, .40, .20), (.30, .30, .15), (.42, .30, .20))
-
-
-def herb(m, P, at, k=.5, seed=0):
-    """A bunch of marsh herbs hung head down."""
-    g = np.random.default_rng(seed)
-    c = np.asarray(HERBS[seed % 4])*.75
-    cover.bundle(m, [at, at-Z*.05, at-Z*k*.42], [.014, .022, .038], P.fibre, tie=9, sides=5, col=c*1.1, rope=0, seed=seed)
-    craft.bind(m, at-Z*.07, Z, .022, 2, P.fibre, .007, sides=5)
-    for i in range(17):
-        a = i*2.4+g.uniform(-.3, .3)
-        r = g.uniform(.03, .13)*k/.5
-        z = k*g.uniform(.62, 1.)
-        p, q = at-Z*k*.28+spin(a)*.022, at-Z*z+spin(a)*r
-        s = np.cross(unit(q-p), spin(a+1.3))*.012*g.uniform(.7, 1.5)
-        mid = (p+q)/2+spin(a)*.02
-        t = c*g.uniform(.65, 1.25)
-        v = P.fibre.v("thatch", .1), P.fibre.v("thatch", .3)
-        for d in (1, -1):
-            tri = [p, mid+s, mid-s], [mid+s, q, mid-s]
-            for e in tri:
-                e = e if d > 0 else e[::-1]
-                m.tris(P.fibre.mat, e, [(0, v[0]), (.1, v[1]), (.1, v[0])], t*(1 if d > 0 else .7))
-
-
-def whole_fish(m, P, at, l=.42, yaw=0., seed=0):
-    """A fish hung by its gills, whole, silver going brown. 60 triangles."""
-    g = np.random.default_rng(seed)
-    c = np.array(((.24, .20, .155), (.27, .16, .09), (.16, .17, .16))[seed % 3])*g.uniform(.85, 1.1)
-    x, y = spin(yaw), spin(yaw+TAU/4)
-    prof = [(0, .10, .06), (.10, .30, .16), (.30, .46, .20), (.55, .36, .15), (.80, .12, .06), (.86, .10, .03)]
-    A = np.linspace(0, TAU, 9)
-    G = np.array([[at-Z*(t*l)+x*math.cos(a)*w*l*.42+y*math.sin(a)*d*l*.42 for a in A] for t, w, d in prof])
-    C = np.array([[c*(1.15-.45*max(0, math.cos(a))) for a in A] for _ in prof])
-    m.grid(P.skin.mat, G, np.array([[(a/TAU*.3, P.skin.v("bone", .1+.8*t)) for a in A] for t, _, _ in prof]), C, True, flip=True)
-    t0, t1 = at-Z*l*.84, at-Z*l*1.02
-    for s in (1, -1):
-        for d in (1, -1):
-            e = [t0, t1+x*s*l*.15, t1+Z*l*.07]
-            e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
-            m.tris(P.skin.mat, e, [(0, P.skin.v("bone", .2)), (.05, P.skin.v("bone", .5)), (.03, P.skin.v("bone", .3))], c*.8)
-    craft.rope(m, [at+Z*.09, at-Z*.02], .006, P.fibre, sides=3, tail=False)
 
 
 def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
@@ -547,7 +505,7 @@ def clams(P, depth=1.2, n=3, seed=0):
     """Baskets of clams on one rope, under water: its top at z = 0."""
     m = Mesh()
     craft.rope(m, [V(0, 0, .16), V(.03, .02, -depth*.5), V(0, 0, -depth)], .024, P.fibre, sides=5, col=1.1)
-    craft.turns(m, V(0, 0, .16), V(0, 1, 0), .09, .09, 4, .016, P.fibre)
+    craft.wrap(m, V(0, 0, .16), V(0, 1, 0), .09, .09, 4, P.fibre, .016)
     for i in range(n):
         z = -depth*(i+1)/n
         q = wares.basket("shell", P.fibre, P.goods, r=.17, h=.17, ears=False, seed=seed+i)
@@ -563,8 +521,8 @@ def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36)
     g = np.random.default_rng(seed)
     if P.straw:
         from sheets import strewn
-        q = [p for p in (where(g) for _ in range(round(n*.62))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
-        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.25)*(tone*1.9), 0, 1.15))
+        q = [p for p in (where(g) for _ in range(round(n*.5))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
+        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.35)*(tone*1.55), 0, 1.))
         n = n//6
     v = P.fibre.v("thatch", .15), P.fibre.v("thatch", .5)
     for i in range(n):
@@ -645,7 +603,7 @@ def rolls(P, n=3, l=1.3, r=.10, seed=0, row="hide"):
         k = l*g.uniform(.86, 1.05)
         st = P.skin if row == "hide" else P.fibre
         c = V(.44, .28, .16)*g.uniform(.6, 1.15) if row == "hide" else P.age(.15)*g.uniform(.7, 1.)
-        cover.bundle(m, [V(-k/2, y, z), V(0, y, z), V(k/2, y, z)], r, st, tie=k/2.2, sides=9, row=row, col=c, rope=0, pinch=.94, seed=seed+i)
+        cover.bundle(m, [V(-k/2, y, z), V(0, y, z), V(k/2, y, z)], r, st, tie=k/2.2, sides=14, row=row, col=c, rope=0, pinch=.94, seed=seed+i)
         for x in (-k*.28, k*.28):
             craft.bind(m, V(x, y, z), V(1, 0, 0), r*.98, 3, P.fibre, .010)
         for s in (-1, 1):                                    # the turns of it, at either end
@@ -668,7 +626,7 @@ def smoker(P, seed=0):
         _tie(m, P, V(x, 0, .76), V(1, 0, 0), .05, .05, 3, .007)
     for y in (-.05, .06):
         _pole(m, P, (-.50, y, .74), (.50, y, .74), .013, 5)
-        for x in np.arange(-.34, .35, .135):
+        for x in np.arange(-.33, .35, .22):
             hang(m, "HungFish1", V(x+y*.4, y, .735), g.uniform(-.3, .3))
     m.solid((0, 0, .4), (.95, .40, .8))
     return m

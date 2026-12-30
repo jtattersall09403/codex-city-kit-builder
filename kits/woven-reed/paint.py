@@ -188,7 +188,7 @@ def panel(P, w=2., h=1.8, seed=0, pattern=None, feet=True):
     for z in (.16, h):
         works.pole(m, (-w/2-.05, 0, z), (w/2+.05, 0, z), r*.9, P.wood, seed=seed+2)
         for x in (-w/2, w/2):
-            craft.turns(m, (x, 0, z), Z, .10, .10, 3, .010, P.fibre)
+            craft.wrap(m, (x, 0, z), Z, .10, .10, 3, P.fibre, .010)
     S = lambda u, t: V(-w/2+.07+(w-.14)*u, .015*math.sin(3*u+2*t), .23+(h-.30)*t)
     for y in (-1, 1):
         planes(m, S, lambda u, t, y=y: V(0, y, 0), P, seed=seed+(y > 0), bays=max(3, round(w/.55)), pattern=pattern, off=.012)

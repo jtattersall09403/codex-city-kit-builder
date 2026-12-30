@@ -229,7 +229,7 @@ def well(P, r=WELL, deep=DEEP, seed=0, age=.25, ladder=True, lid=False, collar=.
             works.pole(m, V(-.29, r-.09, z), V(.29, r-.09, z), .024, P.wood, sides=5, seed=i)
             if i < 4:
                 for s in (-1, 1):
-                    craft.turns(m, V(s*.21, r-.06, z), Z, .09, .13, 2, .010, P.fibre)
+                    craft.wrap(m, V(s*.21, r-.06, z), Z, .09, .13, 2, P.fibre, .010)
     if lid:
         m.add(cap(P, r, seed), (2*r+.42, .15, .03), .3)
     for a in np.arange(8)*TAU/8:
@@ -276,7 +276,7 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         for x in np.linspace(-l/2+.4, l/2-.4, max(2, int(l/1.5)+1)):
             works.pole(m, (x, -w/2-.18, RAFT-.17), (x, w/2+.18, RAFT-.17), .085, P.wood, seed=seed+int(x*7), sides=7, col=.82)
             for y in np.linspace(-w/2+w/n*.5, w/2-w/n*.5, n)[::2]:
-                craft.turns(m, V(x, y, RAFT-.18), (1, 0, 0), .26, .24, 3, .014, P.fibre, up=(0, 0, 1))
+                craft.wrap(m, V(x, y, RAFT-.18), (1, 0, 0), .26, .24, 3, P.fibre, .014, up=(0, 0, 1))
     if floor == "boards":
         cover.boards_over(m, shape.buffer(.02), (0, 1), RAFT, P.wood, w=.25, thick=.05, seed=seed, over=(0, .05))
     elif floor == "reed":
@@ -514,7 +514,7 @@ def anchor(P, depth=5., seed=0, top=-DEEP, lean=(1.2, .4)):
         m.tris(P.earth, q+b+Z*.25, [(p[0]+p[2]*.4, p[1]+p[2]*.7) for p in q], np.array((.42, .46, .44))*g.uniform(.8, 1.1))
     craft.rope(m, [V(0, 0, top+.2), *craft.sag(V(0, 0, top), b+Z*.62, .35, 7)[1:]], .035, P.fibre, sides=5, col=np.array((.46, .52, .42)))
     for k in range(3):
-        craft.turns(m, b+Z*.27, spin(k*1.1), .92, .74, 2, .026, P.fibre, col=.5)
+        craft.wrap(m, b+Z*.27, spin(k*1.1), .92, .74, 2, P.fibre, .026, col=.5)
     cover.moss(m, [V(*(b[:2]*t), top+(b[2]-top)*t) for t in (.2, .45, .65, .8)], P.roots, seed=seed, long=(.3, .8), wide=(.2, .4), col=.6)
     return m
 

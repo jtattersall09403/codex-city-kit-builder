@@ -37,18 +37,46 @@
   "note": "oiled hide with figures, lit from behind"
  },
  "WrSoft": {
-  "new": "wool blankets woven with their borders and fringe, and a skin with its hair on, from kits/core/sheets/soft.py",
-  "tried": "the cloth.cloth rows are hangings with holes at their hem and read as a stiff sheet on a bed; hide.hide with fringe cards for fur read as shredded card",
-  "since": "2026-12-30"
+  "by": "soft.soft",
+  "note": "wool blankets woven with their borders and fringe, and a skin with its hair on, from kits/core/sheets/soft.py"
  },
  "WrStraw": {
-  "new": "loose straw, reed ends and dust cut out, from kits/core/sheets/strewn.py",
-  "tried": "single modelled stems of fibre.sheet read as sticks laid on a floor",
-  "since": "2026-12-30"
+  "by": "strewn.strewn",
+  "note": "loose straw, reed ends and dust cut out, from kits/core/sheets/strewn.py"
  },
  "WrPainted": {
-  "new": "two long painted friezes and ten carved faces, from kits/core/sheets/painted.py",
-  "tried": "figures cut out of hide.hide in small shapes read as paper scraps across a room, and faces toned by the vertex as coloured eggs",
-  "since": "2026-12-30"
+  "by": "painted.painted",
+  "note": "two long painted friezes and ten carved faces, from kits/core/sheets/painted.py"
+ },
+ "WrHung": {
+  "by": "hung.hung",
+  "note": "fish with their scales and fins, a joint in its net, herbs leaf by leaf, from kits/core/sheets/hung.py"
+ },
+ "WrWicker": {
+  "by": "root.wicker",
+  "note": "the round house and the fish fences: withies on stakes"
+ },
+ "WrMud": {
+  "by": "root.mud",
+  "note": "the hunters' camp: trodden mud, wet in its hollows"
+ },
+ "strips": {
+  "kits/woven-reed/fields.py": {
+   "thatch": "single blades of long grass on the turf bank and leaves of standing reed, never a roof or a wall"
+  },
+  "kits/woven-reed/fittings.py": {
+   "reed wall": "canes laid flat round a ring or cut off square: a round shelf, a gallery's tread, the front edge of a cane top; no wall stands"
+  },
+  "kits/woven-reed/lived.py": {
+   "woven mat": "the round seat of a drum, one disc a hand and a half wide, sewn on a bundle",
+   "thatch": "single stems let fall on a floor among the strewn straw, never a roof"
+  },
+  "kits/woven-reed/skins.py": {
+   "rope and lashing": "the thread of a seam in hides: thousands of stitches of four triangles each, where one lashing costs forty"
+  },
+  "kits/woven-reed/woven.py": {
+   "reed wall": "the two corners between a round-headed door and its square frame, and the depth of the doorway: pieces cut to an arch, which a straight panel cannot fill",
+   "woven mat": "a mat cut round to a floor's edge, one worn through by feet, and the dusk seen in a window; mat_over lays four straight sides"
+  }
  }
 }

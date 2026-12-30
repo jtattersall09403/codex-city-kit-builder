@@ -136,8 +136,16 @@ def lantern(P):
     B, h, r = P.metal, L["h"], T.radius(L["h"])
     for z, k in ((.16, .06), (h*.5, .02), (h-.12, .05)):
         cover.bundle(m, [T.at(a, T.height(z), k+.04) for a in np.linspace(0, TAU, 41)], .06, P.fibre, tie=.7, sides=6, col=P.age(.3), rope=.012)
-    craft.turned(m, (0, 0, h-.10), Z, [(0, r+.12), (.10, r+.34), (.18, r+.34), (.26, r+.10), (.62, r*.72), (1.02, r*.36), (1.20, r*.30), (1.24, r*.36), (1.30, r*.36), (1.36, r*.26), (1.78, r*.10), (2.2, .10), (2.5, .16), (2.62, .04)], B, "open" if "open" in B.rows else next(iter(B.rows)), sides=20, col=1.)
     row = "strap" if "strap" in B.rows else next(iter(B.rows))
+    craft.turned(m, (0, 0, h-.10), Z, [(0, r+.12), (.10, r+.34), (.18, r+.34), (.26, r+.10), (.62, r*.72), (1.02, r*.36), (1.20, r*.30), (1.24, r*.36), (1.30, r*.36), (1.36, r*.26), (1.78, r*.10), (2.2, .10), (2.5, .16), (2.62, .04)], B, "open" if "open" in B.rows else next(iter(B.rows)), sides=48, col=1.)
+    q_ = [(r+.36, .10), (r+.12, .27), (r*.72+.02, .63), (r*.36+.02, 1.03), (r*.31, 1.20)]          # the plates of the cap are lapped and nailed along ribs, and it has been out in a hundred winters
+    for i in range(16):
+        a = i*TAU/16
+        o, s_ = W.spin(a), W.spin(a+TAU/4)
+        G_ = np.array([[o*(x+.006)+s_*e*max(.035, .06*x/r)+Z*(h-.10+z+u) for e, u in ((-1, .0), (-.6, .022), (.6, .022), (1, .0))] for x, z in q_])
+        m.grid(B.mat, G_, np.array([[(k*.5, B.v(row, v)) for v in (.05, .3, .7, .95)] for k in range(5)]), np.array([.62, .85, 1.05, .9, .7])[:, None, None]*np.ones((5, 4, 1))*np.array([.80, 1.0, .82]), True, flip=bool(np.cross(G_[1, 1]-G_[1, 0], G_[2, 0]-G_[1, 0])[2] < 0))
+        for x, z in ((r+.10, .30), (r*.86, .46), (r*.60, .76), (r*.42, .97)):
+            craft.pin(m, o*x+Z*(h-.10+z), o*(x+.02)+Z*(h-.10+z+.045), .024, B, row, heads=(False, True))
     ring = [np.array([.0, .62*math.cos(a), h+3.12+.62*math.sin(a)]) for a in np.linspace(0, TAU, 19)]
     from lite.craft import Stock
     b = Stock(B.mat, B.rows, B.metres, "fibre")
@@ -317,8 +325,10 @@ def lantern_room():
     r.stand("store1", "murk jar", .98, "water for guests", 4.5, keep=[(0, 0, 1.4)], inner=2.2)
     for i, (n, q, why) in enumerate((("tall jar", 4.02, "lamp oil"), ("wide jar", 4.22, "rice wine"), ("tied sack", 4.42, "rice"), ("small lidded basket", 4.63, "blankets"))):
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
-    for i, (n, x, y) in enumerate((("rush rug", .1, -2.35), ("small rug", -2.55, -.55))):
-        r.piece(f"rug{i+1}", n, r.spot(f"rug{i+1}-spot", x, y, .3*i, tuple(v+.02 for v in table()[n]["size"]), "dressing"), "dressing", "wet feet stop here" if not i else "guests sit on it with their backs to the light")
+    for i, (x, y, t_, w_, d_) in enumerate(((.1, -2.35, .1, 1.9, 1.1), (-2.55, -.75, 1.4, 1.7, 1.0))):          # wet feet stop at the one; guests sit on the other with their backs to the light
+        W.torn_mat(m, P, (x, y), t_, w_, d_, .026+.005*i, 41+i, (.95, .8)[i])
+    for i, (n, q, why) in enumerate((("tied sack", 1.22, "rice for the pot"), ("small wide basket", 5.62, "a guest's catch, left by the stair"))):
+        r.stand(f"store{i+7}", n, q, why, 4.4, keep=[(0, 0, 1.4)], inner=2.2)
     r.stand("store6", "wicker basket", -.02, "a guest's wet boots and nets", 4.4, keep=[(0, 0, 1.4)], inner=2.4)
     r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]
     r.gives = [dict(kind="service", what="a bunk on the shaded side of the lamp, soup and rice wine", new=True), dict(kind="service", what="boots cut from the lantern's own hide, which turn lightning", new=True)]
@@ -360,7 +370,7 @@ def hull_store():
             f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.028+.05*(.55-py)+.030*math.sin(px*9+i)*(.55-py)), 2.05-(.55-py)])
             L_.pelt(m, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]))
     m.add(L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
-    m.add(L_.rolls(P, 3, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
+    m.add(L_.rolls(P, 2, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
     for i, (x, k) in enumerate(((-2.75, ("coil", "coil", "bag")), (.85, ("coil", "net", "coil")))):
         m.add(L_.pegs(P, 1.2, k, i), (x, 2.02 if i else -2.02, 1.52), 0. if i else math.pi)
     L_.swag(m, P, (2.0, 1.95, 2.0), (3.6, 1.75, 2.0), .8, .5, 4)

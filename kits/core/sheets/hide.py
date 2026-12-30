@@ -239,13 +239,13 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
         d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(N, n).astype('f4'); i0 = i[:, 0].reshape(N, n)
         seam, rim, each = np.exp(-(far/4.6)**2), np.exp(-far/34.), g.uniform(.34, 1.12, len(Q)).astype('f4')[i0]
         i1 = i[:, 1].reshape(N, n); way = Q[i1]-Q[i0]; way /= np.linalg.norm(way, axis=-1, keepdims=True)+1e-9; way *= np.where(i0 < i1, 1, -1)[..., None]
-        run = ((-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/19.)                      # how far along its seam: a stitch every 19 dots, across it, both hides drawn in at each
-        near = np.abs(run % 1-.5); thread = ((near < .17) & (far < 13)).astype('f4'); hole = np.exp(-((far-13)/3.)**2)*(near < .22); pull = np.exp(-far/40.)*np.cos(run*math.tau)
+        run = ((-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/27.)                      # how far along its seam: a stitch every 27 dots, across it, both hides drawn in at each
+        near = np.abs(run % 1-.5); thread = ((near < .15) & (far < 19)).astype('f4'); hole = np.exp(-((far-19)/4.)**2)*(near < .20); pull = np.exp(-far/40.)*np.cos(run*math.tau)
         pale = ease(noise(look.seed+913, 2, 14, 1.3, shape=(N, n)), .3, 1.6)*.5; stain = ease(noise(look.seed+914, 3, 22, 1.5, shape=(N, n)), .2, 1.7)
         crease = np.exp(-(noise(look.seed+915, 3, 26, 1.4, shape=(N, n))/.045)**2)*ease(noise(look.seed+916, 2, 9, 1.2, shape=(N, n)), .0, 1.)
-        c = mix(c, lin(look.dark), (.55*rim+.30*(1.1-each)+.34*stain+.22*crease+.10*pull*(pull > 0)).clip(0, .85)); c = c*(1+.35*pale)[..., None]
+        c = mix(c, lin(look.dark), (.60*rim+.40*(1.1-each)+.50*stain+.22*crease+.10*pull*(pull > 0)).clip(0, .85)); c = c*(1+.35*pale)[..., None]
         h = h+.0022*rim-.003*seam+.0045*thread+.0016*pull-.0022*crease; seam = np.maximum(seam*(1-thread), .9*hole)
-        rim = np.maximum(rim, .62*thread); thick = thick+.30*stain+.22*crease+.16*pull-.22*pale; c = mix(c, lin((146, 112, 66)), .75*thread)
+        rim = np.maximum(rim, .80*thread); thick = thick+.62*stain+.40*crease+.16*pull-.22*pale; c = mix(c, lin((128, 98, 60)), .8*thread)
     c = mix(c, lin(look.paint), M*.93)
     c = mix(c, lin(look.paint), .8*seam)
     through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(N, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each

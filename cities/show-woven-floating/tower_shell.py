@@ -56,7 +56,6 @@ def build():
         sc.put(f"Arm{i}", D.weir(P, q, -2.3, (.95, .45), 5+i, walk=False, broken=.12, gap=.55), (0, 0, 0), 0., "one arm of the trap", big=True)
     q = [(13.6, -17.6), (14.5, -15.4), (14.9, -13.2), (14.6, -11.2)]          # an outer fence of the trap, old, with weed on it
     w_ = D.weir(P, q, -2.4, .55, 8, broken=.15, gap=.5)
-    TH.moss_on(w_, P, [(*p, .30) for p in q], 46, 3, (.15, .42))
     sc.put("OuterFence", w_, (0, 0, 0), 0., "an outer fence of the trap", big=True)
     sc.put("RingWall", D.weir(P, [(b+spin(a) @ np.array([2.5, 0, 0]))[:2] for a in np.linspace(-1.35+.34, -1.35-.34+TAU, 11)], -2.3, .55, 9, gap=.6), (0, 0, 0), 0., "the pound under the hall", big=True)
     # ---- the shell domes in the lagoon
@@ -419,10 +418,12 @@ def shell_room():
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
     L_.pearled(m, P, T, 1.00, 1.26, 5, n=48)
+    for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
+        W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
     m.add(L_.shell_heap(P, .46, .20, 13, 3), W.spin(3.18)*(R-.55))
-    m.add(L_.shell_heap(P, .30, .13, 5, 5), W.spin(.28)*(R-.40))
+    m.add(L_.shell_heap(P, .30, .13, 3, 5), W.spin(.28)*(R-.40))
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):
@@ -431,17 +432,17 @@ def shell_room():
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
         m.add(wares.basket(k_, P.fibre, P.goods, r=.24, h=.24, ears=False, seed=i), W.spin(a_)*(R-.46), i*2., tint=.45)
-    r.litter(P, 40, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
+    r.litter(P, 6, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")
-    A.weed(m, P, 34, lambda g: W.spin(g.uniform(0, TAU))[:2]*(w-.12)*math.sqrt(g.uniform(.25, 1)), -.54, 12)          # what floats on it, and shows where its surface is
+    A.weed(m, P, 20, lambda g: W.spin(g.uniform(0, TAU))[:2]*(w-.12)*math.sqrt(g.uniform(.25, 1)), -.54, 12)          # what floats on it, and shows where its surface is
     r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.30, 1.35, 1.0], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(works.ladder(2.3, P.wood, P.fibre), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):
         r.add(F.low_table(P, l, .56, .66, 3+i), W.spin(q)*(R-.52), q-TAU/4, id=f"bench{i+1}")
     r.add(F.berth(P, 1.8, .74, .34, 6), W.spin(1.68)*(R-.62), 1.68-TAU/4, id="bed")
     r.bed("bed", P, "teal", 1.8, .74, .34, 6, long=.55)
-    m.add(F.strings(P, 9, 1.4, 1.8, 6, "shell"), (0, .2, 3.35), .4)
+    m.add(F.strings(P, 7, 1.4, 1.8, 6, "shell"), (0, .2, 3.35), .4)
     r.lamp(F.lamp(P, "rope", 1.2, 3), (0, 0, 3.9), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .4, 4), W.spin(2.75)*1.9+Z*2.55, 0., "lamp2")
     r.day("window-a", (2.0, 1.2, 1.7), 4.5, .7)

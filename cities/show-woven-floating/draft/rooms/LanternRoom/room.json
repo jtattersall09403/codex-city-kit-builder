@@ -104,7 +104,7 @@
    -0.529
   ],
   "hi": [
-   4.74,
+   4.78,
    4.74,
    6.2
   ]
@@ -443,34 +443,34 @@
    "built": false
   },
   {
-   "role": "dressing",
-   "id": "rug1-spot",
+   "role": "store",
+   "id": "store7-spot",
    "position": [
-    0.1,
-    -2.35,
+    3.111,
+    2.221,
     0.0,
-    0.0
+    2.191
    ],
    "extent": [
-    1.99,
-    1.031,
-    0.034
+    0.52,
+    0.454,
+    0.686
    ],
    "built": false
   },
   {
-   "role": "dressing",
-   "id": "rug2-spot",
+   "role": "store",
+   "id": "store8-spot",
    "position": [
-    -2.55,
-    -0.55,
+    3.708,
+    -1.201,
     0.0,
-    0.3
+    7.541
    ],
    "extent": [
-    0.98,
-    2.209,
-    0.044
+    0.322,
+    0.305,
+    0.181
    ],
    "built": false
   },
@@ -825,8 +825,8 @@
   }
  ],
  "cost": {
-  "triangles": 67243,
-  "draws": 9,
+  "triangles": 75079,
+  "draws": 10,
   "placed": 14,
   "models": 2,
   "solids": 162

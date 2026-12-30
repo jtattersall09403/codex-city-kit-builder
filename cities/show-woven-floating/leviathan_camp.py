@@ -80,12 +80,62 @@ def build():
                 cage.hull(np.array([v+e for v in (p_, q_) for e in np.vstack((np.eye(3), -np.eye(3)))*.13]))
     sc.put("RibCage", cage, (0, 0, 0), 0., "the beast's ribs, standing outside its house", big=True)
     # the camp's own ground: mud worked to a paste by feet, darker than the spit and never level
-    nx, ny, mud = 44, 32, mesh.Mesh()
+    nx, ny, mud = 104, 60, mesh.Mesh()
+    door = b+[LINE[0][0], LINE[0][1], 0]
+    ways = [(door, door+spin(look) @ np.array([6.5, -.6, 0])), (door, np.array([.6, -2., 0])), (np.array([.6, -2., 0]), np.array([9.4, 1.9, 0])), (door+spin(look) @ np.array([1.4, 0, 0]), np.array([-9.0, 6.0, 0]))]
+
+    def worn(x, y):
+        """How much a place is walked: 1 in the middle of a way."""
+        q = 0
+        for a, c in ways:
+            d = (c-a)[:2]
+            t = np.clip(((x-a[0])*d[0]+(y-a[1])*d[1])/(d @ d), 0, 1)
+            q = np.maximum(q, np.exp(-(np.hypot(x-a[0]-d[0]*t, y-a[1]-d[1]*t+.25*np.sin(3*t))/.62)**2))
+        return q
+
+    def lie(x, y):
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        e = np.clip(np.minimum(np.minimum(x+17.5, 12.5-x), np.minimum(y+6.4, 10.6-y))/2.2, 0, 1)*np.clip(1.35-np.hypot((x+2.5)/15, (y-2)/8.5), 0, .35)/.35
+        rough = .022*np.sin(x*5.1+y*1.3)*np.sin(y*4.3-x*.7)+.014*np.sin(x*11+2*y)*np.sin(9*y)
+        w = worn(x, y)
+        rut = w*(.5+.5*np.sin(x*9.5+3*np.sin(y*4.1)))*(.5+.5*np.sin(y*8.7+2*np.sin(x*3.7)))          # feet, one over another
+        return sc.ground(x, y)+.150*e-.16*(1-e)**2+(rough-.050*w-.050*rut)*e, e, rough, w, rut
     X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-6.4, 10.6, ny+1))
-    e = np.clip(np.minimum(np.minimum(X+17.5, 12.5-X), np.minimum(Y+6.4, 10.6-Y))/2.2, 0, 1)*np.clip(1.35-np.hypot((X+2.5)/15, (Y-2)/8.5), 0, .35)/.35
-    rough = .022*np.sin(X*5.1+Y*1.3)*np.sin(Y*4.3-X*.7)+.014*np.sin(X*11+2*Y)*np.sin(9*Y)
-    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.060*e-.16*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), ((np.array([.062, .068, .074])*(1-e[..., None]**.7)*5+np.array([.056, .054, .052])*e[..., None]**.7)*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
+    H_, e, rough, w_, rut = lie(X, Y)
+    tone = (.52+7.*rough-.20*w_-.16*rut)*np.clip(e, .25, 1)
+    mud.grid(P.mud, np.stack([X, Y, H_], -1), np.stack([X/2.4, Y/2.4], -1), np.clip(tone, .14, 1.)[..., None]*np.array([1.04, 1., .94]), True)
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
+    # what a camp of butchers leaves about: straw let down over the wet, bones, a snapped stake, stones that were kicked from a fire
+    waste, g = mesh.Mesh(), np.random.default_rng(12)
+    from sheets import strewn
+    spot = lambda x, y: np.array([x, y, float(lie(x, y)[0])])
+    flat = lambda x, y, s: max(abs(float(lie(x+a*s, y+c*s)[0])-float(lie(x, y)[0])) for a in (-1, 1) for c in (-1, 1))
+    q = [(door+spin(look) @ np.array([g.uniform(.4, 5.5), g.normal(0, 1.5), 0]))[:2] for _ in range(70)]+[np.array([.6, -2.])+2.4*np.array([math.cos(a), math.sin(a)])*g.uniform(.45, 1.1) for a in g.uniform(0, math.tau, 26)]
+    q = [spot(*p) for p in q if flat(*p, .3) < .055]
+    strewn.lay(waste, P.straw, q, .95, .052, 3, col=(.62, .58, .50))
+    for i in range(64):
+        p = door+spin(look) @ np.array([g.uniform(.6, 6.), g.normal(0, 2.0), 0])
+        if abs((spin(-look) @ (p-door))[1]) < .55 and i % 4:
+            continue
+        p, a, l = spot(*p[:2]), g.uniform(0, math.tau), g.uniform(.10, .42)*(1.5 if i % 9 == 0 else 1)
+        d = spin(a) @ np.array([l/2, 0, 0])
+        r = l*g.uniform(.045, .075)+.004
+        c = np.array((.92, .86, .74))*g.uniform(.55, 1.)
+        if i % 5 < 3:                                       # a limb bone, knuckled at both ends
+            craft_ = [p-d+[0, 0, r*.9], p-d*.82+[0, 0, r*1.1], p-d*.55+[0, 0, r], p+d*.55+[0, 0, r*.9], p+d*.82+[0, 0, r*1.1], p+d+[0, 0, r*.9]]
+            cover.bundle(waste, craft_, [r*1.3, r*1.75, r*.8, r*.75, r*1.65, r*1.2], P.skin, tie=l/2.5, sides=6, row="bone", col=c, rope=0, pinch=1., seed=i)
+        elif i % 5 == 3:                                    # a rib
+            n = np.array([-d[1], d[0], 0])/l*2
+            cover.bundle(waste, [p+d*k*2*.5+n*l*.22*(1-k*k)+[0, 0, .012] for k in np.linspace(-1, 1, 6)], np.linspace(r*1.1, r*.5, 6), P.skin, tie=9, sides=5, row="bone", col=c, rope=0, pinch=1., seed=i)
+        else:
+            works.pole(waste, p-d*1.6+[0, 0, .018], p+d*1.6+[0, 0, .030], .016, P.wood, seed=i, sides=5, col=.6)
+    for i in range(34):                                      # stones
+        a = g.uniform(0, math.tau)
+        p = np.array([.6, -2.])+np.array([math.cos(a), math.sin(a)])*g.uniform(.95, 2.6) if i < 14 else (door+spin(look) @ np.array([g.uniform(.5, 7), g.normal(0, 2.6), 0]))[:2]
+        e_, p = g.uniform(.035, .11), spot(*p)
+        K = [[p+[e_*math.cos(b_)*math.cos(h_)*(1+.2*math.sin(2*b_+i)), e_*math.sin(b_)*math.cos(h_), e_*.6*math.sin(h_)] for b_ in np.linspace(0, math.tau, 8)] for h_ in (-.4, .3, .9, 1.5)]
+        waste.grid(P.earth, np.array(K), np.array([[(b_/7*e_*4, h_*e_*2) for b_ in range(8)] for h_ in range(4)]), np.array((.62, .66, .70))*g.uniform(.5, 1.), True)
+    sc.put("CampWaste", waste, (0, 0, 0), 0., "straw on the wet, bones, stones and stakes", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
     p = near+spin(look) @ np.array([-.4, 3.1, 0])
@@ -293,7 +343,7 @@ def hide_frame(P, seed):
     for z in (.32, h):
         works.pole(m, (-w/2-.15, .26-.18*z, z), (w/2+.15, .26-.18*z, z), .040, P.wood, seed=seed+int(z*4))
         for x in (-w/2, w/2):
-            craft.turns(m, (x*.97, .26-.18*z, z), Z, .11, .11, 4, .012, P.fibre)
+            craft.wrap(m, (x*.97, .26-.18*z, z), Z, .11, .11, 4, P.fibre, .012)
     edge = lambda u, t: (.10+.10*math.sin(u*9+seed)*math.sin(t*7))*(1 if t in (0, 1) else .4)
     S = lambda u, t: np.array([(u-.5)*(w-.42)*(1-.22*math.sin(math.pi*t)**2*(1 if 0 < u < 1 else .75)), .16-.18*(.5+1.45*t)+.04*math.sin(3*u), .5+edge(u, t)+(h-.75)*t])
     for s in (1, -1):

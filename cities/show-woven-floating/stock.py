@@ -9,11 +9,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/"kits"/"core"), str(ROOT/"kits"/"woven-reed"), str(ROOT/"kits"/"floating")]
 from lite import craft, mesh, wares  # noqa: E402
-from sheets import cliff, cloth, fibre, field, glass, goods, hide, metal, moss, painted, plaster, soft, strewn, wood  # noqa: E402,F401
+from sheets import cliff, cloth, fibre, field, glass, goods, hide, hung, metal, moss, painted, plaster, root, soft, strewn, wood  # noqa: E402,F401
 import folk  # noqa: E402
 
-FIBRE, WOOD, SKIN, LIT, EARTH, TURF, METAL, PANE, CLOTH, GOODS, ROOTS, SOFT, STRAW, PAINTED = "WrFibre", "WrWood", "WrSkin", "WrLit", "WrEarth", "WrTurf", "WrMetal", "WrPane", "WrCloth", "WrGoods", "WrRoots", "WrSoft", "WrStraw", "WrPainted"
-mesh.TILE.update({FIBRE: 2., WOOD: 2., SKIN: 2., LIT: 1., EARTH: 3., TURF: 4., METAL: 1., PANE: 1., CLOTH: 1., GOODS: 2., ROOTS: 1., SOFT: 2., STRAW: 1., PAINTED: 3.})
+FIBRE, WOOD, SKIN, LIT, EARTH, TURF, METAL, PANE, CLOTH, GOODS, ROOTS, SOFT, STRAW, PAINTED, HUNG, WICKER, MUD = "WrFibre", "WrWood", "WrSkin", "WrLit", "WrEarth", "WrTurf", "WrMetal", "WrPane", "WrCloth", "WrGoods", "WrRoots", "WrSoft", "WrStraw", "WrPainted", "WrHung", "WrWicker", "WrMud"
+mesh.TILE.update({FIBRE: 2., WOOD: 2., SKIN: 2., LIT: 1., EARTH: 3., TURF: 4., METAL: 1., PANE: 1., CLOTH: 1., GOODS: 2., ROOTS: 1., SOFT: 2., STRAW: 1., PAINTED: 3., HUNG: 1., WICKER: 1.2, MUD: 2.4})
 WARES = goods.Goods(wares=(goods.Ware((150, 96, 62), (112, 58, 40), (222, 198, 150), (140, 92, 62), "comb", .15), goods.Ware((92, 86, 72), (64, 74, 66), (196, 176, 128), (120, 88, 62), "coil", .35)),
                     sack=(158, 138, 96), mark=(), heaps=("shell", "rice", "roots"), seed=4)
 DYED = cloth.Cloth(cells=dict(red=((132, 44, 34), (206, 164, 92), "fringe:stripe"), teal=((44, 98, 98), (212, 184, 120), "straight:band"), ochre=((192, 134, 52), (92, 44, 36), "fringe:step"), bark=((112, 88, 62), (160, 136, 98), "fringe:plain")), fade=.35, dirt=.4, seed=4)
@@ -39,16 +39,19 @@ PAINT = {
     SOFT: lambda: soft.soft(soft.Soft(wool=(158, 138, 104), a=((128, 48, 34), (44, 88, 92), (70, 48, 36)), b=((38, 82, 92), (176, 122, 52), (118, 46, 34)), skin=((138, 98, 64), (66, 44, 30), (206, 180, 142)), seed=6)),
     STRAW: lambda: strewn.strewn(strewn.Strewn(seed=3)),
     PAINTED: lambda: painted.painted(painted.Painted(seed=4)),
+    HUNG: lambda: hung.hung(hung.Hung(seed=4)),
+    WICKER: lambda: _five(root.wicker(seed=144)),
+    MUD: lambda: _five(root.mud(seed=54)),
     ROOTS: lambda: moss.moss(12, (44, 34, 24), (124, 98, 66), (92, 104, 58)),
 }
-CUT = (FIBRE, TURF, CLOTH, ROOTS, SOFT, STRAW, PAINTED)
-SIZE = {LIT: 2048, SKIN: 2048, PAINTED: 2048}
+CUT = (FIBRE, TURF, CLOTH, ROOTS, SOFT, STRAW, PAINTED, HUNG)
+SIZE = {LIT: 2048, SKIN: 2048, PAINTED: 2048, HUNG: 2048}
 LOOKS = {FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), WOOD: dict(gloss=26, spec=.25, solid="wood"), SKIN: dict(gloss=34, spec=.3, solid="cloth"), LIT: dict(gloss=30, spec=.3, glow=.45, solid="cloth"),
          EARTH: dict(gloss=20, spec=.2, solid="dirt"), TURF: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), METAL: dict(**{k: v for k, v in metal.LOOK.items() if k != "sheet"}, solid="metal"), PANE: dict(gloss=60, spec=.4, glow=1., solid="wood"),
-         CLOTH: dict(gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=40, spec=.35, solid="stone"), ROOTS: dict(gloss=12, spec=.12, cutout=True, solid="wood"), PAINTED: dict(gloss=18, spec=.14, cutout=True, solid="wood"), STRAW: dict(gloss=10, spec=.08, cutout=True, solid="wood"), SOFT: dict(gloss=9, spec=.08, cutout=True, solid="cloth")}
+         CLOTH: dict(gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=40, spec=.35, solid="stone"), ROOTS: dict(gloss=12, spec=.12, cutout=True, solid="wood"), MUD: dict(gloss=60, spec=.45, solid="dirt"), WICKER: dict(gloss=16, spec=.2, solid="wood"), HUNG: dict(gloss=30, spec=.22, cutout=True, solid="cloth"), PAINTED: dict(gloss=18, spec=.14, cutout=True, solid="wood"), STRAW: dict(gloss=10, spec=.08, cutout=True, solid="wood"), SOFT: dict(gloss=9, spec=.08, cutout=True, solid="cloth")}
 
 BASE = dict(fibre=fibre.stock(FIBRE), wood=craft.Stock(WOOD, wood.rows(), 2.), skin=hide.stock(SKIN), lit=LIT, earth=EARTH, turf=TURF, metal=craft.Stock(METAL, metal.rows(0), metal.METRES, "iron", whole=metal.EDGED), pane=PANE,
-            glass=craft.Stock(PANE, dict(pane=(0, 1)), 1., "glass"), cloth=wares.dyes(DYED, CLOTH), goods=wares.shelf(WARES, GOODS), roots=ROOTS, soft=SOFT, straw=STRAW, painted=PAINTED)
+            glass=craft.Stock(PANE, dict(pane=(0, 1)), 1., "glass"), cloth=wares.dyes(DYED, CLOTH), goods=wares.shelf(WARES, GOODS), roots=ROOTS, soft=SOFT, straw=STRAW, painted=PAINTED, hung=HUNG, wicker=WICKER, mud=MUD)
 THREE = folk.three_waters(**BASE)
 AGA = folk.agaceph(**BASE)
 TUM = folk.tumnatu(**BASE)
