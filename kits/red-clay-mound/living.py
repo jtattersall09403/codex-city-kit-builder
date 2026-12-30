@@ -31,9 +31,14 @@ def loft(prof, k=3):
 
 def floor_mat(l=1.9, w=1.0, seed=0, col=.95):
     """A reed mat that has lain and been walked on: it rises and dips, its corners curl, its two ends are loose warp."""
-    m = Mesh(); g = np.random.default_rng(seed); S, T = np.linspace(-.5, .5, 6), np.linspace(-.5, .5, 9); q = g.uniform(0, 6, 4); P = np.array([[(w*s*(1+.02*math.sin(t*7+q[0])), l*t+.02*math.sin(s*6+q[1]), .018+.010*math.sin(t*9+q[2])*math.cos(s*5+q[3])+.045*(2*abs(s))**6*(2*abs(t))**8) for s in S] for t in T[::-1]])
-    cover.mat_over(m, P, FIBRE, fringe=.11, thick=.022, col=col, seed=seed); e = P[0]
-    for _ in range(int(w/.085)): t = g.uniform(0, len(S)-1.001); j = int(t); a = e[j]+(e[j+1]-e[j])*(t-j); cover._spike(m, a-[0, .03, 0], a+craft.unit([g.uniform(-.3, .3), 1, g.uniform(-.1, .05)])*.11*g.uniform(.4, 1.3), .008, FIBRE, g, g.uniform(.6, 1.))
+    m = Mesh(); g = np.random.default_rng(seed); q = g.uniform(0, 6, 6); at = lambda s, t: (w*s*(1+.02*math.sin(t*7+q[0])), l*t+.02*math.sin(s*6+q[1]), .018+.010*math.sin(t*9+q[2])*math.cos(s*5+q[3])+.045*(2*abs(s))**6*(2*abs(t))**8); mat = FIBRE.mat; band = min(.17, l*.12)/l
+    tone = lambda s, t: col*(.94+.12*math.exp(-(s/.22)**2)-.20*max(0., math.sin(s*7+q[4])*math.sin(t*l*4.1+q[5]))**2-.10*(2*abs(t))**6)          # paler where it is walked on, dark where something was spilt
+    def piece(S, T, uv, flip): P = np.array([[at(s, t) for s in S] for t in T]); m.grid(mat, P, np.array([[uv(s, t) for s in S] for t in T]), np.array([[tone(s, t) for s in S] for t in T]), True, flip=flip)
+    k = max(2, round(w/.34)); E = np.linspace(-.5, .5, k+1); T = np.linspace(.5-band, -.5+band, max(4, round(l/.24))+1); u0 = g.random()
+    for i, (s0, s1) in enumerate(zip(E, E[1:])): piece(np.linspace(s0, s1, 3), T, lambda s, t: (u0+.37*i+l*t/FIBRE.metres, float(FIBRE.v('cane', .02+.96*(s-s0)/(s1-s0)))), False)
+    for sg in (1, -1): piece(np.linspace(-.5, .5, 2*k+1), [sg*.5, sg*(.5-band)][::sg], lambda s, t: (u0+w*s/FIBRE.metres, float(FIBRE.v('mat', .30+.40*(.5-abs(t))/band))), False)
+    hem = [np.array(at(s, .5)) for s in np.linspace(-.5, .5, 6)]; e = np.array(hem); [craft.rope(m, [np.array(at(sd, t))+[0, 0, .002] for t in np.linspace(-.5, .5, 7)], .010, FIBRE, 'rope', sides=4, tail=False, col=.7) for sd in (-.5, .5)]
+    for _ in range(int(w/.040)): t = g.uniform(0, len(e)-1.001); j = int(t); a = e[j]+(e[j+1]-e[j])*(t-j); cover._spike(m, a-[0, .03, 0], a+craft.unit([g.uniform(-.3, .3), 1, g.uniform(-.1, .05)])*.11*g.uniform(.4, 1.3), .008, FIBRE, g, g.uniform(.6, 1.))
     return m
 
 

@@ -5,11 +5,11 @@
   "mud-mouth-8.jpg"
  ],
  "renders_sha": [
-  "38ee04360c75b269724042b058d0319a9a684609c61f7472d56ba2befccbffd1"
+  "15d69f20c2394c67482168efb9b273068cb528c839f6629f3e9f040efc462650"
  ],
  "whole": {
-  "says": "study richer: live dark water with reflections and mist, roots and a dark cavity round the head, wrinkled mossy statue, many offerings; ours is a flat grey water sheet, bare evenly lit wall, smooth statue with decal hands",
-  "score": 62
+  "says": "study is a carved toad god in a dim root-hung cave; ours a soft lumpy statue with slot eyes, stray sticks on the wall, flat even light and grey dead water; cave skin close to the study",
+  "score": 60
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "bare vault",
-   "says": "study richer: hanging root tangle over scored vault; ours no roots, flat faceted polygon patches with hard seams",
-   "score": 48
+   "there": "vault at upper left and a bent rod",
+   "says": "study richer: hanging fine roots against dark rock; ours flat hard-edged polygon sheets, no roots",
+   "score": 45
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "vault over the statue's eye",
-   "says": "study richer: roots, dark cavity, a lidded modelled eye; ours a slot with a dark cylinder and orange dot for an eye, no cavity or roots, a stray stick floating on the wall",
-   "score": 45
+   "there": "vault, statue brow and eye",
+   "says": "study richer: dark root-hung cavity, lidded eye; ours no cavity, eye a flat black oval slot with a bead",
+   "score": 52
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "vault and other eye",
-   "says": "study richer: root-hung cavity and eye with lids; ours eye is a cut slot with a bead, no roots or depth behind, vault scoring fainter",
-   "score": 45
+   "there": "vault, other eye",
+   "says": "study richer: deep cavity with roots behind, carved lid; ours blotchy lump head, black slot eye, no depth",
+   "score": 52
   },
   {
    "square": "A4",
@@ -65,8 +65,8 @@
    ],
    "render": 1,
    "there": "lit scored vault",
-   "says": "study a little crisper in scoring and relief; ours washed pale green with faceted patches and softer marks",
-   "score": 82
+   "says": "near the study; ours a little washed and soft, faceted patches",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     8
    ],
    "render": 1,
-   "there": "wall ledge with lamp and pots",
-   "says": "study richer: deep cracks, cluster of gourds and jars; ours fewer pots, a glossy untextured green jar and gold jar, a black stick shape, wall flatter and over-lit",
-   "score": 70
+   "there": "ledge with jars and lamp, wall behind",
+   "says": "study richer: cracked wall, stacked gourds, small flame; ours bare bent sticks floating off the wall, a glow with no lamp, oversized glossy jars",
+   "score": 42
   },
   {
    "square": "B2",
@@ -93,8 +93,8 @@
    ],
    "render": 1,
    "there": "statue side, arm and hand",
-   "says": "study far richer: defined fingers, creases, cracks, moss; ours a lumpy smooth arm, mitten hand melted into the base, flat red hand decals, a black hole artefact",
-   "score": 48
+   "says": "study richer: clawed separate fingers, cracked skin, moss; ours melted mitten arm, smeared texture, a black hole in the side",
+   "score": 55
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     8
    ],
    "render": 1,
-   "there": "statue chest, lap offerings and ledge",
-   "says": "study richer: mouth with lips, lichen, offerings in the lap, separate fingers; ours plain cylinder chest with stuck-on red prints, one plain bowl, blob hands, few ledge goods",
-   "score": 45
+   "there": "statue chest and lap, offerings bowl",
+   "says": "study richer: defined chest, mouth, hand, pots and sticks in the lap; ours smooth mud mass, flat green patch, near-empty bowl",
+   "score": 52
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "lit wall and ledge",
-   "says": "near in cracks and form; ours scoring weaker, washed mint tint, smeared faceted patches, ledge goods are smooth green jars",
-   "score": 80
+   "there": "lit scored wall, ledge goods",
+   "says": "near the study; ours washed pale green, shallower scoring, star-shaped facet fan on the ledge",
+   "score": 77
   },
   {
    "square": "C1",
@@ -135,8 +135,8 @@
    ],
    "render": 1,
    "there": "ledge edge at the water",
-   "says": "study richer: wet rounded stone lip, many small vessels, shadow; ours thin faceted slab edge with a hard waterline and big glossy jars",
-   "score": 65
+   "says": "study richer: rounded wet stone lip, small lamp and jars; ours flat faceted shelf like crumpled foil, floating shadow jar",
+   "score": 48
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9
    ],
    "render": 1,
-   "there": "statue base in water",
-   "says": "study richer: draped wrinkled folds, moss, wet band at waterline; ours a smooth faceted lump with a black pinched-mesh hole, no folds or wet edge",
-   "score": 35
+   "there": "statue left base",
+   "says": "study richer: carved folds, moss, wet skin into water; ours smooth faceted boulder with holes, ending flat on the water",
+   "score": 48
   },
   {
    "square": "C3",
@@ -162,24 +162,24 @@
     8.4
    ],
    "render": 1,
-   "there": "statue base and lap rim",
-   "says": "study richer: carved folds, lichen, lap rim full of offerings; ours blurred noise texture on blob forms, jagged facets, floating-looking base with no waterline",
-   "score": 38
+   "there": "statue right base and lap",
+   "says": "study richer: folds and moss down to the water; ours base ends in a sharp cut slab that sits above the water",
+   "score": 48
   },
   {
    "square": "C4",
    "shows": "water and reflections, a low rock lip",
    "ours": [
     7.6,
-    5.8,
+    6.0,
     10,
-    8.4
+    9.0
    ],
    "render": 1,
-   "there": "low rock lip at the water",
-   "says": "water not counted; study lip is rounded and wet, ours a faceted pale shelf with pinched triangles and a straight cut into the flat water",
-   "score": 65
+   "there": "water and rock lip",
+   "says": "mostly water, the game's own",
+   "score": null
   }
  ],
- "whole_sha": "ec7bbeafbfbb9735d31676cd5e63d7a1168973c3ca6490dfca7a1db9c7e504c0"
+ "whole_sha": "fa03548c7c8b6555f52b35159d3447495a508aec6ce2a9b0e6777ffeede35edc"
 }

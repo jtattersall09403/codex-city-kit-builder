@@ -22,7 +22,7 @@ def hang(m, a, b, long, row, seed=0, stir=.16, back=.35):
 
 def laced(m, w=1.25, h=1.5, cell=0, seed=0, frame=(1.0, .86)):
     """A whole skin laced out taut in the plane y = 0 about its own middle: drawn into points where the thongs pull it, hollow between them, two-sided. frame: how far off the bars are it is tied to, sideways and up."""
-    v0, v1 = DYES.rows['hide']; X, Y = np.linspace(0, 1, 11), np.linspace(0, 1, 13); g = np.random.default_rng(seed); ties = [(.50, .01), (.10, .24), (.90, .24), (.17, .50), (.83, .50), (.09, .77), (.91, .77), (.50, .97)]; at = lambda u, v: np.array([(u-.5)*w, 0., (.5-v)*h]); x, y = np.meshgrid(X, Y); pull = np.max([np.exp(-((x-a)/.13)**2-((y-b)/.11)**2) for a, b in ties], 0); d = -.055*(1-pull)*np.sin(math.pi*np.clip(x, 0, 1))**.5+.012*np.sin(x*17+seed)*np.sin(y*13)
+    v0, v1 = DYES.rows['hide']; X, Y = np.linspace(0, 1, 11), np.linspace(0, 1, 13); g = np.random.default_rng(seed); ties = [(.50, .01), (.10, .24), (.90, .24), (.23, .50), (.77, .50), (.09, .77), (.91, .77), (.50, .97)]; at = lambda u, v: np.array([(u-.5)*w, 0., (.5-v)*h]); x, y = np.meshgrid(X, Y); pull = np.max([np.exp(-((x-a)/.13)**2-((y-b)/.11)**2) for a, b in ties], 0); d = -.055*(1-pull)*np.sin(math.pi*np.clip(x, 0, 1))**.5+.012*np.sin(x*17+seed)*np.sin(y*13)
     P = np.stack(((x-.5)*w*(1-.05*np.sin(math.pi*y)), d, (.5-y)*h), -1); UV = np.stack(((x+cell % 4)/4, 1-(v0+(v1-v0)*np.clip(y*.98+.01, 0, 1))), -1); c = .72+.28*np.exp(-((x-.5)/.26)**2-((y-.5)/.34)**2); m.grid(CLOTH_, P, UV, c, True, flip=False); m.grid(CLOTH_, P+[0, .012, 0], UV, c*.6, True, flip=True)
     for a, b in ties:
         p = at(a, b); q = p.copy(); side = abs(a-.5) > .2; q[0 if side else 2] = math.copysign(frame[0] if side else frame[1], p[0 if side else 2]); q[2 if side else 0] += g.uniform(-.06, .06); craft.rope(m, [p, (p+q)/2-[0, 0, .012], q], .008, FIBRE, sides=5, tail=False); craft.bind(m, q, (0, 0, 1) if side else (1, 0, 0), .058, 3, FIBRE, .010); m.lathe(FIBRE.mat, p-[0, .02, .014], [(.001, 0), (.018, .014), (.001, .028)], 6, .6)
@@ -98,6 +98,15 @@ def shards(r=2.6, high=.7, n=150, seed=0, mat=GOODS_):
     m.hull([(q*r*math.cos(a), q*r*math.sin(a), z) for a in np.linspace(0, math.tau, 10)[:-1] for q, z in ((1., 0.), (.45, high*.8))]+[(0, 0, high)]); return m
 
 
+def sherds(r=1.2, n=60, seed=0, wide=1.):
+    """What lies about on a potter's floor: flat broken pieces of wall and rim, trodden in, dark and light, with crumbs of clay between them. No solids: one walks on it."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    for i in range(n):
+        q, a = r*g.random()**.7, g.uniform(0, math.tau); x, y = q*math.cos(a)*wide, q*math.sin(a); e = g.choice((.018, .035, .06, .085), p=(.35, .30, .25, .10))*g.uniform(.8, 1.2); k = int(g.integers(4, 7)); T = np.sort((np.arange(k)+g.uniform(-.3, .3, k))/k*math.tau); th = .005+.10*e; lean = g.uniform(-.22, .22, 2); up = np.array([(x+e*math.cos(t)*g.uniform(.75, 1.2), y+e*math.sin(t)*g.uniform(.6, 1.1), 0) for t in T]); up[:, 2] = th+.012+(up[:, :2]-[x, y]) @ lean; lo = up-[0, 0, th+.014]; mat, col = (('RcCoil', .95), (RED, .8), ('RcCoil', .42), ('RcOchre', .8))[int(g.choice(4, p=(.4, .25, .22, .13)))]; o = g.random(2); u = up[:, :2]*.6+o
+        m.poly(mat, up, u, col); [m.tris(mat, np.array([[lo[j], lo[(j+1) % k], up[(j+1) % k]], [lo[j], up[(j+1) % k], up[j]]]), np.array([[u[j], u[(j+1) % k], u[(j+1) % k]+.01], [u[j], u[(j+1) % k]+.01, u[j]+.01]]), col*.6) for j in range(k)]
+    return m
+
+
 def root(s, line, r0=.35, r1=.12, mat=FIBRE, skin='bark', col=(.74, .65, .50)):
     """A root that breaks out of the clay and goes in again. It holds the place of the root lane's own."""
     line = np.asarray(line, float); line = np.concatenate(([line[0]+(line[0]-line[1])/np.linalg.norm(line[0]-line[1])*3.*(r0 > .25)], line)) if r0 > .25 else line; P = craft.smooth_path(line, .17 if r0 > .2 else .12); n = len(P); w = np.linspace(0, 1, n); q = np.asarray(line, float).sum()*1.7; P = P+np.stack([np.sin(w*9*k+q*k)+.5*np.sin(w*21+q*3*k) for k in (1., 1.37, .8)], -1)*np.sin(np.pi*w)[:, None]*r0*[.75, .75, .45]; q_ = float(P[0].sum()); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 13); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
@@ -140,8 +149,8 @@ def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
     for b in range(boards):
         z = .16+rise*b
         for x in X:
-            for y in (-deep/2+.09, deep/2-.09): r = g.uniform(.055, .075); h = rise-.05 if b else .16; m.lathe(RED, (x+g.normal()*.012, y, z-h-.045+(.0 if b else -.06)), [(r*1.25, 0), (r*.85, h*.3), (r*.8, h*.65), (r*1.3, h+.06*(not b))], 8, g.uniform(.55, .8))
-        for x0, x1 in zip(X, X[1:]): c = (x0+x1)/2; w = x1-x0+(.10 if x0 == X[0] else 0)+(.10 if x1 == X[-1] else 0); e = (.05 if x1 == X[-1] else 0)-(.05 if x0 == X[0] else 0); m.box(RED, (c+e, 0, z-.045), (w-.012, deep+g.uniform(-.03, .03), .045), g.normal()*.012, g.uniform(.7, .95))
+            for y in (-deep/2+.09, deep/2-.09): r = g.uniform(.055, .075); h = rise-.05 if b else .16; H_ = h+.06*(not b); living.turned(m, 'RcCoil', living.loft([(r*1.35, 0), (r*.95, H_*.22), (r*.82, H_*.55), (r*.95, H_*.82), (r*1.4, H_)], 2), g.uniform(.5, .72), 10, (x+g.normal()*.012, y, z-h-.045+(.0 if b else -.06)), lump=.05, seed=int(g.integers(999)), tile=1.6)
+        for x0, x1 in zip(X, X[1:]): c = (x0+x1)/2; w = x1-x0+(.10 if x0 == X[0] else 0)+(.10 if x1 == X[-1] else 0); e = (.05 if x1 == X[-1] else 0)-(.05 if x0 == X[0] else 0); m.box('RcCoil', (c+e, 0, z-.045), (w-.012, deep+g.uniform(-.03, .03), .045), g.normal()*.012, g.uniform(.5, .75))
         m.solid((0, 0, z-.02), (l, deep, .05)); x = -l/2+.12
         while x < l/2-.10:
             r = g.uniform(.075, .15); h = min(rise-.12, r*g.uniform(.8, 2.4)) if b < boards-1 else r*g.uniform(1., 2.6)

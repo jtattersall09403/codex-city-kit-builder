@@ -5,11 +5,11 @@
   "mud-mouth-6.jpg"
  ],
  "renders_sha": [
-  "647bec817c10672340fa4e5b82774c149f16000e66599fef2c97fff507526502"
+  "33834c4e5646cb3b420d3360bd70338096e6a60746a40be356eaeb2fe8cbab38"
  ],
  "whole": {
-  "says": "close overall: ours has fine pole ribs and more goods, but walls and floor are flatter and duller with weaker scoring, the fire has no flame or embers, no steam, and a plain tan slab fills the near left",
-  "score": 85
+  "says": "As complete a room, with added poles; clay is greyer and flatter, hearth smooth and blown out, ragged seams at floor edges.",
+  "score": 80
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3
    ],
    "render": 1,
-   "there": "vault with pole ribs",
-   "says": "about equal: same relief and cracks, ribs add form; both show flat facet patches",
-   "score": 95
+   "there": "clay vault with marks, lashed poles",
+   "says": "near: relief slightly softer; faceted patches",
+   "score": 86
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.8
    ],
    "render": 1,
-   "there": "vault with ribs",
-   "says": "study a little richer in claw scoring and ridged relief; ours scoring faint and greyer, ribs add depth",
-   "score": 92
+   "there": "vault, poles with lashings",
+   "says": "claw scoring much fainter than study",
+   "score": 80
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     2.5
    ],
    "render": 1,
-   "there": "lit vault crown with ribs",
-   "says": "study richer in scoring and warm relief; ours washed, smooth glossy patch at the crown and faint marks, ribs compensate",
-   "score": 88
+   "there": "lit crown, poles",
+   "says": "scoring nearly gone, grey and smooth",
+   "score": 78
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     2.8
    ],
    "render": 1,
-   "there": "dark vault fold with ribs",
-   "says": "fold is blurred stretched texture in both, ours smoother and flatter; scoring weaker",
-   "score": 88
+   "there": "blurred lumpy rock edge, poles",
+   "says": "dark lump is a blurred smooth mass",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     7
    ],
    "render": 1,
-   "there": "bed recess with bed and posts",
-   "says": "ours as rich or richer in bedding and posts; recess wall is darker with less relief",
+   "there": "bed recess, pallet, poles, herbs",
+   "says": "equal or nearly; wall marks faint",
    "score": 92
   },
   {
@@ -92,9 +92,9 @@
     6.4
    ],
    "render": 1,
-   "there": "woven basket, pots, wall niche",
-   "says": "basket and pots good; ours niche ledge is a flat zigzag faceted slab that reads as folded card",
-   "score": 85
+   "there": "niche shelf, patterned basket, pots",
+   "says": "near; niche ledge is a jagged folded slab",
+   "score": 86
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "pot crane, pot, niche with goods, drying rack",
-   "says": "comparable fullness; ours pot surface flat pale disc, no steam, crane timber smooth, stump is a flat straw-textured drum",
-   "score": 85
+   "there": "pot crane, pot, rack, niche",
+   "says": "near; no steam, ledge flat",
+   "score": 88
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "hanging herbs, ledge with bottle, bones",
-   "says": "study richer in variety: gourds, skins, pots; ours herbs are repeated flat cards, bones are white lumpy blobs, bottle plain untextured",
-   "score": 75
+   "there": "hung herbs, bottle, white lumps on ledge",
+   "says": "study richer: skins, gourds, pots; ours one repeated bunch, white shapeless lumps",
+   "score": 76
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "plain pallet and crate",
-   "says": "null: the study's fur is left out and ours is a game sleeping pallet standing as a plain shape",
-   "score": null
+   "there": "plain slab pallet, crate, wall foot",
+   "says": "slab is a stand-in, fur left out; wall foot has torn jagged patches",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.2
    ],
    "render": 1,
-   "there": "bare earth floor with stool and sticks",
-   "says": "study richer: deep claw scoring and crack plates; ours floor smooth and even, thin drawn cracks, pink pebble specks",
-   "score": 65
+   "there": "floor with faint scoring, stool",
+   "says": "study richer: deep cracks and grooves; ours faint, loose orange chips and a square scrap",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "clay hearth with crossed logs and hung pot",
-   "says": "study richer: live flame, embers, cracked apron, broken lip; ours smooth ring, blown-out glow, clean crossed sticks, no embers or cracked ground",
-   "score": 68
+   "there": "smooth ring hearth, straight logs",
+   "says": "study richer: cracked clay, embers, flame; ours glossy smooth ring, white blowout, stick logs, no cracked apron",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     8
    ],
    "render": 1,
-   "there": "clay ledge with bottle, bones, sprigs",
-   "says": "about comparable ledge relief; ours goods are plain blobs and a flat bottle against a crafted bowl, ledge edge faceted",
-   "score": 80
+   "there": "clay ledge and floor seam",
+   "says": "ragged torn polygon edge where floor meets ledge; white blobs",
+   "score": 64
   }
  ],
- "whole_sha": "42263afbb0c5be81d6ac798c1542ca0936717d16fd2800da932890378bc54ad3"
+ "whole_sha": "f27e9434308c6f7e8fd1dc475c93e9fa574a5d2e0d834acca6af67fe4f08fda4"
 }

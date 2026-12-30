@@ -26,6 +26,17 @@ class Scene:
         for x, y, *p in at: g = np.random.default_rng([seed, len(self.plants)]); self.plants.append(dict(kind=kind, at=[round(float(x), 2), round(float(y), 2), round(float(p[0] if p else self.ground(np.float64(x), np.float64(y))), 2)], tall=round(float(np.clip(tall*g.uniform(.8, 1.25), lo, hi)), 2), turn=round(float(g.uniform(0, math.tau)), 3), id=f'{self.id}-{len(self.plants)}'))
         return self
 
+    def yard(self, key, ground, c, rx, ry, turn=0., seed=0, *a, tufts=1., **k):
+        """A trodden floor (earth.apron) and the ragged growth along its edge, where feet stop and the marsh begins: never where a way crosses it or a thing stands."""
+        import earth
+        import clay
+        self.put(key, earth.apron(ground, c, rx, ry, turn, seed, *a, **k)); g = np.random.default_rng(seed+900); co, si = math.cos(turn), math.sin(turn); stands = np.array([r[1][:2] for r in self.refs if r[1] != (0., 0., 0.)] or [(1e3, 1e3)])
+        for _ in range(int(tufts*math.pi*(rx+ry)*2.4)):
+            q, r = g.uniform(0, math.tau), g.normal(1.0, .055); u, v = rx*r*math.cos(q), ry*r*math.sin(q); p = np.array([c[0]+u*co-v*si, c[1]+u*si+v*co])
+            if np.hypot(*(stands-p).T).min() < 1.0 or any(clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), np.array([[*p, 0.]], 'f4'))[0][0] < w/2+.25 for L, w in k.get('ways', ())): continue
+            kind = ('grass', 'grass', 'fern', 'reed')[int(g.choice(4, p=(.45, .25, .18, .12)))]; kind = 'grass' if kind == 'reed' else kind; self.grow(kind, .42 if kind == 'grass' else .55, p, seed=seed)
+        return self
+
     def grove(self, r0, r1, n, seed=0, free=(), wet=-1.6, open_=.22, under=2.2, sun=None):
         """The swamp round a scene: trees from r0 to r1 metres out, none in what its views look across, ferns and bushes at their feet."""
         g = np.random.default_rng(seed); V = [(np.asarray(e, float)[:2], np.asarray(t, float)[:2]) for e, t, *_ in self.views.values()]; got = []

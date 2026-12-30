@@ -5,11 +5,11 @@
   "potters-hill-5.jpg"
  ],
  "renders_sha": [
-  "3fabedb1edd6be4475963918dd05cbbae8f6695673fbada4a75c7873f0ab1cf8"
+  "76e576fe894e74d94936adea9d055416af877531d716a06c3adf2e8c349215d3"
  ],
  "whole": {
-  "says": "study richer: layered broken plaster in relief, stocked niches, soot, worn mats; ours a streaked flat vault texture, smooth walls, grey stone rims foreign to the clay",
-  "score": 60
+  "says": "study richer: modelled broken plaster, open smoke hole, stocked niches and worktable; ours a flat streaked vault, bare wall and floor spaces",
+  "score": 62
  },
  "squares": [
   {
@@ -22,36 +22,36 @@
     2.6
    ],
    "render": 1,
-   "there": "bare vault and rail end",
-   "says": "study: relief, flaking patches, niche heads; ours: streaked flat texture with drawn-on cracks",
-   "score": 45
+   "there": "cracked vault with brown patches",
+   "says": "study has raised layered plaster and niche heads; ours smeared streaks, stretched facets, patches read as flat stains",
+   "score": 55
   },
   {
    "square": "A2",
    "shows": "plaster vault with layered broken skin over the deep arch of the bed alcove, smoke hole lip",
    "ours": [
-    3.2,
-    2.2,
-    6.2,
-    4.4
+    0,
+    4.3,
+    2.4,
+    7.6
    ],
    "render": 1,
-   "there": "vault, herb rail, back arch with a torn white smeared lip",
-   "says": "study: deep soft arch in broken skin; ours: arch edge breaks into white shreds",
+   "there": "bed alcove arch with pale rim",
+   "says": "study a soft deep arch; ours a ragged grey-white frill like torn paper round a black hole",
    "score": 45
   },
   {
    "square": "A3",
    "shows": "smoke hole with a thick broken rim, light shaft with smoke, vault around it",
    "ours": [
-    3.5,
+    3.6,
     0,
-    6.5,
-    1.6
+    6.4,
+    2
    ],
    "render": 1,
-   "there": "flat vault, no smoke hole in view",
-   "says": "study: smoke hole with thick broken rim; ours: none",
+   "there": "dark cone bump at vault crown",
+   "says": "study an open smoke hole with thick broken lip; ours a closed smeared nub, no opening",
    "score": 30
   },
   {
@@ -64,122 +64,122 @@
     2.5
    ],
    "render": 1,
-   "there": "vault texture",
-   "says": "study: hand-laid curved sweeps with cracks; ours: random streaks, no form",
-   "score": 45
+   "there": "cracked vault with patches",
+   "says": "study long hand-laid sweeps; ours crisscross streaks and straight seams, no form",
+   "score": 55
   },
   {
    "square": "B1",
    "shows": "two deep stacked niches with rounded lips holding jugs and bowls, painted bands",
    "ours": [
-    2.3,
-    4.2,
-    3.4,
+    2.6,
+    4.7,
+    3.5,
     5.9
    ],
    "render": 1,
-   "there": "one framed niche with three shallow bowls",
-   "says": "study: two deep rounded niches full of ware; ours: grey stone frame, broken zigzag sill, nearly empty",
-   "score": 35
+   "there": "moulded niche, two boards of painted pots",
+   "says": "ours one niche against two, soft blurred rim, repeated pot; study deeper with varied ware",
+   "score": 70
   },
   {
    "square": "B2",
    "shows": "clay bed bench with mat and cloth, small arched niches with jars, banded wall",
    "ours": [
-    1.8,
-    5.4,
-    3.6,
-    7.1
+    2.3,
+    5.6,
+    3.8,
+    7.6
    ],
    "render": 1,
-   "there": "clay bench with folded cloth slabs",
-   "says": "study: banded wall, arched niches with jars, dressed bench; ours: bare lumpy wall and bench",
+   "there": "lumpy bench, folded cloth, jar, basket",
+   "says": "study a smooth thick bench, arched niches with jars, banded wall; ours a crumpled faceted rock ledge",
    "score": 45
   },
   {
    "square": "B3",
    "shows": "domed clay oven with soot and live fire, wood store, niches with pots, herbs, sack, crate, bucket",
    "ours": [
-    5.9,
-    2.6,
-    8.1,
-    7.3
+    5.6,
+    3.8,
+    7.6,
+    7.9
    ],
    "render": 1,
-   "there": "clay oven with logs and hearth ledge",
-   "says": "ours good mass; faceted mouth, no soot, logs are plain cylinders, no flame, no stocked wall beside",
-   "score": 65
+   "there": "clay oven with fire and wood",
+   "says": "oven form good; broken jagged mouth edge, weak flame, pale flat wash with a drawn line on the floor before it",
+   "score": 62
   },
   {
    "square": "B4",
    "shows": "timber shelf on brackets with pots, knife rail, herbs, potter's wheel and ware",
    "ours": [
-    8.2,
-    4,
-    10,
-    6
+    7.7,
+    4.8,
+    9.9,
+    7.1
    ],
    "render": 1,
-   "there": "plank shelf with painted bowls, rail of flat tools",
-   "says": "shelf fair; tools are identical flat sticks and paddles, no herbs",
-   "score": 60
+   "there": "shelf of bowls, tool rail, table",
+   "says": "shelf good; tools are flat sticks with square plates, a shapeless white bone-like lump on the table, no herbs",
+   "score": 50
   },
   {
    "square": "C1",
    "shows": "bench foot with plaster fallen to show earth, wicker basket of clay, crate, herb bunches",
    "ours": [
-    1.6,
-    5.8,
-    3.6,
-    7.3
+    1.8,
+    6.2,
+    3.8,
+    7.9
    ],
    "render": 1,
-   "there": "bench foot, crate, pot, basket",
-   "says": "study: plaster fallen to earth at foot; ours: smooth, no break",
-   "score": 45
+   "there": "bench foot, box, jar, stool",
+   "says": "study plaster fallen to earth, filled baskets, herbs; ours dark, no break at the foot, empty",
+   "score": 55
   },
   {
    "square": "C2",
    "shows": "thick bench front with worn base, shallow basket, patterned reed mat with fringe",
    "ours": [
     1.8,
-    5.6,
-    3.7,
-    7.2
+    6.2,
+    3.8,
+    7.9
    ],
    "render": 1,
-   "there": "same bench front",
-   "says": "study: worn broken base; ours: none",
-   "score": 45
+   "there": "bench foot, box, jar, basket",
+   "says": "study worn base and grit; ours faceted bench front, no grit or rubble",
+   "score": 55
   },
   {
    "square": "C3",
    "shows": "two woven reed mats with patterned bands, fringes and wear; firewood stack",
    "ours": [
-    1.8,
-    8,
+    2,
+    8.3,
     7,
     10
    ],
    "render": 1,
-   "there": "two patterned mats",
-   "says": "ours: hard printed diamond pattern, no fringe, no wear; study mats soft, frayed, holed",
-   "score": 65
+   "there": "two woven mats",
+   "says": "patterns crisp; mats clean, flat, no fringe or wear, floor bare",
+   "score": 68
   },
   {
    "square": "C4",
    "shows": "heavy plank worktable with wheel, tools, pots, bowl and bucket beneath",
    "ours": [
-    8.1,
-    5.8,
+    7.7,
+    6.5,
     10,
-    9.5
+    10
    ],
    "render": 1,
-   "there": "plain table with a pale bone-like lump",
-   "says": "not counted: table and goods are the game's own plain stand-ins",
-   "score": null
+   "there": "table (game's), stool, tub",
+   "says": "table not judged; no potter's wheel, hand tools, half-made pots or shards",
+   "score": 45
   }
  ],
- "whole_sha": "e8917c6103ff06bb066278962778ba269ed94beae566a523a5a7573d017a50b6"
+ "whole_sha": "ef2af94ac155ff68231c48d7b9dcc3ec107552ebc5a1a5f7922be6de4634aac7"
 }

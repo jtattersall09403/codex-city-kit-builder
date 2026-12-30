@@ -5,26 +5,26 @@
   "lake-wall-6.jpg"
  ],
  "renders_sha": [
-  "60b272d07add346e7356f70b4eb75ff00d428bbce8dd0591c73cb593fd83ccc7"
+  "8dd208d9035fa2eed32efa47f78e14ef403dfd55f15cbf6b086efccc61d0fffe"
  ],
  "whole": {
-  "says": "study richer: deep reveals, lamp niches, made bed benches, cracked trowelled plaster; ours has smeared streaky plaster, grey stone-like blobs for arch and niche rims, a blank white window, a stretched left jamb and bare benches",
-  "score": 58
+  "says": "study is solid hand-laid plaster with a crisp red and white frieze; ours streaked smeared texture, shredded tan and grey patches at feet and niche edges, broken paint, white card window, dim floor level",
+  "score": 55
  },
  "squares": [
   {
    "square": "A1",
    "shows": "window reveal with reed blind under cracked plaster vault, painted band",
    "ours": [
-    7.2,
-    2.6,
-    9,
-    6.4
+    6.8,
+    2.0,
+    8.8,
+    6.0
    ],
    "render": 1,
-   "there": "window head with reed blind under vault and frieze",
-   "says": "study richer: rounded deep splayed head, soft edge, cracks; ours a pointed polygonal cut with faceted flat-shaded edge and a blind hanging loose in it",
-   "score": 55
+   "there": "window head and frieze over it",
+   "says": "study richer: soft cracked reveal and clean band; ours washed pink, facets, paint torn into flakes",
+   "score": 50
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.6
    ],
    "render": 1,
-   "there": "ceiling vault",
-   "says": "study richer: curved vault with form and fine cracks; ours a flat stretched streaked texture with smeared triangles and a stray striped patch",
-   "score": 48
+   "there": "vault plaster",
+   "says": "study richer: trowelled, cracked skin; ours one smeared directional streak texture with polygon folds",
+   "score": 55
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     2.8
    ],
    "render": 1,
-   "there": "vault running into the frieze",
-   "says": "study richer: clean curve to the hearth wall; ours streaked stretched texture, hard facet seams and a torn frieze end",
-   "score": 48
+   "there": "vault",
+   "says": "study richer: cracks and sweeps follow the curve; ours streaks and jagged seams",
+   "score": 55
   },
   {
    "square": "A4",
@@ -64,22 +64,22 @@
     2
    ],
    "render": 1,
-   "there": "vault and painted band",
-   "says": "study richer: continuous cracked plaster and band; ours the band is broken into offset stepped strips with mesh tears and blurred paint",
-   "score": 35
+   "there": "upper wall and paint band",
+   "says": "study richer: fine cracks, two clean lines; ours band broken into torn squares, black blot holes, triangle shards",
+   "score": 40
   },
   {
    "square": "B1",
    "shows": "deep splayed window, reed blind, jar on sill, painted wave frieze",
    "ours": [
-    6.6,
-    2,
-    8.8,
-    7.4
+    6.7,
+    3.8,
+    8.6,
+    7.8
    ],
    "render": 1,
-   "there": "window with blind, green jar on sill, frieze",
-   "says": "study richer: splayed lit reveal, wooden frame, view outside; ours a blank pure-white slab for a window, ragged pointed opening, blind cut short, small plain jar, blown-out flat plaster",
+   "there": "window with blind, jar, sill",
+   "says": "study richer: round timber jamb, fine reed, view, soft plaster; ours flat white card outside, faceted reveal, glossy green pot",
    "score": 45
   },
   {
@@ -92,9 +92,9 @@
     7.2
    ],
    "render": 1,
-   "there": "pegs with nets and herbs, lamp niche, table and stools",
-   "says": "study richer: full pegs, hat, baskets, cushions, jars in a lit recess; ours thin flat line nets, no baskets, niche rimmed in grey stone with ragged red flaps under it, dark murky wall, no seat cushions",
-   "score": 55
+   "there": "peg rails with nets, rope, herbs, niche, table",
+   "says": "study richer: baskets, hat, full hanging goods; ours thin and dim, wall blotched with hard-edged patches",
+   "score": 60
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.2
    ],
    "render": 1,
-   "there": "hooded hearth with pot, log store, bed niche",
-   "says": "study richer: broad rounded hood, hanging pot, real flames, lamp niche, ladle; ours a narrow lumpy spire hood, small pot, hardly any flame, grey slab jamb, a log stack loose on the floor, broken frieze",
-   "score": 58
+   "there": "hooded hearth, bed niche",
+   "says": "study richer: smooth moulded hood, clear fire shelf and log hole; ours hood reads as a root stump with white torn rim, niche grey ragged stone",
+   "score": 48
   },
   {
    "square": "B4",
@@ -120,23 +120,23 @@
     7
    ],
    "render": 1,
-   "there": "bed alcove",
-   "says": "study richer: smooth deep arch with inner lamp niche and unbroken frieze; ours a torn pointed slot with a grey stone jamb, no lamp niche, no lamp, frieze smeared up the pier",
+   "there": "tall bed niche",
+   "says": "study richer: deep rounded arch, lit inner niche, frieze; ours ragged grey slot with paper-like torn edges, no inner niche or lamp",
    "score": 35
   },
   {
    "square": "C1",
    "shows": "bench bed end with fringed reed mat, pillow, stained wall under window",
    "ours": [
-    0.9,
-    6,
-    3,
+    1.0,
+    6.2,
+    2.8,
     8.8
    ],
    "render": 1,
-   "there": "left bench with mat and folded cloth",
-   "says": "study richer: thick rounded bench, fringed mat, pillow, stain line; ours a lumpy smeared bench, near-black, small thin bundle, grey stone lumps poking into it",
-   "score": 42
+   "there": "bench with folded blankets on mat",
+   "says": "study richer: solid rounded clay bench; ours smeared dark face with flat tan torn patches",
+   "score": 35
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     9.4
    ],
    "render": 1,
-   "there": "left bench end with cloth and runner",
-   "says": "study richer: woven mat with fringe, folded blankets with weave, pillow, lit; ours runner is good in pattern but the bench is murky, faceted and nearly bare, cloth reads as a dark mass",
+   "there": "bench and runner",
+   "says": "runner as good; bench far poorer, torn tan patches, crushed dark",
    "score": 50
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "slip bucket, plasterer's board with float, floor",
-   "says": "study richer: bowl, two runners, cracked floor, spilled clay; ours bucket and float are good, but the clay is a smooth faceted mound, board is three loose planks, floor cracks faint drawn lines, no bowl",
-   "score": 70
+   "there": "board with float and clay, bucket",
+   "says": "study richer: cracked floor, bowl, clay spread; ours smooth rippled floor, clay a faceted lump",
+   "score": 65
   },
   {
    "square": "C4",
@@ -172,14 +172,14 @@
    "ours": [
     5.6,
     5.4,
-    7.8,
-    9
+    7.0,
+    8.6
    ],
    "render": 1,
-   "there": "right bed bench, pier, window sill",
-   "says": "study richer: mat, blankets, pillow, rounded stained pier; ours a smooth flat pad on a log frame, no blankets, jagged faceted bench faces, a grey strip stuck along the bench, stretched texture",
-   "score": 45
+   "there": "bed niche on bench, bucket edge",
+   "says": "study richer: solid pier and bench; ours shredded tan flakes over pier and bench, ragged niche jamb",
+   "score": 40
   }
  ],
- "whole_sha": "c0c7e0af4ce22fab18410e8b5f885f189ac401bd558e2702067ea33599253266"
+ "whole_sha": "78f39c0c6124e606d9f0c2c3df4bba5147fe702032fc6aa5d0da6a030e183d3b"
 }

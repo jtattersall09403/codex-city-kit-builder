@@ -5,11 +5,11 @@
   "lake-wall-7.jpg"
  ],
  "renders_sha": [
-  "5a581c7323b6b0fca9f70b40d82b6e2eb09d5cee5dd7472e0e7c8c1352384a5f"
+  "1b9706780a674651ac61e6a3d246749dcaf0c319c0d651e67e1280d376b1e649"
  ],
  "whole": {
-  "says": "plan, colours and drifts read; flatter and harder-edged: cut-out paint patches, broken door surrounds, stick-like roots and unsupported beams, a flat brick end wall, no roof light",
-  "score": 57
+  "says": "study is solid carved houses under a rough vault with a lit break; ours reads as torn patchwork plaster with stuck-on tubes, slats and poles, a brick end wall and no depth of roof or light",
+  "score": 55
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.8
    ],
    "render": 1,
-   "there": "near left wall, two-tone plaster, beam ends",
-   "says": "paint patches are flat hard-edged cut shapes with little relief, no hole or cobweb, beam ends plain faceted cylinders",
+   "there": "near left wall: beam ends over cream and red plaster",
+   "says": "study richer: deep folds, cracked clay and cobweb; ours flat cream skin, paint patches with hard ragged polygon edges, beam ends stuck on",
    "score": 55
   },
   {
@@ -36,9 +36,9 @@
     2.9
    ],
    "render": 1,
-   "there": "vault with a wattle grid, loose rods, two beams",
-   "says": "no roof break, daylight or fallen log; roots are bent bare rods hanging from nothing, beams cross the air unsupported, wattle one small grid floating off a smooth pink vault",
-   "score": 35
+   "there": "vault with beams, wattle and a pale log",
+   "says": "study far richer: roof break, roots, woven wattle, light; ours long straight stretched-texture poles, bare sticks floating clear of the vault, a white ribbed log",
+   "score": 40
   },
   {
    "square": "A3",
@@ -50,23 +50,23 @@
     3.4
    ],
    "render": 1,
-   "there": "upper house front, shutter, beam ends",
-   "says": "hard polygon paint seams and straight panel edges, shutter and timbers stuck on, no deep round hole, no vault wattle meeting it",
-   "score": 55
+   "there": "wall with shutter slats round a hole, beam ends",
+   "says": "study richer: moulded round hole and soft cracked plaster; ours loose flat slats framing a torn hole, flat triangle patches",
+   "score": 50
   },
   {
    "square": "A4",
    "shows": "broken plank shutter in moulded clay frame, cracked peeling plaster",
    "ours": [
-    7.8,
-    0.0,
-    9.9,
-    2.9
+    8.0,
+    0,
+    9.3,
+    2.0
    ],
    "render": 1,
-   "there": "shutter planks and beam ends on ochre wall",
-   "says": "shutter floats flat with no recess, frame or broken plank, a flat red patch behind; plaster smooth, few faint cracks",
-   "score": 45
+   "there": "plank shutter and beams",
+   "says": "study richer: shutter set deep in a moulded clay frame; ours a flat slat panel laid on the wall, faceted log ends",
+   "score": 40
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.0
    ],
    "render": 1,
-   "there": "left red wall with a house front and beam ends",
-   "says": "broad featureless red face with shading only, no spalls, deep cracks or cobwebs; paint bands are flat strips",
-   "score": 50
+   "there": "buttress and two door surrounds",
+   "says": "study richer: heavy cracked buttress, cobwebbed beam ends; ours surrounds as bulging white tubes with drips, broken patchwork, stubby pegs",
+   "score": 52
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "one narrow house front with door, round window, pot",
-   "says": "study has three fronts with niche, dado and bench; ours one narrow pinched front, flat patches, small plank pieces stuck on, smeared stripe decal",
-   "score": 50
+   "there": "house row with arched doors",
+   "says": "study richer: three clear fronts, niche, sill, beam rows, depth; ours one short crumbled patchwork front with no readable house line",
+   "score": 45
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     6.6
    ],
    "render": 1,
-   "there": "end tunnel with lamp, post, arched door, pots",
-   "says": "end is a flat brick wall in another material with no tunnel depth; post and braces lean unattached; door leaf is a red panel with loose flaps",
+   "there": "tunnel mouth, lamp, door, pots",
+   "says": "study richer: rounded glowing passage, torch, cobweb; ours flat brick wall as tunnel end, tiny square lamp, slats piled at the corner",
    "score": 55
   },
   {
@@ -120,9 +120,9 @@
     6.0
    ],
    "render": 1,
-   "there": "grey house with arched door and hole",
-   "says": "arch and beams hold up; red patches are sharp cut shapes with ragged slivers over the jamb, straight seam to the next wall, little cracking",
-   "score": 60
+   "there": "red and white wall with beam ends and arch",
+   "says": "study richer: knobbled cracked red clay in relief; ours smooth wavy smear, hard-edged white scraps over red, faceted corner",
+   "score": 52
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.3
    ],
    "render": 1,
-   "there": "painted triangles and hand marks, window ring",
-   "says": "small flat hand decals, painted band fades into overlapping panel seams, wall foot a jagged skirt, no buttress or jar",
-   "score": 55
+   "there": "left wall foot with painted triangles and hands",
+   "says": "paint present; study richer: rounded solid buttress with spall; ours flat ragged face full of holes, triangle flakes, surrounds hang short of the floor",
+   "score": 42
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.6
    ],
    "render": 1,
-   "there": "sand floor, shard pile, loose plank",
-   "says": "no bench or whole jars (puddle not counted); shards are flat folded cards, floor has a tiled scratch print and visible polygon patches",
-   "score": 55
+   "there": "sand floor, broken pot, plank",
+   "says": "study richer: drifts with ripples and cracks; ours lumpy faceted brown ground, a lone board, a shard heap that reads as dark scraps",
+   "score": 58
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     8.0
    ],
    "render": 1,
-   "there": "pots in drift beside a door",
-   "says": "pots good; door foot broken: gap under the surround, loose slab, jamb ends short of the floor, opening not dark",
+   "there": "door foot, pots in sand",
+   "says": "pots good; study richer in cracked sand; ours door jambs end above holes in the ground with loose blocks showing",
    "score": 55
   },
   {
@@ -176,10 +176,10 @@
     7.4
    ],
    "render": 1,
-   "there": "arched door surround with red slivers",
-   "says": "surround is two detached tubes with torn red flaps through them, opening is a flat red panel, no hand marks, stripes or niche beside it",
-   "score": 35
+   "there": "arched door surround and wall",
+   "says": "study richer: tapered moulded jamb, handprints, stripes, cracked red skin; ours white tube arch with red tabs stuck through, no paint, torn plaster",
+   "score": 42
   }
  ],
- "whole_sha": "0b22246610484be69ecee6463b059bfa76a603b25e5a959e2f40fd3c8176ccc5"
+ "whole_sha": "656ac61c4c8db74d2928829e713bda954d0a2056947a2468e19915a6991cb495"
 }

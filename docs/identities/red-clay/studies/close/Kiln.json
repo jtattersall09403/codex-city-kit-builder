@@ -5,10 +5,10 @@
   "potters-hill-7.jpg"
  ],
  "renders_sha": [
-  "05e3a16bed982ec581c912c13a0ac1c358670582208934f2cacd0ad97bc80170"
+  "848eb35dbcb1b2766563a6bf979ed2a044c01f0f15c0eb86acdcab61d6b82ad4"
  ],
  "whole": {
-  "says": "reads as a kiln room with coil ridges, bricked hole and shelves. Short: no soot, no run glaze, texture patch seams in the vault, no coals or fallen bricks, shard heap of folded card, faceted lantern",
+  "says": "study richer: coil ridges, soot, wet glaze, rubble, grit, coals; ours a smooth smeared orange shell, flat dark drip decals, crumpled shard heap",
   "score": 58
  },
  "squares": [
@@ -22,9 +22,9 @@
     3.4
    ],
    "render": 1,
-   "there": "vault over the dark arch",
-   "says": "study richer: soot gradient, slag scorch, deep cracks; ours pasted texture patches with hard edges, faceted arch mouth",
-   "score": 55
+   "there": "vault over arch",
+   "says": "no coil ridges or soot; smeared streaks, visible square texture seams, faceted arch lip",
+   "score": 45
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.8
    ],
    "render": 1,
-   "there": "vault with coil ridges and crack decals",
-   "says": "ridges are there; hard-edged square patch seams across them, flat one-tone, no soot or scorch",
-   "score": 55
+   "there": "smooth vault with hanging lamp",
+   "says": "study strong coil ridges and crack net; ours flat streaks and seams; lamp a crude two-tone ball with a flat disc",
+   "score": 35
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4.0
    ],
    "render": 1,
-   "there": "vault over the bricked hole",
-   "says": "study smooth sooted arch; ours a smeared stretched flap right over the hole, patch seams, no soot",
-   "score": 50
+   "there": "vault over bricked hole, dark stick",
+   "says": "no soot over the opening; triangular patch seams; a straight dark strip runs across the vault into the arch",
+   "score": 45
   },
   {
    "square": "A4",
@@ -64,23 +64,23 @@
     3.4
    ],
    "render": 1,
-   "there": "burnt-out pale wall, hanging lantern",
-   "says": "lamp washes the wall nearly white and flat; study has deep cracks, scorch and relief",
+   "there": "bare wall",
+   "says": "study deep cracks and relief; ours almost blank, faint lines, texture seams",
    "score": 40
   },
   {
    "square": "B1",
    "shows": "arch to stairs up to next chamber, run glaze on the jamb, ledge, pots",
    "ours": [
-    1.5,
-    2.1,
+    1.4,
+    2,
     3.5,
-    8.3
+    8
    ],
    "render": 1,
-   "there": "dark arch, log-edged steps, shelf beyond",
-   "says": "study richer: glazed jamb, lit stair climbing to the next chamber, pots; ours a black hole where no way up can be read",
-   "score": 35
+   "there": "arch to upper chamber, log-edged steps",
+   "says": "no flight of stairs climbing on, no glazed jamb; ledge face has flat drip stripes and torn edge",
+   "score": 50
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.7
    ],
    "render": 1,
-   "there": "shelf of pots against dark wall",
-   "says": "pots sound; study has wet run glaze with gloss and deep cracks; ours wall is faceted and blank",
+   "there": "wall, drips, shelf of pots",
+   "says": "shelf good; glaze is flat matt dark stripes like paint cut-outs, no gloss, run or cracks",
    "score": 45
   },
   {
@@ -106,37 +106,37 @@
     7.1
    ],
    "render": 1,
-   "there": "broken brick wall, rubble, shelf in front",
-   "says": "good; study break jagged with thicker irregular bricks and dripping glaze; ours break stepped square, shelf hides a third",
-   "score": 80
+   "there": "broken brick wall, fallen bricks",
+   "says": "close; hole edge is stair-stepped blocks, hole black, no broken thickness or dripping glaze beside",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "clay lamp on a ledge, run glaze, cracks, pots",
    "ours": [
-    7.5,
-    1.6,
+    7.7,
+    1.8,
     10,
-    5.2
+    6.2
    ],
    "render": 1,
-   "there": "faceted lantern on a rope with two hard shadows",
-   "says": "study far richer: clay lamp on a ledge, glazed cracked wall, pots; ours a faceted shell with a flat polygon for flame on a washed wall",
-   "score": 25
+   "there": "blank wall, drip stripes, a jug",
+   "says": "no lamp or ledge, no cracked glazed relief; wall blank with stencil drips",
+   "score": 20
   },
   {
    "square": "C1",
    "shows": "shelves of pots and bowls on stub props, stone steps, shards",
    "ours": [
-    1.6,
-    4.8,
+    1.7,
     4.9,
-    8.4
+    4.9,
+    8.6
    ],
    "render": 1,
-   "there": "shelf of pots by log-edged steps",
-   "says": "study shelves crowded, stacked bowls; ours sparser, bright clay, steps are slabs with a wood-grain log nose",
-   "score": 55
+   "there": "log-edged steps, shelf, shards",
+   "says": "steps read as two laid logs on flat slabs; shard heap folded card",
+   "score": 60
   },
   {
    "square": "C2",
@@ -148,23 +148,23 @@
     10
    ],
    "render": 1,
-   "there": "steps, floor with crack decals, green jar",
-   "says": "study grit, pebbles, small shards, worn stone steps; ours smooth floor skin",
+   "there": "floor, steps, jars",
+   "says": "floor smooth, no grit, pebbles or small shards",
    "score": 50
   },
   {
    "square": "C3",
    "shows": "floor with grit, shards, bricks fallen from the wall, coals in a low hole",
    "ours": [
-    3.7,
-    6.6,
+    3.6,
     6.7,
-    9.8
+    7,
+    10
    ],
    "render": 1,
-   "there": "heap of broken pot pieces on a mound",
-   "says": "study scattered flat shards, grit, fallen bricks, red coals; ours a pile of curled paper-thin folded card with black slits, no coals, no bricks",
-   "score": 35
+   "there": "heap of shards",
+   "says": "thin folded paper-like pieces with black slits piled in mid-floor; no flat shards, bricks or coals",
+   "score": 30
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.1
    ],
    "render": 1,
-   "there": "shelf of glazed pots",
-   "says": "study crowded varied rough pots and stacked bowls, coals; ours half empty, pale grooved shelf that reads as new wood, washed out, shiny glazed pots",
-   "score": 50
+   "there": "shelf stand with pots",
+   "says": "good form; shelves and props one bright pale orange wood-like sheet, fewer pots, no soot or wear; no coals beside",
+   "score": 65
   }
  ],
- "whole_sha": "5f15bf5676bf7f3cebd2e4b5f08904e5b85e21acb0a5bdf5eccbe2f7117e835f"
+ "whole_sha": "8e96f2df31aceb0e32379ff10b645e13a13124546d77d36acee504dc7c380673"
 }

@@ -28,17 +28,17 @@ def opening(s, at, a, w=1.5, h=2.3, deep=.62, frame=.24, trim=SLIP, tint=1., lea
     v = np.array([-o[1], o[0], 0]); s.m.quad(DARK, *[at-o*(deep+.03)+v*x+[0, 0, z] for x, z in ((-w*.62, -.1), (w*.62, -.1), (w*.62, h+.1), (-w*.62, h+.1))], None, .12); return r
 
 
-def rim(m, at, a, w, h, r=.07, mat=SLIP, tint=1., foot=False, seed=0):
-    """A fat coil of clay pressed round an opening and smoothed by hand: round-topped, w wide and h high from its foot at `at`, on a face that looks along a. foot: it goes under the sill too.
+def rim(m, at, a, w, h, r=.07, mat=SLIP, tint=1., foot=False, seed=0, down=.06):
+    """A fat coil of clay pressed round an opening and smoothed flat by hand: round-topped, w wide and h high from its foot at `at`, on a face that looks along a. foot: it goes under the sill too. down: how far its feet go into the ground.
     A round opening is one with w equal to h. It hides the cut edge of the wall, and gives it a thickness."""
     from lite import craft
     o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); at = np.asarray(at, float); W = w/2; g = np.random.default_rng(seed); up = np.array([0, 0, 1.])
     if abs(w-h) < 1e-6: P = [at+up*W+v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(0, math.tau, 19)]
-    else: P = [at-v*W-up*.06*(not foot)]+[at-v*W+up*z for z in np.linspace(.0, h-W, max(2, round((h-W)/.35)+1))]+[at+up*(h-W)-v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(.3, math.pi-.3, 8)]+[at+v*W+up*z for z in np.linspace(h-W, 0, max(2, round((h-W)/.35)+1))]+[at+v*W-up*.06*(not foot)]; P = P+[P[0]] if foot else P
+    else: P = [at-v*W-up*down*(not foot)]+[at-v*W+up*z for z in np.linspace(.0, h-W, max(2, round((h-W)/.35)+1))]+[at+up*(h-W)-v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(.3, math.pi-.3, 8)]+[at+v*W+up*z for z in np.linspace(h-W, 0, max(2, round((h-W)/.35)+1))]+[at+v*W-up*down*(not foot)]; P = P+[P[0]] if foot else P
     P = np.array(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
     if np.allclose(P[0], P[-1]): T[0] = T[-1] = (lambda q: q/np.linalg.norm(q))(T[0]+T[-1])
-    B = np.cross(T, o); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-9)[:, None]; A = np.linspace(-.3, math.pi+.3, 7); k = r*(1+.10*np.sin(np.arange(len(P))*1.7+g.uniform(0, 6))); k[-1] = k[0] if np.allclose(P[0], P[-1]) else k[-1]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    G = P[:, None]+(k[:, None]*np.cos(A))[..., None]*B[:, None]*1.15+(k[:, None]*np.sin(A))[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); i = len(P)//2; flip = np.cross(G[i, 4]-G[i, 3], G[i+1, 3]-G[i, 3]) @ (G[i, 3]-P[i]) < 0; m.grid(mat, G, UV, np.repeat((np.array([.62, .85, 1., 1.05, 1., .85, .62])*tint)[None], len(P), 0), True, flip=flip); del craft
+    B = np.cross(T, o); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-9)[:, None]; A = np.linspace(-.3, math.pi+.3, 9); ca, sa = np.sign(np.cos(A))*np.abs(np.cos(A))**.62*1.12, np.sign(np.sin(A))*np.abs(np.sin(A))**.72*.74; k = r*(1+.10*np.sin(np.arange(len(P))*1.7+g.uniform(0, 6))); k[-1] = k[0] if np.allclose(P[0], P[-1]) else k[-1]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    G = P[:, None]+(k[:, None]*ca)[..., None]*B[:, None]*1.15+(k[:, None]*sa)[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); i = len(P)//2; flip = np.cross(G[i, 5]-G[i, 4], G[i+1, 4]-G[i, 4]) @ (G[i, 4]-P[i]) < 0; m.grid(mat, G, UV, np.repeat((np.array([.60, .84, .97, 1.03, 1.05, 1.03, .97, .84, .60])*tint)[None], len(P), 0), True, flip=flip); del craft
 
 
 def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):

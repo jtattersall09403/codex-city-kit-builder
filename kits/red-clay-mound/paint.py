@@ -15,12 +15,12 @@ P = plaster.Plaster
 CLAYS = {
     'RcRed': P(base=(150, 91, 67), under=(126, 74, 55), washes=(((168, 111, 85), .30), ((126, 74, 56), .30)), beneath='mud', beneathcolour=(112, 54, 38), joint=(78, 40, 30), grain='clay_plaster', relief=.0024, trowel=.55, ribs=.0022, wave=.008, drift=.07, flaked=.006, fallen=.0, thick=.010, mends=.07, cracks=.22, seed=71),
     'RcOchre': P(base=(172, 140, 100), under=(150, 112, 76), washes=(((190, 160, 120), .24), ((166, 126, 84), .20)), beneath='mud', beneathcolour=(132, 96, 62), joint=(92, 66, 44), grain='clay_plaster', relief=.0022, trowel=.15, ribs=.0012, wave=.006, drift=.06, flaked=.008, fallen=.0, thick=.010, mends=.07, cracks=.25, seed=72),
-    'RcSlip': P(base=(226, 200, 156), under=(178, 118, 80), washes=(((234, 214, 178), .24), ((204, 168, 122), .22)), beneath='mud', beneathcolour=(166, 130, 100), joint=(120, 88, 66), grain='white_plaster_rough_01', relief=.0016, trowel=.3, brush=.4, wave=.006, drift=.05, flaked=.02, fallen=.002, thick=.006, mends=.05, cracks=.25, seed=73),
+    'RcSlip': P(base=(212, 182, 138), under=(178, 118, 80), washes=(((224, 200, 160), .24), ((190, 152, 108), .24)), beneath='mud', beneathcolour=(166, 130, 100), joint=(120, 88, 66), grain='white_plaster_rough_01', relief=.0016, trowel=.3, brush=.4, wave=.006, drift=.05, flaked=.02, fallen=.002, thick=.006, mends=.05, cracks=.25, seed=73),
     'RcTrodden': P(base=(116, 80, 60), under=(92, 60, 46), washes=(((138, 100, 76), .25), ((94, 62, 48), .25)), beneath='mud', beneathcolour=(92, 56, 42), joint=(64, 40, 32), grain='clay_plaster', relief=.0030, trowel=.1, wave=.010, drift=.08, flaked=.008, fallen=.0, mends=.10, cracks=.45, seed=74),
 }
 
 
-SWEPT = dict(RcRed=(.0085, 1.), RcOchre=(.0085, 1.), RcSlip=(.0065, .8), RcTrodden=(.0060, 1.3), RcCoil=(.0060, .9))          # how deep the hands went, and how wide
+SWEPT = dict(RcRed=(.0016, 1.), RcOchre=(.0016, 1.), RcSlip=(.0013, .8), RcTrodden=(.0014, 1.3), RcCoil=(.0020, .9))          # how deep the hands went, and how wide
 
 
 UNDER = dict(RcRed=(104, 56, 40), RcOchre=(124, 86, 58), RcSlip=(150, 116, 84), RcTrodden=(78, 50, 38), RcCoil=(84, 48, 38))          # what shows where the coat is off
@@ -42,10 +42,29 @@ def swept(c, h, s, seed, deep=.005, wide=1., n=2048, metres=4., spalls=0, under=
     straw = np.asarray(I.filter(ImageFilter.GaussianBlur(.6)), 'f4')/255; H = field.blur(H, 1.5); tone = field.blur(tone, 1.5); low = np.clip((tone-field.blur(tone, 40))*.8, -1.2, .45); c = c*(1+.24*low)[..., None]*(1+.05*np.clip(tone, -2, 1.2))[..., None]; c = c*(1-.55*straw[..., None])+plaster.lin((206, 176, 120))*(.55*straw*(c.mean(-1)/c.mean()))[..., None]
     if spalls:          # where a hand's breadth of the coat has come away: a dark broken lip, the rough earth of the wall in it, thin flakes loose about it
         F = field.noise(seed+11, 3, 34, 1.1, shape=(n, n)); G_ = field.noise(seed+12, 9, 420, 1.15, shape=(n, n)); Y, X = np.mgrid[0:n, 0:n]; Q = np.full((n, n), 9., 'f4')
-        for _ in range(spalls): x, y, r, k = *g.uniform(0, n, 2), g.uniform(.10, .26)*px, g.uniform(.6, 1.5); Q = np.minimum(Q, np.hypot(((X-x+n/2) % n-n/2)*k, ((Y-y+n/2) % n-n/2)/k)/r)
-        Q = Q+.42*F+.07*G_; gone, thin = field.ease(1-Q, -.02, .05), field.ease(1.38-Q, -.02, .05)*(1-field.ease(1-Q, -.02, .05)); lip = np.exp(-((Q-1.03)/.05)**2); rim = np.exp(-((Q-.93)/.07)**2)*(Q < 1); c = c*(1+.10*thin+.16*lip)[..., None]; c = c*(1-gone[..., None])+(plaster.lin(under)*(1+.30*G_+.16*F)[..., None])*gone[..., None]; c = c*(1-.55*rim)[..., None]; H = H+(-2.6*gone-.45*thin+.35*lip+.5*gone*G_)
+        for _ in range(spalls): x, y, r, k = *g.uniform(0, n, 2), g.uniform(.06, .17)*px, g.uniform(.6, 1.5); Q = np.minimum(Q, np.hypot(((X-x+n/2) % n-n/2)*k, ((Y-y+n/2) % n-n/2)/k)/r)
+        Q = Q+.42*F+.07*G_; gone, thin = field.ease(1-Q, -.02, .05), field.ease(1.38-Q, -.02, .05)*(1-field.ease(1-Q, -.02, .05)); lip = np.exp(-((Q-1.03)/.05)**2); rim = np.exp(-((Q-.93)/.07)**2)*(Q < 1); c = c*(1+.10*thin+.16*lip)[..., None]; c = c*(1-gone[..., None])+(plaster.lin(under)*(1.12+.16*np.clip(G_, -1.2, 1.5)+.12*F).clip(.7, 1.6)[..., None])*gone[..., None]; c = c*(1-.55*rim)[..., None]; H = H+(-2.6*gone-.45*thin+.35*lip+.5*gone*G_)
     return c.clip(0, 1).astype('f4'), (h+deep*H+.0012*straw).astype('f4'), s
 
+
+
+CRACKED = dict(RcRed=(.46, .42), RcOchre=(.46, .42), RcSlip=(.46, .36), RcTrodden=(.36, .7), RcCoil=(.42, .55))          # how far apart the cracks run, and how much of the wall they cross
+
+
+def cracked(c, h, seed, cell=.4, full=.5, n=2048, metres=4., under=(110, 70, 50)):
+    """A thick coat that has dried on its wall: it swells and dips by the palm, is pitted where grit and straw fell out, and has parted along long broken cracks that gape in places and
+    close to a hair in others, each with its lips curled up a little. Broad and soft first, fine and sharp second: that is what an eye reads as solid."""
+    from scipy.spatial import cKDTree
+    g = np.random.default_rng(seed); N = lambda k, a, b, e=1.: field.noise(seed*7+k, a, b, e, shape=(n, n)); px = n/metres
+    lump = field.blur(N(1, 5, 15), 6); lump /= lump.std(); dent = field.blur(N(2, 18, 46), 3); dent /= dent.std(); grit = N(3, 140, 700); fine = N(4, 60, 240)
+    k = max(3, round(metres/cell)); I, J = np.meshgrid(np.arange(k), np.arange(k)); Q = (np.stack((I.ravel(), J.ravel()), 1)+.5+g.uniform(-.46, .46, (k*k, 2)))*metres/k; tree = cKDTree(Q, boxsize=metres)
+    Y, X = np.mgrid[0:n, 0:n].astype('f4')/px; wx, wy = (.060*N(5+i, 2, 7)+.0065*N(7+i, 14, 50)+.0022*N(9+i, 60, 260) for i in (0, 1)); d = tree.query(np.stack(((X+wx) % metres, (Y+wy) % metres), -1).reshape(-1, 2), 2, workers=-1)[0]; e = ((d[:, 1]-d[:, 0])/2).reshape(n, n).astype('f4')
+    here = N(11, 2, 9)+.35*N(12, 10, 40); level = np.quantile(here, 1-full); gape = np.clip((here-level)/1.1, 0, 1)**.8*(1+.35*N(13, 12, 60)); wide = .0005+.0050*gape.clip(0, 1.3); on = here > level
+    cut = np.where(on, np.clip(1-e/wide, 0, 1), 0.); lip = np.where(on, np.exp(-((e-wide-.010)/.011)**2)*gape, 0.); foot = np.where(on, np.exp(-(e/(.012+.03*gape))**2), 0.)
+    pit = np.zeros((n, n), 'f4')
+    for _ in range(620):
+        x, y, r = *g.uniform(0, n, 2), g.choice((.004, .007, .013), p=(.55, .35, .10))*px*g.uniform(.7, 1.3); m = int(r*2.2)+2; A, B = np.meshgrid(np.arange(int(x)-m, int(x)+m), np.arange(int(y)-m, int(y)+m)); q = np.hypot(A-x, (B-y)*g.uniform(.7, 1.5))/r; pit[B % n, A % n] = np.maximum(pit[B % n, A % n], np.exp(-q**3)*g.uniform(.5, 1))
+    h = h+.0050*lump+.0022*dent+.00055*grit+.0006*fine-.0085*np.sqrt(cut)+.0024*lip-.0035*pit; tone = 1+.045*np.clip(dent, -2, 2)+.05*np.clip(lump, -2, 2)+.045*grit*.8+.05*fine*.6; c = c*tone[..., None]*(1+.10*lip-.16*foot-.30*pit)[..., None]; dark = np.clip(cut*1.6, 0, 1)*.88; return (c*(1-dark[..., None])+plaster.lin(under)*.22*dark[..., None]).clip(0, 1).astype('f4'), h.astype('f4')
 
 
 EDGED = 'RcTrodden', 'RcSlip', 'RcOchre', 'RcGlaze', 'RcRed', 'RcCoil', 'RcRed', 'RcCoil'          # uppermost first; glaze ends in long drips
@@ -56,7 +75,7 @@ def edges(n=2048):
     H8 = n//8; C, H, S, A = np.zeros((n//2, n, 3), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'); H8 = n//16; v = (np.arange(H8)/H8)[:, None]
     for i, k in enumerate(EDGED):
         c, h, s = (np.repeat(np.repeat(np.asarray(a), 2, 0), 2, 1) if np.ndim(a) else a for a in glazed(n//2)[:3]) if k == 'RcGlaze' else plaster.plaster(COILS if k == 'RcCoil' else CLAYS[k], n)[:3]; y = slice(300, 300+H8); f = lambda q, a, b, e=1.: field.noise(500+10*i+q, a, b, e, shape=(n, n))[y]          # noqa: B023
-        far = np.clip(.58+.15*f(1, 2, 14)[:1]+.10*f(2, 14, 60)[:1]+.05*f(3, 60, 260)[:1], .32, .93); far = np.clip(.40+.10*f(1, 3, 12)[:1]+.42*np.maximum(f(2, 26, 60)[:1], 0)**1.3, .2, .95) if k == 'RcGlaze' else far; near = np.clip(.13+.05*f(7, 4, 30)[:1]+.04*f(8, 30, 200)[:1], .02, .22); d = far-v+.10*f(4, 20, 120)+.05*f(5, 90, 420); flake = (f(6, 26, 90) > 1.25+1.6*np.clip(v-far, 0, 1)) & (v < far+.32) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97)*(v > near+.03*f(9, 60, 300)); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
+        far = np.clip(.60+.10*f(1, 2, 14)[:1]+.045*f(2, 14, 60)[:1]+.022*f(3, 60, 260)[:1], .36, .90); far = np.clip(.40+.10*f(1, 3, 12)[:1]+.42*np.maximum(f(2, 26, 60)[:1], 0)**1.3, .2, .95) if k == 'RcGlaze' else far; near = np.clip(.13+.05*f(7, 4, 30)[:1]+.04*f(8, 30, 200)[:1], .02, .22); d = far-v+.035*f(4, 20, 120)+.018*f(5, 90, 420); flake = (f(6, 40, 160) > 2.3+1.6*np.clip(v-far, 0, 1)) & (v < far+.12) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97)*(v > near+.03*f(9, 60, 300)); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
     half = lambda a: (a[:, ::2]+a[:, 1::2])/2          # square, as a sheet must be
     return half(C).clip(0, 1), half(H), half(S), 4., (half(A) > .4).astype('f4'), None
 
@@ -85,17 +104,17 @@ def coats(n=1024):
 
 def band(n=2048):
     """Eight friezes in white, ochre and soot, each half a metre high, painted with a chewed reed over the red wall, and worn off it again."""
-    c, h, s, m = plaster.plaster(CLAYS['RcRed'], n); c, h, s = swept(c, h, s, 300+sorted(SWEPT).index('RcRed'), *SWEPT['RcRed'], n, spalls=2, under=UNDER['RcRed']); H = n//8; px = n/4.; g = np.random.default_rng(91); M = {k: Image.new('L', (n, n), 0) for k in ('white', 'ochre', 'black')}; D = {k: ImageDraw.Draw(v) for k, v in M.items()}
+    c, h, s, m = plaster.plaster(CLAYS['RcRed'], n); c, h, s = swept(c, h, s, 300+sorted(SWEPT).index('RcRed'), *SWEPT['RcRed'], n, spalls=2, under=UNDER['RcRed']); c, h = cracked(c, h, 541, *CRACKED['RcRed'], n, under=UNDER['RcRed']); H = n//8; px = n/4.; g = np.random.default_rng(91); M = {k: Image.new('L', (n, n), 0) for k in ('white', 'ochre', 'black')}; D = {k: ImageDraw.Draw(v) for k, v in M.items()}
     def line(k, pts, w): D[k].line([(x*px, y*px) for x, y in pts], fill=255, width=max(2, int(w*px)), joint='curve')
     def poly(k, pts): D[k].polygon([((x+g.normal()*.004)*px, (y+g.normal()*.004)*px) for x, y in pts], fill=255)
     def dot(k, x, y, r, r2=None): D[k].ellipse([(x-r)*px, (y-(r2 or r))*px, (x+r)*px, (y+(r2 or r))*px], fill=255)
     X = np.linspace(-.1, 4.1, 260)
-    def rail(y0, k='white', w=.022): [line(k, [(x, y0+v+.004*np.sin(x*math_tau*2+v*30)) for x in X], w) for v in (.035, .465)]
+    def rail(y0, k='white', w=.032): [line(k, [(x, y0+v+.004*np.sin(x*math_tau*2+v*30)) for x in X], w) for v in (.062, .452)]
     math_tau = 2*np.pi
     for i, name in enumerate(ROWS):
         y = i*.5
         if name == 'steps':
-            rail(y); [line('ochre', [(x, y+v+.004*np.sin(x*math_tau)) for x in X], .016) for v in (.035, .465)]
+            rail(y); [line('ochre', [(x, y+v+.004*np.sin(x*math_tau)) for x in X], .018) for v in (.030, .482)]
             for x in np.arange(0, 4, .5):
                 if round(x*2) % 2 == 0: poly('white', [(x+a, y+b) for a, b in ((.02, .42), (.02, .32), (.10, .32), (.10, .22), (.18, .22), (.18, .10), (.27, .10), (.27, .22), (.35, .22), (.35, .32), (.43, .32), (.43, .42))]); poly('black', [(x+a, y+b) for a, b in ((.13, .42), (.13, .33), (.19, .33), (.19, .25), (.26, .25), (.26, .33), (.32, .33), (.32, .42))])
                 else: T = np.linspace(0, 1, 40); q = [(x+.25+(.03+.14*t)*np.cos(-2.2+t*9.6), y+.24+(.03+.14*t)*np.sin(-2.2+t*9.6)) for t in T]; [line('white', q[n:n+3], .020+.026*T[n]) for n in range(37)]; line('white', [q[-1], (x+.44, y+.40), (x+.50, y+.42)], .040); dot('ochre', x+.25, y+.24, .022, .022)
@@ -170,7 +189,9 @@ def ground(n=2048):
 
 def one(a):
     out, k = a; r = list(MAKE[k]()); r += [None]*(6-len(r)); c, h, s, m, al, g = r
-    if k in SWEPT: c, h, s = swept(c, h, s, 300+sorted(SWEPT).index(k), *SWEPT[k], len(c), spalls=SPALLS[k], under=UNDER[k])
+    if k in SWEPT: c, h, s = swept(c, h, s, 300+sorted(SWEPT).index(k), *SWEPT[k], len(c), spalls=SPALLS[k], under=UNDER[k]); c, h = cracked(c, h, 500+sorted(SWEPT).index(k), *CRACKED[k], len(c), under=UNDER[k])
+    if k == 'RcCoil':          # a kiln is raised coil on coil, and inside nobody smooths them quite away
+        n = len(c); y = np.arange(n)[:, None]/n*4; w = y+.022*field.noise(931, 2, 7, shape=(n, n))+.006*field.noise(932, 8, 30, shape=(n, n)); q = (w/(4/34)) % 1; full = np.clip(.62+.45*field.noise(933, 2, 8, shape=(n, n)), .12, 1); r_ = (4*q*(1-q))**.55; h = (h+.0095*full*r_).astype('f4'); c = (c*(1-.42*full*np.exp(-(np.minimum(q, 1-q)/.10)**2)+.06*full*(r_-.7))[..., None]).clip(0, 1).astype('f4')
     field.save(out, k, c, h, s, m, alpha=al, glow=g); (Path(out)/f'{k}.png').write_bytes((Path(out)/f'{k}_d.png').read_bytes()); return k
 
 
