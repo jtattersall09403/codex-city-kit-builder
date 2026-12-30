@@ -1,0 +1,269 @@
+"""Brick vaults on stone piers: the bay, its four sides, its floor. One bay is 4.2 m square and 4.2 m to the next floor.
+
+Every maker gives a Mesh. A side stands along x at y = 0 with the bay to its south (-y), its face looking south; a bay's own pieces have
+their middle at the bay's middle. Turn a side by quarters for the other three. `wear` runs from 0 (kept) to 1 (failing).
+"""
+import math
+import numpy as np
+from looks import BAY, B, F, I, W                                                  # noqa: F401
+from lite import craft, cover, hollow, ironwork
+from lite.mesh import Mesh, Face
+
+H, HALF, SPRING, RISE = BAY, BAY/2, 2.1, 1.5                        # floor to floor; half a bay; where the arches start; how high they rise
+PIER, RIB, FACE = .36, .30, .17                                     # half a pier; half an arch's width; how far a wall's face lies in from the bay's edge
+IN_A, IN_B = HALF-PIER-.02, RISE-.26                                # the arch's own opening: half its span, its rise
+
+
+def rnd(*k): return np.random.default_rng(abs(hash(k)) % 2**32 if not all(isinstance(q, int) for q in k) else list(map(abs, k)))
+def arc(a, b, n=12, t0=0., t1=math.pi): t = np.linspace(t0, t1, n+1); return np.column_stack((a*np.cos(t), SPRING+b*np.sin(t)))
+
+
+def block(m, c, size, mat='iwstone', arris=.025, yaw=0., col=1., skip='b', jag=0., seed=0):
+    """A dressed stone standing on c, its upright edges and its top edge taken off."""
+    w, d, h = size; a = min(arris, .3*min(size)); g = np.random.default_rng(abs(int(seed))); co, si = math.cos(yaw), math.sin(yaw); c = np.asarray(c, float)
+    ring = lambda q, z: [(x+(g.uniform(-jag, jag) if jag else 0), y+(g.uniform(-jag, jag) if jag else 0), z) for x, y in ((-w/2+a+q, -d/2+q), (w/2-a-q, -d/2+q), (w/2-q, -d/2+a+q), (w/2-q, d/2-a-q), (w/2-a-q, d/2-q), (-w/2+a+q, d/2-q), (-w/2+q, d/2-a-q), (-w/2+q, -d/2+a+q))]
+    R = [np.array(ring(0, 0)), np.array(ring(0, h-a)), np.array(ring(a, h))]; T = lambda P: np.column_stack((P[:, 0]*co-P[:, 1]*si, P[:, 0]*si+P[:, 1]*co, P[:, 2]))+c; u0 = g.uniform(0, 1)
+    k = BAY; per = np.r_[0, np.cumsum([math.dist(R[0][i], R[0][(i+1) % 8]) for i in range(8)])]/k+u0
+    for j in range(2):
+        A, Z = T(R[j]), T(R[j+1])
+        for i in range(8):
+            n = (i+1) % 8
+            m.quad(mat, A[i], A[n], Z[n], Z[i], [(per[i], A[i][2]/k), (per[i+1], A[n][2]/k), (per[i+1], Z[n][2]/k+.004*j), (per[i], Z[i][2]/k+.004*j)], np.asarray(col)*(1. if j == 0 else 1.12))
+    if 't' not in skip: m.poly(mat, T(R[2]), None, np.asarray(col)*1.05)
+    if 'b' not in skip: m.poly(mat, T(R[0])[::-1], None, col)
+    return m
+
+
+def pier(high=SPRING, foot=True, seed=0, wear=.3):
+    """The stone post at a bay's corner, with its foot and the stone the arches start from."""
+    m = Mesh(); p = 2*PIER
+    if foot: block(m, (0, 0, 0), (p+.16, p+.16, .26), arris=.05, seed=seed); block(m, (0, 0, .26), (p+.07, p+.07, .10), arris=.035, seed=seed+1)
+    z = .36 if foot else 0.
+    block(m, (0, 0, z), (p, p, high-.20-z), arris=.035, seed=seed+2, skip='bt', col=(.94, .95, .93)); block(m, (0, 0, high-.20), (p+.10, p+.10, .08), arris=.03, seed=seed+3, skip=''); block(m, (0, 0, high-.12), (p+.20, p+.20, .12), arris=.04, seed=seed+4, skip='')
+    m.solid((0, 0, high/2), (p, p, high)); return m
+
+
+def rib(seed=0, wear=.3, lost=0):
+    """The arch between two piers, stone by stone. lost: this many of its stones have dropped out of its crown."""
+    m = Mesh(); g = np.random.default_rng(seed+50); n = 13; t = np.linspace(0, math.pi, n+1); gone = set(range(n//2-lost//2, n//2-lost//2+lost))
+    A = lambda q, a, b: (a*math.cos(q), SPRING+b*math.sin(q))
+    for i in range(n):
+        if i in gone: continue
+        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.014, .010)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.80, 1.08)*np.array([1., .99, .96]); e = .006
+        q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .03
+        m.quad('iwstone', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
+        s = lambda P, q: (P[0]+a*math.cos(q), P[1]+a*math.sin(q))
+        for y, f in ((-w, 1), (w, -1)):
+            S0, S1 = s(I0, q0), s(I1, q1); Q = [(I0[0], y+a*f, I0[1]), (S0[0], y, S0[1]), (S1[0], y, S1[1]), (I1[0], y+a*f, I1[1])]; R = [(S0[0], y, S0[1]), (O0[0], y, O0[1]), (O1[0], y, O1[1]), (S1[0], y, S1[1])]
+            for P, cc in ((Q, 1.12), (R, .96)):
+                P = P if f > 0 else P[::-1]; uv = [(p[0]/k+u, p[2]/k+v) for p in P]; m.quad('iwstone', *P, uv, c*cc)
+    for i in range(n):                                                   # the mortar behind the joints
+        if i in gone: continue
+        I0, I1, O0, O1 = A(t[i], IN_A+.035, IN_B+.035), A(t[i+1], IN_A+.035, IN_B+.035), A(t[i], HALF, RISE+.1), A(t[i+1], HALF, RISE+.1); w = RIB-.03
+        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .22); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .22); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .22)
+    if gone:                                                            # the raw ends beside the gap
+        for i, s in ((min(gone), 1), (max(gone)+1, -1)):
+            P = [(*A(t[i], a, b), ) for a, b in ((IN_A, IN_B), (HALF, RISE+.16))]; q = [(P[0][0], -RIB, P[0][1]), (P[1][0], -RIB, P[1][1]), (P[1][0], RIB, P[1][1]), (P[0][0], RIB, P[0][1])]; m.quad('iwstone', *(q if s < 0 else q[::-1]), None, .6)
+    for q0, q1 in ((0, .9), (.9, math.pi-.9), (math.pi-.9, math.pi)):
+        if gone and q0 == .9: continue
+        m.hull([(*(lambda p: (p[0], y, p[1]))(A(q, a, b)),) for q in (q0, q1) for a, b in ((IN_A, IN_B), (HALF, RISE+.3)) for y in (-RIB, RIB)])
+    return m
+
+
+def hole(seed, r, at=(0, 0), n=15, rag=.35):
+    """A ragged ring, for a place where brick has come away."""
+    g = np.random.default_rng(abs(seed)+9); t = np.linspace(0, math.tau, n, endpoint=False); q = r*(1+g.uniform(-rag, rag, n)); return np.column_stack((at[0]+q*np.cos(t), at[1]+q*np.sin(t)))
+
+
+def cap(seed=0, wear=.3, broken=0.):
+    """The groined brick vault over one bay. broken: the radius of the hole that earth and roots have come through."""
+    m = Mesh(); X = np.linspace(0, 1, 8)**.85*HALF; A = np.linspace(-1, 1, 15); T = np.sin(A*math.pi/2); y_of = lambda x, t: x*t; Z = lambda y: SPRING+RISE*np.sqrt(np.clip(1-(y/HALF)**2, 0, 1)); g = np.random.default_rng(seed); at = g.uniform(-.45, .45, 2)
+    F_ = lambda y: np.interp(y, *(lambda s: (s, np.r_[0, np.cumsum(np.hypot(np.diff(s), np.diff(Z(s))))]))(np.linspace(-HALF, HALF, 161)))
+    for i in range(4):
+        x = X[1 if broken else 0:, None]*np.ones(15); y = x*T; P = np.stack((x, y, Z(y)), -1); U = np.stack((x/BAY, F_(y)/BAY), -1); damp = 1-.30*np.clip((SPRING+.7-P[..., 2])/.7, 0, 1)-.12*(np.abs(T) > .97)
+        c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][i]; P = np.stack((P[..., 0]*c-P[..., 1]*s, P[..., 0]*s+P[..., 1]*c, P[..., 2]), -1)
+        if broken:
+            d = np.hypot(P[..., 0]-at[0], P[..., 1]-at[1]); h = broken*(1+.28*np.sin(5*np.arctan2(P[..., 1]-at[1], P[..., 0]-at[0])+seed)); keep = d > h; r, k = d.shape
+            for a in range(r-1):
+                for b in range(k-1):
+                    q = [(a, b), (a+1, b), (a+1, b+1), (a, b+1)]
+                    if sum(keep[v] for v in q) >= 3: m.quad('iwbrick', *[P[v] for v in q[::-1]], [U[v] for v in q[::-1]], np.array([damp[v] for v in q[::-1]]))
+        else: m.grid('iwbrick', P, U, damp, True)
+    if broken:
+        cx, cy = at; top = SPRING+RISE
+        f = lambda Q: hollow.ball(Q, (cx, cy, top-.15), (broken*1.62, broken*1.62, 1.15)); hollow.skin(m, 'iwearth', f, (cx-2.2, cy-2.2, top-.78), (cx+2.2, cy+2.2, top+1.2), .24, .16, .9, seed, tris=420, col=(.8, .74, .66))
+    for i in range(4):
+        q = i*math.pi/2; R = lambda x, y, z: (x*math.cos(q)-y*math.sin(q), x*math.sin(q)+y*math.cos(q), z)
+        m.hull([R(x, y, z) for x in (-HALF, HALF) for y, z in ((-HALF, SPRING), (-HALF, H), (-HALF+.25, SPRING+.75), (-HALF+.25, H))]) if i % 2 == 0 else None
+    m.solid((0, 0, SPRING+RISE+.25), (BAY, BAY, .3)); return m
+
+
+def face(kind='wall', seed=0, wear=.3):
+    """A bay's side, shut: stone foot, brick, a string of stone at the springing, brick in the head of the arch. kinds: wall, plain, niche, window, break, door, drain, portal, bricked."""
+    m = Mesh(); g = np.random.default_rng(seed+11); y = -FACE; hw = HALF
+    if kind == 'plain':                                                 # no vault over it: brick from the foot to the next floor
+        m.poly('iwbrick', [(-hw, y, .52), (hw, y, .52), (hw, y, H), (-hw, y, H)], [(0, .52/BAY), (1, .52/BAY), (1, 1), (0, 1)], .92); block(m, (0, y+.02, 0), (BAY, .20, .52), arris=.03, seed=seed, col=.8); m.solid((0, .02, H/2), (BAY, .30, H)); return m
+    E = [(x, z) for x, z in arc(HALF, RISE, 12)]; k = BAY; soil = .74+.1*g.random()
+    def flat(mat, pts, holes=(), yy=y, col=1.):
+        P = np.array([(x, yy, z) for x, z in pts]); m.poly(mat, P, [(x/k+.5, z/k) for x, z in [*pts, *[q for h in holes for q in h]]], col, [np.array([(x, yy, z) for x, z in h]) for h in holes])
+    def rim(ring, deep, mat='iwstone', col=.7, shut=False):
+        n = len(ring); R = np.asarray(ring); s = np.sum(R[:, 0]*np.roll(R[:, 1], -1)-np.roll(R[:, 0], -1)*R[:, 1]) > 0; R = R if s else R[::-1]
+        for i in range(n):
+            a, b = R[i], R[(i+1) % n]; L = math.dist(a, b); m.quad(mat, (a[0], y, a[1]), (b[0], y, b[1]), (b[0], y+deep, b[1]), (a[0], y+deep, a[1]), [(0, 0), (L/k, 0), (L/k, deep/k), (0, deep/k)], col)
+    lost = []; cut = None
+    if kind == 'niche': cut = [(-.55, .75), (.55, .75), *[(.55*math.cos(t), 1.45+.42*math.sin(t)) for t in np.linspace(0, math.pi, 8)]]
+    if kind == 'window': cut = [(-.24, 2.30), (.24, 2.30), *[(.24*math.cos(t), 2.92+.20*math.sin(t)) for t in np.linspace(0, math.pi, 6)]]
+    if kind == 'break': cut = hole(seed, .82, (g.uniform(-.3, .3), 1.35), 17, .30).tolist()
+    way = dict(door=(.62, 1.55, .62), drain=(.55, .42, .40), portal=(1.42, 2.32, .0), bricked=(1.2, 1.5, .9)).get(kind)             # half width, straight height, rise of the head
+    foot, mid = .52, SPRING-.10
+    if way:
+        w, s, r = way; head = [(w*math.cos(t), s+r*math.sin(t)) for t in np.linspace(0, math.pi, 9)] if r else [(w, s), (-w, s)]; o = [(w, 0), *head, (-w, 0)]
+        out = [(-hw, 0), *o[::-1], (hw, 0), *E]; flat('iwbrick', out, (), y, 1.); a = .20
+        if kind != 'portal':                                            # its stone frame, block by block
+            ring = [(w, 0), (w, s*.36), (w, s*.70), *head, (-w, s*.70), (-w, s*.36), (-w, 0)]; cen = (0, s)
+            for i in range(len(ring)-1):
+                p, q = ring[i], ring[i+1]; b = a*(1.22 if i % 2 else .92); far = lambda v: (v[0]+b*(1 if v[0] > 0 else -1), v[1]) if v[1] < s else (v[0]+b*v[0]/max(w, .1), v[1]+b*(v[1]-s)/max(r, .1)+(b if abs(v[0]) < .02 else 0)*0)
+                P, Q = far(p), far(q); yy = y-.07-g.uniform(0, .015); c = g.uniform(.82, 1.08); uv = lambda *v: [(t[0]/k+i*.13, t[1]/k) for t in v]
+                m.quad('iwstone', (p[0], yy, p[1]), (P[0], yy, P[1]), (Q[0], yy, Q[1]), (q[0], yy, q[1]), uv(p, P, Q, q), c)
+                m.quad('iwstone', (P[0], yy, P[1]), (P[0], y+.01, P[1]), (Q[0], y+.01, Q[1]), (Q[0], yy, Q[1]), None, .8); m.quad('iwstone', (q[0], yy, q[1]), (q[0], .20, q[1]), (p[0], .20, p[1]), (p[0], yy, p[1]), [(0, 0), (.12, 0), (.12, .1), (0, .1)], .72)
+                if i in (0, len(ring)-2): pass
+            for i in range(len(ring)-1): pass
+    else: flat('iwbrick', [(-hw, foot), (hw, foot), *E], [cut] if cut is not None else ())
+    if cut is not None and kind != 'break':
+        rim(cut, .34 if kind == 'niche' else .30)
+        if kind == 'niche': P = [(x, z) for x, z in cut]; flat('iwbrick', P, (), y+.34, .55); m.box('iwstone', (0, y+.12, .66), (1.34, .44, .09), 0, .98)
+        else:
+            flat('iwglass', cut, (), y+.30, 1.); [m.beam('iwmetal', (x, y+.13, 2.28), (x, y+.13, 3.10), .025, .025, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.12, 0, .12)]; m.box('iwstone', (0, y-.02, 2.19), (.70, .16, .11), 0, 1.)
+    if kind == 'break':
+        rim(cut, .16, 'iwbrick', .5); c = np.mean(cut, 0); V = lambda Q: hollow.ball(Q, (c[0], y+.1, c[1]), (1.12, .95, 1.12)); hollow.skin(m, 'iwearth', V, (c[0]-1.5, y+.15, c[1]-1.4), (c[0]+1.5, y+1.3, c[1]+1.4), .22, .18, .8, seed, tris=360, col=(.72, .66, .58), open_='')
+    for x0, x1 in ([(-hw, hw)] if not way else [(-hw, -way[0]-(.2 if kind != 'portal' else 0)), (way[0]+(.2 if kind != 'portal' else 0), hw)]):              # the foot stands out, the string above it too
+        if x1-x0 > .06: L = x1-x0; block(m, ((x0+x1)/2, y+.02, 0), (L, .20, foot), arris=.03, seed=seed, col=soil)
+    if kind != 'portal':
+        for x0, x1 in ([(-hw, hw)] if not way or way[1]+way[2] < mid-.1 else [(-hw, -way[0]-.05), (way[0]+.05, hw)]): block(m, ((x0+x1)/2, y+.03, mid), (x1-x0, .22, .11), arris=.025, seed=seed+2, skip='')
+    if not way: m.solid((0, .02, H/2), (BAY, .30, H))
+    else: w = way[0]; [m.solid((s*(w+hw)/2, .02, H/2), (hw-w, .30, H)) for s in (-1, 1)]; z = way[1]+way[2]*.8; m.solid((0, .02, (z+H)/2), (2*w, .30, H-z))
+    return m
+
+
+def bricked(seed=0, broken=True):
+    """New brick that shuts an old way, in the opening of `face('bricked')`; broken: something came through it from the far side."""
+    m = Mesh(); w, s, r = 1.2, 1.5, .9; O = [(w, 0), *[(w*math.cos(t), s+r*math.sin(t)) for t in np.linspace(0, math.pi, 10)], (-w, 0)]; k = BAY*.93; y = -.02; g = np.random.default_rng(seed); h = hole(seed+3, .66, (.12, 1.02), 19, .26); fresh = (1.18, 1.02, .92)
+    for yy, f in ((y, 1), (y+.24, -1)):
+        P = np.array([(x, yy, z) for x, z in O]); q = np.array([(x, yy, z) for x, z in h]); m.poly('iwbrick', P if f > 0 else P[::-1], [(x/k+.3, z/k) for x, z in [*(O if f > 0 else O[::-1]), *(h if broken else [])]], fresh, [q] if broken else ())
+    if broken:
+        n = len(h)
+        for i in range(n): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.24, a[1]), (b[0], y+.24, b[1]), None, .7)
+        for i in range(26): p = np.array([g.normal(.1, .55), -.35-abs(g.normal(0, .4)), 0]); m.box('iwbrick', p, (.21, .10, .07), g.uniform(0, 3), g.uniform(.7, 1.2), skip='b')
+        m.solid((0, .1, .18), (2.4, .25, .36)); [m.solid((q*.98, .1, 1.1), (.44, .25, 2.2)) for q in (-1, 1)]
+    else: m.solid((0, .1, 1.2), (2.4, .25, 2.4))
+    return m
+
+
+def floor(seed=0, wear=.3, sunk=0.):
+    """The flags of a bay. sunk: how deep its middle has settled."""
+    m = Mesh(); n = 8; q = np.linspace(-HALF, HALF, n+1); X, Y = np.meshgrid(q, q); r = np.cos(X/HALF*math.pi/2)*np.cos(Y/HALF*math.pi/2); g = np.random.default_rng(seed); Z = -sunk*r+wear*.03*r*g.uniform(-1, 1, X.shape)
+    m.grid('iwflag', np.stack((X, Y, Z), -1), np.stack((X, Y), -1)/BAY, .92-.25*np.clip(-Z/.12, 0, 1), True); m.solid((0, 0, -.15-sunk*.5), (BAY, BAY, .3)); return m
+
+
+def edge(seed=0, rail=True, gap=None, wear=.3, w=BAY):
+    """Where a floor ends at a drop: a kerb of stone on the arch below, brick under it down to the arch's back, and an iron rail. The drop lies to the south."""
+    m = Mesh(); g = np.random.default_rng(seed); x = -w/2; k = BAY
+    while x < w/2-.05: L = min(g.uniform(.6, 1.05), w/2-x); L = w/2-x if w/2-x-L < .3 else L; block(m, (x+L/2, -RIB+.20, -.16), (L-.012, .48, .24+g.uniform(-.008, .008)), arris=.03, seed=int(g.integers(999)), col=g.uniform(.86, 1.06), skip=''); x += L
+    E = [(q[0], q[1]-H) for q in arc(HALF, RISE+.1, 12)]; P = [(w/2, -.16), (-w/2, -.16), *[e for e in E[::-1]]]
+    if w == BAY: m.poly('iwbrick', np.array([(a, -RIB+.02, b) for a, b in P]), [(a/k+.5, b/k) for a, b in P], .8); m.solid((0, -RIB+.2, -.2), (w, .5, .4))
+    if rail:
+        y = -RIB+.12; r = lambda a, b, d=.035: m.beam('iwmetal', a, b, d, d, uvrow=(I.v('bar', 0), I.v('bar', 1)), ends=True); S = [(-w/2, w/2)] if gap is None else [(-w/2, gap[0]), (gap[1], w/2)]
+        for a, b in S:
+            if b-a < .2: continue
+            n = max(1, round((b-a)/.19)); lean = wear*g.uniform(-.06, .06); top = lambda t: (a+(b-a)*t, y+lean*math.sin(t*3), 1.08+wear*.03*math.sin(5*t+seed))
+            for i in range(4): r(top(i/4), top((i+1)/4), .045); r((a+(b-a)*i/4, y, .22), (a+(b-a)*(i+1)/4, y, .22), .03)
+            for i in range(n+1):
+                if g.random() < wear*.12 and 0 < i < n: continue
+                t = i/n; big = i in (0, n) or i % 7 == 0; p = top(t); r((p[0], y, .06), p, .045 if big else .020)
+            m.solid(((a+b)/2, y, .55), (b-a, .10, 1.1))
+    return m
+
+
+def grille(seed=0, state='shut', wear=.4):
+    """The front of a cell: bars from the floor to the arch with a gate in them. state: shut, open, torn (bars bent out and a gap to climb through), bare (no gate: the leaf is hung as a door of its own)."""
+    m = Mesh(); g = np.random.default_rng(seed); v = lambda r: (I.v(r, 0), I.v(r, 1)); bar = lambda a, b, w=.026, t=None: m.beam('iwmetal', a, b, w, t or w, uvrow=v('bar')); top = lambda x: SPRING+IN_B*math.sqrt(max(0, 1-(x/IN_A)**2)); hw = IN_A; G = (.10, 1.06); hg = 2.02
+    n = round(2*hw/.135)
+    for i in range(n+1):
+        x = -hw+2*hw*i/n
+        if G[0]+.02 < x < G[1]-.02: bar((x, 0, hg+.03), (x, 0, top(x))); continue
+        if state == 'torn' and -1.0 < x < -.35:
+            s = 1 if x > -.68 else -1; P = [(x, 0, 0), (x+s*.05, -.02, .5), (x+s*.20, -.10, 1.05), (x+s*.07, -.03, 1.6), (x, 0, top(x))]; [bar(a, b) for a, b in zip(P, P[1:])]; continue
+        bar((x, 0, 0), (x, 0, top(x)))
+    for z in (.10, 1.08, hg, 2.62):
+        w = hw*math.sqrt(max(0, 1-((max(z, SPRING)-SPRING)/IN_B)**2)); S = [(-w, w)] if z >= hg else [(-w, G[0]), (G[1], w)]
+        for a, b in S:
+            if state == 'torn' and z == 1.08 and a < -.3: continue
+            m.beam('iwmetal', (a, 0, z), (b, 0, z), .016, .06, uvrow=v('strap'))
+    for x in G: bar((x, 0, 0), (x, 0, hg), .05)
+    if state != 'bare': gate = leaf_bars(G[1]-G[0]-.06, hg-.10); m.add(gate, (G[0]+.03, 0, .04), dict(shut=0., open=-1.9, torn=-.5)[state])
+    if state == 'torn': m.solid((-1.45, 0, 1.1), (.55, .08, 2.2)); m.solid((-.1, 0, 1.1), (.4, .08, 2.2))
+    else: m.solid(((-hw+G[0])/2, 0, 1.4), (hw+G[0], .08, 2.8))
+    m.solid(((G[1]+hw)/2, 0, 1.4), (hw-G[1], .08, 2.8)); m.solid((.58, 0, 2.6), (.96, .08, 1.1))
+    if state == 'shut': m.solid((.58, 0, 1.), (.96, .08, 2.))
+    return m
+
+
+def leaf_bars(w=.90, h=1.92):
+    """A barred gate, hung at x = 0."""
+    m = Mesh(); v = lambda r: (I.v(r, 0), I.v(r, 1)); f = lambda a, b, t=.04: m.beam('iwmetal', a, b, t, t, uvrow=v('bar'), ends=True)
+    for z in (0, h*.5, h): f((0, 0, z), (w, 0, z), .05 if z else .06)
+    for i in range(7): f((w*i/6, 0, 0), (w*i/6, 0, h), .05 if i in (0, 6) else .024)
+    m.box('iwmetal', (w-.10, 0, h*.5-.13), (.17, .07, .26), 0, 1., uv=[(0, 1-.0), (.3, 1.), (.3, .8), (0, .8)])
+    for z in (h*.14, h*.86): craft.pin(m, (-.03, 0, z-.06), (-.03, 0, z+.06), .024, I, 'bar')
+    return m
+
+
+def leaf_wood(w=1.18, h=2.08, head=.60, straps=3, seed=0, thick=.075):
+    """A door of three thicknesses of oak bound with iron, hung at x = 0, its round head cut to the arch. It looks both ways."""
+    m = Mesh(); s = h-head; n = 5; r = w/2; top = lambda x: s+head*math.sqrt(max(0, 1-((x-r)/r)**2))
+    for i in range(n):
+        a, b = w*i/n+.004, w*(i+1)/n-.004; xs = np.linspace(a, b, 4); T = [(x, top(x)) for x in xs[::-1]]; O = [(a, 0), (b, 0), *T]; c = .82+.2*((i*7+seed) % 5)/5; q = W.rows; S = W
+        for y, f in ((-thick/2, 1), (thick/2, -1)): P = np.array([(x, y, z) for x, z in O]); uv = [(z/2+i*.21, S.v('board1' if i % 2 else 'board0', (x-a)/(b-a))) for x, z in O]; m.poly('iwwood', P if f > 0 else P[::-1], uv if f > 0 else uv[::-1], c)
+        for (x0, z0), (x1, z1) in zip(O, O[1:]+O[:1]): m.quad('iwwood', (x1, -thick/2, z1), (x0, -thick/2, z0), (x0, thick/2, z0), (x1, thick/2, z1), [(z1/2, S.v('edge', 0)), (z0/2, S.v('edge', 0)), (z0/2, S.v('edge', 1)), (z1/2, S.v('edge', 1))], .7)
+    for y, f in ((-thick/2, -1), (thick/2, 1)):
+        for j in range(straps): z = .28+(s-.38)*j/max(1, straps-1); ironwork.strap(m, (.0, y, z), (w*.94, y, z), (0, f, 0), .10, .075, I, thick=.010, rivets=(I, 'worn', .012, .22), sides=6)
+        ironwork.ring(m, (w*.86, y, s*.58), (0, f, 0), .075, .016, I)
+    return m
+
+
+def steps(down=H/2, run=BAY-.60, w=2.6, seed=0, side=True, wear=.4):
+    """A stone stair that goes down to the south from the bay's north edge; its foot is a landing at the bay's south edge."""
+    m = Mesh(); n = round(down/.21); r = down/n; t = run/n; g = np.random.default_rng(seed); y = HALF
+    for i in range(n):
+        z = -r*(i+1); worn = wear*.02; X = np.linspace(-w/2, w/2, 5); dip = worn*np.cos(X/w*math.pi); c = g.uniform(.86, 1.05); y1 = y-t
+        P = np.array([[(x, yy-.02*(yy == y1), z+(0 if False else -d)) for x, d in zip(X, dip)] for yy in (y1, y)]); m.grid('iwstone', P, np.stack((P[..., 0], P[..., 1]), -1)/BAY+[i*.21, 0], c*1.02, False)
+        zt = z+r; Q = np.array([[(x, y, z-.02) for x in X], [(x, y-.018, zt-d-(0 if i else 0)) for x, d in zip(X, dip if i else dip*0)]]); m.grid('iwstone', Q, np.stack((Q[..., 0], Q[..., 2]), -1)/BAY+[i*.21, 0], c*.82, False); y = y1
+    m.quad('iwflag', (-HALF, -HALF, -down), (HALF, -HALF, -down), (HALF, y, -down), (-HALF, y, -down), None, .9); m.solid((0, (y-HALF)/2, -down-.15), (BAY, y+HALF, .3))
+    m.hull([(x, yy, z) for x in (-w/2, w/2) for yy, z in ((HALF, -.02), (HALF, -down-.3), (y, -down-.02), (y, -down-.3))])
+    if side:
+        for s in (-1, 1):
+            x = s*w/2; P = [(HALF, -down), (HALF, .0), (HALF, .34), (y+.1, -down+.60), (y-.12, -down+.60), (y-.12, -down)]; a, b = x+s*.02, x+s*.30
+            for xx, f in ((a, -s), (b, s)): R = np.array([(xx, p, q) for p, q in P]); R = R if (f > 0) != True else R[::-1]; m.poly('iwbrick', R if f < 0 else R, [(q[1]/BAY, q[2]/BAY) for q in R], .85)
+            for (p0, q0), (p1, q1) in ((P[2], P[3]), (P[3], P[4])): craft.member(m, ((a+b)/2, p0, q0+.04), ((a+b)/2, p1, q1+.04), .36, .10, STONE_BAR, 'one', 'one', arris=.02)
+            m.quad('iwbrick', (min(a, b), P[4][0], -down), (max(a, b), P[4][0], -down), (max(a, b), P[4][0], P[4][1]), (min(a, b), P[4][0], P[4][1]), None, .8); m.hull([(xx, p, q) for xx in (a, b) for p, q in P])
+    return m
+
+
+STONE_BAR = craft.Stock('iwstone', {'one': (.30, .39)}, BAY, 'stone')
+
+
+def shaft(high=BAY-SPRING):
+    """A pier's upper length, from where the lower arches start to the floor above it."""
+    m = Mesh(); p = 2*PIER; block(m, (0, 0, 0), (p, p, high), arris=.035, skip='bt', col=(.92, .93, .91)); m.solid((0, 0, high/2), (p, p, high)); return m
+
+
+def basin(deep=2., flush=False, seed=0):
+    """The side of a cistern under a floor's edge, facing the water to the south: brick with a slimed line, down to its bed."""
+    m = Mesh(); y = -FACE if flush else -RIB+.02; z = 0. if flush else -.40
+    for a, b, c in ((-deep, -.55, np.array((.42, .50, .36))), (-.55, z, np.array((.62, .68, .52)))): m.poly('iwbrick', [(-HALF, y, a), (HALF, y, a), (HALF, y, b), (-HALF, y, b)], [(0, a/BAY), (1, a/BAY), (1, b/BAY), (0, b/BAY)], c)
+    m.solid((0, y+.15, -deep/2), (BAY, .3, deep)); return m
+
+
+def bed(deep=2., seed=0):
+    """The floor of a cistern's bay, silted."""
+    m = Mesh(); m.quad('iwearth', (-HALF, -HALF, -deep), (HALF, -HALF, -deep), (HALF, HALF, -deep), (-HALF, HALF, -deep), None, (.62, .72, .55)); m.solid((0, 0, -deep-.15), (BAY, BAY, .3)); return m

@@ -69,11 +69,16 @@ def by_hand(text):
 
 
 def files(city, ref=None):
-    """{path: text} of a city's Python."""
-    d = f'cities/{city}'
-    if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+    """{path: text} of a city's Python, and of each kit folder that its code names (`kits/<kit id>`): a show's scenes only call the kit."""
+    def read(d):
+        if ref:
+            return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
+        return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+    out = read(f'cities/{city}')
+    if city.startswith('show-'):
+        for k in sorted({k for t in out.values() for k in re.findall(r'\bkits/([a-z][a-z-]+)', t)} - {'core', 'materials'}):
+            out.update(read(f'kits/{k}'))
+    return out
 
 
 def painters(texts):

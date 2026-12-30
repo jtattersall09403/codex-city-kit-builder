@@ -86,6 +86,7 @@ class Boxes:
         self.c = np.array([r[0] for r in rows], float).reshape(-1, 3)
         self.h = np.array([r[1] for r in rows], float).reshape(-1, 3) / 2
         self.R = np.array([r[2] for r in rows], float).reshape(-1, 3, 3)
+        self.reach = np.einsum('nij,nj->ni', np.abs(self.R), self.h) + 1e-6
 
     def cast(self, o, d, most=30.):
         """How far from each point to the first solid along d; `most` where there is none. A point inside a box reads 0."""
@@ -93,7 +94,7 @@ class Boxes:
         out = np.full(len(o), most)
         if not len(o):
             return out
-        r = np.einsum('nij,nj->ni', np.abs(self.R), self.h) + 1e-6
+        r = self.reach
         lo, hi = o.min(0) + np.minimum(d * most, 0), o.max(0) + np.maximum(d * most, 0)      # only what the whole sheaf of rays could meet
         flat = [a for a in range(3) if abs(d[a]) < 1e-9]      # the ways the rays do not go: a box is met only by those that start over its own strip
         order = np.argsort(o[:, flat[0]], kind='stable') if flat else None
@@ -123,10 +124,9 @@ class Boxes:
         lo, hi = (p.min(0), p.max(0)) if len(p) else (np.zeros(3), np.zeros(3))
         order = np.argsort(p[:, 0], kind='stable')
         ends = p[order, 0]
-        for c, h, R in zip(self.c, self.h, self.R):
-            r = np.abs(R) @ h + 1e-6
-            if ((c - r > hi) | (c + r < lo)).any():
-                continue
+        reach = self.reach
+        for n in np.flatnonzero(((self.c - reach <= hi) & (self.c + reach >= lo)).all(1)):      # only what could hold one of them
+            c, h, R, r = self.c[n], self.h[n], self.R[n], reach[n]
             k = order[np.searchsorted(ends, c[0] - r[0]):np.searchsorted(ends, c[0] + r[0], 'right')]      # only the points in its own strip
             k = k[np.abs(p[k, 1] - c[1]) <= r[1]]
             out[k] |= (np.abs((p[k] - c) @ R) <= h - skin).all(1)
