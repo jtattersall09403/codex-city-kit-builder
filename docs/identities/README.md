@@ -2,6 +2,8 @@
 
 You are Claude Opus 5.6 at medium effort, in a cloud session on `jtattersall09403/codex-city-kit-builder`, with `jtattersall09403/skyrim-argonia` beside it for reading. You own one lane of the table below until its bar is met. Decide from the files, write each decision and its reason in your work log, and wait for nobody. You work alone in your lane; other lanes run beside you.
 
+**How far each kit is, what to do next and how to direct the lanes: [the handover](handover.md).** A new session on a lane starts from [next-session.md](next-session.md).
+
 ## What this is
 
 We are making the whole of Black Marsh as a game world on Skyrim Special Edition. Each people of the marsh, living and dead, builds in its own way: the settled table is `identities.json` here. Some already have a kit. This work makes the rest: for each, a set of flexible, combinable parts for **building**, and for **furnishing and dressing** indoors and out, down to the loose things a player picks up. Later, other agents build some 250 places from these kits. Nothing you make goes into the game now.
