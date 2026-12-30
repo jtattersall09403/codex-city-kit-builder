@@ -56,6 +56,13 @@ class Furnish(unittest.TestCase):
         self.assertEqual(world.inside(o).tolist(), [bool(world.inside(q)[0]) for q in o])
         self.assertTrue(world.inside([1.2, 1., .5])[0])
 
+    def test_a_hatch_overhead_swings_over_nobodys_bed(self):
+        """A room gone into by a hole in its roof: the bed may stand under the hatch, where a door in the wall would swing over it."""
+        near = lambda **d: dict(ROOM, arrival=[3.2, 2.9, 0, 0], doors=[dict(position=[1.7, 2.85, d.pop('z'), 0], arrival=[3.2, 2.9, 0, 0], **d)])
+        of = lambda room: [w for i, w in tried(room=room)[0] if i == 'bed' and 'leaf' in w]
+        self.assertTrue(of(near(z=0.)))
+        self.assertFalse(of(near(z=2.8, kind='trap')))
+
     def test_good_room(self):
         faults, room = tried()
         self.assertEqual(faults, [])
@@ -286,6 +293,7 @@ class Furnish(unittest.TestCase):
         made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
         self.assertEqual(len(loose({}, made())), 1)
         self.assertEqual(loose({}, made(fixed='mortared into the shelf')), [])
+        bowl = dict(mesh='ARGRcBowl', id='b'); self.assertTrue(loose({'refs': [bowl]}, {'things': []})); self.assertEqual(loose({'refs': [dict(bowl, item='red-clay-mound:bowl')]}, {'things': []}), [])          # a kit's own item, placed by itself, can be taken
         self.assertEqual(loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
         refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInFireBowl105'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
         self.assertEqual([i for i, _ in loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
@@ -293,3 +301,17 @@ class Furnish(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_a_goods_row_may_name_a_real_book_and_a_kits_own_item():
+    """The city's check took the short list alone: it refused every book chosen by its title from books.jsonl, which the brief asks for."""
+    import json
+    from pathlib import Path
+
+    import furnished
+    root = Path(furnished.__file__).resolve().parents[1]
+    book = json.loads((root/'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines()[0])['id']
+    row = lambda i: {'room': {'things': [{'id': 'desk', 'piece': 'table', 'role': 'furniture'}, {'id': 'on', 'role': 'goods', 'items': [i]}]}}
+    say = lambda i: [w for w in furnished.faults(row(i), [], set(), older=True) if 'no thing one can carry' in w]
+    assert say(book) == []
+    assert say('Skyrim.esm:FFFFFF')

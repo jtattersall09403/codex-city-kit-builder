@@ -63,13 +63,14 @@ def test_an_old_count_may_fall_and_never_rise():
 
 
 def test_the_list_is_whole_and_the_page_is_made_from_it():
-    from lite import craft, cliff, cover, ironwork, parts, rooms, wares, works
-    here = dict(cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork, rooms=rooms, wares=wares, works=works)
+    from lite import beasts, clay, craft, cliff, cover, hollow, hull, ironwork, parts, rooms, strand, wares, works
+    from sheets import hide, net, root, sand, stone, wild
+    here = dict(beasts=beasts, clay=clay, hollow=hollow, hull=hull, strand=strand, hide=hide, net=net, root=root, sand=sand, stone=stone, wild=wild, cover=cover, craft=craft, parts=parts, cliff=cliff, ironwork=ironwork, rooms=rooms, wares=wares, works=works)
     for k, v in S.LIST['materials'].items():
         assert v['paint'] in S.LIST['painters'] and (S.ROOT / 'docs' / v['picture']).is_file(), k
         for c in v['call']:
             m, _, f = c.partition('.')
-            assert m not in here or not f or hasattr(here[m], f), c
+            assert m not in here or not f or hasattr(here[m], f.split('.')[0]), c
     assert (S.ROOT / 'docs/solved-materials.md').read_text() == S.page()
 
 

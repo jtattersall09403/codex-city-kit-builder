@@ -91,6 +91,7 @@ Three gates count it for you, and no hand-over passes over them: `nif.write` (ea
 7. **Bake only shade and damp, into vertex colour**, at export. Never bake sunlight, lamplight or a cast shadow into anything.
 8. **See-through cards are tested, not blended**, and few deep. Ten layers of leaves are drawn ten times.
 9. **Lamps.** Give lantern glass and window panes a material of their own, so they can glow without a light. A light goes only where the street needs one, at least 8.4 m from the next outdoors. No spot is reached by more than 6 and no shape by more than 4. No lamp outdoors casts shadows. A room has one light a fixture: 9 at the middle for a home.
+   Count the lights of a long floor by its triangles: a light counts once if its reach meets any of them, though no spot has more than two. A floor that five reach is parted along a joint, each triangle and each solid going to one side by its middle and both halves keeping the old origin, and counted again.
 10. **Closed is closed.** No missing face in a wall, roof or paving. A gap hidden behind another piece today shows when that piece is cut.
 11. **A far model** for anything outdoors over 7 m: a seventh of the triangles or fewer.
 

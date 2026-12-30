@@ -8,6 +8,7 @@ A row of draft/fires.json (outside: world units) or of `fires` in a room's recor
   at       the middle of the bed the fire lies on: the bowl's floor, the hearth's stone, a candle's wick
   width    metres across that bed, inside its rim. Not for a candle, a lantern, a torch, smoke or one that is shut
   light    true, or false with `why` (six lights already reach the spot, a store by day)
+  colour   optional lantern glass tint, RGB in [0, 1], applied before conversion to linear light
   light_at where the light stands, when not straight over the flame: before the mouth of a recess
   shadow   true for the few that cast shadows (four at most to a spot)
   out      a torch only: [x, y], the way it stands out from its wall
@@ -74,7 +75,8 @@ def lights(fires, unit=1., outside=False):
         k = KINDS[f['kind']]
         if f.get('light') and 'reach' in k:
             at = np.array(f['light_at'], float)/unit if f.get('light_at') else np.array(f['at'], float)/unit+[0, 0, k['up']*max(size(f), .3)]
-            out.append(dict(fire=f['id'], kind=f['kind'], at=at.round(3).tolist(), radius=OUTDOORS.get(f['kind'], k['reach']) if outside else k['reach'], colour=[round((c/max(k['colour']))**2.2, 3) for c in k['colour']], shadow=bool(f.get('shadow'))))
+            colour = f.get('colour', k['colour']) if f['kind'] == 'lantern' else k['colour']
+            out.append(dict(fire=f['id'], kind=f['kind'], at=at.round(3).tolist(), radius=OUTDOORS.get(f['kind'], k['reach']) if outside else k['reach'], colour=[round((c/max(colour))**2.2, 3) for c in colour], shadow=bool(f.get('shadow'))))
     return out
 
 
@@ -95,6 +97,10 @@ def faults(fires, models=(), other=(), unit=1.):
                 fit = [n for n, q in KINDS.items() if 'bed' in q and q['least'] <= w <= q['most']]
                 out.append(f"{i}: a bed {w} m wide; a {f['kind']} is {k['least']} to {k['most']}"+(f" (this width suits {', '.join(fit)})" if fit else ''))
         if f['kind'] == 'torch' and not f.get('out'): out.append(f'{i}: a torch says which way is out from its wall')
+        if f['kind'] == 'lantern' and 'colour' in f:
+            rgb = f['colour']
+            if not (isinstance(rgb, (list, tuple)) and len(rgb) == 3 and all(isinstance(c, (int, float)) and 0 <= c <= 1 for c in rgb) and max(rgb) > 0):
+                out.append(f"{i}: a lantern needs three glass colour channels in 0 to 1, at least one lit")
         if 'reach' in k:
             if f.get('light') not in (True, False): out.append(f'{i}: has no `light`')
             elif not f['light'] and not f.get('why'): out.append(f'{i}: gives no light and does not say why')

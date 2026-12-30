@@ -203,14 +203,25 @@ def develop(colour, height_m, shine, metres, kind, depth=1.):
     return colour, (height_m * (1 + depth * (lift - 1))).astype('f4'), shine.astype('f4')
 
 
-def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None):
-    """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out."""
+def bleed(colour, alpha, solid=.6):
+    """What is cut away takes the colour of the nearest leaf or thread: a sheet is read between its points and smaller further off, so what lies under a hole shows along every edge."""
+    from scipy.ndimage import distance_transform_edt
+    a = np.asarray(alpha)
+    if a.max() < solid or a.min() >= solid:
+        return colour
+    i, j = distance_transform_edt(a < solid, return_distances=False, return_indices=True)
+    return np.where((a < solid)[..., None], np.asarray(colour)[i, j], colour)
+
+
+def save(folder, name, colour, height_m, shine, metres, alpha=None, glow=None, under=True):
+    """colour linear 0..1, shine 0..1 becomes the specular amplitude, glow (linear) is what a window gives out. under: what is cut away takes the colour beside it
+    (`bleed`); False for a sheet that stands as it was made."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     def ink(c):
         c = np.clip(c, 0, 1)
         return np.rint(np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055) * 255).astype('u1')
-    rgb = ink(colour)
+    rgb = ink(colour if alpha is None or not under else bleed(np.asarray(colour), alpha))
     if glow is not None:
         Image.fromarray(ink(glow)).save(folder / f'{name}_g.png', compress_level=1)
     if alpha is not None:
