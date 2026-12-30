@@ -214,6 +214,12 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
 * **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.
 * **What places things reads fixed sizes, not the model's own.** Otherwise a rock with fewer triangles moves every rock scattered after it.
+* **Set a small thing on the wall that was built, not on the wall that was planned.** A rough wall swells and falls by several centimetres, so a bead, a hook or a lamp set on the ideal face hangs before the hollows. Read the built face first (`flatten` in `kits/kothringi-stone/ko_stone.py`), and give a loose bead a cobble of its own to sit in (`setting`).
+* **Rubble needs two layers.** A sheet of laid fieldstone with even, flat stones (`masonry.Stone(flat=, even=)`), and over it one real stone in eight that stands 2 to 6 cm out of the wall (`ko_base.stick`). The sheet alone reads as wallpaper; modelled stones alone cost too much.
+* **Cut a figure's head finer than its robe.** Head and hands at a step of 7.5 mm, the robe at 17 mm, with the hollows darkened from the solid itself. Use a sheet with a calm grain: on speckled granite a face cannot be seen (`ko_carve`).
+* **A window seen from inside needs its day.** A lit card just behind the opening (`ko_dress.day`), or it is a black hole. A room seen from outside through an open door needs dark inner faces, or its far wall reads as a filled doorway.
+* **A lashing goes round one timber at a time.** Turns round the lintel on both sides of a post, and turns round the post's head under it. One loop round both passes through the wood.
+* **Two runs of one gallery read the same path.** Their ends then meet without a slit (`ko_deep.Part`). What stands on a sloping floor stands on a levelled slab.
 
 ## How a lesson gets here
 
