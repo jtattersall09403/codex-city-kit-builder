@@ -143,6 +143,12 @@ def judged(f):
 
 
 def keep(d, table, names):
+    """Several readers end at once: each waits for the list in turn."""
+    import fcntl
+    with open(Path(table).resolve().parent/'.keep.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); return _keep(d, table, names)
+
+
+def _keep(d, table, names):
     d, table = Path(d), Path(table); f = form(d); owed, short = judged(f)
     if owed: raise SystemExit('\n'.join(owed))
     if f['study_sha'] != sha(f['study']) or f['renders_sha'] != [sha(r) for r in f['renders']]: raise SystemExit('a picture has changed since `cut`: cut it again')

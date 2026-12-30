@@ -19,7 +19,13 @@ Decisions with their reasons. What a builder needs is in [docs/water.md](../../w
 - **The great fall runs at about 5 metres a second**, the held piece's own measured speed. One reader of a distant view called it slow. It stays: the numbers are the game's.
 - **The quarry's face** is the rock of `lite/cliff.py` in the xanmeer kit's rock sheet, with cut stone only behind the terraces.
 
+- **Where the strips stand.** All 18 views passed in their newest form, over three readers: ten in the full sitting, four in the next and four in the last. No single reader has passed all 18 at once: a view was drawn and read again only after a cure.
+- **A trickle fades over its last tenth**, so `water.leak` now puts that tenth under the water. Before, it ended at the surface and could not be seen to land. A kit that placed one earlier gets a slightly larger scale at its next build.
+
 ## Short, and why
+
+- One lane, xanmeer, calls the water code. The brief asks for two. Stilt-reed's list has a drip, a puddle and flooded rooms that the page now covers.
+- A stranger who was shown the two quarry pictures called them broken: the great fall without a river to be seen from below, its foot without spray, the sap like plastic. Mist and the look of the water are outside the bar, by the owner's word. The hidden river, the plain cheeks and the clean, dry stone beside the water are true of this scene and are not cured. Two later pictures of the brow have had no reader.
 
 - The two pictures are held against studies that Fal drew, and both are short of them. This scene proves how water moves; its stone is two other lanes' stone. More carving, moss and a stair into the cistern would bring it nearer.
 - Nothing is drawn under water in the explorer.

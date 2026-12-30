@@ -1,212 +1,4 @@
 {
-"ARGWatTumbleE1F0": {
-"model": "Argonia\\Xanmeer\\ARGWatTumbleE1F0.nif",
-"sig": "STAT",
-"obnd": [
--51,
--66,
--20,
-51,
-37,
-51
-],
-"piece": "tumble"
-},
-"ARGWatBoulder3945": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder3945.nif",
-"sig": "STAT",
-"obnd": [
--73,
--64,
--18,
-120,
-64,
-91
-],
-"piece": "boulder"
-},
-"ARGWatPavingD63C": {
-"model": "Argonia\\Xanmeer\\ARGWatPavingD63C.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
-0,
-102,
-546,
-0
-],
-"piece": "paving"
-},
-"ARGWatWallCreeper97B8": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper97B8.nif",
-"sig": "STAT",
-"obnd": [
--19,
--43,
-177,
-161,
-34,
-322
-],
-"piece": "wall_creeper"
-},
-"ARGWatHangingB28B": {
-"model": "Argonia\\Xanmeer\\ARGWatHangingB28B.nif",
-"sig": "STAT",
-"obnd": [
--111,
--48,
--276,
-108,
-36,
-5
-],
-"piece": "hanging"
-},
-"ARGWatPaving2E11": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving2E11.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-847,
-560,
-1
-],
-"piece": "paving"
-},
-"ARGWatHangingD9FF": {
-"model": "Argonia\\Xanmeer\\ARGWatHangingD9FF.nif",
-"sig": "STAT",
-"obnd": [
--94,
--43,
--232,
-97,
-49,
-5
-],
-"piece": "hanging"
-},
-"ARGWatTroughE307": {
-"model": "Argonia\\Xanmeer\\ARGWatTroughE307.nif",
-"sig": "STAT",
-"obnd": [
--908,
--10,
-326,
--772,
-427,
-380
-],
-"piece": "trough"
-},
-"ARGWatWallCreeper22CA": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper22CA.nif",
-"sig": "STAT",
-"obnd": [
--15,
--43,
-192,
-111,
-30,
-292
-],
-"piece": "wall_creeper"
-},
-"ARGWatBoulderC656": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulderC656.nif",
-"sig": "STAT",
-"obnd": [
--47,
--39,
--18,
-53,
-39,
-51
-],
-"piece": "boulder"
-},
-"ARGWatTumbleF83C": {
-"model": "Argonia\\Xanmeer\\ARGWatTumbleF83C.nif",
-"sig": "STAT",
-"obnd": [
--90,
--85,
--20,
-53,
-81,
-49
-],
-"piece": "tumble"
-},
-"ARGWatPaving88C3": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving88C3.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-368,
-742,
-1
-],
-"piece": "paving"
-},
-"ARGWatTumble4BC2": {
-"model": "Argonia\\Xanmeer\\ARGWatTumble4BC2.nif",
-"sig": "STAT",
-"obnd": [
--49,
--62,
--12,
-56,
-55,
-44
-],
-"piece": "tumble"
-},
-"ARGWatTroughA6B9": {
-"model": "Argonia\\Xanmeer\\ARGWatTroughA6B9.nif",
-"sig": "STAT",
-"obnd": [
--908,
--1146,
-70,
--772,
--148,
-134
-],
-"piece": "trough"
-},
-"ARGWatPaving1AB0": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving1AB0.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
-0,
-67,
-546,
-0
-],
-"piece": "paving"
-},
-"ARGWatBoulderC41B": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulderC41B.nif",
-"sig": "STAT",
-"obnd": [
--58,
--56,
--16,
-47,
-38,
-53
-],
-"piece": "boulder"
-},
 "ARGWatTumble7E24": {
 "model": "Argonia\\Xanmeer\\ARGWatTumble7E24.nif",
 "sig": "STAT",
@@ -219,266 +11,6 @@
 83
 ],
 "piece": "tumble"
-},
-"ARGWatPaving8E8F": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving8E8F.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-812,
-560,
-1
-],
-"piece": "paving"
-},
-"ARGWatBoulder4D77": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder4D77.nif",
-"sig": "STAT",
-"obnd": [
--56,
--44,
--16,
-46,
-42,
-56
-],
-"piece": "boulder"
-},
-"ARGWatWallCreeper236B": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper236B.nif",
-"sig": "STAT",
-"obnd": [
--10,
--43,
-179,
-187,
-30,
-297
-],
-"piece": "wall_creeper"
-},
-"ARGWatBoulderCB85": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulderCB85.nif",
-"sig": "STAT",
-"obnd": [
--83,
--42,
--27,
-52,
-40,
-60
-],
-"piece": "boulder"
-},
-"ARGWatWallCreeper6AD3": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6AD3.nif",
-"sig": "STAT",
-"obnd": [
--26,
--47,
-234,
-217,
-36,
-349
-],
-"piece": "wall_creeper"
-},
-"ARGWatWallCreeperB307": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperB307.nif",
-"sig": "STAT",
-"obnd": [
--18,
--42,
-187,
-132,
-29,
-288
-],
-"piece": "wall_creeper"
-},
-"ARGWatBoulder28D9": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder28D9.nif",
-"sig": "STAT",
-"obnd": [
--56,
--47,
--25,
-62,
-46,
-79
-],
-"piece": "boulder"
-},
-"ARGWatBoulder483A": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder483A.nif",
-"sig": "STAT",
-"obnd": [
--76,
--65,
--39,
-87,
-66,
-85
-],
-"piece": "boulder"
-},
-"ARGWatQuarry7ACE": {
-"model": "Argonia\\Xanmeer\\ARGWatQuarry7ACE.nif",
-"sig": "STAT",
-"obnd": [
-0,
--19,
-0,
-692,
-21,
-214
-],
-"piece": "quarry"
-},
-"ARGWatWallCreeperF02E": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperF02E.nif",
-"sig": "STAT",
-"obnd": [
--9,
--42,
-100,
-165,
-31,
-223
-],
-"piece": "wall_creeper"
-},
-"ARGWatWallCreeperC17A": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC17A.nif",
-"sig": "STAT",
-"obnd": [
--20,
--46,
-73,
-173,
-31,
-208
-],
-"piece": "wall_creeper"
-},
-"ARGWatCheek5746": {
-"model": "Argonia\\Xanmeer\\ARGWatCheek5746.nif",
-"sig": "STAT",
-"obnd": [
--4,
--60,
--326,
-201,
-193,
-192
-],
-"piece": "cheek"
-},
-"ARGWatBoulder993E": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder993E.nif",
-"sig": "STAT",
-"obnd": [
--42,
--29,
--12,
-43,
-41,
-47
-],
-"piece": "boulder"
-},
-"ARGWatBoulderE10C": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulderE10C.nif",
-"sig": "STAT",
-"obnd": [
--94,
--58,
--24,
-72,
-54,
-76
-],
-"piece": "boulder"
-},
-"ARGWatGreatBasinF3A1": {
-"model": "Argonia\\Xanmeer\\ARGWatGreatBasinF3A1.nif",
-"sig": "STAT",
-"obnd": [
--487,
--898,
--1117,
-487,
-45,
--806
-],
-"piece": "great_basin"
-},
-"ARGWatHead0991": {
-"model": "Argonia\\Xanmeer\\ARGWatHead0991.nif",
-"sig": "STAT",
-"obnd": [
--67,
--136,
--3,
-67,
-3,
-136
-],
-"piece": "head"
-},
-"ARGWatBoulder2B21": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder2B21.nif",
-"sig": "STAT",
-"obnd": [
--45,
--36,
--16,
-41,
-36,
-56
-],
-"piece": "boulder"
-},
-"ARGWatCheekB424": {
-"model": "Argonia\\Xanmeer\\ARGWatCheekB424.nif",
-"sig": "STAT",
-"obnd": [
--200,
--60,
--326,
-2,
-193,
-193
-],
-"piece": "cheek"
-},
-"ARGWatSluiceSideFCF2": {
-"model": "Argonia\\Xanmeer\\ARGWatSluiceSideFCF2.nif",
-"sig": "STAT",
-"obnd": [
--26,
--1120,
--225,
-26,
--560,
-2
-],
-"piece": "sluice_side"
-},
-"ARGWatQuarry322F": {
-"model": "Argonia\\Xanmeer\\ARGWatQuarry322F.nif",
-"sig": "STAT",
-"obnd": [
-0,
--23,
-0,
-513,
-21,
-214
-],
-"piece": "quarry"
 },
 "ARGWatQuayFD6D": {
 "model": "Argonia\\Xanmeer\\ARGWatQuayFD6D.nif",
@@ -493,107 +25,29 @@
 ],
 "piece": "quay"
 },
-"ARGWatTrough4EDF": {
-"model": "Argonia\\Xanmeer\\ARGWatTrough4EDF.nif",
+"ARGWatWallCreeper97B8": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper97B8.nif",
 "sig": "STAT",
 "obnd": [
--108,
--1184,
--49,
-108,
--333,
-92
-],
-"piece": "trough"
-},
-"ARGWatTier6FE1": {
-"model": "Argonia\\Xanmeer\\ARGWatTier6FE1.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-513,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatWallCreeper1E4C": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1E4C.nif",
-"sig": "STAT",
-"obnd": [
--7,
--47,
-160,
-154,
+-19,
+-43,
+177,
+161,
 34,
-296
+322
 ],
 "piece": "wall_creeper"
 },
-"ARGWatTier2000": {
-"model": "Argonia\\Xanmeer\\ARGWatTier2000.nif",
+"ARGWatBoulder2B21": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder2B21.nif",
 "sig": "STAT",
 "obnd": [
-0,
--44,
--1,
-292,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatWallCreeper28DA": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper28DA.nif",
-"sig": "STAT",
-"obnd": [
--15,
--46,
-140,
-234,
-33,
-265
-],
-"piece": "wall_creeper"
-},
-"ARGWatRockD2C2": {
-"model": "Argonia\\Xanmeer\\ARGWatRockD2C2.nif",
-"sig": "STAT",
-"obnd": [
-0,
--141,
--85,
-1393,
-400,
-872
-],
-"piece": "rock"
-},
-"ARGWatPaving7AEC": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving7AEC.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-700,
-203,
-0
-],
-"piece": "paving"
-},
-"ARGWatBoulder33BB": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder33BB.nif",
-"sig": "STAT",
-"obnd": [
--47,
--44,
--22,
-46,
-33,
-55
+-45,
+-36,
+-16,
+41,
+36,
+56
 ],
 "piece": "boulder"
 },
@@ -610,6 +64,526 @@
 ],
 "piece": "leaf"
 },
+"ARGWatRockC523": {
+"model": "Argonia\\Xanmeer\\ARGWatRockC523.nif",
+"sig": "STAT",
+"obnd": [
+-35,
+-128,
+-86,
+1358,
+312,
+845
+],
+"piece": "rock"
+},
+"ARGWatQuarry5B2A": {
+"model": "Argonia\\Xanmeer\\ARGWatQuarry5B2A.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-7,
+0,
+133,
+21,
+214
+],
+"piece": "quarry"
+},
+"ARGWatSpoutStonesAA50": {
+"model": "Argonia\\Xanmeer\\ARGWatSpoutStonesAA50.nif",
+"sig": "STAT",
+"obnd": [
+-59,
+-27,
+-54,
+59,
+71,
+21
+],
+"piece": "spout_stones"
+},
+"ARGWatTumbleF940": {
+"model": "Argonia\\Xanmeer\\ARGWatTumbleF940.nif",
+"sig": "STAT",
+"obnd": [
+-109,
+-127,
+-26,
+136,
+109,
+82
+],
+"piece": "tumble"
+},
+"ARGWatBath6449": {
+"model": "Argonia\\Xanmeer\\ARGWatBath6449.nif",
+"sig": "STAT",
+"obnd": [
+-88,
+-74,
+0,
+88,
+74,
+40
+],
+"piece": "bath"
+},
+"ARGWatBoulder33BB": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder33BB.nif",
+"sig": "STAT",
+"obnd": [
+-47,
+-44,
+-22,
+46,
+33,
+55
+],
+"piece": "boulder"
+},
+"ARGWatBoulder0ACE": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder0ACE.nif",
+"sig": "STAT",
+"obnd": [
+-42,
+-44,
+-19,
+44,
+46,
+52
+],
+"piece": "boulder"
+},
+"ARGWatTroughA6B9": {
+"model": "Argonia\\Xanmeer\\ARGWatTroughA6B9.nif",
+"sig": "STAT",
+"obnd": [
+-908,
+-1146,
+70,
+-772,
+-148,
+134
+],
+"piece": "trough"
+},
+"ARGWatWallCreeperA764": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperA764.nif",
+"sig": "STAT",
+"obnd": [
+-10,
+-44,
+114,
+189,
+31,
+234
+],
+"piece": "wall_creeper"
+},
+"ARGWatBoulderC6AE": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulderC6AE.nif",
+"sig": "STAT",
+"obnd": [
+-69,
+-66,
+-19,
+58,
+52,
+74
+],
+"piece": "boulder"
+},
+"ARGWatBoulderC656": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulderC656.nif",
+"sig": "STAT",
+"obnd": [
+-47,
+-39,
+-18,
+53,
+39,
+51
+],
+"piece": "boulder"
+},
+"ARGWatPaving1AB0": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving1AB0.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+0,
+67,
+546,
+0
+],
+"piece": "paving"
+},
+"ARGWatBoulderE10C": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulderE10C.nif",
+"sig": "STAT",
+"obnd": [
+-94,
+-58,
+-24,
+72,
+54,
+76
+],
+"piece": "boulder"
+},
+"ARGWatBoulder28D9": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder28D9.nif",
+"sig": "STAT",
+"obnd": [
+-56,
+-47,
+-25,
+62,
+46,
+79
+],
+"piece": "boulder"
+},
+"ARGWatTumble94C4": {
+"model": "Argonia\\Xanmeer\\ARGWatTumble94C4.nif",
+"sig": "STAT",
+"obnd": [
+-49,
+-44,
+-12,
+62,
+63,
+28
+],
+"piece": "tumble"
+},
+"ARGWatHangingD9FF": {
+"model": "Argonia\\Xanmeer\\ARGWatHangingD9FF.nif",
+"sig": "STAT",
+"obnd": [
+-94,
+-43,
+-232,
+97,
+49,
+5
+],
+"piece": "hanging"
+},
+"ARGWatWallCreeperC17A": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC17A.nif",
+"sig": "STAT",
+"obnd": [
+-20,
+-46,
+73,
+173,
+31,
+208
+],
+"piece": "wall_creeper"
+},
+"ARGWatHangingB28B": {
+"model": "Argonia\\Xanmeer\\ARGWatHangingB28B.nif",
+"sig": "STAT",
+"obnd": [
+-111,
+-48,
+-276,
+108,
+36,
+5
+],
+"piece": "hanging"
+},
+"ARGWatHangingFAA3": {
+"model": "Argonia\\Xanmeer\\ARGWatHangingFAA3.nif",
+"sig": "STAT",
+"obnd": [
+-103,
+-36,
+-304,
+91,
+34,
+5
+],
+"piece": "hanging"
+},
+"ARGWatTierD954": {
+"model": "Argonia\\Xanmeer\\ARGWatTierD954.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+158,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatBoulder059C": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder059C.nif",
+"sig": "STAT",
+"obnd": [
+-47,
+-55,
+-17,
+51,
+36,
+59
+],
+"piece": "boulder"
+},
+"ARGWatWallCreeperCA83": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperCA83.nif",
+"sig": "STAT",
+"obnd": [
+-15,
+-43,
+189,
+88,
+8,
+296
+],
+"piece": "wall_creeper"
+},
+"ARGWatPaving8E8F": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving8E8F.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+812,
+560,
+1
+],
+"piece": "paving"
+},
+"ARGWatBoulder993E": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder993E.nif",
+"sig": "STAT",
+"obnd": [
+-42,
+-29,
+-12,
+43,
+41,
+47
+],
+"piece": "boulder"
+},
+"ARGWatTroughE339": {
+"model": "Argonia\\Xanmeer\\ARGWatTroughE339.nif",
+"sig": "STAT",
+"obnd": [
+702,
+-10,
+326,
+838,
+550,
+380
+],
+"piece": "trough"
+},
+"ARGWatTierEEF5": {
+"model": "Argonia\\Xanmeer\\ARGWatTierEEF5.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+158,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatTroughE72D": {
+"model": "Argonia\\Xanmeer\\ARGWatTroughE72D.nif",
+"sig": "STAT",
+"obnd": [
+702,
+-1146,
+70,
+838,
+-148,
+134
+],
+"piece": "trough"
+},
+"ARGWatBoulder61BA": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder61BA.nif",
+"sig": "STAT",
+"obnd": [
+-99,
+-103,
+-39,
+115,
+67,
+99
+],
+"piece": "boulder"
+},
+"ARGWatTier04C4": {
+"model": "Argonia\\Xanmeer\\ARGWatTier04C4.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+210,
+166,
+257
+],
+"piece": "tier"
+},
+"ARGWatWallCreeperC484": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC484.nif",
+"sig": "STAT",
+"obnd": [
+-16,
+-44,
+199,
+140,
+31,
+293
+],
+"piece": "wall_creeper"
+},
+"ARGWatBoulder780F": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder780F.nif",
+"sig": "STAT",
+"obnd": [
+-69,
+-48,
+-26,
+64,
+51,
+66
+],
+"piece": "boulder"
+},
+"ARGWatCheekB424": {
+"model": "Argonia\\Xanmeer\\ARGWatCheekB424.nif",
+"sig": "STAT",
+"obnd": [
+-200,
+-60,
+-326,
+2,
+193,
+193
+],
+"piece": "cheek"
+},
+"ARGWatBoulder66F4": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder66F4.nif",
+"sig": "STAT",
+"obnd": [
+-50,
+-42,
+-21,
+56,
+39,
+69
+],
+"piece": "boulder"
+},
+"ARGWatBoulder4D77": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder4D77.nif",
+"sig": "STAT",
+"obnd": [
+-56,
+-44,
+-16,
+46,
+42,
+56
+],
+"piece": "boulder"
+},
+"ARGWatNewel447D": {
+"model": "Argonia\\Xanmeer\\ARGWatNewel447D.nif",
+"sig": "STAT",
+"obnd": [
+-51,
+-51,
+0,
+51,
+51,
+61
+],
+"piece": "newel"
+},
+"ARGWatTrough4EDF": {
+"model": "Argonia\\Xanmeer\\ARGWatTrough4EDF.nif",
+"sig": "STAT",
+"obnd": [
+-108,
+-1184,
+-49,
+108,
+-333,
+92
+],
+"piece": "trough"
+},
+"ARGWatBoulder3945": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder3945.nif",
+"sig": "STAT",
+"obnd": [
+-73,
+-64,
+-18,
+120,
+64,
+91
+],
+"piece": "boulder"
+},
+"ARGWatTier2000": {
+"model": "Argonia\\Xanmeer\\ARGWatTier2000.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+292,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatTier68F7": {
+"model": "Argonia\\Xanmeer\\ARGWatTier68F7.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+186,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatWallCreeperC283": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC283.nif",
+"sig": "STAT",
+"obnd": [
+-13,
+-45,
+242,
+232,
+32,
+378
+],
+"piece": "wall_creeper"
+},
 "ARGWatPaving8641": {
 "model": "Argonia\\Xanmeer\\ARGWatPaving8641.nif",
 "sig": "STAT",
@@ -620,6 +594,227 @@
 368,
 742,
 1
+],
+"piece": "paving"
+},
+"ARGWatQuay6A16": {
+"model": "Argonia\\Xanmeer\\ARGWatQuay6A16.nif",
+"sig": "STAT",
+"obnd": [
+-1,
+-12,
+-238,
+461,
+47,
+3
+],
+"piece": "quay"
+},
+"ARGWatCheek5746": {
+"model": "Argonia\\Xanmeer\\ARGWatCheek5746.nif",
+"sig": "STAT",
+"obnd": [
+-4,
+-60,
+-326,
+201,
+193,
+192
+],
+"piece": "cheek"
+},
+"ARGWatTumbleF83C": {
+"model": "Argonia\\Xanmeer\\ARGWatTumbleF83C.nif",
+"sig": "STAT",
+"obnd": [
+-90,
+-85,
+-20,
+53,
+81,
+49
+],
+"piece": "tumble"
+},
+"ARGWatWallCreeperE9D9": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperE9D9.nif",
+"sig": "STAT",
+"obnd": [
+-14,
+-41,
+78,
+225,
+33,
+221
+],
+"piece": "wall_creeper"
+},
+"ARGWatBasin1856": {
+"model": "Argonia\\Xanmeer\\ARGWatBasin1856.nif",
+"sig": "STAT",
+"obnd": [
+-46,
+-38,
+0,
+46,
+38,
+31
+],
+"piece": "basin"
+},
+"ARGWatPavingD63C": {
+"model": "Argonia\\Xanmeer\\ARGWatPavingD63C.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+0,
+102,
+546,
+0
+],
+"piece": "paving"
+},
+"ARGWatTier7E8A": {
+"model": "Argonia\\Xanmeer\\ARGWatTier7E8A.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+395,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatTumble4BC2": {
+"model": "Argonia\\Xanmeer\\ARGWatTumble4BC2.nif",
+"sig": "STAT",
+"obnd": [
+-49,
+-62,
+-12,
+56,
+55,
+44
+],
+"piece": "tumble"
+},
+"ARGWatTier58CB": {
+"model": "Argonia\\Xanmeer\\ARGWatTier58CB.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-43,
+0,
+85,
+29,
+256
+],
+"piece": "tier"
+},
+"ARGWatBoulder24E9": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder24E9.nif",
+"sig": "STAT",
+"obnd": [
+-39,
+-27,
+-16,
+40,
+37,
+38
+],
+"piece": "boulder"
+},
+"ARGWatQuarryD659": {
+"model": "Argonia\\Xanmeer\\ARGWatQuarryD659.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-24,
+0,
+513,
+21,
+214
+],
+"piece": "quarry"
+},
+"ARGWatTier6FE1": {
+"model": "Argonia\\Xanmeer\\ARGWatTier6FE1.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+513,
+29,
+257
+],
+"piece": "tier"
+},
+"ARGWatHead0991": {
+"model": "Argonia\\Xanmeer\\ARGWatHead0991.nif",
+"sig": "STAT",
+"obnd": [
+-67,
+-136,
+-3,
+67,
+3,
+136
+],
+"piece": "head"
+},
+"ARGWatBoulder4807": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder4807.nif",
+"sig": "STAT",
+"obnd": [
+-58,
+-41,
+-25,
+69,
+40,
+54
+],
+"piece": "boulder"
+},
+"ARGWatWallCreeper1681": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1681.nif",
+"sig": "STAT",
+"obnd": [
+-23,
+-44,
+201,
+256,
+36,
+337
+],
+"piece": "wall_creeper"
+},
+"ARGWatBoulder5CA5": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder5CA5.nif",
+"sig": "STAT",
+"obnd": [
+-54,
+-58,
+-18,
+56,
+36,
+60
+],
+"piece": "boulder"
+},
+"ARGWatPaving7AEC": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving7AEC.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+700,
+203,
+0
 ],
 "piece": "paving"
 },
@@ -636,16 +831,29 @@
 ],
 "piece": "pier"
 },
-"ARGWatBoulder5CA5": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder5CA5.nif",
+"ARGWatPaving2E11": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving2E11.nif",
 "sig": "STAT",
 "obnd": [
--54,
--58,
--18,
-56,
-36,
-60
+0,
+0,
+-1,
+847,
+560,
+1
+],
+"piece": "paving"
+},
+"ARGWatBoulder483A": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulder483A.nif",
+"sig": "STAT",
+"obnd": [
+-76,
+-65,
+-39,
+87,
+66,
+85
 ],
 "piece": "boulder"
 },
@@ -662,18 +870,317 @@
 ],
 "piece": "quay"
 },
-"ARGWatBoulder61BA": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder61BA.nif",
+"ARGWatTroughE307": {
+"model": "Argonia\\Xanmeer\\ARGWatTroughE307.nif",
 "sig": "STAT",
 "obnd": [
--99,
--103,
--39,
-115,
-67,
-99
+-908,
+-10,
+326,
+-772,
+427,
+380
+],
+"piece": "trough"
+},
+"ARGWatSluiceSideFCF2": {
+"model": "Argonia\\Xanmeer\\ARGWatSluiceSideFCF2.nif",
+"sig": "STAT",
+"obnd": [
+-26,
+-1120,
+-225,
+26,
+-560,
+2
+],
+"piece": "sluice_side"
+},
+"ARGWatPaving88C3": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving88C3.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+368,
+742,
+1
+],
+"piece": "paving"
+},
+"ARGWatTier5075": {
+"model": "Argonia\\Xanmeer\\ARGWatTier5075.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+313,
+269,
+257
+],
+"piece": "tier"
+},
+"ARGWatWallCreeperB307": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperB307.nif",
+"sig": "STAT",
+"obnd": [
+-18,
+-42,
+187,
+132,
+29,
+288
+],
+"piece": "wall_creeper"
+},
+"ARGWatQuarry322F": {
+"model": "Argonia\\Xanmeer\\ARGWatQuarry322F.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-23,
+0,
+513,
+21,
+214
+],
+"piece": "quarry"
+},
+"ARGWatGreatLipAB12": {
+"model": "Argonia\\Xanmeer\\ARGWatGreatLipAB12.nif",
+"sig": "STAT",
+"obnd": [
+-337,
+13,
+-63,
+337,
+283,
+103
+],
+"piece": "great_lip"
+},
+"ARGWatHanging49DD": {
+"model": "Argonia\\Xanmeer\\ARGWatHanging49DD.nif",
+"sig": "STAT",
+"obnd": [
+-83,
+-41,
+-288,
+92,
+21,
+5
+],
+"piece": "hanging"
+},
+"ARGWatRockD2C2": {
+"model": "Argonia\\Xanmeer\\ARGWatRockD2C2.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-141,
+-85,
+1393,
+400,
+872
+],
+"piece": "rock"
+},
+"ARGWatBath14BD": {
+"model": "Argonia\\Xanmeer\\ARGWatBath14BD.nif",
+"sig": "STAT",
+"obnd": [
+-88,
+-74,
+0,
+88,
+74,
+40
+],
+"piece": "bath"
+},
+"ARGWatQuay909D": {
+"model": "Argonia\\Xanmeer\\ARGWatQuay909D.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-12,
+-224,
+123,
+44,
+2
+],
+"piece": "quay"
+},
+"ARGWatPortalDA22": {
+"model": "Argonia\\Xanmeer\\ARGWatPortalDA22.nif",
+"sig": "STAT",
+"obnd": [
+-169,
+-54,
+0,
+170,
+54,
+213
+],
+"piece": "portal"
+},
+"ARGWatBoulderCB85": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulderCB85.nif",
+"sig": "STAT",
+"obnd": [
+-83,
+-42,
+-27,
+52,
+40,
+60
 ],
 "piece": "boulder"
+},
+"ARGWatPaving4F97": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving4F97.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+893,
+1134,
+1
+],
+"piece": "paving"
+},
+"ARGWatPaving4BA5": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving4BA5.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+893,
+1134,
+1
+],
+"piece": "paving"
+},
+"ARGWatWallCreeper28DA": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper28DA.nif",
+"sig": "STAT",
+"obnd": [
+-15,
+-46,
+140,
+234,
+33,
+265
+],
+"piece": "wall_creeper"
+},
+"ARGWatGreatBasinF3A1": {
+"model": "Argonia\\Xanmeer\\ARGWatGreatBasinF3A1.nif",
+"sig": "STAT",
+"obnd": [
+-487,
+-898,
+-1117,
+487,
+45,
+-806
+],
+"piece": "great_basin"
+},
+"ARGWatBoulderC41B": {
+"model": "Argonia\\Xanmeer\\ARGWatBoulderC41B.nif",
+"sig": "STAT",
+"obnd": [
+-58,
+-56,
+-16,
+47,
+38,
+53
+],
+"piece": "boulder"
+},
+"ARGWatWall5AD7": {
+"model": "Argonia\\Xanmeer\\ARGWatWall5AD7.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-7,
+0,
+154,
+35,
+257
+],
+"piece": "wall"
+},
+"ARGWatWallCreeper236B": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper236B.nif",
+"sig": "STAT",
+"obnd": [
+-10,
+-43,
+179,
+187,
+30,
+297
+],
+"piece": "wall_creeper"
+},
+"ARGWatWallCreeper6B3C": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6B3C.nif",
+"sig": "STAT",
+"obnd": [
+-6,
+-48,
+133,
+235,
+34,
+251
+],
+"piece": "wall_creeper"
+},
+"ARGWatQuayDEC2": {
+"model": "Argonia\\Xanmeer\\ARGWatQuayDEC2.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-13,
+-238,
+602,
+47,
+3
+],
+"piece": "quay"
+},
+"ARGWatWallCreeper1E4C": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1E4C.nif",
+"sig": "STAT",
+"obnd": [
+-7,
+-47,
+160,
+154,
+34,
+296
+],
+"piece": "wall_creeper"
+},
+"ARGWatTierEA74": {
+"model": "Argonia\\Xanmeer\\ARGWatTierEA74.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-44,
+-1,
+442,
+29,
+257
+],
+"piece": "tier"
 },
 "ARGWatWallCreeperC3BA": {
 "model": "Argonia\\Xanmeer\\ARGWatWallCreeperC3BA.nif",
@@ -701,304 +1208,18 @@
 ],
 "piece": "wall_creeper"
 },
-"ARGWatTierEA74": {
-"model": "Argonia\\Xanmeer\\ARGWatTierEA74.nif",
+"ARGWatTumbleE1F0": {
+"model": "Argonia\\Xanmeer\\ARGWatTumbleE1F0.nif",
 "sig": "STAT",
 "obnd": [
-0,
--44,
--1,
-442,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatQuarryD659": {
-"model": "Argonia\\Xanmeer\\ARGWatQuarryD659.nif",
-"sig": "STAT",
-"obnd": [
-0,
--24,
-0,
-513,
-21,
-214
-],
-"piece": "quarry"
-},
-"ARGWatQuayDEC2": {
-"model": "Argonia\\Xanmeer\\ARGWatQuayDEC2.nif",
-"sig": "STAT",
-"obnd": [
-0,
--13,
--238,
-602,
-47,
-3
-],
-"piece": "quay"
-},
-"ARGWatTier58CB": {
-"model": "Argonia\\Xanmeer\\ARGWatTier58CB.nif",
-"sig": "STAT",
-"obnd": [
-0,
--43,
-0,
-85,
-29,
-256
-],
-"piece": "tier"
-},
-"ARGWatWallCreeper1681": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1681.nif",
-"sig": "STAT",
-"obnd": [
--23,
--44,
-201,
-256,
-36,
-337
-],
-"piece": "wall_creeper"
-},
-"ARGWatHangingFAA3": {
-"model": "Argonia\\Xanmeer\\ARGWatHangingFAA3.nif",
-"sig": "STAT",
-"obnd": [
--103,
--36,
--304,
-91,
-34,
-5
-],
-"piece": "hanging"
-},
-"ARGWatTier04C4": {
-"model": "Argonia\\Xanmeer\\ARGWatTier04C4.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-210,
-166,
-257
-],
-"piece": "tier"
-},
-"ARGWatBoulder4807": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder4807.nif",
-"sig": "STAT",
-"obnd": [
--58,
--41,
--25,
-69,
-40,
-54
-],
-"piece": "boulder"
-},
-"ARGWatWallCreeper6B3C": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6B3C.nif",
-"sig": "STAT",
-"obnd": [
--6,
--48,
-133,
-235,
-34,
-251
-],
-"piece": "wall_creeper"
-},
-"ARGWatBoulder780F": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder780F.nif",
-"sig": "STAT",
-"obnd": [
--69,
--48,
--26,
-64,
+-51,
+-66,
+-20,
 51,
-66
-],
-"piece": "boulder"
-},
-"ARGWatTier5075": {
-"model": "Argonia\\Xanmeer\\ARGWatTier5075.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-313,
-269,
-257
-],
-"piece": "tier"
-},
-"ARGWatPortalDA22": {
-"model": "Argonia\\Xanmeer\\ARGWatPortalDA22.nif",
-"sig": "STAT",
-"obnd": [
--169,
--54,
-0,
-170,
-54,
-213
-],
-"piece": "portal"
-},
-"ARGWatBoulder24E9": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder24E9.nif",
-"sig": "STAT",
-"obnd": [
--39,
--27,
--16,
-40,
 37,
-38
+51
 ],
-"piece": "boulder"
-},
-"ARGWatTier68F7": {
-"model": "Argonia\\Xanmeer\\ARGWatTier68F7.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-186,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatTroughE72D": {
-"model": "Argonia\\Xanmeer\\ARGWatTroughE72D.nif",
-"sig": "STAT",
-"obnd": [
-702,
--1146,
-70,
-838,
--148,
-134
-],
-"piece": "trough"
-},
-"ARGWatBoulder059C": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder059C.nif",
-"sig": "STAT",
-"obnd": [
--47,
--55,
--17,
-51,
-36,
-59
-],
-"piece": "boulder"
-},
-"ARGWatBoulder0ACE": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder0ACE.nif",
-"sig": "STAT",
-"obnd": [
--42,
--44,
--19,
-44,
-46,
-52
-],
-"piece": "boulder"
-},
-"ARGWatPaving4BA5": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving4BA5.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-893,
-1134,
-1
-],
-"piece": "paving"
-},
-"ARGWatNewel447D": {
-"model": "Argonia\\Xanmeer\\ARGWatNewel447D.nif",
-"sig": "STAT",
-"obnd": [
--51,
--51,
-0,
-51,
-51,
-61
-],
-"piece": "newel"
-},
-"ARGWatWallCreeperA764": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperA764.nif",
-"sig": "STAT",
-"obnd": [
--10,
--44,
-114,
-189,
-31,
-234
-],
-"piece": "wall_creeper"
-},
-"ARGWatHanging49DD": {
-"model": "Argonia\\Xanmeer\\ARGWatHanging49DD.nif",
-"sig": "STAT",
-"obnd": [
--83,
--41,
--288,
-92,
-21,
-5
-],
-"piece": "hanging"
-},
-"ARGWatBracket8F37": {
-"model": "Argonia\\Xanmeer\\ARGWatBracket8F37.nif",
-"sig": "STAT",
-"obnd": [
--24,
--13,
--12,
-24,
-30,
-9
-],
-"piece": "bracket"
-},
-"ARGWatWallCreeperCA83": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperCA83.nif",
-"sig": "STAT",
-"obnd": [
--15,
--43,
-189,
-88,
-8,
-296
-],
-"piece": "wall_creeper"
+"piece": "tumble"
 },
 "ARGWatQuarry3DE1": {
 "model": "Argonia\\Xanmeer\\ARGWatQuarry3DE1.nif",
@@ -1013,486 +1234,83 @@
 ],
 "piece": "quarry"
 },
-"ARGWatTumbleF940": {
-"model": "Argonia\\Xanmeer\\ARGWatTumbleF940.nif",
-"sig": "STAT",
-"obnd": [
--109,
--127,
--26,
-136,
-109,
-82
-],
-"piece": "tumble"
-},
-"ARGWatBath14BD": {
-"model": "Argonia\\Xanmeer\\ARGWatBath14BD.nif",
-"sig": "STAT",
-"obnd": [
--88,
--74,
-0,
-88,
-74,
-40
-],
-"piece": "bath"
-},
-"ARGWatGreatLipAB12": {
-"model": "Argonia\\Xanmeer\\ARGWatGreatLipAB12.nif",
-"sig": "STAT",
-"obnd": [
--337,
-13,
--63,
-337,
-283,
-103
-],
-"piece": "great_lip"
-},
-"ARGWatQuay6A16": {
-"model": "Argonia\\Xanmeer\\ARGWatQuay6A16.nif",
-"sig": "STAT",
-"obnd": [
--1,
--12,
--238,
-461,
-47,
-3
-],
-"piece": "quay"
-},
-"ARGWatWall5AD7": {
-"model": "Argonia\\Xanmeer\\ARGWatWall5AD7.nif",
+"ARGWatQuarry7ACE": {
+"model": "Argonia\\Xanmeer\\ARGWatQuarry7ACE.nif",
 "sig": "STAT",
 "obnd": [
 0,
--7,
-0,
-154,
-35,
-257
-],
-"piece": "wall"
-},
-"ARGWatTier7E8A": {
-"model": "Argonia\\Xanmeer\\ARGWatTier7E8A.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-395,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatTumble94C4": {
-"model": "Argonia\\Xanmeer\\ARGWatTumble94C4.nif",
-"sig": "STAT",
-"obnd": [
--49,
--44,
--12,
-62,
-63,
-28
-],
-"piece": "tumble"
-},
-"ARGWatWallCreeperC283": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC283.nif",
-"sig": "STAT",
-"obnd": [
--13,
--45,
-242,
-232,
-32,
-378
-],
-"piece": "wall_creeper"
-},
-"ARGWatSpoutStonesAA50": {
-"model": "Argonia\\Xanmeer\\ARGWatSpoutStonesAA50.nif",
-"sig": "STAT",
-"obnd": [
--59,
--27,
--54,
-59,
-71,
-21
-],
-"piece": "spout_stones"
-},
-"ARGWatTroughE339": {
-"model": "Argonia\\Xanmeer\\ARGWatTroughE339.nif",
-"sig": "STAT",
-"obnd": [
-702,
--10,
-326,
-838,
-550,
-380
-],
-"piece": "trough"
-},
-"ARGWatBath6449": {
-"model": "Argonia\\Xanmeer\\ARGWatBath6449.nif",
-"sig": "STAT",
-"obnd": [
--88,
--74,
-0,
-88,
-74,
-40
-],
-"piece": "bath"
-},
-"ARGWatTierEEF5": {
-"model": "Argonia\\Xanmeer\\ARGWatTierEEF5.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-158,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatBasin1856": {
-"model": "Argonia\\Xanmeer\\ARGWatBasin1856.nif",
-"sig": "STAT",
-"obnd": [
--46,
--38,
-0,
-46,
-38,
-31
-],
-"piece": "basin"
-},
-"ARGWatQuay909D": {
-"model": "Argonia\\Xanmeer\\ARGWatQuay909D.nif",
-"sig": "STAT",
-"obnd": [
-0,
--12,
--224,
-123,
-44,
-2
-],
-"piece": "quay"
-},
-"ARGWatWallCreeperC484": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperC484.nif",
-"sig": "STAT",
-"obnd": [
--16,
--44,
-199,
-140,
-31,
-293
-],
-"piece": "wall_creeper"
-},
-"ARGWatTierD954": {
-"model": "Argonia\\Xanmeer\\ARGWatTierD954.nif",
-"sig": "STAT",
-"obnd": [
-0,
--44,
--1,
-158,
-29,
-257
-],
-"piece": "tier"
-},
-"ARGWatBoulderC6AE": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulderC6AE.nif",
-"sig": "STAT",
-"obnd": [
--69,
--66,
 -19,
-58,
-52,
-74
-],
-"piece": "boulder"
-},
-"ARGWatPaving4F97": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving4F97.nif",
-"sig": "STAT",
-"obnd": [
 0,
-0,
--1,
-893,
-1134,
-1
-],
-"piece": "paving"
-},
-"ARGWatQuarry5B2A": {
-"model": "Argonia\\Xanmeer\\ARGWatQuarry5B2A.nif",
-"sig": "STAT",
-"obnd": [
-0,
--7,
-0,
-133,
+692,
 21,
 214
 ],
 "piece": "quarry"
 },
-"ARGWatBoulder66F4": {
-"model": "Argonia\\Xanmeer\\ARGWatBoulder66F4.nif",
+"ARGWatWallCreeper6AD3": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6AD3.nif",
 "sig": "STAT",
 "obnd": [
--50,
--42,
--21,
-56,
-39,
-69
-],
-"piece": "boulder"
-},
-"ARGWatRockC523": {
-"model": "Argonia\\Xanmeer\\ARGWatRockC523.nif",
-"sig": "STAT",
-"obnd": [
--35,
--128,
--86,
-1358,
-312,
-845
-],
-"piece": "rock"
-},
-"ARGWatWallCreeperE9D9": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeperE9D9.nif",
-"sig": "STAT",
-"obnd": [
--14,
--41,
-78,
-225,
-33,
-221
-],
-"piece": "wall_creeper"
-},
-"ARGWatFirebowlB469": {
-"model": "Argonia\\Xanmeer\\ARGWatFirebowlB469.nif",
-"sig": "STAT",
-"obnd": [
--28,
--28,
-0,
-28,
-28,
-69
-],
-"piece": "firebowl"
-},
-"ARGWatPavingE490": {
-"model": "Argonia\\Xanmeer\\ARGWatPavingE490.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
-0,
+-26,
+-47,
 234,
-119,
-0
-],
-"piece": "paving"
-},
-"ARGWatWallCreeper467C": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper467C.nif",
-"sig": "STAT",
-"obnd": [
--13,
--41,
-70,
-119,
-32,
-206
+217,
+36,
+349
 ],
 "piece": "wall_creeper"
 },
-"ARGWatPaving5D98": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving5D98.nif",
+"ARGWatWallCreeper22CA": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper22CA.nif",
 "sig": "STAT",
 "obnd": [
-0,
-0,
--1,
-203,
-349,
-0
-],
-"piece": "paving"
-},
-"ARGWatWallCreeper6373": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6373.nif",
-"sig": "STAT",
-"obnd": [
--18,
--44,
-79,
-73,
-32,
-217
+-15,
+-43,
+192,
+111,
+30,
+292
 ],
 "piece": "wall_creeper"
 },
-"ARGWatLianas6A6B": {
-"model": "Argonia\\Xanmeer\\ARGWatLianas6A6B.nif",
+"ARGWatWallCreeperF02E": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeperF02E.nif",
 "sig": "STAT",
 "obnd": [
 -9,
--19,
--86,
-143,
-22,
-22
-],
-"piece": "lianas"
-},
-"ARGWatBath3D0C": {
-"model": "Argonia\\Xanmeer\\ARGWatBath3D0C.nif",
-"sig": "STAT",
-"obnd": [
--67,
--53,
-0,
-67,
-53,
-42
-],
-"piece": "bath"
-},
-"ARGWatBasinD982": {
-"model": "Argonia\\Xanmeer\\ARGWatBasinD982.nif",
-"sig": "STAT",
-"obnd": [
--61,
--31,
-0,
-61,
+-42,
+100,
+165,
 31,
-28
+223
 ],
-"piece": "basin"
+"piece": "wall_creeper"
 },
-"ARGWatWallBFA2": {
-"model": "Argonia\\Xanmeer\\ARGWatWallBFA2.nif",
+"ARGWatBracket8F37": {
+"model": "Argonia\\Xanmeer\\ARGWatBracket8F37.nif",
 "sig": "STAT",
 "obnd": [
-0,
--8,
--1,
-1025,
-35,
-385
+-24,
+-13,
+-12,
+24,
+30,
+9
 ],
-"piece": "wall"
+"piece": "bracket"
 },
-"ARGWatTank515C": {
-"model": "Argonia\\Xanmeer\\ARGWatTank515C.nif",
+"ARGWatCistern0303": {
+"model": "Argonia\\Xanmeer\\ARGWatCistern0303.nif",
 "sig": "STAT",
 "obnd": [
--88,
--101,
--1,
-93,
-98,
-137
-],
-"piece": "tank"
-},
-"ARGWatWellE47F": {
-"model": "Argonia\\Xanmeer\\ARGWatWellE47F.nif",
-"sig": "STAT",
-"obnd": [
--77,
--84,
+-168,
+-172,
 -245,
-77,
-119,
+168,
+172,
 0
 ],
-"piece": "well"
-},
-"ARGWatWallCreeper9A88": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper9A88.nif",
-"sig": "STAT",
-"obnd": [
--8,
--44,
-106,
-105,
-26,
-239
-],
-"piece": "wall_creeper"
-},
-"ARGWatWall1E28": {
-"model": "Argonia\\Xanmeer\\ARGWatWall1E28.nif",
-"sig": "STAT",
-"obnd": [
-0,
--8,
--1,
-769,
-8,
-385
-],
-"piece": "wall"
-},
-"ARGWatBenchFC3E": {
-"model": "Argonia\\Xanmeer\\ARGWatBenchFC3E.nif",
-"sig": "STAT",
-"obnd": [
--77,
--33,
-0,
-77,
-0,
-31
-],
-"piece": "bench"
-},
-"ARGWatWallCreeper1809": {
-"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1809.nif",
-"sig": "STAT",
-"obnd": [
--10,
--39,
-119,
-113,
-22,
-288
-],
-"piece": "wall_creeper"
+"piece": "cistern_"
 },
 "ARGWatWall01D6": {
 "model": "Argonia\\Xanmeer\\ARGWatWall01D6.nif",
@@ -1507,31 +1325,18 @@
 ],
 "piece": "wall"
 },
-"ARGWatCeilingE3BE": {
-"model": "Argonia\\Xanmeer\\ARGWatCeilingE3BE.nif",
+"ARGWatCoping99E5": {
+"model": "Argonia\\Xanmeer\\ARGWatCoping99E5.nif",
 "sig": "STAT",
 "obnd": [
--18,
--18,
--21,
-1042,
-786,
-5
+-109,
+-116,
+-5,
+109,
+116,
+8
 ],
-"piece": "ceiling"
-},
-"ARGWatPaving7D9D": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving7D9D.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
-0,
-154,
-62,
-0
-],
-"piece": "paving"
+"piece": "coping"
 },
 "ARGWatHallLipD9D3": {
 "model": "Argonia\\Xanmeer\\ARGWatHallLipD9D3.nif",
@@ -1546,6 +1351,32 @@
 ],
 "piece": "hall_lip"
 },
+"ARGWatFirebowlB469": {
+"model": "Argonia\\Xanmeer\\ARGWatFirebowlB469.nif",
+"sig": "STAT",
+"obnd": [
+-28,
+-28,
+0,
+28,
+28,
+69
+],
+"piece": "firebowl"
+},
+"ARGWatWall1E28": {
+"model": "Argonia\\Xanmeer\\ARGWatWall1E28.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-8,
+-1,
+769,
+8,
+385
+],
+"piece": "wall"
+},
 "ARGWatHangingFC39": {
 "model": "Argonia\\Xanmeer\\ARGWatHangingFC39.nif",
 "sig": "STAT",
@@ -1559,57 +1390,18 @@
 ],
 "piece": "hanging"
 },
-"ARGWatPaving8B35": {
-"model": "Argonia\\Xanmeer\\ARGWatPaving8B35.nif",
+"ARGWatWellE47F": {
+"model": "Argonia\\Xanmeer\\ARGWatWellE47F.nif",
 "sig": "STAT",
 "obnd": [
-0,
-0,
-0,
-80,
-230,
+-77,
+-84,
+-245,
+77,
+119,
 0
 ],
-"piece": "paving"
-},
-"ARGWatSeepEBDB": {
-"model": "Argonia\\Xanmeer\\ARGWatSeepEBDB.nif",
-"sig": "STAT",
-"obnd": [
--46,
--12,
--4,
-50,
-5,
-34
-],
-"piece": "seep"
-},
-"ARGWatShelf55D1": {
-"model": "Argonia\\Xanmeer\\ARGWatShelf55D1.nif",
-"sig": "STAT",
-"obnd": [
--67,
--31,
-25,
-67,
-0,
-106
-],
-"piece": "shelf"
-},
-"ARGWatDive89D4": {
-"model": "Argonia\\Xanmeer\\ARGWatDive89D4.nif",
-"sig": "STAT",
-"obnd": [
-588,
-580,
--228,
-791,
-686,
--101
-],
-"piece": "dive"
+"piece": "well"
 },
 "ARGWatPaving1DD0": {
 "model": "Argonia\\Xanmeer\\ARGWatPaving1DD0.nif",
@@ -1624,6 +1416,136 @@
 ],
 "piece": "paving"
 },
+"ARGWatCorbel82FA": {
+"model": "Argonia\\Xanmeer\\ARGWatCorbel82FA.nif",
+"sig": "STAT",
+"obnd": [
+-25,
+-51,
+4,
+25,
+0,
+91
+],
+"piece": "corbel"
+},
+"ARGWatPaving5D98": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving5D98.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+203,
+349,
+0
+],
+"piece": "paving"
+},
+"ARGWatPavingE490": {
+"model": "Argonia\\Xanmeer\\ARGWatPavingE490.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+0,
+234,
+119,
+0
+],
+"piece": "paving"
+},
+"ARGWatHangingE93C": {
+"model": "Argonia\\Xanmeer\\ARGWatHangingE93C.nif",
+"sig": "STAT",
+"obnd": [
+-66,
+-37,
+-171,
+75,
+44,
+5
+],
+"piece": "hanging"
+},
+"ARGWatWallCreeper6373": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper6373.nif",
+"sig": "STAT",
+"obnd": [
+-18,
+-44,
+79,
+73,
+32,
+217
+],
+"piece": "wall_creeper"
+},
+"ARGWatBasinD982": {
+"model": "Argonia\\Xanmeer\\ARGWatBasinD982.nif",
+"sig": "STAT",
+"obnd": [
+-61,
+-31,
+0,
+61,
+31,
+28
+],
+"piece": "basin"
+},
+"ARGWatTank515C": {
+"model": "Argonia\\Xanmeer\\ARGWatTank515C.nif",
+"sig": "STAT",
+"obnd": [
+-88,
+-101,
+-1,
+93,
+98,
+137
+],
+"piece": "tank"
+},
+"ARGWatWallCreeper9A88": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper9A88.nif",
+"sig": "STAT",
+"obnd": [
+-8,
+-44,
+106,
+105,
+26,
+239
+],
+"piece": "wall_creeper"
+},
+"ARGWatCeilingE3BE": {
+"model": "Argonia\\Xanmeer\\ARGWatCeilingE3BE.nif",
+"sig": "STAT",
+"obnd": [
+-18,
+-18,
+-21,
+1042,
+786,
+5
+],
+"piece": "ceiling"
+},
+"ARGWatWallCreeper1809": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper1809.nif",
+"sig": "STAT",
+"obnd": [
+-10,
+-39,
+119,
+113,
+22,
+288
+],
+"piece": "wall_creeper"
+},
 "ARGWatBasin37E6": {
 "model": "Argonia\\Xanmeer\\ARGWatBasin37E6.nif",
 "sig": "STAT",
@@ -1637,15 +1559,41 @@
 ],
 "piece": "basin"
 },
-"ARGWatHangingE93C": {
-"model": "Argonia\\Xanmeer\\ARGWatHangingE93C.nif",
+"ARGWatPaving8B35": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving8B35.nif",
 "sig": "STAT",
 "obnd": [
--66,
--37,
--171,
-75,
-44,
+0,
+0,
+0,
+80,
+230,
+0
+],
+"piece": "paving"
+},
+"ARGWatPavingAC72": {
+"model": "Argonia\\Xanmeer\\ARGWatPavingAC72.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+-1,
+1025,
+420,
+1
+],
+"piece": "paving"
+},
+"ARGWatHanging2A1F": {
+"model": "Argonia\\Xanmeer\\ARGWatHanging2A1F.nif",
+"sig": "STAT",
+"obnd": [
+-63,
+-31,
+-105,
+45,
+41,
 5
 ],
 "piece": "hanging"
@@ -1662,6 +1610,136 @@
 393
 ],
 "piece": "wall"
+},
+"ARGWatBroken9FBE": {
+"model": "Argonia\\Xanmeer\\ARGWatBroken9FBE.nif",
+"sig": "STAT",
+"obnd": [
+-90,
+-70,
+-11,
+79,
+67,
+3
+],
+"piece": "broken"
+},
+"ARGWatBroken9FEC": {
+"model": "Argonia\\Xanmeer\\ARGWatBroken9FEC.nif",
+"sig": "STAT",
+"obnd": [
+-96,
+-74,
+-11,
+86,
+81,
+3
+],
+"piece": "broken"
+},
+"ARGWatWallBFA2": {
+"model": "Argonia\\Xanmeer\\ARGWatWallBFA2.nif",
+"sig": "STAT",
+"obnd": [
+0,
+-8,
+-1,
+1025,
+35,
+385
+],
+"piece": "wall"
+},
+"ARGWatShelf55D1": {
+"model": "Argonia\\Xanmeer\\ARGWatShelf55D1.nif",
+"sig": "STAT",
+"obnd": [
+-67,
+-31,
+25,
+67,
+0,
+106
+],
+"piece": "shelf"
+},
+"ARGWatBrokenCCE9": {
+"model": "Argonia\\Xanmeer\\ARGWatBrokenCCE9.nif",
+"sig": "STAT",
+"obnd": [
+-89,
+-76,
+-10,
+83,
+78,
+3
+],
+"piece": "broken"
+},
+"ARGWatBenchFC3E": {
+"model": "Argonia\\Xanmeer\\ARGWatBenchFC3E.nif",
+"sig": "STAT",
+"obnd": [
+-77,
+-33,
+0,
+77,
+0,
+31
+],
+"piece": "bench"
+},
+"ARGWatPaving7D9D": {
+"model": "Argonia\\Xanmeer\\ARGWatPaving7D9D.nif",
+"sig": "STAT",
+"obnd": [
+0,
+0,
+0,
+154,
+62,
+0
+],
+"piece": "paving"
+},
+"ARGWatLianas6A6B": {
+"model": "Argonia\\Xanmeer\\ARGWatLianas6A6B.nif",
+"sig": "STAT",
+"obnd": [
+-9,
+-19,
+-86,
+143,
+22,
+22
+],
+"piece": "lianas"
+},
+"ARGWatDive89D4": {
+"model": "Argonia\\Xanmeer\\ARGWatDive89D4.nif",
+"sig": "STAT",
+"obnd": [
+588,
+580,
+-228,
+791,
+686,
+-101
+],
+"piece": "dive"
+},
+"ARGWatSeepEBDB": {
+"model": "Argonia\\Xanmeer\\ARGWatSeepEBDB.nif",
+"sig": "STAT",
+"obnd": [
+-46,
+-12,
+-4,
+50,
+5,
+34
+],
+"piece": "seep"
 },
 "ARGWatCoping6E5B": {
 "model": "Argonia\\Xanmeer\\ARGWatCoping6E5B.nif",
@@ -1689,70 +1767,18 @@
 ],
 "piece": "wall_creeper"
 },
-"ARGWatBroken9FEC": {
-"model": "Argonia\\Xanmeer\\ARGWatBroken9FEC.nif",
+"ARGWatWallCreeper467C": {
+"model": "Argonia\\Xanmeer\\ARGWatWallCreeper467C.nif",
 "sig": "STAT",
 "obnd": [
--96,
--74,
--11,
-86,
-81,
-3
+-13,
+-41,
+70,
+119,
+32,
+206
 ],
-"piece": "broken"
-},
-"ARGWatPavingAC72": {
-"model": "Argonia\\Xanmeer\\ARGWatPavingAC72.nif",
-"sig": "STAT",
-"obnd": [
-0,
-0,
--1,
-1025,
-420,
-1
-],
-"piece": "paving"
-},
-"ARGWatCistern0303": {
-"model": "Argonia\\Xanmeer\\ARGWatCistern0303.nif",
-"sig": "STAT",
-"obnd": [
--168,
--172,
--245,
-168,
-172,
-0
-],
-"piece": "cistern_"
-},
-"ARGWatBroken9FBE": {
-"model": "Argonia\\Xanmeer\\ARGWatBroken9FBE.nif",
-"sig": "STAT",
-"obnd": [
--90,
--70,
--11,
-79,
-67,
-3
-],
-"piece": "broken"
-},
-"ARGWatHanging2A1F": {
-"model": "Argonia\\Xanmeer\\ARGWatHanging2A1F.nif",
-"sig": "STAT",
-"obnd": [
--63,
--31,
--105,
-45,
-41,
-5
-],
-"piece": "hanging"
+"piece": "wall_creeper"
 },
 "ARGWatHead8828": {
 "model": "Argonia\\Xanmeer\\ARGWatHead8828.nif",
@@ -1767,57 +1793,18 @@
 ],
 "piece": "head"
 },
-"ARGWatBrokenCCE9": {
-"model": "Argonia\\Xanmeer\\ARGWatBrokenCCE9.nif",
+"ARGWatBath3D0C": {
+"model": "Argonia\\Xanmeer\\ARGWatBath3D0C.nif",
 "sig": "STAT",
 "obnd": [
--89,
--76,
--10,
-83,
-78,
-3
-],
-"piece": "broken"
-},
-"ARGWatCoping99E5": {
-"model": "Argonia\\Xanmeer\\ARGWatCoping99E5.nif",
-"sig": "STAT",
-"obnd": [
--109,
--116,
--5,
-109,
-116,
-8
-],
-"piece": "coping"
-},
-"ARGWatCorbel82FA": {
-"model": "Argonia\\Xanmeer\\ARGWatCorbel82FA.nif",
-"sig": "STAT",
-"obnd": [
--25,
--51,
-4,
-25,
+-67,
+-53,
 0,
-91
+67,
+53,
+42
 ],
-"piece": "corbel"
-},
-"ARGWatWeatherRootE589": {
-"model": "Argonia\\RootCanopy\\ARGWatWeatherRootE589.nif",
-"sig": "STAT",
-"obnd": [
-933,
--747,
--52,
-1355,
-1137,
-1048
-],
-"piece": "weather_root"
+"piece": "bath"
 },
 "ARGWatRimOfSapF276": {
 "model": "Argonia\\RootCanopy\\ARGWatRimOfSapF276.nif",
@@ -1844,6 +1831,19 @@
 1308
 ],
 "piece": "side_roots"
+},
+"ARGWatWeatherRootE589": {
+"model": "Argonia\\RootCanopy\\ARGWatWeatherRootE589.nif",
+"sig": "STAT",
+"obnd": [
+933,
+-747,
+-52,
+1355,
+1137,
+1048
+],
+"piece": "weather_root"
 },
 "WatRiverHead": {
 "model": "Argonia\\Water\\WatRiverHead.nif",
