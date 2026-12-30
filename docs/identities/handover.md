@@ -10,7 +10,7 @@ The owner asked for a full kit, for building and for furnishing and dressing, do
 
 ## Each kit
 
-Scores are the whole picture / the mean of its squares, from the last reading in `docs/identities/<lane>/studies/close/` on the lane's branch, `kits/id-<lane>`. The middle score is the middle one of the wholes / of the means. "Read" is the number of studies passed, of all there are. Cost is `spent.json`, in dollars at list price, all sessions of the lane together.
+Scores are the whole picture / the mean of its squares, from the last reading in `docs/identities/<lane>/studies/close/` on the lane's branch, `kits/id-<lane>`. The middle score is the middle one of the wholes / of the means. "Pass" is the number of studies passed, of all there are. Cost is `spent.json`, in dollars at list price, all sessions of the lane together.
 
 | Lane, pull request | Peoples | Branch at | Export, made from | Scenes, rooms | Pass | Best | Middle | Worst | Do next | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Three things to watch in every return. A session that has pushed nothing for an 
 - **Exports.** None yet: red-clay, kothringi, root-canopy, imperial-workings. Older than the branch: woven-floating, velothi, ayleid. All the others are drafts to look at, and no place takes one in before its kit passes.
 - **Branches to merge**, each when its kit passes `tools/handover.py check`. Imperial-workings' early commits (d0607f80, d29971a0) hold built models: bring it in as one squashed commit (`git merge --squash`), never by a plain merge.
 - **The register** (`kits/register.json` on main) still says `planned` for nearly every kit here, and has no row for xanmeer-ruin. The true rows are on the branches. Those of woven-reed, floating, red-clay-mound, the three xanmeer kits and ayleid-white say `exported`: make that `in work` until they pass.
-- **Water** ([its page](../water.md), [its log](water/worklog.md)): its movement passed with readers, but its two pictures are short of their studies (55 and 48). Only xanmeer calls its code; its brief asks for two kits, and stilt-reed is the one to take next. Six trials in the game are written and not done ([trials](water/trials.md)), and five questions wait for a measurement ([questions](water/questions.md)). No kit but the show's scene is judged by still water.
+- **Water** ([its page](../water.md), [its log](water/worklog.md)): its movement passed with readers, but its two pictures are short of their studies (55 and 48). Only xanmeer calls its code; its brief asks for two kits, and stilt-reed is the one to take next. Six trials in the game are written and not done ([trials](water/trials.md)), and five questions wait for a measurement ([questions](water/questions.md)).
 - **The walk check** of `tools/handover.py` finds faults in root-canopy, imperial-workings, wreck-timber and velothi that the explorer's walk through the doors does not. In three rooms of imperial-workings it finds no floor. Look first whether `room.json` says `"ref_frame": "metres-ccw"`: without it such faults are false.
 - **Cold readings of all pictures** (`tools/handover.py reader`) are out of date in every lane.
 - **The owner's page**, the artifact `08118fe6-3f44-488e-a37b-9bf383ddd62d`, "The kits of Black Marsh". It shows chosen scenes by people, in pictures and to walk in, with a place for his notes. Xanmeer goes on it first, from its export, by [the explorer](../explorer.md). He sees only what has passed.
