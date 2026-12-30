@@ -50,7 +50,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Shade in corners and under eaves | `kits/core/lite/shade.py`, `place` | Written into vertex colour, so it adds no texture and no draw. It remembers its work and asks again only for pieces that changed | Seconds |
 | Collision | `kits/core/lite/collide.py` | Convex solids made from the real shape, not from its bounding box. Rock and rubble: `follow(tris)` lays the solids under the drawn faces, patch by patch, so nobody walks on air past a broken edge | A few solids a piece |
 | Tops goods lie on | `kits/core/lite/shelved.py` | A shelf, niche, sill, tray or basket is solid as its back, its sides and each board, out to the drawn edge; never one block over a recess, never nothing. `nif.write` does it and stops at a piece that would still drop its goods. A finished model is cured without drawing it again: `python kits/core/lite/goods_solids.py <models> <out> [prefix ...]` | About eight solids a niche |
-| Looking at the work | `kits/core/lite/show.py` outside, `inside.py` in rooms, `zoom.py` for close tiles | One light and one exposure, so two cities can be judged together. Leaves and cloth let light through | Seconds a view |
+| Looking at the work | `kits/core/lite/show.py` outside, `inside.py` in rooms, `zoom.py` for close tiles | One light and one exposure, so two cities can be judged together. Leaves and cloth let light through | Up to minutes a view at 2560 pixels. With `QUICK=1` before the same command (`lite/quick.py`) about a second for each million pixels, after some seconds of setting up: use it for every round |
 | Fires, lamps and candles | `kits/core/lite/fire.py` | You say where a fire burns and how wide its bed is; the game's own flame goes there. `draw` puts a flame in your pictures ([fire](fire-kit.md)) | None: no flame is ever exported |
 | Writing the game's models | `kits/core/lite/nif.py` | Owned by the light kit | None |
 
@@ -209,11 +209,17 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Do not judge brightness or window glow in our renders.** Judge shape, material and proportion here. Light is judged in the game.
 * **A Hist tree is never made in a kit.** Leave a stand-in. The mod puts its own Hist there.
 * **A wall's picture never goes on the ground.** Rain runs and drips belong to upright faces. Laid flat, they read as smears. This happened in Gideon's yards. Give the ground its own sheet, with `runs=0`.
-* **Look for parts drawn twice.** A checker that adds a back to every face seen from behind also hides a part that was modelled inside out: it then costs double and lights wrongly. Many added backs on one part mean its faces are turned the wrong way. Turn them; do not leave the backs.
+* **Look for parts drawn twice.** A checker that adds a back to every face seen from behind also hides a part that was modelled inside out: it then costs double and lights wrongly. Many added backs on one part mean its faces are turned the wrong way. Turn them; do not leave the backs. `winding.inward(mesh)` in `kits/core/lite/winding.py` names every root, pipe, log or cap that was drawn inside out: call it on your pieces as soon as they are made. In the game such a root shows its far wall, reads as a smooth pale tube, and Blender hides it from you.
 * **Rope goes round the post as the post stands.** Take the post's two ends, not an upright box at its foot, and let each turn touch the wood between crests (`wrap` in `kits/arnesian/sleeper_kit.py`).
 * **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
 * **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.
 * **What places things reads fixed sizes, not the model's own.** Otherwise a rock with fewer triangles moves every rock scattered after it.
+* **Set a small thing on the wall that was built, not on the wall that was planned.** A rough wall swells and falls by several centimetres, so a bead, a hook or a lamp set on the ideal face hangs before the hollows. Read the built face first (`flatten` in `kits/kothringi-stone/ko_stone.py`), and give a loose bead a cobble of its own to sit in (`setting`).
+* **Rubble needs two layers.** A sheet of laid fieldstone with even, flat stones (`masonry.Stone(flat=, even=)`), and over it one real stone in eight that stands 2 to 6 cm out of the wall (`ko_base.stick`). The sheet alone reads as wallpaper; modelled stones alone cost too much.
+* **Cut a figure's head finer than its robe.** Head and hands at a step of 7.5 mm, the robe at 17 mm, with the hollows darkened from the solid itself. Use a sheet with a calm grain: on speckled granite a face cannot be seen (`ko_carve`).
+* **A window seen from inside needs its day.** A lit card just behind the opening (`ko_dress.day`), or it is a black hole. A room seen from outside through an open door needs dark inner faces, or its far wall reads as a filled doorway.
+* **A lashing goes round one timber at a time.** Turns round the lintel on both sides of a post, and turns round the post's head under it. One loop round both passes through the wood.
+* **Two runs of one gallery read the same path.** Their ends then meet without a slit (`ko_deep.Part`). What stands on a sloping floor stands on a levelled slab.
 
 ## How a lesson gets here
 
