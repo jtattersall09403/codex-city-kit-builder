@@ -1,0 +1,184 @@
+{
+ "leave": "its pines behind the drum: our trees are swamp trees",
+ "study_sha": "aa5dbb99b81f3ee2cef51b2448f851cf98df262c83fdce34b5724606cd528870",
+ "renders": [
+  "drowned-prison-1.jpg",
+  "drowned-prison-2.jpg",
+  "drowned-prison-3.jpg"
+ ],
+ "renders_sha": [
+  "9a26a01dc7dc2b1a8f2f71d6fb746287af27d36d1c82aa62633f8b68a235df9a",
+  "539343ee6afb70cef8780fd124cf59d3e6d5d2a781365180bf7267e5bfb57da2",
+  "1cad7ea4d792511fc8b2c73daf1240d64dc7384d46b5aa24ac957654ad076ffc"
+ ],
+ "whole": {
+  "says": "Masonry and drums near the study. Short: foreground flat, pale and dry (sand, plain plank deck over the causeway) where the study has broken wet paving, dark water, moss; warm haze flattens depth; right side is a flat reed screen instead of stepped stonework.",
+  "score": 76
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "drum top: merlons, corbels, two iron braziers, brick band",
+   "ours": [
+    0,
+    0,
+    3,
+    2.2
+   ],
+   "render": 1,
+   "there": "drum top with corbels, merlons, brazier baskets, brick band",
+   "says": "ours as rich; corbels and coping crisper, merlon row thinner",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "middle drum ashlar with braced timber gallery and rail; pines",
+   "ours": [
+    3.6,
+    1,
+    5.6,
+    3.3
+   ],
+   "render": 1,
+   "there": "middle drum with railed, braced timber gallery, brick band",
+   "says": "ours as rich; timber thin but full",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "drum with brick bands, timber crane and braced platform with brazier",
+   "ours": [
+    5.6,
+    0,
+    7.3,
+    3
+   ],
+   "render": 1,
+   "there": "drum with crane, rope, gallery, brick band",
+   "says": "ours lacks the hook and the separate loading platform with brazier; stone as good",
+   "score": 88
+  },
+  {
+   "square": "A4",
+   "shows": "free-standing moss-hung pines, not counted",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "free-standing trees, the game's own; not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "drum wall: coursed stone, arrow slit, brick bands, washing, ivy",
+   "ours": [
+    0,
+    3,
+    2.4,
+    6
+   ],
+   "render": 1,
+   "there": "drum wall with slit, brick band, large ivy clump",
+   "says": "stone as good; ivy is flat dark leaf cards with no stems, over the wall and slit",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "curtain wall with buttresses, crenel course, brick band, lamp",
+   "ours": [
+    2.6,
+    3.8,
+    4.8,
+    7
+   ],
+   "render": 1,
+   "there": "curtain wall with buttresses, crenels, brick band, lamp",
+   "says": "about equal; thinner moss and staining at the foot",
+   "score": 92
+  },
+  {
+   "square": "B3",
+   "shows": "curtain wall right of gate, crenel course, buttress, brick band, arch",
+   "ours": [
+    4.8,
+    3.8,
+    7.3,
+    7
+   ],
+   "render": 1,
+   "there": "curtain wall, gate arch, brick band, slit frames",
+   "says": "about equal; shallower joints, no moss or wet stain at foot",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "stepped wall end with brazier, timber deck and washing behind, lamp post",
+   "ours": [
+    7.8,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "flat reed screen wall, a little stone behind, a tree root",
+   "says": "study has a stepped stone wall end with coping, brazier, timber deck and washing; ours a flat uniform screen",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "plank jetty, mooring posts, boats, reeds, wall foot",
+   "ours": [
+    0,
+    7,
+    3.5,
+    10
+   ],
+   "render": 1,
+   "there": "plank jetty, posts, two boats, reeds, wall foot",
+   "says": "parts all there but pale and flat, sandy bed with no dark water or mossy wall foot; reeds thin straw lines",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "paved causeway with broken edge and loose planks, boat, fish rack",
+   "ours": [
+    2.8,
+    7,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "wide plank deck over the causeway, kerb, post, sand",
+   "says": "study has broken paving, raised slabs, fallen stones and boards; ours a uniform deck with no break or wear, sand showing under",
+   "score": 52
+  },
+  {
+   "square": "C3",
+   "shows": "plank door in brick arch, paved causeway with kerb, boat, rubble",
+   "ours": [
+    4,
+    6,
+    6.4,
+    8.8
+   ],
+   "render": 1,
+   "there": "gate door in brick arch, flat paved causeway with kerbs",
+   "says": "door and arch equal; paving is flat texture with no raised slabs, moss or rubble at edges, bare sand patch",
+   "score": 72
+  },
+  {
+   "square": "C4",
+   "shows": "wall foot with brick relieving arch, fallen masonry, reeds, water",
+   "ours": [
+    8,
+    6.3,
+    10,
+    8.8
+   ],
+   "render": 1,
+   "there": "sandy camp with stand-in goods, roots, wall foot with brick arch",
+   "says": "study has wall foot in water with fallen masonry, reeds, scum; ours bare flat sand meets the wall, rubble is one faceted lump",
+   "score": 55
+  }
+ ],
+ "whole_sha": "4951eb240f0afdb33b86cb12675f7bac1f962ce4ba29d1d2bb74555981921e1c"
+}

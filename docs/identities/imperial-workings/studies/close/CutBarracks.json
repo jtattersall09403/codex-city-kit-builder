@@ -1,0 +1,187 @@
+{
+ "leave": "the wheel on its rack",
+ "study_sha": "9dfe238692c73bc24ff7783254928c181e80a6b0050bd0791e2f6f188db6e677",
+ "renders": [
+  "cut-fort-4.jpg",
+  "cut-fort-5.jpg"
+ ],
+ "renders_sha": [
+  "8b1a1dbb7ed4846d249a06e79dcaa5e121d0f3484781494c73caa4c6cc270d55",
+  "4edb994e9c9a3d371d74222814809bfa19454f394e967601ebea10f6cf618764"
+ ],
+ "whole": {
+  "says": "study: pale tooled limestone with cut bunk niches, window daylight, moulded door surround and hearth; ours has the piers and vault well made but one noisy brown rock texture, no window, timber bunks for rock niches, a flat glowing hearth and bare middle floor",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tooled rock ceiling with grooves and cracks rounding into the wall over a window head",
+   "ours": [
+    0,
+    0,
+    2.8,
+    4
+   ],
+   "render": 2,
+   "there": "pocked rock ceiling and wall ledge, no window head",
+   "says": "study richer: deep rounded arris into a window head, long tool strokes and fine cracks; ours a pitted noise texture with a soft corner",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "tooled ceiling with chisel fans, flared pier head, cut tally mark on the wall",
+   "ours": [
+    1,
+    0,
+    4.6,
+    3
+   ],
+   "render": 1,
+   "there": "flared pier head into ceiling",
+   "says": "study richer in tooling and cut tally mark; ours flare well formed but smeared, faceted texture patches at the capital, no chisel fans or mark",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling with cracks and tool strokes, two flared pier heads",
+   "ours": [
+    4,
+    0,
+    7.6,
+    3
+   ],
+   "render": 1,
+   "there": "one pier head in this crop, ceiling",
+   "says": "study richer: directional tool strokes and cracks; ours uniform pitted noise, form good",
+   "score": 75
+  },
+  {
+   "square": "A4",
+   "shows": "ceiling rolling into wall, soot stain from the hearth",
+   "ours": [
+    7.4,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "flat ceiling, hard-edged alcove over the hearth end",
+   "says": "study richer: smooth rolled cornice with soot staining; ours sharp-cornered dark cut with a stepped notch and a flat shading band, no soot bloom",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "deep splayed window reveal with moss on the sill, arched candle niche with wax runs, bunk niche edges",
+   "ours": [
+    0,
+    3,
+    3.8,
+    6.2
+   ],
+   "render": 2,
+   "there": "flat wall with one small candle niche; a flat patterned panel at the frame edge, no window",
+   "says": "study much richer: deep splayed window with mossy sill and daylight, arched niche with wax runs; ours no window reveal, small square niche",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "two rock-cut bunk niches with bedding and tally marks, hung cloaks, weapon rack, pier",
+   "ours": [
+    0.4,
+    3,
+    3.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "timber bunk frame set in a shallow recess, two draped blankets, block pillows",
+   "says": "study richer: two deep rock-cut niches with thick rounded lips and cut tally marks, cloaks on pegs; ours no rock bunk niches, smooth draped sheets, block pillows",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "plank door with iron straps in a stepped rock surround, pier, stone bench, niche",
+   "ours": [
+    3.4,
+    3,
+    6.4,
+    6.5
+   ],
+   "render": 1,
+   "there": "plank door with straps, cloths on a line, niche, lantern",
+   "says": "study richer: door set in a deep stepped rounded surround, stone bench at the pier; ours door has no worked surround and sits against the wall with a ragged top, flat towels hang across it",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "rock hearth with shaped hood, iron crane and pot, fire, soot, candle niche, barrel",
+   "ours": [
+    7.1,
+    3.6,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "hearth opening, iron bar and faceted pot on chain, blown-out white back",
+   "says": "study richer: shaped smoke hood, raised hearth ledge, sooted interior, flames and coals; ours flat rectangle glowing white, no depth, ledge, soot or flame",
+   "score": 40
+  },
+  {
+   "square": "C1",
+   "shows": "damp wall foot with moss, flowing into a floor with a puddle; bucket",
+   "ours": [
+    0,
+    5.4,
+    2.8,
+    9
+   ],
+   "render": 1,
+   "there": "dry brown floor, mossy wall foot, bunk legs",
+   "says": "study richer: moss streaks running down the wall, wet puddle with reflection; ours faint green band only, no water or damp",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "cracked rock floor, woven mat, pier foot, weapon rack",
+   "ours": [
+    1.8,
+    6.6,
+    4.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "pier foot flaring into pocked floor with grit",
+   "says": "study floor has fine cracks and pale wear; ours pier foot is well grown into floor with grit, texture muddier and smeared",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "woven rush mat, cracked floor, rock bench end, boots, trestle table",
+   "ours": [
+    3.8,
+    6,
+    6.4,
+    9
+   ],
+   "render": 1,
+   "there": "flat mat slab on pocked floor, stool",
+   "says": "study richer: woven mat with frayed edges and weave relief, cracked floor; ours mat a flat printed rectangle, floor blotched; no rock bench end",
+   "score": 50
+  },
+  {
+   "square": "C4",
+   "shows": "rock-cut bench along the wall with damp foot, hearth ledge, barrel, basket",
+   "ours": [
+    7,
+    5.5,
+    8.8,
+    8
+   ],
+   "render": 2,
+   "there": "rock bench block beside a door leaf in dim light",
+   "says": "study richer: long smooth rounded bench with damp foot and hearth ledge; ours a short lumpy block, door leaf crowds it",
+   "score": 55
+  }
+ ],
+ "whole_sha": "b1f8597927608f4af378f3fb75d64dba4f6b48867b12dce71e03b350f24e5043"
+}

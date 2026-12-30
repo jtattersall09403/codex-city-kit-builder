@@ -1,0 +1,174 @@
+{
+ "leave": "the second trestle",
+ "study_sha": "aa37445bf2b35c7a5e75403b3a30d7af8501f69ee490b14f42af306081cc3b6a",
+ "renders": [
+  "burnt-gold-mine-1.jpg",
+  "burnt-gold-mine-3.jpg",
+  "burnt-gold-mine-2.jpg"
+ ],
+ "renders_sha": [
+  "0d97313009ae09c83667c34b7d7c6aa3aaa582a4614151651a2468e12343c537",
+  "22bb8077ccb741b31c99f1d2175b8003192be883e06ca6fa501e1e7e8985337e",
+  "9e52bce5aec52441e99764eb19f958375ec4077219ba42c5b4ccd51916a44dc0"
+ ],
+ "whole": {
+  "says": "Same layout. The study is far richer: wet rutted mud, rock and spoil heaps, broken cart, jagged red rock faces, dark weathered timber, vines and ferns. Ours is a flat dry even ground, smooth pale banks with a repeating block texture, smeared streaked slopes, thin trestle, sparse dressing.",
+  "score": 60
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free-standing mossy tree, ferns on the bank: game's own plants",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "free-standing tree and ferns, game's own: not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "two large mossy trees and ferns over the hut roof: game's own trees",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "free-standing trees, game's own: not counted",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "headframe top: iron wheel, chain, rope, pegged timbers, crate",
+   "ours": [
+    4.9,
+    1.2,
+    6.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "headframe top with wheel and rope",
+   "says": "study richer: iron chain, crate and platform, heavier jointed timbers; ours has a good wheel but smooth posts with one tiled texture",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "sky and far trees",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "sky and far trees: not counted",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "terraced bank with vines, red rock face, adit frame, lantern on post, ore cart",
+   "ours": [
+    1.8,
+    1.8,
+    6.6,
+    6.7
+   ],
+   "render": 2,
+   "there": "adit frame, lantern post, vines, plank ramp",
+   "says": "study richer: rugged layered red rock and hanging vine curtains; ours frame is good but has no corner braces, the bank is flat with a tiled block texture and the vines are thin cut-outs",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "plank hut: shingle roof, window, lantern, door, stair, railed porch, carved post, cable reel",
+   "ours": [
+    2.3,
+    3,
+    5.5,
+    7
+   ],
+   "render": 1,
+   "there": "plank hut with shingles, window, lantern, door, rope-railed ledge, plain post",
+   "says": "study richer: stair to the door, railed porch with braces, carved post, cable reel, rocky footing; ours has no stair, only a rope rail, thin stilts, a flat wall behind",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "headframe legs, braced trestle, wooden chute, rock face, spoil",
+   "ours": [
+    4.8,
+    3.8,
+    7,
+    7
+   ],
+   "render": 1,
+   "there": "headframe legs, chute, tipper cart, tent",
+   "says": "study richer: braced trestle behind, broken rock and spoil heap; ours has smooth banks with smeared vertical streaks and no spoil",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "braced trestle on tall bents, broken end, rock abutment",
+   "ours": [
+    6,
+    3.2,
+    10,
+    8.2
+   ],
+   "render": 3,
+   "there": "single-deck trestle over water with few bents",
+   "says": "study richer: many cross-braced bents, stringers, rails and a rocky abutment; ours has wide-spaced thin posts with little bracing and a smooth slope",
+   "score": 58
+  },
+  {
+   "square": "C1",
+   "shows": "rock heap, rutted wet mud, rail, ore cart",
+   "ours": [
+    0,
+    5.5,
+    3.4,
+    10
+   ],
+   "render": 1,
+   "there": "flat dirt, loose track sections, logs",
+   "says": "study richer: rock heap and deep wet ruts; ours is flat tiled soil with a detached floating-looking track panel and no rubble",
+   "score": 35
+  },
+  {
+   "square": "C2",
+   "shows": "broken wooden cart with rusted wheels, spoil heap, chained post, rails, puddle",
+   "ours": [
+    6,
+    5.5,
+    9.2,
+    9.6
+   ],
+   "render": 2,
+   "there": "upright ore cart on track",
+   "says": "ore cart is well made with planks, iron and wheels; study adds a wrecked cart, loose rusted wheels, spoil heap, chained post and puddle",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "black posts with chain, mat bed, table, fire ring, tent, wet mud",
+   "ours": [
+    4.2,
+    6,
+    7,
+    8.8
+   ],
+   "render": 1,
+   "there": "posts with rope, bed mat, table, fire, red sheet tent",
+   "says": "study richer: wet mud and puddle, chain on post, charred black rough posts; ours posts are smooth cylinders with a banded texture on flat ground",
+   "score": 60
+  },
+  {
+   "square": "C4",
+   "shows": "black posts, crate, dense ferns and grass",
+   "ours": [
+    6.6,
+    6,
+    9.4,
+    8.6
+   ],
+   "render": 1,
+   "there": "bare posts on flat dirt with grass tufts",
+   "says": "study richer: rough charred posts and dense ferns against them on wet ground; ours bare and even with a few flat grass clumps",
+   "score": 55
+  }
+ ],
+ "whole_sha": "d31458a208acd17c97ce6127822d1cea0fc19adbc29393dac69a3bb53065dc6e"
+}

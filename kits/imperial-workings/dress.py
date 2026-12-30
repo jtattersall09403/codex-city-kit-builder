@@ -10,12 +10,20 @@ from drift import pole, TONE
 from vault import block, rnd
 
 
+def eased(P, rounds=2):
+    """A path with its kinks taken out, its two ends where they were: a root bends, it never snaps."""
+    P = np.asarray(P, float).copy()
+    for _ in range(rounds if len(P) > 4 else 0): P[1:-1] = P[1:-1]*.5+(P[:-2]+P[2:])*.25
+    return P
+
+
 def limb(m, path, radii, sides=6, col=1., flat=1., bark=False):
     """A root or a bough: a tube along a path that thins, its bark running with it, moss on what looks up. bark: lobed and knotted, for one seen from near by."""
     P = np.asarray(path, float); R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, len(radii)), radii)
     if bark and len(P) < 40:                                            # knots and lobes need rings to stand on
         from scipy.interpolate import PchipInterpolator
-        L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); k = int(np.clip(L/max(.11, float(np.median(R))*.55), len(P), 44)); t = np.linspace(0, 1, len(P)); P = PchipInterpolator(t, P)(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
+        L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); k = int(np.clip(L/max(.11, float(np.median(R))*.55), len(P), 44)); t = np.linspace(0, 1, len(P)); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
+    elif len(P) > 3 and R.max() > .012: from scipy.interpolate import PchipInterpolator; t = np.linspace(0, 1, len(P)); k = min(len(P)*2, 26); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
     d = np.gradient(P, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; x = np.cross(d[0], (.3, .9, .2)); x /= max(np.linalg.norm(x), 1e-6); A = np.linspace(0, math.tau, sides+1); G = []; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; ph = 7.3*P[0][0]+3.1*P[0][1]; K = []
     for p, t, r, l in zip(P, d, R, run):
         x = x-t*(x @ t); x /= np.linalg.norm(x); y = np.cross(t, x); lob = lambda a: (.17*math.sin(2*a+1.1*l+ph)+.12*math.sin(3*a-2.3*l+ph)+.07*math.sin(5*a+4.*l)+.13*max(0, math.sin(5.1*l+2*a+ph))**4) if bark else .12*math.sin(3*a+7*p[2])
@@ -27,7 +35,7 @@ def limb(m, path, radii, sides=6, col=1., flat=1., bark=False):
 def rootlets(m, P, n, g, long=(.2, .7), r=.006):
     """The fine hair of a root, hanging from the places P in threads and small wads."""
     for i in range(n):
-        p = np.asarray(P[int(g.integers(len(P)))], float); L = g.uniform(*long); a, b = g.normal(0, .10, 2), g.normal(0, .16, 2); limb(m, [p, p+[a[0], a[1], -L*.5], p+[b[0], b[1], -L]], [r*1.5, r, r*.3], 3, g.uniform(.5, .85))
+        p = np.asarray(P[int(g.integers(len(P)))], float); L = g.uniform(*long); a, w = g.uniform(0, 6.3), g.uniform(.04, .13)*L; limb(m, [p+[w*math.sin(5*t+a)*t, w*math.cos(4*t+a)*t, -L*t+.12*L*t*t] for t in (0, .35, .7, 1.)], [r*1.6, r*1.1, r*.4], 3, g.uniform(.5, .8))
 
 
 def roots(seed=0, n=7, drop=2.2, spread=1.1, thick=.10):
@@ -382,14 +390,14 @@ def net(seed=0, wide=1.8, drop=.75, z=1.9, mesh=.11):
     return m
 
 
-def muck(seed=0, half=(1.1, .8), straw=70, stones=14, mat='iwearth', col=(.58, .54, .47), chip='iwbrick'):
+def muck(seed=0, half=(1.1, .8), straw=70, stones=44, mat='iwearth', col=(.58, .54, .47), chip='iwbrick'):
     """What is trodden into a floor and never swept: a low crust of dirt with a ragged edge, straw in it, crumbs of the wall. It lies on z = 0."""
     from drift import stone
-    m = Mesh(); g = rnd(seed, 81); n = 22; ph = g.uniform(0, 6.3, 4); A = np.linspace(0, math.tau, n+1); e = lambda a: 1+.22*math.sin(3*a+ph[0])+.14*math.sin(5*a+ph[1])+.09*math.sin(9*a+ph[2]); R = (1., .86, .62, .34, 0.); Z = (-.006, .008, .014, .017, .019)
+    m = Mesh(); g = rnd(seed, 81); n = 22; ph = g.uniform(0, 6.3, 4); A = np.linspace(0, math.tau, n+1); e = lambda a: 1+.22*math.sin(3*a+ph[0])+.14*math.sin(5*a+ph[1])+.09*math.sin(9*a+ph[2]); R = (1.12, .80, .55, .30, 0.); Z = (-.010, .001, .006, .010, .012)
     G = np.array([[(half[0]*r*e(a), 0, 0) if False else (half[0]*r*e(a)*math.cos(a), half[1]*r*e(a)*math.sin(a), z+.005*math.sin(7*a+9*r+ph[3])*(0 < r < 1)) for a in A] for r, z in zip(R, Z)]); m.grid(mat, G, G[..., :2]/BAY*1.6, np.asarray(col, float), True)
     def at(): a, q = g.uniform(0, math.tau), g.uniform(0, 1)**.6*1.15; b = g.uniform(0, math.tau); return (half[0]*q*math.cos(a), half[1]*q*math.sin(a), g.uniform(.02, .045)), (math.cos(b), math.sin(b), 0)
     straws(m, at, straw, g, (.12, .36), .08)
-    for i in range(stones): a, q = g.uniform(0, math.tau), g.uniform(.2, 1.2); s = g.uniform(.03, .11); stone(m, (half[0]*q*math.cos(a), half[1]*q*math.sin(a), .02+s*.2), (s*1.4, s, s*.7), seed*71+i, chip, g.uniform(.6, 1.05), .22)
+    for i in range(stones): a, q = g.uniform(0, math.tau), g.uniform(.7, 1.35); s = g.uniform(.012, .05)*(1+(i % 7 == 0)); stone(m, (half[0]*q*math.cos(a), half[1]*q*math.sin(a), .02+s*.2), (s*1.4, s, s*.7), seed*71+i, chip, g.uniform(.6, 1.05), .22)
     return m
 
 

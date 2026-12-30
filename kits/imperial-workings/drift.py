@@ -15,7 +15,12 @@ SIDES = dict(n=(0, 1), e=(1, 0), s=(0, -1), w=(-1, 0))
 
 
 def pole(m, a, b, r, stock, col=1., seed=0, **k):
-    """works.pole in a colour of three parts."""
+    """works.pole in a colour of three parts; one as thick as a leg is a tree with its bark on."""
+    if r >= .13 and stock.mat == 'iwwood':
+        import dress
+        a, b = np.asarray(a, float), np.asarray(b, float); u = (b-a)/np.linalg.norm(b-a); g_ = np.random.default_rng([abs(int(seed)), 5]); s_ = np.cross(u, (.3, .8, .1)); s_ /= np.linalg.norm(s_); dress.limb(m, [a+(b-a)*t+s_*.035*math.sin(3.1*t+g_.uniform(0, 6)) for t in np.linspace(0, 1, 7)], [r*1.10, r*1.02, r, r*.96, r*.92], 10, np.asarray(col, float)*.95, 1., True)
+        for e, f in ((a, -1), (b, 1)): craft.pin(m, e-u*f*.02, e+u*f*.006, r*(1.04 if f < 0 else .90), stock, 'edge', sides=10, head=1.)
+        return
     q = Mesh(); works.pole(q, a, b, r, stock, seed=seed, **k); q.shade(lambda P, N: np.ones((len(P), 1))*np.asarray(col, float)/.88); m.add(q)
 
 
@@ -320,9 +325,14 @@ def block_pipe(m, at, h): x, y, z = at; craft.turned(m, at, (0, 0, 1), [(0, .11)
 
 
 def stove(seed=0):
-    """A stove made of an ore cart's plate, its pipe up through the roof."""
-    m = Mesh(); craft.turned(m, (0, -.45, .22), (0, 0, 1), [(0, .02), (.0, .34), (.55, .36), (.60, .34), (.62, .12), (.63, .02)], I, 'plate', 12, .9); [craft.member(m, (x, y-.45, 0), (x*.9, y*.9-.45, .26), .05, .05, I, 'bar', arris=.004) for x in (-.24, .24) for y in (-.24, .24)]; craft.turned(m, (0, -.36, .80), (0, 0, 1), [(0, .09), (2.6, .09)], I, 'plate', 9, .8, cap=False)
-    m.box('iwearth', (0, -.80, .36), (.30, .03, .24), 0, .05); craft.member(m, (-.2, -.82, .62), (.2, -.82, .62), .03, .05, I, 'strap', arris=.003); [m.box('iwstone', (x, -.45, 0), (.62, 1.2, .06), 0, .9) for x in (-.3, .3)]; m.solid((0, -.45, .45), (.72, .72, .9)); return m
+    """A stove built up of cast plates, with a door that hangs on two pins, a grate, a rail, three bowed feet and a jointed pipe up through the roof."""
+    m = Mesh(); c = (0, -.45, .20); craft.turned(m, c, (0, 0, 1), [(-.02, .05), (0, .36), (.05, .37), (.07, .33), (.26, .345), (.28, .37), (.31, .37), (.33, .345), (.54, .33), (.56, .38), (.60, .38), (.62, .30), (.63, .02)], I, 'plate', 18, .62)
+    for a in (.5, 2.6, 4.7): q = np.array([math.cos(a), math.sin(a), 0]); craft.bent(m, [np.array(c)+q*.26+[0, 0, .02], np.array(c)+q*.37-[0, 0, .07], np.array(c)+q*.33-[0, 0, .15], np.array(c)+q*.41-[0, 0, .20]], .06, .05, I, 'bar', col=.6)
+    y = -.45-.345; m.box('iwmetal', (0, y-.012, .33), (.30, .04, .22), 0, .52); m.box('iwearth', (0, y-.035, .37), (.20, .01, .11), 0, .05); [m.beam('iwmetal', (x, y-.045, .36), (x, y-.045, .49), .012, .012, .7, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.075, -.025, .025, .075)]; [craft.pin(m, (-.165, y-.02, z), (-.165, y-.02, z+.05), .014, I, 'bar', sides=7, col=.7) for z in (.36, .47)]; craft.pin(m, (.12, y-.03, .44), (.12, y-.10, .44), .013, I, 'bar', sides=7); craft.member(m, (.12, y-.10, .39), (.12, y-.10, .49), .02, .02, I, 'bar', arris=.003)
+    A = np.linspace(-2.6, -.54, 9); craft.bent(m, [(.44*math.cos(a), -.45+.44*math.sin(a), .70) for a in A], .018, .018, I, 'bar', col=.8); [craft.pin(m, (.36*math.cos(a), -.45+.36*math.sin(a), .70), (.44*math.cos(a), -.45+.44*math.sin(a), .70), .009, I, 'bar', sides=6) for a in (A[0], A[4], A[8])]
+    craft.turned(m, (0, -.36, .80), (0, 0, 1), [(0, .11), (.05, .11), (.06, .085), (.70, .085), (.71, .10), (.76, .10), (.77, .085), (1.45, .085), (1.46, .10), (1.51, .10), (1.52, .085), (2.6, .085)], I, 'plate', 12, .42, cap=False)
+    for i in range(6): m.box('iwstone', (-.42+.28*(i % 4)+(.14 if i > 3 else 0), -.18 if i < 4 else -.95, 0), (.27, .5, .06), 0, .72+.06*(i % 3))
+    m.box('iwstone', (0, -.52, 0), (1.1, .66, .055), 0, .75); m.solid((0, -.45, .45), (.72, .72, .9)); return m
 
 
 def terraces(f, half=(26, 20), top=16., low=-2., cell=.8, seed=0, tris=9000, mat='iwrock', tint=None, at=(0, 0), rough=.45, floors='iwearth', dig=None):

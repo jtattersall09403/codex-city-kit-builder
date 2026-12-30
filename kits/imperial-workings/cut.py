@@ -18,6 +18,8 @@ def tone(foot=.5, pale=1.0, soot=(), smoke=None):
         if smoke is not None: n2 = _noise(P, 23, 2.4, 4); q = np.clip((P[:, 2]-smoke-.30*n-.42*n2)/.50, 0, 1)*np.clip(.80+.5*n2, .25, 1); C = C*(1-q[:, None]*np.array([.90, .92, .95]))
         band = np.clip(1-np.abs(P[:, 2]-1.62-.10*np.sin(P[:, 0]*.6)-.05*n)/.05, 0, 1)*(n > -.25)*(N[:, 2] < .6)*(smoke is not None); C = C*(1-.62*band[:, None])
         for x, y, z, r in soot: h = np.clip((P[:, 2]-z+1.1)/1.6, 0, 1.6); q = np.clip(1.45-np.hypot(P[:, 0]-x, P[:, 1]-y)/(.55+.55*r*h*.5)-.35*n, 0, 1)*np.clip((P[:, 2]-z+.75)/.5, 0, 1); C = C*(1-.93*q[:, None])          # it widens as it climbs
+        for x, y, z, r in soot: q = np.clip(1.5-np.linalg.norm((P-[x, y, .7])*[1, 1, .8], axis=1)/.85, 0, 1); C = C*(1-q[:, None]*np.array([.80, .84, .88]))          # the fire's own hole is black
+        dirt = np.clip(_noise(P, 41, 1.6, 4)*1.3+.1, 0, 1)*(N[:, 2] > .7)*(P[:, 2] < .3); C = C*(1-dirt[:, None]*np.array([.34, .42, .52]))
         up = np.clip((N[:, 2]-.75)/.2, 0, 1)*(P[:, 2] < .25); C = C*(1-up[:, None]*(np.array([.30, .38, .52])*(.75+.45*n)[:, None]))          # what is walked on is grey with boots
         return np.clip(C, 0, 1.15)
     return f
@@ -59,7 +61,7 @@ def chamber(bays=(2, 2), high=3.0, ways=(('s', 0),), bunks=(), benches=(), niche
         for x, y, r in pillars: v = hollow.less(v, np.linalg.norm(P[..., :2]-[x, y], axis=-1)-(r+.35*np.clip((np.abs(P[..., 2]-high*.45)-high*.28)/(high*.3), 0, 1)**2), soft=.25)
         if gutter: v = np.minimum(v, np.maximum(np.hypot(P[..., 1]-.12*np.sin(P[..., 0]*.7), P[..., 2]-.05)-.17, np.abs(P[..., 0])-w))
         return v+.007*np.sin((P[..., 0]*.8+P[..., 1]*.8+P[..., 2]*1.3)*19.)*(P[..., 2] > .12)          # the slanting ribs a pick leaves
-    hollow.skin(m, mat, space, lo, hi, cell, .030, 1.1, seed+3, .25, .5, tris=tris, tint=tone(pale=pale, smoke=smoke, soot=() if not hearth else ((*wallpt(hearth[0], hearth[1]), 1.75, 2.5),)), sharp=.72); level(m)
+    hollow.skin(m, mat, space, lo, hi, cell, .075, .85, seed+3, .22, .5, tris=tris, tint=tone(pale=pale, smoke=smoke, soot=() if not hearth else ((*wallpt(hearth[0], hearth[1]), 1.75, 2.5),)), sharp=.72); level(m)
     m.solid((0, 0, -.2), (W_, D, .4)); m.solid((0, 0, high+.3), (W_, D, .5))
     for s in 'nesw':                                                   # walls between the doorways
         L = W_ if s in 'ns' else D; o = sorted(mid(q, i) for q, i in ways if q == s); a = -L/2
@@ -72,6 +74,24 @@ def chamber(bays=(2, 2), high=3.0, ways=(('s', 0),), bunks=(), benches=(), niche
         for q in (-1, 1): x, y = wallpt(s, a+q*1.2, .3); m.solid((x, y, high/2), (.26, .9, high) if s in 'ns' else (.9, .26, high))
     for z, T in ((.45, benches), (.78, tables)): [m.solid(((a+c)/2, (b+e)/2, z/2), (c-a, e-b, z)) for a, b, c, e in T]
     for x, y, r in pillars: m.solid((x, y, high/2), (2*r, 2*r, high))
+    return m
+
+
+def flints(m, z=2.45, seed=0, step=.17, sheet='iwrock', slope=.05):
+    """The band of flints that runs through chalk: dark knobs with a pale rind, half out of the wall, in ones and in runs, at about the height z. Call it once the walls stand: it asks them where they are."""
+    from embreex.rtcore_scene import EmbreeScene
+    from embreex.mesh_construction import TriangleMesh
+    T = np.concatenate([q[0] for k in ('iwchalk', 'iwtrod') for q in m.parts.get(k, [])]); E = EmbreeScene(); TriangleMesh(E, T.astype('f4')); g = rnd(seed, 39); lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0); n = 0
+    for ax in (0, 1):
+        for f in (-1, 1):
+            u = np.arange(lo[ax]+.3, hi[ax]-.3, step)
+            for i, a in enumerate(u):
+                if math.sin(a*2.1+f+seed)+.7*math.sin(a*5.3+2*f) < -.35: continue
+                for k in range(int(g.integers(1, 4))):
+                    h = z+slope*a+.05*math.sin(a*1.7)+g.normal(0, .035); o = np.zeros(3); o[ax] = a+g.uniform(-.08, .08); o[1-ax] = (lo[1-ax]+hi[1-ax])/2; o[2] = h; d = np.zeros(3); d[1-ax] = f; r = float(E.run(o[None].astype('f4'), d[None].astype('f4'), query='DISTANCE')[0])
+                    if r > 30: continue
+                    p = o+d*(r+.012); s = g.uniform(.035, .10); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.45, .9), .16); n += 1
+                    if n % 3 == 0: stone(m, p-d*.004+[0, 0, s*.3], (s*.9, s*.9, s*.7), seed*311+n+7, 'iwchalk', 1.05, .2)
     return m
 
 

@@ -1,0 +1,185 @@
+{
+ "leave": "the hide over the cart",
+ "study_sha": "611e6af894ef5305088cc337dd9e348cc3743ed21f0e1835eabf33f1bdd8d37f",
+ "renders": [
+  "sunken-watchtower-8.jpg"
+ ],
+ "renders_sha": [
+  "3ffc0dbd679a2b05a05e94d5e10d13a82067a993be2942eb3d3c7a276b460f79"
+ ],
+ "whole": {
+  "says": "Close in vault, piers, roots, drain and flags. Short: arch stones and pier blocks are loose flat slabs with offsets and slivers, no plank door in this view, thinner goods corner, mud patches with hard edges cut into the flags, stonework paler with shallow joints.",
+  "score": 85
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "brick barrel vault, voussoir arch ring, root mass in the lunette",
+   "ours": [
+    1.6,
+    0.0,
+    4.4,
+    2.8
+   ],
+   "render": 1,
+   "there": "brick groin vault with dressed arch rings",
+   "says": "Near equal brickwork; study arch has deeper moulded rings and the root mass below it.",
+   "score": 90
+  },
+  {
+   "square": "A2",
+   "shows": "groined brick vault with creased ridges meeting dressed arch rings",
+   "ours": [
+    2.6,
+    0.0,
+    6.2,
+    2.6
+   ],
+   "render": 1,
+   "there": "brick vault and arch ring",
+   "says": "As rich in brick; arch stones thinner in relief than the study.",
+   "score": 92
+  },
+  {
+   "square": "A3",
+   "shows": "springing of two arches over a pier: big voussoirs and brick spandrel",
+   "ours": [
+    5.9,
+    0.0,
+    8.2,
+    3.2
+   ],
+   "render": 1,
+   "there": "springing of arches over the right pier",
+   "says": "Study has interlocking fitted voussoirs with deep joints. Ours a flat column of overlapping slabs with dark slivers and offset edges.",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "vault in shadow with arch, hanging root ball",
+   "ours": [
+    7.4,
+    0.0,
+    10.0,
+    2.6
+   ],
+   "render": 1,
+   "there": "arch, vault, roots and a cloth on a rope",
+   "says": "Roots as rich; arch blocks are misaligned plates with stepped gaps and a smeared soffit.",
+   "score": 76
+  },
+  {
+   "square": "B1",
+   "shows": "arched plank door in dressed stone surround with strap iron, roots through brick, stone string course, lamp",
+   "ours": [
+    0.0,
+    2.6,
+    2.4,
+    7.1
+   ],
+   "render": 1,
+   "there": "left wall with lamp, roots, pier and string course",
+   "says": "No plank door with voussoir surround and iron straps, the richest thing in the square; wall and roots otherwise rich.",
+   "score": 60
+  },
+  {
+   "square": "B2",
+   "shows": "pier with capital, plinth and flaring arch springers, lamp, roots, wheel behind",
+   "ours": [
+    0.0,
+    2.4,
+    3.5,
+    7.6
+   ],
+   "render": 1,
+   "there": "left pier with capital, lamp, roots",
+   "says": "As rich; pier shaft has fewer, plainer blocks and weak flare at the springing.",
+   "score": 88
+  },
+  {
+   "square": "B3",
+   "shows": "thick square pier with two-step capital, roots as pale ropes",
+   "ours": [
+    6.0,
+    2.8,
+    7.7,
+    7.6
+   ],
+   "render": 1,
+   "there": "near pier with two-step capital",
+   "says": "Study shaft is coursed ashlar with deep bonded joints. Ours a few uneven slabs with open vertical slot and jutting tabs.",
+   "score": 68
+  },
+  {
+   "square": "B4",
+   "shows": "rear pier with capital, brick wall, hanging roots (goods not counted)",
+   "ours": [
+    7.6,
+    2.4,
+    10.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "brick wall broken open with roots, cloth",
+   "says": "Roots and break are rich; hole edges are square brick steps, no rear pier in view.",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "large flag floor with deep joints, straw, drain gutter with kerb",
+   "ours": [
+    0.0,
+    6.8,
+    3.6,
+    10.0
+   ],
+   "render": 1,
+   "there": "flags, kerbed drain, straw",
+   "says": "As rich; flags paler and flatter, little straw.",
+   "score": 90
+  },
+  {
+   "square": "C2",
+   "shows": "flags, kerbed drain, pier plinth, thick mossy root",
+   "ours": [
+    2.0,
+    6.0,
+    6.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "pier plinth, root, drain, mud patch",
+   "says": "Root rich; mud patches sit as flat cut-outs with hard edges, joints shallower.",
+   "score": 85
+  },
+  {
+   "square": "C3",
+   "shows": "pier base: two-step moulded plinth on big blocks, root and straw",
+   "ours": [
+    6.0,
+    6.4,
+    7.8,
+    9.8
+   ],
+   "render": 1,
+   "there": "foot of near pier",
+   "says": "Study has a two-step moulded plinth of separate blocks. Ours three stacked slabs with gaps and a chamfered foot, little moulding.",
+   "score": 66
+  },
+  {
+   "square": "C4",
+   "shows": "flag floor under goods, cart and crates (loose goods not counted)",
+   "ours": [
+    7.4,
+    6.6,
+    10.0,
+    9.2
+   ],
+   "render": 1,
+   "there": "flags, mud, loose bricks, barrels",
+   "says": "Study flags are whole with deep joints. Ours a hard-edged mud sheet and repeated identical bricks, some floating.",
+   "score": 72
+  }
+ ],
+ "whole_sha": "ff2629df357db36773f300d8b4601de81379a1dbd0fe8f2f2587f34b2a041649"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the long trestle: held tables are used",
+ "study_sha": "5e9455be73529450df10170ee321ba9ec414defe5497f8abb4f4a169206efcdc",
+ "renders": [
+  "drowned-prison-7.jpg",
+  "drowned-prison-8.jpg"
+ ],
+ "renders_sha": [
+  "82f0839dda785aa11b1b446b38917f2851fa94ac25e3a56fa942e83ef3955667",
+  "b6973edcb30ad0fb69d2c587281215b08cf96313749493a2d0f5a73a364deed0"
+ ],
+ "whole": {
+  "says": "Close to the study. Short: arch stones at the springings stand apart with black gaps; a wooden panel with four dark diamonds at the left and a hard-edged mud decal on the floor look unfinished; no hearth end, no hung food, no wet.",
+  "score": 84
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "near stone pier's big blocks, brick beside, string course",
+   "ours": [
+    0.8,
+    0,
+    3,
+    3
+   ],
+   "render": 1,
+   "there": "springing of two arch ribs on a string course, brick beside",
+   "says": "voussoirs are separate tilted blocks with open dark gaps and do not meet at the springing; study's big fitted blocks are solid",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "vault with stone ribs, hanging roots, barred window",
+   "ours": [
+    3.6,
+    0.6,
+    6.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "two vaults, stone ribs, brick, barred window",
+   "says": "about as rich; ribs smoother and thinner jointed, no hanging roots or cord",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "brick vault, ribs, wall niche, hung onions and fish",
+   "ours": [
+    2.3,
+    0,
+    4.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "brick vault and ribbed bay with shelf things",
+   "says": "no wall niche or hung strings; brick as good; folded yellow-olive shapes on brackets read as broken geometry",
+   "score": 82
+  },
+  {
+   "square": "A4",
+   "shows": "rib springing on capital, brick, string course, painted cross boss",
+   "ours": [
+    6.8,
+    0,
+    9.4,
+    4
+   ],
+   "render": 1,
+   "there": "springing on capital, string course, brick",
+   "says": "rib blocks splay apart with black gaps, string course is a tilted loose slab; brick equal",
+   "score": 72
+  },
+  {
+   "square": "B1",
+   "shows": "pier blocks with iron-stone ring, brick",
+   "ours": [
+    1.3,
+    3,
+    3,
+    6.6
+   ],
+   "render": 1,
+   "there": "pier of two rough blocks, brick, shelf, crocks",
+   "says": "blocks are stacked with dark open joints and offset; no iron-stone ring or plinth; flat mottled face",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "end wall with hearth, cauldron, lantern, food on table",
+   "ours": [
+    4.4,
+    3,
+    6.8,
+    6
+   ],
+   "render": 1,
+   "there": "end wall, fire basket, bunk, table goods",
+   "says": "wall and window as rich; no hearth, hanging pot or soot on the brick",
+   "score": 84
+  },
+  {
+   "square": "B3",
+   "shows": "shelves of pots, racked barrels, hung cloaks on brick wall",
+   "ours": [
+    2.5,
+    2.6,
+    4.3,
+    7
+   ],
+   "render": 1,
+   "there": "shelves of crocks and jars on brick, pier",
+   "says": "shelves good; fewer goods, no racked barrels or cloaks in this bay, odd olive folded shapes",
+   "score": 82
+  },
+  {
+   "square": "B4",
+   "shows": "brick wall with tally marks, bunk bed",
+   "ours": [
+    7.8,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "brick wall with coiled ropes on a rail",
+   "says": "brick as good, rope good; no tally marks or wear on the wall",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "near pier blocks and plinth",
+   "ours": [
+    0,
+    6,
+    2.7,
+    9.6
+   ],
+   "render": 1,
+   "there": "plinth, brick panel, pier foot, basket, mud patch",
+   "says": "mud and straw patch is a flat decal with straight hard edges; plinth joints show slivers",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "flag floor with wet puddle, bench, pier foot",
+   "ours": [
+    4,
+    5.5,
+    6.8,
+    8
+   ],
+   "render": 1,
+   "there": "flag floor, table, bench, brown patch",
+   "says": "study's puddle reflects; ours is a flat brown decal with straight edges, no water",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "flag floor under table and bench, sacks",
+   "ours": [
+    3,
+    7,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "flag floor under table and bench",
+   "says": "about equal; joints shallower",
+   "score": 93
+  },
+  {
+   "square": "C4",
+   "shows": "floor meeting brick wall, bunk",
+   "ours": [
+    7,
+    6.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "plinth, brick wall, sack, post",
+   "says": "brick and kerb about equal; kerb a little loose from the wall",
+   "score": 88
+  }
+ ],
+ "whole_sha": "f44ae7773fd58238bb201ee98beb4f4aaecd3f192848bdbc2e768a6ffe4de55d"
+}

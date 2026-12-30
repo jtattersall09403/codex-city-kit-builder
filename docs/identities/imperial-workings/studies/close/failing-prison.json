@@ -1,0 +1,184 @@
+{
+ "leave": "the dry lower floor: the water has taken it",
+ "study_sha": "693ec6841b56cb15f12b748b3e218387bfc3fc7fa2a22d21f9d8eed872a7cd4d",
+ "renders": [
+  "drowned-prison-5.jpg",
+  "drowned-prison-4.jpg",
+  "drowned-prison-6.jpg"
+ ],
+ "renders_sha": [
+  "a890b17c24d8c1696efa7dc8c417544981492af09b55ea518a2fe237ec939201",
+  "8ee816fddcdc48e2f3269f34546fec0676b643c56425d786eb284cad61351dd9",
+  "d18ead73abeaa2e1625fc80b5d6097c34e7efe5ea25905248437197ce11cf969"
+ ],
+ "whole": {
+  "says": "Scale and masonry weight are there. Short: no barred cell fronts anywhere; water is a flat pale sheet; pale stick roots crowd the view; a huge blurred pier fills the left of the first view; arch stones loose and jagged; no moss, wet or water streaks.",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "brick barrel vaults on stone arch ribs, moss, hanging roots",
+   "ours": [
+    1.5,
+    0,
+    6,
+    4
+   ],
+   "render": 3,
+   "there": "brick vaults on stone ribs, root ends at left",
+   "says": "brick as rich; ribs are lumpier with uneven, gapped voussoirs; no moss staining or water streaks",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "coursed stone pier with capital, ribs, timber hoist with pulley and rope lashings",
+   "ours": [
+    4,
+    0.8,
+    7.5,
+    4
+   ],
+   "render": 1,
+   "there": "pier capital, ribs, two plain timber beams, rope, pale roots",
+   "says": "hoist has no pulley wheel, lashings, hook or joints: two flat-sided planks stuck into the arch",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "groin vault of brick with stone ribs, moss staining, roots",
+   "ours": [
+    2,
+    0,
+    6.2,
+    3
+   ],
+   "render": 2,
+   "there": "brick groin vault with stone ribs",
+   "says": "ribs are jagged, mismatched blocks that do not sit on one curve, with dark gaps; brick is stretched and blurred; no moss, no roots",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "brick vault broken by a big rooted mass, stone ribs",
+   "ours": [
+    1.8,
+    0,
+    5.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "pale bare tree roots hanging through the vault",
+   "says": "roots are flat-lit bleached sticks with hairline twigs, ending in air; no broken brick, soil or moss where they come through",
+   "score": 50
+  },
+  {
+   "square": "B1",
+   "shows": "barred cell gates, piers, pipes, lamp, steps, wet paving",
+   "ours": [
+    0,
+    2.8,
+    4,
+    7.6
+   ],
+   "render": 3,
+   "there": "brick wall with hanging roots, pier, lamp, pipe, flooded floor",
+   "says": "no barred cell gates, steps or wet flags; roots are a flat curtain; water is an opaque pale sheet with the paving painted on it; pipe is a smooth clay-coloured tube",
+   "score": 52
+  },
+  {
+   "square": "B2",
+   "shows": "great pier, pump, lower gallery with rails, arches and steps over water",
+   "ours": [
+    3,
+    2.5,
+    7.2,
+    9
+   ],
+   "render": 1,
+   "there": "piers, gallery rail, plank bridge, cage, water",
+   "says": "depth and piers good; water flat and unreflective, rails thin unjointed strips, no pump, steps, mist",
+   "score": 75
+  },
+  {
+   "square": "B3",
+   "shows": "two storeys of barred cells with rails, mossy ledge",
+   "ours": [
+    6.6,
+    2.4,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "gallery with thin rail, rope, curtain, arch over water",
+   "says": "study has two storeys of barred cells and mossy ledge; ours has no cells, a blank curtain",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "barred cell wall with brick and stone jamb, lantern, rail, wet floor",
+   "ours": [
+    7.4,
+    2.6,
+    10,
+    5.8
+   ],
+   "render": 1,
+   "there": "pier, lamp, rail, rope, flat blue-grey curtain, candle",
+   "says": "no barred gates and no brick-and-stone jambs; the curtain is a flat untextured sheet",
+   "score": 40
+  },
+  {
+   "square": "C1",
+   "shows": "wet broken flagstones, puddle, drain grate and pipe",
+   "ours": [
+    0.5,
+    6.2,
+    6,
+    10
+   ],
+   "render": 2,
+   "there": "large flag paving with deep joints, pier foot",
+   "says": "paving rich in form but uniform; no wet patches, puddle, moss, grit, lifted stone, drain",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "iron rail on stone kerb over water, mossy flags",
+   "ours": [
+    6.8,
+    5.4,
+    10,
+    10
+   ],
+   "render": 2,
+   "there": "rust rail on stone kerb over water",
+   "says": "rail posts simple square strips without foot or cap detail; kerb and flags have little moss or wear; water pale and flat",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "dry lower floor with cart rails: left out on purpose, the water has taken it",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "left out on purpose: the water has taken the lower floor",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "mossy brick retaining wall, pipe, heavy rail",
+   "ours": [
+    7.4,
+    5.4,
+    10,
+    7.8
+   ],
+   "render": 1,
+   "there": "brick wall under stone string course, rough arch over water",
+   "says": "arch voussoirs separate, tilted blocks with gaps; brick is a small flat patch; no moss, pipe or damp",
+   "score": 65
+  }
+ ],
+ "whole_sha": "469feeb0b6948ec1d5782d3a4301a9586ad5c2c5938c7cbaf49e44030f8c1c7d"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the helmet and the bones",
+ "study_sha": "23d4d1afd0d3dc15192c3ee853377601d09e530f326e0ae0c9467ed0852bdfb8",
+ "renders": [
+  "burnt-gold-mine-6.jpg",
+  "burnt-gold-mine-7.jpg"
+ ],
+ "renders_sha": [
+  "4dc4bcaa8a7f98b6bf3ad929daf365faab1ae5a498dfaa2e65e153a5357875fa",
+  "8a9c5c3230cd229e5528c3939085cc0b83aa81d86fc613de5f0fbe0e5ea3e51f"
+ ],
+ "whole": {
+  "says": "Same idea. Study: thick dressed stone ribs and pillars, dark masonry and rock walls, broken brick with mortar core, wet flagstones, rope, a deep cavern with waterfall. Ours: thin gappy stone ribs, a brick slab cutting through the right pillar, bright tiled brick on every surface, no flagstones, a shallow boxy view through the breach.",
+  "score": 58
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "stone vault ribs, rock, timber bracket, lantern",
+   "ours": [
+    1.5,
+    0,
+    4,
+    4.2
+   ],
+   "render": 1,
+   "there": "stone ribs over brick, iron lantern bracket",
+   "says": "study richer: chunky voussoirs, rough rock, timber frame and braces; ours ribs are flat strips with open dark joints and gaps, brick vault instead of relief, no timber",
+   "score": 48
+  },
+  {
+   "square": "A2",
+   "shows": "stone arch, broken brick edge, chains with seals",
+   "ours": [
+    2.8,
+    1.6,
+    4.8,
+    5.2
+   ],
+   "render": 1,
+   "there": "arch, broken brick edge, two chains with seals",
+   "says": "study seals are stamped metal and brickwork has depth and mortar; ours seals are plain tan discs with loose hoops, arch stones thin flat slabs, breach a regular stair-step",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "brick wall over the breach, chains, seal, roots",
+   "ours": [
+    5.2,
+    1.6,
+    7,
+    5.2
+   ],
+   "render": 1,
+   "there": "brick, arch, chain with seal",
+   "says": "same faults: plain disc seal, flat arch slabs offset from each other, too regular breach edge, no hanging roots across the opening",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "pillar capital, vault ribs, rock",
+   "ours": [
+    6.6,
+    0,
+    8.8,
+    4.2
+   ],
+   "render": 1,
+   "there": "pillar capital and ribs",
+   "says": "ours ribs are separate blocks with gaps, overlapping and clipped by a brick slab; study is a tight solid capital and ribs",
+   "score": 35
+  },
+  {
+   "square": "B1",
+   "shows": "timber frame, rock, brick, stone pillar, lantern",
+   "ours": [
+    1.4,
+    3.4,
+    3.2,
+    8.2
+   ],
+   "render": 1,
+   "there": "lantern, thin stone post, brick corner",
+   "says": "study richer: timber frame, rock face, big stone block pillar; ours pillar is a thin stack of blocks with offsets, no timber, no rock",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "broken brick edge with mortar core, pillar, ferns, fungus",
+   "ours": [
+    3,
+    3.4,
+    4.4,
+    8.4
+   ],
+   "render": 1,
+   "there": "broken brick edge with seal",
+   "says": "study bricks are separate, chipped, with mortar and a cracked render core; ours is flat stair-step edge with stretched dark side faces and no mortar; no ferns or rock behind",
+   "score": 48
+  },
+  {
+   "square": "B3",
+   "shows": "cavern pool, waterfall, giant mushrooms, ferns, stalagmites, hanging roots",
+   "ours": [
+    0,
+    0,
+    10,
+    8.5
+   ],
+   "render": 2,
+   "there": "cave with mushrooms, pale trunk, columns",
+   "says": "study richer: waterfall, deep water, ferns, stalagmites, depth and glow; ours mushrooms are flat plain caps on sticks, walls one tiled texture, a boxy shallow room",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "stone pillar with rope lashing, brick, rock",
+   "ours": [
+    6.8,
+    4,
+    8.8,
+    8.2
+   ],
+   "render": 1,
+   "there": "pillar with rope bands through a brick slab",
+   "says": "broken: a brick wall sheet passes through the pillar; rope is flat straight striped bars, not a tied rope; blocks offset with gaps",
+   "score": 25
+  },
+  {
+   "square": "C1",
+   "shows": "timber post foot, stones, earth and flagstones, toolbox",
+   "ours": [
+    0,
+    7,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "brick floor corner, stone kerb, roots",
+   "says": "study has earth, stones and flagstones; ours a smooth stretched stone kerb, plain floor, straight stick roots floating",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "fallen bricks, barrel, trowel, wet flagstones",
+   "ours": [
+    2.2,
+    7.2,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "fallen bricks and brick stub",
+   "says": "study bricks are chipped and varied on wet flagstones; ours are sharp blocks and wedges with stretched tile texture on flat dirt, one stuck out of the pillar",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "fallen bricks, rope, brick stub wall, flagstones",
+   "ours": [
+    5,
+    7.2,
+    7.4,
+    10
+   ],
+   "render": 1,
+   "there": "fallen bricks, brick stub",
+   "says": "same, rope barely present, no flagstones; a brick floating against the stone jamb",
+   "score": 50
+  },
+  {
+   "square": "C4",
+   "shows": "coiled rope on pillar base, rubble stones, rock",
+   "ours": [
+    7,
+    6.2,
+    9,
+    10
+   ],
+   "render": 1,
+   "there": "pillar foot",
+   "says": "broken: brick sheet cuts through the pillar base, dark gap under it, no coiled rope, no rubble stones",
+   "score": 25
+  }
+ ],
+ "whole_sha": "269468573030d857c872170f50d1c0c1f77755d3c1ff6597482dc7a32034ea6b"
+}

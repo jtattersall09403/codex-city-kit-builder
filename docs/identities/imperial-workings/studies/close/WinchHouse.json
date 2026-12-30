@@ -1,0 +1,180 @@
+{
+ "leave": "the hats",
+ "study_sha": "6f28d2607e5c8c1c82b2ea8213f0d69f8e6af15823f7b31822a355c6192e5c09",
+ "renders": [
+  "burnt-gold-mine-8.jpg"
+ ],
+ "renders_sha": [
+  "e44180ef2ec09c6dc7c7b65659800f0ada023b0cc7c072d141c34106626e2548"
+ ],
+ "whole": {
+  "says": "Near in shell and timber. Study richer: warmer weathered contrast, iron pulley wheel, window light, coiled ropes, tool wall and goods, thick rope on drum. Ours: same-size texture on walls, ropes ending in the roof with no pulley, broken crank at the winch end, sparser fitted walls.",
+  "score": 80
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plank wall with beam rail and rafters",
+   "ours": [
+    0,
+    1,
+    2.6,
+    4
+   ],
+   "render": 1,
+   "there": "plank wall, rail, rafters",
+   "says": "nearly equal; ours planks greyer and flatter, butt joints read as drawn lines",
+   "score": 88
+  },
+  {
+   "square": "A2",
+   "shows": "rafters, roof boards, lantern rope and pulley block, stove pipe",
+   "ours": [
+    3,
+    1,
+    5.2,
+    4
+   ],
+   "render": 1,
+   "there": "rafters, boards, lantern rope with block, stove pipe",
+   "says": "nearly equal; pipe is a smooth chrome tube with no joints or rust, no hanging cloth",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "post, braces, wall plate, roof boards",
+   "ours": [
+    4.8,
+    1.8,
+    7,
+    4
+   ],
+   "render": 1,
+   "there": "rafters, braces, post, shelves",
+   "says": "nearly equal framing; no slits or chain, post slighter",
+   "score": 85
+  },
+  {
+   "square": "A4",
+   "shows": "iron pulley wheel, hoist rope, rafters, braces",
+   "ours": [
+    6.6,
+    0,
+    8.4,
+    3
+   ],
+   "render": 1,
+   "there": "rafters and two hoist ropes",
+   "says": "study has a heavy iron pulley wheel; ours ropes run into the roof boards and beam with no wheel or hanger",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "leaded window with sill, coiled ropes on a peg rail",
+   "ours": [
+    2.2,
+    3.5,
+    3.4,
+    5.2
+   ],
+   "render": 1,
+   "there": "leaded window with sill",
+   "says": "window as well made; flat lit pane, coil rack not beside it, washed-out wall",
+   "score": 87
+  },
+  {
+   "square": "B2",
+   "shows": "lantern, iron stove with pipe, firewood, hanging coats",
+   "ours": [
+    3.8,
+    3.5,
+    5,
+    6
+   ],
+   "render": 1,
+   "there": "hanging lantern, stove, pipe, firewood",
+   "says": "lantern equal; ours stove is a smooth streaked drum with no door, hinges or feet, chrome pipe",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "tool rack with picks and shovel, shelf, hats, rope on post",
+   "ours": [
+    6.4,
+    3.6,
+    8,
+    6
+   ],
+   "render": 1,
+   "there": "tool rack with rope coils and shovel",
+   "says": "study richer: picks, hammers, rounded handles; ours flat bar tools, crude shovel, coils thin",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "shelves on brackets with goods, rail, net, hoist rope",
+   "ours": [
+    7.8,
+    3,
+    10,
+    5.8
+   ],
+   "render": 1,
+   "there": "shelves on brackets with candles and jar",
+   "says": "study has a rail, net, chain coil and many goods; ours thin shelves with stub brackets on a bare wall, black drawn joint lines",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "bed with quilt, chest, rug, plank floor: furniture not counted, floor judged",
+   "ours": [
+    0,
+    6,
+    3,
+    9
+   ],
+   "render": 1,
+   "there": "plank floor, rug edge, straw",
+   "says": "floor close; straw reads as black and yellow wire lines lying on the boards, rug a flat pale slab",
+   "score": 78
+  },
+  {
+   "square": "C2",
+   "shows": "plank floor, rug, chair with coat: floor judged",
+   "ours": [
+    1,
+    6.4,
+    4.6,
+    9.4
+   ],
+   "render": 1,
+   "there": "plank floor, rug, straw",
+   "says": "same; straw as hard thin lines",
+   "score": 78
+  },
+  {
+   "square": "C3",
+   "shows": "table of loose goods: furniture and loose things, stand-ins",
+   "ours": null,
+   "render": 1,
+   "there": "none",
+   "says": "table of loose goods: stand-ins, not counted",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "rope winch drum with plank flanges and rail",
+   "ours": [
+    4.8,
+    5.6,
+    8.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "winch drum with rope, plank flanges",
+   "says": "study rope is thick, deep and fills the drum; ours thinner flat-shaded coil over half the drum, flanges smooth-edged, crank pieces broken apart",
+   "score": 75
+  }
+ ],
+ "whole_sha": "977126a1054980a88cc4bd8c0584ecf6508194de8e838728c2e5a308a7c21555"
+}
