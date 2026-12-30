@@ -1,14 +1,15 @@
 {
+ "leave": "The glass bottles; The robes, lamp, bottles and mortar, which are loose or held things",
  "study_sha": "30821807c57b1b2c3243f292d6f1110265d25eaa928b443782098f5533db4d92",
  "renders": [
   "minder-lodge.jpg"
  ],
  "renders_sha": [
-  "c13552acbd35fdc3498cfb3fdaf4aa691a9dea5802f982122e3d76909799c77c"
+  "750637c5860cd7bb5b85730672b425ce465e9e2dc21c8810a62964f73bbfebaa"
  ],
  "whole": {
-  "says": "Study richer: tiled wall, smooth bedding, no egg, robe, towel, lamp or apothecary shelf; red ball and pink spider shape read as errors; plain mat, stray slivers.",
-  "verdict": "short"
+  "says": "Study richer: round-rod wicker, fibrous roots, coarse woven cushions, patterned mat, egg in mossy basket, moss on floor. Ours has a repeating wall tile, smooth cream bedding, straw-card throw, a red ball and a pink spider shape that read as errors, white slivers. Loose things not counted.",
+  "score": 73
  },
  "squares": [
   {
@@ -21,8 +22,9 @@
     3.5
    ],
    "render": 1,
-   "says": "Study richer: no hung fibrous forked root (ours a smooth faceted branch post); wicker is a flat regular tile of dashes and spindles on black, no woven rods.",
-   "verdict": "short"
+   "there": "window, post-like pale trunk, rope ties, wicker, round disc",
+   "says": "Study richer: fibrous forked root with fine rootlets against a smooth faceted trunk with no hairs; wicker is a repeating spindle tile.",
+   "score": 66
   },
   {
    "square": "A2",
@@ -34,8 +36,9 @@
     4.2
    ],
    "render": 1,
-   "says": "Study richer: no pale egg/shell clusters or fine root bundle (small dull beads); wicker is a flat regular tile of dashes and spindles on black, no woven rods.",
-   "verdict": "short"
+   "there": "bead strings, hoop charm, window, smooth branch, wicker",
+   "says": "Study richer: clear pale shells or eggs on twigs against small dull beads; root bundle absent beside lantern; wicker tiled.",
+   "score": 63
   },
   {
    "square": "A3",
@@ -47,8 +50,9 @@
     3.6
    ],
    "render": 1,
-   "says": "Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods; root is a smooth bent pole; herbs and peg rail gone from beside window.",
-   "verdict": "short"
+   "there": "lantern, windows, two smooth wavy branches, bead charm",
+   "says": "Study richer: rod wicker and seeded herb bunches against spindle tile and smooth faceted branches.",
+   "score": 70
   },
   {
    "square": "A4",
@@ -60,8 +64,9 @@
     4.5
    ],
    "render": 1,
-   "says": "Study richer: herbs are flat leaf cards and straw, no seed heads; no peg rail; wicker is a flat regular tile of dashes and spindles on black, no woven rods.",
-   "verdict": "short"
+   "there": "window, hung bunches, rails, rope ring, reed pipes",
+   "says": "Study richer: bunches flatter, leaves are dark square cards, others bare sticks; window and ribs near equal.",
+   "score": 76
   },
   {
    "square": "B1",
@@ -73,8 +78,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Study richer: no hung fibrous root, cushions are smooth; wicker is a flat regular tile of dashes and spindles on black, no woven rods.",
-   "verdict": "short"
+   "there": "window, forked smooth trunk, round woven disc, wicker, bed edge",
+   "says": "Study richer: hairy root and rod wicker against a smooth low-poly trunk with straight facets; wicker tiled.",
+   "score": 65
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     7
    ],
    "render": 1,
-   "says": "Study richer: cushions and pillows have no weave, smooth slabs; no root on wall; wicker is a flat regular tile of dashes and spindles on black, no woven rods.",
-   "verdict": "short"
+   "there": "two beds, window, strings, branches",
+   "says": "Study richer: coarse woven cushions against smooth cream pads with streaked texture; wicker tiled. Frames equal.",
+   "score": 68
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     7.6
    ],
    "render": 1,
-   "says": "Study far richer: no egg in mossy basket (a huge red apple-like ball), no robe, no oil lamp; bedding smooth salmon.",
-   "verdict": "short"
+   "there": "far bed with straw throw, basket with red ball",
+   "says": "Study richer: egg in mossy basket against a flat red ball that reads as a fruit error; throw is jagged straw cards; no woven cushion.",
+   "score": 55
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     7
    ],
    "render": 1,
-   "says": "Study far richer: no mortar, bottles, jars, towel; a pink low-poly spider-like shape stands on the shelf.",
-   "verdict": "short"
+   "there": "window, shelf with pink spider-like shape and mushrooms, rope rings",
+   "says": "Study richer: shelf goods absent bar mushrooms; pink faceted spider shape reads as an error. Window and shelf near.",
+   "score": 58
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     10
    ],
    "render": 1,
-   "says": "Study richer: cushions lack weave (smooth, streaked); no moss litter.",
-   "verdict": "short"
+   "there": "cushions, woven bed mat, basket, frame",
+   "says": "Study richer: cushions are coarse weave against smooth streaked pads; no floor moss. Frame, side mat and basket equal.",
+   "score": 78
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     10
    ],
    "render": 1,
-   "says": "Study richer: mat has no diamond pattern; black spike fringe; no moss on boards.",
-   "verdict": "short"
+   "there": "bed frame, planks, mat with rope edge and spike fringe",
+   "says": "Study richer: bold diamond pattern and moss against a faint plain checker with white spike fringe and slivers.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     10
    ],
    "render": 1,
-   "says": "Study richer: mat without pattern; black slivers scattered on mat and floor; no leaf litter.",
-   "verdict": "short"
+   "there": "mat, planks, bench, basket",
+   "says": "Study richer: diamond mat and moss litter against faint checker, white needles strewn.",
+   "score": 70
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     10
    ],
    "render": 1,
-   "says": "Study richer: the two baskets of moss beside the stool are absent; black slivers.",
-   "verdict": "short"
+   "there": "stool, box, jar, wicker",
+   "says": "Study richer: two baskets of moss absent; wall tile dashed. Stool, box and jar equal.",
+   "score": 80
   }
  ],
- "whole_sha": "6148c70bb6d84891638c3a3a8a5ac2ac4d6b78a7ce0eb1c5d04bdc376caa2627"
+ "whole_sha": "125d6cda24e0ed67e6c6b7b0ec1f5b643e220b452aad6e9036d3de6b358b177a"
 }

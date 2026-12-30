@@ -1,14 +1,15 @@
 {
+ "leave": "The pines",
  "study_sha": "bc6848d638e31dd39cdb7b23b48bf78bff99c6379603c3dabadd9a60608f463f",
  "renders": [
   "tapped-root.jpg"
  ],
  "renders_sha": [
-  "701cde08e9ab36c18fce2b8c2d0728717c89c4260bdf0d2ba37bf1e30c67cfe2"
+  "f67b1ac5edd96987c68d7fddb83dd936bedcc75b68352456187be6cdd566e232"
  ],
  "whole": {
-  "verdict": "short",
-  "says": "Ours bank is a smooth bare wall with a shallow tunnel, no rootlets or undercut; no boat or cauldron; far fewer things crowd the shelter."
+  "says": "Study richer: turf lip over an undercut bank with root hair, a deep lit tunnel, a dugout boat, big cauldron, dense hair roots behind the shelter. Ours bank is a smooth wall with flat ribbon roots, shallow blind tunnel, no boat; sap, taps and camp goods come close.",
+  "score": 68
  },
  "squares": [
   {
@@ -21,8 +22,9 @@
     4
    ],
    "render": 1,
-   "says": "Background conifers and haze (row says leave the pines); trunks, limbs and moss are the same kit tree.",
-   "verdict": "not counted"
+   "there": "free-standing trunk with limbs and leaf cards",
+   "says": "Not counted: free-standing trees, the game's own.",
+   "score": null
   },
   {
    "square": "A2",
@@ -34,8 +36,9 @@
     4
    ],
    "render": 1,
-   "says": "Ours has more taps and sap falls; catch pots are brown, no green vials.",
-   "verdict": "equal"
+   "there": "tapped limb underside with a row of taps, dark cups, sap strings",
+   "says": "Study richer in form and material: swollen rounded cut head, glossy drops, green vials. Ours has more taps but sap is flat orange cut-outs and cups are dull dark lumps.",
+   "score": 85
   },
   {
    "square": "A3",
@@ -47,8 +50,9 @@
     4.4
    ],
    "render": 1,
-   "says": "Far trees and sky only; row says leave the pines.",
-   "verdict": "not counted"
+   "there": "cut end of the tapped limb with ring grain, trunks behind",
+   "says": "Built thing compared: the cut end. Ours is as large and ringed but its rim is a sharp zigzag of flat facets; the trees are not counted.",
+   "score": 85
   },
   {
    "square": "A4",
@@ -60,8 +64,9 @@
     4.6
    ],
    "render": 1,
-   "says": "Same mossed trunk and limbs, with climbing leaves.",
-   "verdict": "equal"
+   "there": "free-standing mossed trunk with limbs",
+   "says": "Not counted: free-standing tree, the game's own.",
+   "score": null
   },
   {
    "square": "B1",
@@ -73,8 +78,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Study's bank has a turf lip, overhang with root hairs and buttressed trunks; ours is a smooth mud wall with flat ribbon roots painted down it.",
-   "verdict": "short"
+   "there": "smooth mud bank with flat ribbon roots and small stones, lantern post",
+   "says": "Study richer in edge and growth: turf lip, overhang with root hair, grass tufts. Ours bank is smooth, its roots flat strips lying on it; lantern post is equal.",
+   "score": 50
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     6.4
    ],
    "render": 1,
-   "says": "Study's roots grip an undercut lip and drop a fringe of fine rootlets; ours has no lip, no rootlets, only flat strips.",
-   "verdict": "short"
+   "there": "tapped trunk base flowing into bank, flat roots down a smooth wall",
+   "says": "Study richer in depth: roots grip an undercut lip and drop a dense fringe of fine rootlets. Ours has no lip and no rootlets.",
+   "score": 45
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Study's tunnel runs deep and lit, with coiled ropes, racks, fern and torn roots about it; ours is a shallow blank recess in smooth earth.",
-   "verdict": "short"
+   "there": "ribbed root arch over a shallow blind recess, lantern, ferns, hanging vines",
+   "says": "Study richer in depth and dressing: tunnel running deep and lit, coiled ropes, racks, jugs, knotted roots on the bank. Ours ends in a plain mud wall a little way in.",
+   "score": 55
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     7
    ],
    "render": 1,
-   "says": "Study has a thick arching root, a fallen limb over the awning, hair roots and hung skins under it; ours has a flat mossy slab, no log, no rootlets, a row of small identical pods.",
-   "verdict": "short"
+   "there": "awning on poles, fire frame, hung pods, jars, baskets, great leaning root",
+   "says": "Study richer: fallen log lip over the awning, hair roots behind, hung game of varied shapes. Ours hung pods are identical and the bank behind is streaked and bare.",
+   "score": 75
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     10
    ],
    "render": 1,
-   "says": "Study's bank is broken and pebbled with tufts and a fish trap; ours is a straight smooth edge of bare sand.",
-   "verdict": "short"
+   "there": "reeds, lily pads, water edge, end of a log",
+   "says": "Study richer in edge: broken stony bank with tufts and a fish trap. Ours bank is a straight smooth line, reeds are thin striped sticks, no trap.",
+   "score": 65
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     8
    ],
    "render": 1,
-   "says": "Trough is as good; ours ground is bare sand, without the leaf litter and shrub.",
-   "verdict": "short"
+   "there": "hollow log trough full of sap, ferns, bare sandy ground",
+   "says": "Trough is equal. Study richer around it: thick leaf litter, leafy shrub, mooring post. Ours ground is bare smooth.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     7.7
    ],
    "render": 1,
-   "says": "Jars, woven baskets, pipe bundles and reeds are as full.",
-   "verdict": "equal"
+   "there": "patterned basket, two jars, stacked wood, pipe bundle, wicker pot",
+   "says": "Goods equal or fuller; ground a little barer and smoother, grass as thin single blades.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     9
    ],
    "render": 1,
-   "says": "Study has a hung iron cauldron, a moored dugout and a sleeping mat in clear view; ours has no cauldron and no boat.",
-   "verdict": "short"
+   "there": "fire ring with small pot, stools, jetty, posts, jars, racks",
+   "says": "Study richer in the foreground: moored dugout boat, big iron cauldron, sleeping mat and crates. Ours has no boat, a tiny pot, mat barely seen.",
+   "score": 65
   }
  ],
- "whole_sha": "ad23365630c2d975a15ae2291dd555db034c29e16e03c243073379ebec8357cb"
+ "whole_sha": "c3d79b6fb8e9f9f7eba40c8bacb8dd2a38f0eed4c9ee068d779220436be0d806"
 }

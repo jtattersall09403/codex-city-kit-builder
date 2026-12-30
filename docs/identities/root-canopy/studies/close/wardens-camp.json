@@ -1,28 +1,30 @@
 {
+ "leave": "The curtain in the door; The puddle and the bare fen behind",
  "study_sha": "0906ac255f6c7dad31e994056d271cdfd0daa7cd25cc204319d027aea9b24d1f",
  "renders": [
   "wardens-camp.jpg"
  ],
  "renders_sha": [
-  "13f7b2cac7d5e55c05f88b1dfa772f1302b5168280755c826546aec96b602f29"
+  "24c72cf44c6af0035cfb8190c5ad2dda5cd4dda27a5355498d8297eef9d931b0"
  ],
  "whole": {
-  "verdict": "short",
-  "says": "Ground is bare pale sand, not littered mud with grass; no cook fire; thatch is flat cards."
+  "says": "Study richer: deep shaggy thatch, dark trodden ground with straw, moss and grass clumps, pot on a lashed tripod over embers, wattle fence and zigzag screen. Ours hut shape and goods match, but thatch is stepped flat cards and the ground pale smooth sand with one sprig repeated.",
+  "score": 76
  },
  "squares": [
   {
    "square": "A1",
    "shows": "overhanging leaves, sky, roof corner",
    "ours": [
+    1.6,
     0,
-    0,
-    2.6,
+    3.2,
     2.6
    ],
    "render": 1,
-   "says": "Trunk, limb and leaves overhead; fuller than the study.",
-   "verdict": "equal"
+   "there": "roof end with pole bundle and sheaf finial, leafy boughs",
+   "says": "Roof end and finial as rich; tree and sky not counted.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -34,8 +36,9 @@
     3.6
    ],
    "render": 1,
-   "says": "Study thatch is shaggy with a ragged edge and twisted rope ties; ours is flat straw cards with straight cut edges and bare sticks for ties.",
-   "verdict": "short"
+   "there": "roof end, sheaf finial, thatch tiers with thin ties",
+   "says": "Study richer: deep ragged thatch, crossed rope-and-pole lattice. Ours tiers are flat cards with few ties.",
+   "score": 82
   },
   {
    "square": "A3",
@@ -47,34 +50,37 @@
     3
    ],
    "render": 1,
-   "says": "Trunk and finial are as good; ours ridge has no lashed lattice.",
-   "verdict": "short"
+   "there": "ridge thatch, second finial, great trunk behind",
+   "says": "Study richer: lashed crossed ridge poles. Ours ridge is flat straw with few ties; finial equal; tree not counted.",
+   "score": 82
   },
   {
    "square": "A4",
    "shows": "leaf boughs and sky",
    "ours": [
-    8,
-    0,
-    10,
-    4
+    7.4,
+    1.8,
+    9.4,
+    4.2
    ],
    "render": 1,
-   "says": "Sky, a far bough and the roof tip.",
-   "verdict": "not counted"
+   "there": "rounded far end of the thatch roof",
+   "says": "Study richer in depth: ragged straw ends. Ours tiers are stepped rectangular cards with hard corners.",
+   "score": 78
   },
   {
    "square": "B1",
    "shows": "green and straw zigzag screen on posts, wattle fence, grass, sheaf",
    "ours": [
-    5.6,
-    4.2,
-    7.3,
-    6.8
+    1.2,
+    3.8,
+    2.8,
+    6.6
    ],
    "render": 1,
-   "says": "Screen weave is detailed but its zigzag is faint beside the study's green on straw; no wattle fence behind it.",
-   "verdict": "short"
+   "there": "plain stake screen, a narrow matted post pair, long rail, sprigs",
+   "says": "Study richer: woven green and straw zigzag mat, long wattle fence, grass clumps and sheaf. Ours screen is bare sticks and no fence.",
+   "score": 52
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     7.4
    ],
    "render": 1,
-   "says": "Study's thatch hangs in deep ragged tiers; ours is thin flat bands.",
-   "verdict": "short"
+   "there": "thatch tiers with a few pole ties, post and rail, lantern on hooked post, baskets",
+   "says": "Lantern and post equal. Study richer: shaggy layered thatch with twisted rope ties, lashed crossed props, sheaves. Ours thatch is thin flat cards with zigzag hems.",
+   "score": 80
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     7
    ],
    "render": 1,
-   "says": "Study's eave rolls in thick tiers over an open door, with baskets and stones; ours is flat card thatch and the screen blocks the doorway (curtain not counted).",
-   "verdict": "short"
+   "there": "thatch swept over the doorway, reed wall, baskets, jar, lantern",
+   "says": "Study richer: thick ragged thatch, bundles, stones and tools at the sill. Ours thatch hem is straight-cut card polygons; doorway is a flat dark hole.",
+   "score": 78
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     7
    ],
    "render": 1,
-   "says": "Study has ferns and thick grass and reeds round the hut end; ours is bare sand with one stiff frond clump and two stooks.",
-   "verdict": "short"
+   "there": "thatch end, fern tree, reed sheaves, table with pots",
+   "says": "Study richer in thatch depth and low dense fern and grass. Ours thatch is card steps, ground growth sparse.",
+   "score": 80
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     9.9
    ],
    "render": 1,
-   "says": "Great basket is as good; no trough of rushes, knife, rope coils, grass or cook pot; ground is bare pale sand.",
-   "verdict": "short"
+   "there": "half-made great basket, woven mat, pot on the hearth stones, sprigs",
+   "says": "Basket is equal. Study richer: rush trough, knife, rope coils, lashed tripod holding the pot, straw, dark soil. Ours pot sits on smooth stones and the tools are absent.",
+   "score": 68
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     10
    ],
    "render": 1,
-   "says": "No tripod, cook pot, stones or embers: the hearth is a smooth tan lump; no rope coils; litter is sparse black sticks, not straw.",
-   "verdict": "short"
+   "there": "mat, pot, ring of smooth hearth stones, posts, mat rolls",
+   "says": "Study richer: lashed tripod and crossbar, embers and stones, straw litter, rope coils. Ours has no tripod, no visible fire, smooth mound-like hearth, little straw.",
+   "score": 55
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     10
    ],
    "render": 1,
-   "says": "Study ground is cracked mud, straw, moss and tufts; ours is flat speckled sand (the goods on it are plentiful).",
-   "verdict": "short"
+   "there": "basket of rushes, stool, bundles, rolls, pale ground with sprigs",
+   "says": "Goods are rich. Ground is not: study has dark cracked mud, straw, moss and thick tufts; ours is flat pale sand with one thin sprig repeated.",
+   "score": 68
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     10
    ],
    "render": 1,
-   "says": "Study has tufts, ground cover and a rooted fern; ours is bare sand with fronds and leaf cards floating without a stem by the table.",
-   "verdict": "short"
+   "there": "table with pots and lamps, reed sheaves, fern fronds, root",
+   "says": "Study richer in ground: mossy soil, broad leaves, dense tufts. Ours ground is pale sand, fern fronds flat dark cards cutting across the table.",
+   "score": 65
   }
  ],
- "whole_sha": "ed676d34d8269a998a87f3b678cd110909f4889f5e8b5bf69bc8a90137a5eab4"
+ "whole_sha": "9d6831a3747fa1baa7aab457e0a25acc415620d2aa7f1216e1a79d5717943018"
 }

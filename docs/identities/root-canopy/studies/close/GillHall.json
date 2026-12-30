@@ -1,14 +1,15 @@
 {
+ "leave": "The upturned blue bowls; The metal shine on the pillar, and the furniture: nobody has lived in the hall since",
  "study_sha": "2d3121d5ae5e833a3687f9a8fbfe77f59cefc3c9a8d3cef2310452556343aa91",
  "renders": [
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "3835314a92c31575cf73dc7a8155b56055a013db69ceb582b0474f60a166bb5c"
+  "8a9e913f32ab8e8ee7a1f806c3f0ffd5d82d0f80f4b6b492f16f3f88cbd30146"
  ],
  "whole": {
-  "says": "Study gills are veined blades, caps are flaring solid cups, floor is dense with mushroom drifts, pale twig mats and wet pools; ours striped flat sheets, thin flat shelves, sparse floor.",
-  "verdict": "short"
+  "says": "study richer: veined layered gill plates, ribbed caps, dense pale twig mats; ours gills are flat jagged sheets with swirl paint, caps cut-off slabs, floor nearly free of twigs",
+  "score": 70
  },
  "squares": [
   {
@@ -21,8 +22,9 @@
     3.3
    ],
    "render": 1,
-   "says": "No veined blades or blue cap; flat sheets with ruled vertical stripes.",
-   "verdict": "short"
+   "there": "foreground arch wood over flat jagged gill sheets, a stem",
+   "says": "study far richer: veined blades with edges and a ribbed cap; ours zigzag flat cards, swirl texture, brown backs showing",
+   "score": 50
   },
   {
    "square": "A2",
@@ -34,8 +36,9 @@
     3.3
    ],
    "render": 1,
-   "says": "No layered ragged tiers; broad flat sheets with smooth edges and barcode stripes.",
-   "verdict": "short"
+   "there": "gill sheets in tiers, stem top",
+   "says": "study far richer: thin veined tiers, ragged layered folds; ours broad flat sawtooth polygons, swirl paint, one overlit",
+   "score": 48
   },
   {
    "square": "A3",
@@ -47,8 +50,9 @@
     3.3
    ],
    "render": 1,
-   "says": "Cap is a striped card collar wrapped on the stem, not a flaring ribbed bracket; hollow underside and ragged edge.",
-   "verdict": "short"
+   "there": "stem with slatted caps before gill sheets",
+   "says": "study richer: smooth ribbed cap with rim; ours cap is a cut fan of slats with open top and a gap from the stem, gills flat",
+   "score": 60
   },
   {
    "square": "A4",
@@ -60,8 +64,9 @@
     3.3
    ],
    "render": 1,
-   "says": "Plates lack veins and overlapping depth; blue cap missing.",
-   "verdict": "short"
+   "there": "arch wood, flat gill sheets, two slatted caps",
+   "says": "study far richer: overlapping veined plates and a fine cap; ours flat cards, caps slatted",
+   "score": 50
   },
   {
    "square": "B1",
@@ -73,8 +78,9 @@
     6.8
    ],
    "render": 1,
-   "says": "No chair or pale dead twigs; shelf is a flat striped fin.",
-   "verdict": "short"
+   "there": "wall, slatted cap, stem, gill points",
+   "says": "wall near equal; study has fine gill folds and twig bush; ours cap slats open, no twigs",
+   "score": 82
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     7.2
    ],
    "render": 1,
-   "says": "No table with things on it; chair-like frame is a flat bench; brackets are thin plates with no cup shape.",
-   "verdict": "short"
+   "there": "stems with caps, bench, mushrooms",
+   "says": "study richer: rounded ribbed caps, table; ours caps flat-topped slabs with pale painted rim, stems' caps cut",
+   "score": 72
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     7.5
    ],
    "render": 1,
-   "says": "Arch ends in dark, no lit room beyond the door.",
-   "verdict": "short"
+   "there": "stem, deep arches, mushrooms, jar",
+   "says": "arches and stem near equal; ours caps poorer",
+   "score": 85
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     7
    ],
    "render": 1,
-   "says": "No curled gill folds on the stem or twig bush; slab chunks show under the gills.",
-   "verdict": "short"
+   "there": "wall, stem, broken slatted caps, gill points",
+   "says": "study richer: gill folds down the stem, twig bush; ours slats and box backs of caps show",
+   "score": 72
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     10
    ],
    "render": 1,
-   "says": "Few small mushrooms where the study banks them thick; no rocks or twig mats.",
-   "verdict": "short"
+   "there": "mushroom drift, stem, wall, floor",
+   "says": "study far richer: dense white twig mats, rock, varied caps; ours few thin sticks, mushroom stems crude and caps faceted",
+   "score": 65
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     9.6
    ],
    "render": 1,
-   "says": "Sparse mushrooms, few brown sticks for pale twig mats, no puddle, crate is a plain box.",
-   "verdict": "short"
+   "there": "mushrooms, stem, crate, jar, floor",
+   "says": "study richer: twig mats round stem and path; ours sparse sticks, floor flat",
+   "score": 65
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     10
    ],
    "render": 1,
-   "says": "No pool, twigs at the stem foot or glossy bark; mushrooms faceted and thinly lined.",
-   "verdict": "short"
+   "there": "great stem base, mushrooms, jar",
+   "says": "stem bark good (gloss left out); study richer: root flare in twig mats; ours stem goes straight into floor, mushrooms pale and faceted",
+   "score": 68
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     10
    ],
    "render": 1,
-   "says": "No wet pool, dead bushes, crate or soil heap; a big flat shelf slab fills the place; small dark plant card.",
-   "verdict": "short"
+   "there": "mushroom bank, fallen sticks, a small dark sprig",
+   "says": "study richer: twig bushes, soil heap; ours a flat-card sprig stand like a broken rack, no bushes",
+   "score": 68
   }
  ],
- "whole_sha": "dde41a6e2c7908aee6cf68514e02d2de887a34cf638efce520261be0ca84bf22"
+ "whole_sha": "4074afa870e44f3f3519df538033fabbbd94392c1978f79a194dcfc6f1f379a3"
 }

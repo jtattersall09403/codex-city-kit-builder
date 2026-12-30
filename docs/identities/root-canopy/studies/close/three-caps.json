@@ -1,14 +1,15 @@
 {
+ "leave": "The warm shutters; The plank door at the foot: ours is the doorway of the white hall, sawn open in new flesh, with no leaf in it. The fallen tree's shape",
  "study_sha": "6f70b771a65c41d47e312a1f53af593de3fe0a62625088e15a5bc05ca75948d3",
  "renders": [
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "599bb7b95e9e31cd8456af85ade813b63a03aadb265bd855e0280fe3643a8a1d"
+  "507713e35c67597787e306dccd33a3eead79c63625d901e15c16c029aadbb9b2"
  ],
  "whole": {
-  "says": "Study richer: door and lanterns, mossy rooted log, dark littered islets, wood stair with rope rail, ragged veil, deep gills, bark folds. Ours is smooth and clean.",
-  "verdict": "short"
+  "says": "Study richer: caps and stems ridged and knotted, door lanterns, crates, canoes, a great mossy fallen tree with roots, dark littered shore. Ours has the three caps well, but the stems are smoother, the door front is bare, the fallen log is a plain cylinder buried in ferns, the islets are bare smooth earth, the stair thin.",
+  "score": 70
  },
  "squares": [
   {
@@ -21,34 +22,37 @@
     3.3
    ],
    "render": 1,
-   "says": "Far tree crowns; only far plants differ.",
-   "verdict": "not counted"
+   "there": "dense cypress crowns, snag trunk",
+   "says": "Not counted: free-standing trees and sky.",
+   "score": null
   },
   {
    "square": "A2",
    "shows": "cap top with torn veil, grass tufts, close gills, stem head with peeling flap",
    "ours": [
     2.8,
-    0.5,
+    0.7,
     5.2,
-    3.6
+    4
    ],
    "render": 1,
-   "says": "Study richer: grass tufts and ragged torn veil over the rim, deep separate gills, peeling flap on stem. Ours has a clean smooth band at the rim, faint shallow gills, leaf sprigs.",
-   "verdict": "short"
+   "there": "left side of the great cap: red pored top with grass tufts, plain rim band, gills, chimes, stem, one shelf",
+   "says": "Study richer: torn ragged veil peeling off the rim, deep radial gill folds meeting the stem, peeling flap on the stem. Ours rim is a clean smooth band, gills are shallow painted waves that do not run into the stem, stem flat.",
+   "score": 72
   },
   {
    "square": "A3",
    "shows": "cap rim scaled, gills, copper chime hung from rim",
    "ours": [
     4.9,
-    0.5,
+    0.7,
     7,
     3.6
    ],
    "render": 1,
-   "says": "Study richer: deep radiating gills, hanging veil shreds, grass. Ours is a flat faintly lined underside and a smooth rim band; chime tubes read as dark sticks.",
-   "verdict": "short"
+   "there": "right side of the great cap with grass, rim band, chimes, gills",
+   "says": "Study richer: deep sharp gill folds radiating from the stem, hanging rim shreds, chime with visible ring and cords. Ours gills are a near flat textured sheet, the rim has no shreds, the chime tubes float without cords.",
+   "score": 70
   },
   {
    "square": "A4",
@@ -60,34 +64,37 @@
     3.3
    ],
    "render": 1,
-   "says": "Ours is as full, with moss.",
-   "verdict": "equal"
+   "there": "cypress crown with hanging moss",
+   "says": "Not counted: free-standing tree.",
+   "score": null
   },
   {
    "square": "B1",
    "shows": "left cap, stem, shelf brackets, mossy ivied trunk behind",
    "ours": [
-    1,
-    3.3,
+    1.4,
+    3.6,
     3.8,
-    6.3
+    6.8
    ],
    "render": 1,
-   "says": "Cap, stem and brackets match; only far trees differ.",
-   "verdict": "equal"
+   "there": "left cap, stem and four shelf brackets",
+   "says": "Cap is on a par in form and pore texture. Stem smoother with weaker ridges and no mottling; shelves thin and uniform.",
+   "score": 88
   },
   {
    "square": "B2",
    "shows": "main stem with bark folds, windows with frames, shelf brackets, door head with two lanterns, chime",
    "ours": [
-    3.6,
-    3.4,
-    5.6,
-    7
+    3.7,
+    3.2,
+    5.7,
+    7.3
    ],
    "render": 1,
-   "says": "Study richer: folded cracked bark, deep window frames, plank door under a heavy head with two lanterns. Ours is a smooth streaked stem, an empty door opening with no door and no lanterns.",
-   "verdict": "short"
+   "there": "main stem with two small windows, shelves, door frame, one lantern, stair foot",
+   "says": "Study richer: deep bark folds, splits and a peeled slab, framed windows with sills and hoods, two lanterns at the door head. Ours stem is a smooth cone with a flat fibre texture, windows tiny with thin frames, door head bare beyond the hood (the absent leaf is left out).",
+   "score": 62
   },
   {
    "square": "B3",
@@ -95,12 +102,13 @@
    "ours": [
     5,
     3.7,
-    6.8,
-    7
+    6.7,
+    7.1
    ],
    "render": 1,
-   "says": "Study richer: thick wooden treads with rope rail, cracked bark. Ours is a thin grey ladder-like stair on a smooth stem.",
-   "verdict": "short"
+   "there": "window, lantern, open curved stair with thin rail, third cap",
+   "says": "Study richer: thick worn wooden treads, posts and roped rail, warm light on bark. Ours treads are thin pale flat slats on a wire-like rail, stem ridges and splits missing.",
+   "score": 68
   },
   {
    "square": "B4",
@@ -112,61 +120,66 @@
     7
    ],
    "render": 1,
-   "says": "Study richer: long hanging moss strands, dead branches, broken twigs. Ours has bare smooth boughs with short moss tabs.",
-   "verdict": "short"
+   "there": "game cypresses",
+   "says": "Not counted: free-standing tree and far swamp.",
+   "score": null
   },
   {
    "square": "C1",
    "shows": "left islet: ferns, litter and dark soil, shelf shells, reeds, canoe with boards",
    "ours": [
-    0,
-    6,
-    3.2,
-    9.6
+    1.3,
+    6.3,
+    4.7,
+    9.2
    ],
    "render": 1,
-   "says": "Study richer: shelf shells on the islet, dark littered soil, sticks, thick reeds. Ours is bare smooth sand and mud with plants set apart.",
-   "verdict": "short"
+   "there": "left islet with reeds, ferns, shrubs, a sunken canoe",
+   "says": "Study richer: dark soil with litter, stones and dead wood, red shelf shells at the stem foot, canoe with planks and thwarts. Ours earth is smooth orange mound and flat dark patch, no shells or litter, canoe a thin shallow hull hidden in stalks.",
+   "score": 55
   },
   {
    "square": "C2",
    "shows": "plank door, lanterns, crates, planters, nets, canoe, plank pier with posts",
    "ours": [
-    3.1,
+    3.8,
     6,
-    5.8,
-    9
+    5.9,
+    8.9
    ],
    "render": 1,
-   "says": "Study richer: plank door, lit lanterns, crates, planters, heaped net. Ours has an empty doorway, two baskets and bare ground.",
-   "verdict": "short"
+   "there": "pier with posts and lashings, doorway, lantern on a pole, a few baskets, stair",
+   "says": "Pier is nearly as good. Study richer: two wall lanterns, crates, planters, nets, a full canoe. Ours door wall is bare: two small baskets, no crates, planters or nets.",
+   "score": 65
   },
   {
    "square": "C3",
    "shows": "curved stair, glowing blue mushrooms, mossy fallen log, litter shore",
    "ours": [
-    5.2,
-    6,
+    5.1,
+    5.9,
     7.6,
-    8.4
+    8
    ],
    "render": 1,
-   "says": "Study richer: mossy barked log, litter, debris, crates, glowing mushroom cluster in view, wood stair. Ours is a smooth pale cylinder on a bare mud mound, mushrooms hidden by ferns.",
-   "verdict": "short"
+   "there": "stair foot, smooth log, small glow, ferns, bare banded earth bank",
+   "says": "Study richer: mossy barked log, glowing mushroom cluster, crates, littered shore with sticks, stones and tufts. Ours log is a plain smooth tube with a flat cut end, mushrooms barely visible, bank is smooth striped clay.",
+   "score": 45
   },
   {
    "square": "C4",
    "shows": "log end with broken roots and branches, reeds, lily pads, far buttress trunk",
    "ours": [
-    6.8,
-    6,
-    9.6,
-    8.8
+    5.8,
+    6.2,
+    8.4,
+    8
    ],
    "render": 1,
-   "says": "Study richer: broken log end with spreading roots and branches, reed clump, lily pads. Ours has none of these, only ferns on a smooth mound.",
-   "verdict": "short"
+   "there": "log behind large ferns, banded earth bank, reeds",
+   "says": "Study far richer: shattered log end, twisting roots and branches reaching into the water, moss. Ours has no broken end, no roots or branches, no moss; the bank is smooth clay with stripe banding.",
+   "score": 35
   }
  ],
- "whole_sha": "5996b965e8aa418a156b7d085f06621d0fb13e6bc87bd95d6f9fc395065bd5c8"
+ "whole_sha": "57a61f8b9b9ad54861dacb817a28e813e35aef37aac832ebf2fd35d8daeabdd8"
 }

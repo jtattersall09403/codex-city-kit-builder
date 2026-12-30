@@ -1,14 +1,15 @@
 {
+ "leave": "The squared end of the root; The squared timber in the front, which is no root; the clay lamp is a loose thing",
  "study_sha": "c0bc0a2087335e9b7153a4469a271a5e83abe463642d7ff58313b96995e99c74",
  "renders": [
   "egg-gallery.jpg"
  ],
  "renders_sha": [
-  "e1440687ab01ddf882065a086c0e2ff582842c8a9f77f4ab5976e87807d307ac"
+  "81cea3a1d781455c60d6acd950ae8b7815e3a7287d0a8d4022f577459ebe994a"
  ],
  "whole": {
-  "says": "Study richer: wall dense with rootlets, moss and stones against ours smooth repeated root bars over flat brown; no stool, pot, bowls, cloth or lit lamp; no wet amber.",
-  "verdict": "short"
+  "says": "study richer: moss, soil and stones behind the roots, dense forked rootlets, wet gloss and resin on floor and log, fern, stool and pots; ours has a flat board wall, stick-like twigs and a matt floor",
+  "score": 70
  },
  "squares": [
   {
@@ -21,8 +22,9 @@
     2.6
    ],
    "render": 1,
-   "says": "Study has fine rootlets and depth; ours bare bars on a flat backing, a plank patch shows behind, a dark bracket sticks out by the hung hide.",
-   "verdict": "short"
+   "there": "bead strings, hung bone, twisted roots, stick twigs, flat wall",
+   "says": "study richer: varied shells and beads, dense fine rootlets, depth; ours bone is flat folded sheets with black hooks, twigs are straight angled sticks",
+   "score": 65
   },
   {
    "square": "A2",
@@ -34,8 +36,9 @@
     3
    ],
    "render": 1,
-   "says": "No rootlets, moss or wall depth; hung piece reads as a ragged rag, not bones; plank patch behind roots.",
-   "verdict": "short"
+   "there": "same bone and cords, roots on a flat board wall",
+   "says": "study richer: mossy earth, forking rootlets; ours wall is flat grain",
+   "score": 60
   },
   {
    "square": "A3",
@@ -47,8 +50,9 @@
     3
    ],
    "render": 1,
-   "says": "Study has a mat of fine rootlets; ours straight faceted rods with flat gaps.",
-   "verdict": "short"
+   "there": "hung bone, cords, roots and twigs",
+   "says": "study richer in rootlet mass, curve and depth; ours sparse straight sticks on a flat dark wall",
+   "score": 60
   },
   {
    "square": "A4",
@@ -60,8 +64,9 @@
     3
    ],
    "render": 1,
-   "says": "No rootlets, moss or stones; rods end in sawn stubs, kinked polygon bends.",
-   "verdict": "short"
+   "there": "smooth twisted roots on a board wall",
+   "says": "study far richer: moss, soil, set pebbles, many forked rootlets; ours smooth roots and a few sticks, bare wall",
+   "score": 50
   },
   {
    "square": "B1",
@@ -73,8 +78,9 @@
     7.3
    ],
    "render": 1,
-   "says": "Missing stool, folded cloth, lit oil lamp, stacked bowls; fern is a small spiky card; ours basket and chest do not make it up.",
-   "verdict": "short"
+   "there": "patterned baskets, chest, small spiky plant, stones",
+   "says": "baskets as rich; study richer: full fern, folded cloth, bowls, wall stones and rootlets; ours wall bare and black",
+   "score": 70
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     7
    ],
    "render": 1,
-   "says": "Eggs faceted in outline, pebble ring is identical walnut shapes, no bowls, no mossy wall.",
-   "verdict": "short"
+   "there": "egg clutches on grass nests with pebble ring, plant in basket",
+   "says": "study richer: moss wall, small bright varied pebbles; ours eggs faceted, pebbles dull lumps, sprigs flat cards",
+   "score": 80
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Eggs hover above the nest hollow with a gap; pebbles one repeated shape; no fallen leaves.",
-   "verdict": "short"
+   "there": "clutch of four on grass nest before the fallen root",
+   "says": "near: ours eggs faceted in outline, pebble ring sparse and dull, no fallen leaves",
+   "score": 82
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     7.2
    ],
    "render": 1,
-   "says": "No squared cut timber, no wet gloss or stones; greenery is flat cards with black edges.",
-   "verdict": "short"
+   "there": "great root with wrapping root and fern cards",
+   "says": "grain and wrap good; study wetter with deeper furrows; ours ferns are flat jagged cards with black edges",
+   "score": 78
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     9.8
    ],
    "render": 1,
-   "says": "No stool, clay pot or lamp; straw is thin black wire lines; floor flatter.",
-   "verdict": "short"
+   "there": "chest, baskets, mud floor with straw",
+   "says": "study richer: wet relief, leaves, pot; ours floor flat with hairpin-like straws",
+   "score": 72
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     9.7
    ],
    "render": 1,
-   "says": "No amber smear or root cords; black wire twigs.",
-   "verdict": "short"
+   "there": "mud floor with straw lines, pebbles, edge of slab mound",
+   "says": "study richer: lumpy wet mud, root ridges, amber smear; ours painted flat lines and bent stick straws",
+   "score": 62
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     9.5
    ],
    "render": 1,
-   "says": "Slab flat with a straight-faceted outline, thick lumpy glossy rim and amber drips missing.",
-   "verdict": "short"
+   "there": "pale slab sunk in a smooth raised mound",
+   "says": "study richer: thick lumpy rim, drips; ours flat sheet with straight polygon edge, soft doughy collar, a stray floating strip, no drips",
+   "score": 55
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     9.8
    ],
    "render": 1,
-   "says": "No split timber end, moss or amber resin runs; dry matte grain stretched.",
-   "verdict": "short"
+   "there": "long root's near end on the floor",
+   "says": "study far richer: split deep grain, moss, resin runs, gloss; ours matt even grain (squared end left out)",
+   "score": 62
   }
  ],
- "whole_sha": "24fcea2b19519ccd0f68ae17a5f6f83ba62990fd452f9208bdec62400f298d88"
+ "whole_sha": "859ed9ead5a1f87842438f7055caa2bf6741b17038976cc122c9d593d090e52e"
 }

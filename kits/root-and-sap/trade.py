@@ -279,7 +279,7 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5, 
             rk.wand(M, at+f*k*(l/2-.02-q)+o*y[:, None]+UP*(lift(0*y+k*l/2, y)+.004)[:, None], .009, row="rope", sides=4, col=np.array(DYE[hem]))
         for y in np.arange(-w/2+.02, w/2, .034):
             e = at+f*k*l/2+o*y+UP*(float(lift(k*l/2, y))+.002)
-            d = f*k*g.uniform(.05, .11)+o*g.uniform(-.025, .025)
+            d = f*k*g.uniform(.020, .048)+o*g.uniform(-.025, .025)
             hang.straw(M, [e-f*k*.02+UP*.004, e+d-UP*(e[2]-at[2]-.012)], [.014, .007], np.array(DYE[dye])*g.uniform(1., 1.5))
 
 

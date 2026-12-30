@@ -270,12 +270,12 @@ def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75
 def litter(M, at, r=1., n=40, seed=1, col=(1., .95, .7), long=(.10, .30)):
     g = rk.rng(seed)
     at = np.asarray(at, float)
-    for i in range(n):
+    for i in range(round(n*.45)):          # few, short and of the floor's own tone: pale slivers all over a floor read as needles
         a, q, t = g.uniform(0, 6.28), r*math.sqrt(g.random()), g.uniform(0, 6.28)
         c = at+(q*math.cos(a), q*math.sin(a), .007)
-        d = np.array([math.cos(t), math.sin(t), 0])*g.uniform(*long)/2
+        d = np.array([math.cos(t), math.sin(t), 0])*g.uniform(*long)*.38
         z = .004+.010*g.random()
-        straw(M, [c-d+(0, 0, z), c+(d[1]*g.uniform(-.35, .35), -d[0]*g.uniform(-.35, .35), z+.008), c+d+(0, 0, z*.6)], [.009, .013, .006], np.array(col)*g.uniform(.95, 1.75))
+        straw(M, [c-d+(0, 0, z), c+(d[1]*g.uniform(-.35, .35), -d[0]*g.uniform(-.35, .35), z+.008), c+d+(0, 0, z*.6)], [.009, .013, .006], np.array(col)*g.uniform(.45, .85))
 
 
 def zigzag(M, a, b, z0, z1, dyes=("green", "straw", "black", "straw"), step=.075, n=6, seed=1, frame=True):
@@ -335,10 +335,10 @@ def trap(M, a, b, r=.12):
     for k in range(9):
         for w in (-1, 1):
             th = k*2*math.pi/9+w*tt*3.4
-            rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0055, row="cane", sides=3, col=.62+.07*(k % 4))
+            rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0095, row="cane", sides=4, col=.80+.07*(k % 4))
     for q in np.linspace(.04, .96, 6):
         th = np.linspace(0, 2*math.pi, 11)
-        rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.02, .007, row="cane", sides=3, col=.55)
+        rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.03, .011, row="cane", sides=4, col=.72)
     rk.wand(M, X[0], .013, row="cane", sides=4, col=.8)
 
 
@@ -594,7 +594,7 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
     return R, G_
 
 
-def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=2700):
+def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=6500):
     """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Hair by hair, paler down its back.
     It is part of the bed, too heavy for a bag."""
     g = rk.rng(seed)
@@ -624,8 +624,8 @@ def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=270
         o = N[a, b]
         p = face(np.array(u), np.array(v))
         d = unit(face(np.array(np.clip(u+.06*np.sign(u)+g.normal(0, .05), -1.2, 1.2)), np.array(min(v+.07, 1.1)))-p)
-        q = g.uniform(.035, .065)
-        straw(M, [p-o*.004, p+d*q+o*.009], [.022, .004], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o, both=True)
+        q = g.uniform(.030, .055)
+        straw(M, [p-o*.004, p+d*q+o*.007], [.010, .002], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o)
 
 
 def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):

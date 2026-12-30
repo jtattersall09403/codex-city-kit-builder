@@ -1,172 +1,185 @@
 {
+ "leave": "The mirrored rooms and the curtains; The two round openings, the mirrored rooms and the curtains; ours is one ribbed way that opens into the hall of the braid",
  "study_sha": "4fe245134d35157a21c8248bfb27a5c79f46f73705e0891a2494d2c8504d56fe",
  "renders": [
   "root-inside.jpg"
  ],
  "renders_sha": [
-  "ef6b4d03bb989dcdc15022b4788e10aa984f80599cf0c973d989e2b925f10d91"
+  "0ebb581843b4e19f057c580fff82029cd26c45cf825ad69a9b62469e181d4d07"
  ],
  "whole": {
-  "says": "Study richer: sap strings and pools in rims, gnarled round arches with moss and rootlets, flaring root feet, bowls, pots, wicker screens, bed. Ours is smooth plank-like slabs, almost empty, one flat blotched patch for a pool.",
-  "verdict": "short"
+  "says": "Study far richer: gnarled ridged bark with real depth and wet shine, moss, hanging rootlets, flaring root feet over the floor, sap falling into bowls and rimmed pools, pots, wicker, bed. Ours reads as smooth slabs with painted streaks around an almost bare floor, straight orange sticks hanging in the air, and one flat cut-out pool; only the twisted columns and stair carry depth.",
+  "score": 45
  },
  "squares": [
   {
    "square": "A1",
    "shows": "ridged bark arch with moss, wet sheen, hanging rootlets",
    "ours": [
+    0.6,
     0,
-    0,
-    3,
-    3.3
+    3.2,
+    3.4
    ],
    "render": 1,
-   "says": "Study richer: deep bark ridges, moss, hanging rootlets. Ours is a flat striped slab.",
-   "verdict": "short"
+   "there": "flat striped arch face, two leaf sprigs, thin sticks",
+   "says": "Study richer: deep bark ridges and crevices, moss, hanging roots. Ours is a flat streak texture with no relief; the sprigs float in front.",
+   "score": 35
   },
   {
    "square": "A2",
    "shows": "arched roof roots, amber sap gathered and falling in thick strings, hair roots",
    "ours": [
-    3,
+    2.6,
     0,
-    5.4,
-    3.3
+    5,
+    3.4
    ],
    "render": 1,
-   "says": "Study richer: a gathered sap mass with long glossy drips, hair roots, ridged arch. Ours has no sap here, only flat straight sticks hanging from the lintel.",
-   "verdict": "short"
+   "there": "arch lintel, straight orange sticks, a small distant sap shape",
+   "says": "Study far richer: gathered sap with thick glossy strings, knotted ridged roof, fine hair roots. Ours has no sap on this arch, only jointed straight rods across the opening.",
+   "score": 20
   },
   {
    "square": "A3",
    "shows": "forking trunk rising into roof roots, sap drips",
    "ours": [
-    4.6,
-    0,
+    4.4,
+    0.6,
     7,
-    3.3
+    3.8
    ],
    "render": 1,
-   "says": "Study richer: trunk forking into roof roots, drips. Ours is flat faceted bands and straight sticks, drips absent.",
-   "verdict": "short"
+   "there": "twisted column tops, lintel, straight rods",
+   "says": "Study richer: trunk forking into roof roots with deep bark, sap drips. Ours columns have some twist but end at a flat lintel without forking into the roof; faceted strips, no drips.",
+   "score": 45
   },
   {
    "square": "A4",
    "shows": "arch of ridged bark, moss, hanging rootlets",
    "ours": [
-    7,
+    6.6,
     0,
-    10,
-    3.3
+    9.4,
+    3.4
    ],
    "render": 1,
-   "says": "Study richer: ridged, mossy arch with rootlets. Ours is two flat faces with a hard edge.",
-   "verdict": "short"
+   "there": "flat right arch slab, leaf strings, straight rods",
+   "says": "Study richer: layered ridged arch with moss and curling rootlets. Ours is a flat textured face with no relief; rods stick on it.",
+   "score": 30
   },
   {
    "square": "B1",
    "shows": "gnarled jamb with moss, fine rootlets, sheen; curtain beyond",
    "ours": [
-    0.6,
-    2.8,
-    3.2,
+    0.8,
+    3,
+    3.3,
     6.6
    ],
    "render": 1,
-   "says": "Study richer: gnarled jamb with moss, fine roots, wet glints. Ours is a flat grained board.",
-   "verdict": "short"
+   "there": "broad smooth left jamb",
+   "says": "Study far richer: knotted ridged trunk, moss, fine branching roots, wet glints. Ours is a plain slab with painted grain.",
+   "score": 30
   },
   {
    "square": "B2",
    "shows": "round opening with wicker screen and pots, twisted root column with sap",
    "ours": [
+    2.7,
     2.6,
-    1.6,
     4.8,
-    6.6
+    6.7
    ],
    "render": 1,
-   "says": "Study richer: round opening with wicker screen and pots, sap on a twisted root. Ours has a small empty doorway, no screen or pot, no sap.",
-   "verdict": "short"
+   "there": "small arched doorway, one twisted column, bumpy orange blob",
+   "says": "Study richer: deep twisted root with sap, wicker screen, pots, curtain. Ours column is dark with applied strips, doorway empty, sap a lumpy flat patch.",
+   "score": 45
   },
   {
    "square": "B3",
    "shows": "twisted root columns, sap strings, wicker screen and moss bed",
    "ours": [
-    4.2,
-    1.4,
-    6.6,
-    6.6
+    4.3,
+    2,
+    7.2,
+    7.3
    ],
    "render": 1,
-   "says": "Study richer: deeply twisted rope roots with sap, wicker and moss bed. Ours has columns with applied straight strips, an odd flat orange sap shape and a pale box, no screen or bed.",
-   "verdict": "short"
+   "there": "twisted columns, far arch, log stair",
+   "says": "Columns and stair have form. Study richer: rounder braided roots with bark and moss, sap strings, screen and moss bed. Ours strips look stuck on, no furnishing but the stair.",
+   "score": 60
   },
   {
    "square": "B4",
    "shows": "wicker and curtain, ridged jamb with sap seeping down",
    "ours": [
     6.6,
-    2.8,
-    9.4,
+    2.6,
+    9.2,
     6.6
    ],
    "render": 1,
-   "says": "Study richer: sap seeping down a ridged jamb, rootlets, wicker screen, pot. Ours is a smooth slab with a pale open seam at its edge; no dressing.",
-   "verdict": "short"
+   "there": "right jamb slab, stair beyond",
+   "says": "Study richer: ridged jamb with sap seeping, rootlets, moss, wicker and pot. Ours is a smooth slab with a bright pale seam down its edge.",
+   "score": 30
   },
   {
    "square": "C1",
    "shows": "flaring root foot with deep bark, wet highlights, moss",
    "ours": [
-    0.6,
-    5.6,
-    3,
+    0.5,
+    6.4,
+    3.2,
     10
    ],
    "render": 1,
-   "says": "Study richer: flaring roots over the floor, deep bark, moss, wet shine. Ours is a straight post meeting the floor with no flare.",
-   "verdict": "short"
+   "there": "left jamb foot: straight post into floor, sticks, leaf cards",
+   "says": "Study far richer: flaring roots spreading over the floor with deep bark, moss and wet shine. Ours meets the floor straight with no flare.",
+   "score": 25
   },
   {
    "square": "C2",
    "shows": "floor roots, amber pools with worn rim, bowl under a wound, moss",
    "ours": [
     2.4,
-    6,
-    5,
-    9.6
+    6.2,
+    5.2,
+    9.8
    ],
    "render": 1,
-   "says": "Study richer: roots across the floor, amber pools with rims, bowl under a wound, moss cover. Ours is flat textured dirt with leaf cards and flat sticks.",
-   "verdict": "short"
+   "there": "flat dirt floor, leaf cards, two long sticks",
+   "says": "Study far richer: roots across the floor, rimmed amber pools, bowl under a wound, moss cover. Ours is bare textured dirt with no pool or bowl.",
+   "score": 25
   },
   {
    "square": "C3",
    "shows": "flared column foot, bowl catching a drip, amber pools",
    "ours": [
-    4.4,
-    5.8,
-    7.6,
-    9.8
+    4.2,
+    5.6,
+    7.4,
+    9
    ],
    "render": 1,
-   "says": "Study richer: glossy pools in worn rims, bowl catching a drip, flared foot. Ours is one flat cut-out blotch with a hard edge; no bowl or drip.",
-   "verdict": "short"
+   "there": "column foot, one large flat orange patch, stair foot",
+   "says": "Study richer: glossy pools in worn rims, bowl catching a drip, flaring foot. Ours pool is a flat mottled cut-out with a hard edge and no depth or rim; no bowl, no drip.",
+   "score": 30
   },
   {
    "square": "C4",
    "shows": "great root flank with moss, pot and bowl",
    "ours": [
-    7.4,
-    5.6,
+    7,
+    6.2,
     9.6,
     10
    ],
    "render": 1,
-   "says": "Study richer: great buttress root with moss, pot and bowl. Ours is a straight flat post; no vessels.",
-   "verdict": "short"
+   "there": "right jamb foot: straight slab, pool edge",
+   "says": "Study far richer: great buttress root with moss, pot and bowl. Ours is a straight flat post, no flare, moss or vessels.",
+   "score": 25
   }
  ],
- "whole_sha": "7a8e3f835b88e499803c7ca1e3eeb50a5f2d0dbed22eff1d3ed975a66306d02d"
+ "whole_sha": "1022552d9ce80a5549b44413ab3027464e15787c421dcb8a7ac5d525304543ed"
 }

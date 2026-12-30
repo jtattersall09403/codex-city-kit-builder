@@ -98,6 +98,9 @@ class Basket:
         lo, hi = [z for z in Z if z > .24*s.h-BAND*.5], [z for z in Z if z < .80*s.h+BAND*.5]
         n = 2*math.pi/s.ribs
         for k in s.hides:
+            z = np.linspace(lo[0]+.03, hi[-1]-.03, int((hi[-1]-lo[0])/.055))          # and the seam down its middle, where two skins were joined
+            o_ = np.where(np.arange(len(z)) % 2, .034, -.034)/s.r
+            rk.wand(M, s.at(A[0]+(k+.5)*n+.02*np.sin(z*3+k)+o_, z, np.full(len(z), .014)*(-1 if inside else 1)), .0060, row="rope", sides=3, col=np.array([.62, .46, .30]))
             for a, d in ((A[0]+k*n, 1), (A[0]+(k+1)*n, -1)):
                 m = int((hi[-1]-lo[0])/.075)
                 z = np.linspace(lo[0]+.03, hi[-1]-.03, m)
@@ -128,7 +131,7 @@ class Basket:
             moss = np.clip(np.sin(a*2+z*1.3+1)*np.sin(a*5-z*2.9)*1.5-.55, 0, .9)          # a green damp that has crept into it from outside
             tone = s.wick*s.tint*g.uniform(.62, 1.18)*(.88 if inside else 1.)*np.array([1.18, 1.06, .92])
             U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.1, .28, .46])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
-            k = np.array([.34, 1.22, .66])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.08, .74)*(1+.16*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
+            k = np.array([.34, 1.22, .66])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.02, .86)*(1+.13*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
             if g.random() < .6:          # a withy ends, and its cut end stands out of the wall
                 on = on & (np.arange(m) != int(g.integers(m)))
             i = 0

@@ -1326,19 +1326,19 @@
 "big": true
 },
 "ARGRcnHungBloom": {
-"triangles": 2316,
+"triangles": 3196,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
 1.2,
-0.6,
--19.8
+0.3,
+-19.7
 ],
-"radius": 26.7
+"radius": 25.8
 },
 "ARGRcnHungFamilyFit": {
-"triangles": 30656,
+"triangles": 34992,
 "sheets": [
 "RooCloth",
 "RooFibre",
@@ -1346,19 +1346,18 @@
 "RooLeaf",
 "RooMud",
 "RooStrand",
-"RooWick",
-"SpoFlesh"
+"RooWick"
 ],
 "middle": [
--21.5,
+-21.8,
 45.5,
 75.5
 ],
-"radius": 212.4,
+"radius": 212.2,
 "big": true
 },
 "ARGRcnHungFamilyIn": {
-"triangles": 31490,
+"triangles": 32840,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -1369,10 +1368,10 @@
 ],
 "middle": [
 -0.7,
--10.1,
+-9.4,
 104.2
 ],
-"radius": 350.5,
+"radius": 351.0,
 "big": true
 },
 "ARGRcnHungFamilyWeave": {
@@ -1389,16 +1388,16 @@
 "big": true
 },
 "ARGRcnHungFrond": {
-"triangles": 2268,
+"triangles": 3068,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
--0.7,
-1.4,
+-0.2,
+-0.0,
 -22.7
 ],
-"radius": 28.5
+"radius": 28.6
 },
 "ARGRcnHungGourds": {
 "triangles": 828,
@@ -1459,26 +1458,26 @@
 "big": true
 },
 "ARGRcnHungHackle": {
-"triangles": 1948,
+"triangles": 2908,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
-0.0,
--0.4,
--20.5
+-0.6,
+-0.9,
+-20.7
 ],
-"radius": 25.7
+"radius": 26.8
 },
 "ARGRcnHungMoss": {
-"triangles": 2204,
+"triangles": 3020,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
-0.2,
--0.1,
--25.5
+0.1,
+0.4,
+-25.2
 ],
 "radius": 27.0
 },
@@ -1509,16 +1508,16 @@
 "radius": 29.6
 },
 "ARGRcnHungSwampLeaf": {
-"triangles": 1388,
+"triangles": 2068,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
-0.7,
--0.3,
--20.7
+0.3,
+-1.0,
+-21.0
 ],
-"radius": 26.3
+"radius": 27.1
 },
 "ARGRcnKnot": {
 "triangles": 39731,
@@ -1607,24 +1606,23 @@
 "big": true
 },
 "ARGRcnMinderLodgeFit": {
-"triangles": 19710,
+"triangles": 21834,
 "sheets": [
 "RooFibre",
 "RooLeaf",
 "RooMud",
-"RooWick",
-"SpoFlesh"
+"RooWick"
 ],
 "middle": [
 -50.9,
-10.3,
+10.2,
 69.0
 ],
-"radius": 228.4,
+"radius": 228.3,
 "big": true
 },
 "ARGRcnMinderLodgeIn": {
-"triangles": 35791,
+"triangles": 37411,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -2172,7 +2170,7 @@
 "big": true
 },
 "ARGRcnSedgeLodgeFit": {
-"triangles": 10667,
+"triangles": 10427,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -2181,15 +2179,15 @@
 "RooWick"
 ],
 "middle": [
-7.2,
-16.5,
+7.0,
+14.5,
 64.5
 ],
-"radius": 323.5,
+"radius": 319.2,
 "big": true
 },
 "ARGRcnSedgeLodgeIn": {
-"triangles": 37683,
+"triangles": 38987,
 "sheets": [
 "RooFibre",
 "RooHide",

@@ -1,14 +1,15 @@
 {
+ "leave": "The pines, the smoke",
  "study_sha": "503e06f25fdf7006d22f75d9df07f359bfb60a4113fba1b0fb68d7d8b70f2c59",
  "renders": [
   "egg-bank.jpg"
  ],
  "renders_sha": [
-  "d0e03ef90b2d746f2331df3d32bccd4c8496f5ec99c956d9d37249b94cba7730"
+  "c9cd3df55fd2a50ee3b37cf8b681c23a8f7ee924bf1febb8f08d98eb100e97f8"
  ],
  "whole": {
-  "verdict": "short",
-  "says": "Structures match; ours water margins are bare and straight, with no roots, lily pads or thick reeds, and the right-hand yard is nearly empty of goods."
+  "says": "Study richer in wear and growth at the water: rooted earth banks, driftwood, deep moss and ivy on the arch, camp goods by the thatch house. Ours lodge, arch and bridge match closely; banks are smooth bare sand, growth is flat leaf cut-outs, reeds thin striped blades.",
+  "score": 82
  },
  "squares": [
   {
@@ -21,21 +22,23 @@
     4
    ],
    "render": 1,
-   "says": "Far pines and smoke, both left out by the row.",
-   "verdict": "not counted"
+   "there": "lodge crown with smoke-hole poles, rope collar and carved post, trees behind",
+   "says": "Built part equal: poles, collar, weave and finial as rich. Smoke and trees not counted.",
+   "score": 97
   },
   {
    "square": "A2",
    "shows": "tall mossed trunk with leaf pads and moss, far pines",
    "ours": [
-    1.6,
-    0,
-    4,
-    4
+    3.2,
+    3,
+    5,
+    6
    ],
    "render": 1,
-   "says": "Trunks, leaf pads and moss are the same; only the far pines differ.",
-   "verdict": "equal"
+   "there": "left end of the arch rail on the mossed root",
+   "says": "Built part compared: the bowed pole rail, equal. Trees not counted.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -47,8 +50,9 @@
     4
    ],
    "render": 1,
-   "says": "Trunks, limbs, pads, moss and arch rail are as full.",
-   "verdict": "equal"
+   "there": "crown of the root arch with its pole rail, trees behind",
+   "says": "Rail and posts equal; trees not counted.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -60,8 +64,9 @@
     4
    ],
    "render": 1,
-   "says": "A far pine and sky.",
-   "verdict": "not counted"
+   "there": "free-standing trees and sky",
+   "says": "Not counted: far trees and sky only.",
+   "score": null
   },
   {
    "square": "B1",
@@ -73,8 +78,9 @@
     6.6
    ],
    "render": 1,
-   "says": "Lodge is as built, but its doorway lacks the study's hide curtain and the small lit lantern by the post.",
-   "verdict": "short"
+   "there": "round withy lodge: woven wall, ropy ribs, open door, amber panes, carved post, posts with rope wraps",
+   "says": "Study slightly richer: hide flap on the door, a lantern glow inside. Ours doorway is a dark gap beside a plain weave.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -86,8 +92,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Arch foot is as good; the bank below is a smooth bare slope with no reeds or fern clumps.",
-   "verdict": "short"
+   "there": "root arch foot with rail and stair, leaf growth, reeds, bank",
+   "says": "Study richer in growth and depth: clumped moss, ivy sprays, mossed mound behind the foot. Ours growth is flat hard-edged leaf cut-outs and painted green.",
+   "score": 84
   },
   {
    "square": "B3",
@@ -99,8 +106,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Study's ferns stand off the arch in thick clumps with dense ivy trails; ours are small flat leaf cards. Rootlets and bark are as good.",
-   "verdict": "short"
+   "there": "root arch with hanging rootlets, ivy, ferns, treads",
+   "says": "Study richer: thick moss, full ferns, fine branching rootlets. Ours rootlets are straight dark sticks, ferns flat cards, moss a smooth tint.",
+   "score": 85
   },
   {
    "square": "B4",
@@ -112,8 +120,9 @@
     6.8
    ],
    "render": 1,
-   "says": "Study shows fish on the rack, fire, clay pot and woven traps; ours rack is bare, no fire or pot in sight, one tall fern clump covers the yard.",
-   "verdict": "short"
+   "there": "thatch house with finial, pole rack, amber hung pot, wattle screen, fern bush, mossed root",
+   "says": "Study richer in fullness: fish on the rack, fire, clay pot, baskets and fish traps. Ours rack is bare and a large fern fills the yard; no fire or goods seen.",
+   "score": 70
   },
   {
    "square": "C1",
@@ -125,8 +134,9 @@
     8.6
    ],
    "render": 1,
-   "says": "Study's bank has tangled bare roots and lily pads; ours is a smooth sand mound with flat leaf tufts.",
-   "verdict": "short"
+   "there": "sand bank with flat leaf cards and reeds under the bridge end",
+   "says": "Study richer: dark earth bank laced with bare tangled roots. Ours is smooth speckled sand, leaf cards with black edges, no roots.",
+   "score": 58
   },
   {
    "square": "C2",
@@ -138,8 +148,9 @@
     8.4
    ],
    "render": 1,
-   "says": "Boat and bridge are as good; no lily pads or reeds beside the boat.",
-   "verdict": "short"
+   "there": "plank bridge with rope rail over the moored dugout",
+   "says": "Equal: boat, planks and ropes as rich; lilies a little sparse.",
+   "score": 98
   },
   {
    "square": "C3",
@@ -151,8 +162,9 @@
     8.8
    ],
    "render": 1,
-   "says": "Bridge is as good; no lily pads and no roots at the near edge.",
-   "verdict": "short"
+   "there": "plank bridge with rope rail, lily pads, boat end",
+   "says": "Equal in the bridge; the small roots at the study's lower corner are absent.",
+   "score": 95
   },
   {
    "square": "C4",
@@ -164,9 +176,10 @@
     10
    ],
    "render": 1,
-   "says": "Study has reeds, lily pads, gnarled roots and driftwood under the bridge; ours is a straight hard-edged sand bank with no roots.",
-   "verdict": "short"
+   "there": "plank bridge, reeds, ferns, sand bank",
+   "says": "Study richer: driftwood roots and dark stones on the near bank, dense tufted grass. Ours bank is smooth sand and the reeds thin striped canes.",
+   "score": 76
   }
  ],
- "whole_sha": "91475fe8bb168b1e83babb5961329958495f08502ade6628fb6ca1ccfaabfd3e"
+ "whole_sha": "29935423f2d26aaebb8327654c120bea385aae0bf06ca8dad93f558e92e5f7a0"
 }
