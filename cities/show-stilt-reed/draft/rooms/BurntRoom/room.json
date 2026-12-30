@@ -148,6 +148,22 @@
    "built": true
   },
   {
+   "id": "chest-top",
+   "role": "top",
+   "position": [
+    -0.32,
+    -1.44,
+    0.49,
+    6.283185307179586
+   ],
+   "extent": [
+    0.6,
+    0.3,
+    0.03
+   ],
+   "built": true
+  },
+  {
    "id": "on-shelfs",
    "role": "top",
    "position": [
@@ -213,9 +229,9 @@
    "radius": 4.2,
    "strength": 0.7,
    "colour": [
-    1.0,
-    0.7,
-    0.42
+    0.52,
+    0.64,
+    0.92
    ],
    "shadow": false,
    "fixture": "the window"
@@ -231,9 +247,9 @@
    "radius": 4.2,
    "strength": 0.7,
    "colour": [
-    1.0,
-    0.7,
-    0.42
+    0.52,
+    0.64,
+    0.92
    ],
    "shadow": false,
    "fixture": "the window"
@@ -248,7 +264,7 @@
     -1.15,
     0.15
    ],
-   "width": 0.4675,
+   "width": 0.425,
    "light": true,
    "fixture": "the clay hearth",
    "light_at": [
@@ -334,14 +350,14 @@
  ],
  "bounds": {
   "lo": [
-   -3.075,
-   -2.438,
+   -2.815,
+   -2.182,
    -0.12
   ],
   "hi": [
-   3.075,
-   2.438,
-   4.13
+   2.815,
+   2.182,
+   4.12
   ]
  },
  "refs": [
@@ -436,19 +452,19 @@
    "what": "BurntRoom: the splitter's tools 1"
   },
   {
-   "id": "stilt-reed/f1e0ab8e54e29b40",
+   "id": "stilt-reed/ed857c381d6326c4",
    "mesh": "ARGSrdDBurntRoomBlanket",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.02,
-    1.62,
-    0.485
+    1.15,
+    -1.25,
+    0.44
    ],
-   "yaw": 0.0,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a Legion cloak for a blanket 2"
+   "what": "BurntRoom: a rust-red blanket 2"
   },
   {
    "id": "stilt-reed/cfe898e6207b13a8",
@@ -487,8 +503,8 @@
    "slot": null,
    "position": [
     0.0,
-    0.95,
-    2.52
+    -0.72,
+    2.42
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -502,8 +518,8 @@
    "slot": null,
    "position": [
     0.0,
-    0.95,
-    2.52
+    -0.72,
+    2.42
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -541,7 +557,37 @@
    "what": "BurntRoom: a mat 8"
   },
   {
-   "id": "stilt-reed/f4959674e51d25c7",
+   "id": "stilt-reed/25994152e0d32f7f",
+   "mesh": "ARGSrdDBurntRoomSticks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.88,
+    -1.63,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: split props tied for the fire 9"
+  },
+  {
+   "id": "stilt-reed/2e18e13c294aeb49",
+   "mesh": "ARGSrdDBurntRoomTub",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.02,
+    -0.42,
+    0.0
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the quenching tub 10"
+  },
+  {
+   "id": "stilt-reed/238323db9ccc8f49",
    "mesh": "ARGSrdDBurntRoomHerbs",
    "type": "STAT",
    "slot": null,
@@ -553,10 +599,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9"
+   "what": "BurntRoom: herbs 11"
   },
   {
-   "id": "stilt-reed/79c23d8aaf3e46c4",
+   "id": "stilt-reed/4894dae86b32230b",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -568,10 +614,10 @@
    "yaw": 2.958472,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9: herb 0"
+   "what": "BurntRoom: herbs 11: herb 0"
   },
   {
-   "id": "stilt-reed/84f0fab1a2ccde9f",
+   "id": "stilt-reed/3f2bb9f7d7111c59",
    "mesh": "ARGSrdHungGourd1",
    "type": "STAT",
    "slot": null,
@@ -583,10 +629,10 @@
    "yaw": 2.461514,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9: gourd 1"
+   "what": "BurntRoom: herbs 11: gourd 1"
   },
   {
-   "id": "stilt-reed/b708981b28f90a07",
+   "id": "stilt-reed/d473f40dd614406c",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -598,10 +644,10 @@
    "yaw": 5.450197,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9: herb 2"
+   "what": "BurntRoom: herbs 11: herb 2"
   },
   {
-   "id": "stilt-reed/e8b13333bed5a7ac",
+   "id": "stilt-reed/5e1704735e40745a",
    "mesh": "ARGSrdHungGourd1",
    "type": "STAT",
    "slot": null,
@@ -613,10 +659,10 @@
    "yaw": 5.539276,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9: gourd 3"
+   "what": "BurntRoom: herbs 11: gourd 3"
   },
   {
-   "id": "stilt-reed/dae63de95273d8cc",
+   "id": "stilt-reed/5cb4b65982fa7fe0",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -628,10 +674,10 @@
    "yaw": 1.696289,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 9: herb 4"
+   "what": "BurntRoom: herbs 11: herb 4"
   },
   {
-   "id": "stilt-reed/38aa8a23b6241334",
+   "id": "stilt-reed/768e7e512a1a8576",
    "mesh": "ARGSrdDBurntRoomHerbsCords",
    "type": "STAT",
    "slot": null,
@@ -643,10 +689,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: its cords 10"
+   "what": "BurntRoom: its cords 12"
   },
   {
-   "id": "stilt-reed/7312d642caf9f849",
+   "id": "stilt-reed/76044d704f3ed020",
    "mesh": "ARGSrdDBurntRoomOre",
    "type": "STAT",
    "slot": null,
@@ -658,7 +704,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: black glass warming in the coals 11"
+   "what": "BurntRoom: black glass warming in the coals 13"
   }
  ]
 }
