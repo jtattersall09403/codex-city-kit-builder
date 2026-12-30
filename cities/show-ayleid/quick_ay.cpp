@@ -338,7 +338,16 @@ Pixel trace(V eye,V d,int level){
     }
     if(!m.cut&&!m.metal){
         float f=f0+(max(f0,1-rough)-f0)*fifth(1-sat(dot(n,view)));
-        V reflected=reflection.z>0?background(reflection.z):ambient*.4f;
+        V reflected=reflection.z>0&&!sky.inside?background(reflection.z):ambient*.4f;
+        // Indoors the reflection sees the hall. Trace the sharp component
+        // of a wet surface once and retain the diffuse field on dry stone.
+        if(!level && rough<.43f && dot(g,reflection)>.001f){
+            Pixel q=trace(origin,reflection,1);
+            if(q.depth<3000){
+                float sharp=sat((.43f-rough)*4);
+                reflected=mix(reflected,q.direct+q.ambient*.8f,sharp);
+            }
+        }
         glow=glow+mix(reflected,ambient,rough*rough)*(f*(1-.55f*rough));
     }
     for(int i=0;i<count;i++){
@@ -355,7 +364,12 @@ Pixel trace(V eye,V d,int level){
         if(l.beam)lam*=sat((dir.z-cosf(l.beam*.5f))/(1-cosf(l.beam*.5f))*2);
         if(lam<=0)continue;
         if(l.shadow&&blocked(m.cut?p+dir*.001f:origin,delta,.999f))continue;
-        glow=glow+base*l.c*(lam/max(l.size*l.size,r2));
+        // Convolve the mapped lobe with the angular size of the lamp.
+        // The same normal, roughness and Fresnel response apply to all sources.
+        float spread=l.size*l.size/max(l.size*l.size,r2);
+        float width=min(1.f,sqrtf(rough*rough+.5f*sqrtf(spread)));
+        float spec=m.cut?0:ggx(n,view,dir,width,f0,m.metal);
+        glow=glow+(base+white*min(10.f,spec))*l.c*(lam/max(l.size*l.size,r2));
     }
     V access=ambient;
     if(!level&&ao>0){

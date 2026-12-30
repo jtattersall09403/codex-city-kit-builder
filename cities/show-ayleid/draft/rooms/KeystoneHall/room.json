@@ -265,14 +265,14 @@
    "role": "store",
    "position": [
     6.03,
-    39.9067,
+    39.8369,
     -7.5,
     3.1416
    ],
    "extent": [
     0.9349,
-    0.789,
-    3.6368
+    0.9603,
+    4.3652
    ],
    "built": true
   },
@@ -281,14 +281,14 @@
    "role": "store",
    "position": [
     11.97,
-    39.9067,
+    39.8369,
     -7.5,
     3.1416
    ],
    "extent": [
     0.9349,
-    0.789,
-    3.6368
+    0.9603,
+    4.3652
    ],
    "built": true
   },
@@ -744,14 +744,14 @@
    "id": "stone-clamp-foot",
    "role": "store",
    "position": [
-    6.01,
-    36.63,
+    6.005,
+    36.6367,
     -7.5,
     0.69
    ],
    "extent": [
-    1.2796,
-    0.8372,
+    1.308,
+    0.9966,
     1.91
    ],
    "built": true
@@ -952,7 +952,7 @@
     34.92,
     -4.95
    ],
-   "radius": 2.86,
+   "radius": 2.58,
    "strength": 1.0,
    "colour": [
     0.8,
@@ -1096,7 +1096,7 @@
     40.5,
     -4.003
    ],
-   "radius": 2.65,
+   "radius": 2.63,
    "strength": 0.29,
    "colour": [
     0.51,
@@ -1197,8 +1197,26 @@
    "fixture": "the flower of glass on the column"
   },
   {
+   "kind": "daylight",
+   "id": "daylight-23",
+   "at": [
+    10.08,
+    38.12,
+    -2.39
+   ],
+   "radius": 1.54,
+   "strength": 0.19,
+   "colour": [
+    0.71,
+    0.83,
+    0.93
+   ],
+   "shadow": false,
+   "fixture": "daylight from the broken coffer"
+  },
+  {
    "kind": "glow",
-   "id": "the-23",
+   "id": "the-24",
    "at": [
     10.27,
     52.63,
@@ -1216,7 +1234,7 @@
   },
   {
    "kind": "glow",
-   "id": "welkynd-24",
+   "id": "welkynd-25",
    "at": [
     6.03,
     38.63,
@@ -1234,7 +1252,7 @@
   },
   {
    "kind": "glow",
-   "id": "welkynd-25",
+   "id": "welkynd-26",
    "at": [
     11.97,
     38.63,
@@ -1252,7 +1270,7 @@
   },
   {
    "kind": "glow",
-   "id": "stone-26",
+   "id": "stone-27",
    "at": [
     5.63,
     61.3,
@@ -1270,7 +1288,7 @@
   },
   {
    "kind": "glow",
-   "id": "stone-27",
+   "id": "stone-28",
    "at": [
     14.8,
     17.8,
@@ -1288,7 +1306,7 @@
   },
   {
    "kind": "glow",
-   "id": "a-28",
+   "id": "a-29",
    "at": [
     5.942,
     54.9,
@@ -1306,7 +1324,7 @@
   },
   {
    "kind": "glow",
-   "id": "a-29",
+   "id": "a-30",
    "at": [
     11.876,
     54.9,
@@ -1324,7 +1342,7 @@
   },
   {
    "kind": "glow",
-   "id": "stone-30",
+   "id": "stone-31",
    "at": [
     11.37,
     35.56,
@@ -8442,6 +8460,72 @@
   },
   {
    "id": "ayleid/KeystoneHall/645",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    443.1,
+    2415.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/646",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    325.5,
+    2415.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/647",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    443.1,
+    2625.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/648",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    325.5,
+    2625.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/649",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    443.1,
+    2835.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/650",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    325.5,
+    2835.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/651",
    "mesh": "ARGAyWitnessNiche",
    "type": "STAT",
    "position": [
@@ -8452,7 +8536,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/646",
+   "id": "ayleid/KeystoneHall/652",
    "mesh": "ARGAyNaveFlower",
    "type": "STAT",
    "position": [
@@ -8463,7 +8547,73 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/647",
+   "id": "ayleid/KeystoneHall/653",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    816.9,
+    2415.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/654",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    934.5,
+    2415.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/655",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    816.9,
+    2625.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/656",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    934.5,
+    2625.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/657",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    816.9,
+    2835.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/658",
+   "mesh": "ARGAyReturnBracket",
+   "type": "STAT",
+   "position": [
+    934.5,
+    2835.0,
+    -203.7
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/KeystoneHall/659",
    "mesh": "ARGAyWitnessNiche",
    "type": "STAT",
    "position": [
@@ -8474,7 +8624,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/648",
+   "id": "ayleid/KeystoneHall/660",
    "mesh": "ARGAyNaveFlower",
    "type": "STAT",
    "position": [
@@ -8485,7 +8635,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/649",
+   "id": "ayleid/KeystoneHall/661",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8496,7 +8646,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/650",
+   "id": "ayleid/KeystoneHall/662",
    "mesh": "ARGAyHallStump",
    "type": "STAT",
    "position": [
@@ -8507,7 +8657,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/651",
+   "id": "ayleid/KeystoneHall/663",
    "mesh": "ARGAyHallDrums",
    "type": "STAT",
    "position": [
@@ -8518,7 +8668,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/652",
+   "id": "ayleid/KeystoneHall/664",
    "mesh": "ARGAyOvalSpent0",
    "type": "STAT",
    "position": [
@@ -8529,7 +8679,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/653",
+   "id": "ayleid/KeystoneHall/665",
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
@@ -8540,7 +8690,7 @@
    "yaw": -3.1916
   },
   {
-   "id": "ayleid/KeystoneHall/654",
+   "id": "ayleid/KeystoneHall/666",
    "mesh": "ARGAyOvalSpent2",
    "type": "STAT",
    "position": [
@@ -8551,7 +8701,7 @@
    "yaw": -3.09997
   },
   {
-   "id": "ayleid/KeystoneHall/655",
+   "id": "ayleid/KeystoneHall/667",
    "mesh": "ARGAyOvalSpent0",
    "type": "STAT",
    "position": [
@@ -8562,7 +8712,7 @@
    "yaw": -3.12622
   },
   {
-   "id": "ayleid/KeystoneHall/656",
+   "id": "ayleid/KeystoneHall/668",
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
@@ -8573,7 +8723,7 @@
    "yaw": -3.19601
   },
   {
-   "id": "ayleid/KeystoneHall/657",
+   "id": "ayleid/KeystoneHall/669",
    "mesh": "ARGAyOvalLive",
    "type": "STAT",
    "position": [
@@ -8584,7 +8734,18 @@
    "yaw": -3.11167
   },
   {
-   "id": "ayleid/KeystoneHall/658",
+   "id": "ayleid/KeystoneHall/670",
+   "mesh": "ARGAyVigilHands",
+   "type": "STAT",
+   "position": [
+    422.1,
+    2795.8,
+    -525.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/KeystoneHall/671",
    "mesh": "ARGAyVigilHead",
    "type": "STAT",
    "position": [
@@ -8595,7 +8756,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/659",
+   "id": "ayleid/KeystoneHall/672",
    "mesh": "ARGAyWitnessWest",
    "type": "STAT",
    "position": [
@@ -8606,7 +8767,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/660",
+   "id": "ayleid/KeystoneHall/673",
+   "mesh": "ARGAyVigilHands",
+   "type": "STAT",
+   "position": [
+    837.9,
+    2795.8,
+    -525.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/KeystoneHall/674",
    "mesh": "ARGAyVigilHead",
    "type": "STAT",
    "position": [
@@ -8617,7 +8789,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/661",
+   "id": "ayleid/KeystoneHall/675",
    "mesh": "ARGAyWitnessEast",
    "type": "STAT",
    "position": [
@@ -8628,7 +8800,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/662",
+   "id": "ayleid/KeystoneHall/676",
    "mesh": "ARGAyTomb",
    "type": "STAT",
    "position": [
@@ -8639,7 +8811,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/663",
+   "id": "ayleid/KeystoneHall/677",
    "mesh": "ARGAyCoffer",
    "type": "STAT",
    "position": [
@@ -8650,7 +8822,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/664",
+   "id": "ayleid/KeystoneHall/678",
    "mesh": "ARGAyTable2",
    "type": "STAT",
    "position": [
@@ -8661,7 +8833,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/665",
+   "id": "ayleid/KeystoneHall/679",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8672,7 +8844,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/666",
+   "id": "ayleid/KeystoneHall/680",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8683,7 +8855,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/667",
+   "id": "ayleid/KeystoneHall/681",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8694,7 +8866,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/668",
+   "id": "ayleid/KeystoneHall/682",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8705,7 +8877,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/669",
+   "id": "ayleid/KeystoneHall/683",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -8716,7 +8888,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/670",
+   "id": "ayleid/KeystoneHall/684",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -8727,7 +8899,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/671",
+   "id": "ayleid/KeystoneHall/685",
    "mesh": "ARGAyRubble4",
    "type": "STAT",
    "position": [
@@ -8738,7 +8910,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/672",
+   "id": "ayleid/KeystoneHall/686",
    "mesh": "ARGAyRubble5",
    "type": "STAT",
    "position": [
@@ -8749,7 +8921,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/673",
+   "id": "ayleid/KeystoneHall/687",
    "mesh": "ARGAyRubble6",
    "type": "STAT",
    "position": [
@@ -8760,7 +8932,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/674",
+   "id": "ayleid/KeystoneHall/688",
    "mesh": "ARGAyLeaf",
    "type": "DOOR",
    "position": [
@@ -8771,7 +8943,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/675",
+   "id": "ayleid/KeystoneHall/689",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -8782,7 +8954,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/676",
+   "id": "ayleid/KeystoneHall/690",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -8793,7 +8965,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/677",
+   "id": "ayleid/KeystoneHall/691",
    "mesh": "ARGAyUrnBroken",
    "type": "STAT",
    "position": [
@@ -8804,7 +8976,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/678",
+   "id": "ayleid/KeystoneHall/692",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -8815,7 +8987,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/679",
+   "id": "ayleid/KeystoneHall/693",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -8826,7 +8998,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/680",
+   "id": "ayleid/KeystoneHall/694",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -8837,7 +9009,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/681",
+   "id": "ayleid/KeystoneHall/695",
    "mesh": "ARGAyPressFallen",
    "type": "STAT",
    "position": [
@@ -8848,7 +9020,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/682",
+   "id": "ayleid/KeystoneHall/696",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -8859,7 +9031,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/683",
+   "id": "ayleid/KeystoneHall/697",
    "mesh": "ARGAyBowlStand",
    "type": "STAT",
    "position": [
@@ -8870,7 +9042,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/684",
+   "id": "ayleid/KeystoneHall/698",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -8881,7 +9053,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/685",
+   "id": "ayleid/KeystoneHall/699",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -8892,7 +9064,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/686",
+   "id": "ayleid/KeystoneHall/700",
    "mesh": "ARGAyPlinthPlain",
    "type": "STAT",
    "position": [
@@ -8903,7 +9075,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/687",
+   "id": "ayleid/KeystoneHall/701",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -8914,7 +9086,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/688",
+   "id": "ayleid/KeystoneHall/702",
    "mesh": "ARGAyBowlStand",
    "type": "STAT",
    "position": [
@@ -8925,7 +9097,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/689",
+   "id": "ayleid/KeystoneHall/703",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -8936,7 +9108,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/690",
+   "id": "ayleid/KeystoneHall/704",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -8947,7 +9119,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/KeystoneHall/691",
+   "id": "ayleid/KeystoneHall/705",
    "mesh": "ARGAyPlinthPlain",
    "type": "STAT",
    "position": [
@@ -8958,7 +9130,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/KeystoneHall/692",
+   "id": "ayleid/KeystoneHall/706",
    "mesh": "ARGAyUrnBroken",
    "type": "STAT",
    "position": [
@@ -8969,7 +9141,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/693",
+   "id": "ayleid/KeystoneHall/707",
    "mesh": "ARGAyPressFallen",
    "type": "STAT",
    "position": [
@@ -8980,7 +9152,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/KeystoneHall/694",
+   "id": "ayleid/KeystoneHall/708",
+   "mesh": "ARGAyViseBed",
+   "type": "STAT",
+   "position": [
+    420.7,
+    2564.1,
+    -525.0
+   ],
+   "yaw": -0.69
+  },
+  {
+   "id": "ayleid/KeystoneHall/709",
    "mesh": "ARGAyStoneVise",
    "type": "STAT",
    "position": [
@@ -8991,7 +9174,7 @@
    "yaw": -0.69
   },
   {
-   "id": "ayleid/KeystoneHall/695",
+   "id": "ayleid/KeystoneHall/710",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [

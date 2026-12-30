@@ -51,7 +51,7 @@ def outside():
         if k == "way":
             P.put("AyPassageCrown", lambda: W.coping(3., 3.1, .22), x, -10.45, Z+4.30)
         else:
-            P.put("AyRetaining", W.backfill, x, -10.4, Z+4.52)
+            P.put("AyStageBacking", lambda: W.backfill(depth=1.98,ledge=1.02), x, -10.91, Z+4.52)
         if abs(x-WAY) < 3.5:
             P.put("AyRetaining", W.backfill, x, -13.4, Z+4.52)
         if i < 9:
@@ -210,8 +210,12 @@ def inside():
                 h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,y+1.5,-7.5)
             h.put("AySideFan",lambda:bloom.vault(1.95,3.,1.39),9+q*3.525,y,-2.48)
     for q in (-1,1):
+        for y in (34.5,37.5,40.5):
+            for span in (2.67,4.35):
+                h.put("AyReturnBracket",bloom.corbel,9+q*span,y,-2.91)
         h.put("AyWitnessNiche",bloom.canopy,9+q*2.97,40.42,-7.5,math.pi)
         h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,34.16,-7.5)
+    h.light((10.08,38.12,-2.39),(.71,.83,.93),21.,2.18,"daylight from the broken coffer")
     h.thing("visor-seat","AyBench",W.bench,5.30,38.83,-7.5,-math.pi/2,
             role="seat",size=(1.6,.46,.44),top=(1.4,.40,.44),why="The lapidary waited here for the bronze to cool.",
             tried="The held benches are wooden.")
@@ -229,10 +233,12 @@ def inside():
     h.bearing(*[(i,j) for i in (2,3,4) for j in range(12,19)])
     for q in (-1, 1):
         x = 9+q*2.97
+        h.put("AyVigilHands",bloom.witness_hands,x,39.94,-7.5,math.pi)
         h.put("AyVigilHead",lambda:bloom.witness(upper=True),x,39.94,-7.5,math.pi)
         h.thing("procession-east" if q > 0 else "procession-west", "AyWitness"+("East" if q>0 else "West"), lambda:bloom.witness(hand=q), x, 39.94,-7.5, math.pi,
                 role="dressing", size=(1.01,.89,4.36), why="A veiled witness on either side of the captive stones.",
                 tried="The held statues have no sockets for the blue glass.")
+        h.things[-1]["fittings"] = ["AyVigilHands", "AyVigilHead"]
         h.light((x, 38.63, -4.26), (.60,.82,1.), 26, 4.6, "welkynd in cupped hands")
     h.thing("lord", "AyTomb", W.tomb, 9, 63.2, -6., math.pi, role="container", size=(3.1, 1.75, 1.35), why="the lord lies at the head of what he took", tried="the game's stone coffins are Nordic")
     h.thing("lords-chest", "AyCoffer", W.coffer, 6.05, 63.5, -6., math.pi-.0, role="container", size=(1.2, .7, .75), lock=5, why="glass arms and gold; its lock is a master's", tried="held ayleid reliquary: a record only, and grey")
@@ -259,9 +265,11 @@ def inside():
                 x,y,-6., role="store", size=(.7,.7,1.), why="Oil pots gathered by the entrance, one split open.",
                 tried="The held jar has no paired broken state.")
     sets.dress(h, "guard", "arms", .75), sets.dress(h, "keystones", "shrine", .9), sets.dress(h, "tomb", "tomb", .8), sets.dress(h, "landing", "camp", .9, most=1)
+    h.put("AyViseBed",bloom.press_wear,6.01,36.63,-7.5,.69)
     h.thing("stone-clamp","AyStoneVise",bloom.press,6.01,36.63,-7.5,.69,
             role="dressing",size=(1.28,.84,1.91),why="The screw holds a pendant while the pin is driven in.",
             tried="A smith's bench has no vertical screw.")
+    h.things[-1]["fittings"] = ["AyViseBed"]
     h.thing("stone-oil","AyUrn",sets.urn,5.39,37.55,-7.5,role="store",size=(.7,.7,1.),
             why="Polishing oil for the bronze.",tried="The held barrel has no sealing lip.")
     # The two cups beside the upper flight are local lights. A full hall

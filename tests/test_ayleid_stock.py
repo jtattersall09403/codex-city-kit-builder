@@ -339,3 +339,35 @@ def test_witness_carving(kit, height):
     gem = pieces[stock.WELK][0].reshape(-1, 3)
     assert abs(gem[:, 0].mean()) < .01
     assert .64 < gem[:, 2].min()/height < .66
+
+
+@pytest.mark.parametrize("w,d,h,seed", [(1.16,.82,1.68,7), (1.22,.88,1.74,8)])
+def test_press_mortises(kit,w,d,h,seed):
+    import bloom_ay
+    stock, _ = kit
+    frame = bloom_ay.press(w,d,h)
+    bed = bloom_ay.press_wear(w,d,h,seed)
+    assert frame.boxes and not bed.boxes
+    for part,limit in [(frame,4932),(bed,6000)]:
+        assert sum(len(p[0]) for p in part.merged().values()) <= limit
+        for points,uv,tint,n in part.merged().values():
+            assert all(np.isfinite(a).all() for a in (points,uv,tint,n))
+    timber = bed.merged()[stock.WOOD][0].reshape(-1,3)
+    # Both uprights pass into a runner and through the head beam.
+    for hand in (1,-1):
+        x = hand*(w/2-.094)
+        for section in [timber[timber[:,2]<.22], timber[timber[:,2]>h-.25]]:
+            assert section[:,0].min() < x < section[:,0].max()
+            assert section[:,1].min() < 0 < section[:,1].max()
+
+
+def test_recess_preserves_retaining_cap(kit):
+    _, works = kit
+    original = works.backfill()
+    inset = works.backfill(depth=1.98,ledge=1.02)
+    for model, offset in [(original,0.),(inset,-.51)]:
+        drawn = np.concatenate([p[0].reshape(-1,3) for p in model.merged().values()])
+        top = drawn[np.isclose(drawn[:,2],0),1] + offset
+        assert top.min() < -1.48 and top.max() > 1.48
+        assert max(b[1]+b[4]/2 for b in model.boxes)+offset == pytest.approx(1.5)
+    assert inset.boxes[0][4] == pytest.approx(1.98)

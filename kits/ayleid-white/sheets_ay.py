@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from stock import HERE, FOLIAGE
-from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, wood
+from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, root, wood
 
 OUT = HERE/"draft"/"maps"
 WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134, 128), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.006, deep=.009,
@@ -260,9 +260,10 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
+    AyBark=lambda: plain(root.strand(seed=153)),
     AyFlood=lambda: plain(floodstone()),
     AyWhite=lambda: plain(marble()),
-    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.004, chips=.36, seed=43)), .55, .56,(1.08,1.,.90)),
+    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.69, moss=.21, wet=.89, shine=.32, runs=0., gap=.003, deep=.006, corner=.013, chips=.54, seed=43)), .55, .56,(1.08,1.,.90)),
     AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,
     AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
     AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),

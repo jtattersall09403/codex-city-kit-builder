@@ -53,8 +53,11 @@ def outline_layers(T):
 def measure(t):
     """Build a furnishing-table entry from the kit's own triangles, never from a held asset."""
     key = t["key"]
-    mesh = Place.PIECES[key]
-    T = np.concatenate([r[0].reshape(-1, 3, 3) for rows in mesh.parts.values() for r in rows])
+    # Co-located carvings and fittings belong to this furnishing. Include
+    # every triangle in the measured layers, even across export boundaries.
+    parts = [Place.PIECES[k] for k in (key, *t.get("fittings", ()))]
+    T = np.concatenate([r[0].reshape(-1, 3, 3) for mesh in parts
+                        for rows in mesh.parts.values() for r in rows])
     lo, hi = T.min((0, 1)), T.max((0, 1))
     kind = {"dressing": "store", "light": "store"}.get(t["role"], t["role"])
     entry = dict(form="ayleid-white:ARG"+key, kind=kind, size=r4(hi-lo), middle=r4((hi+lo)[:2]/2),
@@ -92,7 +95,10 @@ def register(P, name):
     shell = Place(name)
     shell.refs = P.refs.copy()
     for t in P.things:
-        shell.refs.remove((t["key"], *t["at"], t["turn"]))
+        for key in (t["key"], *t.get("fittings", ())):
+            # Require the exact shared datum. Only the check's shell is
+            # separated. The exported room retains every reference.
+            shell.refs.remove((key, *t["at"], t["turn"]))
         if word(t) not in pieces:
             pieces[word(t)] = measure(t)
     if pieces:

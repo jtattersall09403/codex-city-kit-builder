@@ -528,13 +528,15 @@ def seat_end(rows=10, deep=.80, rise=.42, thickness=.52):
     return m
 
 
-def backfill(width=3., depth=3., height=4.6):
+def backfill(width=3., depth=3., height=4.6, ledge=0.):
     """Retaining course below exposed hilltop paving. Top at zero, back on -Y."""
     m = Mesh()
     x, y = width/2, depth/2
     slab(m, WHITE, -x, -y, x, y, -height, -.24, .035, .82, under=True)
-    slab(m, TRIM, -x-.02, -y-.02, x+.02, y+.02, -.32, 0, .03, row=band("mould"), under=True)
+    slab(m, TRIM, -x-.02, -y-.02, x+.02, y+.02+ledge, -.32, 0, .03, row=band("mould"), under=True)
     m.solid((0, 0, -height/2), (width,depth,height))
+    if ledge:
+        m.solid((0,y+ledge/2,-.16),(width,ledge,.32))
     return m
 
 
@@ -891,10 +893,10 @@ def _bearing(m, x, z, span):
 
 
 def _shoe(m, x, y, z):
-    """Flared silver shoe driven into a stone mortise."""
+    """Flared bronze shoe driven into a stone mortise."""
     craft.turned(m, (x, y, z), (0, 0, 1),
                  [(-.012, .093), (.035, .093), (.074, .062), (.13, .051)],
-                 SILVER, "worn", sides=8)
+                 BRONZE, "strap", sides=8)
 
 
 def keystone(live=True, oval=False, chip=0):

@@ -56,19 +56,27 @@ def _fault(m,ring,g,axis=2,sign=1,rough=.024):
     design=np.column_stack([uv,np.ones(len(uv))])
     plane=np.linalg.lstsq(design,ring[:,axis],rcond=None)[0]
 
+    # Two bedding steps and a recessed seam run across the whole cut. Keep
+    # the terraces quiet so the silhouette, not individual triangles, reads.
+    phase=g.uniform(0,math.tau)
+    along=np.array([math.cos(phase),math.sin(phase)])
     def split(xy):
         p=np.empty((len(xy),3))
         p[:,[u,v]]=xy
-        x,y=(xy-mid).T/core
-        relief=.45*np.sin(7*x-2*y)+.22*np.sin(12*x+14*y)+.41*np.cos(16*y-9*x)
-        p[:,axis]=xy@plane[:2]+plane[2]+rough*(relief+g.uniform(-.53,.53,len(xy)))
+        x=(xy-mid)@along/core
+        y=(xy-mid)@(along[::-1]*[1,-1])/core
+        cut=x+.167*np.abs(y+.23)+.042*np.sin(13*y)
+        relief=(.84*np.tanh(22*(cut-.36))-.58*np.tanh(19*(cut+.57))
+                -1.19*np.exp(-((y+.37*x+.09)/.083)**2)
+                +.19*np.sin(12*x+3*y)+.21*np.cos(7*y-4*x))
+        p[:,axis]=xy@plane[:2]+plane[2]+rough*(relief+g.uniform(-.14,.14,len(xy)))
         return p
 
     shoulder=split(uv*.62+border*.38)
     inner=split(border)
     inner[-1],shoulder[-1]=inner[0],shoulder[0]
     p=np.stack([ring,shoulder,inner])
-    m.grid(WHITE,p,p[...,[u,v]]/4,g.uniform(.65,1.,p.shape[:2]),False,back=sign<0)
+    m.grid(WHITE,p,p[...,[u,v]]/4,g.uniform(.76,1.,p.shape[:2]),True,back=sign<0)
     pts=g.uniform(-1,1,(315 if axis==2 else 136,2))
     xy=np.concatenate((border[:-1],mid+core*pts[np.linalg.norm(pts,axis=1)<.932]))
     centre=split(xy)
@@ -76,33 +84,57 @@ def _fault(m,ring,g,axis=2,sign=1,rough=.024):
     tri=centre[Delaunay(xy).simplices]
     if sign<0:
         tri=tri[:,::-1]
-    tone=g.uniform(.72,1.,(len(tri),1,1))*np.ones_like(tri)
+    relief=(tri[...,axis]-tri[...,[u,v]]@plane[:2]-plane[2])/rough
+    tone=np.clip(.855+.14*relief,.39,1.)[...,None]*np.ones_like(tri)
     m.tris(WHITE,tri,tri[...,[u,v]]/4,tone)
 
 
 def _chips(m,g,at,extent,tone=.85,n=7):
-    """Laminated fragments with a torn edge and a second, sheared face."""
-    angle=g.uniform(0,math.tau)
-    t=np.arange(n)*math.tau/n+g.uniform(-.16,.16,n)
+    """Fractured chips tilted into their bed, some with a surviving broad face."""
+    from scipy.spatial import ConvexHull
     a,b,h=extent
-    r=g.uniform(.71,1.11,n)
-    xy=np.column_stack((a*r*np.cos(t),b*r*np.sin(t)))
-    k=np.cos(angle)
-    s=np.sin(angle)
-    xy=xy@np.array([[k,s],[-s,k]])
-    tilt=g.uniform(-.25,.25,2)/np.array([max(a,b)]*2)
-    layers=[]
-    for z,d,w in [(-.2,.77,.08),(.23,1.,.14),(.81,.89,.11),(1.,.66,.046)]:
-        face=xy*(d+g.uniform(-.1,.1,(n,1)))+z*xy[0]*.21
-        height=h*(z+g.uniform(-w,w,n)+face@tilt)
-        layers.append(np.column_stack((face,height))+at)
-    p=np.array(layers)
-    p=np.concatenate([p,p[:,:1]],axis=1)
-    uv=np.stack((p[...,0]+p[...,2]*.91,p[...,1]-.61*p[...,2]),2)/4
-    base=tone*g.uniform(.83,1.04,p.shape[:2])*np.array([.38,.68,1.,1.])[:,None]
-    m.grid(WHITE,p,uv,base,False)
-    m.poly(WHITE,p[-1,:-1],col=tone)
-    m.poly(WHITE,p[0,-2::-1],col=tone*.62)
+    angle=g.uniform(0,math.tau)
+    c,s=math.cos(angle),math.sin(angle)
+    tilt=g.uniform(-.45,.45,2)
+    # A lopsided crown on a wider buried root. Let the hull omit broken
+    # corners, instead of continuing every vertex through parallel slices.
+    pts=[]
+    for i,(z,r,k) in enumerate([(-.26,.83,n-1),(.41,1.,n+1),(1.,g.uniform(.28,.86),n-2)]):
+        t=(np.arange(k)+g.random()+g.uniform(-.28,.28,k))*math.tau/k
+        d=r*g.uniform(.69,1.17,k)
+        xy=np.column_stack((np.cos(t)*d,np.sin(t)*d))+i*tilt*.39
+        height=h*(z+xy@tilt+g.uniform(-.18,.18,k))
+        pts.extend(np.column_stack(((xy*[a,b])@np.array([[c,s],[-s,c]]),height)))
+    pts=np.asarray(pts)
+    hull=ConvexHull(pts)
+    faces=pts[hull.simplices]
+    normal=hull.equations[:,:3]
+    inward=np.sum(np.cross(faces[:,1]-faces[:,0],faces[:,2]-faces[:,0])*normal,axis=1)<0
+    faces[inward]=faces[inward,::-1]
+    colour=tone*np.clip(.67+.39*faces[...,2]/h,.37,1.)[...,None]*np.ones_like(faces)
+    uv=np.stack([faces[...,0]+.83*faces[...,2],faces[...,1]-.59*faces[...,2]],2)/4
+    m.tris(WHITE,faces+at,uv,colour)
+
+
+def _lichen(m,g,profile,angles,n):
+    """Irregular olive cushions rooted in the fillets, with recessed skirts."""
+    for _ in range(n):
+        a=g.choice(angles)+g.normal(0,.11)
+        radius,z=profile[g.integers(len(profile))]
+        size=g.uniform(.013,.046)
+        u=np.array([np.cos(a),np.sin(a),0])
+        v=np.array([-u[1],u[0],0])
+        t=np.arange(6)*math.tau/6
+        w=g.uniform(.66,1.22,6)*size
+        rim=(w*np.cos(t))[:,None]*v+(w*np.sin(t))[:,None]*[0,0,.78]
+        root=radius*u+[0,0,z]
+        crown=root+size*.65*u+.17*rim[0]
+        pts=np.stack([root+rim-.011*u,crown+rim*.61])
+        pts=np.concatenate([pts,pts[:,:1]],1)
+        colour=np.array([.29,.39,.135])*g.uniform(.64,1.43)
+        uv=np.stack([pts@v,pts[...,2]],2)/.43
+        m.grid(WHITE,pts,uv,colour,True)
+        m.poly(WHITE,pts[1,:-1],uv[1,:-1],colour*1.24)
 
 
 def stump(radius=.306,high=1.94,veins=13,seed=21):
@@ -113,16 +145,25 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
           (.449,.15),(.469,.18),(.462,.2),(.433,.224),
           (.411,.23),(.372,.30),(.382,.325),(.414,.34),(.411,.361),
           (.398,.379),(.361,.386),(.369,.411),(.362,.427),(.312,.439)]
+    base[-1]=(.284,.439)
     m.lathe(WHITE,(0,0,0),base,42,[.52,.72,.95,.6,.54,.98,.94,.74,.64,
               .83,.71,.96,.9,.78,.56,.95,.85,.66])
+    patches=[3.42,4.86,5.67,1.57]
+    def damp(p,n):
+        a=np.arctan2(p[:,1],p[:,0])
+        wet=np.max(np.exp(41*(np.cos(a[:,None]-patches)-1)),axis=1)
+        return 1.-wet[:,None]*[.59,.40,.74]
+    m.shade(damp)
     n=veins*7
     a=np.linspace(0,math.tau,n+1)[None,:]
     f=np.array([0,.04,.16,.49,.72,.87,.956,.989,1.])[:,None]
     rib=(.5+.5*np.cos(veins*a))**1.67
-    r=radius*(.955+.129*rib+.088*(1-f)**8)
+    r=radius*(.955+.129*rib*np.clip(f/.074,0.,1.)+.065*(1-f)**8)
     # Break off the top of a few ridges, leaving full-length flutes below.
     r=r-f**23*g.uniform(.004,.022,a.shape)
-    scar=high+.295*np.cos(a-.54)+.044*np.sin(a*4.0)+.019*np.sin(a*11.0)
+    scar=high+.295*np.cos(a-.54)+.027*np.sin(a*4.0)
+    for angle in g.uniform(0,math.tau,6):
+        scar-=g.uniform(.03,.105)*np.exp((np.cos(a-angle)-1)*g.uniform(39,220))
     z=.405+f*(scar-.405)+f**19*g.uniform(-.018,.018,a.shape)
     p=np.stack((r*np.cos(a),r*np.sin(a),z),2)
     p[:,-1]=p[:,0]
@@ -131,6 +172,7 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
     tint=tone[...,None]-stain[...,None]*(1-f[...,None])**3*[.31,.23,.35]
     m.grid(WHITE,p,np.stack(np.broadcast_arrays(a/math.tau,z/4),2),tint,True)
     _fault(m,p[-1],g)
+    _lichen(m,g,[base[i] for i in (1,3,5,8,10,12,14,16)],patches,62)
     # Cracks traverse the ridges. Interpolate on the very same polygon chords.
     def seam(a0,z0,da,dz,w,steps):
         t=np.linspace(0,1,steps)
@@ -162,9 +204,11 @@ def drums(radius=.32,veins=15,seed=48):
         f=np.array([0,.016,.048,.068,.088,.14,.83,.91,.979,1.])[:,None]
         flute=(.5+.5*np.cos(veins*a+j))**1.35
         scale=np.array([.94,1.,1.013,.985,.955,.933,.933,.964,.99,.93])[:,None]
-        r=radius*(scale+.085*flute*np.clip(9*np.minimum(f,1-f)-.59,0,1))
+        r=radius*(scale+.094*flute*np.clip(16*np.minimum(f,1-f)-1.09,0,1))
         r+=g.uniform(-.005,.004,r.shape)
-        axial=L*(f-.5)+g.uniform(-.012,.012,r.shape)*(2*f-1)**8
+        axial=L*(f-.5)+g.uniform(-.006,.006,r.shape)*(2*f-1)**8
+        axial+=(.067*np.cos(a+2*j)+.017*np.sin(4*a+j))*(1-f)**5
+        axial-=(.088*np.sin(a+j)+.025*np.cos(3*a-j))*f**5
         p=np.stack((axial,r*np.cos(a),r*np.sin(a)),2)
         p[:,-1]=p[:,0]
         colour=(.81+.19*flute)*(.779+.18*np.sin(a))*np.ones_like(r)
@@ -258,12 +302,26 @@ def braid(r=.32,z=1.71,scale=1.):
         m.grid(WHITE,P-.026*u,uv,c*.84,True,back=True)
         for k in (0,-1):
             bead(m,P[:,k]-.012*u,.016,WHITE,normal=u,n=4)
+    # Four open lancets spring from the cup. Alternate the rake of their
+    # rims so the pierced shape is legible in profile down the aisle.
+    bead(m,[(0,.238,2.327),(0,.363,2.49),(0,.461,2.72),(0,.526,2.99)],
+         .039,BRONZE.mat,taper=[1.35,.79,.71,1.33],tone=1.12,n=8)
+    m.lathe(BRONZE.mat,(0,.526,0),[(.035,2.948),(.074,2.989),(.06,3.012),
+            (.102,3.065),(.104,3.087),(.067,3.094)],12,.88)
     for q in (-1,1):
-        bead(m,[(0,.267,2.327),(q*.067,.401,2.64),(q*.054,.48,2.93),
-                (q*.16,.52,3.15),(q*.188,.529,3.34)],.036,BRONZE.mat,n=7,
-                taper=[.5,.92,1.,.73,.12],tone=1.37)
-        folio(m,(0,.48,2.91),(q*.219,.56,3.34),(0,1,0),.054,.052,.013,BRONZE.mat,1.22)
-    bead(m,[(0,.287,2.355),(0,.446,2.74),(0,.523,3.116)],.029,BRONZE.mat)
+        bead(m,[(0,.249,2.351),(q*.064,.35,2.59),(q*.087,.427,2.76),
+                (q*.063,.472,2.89),(0,.521,3.013)],.022,BRONZE.mat,n=6,
+                taper=[.47,.72,1.,.73,1.],tone=1.26)
+        for side in (-1,1):
+            d=np.array([q*.78,side*.626,0.])
+            base=np.array([0,.526,3.])
+            h=.37 if side==1 else .442
+            for edge in (-1,1):
+                t=np.linspace(0,1,8)
+                spread=.045+.148*t+.044*np.sin(math.pi*t)+edge*.049*np.sin(math.pi*t)**.82
+                path=base+spread[:,None]*d+(h*t)[:,None]*[0,0,1]
+                bead(m,path,.017,BRONZE.mat,normal=(-d[1],d[0],0),n=6,
+                     taper=[1.,1.,.88,.82,.7,.59,.46,.2],tone=1.25 if edge>0 else .87)
     W.crystal(m,(0,.526,3.068),.604,.111)
     return Mesh().add(m,scale=scale)
 
@@ -375,14 +433,22 @@ def fluted_pier(height=6.,flutes=11):
     r=np.array([.48,.49,.471,.443,.422,.454,.452,.399,.36,.329,.319,.302,.287,.294,.285,
                 .275,.267,.262,.269,.283,.323,.339,.331,.303,.315,.353,.349,.324,
                 .346,.401,.459,.48,.441,.403,.401,.427,.47,.484,.491])
+    # Leave an unfluted drum under the plait, with short fillets against
+    # both astragals. The ribs close before the first projecting moulding.
+    z=np.insert(z,14,np.array([1.51,1.543,1.559,1.592])*height/6)
+    r=np.insert(r,14,[.295,.302,.316,.306])
+    z=np.insert(z,19,np.array([1.825,1.858,1.876])*height/6)
+    r=np.insert(r,19,[.306,.316,.286])
+    r[18]=.303
     a=np.linspace(0,math.pi,flutes*5+1)[None,:]
     v=(1+np.cos(a*flutes*2))**1.42
-    amp=np.interp(z*6/height,[0,.218,.52,3.52,3.61,4.49,4.81,5.18,6.],
-                  [0,0,1,1,0,0,.85,.41,0])[:,None]
+    amp=np.interp(z*6/height,[0,.276,.52,1.45,1.54,1.876,1.96,3.38,3.58,4.49,4.81,5.18,6.],
+                  [0,0,1,1,0,0,1,1,0,0,.85,.41,0])[:,None]
     R=r[:,None]+.012*amp*v
     P=np.stack(np.broadcast_arrays(R*np.cos(a),R*np.sin(a),z[:,None]),2)
     tone=np.interp(z*6/height,[0,.32,.62,3.61,3.69,3.713,3.777,4.48,4.68,5.21,6.],
                    [.58,.79,1.,1.,.99,.59,1.13,.89,.71,1.,1.])
     m.grid(WHITE,P,np.stack(np.broadcast_arrays(a/8,z[:,None]/4),2),(.833+.064*amp*v)*tone[:,None],True)
+    _lichen(m,bays.rng('lotus fillets'),list(zip(r[1:8],z[1:8])),[.61,2.07,2.32],39)
     m.solid((0,0,height/2),(.62,.62,height))
     return m
