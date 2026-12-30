@@ -1,0 +1,61 @@
+"""The potters' hill: one heaped mound with a potter's house, a dyers' shop and a kiln that climbs it, a drying tower and its pools."""
+import math
+
+from base import DEG, Scene, np
+import clay
+import earth
+import houses
+import kilns
+import yard
+from lite import wares, works
+from lite.mesh import Mesh
+from stock import BANDS, FIBRE, SHELF, OCHRE, RED, SLIP, WOOD
+
+AT = (0., 0.)
+KILN = [(16.2, -8.5, .1), (14.2, -4.6, 1.0), (12.0, -.9, 2.05), (9.4, 2.4, 3.2)]
+
+
+def make():
+    sc = Scene('hill', AT); sc.hour = 'dusk'; T0, T1, T2 = (0, 0), (-1.4, 3.4), (-2.2, 5.6); s = earth.Site('Hill', 5, rain=(.10, 1.3))
+    earth.terrace(s, T2, 4.6, 4.6, 7., mat=SLIP, tint=(1., .80, .72)); earth.terrace(s, T1, 8.4, 2., 4.6, mat=OCHRE, band='roots'); earth.terrace(s, T0, 13., 0, 2., mat=RED, tint=(.88, .84, .84))
+    s.b.add(clay.bank([(15.6, -7.4, .2), (14.2, -4.6, .8), (12.0, -.9, 1.85), (9.4, 2.4, 3.), (7., 5., 3.9)], 3.6, -.8, .4, .5), k=.6)
+    P, w = earth.climb(T0, 13., 2., -79*DEG, -1, w=2.0); earth.stair(s, P, w); P, w = earth.climb(T1, 8.4, 4.6, -112*DEG, -1, z0=2.); earth.stair(s, P, w); P, w = earth.climb(T2, 4.6, 7., -128*DEG, 1, z0=4.6, w=1.3); earth.stair(s, P, w); sc.site(s, 22000, h=.15)
+    sc.part('Potter', 11, 9000, lambda s: houses.round_house(s, (-7.2, -6.0), 3.9, 2., door=-58*DEG, windows=(-112*DEG, -8*DEG, 168*DEG), band='steps', seed=11, rise=2.5)); a = -50*DEG
+    sc.part('Shop', 12, 7000, lambda s: houses.front(s, (-1.4+8.0*math.cos(a), 3.4+8.0*math.sin(a)), a, 5.2, 3.1, 2., band='water'), wall=OCHRE); sc.part('Shelter', 13, 3000, lambda s: shelter(s, T2, 7.))
+    sc.part('Climber', 14, 9000, lambda s: kilns.climbing_kiln(s, KILN, (1.9, 2.35), door=(1, -28*DEG)), h=.11)
+    for i, (x, y, a, lit) in enumerate(((5.6, -17.0, -96, 1), (9.4, -16.2, -80, 1), (13.0, -14.4, -62, 0))): sc.part(f'Kiln{i}', i, 3200, lambda s: kilns.kiln(s, (x, y), 0., 1.2+.1*(i % 2), 2.05, a*DEG, bool(lit), i), h=.08)
+    sc.part('Oven', 15, 2600, lambda s: kilns.oven(s, (-1.2, -9.4), 2., -112*DEG), h=.06); t = (-16.8, 6.4); sc.part('Tower', 16, 5000, lambda s: houses.tower(s, t, 1.8, 0., 9.4, None, (.5, -.35), poles=5, band='eels', rim=.28), rain=(.05, .9))
+    C = {'red': (.40, .05, .03), 'yellow': (.56, .33, .04), 'blue': (.05, .13, .26)}
+    for i, (c, r, k) in enumerate((((-20.6, 1.2), 1.9, 'red'), ((-16.4, .2), 1.6, 'yellow'), ((-19.4, -3.2), 1.5, 'blue'))): sc.part('Pool'+k.title(), 17+i, 3000, lambda s: yard.pool(s, c, r, 0., C[k], seed=int(r*10)), h=.07)
+    def roots(s): yard.root(s, [(-10.9, 7.2, 3.3), (-12.1, 6.6, 2.7), (-13.0, 5.0, 1.6), (-13.6, 3.0, 1.2), (-13.4, 1.2, .2), (-14.2, -.2, -.5)], .42, .16); yard.root(s, [(-8.6, 8.4, 5.2), (-10.2, 9.0, 4.1), (-11.6, 9.4, 2.4), (-12.6, 10.6, 1.0), (-14.0, 11.6, -.4)], .36, .14); yard.bench(s, [(-10.6, -1.6), (-11.4, .2), (-11.6, 1.8)], 2.)
+    sc.part('Bench', 20, 900, roots)
+    m = Mesh()          # cloth from the tower's poles, long as a boat
+    for i in range(5):
+        a = math.tau*i/5+.4; o = np.array([math.cos(a), math.sin(a)]); c = np.array(t)+np.array([.5, -.35])*.92; yard.hang(m, [*(c+o*1.45), 8.92], [*(c+o*2.85), 8.98], (5.2, 6.1, 4.6, 5.6, 6.4)[i], 'red' if i != 2 else 'yellow', i, .30, .06)
+    sc.put('HillCloth', m)
+    sc.small('PotRackA', yard.pot_rack(2.6, 3, 1), (2.4, -8.6, 2., 14*DEG), (4.4, -14.2, 0., 24*DEG)); sc.small('PotRackB', yard.pot_rack(1.9, 2, 5), (9.4, -6.0, 2., 60*DEG))
+    sc.small('ClothRackA', yard.drying_rack(5., 2.7, ('red', 'yellow', 'red'), seed=2), (-22.8, 7.4, 0., 74*DEG)); sc.small('ClothRackB', yard.drying_rack(3.4, 2.5, ('brown', 'red'), 1.7, 1, seed=7), (6.4, 9.2, 2., 140*DEG), (-14.4, -10.6, 0., -20*DEG))
+    sc.small('Granary', yard.granary(seed=4), (-11.0, 5.2, 2., 200*DEG), (-18.4, -8.6, 0., 40*DEG)); sc.small('Shards', yard.shards(2.3, .65, 150, 3), (17.6, -14.8, -.05, .4))
+    sc.small('Jar', wares.jar(SHELF, 'ware0', .86, .28), (-3.4, -8.9, 2., .3), (-8.2, -10.6, 2., 1.3), (7.6, -2.0, 2., 2.), (15.6, -12.6, 0., 0.), (-17.6, -5.4, 0., 0.)); sc.small('JarB', wares.jar(SHELF, 'ware1', .62, .22), (-8.9, -10.2, 2., .3), (7.9, -2.7, 2., .7), (1.6, -5.4, 2., 1.7))
+    sc.small('Firewood', wood_stack(), (7.6, -14.6, 0., 1.2), (11.4, -13.9, 0., 1.3))
+    sc.ground = lambda x, y: -.02-.6*np.clip((np.hypot(x-2, y+1)-26)/16, 0, 1)+.05*np.sin(x*.3)*np.sin(y*.27); sc.bare = lambda x, y: np.clip((25+3*np.sin(np.arctan2(y, x)*5)-np.hypot(x-1, y+3))/7, 0, 1)
+    sc.waters.append(([(-90, -90), (90, -90), (90, 90), (-90, 90)], -.42))
+    sc.views = {'front': ((1, -33, 2.0), (-1, 0, 3.6), 30), 'left': ((-31, -13, 1.8), (-7, 3, 3.6), 30), 'back': ((-14, 32, 1.8), (-3, 4, 3.6), 30), 'right': ((31, -11, 1.8), (3, 0, 3.2), 30), 'kilns': ((9.5, -23.5, 1.7), (7, -10, 1.9), 26), 'door': ((-1.6, -13.4, 3.7), (-6.0, -6, 3.2), 24), 'pools': ((-26, -5, 1.7), (-16, 5, 3.2), 24), 'shop': ((9.6, -7.8, 3.7), (3, -1.8, 3.4), 26), 'top': ((-3.4, .8, 8.6), (-2.2, 6, 8.), 20)}
+    return sc
+
+
+def shelter(s, c, z):
+    """The meeting shade on the crown: a ring of clay seats under a reed roof on eight posts, a fire bowl in the middle."""
+    from lite.mesh import Mesh
+    r = 2.7; R = lambda a: r
+    for i in range(8): a = math.tau*i/8+.2; works.pole(s.m, (c[0]+r*math.cos(a), c[1]+r*math.sin(a), z-.3), (c[0]+(r-.1)*math.cos(a), c[1]+(r-.1)*math.sin(a), z+2.45), .10, WOOD, seed=i, sides=7); s.b.add(clay.blob((c[0]+r*math.cos(a), c[1]+r*math.sin(a), z), (.34, .34, .42)), k=.15); s.m.solid((c[0]+r*math.cos(a), c[1]+r*math.sin(a), z+1.2), (.24, .24, 2.4))
+    for a0 in (30, 120, 210): yard.bench(s, [(c[0]+2.25*math.cos(a), c[1]+2.25*math.sin(a)) for a in np.linspace(a0*DEG, (a0+52)*DEG, 4)], z, .42, .46)
+    s.b.add(clay.drum(c, .62, z-.2, z+.34, .1, .1, soft=.12), k=.12); s.b.cut(clay.blob((*c, z+.42), (.46, .46, .26)), k=.05); s.fire('brazier', (*c, z+.22), .8); houses.roof(s.m, c, R, z+2.4, 1.9, .75, .5, 21, rafters=12, cap=False); from lite import craft; craft.bind(s.m, (c[0], c[1], z+4.24), (0, 0, 1), .36, 5, FIBRE, .03)
+
+
+def wood_stack(seed=1):
+    from lite.mesh import Mesh
+    m, g = Mesh(), np.random.default_rng(seed)
+    for r, n in enumerate((7, 6, 5, 3)):
+        for i in range(n): x = (i-(n-1)/2)*.17; works.pole(m, (x+g.normal()*.01, -.45-g.uniform(0, .1), .08+r*.145), (x+g.normal()*.01, .45+g.uniform(0, .1), .08+r*.145), .080, WOOD, sides=6, seed=r*9+i, taper=1.)
+    m.hull([(x, y, z) for y in (-.5, .5) for x, z in ((-.6, 0), (.6, 0), (.25, .55), (-.25, .55))]); return m

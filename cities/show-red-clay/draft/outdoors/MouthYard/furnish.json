@@ -1,0 +1,13 @@
+{"room": "MouthYard", "kind": "works", "whose": "the old hunter", "about": "Trodden mud between the causeway and the mouth, with the smoke pit and the figure that is given something by everyone who comes.", "no_loose": "open to the weather and to every passer: what is small is carried in at night", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "frame", "piece": "hide frame", "role": "store", "put": {"fills": "frame-spot"}, "user": "his son", "why": "a crocodile, by the look of it", "pose": [-2.6, -12.4, 0.0, 3.1416], "form": "Black Marsh.esm:1DE970"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "his son", "why": "beside the smoke", "pose": [1.5, -9.4, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "meat", "piece": "fish frame", "role": "store", "put": {"fills": "meat-spot"}, "user": "the old hunter", "why": "smoking", "pose": [3.5, -11.92, 0.0, 0.0], "form": "ArgonianLakeHouse.esl:000036"},
+  {"id": "bask", "piece": "fish basket", "role": "store", "put": {"fills": "bask-spot"}, "user": "his son", "why": "frogs for the pot", "pose": [0.9, -10.8, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "the old hunter", "why": "mud for a hunter to wash in", "pose": [2.0, -7.9, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "net", "piece": "net basket", "role": "store", "put": {"fills": "net-spot"}, "user": "the old hunter", "why": "floats of gourd", "pose": [-1.4, -11.0, 0.0, 3.1416], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "stack", "piece": "deep basket", "role": "store", "put": {"fills": "stack-spot"}, "user": "the old hunter", "why": "gourds", "pose": [-0.3, -12.6, 0.0, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "log", "piece": "chopping block", "role": "store", "put": {"fills": "log-spot"}, "user": "his son", "why": "to cut on", "pose": [1.8, -12.4, 0.0, 3.1416], "form": "Skyrim.esm:02F590"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack-spot"}, "user": "the old hunter", "why": "salt, traded for hides", "pose": [4.9, -10.3, 0.0, 3.1416], "form": "ware:TiedSack"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

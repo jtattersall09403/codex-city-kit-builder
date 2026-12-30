@@ -1,0 +1,605 @@
+{
+ "shell": "StoneHall",
+ "slot": "red-clay/hall/in",
+ "title": "The border merchant's hall",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "A square hall of dressed stone, two hundred years older than the family in it. The merchant sells armour from over the border, and the ashes of the family stand by the door.",
+ "ambient": {
+  "up": [
+   0.07083333333333335,
+   0.07083333333333335,
+   0.07083333333333335
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Dunmer of Stormhold",
+  "for": "the merchant",
+  "holder": "the merchant",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "the merchant",
+  "before": "the upper shelf",
+  "use": "shop",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "service",
+    "what": "sells chitin and netch leather armour, lockpicks and torches",
+    "new": false,
+    "at": [
+     "counter"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "a strongbox behind the counter",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   }
+  ],
+  "why": "the Dunmer merchant of Stormhold"
+ },
+ "lives": [
+  {
+   "who": "the merchant",
+   "use": "bed",
+   "at": "bed"
+  }
+ ],
+ "operator": "the merchant",
+ "arrival": [
+  -0.0,
+  -2.65,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/hall/in",
+   "base": "ARGRcLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/hall/out",
+   "position": [
+    0.0,
+    -4.4,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.0,
+    -2.65,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.5,
+    2.3
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.75,
+   -4.55,
+   -0.2
+  ],
+  "hi": [
+   4.75,
+   3.756,
+   3.72
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.7,
+    -3.6,
+    0.0
+   ],
+   "hi": [
+    4.7,
+    3.6,
+    3.4
+   ],
+   "floor": 67.7,
+   "headroom": 3.4
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -0.8,
+    -3.525,
+    0.0
+   ],
+   "hi": [
+    0.8,
+    -1.85,
+    2.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zone B": [
+   0.0,
+   -2.688,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "in": [
+   [
+    0.2,
+    -3.1,
+    1.7
+   ],
+   [
+    -0.6,
+    2.6,
+    1.3
+   ],
+   15
+  ],
+  "trade": [
+   [
+    3.6,
+    -1.4,
+    1.7
+   ],
+   [
+    -3.6,
+    0.4,
+    1.2
+   ],
+   17
+  ],
+  "bed": [
+   [
+    -3.4,
+    -2.6,
+    1.7
+   ],
+   [
+    3.8,
+    2.0,
+    1.0
+   ],
+   16
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "trade",
+  "sleep",
+  "food"
+ ],
+ "reserves": [
+  {
+   "role": "hearth",
+   "id": "hearth",
+   "position": [
+    0.0,
+    3.2,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.6,
+    1.3,
+    1.7
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed-spot",
+   "position": [
+    3.78,
+    2.05,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.8,
+    1.8,
+    1.5
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "counter-spot",
+   "position": [
+    -2.3,
+    -0.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.988,
+    0.824,
+    0.905
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "table-spot",
+   "position": [
+    0.9,
+    0.75,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.393,
+    1.361,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "shelf-spot",
+   "position": [
+    -4.2,
+    -0.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.123,
+    0.883,
+    1.621
+   ],
+   "built": false
+  },
+  {
+   "role": "chest",
+   "id": "chest-spot",
+   "position": [
+    -4.2,
+    1.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.46,
+    0.323,
+    0.285
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn-1",
+   "position": [
+    2.35,
+    -3.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn-2",
+   "position": [
+    -2.35,
+    -3.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.784,
+    0.784,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "stand",
+   "position": [
+    -2.4,
+    2.9,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.665,
+    0.486,
+    1.652
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "stand-2",
+   "position": [
+    2.3,
+    3.0,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.665,
+    0.486,
+    1.652
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "rug-spot",
+   "position": [
+    0.4,
+    -1.5,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.049,
+    2.757,
+    0.049
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "rug-2",
+   "position": [
+    2.3,
+    1.95,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.429,
+    2.112,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "desk-spot",
+   "position": [
+    4.1,
+    -2.0,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.977,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s1",
+   "position": [
+    -4.2,
+    -2.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.584,
+    0.848,
+    1.002
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s3",
+   "position": [
+    -3.4,
+    -3.25,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.995,
+    0.45,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s4",
+   "position": [
+    -4.15,
+    2.3,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.134,
+    0.725,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "s5",
+   "position": [
+    -3.6,
+    3.05,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.163,
+    0.41,
+    0.71
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "hearth",
+   "at": [
+    0.0,
+    3.25,
+    0.2
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "stonehall-0",
+   "light_at": [
+    0,
+    2.4,
+    0.9
+   ],
+   "width": 0.9
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -3.1,
+    0.2,
+    2.35
+   ],
+   "light": true,
+   "fixture": "held: the hanging lantern",
+   "id": "stonehall-1",
+   "shadow": true
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    3.1,
+    0.2,
+    2.35
+   ],
+   "light": true,
+   "fixture": "held: the hanging lantern",
+   "id": "stonehall-2",
+   "shadow": false
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "slit--3",
+   "at": [
+    -3.0,
+    -3.0,
+    2.0
+   ],
+   "radius": 3.8,
+   "strength": 0.6,
+   "colour": [
+    0.75,
+    0.82,
+    0.88
+   ],
+   "shadow": false,
+   "fixture": "the narrow window"
+  },
+  {
+   "kind": "daylight",
+   "id": "slit-3",
+   "at": [
+    3.0,
+    -3.0,
+    2.0
+   ],
+   "radius": 3.8,
+   "strength": 0.6,
+   "colour": [
+    0.75,
+    0.82,
+    0.88
+   ],
+   "shadow": false,
+   "fixture": "the narrow window"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "the merchant",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/StoneHall/StoneHall",
+   "mesh": "ARGRcStoneHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/StoneHall"
+  },
+  {
+   "id": "red-clay/hall/in",
+   "mesh": "ARGRcLeaf",
+   "type": "DOOR",
+   "slot": "red-clay/hall/in",
+   "position": [
+    0.0,
+    -308.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "red-clay/StoneHall"
+  }
+ ],
+ "cost": {
+  "triangles": 9844,
+  "draws": 5,
+  "solids": 326
+ }
+}

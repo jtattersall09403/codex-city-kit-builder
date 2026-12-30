@@ -1,0 +1,77 @@
+{
+ "RcRed": {
+  "by": "plaster.plaster"
+ },
+ "RcOchre": {
+  "by": "plaster.plaster"
+ },
+ "RcSlip": {
+  "by": "plaster.plaster"
+ },
+ "RcTrodden": {
+  "by": "plaster.plaster"
+ },
+ "RcMud": {
+  "by": "plaster.plaster"
+ },
+ "RcBand": {
+  "by": "plaster.plaster"
+ },
+ "RcBrick": {
+  "by": "masonry.stone"
+ },
+ "RcDunmer": {
+  "by": "masonry.stone"
+ },
+ "RcWhite": {
+  "by": "masonry.stone"
+ },
+ "RcWood": {
+  "by": "wood.timber"
+ },
+ "RcReed": {
+  "by": "fibre.sheet"
+ },
+ "RcGoods": {
+  "by": "goods.goods"
+ },
+ "RcCloth": {
+  "by": "cloth.cloth"
+ },
+ "RcMetal": {
+  "by": "metal.pair"
+ },
+ "RcGlass": {
+  "by": "glass.window"
+ },
+ "RcCoats": {
+  "new": "the broken edge of a clay wall, coat upon coat like the rings of a tree",
+  "tried": "cliff.face with bedding: it breaks as rock does, in ledges, and clay coats are thin and wavy",
+  "since": "2026-12-30",
+  "only_here": "only shaped earth is built in coats"
+ },
+ "RcGlaze": {
+  "new": "glaze that ran and pooled on a fired wall",
+  "tried": "goods.goods ware: it is painted for a pot a hand wide and repeats every metre on a wall",
+  "since": "2026-12-30",
+  "only_here": "only the clay peoples fire a whole house"
+ },
+ "RcDay": {
+  "new": "the pale disc of sky in a smoke hole",
+  "tried": "glass.window: it has bars",
+  "since": "2026-12-30",
+  "only_here": "a plain glow, 256 pixels"
+ },
+ "RcWater": {
+  "new": "falling water, for the preview and far models",
+  "tried": "moss.moss turned pale: it hangs in locks",
+  "since": "2026-12-30",
+  "only_here": "the game's own falling water takes its place"
+ },
+ "RcDye": {
+  "new": "the still skin of a dye bath",
+  "tried": "the game's water: it has one colour in a cell",
+  "since": "2026-12-30",
+  "only_here": "only dye works have it"
+ }
+}

@@ -1,0 +1,274 @@
+"""Shaped earth: the one operator of the red-clay kit. Parts are added to a body and openings are cut from it, and it is skinned once.
+
+    b = Clay(seed=3)
+    b.add(drum((0, 0), 3.4, 0, 2.6))            # a wall of a house, joined to whatever it touches by a fillet k metres wide
+    b.cut(door((0, -3.4), 0., 1.5, 2.3, 1.2))   # an opening with a rounded edge
+    b.chart(Round((0, 0), 3.4))                 # how the sheet runs: round it, along a path, or (nothing said) from the nearest side
+    b.band(Round((0, 0), 3.4), 1.5, .5, 'step', 'RcBand')
+    b.skin(m, 9000, 'RcRed')                    # so many triangles, into a lite.Mesh
+
+A room is the same thing the other way about: Clay(air=True). Then `add` hollows out and `cut` puts clay back, and the faces look inward.
+Every shape is a function of points [n,3] that gives metres from its skin, below 0 inside; each says where it ends, so only that is worked out.
+"""
+import math
+
+import numpy as np
+
+BIG = 9.
+FLAT = {'RcBrick', 'RcDunmer', 'RcWhite', 'RcCoats'}          # laid in courses: never bent round a body
+
+
+def smin(a, b, k):
+    """The lesser of two, with a fillet k wide where they meet."""
+    if k <= 0: return np.minimum(a, b)
+    h = np.maximum(k-np.abs(a-b), 0)/k
+    return np.minimum(a, b)-h*h*k*.25
+
+
+def smax(a, b, k): return -smin(-a, -b, k)
+
+
+def _wave(seed):
+    g = np.random.default_rng(seed); return g.normal(size=(5, 3)), g.uniform(0, math.tau, 5)
+
+
+def waves(P, seed, size):
+    """Slow hand-made unevenness, about -1 to 1, its swells `size` metres long."""
+    D, a = _wave(seed); D = D/np.linalg.norm(D, axis=1)[:, None]*math.tau/size*np.array([.6, .8, 1., 1.25, 1.6])[:, None]
+    out = np.zeros(len(P), 'f4'); w = 0.
+    for i, (d, b) in enumerate(zip(D, a)): w = np.sin(P @ d.astype('f4')+b+1.3*w).astype('f4'); out += w
+    return out/2.6
+
+
+class Shape:
+    """A distance and the box it lies in."""
+    def __init__(self, f, lo, hi): self.f, self.lo, self.hi = f, np.asarray(lo, float), np.asarray(hi, float)
+    def __call__(self, P): return self.f(P)
+
+
+def blob(c, r, flat=None):
+    """An egg: r its three half lengths. flat: cut level at that height."""
+    c, r = np.asarray(c, 'f4'), np.broadcast_to(np.asarray(r, 'f4'), 3)
+    def f(P):
+        q = (P-c)/r; n = np.linalg.norm(q, axis=1); d = (n-1)*n/np.maximum(np.linalg.norm(q/r, axis=1), 1e-6); d = np.where(n < .3, -r.min()*.7, d)
+        return d if flat is None else smax(d, flat-P[:, 2], .12)
+    return Shape(f, c-r, c+r)
+
+
+def outline(r, seed, uneven):
+    """A round plan that nobody drew with a compass: radius by angle."""
+    g = np.random.default_rng(seed); k = [(n, g.uniform(0, math.tau), g.uniform(.5, 1)/n) for n in (2, 3, 5)]
+    return lambda a: r*(1+uneven*sum(w*np.sin(n*a+p) for n, p, w in k))
+
+
+def drum(c, r, z0, z1, lean=1/12, foot=.25, seed=0, uneven=.05, soft=.3, plan=None):
+    """An upright round body. lean: how far it draws in for each metre up; foot: how it swells at the ground; soft: the roundness of its top edge."""
+    R = plan or outline(r, seed, uneven); c = np.asarray(c, 'f4'); top = r*1.12+foot+max(0, -lean)*(z1-z0)
+    def f(P):
+        x, y, z = P[:, 0]-c[0], P[:, 1]-c[1], P[:, 2]; h = z-z0
+        d = np.hypot(x, y)-R(np.arctan2(y, x)).astype('f4')+lean*h-foot*np.exp(-np.maximum(h, 0)/.35)
+        return smax(d, np.maximum(z-z1, z0-z), soft)
+    return Shape(f, (c[0]-top, c[1]-top, z0), (c[0]+top, c[1]+top, z1))
+
+
+def _line(path, P):
+    """Nearest point of a line: (distance in plan, side, metres along, height of the line there)."""
+    L = np.asarray(path, 'f4'); L = np.column_stack((L, np.zeros(len(L), 'f4'))) if L.shape[1] == 2 else L; run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]
+    best = np.full(len(P), 1e9, 'f4'); side = np.zeros(len(P), 'f4'); s = np.zeros(len(P), 'f4'); z = np.zeros(len(P), 'f4')
+    for i in range(len(L)-1):
+        a, d = L[i], L[i+1]-L[i]; n = max(d[0]**2+d[1]**2, 1e-9); q = P[:, :2]-a[:2]; t = np.clip((q @ d[:2])/n, 0, 1); e = np.hypot(q[:, 0]-t*d[0], q[:, 1]-t*d[1]); k = e < best
+        best = np.where(k, e, best); side = np.where(k, np.sign(d[0]*q[:, 1]-d[1]*q[:, 0]), side); s = np.where(k, run[i]+t*math.sqrt(n), s); z = np.where(k, a[2]+t*d[2], z)
+    return best, side, s, z
+
+
+def _box(path, w, z0, z1):
+    L = np.asarray(path, float)[:, :2]; return (*(L.min(0)-w), z0), (*(L.max(0)+w), z1)
+
+
+def wall(path, thick, z0, z1, lean=1/24, foot=.2, soft=.2, top=None):
+    """A wall along a path of points in plan. top(s): its height at s metres along, where it steps down; else z1 all along."""
+    def f(P):
+        d, _, s, _ = _line(path, P); h = P[:, 2]-z0; t = z1 if top is None else top(s)
+        return smax(d-thick/2+lean*h-foot*np.exp(-np.maximum(h, 0)/.4), np.maximum(P[:, 2]-t, z0-P[:, 2]), soft)
+    return Shape(f, *_box(path, thick/2+foot, z0, z1))
+
+
+def bank(path, w, z0, lip=.25, fall=.2):
+    """A causeway or a ramp: a level top w wide along a path of points with their heights, its sides falling outward."""
+    L = np.asarray(path, float)
+    def f(P): d, _, _, z = _line(L, P); return smax((d-w/2-fall*(z-P[:, 2]))*.95, np.maximum(P[:, 2]-z, z0-P[:, 2]), lip)
+    return Shape(f, *_box(L, w/2+fall*(L[:, 2].max()-z0)+.2, z0, L[:, 2].max()))
+
+
+def tunnel(path, w, h, p=2.8, floor=True):
+    """A way dug along a path of points with their heights: w wide, h high at its crown, its floor level across."""
+    L = np.asarray(path, float)
+    def f(P):
+        d, _, _, z = _line(L, P); y = P[:, 2]-z; q = ((d/(w/2))**p+(np.abs(y-.4*h)/(.6*h))**p)**(1/p); e = (q-1)*min(w/2, h/2)
+        return smax(e, -y, .08) if floor else e
+    return Shape(f, *_box(L, w/2, L[:, 2].min()-.2*h*(not floor), L[:, 2].max()+h))
+
+
+def door(at, yaw, w=1.5, h=2.3, deep=1.2, z=None, square=False, low=0.):
+    """A round-topped opening through a face that looks along -y when yaw is 0. low: how far it goes below its own foot."""
+    c, s = math.cos(yaw), math.sin(yaw); x0, y0 = at[:2]; z0 = at[2] if len(at) > 2 else 0. if z is None else z
+    def f(P):
+        x, y = P[:, 0]-x0, P[:, 1]-y0; u, v, t = x*c+y*s, -x*s+y*c, P[:, 2]-z0
+        e = np.maximum(np.abs(u)-w/2, t-h) if square else np.where(t > h-w/2, np.hypot(u, t-h+w/2)-w/2, np.abs(u)-w/2)
+        return np.maximum(np.maximum(e, -t-low), np.abs(v)-deep/2)
+    r = math.hypot(w, deep)/2; return Shape(f, (x0-r, y0-r, z0-low), (x0+r, y0+r, z0+h))
+
+
+def block(c, size, yaw=0., soft=.06):
+    """A box with worn edges, centred on c."""
+    co, si = math.cos(yaw), math.sin(yaw); c = np.asarray(c, 'f4'); b = np.asarray(size, 'f4')/2; r = math.hypot(b[0], b[1])
+    def f(P):
+        q = P-c; q = np.abs(np.column_stack((q[:, 0]*co+q[:, 1]*si, -q[:, 0]*si+q[:, 1]*co, q[:, 2])))-b; return smax(smax(q[:, 0], q[:, 1], soft*2), q[:, 2], soft*2)
+    return Shape(f, c-[r, r, b[2]], c+[r, r, b[2]])
+
+
+def slab(z0, z1, lo, hi):
+    """Everything between two heights: the ground, a floor."""
+    return Shape(lambda P: np.maximum(P[:, 2]-z1, z0-P[:, 2]), (*lo, z0), (*hi, z1))
+
+
+def ragged(shape, seed, size=.7, deep=.35):
+    """The same shape with a broken skin: what is left where a piece has fallen."""
+    return Shape(lambda P: shape(P)+deep*(np.abs(waves(P, seed, size))-.4)+.3*deep*waves(P, seed+1, size*.35), shape.lo-deep, shape.hi+deep)
+
+
+# ---- how a sheet runs over a body
+class Round:
+    """Round an upright axis, with no seam: the sheet is stretched by a few parts in a hundred to come out even."""
+    def __init__(self, c, r, z0=-1e3, z1=1e3, reach=1.): self.c, self.r, self.z0, self.z1, self.reach = np.asarray(c[:2], float), r, z0, z1, reach
+    def off(self, P): return np.where((P[:, 2] > self.z0) & (P[:, 2] < self.z1), np.abs(np.hypot(*(P[:, :2]-self.c).T)-self.r), 1e3)-self.reach
+    def uv(self, T, k): n = max(1, round(math.tau*self.r/k)); a = np.arctan2(T[..., 1]-self.c[1], T[..., 0]-self.c[0]); a = a[:, :1]+(a-a[:, :1]+math.pi) % math.tau-math.pi; return np.stack((a/math.tau*n, T[..., 2]/k), -1)
+
+
+class Along:
+    """Along a path of points."""
+    def __init__(self, path, reach=1.5, z0=-1e3, z1=1e3): self.path, self.reach, self.z0, self.z1 = path, reach, z0, z1
+    def off(self, P): return np.where((P[:, 2] > self.z0) & (P[:, 2] < self.z1), _line(self.path, P.astype('f4'))[0], 1e3)-self.reach
+    def uv(self, T, k): Q = T.reshape(-1, 3).astype('f4'); d, side, s, _ = _line(self.path, Q); return np.stack((np.where(side > 0, 1, -1)*s/k, Q[:, 2]/k), -1).reshape(*T.shape[:2], 2)
+
+
+def _sides(T, n, k):
+    """From the nearest of eight sides."""
+    a = np.round(np.arctan2(n[:, 1], n[:, 0])/(math.pi/4))*math.pi/4; t = np.column_stack((-np.sin(a), np.cos(a))); return np.stack(((T[..., :2]*t[:, None]).sum(-1)/k, T[..., 2]/k), -1)
+
+
+def split(T, N, f):
+    """Triangles cut along f = 0. f: [n,3]. Returns the same, none of them across the line."""
+    f = np.where(np.abs(f) < 1e-3, 0, f); mixed = (f.max(1) > 0) & (f.min(1) < 0); A, B = [T[~mixed]], [N[~mixed]]; T, N, f = T[mixed], N[mixed], f[mixed]
+    if not len(T): return A[0], B[0]
+    s = np.sign(f); lone = np.where((s == 0).any(1), np.argmin(np.abs(f), 1), np.argmax(s*-np.sign(s.sum(1, keepdims=True)), 1)); i = np.arange(len(T))[:, None]; o = (lone[:, None]+[0, 1, 2]) % 3; T, N, f = T[i, o], N[i, o], f[i, o]; z = f[:, 0] == 0
+    cut = lambda X, a, b: X[:, a]+(X[:, b]-X[:, a])*(f[:, a]/np.where(f[:, a] == f[:, b], 1, f[:, a]-f[:, b]))[:, None]
+    p, q = cut(T, 1, 2), cut(N, 1, 2); A += [np.stack((T[:, 0], T[:, 1], p), 1)[z], np.stack((T[:, 0], p, T[:, 2]), 1)[z]]; B += [np.stack((N[:, 0], N[:, 1], q), 1)[z], np.stack((N[:, 0], q, N[:, 2]), 1)[z]]
+    a, b, m, n = cut(T, 0, 1), cut(T, 0, 2), cut(N, 0, 1), cut(N, 0, 2); w = ~z
+    A += [np.stack((T[:, 0], a, b), 1)[w], np.stack((a, T[:, 1], T[:, 2]), 1)[w], np.stack((a, T[:, 2], b), 1)[w]]; B += [np.stack((N[:, 0], m, n), 1)[w], np.stack((m, N[:, 1], N[:, 2]), 1)[w], np.stack((m, N[:, 2], n), 1)[w]]
+    return np.concatenate(A), np.concatenate(B)
+
+
+class Clay:
+    def __init__(self, seed=0, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
+        """uneven, hand: how far and at what size the skin wanders: the builder's eye, and his palm. rain: how deep the rain has cut its runnels, and how far apart."""
+        self.seed, self.air, self.waves, self.rain = seed, air, (uneven, hand), rain; self.ops, self.last, self.charts, self.bands, self.rules, self.edges = [], [], [], [], [], []
+
+    def add(self, *shapes, k=.25): self.ops += [(q, k, 1) for q in shapes]; return self
+    def cut(self, *shapes, k=.10): self.ops += [(q, k, -1) for q in shapes]; return self
+    def put(self, *shapes, k=.25): return (self.cut if self.air else self.add)(*shapes, k=k)       # clay, in a house or in a room
+    def dig(self, *shapes, k=.10): return (self.add if self.air else self.cut)(*shapes, k=k)       # air, the same
+    def flat(self, *shapes, k=.05, cut=False):
+        """Added (or cut) last and left true: a floor, a stair's bed, a sill."""
+        self.last += [(q, k, -1 if cut else 1) for q in shapes]; return self
+    def chart(self, *c): self.charts += c; return self
+    def rule(self, where, mat, tint=1., edge=None):
+        """where(middles, normals): the faces that wear another sheet. The first rule that holds counts. tint: a colour or a function of points.
+        edge: a shape whose skin is where the sheet changes: the faces are cut along it, so the line is clean."""
+        self.rules.append((where, mat, tint)); self.edges += [edge] if edge is not None else []; return self
+    def band(self, chart, z, high, row, mat, tint=1., where=None): self.bands.append((chart, z, high, row, mat, tint, where)); return self
+
+    def field(self, P, pad=.7):
+        P = np.asarray(P, 'f4'); d = np.full(len(P), BIG, 'f4')
+        def run(ops, d):
+            for q, k, way in ops:
+                i = np.flatnonzero(((P > q.lo-pad-k) & (P < q.hi+pad+k)).all(1))
+                if len(i): d[i] = smin(d[i], q(P[i]), k) if way > 0 else smax(d[i], -q(P[i]), k)
+            return d
+        d = run(self.ops, d); near = np.abs(d) < .6
+        for n, (a, s) in enumerate(self.waves):
+            if a: d[near] += a*waves(P[near], self.seed*7+n, s)
+        if self.rain[0]: Q = P[near]*np.array([1, 1, .14], 'f4'); w = waves(Q, self.seed*7+5, self.rain[1]); d[near] += self.rain[0]*np.exp(-(w/.30)**2)
+        return run(self.last, d)
+
+    def solve(self, h=.12, lo=None, hi=None):
+        """The skin as points and triangles, each point laid on it to a millimetre or two."""
+        grow = [q for q, _, w in self.ops+self.last if w > 0]; lo = np.min([q.lo for q in grow], 0)-3*h if lo is None else np.asarray(lo, float); hi = np.max([q.hi for q in grow], 0)+3*h if hi is None else np.asarray(hi, float)
+        n = np.ceil((hi-lo)/h).astype(int)+1; X = [lo[i]+h*np.arange(n[i]) for i in range(3)]; D = np.empty(n, 'f4')
+        for a in range(0, n[0], 24): G = np.stack(np.meshgrid(X[0][a:a+24], X[1], X[2], indexing='ij'), -1).reshape(-1, 3); D[a:a+24] = self.field(G).reshape(-1, n[1], n[2])
+        inside = D < 0; c = np.zeros(n-1, 'i1')
+        for i in range(8): c += inside[i & 1:n[0]-1+(i & 1), i >> 1 & 1:n[1]-1+(i >> 1 & 1), i >> 2:n[2]-1+(i >> 2)]
+        on = (c > 0) & (c < 8); cell = np.argwhere(on); ident = np.full(n-1, -1, 'i4'); ident[on] = np.arange(len(cell)); tot, cnt = np.zeros((len(cell), 3)), np.zeros(len(cell))
+        for ax in range(3):
+            o = [i for i in range(3) if i != ax]
+            for p in (0, 1):
+                for q in (0, 1):
+                    a = cell.copy(); a[:, o[0]] += p; a[:, o[1]] += q; b = a.copy(); b[:, ax] += 1; u, v = D[tuple(a.T)], D[tuple(b.T)]; k = (u < 0) != (v < 0); e = a.astype(float); e[k, ax] += (u[k]/(u[k]-v[k])); tot[k] += e[k]; cnt[k] += 1
+        V = lo+h*tot/cnt[:, None]; T = []
+        for ax in range(3):
+            b, c_ = (ax+1) % 3, (ax+2) % 3; s0 = [slice(1, n[i]-1) for i in range(3)]; s0[ax] = slice(0, n[ax]-1); s1 = list(s0); s1[ax] = slice(1, n[ax]); A, B = inside[tuple(s0)], inside[tuple(s1)]
+            for way in (0, 1):
+                e = np.argwhere(A & ~B if way == 0 else ~A & B)+[int(i != ax) for i in range(3)]; q = []
+                for p, r in ((-1, -1), (0, -1), (0, 0), (-1, 0)): w = e.copy(); w[:, b] += p; w[:, c_] += r; q.append(ident[tuple(w.T)])
+                q = np.stack(q, 1); q = q if way == 0 else q[:, ::-1]; q = q[(q >= 0).all(1)]; T += [q[:, [0, 1, 2]], q[:, [0, 2, 3]]]
+        T = np.concatenate(T)
+        for _ in range(2): g, f = self.slope(V, h*.4); V = V-np.clip(f/np.maximum((g*g).sum(1), .25), -h*.5, h*.5)[:, None]*g
+        return V, (T[:, ::-1] if self.air else T)
+
+    def slope(self, V, e=.03):
+        """The way out of the body at each point, not made one long, and how far off the skin it is."""
+        g = np.stack([self.field(V+d)-self.field(V-d) for d in np.eye(3, dtype='f4')*e], 1)/(2*e); return g, self.field(V)
+
+    def faces(self, tris, h=.12, lo=None, hi=None, keep=None, weight=None):
+        """Corner points and normals [n,3,3], cut down to so many. keep(middles): what is made at all."""
+        from lite import cliff
+        V, T = self.solve(h, lo, hi)
+        if keep is not None: T = T[keep(V[T].mean(1))]
+        V, T = cliff.simplify(V, T, tris); g, _ = self.slope(V); g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9); g = -g if self.air else g; P = V[T]
+        n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); N = g[T]; k = (N*n[:, None]).sum(-1, keepdims=True); N = np.where(k > .75, N, .25*N+n[:, None]); return P, N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+
+    def skin(self, m, tris, mat, tint=1., **k):
+        """The body into a Mesh, in its sheets."""
+        from lite.mesh import TILE
+        P, N = self.faces(tris, **k)
+        for chart, z, high, *_ in self.bands:
+            for z_ in (z, z+high):
+                near = (chart.off(P.mean(1)) < .3) & (np.abs(P[..., 2]-z_).min(1) < 2.5); f = np.where(near[:, None], P[..., 2]-z_, 1.); P, N = split(P, N, f)
+        for q in self.edges:
+            i = ((P.max(1) > q.lo-.1) & (P.min(1) < q.hi+.1)).all(1)
+            if i.any(): f = q(P[i].reshape(-1, 3).astype('f4')).reshape(-1, 3); a, b = split(P[i], N[i], f); P, N = np.concatenate((P[~i], a)), np.concatenate((N[~i], b))
+        C, n = P.mean(1), N.mean(1); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); left = np.ones(len(P), bool)
+        for chart, z, high, row, bmat, btint, where in self.bands:
+            i = left & (chart.off(C) < 0) & (C[:, 2] > z) & (C[:, 2] < z+high) & (np.abs(n[:, 2]) < .6)
+            if where is not None: i &= where(C, n)
+            if i.any(): uv = chart.uv(P[i], TILE.get(bmat, 1.)); v0, v1 = row; uv[..., 1] = v0+(v1-v0)*np.clip((P[i][..., 2]-z)/high, 0, 1); m.tris(bmat, P[i], uv, _tint(btint, P[i], N[i]), N[i]); left &= ~i
+        for where, rmat, rtint in [*self.rules, (lambda C, n: np.ones(len(C), bool), mat, tint)]:
+            i = np.flatnonzero(left & where(C, n))
+            if len(i): m.tris(rmat, P[i], self.uv(P[i], n[i], C[i], TILE.get(rmat, 1.), rmat in FLAT), _tint(rtint, P[i], N[i]), N[i]); left[i] = False
+        return m
+
+    def uv(self, T, n, C, k, flat=False):
+        out = _sides(T, n, k); up = np.abs(n[:, 2]) > .74; out[up] = T[up][..., :2]/k
+        if self.charts and not flat:
+            d = np.stack([c.off(C) for c in self.charts]); who = d.argmin(0); hit = d.min(0) < 0
+            for i, c in enumerate(self.charts):
+                q = np.flatnonzero(hit & (who == i) & ~up)
+                if not len(q): continue
+                w = c.uv(T[q], k); a = np.abs(np.cross(w[:, 1]-w[:, 0], w[:, 2]-w[:, 0])); b = np.linalg.norm(np.cross(T[q][:, 1]-T[q][:, 0], T[q][:, 2]-T[q][:, 0]), axis=1)/k/k; good = (a > .5*b) & (a < 1.8*b); out[q[good]] = w[good]          # where the sheet would smear it is laid from the side
+        return out
+
+
+def _tint(t, P, N):
+    if callable(t): t = np.asarray(t(P.reshape(-1, 3), N.reshape(-1, 3)), float)
+    else: t = np.asarray(t, float)
+    return (np.repeat(t[:, None], 3, 1) if t.ndim == 1 and len(t) == 3*len(P) and len(t) != 3 else t).reshape(P.shape) if t.ndim and t.size != 3 else t

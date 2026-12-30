@@ -1,0 +1,250 @@
+{
+ "shell": "LakeLanding",
+ "title": "The landing under the wall",
+ "outdoors": true,
+ "about": "The strip of shore between the wall and the water. The wall is mended from here, a basket of clay at a time.",
+ "world": [
+  0.0,
+  14000.0,
+  7.0
+ ],
+ "turn": 0,
+ "operator": "the netters",
+ "arrival": [
+  -3.29,
+  -4.62,
+  0.0,
+  -0.7484
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -3.29,
+    -4.62,
+    0.0,
+    -0.7484
+   ],
+   "arrival": [
+    -3.29,
+    -4.62,
+    0.0,
+    -0.7484
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "net-spot",
+   "position": [
+    5.2,
+    -3.746,
+    0.0,
+    2.9671
+   ],
+   "extent": [
+    3.498,
+    0.305,
+    1.76
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "net-stool-spot",
+   "position": [
+    3.4,
+    -4.3,
+    0.0,
+    2.7925
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "fish-spot",
+   "position": [
+    2.5,
+    -3.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "board-spot",
+   "position": [
+    6.7,
+    -4.946,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.804,
+    0.804,
+    0.471
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "clay-spot",
+   "position": [
+    0.4,
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "clay-2-spot",
+   "position": [
+    -0.6,
+    -4.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    -0.6,
+    -4.82,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "rope-spot",
+   "position": [
+    -5.9,
+    -3.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "crate-spot",
+   "position": [
+    -6.9,
+    -4.1,
+    0.0,
+    0.1745
+   ],
+   "extent": [
+    0.699,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "barrel-spot",
+   "position": [
+    7.9,
+    -2.92,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.743,
+    0.732,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "frame-spot",
+   "position": [
+    9.5,
+    -4.2,
+    0.0,
+    2.9671
+   ],
+   "extent": [
+    2.544,
+    2.709,
+    2.545
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.0,
+    -5.9,
+    0.0
+   ],
+   "hi": [
+    10.0,
+    -2.1,
+    3.6
+   ],
+   "floor": 64.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "built": {
+  "by": "Argonian"
+ },
+ "people": [
+  {
+   "who": "a netter",
+   "at": "net-stool",
+   "side": "front",
+   "does": "mends a net"
+  }
+ ]
+}

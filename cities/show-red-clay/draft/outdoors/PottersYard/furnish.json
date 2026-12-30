@@ -1,0 +1,20 @@
+{"room": "PottersYard", "kind": "works", "whose": "the potter", "about": "The open ground before the three kilns, where ware is set down, cooled and sold.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "ware", "piece": "work table", "role": "table", "put": {"fills": "ware-spot"}, "user": "the potter's daughter", "why": "this firing, for sale to whoever comes up the road", "serves": ["food"], "pose": [9.6, -20.4, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC7"},
+  {"id": "stack", "piece": "stack of jars", "role": "store", "put": {"fills": "stack-spot"}, "user": "the potter's daughter", "why": "jars for the river boat", "pose": [11.4, -20.7, 0.0, 0.0], "form": "ArgoniaOwn.esp:0F70CF"},
+  {"id": "stack-2", "piece": "stack of jars", "role": "store", "put": {"fills": "stack-2-spot"}, "user": "the potter's daughter", "why": "more of the same", "pose": [12.7, -20.5, 0.0, 6.1087], "form": "ArgoniaOwn.esp:0F70CF"},
+  {"id": "urn", "piece": "great urn", "role": "store", "put": {"fills": "urn-spot"}, "user": "the potter's daughter", "why": "too large to carry: it is the sign of the yard", "pose": [7.6, -21.2, 0.0, 0.0], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
+  {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"fills": "seat-1-spot"}, "user": "a stoker", "why": "where he can see two fires", "pose": [7.4, -19.2, 0.0, 0.3491], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"fills": "seat-2-spot"}, "user": "a stoker", "why": "for whoever has the next watch", "pose": [6.3, -19.5, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood-spot"}, "user": "the stokers", "why": "driftwood and cut reed root", "pose": [2.2, -18.4, 0.0, 4.7124], "form": "ware:SplitLogs"},
+  {"id": "water", "piece": "wide jar", "role": "store", "put": {"fills": "water-spot"}, "user": "the stokers", "why": "the stokers drink more than the clay does", "pose": [5.3, -20.2, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "cart", "piece": "handcart on its legs", "role": "store", "put": {"fills": "cart-spot"}, "user": "the stokers", "why": "clay up from the pits", "pose": [1.2, -21.4, 0.0, 4.1888], "form": "ArgoniaOwn.esp:0F70C6"},
+  {"id": "clay", "piece": "deep basket", "role": "store", "put": {"fills": "clay-spot"}, "user": "the stokers", "why": "clay", "pose": [2.6, -20.2, 0.0, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "crate", "piece": "stack of crates", "role": "store", "put": {"fills": "crate-spot"}, "user": "the potter's daughter", "why": "straw-packed, for Archon", "pose": [13.4, -18.9, 0.0, 5.236], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "ash", "piece": "tied sack", "role": "store", "put": {"fills": "ash-spot"}, "user": "the stokers", "why": "ash, kept for glaze", "pose": [3.4, -18.0, 0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "low", "piece": "wide basket", "role": "store", "put": {"fills": "low-spot"}, "user": "the potter's daughter", "why": "cracked ware, cheap", "pose": [8.3, -22.3, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "jar-3", "piece": "tall jar", "role": "store", "put": {"fills": "jar-3-spot"}, "user": "the potter's daughter", "why": "glazed inside, for oil", "pose": [14.0, -20.9, 0.0, 3.1416], "form": "ware:OilJar"},
+  {"id": "jar-4", "piece": "wide jar", "role": "store", "put": {"fills": "jar-4-spot"}, "user": "the potter's daughter", "why": "for sale", "pose": [10.4, -22.4, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "ware-top", "role": "goods", "put": {"on": "ware"}, "goods": "for sale", "owner": "the potter's daughter", "amount": "full", "why": "bowls, glazed pots and beakers", "items": ["Skyrim.esm:0B9BD2", "Skyrim.esm:0B9BCC", "ArgonianLakeHouse.esl:00000B", "ArgonianLakeHouse.esl:00000C", "Skyrim.esm:0F2012"]}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}
