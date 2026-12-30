@@ -219,14 +219,16 @@ def slab(m, A, z, thick=.12, wide=2.4):
 
 
 def beams(m, L, stock, z, xs, w=.22, h=.24, knees=True, off=.08, col=.88, seed=0, holes=()):
-    """Deck beams with their tops at z, a knee at each end."""
+    """Deck beams with their tops at z, a knee at each end. knees: False, or a call (x, side) that says whether one stands there: none over a run of shelves."""
     for x in xs:
         y = float(L.half(x, z-h/2))-off
         if y < .3 or any(p.x0 < x < p.x1 for p in holes): continue
         r = float(L.rake(x, z)); craft.member(m, (r, -y, z-h/2), (r, y, z-h/2), w, h, stock, 'beam0', arris=.014, col=col, seed=int(x*7)+seed, ends=(False, False))
         if knees:
             k = min(.8, y*.4)
-            for s in (-1, 1): craft.bent(m, [(r+.01, s*(float(L.half(x, z-h-k))-off-.10), z-h-k), (r+.01, s*(y-k*.40), z-h-k*.42), (r+.01, s*(y-k), z-h-.05)], w*.75, .16, stock, 'beam1', up=(1, 0, 0), arris=.012, col=col)
+            for s in (-1, 1):
+                if callable(knees) and not knees(x, s): continue
+                craft.bent(m, [(r+.01, s*(float(L.half(x, z-h-k))-off-.10), z-h-k), (r+.01, s*(y-k*.40), z-h-k*.42), (r+.01, s*(y-k), z-h-.05)], w*.75, .16, stock, 'beam1', up=(1, 0, 0), arris=.012, col=col)
 
 
 def face(m, L, stock, x, z0=.05, z1=None, out=1, holes=(), both=True, wide=.27, upright=True, rim=.16, col=.95, seed=0, off=0., solid=True, thick=.06, bow=0.):

@@ -63,15 +63,19 @@ def curtain(P, a, b, drop=1.6, row=None, open=0., seed=0, up=0., folds=.24, deep
         else: timber(m, e+u*s*.03-n*.0-Z*.07, e+u*s*.03+Z*.07, .06, .07, P.trim, seed=2, arris=.006)
     # no two folds alike; a turned hem, its stitching a dark line
     w = L*(1-open)-.06; k = max(6, round(w/.055)); S = np.linspace(.03, .03+w, k+1); waves = folds*(1-.45*open); v = S+waves*(.34*np.sin(S*2.3+seed)+.16*np.sin(S*5.9+3*seed)); f = deep*(1+.5*open)*(.62+.38*np.sin(S*1.7+2*seed))*(np.sin(v*math.tau/waves+seed)+.34*np.sin(v*math.tau/waves*.47+2*seed)); T_ = np.r_[0, .03, .22, .45, .68, 1-.10/drop, 1-.075/drop, 1]; foot = .025*np.sin(S*7+seed)+g.normal(0, .006, k+1); W = np.array([[a+u*(s+.02*math.sin(t*3+s*5))+n*(q*(.45+.65*t)+lean*t)-Z*(.055+.022*abs(math.sin(s*math.pi/waves))*(1-t)+t*(drop+(e if t == 1 else 0))) for s, q, e in zip(S, f, foot)] for t in T_])
-    grid_cloth(m, W, row, (np.clip(.86+2.6*f, .55, 1.04))[None]*np.array([.70, .96, 1, 1, .97, .90, .58, .92])[:, None], g.random(), 1. if row in ('red', 'canvas', 'tarred') else 1., flip=True)
+    wear = 1-(.0 if not solid else 1.)*np.clip(.16*np.sin(S[None]*1.9+3*T_[:, None]+seed)*np.sin(S[None]*.7-seed)+.30*np.clip(T_[:, None]-.62, 0, 1)*(1+.5*np.sin(S[None]*3.3)), 0, .5)          # rain at the head, mud at the foot
+    grid_cloth(m, W, row, wear*(np.clip(.86+2.6*f, .55, 1.04))[None]*np.array([.70, .96, 1, 1, .97, .90, .58, .92])[:, None], g.random(), 1. if row in ('red', 'canvas', 'tarred') else 1., flip=True)
 
     if rings:
         for s in np.arange(.06, w, waves): c = a+u*s; q = [c+(n*math.cos(t)+Z*math.sin(t))*.040-Z*.012 for t in np.linspace(0, math.tau, 8)]; craft.rope(m, q, .007, P.fibre, sides=4, tail=False)
-    if solid and drop > 2:          # a sail that is a wall has been mended: patches of other cloth, sewn on both faces, and a rope along its foot
-        o = P.patch if row != P.patch else 'canvas'; W_ = np.asarray(W)
+    if solid and drop > 1.4:          # a sail that is a wall has been mended: patches of other cloth, sewn on both faces, and a rope along its foot
+        o = 'tarred' if row != 'tarred' else P.sail; W_ = np.asarray(W)
         for q in range(3):
             i0 = int(g.integers(2, max(3, k-15))); r0 = int(g.integers(1, 4)); sub = W_[r0:r0+2, i0:i0+int(g.integers(10, 15))]
-            if sub.shape[1] > 2: [grid_cloth(m, sub+n*e*.014, o, .52 if row == 'tarred' else .80, g.random(), .35, flip=True) for e in (-1, 1)]
+            if sub.shape[1] > 2:
+                [grid_cloth(m, sub+n*e*.014, o, .80, g.random(), .35, flip=True) for e in (-1, 1)]; rim = [*sub[0], *sub[1:, -1], *sub[-1][::-1], *sub[:-1, 0][::-1]]
+                for e in (-1, 1): craft.rope(m, [p+n*e*.018 for p in rim[::2]]+[rim[0]+n*e*.018], .007, P.fibre, sides=3, tail=False, col=.7)          # the stitched edge
+        for s_ in range(6, k-3, 12): craft.rope(m, [W_[t_][s_]+n*.008 for t_ in range(1, len(W_))], .006, P.fibre, sides=3, tail=False, col=.6)          # the seams of its widths
         craft.rope(m, [p-Z*.01 for p in W_[-1][::3]], .014, P.fibre, sides=4, tail=False)
     if solid: c = (a+u*w/2)-Z*drop/2; m.solid(c, (w, .10, drop), math.atan2(u[1], u[0]))
     return m

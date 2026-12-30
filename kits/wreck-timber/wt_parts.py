@@ -321,6 +321,8 @@ def hung(P, L=None, z=2.6, posts=True, ties=(-.62, .62), wide=None, sail=True, s
             for dx in (-.10, .10):          # a sling right round her, over the keel and under both rails, made fast to the beam
                 Qs = np.linspace(.99, .06, 7); over = [arr(x+dx, -k*(abs(L.skin(x+dx, float(L.z(x, q)), 1, .03)[1])), z+top-float(L.z(x, q))) for k, R_ in ((1, Qs), (-1, Qs[::-1])) for q in R_]; mid = arr(x+dx, 0, z+top+.10); over = over[:7]+[mid]+over[7:]; craft.rope(m, over+[arr(x+dx, over[-1][1]*.94, z-.05), arr(x+dx, 0, z-.09), arr(x+dx, over[0][1]*.94, z-.05), over[0]], .022, P.fibre, sides=5, tail=False); craft.rope(m, [mid, arr(x+dx*.6, .03, t-.14)], .024, P.fibre, sides=5, tail=False)
             craft.turns(m, arr(x, 0, t-.25), (0, 1, 0), .13, .13, 4, .02, P.fibre)
+            for s in (-1, 1):          # a prop under her rail, stepped in the ground, so that the ropes are not all that carries her
+                x_ = x*.52; y_ = s*(float(L.half(x_, L.deck(x_)))-.02); works.pole(m, (x_+.05*s, y_+s*.22, -.9), (x_, y_, z-.03), .085, P.trim, seed=int(x*7+s+30), col=.9*P.tone, taper=.9); timber(m, (x_-.22, y_, z-.02), (x_+.22, y_, z-.02), .20, .11, P.trim, seed=3); craft.turns(m, arr(x_, y_, z-.14), Z, .19, .19, 4, .018, P.fibre); m.solid((x_, y_+s*.1, z/2-.4), (.18, .3, z+.8))
             for s in (-1, 1):          # and a doubled hanger each side, from the beam straight down to an iron on her rail
                 y_ = s*(float(L.half(x, L.deck(x)))+.13); a_ = arr(x, y_, z+.12); [craft.rope(m, [a_+arr(d_, 0, 0), arr(x+d_, y_, t-.20)], .034, P.fibre, sides=6, tail=False) for d_ in (-.045, .045)]; craft.turns(m, arr(x, y_, t-.25), (0, 1, 0), .15, .15, 4, .03, P.fibre); craft.member(m, a_+arr(0, .02*s, .10), a_+arr(0, -.07*s, -.16), .14, .03, P.metal, 'strap', arris=.004); craft.turns(m, a_+arr(0, 0, .16), Z, .11, .06, 3, .022, P.fibre)
     for s in walls: x = L.H*.60; y = s*(L.B/2-.02); from wt_dress import curtain; m.add(curtain(P, (-x, y, z+.10), (x, y, z+.10), z-.10, P.sail if s < 0 else P.patch, 0, seed+s, folds=.40, deep=.085, lean=.30*s if False else -.30*s, solid=True))
@@ -374,6 +376,14 @@ def walk(P, line, w=1.8, z=1., foot=-1.5, rope=True, sides=(-1, 1), every=2.4, s
                 else: tops.append(None)
             for x, y in zip(tops, tops[1:]):
                 if x and y: craft.rope(m, craft.sag(x[1], y[1], .16, 6), .020, P.fibre, sides=5, tail=False)
+        for d in S:          # where the posts stand tall, a pair is braced across, lashed at the crossing and footed on a stone
+            p = a+u*d+Z*(up*d-.45); f = foot if np.isscalar(foot) else foot(*p[:2]); lo = f+.75
+            if p[2]-lo > 1.5:
+                n_ = max(1, round((p[2]-lo)/2.6)); hs_ = np.linspace(lo, p[2], n_+1)
+                for q0, q1 in zip(hs_, hs_[1:]):
+                    for e in (-1, 1): works.pole(m, (*(p+v*e*(w/2+.10)+u*.07*e)[:2], q0), (*(p-v*e*(w/2+.10)+u*.07*e)[:2], q1), .045, P.trim, seed=int(g.integers(99)), col=.85*P.tone, sides=6)
+                    craft.turns(m, arr(*p[:2], (q0+q1)/2), v, .12, .12, 3, .015, P.fibre)
+                for e in (-1, 1): craft.turned(m, (*(p+v*e*(w/2+.14))[:2], f+.42), Z, [(0, .20), (.10, .19), (.16, .12)], P.trim, 'end', 9, col=.8)
         for d in S: p = a+u*d+Z*(up*d-.31); timber(m, p-v*(w/2+.24), p+v*(w/2+.24), .12, .13, P.trim, seed=5, col=.7*P.tone)
         done += L
     return m

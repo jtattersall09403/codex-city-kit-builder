@@ -32,3 +32,25 @@ One fresh reader saw all 38 pictures: 4 good, 8 basic, 26 broken (and called bot
 - **Curtains stop nobody** indoors; the two sail walls of the camp do.
 - **A wood behind every scene**, as rows of plants: the studies showed how much a bare skyline cost us.
 - **Nine views were drawn as eight**, so the views are ordered and the ninth is left to the walker.
+
+## The readers' sittings, 30 December, second session
+
+| Sitting | Pictures of ours | Good | Basic | Broken |
+|---|---|---|---|---|
+| First session's reader | 38 | 4 | 8 | 26 |
+| Two readers, after the study rounds | 38 | 7 | 17 | 14 |
+| Two readers, after the first cure | 38 | 23 | 6 | 9 |
+| One reader, the cured ones only | 14 | 3 | 9 | 2 |
+| One reader, the cured ones only | 11 | 4 | 7 | 0 |
+
+One of the two readers of the third row opened few of its tiles, so its half (12 good, 5 basic, 2 broken) is the kinder one. The last two readers saw every picture in tiles.
+
+What the cures taught:
+
+- **Weed, sails and shell are form, not a picture.** Cut-out cards were named in ten pictures. Weed is now narrow straps, sails hang in uneven folds with a hem, seams and patches, shell grows in dense clumps.
+- **No two breaks alike.** A plank's end is a slanting split, one splinter left standing, or a few uneven teeth, and has its thickness seen from within too.
+- **A thing hung is seen to be carried.** Hangers from the beam to irons on the rail, and props under it.
+- **A brace over a shelf reads as a fault.** `hull.beams` can leave a knee out.
+- **What a player takes** (the owner's rule of 30 December): coats, bags and cushions are no longer modelled, and shells are gone from the tide's line. Held rope coils on open floors were replaced by stores too big to carry. Smoked fish is a new harvested thing in `kits/wreck-timber/items.json`.
+- **The hold of the wreck had no solid sides.** The line that lays them stood behind a comment mark. The door walk found it; no picture could.
+- `viewer/explorer/goods.py` is main's own again. My change to it (the free height over a built board) was undone by the rule that no lane changes the explorer.

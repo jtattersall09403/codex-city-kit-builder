@@ -30,7 +30,7 @@ Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft
 | Shore | `walk`, `steps`, `bollard`, `capstan`, `anchor`, `cable_coil`, `netting`, `heap_net`, `garland`; jetties and boats are `works.jetty` and `works.boat` |
 | On her sides | `port` with its lid open, propped or shut, `channel` with deadeyes, `fender`, `patch`, `barnacles`, `weedy`, `crust` |
 | Rooms | `inside`, `hull.ceiling`, `hull.beams`, `curb`, `post`, `ladder`, `bars`, `sand` |
-| Fittings | `berth` (made up, one or two high), `hammock`, `sideshelf`, `curtain`, `pegs`, `panels`, `cushion`, `keg`, `keg_counter`, `grating`, `stove`, `chart_table`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
+| Fittings | `berth` (made up, one or two high), `hammock`, `sideshelf`, `curtain`, `pegs`, `panels`, `keg`, `keg_counter`, `grating`, `stove`, `chart_table`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
 | Beach and yard | `wrack` (the tide's line), `branch`, `crabpot`, `oars`, `stack_planks`, `sawhorse`, `tub` |
 
 ## In a room
@@ -39,6 +39,8 @@ Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft
 - A sling hangs from two irons, and each iron must be in something: `rib_at(L, x, z, side)` gives a rib's face; between beams, give the faces of two beams.
 - A curtain has its own pole. `up` is how far over it the beam or rib is that carries it.
 - A room's own panes take the day behind them: `of(P, glass=GD)`. A port cut outside is cut in the lining by the same `Hole`.
+- Hung gear on `pegs` is rope, net, floats and lead line. Clothes, bags, cushions and tools that lie loose are items: a `goods` row lays them. `hung_fish` is harvested where it hangs (`items.json`).
+- Leave the knees out over a run of shelves: say so in `hull.beams(knees=lambda x, side: ...)`, or a brace comes down through the boards.
 - Lamps, goods and slings hang from what is built. If nothing is there, put a beam there first.
 
 Furnish a room from [furnish.json](furnish.json): a group for each use, by people.
@@ -58,4 +60,4 @@ The diving bell, the great bow, the cased mast, the beached trunks, the hide sai
 
 ## Cost
 
-A hull house 14,000 triangles, a great ship 35,000 in six models, a hulk with its tent 14,000, a room's shell 6,000 to 12,000. `python cities/show-wreck-timber/build.py` makes all five scenes in 45 seconds.
+A hull house 21,000 triangles with its shell and weed, a great ship 80,000 in six models, a hulk with its tent 33,000, a wreck 60,000, a room's shell 6,000 to 26,000. Weed and barnacles are most of what a hull costs: ask for fewer points of `weedy` first. `python cities/show-wreck-timber/try.py <scene>` tells the cost and the furnishing faults of one scene in under a minute.

@@ -142,7 +142,7 @@ class Room:
         """Shelves let in between two ribs, and what lies on each board: stock is a row a board, (items, why)."""
         from wt_dress import sideshelf
         m, tops = sideshelf(P, back, x0, x1, hs, side, deep, z, seed=seed, **k); s.put(key, m)
-        for i, ((x, y, h, a, size), (items, why)) in enumerate(zip(tops, stock)): s.spot(f'{key}-{i}', 'top', (x, y, h), a, size, True); s.goods(f'{key}-g{i}', kind, items, why, amount, on=f'{key}-{i}')
+        for i, ((x, y, h, a, size), (items, why)) in enumerate(zip(tops, stock)): items = '|'.join([items]*(2 if amount == 'full' and items.count('|') < 7 else 1)); s.spot(f'{key}-{i}', 'top', (x, y, h), a, size, True); s.goods(f'{key}-g{i}', kind, items, why, amount, on=f'{key}-{i}')
     def fill(s, zone, items, keep=(), clear=.55, wall=True):
         """Stores for the free floor along what is built: each (piece, why) goes to the first free place its own outline fits, clear of ways, doors, beds, seats and chests. keep: (x, y, radius) left open."""
         s.wants = getattr(s, 'wants', None) or []; s.wants += [(zone, k, why, wall, clear, keep) for k, why in items]

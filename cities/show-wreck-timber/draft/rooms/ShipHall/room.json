@@ -1544,10 +1544,10 @@
    "id": "at-ff014",
    "role": "store",
    "position": [
-    -11.55,
-    2.25,
+    -14.85,
+    -1.55,
     1.3,
-    -3.1416
+    0.0
    ],
    "extent": [
     0.649,
@@ -1560,10 +1560,10 @@
    "id": "at-ff015",
    "role": "store",
    "position": [
-    -14.85,
-    -1.55,
+    -11.25,
+    2.25,
     1.3,
-    0.0
+    -2.7489
    ],
    "extent": [
     0.5,
@@ -1576,7 +1576,7 @@
    "id": "at-ff016",
    "role": "store",
    "position": [
-    -11.45,
+    -11.55,
     -2.25,
     1.3,
     0.0
@@ -1585,6 +1585,102 @@
     0.49,
     0.493,
     0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff017",
+   "role": "store",
+   "position": [
+    -14.75,
+    1.15,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff019",
+   "role": "store",
+   "position": [
+    -10.65,
+    -2.55,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff020",
+   "role": "store",
+   "position": [
+    -14.75,
+    1.65,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.302,
+    0.285,
+    0.161
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff021",
+   "role": "store",
+   "position": [
+    -11.15,
+    -1.75,
+    1.3,
+    -0.3927
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff022",
+   "role": "store",
+   "position": [
+    -14.75,
+    -0.85,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff11",
+   "role": "store",
+   "position": [
+    -7.45,
+    0.95,
+    1.3,
+    0.7854
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
    ],
    "built": false
   }
@@ -2335,6 +2431,20 @@
   {
    "id": "freebooters-berth/ShipHall/39-HallCloths3",
    "mesh": "ARGWtHallCloths3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/40-FencePegs",
+   "mesh": "ARGWtFencePegs",
    "type": "STAT",
    "slot": null,
    "position": [

@@ -13,13 +13,12 @@
   {"id": "kegtop-g", "role": "goods", "put": {"on": "kegtop"}, "goods": "kitchen", "owner": "the smugglers", "amount": "few", "items": ["Skyrim.esm:01397E", "Here There Be Monsters - Curse of Cipactli.esp:85C5A2", "Here There Be Monsters - Curse of Cipactli.esp:85C5A9", "Skyrim.esm:074A19"], "why": "a knife and what is still to be split"},
   {"id": "af00", "piece": "small crate", "role": "store", "put": {"fills": "at-af00"}, "user": "the smugglers", "why": "smoked and packed", "pose": [-3.35, 2.45, -0.0, 4.3197], "form": "ArgoniaOwn.esp:0F70BF"},
   {"id": "af01", "piece": "tied sack", "role": "store", "put": {"fills": "at-af01"}, "user": "the smugglers", "why": "salt", "pose": [-1.25, 2.25, -0.0, 3.5343], "form": "ware:TiedSack"},
-  {"id": "af02", "piece": "net basket", "role": "store", "put": {"fills": "at-af02"}, "user": "the smugglers", "why": "a spare line", "pose": [-3.05, 3.35, -0.0, 4.3197], "form": "ccBGSSSE001-Fish.esm:000D6F"},
-  {"id": "af03", "piece": "small firewood stack", "role": "store", "put": {"fills": "at-af03"}, "user": "the smugglers", "why": "green wood", "pose": [0.45, 3.15, -0.0, 3.927], "form": "ArgoniaOwn.esp:0F70C5"},
+  {"id": "af02", "piece": "net basket", "role": "store", "put": {"fills": "at-af02"}, "user": "the smugglers", "why": "a spare line", "pose": [2.15, -0.45, -0.0, 3.5343], "form": "ccBGSSSE001-Fish.esm:000D6F"},
+  {"id": "af03", "piece": "small firewood stack", "role": "store", "put": {"fills": "at-af03"}, "user": "the smugglers", "why": "green wood", "pose": [-2.05, 3.15, -0.0, 1.1781], "form": "ArgoniaOwn.esp:0F70C5"},
   {"id": "af04", "piece": "small wide basket", "role": "store", "put": {"fills": "at-af04"}, "user": "the smugglers", "why": "shellfish", "pose": [-3.75, 3.15, -0.0, 2.7489], "form": "ArgoniaOwn.esp:0F70F7"},
-  {"id": "af05", "piece": "deep basket", "role": "store", "put": {"fills": "at-af05"}, "user": "the smugglers", "why": "reed", "pose": [-2.05, 3.05, -0.0, 1.1781], "form": "ware:DeepBasket"},
-  {"id": "af06", "piece": "stool", "role": "store", "put": {"fills": "at-af06"}, "user": "the smugglers", "why": "whoever watches the smoke", "pose": [1.45, 3.25, -0.0, 5.1051], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "af08", "piece": "small crate", "role": "store", "put": {"fills": "at-af08"}, "user": "the smugglers", "why": "smoked and packed", "pose": [-2.55, -0.05, -0.0, 2.7489], "form": "ArgoniaOwn.esp:0F70BF"},
-  {"id": "af10", "piece": "fish basket", "role": "store", "put": {"fills": "at-af10"}, "user": "the smugglers", "why": "bream and eel", "pose": [2.05, -0.35, -0.0, 3.927], "form": "King of the Murkmire.esp:08EADB"},
-  {"id": "af11", "piece": "chopping block", "role": "store", "put": {"fills": "at-af11"}, "user": "the smugglers", "why": "where heads come off", "pose": [0.15, 0.95, -0.0, 1.5708], "form": "Skyrim.esm:02F590"}
+  {"id": "af05", "piece": "deep basket", "role": "store", "put": {"fills": "at-af05"}, "user": "the smugglers", "why": "reed", "pose": [0.25, 3.15, -0.0, 3.5343], "form": "ware:DeepBasket"},
+  {"id": "af06", "piece": "stool", "role": "store", "put": {"fills": "at-af06"}, "user": "the smugglers", "why": "whoever watches the smoke", "pose": [1.55, -0.05, -0.0, 2.7489], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "af08", "piece": "small crate", "role": "store", "put": {"fills": "at-af08"}, "user": "the smugglers", "why": "smoked and packed", "pose": [-2.85, 3.45, -0.0, 4.3197], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "af10", "piece": "fish basket", "role": "store", "put": {"fills": "at-af10"}, "user": "the smugglers", "why": "bream and eel", "pose": [0.15, 0.95, -0.0, 1.5708], "form": "King of the Murkmire.esp:08EADB"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

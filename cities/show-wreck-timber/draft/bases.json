@@ -171,11 +171,11 @@
   "model": "Argonia\\WreckTimber\\ARGWtJetty.nif",
   "sig": "STAT",
   "obnd": [
-   126,
-   -1682,
+   119,
+   -1684,
    -316,
-   335,
-   29,
+   342,
+   30,
    132
   ]
  },
@@ -767,16 +767,16 @@
    308
   ]
  },
- "ARGWtCaskCurtain": {
-  "model": "Argonia\\WreckTimber\\ARGWtCaskCurtain.nif",
+ "ARGWtCaskStand": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskStand.nif",
   "sig": "STAT",
   "obnd": [
-   -147,
-   -107,
-   43,
-   -140,
-   37,
-   159
+   -44,
+   -23,
+   0,
+   44,
+   2,
+   142
   ]
  },
  "ARGWtCaskPegs": {
@@ -988,7 +988,7 @@
   "sig": "STAT",
   "obnd": [
    149,
-   -451,
+   -457,
    -71,
    732,
    -224,
@@ -1475,6 +1475,18 @@
    397
   ]
  },
+ "ARGWtFencePegs": {
+  "model": "Argonia\\WreckTimber\\ARGWtFencePegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -749,
+   -255,
+   137,
+   -595,
+   -238,
+   209
+  ]
+ },
  "ARGWtStack1": {
   "model": "Argonia\\WreckTimber\\ARGWtStack1.nif",
   "sig": "STAT",
@@ -1660,7 +1672,7 @@
   "sig": "STAT",
   "obnd": [
    -493,
-   333,
+   328,
    78,
    82,
    696,
@@ -1791,11 +1803,11 @@
   "model": "Argonia\\WreckTimber\\ARGWtCampWalk.nif",
   "sig": "STAT",
   "obnd": [
-   -155,
-   -1824,
+   -162,
+   -1829,
    -316,
-   502,
-   -173,
+   508,
+   -171,
    143
   ]
  },
@@ -1815,11 +1827,11 @@
   "model": "Argonia\\WreckTimber\\ARGWtHulkLanding.nif",
   "sig": "STAT",
   "obnd": [
-   147,
-   -1805,
+   141,
+   -1810,
    -316,
-   487,
-   -1553,
+   491,
+   -1547,
    73
   ]
  },
@@ -2656,7 +2668,7 @@
   "sig": "STAT",
   "obnd": [
    -545,
-   -179,
+   -157,
    76,
    -320,
    96,
@@ -2685,6 +2697,30 @@
    13,
    13,
    10
+  ]
+ },
+ "ARGWtSternShelf2": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternShelf2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -423,
+   -207,
+   103,
+   -333,
+   -172,
+   175
+  ]
+ },
+ "ARGWtSternNet": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -367,
+   -122,
+   210,
+   -179,
+   68,
+   243
   ]
  },
  "ARGWtWreckAft": {
@@ -2859,11 +2895,11 @@
   "model": "Argonia\\WreckTimber\\ARGWtScavengers.nif",
   "sig": "STAT",
   "obnd": [
-   590,
+   588,
    55,
    19,
    1654,
-   346,
+   352,
    775
   ]
  },
@@ -2871,11 +2907,11 @@
   "model": "Argonia\\WreckTimber\\ARGWtRampHead.nif",
   "sig": "STAT",
   "obnd": [
-   512,
-   274,
+   506,
+   269,
    172,
-   652,
-   400,
+   658,
+   404,
    712
   ]
  },

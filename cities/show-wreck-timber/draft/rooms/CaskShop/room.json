@@ -284,6 +284,74 @@
    "head": 0.33
   },
   {
+   "id": "stand-0",
+   "role": "top",
+   "position": [
+    -1.93,
+    -0.62,
+    0.69,
+    -1.5708
+   ],
+   "extent": [
+    1.05,
+    0.27,
+    0.03
+   ],
+   "built": true,
+   "head": 0.34
+  },
+  {
+   "id": "stand-1",
+   "role": "top",
+   "position": [
+    -1.93,
+    -0.62,
+    1.09,
+    -1.5708
+   ],
+   "extent": [
+    1.05,
+    0.27,
+    0.03
+   ],
+   "built": true,
+   "head": 0.34
+  },
+  {
+   "id": "stand-2",
+   "role": "top",
+   "position": [
+    -1.93,
+    -0.62,
+    1.49,
+    -1.5708
+   ],
+   "extent": [
+    1.05,
+    0.27,
+    0.03
+   ],
+   "built": true,
+   "head": 0.34
+  },
+  {
+   "id": "stand-3",
+   "role": "top",
+   "position": [
+    -1.93,
+    -0.62,
+    1.89,
+    -1.5708
+   ],
+   "extent": [
+    1.05,
+    0.27,
+    0.03
+   ],
+   "built": true,
+   "head": 0.34
+  },
+  {
    "id": "bed",
    "role": "berth",
    "position": [
@@ -554,16 +622,16 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/7-CaskCurtain",
-   "mesh": "ARGWtCaskCurtain",
+   "id": "keel-beach/CaskShop/7-CaskStand",
+   "mesh": "ARGWtCaskStand",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.0,
-    0.0,
-    0.0
+    -2.08,
+    -0.62,
+    0.3
    ],
-   "yaw": 0.0,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "keel-beach/CaskShop"
   },
