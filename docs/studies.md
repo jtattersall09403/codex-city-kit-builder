@@ -41,8 +41,6 @@ For a room, a space or a hard corner that already stands in any form, make the s
 3. Give it to `google/nano-banana-3/edit` with "keep its camera, layout and large shapes, and show it finished at the highest level of modelled detail", then the materials, the things, the wear and the light by name, and what must not be there.
 4. Look in it for your own faults. What the study took over from a poor draft (a squared end, a boulder of a head) is yours to cure: name it under `leave`. A study is a guide to character and level of detail, never a list of objects to copy.
 
-The surest way, for a scene or a room that already stands in any form: draw it with the explorer, upload that picture and give it to `google/nano-banana-3/edit` with "keep its camera, layout and large shapes, and show it finished at the highest level of modelled detail", then the materials, the things and the light by name. Study and render then lie edge on edge, and what differs is the list of work. Look for your own faults in it too: what the study took over from a poor draft (a squared end, a boulder of a head) is yours to cure.
-
 ## Hold your render against it
 
 The owner has ruled this several times, last on 30 December 2026: the judging is "done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." It is done for every study, in every round, in this order:
