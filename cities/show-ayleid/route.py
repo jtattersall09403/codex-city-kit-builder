@@ -1,6 +1,6 @@
 """Sample the routes on both the made faces and their collision, in local metres.
 
-Run python cities/show-ayleid/route.py theatre or sculptor. This is a design check on the
+Run python cities/show-ayleid/route.py theatre, sculptor or bath. This is a design check on the
 kit sources. The final NIF walk and the game's placement of held goods are separate.
 """
 import argparse
@@ -42,7 +42,9 @@ def xyz(p):
 
 
 class Walk:
-    def __init__(self, rows, kind):
+    def __init__(self, rows, kind, water=()):
+        self.water = water
+        self.swims = {}
         self.kind = kind
         self.names = np.repeat([r["name"] for r in rows], [len(r[kind]) for r in rows])
         self.scene = walked._scene(np.concatenate([r[kind] for r in rows]))
@@ -51,7 +53,7 @@ class Walk:
         self.headroom = np.inf
         self.metres = 0.
 
-    def leg(self, name, start, end, width=WIDTH):
+    def leg(self, name, start, end, width=WIDTH, dry_above=None):
         """A ribbon at foot level. Heights guide rays to the right storey on a flight."""
         dx, dy, _ = np.subtract(end, start)
         length = math.hypot(dx, dy)
@@ -74,6 +76,8 @@ class Walk:
         feet = p.copy()
         feet[:, 2] += np.where(hit < 0, 0, .4-drop)
         levels = feet[:, 2].reshape(len(along), -1)
+        if dry_above is not None and levels.min() <= dry_above:
+            self.issues.append(f"{name}: wet tread at {xyz(feet[np.argmin(levels)])}")
         rise = np.abs(np.diff(levels, axis=0))
         self.rise = max(self.rise, rise.max())
         if rise.max() > STEP+.001:
@@ -101,6 +105,50 @@ class Walk:
         for a, b in zip(points, points[1:]):
             self.leg(name, a, b, width)
 
+    def swim(self, name, points, level, exits=(0, -1)):
+        """Test a swimmer from the last wet tread. Points give the bottom of
+        an upright metre-wide clearance, even when the swimmer dives prone.
+        Water must connect across every throat, including between hall outlines.
+        """
+        from shapely import Polygon, union_all
+        pools = union_all([Polygon(np.asarray(row["outline"])+row["at"][:2])
+                           for row in self.water if abs(row["at"][2]-level) < .001])
+        offsets = np.linspace(-WIDTH/2, WIDTH/2, math.ceil(WIDTH/PITCH)+1)
+        def across(delta):
+            return np.array([-delta[1], delta[0], 0])/np.linalg.norm(delta[:2])
+
+        for i in exits:
+            side = across(np.subtract(points[1 if i == 0 else -2], points[i]))
+            step = points[i]+offsets[:, None]*side
+            _, hit = walked._drop(self.scene, step, STEP+.001)
+            if (hit < 0).any():
+                self.issues.append(f"{name}: cannot reach wet step at {xyz(step[hit < 0][0])}")
+        for start, end in zip(points, points[1:]):
+            delta = np.subtract(end, start)
+            length = np.linalg.norm(delta)
+            self.swims[name] = self.swims.get(name, 0.)+length
+            side = across(delta)
+            centres = np.linspace(start, end, math.ceil(length/PITCH)+1)
+            feet = (centres[:, None]+offsets[None, :, None]*side).reshape(-1, 3)
+            strip = Polygon(feet[[0, len(offsets)-1, -1, -len(offsets)], :2])
+            if not pools.covers(strip):
+                gap = strip.difference(pools).representative_point()
+                self.issues.append(f"{name}: missing water at {xyz((gap.x, gap.y, level))}")
+            if feet[:, 2].max() >= level:
+                self.issues.append(f"{name}: swim above water at {xyz(feet[feet[:, 2].argmax()])}")
+            # Vertical rays detect slabs and fallen stones. Sweep a full
+            # cross-section along the dive as well, to catch vertical grilles.
+            heights = np.linspace(0, HEAD, math.ceil(HEAD/PITCH)+1)
+            section = (start+offsets[:, None, None]*side+heights[None, :, None]*[0, 0, 1]).reshape(-1, 3)
+            for origins, direction, limit in ((feet, [0, 0, 1], HEAD), (section, delta/length, length)):
+                r = self.scene.run(origins.astype("f4"), np.tile(direction, (len(origins), 1)).astype("f4"), output=1)
+                bad = (r["geomID"] >= 0) & (r["tfar"] < limit)
+                if bad.any():
+                    i = np.flatnonzero(bad)[0]
+                    point = origins[i]+np.multiply(direction, r["tfar"][i])
+                    self.issues.append(f"{name}: swim meets {self.names[r['primID'][i]]} at {xyz(point)}")
+                    break
+
     def door(self, d):
         """Approach from arrival to activation range with the leaf closed."""
         at = np.asarray(d["at"])
@@ -109,6 +157,9 @@ class Walk:
 
     def report(self):
         print(f"{self.kind}: {self.metres:.1f} m, highest step {self.rise:.3f} m, least headroom {self.headroom:.2f} m")
+        if self.swims:
+            detail = ", ".join(f"{name} {d:.1f}" for name, d in self.swims.items())
+            print(f"  {sum(self.swims.values()):.1f} m swimming ({detail})")
         for issue in dict.fromkeys(self.issues):
             print(" ", issue)
         return len(self.issues)
@@ -171,6 +222,45 @@ def sculptor(w, outside):
         w.path("lord's chest", [(25.5, 15, -1.5), (25.5, 17.52, -1.5), (29.52, 17.52, -1.5), (29.52, 18.5, -1.5)])
 
 
+def bath(w, outside):
+    from bath import LEVEL, Y0
+    if outside:
+        def rim(degrees, r=12.75, z=Y0+1):
+            a = math.radians(degrees)
+            return r*math.cos(a), r*math.sin(a), z
+        x0, y0 = ground.AT["bath"]
+        road = [(x, y, float(ground.ground(x0+x, y0+y)))
+                for x, y in np.linspace((3.4, -19.5), (0., -16.), 7)]
+        w.path("approach", road)
+        for a in (-90, 45):
+            w.path(f"stairs {a}", [rim(a, 16, Y0), rim(a, 15.37, Y0), rim(a, 13.45), rim(a)])
+        w.path("basin rim", [rim(a) for a in range(-90, 271, 3)])
+        w.path("altar", [rim(180), (-14.55, 0, Y0+1.02)])
+        w.path("porch", [rim(-45), rim(-45, 13.45), rim(-45, 15.37, .55), rim(-45, 16, .55)])
+        w.path("pool stair", [rim(-90), (0, -12, 1.5), (0, -10.05, .2)])
+        w.swim("open basin", [(0, -10.05, .4), (0, -9, -.2), (0, -2, -.8)], Y0+.8, exits=(0,))
+        return
+    w.path("robing stair", [(0, -.6, 0), (0, 1.5, 0), (0, 7.5, -3), (0, 9.25, -3)])
+    # Stop within reach of furniture at each end. Every ledge returns to
+    # its own submerged flight, including the last one beside the chest.
+    for name, x, y, left, right in (("robing", 0, 9.25, -5.85, 5.25),
+                                    ("warm", 0, 35.45, -5.93, 4.35),
+                                    ("cold", 18, 35.6, 15, 21),
+                                    ("sluice", 33, 35.55, 30.78, 36)):
+        lip, sign = (10.5, 1) if name == "robing" else (34.5, -1)
+        w.leg(name+" ledge", (left, y, -3), (right, y, -3), dry_above=LEVEL)
+        w.path(name+" climb", [(x, y, -3), (x, lip, -3), (x, lip+sign*1.85, -4.15)])
+    w.leg("Bather's Ring", (.12, 35.45, -3), (.12, 36.8, -3), dry_above=LEVEL)
+    w.leg("mistress's chest", (36, 35.55, -3), (36, 36.05, -3), dry_above=LEVEL)
+
+    w.swim("robing to warm", [(0, 12.35, -3.97), (0, 15, -5.5), (0, 19.5, -6.5), (0, 22, -8.0),
+                              (0, 24, -8.0), (0, 27, -6.5), (0, 31, -5.5), (0, 32.65, -3.97)], LEVEL)
+    w.swim("warm to cold", [(0, 32.65, -3.97), (0, 31.9, -4.8), (4.4, 31.9, -5.8),
+                            (6, 30, -6.5), (15, 30, -6.5), (18, 31, -5.5), (18, 32.65, -3.97)], LEVEL)
+    w.swim("cold to sluice", [(18, 32.65, -3.97), (18, 31, -5.5), (21, 30, -6.5), (30, 30, -6.5),
+                              (33, 31, -5.5), (33, 32.65, -3.97)], LEVEL)
+
+
 def fit(place):
     """Check the furniture tops against the made mesh and the held dimensions.
 
@@ -217,7 +307,7 @@ def fit(place):
     return len(bad)
 
 
-ROUTES = {"theatre": theatre, "sculptor": sculptor}
+ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath}
 
 
 def main(scene):
@@ -229,7 +319,7 @@ def main(scene):
         print(place.name)
         count += fit(place)
         for kind in ("drawn", "solid"):
-            walk = Walk(rows, kind)
+            walk = Walk(rows, kind, place.water)
             for d in place.doors:
                 walk.door(d)
             ROUTES[scene](walk, outside)

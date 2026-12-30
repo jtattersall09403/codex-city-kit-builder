@@ -24,9 +24,15 @@
     "triangles": 100000
   },
   {
+    "space": "WestSpring",
+    "made_by": "bath.py:outside",
+    "for": "Hold Q to dive between halls. Surface by the ledges and look for the bather’s ring.",
+    "triangles": 40000
+  },
+  {
     "space": "BathHalls",
     "made_by": "bath.py:inside",
-    "for": "A swimmer can climb onto the ledges between dives and search for the bather’s ring.",
+    "for": "Hold Q to dive between halls. Surface by the ledges and look for the bather’s ring.",
     "triangles": 100000
   },
   {

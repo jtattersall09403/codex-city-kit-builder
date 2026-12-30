@@ -24,6 +24,12 @@ class Look(Stage):
             sun.energy, sun.color = .35, (.55, .68, 1.)
         elif hour == "dusk":
             sun.energy, sun.color = 2.6, (1., .62, .38)
+            # Warm low horizon against the remaining blue overhead.
+            ramp = next(n for n in self.s.world.node_tree.nodes if n.type == 'VALTORGB')
+            stops = ramp.color_ramp.elements
+            stops[0].color = (1., .52, .23, 1.)
+            stops[1].color = (.09, .17, .38, 1.)
+            stops.new(.21).color = (.44, .27, .30, 1.)
         if inside:
             for o in [o for o in self.b.data.objects if o.type == "LIGHT"]:
                 self.b.data.objects.remove(o)
@@ -57,7 +63,18 @@ class Look(Stage):
             t.inputs[0].default_value = (.30, .42, .40, 1) if self.inside else (.10, .15, .12, 1)
             q.inputs["Roughness"].default_value = .03
             w, bp = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeBump")
-            w.inputs["Scale"].default_value, bp.inputs[0].default_value, bp.inputs[1].default_value = 1.3, .12, .2
+            # Ripples stay the same size on a small bath and the open marsh.
+            coords = n.new("ShaderNodeNewGeometry")
+            wind = n.new("ShaderNodeVectorMath")
+            wind.operation = 'MULTIPLY'
+            wind.inputs[1].default_value = (.82, 2.4, 1.)
+            l.new(coords.outputs["Position"], wind.inputs[0])
+            l.new(wind.outputs[0], w.inputs[0])
+            w.inputs["Detail"].default_value = 2.1
+            w.inputs["Scale"].default_value = 1.55
+            bp.inputs["Strength"].default_value = .14 if self.inside else .21
+            bp.inputs["Distance"].default_value = .051
+            l.new(bp.outputs[0], f.inputs["Normal"])
             l.new(w.outputs[0], bp.inputs["Height"])
             l.new(bp.outputs[0], q.inputs["Normal"])
             f.inputs["IOR"].default_value = 1.33

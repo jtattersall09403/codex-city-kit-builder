@@ -210,7 +210,19 @@ export async function open(element, baseUrl, sceneId, options = {}) {
     const v = (fast ? 5.4 : 2.7) * Math.min(1, n) / Math.max(n, 1e-6), steps = Math.max(1, Math.ceil(dt / .012)), h = dt / steps, wet = here.waters.find(w => w.userData.kind === 'marsh' || w.userData.kind === 'cave');
     for (let i = 0; i < steps; i++) {
       at.x += (-Math.sin(yaw) * f + Math.cos(yaw) * s) * v * h; at.y += (Math.cos(yaw) * f + Math.sin(yaw) * s) * v * h; for (let k = 0; k < 3; k++) { let hit = false; for (const z of [.76, 1.15, 1.5]) hit = here.solid.push(at, at.z + z, R) || hit; if (!hit) break; }
-      let z = under(at.x, at.y, at.z + STEP); if (wet) z = Math.max(z, wet.userData.z - 1.15); vz -= 16 * h; if (onFloor && z > at.z - STEP && vz <= 0) { at.z += clamp(z - at.z, -5 * h, 5 * h); vz = 0; if (Math.abs(z - at.z) < .02) at.z = z; } else { at.z += vz * h; onFloor = false; if (at.z <= z) { at.z = z; vz = 0; onFloor = true; } }
+      let z = under(at.x, at.y, at.z + STEP); if (wet) {
+        const surface = wet.userData.z - 1.15;
+        if (here.J.dive && at.z <= surface + .04 && z < surface) {
+          // Q dives. Release to float, without pulling the eye through a submerged lintel.
+          const up = !keys.has('KeyQ');
+          const next = clamp(at.z + (up ? 2.6 : -2.9) * h, z, surface);
+          if (!up || under(at.x, at.y, next + EYE + .10) < at.z + EYE) at.z = next;
+          vz = 0; onFloor = false;
+          continue;
+        }
+        z = Math.max(z, surface);
+      }
+      vz -= 16 * h; if (onFloor && z > at.z - STEP && vz <= 0) { at.z += clamp(z - at.z, -5 * h, 5 * h); vz = 0; if (Math.abs(z - at.z) < .02) at.z = z; } else { at.z += vz * h; onFloor = false; if (at.z <= z) { at.z = z; vz = 0; onFloor = true; } }
     }
     if (onFloor && at.distanceTo(safe) > .5) safe.copy(at); if (at.z < safe.z - 25) { at.copy(safe); vz = 0; onFloor = true; }
   }

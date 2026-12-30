@@ -14,7 +14,7 @@ sys.path.append(str(ground.HERE.parents[1]/"kits"/"core"))
 from furnish import check  # noqa: E402
 
 ROOMS = dict(theatre="KeystoneHall", sculptor="SculptorsCourt", bath="BathHalls", library="BookTunnels", gemin="VaultsOfGemin", arches="ArchHouse")
-SPACES = dict(sculptor=("ShaftFoot", "foot", "ring", "Rain jars and a bench for the carriers of silver."), theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
+SPACES = dict(bath=("WestSpring","spring","ring","The flower altar and its offerings on the west rim."), sculptor=("ShaftFoot", "foot", "ring", "Rain jars and a bench for the carriers of silver."), theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
 KIND = dict(theatre="temple", sculptor="works", bath="temple", library="store", gemin="temple", arches="home")
 GIVES = dict(theatre="a power from the last keystone; the lord's chest; the Enchanter's table", sculptor="the Sculptor's Knife; silver rods; the lord's chest", bath="the Bather's Ring on its hook; the bath-mistress's chest", library="spell tomes; the brothers' packs; the Fenlord's chest",
              gemin="the way itself, learned by touch; the Orma's chest", arches="two beds to let, elven things for sale, beer")
@@ -122,6 +122,8 @@ def record(scene, P, name, kind, outdoor=None, pieces=None):
         doors.append(dict(slot=d["slot"], base="ARG"+d["base"], kind="entry", leaves=1, partner=d["slot"][:-3] if d["slot"].endswith("/in") else d["slot"]+"/in", position=r4([*d["at"], t]), arrival=r4(a), clear=[1.4, 2.5], says=d["says"]))
     if doors:
         arrival = doors[0]["arrival"]
+    elif outdoor == "spring":
+        arrival = r4([hi[0]-.35, 0., lo[2], math.pi/2])
     elif outdoor == "stage":
         # Enter from the tiers, facing the screen. The centre has the upright.
         arrival = r4([(lo[0]+hi[0])/2, hi[1]-.9, lo[2], math.pi])
@@ -148,6 +150,10 @@ def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     d.mkdir(parents=True, exist_ok=True)
     shell, pieces = register(P, name)
     rec = record(scene, P, name, kind, outdoor, pieces)
+    if scene == "bath" and not outdoor:
+        # One connected cell. The water plane also passes through the dive tunnels.
+        rec["water"], = {w["level"] for w in rec["waters"]}
+        rec["dive"] = True
     if outdoor:
         rec["world"] = [round((ground.AT[scene][0])*70, 1), round(ground.AT[scene][1]*70, 1), 0.]
         z = next(z for z in P.zones if z["zone"] == outdoor)
@@ -162,6 +168,8 @@ def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     body = dict(room=name, kind=kind, about=SPACES[scene][3] if outdoor else rec["gives"], things=rows, left_free=P.free)
     if any(t["key"] == "AyBowlStand" for t in P.things):
         body["fixed"] = dict(ARGAyBowlStand="The basin, stem and foot form one piece of carved stone.")
+    if scene == "bath" and name == "BathHalls":
+        body.setdefault("fixed", {})["ARGAyWelkyndCup"] = "The fluted stone foot is mortared to the warm ledge beneath the ring hook."
     write(d/"furnish.json", body)
     return d
 
@@ -179,7 +187,7 @@ def main(want, plans=False):
         M = importlib.import_module(s)
         todo = [(M.inside(), ROOMS[s], KIND[s], "rooms", None)]
         if s in SPACES:
-            todo.append((M.outside(), SPACES[s][0], "ring" if s in ("theatre","sculptor") else "home", "outdoors", SPACES[s][1]))
+            todo.append((M.outside(), SPACES[s][0], "ring" if s in ("theatre","sculptor","bath") else "home", "outdoors", SPACES[s][1]))
         for P, name, kind, sort, out in todo:
             d = fold(s, P, name, kind, sort, out)
             print("==", name)

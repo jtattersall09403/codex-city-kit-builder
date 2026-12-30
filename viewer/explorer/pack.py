@@ -424,6 +424,8 @@ def room(city, shop, name, S):
     if b: lo, hi = np.maximum(lo, np.array(b['lo'])-.4), np.minimum(hi, np.array(b['hi'])+.4)
     R.extra.update(lo=lo.round(2).tolist(), hi=hi.round(2).tolist(), title=rec.get('title') or '', turn=rec.get('turn') or 0, ambient=rec.get('ambient'), fog=rec.get('fog'), arrival=rec.get('arrival')); R.rec = rec; R.extra['doors'] = []
     if rec.get('water') is not None: w = float(rec['water']); q = [(lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1])]; R.extra['water'] = [water(dict(outline=q, z=w, kind='cave', what='', colour=[.08, .12, .12]))]
+    if rec.get('dive') and rec.get('water') is not None:
+        R.extra['dive'] = True
     return R, n
 
 

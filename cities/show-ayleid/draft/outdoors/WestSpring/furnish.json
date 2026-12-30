@@ -1,0 +1,8 @@
+{"room": "WestSpring", "kind": "ring", "about": "The flower altar and its offerings on the west rim.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "restore", "piece": "ayleid AySpringFlower", "made": "AySpringFlower, tried The loose stones have no matching opening in the flower.", "fixed": "Stonework set into the floor", "role": "light", "put": {"fills": "restore-foot"}, "why": "The great Welkynd stone restores magic at a touch.", "owner": "free", "pose": [-15.88, 0.0, 1.5, 4.7124], "form": "ayleid-white:ARGAySpringFlower"},
+  {"id": "libation", "piece": "ayleid AyUrnBroken", "made": "AyUrnBroken, tried The drain jars have the same raised glaze and carved foot.", "fixed": "Stonework set into the floor", "role": "store", "put": {"fills": "libation-foot"}, "why": "The libation jar split in a flood.", "owner": "free", "pose": [-16.19, 2.3, 1.5, 0.0], "form": "ayleid-white:ARGAyUrnBroken"},
+  {"id": "offering", "piece": "ayleid AyPlinthPlain 0.6 0.6 0.95", "made": "AyPlinthPlain, tried The held pedestals carry Nordic carvings.", "fixed": "Stonework set into the floor", "role": "table", "put": {"fills": "offering-foot"}, "why": "A hand-high stone takes a gift.", "owner": "free", "pose": [-16.19, -2.3, 1.5, 4.7124], "form": "ayleid-white:ARGAyPlinthPlain"},
+  {"id": "offering-goods-0", "role": "goods", "put": {"on": "offering"}, "goods": "tools", "owner": "free", "amount": "few", "items": ["Skyrim.esm:063B45", "Skyrim.esm:05ACE3"], "why": "A red stone and a strip of silver, payment for a cure."}
+ ],
+ "left_free": [{"id": "touch", "at": "zone:spring", "why": "Kneel on the front stones to reach the flower."}]}

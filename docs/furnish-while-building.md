@@ -160,6 +160,10 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. Loose things a player can take are always the held ones.
 
+### Groups with a choice of loose goods
+
+Check every candidate before drawing a random subset. Compare the two horizontal spans in both orientations with the clear top and the third span with the underside of the next shelf. A deep bowl and a narrow beaker can share a word in the catalogue. Use their measured ids when packing a narrow press. Then check the selected group together on the placed piece. A top that takes each item separately can still be too small for the group.
+
 ## A piece you make
 
 A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.

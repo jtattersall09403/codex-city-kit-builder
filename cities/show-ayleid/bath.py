@@ -10,132 +10,275 @@ from halls import Halls, Place
 Y0 = .5
 
 
-def porch(P, x, y, z, turn, key="AyLeaf"):
-    """A stone hood over a stair: one bay square, finished on all sides. Its door looks along +y before it is turned."""
-    Q = Place("porch")
-    s = bays.B/2+.5
-    Q.put("AyWallDoor", lambda: bays.wall("door"), 0, s, 0, 0)
-    for t, a, b in ((math.pi/2, -s, 0), (-math.pi/2, s, 0), (math.pi, 0, -s)):
-        Q.put("AyWallArch0", lambda: bays.wall("arch"), a, b, 0, t)
-    for a, b, t in ((s-.25, s-.25, -math.pi/2+math.pi/2), (-s+.25, s-.25, math.pi/2), (-s+.25, -s+.25, math.pi), (s-.25, -s+.25, -math.pi/2)):
-        Q.put("AyPierOut", lambda: bays.pier("out"), a, b, 0, t)
-    Q.put("AyPorchRoof", porch_roof, 0, 0, 4.5)
-    Q.put("AyLeaf", W.leaf, 0, s-.3, .02)
-    P.add(Q, (x, y, z), turn)
-
-
-def porch_roof():
-    from lite.mesh import Mesh
-    from stock import TRIM, WHITE, slab
-    m = Mesh()
-    slab(m, TRIM, -2.3, -2.3, 2.3, 2.3, 0, .30, .05, row=bays.band("wells"), under=True)
-    slab(m, WHITE, -1.7, -1.7, 1.7, 1.7, .28, .62, .12)
-    slab(m, TRIM, -1.0, -1.0, 1.0, 1.0, .60, .95, .08, row=bays.band("script"))
-    m.solid((0, 0, .3), (4.6, 4.6, .6))
-    return m
-
-
 def outside():
+    import numpy as np
+    import bath_ay as B
+    import ward_ay as ward
+    from stock import COVER
+
     P = Place("Bath")
     for i in range(24):
-        k = "broken" if i in (3, 4, 15) else "whole"
-        P.put(f"AyRim{k.title()}{i % 2 if k == 'broken' else ''}", lambda k=k, i=i: W.rim(state=k, seed=i % 2), 0, 0, Y0, i*math.pi/12)
+        k = i%3+1 if i in (1,4,5,8,11,14,15,17,19,22) else 0
+        P.put(f"AyRimScale{k}", lambda k=k: B.coping(seed=k, weed=k>0), 0, 0, Y0, i*math.pi/12)
     n = 48
     P.water.append(dict(outline=[(12.3*math.cos(a), 12.3*math.sin(a)) for a in [i*math.tau/n for i in range(n)]], at=[0, 0, Y0+.80], what="the basin, brim-full"))
-    P.put("AySteps1", lambda: W.steps(3., 1.), 0, -13.62, Y0), P.put("AySteps1", lambda: W.steps(3., 1.), 9.63, 9.63, Y0, math.pi*.75)
-    P.put("AyAltarHeap", altar_stand, -14.6, 0, Y0, math.pi/2), P.put("AyAltar", W.altar, -14.9, 0, Y0+1.02, math.pi/2)
-    P.put("AyGreatStone", lambda: W.cluster(4, 1.5), -14.9, 0, Y0+2.0), P.light((-14.4, 0, Y0+2.9), (.7, .9, 1.), 260, 9, "the great welkynd stone")
+    # Stairs are inset into the lip, including the last wet step.
+    q = math.sqrt(.5)
+    P.put("AySteps1", B.flight, 0,-13.45,Y0)
+    P.put("AySteps1", B.flight, 13.45*q,13.45*q,Y0,math.pi*.75)
+    P.put("AyBathThreshold",B.threshold,0.,-15.37,Y0)
+    P.put("AyBathWetSteps", lambda: W.steps(2.6,1.5,.25,.1875,False),0,-11.94,0.,math.pi)
+    west_altar(P)
     g = bays.rng("bath")
-    for i, (x, y, h, lean) in enumerate(((-7, 5, 0, 1.6), (-3.4, 8.2, 3.2, .4), (1.8, 8.6, 0, .5), (6.4, 5.4, 0, -2.0), (8.4, -1.6, 2.2, .2), (5.0, -7, 0, 1.3), (-2.6, -8.4, 3.8, .9), (-8.2, -3.4, 0, -.6), (0, 1.2, 1.9, .9))):
-        P.put(f"AyBathColumn{i}", lambda h=h, i=i, lean=lean: W.column(6.6, .42, h and h+1.6, i, lean), x, y, -1.7, i*.9)
+    columns = [(-7.,5.,0.,1.6,.38),(-3.4,8.2,4.9,.8,.75),(1.8,8.6,0.,1.18,1.54),
+               (6.4,5.4,0.,-2.13,.43),(8.4,-1.6,4.,.72,.96),(5.,-6.2,0.,-2.46,.1),
+               (-3.4,-8.2,0.,1.95,.18),(-8.2,-3.4,0.,-1.72,1.24),(0.,1.2,3.55,.9,2.3),
+               (2.6,-8.8,3.86,-.85,2.9),(-5.1,.42,4.64,1.2,.29)]
+    for i,(x,y,h,lean,yaw) in enumerate(columns):
+        P.put(f"AyBathColumn{i}", lambda h=h, i=i, lean=lean: B.lily(7.45,.36,h,lean,3.,i),
+              x,y,-1.7,yaw)
     P.put("AyDrums3b", lambda: W.drums(3, .42, 6), 14.4, 6.6, .5, 1.1), P.put("AyDrums2", lambda: W.drums(2, .42, 8), -9.4, -15.2, .5, .4)
-    P.put("AySluice", W.sluice, 0, 15.2, Y0-.4, math.pi), P.put("AySiltGate", lambda: W.silt(-4, 0, 4, 6, lambda x, y: 1.4*math.exp(-((x/2.4)**2+((y-.6)/2.2)**2)), 4), 0, 15.3, Y0-.10)
-    porch(P, 11.4, -12.6, Y0-.02, -math.pi/2-.4)
-    for i in range(12):                                      # the ward-stakes in the sedge
-        a = i*math.tau/12+.25
-        r = 19+g.uniform(-1.2, 1.2)
-        x, y = r*math.cos(a), r*math.sin(a)
-        if y > -8 or x < 4:
-            P.put(f"AyStake{i % 4}", lambda i=i: W.stake(2.2+.25*(i % 4), i % 4, i % 4 != 3), x, y, float(ground.ground(440+x, y)), a+math.pi/2)
+    P.put("AySluice", W.sluice, 0, 15.2, Y0-.4, math.pi)
+    B.porch(P,18.6*q,-18.6*q,.55,math.pi/4)
+    P.put("AyHoodFlight", lambda: B.flight(2.4,.95),13.45*q,-13.45*q,.55,math.pi/4)
+    P.doors.append(dict(slot="ayleid/bath",base="AyLeaf",at=[16.9*q,-16.9*q,.55],
+                        turn=math.pi/4,to="BathHalls",says="down to the bath halls"))
+
+    ox,oy = ground.AT["bath"]
+    coords = np.arange(-35,36)*ground.STEP
+    field = ground.ground(ox+coords[:,None],oy+coords[None,:])
+
+    def soil(x,y):
+        u,v = x/ground.STEP+35,y/ground.STEP+35
+        i,j = int(u),int(v)
+        u,v = u-i,v-j
+        return float(field[i:i+2,j:j+2].T.ravel() @ [1-max(u,v),max(0.,u-v),max(0.,v-u),min(u,v)])
+
+    def dam(x,y):
+        crest = 1.77*math.exp(-((x/2.48)**2+((y-15.73)/2.53)**2))
+        torn = .114*math.sin(3*x-y)+.068*math.cos(1.73*x+2*y)
+        return soil(x,y)-.42+crest+torn
+    P.put("AySiltGate", lambda: ward.fan(-5,13.78,5,21.3,dam,4),0,0)
+    for j,(x,y) in enumerate(((-3.4,15.2),(-3.1,16.5),(-2.,17.9),(-.6,18.7),
+                               (1.6,18.4),(3.,16.7),(3.24,15.4),(.04,17.22))):
+        P.put(f"AyBankChips{j%4}", lambda j=j: ward.chips(j%4),x,y,max(soil(x,y),dam(x,y))-.04,j*.71)
+
+    def plant(key,kind,x,y,tall,wide):
+        x,y = round(x,2),round(y,2)
+        z = soil(x,y)
+        if z < .015 or (x>25 and -10.<y<13.):
+            return
+        if (y < -13 and -2.4 < x < 5.4) or abs(x-13)+abs(y+13)<5.:
+            return
+        if (abs(x)<4. and 13.5<y<22) or (x < -13 and x > -18 and abs(y)<3.4):
+            return
+        if x > 8 and y > 8 and y < 17 and abs(x-y)<3.4:
+            return
+        P.plants.append(dict(id=key,kind=kind,at=[x,y,round(z,3)],tall=round(tall,2),wide=wide))
+
+    def stake(x,y,k,angle):
+        P.put(f"AyWard{k}",lambda: ward.ward((2.32,2.15,1.83,2.42,1.65)[k],k!=4,k),
+              x,y,soil(x,y),angle)
+
+    for i in range(17):
+        a = i*math.tau/17+.25
+        r = 17.8+g.uniform(-1.,1.)
+        x,y = r*math.cos(a),r*math.sin(a)
+        if abs(x)<3.3 or (y< -7 and x>4) or (x < -13 and abs(y)<3.):
+            continue
+        stake(x,y,i%5,a+math.pi/2)
+    stake(-2.23,-15.41,3,-.34)
+    stake(2.56,-14.93,0,.32)
+    for i in range(225):
+        a,r = g.uniform(0,math.tau),g.uniform(14.1,22.)
+        kind,h,w = (("fern",.52,.96),("leafy",1.13,1.25),("leafy",.78,.92))[i%3]
+        plant(f"sedge-{i}",kind,r*math.cos(a),r*math.sin(a),h,w)
+    for i in range(575):
+        a,r = g.uniform(0,math.tau),g.uniform(25.,58.)
+        x,y = r*math.cos(a),r*math.sin(a)
+        kind,h,w = (("tree",12.8,8.),("slim",11.,5.5),("banana",9.,5.),
+                    ("tree",11.,7.),("tallpalm",17.,11.))[i%5]
+        plant(f"fen-{i}",kind,x,y,g.uniform(.73,1.)*h,w)
+
+    # The far bank fills the gap behind the sluice. Keep the space
+    # below the bridge clear to read the three openings against the sky.
+    for i in range(87):
+        x, y = g.uniform(-24.,30.),g.uniform(32.,45.)
+        kind,h,w = (("tree",12.8,8.),("banana",7.,4.),("slim",10.8,5.5),
+                    ("tallpalm",15.,10.),("tree",10.,6.))[i%5]
+        plant(f"north-{i}",kind,x,y,g.uniform(.77,1.)*h,w)
+
     for i in range(3):                                       # the causeway that lost its hall
-        P.put(f"AyCauseway{i}", lambda i=i: W.causeway(seed=i), 30+6.3*i, 6., .35)
-        for s in (-1, 1):
-            P.put(f"AyDrape{(i+(s > 0)) % 3+3}", lambda i=i, s=s: W.drape(8, (i+(s > 0)) % 3+3, (1., 3.6), 2.8), 30+6.3*i, 6+s*2.36, 5.95, 0 if s < 0 else math.pi)
-        for j in range(3):
-            x, y = 28+6.3*i+2.1*j, 6+g.uniform(-1., 1.)
-            P.plants.append(dict(id=f"wood-{i}{j}", kind="tree", at=[round(x, 2), round(y, 2), 6.1], tall=round(g.uniform(7, 10), 1), wide=5.))
-        P.plants.append(dict(id=f"wood-fern-{i}", kind="fern", at=[29.2+6.3*i, 5., 6.1], tall=.8, wide=1.))
-    P.put("AyRubble10", lambda: W.rubble(2.6, 18, 10, big=.8), 50.4, 6, -1.2)
-    P.doors.append(dict(slot="ayleid/bath", base="AyLeaf", at=[11.4, -12.6, Y0], turn=-math.pi/2-.4, to="BathHalls", says="down to the bath halls"))
+        cx = 30+6.3*i
+        key = f"AyBathCauseway{i}"
+        P.put(key,lambda i=i: B.drowned_arch(seed=i),cx,6.,.35)
+        for side in (-1,1):
+            k = (i+(side>0))%3
+            P.put(f"AyBankRoots{k}",lambda k=k: B.tangle(k),
+                  cx,6+side*2.11,5.94,0 if side<0 else math.pi)
+        # The actual vertices of the earthen tread set the root collars.
+        turf = np.unique(P.PIECES[key].merged()[COVER][0].reshape(-1,3),axis=0)
+        for j,(u,v,kind,h,w) in enumerate(((-2.3,-.3,"tree",11.,7.),(0.,.9,"tallpalm",14.,8.),
+                                          (2.1,-.9,"tree",9.,6.),(-1.5,.9,"banana",6.8,3.6),
+                                          (.83,-.3,"shrub",1.8,1.6),(-.69,-1.1,"fern",.88,1.6),
+                                          (1.51,.32,"leafy",1.4,1.6))):
+            loc = turf[np.linalg.norm(turf[:,:2]-(u,v),axis=1).argmin()]+(cx,6.,.35)
+            P.plants.append(dict(id=f"wood-{i}-{j}",kind=kind,at=loc.round(4).tolist(),
+                                 tall=round(h*g.uniform(.84,1.),2),wide=w))
+    P.put("AyRubble10",lambda: W.rubble(2.6,18,10,big=.8),50.4,6,-1.36)
     return P
 
 
-def altar_stand():
-    from lite.mesh import Mesh
-    from stock import TRIM, slab
-    m = Mesh()
-    slab(m, TRIM, -2.4, -1.5, 2.4, 1.6, -.6, 1.02, .04, row=bays.band("wells"))
-    m.solid((0, .05, .2), (4.8, 3.1, 1.64))
-    return m
+def west_altar(P):
+    """The smooth front of the apron stays clear for hands reaching the stone."""
+    import spring_ay
+    z = Y0+1.
+    P.put("AyAltarApron", spring_ay.apron, -15.12, 0, Y0, -math.pi/2)
+    P.zones.append(dict(zone="spring",lo=[-16.99,-2.98,z],hi=[-13.25,2.98,z+5.]))
+    P.thing("restore", "AySpringFlower", spring_ay.flower, -15.88, 0, z, -math.pi/2,
+            role="light",size=(2.7,1.55,2.48),why="The great Welkynd stone restores magic at a touch.",
+            tried="The loose stones have no matching opening in the flower.")
+    P.light((-15.42,0,z+1.88), (.34,.81,1.), 265, 8, "great stone above the spring")
+    P.thing("libation", "AyUrnBroken", lambda: sets.urn(1,True), -16.19,2.3,z,
+            role="store",size=(.7,.7,1.),why="The libation jar split in a flood.",
+            tried="The drain jars have the same raised glaze and carved foot.")
+    P.thing("offering", "AyPlinthPlain", lambda: W.plinth(.7,.95), -16.19,-2.3,z,-math.pi/2,
+            top=(.6,.6,.95),size=(.86,.86,.95),why="A hand-high stone takes a gift.",
+            tried="The held pedestals carry Nordic carvings.")
+    P.goods("offering", [sets.GARNET,sets.SILVER],
+            "A red stone and a strip of silver, payment for a cure.","tools","few")
+    P.free.append(dict(id="touch", at="zone:spring",why="Kneel on the front stones to reach the flower."))
 
 
 LEVEL = -3.35
 
 
 def inside():
-    h = Halls("BathHalls", mix=dict(plain=4, arch=4, niche=.8, broken=.5), seed=11, ceilings=dict(coffer=10, broken=.8))
-    h.room(0, 0, 1, 1, name="stair head").stair(0, 1, "s", -1.5), h.stair(0, 2, "s", -3.)
-    h.room(-2, 3, 5, 1, -3., 6., name="robing gallery").room(-2, 4, 5, 3, -7.5, 10.5)
-    h.hall(0, 7, 1, 2, -9.)
-    h.room(-2, 9, 5, 3, -7.5, 10.5).room(-2, 12, 5, 1, -3., 6., name="warm hall ledge")
-    h.hall(3, 10, 1, 1, -9.), h.hall(4, 10, 1, 1, -9.)
-    h.room(5, 9, 3, 3, -7.5, 10.5).room(5, 12, 3, 1, -3., 6., name="sluice ledge")
-    h.open((0, 2), (0, 3), "door"), h.open((0, 6), (0, 7), "wide"), h.open((0, 8), (0, 9), "wide"), h.open((2, 10), (3, 10), "wide"), h.open((4, 10), (5, 10), "wide")
+    import bathhall_ay as B
+    import reach_ay
+    pi = math.pi
+    h = Halls("BathHalls", mix=dict(plain=4, arch=4, niche=.8, broken=.5), seed=11, ceilings=dict(coffer=10, broken=.55))
+    h.room(0, 0, 1, 1, name="stair head").stair(0, 1, "s", -1.5)
+    h.stair(0, 2, "s", -3.)
     h.wall((0, 0), "s", "door")
-    for i in range(-2, 3):
-        h.wall((i, 12), "n", ("niche", "arch", "niche", "arch", "niche")[i+2])
-    h.wall((-2, 3), "w", "niche"), h.wall((2, 3), "e", "arch"), h.wall((-1, 3), "s", "arch"), h.wall((1, 3), "s", "niche"), h.wall((2, 3), "s", "arch"), h.wall((-2, 3), "s", "plain")
-    h.wall((7, 10), "e", ("AySluiceBay", sluice_bay))
-    h.set(0, 5, ceil="broken"), h.set(0, 10, ceil="open"), h.set(6, 10, ceil="broken")
-    for c, s, *a in (((0, 0), "e"), ((-2, 3), "w"), ((2, 3), "e"), ((-2, 12), "w"), ((2, 12), "e"), ((5, 12), "w"), ((7, 12), "e")):
-        h.lamp(c, s, along=.75)
+    h.open((0, 2), (0, 3), "door")
+    h.lamp((0, 0), "e", along=.75, watts=57.)
+
+    def water(x, y, xx, yy, name):
+        h.water.append(dict(outline=[(x, y), (xx, y), (xx, yy), (x, yy)], at=[0, 0, LEVEL], what=name))
+
+    for i, j, n, name in ((0, 5, 5, "robing gallery"), (0, 10, 5, "warm hall ledge"), (6, 10, 3, "cold hall ledge"), (11, 10, 3, "sluice ledge")):
+        x, y = i*3, j*3
+        row = 3 if j == 5 else 12
+        side = "s" if j == 5 else "n"
+        angle = 0 if j == 5 else pi
+        lip = 10.5 if j == 5 else 34.5
+        h.room(i-n//2, j-1, n, 3, -7.5, 9.)
+        h.room(i-n//2, row, n, 1, -3., 4.5, name=name)
+        water(x-n*1.5, y-4.5, x+n*1.5, y+4.5, name.split()[0]+" pool")
+        h.put("AyBathFlight", B.flight, x, lip, -3., angle)
+        for k in range(-n//2+1, n//2+1):
+            if k:
+                h.wall((i+k, row), side, "arch" if abs(k)==1 else "plain")
+                h.put(f"AyCrust{k%3}", lambda v=k%3:B.scallops(v), x+3*k, lip, -3., angle)
+            if k and k<n//2:
+                h.put("AyLedgeLily", lambda:W.column(9., .28), 3.72 if name.startswith("warm") and k==1 else x+3*k+1.5, lip, -7.5)
+        if j==10:
+            h.wall((i, row), "n", "plain")
+        gx = i+(j==10 and i==0)
+        gy = j+int(name.startswith("warm"))
+        h.set(gx, gy, ceil="none")
+        h.put("AyLightWheel", B.grille, gx*3, gy*3, 1.5, angle)
+        tint = (1., .95, .54) if name.startswith("warm") else (.67, 1., .82)
+        h.light((gx*3-.13, gy*3+.25, 3.36), tint, 3600, 10.6, "day through bronze leaves", True, 1.2)
+        if name.startswith("warm"):
+            h.light((3., 33.38, 1.22), (.89, 1., .5), 458, 6.7, "day reflected from the broken well")
+    # Each high opening tapers into a three metre dive under the next ceiling.
+    h.hall(0, 7, 1, 1, -9., 7.5).hall(0, 8, 1, 1, -9.)
+    h.set(0, 8, ceil="coffer")
+    h.put("AyBathMouth", B.throat, 0, 19.5, -7.5, pi)
+    h.open((0, 8), (0, 9), "wide")
+    h.put("AyLedge", bays.ledge, 0, 25.5, -9., pi)
+    h.lamp((0, 7), "w", along=.51, z=5.5, watts=52.)
+    water(-1.5, 19.5, 1.5, 25.5, "beneath the robing arch")
+    for i, name in ((3, "warm"), (8, "cold")):
+        h.hall(i, 10, 1, 1, -9., 7.5).hall(i+1, 10, 1, 1, -9.)
+        h.put("AyBathMouth", B.throat, i*3-1.5, 30, -7.5, pi/2)
+        h.open((i+1, 10), (i+2, 10), "wide")
+        h.put("AyLedge", bays.ledge, i*3+4.5, 30, -9., pi/2)
+        h.lamp((i, 10), "s", along=-.46, z=5.52, watts=62.)
+        water(i*3-1.5, 28.5, i*3+4.5, 31.5, "beneath the "+name+" arch")
+    h.wall((12, 10), "e", ("AySluiceBay", B.sluice_bay))
+    for c, s in (((-2, 3), "w"), ((2, 3), "e"), ((-2, 12), "w"), ((2, 12), "e"), ((5, 12), "w"), ((7, 12), "e"), ((10, 12), "w"), ((12, 12), "e")):
+        h.wall(c, s, "plain")
+    h.lamp((-2, 3), "w", along=.85, watts=75.)
+    h.lamp((7, 12), "e", along=.58, watts=60.)
+    h.lamp((12, 12), "e", along=-.71, watts=54.)
     h.finish()
+    h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))
-    box = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
-    for o, w in ((box(-7.5, 10.5, 7.5, 19.5), "robing hall"), (box(-7.5, 25.5, 7.5, 34.5), "warm hall"), (box(13.5, 25.5, 22.5, 34.5), "sluice chamber")):
-        h.water.append(dict(outline=o, at=[0, 0, LEVEL], what=w))
-    for x, y in ((-4, 13.), (4, 17.), (0, 21.6), (-4.4, 28), (4, 31), (0, 25.6), (10.5, 30), (16, 28), (20, 32)):
-        h.put(f"AyCluster{(int(x)+9) % 3}", lambda x=x: W.cluster((int(x)+9) % 3, 1.3), x, y, -7.5 if not (abs(x) < 2 and 19 < y < 25 or 8 < x < 13) else -9.)
-        h.light((x, y, -6.2), (.45, .95, .85), 120, 7, "crystal under the water")
-    h.light((0, 30, 4.9), (.80, .95, .9), 2600, 13, "day through the fallen roof", True, .7)
-    for i, (x, y, b, l) in enumerate(((-3.2, 15.2, 0, .5), (3.2, 15.2, 6.4, .7), (-3.2, 29.4, 5.2, -.6), (3.2, 29.4, 0, -.4))):
-        h.put(f"AyDeepColumn{i}", lambda b=b, i=i, l=l: W.column(10.5, .40, b, i, l), x, y, -7.5, i)
-    for i, (x, y, t) in enumerate(((-5.4, 7.86, 0), (3., 7.86, 0), (-1.5, 37.1, math.pi), (4.6, 37.1, math.pi))):
-        h.thing(f"bench-{i}", "AyBench", W.bench, x, y, -3., t, role="seat", size=(1.6, .46, .44), why="where bathers left their robes" if i < 2 else "where they lay down hot from the water", tried="held benches are timber", top=(1.4, .4, .44) if i in (0, 2) else None)
-    h.goods("bench-0", ["Skyrim.esm:06C1D8", "Skyrim.esm:0319E3"], "a drowned visitor's clothes, folded, and his cup", "household", "few")
-    h.goods("bench-2", ["ccBGSSSE037-Curios.esl:00081E", "ArgonianLakeHouse.esl:00000C"], "a cake of soap gone hard and an oil bowl", "household", "few")
-    h.thing("oil-press", "AyCabinet", W.cabinet, 6.9, 9.9, -3., math.pi/2, role="store", top=(1.5, .4, .62), size=(1.8, .55, 2.1), why="oils and combs by the shelf", tried="held shelves are timber")
-    h.goods("oil-press", ["ArgonianLakeHouse.esl:00000B", "ArgonianLakeHouse.esl:00000C", "King of the Murkmire.esp:080CB0"], "beakers, bowls and a lump of scented resin", "household", "some")
-    h.thing("mistress", "AyCoffer", W.coffer, 21.4, 36.9, -3., math.pi, role="container", size=(1.2, .7, .75), why="the bath-mistress's chest: oils, rings and elven silver", tried="held ayleid reliquary: a record only")
-    h.thing("slab", "AyTable2", W.table, -5.2, 36.7, -3., 0, top=(1.9, .8, .86), size=(2., .9, .86), why="the slab for rubbing down", tried="stone tables of the game are Nordic")
-    h.goods("slab", ["Skyrim.esm:034CD6", "ArgonianLakeHouse.esl:00000C"], "linen that has not quite rotted, an oil bowl", "household", "some")
-    h.thing("sluice-seat", "AyBench", W.bench, 15.4, 37.1, -3., math.pi, role="seat", size=(1.6, .46, .44), why="the gate-keeper's seat", tried="held benches are timber")
-    h.goods({"against": "n", "in": "zone:sluice ledge", "along": .5}, ["Skyrim.esm:05ACE3", "Skyrim.esm:0319E3"], "what the floods brought and left", "stores", "some", wide=1.4)
-    h.goods({"against": "n", "in": "zone:warm hall ledge", "along": .36}, ["Skyrim.esm:034CD6", "ArgonianLakeHouse.esl:00000B"], "washed up along the ledge", "stores", "few", wide=1.2)
-    sets.dress(h, "robing gallery", "bath", .8), sets.dress(h, "warm hall ledge", "bath", .8), sets.dress(h, "sluice ledge", "bath", .9)
-    h.free += [dict(id="g", at="zone:robing gallery", why="a swimmer hauls out here and needs the floor"), dict(id="w", at="zone:warm hall ledge", why="the way along the ledge")]
-    return h
+    for k, (x, y, z) in enumerate(((-4, 13., -7.5), (4, 17., -7.5), (-.99, 21.45, -9.), (-4.4, 28, -7.5), (3, 32, -7.5),
+                                (9.5, 30.97, -9.), (16, 28, -7.5), (20, 32, -7.5), (24.55, 29, -9.), (32, 28, -7.5), (35, 32, -7.5))):
+        h.put(f"AyPoolCrystal{k%3}", lambda v=k%3: W.cluster(v, 1.3), x, y, z)
+        h.light((x, y, z+.8), (.35, .89, .98), 195 if z==-9. else 115, 6.6, "crystal under the water")
+    for k, (x, y, b, l) in enumerate(((-4.4, 15, 0, 0), (3.8, 15., 6.4, .7), (-4.35, 30.1, 0, 0), (4.5, 26.9, 4.3, -.4),
+                                 (15.8, 32.7, 5.7, -.5), (34.9, 27, 0, 0))):
+        h.put(f"AyBathPier{k}", lambda b=b, k=k, l=l: W.column(9., .35, b, k, l), x, y, -7.5, k)
+    for k, (x, y) in enumerate(((-5., 18.), (5., 27.3), (15., 27.), (34., 33.))):
+        h.put(f"AyBathFall{k}", lambda k=k:W.rubble(1.26, 13, k), x, y, -7.5)
+
+    soap, wax = "ccBGSSSE037-Curios.esl:00081E", "ccBGSSSE037-Curios.esl:000827"
+    shell = "King of the Murkmire.esp:0B7A9B"
+    def place(id, word, x, y, why, items=(), turn=pi):
+        key, make, _, role, top, size, tried = sets.PIECES[word]
+        h.thing(id, key, make, x, y, -3., turn, role=role, top=top, size=size, why=why, tried=tried)
+        if items:
+            h.goods(id, list(items), why, "stores" if word=="press" else "household", "some")
+        if word=="lamp":
+            h.light((x, y, -1.37), (.61, .85, 1.), 65, 5.8, "welkynd stand")
+
+    place("change", "seat", -5.85, 8.08, "sit down to unlace sandals", turn=0.)
+    place("sandals", "bench", -2.9, 8.08, "a stiffened strap and tin cup left on a seat", (sets.STRAPS, sets.CUP), 0.)
+    place("oil-press", "press", 7.31, 9.08, "oil beakers, hard soap and wax", (sets.BEAKER, soap, wax), pi/2)
+    place("robes", "table", 3., 8.23, "unrolled linen and a basin for pins", (sets.LINEN, sets.BOWL, sets.GARNET), 0.)
+    place("entry-jar", "urn", 5.63, 8.21, "fresh water for rinsing the feet", turn=0.)
+    place("entry-lamp", "lamp", 5.76, 9.89, "the last light before the water", turn=0.)
+    for x in (-6., -5.45, -3.17):
+        h.put("AyBathPeg", lambda:B.hook(False), x, 7.52, -1.31)
+
+    place("slab", "table", -5.93, 36.7, "slab for rubbing down with linen, oil and soap", (sets.LINEN, sets.BOWL, soap))
+    place("warm-press", "press", -3., 37.34, "the perfumer's shelf of shells, oil cups and wax", (sets.BEAKER, shell, wax))
+    place("heat", "lamp", -4.43, 36.91, "a crystal over the slab")
+    h.thing("ring-seat", "AyBathSeat", B.rest, 2.84, 36.93, -3., pi, role="seat", size=(1.6, .53, 1.08), why="sit below the hook while the oils dry", tried="held benches are timber")
+    h.put("AyRingHook", B.hook, 1., 37.49, -1.5, pi)
+    h.thing("night-light", "AyWelkyndCup", B.cup, .91, 36.34, -3., pi, role="light", size=(.54, .54, .88), why="a low crystal picks out the Bather's Ring", tried="held standing lamps are tall iron")
+    h.light((.75, 36.02, -2.35), (.29, .73, 1.), 60, 4.25, "welkynd in a flower cup")
+    for k, (x, y, s) in enumerate(((6.48, 35.5, 1.23), (5.66, 35.19, .92), (5., 35.63, .69))):
+        h.thing("oil-"+str(k), "AyBathOil"+str(k), lambda s=s:B.oil_jar(s), x, y, -3., pi, role="dressing", size=(.86*s, .86*s, .8*s),
+                why = "three graduated vessels for scenting the hot pool", tried="held clay urns lack silver lips")
+    place("cool", "seat", 15., 36.96, "rest between immersions")
+    place("cold-press", "press", 21., 37.32, "cups for cold water and a rinsing shell", (sets.CUP, shell, sets.BEAKER))
+    place("cold-bowl", "bowl", 18.96, 36.75, "rinse the face after the plunge")
+    place("cold-jar", "urn", 16.21, 36.77, "last stoppered vessel of cold water")
+    place("shards", "shard", 21.71, 35.51, "a jar burst in a flood")
+    place("mistress", "chest", 36., 36.88, "the bath-mistress's chest of oils, rings and elven silver")
+    place("keeper", "seat", 30., 36.92, "the gate keeper's seat")
+    place("valves", "table", 33., 36.72, "a last payment and the keeper's cup", (sets.SILVER, sets.MOON, sets.CUP, sets.GARNET))
+    place("gate-jar", "urn", 34.8, 36.82, "silt washed up in the mistress's last jar")
+    place("gate-lamp", "lamp", 30., 35.11, "the mark for a swimmer coming out by the gate")
+    for zone in ("robing gallery", "warm hall ledge", "cold hall ledge", "sluice ledge"):
+        h.free.append(dict(id=zone.split()[0], at="zone:"+zone, why="a swimmer hauls out here and needs the floor along the rim"))
+    for side in ("w", "e"):
+        h.free.append(dict(id="landing-"+side, at="zone:stair head", wall=side, why="the door opens onto the landing and the first descending step must remain in view"))
+    return reach_ay.fit(h)
 
 
-def sluice_bay():
-    m = bays.wall("plain", 1)
-    m.add(W.sluice(.1), (0, .32, 3.2))
-    m.add(W.silt(-3, 0, 3, 3, lambda x, y: 1.1*math.exp(-((x/1.3)**2+(y/1.1)**2)), 5), (0, .1, 0))
-    return m
-
-
-VIEWS = dict(outside={"over the basin": ((3.4, -19.5, 4.6), (-1.5, 3, 1.2), 20), "at the altar": ((-9.2, -10.6, 3.2), (-14.2, .6, 2.6), 26), "the wood on arches": ((22, -9, 2.0), (38, 6, 4.4), 24), "under the last arch": ((49.5, -3.5, 1.7), (32, 6.6, 3.2), 24), "the silted gate": ((-7.5, 22.5, 2.2), (1.5, 14.5, 2.2), 26)},
-             inside={"from the gallery": ((-5.6, 8.4, -1.35), (3, 19, -4.2), 14), "across the warm hall": ((5.6, 25.9, -2.5), (-3, 36.6, -2.4), 14), "on the warm ledge": ((6.6, 35.1, -1.35), (-5, 36.4, -2.1), 17), "the sluice": ((14.3, 35.1, -1.3), (21.6, 30, -4.2), 14)})
+VIEWS = dict(outside={"over the basin": ((2.35, -18.4, 3.6), (-1.1, 0, 2.05), 18), "at the altar": ((-8.1, -9.85, 3.15), (-14.2, .6, 2.6), 26), "under the hood": ((6.8,-10.43,3.15),(12.7,-12.5,2.5),16), "the wood on arches": ((33, -7, 1.85), (36, 6, 5.), 19), "the silted gate": ((-7.5, 22.5, 2.2), (1.5, 14.5, 2.2), 26)},
+             inside={"from the gallery": ((-3.25, 9.28, -1.35), (2.4, 10.97, -2.39), 15),
+                     "across the warm hall": ((.12, 28.28, -2.98), (3.94, 33.51, -1.68), 17, -1.55),
+                     "on the warm ledge": ((-1.22, 34.97, -1.42), (2.74, 36.98, -1.99), 19, -1.25),
+                     "the cold bath": ((14.83, 27.29, -2.59), (18.45, 34., -2.16), 16),
+                     "the sluice": ((30.64, 29.92, -2.74), (34., 35.5, -1.83), 17)})
 HOUR = "dusk"
 EXPOSURE = dict(outside=.4, inside=1.35)

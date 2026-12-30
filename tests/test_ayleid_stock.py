@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -89,3 +89,33 @@ def test_light_crowd_limits_spill(kit):
     assert not reach_ay.crowd(lamps)
     assert not list(reach_ay.reaching(hall))
     assert all(1. <= q["radius"] <= 6.5 for q in lamps)
+
+
+def test_offering_apron_and_crystal_socket(kit):
+    stock, _ = kit
+    import spring_ay
+    for rise, width in ((1.,6.),(.6,4.5)):
+        apron = spring_ay.apron(width=width, rise=rise)
+        np.testing.assert_allclose(apron.bounds()[1], (width/2,1.9,rise))
+    for height,point in ((1.02,1.25),(.82,.9)):
+        flower = spring_ay.flower(height=height,point=point)
+        tip = flower.merged()[stock.WELK][0].reshape(-1,3)[:,2].max()
+        assert tip == pytest.approx(height+.21+point)
+        assert flower.bounds()[0][2] == pytest.approx(0.)
+
+
+def test_loose_goods_fit_their_stated_bearing(kit):
+    import json
+    root = Path(__file__).resolve().parents[1]
+    held = json.loads((root/"kits/core/furnish/held.json").read_text())["things"]
+    import sets
+    for name, group in sets.SETS.items():
+        for key, items, _, _ in group:
+            if not items:
+                continue
+            top = sets.PIECES[key][4]
+            for item in items:
+                x, y, z = held[item]["size"]
+                assert all(a <= b for a,b in zip(sorted((x,y)),sorted(top[:2]))), (name,key,item)
+                if key == "press":
+                    assert z <= .385, (name,item)

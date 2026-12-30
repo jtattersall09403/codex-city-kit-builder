@@ -50,6 +50,9 @@ def sculptor(x, y, h):
 def bath(x, y, h):
     r = np.hypot(x, y)
     h = h+(.55-h)*(1-ease(15, 30, r))
+    # A wooded bar behind the open water. Preserve the channel under the arches.
+    bar = ease(23,32,y)*(1-ease(45,54,y))*(1-ease(27,36,np.abs(x-3)))
+    h += bar*(.79+.23*np.cos(x*.22+y*.35)+.19*np.sin(x*.11-y*.5)-h)
     return np.where(r < 12.4, -1.7, np.where((x > 26) & (np.abs(y-6) < 6), np.minimum(h, -1.3), h))
 
 

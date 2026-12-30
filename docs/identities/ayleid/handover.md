@@ -1,8 +1,8 @@
 # Ayleid lane, PR 26
 
-Work on `kits/id-ayleid`. The theatre and sculptor are built, furnished and checked in isolation. The theatre also has a browser walk. See work.md for the comparison rounds. Both need the joint export and the single fresh reading. Use `evidence.py SCENE --register` on the assembled draft for each selected review set.
+Work on `kits/id-ayleid`. The theatre, sculptor and bath are built, furnished and checked in isolation. The theatre also has a browser walk. See work.md for the comparison rounds. All three need the joint export and the single fresh reading. Use `evidence.py SCENE --register` on the assembled draft for each selected review set.
 
-Continue with bath, library, Gemin and arches, in order. For each, read orders and lead comments, make the two studies, look at the inherited work and bring it through the same rounds. The final joint draft replaces the isolated trial under work/scratch. Run the full checks, reader, cures, export and explorer in the brief. Do not merge into main.
+Continue with library, Gemin and arches, in order. For each, read orders and lead comments, make the two studies, look at the inherited work and bring it through the same rounds. The final joint draft replaces the isolated trial under work/scratch. Run the full checks, reader, cures, export and explorer in the brief. Do not merge into main.
 
 ## Earlier builder’s notes at takeover
 

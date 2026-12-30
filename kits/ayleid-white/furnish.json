@@ -136,7 +136,7 @@
         "piece": "bench",
         "items": [
           "Skyrim.esm:034CD6",
-          "King of the Murkmire.esp:080CB0"
+          "King of the Murkmire.esp:0A3262"
         ],
         "goods": "household",
         "why": "a bather's place"
@@ -144,8 +144,8 @@
       {
         "piece": "bowl",
         "items": [
-          "King of the Murkmire.esp:080CB0",
-          "ArgonianLakeHouse.esl:00000C"
+          "King of the Murkmire.esp:0A3262",
+          "ccBGSSSE037-Curios.esl:00081E"
         ],
         "goods": "household",
         "why": "scented resin for the water"
@@ -167,8 +167,8 @@
         "items": [
           "Skyrim.esm:034CD6",
           "ArgonianLakeHouse.esl:00000B",
-          "King of the Murkmire.esp:080CB0",
-          "ArgonianLakeHouse.esl:00000C"
+          "King of the Murkmire.esp:0A3262",
+          "ccBGSSSE037-Curios.esl:00081E"
         ],
         "goods": "household",
         "why": "towels, oils and combs"
@@ -275,7 +275,7 @@
         "items": [
           "Skyrim.esm:0319E3",
           "Skyrim.esm:01D4EC",
-          "ArgonianLakeHouse.esl:000009"
+          "King of the Murkmire.esp:005C40"
         ],
         "goods": "household",
         "why": "looters eat here"
@@ -386,6 +386,21 @@
           "group": "camp",
           "share": 0.3,
           "habit": "Keep the fork open. Leave a searched box against the return."
+        },
+        "warm ledge": {
+          "group": "bath",
+          "share": 0.65,
+          "habit": "Set a seat near the hook and three jars by the last dry pier."
+        },
+        "cold ledge": {
+          "group": "bath",
+          "share": 0.45,
+          "habit": "Keep the step clear and reserve a pan for salt."
+        },
+        "spring": {
+          "group": "shrine",
+          "share": 0.35,
+          "habit": "Face the flower towards the water. Lay silver on a separate plinth."
         }
       }
     }
