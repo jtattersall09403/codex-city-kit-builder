@@ -76,7 +76,6 @@ def build():
         for j in range(3):
             b_ = a+j*TAU/3+.5
             sc.put("DrumSeat", L_.drum(P, .20, .34, 3) if i+j == 0 else None, (x+.80*math.cos(b_), y+.80*math.sin(b_), RAFT), b_, "a drum of bound reed to sit on")
-        sc.put("GuestCups", cups(P) if i == 0 else None, (x, y, RAFT+.44), a, "cups and a jug left on the table")
     sc.put("PaddlesInn", F.paddles(P, 3, 2), spin(look) @ np.array([L["r"]+.30, 1.55, 0])+[0, 0, RAFT], look+TAU/4, "paddles by the door")
     sc.put("Logs", logs(P), (-6.6, -20.2, g_(sc, -6.6, -20.2)-.05), .25, "logs roped on the bank")
     k, S = F.counter(P, 2.2, .62, .90, 6)
@@ -170,14 +169,6 @@ def inn_sign(P):
     for z in (.10, .33):
         cover.bundle(m, [c+W.spin(q)*.236+Z*z for q in np.linspace(0, TAU, 17)], .012, P.fibre, tie=.4, sides=5, rope=0, col=(.30, .52, .50))
     m.solid((0, 0, 1.75), (.18, .18, 3.5))
-    return m
-
-
-def cups(P):
-    m = mesh.Mesh()
-    m.add(wares.jar(P.goods, "ware1", .27, .10, seed=4), (.02, .06, 0), .4)
-    for i, (x, y) in enumerate(((.26, -.05), (-.18, .22), (-.12, -.24), (.17, .26))):
-        m.lathe(P.earth, (x, y, 0), [(.026, 0), (.038, .02), (.042, .085), (.036, .085), (.030, .02), (0, .015)], n=9, col=((1., .6, .42), (.55, .62, .55))[i % 2])
     return m
 
 
@@ -294,16 +285,17 @@ def lantern_room():
     r.stores(P, .02, 4.02, 3, 5)
     r.stores(P, 4.80, 3.95, 6, 5)
     r.stores(P, 1.12, 4.05, 8, 4)
+    for i, (q, d, t, w_, d_) in enumerate(((.95, 2.6, .4, 1.5, 1.0), (2.2, 2.7, 2.3, 1.4, .9))):
+        W.torn_mat(m, P, (d*math.cos(q), d*math.sin(q)), t, w_, d_, .020+.004*i, 23+i, (.8, .6, .7, .65)[i])
     r.litter(P, 150, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 4.1*math.sqrt(g.uniform(.12, 1))), 6, .4)
     k_, S = F.counter(P, 1.9, .58, .90, 6)
     r.add((k_, S), spin(4.08) @ np.array([3.25, 0, 0]), 4.08-TAU/4, id="counter")
     for i, (q, d) in enumerate(((.55, 2.35), (2.55, 2.05))):
         r.add(F.low_table(P, w=.92, h=.36, seed=i, round=True), spin(q) @ np.array([d, 0, 0]), 0., id=f"table{i+1}")
-    r.laid("table1", P, "meal", .62, 1)
-    r.laid("table2", P, "scholar", .62, 2)
-    r.laid("counter", P, "trade", .45, 3)
-    p_, a_ = L_.wall(T, 4.08, 1.95, .14)
-    m.add(TH.gourds(P, 1.9, 4), p_, a_)
+    p_, a_ = L_.wall(T, 4.08, 1.95, .16)
+    r.add(F.hung_shelf(P, 1.9, .28, .75, 2, .40, 4), (p_[0], p_[1], 2.55), a_, id="bar")
+    r.goods("bar0", dict(on="bar.tier0"), "for sale", ITEMS["inn"], "cups, jugs and bowls, to hand", "full")
+    r.goods("bar1", dict(on="bar.tier1"), "stores", ITEMS["stores"]+ITEMS["bowls"], "what is poured from", "full")
     for i, b_ in enumerate(("bunk1", "bunk3")):
         r.fur(b_, P, ((.46, .30, .18), (.34, .25, .20))[i], 5+i, h=.40)
     m.add(TH.cauldron(P, .19), (.98, -.42, 0))
@@ -366,6 +358,13 @@ def hull_store():
             craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
     m.add(L_.cluster(P, 4, 6), (-2.05, -1.52, 0), math.pi)
     m.add(L_.cluster(P, 9, 5), (2.72, -1.62, 0), math.pi)
+    path_ = W.Path([(-4.2, 0, 0), (4.2, 0, 0)], 5.2-.48, 2.75-.24, bays=5)
+    S_, out_ = path_.skin("loaf")
+    for i, (u, s_, w_, h_) in enumerate(((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.72, .78, .08, .10))):          # sacking tarred over the leaks
+        cover.skin(m, lambda a, b, u=u, s_=s_, w_=w_, h_=h_: S_(u+(a-.5)*w_*(1-.12*math.sin(b*9+i)**2), s_+(b-.5)*h_*(1-.10*math.sin(a*11)**2)), P.fibre, "mat", lambda a, b, u=u, s_=s_: -np.asarray(out_(u, s_)), wide=.22, high=.2, col=lambda a, b: P.age(.7)*(.50+.22*math.sin(a*7+b*5)), off=.034, seed=i)
+    m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
+    m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
+    L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
@@ -374,8 +373,6 @@ def hull_store():
     m.add(F.net(P, 2.0, 1.3, 4, posts=False), (-1.6, -1.98, .85))
     m.add(F.creel(P, 1.0, .32, 4), (3.35, -1.25, 0))
     m.add(F.paddles(P, 3, 5), (-3.1, -1.95, 0), math.pi)
-    r.laid("shelf1", P, "trade", .40, 3)
-    r.laid("shelf2", P, "trade", .40, 6)
     r.goods("stock1", dict(on="shelf1"), "stores", ITEMS["stores"][2:]+ITEMS["dry"], "crocks of oil, dried fish and bread", "full")
     r.goods("stock2", dict(on="shelf2"), "stores", ITEMS["smuggled"], "bottles with no mark, a good bowl and a small red stone", "full")
     for i, (n, x, s, why) in enumerate((("stack of small casks", -2.9, 1, "rice wine"), ("wide barrel stand", 2.55, 1, "lamp oil"), ("tied sack", -2.9, -1, "rice"), ("stack of jars", 3.0, -1, "empty jars"), ("deep basket", -2.05, -1, "dried fish"), ("crate", 1.95, -1, "not hers, and she does not ask"))):

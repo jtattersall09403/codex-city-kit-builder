@@ -15,7 +15,7 @@ import pickle
 
 import numpy as np
 
-from stock import CLOTH, CUT, EARTH, FIBRE, GOODS, HERE, LIT, LOOKS, METAL, PANE, ROOTS, SKIN, TURF, WOOD, mesh
+from stock import CLOTH, CUT, EARTH, FIBRE, GOODS, HERE, LIT, LOOKS, METAL, PANE, ROOTS, SKIN, SOFT, TURF, WOOD, mesh
 from lite import weather
 
 U, D, PRE = 70., HERE/"draft", "ARGWf"
@@ -222,17 +222,6 @@ class Room:
         lie = lambda px, py: c+R @ np.array([along+py, px-.10, top+.022*math.sin(px*7+seed)*math.sin(py*5+2*seed)+.014*math.sin(py*13+seed)-.9*max(0, -(px-.10)-d*over*1.5)])
         lived.pelt(self.mesh, P, lie, w, l, tone, seed, lambda px, py: np.array([0, 0, 1.]))
 
-    def laid(self, id, P, kind, share=.6, seed=0, end=None):
-        """What is fast on the table called id: it takes `share` of the top from one end, and loose goods keep the rest."""
-        import things
-        q = next(q for q in self.reserves if q["id"] == id and q["role"] == "top")
-        (x, y, z, a), (w, d, h) = q["position"], q["extent"]
-        s = end or (1 if seed % 2 else -1)
-        p = np.array([x, y, z])+spin(a) @ np.array([s*w*(1-share)/2, 0, 0])
-        self.mesh.add(things.laid(P, kind, w*share-.02, d-.02, seed), p, a)
-        o = spin(a) @ np.array([-s*w*share/2, 0, 0])
-        q["position"][:2], q["extent"][0] = r3([x+o[0], y+o[1]]), round(w*(1-share)-.01, 3)
-
     def day(self, id, at, radius=5.5, strength=.9, colour=(.86, .94, 1.), what="the day in the window"):
         self.lights.append(dict(kind="daylight", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
 
@@ -281,7 +270,30 @@ class Room:
 
 
 # ------------------------------------------------------------------------------------------------ made once and remembered
-KINDS = {FIBRE: "reed", WOOD: "old", SKIN: "cloth", EARTH: "plaster", TURF: "leaf", METAL: "metal", CLOTH: "cloth", GOODS: "glass"}          # a pane, a lit hide and loose moss take none
+ITEM = {q["model"].removeprefix("ARGWf"): q["id"] for q in json.loads((HERE.parents[1]/"kits"/"woven-reed"/"items.json").read_text())}
+
+
+def take_down(sc):
+    """What hangs to be taken (things.TAKEN) stands as models of its own where the meshes remember its hook."""
+    import things
+    from stock import AGA, THREE
+    def model(k):
+        if k not in sc.models:
+            sc.models[k], sc.what[k], sc.sig[k] = things.TAKEN[k](AGA if k.startswith("Face") else THREE), "taken from where it hangs", "STAT"
+    H = {k: things.hooks(m) for k, m in list(sc.models.items())}
+    for k, p, a in list(sc.refs):
+        for key, at, yaw in H.get(k, ()):
+            model(key)
+            sc.refs.append((key, spin(a) @ at+p, yaw+a))
+    for r in sc.rooms:
+        r.hung = things.hooks(r.mesh)
+        for i, (key, at, a) in enumerate(r.hung):
+            model(key)
+            if key.startswith("Face"):                         # it hangs in one place alone, so its turn is in the model: the explorer turns a room's refs the other way
+                sc.models[key], r.hung[i] = mesh.Mesh().add(sc.models[key], (0, 0, 0), a), (key, at, 0.)
+
+
+KINDS = {FIBRE: "reed", WOOD: "old", SKIN: "cloth", EARTH: "plaster", TURF: "leaf", METAL: "metal", CLOTH: "cloth", GOODS: "glass", SOFT: "cloth"}          # a pane, a lit hide and loose moss take none
 OUT_OF_DOORS = weather.Climate(damp=1.2, foot=.62, green=.45, runs=.55, moss=.40, bleach=.30, dust=.12, patch=.42, depth=1.9)
 LIVED_IN = weather.Climate(damp=.7, foot=.60, green=.15, dust=.55, soot=.9, patch=.62, depth=2.0)
 
@@ -308,6 +320,7 @@ def made(id):
     sc = importlib.import_module(SCENES[id]).build()
     for r in sc.rooms:
         r.strew()
+    take_down(sc)
     X, Y = np.meshgrid(np.arange(-60, 61, 3.), np.arange(-60, 61, 3.))
     Q = np.stack([X, Y, sc.ground(X, Y)], -1)
     a, b, c, d = Q[:-1, :-1], Q[:-1, 1:], Q[1:, 1:], Q[1:, :-1]
@@ -317,7 +330,8 @@ def made(id):
     for r in sc.rooms:
         shade.place({r.id: r.mesh}, [(r.id, np.zeros(3), 0., 1., "")], low=.42, skip=skip, reach=1.6, store=MAPS/f"{r.id}.shade.pkl")
     for k, m in sc.models.items():
-        wear(m, OUT_OF_DOORS)
+        if not k.startswith(("Hung", "Face")):
+            wear(m, OUT_OF_DOORS)
     for r in sc.rooms:
         wear(r.mesh, LIVED_IN, indoors=True, fires=[(*q["at"], 1.5) for q in r.fires if q["kind"] in ("cook", "hearth")])
     f.write_bytes(pickle.dumps((sig, sc)))
@@ -337,9 +351,10 @@ def record(sc, r):
     sid = lambda *q: "show-woven-floating/"+hashlib.sha1(" ".join(map(str, q)).encode()).hexdigest()[:16]
     refs = [dict(id=sid(r.id, "shell"), mesh=key, type="STAT", slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f"{sc.id}/{r.id}")]
     refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=r3(q["at"]), yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
+    refs += [dict(id=sid(r.id, k, i), mesh=PRE+k, type="STAT", slot=None, position=r3(p), yaw=round(-math.remainder(a, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}", taken=True) for i, (k, p, a) in enumerate(getattr(r, "hung", ()))]
     lo, hi = r.mesh.bounds()
     zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
-    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.085, .076, .064], down=[.065, .058, .050], sides=[.078, .069, .058]),
+    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise", ambient=dict(up=[.085, .076, .064], down=[.065, .058, .050], sides=[.078, .069, .058]),
                 built={"for": r.whose, "by": r.folk, "holder": r.whose, "sleeps": sum(s["kind"] == "bed" for s in r.spots)}, gives=r.gives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=zones, checks={}, routes={},
                 views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=r.waters, people=r.people, faults=[], refs=refs,
                 cost=dict(triangles=r.mesh.count, draws=len(r.mesh.parts), placed=len(refs), models=2, solids=len(r.mesh.boxes)+len(r.mesh.hulls)))
@@ -347,7 +362,7 @@ def record(sc, r):
     check.write_solids(f/"solids.json", boxed(r.mesh))
     np.save(f/"shell.npy", np.concatenate([q[0] for rows in r.mesh.parts.values() for q in rows]).astype("f4"))
     old = f/"furnish.json"
-    old.write_text(json.dumps(dict(room=r.id, kind=r.kind, whose=r.whose, about=r.about, things=r.things, left_free=r.left), indent=1)+"\n")
+    old.write_text(json.dumps(dict(room=r.id, kind=r.kind, whose=r.whose, about=r.about, things=r.things, left_free=r.left, **({"fixed": {PRE+k: f"taken where it hangs: the item woven-reed:{ITEM[k]} of kits/woven-reed/items.json" for k, *_ in r.hung} } if getattr(r, "hung", None) else {})), indent=1)+"\n")
     return f
 
 

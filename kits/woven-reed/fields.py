@@ -81,10 +81,10 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
             o, p = np.cross(way(t), Z)*side, at(t)
             H, w, q_ = top(t, side)*g.uniform(.66, .98), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
             c = leaf*g.uniform(.62, 1.10)
-            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=6, col=c, rope=.013, pinch=.84, seed=seed*31+i)
+            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=6, col=c, rope=0, pinch=.84, seed=seed*31+i)
             tip = p+o*thick*.36+Z*(H-.12)+q_
             for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
-                b_ = p+o*(thick*.45+w*.72)+Z*H*z_+q_*z_
+                b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
                 cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)
             for r, d_ in ((-1, 0), (1, .10), (1, -.16)):
                 cover.fringe(m, tip-way(t)*w*1.25*r+o*d_, tip+way(t)*w*1.25*r+o*d_, unit(Z+o*(g.uniform(-.1, .3)+d_*2)+way(t)*g.uniform(-.3, .3)), g.uniform(.8, 1.4), unit(o*r+Z*.2), F, c*(1.1 if r > 0 else .8), g)

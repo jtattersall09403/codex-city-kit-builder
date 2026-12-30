@@ -4,7 +4,7 @@
  "title": "A house of reed",
  "turn": 0,
  "about": "a mother, a father and a child sleep, eat and mend nets in one round room",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -185,13 +185,13 @@
    "role": "top",
    "id": "table",
    "position": [
-    -0.181,
+    0.0,
     0.1,
     0.34,
     0.0
    ],
    "extent": [
-    0.231,
+    0.602,
     0.602,
     0.6
    ],
@@ -235,10 +235,10 @@
    "role": "store",
    "id": "jar-spot",
    "position": [
-    0.77,
-    1.441,
+    0.672,
+    1.424,
     0.0,
-    2.651
+    2.701
    ],
    "extent": [
     0.312,
@@ -368,12 +368,297 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "reed-island/HomeRoom"
+  },
+  {
+   "id": "show-woven-floating/4791e62cf39c37fd",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.946,
+    1.447,
+    2.149
+   ],
+   "yaw": -1.48792,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/99fc7f9839c316ab",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.65,
+    0.521,
+    2.15
+   ],
+   "yaw": 2.59622,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/c8346137da3846e1",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.51,
+    -0.351,
+    2.137
+   ],
+   "yaw": -1.51646,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/42c1dddb8e262354",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.132,
+    1.203,
+    2.111
+   ],
+   "yaw": -0.59143,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/c911f684902aeddf",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.298,
+    0.985,
+    2.101
+   ],
+   "yaw": -1.00367,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/1c733c90997f33e0",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.481,
+    0.744,
+    2.114
+   ],
+   "yaw": -2.45816,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/57f44df3d4458512",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.468,
+    -0.59,
+    2.15
+   ],
+   "yaw": -2.34205,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/3121ae61eee4d9b2",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.62,
+    0.27,
+    2.175
+   ],
+   "yaw": 2.21886,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d05ea62a9bc322d8",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.663,
+    0.435,
+    2.147
+   ],
+   "yaw": -2.74635,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/9e920a4816fecc4b",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.037,
+    1.273,
+    2.113
+   ],
+   "yaw": -2.64135,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ff99dc85f1436099",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.41,
+    -0.916,
+    2.192
+   ],
+   "yaw": 2.57677,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/57d90b079bbc211c",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.559,
+    0.574,
+    2.122
+   ],
+   "yaw": -2.14314,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/94648e9e47d6cfbf",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.26,
+    0.975,
+    2.093
+   ],
+   "yaw": -2.44796,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/6fdc0e3dc985a23d",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.948,
+    1.391,
+    2.131
+   ],
+   "yaw": -2.31716,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/62c8aaf5d1d714f8",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.439,
+    -0.756,
+    2.168
+   ],
+   "yaw": 2.67068,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/7f7628dca9d895ab",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.555,
+    -0.098,
+    2.141
+   ],
+   "yaw": -3.07168,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/50bd859d4538e005",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.459,
+    0.708,
+    2.105
+   ],
+   "yaw": -0.56542,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/1fc6e9b35ad69cb7",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.138,
+    1.138,
+    2.099
+   ],
+   "yaw": -1.20459,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/22d19fb34059835b",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.589,
+    0.093,
+    2.154
+   ],
+   "yaw": -1.55053,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 35163,
-  "draws": 7,
-  "placed": 2,
+  "triangles": 33404,
+  "draws": 8,
+  "placed": 21,
   "models": 2,
   "solids": 53
  }

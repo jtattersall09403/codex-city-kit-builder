@@ -4,7 +4,7 @@
  "title": "The riders' hall",
  "turn": 0,
  "about": "the living sleep and paint inside the rafts of their dead",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -402,13 +402,103 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "book-bells/RiderRoom"
+  },
+  {
+   "id": "show-woven-floating/85288b7241537a48",
+   "mesh": "ARGWfFace0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.893,
+    1.656,
+    1.932
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/c7cd133921ae01d5",
+   "mesh": "ARGWfFace1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.507,
+    1.946,
+    2.297
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ba1c7cc5077edfbe",
+   "mesh": "ARGWfFace2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.331,
+    2.4,
+    1.903
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/cac38df7cb024e99",
+   "mesh": "ARGWfFace3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.864,
+    2.552,
+    2.327
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ce5a646911902823",
+   "mesh": "ARGWfFace4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.565,
+    2.929,
+    1.962
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/969038d57111420c",
+   "mesh": "ARGWfFace5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.088,
+    2.972,
+    2.317
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 70417,
-  "draws": 7,
-  "placed": 2,
+  "triangles": 63244,
+  "draws": 8,
+  "placed": 8,
   "models": 2,
-  "solids": 89
+  "solids": 88
  }
 }

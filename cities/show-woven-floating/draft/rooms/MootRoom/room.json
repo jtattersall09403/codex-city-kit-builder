@@ -4,7 +4,7 @@
  "title": "The moot hall",
  "turn": 0,
  "about": "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -219,13 +219,13 @@
    "role": "top",
    "id": "fish-table",
    "position": [
-    -0.748,
-    -4.305,
+    -1.12,
+    -4.35,
     0.34,
     0.12
    ],
    "extent": [
-    0.74,
+    1.5,
     0.62,
     0.6
    ],
@@ -466,12 +466,477 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "reed-island/MootRoom"
+  },
+  {
+   "id": "show-woven-floating/5f7f484f62d9f6ab",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -4.541,
+    2.422
+   ],
+   "yaw": -2.93104,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/998f0a9c6124f515",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -3.991,
+    2.359
+   ],
+   "yaw": -3.05458,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/baf6e3363bd4ae3c",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -3.463,
+    2.357
+   ],
+   "yaw": 2.98462,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/88aa28d4a7ab43fd",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -2.959,
+    2.406
+   ],
+   "yaw": 2.92297,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f07d970cb7a4c79e",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    0.259,
+    2.422
+   ],
+   "yaw": 2.89524,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/27d5fb91b8cc9fdd",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    2.659,
+    2.422
+   ],
+   "yaw": -3.01621,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f0fcce8d3e623ad2",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.192,
+    2.36
+   ],
+   "yaw": -2.78298,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/5d804a8df0627c78",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.741,
+    2.357
+   ],
+   "yaw": -3.08759,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d84bbc09b05266bd",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    4.248,
+    2.407
+   ],
+   "yaw": -2.85332,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/2e5880e3f6a260a8",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -4.35,
+    2.393
+   ],
+   "yaw": -2.8169,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/eb1324afe898ea1d",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -3.815,
+    2.351
+   ],
+   "yaw": 3.07215,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/3ac2691b6ff214c1",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -3.3,
+    2.367
+   ],
+   "yaw": 2.76282,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/6a08e0fb961e1a1d",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -2.813,
+    2.43
+   ],
+   "yaw": -3.04099,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/304de3c642f1e05d",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    0.433,
+    2.396
+   ],
+   "yaw": -2.78474,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/c22d293b360edeab",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    1.132,
+    2.351
+   ],
+   "yaw": -3.08955,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f6f44a219a409ba8",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    2.824,
+    2.397
+   ],
+   "yaw": 2.75164,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/168ea1450208eb00",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.388,
+    2.351
+   ],
+   "yaw": 2.75858,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/5740337dae797955",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.923,
+    2.369
+   ],
+   "yaw": -2.89066,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/aecb1a7f97496324",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -4.18,
+    2.374
+   ],
+   "yaw": -1.29859,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/190556faaa67d299",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    -3.138,
+    2.382
+   ],
+   "yaw": -1.88417,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/e550f6a284459b8c",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    1.335,
+    2.357
+   ],
+   "yaw": -1.84618,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/cd1680686107d8c7",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.006,
+    2.375
+   ],
+   "yaw": -1.43477,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/68dcdca260338b6b",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    3.583,
+    2.351
+   ],
+   "yaw": -1.20926,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/cb63ca9716c4eb16",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    4.098,
+    2.386
+   ],
+   "yaw": -1.60268,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/428137b9ab9d7013",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -1.623,
+    2.361
+   ],
+   "yaw": -2.36553,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/b5b2eca8b50b70d3",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -0.428,
+    2.427
+   ],
+   "yaw": 0.1952,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0aec0a102142be02",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -1.314,
+    2.351
+   ],
+   "yaw": 0.80654,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/59c7183b25f40684",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    0.6,
+    2.376
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/b20ba44d091fd136",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    1.504,
+    2.367
+   ],
+   "yaw": 2.03142,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/016ff56b0f7c0ad5",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.15,
+    -0.752,
+    2.38
+   ],
+   "yaw": 1.32609,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/07a9ae747a164b06",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.15,
+    1.741,
+    2.392
+   ],
+   "yaw": -1.70558,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 76017,
-  "draws": 8,
-  "placed": 2,
+  "triangles": 73760,
+  "draws": 9,
+  "placed": 33,
   "models": 2,
   "solids": 89
  }

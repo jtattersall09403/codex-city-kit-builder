@@ -229,7 +229,7 @@ def planks(m, S, out, P, seed=0, wide=.27, tone=.105, long=1.6, foot=0., slime=T
         va, vb = st.v(row, .06), st.v(row, .94)
         d = g.uniform(.0, .018)
         W = np.array([[np.asarray(S(u, q), float)+np.asarray(out(u, q), float)*(h+d) for u in us] for q, h in zip(t, (-.012, .012, .016, -.010))])
-        C = np.array([[V(1.05, .84, .64)*c0*e*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
+        C = np.array([[V(1.22, .82, .54)*c0*e*(.72+.40*math.sin(p[0]*1.9+j*2.3)**2)*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
         UV = np.array([[(f+x/st.metres, v) for x in np.linspace(0, a[-1], n+1)] for v in (va, va+.1*(vb-va), va+.9*(vb-va), vb)])
         o = np.asarray(out(us[0], t[1]), float)
         m.grid(st.mat, W, UV, C, True, flip=bool(np.cross(W[1, 1]-W[1, 0], W[2, 0]-W[1, 0]) @ o < 0))

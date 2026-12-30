@@ -179,9 +179,9 @@ def build():
 
 def loose_bones(P):
     m, g = mesh.Mesh(), np.random.default_rng(3)
-    for i in range(7):
-        p, d = np.array([*g.normal(0, .55, 2), .02]), W.spin(g.uniform(0, TAU))*g.uniform(.10, .30)+Z*g.uniform(-.03, .05)
-        k = g.uniform(.018, .036)
+    for i in range(4):
+        p, d = np.array([*g.normal(0, .75, 2), .0]), W.spin(g.uniform(0, TAU))*g.uniform(.28, .52)+Z*g.uniform(-.05, .05)
+        k = g.uniform(.042, .066)          # long bones, half trodden in
         cover.bundle(m, [p-d, p-d*.8, p, p+d*.8, p+d], [k*1.7, k, k*.85, k, k*1.6], P.skin, tie=2, sides=6, row="bone", col=np.array((.66, .56, .42))*g.uniform(.45, 1.05), rope=0, pinch=.97)
     return m
 
@@ -326,8 +326,8 @@ def heap(P):
     for i in range(26):
         a, r = g.uniform(0, TAU), 1.1*math.sqrt(g.random())
         p = np.array([r*math.cos(a), r*math.sin(a), .10+.34*(1-r/1.1)*g.uniform(.5, 1.2)])
-        d = W.spin(g.uniform(0, TAU))*g.uniform(.18, .42)+Z*g.uniform(-.06, .12)
-        k = g.uniform(.024, .045)
+        d = W.spin(g.uniform(0, TAU))*g.uniform(.32, .60)+Z*g.uniform(-.06, .12)
+        k = g.uniform(.040, .068)
         cover.bundle(m, [p-d, p-d*.8, p+Z*.02, p+d*.8, p+d], [k*1.7, k, k*.9, k, k*1.6], P.skin, tie=2, sides=5, row="bone", col=np.array((.92, .88, .78))*g.uniform(.7, 1.05), rope=0, pinch=.97)
     m.add(O.skull(P, .9, 5, .2), (.35, -.2, .28), 2.2)
     return m
@@ -403,15 +403,10 @@ def rib_hall():
         p, f, l, w, h = path.at(u)
         q = p+l*(1 if i % 2 else -1)*w*.50+Z*(h*.86)
         for j in range(3):
-            a, k = q+f*(j-1)*.26, float(g.uniform(.45, .8))
-            craft.rope(m, [a, a-Z*.22], .009, P.fibre, sides=3, tail=False)
-            if (i+j) % 3:
-                cover.bundle(m, [a-Z*.2, a-Z*.3, a-Z*(.3+k*.5), a-Z*(.3+k)], [.03, .045, .09, .12], P.fibre, tie=9, sides=6, col=((.34, .36, .18), (.44, .34, .20), (.30, .26, .16))[(i+j) % 3], rope=0, brush=(False, True), seed=i*3+j)
-            else:
-                F.haunch(m, P, a-Z*.2, .5, .7*j, g)
+            a = q+f*(j-1)*.26
+            craft.rope(m, [a, a-Z*.2], .009, P.fibre, sides=3, tail=False)
+            TH.hang(m, f"HungHerb{(i+j) % 5}" if (i+j) % 3 else "HungMeat0", a-Z*.2, float(g.uniform(0, 6)))
     r.day("smoke-hole", path.at(.55)[0]+Z*3.3, 5., .8, what="the day in the smoke hole")
-    r.laid("counter", P, "trade", .50, 3)
-    r.laid("skinning", P, "hunt", .50, 4)
     for i, b_ in enumerate(("bed1", "bed3", "bed6")):
         r.fur(b_, P, ((.40, .29, .20), (.52, .36, .22), (.34, .24, .18))[i], 4+i, h=.34)
     r.goods("wares", dict(on="counter"), "for sale", ITEMS["salve"], "black grease that hides a hunter's smell, poisons, and the herbs for both", "full", owner="the herb-wife")
@@ -429,7 +424,10 @@ def rib_hall():
 
 
 def hut_room():
-    m, ends = W.round_inside(P, 2.3, 2.9, "hump", doors=(-TAU/4,), age=.62, seed=5, windows=((2.5-TAU/4, 1.35),), ribs="pole", floor="reed", bays=8, hoops=2)
+    m, ends = W.round_inside(P, 2.3, 2.9, "hump", doors=(-TAU/4,), age=.62, seed=5, windows=((2.5-TAU/4, 1.35),), ribs="pole", floor="earth", bays=8, hoops=2)
+    for i, (x, y, a, w_, d_) in enumerate(((-.05, .10, .12, 1.4, .9), (.30, -.85, 1.35, 1.0, .75), (-.70, -.45, -.5, .9, .7))):
+        W.torn_mat(m, P, (x, y), a, w_, d_, .012+.006*i, 3+i, (.8, .62, .72)[i])
+    W.rafters(m, P, W.Turn(2.06, 2.66, "hump"), 1.72, 2.50, 9, 4)
     r = Room("HuntersHutRoom", "Two hunters' hut", m, (1.6, 1.6), 2.6, "two hunters", "home", "two brothers sleep here with their bows and what they killed this week", "leviathan-camp")
     r.door("hunters-hut", *ends[0], "LeafSkin", "out to the camp")
     for i, q in enumerate((.42, 2.72)):
@@ -447,8 +445,8 @@ def hut_room():
     L_.on_wall(m, P, T, 2.42, 1.35, .55, .70, (.44, .30, .20), 3)
     r.smoke("pot-smoke", (0, .25, .42))
     r.stores(P, 1.98, 1.66, 2, 4)
+    m.add(L_.rolls(P, 3, .8, .065, 7), spin(2.72) @ np.array([1.50, 0, 0])*[1, 1, 0]+[0, 0, .02], 2.72-TAU/4)          # rolled hides kept under a bed
     r.litter(P, 170, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.95*math.sqrt(g.uniform(.05, 1))), 6, .42)
-    r.laid("table", P, "hunt", .60, 2)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["meat"], "a joint, a knife and a claw they are carving", "few")
     r.by_wall("sack", "tied sack", TAU/4, "salt for the hides", skip=.7)
     r.by_wall("jar", "murk jar", -.50, "water", skip=.7)

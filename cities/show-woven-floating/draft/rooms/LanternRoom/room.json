@@ -4,7 +4,7 @@
  "title": "The inn in the lantern",
  "turn": 0,
  "about": "travellers sleep in bunks round a lamp that pilots steer by",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -264,13 +264,13 @@
    "role": "top",
    "id": "counter",
    "position": [
-    -1.576,
-    -2.875,
+    -1.921,
+    -2.622,
     0.9,
     2.509
    ],
    "extent": [
-    1.035,
+    1.9,
     0.53,
     0.7
    ],
@@ -298,13 +298,13 @@
    "role": "top",
    "id": "table1",
    "position": [
-    1.803,
+    2.003,
     1.228,
     0.36,
     0.0
    ],
    "extent": [
-    0.235,
+    0.644,
     0.644,
     0.6
    ],
@@ -315,15 +315,49 @@
    "role": "top",
    "id": "table2",
    "position": [
-    -1.502,
+    -1.702,
     1.143,
     0.36,
     0.0
    ],
    "extent": [
-    0.235,
+    0.644,
     0.644,
     0.6
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bar.tier0",
+   "position": [
+    -2.597,
+    -3.544,
+    1.8,
+    2.509
+   ],
+   "extent": [
+    1.82,
+    0.24,
+    0.3
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "role": "top",
+   "id": "bar.tier1",
+   "position": [
+    -2.597,
+    -3.544,
+    2.2,
+    2.509
+   ],
+   "extent": [
+    1.82,
+    0.24,
+    0.5
    ],
    "built": true,
    "top": 0.0
@@ -444,10 +478,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    3.156,
-    -0.221,
+    2.822,
+    -0.484,
     0.0,
-    1.501
+    1.401
    ],
    "extent": [
     0.904,
@@ -623,13 +657,178 @@
    "yaw": -2.4708,
    "scale": 1.0,
    "section": "lantern-inn/LanternRoom"
+  },
+  {
+   "id": "show-woven-floating/9f7cff647f4c5073",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.96,
+    -1.772,
+    2.551
+   ],
+   "yaw": 1.20674,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/2ea27a043ddf2a85",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.258,
+    -2.592,
+    2.538
+   ],
+   "yaw": -2.73286,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/065f11e9a8879174",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.125,
+    -3.19,
+    2.494
+   ],
+   "yaw": -0.32502,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/5fc83ee962951a46",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.778,
+    -1.985,
+    2.515
+   ],
+   "yaw": -0.33886,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/b3ff7930a53f7af2",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.603,
+    -2.189,
+    2.502
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/e62ec4ee189f665a",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.734,
+    -2.976,
+    2.548
+   ],
+   "yaw": -1.10802,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/bf75e2e7ac0170d3",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.578,
+    -3.031,
+    2.524
+   ],
+   "yaw": -1.62336,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d5d3e09c5fd88e4b",
+   "mesh": "ARGWfHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.829,
+    -3.294,
+    2.506
+   ],
+   "yaw": -1.61642,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/f5b03390f9d39503",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.406,
+    -3.091,
+    2.505
+   ],
+   "yaw": -2.07322,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a5681d26995ede1e",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.499,
+    -3.41,
+    2.549
+   ],
+   "yaw": -2.71745,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0e87a0dacbd6fc37",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.646,
+    -3.358,
+    2.526
+   ],
+   "yaw": 0.69892,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 66500,
-  "draws": 8,
-  "placed": 3,
+  "triangles": 62131,
+  "draws": 9,
+  "placed": 14,
   "models": 2,
-  "solids": 160
+  "solids": 162
  }
 }

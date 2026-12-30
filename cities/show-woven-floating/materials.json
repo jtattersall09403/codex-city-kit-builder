@@ -35,5 +35,10 @@
  "WrLit": {
   "by": "hide.panels",
   "note": "oiled hide with figures, lit from behind"
+ },
+ "WrSoft": {
+  "new": "wool blankets woven with their borders and fringe, and a skin with its hair on, from kits/core/sheets/soft.py",
+  "tried": "the cloth.cloth rows are hangings with holes at their hem and read as a stiff sheet on a bed; hide.hide with fringe cards for fur read as shredded card",
+  "since": "2026-12-30"
  }
 }

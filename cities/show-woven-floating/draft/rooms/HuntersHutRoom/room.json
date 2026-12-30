@@ -4,7 +4,7 @@
  "title": "Two hunters' hut",
  "turn": 0,
  "about": "two brothers sleep here with their bows and what they killed this week",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -73,13 +73,13 @@
  ],
  "bounds": {
   "lo": [
-   -2.2,
+   -2.14,
    -2.36,
    -0.079
   ],
   "hi": [
    2.2,
-   2.2,
+   2.14,
    2.66
   ]
  },
@@ -142,13 +142,13 @@
    "role": "top",
    "id": "table",
    "position": [
-    0.139,
+    0.0,
     0.25,
     0.32,
     0.0
    ],
    "extent": [
-    0.175,
+    0.462,
     0.462,
     0.6
    ],
@@ -160,7 +160,7 @@
    "id": "sack-spot",
    "position": [
     0.0,
-    1.082,
+    1.034,
     0.0,
     0.0
    ],
@@ -175,8 +175,8 @@
    "role": "store",
    "id": "jar-spot",
    "position": [
-    1.485,
-    -0.811,
+    0.775,
+    -0.423,
     0.0,
     -2.071
    ],
@@ -306,13 +306,133 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "leviathan-camp/HuntersHutRoom"
+  },
+  {
+   "id": "show-woven-floating/1f6a510586f4cb98",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.538,
+    1.066,
+    1.879
+   ],
+   "yaw": -0.38039,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/800d75a6cca9ca08",
+   "mesh": "ARGWfHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.367,
+    1.155,
+    1.891
+   ],
+   "yaw": -2.34731,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/13525a3934a922ec",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.096,
+    1.218,
+    1.902
+   ],
+   "yaw": 1.20674,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ae6e2cfbc4df2e66",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.352,
+    1.104,
+    1.871
+   ],
+   "yaw": -0.33886,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/0ccd3b2b10ec2d43",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.198,
+    -0.243,
+    1.902
+   ],
+   "yaw": -2.15683,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/133e4a553ff71e29",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.598,
+    0.994,
+    1.872
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/7bbf5f5dca05054f",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.16,
+    0.02,
+    1.872
+   ],
+   "yaw": 0.07889,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a96339cebaf45b53",
+   "mesh": "ARGWfHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.119,
+    0.311,
+    1.872
+   ],
+   "yaw": -2.07322,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 20573,
-  "draws": 7,
-  "placed": 2,
+  "triangles": 22414,
+  "draws": 8,
+  "placed": 10,
   "models": 2,
-  "solids": 45
+  "solids": 46
  }
 }

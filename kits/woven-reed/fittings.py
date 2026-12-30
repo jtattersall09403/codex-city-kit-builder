@@ -16,6 +16,8 @@ from lite.mesh import Mesh
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
 
+from things import hang  # noqa: E402
+
 
 def V(*q): return np.array(q, float)
 
@@ -330,7 +332,7 @@ def hammock(P, l=2.3, drop=.55, w=.80, seed=0, row="cane"):
 # ------------------------------------------------------------------------------------------------ out of doors
 def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean=True):
     """A drying rack: two frames that lean together, and rails between them, row over row, with split fish on each. kind 'trunk': whole trunks, twice as tall, for meat.
-    The fish on it are the maker's catch and nobody's to take; loose ones are goods."""
+    What hangs on it is taken where it hangs: small models of their own (things.TAKEN), whose hooks the mesh remembers."""
     m, g = Mesh(), np.random.default_rng(seed)
     r = .085 if kind == "trunk" else .042
     ends = np.linspace(-l/2, l/2, max(2, round(l/2.4)+1))
@@ -354,13 +356,10 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                         x += .22
                         continue
                     which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
-                    if kind == "trunk" and which < .62: haunch(m, P, V(x, y, z-r*.5), g.uniform(.5, 1.25), yaw, g)
-                    elif kind == "trunk" or which < .30: strip(m, P, V(x, y, z), g.uniform(.45, .95) if kind == "trunk" else g.uniform(.22, .42), yaw, g, r*.62)
-                    elif which < .52 and l < 4:
-                        from lived import whole_fish
-                        whole_fish(m, P, V(x, y+s*.03, z-.09), float(g.uniform(.26, .50)), yaw+g.uniform(-.6, .6), int(g.integers(99)))
-                    else: split_fish(m, P, V(x, y, z-r*.5), g.uniform(.24, .60), yaw, g)
-                    x += g.uniform(.15, .24) if kind != "trunk" else g.uniform(.34, .60)
+                    p = V(x, y, z-r*.5)
+                    if kind == "trunk": hang(m, "HungMeat0" if which < .34 else "HungMeat1" if which < .62 else "HungMeat2", p, yaw)
+                    else: hang(m, "HungFish2" if which < .52 else "HungFish1" if which < .70 else "HungFish0" if which < .88 else "HungMeat2", p, yaw)
+                    x += g.uniform(.24, .33) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
     m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
@@ -428,16 +427,9 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
                 cover.bundle(m, [p-d, p, p+d+Z*.02], .014, P.skin, tie=1, sides=5, row="bone", col=(.95, .9, .8), rope=0, pinch=.9)
                 z += .20
             else:
-                k_, o, c = .075*g.uniform(.8, 1.3), spin(a), int(g.integers(5))
-                s = np.cross(o, Z)
-                fan = [p-Z*k_*2.1*math.cos(q)+s*k_*1.5*math.sin(q)*1.0+o*k_*(.62*math.cos(q)+.10*math.cos(3*q)) for q in np.linspace(-1.35, 1.35, 6)]
-                for q0, q1, t0, t1 in zip(fan, fan[1:], np.linspace(-.46, .46, 6), np.linspace(-.46, .46, 6)[1:]):
-                    uv = [((c+.5)/5, P.skin.v("shell", .06)), ((c+.5+t0)/5, P.skin.v("shell", .9-.5*abs(t0))), ((c+.5+t1)/5, P.skin.v("shell", .9-.5*abs(t1)))]
-                    for d in (1, -1):
-                        t = [p+o*.002*d, q0+o*.002*d, q1+o*.002*d]
-                        ok = np.cross(t[1]-t[0], t[2]-t[0]) @ (o*d) > 0
-                        m.tris(P.skin.mat, t if ok else [t[0], t[2], t[1]], uv if ok else [uv[0], uv[2], uv[1]], V(.74, .66, .56) if d > 0 else V(.46, .40, .33))
-                z += .19
+                from things import valve
+                valve(m, P, p, spin(a), -Z+spin(a+1.6)*g.uniform(-.25, .25), .052*g.uniform(.75, 1.35), int(g.integers(999)), V(.80, .72, .62)*g.uniform(.75, 1.15))
+                z += .24
     return m
 
 

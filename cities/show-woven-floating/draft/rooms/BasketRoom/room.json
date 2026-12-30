@@ -4,7 +4,7 @@
  "title": "The basket hall",
  "turn": 0,
  "about": "a fishing family lives over its own trap and goes down to it by a well",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -155,13 +155,13 @@
    "role": "top",
    "id": "table",
    "position": [
-    -1.312,
+    -1.15,
     -0.1,
     0.36,
     0.0
    ],
    "extent": [
-    0.255,
+    0.588,
     0.588,
     0.6
    ],
@@ -475,12 +475,267 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "tower-and-shell/BasketRoom"
+  },
+  {
+   "id": "show-woven-floating/d5864ae16eba4ffe",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.669,
+    1.762,
+    0.735
+   ],
+   "yaw": -0.36059,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a4287ccd7fc017cc",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.558,
+    1.84,
+    0.735
+   ],
+   "yaw": -0.45129,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/71802c23e56e1904",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.447,
+    1.917,
+    0.735
+   ],
+   "yaw": -0.78997,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/2a82e45fa49a0e65",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.336,
+    1.994,
+    0.735
+   ],
+   "yaw": -0.6585,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/edf5ac4da86e1f9f",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.226,
+    2.071,
+    0.735
+   ],
+   "yaw": -0.36568,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/378d46818ab09f13",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.115,
+    2.148,
+    0.735
+   ],
+   "yaw": -0.56908,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d10709fc2bc6e356",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.695,
+    1.878,
+    0.735
+   ],
+   "yaw": -0.59663,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/ac3bbcba4bcb1a03",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.585,
+    1.955,
+    0.735
+   ],
+   "yaw": -0.40505,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/8d5179824ea0c434",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.474,
+    2.032,
+    0.735
+   ],
+   "yaw": -0.74995,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/511e41b530cb2ab2",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.363,
+    2.109,
+    0.735
+   ],
+   "yaw": -0.37741,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/bf04ad8ff6cc19da",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.253,
+    2.187,
+    0.735
+   ],
+   "yaw": -0.54394,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/702e06743fb8cc68",
+   "mesh": "ARGWfHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.142,
+    2.264,
+    0.735
+   ],
+   "yaw": -0.61925,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d7e3a3462bc7ca85",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.694,
+    2.439,
+    2.633
+   ],
+   "yaw": 1.20674,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/bf156ebe1ba523ed",
+   "mesh": "ARGWfHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.386,
+    2.417,
+    2.583
+   ],
+   "yaw": -2.73286,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/8a6ca4f2e73d6078",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.415,
+    2.433,
+    2.595
+   ],
+   "yaw": -0.33886,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/a9dbb85af9c6c362",
+   "mesh": "ARGWfHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.71,
+    2.41,
+    2.619
+   ],
+   "yaw": 0.97873,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/6e21520bd0eccb84",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.146,
+    2.428,
+    2.575
+   ],
+   "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
   }
  ],
  "cost": {
-  "triangles": 38207,
-  "draws": 7,
-  "placed": 2,
+  "triangles": 36301,
+  "draws": 8,
+  "placed": 19,
   "models": 2,
   "solids": 65
  }

@@ -254,27 +254,22 @@ def tower_room():
     r.door("tower-hatch", (.95, .72, .06), 2.5, "LeafHatch", "down to the bell", partner="bell-sleeve", kind="trap")
     m.add(A.well(P, seed=3, ladder=False, deep=.01, collar=.10), (.95, .72, .0), 0., .84)
     r.add(PT.panel(P, 1.5, 1.7, 5, "sails"), (-1.38, .55, 0), 1.25)
-    r.add(F.round_shelf(P, TOWER["r"]-.24, 2.45, 3.45, (.42, .86, 1.30), .27, 3, radius=lambda z: 2.17-.10*z), (0, 0, 0), 0., id="shelf")
+    r.add(F.round_shelf(P, TOWER["r"]-.24, 2.45, 3.45, (.36, .63, .90, 1.17), .37, 3, radius=lambda z: 2.17-.10*z), (0, 0, 0), 0., id="shelf")
     r.add(F.berth(P, 1.75, .74, .34, 6), (-.35, 1.52, 0), .12, id="bed")
     r.add(F.round_desk(P, 5, .92, .46, .62), (1.58, -.36, 0), -.24-TAU/4, id="table")
     T = W.Turn(TOWER["r"]-.24, 4.76, "dome")
     p, a = L_.wall(T, 1.72, 2.0, .34)
     r.add(F.hung_shelf(P, 1.45, .27, .55, 1, .4, 3), (p[0], p[1], 2.25), a, id="high")
-    m.add(F.old_books(P, .55, .24, .19, 5), p+spin(a) @ np.array([-.36, .01, 1.70-p[2]]), a)
     r.bed("bed", P, "teal", 1.75, .74, .34, 6, long=.5)
     L_.across(m, P, T, .10, -1.02, 2.10, "leaves", 3, .34)
     L_.across(m, P, T, 2.65, 3.75, 2.55, "herb", 3)
-    for q, z, k, o in ((-.86, 0, 1., .36), ):
-        m.add(L_.scrolls(P, .17, .34, 9, 2), L_.wall(T, q, z+.03, o)[0]-[0, 0, .03])
-    for i, (x, y) in enumerate(((1.10, -.98), (1.30, -1.13), (1.12, -1.22), (.94, -1.12), (1.42, -.94))):
-        L_.pot(m, P, (x, y, 0), .055+.012*(i % 3), .09+.02*(i % 2), P.paints[i])
+    m.add(L_.rolls(P, 3, .85, .07, 4), (1.02, -1.42, 0), .55)          # hides rolled up, still to be painted
     L_.spatter(m, P, (.55, -.75), .5, 22, .030)             # paint walked into the mat
     r.litter(P, 60, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.0*math.sqrt(g.uniform(.3, 1))), 6, .4)
     r.lamp(F.lamp(P, "rope", 1.35, 3), (-.1, 0, 4.4), 0., "lamp1")
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
-    r.laid("table", P, "scholar", .72, 3)
     lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
     r.goods("high-books", dict(on="high.tier0"), "household", ITEMS["books"]+ITEMS["curios"][:2], "books he will not sell, a shell and a candle end", "full")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "full")
@@ -297,17 +292,7 @@ def lots(r, shelf, kinds, why, goods="household", skip=(), books=.88):
             continue
         (x, y, z, a), (w, d, h) = q["position"], q["extent"]
         kind = kinds[(k+i) % len(kinds)] if (k+i) % 3 else kinds[0]
-        if g.random() < books and h > .24:          # a shelf in use is full
-            l = w*g.uniform(.68, .92)
-            s = 1 if g.random() < .5 else -1
-            c = spin(a) @ np.array([s*(w-l)/2, .015, 0])
-            r.mesh.add((F.laid_books if g.random() < .28 else F.old_books)(P, l, min(.29, h-.05), min(.20, d-.03), int(g.integers(999))), (x+c[0], y+c[1], z), a)
-            c = spin(a) @ np.array([-s*l/2, 0, 0])
-            q["position"][:2], q["extent"][0] = r3([x+c[0], y+c[1]]), round(w-l-.03, 3)
-            if q["extent"][0] < .17:
-                r.left.append(dict(id=q["id"], at=q["id"], why="old books fill it from end to end"))
-                continue
-        r.goods("on-"+q["id"].replace(".", "-"), dict(on=q["id"]), goods, ITEMS[kind], why, ("full", "some", "full", "few")[(k*3+i) % 4])
+        r.goods("on-"+q["id"].replace(".", "-"), dict(on=q["id"]), goods, ITEMS[kind], why, ("full", "full", "some", "full")[(k*3+i) % 4])
 
 
 def bell_room():
@@ -316,14 +301,10 @@ def bell_room():
     r.door("bell-sleeve", *ends[0], "LeafPaint", "up the ladder to the tower", partner="tower-hatch")
     m.add(B.stopped(P, .56, 3), W.spin(2.62)*(rad(.98)-.02)+[0, 0, .98], 2.62-TAU/4)
     for i, (a0, a1) in enumerate(((-.62, .95), (1.18, 1.98), (3.04, 3.92))):
-        r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.18, .62, 1.06, 1.50) if i != 1 else (1.20, 1.62), .27, i, radius=rad), id=f"case{i}")
+        r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.16, .43, .70, .97, 1.24, 1.51) if i != 1 else (1.16, 1.40, 1.64), .39, i, radius=rad), id=f"case{i}")
         lots(r, f"case{i}", ("volumes", "volumes", "charts", "curios"), "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
     r.add(F.round_desk(P, 3, 1.05, .52, .68), (0, 1.52, 0), 0., id="desk")
-    for i, (x, y, a, k) in enumerate(((-.72, .52, .4, 3), (-.98, .22, 1.3, 2), (.95, .95, 2.2, 3))):       # what he has out, laid flat where he left it
-        for j in range(k):
-            m.add(flat_book(P, i*7+j), (x+.012*j, y-.01*j, .034+.062*j), a+.25*j)
     r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
-    r.laid("desk", P, "scholar", .70, 5)
     r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "full")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
@@ -335,19 +316,6 @@ def bell_room():
     r.left += [dict(id="floor", at="zone:A", why="a reader turns his chair to whichever shelf he wants")]
     r.gives = [dict(kind="treasure", what="a tome of Invisibility lies in the next bell, past the torn sleeve", new=True), dict(kind="knowledge", what="the books here say what the missionaries brought and where", new=False)]
     return r
-
-
-def flat_book(P, seed=0):
-    """An old book lying shut, past reading."""
-    from stock import mesh
-    m, g = mesh.Mesh(), np.random.default_rng(seed)
-    w, d, h = g.uniform(.19, .24), g.uniform(.26, .32), g.uniform(.045, .062)
-    c = np.array([(.42, .13, .10), (.16, .24, .26), (.46, .32, .16), (.26, .20, .15), (.22, .28, .15)][seed % 5])*g.uniform(.9, 1.3)
-    craft.member(m, (0, -d*.475, h*.5), (0, d*.475, h*.5), w*.95, h*.8, P.skin, "bone", end="bone", arris=0, col=(.62, .52, .36))
-    for z in (.004, h):
-        craft.member(m, (0, -d/2, z), (0, d/2, z), w, .009, P.skin, "hide", end="hide", arris=0, col=tuple(c*.8))
-    craft.member(m, (-w/2-.003, -d/2, h/2), (-w/2-.003, d/2, h/2), .010, h, P.skin, "hide", end="hide", arris=0, col=tuple(c*.7))
-    return m
 
 
 def rider_room():
@@ -390,19 +358,18 @@ def rider_room():
         r.bed(f"bed{i+1}", P, k, 1.95, .84, .36, 8+i, long=.55)
     for i, (a, z) in enumerate(((.52, 2.05), (.66, 2.42), (.80, 2.02), (.94, 2.45), (1.08, 2.08), (1.22, 2.44))):      # the faces they carve, where the stair passes them
         t = T.height(z)
-        W.set_in(m, L_.mask(P, i, .40+.05*(i % 2)), T.at(a, t, -.27), -T.out(a, t))
+        o_ = -T.out(a, t)
+        TH.hang(m, f"Face{i}", T.at(a, t, -.30), W.facing(math.atan2(o_[1], o_[0])))
     for i, (a, k) in enumerate(((2.55, ("coil", "bag", "red")), (3.95, ("net", "gourd", "shell")))):
         t = T.height(1.75)
         W.set_in(m, L_.pegs(P, 1.2, k, i), T.at(a, t, -.30), (-T.out(a, t))*[1, 1, .3])
     L_.line(m, P, T.at(2.3, T.height(3.0), -.6), T.at(3.6, T.height(3.0), -.6), "leaves", 9)
     m.add(L_.rolls(P, 3, 1.0, .09, 5, "mat"), spin(.18) @ np.array([3.2, 0, 0]), .18-TAU/4)
-    m.add(L_.scrolls(P, .18, .36, 7, 4), spin(1.36) @ np.array([3.35, 0, 0]))
     r.smoke("hearth-smoke", (0, 0, .7))
     r.litter(P, 150, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.9*math.sqrt(g.uniform(.08, 1))), 6, .45)
     r.lamp(F.lamp(P, "rope", 2.2, 3), (0, 0, 7.4), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .5, 6), spin(a1+1.9) @ np.array([rl-1.0, 0, 0])+[0, 0, zl+2.3], 0., "lamp2")
     r.add(F.strings(P, 9, 1.5, 1.9, 5, "bell"), (0, .2, 5.2), .6)
-    m.add(TH.laid(P, "paint", 1.0, .42, 4), spin(2.02) @ np.array([2.95, 0, 0])+spin(2.02-TAU/4+.12) @ np.array([.25, 0, 0])+[0, 0, .735], 2.02-TAU/4+.12)
     r.fur("bed1", P, (.44, .30, .20), 3)
     m.add(TH.cauldron(P, .24), (.62, -.55, 0))
     r.goods("paint", dict(on="paint-table"), "tools", ITEMS["scholar"][:1]+ITEMS["bowls"], "bowls of colour, ink and beakers of oil", "full")

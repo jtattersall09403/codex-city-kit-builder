@@ -226,7 +226,6 @@ def moot_room():
         r.lamp(F.lamp(P, "rope", 1.05, i), (x, y, z), i*.7, f"lamp{i+1}")
     r.day("smoke-hole", (0, hy, 3.7), 5., .8, what="the day in the smoke hole")
     r.waters.append(dict(id="well", at=[w[0], w[1], -DECK], radius=A.WELL, what="the lake, dark green, still, seen down the well"))
-    r.laid("fish-table", P, "meal", .50, 2)
     r.fur("high-seat", P, (.42, .31, .21), 7, h=.30)
     r.goods("fish", dict(on="fish-table"), "kitchen", ITEMS["fish"], "a trodh and a red snapper on their sides, a knife, a bowl of clams", "full")
     r.goods("dais", dict(on="high-seat"), "household", ITEMS["elder"], "the oldest raft-master's drum, her shell cup and a turtle shell she keeps darts in", "few")
@@ -279,8 +278,9 @@ def home_room():
     r.add(F.strings(P, 5, .7, .9, 8, "shell"), (.9, -.9, 2.45), .8)
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
     r.day("window-b", (-1.7, 1.0, 1.6), 4., .6)
-    r.laid("table", P, "meal", .60, 3)
     r.fur("bed3", P, (.46, .33, .22), 5, .85, 1.1)
+    for i, (x, y, t, w_, d_) in enumerate(((-.7, -.95, .5, 1.2, .8), (.85, -.60, -.35, 1.0, .75), (-.55, .95, .3, .9, .55))):
+        W.torn_mat(r.mesh, P, (x, y), t, w_, d_, .020+.004*i, 13+i, (.75, .60, .85, .66)[i])
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["supper"], "saltrice in a bowl, a cooked fish and two cups", "full")
     r.goods("shelf-top", dict(on="shelf.tier0"), "household", ITEMS["home"], "a turtle doll, a bone flute and a pot of salve", "full")
     r.goods("left", {"against": "w", "in": "zone:A", "along": .1}, "household", ITEMS["stores"], "their clothes and rice, in baskets they wove", "some", wide=1.0)

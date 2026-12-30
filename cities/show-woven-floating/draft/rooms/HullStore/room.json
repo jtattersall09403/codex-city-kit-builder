@@ -4,7 +4,7 @@
  "title": "The store in the hull",
  "turn": 0,
  "about": "spare hides hang here, and something is hidden behind a painted panel",
- "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "turns": "places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise",
  "ambient": {
   "up": [
    0.085,
@@ -107,13 +107,13 @@
    "role": "top",
    "id": "shelf1",
    "position": [
-    -1.74,
+    -1.4,
     1.35,
     0.44,
     0.0
    ],
    "extent": [
-    1.01,
+    1.7,
     0.62,
     0.6
    ],
@@ -124,13 +124,13 @@
    "role": "top",
    "id": "shelf2",
    "position": [
-    0.94,
+    0.6,
     1.35,
     0.44,
     0.0
    ],
    "extent": [
-    1.01,
+    1.7,
     0.62,
     0.6
    ],
@@ -174,7 +174,7 @@
    "id": "store3-spot",
    "position": [
     -2.9,
-    -0.918,
+    -0.836,
     0.0,
     -3.142
    ],
@@ -206,7 +206,7 @@
    "id": "store5-spot",
    "position": [
     -2.05,
-    -0.788,
+    -0.759,
     0.0,
     -3.142
    ],
@@ -308,10 +308,10 @@
   }
  ],
  "cost": {
-  "triangles": 33461,
-  "draws": 7,
+  "triangles": 33507,
+  "draws": 8,
   "placed": 2,
   "models": 2,
-  "solids": 72
+  "solids": 74
  }
 }

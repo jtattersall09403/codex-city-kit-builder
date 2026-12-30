@@ -827,7 +827,12 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     N = 24
     disc = [spin(a)*(R+.05) for a in np.linspace(0, TAU, N, endpoint=False)]
     if floor == "earth":
-        m.poly(P.earth, disc, [(q[0]/3, q[1]/3) for q in disc], .72)
+        A_, Q_ = np.linspace(0, TAU, 25), np.array([0, .16, .32, .48, .64, .80, 1.])          # trodden: a pale way from the door to the middle, dark and heaped along the wall
+        g_ = lambda x, y: .5+.5*math.sin(x*3.1+seed)*math.sin(y*2.7+2*seed)
+        E = np.array([[spin(a)*(R+.08)*q+Z*(.035*max(0, q-.72)*(1+math.sin(a*7+seed))-.006*g_(q*math.cos(a)*9, q*math.sin(a)*9)) for a in A_] for q in Q_])
+        way_ = lambda p: math.exp(-(((p[0]*math.sin(d0)-p[1]*math.cos(d0))/.45)**2))*(1 if p[0]*math.cos(d0)+p[1]*math.sin(d0) > -.6 else .3)
+        C_ = np.array([[V(.50, .44, .38)*(.45+.35*g_(p[0]*2, p[1]*2)+.35*way_(p)-.22*max(0, q-.6)/.4) for p in r_] for q, r_ in zip(Q_, E)])
+        m.grid(P.earth, E, E[..., :2]/2.2, C_, True, flip=True)
     elif floor:
         cover.skin(m, lambda u, t: V((2*u-1)*math.sqrt(max(0, (R+.14)**2-((2*t-1)*(R+.14))**2)), (2*t-1)*(R+.14), 0), P.fibre, "reed", (0, 0, 1), wide=1.4, high=.19, col=P.age(age+.15)*.60, seed=seed)
         if floor == "mat":
@@ -856,6 +861,45 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
             q = [T.at(a, T.height(z*(h-wall)), k) for a in (a0, a1) for z in (z0, z1) for k in (0, .35)]
             m.hull(np.array(q))
     return m, ends
+
+
+def mud_foot(m, P, T, high=.85, seed=0, gap=None):
+    """The foot of a round wall daubed with mud against the wet, uneven at its lip, cracked and coming away. gap: (from, to) left open for a door. 400 triangles."""
+    a0, a1 = (gap[1], gap[0]+TAU) if gap else (0., TAU)
+    A = np.linspace(a0, a1, 41)
+    top = lambda a: high*(1+.16*math.sin(a*5+seed)+.10*math.sin(a*13+2*seed))
+    G = np.array([[T.at(a, T.height(max(.005, top(a)*q)), -(.135+.035*math.sin(a*11+q*5+seed))*(1 if q < 1 else .5)-.05*(1-q)**2) for a in A] for q in (0, .22, .5, .78, 1.)])
+    C = np.array([[V(.62, .52, .44)*(w*(.80+.25*math.sin(a*7+w*9+seed)*math.sin(a*3))) for a in A] for w in (.42, .70, .95, 1.05, .70)])
+    m.grid(P.earth, G, np.array([[(a*T.r/2.2, q) for a in A] for q in np.array((0, .2, .45, .7, .9))*high/2.2]), C, True, flip=True)
+
+
+def torn_mat(m, P, at, yaw, w, d, z=.012, seed=0, row_tone=.8):
+    """A mat on a floor that feet have been over for years: its corners gone, its ends let out into loose reed, never square to the next. About 90 triangles."""
+    g = np.random.default_rng(seed)
+    x, y = spin(yaw), spin(yaw+TAU/4)
+    n, k = max(3, round(w/.30)), max(3, round(d/.24))
+    lip = lambda t, s: 1-.10*abs(math.sin(t*9+s))**3-.16*max(0, abs(2*t-1)-.72)
+    G = np.array([[V(*at, z)+x*w*(i/n-.5)*lip(j/k, seed)+y*d*(j/k-.5)*lip(i/n, seed+2)+Z*(.010*max(0, math.sin(i*2.1+j*1.7+seed))**3) for i in range(n+1)] for j in range(k+1)])
+    st = P.fibre
+    high = st.tall("mat")
+    UV = np.array([[(i/n*w/st.metres+.13*seed, st.v("mat", .03+.94*abs((j/k*d/high) % 2-1))) for i in range(n+1)] for j in range(k+1)])
+    C = np.array([[P.age(.45)*row_tone*(.50+.45*math.sin(math.pi*min(1, max(0, i/n)))**.5*math.sin(math.pi*j/k*.9+.15)**.5)*g.uniform(.86, 1.1) for i in range(n+1)] for j in range(k+1)])
+    m.grid(st.mat, G, UV, C, True)
+    for j in (0, k):
+        for i in range(n):
+            a, b = G[j, i]+Z*.004, G[j, i+1]+Z*.004
+            cover.fringe(m, a, b, y*(1 if j else -1)+x*g.uniform(-.2, .2), g.uniform(.14, .30), Z, st, P.age(.5)*row_tone*g.uniform(.5, .9), g)
+
+
+def rafters(m, P, T, z, top, n=9, seed=0, age=.6):
+    """Straight poles from a round wall at height z up to a ring near the crown: what a low roof is seen to rest on."""
+    c = V(0, 0, top)
+    for i in range(n):
+        a = (i+.5)*TAU/n
+        p = T.at(a, T.height(z), -.10)
+        works.pole(m, p-unit(c-p)*.12, c+spin(a)*.16+Z*.02, .036, P.wood, sides=6, seed=seed+i, col=.42)
+        craft.turns(m, p, unit(c-p), .13, .13, 3, .011, P.fibre)
+    cover.bundle(m, [c+spin(a)*.19-Z*.03 for a in np.linspace(0, TAU, 13)], .035, P.fibre, tie=.3, sides=6, col=P.age(age), rope=.010)
 
 
 def round_mat(m, P, R, z=.014, age=.1, seed=0):

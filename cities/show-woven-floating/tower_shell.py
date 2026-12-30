@@ -110,7 +110,7 @@ def build():
         sc.put(f"NetStakes{i}", n_, (0, 0, 0), 0., "a net hung between two stakes")
     for i, a in enumerate((.6, 2.0, 3.3, 4.9)):
         sc.put("ClamRope", L_.clams(P, 1.3, 2, 3) if i == 0 else None, d+W.spin(a)*3.85+[0, 0, .1], a, "clams kept wet in baskets")
-    sc.put("ShellHeap", L_.shell_heap(P, .9, .42, 90, 3), (3.4, 6.0, g_(sc, 3.4, 6.0)-.03), 0., "waste shell from the jewellers' ledges")
+    sc.put("ShellHeap", L_.shell_heap(P, .9, .42, 40, 3), (3.4, 6.0, g_(sc, 3.4, 6.0)-.03), 0., "waste shell from the jewellers' ledges")
     for i, (x, y, a) in enumerate(((-1.7, .3, .5), (-1.2, 1.2, 1.9))):
         sc.put("CreelStack", creels(P) if i == 0 else None, (x, y, g_(sc, x, y)-.02), a, "eel traps, stacked")
     sc.stand([(20.6, -17.0, 1.3, 30), (24.2, -14.6, 1.4, 26), (17.0, -18.6, 1.4, 22), (-25., -11.4, 1.4, 22), (-24.4, -17.2, 1.4, 22), (9.8, -14.2, .9, 12), (19.8, 1.6, 1.2, 18), (7.6, 7.4, 1.0, 14)], 5, clear=((22, -16, 1.7), (-27, -14, 1.7)))
@@ -267,8 +267,7 @@ def tower_hall():
     for i, (a_, z) in enumerate(((.9, 4.7), (2.0, 5.0), (3.1, 4.7), (4.3, 5.0), (5.4, 4.7))):          # seed rice in the ear, by the sheaf
         p = under(a_, z, .75)
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
-        cover.bundle(m, [p, p-Z*.12, p-Z*.55, p-Z*.95], [.04, .06, .12, .17], P.fibre, tie=9, sides=8, col=P.age(0)*1.05, rope=0, brush=(False, True), seed=i)
-        craft.bind(m, p-Z*.14, Z, .066, 4, P.fibre, .012)
+        TH.hang(m, "HungRice", p, float(i))
     L_.swag(m, P, under(1.25, 4.6, .8), under(2.15, 4.6, .8), .9, .7, 5, on=.9)
     L_.swag(m, P, under(4.5, 4.4, .8), under(5.3, 4.4, .8), .9, .7, 6, on=.9)
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
@@ -283,20 +282,24 @@ def tower_hall():
     for i, (a_, z) in enumerate(((.15, 4.3), (.45, 5.2), (.80, 4.5), (2.35, 4.4), (2.9, 5.3), (3.5, 4.5), (4.9, 5.3), (5.7, 4.6), (6.1, 5.4))):          # what the marsh gives, drying in armfuls where the smoke goes by
         p = under(a_, z, .62)
         craft.rope(m, [p+W.spin(a_)*.40+Z*.12, p], .009, P.fibre, sides=3, tail=False)
-        L_.herb(m, P, p, 1.05, 11+i)
-        L_.herb(m, P, p+[.10, .06, .02], .80, 30+i)
+        TH.hang(m, "HungHerb4", p, i*1.3)
+    W.mud_foot(m, P, T, .95, 3, gap=(-TAU/4-.36, -TAU/4+.36))
+    r.add(F.round_shelf(P, R-.24, .92, 1.62, (.50, .98, 1.46), .40, 4, radius=lambda z: T.radius(z)-.20), id="stores")
+    lots_ = [q["id"] for q in r.reserves if q["id"].startswith("stores.")]
+    for i, k in enumerate(lots_):
+        r.goods("on-"+k.replace(".", "-"), dict(on=k), "stores", ITEMS[("stores", "bowls", "dry", "stores")[i % 4]], "crocks, bowls and dry food, a shelf to a family", "full")
     r.smoke("hearth-smoke", (0, 0, .9))
-    for i, (a, n_) in enumerate(((.95, 5), (2.10, 5), (3.35, 6), (4.0, 4), (5.75, 4))):
+    for i, (a, n_) in enumerate(((2.10, 5), (2.62, 4), (3.35, 6), (4.0, 4), (5.75, 4))):
         r.stores(P, a, 3.45, 3+i, n_)
     for i, a in enumerate((a1+.72, a1+1.75, a1+2.45, a1+3.2)):
         r.stores(P, a, T.radius(z1)-.42, 9+i, 3, z1)
+    for i, (q, d, t, w_, d_) in enumerate(((.9, 2.2, .4, 1.5, 1.0), (1.75, 1.5, 2.3, 1.2, .8), (4.4, 2.1, 1.4, 1.5, 1.0))):
+        W.torn_mat(m, P, (d*math.cos(q), d*math.sin(q)), t, w_, d_, .020+.004*i, 33+i, (.7, .55, .62)[i])
     r.litter(P, 260, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.6*math.sqrt(g.uniform(.08, 1))), 6, .5)
     for i, q in enumerate((1.62, 2.38, 3.14)):
         r.add(F.bench(P, 1.7, .46, .40, 4+i, .9), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
     for i, q in enumerate((3.95, 1.98)):
         r.add(F.low_table(P, 1.4, .62, .42, 5+i), W.spin(q)*(3.18, 3.35)[i], q-TAU/4, id=f"board{i+1}")
-    r.laid("board1", P, "meal", .52, 3)
-    r.laid("board2", P, "trade", .50, 2)
     r.goods("bread", dict(on="board1"), "for sale", ITEMS["dry"]+ITEMS["bowls"][:2], "rice cakes, dried fish and crocks of marsh beer", "full")
     r.goods("tools", dict(on="board2"), "tools", ITEMS["cord"], "resin, a tusk to split reed with and a cup", "full")
     for i, (n, q, why) in enumerate((("tied sack", 2.72, "seed rice of the first family"), ("wicker basket", 2.95, "seed rice of the second"), ("deep basket", 3.19, "seed rice of the third"), ("tied sack", 3.43, "seed rice of the fourth"), ("murk jar", 1.45, "water from before the flood"), ("tall jar", -2.60, "marsh beer"), ("lidded basket", 2.42, "blankets"), ("rope coil", -1.08, "the boats' lines, for the rings outside"))):
@@ -346,7 +349,6 @@ def basket_room():
     r.lamp(F.lamp(P, "rope", .5, 4), (1.45, .25, 3.35), 0., "lamp2")
     r.day("window-a", (2.2, 1.0, 1.7), 4.5, .7)
     r.day("window-b", (-2.2, 1.0, 1.7), 4.5, .7)
-    r.laid("table", P, "hunt", .55, 3)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["fish"][1:]+ITEMS["bowls"][:2], "a red snapper on its side, a knife, a bowl", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "for sale", ITEMS["trade"], "river herbs in bottles for a buyer", "full")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["home"], "a flute, a toy turtle, a shell", "full")
@@ -383,8 +385,8 @@ def shell_room():
     L_.pearled(m, P, T, 1.00, 1.26, 5, n=100)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2), (2.7, 2))):
         m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
-    m.add(L_.shell_heap(P, .46, .20, 28, 3), W.spin(3.18)*(R-.55))
-    m.add(L_.shell_heap(P, .30, .13, 16, 5), W.spin(.28)*(R-.40))
+    m.add(L_.shell_heap(P, .46, .20, 13, 3), W.spin(3.18)*(R-.55))
+    m.add(L_.shell_heap(P, .30, .13, 7, 5), W.spin(.28)*(R-.40))
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):
@@ -406,8 +408,6 @@ def shell_room():
     r.lamp(F.lamp(P, "rope", .4, 4), W.spin(2.75)*1.9+Z*2.55, 0., "lamp2")
     r.day("window-a", (2.0, 1.2, 1.7), 4.5, .7)
     r.day("window-b", (-2.0, 1.2, 1.7), 4.5, .7)
-    r.laid("bench1", P, "pearl", .52, 1)
-    r.laid("bench2", P, "pearl", .52, 4)
     r.goods("pearls", dict(on="bench1"), "for sale", ITEMS["pearl"], "a bowl of pearl shell, clams to open, a small knife", "full")
     r.goods("work", dict(on="bench2"), "tools", ITEMS["curios"][:3]+ITEMS["cord"][1:3], "a turtle shell she is cutting, a cup, teeth for a clasp", "full")
     for i, (n, q, why) in enumerate((("fish basket", 3.52, "clams, wet"), ("murk jar", -.95, "clean water for the drill"), ("small wide basket", -.42, "waste shell for the wall"), ("small lidded basket", 3.90, "cord"))):

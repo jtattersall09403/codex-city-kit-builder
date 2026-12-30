@@ -17,6 +17,8 @@ from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
+from things import hang  # noqa: E402
+
 CLOTHS = dict(teal=(.17, .34, 1.15), red=(.62, .20, .20), ochre=(.95, .60, .30), bark=(.52, .48, .56))      # dyes over one plain cloth: indigo, madder, bark, and undyed
 
 
@@ -26,42 +28,47 @@ def V(*q): return np.array(q, float)
 def spin(a): return V(math.cos(a), math.sin(a), 0)
 
 
-def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone=None):
-    """A blanket as its sleeper left it: over the foot of the berth and down its front, its head end pushed into folds."""
+WOOL = dict(red=("blanket-a", (1.15, 1.02, .92)), teal=("blanket-b", (.95, 1.05, 1.08)), ochre=("blanket-b", (1.25, .98, .62)), bark=("blanket-a", (.66, .60, .54)))
+
+
+def _cell(name):
+    """A cell of sheets/soft.py as a map (across 0..1, down 0..1) to the sheet's own u, v."""
+    from sheets.soft import CELLS
+    u0, v0, u1, v1 = CELLS[name]
+    return lambda a, b: (u0+(u1-u0)*(.004+.992*a), 1-(v0+(v1-v0)*(.002+.996*b)))
+
+
+def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone=None):
+    """A wool blanket as its sleeper left it: over the foot of the berth and down its front to its fringe, its head end pushed into folds that lie on the mat."""
     m, g = Mesh(), np.random.default_rng(seed)
-    f = g.uniform(0, TAU, 4)
+    f = g.uniform(0, TAU, 5)
     x1, x0 = l/2-.05, l/2-.05-l*long
-    n, k = 17, 17
-    run = w-.10+over
+    n, k = 20, 15
+    run = w-.08+over
+    cell, dye = WOOL[row]
+    at_, dye = _cell(cell), V(*dye)*(1. if tone is None else .72)
     G, C, UV = [], [], []
-    va, vb = P.fibre.v("cane", .06), P.fibre.v("cane", .94)
-    c = np.asarray(tone if tone is not None else CLOTHS[row])
-    for j in range(k):
-        s = run*j/(k-1)
+    for j in range(k+1):
+        b = j/k                                              # 0 at the fringe that hangs, 1 at the wall
+        s = run*(1-b)
         r, cc, uv = [], [], []
-        for i in range(n):
-            t = i/(n-1)
-            x = x0+(x1-x0)*t+.10*math.sin(3*s/run+f[0])*(1-t)**2-(.05*t*math.sin(5*s+f[2]))
-            push = (1-t)**3                                  # the folds at its head
-            y, z = w/2-.06-s, h+.082+.030*math.sin(9*t+f[1]+4*s)+.085*push*(1+math.sin(11*s+f[3]))+.018*math.sin(6*s+7*t)
-            if y < -w/2-.02:
-                d = -w/2-.02-y
-                y, z = -w/2-.045-.03*math.sin(8*t+f[0])*min(1, d/.1)-.012, z-d*(1+.25*math.sin(5*t+f[1]))
-            else:                                            # its edges lie down on the mat; only its middle stands up in folds
-                e = min(1, j/2.5, (n-1-i)/2.2, (i+.0)/1.6)
-                z = h+.034+(z-h-.034)*max(0, e)
+        for i in range(n+1):
+            t = i/n
+            push = max(0., 1-t/.42)**1.4                     # the folds at its head
+            x = x0+(x1-x0)*t+.16*math.sin(2.2*b+f[0])*(1-t)**2+.05*math.sin(5*b+f[4])*(1-t)-.03*t*math.sin(5*b+f[2])
+            fold = max(0., math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])))**1.5*push*.085+max(0., math.sin(9*b+5*t+f[3]))**2*.018
+            y, z = w/2-.05-s, h+.058+fold
+            if y < -w/2-.01:
+                d = -w/2-.01-y
+                y, z = -w/2-.030-.035*(1+math.sin(15*t+f[0]))*min(1, d/.16), h+.058+fold*.4-d*(.96+.05*math.sin(6*t))
             r.append(V(x, y, z))
-            fold = .80+.30*math.sin(9*t+f[1]+4*s+.9)+.34*math.sin(11*s+f[3])*push
-            edge = j in (1, 3) or j == k-2 or i in (1, n-2)          # undyed bands near its hem
-            cc.append((c*.35+V(.62, .52, .40)*.75 if edge else c*(.86+.10*math.sin(j*2.1)))*fold*(.80 if y < -w/2 else 1.))
-            uv.append(((x-x0)/P.fibre.metres+f[0], va+(vb-va)*abs((s/P.fibre.tall('cane')) % 2-1)))
+            cc.append(dye*(.78+.30*math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])+1.2)*max(push, .25)+(.10 if z > h else -.06)))
+            uv.append(at_(t, b*.98))
         G.append(r), C.append(cc), UV.append(uv)
-    G = np.array(G)
-    up = np.cross(G[2, 3]-G[2, 2], G[3, 2]-G[2, 2])[2] > 0
-    m.grid(P.fibre.mat, G, np.array(UV), np.array(C), True, flip=not up)
-    for j in range(k-1):                                      # its threads left loose along the foot
-        cover.fringe(m, G[j, -1]+Z*.004, G[j+1, -1]+Z*.004, V(1, 0, -.9), .13, V(.6, 0, 1), P.fibre, c*.9, g)
-    m.grid(P.fibre.mat, G+np.where(G[..., 1:2] < -w/2-.03, V(0, .010, 0), -Z*.010), np.array(UV), np.array(C)*.45, True, flip=up)
+    G, C, UV = np.array(G), np.clip(np.array(C), .05, 1.6), np.array(UV)
+    up = np.cross(G[-2, 9]-G[-2, 8], G[-1, 8]-G[-2, 8])[2] > 0
+    m.grid(P.soft, G, UV, C, True, flip=not up)
+    m.grid(P.soft, G+np.where(G[..., 2:] < h, V(0, .012, 0), V(0, 0, -.012)), UV, C*.45, True, flip=up)
     return m
 
 
@@ -74,39 +81,24 @@ def skin_outline(w, l, seed=0):
 
 
 def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True):
-    """A hide on any surface: at(x, y) the point under it, way(x, y) the way it looks. Pegged out on a wall, thrown on a bed. fur: locks laid from the spine outwards."""
-    from shapely import Point, Polygon
-    import skins as K
+    """A skin with its hair on, on any surface: at(x, y) the point under it, way(x, y) the way it looks. Neck at +y. Pegged out on a wall, thrown on a bed: its rim curls up
+    a little and is never quite flat. 280 triangles. fur: False for one that is scraped and bare."""
     way = way or (lambda x, y: Z)
-    q = Polygon(skin_outline(w, l, seed)).buffer(0)
+    at_ = _cell("skin")
     t = np.asarray(tone, float)
-    shade = lambda x, y: (.34+.80*min(1, (abs(x+.02*math.sin(y*23))/(w*.34))**1.3))*(.80+.30*math.sin(x*21+seed)*math.sin(y*13+2*seed))
-    pale = V(.86, .74, .56)*float(np.clip(t.mean()*2.2, .55, 1.))          # dark along the spine, pale where the belly was, blotched between
-    def hue(x, y):
-        e = min(1., max(0., (abs(x+.03*math.sin(y*9+seed))/(w*.50)-.42)*2.1+.22*math.sin(x*17+seed)*math.sin(y*11+2*seed)))
-        return (t*.62)*(1-e)+pale*e
-    K.sewn(m, P, at, way, [q], [V(1., 1., 1.)], seed, .16, 0, .75, .012, col=lambda x, y, p: hue(x, y)*(.80+.30*math.sin(x*21+seed)*math.sin(y*13+2*seed)))
-    if fur:
-        g = np.random.default_rng(seed+19)
-        k = .088
-        for y in np.arange(l*.52, -l*.56, -k*.50):          # row over row like tiles, neck to tail
-            for x in np.arange(-w*.52, w*.53, k*.95):
-                x_, y_ = x+g.uniform(-.02, .02), y+g.uniform(-.02, .02)
-                if not q.buffer(-.022).contains(Point(x_, y_)):
-                    continue
-                d = unit(V(x_*1.5/w+g.uniform(-.2, .2), -1.))[:2] if False else np.array([x_*2.2/w+g.uniform(-.22, .22), -1.])/math.hypot(x_*2.2/w, 1)
-                n = unit(np.asarray(way(x_, y_), float))
-                L = k*g.uniform(.80, 1.25)
-                p0, p1 = (np.asarray(at(x_+d[0]*e, y_+d[1]*e), float) for e in (-L*.35, L*.65))
-                s_ = np.cross(n, unit(p1-p0))*k*.62
-                A, B = p0-s_+n*.006, p0+s_+n*.006
-                c = hue(x_, y_)*g.uniform(.72, 1.30)
-                u = .2*int(g.integers(5))+.004
-                f = g.uniform(0, .55)
-                v0, v1 = P.fibre.v("fringe", .02+.96*f), P.fibre.v("fringe", .02+.96*(f+.40))
-                D = p1-p0
-                E = [A, B, B+D+n*.020, A+D+n*.020]
-                craft._quad(m, P.fibre.mat, E, [(u, v0), (u, v1), (u+.168, v1), (u+.168, v0)], c, [n]*4)
+    t = t/t.max()*(.42+.55*t.max())*V(.80, 1.0, 1.24)       # a tone over a brown skin
+    A, B = np.linspace(0, 1, 8), np.linspace(0, 1, 11)
+    w, l = w*1.22, l*1.10                                    # the sheet's cell holds a margin round the skin
+    curl = lambda a, b: .004+.030*max(0, abs(2*a-1)-.45)**1.5*(1+math.sin(b*19+seed))+.012*max(0, abs(2*b-1)-.7)
+    P_ = np.array([[np.asarray(at((a-.5)*w, (.5-b)*l), float) for a in A] for b in B])
+    N = np.array([[unit(np.asarray(way((a-.5)*w, (.5-b)*l), float)) for a in A] for b in B])
+    H = np.array([[curl(a, b) for a in A] for b in B])[..., None]
+    UV = np.array([[at_(a, b) for a in A] for b in B])
+    C = np.array([[t*(.86+.16*math.sin(a*7+seed)*math.sin(b*9+2*seed))*(1. if fur else 1.25) for a in A] for b in B])
+    G = P_+N*(H+.010)
+    face = np.cross(G[5, 4]-G[5, 3], G[6, 3]-G[5, 3]) @ N[5, 3] > 0
+    m.grid(P.soft, G, UV, C, True, flip=not face)
+    m.grid(P.soft, P_+N*(H+.002), UV, C*.5+V(.10, .07, .05), True, flip=bool(face))
     return m
 
 
@@ -315,9 +307,8 @@ def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
         k = what if what != "both" else ("fish", "herb")[(i//2) % 2]
         if g.random() < .9:
             if k == "fish":
-                if i % 3 == 2: split_fish(m, P, p, float(g.uniform(.30, .44)), yaw+g.uniform(-.4, .4), g)
-                else: whole_fish(m, P, p-Z*.10, float(g.uniform(.28, .44)), yaw+TAU/4+g.uniform(-.5, .5), seed+i)
-            elif k == "herb": herb(m, P, p, float(g.uniform(.34, .58)), seed+i)
+                hang(m, ("HungFish0", "HungFish3", "HungFish1")[i % 3], p, yaw+(TAU/4 if i % 3 < 2 else 0)+g.uniform(-.4, .4))
+            elif k == "herb": hang(m, f"HungHerb{(seed+i) % 4}", p, g.uniform(0, TAU))
             elif k == "leaves": _leaf(m, P, p, yaw, seed+i)
             elif k == "cloth":
                 q = Mesh()
@@ -504,30 +495,20 @@ def scrolls(P, r=.17, h=.34, n=9, seed=0):
     return m
 
 
-def shell_heap(P, r=.55, h=.24, n=46, seed=0):
+def shell_heap(P, r=.55, h=.24, n=22, seed=0):
     """Waste shell, thrown in one place: whole valves and broken ones, pale side and pearl side."""
     m, g = Mesh(), np.random.default_rng(seed)
     st = P.skin
     m.lathe(P.earth, (0, 0, -.01), [(r*.9, 0), (r*.72, h*.40), (r*.36, h*.78), (.01, h*.9)], n=11, col=(.55, .50, .44))
     for i in range(n):
         q = math.sqrt(g.random())
-        a, k = g.uniform(0, TAU), g.uniform(.040, .075)
+        a, k = g.uniform(0, TAU), g.uniform(.085, .145)          # valves as large as plates, bedded in lime and clay
         p = spin(a)*r*q*1.12+Z*(h*max(0, 1-q*1.0)*.95+.018)
         n_ = unit(spin(a)*g.uniform(.1, .9)*q+Z+V(*g.uniform(-.35, .35, 3)))
         x = unit(np.cross(n_, spin(g.uniform(0, TAU))+Z*.1))
         y = np.cross(n_, x)
-        c = int(g.integers(5))
-        tone = V(.66, .60, .52)*g.uniform(.45, 1.0) if i % 4 else V(.72, .86, .88)*1.1
-        F = np.linspace(-1.35, 1.35, 6)
-        fan = [p+(y*math.cos(e)*1.9+x*math.sin(e)*1.5-y*.9)*k-n_*k*.32*abs(e/1.35)**2 for e in F]
-        o = p-y*.9*k-n_*k*.12
-        for e0, e1, f0, f1 in zip(F, F[1:], fan, fan[1:]):
-            mid = (f0+f1)/2+n_*k*.02
-            uv = [((c+.5)/5, st.v("shell", .06)), ((c+.5+e0*.32)/5, st.v("shell", .88)), ((c+.5+e1*.32)/5, st.v("shell", .88))]
-            for d in (1, -1):
-                t = [o+n_*.004*d, f0+n_*.004*d, f1+n_*.004*d]
-                ok = np.cross(t[1]-t[0], t[2]-t[0]) @ (n_*d) > 0
-                m.tris(st.mat, t if ok else t[::-1], uv if ok else uv[::-1], tone*(1 if d > 0 else .7))
+        from things import valve
+        valve(m, P, p-y*k*.6, n_*(1 if i % 3 else -1), y, k*.62, seed*50+i, V(.70, .63, .54)*g.uniform(.5, 1.05) if i % 4 else V(.80, .92, .94))
     m.solid((0, 0, h*.4), (r*1.5, r*1.5, h*.8))
     return m
 
@@ -609,7 +590,7 @@ def cluster(P, seed=0, n=4, what=("jar", "basket", "sack", "jar", "low jar", "bu
         k = what[(i+seed) % len(what)]
         x, y = R[i][0]+g.uniform(-.03, .03), R[i][1]+g.uniform(-.03, .03)
         big = i < 2
-        h, r = (g.uniform(.56, .74), g.uniform(.19, .23)) if big else (g.uniform(.26, .42), g.uniform(.13, .17))
+        h, r = (g.uniform(.56, .74), g.uniform(.19, .23)) if big else (g.uniform(.40, .52), g.uniform(.165, .20))
         if "jar" in k:
             q = wares.jar(P.goods, f"ware{(i+seed) % 2}", h*(.7 if "low" in k else 1), r*(1.15 if "low" in k else 1), lid=P.wood if g.random() < .6 else None, seed=seed+i)
             if big:
@@ -659,6 +640,6 @@ def smoker(P, seed=0):
     for y in (-.05, .06):
         _pole(m, P, (-.50, y, .74), (.50, y, .74), .013, 5)
         for x in np.arange(-.34, .35, .135):
-            split_fish(m, P, V(x+y*.4, y, .735), float(g.uniform(.26, .36)), g.uniform(-.3, .3), g)
+            hang(m, "HungFish1", V(x+y*.4, y, .735), g.uniform(-.3, .3))
     m.solid((0, 0, .4), (.95, .40, .8))
     return m
