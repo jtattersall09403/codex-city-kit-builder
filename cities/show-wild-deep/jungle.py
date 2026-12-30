@@ -309,7 +309,7 @@ def burrow(s):
     g.castskin(m, [(14.8, 22.6, 1.45), (15.2, 24.6, 1.0), (16.0, 27, .3), (14.6, 29.6, .06), (13.2, 32.4, .1), (14.4, 35, .15)], .42, R)
     s.piece("CastSkin", m, kind="furniture")
     m = mesh.Mesh()
-    g.made(m, "twigs", (18.4, 33.4, -.45), .7, 1.0, 1.35, col=(.62, .58, .46))
+    g.made(m, "twigs", (18.4, 33.4, -.16), .7, .62, 1.7, col=(.62, .58, .46))
     for i in range(6):
         a = i*2.4
         g.egg(m, (18.4+.62*math.sqrt(i/3)*math.cos(a), 33.4+.62*math.sqrt(i/3)*math.sin(a), .06), R.uniform(.42, .54), R, False)
