@@ -119,12 +119,16 @@ class Lodge:
         dw, dh = s.door
         decks.deckboards(M, box(-s.l/2-.05, -s.w/2-.05, s.l/2+.05, s.w/2+.05), (0, 1), 0.)
         for k in (-1, 1):          # the underside of the thatch
-            u, t = np.meshgrid(np.linspace(0, 1, 13), np.linspace(.03, 1, 9))
+            u, t = np.meshgrid(np.linspace(0, 1, 25), np.linspace(.03, 1, 13))
             P = s.roof(u, t, k, -.17)
             N = np.where(True, unit(np.array([0, 0, 1.])-P*(0, 1, 1)), 0)
-            strand.overhead(M, P, N, FIBRE, np.interp(t, [0, 1], [.75, .38])[..., None]*SEDGE)
-            for z in (.30, .55, .80):
-                rk.wand(M, s.roof(np.linspace(0, 1, 9), z, k, -.20), .024, row="cane", sides=4, col=.6)
+            strand.overhead(M, P, N, FIBRE, np.interp(t, [0, 1], [.95, .50])[..., None]*np.array([1.0, .90, .62])*(.86+.14*np.sin(t*23))[..., None])
+            for z in (.14, .28, .42, .56, .70, .84, .96):          # battens the sedge is tied to, and the stalk ends that came through
+                rk.wand(M, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="cane", sides=5, col=s.g.uniform(.6, .85))
+            for i in range(110):
+                a_, z = s.g.random(), s.g.uniform(.05, .97)
+                q = s.roof(a_, z, k, -.17)
+                rk.wand(M, [q, q+(s.g.uniform(-.05, .05), -k*s.g.uniform(-.02, .08), -s.g.uniform(.06, .20))], [.006, .003], row="reed", sides=3, col=s.g.uniform(.6, 1.1))
         day = np.array([1., 1., 1.])
         for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
             s.canes(M, a, b, .0, zt, gap=.088)

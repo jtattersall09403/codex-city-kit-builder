@@ -6,6 +6,7 @@ import numpy as np
 from place import Place, rk
 import decks
 import fungus
+import hang
 import roots
 from lite import mesh, works
 from village import far, lamp_arm, mid, recentre
@@ -38,12 +39,25 @@ def outside():
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
-    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=False, shelf=fungus.shelf)
+    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=fungus.shelf)
     P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w)
     M = mesh.Mesh()
-    fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.30)
+    fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.42)
+    c_ = t.point(-.35, UP, -.15)          # a rope along the landing's edge, on pegs driven through its lip
+    f_, s_ = np.array([math.cos(-.35), math.sin(-.35), 0]), np.array([-math.sin(-.35), math.cos(-.35), 0])
+    Q = [c_+f_*2.05*max(0, math.cos(a))**.72+s_*1.62*math.copysign(abs(math.sin(a))**.72, a) for a in np.linspace(-.75, 1.35, 6)]
+    for q_ in Q:
+        decks.pole(M, q_-(0, 0, .2), q_+(0, 0, 1.0), .04, .75, 6)
+    for z_ in (.55, .95):
+        rk.wand(M, rk.spline([q_+(0, 0, z_-.05*(i % 2)) for i, q_ in enumerate(Q)], 21), .018, row="rope", sides=5, col=.85)
     for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
         fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.26)
+    for i in range(16):          # chimes of green copper that the boatmen hang from the rim, for the wind to say which way it blows
+        b_ = 3.6+(i//4)*1.05+.12*(i % 4)
+        p = t.axis(13.6)+np.array([math.cos(b_)*8.7, math.sin(b_)*8.7, -2.1])
+        rk.wand(M, [p+(0, 0, 1.2), p-(0, 0, .2)], .012, row="rope", sides=3)
+        l_ = .7+.22*(i % 4)
+        rk.tube(M, [p-(0, 0, .2), p-(0, 0, .2+l_)], [.055, .055], 8, rk.STRAND, np.array([.42, 1.1, .82]), tip=False)
     P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M)
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
@@ -55,7 +69,14 @@ def outside():
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
     spots = [(3.6, -4.2, .8), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
-    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots], 4, 1.6, 7)
+    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[::2]], 4, 1.5, 7)
+    N = mesh.Mesh()
+    fungus.bed(N, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[1::2]], 7, 1.5, 7)
+    P.put("GlowbedsTwo", 0, 0, 0, 0, "more of them", N)
+    N = mesh.Mesh()
+    fungus.threads(N, [(x, y, float(g(x, y))+.01) for x, y, w_ in spots], 5, 5, 1.1)
+    P.put("Threads", 0, 0, 0, 0, "white threads of the fungus in the mud", N)
+    hang.charms(M, t.point(-1.05, UP+1.9, .06), t.point(-.62, UP+2.0, .06), 6, .6, 4)
     P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M)
     for i, (x, y, w_) in enumerate(spots[:7]):
         P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=4., colour=[.62, .90, .82], strength=.40, why="the caps give a light of their own"))

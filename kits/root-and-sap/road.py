@@ -14,7 +14,7 @@ import rootkit as rk
 from rootkit import DEAD, HEART, LIVE, MUD, STRAND, loft, mesh, sheet, spline, tube, unit
 
 END = (1.75, 3.05)
-F0 = np.linspace(-.02, math.pi+.02, 17)
+F0 = np.linspace(-.02, math.pi+.02, 25)
 
 
 def ring(p, a, w=END[0], h=END[1], f=F0):
@@ -57,7 +57,7 @@ class Way:
         w, h = s.half(q)
         e = np.clip(np.minimum(q/.9+(1-s.loose[0])*9, (s.L-q)/.9+(1-s.loose[1])*9), 0, 1)
         p = s.ph
-        b = (.13*np.sin(f*3+q*1.0+p[0])+.10*np.sin(f*5-q*1.7+p[1])+.07*np.sin(q*2.6+f*2+p[2]))*e
+        b = (.13*np.sin(f*3+q*1.0+p[0])+.10*np.sin(f*5-q*1.7+p[1])+.07*np.sin(q*2.6+f*2+p[2])+.13*(abs(np.sin(f*4.5+.45*np.sin(q*.9+p[3])+p[4]))**.6-.6))*e          # the last: roots as thick as a thigh that run on with the way, side by side
         k = np.clip(np.sin(f), 0, 1)
         c, z = np.cos(f), np.sin(f)
         X = np.sign(c)*abs(c)**.70*(w-(out+b*(.35+.65*k)))
@@ -79,7 +79,7 @@ class Way:
         UV = np.stack([q*1.25, (f-math.pi/2)*2.2*1.2+.3*np.sin(q*.7)], -1)/2.4
         w, h = s.half(q)
         dep = np.linalg.norm(P-s.at(q)-(0, 0, 1.2), axis=-1)
-        k = np.clip(.66+.28*np.sin(f*3+q+s.ph[0])*-1+.12*np.sin(q*2.1), .42, 1.05)
+        k = np.clip(.62+.22*np.sin(f*3+q+s.ph[0])*-1+.10*np.sin(q*2.1)+.34*(abs(np.sin(f*4.5+.45*np.sin(q*.9+s.ph[3])+s.ph[4]))**.6-.6)*-1, .30, 1.08)
         col = np.repeat(k[..., None], 3, -1)*s.state
         low = np.clip(1-np.sin(np.clip(f, 0, math.pi))*2.4, 0, 1)[..., None]*(.7 if s.state[2] < 1 else .15)
         col = col*(1-low)+col*np.array([.62, .92, .42])*low
@@ -94,20 +94,20 @@ class Way:
         sheet(M, floor, G, G[..., :2]/2.4, np.broadcast_to((0, 0, 1.), G.shape), np.repeat((np.interp(abs(x), [.4, 1], [1., .5])[None]*np.ones((len(Q), 1)))[..., None], 3, -1)*(np.array([1, .96, .9]) if s.state[2] < 1 else np.array([.95, .98, 1.])))
         return s
 
-    def roots(s, n=None, thick=(.07, .17), sides=5, across=.5):
+    def roots(s, n=None, thick=(.05, .19), sides=7, across=.5):
         """Roots over the wall: some run with it, some come up one side, cross overhead and go down the other."""
-        n = n or round(s.L*1.5)
+        n = n or round(s.L*2.2)
         for i in range(n):
             r = s.g.uniform(*thick)
-            t = np.linspace(0, 1, 11)
+            t = np.linspace(0, 1, 17)
             if s.g.random() < across:
                 a = s.g.uniform(.1, .9)*s.L
                 q = np.clip(a+s.g.uniform(-1.3, 1.3)*(t-.5)+.2*np.sin(t*6+i), .06, s.L-.06)
-                f = np.linspace(-.03, math.pi+.03, 11)
+                f = np.linspace(-.03, math.pi+.03, 17)
                 if s.g.random() < .5:
                     f = f[::-1]
                 k = s.g.uniform(.55, 1.)
-                q, f = q[:max(6, int(11*k))], f[:max(6, int(11*k))]
+                q, f = q[:max(8, int(17*k))], f[:max(8, int(17*k))]
             else:
                 a = s.g.uniform(.0, .55)*s.L
                 q = np.clip(a+t*s.g.uniform(.4, .6)*s.L, .06, s.L-.06)
@@ -142,23 +142,24 @@ def road(line, seed=1, state=LIVE, half=None, n=None, hair=6, floor=MUD, **k):
     return w.roots(n).hair(hair).solids()
 
 
-def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62):
+def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62, fold=.15):
     """A round place. ways: angles, or (angle, metres its ring stands over the floor)."""
     M, g = mesh.Mesh(), rk.rng(seed)
     out = out or r+.8
     ph = g.uniform(0, 6.28, 6)
     W = [(w if isinstance(w, tuple) else (w, 0.)) for w in ways]
     state = np.asarray(state)
+    ply = 2*round(math.pi*r/1.5)          # roots that stand side by side as the wall, each about 0.75 m through
 
     def skin(a, v, o=0.):
         """a: angle; v: 0 at the floor, 1 overhead."""
         a, v = np.broadcast_arrays(np.asarray(a, float), np.asarray(v, float))
         p = v*math.pi/2
-        b = (.11*np.sin(3*a+4*v+ph[0])+.09*np.sin(5*a-3*v+ph[1])+.06*np.sin(8*a+7*v+ph[2]))*min(1.6, r/3.2)*np.cos(p)**.3
+        b = (.11*np.sin(3*a+4*v+ph[0])+.09*np.sin(5*a-3*v+ph[1])+.06*np.sin(8*a+7*v+ph[2])-fold*(abs(np.sin(a*ply/2+.7*np.sin(v*4+ph[3])+ph[4]))**.6-.6))*min(1.6, r/3.2)*np.cos(p)**.3
         R = np.cos(p)**vault*(r-b-o)
         return np.stack([R*np.cos(a), R*np.sin(a), z+np.sin(p)**.92*(high-o)-.02], -1)
     inward = lambda a, v: unit(np.array([0, 0, z+min(high*.4, 1.8)])-skin(a, v))
-    A = np.linspace(-math.pi, math.pi, (around or int(np.clip(2*math.pi*r/.7, 24, 60)))+1)+.5*math.pi/180
+    A = np.linspace(-math.pi, math.pi, (around or int(np.clip(2*math.pi*r/.30, 48, 120)))+1)+.5*math.pi/180
     V = np.linspace(0, 1, 11)**.9
     cuts = []
     for a, dz in W:
@@ -170,7 +171,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
     for a, da, v0, v1 in cuts:
         for v in (a-da, a+da):
             v = (v+math.pi) % (2*math.pi)-math.pi
-            A = np.append(A[abs(A-v) > .06], v) if abs(abs(v)-math.pi) > .06 else A
+            A = np.append(A[abs(A-v) > .022], v) if abs(abs(v)-math.pi) > .022 else A
         for v in (v0, v1):
             if v > 0:
                 V = np.append(V[(abs(V-v) > .03) | (V == 0) | (V == 1)], v)
@@ -182,7 +183,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
     N = unit(np.cross(skin(a+e, v)-skin(a-e, v), skin(a, np.clip(v+e, 0, 1))-skin(a, np.clip(v-e, 0, 1)))+1e-9)
     N = np.where((N*inward(a, v)).sum(-1, keepdims=True) < 0, -N, N)
     N[-1] = (0, 0, -1)
-    k = np.clip(.72-.26*np.sin(3*a+4*v+ph[0])+.12*np.sin(9*a), .40, 1.05)*(1-.35*v)
+    k = np.clip(.66-.20*np.sin(3*a+4*v+ph[0])+(.75*(abs(np.sin(a*ply/2+.7*np.sin(v*4+ph[3])+ph[4]))**.6-.6) if fold else .12*np.sin(9*a)), .26, 1.08)*(1-.35*v)
     col = np.repeat(k[..., None], 3, -1)*state
     dead = np.zeros((len(V)-1, len(A)-1), bool)
     UV = np.stack([v*(high+r)*.62/2.4*1.3, a*r/2.4/1.0*(round(2*math.pi*r/2.4)*2.4/(2*math.pi*r))], -1)
@@ -201,11 +202,13 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         if np.linalg.norm(L[0]-R[0]) > np.linalg.norm(L[0]-R[-1]):
             L = L[::-1]
         loft(M, STRAND, L, R, .52*state, n=53, look=("to", np.array([(out*.9)*math.cos(w), (out*.9)*math.sin(w), z+dz+1.4])))
-        F = np.array([L[0]*(1, 1, 0)+(0, 0, z+dz), L[-1]*(1, 1, 0)+(0, 0, z+dz)])
-        F = F*np.array([.985, .985, 1.])-(0, 0, .002)
-        s0 = np.array([-math.sin(w), math.cos(w), 0])*.22*(1 if (R[0]-R[-1]) @ np.array([-math.sin(w), math.cos(w), 0]) > 0 else -1)
-        loft(M, floor, F+np.array([s0, -s0]), R[[0, -1]]+np.array([s0, -s0]), .7, n=3, look=np.array([0, 0, 1.]))
+        # the floor of the way: it starts well inside the chamber and a finger under its floor, so that no seam is ever open between them
         c, s_ = np.array([math.cos(w), math.sin(w), 0]), np.array([-math.sin(w), math.cos(w), 0])
+        y = np.linspace(-1, 1, 7)*(END[0]+.28)
+        x = np.array([r*math.cos(min(1.2, da))-.55, r*.93, r*1.04, (r+out)/2+.05, out+.02]) if dz < .3 else np.array([r*math.cos(min(1.2, da))+.02, r*1.02, (r*1.05+out)/2, out+.02])
+        h = np.interp(x, [r*.97, r*1.06], [-.035, -.004]) if dz < .3 else x*0-.004
+        Y = c*x[:, None, None]+s_*y[None, :, None]+np.array([0, 0, 1.])*(z+dz+h)[:, None, None]
+        sheet(M, floor, Y, Y[..., :2]/2.4, np.broadcast_to((0, 0, 1.), Y.shape), np.interp(abs(y), [1.2, 2.], [.9, .6])[None, :, None]*np.ones((len(x), 1, 3)))
         M.hull(np.array([c*x+s_*y*END[0]+(0, 0, z+dz+h) for x in (r*.85, out) for y in (-1, 1) for h in (0, -.4)]))
         for y in (-1, 1):
             M.hull(np.array([c*x+s_*y*(END[0]+t)+(0, 0, z+dz+h) for x in (r*.96, out) for t in (.05, .5) for h in (0, 2.6)]))
@@ -226,15 +229,15 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
     for i in range(roots):          # roots that rise from the floor and lean over
         b = g.uniform(-math.pi, math.pi)
         rr = g.uniform(.09, .20)*min(1.7, max(1, r/4))
-        t_ = np.linspace(0, 1, 11)
+        t_ = np.linspace(0, 1, 16)
         aa = b+g.uniform(-.55, .55)*t_+.06*np.sin(t_*8+i)
         vv = t_*g.uniform(.55, .96)
-        if min(near(x) for x in aa[:7]) < (END[0]+.25)/r:
+        if min(near(x) for x in aa[:10]) < (END[0]+.25)/r:
             vv = .52+t_*.40
         p = skin(aa, vv)+inward(aa, vv)*rr*.3
         p[0] = p[0]-(0, 0, .15) if vv[0] < .1 else skin(aa[0], vv[0], -rr*1.6)
         p[-1] = skin(aa[-1], vv[-1], -rr*1.5)
-        tube(M, p, [rr*1.3, rr, rr*.8, rr*.4], 6, STRAND, state*g.uniform(.66, 1.1), tip=False)
+        tube(M, p, [rr*1.3, rr, rr*.8, rr*.4], 8, STRAND, state*g.uniform(.66, 1.1), tip=False)
     for i in range(hair):
         b, vv = g.uniform(-3, 3), g.uniform(.6, .95)
         p = skin(b, vv)

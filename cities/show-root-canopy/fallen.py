@@ -6,6 +6,7 @@ import numpy as np
 from place import Place, rk
 import crown
 import decks
+import hang
 import hung
 import roots
 import trunk
@@ -34,6 +35,24 @@ def outside():
         a = np.linspace(0, 2*math.pi, 9)[:-1]
         M.hull(np.array([(x_, 1+2.75*math.cos(b), z0+2.75*math.sin(b)) for x_ in (x, x+2.9) for b in a]))
     door_frame(M, 0., 1.0-3.02, .92)
+    from rooms import PORTS
+    for x_, k_ in PORTS:          # the same knot-holes as the hall has inside
+        c_ = np.array([x_, 1.0+k_*.1, z0+.75])
+        o_ = rk.unit(np.array([0, k_, .30]))
+        T = np.concatenate([np.asarray(p[0]) for p in M.parts[rk.STRAND][:1]])
+        near = np.linalg.norm((T.reshape(-1, 3)-c_)*(1, 0, 0), axis=1) < .8
+        V = T.reshape(-1, 3)[near]
+        d_ = (V-c_) @ o_
+        off = np.linalg.norm((V-c_)-d_[:, None]*o_, axis=1)
+        trunk.porthole(M, c_+o_*float(np.median(d_[(off < .7) & (d_ > 0)])), o_, .34, .30, seed=int(abs(x_)*10))
+    ax = np.stack([np.linspace(-9.2, 8.6, 20), np.full(20, 1.0), np.full(20, z0)], 1)
+    hang.green(M, ax, 2.95, 190, 5, 1.15, side=.85, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"))
+    hang.hair(M, ax[12:], 2.9, 24, 1.2, 6, rk.DEAD, floor=.9)
+    for x_, b_, l_ in ((-7.6, .55, 1.3), (-5.2, -.35, .9), (2.4, .7, 1.5), (4.9, -.6, 1.0), (-2.9, 1.15, .7)):          # stubs of the boughs it broke when it fell
+        o_ = np.array([-.35, math.sin(b_), math.cos(b_)])
+        p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
+        rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
+        rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .05], 6, rk.HEART, .8, tip=True)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
@@ -63,6 +82,8 @@ def outside():
     h = roots.disc(2.6, 12, rk.LIVE, 26)
     q, _ = trunk.lay(mesh.Mesh().add(tilt_up(h)), (0, 0, 0), math.pi*.76, .62)
     M.add(q, tuple(f*1.2))
+    L_ = np.array([f*k for k in np.linspace(1.5, 15, 14)])
+    hang.green(M, L_, np.linspace(1.75, 1.0, 14), 60, 8, 1., side=.9)
     P.put("LeaningTree", lx, ly, G(lx, ly)-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
     # the nest
     nx, ny = 18.5, 13.5
@@ -80,6 +101,16 @@ def outside():
     P.put("NestRamp", 11.0, .0+7.2, None, 0, "a trunk fallen against it, the way up", ramp_solid(M, 1.05, .56, 17.5), True)
     # the yard of whoever shapes wood here
     P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
+    M = mesh.Mesh()          # the shapers' litter, and staves leant to season
+    for i, (x, y, r_, n_) in enumerate(((-3.6, -5.6, 1.1, 60), (-6.6, -7.4, .9, 36), (-1.4, -6.6, .8, 24))):
+        hang.shavings(M, (x, y, G(x, y)+.02), r_, n_, i, .12)
+    for i in range(12):
+        x = -3.9+.17*i+.04*math.sin(i*3)
+        y = -2.25-.06*(i % 3)
+        rk.tube(M, [(x, y-.55, G(x, y-.55)-.02), (x+.03, y-.18, G(x, y)+1.2), (x-.02+.05*math.sin(i), y+.12, G(x, y)+2.3+.12*(i % 4))], [.024, .028, .018], 5, rk.HEART, np.array([1.2, 1.05, .8])*(.7+.07*(i % 5)), tip=True)
+    hang.litter(M, (-4., -6.2, G(-4., -6.2)+.02), 2.6, 50, 5)
+    hang.hanks(M, (-6.0, -4.95, G(-6., -5.)+2.35), (-3.2, -4.7, G(-6., -5.)+2.35), 7, .5, 6, ("brown", "straw", "red"))
+    P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):
         P.put("LampArm", x, y, z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None)

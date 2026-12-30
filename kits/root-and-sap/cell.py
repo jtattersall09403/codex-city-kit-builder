@@ -20,8 +20,10 @@ E8 = rk.EIGHTH
 
 
 class Cell:
-    def __init__(s, a=3.8, floors=1, door=6, windows=None, stair=None, seed=1, flesh=False, height=2.95, holes=None, top="beams", tint=1.):
+    def __init__(s, a=3.8, floors=1, door=6, windows=None, stair=None, seed=1, flesh=False, height=2.95, holes=None, top="beams", tint=1., grown=True):
         s.a, s.floors, s.door, s.win, s.stair, s.flesh, s.H, s.top = a, floors, door, windows or {}, stair, flesh, height, top
+        s.grown = grown
+        s.deco = mesh.Mesh()          # what hangs on the walls, apart from them, so that a room's check still finds the wall behind it
         s.M, s.g, s.holes = mesh.Mesh(), rk.rng(seed), holes or {}
         s.L = 2*a*math.tan(E8/2)
         s.mat, s.tint = (FLESH if flesh else HEART), np.array([1, .97, .9])*tint if flesh else np.array([1., 1., 1.])*tint
@@ -31,6 +33,11 @@ class Cell:
     def dirs(s, k):
         t = k*E8
         return np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
+
+    def face(s, k, l=0):
+        """A side of a storey as a place to hang things on: (u, v), 0 to 1 across and up, gives the point and the way it looks."""
+        n, t = s.dirs(k)
+        return lambda u, v: (n*(s.a+.02)+t*(u-.5)*s.L+(0, 0, l*STOREY+v*(STOREY-.1)), -n)
 
     def wall(s, k, l):
         """One side of one storey, with its door or window."""
@@ -43,23 +50,24 @@ class Cell:
             hole = (s.g.uniform(-.15, .15)*L*.6, 1.12, .78, .98, "window")
         for q in s.holes.get((l, k), ()):
             hole = q
-        U, Z = np.linspace(-L/2, L/2, 9), np.linspace(0, H, 8)
+        U, Z = np.linspace(-L/2, L/2, 15), np.linspace(0, H, 10)
         if hole:
             u, z, w, h, kind = hole
             for v in (u-w/2-.03, u+w/2+.03):
-                U = np.append(U[(abs(U-v) > .16) | (abs(U) > L/2-1e-6)], v)
+                U = np.append(U[(abs(U-v) > .10) | (abs(U) > L/2-1e-6)], v)
             for v in (z, z+h+.10):
-                Z = np.append(Z[(abs(Z-v) > .2) | (Z < 1e-6) | (Z > H-1e-6)], v)
+                Z = np.append(Z[(abs(Z-v) > .15) | (Z < 1e-6) | (Z > H-1e-6)], v)
         U, Z = np.unique(U.round(5)), np.unique(Z.round(5))
         uu, zz = np.meshgrid(U, Z)
         e = np.clip((L/2-abs(uu))/.35, 0, 1)
         off = (.05*np.sin(uu*2.3+zz*1.7+s.ph[k])+.035*np.sin(uu*4.1-zz*2.9+s.ph[k-1]))*e*(1.6 if s.flesh else 1.)
-        off = np.minimum(off, .035)
+        off = np.clip(off, -.03, .022)          # as uneven as a hand leaves it, and a shelf or a peg rail still lies flat
         P = n*s.a+t*uu[..., None]+np.array([0, 0, 1.])*(z0+zz-.06*(zz < 1e-6)+.05*(zz > H-1e-6))[..., None]+n*(off+.02)[..., None]
         N = unit(np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)))
         N = np.where((N @ n)[..., None] > 0, -N, N)
         ax = np.stack([(uu+k*L)/2.4, (z0+zz)/2.4], -1) if not s.flesh else np.stack([(z0+zz)/2., (uu+k*L)/2.], -1)
-        c = np.clip(1.02-.38*np.exp(-zz/.30)-.22*np.exp(-(H-zz)/.35), .3, 1.)*(1-.25*(1-e))
+        fold = .5+.5*np.sin(uu*5.2+.9*np.sin(zz*1.3+s.ph[k])+s.ph[(k+3) % 8])          # the tree's own folds, darker where they go in
+        c = np.clip(1.02-.46*np.exp(-zz/.40)-.34*np.exp(-(H-zz)/.55), .25, 1.)*(1-.40*(1-e))*(.70+.34*fold)
         col = np.repeat(c[..., None], 3, -1)*s.tint
         dead = np.zeros((len(Z)-1, len(U)-1), bool)
         if hole:
@@ -229,6 +237,12 @@ class Cell:
                 tube(M, P, [.24, .16, .15, .18], 7, STRAND, LIVE*s.g.uniform(.72, .95), tip=False)
             else:
                 tube(M, P, [.20, .11, .11, .17], 6, FLESH, s.tint*.82, tip=False)
+        if not s.flesh and s.grown:          # living roots that have found their way in
+            import hang
+            for l in range(s.floors):
+                for k in range(8):
+                    if k != s.door or l:
+                        hang.creepers(s.deco, s.face(k, l), 1 if k in s.win.get(l, ()) else 3, l*10+k, (.010, .034), LIVE*np.array([1.05, .92, .74])*s.tint, 1., .75)
         # the ceiling
         R = rk.ngon(s.a+.12)
         q = np.array([0, .35, .7, 1.])

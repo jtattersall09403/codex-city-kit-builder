@@ -69,3 +69,36 @@ def moss(M, ends, every=2, seed=8):
     g = rk.rng(seed)
     P = [np.asarray(p)+g.uniform(-.25, .25, 3)*(1, 1, 0)-(0, 0, .05) for p, _ in ends[::every]]
     cover.moss(M, P, rk.MOSS)
+
+
+def beards(M, t, rows, n=5, seed=9, long=1.7):
+    """Grey moss along the limbs themselves: long locks by the trunk, shorter towards the leaves. rows: what `boughs` was given."""
+    from lite import cover
+    g = rk.rng(seed)
+    P = []
+    for a, z, L, rise in rows:
+        d = np.array([math.cos(a), math.sin(a), 0])
+        for i in range(n):
+            q = g.uniform(.12, .8)
+            P.append(t.point(a, z, 0)*(0, 0, 1)+t.axis(z)*(1, 1, 0)+d*(t.rad(a, z)+L*q)+(g.uniform(-.2, .2), g.uniform(-.2, .2), rise*min(1, q*1.2)))
+    cover.moss(M, P, rk.MOSS, seed, (.5, long), (.35, .7))
+
+
+def climb(M, t, n=30, z0=.2, z1=7., seed=4, tint=(.8, .95, .65), kinds=("ivy", "trails", "ivy", "fern"), size=1.):
+    """Ivy, trailers and ferns that have taken a trunk's bark, most of them low and on one side."""
+    g = rk.rng(seed)
+    a0 = g.uniform(-3, 3)
+    for i in range(n):
+        a, z = a0+g.normal(0, .9), z0+(z1-z0)*g.random()**1.7
+        if any(abs((a-c+math.pi) % (2*math.pi)-math.pi) < da+.6/t.r and zz-.8 < z < zt+.4 for c, da, zz, zt in t.cuts):
+            continue
+        o = np.array([math.cos(a), math.sin(a), 0])
+        s = np.array([-o[1], o[0], 0])
+        p, S, k = t.point(a, z, .02), size*g.uniform(.5, 1.05), kinds[int(g.integers(len(kinds)))]
+        c = np.array(tint)*g.uniform(.6, 1.05)
+        if k == "fern":
+            for q in (-.8, 0, .8):
+                rk.card(M, p-o*.08, s*S*.5, unit(o*.7+s*q+(0, 0, .55))*S*.75, "fern", c, out=unit(o+(0, 0, .8)))
+        else:
+            e = unit((0, 0, 1.)+s*g.uniform(-.5, .5))
+            rk.card(M, p-e*S*.5, np.cross(e, o)*S*.8, e*S, k, c, out=o)

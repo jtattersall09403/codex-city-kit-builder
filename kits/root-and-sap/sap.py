@@ -24,32 +24,85 @@ def blob(x, y, r, seed=1, long=1., turn=0.):
     return np.column_stack([x+X*math.cos(turn)-Y*math.sin(turn), y+X*math.sin(turn)+Y*math.cos(turn)])
 
 
-def pool(M, ring, z=0., seed=1):
-    """ring: its outline, counter-clockwise (x, y), from `blob` or any closed line."""
+def pool(M, ring, z=0., seed=1, lip=True):
+    """ring: its outline, counter-clockwise (x, y), from `blob` or any closed line. The ground is worn into a rim round it, and the sap stands in the hollow, below that rim."""
     P = np.asarray(ring, float)
     c = P.mean(0)
     P = np.vstack([P, P[:1]])
-    q = np.array([1.10, 1.04, .985, .93, .60, .30, .0])
-    h = np.array([-.05, .018, .022, .012, .020, .028, .030])
-    X = np.stack([np.concatenate([c+(P-c)*k, np.full((len(P), 1), z+v)], 1) for k, v in zip(q, h)])
-    X[3:, :, 2] += .010*np.sin(X[3:, :, 0]*4+seed)*np.sin(X[3:, :, 1]*3.1)
+    g = rk.rng(seed)
+    n, r = len(P), np.linalg.norm(P-c, axis=1).mean()
+    a = np.linspace(0, 2*math.pi, n)
+    ph = g.uniform(0, 6.28, 3)
+    if lip:          # the rim: earth and rootlets, stained by what has run over it
+        w = min(.34, .16+.10*r)*(1+.35*np.sin(3*a+ph[0])+.25*np.sin(7*a+ph[1]))
+        d = unit(P-c)
+        o = np.array([1.5, .95, .45, .10, -.12])
+        h = np.array([-.03, .028, .050, .034, -.02])
+        X = np.stack([np.concatenate([P+d*(w*k)[:, None], (z+v+.012*np.sin(9*a+ph[2])*(v > 0))[:, None]], 1) for k, v in zip(o, h)])
+        N = unit(np.stack([np.concatenate([d*k, np.full((n, 1), 1.)], 1) for k in (.2, .4, .0, -.7, -.9)]))
+        sheet(M, rk.MUD, X, X[..., :2]/2.4, N, np.array([.85, .80, .72, .50, .34])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
+    q = np.array([1.02, .93, .60, .30, .0])
+    X = np.stack([np.concatenate([c+(P-c)*k, np.full((n, 1), z+v)], 1) for k, v in zip(q, (.016, .010, .012, .014, .014))])
+    X[1:, :, 2] += .006*np.sin(X[1:, :, 0]*4+seed)*np.sin(X[1:, :, 1]*3.1)
     N = np.broadcast_to((0, 0, 1.), X.shape).copy()
-    N[:3, :, :2] = np.array([.9, .1, -.7])[:, None, None]*unit(P-c)
-    N = unit(N)
-    r = np.linalg.norm(P-c, axis=1).mean()
-    c_ = np.repeat(np.repeat(np.array([.22, .34, .5, .8, .95, 1., 1.])[:, None], len(P), 1)[..., None], 3, -1)
-    sheet(M, AMBER, X, X[..., :2]/1.2, N, c_)
+    N[0, :, :2] = -.6*unit(P-c)
+    c_ = np.repeat(np.repeat(np.array([.34, .62, .92, 1., 1.])[:, None], n, 1)[..., None], 3, -1)
+    sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
+    for i in range(max(2, round(r*2.5))):          # a root or two that lies across its edge
+        b = g.uniform(0, 6.28)
+        e, s = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
+        k = float(np.interp(b, a, np.linalg.norm(P-c, axis=1)))
+        m, l, t = np.array([*c, z]), g.uniform(.3, .8), g.uniform(.018, .045)
+        tube(M, spline([m+e*(k+.25)+s*l-(0, 0, .03), m+e*(k+.06)+s*l*.5+(0, 0, .05), m+e*(k*.92)+(0, 0, .035), m+e*(k*.8)-s*l*.4-(0, 0, .03)], 8), [t, t*1.1, t*.5], 5, STRAND, rk.LIVE*g.uniform(.6, .9), tip=False)
 
 
-def drips(M, pts, seed=1, long=.8, r=.05):
-    """Sap that hangs from each point and has set, with a bead at its end."""
+def above(M, p, most=6.):
+    """The nearest surface of the model straight over a point, or None: where something hangs from."""
+    best = None
+    for k, rows in M.parts.items():
+        if k in (AMBER, rk.LEAF, rk.MOSS):
+            continue
+        for T in rows:
+            T = np.asarray(T[0])
+            a, b, c = T[:, 0], T[:, 1], T[:, 2]
+            d = (b[:, 0]-a[:, 0])*(c[:, 1]-a[:, 1])-(c[:, 0]-a[:, 0])*(b[:, 1]-a[:, 1])
+            with np.errstate(all="ignore"):
+                u = ((p[0]-a[:, 0])*(c[:, 1]-a[:, 1])-(c[:, 0]-a[:, 0])*(p[1]-a[:, 1]))/d
+                v = ((b[:, 0]-a[:, 0])*(p[1]-a[:, 1])-(p[0]-a[:, 0])*(b[:, 1]-a[:, 1]))/d
+            z = a[:, 2]+u*(b[:, 2]-a[:, 2])+v*(c[:, 2]-a[:, 2])
+            on = (u >= -1e-6) & (v >= -1e-6) & (u+v <= 1+1e-6) & (z > p[2]+.02) & (z < p[2]+most)
+            if on.any():
+                best = min(best or 1e9, float(z[on].min()))
+    return best
+
+
+def drips(M, pts, seed=1, long=.8, r=.05, find=True):
+    """Sap that wells out of the wood over each point, runs down in strings and has set, a bead at the end of each. Every string starts in the surface that is
+    really over it (`above`), so none hangs from nothing; a point with no wood over it gets none."""
     g = rk.rng(seed)
     for p in pts:
         p = np.asarray(p, float)
-        for i in range(int(g.integers(1, 4))):
-            o = p+(g.uniform(-.14, .14), g.uniform(-.14, .14), .05)
-            l, k = long*g.uniform(.3, 1.), r*g.uniform(.6, 1.3)
-            tube(M, [o, o-(0, 0, l*.35), o-(0, 0, l*.8), o-(0, 0, l)], [k*1.6, k*.7, k*.45, k*.85], 6, AMBER, 1.1)
+        first = None
+        for i in range(int(g.integers(3, 6))):
+            o = p+(g.normal(0, .11), g.normal(0, .11), 0)
+            if find:
+                z = above(M, o-(0, 0, .5))
+                if z is None:
+                    continue
+                o[2] = z
+            first = o if first is None else first
+            l, k = long*g.uniform(.25, 1.)**1.3, r*g.uniform(.45, .85)
+            t = np.array([-.06, .02, .10, .22, .50, .80, .93, 1.0, 1.06])
+            q = np.array([3.4, 2.7, 1.5, .85, .45, .34, .62, .95, .25])
+            z = -t*l
+            z[:3] = (.07, -.02, -min(.10, l*.2))
+            tube(M, np.stack([o[0]+.012*np.sin(t*5+i), o[1]+.012*np.cos(t*4+i), o[2]+z], 1), k*q, 7, AMBER, 1., tip=True)
+        if first is not None:          # the wound it comes from: a swelling of old sap on the wood, darker, spread along it
+            a = np.linspace(0, 2*math.pi, 13)
+            w = r*g.uniform(3.6, 5.)
+            X = np.stack([np.stack([first[0]+k*w*(1+.25*np.sin(3*a+seed))*np.cos(a)*1.5, first[1]+k*w*(1+.25*np.sin(3*a+seed))*np.sin(a), first[2]+v+0*a], -1) for k, v in ((1., .05), (.75, -.015), (.35, -.045), (0, -.05))])
+            N = unit(np.stack([np.stack([k*np.cos(a), k*np.sin(a), -1+0*a], -1) for k in (1.6, .8, .3, 0)]))
+            sheet(M, AMBER, X, X[..., :2]/1.2, N, np.array([.45, .7, .95, 1.])[:, None, None]*np.ones((1, 13, 3)))
 
 
 def run(M, line, r=.10, seed=1):

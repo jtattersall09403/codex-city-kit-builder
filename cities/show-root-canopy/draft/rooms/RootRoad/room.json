@@ -76,8 +76,8 @@
    -4.634
   ],
   "hi": [
-   15.405,
-   49.904,
+   15.442,
+   49.887,
    5.032
   ]
  },
@@ -343,6 +343,54 @@
     1.2
    ],
    "built": false
+  },
+  {
+   "id": "coil-spot",
+   "role": "store",
+   "position": [
+    14.316,
+    18.477,
+    -1.2,
+    1.4708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "hall-jar-spot",
+   "role": "store",
+   "position": [
+    -7.02,
+    36.726,
+    -3.6,
+    3.3208
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "hall-crate-spot",
+   "role": "store",
+   "position": [
+    -9.666,
+    29.025,
+    -3.6,
+    -0.8292
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    1.2
+   ],
+   "built": false
   }
  ],
  "fires": [
@@ -574,8 +622,8 @@
    "form": "Skyrim.esm:01397E",
    "want": "a dagger set fast in the sap",
    "at": [
-    -7.326,
-    38.078,
+    -7.33,
+    38.099,
     -1.084
    ],
    "turn": 0.0,
@@ -586,9 +634,9 @@
    "form": "Skyrim.esm:012FE8",
    "want": "a gatherer's basket set fast in the sap",
    "at": [
-    -8.312,
-    37.739,
-    -0.318
+    -8.341,
+    37.817,
+    -0.317
    ],
    "turn": 1.2,
    "why": "things set fast in the wall of sap"
@@ -598,8 +646,8 @@
    "form": "Skyrim.esm:0319E4",
    "want": "a skull behind the sap",
    "at": [
-    -9.063,
-    37.656,
+    -9.06,
+    37.651,
     -1.26
    ],
    "turn": 2.4,
@@ -610,8 +658,8 @@
    "form": "Skyrim.esm:0318EC",
    "want": "a lantern that went under",
    "at": [
-    -7.989,
-    38.103,
+    -8.008,
+    38.169,
     -1.852
    ],
    "turn": 3.6,

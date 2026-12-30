@@ -5,6 +5,7 @@ import numpy as np
 
 from place import Place, rk
 import decks
+import hang
 import lodge
 import road
 import roots
@@ -35,7 +36,7 @@ def outside():
     # the root that rears up over the river: its head blunt and dead, its foot in the bank
     M = mesh.Mesh()
     L = [(-9.5, 13, -1.5), (-8.0, 9.4, 3.2), (-6.6, 4.8, 7.4), (-4.6, .2, 9.0), (-1.4, -4.4, 8.2), (2.2, -7.2, 7.6)]
-    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=24, plies=3, twist=.16, strands=9, seed=4, moss=.25, blunt=True)
+    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=36, n=34, plies=4, twist=.16, strands=16, seed=4, moss=.25, blunt=True)
     f = rk.unit(np.gradient(C, axis=0))
     n = len(C)
 
@@ -48,16 +49,40 @@ def outside():
         a = math.radians(-175+350*v)-S
         o = s*math.cos(a)+b*math.sin(a)
         return c+o*r*.99, o
-    sap.taps(M, face, 190, 5, .26)
+    sap.taps(M, face, 210, 5, .30)
+    hang.hair(M, C[4:-6], R[4:-6], 60, 1.7, 5, rk.DEAD)
+    hang.green(M, C, R, 60, 6, 1.1, side=.9, k0=1, k1=len(C)*2//3)
     g_ = rk.rng(8)
-    sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.4, .6))[0] for i in range(9)], 3, 1.1, .05)
+    sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]-(0, 0, .15) for i in range(12)], 3, 1.5, .06)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)
     # two more that hold the bank up, and what runs over the shelf
     M = mesh.Mesh()
     roots.great(M, [(10, 14, 2.), (8.8, 9.0, 5.6), (7.4, 5.4, 4.0), (6.6, 2.6, .9), (6.4, -1.2, .3), (7.2, -6., -1.6)], [1.5, 1.35, 1.15, 1.0, .8, .5], rk.DEAD, seed=9, strands=6, moss=.4)
     roots.great(M, [(3.8, 12, 4.2), (3.4, 8.0, 4.6), (4.6, 5.0, 2.6), (4.0, 2.4, .5), (2.8, -1.5, -.4)], [.7, .66, .6, .5, .3], rk.DEAD, seed=10, strands=3, sides=12)
     roots.great(M, [(-4.5, 12, 4.4), (-3.9, 7.8, 4.8), (-3.5, 5.0, 2.9), (-4.2, 2.0, .5), (-6.4, -1.8, -.4)], [.8, .72, .62, .5, .32], rk.DEAD, seed=12, strands=3, sides=12)
+    g_ = rk.rng(31)
+    for i in range(54):          # rootlets that hang out of the cut bank, and thicker ones that crawl down it to the water
+        x = g_.uniform(-15, 17)
+        y = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)+g_.uniform(-.2, .9)
+        if abs(x) < 2.4:
+            continue
+        t = g_.uniform(.02, .11) if i % 4 else g_.uniform(.12, .22)
+        l, w = g_.uniform(1.2, 4.6) if i % 4 else g_.uniform(4., 7.), g_.uniform(-.9, .9)
+        q = np.linspace(0, 1, 9)
+        Q = np.stack([x+w*q+.16*np.sin(q*8+i), y-l*q, 0*q], 1)
+        Q[:, 2] = [float(g(u, v)) for u, v in Q[:, :2]]
+        Q[:, 2] += t*.45
+        Q[0, 2] -= t*2
+        rk.tube(M, Q, [t*1.2, t, t*.75, t*.3], 6 if t > .1 else 5, rk.STRAND, rk.DEAD*g_.uniform(.6, 1.), tip=True)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)
+    M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
+    for i in range(5):
+        x, y, z = 8.6+i*.52, -1.75+i*.19, float(g(9.6, -1.6))+2.42
+        rk.wand(M, [(x, y, z), (x, y, z-.5)], .010, row="rope", sides=4)
+        hang.bead(M, (x, y, z-.72), .15, np.array([1.1, .62, .24])*(.8+.08*i), .75, 1.7, 9)
+    hang.charms(M, (3.4, 2.5, 3.2), (1.2, 3.35, 3.75), 8, .7, 4)
+    hang.litter(M, (6.4, -4.2, float(g(6.4, -4.2))+.02), 2.4, 70, 5, (.8, .7, .5))
+    P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
     m = road.mouth(3, rk.DEAD)
     P.put("RoadMouth", 0, 4.0, .55, 0, "the mouth of the road inside the root", m.M)
     P.door("RootRoad", dict(at=(0, 4.0, .55), angle=-S, w=2.6, h=2.6), what="the dark between the roots", leaf=None)

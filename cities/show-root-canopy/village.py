@@ -6,6 +6,7 @@ import numpy as np
 from place import Place, rk
 import crown
 import decks
+import hang
 import hung
 import roots
 import trunk
@@ -38,6 +39,7 @@ def outside():
     t.build()
     t.roots(1.0, .52, ground=lambda x, y: float(g(x, y)), sides=8)
     t.wrap(5, .4, DECK-.5, .13)
+    crown.climb(t.M, t, 46, .3, 13., 4)
     P.put("House", 0, 0, 0, 0, "the hollow cypress", t.M, True)
     P.door("TrunkHouse", d, what="the hunters' door, a round-headed leaf of split board")
     r = decks.ring(t, DECK, 2.3, 0, 8, gaps=[(-S-.62, 1.7), (2.42, 1.5), (.36, 1.5)], seed=3)
@@ -50,11 +52,13 @@ def outside():
         q.build()
         q.roots(1.7, .36, ground=lambda u, v, x=x, y=y: float(g(x+u, y+v)))
         q.wrap(4, .5, 9., .09)
+        crown.climb(q.M, q, 40, .3, 11., seed)
         e = crown.boughs(q, rows, seed=seed)
         P.put(key+"Tree", x, y, 0, 0, "a living cypress", q.M, True)
         L = mesh.Mesh()
         crown.leaves(L, e, "flat", 2.5, 14, seed, (.92, 1., .80))
         crown.moss(L, e, 1)
+        crown.beards(L, q, rows, 7, seed)
         crown.moss(L, [(np.asarray(p)*(.7, .7, 1)-(0, 0, .35), 0) for p, _ in e[::2]], 1, seed+1)
         P.put(key+"Crown", x, y, 0, 0, "its crown", L, True)
         P.put(key+"Deck", x, y, 0, 0, "a deck round it", decks.ring(q, z, 1.75, *deck, gaps=gaps, seed=seed), True)
@@ -70,12 +74,26 @@ def outside():
     P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", recentre(roots.ramp(a, b, .72, 1.35, seed=3), mid(a, b)), True)
     # hung rooms
     for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
-        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13))
+        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.78, 1.0, .66), (1.08, .92, .74))[seed-1])
         c, q = math.cos(-yaw), math.sin(-yaw)
         v = np.array(top)-(x, y, z)
         P.put(key, x, y, z, yaw, "a room that hangs in the tree", b.outside(to=(c*v[0]-q*v[1], q*v[0]+c*v[1], v[2])), True)
         w = -b.prof(b.fz)
         P.door(room, dict(at=(0, w-.05, z), angle=-S, w=1.15, h=1.95), x, y, yaw, "the round mouth of the hanging room, a hide drawn aside", leaf=None)
+    M = mesh.Mesh()          # what hangs under the decks and between the trees
+    g_ = rk.rng(77)
+    P_ = [np.array([r_*math.cos(a), r_*math.sin(a), z]) for (cx, cy), z, r_ in (((0, 0), DECK-.12, 6.0),) for a in np.linspace(0, 6.28, 26)[:-1]]
+    P_ += [np.array([cx+r_*math.cos(a), cy+r_*math.sin(a), z]) for (cx, cy), z, r_ in ((WEST, 6.3, 3.9), (EAST, 4.8, 3.7)) for a in np.linspace(.2, 6.4, 13)[:-1]]
+    from lite import cover
+    cover.moss(M, [p for i, p in enumerate(P_) if i % 3], rk.MOSS, 5, (.4, 1.5), (.35, .7))
+    hang.hair(M, np.array([[-5, -4, 4.3], [0, -5.9, 4.3], [5, -4, 4.3]]), .1, 1, .4)
+    P.put("Beards", 0, 0, 0, 0, "grey moss under the decks", M)
+    M = mesh.Mesh()
+    hang.charms(M, (-2.6, -6.15, DECK+1.0), (.2, -6.3, DECK+1.0), 11, .5, 3)
+    hang.netbag(M, (1.45, -6.05, DECK+.95), .16, 3, 4, .12)
+    hang.hammock(M, (-5.6, -2.6, DECK+1.25), (-4.4, -4.6, DECK+1.25), .85, .5, 5, "straw", "red")
+    hang.hanks(M, (3.6, -4.6, DECK+1.02), (5.0, -2.9, DECK+1.02), 7, .45, 6)
+    P.put("DeckStrings", 0, 0, 0, 0, "shells, dyed weft and a hammock along the rail", M)
     # the landing and the smoking floor
     j = works.jetty([(0, 0), (6.4, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.75, start=True, seed=3)
     P.put("Jetty", 8.6, -17.0, 0, -.9, "the landing", j)
@@ -116,7 +134,9 @@ def far(P, rows, key="Far"):
             t = trunk.Trunk(1.5-.2*(i % 2), 18+i*2, 40+i, flare=1.1, foot=1.8, top="bough", taper=.5, lobes=6, around=22)
             t.build()
             t.roots(1.9, .30, sides=6)
-            e = crown.boughs(t, [(-2.4, 12, 7, 2.6), (-.6, 13, 7, 2.4), (.9, 11.5, 7, 2.), (2.3, 14, 6, 3), (-1.5, 16.5, 5, 3)], fork=1, seed=50+i, sides=6)
+            R_ = [(-2.4, 12, 7, 2.6), (-.6, 13, 7, 2.4), (.9, 11.5, 7, 2.), (2.3, 14, 6, 3), (-1.5, 16.5, 5, 3)]
+            e = crown.boughs(t, R_, fork=1, seed=50+i, sides=6)
+            crown.beards(t.M, t, R_, 4, 60+i, 2.4)
             crown.leaves(t.M, e, "flat", 2.7, 10, 60+i, (.80, .92, .72))
             crown.moss(t.M, e, 1)
             P.add(k, t.M, True)

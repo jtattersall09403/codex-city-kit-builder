@@ -5,6 +5,7 @@ import numpy as np
 
 from place import Place, rk
 import decks
+import hang
 import lodge
 import road
 import roots
@@ -34,8 +35,11 @@ def outside():
     a, top = roots.arch(15.5, 5.0, .95, seed=3, wide=1.3)
     P.put("Arch", -1.2, -2.0, .55, .08, "the root's great hump, steps pared along its back", a, True)
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
-    roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
-    roots.great(M, [(-8.6, -2.6, -1.2), (-10.4, -1.6, 1.2), (-12.2, 1.6, 2.4), (-13.2, 5.4, 2.6), (-13.6, 9.0, 1.8), (-13.8, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
+    A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
+    hang.green(M, A_, r_, 40, 3, .8, side=1.3)
+    A_, r_ = roots.great(M, [(-8.6, -2.6, -1.2), (-10.4, -1.6, 1.2), (-12.2, 1.6, 2.4), (-13.2, 5.4, 2.6), (-13.6, 9.0, 1.8), (-13.8, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
+    hang.green(M, A_, r_, 90, 4, 1., side=1.4)
+    hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
     roots.great(M, [(-17.5, 1.5, -.6), (-17.0, 4.5, 1.4), (-16.0, 8.0, 3.6), (-15.6, 11.5, 3.0)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
     # the egg-minders' woven room, leaning into the root where it lands
@@ -83,6 +87,35 @@ def outside():
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
     P.put("WeaveScreen", 10.4, .6, None, .9, "a work screen, half woven", works.screen(2.2, 1.75, rk.FIBRE, rk.WOOD, "weave", broken=.02, seed=4))
     P.put("CaneScreen", 9.2, 12.4, None, 1.7, "a drying screen of cane", works.screen(2.2, 1.75, rk.FIBRE, rk.WOOD, "cane", loose=.1, broken=.05, seed=5))
+    M = mesh.Mesh()          # the Wardens' work, standing where they left it at the last meal
+    G = lambda x, y: float(g(x, y))
+    for i, (x, y, h, dye) in enumerate(((5.4, 9.3, 1.35, "green"), (5.9, 9.8, 1.2, "straw"), (4.9, 9.9, 1.25, "straw"), (12.6, 3.1, 1.2, "green"), (12.9, 2.5, 1.05, "straw"))):
+        hang.sheaf(M, (x, y, G(x, y)), h, .22, dye, i)
+    P.put("Stooks", 0, 0, 0, 0, "stooks of cut sedge", M)
+    M = mesh.Mesh()
+    hang.zigzag(M, (4.7, 6.1), (6.5, 8.3), G(5.6, 7.2)+.25, G(5.6, 7.2)+1.95, step=.095, n=5, seed=3)
+    hang.zigzag(M, (13.4, 4.6), (13.1, 6.4), G(13.3, 5.5)+.3, G(13.3, 5.5)+1.7, ("straw", "brown", "green", "straw"), step=.095, n=5, seed=5)
+    for i, (x, y) in enumerate(((10.2, 4.3), (10.6, 4.6))):
+        hang.rolled(M, (x, y, G(x, y)+.12), (x+.4, y+1.5, G(x+.4, y+1.5)+.12), .12, ("straw", "green")[i])
+    hang.litter(M, (8.7, 5.2, G(8.7, 5.2)+.02), 3.0, 90, 7, long=(.15, .45))
+    hang.litter(M, (12.2, 6.6, G(12.2, 6.6)+.02), 1.6, 30, 8, long=(.15, .45))
+    P.put("WardenMats", 0, 0, 0, 0, "mats in the Wardens' zigzag, stood up to dry", M)
+    M = mesh.Mesh()
+    b_ = np.array([7.2, 5.6, G(7.2, 5.6)])          # a basket as big as its maker, its ribs still up
+    for i in range(18):
+        t = i*2*math.pi/18
+        e = np.array([math.cos(t), math.sin(t), 0])
+        rk.wand(M, [b_+e*.36, b_+e*.60+(0, 0, .35), b_+e*.66+(0, 0, .75), b_+e*(.60+.10*math.sin(i*3))+(0, 0, 1.15+.12*math.sin(i*5))], [.014, .013, .008], row="cane", sides=4, col=.9)
+    t = np.linspace(0, 2*math.pi, 25)
+    X = np.stack([b_+np.stack([k*np.cos(t), k*np.sin(t), 0*t+z], 1) for k, z in ((.33, .02), (.50, .20), (.61, .38), (.65, .58))])
+    for s_ in (1, -1):
+        rk.sheet(M, rk.WICK, X, np.stack([np.broadcast_to(t[None]*.6/1.2, (4, 25)), np.broadcast_to(np.array([0, .25, .45, .65])[:, None]/1.2, (4, 25))], -1), np.broadcast_to(np.stack([np.cos(t), np.sin(t), 0*t], 1)*s_, X.shape), 1.15 if s_ > 0 else .55)
+    P.put("WardenWork", 0, 0, 0, 0, "a basket half made, as big as its maker", M)
+    M = mesh.Mesh()
+    c_ = lambda x, y, z: (x, y, G(x, y)+z)
+    hang.charms(M, c_(-18.5, -4, 1.9), c_(-20.3, -2.2, 2.0), 9, .5, 6)
+    hang.charms(M, c_(-12.9, -5.2, 2.6), c_(-11.6, -4.5, 2.5), 7, .6, 7)
+    P.put("StakeStrings", 0, 0, 0, 0, "shells for the dead and for the unhatched", M)
     P.put("Boat", -.6, -9.0, -.1, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
     far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))
     P.start = (8.6, -11.6, .6, 325)

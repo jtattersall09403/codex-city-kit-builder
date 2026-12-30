@@ -937,6 +937,18 @@
  },
  {
   "id": "tapped-root-green-10",
+  "kind": "fern",
+  "at": [
+   14734.2,
+   420.0,
+   326.1
+  ],
+  "tall": 0.69,
+  "wide": 1.0,
+  "turn": 1.935
+ },
+ {
+  "id": "tapped-root-green-11",
   "kind": "leafy",
   "at": [
    14739.6,
@@ -948,7 +960,7 @@
   "turn": 2.616
  },
  {
-  "id": "tapped-root-green-11",
+  "id": "tapped-root-green-12",
   "kind": "fern",
   "at": [
    16781.8,
@@ -960,7 +972,7 @@
   "turn": 0.496
  },
  {
-  "id": "tapped-root-green-12",
+  "id": "tapped-root-green-13",
   "kind": "leafy",
   "at": [
    15724.3,
@@ -972,7 +984,7 @@
   "turn": 0.238
  },
  {
-  "id": "tapped-root-green-13",
+  "id": "tapped-root-green-14",
   "kind": "leafy",
   "at": [
    14075.4,
@@ -984,7 +996,7 @@
   "turn": 6.062
  },
  {
-  "id": "tapped-root-green-14",
+  "id": "tapped-root-green-15",
   "kind": "fern",
   "at": [
    16186.1,
@@ -996,7 +1008,7 @@
   "turn": 1.682
  },
  {
-  "id": "tapped-root-green-15",
+  "id": "tapped-root-green-16",
   "kind": "palm",
   "at": [
    13701.8,
@@ -1008,7 +1020,7 @@
   "turn": 4.299
  },
  {
-  "id": "tapped-root-green-16",
+  "id": "tapped-root-green-17",
   "kind": "leafy",
   "at": [
    15894.7,
@@ -1020,7 +1032,7 @@
   "turn": 3.39
  },
  {
-  "id": "tapped-root-green-17",
+  "id": "tapped-root-green-18",
   "kind": "fern",
   "at": [
    13798.3,
@@ -1032,7 +1044,7 @@
   "turn": 3.179
  },
  {
-  "id": "tapped-root-green-18",
+  "id": "tapped-root-green-19",
   "kind": "leafy",
   "at": [
    16797.2,
@@ -1044,7 +1056,7 @@
   "turn": 2.588
  },
  {
-  "id": "tapped-root-green-19",
+  "id": "tapped-root-green-20",
   "kind": "leafy",
   "at": [
    15560.2,
@@ -1056,7 +1068,7 @@
   "turn": 5.073
  },
  {
-  "id": "tapped-root-green-20",
+  "id": "tapped-root-green-21",
   "kind": "leafy",
   "at": [
    17246.9,
@@ -1068,7 +1080,7 @@
   "turn": 5.358
  },
  {
-  "id": "tapped-root-green-21",
+  "id": "tapped-root-green-22",
   "kind": "shrub",
   "at": [
    14487.4,
@@ -1080,7 +1092,7 @@
   "turn": 3.439
  },
  {
-  "id": "tapped-root-green-22",
+  "id": "tapped-root-green-23",
   "kind": "leafy",
   "at": [
    17089.1,
@@ -1092,7 +1104,7 @@
   "turn": 3.054
  },
  {
-  "id": "tapped-root-green-23",
+  "id": "tapped-root-green-24",
   "kind": "palm",
   "at": [
    14168.0,
@@ -1104,7 +1116,7 @@
   "turn": 2.366
  },
  {
-  "id": "tapped-root-green-24",
+  "id": "tapped-root-green-25",
   "kind": "fern",
   "at": [
    16557.3,
@@ -1116,7 +1128,7 @@
   "turn": 3.146
  },
  {
-  "id": "tapped-root-green-25",
+  "id": "tapped-root-green-26",
   "kind": "fern",
   "at": [
    16508.4,
@@ -1128,7 +1140,7 @@
   "turn": 1.094
  },
  {
-  "id": "tapped-root-green-26",
+  "id": "tapped-root-green-27",
   "kind": "leafy",
   "at": [
    15751.1,
@@ -1140,7 +1152,7 @@
   "turn": 5.145
  },
  {
-  "id": "tapped-root-green-27",
+  "id": "tapped-root-green-28",
   "kind": "leafy",
   "at": [
    15996.8,
@@ -1152,7 +1164,7 @@
   "turn": 4.762
  },
  {
-  "id": "tapped-root-green-28",
+  "id": "tapped-root-green-29",
   "kind": "fern",
   "at": [
    13849.6,
@@ -1164,7 +1176,7 @@
   "turn": 3.427
  },
  {
-  "id": "tapped-root-green-29",
+  "id": "tapped-root-green-30",
   "kind": "palm",
   "at": [
    14988.8,
@@ -1176,7 +1188,7 @@
   "turn": 4.648
  },
  {
-  "id": "tapped-root-green-30",
+  "id": "tapped-root-green-31",
   "kind": "shrub",
   "at": [
    16887.6,
@@ -1188,7 +1200,7 @@
   "turn": 4.281
  },
  {
-  "id": "tapped-root-green-31",
+  "id": "tapped-root-green-32",
   "kind": "shrub",
   "at": [
    14557.4,
@@ -1200,7 +1212,7 @@
   "turn": 0.13
  },
  {
-  "id": "tapped-root-green-32",
+  "id": "tapped-root-green-33",
   "kind": "fern",
   "at": [
    16664.9,
@@ -1212,7 +1224,7 @@
   "turn": 3.262
  },
  {
-  "id": "tapped-root-green-33",
+  "id": "tapped-root-green-34",
   "kind": "leafy",
   "at": [
    15380.5,
@@ -1224,24 +1236,12 @@
   "turn": 0.638
  },
  {
-  "id": "tapped-root-green-34",
-  "kind": "leafy",
-  "at": [
-   14713.3,
-   419.4,
-   325.2
-  ],
-  "tall": 0.71,
-  "wide": 0.9,
-  "turn": 6.262
- },
- {
   "id": "tapped-root-green-35",
   "kind": "palm",
   "at": [
-   17071.6,
-   1504.5,
-   330.4
+   16904.5,
+   851.5,
+   306.7
   ],
   "tall": 1.55,
   "wide": 1.8,
@@ -1255,84 +1255,36 @@
    1090.9,
    314.9
   ],
-  "tall": 1.09,
+  "tall": 1.01,
   "wide": 0.9,
-  "turn": 5.037
+  "turn": 6.19
  },
  {
   "id": "tapped-root-green-37",
-  "kind": "fern",
+  "kind": "leafy",
   "at": [
-   17235.7,
-   669.2,
-   317.3
+   13995.8,
+   772.5,
+   318.4
   ],
-  "tall": 0.64,
-  "wide": 1.0,
-  "turn": 0.018
+  "tall": 1.0,
+  "wide": 0.9,
+  "turn": 2.942
  },
  {
   "id": "tapped-root-green-38",
-  "kind": "palm",
+  "kind": "leafy",
   "at": [
-   16644.9,
-   1048.9,
-   316.5
+   15415.8,
+   1521.1,
+   351.0
   ],
-  "tall": 2.41,
-  "wide": 1.8,
-  "turn": 1.167
+  "tall": 0.69,
+  "wide": 0.9,
+  "turn": 6.009
  },
  {
   "id": "tapped-root-green-39",
-  "kind": "fern",
-  "at": [
-   17165.7,
-   709.4,
-   313.2
-  ],
-  "tall": 0.46,
-  "wide": 1.0,
-  "turn": 3.623
- },
- {
-  "id": "tapped-root-green-40",
-  "kind": "palm",
-  "at": [
-   15292.6,
-   1783.2,
-   337.6
-  ],
-  "tall": 2.32,
-  "wide": 1.8,
-  "turn": 0.289
- },
- {
-  "id": "tapped-root-green-41",
-  "kind": "leafy",
-  "at": [
-   16559.4,
-   1076.1,
-   321.7
-  ],
-  "tall": 0.77,
-  "wide": 0.9,
-  "turn": 0.582
- },
- {
-  "id": "tapped-root-green-42",
-  "kind": "fern",
-  "at": [
-   13707.1,
-   15.8,
-   37.3
-  ],
-  "tall": 0.67,
-  "wide": 1.0,
-  "turn": 5.557
- },
- {
-  "id": "tapped-root-green-43",
   "kind": "fern",
   "at": [
    16856.7,
@@ -1344,7 +1296,7 @@
   "turn": 3.705
  },
  {
-  "id": "tapped-root-green-44",
+  "id": "tapped-root-green-40",
   "kind": "fern",
   "at": [
    15130.1,
@@ -1356,7 +1308,7 @@
   "turn": 3.807
  },
  {
-  "id": "tapped-root-green-45",
+  "id": "tapped-root-green-41",
   "kind": "fern",
   "at": [
    16294.7,
@@ -1368,7 +1320,7 @@
   "turn": 1.132
  },
  {
-  "id": "tapped-root-green-46",
+  "id": "tapped-root-green-42",
   "kind": "palm",
   "at": [
    16629.7,
@@ -1380,7 +1332,7 @@
   "turn": 0.141
  },
  {
-  "id": "tapped-root-green-47",
+  "id": "tapped-root-green-43",
   "kind": "fern",
   "at": [
    13573.7,
@@ -1392,7 +1344,7 @@
   "turn": 2.023
  },
  {
-  "id": "tapped-root-green-48",
+  "id": "tapped-root-green-44",
   "kind": "fern",
   "at": [
    16443.0,
@@ -1404,7 +1356,7 @@
   "turn": 5.229
  },
  {
-  "id": "tapped-root-green-49",
+  "id": "tapped-root-green-45",
   "kind": "fern",
   "at": [
    16554.8,
@@ -1416,7 +1368,7 @@
   "turn": 4.284
  },
  {
-  "id": "tapped-root-green-50",
+  "id": "tapped-root-green-46",
   "kind": "shrub",
   "at": [
    14085.4,
@@ -1428,7 +1380,31 @@
   "turn": 1.708
  },
  {
-  "id": "tapped-root-green-51",
+  "id": "tapped-root-green-47",
+  "kind": "fern",
+  "at": [
+   17021.0,
+   1500.1,
+   329.7
+  ],
+  "tall": 0.65,
+  "wide": 1.0,
+  "turn": 3.861
+ },
+ {
+  "id": "tapped-root-green-48",
+  "kind": "palm",
+  "at": [
+   16548.3,
+   634.0,
+   322.1
+  ],
+  "tall": 1.82,
+  "wide": 1.8,
+  "turn": 4.369
+ },
+ {
+  "id": "tapped-root-green-49",
   "kind": "leafy",
   "at": [
    13536.7,
@@ -1440,7 +1416,7 @@
   "turn": 2.171
  },
  {
-  "id": "tapped-root-green-52",
+  "id": "tapped-root-green-50",
   "kind": "leafy",
   "at": [
    16241.7,
@@ -1452,7 +1428,7 @@
   "turn": 2.789
  },
  {
-  "id": "tapped-root-green-53",
+  "id": "tapped-root-green-51",
   "kind": "leafy",
   "at": [
    16286.9,
@@ -1464,7 +1440,7 @@
   "turn": 1.975
  },
  {
-  "id": "tapped-root-green-54",
+  "id": "tapped-root-green-52",
   "kind": "fern",
   "at": [
    13883.8,
@@ -1476,7 +1452,7 @@
   "turn": 4.195
  },
  {
-  "id": "tapped-root-green-55",
+  "id": "tapped-root-green-53",
   "kind": "palm",
   "at": [
    13992.7,
@@ -1488,7 +1464,7 @@
   "turn": 1.905
  },
  {
-  "id": "tapped-root-green-56",
+  "id": "tapped-root-green-54",
   "kind": "fern",
   "at": [
    14995.0,
@@ -1500,7 +1476,7 @@
   "turn": 5.325
  },
  {
-  "id": "tapped-root-green-57",
+  "id": "tapped-root-green-55",
   "kind": "leafy",
   "at": [
    14822.8,
@@ -1512,7 +1488,7 @@
   "turn": 1.054
  },
  {
-  "id": "tapped-root-green-58",
+  "id": "tapped-root-green-56",
   "kind": "palm",
   "at": [
    15708.8,
@@ -1524,7 +1500,7 @@
   "turn": 1.221
  },
  {
-  "id": "tapped-root-green-59",
+  "id": "tapped-root-green-57",
   "kind": "leafy",
   "at": [
    15390.5,
@@ -1536,7 +1512,7 @@
   "turn": 4.989
  },
  {
-  "id": "tapped-root-green-60",
+  "id": "tapped-root-green-58",
   "kind": "leafy",
   "at": [
    15080.3,
@@ -1548,7 +1524,7 @@
   "turn": 4.224
  },
  {
-  "id": "tapped-root-green-61",
+  "id": "tapped-root-green-59",
   "kind": "fern",
   "at": [
    14961.6,
@@ -1560,7 +1536,7 @@
   "turn": 0.95
  },
  {
-  "id": "tapped-root-green-62",
+  "id": "tapped-root-green-60",
   "kind": "leafy",
   "at": [
    14332.5,
@@ -1572,7 +1548,7 @@
   "turn": 5.578
  },
  {
-  "id": "tapped-root-green-63",
+  "id": "tapped-root-green-61",
   "kind": "shrub",
   "at": [
    16565.9,
@@ -1584,7 +1560,7 @@
   "turn": 3.621
  },
  {
-  "id": "tapped-root-green-64",
+  "id": "tapped-root-green-62",
   "kind": "fern",
   "at": [
    16510.1,
@@ -1596,7 +1572,7 @@
   "turn": 2.458
  },
  {
-  "id": "tapped-root-green-65",
+  "id": "tapped-root-green-63",
   "kind": "leafy",
   "at": [
    14241.0,
@@ -1608,7 +1584,7 @@
   "turn": 2.289
  },
  {
-  "id": "tapped-root-green-66",
+  "id": "tapped-root-green-64",
   "kind": "leafy",
   "at": [
    15608.3,
@@ -1620,7 +1596,7 @@
   "turn": 2.544
  },
  {
-  "id": "tapped-root-green-67",
+  "id": "tapped-root-green-65",
   "kind": "leafy",
   "at": [
    13794.2,
@@ -1632,7 +1608,7 @@
   "turn": 3.326
  },
  {
-  "id": "tapped-root-green-68",
+  "id": "tapped-root-green-66",
   "kind": "leafy",
   "at": [
    15723.0,
@@ -1644,7 +1620,7 @@
   "turn": 4.664
  },
  {
-  "id": "tapped-root-green-69",
+  "id": "tapped-root-green-67",
   "kind": "fern",
   "at": [
    15678.4,
@@ -1656,7 +1632,7 @@
   "turn": 2.007
  },
  {
-  "id": "tapped-root-green-70",
+  "id": "tapped-root-green-68",
   "kind": "leafy",
   "at": [
    13574.7,
@@ -1668,7 +1644,7 @@
   "turn": 3.823
  },
  {
-  "id": "tapped-root-green-71",
+  "id": "tapped-root-green-69",
   "kind": "fern",
   "at": [
    14199.8,
@@ -1680,7 +1656,7 @@
   "turn": 0.473
  },
  {
-  "id": "tapped-root-green-72",
+  "id": "tapped-root-green-70",
   "kind": "palm",
   "at": [
    15795.4,
@@ -1692,7 +1668,7 @@
   "turn": 4.786
  },
  {
-  "id": "tapped-root-green-73",
+  "id": "tapped-root-green-71",
   "kind": "shrub",
   "at": [
    15942.5,
@@ -1704,7 +1680,7 @@
   "turn": 1.214
  },
  {
-  "id": "tapped-root-green-74",
+  "id": "tapped-root-green-72",
   "kind": "fern",
   "at": [
    16708.0,
@@ -1716,16 +1692,40 @@
   "turn": 1.656
  },
  {
-  "id": "tapped-root-green-75",
+  "id": "tapped-root-green-73",
   "kind": "fern",
   "at": [
-   16866.2,
-   -351.8,
-   32.8
+   15019.4,
+   762.4,
+   344.2
   ],
-  "tall": 0.64,
+  "tall": 0.55,
   "wide": 1.0,
+  "turn": 3.833
+ },
+ {
+  "id": "tapped-root-green-74",
+  "kind": "leafy",
+  "at": [
+   14061.3,
+   1466.2,
+   330.5
+  ],
+  "tall": 0.91,
+  "wide": 0.9,
   "turn": 0.793
+ },
+ {
+  "id": "tapped-root-green-75",
+  "kind": "leafy",
+  "at": [
+   14635.1,
+   512.6,
+   320.0
+  ],
+  "tall": 0.7,
+  "wide": 0.9,
+  "turn": 2.535
  },
  {
   "id": "tapped-root-green-76",
@@ -4465,54 +4465,66 @@
  },
  {
   "id": "fallen-tree-green-34",
-  "kind": "leafy",
+  "kind": "shrub",
   "at": [
    8668.2,
    -14942.0,
    21.1
   ],
-  "tall": 0.72,
-  "wide": 0.9,
-  "turn": 5.417
+  "tall": 1.5,
+  "wide": 1.4,
+  "turn": 1.157
  },
  {
   "id": "fallen-tree-green-35",
-  "kind": "leafy",
+  "kind": "fern",
+  "at": [
+   8682.7,
+   -14569.0,
+   28.0
+  ],
+  "tall": 0.61,
+  "wide": 1.0,
+  "turn": 2.137
+ },
+ {
+  "id": "fallen-tree-green-36",
+  "kind": "shrub",
   "at": [
    8602.5,
    -14340.3,
    35.3
   ],
-  "tall": 0.84,
-  "wide": 0.9,
-  "turn": 5.407
+  "tall": 1.5,
+  "wide": 1.4,
+  "turn": 1.894
  },
  {
-  "id": "fallen-tree-green-36",
-  "kind": "leafy",
+  "id": "fallen-tree-green-37",
+  "kind": "fern",
   "at": [
    7515.7,
    -14341.0,
    58.2
   ],
-  "tall": 0.68,
-  "wide": 0.9,
-  "turn": 1.505
- },
- {
-  "id": "fallen-tree-green-37",
-  "kind": "leafy",
-  "at": [
-   8024.0,
-   -15180.0,
-   29.7
-  ],
-  "tall": 0.99,
-  "wide": 0.9,
-  "turn": 3.174
+  "tall": 0.77,
+  "wide": 1.0,
+  "turn": 0.295
  },
  {
   "id": "fallen-tree-green-38",
+  "kind": "shrub",
+  "at": [
+   6715.9,
+   -14199.5,
+   11.7
+  ],
+  "tall": 1.33,
+  "wide": 1.4,
+  "turn": 3.383
+ },
+ {
+  "id": "fallen-tree-green-39",
   "kind": "fern",
   "at": [
    7932.4,
@@ -4524,7 +4536,7 @@
   "turn": 4.734
  },
  {
-  "id": "fallen-tree-green-39",
+  "id": "fallen-tree-green-40",
   "kind": "fern",
   "at": [
    7737.6,
@@ -4536,7 +4548,7 @@
   "turn": 0.108
  },
  {
-  "id": "fallen-tree-green-40",
+  "id": "fallen-tree-green-41",
   "kind": "leafy",
   "at": [
    8174.7,
@@ -4548,7 +4560,19 @@
   "turn": 5.792
  },
  {
-  "id": "fallen-tree-green-41",
+  "id": "fallen-tree-green-42",
+  "kind": "shrub",
+  "at": [
+   8024.0,
+   -15244.3,
+   12.9
+  ],
+  "tall": 1.38,
+  "wide": 1.4,
+  "turn": 0.617
+ },
+ {
+  "id": "fallen-tree-green-43",
   "kind": "leafy",
   "at": [
    8113.2,
@@ -4560,7 +4584,7 @@
   "turn": 1.299
  },
  {
-  "id": "fallen-tree-green-42",
+  "id": "fallen-tree-green-44",
   "kind": "leafy",
   "at": [
    8304.9,
@@ -4572,7 +4596,7 @@
   "turn": 4.063
  },
  {
-  "id": "fallen-tree-green-43",
+  "id": "fallen-tree-green-45",
   "kind": "leafy",
   "at": [
    7416.5,
@@ -4584,7 +4608,7 @@
   "turn": 0.499
  },
  {
-  "id": "fallen-tree-green-44",
+  "id": "fallen-tree-green-46",
   "kind": "leafy",
   "at": [
    6972.5,
@@ -4596,7 +4620,7 @@
   "turn": 2.231
  },
  {
-  "id": "fallen-tree-green-45",
+  "id": "fallen-tree-green-47",
   "kind": "leafy",
   "at": [
    8640.1,
@@ -4608,7 +4632,7 @@
   "turn": 1.741
  },
  {
-  "id": "fallen-tree-green-46",
+  "id": "fallen-tree-green-48",
   "kind": "leafy",
   "at": [
    8052.9,
@@ -4620,7 +4644,7 @@
   "turn": 2.45
  },
  {
-  "id": "fallen-tree-green-47",
+  "id": "fallen-tree-green-49",
   "kind": "palm",
   "at": [
    8350.8,
@@ -4632,7 +4656,7 @@
   "turn": 1.025
  },
  {
-  "id": "fallen-tree-green-48",
+  "id": "fallen-tree-green-50",
   "kind": "fern",
   "at": [
    6728.7,
@@ -4644,7 +4668,7 @@
   "turn": 5.141
  },
  {
-  "id": "fallen-tree-green-49",
+  "id": "fallen-tree-green-51",
   "kind": "fern",
   "at": [
    8610.8,
@@ -4656,7 +4680,7 @@
   "turn": 5.863
  },
  {
-  "id": "fallen-tree-green-50",
+  "id": "fallen-tree-green-52",
   "kind": "leafy",
   "at": [
    7017.1,
@@ -4668,7 +4692,7 @@
   "turn": 1.066
  },
  {
-  "id": "fallen-tree-green-51",
+  "id": "fallen-tree-green-53",
   "kind": "fern",
   "at": [
    7607.4,
@@ -4680,7 +4704,7 @@
   "turn": 2.716
  },
  {
-  "id": "fallen-tree-green-52",
+  "id": "fallen-tree-green-54",
   "kind": "leafy",
   "at": [
    6880.1,
@@ -4692,7 +4716,7 @@
   "turn": 2.912
  },
  {
-  "id": "fallen-tree-green-53",
+  "id": "fallen-tree-green-55",
   "kind": "leafy",
   "at": [
    7180.7,
@@ -4704,7 +4728,7 @@
   "turn": 3.975
  },
  {
-  "id": "fallen-tree-green-54",
+  "id": "fallen-tree-green-56",
   "kind": "leafy",
   "at": [
    6670.4,
@@ -4716,7 +4740,7 @@
   "turn": 4.036
  },
  {
-  "id": "fallen-tree-green-55",
+  "id": "fallen-tree-green-57",
   "kind": "fern",
   "at": [
    7633.4,
@@ -4728,7 +4752,7 @@
   "turn": 0.038
  },
  {
-  "id": "fallen-tree-green-56",
+  "id": "fallen-tree-green-58",
   "kind": "leafy",
   "at": [
    8701.0,
@@ -4740,7 +4764,7 @@
   "turn": 1.905
  },
  {
-  "id": "fallen-tree-green-57",
+  "id": "fallen-tree-green-59",
   "kind": "fern",
   "at": [
    8259.4,
@@ -4752,7 +4776,7 @@
   "turn": 2.901
  },
  {
-  "id": "fallen-tree-green-58",
+  "id": "fallen-tree-green-60",
   "kind": "fern",
   "at": [
    7673.6,
@@ -4764,7 +4788,7 @@
   "turn": 1.745
  },
  {
-  "id": "fallen-tree-green-59",
+  "id": "fallen-tree-green-61",
   "kind": "palm",
   "at": [
    6809.9,
@@ -4776,7 +4800,7 @@
   "turn": 0.159
  },
  {
-  "id": "fallen-tree-green-60",
+  "id": "fallen-tree-green-62",
   "kind": "fern",
   "at": [
    8699.4,
@@ -4788,7 +4812,7 @@
   "turn": 3.438
  },
  {
-  "id": "fallen-tree-green-61",
+  "id": "fallen-tree-green-63",
   "kind": "shrub",
   "at": [
    8331.8,
@@ -4800,7 +4824,7 @@
   "turn": 6.187
  },
  {
-  "id": "fallen-tree-green-62",
+  "id": "fallen-tree-green-64",
   "kind": "leafy",
   "at": [
    8002.3,
@@ -4812,7 +4836,7 @@
   "turn": 0.571
  },
  {
-  "id": "fallen-tree-green-63",
+  "id": "fallen-tree-green-65",
   "kind": "shrub",
   "at": [
    8239.1,
@@ -4824,7 +4848,7 @@
   "turn": 2.376
  },
  {
-  "id": "fallen-tree-green-64",
+  "id": "fallen-tree-green-66",
   "kind": "palm",
   "at": [
    8174.2,
@@ -4836,7 +4860,7 @@
   "turn": 5.873
  },
  {
-  "id": "fallen-tree-green-65",
+  "id": "fallen-tree-green-67",
   "kind": "fern",
   "at": [
    8599.6,
@@ -4848,7 +4872,7 @@
   "turn": 0.027
  },
  {
-  "id": "fallen-tree-green-66",
+  "id": "fallen-tree-green-68",
   "kind": "leafy",
   "at": [
    7320.7,
@@ -4860,7 +4884,7 @@
   "turn": 4.941
  },
  {
-  "id": "fallen-tree-green-67",
+  "id": "fallen-tree-green-69",
   "kind": "leafy",
   "at": [
    7746.9,
@@ -4872,7 +4896,7 @@
   "turn": 0.532
  },
  {
-  "id": "fallen-tree-green-68",
+  "id": "fallen-tree-green-70",
   "kind": "fern",
   "at": [
    8445.6,
@@ -4884,7 +4908,7 @@
   "turn": 4.144
  },
  {
-  "id": "fallen-tree-green-69",
+  "id": "fallen-tree-green-71",
   "kind": "fern",
   "at": [
    7344.8,
@@ -4896,7 +4920,7 @@
   "turn": 4.847
  },
  {
-  "id": "fallen-tree-green-70",
+  "id": "fallen-tree-green-72",
   "kind": "leafy",
   "at": [
    7241.0,
@@ -4908,7 +4932,7 @@
   "turn": 6.085
  },
  {
-  "id": "fallen-tree-green-71",
+  "id": "fallen-tree-green-73",
   "kind": "fern",
   "at": [
    7230.8,
@@ -4918,5 +4942,17 @@
   "tall": 0.49,
   "wide": 1.0,
   "turn": 3.368
+ },
+ {
+  "id": "fallen-tree-green-74",
+  "kind": "fern",
+  "at": [
+   6969.0,
+   -14459.5,
+   52.7
+  ],
+  "tall": 0.68,
+  "wide": 1.0,
+  "turn": 0.349
  }
 ]

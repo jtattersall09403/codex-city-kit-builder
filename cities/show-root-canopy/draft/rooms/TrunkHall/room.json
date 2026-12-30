@@ -65,12 +65,12 @@
  "bounds": {
   "lo": [
    -7.558,
-   -2.484,
+   -2.575,
    -0.186
   ],
   "hi": [
    7.569,
-   2.484,
+   2.576,
    3.77
   ]
  },
@@ -346,7 +346,116 @@
    "fixture": "ARGRcnLamp"
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "id": "day--5.9--1",
+   "kind": "daylight",
+   "at": [
+    -5.9,
+    -1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  },
+  {
+   "id": "day--3.4--1",
+   "kind": "daylight",
+   "at": [
+    -3.4,
+    -1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  },
+  {
+   "id": "day-3.3--1",
+   "kind": "daylight",
+   "at": [
+    3.3,
+    -1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  },
+  {
+   "id": "day-5.6--1",
+   "kind": "daylight",
+   "at": [
+    5.6,
+    -1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  },
+  {
+   "id": "day--4.8-1",
+   "kind": "daylight",
+   "at": [
+    -4.8,
+    1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  },
+  {
+   "id": "day-1.9-1",
+   "kind": "daylight",
+   "at": [
+    1.9,
+    1.65,
+    2.0
+   ],
+   "radius": 3.4,
+   "colour": [
+    0.96,
+    0.97,
+    0.88
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "the morning through a knot-hole"
+  }
+ ],
  "plants": [],
  "people": [],
  "walls": [],

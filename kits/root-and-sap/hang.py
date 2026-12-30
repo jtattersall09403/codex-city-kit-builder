@@ -1,0 +1,305 @@
+"""What people of root and reed hang up, lay down and leave lying: fixed dressing that no game or mod holds, each one call with its measures.
+
+    charms(M, a, b, n)      a string from a to b with shells, teeth and seed pods let down from it;   mobile(M, at, n, long)  the same from one hook
+    hammock(M, a, b)        netted cord slung between two points;     netbag(M, at)  gourds in a net
+    hanks(M, a, b, n)       dyed sedge hung in a row to dry;          sheaf(M, at, h)  a stook of it on the ground
+    shavings(M, at, r)      curls from a bow-maker's knife;           litter(M, at, r)  loose straw and leaf on a floor
+    zigzag(M, a, b, z0, z1) a mat of split sedge in the Wardens' zigzag;   rolled(M, a, b, r)  a mat rolled up
+    trap(M, a, b)           a long eel trap of withies;               hat(M, at, out)  a woven hat hung flat on a wall
+    creepers(M, face, n)    living roots that feel their way down a wall
+    hair(M, P, n)  green(M, P, r, n)      rootlets under a great root, and what grows along the top of one
+Tried first: the held `wind chimes`, `resin strings`, `net basket` and `broad-leaved herb bunch`. They stand beside these; none of them is a string of shells, a
+hammock or a hank of dyed weft, which is what tells one people's room from another's.
+"""
+import math
+
+import numpy as np
+
+import rootkit as rk
+from lite import cover, strand
+from rootkit import FIBRE, HEART, LIVE, STRAND, WICK, sheet, spline, tube, unit
+
+DYE = dict(green=(.42, .86, .34), straw=(1.15, 1.08, .78), black=(.26, .25, .24), red=(1.1, .46, .26), amber=(1.2, .82, .34), brown=(.72, .58, .42))
+BONE, SHELL, POD = np.array([1.55, 1.48, 1.25]), np.array([1.5, 1.38, 1.22]), np.array([.95, .70, .42])
+
+
+def bead(M, c, r, col, squash=1., long=1., n=6):
+    a, q = np.linspace(0, 2*math.pi, n+1), np.array([.05, .75, 1., .7, .05])
+    z = np.array([1., .62, 0., -.62, -1.])*r*long
+    X = np.stack([c[0]+q[:, None]*r*np.cos(a), c[1]+q[:, None]*r*squash*np.sin(a), np.broadcast_to(c[2]+z[:, None], (5, n+1))], -1)
+    N = unit(X-np.asarray(c)+1e-6)
+    sheet(M, STRAND, X, np.stack([np.broadcast_to(z[:, None]/2.4+c[0], (5, n+1)), np.broadcast_to(a[None]*r/2.4+c[1], (5, n+1))], -1), N, col)
+
+
+def drop(M, p, long, g):
+    """One string with things on it, let down from p."""
+    p = np.asarray(p, float)
+    rk.wand(M, [p, p-(0, 0, long*.5)+(g.uniform(-.01, .01), g.uniform(-.01, .01), 0), p-(0, 0, long)], .005, row="rope", sides=3, col=.8)
+    z = .06
+    while z < long+.02:
+        k = int(g.integers(4))
+        c = p-(0, 0, z)
+        if k == 0:
+            bead(M, c, g.uniform(.028, .042), SHELL*g.uniform(.8, 1.1), .35, .9)
+        elif k == 1:
+            t = g.uniform(.06, .11)
+            tube(M, [c, c-(.008, 0, t*.5), c-(-.012, 0, t)], [.013, .010, .003], 5, STRAND, BONE*g.uniform(.85, 1.05))
+        elif k == 2:
+            bead(M, c, g.uniform(.018, .028), POD*g.uniform(.7, 1.2), 1., 1.5)
+        else:
+            bead(M, c, .012, np.array([.5, .85, .75])*g.uniform(.7, 1.2))
+        z += g.uniform(.07, .15)
+
+
+def charms(M, a, b, n=7, long=.45, seed=1, sag=.12):
+    g = rk.rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    L = spline([a, (a+b)/2-(0, 0, sag), b], 13)
+    rk.wand(M, L, .007, row="rope", sides=4, col=.8)
+    for i in range(n):
+        drop(M, L[int(round((i+.7)/(n+.4)*12))], long*g.uniform(.45, 1.), g)
+
+
+def mobile(M, at, n=5, long=.6, r=.13, seed=1):
+    g = rk.rng(seed)
+    at = np.asarray(at, float)
+    a = np.linspace(0, 2*math.pi, 11)
+    rk.wand(M, at-(0, 0, .16)+np.stack([r*np.cos(a), r*np.sin(a), 0*a], 1), .009, row="cane", sides=4, col=.8)
+    for i in range(n):
+        o = np.array([math.cos(i*2*math.pi/n), math.sin(i*2*math.pi/n), 0])*r
+        rk.wand(M, [at, at+o-(0, 0, .16)], .004, row="rope", sides=3, col=.8)
+        drop(M, at+o-(0, 0, .16), long*g.uniform(.6, 1.), g)
+
+
+def hammock(M, a, b, wide=.85, sag=.42, seed=1, dye="straw", blanket=None):
+    """Cord netted and slung; its net is drawn as a mat, its two ends gathered to a ring."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit((b-a)*(1, 1, 0))
+    s = np.array([-f[1], f[0], 0])
+    t, u = np.linspace(.17, .83, 11), np.linspace(-1, 1, 7)
+    P = a+(b-a)*t[:, None]-(0, 0, 1.)*(sag*np.sin(t*math.pi))[:, None]
+    w = wide/2*np.sin((t-.17)/.66*math.pi*.80+.31)**.6
+    X = P[:, None]+s*(w[:, None]*u)[..., None]+np.array([0, 0, 1.])*(.20*abs(u)**2.2)[None, :, None]
+    N = unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1)))
+    N = np.where(N[..., 2:] < 0, -N, N)
+    along = np.broadcast_to(t[None]*np.linalg.norm(b-a), (7, 11))
+    for k in (1, -1):
+        strand.weave(M, (X+(0, 0, k*.006)).swapaxes(0, 1), (N*k).swapaxes(0, 1), FIBRE, along, np.array(DYE[dye])*(1. if k > 0 else .7))
+    for e, i in ((a, 0), (b, -1)):
+        for j in range(7):
+            rk.wand(M, [e, X[i, j]], .006, row="rope", sides=3, col=.8)
+        rk.wand(M, [e, e+unit(e-(a+b)/2)*.05+(0, 0, .05)], .016, row="rope", sides=4, col=.7)
+    for q in (0, -1):
+        rk.wand(M, X[:, q], .014, row="rope", sides=4, col=.8)
+    if blanket:
+        i = slice(3, 9)
+        Y = X[i]+(0, 0, .03)
+        strand.weave(M, Y.swapaxes(0, 1), N[i].swapaxes(0, 1), FIBRE, along[:, i]*1.6, np.array(DYE[blanket])*.8)
+
+
+def netbag(M, at, r=.15, n=3, seed=1, drop_=.35):
+    g = rk.rng(seed)
+    at = np.asarray(at, float)
+    c = at-(0, 0, drop_+r)
+    for i in range(n):
+        o = np.array([math.cos(i*2.2), math.sin(i*2.2), .5*(i % 2)])*r*.42
+        bead(M, c+o, r*g.uniform(.50, .66), np.array([1.15, .78, .34])*g.uniform(.75, 1.1), 1., 1.15, 8)
+    for i in range(8):
+        a = i*math.pi/4
+        for w in (-1, 1):
+            q = np.linspace(0, 1, 6)
+            th = a+w*q*1.2
+            R = r*1.12*np.sin(q*math.pi*.93+.12)**.7
+            rk.wand(M, np.vstack([np.stack([c[0]+R*np.cos(th), c[1]+R*np.sin(th), c[2]-r*1.1+q*r*2.3], 1), at]), .004, row="rope", sides=3, col=.85)
+
+
+def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
+    """A bundle bound near its head, spreading to loose ends."""
+    g = g or rk.rng(1)
+    p = np.asarray(p, float)
+    k = -1. if down else 1.
+    col = np.asarray(col, float)
+    rk.wand(M, [p+(0, 0, k*-.03), p+(0, 0, k*long*.12), p+(0, 0, k*long*.22), p+(0, 0, k*long*.6), p+(0, 0, k*long*.86)], [r*.5, r*.62, r*.42, r*1.05, r*1.25], row="thatch", sides=8, col=col*.9)
+    rk.wand(M, [p+(0, 0, k*long*.17), p+(0, 0, k*long*.25)], r*.66, row="rope", sides=7, col=.7)
+    n = 11
+    for i in range(n):
+        a = i*2.4
+        q = math.sqrt((i+.5)/n)
+        o = np.array([math.cos(a), math.sin(a), 0])*r*1.15*q
+        rk.wand(M, [p+o*.8+(0, 0, k*long*.60), p+o*1.05+(0, 0, k*long*.86), p+o*g.uniform(1.2, 1.7)+(0, 0, k*long*g.uniform(.96, 1.12))], [.013, .011, .003], row="reed", sides=3, col=col*g.uniform(.75, 1.2))
+
+
+def hanks(M, a, b, n=9, long=.55, seed=1, dyes=("green", "straw", "straw", "green", "brown", "black", "red")):
+    g = rk.rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    for i in range(n):
+        hank(M, a+(b-a)*(i+.5)/n+(0, 0, -.02), long*g.uniform(.8, 1.1), g.uniform(.045, .065), DYE[dyes[int(g.integers(len(dyes)))]], g)
+
+
+def sheaf(M, at, h=1.15, r=.20, dye="straw", seed=1):
+    """A stook of cut sedge stood on its feet, tied at its waist, its heads loose."""
+    g = rk.rng(seed)
+    p, col = np.asarray(at, float), np.array(DYE[dye])
+    rk.wand(M, [p-(0, 0, .03), p+(0, 0, h*.30), p+(0, 0, h*.52), p+(0, 0, h*.78)], [r, r*.66, r*.40, r*.70], row="thatch", sides=10, col=col*.9)
+    rk.wand(M, [p+(0, 0, h*.48), p+(0, 0, h*.56)], r*.47, row="rope", sides=8, col=.7)
+    for i in range(26):
+        a, q = i*2.4, math.sqrt((i+.5)/26)
+        o = np.array([math.cos(a), math.sin(a), 0])
+        rk.wand(M, [p+o*r*.5*q+(0, 0, h*.60), p+o*r*.95*q+(0, 0, h*.84), p+o*r*1.6*q+(0, 0, h*g.uniform(.95, 1.12))], [.013, .011, .003], row="reed", sides=3, col=col*g.uniform(.75, 1.2))
+        if i % 2:
+            rk.wand(M, [p+o*r*.8*q+(0, 0, h*.2), p+o*r*(1.05+.35*g.random())+(0, 0, -.01)], [.012, .006], row="reed", sides=3, col=col*g.uniform(.6, 1.))
+    M.hull(np.array([[p[0]+r*.8*math.cos(t), p[1]+r*.8*math.sin(t), p[2]+z] for t in np.arange(6)*math.pi/3 for z in (0, h*.8)]))
+
+
+def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.25, 1.12, .88)):
+    """Long pale curls that lie where they fell, heaped in the middle."""
+    g = rk.rng(seed)
+    at = np.asarray(at, float)
+    for i in range(n):
+        a, q = g.uniform(0, 6.28), r*g.random()**.7
+        c = at+(q*math.cos(a), q*math.sin(a), .010+high*max(0, 1-q/r*1.5)*g.random())
+        t, w, R = g.uniform(0, 6.28), g.uniform(.012, .026), g.uniform(.018, .042)
+        f, s = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
+        k = np.linspace(0, g.uniform(3.2, 7.5), 8)
+        rr = R*(1-.06*k)
+        P = c+f*(rr*np.sin(k)+k*.010)[:, None]+np.array([0, 0, 1.])*(R-rr*np.cos(k))[:, None]+s*(k*g.uniform(-.006, .006))[:, None]
+        X = np.stack([P-s*w, P+s*w])
+        N = unit(np.broadcast_to(f[None]*np.sin(k)[:, None]-np.array([0, 0, 1.])*np.cos(k)[:, None], (2, 8, 3)))
+        U = np.stack([np.stack([k*R/2.4]*2)+g.random(), np.stack([0*k, 0*k+w*2])/2.4+g.random()], -1)
+        for u in (1, -1):
+            sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.8, 1.1)*(1. if u < 0 else .75))
+
+
+def litter(M, at, r=1., n=40, seed=1, col=(1., .95, .7), long=(.10, .30)):
+    g = rk.rng(seed)
+    at = np.asarray(at, float)
+    for i in range(n):
+        a, q, t = g.uniform(0, 6.28), r*math.sqrt(g.random()), g.uniform(0, 6.28)
+        c = at+(q*math.cos(a), q*math.sin(a), .007)
+        d = np.array([math.cos(t), math.sin(t), 0])*g.uniform(*long)/2
+        rk.wand(M, [c-d, c+(d[1]*.2, -d[0]*.2, .006), c+d], [.005, .006, .003], row="reed", sides=3, col=np.array(col)*g.uniform(.6, 1.15))
+
+
+def zigzag(M, a, b, z0, z1, dyes=("green", "straw", "black", "straw"), step=.075, n=6, seed=1, frame=True):
+    """Split sedge woven in a zigzag of the Wardens' colours, upright between two points of the plan."""
+    o = cover.patterned(M, a, b, z0, z1, FIBRE, [DYE[d] for d in dyes], step, n, seed)
+    if frame:
+        import decks
+        f, L, A = np.array([-o[1], o[0], 0]), float(np.hypot(*(np.asarray(b, float)-a)[:2])), np.array([*np.asarray(a, float)[:2], 0])
+        for q in (0, L):
+            decks.pole(M, A+f*q+(0, 0, z0-.7), A+f*q+(0, 0, z1+.18), .040, .75, 6)
+        for z in (z0, z1):
+            decks.pole(M, A-f*.12+(0, 0, z), A+f*(L+.12)+(0, 0, z), .028, .75, 5)
+    return o
+
+
+def rolled(M, a, b, r=.11, dye="straw"):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit(b-a)
+    rk.wand(M, [a, b], r, row="mat", sides=11, col=np.array(DYE[dye]))
+    A, B = rk.frames(np.stack([a, b]), None)[1:]
+    q = np.linspace(0, 4.5*math.pi, 30)
+    for e, s in ((a, -1), (b, 1)):          # its end is a spiral
+        k = r*(1-q/q[-1]*.9)
+        X = np.stack([e+f*s*.004+(A[0]*np.cos(q)[:, None]+B[0]*np.sin(q)[:, None])*(k*w)[:, None] for w in (1., .80)])
+        v0, v1 = FIBRE.rows["cane"]
+        sheet(M, FIBRE.mat, X, np.stack([np.stack([q*r/2]*2), np.stack([0*q+v0+.01, 0*q+v0+.03])], -1), np.broadcast_to(f*s, X.shape), np.array(DYE[dye])*.8)
+        rk.wand(M, [e+f*s*-.18*1-A[0]*0, e+f*s*-.22], r*1.04, row="rope", sides=10, col=.7)
+
+
+def trap(M, a, b, r=.12):
+    """An eel trap: a long bottle of withies, its mouth turned in."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    P = a+(b-a)*np.array([0, .06, .3, .62, .85, 1.])[:, None]
+    T, A, B = rk.frames(P, None)
+    R = np.array([1.05, .86, 1., .9, .42, .30])*r
+    t = np.linspace(0, 2*math.pi, 11)
+    d = A[:, None]*np.cos(t)[None, :, None]+B[:, None]*np.sin(t)[None, :, None]
+    L = np.linalg.norm(b-a)
+    X = P[:, None]+d*R[:, None, None]
+    U = np.stack([np.broadcast_to(t[None]*r, X.shape[:2]), np.broadcast_to((np.array([0, .06, .3, .62, .85, 1.])*L)[:, None], X.shape[:2])], -1)/1.2
+    for s in (1, -1):
+        sheet(M, WICK, X, U, d*s, 1.1 if s > 0 else .4)
+    rk.wand(M, X[0], .013, row="cane", sides=4, col=.8), rk.wand(M, X[2], .010, row="cane", sides=4, col=.7)
+
+
+def hat(M, at, out, r=.24, dye="straw"):
+    """at: the wall's face; out: the way it looks."""
+    at, o = np.asarray(at, float), unit(np.asarray(out, float))
+    s = unit(np.cross(o, (0, 0, 1.)))
+    t, q = np.linspace(0, 2*math.pi, 17), np.array([1., .62, .42, .30, .0])
+    h = np.array([.02, .05, .08, .20, .22])*r/.24
+    X = np.stack([at+(s*np.cos(t)[:, None]+np.array([0, 0, 1.])*np.sin(t)[:, None])*r*k+o*z for k, z in zip(q, h)])
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+o*1e-3)
+    N = np.where((N @ o)[..., None] < 0, -N, N)
+    strand.weave(M, X, N, FIBRE, np.broadcast_to(t[None]*r, X.shape[:2]), np.array([.7, 1., .75, 1.05, 1.1])[:, None, None]*np.array(DYE[dye])*np.ones((1, 17, 1)))
+    rk.wand(M, X[0], .010, row="rope", sides=4, col=.8)
+    rk.wand(M, X[2]+o*.012, .014, row="rope", sides=4, col=np.array(DYE["red"]))
+
+
+def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8):
+    """Living roots over a wall. face(u, v) -> (point, the way it looks), u across and v up, 0 to 1. Each starts high, wanders down and forks once."""
+    g = rk.rng(seed)
+    for i in range(n):
+        u, w = g.uniform(.05, .95), g.uniform(-.16, .16)
+        t = np.linspace(0, 1, 9)
+        l, R = long*g.uniform(.5, 1.1), g.uniform(*r)
+        U = np.clip(u+w*t+.035*np.sin(t*9+i), .02, .98)
+        V = np.clip(top-t*l, .01, 1.)
+        P = np.array([face(a, b)[0]+face(a, b)[1]*R*.45 for a, b in zip(U, V)])
+        P[0] -= face(U[0], V[0])[1]*R*2
+        tube(M, P, [R*1.2, R, R*.75, R*.25], 5, STRAND, col*g.uniform(.6, .95), tip=True)
+        k = int(g.integers(3, 6))
+        m = 9-k
+        U2 = np.clip(U[k]+(g.choice([-1, 1])*g.uniform(.05, .13))*np.linspace(0, 1, m)**.7, .02, .98)
+        P2 = np.array([face(a, b)[0]+face(a, b)[1]*R*.3 for a, b in zip(U2, V[k:])])
+        P2[0] = P[k]
+        tube(M, P2, [R*.7, R*.5, R*.2], 4, STRAND, col*g.uniform(.6, .9), tip=True)
+
+
+def hair(M, P, r, n=20, long=1.2, seed=1, col=LIVE, floor=-9.):
+    """Rootlets that hang from the under side of a great root whose middle is P and whose half thickness is r at each point."""
+    g = rk.rng(seed)
+    P, r = np.asarray(P, float), np.broadcast_to(r, len(P))
+    for i in range(n):
+        k = int(g.integers(1, len(P)-1))
+        f = unit((P[k+1]-P[k-1])*(1, 1, 0)+1e-9)
+        s = np.array([-f[1], f[0], 0])
+        b = g.uniform(-.8, .8)
+        p = P[k]+(P[k+1]-P[k])*g.random()+s*math.sin(b)*r[k]*.92-(0, 0, math.cos(b)*r[k]*.92)
+        l = min(long*g.uniform(.3, 1.2), p[2]-floor-.05)
+        if l < .15:
+            continue
+        w, t = g.uniform(-.22, .22, 3), g.uniform(.010, .034)
+        tube(M, spline([p+(0, 0, t*3), p+(w[0]*.3, w[1]*.3, -l*.4), p+(w[0], w[2], -l*.8), p+(w[1]*1.2, w[2]*1.2, -l)], 6), [t*1.6, t, t*.7, t*.2], 4, STRAND, col*g.uniform(.55, .9))
+
+
+def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "trails"), side=.75, tint=(.85, 1., .7), k0=1, k1=None):
+    """Moss, fern and trailers that have taken the top of a root or a lying trunk."""
+    g = rk.rng(seed)
+    P, r = np.asarray(P, float), np.broadcast_to(r, len(P))
+    k1 = k1 or len(P)-1
+    for i in range(n):
+        k = int(g.integers(k0, k1))
+        f = unit(P[k]-P[k-1])
+        s = unit(np.cross(f, (0, 0, 1.)))
+        up = np.cross(s, f)
+        b = g.normal(0, side*.6)
+        o = s*math.sin(b)+up*math.cos(b)
+        p = P[k-1]+(P[k]-P[k-1])*g.random()+o*r[k]*.96
+        kind = kinds[int(g.integers(len(kinds)))]
+        S = size*g.uniform(.45, 1.)
+        c = np.array(tint)*g.uniform(.6, 1.05)
+        a = g.uniform(0, 6.28)
+        e = unit(np.cross(o, s)*math.cos(a)+s*math.sin(a))
+        if kind == "mat":
+            rk.card(M, p-o*.03-e*S*.4, np.cross(o, e)*S*.9, e*S*.8+o*.05, "mat", c, out=o)
+        elif kind in ("fern", "ivy"):
+            for q in range(3 if kind == "fern" else 2):
+                h = a+q*2.1
+                d = unit(e*math.cos(h)+np.cross(o, e)*math.sin(h))
+                rk.card(M, p-o*.05, unit(np.cross(d, o))*S*.55, d*S*.55+o*S*.62, kind, c, out=unit(o+d*.4))
+        else:
+            d = s*(1 if b > 0 else -1)
+            q = p+d*r[k]*.12
+            rk.card(M, q-(0, 0, S*1.1), f*S*.6, (0, 0, S*1.1), "trails", c, out=unit(d+(0, 0, .3)))

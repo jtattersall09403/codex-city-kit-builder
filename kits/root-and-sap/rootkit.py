@@ -25,12 +25,12 @@ from sheets import cloth, fibre, field, goods, leaf, moss, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
 MUD, AMBER, HEART, HIDE = "RooMud", "RooSap", "RooHeart", "RooHide"
-LEAF, MOSS, CLOTH = "RooLeaf", "RooMoss", "RooCloth"
+LEAF, MOSS, CLOTH, WICK = "RooLeaf", "RooMoss", "RooCloth", "RooWick"
 FLESH, CAP, GLOW = "SpoFlesh", "SpoCap", "SpoGlow"
 RADII, STOREY, EIGHTH = (2.4, 3.6, 4.8), 3.2, math.pi/4
 LIVE, DEAD, STONE = np.array([1., .93, .82]), np.array([.98, 1.0, 1.04]), np.array([.80, .88, .92])
 
-mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., LEAF: 1., MOSS: 1.})
+mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., LEAF: 1., MOSS: 1., WICK: 1.2})
 WOOD = craft.Stock("RooWood", wood.rows(), wood.METRES)
 FIBRE = fibre.stock("RooFibre")
 CLOTHS = cloth.Cloth(cells=dict(hide=((116, 88, 58), (70, 50, 34), "hide"), leafgreen=((74, 86, 48), (168, 132, 72), "fringe:step"), amber=((168, 112, 48), (70, 52, 36), "straight:band"), straw=((158, 142, 92), (74, 92, 66), "fringe:stripe")), fade=.45, dirt=.45, seed=7)
@@ -42,9 +42,10 @@ CELL = leaf.cells(LEAVES)
 
 LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), HEART: dict(gloss=30, spec=.28, solid="wood"),
          MUD: dict(gloss=46, spec=.38, solid="dirt"), MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), LEAF: dict(gloss=16, spec=.15, cutout=True, two=True, solid="dirt"),
-         AMBER: dict(gloss=90, spec=.7, glow=.55, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
+         AMBER: dict(gloss=90, spec=.7, glow=.42, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
+         WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
-         "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=36, spec=.30, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.3, solid="wood")}
+         "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=36, spec=.30, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}
 SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048}
 CUT = [k for k, v in LOOKS.items() if v.get("cutout")]
 

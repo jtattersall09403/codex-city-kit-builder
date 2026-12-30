@@ -161,8 +161,9 @@ def heart(N=2048, metres=2.4, seed=71):
     crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-2.0, 0, 1)*.6
     h = H*.010+fib*.0004-crack*.010
     t = g.random(2*nv*nu)[who]
-    C = mix(lin(158, 130, 96), lin(124, 98, 70), ease(ring, -.9, .9)*.7)
-    C = mix(C, lin(170, 144, 108), ease(t, .55, 1.)*.35)*(1+.08*fib)[..., None]*(.86+.22*ease(H, -1.6, .2))[..., None]
+    C = mix(lin(146, 112, 76), lin(98, 70, 46), ease(ring, -.9, .9)*.8)
+    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.45)*(1+.13*fib)[..., None]*(.62+.52*ease(H, -1.5, .3))[..., None]
+    C = mix(C, lin(52, 36, 26), ease(noise(seed+8, 2, 14, 1.3, stretch=6., shape=(N, N)), .7, 1.7)*.6)          # black rot that ran down the grain
     C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .6)
@@ -185,6 +186,33 @@ def hide(N=1024, seed=81):
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
 
 
+def wicker(N=1024, metres=1.2, seed=141, rows=52, stakes=12):
+    """Basket work as strong as a wall: withies as thick as a thumb driven over and under upright stakes, dark between them. The withies run along u."""
+    g = np.random.default_rng(seed)
+    s = (N, N)
+    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
+    bow = .0035*noise(seed, 1, 6, 1.6, stretch=.4, shape=s)
+    v = (yy+bow)*rows
+    j = np.floor(v).astype(int) % rows
+    q = (v % 1)*2-1          # across one withy, -1 to 1
+    wide = g.uniform(.74, 1.02, rows)[j]*(1+.10*np.sin(xx*2*math.pi*g.integers(1, 4, rows)[j]+g.uniform(0, 6, rows)[j]))
+    r = np.sqrt(np.clip(1-(q/wide)**2, 0, 1))
+    p = xx*stakes+.05*np.sin(yy*2*math.pi*3)
+    over = np.cos(math.pi*(p+j))          # in front of a stake at 1, behind the next at -1
+    st = np.sqrt(np.clip(1-(((p+.5) % 1-.5)/.20)**2, 0, 1))
+    A = r*.55+over*.42
+    B = np.where(st > 0, st*.55-.10, -9)
+    on = (A > B) & (r > 0)
+    h = np.where(on, A, np.where(B > -1, B, -.75))
+    fib = noise(seed+1, 6, 400, .7, stretch=.06, shape=s)
+    tone = np.where(on, g.uniform(.66, 1.14, rows)[j], .74)*(1+.13*fib)
+    hue = g.random(rows)[j]
+    C = np.where(on[..., None], mix(lin(112, 86, 56), lin(142, 118, 78), hue), lin(98, 78, 56))*tone[..., None]*(.20+.86*ease(h, -.75, .75))[..., None]
+    C = mix(C, C*lin(118, 142, 92)*3., ease(noise(seed+3, 1, 9, 1.4, shape=s), .5, 1.8)*.35)
+    C, H, shine = field.develop(np.clip(C, 0, 1).astype("f4"), (h*.0085+fib*.0003).astype("f4"), np.clip(.14+.16*r*on, 0, 1).astype("f4"), metres, "wood", .55)
+    return C, H, shine, metres
+
+
 def sap(N=1024, metres=1.2, seed=95):
     """Hist sap, thick as honey: deep amber with lighter veils in it, bubbles, and specks of bark that sank."""
     s = (N, N)
@@ -203,9 +231,9 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(92, 40, 8), lin(222, 138, 38), k)
-    C = mix(mix(C, lin(248, 196, 96), B*.6), lin(44, 26, 14), D*.8)
-    G = mix(lin(70, 18, 1), lin(250, 150, 34), k**1.5)*(.35+.65*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    C = mix(lin(58, 22, 4), lin(186, 100, 20), k**1.4)
+    C = mix(mix(C, lin(238, 170, 66), B*.55), lin(44, 26, 14), D*.8)
+    G = mix(lin(48, 10, 0), lin(224, 116, 18), k**1.8)*(.22+.70*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
     h = (.0018*swirl+.0022*B+.0012*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
@@ -231,10 +259,10 @@ def cap(N=1024, metres=3., seed=111):
     """The cap's skin, dark and wet, cracked into plates with the pale flesh under them."""
     s = (N, N)
     g = np.random.default_rng(seed)
-    n = 90
+    n = 170
     X, Y = g.random(n)*N, g.random(n)*N
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")
-    xx, yy = xx+22*noise(seed+1, 2, 24, 1.2, shape=s), yy+22*noise(seed+2, 2, 24, 1.2, shape=s)
+    xx, yy = xx+9*noise(seed+1, 2, 24, 1.2, shape=s), yy+9*noise(seed+2, 2, 24, 1.2, shape=s)
     a, b = np.full(s, 1e9, "f4"), np.full(s, 1e9, "f4")
     who = np.zeros(s, "i4")
     for i in range(n):
@@ -245,10 +273,10 @@ def cap(N=1024, metres=3., seed=111):
         a = np.minimum(a, d)
     gap = 1-ease(b-a, 3, 15)
     fine, mid = noise(seed+3, 30, 400, .7, shape=s), noise(seed+4, 4, 40, 1.2, shape=s)
-    C = mix(lin(74, 48, 40), lin(46, 34, 34), ease(mid, -1, 1.2))
-    C = mix(C, lin(96, 62, 46), g.random(n)[who]*.45)*(1+.09*fine)[..., None]
-    C = mix(C, lin(112, 88, 66), gap*.55)
-    h = -.0075*gap+.0022*mid+.0004*fine
+    C = mix(lin(104, 46, 32), lin(58, 30, 28), ease(mid, -1, 1.2))
+    C = mix(C, lin(136, 66, 40), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
+    C = mix(C, lin(120, 78, 54), gap*.45)*(1-.35*np.exp(-((b-a-20)/9)**2))[..., None]
+    h = -.0095*gap+.0030*ease(b-a, 15, 60)+.0022*mid+.0004*fine
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.42-.3*gap+.08*mid, 0, 1).astype("f4"), metres, "stone", .7)
     return C, h, shine, metres
 
@@ -258,7 +286,7 @@ def glow(N=512, seed=121):
     s = (N, N)
     ray = noise(seed, 5, 160, .9, stretch=.10, shape=s)
     spot, soft = np.clip(noise(seed+1, 10, 90, 1., shape=s)-1.1, 0, 1), noise(seed+2, 1, 8, 1.5, shape=s)
-    k = np.clip(.60+.18*soft+.16*ray, .05, 1)
-    C = mix(lin(86, 116, 104), lin(176, 208, 176), k)
-    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.35+.65*k+.6*spot)[..., None]
+    k = np.clip(.50+.22*soft+.24*ray, .03, 1)
+    C = mix(lin(48, 84, 82), lin(168, 206, 178), k)
+    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.16+.60*k+.8*spot)[..., None]
     return np.clip(C, 0, 1).astype("f4"), (.0012*ray+.002*spot).astype("f4"), np.full(s, .35, "f4"), 1., None, np.clip(G, 0, 1).astype("f4")

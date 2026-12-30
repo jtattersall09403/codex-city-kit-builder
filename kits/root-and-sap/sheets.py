@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]/"core")]
 from sheets import field, root  # noqa: E402
 
-MADE = dict(RooStrand=root.strand, RooSkin=root.skin, RooMud=root.mud, RooAmber=root.amber, RooSap=root.sap, RooHeart=root.heart, RooHide=root.hide)
+MADE = dict(RooStrand=root.strand, RooSkin=root.skin, RooMud=root.mud, RooAmber=root.amber, RooSap=root.sap, RooHeart=root.heart, RooHide=root.hide, RooWick=root.wicker)
 
 
 def paint(out, want=()):

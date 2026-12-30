@@ -13,16 +13,17 @@ import numpy as np
 
 import rootkit as rk
 from lite import mesh, strand
-from rootkit import FIBRE, HIDE, LIVE, STRAND, loft, sheet, spline, tube, unit
+from rootkit import FIBRE, HIDE, LIVE, STRAND, WICK, loft, sheet, spline, tube, unit
 import decks
 
 BAND = .43
 
 
 class Basket:
-    def __init__(s, r=2.75, h=4.75, long=0., seed=1, ribs=16, hides=(1, 3, 6, 9, 12, 14), floor=.95, tint=1.):
+    def __init__(s, r=2.75, h=4.75, long=0., seed=1, ribs=16, hides=(1, 3, 6, 9, 12, 14), floor=.95, tint=1., wick=(1., 1., 1.)):
         s.r, s.h, s.long, s.ribs, s.hides, s.fz, s.tint = r, h, long, ribs, hides, floor, tint
         s.g = rk.rng(seed)
+        s.wick = np.asarray(wick, float)          # the colour of its withies: one family's brown, another's green
         s.off = np.pi/ribs
 
     def prof(s, z):
@@ -61,7 +62,14 @@ class Basket:
                     sheet(M, HIDE, P, U, N, 1.)
                 else:
                     w = float(s.prof(z).mean())
-                    strand.weave(M, P, N, FIBRE, ((a-A[0])*max(w, .4))[None], np.array([.95, .98, .82])*s.tint*(.55 if inside else 1.)*s.g.uniform(.72, 1.05))
+                    t = s.g.uniform(.80, 1.05)*(.80 if inside else 1.)
+                    sheet(M, WICK, P, np.stack([np.broadcast_to((a-A[0])[None]*max(w, .4), P.shape[:2]), np.broadcast_to(z[:, None], P.shape[:2])], -1)/1.2, N, np.array([.62, 1., .74])[:, None, None]*np.ones((1, 3, 1))*t*s.wick)
+                    if s.g.random() < (.55 if inside else .8):          # a withy's end left sticking out
+                        q = s.at(s.g.uniform(a[0], a[-1]), s.g.uniform(z0, z1), 0)
+                        d = np.array([-math.sin(m), math.cos(m), 0])*s.g.choice([-1, 1])
+                        o = np.array([math.cos(m), math.sin(m), 0])*(-1 if inside else 1)
+                        l = s.g.uniform(.12, .34)
+                        rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="cane", sides=3, col=.75)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:

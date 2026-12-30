@@ -47,37 +47,110 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     tone = np.array([1.15, 1.1, 1.0, .95, .95, 1., 1.1, 1.25, 1.35, 1.2])
     sheet(M, CAP, X, U, N, np.repeat(np.broadcast_to(tone[:, None], X.shape[:2])[..., None], 3, -1)*np.array([1, .95, .9]))
     # gills: a skin folded from the lip in to the stem
-    m = folds*2
+    m = folds*3 if folds*3 % 2 == 0 else folds*3+1
     b = np.linspace(0, 2*math.pi, m+1)
     w = np.interp(b, a, lip)
     d = np.interp(b, a, drop)
     p = np.r_[.985, np.linspace(.93, max(.10, stem_r*.55/R), 5)]
-    deep = np.array([.0, .28, .42, .42, .36, .20])*h*.42
+    deep = np.array([.0, .30, .46, .50, .44, .26])*h*.42
     zz = np.interp(p, [.12, .5, .8, .93, .985], [.42, .30, .10, -.10, -.27])*h
     Y = np.stack([c[0]+p[:, None]*w*R*np.cos(b), c[1]+p[:, None]*w*R*np.sin(b), c[2]+zz[:, None]+d*p[:, None]**3-sag*p[:, None]**4-deep[:, None]*(np.arange(m+1) % 2)], -1)
     col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.05, .40)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
     sheet(M, FLESH, Y, np.stack([np.broadcast_to((1-p)[:, None]*R/2, Y.shape[:2]), np.broadcast_to(np.arange(m+1)[None]*.21, Y.shape[:2])], -1), np.broadcast_to((0, 0, -1.), Y.shape), col)
+    tc = np.linspace(0, 2*math.pi, n*2+1)          # what is left of the veil: a torn hem of flesh round the rim
+    wl, wd = np.interp(tc, a, lip), np.interp(tc, a, drop)
+    l = R*.055*(.5+.5*np.abs(np.sin(tc*5+ph[0]))**2+.7*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.25*np.abs(np.sin(tc*29)))
+    l[-1] = l[0]
+    H = np.stack([np.stack([c[0]+k_*wl*R*np.cos(tc), c[1]+k_*wl*R*np.sin(tc), c[2]-.24*h+wd-sag-v_*l], -1) for k_, v_ in ((.992, -.3), (.985, .35), (.955, 1.))])
+    rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
+    for w_ in (1, -1):
+        sheet(M, FLESH, H-rr*w_*-.012, np.stack([np.stack([0*l, l*.6, l])/2, np.broadcast_to(tc*R/2, (3, len(tc)))], -1), np.broadcast_to(rr*w_, H.shape), np.array([.7, .95, 1.15])[:, None, None]*np.ones((1, len(tc), 1))*PALE)
     k = np.linspace(0, 2*math.pi, 9)[:-1]
     M.hull(np.array([[c[0]+R*.93*math.cos(t), c[1]+R*.93*math.sin(t), c[2]+v] for t in k for v in (-.4*h, .0)]+[[c[0]+R*.5*math.cos(t), c[1]+R*.5*math.sin(t), c[2]+.75*h] for t in k]))
 
 
-def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.):
-    """A bracket whose flat top is at `at`, growing the way `angle` looks: `wide` across the bark is `deep` here, as a step is walked."""
+def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1., back=None):
+    """A bracket whose flat top is at `at`, growing the way `angle` looks: `wide` out from the bark, `deep` along it, as a step is walked. Its foot is as
+    broad as itself, runs back into the bark by `back` at its two ends (where a round stem falls away) and swells down the stem under it."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
     f, s = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
-    a = np.linspace(-math.pi/2, math.pi/2, 15)
-    e = 1+.05*np.sin(4*a+g.uniform(0, 6))+.04*np.sin(7*a+g.uniform(0, 6))
-    rim = f*(np.clip(np.cos(a), 0, 1)**.72*wide*e)[:, None]+s*(np.sign(np.sin(a))*np.abs(np.sin(a))**.72*deep/2*e)[:, None]
-    ring = lambda q, z: at+rim*q+(0, 0, z)
-    top = np.stack([ring(.0, 0)-f*.1, ring(.55, 0), ring(.88, -.004), ring(1., -.045)])
-    bot = np.stack([ring(1., -.045), ring(.97, -.10), ring(.72, -.10-thick*.55), ring(.30, -.10-thick*1.3), ring(.06, -.12-thick*2.1)-f*.05])
-    band = np.array([.72, .88, 1.05, 1.35])
-    c0 = np.repeat(np.repeat(band[:, None], 15, 1)[..., None], 3, -1)*np.array([1.02, .95, .86])*col*g.uniform(.9, 1.08)
-    sheet(M, CAP if not lit else GLOW, top, np.stack([(top-at) @ s, (top-at) @ f], -1)/(3. if not lit else 1.)+g.random(2), np.broadcast_to((0, 0, 1.), top.shape), c0)
-    N = unit(np.stack([rim*1., rim*1.-(0, 0, .1), rim*.6-(0, 0, .7), rim*.4-(0, 0, 1.), rim*.6-(0, 0, .8)]))
-    sheet(M, GLOW if lit else FLESH, bot, np.stack([(bot-at) @ s, (bot-at) @ f], -1)/(2. if not lit else 1.)+g.random(2), N, np.repeat(np.repeat(np.array([1.1, 1., .85, .66, .5])[:, None], 15, 1)[..., None], 3, -1)*(PALE if not lit else 1.))
+    back = back if back is not None else .10+deep*deep/10
+    n = 19
+    a = np.linspace(-math.pi/2, math.pi/2, n-2)
+    ph = g.uniform(0, 6, 4)
+    e = 1+.05*np.sin(4*a+ph[0])+.035*np.sin(9*a+ph[1])
+    u = np.r_[-back/wide, np.clip(np.cos(a), 0, 1)**.72*e, -back/wide]          # out, in parts of `wide`
+    v = np.r_[-1, np.sign(np.sin(a))*np.abs(np.sin(a))**.72*e, 1]          # along, in parts of half `deep`
+    ring = lambda k, z, w=1.: at+f*(np.where(u > 0, u*k, u)*wide)[:, None]+s*(v*w*deep/2)[:, None]+(0, 0, 1.)*np.asarray(z)
+    wave = .035*min(1., wide)*np.sin(5*a+ph[2])
+    wave = np.r_[0, wave, 0][:, None]
+    lip = max(.05, thick*.34)
+    top = np.stack([ring(.0, 0), ring(.34, .004), ring(.62, -.002), ring(.84, .006+wave*.3), ring(.95, .0+wave*.7), ring(1., -lip*.45+wave)])
+    bot = np.stack([ring(1., -lip*.45+wave), ring(.985, -lip+wave), ring(.86, -lip*1.25+wave*.6), ring(.60, -lip-thick*.55, .97), ring(.32, -lip-thick*1.35, .90), ring(.12, -lip-thick*2.6, .74), ring(.02, -lip-thick*4.2, .46)])
+    s1 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ring(1., 0), axis=0), axis=1))]
+    o = g.random(2)
+    out = lambda X: np.linalg.norm((X-at)*(1, 1, 0), axis=-1)
+    tone = np.array([.62, .80, .66, 1.06, .84, 1.5])[:, None]*(1+.10*np.sin(v*7+ph[3]))[None]          # it grew in bands, a dark and a pale one each wet season
+    sheet(M, CAP, top, np.stack([np.broadcast_to(s1[None]/3., top.shape[:2])+o[0], out(top)/3.+o[1]], -1), unit(np.stack([np.broadcast_to((0, 0, 1.), top[0].shape)]*4+[np.broadcast_to(f*.15+(0, 0, 1.), top[0].shape), unit(ring(1., 0)-at+f*.01)+(0, 0, .7)])), tone[..., None]*np.array([1.05, .96, .84])*col)
+    d = unit(ring(1., 0)-at+f*.01)
+    N = unit(np.stack([d+(0, 0, .1), d-(0, 0, .6), d*.4-(0, 0, 1.), d*.4-(0, 0, 1.), d*.7-(0, 0, .8), d-(0, 0, .5), d-(0, 0, .3)]))
+    c = np.array([1.15, 1.05, .92, .80, .66, .60, .62])[:, None, None]*np.ones((1, n, 3))
+    rows = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bot[:, n//2], axis=0), axis=1))]
+    for i, j, mat in (((0, 3, GLOW), (2, 7, FLESH)) if lit else ((0, 7, FLESH),)):
+        t = 1. if mat == GLOW else 2.
+        sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(rows[i:j, None]/t, bot[i:j].shape[:2])+o[1], np.broadcast_to(s1[None]/t, bot[i:j].shape[:2])+o[0]], -1), N[i:j], c[i:j]*(PALE if mat == FLESH else .8))
     M.hull(np.concatenate([ring(.95, -.005), ring(.85, -.16), [at-f*.2, at-f*.2-(0, 0, .3)]]))
+
+
+def ceiling(M, r, n=34, long=1.1, seed=1, c=(0, 0), keep=None, r0=.7, under=2.3, sweep=.5):
+    """The gills of a hall's roof as they are from below: thin curtains that run out from the middle to the wall in one slow curve, side by side, long in the
+    middle of their run and ragged at the hem, a shorter one between each two. Their heads are in the roof that is there: M must hold it already.
+    keep(x, y): False where none hangs. under: no hem comes lower than this over z = 0."""
+    from sap import above
+    g = rk.rng(seed)
+    for i in range(n*2):
+        short = i % 2
+        a0 = i*math.pi/n+g.uniform(-.02, .02)
+        q = np.linspace((.52 if short else r0/r)+g.uniform(-.03, .03), .97, 7 if short else 11)
+        a = a0+sweep*(q-.5)+.03*np.sin(q*9+i)
+        x, y = c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a)
+        z = np.array([above(M, (u, v, 1.6), 12.) or np.nan for u, v in zip(x, y)])
+        ok = ~np.isnan(z)
+        if ok.sum() < 4 or (keep and not all(keep(u, v) for u, v in zip(x, y))):
+            continue
+        x, y, z, q = x[ok], y[ok], z[ok], q[ok]
+        t = np.linspace(0, 1, len(q))
+        l = (.62 if short else 1.)*long*g.uniform(.8, 1.12)*(.30+.70*np.sin(np.clip(t*.92+.06, 0, 1)*math.pi)**.6)*(1+.10*np.sin(t*19+i)+.16*(g.random(len(q)) < .22))
+        l = np.minimum(l, np.maximum(z-under, .12))
+        T = np.stack([x, y, z+.10], -1)
+        e = unit(np.gradient(T, axis=0)*(1, 1, 0))
+        o = np.stack([-e[:, 1], e[:, 0], 0*x], -1)
+        sway = .05*np.sin(t*11+i*1.3)[:, None]
+        X = np.stack([T, T-(0, 0, 1.)*(l*.5)[:, None]+o*sway*.5, T-(0, 0, 1.)*(l*.86)[:, None]+o*sway*1.2, T-(0, 0, 1.)*l[:, None]+o*sway*1.7])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
+        U = np.stack([np.stack([0*l, l*.5, l*.86, l])/2+i*.13, np.broadcast_to(s[None]/2., X.shape[:2])+i*.29], -1)
+        k = np.array([.34, .66, 1.0, 1.25])[:, None, None]*np.ones((1, len(q), 1))*PALE*g.uniform(.86, 1.06)
+        for w in (1, -1):
+            sheet(M, FLESH, X+o*w*np.array([.045, .022, .010, .004])[:, None, None], U, np.broadcast_to(o*w, X.shape), k)
+
+
+def threads(M, spots, seed=1, n=7, long=1.2):
+    """White threads of the fungus that spread over a floor from each spot (x, y, z), forking as they go."""
+    g = rk.rng(seed)
+    for x, y, z in spots:
+        for i in range(n):
+            a = i*2*math.pi/n+g.uniform(-.3, .3)
+            l, w = long*g.uniform(.5, 1.2), g.uniform(-.7, .7)
+            q = np.linspace(0, 1, 7)
+            b = a+w*q+.25*np.sin(q*9+i)
+            P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.012+.018*(1-q)], 1)
+            t = g.uniform(.012, .026)
+            tube(M, P, [t*1.4, t, t*.3], 4, FLESH, PALE*1.1, flat=.6, up=(0, 0, 1.))
+            for k in (2, 4):
+                h = b[k]+g.choice([-1, 1])*g.uniform(.5, .9)
+                m = l*g.uniform(.2, .45)
+                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.5+(0, 0, .004), P[k]+np.array([math.cos(h+.2), math.sin(h+.2), 0])*m-(0, 0, .008)], [t*.8, t*.55, t*.2], 4, FLESH, PALE*1.05, flat=.6, up=(0, 0, 1.))
 
 
 def gills(M, line, long=1.4, gap=.34, seed=1, wide=.9, lit=.0):
@@ -144,10 +217,15 @@ def toad(M, at, r=.12, h=.22, lit=True, lean=(0, 0), n=8, seed=0):
 
 
 def bed(M, spots, seed=1, size=1., every=9):
-    """Caps of all sizes in drifts at `spots`: (x, y, z, how wide the drift is)."""
+    """Caps of all sizes at `spots`: (x, y, z, how wide the drift is). They stand as they grow, in tufts: a few broad ones with small ones crowded under their rims."""
     g = rk.rng(seed)
     for x, y, z, w in spots:
-        for i in range(every):
-            a, q = g.uniform(0, 6.28), w*math.sqrt(g.random())
-            r = size*g.uniform(.05, .17)*(1.15-q/w*.6)
-            toad(M, (x+q*math.cos(a), y+q*math.sin(a), z), r, r*g.uniform(1.4, 2.8), True, (g.uniform(-.04, .04), g.uniform(-.04, .04)), 7, i)
+        for j in range(max(1, round(every/4))):
+            a, q = g.uniform(0, 6.28), w*math.sqrt(g.random())*.85
+            cx, cy = x+q*math.cos(a), y+q*math.sin(a)
+            R = size*g.uniform(.10, .19)
+            for i in range(int(g.integers(4, 8))):
+                b, d = i*2.4+g.uniform(-.4, .4), R*1.05*math.sqrt(i)
+                r = R*(1. if i == 0 else g.uniform(.30, .72))
+                h = r*g.uniform(1.6, 2.9)*(1.15 if i == 0 else 1.)
+                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.25*d*math.cos(b), .25*d*math.sin(b)), 9 if i == 0 else 7, i+j*7)

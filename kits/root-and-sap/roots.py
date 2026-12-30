@@ -11,6 +11,7 @@ import math
 
 import numpy as np
 
+import hang
 import rootkit as rk
 from rootkit import HEART, LIVE, MUD, STRAND, frames, mesh, sheet, spline, tube, unit
 
@@ -125,7 +126,7 @@ def treads(M, path, wide=1.25, seed=2, rise=.24, r=0., stock=None):
     return out
 
 
-def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, dive=1.6, rail=True, twin=True):
+def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, dive=1.6, rail=True, twin=True, grown=True):
     """A root arch from bank to bank along x, its middle at 0. Its slopes are ones a person climbs; its crown is round."""
     M, g = mesh.Mesh(), rk.rng(seed)
     x = np.array([-.5, -.42, -.28, -.14, 0, .14, .28, .42, .5])*span
@@ -133,7 +134,10 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
     z = high*np.array([-.02, .17, .52, .84, .97, .86, .54, .18, -.02])
     y = .35*np.sin(x*.4+seed)
     P = np.vstack([(x[0]-dive*.5, y[0], -dive), np.stack([x, y, z-r], 1), (x[-1]+dive*.5, y[-1], -dive)])
-    great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=6)
+    C, w_ = great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=9, sides=22, n=30)
+    if grown:
+        hang.hair(M, C, w_, 46, 1.5, seed, state, floor=.2)
+        hang.green(M, C, w_, 90, seed+1, 1.0, side=1.5)
     if twin:          # a second root beside the first, crossing it at the crown
         Q = P+np.stack([0*P[:, 0], np.interp(P[:, 0], [-span/2, 0, span/2], [1.25, -.5, -1.35])*r, -.35*r-.25*r*np.cos(P[:, 0]*.5)], 1)
         great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=12, solid=False)
@@ -153,21 +157,24 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
                         H.append(h)
                 tube(M, spline(H, len(H)*3), [.05, .04, .045], 5, STRAND, state*.95, tip=False)
                 tube(M, spline(np.array(H)-(0, 0, .42), len(H)*2), [.028, .024], 4, STRAND, state*.8, tip=False)
-    for i in range(5):          # hair roots under the crown
+    for i in range(0 if grown else 5):          # hair roots under the crown
         q = g.uniform(-.3, .3)*span
         p = np.array([q, g.uniform(-.4, .4), top(q)-2*r+.1])
         tube(M, [p, p-(g.uniform(-.1, .1), g.uniform(-.1, .1), .8), p-(g.uniform(-.2, .2), 0, g.uniform(1.2, 2.2))], [.05, .03, .012], 4, STRAND, state*.8)
     return M, top
 
 
-def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True):
+def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True):
     """A root that comes out of the ground at a and leads up to a deck's edge at b, treads pared along its back. a and b: walked points."""
     M = mesh.Mesh()
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit((b-a)*(1, 1, 0))
     s = np.array([-f[1], f[0], 0])
     m, q = a*.5+b*.5+s*.35, np.array([0, 0, r])
-    great(M, [a-f*2.4-(0, 0, 2.0), a-f*.6-q-(0, 0, .15), a*.72+b*.28+s*.2-q-(0, 0, .05), m-q-(0, 0, .02), a*.22+b*.78+s*.2-q-(0, 0, .06), b-f*.1-q-(0, 0, .22), b+f*1.6-(0, 0, 2.4*r+.3)], [r*1.2, r*1.15, r*1.05, r, r*.95, r*.85, r*.6], state, seed=seed, plies=3, twist=.4, strands=6)
+    C, w_ = great(M, [a-f*2.4-(0, 0, 2.0), a-f*.6-q-(0, 0, .15), a*.72+b*.28+s*.2-q-(0, 0, .05), m-q-(0, 0, .02), a*.22+b*.78+s*.2-q-(0, 0, .06), b-f*.1-q-(0, 0, .22), b+f*1.6-(0, 0, 2.4*r+.3)], [r*1.2, r*1.15, r*1.05, r, r*.95, r*.85, r*.6], state, seed=seed, plies=3, twist=.4, strands=9, sides=22, n=26)
+    if grown:
+        hang.hair(M, C, w_, 26, 1.1, seed, state, floor=min(a[2], b[2])+.1)
+        hang.green(M, C, w_, 56, seed+1, .85, side=1.7)
     great(M, [a-f*1.6+s*1.3-(0, 0, 1.4), a+(b-a)*.25+s*1.1-(0, 0, r*1.5), m-s*.2-(0, 0, 2.2*r), a+(b-a)*.75-s*.9-(0, 0, 1.6*r), b+f*.8-s*.7-(0, 0, 2.*r)], [r*.6, r*.5, r*.45, r*.4, r*.3], state, seed=seed+5, plies=2, twist=.5, strands=2, sides=10, solid=False)
     T = treads(M, [a, a*.72+b*.28+s*.2, m, a*.22+b*.78+s*.2, b-f*.05], wide, seed, rise=.22)
     if rail:
@@ -246,35 +253,66 @@ def cage(r=4., high=4.2, ways=(0.,), n=14, state=LIVE, seed=1, thick=.24, weave=
 
 
 def disc(r=3.6, seed=1, state=rk.DEAD, n=40, hole=None):
-    """The root plate of a fallen tree, on edge: its face looks along -x, its middle at 0, 0, 0; the trunk leaves it along +x."""
+    """The root plate of a fallen tree, on edge: its face looks along -x, its middle at 0, 0, 0; the trunk leaves it along +x. Earth is still packed between
+    its roots: big ones that turn out of the trunk and fork, a tangle over the face, and hair that hangs down. n sets how many; none is a straight horn."""
     M, g = mesh.Mesh(), rk.rng(seed)
-    a, q = np.linspace(0, 2*math.pi, 33), np.array([0, .3, .55, .75, .9, 1.])
-    ph = g.uniform(0, 6.28, 5)
-    edge = (1+.10*np.sin(3*a+ph[0])+.12*np.sin(5*a+ph[1])+.10*np.sin(9*a+ph[2])+.06*np.sin(15*a+ph[4]))*.86
+    a, q = np.linspace(0, 2*math.pi, 49), np.array([0, .22, .42, .60, .76, .89, 1.])
+    ph = g.uniform(0, 6.28, 7)
+    edge = .80*(1+.10*np.sin(3*a+ph[0])+.10*np.sin(5*a+ph[1])+.09*np.sin(9*a+ph[2])+.07*np.sin(17*a+ph[4]))
     rr = q[:, None]*edge[None]*r
-    dep = -.55*(1-q[:, None]**2)-.22*np.sin(3*a[None]+q[:, None]*5+ph[3])*q[:, None]
+    lump = .10*np.sin(6*a[None]+q[:, None]*9+ph[3])+.09*np.sin(11*a[None]-q[:, None]*13+ph[5])+.06*np.sin(19*a[None]+q[:, None]*21+ph[6])
+    face = lambda k, t: -.24*r*(1-np.asarray(k)**2)-.05
+    dep = face(q[:, None], a)+lump*r*.42*np.sin(np.clip(q[:, None]*1.1, 0, 1)*math.pi)**.5
     F = np.stack([np.broadcast_to(dep, rr.shape), rr*np.cos(a), rr*np.sin(a)], -1)
     F[:, -1] = F[:, 0]
-    tones = np.repeat((.55+.35*q[:, None]+.12*np.sin(7*a[None]+ph[4]))[..., None], 3, -1)
-    sheet(M, MUD, F, np.stack([F[..., 1], F[..., 2]], -1)/2.4, np.broadcast_to((-1., 0, 0), F.shape), tones)
-    B = F[-3:].copy()
-    B[0] = F[-1]*(1, .52, .52)+(1.5, 0, 0)
-    B[1] = F[-1]*(1, .88, .88)+(.7, 0, 0)
-    B[2] = F[-1]
-    rk.sheet(M, MUD, B, np.stack([np.broadcast_to(a[None]*r/2.4, B.shape[:2]), np.broadcast_to(np.array([0, .5, 1.])[:, None], B.shape[:2])], -1), unit(np.stack([0*B[..., 0]+.8, B[..., 1]/r, B[..., 2]/r], -1)), .55)
-    for i in range(n):
-        b = i*2.4+g.uniform(-.2, .2)
-        big = i < n*.45
-        R0 = r*(.080 if big else .034)*g.uniform(.6, 1.3)
-        L = r*g.uniform(.85, 1.45) if big else r*g.uniform(.6, 1.15)
+    B = np.stack([F[-1], F[-1]*(0, .97, .97)+(.16*r, 0, 0)+np.stack([.05*r*np.sin(7*a), 0*a, 0*a], -1), F[-1]*(0, .70, .70)+(.34*r, 0, 0), F[-1]*(0, .46, .46)+(.62*r, 0, 0)])
+    B[:, -1] = B[:, 0]
+    red = np.array([1.12, .84, .66])
+    for X, look, tone in ((F, (-1., 0, 0), .55+.30*q[:, None]+2.2*lump), (B, None, np.array([.75, .62, .5, .4])[:, None]*np.ones((1, 49)))):
+        N = unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1))+1e-9)
+        o = np.broadcast_to(np.array(look), X.shape) if look else unit(X*(0, 1, 1)+(.5, 0, 0))
+        N = np.where((N*o).sum(-1, keepdims=True) < 0, -N, N)
+        sheet(M, MUD, X, np.stack([X[..., 1]+X[..., 0]*.5, X[..., 2]+X[..., 0]*.5], -1)/2.4, N, np.repeat(np.clip(tone, .25, 1.)[..., None], 3, -1)*red)
+    k_ = n/40
+    ring = lambda b: float(np.interp(b % (2*math.pi), a, edge))*r
+
+    def gnarl(P, amp, m):          # a root's line with bends of its own
+        P = spline(P, m)
+        t = np.linspace(0, 1, m)
+        w = np.sin(t*g.uniform(7, 12)+g.uniform(0, 6))[:, None]*g.normal(0, 1, 3)+np.sin(t*g.uniform(14, 22)+g.uniform(0, 6))[:, None]*g.normal(0, .5, 3)
+        return P+w*amp*np.sin(np.clip(t*1.15, 0, 1)*math.pi*.5)[:, None]
+    for i in range(round(24*k_)):
+        b = i*2*math.pi/round(24*k_)+g.uniform(-.12, .12)
         e, s = np.array([0, math.cos(b), math.sin(b)]), np.array([0, -math.sin(b), math.cos(b)])
-        w = g.uniform(-.5, .5)
-        if L*e[2] < -r*1.02:
-            L *= .8
-        P = [np.array([.2, 0, 0])+e*r*.10, np.array([-.40, 0, 0])+e*r*.32, np.array([-.25, 0, 0])+e*L*.6+s*w*.3, np.array([-.15-g.uniform(0, .5), 0, 0])+e*L*.85+s*w*.8, np.array([-g.uniform(-.2, 1.1), 0, 0])+e*L+s*w*1.4]
-        tube(M, spline(P, 11), [R0*1.6, R0*1.2, R0*.8, R0*.45, R0*.15], 6 if big else 5, STRAND, state*g.uniform(.72, 1.05))
+        R0, L, w = r*g.uniform(.045, .085), ring(b)*g.uniform(1.08, 1.55), g.uniform(-.6, .6)
+        if L*e[2] < -r*1.0:
+            L = r*1.0/abs(e[2])
+        x = g.uniform(-.30, .22)*r
+        P = gnarl([e*r*.30+(.85*r, 0, 0), e*r*.52+(.42*r, 0, 0), e*ring(b)*.88+(.10*r, 0, 0), e*(ring(b)*.5+L*.5)+s*w*.25*r+(x*.4, 0, 0), e*L+s*w*.6*r+(x, 0, -.10*r*g.random())], R0*.9, 15)
+        c = state*g.uniform(.68, 1.05)
+        tube(M, P, [R0*1.5, R0*1.35, R0*1.1, R0*.75, R0*.42, R0*.12], 8, STRAND, c)
+        for f in range(2):
+            j = int(g.integers(7, 12))
+            h = e*g.uniform(.3, .9)+s*g.choice([-1, 1])*g.uniform(.5, 1.)+(g.uniform(-.6, .3), 0, -.25)
+            l, R1 = r*g.uniform(.22, .55), R0*np.interp(j, [0, 14], [1.3, .3])*.75
+            tube(M, gnarl([P[j], P[j]+h*l*.4, P[j]+h*l+(0, 0, -.12*l)], R1*1.2, 8), [R1, R1*.7, R1*.4, R1*.1], 6, STRAND, c*.95)
+    for i in range(round(34*k_)):          # the tangle over its face
+        b, u0, u1 = g.uniform(0, 6.28), g.uniform(.0, .35), g.uniform(.6, 1.12)
+        t = np.linspace(0, 1, 12)
+        u, bb = u0+(u1-u0)*t, b+g.uniform(-1.0, 1.0)*t+.12*np.sin(t*9+i)
+        R0 = r*g.uniform(.014, .045)
+        E = np.array([ring(v) for v in bb])
+        P = np.stack([face(np.clip(u, 0, 1), 0)-R0*.6-.10*r*np.sin(t*7+i)**2*g.random(), u*E*np.cos(bb), u*E*np.sin(bb)], 1)
+        P[0, 0] += R0*3
+        tube(M, P, [R0*1.2, R0, R0*.8, R0*.25], 6, STRAND, state*g.uniform(.6, 1.05))
+    for i in range(round(110*k_)):          # hair
+        b, u = g.uniform(0, 6.28), g.uniform(.25, 1.1)
+        p = np.array([face(min(u, 1), 0)-.02 if u < .95 else g.uniform(-.05, .3)*r, u*ring(b)*math.cos(b), u*ring(b)*math.sin(b)])
+        l, o = r*g.uniform(.10, .38), np.array([-g.uniform(.2, .7), .5*math.cos(b), .4*math.sin(b)])
+        R0 = r*g.uniform(.0035, .009)
+        tube(M, spline([p-o*.06, p+o*l*.5, p+o*l*.8-(0, 0, l*.45), p+o*l*.9-(0, 0, l*1.1)], 6), [R0*1.4, R0, R0*.6, R0*.2], 4, STRAND, state*g.uniform(.5, .95))
     k = np.linspace(0, 2*math.pi, 9)[:-1]
-    M.hull(np.array([[x, r*.97*math.cos(t), r*.97*math.sin(t)] for x in (-.35, .5) for t in k]))
+    M.hull(np.array([[x, r*.80*math.cos(t), r*.80*math.sin(t)] for x in (-.35, .5) for t in k]))
     return M
 
 
