@@ -1,0 +1,63 @@
+"""python cities/show-xanmeer/paint.py [sheet ...]     Every sheet of the xanmeer kits into work/xanmeer/maps, four at once; one whose settings stand is left."""
+import hashlib
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'kits/xanmeer-stone')]
+import look                                                         # noqa: E402
+from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, moss, stone, trim, wood      # noqa: E402
+
+OUT = ROOT/'work/xanmeer/maps'
+CLOTHS = cloth.Cloth(cells=dict(red=((150, 52, 38), (40, 92, 80), 'fringe:step'), jade=((46, 96, 82), (178, 140, 78), 'dagged:band'), straw=((176, 150, 102), (120, 58, 40), 'fringe:stripe'), dun=((124, 104, 76), (70, 60, 46), 'scallop:plain')), fade=.4, dirt=.5, folds=.5, seed=39)
+GREY = np.array([.30, .27, .205], 'f4')
+
+
+def bleach(c, keep, seed):
+    """A painted carving after three thousand years: its colour is left only where the rain has not reached."""
+    l = c.mean(-1, keepdims=True)/max(c.mean(), 1e-4); old = GREY*np.clip(.10+.86*l**1.15, .16, 1.5)
+    h, w = c.shape[:2]; k = keep*field.ease(field.noise(seed, 2, 24, 1.5, shape=(h, w)), .1, 1.5)
+    return field.mix(old, c*1.15, k)
+
+
+def own(name):
+    """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
+    if name in look.STONE: return masonry.stone(look.STONE[name])
+    if name == 'XanSlab': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*1.05, h, s, m
+    if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
+    if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h, s, m
+    if name == 'XanPaint': return trim.trim()
+    if name == 'XanRelief': c, h, s, m = trim.relief(); return bleach(c*1.2, .8, 4), h, s, m
+    if name == 'XanMetal': return metal.pair(*look.METALS)
+    if name == 'XanWood': return wood.timber(look.TIMBER)
+    if name == 'XanFibre': return fibre.sheet(look.FIBRE)
+    if name == 'XanCloth': return cloth.cloth(CLOTHS)
+    if name == 'XanLeaf': return leaf.leaf(look.LEAF)
+    if name == 'XanMoss': return moss.moss()
+    if name == 'XanGoods': return goods.goods(look.CLAY)
+    if name == 'XanGlow': return glass.window(look.PANE)
+
+
+def key(name):
+    return hashlib.sha1((Path(__file__).read_text()+repr((look.STONE.get(name), look.TIMBER, look.FIBRE, look.METALS, look.LEAF, look.PANE, look.CLAY))).encode()).hexdigest()
+
+
+def one(name):
+    r = own(name); kw = {}
+    if name == 'XanGlow': kw['glow'] = r[4] if len(r) > 4 else r[-1]
+    elif len(r) > 4: kw['alpha'] = r[4]
+    field.save(OUT, name, *r[:4], **kw); (OUT/f'{name}_d.png').replace(OUT/f'{name}.png'); (OUT/f'{name}.key').write_text(key(name)); return name, r[0].shape
+
+
+def main(want=()):
+    OUT.mkdir(parents=True, exist_ok=True)
+    todo = [n for n in look.LOOKS if n in want or not want and (not (OUT/f'{n}.key').exists() or (OUT/f'{n}.key').read_text() != key(n))]
+    with ProcessPoolExecutor(4) as p:
+        for r in p.map(one, todo): print(*r, flush=True)
+
+
+if __name__ == '__main__': main(sys.argv[1:])
