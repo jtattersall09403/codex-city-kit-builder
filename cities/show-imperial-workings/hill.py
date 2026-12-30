@@ -50,7 +50,7 @@ def street():
         if st == 'jammed': d.put(drift.fall, (x+.5, y+.35, 0), .4, seed=3, half=(.95, .6, .7), n=26, mats=('iwchalk', 'iwchalk', 'iwrock'), section='fallen')
     [d.put(cut.chips, (x, sg*1.84, 0.), 0. if sg > 0 else math.pi, seed=k % 3, long=2.6, n=60, section='fallen') for k, (x, sg) in enumerate(((-11.0, -1), (-8.0, 1), (-3.6, 1), (-1.2, -1), (1.9, 1), (3.6, -1), (6.6, 1), (8.2, -1), (10.9, 1), (-5.6, -1)))]; [d.put(drift.fall, (x, y, -.04), x, seed=40+k, half=(.75, .5, .35), n=20, mats=('iwchalk',), section='fallen') for k, (x, y) in enumerate(((-4.9, 1.35), (9.3, 1.25)))]
     for k, (x, sg, st) in enumerate(((6.0, -1, 'hung'), (-.4, -1, 'hung'), (-6.9, 1, 'jammed'), (3.9, 1, 'hung'))): a = 0. if sg > 0 else math.pi; d.put(cut.front, (x, sg*(y1-.02), 0), a, seed=k+8, state=st, section='fronts'); st == 'hung' and d.put(cut.leaf, (x-.49*sg, sg*(y1+.10), .04), a, seed=k+3, section='fronts', name='HouseDoor')          # doors that nobody has got open: the rock behind them is whole
-    for k, (x, sg) in enumerate(((4.6, -1), (9.25, -1), (7.7, 1), (-4.2, -1), (.9, 1))): d.put(dress.casement, (x, sg*1.84, 0), 0. if sg > 0 else math.pi, seed=k, wide=.62, high=.62, foot=1.25, lit=False, section='fronts')
+    for k, (x, sg) in enumerate(((4.6, -1), (7.7, 1), (-4.2, -1), (.9, 1))): d.put(dress.casement, (x, sg*1.84, 0), 0. if sg > 0 else math.pi, seed=k, wide=.62, high=.62, foot=1.25, lit=False, section='fronts')
     d.put(dress.wallroots, (6.8, 1.86, .9), 0., seed=1, n=5, section='marsh'); d.put(dress.roots, (6.2, -.4, 3.9), 2.2, seed=1, drop=1.9, n=6, spread=.9, section='marsh')
     e = X(3)-.24; d.put(cut.front, (e, 0, 0), -N2, seed=7, state='walled', section='fronts'); d.put(cut.passage, (X(3)+BAY/2, 0, 0), -N2, kind='end', seed=0)
     # the two houses that still open
@@ -103,7 +103,7 @@ def outside():
         for j in range(n):
             if g.random() < .22: continue
             x, y = (x0+j*1.42, y0+g.uniform(-.1, .2)) if ax == 0 else (x0+g.uniform(-.2, .1), y0+j*1.42); z = min(Z(x-.8, y-.6), Z(x, y)); s = (1.28, 1.5, g.uniform(.72, 1.05)) if ax == 0 else (1.5, 1.28, g.uniform(.72, 1.05)); vault.block(m, (x, y, z-.1), s, 'iwchalk', .05, 0, g.uniform(.86, 1.02), '', .03, i*9+j); m.solid((x, y, z+s[2]/2-.1), s)
-    for i in range(60): x, y = g.uniform(-14, 14), g.uniform(-14, 12.5); (abs(x) > 9.6 or abs(y) > 8.4) and drift.stone(m, (x, y, Z(x, y)+.03), g.uniform(.10, .42, 3)*[1.3, 1, .7], i, 'iwchalk', g.uniform(.8, 1.02), .2)
+    for i in range(150): x, y = g.uniform(-14, 14), g.uniform(-14, 12.5); (abs(x) > 9.6 or abs(y) > 8.4) and drift.stone(m, (x, y, Z(x, y)+.03), g.uniform(.10, .42, 3)*[1.3, 1, .7], i, 'iwchalk', g.uniform(.8, 1.02), .2)
     d.own('HillHalfCut', m, section='works'); [d.put(drift.fall, (x, y, Z(x, y)-.05), k*1., seed=30+k, half=(1.7, 1.3, .8), n=30, mats=('iwchalk',), section='heaps') for k, (x, y) in enumerate(((-12.2, 6.5), (9.6, 10.4), (-7.2, -11.8)))]
     d.put(dress.toolrack, (13.2, -7.4, Z(13.2, -7.4)), -1.2, wide=1.6, section='works'); d.put(drift.winch, (12.3, -11.2, Z(12.3, -11.2)), .6, w=1.4, section='works')
     d.own('HillLadder', works.ladder(4.6, W, F), (7.0, 7.1, Z(7.0, 7.1)), math.pi, section='works'); d.put(drift.cart, (10.6, 3.4, Z(10.6, 3.4)), .7, fill='rock', seed=1, section='works')
@@ -118,6 +118,17 @@ def outside():
     d.zone('A', (6.2, -14.4, .05), (11.4, -11.0, 3.), 'the crew\'s fire', 'n'); sets.camp(d, 'A', (7.6, -12.6, .05), 2, 'the quarry crew', held, shelter=(-.4, -2.2, math.pi)); d.fire('crew', 'hearth', (7.6, -12.6, .13), 1.0)
     S = d.shell(); [d.own(f'FortGreen{i}', dress.creeper(S, p, o, w_, h, seed=i+50), section='green') for i, (p, o, w_, h) in enumerate((((-6.4, -6.2, 0), (-.7, -.7, 0), 3., 5.), ((5.4, -6.3, 0), (0, -1, 0), 2.6, 4.2), ((7.2, -3.2, .0), (1, 0, 0), 2.6, 5.), ((-7.6, 2.6, 0), (-1, 0, 0), 3., 5.4), ((2.2, -6.2, 6.4), (0, -1, 0), 3.2, -2.6), ((-5.2, -6.2, 6.4), (0, -1, 0), 2.4, -2.)))]
     for i, (p, o, w_, h) in enumerate((((-15.2, 2.0, 5.3), (1, 0, 0), 5., -3.6), ((-15.2, -9.0, 5.3), (1, 0, 0), 4., -3.0), ((4.0, -15.7, 5.3), (0, 1, 0), 5., -3.4), ((-9.0, -15.7, 5.3), (0, 1, 0), 4., -3.2))): d.own(f'HillSpill{i}', dress.creeper(S, p, o, w_, h, seed=i+30), section='green')
+    # the lip of the pit: turf and fern that lean over it, and the roots the quarry cut through
+    lip = [((-15.05, y), (1, 0, 0), N2) for y in np.arange(-14.5, 12.5, .62)]+[((x, -15.55), (0, 1, 0), math.pi) for x in np.arange(-14.2, 20.5, .62)]+[((21.0, y), (-1, 0, 0), -N2) for y in np.arange(-14, 18.5, .62)]+[((x, 19.2), (0, -1, 0), 0.) for x in np.arange(-13.5, 20, .62)]
+    def edge(p, o):                                                    # where the ground goes down, walking inward from the turf
+        for k in np.arange(-1.6, 1.8, .12):
+            q = (p[0]+o[0]*k, p[1]+o[1]*k)
+            if Z(*q) < 4.6: return (q[0]-o[0]*.12, q[1]-o[1]*.12, Z(q[0]-o[0]*.24, q[1]-o[1]*.24))
+        return (*p, Z(*p))
+    L_ = [(edge(p, o), o, a) for p, o, a in lip if not (abs(p[0]-GX) < 2.6 and p[1] < 0)]
+    for k in range(4): q = [v for v in L_ if v[1] == L_[0][1]] if k == 0 else [v for v in L_ if v[1] == [(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0)][k]]; q and d.own(f'PitGreen{k}', dress.ledgegreen([v[0] for v in q], [v[1] for v in q], k+3, (.35, 1.05)), section='green')
+    for k, (e, o, a) in enumerate(L_[2::7]): d.put(dress.wallroots, (e[0]+o[0]*.10, e[1]+o[1]*.10, e[2]-2.1), a, seed=k % 3, wide=2.2, high=2.2, n=5, section='green')
+    d.own('PitYard', land.yard(lambda x, y: shape(x, y)+.03, (-14.4, -14.8), (13.8, 12.6), 5, ruts=((-9.6, -5.4, 9.5, -9.6), (10.4, 3.6, 12.2, -12), (-11, -13, -11.5, 6)), col=(.78, .70, .58), wet=.7), section='ground')
     g = np.random.default_rng(8)
     for i in range(30):                                                                     # turf and fern hanging over the lip
         a = g.uniform(0, 4); t = g.uniform(-1, 1); x, y, w_ = ((-16.3, t*15, N2), (2+t*17, -17.0, math.pi), (22.2, t*17+2, -N2), (2+t*17, 20.4, 0))[int(a)]; d.put(dress.reeds, (x, y, Z(x, y)-.02), w_+g.uniform(-.4, .4), seed=i % 3, section='green', scale=float(g.uniform(.45, .8)))

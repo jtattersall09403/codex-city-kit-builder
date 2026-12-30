@@ -90,7 +90,7 @@ def flints(m, z=2.45, seed=0, step=.17, sheet='iwrock', slope=.05):
                 for k in range(int(g.integers(1, 4))):
                     h = z+slope*a+.05*math.sin(a*1.7)+g.normal(0, .035); o = np.zeros(3); o[ax] = a+g.uniform(-.08, .08); o[1-ax] = (lo[1-ax]+hi[1-ax])/2; o[2] = h; d = np.zeros(3); d[1-ax] = f; r = float(E.run(o[None].astype('f4'), d[None].astype('f4'), query='DISTANCE')[0])
                     if r > 30: continue
-                    p = o+d*(r+.012); s = g.uniform(.035, .10); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.45, .9), .16); n += 1
+                    p = o+d*(r+.012); s = g.uniform(.05, .15); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.25, .6), .16); n += 1
                     if n % 3 == 0: stone(m, p-d*.004+[0, 0, s*.3], (s*.9, s*.9, s*.7), seed*311+n+7, 'iwchalk', 1.05, .2)
     return m
 

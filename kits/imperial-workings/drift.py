@@ -153,7 +153,7 @@ def vein(seed=0, long=3.6, wide=.30, rich=1., rock=None):
 
 def revolve(m, P, R, sides=14, mat='iwrock', col=1., seed=0, lump=.10, flat=1.):
     """A round thing of rock about a line of points P with a reach R at each, uneven as dripstone is."""
-    P = np.asarray(P, float); g = np.random.default_rng([abs(int(seed)), 61]); ph = g.uniform(0, 6.3, 5); A = np.linspace(0, math.tau, sides+1); z = P[:, 2]; G = np.array([[p+[r*k*math.cos(a), r*k*math.sin(a)*flat, 0] for a in A for k in [1+lump*(math.sin(3*a+ph[0]+.5*p[2])+.7*math.sin(5*a+ph[1])+.6*math.sin(8*a+ph[2]))]] for p, r in zip(P, R)]); rr = max(.3, float(np.median(R))); U = np.stack(np.broadcast_arrays(A[None]/math.tau*max(1, round(math.tau*rr/BAY*1.5)), z[:, None]/BAY), -1); m.grid(mat, G, U, np.asarray(col, float)*np.ones(3), True); return m
+    P = np.asarray(P, float); g = np.random.default_rng([abs(int(seed)), 61]); ph = g.uniform(0, 6.3, 5); A = np.linspace(0, math.tau, sides+1); z = P[:, 2]; G = np.array([[p+[r*k*math.cos(a), r*k*math.sin(a)*flat, 0] for a in A for k in [1+lump*(math.sin(3*a+ph[0]+.5*p[2])+.7*math.sin(5*a+ph[1])+.6*math.sin(8*a+ph[2]))]] for p, r in zip(P, R)]); rr = max(.3, float(np.median(R))); U = np.stack(np.broadcast_arrays(A[None]/math.tau*max(1, round(math.tau*rr/BAY*1.5)), z[:, None]/BAY if mat != 'iwcloth' else linen(z)[:, None]), -1); m.grid(mat, G, U, np.asarray(col, float)*np.ones(3), True); return m
 
 
 def dripstone(high=5., r=.55, kind='column', seed=0):
@@ -165,12 +165,20 @@ def dripstone(high=5., r=.55, kind='column', seed=0):
     return m
 
 
+def linen(y): from looks import DYES; return DYES.v('linen', .30+.12*np.sin(np.asarray(y)*2.))
+
+
+def gills(m, c, R, g):
+    """The blades under a cap, from the stalk out."""
+    for i in range(22): a = math.tau*i/22+g.uniform(-.05, .05); d = np.array([math.cos(a), math.sin(a), 0]); q = [c+d*R*.14-[0, 0, R*.02], c+d*R*.90-[0, 0, R*.10], c+d*R*.86-[0, 0, R*.20], c+d*R*.16-[0, 0, R*.17]]; uv = [(.1, float(linen(0.)))]*4; k = np.array([.62, .80, .66])*g.uniform(.6, .9); m.quad('iwcloth', *q, uv, k)
+
+
 def toadstool(high=1.3, seed=0, n=3):
     """Tall pale caps that light a cavern: a clump of n, the greatest `high`. The light is a row of the space's own."""
     m = Mesh(); g = rnd(seed, 63)
     for i in range(n):
-        h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 8, 'iwchalk', (.88, .98, .86), i, .05)
-        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); G, K = G[:, ::-1], np.broadcast_to(K, G.shape)[:, ::-1]; m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
+        h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 12, 'iwcloth', (.88, .98, .86), i, .05)
+        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); G, K = G[:, ::-1], np.broadcast_to(K, G.shape)[:, ::-1]; m.grid('iwcloth', G, np.stack((G[..., 0]*.3, linen(G[..., 1])), -1), K, True); gills(m, c, R, g)
     return m
 
 
