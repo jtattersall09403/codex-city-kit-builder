@@ -388,7 +388,7 @@ def root_road():
     k0 = e2+db*3.4+np.array([.4, 2.2, 0])*0+np.array([0, 0, -1.7])
     kn = np.array([-6.2, 32.2, -3.6])
     ka = [-1.15, 2.6, (.75, 1.7)]
-    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.70, .58, .44]), out=7.6, roots=30, hair=10)
+    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.70, .58, .44]), out=7.6, roots=26, hair=10)
     hk = kn+H.ends[0][0]
     q = road.road([e2, e2+db*2.2+(0, 0, -.5), (e2+hk)/2+(-.4, .3, .15), hk-np.array([math.cos(-1.15), math.sin(-1.15), 0])*-2.0+(0, 0, .35), hk], 7, rk.LIVE, n=16)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
@@ -408,7 +408,13 @@ def root_road():
     for i in range(3):
         a = i*2.1+.9
         hang.green(G_, [(2.3*math.cos(a), 2.3*math.sin(a), -.6), (1.5*math.cos(a+.5), 1.5*math.sin(a+.5), 2.2), (1.4*math.cos(a+1.2), 1.4*math.sin(a+1.2), 4.8)], [1.0, .66, .6], 44, 30+i, .55, ("mat", "mat", "mat", "trails"), 1.5, (.80, .86, .46), k0=1, k1=3)
-    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), .9, 12) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55)
+    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), .9, 12) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
+    HR = r.deco["KnotHair"] = mesh.Mesh()
+    hr = mesh.Mesh()
+    hang.rootlets(hr, lambda u, v: (H.skin((u*2-1)*math.pi, .03+v*.7), H.inward((u*2-1)*math.pi, .03+v*.7)), 90, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
+    hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "mat", "mat", "trails"), 1.3, (.78, .84, .44))
+    HR.add(hr, tuple(kn), 0.)
     hang.creepers(G_, lambda u, v: (H.skin((u*2-1)*math.pi, .06+v*.86), H.inward((u*2-1)*math.pi, .06+v*.86)), 90, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
     for i, (t, w_) in enumerate(((.05, 1.9), (2.15, 1.8))):          # the gatherers' screens still stand
         p, e_ = np.array([4.7*math.cos(t), 4.7*math.sin(t)]), np.array([-math.sin(t), math.cos(t)])

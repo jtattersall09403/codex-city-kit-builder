@@ -19,6 +19,7 @@ from lite import mesh, shade
 
 SCENES = ("village", "rootroad", "eggbank", "caps", "fallen")
 WORK = ROOT/"work/root-canopy"
+BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe"          # a blade's foot stands in the mud: shaded like a solid it goes black
 SKIP = (rk.LEAF, rk.MOSS, rk.HIDE, rk.AMBER, rk.GLOW)
 TEX = r"Argonia\RootAndSap"
 
@@ -80,7 +81,7 @@ def make(name):
     a, b, c, d = Q[:-1, :-1], Q[:-1, 1:], Q[1:, 1:], Q[1:, :-1]
     land = np.concatenate([np.stack([a, b, c], 2).reshape(-1, 3, 3), np.stack([a, c, d], 2).reshape(-1, 3, 3)])
     WORK.mkdir(parents=True, exist_ok=True)
-    shade.place(P.P, [(k, np.array([x, y, z]), r, 1., "") for k, x, y, z, r, _ in P.refs], extra=[land], low=.40, reach=2.6, skip=SKIP, store=WORK/f"{name}.shade")
+    shade.place({k: m for k, m in P.P.items() if k not in BLADES}, [(k, np.array([x, y, z]), r, 1., "") for k, x, y, z, r, _ in P.refs if k not in BLADES], extra=[land], low=.40, reach=2.6, skip=SKIP, store=WORK/f"{name}.shade")
     R = []
     for f in rooms.ALL:
         r = None

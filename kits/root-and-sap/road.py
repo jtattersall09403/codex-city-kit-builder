@@ -25,6 +25,17 @@ def ring(p, a, w=END[0], h=END[1], f=F0):
     return np.asarray(p, float)+side*X[..., None]+np.array([0, 0, 1.])*Z[..., None]
 
 
+def dangle(M, p, l, state, g):
+    """A root that came through overhead and hangs, `l` long: it wanders and forks. A straight one reads as a stick."""
+    q = np.linspace(0, 1, 9)
+    a, b, c = g.uniform(-.16, .16), g.uniform(-.16, .16), g.uniform(0, 6.28)
+    T = p+np.stack([a*q+.045*np.sin(q*9+c), b*q+.045*np.cos(q*8+c*2), .1-(l+.1)*q], 1)
+    tube(M, T, [.024, .015, .004], 5, STRAND, state*.85, tip=True)
+    for j in (3, 5, 6):
+        t, e = np.linspace(0, 1, 5), g.uniform(-.22, .22, 2)
+        tube(M, T[j]+np.stack([e[0]*t, e[1]*t, -l*.35*t+.03*np.sin(t*7)], 1), [.010, .006, .002], 4, STRAND, state*.85, tip=True)
+
+
 class Way:
     def __init__(s, line, half=None, seed=1, state=LIVE, step=.62, loose=(1., 1.)):
         s.M, s.g, s.state = mesh.Mesh(), rk.rng(seed), np.asarray(state)
@@ -135,7 +146,7 @@ class Way:
             q, f = s.g.uniform(.1, .9)*s.L, math.pi/2+s.g.uniform(-.7, .7)
             p = s.skin(q, f)
             l = min(long*s.g.uniform(.4, 1.1), max(.2, p[2]-s.at(q)[2]-2.15))
-            tube(s.M, [p+(0, 0, .05), p-(s.g.uniform(-.1, .1), s.g.uniform(-.1, .1), l*.5), p-(s.g.uniform(-.2, .2), s.g.uniform(-.2, .2), l)], [.028, .018, .006], 4, STRAND, s.state*.75)
+            dangle(s.M, p, l, s.state, s.g)
         return s
 
     def solids(s, step=1.6):
@@ -229,7 +240,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
             q_ = ring((out*math.cos(w), out*math.sin(w), z+dz), w, END[0]*1.0, END[1]*1.0)+c*(.10-.22*i)
             q_[[0, -1], 2] -= .2
             tube(M, q_, [.26, .20, .17, .21, .25], 7, STRAND, state*(.55+.2*i), tip=False)
-        for i in range(4):          # roots that were led round the way: they hide where the wall was cut, and the opening is round
+        for i in range(5):          # roots that were led round the way: they hide where the wall was cut, and the opening is round
             t_ = np.linspace(0, 1, 15)
             q_ = ring((0, 0, 0), w, END[0]*(1.10+.05*i), END[1]*(1.03+.035*i), -.02+t_*(math.pi+.04))
             y_ = q_ @ s_
@@ -280,7 +291,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         b, vv = g.uniform(-3, 3), g.uniform(.6, .95)
         p = skin(b, vv)
         l = g.uniform(.3, .30*high)
-        tube(M, [p+(0, 0, .1), p-(g.uniform(-.1, .1), .05, l*.5), p-(g.uniform(-.2, .2), g.uniform(-.2, .2), l)], [.035, .022, .008], 4, STRAND, state*.75)
+        dangle(M, p, l, state, g)
     m = 16
     for i in range(m):
         b = np.array([i, i+1])*2*math.pi/m

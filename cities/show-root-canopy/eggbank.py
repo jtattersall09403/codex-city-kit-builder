@@ -92,6 +92,7 @@ def outside():
     P.put("NotchedLog", -11.4, .4, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
     for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4800, 91, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
+    P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3400, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.4 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
     P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth())
     P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.55), .3, "it hangs from the bar over the fire, black with use")
     P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .8)
