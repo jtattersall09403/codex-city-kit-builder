@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = 'cities/dressing/build.py'
 LIVE = re.compile(r'from lite|import lite|from sheets|core/furnish|\blite\.')
-TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'studied', 'loose', 'main_check')}
+TOOLS = {f'test_{n}.py' for n in ('register', 'handover', 'export', 'solved', 'furnished', 'studied', 'loose', 'closeup', 'main_check')}
 WORDS = ('.md', '.jpg', '.png', '.webp')
 
 
