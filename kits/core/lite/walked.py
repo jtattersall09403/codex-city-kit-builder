@@ -313,7 +313,7 @@ def exported(draft):
         t, s, roof = made[k]; size = [size]*3 if np.isscalar(size) else size; out.append(stand(k, t, s, (k, *((np.array(at)-O)/U), -turn, None, *size), roof))
     f = d/'heights.json'; g = json.loads(f.read_text()) if f.exists() else {}
     land = next((p for p in (d/'land.npz', d/'LAND.npz') if p.exists()), None)
-    if land and not g: q = np.load(land); up = np.argsort(q['y']); g = dict(z=(q['z'][up]-O[2])/U, x=(q['x']-O[0])/U, y=(q['y'][up]-O[1])/U, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
+    if land and not g: q = np.load(land); up = np.argsort(q['y']); own = 'z' not in q.files and np.abs(q['x']).max() <= 5000; o, u = (O*0, 1.) if own else (O, U); g = dict(z=(q['z' if 'z' in q.files else 'height'][up]-o[2])/u, x=(q['x']-o[0])/u, y=(q['y'][up]-o[1])/u, under=True)          # the game's own ground, in units: roads lie on it with no solid of their own. It carries a foot and is walked only where something is drawn on it, for it runs on under the houses
     elif {'x0', 'y0', 'step', 'z'} <= set(g): g = dict(z=np.array(g['z'], float), y=g['y0']+np.arange(len(g['z']))*g['step'], x=g['x0']+np.arange(len(g['z'][0]))*g['step'])
     if 'x' in g:
         y, x = np.meshgrid(g['y'], g['x'], indexing='ij'); v = np.stack((x, y, g['z']), -1)
