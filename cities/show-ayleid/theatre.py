@@ -47,7 +47,9 @@ def outside():
         P.put("AyWingFoot", lambda: W.coping(rise=.25), x, -8.55, Z-.25)
         for j in range(3):
             y = -6.9+3*j
-            if math.hypot(x, y) > 5.0 and y < 1:
+            if k=="way" and j==0:
+                P.put("AyProcessionOut",lambda:W.choir_paving(16),x,y,Z-.03)
+            elif math.hypot(x, y) > 5.0 and y < 1:
                 P.put(f"AyFloor{'Crack' if (i*7+j*3) % 5 == 0 else 'Slab'}{(i+j) % 3}", lambda i=i, j=j: bays.floor("crack" if (i*7+j*3) % 5 == 0 else "slab", (i+j) % 3), x, y, Z-.03, math.pi/2*((i+j) % 4))
         if k == "way":
             P.put("AyPassageCrown", lambda: W.coping(3., 3.1, .22), x, -10.45, Z+4.30)
@@ -58,6 +60,8 @@ def outside():
         if i < 9:
             P.put("AyStageFlower",lambda:bloom.shaft(6.36,.303),x+1.5,-8.28,Z)
             P.put("AyBlueFork",bloom.fork,x+1.5,-8.28,Z)
+            if abs(x+1.5-WAY)<1.6:
+                P.put("AyThresholdFoot",bloom.threshold_foot,x+1.5,-8.28,Z)
             if i in (0,4,6,8):
                 P.put(f"AyTangle{i%3}",lambda:bloom.tendril(seed=i%3),x+1.5,-8.28,Z)
     for q in (-1, 1):                                        # the wings that hold the hill back
@@ -89,21 +93,26 @@ def outside():
     P.goods("players", ["Skyrim.esm:105177", "Skyrim.esm:0319E3"], "A flute and cup on the other bench.", "household", "few")
     P.put("AyLeafDown", lambda: W.laid(bloom.fallen_gate()), WAY-2.65, -4.95, Z+.071, .72)
     # The load door ends the passage. The hill resumes behind its threshold.
-    P.put("AyFloorSlab0", lambda: bays.floor("slab", 0), WAY, -10.4, Z-.02)
+    P.put("AyProcessionIn",lambda:W.choir_paving(19,run=3.5),WAY,-10.15,Z-.02)
     for q in (-1, 1):
         P.put("AyWallPlain1", lambda: bays.wall("plain", 1), WAY+q*1.5, -10.4, Z, q*math.pi/2)
     P.put("AyCeilPlain0", lambda: bays.ceiling("plain"), WAY, -10.4, Z+4.5)
     for y in (-9.02,-10.76):
         P.put("AyReceding",bloom.throat,WAY,y,Z)
     P.put("AyWallDoor", lambda: bays.wall("door"), WAY, -11.4, Z, 0)
-    P.put("AyLeaf", W.leaf, WAY, -11.65, Z+.02, 0)
+    P.put("AySongDoor", bloom.song_door, WAY, -11.65, Z+.02, 0)
+    P.put("AyJambClimber", bloom.jamb_growth, WAY, -11.4, Z)
+    for q in (-1,1):
+        P.plants.append(dict(id=f"song-door-{q}",kind="fern",
+                             at=[WAY+q*1.12,-11.17,Z-.02],tall=.46,wide=.96,fixture="joint",
+                             why="Drips from the door jamb collect in the flag joint."))
     P.light((WAY-1.08, -10., Z+2.7), colour=(.14,.55,1.), watts=330, why="a crystal in the way")
     P.put("AyWelkWall", W.lamp_wall, WAY-1.5, -10.0, Z+2.3, -math.pi/2)
     for x, y, h, t in ((-10.5, -3.6, 3.1, .3), (11.2, -3.8, 1.5, 2.)):
         P.put(f"AyColumn{h}", lambda h=h: W.column(4.5, .32, h), x, y, Z, t)
     P.put("AyDrums3", lambda: W.drums(3, .33), -9.6, -5.2, Z, .3)
     for x, y, s in ((13.2, -1.6, 1), (-13.4, -6.24, 2), (3.2, -6.24, 3)):
-        P.put(f"AyRubble{s}", lambda s=s: W.rubble(seed=s), x, y, Z)
+        P.put(f"AyWetRubble{s}",lambda s=s:bloom.bank_stones(s), x, y, Z)
     for a, k in ((.18, 0), (math.pi-.16, 1)):                # two tall arches on the hill's shoulders, one fallen: the sign from the fens
         P.put(f"AyTusk{k}", lambda k=k: W.tusk_arch(3.4, 7.4, .8, .9, (1., 1.) if k == 0 else (1., .45)), 20.5*math.cos(a), 20.5*math.sin(a), 9.0, a+math.pi/2)
     for x, y in ((4.4, 1.6), (-4.3, 2.2)):
@@ -125,7 +134,7 @@ def outside():
         P.plants.append(dict(id=f"grove-{i}", kind=kind,
                              at=[round(x,2), round(y,2), round(float(ground.ground(x,y)),2)],
                              tall=round(height*k,2), wide=round(width*k,2)))
-    P.doors.append(dict(slot="ayleid/theatre", base="AyLeaf", at=[WAY, -11.65, Z], turn=0., to="KeystoneHall", says="down to the hall of keystones"))
+    P.doors.append(dict(slot="ayleid/theatre", base="AySongDoor", at=[WAY, -11.65, Z], turn=0., to="KeystoneHall", says="down to the hall of keystones"))
     return P
 
 

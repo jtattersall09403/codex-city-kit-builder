@@ -16,22 +16,22 @@
   "at-the-pier-foot.jpg"
  ],
  "renders_sha": [
-  "8fbdb1e1f3b993362df34b64af83bf6d2aca2dde0500039b433ef59d5a2d5379",
-  "2c1b77c46a36b226eea45e3048ce75bbc87f7e070c04eb890890fb9f88cbe0b1",
-  "e438a749a0d87e7ff91406eabe845407a807e010131c145d93c6d6b43e08a6ec",
-  "14de84385605e0d2c2dbedd03a98b66381fdb3e8777d8df53ae1b75a020dc0f2",
-  "0d1e4c4e9f83680b16f8dfee5306c9ae8710c14dafbee81ff62b7e84ec7e0de4",
-  "cc13ee7b462405cbabfff62bdc0f5d99f68e9c99aa885a394615c6b4cd5778e5",
-  "02f448eb820561598898b3dd0058072f80e8a76edf87977114ccbf4919b56b8f",
-  "b581213ce01f9582233ed49b553f9e2c2a6964b93db4d612ef8660b0c887b2f6",
-  "fbe6ae63d3f4f3a29ab9523403293521591d8ee33ef7215b22c38d52ebc8a3e6",
-  "e80eee20f16230263d5f5920a0f33579c86da483a903d49821bdab7f8df1b073",
-  "01e23471a79209143429aa9460b9409d896b5d60a93e06d4c207af5029a95d56",
-  "05728f5bce559e9c26cbd4eaa4e7fb0474e86b7379e3db768e09ea1217ffa91e"
+  "ec4b8f0d51b77fbd7d711fafdfb5a1ac179483c53bd32bcd4227fffe6b22960f",
+  "281539dfa678d236522fd20b56745598fcb156d4a8fe9517c89947bf5f44974d",
+  "850498755d313b9d7e9b0fa7a679bd6cc090c1aa722fc135cbacea7a1aae5737",
+  "aecd2c5bf43fbe3b00184707a2bfaa9af557a3031969a13a893274f7bcab6fcf",
+  "067bde3d9b5ce2b4ad5beda6eb165f18657369b74390f490821829d366b0c7cf",
+  "4496c58f8f8c527178ad8d31d04c3958eae03b4af18d2ac18198a1ae11daa457",
+  "0ab566dd7bf23a9eb5b49a7be7804da05d6600f436a72360b8b4ca51bea53b1c",
+  "a16c4cbc570b37af20901f413792f1e0bfc4dbe6f218bbd0d52ef98cae0ab3c1",
+  "8398a43e271a430b3e2b49db43b8c47a58508b9eeb098e900d521f4fb9fd4a15",
+  "89458f9ec6bba8f58274f6414eb07033bbb61ecd7dce9a9f7866b9fe43d6102b",
+  "592ba36638de05919b1fe85135102a1b96a64d908a5842bdaf3a578eec1e12cc",
+  "3a613e2ef39b9910141ac0d50534b8f4515beac3403ff744f103f2f89f13ad72"
  ],
  "whole": {
-  "score": 90,
-  "says": "The screen tracery, fluted piers and inlaid rings carry across the bowl. The study has more continuous weathering. Here isolated dark patches ring the floor and the roots on the rear wall start abruptly at the coping."
+  "score": 95,
+  "says": "The curved ranks, ringed stone quill, layered bronze flower and screen arcade carry comparable relief and surface variation across the bowl. The roots read more stiffly and the long spans of paving and seating show less varied damp wear."
  },
  "squares": [
   {
@@ -44,22 +44,22 @@
     10
    ],
    "render": 11,
-   "there": "Braided trunk pressing across the benches, lichen, hanging foliage and ferns.",
-   "says": "The study has finer branching at the trunk. Here broad angular folds interrupt the bark grain at the forks.",
-   "score": 89
+   "there": "Thick bark cords wrap over the top seats and split around fern clumps.",
+   "says": "The study has more continuous taper and knotted transitions. Our outer cords bend at sharp angles and cross the broad trunk without merging.",
+   "score": 92
   },
   {
    "square": "A2",
    "shows": "Flared left end of arcade with nested scallops, pointed blue stones and branching metal screens",
    "ours": [
-    2,
-    2,
-    4,
+    2.1,
+    1.5,
+    4.4,
     6.5
    ],
    "render": 5,
-   "there": "Two recessed screens under carved fans, fluted ribs, claw mounts and draping leaves.",
-   "says": "The relief, jewel settings and layered metal leaves give comparable depth and fine detail.",
+   "there": "Fan ribs flare around claw-set blue points over inset ring arches and branching screens.",
+   "says": "Comparable depth and intricacy, with extra leaf tips on our screens and finer scallop edges in the study.",
    "score": 98
   },
   {
@@ -72,23 +72,23 @@
     4.3
    ],
    "render": 6,
-   "there": "Flowering cover above the fan reliefs with narrow drooping vines.",
-   "says": "The study varies the thickness and depth of the overhang more, with fine trails of staining under the runners.",
-   "score": 93
+   "there": "Flowering creepers spill between the high sockets over layered fans and stone bosses.",
+   "says": "Comparable relief and fine foliage, though our growth follows the parapet at a more even height.",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "Deep round heads under flaring pale arches, blue lancets in gold mounts and curling screen tips",
    "ours": [
-    5.5,
+    5,
     0,
     10,
     5.2
    ],
    "render": 6,
-   "there": "Jointed rolls, faceted bosses, raised fans and branching leaf tips under a crystal mount.",
-   "says": "The cut joints, layered mouldings and raised leaves give comparable richness.",
-   "score": 96
+   "there": "Segmented double arch rolls frame leaf-tipped bronze forks beneath radiating stone blades and a blue inset.",
+   "says": "Our stepped stone depth and metal claws balance the finer nested relief in the study.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -100,9 +100,9 @@
     6.7
    ],
    "render": 7,
-   "there": "Weathered curved blocks with incised bands, litter, moss and a root crossing the stair.",
-   "says": "The study has more irregular broken edges. Here the litter piles recur at similar intervals and the single root zigzags across the steps.",
-   "score": 92
+   "there": "Staggered curved courses have rounded lips, a braid band, stained joints and litter under a crossing root.",
+   "says": "Comparable wear and layering with extra riser carving here. The study has more broken ends.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -114,9 +114,9 @@
     10
    ],
    "render": 5,
-   "there": "Incised vanes, double bronze spine, pointed stone collar and moss.",
-   "says": "The study has finer variations along the vane margins and moss following the grooves higher up the shaft.",
-   "score": 92
+   "there": "Scored vanes join a striped gold spine above a crown of pointed stones and small moss patches.",
+   "says": "The faceted collar and detailed spine match the fine cuts in the study, though the base carries less creeping moss.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -128,9 +128,9 @@
     9
    ],
    "render": 12,
-   "there": "Stained fluting, bronze spurs, leaf screens, stepped scallops and hanging moss.",
-   "says": "The study has richer material transitions. Here an unweathered cream strip caps the scallops and moss hangs in sharply bounded squares.",
-   "score": 88
+   "there": "Gilt ribs follow stepped foot mouldings over a triple scalloped course with hanging moss and branching grilles.",
+   "says": "Deep mouldings and staggered stone faces supply comparable detail to the fine damp streaks on the study.",
+   "score": 98
   },
   {
    "square": "B4",
@@ -142,9 +142,9 @@
     10
    ],
    "render": 2,
-   "there": "Fallen branches of the screen before a blue vaulted passage with a carved inscription and gate.",
-   "says": "The nested vaults give depth but the study has richer growth framing the passage. Here the pier bases show abrupt green rectangular faces beneath the rounded foot.",
-   "score": 87
+   "there": "Fallen screen branches cross an open approach to nested carved arches and a blue leaf door.",
+   "says": "The receding carved vaults and fitted door give similar depth and ornament. The threshold has fewer traces of damage.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -156,9 +156,9 @@
     10
    ],
    "render": 7,
-   "there": "Bevelled bench blocks, glossy worn patches, joint moss and dark piles of leaves.",
-   "says": "The study resolves individual curled leaves and chips. Here the litter flattens into dark mats with bright triangular fragments sticking through.",
-   "score": 84
+   "there": "Pale scuffed seat with a rounded nose, wet patches and moss at the joint above leaf piles.",
+   "says": "The study has much more small-scale edge loss, scattered leaves and moss streaks across the seat itself. Ours concentrates litter in clumps below.",
+   "score": 91
   },
   {
    "square": "C2",
@@ -170,9 +170,9 @@
     8.4
    ],
    "render": 1,
-   "there": "A broken aisle meets the carved floor border, twin gilt bands and reddish leaf patches.",
-   "says": "The study blends moss into the paving along the edge. Here the patches have hard edges and repeat around the rim.",
-   "score": 90
+   "there": "Stair cuts interrupt the worn ranks beside a patterned outer band and doubled gold loops.",
+   "says": "The incised border and interrupted bench ends balance the finer moss seams in the study.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -184,24 +184,24 @@
     10
    ],
    "render": 1,
-   "there": "Paired bronze and patinated arcs over cracked paving with varied patches of staining.",
-   "says": "The layered metal lines, fine cracks and varied mineral stains give similar detail.",
-   "score": 96
+   "there": "Paired bronze loops with green seams cross cracked and mottled slabs.",
+   "says": "The study layers finer chips, dark deposits and wet patches along the inlay. Ours has broad stretches of even grain between cracks.",
+   "score": 94
   },
   {
    "square": "C4",
    "shows": "Roots split into tapering strands over stone at the floor margin with ferns between",
    "ours": [
-    0.7,
-    3,
-    3.9,
-    7
+    2,
+    2,
+    9,
+    10
    ],
-   "render": 10,
-   "there": "A lattice of roots and ferns spreading across the end benches to the paving.",
-   "says": "The study has fine roots trailing into the stone joints. Several thick branches here terminate in flat cuts over the seats, with sharp bends through the forks.",
-   "score": 82
+   "render": 8,
+   "there": "Bark strips fork around fern heads and touch the seat below in narrow angular toes.",
+   "says": "The study has rounder transitions and more fine descending offshoots. The nearest thin root here flattens and kinks abruptly against the stone.",
+   "score": 90
   }
  ],
- "whole_sha": "f27b138622ba583bdfeb361db248bae8868267f80c0758801011ee295d81c0bb"
+ "whole_sha": "0a7eaa692f8dade3a68ab8b843371c2ea62f5ff7b3e175e029ea2f31dff4324d"
 }

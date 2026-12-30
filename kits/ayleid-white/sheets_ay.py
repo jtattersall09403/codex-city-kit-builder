@@ -285,13 +285,27 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
     return (np.clip(c, 0, .92), *t[1:4], None, None)
 
 
+def seat_litter():
+    """Silted reed tips above and the leaves of the old crown below."""
+    reeds=strewn.strewn(strewn.Strewn(
+        straw=((169,146,84),(151,122,68),(126,110,64),(98,84,48),(208,179,97)),
+        dust=(87,76,48),seed=63))
+    # The two half-metre clumps at lower right sit against the next riser.
+    shed=leaf.leaf(leaf.Leaf(low=(61,42,31),high=(142,93,49),tip=(160,134,84),
+                            stem=(68,53,22),size=1.49,full=.29,broad=.87,dry=.23,
+                            form="lobed",flowers=0.,seed=106,
+                            plants=("bush","grass","fern","palm","trails","posy","mat","mat2")))
+    for i in (0,1,2,4):
+        reeds[i][512:,512:]=shed[i][512:,512:]
+    return _alpha(reeds)
+
+
 ALL = dict(
-    AyShed=lambda: _alpha(strewn.strewn(strewn.Strewn(
-        straw=((146,97,58),(132,92,51),(97,66,38),(75,56,33),(184,133,84)),
-        dust=(64,51,33),seed=63))),
+    AyShed=seat_litter,
     AyLocks=lambda: _alpha(moss.moss(seed=59,low=(43,53,27),high=(145,154,73),dry=(109,88,56))),
     AyWash=lambda: _alpha(stains.stains(colours={'run-red':(68,73,39),'run-blue':(61,73,36),
-                                                  'moss':(86,91,40),'moss-2':(73,84,49)})),
+                                                  'moss':(86,91,40),'moss-2':(73,84,49),
+                                                  'slick':(85,89,54),'dry':(125,114,87)})),
     AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),
     AyFlood=lambda: plain(floodstone()),

@@ -180,7 +180,16 @@ def models(draft, parts, outside, doors, furniture, tops):
     need = {k+s for k in used for s in ('', '_n', '_g') if s != '_g' or stock.LOOKS[k].get('glow')}
     if missing := sorted(k for k in need if not (MAPS/f'{k}.png').is_file()):
         raise ValueError(f'Paint sheets_ay.py first, missing {missing}')
-    counts = nif.write(rows, 'Argonia', stock.LOOKS)
+    # The writer uses part keys as shape names. Keep the kit's DDS path
+    # but mark the actual leaf cards as foliage for lite.walked.parts.
+    # Bark, earth, masonry and the mixed cover atlas stay in the walk.
+    looks = dict(stock.LOOKS, leaf=stock.LOOKS[stock.LEAF])
+    for row in rows:
+        shapes = row["parts"]
+        if stock.LEAF in shapes:
+            assert "leaf" not in shapes
+            shapes["leaf"] = shapes.pop(stock.LEAF)
+    counts = nif.write(rows, 'Argonia', looks)
     tex = root/'textures/Argonia/Ayleid'
     packed = dds.pack(MAPS, tex, used, jobs=2)
     keep = {q['path'] for q in rows}

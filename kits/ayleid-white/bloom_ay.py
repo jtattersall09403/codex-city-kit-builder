@@ -18,7 +18,7 @@ def bead(m,path,r=.04,mat=WHITE,normal=(0,1,0),tone=1.,taper=None,n=6,depth=1.):
           row=BRONZE.v("worn",[.03,.97]) if mat==BRONZE.mat else None)
 
 
-def folio(m,base,tip,out,wide,proud,hook=0.,mat=WHITE,tone=1.,n=7):
+def folio(m,base,tip,out,wide,proud,hook=0.,mat=WHITE,tone=1.,n=7,shallow=False):
     """Fold the edges back to make a cupped leaf and turn its tip out."""
     t=np.linspace(0,1,n)
     a,b=np.asarray(base),np.asarray(tip)
@@ -35,7 +35,10 @@ def folio(m,base,tip,out,wide,proud,hook=0.,mat=WHITE,tone=1.,n=7):
         if mat==BRONZE.mat:
             uv[...,1]=BRONZE.v("strap",np.broadcast_to(edge*.47+.5,uv.shape[:2]))
         normal=np.cross(P[0,1]-P[0,0],P[1,0]-P[0,0])
-        m.grid(mat,P,uv,np.broadcast_to(np.array([.68,.8,1.,.86,.69])*tone,(n,5)),True,back=normal@f*s<0)
+        # A small relief against its web only needs the ridge on the reverse.
+        step=2 if shallow and s<0 else 1
+        c=np.broadcast_to(np.array([.68,.8,1.,.86,.69])*tone,(n,5))
+        m.grid(mat,P[:,::step],uv[:,::step],c[:,::step],True,back=normal@f*s<0)
 
 
 def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
@@ -59,12 +62,12 @@ def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
         f=np.array([math.cos(a),math.sin(a),0.])
         for start,end,foot,reach,width,hook in [(.70,.97,.80,1.3,.54,.74),(.78,.90,.89,1.12,.42,.48)]:
             folio(m,f*foot*radius+(0,0,h*start),f*radius*reach+(0,0,h*end),
-                  f,radius*width,radius*.21,hook*radius,stone,n=5)
+                  f,radius*width,radius*.21,hook*radius,stone,n=5,shallow=h>6)
             f=np.roll(f[:2],1)*[-math.sin(pi/count),math.sin(pi/count)]+f[:2]*math.cos(pi/count)
             f=np.r_[f,0.]
         if i%2==0:
             folio(m,f*1.55*radius+(0,0,.02),f*.83*radius+(0,0,h*.26),
-                  f,.57*radius,.08,.06,stone,n=6)
+                  f,.57*radius,.08,.06,stone,n=6,shallow=h>6)
     for at,k in [(.05,1.49),(.10,1.18),(.76,.95),(.78,.97)]:
         m.lathe(TRIM,(0,0,0),[(radius*(k+j),h*at+dz) for j,dz in [(-.12,-.055),(.08,0.),(-.12,.055)]],24,.92)
     if h>6:
@@ -227,6 +230,10 @@ def feather(height=3.72,width=.49,seed=4):
     def point(t,u,q,front):
         x=width*(.92*t**3-.38*np.sin(pi*t))
         w=width*(.018+.83*(1-t)**.57*(.74+.72*np.sin(pi*t))+.29*np.exp(-16*t))
+        # Carry the same scar across the spine face and its return.
+        chip=sum(depth*math.exp(-((t-level)/.022)**2)
+                 for level,depth in ((.31+.043*q,.067),(.54,.025),(.72-.043*q,.042)))
+        w*=1.-chip*u**4
         gap=width*.113*np.sin(pi*t**1.25)**.71
         y=front*w*(.035+.32*(1-u)) + q*.21*(t-.3)*np.sin(pi*t)+q*w*u*.47*(.64-t)
         return np.array([x+q*(gap+u*w),y,t*height])
@@ -238,6 +245,7 @@ def feather(height=3.72,width=.49,seed=4):
             tint=np.interp(h,[0,.13,.29,1],[.32,.61,.93,1.])[:,None]*[.81,1.,.94,.75]
             waterline=np.clip(.59+.22*np.sin(16*P[...,0])-P[...,2]*.64,0.,.47)
             stain=tint[...,None]*(1.-waterline[...,None]*[1.93,1.37,2.03])
+            stain[:,-1]*=(.52+.48*np.abs(np.sin(h*83+q)))[:,None]
             m.grid(WHITE,P,P[...,[0,2]]/4,stain,True,back=q*sign>0)
             for t in np.linspace(.062,.948,17):
                 slope=g.uniform(.091,.181)
@@ -276,6 +284,15 @@ def feather(height=3.72,width=.49,seed=4):
               for t,u,q in ((.211,.08,-1),(.247,.06,-1),(.275,.035,-1),
                             (.18,.18,1),(.208,.22,1))]
         growth.moss(m,hair,LOCKS,seed=seed+11+side,long=(.12,.31),wide=(.048,.12))
+        # Trace each streak on the same planes as the vane, turning the
+        # corner where the central bead rolls out towards the margin.
+        from stock import WASH
+        from sheets import stains
+        for j,q in ((2,1),(3,-1),(5,-1)):
+            u,v,U,V=stains.cells()['run-blue']
+            limits=(.16,.61) if j==2 else (0.,.16)
+            a,b,c,d=[point(h[k],x,q,side)+(0,side*.003,0.) for k in (j,j+1) for x in limits]
+            m.quad(WASH,a,b,d,c,[(u,v),(U,v),(U,V),(u,V)],.78)
     m.solid((-.08,0,height*.43),(.55,.43,height*.86))
     m.solid((0,0,.08),(.93,.72,.16))
     return m
@@ -285,7 +302,7 @@ def hanging(seed=0,w=3.,drop=2.4):
     m=Mesh()
     g=bays.rng('curtain'+str(seed))
     front=bays.face(w=w,z0=-drop-.45,z1=0.)
-    green=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF,stem=TRIM,full=1.25,flower=.085,size=1.15)
+    green=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF,stem=TRIM,full=.84+.11*seed,flower=.085,size=1.15)
     climber.spill(m,front,.02,w-.03,green,drop=drop,over=.31,seed=seed+55)
     # Loose trailers project beyond the outer roll and turn back under it.
     for i in range(3):
@@ -923,8 +940,17 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     H=h-.004*damp*np.sin((Y+.231)*pi/(d+.269))
     m.grid(FLOOD,np.stack((X,Y,H),2),np.stack((X,Y),2)/4+seed*.27,
            .73-damp[...,None]*[.67,.56,.69])
-    for P,_,C,_ in m.parts[TRIM]:
-        C*=np.array([.47,.48,.34])
+    # Replace the long unbroken front bevel with individual worn edges.
+    del m.parts[TRIM][4:6]
+    rim=np.linspace(-w*.5,w*.5,43)
+    tongue=np.clip(.36+.19*np.sin(rim*8+seed)+.27*np.cos(23*rim)+.26*np.sin(49*rim+seed),0.,1.)
+    face=d+.057
+    z=np.array([h-.124,h-.019,h])[:,None]-.013*tongue**2*np.array([[0.],[1.],[0.]])
+    X,Y=np.broadcast_arrays(rim,np.array([face,face,face-.019])[:,None])
+    lip=np.stack([X,Y,z],2)
+    lip[-1,:,0]*=(w-.038)/w
+    shade=np.array([.34,.78,.69])[:,None,None]*(1.-tongue[None,:,None]*[.91,.76,.96])
+    m.grid(FLOOD,lip,np.stack((X/4,(z-Y)/4),2),shade,back=True)
     # A dark tide line on the stone. Joint stains run down from the coping.
     x=np.linspace(-w/2,w/2,58)
     z=np.array([0.,.036,.104,.22,.31,.41,.445])[:,None]
@@ -932,29 +958,29 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     damp=.48+.23*np.sin(4*x+seed)+.154*np.sin(17*x)+.18*g.uniform(-1,1,len(x))
     # Use the same drainage pattern on the ribs, the wall and the plants.
     source=g.uniform(-.74,.74)
-    mouths=np.clip(np.r_[source+g.normal(0,.22,4),g.uniform(-w/2+.14,w/2-.14,2)],
+    mouths=np.clip(np.r_[source+g.normal(0,.43,4),g.uniform(-w/2+.14,w/2-.14,2)],
                    -w/2+.14,w/2-.14)
     for a in mouths:
         damp+=.39*np.exp(-abs(x-a)/.12)
     wet=np.clip((.43+1.45*np.exp(-Z*11)+.85*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
-    for P,_,C,_ in m.parts[WHITE]+m.parts[FLOOD][:-1]:
+    for P,_,C,_ in m.parts[WHITE]+m.parts[FLOOD][:-2]:
         x0,y0,z0=P.transpose(2,0,1)
         stain=np.interp(x0,x,damp)*(.45+1.21*np.exp(-z0*10)+.61*(z0/h)**2)
         C*=1.-np.clip(stain,0,.95)[...,None]*[.95,.81,.98]
     m.grid(FLOOD,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
            .67-wet[...,None]*[.64,.603,.65],back=True)
-    from roots_ay import _wash, _ivy
+    from roots_ay import _wash, _ivy, lock
     for a in mouths:
-        size=g.uniform(.21,.56)
+        size=g.uniform(.13,.36)
         _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
               np.array([0.,-1.,0]),size*1.52,size)
         _ivy(m,g,np.array((a,d+.094,h-.012)),np.array([0.,1.,0.]),size*.52,size*1.43)
-        for j in range(6):
-            x=a+g.uniform(-.17,.17)
-            q=g.uniform(.012,.061)
+        for j in range(4):
+            x=a+g.uniform(-.24,.24)
+            q=g.uniform(.009,.037)
             length=size*g.uniform(.34,1.35)*(1-abs(x-a)*4)
             crest=h+g.uniform(-.031,.021)
-            cliff.card(cover,(x-q,d+.064,crest),(x+q,d+.064,crest+.019),
+            lock(cover,np.array([x-q,d+.064,crest]),np.array([x+q,d+.064,crest+.019]),
                        (g.uniform(-.04,.04),.012,-length),'beard',
                        N=(0,1,0),bow=.016,col=1.35)
             cliff.card(cover,(x-q,d+.063,h+.006),(x+q,d+.063,h+.006),
@@ -967,28 +993,36 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
             _wash(cover,g,foot,np.array([0.,1.,0.]),np.array([-sign,0.,0.]),
                   g.uniform(.37,.72),g.uniform(.11,.31))
     from stock import LOCKS, WASH, SHED
-    from lite import cover as growth
-    from sheets import stains,strewn
+    from sheets import stains, strewn
     cells=stains.cells()
-    # Copper-green runs from the chipped crown down through the small arches.
     for i,a in enumerate(mouths):
-        rad=g.uniform(.099,.26)
+        rad=g.uniform(.086,.22)
         u,v,U,V=cells['run-red' if i%2 else 'run-blue']
         length=g.uniform(.23,.56)
-        # Follow the bevel and continue the same run under the overhang.
         eps=.0012+i*.00031
-        face=d+.057
-        def ribbon(y,z,bottom,t,b):
-            m.quad(WASH,(a-rad,y,z),(a+rad,y,z),(a+rad,y,bottom),
-                   (a-rad,y,bottom),[(u,t),(U,t),(U,b),(u,b)],g.uniform(.67,1.25))
-        ribbon(face+eps,h-.019,h-.105,V,V-.28*(V-v))
-        ribbon(d+.002+eps,h-.124,h-length,V-.28*(V-v),v)
-        u,v,U,V=cells[g.choice(['moss','moss-2','dry'])]
-        m.quad(WASH,(a-rad,d-.46,h+eps),(a+rad,d-.46,h+eps),
+        y=d+.002+eps
+        m.quad(WASH,(a-rad,y,h-.124),(a+rad,y,h-.124),(a+rad*.36,y,h-length),
+               (a-rad*.42,y,h-length),[(u,V),(U,V),(U,v),(u,v)],1.36)
+        u,v,U,V=cells['moss-2']
+        m.quad(WASH,(a-rad,d-.31,h+eps),(a+rad,d-.31,h+eps),
                (a+rad,d+.032,h+eps),(a-rad,d+.032,h+eps),
-               [(u,v),(U,v),(U,V),(u,V)],g.uniform(.73,1.4))
-    growth.moss(m,[(a,d+.061,h+.001) for a in mouths],LOCKS,seed=seed+31,
-                long=(.082,.43),wide=(.108,.26),col=.83)
+               [(u,v),(U,v),(U,V),(u,V)],g.uniform(.94,1.52))
+    # Curl the tops over the rim, bow out under the overhang, then divide
+    # into fine tails. No straight edge is left hanging clear of the stone.
+    for a in rim[1:-1][tongue[1:-1]>.54]:
+        for j in range(2):
+            length=g.uniform(.09,.47)*(1.-j*.41)
+            r=g.uniform(.012,.048)
+            x=a+g.uniform(-.046,.046)
+            t=np.array([0.,.08,.42,1.])[:,None]
+            width=r*np.array([.32,1.,.79,.033])[:,None]
+            X=x+g.uniform(-.047,.047)*t+width*[-1,1]
+            Y=d+np.array([.023,.065,.082,.063])[:,None]+.26*width*[-1,1]
+            Z=h+.006-length*t+width*[-.22,.27]
+            cell=g.integers(8)
+            u,v=.004+cell%4*.25,.996-cell//4*.5
+            uv=np.stack(np.broadcast_arrays([u,u+.242],v-.49*t),2)
+            m.grid(LOCKS,np.stack((X,Y,Z),2),uv,g.uniform(.73,1.41))
     strewn.lay(m,SHED,[(a,d-.19,h) for a in mouths],size=.38,z=.004,seed=seed+4)
     m.solid((0,(d-.22)/2,h/2-.047),(w,d+.29,h+.094))
     return m
@@ -1012,6 +1046,31 @@ def choir_lines(run=3.,w=1.43):
             folio(m,(X[-3],Y[-3],.001),(X[-1]+q*.097,Y[-1],-.003),(0,0,1),
                   .017,.001,.001,BRONZE.mat,n=4)
         bead(m,[(q*(w+.049),-run/2,.001),(q*(w+.049),run/2,.001)],.009,BRONZE.mat,(0,0,1))
+    return m
+
+
+def threshold_foot(r=.76,high=.59,seed=0):
+    """A whole plinth below the half roll where the raised apron stops."""
+    from lite import cover
+    from stock import LOCKS
+    m=Mesh()
+    t=np.linspace(0,2*pi,33)
+    z=high*np.array([-.14,.065,.143,.22,.29,.64,.83,.9,1.])[:,None]
+    wet=np.clip(1.28*np.exp(-5*(z+.05))+.21+.14*np.cos(t*9+z)+
+                .23*np.sin(15*t+seed)+.18*np.cos(4*t-1.6*z),0,1)
+    width=r*np.array([1.04,1.04,.979,.995,.953,.925,.94,.969,.895])[:,None]
+    rad=width*(1.+.043*np.cos(t*12)-.024*wet)
+    Z=z-.009*wet**3
+    P=np.stack([rad*np.cos(t),rad*np.sin(t)-.013,Z],2)
+    tone=np.array([.22,.51,.89,.73,.93,.78,.63,.95,.53])[:,None,None]
+    m.grid(FLOOD,P,np.stack(np.broadcast_arrays(t*.183,Z*.25),2),
+           tone*(1.-wet[...,None]*[.89,.78,.95]))
+    m.poly(FLOOD,P[-1,:-1],col=.48)
+    g=bays.rng(f'jamb-{seed}')
+    cover.moss(m,P[-2,g.choice(16,9)]+(0,.011,0),LOCKS,seed=seed,
+               long=(.16,.47),wide=(.095,.19))
+    for a in np.arange(4)*pi/4:
+        m.solid((0,0,high*.45),(r*1.88,r*.73,high*1.12),a)
     return m
 
 
@@ -1051,16 +1110,6 @@ def fork(high=6.35,span=3.,stone=WHITE):
                     high*a+.143+j*.102+.211*t],1)
                 bead(m,p,.018,BRONZE.mat,n=5,tone=1.22+.59*np.sin(t*pi),taper=.09+1.17*np.sin(t*pi)**.5)
             folio(m,(0,.341,a*high),(q*.214,.375,(a+.11)*high),(0,1,0),.054,.047,.03,BRONZE.mat,1.36)
-    # Recess the metal fillets into a moulded foot. Each copper tongue
-    # leaves a track down the wet stone on either side of the entrance.
-    for side in (-1,1):
-        for j in range(3):
-            t=np.linspace(0.,1.,7)
-            x=side*((.07+.069*j)*t+(.22+.158*j)*(1.-t)**2)
-            y=(.72-.08*j)*(1-t)**2+.315*t-.178*t**6+.52*np.sin(pi*t)*(.49-.082*j)
-            z=.514+(1.53-j*.19)*t**1.43
-            bead(m,np.stack((x,y,z),1),.027,BRONZE.mat,n=4,
-                 tone=.81+.71*np.sin(pi*t),taper=1.04+.59*np.sin(t*pi)-.94*t**2)
     # The broad lip sits on top of the raised stage, not beneath its cap.
     # Alternating lobes grow out of the flutes and split around the grille.
     z=np.array([.503,.631,.689,.714,.786,.835,.907,1.05,1.31,1.54,1.96])[:,None]
@@ -1074,6 +1123,18 @@ def fork(high=6.35,span=3.,stone=WHITE):
     tone=np.array([.24,.33,.78,.39,.79,.92,.6,.47,.74,.87,1.])[:,None,None]
     m.grid(FLOOD,P,np.stack(np.broadcast_arrays(t*.17,Z*.25),2),
            tone*(1.-stain[...,None]*[.91,.68,.94]),True)
+    # Follow the undulation of each roll. A cast tongue runs along
+    # each arris without cutting through the mouldings on its way down.
+    for side in (-1,1):
+        for j in range(3):
+            t=np.linspace(0.,1.,len(P))
+            angle=pi/2-side*(.24+.39*j-.21*t)
+            X,Y,H=np.array([[np.interp(a,np.linspace(-.27,pi+.27,25),axis)
+                             for axis in ring.T] for ring,a in zip(P,angle)]).T
+            out=np.array([-.049,.029,.039,.072,.043,.029,.035,.028,.026,.021,-.11])
+            path=np.stack((X+out*np.cos(angle),Y+out*np.sin(angle),H),1)
+            bead(m,path,.031,BRONZE.mat,n=4,tone=1.33+.44*np.sin(pi*t),
+                 taper=.14+1.22*(1.-t**2))
     return m
 
 
@@ -1156,7 +1217,7 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
             x=q*(.69+j*.16)
             level=high-1.21-.164*j
             for k in range(3):
-                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,6 if k!=1 else 7)
+                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,(5,7,6)[k])
                 arch[:,1]*=np.sin(np.linspace(0,pi,len(arch)))**.33
                 at=arch[:,0]+x
                 rain=.43+.23*np.sin(18*at)+.18*np.cos(41*at)+.1*np.cos(93*at)
@@ -1164,7 +1225,7 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
                      tone=(.52,1.08,.71)[k]*(1.-rain[:,None]*[.85,.54,.92]),n=4)
             for d in (-1,0,1):
                 folio(m,(x,.008,level+.035),(x+d*.192,.224,level+.48-abs(d)*.127),
-                      (0,1,0),.078,.073,.039,stone,n=3 if d else 4)
+                      (0,1,0),.078,.073,.039,stone,n=3 if d else 4,shallow=True)
         t=np.linspace(0,pi/2,15)
         path=np.stack((q*1.38*np.cos(t),.15-.16*(1-np.sin(t))**6,high-2.27+2.16*np.sin(t)),1)
         bead(m,path,.113,stone,n=5)
@@ -1178,11 +1239,11 @@ def overgrowth(seed=0,w=3.,high=6.35):
     m=Mesh()
     green=bays.m_cover(m)
     g=bays.rng(f"green{seed}")
-    for j in range(22):
+    for j in range(20):
         x=g.uniform(-.96,.96)
         z=g.uniform(.25,4.44-.54*abs(x))
         _rosette(green,g,np.array((x,-.898,z)),g.uniform(.55,1.12))
-        a=np.linspace(0,1,6)
+        a=np.linspace(0,1,4)
         path=np.stack((x+.117*np.sin(6*a+j),-.909+.039*np.sin(pi*a),
                        z+(min(4.43-z,.68))*a),1)
         bays.root(m,path,.018,.62,4)
@@ -1198,9 +1259,77 @@ def parapet(seed=0,w=3.,high=6.35):
     m=Mesh()
     green=bays.m_cover(m)
     g=bays.rng(f"parapet{seed}")
-    for j in range(18+seed*3):
-        x=g.uniform(-w/2,w/2)
-        _rosette(green,g,np.array((x,g.uniform(-.4,.17),high+.034)),g.uniform(.24,.56+seed*.27))
+    # Let a few of the carved heads show between the banks of fern.
+    nest=g.uniform(-.29,.29)*w
+    for j in range(10+seed*3):
+        x=g.uniform(-w/2,w/2) if j%3==0 else np.clip(g.normal(nest,.16*w),-.48*w,.48*w)
+        spread=.44+.42*math.exp(-((x-nest)/.44)**2)
+        _rosette(green,g,np.array((x,g.uniform(-.4,.17),high+.034)),g.uniform(.18,.62+seed*.32)*spread)
+    return m
+
+
+def bank_stones(seed=0):
+    """Flooded fall from a freestanding screen. Retain the collision of the dry spill."""
+    import works_ay
+    m=works_ay.rubble(seed=seed,mat=FLOOD)
+    for p,_,c,_ in m.parts[FLOOD]:
+        x,y,z=p.transpose(2,0,1)
+        soaked=np.clip(.93-.99*z+.12*np.sin(11*x+2*y)+.19*np.cos(y*7),0,1)
+        c*=1.-soaked[...,None]*[.89,.78,.93]
+    return m
+
+
+def song_door(w=1.59,h=2.93):
+    """The shut bronze door at the end of the singers' corridor."""
+    import works_ay
+    m=Mesh()
+    # Web of verdigris behind two scales of bronze. The rim is rolled
+    # around the web on both sides where it seats in the reveal.
+    g=bays.rng('harp')
+    profile=bays.bone(w,h,18)
+    for side in (1,-1):
+        y=.044*side
+        p=[(x,y,z) for x,z in profile]
+        works_ay.toward_poly(m,DARK,p,side,[(x/3,z/3) for x,y,z in p],.64)
+        bead(m,p[1:]+[p[0]],.039,BRONZE.mat,n=5,tone=1.29)
+    for a,b in zip(profile,np.roll(profile,-1,axis=0)):
+        x,z=a
+        X,Z=b
+        m.quad(DARK,(x,-.044,z),(x,.044,z),(X,.044,Z),(X,-.044,Z),col=.52)
+    for j,z in enumerate(np.linspace(.06,h*.78,8)):
+        reach=np.interp(z+.49,profile[1:20,1],profile[1:20,0])
+        for side in (-1,1):
+            t=np.linspace(0,1,8)
+            path=np.stack([side*reach*np.sin(t*pi/2),.067+.078*np.sin(t*pi),
+                           z+.49*(1.-np.cos(t*pi/2))],1)
+            age=.92+.71*t+g.uniform(.06,.43)
+            bead(m,path,.027,BRONZE.mat,n=5,tone=age,taper=1.26-.65*t)
+            folio(m,path[2],path[5]+[-.095*side,.028,.11],(0,1,0),.062,.041,.023,
+                  BRONZE.mat,1.57,n=4)
+    p=np.array([[0.,.084,z] for z in (0.,.34,.7,1.1,1.7,2.41,h-.08)])
+    bead(m,p,.051,BRONZE.mat,taper=[1.47,.93,.83,1.2,.9,.67,.14],tone=1.85)
+    hub=np.array([0.,.142,h*.437])
+    for a in np.arange(8)*pi/4:
+        d=np.array([math.cos(a),0.,math.sin(a)])
+        folio(m,hub,hub+d*.244,(0,1,0),.054,.035,.011,BRONZE.mat,2.,n=4)
+    t=np.linspace(0,2*pi,19)
+    bead(m,hub+np.stack([.129*np.cos(t),.09-.028*np.sin(t),.132*np.sin(t)-.123],1),
+         .018,BRONZE.mat,n=6,tone=1.87)
+    bead(m,[hub-(0,.089,0),hub+(0,.118,0)],.039,BRONZE.mat,n=8)
+    m.solid((0,0,h/2),(w*.9,.12,h))
+    return m
+
+
+def jamb_growth(w=1.62,seed=33):
+    """Climbing strands on the door surround. Ground ferns are plant rows."""
+    from roots_ay import _ivy
+    m=Mesh()
+    g=bays.rng(f"jamb-growth-{seed}")
+    for q in (-1.,1.):
+        for j in range(12):
+            x=q*(w*.5+g.uniform(.08,.56))
+            z=g.uniform(.32,1.58)+.27*math.sin(x*17)
+            _ivy(m,g,np.array([x,.091,z]),unit(np.array([q*.49,1.,0.])),g.uniform(.16,.36),z*.94)
     return m
 
 
@@ -1255,6 +1384,9 @@ def throat(w=2.58,h=4.24,seed=7):
     from lite import cover as growth
     from sheets import stains, strewn
     for q in (-1,1):
+        for _ in range(7):
+            root=np.array([q*g.uniform(1.14,1.22),.081,g.uniform(.6,2.48)])
+            _ivy(m,g,root,np.array([-float(q),0.,0.]),g.uniform(.17,.35),g.uniform(.38,.98))
         y=g.uniform(-.2,.27)
         growth.moss(m,[(q*1.16,.095,.24+g.uniform(0,.67)) for _ in range(7)],
                     LOCKS,seed+q,long=(.17,.38),wide=(.09,.23))

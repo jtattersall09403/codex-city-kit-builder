@@ -435,3 +435,31 @@ def test_theatre_wet_edges(kit):
         assert len(faces) <= 9
         assert sum(len(rows[0]) * (2 if stock.LOOKS[k].get("two") else 1)
                    for k, rows in faces.items()) <= limit
+
+
+def test_theatre_entrance_bases_and_runoff(kit):
+    import bloom_ay as bloom
+    stock, _ = kit
+    base = bloom.threshold_foot()
+    p = base.merged()[stock.FLOOD][0]
+    assert p[..., 2].min() < 0 < .55 < p[..., 2].max()
+    assert abs(p[..., 0]).max() < .9  # clearance in the three metre bay
+    assert base.boxes
+    for seed in range(3):
+        p, _, _, n = bloom.apron(seed=seed).merged()[stock.FLOOD]
+        lip = (p[..., 1] > 1.586).all(axis=1)
+        assert lip.sum() >= 80
+        assert (n[lip, :, 1] > .5).all()
+
+
+def test_song_door_fits_the_existing_bay(kit):
+    import bloom_ay as bloom
+
+    m = bloom.song_door()
+    lo, hi = m.bounds()
+    assert max(-lo[0], hi[0]) < .85
+    assert hi[1] < .3
+    assert 2.92 < hi[2] < 3.
+    assert m.count < 6000
+    assert len(m.boxes) == 1
+    assert not bloom.jamb_growth().boxes

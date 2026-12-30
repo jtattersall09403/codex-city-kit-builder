@@ -402,19 +402,26 @@ def ringband(m, mat, r0, z0, r1, z1, a0, a1, n=2, row=None, col=1.):
     return m
 
 
-def _seat_flake(m, at, out, side, size, g):
-    """A thin shear, broken across one corner. Bury the heel in the gutter."""
-    turn = g.uniform(-.87, .87)
-    u = size*(math.cos(turn)*side+math.sin(turn)*out)
-    v = size*(math.cos(turn)*out-math.sin(turn)*side)*g.uniform(.58, 1.)
-    h = size*np.array([0., 0., g.uniform(.34, .63)])
-    foot = np.array([at-u-.3*v, at+u-.59*v, at+.67*u+.37*v, at-.35*u+v])
-    cap = foot+.93*h+np.array([.29*u, -.06*u+.15*v+.27*h, -.07*u+.13*h, -.23*v-.39*h])
-    eye = foot.mean(0)
-    for k in range(4):
-        face = np.array([foot[k-1], foot[k], cap[k], cap[k-1]])
-        toward(m, PAVE, face, 2*face.mean(0)-eye, g.uniform(.23,.48))
-    toward(m, PAVE, cap, eye+(0,0,1.), g.uniform(.51,.79))
+def _tread(m, g, x, back, w, bottom, top):
+    """A hollow worn into the middle of the step, with lichen on both cheeks."""
+    y = w*np.array([-1.,-.78,g.uniform(-.35,.35),.76,1.])
+    wear = g.uniform(.004,.031,5)
+    wear[[0,-1]] += g.uniform(.022,.061,2)
+    front = x+wear
+    h = top-np.array([.018,.003,.011,.002,.016])-wear*.2
+    X = np.stack([front+.012,front,front+.041,np.full(5,back)])
+    Y = np.broadcast_to(y,X.shape)
+    Z = np.stack([np.full(5,bottom),h-.036-wear*.26,h,h+.003])
+    P = np.stack([X,Y,Z],axis=-1)
+    C = np.array([.27,.68,1.,.61])[:,None,None]*np.array([.29,.77,1.,.72,.31])[None,:,None]
+    C = C*g.uniform(.8,1.14,(4,5,1))*np.array([1.08,.96,.76])
+    uv = np.stack(np.meshgrid(y,[bottom-top,-.043,0.,back-x]),axis=-1)/TILE[FLOOD]+g.random(2)
+    m.grid(FLOOD,P,uv,C,back=True)
+    for j in (0,-1):
+        side = [*P[:,j],(back,y[j],bottom)]
+        m.poly(FLOOD,side if j else side[::-1],col=.34)
+    m.quad(FLOOD,P[3,0],(back,-w,bottom),(back,w,bottom),P[3,-1],col=.24)
+    return P
 
 
 def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", seed=0, aisle=False):
@@ -429,6 +436,10 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
     # Keep exact contact points for patina, including ragged edges of broken rows.
     m.seat_lips = [[] for _ in range(rows)]
     m.seat_aisle = .55 if aisle else 0.
+    m.treads = []
+    wear = rng(f"seat-wear{seed}{state}{aisle}")
+    joint_r = np.array([.067,.10,.103,.098,.105,.135,.53*deep,deep+.077])
+    joint_z = np.array([-.16,.62,.747,.915,.991,1.,.979,.911])*rise-np.array([0.,0.,.045,.075,.079,.073,.054,.018])
 
     def stones(lo, hi, row, r, z, out):
         length = (hi-lo)*r
@@ -441,36 +452,42 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             chip = damp.uniform(.18,.81)
             t = np.array([0.,.027,.088,chip-.049,chip,chip+.039,.919,.978,1.])
             t[1:3] *= scars.uniform(.53,1.31)
-            t[3] = chip-min(chip-.129,scars.uniform(.021,.116))
-            t[5] = chip+min(.878-chip,scars.uniform(.019,.092))
+            t[3] = chip-min(chip-.129,scars.uniform(.012,.041))
+            t[5] = chip+min(.878-chip,scars.uniform(.009,.048))
             t[-3:-1] = 1.-(1.-t[-3:-1])*scars.uniform(.46,1.36)
             theta = left+(right-left)*t
             inset = np.array([1.,.38,.091,0.,0.,0.,.07,.32,1.])
             spall = inset*damp.uniform(.013,.081)
-            damage = damp.uniform(.024,.127) if damp.random()<.64 else .012
+            damage = damp.uniform(.012,.036) if damp.random()<.64 else .009
             spall[3:6] = np.array([scars.uniform(.06,.74),1.,scars.uniform(.05,.61)])*damage
-            spall += damp.uniform(0.,.012,len(t))
+            spall += damp.uniform(0.,.008,len(t))
+            # Tiny secondary losses interrupt the long planes either side of the nick.
+            spall[[2,6]] += scars.uniform(.001,.029,2)
             wet = np.clip(.66*inset+.15+damp.uniform(-.22,.43,len(t))+1.9*spall,0.,1.)
             # Head of the lip, chamfer, worn seat and sloping drainage channel.
             radii = np.array([.067,.05,-.020+out,-.029+out,.008+out,.079,.53*deep,deep+.077])
             heights = np.array([-.16,.62,.747,.915,.991,1.,.979,.911])*rise
             dist = r+radii[:,None]+spall[None]*np.array([0.,.24,.72,.83,1.,.56,0.,0.])[:,None]
-            level = z+heights[:,None]-spall[None]*np.array([0.,0.,.39,.78,.73,.51,.24,0.])[:,None]
+            level = z+heights[:,None]-spall[None]*np.array([0.,0.,.39,.78,.73,.32,.064,0.])[:,None]
             # Neighbouring blocks shear at different angles across their bevels.
-            for edge in [1,4,7]:
-                depth = faults.uniform(.004,.036) if edge!=4 else damage*.24
+            for edge in [1,2,4,6,7]:
+                depth = faults.uniform(.004,.026) if edge!=4 else damage*.24
                 shear = faults.uniform(.21,1.,4)*depth
                 dist[2:6,edge] += shear
                 level[2:6,edge] -= shear[::-1]
             # Shared ends converge at the mortar rather than exposing a cut through the row.
-            dist[:,[0,-1]] = r+np.array([.067,.10,.103,.098,.105,.135,.53*deep,deep+.077])[:,None]
-            level[:,[0,-1]] = z+heights[:,None]-np.array([0.,0.,.045,.075,.079,.073,.054,.018])[:,None]
+            # The dished centre drains back to a silted groove.
+            level[5:7,1:-1] -= wear.uniform(.001,.023,(2,7))
+            dist[5,1:-1] += wear.uniform(.003,.047,7)
+            dist[:,[0,-1]] = r+joint_r[:,None]
+            level[:,[0,-1]] = z+joint_z[:,None]
             P = np.stack((dist*np.cos(theta),dist*np.sin(theta),level),axis=-1)
             wetness = wet[None,:,None]*np.array([1.22,1.15,.87,1.04,.84,.62,.94,1.])[:,None,None]
             c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
-            c *= np.array([1.19,1.,.82])
+            c *= np.array([1.23,1.,.79])
+            c[4:7] *= wear.uniform(.6,1.22,(3,9,1))
             # Rust and green wash descend from the break, with a dark tide line
             # below the moulding. Keep the polished high points bright.
             runnel = np.array([1.,.63,.17,.16,1.,.41,.14,.39,1.])*scars.uniform(.5,1.)
@@ -479,13 +496,13 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             if not aisle or abs(P[3,4,1])>.81:
                 m.seat_lips[row].append(P)
             for mat,start,stop in ((TRIM if row%3==0 else FLOOD,0,2),(FLOOD,1,7),(FLOOD,6,8)):
-                u = t*size/4+damp.random()
+                u = t*size/(4 if mat==TRIM else 2.6)+damp.random()
                 if start==0:
                     v = band("knots") if row%3==0 else damp.uniform(.05,.75)+np.array([0.,.112])
                     c[0]*=np.array([.55,.74,.37])
                     c[1]*=.91+.18*np.sin(theta*380)[:,None]
                 else:
-                    v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
+                    v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/2.6+damp.uniform(.1,.75)
                 uv = np.stack(np.meshgrid(u,v),axis=2)
                 m.grid(mat,P[start:stop],uv,c[start:stop],True,back=True)
                 if start==1:
@@ -495,50 +512,43 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
                     face = unit(np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0]))
                     offset = np.arctan2(xyz[...,1],xyz[...,0]).mean(1)
                     u = (offset-left)/(right-left)
-                    broken = (u<t[1]) | (u>t[-2]) | ((u>t[3]) & (u<t[5]) & (damage>.043))
+                    broken = (u<t[1]) | (u>t[-2]) | ((u>t[3]) & (u<t[5]) & (damage>.03))
                     broken &= xyz[...,2].mean(1)>z+.69*rise
                     normals[broken] = face[broken,None]
                     colour[broken] *= faults.uniform(.55,1.62,(broken.sum(),1,1))
-            # A flake needs a bearing on the previous tread, outside the stair.
-            if damage>.064 and (not aisle or abs(P[3,4,1])>.84):
-                if row and state=="broken" and not any(
-                    math.atan2(*lower[5,0,1::-1]) < theta[4] < math.atan2(*lower[5,-1,1::-1])
-                    for lower in m.seat_lips[row-1]
-                ):
-                    continue
-                outwards = -np.array([math.cos(theta[4]),math.sin(theta[4]),0.])
-                side = np.array([-outwards[1],outwards[0],0.])
-                bed = -outwards*(r-.14)+(0.,0.,z-.046 if row else .014)
-                _seat_flake(m, bed, outwards, side, damage, scars)
-                if damage>.099:
-                    _seat_flake(m, bed+side*damage*1.27, outwards, side, damage*.48, scars)
     a0, a1 = -span/2, span/2
-    n = 3
     for i in range(rows):
         r, z = r0+i*deep, i*rise
         lost = state == "broken" and g.random() < .45
         o = g.uniform(-.03, .03)*(state != "whole")
         cut = sorted((a0+span*g.uniform(.1, .5), a0+span*g.uniform(.55, .95))) if lost else None
         for b0, b1, gone in ((a0, cut[0], 0), (cut[0], cut[1], 1), (cut[1], a1, 0)) if lost else ((a0, a1, 0),):
-            k = max(1, round(n*(b1-b0)/span))
             if gone:                                        # the seat has broken away to its bed of rubble
-                ringband(m, COVER, r+.12, z, r+deep, z+rise*.7, b0, b1, k, (.752, .99), .7)
-                for q, s in ((b0, 1), (b1, -1)):
-                    d, e = np.array((math.cos(q), math.sin(q), 0)), np.array((-math.sin(q), math.cos(q), 0))
-                    toward(m, WHITE, [d*r+(0, 0, z), d*(r+deep)+(0, 0, z), d*(r+deep)+(0, 0, z+rise), d*r+(0, 0, z+rise)], d*(r+.4)+e*s*3+(0, 0, z+.3), .8)
-                q = (b0+b1)/2
-                block(m, (math.cos(q)*(r+.3), math.sin(q)*(r+.3), z+.05), g, .42)
+                # Keep both bearing edges, drop the centre into a sunken bed.
+                theta = np.linspace(b0,b1,5)
+                sink = np.array([0.,.13,.23,.18,0.])*rise
+                R = r+joint_r[:,None]+np.array([0.,.17,.68,.89,1.,.98,.27,0.])[:,None]*sink
+                Z = z+joint_z[:,None]-np.array([0.,.69,.78,.92,1.,.91,.52,0.])[:,None]*sink
+                P = np.stack([R*np.cos(theta),R*np.sin(theta),Z],axis=-1)
+                uv = np.stack(np.meshgrid(theta*r,np.cumsum(np.hypot(np.diff(joint_r,prepend=0),np.diff(joint_z,prepend=0)))),axis=-1)/3.
+                m.grid(FLOOD,P,uv,wear.uniform(.19,.56,(8,5)),back=True)
+                block(m,P[5,2]-(0.,0.,.024),g,.36,FLOOD,.48)
                 continue
             stones(b0,b1,i,r,z,o)
         q = 0.
         m.solid(((r+deep/2)*math.cos(q), 0, z+rise/2-.3), (deep+.10, 2*(r+deep)*math.tan(span/2), rise+.6))
         if aisle:
             w = m.seat_aisle
-            slab(m, PAVE, r-.42, -w, r+.02, w, z-.02, z+rise/2, .02, .95)
-            slab(m, WHITE, r-.02, -w, r+deep, w, z+rise-.05, z+rise+.015, .02, .95)
+            m.treads.append(_tread(m,wear,r-.45,r+.15,w,z-.09,z+rise/2+.012))
+            m.treads.append(_tread(m,wear,r-.086,r+deep,w,z+rise*.36,z+rise+.023))
             m.solid((r-.2, 0, z+rise/4), (.44, 2*w, rise/2))
         elif state != "whole" and g.random() < .25:
-            root(m, [((r+.4)*math.cos(q)+.0, g.uniform(-.8, .8)+t*.25, z+rise+.02-.05*(t == 0)) for t in range(5)], .045)
+            # A thin lateral threads the drain and dives back under the rim.
+            reach = min(.83, r*span*.42)
+            sway = g.uniform(-.045,.045,5)
+            path = [(r+deep*(.69+.14*math.sin(t*4.1))+sway[k], reach*t,
+                     z+rise-.006-.061*t*t) for k,t in enumerate(np.linspace(-1.,1.,5))]
+            root(m,path,.036)
     return m
 
 
@@ -557,6 +567,12 @@ def seat_end(rows=10, deep=.80, rise=.42, thickness=.52):
         slab(m, TRIM if i%3==0 else FLOOD, x, -y, end, y, bed, z+rise+.015, .018,
              row=band("knots") if i%3==0 else None)
         m.solid(((x+end)/2, 0, (bed+z+rise)/2), (end-x, thickness, z+rise-bed))
+    for rows in m.parts.values():
+        for p,_,c,_ in rows:
+            x,y,z=p.transpose(2,0,1)
+            wet=np.clip(.75+.17*np.cos(9*x+2*z)+.28*np.sin(27*x-1.5*z)
+                        -.21*np.sin(13*z),0.,1.)
+            c*=1.-wet[...,None]*[.82,.69,.85]
     return m
 
 
@@ -684,6 +700,19 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
                     scale = corrosion[:,None,None]*np.array([.92,1.,.67,.92])[None,:,None]
                     tint = [1.,1.,1.]+scale*[-.96,.44,1.74]
                     m.grid(metal.mat,T,uv,tint*np.array([.23,.59,1.46,.56])[None,:,None],back=q<0)
+                    # The four deepest pits release copper salts over the
+                    # neighbouring stone. Point each fan across its own rim.
+                    from stock import WASH
+                    from sheets import stains
+                    for index in np.argsort(corrosion[1:-1])[-4:]+1:
+                        d=across[index]*q
+                        width_out=.034+.021*math.sin(index*.81+j)
+                        along=np.cross(d,(0.,0.,1.))*(.074+.041*math.cos(index))
+                        base=rim[index]+d*.021+(0.,0.,.004)
+                        end=base+d*(.035+width_out)
+                        u,v,U,V=stains.cells()['moss' if q>0 else 'moss-2']
+                        m.quad(WASH,base-along,base+along,end+along*.76,end-along*.64,
+                               [(u,v),(U,v),(U,V),(u,V)],(.63,1.11,.84))
             for k in range(3):
                 stock, row = (SILVER, "worn") if k == 1 else (metal, "bar")
                 uv = np.stack(np.broadcast_arrays(length[:, None]*2, stock.v(row, [0., 1.])), -1)
@@ -708,6 +737,11 @@ def _wash(m, stone, r, n, g):
     edge = np.array([1., .92, .82, .66, .49, .26, .12, .04, .02, .08, .24, .46, .72])[:, None]
     stain = edge*(.61+.32*np.sin(a*3)+.24*np.cos(a*5.0))+g.uniform(-.2, .2, p.shape[:2])
     stain[:, -1] = stain[:, 0]
+    # Rain drains along the petals into the outer script. The walk between
+    # the two bearings of each petal remains pale from use.
+    f=radii[:,None]/r
+    track=np.clip(.54+.45*np.cos(8*a+f*.71)+.18*np.sin(5*a),0.,1.)
+    stain+=.53*track**3*(np.sin(11*f-2*a)**2+.22)*(f>.29)
     colour = (.93, .86, .76)-np.clip(stain, 0., 1.)[..., None]*(.72, .53, .64)
     P = np.concatenate([p, 0*p[..., :1]], -1)
     m.grid(stone, P, p/TILE[stone], colour)
@@ -748,6 +782,14 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
         s = np.linspace(0, max(1, round(math.tau*r0/4)), n+1)
         uv = np.stack([np.stack([s, 0*s+row[0]], -1), np.stack([s, 0*s+row[1]], -1)]) if row else P[..., :2]/TILE[mat]
         tone = (.65, .61, .48) if mark else .95
+        if mark and moss:
+            # Water stands against the lip of the first tier and fans back
+            # over the script. Narrower tongues run from the central socket.
+            theta=np.linspace(0,math.tau,n+1)
+            pool=np.clip(.35+.29*np.sin(7*theta)+.28*np.sin(19*theta+.84)+
+                         .13*np.cos(31*theta)+.12*np.sin(theta),0,1)
+            wet=np.array([1.,.52] if r1 else [.51,1.])[:,None]*pool
+            tone=np.asarray(tone)*(1.-wet[...,None]*[.84,.63,.9])
         m.grid(mat, P, uv, tone, False)
     if mark:
         if not separate:
@@ -772,17 +814,17 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
         # Splash runs out across the concentric cuts in broken channels.
         # The leeward arc beneath the benches holds most of the debris.
         pockets=[]
-        for i in range(43):
+        for i in range(67):
             a=g.uniform(0,math.tau) if i<22 else g.uniform(0,math.pi)
-            d=g.uniform(.46,1.17) if i<12 else r*g.uniform(.913,.992)
+            d=g.uniform(.46,1.17) if i<12 else r*g.uniform(.944,.993)
             X=np.array([math.cos(a),math.sin(a),0.])
             Y=np.array([-X[1],X[0],0.])
-            width=g.uniform(.12,.44) if i>=12 else g.uniform(.075,.24)
-            for j in range(3):
-                dr=g.uniform(.18,.62) if i>=12 else g.uniform(.09,.25)
+            width=g.uniform(.052,.17) if i>=12 else g.uniform(.052,.107)
+            for j in range(2):
+                dr=g.uniform(.08,.32) if i>=12 else g.uniform(.09,.25)
                 centre=d*X+Y*g.uniform(-width,width)-X*g.uniform(0,dr*.32)
                 centre[2]=.005+j*.0017+g.uniform(-.0005,.0005)
-                u,v,w,h=cells[g.choice(['moss','moss-2','dry','slick'])]
+                u,v,w,h=cells[g.choice(['moss','moss-2'])]
                 side=Y*g.uniform(.42,.98)*width
                 fall=dr*(X+g.uniform(-.42,.42)*Y)*.52
                 quad=[centre-side-fall,centre-side+fall,centre+side+fall,centre+side-fall]
@@ -794,9 +836,9 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
                         top=centre+X*.105+(0,0,g.uniform(.03,.09))
                         cliff.card(cover,top-.33*side,top+.33*side,centre-top,'moss',
                                    bow=.014,col=1.29,N=(0,0,1))
-        strewn.lay(m,SHED,pockets,size=.46,z=.005,seed=14,
-                   kinds=('wisp','scatter','wisp'),col=(1.16,1.09,.85))
-        strewn.lay(m,SHED,pockets[13::2],size=.67,z=.008,seed=114,
+        strewn.lay(m,SHED,pockets,size=.25,z=.005,seed=14,
+                   kinds=('wisp',),col=(1.16,1.09,.85))
+        strewn.lay(m,SHED,pockets[13::2],size=.33,z=.008,seed=114,
                    kinds=('wisp',),col=(1.36,1.26,.94))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)
@@ -1565,24 +1607,38 @@ def oak_leaf(w=1.2, h=2.22):
 def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
     """A woody runner lodged in the broken tiers, anchored at the upper walk."""
     m, g = Mesh(), rng(f"cascade{seed}")
-    from roots_ay import _curve, _bark
-    from bays import m_cover
+    from roots_ay import _curve, _root, _canopy
+    cover = bays.m_cover(m)
     spine = []
-    cover = m_cover(m)
+    phase = g.uniform(0.,math.tau)
     for i in reversed(range(rows)):
-        r = r0+(i+1)*deep
-        y = .36*math.sin(i*1.4+seed)+g.uniform(-.13,.13)
+        r = r0+i*deep
+        y = .57*math.sin(i*1.23+phase)+.17*math.cos(1.73*i+phase)
         z = (i+1)*rise
-        spine.extend([(r+.06,y,z+.104),(r-.31,y+.097,z+.056),
-                      (r-deep+.066,y-.06,z+.063)])
-        if i % 2:
-            q = g.choice([-1,1])
-            path=_curve([spine[-2],(r-.25,y+q*.23,z+.103),
-                         (r-.43,y+q*.53,z+.043),(r-.61,y+q*.78,z-.113)],10)
-            _bark(cover,path,thickness*np.linspace(.39,.035,len(path)),5,i,.81)
-    spine.append((r0-.11,y,-.18))
-    path=_curve(spine,8*rows)
-    _bark(cover,path,thickness*np.linspace(1.,.15,len(path)),7,seed,.78)
+        girth = thickness*(.19+.81*i/rows)
+        if i==rows-1:
+            spine.append((r+deep,y+.13,z-.03))
+        # Bridge several risers in one arc. The fingers grip a lower
+        # tread, occasionally following the joint instead of crossing it.
+        spine.append((r+.11*deep,y,z+girth*g.uniform(.49,1.82)))
+        if i:
+            side = -1 if y>0 else 1
+            reach = side*g.uniform(.63,1.24)
+            arm = _curve([spine[-1],(r-.19*deep,y+.32*reach,z+.47*girth),
+                          (r-.44*deep,y+.68*reach,z-.44*rise),
+                          (r-.72*deep,y+.80*reach,z-.91*rise),
+                          (r-.94*deep,y+reach,z-1.13*rise)],13)
+            _root(cover,arm,girth*np.linspace(.68,.079,len(arm)),5,i,.99)
+            if i%2:
+                _canopy(cover,g,arm[5],g.uniform(.29,.48))
+            if not i%2:
+                fork = _curve([arm[4],(r-.53*deep,y+.43*reach,z-.32*rise),
+                               (r-.96*deep,y+.24*reach,z-.94*rise),
+                               (r-1.19*deep,y+.31*reach,z-1.38*rise)],9)
+                _root(cover,fork,girth*np.linspace(.27,.033,len(fork)),4,i+.42,.91)
+    spine.append((r0-.25*deep,y-.11,-.11))
+    path = _curve(spine,round(6.5*rows))
+    _root(cover,path,thickness*np.linspace(1.,.15,len(path)),7,seed,1.04)
     return m
 
 
