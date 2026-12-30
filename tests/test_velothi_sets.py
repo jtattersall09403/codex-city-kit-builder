@@ -57,7 +57,7 @@ def test_scene_place_ids_and_return_routes():
     pairs = {}
     for scene in scenes:
         assert set(scene["stands_for"]) <= places
-        assert 4 <= len(scene["views"]) <= 8
+        assert 6 <= len(scene["views"]) <= 8
         assert set(scene["rooms"]) == {v["room"] for v in scene["views"] if v.get("room")}
         for room in scene["rooms"]:
             record = json.loads((DRAFT/"rooms"/room/"room.json").read_text())

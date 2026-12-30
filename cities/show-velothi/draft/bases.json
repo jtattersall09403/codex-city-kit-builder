@@ -1071,24 +1071,48 @@
   "model": "Argonia\\Velothi\\ARGVsSeaRoad.nif",
   "sig": "STAT",
   "obnd": [
-   -154,
-   -3171,
-   -30,
+   -153,
+   -3170,
+   89,
    153,
    -1450,
-   117
+   116
   ]
  },
  "ARGVsSeaPier": {
   "model": "Argonia\\Velothi\\ARGVsSeaPier.nif",
   "sig": "STAT",
   "obnd": [
-   -159,
-   -159,
-   -35,
-   159,
-   159,
-   337
+   -160,
+   -42,
+   0,
+   160,
+   42,
+   380
+  ]
+ },
+ "ARGVsTideArc": {
+  "model": "Argonia\\Velothi\\ARGVsTideArc.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -142,
+   -108,
+   336,
+   142,
+   0
+  ]
+ },
+ "ARGVsGateQuoin": {
+  "model": "Argonia\\Velothi\\ARGVsGateQuoin.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -43,
+   0,
+   36,
+   43,
+   247
   ]
  },
  "ARGVsSeaRock": {

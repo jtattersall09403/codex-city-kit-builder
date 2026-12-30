@@ -91,7 +91,7 @@ def paving(outline, z=0., seed=0, gone=.06, kerb=True, mat=FLOOR, thick=.35, cel
                 continue
             n = np.array([(b-a)[1], -(b-a)[0]])/d
             zz = float(zf(*((a+b)/2)))
-            block(m, (*((a+b)/2+n*.10), zz-thick), (d-.02, .34, thick+.05), R, yaw=math.atan2(*(b-a)[::-1]), solid=False)
+            block(m, (*((a+b)/2+n*.10), zz-thick), (d-.02, .34, thick+.05), R, mat=mat, yaw=math.atan2(*(b-a)[::-1]), solid=False)
     from lite import collide
     collide.slab(m, g, zf, thick)
     return m
@@ -193,4 +193,22 @@ def pit(r=6., deep=7., wide=1.7, turns=.92, n=36, seed=0):
         b = (A[i]+A[i+1])/2
         L = 2*(r+.5)*math.sin(math.pi/n)
         m.solid(((r+.5)*math.cos(b), (r+.5)*math.sin(b), -deep/2+.05), (1., L, deep+.1), b)
+    return m
+
+
+def pier(width, depth, height, cap=.28, ledge=.12, seed=0):
+    """Dressed pier, local +x across the road. The top includes the cap."""
+    if min(width, depth) <= 2*ledge or height <= cap:
+        raise ValueError("pier must be wider than the ledges and taller than the cap")
+    m = Mesh()
+    r = rand(f"pier{seed}")
+    a, b = width/2-ledge, depth/2-ledge
+    foot = [(-a,-b), (a,-b), (a,b), (-a,b)]
+    h = height-cap
+    for p, q in zip(foot, foot[1:]+foot[:1]):
+        f = Face((*p,0), (*q,0), (*p,h), (*q,h))
+        faced(m, f, WALL, cuts=(h*.5,), turn=r.random())
+    m.solid((0,0,h/2), (2*a,2*b,h))
+    block(m, (0,0,h-.03), (width,depth,cap+.03), r, mat=FLOOR)
+    parts.ringstrip(m, foot, h-.19, h, ledge*.65, TRIM, strip("rib"), back=.06)
     return m

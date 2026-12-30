@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 city = "show-velothi"
-scene, *extras = sys.argv[1:]
+refresh = "--refresh" in sys.argv
+scene, *extras = [v for v in sys.argv[1:] if v != "--refresh"]
 rows = json.loads(Path(__file__).with_name("scenes.json").read_text())["scenes"]
 row = next(q for q in rows if q["id"] == scene)
 def cameras():
@@ -15,6 +16,23 @@ def cameras():
     for name in extras:
         for i, (title, room, eye, look, lens) in enumerate(groups[name], 1):
             yield f"{name}-{i}", dict(name=title, eye=eye, look=look, **({"room": room} if room else {}))
+
+
+if refresh:
+    # Recompute sight lines after moving a piece or camera. Preserve the
+    # stranger's reading, including every earlier finding and its cure.
+    sys.path.insert(0, "tools")
+    import handover as h
+    draft = h.folder(city)
+    seen = h.load(draft)
+    known = {Path(r["picture"]).stem: r for r in seen}
+    pieces = h.big(draft)
+    for name, view in cameras():
+        if "room" not in view:
+            eye, look = [[h.UNITS*x for x in view[k]] for k in ("eye", "look")]
+            known[name]["saw"] = h.saw(pieces, eye, look)
+    h.save(draft, seen)
+    raise SystemExit(0)
 
 
 for name, view in cameras():

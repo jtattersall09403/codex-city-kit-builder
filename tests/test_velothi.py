@@ -117,3 +117,22 @@ def test_glow_at_each_pane(width, count):
     for point, reach in lights:
         assert width/2 < np.max(abs(point[:2])) < width/2+.15
         assert 0. < reach < 1.5
+
+
+def test_quay_edges_keep_the_scale_of_the_flags():
+    import vs_wall as wall
+    paved = wall.paving([(0, 0), (3.8, 0), (3.8, 12), (0, 12)], gone=0, thick=.31)
+    p, uv, *_ = paved.merged()[stock.FLOOR]
+    high = p[..., 2].min(axis=1) > .03
+    assert high.sum() >= 24
+    world_edges = np.linalg.norm((p-np.roll(p, 1, axis=1))[high], axis=-1)
+    sheet_edges = np.linalg.norm((uv-np.roll(uv, 1, axis=1))[high], axis=-1)
+    np.testing.assert_allclose(world_edges, 4*sheet_edges, atol=.001)
+
+
+def test_pier_carries_the_arch_below_the_walk():
+    import vs_wall as wall
+    p = wall.pier(4.55, 1.18, 5.4)
+    assert abs(p.bounds()[1][2]-5.4) < .015
+    with pytest.raises(ValueError):
+        wall.pier(3, 1, .1)

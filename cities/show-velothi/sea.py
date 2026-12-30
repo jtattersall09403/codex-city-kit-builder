@@ -14,9 +14,12 @@ z = 1.6
 
 
 def landing():
-    s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=2., gone=0, seed=67), 0, 0)
-    for i in range(5):
-        s.put("SeaPier", lambda: W.stepped(4.5, 3, 1.6, .12, climb=False), 0, -39+i*4, 0, z-4.94)
+    s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
+    for i in range(6):
+        s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74), 0,-45+i*4.8,0,z-5.74)
+        if i:
+            s.put("TideArc", V.tide(lambda: T.span(4.8,3.87,.36,1.18,walk=False),z-.24), 0,-45+(i-1)*4.8,P/2,z-.24)
+    s.put("GateQuoin",lambda:W.pier(1.02,1.2,3.52,seed=4),-6.41,-20.26,0,z-.04)
     s.put("SeaRock", lambda: W.paving([(-7,-21),(4,-21),(5,-14),(2,-10),(1.6,-7),(-1.6,-7),(-2,-10),(-7,-12)], z+.036, thick=.75, gone=0, seed=76), 0, 0)
     s.put("Footing", lambda: W.run(7.4,3.6,"broken",gate=(4,2.2,2.8),seed=24,whole=.28),-6.6,-20.6,0,z)
     s.put("SeaStub", lambda: W.run(8,4,"stub",seed=15),-6.7,-20.6,P/2,z)
