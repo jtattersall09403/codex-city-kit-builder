@@ -210,6 +210,7 @@ class Clay:
     courses = frozenset()          # sheets laid in courses: never bent round a body
     stain = 'Stains'               # the sheet marks are cut from
     cells = None                   # {name: (u0, v0, u1, v1)} of it; none: those of sheets/stains.py
+    hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
 
     def __init__(self, seed=0, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
         """uneven, hand: how far and at what size the skin wanders: the builder's eye, and his palm. rain: how deep the rain has cut its runnels, and how far apart."""
@@ -292,7 +293,7 @@ class Clay:
         """The body into a Mesh, in its sheets."""
         from .mesh import TILE
         P, N, G = self.faces(tris, **k); lay = self.lay(P); A = (P, G, N)
-        L = np.repeat(lay[:, None], 3, 1).astype(float)[..., None]
+        L = np.repeat(lay[:, None], 3, 1).astype(float)[..., None]; out = []
         if self.marks and self.cells is None:
             from sheets.stains import cells
             self.cells = cells()
@@ -313,11 +314,23 @@ class Clay:
                     i = np.flatnonzero(ok & ((C > q.lo-.1) & (C < q.hi+.1)).all(1)); ok[i] &= q(C[i].astype('f4')) > .05 if len(i) else True
                 return ok if where is None else ok & where(C, n)
             A, L = _levels(A, L, chart, z, high); T, N_, w = take(f)
-            if len(T): uv = chart.uv(T, TILE.get(bmat, 1.)); v0, v1 = row; uv[..., 1] = v0+(v1-v0)*np.clip((T[..., 2]-z)/high, 0, 1); m.tris(bmat, T, uv, _tint(btint, T, N_), N_)
+            if len(T): uv = chart.uv(T, TILE.get(bmat, 1.)); v0, v1 = row; uv[..., 1] = v0+(v1-v0)*np.clip((T[..., 2]-z)/high, 0, 1); out.append((bmat, T, uv, btint, N_))
         for where, rmat, rtint in [*self.rules, (lambda C, n: np.ones(len(C), bool), mat, tint)]:
             T, N_, w = take(where)
-            if len(T): m.tris(rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in self.courses), _tint(rtint, T, N_), N_)
+            if len(T): out.append((rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in self.courses), rtint, N_))
+        if self.seams == 1. and not self.hollows:
+            for rmat, T, uv, rtint, N_ in out: m.tris(rmat, T, uv, _tint(rtint, T, N_), N_)
+            return m
+        dark = _seams([(q[0], q[1]) for q in out], self.seams)
+        for (rmat, T, uv, rtint, N_), d in zip(out, dark):
+            c = np.broadcast_to(np.asarray(_tint(rtint, T, N_), float), T.shape) if np.size(rtint) != 1 or callable(rtint) else np.full(T.shape, float(rtint)); m.tris(rmat, T, uv, c*((self.hollow(T, N_, self.hollows) if self.hollows else 1.)*d)[..., None], N_)
         return m
+
+    def hollow(self, T, N, deep):
+        """How open the skin lies at each corner: dark in a corner, under a lip and behind a shelf, a little pale on an edge that hands and rain have rubbed."""
+        P, n = T.reshape(-1, 3), N.reshape(-1, 3); s = -1. if self.air else 1.; k = np.zeros(len(P))
+        for d, w in ((.07, .35), (.20, .40), (.50, .25)): k += w*np.clip(1-s*self.field(P+n*d)/d, 0, 1.2)
+        rub = np.clip(-s*self.field(P-n*.09)/.09, 0, 1); return np.clip(1-deep*k, .3, 1).reshape(T.shape[:2])*(1+.22*(1-rub)).reshape(T.shape[:2])
 
     def lay(self, P):
         """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side,
@@ -377,3 +390,10 @@ def _tint(t, P, N):
     if callable(t): t = np.asarray(t(P.reshape(-1, 3), N.reshape(-1, 3)), float)
     else: t = np.asarray(t, float)
     return (np.repeat(t[:, None], 3, 1) if t.ndim == 1 and len(t) == 3*len(P) and len(t) != 3 else t).reshape(P.shape) if t.ndim and t.size != 3 else t
+
+
+def _seams(parts, dark):
+    """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""
+    if not parts: return []
+    size = [len(T) for _, T in parts]; P = np.concatenate([T.reshape(-1, 3) for _, T in parts]); w = np.repeat([sorted({m for m, _ in parts}).index(m) for m, _ in parts], np.array(size)*3); _, i = np.unique(np.round(P, 3), axis=0, return_inverse=True); i = i.ravel(); lo, hi = np.full(i.max()+1, 999), np.full(i.max()+1, -1); np.minimum.at(lo, i, w); np.maximum.at(hi, i, w)
+    out = np.where((lo != hi)[i], dark, 1.).reshape(-1, 3); return np.split(out, np.cumsum(size)[:-1])

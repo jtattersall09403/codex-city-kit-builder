@@ -83,14 +83,14 @@ So what lies about loose (on a table, a shelf, a bed, a floor, in a basket or an
 
 - **Books.** The owner, the same day: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." So most of a full shelf or a heap is one model, and among them, in every room and scene that has books, real ones stand and lie where a hand would reach. Choose each by its title, for who lived there and what the place is about, from [books.jsonl](../../kits/core/furnish/books.jsonl): 885 titles with their sort, value and what they teach. `grep -i marsh kits/core/furnish/books.jsonl` finds the ones on a subject. No title over and over, a spell tome or a skill book only where the place's words give one.
 
-What is truly part of the building (a skull built into a gable, a jar walled in), or too big to carry, is made so that it looks it.
+What is truly part of the building (a skull built into a gable, a jar walled in), or too big to carry, is made so that it looks it: a small lamp hollowed out of a squared stone and bedded where it stands, not a dish on a foot. A thing that hangs or stands on what you built leaves only its place in the mesh, the hook or the peg, and the small model is stood there when the scene is whole.
 
 1. **A held thing first**: `python tools/furnished.py held WORD`, `python kits/core/furnish/measures.py WORD --kind loose`. There are 1,494.
 2. **A new item, sometimes,** where a people needs a thing nobody holds. It is a small model of its own, lying on its own zero, with a simple closed solid, and a row in `kits/<kit>/items.json`: name, kind, size, weight, value, the held things it is like, and what was tried. Its weight and value lie within those of its kin (`python tools/loose.py like WORD`). skyrim-argonia makes the item and its database row from yours when the kit is taken in.
 3. **A new weapon only on purpose**, because this people needs one of its own. It works as one held weapon, its `base`: the same class, grip, length, reach, speed, damage and keywords, so that the game's movements and hits fit it. Only its look is new.
 4. **No armour and no clothes** are made. Use the held ones.
 
-Then a reader who is shown each room and scene, and told nothing, names every thing it would expect to put in its bag. Each goes in `cities/show-<lane>/takeable.json` with the item that lies or hangs there, or why it is fixed. `python tools/loose.py check show-<lane>` holds the list, the new items and the hand-over to this.
+Then a reader who is shown each room and scene, and told nothing, names every thing it would expect to put in its bag. Each goes in `cities/show-<lane>/takeable.json` with the item that lies or hangs there, or why it is fixed. Write each answer by hand from the goods rows of that very space: ids filled in by a rule over the reader's words pass the check and are false. `python tools/loose.py check show-<lane>` holds the list, the new items and the hand-over to this.
 
 ## Water, and anything that moves
 

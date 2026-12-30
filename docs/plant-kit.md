@@ -45,7 +45,9 @@ All of them cut the leaf's edge with an alpha test, never a blend. Nearly all ar
 | `fixture` | The pot's key, or `built in` for a bed that is part of a larger model. Leave it out for a plant in open ground. `joint` is a joint of the paving planted on purpose |
 | `why` | For a `joint` only: the reason it is planted. It must leave the walk clear |
 
-**A plant's foot is never on paving or a floor.** It stands on bare earth, in a pot, in a bed with a rim round it, or in a joint marked as above. The game's intake reads what is under each foot from the real triangles and refuses a plant that breaks this. Before you hand over, cast a ray down from each row yourself: in one kit twelve plants stood over open slots.
+**A plant's foot is never on paving or a floor.** It stands on bare earth, in a pot, in a bed with a rim round it, or in a joint marked as above. The game's intake reads what is under each foot from the real triangles and refuses a plant that breaks this. Ask it yourself where you write the rows, with the triangles you built: `plants.unfounded(rows, T)` lists each foot with nothing under it, and `over = plants.roofed(built)` with `over(x, y, z)` says whether a deck, a boat or a stair lies over a root, so that no reed comes up through it.
+
+**A shore, a ledge and a yard are planted in stands.** Reeds, lily leaves and grass by the height of the ground over the water, thick here and none there; on a ledge, clumps of fern and grass of unlike size bent over the edge, with gaps. Cards scattered evenly read as bare ground.
 
 3. **Draw it** in your pictures with `plants.draw(bpy, plants)`; `unit=70` for `plants.json`. It is a plain stand-in that shows where and how big.
 4. **Check it.** `python kits/core/lite/plants.py check cities/<city>/draft`, and `python tools/register.py check <kit> --here` runs it too. It fails on a pot with no plant, a plant of your own still in the export, and a height or a width no plant of ours fits. A pot that is meant to be bare has `Empty` in its name.
@@ -70,7 +72,8 @@ climber.spill(m, face, .1, 2.9, LOOK, drop=2.3, holes=holes, over=over, seed=5)
 2. **Let the wall shape it.** `climber.wall` finds the lean of the wall, its doors and windows, whatever stands out from it, and how far the coping reaches.
 3. **Put it in the wall's own model,** as `m`. It then adds one draw to the building, and none when the building has that leaf sheet already.
 4. **Choose few places and make them full.** One wall well covered reads better than ten small tufts. Give each a reason: a trough on the roof above, or earth at the foot.
-5. **Look along the wall,** not only at it. A flat plant is found out from the side.
+5. **Look along the wall,** not only at it. A flat plant is found out from the side. Ivy is many sprays of 16 to 36 cm, each of two cards bent out and down and dark at the stalk; larger cards read as a picture stuck on.
+6. **On a bank or a cliff** a creeper alone hangs like a curtain. First rocks of every size, then roots that hug the slope, then a short spill from the brow.
 
 Held pieces tried for this job, so you need not try them again: Skyrim's `ivy01` to `ivy03`, the mods' `ivy04` to `ivy06`, `wtivywall`, `cornerivyl`, `smallivy`, the `hangingvines` and hanging moss. They are well made, but each has one fixed shape, none flowers, and the leaf is a cold country's.
 
