@@ -5,7 +5,7 @@ import numpy as np
 
 import bays
 from bays import H, band, block, bone, rng, root, run, shaft, spun, toward
-from stock import BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
+from stock import FLOOD, BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
 from lite import craft, parts
 from lite.mesh import TILE, Face, Mesh
 
@@ -462,7 +462,7 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
-            for mat,start,stop in ((TRIM,0,2),(WHITE,1,7),(PAVE,6,8)):
+            for mat,start,stop in ((TRIM,0,2),(FLOOD,1,7),(FLOOD,6,8)):
                 u = t*size/4+damp.random()
                 if start==0:
                     v = band("knots") if row%3==0 else (.01,.09)
@@ -681,7 +681,7 @@ def _fissures(m, stone, r, g):
                 start = P[g.integers(2, 7)]
 
 
-def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE, separate=False):
+def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=False):
     """The singers' stage. Engraved borders enclose a single veined bed of marble."""
     m = Mesh()
     g = rng("quill")
@@ -721,7 +721,7 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE, separate=
                 long = g.uniform(.065, .31)
                 top = edge+long*X+g.uniform(-.84, .84)*w
                 top[2] += g.uniform(.04, .154) if j == 0 else .007
-                cliff.card(cover, top-w, top+w, edge-top, ("fern2", "end", "weed", "fern")[j],
+                cliff.card(cover, top-w, top+w, edge-top, ("fern2", "moss", "weed", "fern")[j],
                            col=g.uniform(.68, 1.16), N=(0, 0, 1))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)

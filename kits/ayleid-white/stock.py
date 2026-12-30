@@ -22,10 +22,11 @@ WORN, FOX = "AyWorn", "AyFox"
 BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH = ("AyBrick", "AyPlaster", "AyTile", "AyWood", "AyPane", "AyFibre", "AyCloth")
 FOLIAGE = leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226),
                      flowers=.35, plants=(*leaf.PLANTS[:5], "mat", "trails", "posy"))
-OWN = (ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
-mesh.TILE.update({ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
+FLOOD = "AyFlood"
+OWN = (FLOOD, ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
+mesh.TILE.update({FLOOD: 4., ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
 _f = "Ayleid\\"
-LOOKS = {ORT: dict(gloss=46, spec=.61), WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=60, spec=.5), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
+LOOKS = {FLOOD: dict(gloss=140, spec=.93), ORT: dict(gloss=46, spec=.61), WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=60, spec=.5), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
          DARK: dict(gloss=70, spec=.5), WORN: dict(gloss=110, spec=.8), FOX: dict(gloss=60, spec=.5, glow=.8, solid="wood"), SILT: dict(gloss=60, spec=.35, solid="dirt"), COVER: dict(gloss=12, spec=.1, cutout=True, two=True, solid="dirt"), BOOK: dict(gloss=18, spec=.15, solid="cloth"),
          LEAF: dict(gloss=15, spec=.1, cutout=True, two=True, solid="cloth"), BRICK: dict(gloss=30, spec=.3), PLASTER: dict(gloss=20, spec=.2), TILE: dict(gloss=35, spec=.35), WOOD: dict(gloss=30, spec=.3, solid="wood"),
          PANE: dict(gloss=150, spec=.9, glow=1., solid="wood"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), CLOTH: dict(gloss=14, spec=.12, two=True, solid="cloth")}

@@ -38,8 +38,9 @@ def outside():
         P.put(f"AyStagePanel{k.title()}",lambda:bloom.screen(door=k=="way"),x,-8.4,Z)
         if k!="way":
             P.put(f"AyScaleApron{i%3}",lambda:bloom.apron(seed=i%3),x,-8.4,Z)
-            P.put("AyTreeInBronze",bloom.tree,x,-8.4,Z)
+            P.put("AyBranchGrille",bloom.tree,x,-8.4,Z)
             P.put(f"AyBower{vine}",lambda:bloom.overgrowth(vine),x,-8.4,Z)
+            P.put(f"AyParapet{vine}",lambda:bloom.parapet(vine),x,-8.4,Z)
         P.put("AyFanScales",bloom.spandrel,x,-8.4,Z)
         P.put(f"AyCanopy{vine}",lambda:bloom.hanging(vine,3.,1.25+.63*vine),x,-8.4,Z+6.42)
         P.put("AyWingFoot", lambda: W.coping(rise=.25), x, -8.55, Z-.25)
@@ -165,7 +166,7 @@ def inside():
         for j in (12,13,14):
             h.put("AyCopperWash"+str(j),lambda:nave.tide(seed=j),x,3*j,-7.5,q*math.pi/2)
         for y in (37.5,40.5):
-            h.refs=[r for r in h.refs if not (r[0]=="AyPierHalf" and r[1:3]==(x,y))]
+            h.refs=[r for r in h.refs if not (r[0] in ("AyPierHalf","AyPierUpHalf") and r[1:3]==(x,y) and r[3]<-2.)]
             h.put("AyLotusPier",nave.fluted_pier,x,y,-7.5,q*math.pi/2)
             h.put("AyWelkPlait",nave.braid,x,y,-7.5,q*math.pi/2)
             h.light((x-q*.82,y,-4.003),(.51,.73,1.),32,4.8,"the forked wall crystal")
@@ -194,7 +195,7 @@ def inside():
         y=36.+3*j
         if j>=2:
             h.put("AyNaveFan",bloom.vault,9.,y,-2.48)
-            h.put("AyNavePalm",bloom.palm,9.,y-1.5,-.51)
+            h.put("AyFanPendant",bloom.palm,9.,y-1.5,-.51)
         else:
             for col in range(-2,3):
                 for k in range(-1,2):
@@ -216,7 +217,7 @@ def inside():
             tried="The held benches are wooden.")
     h.goods("visor-seat",[sets.SILVER,sets.MOON,sets.SILVER],"Silver and moonstone to cast the pins.", "tools","some")
     h.put("AyHallStump",nave.stump,11.97,37.61,-7.5)
-    h.put("AyHallDrums",lambda:W.drums(2,.31,7),12.78,37.41,-7.5,math.pi/2)
+    h.put("AyHallDrums",nave.drums,12.91,37.41,-7.5,math.pi/2)
     for i, y in enumerate((38.5, 41.5, 44.5, 47.5, 50., 53.)):
         live = i == 5
         key = "AyOvalLive" if live else f"AyOvalSpent{i % 3}"
@@ -228,6 +229,7 @@ def inside():
     h.bearing(*[(i,j) for i in (2,3,4) for j in range(12,19)])
     for q in (-1, 1):
         x = 9+q*2.97
+        h.put("AyVigilHead",lambda:bloom.witness(upper=True),x,39.94,-7.5,math.pi)
         h.thing("procession-east" if q > 0 else "procession-west", "AyWitness"+("East" if q>0 else "West"), lambda:bloom.witness(hand=q), x, 39.94,-7.5, math.pi,
                 role="dressing", size=(1.01,.89,4.36), why="A veiled witness on either side of the captive stones.",
                 tried="The held statues have no sockets for the blue glass.")
@@ -257,7 +259,7 @@ def inside():
                 x,y,-6., role="store", size=(.7,.7,1.), why="Oil pots gathered by the entrance, one split open.",
                 tried="The held jar has no paired broken state.")
     sets.dress(h, "guard", "arms", .75), sets.dress(h, "keystones", "shrine", .9), sets.dress(h, "tomb", "tomb", .8), sets.dress(h, "landing", "camp", .9, most=1)
-    h.thing("stone-clamp","AyCrystalClamp",bloom.press,6.01,36.63,-7.5,.69,
+    h.thing("stone-clamp","AyStoneVise",bloom.press,6.01,36.63,-7.5,.69,
             role="dressing",size=(1.28,.84,1.91),why="The screw holds a pendant while the pin is driven in.",
             tried="A smith's bench has no vertical screw.")
     h.thing("stone-oil","AyUrn",sets.urn,5.39,37.55,-7.5,role="store",size=(.7,.7,1.),
@@ -282,10 +284,10 @@ def inside():
     return reach_ay.fit(h)
 
 
-VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.46, 8.41, 9.64), (1., -.92, 6.4), 24), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((3.4, -1.6, Z+1.7), (7.8, -9.4, Z+1.7), 24), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
+VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.46, 8.41, 9.64), (1., -.92, 6.4), 24), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((6.41, -2.7, Z+1.95), (7.34, -9.4, Z+1.74), 20), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
              inside={"before the witnesses": ((8.46,35.13,-6.28),(5.91,37.90,-5.72),18),
                      "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((9.55, 34.07, -6.72), (8.46, 42.6, -5.13), 12.92), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
-CLOSE = {"inside":{"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
+CLOSE = {"inside":{"across the break": ((10.3,35.56,-6.04),(12.25,37.56,-6.54),28),"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
 HOUR = "dusk"
 EXPOSURE = dict(outside=.4, inside=.18)
 CLOSE["outside"] = {
@@ -293,3 +295,4 @@ CLOSE["outside"] = {
     "under the roots": ((5.13,-1.8,Z+1.46),(11.59,1.85,Z+2.29),24),
     "at the bronze": ((-4.19,-3.39,Z+2.18),(-1.66,-8.3,Z+3.46),18),
 }
+CLOSE["outside"]["along the seats"] = ((-2.,10.15,Z+2.69),(2.3,10.86,Z+1.81),23)

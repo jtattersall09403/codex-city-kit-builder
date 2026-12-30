@@ -307,3 +307,17 @@ def test_chasing_follows_the_flags(kit):
         assert np.isfinite(uv).all() and np.isfinite(c).all()
         assert np.min(n[...,2]) > .5
         assert band.count <= 6000 and not band.boxes
+
+
+def test_foliage_lives_on_its_own_course(kit):
+    import bloom_ay as bloom
+    stock,_ = kit
+    # A distant model needs a structural skin. The two layers of vegetation
+    # are small enough to disappear separately at the distant switch.
+    for seed in range(5):
+        for make in [bloom.parapet,bloom.overgrowth]:
+            m=make(seed)
+            assert set(m.parts)=={stock.COVER}
+            low,high=m.bounds()
+            assert max(np.subtract(high,low)) < 7
+            assert m.count*2 <= 6000

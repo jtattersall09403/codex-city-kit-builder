@@ -43,6 +43,31 @@ def marble(n=2048, seed=41):
     return c.clip(.03,.99),h,shine.clip(.05,.87),4.
 
 
+def floodstone(seed=449):
+    """The drowned lip of a limestone slab, scored by reeds and black flood silt."""
+    detail,cut=field.grain("marble_cliff_03")
+    fleck,spall=field.grain("rock_08")
+    bed=field.noise(seed,1,34,1.34)
+    shell=field.noise(seed+1,6,170,1.32)
+    salt=field.noise(seed+2,36,850,1.15)
+    soft=field.ease(bed+.38*shell+.25*cut,-.77,.59)
+    relief=soft*spall+(1.-soft)*cut
+    mark=field.ease(shell+.51*relief+.38*salt,.73,1.86)
+    branch=abs(bed+.28*shell+.1*cut)
+    quartz=np.exp(-branch*28)
+    seam=np.exp(-abs(branch-.12)*69)
+    green=field.ease(-bed+.37*relief+.24*shell+.19*salt,.88,1.76)
+    base=(detail.clip(.4,1.46)**1.3*fleck.clip(.53,1.38)**.78)
+    c=np.array([.82,.757,.634],'f4')*(base+.33*quartz-.41*mark-.63*seam)[...,None]
+    c=field.mix(c,np.array([.144,.172,.068],'f4')*base[...,None],green*.92)
+    # A level film sits on the low grains while high crystals stay rough.
+    water=field.ease(-.39*bed-.25*shell-relief*.21,-.04,.14)
+    h=.0041*relief-.0047*mark-.0031*seam+.0019*quartz
+    h=h*(1.-.92*water)-.004*water
+    c*=1.-.41*water[...,None]
+    return c.clip(.018,.98),h,(.23+.69*water-.13*green).clip(.08,.96),4.
+
+
 def carved(n=2048, seed=44):
     """The carved bands, 4 m along: wells within wells, flutes, a script for the fingers, knots of water, a moulding, a plain dressed strip."""
     S = 2
@@ -235,6 +260,7 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
+    AyFlood=lambda: plain(floodstone()),
     AyWhite=lambda: plain(marble()),
     AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.004, chips=.36, seed=43)), .55, .56,(1.08,1.,.90)),
     AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,

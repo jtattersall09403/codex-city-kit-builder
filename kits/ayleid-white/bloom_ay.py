@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 import bays
-from stock import BRONZE, WHITE, TRIM, WELK, SILT, DARK, LEAF, FOLIAGE, leaf, sweep, slab, unit
+from stock import FLOOD, BRONZE, WHITE, TRIM, WELK, SILT, DARK, LEAF, FOLIAGE, leaf, sweep, slab, unit
 from lite import cliff, climber
 from lite.mesh import Mesh
 
@@ -113,7 +113,7 @@ def screen(w=3.,high=6.35,door=False,stone=WHITE):
             m.solid((side*(w/2+r)/2,-.27,h/2),(w/2-r,.54,h))
         m.solid((0,-.27,(high+h*.7)/2),(w,.54,high-h*.7))
     else:
-        slab(m,DARK,-w/2,-.69,w/2,-.53,0,h,.01,.46)
+        slab(m,FLOOD,-w/2,-.69,w/2,-.53,0,h,.01,.226)
         m.solid((0,-.28,high/2),(w,.6,high))
         slab(m,TRIM,-w/2,-.59,w/2,.19,0,.25,.03,row=bays.band("script"))
     return m
@@ -131,11 +131,11 @@ def tree(w=3.,high=6.35,metal=BRONZE.mat):
             x=np.interp(z+dz,a[:10,2],a[:10,0])*side
             t=np.linspace(0,1,9)
             line=np.stack((x*(1-np.cos(t*pi/2)),.035*np.sin(t*pi)-.086,z+dz*np.sin(t*pi*.5)),1)
-            bead(m,line,.036,metal,tone=2.1,taper=1.-.46*t)
+            bead(m,line,.036,metal,tone=2.1,taper=1.-.46*t,n=5)
             for k in (4,6):
                 base=line[k]
                 tip=base+(side*.17,.026,.235)
-                folio(m,base,tip,(0,1,0),.039,.031,.014,metal,2.1,5)
+                folio(m,base,tip,(0,1,0),.039,.031,.014,metal,2.1,4)
     return m
 
 
@@ -181,13 +181,18 @@ def hanging(seed=0,w=3.,drop=2.4):
     front=bays.face(w=w,z0=-drop-.45,z1=0.)
     green=climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF,stem=TRIM,full=1.25,flower=.085,size=1.15)
     climber.spill(m,front,.02,w-.03,green,drop=drop,over=.31,seed=seed+55)
-    for i in range(8):
-        x=g.uniform(-w/2,w/2)
-        t=np.linspace(0,1,10)
-        long=drop*g.uniform(.35,1.47)
-        p=np.stack([x+.07*np.sin(t*8+i),.09+.15*(1-t)**5,-long*t+.03],1)
+    # Loose trailers project beyond the outer roll and turn back under it.
+    for i in range(3):
+        x=g.uniform(-w*.45,w*.45)
+        t=np.linspace(0,1,11)
+        long=drop*g.uniform(.35,1.23)
+        p=np.stack([x+.088*np.sin(t*8+i),.205+.14*(1-t)**5,-long*t+.03],1)
         p[0,1]=-.16
-        bays.root(m,p,g.uniform(.018,.065),.7,5)
+        bays.root(m,p,g.uniform(.012,.026),.92,5)
+        for a in range(3,10,2):
+            side=(-1)**a
+            tip=p[a]+(side*g.uniform(.04,.11),.04,-.151)
+            folio(m,p[a],tip,(0,1,0),.054,.019,.015,SILT,.93,n=3)
     return m
 
 
@@ -214,8 +219,8 @@ def moss(seed=0,span=pi/12,rows=10):
 def tendril(h=6.3,seed=2):
     m=Mesh()
     g=bays.rng(f"pier-root-{seed}")
-    for i in range(7):
-        a=g.uniform(.18,pi-.18)
+    for i in range(5):
+        a=g.uniform(.33,pi-.33)
         z=np.linspace(h,0,26)
         r=.33+.28*(z/h)**8+.25*(1-z/h)**8
         q=a+.24*np.sin(z*1.6+i)+z*.11
@@ -223,108 +228,145 @@ def tendril(h=6.3,seed=2):
         p=np.column_stack((xy,z))
         v=np.array([math.cos(a),math.sin(a),0])
         foot=p[-1]
-        bays.root(m,np.vstack((p,foot+v*.28,foot+v*g.uniform(.6,1.3)-(0,0,.03))),g.uniform(.026,.109),.64,6)
+        bays.root(m,np.vstack((p,foot+v*.28,foot+v*g.uniform(.6,1.3)-(0,0,.03))),g.uniform(.019,.047),.89,6)
+        for j in range(3,25,2):
+            lateral=np.array([.06*(-1)**j,.036,.021])
+            cliff.card(bays.m_cover(m),p[j]-lateral,p[j]+lateral,
+                       (g.uniform(-.08,.08),.05,-g.uniform(.11,.39)),
+                       "beard",col=1.37,bow=.036,N=(0,1,0))
     return m
 
 
-def witness(height=4.38,stone=WHITE,hand=1):
-    """Twin keepers, each looking down at a shard cradled between her hands.
-    Mirrored pleats gather under the leading arm and trail off at the hem."""
+def witness(height=4.38,stone=WHITE,hand=1,upper=False):
+    """Two stones on a common datum. The body is cut on the bias. The hood,
+    face, arms and crystal form one removable upper carving on the same pins."""
+    from scipy.interpolate import CubicSpline
     import works_ay as W
     m=Mesh()
+
+    def curve(rows,n):
+        return CubicSpline(np.linspace(0.,1.,len(rows)),rows)(np.linspace(0.,1.,n))
+
+    def finish():
+        return Mesh().add(m,scale=(.79,.84,height/4.38))
+
+    if upper:
+        # Hollow the eyes either side of a continuous bridge. The brow, cheek,
+        # chin and lip are changes of depth, never painted bands around the head.
+        z=np.array([3.47,3.491,3.519,3.548,3.568,3.584,3.598,3.612,3.638,3.655,
+                    3.669,3.686,3.71,3.739,3.758,3.771,3.791,3.812,3.838,3.875,
+                    3.935,4.,4.059,4.106,4.126])[:,None]
+        a=np.array([-pi,-2.33,-1.77,-1.31,-1.06,-.868,-.705,-.55,-.428,-.316,
+                    -.213,-.117,0.,.117,.213,.316,.428,.55,.705,.868,1.06,1.31,1.77,2.33,pi])[None]
+        shape=CubicSpline([3.47,3.509,3.574,3.724,3.83,3.978,4.074,4.126],
+                          [.032,.092,.135,.182,.187,.171,.113,.014])(z)
+        x=-shape*np.sin(a)
+        y=.096+shape*np.cos(a)+.043*np.exp(-((z-3.546)/.09)**2)
+        def relief(u,v,w,d):
+            return np.exp(-((abs(x)-u)/w)**2-((z-v)/d)**2)*np.maximum(0.,np.cos(a))
+        y+=.065*relief(0.,3.682,.034,.093)+.033*relief(.032,3.671,.022,.019)
+        y-=.028*relief(.083,3.778,.059,.045)
+        y+=.009*relief(.082,3.765,.051,.015)+.012*relief(.081,3.826,.071,.022)
+        y+=.018*relief(.103,3.715,.051,.033)
+        y+=.017*relief(.017,3.61,.048,.012)+.019*relief(0.,3.584,.058,.012)
+        y-=.009*relief(.019,3.598,.041,.008)
+        tone=.886-.22*relief(.071,3.772,.052,.011)-.19*relief(.015,3.598,.047,.008)
+        P=np.stack((x,y+.144*(z-3.71),z-.144*(y-.11)),2)
+        m.grid(stone,P,np.stack(np.broadcast_arrays(.5+a/8,z/4),2),tone,True)
+        for q in (-1,1):
+            # A fine raised edge traces the closed upper lid.
+            bead(m,curve([(q*.038,.277,3.744),(q*.071,.265,3.733),
+                          (q*.103,.238,3.742),(q*.137,.207,3.761)],7),
+                 .007,stone,tone=.82,taper=np.sin(np.linspace(.19,2.98,7)),n=5)
+            # French curve at the crown, rolled towards the chin on its return.
+            line=curve([[0.,.339,4.326],[q*.112,.352,4.295],[q*.213,.368,4.188],
+                        [q*.269,.367,4.028],[q*.267,.325,3.813],[q*.25,.277,3.651],
+                        [q*.305,.266,3.419],[q*.419,.218,3.211],[q*.472,.177,3.056]],23)
+            bead(m,line,.039,stone,taper=np.linspace(1.,1.22,len(line)),n=7,depth=1.39)
+            bead(m,line+(-q*.019,.039,-.018),.011,BRONZE.mat,n=5)
+            a=np.linspace(0,pi*.651,13)[None,:]
+            f=np.linspace(0,1,len(line))[:,None]
+            x=line[:,0:1]*(np.cos(a)+.545*np.sin(a))+.024*q*np.sin(a*11+3*f)*np.minimum(1.,f*4)
+            y=line[:,1:2]-.626*np.sin(a*.76)
+            z=line[:,2:]-.132*np.sin(a*.75)*(1.-f)
+            m.grid(stone,np.stack((x,y,z),2),np.stack(np.broadcast_arrays(a/5,f/2),2),
+                   .81+.088*np.sin(a*11+3*f),True,back=q<0)
+            # The wrist narrows, then the palm opens and twists under the gem.
+            rows=curve([[.324,.073,3.123,.109,.107],[.389,.133,2.881,.129,.111],
+                        [.449,.211,2.688,.114,.107],[.393,.382,2.651,.091,.094],
+                        [.275,.513,2.726,.064,.073],[.191,.557,2.776,.052,.052],
+                        [.135,.572,2.794,.069,.041],[.085,.574,2.815,.074,.027]],18)
+            path=rows[:,:3]*[q,1,1]
+            normal=unit(np.gradient(path,axis=0))
+            side=unit(np.cross(normal,[0.,0.,1.]))
+            up=unit(np.cross(normal,side))
+            a=np.linspace(0,2*pi,11)[None,:]
+            P=path[:,None,:]+side[:,None,:]*(rows[:,3:4]*np.cos(a))[...,None]
+            P+=up[:,None,:]*(rows[:,4:]*np.sin(a))[...,None]
+            m.grid(stone,P,np.stack(np.broadcast_arrays(a/20,rows[:,2:3]/4),2),.94,True)
+            # Fingers turn at two joints, each a different length. The thumbs
+            # curve back to the high facet while the little fingers pair below.
+            for i in range(4):
+                u=.626-.034*i
+                d=.004*i
+                path=curve([(q*.126,u-.009,2.797),(q*.082,u,2.819),
+                            (q*(.036+d),u+.013,2.849-d),(q*(.013+d),u+.024,2.884-d),
+                            (q*(.019+d),u+.021,2.914-i*.012)],7)
+                bead(m,path,.018-i*.0006,stone,(0,1,0),.96,[.96,1.,.91,.94,.84,.69,.09],n=6)
+            path=curve([(q*.184,.536,2.772),(q*.145,.505,2.813),(q*.099,.491,2.864),
+                        (q*.071,.499,2.907),(q*.062,.509,2.916)],9)
+            bead(m,path,.025,stone,taper=[1.08,1.24,1.19,1.,.92,.81,.77,.57,.12],n=6)
+        W.crystal(m,(0,.572,2.844),.312,.081,seed=9)
+        return finish()
+
     slab(m,stone,-.54,-.43,.54,.43,0,.23,.047,.83)
     m.lathe(stone,(0,0,.2),[(.514,0),(.501,.055),(.449,.12),(.002,.12)],20,.96,.82)
-
-    # The inner robe is cut on the bias under a high folded girdle.
-    t=np.array([0,.02,.06,.13,.23,.35,.43,.52,.58,.64,.67,.69,.70,.715,.73,.75,
-                .78,.80,.84,.87,.90,.93,.97,1.])[:,None]
-    a=np.linspace(0,2*pi,29)[None,:]
-    r=np.interp(t,[0,.16,.45,.60,.67,.74,.80,.879,.94,1],
-                [.448,.375,.324,.314,.268,.307,.39,.363,.161,.135])
-    phase=a*8+hand*(.91*np.sin(t*8)+1.2*t)
-    w=r+.056*np.cos(phase)*np.interp(t,[0,.68,.94],[1.,.61,.12])
-    x=w*np.cos(a)+.041*hand*np.sin(2*pi*t)
-    y=w*np.sin(a)*.83+.031*np.cos(t*pi)+.049*np.exp(-((t-.8)/.055)**2)
-    z=.298+t*3.34-.16*np.sin(a)**2*np.exp(-((t-.72)/.21)**2)
+    # Several fine, deep channels on the front gather at the girdle. Wider
+    # returns at the back let the carved tunic bear against the niche.
+    t=np.linspace(0,1,18)[:,None]
+    a=np.r_[np.linspace(-pi,-1.36,4)[:-1],np.linspace(-1.36,1.36,27),
+            np.linspace(1.36,pi,4)[1:]][None,:]
+    r=CubicSpline([0,.16,.45,.60,.67,.74,.80,.879,.94,1],
+                  [.448,.375,.324,.314,.268,.307,.39,.363,.161,.135])(t)
+    phase=a*13+hand*(1.74*np.sin(t*7)+1.7*t)
+    w=r+.056*np.cos(phase)*np.interp(t,[0,.59,.71,.94],[1.,.91,.51,.11])
+    x=-w*np.sin(a)+.035*hand*np.sin(2*pi*t)
+    y=w*np.cos(a)*.89+.023*np.cos(t*pi)+.038*np.exp(-((t-.8)/.055)**2)
+    z=.298+t*3.34-.16*np.cos(a)**2*np.exp(-((t-.72)/.21)**2)
     uv=np.stack(np.broadcast_arrays(a/(2*pi),z/4),2)
-    m.grid(stone,np.stack([x,y,z],2),uv,.827+.164*np.cos(phase),True)
-
-    # Carve the brow, eye sockets, bridge and lips in the face surface.
-    z,r,centre,nose,shade=np.array([
-        (3.485,.034,.143,0,.56),(3.52,.083,.137,0,.87),(3.58,.123,.115,.014,.94),
-        (3.602,.13,.11,.005,.61),(3.618,.134,.11,.016,.9),(3.65,.144,.105,.008,.81),
-        (3.667,.148,.105,.067,.7),(3.69,.155,.101,.064,.99),(3.74,.166,.098,.038,.88),
-        (3.79,.16,.091,.024,.64),(3.834,.176,.094,.008,.96),(3.944,.18,.086,0,.84),
-        (4.044,.142,.08,0,.65),(4.11,.017,.071,0,.49)]).T[:,:,None]
-    a=np.array([-pi,-2.1,-1.5,-1.07,-.77,-.48,-.26,-.12,0,.12,.26,.48,.77,1.07,1.5,2.1,pi])[None]
-    x=-r*np.sin(a)
-    y=centre+r*np.cos(a)+nose*np.exp(-(a/.19)**2)
-    face=np.stack((x,y,np.broadcast_to(z,x.shape)),2)
-    m.grid(stone,face,np.stack(np.broadcast_arrays(.5+a/7,z/4),2),
-           shade*(.82+.18*np.cos(a)),True)
-
+    m.grid(stone,np.stack([x,y,z],2),uv,.799+.174*np.cos(phase),True)
     for q in (-1,1):
-        bead(m,[(q*.025,.255,3.772),(q*.063,.243,3.756),(q*.103,.216,3.757),
-                (q*.139,.168,3.779)],.014,stone,taper=[.4,1.,.84,.24],n=5)
-        # A closed mantle reaches from the crown to the shoulders.
-        line=np.array([[0.,.321,4.32],[q*.17,.336,4.206],[q*.253,.332,4.046],
-                [q*.264,.322,3.82],[q*.248,.305,3.63],[q*.291,.276,3.43],
-                [q*.411,.217,3.21],[q*.476,.161,2.97]])
-        bead(m,line,.051,stone,taper=[.84,.94,1.,1.,1.,1.,1.12,.64],n=7,depth=1.26)
-        bead(m,line+(-q*.036,.024,-.023),.017,BRONZE.mat,n=5)
-        a=np.linspace(0,pi*.68,11)[None,:]
-        f=np.linspace(0,1,len(line))[:,None]
-        x=line[:,0:1]*(np.cos(a)+.61*np.sin(a))+.014*q*np.sin(a*13+2*f)*np.minimum(1.,f*5)
-        y=line[:,1:2]-.603*np.sin(a*.75)
-        z=line[:,2:]-.126*np.sin(a*.75)*(1.-f)
-        m.grid(stone,np.stack((x,y,z),2),np.stack(np.broadcast_arrays(a/5,f/2),2),
-               .78+.115*np.sin(a*13+2*f),True,back=q<0)
-        # Nested pectoral folds continue down beneath the crystal.
+        # Fine nested V folds wind over the sternum into the waistband.
         for i in range(3):
-            path=[(q*(.214+.058*i),.105,3.45-.06*i),(q*(.163+.059*i),.215,3.28-.06*i),
-                  (q*(.12+.063*i),.291,3.14-.06*i),(q*(.057+.051*i),.321,3.02-.07*i),
-                  (-q*.043,.275,2.749-.06*i)]
-            bead(m,path,.041,stone,taper=[.42,.76,1.,1.,.42],n=5)
-
-        # The ridged outer sleeve turns inwards as it reaches the hem.
-        rows=np.array([[.396,.14,.294,.15,3.345],[.523,.255,.29,.244,3.065],
-                       [.584,.304,.24,.377,2.816],[.591,.269,.215,.416,2.718],
-                       [.574,.254,.249,.404,2.547],[.542,.222,.316,.35,2.286],
-                       [.516,.216,.353,.246,1.967],[.439,.181,.159,.354,1.589],
-                       [.343,.24,.044,.369,1.215],[.240,.302,-.03,.387,.951],
-                       [.248,.272,.026,.391,.673],[.402,.163,.157,.411,.312]])
+            path=curve([(q*(.159+.071*i),.092,3.456-.083*i),
+                        (q*(.171+.065*i),.208,3.302-.087*i),
+                        (q*(.105+.061*i),.312,3.118-.107*i),
+                        (q*(.012+.056*i),.331,2.964-.127*i),
+                        (-q*.103,.247,2.774-.136*i)],9)
+            bead(m,path,.034,stone,taper=np.sin(np.linspace(.27,2.82,9)),n=5)
+        rows=curve([[.396,.14,.294,.15,3.345],[.524,.244,.292,.225,3.063],
+                    [.573,.281,.262,.349,2.804],[.577,.263,.205,.433,2.714],
+                    [.557,.23,.208,.407,2.505],[.529,.195,.275,.325,2.192],
+                    [.473,.184,.235,.308,1.842],[.371,.239,.089,.352,1.498],
+                    [.255,.321,-.055,.39,1.172],[.197,.359,-.126,.406,.911],
+                    [.251,.323,-.093,.411,.646],[.409,.189,.167,.409,.302]],23)
         xo,yo,xi,yi,z=rows.T[:,:,None]
         t=np.linspace(0,1,15)[None,:]
-        phase=6*pi*t+.7*np.sin(4*z)
-        d=.024*np.cos(phase)+.067*np.sin(pi*t)
-        x=q*(xo+(xi-xo)*t+.45*d)
-        y=yo+(yi-yo)*t+d
-        z=z-.111*np.sin(pi*t)*np.exp(-((z-2.64)/.38)**2)
+        phase=6*pi*t+1.47*np.sin(3.3*z)*np.sin(pi*t)
+        d=.029*np.cos(phase)+.059*np.sin(pi*t)
+        x=q*(xo+(xi-xo)*t+.43*d)
+        y=yo+(yi-yo)*t+d+.039*q*hand*np.exp(-((z-.907)/.348)**2)
+        z=z-.141*np.sin(pi*t)*np.exp(-((z-2.64)/.38)**2)
         m.grid(stone,np.stack((x,y,z),2),np.stack(np.broadcast_arrays(t*.16,z/4),2),
-               .806+.174*np.cos(phase),True,back=q>0)
-        # Roll the mantle edge behind the elbow and down the flank.
-        u=np.linspace(0,pi/2,8)[None,:]
+               .808+.165*np.cos(phase),True,back=q>0)
+        u=np.linspace(0,pi/2,7)[None,:]
         flank=np.stack((x[:,0:1]*np.cos(u),y[:,0:1]-.46*np.sin(u),
-                        np.broadcast_to(z[:,0:1],(len(z),8))),2)
+                        np.broadcast_to(z[:,0:1],(len(z),7))),2)
         m.grid(stone,flank,np.stack(np.broadcast_arrays(u/4,z[:,0:1]/4),2),.78,True,back=q<0)
-        for j in [0,-1]:
-            bead(m,np.stack((x[:,j],y[:,j],z[:,j]),1),.029,stone,n=5)
-
-        arm=[[q*.336,.024,3.151],[q*.398,.124,2.976],[q*.453,.213,2.673],
-             [q*.361,.386,2.668],[q*.221,.474,2.752],[q*.138,.519,2.786],
-             [q*.061,.517,2.811]]
-        bead(m,arm,.119,stone,(0,1,.4),.96,[1.,1.13,1.19,.98,.56,.54,.36],9)
-        # Four bent fingers cup the base. The thumb rests against the facet.
-        for i in range(4):
-            u=.618-.037*i
-            bead(m,[(q*.145,u-.025,2.781),(q*.084,u,2.805),(q*.034,u+.011,2.835),
-                    (q*(.016+.01*i),u,2.872)],.021,stone,taper=[1.,.92,.85,.51],n=5)
-        bead(m,[(q*.191,.464,2.765),(q*.146,.443,2.816),(q*.099,.452,2.87),
-                (q*.069,.481,2.902)],.033,stone,taper=[.92,1.,.76,.53],n=6)
-    W.crystal(m,(0,.526,2.835),.313,.079,seed=9)
+        bead(m,np.stack((x[:,-1],y[:,-1],z[:,-1]),1),.022,stone,n=5)
     m.solid((0,0,.13),(1.08,.86,.26))
     m.solid((0,0,2.14),(.78,.62,4.28))
-    return Mesh().add(m,scale=(.79,.84,height/4.38))
+    return finish()
 
 
 def vault(width=5.10,run=3.,rise=1.97,stone=WHITE):
@@ -339,12 +381,18 @@ def vault(width=5.10,run=3.,rise=1.97,stone=WHITE):
         m.grid(stone,P,np.stack(np.broadcast_arrays(t/2,y/4),2),.84,True,back=q==1)
         for edge in (-1,1):
             for j in range(5 if width>2 else 4):
-                u=np.linspace(0,pi/2,14 if width>2 else 10)
+                u=np.linspace(0,pi/2,16 if width>2 else 14)
                 k=(j/(4 if width>2 else 3))**1.42
-                v=edge*run*.5*(1.-k*np.sin(u))
+                v=edge*run*.5*(1.-k*np.sin(u)**1.72)
                 path=np.stack([q*width*.5*np.cos(u),v,
                     rise*(.81*np.sin(u)+.19*(1-np.cos(u)))-.16*np.cos(v*pi/run)**2*np.sin(u)-.04],1)
-                bead(m,path,.078 if j==0 else .044,stone,normal=(0,1,0),n=6,taper=1.32-.45*np.sin(u))
+                # The lower segment flares from inside the calyx, then opens
+                # continuously across the springing line of the side vault.
+                if width<=2:
+                    path[:,0]-=q*.315*np.cos(u)**4
+                    path[:,2]-=.451*np.cos(u)**6
+                bead(m,path,.081 if j==0 else .047,stone,normal=(0,1,0),n=6,
+                     taper=1.67-.79*np.sin(u))
                 if j==0:
                     bead(m,path-(0,0,.114),.037,TRIM,n=5)
     return m
@@ -356,19 +404,23 @@ def canopy(width=1.53,h=5.16,stone=WHITE):
     r=width*.5
     slab(m,stone,-r,-.34,r,-.243,0,h+.29,.028,.63)
     # Stepped intrados with a dark joint between the two lobes.
-    base=outline(h*.291,r-.178,h*.68,n=18)
+    # A continuous curve from jamb to crown, with a vertical tangent where
+    # it leaves the jamb. The paired fillets run the full length of the arch.
+    a=np.linspace(0,pi/2,22)
+    half=np.stack(((r-.178)*np.cos(a),0*a,h*(.67+.273*np.sin(a)+.028*(1-np.cos(a)))),1)
+    base=np.vstack((half,half[-2::-1]*(-1,1,1)))
     base=np.vstack(([base[0,0],0.,0.],base,[-base[0,0],0.,0.]))
-    for d,y,tone in [(-.015,.052,.96),(.016,.026,.81),(.079,.009,.89),(.142,-.014,1.)]:
+    for d,y,tone in [(-.024,.081,.96),(.021,.061,.79),(.079,.062,.97),(.142,.015,1.)]:
         edge=base.copy()
         edge[:,0]*=1.+d/(r-.178)
         edge[:,1]+=y
-        edge[:,2]+=d*np.maximum(edge[:,2]-h*.68,0)/(h*.291)
+        edge[:,2]+=d*np.maximum(edge[:,2]-h*.67,0)/(h*.301)
         bead(m,edge,.018 if d<.05 else .044,stone,tone=tone,n=6)
     arc=base[:,None,:]
     off=np.array([-.023,-.042,-.054,-.068,-.061,.028,.042,.081,.121,.186])[None,:]
-    y=np.array([-.255,-.184,-.089,.019,.054,.047,-.007,.039,.016,-.071])[None,:]
+    y=np.array([-.255,-.184,-.089,.019,.082,.075,-.007,.081,.027,-.071])[None,:]
     x=arc[...,0]*(1+off/(r-.178))
-    z=arc[...,2]+off*np.maximum(arc[...,2]-h*.68,0)/(h*.291)
+    z=arc[...,2]+off*np.maximum(arc[...,2]-h*.67,0)/(h*.301)
     P=np.stack((x,np.broadcast_to(y,x.shape),z),2)
     uv=np.stack((z/4,np.broadcast_to(y/4,x.shape)),2)
     tone=np.array([.43,.52,.64,.83,1.,.83,.53,.94,.81,.61])
@@ -413,11 +465,32 @@ def press(w=1.16,deep=.82,high=1.68):
     for k,z in enumerate((.008,.175,.341)):
         r=.426-.018*k
         m.lathe(WHITE,(0,0,z),[(r-.036,0),(r,.023),(r,.145),(r-.025,.168),(.001,.168)],28,[.53,.7,.78,.87,.69],.86)
-        for i in range(6):
-            a=np.arange(5)*(.033*math.sin(i+k))+i*1.047+.29*k
-            a[2]-=.049*math.cos(i*4.+k)
-            bead(m,np.stack((r*np.cos(a),r*.86*np.sin(a),np.linspace(.02,.154,5)+z),1),
-                 .007,DARK,(0,0,1),n=4)
+        g=bays.rng("screw"+str(k))
+        for i in range(k+1):
+            t=np.linspace(0,1,8)
+            a=g.uniform(-pi,pi)+t*g.uniform(-.27,.33)+g.uniform(-.03,.03,8)
+            path=np.stack([(r+.001)*np.cos(a),(r+.001)*.86*np.sin(a),
+                           z+.145-t*g.uniform(.05,.123)],1)
+            bead(m,path,.004,SILT,(0,0,1),n=4,taper=g.uniform(.69,1.42,8)*(1.-t*.89))
+    # The later repair plates cross the mortises and wrap onto the feet.
+    for q in (-1,1):
+        x=q*(w/2-.094)
+        for j in [-1,1]:
+            y=j*(deep*.5-.069)
+            craft.member(m,(x-.107,y,.145),(x+.107,y,.145),.056,.013,BRONZE,"strap",arris=.002)
+            for side in [-1,1]:
+                a=x+side*.074
+                craft.pin(m,(a,y,.139),(a,y,.158),.011,BRONZE,"bar",6)
+        for j in range(4):
+            x0=x+g.uniform(-.077,.074)
+            bead(m,[(x0,.108,.14),(x0+.006,.108,.21),
+                    (x0-.002,.108,.29),(x0+.002,.108,g.uniform(.32,.6))],
+                 .003,SILT,n=4,taper=[1.34,.86,.54,.07])
+    for rows in m.parts.values():
+        for pos,uv,c,norm in rows:
+            x,y,z=pos.transpose(2,0,1)
+            damp=np.clip(.94-z*3.85+.12*np.sin(66*x)+.17*np.sin(45*y),0,1)
+            c*=1.-damp[...,None]*np.array([.57,.51,.64])
     m.lathe(WHITE,(0,0,.508),[(.21,0),(.223,.027),(.212,.219),(.169,.238),(.001,.238)],18,.92)
     bead(m,[(0,0,.74),(0,0,high+.23)],.078,BRONZE.mat,n=16)
     a=np.linspace(0,pi*28,257)
@@ -447,18 +520,23 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     X,Z=np.broadcast_arrays(x,z)
     damp=.48+.23*np.sin(4*x+seed)+.154*np.sin(17*x)+.18*g.uniform(-1,1,len(x))
     wet=np.clip((.26+np.exp(-Z*11)+.43*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
-    m.grid(WHITE,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
+    m.grid(FLOOD,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
            .76-wet[...,None]*[.68,.575,.72],back=True)
+    from roots_ay import _wash
     for i in range(6):
-        a=g.uniform(-w/2+.16,w/2-.16)
-        size=g.uniform(.14,.51)
-        for j in range(11):
-            x=a+g.uniform(-.143,.143)
-            q=g.uniform(.014,.066)
-            length=size*g.uniform(.34,1.)
-            cliff.card(cover,(x-q,d+.066,h-.01),(x+q,d+.066,h-.01),
-                       (g.uniform(-.04,.04),.006,-length),'end' if j%3 else 'weed',
-                       N=(0,1,0),bow=.011,col=g.uniform(.62,1.18))
+        a=g.uniform(-w/2+.24,w/2-.24)
+        size=g.uniform(.13,.42)
+        _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
+              np.array([0.,-1.,0]),size*1.52,size)
+        for j in range(9):
+            x=a+g.uniform(-.14,.14)
+            q=g.uniform(.012,.061)
+            length=size*g.uniform(.11,1.)*(1-abs(x-a)*4)
+            cliff.card(cover,(x-q,d+.064,h),(x+q,d+.064,h),
+                       (g.uniform(-.04,.04),.012,-length),'beard',
+                       N=(0,1,0),bow=.016,col=1.35)
+            cliff.card(cover,(x-q,d+.063,h+.006),(x+q,d+.063,h+.006),
+                       (0,-length,.002),'moss',N=(0,0,1),col=1.28)
     m.solid((0,(d-.22)/2,h/2-.047),(w,d+.29,h+.094))
     return m
 
@@ -577,11 +655,11 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
             for k in range(3):
                 arch=outline(.43+.104*k,half+.082*k,level,.104+.021*k,8)
                 arch[:,1]*=np.sin(np.linspace(0,pi,len(arch)))**.33
-                bead(m,arch+(x,0,0),(.04,.078,.03)[k],stone,tone=(.67,.94,.83)[k])
+                bead(m,arch+(x,0,0),(.04,.078,.03)[k],stone,tone=(.67,.94,.83)[k],n=4)
             for d in (-1,0,1):
                 folio(m,(x,.108,level+.035),(x+d*.192,.13,level+.48-abs(d)*.127),
-                      (0,1,0),.078,.073,.039,stone,n=5)
-        t=np.linspace(0,pi/2,22)
+                      (0,1,0),.078,.073,.039,stone,n=4)
+        t=np.linspace(0,pi/2,18)
         path=np.stack((q*1.38*np.cos(t),.15-.16*(1-np.sin(t))**6,high-2.27+2.16*np.sin(t)),1)
         bead(m,path,.113,stone)
         bead(m,path+(0,.052,-.155),.056,TRIM)
@@ -597,13 +675,26 @@ def overgrowth(seed=0,w=3.,high=6.35):
     for j in range(26):
         x=g.uniform(-.96,.96)
         z=g.uniform(.25,4.44-.54*abs(x))
-        _rosette(green,g,np.array((x,-.46,z)),g.uniform(.22,.61))
-    for j in range(18+seed*3):
-        x=g.uniform(-w/2,w/2)
-        _rosette(green,g,np.array((x,g.uniform(-.4,.17),high+.034)),g.uniform(.24,.56+seed*.27))
+        _rosette(green,g,np.array((x,-.515,z)),g.uniform(.31,.73))
+        a=np.linspace(0,1,9)
+        path=np.stack((x+.117*np.sin(6*a+j),-.53+.039*np.sin(pi*a),
+                       z+(min(4.43-z,.68))*a),1)
+        bays.root(m,path,.018,.62,5)
     for j in range(11):
         x=g.choice([-1,1])*g.uniform(.78,1.39)
         _rosette(green,g,np.array((x,g.uniform(.07,.63),.544)),g.uniform(.11,.55))
+    return m
+
+
+def parapet(seed=0,w=3.,high=6.35):
+    """A high row of wet fern roots, separable from the understorey."""
+    from roots_ay import _rosette
+    m=Mesh()
+    green=bays.m_cover(m)
+    g=bays.rng(f"parapet{seed}")
+    for j in range(18+seed*3):
+        x=g.uniform(-w/2,w/2)
+        _rosette(green,g,np.array((x,g.uniform(-.4,.17),high+.034)),g.uniform(.24,.56+seed*.27))
     return m
 
 
@@ -611,6 +702,14 @@ def throat(w=2.58,h=4.24,seed=7):
     """The ribs turn down behind the proscenium and step into the passage."""
     m=Mesh()
     slab(m,WHITE,-1.48,-.41,1.48,0,h-.03,h+1.32,.04,.66,under=True)
+    # A solid web fills the haunches between the crown and the wall.
+    inner=outline(.32*(h-.23),w/2,.68*(h-.23))
+    for a,b in zip(inner,inner[1:]):
+        bays.toward(m,WHITE,[a,b,(b[0],0,h),(a[0],0,h)],(0,1,h),.66)
+        bays.toward(m,TRIM,[a,b,b-(0,.41,0),a-(0,.41,0)],(0,0,1.4),.71)
+    for q in (-1,1):
+        x0,x1=sorted((q*w/2,q*1.51))
+        slab(m,WHITE,x0,-.42,x1,.038,0,h,.019,.73)
     lancet(m,w,h-.23,.057,r=.085)
     for side in (-1,1):
         for i in range(3):
