@@ -183,6 +183,18 @@ def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
         K.card(m, [[c+d*x*size*1.4-np.array([0, 0, (y-.16)*size])+w*y for x in (-.5, 0, .5)] for y in (0., .5, 1.)], PAPERS["fox"], col=g.uniform(.85, 1.05))
 
 
+def weed(m, p, o, seed=0):
+    """Weed and root hair hanging wet off stone from one joint: strands of all lengths, no two alike."""
+    g = np.random.default_rng(seed)
+    p, o = np.asarray(p, float), np.asarray(o, float)
+    s = np.array([o[1], -o[0], 0.])
+    for i in range(5):
+        x, l, w = g.normal(0, .16), g.uniform(.14, .62), g.uniform(.05, .11)
+        q = p+s*x+o*(.012+.012*i)-[0, 0, abs(x)*.35]
+        cliff.card(m, q-s*w, q+s*w, -np.array([0, 0, l])+s*g.normal(0, .06), "beard", col=np.array((.46, .56, .30))*g.uniform(.7, 1.2), N=o+[0, 0, .4], bow=.03)
+    F.limb(m, [p+s*.1*k+o*.02-[0, 0, .03*abs(k)] for k in (-2, -1, 0, 1, 2)], [.008, .02, .026, .02, .008], W, "beam0", 5, (.62, .66, .42), tip=False)
+
+
 def hang(m, kind, at, a=0.):
     """What a player can take down where it hangs is a small model of its own (items.json): the mesh keeps the place of its hook, and rec.py stands the piece there."""
     m.__dict__.setdefault("hang", []).append((kind, tuple(map(float, at)), float(a)))
@@ -453,7 +465,7 @@ def sherds(m, at, r=.6, n=14, seed=0, col=(.95, .8, .72)):
         x, y = K.out(b), K.side(b)
         s = int(g.integers(5, 8))
         R = [k*g.uniform(.65, 1.1) for _ in range(s)]
-        bend = lambda q: np.array([0, 0, flip*(k*.30-2.2*float(q @ y)**2/max(k, .05))+(k*.12 if flip < 0 else 0)])
+        bend = lambda q: np.array([0, 0, flip*(k*.16-1.1*float(q @ y)**2/max(k, .05))+(k*.12 if flip < 0 else 0)])
         E = [x*c*math.cos(j*TAU/s)+y*c*math.sin(j*TAU/s) for j, c in enumerate(R)]
         U = [p+q+bend(q)+[0, 0, .014] for q in E]
         D = [p+q*.97+bend(q) for q in E]
@@ -483,9 +495,7 @@ def withy_hood(m, at, r=.95, z=2.0, top=3.4, seed=0):
         K.cover_ring(m, at+[0, 0, h], q+.012, .026, None, (.85, .7, .55), "beam0")
     K.cover_ring(m, at+[0, 0, prof[-1][1]], prof[-1][0], .04, None, .9)
     g = np.random.default_rng(seed)
-    for i in range(26):                                     # stakes that stick out under the rim
-        a = i*TAU/26+g.normal(0, .05)
-        F.limb(m, [at+K.out(a)*(r*.80+.02)+[0, 0, z+.28], at+K.out(a)*(r*.99+.015)+[0, 0, z+.01], at+K.out(a)*(r*1.01)+[0, 0, z-g.uniform(.02, .06)]], [.014, .013, .010], W, "beam1", 4, (.9, .75, .6), tip=False)
+    K.cover_ring(m, at+[0, 0, z-.02], r+.015, .036, None, (.8, .62, .46), "beam1")      # its rim is bound over, thick as a wrist
     for i in range(4):
         a = i*TAU/4+.5
         craft.rope(m, [at+K.out(a)*r*.98+[0, 0, z+.04], at+K.out(a)*r*.55+[0, 0, top]], .014, S, sides=4, tail=False)

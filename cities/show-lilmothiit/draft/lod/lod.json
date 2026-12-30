@@ -2,22 +2,32 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeClan.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeClan_lod_0.nif",
-  "triangles": 3708
+  "triangles": 4134
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeBack.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeBack_lod_0.nif",
-  "triangles": 2498
+  "triangles": 2570
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeFallen.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeFallen_lod_0.nif",
-  "triangles": 2118
+  "triangles": 2902
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeSunk.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeSunk_lod_0.nif",
-  "triangles": 1807
+  "triangles": 1943
+ },
+ {
+  "model": "Argonia\\LilmothiitDen\\ARGLmDomeKitB.nif",
+  "lod": "Argonia\\LilmothiitDen\\ARGLmDomeKitB_lod_0.nif",
+  "triangles": 1156
+ },
+ {
+  "model": "Argonia\\LilmothiitDen\\ARGLmDomeKitC.nif",
+  "lod": "Argonia\\LilmothiitDen\\ARGLmDomeKitC_lod_0.nif",
+  "triangles": 1117
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmRidgeRun.nif",
@@ -82,7 +92,7 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeGate.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeGate_lod_0.nif",
-  "triangles": 1979
+  "triangles": 2213
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmHillPoles.nif",
@@ -147,7 +157,7 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmBrokenPit.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmBrokenPit_lod_0.nif",
-  "triangles": 2020
+  "triangles": 1740
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmShellFall.nif",
@@ -182,17 +192,17 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeShell0.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeShell0_lod_0.nif",
-  "triangles": 1755
+  "triangles": 1881
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeShell1.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeShell1_lod_0.nif",
-  "triangles": 1632
+  "triangles": 1688
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmShellShoulder.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmShellShoulder_lod_0.nif",
-  "triangles": 25
+  "triangles": 26
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmStoneDome.nif",
@@ -237,27 +247,27 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmLampPole0.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmLampPole0_lod_0.nif",
-  "triangles": 58
+  "triangles": 70
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmLampPole1.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmLampPole1_lod_0.nif",
-  "triangles": 58
+  "triangles": 70
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmLampPole2.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmLampPole2_lod_0.nif",
-  "triangles": 58
+  "triangles": 70
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmLampPole3.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmLampPole3_lod_0.nif",
-  "triangles": 58
+  "triangles": 70
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmLampPole4.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmLampPole4_lod_0.nif",
-  "triangles": 58
+  "triangles": 72
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmSkinRacks.nif",
@@ -277,7 +287,7 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmHalfFront.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmHalfFront_lod_0.nif",
-  "triangles": 598
+  "triangles": 612
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmShoreSward0.nif",
@@ -302,7 +312,7 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeHollow.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeHollow_lod_0.nif",
-  "triangles": 756
+  "triangles": 1003
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmBoneHill.nif",
@@ -317,12 +327,12 @@
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmBoneScars.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmBoneScars_lod_0.nif",
-  "triangles": 941
+  "triangles": 1835
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeBone.nif",
   "lod": "Argonia\\LilmothiitDen\\ARGLmDomeBone_lod_0.nif",
-  "triangles": 591
+  "triangles": 835
  },
  {
   "model": "Argonia\\LilmothiitDen\\ARGLmMarshSward0.nif",

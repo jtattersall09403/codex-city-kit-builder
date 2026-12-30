@@ -239,6 +239,12 @@ def hall():
         q = (X[i]+X[i+1])/2
         d = X[i+1]-X[i]
         m.solid(q+[0, 0, .5], (np.hypot(*d[:2])+.05, .08, 1.0), math.atan2(d[1], d[0]))
+    for i in range(1, N-1):                                 # half logs set against the ramp's face, a rail pegged along their heads
+        q = X[i]-c.dir(a0-i*6.3/N)*.02
+        lo = max(.0, X[i][2]-1.02)
+        if X[i][2]-lo > .3:
+            F.limb(m, [[q[0], q[1], lo-.05], [q[0], q[1], X[i][2]-.02]], [.085, .07], W, "beam1", 6, .82)
+    F.limb(m, [p-[0, 0, .09] for p in X[:-1]], .075, W, "beam0", 7, .88)
     R.here("RampRail", m, (0, 0, 3.))
     m = Mesh()                                              # what holds the hill up: great bent poles to a ring at the crown, two rings of withies, roots
     for i in range(9):
@@ -377,6 +383,9 @@ def hall():
         o = sick.dir(t)
         M_.sheet(m, [p-o*.60+[0, 0, 2.08], p+o*.28+[0, 0, 2.10], p+o*.30+[0, 0, .42], p-o*.46+[0, 0, .50]], (1.5, 1.42, 1.25), .06, i, 6, 7, .3)
     K.painting(m, sick, .60, .8, 1.6, .55, "tally")
+    CASE = []
+    for i, t in enumerate((2.96, 1.60, 4.33)):              # cases of clay between the beds, with what was given
+        CASE += K.clay_case(m, sick.at+sick.dir(t)*(sick.rz(.4)-.22), t+math.pi, .62, .32, .80, i)
     K.roots(m, sick, 10, 4, (.4, 1.2))
     p = sick.at+[.35, -.1, 0]                               # a cold brazier of clay on three feet
     m.lathe("LmGoods", p, [(.10, .34), (.30, .42), (.36, .56), (.33, .58), (.27, .48), (.01, .44)], 14, np.array([.7, .85, 1., .9, .4, .3]))
@@ -390,6 +399,7 @@ def hall():
     R.here("SoftSick", soft, sick.at)
     R.fill("k-niche", NK, [("small pots of dye, dried to a cake", "dye|crock"), ("bowls", "bowl|bowl"), ("a kettle", "kettle"), ("roots", "root|garlic")], WHO)
     R.fill("s-niche", NQ, [("a doll, tucked in", "doll"), ("a bottle and a beaker", "bottle|beaker"), ("herbs", "herb|nightshade"), ("a turtle of wood", "doll turtle")], "free")
+    R.fill("case", CASE, [("bowls", "bowl|bowl"), ("bottles, most of them empty", "bottle|bottle"), ("a mortar and a bottle", "mortar|bottle|beaker"), ("linen and a beaker", "beaker|bowl"), ("a dish and herbs", "dish|herb"), ("small bottles in a row", "bottle|beaker|bottle")], WHO)
     R.top("bench-l", B1[1][0], B1[1][1], (.8, .30, .5))
     R.top("bench-r", B2[1][0], B2[1][1], (.8, .30, .5))
     R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan|flute", "full"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book|book|chart|book", "full")]

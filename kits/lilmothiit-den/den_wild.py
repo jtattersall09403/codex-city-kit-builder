@@ -34,7 +34,11 @@ def backbone(m, run, t0=.04, t1=.96, step=.82, seed=0, ribs=True):
         o, s = K.out(a), K.side(a)
         c = p+[0, 0, h-.10]
         k = g.uniform(.9, 1.1)
-        craft.turned(m, c-o*step*.40, o, [(0, .19*k), (.05, .235*k), (.16, .19*k), (step*.5, .165*k), (step*.66, .19*k), (step*.76, .235*k), (step*.80, .20*k)], B, "all", 9, OLD)
+        craft.turned(m, c-o*step*.40, o, [(0, .12*k), (.015, .20*k), (.05, .245*k), (.10, .235*k), (.17, .18*k), (step*.45, .150*k), (step*.60, .170*k), (step*.70, .225*k), (step*.77, .245*k), (step*.80, .21*k), (step*.81, .12*k)], B, "all", 11, OLD)
+        d = np.array([0, 0, -1.])                           # the keel that hangs from it, hooked back, and a knuckle to each side where the next one bears
+        F.limb(m, [c+d*.12-o*.10, c+d*.26-o*.02, c+d*.36+o*.10, c+d*.38+o*.22], [.075, .060, .042, .012], B, "all", 6, np.array(OLD)*.95, tip=False)
+        for q in (-1, 1):
+            F.limb(m, [c+s*q*.10-o*.22+d*.08, c+s*q*.22-o*.36+d*.13, c+s*q*.20-o*.50+d*.12], [.06, .055, .022], B, "all", 6, np.array(OLD)*.9, tip=False)
         for q in (-1, 1):                                   # a wing to each side, and the spur below that a tall head meets
             F.limb(m, [c+s*q*.12, c+s*q*.34+[0, 0, .05], c+s*q*.52-[0, 0, .03]], [.10, .075, .03], B, "all", 6, np.array(OLD)*.95, tip=False)
             if ribs:
@@ -43,7 +47,11 @@ def backbone(m, run, t0=.04, t1=.96, step=.82, seed=0, ribs=True):
                 P = [p+s*-x+[0, 0, z] for x, z in half]
                 P = [v+o*(.05*math.sin(j*.6)) for j, v in enumerate(P)]
                 cut = 8 if g.random() > .16 else 5
-                F.limb(m, P[:cut], np.array([.085, .09, .085, .08, .072, .065, .055, .035])[:cut], B, "all", 6, np.linspace(1., .72, 8)[:cut, None]*OLD)
+                F.limb(m, P[:cut], np.array([.135, .105, .100, .098, .092, .085, .078, .070])[:cut]*g.uniform(.9, 1.12), B, "all", 8, np.linspace(1., .66, 8)[:cut, None]*OLD)
+                if cut == 8:                                # earth has settled round its foot
+                    from den_green import boulder
+                    for j in range(3):
+                        boulder(m, P[-1]+s*-q*.05+o*(j-1)*.16+[0, 0, .02], g.uniform(.10, .19), i*7+j, .8, (.66, .50, .36), .0)
 
 
 def plate(m, at, a, size="mid", seed=0, sunk=.5, lean=0.):
@@ -88,6 +96,14 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=
     G += (F.noise3(G, seed, .9, 3)*.10)[..., None]*o
     k = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ o
     m.grid(EARTH, G, np.stack(np.broadcast_arrays(X[None]*long/8, Y[:, None]*high/3), -1), np.interp(np.abs(X), [0, .8, 1.], [.62, .72, .5])[None, :, None]*np.ones(G.shape), True, back=bool(k < 0))
+    from den_green import boulder, sward
+    rim = [f(-1., y) for y in np.linspace(0, 1, 7)]+[f(x, 1.) for x in np.linspace(-.9, .9, 13)]+[f(1., y) for y in np.linspace(1, 0, 7)]
+    from den_room import CLAY
+    F.limb(m, [p-o*.03+[0, 0, .02]+g.normal(0, .05, 3) for p in rim], .10+.05*np.sin(np.arange(27)*1.9), CLAY[EARTH], "all", 6, (.55, .52, .38), tip=False)      # torn turf all round it, thick as a leg
+    sward(m, [p-o*g.uniform(-.05, .30)+s*g.normal(0, .16) for p in rim for _ in range(3)], seed+60, "grass", (.2, .5))
+    for i in range(26):                                     # and what slid lies in a fan below
+        x = g.uniform(-1.05, 1.05)
+        boulder(m, f(x, 0.)+o*g.uniform(-.1, 1.1)+[0, 0, -.04], g.uniform(.09, .27), i+seed*9, .65, (.70, .52, .38), .15)
     for i in range(13):                                     # sods and roots over its upper lip
         x = -1+2*(i+.5)/13
         p = f(x, 1.)+o*.16+up*.10

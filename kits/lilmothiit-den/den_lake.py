@@ -268,13 +268,13 @@ def hoop_skin(m, at, a, r=.42, kind="hide", seed=0, tall=1.25):
     i = int(g.integers(4))
     X, Y = np.linspace(-1, 1, 5), np.linspace(-1, 1, 5)
     tone = np.array((1., .92, .80))*g.uniform(.75, 1.15)
-    Q = np.array([[at+s*x*r*.80+up*y*r*tall*.80+o*.03*(1-x*x)*(1-y*y)*(1+.4*g.normal()) for x in X] for y in Y])
+    Q = np.array([[at+s*x*r*.90+up*y*r*tall*.90+o*(.05*(1-x*x)*(1-y*y)*(1+.4*g.normal())+.018*math.cos(x*5+y*3+seed)*max(abs(x), abs(y))) for x in X] for y in Y])
     for k in (1, -1):
         m.grid(CLOTH, Q+o*.004*k, [[((i+.5+.49*x)/4, 1-c[1]-(c[3]-c[1])*(.5-.49*y)) for x in X] for y in Y], tone, True, back=bool((np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0) == (k > 0)))
-    for j in range(10):                                     # its lacing
-        t = j*math.tau/10+.3
+    for j in range(16):                                     # its lacing
+        t = j*math.tau/16+.2
         d = s*math.cos(t)*r+up*math.sin(t)*r*tall
-        F.limb(m, [at+d, at+d*.72], .005, S, "rope", 3, 1., tip=False)
+        F.limb(m, [at+d, at+d*(.62 if j % 2 else .70)+o*.02], .006, S, "rope", 3, 1., tip=False)
     craft.rope(m, [at+up*r*tall, at+up*(r*tall+.22)], .007, S, sides=3, tail=False)
 
 

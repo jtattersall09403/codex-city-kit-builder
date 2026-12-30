@@ -89,7 +89,7 @@
  ],
  "bounds": {
   "lo": [
-   -16.387,
+   -16.41,
    -21.3,
    -0.246
   ],
@@ -413,6 +413,159 @@
    "top": 0.0
   },
   {
+   "id": "case-0",
+   "role": "top",
+   "position": [
+    -15.878,
+    5.128,
+    0.452,
+    -1.7524
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-1",
+   "role": "top",
+   "position": [
+    -15.878,
+    5.128,
+    0.788,
+    -1.7524
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-2",
+   "role": "top",
+   "position": [
+    -15.878,
+    5.128,
+    1.172,
+    -1.7524
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-3",
+   "role": "top",
+   "position": [
+    -13.085,
+    7.525,
+    0.452,
+    -3.1124
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-4",
+   "role": "top",
+   "position": [
+    -13.085,
+    7.525,
+    0.788,
+    -3.1124
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-5",
+   "role": "top",
+   "position": [
+    -13.085,
+    7.525,
+    1.172,
+    -3.1124
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-6",
+   "role": "top",
+   "position": [
+    -14.092,
+    1.885,
+    0.452,
+    -0.3824
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-7",
+   "role": "top",
+   "position": [
+    -14.092,
+    1.885,
+    0.788,
+    -0.3824
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.30400000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "case-8",
+   "role": "top",
+   "position": [
+    -14.092,
+    1.885,
+    1.172,
+    -0.3824
+   ],
+   "extent": [
+    0.42,
+    0.26,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
    "id": "bench-l",
    "role": "top",
    "position": [
@@ -549,7 +702,7 @@
    "top": 0.0
   },
   {
-   "id": "basket-11",
+   "id": "basket-20",
    "role": "store",
    "position": [
     11.297,
@@ -565,7 +718,7 @@
    "built": false
   },
   {
-   "id": "basket-12",
+   "id": "basket-21",
    "role": "store",
    "position": [
     10.788,
@@ -581,7 +734,7 @@
    "built": false
   },
   {
-   "id": "sack-13",
+   "id": "sack-22",
    "role": "store",
    "position": [
     15.538,
@@ -597,7 +750,7 @@
    "built": false
   },
   {
-   "id": "stack-14",
+   "id": "stack-23",
    "role": "store",
    "position": [
     16.181,
@@ -613,7 +766,7 @@
    "built": false
   },
   {
-   "id": "jar-15",
+   "id": "jar-24",
    "role": "store",
    "position": [
     12.65,
@@ -629,7 +782,7 @@
    "built": false
   },
   {
-   "id": "basket-16",
+   "id": "basket-25",
    "role": "store",
    "position": [
     10.508,
@@ -661,7 +814,7 @@
    "built": false
   },
   {
-   "id": "basket-18",
+   "id": "basket-27",
    "role": "store",
    "position": [
     13.461,
@@ -677,7 +830,7 @@
    "built": false
   },
   {
-   "id": "crate-19",
+   "id": "crate-28",
    "role": "store",
    "position": [
     13.944,
@@ -693,7 +846,7 @@
    "built": false
   },
   {
-   "id": "basket-20",
+   "id": "basket-29",
    "role": "store",
    "position": [
     14.82,
@@ -709,7 +862,7 @@
    "built": false
   },
   {
-   "id": "basket-21",
+   "id": "basket-30",
    "role": "store",
    "position": [
     16.268,
@@ -725,7 +878,7 @@
    "built": false
   },
   {
-   "id": "chest-24",
+   "id": "chest-33",
    "role": "store",
    "position": [
     2.053,
@@ -758,7 +911,7 @@
    "top": 0.0
   },
   {
-   "id": "jar-28",
+   "id": "jar-37",
    "role": "store",
    "position": [
     -10.388,
@@ -774,7 +927,7 @@
    "built": false
   },
   {
-   "id": "washstand-29",
+   "id": "washstand-38",
    "role": "store",
    "position": [
     -10.879,
@@ -790,7 +943,7 @@
    "built": false
   },
   {
-   "id": "basket-30",
+   "id": "basket-39",
    "role": "store",
    "position": [
     -10.289,
@@ -806,7 +959,7 @@
    "built": false
   },
   {
-   "id": "basket-31",
+   "id": "basket-40",
    "role": "store",
    "position": [
     -12.657,
@@ -822,7 +975,7 @@
    "built": false
   },
   {
-   "id": "foot-32",
+   "id": "foot-41",
    "role": "store",
    "position": [
     -10.749,
@@ -838,7 +991,7 @@
    "built": false
   },
   {
-   "id": "crate-35",
+   "id": "crate-44",
    "role": "store",
    "position": [
     0.399,
@@ -854,7 +1007,7 @@
    "built": false
   },
   {
-   "id": "basket-36",
+   "id": "basket-45",
    "role": "store",
    "position": [
     3.82,
@@ -870,7 +1023,7 @@
    "built": false
   },
   {
-   "id": "basket-37",
+   "id": "basket-46",
    "role": "store",
    "position": [
     12.21,
@@ -886,7 +1039,7 @@
    "built": false
   },
   {
-   "id": "basket-38",
+   "id": "basket-47",
    "role": "store",
    "position": [
     13.908,
@@ -902,7 +1055,7 @@
    "built": false
   },
   {
-   "id": "basket-39",
+   "id": "basket-48",
    "role": "store",
    "position": [
     -12.953,
@@ -2160,10 +2313,10 @@
   }
  ],
  "cost": {
-  "triangles": 127143,
+  "triangles": 133587,
   "draws": 143,
   "placed": 59,
   "models": 26,
-  "solids": 1039
+  "solids": 1042
  }
 }

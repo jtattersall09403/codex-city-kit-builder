@@ -43,6 +43,11 @@ def turf(m, T, f, away, tint, e=.02, flat=False):
     cliff.lay(m, "turf", P, T[..., 0]*.9, T[..., 1]*.9+T[..., 0]*.07, np.clip(tint(P, n), 0, 1.6), n)
 
 
+def CLAY_T():
+    from den_room import CLAY
+    return CLAY[EARTH]
+
+
 def tufts(m, P, N, seed, tall=(.18, .5), cells=("tuft", "tuft", "tuft", "fern", "fern2"), col=1.):
     """Grass and fern standing on turf, two crossed cards each."""
     g = np.random.default_rng(seed)
@@ -81,7 +86,7 @@ class Hump:
         r = np.where(v >= self.L-1e-9, 0., self.r_at(a, z))
         P = self.at+np.stack([r*np.cos(a), r*np.sin(a), z], -1)
         k = noise = F.noise3(P, self.seed, 2.6, 3)*np.clip(r/1.2, 0, 1)
-        sod = ((v/.58+.35*np.sin(a*3+self.seed)+.2*np.sin(a*7)) % 1-.5)*.13*np.clip(r/1.2, 0, 1)*ease(v, .1, .5)      # sods laid in courses, each lip over the last
+        sod = ((v/.58+.35*np.sin(a*3+self.seed)+.2*np.sin(a*7)) % 1-.5)*.21*np.clip(r/1.2, 0, 1)*ease(v, .1, .5)      # sods laid in courses, each lip over the last
         k = k-sod/.13
         return P+np.stack([.13*k*np.cos(a), .13*k*np.sin(a), .10*noise], -1)
 
@@ -119,10 +124,10 @@ class Hump:
         if self.ruin:
             a, w = self.ruin
             g = np.random.default_rng(self.seed)
-            n = 26
+            n = 44
             t = np.linspace(0, TAU, n, endpoint=False)
             c = np.array([a*self.R, self.L*.52])
-            ring = c+np.stack([np.cos(t)*w*self.R*g.uniform(.86, 1.1, n), np.sin(t)*self.L*.40*g.uniform(.86, 1.1, n)], -1)
+            ring = c+np.stack([np.cos(t)*w*self.R*(1+.10*np.sin(t*3+1)+g.uniform(-.13, .08, n)), np.sin(t)*self.L*.40*(1+.12*np.sin(t*5)+g.uniform(-.15, .08, n))], -1)
             hole = Polygon(ring).buffer(.12).buffer(-.12)
             cuts.append(hole)
             start = (a+math.pi)*self.R
@@ -144,6 +149,17 @@ class Hump:
             B = self.at+self.dir(a)*far+np.array([-math.sin(a), math.cos(a), 0])*s[:, :1]*.985+np.array([0, 0, 1.])*s[:, 1:]
             F.loft(m, EARTH, A, B, 4., (.62, .60, .56), 2, away=(A.mean(0)+B.mean(0))/2-[0, 0, .3])
             from den_room import CLAY
+            from den_green import boulder
+            o_, s_ = self.dir(a), np.array([-math.sin(a), math.cos(a), 0.])
+            F.limb(m, B+o_*.10, .062, W, "beam1", 6, (.95, .88, .78), tip=False)      # the frame that the door shuts against
+            w_ = np.ptp(s[:, 0])
+            X = np.array([[self.at+o_*(far-.05+d)+s_*x*w_/2*(1.+.10*d)+[0, 0, self.sink+.035-.03*d*d+.012*math.sin(x*5+d*3)] for x in np.linspace(-1, 1, 7)] for d in np.linspace(0, 1.35, 5)])
+            m.grid("LmFloor", X, X[..., :2]/4, np.linspace(.6, .95, 5)[:, None, None]*np.ones(X.shape), True, back=bool(np.cross(X[0, 1]-X[0, 0], X[1, 0]-X[0, 0])[2] < 0))      # trodden earth from the door to the sill
+            for k_ in (1, -1):                              # sods stacked behind each cheek
+                for j_ in range(1, 7):
+                    p_ = A[j_] if k_ > 0 else A[len(A)-1-j_]
+                    out_ = F.unit((p_-A.mean(0))*[1, 1, 0])
+                    boulder(m, p_-o_*.20+out_*.16, .24-.012*j_, j_*3+k_+7, .8, (.52, .50, .34), .95)
             F.limb(m, A-self.dir(a)*.03, .085+.03*np.sin(np.arange(len(A))*1.9), CLAY[EARTH], "all", 6, (.60, .58, .44), tip=False)       # the edge is a roll of sod, as thick as an arm
             c = A.mean(0)
             for i in (*range(1, 4), *range(len(A)-5, len(A)-2)):      # grass leans over it down both cheeks
@@ -166,6 +182,22 @@ class Hump:
             k = P[:, 2]-self.at[2] < .5
             sward(m, P[k], self.seed+2, "fern", None, n[k]*.5)
             sward(m, P[~k], self.seed+3, "mixed", (.18, .46), n[~k])
+        g = np.random.default_rng(self.seed+31)
+        keep = region.buffer(-.10)
+        v = .42
+        while v < self.L*.60:                               # the sods were laid in courses: each course's lip hangs over the one below, with earth in the joint
+            u = start+g.uniform(0, .5)
+            while u < start+R2-.5:
+                w_ = g.uniform(.34, .62)
+                y = v+.10*math.sin(u*1.1+self.seed)+g.normal(0, .03)
+                if g.random() < .74 and keep.contains(shapely.Point(u, y)) and keep.contains(shapely.Point(u+w_, y)):
+                    p, q = self.f(u, y), self.f(u+w_, y+g.normal(0, .03))
+                    n_ = self.away(p)
+                    cliff.card(m, p+n_*.055, q+n_*.055, F.unit(np.array([0, 0, -1.])+n_*.10)*g.uniform(.13, .30), row="fringe", slide=g.uniform(0, 6), bow=.05, col=np.array((1.25, 1.15, .85))*g.uniform(.75, 1.1), N=n_+[0, 0, .5])
+                    if g.random() < .30:
+                        F.limb(m, [p+n_*.02-[0, 0, .03], (p+q)/2+n_*.035-[0, 0, .05], q+n_*.02-[0, 0, .03]], [.015, .035, .015], CLAY_T(), "all", 5, (.62, .56, .46), tip=False)
+                u += w_*g.uniform(.9, 1.3)
+            v += g.uniform(.50, .66)
         g = np.random.default_rng(self.seed+21)
         for i in range(creep):                              # roots have crept down over the sods
             u, v = g.uniform(start, start+R2), self.L*g.uniform(.35, .6)
@@ -182,11 +214,11 @@ class Hump:
             from den_fit import cliff_stone
             u = start+.3
             while u < start+R2-.3:
-                k = g.uniform(.16, .34)
-                if all(abs(math.remainder(u/self.R-b, TAU)*self.R) > w/2+.75 for b, w, _ in self.mouths) and g.random() > .18:
+                k = g.uniform(.22, .44)
+                if all(abs(math.remainder(u/self.R-b, TAU)*self.R) > w/2+.75 for b, w, _ in self.mouths) and g.random() > .10:
                     q = self.f(u, .02)
                     cliff_stone(m, q-[0, 0, .05+.3*k*0]+self.away(q)*[.06, .06, 0], k, int(u*100) % 997)
-                u += k*2.1
+                u += k*1.75
         if solid:
             self._solid(m)
         return m
@@ -214,7 +246,7 @@ class Hump:
         R, L = self.R, self.L
         T = F.tiles(box(0, -.2, TAU*R, L).difference(unary_union([shapely.affinity.translate(hole.buffer(-.05), k*TAU*R) for k in (-1, 0, 1)])), np.linspace(0, TAU*R, 19), np.linspace(-.2, L, 7))
         inner = lambda u, v: self.at+(self.f(u, v)-self.at)*np.array([.88, .88, .86])
-        F.skin(m, EARTH, T, inner, lambda P, u, v: np.stack([u/4, v/4], -1), lambda P: -self.away(P), lambda P, n: np.clip(np.full(P.shape, .62)*(.55+.45*ease(P[..., 2]-self.at[2], 0, 1.2))[..., None], 0, 1))
+        F.skin(m, EARTH, T, inner, lambda P, u, v: np.stack([u/4, v/4], -1), lambda P: -self.away(P), lambda P, n: np.clip(np.full(P.shape, .95)*(.6+.4*ease(P[..., 2]-self.at[2], 0, 1.2))[..., None], 0, 1))
         F.disc(m, EARTH, self.at+[0, 0, .05+self.sink], .0, R*.95, 4., 18, (.62, .58, .52), lift=lambda x, y: self.at[2]+self.sink+.05+.35*np.exp(-((x-self.at[0])**2+(y-self.at[1])**2)/(R*R*.2))*(.7+.4*F.noise3(np.stack([x, y, 0*x], -1), 5, 1.3)))
         a0, w = self.ruin
         for i in range(9):                                  # ribs, most still standing, two snapped
@@ -305,14 +337,11 @@ def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., 
         m.grid(LEAF, G, UV, np.clip(np.broadcast_to(c, G.shape), 0, 1.2), True, back=q < 0)
     for i in range(ropes):                                  # the net: cords from the crown, each with a stone at its end
         b = i*TAU/ropes+.4+g.normal(0, .08)
-        if any(abs(math.remainder(b-q[0], TAU))*h.R < q[1]/2+.7 for q in h.mouths):
+        if any(abs(math.remainder(b-q[0], TAU))*h.R < q[1]/2+1.2 for q in h.mouths):
             continue
         P = [top((b+.10*math.sin(t*5+i))*h.R, L*(.985-(.985-low+.09)*t))+h.away(top(b*h.R, L*.6))*.13 for t in np.linspace(0, 1, 9)]
         craft.rope(m, P, .016, S, sides=4, tail=False)
-        from den_green import boulder
-        boulder(m, P[-1]-[0, 0, .09], .10, i+seed, .9, moss=.2)
-        craft.bind(m, P[-1]-[0, 0, .05], (0, 0, 1.), .075, 3, S, rope=.010, sides=6)
-    for q in (low+.10, low+.30):
+    for q in (low+.24, low+.38):
         P = [top(b*h.R, L*q)+h.away(top(b*h.R, L*q))*.15 for b in np.linspace(0, TAU, 25)]
         craft.rope(m, P, .014, S, sides=4, tail=False)
     if tail:

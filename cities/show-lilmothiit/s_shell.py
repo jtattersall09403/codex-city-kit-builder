@@ -64,10 +64,12 @@ def outside(s):
     O_, I_ = pt(re(lo), 1.34, -.2), pt(re(li), .92, 0.)
     O_ += np.stack([.05*np.sin(np.arange(n)*1.7), .05*np.sin(np.arange(n)*2.3), .06*np.sin(np.arange(n)*1.3)], -1)
     F.loft(m, SHELL, O_, I_, 3., (.95, .92, .86), 1, away=K.out(a)*30+[0, 0, 2.])
+    for z_, r_ in ((3.42, .86), (3.72, .92)):               # the throat of its mouth, a thick wreath of shell and root
+        K.cover_ring(m, (0, 0, z_), r_, .17, M_.CLAY[SHELL], (.85, .80, .70), "all")
     for L_, r_ in ((O_, .13), (I_, .10)):                    # both edges crumbled round, no seam between face and skin
         F.limb(m, L_-K.out(a)*.05, r_*(1+.35*np.sin(np.arange(n)*2.1)), M_.CLAY[SHELL], "all", 6, (.92, .88, .80), tip=False)
-    M_.jar_mouths(m, c, [t for t in np.arange(-.2, 3.6, .20)], 1.25, .21, 3, .26)
-    M_.jar_mouths(m, c, [t for t in np.arange(0., 3.4, .23)], .55, .20, 8, .24)
+    M_.jar_mouths(m, c, [t for t in np.arange(.22, 2.95, .20)], 1.25, .21, 3, .26)
+    M_.jar_mouths(m, c, [t for t in np.arange(.22, 2.95, .23)], .55, .20, 8, .24)
     K.jar(m, K.out(1.4)*2.1, .8, .26, 0, 4, state="smashed")
     K.jar(m, K.out(.7)*2.0, .7, .24, 1, 6, state="smashed")
     K.jar(m, K.out(2.2)*2.2, .85, .28, 1, 7)
@@ -151,7 +153,7 @@ def outside(s):
     s.put("LakeDoor", Q.door(seed=1), q, H)
     s.slot("shell/cut", "ShoredDoor", "LakeDoor", q, H, 2.14, "a square door that somebody cut and shored in a hurry")
     m = Mesh()
-    T.Bank([(x-4.2, y-1.9, gz(x, y)-.2), (x, y-1.55, gz(x, y)-.2), (x+4.2, y-1.9, gz(x, y)-.2)], 3.6, 2.9, 55, ends=(2., 2.)).build(m, sheet=SHELL, plants=0)
+    T.Bank([(x-4.2, y-2.35, gz(x, y)-.2), (x, y-2.15, gz(x, y)-.2), (x+4.2, y-2.35, gz(x, y)-.2)], 3.6, 2.9, 55, ends=(2., 2.)).build(m, sheet=SHELL, plants=0)
     s.put("ShellShoulder", moved(m, (CX*0, 0, 0)), o, 0., "building")
     g = np.random.default_rng(3)
     for i in range(40):

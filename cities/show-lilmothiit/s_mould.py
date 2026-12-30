@@ -95,6 +95,11 @@ def outside(s):
         size = "high" if k > .86 else "mid" if k > .5 else "low"
         m = Mesh()
         N.plate(m, (0, 0, 0), 0., size, i, .9)
+        h_ = N.PLATES[size]
+        for j in range(9):                                  # the earth it broke, heaped about its root and grown over
+            t_ = j*math.tau/9+i
+            E_.boulder(m, (.30*h_*math.cos(t_)*.62, .14*h_*math.sin(t_), .34+.05*math.sin(j*2)), .10+.035*h_*(1+.4*math.sin(j*3+i)), i*11+j, .7, (.58, .50, .36), .85)
+        E_.sward(m, [(.27*h_*math.cos(t_)*.75, .17*h_*math.sin(t_), .36) for t_ in np.arange(8)*math.tau/8+i], i+50, "grass", (.25, .6))
         s.put(f"BackPlate{i}", m, p-o*[1, 1, 0]*0+o+[0, 0, 3.1*k*.42+.15], math.atan2(d[1], d[0])+(.12 if i % 2 else -.1))
     e = r.P[int(r.n*.985)]
     a = math.atan2(*(r.T[-1][[1, 0]]))
@@ -223,6 +228,7 @@ def halls():
         r.build(m)
         if k == "Bone":
             N.backbone(m, r, .05, .95, .84, 4)
+            K.run_roots(m, r, 44, 3)
             g = np.random.default_rng(6)
             for i, t in enumerate((.10, .22, .37, .52, .66, .83)):      # charms and teeth from rib to rib, a lamp's niche, bones and boughs on the floor
                 p, a, w, h = r.at(t)

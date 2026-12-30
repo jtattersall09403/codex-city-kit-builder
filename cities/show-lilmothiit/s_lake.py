@@ -315,7 +315,14 @@ def tavern():
     d.gate(math.pi, "two", h=2.0, reach=DR-.3)
     A = [K.shelf(d, .95, 3.85, 1.5), K.shelf(d, 2.1, 3.85, 1.5), K.shelf(d, 5.35, 3.65, 1.5)]
     m = Mesh()
+    from shapely.geometry import box as box_
+    a_, z_ = 2.665, 2.12-d.at[2]      # where the stair goes through its rim the old stone was taken down
+    v_ = float(np.interp(z_, d.z_, d.v_))
+    d.cuts.append((box_(d.R*(a_-.285), v_, d.R*(a_+.285), d.v_[-1]+1), a_, None))
     d.build(m)
+    for i in range(9):                                      # its broken edge, dressed by nobody
+        b = a_-.27+.54*i/8
+        E_.boulder(m, d.at+d.dir(b)*(d.rz(z_-.06)+.05)+[0, 0, z_-.10-.03*(i % 2)], .15+.03*(i % 3), i+40, .6, (.72, .72, .66), .3)
     from lite import cover
     T_ = np.linspace(0, math.tau, 13)
     z1 = d.at[2]+float(np.interp(-2.45, -d.r_[:-3], d.z_[:-3]))
@@ -340,7 +347,7 @@ def tavern():
         cover.mat_over(m, [(*a, FL-.1), (*b, FL-.1), (*b, z1-.05), (*a, z1-.05)], S, fringe=0., hem=False, thick=.02, col=.62, seed=i, out=(-a[0], -a[1], 0))
         F.limb(m, [(*a*.97, z1), (*a*.97, FL-.05)], .045, G, "beam0", 6, .75)
     M_.carved_band(m, d, 3.95, .55, None, None, 0, .06)
-    M_.carved_band(m, d, 4.58, .34, None, None, 1, .04)
+    M_.carved_band(m, d, 4.52, .30, None, None, 1, .04)
     M_.lips(m, d, .07, STONE, 1.0)
     g = np.random.default_rng(8)
     for i in range(46):                                     # moss and lime down the walls, weed at the lake's line
@@ -350,7 +357,7 @@ def tavern():
             continue
         p = d.at+d.dir(t)*(d.rz(z)-.03)+[0, 0, z]
         q = d.side(t)*g.uniform(.2, .42)
-        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.35, .9)]), "beard", col=(.42, .52, .30), N=-d.dir(t)+[0, 0, .4], bow=.03)
+        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.35, .9)]), "beard", col=(.42, .52, .30), N=-d.dir(t)+[0, 0, .4], bow=.03) if i % 3 == 0 else M_.weed(m, p, -d.dir(t), i)
     # the old hearth, an island now, with what swimmers leave on it
     hq = np.array([-1.15, -1.75, 0.])
     for j, (r_, z0, z1) in enumerate(((1.02, d.at[2]-.05, -.30), (.92, -.30, .20))):
@@ -502,13 +509,17 @@ def half():
         z = g.uniform(1.9, 2.7)
         p = c.at+c.dir(t)*(c.rz(z)-.04)+[0, 0, z]
         q = c.side(t)*g.uniform(.15, .32)
-        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.2, .5)]), "beard", col=(.42, .52, .30), N=-c.dir(t)+[0, 0, .4], bow=.03)
+        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.2, .5)]), "beard", col=(.42, .52, .30), N=-c.dir(t)+[0, 0, .4], bow=.03) if i % 3 == 0 else M_.weed(m, p, -c.dir(t), i)
     B_ = []
     for i, (t, z, w_) in enumerate(((.42, 1.62, 1.35), (1.15, 1.62, 1.35), (2.02, 1.62, 1.35), (2.75, 1.62, 1.35))):
         r = math.sqrt(c.rz(z)**2-(w_/2)**2)-.03
         p = c.dir(t)*r
         s_ = c.side(t)*w_/2
         B_.append(Q.board_shelf(m, (p-s_)[:2], (p+s_)[:2], z, .30, i))
+    for i, (t, w_) in enumerate(((.42, 1.2), (1.15, 1.25), (2.02, 1.25), (2.75, 1.2))):      # and a second board over each
+        r = math.sqrt(c.rz(2.26)**2-(w_/2)**2)-.03
+        p, s_ = c.dir(t)*r, c.side(t)*w_/2
+        B_.append(Q.board_shelf(m, (p-s_)[:2], (p+s_)[:2], 2.26, .24, i+4))
     R.put("HalfRoom", m, big="room")
     soft = Mesh()
     M_.mats(soft, [(.5, .1, .05, 2.3, 1.1), (-1.9, 1.2, 1.0, 1.7, 1.0), (1.9, 1.9, 2.0, 1.5, .9)], 3)
@@ -524,9 +535,12 @@ def half():
     from lite import wares
     F.limb(m, [(-2.9, 1.5, 2.95), (0, 1.55, 3.05), (2.9, 1.5, 2.95)], .045, G, "beam0", 6, .9)
     for i, (x, y, k) in enumerate(((-2.7, .32, "eel"), (-1.85, .33, "hide"), (-1.0, .34, "eel"), (1.5, .34, "hide"), (2.35, .33, "eel"), (-2.0, 1.5, "hide"), (-.9, 1.52, "eel"), (.2, 1.53, "hide"), (1.3, 1.52, "hide"), (2.1, 1.5, "eel"))):
-        Q.hoop_skin(m, (x, y, 2.10+.07*(i % 3) if y < 1 else 2.42+.05*(i % 3)), -H+.15*math.sin(i*3), .30+.05*(i % 3), k, i, 1.2)
+        Q.hoop_skin(m, (x, y, 2.17+.03*(i % 3) if y < 1 else 2.42+.05*(i % 3)), -H+.15*math.sin(i*3), .28+.04*(i % 3), k, i, 1.2)
     L = [K.lantern(m, (.55, .35, 2.66), .4, .15), K.lantern(m, (-1.5, 2.2, 3.05), .4, .15)]
     craft.rope(m, [(-1.5, 2.2, 3.4), (-1.5, 2.2, 3.05)], .009, S, sides=4, tail=False)
+    for x, y, z, top in [(x, y, (2.17+.03*(i % 3) if y < 1 else 2.42+.05*(i % 3))+(.28+.04*(i % 3))*1.2, 2.66 if y < 1 else 2.99) for i, (x, y) in enumerate(((-2.7, .32), (-1.85, .33), (-1.0, .34), (1.5, .34), (2.35, .33), (-2.0, 1.5), (-.9, 1.52), (.2, 1.53), (1.3, 1.52), (2.1, 1.5)))]:
+        if top > z+.05:
+            craft.rope(m, [(x, y, top), (x, y, z)], .008, S, sides=3, tail=False)      # each hoop's own cord to the pole
     R.put("HalfFit", m)
     for i, p in enumerate(L):
         R.lamp(f"lamp-{i+1}", p)
@@ -545,7 +559,7 @@ def half():
     st((1.57, "household chest", "his money", "chest"), (.80, "wide basket", "claws"), (2.42, "deep basket", "eel skins in salt"), (.12, "store barrel", "tanning bark"), (.42, "small crate", "salt"), (2.80, "tied sack", "salt"), (2.02, "small lidded basket", "teeth, sorted"), (1.15, "small wide basket", "horn"), (3.05, "tall jar on a foot", "oil"))
     k = next(i for i, q in enumerate(X) if q["id"] == "chest")
     X[k] = box("chest", "household chest", "stock", 3, "his money and the best skins; he wears the key", HIDE, fills="chest")
-    R.fill("board", B_, [("hides, folded", "crocodile pelt|gwar hide|leather|netch leather", "full"), ("boots and straps", "boot|leather strips|boot|basket", "full"), ("jars of salt and wax", "crock|wax|glazed pot|crock|bottle", "full"), ("scale by the handful", "bowl|chitin plate|slaughterfish scales|pot", "full")], HIDE)
+    R.fill("board", B_, [("hides, folded", "crocodile pelt|gwar hide|leather|netch leather", "full"), ("boots and straps", "boot|leather strips|boot|basket", "full"), ("jars of salt and wax", "crock|wax|glazed pot|crock|bottle", "full"), ("scale by the handful", "bowl|chitin plate|slaughterfish scales|pot", "full"), ("pots of dye and fat", "pot|crock|glazed pot|pot", "full"), ("oil and brine", "bottle|crock|bottle|glazed pot", "full"), ("more pots", "glazed pot|pot|crock|bowl", "full"), ("what nobody has asked for in years", "crock|basket|bottle|pot", "full")], HIDE)
     for i, (t, r, p_, w_) in enumerate(((.60, 3.2, "deep basket", "horn and claw"), (.98, 3.35, "wide jar", "fat, for the leather"), (2.22, 3.35, "tall jar", "brine"), (2.60, 3.2, "wide basket", "tails"))):
         R.by(c, t, r, t+H, p_, w_, HIDE)
     X += [it("stool", "stool", "seat", "his own", HIDE, at="counter", side="left", gap=.15), it("rug", "rush rug", "dressing", "where hides are thrown down", HIDE, at="counter", side="front", gap=.25),

@@ -175,7 +175,7 @@ def rib(m, at, a, w, h, seed=0, t=.12, col=.9, ties=True, broken=False, grow=.0)
             craft.bent(m, q, t, t*.85, W, "beam0" if k == 1 else "beam1", up=out(a), arris=.014, col=col, seed=seed+k)
     if ties and not broken:
         for x in (-.16, .16):                               # where the two poles lie side by side they are bound twice
-            craft.turns(m, at+s*x+[0, 0, h-.135], s, t*1.25, t*1.25, 4, .011, S, up=(0, 0, 1), col=(.85, .62, .42))
+            craft.bind(m, at+s*x+[0, 0, h-.125], s, t*.74, 6, S, rope=.012, sides=9, col=(.85, .62, .42))
     for k in (-1, 1):
         cliff_stone(m, at+s*k*(w/2-.03)-[0, 0, .06], t*1.25, seed+k+5)
 
@@ -263,10 +263,10 @@ def lantern(m, at, h=.42, r=.15):
     """A paper lamp on bent canes, hung by a cord from `at`, its flame hidden. Returns where the light is."""
     at = np.asarray(at, float)
     prof = [(.05, -h-.08), (r*.86, -h*.86-.08), (r, -h*.5-.08), (r*.82, -h*.16-.08), (.05, -.08)]
-    A = np.linspace(0, TAU, 9)
+    A = np.linspace(0, TAU, 13)
     G = np.array([[(at[0]+q*math.cos(a), at[1]+q*math.sin(a), at[2]+z) for a in A] for q, z in prof])
-    m.grid(PANE, G, np.stack(np.meshgrid(np.linspace(0, 2, 9), np.linspace(0, .6, 5)), -1), 1., True)
-    for i in range(0, 8, 2):
+    m.grid(PANE, G, np.stack(np.meshgrid(np.linspace(0, 2, 13), np.linspace(0, .6, 5)), -1), 1., True)
+    for i in range(0, 12, 2):
         F.limb(m, G[:, i]*1.0+(G[:, i]-[at[0], at[1], 0])*[.03, .03, 0], .007, W, "beam1", 4, .8, tip=False)
     craft.rope(m, [at, at-[0, 0, .1]], .008, S, sides=4, tail=False)
     return at-[0, 0, h*.5+.08]
@@ -358,6 +358,38 @@ def cloth_panel(m, c, a, z, w, h, row="orange", seed=0):
     m.add(wares.cloth([p-s*w/2, p+s*w/2, q+s*w/2*.97, q-s*w/2*.97], dyes(), row, sag=.03, hem="raw", seed=seed))
 
 
+def run_roots(m, r, n=20, seed=0):
+    """Roots down the walls of a passage: out of the roof's shoulder, over the earth between what holds it up."""
+    g = np.random.default_rng(seed+5)
+    for i in range(n):
+        p, a, w, h = r.at(g.uniform(.05, .95))
+        k, o, s = (1 if i % 2 else -1), out(a), side(a)
+        A = F.arch(2*w, h, 25)
+        A = A[12:] if k > 0 else A[:13][::-1]
+        P, d = [], 0.
+        for j in range(1, int(g.integers(5, 11))):
+            d += g.normal(0, .07)
+            x, z = A[j]
+            P.append(p+s*-x*.985+o*d+[0, 0, z-.02])
+        if len(P) > 2:
+            F.limb(m, P, np.linspace(g.uniform(.022, .05), .007, len(P)), W, "beam0", 5, np.array([.95, .82, .66])*g.uniform(.75, 1.05), tip=False)
+
+
+def clay_case(m, at, a, w=.78, d=.34, h=.82, seed=0):
+    """A small case of clay and lath against a wall: two shelves and a top, its corners rubbed round. Returns its shelves for Room.top: (middle, turn it backs to, (wide, deep, high))."""
+    at, o, s = np.asarray(at, float), out(a), side(a)
+    C = CLAY_L
+    for k in (-1, 0, 1):
+        craft.member(m, at+s*k*(w/2-.04)-o*0+[0, 0, -.04], at+s*k*(w/2-.04)+[0, 0, h-.03], .085 if k else .05, d, C, "all", up=o, col=.95, seed=seed+k+1, arris=.022) if k else None
+    got = []
+    for i, z in enumerate((.08, h*.52, h)):
+        craft.member(m, at-s*w/2+[0, 0, z-.03], at+s*w/2+[0, 0, z-.03], d+(.05 if i == 2 else 0), .075, C, "all", up=(0, 0, 1), col=1.05 if i == 2 else .9, seed=seed+i+4, arris=.026)
+        got.append((at+[0, 0, z+.012], a+math.pi, (w-.2, d-.06, h*.38 if i < 2 else .4)))
+    craft.member(m, at-o*(d/2-.02)-s*w*.45+[0, 0, h*.5], at-o*(d/2-.02)+s*w*.45+[0, 0, h*.5], .04, h-.1, C, "all", up=o, col=.6, arris=0.)
+    m.solid(at+[0, 0, h/2], (d, w, h), a)
+    return got
+
+
 def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
     """Roots come through a dug roof and feel their way down its wall: thick where they enter, lying on the earth all the way, forked, each end pressed into it."""
     g = np.random.default_rng(seed+9)
@@ -376,7 +408,8 @@ def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
             d = .7*d+g.normal(0, .32)
             q = max(.35, float(np.interp(v, c.v_, c.r_)))
             u, v, length = u+t*math.sin(d)*c.R/q, v-t*math.cos(d*.8), length-t
-        if len(P) > 2:
+        if len(P) > 4:
+            P[0] = P[0]-F.unit(P[0]-(c.at+[0, 0, c.H*.4]))*-.10     # and it comes out of the earth
             P[-1] = P[-1]+F.unit(P[-1]-(c.at+[0, 0, c.H*.4]))*(r+.03)      # its end goes back into the earth
             F.limb(m, P, np.linspace(r, r*.22, len(P)), W, "beam0", 6 if r > .03 else 5, col*k, tip=False)
         return P
@@ -385,7 +418,7 @@ def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
         r, k, ln = g.uniform(.030, .062), g.uniform(.75, 1.05), g.uniform(*long)*1.25
         P = crawl(a*c.R, v, ln, r, k, 0)
         for q in range(2):                                  # and forks off it
-            crawl(a*c.R+g.normal(0, .12)*c.R/max(.4, c.rz(float(np.interp(v, c.v_, c.z_)))), v-g.uniform(.15, .5), ln*g.uniform(.4, .7), r*.55, k, 1)
+            len(P) > 4 and crawl(a*c.R+g.normal(0, .12)*c.R/max(.4, c.rz(float(np.interp(v, c.v_, c.z_)))), v-g.uniform(.15, .5), ln*g.uniform(.4, .7), r*.55, k, 1)
 
 
 # ---------------------------------------------------------------- furniture the fox-folk alone have
@@ -431,6 +464,12 @@ def nest(m, at, a=0., long=1.15, wide=.95, seed=0, pillow=True):
     m.grid(LIME, G, np.stack(np.broadcast_arrays(np.linspace(0, 1, 19)[None], np.arange(5)[:, None]*.05), -1), np.array([r[3] for r in rows])[:, None, None]*np.ones(G.shape)*(.86, .80, .72), True, back=True)
     if not pillow:                                          # reed strewn under the pallet
         cover.mat_over(m, [at+d*x*long*.40+s*y*wide*.36+[0, 0, .015] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], S, fringe=.2, hem=False, thick=.012, seed=seed)
+    if pillow and long < 1.6:                               # withies woven round stakes on the kerb, so that no child rolls out
+        for j, z in enumerate((.26, .305, .35)):
+            F.limb(m, [at+p*(1+.012*math.sin(i*math.pi+j*math.pi))+[0, 0, z+.012*math.sin(i*2.1+j+seed)] for i, p in enumerate(e(1.10, 1.13))], .021, W, "beam1", 5, np.array([.95, .80, .60])*(1-.08*j), tip=False)
+        for i in range(0, 18, 2):
+            p = at+e(1.10, 1.13)[i]
+            F.limb(m, [p+[0, 0, .18], p+[0, 0, .40+.02*math.sin(i)]], [.017, .012], W, "beam1", 5, (1., .86, .66))
     if pillow:
         K = np.linspace(-1, 1, 5)
         G = np.array([[at+d*x*long*.46+s*y*wide*.46*math.sqrt(max(0, 1.03-x*x*.75))+[0, 0, .13+.05*(1-x*x)*(1-y*y)+.012*g.normal()] for y in K] for x in np.linspace(-1, 1, 6)])
@@ -558,6 +597,7 @@ def jar(m, at, h=.8, r=.26, ware=0, seed=0, lid=False, state="whole", sunk=0., l
 
 
 CLAY_ = craft.Stock(EARTH, dict(all=(0., 1.)), 4., "all")
+CLAY_L = craft.Stock(LIME, dict(all=(0., 1.), end=(0., 1.)), 2., "all")
 
 
 def neck_jars(m, c, turns, z=.5, seed=0, deep=.34):
