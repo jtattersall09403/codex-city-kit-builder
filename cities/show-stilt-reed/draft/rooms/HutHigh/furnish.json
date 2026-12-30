@@ -20,20 +20,18 @@
   "ARGSrdDHutHighFeather1Cords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
   "ARGSrdDHutHighFeather2": "dressing, part of the building: hackwing feathers, one bunch for each storm 13, tied, sewn or pegged where it is",
   "ARGSrdDHutHighFeather2Cords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighSpears": "dressing, part of the building: the guards' spears 15, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighShield0": "dressing, part of the building: a hide shield with a face on it 16, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighShield1": "dressing, part of the building: a hide shield with a face on it 17, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighShield2": "dressing, part of the building: a hide shield with a face on it 18, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighDrum": "dressing, part of the building: the drum that wakes the lower hut 19, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighGame": "dressing, part of the building: a game of bone men, left in the middle 20, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighBags0": "dressing, part of the building: each guard's own things over his bed 21, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighBags1": "dressing, part of the building: each guard's own things over his bed 22, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighBlankA": "dressing, part of the building: a blanket 23, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighBlankB": "dressing, part of the building: a blanket, folded 24, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighBow": "dressing, part of the building: a willow bow 26, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighStake": "dressing, part of the building: a stake he is carving, and the shavings 27, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighSnails": "dressing, part of the building: snails 28, tied, sewn or pegged where it is",
-  "ARGSrdDHutHighMat": "dressing, part of the building: a mat at the door 29, tied, sewn or pegged where it is"
+  "ARGSrdDHutHighShield0": "dressing, part of the building: a face painted on hide, its hoop sewn to the wall 15, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighShield1": "dressing, part of the building: a face painted on hide, its hoop sewn to the wall 16, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighShield2": "dressing, part of the building: a face painted on hide, its hoop sewn to the wall 17, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighGame": "dressing, part of the building: a game of bone men, left in the middle 18, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighBags0": "dressing, part of the building: each guard's own things over his bed 19, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd0": "dressing, part of the building: gourd 0, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighBags1": "dressing, part of the building: each guard's own things over his bed 20, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighBlankA": "dressing, part of the building: a blanket 21, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighStake": "dressing, part of the building: a stake he is carving, and the shavings 22, tied, sewn or pegged where it is",
+  "ARGSrdDHutHighMat": "dressing, part of the building: a mat at the door 23, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -110,6 +108,49 @@
     0.0,
     3.2796
    ]
+  },
+  {
+   "id": "snails-goods",
+   "role": "goods",
+   "put": {
+    "on": "snails"
+   },
+   "goods": "kitchen",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:0009B3"
+   ],
+   "why": "snails for the watch"
+  },
+  {
+   "id": "drum-goods",
+   "role": "goods",
+   "put": {
+    "on": "drum"
+   },
+   "goods": "household",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0DABA9"
+   ],
+   "why": "the drum that wakes the lower hut"
+  },
+  {
+   "id": "spears-goods",
+   "role": "goods",
+   "put": {
+    "on": "spears"
+   },
+   "goods": "tools",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:1C1C5F",
+    "King of the Murkmire.esp:1AD5D1"
+   ],
+   "why": "a guard's bone spear, and a pot"
   }
  ],
  "left_free": [

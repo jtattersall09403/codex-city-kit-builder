@@ -8,16 +8,18 @@
   "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 1, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 2, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomPoints": "dressing, part of the building: arrowheads of black glass sewn to a red cloth 3, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomKnives": "dressing, part of the building: knives of black glass, made fast 4, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 5, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomApron": "dressing, part of the building: a leather apron 6, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 7, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, its hammer, and chips 9, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomMat": "dressing, part of the building: a mat 10, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 11, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 13, tied, sewn or pegged where it is"
+  "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, and chips 7, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomMat": "dressing, part of the building: a mat 8, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 9, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 11, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -222,6 +224,52 @@
     4.712
    ],
    "form": "ware:ReedPallet"
+  },
+  {
+   "id": "knives-goods",
+   "role": "goods",
+   "put": {
+    "on": "knives"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0139A6",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
+   ],
+   "why": "a knife of black glass, and the stone it came from"
+  },
+  {
+   "id": "offerings-goods",
+   "role": "goods",
+   "put": {
+    "on": "offerings"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:06BC04"
+   ],
+   "why": "a cup and a tooth for the mine"
+  },
+  {
+   "id": "on-shelfs-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfs"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2014"
+   ],
+   "why": "clay cups"
   }
  ],
  "left_free": [

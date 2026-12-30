@@ -210,6 +210,54 @@
     1.0
    ],
    "built": false
+  },
+  {
+   "id": "rubber",
+   "role": "top",
+   "position": [
+    -0.55,
+    1.95,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.9,
+    0.4,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "sap",
+   "role": "top",
+   "position": [
+    0.72,
+    -0.42,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "boots",
+   "role": "top",
+   "position": [
+    -1.42,
+    1.62,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.8,
+    0.5,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [
@@ -727,112 +775,52 @@
    "what": "HutLow: its cords 14"
   },
   {
-   "id": "stilt-reed/ec6ec07e5040d1d4",
-   "mesh": "ARGSrdDHutLowCoat0",
+   "id": "stilt-reed/8e895e50fba62bc1",
+   "mesh": "ARGSrdDHutLowSheet0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.8379,
-    2.3022,
-    1.72
+    -0.7571,
+    2.3301,
+    1.78
    ],
-   "yaw": 0.349066,
+   "yaw": 0.314159,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a rubber coat for sale 15"
+   "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 15"
   },
   {
-   "id": "stilt-reed/b653f265e953a9d7",
-   "mesh": "ARGSrdDHutLowCoat1",
+   "id": "stilt-reed/7c5eb4e57a01062c",
+   "mesh": "ARGSrdDHutLowSheet1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.2618,
-    2.1001,
-    1.72
-   ],
-   "yaw": 0.541052,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a rubber coat for sale 16"
-  },
-  {
-   "id": "stilt-reed/64948dc8df8bfd50",
-   "mesh": "ARGSrdDHutLowCoat2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.6394,
-    1.8207,
-    1.72
-   ],
-   "yaw": 0.733038,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a rubber coat for sale 17"
-  },
-  {
-   "id": "stilt-reed/f8d4b7903c7b4096",
-   "mesh": "ARGSrdDHutLowBoots0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.8316,
-    2.0583,
-    0.0
-   ],
-   "yaw": 0.383972,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: rubber boots for sale 18"
-  },
-  {
-   "id": "stilt-reed/f11ae162b920750b",
-   "mesh": "ARGSrdDHutLowBoots1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.0763,
-    1.9417,
-    0.0
+    -1.1878,
+    2.1428,
+    1.78
    ],
    "yaw": 0.506145,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: rubber boots for sale 19"
+   "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 16"
   },
   {
-   "id": "stilt-reed/34eed10c310ef278",
-   "mesh": "ARGSrdDHutLowBoots2",
+   "id": "stilt-reed/5d90643f8ad16363",
+   "mesh": "ARGSrdDHutLowSheet2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.3049,
-    1.796,
-    0.0
+    -1.5748,
+    1.8768,
+    1.78
    ],
-   "yaw": 0.628319,
+   "yaw": 0.698132,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: rubber boots for sale 20"
+   "what": "HutLow: a sheet of rubber as long as a person, pinned up to cure 17"
   },
   {
-   "id": "stilt-reed/2b39dcd7f16c85f3",
-   "mesh": "ARGSrdDHutLowBoots3",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.514,
-    1.6236,
-    0.0
-   ],
-   "yaw": 0.750492,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: rubber boots for sale 21"
-  },
-  {
-   "id": "stilt-reed/036bd0ef77c2a29c",
+   "id": "stilt-reed/5cd584616694a7ad",
    "mesh": "ARGSrdDHutLowGloves",
    "type": "STAT",
    "slot": null,
@@ -844,10 +832,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: gloves for sale 22"
+   "what": "HutLow: the wooden hands she dips, on their pegs 18"
   },
   {
-   "id": "stilt-reed/01bf5a8dec9fc899",
+   "id": "stilt-reed/1bad4b914452b545",
    "mesh": "ARGSrdDHutLowMask",
    "type": "STAT",
    "slot": null,
@@ -859,10 +847,10 @@
    "yaw": -0.558505,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: the face that keeps the storm out 23"
+   "what": "HutLow: the face that keeps the storm out, cut in the post's own wood 19"
   },
   {
-   "id": "stilt-reed/cc28961e4de34bdf",
+   "id": "stilt-reed/a752eff1ac1c81a2",
    "mesh": "ARGSrdDHutLowMask2",
    "type": "STAT",
    "slot": null,
@@ -874,40 +862,10 @@
    "yaw": 1.884956,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: her mother's face 24"
+   "what": "HutLow: her mother's face, cut in the post 20"
   },
   {
-   "id": "stilt-reed/b40ecbda729fedc2",
-   "mesh": "ARGSrdDHutLowSap",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.66,
-    -0.42,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: warm sap in a dish 25"
-  },
-  {
-   "id": "stilt-reed/890851cad5642b48",
-   "mesh": "ARGSrdDHutLowSlabs",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.62,
-    1.95,
-    0.0
-   ],
-   "yaw": 0.3,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: sheets of rubber 26"
-  },
-  {
-   "id": "stilt-reed/bd85855e89ed72c2",
+   "id": "stilt-reed/d49e6b4a5358f67e",
    "mesh": "ARGSrdDHutLowHide",
    "type": "STAT",
    "slot": null,
@@ -919,25 +877,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a mat for whoever has come to buy 27"
+   "what": "HutLow: a mat for whoever has come to buy 21"
   },
   {
-   "id": "stilt-reed/454d2a6ef49c9abc",
-   "mesh": "ARGSrdDHutLowBlanket",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    1.75,
-    -0.38,
-    0.5
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: a blanket for the guest 28"
-  },
-  {
-   "id": "stilt-reed/6927d5b238863060",
+   "id": "stilt-reed/1affeb33edaa6cf6",
    "mesh": "ARGSrdDHutLowSpark",
    "type": "STAT",
    "slot": null,
@@ -949,7 +892,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutLow",
-   "what": "HutLow: splinters of a struck bone in a jar: they hold the charge for years 29"
+   "what": "HutLow: splinters of a struck bone in a jar: they hold the charge for years 22"
   }
  ]
 }

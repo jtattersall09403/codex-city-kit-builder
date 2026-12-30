@@ -123,6 +123,38 @@
     0.7
    ],
    "built": true
+  },
+  {
+   "id": "arms",
+   "role": "top",
+   "position": [
+    1.62,
+    3.72,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "catch-top",
+   "role": "top",
+   "position": [
+    1.72,
+    -3.05,
+    0.6,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.2,
+    0.45,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [],
@@ -488,7 +520,7 @@
    "what": "Vault: raw cloth 6"
   },
   {
-   "id": "stilt-reed/2e21836aab8ace56",
+   "id": "stilt-reed/0c288aaa89c72935",
    "mesh": "ARGSrdDVaultCatch",
    "type": "STAT",
    "slot": null,
@@ -500,7 +532,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: live shell in a wet net 7"
+   "what": "Vault: a wet net on a table 7"
   },
   {
    "id": "stilt-reed/9f5de80ac4e94ed3",
@@ -518,22 +550,7 @@
    "what": "Vault: a cable 8"
   },
   {
-   "id": "stilt-reed/159ea4eeae3b9f4d",
-   "mesh": "ARGSrdDVaultArms",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.05,
-    2.6,
-    0.42
-   ],
-   "yaw": -1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/Vault",
-   "what": "Vault: blades off three ships, made fast until they are paid for 9"
-  },
-  {
-   "id": "stilt-reed/e858c1518ec6cba3",
+   "id": "stilt-reed/5b21be315c07461f",
    "mesh": "ARGSrdDVaultMossA",
    "type": "STAT",
    "slot": null,
@@ -545,7 +562,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: weed under the floor 10"
+   "what": "Vault: weed under the floor 9"
   }
  ]
 }

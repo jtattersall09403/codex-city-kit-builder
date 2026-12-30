@@ -20,21 +20,14 @@
   "ARGSrdDHutLowFeather1Cords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
   "ARGSrdDHutLowFeather2": "dressing, part of the building: hackwing feathers, one bunch for each storm 13, tied, sewn or pegged where it is",
   "ARGSrdDHutLowFeather2Cords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowCoat0": "dressing, part of the building: a rubber coat for sale 15, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowCoat1": "dressing, part of the building: a rubber coat for sale 16, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowCoat2": "dressing, part of the building: a rubber coat for sale 17, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowBoots0": "dressing, part of the building: rubber boots for sale 18, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowBoots1": "dressing, part of the building: rubber boots for sale 19, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowBoots2": "dressing, part of the building: rubber boots for sale 20, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowBoots3": "dressing, part of the building: rubber boots for sale 21, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowGloves": "dressing, part of the building: gloves for sale 22, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out 23, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face 24, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSap": "dressing, part of the building: warm sap in a dish 25, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSlabs": "dressing, part of the building: sheets of rubber 26, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowHide": "dressing, part of the building: a mat for whoever has come to buy 27, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowBlanket": "dressing, part of the building: a blanket for the guest 28, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 29, tied, sewn or pegged where it is"
+  "ARGSrdDHutLowSheet0": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 15, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet1": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 16, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet2": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 17, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowGloves": "dressing, part of the building: the wooden hands she dips, on their pegs 18, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out, cut in the post's own wood 19, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face, cut in the post 20, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowHide": "dressing, part of the building: a mat for whoever has come to buy 21, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 22, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -126,6 +119,50 @@
     0.0,
     3.2796
    ]
+  },
+  {
+   "id": "rubber-goods",
+   "role": "goods",
+   "put": {
+    "on": "rubber"
+   },
+   "goods": "for sale",
+   "owner": "the Hutan-Tzel",
+   "amount": "full",
+   "items": [
+    "argonian-stilt-reed:raw-rubber"
+   ],
+   "why": "sheets of raw rubber"
+  },
+  {
+   "id": "sap-goods",
+   "role": "goods",
+   "put": {
+    "on": "sap"
+   },
+   "goods": "stores",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:080CB0"
+   ],
+   "why": "warm sap in a bowl"
+  },
+  {
+   "id": "boots-goods",
+   "role": "goods",
+   "put": {
+    "on": "boots"
+   },
+   "goods": "for sale",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "Skyrim.esm:0D1921",
+    "Skyrim.esm:0E80A8"
+   ],
+   "why": "boots that she has dipped"
   }
  ],
  "left_free": [

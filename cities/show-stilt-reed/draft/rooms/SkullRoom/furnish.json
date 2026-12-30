@@ -6,7 +6,7 @@
  "narrow": [],
  "fixed": {
   "ARGSrdLeafSkull": "hung in its doorway from the lintel, on cords that go through the frame",
-  "ARGSrdDSkullRoomCaptured": "dressing, part of the building: what the beaten wore 1, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomTrophies": "dressing, part of the building: what is left of the beaten 1, tied, sewn or pegged where it is",
   "ARGSrdDSkullRoomBlanket": "dressing, part of the building: a Legion cloak for a blanket 2, tied, sewn or pegged where it is",
   "ARGSrdDSkullRoomMatA": "dressing, part of the building: a mat by the bed 3, tied, sewn or pegged where it is",
   "ARGSrdDSkullRoomMatB": "dressing, part of the building: a mat by the way in 4, tied, sewn or pegged where it is",
@@ -14,8 +14,7 @@
   "ARGSrdDSkullRoomTeeth1": "dressing, part of the building: teeth of the beaten and of what they ate 6, tied, sewn or pegged where it is",
   "ARGSrdDSkullRoomTeeth2": "dressing, part of the building: teeth of the beaten and of what they ate 7, tied, sewn or pegged where it is",
   "ARGSrdDSkullRoomRidge": "dressing, part of the building: the crown of the skull, corded where it cracked 8, tied, sewn or pegged where it is",
-  "ARGSrdDSkullRoomHeap": "dressing, part of the building: armour in a heap, waiting to be shared out 9, tied, sewn or pegged where it is",
-  "ARGSrdDSkullRoomHands": "dressing, part of the building: a hand on the bone for each boat 10, tied, sewn or pegged where it is"
+  "ARGSrdDSkullRoomHands": "dressing, part of the building: a hand on the bone for each boat 9, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -109,6 +108,22 @@
     "Skyrim.esm:10CFE4"
    ],
    "why": "boots, a plate and a cloak that did not fit anyone"
+  },
+  {
+   "id": "taken-goods",
+   "role": "goods",
+   "put": {
+    "on": "taken"
+   },
+   "goods": "tools",
+   "owner": "the band's leader",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0135B8",
+    "Skyrim.esm:013982",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "what the beaten carried, in a heap, waiting to be shared out"
   }
  ],
  "left_free": [

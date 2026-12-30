@@ -11,10 +11,9 @@
   "ARGSrdDVaultTally": "dressing, part of the building: what has come up, in fives 4, tied, sewn or pegged where it is",
   "ARGSrdDVaultBaleA": "dressing, part of the building: raw cloth 5, tied, sewn or pegged where it is",
   "ARGSrdDVaultBaleB": "dressing, part of the building: raw cloth 6, tied, sewn or pegged where it is",
-  "ARGSrdDVaultCatch": "dressing, part of the building: live shell in a wet net 7, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCatch": "dressing, part of the building: a wet net on a table 7, tied, sewn or pegged where it is",
   "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 8, tied, sewn or pegged where it is",
-  "ARGSrdDVaultArms": "dressing, part of the building: blades off three ships, made fast until they are paid for 9, tied, sewn or pegged where it is",
-  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 10, tied, sewn or pegged where it is"
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 9, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -350,6 +349,37 @@
     "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"
    ],
    "why": "oysters, shell and iron that waits for the smith"
+  },
+  {
+   "id": "arms-goods",
+   "role": "goods",
+   "put": {
+    "on": "arms"
+   },
+   "goods": "for sale",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0135B8",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "blades off three ships"
+  },
+  {
+   "id": "catch-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "catch-top"
+   },
+   "goods": "kitchen",
+   "owner": "the factor",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0EBA03",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "Skyrim.esm:0EBA03"
+   ],
+   "why": "shell that was alive this morning"
   }
  ],
  "left_free": [

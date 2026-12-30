@@ -201,7 +201,7 @@
     0.86
    ],
    "light": true,
-   "fixture": "the clay lamp on the bench",
+   "fixture": "held: the candle on the bench",
    "light_at": [
     -1.35,
     0.2,
@@ -335,7 +335,52 @@
    "what": "ClayCellar: trays"
   },
   {
-   "id": "stilt-reed/7b233054ce0199f8",
+   "id": "stilt-reed/472f24ba2f538676",
+   "mesh": "ARGSrdDClayCellarRawRubber",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.9,
+    -0.92,
+    0.8
+   ],
+   "yaw": 1.670796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: a sheet of raw rubber 1"
+  },
+  {
+   "id": "stilt-reed/5af4e64e29540317",
+   "mesh": "ARGSrdDClayCellarRawRubber",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.88,
+    -0.9,
+    0.845
+   ],
+   "yaw": 1.370796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: a sheet of raw rubber 2"
+  },
+  {
+   "id": "stilt-reed/035535af7856a2b4",
+   "mesh": "ARGSrdDClayCellarRawRubber",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.86,
+    -0.52,
+    0.8
+   ],
+   "yaw": 1.870796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: a sheet of raw rubber 3"
+  },
+  {
+   "id": "stilt-reed/a78ca17a79f7f436",
    "mesh": "ARGSrdDClayCellarScorch0",
    "type": "STAT",
    "slot": null,
@@ -347,10 +392,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 1"
+   "what": "ClayCellar: where the lightning went into the clay 4"
   },
   {
-   "id": "stilt-reed/4c2910805d857215",
+   "id": "stilt-reed/70b991f59195b713",
    "mesh": "ARGSrdDClayCellarSparks0",
    "type": "STAT",
    "slot": null,
@@ -362,10 +407,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 2"
+   "what": "ClayCellar: blue fire on the bone 5"
   },
   {
-   "id": "stilt-reed/1189314811ddc952",
+   "id": "stilt-reed/bfc07215b11a1b7e",
    "mesh": "ARGSrdDClayCellarScorch1",
    "type": "STAT",
    "slot": null,
@@ -377,10 +422,10 @@
    "yaw": 1.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 3"
+   "what": "ClayCellar: where the lightning went into the clay 6"
   },
   {
-   "id": "stilt-reed/fe69c7eb3ba73a42",
+   "id": "stilt-reed/546e88adccc23278",
    "mesh": "ARGSrdDClayCellarSparks1",
    "type": "STAT",
    "slot": null,
@@ -392,10 +437,10 @@
    "yaw": 2.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 4"
+   "what": "ClayCellar: blue fire on the bone 7"
   },
   {
-   "id": "stilt-reed/60789f80ab2b3ae0",
+   "id": "stilt-reed/545afd7d5c0c3466",
    "mesh": "ARGSrdDClayCellarScorch2",
    "type": "STAT",
    "slot": null,
@@ -407,10 +452,10 @@
    "yaw": 2.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: where the lightning went into the clay 5"
+   "what": "ClayCellar: where the lightning went into the clay 8"
   },
   {
-   "id": "stilt-reed/71f1a98a3d91f89a",
+   "id": "stilt-reed/81934d13274a337c",
    "mesh": "ARGSrdDClayCellarSparks2",
    "type": "STAT",
    "slot": null,
@@ -422,10 +467,10 @@
    "yaw": 4.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: blue fire on the bone 6"
+   "what": "ClayCellar: blue fire on the bone 9"
   },
   {
-   "id": "stilt-reed/b678265241bc602b",
+   "id": "stilt-reed/9f6c2b7a7f99a622",
    "mesh": "ARGSrdDClayCellarRootsA",
    "type": "STAT",
    "slot": null,
@@ -437,10 +482,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: roots through the roof 7"
+   "what": "ClayCellar: roots through the roof 10"
   },
   {
-   "id": "stilt-reed/dc78c2ba984352d3",
+   "id": "stilt-reed/1f436ccb2f815926",
    "mesh": "ARGSrdDClayCellarRootsB",
    "type": "STAT",
    "slot": null,
@@ -452,10 +497,10 @@
    "yaw": 1.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: roots through the roof 8"
+   "what": "ClayCellar: roots through the roof 11"
   },
   {
-   "id": "stilt-reed/4b7aac8183030325",
+   "id": "stilt-reed/ac8be07c6672edae",
    "mesh": "ARGSrdDClayCellarMoulds",
    "type": "STAT",
    "slot": null,
@@ -467,70 +512,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 9"
+   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 12"
   },
   {
-   "id": "stilt-reed/92f45e9da475d023",
-   "mesh": "ARGSrdDClayCellarSlabs",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.86,
-    -0.95,
-    0.8
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: sheets of rubber 10"
-  },
-  {
-   "id": "stilt-reed/8da39f102e701196",
-   "mesh": "ARGSrdDClayCellarBowl",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.68,
-    0.1,
-    0.8
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: sap to dip in 11"
-  },
-  {
-   "id": "stilt-reed/2123a6f8249758db",
-   "mesh": "ARGSrdDClayCellarBowl2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.6,
-    -0.25,
-    0.8
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: soot for the black ones 12"
-  },
-  {
-   "id": "stilt-reed/cd553c0619da9cf2",
-   "mesh": "ARGSrdDClayCellarLamp",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.62,
-    0.3,
-    0.8
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a clay lamp 13"
-  },
-  {
-   "id": "stilt-reed/2ec0e8641d3c5234",
+   "id": "stilt-reed/636ba3caf145ee11",
    "mesh": "ARGSrdDClayCellarWet",
    "type": "STAT",
    "slot": null,
@@ -542,10 +527,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a puddle, and what lives in it 14"
+   "what": "ClayCellar: a puddle, and what lives in it 13"
   },
   {
-   "id": "stilt-reed/c61bf7871727ce24",
+   "id": "stilt-reed/ecca10685d687747",
    "mesh": "ARGSrdDClayCellarBroken",
    "type": "STAT",
    "slot": null,
@@ -557,7 +542,7 @@
    "yaw": 0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a jar that nobody swept up 15"
+   "what": "ClayCellar: a jar that nobody swept up 14"
   }
  ]
 }

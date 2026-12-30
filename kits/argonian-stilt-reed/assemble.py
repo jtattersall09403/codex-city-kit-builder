@@ -31,7 +31,12 @@ class Site:
         m = self.made[key]
         for f in getattr(m, "fires", ()):
             self.fires.append({**f, "at": self.to(at, yaw, f["at"], scale), "of": what or key})
-        return self.refs[-1]
+        row = self.refs[-1]
+        for kind, p, a, i in getattr(m, "hung", ()):          # each hung fish, herb and gourd is an item by itself
+            import hang
+            k = i % hang.HARVEST[kind]
+            self.put(f"Hung{kind.title()}{k}", lambda: hang.bunch(kind, k), self.to(at, yaw, p, scale), yaw+a, f"{what or key}: {kind} {i}", item=f"argonian-stilt-reed:hung-{kind}", **({"dressing": "hangs"} if more.get("dressing") else {}))
+        return row
 
     def door(self, slot, room, key, make, at, yaw, what, partner=None, out=1.4):
         """A door's leaf and where it leads: at is the foot of its middle, and a walker who comes out of it stands `out` before it, looking away."""

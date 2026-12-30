@@ -6,6 +6,9 @@
  "narrow": [],
  "fixed": {
   "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 1, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 7, tied, sewn or pegged where it is",
+  "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 3, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
@@ -19,11 +22,16 @@
   "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 12, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel traps 13, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 14, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 15, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 16, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 17, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 18, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 19, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 20, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 21, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 22, tied, sewn or pegged where it is"
@@ -139,7 +147,7 @@
    },
    "why": "over the table, where the mending is done",
    "pose": [
-    0.996,
+    1.007,
     -0.98,
     1.95,
     0.0
@@ -346,6 +354,40 @@
     1.572
    ],
    "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "on-shelfn-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfn"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:098620"
+   ],
+   "why": "her pots"
+  },
+  {
+   "id": "on-shelfne-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfne"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "bowls"
   }
  ],
  "left_free": [

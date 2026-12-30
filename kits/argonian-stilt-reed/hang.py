@@ -13,6 +13,16 @@ POT = craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.02, .98)), 1., "glass")
 
 
+HARVEST = dict(fish=3, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+
+
+def bunch(kind, k=0):
+    """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
+    m = Mesh()
+    _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)))
+    return m
+
+
 def _one(m, kind, p, R, s=1.):
     """One thing on its cord, its top at p."""
     drop = R.uniform(.03, .12)
@@ -85,9 +95,13 @@ def line(w=1.6, what="fish", n=8, seed=0, pole=True, sag=.0, who=None, s=1.):
         works.pole(m, at(0), at(1), .020, who.wood if who else WOOD, sides=5, seed=seed)
     else:
         craft.rope(m, [at(t) for t in np.linspace(0, 1, 7)], .009, REED, sides=4, tail=False)
+    m.hung = []          # food and herbs are items of their own, which a player harvests: Site.put hangs them
     for i in range(n):
         t = (i+.5+R.uniform(-.22, .22))/n
-        _one(m, K[i % len(K)], at(t)-Z*.01, R, s)
+        if K[i % len(K)] in HARVEST:
+            m.hung.append((K[i % len(K)], at(t)-Z*.01, R.uniform(0, 6.28), i))
+        else:
+            _one(m, K[i % len(K)], at(t)-Z*.01, R, s)
     return m
 
 
@@ -120,6 +134,18 @@ def coat(row="scraped", col=(1, 1, 1), L=1.05, w=.46, seed=0):
     for s in (-1, 1):
         beasts.bone(m, [V(s*w*.40, -.05, -.10), V(s*w*.56, -.06, -.34), V(s*w*.52, -.09, -.62+R.uniform(-.04, .04))], [.065, .06, .068], BEAST, row, 6, col=np.asarray(col)*.92)
     craft.turned(m, (0, .0, .0), (0, -1, .15), [(0, .014), (.12, .012)], WOOD, "beam0", sides=5)
+    return m
+
+
+def sheet(col=AMBER, L=1.2, w=.5, seed=0):
+    """A sheet of raw rubber pinned by its head to a lath, its foot curled, z = 0 the lath."""
+    m = Mesh()
+    S, A = np.linspace(0, 1, 11), np.linspace(-1, 1, 11)
+    P = np.array([[V(a*w/2*(1-.06*math.sin(3*u+seed)), -.045-.022*math.sin(4*a+2*u+seed)-.10*max(0, u-.8)**1.5*5, -L*u*(1+.03*math.sin(3*a+seed))) for a in A] for u in S])
+    tone = np.array([[(.72+.28*math.sin(5*a+3*u+seed)**2)*(1-.25*u) for a in A] for u in S])
+    for f, k in ((1, 1.), (-1, .5)):
+        beasts.skin(m, P, BEAST, "scraped", out=(0, -f, 0), tone=np.asarray(col, float)*k*tone[..., None])
+    craft.member(m, (-w/2-.06, -.03, .01), (w/2+.06, -.03, .01), .05, .04, WOOD, "beam0", col=.8)
     return m
 
 
@@ -328,7 +354,7 @@ def shelf(w=1.2, seed=0, who=None, things=("jar", "bowl", "gourd", "stack"), z=0
         craft.member(m, (s*w*.40, -.01, z-.20), (s*w*.40, -d*.85, z-.02), .035, .045, wd, "beam0", col=.8)
         craft.member(m, (s*w*.40, -.02, z-.24), (s*w*.40, -.02, z+.02), .045, .035, wd, "beam0", up=(1, 0, 0), col=.8)
     x = -w/2+.10
-    while x < w/2-.08:
+    while things and x < w/2-.08:
         k = R.choice(things)
         r = R.uniform(.05, .085)
         m.add(pot(k, r, seed+int(x*99)), V(x+r, -d*.5+R.uniform(-.02, .02), z+.018))
@@ -516,7 +542,7 @@ def hoist(l=2.2, drop=1.0, seed=0):
     return m
 
 
-def niche(w=.62, h=1.05, up=1.05, seed=0):
+def niche(w=.62, h=1.05, up=1.05, seed=0, empty=False):
     """A white stone niche out of a drowned villa, built against a wall with its back at y = 0, its sill at z = up: an old vase on it."""
     m = Mesh()
     d = .20
@@ -530,7 +556,8 @@ def niche(w=.62, h=1.05, up=1.05, seed=0):
     for i, (a, b) in enumerate(zip(A, A[1:])):
         p, q = (V((w/2+.05)*math.cos(t), -d/2, z0+(w/2+.05)*math.sin(t)) for t in (a+.02, b-.02))
         craft.member(m, p, q, d+(.03 if i == 3 else 0), .15, STONE, "all", up=(0, 0, 1) if i in (2, 3, 4) else (1, 0, 0), arris=.008, col=1.05+.12*(i % 2), seed=i)
-    m.add(pot("jar", .15, seed+4), (0, -.11, up+.01))
+    if not empty:
+        m.add(pot("jar", .15, seed+4), (0, -.11, up+.01))
     return m
 
 
@@ -680,8 +707,6 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
         craft.member(m, (-.15+.10*k, -d/2-.045, .12), (-.15+.10*k, -d/2-.045, .42), .016, .016, IRON, "bar", arris=0, col=.45)
     for k in range(7):          # its wood, at its side
         works.pole(m, (w/2+.12+.11*(k % 4), -d/2+.05, .055+.10*(k//4)), (w/2+.12+.11*(k % 4), d/2-.08, .055+.10*(k//4)), .052, WOOD, seed=k, sides=6)
-    m.add(pot("bowl", .15, 3, fill=TAR), V(w*.02, .10, h+.07))
-    m.add(pot("dish", .12, 4), V(-w*.38, .16, h+.05))
     for s in (-1, 1):
         craft.member(m, (s*.20, -d/2-.02, .12), (s*.20, -d/2-.02, .46), .05, .04, IRON, "strap", arris=0)
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
@@ -693,7 +718,6 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
             craft.turned(m, a+(b-a)/L_*s, b-a, [(0, .086), (.004, .095), (.045, .095), (.05, .086)], IRON, 'plate', sides=10, col=.30, cap=False)
     for q in P[1:-1]:          # an elbow at each bend
         craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], IRON, "plate", sides=10, col=.5)
-    m.add(kettle(), V(-w*.18, -.05, h+.07))
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, -d/2-.03, .14], width=.20, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
     return m

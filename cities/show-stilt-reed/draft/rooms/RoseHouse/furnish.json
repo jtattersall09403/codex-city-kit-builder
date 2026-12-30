@@ -7,19 +7,17 @@
  "fixed": {
   "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 1, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 2, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseNiche": "dressing, part of the building: a niche off a villa's wall 3, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHelm": "dressing, part of the building: a centurion's helmet out of the canal 4, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseStatue": "dressing, part of the building: a small ancestor with barnacles 5, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 6, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 7, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseAmphora": "dressing, part of the building: wine that has been under water for a hundred years 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseTray": "dressing, part of the building: rings on red cloth, made fast 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 15, tied, sewn or pegged where it is"
+  "ARGSrdDRoseHouseStatue": "dressing, part of the building: a small ancestor with barnacles 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 5, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 12, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -414,6 +412,36 @@
     "Skyrim.esm:0B9BE0"
    ],
    "why": "a book and a candle"
+  },
+  {
+   "id": "niche-shelf-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-shelf"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "an old vase in the niche"
+  },
+  {
+   "id": "on-shelfw-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfw"
+   },
+   "goods": "household",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014"
+   ],
+   "why": "vases with the weed still on"
   }
  ],
  "left_free": [

@@ -84,7 +84,7 @@ def functions(texts):
 
 def faults(spaces, order, made, owed=(), older=False, known=None):
     """spaces: {name: furnish.json's contents or None} of what is in the draft. order: the rows of order.json. made: functions()."""
-    known, out = held() if known is None else known, []
+    known, out = takeable() if known is None else known, []
     if not older and spaces and not order:
         out.append('no order.json: list every space in the order you build them, each with `made_by`')
     listed = {r.get('space'): r for r in order}

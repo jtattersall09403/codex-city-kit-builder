@@ -1,0 +1,87 @@
+[
+ {
+  "id": "hung-fish",
+  "name": "Split fish, smoked",
+  "kind": "harvest",
+  "model": [
+   "Argonia\\StiltReed\\ARGSrdHungFish0.nif",
+   "Argonia\\StiltReed\\ARGSrdHungFish1.nif",
+   "Argonia\\StiltReed\\ARGSrdHungFish2.nif"
+  ],
+  "size": [
+   0.12,
+   0.1,
+   0.52
+  ],
+  "gives": "Skyrim.esm:065C9F",
+  "why": "Skyrim hangs rabbit and pheasant but no fish; these people live on it"
+ },
+ {
+  "id": "hung-herb",
+  "name": "Bunch of marsh herbs",
+  "kind": "harvest",
+  "model": [
+   "Argonia\\StiltReed\\ARGSrdHungHerb0.nif",
+   "Argonia\\StiltReed\\ARGSrdHungHerb1.nif",
+   "Argonia\\StiltReed\\ARGSrdHungHerb2.nif"
+  ],
+  "size": [
+   0.15,
+   0.15,
+   0.45
+  ],
+  "gives": "Skyrim.esm:034D31",
+  "why": "the two held bunches are of the north, frost mirriam and elves ear on a Nordic rack; marsh leaf is broader"
+ },
+ {
+  "id": "hung-onion",
+  "name": "String of bulbs",
+  "kind": "harvest",
+  "model": [
+   "Argonia\\StiltReed\\ARGSrdHungOnion0.nif",
+   "Argonia\\StiltReed\\ARGSrdHungOnion1.nif"
+  ],
+  "size": [
+   0.12,
+   0.11,
+   0.39
+  ],
+  "gives": "Skyrim.esm:0669A5",
+  "why": "the held garlic braid is a braid of white northern garlic, used where a braid is wanted; these are single corded bulbs"
+ },
+ {
+  "id": "hung-gourd",
+  "name": "Hung gourd",
+  "kind": "harvest",
+  "model": [
+   "Argonia\\StiltReed\\ARGSrdHungGourd0.nif",
+   "Argonia\\StiltReed\\ARGSrdHungGourd1.nif"
+  ],
+  "size": [
+   0.17,
+   0.16,
+   0.24
+  ],
+  "gives": "Skyrim.esm:10D666",
+  "why": "the held gourd lies; none hangs by its neck"
+ },
+ {
+  "id": "raw-rubber",
+  "name": "Raw rubber sheet",
+  "kind": "misc",
+  "model": "Argonia\\StiltReed\\ARGSrdDClayCellarRawRubber.nif",
+  "size": [
+   0.37,
+   0.28,
+   0.04
+  ],
+  "weight": 2.0,
+  "value": 14,
+  "like": [
+   "Skyrim.esm:0DB5D2",
+   "Dragonborn.esm:01CD7C",
+   "Journey to Baan Malur.esp:019DA9"
+  ],
+  "why": "the held sheets are leather and netch leather, brown and hairy-edged; nobody holds rubber, which is this people's whole trade"
+ }
+]

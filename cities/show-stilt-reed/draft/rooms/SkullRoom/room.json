@@ -197,6 +197,22 @@
     2.2
    ],
    "built": true
+  },
+  {
+   "id": "taken",
+   "role": "top",
+   "position": [
+    -2.95,
+    -1.15,
+    -0.03,
+    3.641592653589793
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [],
@@ -466,8 +482,8 @@
    "what": "SkullRoom: trophy"
   },
   {
-   "id": "stilt-reed/8a985644f32091c1",
-   "mesh": "ARGSrdDSkullRoomCaptured",
+   "id": "stilt-reed/e90d7a14e2f2918e",
+   "mesh": "ARGSrdDSkullRoomTrophies",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -478,7 +494,7 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: what the beaten wore 1"
+   "what": "SkullRoom: what is left of the beaten 1"
   },
   {
    "id": "stilt-reed/89a989b8ca0f187d",
@@ -586,22 +602,7 @@
    "what": "SkullRoom: the crown of the skull, corded where it cracked 8"
   },
   {
-   "id": "stilt-reed/b64cd92fdf9fdd06",
-   "mesh": "ARGSrdDSkullRoomHeap",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -3.0,
-    -1.05,
-    0.0
-   ],
-   "yaw": 0.6,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: armour in a heap, waiting to be shared out 9"
-  },
-  {
-   "id": "stilt-reed/2a1755b9330a0741",
+   "id": "stilt-reed/82c6bdf6ae41cccd",
    "mesh": "ARGSrdDSkullRoomHands",
    "type": "STAT",
    "slot": null,
@@ -613,7 +614,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a hand on the bone for each boat 10"
+   "what": "SkullRoom: a hand on the bone for each boat 9"
   }
  ]
 }

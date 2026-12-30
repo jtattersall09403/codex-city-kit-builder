@@ -210,6 +210,54 @@
     1.0
    ],
    "built": false
+  },
+  {
+   "id": "snails",
+   "role": "top",
+   "position": [
+    -1.02,
+    -1.42,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "drum",
+   "role": "top",
+   "position": [
+    1.02,
+    1.62,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "spears",
+   "role": "top",
+   "position": [
+    0.0,
+    1.98,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    1.25,
+    0.42,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [
@@ -705,22 +753,7 @@
    "what": "HutHigh: its cords 14"
   },
   {
-   "id": "stilt-reed/33a6f9a2b414146a",
-   "mesh": "ARGSrdDHutHighSpears",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    2.4,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: the guards' spears 15"
-  },
-  {
-   "id": "stilt-reed/4c363b0577f0f44f",
+   "id": "stilt-reed/c63065f801f35ff2",
    "mesh": "ARGSrdDHutHighShield0",
    "type": "STAT",
    "slot": null,
@@ -732,10 +765,10 @@
    "yaw": -0.488692,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a hide shield with a face on it 16"
+   "what": "HutHigh: a face painted on hide, its hoop sewn to the wall 15"
   },
   {
-   "id": "stilt-reed/dd9ae53ef5db28bc",
+   "id": "stilt-reed/cb64ba7a45225e20",
    "mesh": "ARGSrdDHutHighShield1",
    "type": "STAT",
    "slot": null,
@@ -747,10 +780,10 @@
    "yaw": -0.471239,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a hide shield with a face on it 17"
+   "what": "HutHigh: a face painted on hide, its hoop sewn to the wall 16"
   },
   {
-   "id": "stilt-reed/ce868e9da9b9cff5",
+   "id": "stilt-reed/846878c5705f4a7e",
    "mesh": "ARGSrdDHutHighShield2",
    "type": "STAT",
    "slot": null,
@@ -762,25 +795,10 @@
    "yaw": 0.488692,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a hide shield with a face on it 18"
+   "what": "HutHigh: a face painted on hide, its hoop sewn to the wall 17"
   },
   {
-   "id": "stilt-reed/04a812e1a3435b17",
-   "mesh": "ARGSrdDHutHighDrum",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.98,
-    1.78,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: the drum that wakes the lower hut 19"
-  },
-  {
-   "id": "stilt-reed/d3300e3d2c698b13",
+   "id": "stilt-reed/63e03f8a000e4767",
    "mesh": "ARGSrdDHutHighGame",
    "type": "STAT",
    "slot": null,
@@ -792,10 +810,10 @@
    "yaw": 0.5,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a game of bone men, left in the middle 20"
+   "what": "HutHigh: a game of bone men, left in the middle 18"
   },
   {
-   "id": "stilt-reed/2decfc76a9efedd6",
+   "id": "stilt-reed/a0d40f1c58911b46",
    "mesh": "ARGSrdDHutHighBags0",
    "type": "STAT",
    "slot": null,
@@ -807,10 +825,70 @@
    "yaw": -1.43117,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: each guard's own things over his bed 21"
+   "what": "HutHigh: each guard's own things over his bed 19"
   },
   {
-   "id": "stilt-reed/689a7a7f8ce3f94b",
+   "id": "stilt-reed/a8e6ec7f118baa63",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2075,
+    0.6754,
+    1.71
+   ],
+   "yaw": 3.03681,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 19: gourd 0"
+  },
+  {
+   "id": "stilt-reed/007800ed21010a4c",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2325,
+    0.4974,
+    1.71
+   ],
+   "yaw": 0.660249,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 19: herb 1"
+  },
+  {
+   "id": "stilt-reed/3293fb76c7801e5f",
+   "mesh": "ARGSrdHungGourd1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2853,
+    0.1221,
+    1.71
+   ],
+   "yaw": 2.639403,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 19: gourd 3"
+  },
+  {
+   "id": "stilt-reed/9cec786496b943ec",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.312,
+    -0.0683,
+    1.71
+   ],
+   "yaw": -1.117808,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 19: herb 4"
+  },
+  {
+   "id": "stilt-reed/986a498a6f3c3273",
    "mesh": "ARGSrdDHutHighBags1",
    "type": "STAT",
    "slot": null,
@@ -822,10 +900,70 @@
    "yaw": 1.43117,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: each guard's own things over his bed 22"
+   "what": "HutHigh: each guard's own things over his bed 20"
   },
   {
-   "id": "stilt-reed/f8285a1efb4e5911",
+   "id": "stilt-reed/c2267d5989fecc14",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3143,
+    -0.0848,
+    1.71
+   ],
+   "yaw": 1.787433,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 20: gourd 0"
+  },
+  {
+   "id": "stilt-reed/5e05c25cc2005b5d",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.2817,
+    0.1472,
+    1.71
+   ],
+   "yaw": 3.473348,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 20: herb 1"
+  },
+  {
+   "id": "stilt-reed/daaceb18e719d567",
+   "mesh": "ARGSrdHungGourd1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.2254,
+    0.5478,
+    1.71
+   ],
+   "yaw": 2.276129,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 20: gourd 3"
+  },
+  {
+   "id": "stilt-reed/e04b6b4cbefadd0d",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.201,
+    0.7212,
+    1.71
+   ],
+   "yaw": 1.627804,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HutHigh",
+   "what": "HutHigh: each guard's own things over his bed 20: herb 4"
+  },
+  {
+   "id": "stilt-reed/40c3c43954b6a398",
    "mesh": "ARGSrdDHutHighBlankA",
    "type": "STAT",
    "slot": null,
@@ -837,55 +975,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a blanket 23"
+   "what": "HutHigh: a blanket 21"
   },
   {
-   "id": "stilt-reed/8c2c9d35855b3536",
-   "mesh": "ARGSrdDHutHighBlankB",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.75,
-    -0.35,
-    0.5
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a blanket, folded 24"
-  },
-  {
-   "id": "stilt-reed/c244ecaca7afb334",
-   "mesh": "ARGSrdDHutHighBow",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.22,
-    2.1131,
-    0.3
-   ],
-   "yaw": 0.523599,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a willow bow 25"
-  },
-  {
-   "id": "stilt-reed/c0d7b7d02e9889ea",
-   "mesh": "ARGSrdDHutHighBow",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.6726,
-    2.3455,
-    0.3
-   ],
-   "yaw": -0.279253,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a willow bow 26"
-  },
-  {
-   "id": "stilt-reed/22e2661987f9baed",
+   "id": "stilt-reed/0c5566c2cb3790c7",
    "mesh": "ARGSrdDHutHighStake",
    "type": "STAT",
    "slot": null,
@@ -897,25 +990,10 @@
    "yaw": -0.6,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a stake he is carving, and the shavings 27"
+   "what": "HutHigh: a stake he is carving, and the shavings 22"
   },
   {
-   "id": "stilt-reed/59f9e82707e43751",
-   "mesh": "ARGSrdDHutHighSnails",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.05,
-    -1.18,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: snails 28"
-  },
-  {
-   "id": "stilt-reed/12e43fad4cc33813",
+   "id": "stilt-reed/0efaf4ac806dbbda",
    "mesh": "ARGSrdDHutHighMat",
    "type": "STAT",
    "slot": null,
@@ -927,7 +1005,7 @@
    "yaw": 0.05,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
-   "what": "HutHigh: a mat at the door 29"
+   "what": "HutHigh: a mat at the door 23"
   }
  ]
 }

@@ -33,7 +33,7 @@ def weir(s, g):
 def spike(s, g):
     RIBS, z0 = 24., .45
     for i, (x, y, a) in enumerate(((RIBS-3.0, -4.6, math.pi/2), (RIBS+2.9, 2.6, -math.pi/2))):
-        s.put(f"Y_Taken{i}", lambda i=i: hang.captured(2.0, i+4), (x, y, z0+2.75), a, f"what the beaten wore, hung between the ribs {i}")
+        s.put(f"Y_Taken{i}", lambda i=i: hang.line(2.0, ["skull", "joint", "feather", "teeth", "joint"], 15, i+4, True, 0, None, 1.4), (x, y, z0+2.75), a, f"what the beaten wore, hung between the ribs {i}")
         s.put(f"Y_TakenCords{i}", lambda: hang.cords(1.1, 1.7), (x, y, z0+2.75), a, f"its cords {i}")
     for i, y in enumerate((-5.6, -.4, 4.4)):
         s.put(f"Y_Swag{i}", lambda i=i: hang.line(6.2, ["teeth", "joint", "teeth", "skull"], 26, i, False, .7, None, 1.8), (RIBS, y, z0+4.9), 0, f"teeth strung from rib to rib {i}")
@@ -258,19 +258,6 @@ def gallery(s, g):
     for k in range(4):
         s.plant("leafy" if k % 2 else "fern", (-4.4+(-.5+.33*k)*math.cos(.35), -9.4+(-.5+.33*k)*math.sin(.35), g(-4.4, -9.4)+.9), .75, "herbs in the ore cart", k*1.7)
 
-    def blades():
-        m = Mesh()
-        for x in (-.8, .8):
-            works.pole(m, (x, 0, -.2), (x, 0, 1.7), .06, DARK, sides=6)
-        for z in (.55, 1.35):
-            works.pole(m, (-.95, 0, z), (.95, 0, z), .04, DARK, sides=5)
-        R = chance("blades")
-        for k in range(9):
-            x, L = -.66+k*.165, R.uniform(.45, .8)
-            works.pole(m, (x, -.06, 1.42), (x, -.06, 1.26), .016, WOOD, sides=5)
-            beasts.cutout(m, [V(x-.03, -.06, 1.26), V(x-.045, -.06, 1.26-L*.55), V(x+.01, -.06, 1.26-L), V(x+.04, -.06, 1.26-L*.5), V(x+.028, -.06, 1.26)], [.2, .1, .5, .9, .8], BEAST, "black", (.45, .46, .55), .014)
-        return m
-    s.put("Y_Blades", blades, (1.0, -3.4, g(1.0, -3.4)), .3, "black glass blades on a rack, made fast")
     s.put("Y_Peat", lambda: burnt.embers(2.2, 1.4, .55, 4), (-6.6, -6.0, g(-6.6, -6.0)), .5, "the ground still burns here")
     s.light("gallery/peat", (-6.6, -6.0, g(-6.6, -6.0)+.7), (1., .42, .14), 6., 1.2, "peat that has burned since the rising")
     s.put("Y_ChainF", lambda: base.many([lambda m: craft.chain(m, [V(-2.+4*t, 0, 1.35-.5*4*t*(1-t)) for t in np.linspace(0, 1, 13)], hang.IRON, "bar", .12, .016, col=.7)]), (-3.2, -15.45, g(-3.2, -15.2)), 0, "chain along the stakes")

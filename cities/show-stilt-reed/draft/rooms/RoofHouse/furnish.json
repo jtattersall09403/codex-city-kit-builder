@@ -8,14 +8,10 @@
   "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 1, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 2, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 3, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBoat": "dressing, part of the building: a boat her father carved 4, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHousePot": "dressing, part of the building: a broken pot with something growing in it 7, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseCoat": "dressing, part of the building: oilskins 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseCoat2": "dressing, part of the building: a coat 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseGlass": "dressing, part of the building: a brass glass, screwed down 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 13, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 9, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -188,11 +184,27 @@
    "why": "a votive bowl with a shell in it, and a doll",
    "wide": 0.5,
    "pose": [
-    -2.102,
-    -1.26,
+    -2.101,
+    1.26,
     0.0,
     1.5708
    ]
+  },
+  {
+   "id": "on-shelfn-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfn"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2013"
+   ],
+   "why": "her jars"
   }
  ],
  "left_free": [

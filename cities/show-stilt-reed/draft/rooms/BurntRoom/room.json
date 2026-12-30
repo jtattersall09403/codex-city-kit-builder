@@ -114,6 +114,54 @@
     0.84
    ],
    "built": true
+  },
+  {
+   "id": "knives",
+   "role": "top",
+   "position": [
+    -2.12,
+    -0.1,
+    -0.03,
+    4.71238898038469
+   ],
+   "extent": [
+    0.8,
+    0.4,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "offerings",
+   "role": "top",
+   "position": [
+    -1.05,
+    1.18,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "on-shelfs",
+   "role": "top",
+   "position": [
+    0.62,
+    -1.59,
+    1.49,
+    6.283185307179586
+   ],
+   "extent": [
+    0.99,
+    0.27999999999999997,
+    0.03
+   ],
+   "built": true
   }
  ],
  "windows": [
@@ -388,7 +436,7 @@
    "what": "BurntRoom: a rust-red blanket 1"
   },
   {
-   "id": "stilt-reed/e191340f0e0eb5d4",
+   "id": "stilt-reed/50804051f0ea743d",
    "mesh": "ARGSrdDBurntRoomShelfS",
    "type": "STAT",
    "slot": null,
@@ -400,7 +448,7 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: clay cups 2"
+   "what": "BurntRoom: a shelf: clay cups 2"
   },
   {
    "id": "stilt-reed/cdc3ded6a746b6df",
@@ -418,22 +466,7 @@
    "what": "BurntRoom: arrowheads of black glass sewn to a red cloth 3"
   },
   {
-   "id": "stilt-reed/c9dbf5693cb317e8",
-   "mesh": "ARGSrdDBurntRoomKnives",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.32,
-    -0.18,
-    1.72
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: knives of black glass, made fast 4"
-  },
-  {
-   "id": "stilt-reed/696c88f88c12773a",
+   "id": "stilt-reed/8d852d6180d7b707",
    "mesh": "ARGSrdDBurntRoomShrine",
    "type": "STAT",
    "slot": null,
@@ -445,25 +478,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a burnt stake, for the mine they came out of 5"
+   "what": "BurntRoom: a burnt stake, for the mine they came out of 4"
   },
   {
-   "id": "stilt-reed/23f534e4caa8f983",
-   "mesh": "ARGSrdDBurntRoomApron",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -0.55,
-    -1.74,
-    1.7
-   ],
-   "yaw": 3.141593,
-   "scale": 1.0,
-   "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a leather apron 6"
-  },
-  {
-   "id": "stilt-reed/e2d283de8d94baa6",
+   "id": "stilt-reed/71168fa93f68343e",
    "mesh": "ARGSrdDBurntRoomChain",
    "type": "STAT",
    "slot": null,
@@ -475,10 +493,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a rail and a chain out of the mine 7"
+   "what": "BurntRoom: a rail and a chain out of the mine 5"
   },
   {
-   "id": "stilt-reed/56d479a52eb171bd",
+   "id": "stilt-reed/00116f4b0f7ca8c9",
    "mesh": "ARGSrdDBurntRoomChainCords",
    "type": "STAT",
    "slot": null,
@@ -490,10 +508,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: its cords 8"
+   "what": "BurntRoom: its cords 6"
   },
   {
-   "id": "stilt-reed/b1b25bf3462adb94",
+   "id": "stilt-reed/9643b9f7831f66fd",
    "mesh": "ARGSrdDBurntRoomBlock",
    "type": "STAT",
    "slot": null,
@@ -505,10 +523,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: the splitting block, its hammer, and chips 9"
+   "what": "BurntRoom: the splitting block, and chips 7"
   },
   {
-   "id": "stilt-reed/9d95ef85e72d0dad",
+   "id": "stilt-reed/9e98cebdf3fae174",
    "mesh": "ARGSrdDBurntRoomMat",
    "type": "STAT",
    "slot": null,
@@ -520,10 +538,10 @@
    "yaw": 0.05,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a mat 10"
+   "what": "BurntRoom: a mat 8"
   },
   {
-   "id": "stilt-reed/238323db9ccc8f49",
+   "id": "stilt-reed/f4959674e51d25c7",
    "mesh": "ARGSrdDBurntRoomHerbs",
    "type": "STAT",
    "slot": null,
@@ -535,10 +553,85 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: herbs 11"
+   "what": "BurntRoom: herbs 9"
   },
   {
-   "id": "stilt-reed/2689b7c37d6eea55",
+   "id": "stilt-reed/79c23d8aaf3e46c4",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9793,
+    0.0353,
+    2.24
+   ],
+   "yaw": 2.958472,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 9: herb 0"
+  },
+  {
+   "id": "stilt-reed/84f0fab1a2ccde9f",
+   "mesh": "ARGSrdHungGourd1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2022,
+    0.1043,
+    2.24
+   ],
+   "yaw": 2.461514,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 9: gourd 1"
+  },
+  {
+   "id": "stilt-reed/b708981b28f90a07",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3501,
+    0.15,
+    2.24
+   ],
+   "yaw": 5.450197,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 9: herb 2"
+  },
+  {
+   "id": "stilt-reed/e8b13333bed5a7ac",
+   "mesh": "ARGSrdHungGourd1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.5563,
+    0.2138,
+    2.24
+   ],
+   "yaw": 5.539276,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 9: gourd 3"
+  },
+  {
+   "id": "stilt-reed/dae63de95273d8cc",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.666,
+    0.2477,
+    2.24
+   ],
+   "yaw": 1.696289,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 9: herb 4"
+  },
+  {
+   "id": "stilt-reed/38aa8a23b6241334",
    "mesh": "ARGSrdDBurntRoomHerbsCords",
    "type": "STAT",
    "slot": null,
@@ -550,10 +643,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: its cords 12"
+   "what": "BurntRoom: its cords 10"
   },
   {
-   "id": "stilt-reed/4f34b03058088c29",
+   "id": "stilt-reed/7312d642caf9f849",
    "mesh": "ARGSrdDBurntRoomOre",
    "type": "STAT",
    "slot": null,
@@ -565,7 +658,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: black glass warming in the coals 13"
+   "what": "BurntRoom: black glass warming in the coals 11"
   }
  ]
 }
