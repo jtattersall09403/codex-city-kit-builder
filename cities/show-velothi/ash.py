@@ -205,16 +205,16 @@ def street():
                 q["head"]=.64
             r.goods("g-"+q["id"],"household","what the tide leaves in the shelf","beaker|old velothi ingot|bowl|nightshade",on=q["id"],amount="full")
     for side in (-1,1):
-        r.put("AshDuckboard",bank.drying_boards,side*2.83,2.14,0,1.15)
-    r.top("haul",-2.57,2.86,1.232,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
-    r.top("wrap",2.33,1.68,1.232,.35,(1.,.62,.48),"beaker|coin|chitin plate|netch leather|leather strips|coin|bowl|beaker","household","a plate and silver to wrap before the journey","the tomb robbers","full")
+        r.put("AshDuckboard",lambda:bank.drying_boards(depth=2.42),side*2.83,2.14,0,1.15)
+    r.top("haul",-2.57,2.72,1.232,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
+    r.top("wrap",2.36,1.79,1.232,.35,(1.,.62,.48),"beaker|coin|chitin plate|netch leather|leather strips|coin|bowl|beaker","household","a plate and silver to wrap before the journey","the tomb robbers","full")
     r.stand("robbery","dunmer box",-3.39,2.59,-P/2,"container","the first sale of the day",z=1.232,contents="household",lock=1)
     r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.232)
     r.stand("pail","ashlander basket",-2.68,1.79,.25,why="ash to sift",z=1.232)
-    r.stand("tools","small crate",2.45,2.4,.17,why="wrapped chisels",z=1.232)
-    r.stand("leather","tied sack",3.26,2.25,.4,why="packing leather",z=1.232)
-    r.stand("drink","tall jar",3.22,1.39,.4,why="clean water",z=1.232)
-    r.hold("pick","Skyrim.esm:0E3C16",-1.89,2.41,1.272,why="to lever up the lids")
+    r.stand("tools","small crate",2.45,2.56,.17,why="wrapped chisels",z=1.232)
+    r.stand("leather","tied sack",3.39,2.36,.4,why="packing leather",z=1.232)
+    r.stand("drink","tall jar",3.34,1.57,.4,why="clean water",z=1.232)
+    r.hold("pick","Skyrim.esm:0E3C16",-2.02,2.41,1.272,why="to lever up the lids")
     for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,19.05),(-1,22.6),(1,22.58)]):
         r.stand("jar"+str(i),"tall jar" if i%3 else "woven urn",side*(3.82-.09*(i%3)),v,.32*i,why="burial oil sealed against the flood")
     for i,side in enumerate([-1,1]):

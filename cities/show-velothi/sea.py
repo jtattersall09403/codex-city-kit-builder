@@ -199,8 +199,8 @@ def second():
     r.day("roof",-1.6,-3.04,6.42,reach=2.27)
     for key,y,h,v in [("son",-1.6,0,-1),("father",1.6,0,1),("sister",-1.6,4,1),("son2",1.6,4,-1)]:
         offerings(r,key,-3.68,y,h,-P/2,v)
-    r.put("MeridianLamp",lambda:V.part(M.lamp,"cage",.99,scale=.48),2.82,1.61,0,2.244)
-    r.fire("meridian","lantern",(2.82,1.61,1.855),None,"MeridianLamp",light_at=[2.22,1.42,1.40],colour=(1.,.58,.26))
+    r.put("MeridianLamp",lambda:V.part(M.lamp,"cage",.99,scale=.48),2.82,2.11,0,2.244)
+    r.fire("meridian","lantern",(2.82,2.11,1.855),None,"MeridianLamp",light_at=[2.22,1.88,1.48],colour=(1.,.58,.26))
     for i in range(3):
         r.put("OarsmanCage",I.urn_mount,2.65,-.62+i*.86,P/2)
         r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen")
@@ -210,7 +210,7 @@ def second():
     r.stand("grain","ashlander basket",2.59,1.31,P/2,why="spoiled tribute",z=4)
     r.free("offer","keep a line round the table for offerings","zone:altar")
     r.free("climb","clear route to the roof","zone:loft")
-    r.views={"the navigator":((-.75,-2.91,1.44),(.32,.72,.42),10.5)}
+    r.views={"the navigator":((-.75,-2.91,1.44),(.32,.72,.91),10.5)}
 
 
 second()

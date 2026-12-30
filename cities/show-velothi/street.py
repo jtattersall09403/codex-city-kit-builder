@@ -274,12 +274,12 @@ def harness_hall():
     # the captain's crescent clear from the packing side of the aisle.
     for i, v in enumerate((4.6, 10.4, 16.4)):
         r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 3.60)[i], seed=i)), x+(.25, .33, 1.30)[i], y0-v, P2+(.12, -.2, .06)[i], (5.93, 5.93, 5.32)[i])
-    for i, v in enumerate((3.36, 8.26, 13.4, 19.43)):
-        r.lamp(f"hall-{i+1}", "cage", x+(-2.21,1.5,-1.5,.54)[i], y0-v, 5.27, 0., (2.28,1.9,1.9,1.08)[i])
+    for i, v in enumerate((3.36, 8.26, 13.4, 19.68)):
+        r.lamp(f"hall-{i+1}", "cage", x+(-2.21,1.5,-1.5,1.09)[i], y0-v, 5.27, 0., (2.28,1.9,1.9,1.41)[i])
         if i==0:
             r.fires[-1]["colour"]=[1.,.73,.51]
         if i==3:
-            r.fires[-1]["strength"]=1.65
+            r.fires[-1]["strength"]=2.05
             r.fires[-1]["colour"]=[1., .74, .48]
         wick = r.fires[-1]["at"]
         r.fires[-1]["light_at"] = [*wick[:2], round(wick[2]-.31, 3)]

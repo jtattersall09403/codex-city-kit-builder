@@ -43,6 +43,7 @@ def founders(s):
     r.put("DralasTable", V.altar, 0., 0.)
     r.put("DralasWaves", V.panels, 0., 0.)
     r.put("CrossingInlay", D.tide_ring, 0., 0.)
+    r.put("CrossingTiles", V.crossing_tiles, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
     r.put("DralasFringe", lambda: V.cloth(runner=True), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
@@ -106,6 +107,7 @@ def founders(s):
             "the robbers’ prying irons and a strip of silk to wrap them", user="the robbers", contents="tools")
     # The thieves have sorted the fittings on the pavement between the
     # two cases. Each can still be lifted away without touching a case.
+    r.put("PackingSilk", V.wrap, -2.92, .046, -.24)
     r.top("sort", -2.92, .046, .009, -.24, (.76,.48,.32),
           "old velothi scrap|leather strips|coin|coin|gem ruby", "household",
           "bronze to melt, leather for packing and the chief’s share of the coin", "the robbers", "full")

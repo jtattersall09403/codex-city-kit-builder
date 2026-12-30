@@ -289,12 +289,16 @@ def seat(length=1.36):
     y=np.array([.268,.249,.17,-.206,-.265,-.278,-.286,-.267])
     z=np.array([.215,.461,.461,.465,.451,.337,.197,.101])
     t=np.linspace(0,1,len(y))[:,None]
-    folds=np.sin(48*x+2*t)
+    folds=np.sin(41*x+2*t+1.2*np.sin(18*x-2*t))*(.48+.46*t)
+    folds+=.56*np.sin(15*x+3*t)+.18*np.cos(92*x-4*t)
     p=np.stack(np.broadcast_arrays(x[None],y[:,None]+.011*folds,z[:,None]+.008*folds),2)
     uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.04+.508*t)),2)
     # The tongue cutout begins at .585. Keep the whole hem on the
     # uncut part of the strip so every tassel has a stitched root.
-    m.grid(CLOTH,p,uv,1.06,back=True)
+    worn=.94+.11*folds-.18*t**3+.09*np.cos(32*x+3*t)
+    m.grid(CLOTH,p,uv,worn[...,None]*[1.,1.,.94],back=True)
+    for edge in (p[:,1],p[:,-2]):
+        tube(m,CLOTH,edge+[0,-.002,.002],.005,4,.76)
     tube(m,METAL,p[-1],.009,6,.94)
     tube(m,METAL,p[-2],.005,5,1.25)
     for i,c in enumerate(p[-1]):
@@ -325,8 +329,16 @@ def mariner_floor():
         for dy in (-.173,.173):
             _wave(m,np.array([i*.368,dy,.017]),np.array([i*.926,dy,.017]),.006,.007)
     p=np.array([[x,y,.005] for x,y in [(-1,-.39),(1,-.39),(1,.39),(-1,.39)]])
-    m.quad(CLOTH,*p,[(0,DYES.v("red",.05)),(.98,DYES.v("red",.05)),
-                      (.98,DYES.v("red",.54)),(0,DYES.v("red",.54))],.71)
+    x,y=np.meshgrid(np.linspace(-1,1,51),np.linspace(-.39,.39,19))
+    worn=np.exp(-((x+.18)/.68)**2-((y+.25)/.33)**2)
+    weave=.72+.07*np.cos(102*x+19*y)+.05*np.sin(40*x-44*y)
+    cloth=np.stack([x,y,.005+.0015*np.sin(24*x+3*y)],2)
+    uv=np.stack([.49*(x+1),DYES.v("red",.05+.49*(y+.39)/.78)],2)
+    m.grid(CLOTH,cloth,uv,weave[...,None]+worn[...,None]*[-.17,.02,.14])
+    for a in np.linspace(0,math.tau,24,endpoint=False):
+        n=np.array([math.cos(a),math.sin(a),0])
+        craft.turned(m,c+.304*n,Z,[(-.007,.009),(.003,.012),(.009,.005)],
+                     BRZ,"plate",5,1.38)
     # A worn disc covers the weave within the compass. The needles
     # stand clear of it, while the outside of the woven band stays red.
     craft.turned(m,(0,0,.005),Z,[(0,.271),(.004,.276),(.005,.26),(.005,0.)],
@@ -349,17 +361,24 @@ def _efflorescence(m,line,normal,R,reach=.16,hanging=False):
     n=max(6,round(length*32))
     t=np.linspace(0,length,n)
     centres=line[0]+t[:,None]*across
-    v=np.array([R.uniform(.45,1.) for i in t])*(.68+.19*np.sin(t*21)+.12*np.sin(t*8))
+    # Wet seams run in broad uneven beds. Individual runs are rounded
+    # and narrower than the stain that feeds them.
+    field=np.array([R.uniform(.12,.98) for _ in range(max(4,round(length*3)))])
+    wet=np.interp(t,np.linspace(0,length,len(field)),field)
+    v=wet*(.86+.072*np.sin(t*33))+np.array([R.uniform(-.048,.048) for i in t])
     # A porous scalloped bloom settles flush against the masonry.
     # Broader stains travel along the joint, with no unsupported threads.
     offsets=np.array([-.28,-.15,-.042,.07,.21,.37,.64])
     depth=np.array([-.012,.004,.011,.016,.010,.004,-.009])
-    seep=v+.33*np.sin(t*9)**6+.16*np.cos(t*37)
-    p=centres[:,None]+normal*depth[:,None]
+    seep=.18+v*.61
+    for _ in range(round(length*1.7)):
+        a=R.uniform(.02,length-.02)
+        seep+=R.uniform(.28,.98)*np.exp(-((t-a)/R.uniform(.038,.142))**2)
+    p=centres[:,None]+normal*depth[:,None]*(.39+v[:,None,None])
     p+=Z*sign*(seep[:,None]*offsets*reach)[:,:,None]
     uv=np.stack(np.broadcast_arrays(t[:,None]*1.2,offsets[None]*.18),2)
     tone=np.array([.29,.44,.74,.96,.77,.54,.33])
-    c=(.65+v[:,None,None]*.61)*tone[None,:,None]*[1.,.93,.74]
+    c=(.29+v[:,None,None]*.94)*tone[None,:,None]*[1.,.93,.74]
     m.grid(ASH,p,uv,c,back=np.dot(np.cross(Z*sign,across),normal)<0)
 
 
@@ -399,8 +418,8 @@ def octant():
     """A map shelf bolted across a shallow blind niche and its brass dial."""
     m=Mesh()
     # A pinned hook reaching out from the keystone bears the red pendant.
-    craft.member(m,(-.01,.21,2.255),(-.01,-.40,2.255),.052,.052,BRZ,"bar",arris=.005)
-    craft.member(m,(-.01,.159,2.092),(-.01,-.236,2.255),.036,.032,BRZ,"strap",arris=.004)
+    craft.member(m,(-.51,.21,2.255),(-.51,-.40,2.255),.052,.052,BRZ,"bar",arris=.005)
+    craft.member(m,(-.51,.159,2.092),(-.51,-.236,2.255),.036,.032,BRZ,"strap",arris=.004)
     for z in (1.395,):
         craft.member(m,(-.665,-.148,z),(.665,-.148,z),.634,.118,made.STONE,"rib",arris=.022)
         m.solid((0,-.148,z),(1.33,.634,.118))
@@ -412,5 +431,9 @@ def octant():
     p=np.array([.332,-.22,1.747])
     craft.turned(m,p+[0,.096,0],FRONT,[(0,.263),(.06,.274),(.09,.24)],BRZ,"plate",16)
     craft.member(m,p,p+[0,.387,0],.105,.106,BRZ,"bar",arris=.008)
-    _star(m,p,.229)
+    for i,a in enumerate(np.linspace(0,math.tau,48,endpoint=False)):
+        n=np.array([math.sin(a),0,math.cos(a)])
+        craft.member(m,p+n*(.193 if i%4==0 else .222),p+n*.25,
+                     .009,.016,BRZ,"bar",arris=0.,col=.48)
+    _star(m,p,.184)
     return m

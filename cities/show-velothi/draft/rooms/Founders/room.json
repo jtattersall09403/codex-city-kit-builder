@@ -1075,6 +1075,20 @@
    "section": "velothi/Founders"
   },
   {
+   "id": "velothi/131df481773b5da7",
+   "mesh": "ARGVsCrossingTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
    "id": "velothi/6d7dfe3724acf420",
    "mesh": "ARGVsDralasFringe",
    "type": "STAT",
@@ -1337,6 +1351,20 @@
     0.28
    ],
    "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/a07aaa1f77dc3794",
+   "mesh": "ARGVsPackingSilk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.92,
+    0.046,
+    0.0
+   ],
+   "yaw": -0.24,
    "scale": 1.0,
    "section": "velothi/Founders"
   }

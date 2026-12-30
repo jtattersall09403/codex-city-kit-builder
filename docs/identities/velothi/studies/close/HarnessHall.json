@@ -2,20 +2,20 @@
  "leave": "Keep the stripping of the place visible. The removed armour leaves empty hooks. The workers are packing goods into lidded cases. Crates, sacks, pallet, worktables and tools use measured held stand-ins. Judge the placement, leave their proxy surfaces out.",
  "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
  "renders": [
-  "pleathigh-doors-1.jpg",
-  "pleathigh-doors-2.jpg",
-  "pleathigh-doors-3.jpg",
-  "pleathigh-doors-4.jpg"
+  "trackhigh-doors-1.jpg",
+  "trackhigh-doors-2.jpg",
+  "trackhigh-doors-3.jpg",
+  "trackhigh-doors-4.jpg"
  ],
  "renders_sha": [
-  "07a587c8cf353334c3837ffea31e60faac4f317fb5356bb372f230b0f17d88cf",
-  "c1d219a0e3cd7739fc583d6c61adac5abe3de80515ec6d1cee47857de02ded17",
-  "46ff8d828dfaf8bc96b9bd570e9512793e372cb9d54751c70d7747286a1f19cd",
-  "13974df365e29460f7f7bd40af251dd8e9cb853acfc3ad6c5051ee78f1f005d9"
+  "dbb56c9966018c30f23d6431c8bcda048e3244e94a6ab3d9e313f932bddb2815",
+  "e6bccae2b4796fe939b9adb42d7c7fd8b6b29e6cd7a2ef785250f58ca4a55f95",
+  "9ffc009a621b668575cba4de91474a826320f923e8cc6d40137247aabb78e15c",
+  "dd51d847131edf439d0e4f45fa68757819b7471f8a8eb9d0fdb37d312e6d7f04"
  ],
  "whole": {
   "score": 89,
-  "says": "The bright block facing and dark polygon seams dominate the foreground. The distant crescent and carved recess merge with the rear wall at aisle distance."
+  "says": "A hard black cage shadow obscures the vault ribs. The crescent fades into the back wall. Angular silt seams and a bright strip of projecting masonry compete with the hanging shells."
  },
  "squares": [
   {
@@ -28,23 +28,23 @@
     3.3
    ],
    "render": 2,
-   "there": "Paired ranks of raised petals in a deeply moulded red niche.",
-   "says": "The facets cast clear shadows but the tablet lacks the finer branching cuts between petals.",
-   "score": 94
+   "there": "Red inset with a raised spray of fluted leaves inside nested mouldings.",
+   "says": "Deep relief, layered rims and weathered brick give the niche comparable richness.",
+   "score": 98
   },
   {
    "square": "A2",
    "shows": "Suspended lantern with streaked panes, wire cage, finials and chain",
    "ours": [
-    3.5,
+    2.95,
     0,
-    4.55,
-    2.6
+    4.2,
+    3.4
    ],
    "render": 2,
-   "there": "Chain, pointed cap and crossing braces over scalloped red glass.",
-   "says": "The intricate cage and layered panes exceed the detail of the study.",
-   "score": 99
+   "there": "Lantern with interlocked rings, scalloped panes and a pointed cage.",
+   "says": "The linked chain and tracery add detail beyond the study.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Stepped stone ribs and courses of individually worn blocks.",
-   "says": "The irregular joints, grooves and shadows give comparable depth throughout the vault.",
-   "score": 98
+   "there": "Jointed ribs with three narrow mouldings crossing courses of rough stone.",
+   "says": "Weathered courses and stepped rib edges have comparable depth.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -70,8 +70,8 @@
     4.9
    ],
    "render": 1,
-   "there": "A narrow stack of projecting stones against the smooth pier.",
-   "says": "The facing ends in square ledges and deep slots. The study shows a thin broken skin with hairline cracks running around the corner.",
+   "there": "Bright projecting course of rough blocks over the fluted pier.",
+   "says": "Squared ledges interrupt the flutes. The study shows thin curling edges and fine cracks crossing the chipped corner.",
    "score": 78
   },
   {
@@ -84,8 +84,8 @@
     7.3
    ],
    "render": 1,
-   "there": "A hollow ribbed end with green patina and raised studs.",
-   "says": "The deeply textured folds and studded edge match the richness of the swirling grain.",
+   "there": "Recessed ridged end inside a corroded riveted band.",
+   "says": "The raised studs and rippled grain carry comparable detail around the opening.",
    "score": 97
   },
   {
@@ -98,9 +98,9 @@
     7.5
    ],
    "render": 1,
-   "there": "Two undulating shells with slung rims, straps and stirrups.",
-   "says": "The fittings and changing rib depth give both shells comparable detail.",
-   "score": 96
+   "there": "Dipped bronze rails with studs, hanging stirrups and a second ribbed shell.",
+   "says": "Layered straps and fittings add depth along the finely pitted ribs.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     9.9
    ],
    "render": 2,
-   "there": "A studded crescent on stepped mouldings over a web-carved arch.",
-   "says": "The layered relief and incised arch add detail even beyond the study.",
-   "score": 99
+   "there": "Bossed crescent above stepped lintel and arch with a web pattern.",
+   "says": "The incised arch and relief in the niche exceed the detail visible in the study.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     9.5
    ],
    "render": 3,
-   "there": "Four woven harness loops with studded ends on a timber and bronze rack.",
-   "says": "The buckles have blunt bars with little wear and the short hooks disappear against the rails. Removed armour excluded.",
-   "score": 92
+   "there": "Plank rack with capped pegs, empty hooks and four buckled harness loops.",
+   "says": "Short hooks merge into the rails. The buckles lack the thin worn edges of the study metalwork. Removed armour excluded.",
+   "score": 93
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     10
    ],
    "render": 1,
-   "there": "Silt breaking into flat plates beneath the suspended shell.",
-   "says": "Straight cuts of nearly constant width stop abruptly. Fine crumbling lips and shallow secondary cracks are missing.",
-   "score": 79
+   "there": "Scattered pointed fragments along thin dark seams below the shell.",
+   "says": "Repeated pyramidal chips stand upright across the silt. The study has flattened flakes that cluster along tapering splits.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -154,8 +154,8 @@
     10
    ],
    "render": 1,
-   "there": "A broad strip of polygonal silt plates over the paving.",
-   "says": "The dark seams make the silt look like another paving pattern. The study has scattered fine fissures, lifting flakes and grit grading into bare stone.",
+   "there": "Wide sandy strip with angular seams and a sawtooth edge across the flags.",
+   "says": "Long straight joints and triangular bites in the edge lack the branching fissures, lifted crust and gradual thinning onto stone.",
    "score": 76
   },
   {
@@ -168,8 +168,8 @@
     8.3
    ],
    "render": 1,
-   "there": "A crate set across two sacks beside the case at the aisle edge.",
-   "says": "The overlapping heights and clear passage match the study. Proxy surfaces excluded.",
+   "there": "Crate in front of two sacks beside a closed case at the edge of the aisle.",
+   "says": "The close grouping and staggered depths leave a clear path as in the study. Proxy surfaces excluded.",
    "score": 98
   },
   {
@@ -182,10 +182,10 @@
     10
    ],
    "render": 1,
-   "there": "A projecting block facing beside the lower pegs and rolls.",
-   "says": "A dark gap separates the thick facing from the pier. The study carries fine flaking and fractures across the corner. Removed greaves excluded.",
-   "score": 81
+   "there": "Lower hooks and rolled goods beside a thick strip of masonry against the pier.",
+   "says": "The facing ends in a dark slot. The study has shallow flaking and fractures that wrap around the base. Removed greaves excluded.",
+   "score": 82
   }
  ],
- "whole_sha": "79ea65bff5476cb9c96b3b87ef5318cf2569c842a945047e2d2887a41b42e006"
+ "whole_sha": "20cca5c01ad6df93a7b7b347e661673833434f65c494656c0c45029fcba33517"
 }

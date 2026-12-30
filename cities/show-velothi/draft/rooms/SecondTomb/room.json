@@ -666,15 +666,15 @@
    "kind": "lantern",
    "at": [
     2.82,
-    1.61,
+    2.11,
     1.855
    ],
    "light": true,
    "fixture": "ARGVsMeridianLamp",
    "light_at": [
     2.22,
-    1.42,
-    1.4
+    1.88,
+    1.48
    ],
    "colour": [
     1.0,
@@ -1019,13 +1019,13 @@
    "section": "velothi/SecondTomb"
   },
   {
-   "id": "velothi/75a271cf4b568725",
+   "id": "velothi/b30d290bd18169b1",
    "mesh": "ARGVsMeridianLamp",
    "type": "STAT",
    "slot": null,
    "position": [
     2.82,
-    1.61,
+    2.11,
     2.244
    ],
    "yaw": 0.0,

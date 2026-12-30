@@ -90,13 +90,33 @@ def spill(h):
         z=high-.087+lip**.62*(.24+.092*u)+ripple
         cs,sn=math.cos(angle),math.sin(angle)
         pts=np.stack([centre[0]+cs*x-sn*y,cy+sn*x+cs*y,z],2)
-        c=.51+.12*lip+ripple*2
+        c=.63+.17*lip+ripple*2
         m.grid(ASH,pts,pts[:,:,:2]/2.5,c,True,flip=True)
         for _ in range(6):
             pt=pts[R.randrange(2,9),R.randrange(2,8)]
             r=R.uniform(.026,.109)
             ledge(FLOOR,pt-[0,0,.57*r],(1.48*r,.96*r,r),
                   yaw=R.uniform(-1,1),tilt=R.uniform(-.34,.34))
+    # The bank shows in the ragged joint beside the broken pier. Let
+    # the fine material die into the wall at both edges. Larger stones
+    # push through it at the foot where the spill widens.
+    v,u=np.meshgrid(np.linspace(-1.,1.,13),np.linspace(0.,1.,62))
+    t=np.linspace(0,1,62)
+    outer=np.interp(t,[0,.11,.26,.38,.59,.74,.88,1],
+                    [1.46,1.04,.74,.63,.41,.34,.12,-.66])
+    axis=.17+.17*np.sin(11*u)+.075*np.sin(27*u)
+    wide=.22+.44*(1-u)**3+.082*np.cos(17*u)
+    y=axis+v*wide
+    x=outer[:,None]-.97*abs(v)**2.6+.057*np.sin(47*u+5*v)
+    x+=.036*np.cos(52*u-11*v)+rng.uniform(-.024,.024,x.shape)
+    # The steep bank is only visible at breaks in the retaining courses.
+    # Tuck the fines back behind each projecting stone.
+    for height in beds[2:-1]:
+        x-=.153*np.exp(-((u*h-height+.111+.055*v)/.136)**2)
+    z=u*h-.085+.058*np.sin(10*y+16*u)
+    bed=np.stack([x,y,z],2)
+    c=(.56+.16*np.sin(7*v+3*u)-.24*v**2+.105*np.sin(45*u+7*v))[...,None]*[1.,.96,.87]
+    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c)
     return m
 
 

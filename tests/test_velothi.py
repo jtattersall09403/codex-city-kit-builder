@@ -438,3 +438,20 @@ def test_fallen_slabs_keep_grain_along_the_arris():
     q = lengths > .35
     assert q.any()
     assert np.percentile(abs(grain[q]-lengths[q])/lengths[q], 90) < .20
+
+
+@pytest.mark.parametrize("radius,count", [(1.6, 48), (1.81, 60)])
+def test_dralas_inlay_clears_the_bronze_band(radius, count):
+    import vs_dralas
+    import vs_mound
+
+    band = vs_mound.tide_ring(radius)
+    border = vs_dralas.crossing_tiles(radius+.235, count)
+    assert 0 < border.count <= 6000
+    assert not border.boxes and not border.hulls
+    outside = max(np.linalg.norm(p[..., :2], axis=-1).max()
+                  for p, *_ in band.merged().values())
+    p, uv, c, n = border.merged()[stock.FLOOR]
+    assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+    assert np.linalg.norm(p[..., :2], axis=-1).min() > outside
+    assert p[..., 2].min() < 0 < p[..., 2].max() < .016

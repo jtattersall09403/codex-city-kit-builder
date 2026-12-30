@@ -72,7 +72,17 @@ def shrine(seed):
     q=Mesh()
     I._urn_relief(q,side*.34,.68+.062*(seed%4),.19,seed)
     I._urn_relief(q,side*.771,.41+.061*(seed%3),.141,seed+1)
-    m.add(q,(0,0,-1.179))
+    # One more badge high against the masonry. It clears the small
+    # offerings on the front half of the ledge.
+    I._urn_relief(q,side*.022,.46+.047*(seed%3),.112,seed+2)
+    m.add(q,(0,-.04,-1.179))
+    # Patinated wave mouldings turn back over the lower niches.
+    for j in (-1,1):
+        foot=np.array([j*.49,.847,1.08])
+        _swell(m,foot-[.452,0,0],foot+[.452,0,0],.216,.016)
+        for dx in (-.452,.452):
+            at=foot+[dx,0,0]
+            craft.member(m,at,at+[0,.24,0],.055,.064,BRZ,"bar",arris=.006)
     # Vary the size of the central bronze memorial among the households.
     # The backing stays at its original depth and its tenon remains seated.
     for p,uv,c,n in m.parts[METAL]:
@@ -235,6 +245,12 @@ def cloth(runner=False, w=1.54, h=1.67):
     wear=np.clip(t+.11*np.sin(36*u+7*t)+rng.normal(0,.076,t.shape),0,1)
     tint=(.85+.21*fold-.25*wear)[...,None]*[1.04,.57,.51]
     tint+=wear[...,None]**3*[.055,.12,.09]
+    # Fold crests lose their red first, especially at the sharp return
+    # over the offering table. Knotted areas retain a darker dye.
+    abrasion=np.clip(.48*fold+.18*np.cos(75*u-36*t)+.4*wear,0,1)
+    if runner:
+        abrasion=np.maximum(abrasion,.94*np.exp(-((t-.087)/.066)**2))
+    tint+=abrasion[...,None]**2*[-.38,.43,.36]
     m.grid(CLOTH,p,uv,tint,True,flip=True)
     P,U,C,N=m.parts[CLOTH].pop()
     centre=P.mean(axis=1)
@@ -286,4 +302,50 @@ def capital():
             p=np.stack((0*t,4.11*np.cos(t)-r,3.395+2.66*np.sin(t)),1)
             n=unit(np.stack((0*t,-2.66*np.cos(t),-4.11*np.sin(t)),1))
             sweep(m,TRIM,p,.31-.048*t,.273-.038*t,n,1.21,band="plain")
+    return m
+
+
+def crossing_tiles(radius=2.045, count=60):
+    """Two courses of inlaid porphyry. Opposed wedges make the broken waves."""
+    m,R=Mesh(),rand("waves at Dralas")
+    for i in range(count):
+        a=(i+.5)*math.tau/count
+        width=math.pi/count
+        for j in range(2):
+            r=radius+.093*j
+            # A broad darker path passes through the two kneeling places.
+            wear=abs(math.sin(a))**.38
+            t=np.linspace(-1,1,5)
+            d=a+width*t
+            arc=np.c_[np.cos(d),np.sin(d),0*d]
+            offset=.042*(1-abs(t))*(-1 if i%2 else 1)
+            p=arc*(r+offset[:,None])
+            q=p+.09*arc
+            h=R.uniform(.009,.015)*(.76+.24*wear)
+            centre=(p[2]+q[2])*.5
+            face=np.vstack((p,q[::-1],p[0]))
+            erosion=np.array([R.uniform(.018,.067) for _ in face])
+            erosion[-1]=erosion[0]
+            top=face+(centre-face)*erosion[:,None]
+            levels=np.stack([face-.004*Z,top+h*.65*Z,top+.041*(centre-top)+h*Z])
+            col=np.array((.98,.74,.51) if (i+j)%2 else (.38,.61,.58))*R.uniform(.71,1.14)*(.73+.27*wear)
+            uv=levels[...,:2]*1.31
+            m.grid(FLOOR,levels,uv,col,False,back=True)
+            tile=levels[-1,:-1][::-1]
+            m.poly(FLOOR,tile,tile[:,:2]*1.31,col)
+    return m
+
+
+def wrap(width=.84, length=.55):
+    """Red silk spread under the sorting, the ends doubled back."""
+    m=Mesh()
+    x,y=np.meshgrid(np.linspace(-.5,.5,35),np.linspace(-.5,.5,19))
+    edge=np.maximum(abs(x)*2,abs(y)*2)**8
+    ridge=np.sin(31*x+24*y+1.6*np.sin(15*x-3*y))
+    z=.008+.023*edge*(1+ridge)+.009*edge*np.cos(36*y+11*x)**2
+    p=np.stack([width*x+.033*edge*np.sin(23*y),length*y+.026*edge*np.sin(30*x),z],2)
+    uv=np.stack([x+.5,DYES.v("red",.28+y*.51)],2)
+    m.grid(CLOTH,p,uv,(.61+.09*np.sin(35*x+11*y))[...,None]*[1.,.91,.85])
+    for hem in [p[0],p[-1]]:
+        tube(m,METAL,hem,.004,4,.87)
     return m

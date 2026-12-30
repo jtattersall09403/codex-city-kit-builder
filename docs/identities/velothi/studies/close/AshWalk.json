@@ -2,22 +2,20 @@
  "leave": "The words give one fracture. Keep that green opening instead of the many windows. Small cases, sacks and the pick are held stand-ins. Judge their presence and layout, leave their temporary surfaces out.",
  "study_sha": "d2ce5bb320b9004508478d6839c3489495f6badf7498d7c47f3fbaeae1a45ca3",
  "renders": [
-  "pegsash-street-3.jpg",
-  "pegsash-street-4.jpg",
-  "pegsash-street-5.jpg",
-  "pegsash-street-6.jpg",
-  "madderash-street-7.jpg"
+  "bankash-street-5.jpg",
+  "bankash-street-6.jpg",
+  "bankash-street-7.jpg",
+  "bankash-street-8.jpg"
  ],
  "renders_sha": [
-  "33266bc828c232a79bc85efd4bbeb875e23a1130d94905595ffb31395dd23306",
-  "ac4d0a6abe2494de1f13f76467e9c2a59a34bebb3e1b52dc0274b31ac9f52f40",
-  "7c141e308cf237fabd7ebee925a8dd993f0705c6b399f08f1e5c0c6633d98ab6",
-  "c889ad08acedd75b96841cc788f0595305e06b3f33389a1285ade779031229cc",
-  "a0ca50bd22c05f25e63c3f899d27cc2abf0b8afe6f3629d1a6afb6c98f326fbd"
+  "eec8fb06aa3830be54eb8a273f3ac4e56d09a2b0fa2494ff6ad355ec21ed31e4",
+  "edc923f635450eb70016d6cdc64d497ff2c6fc4e318e782cb6b0708fd3f64f9d",
+  "856f7098dfecddf544f45c688de91d2ce6773d4cb8d9fa5beb9163d7979da627",
+  "0adcf073222dfbf08d371efe7d3cf356ad7674a196904212e6b8c40320f7af21"
  ],
  "whole": {
-  "score": 81,
-  "says": "The near equipment is cut off at the corners. The long bare foreground, isolated stones and overlapping tombs make the drift, sunken doors and distant ship harder to read."
+  "score": 82,
+  "says": "The frame cuts through the gear on both sides. The near tombs obscure the sunken row and the smooth central drift leaves a long bare approach."
  },
  "squares": [
   {
@@ -30,9 +28,9 @@
     7
    ],
    "render": 2,
-   "there": "Angular leaf clusters surround a trunk in a broken arch.",
-   "says": "Repeated fans fill the gap with few fine runners or moss strands following the fractured masonry and sill.",
-   "score": 65
+   "there": "Leaf sprays frame a trunk through a recessed arch between pilasters.",
+   "says": "The opening has a sharp, thin rim. Sparse strands hang from the sill with little moss rooting in cracks.",
+   "score": 75
   },
   {
    "square": "A2",
@@ -44,9 +42,9 @@
     4
    ],
    "render": 1,
-   "there": "Linked chains carry stars with layered pointed frames and a fine radial cage over red glass.",
-   "says": "The concentric frames and pierced rays carry at least as much detail as the study.",
-   "score": 98
+   "there": "Linked chain bearing a faceted brass star with a pierced globe.",
+   "says": "Layered points and crossed ribs over luminous glass give the lamp as much depth and fine detail as the study.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -58,8 +56,8 @@
     4
    ],
    "render": 1,
-   "there": "Stepped arch mouldings and projecting keystones under a block vault.",
-   "says": "The broad faces of the ribs have less pitting and edge wear than the study.",
+   "there": "Moulded arches with projecting keystones and deep brick courses.",
+   "says": "The study shows more pitting and worn joints across the broad faces of the ribs.",
    "score": 92
   },
   {
@@ -67,23 +65,23 @@
    "shows": "Deeply splayed round windows cut through the right springing, moss below.",
    "ours": null,
    "render": 1,
-   "there": "No further green openings.",
-   "says": "The brief deliberately limits the green fracture to one opening.",
+   "there": "No repeated high openings.",
+   "says": "The brief limits the green fracture to one opening, assessed in A1.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "Rounded tomb cap over a corroded metal band and red pierced lantern on a curled hook.",
    "ours": [
-    6,
+    7,
     4,
-    9,
+    10,
     7
    ],
    "render": 1,
-   "there": "A brass cage hangs from a bent arm below a studded lid and round boss.",
-   "says": "The lamp has broad bars with little piercing. The band has sparse patina and the stone corners stay sharp.",
-   "score": 84
+   "there": "Stepped cap and riveted band above a bent arm and polygonal lantern.",
+   "says": "The lantern has broad plain bars and the cap shows little streaking under the rivets.",
+   "score": 85
   },
   {
    "square": "B2",
@@ -95,65 +93,65 @@
     10
    ],
    "render": 2,
-   "there": "Knotted roots branch across the bank with thin looping tendrils.",
-   "says": "The bark breaks into bands at forks. Several roots end bluntly above the ash with few small tips entering it.",
-   "score": 75
+   "there": "Knotted trunk dividing into forked roots and thin tendrils over the drift.",
+   "says": "The bark grain changes abruptly at branch joints and several tips hang clear of the ash.",
+   "score": 81
   },
   {
    "square": "B3",
    "shows": "Opposing tilted tombs half sunk under a relief of a ship with curled ends, sail and waves above the far portal.",
    "ours": [
+    3,
     0,
-    2,
-    10,
-    10
+    7,
+    8
    ],
-   "render": 5,
-   "there": "Tilted tombs flank a webbed door below a raised ship with three sails.",
-   "says": "The left tomb fronts disappear behind one another. The ship has shallow wave lines and little detail at the ends of the hull.",
-   "score": 90
+   "render": 4,
+   "there": "Raised hull, sails and waves over a deeply framed door with radial straps and engraved webbing.",
+   "says": "The ship relief and fine interlocking metalwork give the portal comparable depth and detail.",
+   "score": 97
   },
   {
    "square": "B4",
    "shows": "Staggered tombs with medallions, stepped shoulders, verdigris trim and red caged lamps.",
    "ours": [
-    5,
+    5.5,
     4,
     9,
     8
    ],
    "render": 1,
-   "there": "Stepped tombs recede behind a round studded boss and hanging lamp.",
-   "says": "The rear lids repeat sharp ledges with little weathering and the nearer tomb conceals most of their fittings.",
-   "score": 85
+   "there": "Overlapping stepped lids with radial bosses, metal rims and a caged light.",
+   "says": "The stone shoulders repeat smooth edges with little chipping. The near lid hides most fittings behind it.",
+   "score": 86
   },
   {
    "square": "C1",
    "shows": "Open studded chest with bowls and patterned silk, worn shovels leaning beside tied sacks.",
    "ours": [
+    0,
+    4,
     6,
-    3,
-    10,
-    7
+    10
    ],
-   "render": 4,
-   "there": "A basket, sack, case, cup and bowl cluster on boards with a pick along the edge.",
-   "says": "The pick lies low against the boards and the vessels sit apart with little equipment leaning or spilling across the case.",
-   "score": 79
+   "render": 3,
+   "there": "Lidded basket, tied bundle, bowl, cup and tool on boards.",
+   "says": "The tool lies low across the boards and the vessels sit apart from the closed containers. The study clusters gear at several heights.",
+   "score": 75
   },
   {
    "square": "C2",
    "shows": "Second open chest with a hanging necklace, side handle and sacks nestled in stony ash.",
    "ours": [
-    1,
-    3,
-    4,
-    7
+    7,
+    8,
+    10,
+    10
    ],
-   "render": 4,
-   "there": "A small red case lies on boards with a tall jar, low bundle and scattered pieces.",
-   "says": "The bundle almost disappears into the boards. The jar lacks visible contact with the floor and the sparse spill sits well away from the case.",
-   "score": 64
+   "render": 1,
+   "there": "Single closed case at the bottom edge of the right platform.",
+   "says": "Only part of the case is visible and it sits isolated from any sacks or loose finds.",
+   "score": 59
   },
   {
    "square": "C3",
@@ -165,9 +163,9 @@
     10
    ],
    "render": 1,
-   "there": "Broad ash hummocks lead between banks dotted with angular stones.",
-   "says": "The near crests flatten into a broad apron. The rocks sit high with little fine grit gathered in the troughs.",
-   "score": 72
+   "there": "Shallow ripples between sloping banks with angular stones scattered along both margins.",
+   "says": "Broad smooth patches interrupt the drift. The study has sharper overlapping crests and fine rubble collected in the hollows.",
+   "score": 73
   },
   {
    "square": "C4",
@@ -179,10 +177,10 @@
     9
    ],
    "render": 3,
-   "there": "A ring and crossbars sit inside an engraved arch above a raised plinth.",
-   "says": "Little grain or abrasion shows on the door and sill. Ash barely banks against the straight plinth edge.",
-   "score": 84
+   "there": "Segmented ring and studded straps in an engraved arch above a projecting plinth.",
+   "says": "Little wear shows around the pull and the sill stands clear of the ash without small drifts in the corners.",
+   "score": 88
   }
  ],
- "whole_sha": "b583b2b309c2127fbc36d434862a3e1dd05c574ee5d5ee9f53307952811ab787"
+ "whole_sha": "65d1a47e103dc52e21a97a89594d3c78ade7b064bbbad182b3963a86330c197e"
 }

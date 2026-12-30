@@ -237,7 +237,7 @@ def crest(w=2.6):
         p=curve([(0,-.36,.63),(s*.44,-.36,.67),(s*.86,-.36,.92),
                  (s*1.04,-.36,1.37),(s*.98,-.36,1.88)],4)
         q=np.linspace(0,1,len(p))
-        sweep(m,TRIM,p,.36-.33*q*q,.18-.15*q*q,(0,-1,0),1.65)
+        sweep(m,TRIM,p,.41-.38*q*q,.18-.15*q*q,(0,-1,0),1.85)
         # The broad chased bronze inset follows the full arc to either
         # point, picked out against the white stone with a line of bosses.
         face=p-np.array([0,1,0])*(.18-.15*q*q)[:,None]
@@ -258,10 +258,10 @@ def chipped_pier(seed=0):
     """Five fluted stones bedded into the tapered spring of the driver's hall."""
     m = Mesh()
     rng = np.random.default_rng(448+seed)
-    x = np.linspace(-.199,.199,27)
+    x = np.linspace(-.169,.169,27)
 
     def bed(z):
-        return np.interp(z,[0.,1.2,2.4,3.05],[.34,.20,.17,.152])
+        return np.interp(z,[0.,1.2,3.4],[.34,.202,.138])
 
     for i in range(5):
         # The shell under the face stays continuous across the break. Centre
@@ -276,7 +276,7 @@ def chipped_pier(seed=0):
             h = np.interp(u,x,line)
             fluting = .010*np.cos(6*math.pi*u/.398)
             scar = np.clip((z-h+.025)/.083,0,1)
-            return bed(z)+.020+(.027+fluting)*scar**2*(3-2*scar)
+            return bed(z)+.010+(.017+fluting)*scar**2*(3-2*scar)
         levels = np.array([low+0*x,low+.015+0*x,(line+low)*.5,line-.009,line,
                            line+.015,line+.034,line+.059,(line+low+.64)*.5,
                            low+.579+tooth*.17,low+.599+0*x,low+.606+0*x])
@@ -286,9 +286,9 @@ def chipped_pier(seed=0):
             levels[-3:]-=.055+tooth*.69+.025*np.sin(33*x)
         yy = offset(x,levels)
         yy[:7]+=rng.uniform(-.003,.003,yy[:7].shape)
-        yy[0]-=.007
-        yy[-2]-=.009
-        yy[-1]-=.014
+        yy[0]-=.004
+        yy[-2]-=.004
+        yy[-1]-=.008
         # Turn both edges into the parent stone so no face ends in air.
         # Break the silhouette as well as the front. The bare ends
         # show almost in profile from the entrance to the hall.
@@ -300,7 +300,7 @@ def chipped_pier(seed=0):
             u[:,edge]-=side*loss[:,None]*np.array([1.,.64,.36,.13])
         front=np.stack([u,yy,levels],2)
         shades=np.array([.67,.82,.88,.83,.76,.85,.95,.91,.89,.92,.97,.74])
-        tone=(shades[:,None]*rng.uniform(.91,1.1,yy.shape))[...,None]*np.ones(3)
+        tone=(shades[:,None]*rng.uniform(.78,.92,yy.shape))[...,None]*np.ones(3)
         uv=np.stack([u*.79+seed*.33,levels*.79+.22*i],2)
         m.grid(FLOOR,front,uv,tone,True,flip=True)
         # Return the face into the rib with a continuous rebate.
@@ -317,10 +317,10 @@ def chipped_pier(seed=0):
             # The core occupies y <= bed(z). Roll under before that.
             notch=.18+.085*np.sin(z*21)+.035*np.sin(51*z+sign)
             feather=np.exp(-((t-notch)/.104)**2)
-            out=sign*edge[:,0:1]-.008*feather-.047*t**1.54
+            out=sign*edge[:,0:1]-.003*feather+.026*np.sin(math.pi*t)-.015*t**2
             out[:,0]=sign*edge[:,0]
             q=np.stack([sign*out,y,np.broadcast_to(z,y.shape)],2)
-            col=(.89+.063*np.cos(24*z+14*t)-.19*feather-.14*t)
+            col=(1.04+.073*np.cos(24*z+14*t)-.12*feather-.09*t)
             m.grid(FLOOR,q,q[:,:,[1,2]]*.79,col,True,flip=True)
             # A thin chip straddles the corner, following the actual course
             # on both faces. The broken lip curls outward at the arris.
@@ -340,7 +340,7 @@ def chipped_pier(seed=0):
         for sign in (-1,1):
             def hair(start,z0,length,dx,gauge,n):
                 t=np.linspace(0.,1.,n)
-                xx=np.clip(start+dx*t+rng.normal(0.,.007,n)*np.sin(math.pi*t),-.163,.163)
+                xx=np.clip(start+dx*t+rng.normal(0.,.007,n)*np.sin(math.pi*t),-.139,.139)
                 zz=z0+length*t
                 grid=xx[:,None]+gauge*(1-.94*t[:,None])*np.array([-1.,0.,1.])
                 heights=np.broadcast_to(zz[:,None],grid.shape)

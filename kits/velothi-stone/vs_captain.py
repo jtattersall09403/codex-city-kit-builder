@@ -62,9 +62,12 @@ def silt(length, *, cracked=False):
     m.tris(ASH,p,p[:,:,:2]/2.5,np.broadcast_to(col,hull.shape).reshape(p.shape))
     # The cracks are open joints between neighbouring plates. Break each
     # common edge in the same place on both sides before parting the lips.
-    n = 506
+    n = 431
     v = rng.uniform(.61,length-.61,n)
     u = track(v)+rng.uniform(-1.18,1.18,n)
+    # The bedding breaks up most densely in local patches at the
+    # margins. Wheel tracks and swept areas have no raised lip.
+    u[:168]=track(v[:168])+rng.choice([-1.,1.],168)*rng.uniform(.63,1.23,168)
     cells = sh.voronoi_polygons(sh.MultiPoint(np.c_[u,v]))
     pieces = sh.intersection(sh.get_parts(cells),sh.box(-1.59,.61,1.59,length-.61))
     pieces = pieces[~sh.is_empty(pieces)]
@@ -77,7 +80,7 @@ def silt(length, *, cracked=False):
     mid += np.sin(mid*[133.,93.])*np.minimum(dist[:,None]*.074,.019)
     # The polygon centroid keeps the fan inside even on the boundary.
     c = sh.get_coordinates(sh.centroid(pieces))[ids]
-    taper = rng.uniform(.012,.039,len(pieces))[ids,None]
+    taper = rng.uniform(.008,.025,len(pieces))[ids,None]
     curl = rng.uniform(.005,.016,len(pieces))[ids,None]
     def rings(xy):
         lip = xy+taper*(c-xy)
@@ -86,14 +89,15 @@ def silt(length, *, cracked=False):
         # Foot traffic at the centre crushes the edges almost flush.
         d = np.abs(lip[:,0]-track(lip[:,1]))
         lift = curl[:,0]*(.83+.23*np.sin(lip[:,0]*48+lip[:,1]*19))
-        lift *= .14+.86*np.clip(d/.64,0,1)
+        exposed=np.clip((d-.26)*1.83+.35*np.sin(8*lip[:,1]+5*lip[:,0]),0,1)
+        lift=lift*exposed-.016*(1-exposed)
         lift *= np.clip(cover/.021,0,1)
         toe = xy+.74*taper*(c-xy)
         return (np.c_[toe,cover-.014],np.c_[lip,cover+lift],
                 np.c_[core,ground(*core.T)+.46*lift])
     start, hinge, end = rings(ends[:,0]),rings(mid),rings(ends[:,1])
-    peak = np.c_[c,ground(*c.T)+.004]
-    tint = rng.uniform(.92,1.18,len(pieces))[ids,None,None,None]*brown
+    peak = np.c_[c,ground(*c.T)+.004-.021*np.clip(1.-abs(c[:,0]-track(c[:,1]))/.68,0,1)]
+    tint = rng.uniform(.94,1.07,len(pieces))[ids,None,None,None]*brown
     for (a,b,c0),(d,e,f) in ((start,hinge),(hinge,end)):
         vertices = np.stack((a,b,c0,d,e,f,peak),1)
         faces = [[0,3,4],[0,4,1],[1,4,5],[1,5,2],[2,5,6]]
@@ -106,19 +110,19 @@ def silt(length, *, cracked=False):
         m.tris(ASH,p,p[:,:,:2]/2.5,col.reshape(p.shape))
     # Each crumbling edge leaves a small family of flakes. Bury the
     # feet in the road, leaving the disturbed lip above the dust.
-    n=782
+    n=1640
     chosen=rng.choice(len(mid),n)
     centre=mid[chosen]
-    r=rng.uniform(.004,.028,(n,1))
+    r=rng.uniform(.006,.039,(n,1))
     a=rng.uniform(-math.pi,math.pi,(n,1))+np.arange(4)*math.pi/2
     xy=centre+rng.normal(0.,.033,(n,2))
     h=ground(*xy.T)
     q=xy[:,None]+r[...,None]*np.stack([np.cos(a),np.sin(a)],2)
-    top=np.c_[xy,np.maximum(h,0.)+r[:,0]*.58+.005]
+    top=np.c_[xy,np.maximum(h,0.)+r[:,0]*.70+.009]
     edge=np.dstack([q,np.minimum(h[:,None]-.006+0*a,ground(*np.moveaxis(q,2,0))-.002)])
     chips=np.stack([edge,np.roll(edge,-1,1),np.broadcast_to(top[:,None],edge.shape)],2)
     chips=chips[h>.005]
-    col=rng.uniform(.61,1.22,(len(chips),1,1,1))*brown
+    col=rng.uniform(.38,1.42,(len(chips),1,1,1))*brown
     p=chips.reshape(-1,3,3)
     m.tris(ASH,p,p[...,:2]/2.5,np.broadcast_to(col,chips.shape).reshape(p.shape))
     return m

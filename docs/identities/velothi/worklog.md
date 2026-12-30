@@ -281,3 +281,13 @@ All twelve rooms walked without a fault. The outdoor walk found an invisible lid
 ### 30 December, approaches
 
 Move the uphill view down so that the trestle shows beneath the owners' colours. Read the street with three extra views from the porters. Carry the silt cracks around discrete clay plates. A low patch down the centre shows the wear of wheels. The removable surface sits over a continuous bed. On the sea tombs, the lowest fan stones passed through the independent course beneath. Keep a shoulder higher than the bed by the thickness of the lower course's bevel. The close view from the water is the test. On the ash street, the old rectangular trim strip stretched over the broad top of a fallen stone. Map the top to the paving sheet and lay the sides out by arclength. Add a return behind the ship above the head of the opening to stop the wedge of sky behind the capital.
+
+### 30 December, joint and return
+
+Use the explorer views for the next comparisons. The new quick drawing rendered the shell and its goods, but lost the pools of light under the cages. In the drivers’ hall, bring the stone facing back into the rib along the actual spring line and put the last lamp clear of the carved horn. At the sea tombs the repeated peaks were caused by varying the height independently at every vertex. Give a long run a common wet bed, with local tails where it drains. The well also needs one common profile at each joint. Its broken edge belongs on the outside of the stone, where a chip can fall away.
+
+The two courses of the founders’ inlay use one zigzag joint, so they stay together even where the colour changes. Under the plunder the wrapping silk is spread for work. In the street the jar stood too near the board end. Carry the boards out under the full footprint and pull the jar in. The little pockets on the mound steps lacked a source. Let the ash bank itself show through at the crack beside the split pier.
+
+### 30 December, evening check
+
+The latest order stops new studies. All seventeen have their own already, so retain their existing comparisons. The freshly built kit has 496 models, 110 distant forms and 28 texture files. The heaviest 25 squares reach 249,624 triangles. The walk checked 5,851 outdoor points and all twelve rooms without a fault. 102 tests passed. The sixteen short comparisons still block hand-over. The least convincing details remain the dark pier return and the separate plates in the hall, the shelf groups and the wear along the rim at sea, and the lips of the fracture above the ash.
