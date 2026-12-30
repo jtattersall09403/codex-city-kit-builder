@@ -37,7 +37,7 @@ def main():
     # the land reaches past 5,000 units: by that the explorer knows the game's units from metres
     x = np.arange(-80, 80.1, 1.); y = np.arange(-80, 80.1, 1.); X, Y = np.meshgrid(x, y); Z = scene.land(X, Y); np.savez_compressed(D/'land.npz', x=x*G, y=y*G, height=(Z*G).astype('f4'), z=(Z*G).astype('f4'))
     water.write(D, o.rows, [0, 0]); river = dict(outline=[[-70, -37], [70, -37], [70, -15.9], [-70, -15.9]], level=0., deep=2.8, kind='marsh', type='river', how='cell', marked=True)
-    dump('water.json', [dict(s, outline=[[a*G, b*G] for a, b in s['outline']], level=s['level']*G, **({'low': s['low']*G, 'high': s['high']*G} if 'low' in s else {})) for s in [river, *o.still]])
+    dump('water.json', [dict(s, outline=[[a*G, b*G] for a, b in s['outline']], level=s['level']*G, **({'enters': [v*G for v in s['enters']]} if 'enters' in s else {}), **({'low': s['low']*G, 'high': s['high']*G} if 'low' in s else {})) for s in [river, *o.still]])
     print(len(N), 'models and', len(W), 'of moving water,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside;', len(o.rows), 'rows of water outside,', len(P['SpringHall'].rows), 'inside'); [print('WRONG', b) for b in bad]; return bool(bad)
 
 
