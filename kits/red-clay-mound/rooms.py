@@ -39,7 +39,7 @@ class Room(earth.Site):
         import age; age.wear(m, self.seed, self.depth, self.soot, **self.age)
         weather.apply(m, self.climate, KIND, foot=lambda x, y: self.depth(x, y), fires=self.soot, indoors=True); weather.apply(self.m, self.climate, KIND, foot=-9., fires=self.soot, indoors=True); m.add(self.m)
         if self.fit.count: weather.apply(self.fit, self.climate, KIND, foot=-9., fires=self.soot, indoors=True)          # what people brought in is a model of its own beside the shell
-        P = {'all': m, **({'fit': self.fit} if self.fit.count else {})}; shade.place(P, [(k, (0, 0, 0), 0., 1.) for k in P], reach=reach, low=low, skip=(DAY,)); return {**(earth.parted(self.name, m, run) if part else {self.name: m}), **({self.name+'Things': self.fit} if self.fit.count else {})}
+        P = {'all': m, **({'fit': self.fit} if self.fit.count else {})}; shade.place(P, [(k, (0, 0, 0), 0., 1.) for k in P], reach=reach, low=low, skip=(DAY, 'RcView')); return {**(earth.parted(self.name, m, run) if part else {self.name: m}), **({self.name+'Things': self.fit} if self.fit.count else {})}
 
     def depth(self, x, y):
         """The floor's height under a point: a chamber's, or a way's."""
@@ -166,8 +166,7 @@ def tall_window(s, a, z=.85, w=.86, h=1.15, c=(0, 0), day=(.86, .82, .72), stren
     """The inside of a round-topped window: a deep sill to set a jar on, splayed sides, a reed blind half down, the day behind it. Its place outside is houses.window(tall=)."""
     a = a*DEG; p = wall_at(s, a, z+.4, c); p = np.r_[p[:2], z]; o = _out(a); v = np.array([-o[1], o[0], 0]); yaw = a-math.pi/2; co, si = math.cos(yaw), math.sin(yaw)
     def f(P): q = P-p.astype('f4'); t = q @ o.astype('f4'); u = np.abs(q @ v.astype('f4')); g = .20*np.clip(.5-t, 0, .7); W = w/2+g; top = q[:, 2]-(h+g*.7); return np.maximum(np.maximum(np.where(top > -W, np.hypot(u, top+W)-W, u-W), -q[:, 2]), np.abs(t-deep/2+.2)-deep/2-.2)
-    s.b.dig(clay.Shape(f, p-1.1, p+1.5, True), k=.09); s.b.flat(clay.block(p+o*(deep/2-.02)-[0, 0, .1], (w+.4, deep+.1, .2), yaw, .01), cut=True, k=.02); s.levels |= {round(z, 3), round(z+h, 3)}; b = p+o*(deep-.03); g_ = np.random.default_rng(int(abs(a*50))); X_ = np.linspace(-1, 1, 15)*(w/2+.10); wood = h*(.40+.07*np.sin(np.arange(15)*1.9)+g_.uniform(-.03, .03, 15)); shore = np.full(15, h*.24)          # the day beyond it: pale sky, a far line of trees, the water
-    for lo_, hi_, c0, c1 in ((np.full(15, -.06), shore, (.20, .24, .22), (.34, .38, .36)), (shore, wood, (.035, .055, .03), (.10, .135, .085)), (wood, np.full(15, h+.08), (.50, .55, .54), (.40, .47, .50))): G_ = np.array([[b+v*x+[0, 0, y] for x, y in zip(X_, e_)] for e_ in (lo_, hi_)]); s.m.grid('RcDay', G_, np.stack(np.meshgrid(np.linspace(.3, .7, 15), (.4, .6)), -1), np.stack([np.tile(c0, (15, 1)), np.tile(c1, (15, 1))]), True, flip=bool(np.cross(G_[0, 1]-G_[0, 0], G_[1, 0]-G_[0, 0]) @ o > 0))
+    s.b.dig(clay.Shape(f, p-1.1, p+1.5, True), k=.09); s.b.flat(clay.block(p+o*(deep/2-.02)-[0, 0, .1], (w+.4, deep+.1, .2), yaw, .01), cut=True, k=.02); s.levels |= {round(z, 3), round(z+h, 3)}; b = p+o*(deep-.03); g_ = (a*.37) % .5; s.m.quad('RcView', *[b-v*x*(w/2+.10)+[0, 0, y] for x, y in ((-1, -.06), (1, -.06), (1, h+.08), (-1, h+.08))], [(g_, .02), (g_+.5, .02), (g_+.5, .98), (g_, .98)], 1.)          # the day beyond it, a picture of the lake
     cover.reed_wall(s.m, tuple((b-o*.09-v*w*.5)[:2]), tuple((b-o*.09+v*w*.5)[:2]), z+h*.42, h*.56, FIBRE, ragged=.02, seed=int(abs(a*9))); works.pole(s.m, b-o*.10-v*w*.52+[0, 0, h*.42], b-o*.10+v*w*.52+[0, 0, h*.42], .024, WOOD, sides=6, seed=5); del co, si
     s.lights.append(dict(kind='daylight', id=f'day-{len(s.lights)}', at=(p-o*.45+[0, 0, h*.5]).round(3).tolist(), radius=4.2, strength=strength, colour=list(day), shadow=False, fixture='the window')); return p
 
@@ -178,6 +177,7 @@ def thatch_inside(s, c, r, z, high, hole=.36, seed=0, rafters=14):
     g = np.random.default_rng(seed); t_ = Mesh(); cover.thatch(t_, lambda u, t: f(math.tau*u, 1.06*t-.03, -.02), FIBRE, course=.60, sheaf=.60, thick=.07, seed=seed, col=.95, under='thatch', out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.))
     for k, rows in t_.parts.items():          # only what is seen from below
         for P, U, C, N in rows: n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); C_ = P.mean(1); i = n[:, 2] < 0; i.any() and s.m._put(k, P[i], U[i], C[i]*np.clip(1.15-.55*(C_[i, 2]-z)/high, .4, 1.15)[:, None, None], N[i])
+    A_ = np.linspace(0, math.tau, 19); K_ = np.linspace(-.04, 1.04, 5); G_ = np.array([[f(a, t, -.075) for a in A_] for t in K_]); s.m.grid(TROD, G_, G_[..., :2]/4, np.array([.34, .28, .20]), True, flip=np.cross(G_[0, 1]-G_[0, 0], G_[1, 0]-G_[0, 0])[2] > 0)          # old, sooted reed behind it: no gap between two sheaves shows the dark
     B = [math.tau*(i+g.uniform(-.10, .10))/rafters for i in range(rafters)]
     for i, a in enumerate(B): works.pole(s.m, f(a, -.03, .12), f(a, .99, .10), .058, WOOD, sides=6, seed=seed+i, taper=.7, col=.62)
     for j, t in enumerate((.20, .42, .63, .82)):

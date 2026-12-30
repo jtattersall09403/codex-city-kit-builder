@@ -164,7 +164,14 @@ MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CL
         'RcGoods': lambda: (*goods.goods(stock.WARES), None, None), 'RcCloth': lambda: (*cloth.cloth(stock.CLOTHS), None),
         'RcMetal': lambda: (*metal.pair(metal.of(metal.IRON, rust=.35) if hasattr(metal, 'of') else metal.IRON, metal.BRONZE), None, None),
         'RcGlass': lambda: (lambda c, h, s, m, g: (c, h, s, m, None, g))(*glass.window(glass.Window(pattern='slat', panes=(1, 9), tints=(((150, 104, 60), 1.),), lead=(66, 48, 34), bar=.034, raised=.014, clear=.1, lamp=(236, 140, 62), dirt=.6, seed=65))),
-        'RcCoil': lambda: (*plaster.plaster(COILS), None, None), 'RcEdges': lambda: edges(), 'RcCarved': lambda: (*masonry.curled(BLOCKS), None, None), 'RcMarks': lambda: (*stains.stains(), None), 'RcLeaf': lambda: (*leaf.leaf(stock.GREEN), None) if len(leaf.leaf(stock.GREEN, 64)) == 5 else leaf.leaf(stock.GREEN), 'RcSilk': lambda: (lambda c, h, s, m, g: (c, h, s, m, None, g))(*glass.silk()), 'RcDye': lambda: vat(), 'RcWater': lambda: spray(), 'RcDay': lambda: day(), 'ground': lambda: ground()}
+        'RcCoil': lambda: (*plaster.plaster(COILS), None, None), 'RcEdges': lambda: edges(), 'RcCarved': lambda: (*masonry.curled(BLOCKS), None, None), 'RcMarks': lambda: (*stains.stains(), None), 'RcLeaf': lambda: (*leaf.leaf(stock.GREEN), None) if len(leaf.leaf(stock.GREEN, 64)) == 5 else leaf.leaf(stock.GREEN), 'RcSilk': lambda: (lambda c, h, s, m, g: (c, h, s, m, None, g))(*glass.silk()), 'RcDye': lambda: vat(), 'RcWater': lambda: spray(), 'RcDay': lambda: day(), 'RcView': lambda: view(), 'ground': lambda: ground()}
+
+
+def view(n=512):
+    """What is seen through a window that looks over the lake: pale sky, a far wood in the haze, a near one, the water with the wood's shade on it."""
+    v = 1-(np.mgrid[0:n, 0:n][0]+.5)/n; f = lambda k, a, b: field.noise(800+k, a, b, 1., shape=(n, n)); L = lambda q: plaster.lin(q)[None, None]; sky = np.clip((v-.45)/.55, 0, 1)[..., None]; c = L((214, 219, 214))*(1-sky)+L((168, 190, 206))*sky; c = c*(1+.05*f(1, 2, 7))[..., None]
+    for k, top, rough, col in ((2, .53, .018, (150, 166, 158)), (3, .47, .032, (96, 116, 96)), (4, .41, .050, (48, 64, 42))): line = top+rough*(.8*np.abs(np.sin(np.arange(n)/n*math.pi*(9+4*k)+2*f(k, 3, 12)[0]))[None]**.5+.55*f(k, 4, 20)[:1]+.10*f(k+5, 60, 200)[:1]-.5); on = field.ease(line-v, -.004, .006); c = c*(1-on[..., None])+L(col)*(1+.22*f(k+9, 30, 150))[..., None]*on[..., None]
+    w = field.ease(.30-v, -.004, .004); deep = np.clip((.30-v)/.30, 0, 1); wave = f(20, 6, 40)[:, :1]*.10+.06*f(21, 20, 90); lake = L((70, 86, 70))*(1-deep)[..., None]+L((150, 164, 162))*deep[..., None]; c = c*(1-w[..., None])+lake*(1+wave)[..., None]*w[..., None]; c = c.clip(0, 1).astype('f4'); return c*.5, 0*v.astype('f4'), 0*v.astype('f4'), 1., None, c
 
 
 def day(n=256):

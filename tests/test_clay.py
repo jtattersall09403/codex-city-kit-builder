@@ -59,7 +59,7 @@ def test_a_lit_window_glows_to_whoever_looks_in():
     import rooms
     s = border.stone('Slit', 1); border.slit(s, (0, 0, 1.), 0.); assert s.m.parts['RcSilk'][0][3][..., 0].min() > .9
     s = earth.Site('Tall', 1); houses.window(s, np.array([0, 0, 1.5]), 0., .35, tall=1.); assert s.m.parts['RcGlass'][0][3][..., 0].min() > .9
-    s = rooms.Room('Day', 1); rooms.chamber(s, (0, 0), 3., 0, 3.); rooms.tall_window(s, 0.); assert s.m.parts['RcDay'][0][3][..., 0].max() < -.9
+    s = rooms.Room('Day', 1); rooms.chamber(s, (0, 0), 3., 0, 3.); rooms.tall_window(s, 0.); assert s.m.parts['RcView'][0][3][..., 0].max() < -.9
 
 
 def test_a_coat_ends_in_crumbled_plaster_and_its_strips_face_the_room():
