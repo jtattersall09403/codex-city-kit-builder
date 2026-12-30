@@ -1,8 +1,6 @@
 """What grows and gathers in the deep: roots, creepers, glowing caps, dripstone, crystal, fallen stone, and what beasts leave. Every call adds to a Mesh M in metres.
 
 H is the carved Hollow (kits/core/lite/hollow.py) after its cut: H.roof, H.drop and H.snap say where the rock is, so nothing hangs in the air. R is a random.Random: another seed, another plant."""
-import functools
-import functools
 import math
 
 import numpy as np
@@ -581,77 +579,12 @@ def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.34):
 MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")}, **{k: ("seam", k) for k in ("wall", "pillar", "portal", "pane")}, **{k: ("step", k) for k in ("rims", "mound", "bank", "bridge")}, **{k: ("cove", k) for k in ("shore", "altar", "abalone", "stove")}, **{k: ("fig", k) for k in ("fig", "hut", "bunk", "hide")})
 
 
-@functools.lru_cache(None)
-def _figure(sheet, k):
-    from lite.sculpt import figure
-    from stock import HERE
-    return figure(HERE/"made", sheet, k)
-
-
-@functools.lru_cache(None)
-def _tone(sheet):
-    from PIL import Image, ImageFilter
-    from stock import HERE
-    d = np.asarray(Image.open(HERE/"made"/f"{sheet}_d.jpg").convert("L").resize((512, 512), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.5)), float)
-    return d/(d[d > 12].mean()*1.05)
-
-
-def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1., deep=None, roll=0, lay=False, mat=None, below=None, face=None, ground=None, edge=0., tile=None):
-    """A sculpt of made/ (kits/core/lite/sculpt.py), facing -y before yaw, its foot at `at`. tall: its height in metres, or as it was made; wide: how much broader than it was made for its height; deep: the same for its depth.
-    low: how dark its foot is. For a slab of rock: roll, quarter turns in its own plane, so that one sculpt is four; lay, on its back with its face up. mat: another material than its sheet's. below: only what lies under this share of its height; face: only what lies in this share of its depth at its front, for a slab let into a wall. ground: a carved space whose floor it follows, as a bank does. edge: metres that its rim is bent back into what it lies on, so that no square shows. tile: (material, metres): that sheet laid over it at its own scale, with the sculpt's own light and dark kept at the corners, for what is much bigger than a man."""
+def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1., mat=None, **k):
+    """A sculpt of made/ by its name, as `lite.sculpt.place` lays it: facing -y before yaw, its foot at `at`, `tall` metres high, `wide` times as broad as it was made."""
+    from lite import sculpt
     import stock
-    sheet, k = MADE[name]
-    P, N, U = _figure(sheet, k)
-    P, N = P.copy(), N.copy()
-    if below:
-        q = P[..., 2].max(1) < below*P[..., 2].max()
-        P, N, U = P[q], N[q], U[q]
-    if face:
-        q = P[..., 1].mean(1) < P[..., 1].min()+face*np.ptp(P[..., 1])
-        P, N, U = P[q], N[q], U[q]
-    for _ in range(roll % 4):
-        P, N = P[..., [2, 1, 0]]*(1, 1, -1), N[..., [2, 1, 0]]*(1, 1, -1)
-    if roll % 4:
-        P = P-np.array([(P[..., 0].min()+P[..., 0].max())/2, 0, P[..., 2].min()])
-    if lay:                                                            # -1: on its face, as part of a roof
-        q = (1, 1, -1) if lay > 0 else (1, -1, 1)
-        P, N = P[..., [0, 2, 1]]*q, N[..., [0, 2, 1]]*q
-        P = P-np.array([0, (P[..., 1].min()+P[..., 1].max())/2, P[..., 2].min()])
-    top = P[..., 2].max()
-    z = tall/top if tall else 1.
-    S = np.array([z*wide, z*(deep or wide), z])
-    a, b = math.cos(yaw), math.sin(yaw)
-    T = np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])
-    c = (low+(1-low)*np.clip(P[..., 2:]/top*2.4, 0, 1))*np.asarray(col, float)*np.ones(3)
-    Q = P*S
-    if edge:
-        x, w = (0, 1 if lay else 2), 2 if lay else 1
-        half = np.array([np.ptp(Q[..., i])/2 for i in x])
-        mid = np.array([(Q[..., i].min()+Q[..., i].max())/2 for i in x])
-        q = np.clip((np.abs(Q[..., x]-mid)/half).max(-1)-.62, 0, .38)/.38
-        Q[..., w] += edge*q**2*(-1 if lay == 1 else 1)
-    if tile:
-        d = _tone(sheet)
-        n = len(d)
-        c = c*np.clip(d[np.clip(((1-U[..., 1])*n).astype(int), 0, n-1), np.clip((U[..., 0]*n).astype(int), 0, n-1)], .3, 1.35)[..., None]
-        f = np.abs(np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0])).argmax(-1)
-        U = np.where((f == 0)[:, None, None], Q[..., [1, 2]], np.where((f == 1)[:, None, None], Q[..., [0, 2]], Q[..., [0, 1]]))/tile[1]
-        mat = tile[0]
-    W = Q@T+np.asarray(at, float)
-    if ground is not None:
-        lo, hi = W.min((0, 1)), W.max((0, 1))
-        gx, gy = np.linspace(lo[0], hi[0], 14), np.linspace(lo[1], hi[1], 14)
-        F = np.array([[(lambda f: at[2] if f is None else f)(ground.drop((x, y, at[2]+1.2), 5.)) for y in gy] for x in gx])
-        F = np.clip(F, at[2]-1.5, at[2]+1.)
-        i, j = np.clip((W[..., 0]-lo[0])/(hi[0]-lo[0])*13, 0, 12.999), np.clip((W[..., 1]-lo[1])/(hi[1]-lo[1])*13, 0, 12.999)
-        a_, b_ = i.astype(int), j.astype(int)
-        u, v = i-a_, j-b_
-        W[..., 2] += F[a_, b_]*(1-u)*(1-v)+F[a_+1, b_]*u*(1-v)+F[a_, b_+1]*(1-u)*v+F[a_+1, b_+1]*u*v-at[2]
-    M.tris(mat or {v: q for q, v in stock.MADE.items()}[sheet], W, U, np.clip(c, 0, 1), unit(N/S)@T)
-    if solid:
-        r = np.percentile(np.abs(Q[..., :2]), 82, axis=(0, 1))
-        M.hull([np.array([x*r[0], y*r[1], q])@T+np.asarray(at, float) for x in (-1, 1) for y in (-1, 1) for q in (0, Q[..., 2].max()*.96)])
-    return Q
+    sheet, n = MADE[name]
+    return sculpt.place(M, stock.HERE/"made", sheet, n, mat or {v: q for q, v in stock.MADE.items()}[sheet], at, yaw, tall, wide, col, solid, low, **k)
 
 
 def panel(M, name, at, n, tall, wide=1., deep=1.8, let=.1, **k):

@@ -1,4 +1,4 @@
-"""Moving water nobody holds, made to your stone: a channel, a chute, a wet wall, a coloured fall, a run of sap. docs/water.md is the recipe.
+"""Moving water nobody holds, made to your stone: a channel, a chute, a wet wall, a run of sap. docs/water.md is the recipe.
 
     from lite import water_own
     c = water_own.channel([(0, 0, 0), (0, -9, 0)], wide=1.0, deep=.18, name='XanSpring')      # its line at the water's middle, downstream
@@ -9,18 +9,17 @@ speed is the length of a tile times the tiles a second, and it follows the line,
 The numbers are the game's own of the nearest piece: Whiterun's channels (foam at 94 to 120 units a second, a loop of 4.167 s, over a sheet of
 the water shader), its creek (86 to 117), its falls (206 to 499), its water on a wall (79 to 106), its thick liquids (4 to 31)."""
 import math
+import hashlib
 import struct
 import subprocess
 import sys
-import hashlib
 from pathlib import Path
 import numpy as np
-if __package__: from .mesh import Mesh; from .water import U, Spot, WADE, pool, way_out
-else: sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from lite.mesh import Mesh; from lite.water import U, Spot, WADE, pool, way_out
+if __package__: from .mesh import Mesh; from .water import COLOUR, U, Spot, WADE, pool, way_out
+else: sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from lite.mesh import Mesh; from lite.water import COLOUR, U, Spot, WADE, pool, way_out
 
 # units a second, by kind: (slowest, usual, fastest) of the measured page
-SPEED = {'channel': (86, 107, 120), 'chute': (206, 250, 319), 'wall': (79, 92, 106), 'fall': (206, 319, 499), 'sap': (10, 22, 31)}
-COLOUR = {'clear': (.678, .678, .678), 'peat': (.52, .37, .20), 'green': (.44, .56, .36), 'silt': (.60, .52, .40), 'sap': (.95, .50, .10)}
+SPEED = {'channel': (86, 107, 120), 'chute': (206, 250, 319), 'wall': (79, 92, 106), 'fall': (206, 319, 499), 'sap': (10, 28, 31)}
 _arr = lambda v: np.asarray(v, float)
 
 
@@ -73,46 +72,94 @@ class Own(Spot):
 def channel(path, wide, deep, name, speed=None, colour='clear', white=1.):
     """Water in a cut bed. path: the middle of its surface, downstream, level or falling up to 1 in 6. white: how much foam, 0 to 1.5 (0: a lazy ditch)."""
     L = smooth(path, turn=max(.5, wide/2+.35)); f = abs(L[-1, 2]-L[0, 2])/np.linalg.norm((L[-1]-L[0])[:2]); v = speed or float(np.clip(SPEED['channel'][1]+80*f, *SPEED['channel'][::2])); e = .05
-    S = [sheet('water', L, wide+2*e, v, 7.0, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, wide+2*e, v, 1.72*v/107, 'white', (.10*white, .42*white, .5*white, .42*white, .30*white), 5, lift=.025, colour=colour, order=1, edge=.35, tiles_across=max(1, round(wide/1.3)))]
-    c = Own('channel', name, S, wide=wide, deep=deep, over=.10, slope=round(float(f), 3), wade=deep <= WADE); c.line = L; return c
+    S = [sheet('water', L, wide+2*e, v, 7.0, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, wide+2*e, v, 1.72*v/107, 'whitefall', (.30*white, .48*white, .52*white, .50*white, .45*white), 5, lift=.025, colour=colour, order=1, edge=.35, tiles_across=max(1, round(wide/1.3)))]
+    c = Own('channel', name, S, wide=wide, deep=deep, over=.10, slope=round(float(f), 3), wade=deep <= WADE); c.line = L; F = L[-1]-L[0]; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(F[0], F[1])) % 360, 1))
+    if deep > .4 and abs(L[:, 2]-L[0, 2]).max() < .1 and min(np.ptp(L[:, 0]), np.ptp(L[:, 1])) < .1: lo, hi = L.min(0), L.max(0); w = np.where(np.ptp(L, axis=0)[:2] < .1, wide/2, 0); c.rows[0]['wet'] = [*(lo[:2]-w).round(3).tolist(), round(float(lo[2])-deep, 3), *(hi[:2]+w).round(3).tolist(), round(float(hi[2]), 3)]          # a straight, level run that a player wades: its box is wet
+    return c
 
 
 def chute(path, wide, deep, name, colour='clear', speed=None):
     """Water down a slope steeper than 1 in 6: it quickens from a channel's speed to a fall's. End it over a basin or on a channel's head."""
-    L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][2]*1.2, SPEED['chute'][1]); q = (lo, (lo+hi)/2, hi); w = wide+.10; tile = 2.2
-    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'white', (.30, .60, .80, .75), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
-    c = Own('chute', name, S, wide=wide, deep=deep, over=.18); c.line = L; return c
+    L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][1], SPEED['chute'][1]); fell = np.maximum.accumulate(L[0, 2]-L[:, 2]); q = lo+(hi-lo)*np.sqrt(np.clip(fell/max(fell[-1], .01), 0, 1)); w = wide+.10; tile = 2.2
+    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.50, .66, .78, .80), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
+    c = Own('chute', name, S, wide=wide, deep=deep, over=.18); c.line = L; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(L[-1, 0]-L[0, 0], L[-1, 1]-L[0, 1])) % 360, 1)); return c
 
 
 def wet_wall(path, wide, name, out=(0, -1, 0), colour='clear', speed=None):
     """A film of water down a wall or a root: the line runs on its face, `out` is the way the face looks."""
-    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'fluid', (.05, .5, .55, .1), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'white', (0, .25, .3, 0), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
+    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'film', (.0, .8, .9, .9, .7, .3), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .22, .28, .25, .1), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
     return Own('trickle', name, S, wide=float(np.max(wide)), thick=.05)
 
 
-def throw(drop, out):
-    """The line of a sheet that leaves level and falls: `out` metres forward after `drop`."""
-    t = np.linspace(0, 1, max(8, int(drop/.35)))**1.1; z = np.r_[.10, .06, -drop*t]; y = np.r_[.30, .12, -out*np.sqrt(t)*(1-.18*t)/.82]; return np.stack([0*z, y, z], 1)
-
-
-def coloured_fall(drop, wide, deep, name, colour='peat', speed=None, spread=1.35):
-    """A fall of brown, green or silted water, which no record can colour: two crossed sheets as the thin falls have, foot `min(.5, half the depth)` under water. It throws 0.14 of its height, as the thin 512 does."""
-    under = min(.5, deep*.5); L = throw(drop+under, .14*(drop+under)); v = speed or float(np.clip(231+9*(drop-7), *SPEED['fall'][::2])); w = np.linspace(wide, wide*spread, 4); tile = 304.5/U*max(.45, min(1.6, drop/7.3)); e = .97
-    S = [sheet('front', L, w, v, tile, 'fluid', (.12, .45, .42, .36, .08), 7, up=(0, -1, 0), bow=.10*wide, colour=colour), sheet('cross', L*[1, .72, 1], w*.62, v*1.03, tile*1.04, 'fluid', (.05, .40, .35, .3, 0), 7, up=(0, -1, 0), bow=.24*wide, order=1, shift=(.37, .61), colour=colour)]
-    f = Own('fall', name, S, [dict(at=[0, -.10, 0], half=[wide*.42, .06], round=False, rate=30., life=round(math.sqrt(2*drop/(315/U)), 2), speed=0., up=[0, 0, 1], spread=0., pull=315/U, size=.2, most=82, kind='fall')], notch=round(wide*.9, 2), sheet=wide, sill=-.03, wall=.12, cheek=.25, over=.27, reach=.4, foot=round(wide*spread, 2), lands=[round(float(L[-1, 1]), 2)-.2, round(float(L[-1, 1]), 2)+.3], under=under, basin=[round(wide*spread+.5, 2), round(.14*drop+.12+.35*wide*spread+.45, 2)], feed=0.)
-    f.drop, f.deep = drop, deep; b = f.hole['basin']; f.still.append(dict(outline=[[-b[0]/2, .12-b[1]], [b[0]/2, .12-b[1]], [b[0]/2, .12], [-b[0]/2, .12]], level=-drop, deep=deep, kind='pool', type='still', colour=colour)); return f
-
-
-def sap(path, wide, name, out=(0, 0, 1), speed=None, thick=.06, bead=True):
+def sap(path, wide, name, out=(0, 0, 1), speed=None, thick=.10):
     """Thick sap that runs, on a floor in a groove (out up) or down a root (out the way its face looks): slow, whole, rounded, its glow in itself. A pool of it is the Hist's sap plane, not this."""
-    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); S = [sheet('sap', L, w, v, 1.4, 'sap', (.95, 1, 1, .95), 7, up=out, lift=-.01, bow=thick, edge=1., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
+    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); S = [sheet('sap', L, w, v, 1.4, 'sap', (0, .9, 1, 1, 1, 1, 1, 1, 1, .9, 0), 7, up=out, lift=-.04, bow=thick+.03, edge=0., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
     return Own('sap', name, S, wide=float(w.max()), thick=thick)
 
 
-def sap_drip(drop, name):
-    """A slow drop of sap: one each second and a half, as the ichor's 3.9 pieces in 6.7 s are slower than the slow drip's 2.4 a second. It strings out before it falls."""
-    v = SPEED['sap'][0]; L = np.stack([np.zeros(6), np.zeros(6), np.linspace(0, -min(.5, drop*.3), 6)], 1); S = [sheet('string', L, (.05, .02, .012), v, .35, 'sap', (1, 1, .8), 5, up=(0, -1, 0), bow=.012, edge=1., drift=None, colour='sap')]
-    return Own('sap', name, S, [dict(at=[0, 0, float(L[-1, 2])], half=[.01, .01], round=True, rate=.6, life=round(math.sqrt(2*(drop+L[-1, 2])/(225/U)), 2), speed=0., up=[0, 0, -1], spread=0., pull=225/U, size=.03, most=3, kind='sap')], clear=.2)
+def ends(line):
+    """Where a run of sap or a film lets go, for a slow drip to hang there: water.drip(..., slow=True, colour='sap') put at this point."""
+    return tuple(float(v) for v in _arr(line)[-1])
+
+
+# ---- the game's files ------------------------------------------------------------------------------------------------------------
+_F1 = dict(Specular=0, Vertex_Alpha=3, Greyscale_To_PaletteColor=4, Greyscale_To_PaletteAlpha=5, Use_Falloff=6, Recieve_Shadows=8, Cast_Shadows=9, Own_Emit=22, Remappable_Textures=25, External_Emittance=29, Soft_Effect=30, ZBuffer_Test=31)
+_F2 = dict(ZBuffer_Write=0, Double_Sided=4, Vertex_Colors=5, EnvMap_Light_Fade=15, Effect_Lighting=30)
+flags = lambda T, *n: sum(1 << T[k] for k in n)
+FALL = flags(_F1, 'Vertex_Alpha', 'Greyscale_To_PaletteColor', 'Greyscale_To_PaletteAlpha', 'Use_Falloff', 'External_Emittance', 'Soft_Effect', 'ZBuffer_Test')
+FOAM = flags(_F1, 'Vertex_Alpha', 'Greyscale_To_PaletteColor', 'Greyscale_To_PaletteAlpha', 'External_Emittance', 'ZBuffer_Test'); DRAWN = flags(_F2, 'Double_Sided', 'Vertex_Colors', 'Effect_Lighting')
+# look: (kind, sheet, ramp, scale, soft edge in units, falloff, flags 1, flags 2, alpha). Each row is one of the game's own sheets, taken whole: the foam of Whiterun's channels, the sheet of a thin fall, the water over norextwallbg1way01.
+LAID = {'water': ('water', '', '', 1., 0., (1, 1, 0, 0), flags(_F1, 'Vertex_Alpha', 'ZBuffer_Test'), flags(_F2, 'ZBuffer_Write', 'Vertex_Colors'), 0),
+        'white': ('foam', 'textures\\effects\\fxwhitewater01.dds', 'textures\\effects\\gradients\\gradwhitewatersoft.dds', .9, 5., (.174, .087, 1, 0), FOAM, DRAWN, 4333),
+        'whitefall': ('foam', 'textures\\effects\\fxwhitewater01.dds', 'textures\\effects\\gradients\\gradwhitewatersoft.dds', .9, 5., (.174, .087, 1, 0), FOAM, DRAWN, 4333),
+        'fluid': ('fall', 'textures\\effects\\fxfluidtile01.dds', 'textures\\effects\\gradients\\gradwhitewater.dds', .75, 5., (.423, .174, 1, 0), FALL, DRAWN, 4333),
+        'film': ('fall', 'textures\\effects\\fxfluidtile01.dds', 'textures\\effects\\gradients\\gradwhitewater.dds', .75, 5., (.423, .174, 1, 0), FALL, DRAWN, 4333),
+        'glint': ('fall', 'textures\\effects\\fxfluidtile01.dds', '', .75, 5., (.423, .174, 1, 0), flags(_F1, 'Vertex_Alpha', 'Use_Falloff', 'External_Emittance', 'Soft_Effect', 'ZBuffer_Test'), DRAWN, 4109),
+        'sap': ('sap', '{sap}', '', .24, 0., (1, 1, 0, 0), flags(_F1, 'Specular', 'Vertex_Alpha', 'Recieve_Shadows', 'Cast_Shadows', 'Own_Emit', 'Remappable_Textures', 'ZBuffer_Test'), flags(_F2, 'Vertex_Colors', 'EnvMap_Light_Fade'), 4333)}
+SAP_SHEET = 'textures\\Argonia\\RootCanopy\\RooSap'          # the root kit's own sheet of sap; a kit with another gives it to write()
+
+
+def tracks(s):
+    """The controllers of a sheet as (what is driven, times, values, even): V a whole tile back in its loop, U a tile across, the stretch of the falls' sheets."""
+    if s['look'] == 'water': return []
+    light = s['look'] == 'sap'; U_, S_, V_ = (20, 21, 22) if light else (6, 7, 8); T = [(V_, [0, s['v'][1]], [0, -s['v'][0]], True)]
+    if s['u'][0]: T.append((U_, [0, s['u'][1]], [0, s['u'][0]], True))
+    if s['look'] in ('white', 'whitefall', 'fluid', 'film'): T.append((S_, [0, 4.167, 8.333], [1, 1.05, 1], False))
+    return T
+
+
+def _bytes(r, path, sap):
+    t = lambda x: struct.pack('<I', len(x.encode()))+x.encode(); f = lambda *v: struct.pack(f'<{len(v)}f', *v); n = lambda *v: struct.pack(f'<{len(v)}I', *v); S = r['sheets']; wet = r.get('wet'); out = [t(str(path)), t(r['model']), n(len(S), 643 if wet else 513)]; count = 0
+    for s in sorted(S, key=lambda s: s['order']):
+        kind, tex, ramp, scale, soft, fall, f1, f2, alpha = LAID[s['look']]; P, UV, A = _arr(s['P'])*U, _arr(s['UV']), _arr(s['A']); r_, c = P.shape[:2]; du, dv = np.gradient(P, axis=1), np.gradient(P, axis=0); N = np.cross(du, dv); N /= np.maximum(np.linalg.norm(N, axis=2), 1e-9)[..., None]; i = np.arange(r_*c).reshape(r_, c); q = np.stack([i[:-1, :-1], i[1:, :-1], i[:-1, 1:], i[1:, 1:]], -1).reshape(-1, 4); T = q[:, [0, 1, 2, 2, 1, 3]].reshape(-1, 3); up = N.reshape(-1, 3)[T].sum(1); g = np.cross(P.reshape(-1, 3)[T[:, 1]]-P.reshape(-1, 3)[T[:, 0]], P.reshape(-1, 3)[T[:, 2]]-P.reshape(-1, 3)[T[:, 0]]); T = np.where((g*up).sum(1)[:, None] < 0, T[:, ::-1], T)
+        if s['look'] == 'water':
+            if N[..., 2].mean() < 0: N, T = -N, T[:, ::-1]
+            A = np.full(A.shape, .10); A[:, [0, -1]] = .03                                          # the corners' alpha is the depth here: Whiterun's lie between .03 and .1
+        elif s['look'] == 'sap' and (N[..., 2].mean() < -.05): N, T = -N, T[:, ::-1]
+        col = np.concatenate([np.ones((r_, c, 3)), A[..., None]], -1); K = tracks(s); tint = s.get('colour') or COLOUR['clear']; out += [t(s['name']), t(kind), t(tex.format(sap=sap)), t(ramp), f(*(tint if kind != 'sap' else (1, .62, .22)), 1.), f(scale, soft, *fall), n(f1, f2, alpha, len(K))]
+        for d, tt, v, even in K: out += [n(d, len(tt)), f(*tt), f(*v), n(int(even))]
+        out += [n(r_*c, len(T)), P.reshape(-1, 3).astype('<f4').tobytes(), UV.reshape(-1, 2).astype('<f4').tobytes(), N.reshape(-1, 3).astype('<f4').tobytes(), col.reshape(-1, 4).astype('<f4').tobytes(), T.astype('<u2').tobytes()]; count += len(T)
+    out.append(n(int(bool(wet)))+(f(*(float(v)*U for v in wet)) if wet else b'')); return b''.join(out), count
+
+
+def writer():
+    import os; root = Path(__file__).resolve().parents[3]; src = Path(__file__).resolve().parent/'water_nif.cpp'; ny = Path(os.environ.get('NIFLY', root/'work/scratch/nifly')); out = root/'work/scratch'/f'waternif-{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}'
+    if not out.exists():
+        if not (ny/'build/libnifly.a').exists(): raise SystemExit(f'nifly is not built in {ny}: run targets/skyrim-se/compile.sh once')
+        out.parent.mkdir(parents=True, exist_ok=True); t = out.with_suffix('.tmp'); subprocess.run(['g++', '-std=c++17', '-O1', f'-I{ny}/include', f'-I{ny}/external', str(src), str(ny/'build/libnifly.a'), '-o', str(t)], check=True); t.replace(out)
+    return out
+
+
+def write(rows, folder, sap=SAP_SHEET):
+    """The game file of every row that has a model of its own, into folder; each is read back. Returns {model: dict(triangles, draws, record, water)}. The record is an activator with a water type where
+    the model has water of its own, else a movable static."""
+    done, R = {}, []
+    for r in rows:
+        if not r.get('sheets') or r['model'] in done: continue
+        path = Path(folder)/f"{r['model']}.nif"; path.parent.mkdir(parents=True, exist_ok=True); b, n = _bytes(r, path, sap); R.append(b); wet = any(s['look'] == 'water' for s in r['sheets']); done[r['model']] = dict(triangles=n, draws=len(r['sheets']), record='ACTI' if wet else 'MSTT', **(dict(water=r.get('type', 'creek flow'), heading=r.get('heading')) if wet else {}))
+    p = subprocess.run([str(writer())], input=struct.pack('<I', len(R))+b''.join(R), capture_output=True)
+    if p.returncode: raise RuntimeError('water writer: '+p.stderr.decode().strip())
+    return done
 
 
 def answer(q):

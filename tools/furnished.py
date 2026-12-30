@@ -38,14 +38,14 @@ def held():
 
 
 def takeable():
-    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, and the kits' own new items."""
+    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, the real books by title, and the kits' own new items."""
     ids = set(held())
     for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
         r = json.loads(x)
         if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
             ids.add(r['id'])
-    from loose import HANGS
-    ids |= HANGS
+    from loose import HANGS, books
+    ids |= HANGS | books()
     for f in (ROOT / 'kits').glob('*/items.json'):
         ids |= {f"{f.parent.name}:{r.get('id')}" for r in json.loads(f.read_text(encoding='utf-8'))}
     return ids
@@ -67,7 +67,7 @@ def bare(furnish, known=None):
             out.append(f"{r.get('id')}: which things lie there? Give their ids in `items` (python tools/furnished.py held WORD)")
         for i in ids:
             if i not in known:
-                out.append(f"{r.get('id')}: {i} is no thing one can carry: neither held.json, measures.jsonl nor a kit's items.json has it")
+                out.append(f"{r.get('id')}: {i} is no thing one can carry: neither held.json, measures.jsonl, books.jsonl nor a kit's items.json has it")
     return out
 
 
@@ -84,7 +84,7 @@ def functions(texts):
 
 def faults(spaces, order, made, owed=(), older=False, known=None):
     """spaces: {name: furnish.json's contents or None} of what is in the draft. order: the rows of order.json. made: functions()."""
-    known, out = held() if known is None else known, []
+    known, out = takeable() if known is None else known, []
     if not older and spaces and not order:
         out.append('no order.json: list every space in the order you build them, each with `made_by`')
     listed = {r.get('space'): r for r in order}

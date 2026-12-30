@@ -46,9 +46,22 @@ class Falls(unittest.TestCase):
     def test_our_own(self):
         O = water_own; Z = (0, 0, 0)
         for c in (O.channel([Z, (0, -9, 0)], 1, .18, 'a'), O.channel([Z, (0, -5, 0), (4, -5, -.1)], 1, .3, 'b'), O.chute([Z, (0, -6, -3)], 1.2, .2, 'c')): self.assertEqual(c.through(c.trough('s')), [], c.rows[0]['model'])
-        f = O.coloured_fall(3, 1.2, .8, 'd'); m = f.lip('s'); m.add(f.basin('s')); self.assertEqual(f.through(m), [])
-        for c in (f, O.sap([Z, (0, -3, 0)], .3, 'e'), O.wet_wall([(0, 0, 3), Z], .6, 'g')):
+        for c in (O.sap([Z, (0, -3, 0)], .3, 'e'), O.wet_wall([(0, 0, 3), Z], .6, 'g')):
             for s in c.rows[0]['sheets']: self.assertEqual(s['v'][0], 1)
+
+
+class Files(unittest.TestCase):
+    def test_written_and_read_back(self):
+        import os, tempfile
+        ny = Path(os.environ.get('NIFLY', Path(__file__).resolve().parents[1]/'work/scratch/nifly'))
+        if not (ny/'build/libnifly.a').exists(): self.skipTest('nifly is not built')
+        O = water_own; R = [c.rows[0] for c in (O.channel([(0, 0, 0), (0, -9, 0)], 2, .6, 'a'), O.chute([(0, 0, 0), (0, -6, -3)], 1.2, .2, 'c'), O.sap([(0, 0, 0), (0, -3, 0)], .3, 'e'), O.wet_wall([(0, 0, 3), (0, 0, 0)], .6, 'g'))]
+        self.assertIn('wet', R[0])
+        with tempfile.TemporaryDirectory() as d: got = O.write(R, d); self.assertEqual(len(list(Path(d).glob('*.nif'))), 4); self.assertEqual(got['a']['record'], 'ACTI'); self.assertEqual(got['e']['record'], 'MSTT')
+
+    def test_tracks_close(self):
+        for s in water_own.chute([(0, 0, 0), (0, -6, -3)], 1.2, .2, 'c').rows[0]['sheets']:
+            for d, t, v, even in water_own.tracks(s): self.assertAlmostEqual((v[-1]-v[0]) % 1, 0)
 
 
 if __name__ == '__main__': unittest.main()

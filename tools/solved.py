@@ -5,7 +5,7 @@
     python tools/solved.py page                     writes docs/solved-materials.md
     python tools/solved.py owe <city> <ref>...       the kits lane only: an older city's present count, which may fall and never rise
 
-The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py`, `cliff.py`, `wares.py` and `works.py` over the painters of `kits/core/sheets`; the list is
+The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py`, `strand.py`, `beasts.py`, `hull.py`, `clay.py`, `hollow.py`, `cliff.py`, `wares.py` and `works.py` over the painters of `kits/core/sheets`; the list is
 `kits/core/solved.json`. `check` finds two things, and `nif.write` asks it before it writes a model:
 
 1. **A row laid by hand.** Your code asks for the thatch, reed, mat, rope or board row of a sheet itself (`stock.v('thatch', ...)`,
@@ -19,6 +19,11 @@ The library is `kits/core/lite/cover.py`, `craft.py`, `parts.py`, `cliff.py`, `w
    `by` is a shared painter your code really calls. `new` says what it is, `tried` which library material you laid first and why it would
    not do. A new one is moved into the library the day it reads well, and its row becomes `by`; or `only_here` says why no other place
    could ever want it. One that is older than a day and neither is a fault.
+
+A row may be cut for a thing that is not that covering at all (a grass blade from the thatch row, the edge of a mat's border). Then the file says
+so in `materials.json`: `"strips": {"kits/hut/growth.py": {"thatch": "single blades of long grass, never a roof or a wall"}}`.
+
+The code read is the city's and that of each kit whose row in `kits/register.json` lists `cities/<city>` among its `folders`, beside `kits/<kit id>`.
 """
 import argparse
 import ast
@@ -68,12 +73,21 @@ def by_hand(text):
     return sorted(out.items())
 
 
+def folders(city, ref=None):
+    """Where a city's code is: its own folder, and every kit folder that a row of the register lists beside it (a show only calls its kits).
+    `kits/core` is the library and answers for itself."""
+    d, reg = f'cities/{city}', ROOT / 'kits/register.json'
+    said = git('show', f'{ref}:kits/register.json') if ref else reg.read_text(encoding='utf-8') if reg.is_file() else ''
+    rows = [[f.rstrip('/') for f in k.get('folders', ())] for k in json.loads(said or '{}').get('kits', ())]
+    return [d, *sorted({f for r in rows if d in r for f in r if f.startswith('kits/') and not f.startswith('kits/core')})]
+
+
 def files(city, ref=None):
-    """{path: text} of a city's Python."""
-    d = f'cities/{city}'
+    """{path: text} of a city's Python, its kits' with it."""
+    D = folders(city, ref)
     if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, *D).splitlines() if f.endswith('.py')}
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for d in D for p in ([ROOT / d] if d.endswith('.py') else sorted((ROOT / d).rglob('*.py')))}
 
 
 def painters(texts):
@@ -100,6 +114,8 @@ def faults(city, texts, said, worn, owed=None, today=None):
         got = by_hand(t)
         if len(got) > owed.get('rows', {}).get(f, 0) and not any(q in f for q in LOOKED):
             for k in dict.fromkeys(k for _, k in got):
+                if len(str(said.get('strips', {}).get(f, {}).get(k, ''))) > 24:
+                    continue
                 lines = [str(n) for n, q in got if q == k]
                 out.append(f"{f}:{', '.join(lines[:6])}{' and more' if len(lines) > 6 else ''} lays {k} by hand. Call {' or '.join(LIST['materials'][k]['call'][:2])} (docs/solved-materials.md)")
     used = painters(texts)
@@ -159,7 +175,7 @@ def page():
          '| | Material | Call | Painter | Cost | From |', '| --- | --- | --- | --- | --- | --- |']
     for k, v in LIST['materials'].items():
         o.append(f"| ![{k}]({v['picture']}) | **{k}**<br>{v['what']} | `{v['say']}` | `{v['paint']}` | {v['cost']} | {v['from']} |")
-    o += ['', '## Your list', '', 'Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). `python tools/solved.py check <city>` reads your code and that list. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.', '',
+    o += ['', '## Your list', '', 'Write `cities/<city>/materials.json` before your first model: one row for each sheet you will use, with the library painter that makes it (`by`). `python tools/solved.py check <city>` reads that list and your code, which is `cities/<city>` and every `kits/<kit id>` that stands beside it in the `folders` of a row of `kits/register.json`. A strip of a sheet cut for something that is not that covering (a blade of grass from the thatch strip) is said under `strips`, by file and material, with what it is. The export runs the same check and writes nothing while it finds a fault, and so do the hand-over and the game side when it takes the kit in.', '',
           '## When the library has nothing that will do', '', '1. Lay the nearest library material first and look at it on your piece.', '2. If a setting is missing, add the setting to the library, for everyone, in a small push to main.',
           "3. If it is truly another material, make it and give it a row with `new`, `tried` and `since`. `tried` says which library material you laid and what was wrong with it.", '4. The day it reads well, move it into the library with a row in `kits/core/solved.json` and a picture, and call it from there. A material no other place could want stays with you, with the reason in `only_here`.', '',
           '## Cities from before 25 December 2026', '', '`kits/core/solved_owed.json` counts what the older cities still lay by hand. A count may fall and never rise, and nothing there is remade for its own sake. When you mend such a piece for another reason, call the library then.', '']

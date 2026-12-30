@@ -34,6 +34,8 @@ class Stone:
     lay: str = 'courses'                # courses, or slabs: irregular stones cut to fit
     high: tuple = (.30, .52)            # height of a course
     long: tuple = (.50, 1.15)           # length of a block
+    flat: float = 1.                    # slabs: how much wider than high they lie. 1.8 to 2.4 is a fieldstone wall, brought to no course
+    even: int = 7                       # slabs: how alike in size they are; 2 gives a wall of big stones with small ones packed between
     slabs: int = 30                     # how many slabs in the 16 square metres, for lay='slabs'
     gap: float = .012                   # width of the joint
     deep: float = .010                  # how far the joint lies back
@@ -66,24 +68,25 @@ def of(look, **change):
     return replace(look, **change)
 
 
-def _slabs(seed, count, n, crooked):
-    """Irregular stones cut to fit, never in rows. The same answers as field.courses."""
+def _slabs(seed, count, n, crooked, flat=1., even=7):
+    """Irregular stones cut to fit, never in rows. The same answers as field.courses. flat: how much wider than high they lie; even: how alike in size they are made."""
     from scipy.spatial import cKDTree
     r = np.random.default_rng(seed)
     span = METRES
-    p = r.random((count, 2)) * span
+    box = np.array((span, span * flat))
+    p = r.random((count, 2)) * box
     c = (np.arange(n) + .5) / n * span
     X, Y = np.meshgrid(c, c)
     wx, wy = [noise(seed + k, 2, 30, 1.6, shape=(n, n)) * crooked * 2.4 for k in (1, 2)]
-    G = np.column_stack(((X + wx).ravel() % span, (Y + wy).ravel() % span))
-    small = np.random.default_rng(1).random((24000, 2)) * span
-    for _ in range(7):                                      # even the cells out, or slivers appear
-        i = cKDTree(p, boxsize=span).query(small, p=5)[1]
-        d = (small - p[i] + span / 2) % span - span / 2
+    G = np.column_stack(((X + wx).ravel() % span, ((Y + wy).ravel() % span) * flat))
+    small = np.random.default_rng(1).random((24000, 2)) * box
+    for _ in range(even):                                      # even the cells out, or slivers appear
+        i = cKDTree(p, boxsize=box).query(small, p=5)[1]
+        d = (small - p[i] + box / 2) % box - box / 2
         w = np.bincount(i, minlength=count).clip(1)
-        p = (p + np.column_stack([np.bincount(i, d[:, a], count) / w for a in (0, 1)])) % span
-    dd, ii = cKDTree(p, boxsize=span).query(G, k=2, p=5, workers=4)
-    a = ((G - p[ii[:, 0]] + span / 2) % span - span / 2) * 2
+        p = (p + np.column_stack([np.bincount(i, d[:, a], count) / w for a in (0, 1)])) % box
+    dd, ii = cKDTree(p, boxsize=box).query(G, k=2, p=5, workers=4)
+    a = ((G - p[ii[:, 0]] + box / 2) % box - box / 2) * 2
     ppm = n / span
     return ii[:, 0].reshape(n, n), ((dd[:, 1] - dd[:, 0]) / 2 * ppm).reshape(n, n).astype('f4'), a.reshape(n, n, 2).astype('f4'), count
 
@@ -109,12 +112,13 @@ def stone(look=Stone(), n=2048):
     f = lambda k, lo, hi, beta=1.5, **q: noise(s + k, lo, min(hi, n // 2), beta, shape=S, **q)
     g = np.random.default_rng(s + 90)
     if look.lay == 'slabs':
-        ident, d, local, count = _slabs(s, look.slabs, n, look.crooked)
+        ident, d, local, count = _slabs(s, look.slabs, n, look.crooked, look.flat, look.even)
     else:
         ident, d, local, count = courses(s, [v * ppm for v in look.high], [v * ppm for v in look.long], warp=look.crooked * ppm, round_=look.corner * ppm, shape=S)
     if look.split:
         ident, d, count = _halve(ident, d, local, count, s + 4, look.split)
-    det, hd = scatter(ident, count, s + 3, *_grain(look.grain, n))
+    det, hd = _grain(look.grain, n) if look.lay == 'slabs' and look.slabs == 1 else scatter(ident, count, s + 3, *_grain(look.grain, n))
+    if look.lay == 'slabs' and look.slabs == 1: d = np.full_like(d, 9e5)     # one stone's own face has no edge in it: its sheet runs on without a joint
     d = d / ppm                                             # metres from here on
     chips, fine, big = f(7, 8, 90), f(8, 60, 420, .7), f(9, 2, 12)
     # The joint opens and closes along its length, and every block has its own fit.
@@ -191,3 +195,21 @@ def stone(look=Stone(), n=2048):
 
 
 from .plaster import Plaster, plaster  # noqa: E402,F401   plaster has a file of its own; its old address still answers
+
+
+def curled(look=Stone(), n=2048, seed=85):
+    """Ashlar with a course of running curls cut in it, .62 m high, at the head of the sheet and again half way down it: Dunmer work. v of the course, up: 1-.62/4 to 1."""
+    from PIL import Image, ImageDraw, ImageFilter
+    c, h, s, m = stone(look, n)[:4]; I = Image.new('L', (n, n), 0); d = ImageDraw.Draw(I); px = n / 4
+    for y0 in (.0, 2.):
+        d.rectangle([0, y0 * px, n, (y0 + .62) * px], fill=70)
+        for v in (.05, .57):
+            d.line([(0, (y0 + v) * px), (n, (y0 + v) * px)], fill=255, width=int(.045 * px))
+        for x in np.arange(0, 4, .5):
+            for sg in (1, -1):
+                q = [(x + .25 * (sg < 0) + .25 + sg * .145 * np.cos(a) * np.exp(-.16 * a) - sg * .02, y0 + .31 + sg * .03 - sg * .19 * np.sin(a) * np.exp(-.16 * a)) for a in np.linspace(-.6, 9.5, 44)]
+                for o in (-4, 0, 4):
+                    d.line([((u + o) * px, v * px) for u, v in q], fill=255, width=int(.034 * px), joint='curve')
+    k = np.asarray(I.filter(ImageFilter.GaussianBlur(.006 * px)), 'f4') / 255; on = np.zeros((n, n), 'f4'); y = np.mgrid[0:n, 0:n][0] / px; on[(y % 2) < .62] = 1.; f = lambda a, lo, hi, e=1.: field.noise(a, lo, hi, e, shape=(n, n))
+    cut = k * on * (.55 + .45 * field.ease(f(seed, 4, 40), -1., .8)); flat = c.mean((0, 1)); face = (flat * (.80 + .10 * f(seed + 1, 30, 400, .5))[..., None]) * (.62 + .62 * cut[..., None])
+    return (c * (1 - on[..., None]) + face * on[..., None]).clip(0, 1), h * (1 - on) + .022 * cut, s, m

@@ -202,6 +202,21 @@ class Furnish(unittest.TestCase):
         self.assertTrue(any('nobody steps' in w for w in said(dais)))
         self.assertEqual(said(dais, ((2.5, 1.5, .115), (1.5, .4, .23))), [])
 
+    def test_a_built_berth_can_be_climbed_into_from_just_below(self):
+        """The built bunk has its own frame. A half-metre climb still needs a step."""
+        for height in (.46, .52):
+            with self.subTest(height=height):
+                solids = [((3, 3, -.1), (8, 8, .2), I), ((2.5, 3.2, height / 2), (2.1, .95, height), I)]
+                room = dict(arrival=[2.5, .5, 0, 0], doors=[], uses=[dict(use='sleep', at=[2.5, 2.4, 0], size=[1.5, 1.5])],
+                            reserves=[dict(id='bunk', role='berth', built=True, position=[2.5, 3.2, height, 0], extent=[2.1, .95, 1.3])])
+                bed = dict(id='bed', role='bed', piece='sleeping pallet', put=dict(fills='bunk'), why='the bunk takes its own pallet')
+                faults, _ = check(room, dict(things=[bed], left_free=[]), solids)
+                reasons = [why for key, why in faults if key == 'bed']
+                if height == .46:
+                    self.assertEqual(reasons, [])
+                else:
+                    self.assertTrue(any('0.52 m lower' in why for why in reasons), reasons)
+
     def test_berth_drawn_end_on(self):
         """A berth whose long side runs along its own look takes the bed, got onto from the open side."""
         r = dict(ROOM, reserves=[dict(id='berth-1', role='berth', position=[.55, 2.85, 0, 0], extent=[.84, 2.07, .5])])
@@ -278,6 +293,7 @@ class Furnish(unittest.TestCase):
         made = lambda **k: dict(things=[dict(id='a', made='a clay jug 0.3 high, tried the glazed jug', **k)])  # noqa: E731
         self.assertEqual(len(loose({}, made())), 1)
         self.assertEqual(loose({}, made(fixed='mortared into the shelf')), [])
+        bowl = dict(mesh='ARGRcBowl', id='b'); self.assertTrue(loose({'refs': [bowl]}, {'things': []})); self.assertEqual(loose({'refs': [dict(bowl, item='red-clay-mound:bowl')]}, {'things': []}), [])          # a kit's own item, placed by itself, can be taken
         self.assertEqual(loose({}, dict(things=[dict(id='a', made='a loom 1.9 wide, tried the held loom')])), [])
         refs = dict(refs=[dict(mesh='ARGTsoInBowl17'), dict(mesh='ARGTsoInFireBowl105'), dict(mesh='ARGTsoInTray2'), dict(mesh='ARGTsoInWallLinedx3')])
         self.assertEqual([i for i, _ in loose(refs, dict(things=[]))], ['ARGTsoInTray2'])
