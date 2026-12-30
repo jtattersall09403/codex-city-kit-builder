@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite import craft
 from lite.mesh import Mesh
 from outside import TRIM, WALL, batter, profile

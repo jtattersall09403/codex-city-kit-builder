@@ -550,6 +550,57 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "shelf-1-row-0",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 0
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "hammers and chisels",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "HearthFires.esm:00300F"
+   ]
+  },
+  {
+   "id": "shelf-1-row-1",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 1
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "crocks, a kettle and plates",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:012FE6",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "shelf-1-row-2",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 2
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "bottles and candles",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0B9BD2"
+   ]
   }
  ],
  "left_free": [

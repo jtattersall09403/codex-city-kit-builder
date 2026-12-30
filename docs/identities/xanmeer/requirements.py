@@ -36,7 +36,7 @@ P = [
 ('claw', 'Curved claw post', 'cla soul', '', '`ruins.claw`', 'W'),
 ('cave', 'Room cut in living rock', 'lea oxa ayi', "Tsonac's cut-rock wall panels", '`inside.wall(kind="rock")`', 'L'),
 ('heap', 'Heaps: fallen blocks, silt, bones', 'zes buc tum tur lea tar', '', '`ruins.tumble`, `drowned.silt`', 'WCL'),
-('green', 'Roots, creepers and slime on stone', 'tek dro tht tar buc tur zes', 'roots as thick as houses are root-canopy\'s', '`outside.creeper`, `ruins.roots`, `lianas`, `curtain`', 'WHL'),
+('green', 'Roots, creepers and slime on stone', 'tek dro tht tar buc tur zes', 'roots as thick as houses are root-canopy\'s', '`outside.wall_creeper`, `ruins.roots`, `lianas`, `curtain`', 'WHL'),
 ('daylight', 'Light well', 'sun cla buc nin tek', '', '`halls.vault(open_=True)`', 'WL'),
 ('jars', 'Oil and store jars as tall as a man', 'cro nin tse', 'held urns come to the waist', '`wares.jar`', 'HC'),
 ('sleeper', "A Stone-Sleeper's furniture: neck-stone, bed ledge, hearth, bench, shelf", 'tse ayi oxa lea', "Tsonac's `bench`, `oven`, `tier` are for a town", '`fittings.bed_ledge`, `hearth`, `counter`', 'HL'),

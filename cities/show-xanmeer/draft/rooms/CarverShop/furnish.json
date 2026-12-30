@@ -459,6 +459,92 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "shelf-1-row-0",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 0
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "pots and dishes, small to large",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "ArgonianLakeHouse.esl:000009",
+    "_ResourcePack.esl:000118",
+    "ArgonianLakeHouse.esl:00000C"
+   ]
+  },
+  {
+   "id": "shelf-1-row-1",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 1
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "small turtles and dolls cut in stone",
+   "items": [
+    "King of the Murkmire.esp:19DFC9",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "HearthFires.esm:00C1DE"
+   ]
+  },
+  {
+   "id": "shelf-1-row-2",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 2
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "dried fish and bottles",
+   "items": [
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "shelf-2-row-0",
+   "role": "goods",
+   "put": {
+    "on": "shelf-2",
+    "board": 0
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "lumps of green stone and silver",
+   "items": [
+    "Skyrim.esm:05ADA1",
+    "Skyrim.esm:05ACE3",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
+   ]
+  },
+  {
+   "id": "shelf-2-row-1",
+   "role": "goods",
+   "put": {
+    "on": "shelf-2",
+    "board": 1
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "bowls and a cup",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "_ResourcePack.esl:000118"
+   ]
   }
  ],
  "left_free": [

@@ -4,7 +4,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from inside import WALL, soot
 from lite.mesh import Mesh
 from stones import SLAB, U, block, course, cuts, rot

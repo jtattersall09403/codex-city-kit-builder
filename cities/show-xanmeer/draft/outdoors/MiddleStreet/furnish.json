@@ -99,11 +99,11 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.88
+    "along": 0.83
    },
    "why": "the elder's sister weaves in the good light",
    "pose": [
-    3.77,
+    3.406,
     0.143,
     4.928,
     0.0
@@ -133,6 +133,24 @@
     4.928,
     0.0
    ]
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "why": "split and dry, for the whole row",
+   "pose": [
+    5.023,
+    0.305,
+    4.928,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
   }
  ],
  "left_free": [

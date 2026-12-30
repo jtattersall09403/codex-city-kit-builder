@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'kits/xanmeer-stone'), str(ROOT/'kits/drowned-xanmeer')]
-import look                                             # noqa: E402
+import xanlook as look                                             # noqa: E402
 from lite.show import Stage                             # noqa: E402
 
 

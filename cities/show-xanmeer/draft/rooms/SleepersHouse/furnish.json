@@ -579,6 +579,57 @@
     4.7124
    ],
    "form": "ware:WallCloth"
+  },
+  {
+   "id": "shelf-1-row-0",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 0
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "crocks and a kettle",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:012FE6",
+    "Skyrim.esm:0318FA"
+   ]
+  },
+  {
+   "id": "shelf-1-row-1",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 1
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "bread, cheese and onions",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:034D22"
+   ]
+  },
+  {
+   "id": "shelf-1-row-2",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1",
+    "board": 2
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "bottles and bowls",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BCC"
+   ]
   }
  ],
  "left_free": [

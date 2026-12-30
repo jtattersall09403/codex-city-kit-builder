@@ -61,7 +61,7 @@
 {"id":"remains-1","kind":"remains","at":[-15.081760000000003,22.422879999999996,2.02],"turn":0.0,"for":"a held Argonian skeleton, its head on the neck-stone at the west end"},
 {"id":"remains-2","kind":"remains","at":[-11.058400000000002,22.422879999999996,2.02],"turn":0.0,"for":"a held Argonian skeleton, its head on the neck-stone at the west end"}],"walls":[],"windows":[],"plants":[],"fires":[{"id":"WaterHall-fire-1","kind":"brazier","at":[-2.15,0.75,2.26],"width":0.6,"light":true,"fixture":"FirebowlB469"},
 {"id":"WaterHall-fire-2","kind":"brazier","at":[2.15,0.75,2.26],"width":0.6,"light":true,"fixture":"FirebowlB469"}],"lights":[{"kind":"well","at":[0,14.6304,10.4],"radius":14.0,"strength":2.6,"colour":[0.72,0.86,0.8],"shadow":true,"fixture":"the slot in the roof"},
-{"kind":"water","at":[0,13.53312,-1.0],"radius":8.0,"strength":1.6,"colour":[0.42,0.95,0.72],"shadow":false,"fixture":"daylight in the water"},
+{"kind":"water","at":[0,13.53312,-1.0],"radius":9.0,"strength":2.4,"colour":[0.42,0.95,0.72],"shadow":false,"fixture":"daylight in the water"},
 {"kind":"water","at":[4.172,7.3152,-1.2],"radius":6.0,"strength":1.3,"colour":[0.42,0.95,0.72],"shadow":false,"fixture":"a glowing stone in a drowned niche"},
 {"kind":"vakka","at":[-7.0152,9.96696,2.9],"radius":5.0,"strength":1.2,"colour":[1.0,0.74,0.36],"shadow":false,"fixture":"a vakka stone in its niche"},
 {"kind":"vakka","at":[7.0152,11.97864,2.9],"radius":5.0,"strength":1.2,"colour":[1.0,0.74,0.36],"shadow":false,"fixture":"a vakka stone in its niche"},

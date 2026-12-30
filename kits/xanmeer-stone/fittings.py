@@ -8,7 +8,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite import craft
 from lite.mesh import Mesh
 from stones import SLAB, U, block, course, cuts, hull, rot, sweep, weather
@@ -66,4 +66,14 @@ def basin(w=1.8, d=1.3, h=.52, seed=1):
     m.quad(SLAB, *[(x*(w/2-t), y*(d/2-t), .10) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .4); m.solid((0, 0, .05), (w, d, .1)); return weather(m, damp=.4, green=.35)
 
 
-PIECES = {f.__name__: f for f in (firebowl, bed_ledge, bench, counter, hearth, shelf, basin)}
+def cold_brazier(h=.98, r=.40, seed=1):
+    """The same bowl with no fire in it: long dead, or kept for water."""
+    m = firebowl(h, r, seed); del m.fire; return m
+
+
+def oil_lamp(r=.085, seed=1):
+    """A lamp of carved soapstone as wide as a hand: oil and a wick. For a niche, a step or the top of a post."""
+    m = Mesh(); m.lathe(SLAB, (0, 0, 0), [(r*.62, 0), (r*.70, .015), (r*.95, .035), (r, .055), (r*.84, .056), (r*.60, .034), (.004, .030)], 10, [.7, .75, .9, 1.05, .8, .45, .4], wraps=1); block(m, (0, -r*.98, .034), (.05, .06, .022), None, .006, '', R=random.Random(seed)); m.solid((0, 0, .03), (2*r, 2*r, .06)); m.fire = ('candle', (0, -r*.55, .056), .05); return m
+
+
+PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin)}

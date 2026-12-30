@@ -47,7 +47,7 @@ def outdoors():
     for x, y, n, r_, h_, k in ((-19, 6, 3, 3.1, 3.4, 1), (17, 14, 4, 2.7, 3.3, 2), (21, -10, 2, 3.3, 3.9, 3), (-16, -15, 3, 2.5, 2.7, 4)):          # the drowned town's towers
         g = float(land(np.array(float(x)), np.array(float(y))))-.6
         for i in range(n): P.put(ruins.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
-        P.put(ruins.tumble, (x+1.4, y-.6, g+n*h_), k, w=r_*1.2, d=r_, n=6, seed=k, big=.8); P.put(ruins.tumble, (x+r_*1.4, y-1, g+.4), k*2, w=4., d=3., n=10, seed=k+1, big=1.1); P.put(outside.creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
+        P.put(ruins.tumble, (x+1.4, y-.6, g+n*h_), k, w=r_*1.2, d=r_, n=6, seed=k, big=.8); P.put(ruins.tumble, (x+r_*1.4, y-1, g+.4), k*2, w=4., d=3., n=10, seed=k+1, big=1.1); P.put(outside.wall_creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
     P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
     for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(ruins.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
     for g in (-1, 1):
@@ -55,7 +55,6 @@ def outdoors():
     for q, (a0, a1) in enumerate(((.2, 1.1), (1.9, 2.9), (3.4, 4.2))): seam(P, (7.4*math.cos(a0), 7.4*math.sin(a0)), (7.4*math.cos(a1), 7.4*math.sin(a1)), F, 6, 20+q, (.45, .9))
     seam(P, (-2.9, NECK), (-2.9, NECK-5), F, 5, 31); seam(P, (2.9, NECK), (2.9, NECK-5), F, 5, 32)
     P.land = land; P.ground = ground(land, (-46, -46), (46, 46), 2.); P.open = [dict(id='LampLanding', name='The landing', use='quay', **{'for': 'the crew lands its cargo here'}, holder='the smugglers', outline=[(-w/2*U, y0), (w/2*U, y0), (w/2*U, y0+3*U), (-w/2*U, y0+3*U)], ground=F, ways_in=[{'at': (0, y0, F), 'from': 'the sea stair', 'main': True}], ways=[dict(line=[(0, y0, F), (0, y0+3*U, F)], wide=1.4, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(0, y0-1, F+1.6), target=(1., y0+4, F+.6))])]
-    P.lights = [dict(kind='lantern', at=[0, NECK-1.0, JAW+2.0], radius=5., strength=.9, colour=[1., .68, .34], shadow=False, fixture='a small lamp the crew hangs in the throat')]
     P.views = {'from the open sea': ((-17, -31, 1.6), (0, -3, 3.4), 28), 'before the jaws': ((-3.0, -16.5, 1.7), (.4, 0, 4.0), 22), 'on the tongue': ((.45, NECK-L*.70, JAW+1.5), (0, NECK, JAW+1.3), 20), 'out through the teeth': ((.35, NECK-1.4, JAW+1.6), (0, -14, 2.2), 20), 'from the side': ((21, -7, 2.4), (0, -1, 3.8), 26), 'from behind': ((-12, 24, 3.2), (0, 0, 3.6), 26)}
     return P
 
@@ -86,8 +85,7 @@ def works_ladder(h=3.):
 
 def landing():
     from street import part
-    y0 = -11.6; P = part('LampLanding', (-1.85*U, y0+.8, 1.85*U, y0+3*U+.4), F, scene='lamp', by='the Argonians before the Duskfall', title='The landing under the jaws', about='The crew lands its cargo here by night and has it down the throat before morning.', holder='the smugglers', who='the smugglers', arrival=[0, y0-.4, F, 0.], gives=[dict(kind='container', what='a chest not yet carried in', new=True, at=['chest'])], people=[dict(who='a smuggler', at='way', side='front', does='keeps watch')]); P.use('way', (0, y0+2.2, F), (1.2, 1.2), 'the way in')
-    P.lights = [dict(kind='lantern', at=[1.5*U, y0+1.0, F+1.4], radius=6., strength=.8, colour=[1., .72, .40], shadow=False, fixture='the crew\'s lantern on the post')]
+    y0 = -11.6; P = part('LampLanding', (-1.85*U, y0+.2, 1.85*U, y0+3*U+.4), F, scene='lamp', by='the Argonians before the Duskfall', title='The landing under the jaws', about='The crew lands its cargo here by night and has it down the throat before morning.', holder='the smugglers', who='the smugglers', arrival=[0, y0-.4, F, 0.], gives=[dict(kind='container', what='a chest not yet carried in', new=True, at=['chest'])], people=[dict(who='a smuggler', at='way', side='front', does='keeps watch')]); P.use('way', (0, y0+2.2, F), (1.2, 1.2), 'the way in')
     for n, x, y in (('cargo-1', -1.35*U, y0+1.9),): P.use(n, (x, y, F), (.8, .8), 'the cargo')
     P.reserve('casks', (-1.45*U, y0+4.2, F), math.pi/2, role='urn', extent=[.9, .9, 1.2]); P.reserve('chest', (1.45*U, y0+4.4, F), -math.pi/2, role='chest', extent=[1.1, .75, .9])
     return P
@@ -118,5 +116,6 @@ def rooms():
     P.use('arrive', (W/2, 1.2, 0), (1.6, 1.0), 'way in'); P.use('watch', (1.6, 3.4, 0), (1., 1.4), 'the lamp'); P.use('eat', (W-1.9, 2.0, z2), (1.6, .9), 'the crew'); P.use('store', (W-2.0, W-2.2, z3), (1.6, 1.2), 'the cargo')
     P.info = dict(title='The rooms under the light', about='A stair goes down the throat to square rooms one under another. A lever once dropped the floors, and a shaft still falls through all of them. A crew keeps oil, bales and beds here between cargoes.', kind='store', by='the Argonians before the Duskfall', holder='the smugglers', who='the smugglers', sleeps=2, dark='the shaft and the corners behind the jars', gives=[dict(kind='treasure', what="the captain's chest, with brandy and moon sugar", new=True, at=['captain-chest']), dict(kind='treasure', what='old temple bronzes not yet sold, in the niches', new=True, at=['niche-1']), dict(kind='route', what='the fallen shaft: three floors in one jump into the bales', new=True, at=['store'])], people=[dict(who='a smuggler', at='stool-1', side='front', does='eats')])
     P.lights = [dict(kind='daylight', at=[W/2, .9, 1.9], radius=5., strength=1., colour=[.85, .93, 1.], shadow=False, fixture='the open jaws beyond the door', watts=70, size=.5)]
+    P.put(fittings.oil_lamp, (W/2+.4, -.22, z2+1.05), math.pi); P.put(fittings.oil_lamp, (1.2, W+.2, z2+1.05), 0.); P.lights += [dict(kind='well', at=[W/2, W/2, z2-.9], radius=4., strength=.3, colour=[.62, .84, .80], shadow=False, fixture='light that comes up the shaft', watts=30, size=.4)]
     P.views = {'down the throat': ((W/2-.6, .7, 1.65), (W/2+.5, W, .6), 16), 'the crew room': ((W-.7, W-.8, z2+1.65), (1.4, 1.4, z2+.8), 16), 'the oil store': ((W-.8, 1.0, z3+1.65), (1.4, W-.6, z3+.9), 16), 'up the shaft': ((W-.9, 1.3, z3+1.5), (W/2-.6, W/2+.9, z3+3.1), 16)}
     return P

@@ -58,7 +58,7 @@ def outdoors():
     for x, y_, a, k in ((X+3.6, -4., .1, dict()), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
     P.put(outside.blocks, (5.6*U, -5.2*U, -B), 1.5, nx=2, ny=1, nz=2, seed=5); P.put(outside.blocks, (-7.0*U, 3.0*U, -B), 1.5, nx=2, ny=1, nz=1, seed=6)
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
-    for x, y_, L_, q in ((-5.6, 6.5, 3.4, 1), (1.4, 6.5, 2.6, 2), (4.4, 6.5, 3.0, 3)): P.put(outside.creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.6)
+    for x, y_, L_, q in ((-5.6, 6.5, 3.4, 1), (1.4, 6.5, 2.6, 2), (4.4, 6.5, 3.0, 3)): P.put(outside.wall_creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.6)
     P.open = [dict(id='QuarryYard', name='The quarry ledge', use='yard', **{'for': 'the family cooks, mends and sells picks here'}, holder='the quarry family', outline=[(-6*U, 4.9*U), (6*U, 4.9*U), (6*U, 6.4*U), (-6*U, 6.4*U)], ground=-B, ways_in=[{'at': (-6*U, 5.4*U, -B), 'from': 'the ledge', 'main': True}], ways=[dict(line=[(-6*U, 5.1*U, -B), (6*U, 5.1*U, -B)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(-6*U, 5.2*U, -B+1.6), target=(3*U, 5.6*U, -B+.6))])]
     P.land = land; P.ground = ground(land, (-44, -44), (44, 44), 1.2); jungle(P, land, (-44, -44), (44, 44), lambda x, y: -1 if y > 0 and abs(x) < e0+1 and y < TOPS[0][1]/2*U+3.4 or x > e0 and abs(y) < 14 and x < e0+11 else max(abs(x)-e0, abs(y)-TOPS[0][1]/2*U)-3.6, tries=2600, seed=12, trees=.40, belt=1.2)
     from lamp import works_ladder
@@ -69,12 +69,12 @@ def outdoors():
             a = s*math.pi/2; c, q = math.cos(a), math.sin(a); n, half = (w_, d_/2) if s % 2 == 0 else (d_, w_/2); G = lambda x, y, z_: ((c*x-q*y)*U, (q*x+c*y)*U, z_)
             for k in range(3 if t == 0 else 2):
                 x = r.uniform(-n/2+.6, n/2-2.4); L_ = r.uniform(2., 3.8)
-                if t == 0 and s == 2 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
-                P.put(outside.creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.8)
+                if t == 0 and s > 1 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
+                P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.8)
             p0, p1 = G(-n/2+.4, half-.35, zz), G(n/2-.4, half-.35, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
     for x, s, q in ((-7.1, 2.6, 1), (1.6, 2.2, 2), (7.2, 2.4, 3)): P.put(ruins.roots, (x*U, TOPS[0][1]/2*U, -B), 0., h=B, wide=s, n=7, r=.10, out=.8, trunk=False, seed=q)
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); P.put(ruins.tumble, (-3.6*U, 2.0*U, -3*B), 1., n=9, w=3., d=2., seed=5, big=.8)
-    P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((-1.4, -4.7, -3*B+1.7), (2.4, 2.6, -3*B+1.1), 18), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-3.4*U, 5.3*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
+    P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((8.0, -.6, -3*B+1.8), (4.0, 2.7, -3*B+.8), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-3.4*U, 5.3*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
     return P
 
 
@@ -88,8 +88,8 @@ def cave():
     P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge'); P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth'); P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3, as_='shelf-1'); P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h, w=.7, panel=None); P.put(outside.pier, (CW/2+2.0, 3.0, 0), 0., h=h, w=.7, panel=None)
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (CW/2, 2.7, 0), (2.0, 1.2), 'supper'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
-    P.lights += [dict(kind='lamp', at=[1.7, CD-.45, 1.5], radius=2.6, strength=.9, colour=[1., .68, .34], shadow=False, fixture='a clay lamp in the niche', watts=14, size=.05), dict(kind='lamp', at=[CW/2, CD-.6, 1.75], radius=3.4, strength=.9, colour=[1., .70, .38], shadow=False, fixture='clay lamps on the shelf', watts=20, size=.05)]
-    P.views = {'in the cave': ((CW-.8, .8, 1.65), (1.6, CD-.4, .9), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
+    P.put(fittings.oil_lamp, (1.38, CD+.16, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD+.16, 1.0), 0.)
+    P.views = {'in the cave': ((CW-1.7, .7, 1.65), (1.6, CD-.4, .9), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
 
 
 HW, HD = 7*U, 8*U
@@ -113,10 +113,11 @@ def hall():
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
-    P.put(relics.tripod, (4.0, 4.6, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(relics.sledge, (9.2, 2.35, 0), 1.35); P.put(relics.saw, (8.9, 5.35, 2.16), .7); P.put(ladder, (4.9, 3.05, 0), 0., h=2.4)
+    P.put(relics.tripod, (4.0, 4.6, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(relics.sledge, (9.2, 2.35, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(ruins.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s)
     for x, y, a, s in ((0, 9.0, -math.pi/2, 1), (HW, 4.4, math.pi/2, 2)): P.put(ruins.roots, (x, y, 0), a, h=h, wide=2.6, n=7, r=.11, out=1.0, trunk=False, seed=6+s)
-    for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-2.7, HD-3.3), (HW/2+2.7, HD-3.3)): P.put(fittings.firebowl, (x, y, 0), 0., fire=y > 3)
+    for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-2.7, HD-3.3), (HW/2+2.7, HD-3.3)): P.put(fittings.firebowl if y > 3 else fittings.cold_brazier, (x, y, 0), 0.)
+    zs = [P.top(8.2+dx*.75, 6.6+dy*.65, 4.) for dx, dy in ((-1, -1), (0, 0), (1, 1))]; P.put(relics.saw, (8.2, 6.6, round(max(zs)-.10, 3)), .72)       # left in its cut
     P.zone('A', (0, 0, 0), (HW, 3.0), h); P.zone('B', (0, HD-3.6, 0), (HW, HD), h); P.zone('M', (0, 3.0, 0), (HW, HD-3.6), h)
     P.use('arrive', (HW/2, 1.6, 0), (2., 1.4), 'way in'); P.use('offer', (HW/2+2.6, HD-1.6, 0), (1.2, 1.2), 'the largest god'); P.reserve('chest', (1.2, HD-.62, 0), 0., role='chest', extent=[1.5, .85, .9])
     P.spots = [dict(id='thief-1', kind='person', at=[3.0, 1.8, 0], **{'for': 'a thief sawing at a face'}), dict(id='leader', kind='person', at=[HW-2.4, HD-2.2, 0], **{'for': 'the leader of the thieves'})]

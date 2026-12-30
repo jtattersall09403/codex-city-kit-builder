@@ -133,6 +133,42 @@
     1.27,
     0.0
    ]
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "why": "driftwood",
+   "pose": [
+    5.036,
+    -8.491,
+    1.27,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "stone",
+   "piece": "half-carved block",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.44
+   },
+   "why": "one of them is learning to carve",
+   "pose": [
+    1.012,
+    -8.536,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B4"
   }
  ],
  "left_free": [

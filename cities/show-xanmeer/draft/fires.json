@@ -37,15 +37,99 @@
  },
  {
   "id": "StairStreet-fire-3",
-  "kind": "brazier",
+  "kind": "lantern",
   "at": [
-   16059.26,
-   1092.0,
-   830.55
+   14105.0,
+   -603.4,
+   182.7
   ],
-  "width": 0.6,
+  "width": 0.3,
   "light": true,
-  "fixture": "FirebowlB469"
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-4",
+  "kind": "lantern",
+  "at": [
+   14980.0,
+   -1146.6,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-5",
+  "kind": "lantern",
+  "at": [
+   15659.0,
+   -603.4,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-6",
+  "kind": "lantern",
+  "at": [
+   16464.0,
+   -1146.6,
+   182.7
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-7",
+  "kind": "lantern",
+  "at": [
+   14591.5,
+   -231.0,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-8",
+  "kind": "lantern",
+  "at": [
+   15267.0,
+   -157.5,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-9",
+  "kind": "lantern",
+  "at": [
+   16352.0,
+   -157.5,
+   438.76
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
+ },
+ {
+  "id": "StairStreet-fire-10",
+  "kind": "lantern",
+  "at": [
+   16443.0,
+   714.0,
+   694.75
+  ],
+  "width": 0.3,
+  "light": true,
+  "fixture": "Lamp7174"
  },
  {
   "id": "CrocodileLight-fire-1",

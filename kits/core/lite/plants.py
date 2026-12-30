@@ -69,7 +69,7 @@ def faults(plants, models=(), unit=1.):
             out.append(f"{i}: {p['tall']} m tall; a {p['kind']} is {k['least']} to {k['most']}"+(f" (this height suits {', '.join(fit)})" if fit else ''))
         elif p.get('wide') and p['wide'] < k['spread']*p['tall']*.6: out.append(f"{i}: a {p['kind']} {p['tall']} m tall spreads about {k['spread']*p['tall']:.1f} m and has {p['wide']}: lower it, or choose a narrower kind")
         if p.get('fixture') == 'joint' and not p.get('why'): out.append(f'{i}: planted in a joint of the paving, and does not say `why`')
-        if p.get('fixture') and not k['pot']: out.append(f"{i}: a {p['kind']} does not stand in a pot")
+        if p.get('fixture') not in (None, '', 'joint') and not k['pot']: out.append(f"{i}: a {p['kind']} does not stand in a pot")
     for key, at, reach in models:
         if pot(key) and not any(math.dist(p['at'][:2], at[:2]) <= reach+.1*unit and abs(p['at'][2]-at[2]) < 2.5*unit for p in plants if p.get('at')): out.append(f'{key} at {[round(float(v), 1) for v in at]}: a pot with no plant in it (name it empty if it is)')
     seen = {}

@@ -10,7 +10,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'kits/xanmeer-stone')]
-import look                                                         # noqa: E402
+import xanlook as look                                                         # noqa: E402
 from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, moss, stone, trim, wood      # noqa: E402
 
 OUT = ROOT/'work/xanmeer/maps'

@@ -9,7 +9,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite import climber, craft, parts
 from lite.mesh import Face, Mesh
 from stones import SLAB, U, block, course, cuts, hull, noise, off, prism, rot, sweep, weather
@@ -213,7 +213,7 @@ def mooring(seed=1):
     m = Mesh(); R = random.Random(f'mooring{seed}'); block(m, (0, 0, -.3), (.42, .42, .78), None, .06, 'd', R=R); block(m, (0, 0, .48), (.32, .32, .10), None, .02, 'du', R=R); block(m, (0, 0, .58), (.46, .46, .22), None, .07, '', R=R); m.solid((0, 0, .25), (.44, .44, 1.1)); craft.turns(m, (0, 0, .53), (0, 0, 1), .33, .33, 3, .022, look.REED, 'rope', up=(1, 0, 0)); return weather(m)
 
 
-def creeper(L=3., h=2.4, seed=1, full=.8):
+def wall_creeper(L=3., h=2.4, seed=1, full=.8):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
     m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1); climber.spill(m, f, .1, L-.1, c, drop=min(h*.8, 1.9), back=.35, seed=seed); return m
 
@@ -330,7 +330,7 @@ def lamp(h=1.1, w=.46, seed=1):
     for i in range(4):
         A = rot(i*math.pi/2); block(m, A @ np.array((s-.05, -s+.05, h)), (.12, .12, .50), A, .02, 'du', R=R); m.quad('XanGlow', *[A @ np.array(p) for p in ((-s+.10, -s+.075, h), (s-.10, -s+.075, h), (s-.10, -s+.075, h+.50), (-s+.10, -s+.075, h+.50))], [(.1, .1), (.6, .1), (.6, .85), (.1, .85)], 1.)
     for z, k, t in ((h+.50, w+.20, .12), (h+.62, w-.04, .11), (h+.73, w*.45, .12)): block(m, (0, 0, z), (k, k, t), None, .03, 'd', R=R, rough=.05)
-    m.solid((0, 0, (h+.7)/2), (w+.12, w+.12, h+.7)); return weather(m, damp=.4, green=.3)
+    m.solid((0, 0, (h+.7)/2), (w+.12, w+.12, h+.7)); m.fire = ('lantern', (0, 0, h+.26), .3); return weather(m, damp=.4, green=.3)
 
 
 def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
@@ -342,4 +342,4 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
+PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}

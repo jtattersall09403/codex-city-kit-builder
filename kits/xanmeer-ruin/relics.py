@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from fittings import T, _band
 from lite import craft
 from lite.mesh import Mesh

@@ -88,5 +88,10 @@
   "space": "LampLanding",
   "made_by": "lamp.py:landing",
   "for": "the crew lands its cargo"
+ },
+ {
+  "space": "QuayEast",
+  "made_by": "street.py:STRIPS",
+  "for": "boats tie up and the catch is sorted"
  }
 ]

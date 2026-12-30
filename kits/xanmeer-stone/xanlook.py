@@ -1,6 +1,6 @@
 """What the xanmeer peoples' stone looks like: settings for the shared painters, and how each sheet takes the light.
 
-    from look import STONE, LOOKS, SKINS, stock
+    from xanlook import STONE, LOOKS, SKINS, stock
 A place takes `quarry('pale')` or `quarry('black')` and paints under its own sheet names with cities/show-xanmeer/paint.py as the pattern.
 """
 import sys

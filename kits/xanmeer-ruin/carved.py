@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite.mesh import Mesh
 from stones import SLAB, hull, noise, weather
 
@@ -137,7 +137,7 @@ def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
             F = np.maximum(F, -egg(X, (.032, -.318, .752), (.014, .018, .010))); F = join(F, box(X, (.085, -.145, .838), (.085, .13, .022), .008, tilt(-.12)), k=.01)
         F = F+.004*np.cos(Q[..., 2]*95)*((Q[..., 2] > .86) & (Q[..., 2] < .99))
         return F*h
-    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed, mat='XanCarve')
+    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4 if max(abs(lean), abs(roll)) < .5 else None, seed=seed, mat='XanCarve')
     def strip(name, x, y, z0, z1, u=0.): v0, v1, t = look.BAND[name]; k = t/((z1-z0)*h)/4; m.quad('XanTrim', *[(i*x*h, y*h, z*h) for i, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))], [(u, v0), (u+2*x*h*k, v0), (u+2*x*h*k, v1), (u, v1)], 1.)
     strip('fret', .243, -.2025, .022, .068)
     if pose != 'broken': strip('glyph', .172, -.0585, .880, .920, .2); strip('meander', .128, -.0385, .925, .975)

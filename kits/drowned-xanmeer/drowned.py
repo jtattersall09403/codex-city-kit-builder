@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite.mesh import Face, Mesh
 from inside import soot
 from stones import SLAB, block, cuts, noise, weather                                     # noqa: F401

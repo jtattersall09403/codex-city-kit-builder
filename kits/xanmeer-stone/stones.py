@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite import mesh
 
 U = 1.8288                      # the module: 128 game units

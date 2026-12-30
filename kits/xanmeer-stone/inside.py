@@ -8,7 +8,7 @@ import random
 
 import numpy as np
 
-import look
+import xanlook as look
 from lite import parts
 from lite.mesh import Face, Mesh
 from outside import DOOR, _hole

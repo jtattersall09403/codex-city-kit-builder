@@ -8,17 +8,17 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 - **A tier lies along the line of its top edge**, and its foot stands out by 0.13 of its height. Runs end square on the grid; `corner='out'` and `'in'` turn them.
 - **A flight is placed by its foot**, on the same line as the tier it climbs. `down` runs it on under water.
 - A room is `inside.chamber(...)`, or `inside.wall` pieces that each look to the right of the way they run. The door is Tsonac's: 1.24 by 2.36 m clear.
-- Sizes, colours, bands and the stone itself are arguments. `look.quarry('black')` gives the whole kit in black stone.
+- Sizes, colours, bands and the stone itself are arguments. `xanlook.quarry('black')` gives the whole kit in black stone.
 
 ## The pieces
 
 | File | Pieces |
 | --- | --- |
-| `outside.py` | tier, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, fall, crossing, flue, lamp, bed, creeper, drape, ramp, blocks, quarry |
+| `outside.py` | tier, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, fall, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry |
 | `inside.py` | wall (doors, niches, windows, bays, cut rock), ceiling, chamber |
-| `fittings.py` | firebowl, bed_ledge, bench, counter, hearth, shelf, basin |
+| `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin |
 | `groups.py`, `furnish.json` | the people's furnishing set: `group('xanmeer-stone', 'dried food', over='zone:A', x=.4, y=.5)` |
-| `stones.py`, `look.py` | the blocks, courses and mouldings all three kits are laid from, and their sheets |
+| `stones.py`, `xanlook.py` | the blocks, courses and mouldings all three kits are laid from, and their sheets |
 
 `cities/show-xanmeer/street.py` is the worked example; `place.py` there has the helpers a scene needs (`put`, `chamber`, `door`, `seam` for what grows at a wall's foot, `jungle` for the forest round it).
 

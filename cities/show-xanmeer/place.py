@@ -12,7 +12,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(p) for p in (ROOT/'kits/core', ROOT/'kits/xanmeer-stone', ROOT/'kits/xanmeer-ruin', ROOT/'kits/drowned-xanmeer', HERE)]
-import look                                                 # noqa: E402,F401
+import xanlook as look                                                 # noqa: E402,F401
 import carved                                               # noqa: E402
 import fittings                                             # noqa: E402
 import inside                                               # noqa: E402
@@ -104,6 +104,11 @@ class Place:
                 for h in m.hulls: lo, hi = np.min(h, 0), np.max(h, 0); out.append((R @ ((lo+hi)/2)+at, hi-lo, R))
         return out
 
+    def top(self, x, y, below=99.):
+        """How high the highest stone under (x, y) is: where a thing laid there comes to rest."""
+        T = self.triangles(('XanLeaf', 'XanMoss', 'XanFibre')); a, b, c = T[:, 0], T[:, 1], T[:, 2]; d = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); ok = abs(d) > 1e-9; a, b, c, d = a[ok], b[ok], c[ok], d[ok]
+        u = ((b[:, 1]-c[:, 1])*(x-c[:, 0])+(c[:, 0]-b[:, 0])*(y-c[:, 1]))/d; v = ((c[:, 1]-a[:, 1])*(x-c[:, 0])+(a[:, 0]-c[:, 0])*(y-c[:, 1]))/d; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2]; z = z[k & (z < below)]; return float(z.max()) if len(z) else 0.
+
     def triangles(self, skip=()):
         T = []
         for k, at, yaw, _, tag in self.refs:
@@ -116,7 +121,7 @@ def seam(P, a, b, z, n=4, seed=1, tall=(.45, .8), kinds=('fern', 'fern', 'leafy'
     from lite.plants import KINDS
     r = np.random.default_rng(seed); a, b = np.array(a, float), np.array(b, float); c = np.sort(r.uniform(0, 1, max(1, n//2)))
     for i in range(n):
-        t = np.clip(c[i % len(c)]+r.normal(0, .03), .01, .99); k = kinds[r.integers(len(kinds))]; q = KINDS[k]['least']; p = a+(b-a)*t; P.plants.append(dict(id=f'{P.name}-seam-{len(P.plants)+1}', kind=k, at=[round(p[0], 2), round(p[1]+r.uniform(-.06, .06), 2), round(z, 2)], tall=round(max(q, r.uniform(*tall)), 2), wide=.9, fixture='joint', why='it seeded itself where the paving meets the wall'))
+        t = np.clip(c[i % len(c)]+r.normal(0, .03), .01, .99); k = kinds[r.integers(len(kinds))]; q = KINDS[k]['least']; most = 1.45/KINDS[k]['spread']; p = a+(b-a)*t; P.plants.append(dict(id=f'{P.name}-seam-{len(P.plants)+1}', kind=k, at=[round(p[0], 2), round(p[1]+r.uniform(-.06, .06), 2), round(z, 2)], tall=round(max(q, min(most, r.uniform(*tall))), 2), wide=.9, fixture='joint', why='it seeded itself where the paving meets the wall'))
 
 
 def jungle(P, land, lo, hi, keep, wet=.3, tries=1500, seed=5, trees=.34, belt=6.):
