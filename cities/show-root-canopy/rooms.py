@@ -306,7 +306,6 @@ def hung_guest():
         hang.bunch(F, W(q, z, .13), kind=("HungBloom", "HungHackle", "HungFrond", "HungMoss")[i % 4])
     for q, z, rad, dye in ((2.98, 1.62, .20, "straw"), (3.17, 1.86, .15, "brown")):
         hang.tray(F, W(q, z, .05), on_wall(b, q, z)[1], rad, dye)
-    hang.litter(F, (-.6, .3, .004), 1.3, 26, 9)
     finish_basket(r, b, M, a)
     r.gives = [dict(kind="bed", what="a room to hire for a night", at=["berth-1"])]
     return r
@@ -347,7 +346,6 @@ def hung_family():
     p, _ = side(7, a)
     trade.creel(F, (p[0]*.80, p[1]*.80, 0), .19, .40, "moss", 4)
     r.sol_more = [axis_box((p[0]*.80, p[1]*.80, .2), (.38, .38, .4))]
-    hang.litter(F, (.3, .3, .004), 1.4, 30, 10)
     finish_basket(r, b, M, a)
     r.gives = [dict(kind="container", what="a chest with an easy lock", at=["chest"])]
     return r
@@ -714,7 +712,6 @@ def minder_lodge():
     for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
         hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungFrond", "HungBloom", "HungSwampLeaf", "HungMoss")[i % 5])
     hang.tray(F, W(3.05, 1.75, .06), on_wall(b, 3.05, 1.75)[1], .20, "straw")
-    hang.litter(F, (0, .4, .004), 1.6, 34, 12)
     finish_basket(r, b, M, a)
     r.doors[-1]["what"] = "out to the bank"
     r.gives = [dict(kind="trade", what="cures for fever and snakebite", at=["ledge"])]

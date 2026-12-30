@@ -1407,11 +1407,11 @@
 "RooFibre"
 ],
 "middle": [
--0.8,
-0.2,
--22.4
+-0.6,
+0.6,
+-22.5
 ],
-"radius": 27.9
+"radius": 28.9
 },
 "ARGRcnHungGourds": {
 "triangles": 828,
@@ -1476,11 +1476,11 @@
 "RooFibre"
 ],
 "middle": [
-0.4,
-0.1,
--20.6
+0.3,
+-0.2,
+-21.4
 ],
-"radius": 25.9
+"radius": 27.2
 },
 "ARGRcnHungMoss": {
 "triangles": 3700,
@@ -1488,11 +1488,11 @@
 "RooFibre"
 ],
 "middle": [
--0.1,
--0.5,
--24.6
+0.1,
+-0.4,
+-25.8
 ],
-"radius": 25.9
+"radius": 27.5
 },
 "ARGRcnHungRoots": {
 "triangles": 390,
@@ -1527,10 +1527,10 @@
 ],
 "middle": [
 -0.2,
--0.9,
--20.2
+-0.2,
+-21.3
 ],
-"radius": 25.8
+"radius": 27.8
 },
 "ARGRcnKnot": {
 "triangles": 39182,
@@ -1629,10 +1629,10 @@
 ],
 "middle": [
 -50.9,
-10.3,
+10.4,
 69.0
 ],
-"radius": 228.2,
+"radius": 228.3,
 "big": true
 },
 "ARGRcnMinderLodgeIn": {
@@ -2363,9 +2363,9 @@
 "middle": [
 0.4,
 54.7,
-277.9
+278.2
 ],
-"radius": 453.3,
+"radius": 453.1,
 "big": true
 },
 "ARGRcnTrunkHouseIn": {

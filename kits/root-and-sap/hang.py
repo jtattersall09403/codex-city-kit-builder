@@ -619,7 +619,7 @@ def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=650
     N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
     N = np.where((N@(up+f*.6))[..., None] < 0, -N, N)
     tone = lambda u, v: np.clip(.62+.75*np.exp(-(u/.22)**2)*(1-.4*v)+.16*np.sin(u*9+v*5+ph[0]), .4, 1.5)
-    v0, v1 = strand.rise(FIBRE, "thatch")
+    v0, v1 = strand.rise(FIBRE, "bark")
     sheet(M, FIBRE.mat, X, np.stack([V*.6, v0+(v1-v0)*(U*.5+.5)], -1), N, (tone(U, V)*.8)[..., None]*np.asarray(col))
     for _ in range(n):
         u, v = g.uniform(-1, 1), g.uniform(0, 1)
@@ -628,8 +628,8 @@ def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=650
         o = N[a, b]
         p = face(np.array(u), np.array(v))
         d = unit(face(np.array(np.clip(u+.06*np.sign(u)+g.normal(0, .05), -1.2, 1.2)), np.array(min(v+.07, 1.1)))-p)
-        q = g.uniform(.030, .055)
-        straw(M, [p-o*.004, p+d*q+o*.007], [.010, .002], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o)
+        q = g.uniform(.025, .045)
+        straw(M, [p-o*.004, p+d*q+o*.007], [.013, .002], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), row="bark", up=o)
 
 
 def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):

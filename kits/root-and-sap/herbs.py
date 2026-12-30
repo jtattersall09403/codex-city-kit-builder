@@ -40,7 +40,7 @@ def bunch(shape, n, long, leaf, spread, col, bloom=None, seed=1):
         l = long*g.uniform(.72, 1.12)
         S = [UP*(tie+g.uniform(.03, .07))+d*.024*q, UP*tie+d*.013*q, UP*(tie-l*.40)+d*spread*.55*q, UP*(tie-l*.78)+d*spread*(.95+.2*g.random())*q, UP*(tie-l)+d*spread*(1.05+.35*g.random())*q]
         c = col*g.uniform(.66, 1.2)*np.array([g.uniform(.9, 1.15), 1., g.uniform(.8, 1.1)])
-        rk.wand(M, S, [.0026, .0028, .0020, .0010], row="bark", sides=3, col=np.clip(c*np.array([1.05, .82, .8]), 0, 1))
+        rk.wand(M, S, [.0026, .0028, .0020, .0010], row="bark", sides=3, col=np.clip(c*np.array([.52, .44, .38]), 0, 1))
         m = dict(leaf=8, frond=12, moss=7)[shape]
         for k in range(m):
             t = .12+.88*(k+g.random()*.6)/m
@@ -48,7 +48,7 @@ def bunch(shape, n, long, leaf, spread, col, bloom=None, seed=1):
             b = a+(k % 2*2-1)*g.uniform(.5, 1.5)
             e = np.array([math.cos(b), math.sin(b), 0])
             down = dict(leaf=.9, frond=.55, moss=2.6)[shape]
-            blade(p, unit(e-UP*down*g.uniform(.6, 1.3)), unit(e+UP*.8), leaf[0]*g.uniform(.6, 1.15)*(1.2-.5*t), leaf[1]*g.uniform(.95, 1.5), np.clip(c*g.uniform(.75, 1.2), 0, 1.2))
+            blade(p, unit(e-UP*down*g.uniform(.6, 1.3)), unit(e+UP*.8), leaf[0]*g.uniform(.8, 1.45)*(1.2-.4*t), leaf[1]*g.uniform(1.2, 1.9), np.clip(c*g.uniform(1., 1.6), 0, 1.4))
         if bloom is not None:
             for k in range(7):          # a head of small flowers
                 b = k*2.4
