@@ -5,11 +5,11 @@
   "great-wheel-4.jpg"
  ],
  "renders_sha": [
-  "7a180fa2920463c002d372eaaa9a755d1a23095f1dd7e2a8332b8028a2629ad2"
+  "a843d2d7927f884ee9f0eb572c3494fb67a3dae22e26e2d398eb02c0fbf1e100"
  ],
  "whole": {
-  "says": "study richer: knotted stick walls, iron straps, torn hide awning, ropes and worn light; ours the same frame and floor but ruled reed walls, plain open bays with a blank tan backdrop and a flatter, brighter light",
-  "score": 82
+  "score": 82,
+  "says": "study richer: knotted stick walls, forged iron straps, torn hide awning, ropes and tools on the walls, worn low light; ours the same frame and floor but ruled reed walls, flat pale hides over blank bays, a box-framed kiln with a flame card, flatter brighter light"
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "reed wall, rail, post, brace, roof beam, a flat tan disc at the left edge",
-   "says": "study richer: ragged irregular sticks and a riveted iron strap; ours evenly ruled reeds, a dull strap with no rivets and a blank tan shape at the edge",
-   "score": 82
+   "there": "reed wall with straight rods on it, rail, post, brace, beam, toothed strip, pale disc at the left edge",
+   "says": "study richer: ragged irregular sticks and a riveted iron strap; ours evenly ruled reeds with smooth straight rods, a plain brown strap with no rivets, a blank pale disc at the edge",
+   "score": 80
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "mat ceiling, poles, adzed beams, braces",
-   "says": "close; study richer in iron hangers on the beams and hanging cord; ours ceiling mat flat and even",
-   "score": 88
+   "there": "mat ceiling, poles, adzed beams with flat straps, braces",
+   "says": "close; study richer in forged hooked iron and hanging cord; ours straps are flat glossy brass-like tabs that hang below the beam, mat flat and even",
+   "score": 86
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.3
    ],
    "render": 1,
-   "there": "mat ceiling and beams with a glow under the far one",
-   "says": "study richer: iron strap, hanging cords, rope, frayed fibres; ours clean bare beams and a floating round glow",
+   "there": "mat ceiling, beams with straps, one rope on a chain, a round glow",
+   "says": "study richer: fibres, cords, dark iron; ours clean bright mat, flat tabs standing proud of the beams, one stiff rope",
    "score": 84
   },
   {
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "beam, post, brace, open bay with a pale hide on a rail",
-   "says": "study richer: torn stained cracked hide awning, coiled rope, riveted straps; ours plain sky with a black gap at the beam end and a smooth pale hide",
-   "score": 68
+   "there": "beam, post, brace, reed wall, pale hide on a rail",
+   "says": "study richer: torn cracked hide awning, coiled rope, riveted straps; ours a smooth pale pleated hide and clean wall",
+   "score": 70
   },
   {
    "square": "B1",
@@ -92,8 +92,8 @@
     6.7
    ],
    "render": 1,
-   "there": "end wall, clay hearth, window bay, table",
-   "says": "study richer: hearth with a stone arch, dark mouth, red embers, stone apron; ours mottled clay, a flat box frame, one white flame card and black holes beside the window posts (table goods not counted)",
+   "there": "end wall, clay hearth, bays with hides, table",
+   "says": "study richer: hearth with a stone arch, dark mouth, red embers, stone apron; ours mottled clay, a flat box frame, one white flame card, pale hides glaring in the bays (table goods not counted)",
    "score": 80
   },
   {
@@ -106,9 +106,9 @@
     6.7
    ],
    "render": 1,
-   "there": "far wall, bay, bench, shelf unit before the wall",
-   "says": "study richer: window frame with light through it, herbs and tools hung close on the wall; ours a black void in the bay, a bare far corner (furniture and herbs not counted)",
-   "score": 76
+   "there": "far wall, bench, shelf unit, hung coils and herb bunches",
+   "says": "study richer: window with light through it, tools and hide hung close on the wall; ours a black far corner with no window and a sparse wall (furniture and herbs not counted)",
+   "score": 78
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.7
    ],
    "render": 1,
-   "there": "post, sill and open bay, shelf side in front",
-   "says": "study richer: ragged cracked hide awning on poles, textured view and sill; ours a blank tan sheet with blurred shapes filling the bay, awning barely in view (shelf and light beams not counted)",
-   "score": 55
+   "there": "post, sill, open bay with pale slabs and a diagonal pole",
+   "says": "study richer: ragged cracked hide awning on poles, textured view and sill; ours stiff flat pale slabs for hide, a blurred blank backdrop, a loose diagonal pole (shelf and light beams not counted)",
+   "score": 58
   },
   {
    "square": "C1",
@@ -149,7 +149,7 @@
    ],
    "render": 1,
    "there": "plank floor and chest",
-   "says": "ours nearly equal; study a little more worn with pale scuffs and nail wear (chest not counted)",
+   "says": "ours nearly equal; study a little more worn with pale scuffs (chest not counted)",
    "score": 94
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor with a pale green mat",
-   "says": "floor nearly as worn, less patchy than the study (mat and sacks not counted; ours mat reads as flat paper in two pieces)",
-   "score": 90
+   "there": "plank floor with a pale green mat in two pieces",
+   "says": "floor nearly as worn, less patchy than the study (mat not counted, a stand-in, though it reads as flat paper in two pieces)",
+   "score": 92
   },
   {
    "square": "C4",
@@ -181,5 +181,5 @@
    "score": 82
   }
  ],
- "whole_sha": "d8e9bae114c8ab3600129ac36f6adc231d80eee15ffc18591908cbaa7966dcee"
+ "whole_sha": "aa99636a6e69e092559e70ab5fd217d5653aaa4f0dc6a21a164740ff702c7a77"
 }

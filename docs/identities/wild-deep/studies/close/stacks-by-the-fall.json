@@ -7,13 +7,13 @@
   "stacks-by-the-fall-4.jpg"
  ],
  "renders_sha": [
-  "ce3566e9e80ad33b7f05ff828360b76422e59937a4d302902ebef535ad517703",
-  "ec730f9cfa8ced5c118b087412950a376ad53f13573c76a9228e1033bd4b8033",
-  "58d96c5f6aeb4b970c8d0d56bc1eb95fc658fb2811f7ca435393631f0949ef4f"
+  "c0a7df4a0081252e10276c2352c72ab5201e30f5f8a36a3531958b4e24a61d91",
+  "ded4535898eb108810cd8576864df41373c78b03c614ec6b97a4440cb31d37c4",
+  "b1cc7cbf48c80cfddd249cc7f88d574b8c3c1f7f1d6205883c2c4508c48aad3e"
  ],
  "whole": {
   "score": 92,
-  "says": "study richer: nets, weed and rope on the hulk and bridge, deep wet contrast; ours under a tan haze at the foot, pale bleached jetty, flat orange hides over the clam house, a straw curtain under the stern"
+  "says": "study richer: nets, weed and rope on the hulk and bridge, crusted shell, deep wet contrast; ours pale boards, flat orange hides on the clam house, straight strand curtains under the walks, stiff grass tufts; the straw curtain under the stern is gone"
  },
  "squares": [
   {
@@ -27,7 +27,7 @@
    ],
    "render": 1,
    "there": "skull cliff with holes, moss, mast and rigging",
-   "says": "equal in rock and rig",
+   "says": "equal in rock and rig; hung lamps not counted",
    "score": 99
   },
   {
@@ -40,8 +40,8 @@
     3.9
    ],
    "render": 1,
-   "there": "wreck bow, planks, mast, rope swags with floats, hanging fringe",
-   "says": "hull and rigging equal; study richer in weed on the hull, ours a flat comb-like fringe hanging in air off the side",
+   "there": "wreck bow, planks, mast, rope swags with floats",
+   "says": "hull and rigging equal; study has weed and rope on the hull side, ours bare planks with loose dark specks floating off the left edge",
    "score": 93
   },
   {
@@ -54,8 +54,8 @@
     4.3
    ],
    "render": 1,
-   "there": "clam lip over boarded front with rails and hung hides",
-   "says": "study richer: crusted thick rim and nets; ours rim faceted and smooth, five flat orange hide cut-outs across the front",
+   "there": "clam lip over boarded front, rails, five hung hides",
+   "says": "study richer: crusted thick rim and nets; ours rim faceted and smooth, five flat orange-brown hide cut-outs across the front",
    "score": 90
   },
   {
@@ -83,7 +83,7 @@
    ],
    "render": 1,
    "there": "hulk, rope bridge, clam house edge, cliff",
-   "says": "study richer: nets and weed bunches on the hulk, nets slung under the bridge; ours bare boards, washed out",
+   "says": "study richer: nets and weed bunches on the hulk, nets slung under the bridge; ours bare boards, thin rope, washed out",
    "score": 86
   },
   {
@@ -96,8 +96,8 @@
     7.2
    ],
    "render": 1,
-   "there": "stern with lit windows, rope swags, shell and float strings",
-   "says": "near; study's ropes are twisted and heavier with a lantern and weed, ours thin smooth tubes and flat tags",
+   "there": "stern with lit windows, rope swags, bead strings",
+   "says": "near; study ropes twisted and heavier with weed, ours thin smooth tubes and flat tags",
    "score": 92
   },
   {
@@ -110,9 +110,9 @@
     7
    ],
    "render": 1,
-   "there": "plank walks, rope rails, ribbed clam on props",
-   "says": "clam and walks equal; study richer in long hanging weed, ours a few small tufts",
-   "score": 93
+   "there": "plank walks, rope rails, ribbed clam on props, brown strand curtains",
+   "says": "clam and walks equal; study has ragged leafy weed, ours ruled curtains of straight parallel strands hung off the walk that read as bead fringe",
+   "score": 90
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.8
    ],
    "render": 1,
-   "there": "stairs on posts up a ledged cliff",
-   "says": "near equal; ours hazed",
-   "score": 97
+   "there": "stairs on posts up a ledged cliff, a strand fringe hanging across",
+   "says": "near equal; ours a thin stringy cord hangs across the stair",
+   "score": 96
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "stairs, props, landing, shingle, mossy post",
-   "says": "study richer: gear and rope at the stair foot, dark grained post; ours pale bleached post, bare landing",
-   "score": 91
+   "there": "stairs, props, landing, shingle, post",
+   "says": "study richer: rope and gear at the stair foot, dark grained post; ours bare landing, pale post (goods not counted)",
+   "score": 92
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "jetty, posts, rope coils, rowing boat, reed curtain",
-   "says": "study richer: dark worn broken boards; ours pale bleached flat boards, and a straw curtain hanging behind the boat that reads as a broom, not a net",
-   "score": 88
+   "there": "jetty, posts, rope coils, rowing boat; the straw curtain is gone",
+   "says": "study richer: dark worn broken boards; ours pale flat boards with little wear and clean white new-looking rope coils",
+   "score": 90
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.4
    ],
    "render": 1,
-   "there": "walk, stair, goods stand-ins, shingle, grass, driftwood",
-   "says": "walk and shingle equal; ours hazed flat, grass as stiff flat blades, driftwood a smooth wrapped tube",
-   "score": 93
+   "there": "walk, goods stand-ins, shingle, grass clumps, strand curtains, wrapped driftwood",
+   "says": "walk and shingle equal; ours flat straight strand curtains under the walk, stiff evenly spaced grass, smooth taped-tube driftwood",
+   "score": 90
   },
   {
    "square": "C4",
@@ -181,9 +181,9 @@
    ],
    "render": 1,
    "there": "stair foot, grass blades, shingle bank, wrapped log, mossy rock",
-   "says": "study richer: dense grass and driftwood tangle under the overhang; ours sparse flat blades, smooth tube log, tan haze",
+   "says": "study richer: dense grass and driftwood tangle under the overhang; ours sparse stiff flat blades, smooth tube log",
    "score": 88
   }
  ],
- "whole_sha": "ce3ea4a5040487ccc54403ca8a2c31db21f809d5752fc98252b3be838ff2f2da"
+ "whole_sha": "a3df17c6bb30fcf2172ba94c8902929fb2a76cd913de0dfab26fea3d3242e582"
 }

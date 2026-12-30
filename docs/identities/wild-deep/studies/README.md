@@ -12,7 +12,7 @@ One picture for each scene and each room, made with Fal in December 2026 and kep
 | [lime-gallery.jpg](lime-gallery.jpg) | LimeGallery | 0.16 dollars, 2 | travellers under lime who can still be recognised, columns in tiers with skirts, clusters of dripstone, steps with lips | the milky water, which is the water lane's | 55 and 48 |
 | [storm-pool.jpg](storm-pool.jpg) | StormPool | 0.11 dollars, 2 | slate eggs with light in their cracks on heaps of reed and bone, worn stones in the water, a high shelf | the sparks in the roof | 45 and 37 |
 | [rock-of-wings.jpg](rock-of-wings.jpg) | rock-of-wings | 0.10 dollars, 2 | a cliff pierced like a flute with nests on its sills, a pillar with a roost and a pair of wings, a rope bridge | the moss in the trees, which are held ones | 48 and 51 |
-| [gallery-hall.jpg](gallery-hall.jpg) | GalleryHall | 0.05 dollars, 1 | frames of burnt timber, mats between them, open bays with hides, a kiln at the end | the pale light in the bay | 82 and 80 |
+| [gallery-hall.jpg](gallery-hall.jpg) | GalleryHall | 0.05 dollars, 1 | frames of burnt timber, mats between them, open bays with hides, a kiln at the end | the pale light in the bay | 82 and 81 |
 | [stern-cabin.jpg](stern-cabin.jpg) | SternCabin | 0.06 dollars, 1 | ribs and strakes, a window seat, bunks with a cut board, nets and kelp on the beams | the arched windows: hers are square, as her outside has them | 74 and 70 |
 | [stacks-by-the-fall.jpg](stacks-by-the-fall.jpg) | stacks-by-the-fall | 0.07 dollars, 1 | ships' ends and clams on props either side of a fall, walks, nets, lit panes | the storm sky and the water | 92 and 92 |
 | [ear-cave.jpg](ear-cave.jpg) | EarCave | 0.05 dollars, 1 | ear-shells on cords by the hundred over a lit pool, a floor of shingle | the largest shells near the eye | 76 and 71 |
@@ -22,4 +22,4 @@ One picture for each scene and each room, made with Fal in December 2026 and kep
 
 Left out of every one: everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them.
 
-Beside these, pictures of single things were made from the studies for the sculpts (`docs/materials-and-methods.md`, "A piece from a sculpt"). They are not kept. Studies, single pictures and sculpts together cost about 20 dollars.
+Beside these, pictures of single things were made from the studies for the sculpts (`docs/materials-and-methods.md`, "A piece from a sculpt"). They are in `pieces/`. Studies, single pictures and sculpts together cost about 20 dollars.

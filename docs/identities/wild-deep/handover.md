@@ -6,8 +6,8 @@
 
 - **The kit**, `kits/wild-deep/`: `stock.py` and `paint.py` (47 sheets), `deep.py` (five countries of rock and the pieces that snap), `growth.py` (what grows, drips and glows, and the sculpts), `peoples.py`, `households.py`, `made/` (32 pieces baked from sculpts). `USE.md` says how to call each.
 - **The scenes**, `cities/show-wild-deep/`: `burnt.py`, `falls.py`, `feather.py`, `jungle.py`; furniture and loose things in `furnishing.py`.
-- **A study for every scene and room**, with prompt, price and judgement: [studies](studies/README.md).
-- **Three readings against the studies** by fresh readers, whole and square by square (`tools/closeup.py`), with cures between them.
+- **A study for every scene and room**, with prompt, price and judgement: [studies](studies/README.md). The pictures the sculpts were made from are in `studies/pieces/`. The sculpts themselves are 30 to 45 MB each and are not kept: what was baked from them, `kits/wild-deep/made/`, is.
+- **Three readings against the studies** by fresh readers, four for two scenes, whole and square by square (`tools/closeup.py`), with cures between them.
 - **Every room can be walked** from each arrival to each other one. Three could not before 30 December.
 - What a player can take is an item; what falls or runs is a row in [water.json](water.json).
 - For every kit, on main: `kits/core/lite/hollow.py` (the carver), `kits/core/lite/sculpt.py` (a sculpt baked and laid), with their tests and recipes.
@@ -19,7 +19,7 @@ The last reading, of 95 that pass, whole picture and mean of its squares:
 | Scene or room | Whole | Squares |
 |---|---|---|
 | stacks-by-the-fall | 92 | 92 |
-| GalleryHall | 82 | 80 |
+| GalleryHall | 82 | 81 |
 | EarCave | 76 | 71 |
 | SternCabin | 74 | 70 |
 | NestShaft | 68 | 71 |
@@ -36,12 +36,12 @@ The last reading, of 95 that pass, whole picture and mean of its squares:
 
 The squares and what is short in each: [close](studies/close/).
 
-What lifts them is known: a piece made from a sculpt. Each costs about 0.60 dollars of Fal credit and ten minutes. **The Fal account ran out of credit on 30 December**, so these are not made:
+What lifted them most was a piece made from a sculpt. **There is no Fal credit left, and the owner has said to generate no more** ([orders](orders.md)): what follows is to be built with the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`, and the painters that came to main on 30 December), or from the 32 sculpts that are here. The stacks and the gallery hall had a fourth round of drawn cures, which did not move them: 92 and 82 again.
 
 1. **Burnt hollow**: ash drifted against a wall with black blocks in it, a ledge heaped with salt crystals, a bed of coals.
 2. **Storm pool**: a nest of reeds with eggs sunk in it, a heap of gnawed bones, a worn standing stone.
 3. **Under the jungle**: a wall of jointed blocks with roots over it, a clump of tall glowing mushrooms, a bank of pebbles and roots.
-4. **Knapper's home**: a workbench with chips and blades cast in it, a hearth with coals, the hatch and its ladder.
+4. **Knapper's home**: a workbench scarred and strewn with chips (blades are items, never cast), a hearth with coals, the hatch and its ladder.
 5. **Yard**: a trunk's foot with its door and hide, a slag heap with fire in it, the gallery's end with a torn awning and iron sheets, a kiln.
 6. **Rock of wings**: a wing of layered feathers on its frame, a tripod with a horned skull, a nest that spills over a sill.
 7. **Dell**: a rotten log with moss, roots that stand off a rock wall. **Shaft**: a rim with roots and long creepers.
