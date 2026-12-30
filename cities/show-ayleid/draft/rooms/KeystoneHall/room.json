@@ -184,7 +184,7 @@
    "id": "keystone-1-foot",
    "role": "store",
    "position": [
-    10.58,
+    10.94,
     41.5,
     -7.5,
     3.1916
@@ -200,7 +200,7 @@
    "id": "keystone-2-foot",
    "role": "store",
    "position": [
-    7.45,
+    6.98,
     44.5,
     -7.5,
     3.1
@@ -232,7 +232,7 @@
    "id": "keystone-4-foot",
    "role": "store",
    "position": [
-    7.53,
+    7.78,
     50.0,
     -7.5,
     3.196
@@ -744,15 +744,15 @@
    "id": "stone-clamp-foot",
    "role": "store",
    "position": [
-    6.0099,
-    36.6292,
+    6.0058,
+    36.6341,
     -7.5,
     0.69
    ],
    "extent": [
     1.409,
-    1.0231,
-    1.92
+    1.0271,
+    1.9198
    ],
    "built": true
   },
@@ -1060,7 +1060,7 @@
     40.546,
     -3.735
    ],
-   "radius": 2.66,
+   "radius": 2.68,
    "strength": 0.05,
    "colour": [
     0.51,
@@ -1205,7 +1205,7 @@
     -2.39
    ],
    "radius": 1.5,
-   "strength": 0.19,
+   "strength": 0.08,
    "colour": [
     0.71,
     0.83,
@@ -8683,7 +8683,7 @@
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
-    740.6,
+    765.8,
     2905.0,
     -525.0
    ],
@@ -8694,7 +8694,7 @@
    "mesh": "ARGAyOvalSpent2",
    "type": "STAT",
    "position": [
-    521.5,
+    488.6,
     3115.0,
     -525.0
    ],
@@ -8716,7 +8716,7 @@
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
-    527.1,
+    544.6,
     3500.0,
     -525.0
    ],

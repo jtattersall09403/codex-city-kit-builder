@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 import bays
-from stock import FLOOD, BRONZE, WHITE, TRIM, WELK, SILT, DARK, LEAF, FOLIAGE, leaf, sweep, slab, unit
+from stock import FLOOD, BRONZE, WHITE, TRIM, WELK, SILT, DARK, PAVE, LEAF, FOLIAGE, leaf, sweep, slab, unit
 from lite import cliff, climber
 from lite.mesh import Mesh
 
@@ -71,7 +71,11 @@ def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
         # Return of the plinth into the ground, its upper lip polished.
         m.lathe(FLOOD,(0,0,0),[(radius*r,z) for r,z in
                 [(1.91,-.04),(1.91,.071),(1.76,.095),(1.69,.147),(1.35,.209)]],
-                20,[.29,.44,.68,.46,.72])
+                14,[.29,.44,.68,.46,.72])
+        for P,_,C,_ in m.parts[stone]:
+            a=np.arctan2(P[...,1],P[...,0])
+            wet=np.clip(1.56-.98*P[...,2]+.28*np.sin(14*a)+.19*np.sin(19*a),0,1)
+            C*=1-wet[...,None]*[.87,.69,.94]
     m.solid((0,0,h/2),(radius*1.79,radius*1.79,h))
     return m
 
@@ -191,7 +195,7 @@ def tree(w=3.,high=6.35,metal=BRONZE.mat):
             for k in (4,6):
                 base=line[k]
                 tip=base+(side*(.158+.041*math.sin(j*5+k)),.04,.247+.038*math.cos(j*3+side))
-                folio(m,base,tip,(0,1,0),.048,.044,.029,metal,1.6+.47*patina,4)
+                folio(m,base,tip,(0,1,0),.048,.044,.029,metal,1.6+.47*patina,3 if k==6 else 4)
     return m
 
 
@@ -211,8 +215,8 @@ def feather(height=3.72,width=.49,seed=4):
         for sign in (-1,1):
             P=np.array([[point(t,u,q,sign) for u in U] for t in h])
             tint=np.interp(h,[0,.13,.29,1],[.32,.61,.93,1.])[:,None]*[.81,1.,.94,.75]
-            waterline=np.clip(.19+.19*np.sin(9*P[...,0])-P[...,2]*.48,0.,1.)
-            stain=tint[...,None]*(1.-waterline[...,None]*[1.76,1.09,2.07])
+            waterline=np.clip(.59+.22*np.sin(16*P[...,0])-P[...,2]*.64,0.,.47)
+            stain=tint[...,None]*(1.-waterline[...,None]*[1.93,1.37,2.03])
             m.grid(WHITE,P,P[...,[0,2]]/4,stain,True,back=q*sign>0)
             for t in np.linspace(.062,.948,17):
                 slope=g.uniform(.091,.181)
@@ -235,6 +239,11 @@ def feather(height=3.72,width=.49,seed=4):
         out=np.array([math.cos(a),math.sin(a),0.])
         _wash(cover,g,.43*out+(.0,.0,.012),np.array([-out[1],out[0],0.]),
               -out,g.uniform(.19,.49),g.uniform(.11,.32))
+    for mat in (WHITE,TRIM,FLOOD):
+        for P,_,C,_ in m.parts[mat]:
+            x,y,z=P.transpose(2,0,1)
+            tide=np.clip(1.14-z*1.53+.41*np.sin(21*x+.84*z)+.21*np.sin(y*38+2*z),0.,1.)
+            C*=1.-tide[...,None]*[.92,.69,.97]
     m.solid((-.08,0,height*.43),(.55,.43,height*.86))
     m.solid((0,0,.08),(.93,.72,.16))
     return m
@@ -668,20 +677,26 @@ def press(w=1.16,deep=.82,high=1.68):
             for side in [-1,1]:
                 a=x+side*.074
                 craft.pin(m,(a,y,.139),(a,y,.158),.011,BRONZE,"bar",6)
-        for j in range(4):
-            x0=x+g.uniform(-.077,.074)
-            bead(m,[(x0,.108,.14),(x0+.006,.108,.21),
-                    (x0-.002,.108,.29),(x0+.002,.108,g.uniform(.32,.6))],
-                 .003,SILT,n=4,taper=[1.34,.86,.54,.07])
+        for side in [-1,1]:
+            for j in range(4):
+                x0=x+g.uniform(-.061,.061)
+                v=side*.108
+                bead(m,[(x0,v,.114),(x0+.006,v,.19),
+                        (x0-.002,v,.31),(x0+.002,v,g.uniform(.36,.66))],
+                     .0043,DARK,n=4,tone=.48,taper=[1.34,.86,.54,.07])
+                if j%2:
+                    craft.member(m,(x0,side*.098,.344),
+                                 (x0+q*.024,side*.136,.148),
+                                 .017,.015,oak,"edge",arris=0,taper=.07)
     for rows in m.parts.values():
         for pos,uv,c,norm in rows:
             x,y,z=pos.transpose(2,0,1)
             damp=np.clip(.94-z*3.85+.12*np.sin(66*x)+.17*np.sin(45*y),0,1)
             c*=1.-damp[...,None]*np.array([.27,.21,.34])
             if rows is m.parts[oak.mat]:
-                c*=1.28
+                c*=1.61
     bead(m,[(0,0,.74),(0,0,high+.23)],.078,BRONZE.mat,n=16)
-    a=np.linspace(0,pi*28,257)
+    a=np.linspace(0,pi*28,225)
     bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.918)*a/a[-1]),1),
          .015,BRONZE.mat,(0,0,1.),tone=1.61,n=4)
     craft.member(m,(-.39,-.10,high+.153),(.39,.10,high+.153),.049,.063,oak,"beam0",arris=.01)
@@ -750,7 +765,7 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
                 V=z[:,pair] if i in (2,6) else v[:,pair]
                 uv=np.stack((g.random()+run[:,pair]/oak.metres,
                              oak.v(row,.05+.90*(V-V.min())/max(.02,np.ptp(V)))),2)
-                tone=.12 if i==0 else (1. if i%2 else g.uniform(.81,1.))
+                tone=.12 if i==0 else (1. if i%2 else g.uniform(.87,1.13))
                 m.grid(oak.mat,P[:,pair],uv,tone,smooth=False)
             offset=g.integers(0,8)
             for end,order in [(0,slice(None,None,-1)),(-1,slice(None))]:
@@ -782,7 +797,7 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
         n=len(a)
         dark=np.ones(n)
         cracks=breaks+2*np.arange(5)+1+[0,2,2,4,4]
-        dark[cracks]=.12
+        dark[cracks]=g.uniform(.13,.33,len(cracks))
         loss=g.uniform(.021,.052,n)*(1-dark)
         chip=g.uniform(.002,.032,n)**2/.032
         R=r-g.uniform(.0,.007,n)-loss
@@ -798,6 +813,14 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
             fork=rift+2
             rad[3:7,fork]-=[.005,.019,.034,.047]
             Z[4:6,fork]-=[.029,.02]
+        # Split a circular bruise out of just one side of each fracture.
+        for j,rift in enumerate(cracks):
+            q=rift+(-1)**j
+            k=2+j%3
+            rad[k:k+2,q]-=g.uniform(.012,.029,2)
+            Z[k,q]-=g.uniform(.004,.015)
+            dark[q]=g.uniform(.46,.83)
+            A[k:k+2,rift]+=g.uniform(-.014,.014,2)
         P=np.stack((rad*np.cos(A),aspect*rad*np.sin(A),Z),2)
         C=np.array([.5,.44,.64,.9,.96,.98,.93,.59])[:,None]*dark
         C[3:7,cracks[[0,2]]+2]=np.array([.65,.18,.12,.09])[:,None]
@@ -811,6 +834,13 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
             if lo==1:
                 tex[:,-1,0]+=2*pi*r/4
             m.grid(WHITE,pts[:,idx],tex+[.23*k,.16*k],C[lo:hi+1,idx],smooth=False)
+        # Flints still caught in the opening of the main check.
+        # Each starts below the face and tears out across the grain.
+        from processional_ay import _chips
+        for j in cracks:
+            d=np.array([math.cos(a[j]),math.sin(a[j])*aspect,0.])
+            t=g.integers(2,5)
+            _chips(m,g,P[t,j]+d*.013,(.024,.017,.015),g.uniform(.66,1.04),4)
     # Fallen flakes caught between the runners, concentrated beneath
     # the front breaks. Embed their roots in the pavement.
     for j in (-1,1):
@@ -840,36 +870,51 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     for j in range(3):
         for i in range(3):
             r=w/6-j*.063
-            path=outline(.375-j*.057,r,.008,d+.007,n=7)
-            bead(m,path+((i-1)*w/3,0,0),.028,WHITE,n=5)
+            path=outline(.375-j*.057,r,.008,d+.007,n=6)
+            bead(m,path+((i-1)*w/3,0,0),.028,FLOOD,n=5)
     g=bays.rng(f'apron{seed}')
     cover=bays.m_cover(m)
+    # Replace the square, uniformly lit cap with wet flags. The channel
+    # sinks towards the middle of each stone and spills past the outer edge.
+    del m.parts[PAVE]
+    xx=np.linspace(-w/2+.019,w/2-.019,28)
+    yy=np.array([-.231,.22,.64,1.,d-.12,d+.038])[:,None]
+    X,Y=np.broadcast_arrays(xx,yy)
+    damp=np.clip(.28+.67*np.exp(-(w/2-abs(X))*2.4)+.15*np.sin(13*X+Y)
+                 +.21*np.sin(27*X+2*Y+seed)+.24*np.cos(6*X-3*Y+seed),0.,1.)
+    H=h-.004*damp*np.sin((Y+.231)*pi/(d+.269))
+    m.grid(FLOOD,np.stack((X,Y,H),2),np.stack((X,Y),2)/4+seed*.27,
+           .73-damp[...,None]*[.67,.56,.69])
+    for P,_,C,_ in m.parts[TRIM]:
+        C*=np.array([.47,.48,.34])
     # A dark tide line on the stone. Joint stains run down from the coping.
     x=np.linspace(-w/2,w/2,58)
     z=np.array([0.,.036,.104,.22,.31,.41,.445])[:,None]
     X,Z=np.broadcast_arrays(x,z)
     damp=.48+.23*np.sin(4*x+seed)+.154*np.sin(17*x)+.18*g.uniform(-1,1,len(x))
     # Use the same drainage pattern on the ribs, the wall and the plants.
-    mouths=g.uniform(-w/2+.24,w/2-.24,6)
+    source=g.uniform(-.74,.74)
+    mouths=np.clip(np.r_[source+g.normal(0,.22,4),g.uniform(-w/2+.14,w/2-.14,2)],
+                   -w/2+.14,w/2-.14)
     for a in mouths:
         damp+=.39*np.exp(-abs(x-a)/.12)
-    wet=np.clip((.28+np.exp(-Z*11)+.59*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
-    for P,_,C,_ in m.parts[WHITE]:
+    wet=np.clip((.43+1.45*np.exp(-Z*11)+.85*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
+    for P,_,C,_ in m.parts[WHITE]+m.parts[FLOOD][:-1]:
         x0,y0,z0=P.transpose(2,0,1)
-        stain=np.interp(x0,x,damp)*(.31+.89*np.exp(-z0*10)+.47*(z0/h)**2)
-        C*=1.-np.clip(stain,0,.95)[...,None]*[.87,.62,.94]
+        stain=np.interp(x0,x,damp)*(.45+1.21*np.exp(-z0*10)+.61*(z0/h)**2)
+        C*=1.-np.clip(stain,0,.95)[...,None]*[.95,.81,.98]
     m.grid(FLOOD,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
-           .76-wet[...,None]*[.68,.575,.72],back=True)
+           .67-wet[...,None]*[.64,.603,.65],back=True)
     from roots_ay import _wash, _ivy
     for a in mouths:
-        size=g.uniform(.13,.42)
+        size=g.uniform(.21,.56)
         _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
               np.array([0.,-1.,0]),size*1.52,size)
-        _ivy(m,g,np.array((a,d+.094,h-.012)),np.array([0.,1.,0.]),size*.83,size*1.17)
+        _ivy(m,g,np.array((a,d+.094,h-.012)),np.array([0.,1.,0.]),size*.52,size*1.43)
         for j in range(6):
             x=a+g.uniform(-.17,.17)
             q=g.uniform(.012,.061)
-            length=size*g.uniform(.11,1.)*(1-abs(x-a)*4)
+            length=size*g.uniform(.34,1.35)*(1-abs(x-a)*4)
             crest=h+g.uniform(-.031,.021)
             cliff.card(cover,(x-q,d+.064,crest),(x+q,d+.064,crest+.019),
                        (g.uniform(-.04,.04),.012,-length),'beard',
@@ -929,7 +974,7 @@ def fork(high=6.35,span=3.,stone=WHITE):
                 y[8:11]=np.maximum(y[8:11],[.319,.333,.344])-.035*j
             drip=.43+.15*np.sin(11*x+z)+.165*np.cos(21*x+2*j)
             damp=np.clip(.98*np.exp(-z/.59)+drip*(.37+.76*(z/high)**3),0,1)
-            bead(m,np.stack((x,y,z),1),.066,stone,n=6,taper=radius,
+            bead(m,np.stack((x,y,z),1),.066,stone,n=5 if j>=2 else 6,taper=radius,
                  tone=1.05-damp[:,None]*[.83,.54,.91])
         for a,b,k in [(.43,.61,.112),(.80,.995,.168)]:
             lean=.224 if a>.7 else .025
@@ -944,6 +989,29 @@ def fork(high=6.35,span=3.,stone=WHITE):
                     high*a+.143+j*.102+.211*t],1)
                 bead(m,p,.018,BRONZE.mat,n=5,tone=1.22+.59*np.sin(t*pi),taper=.09+1.17*np.sin(t*pi)**.5)
             folio(m,(0,.341,a*high),(q*.214,.375,(a+.11)*high),(0,1,0),.054,.047,.03,BRONZE.mat,1.36)
+    # Recess the metal fillets into a moulded foot. Each copper tongue
+    # leaves a track down the wet stone on either side of the entrance.
+    for side in (-1,1):
+        for j in range(3):
+            t=np.linspace(0.,1.,7)
+            x=side*((.07+.069*j)*t+(.22+.158*j)*(1.-t)**2)
+            y=(.72-.08*j)*(1-t)**2+.315*t-.178*t**6+.52*np.sin(pi*t)*(.49-.082*j)
+            z=.514+(1.53-j*.19)*t**1.43
+            bead(m,np.stack((x,y,z),1),.027,BRONZE.mat,n=4,
+                 tone=.81+.71*np.sin(pi*t),taper=1.04+.59*np.sin(t*pi)-.94*t**2)
+    # The broad lip sits on top of the raised stage, not beneath its cap.
+    # Alternating lobes grow out of the flutes and split around the grille.
+    z=np.array([.503,.631,.689,.714,.786,.835,.907,1.05,1.31,1.54,1.96])[:,None]
+    r=np.array([.686,.701,.642,.569,.62,.618,.526,.48,.411,.343,.24])[:,None]
+    t=np.linspace(-.27,pi+.27,25)
+    stain=np.clip(.84*np.exp(-2.65*(z-.55))+.23*np.cos(t*9+.36*z)+
+                  .28*np.sin(19*t)+.14*np.cos(6*t-1.6*z),0.,1.)
+    R=r*(1.+.058*np.cos(t*12)-.026*stain)
+    Z=z-.011*stain**3
+    P=np.stack([R*np.cos(t),R*np.sin(t)-.013,Z],2)
+    tone=np.array([.24,.33,.78,.39,.79,.92,.6,.47,.74,.87,1.])[:,None,None]
+    m.grid(FLOOD,P,np.stack(np.broadcast_arrays(t*.17,Z*.25),2),
+           tone*(1.-stain[...,None]*[.91,.68,.94]),True)
     return m
 
 
@@ -1026,7 +1094,7 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
             x=q*(.69+j*.16)
             level=high-1.21-.164*j
             for k in range(3):
-                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,7)
+                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,6 if k!=1 else 7)
                 arch[:,1]*=np.sin(np.linspace(0,pi,len(arch)))**.33
                 at=arch[:,0]+x
                 rain=.43+.23*np.sin(18*at)+.18*np.cos(41*at)+.1*np.cos(93*at)
@@ -1034,7 +1102,7 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
                      tone=(.52,1.08,.71)[k]*(1.-rain[:,None]*[.85,.54,.92]),n=4)
             for d in (-1,0,1):
                 folio(m,(x,.008,level+.035),(x+d*.192,.224,level+.48-abs(d)*.127),
-                      (0,1,0),.078,.073,.039,stone,n=4)
+                      (0,1,0),.078,.073,.039,stone,n=3 if d else 4)
         t=np.linspace(0,pi/2,15)
         path=np.stack((q*1.38*np.cos(t),.15-.16*(1-np.sin(t))**6,high-2.27+2.16*np.sin(t)),1)
         bead(m,path,.113,stone,n=5)
@@ -1090,7 +1158,12 @@ def throat(w=2.58,h=4.24,seed=7):
     for side in (-1,1):
         for i in range(3):
             x=side*(w/2-.048*i)
-            bead(m,[(x,0.,0),(x,.052,2.93),(side*.92,0,3.66)],.061,TRIM,tone=.78)
+            z=np.array([0.,.08,.22,.345,.48,.72,1.14,2.93,3.66])
+            rib=np.stack([np.interp(z,[0.,2.93,3.66],[x,x,side*.92]),
+                          np.interp(z,[0.,2.93,3.66],[0.,.052,0.]),z],1)
+            tide=np.clip(.98*np.exp(-z/.58)+.22*np.sin(i*3+9*z+side),0.,1.)
+            bead(m,rib,.061,FLOOD,tone=.83-tide[:,None]*[.78,.63,.81],
+                 taper=[1.66,1.64,1.46,1.24,1.33,1.,1.,1.,.67])
             folio(m,(x,.053,2.62),(side*(1.05-.1*i),.05,3.81),(0,1,0),
                   .102,.053,.09,WHITE)
         for i in range(3):
@@ -1102,6 +1175,10 @@ def throat(w=2.58,h=4.24,seed=7):
     g=bays.rng(f'threshold{seed}')
     for q in (-1,1):
         toward=np.array([float(q),0.,0.])
+        for j in range(4):
+            x=q*(w*.5-g.uniform(.013,.124))
+            z=g.uniform(.49,1.67)
+            _ivy(m,g,np.array([x,.098,z]),-toward,g.uniform(.14,.27),z*.89)
         for i in range(4):
             y=g.uniform(-.45,.56)
             _wash(cover,g,np.array([q*1.19,y,-.019]),np.array([0.,1.,0.]),

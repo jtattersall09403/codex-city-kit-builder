@@ -5,7 +5,7 @@ import numpy as np
 import bays
 import works_ay as W
 from bloom_ay import bead, folio, outline
-from stock import WHITE, PAVE, TRIM, BRONZE, DARK, slab
+from stock import FLOOD, WHITE, PAVE, TRIM, BRONZE, DARK, slab
 from lite import cliff
 from lite.mesh import Mesh
 
@@ -14,11 +14,44 @@ def steps(run=3.,rise=1.5,width=3.,n=10,seed=8):
     """Staggered joints and spalls taken out of the nosings."""
     # More short slabs need more end caps. Thin stations on the straight
     # runs first, keeping every station inside a spall and room for backs.
-    for density in (8,7,6):
+    for density in (8,7,6,5,4):
         m=_stair_flight(run,rise,width,n,seed,density)
-        if m.count<=5400:
+        if m.count<=5660:
             break
     return m
+
+
+def _pitted(m,mat,p,uv,tint,g,number,depth,smooth=False,weights=None):
+    """Flake selected facets in place, preserving all adjoining edges and UVs."""
+    skin=Mesh()
+    skin.grid(mat,p,uv,tint,smooth)
+    face,maps,shade,normal=skin.parts[mat][0]
+    sides=face[:,1:]-face[:,:1]
+    cross=np.cross(sides[:,0],sides[:,1])
+    area=np.linalg.norm(cross,axis=1)
+    chance=np.sqrt(area)
+    if weights is not None:
+        chance*=np.repeat(weights.ravel(),2)
+    ids=g.choice(len(face),size=min(number,np.count_nonzero(chance)),replace=False,p=chance/chance.sum())
+    whole=np.ones(len(face),bool)
+    whole[ids]=False
+    m.tris(mat,face[whole],maps[whole],shade[whole],normal[whole])
+    # Uneven bites, some just flecks in the polished remaining edge. Each
+    # hollows towards its own face normal, even on smooth-shaded flutes.
+    length=np.linalg.norm(sides[ids],axis=2).max(axis=1)
+    aspect=area[ids]/length**2
+    k=g.uniform(.23,.74,(len(ids),3,1))*np.clip(aspect[:,None,None]*5,.21,1.)
+    recess=np.minimum(depth,np.sqrt(area[ids])*.38)*g.uniform(.46,1.,len(ids))
+    delta=(cross[ids]*(recess/area[ids])[:,None])[:,None,:]
+    def pit(values,offset=0.,edge=1.,core=1.):
+        f=values[ids]
+        centre=f.mean(axis=1,keepdims=True)
+        return np.concatenate((f,(k*f+(1-k)*centre)*edge,(centre-offset)*core),1)
+    ix=np.array([[i,(i+1)%3,3+(i+1)%3,i,3+(i+1)%3,3+i,
+                  3+i,3+(i+1)%3,6] for i in range(3)]).reshape(-1,3)
+    def cut(v):
+        return v[:,ix].reshape(-1,3,v.shape[-1])
+    m.tris(mat,cut(pit(face,delta)),cut(pit(maps)),cut(pit(shade,edge=.88,core=.18)))
 
 
 def _stair_flight(run,rise,width,n,seed,density):
@@ -47,10 +80,10 @@ def _stair_flight(run,rise,width,n,seed,density):
             y0=np.array([.02,.008,-.009,-.004,.023,d+.029])[:,None]
             Y=y0+(.013*traffic+chip)*np.array([0,.17,.51,.79,1.33,0])[:,None]
             z0=np.array([-h-.012,-.082,-.039,-.014,0,0])[:,None]
-            Z=z0-(.009*traffic+.79*chip)*np.array([0,.31,.62,.85,.29,0])[:,None]
+            Z=z0-(.009*traffic+.87*chip)*np.array([0,.31,.62,.85,.29,0])[:,None]
             P=np.stack(np.broadcast_arrays(a,Y+y,Z+z+h),2)
             shade=.855+.04*np.sin(a*27+i)-.19*np.abs(a/1.56)**2
-            tone=shade-chip*7.+np.array([-.298,-.1,0,.134,.18,.06])[:,None]
+            tone=shade-chip*7.+np.array([-.298,-.14,-.06,.19,.24,.13])[:,None]
             v=np.cumsum(np.r_[0.,np.linalg.norm(np.diff(P[:,0,1:],axis=0),axis=1)])
             uv=np.stack(np.broadcast_arrays(a,v[:,None]),2)/4
             # A spall exposes two rough planes under the polished edge.
@@ -62,25 +95,8 @@ def _stair_flight(run,rise,width,n,seed,density):
             m.grid(WHITE,P[:3],uv[:3],tint[:3],True)
             # Keep the corners of the original faces shared while hollowing
             # isolated pits in the arris. These catch light below the notch.
-            lip=Mesh()
-            lip.grid(WHITE,P[2:5],uv[2:5],tint[2:5],False)
-            face,maps,shade,normal=lip.parts[WHITE][0]
-            width_x=np.ptp(face[:,:,0],axis=1)
-            ids=wear.choice(len(face),size=2,replace=False,p=np.sqrt(width_x)/np.sqrt(width_x).sum())
-            whole=np.ones(len(face),bool)
-            whole[ids]=False
-            m.tris(WHITE,face[whole],maps[whole],shade[whole],normal[whole])
-            for j in ids:
-                f,b,c=face[j],maps[j],shade[j]
-                k=wear.uniform(.21,.48)
-                center=f.mean(axis=0)
-                points=np.vstack((f,k*f+(1-k)*center,center-normal[j,0]*wear.uniform(.006,.018)))
-                tex=np.vstack((b,k*b+(1-k)*b.mean(axis=0),b.mean(axis=0)))
-                colors=np.vstack((c,.79*c,.18*c.mean(axis=0)))
-                ix=np.array([[i,(i+1)%3,3+(i+1)%3,i,3+(i+1)%3,3+i,
-                              3+i,3+(i+1)%3,6] for i in range(3)])
-                m.tris(WHITE,points[ix],tex[ix],colors[ix])
-            m.grid(PAVE,P[4:],uv[4:],tint[4:],False)
+            _pitted(m,FLOOD,P[2:5],uv[2:5],tint[2:5],wear,5,.017,True)
+            m.grid(FLOOD,P[4:],uv[4:],tint[4:],False)
             for end in (0,-1):
                 side=np.vstack((P[:,end],[P[-1,end,0],P[-1,end,1],P[0,end,2]]))
                 m.poly(WHITE,side if end==0 else side[::-1],col=.51)
@@ -167,13 +183,23 @@ def _chips(m,g,at,extent,tone=.85,n=7):
     # Fractured edges keep their planes, with a short bevel on larger pieces.
     if a>.16 and n>5 and sum(len(row[0]) for row in m.parts.get(WHITE,[]))<2200:
         centre=faces.mean(axis=1,keepdims=True)
-        inset=faces*.895+centre*.105+normal[:,None,:]*.0038
+        # Roll the normals across each arris. A raised rim on *every*
+        # triangle outlines even the diagonals of a single planar facet.
+        inset=faces*.867+centre*.133
+        ids=hull.simplices.copy()
+        ids[inward]=ids[inward,::-1]
+        corner=np.zeros_like(pts)
+        for j in range(3):
+            np.add.at(corner,ids[:,j],normal)
+        corner/=np.maximum(np.linalg.norm(corner,axis=1,keepdims=True),1e-9)
         for j in range(3):
             k=(j+1)%3
             edge=np.stack((faces[:,j],faces[:,k],inset[:,k],inset[:,j]),1)
             coords=np.take_along_axis(edge+at,idx[:,None,:],axis=2)/4
             tri=[0,1,2,0,2,3]
-            m.tris(WHITE,edge[:,tri]+at,coords[:,tri],colour[:,[j,k,k,j,k,j]]*.92)
+            roll=np.stack((corner[ids[:,j]],corner[ids[:,k]],normal,normal),1)
+            m.tris(WHITE,edge[:,tri]+at,coords[:,tri],colour[:,[j,k,k,j,k,j]],roll[:,tri])
+        uv=np.take_along_axis(inset+at,idx[:,None,:],axis=2)/4
         faces=inset
     m.tris(WHITE,faces+at,uv,colour)
 
@@ -186,7 +212,7 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
           (.449,.15),(.469,.18),(.462,.2),(.433,.224),
           (.411,.23),(.372,.30),(.382,.325),(.414,.34),(.411,.361),
           (.398,.379),(.361,.386),(.369,.411),(.362,.427),(.284,.439)]
-    m.lathe(WHITE,(0,0,0),base,51,[.52,.72,.95,.6,.54,.98,.94,.74,.64,
+    m.lathe(WHITE,(0,0,0),base,47,[.52,.72,.95,.6,.54,.98,.94,.74,.64,
               .83,.71,.96,.9,.78,.56,.95,.85,.66])
     patches=[3.42,4.86,5.67,1.57]
     def damp(p,n=None):
@@ -200,13 +226,13 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
     m.shade(damp)
     n=veins*7
     a=np.linspace(0,math.tau,n+1)[None,:]
-    f=np.array([0,.04,.16,.49,.72,.87,.956,.989,1.])[:,None]
+    f=np.array([0,.04,.16,.29,.49,.67,.775,.87,.956,.989,1.])[:,None]
     rib=(.5+.5*np.cos(veins*a))**2.32
     r=radius*(.955+.129*rib*np.clip(f/.074,0.,1.)+.065*(1-f)**8)
     # Break off the top of a few ridges, leaving full-length flutes below.
     r=r-f**28*(.004+rib*g.uniform(.008,.039,a.shape))
     bites=np.zeros_like(r)
-    for line in (-2,-3,-4):
+    for line in (-2,-3,-4,-5):
         for angle in g.uniform(0,math.tau,14):
             bites[line]+=np.exp((np.cos(a[0]-angle)-1)*g.uniform(197,608))*g.uniform(.009,.038)
     r-=bites.clip(0,.047)
@@ -222,10 +248,17 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
     tone=(.754+.368*rib)*(.96-.31*(1-f)**6-.12*f**15)
     tint=tone[...,None]-stain[...,None]*(1-f[...,None])**3*[.31,.23,.35]
     tint*=1-(1-f[...,None])**5*(1-damp(p.reshape(-1,3)).reshape(p.shape))
+    # Mineral wash follows each channel. Rain has exposed the crowns and
+    # carried fragments of soil from the fracture down the shaft.
+    runoff=(.53+.33*np.sin(a*7+z*2.5)+.14*np.cos(a*17-z*7))*(1.-rib)
+    tint*=1.-runoff[...,None]*[.36,.305,.41]
     uv=np.stack(np.broadcast_arrays(a*.082,z/4),2)
-    m.grid(WHITE,p[:5],uv[:5],tint[:5],True)
+    wear=bays.rng(f'flutes-{seed}')
+    crest=.08+rib[0,:-1]+rib[0,1:]
+    _pitted(m,WHITE,p[:6],uv[:6],tint[:6],wear,46,.027,True,
+            np.broadcast_to(crest,(5,n)))
     tint*=1.-np.clip(bites[...,None]*11.,0.,.51)
-    m.grid(WHITE,p[4:],uv[4:],tint[4:],False)
+    _pitted(m,WHITE,p[5:],uv[5:],tint[5:],wear,35,.029)
     _fault(m,p[-1],g)
     # Cracks traverse the ridges. Interpolate on the very same polygon chords.
     def seam(a0,z0,da,dz,w,steps):
@@ -243,7 +276,7 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
         steps=len(d)
         i=np.floor(d).astype(int)%n
         k=(d%1)[:,None]
-        path=(1-k)*p[3,i]+k*p[3,i+1]
+        path=(1-k)*p[4,i]+k*p[4,i+1]
         path[:,:2]*=1.004
         path[:,2]=h
         # A narrow fissure with a swollen fork, drawn directly on the shaft.
@@ -268,6 +301,7 @@ def drums(radius=.32,veins=15,seed=48):
     """A pair of fallen fluted drums. Local +X lies along the old colonnade."""
     m=Mesh()
     g=bays.rng(f'fallen-{seed}')
+    wear=bays.rng(f'drum-rims-{seed}')
     for j,(x,y,turn,L) in enumerate([(-.124,-.034,.138,.846),(.954,.013,-.098,.94)]):
         part=Mesh()
         a=np.linspace(0,math.tau,veins*5+1)[None,:]
@@ -280,20 +314,28 @@ def drums(radius=.32,veins=15,seed=48):
         nick=np.zeros_like(a)
         for angle in g.uniform(0,math.tau,11):
             nick+=np.exp((np.cos(a-angle)-1)*g.uniform(96,308))*g.uniform(.009,.057)
+        # A missing section of roll at either end, broken at different
+        # angles. Return the cut behind the fillet onto the first flutes.
+        split=np.zeros_like(r)
+        for end,angle in [(0,2.35+j),(1,1.48-j)]:
+            scar=np.clip(1.28+10*(np.cos(a-angle)-1),0,1)
+            split+=scar*np.clip(1-abs(f-end)/.151,0.,1.)*wear.uniform(.055,.097,r.shape)
         nick=nick.clip(0,.057)
-        r-=nick*(2*f-1)**12
+        r-=nick*(2*f-1)**12+split
         axial=L*(f-.5)+g.uniform(-.006,.006,r.shape)*(2*f-1)**8
         axial+=(.067*np.cos(a+2*j)+.017*np.sin(4*a+j))*(1-f)**5
         axial-=(.088*np.sin(a+j)+.025*np.cos(3*a-j))*f**5
-        axial-=nick*(2*f-1)**15
+        axial-=(nick+.71*split)*(2*f-1)**15
         p=np.stack((axial,r*np.cos(a),r*np.sin(a)),2)
         p[:,-1]=p[:,0]
         colour=(.81+.19*flute)*(.779+.18*np.sin(a))*np.ones_like(r)
         colour*=np.array([.59,.98,1.13,.83,.63,.94,.94,.61,1.11,.69])[:,None]
-        uv=np.stack(np.broadcast_arrays(a/math.tau,axial/4),2)
+        colour*=1.-np.clip(split*6.+nick*(2*f-1)**8*4.,0.,.46)
+        colour*=1.-(.14+.13*np.sin(4*a+axial*8))*(1-flute)
+        uv=np.stack(np.broadcast_arrays(a*radius/4,axial/4),2)
         for begin,end in [(0,2),(2,4),(4,7),(7,8),(8,9)]:
             sl=slice(begin,end+1)
-            part.grid(WHITE,p[sl],uv[sl],colour[sl],begin==4)
+            _pitted(part,WHITE,p[sl],uv[sl],colour[sl],wear,8,.029,begin==4)
         _fault(part,p[0],g,0,-1,.009)
         _fault(part,p[-1],g,0,1,.014)
         part.solid((0,0,0),(L,radius*1.76,radius*1.78))
@@ -311,13 +353,13 @@ def breach(seed=27):
     # A torn socket, squared at the joints, becoming round as the hole narrows.
     a=np.linspace(0,math.tau,37)[None,:]
     span=.51/np.maximum(abs(np.cos(a)),abs(np.sin(a)))
-    h=np.array([.21,-.016,-.071,.036,.145,.187,.415,.49])[:,None]
-    rad=span*np.array([1.02,1.02,.882,.72,.73,.62,.42,.36])[:,None]
+    h=np.array([.21,-.025,-.12,-.108,-.019,.067,.091,.175,.208,.269,.415,.49])[:,None]
+    rad=span*np.array([1.02,1.02,.904,.784,.705,.703,.775,.712,.591,.604,.42,.36])[:,None]
     rad[2:]+=g.uniform(-.047,.042,rad[2:].shape)
-    z=h+g.uniform(-.046,.046,rad.shape)
+    z=h+g.uniform(-.021,.021,rad.shape)+.044*np.sin(4*a)+.017*np.cos(11*a)
     p=np.stack([rad*np.cos(a),rad*np.sin(a),z],2)
     p[:,-1]=p[:,0]
-    tone=np.array([.46,.81,.93,.83,.66,.69,.49,.28])[:,None]*g.uniform(.76,1.,rad.shape)
+    tone=np.array([.46,.81,.87,.72,.49,.32,.16,.36,.53,.28,.32,.18])[:,None]*g.uniform(.76,1.,rad.shape)
     m.grid(WHITE,p,np.stack(np.broadcast_arrays(a/math.tau,(z-rad)/4),2),
            tone,False,back=True)
     for j in range(24):
@@ -329,6 +371,7 @@ def breach(seed=27):
                (g.uniform(.052,.117),.096,.158),g.uniform(.62,.92),5)
         at=c*r+[0,0,.171]
         cliff.card(cover,at-d,at+d,c*.08+[0,0,-g.uniform(.19,.34)],'beard',N=-c)
+    shoots=bays.rng(f'root-tips-{seed}')
     for i in range(5):
         t=np.linspace(0,1,20)
         angle=math.tau*i/5
@@ -347,6 +390,16 @@ def breach(seed=27):
                               -.421*u+.021*np.sin(3*v)],1)
             twig=path[j]+lateral
             _bark(cover,twig,.018*(1-.91*u),4,angle,1.35)
+            # Two fine secondary roots bend away from each fork. Keep
+            # their base inside the parent and taper to a millimetre.
+            for k in (3,6):
+                v=np.linspace(0,1,8)
+                angle0=shoots.uniform(0.,math.tau)
+                length=shoots.uniform(.16,.39)
+                branch=v*shoots.uniform(.064,.175)+.026*np.sin(v*7.)
+                shoot=twig[k]+np.stack([branch*np.cos(angle0),
+                    branch*np.sin(angle0)+.014*np.sin(v*11.),-length*v],1)
+                _bark(cover,shoot,.007*(1.-.89*v),3,angle0,1.59)
             if j==8:
                 v=np.linspace(0,1,11)
                 end=twig[4]+np.stack([-.073*v,.046*np.sin(4*v),-.21*v],1)
@@ -439,20 +492,24 @@ def scatter(seed=39):
     """Broad flaked limestone under a fan of small chips and loose chert."""
     m=Mesh()
     g=bays.rng(str(seed))
-    for i in range(158):
+    for i in range(143):
         a=g.uniform(0,math.tau)
         r=g.uniform(.49,1.38)
         # Keep the largest slabs to the sides of the shaft, off the stair.
         if i<8:
-            a=g.choice([2.78,3.51,5.3,4.18])+g.uniform(-.211,.229)
-            r=g.uniform(.72,1.11)
-            size=g.uniform(.126,.22)
+            a,r,size=[(3.02,.91,.253),(3.34,.81,.18),(3.39,1.06,.14),
+                      (4.19,.78,.205),(5.06,.83,.315),(5.35,.95,.17),
+                      (5.92,.756,.14),(2.67,.78,.183)][i]
         elif i<26:
-            size=g.uniform(.074,.127)
+            a=g.choice([3.13,4.21,5.19])+g.uniform(-.26,.26)
+            r=g.uniform(.67,1.18)
+            size=g.uniform(.074,.148)
         else:
             size=g.uniform(.006,.062) if i<104 else g.uniform(.004,.029)
         offset=np.array([r*math.cos(a)-.10,r*math.sin(a)-.39,-.003])
         axes=size*np.array([1.,g.uniform(.41,.96),g.uniform(.24,.99)])
+        if i<8:
+            axes[2]=size*g.uniform(.55,.91)
         _chips(m,g,offset,axes,g.uniform(.67,1.),8 if i<26 else 5)
     return m
 
@@ -592,17 +649,34 @@ def scree(seed=39):
     """Moss caught on projecting rolls of the stump, and its crushed stone."""
     m=Mesh()
     g=bays.rng(f'scree{seed}')
+    cover=bays.m_cover(m)
+    up=np.array([0.,0.,1.])
+    moss=bays.rng(f'moss{seed}')
+    # Shingled mats turn over the lip of each moulding. Their lower
+    # fringes spread onto the next return, with short strands in damp spots.
     for a0,z0,r in [(3.52,.139,.464),(4.19,.216,.447),(4.35,.388,.373),
                     (4.95,.136,.481),(5.41,.217,.444),(5.59,.392,.377),
                     (1.15,.382,.372),(2.98,.138,.465),(3.73,.001,.534)]:
-        for j in range(10):
-            a=g.normal(a0,.137)
-            c=np.array([math.cos(a),math.sin(a),0.])
-            w=g.uniform(.009,.041)
-            start=(r+g.uniform(-.008,.002))*c+[0,0,z0+g.uniform(-.009,.005)]
-            _chips(m,g,start,(w,w*.85,w*g.uniform(.34,.9)),g.uniform(.61,1.),4)
-    # Soft cushions cling in the undercuts, each brighter at the crown.
-    m.shade(lambda p,n: np.array([.45,.58,.23])*(.84+.18*n[:,2:]))
+        # The cushions follow the sloping returns of the roll. Sink their
+        # frayed margins back into the stone so no cut ends sit above it.
+        t=np.linspace(-1,1,19)[None,:]
+        v=np.linspace(-1,1,8)[:,None]
+        a=a0+t*moss.uniform(.18,.39)+.013*np.sin(7*v+11*t)
+        cushion=np.maximum(0.,1.-t*t-v*v)**.5
+        mound=cushion*moss.uniform(.016,.043,a.shape)-.008
+        rho=r-.047*v+mound*.68-.028*np.minimum(v,0.)**4
+        z=z0+.018*v+mound+.004*np.sin(8*t+v)
+        p=np.stack([rho*np.cos(a),rho*np.sin(a),z],2)
+        shade=moss.uniform(.61,1.22,a.shape)*(.6+.4*cushion)
+        uv=np.stack([a*r,-rho],2)
+        m.grid(WHITE,p,uv,shade[...,None]*[.52,.71,.26],True)
+        # Sparse shoots set into the tufts, not overlapping curtains.
+        for j in (4,8,13):
+            at=p[3,j]
+            c=np.array([math.cos(a[3,j]),math.sin(a[3,j]),0.])
+            side=np.cross(up,c)*moss.uniform(.017,.046)
+            cliff.card(cover,at-side,at+side,c*.028-up*moss.uniform(.019,.057),
+                       'beard' if j==8 else 'moss',col=1.67,N=c)
     for j in range(20):
         a=g.uniform(2.35,6.07)
         center=g.uniform(.61,1.19)*np.array([math.cos(a),math.sin(a),0.])

@@ -219,7 +219,7 @@ def inside():
                 h.put("AyReturnBracket",bloom.corbel,9+q*span,y,-2.91)
         h.put("AyWitnessNiche",bloom.canopy,9+q*2.97,40.42,-7.5,math.pi)
         h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,34.16,-7.5)
-    h.light((10.08,38.12,-2.39),(.71,.83,.93),21.,2.18,"daylight from the broken coffer")
+    h.light((10.08,38.12,-2.39),(.71,.83,.93),9.,2.18,"daylight from the broken coffer")
     h.thing("visor-seat","AyBench",W.bench,5.30,38.83,-7.5,-math.pi/2,
             role="seat",size=(1.6,.46,.44),top=(1.4,.40,.44),why="The lapidary waited here for the bronze to cool.",
             tried="The held benches are wooden.")
@@ -230,7 +230,7 @@ def inside():
         live = i == 5
         key = "AyOvalLive" if live else f"AyOvalSpent{i % 3}"
         h.thing(f"keystone-{i}", key, lambda: W.keystone(live, oval=True, chip=i % 3),
-                (7.36,10.58,7.45,10.85,7.53,10.27)[i], y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
+                (7.36,10.94,6.98,10.85,7.78,10.27)[i], y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
                 why="The last keystone still gives its power." if live else "The point snapped when the stone gave up its power.",
                 tried="The held Welkynd holder has no pierced bronze frame or suspension pin.")
     h.light((10.27, 52.63, -5.53), (.038, .43, 1.), 294, 7.4, "the last keystone")
@@ -305,7 +305,7 @@ def inside():
 
 VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.46, 8.41, 9.64), (1., -.92, 6.4), 24), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((6.41, -2.7, Z+1.95), (7.34, -9.4, Z+1.74), 20), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
              inside={"before the witnesses": ((8.46,35.13,-6.28),(5.91,37.90,-5.72),18),
-                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((8.71, 34.03, -6.47), (9.11, 42.6, -4.96), 14.9), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
+                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((8.71, 34.03, -6.47), (9.25, 42.6, -4.96), 14.9), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
 CLOSE = {"inside":{"across the break": ((10.3,35.56,-6.04),(12.25,37.56,-6.54),28),"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
 HOUR = "morning"
 EXPOSURE = dict(outside=-.32, inside=.86)
@@ -329,3 +329,8 @@ CLOSE["outside"]["behind the quill"] = ((2.76,-2.27,Z+1.61),(-.25,.26,Z+1.62),21
 CLOSE["inside"]["below the breach"] = ((9.72,35.44,-5.71),(10.,38.,-2.4),25)
 CLOSE["inside"]["ascending the stair"] = ((9.47,35.21,-7.19),(9.15,37.84,-7.63),22)
 CLOSE["outside"]["at the crown"] = ((10.54,2.94,Z+3.32),(13.29,1.29,Z+4.37),23)
+CLOSE["inside"]["on the scree"] = ((10.28,35.61,-6.56),(12.06,37.55,-7.24),27)
+CLOSE["inside"]["above the break"] = ((10.49,36.19,-5.08),(11.97,37.61,-5.89),25)
+CLOSE["outside"]["at the pier foot"] = ((-4.72,-4.2,Z+1.28),(-2.69,-8.07,Z+.81),25)
+CLOSE["inside"]["the split yoke"] = ((7.15,35.53,-5.97),(6.02,36.62,-6.07),33)
+CLOSE["inside"]["in the empty ring"] = ((8.06,36.44,-5.79),(7.36,38.5,-5.66),34)

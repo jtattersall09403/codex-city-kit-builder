@@ -5,7 +5,7 @@ import numpy as np
 
 import bays
 from bays import H, band, block, bone, rng, root, run, shaft, spun, toward
-from stock import FLOOD, BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
+from stock import QUARTZ, FLOOD, BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
 from lite import craft, parts
 from lite.mesh import TILE, Face, Mesh
 
@@ -424,6 +424,7 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
     # but the projecting bead is scalloped and chipped at every bed joint.
     damp = rng(f"seat-green{state}{seed}{aisle}")
 
+    faults = rng(f"faults{state}{seed}{aisle}")
     scars = rng(f"seat-scars{state}{seed}{aisle}")
     # Keep exact contact points for patina, including ragged edges of broken rows.
     m.seat_lips = [[] for _ in range(rows)]
@@ -455,6 +456,12 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             heights = np.array([-.16,.62,.747,.915,.991,1.,.979,.911])*rise
             dist = r+radii[:,None]+spall[None]*np.array([0.,.24,.72,.83,1.,.56,0.,0.])[:,None]
             level = z+heights[:,None]-spall[None]*np.array([0.,0.,.39,.78,.73,.51,.24,0.])[:,None]
+            # Neighbouring blocks shear at different angles across their bevels.
+            for edge in [1,4,7]:
+                depth = faults.uniform(.004,.036) if edge!=4 else damage*.24
+                shear = faults.uniform(.21,1.,4)*depth
+                dist[2:6,edge] += shear
+                level[2:6,edge] -= shear[::-1]
             # Shared ends converge at the mortar rather than exposing a cut through the row.
             dist[:,[0,-1]] = r+np.array([.067,.10,.103,.098,.105,.135,.53*deep,deep+.077])[:,None]
             level[:,[0,-1]] = z+heights[:,None]-np.array([0.,0.,.045,.075,.079,.073,.054,.018])[:,None]
@@ -480,6 +487,17 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
                     v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
                 uv = np.stack(np.meshgrid(u,v),axis=2)
                 m.grid(mat,P[start:stop],uv,c[start:stop],True,back=True)
+                if start==1:
+                    # Keep the rubbed portions smooth. Split the normals only
+                    # on the fractured planes along a joint or deep nick.
+                    xyz,_,colour,normals = m.parts[mat][-1]
+                    face = unit(np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0]))
+                    offset = np.arctan2(xyz[...,1],xyz[...,0]).mean(1)
+                    u = (offset-left)/(right-left)
+                    broken = (u<t[1]) | (u>t[-2]) | ((u>t[3]) & (u<t[5]) & (damage>.043))
+                    broken &= xyz[...,2].mean(1)>z+.69*rise
+                    normals[broken] = face[broken,None]
+                    colour[broken] *= faults.uniform(.55,1.62,(broken.sum(),1,1))
             # A flake needs a bearing on the previous tread, outside the stair.
             if damage>.064 and (not aisle or abs(P[3,4,1])>.84):
                 if row and state=="broken" and not any(
@@ -618,6 +636,7 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
     """Three courses of shallow rounded lobes. Each bears two on the next course."""
     half = math.pi/count
     g = rng("wire")
+    tarnish = rng(f"verdigris{course}")
     for tier, (lo, hi) in enumerate(((.271, .421), (.421, .64), (.64, .916))):
         if course is not None and tier!=course:
             continue
@@ -642,8 +661,15 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
             length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(spine, axis=0), axis=1))]
             patina = g.uniform(.42, 1.04, (len(t), 1, 1))
             ox=np.clip(np.cos(11*t+2.3*j)+.41*np.sin(34*t-j)-.56,0.,1.)[:,None,None]
-            patina=patina*(1.-ox*np.array([.82,.11,-.42]))
-            if course is not None:
+            if course is None:
+                patina=patina*(1.-ox*np.array([.82,.11,-.42]))
+            else:
+                # Local losses on one shoulder of the gilding expose the green bed.
+                bite = tarnish.uniform(-.91,.94,(len(t),2))
+                loss = np.clip(ox[:,0]+bite,0.,1.)
+                P[:,1:3] -= across[:,None]*width[:,None,None]*loss[...,None]*np.array([-.46,.46])[None,:,None]
+                P[:,1:3,2] -= .004*loss
+                patina *= 1.-.34*ox
                 # Thin concentric cuts pick up algae in the shade of the bead.
                 for q in [-1,1]:
                     rim=P[:,0 if q<0 else -1]
@@ -652,12 +678,18 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
                     pits=np.clip(.53*np.sin(21*t+j*q)+.41*np.cos(17*t-q)-.28,0.,1.)
                     T[...,2]=[.002,.003,.005,.001]+pits[:,None]*[0,.002,-.004,.001]
                     uv=np.stack(np.broadcast_arrays(length[:,None],metal.v("worn",[.1,.31,.72,.94])), -1)
-                    m.grid(metal.mat,T,uv,[.21,.34,1.46,.43]*(1.-pits[:,None]*[.62,.48,1.19,.77]),
-                           back=q<0)
+                    corrosion = np.maximum(pits,loss[:,0 if q<0 else 1])
+                    T[:,2] -= across*q*.014*corrosion[:,None]
+                    scale = corrosion[:,None,None]*np.array([.92,1.,.67,.92])[None,:,None]
+                    tint = [1.,1.,1.]+scale*[-.96,.44,1.74]
+                    m.grid(metal.mat,T,uv,tint*np.array([.23,.59,1.46,.56])[None,:,None],back=q<0)
             for k in range(3):
                 stock, row = (SILVER, "worn") if k == 1 else (metal, "bar")
                 uv = np.stack(np.broadcast_arrays(length[:, None]*2, stock.v(row, [0., 1.])), -1)
                 tone = patina*np.array([[(1.55, .91, .34), (1.16, .63, .18)]]) if k == 1 else (.65, .67, .47)
+                if course is not None:
+                    exposed = loss if k==1 else loss[:,[0,0] if k==0 else [1,1]]
+                    tone = tone*(1.-exposed[...,None]) + exposed[...,None]*[.063,.56,.46]
                 m.grid(stock.mat, P[:, k:k+2], uv, tone)
 
 
@@ -724,6 +756,11 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
             radius = r*fraction
             ringband(m, metal.mat, radius-width, .004, radius+width, .004, 0., math.tau,
                      n, metal.v("worn", [0., 1.]), 1.3)
+            if moss:
+                xyz,_,colour,_ = m.parts[metal.mat][-1]
+                a = np.arctan2(xyz[...,1],xyz[...,0])
+                salt = np.clip(.81*np.sin(13*a+radius)+.63*np.cos(37*a-radius)-.33,0.,1.)
+                colour *= 1.+salt[...,None]*[-.94,-.47,.21]
     if mark and moss:
         from lite import cliff
         _fissures(m, stone, r, g)
@@ -743,6 +780,18 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
                 top[2] += g.uniform(.04, .154) if j == 0 else .007
                 cliff.card(cover, top-w, top+w, edge-top, ("fern2", "moss", "weed", "fern")[j],
                            col=g.uniform(.68, 1.16), N=(0, 0, 1))
+        # Flood sediment caught in the script, feathering across the metal
+        # bead and onto the lower margin of the last row of lobes.
+        for i in range(18):
+            a = math.tau*(i+g.random())/18
+            x = np.array([math.cos(a),math.sin(a),0.])
+            y = np.array([-x[1],x[0],0.])
+            for k in range(4):
+                centre = x*r*g.uniform(.932,.99)+y*g.uniform(-.32,.32)+(0.,0.,.006+.001*k)
+                w = y*g.uniform(.09,.35)
+                spill = -x*r*g.uniform(.023,.098)+y*g.uniform(-.16,.16)
+                cliff.card(cover,centre-w,centre+w,spill,'moss',N=(0.,0.,1.),
+                           col=g.uniform(.52,1.18)*np.array([1.12,.92,.63]))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)
     return m
@@ -970,7 +1019,7 @@ def keystone(live=True, oval=False, chip=0):
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
-        radius = .321 if live else .173
+        radius = .321 if live else .149
         waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
         end = (0, 0, 1.28) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):
@@ -982,7 +1031,7 @@ def keystone(live=True, oval=False, chip=0):
                 else:
                     # A quartz splinter retains silver on the broken side.
                     if i in (0,2,3,5,6):
-                        m.tris(WHITE,[a,b,tip],[(.01,.35),(.11,.32),(.07,.94)],
+                        m.tris(QUARTZ,[a,b,tip],[(.075*i,.12),(.075*i+.12,.16),(.075*i+.14,.83)],
                                np.array([.41,.94,1.33])*[.31,1.,1.32,.54,.91,1.17,.69][i]
                                *np.array([[.47],[1.],[1.42 if tip is end else .63]]))
                         continue
@@ -995,15 +1044,15 @@ def keystone(live=True, oval=False, chip=0):
             for j in range(5):
                 angle=angles[j]+.47*j
                 ray=np.array([math.cos(angle),math.sin(angle),0.])
-                centre=ray*.141+[0,0,1.971+.037*math.sin(5*angle)]
+                centre=ray*.127+[0,0,1.971+.037*math.sin(5*angle)]
                 top=centre-ray*.088+[0,0,.231+.046*math.cos(angle)]
                 toe=centre+ray*.033+[0,0,-.135-.088*math.sin(3*angle+chip)]
-                ring=centre+.047*np.stack([np.cos(angles),np.sin(angles),.37*np.sin(2*angles)],1)
+                ring=centre+.069*np.stack([np.cos(angles),np.sin(angles),.37*np.sin(2*angles)],1)
                 for k,v in enumerate(ring):
                     u=ring[(k+1)%n]
                     c=np.array([.59,.97,1.36])*(.97+.45*math.sin(angle+k))
-                    m.tris(WHITE,[v,u,top],[(0,.4),(.021,.4),(.01,.47)],c)
-                    m.tris(WHITE,[u,v,toe],[(0,.4),(.021,.4),(.01,.36)],c*.69)
+                    m.tris(QUARTZ,[v,u,top],[(.18*j,.4),(.18*j+.066,.37),(.18*j+.046,.73)],c)
+                    m.tris(QUARTZ,[u,v,toe],[(.18*j+.066,.37),(.18*j,.4),(.18*j+.036,.09)],c*.69)
         m.solid((0, 0, .395), (.93, .93, .79))
         m.solid((0, 0, 1.84), (1.1, .24, 2.10))
         return m

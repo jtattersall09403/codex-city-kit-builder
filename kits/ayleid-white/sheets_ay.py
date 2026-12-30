@@ -184,6 +184,13 @@ def crystal(n=512, seed=9):
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.23+.77*t)[..., None]*crystal[...,None]**1.47*[.34,.64,.88]).clip(0, 1).astype("f4")
 
 
+def quartz():
+    """A spent stone keeps the reflective planes, with no luminous core."""
+    colour,h,shine,unit,_,cloud=crystal(seed=29)
+    cold=colour*.31+cloud*.57
+    return cold,h*.066,shine*(.24+.76*cloud[...,2]),unit
+
+
 def fungus(n=256, seed=19):
     """Pale caps with a cold green light of their own, a tenth of a crystal's."""
     a, b = field.noise(seed, 2, 9, 1.4, shape=(n, n)), field.noise(seed+1, 8, 60, 1., shape=(n, n))
@@ -279,6 +286,7 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
+    AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),
     AyFlood=lambda: plain(floodstone()),
     AyWhite=lambda: plain(marble()),

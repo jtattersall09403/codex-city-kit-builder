@@ -180,3 +180,15 @@ In the hall view the ledge and floor shared a 30 cm strip in exactly the same pl
 All 36 stock tests passed. The joint theatre and hall trial produced 176 models, 18 distant versions and 453 collision solids. Its most expensive view took 400,910 built triangles and 13,328 furnishing triangles, 35 joined draws, ten sheets and three lights. All 3,673 exterior and 1,846 interior walk samples passed with the same warning on unbounded rays. The fresh exterior reading reached 89 overall. Its lowest square rose to 79. The broad bends in the bank, the shallow base of the piers and growth across the seams of the apron still need work.
 
 The fresh interior reading reached 92 overall. On the landing the moss can be mistaken for loose stones. The press needs spalling along its cracks, the broken flutes need wear in the grooves and the gems are still too opaque. Neither half is accepted.
+
+### Theatre, the raised apron and the cold stones
+
+The evening order supersedes the request to replace the Gandranen studies. Keep the library and tunnel pictures already in the lane. The dome, slope and stacks still have to be built as ordered and read against those pictures. There are no uncommitted study sources. The quick drawer now has a shared counterpart on main. The lead asks us to keep this kit's version.
+
+Most of the old plinth was under the top of the stage. Moved its carved shoulder above the flags and curved six bronze ribs down across the rolls. The projecting ledge is wet now, drawing the moss back into the seams between the columns instead of a regular row along the lip. Reduced the number of stations in the smallest leaves and nested arches to pay for it. After trying the narrower flags at the threshold, stained the ribs separately where they touch the floor.
+
+Spent stones cannot use the live crystal's emissive sheet. Took the cold colour and planes from the same painter, left out the luminous centre and used a steel reflection. This gives the facets some depth within the opaque game material. The live stone remains the only suspended one with a light. Moved the intervening stands farther apart after checking the stair view. Took the light below the breach down to nine watts so the roots show against the cut. The staircase and flutes have smaller edge scars and the press bed crumbles on one side of each fracture. Separately checked both socket variants, 36 tests, goods and routes.
+
+The bank now grows from thirty ties on either side instead of twenty-four. Shorter forks follow the lower edges of the tiers. All 187 branch paths per bank met their parent or masonry in the contact check. The two banks cost 39,608 and 39,848 triangles.
+
+KeystoneHall passed the independent reading at 95 overall and 95.25 across the twelve squares. Keep this hall. The exterior reached 90 overall and 90.17 across its twelve squares. The roots in C4, bare joints in C1 and the lack of runoff at B3 need work. The 176-model trial with 18 distant versions, 13 sheets and 453 solids passed. The heaviest view included 414,242 triangles. All 3,641 outdoor and 1,845 hall samples passed with the familiar warning on two missed rays.

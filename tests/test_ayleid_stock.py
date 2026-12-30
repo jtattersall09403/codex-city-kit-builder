@@ -61,6 +61,8 @@ def test_spent_keystones_share_the_socket(kit):
         spent = works.keystone(False, oval=True, chip=chip)
         np.testing.assert_allclose(spent.bounds(), live.bounds())
         np.testing.assert_allclose(spent.boxes, live.boxes)
+        assert works.QUARTZ in spent.parts
+        assert works.QUARTZ not in live.parts
         assert works.WELK not in spent.parts
         assert works.WELK in live.parts
 
