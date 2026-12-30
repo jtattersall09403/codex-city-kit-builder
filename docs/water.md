@@ -50,7 +50,7 @@ More than one: `water.curtain(drop, deep, wide)` for a wall of water, `water.tie
 
 | Kind | Call | What your stone gives it |
 |---|---|---|
-| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide that stands 0.3 out of the wall, its front edge at the origin (the sheet begins 0.2 behind it and lies on it), and a small basin or a drain where it lands. `floor=True` makes a puddle, which reads worse |
+| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide that stands 0.3 out of the wall, its front edge at the origin (the sheet begins 0.2 behind it and lies on it; its last tenth is faint and goes under the water, into the stone of the floor), and a small basin or a drain where it lands. `floor=True` makes a puddle, which reads worse |
 | Drip | `water.drip(drop, wet, wide)` | clear air under it. It says how far its drops live: usually 5.8 m |
 | Spout, a stone mouth | `water.spout(drop, deep)` | a mouth of `mouth`, the origin 0.1 m inside it, 0.3 to 5 m of drop for the light one. Under 1.5 m of drop say `solid=True` where stone or earth, and no room, lies 2.5 m under the basin: the piece is then large enough to run at a true speed, and its end stays in the stone |
 | Channel, runnel, ditch | `water_own.channel(path, wide, deep, name)` | `c.trough(stone)`: a bed and two sides, falling 1 in 6 at most. Coping is yours |

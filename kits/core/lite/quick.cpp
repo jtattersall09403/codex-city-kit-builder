@@ -151,7 +151,7 @@ struct Tex {
         return mix(mix(read(i),read(j),x),mix(read(k),read(l),x),y);
     }
 };
-struct World{V sun,power,low,mid,high;float stop,top,inside;V ambient;};      // inside: the sun is out and the walls shut most of the sky off. ambient: what reaches every face, unshadowed
+struct World{V sun,power,low,mid,high;float stop,top,inside;V ambient;float gleam;};      // inside: the sun is out and the walls shut most of the sky off. ambient: what reaches every face, unshadowed; gleam: how much of it shines on a gloss
 struct Lamp{V p,c;float shadow,beam,size;V axis;float face;};                  // face: a flat light, brightest straight before it
 static World sky;
 static Lamp *lights;
@@ -272,6 +272,7 @@ Pixel trace(V eye,V d,int level){
     V n=unit(blend(a.n,b.n,c.n));
     if(back)n=n*(-1);
     if(m.cut||dot(n,n)<.5f)n=g;
+    V round=n;                          // before the sheet's own relief: soft light is gathered about it, so that no facet shows
     V base=blend(a.c,b.c,c.c);
     float rough=std::clamp(1.05f-.13f*log2f(max(2.f,m.gloss)),.12f,.95f);
     float shine=.2f;
@@ -313,9 +314,9 @@ Pixel trace(V eye,V d,int level){
         base=base*(1-f0-(1-rough)*grazing*(1-f0));
     }
     V fill=sky.ambient*(fabsf(n.x)+fabsf(n.y)+fabsf(n.z));
-    if(fill.x+fill.y+fill.z>0&&!m.cut)for(V axis : {V{1,0,0},V{0,1,0},up}){
+    if(sky.gleam>0&&!m.cut)for(V axis : {V{1,0,0},V{0,1,0},up}){
         V light=dot(n,axis)<0?axis*(-1):axis;
-        glow=glow+sky.ambient*(dot(n,light)*min(4.f,ggx(n,view,light,rough,f0,m.metal)));
+        glow=glow+sky.ambient*(sky.gleam*dot(n,light)*min(4.f,ggx(n,view,light,rough,f0,m.metal)));
     }
     if(sky.inside)ambient=background(.5f)*.4f;
     else{
@@ -370,12 +371,14 @@ Pixel trace(V eye,V d,int level){
     V access=ambient;
     if(!level&&ao>0){
         V irradiance{};
-        V right=unit(cross(g,fabsf(g.z)<.95f?up:V{1,0,0})),top=cross(g,right);
+        V right=unit(cross(round,fabsf(round.z)<.95f?up:V{1,0,0})),top=cross(round,right);
         float phase=randf()*6.283185f;
         for(int j=0;j<ao;j++){
             float x=(randf()+j)/ao;
             float angle=phase+j*2.39996f;
-            V dir=g*sqrtf(x)+(right*cosf(angle)+top*sinf(angle))*sqrtf(1-x);
+            V dir=round*sqrtf(x)+(right*cosf(angle)+top*sinf(angle))*sqrtf(1-x);
+            float under=dot(dir,g);
+            if(under<0)dir=dir-g*(2*under);
             if(m.cut&&randf()<.5f)dir=dir*(-1);
             Ray ray{m.cut?p+dir*.001f:origin,.0003f,dir,0,70.f,~0u};
             irradiance=irradiance+(intersect(ray,true)?bounce(ray)*(sky.inside?1.25f:1.f):background(dir.z));
