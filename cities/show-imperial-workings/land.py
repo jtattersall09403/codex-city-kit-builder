@@ -20,10 +20,15 @@ def ground(f, half=46, step=1.6, seed=1, green=(.62, .86, .42), mud=(1.15, 1.05,
     return m
 
 
+def roofed(d):
+    """under(x, y, z): True where a deck, a hull or a wall lies over a root there. Ask it once all that is built stands."""
+    T = d.shell(); T = T[np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .004]; lo, hi = T[:, :, :2].min(1), T[:, :, :2].max(1); top = T[:, :, 2].max(1)
+    return lambda x, y, z: bool((top[(lo[:, 0] < x+.35) & (hi[:, 0] > x-.35) & (lo[:, 1] < y+.35) & (hi[:, 1] > y-.35)] > z+.12).any())
+
+
 def green(d, f, n, half, seed, kinds=('fern', 'leafy', 'shrub'), clear=(), wet=(-.35, .8), tall=(.5, 1.5), min_r=0., views=()):
     """Rows for what grows by itself: the game's own plants, at the water's edge and in the lee of things."""
-    g = np.random.default_rng(seed); k = 0; T = d.shell(); lo, hi = T[:, :, :2].min(1), T[:, :, :2].max(1); wide_ = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .004
-    def under(x, y, z): j = wide_ & (lo[:, 0] < x+.35) & (hi[:, 0] > x-.35) & (lo[:, 1] < y+.35) & (hi[:, 1] > y-.35); return bool((T[j][:, :, 2].max(1) > z+.12).any())          # a deck, a hull or a wall over the root
+    g = np.random.default_rng(seed); k = 0; under = roofed(d)
     for _ in range(n*30):
         if k >= n: break
         x, y = g.uniform(-half, half, 2); z = float(f(np.array([[x]]), np.array([[y]]))[0, 0])
@@ -119,7 +124,7 @@ BAY_ = 4.2
 def snags(d, f, n, level, half, seed=1, views=(), clear=()):
     """What lies and stands in still water: drowned trunks, stumps with their knees, rushes in clumps, weed."""
     import dress
-    g = np.random.default_rng(seed); k = 0
+    g = np.random.default_rng(seed); k = 0; under = roofed(d)
     for _ in range(n*40):
         if k >= n: break
         x, y = g.uniform(-half, half, 2); z = float(f(np.array([[x]]), np.array([[y]]))[0, 0])
@@ -127,7 +132,7 @@ def snags(d, f, n, level, half, seed=1, views=(), clear=()):
         k += 1; kind = k % 4
         if kind == 0: d.put(dress.log, (x, y, level-.20), float(g.uniform(0, 6.3)), scale=round(float(g.uniform(1.3, 2.4)), 2), seed=int(g.integers(3)), long=3.2, section='green')
         elif kind == 1: d.put(stump, (x, y, level-.6), float(g.uniform(0, 6.3)), scale=round(float(g.uniform(.7, 1.3)), 2), seed=int(g.integers(3)), section='green')
-        for i in range(int(g.integers(4, 9))): a, r = g.uniform(0, 6.3), g.uniform(.2, 1.9); d.plants.append(dict(id=f'{d.name}-rush-{k}-{i}', kind='reed', at=[round(x+r*math.cos(a), 2), round(y+r*math.sin(a), 2), round(level-.35, 2)], tall=round(float(g.uniform(1.2, 2.3)), 2)))
+        for i in range(int(g.integers(4, 9))): a, r = g.uniform(0, 6.3), g.uniform(.2, 1.9); under(x+r*math.cos(a), y+r*math.sin(a), level) or d.plants.append(dict(id=f'{d.name}-rush-{k}-{i}', kind='reed', at=[round(x+r*math.cos(a), 2), round(y+r*math.sin(a), 2), round(level-.35, 2)], tall=round(float(g.uniform(1.2, 2.3)), 2)))
         d.put(dress.pads, (x+g.uniform(-1.5, 1.5), y+g.uniform(-1.5, 1.5), level), float(g.uniform(0, 6.3)), seed=int(g.integers(3)), section='green')
 
 

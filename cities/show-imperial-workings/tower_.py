@@ -35,7 +35,7 @@ def inside():
     m = Mesh(); dress.line(m, P(-1.30, 6.1, 2.9), P(-.62, 6.1, 2.85), 6, 21, sag=.25, long=(.4, .75), wide=(.35, .6)); dress.line(m, P(-1.05, 3.4, 3.3), P(-.52, 6.0, 3.1), 5, 23, sag=.2, long=(.35, .6), wide=(.3, .5)); d.own('TowerWash', m, section='mending')
     for a, k, z_, h_ in ((-.80, 3, 1.55, 9), (-.60, 4, 1.72, 2)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.1, z=z_, hang=h_, section='fixed')
     # the crew's own, on the walls and underfoot
-    for a, k, z_ in ((-1.18, 0, 1.70), (.20, 1, 1.66), (1.75, 2, 1.62)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.4, z=z_, hang=(1, 2, 3)[k], section='fixed')
+    for a, k, z_ in ((-1.18, 0, 1.70), (2.05, 1, 1.66), (1.75, 2, 1.62)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.4, z=z_, hang=(1, 2, 3)[k], section='fixed')
     for a, k in ((-.66, 0), (-1.55, 1), (2.75, 0)): d.put(dress.net, P(a, 6.20, 0), a-math.pi/2, seed=k, wide=1.7, z=2.75 if a < 0 else 2.3, drop=.7, section='mending')
     for a, r_, k, q in ((-1.15, 5.1, 0, 1.25), (-.70, 4.4, 1, .9), (.7, 4.8, 2, 1.1), (3.3, 4.9, 0, 1.)): d.put(dress.litter, P(a, r_, .0), a, seed=k, r=q, section='mending')
     # the Legion's own
