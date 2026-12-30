@@ -322,9 +322,13 @@ class Skin:
     def solid(self, M, here, wall=1.8, high=4.5):
         """What a body meets: floors as they are drawn, walls as leaned blocks behind their faces, up to `high` over a floor."""
         from . import collide
-        from scipy.spatial import QhullError
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
         P = self.V[self.T]; n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); u = unit(n); m = P.mean(1); up = self.up[self.T].mean(1); walk = here & (u[:, 2] > .55) & (up < 3.); ij = np.floor(m/6.).astype(int)
-        for k in np.unique(ij[walk], axis=0): f = walk & (ij == k).all(1); M.hulls += [q for q in collide.follow(P[f], pitch=.3, skin=.16, least=.9, most=26)]
+        for k in np.unique(ij[walk], axis=0):
+            i = np.flatnonzero(walk & (ij == k).all(1)); t = self.T[i]                       # a floor that runs over another, a tunnel's roof over its floor, has solids of its own: `follow` sees one height a place
+            own = connected_components(coo_matrix((np.ones(2*len(t)), (np.r_[t[:, 0], t[:, 0]], np.r_[t[:, 1], t[:, 2]])), (len(self.V),)*2), directed=False)[1][t[:, 0]]; parts = [i[own == c] for c in np.unique(own)]; area = [np.linalg.norm(n[p], axis=1).sum()/2 for p in parts]; big = [p for p, a in zip(parts, area) if a > .1]
+            for p in big: M.hulls += collide.follow(P[p], pitch=.3, skin=.16, least=.9, most=26)
         side = here & ~(u[:, 2] > .55) & (u[:, 2] > -.75) & (up < high) & (up > -.5); ij = np.c_[np.floor(m/wall).astype(int), np.round(np.arctan2(u[:, 1], u[:, 0])/(math.pi/3)).astype(int) % 6]
         for k in np.unique(ij[side], axis=0):
             f = side & (ij == k).all(1); q = P[f].reshape(-1, 3); b = q-unit(n[f].sum(0)*(1, 1, .3))*.5

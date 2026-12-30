@@ -51,7 +51,8 @@
    -274.3,
    329.0
   ],
-  "light": true,
+  "light": false,
+  "why": "the lamps beside it reach it",
   "fixture": "held: a lantern hung from the rail or a peg",
   "shadow": false
  },
@@ -87,7 +88,8 @@
    -109.1,
    651.0
   ],
-  "light": true,
+  "light": false,
+  "why": "the lamps beside it reach it",
   "fixture": "held: a lantern hung from the rail or a peg",
   "shadow": false
  },
@@ -216,7 +218,8 @@
    193.4
   ],
   "width": 1.4,
-  "light": true,
+  "light": false,
+  "why": "the first of them lights the pit",
   "own_logs": true,
   "fixture": "built in",
   "shadow": false
@@ -230,7 +233,8 @@
    198.0
   ],
   "width": 1.5,
-  "light": true,
+  "light": false,
+  "why": "the first of them lights the pit",
   "own_logs": true,
   "fixture": "built in",
   "shadow": false
@@ -245,7 +249,7 @@
   ],
   "width": 1.0,
   "light": false,
-  "why": "three beside it light the pit",
+  "why": "the first of them lights the pit",
   "own_logs": true,
   "fixture": "built in",
   "shadow": false
@@ -298,7 +302,8 @@
    -551.6,
    140.6
   ],
-  "light": true,
+  "light": false,
+  "why": "the kiln's fire lights it",
   "fixture": "held: a lantern on the post's arm",
   "shadow": false
  },

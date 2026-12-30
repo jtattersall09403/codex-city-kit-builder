@@ -36,10 +36,10 @@ def caps_store(s):
 def cavern():
     C = deep.JUNGLE
     H = Hollow((-37, -23.5, -5), (37.4, 23, 19.4), C.rock(seed=23), h=.23)
-    H.port((-35.4, -5, 3.2), (-1, 0), "walk").port((9, -21.8, 3.0), (0, -1), "walk").port((15, 21.2, 1.3), (0, 1), "crawl").port((-20, -21.6, -2.2), (0, -1), (5.4, 5.2))
+    H.port((-35.4, -5, 3.2), (-1, 0), "walk").port((9, -21.8, 3.0), (0, -1), "walk").port((15, 21.2, 1.3), (0, 1), "crawl").port((-20, -21.6, -1.4), (0, -1), (5.4, 5.2))
     H.room((0, 0, 0), (25.5, 17.), 14.5, bed=bed, seed=3, bays=.085)
     H.way([(-35.4, -5, 3.2), (-30, -4.4, 3.2), (-25.5, -3.2, 3.0), (-20, -2.5, 1.2), (-16, -3, .5)], ["walk", "walk", (4.4, 4.5), (6, 6), (6, 6)])
-    H.way([(-14, -6, -1.9), (-18, -13, -2.0), (-20, -21.6, -2.2)], [(7, 6), (6, 5.6), (5.4, 5.2)])                    # where the river leaves
+    H.way([(-14, -6, -1.9), (-18, -13, -1.8), (-20, -18.6, -1.4), (-20, -21.6, -1.4)], [(7, 6), (6, 5.6), (5.4, 5.2), (5.4, 5.2)])                    # where the river leaves
     H.way([(31.5, 10, 5.8), (26, 8, 5.4), (20, 6.5, 5.)], [(4.2, 3.8), (4.6, 4.2), (6, 6)])                               # where it falls in
     H.shaft((4.5, 5.), (6.2, 5.2), 11., 19.4, seed=2, flare=.3)
     H.way([(9, -21.8, 3.0), (9, -17, 3.0), (8, -13.6, 3.)], ["walk", "walk", (4, 4)]).way([(15, 21.2, 1.3), (14.6, 17, 1.3), (14, 13, 1.3)], ["crawl", (2.2, 2.3), (3.4, 3.)])
@@ -180,7 +180,7 @@ def under_jungle():
     s.piece("Sprouts", m, kind="room")
     # the way in and the ways on
     s.piece("DarkWest", dark("walk"), at=(-35.3, -5, 3.2), yaw=math.pi/2, door=True, what="up to the wood")
-    s.piece("DarkRiver", dark((5.4, 5.2)), at=(-20, -21.5, -2.2), yaw=math.pi, door=True, what="with the river, to the storm pool")
+    s.piece("DarkRiver", dark((5.4, 5.2)), at=(-20, -21.5, -1.4), yaw=math.pi, door=True, what="with the river, to the storm pool")
     burrow(s)
     s.water.append(dict(id="river", level=RIVER, outline=[(-26, -23.4), (29, -23.4), (29, 22), (-26, 22)], what="a slow river, brown and clear, knee deep at its banks and over a man's head in the middle", tint=(.20, .26, .16, 1)))
     s.piece("DarkLime", dark("walk"), at=(9, -21.7, 3.0), yaw=math.pi, door=True, what="to the lime gallery")
@@ -218,7 +218,7 @@ def under_jungle():
     s.fog = dict(near=12., far=95., most=.30, colour=(.016, .034, .032))
     s.extra.update(exposure=1.1, haze=.007)
     s.door("jungle/west", "DarkWest", (-35.3, -5, 3.2), -math.pi/2, (-33.4, -5, 3.25, -math.pi/2), "jungle/mouth", "up to the wood", clear=(2.6, 2.9))
-    s.door("jungle/river", "DarkRiver", (-20, -21.5, -2.2), math.pi, (-19.6, -19.2, H.drop((-19.6, -19.2, 0.)), 0.), "storm/north", "with the river", clear=(5.4, 5.2))
+    s.door("jungle/river", "DarkRiver", (-20, -21.5, -1.4), math.pi, (-19.6, -19.2, max(H.drop((-19.6, -19.2, 0.)), RIVER-1.15), 0.), "storm/north", "with the river", clear=(5.4, 5.2))
     s.view("from the landing", (-26.4, -3.6, 4.85), (4, 4, 4.2), 17)
     s.view("from the bridge", (-1.5, -8.6, 5.9), (5, 9, 4.2), 17)
     s.view("from the bank", (12.6, -5.4, 2.5), (.8, 6.6, 4.5), 16)
@@ -320,9 +320,9 @@ def basin(x, y):
 
 def storm():
     H = Hollow((-22, -18, -6), (25, 28, 15), deep.JUNGLE.rock(seed=31, out=1.0, whole=.55), h=.21)
-    H.port((-7, 26.4, -2.2), (0, 1), (5.4, 5.2)).port((23.4, -7.5, 1.6), (1, 0), "walk")
+    H.port((-7, 26.4, -1.4), (0, 1), (5.4, 5.2)).port((23.4, -7.5, 1.6), (1, 0), "walk")
     H.room((0, 0, -.5), (17, 12.6), 11.5, bed=basin, seed=6, bays=.09)
-    H.way([(-7, 26.4, -2.2), (-7.4, 21, -2.8), (-6.4, 16.4, -3.3), (-4.6, 11, -2.8), (-3, 7, -1.2)], [(5.4, 5.2), (5, 4.6), (4.2, 2.6), (4.4, 3.0), (6, 5)])       # under a lip of rock
+    H.way([(-7, 26.4, -1.4), (-7.1, 23.6, -1.4), (-7.4, 20, -2.6), (-6.4, 16.4, -3.3), (-4.6, 11, -2.8), (-3, 7, -1.2)], [(5.4, 5.2), (5.4, 5.2), (5, 4.6), (4.2, 2.6), (4.4, 3.0), (6, 5)])       # under a lip of rock
     H.way([(23.4, -7.5, 1.6), (19.6, -7.4, 1.5), (14.5, -7., 1.1), (11.5, -6.4, .6)], ["walk", (3.2, 3.2), (4.2, 4), (5, 4.4)])
     H.shelf([(12.5, -6.4, .75), (13.6, -1, 1.5), (12.4, 4.6, 2.3), (7, 8.6, 3.0), (1, 10., 3.2), (-4, 9.4, 3.2)], 2.7, thick=2.2, under=.3)
     H.shelf([(-13.4, 3.4, .5), (-13.6, -2.6, .5), (-10, -7.6, .5)], 3.0, thick=2.4, under=.25)
@@ -390,7 +390,7 @@ def storm_pool():
     P = [(x, y, H.drop((x, y, 5.))) for x, y in [(R.uniform(-3, 12), R.uniform(7.6, 10.6)) for _ in range(40)]+[(R.uniform(-14.6, -11), R.uniform(-6, 4)) for _ in range(26)]]
     g.scales(m, [p for p in P if p[2] is not None and p[2] > .15], R)
     s.piece("ShedScales", m, kind="room")
-    s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -2.2), yaw=0., door=True, what="back with the river")
+    s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -1.4), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
     s.water.append(dict(id="pool", level=-.36, outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
     m = mesh.Mesh()
@@ -403,7 +403,7 @@ def storm_pool():
     s.extra.update(exposure=1.0, haze=.006)
     s.held("bones", "Dawnguard.esm:00E3E3", (-13.2, 1.2, .45), 1.2, "what the beasts have eaten", .45)
     s.held("chest", "Skyrim.esm:0AF5FB", (2.4, 9.9, 3.2), .4, "the last of the hunters, who died on the high shelf")
-    s.door("storm/north", "DarkNorth", (-7, 26.3, -2.2), 0., (-7.1, 24.2, H.drop((-7.1, 24.2, 0.)), math.pi), "jungle/river", "back with the river", clear=(5.4, 5.2))
+    s.door("storm/north", "DarkNorth", (-7, 26.3, -1.4), 0., (-7.1, 24.2, max(H.drop((-7.1, 24.2, 0.)), -.36-1.15), math.pi), "jungle/river", "back with the river", clear=(5.4, 5.2))
     s.door("storm/east", "DarkEast", (23.3, -7.5, 1.6), -math.pi/2, (20.6, -7.4, 1.6, math.pi/2), "jungle/bank", "out to the river bank", clear=(2.6, 2.9))
     s.view("from the way out", (14.6, -6.4, 2.9), (-6, 0, .8), 16)
     s.view("from the high shelf", (6.8, 8.6, 4.8), (-6, -4, .3), 17)

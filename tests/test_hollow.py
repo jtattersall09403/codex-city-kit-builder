@@ -41,3 +41,13 @@ def test_a_pad_is_level():
     H.cut(3000)
     z = [H.drop((1+x, y, 1.5)) for x in (-.7, 0, .7) for y in (-.7, 0, .7)]
     assert np.ptp(z) < .06
+
+
+def test_a_tunnel_under_open_ground_has_a_floor_of_its_own():
+    H = hollow.Hollow((-6, -6, -5.6), (6, 6, 1), hollow.Rock(seed=4), h=.25).sky(lambda x, y: 0*x-.6)
+    H.port((-5.6, 0, -4.), (-1, 0), 'walk').port((5.6, 0, -4.), (1, 0), 'walk').way([(-5.6, 0, -4.), (0, 0, -4.), (5.6, 0, -4.)], 'walk').shaft((-3.5, 0), 1., -4., 1.)
+    V = H.cut(4000)
+    solids = [h for m in V.meshes('rock').values() for h in m.hulls]
+    tops = [h[:, 2].max() for h in solids if np.ptp(h[:, 0]) and h[:, 0].min() < 1. < h[:, 0].max() and h[:, 1].min() < .5 < h[:, 1].max()]
+    assert any(-4.4 < z < -3.5 for z in tops), 'the tunnel is a hole'
+    assert any(-1. < z < -.1 for z in tops), 'the ground over it is a hole'

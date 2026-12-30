@@ -32,7 +32,7 @@ def deck(M, x0, y0, x1, y1, z, stock, R, along="x", wide=.24, thick=.06, col=.95
         cover.boards(M, (x1, y0), (0, 1), (-1, 0), y1-y0, x1-x0, z, stock, wide=wide, thick=thick, col=col, seed=R.randrange(999))
     M.quad(stock.mat, (x0, y0, z-.045), (x1, y0, z-.045), (x1, y1, z-.045), (x0, y1, z-.045), [(0, .6)]*4, .12)          # no light comes up between boards
     if solid:
-        M.solid(((x0+x1)/2, (y0+y1)/2, z-.1), (x1-x0, y1-y0, .2))
+        M.solid(((x0+x1)/2, (y0+y1)/2, z-.08), (x1-x0, y1-y0, .16))
 
 
 def rails(M, path, R, stock, fibre=REED, tall=1.0, every=1.6, side=0., foot=.2):
@@ -519,7 +519,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
         if h > .3:
             bar(M, (-h+R.uniform(-.04, .04), y, -.03), (h, y, -.03), .235, .05, R, BLEACHED)
         y += .25
-    M.hull([(x, y, z) for x, y in rim(.95)[::3] for z in (-.3, 0.)])
+    M.hull([(x, y, z) for x, y in [*rim(.95)[::3], (rim(.95)[0, 0]*.92, -.05), (rim(.95)[-1, 0]*.92, -.05)] for z in (-.3, 0.)])
     q = rim(.80)
     W = smooth(np.column_stack((np.concatenate(([(q[0, 0]*.80, -.12), (q[0, 0]*.97, q[0, 1]*.5)], q[::4], [(q[-1, 0]*.97, q[-1, 1]*.5), (q[-1, 0]*.80, -.12)])), np.zeros(4+len(q[::4])))), 70)
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(W, axis=0), axis=1))]

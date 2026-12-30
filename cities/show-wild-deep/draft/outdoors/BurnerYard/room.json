@@ -504,7 +504,8 @@
     2.763
    ],
    "width": 1.4,
-   "light": true,
+   "light": false,
+   "why": "the first of them lights the pit",
    "own_logs": true,
    "fixture": "built in"
   },
@@ -517,7 +518,8 @@
     2.829
    ],
    "width": 1.5,
-   "light": true,
+   "light": false,
+   "why": "the first of them lights the pit",
    "own_logs": true,
    "fixture": "built in"
   },
@@ -531,7 +533,7 @@
    ],
    "width": 1.0,
    "light": false,
-   "why": "three beside it light the pit",
+   "why": "the first of them lights the pit",
    "own_logs": true,
    "fixture": "built in"
   },
@@ -580,7 +582,8 @@
     -7.88,
     2.008
    ],
-   "light": true,
+   "light": false,
+   "why": "the kiln's fire lights it",
    "fixture": "held: a lantern on the post's arm"
   },
   {
@@ -662,44 +665,8 @@
    "kind": "glow",
    "id": "seam-2",
    "at": [
-    4.6,
-    -6.0,
-    0.7
-   ],
-   "radius": 6.0,
-   "strength": 1.0,
-   "colour": [
-    1.0,
-    0.34,
-    0.1
-   ],
-   "shadow": false,
-   "fixture": "fire in the cracks of the ground"
-  },
-  {
-   "kind": "glow",
-   "id": "seam-3",
-   "at": [
     -10.6,
     6.0,
-    0.7
-   ],
-   "radius": 6.0,
-   "strength": 1.0,
-   "colour": [
-    1.0,
-    0.34,
-    0.1
-   ],
-   "shadow": false,
-   "fixture": "fire in the cracks of the ground"
-  },
-  {
-   "kind": "glow",
-   "id": "seam-4",
-   "at": [
-    13.0,
-    -9.8,
     0.7
    ],
    "radius": 6.0,

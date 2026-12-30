@@ -216,7 +216,7 @@ def fall_stacks():
         x, y, zf, _ = at[k]
         s.light(f"stern-{i+1}", (x, y-(8.0 if k == "SternB" else 7.2), zf+dz), 6.5, (1., .66, .34), 1.0, fixture="lamplight through the stern's windows")
     for i, (x, y, z) in enumerate(((-9.2, ya+.75, P1+1.0), (19.2, yc+.75, Q2+1.0), (11.8, -16., 2.3), (-4.9, F(-4.9, P2)[1]-.6, P2+1.0), (-4.9, -2.6, 2.7))):
-        s.fire(f"lamp-{i+1}", "lantern", (x, y, z), fixture="held: a lantern hung from the rail or a peg")
+        s.fire(f"lamp-{i+1}", "lantern", (x, y, z), light=i not in (0, 3), **({"why": "the lamps beside it reach it"} if i in (0, 3) else {}), fixture="held: a lantern hung from the rail or a peg")
     s.fire("shore-fire", "hearth", (-14.6, -6.4, float(foot(-14.6, -6.4))+.06), 1.1, shadow=False, fixture="held: a ring of stones")
     from stock import ASH
     s.ground = (-110, -110, 110, 110, around, SHINGLE)
