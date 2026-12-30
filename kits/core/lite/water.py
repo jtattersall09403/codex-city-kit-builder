@@ -316,10 +316,10 @@ def lattices(r):
             if q['kind'] in ('fall', 'leak', 'spout') and not turns and hi[2] > O[0, 0]: O = np.vstack([top, O])
             m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0]])[::-1]; G = np.array([np.interp(Z, O[::-1, 0], O[::-1, j]) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
             if turns: wide = (G[:, 3]-G[:, 2])/2; P = np.stack([np.outer(wide, X)*.5+G[:, :1], np.broadcast_to(((G[:, 2]+G[:, 3])/2)[:, None], (len(Z), cu)), np.broadcast_to(Z[:, None], (len(Z), cu))], -1); base['look'] = 'turns'
-            else: bulge = 1-X**2 if n else 1-.55*X**2; x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
-            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = 1-np.abs(X)**3; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, 1], [0, a[0]+.05, a[1], low])[:, None]*e/max(max(a), .3)*.9
+            else: w = np.clip((O[0, 0]-Z)/.6, 0, 1)[:, None]; bulge = 1-w*X**2*(1 if n else .55); x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = 1-np.abs(X)**3; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, 1], [0, a[0]+.05, a[1], low])[:, None]*e/max(max(a), .15 if q['kind'] == 'spout' else .3)*.9
         else: continue
-        UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
+        F = F*min(1., max(a)/.5) if flat else F; UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
     return out
 
 
