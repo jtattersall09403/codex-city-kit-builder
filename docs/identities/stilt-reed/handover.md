@@ -7,30 +7,33 @@ Written 30 December 2026, on the lead's order in [orders.md](orders.md). The kit
 - The kit, `kits/argonian-stilt-reed/`, its page `USE.md`, its furnishing sets `furnish.json` with `sets.py`, and three tests in `tests/test_stilt_reed.py`, which pass.
 - [Requirements](requirements.md) and [plan](plan.md): 87 in 100 of the parts asked for are shown.
 - The show, `cities/show-stilt-reed/`: five scenes, 12 rooms, 16 outdoor spaces, 361 models.
-- Passing on 30 December: `tools/solved.py check`, `tools/furnished.py check` and `kits/core/lite/cost.py` (161,704 triangles and 22 draws in the heaviest view). The furnishing check found 0 faults in the yards whose lines I read; its output for the rooms was not read after the last edits.
-- `tools/register.py check` shows faults on its last lines in Ysan and Fort Thornmoth. Its earlier lines were cut off, so look there for any of ours.
+- Passing on 30 December: `tools/solved.py check`, `tools/furnished.py check` and `kits/core/lite/cost.py` (161,704 triangles and 22 draws in the heaviest view). The furnishing check finds 0 faults in every room and yard.
+- `tools/register.py check` finds six faults, all in Ysan and Fort Thornmoth, none in this kit.
 
 ## Half done
 
-- **The walk of the doors in the explorer.** The run was still going when this was written. Its lines about doors were not read, except weir-house in an earlier run: 4 doors, 0 faults.
-- **The walk outdoors**, from `tools/handover.py check show-stilt-reed`, has six faults to look at. The rooms it listed have none; the Vault's and WeirHouse's lines were not read.
+- **The doors in the explorer.** 26 door ways walked, 4 faults. `weir-house`, `bone-post` and `burnt-gallery` have none.
+  - `RoseHouse/1` (`drowned-steps`): one who goes through is shut in, with 0.25 m to move in.
+  - `Vault/2` (`two-harbours`), three lines: one comes to stand 1.85 m from where the door says, and outside it is not offered to one who stands before it.
+  - That walk was made just before the last export, which changed only which flames give light and the ground file.
+- **The walk outdoors**, from `tools/handover.py check show-stilt-reed`, has six faults to look at, and one indoors. The other eleven rooms have none.
   - A foot falls through `StiltHall` (184 points) and `WaterStair` (15).
   - A solid hangs in the way at `WeirHouse` (15), `DeckFront` (11), `Hull` (10) and `DeckSquare` (8).
+  - Indoors, a foot falls through the `Vault` near (-1.5, 2.0), 9 points: look at the hatch first.
 - **The register's row** says `in work`. It still needs pieces, cost, how to take it and a picture.
 - **`furnish.json` is not yet used by our own rooms**: they are placed line by line in `rooms.py`. No whole room has been laid from it and checked.
 
 ## Not begun, in the order I would do it
 
 1. Merge `origin/main`: it holds the new brief, `docs/studies.md` and the check for studies.
-2. A study for each scene and room, then the brief's steps 4 to 6 for each. These need one most, by what the last pictures show:
-   - **Vault** and **HullHouse**: so dark that little can be read.
-   - **The burnt gallery's walks**, `burnt-gallery-3` and `-4`: almost black.
-   - **The skull house**, `bone-post-5`: smooth, more a carved toy than a skull.
-   - **ClayCellar**: smooth walls, three plain posts, little in it.
-   - **The shore of `two-harbours`**, view 4: thinly filled.
-   - **WeirHouse**: a large bare floor for a family's room.
-3. View 3 of `drowned-steps`: a rope and a cloth fill the front of the picture. Move the camera in `scenes.py`.
-4. The walk's six faults above.
+2. A study for each scene and room, then the brief's steps 4 to 6 for each. These need one most, by the last pictures:
+   - **ClayCellar** (`bone-post-7`): its light throws hard black and white polygons on the ceiling and floor. That is a fault, so cure it first.
+   - **The skull house** (`bone-post-5`): its cheek is one flat plane, and the brow and jaw are plain tubes.
+   - **WeirHouse** (`weir-house-6`): a large bare floor for a family's room.
+   - **Vault** (`two-harbours-6`): lit now, but the brick is one even red and the middle of the floor is empty.
+   - **The shore of `two-harbours`** (view 4): its front is bare sand.
+3. View 3 of `burnt-gallery`: the new hanging lamp fills the front of the picture, burnt white. Move the camera in `scenes.py` or the lamp in `gallery.py`.
+4. The walk's seven faults above.
 5. The pictures into `seen.json` with `tools/handover.py add`, the cold reading, the cures.
 6. The brief's step 7: export, register row, lessons into the shared pages, merge into main, `Finished: nothing owed`.
 
