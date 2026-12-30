@@ -107,7 +107,7 @@ def tools(M, a, b, seed=1, kinds=KINDS, board=.17):
             if x+WIDE[k] > L-.06:
                 break
         p = a+f*(x+WIDE[k]/2)+o*.036
-        rk.wand(M, [p-o*.01, p+o*.055+UP*.008], .006, row="cane", sides=4, col=.6)
+        rk.wand(M, [p-o*.01, p+o*.055+UP*.008], .006, row="bark", sides=4, col=.6)
         tool(M, p, f, o, k, g)
         x += WIDE[k]*g.uniform(1., 1.15)
 
@@ -237,7 +237,7 @@ def creel(M, at, r=.22, h=.62, fill="staves", seed=1, col=(1., .92, .75), solid=
             tube(M, [p, p+(e-p)*.5+UP*l*.5, e*(1, 1, 0)+UP*(at[2]+l)], [.019, .021, .014], 6, HEART, PALE*g.uniform(.55, 1.05), tip=True, round_=.4)
         elif fill == "withies":
             l = g.uniform(.95, 1.4)
-            rk.wand(M, [p, p+(e-p)*.5+UP*l*.55, e*(1, 1, 0)+d*.05+UP*(at[2]+l)], [.007, .006, .002], row="cane", sides=3, col=np.array(DYE["straw"])*g.uniform(.6, 1.1))
+            rk.wand(M, [p, p+(e-p)*.5+UP*l*.55, e*(1, 1, 0)+d*.05+UP*(at[2]+l)], [.007, .006, .002], row="bark", sides=3, col=np.array(DYE["straw"])*g.uniform(.6, 1.1))
         else:
             hang.rolled(M, p+UP*.02, e*(1, 1, 0)*1.+UP*(at[2]+g.uniform(.95, 1.25)), .062, ("straw", "green", "brown")[i % 3])
     if solid:

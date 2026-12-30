@@ -46,11 +46,11 @@ class Lodge:
             if t[2]-z0 < .12:
                 continue
             for z_ in np.arange(z0+s.g.uniform(.12, .5), t[2]-.05, .52) if near is not None else ():          # the joints of the cane, where it is seen from an arm's length
-                rk.wand(near, [np.append(p, z_-.012), np.append(p, z_+.012)], .027, row="cane", sides=5, col=.62*col)
-            rk.wand(M, [np.append(p, z0), (np.append(p, z0)+t)/2+(s.g.uniform(-.012, .012), s.g.uniform(-.012, .012), 0), t], .024, row="reed", sides=5 if near is not None else 3, col=SEDGE*col*s.g.uniform(.6, 1.05))
+                rk.wand(near, [np.append(p, z_-.012), np.append(p, z_+.012)], .027, row="bark", sides=5, col=.62*col)
+            rk.wand(M, [np.append(p, z0), (np.append(p, z0)+t)/2+(s.g.uniform(-.012, .012), s.g.uniform(-.012, .012), 0), t], .024, row="bark", sides=5 if near is not None else 3, col=SEDGE*col*s.g.uniform(.6, 1.05))
         for q in (.18, .55, .9):
             z = [z0+(min(z1(a+f*L*v), 9) if callable(z1) else z1)*q-z0*q for v in (0, .5, 1)]
-            rk.wand(M, spline([np.append(a, z[0]), np.append((a+b)/2, z[1]), np.append(b, z[2])], 5), .028, row="cane", sides=4, col=.65*col)
+            rk.wand(M, spline([np.append(a, z[0]), np.append((a+b)/2, z[1]), np.append(b, z[2])], 5), .028, row="bark", sides=4, col=.65*col)
 
     def gable(s, x):
         """How high the roof stands at a point across the end."""
@@ -168,7 +168,7 @@ class Lodge:
             strand.overhead(M, P, N, FIBRE, np.interp(t, [0, 1], [.95, .50])[..., None]*np.array([.92, .74, .50])*(.80+.14*np.sin(t*23))[..., None])
             g_ = rk.rng(s.seed*13+k)
             for z in (.14, .28, .42, .56, .70, .84, .96):          # battens the sedge is tied to, and the stalk ends that came through
-                rk.wand(s.weave, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="cane", sides=5, col=g_.uniform(.6, .85))
+                rk.wand(s.weave, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="bark", sides=5, col=g_.uniform(.6, .85))
             for i in range(330):
                 a_, z = g_.uniform(.03, .97), g_.uniform(.05, .97)
                 q = s.roof(a_, z, k, -.17)

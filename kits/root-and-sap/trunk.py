@@ -206,9 +206,9 @@ class Trunk:
             for x in (-.17*w, .17*w):          # bent withies before the hide
                 top = np.interp(abs(x), q[8:, 0], q[8:, 1])
                 p0 = cen+(0, 0, -cen[2])+t*x-c*(deep-.05)
-                rk.wand(M, [p0+(0, 0, z), p0+(0, 0, z+top*.5)+c*.02, p0+(0, 0, z+top)], [.022, .018], row="cane", sides=4, col=.6)
+                rk.wand(M, [p0+(0, 0, z), p0+(0, 0, z+top*.5)+c*.02, p0+(0, 0, z+top)], [.022, .018], row="bark", sides=4, col=.6)
             p0 = cen-c*(deep-.06)
-            rk.wand(M, [p0-t*w*.48, p0+c*.02, p0+t*w*.48], [.020, .020], row="cane", sides=4, col=.6)
+            rk.wand(M, [p0-t*w*.48, p0+c*.02, p0+t*w*.48], [.020, .020], row="bark", sides=4, col=.6)
         elif kind == "gap":
             Q = B if (np.cross(B[4]-B[0], B[-1]-B[0]) @ c) > 0 else B[::-1]
             M.poly(s.mat, Q, None, .045)
@@ -310,7 +310,7 @@ def porthole(M, at, out, r=.32, light=True, seed=1, tint=rk.LIVE, mat=STRAND, li
     Q = Q if np.cross(Q[1]-Q[0], Q[2]-Q[1]) @ o > 0 else Q[::-1]
     M.poly(HIDE if light else HEART, Q, np.stack([(Q-at) @ s*.8+.5+g.random(), (Q-at) @ u*.8+g.random()], -1), 1. if light else .1)
     for q in (-.3, .35):
-        rk.wand(M, [at+s*r*q+u*r*.93+o*.06, at+s*r*q-u*r*.93+o*.06], .014, row="cane", sides=4, col=.6)
+        rk.wand(M, [at+s*r*q+u*r*.93+o*.06, at+s*r*q-u*r*.93+o*.06], .014, row="bark", sides=4, col=.6)
 
 
 def plates(M, P, r, n=26, seed=1, tint=rk.LIVE, keep=None, size=1.):

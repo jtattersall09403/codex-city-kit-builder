@@ -72,15 +72,15 @@ class Basket:
                         d = np.array([-math.sin(m), math.cos(m), 0])*s.g.choice([-1, 1])
                         o = np.array([math.cos(m), math.sin(m), 0])*(-1 if inside else 1)
                         l = s.g.uniform(.12, .34)
-                        rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="cane", sides=3, col=.75)
+                        rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="bark", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, .047 if inside else .083 if door else .19)
+        s.withies(s.weave, A, inside, door, dh, .047 if inside else .090 if door else .19)
         s.stitches(M, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:
                 q = np.linspace(-math.pi/2+da*1.02, 1.5*math.pi-da*1.02, 24)
-            rk.wand(M, s.at(q, z, (-.05 if inside else .025)), .026, row="cane", sides=5, col=s.g.uniform(.6, .9))
+            rk.wand(M, s.at(q, z, (-.05 if inside else .025)), .026, row="bark", sides=5, col=s.g.uniform(.6, .9))
         q = np.linspace(0, 2*math.pi, 17)          # shut at the top, round the knot
         T = np.stack([s.at(q, s.h*.985, .02), s.at(q, s.h*.985)*np.array([.4, .4, 1])+(0, 0, .16), s.at(q, s.h*.985)*np.array([.02, .02, 1])+(0, 0, .20)])
         strand.weave(M, T, np.broadcast_to((0, 0, -1. if inside else 1.), T.shape), FIBRE, q[None]*.6, .5 if inside else .8)
@@ -92,7 +92,7 @@ class Basket:
             for z in Z[2:-2] if inside else Z[2:-2:2]:          # each rib is tied where a hoop crosses it
                 if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
                     p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
-                    hang.bound(M, p[1], p[2]-p[0], .056, 3, .015, np.array([1.0, .86, .60]), 7)
+                    hang.bound(M, p[1], p[2]-p[0], .054, 4, .0095, np.array([1.0, .82, .54]), 6)
 
     def stitches(s, M, A, Z, inside):
         """Cord that laces each hide to the ribs at its two sides."""
@@ -116,13 +116,13 @@ class Basket:
         rib = (np.arange(m)//6) % s.ribs
         d = (mid+math.pi/2+math.pi) % (2*math.pi)-math.pi
         o = -1 if inside else 1
-        v0, v1 = strand.rise(FIBRE, "cane")
+        v0, v1 = strand.rise(FIBRE, "bark")
         z, j = .10*s.h, 0
         while z < s.h*.97:
             hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & ((np.floor(z/BAND)*BAND+BAND/2 > .24*s.h) & (np.floor(z/BAND)*BAND+BAND/2 < .80*s.h))
             way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(m, bool)
             on = ~(hide | way)
-            w = step*g.uniform(.27, .50)
+            w = step*g.uniform(.24, .46)
             zz = z+.018*np.sin(a*3+j*1.7)+.010*np.sin(a*11+j)
             zz[-1] = zz[0]
             bow = .021*np.where((np.arange(m+1)+j) % 2, 1, -1)+.006
@@ -131,7 +131,7 @@ class Basket:
             N = np.stack([unit(e+(0, 0, -.9)), e, unit(e+(0, 0, .9))])
             moss = np.clip(np.sin(a*2+z*1.3+1)*np.sin(a*5-z*2.9)*1.5-.55, 0, .9)          # a green damp that has crept into it from outside
             tone = s.wick*s.tint*g.uniform(.62, 1.18)*(.88 if inside else 1.)*np.array([1.18, 1.06, .92])
-            U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.1, .28, .46])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
+            U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.06, .30, .54])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
             k = np.array([.34, 1.22, .66])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.02, .86)*(1+.13*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
             if g.random() < .6:          # a withy ends, and its cut end stands out of the wall
                 on = on & (np.arange(m) != int(g.integers(m)))
@@ -163,7 +163,7 @@ class Basket:
                 while e_ < 12 and ok[e_]:
                     e_ += 1
                 if e_-f > 1:
-                    rk.wand(M, s.at(a[i]+0*zs[f:e_], zs[f:e_], o*.004-(.03 if inside else 0)), .012, row="cane", sides=3, col=np.clip(s.wick*s.tint*g.uniform(.55, .85), 0, 1))
+                    rk.wand(M, s.at(a[i]+0*zs[f:e_], zs[f:e_], o*.004-(.03 if inside else 0)), .012, row="bark", sides=3, col=np.clip(s.wick*s.tint*g.uniform(.55, .85), 0, 1))
                 f = e_
 
     def frame(s, M, dw, dh, inside=False):
@@ -198,7 +198,7 @@ class Basket:
         decks.lash(M, knot, (0, 0, 1.), .07, 5)
         for a in np.arange(5)*1.256:          # loose ends under it
             p = s.at(a, .10)
-            rk.wand(M, [p, p-(0, 0, s.g.uniform(.3, .9))], [.02, .008], row="cane", sides=4, col=.7)
+            rk.wand(M, [p, p-(0, 0, s.g.uniform(.3, .9))], [.02, .008], row="bark", sides=4, col=.7)
         x = np.linspace(-1, 1, 7)          # the door step: a lip of boards
         for i in range(7):          # a gangplank as long as the gap to a deck, on two withies slung from the hoop
             y = -s.prof(s.fz)-.02-.16*i

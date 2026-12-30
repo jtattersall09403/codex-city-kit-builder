@@ -105,7 +105,7 @@ class Cell:
         if kind == "window":
             M.poly(HIDE, Q, np.stack([(Q-cen) @ t*.8+.5+k*.31, (Q-cen)[:, 2]*.8+l*.4], -1), 1.)
             for x in (-.17*w, .17*w):
-                rk.wand(M, [F.mean(0)*(1, 1, 0)+n*(deep-.05)+t*x+(0, 0, z0+z), F.mean(0)*(1, 1, 0)+n*(deep-.05)+t*x+(0, 0, z0+z+h*.93)], .018, row="cane", sides=4, col=.6)
+                rk.wand(M, [F.mean(0)*(1, 1, 0)+n*(deep-.05)+t*x+(0, 0, z0+z), F.mean(0)*(1, 1, 0)+n*(deep-.05)+t*x+(0, 0, z0+z+h*.93)], .018, row="bark", sides=4, col=.6)
             p = n*(s.a-.25)+t*u+(0, 0, z0+z+h/2)
             s.panes.append(dict(at=p.round(3).tolist(), side=k, level=l, w=w, h=h, sill=z))
         elif kind == "door":

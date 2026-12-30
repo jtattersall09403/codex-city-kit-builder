@@ -601,7 +601,7 @@
 "radius": 164.2
 },
 "ARGRcnEggMinderBall": {
-"triangles": 39779,
+"triangles": 39347,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -1340,16 +1340,16 @@
 "big": true
 },
 "ARGRcnHungBloom": {
-"triangles": 3196,
+"triangles": 4516,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
-1.2,
-0.3,
--19.7
+0.1,
+0.4,
+-20.1
 ],
-"radius": 25.8
+"radius": 28.0
 },
 "ARGRcnHungFamilyFit": {
 "triangles": 34992,
@@ -1371,7 +1371,7 @@
 "big": true
 },
 "ARGRcnHungFamilyIn": {
-"triangles": 32840,
+"triangles": 34232,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -1398,20 +1398,20 @@
 1.6,
 110.0
 ],
-"radius": 329.0,
+"radius": 328.9,
 "big": true
 },
 "ARGRcnHungFrond": {
-"triangles": 3068,
+"triangles": 3388,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
--0.2,
--0.0,
--22.7
+-0.8,
+0.2,
+-22.4
 ],
-"radius": 28.6
+"radius": 27.9
 },
 "ARGRcnHungGourds": {
 "triangles": 828,
@@ -1440,7 +1440,7 @@
 "big": true
 },
 "ARGRcnHungGuestIn": {
-"triangles": 33365,
+"triangles": 34757,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -1450,11 +1450,11 @@
 "RooWood"
 ],
 "middle": [
-0.7,
--9.0,
+-0.7,
+-8.6,
 104.0
 ],
-"radius": 349.7,
+"radius": 350.8,
 "big": true
 },
 "ARGRcnHungGuestWeave": {
@@ -1467,7 +1467,7 @@
 3.6,
 110.0
 ],
-"radius": 329.0,
+"radius": 328.9,
 "big": true
 },
 "ARGRcnHungHackle": {
@@ -1476,23 +1476,23 @@
 "RooFibre"
 ],
 "middle": [
--0.6,
--0.9,
--20.7
+0.4,
+0.1,
+-20.6
 ],
-"radius": 26.8
+"radius": 25.9
 },
 "ARGRcnHungMoss": {
-"triangles": 3020,
+"triangles": 3700,
 "sheets": [
 "RooFibre"
 ],
 "middle": [
-0.1,
-0.4,
--25.2
+-0.1,
+-0.5,
+-24.6
 ],
-"radius": 27.0
+"radius": 25.9
 },
 "ARGRcnHungRoots": {
 "triangles": 390,
@@ -1526,11 +1526,11 @@
 "RooFibre"
 ],
 "middle": [
-0.3,
--1.0,
--21.0
+-0.2,
+-0.9,
+-20.2
 ],
-"radius": 27.1
+"radius": 25.8
 },
 "ARGRcnKnot": {
 "triangles": 39182,
@@ -1636,7 +1636,7 @@
 "big": true
 },
 "ARGRcnMinderLodgeIn": {
-"triangles": 37411,
+"triangles": 38995,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -1663,7 +1663,7 @@
 3.1,
 118.4
 ],
-"radius": 354.6,
+"radius": 354.5,
 "big": true
 },
 "ARGRcnNestFit": {
@@ -2386,7 +2386,7 @@
 "big": true
 },
 "ARGRcnVilBasketLamp": {
-"triangles": 5654,
+"triangles": 5726,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -2395,10 +2395,10 @@
 ],
 "middle": [
 -2.5,
--0.3,
+-0.1,
 119.4
 ],
-"radius": 150.9
+"radius": 150.8
 },
 "ARGRcnVilBeards": {
 "triangles": 1188,
@@ -2637,7 +2637,7 @@
 "big": true
 },
 "ARGRcnVilHungEast": {
-"triangles": 36439,
+"triangles": 35879,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -2654,7 +2654,7 @@
 "big": true
 },
 "ARGRcnVilHungWest": {
-"triangles": 36045,
+"triangles": 35529,
 "sheets": [
 "RooFibre",
 "RooHide",

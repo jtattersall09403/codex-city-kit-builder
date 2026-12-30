@@ -121,7 +121,7 @@ def spread(P, n):
 arch = strand.arch
 
 
-def wand(M, P, r, stock=None, row="cane", sides=5, col=1., tip=False):
+def wand(M, P, r, stock=None, row="bark", sides=5, col=1., tip=False):
     """The library's, in this lane's own fibre."""
     strand.wand(M, P, r, stock or FIBRE, row, sides, col)
 

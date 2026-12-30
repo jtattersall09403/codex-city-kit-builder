@@ -363,8 +363,8 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungHackle.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
-   -13,
+   -11,
+   -12,
    -42,
    12,
    12,
@@ -376,9 +376,9 @@
   "sig": "STAT",
   "obnd": [
    -13,
-   -13,
-   -46,
-   12,
+   -12,
+   -45,
+   11,
    13,
    1
   ]
@@ -388,10 +388,10 @@
   "sig": "STAT",
   "obnd": [
    -12,
-   -14,
-   -43,
-   12,
-   12,
+   -13,
+   -41,
+   11,
+   11,
    1
   ]
  },
@@ -399,11 +399,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungMoss.nif",
   "sig": "STAT",
   "obnd": [
+   -6,
    -7,
-   -7,
-   -51,
-   7,
-   8,
+   -50,
+   6,
+   6,
    1
   ]
  },
@@ -411,11 +411,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungBloom.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
-   -12,
-   -40,
-   13,
-   13,
+   -14,
+   -14,
+   -41,
+   14,
+   15,
    1
   ]
  },
@@ -483,11 +483,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHungGuestIn.nif",
   "sig": "STAT",
   "obnd": [
-   -210,
+   -213,
    -230,
    -67,
    212,
-   212,
+   213,
    276
   ]
  },

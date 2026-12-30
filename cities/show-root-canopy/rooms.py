@@ -162,7 +162,7 @@ def trunk_house():
     hang.netbag(X, (-1.55, 2.35, 2.90), .15, 3, 4, .55)
     hang.netbag(X, (1.25, 2.55, 2.90), .12, 3, 9, .45)
     hang.hanks(X, (.55, 3.05, 2.55), (2.35, 2.35, 2.55), 6, .42, 5, ("brown", "straw", "green", "red"))
-    rk.wand(X, [(.4, 3.10, 2.56), (2.5, 2.28, 2.56)], .016, row="cane", sides=5, col=.7)
+    rk.wand(X, [(.4, 3.10, 2.56), (2.5, 2.28, 2.56)], .016, row="bark", sides=5, col=.7)
     n1 = np.array([*c.dirs(1)[0][:2], 0])
     t1 = np.array([-n1[1], n1[0], 0])
     F = r.deco["TrunkHouseFit"] = mesh.Mesh()
@@ -739,7 +739,7 @@ def sedge_lodge():
             [dict(id="shields", piece="shield stand", role="dressing", put={"against": "s", "in": A, "along": .74}, user="the captain of the Wardens", why="woven shields faced with hide, ready by the door"),
              dict(id="baskets", role="goods", put={"against": "s", "in": A, "along": .28}, goods="for sale", items=d.items(["@weave:3", "basket", "The Making of Wading Nests"]), owner=who, amount="some", wide=1.0, why="baskets for sale, nested by size, and the book the weaver argues with")])
     hang.hanks(M, (-3.1, 1.15, 2.92), (2.2, 1.15, 2.92), 15, .55, 3)
-    rk.wand(M, [(-3.3, 1.15, 2.93), (2.4, 1.15, 2.93)], .018, row="cane", sides=5, col=.75)
+    rk.wand(M, [(-3.3, 1.15, 2.93), (2.4, 1.15, 2.93)], .018, row="bark", sides=5, col=.75)
     for i, (y, z, rad, dye) in enumerate(((-.9, 1.95, .27, "straw"), (-.25, 2.25, .22, "green"), (.45, 1.9, .30, "brown"), (.2, 1.45, .18, "straw"))):
         hang.hat(M, (4.02, y, z), (-1, 0, 0), rad, dye)
     for i, (x, z) in enumerate(((1.35, 2.15), (1.72, 2.2), (2.08, 2.12))):
@@ -752,7 +752,7 @@ def sedge_lodge():
     hang.litter(M, (-.8, 1.9, .004), .85, 70, 7)
     hang.litter(M, (.6, .2, .004), 2.4, 90, 8)
     hang.hanks(M, (-3.3, -.2, 3.15), (3.3, -.2, 3.15), 13, .42, 23, ("straw", "straw", "brown", "green"))
-    rk.wand(M, [(-3.5, -.2, 3.16), (3.5, -.2, 3.16)], .018, row="cane", sides=5, col=.75)
+    rk.wand(M, [(-3.5, -.2, 3.16), (3.5, -.2, 3.16)], .018, row="bark", sides=5, col=.75)
     hang.hammock(M, (3.98, .35, 1.75), (3.0, 2.45, 1.8), .8, .55, 25, "brown", "straw")
     r.deco['SedgeLodgeIn'] = mesh.Mesh()
     hang.pegs(r.deco['SedgeLodgeIn'], (1.0, 2.60, 1.95), (-.35, 2.60, 1.95), 7, 26, .36)
@@ -1079,7 +1079,7 @@ def trunk_hall():
     hang.charms(X, (-6.9, W-.12, 2.35), (-5.2, W-.12, 2.35), 9, .45, 6)
     hang.charms(X, (.6, -W+.12, 2.4), (1.9, -W+.12, 2.4), 7, .4, 7)
     hang.hanks(X, (-4.6, -1.35, 2.85), (-3.0, -1.35, 2.85), 6, .42, 9, ("green", "brown", "red", "straw"))
-    rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="cane", sides=5, col=.7)
+    rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="bark", sides=5, col=.7)
     hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10)
     hang.litter(X, (-3.2, 0, .004), 2.2, 60, 11)
     d = dress.Dress("root-folk", 61)

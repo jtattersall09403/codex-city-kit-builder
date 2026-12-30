@@ -124,7 +124,7 @@ def outside():
     for i in range(18):
         t = i*2*math.pi/18
         e = np.array([math.cos(t), math.sin(t), 0])
-        rk.wand(M, [b_+e*.36, b_+e*.60+(0, 0, .35), b_+e*.66+(0, 0, .75), b_+e*(.60+.10*math.sin(i*3))+(0, 0, 1.15+.12*math.sin(i*5))], [.014, .013, .008], row="cane", sides=4, col=.9)
+        rk.wand(M, [b_+e*.36, b_+e*.60+(0, 0, .35), b_+e*.66+(0, 0, .75), b_+e*(.60+.10*math.sin(i*3))+(0, 0, 1.15+.12*math.sin(i*5))], [.014, .013, .008], row="bark", sides=4, col=.9)
     t = np.linspace(0, 2*math.pi, 25)
     X = np.stack([b_+np.stack([k*np.cos(t), k*np.sin(t), 0*t+z], 1) for k, z in ((.33, .02), (.50, .20), (.61, .38), (.65, .58))])
     for s_ in (1, -1):

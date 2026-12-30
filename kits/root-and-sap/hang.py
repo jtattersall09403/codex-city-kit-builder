@@ -67,7 +67,7 @@ def mobile(M, at, n=5, long=.6, r=.13, seed=1):
     g = rk.rng(seed)
     at = np.asarray(at, float)
     a = np.linspace(0, 2*math.pi, 11)
-    rk.wand(M, at-(0, 0, .16)+np.stack([r*np.cos(a), r*np.sin(a), 0*a], 1), .009, row="cane", sides=4, col=.8)
+    rk.wand(M, at-(0, 0, .16)+np.stack([r*np.cos(a), r*np.sin(a), 0*a], 1), .009, row="bark", sides=4, col=.8)
     for i in range(n):
         o = np.array([math.cos(i*2*math.pi/n), math.sin(i*2*math.pi/n), 0])*r
         rk.wand(M, [at, at+o-(0, 0, .16)], .004, row="rope", sides=3, col=.8)
@@ -297,7 +297,7 @@ def chimes(M, at, n=6, long=.7, r=.22, seed=1, col=(.42, 1.0, .78)):
     """Tubes of green copper let down from a hoop, each of its own length: what the boatmen hang from a cap's rim."""
     g, at = rk.rng(seed), np.asarray(at, float)
     t = np.linspace(0, 2*math.pi, 13)
-    rk.wand(M, at-(0, 0, .5)+np.stack([r*np.cos(t), r*np.sin(t), 0*t], 1), .016, row="cane", sides=5, col=.6)
+    rk.wand(M, at-(0, 0, .5)+np.stack([r*np.cos(t), r*np.sin(t), 0*t], 1), .016, row="bark", sides=5, col=.6)
     for i in range(n):
         a = i*2*math.pi/n
         o = np.array([math.cos(a), math.sin(a), 0])*r
@@ -315,7 +315,7 @@ def rolled(M, a, b, r=.11, dye="straw"):
     for e, s in ((a, -1), (b, 1)):          # its end is a spiral
         k = r*(1-q/q[-1]*.9)
         X = np.stack([e+f*s*.004+(A[0]*np.cos(q)[:, None]+B[0]*np.sin(q)[:, None])*(k*w)[:, None] for w in (1., .80)])
-        v0, v1 = strand.rise(FIBRE, "cane")
+        v0, v1 = strand.rise(FIBRE, "bark")
         sheet(M, FIBRE.mat, X, np.stack([np.stack([q*r/2]*2), np.stack([0*q+v0+.01, 0*q+v0+.03])], -1), np.broadcast_to(f*s, X.shape), np.array(DYE[dye])*.8)
         rk.wand(M, [e+f*s*-.18*1-A[0]*0, e+f*s*-.22], r*1.04, row="rope", sides=10, col=.7)
 
@@ -337,11 +337,11 @@ def trap(M, a, b, r=.12):
     for k in range(9):
         for w in (-1, 1):
             th = k*2*math.pi/9+w*tt*3.4
-            rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0095, row="cane", sides=4, col=.80+.07*(k % 4))
+            rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0095, row="bark", sides=4, col=.80+.07*(k % 4))
     for q in np.linspace(.04, .96, 6):
         th = np.linspace(0, 2*math.pi, 11)
-        rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.03, .011, row="cane", sides=4, col=.72)
-    rk.wand(M, X[0], .013, row="cane", sides=4, col=.8)
+        rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.03, .011, row="bark", sides=4, col=.72)
+    rk.wand(M, X[0], .013, row="bark", sides=4, col=.8)
 
 
 def tray(M, at, out, r=.24, dye="straw"):
@@ -354,7 +354,7 @@ def tray(M, at, out, r=.24, dye="straw"):
     e = s*np.cos(t)[:, None]+u*np.sin(t)[:, None]
     X = np.stack([at+e*r*k+o*z for k, z in zip(q, h)])
     N = unit(o-e*np.array([.5, .3, .1, 0, 0])[:, None, None])
-    v0, v1 = strand.rise(FIBRE, "cane")
+    v0, v1 = strand.rise(FIBRE, "bark")
     sheet(M, FIBRE.mat, X, np.stack([np.broadcast_to(t[None]*r*.6, X.shape[:2]), np.broadcast_to((v0+(v1-v0)*(.03+.9*q))[:, None], X.shape[:2])], -1), N, np.array([.75, 1.05, .8, 1.1, .7])[:, None, None]*np.array(DYE[dye])*np.ones((1, 21, 1)))
     for k, z, w, d in ((1., .078, .013, "brown"), (.72, .036, .007, "red"), (.44, .026, .006, "black"), (.14, .022, .010, "brown")):
         rk.wand(M, at+e*r*k+o*z*r/.24, w, row="rope", sides=5, col=np.array(DYE[d]))
@@ -447,10 +447,10 @@ def pegs(M, a, b, n=6, seed=1, long=.45, dyes=("green", "straw", "brown", "red",
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit((b-a)*(1, 1, 0))
     o = np.array([-f[1], f[0], 0])          # it looks to the left of the way from a to b
-    rk.wand(M, [a-f*.08, (a+b)/2+(0, 0, .012), b+f*.08], .026, row="cane", sides=6, col=.62)
+    rk.wand(M, [a-f*.08, (a+b)/2+(0, 0, .012), b+f*.08], .026, row="bark", sides=6, col=.62)
     for i in range(n):
         p = a+(b-a)*(i+.5)/n
-        rk.wand(M, [p, p+o*.06+(0, 0, .004), p+o*.13+(0, 0, .035)], [.014, .012, .009], row="cane", sides=5, col=.8)
+        rk.wand(M, [p, p+o*.06+(0, 0, .004), p+o*.13+(0, 0, .035)], [.014, .012, .009], row="bark", sides=5, col=.8)
         p = p+o*.085
         k = (i+int(g.integers(2))) % 3
         if k == 0:
@@ -463,7 +463,7 @@ def pegs(M, a, b, n=6, seed=1, long=.45, dyes=("green", "straw", "brown", "red",
         else:          # split withies, bound twice
             for j in range(7):
                 e = f*.035*math.cos(j*2.4)*math.sqrt(j/7)*1.6+o*.03*math.sin(j*2.4)*math.sqrt(j/7)
-                rk.wand(M, [p+e+(0, 0, .02), p+e*1.1-(0, 0, long*1.5*g.uniform(.85, 1.1))], .009, row="cane", sides=4, col=np.array(DYE["straw"])*g.uniform(.6, 1.05))
+                rk.wand(M, [p+e+(0, 0, .02), p+e*1.1-(0, 0, long*1.5*g.uniform(.85, 1.1))], .009, row="bark", sides=4, col=np.array(DYE["straw"])*g.uniform(.6, 1.05))
             for z in (.10, long*1.1):
                 rk.wand(M, [p-(0, 0, z), p-(0, 0, z+.04)], .062, row="rope", sides=7, col=.6)
 
