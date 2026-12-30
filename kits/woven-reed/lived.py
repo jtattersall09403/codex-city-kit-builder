@@ -43,12 +43,12 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone
             t = i/(n-1)
             x = x0+(x1-x0)*t+.10*math.sin(3*s/run+f[0])*(1-t)**2-(.05*t*math.sin(5*s+f[2]))
             push = (1-t)**3                                  # the folds at its head
-            y, z = w/2-.06-s, h+.082+.020*math.sin(9*t+f[1]+4*s)+.055*push*(1+math.sin(11*s+f[3]))+.018*math.sin(6*s+7*t)
+            y, z = w/2-.06-s, h+.082+.030*math.sin(9*t+f[1]+4*s)+.085*push*(1+math.sin(11*s+f[3]))+.018*math.sin(6*s+7*t)
             if y < -w/2-.02:
                 d = -w/2-.02-y
                 y, z = -w/2-.045-.03*math.sin(8*t+f[0])*min(1, d/.1)-.012, z-d*(1+.25*math.sin(5*t+f[1]))
             r.append(V(x, y, z))
-            fold = .72+.30*math.sin(9*t+f[1]+4*s+.9)*.5+.18*math.sin(11*s+f[3])*push+.14
+            fold = .80+.30*math.sin(9*t+f[1]+4*s+.9)+.34*math.sin(11*s+f[3])*push
             edge = j in (1, 3) or j == k-2 or i in (1, n-2)          # undyed bands near its hem
             cc.append((c*.35+V(.62, .52, .40)*.75 if edge else c*(.86+.10*math.sin(j*2.1)))*fold*(.80 if y < -w/2 else 1.))
             uv.append(((x-x0)/P.fibre.metres+f[0], va+(vb-va)*abs((s/P.fibre.tall('cane')) % 2-1)))
@@ -56,6 +56,8 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone
     G = np.array(G)
     up = np.cross(G[2, 3]-G[2, 2], G[3, 2]-G[2, 2])[2] > 0
     m.grid(P.fibre.mat, G, np.array(UV), np.array(C), True, flip=not up)
+    for j in range(k-1):                                      # its threads left loose along the foot
+        cover.fringe(m, G[j, -1]+Z*.004, G[j+1, -1]+Z*.004, V(1, 0, -.9), .13, V(.6, 0, 1), P.fibre, c*.9, g)
     m.grid(P.fibre.mat, G+np.where(G[..., 1:2] < -w/2-.03, V(0, .010, 0), -Z*.010), np.array(UV), np.array(C)*.45, True, flip=up)
     return m
 
@@ -68,13 +70,36 @@ def skin_outline(w, l, seed=0):
     return [((x*w*1.05+g.uniform(-.012, .012)), y*l+g.uniform(-.015, .015)) for x, y in q]
 
 
-def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None):
-    """A hide on any surface: at(x, y) the point under it, way(x, y) the way it looks. Pegged out on a wall, thrown on a bed."""
-    from shapely import Polygon
+def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True):
+    """A hide on any surface: at(x, y) the point under it, way(x, y) the way it looks. Pegged out on a wall, thrown on a bed. fur: locks laid from the spine outwards."""
+    from shapely import Point, Polygon
     import skins as K
     way = way or (lambda x, y: Z)
-    K.sewn(m, P, at, way, [Polygon(skin_outline(w, l, seed)).buffer(0)], [np.asarray(tone, float)*.62], seed, .22, 0, .55, .012,
-           col=lambda x, y, p: .34+.80*min(1, (abs(x+.02*math.sin(y*23))/(w*.34))**1.3)*(.86+.22*math.sin(x*41+y*9)*math.sin(y*33))*(1 if abs(y) < l*.4 else .8))
+    q = Polygon(skin_outline(w, l, seed)).buffer(0)
+    t = np.asarray(tone, float)
+    shade = lambda x, y: (.34+.80*min(1, (abs(x+.02*math.sin(y*23))/(w*.34))**1.3))*(.80+.30*math.sin(x*21+seed)*math.sin(y*13+2*seed))
+    K.sewn(m, P, at, way, [q], [t*.62], seed, .22, 0, .55, .012, col=lambda x, y, p: shade(x, y))
+    if fur:
+        g = np.random.default_rng(seed+19)
+        k = .088
+        for y in np.arange(l*.52, -l*.56, -k*.50):          # row over row like tiles, neck to tail
+            for x in np.arange(-w*.52, w*.53, k*.95):
+                x_, y_ = x+g.uniform(-.02, .02), y+g.uniform(-.02, .02)
+                if not q.buffer(.008).contains(Point(x_, y_)):
+                    continue
+                d = unit(V(x_*1.5/w+g.uniform(-.2, .2), -1.))[:2] if False else np.array([x_*2.2/w+g.uniform(-.22, .22), -1.])/math.hypot(x_*2.2/w, 1)
+                n = unit(np.asarray(way(x_, y_), float))
+                L = k*g.uniform(1.0, 1.7)
+                p0, p1 = (np.asarray(at(x_+d[0]*e, y_+d[1]*e), float) for e in (-L*.35, L*.65))
+                s_ = np.cross(n, unit(p1-p0))*k*.62
+                A, B = p0-s_+n*.006, p0+s_+n*.006
+                c = t*.95*shade(x_, y_)*g.uniform(.70, 1.35)
+                u = .2*int(g.integers(5))+.004
+                f = g.uniform(0, .55)
+                v0, v1 = P.fibre.v("fringe", .02+.96*f), P.fibre.v("fringe", .02+.96*(f+.40))
+                D = p1-p0
+                E = [A, B, B+D+n*.020, A+D+n*.020]
+                craft._quad(m, P.fibre.mat, E, [(u, v0), (u, v1), (u+.168, v1), (u+.168, v0)], c, [n]*4)
     return m
 
 
@@ -300,14 +325,15 @@ def _leaf(m, P, p, yaw, seed):
     g = np.random.default_rng(seed)
     x, y = spin(yaw), spin(yaw+TAU/4)
     w, h = g.uniform(.24, .32), g.uniform(.34, .46)
-    S = lambda u, t: p+x*(u-.5)*w-Z*(h*t)+y*(.03*math.sin(t*3+seed)+.015*math.sin(u*6))
-    n = 4
+    f = g.uniform(0, TAU, 4)
+    S = lambda u, t: p+x*((u-.5)*w*(1+.05*math.sin(9*t+f[0])*(1 if u > .5 else -1))+.012*math.sin(17*t+f[1])*abs(2*u-1))-Z*(h*t*(1+.06*math.sin(7*u+f[2])))+y*(.045*math.sin(t*3+seed)+.022*math.sin(u*6)+.05*max(0, t-.75)*math.sin(4*u+f[3]))
+    n = 6
     G = np.array([[S(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)])
     v = P.skin.v
     UV = np.array([[(u*w+g.random()*0, v("hide", .1+.3*t)) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)])
     c = V(.72, .60, .42)*g.uniform(.8, 1.05)
     for d in (1, -1):
-        m.grid(P.skin.mat, G+y*.003*d, UV, c*(1 if d > 0 else .8), True, flip=d > 0)
+        m.grid(P.skin.mat, G+y*.003*d, UV, np.array([[c*(1 if d > 0 else .8)*(.62+.42*min(1, 5*min(u, 1-u, t, 1-t)))*(1-.35*max(0, math.sin(5*u+f[1])*math.sin(6*t+f[2]))) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)]), True, flip=d > 0)
     paint = P.paints and seed % 3 == 0
     for d in (1, -1):
         if paint:
@@ -315,7 +341,7 @@ def _leaf(m, P, p, yaw, seed):
                 e = [S(u0, t0), S(u1, t0), S(u0 if i % 2 else u1, t1)]
                 e = [q+y*.008*d for q in e]
                 e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
-                m.tris(P.skin.mat, e, [(0, v("hide", .2)), (.1, v("hide", .2)), (.05, v("hide", .4))], P.paints[(seed+i) % 5])
+                m.tris(P.skin.mat, e, [(0, v("hide", .2)), (.1, v("hide", .2)), (.05, v("hide", .4))], np.asarray(P.paints[(seed+i) % 5])*.55)
         else:
             for t in np.arange(.14, .88, .085):
                 u1 = g.uniform(.6, .9)
@@ -356,12 +382,12 @@ def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True):
 
 
 # ------------------------------------------------------------------------------------------------ makers' things
-def mask(P, seed=0, h=.42):
+def mask(P, seed=0, h=.56):
     """A carved face for a dancer: long snout or round, brow and crest, painted in planes. It looks along -y, its back on y = 0, its middle on 0."""
     m, g = Mesh(), np.random.default_rng(seed)
     w = h*(.62+.10*(seed % 3))
     snout, brow = (.32, .14, .22)[seed % 3], .06
-    n, k = 12, 14
+    n, k = 18, 22
     U, T = np.linspace(-1, 1, n+1), np.linspace(-1, 1, k+1)
     C = P.paints[:-1] if P.paints else ((.7, .3, .2), (.9, .8, .6), (.3, .4, .4), (.2, .2, .3), (.8, .6, .3))
     a, b, c = (np.asarray(C[(seed*2+i) % len(C)]) for i in (0, 1, 3))
@@ -379,7 +405,7 @@ def mask(P, seed=0, h=.42):
             r.append(V(u*half, -max(z, .004), t*h/2))
             q = a if abs(u) > .62 or t > .55 else b if t > -.25 else c
             q = b if abs(abs(u)-.75) < .10 and abs(t) < .4 else q
-            d.append(np.asarray(q)*(1-.93*max(eye, jaws))*g.uniform(.86, 1.05))
+            d.append(np.asarray(q)*V(.62, .56, .48)*(1-.93*max(eye, jaws))*(.45+.62*min(1, z/.12))*g.uniform(.70, 1.08))
         G.append(r), D.append(d)
     G = np.array(G)
     m.grid(P.skin.mat, G, np.array([[(u*w/2, P.skin.v("hide", .5+.4*t)) for u in U] for t in T]), np.array(D), True, flip=np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3])[1] > 0)
@@ -472,7 +498,7 @@ def shell_heap(P, r=.55, h=.24, n=46, seed=0):
         x = unit(np.cross(n_, spin(g.uniform(0, TAU))+Z*.1))
         y = np.cross(n_, x)
         c = int(g.integers(5))
-        tone = V(.80, .76, .70)*g.uniform(.55, 1.05) if i % 4 else V(.72, .86, .88)*1.1
+        tone = V(.66, .60, .52)*g.uniform(.45, 1.0) if i % 4 else V(.72, .86, .88)*1.1
         F = np.linspace(-1.35, 1.35, 6)
         fan = [p+(y*math.cos(e)*1.9+x*math.sin(e)*1.5-y*.9)*k-n_*k*.32*abs(e/1.35)**2 for e in F]
         o = p-y*.9*k-n_*k*.12
@@ -552,6 +578,32 @@ def scraped(P, w=.62, h=.86, seed=0, tone=(.60, .42, .28)):
         craft.rope(m, [p, e], .006, P.fibre, sides=3, tail=False)
     del out
     m.solid((0, -.10, h/2), (w, .24, h))
+    return m
+
+
+def cluster(P, seed=0, n=4, what=("jar", "basket", "sack", "jar", "low jar", "bundle")):
+    """Stores as people really leave them: big at the back, small before it, one lid askew, one tied down with rope. Fast to the house, back to +y, 0.5 m to a piece."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    R = [(-.26, .05), (.25, .02), (-.02, -.27), (.50, -.20), (-.52, -.18), (.74, .06)]
+    for i in range(n):
+        k = what[(i+seed) % len(what)]
+        x, y = R[i][0]+g.uniform(-.03, .03), R[i][1]+g.uniform(-.03, .03)
+        big = i < 2
+        h, r = (g.uniform(.56, .74), g.uniform(.19, .23)) if big else (g.uniform(.26, .42), g.uniform(.13, .17))
+        if "jar" in k:
+            q = wares.jar(P.goods, f"ware{(i+seed) % 2}", h*(.7 if "low" in k else 1), r*(1.15 if "low" in k else 1), lid=P.wood if g.random() < .6 else None, seed=seed+i)
+            if big:
+                for z in (.62, .68):
+                    craft.rope(q, [spin(a)*r*.92+Z*h*z for a in np.linspace(0, TAU, 13)], .010, P.fibre, sides=4, tail=False)
+        elif k == "basket":
+            q = wares.basket(("shell", "rice", "roots")[(seed+i) % 3], P.fibre, P.goods, r=r*1.05, h=h*.66, ears=bool(i % 2), seed=seed+i)
+        elif k == "sack":
+            q = wares.sack(("rice", "roots")[(seed+i) % 2], P.goods, h=h*.85, r=r*1.02, seed=seed+i)
+        else:
+            q = Mesh()
+            cover.bundle(q, [V(0, 0, 0), V(.02, .01, h*.6), V(.05, .06, h*1.25)], r*.55, P.fibre, tie=.3, sides=8, col=P.age(.3), brush=(False, True), seed=i)
+        m.add(q, (x, y, 0), float(g.uniform(0, 6)), tint=float(g.uniform(.62, .90)))
+        m.solid((x, y, h*.4), (r*1.7, r*1.7, h*.8))
     return m
 
 

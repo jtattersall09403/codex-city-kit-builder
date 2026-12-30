@@ -81,7 +81,7 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
     from shapely import Polygon
     g = np.random.default_rng(seed+3)
     pattern = pattern or ("sails", "steps", "shards")[seed % 3]
-    cover.skin(m, S, P.skin, "hide", out, wide=.8, high=1.1, col=P.paints[-1], seed=seed)
+    cover.skin(m, S, P.skin, "hide", out, wide=.8, high=.45 if wall else 1.1, col=P.paints[-1], seed=seed, off=-.06 if wall else 0.)
     C = P.paints[:-1]
     if wall:                                                # a house's skin: each plane is a hide of its own, puckered along its seams and stitched to the next
         import skins as K

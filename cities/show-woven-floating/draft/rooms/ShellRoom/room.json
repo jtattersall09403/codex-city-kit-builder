@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -157,10 +157,10 @@
    "role": "store",
    "id": "store1-spot",
    "position": [
-    -2.2,
-    -1.005,
+    -1.544,
+    -1.862,
     0.0,
-    5.141
+    5.591
    ],
    "extent": [
     0.867,
@@ -189,10 +189,10 @@
    "role": "store",
    "id": "store3-spot",
    "position": [
-    2.536,
-    -1.133,
+    2.309,
+    -1.649,
     0.0,
-    1.151
+    0.951
    ],
    "extent": [
     0.322,
@@ -205,10 +205,10 @@
    "role": "store",
    "id": "store4-spot",
    "position": [
-    -2.014,
-    -1.908,
+    -1.237,
+    -2.483,
     0.0,
-    5.471
+    5.821
    ],
    "extent": [
     0.324,
@@ -380,7 +380,7 @@
    "slot": "shell-dome/in",
    "position": [
     0.0,
-    -186.11,
+    -2.659,
     0.0
    ],
    "yaw": -0.0,
@@ -389,10 +389,10 @@
   }
  ],
  "cost": {
-  "triangles": 37252,
+  "triangles": 40071,
   "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 71
+  "solids": 85
  }
 }

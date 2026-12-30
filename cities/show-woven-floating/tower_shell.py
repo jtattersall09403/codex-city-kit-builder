@@ -266,7 +266,7 @@ def tower_hall():
         craft.bind(m, p-Z*.14, Z, .066, 4, P.fibre, .012)
     L_.swag(m, P, under(1.25, 4.6, .8), under(2.15, 4.6, .8), .9, .7, 5)
     L_.swag(m, P, under(4.5, 4.4, .8), under(5.3, 4.4, .8), .9, .7, 6)
-    boat_, p0 = A.boat(P, 3.0, .72, 5, age=.25), np.array([-.55, .95, 4.05])
+    boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
         q0 = p0+W.spin(.55)*e
@@ -276,13 +276,17 @@ def tower_hall():
     for i, (a_, z0_) in enumerate(((a1+1.35, 0), (a1+3.0, 0))):          # ladders from the floor to a family's part
         m.add(works.ladder(z1, P.wood, P.fibre, w=.40, lean=.10, past=.45), W.spin(a_)*(T.radius(z1)-1.14)+Z*z0_, a_-TAU/4)
     r.smoke("hearth-smoke", (0, 0, .9))
+    for i, (a, n_) in enumerate(((.95, 5), (2.10, 5), (3.35, 6), (4.0, 4), (5.75, 4))):
+        r.stores(P, a, 3.45, 3+i, n_)
+    for i, a in enumerate((a1+.72, a1+1.75, a1+2.45, a1+3.2)):
+        r.stores(P, a, T.radius(z1)-.42, 9+i, 3, z1)
     r.litter(P, 260, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.6*math.sqrt(g.uniform(.08, 1))), 6, .5)
     for i, q in enumerate((1.62, 2.38, 3.14)):
         r.add(F.bench(P, 1.7, .46, .40, 4+i), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
     for i, q in enumerate((3.95, 1.98)):
         r.add(F.low_table(P, 1.4, .62, .42, 5+i), W.spin(q)*(3.18, 3.35)[i], q-TAU/4, id=f"board{i+1}")
     r.goods("bread", dict(on="board1"), "for sale", ITEMS["dry"]+ITEMS["bowls"][:2], "rice cakes, dried fish and crocks of marsh beer", "full")
-    r.goods("tools", dict(on="board2"), "tools", ITEMS["cord"], "resin, a tusk to split reed with and a cup", "some")
+    r.goods("tools", dict(on="board2"), "tools", ITEMS["cord"], "resin, a tusk to split reed with and a cup", "full")
     for i, (n, q, why) in enumerate((("tied sack", 2.72, "seed rice of the first family"), ("wicker basket", 2.95, "seed rice of the second"), ("deep basket", 3.19, "seed rice of the third"), ("tied sack", 3.43, "seed rice of the fourth"), ("murk jar", 1.45, "water from before the flood"), ("tall jar", -2.60, "marsh beer"), ("lidded basket", 2.42, "blankets"), ("rope coil", -1.08, "the boats' lines, for the rings outside"))):
         r.stand(f"store{i+1}", n, q, why, 3.95, keep=[(0, 0, 1.2)], inner=2.1)
     for i, (a, z) in enumerate(((2.6, 2.35), (4.6, 4.9), (.4, 6.6))):
@@ -318,6 +322,8 @@ def basket_room():
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
     for i, a in enumerate((1.03, 1.08, 1.13)):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
+    r.stores(P, 3.20, 2.62, 2, 5)
+    r.stores(P, .98, 2.60, 6, 5)
     r.litter(P, 170, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
     r.glow("well-glow", [*w, -.55], (.30, .95, .62), 2.6, 1., "the day that comes up through the ford")
     m.add(F.net(P, 1.7, 1.2, 6, posts=False), W.spin(1.1)*2.35+Z*1.55, 1.1-TAU/4)
@@ -326,9 +332,9 @@ def basket_room():
     r.lamp(F.lamp(P, "rope", .5, 4), (1.3, 1.1, 3.0), 0., "lamp2")
     r.day("window-a", (2.2, 1.0, 1.7), 4.5, .7)
     r.day("window-b", (-2.2, 1.0, 1.7), 4.5, .7)
-    r.goods("supper", dict(on="table"), "kitchen", ITEMS["fish"][1:]+ITEMS["bowls"][:2], "a red snapper on its side, a knife, a bowl", "some")
-    r.goods("shelf0", dict(on="shelf.tier0"), "for sale", ITEMS["trade"], "river herbs in bottles for a buyer", "some")
-    r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["home"], "a flute, a toy turtle, a shell", "some")
+    r.goods("supper", dict(on="table"), "kitchen", ITEMS["fish"][1:]+ITEMS["bowls"][:2], "a red snapper on its side, a knife, a bowl", "full")
+    r.goods("shelf0", dict(on="shelf.tier0"), "for sale", ITEMS["trade"], "river herbs in bottles for a buyer", "full")
+    r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["home"], "a flute, a toy turtle, a shell", "full")
     for i, (n, q, why) in enumerate((("murk jar", 3.28, "drinking water"), ("fish basket", 3.68, "the day's catch"), ("tied sack", 4.02, "salt"), ("wicker basket", -.10, "fish skins, for boots"), ("small lidded basket", 2.12, "hooks and gut"), ("rope coil", 1.03, "the trap's lines"))):
         r.stand(f"store{i+1}", n, q, why, 3.05, keep=[(*w, .95), (-1.15, -.1, .7)], inner=1.7)
     r.left = [dict(id="floor", at="zone:A", why="they climb out of the well here with a full creel")]
@@ -369,6 +375,8 @@ def shell_room():
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7), (2.12, 2.7))):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
+    r.stores(P, 3.62, 2.62, 2, 4)
+    r.stores(P, -.30, 2.64, 5, 4)
     r.litter(P, 40, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 4., 1.1, "the lagoon's own light, thrown up on the wall")
@@ -385,7 +393,7 @@ def shell_room():
     r.day("window-a", (2.0, 1.2, 1.7), 4.5, .7)
     r.day("window-b", (-2.0, 1.2, 1.7), 4.5, .7)
     r.goods("pearls", dict(on="bench1"), "for sale", ITEMS["pearl"], "a bowl of pearl shell, clams to open, a small knife", "full")
-    r.goods("work", dict(on="bench2"), "tools", ITEMS["curios"][:3]+ITEMS["cord"][1:3], "a turtle shell she is cutting, a cup, teeth for a clasp", "some")
+    r.goods("work", dict(on="bench2"), "tools", ITEMS["curios"][:3]+ITEMS["cord"][1:3], "a turtle shell she is cutting, a cup, teeth for a clasp", "full")
     for i, (n, q, why) in enumerate((("fish basket", 3.52, "clams, wet"), ("murk jar", -.95, "clean water for the drill"), ("small wide basket", -.42, "waste shell for the wall"), ("small lidded basket", 3.90, "cord"))):
         r.stand(f"store{i+1}", n, q, why, 3.1, inner=1.75)
     r.zones = [dict(zone="A", lo=[-2.6, -2.6, 0.], hi=[2.6, 2.6, 3.4], floor=20., headroom=3.)]

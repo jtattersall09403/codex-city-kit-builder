@@ -181,6 +181,11 @@ class Room:
             p = spin(yaw) @ np.array(f["at"])+at
             self.fires.append(dict(f, id=f"{id}-{i+1}" if len(F) > 1 else id, at=r3(p), light=light, fixture="built in", **({} if light else dict(why=why or "five lights reach the spot already"))))
 
+    def stores(self, P, a, r, seed=0, n=4, z=0., **k):
+        """A cluster of stores at the wall that is met along the angle a, its middle r out from the room's."""
+        import lived
+        self.mesh.add(lived.cluster(P, seed, n, **k), (r*math.cos(a), r*math.sin(a), z), a-math.pi/2)
+
     def litter(self, *a):
         """Loose reed underfoot (lived.litter), strewn when the room is whole, so that none lies under what stands there."""
         self.loose = getattr(self, "loose", [])+[a]
@@ -292,10 +297,10 @@ def record(sc, r):
                   arrival=r3([q["at"][0]-math.cos(q["looks"])*1.1, q["at"][1]-math.sin(q["looks"])*1.1, q["at"][2], q["looks"]+math.pi/2])) for q in r.doors]
     sid = lambda *q: "show-woven-floating/"+hashlib.sha1(" ".join(map(str, q)).encode()).hexdigest()[:16]
     refs = [dict(id=sid(r.id, "shell"), mesh=key, type="STAT", slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f"{sc.id}/{r.id}")]
-    refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=[round(float(v)*U, 2) for v in q["at"]], yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
+    refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=r3(q["at"]), yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
     lo, hi = r.mesh.bounds()
     zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
-    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.13, .115, .095], down=[.10, .09, .075], sides=[.12, .105, .085]),
+    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.085, .076, .064], down=[.065, .058, .050], sides=[.078, .069, .058]),
                 built={"for": r.whose, "by": r.folk, "holder": r.whose, "sleeps": sum(s["kind"] == "bed" for s in r.spots)}, gives=r.gives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=zones, checks={}, routes={},
                 views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=r.waters, people=r.people, faults=[], refs=refs,
                 cost=dict(triangles=r.mesh.count, draws=len(r.mesh.parts), placed=len(refs), models=2, solids=len(r.mesh.boxes)+len(r.mesh.hulls)))

@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -70,7 +70,7 @@
  ],
  "bounds": {
   "lo": [
-   -4.25,
+   -4.431,
    -2.407,
    -0.11
   ],
@@ -174,7 +174,7 @@
    "id": "store3-spot",
    "position": [
     -2.9,
-    -1.23,
+    -0.82,
     0.0,
     -3.142
    ],
@@ -298,7 +298,7 @@
    "type": "DOOR",
    "slot": "store-ladder",
    "position": [
-    -287.0,
+    -4.1,
     0.0,
     0.0
    ],
@@ -308,10 +308,10 @@
   }
  ],
  "cost": {
-  "triangles": 24764,
-  "draws": 5,
+  "triangles": 32243,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 52
+  "solids": 72
  }
 }

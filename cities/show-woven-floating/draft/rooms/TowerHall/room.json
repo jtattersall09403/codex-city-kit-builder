@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -306,10 +306,10 @@
    "role": "store",
    "id": "store3-spot",
    "position": [
-    -3.412,
-    -0.165,
+    -2.767,
+    1.9,
     0.0,
-    4.761
+    4.111
    ],
    "extent": [
     0.48500000000000004,
@@ -322,10 +322,10 @@
    "role": "store",
    "id": "store4-spot",
    "position": [
-    -3.234,
-    -0.959,
+    -1.413,
+    -3.063,
     0.0,
-    5.001
+    5.851
    ],
    "extent": [
     0.52,
@@ -354,8 +354,8 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    -2.851,
-    -1.348,
+    -2.525,
+    -1.194,
     0.0,
     -1.129
    ],
@@ -370,8 +370,8 @@
    "role": "store",
    "id": "store7-spot",
    "position": [
-    -2.52,
-    2.218,
+    -2.25,
+    1.98,
     0.0,
     3.991
    ],
@@ -580,7 +580,7 @@
    "slot": "straw-tower/in",
    "position": [
     0.0,
-    -232.14,
+    -3.316,
     0.0
    ],
    "yaw": -0.0,
@@ -589,10 +589,10 @@
   }
  ],
  "cost": {
-  "triangles": 77021,
-  "draws": 5,
+  "triangles": 89617,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 117
+  "solids": 183
  }
 }

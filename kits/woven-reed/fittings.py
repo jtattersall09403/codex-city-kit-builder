@@ -445,7 +445,7 @@ def float_lamp(P, seed=0):
     """A lamp on a raft a hand wide, moored low on the water: z = 0 is the water."""
     m = Mesh()
     for y in (-.19, 0, .19):
-        cover.bundle(m, [V(-.42, y, .04), V(.42, y, .04)], .105, P.fibre, tie=.35, sides=6, seed=seed+int(y*10), col=P.age(.3), rope=.012, brush=(True, True))
+        cover.bundle(m, [V(-.42, y, .04), V(.42, y, .04)], .105, P.fibre, tie=.35, sides=6, seed=seed+int(y*10), col=P.age(.6)*.42, rope=.012, brush=(True, True))
     for a in range(4):
         q = spin(a*TAU/4+TAU/8)
         _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)

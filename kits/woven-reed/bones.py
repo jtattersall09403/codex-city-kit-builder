@@ -103,9 +103,21 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
                         p = G[i, j]*(1-r)+G[i+1, j]*r
                         d = Z*(1 if low else -1)*l*g.uniform(.040, .075)*(1.7 if (i//2) % 4 == 1 else .8)
                         cover.bundle(m, [p-d*.3, p+d*.4+V(0, .012*l, 0), p+d+V(0, .0, 0)], [.013*l, .010*l, .001], P.skin, tie=2, sides=5, row="bone", col=(1., .97, .86), rope=0, pinch=1.)
-    for s in (-1, 1):                                       # horns swept back from the brow
-        b = V(s*.22*l, .24*l, .42*l)
-        cover.bundle(m, [b-V(0, -.05*l, .06*l), b+V(s*.10*l, -.08*l, .06*l), b+V(s*.20*l, -.26*l, .05*l), b+V(s*.22*l, -.46*l, -.04*l)], [.060*l, .052*l, .034*l, .006], P.skin, tie=.5, sides=7, row="horn", col=(1., .96, .9), rope=0, pinch=.96, seed=seed)
+    top = lambda q, e: (np.interp(q, T, W)*e**.8, l*q, .20*l*.5+gape*l*.30*q*.55+math.sqrt(1-e*e)**.85*np.interp(q, T, H))
+    for s in (-1, 1):                                       # each socket, the window behind it, and a nostril: a rim of bone round the dark
+        for q, e, a_, b_, r in ((.375, .80, .078, .058, .019), (.185, .82, .050, .046, .012), (.555, .84, .060, .026, .009), (.90, .52, .026, .017, .007)):
+            x, y, z = top(q, e)
+            c = V(s*x, y, z)
+            n_ = unit(V(s*(e**1.2+.25), .10, math.sqrt(1-e*e)+.10))
+            u = unit(V(0, 1, 0)-n_*n_[1])
+            v = np.cross(n_, u)
+            ring = [c+n_*.012*l+(u*math.cos(k)*a_+v*math.sin(k)*b_)*l for k in np.linspace(0, TAU, 17)]
+            cover.bundle(m, ring, r*l, P.skin, tie=.5, sides=7, row="bone", col=BONE*V(1., .93, .80)*.86, rope=0, pinch=.94, seed=seed+int(q*99))
+            d = [p-n_*.004*l for p in ring[:-1]]
+            d = d if np.cross(d[1]-d[0], d[2]-d[1]) @ n_ > 0 else d[::-1]
+            m.poly(P.skin.mat, d, [(.1, P.skin.v("horn", .5))]*len(d), .05)
+        b = V(s*.20*l, .22*l, .30*l)                        # horns swept back from the brow
+        cover.bundle(m, [b-V(s*.05*l, 0, .06*l), b+V(s*.06*l, -.05*l, .06*l), b+V(s*.13*l, -.20*l, .10*l), b+V(s*.15*l, -.38*l, .06*l), b+V(s*.12*l, -.52*l, -.03*l)], [.052*l, .048*l, .036*l, .021*l, .003], P.skin, tie=.22, sides=9, row="horn", col=(2.2, 1.9, 1.5), rope=0, pinch=.93, seed=seed)
     m.solid((0, l*.45, l*.2), (l*.55, l*.9, l*.42))
     return m
 

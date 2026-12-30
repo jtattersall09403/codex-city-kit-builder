@@ -239,7 +239,7 @@ def leaf(P, w=DOOR_W, h=DOOR_H, seed=0, kind=None):
                 from paint import sunburst
                 sunburst(m, X, (0, y, 0), P, off=.016, seed=seed)
             else:
-                cover.skin(m, X, P.skin, "hide", (0, y, 0), wide=.3, high=.12, col=(.34, .22, .13), seed=seed, off=.016)
+                K.pelts(m, X, lambda u, t, y=y: V(0, y, 0), P, seed+(y > 0), .3, (.42, .40), stitch=.10, damp=True, cell=.2)
     for z in (.42, 1.02, 1.60):
         q = np.interp(z, [r[1] for r in L[:7]], [abs(r[0]) for r in L[:7]])
         works.pole(m, (-q, -.045, z), (q, -.045, z), .024, P.wood, seed=seed+3, sides=5, caps=(False, False), col=.75)
@@ -444,28 +444,27 @@ def gable(m, P, path, u, kind, look, sec, age=.2, seed=0, door=None, inside=Fals
     if kind == "open":
         return
     if kind == "lattice":
-        lattice(m, P, lambda q, z, d=0.: at(q, z, -.10+d), [(a*w*.97, b*h*.97) for a, b in line], f, age, seed)
+        lattice(m, P, lambda q, z, d=0.: at(q, z, -.10+d), [(a*w*.97, b*h*.97) for a, b in line], f, age, seed, day=(.46, .36, .24), cane=.024)          # by day its room is dimmer than the sky
         return
     if skin == "hide":
         _hide_end(m, P, at, line, w, h, f, kind, -.08, age, seed)
-    n = max(2, round(2*w/.62))
-    X = np.linspace(-w+.05, w-.05, n+1)
     dw = DOOR_W/2+.06
-    X = np.array(sorted({*X[(abs(X) > dw+.12)], -dw, dw})) if kind == "door" else X
-    for i, (a, b) in enumerate(zip(X, X[1:]) if skin != "hide" else ()):
-        z0 = DOOR_H+.02 if kind == "door" and a >= -dw-1e-6 and b <= dw+1e-6 else 0.
-        ha, hb = top(a)-z0-.02, top(b)-z0-.02
-        if max(ha, hb) < .12:
-            continue
-        q = at(a, z0, -.10), at(b, z0, -.10)
-        cover.reed_wall(m, q[0], q[1], (q[0][2], q[1][2]), max(ha, .06), P.fibre, max(hb, .06), col=1., seed=seed+i, both=False, ragged=.0, ties=())
+    if skin != "hide":                                      # bundles side by side, as the wall inside is, and posts that carry the arch
+        for i, (a, b, z0) in enumerate(((-w*.975, -dw, 0.), (-dw, dw, DOOR_H+.02), (dw, w*.975, 0.)) if kind == "door" else ((-w*.975, w*.975, 0.),)):
+            S = lambda s, t, a=a, b=b, z0=z0: at(a+(b-a)*s, z0+(max(top(a+(b-a)*s)-.02, z0+.01)-z0)*t, -.10)
+            K.bundled(m, S, lambda s, t: f, P, age, seed+i, .15, .045, top=h*1.6, soot=.1)
+        for q in (-.52, .52) if w < 2 else (-.78, -.44, .44, .78):
+            x_ = q*w if abs(q*w) > dw+.16 else math.copysign(dw+.18, q)
+            cover.bundle(m, [at(x_, -.05, .0), at(x_, top(x_)-.02, .0)], .095, P.fibre, tie=.5, sides=7, seed=seed+int(q*50), col=P.age(age+.1)*.86, rope=.013)
+        if kind == "door":
+            cover.bundle(m, [at(-dw-.42, DOOR_H+.24, .07), at(0, DOOR_H+.28, .08), at(dw+.42, DOOR_H+.24, .07)], .085, P.fibre, tie=.34, sides=7, seed=seed+3, col=P.age(age)*.9, rope=.013, brush=(True, True))
     for t in (.16, .42, .68, .90):                          # withies across it, broken by the door
         z = t*h
         e = next((abs(a) for a, b in line if b*h >= z), 0)*w-.05
         spans = [(-e, e)] if kind != "door" or z > DOOR_H+.1 else [(-e, -dw), (dw, e)]
         for a, b in spans:
             if b-a > .3:
-                works.pole(m, at(a, z, -.055), at(b, z, -.055), .030, P.wood, sides=5, caps=(False, False), seed=seed+int(t*9), col=.85)
+                works.pole(m, at(a, z, -.03), at(b, z, -.03), .032, P.wood, sides=5, caps=(False, False), seed=seed+int(t*9), col=.85)
     if kind == "door":
         for q in (-1, 1):                                   # the reed between the arch of the opening and its square head
             c = [at(q*dw, DOOR_H+.04, -.09), at(0, DOOR_H+.04, -.09), *[at(q*a, b, -.09) for a, b in arch(DOOR_W+.10, DOOR_H+.02, 13)[6:12]], at(q*dw, .5*DOOR_H, -.09)]
@@ -484,7 +483,7 @@ def _hide_end(m, P, at, line, w, h, look, kind, d, age, seed):
     K.pelts(m, lambda u, t: at(w*(2*u-1), h*t, d), lambda u, t: look, P, seed, age, (.72, .62), shape=lambda L, H: q)
 
 
-def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80)):
+def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.016):
     """An end wall that lets the day in: bound columns, rails, and between them canes crossed open, with the light behind. at(across, up, out): a point of the wall.
     The same call makes its two faces, one for the outside and one for the room."""
     from shapely import LineString, Polygon, get_parts
@@ -503,12 +502,15 @@ def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80)):
             for k in get_parts(a & q.buffer(-.04)):
                 if k.geom_type == "LineString" and k.length > .25:
                     (a0, b0), (a1, b1) = k.coords[0], k.coords[-1]
-                    works._cane(m, P.fibre, at(a0, b0, .012*s), at(a1, b1, .012*s), .016, P.age(age)*g.uniform(.62, .9), (g.random(), g.uniform(.05, .9)))
+                    works._cane(m, P.fibre, at(a0, b0, .012*s), at(a1, b1, .012*s), cane, P.age(age)*g.uniform(.62, .9), (g.random(), g.uniform(.05, .9)))
     for i in range(0, n+1):
         x = min(max(X[i], x0+.12), x1-.12)
         h = float(np.interp(x, e[:, 0], e[:, 1]))
         if h > .5:
             cover.bundle(m, [at(x, 0, .03), at(x, h-.02, .03)], .10, P.fibre, tie=.55, sides=7, seed=seed+i, col=P.age(age)*.92, rope=.012)
+    k = .62                                                 # a mat along its foot, where backs lean and rain splashes
+    a_, b_ = float(np.interp(k/2, [p[1] for p in outline[:len(outline)//2]], [p[0] for p in outline[:len(outline)//2]])), 0
+    cover.skin(m, lambda u, t: at(a_*(1-2*u), .03+k*t, .035), P.fibre, "mat", tuple(look), wide=.6, high=.3, col=lambda u, t: P.age(age+.2)*(.45+.35*t), seed=seed)
     for t in (.04, .36, .68):
         z = t*top
         w = [a for a, b in outline if b >= z]

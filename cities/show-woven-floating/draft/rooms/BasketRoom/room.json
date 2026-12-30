@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -206,10 +206,10 @@
    "role": "store",
    "id": "store1-spot",
    "position": [
-    -2.698,
-    -0.376,
+    -2.466,
+    -1.156,
     0.0,
-    4.851
+    5.151
    ],
    "extent": [
     0.312,
@@ -222,10 +222,10 @@
    "role": "store",
    "id": "store2-spot",
    "position": [
-    -2.07,
-    -1.381,
+    -1.999,
+    -1.483,
     0.0,
-    5.301
+    5.351
    ],
    "extent": [
     0.867,
@@ -270,10 +270,10 @@
    "role": "store",
    "id": "store5-spot",
    "position": [
-    1.063,
-    2.508,
+    -1.046,
+    1.709,
     0.0,
-    2.741
+    3.691
    ],
    "extent": [
     0.324,
@@ -286,10 +286,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    1.474,
-    2.198,
+    0.822,
+    1.742,
     0.0,
-    2.551
+    2.701
    ],
    "extent": [
     0.493,
@@ -469,7 +469,7 @@
    "slot": "basket-hall/in",
    "position": [
     0.0,
-    -207.2,
+    -2.96,
     0.0
    ],
    "yaw": -0.0,
@@ -478,10 +478,10 @@
   }
  ],
  "cost": {
-  "triangles": 37768,
-  "draws": 5,
+  "triangles": 42148,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 53
+  "solids": 72
  }
 }

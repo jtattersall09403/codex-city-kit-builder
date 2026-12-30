@@ -129,6 +129,8 @@ def build():
         for i in range(k):
             q = np.array([cx, cy])+g.normal(size=2)*(rx, ry)*.55
             sc.plants.append(dict(id=f"near{j}-{i}", kind="reed", at=[*map(float, q), max(float(shore(*q)), -.9)], tall=round(float(g.uniform(1.9, 2.9)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
+    for i, (p, a) in enumerate(((spin(ha) @ np.array([-1.7, -6.5, 0])+hall, ha), (hd+spin(look) @ np.array([.1, 1.5, 0]), look+TAU/4), (np.array([6.9, 5.9, DECK]), .6), (co+[3.4, -2.2, DECK], 2.0))):
+        sc.put(f"Stores{i % 2}", L_.cluster(P, 11+i, 5) if i < 2 else None, p*[1, 1, 0]+[0, 0, DECK], a, "jars, baskets and sacks by a wall")
     # the near water: reed up to the eye, lilies, and the marsh's own trees far out
     sc.stand([(-15.5, -25.5, 1.5, 34), (-3.0, -26.5, 1.3, 26), (1.8, -23.0, .9, 12), (-22., -21., 2.4, 26), (-14., 27.5, 1.5, 26), (-2., 27.8, 1.2, 18), (33., 14., 1.6, 26), (32., 2.2, 1.2, 16), (13.5, -17.5, 1.6, 20), (-11.5, 13.5, 1.4, 18)], 5, clear=((-9, -24, 1.5), (-8, 26, 1.5), (36, 8, 1.8)))
     sc.drift([(-7.2, -19.2, .3), (-3.6, -18.4, 1.9), (-10.4, -18.6, 2.6), (-5.0, -21.6, 1.7), (-13.5, 18.6, .9), (-3.2, 21.0, 2.4), (28.6, 5.4, .4), (30.4, 11.4, 2.), (10.6, -16.2, 1.2), (-16.6, 1.0, 1.4)], P, 3)
@@ -159,7 +161,7 @@ def yard(sc):
     q = spin(a) @ np.array([0, .12, 0])+c
     y.top("counter-under", q, a, [2.0, .24, .42], .40)
     y.goods("wares", dict(on="counter"), "for sale", ITEMS["trade"], "darts in bundles, two bottles of poison, a knife and a lamp to read the colour by", "full")
-    y.goods("wares2", dict(on="counter-under"), "stores", ITEMS["darts"], "what she grinds the poison in", "some")
+    y.goods("wares2", dict(on="counter-under"), "stores", ITEMS["darts"], "what she grinds the poison in", "full")
     for i, (piece, x, y_, why) in enumerate((("wide basket", 1.6, -2.9, "floats of bark, bored"), ("small wide basket", 2.3, -2.5, "stone sinkers"), ("tall jar", 8.0, -3.0, "tar for the ropes"), ("wicker basket", 6.9, .7, "fish that has dried"), ("tied sack", 5.0, -2.4, "salt"), ("tied sack", 5.4, .2, "salt"), ("wide basket", 7.6, -1.9, "split fish, ready for the rack"), ("tall jar", 7.4, -4.6, "oil pressed from the fish"), ("deep basket", 1.7, -8.3, "cane tubes, not yet bored"), ("murk jar", 5.7, -7.9, "lake water for the poison"), ("net basket", 5.0, -5.0, "this morning's shellfish"), ("wicker basket", 4.6, -.6, "rice, gathered off the mat"),
                                              ("wide basket", 3.9, -1.3, "rice, gathered off the mat"), ("fish basket", 6.6, -1.3, "the next lot for the rack"), ("rope coil", 8.0, -4.0, "a mooring line, dry"), ("tied sack", 6.0, .3, "salt for the fish"), ("deep basket", 4.1, .0, "fish that has dried"),
                                              ("rope and net on a post", 7.8, -5.6, "a net in the middle of its mending"), ("small wide basket", 4.6, .2, "net floats"), ("murk jar", .9, -5.6, "drinking water by the hall's door"), ("lidded basket", 3.0, -3.6, "empty jars that go down under the island to cool"))):
@@ -198,6 +200,8 @@ def moot_room():
     r.spots.pop()
     for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
         m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
+    for i, (x, y) in enumerate(((-2.12, 4.55), (2.12, 4.45), (2.14, -3.75))):
+        m.add(L_.cluster(P, 5+i, 5 if i < 2 else 4), (x, y, 0), -TAU/4 if x > 0 else TAU/4)
     r.litter(P, 420, lambda g: (lambda x, y: None if math.hypot(x, y-hy) < .95 or math.hypot(x-w[0], y-w[1]) < .9 else (x, y))(float(g.uniform(-2.6, 2.6)), float(g.uniform(-5.6, 5.4))), 3, .42)
     for i, (y0, y1, x) in enumerate(((-4.7, -2.7, -1), (-2.3, -.3, 1), (.1, 2.1, -1), (2.5, 4.5, 1))):
         L_.line(m, P, (x*2.15, y0, 2.45), (x*2.15, y1, 2.45), ("fish", "herb", "both", "fish")[i], 3+i)
@@ -222,12 +226,12 @@ def moot_room():
         r.lamp(F.lamp(P, "rope", 1.05, i), (x, y, z), i*.7, f"lamp{i+1}")
     r.day("smoke-hole", (0, hy, 3.7), 5., .8, what="the day in the smoke hole")
     r.waters.append(dict(id="well", at=[w[0], w[1], -DECK], radius=A.WELL, what="the lake, dark green, still, seen down the well"))
-    r.goods("fish", dict(on="fish-table"), "kitchen", ITEMS["fish"], "a trodh and a red snapper on their sides, a knife, a bowl of clams", "some")
+    r.goods("fish", dict(on="fish-table"), "kitchen", ITEMS["fish"], "a trodh and a red snapper on their sides, a knife, a bowl of clams", "full")
     r.goods("dais", dict(on="high-seat"), "household", ITEMS["elder"], "the oldest raft-master's drum, her shell cup and a turtle shell she keeps darts in", "few")
     r.goods("cords", dict(on="shelf1.tier0"), "for sale", ITEMS["darts"], "darts tied in bundles and the poison to dip them in", "full")
-    r.goods("cords2", dict(on="shelf1.tier1"), "tools", ITEMS["cord"], "resin for a hull, teeth to set in a club", "some")
+    r.goods("cords2", dict(on="shelf1.tier1"), "tools", ITEMS["cord"], "resin for a hull, teeth to set in a club", "full")
     r.goods("bowls", dict(on="shelf2.tier0"), "household", ITEMS["bowls"], "bowls for whoever comes to the moot", "full")
-    r.goods("bowls2", dict(on="shelf2.tier1"), "stores", ITEMS["dry"], "saltrice, dried fish and a pot of sap", "some")
+    r.goods("bowls2", dict(on="shelf2.tier1"), "stores", ITEMS["dry"], "saltrice, dried fish and a pot of sap", "full")
     r.goods("west", {"against": "w", "in": "zone:A", "along": .04}, "stores", ITEMS["stores"], "rice in baskets and jars, brought by each family for the moot", "full", wide=1.4)
     r.goods("east", {"against": "e", "in": "zone:A", "along": .93}, "tools", ITEMS["cord"], "reed knives, a coil of rope and a wet basket", "some", wide=1.2)
     r.piece("jar1", "murk jar", {"against": "w", "in": "zone:A", "along": .93}, "store", "drinking water, with a lid against the smoke")
@@ -268,13 +272,15 @@ def home_room():
     p, a = L_.wall(T, 1.95, .05, .34)
     cover.bundle(m, [p, p+[0, 0, .8], T.at(1.95, T.height(1.75), -.24)], .11, P.fibre, tie=.5, sides=8, col=P.age(0)*1.15, brush=(False, True), seed=4)      # reed for the next mending, this year's
     m.add(L_.rolls(P, 3, .85, .085, 4, "mat"), (1.86, -.98, 0), 1.0)
+    r.stores(P, 2.18, 2.22, 1, 4)
+    r.stores(P, .96, 2.24, 4, 3)
     r.litter(P, 130, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.6*math.sqrt(g.uniform(.12, 1))), 6)
     r.lamp(F.lamp(P, "rope", .95, 3), (0, .1, 3.15), 0., "lamp1")
     r.add(F.strings(P, 5, .7, .9, 8, "shell"), (.9, -.9, 2.45), .8)
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
     r.day("window-b", (-1.7, 1.0, 1.6), 4., .6)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["supper"], "saltrice in a bowl, a cooked fish and two cups", "full")
-    r.goods("shelf-top", dict(on="shelf.tier0"), "household", ITEMS["home"], "a turtle doll, a bone flute and a pot of salve", "some")
+    r.goods("shelf-top", dict(on="shelf.tier0"), "household", ITEMS["home"], "a turtle doll, a bone flute and a pot of salve", "full")
     r.goods("left", {"against": "w", "in": "zone:A", "along": .1}, "household", ITEMS["stores"], "their clothes and rice, in baskets they wove", "some", wide=1.0)
     r.reserves.append(dict(role="store", id="chest-spot", position=[1.35, -1.62, 0., .7], extent=[.8, .8, 1.2], built=False))
     r.piece("chest", "wicker basket", dict(fills="chest-spot"), "store", "the family's spare clothes")

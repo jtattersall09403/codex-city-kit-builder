@@ -142,7 +142,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
     g = np.random.default_rng(seed+61)
     st = P.skin
     for i, (q, tone) in enumerate(zip(polys, tones)):
-        rim, f0, f1, off = q.exterior, g.random(), g.uniform(0, 1), g.uniform(.004, lap)
+        rim, f0, f1, off = q.exterior, g.random(), g.uniform(0, 1), g.uniform(min(.004, lap), lap)
         ph = g.uniform(0, TAU)
         x0, y0, x1, y1 = q.bounds
         nx, ny = max(1, round((x1-x0)/cell)), max(1, round((y1-y0)/cell))
@@ -211,6 +211,8 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
         return p-np.asarray(out(u, t), float)*sag*abs(math.sin(math.pi*u*bays))**.8*min(1, 4*t) if bays else p
     g = np.random.default_rng(seed+3)
     q = _hides(L, H, size, seed, shape(L, H) if shape else None)
+    back = shape(L, H) if shape else __import__("shapely").box(0, 0, L, H)          # an old hide behind them all, so that no gap shows the day
+    sewn(m, P, at, way, [back.buffer(-.004)], [np.array((.10, .065, .04))], seed, .55, 0, .9, 0, lap=-.012)
     c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.80, 1.12)*(1-.30*age) for _ in q]
     return sewn(m, P, at, way, q, c, seed, cell, stitch, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 

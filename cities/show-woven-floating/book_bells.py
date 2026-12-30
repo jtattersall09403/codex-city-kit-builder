@@ -114,6 +114,8 @@ def build():
         sc.put("BookCrate", crate(P) if i == 0 else None, p, a, "salvaged books in a crate, a hide tied over them")
     sc.put("CreelRaft", F.creel(P, 1.0, .32, 2, lie=True), t+[-1.1, -3.3, RAFT], .2, "an eel trap")
     sc.put("CreelRaft", None, c+[2.6, -4.7, RAFT], 1.)
+    for i, (p, a) in enumerate(((t+[-1.9, -2.9, RAFT], 2.6), (c+[3.9, -2.4, RAFT], .9), (c+[-3.4, 4.0, RAFT], 3.6))):
+        sc.put("StoresRaft", L_.cluster(P, 21, 4) if i == 0 else None, p, a, "stores on a raft")
     sc.put("RollsRaft", L_.rolls(P, 4, 1.4, .10, 3), c+[3.4, 3.9, RAFT], .8, "hides rolled for painting")
     sc.put("BoatReed", A.boat(P, 4.6, 1.1, 4, age=.3), (-12.4, -5.6, 0), 1.9, "a boat of bundled reed")
     sc.stand([(177.2-200, -15.2, 1.4, 34), (174.2-200, -5.2, 1.3, 26), (182.8-200, -16.4, 1.3, 20), (170.-200, -13., 2., 20), (221.5-200, -26.5, 1.3, 26), (229.-200, -18.5, 1.4, 26), (217.-200, -25.5, .9, 12), (-10., -14.5, 1.2, 16)], 5, clear=((-24, -10, 1.7), (24, -22, 1.7)))
@@ -133,7 +135,7 @@ def build():
     y.top("counter", q, 1.15, [1.9, .5, .7], .90)
     y.top("counter-under", q+spin(1.15) @ np.array([0, .12, 0]), 1.15, [1.8, .22, .42], .40)
     y.goods("books", dict(on="counter"), "for sale", ITEMS["books"]+ITEMS["charts"][:1], "old mission books, ink, a pen, a candle", "full")
-    y.goods("more", dict(on="counter-under"), "stores", ITEMS["volumes"], "what he has not priced yet", "some")
+    y.goods("more", dict(on="counter-under"), "stores", ITEMS["volumes"], "what he has not priced yet", "full")
     y.store("jar", "tall jar", (float(t[0])+2.2, float(t[1])+.9), 0., "lamp oil")
     y.store("jar2", "tall jar", (float(t[0])+2.75, float(t[1])+1.05), .8, "drinking water")
     y.store("jar3", "tall jar", (float(t[0])+2.45, float(t[1])+1.5), 2., "ink stock")
@@ -273,7 +275,7 @@ def tower_room():
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
     lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
     r.goods("high-books", dict(on="high.tier0"), "household", ITEMS["books"]+ITEMS["curios"][:2], "books he will not sell, a shell and a candle end", "full")
-    r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "some")
+    r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "full")
     r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.left = [dict(id="floor", at="zone:A", why="a guest who comes in wet stands here and is turned back")]
@@ -282,7 +284,7 @@ def tower_room():
     return r
 
 
-def lots(r, shelf, kinds, why, goods="household", skip=(), books=.62):
+def lots(r, shelf, kinds, why, goods="household", skip=(), books=.88):
     """The bays of a round shelf: most hold old books corded together, which are part of the shelf, with something loose beside them; the rest hold only loose things,
     one kind to a board."""
     g = np.random.default_rng(len(shelf)*7+len(r.reserves))
@@ -319,7 +321,7 @@ def bell_room():
         for j in range(k):
             m.add(flat_book(P, i*7+j), (x+.012*j, y-.01*j, .034+.062*j), a+.25*j)
     r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
-    r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "some")
+    r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "full")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
     m.add(F.strings(P, 4, .5, .6, 6, "bell"), (.75, -1.0, 2.35), .5)
@@ -377,6 +379,8 @@ def rider_room():
     r.add(F.bench(P, 1.7, .46, .40, 4), spin(-.62) @ np.array([3.3, 0, 0]), -.62-TAU/4, id="bench1")
     r.add(F.bench(P, 1.7, .46, .40, 7), spin(1.62) @ np.array([1.75, 0, 0]), 1.62-TAU/4, id="bench2")
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
+    r.stores(P, 3.20, 3.70, 2, 5)
+    r.stores(P, -.34, 3.72, 5, 4)
     r.add(L_.trestle(P, 2.7, .62, 34), spin(2.02) @ np.array([2.95, 0, 0]), 2.02-TAU/4+.12)
     r.reserves.append(dict(role="top", id="paint-table", position=r3([*(spin(2.02) @ np.array([2.95, 0, 0])+spin(2.02-TAU/4) @ np.array([-.85, .05, 0]))[:2], .74, 2.02-TAU/4+.12]), extent=[.7, .5, .7], built=True, top=0.))
     for i, k in enumerate(("red", "teal")):

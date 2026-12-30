@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -235,8 +235,8 @@
    "role": "store",
    "id": "jar-spot",
    "position": [
-    1.11,
-    2.076,
+    0.77,
+    1.441,
     0.0,
     2.651
    ],
@@ -362,7 +362,7 @@
    "slot": "reed-home/in",
    "position": [
     0.0,
-    -142.75,
+    -2.039,
     0.0
    ],
    "yaw": -0.0,
@@ -371,10 +371,10 @@
   }
  ],
  "cost": {
-  "triangles": 30657,
-  "draws": 5,
+  "triangles": 33090,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 40
+  "solids": 53
  }
 }

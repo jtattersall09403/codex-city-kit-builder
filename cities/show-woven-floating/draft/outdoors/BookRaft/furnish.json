@@ -1,7 +1,7 @@
 {"room": "BookRaft", "kind": "store", "whose": "the scholar of the first tower", "about": "a scholar sells books that he has finished with", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "books", "role": "goods", "put": {"on": "counter"}, "goods": "for sale", "owner": "the scholar of the first tower", "amount": "full", "items": ["Skyrim.esm:01ACB9", "Skyrim.esm:04C3C6", "Skyrim.esm:04C3C8", "King of the Murkmire.esp:0F26BF", "Skyrim.esm:0B9BE0", "King of the Murkmire.esp:0F26BF"], "why": "old mission books, ink, a pen, a candle"},
-  {"id": "more", "role": "goods", "put": {"on": "counter-under"}, "goods": "stores", "owner": "the scholar of the first tower", "amount": "some", "items": ["Skyrim.esm:01ACB9", "King of the Murkmire.esp:0F26BF"], "why": "what he has not priced yet"},
+  {"id": "more", "role": "goods", "put": {"on": "counter-under"}, "goods": "stores", "owner": "the scholar of the first tower", "amount": "full", "items": ["Skyrim.esm:01ACB9", "King of the Murkmire.esp:0F26BF"], "why": "what he has not priced yet"},
   {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar-spot"}, "why": "lamp oil", "pose": [-0.3, 2.02, -0.0, 3.1416], "form": "ware:OilJar"},
   {"id": "jar2", "piece": "tall jar", "role": "store", "put": {"fills": "jar2-spot"}, "why": "drinking water", "pose": [1.21, 2.05, -0.0, 3.9416], "form": "ware:OilJar"},
   {"id": "jar3", "piece": "tall jar", "role": "store", "put": {"fills": "jar3-spot"}, "why": "ink stock", "pose": [-0.89, 2.02, -0.0, 5.1416], "form": "ware:OilJar"}

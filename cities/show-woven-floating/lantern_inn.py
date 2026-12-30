@@ -82,10 +82,12 @@ def build():
     # the raft's edge and the water about it
     for i, (x, y, a) in enumerate(((-4.6, -4.9, .3), (-5.4, -4.0, 1.2), (3.0, -6.2, 2.0), (6.3, -1.0, .6))):
         sc.put("JarsTied", jars(P) if i == 0 else None, (x, y, RAFT), a, "three jars roped together")
+    for i, (p, a) in enumerate((((2.0, -5.7, RAFT), 0.), ((-5.6, 2.6, RAFT), 1.2))):
+        sc.put("StoresRaft", L_.cluster(P, 14, 5) if i == 0 else None, p, a, "stores by the inn's door")
     sc.put("HideRack", L_.scraped(P, .95, 1.35, 3, (.80, .50, .26)), (-2.35, -5.05, RAFT), .18, "a new hide for the lantern, stretched to dry")
     for i, (x, y) in enumerate(((3.9, -6.0), (-6.3, -2.6), (-1.55, -6.9))):
         sc.put("RopeCoil", coil(P) if i == 0 else None, (x, y, RAFT), i*1.1, "mooring line, coiled down")
-    sc.stand([(415.8-400, 20.4, 1.2, 24), (423.-400, 14.6, 1.4, 26), (420.-400, 21.5, 1.3, 20), (-7.4, -9.0, 1.1, 18), (5.7, -10.6, .8, 10), (-13.4, -14.4, 1.4, 22), (17.4, -12.0, 1.5, 24), (3.2, -17.6, .7, 10), (-5.2, -19.0, .8, 10)], 5, clear=((17, 16, 1.6), (0, -14, 1.3), (12.6, -14.6, 1.6)))
+    sc.stand([(415.8-400, 20.4, 1.2, 24), (423.-400, 14.6, 1.4, 26), (420.-400, 21.5, 1.3, 20), (-7.4, -9.0, 1.1, 18), (-13.4, -14.4, 1.4, 22), (17.4, -12.0, 1.5, 24)], 5, clear=((17, 16, 1.6), (0, -14, 1.3), (12.6, -14.6, 1.6)))
     sc.drift([(12.4, 12.4, .3), (9.0, 9.2, 1.7), (-6.2, -8.0, .9), (3.4, -8.4, 2.4), (15.2, 9.6, .4), (-4.6, -15.0, 2.), (14.6, -9.4, 1.)], P, 3)
     sc.frame(((17, 16), (-1, -3)), n=18)
     sc.far(islets(14, 42, 62, 7, keep=((-TAU/4, .5),)), 7, trees=3.8)
@@ -243,15 +245,18 @@ def lantern_room():
     for i, (q, d) in enumerate(((.12, 2.55), (.30, 3.05), (.62, 3.15), (2.30, 1.62), (2.80, 1.55))):
         m.add(L_.drum(P, .20, .36, i), W.spin(q)*d, q)
     m.add(L_.rolls(P, 3, 1.1, .09, 3, "mat"), W.spin(-.52)*3.75, -.52-TAU/4)
+    r.stores(P, .02, 4.02, 3, 5)
+    r.stores(P, 4.80, 3.95, 6, 5)
+    r.stores(P, 1.12, 4.05, 8, 4)
     r.litter(P, 150, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 4.1*math.sqrt(g.uniform(.12, 1))), 6, .4)
     k_, S = F.counter(P, 1.9, .58, .90, 6)
     r.add((k_, S), spin(4.08) @ np.array([3.25, 0, 0]), 4.08-TAU/4, id="counter")
     for i, (q, d) in enumerate(((.55, 2.35), (2.55, 2.05))):
         r.add(F.low_table(P, w=.92, h=.36, seed=i, round=True), spin(q) @ np.array([d, 0, 0]), 0., id=f"table{i+1}")
     r.goods("on-counter", dict(on="counter"), "for sale", ITEMS["inn"], "bowls of turtle soup, flat bread, a jug of rice wine", "full")
-    r.goods("under-counter", dict(on="counter.under"), "stores", ITEMS["dry"], "rice, dried fish and what she cooks with", "some")
-    r.goods("table1-top", dict(on="table1"), "kitchen", ITEMS["supper"], "somebody's supper: a fish and a cup", "some")
-    r.goods("table2-top", dict(on="table2"), "papers", ITEMS["charts"], "a pilot's charts of the fork, a book of soundings", "some")
+    r.goods("under-counter", dict(on="counter.under"), "stores", ITEMS["dry"], "rice, dried fish and what she cooks with", "full")
+    r.goods("table1-top", dict(on="table1"), "kitchen", ITEMS["supper"], "somebody's supper: a fish and a cup", "full")
+    r.goods("table2-top", dict(on="table2"), "papers", ITEMS["charts"], "a pilot's charts of the fork, a book of soundings", "full")
     r.stand("store1", "murk jar", .98, "water for guests", 4.5, keep=[(0, 0, 1.4)], inner=2.2)
     for i, (n, q, why) in enumerate((("tall jar", 4.02, "lamp oil"), ("wide jar", 4.22, "rice wine"), ("tied sack", 4.42, "rice"), ("small lidded basket", 4.63, "blankets"))):
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
@@ -305,6 +310,8 @@ def hull_store():
         works.pole(m, (-3.2+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), .028, P.wood, seed=i, sides=6, col=.5)
         if i % 2:
             craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
+    m.add(L_.cluster(P, 4, 6), (-3.50, -1.40, 0), math.pi)
+    m.add(L_.cluster(P, 9, 5), (1.55, -1.62, 0), math.pi)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):

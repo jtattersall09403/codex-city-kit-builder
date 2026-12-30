@@ -199,7 +199,7 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         for i in range(len(e)-1):                           # the rolls of its edge bear a foot too, in two steps
             for d0, d1, z in ((-.05, .24, DECK+.12), (.20, .44, .36)):
                 m.hull(np.array([V(*(e[j]+n_[j]*(d+(.35*lift[j] if d > 0 else 0)))[:2], h) for j in (i, i+1) for d in (d0, d1) for h in (z+(.9*min(lift[j], .5)), -.3)]))
-    return m
+    return tide(m, P)
 
 
 def _smooth(P, n=4):
@@ -287,7 +287,7 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
     for q in collide.convex_parts(shape):
         r = np.array(q.exterior.coords)[:-1]
         m.hull(np.array([*[V(*p[:2], RAFT) for p in r], *[V(*p[:2], -.15) for p in r]]))
-    return m
+    return tide(m, P) if P.fibre.mat in m.parts else m
 
 
 def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=True):
@@ -358,6 +358,12 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3):
     low = [p-Z*.22 for p in c]
     m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]*2))) for p in low[::-1]], .2)
     m.solid((0, 0, .05), (l+.4, w+.4, .40))
+    return m
+
+
+def tide(m, P, z=.24, k=(.40, .46, .30)):
+    """Reed that sits in water is dark and green to a hand over it: every part of the fibre sheet below z, eased."""
+    m.parts[P.fibre.mat] = [(p, uv, np.asarray(c, float)*(1-(1-np.array(k))*np.clip((z+.05*np.sin(p[..., :1]*3+p[..., 1:2]*2)-p[..., 2:3])/.16, 0, 1)), n) for p, uv, c, n in m.parts[P.fibre.mat]]
     return m
 
 

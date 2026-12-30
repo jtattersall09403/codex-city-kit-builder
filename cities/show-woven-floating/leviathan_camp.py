@@ -83,7 +83,7 @@ def build():
     X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-6.4, 10.6, ny+1))
     e = np.clip(np.minimum(np.minimum(X+17.5, 12.5-X), np.minimum(Y+6.4, 10.6-Y))/2.2, 0, 1)*np.clip(1.35-np.hypot((X+2.5)/15, (Y-2)/8.5), 0, .35)/.35
     rough = .022*np.sin(X*5.1+Y*1.3)*np.sin(Y*4.3-X*.7)+.014*np.sin(X*11+2*Y)*np.sin(9*Y)
-    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.030*e-.07*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.092, .088, .082])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
+    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.060*e-.16*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.092, .088, .082])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
@@ -91,6 +91,7 @@ def build():
         p = near+spin(look) @ np.array([x, y, 0])
         sc.put("LooseBones", loose_bones(P) if i == 0 else None, p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])], a, "gnawed bones trodden into the mud")
     p = near+spin(look) @ np.array([-.4, 3.1, 0])
+    sc.put("StoresCamp", L_.cluster(P, 8, 5), p*[1, 1, 0]+[*(spin(look) @ np.array([.2, 1.7, 0]))[:2], g_(sc, *p[:2])], look+TAU/4, "pots and baskets by the door")
     sc.put("SmallHide", L_.scraped(P, 1.15, 1.6, 2, (.62, .44, .30)), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.03], look+TAU/4+.3, "a hide laced in a frame to dry")
     p = near+spin(look) @ np.array([.9, 2.6, 0])
     sc.put("CreelCamp", F.creel(P, 1.0, .34, 4), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.02], 0., "an eel trap")
@@ -177,10 +178,10 @@ def build():
 
 def loose_bones(P):
     m, g = mesh.Mesh(), np.random.default_rng(3)
-    for i in range(9):
+    for i in range(7):
         p, d = np.array([*g.normal(0, .55, 2), .02]), W.spin(g.uniform(0, TAU))*g.uniform(.10, .30)+Z*g.uniform(-.03, .05)
         k = g.uniform(.018, .036)
-        cover.bundle(m, [p-d, p-d*.8, p, p+d*.8, p+d], [k*1.7, k, k*.85, k, k*1.6], P.skin, tie=2, sides=6, row="bone", col=np.array((.92, .86, .72))*g.uniform(.6, 1.05), rope=0, pinch=.97)
+        cover.bundle(m, [p-d, p-d*.8, p, p+d*.8, p+d], [k*1.7, k, k*.85, k, k*1.6], P.skin, tie=2, sides=6, row="bone", col=np.array((.66, .56, .42))*g.uniform(.45, 1.05), rope=0, pinch=.97)
     return m
 
 
@@ -362,6 +363,8 @@ def rib_hall():
     m.add(L_.scraped(P, .85, 1.2, 5), *(lambda q: (q[0], q[1]))(at(.555, 1, .30)))
     m.add(L_.rolls(P, 4, 1.2, .10, 8), *at(.955, -1, .52))
     r.smoke("hearth-smoke", path.at(.55)[0]+Z*.9)
+    m.add(L_.cluster(P, 3, 4), *at(.115, 1, .42))
+    m.add(L_.cluster(P, 7, 4), *at(.90, 1, .40))
     r.litter(P, 330, lambda g: (lambda u, k: tuple((path.at(u)[0]+path.at(u)[2]*path.at(u)[3]*k)[:2]))(g.uniform(.03, .97), g.uniform(-.9, .9)), 6, .38)
     for u, o in ((.355, .55), (.795, .62)):
         p, f, l, w, h = path.at(u)
@@ -389,10 +392,10 @@ def rib_hall():
                 F.haunch(m, P, a-Z*.2, .5, .7*j, g)
     r.day("smoke-hole", path.at(.55)[0]+Z*3.3, 5., .8, what="the day in the smoke hole")
     r.goods("wares", dict(on="counter"), "for sale", ITEMS["salve"], "black grease that hides a hunter's smell, poisons, and the herbs for both", "full", owner="the herb-wife")
-    r.goods("wares2", dict(on="counter.under"), "stores", ITEMS["hides"][:2]+ITEMS["hunt"][:2], "pelts she has taken in trade", "some", owner="the herb-wife")
+    r.goods("wares2", dict(on="counter.under"), "stores", ITEMS["hides"][:2]+ITEMS["hunt"][:2], "pelts she has taken in trade", "full", owner="the herb-wife")
     r.goods("skins", dict(on="skinning"), "tools", ITEMS["hunt"], "a knife, claws and tusks sorted by size", "full")
-    r.goods("shelf0", dict(on="shelf.tier0"), "household", ITEMS["bowls"], "bowls and a drum of oil", "some")
-    r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["curios"], "a skull that nobody will explain", "some")
+    r.goods("shelf0", dict(on="shelf.tier0"), "household", ITEMS["bowls"], "bowls and a drum of oil", "full")
+    r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["curios"], "a skull that nobody will explain", "full")
     for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("tall jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
         p, f, l, w, h = path.at(u)
         r.by_wall(f"store{i+1}", n, math.atan2(l[1]*s, l[0]*s), why, start=p[:2], skip=.8)
@@ -421,6 +424,7 @@ def hut_room():
     m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
     L_.on_wall(m, P, T, 2.42, 1.35, .55, .70, (.44, .30, .20), 3)
     r.smoke("pot-smoke", (0, .25, .42))
+    r.stores(P, 1.98, 1.66, 2, 4)
     r.litter(P, 170, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.95*math.sqrt(g.uniform(.05, 1))), 6, .42)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["meat"], "a joint, a knife and a claw they are carving", "few")
     r.by_wall("sack", "tied sack", TAU/4, "salt for the hides", skip=.7)

@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.13,
-   0.115,
-   0.095
+   0.085,
+   0.076,
+   0.064
   ],
   "down": [
-   0.1,
-   0.09,
-   0.075
+   0.065,
+   0.058,
+   0.05
   ],
   "sides": [
-   0.12,
-   0.105,
-   0.085
+   0.078,
+   0.069,
+   0.058
   ]
  },
  "built": {
@@ -332,10 +332,10 @@
    "role": "store",
    "id": "store1-spot",
    "position": [
-    2.158,
-    3.217,
+    2.468,
+    2.986,
     0.0,
-    2.551
+    2.451
    ],
    "extent": [
     0.312,
@@ -444,10 +444,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    3.583,
-    -0.072,
+    3.156,
+    -0.221,
     0.0,
-    1.551
+    1.501
    ],
    "extent": [
     0.904,
@@ -603,7 +603,7 @@
    "slot": "lantern/in",
    "position": [
     0.0,
-    -315.0,
+    -4.5,
     0.0
    ],
    "yaw": -0.0,
@@ -616,9 +616,9 @@
    "type": "DOOR",
    "slot": "inn-hatch",
    "position": [
-    -108.5,
-    -164.5,
-    4.2
+    -1.55,
+    -2.35,
+    0.06
    ],
    "yaw": -2.4708,
    "scale": 1.0,
@@ -626,10 +626,10 @@
   }
  ],
  "cost": {
-  "triangles": 49024,
-  "draws": 7,
+  "triangles": 54509,
+  "draws": 8,
   "placed": 3,
   "models": 2,
-  "solids": 134
+  "solids": 160
  }
 }
