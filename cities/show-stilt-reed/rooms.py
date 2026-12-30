@@ -296,7 +296,7 @@ def SkullRoom():
         r.reserve(f"s-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA), (-.75, 1.62, 0), 0, (2.1, .95, .5))
     r.built("table", "top", "TableNaga", lambda: gear.table(1.3, .7, .72, NAGA, "bone"), (-.6, -1.45, 0), math.pi, (1.3, .7, .72))
-    r.built("seat", "seat", "SeatBone", lambda: bone.stool(), (-.55, -.62, 0), 0, (.5, .5, .44))
+    r.built("seat", "seat", "SeatBone", lambda: bone.stool(), (-.55, -.62, 0), 1.25, (.5, .5, .44))
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (.30, .38, 0), 0, (.95, .85, .5))
     r.built("trophy", "wall", "TrophyIn", lambda: bone.trophies(1.7, 2.0, 8, NAGA), (1.0, 0, 0), -math.pi/2, (1.7, .3, 2.2))
     r.held("chest", "small chest", "container", dict(fills="s-1"), "what was taken this season", contents="valuables", lock=3, owner="the band's leader", must=True)

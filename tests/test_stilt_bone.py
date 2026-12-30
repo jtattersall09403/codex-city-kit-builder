@@ -158,3 +158,13 @@ def test_roots_hold_to_the_roof_as_its_mesh_has_it():
         bone.rootmat(m, (x, y), bone.claydome, .25, 9, 7)
         q = faces(m)[0].reshape(-1, 3)
         assert max(abs(bone.claydome(a, b)-c) for a, b, c in q) < .012
+
+
+def test_an_inner_skin_cut_for_fewer_openings_has_a_wall_behind_the_others():
+    def area(cut):
+        m = Mesh()
+        bone._shell(m, 6.1, 2.7, 2.2, 60, 30, cut=cut)          # a head of a size no scene has
+        P, _ = sound(m)
+        return .5*np.linalg.norm(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]), axis=1).sum()
+    every, some, none = area((0, 1, 2, 3, 4)), area((0, 1, 3)), area(())
+    assert every < some < none

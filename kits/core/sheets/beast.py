@@ -213,16 +213,24 @@ def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6):
         f = N(q, lo, hi, b, st)
         gy, gx = np.gradient(f)
         return np.clip(1.25-np.abs(f)/(np.hypot(gx, gy)*thin*px+1e-6), 0, 1)
-    vein = lines(4, 1.2, 9, .0042)*ease(N(5, 1, 6, 1.2), -.3, .8)+.65*lines(14, 3, 22, .0022)*ease(N(15, 1.5, 8, 1.2), -.1, .9)
+    vein = lines(4, 1.2, 9, .0060)*ease(N(5, 1, 6, 1.2), -.3, .8)+.75*lines(14, 3, 22, .0036)*ease(N(15, 1.5, 8, 1.2), -.1, .9)
     vein = np.clip(vein, 0, 1)
-    crease = lines(6, 1.6, 12, .0030, 1.3, .35)*ease(N(16, 1.5, 9, 1.2), .0, 1.)          # long ones, all much one way
-    pull = N(17, 6, 90, 1.1, .12)                                                       # and the skin drawn between them
-    c = lin(base)*(1+.12*broad+.06*mid+.05*fine+.05*pull)[..., None]
+    # it lies as leather lies: broad cushions between sharp folds that cross one another, lit on one lip and dark on the other
+    wx, wy = (.014*px*N(q, 2, 20, 1.4) for q in (20, 21))
+    Y, X = np.mgrid[:h, :w]
+    warp = lambda a: a[(Y+wy).astype(int).clip(0, h-1), (X+wx).astype(int) % w]
+    bill = lambda q, lo, hi, b, st: 1-np.minimum(1, np.abs(warp(N(q, lo, hi, b, st)))/1.1)**.62
+    fold = bill(6, 1.5, 5, 1.4, .6)*ease(N(16, .6, 3, 1.2), -.6, .8)+.55*bill(17, 4, 13, 1.3, 1.4)*ease(N(18, .7, 4, 1.2), -.4, .9)
+    from .field import blur
+    soft = blur(fold.astype('f4'), px*.004)
+    lip = soft-np.roll(soft, (round(px*.009), round(px*.006)), (0, 1))
+    crease = np.clip(soft-.62, 0, 1)*1.1
+    c = lin(base)*(1+.12*broad+.06*mid+.05*fine)[..., None]*(1+np.clip(1.15*lip, -.42, .42))[..., None]
     c = mix(c, lin(blood)*(1+.20*mid)[..., None], .62*ease(broad+.45*mid, .0, 2.3))
     c = mix(c, lin(base)*np.array([1.30, 1.42, 1.5], 'f4'), .55*ease(-broad+.4*mid, .5, 1.9))
     c = mix(c, lin(base)*np.array([.34, .20, .15], 'f4'), .58*vein+.50*crease)
     c = c*(1-.40*ease(N(7, 14, 60, .5), 2.0, 2.8))[..., None]
-    z = .0006*mid+.0011*pull+.0010*vein-.0022*crease+.0004*fine+.0035*broad
+    z = .0006*mid+.0013*vein-.0050*soft+.0004*fine+.0035*broad
     return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)
 
 

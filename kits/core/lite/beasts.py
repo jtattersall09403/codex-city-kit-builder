@@ -325,16 +325,17 @@ def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=
     return [np.array(q).reshape(-1, 3) for q in H], [np.array(q).reshape(-1, 3) for q in W]
 
 
-def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, rings=12, col=1., seed=0):
+def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, rings=12, col=1., seed=0, ridge=.07):
     """A horn with its rings of growth standing out, dark at the root and rubbed pale at the point, bent upward by `rise` of its length. p: its root; way: the straight to its point,
-    in metres. snap: broken at two thirds. 2 x sides x rings triangles."""
+    in metres. snap: broken at two thirds. ridge: how far its rings stand out, as a share of its radius. 2 x sides x rings triangles."""
     t = np.linspace(0, .62 if snap else 1., rings)
     way, odd = np.asarray(way, float), np.arange(rings) % 2
     w = craft.unit(way)
     x = craft.unit(np.cross(w, (.1, 1, .2)))
     y = np.cross(w, x)
     C = np.asarray(p, float)+way*t[:, None]+(np.array([0, 0, 1.])-w*w[2])*(long*rise*t**2)[:, None]
-    R = r*(1-t)**.8*np.where(odd, 1.07, .93)*(1+.12*np.exp(-t/.08))+.004
+    ridge = ridge*np.interp(t, [0, .55, 1.], [1., .8, .1])*np.random.default_rng(abs(int(seed))+3).uniform(.6, 1.3, rings)          # worn smooth towards the point
+    R = r*(1-t)**.8*np.where(odd, 1+ridge, 1-ridge)*(1+.12*np.exp(-t/.08))+.004
     A = np.linspace(0, 2*np.pi, sides+1)
     G = C[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*y)
     c = np.stack([np.interp(t, [0, .15, .7, 1], q) for q in ((.42, .62, .85, 1.), (.36, .55, .78, .95), (.28, .46, .68, .86))], -1)*np.where(odd, 1., .62)[:, None]*np.asarray(col, float)
@@ -520,8 +521,8 @@ def stool(m, r, high, tris, stock, row='bone', seed=0, col=1.):
         drum = np.hypot(q[..., 0], q[..., 1])-(.62+.40*np.clip((z-.45)/.5, 0, 1.1)**2+.22*np.clip((.35-z)/.35, 0, 1)**2)*(1+.03*np.sin(3*a+ph[0])+.025*np.sin(8*a+ph[1]))
         drum = np.maximum(drum, q[..., 2]-H*.985)
         d = any_of(drum, capsules(q, arm, .22), soft=.30)
-        d = np.maximum(d, -(np.linalg.norm((q-np.array([0, 0, H+1.10])), axis=-1)-1.30))          # the seat
-        e = np.hypot(q[..., 0]*1.15, (q[..., 2]-H*.30)/1.25)-(.20+.14*np.clip(np.abs(q[..., 1])-.25, 0, 1))          # the hole, wide at its mouths
+        d = np.maximum(d, -(np.linalg.norm((q-np.array([0, 0, H+.92])), axis=-1)-1.20))          # the seat
+        e = np.hypot(q[..., 0]*1.1, (q[..., 2]-H*.33)/1.25)-(.25+.22*np.clip(np.abs(q[..., 1])-.25, 0, 1))          # the hole, wide at its mouths
         d = -any_of(-d, e, soft=.10)
         for x, y in ((.80, .1), (-.78, -.15)):
             d = np.maximum(d, -(np.linalg.norm((q-np.array([x, y, H*.52]))*[1., .9, .8], axis=-1)-.20))

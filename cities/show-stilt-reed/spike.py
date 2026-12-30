@@ -155,7 +155,7 @@ def naga(s, g):
             s.put(f"HideW{i}", lambda i=i: bone.hidewall(2.76, 3.0, .25, "scraped", i+5), (RIBS-3.95, y+2.76, z0), -math.pi/2, f"hide wall west {i}")
     for key, make, x, y, a, what in (
             ("FireNaga", lambda: gear.hearth(1.6, 1.3, NAGA, seed=7), RIBS, 1.6, 0, "the band's fire"),
-            ("SeatYard", lambda: bone.stool(sides=18), RIBS-1.7, 2.6, 1, "a joint to sit on"),
+            ("SeatYard", lambda: bone.stool(sides=9), RIBS-1.7, 2.6, 1, "a joint to sit on"),
             ("SeatYard", None, RIBS+1.8, .7, 3, "a joint to sit on, east"),
             ("SeatYard", None, RIBS-1.6, .3, 5, "a joint to sit on, west"),
             ("Sling", lambda: gear.slingbed(2.05, .9, NAGA), RIBS+2.8, -3.2, math.pi/2, "a sling bed"),

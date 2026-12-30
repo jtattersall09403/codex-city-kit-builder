@@ -91,7 +91,7 @@ def paint(n=2048):
     cut = {k: (round(a*n), round(b*n)) for k, (a, b) in ROWS.items()}
     i, j = cut["head"]
     h, px = j-i, n/LONG
-    c, z, sh = beast.old_bone((h, n), px, seed=5, grain=.8, wrap=False, cracks=10)
+    c, z, sh = beast.old_bone((h, n), px, seed=5, grain=.35, wrap=False, cracks=10)
     s = np.broadcast_to((np.arange(n)+.5)/n, (h, n))
     u = np.broadcast_to(((np.arange(h)+.5)/h*WRAP)[:, None], (h, n))
     at = lambda s_, u_: (s_*n, u_/WRAP*h)
@@ -108,6 +108,7 @@ def paint(n=2048):
     dark = .85*fc+.60*fs+.22*(l1+l2)
     # foramina: a row over the roots, more about the nose, a few by the eye
     pits = [(q+g.normal(0, .010), g.normal(.845, .028), g.uniform(.009, .026)) for q in np.linspace(.46, .97, 34)]+[(g.uniform(.76, .97), g.uniform(.30, .92), g.uniform(.007, .019)) for _ in range(60)]+[(g.uniform(.40, .62), g.uniform(.84, .97), g.uniform(.006, .015)) for _ in range(26)]+[(g.uniform(.03, .45), g.uniform(.08, .95), g.uniform(.006, .015)) for _ in range(40)]
+    pits += [(g.uniform(.02, .985), g.uniform(.03, 1.10), g.uniform(.0035, .0085)) for _ in range(900)]+[(g.normal(q, .022), g.normal(r, .03), g.uniform(.005, .014)) for q, r in ((.42, .90), (.60, .80), (.74, .72), (.93, .60), (.95, .85), (.30, .80), (.14, .50), (.66, .92), (.82, .88)) for _ in range(16)]          # and it is worm-eaten all over, here and there in crowds
     for q, r, a in pits:
         x, y = at(q, r)
         k = int(a*px*3.2)+3
@@ -123,8 +124,8 @@ def paint(n=2048):
     N = lambda i_, lo, hi, b, st: field.noise(700+i_, lo, hi, b, stretch=st, shape=(n, n))[:h]
     up = N(1, 30, 420, .8, 9.)
     face = np.interp(u, [.66, .80, 1.0], [0, 1, .5])*np.interp(s, [.38, .56, .97], [0, 1, 1])
-    z += .0019*up*face
-    dark += .09*ease(-up, .3, 1.6)*face
+    z += .0009*up*face
+    dark += .04*ease(-up, .3, 1.6)*face
     broad = N(2, 3, 26, 1.1, 1.)
     rt = roots(s)
     gum = np.interp(u, [.90, .985, 1.04, WRAP], [0, .55, 1., 1.])*np.interp(s, [.37, .54], [.35, 1])
@@ -135,15 +136,20 @@ def paint(n=2048):
     c = mix(c, c*np.array([.66, .42, .24], 'f4'), np.clip(.95*gum+.75*rim+.35*np.interp(u, [.62, .95], [0, 1])*ease(broad, -.2, 1.3), 0, 1))
     runs = N(3, 10, 260, .9, .12)          # rain has run down it
     run = ease(runs, .4, 1.8)*np.interp(u, [.1, .4, .9], [.3, 1, .6])
-    c = mix(c, c*np.array([.58, .52, .42], 'f4'), .55*run)
+    c = mix(c, c*np.array([.58, .52, .42], 'f4'), .34*run)
     for o in HOLES:
         r = ring(s, u, o)
         dark = np.maximum(dark, .92*ease(r, 1.07, .92))
         dark += .30*bell(r-1.06, .14)+.18*bell(r-1.9, .35)*ease(broad, -.4, 1.)
         rad = np.sin(np.arctan2((u-o[1])/o[4], (s-o[0])/o[3])*46+3*broad)
-        z += .0028*rad*bell(r-1.55, .35)
-    moss = ease(broad+.7*N(4, 14, 160, 1., 1.), .8, 2.1)*np.clip(.25+.8*np.interp(u, [0, .25, .7, 1.], [.9, .35, .25, .9]), 0, 1)
-    c = mix(c, np.array([.085, .105, .038], 'f4')*(1+.3*up)[..., None], .62*moss)
+        z += .0012*rad*bell(r-1.55, .35)
+    crust = ease(N(5, 24, 260, .7, 1.)+.5*broad, .1, 1.5)*np.interp(u, [.80, .93, 1.05], [0, 1., 1.])*np.interp(s, [.02, .30], [.4, 1.])          # what the bog left along its edge
+    z += .0060*crust
+    c = mix(c, np.array([.12, .085, .045], 'f4')*(1+.35*up)[..., None], .62*crust)
+    leaf = N(6, 40, 420, .5, 1.)
+    moss = ease(broad+.8*N(4, 14, 160, 1., 1.), .55, 1.7)*np.clip(.25+.8*np.interp(u, [0, .25, .7, 1.], [.9, .35, .25, .9]), 0, 1)
+    c = mix(c, np.array([.085, .105, .038], 'f4')*(1+.45*leaf)[..., None], .80*moss)
+    z += .0035*moss*leaf
     f = forms(s, u)
     high = field.blur(np.tile(f, (2, 1)).astype('f4'), 34)[:h]
     c = c*(1+np.clip((f-high)*4.5, -.38, .30))[..., None]          # hollows keep their dirt, ridges bleach
@@ -170,3 +176,14 @@ def row(r):
     """The strip of `old` that goes once round a bone of this radius, out and back."""
     half = math.pi*r
     return "old" if half > .8 else "third" if half > .30 else "fifth" if half > .14 else "tenth"
+
+
+def lit():
+    """Scraped hide sewn of many pieces, with a lamp behind it: what the band closed the sockets with."""
+    from sheets import hide
+    return hide.panels(hide.Hide(base=(176, 128, 84), dark=(84, 46, 28), veins=.7, smoke=.45, lamp=(255, 142, 52), seed=23, sewn=3), (None,)*6, 1024)
+
+
+stock.PAINT["SrLit"] = (lit, 2.)
+stock.LOOKS["SrLit"] = dict(gloss=20, spec=.15, glow=.85)
+stock.mesh.TILE["SrLit"] = 2.
