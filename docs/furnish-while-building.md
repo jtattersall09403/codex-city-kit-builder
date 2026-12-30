@@ -164,6 +164,12 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 Check every candidate before drawing a random subset. Compare the two horizontal spans in both orientations with the clear top and the third span with the underside of the next shelf. A deep bowl and a narrow beaker can share a word in the catalogue. Use their measured ids when packing a narrow press. Then check the selected group together on the placed piece. A top that takes each item separately can still be too small for the group.
 
+### A clear board in a full press
+
+Use `held.json` for everyday things. For a particular volume or blade try `python kits/core/furnish/measures.py spell tome --kind book` or `python kits/core/furnish/measures.py dagger --kind weapon`. The loose categories accepted for `items` are weapon, armour, book, loose, ingredient and food or potion. Read the kind as well as the name. A book-shaped door stays a door.
+
+A press with a solid mass of ruined stock can still have a usable board. Omit that course of scenery. Take the clear width between the uprights, the depth from the back panel to the inside of the bevel, and the headroom from the board to the underside of the next one. Enter just that rectangle in `tops` at its actual offset from the model origin. Try all three dimensions of each volume against the opening. For several volumes that must all be present, add their widths with a gap for a finger between them. Check the standing place on the open side after turning the press.
+
 ## A piece you make
 
 A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.
