@@ -4,6 +4,7 @@
  "title": "In the leviathan's head",
  "turn": 0,
  "about": "The brain-case of a leviathan, floored with planks. The leader of the band sleeps where the beast thought.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the band's leader"
@@ -334,12 +335,12 @@
  "bounds": {
   "lo": [
    -3.613,
-   -3.09,
+   -2.858,
    -0.4
   ],
   "hi": [
    4.872,
-   3.109,
+   2.862,
    3.484
   ]
  },
@@ -354,7 +355,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: InSkull"
@@ -369,7 +370,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: InSkullFloor"
@@ -380,11 +381,11 @@
    "type": "DOOR",
    "slot": "spike/skull",
    "position": [
-    -244.16,
+    -3.488,
     0.0,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: the leaf of spike/skull"
@@ -395,11 +396,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -52.5,
-    113.4,
+    -0.75,
+    1.62,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: bed"
@@ -410,11 +411,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -42.0,
-    -101.5,
+    -0.6,
+    -1.45,
     0.0
    ],
-   "yaw": -3.141593,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: table"
@@ -425,11 +426,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -38.5,
-    -43.4,
+    -0.55,
+    -0.62,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: seat"
@@ -440,11 +441,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    21.0,
-    26.6,
+    0.3,
+    0.38,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: fire"
@@ -455,11 +456,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    70.0,
+    1.0,
     0.0,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
    "what": "SkullRoom: trophy"

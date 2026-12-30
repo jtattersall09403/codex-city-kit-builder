@@ -4,6 +4,7 @@
  "title": "A warehouse of the arcade",
  "turn": 0,
  "about": "Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the factor"
@@ -128,6 +129,24 @@
  "walls": [],
  "lights": [
   {
+   "kind": "daylight",
+   "id": "fanlight",
+   "at": [
+    0,
+    -3.6,
+    2.35
+   ],
+   "radius": 6.0,
+   "strength": 1.1,
+   "colour": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "shadow": false,
+   "fixture": "the gap over the quay door"
+  },
+  {
    "kind": "glow",
    "id": "arch",
    "at": [
@@ -235,19 +254,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.21,
-   0.1932,
-   0.168
+   0.57,
+   0.475,
+   0.39899999999999997
   ],
   "down": [
-   0.105,
-   0.0966,
-   0.084
+   0.285,
+   0.2375,
+   0.19949999999999998
   ],
   "sides": [
-   0.1575,
-   0.1449,
-   0.126
+   0.42749999999999994,
+   0.35624999999999996,
+   0.29924999999999996
   ]
  },
  "water": -1.2,
@@ -280,7 +299,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: InVault"
@@ -291,11 +310,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -99.4,
-    15.4,
-    -294.0
+    -1.42,
+    0.22,
+    -4.2
    ],
-   "yaw": -1.570796,
+   "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: StairVault"
@@ -307,10 +326,10 @@
    "slot": "harbour/vault",
    "position": [
     0.0,
-    -291.9,
+    -4.17,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: the leaf of harbour/vault"
@@ -322,10 +341,10 @@
    "slot": "harbour/vault-under",
    "position": [
     0.0,
-    -291.9,
-    -294.0
+    -4.17,
+    -4.2
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: the leaf of harbour/vault-under"
@@ -336,11 +355,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    119.0,
-    182.0,
+    1.7,
+    2.6,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: rack"
@@ -351,11 +370,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    115.5,
-    42.0,
-    -294.0
+    1.65,
+    0.6,
+    -4.2
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
    "what": "Vault: rack-u"

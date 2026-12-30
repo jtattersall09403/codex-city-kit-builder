@@ -138,24 +138,6 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "rug",
-   "piece": "small rug",
-   "role": "dressing",
-   "put": {
-    "at": "berth-1",
-    "side": "front",
-    "gap": 0.1
-   },
-   "why": "worn through at one end",
-   "pose": [
-    0.6,
-    0.026,
-    0.0,
-    0.0
-   ],
-   "form": "Skyrim.esm:0BF9D1"
-  },
-  {
    "id": "rope",
    "piece": "rope coil",
    "role": "store",
@@ -291,6 +273,23 @@
     "Skyrim.esm:0F5D0A"
    ],
    "why": "nails, hinges and a hammer"
+  },
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-1"
+   },
+   "why": "the hauler's",
+   "user": "the hauler",
+   "pose": [
+    0.6,
+    1.72,
+    0.279,
+    1.571
+   ],
+   "form": "ware:ReedPallet"
   }
  ],
  "left_free": [

@@ -191,6 +191,23 @@
     "ArgonianLakeHouse.esl:00000B"
    ],
    "why": "chowder and a beaker"
+  },
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth"
+   },
+   "why": "the family sleeps in turns",
+   "user": "the glass-splitter",
+   "pose": [
+    1.15,
+    -1.25,
+    0.28,
+    4.712
+   ],
+   "form": "ware:ReedPallet"
   }
  ],
  "left_free": [

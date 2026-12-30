@@ -4,6 +4,7 @@
  "title": "The street under the spine",
  "turn": 0,
  "about": "the band eats, sleeps and quarrels here",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the band's leader"
@@ -251,8 +252,8 @@
  },
  "outdoors": true,
  "world": [
-  14000.0,
-  0.0,
+  154000.0,
+  140000.0,
   38.85
  ],
  "arrival": [

@@ -16,7 +16,7 @@ import weir
 
 HERE = base.HERE
 SCENES = dict(weir=(weir, (0., 0.)), spike=(spike, (200., 0.)), steps=(steps, (0., 200.)), harbour=(harbour, (200., 200.)), gallery=(gallery, (400., 0.)))
-ANCHOR, U = (0., 0.), 70.
+ANCHOR, U = (140000., 140000.), 70.          # no real spot: the show stands nowhere in the world
 _S = {}
 
 
@@ -234,8 +234,13 @@ def SquatVilla():
     r.at("casks", "stack of small casks", "store", 14.9, 11.0, 180, "nobody asks")
     r.at("wood", "short firewood", "store", 13.0, 9.4, 90, "a door")
     r.at("sack", "tied sack", "store", 9.0, 8.8, -90, "rice")
+    r.at("barrel", "store barrel", "container", 15.3, 5.7, 90, "rain, and a fish in it", contents="stores", owner="the squatters")
+    r.at("crates", "stack of crates", "store", 11.2, 11.1, 180, "a merchant's: the seals are whole")
+    r.at("coil", "rope coil", "store", 13.9, 10.3, 0, "a diver's line")
+    r.at("urn", "painted urn", "store", 13.0, 11.2, 180, "the family's that lived here")
     r.goods("spread", dict(on="table"), "household", ["lockpick", "coin", "food wine bottle", "gem garnet", "chart"], "picks, a coin, wine and a chart of the villas", "full")
     r.lay("pot", 11.6, 9.0, "kitchen", ["bowl", "foul fish soup", "ladle"], "soup, by the smell of it")
+    r.lay("clothes", 13.2, 6.2, "household", ["boot", "hat", "clothes", "bottle"], "boots, a hat and yesterday's shirt", w=1.)
     r.lay("salvage", 15.2, 9.6, "stores", ["ewer", "hinge", "nail", "candle"], "hinges, an ewer and a candle", w=1.)
     return r
 

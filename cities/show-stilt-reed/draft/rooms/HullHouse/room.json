@@ -4,6 +4,7 @@
  "title": "Half a ship",
  "turn": 0,
  "about": "The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the haulers' family"
@@ -215,7 +216,7 @@
    "position": [
     0.6,
     1.72,
-    0.0,
+    0.28,
     3.141592653589793
    ],
    "extent": [
@@ -265,12 +266,12 @@
    "kind": "daylight",
    "id": "seam--1",
    "at": [
-    -1.6,
-    -1.7,
+    -1.2,
+    -1.5,
     2.0
    ],
-   "radius": 3.6,
-   "strength": 0.5,
+   "radius": 5.0,
+   "strength": 1.2,
    "colour": [
     1.0,
     0.84,
@@ -283,12 +284,12 @@
    "kind": "daylight",
    "id": "seam-1",
    "at": [
-    -1.6,
-    1.7,
+    -1.2,
+    1.5,
     2.0
    ],
-   "radius": 3.6,
-   "strength": 0.5,
+   "radius": 5.0,
+   "strength": 1.2,
    "colour": [
     1.0,
     0.84,
@@ -358,19 +359,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.21,
-   0.1932,
-   0.168
+   0.589,
+   0.475,
+   0.361
   ],
   "down": [
-   0.105,
-   0.0966,
-   0.084
+   0.2945,
+   0.2375,
+   0.1805
   ],
   "sides": [
-   0.1575,
-   0.1449,
-   0.126
+   0.4417499999999999,
+   0.35624999999999996,
+   0.27075
   ]
  },
  "arrival": [
@@ -402,7 +403,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: InHull"
@@ -417,7 +418,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: InHullFloor"
@@ -428,11 +429,11 @@
    "type": "DOOR",
    "slot": "harbour/hull",
    "position": [
-    -229.32,
+    -3.276,
     0.0,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: the leaf of harbour/hull"
@@ -443,11 +444,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    206.5,
-    66.5,
+    2.95,
+    0.95,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: h-6"
@@ -458,11 +459,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    42.0,
-    120.4,
+    0.6,
+    1.72,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: berth-1"
@@ -473,11 +474,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -42.0,
-    -3.5,
+    -0.6,
+    -0.05,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: table"
@@ -488,11 +489,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    231.0,
-    -45.5,
+    3.3,
+    -0.65,
     0.0
    ],
-   "yaw": -0.05,
+   "yaw": 0.05,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
    "what": "HullHouse: net-bed"

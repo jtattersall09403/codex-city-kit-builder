@@ -4,6 +4,7 @@
  "title": "The cutting deck",
  "turn": 0,
  "about": "the catch is gutted, split and hung in the smoke here",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the weir-keepers"
@@ -197,8 +198,8 @@
  },
  "outdoors": true,
  "world": [
-  0.0,
-  0.0,
+  140000.0,
+  140000.0,
   154.0
  ],
  "arrival": [

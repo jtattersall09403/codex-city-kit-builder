@@ -4,6 +4,7 @@
  "title": "The post's yard",
  "turn": 0,
  "about": "hides are cured, bone is cut and the fire is watched under the mast",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the Hutan-Tzel"
@@ -261,8 +262,8 @@
  },
  "outdoors": true,
  "world": [
-  14000.0,
-  0.0,
+  154000.0,
+  140000.0,
   99.6
  ],
  "arrival": [

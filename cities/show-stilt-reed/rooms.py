@@ -53,36 +53,43 @@ def WeirHouse():
     r.zone("A", (-2.95, -4.7, 0), (2.95, 4.7, 2.6))
     r.zone("P", (-2.95, -4.7, -1.9), (-1.95, 4.7, -.2))
     r.windows(h)
-    r.built("hearth", "hearth", "HearthIn", lambda: gear.hearth(1.2, 1.0, RIVER, seed=1), (.9, 1.3, 0), math.pi/2, (1.2, 1.0, 1.2), use="cook")
-    r.built("berth-n", "berth", "BunkR", lambda: gear.bunk(2.1, .95, 1, RIVER, 2), (1.35, 4.1, 0), 0, (2.1, .95, .28))
-    r.built("berth-w", "berth", "BunkR", None, (-2.35, 3.05, 0), math.pi/2, (2.1, .95, .28))
+    r.reserve("ledge-spot", "store", (-2.45, -2.4, -1.9), -1.57, (.6, .6, 1.))
+    r.built("hearth", "hearth", "HearthIn", lambda: gear.hearth(1.2, 1.0, RIVER, seed=1), (.25, 1.5, 0), math.pi/2, (1.2, 1.0, 1.2), use="cook")
+    r.built("berth-n", "berth", "BunkR", lambda: gear.bunk(2.1, .95, 1, RIVER, 2), (0., 4.22, 0), 0, (2.1, .95, .28), lie=.28)
+    r.built("berth-w", "berth", "BunkR", None, (2.38, 1.75, 0), -math.pi/2, (2.1, .95, .28), lie=.28)
     r.built("table", "top", "TableSplit", lambda: gear.table(1.7, .8, .72, RIVER, "split"), (.9, -1.1, 0), math.pi/2, (1.7, .8, .72), use="eat")
     r.built("bench-w", "seat", "SeatRiver", lambda: gear.seat(1.6, .34, .43, RIVER, "plank"), (.05, -1.1, 0), math.pi/2, (1.6, .34, .43))
     r.built("bench-e", "seat", "SeatRiver", None, (1.75, -1.1, 0), math.pi/2, (1.6, .34, .43))
     r.built("bridles", "wall", "Bridles", lambda: gear.pegs(2.2, RIVER, 8), (-2.86, -2.0, 0), math.pi/2, (2.2, .2, 2.0))
-    r.built("net", "wall", "NetIn", lambda: gear.netwall(1.7, 1.3, 2), (2.86, -.9, 0), -math.pi/2, (1.7, .2, 2.0))
-    r.held("chest", "household chest", "container", dict(at="berth-n", side="left", gap=.1), "the family's clothes and silver, by the grandmother's head", contents="household", lock=2, must=True)
+    r.built("net", "wall", "NetIn", lambda: gear.netwall(1.5, 1.3, 2), (2.86, .05, 0), -math.pi/2, (1.5, .2, 2.0))
+    r.held("chest", "household chest", "container", W("w", .30), "the family's clothes and silver, by the grandmother's head", contents="household", lock=2, must=True)
     r.held("shelf", "narrow shop shelves", "store", W("e", .10), "what they sell to whoever ties up: clubs, hooks, smoked fish")
     r.held("barrel", "store barrel", "container", W("e", .86), "salt for the catch", contents="stores")
     r.held("jar", "wide jar", "store", dict(at="barrel", side="left", gap=.1), "fish oil for the lamp")
     r.held("wood", "short firewood", "store", A("hearth", "left", .2), "driftwood, dry")
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "over the table, where the mending is done")
-    r.held("mat", "small rug", "dressing", A("berth-w", "front"), "a mat to stand on")
-    r.held("herbs", "drying frost mirriam", "dressing", O(.70, .72), "for the pot")
+    r.held("herbs", "drying frost mirriam", "dressing", O(.32, .72), "for the pot")
+    r.held("star", "woven star", "dressing", H("w", .80, 1.55), "she wove it the year her son was hatched")
     r.held("fish", "hanging fish", "dressing", O(.45, .62), "the best of the week, in the smoke")
-    r.held("basket", "fish basket", "store", W("w", .16), "the morning's catch goes in it")
+    r.held("basket", "fish basket", "store", W("w", .06), "the morning's catch goes in it")
     r.held("rope", "rope coil", "store", A("basket", "front", .12), "a line for the trap")
-    r.held("star", "woven star", "dressing", H("w", .52, 1.7), "she wove it the year her son was hatched")
     r.goods("supper", dict(on="table"), "kitchen", ["bowl", "saltrice porridge", "eelfin meat cooked", "beaker"], "rice, eel and a beaker for each")
     r.goods("wares", dict(on="shelf"), "for sale", ["ripper eel scales", "argonia mullet", "lizard tooth", "swamp ray meat cooked", "leather strips"], "gar scales, teeth and smoked ray", amount="full")
-    r.goods("bed-n", W("w", .40), "household", ["saxhleel bone flute", "basket"], "her flute and her basket", wide=.7)
+    r.goods("bed-n", W("e", .60), "household", ["saxhleel bone flute", "basket"], "her flute and her basket", wide=.7)
     r.goods("tools", dict(on="bench-e"), "tools", ["chisel", "resin", "iron dagger"], "resin for the seams, a knife")
+    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-n"), "her place, warmest by the wall", user="the grandmother")
+    r.held("pallet-2", "sleeping pallet", "bed", dict(fills="berth-w"), "his and his wife's", user="the gar-keeper")
     r.free("weir-s", "zone:A", "the door and the light through it", wall="s")
+    r.held("lamp-pool", "murk jar", "store", dict(fills="ledge-spot"), "feed for the gars")
+    r.lamp("pool-lamp", (1.6, -1.2, -.75), fixture="built in")
+    r.site.put("LampPool", lambda: gear.lamp(RIVER, "rope", drop=.35), (1.6, -1.2, -.22), 0, "the pool's lamp")
+    r.glow("lane", (2.4, .2, -1.7), (.62, .80, .66), 3., 1.6, "daylight that comes in along the lane, green off the water")
+    r.glow("lane-2", (.2, -2.4, -1.5), (.62, .80, .66), 2.4, 1., "the same, on the ceiling")
     r.free("pool-ledge", "zone:P", "the ledge is walked wet: nothing stands on it but what is wanted now", wall="e")
     r.free("pool-wall", "zone:P", "a wall of wattle over the water", wall="w")
     r.view("door", (-1.2, -4.2, 1.7), (.6, 1.6, .9), 16)
     r.view("back", (2.2, 3.3, 1.75), (-1.2, -2.6, .7), 16)
-    r.view("pool", (-2.4, 3.9, -.35), (1.2, -1.2, -2.0), 15)
+    r.view("pool", (-1.7, 3.3, -.45), (.9, -1.6, -2.1), 14)
     return r
 
 
@@ -95,7 +102,7 @@ def PostHouse():
     r.zone("A", (-1.75, -2.05, 0), (1.75, 2.05, 2.7))
     r.windows(h)
     r.built("net-bed", "berth", "HamPost", lambda: gear.hammock(2.6, .8, RIVER, seed=5), (.1, 1.45, 0), 0, (2.7, .9, 1.7))
-    r.built("rail", "wall", "RailRiver", lambda: gear.spearrail(1.5, RIVER, 5), (1.74, -.75, 0), -math.pi/2, (1.5, .3, 1.7))
+    r.built("rail", "wall", "RailRiver", lambda: gear.spearrail(1.2, RIVER, 4), (1.74, -1.22, 0), -math.pi/2, (1.2, .3, 1.7))
     r.built("traps", "store", "TrapsIn", lambda: base.many([lambda m, k=k: m.add(water.trap(1.1, .22, k, 0), (0, 0, .40*k), .12*k) for k in range(2)]), (-1.42, -1.45, 0), math.pi/2, (1.2, .5, .9))
     r.held("box", "small chest", "container", W("w", .52), "their own box", contents="household", lock=3, owner="the gar-hunters")
     r.held("stool", "stool", "seat", A("box", "front", .75), "where the watch is kept", user="the elder brother")
@@ -137,7 +144,8 @@ def hut(id, h, slot, key, title, about, high):
     r.reserve("nook-3", "store", (-1.35, -1.55, 0), -.7, (1.2, .65, 1.))
     r.held("jar", "murk jar", "store", dict(fills="nook-1"), "rain, caught off the roof")
     r.held("basket", "lidded basket", "store", dict(fills="nook-3" if high else "nook-2"), "smoked meat")
-    r.held("charm", "feather hanging", "dressing", dict(over="fire", where=[.5, .5], foot=2.0), "a feather for each storm they have lived through")
+    r.reserve("nook-4", "store", (1.75, -1.25, 0), 1.1, (.5, .5, 1.))
+    r.held("offcuts", "small wide basket", "store", dict(fills="nook-4"), "feathers, one for each storm they have lived through")
     r.held("mat", "rush rug", "dressing", A("fire", "front", .12, slide=.45), "to sit on when the seats are taken")
     r.held("bones", "wind chimes", "dressing", O(.5, .30, foot=1.95), "it shivers before a storm does")
     if not high:
@@ -177,6 +185,11 @@ def cellar(r=2.7, high=2.3):
             c = (.62 if i % 2 else .50)*(1 if i < 6 else .8)*np.array([1., .90, .82])
             m.quad("SrClay", *q, [(Al[j+1]*r/4, i*.09), (Al[j]*r/4, i*.09), (Al[j]*r/4, i*.09+.09), (Al[j+1]*r/4, i*.09+.09)], c)
             m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
+    coil = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
+    for z, q in ((.02, .98), (.36, 1.0), (.72, .985), (1.07, 1.0), (1.42, .955), (1.76, .87), (2.09, .65)):          # the coils it was built of, thumbed together
+        for a0, a1 in (((-math.pi/2+.24, 1.5*math.pi-.24),) if z < 1.8 else ((0, 2*math.pi),)):
+            A2 = np.linspace(a0, a1, 25)
+            craft.rope(m, [V(r*q*.985*math.cos(a), r*q*.985*math.sin(a), z+.012*math.sin(7*a)) for a in A2], .062, coil, "all", sides=5, tail=False, col=np.array([1., .88, .78])*(.34 if z < .3 else .52))
     k = [V(q*math.cos(a), q*math.sin(a), z) for q, a, z in ((r*1.02, a, 0.) for a in Al[:-1])]
     m.poly("SrClay", k, None, np.array([.50, .46, .40]))
     m.solid((0, 0, -.1), (2*r, 2*r, .2))
@@ -190,7 +203,13 @@ def cellar(r=2.7, high=2.3):
     beasts.bone(m, [V(-.7, -r*.90, 1.80), V(.7, -r*.90, 1.82)], [.10, .10], BEAST, "black", 8, knob=(1.3, 1.3))
     for a, q in ((.5, 1.7), (2.5, 1.6), (1.5, 1.9)):          # where the posts end, the clay burnt black about each
         x, y = q*math.cos(a), q*math.sin(a)
-        beasts.bone(m, [V(x*.9, y*.9, high+.1), V(x*.96, y*.96, 1.1), V(x, y, -.15)], [.17, .13, .19], BEAST, "black", 8, knob=(None, 1.4), seed=int(a*3))
+        for k2 in range(3):
+            t = a+k2*2.1
+            d = V(math.cos(t), math.sin(t), 0)*.10
+            beasts.bone(m, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
+        for z in (.45, 1.0, 1.6):
+            craft.bind(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .20, 4, REED, .022, sides=8, col=.6)
+        craft.rope(m, [V(x+.22*math.cos(z*5+a), y+.22*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 12)], .007, craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=3, tail=False, col=np.array([.45, .70, 1.]))
         craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=10, col=.16)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m
@@ -318,8 +337,8 @@ def StiltHall():
     r.rec["lights"] = [l for l in r.rec["lights"] if l["id"] in ("window-1", "window-3")]
     r.built("hearth", "hearth", "HearthHall", lambda: gear.hearth(1.6, 1.3, COAST, hood=5.4, seed=6), (.2, .7, 0), 0, (1.6, 1.3, 1.2), use="cook")
     r.built("counter", "top", "CounterHall", lambda: gear.counter(3.0, .7, COAST, 1, "reed"), (1.5, 2.7, 0), 0, (3.0, .7, .95))
-    r.built("berth-1", "berth", "BunkHall", lambda: gear.bunk(2.1, .95, 2, COAST, 4), (-3.0, -.95, 0), math.pi/2, (2.1, .95, .28))
-    r.built("berth-2", "berth", "BunkHall", None, (-3.0, -3.25, 0), math.pi/2, (2.1, .95, .28))
+    r.built("berth-1", "berth", "BunkHall", lambda: gear.bunk(2.1, .95, 2, COAST, 4), (-3.0, -.95, 0), math.pi/2, (2.1, .95, .28), lie=.28)
+    r.built("berth-2", "berth", "BunkHall", None, (-3.0, -3.25, 0), math.pi/2, (2.1, .95, .28), lie=.28)
     r.built("ledge", "top", "FenceBox", lambda: gear.counter(1.5, .6, OUTLAW, 7, "plank", .85), (-1.9, -4.0, -3.3), math.pi, (1.5, .6, .85))
     r.reserve("t-2", "table", (2.2, -2.75, 0), math.pi/2, (1.4, 1.4, .9))
     r.held("table-1", "round table", "table", dict(at="hearth", side="front", gap=1.25, slide=.3), "the divers' own table")
@@ -350,8 +369,10 @@ def StiltHall():
     r.goods("shelf", dict(on="shelves"), "kitchen", ["bottle", "bottle#2", "crock", "dish", "ewer", "honey"], "bottles, crocks and honey", amount="full")
     r.goods("chest-top", dict(on="cupboard"), "kitchen", ["dough", "ladle", "food leek", "mortar"], "dough, a leek and a ladle")
     r.goods("fenced", dict(on="ledge"), "for sale", ["ingot silver", "gem amethyst", "lockpick", "moon sugar"], "silver, an amethyst, picks and moon sugar", owner="the fence", amount="some")
-    r.glow("green", (1.6, 1.6, -3.2), (.35, .85, .70), 6., 1., "the lamps of the old street through the boards")
+    r.glow("green", (-.6, .6, -2.4), (.35, .85, .70), 6., 1., "the lamps of the old street through the boards")
     r.rec["spots"].append(dict(id="heirloom", kind="container", at=[1.1, 2.2, -4.2], turn=.4, **{"for": "the villa's own chest, under water by the column"}))
+    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-1"), "threepence, and the net over it is free", user="a guest")
+    r.held("pallet-2", "sleeping pallet", "bed", dict(fills="berth-2"), "the same", user="a guest")
     r.free("hall-e", "zone:A", "windows, and the light off the water", wall="e")
     r.free("hall-s", "zone:A", "the door, and people waiting by it", wall="s")
     r.free("wet-s", "zone:L", "wet plaster behind the fence's goods", wall="s")
@@ -407,7 +428,7 @@ def RoseHouse():
 
 def Vault():
     HX = (-2.0, .2, -.85, 3.95)
-    r = Room("Vault", "harbour/vault", "A warehouse of the arcade", "the factor", kind="store", water=-1.2, about="Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
+    r = Room("Vault", "harbour/vault", "A warehouse of the arcade", "the factor", kind="store", water=-1.2, ambient=.95, air=(.60, .50, .42), about="Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
              people=[dict(who="the factor", at="desk", side="front", does="writes down what comes up")], gives=[dict(kind="trade", what="prizes from captured ships, one of each"), dict(kind="treasure", what="a sealed crate at the back of the flooded store"), dict(kind="way", what="a door under the harbour, open at all hours")])
     r.shell("InVault", lambda: old.vault(4.2, 8.4, 0., -4.2, 1.7, 1.3, HX, -1.2))
     r.shell("StairVault", lambda: frame.stair(4.2, 3.72, 1.05, ARCHON, "s", seed=3), (-1.42, .22, -4.2), math.pi/2)
@@ -435,6 +456,7 @@ def Vault():
     r.goods("papers", dict(on="desk"), "papers", ["book", "ink", "pen", "certificate"], "a ledger, ink and a letter of marque")
     r.goods("prizes", dict(on="rack"), "for sale", ["iron dagger", "blade", "claw", "potent shein", "greef", "horn"], "a dagger, a horn, shein and greef from a Dunmer hold", amount="full")
     r.goods("wet", dict(on="rack-u"), "stores", ["shell", "oyster meat", "ingot iron", "ingot steel", "turtle shell"], "oysters, shell and iron that waits for the smith", amount="full")
+    r.rec["lights"].append(dict(kind="daylight", id="fanlight", at=[0, -3.6, 2.35], radius=6., strength=1.1, colour=[1., .86, .66], shadow=False, fixture="the gap over the quay door"))
     r.glow("arch", (0, -3.4, -2.6), (.42, .88, .82), 7., 1.3, "the lamp stones outside, through the slats")
     r.glow("arch-2", (.4, 1.8, -2.0), (.40, .80, .76), 6., .9, "light that has come in along the water")
     for z in "AU":
@@ -476,7 +498,7 @@ def RoofHouse():
 
 def HullHouse():
     K = {**harbour.HULL}
-    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
+    r = Room("HullHouse", "harbour/hull", "Half a ship", "the haulers' family", kind="home", ambient=.95, air=(.62, .50, .38), about="The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
              people=[dict(who="the hauler", at="table", side="front", does="splices a cable"), dict(who="her mother", at="burner", side="front", does="stirs")], gives=[dict(kind="trade", what="draughts for carrying more and tiring less"), dict(kind="treasure", what="the ship's own strongbox, in the bow, never opened")])
     l = K["l"]
     x0 = l*(K["cut"]-.5)
@@ -501,7 +523,7 @@ def HullHouse():
         if i != 5:
             r.reserve(f"h-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("h-6", "top", "ShelfBow", lambda: gear.table(1.2, .55, .62, SOUL, "hatch"), (2.95, .95, 0), 0, (1.2, .55, .62))
-    r.built("berth-1", "berth", "BunkShip", lambda: gear.bunk(2.05, .92, 1, SOUL, 3), (.6, 1.72, 0), 0, (2.05, .92, .28))
+    r.built("berth-1", "berth", "BunkShip", lambda: gear.bunk(2.05, .92, 1, SOUL, 3), (.6, 1.72, 0), 0, (2.05, .92, .28), lie=.28)
     r.built("table", "top", "TableShip", lambda: gear.table(1.6, .8, who=SOUL, kind="hatch"), (-.6, -.05, 0), 0, (1.6, .8, .76), use="eat")
     r.built("net-bed", "berth", "HamShip", lambda: gear.hammock(2.5, .8, SOUL, seed=4), (3.3, -.65, 0), .05, (2.6, .9, 1.7))
     r.held("pallet", "sleeping pallet", "bed", dict(fills="h-1"), "the grandmother's, by the warm end", user="her mother")
@@ -511,7 +533,6 @@ def HullHouse():
     r.held("stool", "stool", "seat", A("table", "back", .1), "for the guest", user="a guest")
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "it swung over the same table at sea")
     r.held("lamp-b", "hanging lantern", "light", O(.30, .5, "B", foot=1.95), "in the bow")
-    r.held("rug", "small rug", "dressing", A("berth-1", "front", .1), "worn through at one end")
     r.held("rope", "rope coil", "store", A("net-bed", "right" , .1), "hauling line")
     r.held("rib", "strongbox", "store", dict(on="h-6"), "the ship's own: nobody has the key")
     r.held("crates", "crate", "store", dict(fills="h-7"), "sheaves and pins")
@@ -520,11 +541,12 @@ def HullHouse():
     r.goods("meal", dict(on="table"), "kitchen", ["bread", "food salmon cooked", "bowl", "ale"], "bread, salmon and ale")
     r.goods("draught", dict(on="h-6"), "for sale", ["bottle", "bottle#3", "root"], "bottles of the haulers' draught and the root it is made from")
     r.goods("salvage", dict(on="h-6"), "stores", ["nail", "hinge", "hammer", "saw"], "nails, hinges and a hammer")
+    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth-1"), "the hauler's", user="the hauler")
     for z in "AB":
         for k in "nsew":
             r.free(f"hull-{z}{k}", f"zone:{z}", "her ribs and her planks lean in: they are the room's own dressing", wall=k)
     for s in (-1, 1):
-        r.rec["lights"].append(dict(kind="daylight", id=f"seam-{s}", at=[-1.6, s*1.7, 2.0], radius=3.6, strength=.5, colour=[1., .84, .62], shadow=False, fixture="a seam that has opened"))
+        r.rec["lights"].append(dict(kind="daylight", id=f"seam-{s}", at=[-1.2, s*1.5, 2.0], radius=5., strength=1.2, colour=[1., .84, .62], shadow=False, fixture="a seam that has opened"))
     r.view("door", (x0+.5, .35, 1.7), (1.4, -.2, 1.), 14)
     r.view("bow", (4.2, .5, 1.6), (-1.6, -.2, 1.), 14)
     return r
@@ -538,7 +560,7 @@ def BurntRoom():
     leaves(r, h, 0, "gallery/room", "LeafBurnt", lambda: leaf(BURNER, 1.1))
     r.zone("A", (-2.3, -1.7, 0), (2.3, 1.7, 2.7))
     r.windows(h, light=(1., .70, .42))
-    r.built("berth", "berth", "BunkBurnt", lambda: gear.bunk(2.05, .92, 1, BURNER, 5), (1.15, -1.25, 0), math.pi, (2.05, .92, .28))
+    r.built("berth", "berth", "BunkBurnt", lambda: gear.bunk(2.05, .92, 1, BURNER, 5), (1.15, -1.25, 0), math.pi, (2.05, .92, .28), lie=.28)
     r.built("hearth", "hearth", "HearthBurnt", lambda: gear.hearth(1.1, .85, BURNER, seed=8, kind="coals"), (-1.55, -1.15, 0), math.pi, (1.1, .85, 1.2), use="cook")
     r.built("bench", "top", "BenchGlass", lambda: gear.bench_(1.5, .6, .84, BURNER, "shell"), (1.95, .75, 0), -math.pi/2, (1.5, .6, .84))
     r.held("chest", "small chest", "container", W("s", .50), "the family's", contents="household", owner="the smith's family", lock=1)
@@ -551,6 +573,7 @@ def BurntRoom():
     r.held("token", "narrow rail for tokens and cords", "dressing", H("s", .52, 1.6), "a cord for each who went down")
     r.goods("glass", dict(on="bench"), "for sale", ["obsidian", "blade", "charcoal", "leather strips"], "black glass, a blade and leather to bind it", amount="full")
     r.goods("bowls", dict(on="table"), "kitchen", ["bowl", "mud chowder", "beaker"], "chowder and a beaker")
+    r.held("pallet-1", "sleeping pallet", "bed", dict(fills="berth"), "the family sleeps in turns", user="the glass-splitter")
     r.free("burnt-w", "zone:A", "the table and the smoke", wall="w")
     r.free("burnt-n", "zone:A", "the door, and the gallery beyond it", wall="n")
     r.view("door", (-.3, 1.5, 1.7), (.3, -1.4, .8), 13)

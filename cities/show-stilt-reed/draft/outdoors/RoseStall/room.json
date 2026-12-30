@@ -4,6 +4,7 @@
  "title": "The merchant's deck",
  "turn": 0,
  "about": "the things that are too large for the shop, or too dull",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the antiquary"
@@ -149,8 +150,8 @@
  },
  "outdoors": true,
  "world": [
-  0.0,
-  14000.0,
+  140000.0,
+  154000.0,
   420.0
  ],
  "arrival": [

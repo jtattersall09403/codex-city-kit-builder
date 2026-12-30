@@ -4,6 +4,7 @@
  "title": "The squatters' villa",
  "turn": 0,
  "about": "salvagers without a licence live in the one upstairs that is dry",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the squatters"
@@ -159,6 +160,70 @@
    "built": false
   },
   {
+   "id": "spot-barrel",
+   "role": "store",
+   "position": [
+    15.3,
+    5.7,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crates",
+   "role": "store",
+   "position": [
+    11.2,
+    11.1,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-coil",
+   "role": "store",
+   "position": [
+    13.9,
+    10.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-urn",
+   "role": "store",
+   "position": [
+    13.0,
+    11.2,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
    "id": "floor-pot",
    "role": "store",
    "position": [
@@ -169,6 +234,22 @@
    ],
    "extent": [
     0.8,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-clothes",
+   "role": "store",
+   "position": [
+    13.2,
+    6.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
     0.6,
     1.0
    ],
@@ -240,8 +321,8 @@
  },
  "outdoors": true,
  "world": [
-  0.0,
-  14000.0,
+  140000.0,
+  154000.0,
   84.0
  ],
  "arrival": [

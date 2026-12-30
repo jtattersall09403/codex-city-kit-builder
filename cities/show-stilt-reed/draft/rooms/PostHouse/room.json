@@ -4,6 +4,7 @@
  "title": "The house on one post",
  "turn": 0,
  "about": "One small room over the heart of the maze. Two brothers sleep here in turn and watch the lane: when a fish has gone in, one of them drops the gate.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the gar-hunters"
@@ -74,12 +75,12 @@
    "role": "wall",
    "position": [
     1.74,
-    -0.75,
+    -1.22,
     0.0,
     1.5707963267948966
    ],
    "extent": [
-    1.5,
+    1.2,
     0.3,
     1.7
    ],
@@ -310,7 +311,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: InPost"
@@ -322,10 +323,10 @@
    "slot": "weir/post",
    "position": [
     -0.0,
-    -147.0,
+    -2.1,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: the leaf of weir/post"
@@ -336,11 +337,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.0,
-    101.5,
+    0.1,
+    1.45,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: net-bed"
@@ -351,11 +352,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    121.8,
-    -52.5,
+    1.74,
+    -1.22,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: rail"
@@ -366,11 +367,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -99.4,
-    -101.5,
+    -1.42,
+    -1.45,
     0.0
    ],
-   "yaw": -1.570796,
+   "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
    "what": "PostHouse: traps"

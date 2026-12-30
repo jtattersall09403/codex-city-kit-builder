@@ -4,6 +4,7 @@
  "title": "The square before the tavern",
  "turn": 0,
  "about": "people wait here for the tavern, the stair and each other",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the tavern-keeper"
@@ -181,8 +182,8 @@
  },
  "outdoors": true,
  "world": [
-  0.0,
-  14000.0,
+  140000.0,
+  154000.0,
   252.0
  ],
  "arrival": [

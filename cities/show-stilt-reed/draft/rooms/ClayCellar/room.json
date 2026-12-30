@@ -4,6 +4,7 @@
  "title": "The clay cellar",
  "turn": 0,
  "about": "A round room of baked clay where the bone posts end. The tribe cured rubber in its warmth. Nobody stays long.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the Hutan-Tzel"
@@ -262,12 +263,12 @@
   "lo": [
    -2.781,
    -3.612,
-   -0.233
+   -0.15
   ],
   "hi": [
    2.781,
    2.781,
-   2.416
+   2.441
   ]
  },
  "refs": [
@@ -281,7 +282,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
    "what": "ClayCellar: InCellar"
@@ -293,10 +294,10 @@
    "slot": "spike/cellar",
    "position": [
     0.0,
-    -245.0,
+    -3.5,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
    "what": "ClayCellar: the leaf of spike/cellar"
@@ -307,11 +308,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -122.5,
-    -31.5,
+    -1.75,
+    -0.45,
     0.0
    ],
-   "yaw": -1.570796,
+   "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
    "what": "ClayCellar: trays"

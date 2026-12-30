@@ -103,7 +103,7 @@ def records(sites, R):
         for d in s.doors:
             room, q = inner[d["slot"]]
             face = -(d["yaw"]+math.pi)          # one who comes out looks away from the leaf
-            doors.append(dict(id=d["slot"], slot=d["slot"], building=name, kind="entry", key=PRE+d["key"], room=f"rooms/{room}", pos=w3(np.add(d["at"], o)), turn=round(-d["yaw"], 6), middle=w3(np.add(d["at"], o)+[0, 0, 1.]), arrival=w3(np.add(d["arrival"], o)), facing=round(face, 6), what=d["what"], partner=q["slot"]))
+            doors.append(dict(id=d["slot"], slot=d["slot"], building=name, kind="entry", key=PRE+d["key"], leads_to=f"rooms/{room}", pos=w3(np.add(d["at"], o)), turn=round(-d["yaw"], 6), middle=w3(np.add(d["at"], o)+[0, 0, 1.]), arrival=w3(np.add(d["arrival"], o)), facing=round(face, 6), what=d["what"], partner=q["slot"]))
             p = q["position"]
             doors.append(dict(id=q["slot"], slot=q["slot"], building=room, kind="entry", key=PRE+(q["base"] or ""), room=f"rooms/{room}", pos=[round(v*U, 1) for v in p[:3]], turn=round(-p[3], 6), middle=[round(p[0]*U, 1), round(p[1]*U, 1), round((p[2]+1)*U, 1)], arrival=[round(v*U, 1) for v in q["arrival"][:3]], facing=round(-q["arrival"][3], 6), what=q["says"], partner=d["slot"]))
     (D/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in refs))

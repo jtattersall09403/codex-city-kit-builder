@@ -175,6 +175,22 @@ def east(s, g):
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
     s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
     s.put("SlipBoat", lambda: works.boat(5.6, 1.7, .62, DARK, "lapped", REED, oars=False, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
+            ("RackEast", lambda: water.rack(3.2, 2.1, SOUL, seed=9), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
+            ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),
+            ("StallSail", lambda: works.canopy(3.4, 2.6, DYES, "sail", WOOD, REED, high=2.6), 24.6, -2.6, 0, -.5, "the haulers' stall under a sail"),
+            ("StallCounter", lambda: gear.counter(2.6, .75, SOUL, 8, "plank"), 24.5, -3.0, 0, -.5, "the haulers' counter"),
+            ("Skiff3", lambda: overturned(4.4, 1.35, .5), 12.4, 6.0, .02, 1.2, "a skiff turned over to be tarred"),
+            ("Skiff4", lambda: overturned(3.8, 1.2, .46, 5), 14.2, -12.6, .02, -.3, "a skiff turned over, south"),
+            ("SideWall", None, 27.4, -8.6, 0, 1.9, "a ship's side for a wall, south"),
+            ("SideWall2", None, 22.2, -11.6, 0, .15, "a ship's side for a wall, by the wheel"),
+            ("LogPile", logs, 18.4, -12.2, 0, .2, "red gum logs waiting for a ship"),
+            ("LogPile", None, 9.6, 12.6, 0, 1.3, "red gum logs by the hull"),
+            ("ShelterEast", lambda: house.shelter(3.6, 3.0, 2.2, SOUL, "flare", 6, .8), 30.6, -6.0, 0, .3, "a roof over the pitch pot"),
+            ("PitchFire", lambda: gear.hearth(1.2, 1.0, SOUL, seed=14), 30.6, -6.0, 0, .3, "the pitch fire"),
+            ("LampSouth", lambda: gear.lamp(SOUL, "post"), 22.0, -6.2, 0, 2., "lamp by the wheel"),
+            ("PlinthRow", lambda: old.column(1.0, .34, True, seed=11), 20.0, -2.2, 0, 0, "the stump of a white column")):
+        s.put(key, make, (px, py, g(px, py)+dz), a, what)
     for i, (px, py, r) in enumerate(((22.6, -1.4, 0), (30.6, .4, 1), (31.5, 12.0, 2))):
         s.put(f"Embers{i}", lambda i=i: gear_embers(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
         s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
@@ -188,6 +204,38 @@ def east(s, g):
             ("FireEast", lambda: gear.hearth(1.3, 1.1, SOUL, seed=12), 18.4, 3.4, 0, "the haulers' fire"),
             ("LampEastH", lambda: gear.lamp(SOUL, "post"), 13.4, 4.8, 0, "lamp by the hull")):
         s.put(key, make, (px, py, g(px, py)), a, what)
+
+
+def overturned(l, b, d, seed=2):
+    """A small boat keel up on two trestles."""
+    m, q = Mesh(), works.boat(l, b, d, DARK, "lapped", REED, oars=False, seed=seed)
+    flip = np.array([1., -1., -1.])
+    lo, hi = q.bounds()
+    for k, v in q.merged().items():
+        m.tris(k, np.asarray(v[0], float)*flip+(0, 0, hi[2]+.42), np.asarray(v[1]).reshape(-1, 2), v[2], np.asarray(v[3])*flip)
+    for x in (-l*.28, l*.28):
+        works.pole(m, (x, -b*.62, .36), (x, b*.62, .36), .06, WOOD, sides=6)
+        for s_ in (-1, 1):
+            works.pole(m, (x-.25, s_*b*.5, -.1), (x+.05, s_*b*.5, .42), .045, WOOD, sides=5)
+            works.pole(m, (x+.25, s_*b*.5, -.1), (x-.05, s_*b*.5, .42), .045, WOOD, sides=5)
+    m.solid((0, 0, .5), (l*.86, b*.86, .8))
+    return m
+
+
+def logs():
+    """Seven whole red gum logs, bark on, stacked three courses high against two stakes."""
+    m = Mesh()
+    k = 0
+    for row, n in enumerate((3, 2, 1)):
+        for i in range(n):
+            y, z = (i-(n-1)/2)*.62, .28+row*.53
+            craft.turned(m, (-2.4+.13*(k % 3), y, z), (1, .01*(k % 3-1), 0), [(0, .27), (.4, .29), (4.2, .25), (4.6, .24)], WOOD, "beam0", sides=11, col=np.array([1., .74, .60])*(.72+.08*(k % 4)))
+            k += 1
+    for x in (-1.6, 1.5):
+        for s_ in (-1, 1):
+            works.pole(m, (x, s_*1.05, -.4), (x, s_*.98, 1.0), .06, DARK, seed=int(x*3), sides=6)
+    m.hull([(x, y, z) for x in (-2.4, 2.3) for y, z in ((-.95, 0), (.95, 0), (-.25, 1.6), (.25, 1.6))])
+    return m
 
 
 def gear_embers(i):

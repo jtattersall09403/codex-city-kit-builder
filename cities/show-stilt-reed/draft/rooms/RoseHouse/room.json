@@ -4,6 +4,7 @@
  "title": "The antiquary's house",
  "turn": 0,
  "about": "A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the antiquary"
@@ -446,7 +447,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
    "what": "RoseHouse: InRose"
@@ -457,11 +458,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    99.4,
-    15.4,
+    1.42,
+    0.22,
     0.0
    ],
-   "yaw": -1.570796,
+   "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
    "what": "RoseHouse: StairRose"
@@ -472,11 +473,11 @@
    "type": "DOOR",
    "slot": "steps/rose",
    "position": [
-    -56.0,
-    -189.0,
+    -0.8,
+    -2.7,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
    "what": "RoseHouse: the leaf of steps/rose"
@@ -487,11 +488,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -52.5,
-    38.5,
+    -0.75,
+    0.55,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
    "what": "RoseHouse: counter"

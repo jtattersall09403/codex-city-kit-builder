@@ -4,6 +4,7 @@
  "title": "The guards' hut",
  "turn": 0,
  "about": "The higher hut. Two guards sleep here and look over the hedge.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the Hutan-Tzel"
@@ -190,6 +191,22 @@
    "extent": [
     1.2,
     0.65,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "nook-4",
+   "role": "store",
+   "position": [
+    1.75,
+    -1.25,
+    0.0,
+    1.1
+   ],
+   "extent": [
+    0.5,
+    0.5,
     1.0
    ],
    "built": false
@@ -382,7 +399,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: InHigh"
@@ -393,11 +410,11 @@
    "type": "DOOR",
    "slot": "spike/high",
    "position": [
-    0.083,
-    -182.56,
+    0.0012,
+    -2.608,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: the leaf of spike/high"
@@ -409,10 +426,10 @@
    "slot": null,
    "position": [
     0.0,
-    17.5,
+    0.25,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: fire"
@@ -423,11 +440,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    122.5,
-    24.5,
+    1.75,
+    0.35,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: bed-1"
@@ -438,11 +455,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -122.5,
-    24.5,
+    -1.75,
+    0.35,
     0.0
    ],
-   "yaw": -1.570796,
+   "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: bed-2"
@@ -453,11 +470,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -70.0,
-    -77.0,
+    -1.0,
+    -1.1,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: watch-seat"
@@ -469,10 +486,10 @@
    "slot": null,
    "position": [
     0.0,
-    169.4,
+    2.42,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HutHigh",
    "what": "HutHigh: rail"

@@ -42,6 +42,11 @@ def mast(high=14., r=.34, curl=1.6, joints=None, seed=0, driven=True, face=0.):
             beasts.bone(m, [P[i]-d*(k*1.15+.12), P[i]+d*(k*1.15+out)], [.030, .036], BEAST, "bone", 6, knob=(1.5, None), step=.3)
             if i % 2 == 0:
                 craft.bind(m, P[i]-Z*.10, unit(P[i+1]-P[i]), k*1.05, 4, REED, .022, col=.7)
+    spark = craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass")          # what the bone still holds: thin blue fire that climbs it
+    for i in range(2, n, 2):
+        k = r*(1-.80*(i+.5)/n)*1.9+.05
+        T2 = np.linspace(0, 1, 9)
+        craft.rope(m, [P[i-1]+(P[i+1 if i+1 <= n else i]-P[i-1])*t+V(k*math.cos(5*t+i+(j % 2)*.5), k*math.sin(5*t+i+(j % 2)*.5), 0) for j, t in enumerate(T2)], .010, spark, "all", sides=3, tail=False, col=np.array([.42, .68, 1.]))
     t = P[-1]
     beasts.bone(m, [t, t+unit(t-P[-2])*.6+V(0, 0, -.1), t+unit(t-P[-2])*1.0-Z*.45], [r*.22, r*.13, .008], BEAST, "black", 6, step=.3)
     m.hull([V(x, y, z) for x in (-r, r) for y in (-r, r) for z in (-.5, high*.65)])
@@ -129,7 +134,7 @@ def totem(high=3.4, r=.24, who=SPIKE, kind="beast", seed=0, split=False, paint=T
             w = r*(1-.22*max(z, 0)/high)*R.uniform(.97, 1.04)*(1. if k % 3 else .90)
             prof += [(z+.6+.01, w*.80), (z+.6+.035, w), (z+.6+t-.025, w), (z+.6+t-.002, w*.80)]
             if paint and k % 3 == 1 and z > 0:
-                craft.turned(m, q(z+t*.30), V(tilt, 0, 1), [(0, w*.99), (.004, w*1.012), (t*.36, w*1.012), (t*.36+.004, w*.99)], wood, "beam1", sides=9, col=white, cap=False)
+                craft.turned(m, q(z+t*.30), V(tilt, 0, 1), [(0, w*.99), (.004, w*1.012), (t*.36, w*1.012), (t*.36+.004, w*.99)], BEAST, "bone", sides=9, col=.95, cap=False)
             if k % 3 == 2 and z > .1:          # a ring of teeth cut proud
                 for j in range(7):
                     a = j*2*math.pi/7+k
@@ -246,7 +251,15 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
         A = np.linspace(0, 2*math.pi, 13)
         beasts.bone(m, [at(eye[0]+.066*math.cos(a), s*(eye[1]+.165*math.sin(a)), .02) for a in A], [.13]*13, BEAST, "bone", 6, step=.4, seed=s)
         beasts.bone(m, [at(q, s*.985, .02) for q in np.linspace(.02, .99, 9)], [.16, .17, .18, .17, .16, .15, .14, .13, .10], BEAST, "bone", 7, step=.6, seed=s+3)
-        beasts.bone(m, [at(.22, s*.80, .05), at(.30, s*.96, .35), at(.46, s*.92, .22), at(.56, s*.86, .02)], [.12, .17, .14, .08], BEAST, "bone", 7, seed=s+6)
+        beasts.bone(m, [at(.02, s*.72, .06), at(.13, s*.86, .30), at(.25, s*.84, .26), at(.295, s*.70, .08)], [.10, .16, .13, .10], BEAST, "bone", 8, seed=s+6)          # the bar behind the eye
+        beasts.bone(m, [at(.41, s*.62, .05), at(.55, s*.55, .13), at(.75, s*.42, .10), at(.97, s*.28, .02)], [.16, .13, .11, .07], BEAST, "bone", 8, seed=s+7)          # the ridge from the brow to the nose
+        beasts.bone(m, [at(.10, s*.28, .02), at(.24, s*.34, .10), at(.36, s*.36, .08)], [.10, .15, .12], BEAST, "bone", 8, seed=s+8)
+        if not inside:          # horns over the brow and down the cheek, broken and whole, and a crest
+            for q, t, L, w3 in ((.36, .33, 1.25, .17), (.27, .30, .95, .15), (.17, .26, .70, .13), (.09, .24, .5, .11), (.12, .92, .75, .13), (.20, .97, .55, .11)):
+                p, n3 = at(q, s*t, -.05), at(q, s*t, 1.)-at(q, s*t, 0)
+                cut = q == .17 and s > 0
+                beasts.bone(m, [p, p+n3*L*.5+V(-.12*L, 0, 0), p+n3*L*(.62 if cut else .95)+V(-.55*L*(.6 if cut else 1), 0, 0)], [w3, w3*.72, w3*.5 if cut else .008], BEAST, "horn", 7, seed=int(q*50), step=.3)
+            craft.rope(m, [at(q, s*(.50+.03*math.sin(40*q)), .012) for q in np.linspace(.02, .26, 9)], .014, BEAST, "black", sides=3, tail=False, col=.5)          # a crack
         if teeth:
             for k, q in enumerate(np.linspace(.52, .98, 9)):
                 if False:
@@ -255,10 +268,10 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 L = .62-.20*(k % 2)
                 beasts.bone(m, [p+Z*.1, p+V(.02, s*.05, -L*.5), p+V(-.05, s*.0, -L)], [.11, .085, .006], BEAST, "horn", 6, seed=k, step=.25)
     for s in (-1, 1):          # thin skins laced over the sockets and the nose: the light comes through them
-        for a, b, c, e in ((eye[0]-.066, eye[0]+.066, eye[1]-.17, eye[1]+.17), (.79, .91, .09, .31)):
+        for a, b, c, e in ((eye[0]-.10, eye[0]+.10, eye[1]-.24, eye[1]+.24), (.76, .94, .05, .36)):
             k = -.10 if not inside else -.02
             S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k)*((1, 1, 1) if not inside else (1, .94, .955))
-            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.3, bands=1, seed=s+3, back=.85, col=1. if a < .5 else .4)
+            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.3, bands=1, seed=s+3, back=.85, col=(.62 if not inside else 1.) if a < .5 else .4)
     if inside:          # a curtain of hide where the snout narrows
         w6, h6 = _skull(.60, l, w, h)
         beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)

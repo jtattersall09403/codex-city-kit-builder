@@ -70,7 +70,7 @@ class Room:
     def __init__(self, id, slot, title, whose, kind="home", about="", people=(), gives=(), air=(.50, .46, .40), ambient=.42, water=None, narrow=()):
         self.id, self.slot, self.whose = id, slot, whose
         self.site = Site(id)
-        self.rec = dict(shell=id, slot=slot, title=title, turn=0, about=about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", built=dict(by=whose), operator=whose,
+        self.rec = dict(shell=id, slot=slot, title=title, turn=0, about=about, units="metres, the refs too", turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", built=dict(by=whose), operator=whose,
                         doors=[], zones=[], uses=[], reserves=[], windows=[], walls=[], lights=[], fires=[], plants=[], checks={}, views={}, serves=[], people=list(people), gives=list(gives), spots=[], held=[], ambient=dict(up=[ambient*c for c in air], down=[ambient*.5*c for c in air], sides=[ambient*.75*c for c in air]))
         if water is not None:
             self.rec["water"] = water
@@ -104,8 +104,9 @@ class Room:
             self.rec["windows"].append(dict(at=[x, y, zz+z+o.high/2], yaw=a, turn=a, half=[o.wide/2, o.high/2], size=[o.wide, o.high]))
             self.rec["lights"].append(dict(kind="daylight", id=f"window-{i+1}", at=[x+n[0]*.35, y+n[1]*.35, zz+z+o.high/2], radius=4.2, strength=.7*strength, colour=list(light), shadow=False, fixture="the window"))
 
-    def built(self, id, role, key, make, at, yaw=0., size=(1, 1, 1), use=None, **more):
-        """One of our own made things, or a part of the building that something lies on. size: across, deep, high."""
+    def built(self, id, role, key, make, at, yaw=0., size=(1, 1, 1), use=None, lie=None, **more):
+        """One of our own made things, or a part of the building that something lies on. size: across, deep, high.
+        lie: the height of a berth's boards, where the held pallet goes on them."""
         n = len(self.site.fires)
         self.site.put(key, make, at, yaw, f"{self.id}: {id}")
         for k, f in enumerate(self.site.fires[n:]):
@@ -113,7 +114,7 @@ class Room:
             if "light_at" in row:
                 row["light_at"] = self.site.to(at, yaw, row["light_at"])
             self.rec["fires"].append(dict(id=f"{id}-{k+1}", **row))
-        self.rec["reserves"].append(dict(id=id, role=role, position=[*map(float, at), float(yaw)+math.pi], extent=list(map(float, size)), built=True, **more))          # it is modelled looking to -y, a row looks along +y
+        self.rec["reserves"].append(dict(id=id, role=role, position=[float(at[0]), float(at[1]), float(at[2])+(lie or 0.), float(yaw)+math.pi], extent=list(map(float, size)), built=True, **more))          # it is modelled looking to -y, a row looks along +y
         if use:
             self.use(use, at, (max(size[0], .9), max(size[1], .9)))
 
@@ -140,13 +141,13 @@ class Room:
     def view(self, name, eye, look, lens=17):
         self.rec["views"][name] = [list(eye), list(look), lens]
 
-    def write(self, folder, prefix, U=70.):
+    def write(self, folder, prefix):
         d = Path(folder)/self.id
         d.mkdir(parents=True, exist_ok=True)
         lo = np.min([np.add(self.to_world(r)[0], 0) for r in self.site.refs], 0)
         hi = np.max([self.to_world(r)[1] for r in self.site.refs], 0)
         self.rec["bounds"] = dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist())
-        self.rec["refs"] = [dict(id=f"stilt-reed/{hashlib.sha1((self.id+r['what']+str(i)).encode()).hexdigest()[:16]}", mesh=prefix+r["key"], type="DOOR" if r.get("slot") else "STAT", slot=r.get("slot"), position=[round(v*U, 3) for v in r["at"]], yaw=round(-r["yaw"], 6), scale=r["scale"], section=f"show-stilt-reed/{self.id}", what=r["what"]) for i, r in enumerate(self.site.refs)]
+        self.rec["refs"] = [dict(id=f"stilt-reed/{hashlib.sha1((self.id+r['what']+str(i)).encode()).hexdigest()[:16]}", mesh=prefix+r["key"], type="DOOR" if r.get("slot") else "STAT", slot=r.get("slot"), position=[round(v, 4) for v in r["at"]], yaw=round(r["yaw"], 6), scale=r["scale"], section=f"show-stilt-reed/{self.id}", what=r["what"]) for i, r in enumerate(self.site.refs)]
         self.fur["fixed"] = {prefix+r["key"]: "hung in its doorway from the lintel, on cords that go through the frame" for r in self.site.refs if r["key"].startswith("LeafHide") or r["key"] == "LeafSkull"}
         S = solids(self.site)
         check.write_solids(d/"solids.json", S)

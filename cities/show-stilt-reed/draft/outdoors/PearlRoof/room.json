@@ -4,6 +4,7 @@
  "title": "The roof road",
  "turn": 0,
  "about": "a jeweller works here in the light and sells pearls to ships' officers",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the pearl-seller"
@@ -213,8 +214,8 @@
  },
  "outdoors": true,
  "world": [
-  14000.0,
-  14000.0,
+  154000.0,
+  154000.0,
   308.0
  ],
  "arrival": [

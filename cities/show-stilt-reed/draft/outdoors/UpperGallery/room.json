@@ -4,6 +4,7 @@
  "title": "The upper gallery",
  "turn": 0,
  "about": "families put out here what has no room indoors",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the smith's family"
@@ -197,8 +198,8 @@
  },
  "outdoors": true,
  "world": [
-  28000.0,
-  0.0,
+  168000.0,
+  140000.0,
   248.5
  ],
  "arrival": [

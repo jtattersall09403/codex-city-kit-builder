@@ -4,6 +4,7 @@
  "title": "The quay before the arcade",
  "turn": 0,
  "about": "goods wait here for the hoist or the stair",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the dockers"
@@ -229,8 +230,8 @@
  },
  "outdoors": true,
  "world": [
-  14000.0,
-  14000.0,
+  154000.0,
+  154000.0,
   84.0
  ],
  "arrival": [

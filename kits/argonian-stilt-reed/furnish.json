@@ -1,0 +1,1651 @@
+{
+ "about": "The furnishing set of the stilt and reed kit's peoples. Read and laid by sets.py: pieces by their word in kits/core/furnish/table.json, loose things by their name in held.json, our own by their function in gear.py.",
+ "peoples": {
+  "naka-desh": {
+   "idea": "They live over the water and work in it.",
+   "colours": [
+    "reed brown",
+    "wet hide",
+    "green copper"
+   ],
+   "habits": [
+    "a hatch or a slot in the floor wherever a fish can be watched",
+    "bridles of dead gars hang on pegs and nobody moves them",
+    "everything that can rot hangs in smoke",
+    "a guest is given the seat by the fire and asked for a riddle"
+   ],
+   "never": [
+    "a door that faces the road",
+    "a tall cupboard",
+    "rugs with a pile"
+   ],
+   "signs": [
+    "copper chimes on eaves and rails",
+    "floats and traps",
+    "smoked fish overhead"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "plank",
+       "l": 1.6
+      }
+     ],
+     [
+      "seat",
+      {
+       "kind": "log"
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "split"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "bunk",
+      {}
+     ],
+     [
+      "hammock",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "pegs",
+      {}
+     ],
+     [
+      "netwall",
+      {}
+     ],
+     [
+      "spearrail",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "fish"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ],
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  },
+  "hutan-tzel": {
+   "idea": "No metal goes up the stair, and nothing is soft.",
+   "colours": [
+    "black bone",
+    "white rubbed into cuts",
+    "blue sparks"
+   ],
+   "habits": [
+    "iron is left at the foot of the stair",
+    "spears stand point up along the wall, never lie",
+    "sap rubber on whatever touches bone",
+    "seats turned so that nobody sits with his back to the door"
+   ],
+   "never": [
+    "iron or steel in a hut",
+    "a welcome",
+    "a smooth edge"
+   ],
+   "signs": [
+    "feathers for storms",
+    "bone chimes",
+    "totem heads half cut"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "vertebra"
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "bone"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "slingbed",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "spearrail",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "rubber"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ]
+    ]
+   }
+  },
+  "murkmire-coast": {
+   "idea": "The new house keeps what the old one gives up.",
+   "colours": [
+    "rose plaster",
+    "gold thatch",
+    "green mould",
+    "shell"
+   ],
+   "habits": [
+    "one thing in every room came up out of the water, and its owner says from which house",
+    "shutters propped open to the sea",
+    "the best chest stands upstairs",
+    "floors are swept through a gap in the boards"
+   ],
+   "never": [
+    "a dry cellar",
+    "anything on the floor that a flood would spoil"
+   ],
+   "signs": [
+    "shell caps",
+    "antiques with a flood line",
+    "divers' ropes"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "plank",
+       "l": 1.7
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "split"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "bunk",
+      {
+       "tiers": 2
+      }
+     ],
+     [
+      "bunk",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "netwall",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ],
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  },
+  "naga": {
+   "idea": "What was beaten is hung up, and what was taken is slept on.",
+   "colours": [
+    "black",
+    "bone",
+    "dried blood"
+   ],
+   "habits": [
+    "loot lies in heaps by who took it",
+    "the leader sleeps apart, behind a hide",
+    "arms hang by cords with the loser's cloth on them",
+    "bones are sorted by length"
+   ],
+   "never": [
+    "a swept floor",
+    "a pair of matching things",
+    "a field or a garden"
+   ],
+   "signs": [
+    "trophies",
+    "another people's goods",
+    "skins"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "vertebra"
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "bone"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "slingbed",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "spearrail",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ]
+    ]
+   }
+  },
+  "soulrest-coast": {
+   "idea": "Every stick of it was a ship.",
+   "colours": [
+    "tar black",
+    "rust red",
+    "white stone"
+   ],
+   "habits": [
+    "hatch covers for tables, sails for doors",
+    "ropes are coiled, always, by habit",
+    "a ship's name is somewhere in the room",
+    "the stove is the galley's"
+   ],
+   "never": [
+    "a working Imperial office",
+    "a tidy front"
+   ],
+   "signs": [
+    "ribs overhead",
+    "lead patches",
+    "brass from a cabin"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "plank",
+       "l": 1.7
+      }
+     ],
+     [
+      "seat",
+      {
+       "kind": "log"
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "hatch"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "bunk",
+      {}
+     ],
+     [
+      "hammock",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "netwall",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ],
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  },
+  "archon-harbour": {
+   "idea": "Half of every household's things live under water.",
+   "colours": [
+    "white stone through water",
+    "red brick",
+    "tarred wood",
+    "indigo"
+   ],
+   "habits": [
+    "wet goods and dry goods never share a floor",
+    "a bowl for those lost at sea by every door",
+    "mats on the walls against the brick's cold",
+    "a swimmer's towel cloth by the stair"
+   ],
+   "never": [
+    "a harbour that is only a place for ships"
+   ],
+   "signs": [
+    "sealed jars",
+    "pearl shell",
+    "charts"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "plank",
+       "l": 1.6
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "hatch"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "bunk",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "netwall",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "post"
+      }
+     ],
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  },
+  "outlaws": {
+   "idea": "They carried it here and will leave it here.",
+   "colours": [
+    "firelight",
+    "grey canvas",
+    "rust"
+   ],
+   "habits": [
+    "beds where the roof is, fire where it is not",
+    "the way out is never blocked",
+    "a table is whatever is flat",
+    "food in the pot, bones on the floor"
+   ],
+   "never": [
+    "a thing they built",
+    "a thing that matches"
+   ],
+   "signs": [
+    "crates with other people's seals",
+    "one good thing among bad ones"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "log"
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "hatch"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "hammock",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "spearrail",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  },
+  "mine-burners": {
+   "idea": "They keep the fire, and they keep the count.",
+   "colours": [
+    "charcoal",
+    "rust",
+    "ember"
+   ],
+   "habits": [
+    "the fire is fed before anyone eats",
+    "Imperial tags and tallies are kept as trophies",
+    "water stands by every hearth",
+    "burnt stakes for the dead"
+   ],
+   "never": [
+    "anything raised for the Empire in working order"
+   ],
+   "signs": [
+    "numbered props",
+    "black glass",
+    "fire baskets"
+   ],
+   "makes": {
+    "seat": [
+     [
+      "seat",
+      {
+       "kind": "plank",
+       "l": 1.8
+      }
+     ]
+    ],
+    "table": [
+     [
+      "table",
+      {
+       "kind": "split"
+      }
+     ]
+    ],
+    "bed": [
+     [
+      "bunk",
+      {}
+     ],
+     [
+      "hammock",
+      {}
+     ]
+    ],
+    "wall": [
+     [
+      "spearrail",
+      {}
+     ]
+    ],
+    "work": [
+     [
+      "bench_",
+      {
+       "kind": "shell"
+      }
+     ]
+    ],
+    "lamp": [
+     [
+      "lamp",
+      {
+       "hang": "rope"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "groups": {
+  "cook": {
+   "about": "round a hearth: fuel, water and what is in the pot",
+   "extras": [
+    1,
+    3
+   ],
+   "things": [
+    {
+     "id": "wood",
+     "always": true,
+     "piece": [
+      "short firewood",
+      "firewood"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$hearth",
+      "side": "left",
+      "gap": 0.2
+     },
+     "why": [
+      "driftwood, dry",
+      "it burns green",
+      "split this morning",
+      "the last of a wreck"
+     ]
+    },
+    {
+     "id": "water",
+     "piece": {
+      "any": [
+       "murk jar",
+       "wide jar"
+      ],
+      "soulrest-coast": [
+       "store barrel",
+       "tall jar"
+      ],
+      "mine-burners": [
+       "tall jar",
+       "wide jar"
+      ]
+     },
+     "role": "store",
+     "put": {
+      "at": "$hearth",
+      "side": "right",
+      "gap": 0.25
+     },
+     "why": [
+      "water",
+      "rain, caught off the roof",
+      "brine",
+      "it stands there in case of fire"
+     ]
+    },
+    {
+     "id": "mat",
+     "piece": [
+      "rush rug",
+      "small rug"
+     ],
+     "role": "dressing",
+     "put": {
+      "at": "$hearth",
+      "side": "front",
+      "gap": 0.12
+     },
+     "why": [
+      "to sit on",
+      "burnt at one corner",
+      "where the pot is tended"
+     ]
+    },
+    {
+     "id": "basket",
+     "piece": [
+      "small wide basket",
+      "deep basket",
+      "lidded basket"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$water",
+      "side": "right",
+      "gap": 0.12
+     },
+     "why": [
+      "roots",
+      "what will be eaten tonight",
+      "herbs"
+     ]
+    }
+   ],
+   "goods": []
+  },
+  "meal": {
+   "about": "on a table: the people's own food, and one thing that tells who sits there",
+   "extras": [
+    0,
+    2
+   ],
+   "things": [
+    {
+     "id": "lamp",
+     "always": true,
+     "piece": {
+      "any": [
+       "hanging lantern"
+      ],
+      "outlaws": [
+       "candle lantern"
+      ]
+     },
+     "role": "light",
+     "put": {
+      "over": "$table",
+      "where": [
+       0.5,
+       0.5
+      ],
+      "foot": 1.95
+     },
+     "why": [
+      "over the table",
+      "it is trimmed every evening",
+      "it swung there before they came"
+     ]
+    },
+    {
+     "id": "stool",
+     "piece": [
+      "stool",
+      "saxhleel chair"
+     ],
+     "role": "seat",
+     "put": {
+      "at": "$table",
+      "side": "right",
+      "gap": 0.06
+     },
+     "why": [
+      "for a guest",
+      "hers",
+      "the one that does not rock"
+     ]
+    }
+   ],
+   "goods": [
+    {
+     "on": "$table",
+     "kind": "kitchen",
+     "count": [
+      3,
+      5
+     ],
+     "amount": [
+      "some",
+      "full"
+     ],
+     "items": {
+      "any": [
+       "bowl",
+       "beaker",
+       "bread",
+       "saltrice porridge",
+       "ale",
+       "argonia mullet",
+       "eelfin meat cooked",
+       "swamp ray meat cooked",
+       "trogfish meat cooked",
+       "red snapper meat cooked",
+       "food salmon cooked",
+       "foul fish soup"
+      ],
+      "naka-desh": [
+       "bowl",
+       "beaker",
+       "saltrice porridge",
+       "saltrice flatbread",
+       "food gourd",
+       "argonia mullet",
+       "eelfin meat cooked",
+       "swamp ray meat cooked",
+       "trogfish meat cooked",
+       "red snapper meat cooked",
+       "food salmon cooked",
+       "foul fish soup"
+      ],
+      "hutan-tzel": [
+       "bowl",
+       "snail meat cooked",
+       "an wamasu meat cooked",
+       "crocodile meat cooked",
+       "claw",
+       "food gourd"
+      ],
+      "naga": [
+       "crocodile meat cooked",
+       "swamp leviathan riblet cooked",
+       "ale",
+       "wedl cyrodilic brandy",
+       "bowl",
+       "iron dagger"
+      ],
+      "murkmire-coast": [
+       "dish",
+       "beaker",
+       "murkmire stew",
+       "fat sleeper stew",
+       "tee lel",
+       "bread",
+       "food leek",
+       "argonia mullet",
+       "eelfin meat cooked",
+       "swamp ray meat cooked",
+       "trogfish meat cooked",
+       "red snapper meat cooked",
+       "food salmon cooked",
+       "foul fish soup"
+      ],
+      "soulrest-coast": [
+       "bread",
+       "ale",
+       "food cabbage",
+       "food vegetable soup",
+       "bowl",
+       "argonia mullet",
+       "eelfin meat cooked",
+       "swamp ray meat cooked",
+       "trogfish meat cooked",
+       "red snapper meat cooked",
+       "food salmon cooked",
+       "foul fish soup"
+      ],
+      "mine-burners": [
+       "bowl",
+       "mud chowder",
+       "swamp leaf soup",
+       "beaker",
+       "bug soup"
+      ],
+      "outlaws": [
+       "food wine bottle",
+       "bread",
+       "cheese",
+       "bowl",
+       "ale",
+       "foul fish soup"
+      ]
+     }
+    }
+   ]
+  },
+  "sleep": {
+   "about": "by a bed: a mat, one box, one small thing",
+   "extras": [
+    1,
+    2
+   ],
+   "things": [
+    {
+     "id": "box",
+     "always": true,
+     "piece": [
+      "small chest",
+      "small lidded basket",
+      "small crate"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$bed",
+      "side": "right",
+      "gap": 0.1
+     },
+     "why": [
+      "the sleeper's own",
+      "clothes",
+      "nobody else opens it"
+     ]
+    },
+    {
+     "id": "mat",
+     "piece": [
+      "rush rug"
+     ],
+     "role": "dressing",
+     "put": {
+      "at": "$bed",
+      "side": "front",
+      "gap": 0.1
+     },
+     "why": [
+      "by the bed",
+      "to stand on"
+     ]
+    },
+    {
+     "id": "basket",
+     "piece": [
+      "small wide basket",
+      "deep basket"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$bed",
+      "side": "left",
+      "gap": 0.12
+     },
+     "why": [
+      "mending",
+      "what is wanted in the night"
+     ]
+    }
+   ],
+   "goods": []
+  },
+  "store": {
+   "about": "along a wall: what this household keeps, and one thing of value",
+   "extras": [
+    2,
+    4
+   ],
+   "things": [
+    {
+     "id": "chest",
+     "always": true,
+     "piece": {
+      "any": [
+       "household chest",
+       "saxhleel log chest"
+      ]
+     },
+     "role": "container",
+     "contents": "household",
+     "lock": 1,
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "along": 0.0
+     },
+     "why": [
+      "clothes and silver",
+      "the family's",
+      "the key is on a cord round somebody's neck"
+     ]
+    },
+    {
+     "id": "jar",
+     "piece": [
+      "tall jar",
+      "wide jar",
+      "murk jar"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "beside": "$chest",
+      "to": "left",
+      "gap": 0.12
+     },
+     "why": [
+      "oil",
+      "rice",
+      "salt",
+      "sap"
+     ]
+    },
+    {
+     "id": "sack",
+     "piece": [
+      "tied sack",
+      "sack"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "beside": "$chest",
+      "to": "right",
+      "gap": 0.12
+     },
+     "why": [
+      "rice",
+      "meal",
+      "somebody else's"
+     ]
+    },
+    {
+     "id": "rail",
+     "piece": {
+      "any": [
+       "wall shelf",
+       "rope coils on a rail",
+       "net and snare rail"
+      ],
+      "murkmire-coast": [
+       "small wall map",
+       "rope coils on a rail",
+       "small hanging"
+      ],
+      "archon-harbour": [
+       "small wall map",
+       "flat basket"
+      ],
+      "naga": [
+       "shield stand"
+      ]
+     },
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$zone",
+      "along": 0.28,
+      "height": 1.6
+     },
+     "why": [
+      "within reach",
+      "left for a debt",
+      "his father's"
+     ]
+    },
+    {
+     "id": "overhead",
+     "piece": [
+      "drying elves ear",
+      "hanging fish",
+      "hanging basket",
+      "long-stemmed herb bunch"
+     ],
+     "role": "dressing",
+     "put": {
+      "over": "$chest",
+      "where": [
+       0.5,
+       0.2
+      ],
+      "foot": 1.95
+     },
+     "why": [
+      "for the pot",
+      "out of the rats' reach",
+      "to dry"
+     ]
+    }
+   ],
+   "goods": []
+  },
+  "trade": {
+   "about": "a counter: shelves behind it, the goods on it, room before it",
+   "extras": [
+    1,
+    3
+   ],
+   "things": [
+    {
+     "id": "shelf",
+     "always": true,
+     "piece": [
+      "wide shop shelves",
+      "narrow shop shelves",
+      "shelf of folded cloth"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "along": 0.0
+     },
+     "why": [
+      "stock",
+      "what is not for everyone",
+      "what the water gave back"
+     ]
+    },
+    {
+     "id": "lamp",
+     "piece": [
+      "hanging lantern"
+     ],
+     "role": "light",
+     "put": {
+      "over": "$counter",
+      "where": [
+       0.4,
+       0.5
+      ],
+      "foot": 1.95
+     },
+     "why": [
+      "to look at a coin by",
+      "over the counter"
+     ]
+    },
+    {
+     "id": "seat",
+     "piece": [
+      "stool",
+      "high stool"
+     ],
+     "role": "seat",
+     "put": {
+      "at": "$counter",
+      "side": "back",
+      "gap": 0.12
+     },
+     "why": [
+      "the seller's",
+      "for the slow hours"
+     ]
+    },
+    {
+     "id": "crate",
+     "piece": [
+      "crate",
+      "stack of small casks",
+      "fish basket"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$counter",
+      "side": "left",
+      "gap": 0.12
+     },
+     "why": [
+      "today's",
+      "to be opened"
+     ]
+    }
+   ],
+   "goods": [
+    {
+     "on": "$counter",
+     "kind": "for sale",
+     "count": [
+      3,
+      5
+     ],
+     "amount": [
+      "some",
+      "full"
+     ],
+     "items": {
+      "any": [
+       "iron dagger",
+       "torch",
+       "lockpick",
+       "leather strips",
+       "bottle",
+       "food gourd"
+      ],
+      "naka-desh": [
+       "ripper eel scales",
+       "lizard tooth",
+       "argonia mullet",
+       "shell",
+       "leather strips",
+       "trogfish meat"
+      ],
+      "hutan-tzel": [
+       "resin",
+       "wamasu scales",
+       "gwar hide",
+       "leather strips",
+       "claw"
+      ],
+      "murkmire-coast": [
+       "glazed bowl",
+       "ewer",
+       "coin",
+       "gem sapphire",
+       "shell",
+       "oyster meat",
+       "skull",
+       "candle"
+      ],
+      "soulrest-coast": [
+       "blade",
+       "claw",
+       "moon sugar",
+       "hammer",
+       "nail",
+       "horn"
+      ],
+      "archon-harbour": [
+       "shell",
+       "ingot silver",
+       "gem amethyst",
+       "oyster meat",
+       "chart",
+       "greef",
+       "potent shein"
+      ],
+      "mine-burners": [
+       "obsidian",
+       "blade",
+       "charcoal",
+       "ingot iron",
+       "bog iron"
+      ],
+      "naga": [
+       "iron dagger",
+       "boot",
+       "coin",
+       "chitin plate",
+       "wedl cyrodilic brandy"
+      ],
+      "outlaws": [
+       "lockpick",
+       "moon sugar",
+       "coin",
+       "ewer",
+       "ingot silver"
+      ]
+     }
+    }
+   ]
+  },
+  "work": {
+   "about": "a work bench: tools on it, what is being made, and what falls off it",
+   "extras": [
+    1,
+    3
+   ],
+   "things": [
+    {
+     "id": "board",
+     "always": true,
+     "piece": {
+      "any": [
+       "netmaker's tool board",
+       "joiner's tool board"
+      ],
+      "hutan-tzel": [
+       "net and snare rail"
+      ],
+      "mine-burners": [
+       "smith's tool board"
+      ],
+      "soulrest-coast": [
+       "joiner's tool board"
+      ]
+     },
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$zone",
+      "along": 0.0,
+      "height": 1.55
+     },
+     "why": [
+      "each tool has its peg",
+      "two pegs are empty"
+     ]
+    },
+    {
+     "id": "offcuts",
+     "piece": [
+      "deep basket",
+      "heap of offcuts",
+      "small wide basket"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$bench",
+      "side": "left",
+      "gap": 0.12
+     },
+     "why": [
+      "offcuts",
+      "nothing is thrown away"
+     ]
+    },
+    {
+     "id": "jar",
+     "piece": [
+      "murk jar",
+      "wide jar"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$bench",
+      "side": "right",
+      "gap": 0.12
+     },
+     "why": [
+      "water",
+      "pitch",
+      "oil"
+     ]
+    },
+    {
+     "id": "half",
+     "piece": [
+      "unfinished basket",
+      "half-carved block",
+      "small crate"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$offcuts",
+      "side": "left",
+      "gap": 0.12
+     },
+     "why": [
+      "begun, and left for the tide",
+      "for tomorrow"
+     ]
+    }
+   ],
+   "goods": [
+    {
+     "on": "$bench",
+     "kind": "tools",
+     "count": [
+      2,
+      4
+     ],
+     "amount": [
+      "some",
+      "full"
+     ],
+     "items": {
+      "any": [
+       "chisel",
+       "hammer",
+       "nail",
+       "leather strips",
+       "resin"
+      ],
+      "naka-desh": [
+       "resin",
+       "leather strips",
+       "lizard tooth",
+       "iron dagger",
+       "shell"
+      ],
+      "hutan-tzel": [
+       "resin",
+       "resin#2",
+       "gwar hide",
+       "bone meal",
+       "tusk"
+      ],
+      "mine-burners": [
+       "obsidian",
+       "tong",
+       "hammer",
+       "charcoal"
+      ],
+      "naga": [
+       "teeth",
+       "tusk",
+       "iron dagger",
+       "leather strips"
+      ]
+     }
+    }
+   ]
+  },
+  "loot": {
+   "about": "a heap that was somebody else's",
+   "extras": [
+    2,
+    4
+   ],
+   "things": [
+    {
+     "id": "crate",
+     "always": true,
+     "piece": [
+      "stack of crates",
+      "crate",
+      "stack of small casks"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "along": 0.0
+     },
+     "why": [
+      "a merchant's seal, whole",
+      "for Stormhold",
+      "nobody asks"
+     ]
+    },
+    {
+     "id": "sack",
+     "piece": [
+      "tied sack",
+      "sack"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "beside": "$crate",
+      "to": "left",
+      "gap": 0.15
+     },
+     "why": [
+      "rice off the last boat",
+      "meal"
+     ]
+    },
+    {
+     "id": "barrel",
+     "piece": [
+      "store barrel",
+      "narrow barrel stand"
+     ],
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$zone",
+      "beside": "$crate",
+      "to": "right",
+      "gap": 0.15
+     },
+     "why": [
+      "a trader's brandy",
+      "ale, turned"
+     ]
+    },
+    {
+     "id": "urn",
+     "piece": [
+      "painted urn",
+      "great urn",
+      "candle stand"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$crate",
+      "side": "front",
+      "gap": 0.3
+     },
+     "why": [
+      "too large to sell here",
+      "from a chapel"
+     ]
+    },
+    {
+     "id": "roll",
+     "piece": [
+      "rope coil",
+      "small crate"
+     ],
+     "role": "store",
+     "put": {
+      "at": "$sack",
+      "side": "front",
+      "gap": 0.15
+     },
+     "why": [
+      "a bow line, cut",
+      "it has not been opened"
+     ]
+    }
+   ],
+   "goods": []
+  }
+ },
+ "rooms": {
+  "living room of a house": {
+   "groups": [
+    "cook",
+    "meal",
+    "sleep",
+    "sleep",
+    "store"
+   ],
+   "built": [
+    "bed",
+    "table",
+    "seat",
+    "wall"
+   ],
+   "per_m2": 0.6
+  },
+  "workroom over or under water": {
+   "groups": [
+    "work",
+    "store"
+   ],
+   "built": [
+    "work",
+    "wall",
+    "lamp"
+   ],
+   "per_m2": 0.35
+  },
+  "tavern and hostel": {
+   "groups": [
+    "cook",
+    "meal",
+    "meal",
+    "meal",
+    "trade",
+    "sleep"
+   ],
+   "built": [
+    "bed",
+    "seat"
+   ],
+   "per_m2": 0.4
+  },
+  "shop": {
+   "groups": [
+    "trade",
+    "store",
+    "sleep"
+   ],
+   "built": [
+    "wall"
+   ],
+   "per_m2": 0.6
+  },
+  "smithy and yard": {
+   "groups": [
+    "work",
+    "store"
+   ],
+   "built": [
+    "work",
+    "lamp"
+   ],
+   "per_m2": 0.3
+  },
+  "round hut of a post": {
+   "groups": [
+    "cook",
+    "sleep"
+   ],
+   "built": [
+    "bed",
+    "seat",
+    "wall"
+   ],
+   "per_m2": 0.5
+  },
+  "camp under something dead": {
+   "groups": [
+    "cook",
+    "loot",
+    "loot",
+    "sleep"
+   ],
+   "built": [
+    "bed",
+    "seat"
+   ],
+   "per_m2": 0.3
+  },
+  "wet room in a drowned house": {
+   "groups": [
+    "loot"
+   ],
+   "built": [],
+   "per_m2": 0.15,
+   "say": "one dry ledge has all of it"
+  },
+  "vault and flooded store": {
+   "groups": [
+    "store",
+    "loot",
+    "trade"
+   ],
+   "built": [
+    "table"
+   ],
+   "per_m2": 0.4
+  },
+  "hull house": {
+   "groups": [
+    "cook",
+    "meal",
+    "sleep",
+    "store"
+   ],
+   "built": [
+    "bed",
+    "table",
+    "lamp"
+   ],
+   "per_m2": 0.6,
+   "say": "nothing hangs on the planks: they lean in"
+  },
+  "gallery room": {
+   "groups": [
+    "cook",
+    "meal",
+    "work",
+    "sleep"
+   ],
+   "built": [
+    "bed",
+    "work"
+   ],
+   "per_m2": 0.6
+  },
+  "cellar of clay": {
+   "groups": [
+    "store"
+   ],
+   "built": [],
+   "per_m2": 0.3
+  },
+  "landing, yard and deck": {
+   "groups": [
+    "work",
+    "store",
+    "cook"
+   ],
+   "built": [
+    "work",
+    "seat",
+    "lamp"
+   ],
+   "per_m2": 0.12
+  }
+ }
+}

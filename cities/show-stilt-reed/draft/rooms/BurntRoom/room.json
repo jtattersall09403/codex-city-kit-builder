@@ -4,6 +4,7 @@
  "title": "A room off the gallery",
  "turn": 0,
  "about": "One charred room off the covered street, its own coals in the middle of the wall. A smith who splits black glass lives here.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the smith's family"
@@ -72,7 +73,7 @@
    "position": [
     1.15,
     -1.25,
-    0.0,
+    0.28,
     6.283185307179586
    ],
    "extent": [
@@ -306,7 +307,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: InBurnt"
@@ -318,10 +319,10 @@
    "slot": "gallery/room",
    "position": [
     0.0,
-    126.0,
+    1.8,
     0.0
    ],
-   "yaw": -3.141593,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: the leaf of gallery/room"
@@ -332,11 +333,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    80.5,
-    -87.5,
+    1.15,
+    -1.25,
     0.0
    ],
-   "yaw": -3.141593,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: berth"
@@ -347,11 +348,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -108.5,
-    -80.5,
+    -1.55,
+    -1.15,
     0.0
    ],
-   "yaw": -3.141593,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: hearth"
@@ -362,11 +363,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    136.5,
-    52.5,
+    1.95,
+    0.75,
     0.0
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
    "what": "BurntRoom: bench"

@@ -11,9 +11,9 @@
    "piece": "household chest",
    "role": "container",
    "put": {
-    "at": "berth-n",
-    "side": "left",
-    "gap": 0.1
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.3
    },
    "why": "the family's clothes and silver, by the grandmother's head",
    "owner": "the weir-keepers",
@@ -21,10 +21,10 @@
    "lock": 2,
    "must": true,
    "pose": [
-    -0.388,
-    4.1,
+    -2.634,
+    -1.296,
     0.0,
-    0.0
+    1.571
    ],
    "form": "ware:OakChestStore"
   },
@@ -39,8 +39,8 @@
    },
    "why": "what they sell to whoever ties up: clubs, hooks, smoked fish",
    "pose": [
-    2.62,
-    2.8,
+    2.53,
+    0.31,
     0.0,
     4.712
    ],
@@ -95,8 +95,8 @@
    },
    "why": "driftwood, dry",
    "pose": [
-    0.9,
-    0.171,
+    0.25,
+    0.371,
     0.0,
     1.571
    ],
@@ -124,43 +124,44 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "mat",
-   "piece": "small rug",
-   "role": "dressing",
-   "put": {
-    "at": "berth-w",
-    "side": "front",
-    "gap": 0.1
-   },
-   "why": "a mat to stand on",
-   "pose": [
-    -0.641,
-    3.05,
-    0.0,
-    1.571
-   ],
-   "form": "Skyrim.esm:0BF9D1"
-  },
-  {
    "id": "herbs",
    "piece": "drying frost mirriam",
    "role": "dressing",
    "put": {
     "over": "zone:A",
     "where": [
-     0.7,
+     0.32,
      0.72
     ],
     "foot": 1.95
    },
    "why": "for the pot",
    "pose": [
-    1.477,
+    -1.358,
     2.067,
     1.95,
     0.0
    ],
    "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "star",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.55
+   },
+   "why": "she wove it the year her son was hatched",
+   "pose": [
+    -2.87,
+    2.059,
+    1.214,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
   },
   {
    "id": "fish",
@@ -190,12 +191,12 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.16
+    "along": 0.06
    },
    "why": "the morning's catch goes in it",
    "pose": [
-    -2.56,
-    -2.31,
+    -2.473,
+    -2.497,
     0.0,
     1.571
    ],
@@ -212,31 +213,12 @@
    },
    "why": "a line for the trap",
    "pose": [
-    -1.812,
-    -2.31,
+    -1.725,
+    -2.497,
     0.0,
     1.571
    ],
    "form": "ware:RopeCoil"
-  },
-  {
-   "id": "star",
-   "piece": "woven star",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.52,
-    "height": 1.7
-   },
-   "why": "she wove it the year her son was hatched",
-   "pose": [
-    -2.83,
-    0.887,
-    1.363,
-    1.571
-   ],
-   "form": "King of the Murkmire.esp:0C1E68"
   },
   {
    "id": "supper",
@@ -277,9 +259,9 @@
    "id": "bed-n",
    "role": "goods",
    "put": {
-    "against": "w",
+    "against": "e",
     "in": "zone:A",
-    "along": 0.4
+    "along": 0.6
    },
    "goods": "household",
    "owner": "the weir-keepers",
@@ -291,10 +273,10 @@
    "why": "her flute and her basket",
    "wide": 0.7,
    "pose": [
-    -2.618,
+    2.481,
     -0.696,
     0.0,
-    1.5708
+    4.7124
    ]
   },
   {
@@ -312,6 +294,56 @@
     "Skyrim.esm:01397E"
    ],
    "why": "resin for the seams, a knife"
+  },
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-n"
+   },
+   "why": "her place, warmest by the wall",
+   "user": "the grandmother",
+   "pose": [
+    0.0,
+    4.22,
+    0.28,
+    1.571
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "pallet-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-w"
+   },
+   "why": "his and his wife's",
+   "user": "the gar-keeper",
+   "pose": [
+    2.38,
+    1.75,
+    0.28,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "lamp-pool",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "ledge-spot"
+   },
+   "why": "feed for the gars",
+   "pose": [
+    -2.45,
+    -2.4,
+    -1.903,
+    1.572
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
   }
  ],
  "left_free": [

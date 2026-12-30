@@ -48,6 +48,8 @@ def build():
     s.put("HearthB", lambda: gear.hearth(1.5, 1.2, BURNER, seed=5), (3.4, -5.8, g(3.4, -5.8)), 0, "the street's fire")
     s.put("SeatB", lambda: gear.seat(1.8, .36, .44, BURNER, "plank"), (3.4, -4.5, g(3.4, -4.5)), 0, "a plank to sit on")
     s.put("SeatB", None, (1.7, -5.9, g(1.7, -5.9)), 1.5, "a plank to sit on, west")
+    for i, (x, y, z) in enumerate(((1.25, .4, F), (9.7, .4, F), (5.6, .4, F+U))):
+        s.put("LampRope", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, y, z+U-.40), 0, f"a lamp hung in the gallery {i}")
     s.put("HamB", lambda: gear.hammock(2.5, who=BURNER, posts=True), (B*3.4, .55, F+U+.01), 0, "a net bed in the upper gallery")
     base.green(s, ground, (-34, -14, 36, 40), 60, 18, keep=[(-9, -17, 19, 7)], trees=.4)
     return s

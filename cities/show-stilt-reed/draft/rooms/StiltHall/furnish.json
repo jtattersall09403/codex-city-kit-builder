@@ -567,6 +567,40 @@
     "Skyrim.esm:0D8E3F"
    ],
    "why": "silver, an amethyst, picks and moon sugar"
+  },
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-1"
+   },
+   "why": "threepence, and the net over it is free",
+   "user": "a guest",
+   "pose": [
+    -3.0,
+    -0.95,
+    0.278,
+    3.142
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "pallet-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-2"
+   },
+   "why": "the same",
+   "user": "a guest",
+   "pose": [
+    -3.0,
+    -3.25,
+    0.278,
+    3.142
+   ],
+   "form": "ware:ReedPallet"
   }
  ],
  "left_free": [

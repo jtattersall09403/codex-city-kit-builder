@@ -105,6 +105,72 @@
    "form": "ware:TiedSack"
   },
   {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "spot-barrel"
+   },
+   "why": "rain, and a fish in it",
+   "contents": "stores",
+   "owner": "the squatters",
+   "pose": [
+    15.3,
+    5.7,
+    -0.016,
+    4.712
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "spot-crates"
+   },
+   "why": "a merchant's: the seals are whole",
+   "pose": [
+    11.2,
+    11.1,
+    -0.023,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-coil"
+   },
+   "why": "a diver's line",
+   "pose": [
+    13.9,
+    10.3,
+    -0.025,
+    3.142
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "urn",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "spot-urn"
+   },
+   "why": "the family's that lived here",
+   "pose": [
+    13.0,
+    11.2,
+    -0.023,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
    "id": "spread",
    "role": "goods",
    "put": {
@@ -137,6 +203,23 @@
     "Skyrim.esm:0319E5"
    ],
    "why": "soup, by the smell of it"
+  },
+  {
+   "id": "clothes",
+   "role": "goods",
+   "put": {
+    "on": "floor-clothes"
+   },
+   "goods": "household",
+   "owner": "the squatters",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "Skyrim.esm:01BCA7",
+    "Skyrim.esm:03C9FE",
+    "Skyrim.esm:0F2012"
+   ],
+   "why": "boots, a hat and yesterday's shirt"
   },
   {
    "id": "salvage",

@@ -4,6 +4,7 @@
  "title": "The yard by the shaft",
  "turn": 0,
  "about": "the street's families cook here and nobody lets the fire go out",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the elders"
@@ -213,8 +214,8 @@
  },
  "outdoors": true,
  "world": [
-  28000.0,
-  0.0,
+  168000.0,
+  140000.0,
   48.35
  ],
  "arrival": [

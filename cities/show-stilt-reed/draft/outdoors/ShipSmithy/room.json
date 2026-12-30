@@ -4,6 +4,7 @@
  "title": "The smith under the hull",
  "turn": 0,
  "about": "chains, hooks and foreign blades are mended under half a ship",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the smith"
@@ -245,8 +246,8 @@
  },
  "outdoors": true,
  "world": [
-  14000.0,
-  14000.0,
+  154000.0,
+  154000.0,
   72.2
  ],
  "arrival": [

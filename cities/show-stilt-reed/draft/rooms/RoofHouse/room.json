@@ -4,6 +4,7 @@
  "title": "A pilot's house on the roof",
  "turn": 0,
  "about": "A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
+ "units": "metres, the refs too",
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "built": {
   "by": "the pilot"
@@ -296,7 +297,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
    "what": "RoofHouse: InRoof"
@@ -307,11 +308,11 @@
    "type": "DOOR",
    "slot": "harbour/roof",
    "position": [
-    -77.0,
-    -168.0,
+    -1.1,
+    -2.4,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
    "what": "RoofHouse: the leaf of harbour/roof"
