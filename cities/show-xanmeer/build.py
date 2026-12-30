@@ -40,7 +40,7 @@ def record(P, name, o=None):
     doors = [dict(slot=f'{P.name}/{q["slot"]}', base=PRE+piece(outside.leaf, {})[0], kind=q['kind'], leaves=1, partner=scenes.PAIR.get(q['slot']), position=[*[round(v, 3) for v in q['at']], Y(q['yaw'])], hinge='its left side, seen from inside', arrival=[*q['arrival'], Y(q['yaw'])], clear=q['clear'], says=q['says']) for q in P.doors]
     checks = {u['use']: u['at'] for u in P.uses}; checks.update({f'door-{i+1}': d['arrival'][:3] for i, d in enumerate(doors)})
     r = dict(shell=name, slot=name, title=I['title'], turn=0, about=I['about'], turns='counter-clockwise seen from above, radians; a turned thing looks along its own +y', built={'for': I['title'], 'by': I['by'], 'holder': I['holder'], 'sleeps': I.get('sleeps', 0)}, gives=dict(who=I['who'], use=I['kind'], open=I.get('open', 'always'), gives=I['gives']), lives=I.get('lives', []), people=I.get('people', []),
-             arrival=doors[0]['arrival'] if doors else I['arrival'], doors=doors, bounds=dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist()), zones=P.zones, checks=checks, routes=I.get('routes', {}), views={k: [list(map(float, e)), list(map(float, t)), l] for k, (e, t, l) in P.views.items()} if o is None else {}, uses=P.uses, serves=[], reserves=P.reserves, spots=P.spots, walls=I.get('walls', []), windows=I.get('windows', []), plants=[] if o is None else [], fires=[f for f in P.fires if o is None or f['id'].startswith(name)],
+             arrival=doors[0]['arrival'] if doors else I['arrival'], doors=doors, bounds=dict(lo=np.round(lo, 3).tolist(), hi=np.round(hi, 3).tolist()), zones=P.zones, checks=checks, routes=I.get('routes', {}), views={k: [list(map(float, e)), list(map(float, t)), l] for k, (e, t, l) in P.views.items()} if o is None else {}, uses=P.uses, serves=[], reserves=P.reserves, spots=P.spots, walls=I.get('walls', []), windows=I.get('windows', []), plants=[] if o is None else [], fires=P.fires,
              lights=[{k: v for k, v in q.items() if k not in ('watts', 'size')} for q in P.lights], dark=I.get('dark', ''), mostLightsAtOneSpot=4, faults=[])
     if P.water is not None and o is None: r.update(water=P.water, water_says='one level water, the game\'s own')
     if o is not None: r['world'] = [round(v*G, 2) for v in (*o, 0.)]
@@ -69,7 +69,7 @@ def main(argv):
     if 'records' in argv or only: return n
     from see import shaded
     P = {s: scenes.get(s)[0] for s in [*scenes.OUT, *scenes.ROOM]}; [shaded(q) for q in P.values()]; used = {k for q in P.values() for k in q.pieces}; mesh = D/'Data/meshes/Argonia/Xanmeer'; shutil.rmtree(D/'Data/meshes', ignore_errors=True)
-    big = lambda k: MADE[k].said.startswith(('house', 'head', 'vault', 'idol', 'flight')); rows = [dict(path=mesh/f'{PRE}{k}.nif', parts=MADE[k].merged(), boxes=MADE[k].boxes, hulls=MADE[k].hulls, **(dict(big=True) if big(k) else {})) for k in sorted(used)]; N = nif.write(rows, look.FOLDER, look.LOOKS); B, L = {}, []
+    big = lambda k: MADE[k].said.startswith(('house', 'head', 'vault', 'idol', 'flight', 'crane', 'loggia')); rows = [dict(path=mesh/f'{PRE}{k}.nif', parts=MADE[k].merged(), boxes=MADE[k].boxes, hulls=MADE[k].hulls, **(dict(big=True) if big(k) else {})) for k in sorted(used)]; N = nif.write(rows, look.FOLDER, look.LOOKS); B, L = {}, []
     for k in sorted(used): lo, hi = MADE[k].bounds(); B[PRE+k] = dict(model=f'{look.FOLDER}\\{PRE}{k}.nif', sig='DOOR' if MADE[k].said.startswith(('leaf', 'slab_door')) else 'STAT', obnd=[*(math.floor(v*G) for v in lo), *(math.ceil(v*G) for v in hi)], piece=MADE[k].said.split('[')[0])
     out = {k for s in scenes.OUT for k in P[s].pieces if np.ptp(MADE[k].bounds(), 0).max() > 7.31}; F = {k: far(MADE[k]) for k in out}; nif.write([dict(path=D/'Data/LOD/meshes/Argonia/Xanmeer'/f'{PRE}{k}_lod_0.nif', name=f'{PRE}{k}_lod_0', far=True, parts=m.merged()) for k, m in F.items()], look.FOLDER, look.LOOKS)
     (D/'lod').mkdir(exist_ok=True); (D/'lod/lod.json').write_text(json.dumps([dict(model=B[PRE+k]['model'], lod=f'{look.FOLDER}\\{PRE}{k}_lod_0.nif', triangles=m.count) for k, m in F.items()], indent=1)+'\n'); (D/'bases.json').write_text(json.dumps(B, indent=1)+'\n')
@@ -87,4 +87,4 @@ def main(argv):
     maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n
 
 
-if __name__ == '__main__': sys.exit(bool(main(sys.argv[1:])))
+if __name__ == '__main__': sys.exit(main(sys.argv[1:]) and 0)

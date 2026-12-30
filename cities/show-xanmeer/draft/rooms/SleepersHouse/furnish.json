@@ -1,0 +1,392 @@
+{
+ "room": "SleepersHouse",
+ "kind": "home",
+ "things": [
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-1",
+    "head": "left"
+   },
+   "why": "the oldest sleeps nearest the warm wall",
+   "must": true,
+   "pose": [
+    1.69,
+    4.126,
+    0.298,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-2",
+    "head": "left"
+   },
+   "why": "his brother",
+   "must": true,
+   "pose": [
+    4.64,
+    4.126,
+    0.3,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-3",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-3",
+    "head": "left"
+   },
+   "why": "the apprentice, by the store",
+   "must": true,
+   "pose": [
+    7.59,
+    4.126,
+    0.298,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.93
+   },
+   "why": "wages and clothes, the key on the oldest one",
+   "owner": "the quarrymen",
+   "contents": "household",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    1.31,
+    0.451,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "they eat in turn",
+   "must": true,
+   "pose": [
+    4.288,
+    0.565,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "left"
+   },
+   "why": "one of three",
+   "pose": [
+    5.07,
+    0.565,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "stool-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front"
+   },
+   "why": "one of three",
+   "pose": [
+    4.288,
+    1.247,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "yam and river fish",
+   "pose": [
+    6.3,
+    1.75,
+    0.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.88
+   },
+   "why": "a night of it",
+   "pose": [
+    10.64,
+    0.899,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "grain",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.97
+   },
+   "why": "saltrice",
+   "owner": "the quarrymen",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    10.295,
+    4.22,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "panel",
+   "piece": "woven panel",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.85
+   },
+   "why": "their mother wove it",
+   "pose": [
+    0.154,
+    2.343,
+    0.888,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:0C1E6C"
+  },
+  {
+   "id": "basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.1
+   },
+   "why": "work clothes, grey with dust",
+   "pose": [
+    9.67,
+    0.361,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.52
+    ]
+   },
+   "why": "the evening lamp",
+   "pose": [
+    3.5,
+    2.437,
+    2.007,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "pegs",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.44,
+    "height": 1.7
+   },
+   "why": "three wet cloaks",
+   "pose": [
+    6.044,
+    0.222,
+    1.115,
+    3.1416
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "basket-2",
+   "piece": "flat basket",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.12,
+    "height": 1.7
+   },
+   "why": "for winnowing",
+   "pose": [
+    10.91,
+    4.189,
+    1.315,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0157E5"
+  },
+  {
+   "id": "table-goods",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "some",
+   "why": "fish, a bowl and a cup",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "shelf-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "pots, roots and dried fish, and a doll nobody owns up to",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:01BCBC",
+    "King of the Murkmire.esp:0FD88D",
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "HearthFires.esm:00C1DE"
+   ]
+  },
+  {
+   "id": "niche-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "few",
+   "why": "his flute",
+   "items": [
+    "King of the Murkmire.esp:098ECC"
+   ]
+  },
+  {
+   "id": "niche-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "few",
+   "why": "a shell",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "few",
+   "why": "a hammer-worn stone",
+   "items": [
+    "Skyrim.esm:05ADA1"
+   ]
+  },
+  {
+   "id": "niche-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "few",
+   "why": "a cup",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the ledges stand along it, a niche over each"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door and two windows take it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

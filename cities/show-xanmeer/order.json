@@ -1,2 +1,57 @@
-[{"space": "WaterHall", "made_by": "temple.py:hall", "for": "the flooded hall under the temple, its divers' watch and the chamber the priests shut"},
- {"space": "DiversCamp", "made_by": "temple.py:camp", "for": "the divers eat, sleep and sort what they bring up"}]
+[
+ {
+  "space": "WaterHall",
+  "made_by": "temple.py:hall",
+  "for": "the flooded hall under the temple, its divers' watch and the chamber the priests shut"
+ },
+ {
+  "space": "DiversCamp",
+  "made_by": "temple.py:camp",
+  "for": "the divers eat, sleep and sort what they bring up"
+ },
+ {
+  "space": "CarverShop",
+  "made_by": "street.py:carver",
+  "for": "a carver works and sells to people going up to the mesa"
+ },
+ {
+  "space": "SleepersHouse",
+  "made_by": "street.py:sleepers",
+  "for": "three quarrymen sleep on ledges of stone"
+ },
+ {
+  "space": "ElderHouse",
+  "made_by": "street.py:elder",
+  "for": "the elder keeps old offerings and a guest bed"
+ },
+ {
+  "space": "BoatStore",
+  "made_by": "street.py:store",
+  "for": "the boatman sells fish and herbs"
+ },
+ {
+  "space": "CookRow",
+  "made_by": "street.py:cooks",
+  "for": "the hamlet cooks and eats"
+ },
+ {
+  "space": "LampRooms",
+  "made_by": "lamp.py:rooms",
+  "for": "a crew keeps oil, bales and beds under the light"
+ },
+ {
+  "space": "QuarryCave",
+  "made_by": "pit.py:cave",
+  "for": "the quarry family lives here"
+ },
+ {
+  "space": "QuarryYard",
+  "made_by": "pit.py:ledge",
+  "for": "the family cooks and sells picks"
+ },
+ {
+  "space": "IdolHall",
+  "made_by": "pit.py:hall",
+  "for": "the gods thrown down, and what was offered to them"
+ }
+]

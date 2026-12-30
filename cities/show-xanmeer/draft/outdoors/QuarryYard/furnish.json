@@ -1,0 +1,159 @@
+{
+ "room": "QuarryYard",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "why": "picks are sold and mended here",
+   "must": true,
+   "pose": [
+    2.621,
+    11.163,
+    -3.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "grind",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.29
+   },
+   "why": "for picks, and for anybody's blade",
+   "pose": [
+    0.661,
+    10.807,
+    -3.05,
+    0.0
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "their supper",
+   "pose": [
+    5.852,
+    9.85,
+    -3.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "bench",
+    "side": "right",
+    "gap": 0.1
+   },
+   "why": "to watch the pot",
+   "pose": [
+    3.682,
+    11.163,
+    -3.05,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "why": "for the pot",
+   "pose": [
+    4.594,
+    11.405,
+    -3.05,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "sacks",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "at": "bench",
+    "side": "left",
+    "gap": 0.08
+   },
+   "why": "nails",
+   "pose": [
+    1.586,
+    11.163,
+    -3.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "picks, chisels, nails and torches",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "HearthFires.esm:00300F",
+    "Skyrim.esm:01D4EC",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:02F2F4"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the rock of the bench above"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the ledge runs on"
+  },
+  {
+   "id": "wall-Aw",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the ledge runs on"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the pit"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

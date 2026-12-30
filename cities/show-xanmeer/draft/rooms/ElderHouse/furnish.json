@@ -1,0 +1,435 @@
+{
+ "room": "ElderHouse",
+ "kind": "home",
+ "things": [
+  {
+   "id": "bed",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-1",
+    "head": "left"
+   },
+   "why": "her ledge; the neck-stone was her mother's",
+   "must": true,
+   "pose": [
+    0.56,
+    3.34,
+    0.298,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "guest",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "for a traveller, or somebody who must not be seen",
+   "must": true,
+   "pose": [
+    8.812,
+    0.571,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "chest",
+   "piece": "fine chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.36
+   },
+   "why": "what she has been given for keeping quiet",
+   "owner": "the elder",
+   "contents": "household",
+   "lock": 3,
+   "must": true,
+   "pose": [
+    4.286,
+    4.185,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D8831"
+  },
+  {
+   "id": "chair",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.27
+   },
+   "why": "she sits where she hears the water",
+   "must": true,
+   "pose": [
+    3.169,
+    4.33,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "her cup stands on it",
+   "pose": [
+    2.152,
+    4.113,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "fern and egg",
+   "pose": [
+    5.6,
+    2.35,
+    0.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "feathers",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.75
+   },
+   "why": "the sign of an elder",
+   "pose": [
+    6.513,
+    4.536,
+    1.316,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0C1E5C"
+  },
+  {
+   "id": "star",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.88,
+    "height": 1.7
+   },
+   "why": "over the bed",
+   "pose": [
+    0.08,
+    3.812,
+    1.363,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
+  },
+  {
+   "id": "urn",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "water from the first fall of the year",
+   "pose": [
+    6.708,
+    4.193,
+    0.0,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-2",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:A",
+    "back": "w"
+   },
+   "why": "sap for the shrine",
+   "pose": [
+    0.485,
+    0.491,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.22,
+     0.55
+    ]
+   },
+   "why": "the lamp by the beds",
+   "pose": [
+    2.494,
+    2.577,
+    2.297,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "rack",
+   "piece": "saxhleel wall rack",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.16,
+    "height": 1.75
+   },
+   "why": "a shawl and a net bag",
+   "pose": [
+    0.188,
+    1.102,
+    1.653,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:0259F4"
+  },
+  {
+   "id": "panel",
+   "piece": "woven panel",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.27,
+    "height": 1.85
+   },
+   "why": "the only cloth she kept",
+   "pose": [
+    7.181,
+    0.184,
+    0.888,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0C1E6C"
+  },
+  {
+   "id": "flat",
+   "piece": "flat basket",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.7
+   },
+   "why": "for winnowing",
+   "pose": [
+    2.512,
+    0.119,
+    1.315,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0157E5"
+  },
+  {
+   "id": "mirror",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.16,
+    "height": 1.75
+   },
+   "why": "feathers from the river birds",
+   "pose": [
+    11.273,
+    3.547,
+    1.316,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0C1E5C"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.96
+   },
+   "why": "herbs in oil",
+   "pose": [
+    11.05,
+    0.644,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.87
+   },
+   "why": "eggs from the reeds",
+   "pose": [
+    1.651,
+    0.362,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.92
+   },
+   "why": "split small, for old hands",
+   "pose": [
+    0.33,
+    1.569,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "offering-goods",
+   "role": "goods",
+   "put": {
+    "on": "offerings"
+   },
+   "goods": "for sale",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "jade, bronze and one skull, the oldest on the highest step",
+   "items": [
+    "Skyrim.esm:05ADA1",
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "King of the Murkmire.esp:1AD5D1"
+   ]
+  },
+  {
+   "id": "table-goods",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the elder",
+   "amount": "few",
+   "why": "a cup",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "niche-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "offerings",
+   "owner": "the elder",
+   "amount": "some",
+   "why": "a turtle shell and two feathers",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F"
+   ]
+  },
+  {
+   "id": "niche-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "household",
+   "owner": "the elder",
+   "amount": "some",
+   "why": "bowls and herbs",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:034D2C",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "her niches and the steps of offerings take it"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the window on the falling water"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door and the window take it"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "her ledge stands along it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

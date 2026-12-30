@@ -10,5 +10,65 @@
   "width": 0.85,
   "light": true,
   "fixture": "HearthB2A9"
+ },
+ {
+  "id": "StairStreet-fire-1",
+  "kind": "hearth",
+  "at": [
+   14222.25,
+   245.0,
+   349.16
+  ],
+  "width": 0.85,
+  "light": true,
+  "fixture": "HearthCC67"
+ },
+ {
+  "id": "StairStreet-fire-2",
+  "kind": "brazier",
+  "at": [
+   15764.84,
+   1092.0,
+   830.55
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ },
+ {
+  "id": "StairStreet-fire-3",
+  "kind": "brazier",
+  "at": [
+   16059.26,
+   1092.0,
+   830.55
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "FirebowlB469"
+ },
+ {
+  "id": "CrocodileLight-fire-1",
+  "kind": "brazier",
+  "at": [
+   30800.0,
+   -294.0,
+   221.55
+  ],
+  "width": 1.04,
+  "light": true,
+  "fixture": "Firebowl3835"
+ },
+ {
+  "id": "IdolPit-fire-1",
+  "kind": "hearth",
+  "at": [
+   46609.64,
+   689.5,
+   -209.3
+  ],
+  "width": 0.85,
+  "light": true,
+  "fixture": "HearthCC67"
  }
 ]

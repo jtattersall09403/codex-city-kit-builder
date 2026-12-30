@@ -39,6 +39,8 @@ def own(name):
     if name == 'XanLeaf': return leaf.leaf(look.LEAF)
     if name == 'XanMoss': return moss.moss()
     if name == 'XanGoods': return goods.goods(look.CLAY)
+    if name == 'XanFall':             # streaks of falling water: a stand-in for the game's own
+        n = (1024, 1024); a = field.noise(5, 3, 60, 1.1, stretch=.10, shape=n); b = field.noise(6, 14, 200, .8, stretch=.12, shape=n); k = field.ease(.8*a+.45*b, -.9, 1.1); c = field.mix(np.array([.30, .42, .42], 'f4'), np.array([.86, .92, .93], 'f4'), k); return c, (.004*k).astype('f4'), np.full(n, .6, 'f4'), 4., np.clip(k*1.5-.12, 0, 1)
     if name == 'XanGlow': return glass.window(look.PANE)
 
 

@@ -73,10 +73,10 @@ def head(kind='reptile', L=1.3, tris=None, way=None, seed=1):
         if croc:
             up = join(taper(Q, -.02, .42, .50, .46, (.27, .62), (.27, .60), r=.03), taper(Q, .36, .99, .42, .27, (.29, .52), (.30, .42), r=.03), box(Q, (.0, -.93, .43), (.24, .16, .12), .04), k=.05)
             jaw = join(taper(Q, -.02, 1.0, .48, .25, (-.02, .11), (-.02, .08), r=.02), taper(Q, -.02, .20, .50, .46, (-.02, .40), (-.02, .20), r=.03), k=.04)
-            eye = join(egg(Q, (.17, -.36, .62), (.075, .10, .075)), box(Q, (.17, -.35, .655), (.17, .24, .05), .02), k=.02); nose = egg(Q, (.065, -.95, .49), (.045, .055, .045)); F = join(up, jaw, eye, nose, k=.03)
+            eye = join(egg(Q, (.165, -.36, .605), (.070, .105, .068)), box(Q, (.168, -.35, .662), (.115, .19, .030), .012), k=.03); nose = egg(Q, (.065, -.95, .49), (.045, .055, .045)); F = join(up, jaw, eye, nose, k=.03)
             for i in range(10): u = .34+.066*i; w = .21-.080*(u-.36)/.63; F = np.minimum(F, np.minimum(bar(Q, (w-.022, -u, .31), (w-.014, -u, .205+.02*(i % 3)), .024, .006), bar(Q, (w-.030, -u-.033, .07), (w-.022, -u-.033, .17-.02*(i % 2)), .021, .006)))
             for i in range(5): F = join(F, box(Q, (.085, -.05-.07*i, .635-.004*i), (.05, .05, .07), .012), k=.02)       # scutes down the neck
-            F = F+.007*np.cos(Q[..., 1]*70)*np.clip(1-abs(Q[..., 2]-.50)*8, 0, 1)*(X > .13)
+            hide = np.clip((Q[..., 1]+.86)*4, 0, 1)*np.clip((Q[..., 2]-.28)*14, 0, 1); a, b = -Q[..., 1]*17, np.arctan2(Q[..., 2]-.40, X)*9.; F = F-.0135*hide*np.clip(np.abs(np.sin(math.pi*(a+.5*(np.floor(b) % 2))))*np.abs(np.sin(math.pi*b))-.12, 0, .55)          # square scutes over the hide
             if way: w, h = way[0]/L, way[1]/L; F = np.maximum(F, -box(Q, (0, -.30, .115+h/2), (w, 1.0, h), .02))
             return F*L
         up = join(taper(Q, -.02, .48, .56, .50, (.36, .80), (.38, .78), r=.04), taper(Q, .40, 1., .46, .34, (.42, .68), (.44, .60), r=.045), k=.05); jaw = join(taper(Q, -.02, .92, .52, .32, (.04, .22), (-.02, .11), r=.035), taper(Q, -.02, .24, .54, .48, (.04, .5), (.04, .4), r=.04), k=.04)
@@ -85,7 +85,13 @@ def head(kind='reptile', L=1.3, tris=None, way=None, seed=1):
         for i in range(5): u = .50+.105*i; w = .215-.06*(u-.5)/.5; F = np.minimum(F, np.minimum(bar(Q, (w-.03, -u, .44), (w-.022, -u, .30-.05*(i == 3)), .036, .010), bar(Q, (w-.035, -u-.05, .10), (w-.03, -u-.05, .21), .030, .010)))
         for i in range(5): a = math.pi*(.02+.115*i); c, s = math.sin(a), math.cos(a); F = np.minimum(F, box(Q, (.36*c*.86+.02, -.01-.012*i, .52+.40*s), (.11, .14, .34), .025, np.array([[s, 0, c], [0, 1, 0], [-c, 0, s]])))        # the feather ruff
         return F*L
-    w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L, open_=3, seed=seed)
+    w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L if not croc else .0007*L, open_=None if croc else 3, seed=seed)
+    if croc:                       # a course of signs let into each side of the snout, and a key along the jaw
+        for name, z0, z1, w0, w1, u0, u1, o in (('glyph', .345, .405, .42, .27, .42, .94, .014), ('fret', .035, .072, .48, .25, .10, .96, .010)):
+            for g in (-1, 1):
+                X = lambda u: g*((w0+(w1-w0)*((u-(.36 if name == 'glyph' else -.02))/(.63 if name == 'glyph' else 1.02)))/2+o)*L; q = [(X(u0), -u0*L, z0*L), (X(u1), -u1*L, z0*L), (X(u1), -u1*L, z1*L), (X(u0), -u0*L, z1*L)]; b0, b1, t = look.BAND[name]; k = t/((z1-z0)*L)/4*(u1-u0)*L; uv = [(0, b0), (k, b0), (k, b1), (0, b1)]; q, uv = (q, uv) if g < 0 else ([q[1], q[0], q[3], q[2]], [uv[0], uv[1], uv[2], uv[3]]); n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0])); q = q if n[0]*g > 0 else q[::-1]; m.quad('XanTrim', *q, uv if n[0]*g > 0 else uv[::-1], .95)
+                for zz, up in ((z0, -1), (z1, 1)): e = [(X(u0), -u0*L, zz*L), (X(u1), -u1*L, zz*L), (X(u1)-g*.03*L, -u1*L, zz*L), (X(u0)-g*.03*L, -u0*L, zz*L)]; n = np.cross(np.subtract(e[1], e[0]), np.subtract(e[2], e[0])); m.quad(SLAB, *(e if n[2]*up > 0 else e[::-1]), None, .9 if up > 0 else .5)
+    if way: w, z = way[0], .115*L; m.solid((0, -.5*L, z/2), (w+.2, L, z)); m.solid((0, -.28*L, (z+way[1]+.62*L)/2), (.40*L, .56*L, .62*L-z-way[1])); [m.solid((s*(w/2+(.23*L-w/2)/2), -.33*L, .25*L), (.23*L-w/2, .5*L, .5*L)) for s in (-1, 1)]
     if not way: hull(m, [(x*L, -y*L, z*L) for x in (-.26, .26) for y, z in ((0, 0), (.95, 0), (0, .8), (.55, .8), (1., .6))])
     return weather(m, green=.40)
 
@@ -108,23 +114,31 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1):
     m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)
 
 
-def idol(h=5.2, pose='knees', tris=7500, seed=1):
-    """A seated god of the old country on its own block, reptile-faced, square-shouldered. Its middle is the origin, it looks towards -y."""
+def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
+    """A seated god of the old country on its own block, reptile-faced, square-shouldered. Its middle is the origin, it looks towards -y. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
     def f(P):
         Q = P/h; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
         F = join(taper(X*(1, 1, 1), -.17, .15, .36, .32, (.10, .62), (.10, .56), r=.03), box(X, (.0, .03, .60), (.50, .22, .13), .04), k=.05)                 # trunk and shoulders
-        leg = join(bar(X, (.13, -.02, .20), (.165, -.33, .215), .080, .072), bar(X, (.165, -.33, .20), (.150, -.29, .03), .066, .060), box(X, (.15, -.37, .035), (.13, .20, .07), .02), k=.03); F = join(F, leg, k=.02)
+        leg = join(box(X, (.145, -.17, .205), (.17, .40, .135), .035), box(X, (.150, -.315, .11), (.145, .13, .20), .03), box(X, (.15, -.37, .035), (.15, .22, .07), .02), k=.02); F = join(F, leg, k=.02)
         F = np.minimum(F, join(box(X, (0, .02, .085), (.50, .44, .13), .015), box(X, (0, .19, .30), (.46, .08, .42), .015), k=.01))      # the seat and its back
-        if pose == 'bowl': F = join(F, bar(X, (.255, .0, .60), (.275, -.20, .50), .062, .052), bar(X, (.275, -.20, .50), (.11, -.32, .60), .052, .045), k=.02); r = np.linalg.norm(X[..., :2]-(0, -.34), axis=-1); F = np.minimum(F, np.maximum(np.maximum(r-(.12+.8*(X[..., 2]-.62)), np.abs(X[..., 2]-.675)-.05), -np.maximum(r-(.09+.8*(X[..., 2]-.62)), .65-X[..., 2])))
-        else: F = join(F, bar(X, (.255, .02, .60), (.285, -.10, .40), .062, .055), bar(X, (.285, -.10, .40), (.175, -.30, .30), .054, .046), box(X, (.17, -.335, .295), (.10, .12, .05), .015), k=.02)
+        if pose == 'bowl': F = join(F, box(X, (.262, .005, .50), (.125, .17, .27), .03), bar(X, (.262, -.02, .41), (.12, -.31, .41), .055, .046), k=.02); r = np.linalg.norm(X[..., :2]-(0, -.34), axis=-1); F = np.minimum(F, np.maximum(np.maximum(r-(.11+.7*(X[..., 2]-.42)), np.abs(X[..., 2]-.465)-.045), -np.maximum(r-(.08+.7*(X[..., 2]-.42)), .445-X[..., 2])))
+        else: F = join(F, box(X, (.262, .005, .50), (.125, .17, .27), .03), box(X, (.225, -.16, .345), (.115, .34, .105), .025, tilt(.30)), box(X, (.18, -.345, .292), (.13, .11, .05), .015), k=.015); F = np.minimum(F, box(X, (.262, -.0, .555), (.145, .19, .035), .008))
         F = np.minimum(F, np.maximum(np.abs(np.linalg.norm(Q[..., (0, 2)]-(0, .50), axis=-1)-.085)-.018, np.abs(Q[..., 1]+.15)-.03))                         # the ring on its breast
         if pose != 'broken':
             hd = join(box(X, (0, -.02, .77), (.25, .24, .22), .04), taper(X, .06, .32, .22, .15, (.70, .80), (.70, .765), r=.025), taper(X, .02, .29, .21, .14, (.645, .685), (.65, .68), r=.015), bar(X, (.105, -.09, .845), (.085, -.20, .82), .022, .016), k=.025); hd = np.minimum(hd, egg(X, (.112, -.12, .80), (.022, .032, .028)))
-            crest = np.minimum(np.minimum(box(X, (0, .02, .90), (.36, .15, .05), .012), box(X, (0, .03, .95), (.27, .13, .06), .012)), box(X, (.165, .02, .78), (.05, .12, .22), .012)); F = np.minimum(join(F, hd, k=.03), crest)
+            crest = np.minimum(np.minimum(box(X, (0, .02, .90), (.36, .15, .05), .012), box(X, (0, .03, .95), (.27, .13, .06), .012)), box(X, (.150, .02, .79), (.085, .12, .24), .012)); crest = np.minimum(crest, box(X, (0, .055, .79), (.32, .07, .26), .012)); F = np.minimum(join(F, hd, k=.03), crest)
         else: F = join(F, box(X, (0, .0, .67), (.17, .16, .09), .03), k=.03)
         F = F+.004*np.cos(Q[..., 2]*95)*((Q[..., 2] > .86) & (Q[..., 2] < .99))
         return F*h
-    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed); hull(m, [(x*h, y*h, z*h) for x in (-.27, .27) for y in (-.48, .24) for z in (0, .26)]); hull(m, [(x*h, y*h, z*h) for x in (-.27, .27) for y in (-.18, .24) for z in (.26, .66)]); hull(m, [(x*h, y*h, z*h) for x in (-.18, .18) for y in (-.30, .12) for z in (.66, .98)]); return weather(m, damp=1.6, green=.5)
+    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed)
+    def strip(name, x, y, z0, z1, u=0.): v0, v1, t = look.BAND[name]; k = t/((z1-z0)*h)/4; m.quad('XanTrim', *[(i*x*h, y*h, z*h) for i, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))], [(u, v0), (u+2*x*h*k, v0), (u+2*x*h*k, v1), (u, v1)], 1.)
+    strip('fret', .243, -.2025, .022, .068)
+    if pose != 'broken': strip('glyph', .172, -.0585, .880, .920, .2); strip('meander', .128, -.0385, .925, .975)
+    weather(m, damp=1.6, green=.5); A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
+    for rows in m.parts.values():
+        for k, (P, UV, C, N) in enumerate(rows): rows[k] = (P @ A.T, UV, C, N @ A.T)
+    for x, y, z in ((.27, (-.48, .24), (0, .26)), (.27, (-.18, .24), (.26, .66)), (.18, (-.30, .12), (.66, .98))): hull(m, np.array([(i*x*h, j*h, k*h) for i in (-1, 1) for j in y for k in z]) @ A.T)
+    return m
 
 
 PIECES = {f.__name__: f for f in (head, serpent, idol)}

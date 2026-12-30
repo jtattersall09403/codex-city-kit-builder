@@ -1,0 +1,268 @@
+{
+ "room": "CookRow",
+ "kind": "works",
+ "things": [
+  {
+   "id": "table",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.45
+   },
+   "why": "they eat in turn, standing or on a stool",
+   "must": true,
+   "pose": [
+    -13.899,
+    5.209,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "bench",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "roots are cut here",
+   "must": true,
+   "pose": [
+    -19.239,
+    3.595,
+    4.928,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "seat-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "left",
+    "slide": 0
+   },
+   "why": "whoever comes sits",
+   "pose": [
+    -14.919,
+    5.209,
+    4.928,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "the hamlet's one pot",
+   "pose": [
+    -16.825,
+    3.5,
+    4.978,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "grain",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "saltrice",
+   "owner": "the hamlet",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -17.833,
+    5.325,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.2
+   },
+   "why": "water",
+   "pose": [
+    -16.942,
+    5.408,
+    4.928,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "pickled gourds",
+   "pose": [
+    -9.658,
+    5.496,
+    4.928,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "lamp",
+   "piece": "saxhleel lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "supper is after dark",
+   "pose": [
+    -13.899,
+    5.209,
+    6.927,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000016"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.92
+   },
+   "why": "a week of it",
+   "pose": [
+    -8.534,
+    5.428,
+    4.928,
+    0.0
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "baskets",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "why": "onions",
+   "pose": [
+    -7.366,
+    3.951,
+    4.928,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "herbs",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.66,
+    "height": 2.0
+   },
+   "why": "herbs and gourds dry on the net",
+   "pose": [
+    -11.524,
+    5.656,
+    6.563,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "table-goods",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "bowls, cups, a pie and roots",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:01BCBC",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+    "HearthFires.esm:003538"
+   ]
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "kitchen",
+   "owner": "the hamlet",
+   "amount": "full",
+   "why": "a knife, roots and eggs",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:0318FA"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "a niche and the drying net"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "goods stand along it"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the work bench stands along it"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

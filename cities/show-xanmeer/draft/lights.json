@@ -1,1 +1,70 @@
-[]
+[
+ {
+  "kind": "lantern",
+  "at": [
+   14427.08,
+   -595.0,
+   262.5
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a hung lantern"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   15374.4,
+   -595.0,
+   262.5
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a hung lantern"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   14772.72,
+   21.0,
+   518.53
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a hung lantern"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   30800.0,
+   252.0,
+   319.55
+  ],
+  "radius": 5.0,
+  "strength": 0.9,
+  "colour": [
+   1.0,
+   0.68,
+   0.34
+  ],
+  "shadow": false,
+  "fixture": "a small lamp the crew hangs in the throat"
+ }
+]

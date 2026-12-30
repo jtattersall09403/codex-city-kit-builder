@@ -54,7 +54,8 @@ class Place:
     def reserve(self, id, at, yaw, m=None, role='top', extent=None):
         """Something built that goods lie on, or a spot kept for one thing. Its front is its own -y."""
         c, s = math.cos(yaw), math.sin(yaw)
-        if m is not None: P = np.concatenate([r[0].reshape(-1, 3) for q in m.parts.values() for r in q]); lo, hi = P.min(0), P.max(0); mid = (lo+hi)/2; extent = [*(hi-lo)[:2], hi[2]+(.0 if role != 'top' else .45)]; at = (at[0]+c*mid[0]-s*mid[1], at[1]+s*mid[0]+c*mid[1], at[2])
+        if getattr(m, 'berth', None): bx, by, bz, bl, bd = m.berth; extent = [bl, bd, 1.2]; at = (at[0]+c*bx-s*by, at[1]+s*bx+c*by, at[2]+bz)
+        elif m is not None: P = np.concatenate([r[0].reshape(-1, 3) for q in m.parts.values() for r in q]); lo, hi = P.min(0), P.max(0); mid = (lo+hi)/2; extent = [*(hi-lo)[:2], getattr(m, 'top', hi[2])]; at = (at[0]+c*mid[0]-s*mid[1], at[1]+s*mid[0]+c*mid[1], at[2])
         self.reserves.append(dict(id=id, role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round(extent, 3).tolist(), built=role == 'top'))
 
     def zone(self, name, lo, hi, high=3.): self.zones.append(dict(zone=name, lo=[round(float(v), 3) for v in lo], hi=[*[round(float(v), 3) for v in hi[:2]], round(lo[2]+high, 3)], headroom=high))
@@ -64,7 +65,7 @@ class Place:
     def wall(self, a, b, z=0., h=3.66, **kw):
         """An inner wall from a to b, looking to the right of the way it runs."""
         d = np.subtract(b, a); L = float(np.hypot(*d)); y = math.atan2(d[1], d[0]); u = d/L; n = np.array([-u[1], u[0]])
-        for x, sill, w, hh, deep in kw.get('niches', ()): self.reserve(f'niche-{sum(r["id"].startswith("niche") for r in self.reserves)+1}', (*(np.array(a)+u*x+n*deep/2), z+sill), y, extent=[w-.08, deep-.06, hh-.05])
+        for x, sill, w, hh, deep in kw.get('niches', ()): self.reserve(f'niche-{sum(r["id"].startswith("niche") for r in self.reserves)+1}', (*(np.array(a)+u*x+n*deep/2), z+sill-.10), y, extent=[w-.08, deep-.06, .10])
         return self.put(inside.wall, (*a, z), y, L=round(L, 4), h=h, **kw)
 
     def chamber(self, *a, at=(0, 0), **kw):

@@ -1,0 +1,385 @@
+{
+ "room": "IdolHall",
+ "kind": "temple",
+ "things": [
+  {
+   "id": "chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "fills": "chest"
+   },
+   "why": "the offerings of those who closed the hall",
+   "owner": "free",
+   "contents": "offerings",
+   "lock": 3,
+   "must": true,
+   "pose": [
+    1.2,
+    14.01,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "urn-1",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "oil for the bowls",
+   "pose": [
+    10.79,
+    0.729,
+    0.0,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-2",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.88
+   },
+   "why": "sap for the gods",
+   "pose": [
+    1.832,
+    0.491,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "urn-3",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.7
+   },
+   "why": "set down by the last priest",
+   "pose": [
+    8.775,
+    14.133,
+    0.0,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "urn-4",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.78
+   },
+   "why": "its fellow",
+   "pose": [
+    9.767,
+    14.089,
+    0.0,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.75
+   },
+   "why": "the thieves pack faces in straw",
+   "pose": [
+    0.272,
+    2.165,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "crate-2",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.45
+   },
+   "why": "one face is in it already",
+   "pose": [
+    0.27,
+    1.423,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "to lower the faces",
+   "pose": [
+    12.447,
+    2.024,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bed",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "against": "e",
+    "in": "zone:B",
+    "along": 0.35
+   },
+   "why": "the leader's bed",
+   "pose": [
+    12.236,
+    13.056,
+    0.0,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "straw",
+   "pose": [
+    12.436,
+    1.251,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.22
+   },
+   "why": "left by mourners",
+   "pose": [
+    3.091,
+    14.298,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "urn-5",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.06
+   },
+   "why": "seed for the dead year",
+   "pose": [
+    0.734,
+    11.796,
+    0.0,
+    1.5708
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "crate-goods",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.27
+   },
+   "goods": "tools",
+   "owner": "the thieves",
+   "amount": "some",
+   "why": "a saw's wedges, a chisel and a lamp",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0318EC",
+    "Skyrim.esm:012FDF"
+   ],
+   "wide": 1.0,
+   "pose": [
+    9.111,
+    0.365,
+    0.0,
+    3.1416
+   ]
+  },
+  {
+   "id": "niche-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "jade and a dish",
+   "items": [
+    "Skyrim.esm:05ADA1",
+    "ArgonianLakeHouse.esl:000009"
+   ]
+  },
+  {
+   "id": "niche-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "a skull and gold",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:05AD9E"
+   ]
+  },
+  {
+   "id": "niche-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-3"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "two cups",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:00000C"
+   ]
+  },
+  {
+   "id": "niche-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-4"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "a flute and a shell",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the heap begins here"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door, and an urn on each side"
+  },
+  {
+   "id": "wall-Aw",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the thieves' crates"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the thieves' tools"
+  },
+  {
+   "id": "wall-Bn",
+   "at": "zone:B",
+   "wall": "n",
+   "why": "the largest god sits against it"
+  },
+  {
+   "id": "wall-Bw",
+   "at": "zone:B",
+   "wall": "w",
+   "why": "a niche and an urn"
+  },
+  {
+   "id": "wall-Be",
+   "at": "zone:B",
+   "wall": "e",
+   "why": "a niche and the leader's bed"
+  },
+  {
+   "id": "wall-Bs",
+   "at": "zone:B",
+   "wall": "s",
+   "why": "the heap ends here"
+  },
+  {
+   "id": "wall-Mn",
+   "at": "zone:M",
+   "wall": "n",
+   "why": "fallen gods"
+  },
+  {
+   "id": "wall-Ms",
+   "at": "zone:M",
+   "wall": "s",
+   "why": "fallen gods"
+  },
+  {
+   "id": "wall-Mw",
+   "at": "zone:M",
+   "wall": "w",
+   "why": "fallen gods lie to the height of the niche"
+  },
+  {
+   "id": "wall-Me",
+   "at": "zone:M",
+   "wall": "e",
+   "why": "fallen gods lie to the height of the niche"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

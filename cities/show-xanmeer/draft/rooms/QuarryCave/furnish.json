@@ -1,0 +1,412 @@
+{
+ "room": "QuarryCave",
+ "kind": "home",
+ "things": [
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-1",
+    "head": "left"
+   },
+   "why": "the quarryman and his wife",
+   "must": true,
+   "pose": [
+    0.56,
+    3.74,
+    0.298,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "ledge-2",
+    "head": "left"
+   },
+   "why": "his brother",
+   "must": true,
+   "pose": [
+    8.584,
+    3.46,
+    0.298,
+    3.1416
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.26
+   },
+   "why": "the three of them eat here",
+   "must": true,
+   "pose": [
+    2.616,
+    5.285,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "chair-1",
+   "piece": "chair",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "left"
+   },
+   "why": "his",
+   "pose": [
+    1.762,
+    5.285,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:02EC1C"
+  },
+  {
+   "id": "chair-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.66
+   },
+   "why": "hers",
+   "pose": [
+    5.961,
+    5.596,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "all they own that locks",
+   "owner": "the quarry family",
+   "contents": "household",
+   "lock": 1,
+   "must": true,
+   "pose": [
+    2.028,
+    0.418,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "board",
+   "piece": "cloth rack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.26
+   },
+   "why": "dusty clothes, never quite dry",
+   "pose": [
+    6.543,
+    0.478,
+    0.0,
+    3.1416
+   ],
+   "form": "Valenwood.esp:03287C"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.92
+   },
+   "why": "flour from Soulrest",
+   "owner": "the quarry family",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    0.367,
+    1.928,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.3
+    ]
+   },
+   "why": "the evening lamp",
+   "pose": [
+    2.743,
+    1.756,
+    2.126,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "washing",
+   "pose": [
+    0.228,
+    0.875,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "why": "kept dry for the ledge fire",
+   "pose": [
+    0.847,
+    5.624,
+    0.0,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.94
+   },
+   "why": "pickled roots",
+   "pose": [
+    8.159,
+    5.67,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "pegs",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.94
+   },
+   "why": "for the sledge",
+   "pose": [
+    0.775,
+    0.247,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "sack",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "meal",
+   "pose": [
+    8.721,
+    0.816,
+    0.0,
+    4.7124
+   ],
+   "form": "Skyrim.esm:10E886"
+  },
+  {
+   "id": "basket-2",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "why": "wedges of dry wood",
+   "pose": [
+    8.87,
+    5.185,
+    0.0,
+    4.743
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "why": "water from the ledge",
+   "pose": [
+    7.147,
+    5.471,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sleep"
+   },
+   "why": "on cold rock",
+   "pose": [
+    1.8,
+    3.4,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "table-goods",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "some",
+   "why": "bread, bowls and a cup",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "HearthFires.esm:003538"
+   ]
+  },
+  {
+   "id": "shelf-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "for sale",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "picks, chisels, nails, torches and hinges",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "HearthFires.esm:00300F",
+    "Skyrim.esm:01D4EC",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:02F2F4"
+   ]
+  },
+  {
+   "id": "niche-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "some",
+   "why": "a book and a doll",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "HearthFires.esm:00C1DE"
+   ]
+  },
+  {
+   "id": "niche-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "some",
+   "why": "one bowl and the face of a small god",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:19DFC9"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-An",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the shelf and two niches"
+  },
+  {
+   "id": "wall-As",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door, the tools and the chest"
+  },
+  {
+   "id": "wall-Aw",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "their ledge"
+  },
+  {
+   "id": "wall-Ae",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the brother's ledge"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

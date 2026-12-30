@@ -104,9 +104,9 @@ def jaw_bar(seed=1):
     m = Mesh(); block(m, (0, -.05, .72), (.86, .16, .98), None, .03, 'k', R=random.Random(1)); h = carved.head('reptile', .62, 1500); m.add(h, (0, -.10, .86)); m.hulls = []; craft.member(m, (0, -.36, 1.12), (0, -.92, 1.16), .05, .05, look.BRONZE, 'bar', col=1.2); block(m, (0, -.92, 1.08), (.24, .06, .06), None, .01, '', 'XanMetal', 1.2); m.solid((0, -.35, 1.1), (.5, .6, .6)); return m
 
 
-def bed_ledge(L=2.2, d=1.12, h=.36, who='sleeper', seed=1):
-    """Where a Stone-Sleeper lies: a ledge of one stone with a neck-stone, its long back against a wall at y 0. A sleeping pallet goes on it."""
-    m = Mesh(); R = random.Random(f'bed{L}{seed}'); block(m, (0, -d/2, 0), (L-.12, d-.12, h-.16), None, .02, 'kdu', R=R, tone=.9); block(m, (0, -d/2, h-.16), (L, d, .16), None, .03, 'k', R=R, rough=.05); block(m, (-L/2+.16, -d/2, h), (.18, .52, .12), None, .045, 'd', R=R); _band(m, 'fret', -L/2+.12, L/2-.12, .03, h-.21, -d+.045, 'XanPaint'); m.solid((0, -d/2, h/2), (L, d, h)); m.lie = h; return weather(m, damp=.2, green=0)
+def bed_ledge(L=2.6, d=1.12, h=.30, who='sleeper', seed=1):
+    """Where a Stone-Sleeper lies: a ledge of one stone with a neck-stone, its long back against a wall at y 0. A sleeping pallet goes on it, its head to the stone."""
+    m = Mesh(); R = random.Random(f'bed{L}{seed}'); block(m, (0, -d/2, 0), (L-.12, d-.12, h-.16), None, .02, 'kdu', R=R, tone=.9); block(m, (0, -d/2, h-.16), (L, d, .16), None, .03, 'k', R=R, rough=.05); block(m, (-L/2+.14, -d/2, h), (.20, d-.3, .20), None, .05, 'd', R=R, rough=.05); m.berth = (.14, -d/2, h, L-.34, d-.02); _band(m, 'fret', -L/2+.12, L/2-.12, .03, h-.21, -d+.045, 'XanPaint'); m.solid((0, -d/2, h/2), (L, d, h)); m.lie = h; return weather(m, damp=.2, green=0)
 
 
 def bench(L=2.2, d=.46, h=.44, who='sleeper', seed=1):
@@ -138,3 +138,13 @@ def shelf(L=1.8, boards=3, d=.34, gap=.46, foot=.52, seed=1):
 
 
 PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, firebowl, great_lamp, sun_disc, slab_door, jaw_bar, bed_ledge, bench, counter, hearth, shelf)}
+
+
+def basin(w=1.8, d=1.3, h=.52, seed=1):
+    """A stone trough for running water, or for washing. Its water is the game's."""
+    m = Mesh(); R = random.Random(f'basin{w}{d}{seed}'); t = .22
+    for i in range(4): A = rot(i*math.pi/2); a, y = ((w, d) if i % 2 == 0 else (d-2*t, w)); block(m, A @ np.array((0, -y/2+t/2, 0)), (a, t, h), A, .035, 'd', R=R, rough=.05); m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2); _band(m, 'ripple', -a/2+.06, a/2-.06, .12, h-.28, -y/2-.010, 'XanPaint', A)
+    m.quad(SLAB, *[(x*(w/2-t), y*(d/2-t), .10) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .4); m.solid((0, 0, .05), (w, d, .1)); return weather(m, damp=.4, green=.35)
+
+
+PIECES['basin'] = basin

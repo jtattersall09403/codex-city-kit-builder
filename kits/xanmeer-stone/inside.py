@@ -101,8 +101,8 @@ def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1)
 
 def ceiling(w, d, kind='old', beams=0, seed=1):
     """A flat roof of long slabs, a corner at the origin, seen from below. beams: stone beams across it."""
-    m = Mesh(); R = random.Random(f'ceiling{w}{d}{seed}'); c = cuts(R, w, 1.1)
-    for a, b in zip(c, c[1:]): z = R.uniform(0, .03); o = R.random(); t = R.uniform(.62, .80); m.quad(SLAB, (a, 0, z), (a, d, z), (b, d, z), (b, 0, z), [(0, a/4+o), (d/4, a/4+o), (d/4, b/4+o), (0, b/4+o)], t); m.quad(SLAB, (b, 0, -.0), (b, 0, .05), (b, d, .05), (b, d, 0), None, .3)
+    m = Mesh(); R = random.Random(f'ceiling{w}{d}{seed}'); c = cuts(R, w+.5, 1.1); c = [v-.25 for v in c]; e0, e1 = -.25, d+.25
+    for a, b in zip(c, c[1:]): z = -R.uniform(0, .03); o = R.random(); t = R.uniform(.62, .80); m.quad(SLAB, (a, e0, z), (a, e1, z), (b, e1, z), (b, e0, z), [(0, a/4+o), (d/4, a/4+o), (d/4, b/4+o), (0, b/4+o)], t); [m.quad(SLAB, *(q if g else q[::-1]), None, .3) for g in (0, 1) for q in ([(b, e0, -.04), (b, e0, .06), (b, e1, .06), (b, e1, -.04)],)]
     for i in range(beams): x = w*(i+1)/(beams+1); block(m, (x, d/2, -.30), (.42, d, .32), None, .035, 'uk', R=R, tone=.8)
     m.solid((w/2, d/2, .2), (w, d, .4)); return m
 
@@ -132,18 +132,25 @@ def passage(L=2*U, w=1.6, h=2.6, drop=0., kind='old', ends=(False, False), seed=
     return soot(m, -99)
 
 
-def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', seed=1):
-    """The floor of a room over another, a corner at the origin, with its trap in the middle. state: 'shut' (the slab in place), 'fallen' (gone), 'ragged' (more of the floor went with it), 'hung' (the slab hangs by one side)."""
+def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, seed=1):
+    """The floor of a room over another, a corner at the origin, with a trap in its middle. state: 'shut' (the slab in place), 'fallen' (gone), 'ragged' (more of the floor went with it), 'hung' (the slab hangs by one side), 'none'.
+    stair: (x0, y0, x1, y1) left open for a stair down."""
     import shapely as sh
-    m = Mesh(); R = random.Random(f'shaft{w}{d}{state}{seed}'); g = hole/2*(1.35 if state == 'ragged' else 1.); c = np.array([w/2, d/2]); n = 4 if state != 'ragged' else 13; a = np.linspace(0, math.tau, n, endpoint=False)+math.pi/4
-    o = c+np.stack([np.cos(a), np.sin(a)], 1)*(g*math.sqrt(2) if n == 4 else np.array([g*R.uniform(.85, 1.3) for _ in a])[:, None]); P = [(0, 0), (w, 0), (w, d), (0, d)]
-    if state == 'shut': m.poly('XanFlag', [(*p, 0) for p in P]); m.poly(SLAB, [(*p, -thick) for p in P][::-1], None, .5); m.solid((w/2, d/2, -thick/2), (w, d, thick))
-    else:
-        m.poly('XanFlag', [(*p, 0) for p in P], None, .95, [[(*q, 0) for q in o]]); m.poly(SLAB, [(*p, -thick) for p in P][::-1], None, .5, [[(*q, -thick) for q in o]])
-        for i in range(n): p, q = o[i], o[(i+1) % n]; m.quad(SLAB if n == 4 else 'XanRock', (*q, 0), (*p, 0), (*p, -thick), (*q, -thick), None, .6)
-        r = np.abs(o-c).max(); [m.solid((*v[:2], -thick/2), (*v[2:], thick)) for v in ((w/2, (d/2-r)/2, w, d/2-r), (w/2, d-(d/2-r)/2, w, d/2-r), ((w/2-r)/2, d/2, w/2-r, 2*r), (w-(w/2-r)/2, d/2, w/2-r, 2*r))]
-    if state != 'ragged':
-        for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .12), rot(A), .02, 'd', R=R)       # the raised rim
+    from shapely.geometry import Polygon
+    m = Mesh(); R = random.Random(f'shaft{w}{d}{state}{seed}'); g = hole/2*(1.35 if state == 'ragged' else 1.); c = np.array([w/2, d/2]); n = 4 if state != 'ragged' else 13; a = np.linspace(0, math.tau, n, endpoint=False)+math.pi/4; H = []
+    if state not in ('shut', 'none'): H.append((c+np.stack([np.cos(a), np.sin(a)], 1)*(g*math.sqrt(2) if n == 4 else np.array([g*R.uniform(.85, 1.3) for _ in a])[:, None]), n > 4))
+    if stair: x0, y0, x1, y1 = stair; H.append((np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), False))
+    whole = Polygon([(0, 0), (w, 0), (w, d), (0, d)]).difference(sh.union_all([Polygon(q) for q, _ in H])) if H else Polygon([(0, 0), (w, 0), (w, d), (0, d)])
+    for part in sh.get_parts(whole):
+        part = sh.orient_polygons(part); q = np.array(part.exterior.coords)[:-1]; I = [np.array(r.coords)[:-1] for r in part.interiors]; m.poly('XanFlag', [(*p, 0) for p in q], None, .95, [[(*p, 0) for p in r] for r in I]); m.poly(SLAB, [(*p, -thick) for p in q][::-1], None, .5, [[(*p, -thick) for p in r[::-1]] for r in I])
+    for o, rough in H:
+        for i in range(len(o)): p, q = o[i], o[(i+1) % len(o)]; m.quad('XanRock' if rough else SLAB, (*p, 0), (*q, 0), (*q, -thick), (*p, -thick), None, .6)
+    xs, ys = sorted({0, w, *[float(np.clip(v, 0, w)) for o, _ in H for v in (o[:, 0].min(), o[:, 0].max())]}), sorted({0, d, *[float(np.clip(v, 0, d)) for o, _ in H for v in (o[:, 1].min(), o[:, 1].max())]})
+    for x0, x1 in zip(xs, xs[1:]):
+        for y0, y1 in zip(ys, ys[1:]):
+            if min(x1-x0, y1-y0) > .02 and not any(o[:, 0].min() < (x0+x1)/2 < o[:, 0].max() and o[:, 1].min() < (y0+y1)/2 < o[:, 1].max() for o, _ in H): m.solid(((x0+x1)/2, (y0+y1)/2, -thick/2), (x1-x0, y1-y0, thick))
+    if state in ('shut', 'fallen', 'hung'):
+        for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
     if state == 'hung': block(m, (w/2+hole/2-.12, d/2, -thick-hole+.1), (.24, hole-.1, hole-.1), rot(0, .10), .03, '', R=R, rough=.1)
     return m
 
