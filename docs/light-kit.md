@@ -61,6 +61,7 @@ seen from the step in front of it, with what stands before it.
 3. `interactions.json`: each door's slot id (from `buildings.json`, never changed once out), building, kind (entry, trap, gallery, swing), position, turn, the leaf's key.
 4. `rooms/<slot>/room.json`: its refs in the same form, arrival, room bounds, light spots, reserved spots (what stands there, height under it, turn, extent), headroom, and who lives or works there.
 5. `fires.json`, and `fires` in each `room.json`: every hearth, fire bowl, forge, candle, lamp and chimney, each with its light ([fire](fire-kit.md)). `lights.json` and a room's `lights` hold only what is not a fire (daylight, a glow). No spot reached by more than six lights, fires counted, no shape by more than four.
+   `moving_water.json`, and `moving_water` with `still_water` in each `room.json`: every fall, trickle, drip, spout, channel and run of sap, as rows that `kits/core/lite/water.py` gives with the hole your stone leaves ([water](water.md)).
    `plants.json`, and `plants` in each `room.json`: every plant that grows from earth, by kind, height and place ([plants](plant-kit.md)). It takes the place of `planting.jsonl`. No plant of the kit's own is exported except climbers, which are part of their wall.
 6. `land.npz` (height, weight, x, y) or the patch over our heightmap, with the heightmap build it was cut from, and ground paint strokes.
 7. `lod/`: an outside model over 512 units long has a far cut (about one seventh of its triangles or fewer).
