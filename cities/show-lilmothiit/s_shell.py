@@ -24,7 +24,7 @@ gz = lambda x, y: float(land.ground(CX+x, CY+y))
 def SCENE(v):
     k = "shell"
     return dict(id="shell-pits", key=k, title="The store pits in the shell bank", peoples=["lilmothiit"], review=False, line="The fox-folk kept their stores in pits dug in a bank of old shells. The sea has broken one open, smugglers use another, and a great crab sits in front of the last.", radius=34, rooms=["ShellPits"], start=(-20., -9., 60.), hour="day",
-                views=[v(k, "from the beach", (21.5, -10.6), (4., 0., 1.5), 22), v(k, "the broken pit", (12.5, -10.5), (15.5, -.5, 1.9), 22), v(k, "the sunken domes", (-22., -5.), (-14.5, 1.5, 1.9), 26), v(k, "the smugglers' door", (4.6, 13.), (2.6, 5., 2.2), 26), v(k, "from the tide", (4., -15.5), (9., 0., 2.2), 24)],
+                views=[v(k, "from the beach", (21.5, -10.6), (4., 0., 1.5), 22), v(k, "the broken pit", (12.6, -7.4), (15.2, -.3, 2.0), 20), v(k, "the sunken domes", (-22., -5.), (-14.5, 1.5, 1.9), 26), v(k, "the smugglers' door", (4.6, 13.), (2.6, 5., 2.2), 26), v(k, "from the tide", (4., -15.5), (9., 0., 2.2), 24)],
                 inside=("ShellPits", "s_shell", "pits"), stands_for=["lilmothiit-ruin-12-m110", "lilmothiit-ruin-14-m113", "shalaia", "lilmothiit-ruin-23-m103"],
                 covers=["dome", "mouth", "den-door", "pit", "shell-bank", "shell-wall", "neck-jars", "smugglers", "chamber", "run", "hearth", "murals", "fox-bed", "clay-shelf", "store-jars", "kit-cache"])
 
@@ -286,7 +286,7 @@ def pits():
           goods("s3", "shelf-3", "household", "bowls and a ladle", FREE, "bowl|dish|ladle", "full"), goods("s4", "shelf-4", "offerings", "a shell with a pearl's place in it", FREE, "shell|candle", "few")]
     R.people = [dict(who=WHO, at="table", side="back", does="counts")]
     R.gives = dict(who=WHO, before="a square door in white shell", use="dungeon", open="by day", lock="none", gives=[dict(kind="goods", what="the sealed jar in the last pit", new=False, at=["mix"]), dict(kind="treasure", what="the smugglers' strongbox", new=False, at=["box"])], why="daylight falls through each pit's mouth on what is left in it")
-    R.view("the first pit", (-1.9, -1.3, 1.62), (1.9, .9, 1.1), 17)
+    R.view("the first pit", (-2.2, .9, 1.62), (1.9, -.5, 1.0), 17)
     R.view("the smugglers' pit", tuple(p2.at+[1.9, -1.4, 1.62]), tuple(p2.at+[-1.1, 1.0, 1.]), 17)
     R.view("the great pit", tuple(P[3].at+[-3.2, -1.2, 1.62]), tuple(P[3].at+[2.0, 1.2, 1.2]), 16)
     R.view("the last pit", tuple(e.at+[-1.3, 1.6, 1.62]), tuple(e.at+[.5, -1.6, .6]), 16)

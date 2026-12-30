@@ -17,13 +17,14 @@ from rec import H, Room, Space, box, goods, it
 CX, CY = land.AT["mould"]
 WHO, FREE = "a mould-gatherer who did not come home", "free"
 gz = lambda x, y: float(land.ground(CX+x, CY+y))
+SLID = ((.40, 1, 5.0), (.68, 1, 4.2), (.52, -1, 4.6))     # where the hill's flank has slid: how far along, which side, how long
 SPINE = [(8.5, -11.), (12.5, -5.), (14.8, 2.), (14.5, 9.), (12., 15.5)]
 
 
 def SCENE(v):
     k = "mould"
     return dict(id="mould-halls", key=k, title="The halls that light themselves", peoples=["lilmothiit"], review=False, line="Glowing mould lights the flooded halls where the fox-folk's clans met. A passage from them runs under the backbone of a giant crocodile.", radius=34, rooms=["MouldHalls"], start=(-9., -19., 25.), hour="dusk",
-                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (2.6, -9.4), (13.2, 3.2, 3.3), 19), v(k, "among the plates", (3.4, -5.6, 3.2), (13.2, 1.6, 3.0), 18), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
+                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (2.6, -9.4), (13.2, 3.2, 3.3), 19), v(k, "among the plates", (6.2, -4.4, 4.6), (13.4, 2.6, 3.9), 18), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
                 inside=("MouldHalls", "s_mould", "halls"), stands_for=["lilmothiit-ruin-19-m110", "lilmothiit-ruin-20-m105", "lilmothiit-ruin-1-m107", "lilmothiit-ruin-m6-m97"],
                 covers=["mould", "flood", "map-wall", "bamboo", "bone-roof", "plates", "ridge", "mouth", "den-door", "chamber", "run", "clay-shelf", "store-jars"])
 
@@ -65,7 +66,7 @@ def outside(s):
     x_ = np.linspace(-1, 1, 11)
     for q in range(3600):                                    # grass and fern over the whole hill, thick on its flanks
         i = int(g.integers(1, b.r.n)); u = float(g.uniform(-.97, .97))
-        if abs(u) < .10:
+        if abs(u) < .10 or any(abs(i-t*b.r.n)*b.r.length/b.r.n < l*.62 and u*sd > .12 for t, sd, l in SLID):
             continue
         k = b.section(i)
         w = np.interp(i/b.r.n, np.linspace(0, 1, 5), (4., 8.5, 11., 9.5, 4.5))/2
@@ -76,11 +77,11 @@ def outside(s):
     E_.sward(m, np.delete(P, slice(0, None, 3), 0), 6, "grass", (.22, .58))
     s.put("BoneSward", m, o, 0., "building")
     m = Mesh()                                              # its flank has slid twice: the backbone shows, and the ends of ribs
-    for i, (t, sd, l) in enumerate(((.40, 1, 5.0), (.68, 1, 4.2), (.52, -1, 4.6))):
+    for i, (t, sd, l) in enumerate(SLID):
         j = int(t*b.r.n)
         q = b.r.P[j]+b.r.S[j]*sd*4.1
         n_ = math.atan2(*(b.r.S[j]*sd)[[1, 0]])
-        N.scar(m, (q[0], q[1], float(lift(q[0], q[1]))+.15), n_, l, 1.75, .95, i+3, 4+i % 2, i != 1)
+        N.scar(m, (q[0], q[1], float(lift(q[0], q[1]))+.15), n_, l*1.25, 2.3, .95, i+3, 4+i % 2, i != 1, 1.75)
         for k in range(5):
             r_ = q+K.side(n_)*(k-2)*.9+K.out(n_)*g.uniform(.7, 1.6)
             E_.boulder(m, (r_[0], r_[1], float(lift(r_[0], r_[1]))+.05), g.uniform(.12, .30), i*9+k)
@@ -140,6 +141,8 @@ def outside(s):
     for i in range(34):
         t = -1.75+i*(math.tau-.95)/34+.05*math.sin(i*5)
         r, k, h_ = ring[i*3 % 8]
+        if -.35 < t < 1.25 and h_ > 6:                      # behind the plates the sky stays open
+            k, h_ = (("shrub", 2.4), ("banana", 4.6), ("palm", 3.))[i % 3]
         q = r+1.5*math.sin(i*2.7)
         s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
 
@@ -177,11 +180,12 @@ def halls():
         if k != "D":
             st_ = dict(A=.62, B=.2, C=.42)[k]
             M_.ribs(m, c, dict(A=7, B=6, C=8)[k], st_, dict(A=.13, B=.12, C=.16)[k], None, (.62,), .62, seed=ord(k))
+            M_.hoop(m, c, .11, None, .62, ord(k))
             for i in range(dict(A=9, B=7, C=13)[k]):        # mould stands out of the wall in shelves
                 t = st_+.45+i*math.tau/dict(A=9, B=7, C=13)[k]
                 if k == "C" and abs(math.remainder(t-1.72, math.tau)) < .46:
                     continue
-                M_.brackets(m, c, t, 1.2+.75*(i*7 % 3), .17+.05*(i % 3), 4+i % 3, i)
+                M_.brackets(m, c, t, 1.2+.75*(i*7 % 3), .20+.06*(i % 3), 4+i % 3, i)
             for t0, t1 in dict(A=((2.0, 2.55), (3.55, 4.3)), B=((2.0, 3.6), (4.0, 5.2)), C=((2.5, 3.5), (.0, .75)))[k]:      # a ledge at the water's level, to set things down on
                 M_.bench(m, c, t0, t1, .52, .62, .8, .95, int(t0*9))
             K.peg_rail(m, c, dict(A=5.45, B=4.6, C=2.55)[k], 1.75, 1.8, 7, 2, toys=False)

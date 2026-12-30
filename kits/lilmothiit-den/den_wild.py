@@ -10,7 +10,7 @@ from lite import cliff
 
 B = craft.Stock(BONE, dict(all=(0., 1.)), 2., "bone")
 BLACK, OLD = (.105, .125, .165), (1.12, 1.06, .94)
-PLATES = dict(low=1.7, mid=2.9, high=4.1)
+PLATES = dict(low=2.0, mid=3.4, high=5.0)
 BAMBOO = dict(young=6., grown=10., old=14.)
 
 
@@ -77,7 +77,7 @@ def plate(m, at, a, size="mid", seed=0, sunk=.5, lean=0.):
     m.solid(at+up*h*.45-o*.05*h, (.55*h, .2*h, h*.9), a)
 
 
-def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True):
+def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=1.):
     """Where the turf has slid from a buried beast: raw earth in a hill's flank with roots over its lip, vertebrae in a row and the ends of ribs that come out of it. a: the way the flank looks."""
     g = np.random.default_rng(seed)
     at, o, s = np.asarray(at, float), K.out(a), K.side(a)
@@ -103,7 +103,7 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True):
         for i in range(n):
             x = -.62+1.24*i/(n-1)
             c = f(x, .30+.05*math.sin(i))+o*.16
-            k = 1.25-.35*abs(x)
+            k = (1.25-.35*abs(x))*big
             craft.turned(m, c-s*.26*k, s, [(0, .13*k), (.05, .19*k), (.14, .14*k), (.30*k, .12*k), (.42*k, .18*k), (.48*k, .13*k)], B, "all", 9, OLD)
             for d in (up*.9+o*.25, o*.8-up*.1):
                 d = F.unit(d)
@@ -113,7 +113,7 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True):
         c = f(x, .82)
         r = high*.75
         P = [c+o*(r*math.sin(q)*.75-.1)+up*(r*(math.cos(q)-1)*1.05)+s*.12*q for q in np.linspace(-.25, 2.0, 9)]
-        F.limb(m, P, np.linspace(.105, .03, 9), B, "all", 7, np.array(OLD)*np.linspace(.75, 1.05, 9)[:, None])
+        F.limb(m, P, np.linspace(.105, .03, 9)*(.5+.5*big), B, "all", 7, np.array(OLD)*np.linspace(.75, 1.05, 9)[:, None])
 
 
 def shell_cliff(m, top, line, high=3.3, seed=0, lift=None, sea=(0, -1), ends=(1., .55), notch=()):

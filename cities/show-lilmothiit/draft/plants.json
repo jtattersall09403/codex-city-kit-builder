@@ -1365,6 +1365,380 @@
  },
  {
   "id": "show-lilmothiit/plant-125",
+  "kind": "tree",
+  "at": [
+   1818.2,
+   -1693.9,
+   85.6
+  ],
+  "tall": 12.9,
+  "turn": 0.0
+ },
+ {
+  "id": "show-lilmothiit/plant-126",
+  "kind": "tree",
+  "at": [
+   2194.4,
+   -1470.5,
+   84.9
+  ],
+  "tall": 11.8,
+  "turn": 1.0
+ },
+ {
+  "id": "show-lilmothiit/plant-127",
+  "kind": "tallpalm",
+  "at": [
+   2055.9,
+   -977.2,
+   86.8
+  ],
+  "tall": 14.5,
+  "turn": 2.0
+ },
+ {
+  "id": "show-lilmothiit/plant-128",
+  "kind": "tree",
+  "at": [
+   2477.0,
+   -811.4,
+   89.3
+  ],
+  "tall": 12.9,
+  "turn": 3.0
+ },
+ {
+  "id": "show-lilmothiit/plant-129",
+  "kind": "tree",
+  "at": [
+   2478.4,
+   -517.5,
+   85.3
+  ],
+  "tall": 11.8,
+  "turn": 4.0
+ },
+ {
+  "id": "show-lilmothiit/plant-130",
+  "kind": "tallpalm",
+  "at": [
+   2289.5,
+   -230.8,
+   82.5
+  ],
+  "tall": 14.5,
+  "turn": 5.0
+ },
+ {
+  "id": "show-lilmothiit/plant-131",
+  "kind": "tree",
+  "at": [
+   2682.9,
+   35.7,
+   92.2
+  ],
+  "tall": 12.9,
+  "turn": 6.0
+ },
+ {
+  "id": "show-lilmothiit/plant-132",
+  "kind": "tree",
+  "at": [
+   2379.5,
+   347.8,
+   87.1
+  ],
+  "tall": 11.8,
+  "turn": 7.0
+ },
+ {
+  "id": "show-lilmothiit/plant-133",
+  "kind": "tallpalm",
+  "at": [
+   2289.8,
+   697.7,
+   79.7
+  ],
+  "tall": 14.5,
+  "turn": 8.0
+ },
+ {
+  "id": "show-lilmothiit/plant-134",
+  "kind": "tree",
+  "at": [
+   2411.5,
+   1184.8,
+   107.5
+  ],
+  "tall": 12.9,
+  "turn": 9.0
+ },
+ {
+  "id": "show-lilmothiit/plant-135",
+  "kind": "tree",
+  "at": [
+   1885.5,
+   1329.8,
+   131.9
+  ],
+  "tall": 11.8,
+  "turn": 10.0
+ },
+ {
+  "id": "show-lilmothiit/plant-136",
+  "kind": "tallpalm",
+  "at": [
+   1832.5,
+   1729.8,
+   147.3
+  ],
+  "tall": 14.5,
+  "turn": 11.0
+ },
+ {
+  "id": "show-lilmothiit/plant-137",
+  "kind": "tree",
+  "at": [
+   1668.3,
+   2015.1,
+   134.4
+  ],
+  "tall": 12.9,
+  "turn": 12.0
+ },
+ {
+  "id": "show-lilmothiit/plant-138",
+  "kind": "tree",
+  "at": [
+   1253.2,
+   1899.1,
+   164.6
+  ],
+  "tall": 11.8,
+  "turn": 13.0
+ },
+ {
+  "id": "show-lilmothiit/plant-139",
+  "kind": "tallpalm",
+  "at": [
+   1209.3,
+   2339.2,
+   131.2
+  ],
+  "tall": 14.5,
+  "turn": 14.0
+ },
+ {
+  "id": "show-lilmothiit/plant-140",
+  "kind": "tree",
+  "at": [
+   878.9,
+   2337.3,
+   151.2
+  ],
+  "tall": 12.9,
+  "turn": 15.0
+ },
+ {
+  "id": "show-lilmothiit/plant-141",
+  "kind": "tree",
+  "at": [
+   513.5,
+   2263.1,
+   173.7
+  ],
+  "tall": 11.8,
+  "turn": 16.0
+ },
+ {
+  "id": "show-lilmothiit/plant-142",
+  "kind": "tallpalm",
+  "at": [
+   185.8,
+   2685.6,
+   140.8
+  ],
+  "tall": 14.5,
+  "turn": 17.0
+ },
+ {
+  "id": "show-lilmothiit/plant-143",
+  "kind": "tree",
+  "at": [
+   -218.8,
+   2363.5,
+   172.3
+  ],
+  "tall": 12.9,
+  "turn": 18.0
+ },
+ {
+  "id": "show-lilmothiit/plant-144",
+  "kind": "tree",
+  "at": [
+   -593.8,
+   2352.7,
+   157.9
+  ],
+  "tall": 11.8,
+  "turn": 19.0
+ },
+ {
+  "id": "show-lilmothiit/plant-145",
+  "kind": "tallpalm",
+  "at": [
+   -1004.4,
+   2478.6,
+   133.0
+  ],
+  "tall": 14.5,
+  "turn": 20.0
+ },
+ {
+  "id": "show-lilmothiit/plant-146",
+  "kind": "tree",
+  "at": [
+   -1105.4,
+   2006.8,
+   126.7
+  ],
+  "tall": 12.9,
+  "turn": 21.0
+ },
+ {
+  "id": "show-lilmothiit/plant-147",
+  "kind": "tree",
+  "at": [
+   -1463.0,
+   2093.4,
+   118.3
+  ],
+  "tall": 11.8,
+  "turn": 22.0
+ },
+ {
+  "id": "show-lilmothiit/plant-148",
+  "kind": "tallpalm",
+  "at": [
+   -1701.3,
+   1948.9,
+   108.7
+  ],
+  "tall": 14.5,
+  "turn": 23.0
+ },
+ {
+  "id": "show-lilmothiit/plant-149",
+  "kind": "tree",
+  "at": [
+   -1696.7,
+   1523.3,
+   90.7
+  ],
+  "tall": 12.9,
+  "turn": 24.0
+ },
+ {
+  "id": "show-lilmothiit/plant-150",
+  "kind": "tree",
+  "at": [
+   -2206.4,
+   1478.6,
+   88.6
+  ],
+  "tall": 11.8,
+  "turn": 25.0
+ },
+ {
+  "id": "show-lilmothiit/plant-151",
+  "kind": "tallpalm",
+  "at": [
+   -2234.3,
+   1034.1,
+   83.4
+  ],
+  "tall": 14.5,
+  "turn": 26.0
+ },
+ {
+  "id": "show-lilmothiit/plant-152",
+  "kind": "tree",
+  "at": [
+   -2258.2,
+   630.8,
+   93.9
+  ],
+  "tall": 12.9,
+  "turn": 27.0
+ },
+ {
+  "id": "show-lilmothiit/plant-153",
+  "kind": "tree",
+  "at": [
+   -2675.4,
+   324.8,
+   97.3
+  ],
+  "tall": 11.8,
+  "turn": 28.0
+ },
+ {
+  "id": "show-lilmothiit/plant-154",
+  "kind": "tallpalm",
+  "at": [
+   -2345.3,
+   -28.8,
+   87.8
+  ],
+  "tall": 14.5,
+  "turn": 29.0
+ },
+ {
+  "id": "show-lilmothiit/plant-155",
+  "kind": "tree",
+  "at": [
+   -2441.1,
+   -311.7,
+   80.8
+  ],
+  "tall": 12.9,
+  "turn": 30.0
+ },
+ {
+  "id": "show-lilmothiit/plant-156",
+  "kind": "tree",
+  "at": [
+   -2585.2,
+   -612.1,
+   70.0
+  ],
+  "tall": 11.8,
+  "turn": 31.0
+ },
+ {
+  "id": "show-lilmothiit/plant-157",
+  "kind": "tallpalm",
+  "at": [
+   -2148.0,
+   -765.8,
+   84.7
+  ],
+  "tall": 14.5,
+  "turn": 32.0
+ },
+ {
+  "id": "show-lilmothiit/plant-158",
+  "kind": "tree",
+  "at": [
+   -2307.4,
+   -1167.6,
+   75.0
+  ],
+  "tall": 12.9,
+  "turn": 33.0
+ },
+ {
+  "id": "show-lilmothiit/plant-159",
   "kind": "fern",
   "at": [
    14688.4,
@@ -1375,7 +1749,7 @@
   "turn": 1.58
  },
  {
-  "id": "show-lilmothiit/plant-126",
+  "id": "show-lilmothiit/plant-160",
   "kind": "leafy",
   "at": [
    14931.1,
@@ -1386,7 +1760,7 @@
   "turn": 1.45
  },
  {
-  "id": "show-lilmothiit/plant-127",
+  "id": "show-lilmothiit/plant-161",
   "kind": "fern",
   "at": [
    16394.7,
@@ -1397,7 +1771,7 @@
   "turn": 5.63
  },
  {
-  "id": "show-lilmothiit/plant-128",
+  "id": "show-lilmothiit/plant-162",
   "kind": "shrub",
   "at": [
    13555.3,
@@ -1408,7 +1782,7 @@
   "turn": 3.4
  },
  {
-  "id": "show-lilmothiit/plant-129",
+  "id": "show-lilmothiit/plant-163",
   "kind": "leafy",
   "at": [
    13294.5,
@@ -1419,7 +1793,7 @@
   "turn": 2.62
  },
  {
-  "id": "show-lilmothiit/plant-130",
+  "id": "show-lilmothiit/plant-164",
   "kind": "flowering",
   "at": [
    15935.8,
@@ -1430,7 +1804,7 @@
   "turn": 5.83
  },
  {
-  "id": "show-lilmothiit/plant-131",
+  "id": "show-lilmothiit/plant-165",
   "kind": "fern",
   "at": [
    13625.9,
@@ -1441,7 +1815,7 @@
   "turn": 4.21
  },
  {
-  "id": "show-lilmothiit/plant-132",
+  "id": "show-lilmothiit/plant-166",
   "kind": "leafy",
   "at": [
    15525.7,
@@ -1452,7 +1826,7 @@
   "turn": 5.53
  },
  {
-  "id": "show-lilmothiit/plant-133",
+  "id": "show-lilmothiit/plant-167",
   "kind": "fern",
   "at": [
    13429.1,
@@ -1463,7 +1837,7 @@
   "turn": 4.08
  },
  {
-  "id": "show-lilmothiit/plant-134",
+  "id": "show-lilmothiit/plant-168",
   "kind": "shrub",
   "at": [
    15091.7,
@@ -1474,7 +1848,7 @@
   "turn": 1.38
  },
  {
-  "id": "show-lilmothiit/plant-135",
+  "id": "show-lilmothiit/plant-169",
   "kind": "leafy",
   "at": [
    16036.8,
@@ -1485,7 +1859,7 @@
   "turn": 0.84
  },
  {
-  "id": "show-lilmothiit/plant-136",
+  "id": "show-lilmothiit/plant-170",
   "kind": "flowering",
   "at": [
    15849.6,
@@ -1496,7 +1870,7 @@
   "turn": 5.94
  },
  {
-  "id": "show-lilmothiit/plant-137",
+  "id": "show-lilmothiit/plant-171",
   "kind": "fern",
   "at": [
    13426.7,
@@ -1507,7 +1881,7 @@
   "turn": 2.63
  },
  {
-  "id": "show-lilmothiit/plant-138",
+  "id": "show-lilmothiit/plant-172",
   "kind": "leafy",
   "at": [
    15117.9,
@@ -1518,7 +1892,7 @@
   "turn": 4.9
  },
  {
-  "id": "show-lilmothiit/plant-139",
+  "id": "show-lilmothiit/plant-173",
   "kind": "fern",
   "at": [
    13127.4,
@@ -1529,7 +1903,7 @@
   "turn": 3.77
  },
  {
-  "id": "show-lilmothiit/plant-140",
+  "id": "show-lilmothiit/plant-174",
   "kind": "shrub",
   "at": [
    12653.6,
@@ -1540,7 +1914,7 @@
   "turn": 3.51
  },
  {
-  "id": "show-lilmothiit/plant-141",
+  "id": "show-lilmothiit/plant-175",
   "kind": "leafy",
   "at": [
    15089.6,
@@ -1551,7 +1925,7 @@
   "turn": 1.4
  },
  {
-  "id": "show-lilmothiit/plant-142",
+  "id": "show-lilmothiit/plant-176",
   "kind": "flowering",
   "at": [
    12664.4,
@@ -1562,7 +1936,7 @@
   "turn": 2.99
  },
  {
-  "id": "show-lilmothiit/plant-143",
+  "id": "show-lilmothiit/plant-177",
   "kind": "fern",
   "at": [
    15794.9,
@@ -1573,7 +1947,7 @@
   "turn": 5.96
  },
  {
-  "id": "show-lilmothiit/plant-144",
+  "id": "show-lilmothiit/plant-178",
   "kind": "leafy",
   "at": [
    13084.3,
@@ -1584,7 +1958,7 @@
   "turn": 3.14
  },
  {
-  "id": "show-lilmothiit/plant-145",
+  "id": "show-lilmothiit/plant-179",
   "kind": "fern",
   "at": [
    13509.7,
@@ -1595,7 +1969,7 @@
   "turn": 3.87
  },
  {
-  "id": "show-lilmothiit/plant-146",
+  "id": "show-lilmothiit/plant-180",
   "kind": "shrub",
   "at": [
    16515.7,
@@ -1606,7 +1980,7 @@
   "turn": 5.77
  },
  {
-  "id": "show-lilmothiit/plant-147",
+  "id": "show-lilmothiit/plant-181",
   "kind": "leafy",
   "at": [
    13039.8,
@@ -1617,7 +1991,7 @@
   "turn": 2.54
  },
  {
-  "id": "show-lilmothiit/plant-148",
+  "id": "show-lilmothiit/plant-182",
   "kind": "flowering",
   "at": [
    16015.4,
@@ -1628,7 +2002,7 @@
   "turn": 6.05
  },
  {
-  "id": "show-lilmothiit/plant-149",
+  "id": "show-lilmothiit/plant-183",
   "kind": "fern",
   "at": [
    14314.3,
@@ -1639,7 +2013,7 @@
   "turn": 4.37
  },
  {
-  "id": "show-lilmothiit/plant-150",
+  "id": "show-lilmothiit/plant-184",
   "kind": "leafy",
   "at": [
    15131.2,
@@ -1650,7 +2024,7 @@
   "turn": 1.19
  },
  {
-  "id": "show-lilmothiit/plant-151",
+  "id": "show-lilmothiit/plant-185",
   "kind": "fern",
   "at": [
    13991.0,
@@ -1661,7 +2035,7 @@
   "turn": 1.95
  },
  {
-  "id": "show-lilmothiit/plant-152",
+  "id": "show-lilmothiit/plant-186",
   "kind": "shrub",
   "at": [
    16029.4,
@@ -1672,7 +2046,7 @@
   "turn": 5.47
  },
  {
-  "id": "show-lilmothiit/plant-153",
+  "id": "show-lilmothiit/plant-187",
   "kind": "leafy",
   "at": [
    13423.8,
@@ -1683,7 +2057,7 @@
   "turn": 3.81
  },
  {
-  "id": "show-lilmothiit/plant-154",
+  "id": "show-lilmothiit/plant-188",
   "kind": "flowering",
   "at": [
    15853.3,
@@ -1694,7 +2068,7 @@
   "turn": 5.92
  },
  {
-  "id": "show-lilmothiit/plant-155",
+  "id": "show-lilmothiit/plant-189",
   "kind": "fern",
   "at": [
    15557.6,
@@ -1705,7 +2079,7 @@
   "turn": 0.76
  },
  {
-  "id": "show-lilmothiit/plant-156",
+  "id": "show-lilmothiit/plant-190",
   "kind": "leafy",
   "at": [
    15948.8,
@@ -1716,7 +2090,7 @@
   "turn": 5.58
  },
  {
-  "id": "show-lilmothiit/plant-157",
+  "id": "show-lilmothiit/plant-191",
   "kind": "fern",
   "at": [
    15795.8,
@@ -1727,7 +2101,7 @@
   "turn": 5.4
  },
  {
-  "id": "show-lilmothiit/plant-158",
+  "id": "show-lilmothiit/plant-192",
   "kind": "shrub",
   "at": [
    14369.7,
@@ -1738,7 +2112,7 @@
   "turn": 1.84
  },
  {
-  "id": "show-lilmothiit/plant-159",
+  "id": "show-lilmothiit/plant-193",
   "kind": "leafy",
   "at": [
    15838.6,
@@ -1749,7 +2123,7 @@
   "turn": 0.04
  },
  {
-  "id": "show-lilmothiit/plant-160",
+  "id": "show-lilmothiit/plant-194",
   "kind": "flowering",
   "at": [
    15621.4,
@@ -1760,7 +2134,7 @@
   "turn": 5.68
  },
  {
-  "id": "show-lilmothiit/plant-161",
+  "id": "show-lilmothiit/plant-195",
   "kind": "fern",
   "at": [
    15030.0,
@@ -1771,7 +2145,7 @@
   "turn": 4.89
  },
  {
-  "id": "show-lilmothiit/plant-162",
+  "id": "show-lilmothiit/plant-196",
   "kind": "leafy",
   "at": [
    12782.7,
@@ -1782,7 +2156,7 @@
   "turn": 3.05
  },
  {
-  "id": "show-lilmothiit/plant-163",
+  "id": "show-lilmothiit/plant-197",
   "kind": "fern",
   "at": [
    16872.3,
@@ -1793,7 +2167,7 @@
   "turn": 0.22
  },
  {
-  "id": "show-lilmothiit/plant-164",
+  "id": "show-lilmothiit/plant-198",
   "kind": "shrub",
   "at": [
    15068.5,
@@ -1804,7 +2178,7 @@
   "turn": 1.24
  },
  {
-  "id": "show-lilmothiit/plant-165",
+  "id": "show-lilmothiit/plant-199",
   "kind": "leafy",
   "at": [
    16273.1,
@@ -1815,7 +2189,7 @@
   "turn": 0.78
  },
  {
-  "id": "show-lilmothiit/plant-166",
+  "id": "show-lilmothiit/plant-200",
   "kind": "flowering",
   "at": [
    13824.6,
@@ -1826,7 +2200,7 @@
   "turn": 2.54
  },
  {
-  "id": "show-lilmothiit/plant-167",
+  "id": "show-lilmothiit/plant-201",
   "kind": "fern",
   "at": [
    12583.8,
@@ -1837,7 +2211,7 @@
   "turn": 3.05
  },
  {
-  "id": "show-lilmothiit/plant-168",
+  "id": "show-lilmothiit/plant-202",
   "kind": "leafy",
   "at": [
    15707.2,
@@ -1848,7 +2222,7 @@
   "turn": 0.49
  },
  {
-  "id": "show-lilmothiit/plant-169",
+  "id": "show-lilmothiit/plant-203",
   "kind": "fern",
   "at": [
    14913.5,
@@ -1859,7 +2233,7 @@
   "turn": 1.4
  },
  {
-  "id": "show-lilmothiit/plant-170",
+  "id": "show-lilmothiit/plant-204",
   "kind": "shrub",
   "at": [
    14599.0,
@@ -1870,7 +2244,7 @@
   "turn": 1.64
  },
  {
-  "id": "show-lilmothiit/plant-171",
+  "id": "show-lilmothiit/plant-205",
   "kind": "leafy",
   "at": [
    12437.9,
@@ -1881,7 +2255,7 @@
   "turn": 2.95
  },
  {
-  "id": "show-lilmothiit/plant-172",
+  "id": "show-lilmothiit/plant-206",
   "kind": "flowering",
   "at": [
    14104.1,
@@ -1892,7 +2266,7 @@
   "turn": 1.85
  },
  {
-  "id": "show-lilmothiit/plant-173",
+  "id": "show-lilmothiit/plant-207",
   "kind": "fern",
   "at": [
    12901.1,
@@ -1903,7 +2277,7 @@
   "turn": 2.55
  },
  {
-  "id": "show-lilmothiit/plant-174",
+  "id": "show-lilmothiit/plant-208",
   "kind": "leafy",
   "at": [
    13013.1,
@@ -1914,7 +2288,7 @@
   "turn": 3.43
  },
  {
-  "id": "show-lilmothiit/plant-175",
+  "id": "show-lilmothiit/plant-209",
   "kind": "fern",
   "at": [
    15795.4,
@@ -1925,7 +2299,7 @@
   "turn": 0.62
  },
  {
-  "id": "show-lilmothiit/plant-176",
+  "id": "show-lilmothiit/plant-210",
   "kind": "shrub",
   "at": [
    13975.9,
@@ -1936,7 +2310,7 @@
   "turn": 4.29
  },
  {
-  "id": "show-lilmothiit/plant-177",
+  "id": "show-lilmothiit/plant-211",
   "kind": "leafy",
   "at": [
    13737.6,
@@ -1947,7 +2321,7 @@
   "turn": 2.63
  },
  {
-  "id": "show-lilmothiit/plant-178",
+  "id": "show-lilmothiit/plant-212",
   "kind": "flowering",
   "at": [
    15295.6,
@@ -1958,7 +2332,7 @@
   "turn": 5.29
  },
  {
-  "id": "show-lilmothiit/plant-179",
+  "id": "show-lilmothiit/plant-213",
   "kind": "fern",
   "at": [
    14222.2,
@@ -1969,7 +2343,7 @@
   "turn": 4.34
  },
  {
-  "id": "show-lilmothiit/plant-180",
+  "id": "show-lilmothiit/plant-214",
   "kind": "leafy",
   "at": [
    13872.9,
@@ -1980,7 +2354,7 @@
   "turn": 2.32
  },
  {
-  "id": "show-lilmothiit/plant-181",
+  "id": "show-lilmothiit/plant-215",
   "kind": "fern",
   "at": [
    14781.0,
@@ -1991,7 +2365,7 @@
   "turn": 1.54
  },
  {
-  "id": "show-lilmothiit/plant-182",
+  "id": "show-lilmothiit/plant-216",
   "kind": "shrub",
   "at": [
    13048.9,
@@ -2002,7 +2376,7 @@
   "turn": 3.01
  },
  {
-  "id": "show-lilmothiit/plant-183",
+  "id": "show-lilmothiit/plant-217",
   "kind": "leafy",
   "at": [
    16224.1,
@@ -2013,7 +2387,7 @@
   "turn": 6.16
  },
  {
-  "id": "show-lilmothiit/plant-184",
+  "id": "show-lilmothiit/plant-218",
   "kind": "flowering",
   "at": [
    15123.5,
@@ -2024,7 +2398,7 @@
   "turn": 1.16
  },
  {
-  "id": "show-lilmothiit/plant-185",
+  "id": "show-lilmothiit/plant-219",
   "kind": "fern",
   "at": [
    13601.2,
@@ -2035,7 +2409,7 @@
   "turn": 3.79
  },
  {
-  "id": "show-lilmothiit/plant-186",
+  "id": "show-lilmothiit/plant-220",
   "kind": "leafy",
   "at": [
    15848.8,
@@ -2046,7 +2420,7 @@
   "turn": 5.98
  },
  {
-  "id": "show-lilmothiit/plant-187",
+  "id": "show-lilmothiit/plant-221",
   "kind": "fern",
   "at": [
    13486.3,
@@ -2057,7 +2431,7 @@
   "turn": 4.16
  },
  {
-  "id": "show-lilmothiit/plant-188",
+  "id": "show-lilmothiit/plant-222",
   "kind": "shrub",
   "at": [
    15134.1,
@@ -2068,7 +2442,7 @@
   "turn": 1.25
  },
  {
-  "id": "show-lilmothiit/plant-189",
+  "id": "show-lilmothiit/plant-223",
   "kind": "tree",
   "at": [
    15414.9,
@@ -2079,7 +2453,7 @@
   "turn": -1.15
  },
  {
-  "id": "show-lilmothiit/plant-190",
+  "id": "show-lilmothiit/plant-224",
   "kind": "banana",
   "at": [
    15575.9,
@@ -2090,7 +2464,7 @@
   "turn": -1.04
  },
  {
-  "id": "show-lilmothiit/plant-191",
+  "id": "show-lilmothiit/plant-225",
   "kind": "palm",
   "at": [
    15746.1,
@@ -2101,7 +2475,7 @@
   "turn": -0.86
  },
  {
-  "id": "show-lilmothiit/plant-192",
+  "id": "show-lilmothiit/plant-226",
   "kind": "tallpalm",
   "at": [
    16299.9,
@@ -2112,7 +2486,7 @@
   "turn": -0.64
  },
  {
-  "id": "show-lilmothiit/plant-193",
+  "id": "show-lilmothiit/plant-227",
   "kind": "tree",
   "at": [
    16359.7,
@@ -2123,7 +2497,7 @@
   "turn": -0.47
  },
  {
-  "id": "show-lilmothiit/plant-194",
+  "id": "show-lilmothiit/plant-228",
   "kind": "tallpalm",
   "at": [
    16811.8,
@@ -2134,7 +2508,7 @@
   "turn": -0.36
  },
  {
-  "id": "show-lilmothiit/plant-195",
+  "id": "show-lilmothiit/plant-229",
   "kind": "tree",
   "at": [
    16691.3,
@@ -2145,7 +2519,7 @@
   "turn": -0.24
  },
  {
-  "id": "show-lilmothiit/plant-196",
+  "id": "show-lilmothiit/plant-230",
   "kind": "tree",
   "at": [
    16942.2,
@@ -2156,7 +2530,7 @@
   "turn": -0.05
  },
  {
-  "id": "show-lilmothiit/plant-197",
+  "id": "show-lilmothiit/plant-231",
   "kind": "tree",
   "at": [
    16465.5,
@@ -2167,7 +2541,7 @@
   "turn": 0.17
  },
  {
-  "id": "show-lilmothiit/plant-198",
+  "id": "show-lilmothiit/plant-232",
   "kind": "banana",
   "at": [
    16215.5,
@@ -2178,7 +2552,7 @@
   "turn": 0.33
  },
  {
-  "id": "show-lilmothiit/plant-199",
+  "id": "show-lilmothiit/plant-233",
   "kind": "palm",
   "at": [
    16314.7,
@@ -2189,7 +2563,7 @@
   "turn": 0.43
  },
  {
-  "id": "show-lilmothiit/plant-200",
+  "id": "show-lilmothiit/plant-234",
   "kind": "tallpalm",
   "at": [
    16215.4,
@@ -2200,7 +2574,7 @@
   "turn": 0.56
  },
  {
-  "id": "show-lilmothiit/plant-201",
+  "id": "show-lilmothiit/plant-235",
   "kind": "tree",
   "at": [
    16194.8,
@@ -2211,7 +2585,7 @@
   "turn": 0.75
  },
  {
-  "id": "show-lilmothiit/plant-202",
+  "id": "show-lilmothiit/plant-236",
   "kind": "tallpalm",
   "at": [
    15898.3,
@@ -2222,7 +2596,7 @@
   "turn": 0.97
  },
  {
-  "id": "show-lilmothiit/plant-203",
+  "id": "show-lilmothiit/plant-237",
   "kind": "tree",
   "at": [
    15608.3,
@@ -2233,7 +2607,7 @@
   "turn": 1.13
  },
  {
-  "id": "show-lilmothiit/plant-204",
+  "id": "show-lilmothiit/plant-238",
   "kind": "tree",
   "at": [
    15465.6,
@@ -2244,7 +2618,7 @@
   "turn": 1.23
  },
  {
-  "id": "show-lilmothiit/plant-205",
+  "id": "show-lilmothiit/plant-239",
   "kind": "tree",
   "at": [
    15055.4,
@@ -2255,7 +2629,7 @@
   "turn": 1.36
  },
  {
-  "id": "show-lilmothiit/plant-206",
+  "id": "show-lilmothiit/plant-240",
   "kind": "banana",
   "at": [
    14723.1,
@@ -2266,7 +2640,7 @@
   "turn": 1.56
  },
  {
-  "id": "show-lilmothiit/plant-207",
+  "id": "show-lilmothiit/plant-241",
   "kind": "palm",
   "at": [
    14386.5,
@@ -2277,7 +2651,7 @@
   "turn": 1.77
  },
  {
-  "id": "show-lilmothiit/plant-208",
+  "id": "show-lilmothiit/plant-242",
   "kind": "tallpalm",
   "at": [
    14021.8,
@@ -2288,7 +2662,7 @@
   "turn": 1.92
  },
  {
-  "id": "show-lilmothiit/plant-209",
+  "id": "show-lilmothiit/plant-243",
   "kind": "tree",
   "at": [
    13873.2,
@@ -2299,7 +2673,7 @@
   "turn": 2.02
  },
  {
-  "id": "show-lilmothiit/plant-210",
+  "id": "show-lilmothiit/plant-244",
   "kind": "tallpalm",
   "at": [
    13490.3,
@@ -2310,7 +2684,7 @@
   "turn": 2.16
  },
  {
-  "id": "show-lilmothiit/plant-211",
+  "id": "show-lilmothiit/plant-245",
   "kind": "tree",
   "at": [
    13183.0,
@@ -2321,7 +2695,7 @@
   "turn": 2.36
  },
  {
-  "id": "show-lilmothiit/plant-212",
+  "id": "show-lilmothiit/plant-246",
   "kind": "tree",
   "at": [
    12872.0,
@@ -2332,7 +2706,7 @@
   "turn": 2.57
  },
  {
-  "id": "show-lilmothiit/plant-213",
+  "id": "show-lilmothiit/plant-247",
   "kind": "tree",
   "at": [
    13019.3,
@@ -2343,7 +2717,7 @@
   "turn": 2.71
  },
  {
-  "id": "show-lilmothiit/plant-214",
+  "id": "show-lilmothiit/plant-248",
   "kind": "banana",
   "at": [
    13208.6,
@@ -2354,7 +2728,7 @@
   "turn": 2.81
  },
  {
-  "id": "show-lilmothiit/plant-215",
+  "id": "show-lilmothiit/plant-249",
   "kind": "palm",
   "at": [
    12956.9,
@@ -2365,7 +2739,7 @@
   "turn": 2.96
  },
  {
-  "id": "show-lilmothiit/plant-216",
+  "id": "show-lilmothiit/plant-250",
   "kind": "tallpalm",
   "at": [
    12873.7,
@@ -2376,7 +2750,7 @@
   "turn": 3.17
  },
  {
-  "id": "show-lilmothiit/plant-217",
+  "id": "show-lilmothiit/plant-251",
   "kind": "tree",
   "at": [
    12771.9,
@@ -2387,7 +2761,7 @@
   "turn": 3.37
  },
  {
-  "id": "show-lilmothiit/plant-218",
+  "id": "show-lilmothiit/plant-252",
   "kind": "tallpalm",
   "at": [
    12650.4,
@@ -2398,7 +2772,7 @@
   "turn": 3.51
  },
  {
-  "id": "show-lilmothiit/plant-219",
+  "id": "show-lilmothiit/plant-253",
   "kind": "tree",
   "at": [
    12883.6,
@@ -2409,7 +2783,7 @@
   "turn": 3.61
  },
  {
-  "id": "show-lilmothiit/plant-220",
+  "id": "show-lilmothiit/plant-254",
   "kind": "tree",
   "at": [
    12797.9,
@@ -2420,7 +2794,7 @@
   "turn": 3.76
  },
  {
-  "id": "show-lilmothiit/plant-221",
+  "id": "show-lilmothiit/plant-255",
   "kind": "tree",
   "at": [
    13593.4,
@@ -2431,7 +2805,7 @@
   "turn": 3.97
  },
  {
-  "id": "show-lilmothiit/plant-222",
+  "id": "show-lilmothiit/plant-256",
   "kind": "banana",
   "at": [
    13788.7,
@@ -2442,7 +2816,7 @@
   "turn": 4.17
  },
  {
-  "id": "show-lilmothiit/plant-223",
+  "id": "show-lilmothiit/plant-257",
   "kind": "fern",
   "at": [
    27659.7,
@@ -2453,7 +2827,7 @@
   "turn": 0.0
  },
  {
-  "id": "show-lilmothiit/plant-224",
+  "id": "show-lilmothiit/plant-258",
   "kind": "leafy",
   "at": [
    29119.1,
@@ -2464,7 +2838,7 @@
   "turn": 2.0
  },
  {
-  "id": "show-lilmothiit/plant-225",
+  "id": "show-lilmothiit/plant-259",
   "kind": "fern",
   "at": [
    30385.2,
@@ -2475,7 +2849,7 @@
   "turn": 3.0
  },
  {
-  "id": "show-lilmothiit/plant-226",
+  "id": "show-lilmothiit/plant-260",
   "kind": "leafy",
   "at": [
    29470.3,
@@ -2486,7 +2860,7 @@
   "turn": 4.0
  },
  {
-  "id": "show-lilmothiit/plant-227",
+  "id": "show-lilmothiit/plant-261",
   "kind": "leafy",
   "at": [
    30398.9,
@@ -2497,7 +2871,7 @@
   "turn": 5.0
  },
  {
-  "id": "show-lilmothiit/plant-228",
+  "id": "show-lilmothiit/plant-262",
   "kind": "fern",
   "at": [
    30023.9,
@@ -2508,7 +2882,7 @@
   "turn": 6.0
  },
  {
-  "id": "show-lilmothiit/plant-229",
+  "id": "show-lilmothiit/plant-263",
   "kind": "leafy",
   "at": [
    27306.3,
@@ -2519,7 +2893,7 @@
   "turn": 7.0
  },
  {
-  "id": "show-lilmothiit/plant-230",
+  "id": "show-lilmothiit/plant-264",
   "kind": "leafy",
   "at": [
    28618.7,
@@ -2530,7 +2904,7 @@
   "turn": 8.0
  },
  {
-  "id": "show-lilmothiit/plant-231",
+  "id": "show-lilmothiit/plant-265",
   "kind": "fern",
   "at": [
    29279.5,
@@ -2541,7 +2915,7 @@
   "turn": 9.0
  },
  {
-  "id": "show-lilmothiit/plant-232",
+  "id": "show-lilmothiit/plant-266",
   "kind": "leafy",
   "at": [
    30269.3,
@@ -2552,7 +2926,7 @@
   "turn": 10.0
  },
  {
-  "id": "show-lilmothiit/plant-233",
+  "id": "show-lilmothiit/plant-267",
   "kind": "leafy",
   "at": [
    30074.1,
@@ -2563,7 +2937,7 @@
   "turn": 11.0
  },
  {
-  "id": "show-lilmothiit/plant-234",
+  "id": "show-lilmothiit/plant-268",
   "kind": "fern",
   "at": [
    29946.4,
@@ -2574,7 +2948,7 @@
   "turn": 12.0
  },
  {
-  "id": "show-lilmothiit/plant-235",
+  "id": "show-lilmothiit/plant-269",
   "kind": "leafy",
   "at": [
    30333.1,
@@ -2585,7 +2959,7 @@
   "turn": 13.0
  },
  {
-  "id": "show-lilmothiit/plant-236",
+  "id": "show-lilmothiit/plant-270",
   "kind": "leafy",
   "at": [
    30062.1,
@@ -2596,7 +2970,7 @@
   "turn": 14.0
  },
  {
-  "id": "show-lilmothiit/plant-237",
+  "id": "show-lilmothiit/plant-271",
   "kind": "fern",
   "at": [
    29100.0,
@@ -2607,7 +2981,7 @@
   "turn": 15.0
  },
  {
-  "id": "show-lilmothiit/plant-238",
+  "id": "show-lilmothiit/plant-272",
   "kind": "leafy",
   "at": [
    27729.7,
@@ -2618,7 +2992,7 @@
   "turn": 16.0
  },
  {
-  "id": "show-lilmothiit/plant-239",
+  "id": "show-lilmothiit/plant-273",
   "kind": "leafy",
   "at": [
    29314.7,
@@ -2629,7 +3003,7 @@
   "turn": 17.0
  },
  {
-  "id": "show-lilmothiit/plant-240",
+  "id": "show-lilmothiit/plant-274",
   "kind": "fern",
   "at": [
    28526.3,
@@ -2640,7 +3014,7 @@
   "turn": 18.0
  },
  {
-  "id": "show-lilmothiit/plant-241",
+  "id": "show-lilmothiit/plant-275",
   "kind": "leafy",
   "at": [
    29659.6,
@@ -2651,7 +3025,7 @@
   "turn": 19.0
  },
  {
-  "id": "show-lilmothiit/plant-242",
+  "id": "show-lilmothiit/plant-276",
   "kind": "fern",
   "at": [
    30436.8,
@@ -2662,7 +3036,7 @@
   "turn": 21.0
  },
  {
-  "id": "show-lilmothiit/plant-243",
+  "id": "show-lilmothiit/plant-277",
   "kind": "leafy",
   "at": [
    31168.5,
@@ -2673,7 +3047,7 @@
   "turn": 22.0
  },
  {
-  "id": "show-lilmothiit/plant-244",
+  "id": "show-lilmothiit/plant-278",
   "kind": "leafy",
   "at": [
    28009.7,
@@ -2684,7 +3058,7 @@
   "turn": 23.0
  },
  {
-  "id": "show-lilmothiit/plant-245",
+  "id": "show-lilmothiit/plant-279",
   "kind": "fern",
   "at": [
    29848.9,
@@ -2695,7 +3069,7 @@
   "turn": 24.0
  },
  {
-  "id": "show-lilmothiit/plant-246",
+  "id": "show-lilmothiit/plant-280",
   "kind": "leafy",
   "at": [
    30617.7,
@@ -2706,7 +3080,7 @@
   "turn": 25.0
  },
  {
-  "id": "show-lilmothiit/plant-247",
+  "id": "show-lilmothiit/plant-281",
   "kind": "leafy",
   "at": [
    27656.6,
@@ -2717,7 +3091,7 @@
   "turn": 26.0
  },
  {
-  "id": "show-lilmothiit/plant-248",
+  "id": "show-lilmothiit/plant-282",
   "kind": "fern",
   "at": [
    30906.3,
@@ -2728,7 +3102,7 @@
   "turn": 27.0
  },
  {
-  "id": "show-lilmothiit/plant-249",
+  "id": "show-lilmothiit/plant-283",
   "kind": "leafy",
   "at": [
    29370.0,
@@ -2739,7 +3113,7 @@
   "turn": 28.0
  },
  {
-  "id": "show-lilmothiit/plant-250",
+  "id": "show-lilmothiit/plant-284",
   "kind": "leafy",
   "at": [
    30274.2,
@@ -2750,7 +3124,7 @@
   "turn": 29.0
  },
  {
-  "id": "show-lilmothiit/plant-251",
+  "id": "show-lilmothiit/plant-285",
   "kind": "fern",
   "at": [
    30265.0,
@@ -2761,7 +3135,7 @@
   "turn": 30.0
  },
  {
-  "id": "show-lilmothiit/plant-252",
+  "id": "show-lilmothiit/plant-286",
   "kind": "leafy",
   "at": [
    28846.8,
@@ -2772,7 +3146,7 @@
   "turn": 31.0
  },
  {
-  "id": "show-lilmothiit/plant-253",
+  "id": "show-lilmothiit/plant-287",
   "kind": "leafy",
   "at": [
    30110.3,
@@ -2783,7 +3157,7 @@
   "turn": 32.0
  },
  {
-  "id": "show-lilmothiit/plant-254",
+  "id": "show-lilmothiit/plant-288",
   "kind": "fern",
   "at": [
    28132.2,
@@ -2794,7 +3168,7 @@
   "turn": 33.0
  },
  {
-  "id": "show-lilmothiit/plant-255",
+  "id": "show-lilmothiit/plant-289",
   "kind": "leafy",
   "at": [
    29319.1,
@@ -2805,7 +3179,7 @@
   "turn": 34.0
  },
  {
-  "id": "show-lilmothiit/plant-256",
+  "id": "show-lilmothiit/plant-290",
   "kind": "leafy",
   "at": [
    28953.4,
@@ -2816,7 +3190,7 @@
   "turn": 35.0
  },
  {
-  "id": "show-lilmothiit/plant-257",
+  "id": "show-lilmothiit/plant-291",
   "kind": "fern",
   "at": [
    28162.0,
@@ -2827,7 +3201,7 @@
   "turn": 36.0
  },
  {
-  "id": "show-lilmothiit/plant-258",
+  "id": "show-lilmothiit/plant-292",
   "kind": "leafy",
   "at": [
    28898.0,
@@ -2838,7 +3212,7 @@
   "turn": 37.0
  },
  {
-  "id": "show-lilmothiit/plant-259",
+  "id": "show-lilmothiit/plant-293",
   "kind": "leafy",
   "at": [
    28765.2,
@@ -2849,7 +3223,7 @@
   "turn": 38.0
  },
  {
-  "id": "show-lilmothiit/plant-260",
+  "id": "show-lilmothiit/plant-294",
   "kind": "fern",
   "at": [
    27691.8,
@@ -2860,7 +3234,7 @@
   "turn": 39.0
  },
  {
-  "id": "show-lilmothiit/plant-261",
+  "id": "show-lilmothiit/plant-295",
   "kind": "tallpalm",
   "at": [
    27720.0,
@@ -2871,7 +3245,7 @@
   "turn": -24.0
  },
  {
-  "id": "show-lilmothiit/plant-262",
+  "id": "show-lilmothiit/plant-296",
   "kind": "tallpalm",
   "at": [
    30240.0,
@@ -2882,7 +3256,7 @@
   "turn": 12.0
  },
  {
-  "id": "show-lilmothiit/plant-263",
+  "id": "show-lilmothiit/plant-297",
   "kind": "palm",
   "at": [
    31150.0,
@@ -2893,7 +3267,7 @@
   "turn": 25.0
  },
  {
-  "id": "show-lilmothiit/plant-264",
+  "id": "show-lilmothiit/plant-298",
   "kind": "tree",
   "at": [
    28980.0,
@@ -2904,7 +3278,7 @@
   "turn": -6.0
  },
  {
-  "id": "show-lilmothiit/plant-265",
+  "id": "show-lilmothiit/plant-299",
   "kind": "tallpalm",
   "at": [
    27580.0,
@@ -2915,7 +3289,7 @@
   "turn": -26.0
  },
  {
-  "id": "show-lilmothiit/plant-266",
+  "id": "show-lilmothiit/plant-300",
   "kind": "tree",
   "at": [
    27827.9,
@@ -2926,7 +3300,7 @@
   "turn": -22.46
  },
  {
-  "id": "show-lilmothiit/plant-267",
+  "id": "show-lilmothiit/plant-301",
   "kind": "tallpalm",
   "at": [
    28036.4,
@@ -2937,7 +3311,7 @@
   "turn": -19.48
  },
  {
-  "id": "show-lilmothiit/plant-268",
+  "id": "show-lilmothiit/plant-302",
   "kind": "banana",
   "at": [
    28322.8,
@@ -2948,7 +3322,7 @@
   "turn": -15.39
  },
  {
-  "id": "show-lilmothiit/plant-269",
+  "id": "show-lilmothiit/plant-303",
   "kind": "tree",
   "at": [
    28494.4,
@@ -2959,7 +3333,7 @@
   "turn": -12.94
  },
  {
-  "id": "show-lilmothiit/plant-270",
+  "id": "show-lilmothiit/plant-304",
   "kind": "tallpalm",
   "at": [
    28815.5,
@@ -2970,7 +3344,7 @@
   "turn": -8.35
  },
  {
-  "id": "show-lilmothiit/plant-271",
+  "id": "show-lilmothiit/plant-305",
   "kind": "tree",
   "at": [
    28955.4,
@@ -2981,7 +3355,7 @@
   "turn": -6.35
  },
  {
-  "id": "show-lilmothiit/plant-272",
+  "id": "show-lilmothiit/plant-306",
   "kind": "tallpalm",
   "at": [
    29304.6,
@@ -2992,7 +3366,7 @@
   "turn": -1.36
  },
  {
-  "id": "show-lilmothiit/plant-273",
+  "id": "show-lilmothiit/plant-307",
   "kind": "banana",
   "at": [
    29420.6,
@@ -3003,7 +3377,7 @@
   "turn": 0.29
  },
  {
-  "id": "show-lilmothiit/plant-274",
+  "id": "show-lilmothiit/plant-308",
   "kind": "tree",
   "at": [
    29788.9,
@@ -3014,7 +3388,7 @@
   "turn": 5.56
  },
  {
-  "id": "show-lilmothiit/plant-275",
+  "id": "show-lilmothiit/plant-309",
   "kind": "tallpalm",
   "at": [
    29890.8,
@@ -3025,7 +3399,7 @@
   "turn": 7.01
  },
  {
-  "id": "show-lilmothiit/plant-276",
+  "id": "show-lilmothiit/plant-310",
   "kind": "tree",
   "at": [
    30268.0,
@@ -3036,7 +3410,7 @@
   "turn": 12.4
  },
  {
-  "id": "show-lilmothiit/plant-277",
+  "id": "show-lilmothiit/plant-311",
   "kind": "tallpalm",
   "at": [
    30366.6,
@@ -3047,7 +3421,7 @@
   "turn": 13.81
  },
  {
-  "id": "show-lilmothiit/plant-278",
+  "id": "show-lilmothiit/plant-312",
   "kind": "banana",
   "at": [
    30741.5,
@@ -3058,7 +3432,7 @@
   "turn": 19.16
  },
  {
-  "id": "show-lilmothiit/plant-279",
+  "id": "show-lilmothiit/plant-313",
   "kind": "tree",
   "at": [
    30847.8,
@@ -3069,7 +3443,7 @@
   "turn": 20.68
  },
  {
-  "id": "show-lilmothiit/plant-280",
+  "id": "show-lilmothiit/plant-314",
   "kind": "tallpalm",
   "at": [
    31209.6,
@@ -3080,7 +3454,7 @@
   "turn": 25.85
  },
  {
-  "id": "show-lilmothiit/plant-281",
+  "id": "show-lilmothiit/plant-315",
   "kind": "tree",
   "at": [
    31334.2,
@@ -3091,7 +3465,7 @@
   "turn": 27.63
  },
  {
-  "id": "show-lilmothiit/plant-282",
+  "id": "show-lilmothiit/plant-316",
   "kind": "fern",
   "at": [
    235.6,
@@ -3102,7 +3476,7 @@
   "turn": 0.0
  },
  {
-  "id": "show-lilmothiit/plant-283",
+  "id": "show-lilmothiit/plant-317",
   "kind": "leafy",
   "at": [
    -474.7,
@@ -3113,7 +3487,7 @@
   "turn": 1.0
  },
  {
-  "id": "show-lilmothiit/plant-284",
+  "id": "show-lilmothiit/plant-318",
   "kind": "fern",
   "at": [
    -1875.5,
@@ -3124,7 +3498,7 @@
   "turn": 4.0
  },
  {
-  "id": "show-lilmothiit/plant-285",
+  "id": "show-lilmothiit/plant-319",
   "kind": "leafy",
   "at": [
    2147.9,
@@ -3135,7 +3509,7 @@
   "turn": 5.0
  },
  {
-  "id": "show-lilmothiit/plant-286",
+  "id": "show-lilmothiit/plant-320",
   "kind": "fern",
   "at": [
    -1891.3,
@@ -3146,7 +3520,7 @@
   "turn": 6.0
  },
  {
-  "id": "show-lilmothiit/plant-287",
+  "id": "show-lilmothiit/plant-321",
   "kind": "leafy",
   "at": [
    -223.0,
@@ -3157,7 +3531,7 @@
   "turn": 7.0
  },
  {
-  "id": "show-lilmothiit/plant-288",
+  "id": "show-lilmothiit/plant-322",
   "kind": "fern",
   "at": [
    -1291.3,
@@ -3168,7 +3542,7 @@
   "turn": 8.0
  },
  {
-  "id": "show-lilmothiit/plant-289",
+  "id": "show-lilmothiit/plant-323",
   "kind": "leafy",
   "at": [
    -191.9,
@@ -3179,7 +3553,7 @@
   "turn": 11.0
  },
  {
-  "id": "show-lilmothiit/plant-290",
+  "id": "show-lilmothiit/plant-324",
   "kind": "fern",
   "at": [
    -285.6,
@@ -3190,7 +3564,7 @@
   "turn": 12.0
  },
  {
-  "id": "show-lilmothiit/plant-291",
+  "id": "show-lilmothiit/plant-325",
   "kind": "leafy",
   "at": [
    240.3,
@@ -3201,7 +3575,7 @@
   "turn": 13.0
  },
  {
-  "id": "show-lilmothiit/plant-292",
+  "id": "show-lilmothiit/plant-326",
   "kind": "fern",
   "at": [
    1783.4,
@@ -3212,7 +3586,7 @@
   "turn": 14.0
  },
  {
-  "id": "show-lilmothiit/plant-293",
+  "id": "show-lilmothiit/plant-327",
   "kind": "fern",
   "at": [
    1661.3,
@@ -3223,7 +3597,7 @@
   "turn": 16.0
  },
  {
-  "id": "show-lilmothiit/plant-294",
+  "id": "show-lilmothiit/plant-328",
   "kind": "leafy",
   "at": [
    -1840.7,
@@ -3234,7 +3608,7 @@
   "turn": 17.0
  },
  {
-  "id": "show-lilmothiit/plant-295",
+  "id": "show-lilmothiit/plant-329",
   "kind": "leafy",
   "at": [
    906.0,
@@ -3245,7 +3619,7 @@
   "turn": 19.0
  },
  {
-  "id": "show-lilmothiit/plant-296",
+  "id": "show-lilmothiit/plant-330",
   "kind": "fern",
   "at": [
    -909.7,
@@ -3256,7 +3630,7 @@
   "turn": 22.0
  },
  {
-  "id": "show-lilmothiit/plant-297",
+  "id": "show-lilmothiit/plant-331",
   "kind": "leafy",
   "at": [
    255.5,
@@ -3267,7 +3641,7 @@
   "turn": 23.0
  },
  {
-  "id": "show-lilmothiit/plant-298",
+  "id": "show-lilmothiit/plant-332",
   "kind": "fern",
   "at": [
    738.4,
@@ -3278,7 +3652,7 @@
   "turn": 24.0
  },
  {
-  "id": "show-lilmothiit/plant-299",
+  "id": "show-lilmothiit/plant-333",
   "kind": "leafy",
   "at": [
    -148.5,
@@ -3289,7 +3663,7 @@
   "turn": 25.0
  },
  {
-  "id": "show-lilmothiit/plant-300",
+  "id": "show-lilmothiit/plant-334",
   "kind": "fern",
   "at": [
    1230.7,
@@ -3300,7 +3674,7 @@
   "turn": 26.0
  },
  {
-  "id": "show-lilmothiit/plant-301",
+  "id": "show-lilmothiit/plant-335",
   "kind": "fern",
   "at": [
    184.2,
@@ -3311,7 +3685,7 @@
   "turn": 28.0
  },
  {
-  "id": "show-lilmothiit/plant-302",
+  "id": "show-lilmothiit/plant-336",
   "kind": "leafy",
   "at": [
    -738.9,
@@ -3322,7 +3696,7 @@
   "turn": 29.0
  },
  {
-  "id": "show-lilmothiit/plant-303",
+  "id": "show-lilmothiit/plant-337",
   "kind": "fern",
   "at": [
    2213.1,
@@ -3333,7 +3707,7 @@
   "turn": 30.0
  },
  {
-  "id": "show-lilmothiit/plant-304",
+  "id": "show-lilmothiit/plant-338",
   "kind": "leafy",
   "at": [
    1043.6,
@@ -3344,7 +3718,7 @@
   "turn": 31.0
  },
  {
-  "id": "show-lilmothiit/plant-305",
+  "id": "show-lilmothiit/plant-339",
   "kind": "fern",
   "at": [
    33.9,
@@ -3355,7 +3729,7 @@
   "turn": 32.0
  },
  {
-  "id": "show-lilmothiit/plant-306",
+  "id": "show-lilmothiit/plant-340",
   "kind": "leafy",
   "at": [
    -1427.6,
@@ -3366,7 +3740,7 @@
   "turn": 33.0
  },
  {
-  "id": "show-lilmothiit/plant-307",
+  "id": "show-lilmothiit/plant-341",
   "kind": "tree",
   "at": [
    -2380.0,
@@ -3377,7 +3751,7 @@
   "turn": 0.0
  },
  {
-  "id": "show-lilmothiit/plant-308",
+  "id": "show-lilmothiit/plant-342",
   "kind": "tallpalm",
   "at": [
    -2240.5,
@@ -3388,7 +3762,7 @@
   "turn": 1.0
  },
  {
-  "id": "show-lilmothiit/plant-309",
+  "id": "show-lilmothiit/plant-343",
   "kind": "tree",
   "at": [
    -1925.7,
@@ -3399,7 +3773,7 @@
   "turn": 2.0
  },
  {
-  "id": "show-lilmothiit/plant-310",
+  "id": "show-lilmothiit/plant-344",
   "kind": "shrub",
   "at": [
    -1840.1,
@@ -3410,7 +3784,7 @@
   "turn": 3.0
  },
  {
-  "id": "show-lilmothiit/plant-311",
+  "id": "show-lilmothiit/plant-345",
   "kind": "tree",
   "at": [
    -1630.2,
@@ -3421,7 +3795,7 @@
   "turn": 4.0
  },
  {
-  "id": "show-lilmothiit/plant-312",
+  "id": "show-lilmothiit/plant-346",
   "kind": "banana",
   "at": [
    -1353.6,
@@ -3432,7 +3806,7 @@
   "turn": 5.0
  },
  {
-  "id": "show-lilmothiit/plant-313",
+  "id": "show-lilmothiit/plant-347",
   "kind": "tree",
   "at": [
    -1288.4,
@@ -3443,7 +3817,7 @@
   "turn": 6.0
  },
  {
-  "id": "show-lilmothiit/plant-314",
+  "id": "show-lilmothiit/plant-348",
   "kind": "tallpalm",
   "at": [
    -1013.5,
@@ -3454,7 +3828,7 @@
   "turn": 7.0
  },
  {
-  "id": "show-lilmothiit/plant-315",
+  "id": "show-lilmothiit/plant-349",
   "kind": "tree",
   "at": [
    -801.4,
@@ -3465,7 +3839,7 @@
   "turn": 8.0
  },
  {
-  "id": "show-lilmothiit/plant-316",
+  "id": "show-lilmothiit/plant-350",
   "kind": "shrub",
   "at": [
    -716.9,
@@ -3476,7 +3850,7 @@
   "turn": 9.0
  },
  {
-  "id": "show-lilmothiit/plant-317",
+  "id": "show-lilmothiit/plant-351",
   "kind": "tree",
   "at": [
    -402.8,
@@ -3487,7 +3861,7 @@
   "turn": 10.0
  },
  {
-  "id": "show-lilmothiit/plant-318",
+  "id": "show-lilmothiit/plant-352",
   "kind": "banana",
   "at": [
    -261.3,
@@ -3498,7 +3872,7 @@
   "turn": 11.0
  },
  {
-  "id": "show-lilmothiit/plant-319",
+  "id": "show-lilmothiit/plant-353",
   "kind": "tree",
   "at": [
    -123.8,
@@ -3509,7 +3883,7 @@
   "turn": 12.0
  },
  {
-  "id": "show-lilmothiit/plant-320",
+  "id": "show-lilmothiit/plant-354",
   "kind": "tallpalm",
   "at": [
    191.6,
@@ -3520,7 +3894,7 @@
   "turn": 13.0
  },
  {
-  "id": "show-lilmothiit/plant-321",
+  "id": "show-lilmothiit/plant-355",
   "kind": "tree",
   "at": [
    278.5,
@@ -3531,7 +3905,7 @@
   "turn": 14.0
  },
  {
-  "id": "show-lilmothiit/plant-322",
+  "id": "show-lilmothiit/plant-356",
   "kind": "shrub",
   "at": [
    486.2,
@@ -3542,7 +3916,7 @@
   "turn": 15.0
  },
  {
-  "id": "show-lilmothiit/plant-323",
+  "id": "show-lilmothiit/plant-357",
   "kind": "banana",
   "at": [
    829.6,
@@ -3553,7 +3927,7 @@
   "turn": 17.0
  },
  {
-  "id": "show-lilmothiit/plant-324",
+  "id": "show-lilmothiit/plant-358",
   "kind": "tree",
   "at": [
    1102.8,
@@ -3564,7 +3938,7 @@
   "turn": 18.0
  },
  {
-  "id": "show-lilmothiit/plant-325",
+  "id": "show-lilmothiit/plant-359",
   "kind": "tallpalm",
   "at": [
    1317.1,
@@ -3575,7 +3949,7 @@
   "turn": 19.0
  },
  {
-  "id": "show-lilmothiit/plant-326",
+  "id": "show-lilmothiit/plant-360",
   "kind": "tree",
   "at": [
    1400.4,
@@ -3586,7 +3960,7 @@
   "turn": 20.0
  },
  {
-  "id": "show-lilmothiit/plant-327",
+  "id": "show-lilmothiit/plant-361",
   "kind": "shrub",
   "at": [
    1713.8,
@@ -3597,7 +3971,7 @@
   "turn": 21.0
  },
  {
-  "id": "show-lilmothiit/plant-328",
+  "id": "show-lilmothiit/plant-362",
   "kind": "tree",
   "at": [
    1857.5,
@@ -3608,7 +3982,7 @@
   "turn": 22.0
  },
  {
-  "id": "show-lilmothiit/plant-329",
+  "id": "show-lilmothiit/plant-363",
   "kind": "banana",
   "at": [
    1992.9,
@@ -3619,7 +3993,7 @@
   "turn": 23.0
  },
  {
-  "id": "show-lilmothiit/plant-330",
+  "id": "show-lilmothiit/plant-364",
   "kind": "tree",
   "at": [
    2308.9,
@@ -3630,7 +4004,7 @@
   "turn": 24.0
  },
  {
-  "id": "show-lilmothiit/plant-331",
+  "id": "show-lilmothiit/plant-365",
   "kind": "tallpalm",
   "at": [
    2397.1,
@@ -3641,7 +4015,7 @@
   "turn": 25.0
  },
  {
-  "id": "show-lilmothiit/plant-332",
+  "id": "show-lilmothiit/plant-366",
   "kind": "tree",
   "at": [
    -1540.0,
@@ -3652,7 +4026,7 @@
   "turn": -22.0
  },
  {
-  "id": "show-lilmothiit/plant-333",
+  "id": "show-lilmothiit/plant-367",
   "kind": "tree",
   "at": [
    -1750.0,
@@ -3663,7 +4037,7 @@
   "turn": -25.0
  },
  {
-  "id": "show-lilmothiit/plant-334",
+  "id": "show-lilmothiit/plant-368",
   "kind": "tree",
   "at": [
    1330.0,
@@ -3674,7 +4048,7 @@
   "turn": 19.0
  },
  {
-  "id": "show-lilmothiit/plant-335",
+  "id": "show-lilmothiit/plant-369",
   "kind": "tree",
   "at": [
    1680.0,
@@ -3685,7 +4059,7 @@
   "turn": 24.0
  },
  {
-  "id": "show-lilmothiit/plant-336",
+  "id": "show-lilmothiit/plant-370",
   "kind": "tree",
   "at": [
    -1190.0,
@@ -3696,7 +4070,7 @@
   "turn": -17.0
  },
  {
-  "id": "show-lilmothiit/plant-337",
+  "id": "show-lilmothiit/plant-371",
   "kind": "tree",
   "at": [
    -1540.0,
@@ -3707,7 +4081,7 @@
   "turn": -22.0
  },
  {
-  "id": "show-lilmothiit/plant-338",
+  "id": "show-lilmothiit/plant-372",
   "kind": "tree",
   "at": [
    1820.0,
@@ -3718,7 +4092,7 @@
   "turn": 26.0
  },
  {
-  "id": "show-lilmothiit/plant-339",
+  "id": "show-lilmothiit/plant-373",
   "kind": "banana",
   "at": [
    210.0,
@@ -3729,7 +4103,7 @@
   "turn": 3.0
  },
  {
-  "id": "show-lilmothiit/plant-340",
+  "id": "show-lilmothiit/plant-374",
   "kind": "tallpalm",
   "at": [
    -980.0,
@@ -3740,7 +4114,7 @@
   "turn": -14.0
  },
  {
-  "id": "show-lilmothiit/plant-341",
+  "id": "show-lilmothiit/plant-375",
   "kind": "fern",
   "at": [
    13949.1,
@@ -3751,7 +4125,7 @@
   "turn": 0.0
  },
  {
-  "id": "show-lilmothiit/plant-342",
+  "id": "show-lilmothiit/plant-376",
   "kind": "leafy",
   "at": [
    15952.3,
@@ -3762,7 +4136,7 @@
   "turn": 1.0
  },
  {
-  "id": "show-lilmothiit/plant-343",
+  "id": "show-lilmothiit/plant-377",
   "kind": "fern",
   "at": [
    14430.4,
@@ -3773,7 +4147,7 @@
   "turn": 2.0
  },
  {
-  "id": "show-lilmothiit/plant-344",
+  "id": "show-lilmothiit/plant-378",
   "kind": "shrub",
   "at": [
    13646.0,
@@ -3784,7 +4158,7 @@
   "turn": 3.0
  },
  {
-  "id": "show-lilmothiit/plant-345",
+  "id": "show-lilmothiit/plant-379",
   "kind": "fern",
   "at": [
    16062.0,
@@ -3795,7 +4169,7 @@
   "turn": 4.0
  },
  {
-  "id": "show-lilmothiit/plant-346",
+  "id": "show-lilmothiit/plant-380",
   "kind": "leafy",
   "at": [
    15094.5,
@@ -3806,7 +4180,7 @@
   "turn": 5.0
  },
  {
-  "id": "show-lilmothiit/plant-347",
+  "id": "show-lilmothiit/plant-381",
   "kind": "fern",
   "at": [
    16485.3,
@@ -3817,7 +4191,7 @@
   "turn": 6.0
  },
  {
-  "id": "show-lilmothiit/plant-348",
+  "id": "show-lilmothiit/plant-382",
   "kind": "shrub",
   "at": [
    13765.3,
@@ -3828,7 +4202,7 @@
   "turn": 7.0
  },
  {
-  "id": "show-lilmothiit/plant-349",
+  "id": "show-lilmothiit/plant-383",
   "kind": "fern",
   "at": [
    14242.9,
@@ -3839,7 +4213,7 @@
   "turn": 8.0
  },
  {
-  "id": "show-lilmothiit/plant-350",
+  "id": "show-lilmothiit/plant-384",
   "kind": "leafy",
   "at": [
    14492.8,
@@ -3850,7 +4224,7 @@
   "turn": 9.0
  },
  {
-  "id": "show-lilmothiit/plant-351",
+  "id": "show-lilmothiit/plant-385",
   "kind": "fern",
   "at": [
    13111.5,
@@ -3861,7 +4235,7 @@
   "turn": 10.0
  },
  {
-  "id": "show-lilmothiit/plant-352",
+  "id": "show-lilmothiit/plant-386",
   "kind": "shrub",
   "at": [
    14117.7,
@@ -3872,7 +4246,7 @@
   "turn": 11.0
  },
  {
-  "id": "show-lilmothiit/plant-353",
+  "id": "show-lilmothiit/plant-387",
   "kind": "fern",
   "at": [
    16292.9,
@@ -3883,7 +4257,7 @@
   "turn": 12.0
  },
  {
-  "id": "show-lilmothiit/plant-354",
+  "id": "show-lilmothiit/plant-388",
   "kind": "leafy",
   "at": [
    15655.2,
@@ -3894,7 +4268,7 @@
   "turn": 13.0
  },
  {
-  "id": "show-lilmothiit/plant-355",
+  "id": "show-lilmothiit/plant-389",
   "kind": "fern",
   "at": [
    14157.6,
@@ -3905,7 +4279,7 @@
   "turn": 14.0
  },
  {
-  "id": "show-lilmothiit/plant-356",
+  "id": "show-lilmothiit/plant-390",
   "kind": "shrub",
   "at": [
    13879.9,
@@ -3916,7 +4290,7 @@
   "turn": 15.0
  },
  {
-  "id": "show-lilmothiit/plant-357",
+  "id": "show-lilmothiit/plant-391",
   "kind": "fern",
   "at": [
    14982.2,
@@ -3927,7 +4301,7 @@
   "turn": 16.0
  },
  {
-  "id": "show-lilmothiit/plant-358",
+  "id": "show-lilmothiit/plant-392",
   "kind": "leafy",
   "at": [
    15266.3,
@@ -3938,7 +4312,7 @@
   "turn": 17.0
  },
  {
-  "id": "show-lilmothiit/plant-359",
+  "id": "show-lilmothiit/plant-393",
   "kind": "fern",
   "at": [
    14522.2,
@@ -3949,7 +4323,7 @@
   "turn": 18.0
  },
  {
-  "id": "show-lilmothiit/plant-360",
+  "id": "show-lilmothiit/plant-394",
   "kind": "shrub",
   "at": [
    12811.5,
@@ -3960,7 +4334,7 @@
   "turn": 19.0
  },
  {
-  "id": "show-lilmothiit/plant-361",
+  "id": "show-lilmothiit/plant-395",
   "kind": "fern",
   "at": [
    14651.3,
@@ -3971,7 +4345,7 @@
   "turn": 20.0
  },
  {
-  "id": "show-lilmothiit/plant-362",
+  "id": "show-lilmothiit/plant-396",
   "kind": "leafy",
   "at": [
    13468.3,
@@ -3982,7 +4356,7 @@
   "turn": 21.0
  },
  {
-  "id": "show-lilmothiit/plant-363",
+  "id": "show-lilmothiit/plant-397",
   "kind": "fern",
   "at": [
    14603.6,
@@ -3993,7 +4367,7 @@
   "turn": 22.0
  },
  {
-  "id": "show-lilmothiit/plant-364",
+  "id": "show-lilmothiit/plant-398",
   "kind": "shrub",
   "at": [
    15924.4,
@@ -4004,7 +4378,7 @@
   "turn": 23.0
  },
  {
-  "id": "show-lilmothiit/plant-365",
+  "id": "show-lilmothiit/plant-399",
   "kind": "fern",
   "at": [
    13643.8,
@@ -4015,7 +4389,7 @@
   "turn": 24.0
  },
  {
-  "id": "show-lilmothiit/plant-366",
+  "id": "show-lilmothiit/plant-400",
   "kind": "leafy",
   "at": [
    14414.5,
@@ -4026,7 +4400,7 @@
   "turn": 25.0
  },
  {
-  "id": "show-lilmothiit/plant-367",
+  "id": "show-lilmothiit/plant-401",
   "kind": "fern",
   "at": [
    14447.1,
@@ -4037,7 +4411,7 @@
   "turn": 26.0
  },
  {
-  "id": "show-lilmothiit/plant-368",
+  "id": "show-lilmothiit/plant-402",
   "kind": "shrub",
   "at": [
    12959.9,
@@ -4048,7 +4422,7 @@
   "turn": 27.0
  },
  {
-  "id": "show-lilmothiit/plant-369",
+  "id": "show-lilmothiit/plant-403",
   "kind": "fern",
   "at": [
    16552.2,
@@ -4059,7 +4433,7 @@
   "turn": 28.0
  },
  {
-  "id": "show-lilmothiit/plant-370",
+  "id": "show-lilmothiit/plant-404",
   "kind": "leafy",
   "at": [
    14764.6,
@@ -4070,7 +4444,7 @@
   "turn": 29.0
  },
  {
-  "id": "show-lilmothiit/plant-371",
+  "id": "show-lilmothiit/plant-405",
   "kind": "fern",
   "at": [
    15298.1,
@@ -4081,7 +4455,7 @@
   "turn": 30.0
  },
  {
-  "id": "show-lilmothiit/plant-372",
+  "id": "show-lilmothiit/plant-406",
   "kind": "shrub",
   "at": [
    16085.0,
@@ -4092,7 +4466,7 @@
   "turn": 31.0
  },
  {
-  "id": "show-lilmothiit/plant-373",
+  "id": "show-lilmothiit/plant-407",
   "kind": "fern",
   "at": [
    15178.3,
@@ -4103,7 +4477,7 @@
   "turn": 32.0
  },
  {
-  "id": "show-lilmothiit/plant-374",
+  "id": "show-lilmothiit/plant-408",
   "kind": "leafy",
   "at": [
    13253.2,
@@ -4114,7 +4488,7 @@
   "turn": 33.0
  },
  {
-  "id": "show-lilmothiit/plant-375",
+  "id": "show-lilmothiit/plant-409",
   "kind": "fern",
   "at": [
    14420.1,
@@ -4125,7 +4499,7 @@
   "turn": 34.0
  },
  {
-  "id": "show-lilmothiit/plant-376",
+  "id": "show-lilmothiit/plant-410",
   "kind": "shrub",
   "at": [
    15672.5,
@@ -4136,7 +4510,7 @@
   "turn": 35.0
  },
  {
-  "id": "show-lilmothiit/plant-377",
+  "id": "show-lilmothiit/plant-411",
   "kind": "fern",
   "at": [
    15822.8,
@@ -4147,7 +4521,7 @@
   "turn": 36.0
  },
  {
-  "id": "show-lilmothiit/plant-378",
+  "id": "show-lilmothiit/plant-412",
   "kind": "leafy",
   "at": [
    13371.7,
@@ -4158,7 +4532,7 @@
   "turn": 37.0
  },
  {
-  "id": "show-lilmothiit/plant-379",
+  "id": "show-lilmothiit/plant-413",
   "kind": "fern",
   "at": [
    16630.1,
@@ -4169,7 +4543,7 @@
   "turn": 38.0
  },
  {
-  "id": "show-lilmothiit/plant-380",
+  "id": "show-lilmothiit/plant-414",
   "kind": "shrub",
   "at": [
    14378.9,
@@ -4180,7 +4554,7 @@
   "turn": 39.0
  },
  {
-  "id": "show-lilmothiit/plant-381",
+  "id": "show-lilmothiit/plant-415",
   "kind": "fern",
   "at": [
    16864.6,
@@ -4191,7 +4565,7 @@
   "turn": 40.0
  },
  {
-  "id": "show-lilmothiit/plant-382",
+  "id": "show-lilmothiit/plant-416",
   "kind": "leafy",
   "at": [
    14761.2,
@@ -4202,7 +4576,7 @@
   "turn": 41.0
  },
  {
-  "id": "show-lilmothiit/plant-383",
+  "id": "show-lilmothiit/plant-417",
   "kind": "fern",
   "at": [
    13479.2,
@@ -4213,7 +4587,7 @@
   "turn": 42.0
  },
  {
-  "id": "show-lilmothiit/plant-384",
+  "id": "show-lilmothiit/plant-418",
   "kind": "shrub",
   "at": [
    12941.4,
@@ -4224,7 +4598,7 @@
   "turn": 43.0
  },
  {
-  "id": "show-lilmothiit/plant-385",
+  "id": "show-lilmothiit/plant-419",
   "kind": "fern",
   "at": [
    13119.9,
@@ -4235,7 +4609,7 @@
   "turn": 44.0
  },
  {
-  "id": "show-lilmothiit/plant-386",
+  "id": "show-lilmothiit/plant-420",
   "kind": "leafy",
   "at": [
    14920.6,
@@ -4246,7 +4620,7 @@
   "turn": 45.0
  },
  {
-  "id": "show-lilmothiit/plant-387",
+  "id": "show-lilmothiit/plant-421",
   "kind": "fern",
   "at": [
    15697.7,
@@ -4257,7 +4631,7 @@
   "turn": 46.0
  },
  {
-  "id": "show-lilmothiit/plant-388",
+  "id": "show-lilmothiit/plant-422",
   "kind": "shrub",
   "at": [
    13639.3,
@@ -4268,7 +4642,7 @@
   "turn": 47.0
  },
  {
-  "id": "show-lilmothiit/plant-389",
+  "id": "show-lilmothiit/plant-423",
   "kind": "fern",
   "at": [
    16018.1,
@@ -4279,7 +4653,7 @@
   "turn": 48.0
  },
  {
-  "id": "show-lilmothiit/plant-390",
+  "id": "show-lilmothiit/plant-424",
   "kind": "leafy",
   "at": [
    14734.6,
@@ -4290,7 +4664,7 @@
   "turn": 49.0
  },
  {
-  "id": "show-lilmothiit/plant-391",
+  "id": "show-lilmothiit/plant-425",
   "kind": "fern",
   "at": [
    16140.2,
@@ -4301,7 +4675,7 @@
   "turn": 50.0
  },
  {
-  "id": "show-lilmothiit/plant-392",
+  "id": "show-lilmothiit/plant-426",
   "kind": "shrub",
   "at": [
    13232.9,
@@ -4312,7 +4686,7 @@
   "turn": 51.0
  },
  {
-  "id": "show-lilmothiit/plant-393",
+  "id": "show-lilmothiit/plant-427",
   "kind": "fern",
   "at": [
    12778.7,
@@ -4323,7 +4697,7 @@
   "turn": 52.0
  },
  {
-  "id": "show-lilmothiit/plant-394",
+  "id": "show-lilmothiit/plant-428",
   "kind": "leafy",
   "at": [
    15653.6,
@@ -4334,7 +4708,7 @@
   "turn": 53.0
  },
  {
-  "id": "show-lilmothiit/plant-395",
+  "id": "show-lilmothiit/plant-429",
   "kind": "fern",
   "at": [
    13252.7,
@@ -4345,7 +4719,7 @@
   "turn": 54.0
  },
  {
-  "id": "show-lilmothiit/plant-396",
+  "id": "show-lilmothiit/plant-430",
   "kind": "shrub",
   "at": [
    16047.0,
@@ -4356,7 +4730,7 @@
   "turn": 55.0
  },
  {
-  "id": "show-lilmothiit/plant-397",
+  "id": "show-lilmothiit/plant-431",
   "kind": "fern",
   "at": [
    14582.6,
@@ -4367,7 +4741,7 @@
   "turn": 56.0
  },
  {
-  "id": "show-lilmothiit/plant-398",
+  "id": "show-lilmothiit/plant-432",
   "kind": "leafy",
   "at": [
    15655.9,
@@ -4378,7 +4752,7 @@
   "turn": 57.0
  },
  {
-  "id": "show-lilmothiit/plant-399",
+  "id": "show-lilmothiit/plant-433",
   "kind": "fern",
   "at": [
    15726.4,
@@ -4389,7 +4763,7 @@
   "turn": 58.0
  },
  {
-  "id": "show-lilmothiit/plant-400",
+  "id": "show-lilmothiit/plant-434",
   "kind": "shrub",
   "at": [
    16411.0,
@@ -4400,7 +4774,7 @@
   "turn": 59.0
  },
  {
-  "id": "show-lilmothiit/plant-401",
+  "id": "show-lilmothiit/plant-435",
   "kind": "tree",
   "at": [
    14363.1,
@@ -4411,7 +4785,7 @@
   "turn": -1.75
  },
  {
-  "id": "show-lilmothiit/plant-402",
+  "id": "show-lilmothiit/plant-436",
   "kind": "banana",
   "at": [
    14559.2,
@@ -4422,7 +4796,7 @@
   "turn": -1.64
  },
  {
-  "id": "show-lilmothiit/plant-403",
+  "id": "show-lilmothiit/plant-437",
   "kind": "palm",
   "at": [
    14901.2,
@@ -4433,7 +4807,7 @@
   "turn": -1.46
  },
  {
-  "id": "show-lilmothiit/plant-404",
+  "id": "show-lilmothiit/plant-438",
   "kind": "tallpalm",
   "at": [
    15400.7,
@@ -4444,7 +4818,7 @@
   "turn": -1.25
  },
  {
-  "id": "show-lilmothiit/plant-405",
+  "id": "show-lilmothiit/plant-439",
   "kind": "tree",
   "at": [
    15613.5,
@@ -4455,7 +4829,7 @@
   "turn": -1.08
  },
  {
-  "id": "show-lilmothiit/plant-406",
+  "id": "show-lilmothiit/plant-440",
   "kind": "tallpalm",
   "at": [
    16009.5,
@@ -4466,7 +4840,7 @@
   "turn": -0.97
  },
  {
-  "id": "show-lilmothiit/plant-407",
+  "id": "show-lilmothiit/plant-441",
   "kind": "tree",
   "at": [
    16086.2,
@@ -4477,7 +4851,7 @@
   "turn": -0.86
  },
  {
-  "id": "show-lilmothiit/plant-408",
+  "id": "show-lilmothiit/plant-442",
   "kind": "tree",
   "at": [
    16509.9,
@@ -4488,7 +4862,7 @@
   "turn": -0.67
  },
  {
-  "id": "show-lilmothiit/plant-409",
+  "id": "show-lilmothiit/plant-443",
   "kind": "tree",
   "at": [
    16431.2,
@@ -4499,7 +4873,7 @@
   "turn": -0.46
  },
  {
-  "id": "show-lilmothiit/plant-410",
+  "id": "show-lilmothiit/plant-444",
   "kind": "banana",
   "at": [
    16500.6,
@@ -4510,7 +4884,7 @@
   "turn": -0.3
  },
  {
-  "id": "show-lilmothiit/plant-411",
+  "id": "show-lilmothiit/plant-445",
   "kind": "palm",
   "at": [
    16721.6,
@@ -4521,73 +4895,73 @@
   "turn": -0.19
  },
  {
-  "id": "show-lilmothiit/plant-412",
-  "kind": "tallpalm",
+  "id": "show-lilmothiit/plant-446",
+  "kind": "palm",
   "at": [
    16690.6,
    14551.3,
    145.3
   ],
-  "tall": 12.61,
+  "tall": 2.91,
   "turn": -0.07
  },
  {
-  "id": "show-lilmothiit/plant-413",
-  "kind": "tree",
+  "id": "show-lilmothiit/plant-447",
+  "kind": "shrub",
   "at": [
    16802.9,
    14947.3,
    117.8
   ],
-  "tall": 12.04,
+  "tall": 2.24,
   "turn": 0.12
  },
  {
-  "id": "show-lilmothiit/plant-414",
-  "kind": "tallpalm",
+  "id": "show-lilmothiit/plant-448",
+  "kind": "banana",
   "at": [
    16767.5,
    15409.3,
    153.4
   ],
-  "tall": 13.27,
+  "tall": 4.07,
   "turn": 0.33
  },
  {
-  "id": "show-lilmothiit/plant-415",
-  "kind": "tree",
+  "id": "show-lilmothiit/plant-449",
+  "kind": "palm",
   "at": [
    16629.4,
    15716.0,
    139.0
   ],
-  "tall": 10.98,
+  "tall": 3.0,
   "turn": 0.48
  },
  {
-  "id": "show-lilmothiit/plant-416",
-  "kind": "tree",
+  "id": "show-lilmothiit/plant-450",
+  "kind": "shrub",
   "at": [
    16657.1,
    15992.0,
    147.2
   ],
-  "tall": 10.4,
+  "tall": 2.08,
   "turn": 0.58
  },
  {
-  "id": "show-lilmothiit/plant-417",
-  "kind": "tree",
+  "id": "show-lilmothiit/plant-451",
+  "kind": "banana",
   "at": [
    16077.1,
    15883.8,
    142.2
   ],
-  "tall": 12.11,
+  "tall": 4.42,
   "turn": 0.71
  },
  {
-  "id": "show-lilmothiit/plant-418",
+  "id": "show-lilmothiit/plant-452",
   "kind": "banana",
   "at": [
    15967.1,
@@ -4598,7 +4972,7 @@
   "turn": 0.91
  },
  {
-  "id": "show-lilmothiit/plant-419",
+  "id": "show-lilmothiit/plant-453",
   "kind": "palm",
   "at": [
    15511.5,
@@ -4609,7 +4983,7 @@
   "turn": 1.12
  },
  {
-  "id": "show-lilmothiit/plant-420",
+  "id": "show-lilmothiit/plant-454",
   "kind": "tallpalm",
   "at": [
    15360.5,
@@ -4620,7 +4994,7 @@
   "turn": 1.26
  },
  {
-  "id": "show-lilmothiit/plant-421",
+  "id": "show-lilmothiit/plant-455",
   "kind": "tree",
   "at": [
    15108.9,
@@ -4631,7 +5005,7 @@
   "turn": 1.36
  },
  {
-  "id": "show-lilmothiit/plant-422",
+  "id": "show-lilmothiit/plant-456",
   "kind": "tallpalm",
   "at": [
    14869.7,
@@ -4642,7 +5016,7 @@
   "turn": 1.5
  },
  {
-  "id": "show-lilmothiit/plant-423",
+  "id": "show-lilmothiit/plant-457",
   "kind": "tree",
   "at": [
    14419.4,
@@ -4653,7 +5027,7 @@
   "turn": 1.7
  },
  {
-  "id": "show-lilmothiit/plant-424",
+  "id": "show-lilmothiit/plant-458",
   "kind": "tree",
   "at": [
    13965.3,
@@ -4664,7 +5038,7 @@
   "turn": 1.91
  },
  {
-  "id": "show-lilmothiit/plant-425",
+  "id": "show-lilmothiit/plant-459",
   "kind": "tree",
   "at": [
    13795.2,
@@ -4675,7 +5049,7 @@
   "turn": 2.04
  },
  {
-  "id": "show-lilmothiit/plant-426",
+  "id": "show-lilmothiit/plant-460",
   "kind": "banana",
   "at": [
    13699.1,
@@ -4686,7 +5060,7 @@
   "turn": 2.14
  },
  {
-  "id": "show-lilmothiit/plant-427",
+  "id": "show-lilmothiit/plant-461",
   "kind": "palm",
   "at": [
    13360.3,
@@ -4697,7 +5071,7 @@
   "turn": 2.28
  },
  {
-  "id": "show-lilmothiit/plant-428",
+  "id": "show-lilmothiit/plant-462",
   "kind": "tallpalm",
   "at": [
    13080.8,
@@ -4708,7 +5082,7 @@
   "turn": 2.49
  },
  {
-  "id": "show-lilmothiit/plant-429",
+  "id": "show-lilmothiit/plant-463",
   "kind": "tree",
   "at": [
    12853.6,
@@ -4719,7 +5093,7 @@
   "turn": 2.69
  },
  {
-  "id": "show-lilmothiit/plant-430",
+  "id": "show-lilmothiit/plant-464",
   "kind": "tallpalm",
   "at": [
    12549.5,
@@ -4730,7 +5104,7 @@
   "turn": 2.82
  },
  {
-  "id": "show-lilmothiit/plant-431",
+  "id": "show-lilmothiit/plant-465",
   "kind": "tree",
   "at": [
    12647.6,
@@ -4741,7 +5115,7 @@
   "turn": 2.92
  },
  {
-  "id": "show-lilmothiit/plant-432",
+  "id": "show-lilmothiit/plant-466",
   "kind": "tree",
   "at": [
    12301.7,
@@ -4752,7 +5126,7 @@
   "turn": 3.07
  },
  {
-  "id": "show-lilmothiit/plant-433",
+  "id": "show-lilmothiit/plant-467",
   "kind": "tree",
   "at": [
    12932.2,
@@ -4763,7 +5137,7 @@
   "turn": 3.28
  },
  {
-  "id": "show-lilmothiit/plant-434",
+  "id": "show-lilmothiit/plant-468",
   "kind": "banana",
   "at": [
    12758.8,

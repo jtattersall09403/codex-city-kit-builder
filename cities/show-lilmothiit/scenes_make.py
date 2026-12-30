@@ -21,7 +21,7 @@ def inside(room, k, module, func):
 
 def main():
     S = [dict(id="den-village", key="den", title="A fox-folk den village", peoples=["lilmothiit"], review=True, line="An empty village of the Lilmothiit, the fox-folk, round a pool. Someone from Blackrose has made camp under the great dome, and has not found the room behind the fire.", radius=36, rooms=["Warren"], start=(-3.5, -24., 8.), hour="dusk",
-              views=[v("den", "from the path", (-2.6, -13.9), (-.6, 6., 2.6), 21), v("den", "across the pool", (9.4, -10.6), (-4., 7.), 24), v("den", "at the great door", (-3.4, 3.4), (-.6, 7.6, 2.5), 24), v("den", "the fallen dome", (6.8, 1.6), (12.4, 6.8), 26), v("den", "from the back door", (-7.4, 1.8), (-13., 8.4, 2.3), 26), v("den", "from the bank", (1.6, 21.8), (-1.6, 4., 2.2), 22)],
+              views=[v("den", "from the path", (-4.2, -11.2), (-.6, 6., 2.6), 21), v("den", "across the pool", (9.4, -10.6), (-4., 7.), 24), v("den", "at the great door", (-3.4, 3.4), (-.6, 7.6, 2.5), 24), v("den", "the fallen dome", (6.8, 1.6), (12.4, 6.8), 26), v("den", "from the back door", (-7.4, 1.8), (-13., 8.4, 2.3), 26), v("den", "from the bank", (1.6, 21.8), (-1.6, 4., 2.2), 22)],
               inside=("Warren", "s_den", "warren"), stands_for=["lilmothiit-ruin-m6-m97", "lilmothiit-ruin-14-m113", "lilmothiit-ruin-23-m103", "lilmothiit-ruin-10-m103", "lilmothiit-ruin-m6-m104"],
               covers=["dome", "leaf-crown", "mouth", "den-door", "vent", "ridge", "chamber", "run", "coil", "hoops", "holes", "false-wall", "kit-cache", "hearth", "clay-shelf", "neck-jars", "charms", "murals", "fox-bed", "toys", "store-jars"])]
     for f in ("s_kites", "s_shell", "s_lake", "s_mould"):

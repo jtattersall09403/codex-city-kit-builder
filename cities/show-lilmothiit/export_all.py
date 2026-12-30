@@ -68,6 +68,8 @@ def main(argv=()):
         for k, m in r.pieces.items():
             P.setdefault(k, m)
         big.update(r.big)
+    import backs
+    P.update(backs.cured(s, list(R.values()), build.have([a for a in argv if not a.startswith("-")])))
     for f in ("Data/meshes", "Data/LOD"):                   # our own last export, ignored by git
         if (rec.DRAFT/f).exists():
             shutil.rmtree(rec.DRAFT/f)

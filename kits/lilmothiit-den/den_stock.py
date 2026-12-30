@@ -42,7 +42,7 @@ FE = craft.Stock(IRON, metal.rows(0), 1., "iron", metal.EDGED)
 L = form.Look
 form.SKINS.update(
     earth=L(EARTH, FLOOR, tint=(1., 1., 1.)),
-    lime=L(LIME, FLOOR, rough=.03, soot=.30, foot=.72, back=EARTH),
+    lime=L(LIME, FLOOR, tint=(.97, .88, 1.), rough=.03, soot=.30, foot=.72, back=EARTH),
     shell=L(SHELL, LIME, 3., 4., rough=.045, bands=True, soot=.15, foot=.62, ftint=(.86, .85, .82)),
     mould=L(MOULD, FLOOR, 4.6, rough=.07, soot=.1, foot=.7, ftint=(.5, .55, .5), back=EARTH),
     stone=L(STONE, FLAG, rough=.012, bands=True, soot=.35, foot=.6),

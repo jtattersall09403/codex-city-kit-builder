@@ -165,7 +165,7 @@ def river_stone(n=1024):
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.18+.08*mid-.1*g).clip(.03, .4).astype("f4"), 2., "stone", 1.), 2., None)
 
 
-def shine(n=128, light=(110, 232, 200), fur=(120, 170, 150)):
+def shine(n=128, light=(80, 226, 190), fur=(58, 104, 92)):
     """Mould so thick that it is all light: for lines, shelves and threads that are modelled. Small, and the same everywhere."""
     f = field.noise(17, 6, 60, .6, shape=(n, n))
     C = lin(fur)*(1+.2*f)[..., None]

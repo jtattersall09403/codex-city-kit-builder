@@ -158,6 +158,10 @@ def outside(s):
         t = -.95+i*(math.tau-1.35)/34+.05*math.sin(i*5)     # open to the south, where one comes in
         r, k, h_ = ring[i*3 % 8]
         s.plant(k, CX+(r+1.5*math.sin(i*2.7))*math.cos(t), CY+(r+1.5*math.sin(i*2.7))*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
+    for i in range(34):                                     # and the marsh forest behind them
+        t = -.75+i*(math.tau-1.75)/34+.04*math.sin(i*7)
+        q = 35.5+3.*math.sin(i*2.3)
+        s.plant(("tree", "tree", "tallpalm")[i % 3], CX+q*math.cos(t), CY+q*math.sin(t), (12.9, 11.8, 14.5)[i % 3], i)
     s.water.append(dict(id="show-lilmothiit/den-pool", what="the den field's pool: still, brown, its bed out of sight", level=0., at=land.world(CX+1, CY-5., 0), outline=[land.world(CX+1+1.25*7.5*math.cos(t), CY-5.+7.5*math.sin(t))[:2] for t in np.linspace(0, math.tau, 24, endpoint=False)], flow=0))
 
 

@@ -155,6 +155,12 @@ class Chamber:
     def rz(self, z):
         return float(np.interp(z, self.z_, self.r_))
 
+    def turn_v(self):
+        """How far up the wall its picture changes from running round to lying flat over the crown: the top of a course, so one hoop hides it."""
+        k = max(4, round(self.v_[-1]/self.step))
+        want = max(float(np.interp(-.55*self.R, -self.r_, self.v_)), self.v_[-1]*.5)
+        return round(want/self.v_[-1]*k)/k*self.v_[-1]
+
     def f(self, u, v):
         """A point of the wall: u metres round at the foot, v metres up along it."""
         a, r, z = np.asarray(u)/self.R, np.interp(v, self.v_, self.r_), np.interp(v, self.v_, self.z_)
@@ -235,7 +241,7 @@ class Chamber:
             rr = np.interp(np.floor(v.mean(1, keepdims=True)/self.step)*self.step+self.step/2, self.v_, self.r_)
             k = np.maximum(1, np.round(TAU*rr/L.tile))
             return np.stack([u/(TAU*self.R)*k, v/L.tile], -1)
-        top = (r.mean(1) < .55*self.R) & (v.mean(1) > self.v_[-1]*.5) & (self.open == 0)
+        top = (np.repeat(v.mean(1, keepdims=True), 3, 1)[:, 0] > self.turn_v()) & (self.open == 0)      # whole courses, so the change is one level line
         k = max(1, round(TAU*self.R/L.tile))
         side = np.stack([u/(TAU*self.R)*k, v/L.tile], -1)
         return np.where(top[:, None, None], P[..., :2]/L.tile, side)

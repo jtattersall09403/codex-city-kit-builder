@@ -512,6 +512,14 @@ def boughs(m, run, t, seed=0, n=3, r=.06):
 
 
 # ---------------------------------------------------------------- mould, stone
+def hoop(m, c, t=.10, stock=None, col=.8, seed=0):
+    """A withy hoop bedded in the wall where a chamber closes to its crown: it carries the roots, and hides where the wall's picture turns."""
+    v = c.turn_v()
+    P = [c.f(np.array(a*c.R), np.array(v))-c.dir(a)*t*.35+[0, 0, .03*math.sin(a*3+seed)] for a in np.linspace(0, TAU, 37)]
+    P[-1] = P[0]
+    F.limb(m, P, np.full(37, t), stock or W, "beam1", 7, col, tip=False)
+
+
 def mould_line(m, c, P, wide=.028, off=.022):
     """A line cut in a chamber's wall where the mould has taken: P, points (metres along the wall from the turn 0, height)."""
     P = np.asarray(P, float)
@@ -541,16 +549,16 @@ def coast(m, c, a, z=.85, w=4.2, h=2.0):
     from den_paint import bez
     put = lambda P: np.stack([c.R*a-w/2+w*(1-np.asarray(P, float)[:, 0]/660), z+h*(1-np.asarray(P, float)[:, 1]/680)], -1)
     line = lambda P, k: put(bez(P, 7)[:(len(P)-1)*7+1])
-    mould_line(m, c, line(COAST, 0), .034)
+    mould_line(m, c, line(COAST, 0), .055, .05)
     for R in RIVERS:
-        mould_line(m, c, line(R, 0), .014)
+        mould_line(m, c, line(R, 0), .026, .045)
     for i, (x, y) in enumerate(DENS):
-        for r, t in ((24, .013), (6, .016)):
-            mould_line(m, c, put([(x+r*math.cos(b), y+r*math.sin(b)) for b in np.linspace(0, TAU, 13)]), t)
+        for r, t in ((26, .024), (7, .026)):
+            mould_line(m, c, put([(x+r*math.cos(b), y+r*math.sin(b)) for b in np.linspace(0, TAU, 13)]), t, .045)
 
 
 def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
-    """Shelves of glowing mould, one over another, out of a chamber's wall."""
+    """Shelves of glowing mould, one over another, out of a chamber's wall: thick, round-lipped, dark on top and brightest at the growing edge."""
     g = np.random.default_rng(seed)
     for i in range(n):
         q = a+g.normal(0, .28)*.6/c.R*2
@@ -561,12 +569,16 @@ def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
         o = -c.dir(q)
         t = c.side(q)
         p = c.at+c.dir(q)*(c.rz(zz)+.02)+[0, 0, zz]
-        B = np.linspace(-math.pi/2, math.pi/2, 8)
+        B = np.linspace(-math.pi/2, math.pi/2, 10)
         f = lambda k, h: [p+(o*math.cos(b)*.85+t*math.sin(b))*s*k*(1+.07*math.sin(b*5+i))+[0, 0, h] for b in B]
-        G = np.array([f(.02, .035), f(.55, .030), f(.92, .004), f(1., -.018), f(.90, -.030), f(.3, -.05)])
+        G = np.array([f(.02, .30*s), f(.45, .24*s), f(.82, .10*s), f(1., -.03*s), f(.93, -.13*s), f(.62, -.24*s), f(.05, -.46*s)])
         uv = lambda k: [(.5+.028*k*math.cos(b), .5+.028*k*math.sin(b)) for b in B]
         k = np.cross(G[1, 3]-G[0, 3], G[1, 4]-G[1, 3])[2]
-        m.grid(SHINE, G, [uv(k) for k in (.1, .5, .8, 1., .9, .3)], np.array([.25, .4, .8, 1., .7, .3])[:, None, None]*np.ones(G.shape), True, back=k < 0)
+        body = lambda q, e: [((q*.5*math.cos(b)+e)*s, (q*.5*math.sin(b)+i*.37)*s) for b in B]
+        flesh = np.array([.60, .86, .74])
+        m.grid("LmBone", G[:4], [body(q, .1) for q in (.1, .45, .8, 1.)], np.array([.45, .75, 1., 1.])[:, None, None]*np.ones(G[:4].shape)*flesh, True, back=k > 0)
+        m.grid(SHINE, G[3:5], [uv(1.), uv(.9)], 1., True, back=k > 0)                           # only the growing lip is light
+        m.grid("LmBone", G[4:], [body(q, .6) for q in (.95, .7, .3)], np.array([.9, .55, .25])[:, None, None]*np.ones(G[4:].shape)*flesh, True, back=k > 0)
 
 
 def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1., outside=False):

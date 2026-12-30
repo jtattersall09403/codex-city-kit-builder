@@ -30,7 +30,7 @@ HR, HH, CUT = 4.2, 4.0, 1.1
 def SCENE(v):
     k = "lake"
     return dict(id="lake-tavern", key=k, title="A landing at Blackrose", peoples=["lake-people", "lilmothiit"], review=True, line="The lake people of Blackrose built their tavern on stilts over a drowned house of the fox-folk. Its cellar is the old stone room, with the lake standing in it, and a swimmer can leave by the old door.", radius=36, rooms=["LakeTavern", "HalfShop"], start=(8.5, 18.5, 200.), hour="night",
-                views=[v(k, "from the landing", (9.3, -11.6, 2.75), (-.5, .5, 4.6), 22), v(k, "from the shore", (4.6, 18.6), (-1.5, 2., 4.6), 24), v(k, "from a boat", (-17., -13.5, 1.0), (-2., 1., 3.6), 26), v(k, "the half dome", (11.4, 13.6), (13.6, 19.6, 3.0), 20), v(k, "under the tavern", (6.9, 4.5, .75), (-.5, .2, 1.4), 20), v(k, "from the lake", (17., -15., 1.4), (0., 4., 4.4), 28)],
+                views=[v(k, "from the landing", (9.3, -11.6, 2.75), (-.5, .5, 4.6), 22), v(k, "from the shore", (4.6, 18.6), (-1.5, 2., 4.6), 24), v(k, "from a boat", (-17., -13.5, 1.0), (-2., 1., 3.6), 26), v(k, "the half dome", (15.4, 12.8), (13.5, 19.6, 3.0), 20), v(k, "under the tavern", (5.6, 6.6, .75), (-.6, .2, 1.6), 20), v(k, "from the lake", (17., -15., 1.4), (0., 4., 4.4), 28)],
                 inside=[("LakeTavern", "s_lake", "tavern"), ("HalfShop", "s_lake", "half")], stands_for=["blackrose", "blackrose-prison", "shalaia", "lujei", "ka-asei", "amalaja"],
                 covers=["stone-dome", "half-front", "stone-door", "stilts", "lake-house", "deck", "floor-hatch", "far-lamps", "drying", "bar", "flood", "clay-shelf", "store-jars", "murals"])
 
