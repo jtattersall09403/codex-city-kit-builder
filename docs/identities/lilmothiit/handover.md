@@ -1,90 +1,85 @@
 # Handover: lilmothiit
 
-Written on 30 December 2026 for a session of the same kind that has the Fal tools, by the lead's order of 13:35. The lane is not finished and nothing is merged into main.
+Written on 30 December 2026, 21:00 UTC, by the lead's order to wrap up. **The lane is not finished.** The kit is built, furnished, walks without a fault and builds clean, but no scene or room has met the bar of 95 per cent of its study. Its best is 82, its poorest 45. Nothing of the kit is merged into main; its shared code is.
 
-## Done
+## What stands
 
-- **Requirements**: `requirements.md`, written by `cities/show-lilmothiit/requirements.py` from its own table. The five scenes' `covers` lists name all 44 parts the kit answers for. That is a count of what the lists claim; nobody has yet looked each part up in a picture.
-- **The kit**, `kits/lilmothiit-den/`: `den_form.py` (chambers, runs, niches, ledges, the snap rule), `den_turf.py` (domes, leaf roofs, ridges), `den_fit.py` (mouths, doors, charms, kites, paintings, hearths, beds, shelves, jars), `den_lake.py` (the lake people's stilt houses, decks, half-dome fronts, stone doors), `den_wild.py` (pit lips, backbone, plates, bamboo, shored door), `den_stock.py` (sheets, looks, skins), `den_paint.py` (20 sheets).
-- **Library**: `kits/core/sheets/wild.py` (shell, glowing mould, big leaves, bone) with rows and pictures in `solved.json`. `tools/solved.py` now also reads a kit folder that the city's code uses. `craft.bind` and `craft.turns` take a colour as well as a number.
-- **Five scenes**, in `cities/show-lilmothiit/`, outsides, rooms and outdoor spaces built and furnished: `s_den.py` (den village, warren), `s_kites.py` (kite hall), `s_shell.py` (shell pits), `s_lake.py` (Blackrose landing, tavern, half shop), `s_mould.py` (mould halls, backbone passage). Marked for review: den, kites, lake.
-- **Export**: 165 models, about 345,000 triangles, inside the limits by `cost.py` (heaviest view 67,908 triangles, 31 draws joined). `solved.py check` and `furnished.py check` pass. `register.py check --here` does not: its lines are at the foot of this page.
+- **Kit**, `kits/lilmothiit-den/`: read `USE.md` first, then `den_stock.py` (sheets and skins), `den_form.py` (chambers and passages, the snap rule), `den_fit.py`, `den_room.py`, `den_rich.py` (what breaks out of walls), `den_turf.py`, `den_lake.py`, `den_wild.py`, `den_green.py`, `den_paint.py`. Furnishing sets: `den_sets.py`, `furnish.json`. Things of its own that a player takes: `items.json`.
+- **Show**, `cities/show-lilmothiit/`: five scenes with six rooms: `s_den.py` (Warren), `s_kites.py` (KiteHall), `s_shell.py` (ShellPits), `s_lake.py` (LakeTavern, HalfShop), `s_mould.py` (MouldHalls).
+- **Export**: 279 models, 2,202,669 triangles, 77 far models. The heaviest view is 263,359 triangles in 34 draws, inside the limits of `cost.py`.
+- **Checks that pass** on this commit: the walk of all five scenes (20 doors, 0 faults), `solved.py`, `furnished.py`, `loose.py`, `shared.py owed`. **That do not**: `studied.py` (all 15 studies short) and `handover.py` (the same, and the strangers' sitting, below).
+- **On main**, for every kit: `lite/hand.py` (root masses, lashings, grown logs, cut-stone arches, a spine, a canoe), `sheets/soil.py` (dug earth, trodden floor, lime wash, soft mould, bone), with rows, pictures and tests.
 
-## Half done, in this order
+## Scores
 
-1. **The explorer** (`python tools/explore.py show-lilmothiit --all --pictures --walk`). It packs with no complaint. The walk's counts: den-village: 4 doors walked, 14 faults; kite-hall: 2 doors walked, 3 faults; shell-pits: 4 doors walked, 14 faults; lake-tavern: 6 doors walked, 3 faults; mould-halls: 4 doors walked, 4 faults. Its messages are at the foot of this page, and none is cured.
-   In its picture of the hearth the two passage mouths (`RunElder`, and `RunCrawl` behind `FalseWall`) are black. My own renders show both, and `room.json` and `bases.json` agree about them. The walk says the same thing another way: at every door that opens on a passage (`Run`) nobody can stand or one falls through, in four of the five scenes. So one cause most likely lies behind the black mouths and most of the walk's messages. What I checked: `ARGLmRunElder.nif` is written, and `pack.City.shapes` and `.solid` both read faces and solids from it, at the place that `room.json` gives. The loss is after that, in `pack.py`'s `Space` or in `explorer.js`, or the passages' solids are of a form it does not take. Not found. The den's pool also reads as a flat pale sheet there.
-2. **Furnish check lines still open** (run `build.py records`): Warren `jar-4` goes into `crate`; DenField and KiteLee `stool`, nobody can sit; KiteLee `chest`, no room to stand; LakeTavern `shelf-back` and `burner`, no room to stand.
-3. **Looks I would still cure**: lime rooms show round holes in a regular pattern (`den_paint.lime`); the school and the sickroom are bare in the middle; the bone hill's turf is smooth; the shell scene's far bank has not been looked at since its picture was laid level.
+By fresh readers with `tools/closeup.py`, the whole / the mean of the counted squares. There were two readings. The last was drawn before 20:00 UTC.
 
-## Not begun, in the order I would do it
+| Scene or room | Study | First | Last |
+| --- | --- | --- | --- |
+| lake-tavern, the landing | lake-landing | 65 / 62 | 82 / 78 |
+| kite-hall, the hollow way | kite-hill | 72 / 71 | 78 / 72 |
+| KiteHall | kite-hall | 60 / 51 | 74 / 65 |
+| Warren | warren | 70 / 58 | 70 / 57 |
+| LakeTavern | lake-tavern | 60 / 59 | 68 / 64 |
+| ShellPits | shell-pit | 45 / 40 | 68 / 62 |
+| den-village | den-village | 65 / 63 | 65 / 62 |
+| KiteHall, the school | school | 58 / 56 | 62 / 50 |
+| KiteHall, the sickroom | sickroom | 52 / 48 | 60 / 48 |
+| HalfShop | half-shop | 55 / 51 | 55 / 53 |
+| LakeTavern, the drowned room | drowned-room | 50 / 48 | 55 / 58 |
+| shell-pits, the bank | shell-bank | 48 / 44 | 50 / 51 |
+| MouldHalls | mould-hall | 45 / 36 | 45 / 38 |
+| MouldHalls, under the backbone | backbone | 40 / 32 | 45 / 38 |
+| mould-halls, the bone hill | bone-hill | 35 / 24 | 45 / 44 |
 
-1. Studies, by `docs/studies.md`. They would help most for: the lake landing from the water; the kite hall from its floor; the sickroom and the school; the bone hill from outside; the shell bank from the tide.
-2. `kits/lilmothiit-den/furnish.json`, the people's furnishing sets (fox-folk, and lake people apart).
-3. `kits/lilmothiit-den/USE.md`, with the six outlines and which places could borrow which part (main's brief now asks for that).
-4. The reader's sitting: `handover.py add`, `reader`, `rows`, cures, `check`. `seen.json` does not exist, so no stranger has judged anything yet and no score is claimed.
-5. `lite.faces.backs`, `lite.leaves.hidden`, a walk of the solids, and `lite/shade.py` on the pieces: none has been run.
-6. The register's row in full, a kit picture, `export.py push`, `handover.py check`, the merge.
+Every square, with what it lacks, is in `studies/close/<name>.json`.
 
-## How to build and draw it
+## Changed after the last reading, and read by nobody
+
+Read again before you build more: several of the faults in those files may be gone. I looked at the pictures myself and thought them better, which is no verdict.
+
+- Earth, floor, lime, mould and bone are painted anew. The old ones went smooth and orange by firelight, and the mould had an edge like cut paper.
+- The school's drawing is painted anew and larger, and nothing grows over it. The wall paintings had a mottle that `field.develop` put there; they are now laid with depth 0.
+- Timber is planed, not adzed: the adze marks read as rings round every log.
+- Corner shade by `lite/shade.py` in every room and outside. It had never been run.
+- Lashings of single turns, smoother roots and ribs, gathered curtains, earth ledges in the pits, a stepped ladder, herbs from `sheets/hung.py`, a lantern over the school and the sickroom.
+- In the last build of all the relief of earth and lime was lowered, because it read as crocodile skin and dimples. No picture has been drawn since.
+
+## What is left, worst first
+
+1. **MouldHalls** (B3 25, C1 25, C3 30, C4 30). The map's lines are too thin and faint: widen `den_room.coast`, `mould_line`. A bench and jars stand in the pool (`R.by`, `st(C_, ...)` in `s_mould.py`): take them out. `den_room.fur` takes its picture from five bright spots of the OLD mould sheet, so its cushions are now dark: find the spots again in `LmMould_g.png`. The bank wants stones, sherds and sticks. More roots at the crown.
+2. **Under the backbone** (A3, B4, C4 30). The spine is one form mirrored: `hand.vertebra` wants knobs, sockets and a difference from left to right. Lamps in the hollows, a tooth string, a lantern on a crate, boulders at the ribs' feet.
+3. **Bone hill** (B2, C2 30, B1 35). Low mossed plates at the near end, stones and ferns at the bank's foot, a deeper dark behind the bones. The view is too far off: come nearer to the slide.
+4. **Shell bank** (A3 25, B3 28, C2 35). The bank's caps are flat slabs and its face is folded: more points in `den_wild.shell_cliff`. The heaps before the broken pit hide its foot: lower the `drift`s in `outside`. Loose clams, fallen jars.
+5. **HalfShop** (B3 30, A4 35, B2 35). The relief foxes cannot be read, since they wear the wall's own stone: darken the band behind them (`carved_band(plain=True)`), lighten the foxes (`den_rich.relief`). The board shelves have goods rows marked full and look nearly empty in the picture; I had begun to look in `viewer/explorer/goods.py: spread` and have not found why.
+6. **Drowned room** (B3 35, A3, B4 40). The same foxes. The round niches look like hoops on the wall, perhaps because their backs are as bright as it: try `back=.45` in `den_room.niches`. The cornice reads as broken sticks: smaller gaps, one tone. The mat skirt stands where the study has a stone dome.
+7. **School and sickroom** (A3 20, B1 30; A3 25, A2 30). Toy beasts on the bench, straw and pillows in the beds, vessels in the clay cases, thin torn cloth.
+8. **Warren** (A1 35). Roots and a second set of ribs over the dome.
+9. **den-village** (A4 45). More huts round the pool; the left hut's crown is bare of leaves; the rear hut needs a nearer view.
+10. **Tavern, great pit, hall, landing, hollow way**: single squares, in their files.
+
+Then the strangers' sitting: `progress/seen` holds round 3 of older drawings. Draw all 57 views, run `again.py`, two fresh readers, `handover.py rows`. The `saw` lists must be made again with `sitting.py`, whose origin was wrong for four scenes. Then the lines that the walk prints about solids in the way outside, the kit's picture, `export.py push`, the register's row to `exported`, the merge.
+
+## What failed, so that you need not try it
+
+- More parts on a poor surface. The second round added roots, ribs and stones to every room and the means of the inside rooms hardly moved. Laying the study and the render one over the other at one size showed at once that surface and corner shade were the lack. Start with that.
+- Mould as polygons of light on the wall: cut paper. As modelled cushions they need the sheet's brightest places.
+- A root mass at every joint: 60,000 triangles in one dome. About eleven round a hole are enough.
+- An export that is refused leaves the old pictures standing, and I read old ones twice. Look for the line `N models, M triangles` before you draw.
+
+## Build, draw, read
 
 ```
-pip install -r requirements.txt bpy fast-simplification scikit-image       # and nifly in work/scratch/nifly, as tools/codex_setup.sh builds it
-python kits/lilmothiit-den/den_paint.py cities/show-lilmothiit/draft/maps    # about two minutes, once; name a sheet to paint it again
-cd cities/show-lilmothiit
-python scenes_make.py                    # scenes.json from each scene's SCENE and its rooms' views
-python build.py records [den kites shell lake mould]      # rooms and spaces, each with its check's lines
-python build.py export                   # records, models, sheets, land: about a minute
-python look.py OUT den "from the path"   # a scene outside;  look.py OUT den:Warren  a room. SIZE and SPP set the picture
+python kits/lilmothiit-den/den_paint.py cities/show-lilmothiit/draft/maps            # sheets, once; add names to paint some again
+python tools/solved.py check show-lilmothiit && python cities/show-lilmothiit/build.py export      # 4 min; must print "N models, M triangles"
+python cities/show-lilmothiit/scenes_make.py && python kits/core/lite/cost.py show-lilmothiit
+python tools/explore.py show-lilmothiit --scenes den-village --all --walk             # each scene: kite-hall shell-pits lake-tavern mould-halls
+python cities/show-lilmothiit/one.py OUT "mould:the first hall,the second hall"   # the quick loop, one scene alone (den kites shell lake mould)
+WIDE=2560 python cities/show-lilmothiit/shots.py OUT "den-village:from the path"      # the pictures a reader gets; the views are in hold.py, SEE
+python cities/show-lilmothiit/hold.py OUT BRIEF [study ...]                           # writes a brief for every three studies: one fresh reader each
 ```
 
-## Learned
+## Owed by others
 
-- An opening is cut in a wall's own (round, up) plane and its reveal is lofted from the wall as it really is, so nothing gapes however rough the wall. Turns are taken modulo a full turn before a cut, or it is lost without a word.
-- Blocks stand for furniture in `look.py`. Judge rooms in the explorer's pictures.
-- A paper lamp shuts its own light in: the preview puts the light below it.
-- `room.json` wants `water` as one level for the whole room. Dry floors must lie above it (the bone hall is at 0.46 for that).
-- `nif.write` is called with `goods=False` for every model, so the export does not test whether goods would fall off a shelf. Shelves have a solid from `Chamber.niche`; nobody has checked each one.
-- A round room is furnished by reserves (`Room.stand`), not by walls n, e, s, w; each zone's walls are in `left_free` with that reason, so the blank-wall check says nothing about these rooms.
-
-## What the checks said last
-
-The register's check:
-
-```
-fire: lilmothiit-den: outside: show-lilmothiit/scholar-fire: a bed 0.6 m wide; a hearth is 0.85 to 2.35 (this width suits brazier, cook, forge, coals)
-fire: lilmothiit-den: outside: ARGLmLampPole1 at [-945.0, 14070.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
-fire: lilmothiit-den: outside: ARGLmLampPole2 at [-1330.0, 15120.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
-fire: lilmothiit-den: outside: ARGLmLampPole4 at [1470.0, 14420.0, 0.0]: a fire fixture with no fire in it (name it cold if it is)
-plant: lilmothiit-den: outside: show-lilmothiit/plant-4: 0.64 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
-plant: lilmothiit-den: outside: show-lilmothiit/plant-94: 0.61 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
-plant: lilmothiit-den: outside: show-lilmothiit/plant-233: 0.64 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
-```
-
-The explorer's walk:
-
-```
-WRONG den-village: world: the door show-lilmothiit/den/warren/in, through it: nobody can stand there, the floor is not solid
-WRONG den-village: world: the door show-lilmothiit/den/warren/in, through it: one falls through, from -0.84,-8.45,0.21 to -0.84,-8.45,-2.71
-WRONG den-village: world: the door show-lilmothiit/den/back/in, through it: nobody can stand there, the floor is not solid
-WRONG den-village: world: the door show-lilmothiit/den/back/in, through it: one falls through, from -2.25,16.2,0.01 to -2.25,16.2,-2.91
-WRONG den-village: Warren: the door show-lilmothiit/den/warren/in, this side: nobody can stand there, the floor is not solid
-WRONG den-village: Warren: the door show-lilmothiit/den/back/in, this side: nobody can stand there, the floor is not solid
-WRONG kite-hall: world: the door show-lilmothiit/kites/hall/in, through it: one comes to stand -8.45 m from where the door says, at 0,-19.25,-0.95
-WRONG kite-hall: KiteHall: the door show-lilmothiit/kites/hall/in, this side: one comes to stand -8.45 m from where the door says, at 0,-19.25,-0.95
-WRONG kite-hall: KiteHall: the door show-lilmothiit/kites/hall/in: it is not offered to one who stands before it
-WRONG shell-pits: world: the door show-lilmothiit/shell/pits/in, through it: nobody can stand there, the floor is not solid
-WRONG shell-pits: world: the door show-lilmothiit/shell/pits/in, through it: one falls through, from -6.09,-1.92,0.16 to -6.09,-1.92,-2.76
-WRONG shell-pits: world: the door show-lilmothiit/shell/cut/in, through it: nobody can stand there, the floor is not solid
-WRONG shell-pits: world: the door show-lilmothiit/shell/cut/in, through it: one falls through, from 15.2,5.45,-0.24 to 15.2,5.45,-3.16
-WRONG shell-pits: ShellPits: the door show-lilmothiit/shell/pits/in, this side: nobody can stand there, the floor is not solid
-WRONG shell-pits: ShellPits: the door show-lilmothiit/shell/cut/in, this side: nobody can stand there, the floor is not solid
-WRONG lake-tavern: world: the door show-lilmothiit/lake/drowned/in, through it: one comes to stand 1.45 m from where the door says, at -3.26,-0.18,-1.15
-WRONG lake-tavern: world: the door show-lilmothiit/lake/half/in, this side: one comes to stand -0.79 m from where the door says, at 15,17.65,-0.49
-WRONG lake-tavern: LakeTavern: the door show-lilmothiit/lake/drowned/in, this side: one comes to stand 1.45 m from where the door says, at -3.26,-0.18,-1.15
-WRONG mould-halls: world: the door show-lilmothiit/mould/halls/in, through it: one comes to stand -1.81 m from where the door says, at 1.14,-9.65,-0.81
-WRONG mould-halls: world: the door show-lilmothiit/mould/bone/in, through it: one comes to stand -2.51 m from where the door says, at 15.74,24.25,-0.81
-WRONG mould-halls: MouldHalls: the door show-lilmothiit/mould/halls/in, this side: one comes to stand -1.81 m from where the door says, at 1.14,-9.65,-0.81
-WRONG mould-halls: MouldHalls: the door show-lilmothiit/mould/bone/in, this side: one comes to stand -2.51 m from where the door says, at 15.74,24.25,-0.81
-WRONG the browser found faults: see above
-```
+- **Intake**: nothing yet. The export is not pushed and no place should take the kit before it is read again.
+- **Fal**: no more pictures; the 15 studies are the bar.
