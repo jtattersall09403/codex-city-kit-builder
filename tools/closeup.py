@@ -15,13 +15,17 @@ The reader (a fresh subagent, never the builder) does all of this and nobody els
   2  python tools/closeup.py pair DIR
         DIR/pair-1.jpg..  each square of the study beside the place in ours that you gave it, both enlarged
      Look at each pair and write in the form
+        "there"   what OUR crop shows. Is it the same thing as in "shows"? A tree beside an arch is no pair: move "ours", and `pair` again.
         "says"    which of the two is richer, and in what: form, depth, edges, material, wear, growth, fullness
-        "verdict" "equal" (ours is as good or better) | "short" | "not counted", with the reason in "says": only sky, haze, light, water,
-                  far plants, a plain stand-in for one of the game's own things, or a thing the place's words want otherwise
-     and "whole": {"says", "verdict"} for the two whole pictures.
+        "score"   the quality and detail of ours as a per cent of the study's, 0 to 100. LIKENESS IS NOT SCORED: another shape, colour,
+                  arrangement or design that is as well made and as rich is 100. The study is a generated picture, not the plan.
+                  null = not counted, with the reason in "says": only sky, haze, light, water or far plants; a plain stand-in for one of
+                  the game's own things; something odd or impossible in the study; a thing that the builder's notes leave out on purpose.
+     and "whole": {"says", "score"} for the two whole pictures, in the same way.
   3  python tools/closeup.py keep DIR STUDIES.json NAME...
         saves the form beside the list as close/<study>.json and the side by side picture, and writes the verdict into the row of the scenes
-        or rooms NAME: "equal" only when the whole is and no square is short.
+        or rooms NAME: "equal" when the whole and the mean of the counted squares are both 95 or more. The squares under 95 are listed,
+        poorest first: that is the order of work.
 
 After a cure: `cut` again with the new render into the same DIR. What the squares show and where they are is taken over; look at every pair
 again, and move a box when the thing has moved. Draw renders 2560 pixels wide. A square whose place in ours is under 250 pixels wide needs a closer
@@ -37,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SQUARES = [r+str(c) for r in 'ABC' for c in (1, 2, 3, 4)]
 WIDE = 1600
-VERDICTS = 'equal', 'short', 'not counted'
+BAR = 95
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -84,8 +88,8 @@ def cut(d, study, renders):
             for x, y, e in ((160*t, 0, (160*t, 22)), (160*t, q.height-22, (160*t, q.height)), (0, q.height*t//10, (22, q.height*t//10)), (1578, q.height*t//10, (1600, q.height*t//10))): g.line(((x, y), e), fill='white', width=4)
             g.text((160*t+5, 2), str(t), fill='white', stroke_width=2, stroke_fill='black'); g.text((26, q.height*t//10-7), str(t), fill='white', stroke_width=2, stroke_fill='black')
         q.save(d/f'render-{i+1}.jpg', quality=90); made.append(d/f'render-{i+1}.jpg')
-    write(d/'form.json', dict(study=str(Path(study).resolve()), study_sha=sha(study), renders=[str(Path(r).resolve()) for r in renders], renders_sha=[sha(r) for r in renders], whole=dict(says='', verdict=''),
-                              squares=[dict(square=k, shows=old.get(k, {}).get('shows', ''), ours=old.get(k, {}).get('ours', 'not looked for yet'), render=min(old.get(k, {}).get('render', 1), len(R)), says='', verdict='') for k in SQUARES]))
+    write(d/'form.json', dict(study=str(Path(study).resolve()), study_sha=sha(study), renders=[str(Path(r).resolve()) for r in renders], renders_sha=[sha(r) for r in renders], whole=dict(says='', score=''),
+                              squares=[dict(square=k, shows=old.get(k, {}).get('shows', ''), ours=old.get(k, {}).get('ours', 'not looked for yet'), render=min(old.get(k, {}).get('render', 1), len(R)), there='', says='', score='') for k in SQUARES]))
     return made
 
 
@@ -114,15 +118,25 @@ def pair(d):
     return _sheets(d, 'pair', T, 2), small
 
 
+def score(r):
+    """A form of the first hours (30 December 2026, before 19:00) has words for its verdicts."""
+    return r['score'] if 'score' in r else {'equal': 100, 'short': 80, 'not counted': None}.get(r.get('verdict'), '')
+
+
 def judged(f):
-    """What the verdicts still owe, and what is short."""
-    owed, short = looked(f), []
+    """What the reading still owes, and what is short of the bar, poorest first."""
+    owed, low, n = looked(f), [], []
     for k, r in [('the whole', f['whole'])]+[(r['square'], r) for r in f['squares']]:
-        if r.get('verdict') not in VERDICTS or k == 'the whole' and r['verdict'] == 'not counted': owed.append(f"{k}: the verdict is one of {', '.join(VERDICTS)}")
-        elif len(str(r.get('says', ''))) < 12: owed.append(f'{k}: say which is richer, and in what')
-        elif r['verdict'] == 'short': short.append(f"{k}: {r['says']}")
-        elif r['verdict'] == 'equal' and 'ours' in r and r['ours'] is None: owed.append(f'{k}: ours has no such thing, so it is short, or not counted with the reason')
-    return owed, short
+        v = score(r); num = isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100
+        if not num and (v is not None or k == 'the whole'): owed.append(f'{k}: a score from 0 to 100'+('' if k == 'the whole' else ', or null when it is not counted'))
+        elif len(str(r.get('says', ''))) < 12: owed.append(f'{k}: say which is richer and in what, or why it is not counted')
+        elif num and k != 'the whole' and r['ours'] is not None and 'score' in r and len(str(r.get('there', ''))) < 4: owed.append(f'{k}: what does our crop show? It must be the same thing')
+        elif num:
+            if k != 'the whole': n.append(v)
+            if v < BAR: low.append((v, f"{k} at {v:g}: {r['says']}"))
+    if not n and not owed: owed.append('no square is counted: the study shows nothing of what is built; make another')
+    if owed: return owed, []
+    return [], [t for _, t in sorted(low)] if score(f['whole']) < BAR or sum(n)/len(n) < BAR else []
 
 
 def keep(d, table, names):
@@ -155,4 +169,4 @@ if __name__ == '__main__':
     a.add_argument('do', choices=('cut', 'pair', 'keep')); a.add_argument('dir'); a.add_argument('rest', nargs='*'); a = a.parse_args()
     if a.do == 'cut': print(*cut(a.dir, a.rest[0], a.rest[1:]), Path(a.dir)/'form.json', sep='\n')
     elif a.do == 'pair': m, small = pair(a.dir); print(*m, *small, sep='\n')
-    else: s = keep(a.dir, a.rest[0], a.rest[1:]); print('\n'.join(s) or 'equal, whole and in every square'); sys.exit(bool(s))
+    else: s = keep(a.dir, a.rest[0], a.rest[1:]); print('\n'.join(s) or f'equal: {BAR} per cent or more of its quality and detail, whole and by its squares'); sys.exit(bool(s))
