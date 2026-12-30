@@ -31,6 +31,13 @@ def inside():
     for at, yaw, s in ((P(.75, 5.0, -4.6), .3, 0), (P(2.6, 5.4, -.5), 1., 1), (P(5.2, 5.2, -4.6), 0, 1)): d.put(dress.roots, at, yaw, seed=s, drop=[2.6, 3.4][s], n=8, thick=.11, section='marsh')
     for a, z, s in ((2.35, 0, 0), (.95+.9, -2*BAY, 1), (3.6, -2*BAY, 0)): d.put(dress.wallroots, P(a, 6.24, z), a-math.pi/2, seed=s, n=6, section='marsh')
     d.put(drift.spill, P(1.5, 4.6, -2*BAY), .4, seed=0, section='fallen'); d.put(drift.fall, P(3.9, 5.0, -2*BAY), 1., seed=2, half=(1.1, .9, 1.1), n=20, section='fallen')
+    for k, (a, r_, h_) in enumerate(((-.55, 5.2, (1.2, .8)), (-1.15, 4.3, (1.3, .8)), (.35, 4.9, (1.2, .9)), (-.95, 5.5, (1.1, .5)), (1.4, 4.6, (1.2, .9)), (-1.9, 4.4, (1.3, .9)))): d.put(dress.muck, P(a, r_, 0), a, seed=k % 4, half=h_, straw=120, section='mending')
+    m = Mesh(); dress.line(m, P(-1.30, 6.1, 2.9), P(-.62, 6.1, 2.85), 6, 21, sag=.25, long=(.4, .75), wide=(.35, .6)); dress.line(m, P(-1.05, 3.4, 3.3), P(-.52, 6.0, 3.1), 5, 23, sag=.2, long=(.35, .6), wide=(.3, .5)); d.own('TowerWash', m, section='mending')
+    for a, k, z_, h_ in ((-.80, 3, 1.55, 9), (-.60, 4, 1.72, 2)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.1, z=z_, hang=h_, section='fixed')
+    # the crew's own, on the walls and underfoot
+    for a, k, z_ in ((-1.18, 0, 1.70), (.20, 1, 1.66), (1.75, 2, 1.62)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.4, z=z_, hang=(1, 2, 3)[k], section='fixed')
+    for a, k in ((-.66, 0), (-1.55, 1), (2.75, 0)): d.put(dress.net, P(a, 6.20, 0), a-math.pi/2, seed=k, wide=1.7, z=2.75 if a < 0 else 2.3, drop=.7, section='mending')
+    for a, r_, k, q in ((-1.15, 5.1, 0, 1.25), (-.70, 4.4, 1, .9), (.7, 4.8, 2, 1.1), (3.3, 4.9, 0, 1.)): d.put(dress.litter, P(a, r_, .0), a, seed=k, r=q, section='mending')
     # the Legion's own
     for a, z, k in ((-.62, -BAY, 'bunk'), (.62, -BAY, 'bunk'), (2.75, -BAY, 'bunk'), (3.55, -BAY, 'bunk'), (2.9, -2*BAY, 'arms'), (3.3+.95, -2*BAY, 'arms'), (-.35, -2*BAY, 'arms')):
         at = P(a, 6.10 if k == 'bunk' else 6.16, z); d.put(dress.bunk, at, a-math.pi/2, seed=int(a*3) % 2, section='fixed') if k == 'bunk' else d.put(dress.armsrack, at, a-math.pi/2, wide=1.6, section='fixed')
@@ -64,6 +71,9 @@ def stable():
     for (i, j), s, n in (((0, 0), 0, 7), ((2, 1), 0, 6)): d.put(dress.roots, (X(i), X(j), 3.7), i*.9, seed=s, n=n, drop=3.6 if n > 8 else 2.4, spread=1.5 if n > 8 else 1., thick=.15 if n > 8 else .10, section='marsh')
     for at, yaw, s in (((-1.92, X(1), 0), math.pi/2, 0), ((X(2), X(1)+1.92, 0), 0, 1), ((X(1)+.3, X(1)+1.92, 0), 0, 1)): d.put(dress.wallroots, at, yaw, seed=s, n=7, section='marsh')
     d.put(dress.greatroot, (X(1)-.1, X(1)+.2, 0), .4, seed=1, section='marsh'); d.put(vault.gutter, (X(1), .9, 0), 0, long=4*BAY-.6, section='fixed'); d.put(drift.fall, (X(1)+1.2, X(1)+1.5, 0), .2, seed=4, half=(.8, .5, .8), n=16, section='fallen'); d.put(drift.spill, (-1.0, X(1)-.2, 0), 1., seed=1, section='fallen')
+    for k, (x, y, a, b) in enumerate(((X(1)-.2, X(1)-1.0, 1.5, 1.0), (0, X(1), 1.3, 1.2), (X(1)+1.2, .4, 1.4, .8), (0, .5, 1.2, .9), (X(2), X(1), 1.4, 1.2), (X(2), -.4, 1.3, .9), (X(1)-.6, -.9, 1.2, .6), (X(3), .2, 1.1, .8))): d.put(dress.muck, (x, y, 0), k*1.3, seed=k % 4, half=(a, b), straw=150, section='mending')
+    for k, (x, y) in enumerate(((-.1, X(1)+.2), (X(1)-1.2, X(1)+.2), (X(1)+.9, X(1)-1.2))): d.put(dress.litter, (x, y, .02), k, seed=k, r=1.2, n=240, section='mending')
+    for k, (at, yaw, h_) in enumerate((((X(1)-1.0+.0, -1.92, 0), math.pi, 3), ((X(2)-.3, -1.92, 0), math.pi, 7), ((X(2)+.7, 1.0, 0), 0, 5))): k < 2 and d.put(dress.pegrail, at, yaw, seed=k, wide=1.2, hang=h_, section='fixed')
     # stalls: posts, rails and a manger
     m = Mesh()
     for x in (-1.0, .9): [craft.member(m, (x, y, 0), (x, y, 1.55), .16, .16, W, 'beam0', seed=int(y*4)+9, col=.7) for y in (X(1)+1.5, X(1)-.9)]; [craft.member(m, (x, X(1)-.9, z), (x, X(1)+1.6, z), .05, .22, W, f'board{k}', seed=k, col=.75) for k, z in enumerate((.35, .75, 1.15))]
@@ -75,6 +85,7 @@ def stable():
     m = Mesh(); dress.line(m, (X(2)-1.7, 1.75, 2.75), (X(3)-2.5, 1.75, 2.6), 4, 9); d.own('StableCloth', m, section='mending'); d.glow((X(1)+1.3, X(1)-1.5, 2.9), (.80, .92, .66), 9., watts=60.); d.glow((0, 0, 3.6), (.62, .82, .70), 4.5, watts=45.)
     d.zone('A', (-1.9, -1.9, 0), (X(1)+1.9, 1.9, 3.3), 'the aisle', 'e'); d.zone('B', (X(1)-.9, X(1)-1.9, 0), (X(1)+1.9, X(1)+.4, 3.3), 'under the great root', 's'); d.zone('C', (X(2)-1.9, X(1)-1.9, 0), (X(2)+1.9, X(1)+1.9, 3.3), 'the pen', 's'); d.zone('D', (X(2)-1.9, -1.9, 0), (X(2)+1.9, 1.9, 3.3), 'the stolen goods', 'w'); d.zone('E', (X(3)-1.9, -1.9, 0), (X(3)+1.9, 1.9, 3.3), 'the road-warden\'s room', 'w')
     H = dict(held=held, owner='outlaws'); L = lambda *a, **k: sets.lay(d, *a, **{**H, **k})
+    for k, (pc_, s_, a_, r_, w_) in enumerate((('stack of crates', 'n', 0.2, 'store', 'silk, by the marks'), ('stack of small casks', 'n', 0.5, 'store', 'lamp oil'), ('stack of jars', 'n', 0.8, 'store', 'pickled eel'), ('tied sack', 's', 0.15, 'store', 'oats'), ('tied sack', 's', 0.25, 'store', 'oats'), ('firewood', 's', 0.7, 'store', 'stall boards'), ('deep basket', 's', 0.85, 'store', 'harness, cut for the leather'))): d.add(f'more-d-{k}', pc_, r_, w_, put={'against': s_, 'in': 'zone:D', 'along': a_}, **({'user': 'the crew'} if r_ == 'seat' else {}))
     L('A', 'yard', 1, 3.4, walls='sw'); d.stand('stack-a', 'stack of crates', (X(1)+1.15, -1.62), math.pi, 'store', 'off the same caravan'); d.stand('stack-b', 'stack of jars', (X(1)-1.0, -1.66), math.pi, 'store', 'lamp oil'); d.stand('stack-c', 'stack of small casks', (X(2)-1.2, 1.3), .2, 'store', 'wine, for the captain'); d.stand('stack-d', 'tied sack', (X(2)-.35, 1.35), .4, 'store', 'meal'); L('C', 'cell', 2, 2.6, walls='ne', owner='the captives'); d.add('cart', 'handcart on its legs', 'store', 'how it was all brought down here', put={'against': 's', 'in': 'zone:D', 'along': .3}); d.add('bolts', 'rack of cloth bolts', 'store', 'dyed cloth for a Gideon tailor', put={'against': 'e', 'in': 'zone:D', 'along': .9}); L('D', 'vault-store', 3, 3., walls='se'); L('B', 'yard', 5, .0, walls='nw'); d.shelf('stable-shelf', (X(2)-.9, 1.94, 0), 0, ['crock', 'bottle', 'lantern', 'hammer', 'bucket'], owner='outlaws') if False else None; L('E', 'office', 4, 1.2, walls='nse', user='the road-warden')
     return d
 
@@ -95,6 +106,9 @@ def outside():
             a_ = k*math.tau/18+.1; q = R_ @ P(a_, r1*.90, H_)+p1+[0, 2, .6]; gap = np.hypot(*(q[:2]-(c1+[0, 2])))-r2
             if gap > .35 and not (i == 0 and abs((a_-(T.SOUTH-.3)+math.pi) % math.tau-math.pi) < .55): d.put(dress.reeds, q-[0, 0, .05], a_+math.pi/2, seed=(k+i) % 3, section='green')
         if i == 0: a_ = 2.75; q = R_ @ P(a_, r1*.88, H_)+p1+[0, 2, .6]; d.put(land.swamp_tree, q-[0, 0, .1], 1., name='LedgeTree', scale=.40, seed=1, h=12., kind='broad', section='green')
+    for i, (R_, p1, r1, c1, r2) in enumerate(s.ledges):                    # and what hangs from the cornice under each
+        A_ = [q for q in np.linspace(0, math.tau, 54, endpoint=False)+.05*i if math.sin(q*3+i)+.6*math.sin(q*7) > -.5]; Q_ = [R_ @ P(q, r1+.20, H_-.02)+p1+[0, 2, .6] for q in A_]; O_ = [R_ @ P(q, 1, 0) for q in A_]; d.own(f'LedgeMoss{i}', dress.ledgegreen(Q_, O_, i+3, (.3, 1.0)), section='green')
+    A_ = np.linspace(0, math.tau, 40, endpoint=False); d.own('CrownMoss', dress.ledgegreen([at_(*P(q, rt+.05, 1.4+.5*math.sin(5*q))) for q in A_], [R @ P(q, 1, 0) for q in A_], 9, (.3, .8)), section='green')
     # the landing before the door, the way down to the bank
     c = at+[*(n2*1.75), -.02]; e = c+t*2.4*-1; d.own('TowerLanding', dress.gangway(c-t*2.6+[0, 0, 0], c+t*1.7, 2.7, seed=1, rail=True, foot=-1.9), section='mending')
     far = np.array([-11.5, -13.2, .52]); start = c-t*2.5+[*(n2*.4), .0]; d.own('TowerGangway', dress.gangway(start, far, 1.5, seed=2, foot=-1.9), section='mending')

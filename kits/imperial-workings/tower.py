@@ -165,11 +165,12 @@ def wellhead(seed=0):
     craft.member(m, (-1.3, 0, 2.36), (1.3, 0, 2.36), .17, .17, W, 'beam1', col=.7); craft.rope(m, [(.1, 0, 2.3), (.1, .02, .9)], .016, F); return m
 
 
-def drum(seed=0, slits=3, crown=None, low=None, band=True, taper=.985, door=None, r=RO, foot=-9., split=None, string=True, high=H, sill=0.):
-    """One storey of a tower from outside, 4.2 m high, laid in grey stone with a band of brick. crown: 'battled' ends it with a walk and merlons, 'broken' with a torn edge; None takes another drum. split: (angle, half its width in metres at the foot, the same at the head), a rent from top to bottom. foot: the height of the ground or the water on it."""
+def drum(seed=0, slits=3, crown=None, low=None, band=True, taper=.985, door=None, r=RO, foot=-9., split=None, string=True, high=H, sill=0., cornice=None, proud=40, cracks=3):
+    """One storey of a tower from outside, 4.2 m high, laid in grey stone with a band of brick. crown: 'battled' ends it with a walk and merlons, 'broken' with a torn edge; None takes another drum. split: (angle, half its width in metres at the foot, the same at the head), a rent from top to bottom. foot: the height of the ground or the water on it. cornice: two courses of single stones stand out at its head. proud: how many stones of its face have crept out of line."""
     m = Mesh(); g = rnd(seed, 23); r1 = r*taper; z1 = high; ph = g.uniform(0, 6.3, 3)
     tear = (lambda a: 3.3+1.0*math.sin(a+ph[0])+.55*math.sin(3*a+ph[1])+.28*math.sin(7*a+ph[2])) if crown == 'broken' else None; k = 60 if tear else 44
-    if low is not None and tear: tear = lambda a: high*.80-high*.42*math.cos(a-low)+.55*math.sin(3*a+ph[1])+.30*math.sin(7*a+ph[2])          # torn down on the side `low`
+    if low is not None and tear:                                        # torn down on the side `low`: a horn of wall stands on either hand of the gap, and the back is lower again
+        k = 84; away = lambda a: abs((a-low+math.pi) % TAU-math.pi); tear = lambda a: high*float(np.interp(away(a), (0, .30, .62, .95, 1.7, 2.3, math.pi), (.30, .38, .82, 1.02, .98, .74, .62)))+.32*math.sin(5*a+ph[1])+.24*math.sin(11*a+ph[2])
     if split:                                                           # the rent runs to a point: under it the wall stands, beside it the stones end in steps
         whole, (sa, w0, w1) = tear or (lambda a: 9.), split; off = lambda a: abs((a-sa+math.pi) % TAU-math.pi)*r; k = 84; tear = lambda a: min(whole(a), (off(a)-w0+.30*math.sin(9*a+ph[1])+.16*math.sin(23*a))/max(w1-w0, .05)*z1 if w1 > w0 else (9. if off(a) > w0+.35*math.sin(9*a+ph[1]) else -.2))
     ho = [(TAU*i/max(1, slits)+ph[0], .13, 1.5, 2.75) for i in range(slits)]+([(door, .62, sill, sill+2.15)] if door is not None else [])
@@ -190,6 +191,21 @@ def drum(seed=0, slits=3, crown=None, low=None, band=True, taper=.985, door=None
         for i in range(34):
             a = g.uniform(0, TAU)
             if tear(a) > .3: stone(m, polar(a, f(3)-g.uniform(.15, th-.1), min(top(a), z1)+.05), (g.uniform(.3, .62), .34, .26), seed*50+i, flat=True, jag=.07)
+    clear = lambda a, z, w=.5: all(abs((a-q[0]+math.pi) % TAU-math.pi)*r > q[1]+w or not q[2]-.4 < z < q[3]+.5 for q in ho) and (not tear or z+.35 < top(a))
+    for i in range(proud):                                              # stones that have crept out of the face, on the beds of the painted courses
+        a, z, w, h = g.uniform(0, TAU), g.uniform(.45, z1-.75), g.uniform(.40, .85), g.uniform(.22, .38)
+        if clear(a, z, w/2+.3): block(m, polar(a, f(z)-.10+g.uniform(0, .05), z), (w, .30, h), yaw=a-math.pi/2, seed=int(g.integers(999)), skip='', jag=.02, arris=.045, col=g.uniform(.72, 1.08)*np.array([1., .985, .95]))
+    for i in range(cracks):                                             # a settling wall opens along its joints: down a stone, along a stone, down again
+        a, z = g.uniform(0, TAU), z1*g.uniform(.72, .98); w = g.uniform(.05, .10); e = lambda q, h: polar(q, f(h)+.012, h)
+        while z > z1*.12 and clear(a, z, .3):
+            h = g.uniform(.25, .42); b = a+g.uniform(-.42, .42)/r; q = w*g.uniform(.6, 1.3)/r; m.quad('iwearth', e(a-q/2, z-h), e(a+q/2, z-h), e(a+q*.6, z), e(a-q*.6, z), None, .06); lo_, hi_ = sorted((a, b)); m.quad('iwearth', e(lo_-q/2, z-h-w*.6), e(hi_+q/2, z-h-w*.6), e(hi_+q/2, z-h+w*.3), e(lo_-q/2, z-h+w*.3), None, .06); a, z, w = b, z-h, w*.90
+        for _ in range(3): aa = a+g.uniform(-.6, .6)/r; zz = z+g.uniform(.3, 1.6); ww = g.uniform(.3, .55); clear(aa, zz, .5) and m.quad('iwearth', *[polar(aa+s_*ww/2/r, f(zz)+.010, zz+t_) for s_, t_ in ((-1, 0), (1, 0), (1, .28), (-1, .28))], None, .10)
+    if (cornice or cornice is None and crown is None and not split) and not tear:
+        for z, out, hh, n in ((z1-.62, .10, .26, 34), (z1-.36, .24, .34, 30)):
+            for i in range(n):
+                a = TAU*(i+.5*(n == 30))/n+g.uniform(-.01, .01)
+                if g.random() < .07: continue                           # one has dropped into the water
+                block(m, polar(a, r1-.16+out/2+g.uniform(-.02, .03), z+g.uniform(-.012, .012)), (TAU*(r1+out)/n*g.uniform(.90, .985), .40+out, hh), yaw=a-math.pi/2, seed=int(g.integers(999)), skip='', arris=.05, jag=.012, col=g.uniform(.78, 1.10)*np.array([1., .985, .95]))
     if crown == 'battled':
         for i in range(22):                                             # corbels, a walk on them, merlons with gaps where some have gone
             a = TAU*i/22; block(m, polar(a, r1+.14, z1-.46), (.24, .62, .44), yaw=a-math.pi/2, seed=i % 5, skip='', arris=.06)
@@ -243,11 +259,11 @@ def leaning_leaf(back=6, side=11, turn=0., w=1.18, h=2.10):
     m = Mesh(); m.add(leaf_wood(w, h, .2), (0, 0, 0), turn); return tilt(m, back, side)
 
 
-def stack(tilts=((3, -8), (6, 11), (-4, -10)), seed=0, crown='broken', sink=1.4, door=1, radii=(7.5, 6.5, 5.9), off=((0, 0), (1.3, .6), (-.9, .5)), high=5.3):
+def stack(tilts=((3, -8), (6, 11), (-4, -10)), seed=0, crown='broken', sink=1.4, door=1, radii=(7.5, 6.1, 5.9), off=((0, 0), (1.1, .9), (-.7, .3)), high=5.3):
     """Drums one on another, each leaning its own way: degrees south and east for each, the lowest first; `off`: how far each stands from the middle of the one below. Mud and grass lie on the ledge that is left."""
     m = Mesh(); z = -sink; x = y = 0.; m.ledges = []
     for i, (a, b) in enumerate(tilts):
-        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
+        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 6, crown if last else None, r=r, band=False, cornice=not last, proud=90, cracks=5, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
         if i: k_ = Mesh(); ringwall(k_, r*.965, -1.9, .06, 'iwdress', False, n=36, col=.62); m.add(tilt(k_, a, b), (x, y, z))          # what fills the crack behind the wedges
         if door == i: m.door = (R @ polar(SOUTH-.3, r-.12, 1.65)+[x, y, z], R @ polar(SOUTH-.3, 1, 0))
         if last: m.top = (R, np.array([x, y, z]), r); break

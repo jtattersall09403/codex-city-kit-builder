@@ -74,7 +74,7 @@ def main(a):
             if Q: nif.write(Q, 'Argonia', looks.LOOKS); print(len(Q), 'models written', f'{time.time()-t0:.0f} s')
         stamp.write_text(json.dumps(new)); print(len(near), 'models', sum(len(v[0]) for q in near for v in q['parts'].values()), 'triangles')
         t = D/'Data/textures/Argonia/Imperial'; want = [k for k in looks.PAINT if not (t/f'{k}.dds').exists() or (t/f'{k}.dds').stat().st_mtime < (looks.MAPS/f'{k}.png').stat().st_mtime]
-        if want: dds.pack(looks.MAPS, t, want, {k: 2048 if k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwchalk', 'iwearth') else 1024 for k in want}, 3)
+        if want: dds.pack(looks.MAPS, t, want, {k: 2048 if k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwchalk', 'iwtrod', 'iwearth') else 1024 for k in want}, 3)
     dump = lambda f, v: (D/f).write_text(json.dumps(v, separators=(',', ':'))); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in R)); dump('bases.json', B); dump('fires.json', FI); dump('lights.json', LI); dump('plants.json', PL); dump('trees.json', TR); dump('water.json', WA); dump('interactions.json', DO); dump('reservations.json', []); dump('counts.json', dict(anchor=[0, 0], placed=len(R), models=len(B), rooms=sum(len(s['rooms']) for s in S.values()), doors=len(DO)))
     np.savez_compressed(D/'land.npz', x=X*U, y=Y*U, height=(H*U).astype('f4'), weight=np.ones(H.shape, 'u1')); (HERE/'scenes.json').write_text(json.dumps(dict(kit='imperial-workings', scenes=SC), indent=1)); print(*bad, sep='\n'); print(f'{len(R)} placed outside, {time.time()-t0:.0f} s')
 

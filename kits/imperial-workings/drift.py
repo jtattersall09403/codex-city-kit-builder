@@ -165,7 +165,7 @@ def toadstool(high=1.3, seed=0, n=3):
     m = Mesh(); g = rnd(seed, 63)
     for i in range(n):
         h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 8, 'iwchalk', (.88, .98, .86), i, .05)
-        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
+        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); G, K = G[:, ::-1], np.broadcast_to(K, G.shape)[:, ::-1]; m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
     return m
 
 
@@ -311,7 +311,7 @@ def hut(w=6.6, d=5.2, high=2.7, seed=0, outside=True, door=.6, window=(-1.6,), s
         if not shaft: m.solid((0, 0, -.12), (w, d, .24))
         else:
             sx, sy, h = shaft; [m.solid(((x0+x1)/2, (y0+y1)/2, -.12), (x1-x0, y1-y0, .24)) for x0, x1, y0, y1 in ((-hx, hx, -hy, sy-h), (-hx, hx, sy+h, hy), (-hx, sx-h, sy-h, sy+h), (sx+h, hx, sy-h, sy+h)) if x1-x0 > .05 and y1-y0 > .05]
-            for i in range(4): t = i*math.pi/2; p = np.array([math.cos(t), math.sin(t)]); r = np.array([-p[1], p[0]]); A, Z = np.array([sx, sy])+p*(h+.08)-r*(h+.2), np.array([sx, sy])+p*(h+.08)+r*(h+.2); craft.member(m, (*A, .11), (*Z, .11), .18, .22, W, 'beam0', seed=i, col=T()*.8); m.solid((*(np.array([sx, sy])+p*(h+.08)), .11), ((.18, 2*h) if i % 2 == 0 else (2*h, .18))+(.22,)); B_ = [np.array([sx, sy])+p*h+r*v*h for v in (-1, 1)]; m.quad('iwrock', (*B_[0], 0), (*B_[0], -4.), (*B_[1], -4.), (*B_[1], 0), None, [1., .12, .12, 1.])
+            for i in range(4): t = i*math.pi/2; p = np.array([math.cos(t), math.sin(t)]); r = np.array([-p[1], p[0]]); A, Z = np.array([sx, sy])+p*(h+.08)-r*(h+.2), np.array([sx, sy])+p*(h+.08)+r*(h+.2); craft.member(m, (*A, .11), (*Z, .11), .18, .22, W, 'beam0', seed=i, col=T()*.8); m.solid((*(np.array([sx, sy])+p*(h+.08)), .11), ((.18, 2*h) if i % 2 == 0 else (2*h, .18))+(.22,)); B_ = [np.array([sx, sy])+p*h+r*v*h for v in (-1, 1)]; m.quad('iwrock', (*B_[1], 0), (*B_[1], -4.), (*B_[0], -4.), (*B_[0], 0), None, [1., .12, .12, 1.])
         m.solid((0, 0, high+.6), (w, d, .3))
     return m
 
