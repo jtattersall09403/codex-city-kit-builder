@@ -155,7 +155,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
             if (k+seed) % 2 or n == 1:
-                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*.8, ragged=.02, wide=.26)
+                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*np.array([.44, .43, .45]), ragged=.02, wide=.26)
             else:
                 cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*1.25, seed=seed+k, ragged=0., ties=(.12, .5, .88))
     elif wall == "plank":
@@ -214,6 +214,9 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
     return n
 
 
+PANE = np.array([.80, .66, .46])          # light through a reed blind
+
+
 def frame_(m, h, p, u, o, inside):
     """The frame of a door or a window at p (the middle of its foot), and a window's pane and shutter."""
     u = V(*u, 0)
@@ -229,8 +232,8 @@ def frame_(m, h, p, u, o, inside):
         q = [p+u*x+Z*y for x, y in ((-w/2, 0), (w/2, 0), (w/2, t), (-w/2, t))]
         U = R.random()
         uv = [(U, 0), (U+w, 0), (U+w, t), (U, t)]
-        m.quad("SrGlass", *q, uv, 1.)
-        m.quad("SrGlass", *q[::-1], uv[::-1], 1.)
+        m.quad("SrGlass", *q, uv, PANE)
+        m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
         if not inside and o.prop:          # a mat on a frame, propped out from its head
             A = p+Z*(t+.10)+n*(thick/2+.03)
             d = unit(n*.80-Z*.62)
@@ -323,6 +326,11 @@ def roof(m, h, z, inside=False, seed=0):
         for q, r_ in top:
             crown(m, q, who, h.seed)
         m.hull([V(*(c+(q-c)*1.02), z) for q in p]+[q for q, _ in top])
+        o = parts.inset(p, [-(.55 if i in G else h.over+.12) for i in range(len(p))])          # the eaves, which a deck above may be stepped off onto
+        for i in range(len(p)):
+            j = (i+1) % len(p)
+            if i not in G and len(o) == len(p):
+                m.hull([V(*q, base+dz) for q in (o[i], o[j]) for dz in (-.02, .10)]+[V(*q, z+dz) for q in (p[i], p[j]) for dz in (-.05, .10)])
     else:          # rafters to the crown, purlins, and the smoke-dark tie poles
         K = [q-Z*.10 for q, _ in top]
         n = len(p)

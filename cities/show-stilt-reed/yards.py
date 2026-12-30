@@ -217,8 +217,8 @@ def ShellStall():
 def RoseStall():
     r = Yard("RoseStall", "steps", "The merchant's deck", "the antiquary", (-12.4, -1.1, -5.4, 1.3), 6.0, "yard", "the things that are too large for the shop, or too dull", way=[(-6.0, -1.1), (-9.4, -.2)], people=[dict(who="the antiquary's boy", at="stall", side="back", does="calls out")])
     r.top("stall", -7.0, .8, -math.pi/2+math.pi, (2.0, .65, .95))
-    r.at("urn", "great urn", "store", -11.6, .6, -90, "a villa's: it leaks")
-    r.at("urn-2", "painted urn", "store", -11.6, -.6, -90, "it does not match the other")
+    r.at("urn", "tall jar", "store", -9.3, 1.0, 180, "a villa's: it leaks")
+    r.at("urn-2", "painted urn", "store", -11.95, .35, -90, "it does not match the other")
     r.at("bench", "short street bench", "seat", -10.0, -.75, 0, "for customers who need to think", user="a customer", size=(1.2, .6))
     r.goods("pieces", dict(on="stall"), "for sale", ["glazed bowl", "candle", "old velothi scrap", "ewer", "coin"], "a glazed bowl, a candle and scraps", "full")
     return r

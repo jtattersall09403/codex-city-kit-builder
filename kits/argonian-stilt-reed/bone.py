@@ -229,62 +229,104 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
     """A leviathan's skull lying on its upper jaw's edge along x, nose at +x, big enough for a room: the brain-case behind, the snout before it. inside: the same bone
     from within. The way in is at the back (-x), where the spine was, hides hung round it; the eye sockets are its two windows."""
     m = Mesh()
-    eye, hollow = (.335, .60), (.515, .70)          # the socket, and the great opening in the cheek before it
+    HOLES = ((.335, .60, .060, .150), (.515, .70, .082, .130), (.640, .69, .024, .060), (.205, .74, .042, .125), (.865, .30, .050, .085))          # the socket, the great opening before it, the small one, the one behind the eye, the nostril: s, |t|, and how wide
+    ROOTS = np.linspace(.50, .98, 11)          # where the teeth stand
+    R = np.random.default_rng(seed+5)
+    PITS = [(R.uniform(.42, .97), R.uniform(.38, .93), R.uniform(.006, .013)) for _ in range(70)]+[(R.uniform(.02, .40), R.uniform(.1, .95), R.uniform(.006, .010)) for _ in range(25)]
 
-    def at(s, t, d=0.):          # t from -1 (right foot) over the crown to 1
+    def ring(s, t, h):          # 1 on the edge of an opening, less within it
+        return math.hypot((s-h[0])/h[2], (abs(t)-h[1])/h[3])
+
+    def root(s):          # 1 at a tooth's root, 0 between two
+        return max(math.exp(-((s-q)/.015)**2) for q in ROOTS)
+
+    def at(s, t, d=0., full=True):          # t from -1 (right foot) over the crown to 1
         W, H = _skull(s, l, w, h)
-        a = t*math.pi/2
+        a, u = t*math.pi/2, abs(t)
         x = l*(s-.42)
-        ridge = .10*h*math.exp(-(t/.12)**2)*np.interp(s, [0, .35, .7], [1., .4, 0])
-        brow = .16*h*math.exp(-((abs(t)-.50)/.13)**2-((s-.40)/.09)**2)
+        crest = .10*h*math.exp(-(t/.12)**2)*np.interp(s, [0, .35, .7], [1., .4, 0])
+        brow = .16*h*math.exp(-((u-.50)/.13)**2-((s-.40)/.09)**2)
         k = np.sign(math.sin(a))*abs(math.sin(a))**.82
-        d += .035*(math.sin(9*s+5*t+seed)*math.sin(7*t-4*s)+.6*math.sin(23*s+3*t)*math.sin(17*t+2*s))          # nothing that grew is smooth
-        d -= .13*math.exp(-((s-hollow[0])/.10)**2-((abs(t)-hollow[1])/.16)**2)          # the cheek falls in about its opening
-        return V(x, W*k+(np.sign(t)*brow*.6+d*math.sin(a)), H*math.cos(a)**.80+ridge+brow*.5+d*math.cos(a))
-    S = np.linspace(.0, 1., 41)
-    T = np.linspace(-1, 1, 41)
-    P = np.array([[at(s, t) for t in T] for s in S])
-    hole = lambda s, t: ((s-eye[0])/.062)**2+((abs(t)-eye[1])/.155)**2 < 1 or ((s-hollow[0])/.085)**2+((abs(t)-hollow[1])/.135)**2 < 1 or (.80 < s < .90 and .10 < abs(t) < .30)
-    sm, tm = (S[1:]+S[:-1])/2, (T[1:]+T[:-1])/2
-    for side in ((1, -1) if not inside else (-1,)):
-        beasts.plate(m, P if side > 0 else P*(1, .94, .955), BEAST, "bone", skip=lambda i, j: hole(sm[i], tm[j]), out=lambda i, j, c, side=side: (c-V(c[0], 0, .2*h))*side,
-                     col=lambda i, j, side=side: (1.05-(.48 if side < 0 else 0)-.25*math.exp(-(((sm[i]-eye[0])/.11)**2+((abs(tm[j])-eye[1])/.26)**2)*.8)-.22*math.exp(-(((sm[i]-hollow[0])/.12)**2+((abs(tm[j])-hollow[1])/.22)**2)))
-                     *(1-np.array([.30, .42, .55])*max(0, (abs(tm[j])-.52+.12*math.sin(31*sm[i])+.08*math.sin(67*sm[i]))/.48)**1.2))
-    for s in (-1, 1):          # the rims of the sockets and the nostrils, the cheek bones, the jaw's thick edge
-        A = np.linspace(0, 2*math.pi, 13)
-        beasts.bone(m, [at(eye[0]+.066*math.cos(a), s*(eye[1]+.165*math.sin(a)), .02) for a in A], [.13]*13, BEAST, "bone", 6, step=.4, seed=s)
-        beasts.bone(m, [at(hollow[0]+.09*math.cos(a), s*(hollow[1]+.145*math.sin(a)), .03) for a in A], [.085]*13, BEAST, "bone", 6, step=.4, seed=s+2)
-        beasts.bone(m, [at(q, s*.985, .02) for q in np.linspace(.02, .99, 9)], [.16, .17, .18, .17, .16, .15, .14, .13, .10], BEAST, "bone", 7, step=.6, seed=s+3)
-        beasts.bone(m, [at(.02, s*.72, .06), at(.13, s*.86, .30), at(.25, s*.84, .26), at(.295, s*.70, .08)], [.10, .16, .13, .10], BEAST, "bone", 8, seed=s+6)          # the bar behind the eye
-        beasts.bone(m, [at(.41, s*.62, .05), at(.55, s*.55, .13), at(.75, s*.42, .10), at(.97, s*.28, .02)], [.16, .13, .11, .07], BEAST, "bone", 8, seed=s+7)          # the ridge from the brow to the nose
-        beasts.bone(m, [at(.10, s*.28, .02), at(.24, s*.34, .10), at(.36, s*.36, .08)], [.10, .15, .12], BEAST, "bone", 8, seed=s+8)
-        for k, (q, t) in enumerate(((.62, .55), (.67, .62), (.72, .58), (.77, .66), (.60, .30), (.70, .26))):          # nerve holes along the snout
-            craft.turned(m, at(q, s*t, .012), at(q, s*t, 1)-at(q, s*t, 0), [(0, .035-.004*(k % 3)), (.004, .002)], BEAST, "black", sides=7, col=.25)
+        d += .030*(math.sin(9*s+5*t+seed)*math.sin(7*t-4*s)+.6*math.sin(23*s+3*t)*math.sin(17*t+2*s))          # nothing that grew is smooth
+        if full:
+            d += .022*math.sin(61*s+9*t)*math.sin(37*t+13*s)+.012*math.sin(131*s-40*t)
+            for o in HOLES:          # the bone turns in to each opening from a thick lip
+                r = ring(s, t, o)
+                d += min(1., o[3]/.12)*(.10*math.exp(-((r-1.35)/.22)**2)-.10*math.exp(-((r-1.)/.16)**2))
+            line = np.interp(s, [.40, .55, .75, .97], [.57, .50, .40, .22])          # the ridge from the brow to the nose, a trough under it
+            d += np.interp(s, [.38, .46, .8, 1.], [0, .15, .10, .04])*math.exp(-((u-line)/.045)**2)-np.interp(s, [.38, .5, 1.], [0, .08, .05])*math.exp(-((u-line-.10)/.05)**2)
+            d += np.interp(u, [.72, .95, 1.], [0, 1, .8])*((.075*root(s)-.02)*np.interp(s, [.44, .50], [0, 1])+.05*np.interp(s, [.05, .2, .44, .5], [0, 1, 1, 0]))          # each root swells the jaw
+            for ps, pt, pr in PITS:
+                g = ((s-ps)/pr)**2+((u-pt)/(pr*2.6))**2
+                if g < 6: d -= .075*math.exp(-g)
+        return V(x, W*k+(np.sign(t)*brow*.6+d*math.sin(a)), H*math.cos(a)**.80+crest+brow*.5+d*math.cos(a)+(.04*(1-root(s))*max(0., u-.88)/.12 if s > .48 and full else 0))
+
+    def shell(ns, nt):          # the points, and what colour each is
+        S, T = np.linspace(0, 1, ns), np.linspace(-1, 1, nt)
+        U = np.array([[(s, t) for t in T] for s in S])
+        for i in range(1, ns-1):          # a point near an opening's edge is moved onto it, so the edge is a curve and no stair
+            for j in range(1, nt-1):
+                s, t = U[i, j]
+                for o in HOLES:
+                    r = ring(s, t, o)
+                    if abs(r-1) < .55*max(1/(ns-1)/o[2], 2/(nt-1)/o[3]):
+                        U[i, j] = o[0]+(s-o[0])/r, np.sign(t)*(o[1]+(abs(t)-o[1])/r)
+        P = np.array([[at(*q) for q in row] for row in U])
+        C = np.ones((ns, nt, 3))
+        for i in range(ns):
+            for j in range(nt):
+                s, t = U[i, j]
+                u = abs(t)
+                dark = .55*math.exp(-min(ring(s, t, o)-1 for o in HOLES if ring(s, t, o) >= .99)/.22) if all(ring(s, t, o) >= .99 for o in HOLES) else .6
+                dark += .50*np.interp(u, [.80, .97], [0, 1])*(1-.35*root(s))+.16*(math.sin(27*s+4*t)*math.sin(19*t-8*s)+math.sin(71*s)*math.sin(43*t+5))
+                dark += sum(.8*math.exp(-((s-a)/b)**2-((u-c)/(b*2.6))**2) for a, c, b in PITS if abs(s-a) < .04)
+                wet = np.interp(u, [.62, 1.], [0, .8])*(.7+.3*math.sin(23*s))
+                moss = max(0., math.sin(13*s+2.1)*math.sin(9*t+1.3)-.45)*1.3*(1-u)
+                C[i, j] = 1.02*np.clip(1-dark, .12, 1.15)*(1-np.array([.18, .30, .42])*wet)*(1-moss*np.array([.75, .45, .9]))
+        return S, T, U, P, C
+    S, T, U, P, C = shell(*((61, 57) if inside else (97, 85)))
+    out = lambda i, j, c: c-V(c[0], 0, .2*h)
+    gone = lambda U: (lambda i, j: any(np.mean([ring(*U[a, b], o) for a in (i, i+1) for b in (j, j+1)]) < 1 for o in HOLES))
+    if inside:
+        beasts.plate(m, P*(1, .94, .955), BEAST, "bone", skip=gone(U), out=lambda i, j, c: -out(i, j, c), tone=C*.60)
+    else:
+        beasts.plate(m, P, BEAST, "bone", skip=gone(U), out=out, tone=C)
+        _, _, U2, P2, C2 = shell(41, 41)
+        beasts.plate(m, P2*(1, .94, .955), BEAST, "bone", skip=gone(U2), out=lambda i, j, c: -out(i, j, c), tone=C2*.5)
+    for s in (-1, 1):          # the socket's ring, the bar behind the eye, the jaw's thick edge: set into the bone, not on it
+        A = np.linspace(0, 2*math.pi, 17)
+        beasts.bone(m, [at(HOLES[0][0]+.066*math.cos(a), s*(HOLES[0][1]+.165*math.sin(a)), -.03) for a in A], [.13+.03*math.sin(3*a) for a in A], BEAST, "bone", 8, step=.4, seed=s)
+        for o in HOLES[1:3]:
+            beasts.bone(m, [at(o[0]+(o[2]+.004)*math.cos(a), s*(o[1]+(o[3]+.008)*math.sin(a)), -.05) for a in A], [.075+.02*math.sin(2*a+s) for a in A], BEAST, "bone", 6, step=.4, seed=s+int(o[0]*90), col=.82)
+        beasts.bone(m, [at(q, s*.985, -.04, False) for q in np.linspace(.02, .99, 9)], [.16, .17, .18, .17, .16, .15, .14, .13, .10], BEAST, "bone", 7, step=.6, seed=s+3, col=np.array([.62, .52, .42]))
+        beasts.bone(m, [at(.02, s*.72, .03), at(.13, s*.90, .20), at(.26, s*.90, .16), at(.305, s*.74, .02)], [.10, .16, .13, .10], BEAST, "bone", 8, seed=s+6)
+        beasts.bone(m, [at(.10, s*.28, -.02), at(.24, s*.34, .05), at(.36, s*.36, .03)], [.10, .15, .12], BEAST, "bone", 8, seed=s+8)
         if not inside:          # horns over the brow and down the cheek, broken and whole, and a crest
             for q, t, L, w3 in ((.36, .33, 1.25, .17), (.27, .30, .95, .15), (.17, .26, .70, .13), (.09, .24, .5, .11), (.12, .92, .75, .13), (.20, .97, .55, .11)):
                 p, n3 = at(q, s*t, -.05), at(q, s*t, 1.)-at(q, s*t, 0)
                 cut = q == .17 and s > 0
                 beasts.bone(m, [p, p+n3*L*.5+V(-.12*L, 0, 0), p+n3*L*(.62 if cut else .95)+V(-.55*L*(.6 if cut else 1), 0, 0)], [w3, w3*.72, w3*.5 if cut else .008], BEAST, "horn", 7, seed=int(q*50), step=.3)
-            craft.rope(m, [at(q, s*(.50+.03*math.sin(40*q)), .012) for q in np.linspace(.02, .26, 9)], .014, BEAST, "black", sides=3, tail=False, col=.5)          # a crack
+            for a, b, c, e, f in ((.02, .27, .50, .46, 1), (.43, .80, .36, .31, 2), (.60, .74, .55, .84, 3), (.70, .97, .60, .52, 5)):          # seams and cracks, each its own crooked way
+                craft.rope(m, [at(q, s*(c+(e-c)*k/44+.008*math.sin(k*.55*f+f)+.0012*math.sin(k*1.7)), +.010) for k, q in enumerate(np.linspace(a, b, 45))], .008, BEAST, "black", sides=3, tail=False, col=.4)
         if teeth:
-            for k, q in enumerate(np.linspace(.52, .98, 9)):
-                if False:
-                    continue
-                p = at(q, s*.985)
-                L = .62-.20*(k % 2)
-                beasts.bone(m, [p+Z*.1, p+V(.02, s*.05, -L*.5), p+V(-.05, s*.0, -L)], [.11, .085, .006], BEAST, "horn", 6, seed=k, step=.25)
-    for s in (-1, 1):          # thin skins laced over the sockets and the nose: the light comes through them
-        for a, b, c, e in ((eye[0]-.082, eye[0]+.082, eye[1]-.20, eye[1]+.20), (hollow[0]-.105, hollow[0]+.105, hollow[1]-.165, hollow[1]+.165), (.76, .94, .05, .36)):
-            k = -.10 if not inside else -.14
-            S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k)*((1, 1, 1) if not inside else (1, .94, .955))
-            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.22, bands=1 if a > .7 else 2 if a < .4 else 3, vary=.30, seed=s+3+int(a*50), back=.85, tint=lambda P: np.clip(.62+.38*np.sin(P[:, 0]*5.1+s)*np.sin(P[:, 2]*4.3+P[:, 0]*2), .30, 1.)[:, None]*np.array([1., .92, .88]), col=((np.array([1.25, .66, .40]) if not inside else np.array([.70, .27, .17])) if a < .5 else .4))
+            for k, q in enumerate(ROOTS):
+                p = at(q, s*.985, .02)
+                L = (.66, .40, .58, .30, .62, .44)[k % 6]
+                beasts.bone(m, [p+Z*.14, p+V(.02, s*.05, -L*.5), p+V(-.05, s*.0, -L)], [.115, .085, .006], BEAST, "horn", 7, seed=k, step=.25, col=.9)
+    for s in (-1, 1):          # thin skins laced over the openings: the light comes through them
+        for n, o in enumerate(HOLES):
+            a, b, c, e = *(o[0]+q*(1.15 if not inside else 1.05)*o[2] for q in (-1, 1)), *(o[1]+q*(1.15 if not inside else 1.05)*o[3] for q in (-1, 1))
+            k = -.15 if not inside else .17
+            S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k, False)*((1, 1, 1) if not inside else (1, .94, .955))
+            lit = np.array([.98, .56, .36]) if not inside else np.array([.50, .27, .18])
+            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.22, bands=(2, 3, 1, 2, 1)[n], vary=.30, seed=s+3+n*7, back=.85, tint=lambda P: np.clip(.62+.38*np.sin(P[:, 0]*5.1+s)*np.sin(P[:, 2]*4.3+P[:, 0]*2), .30, 1.)[:, None]*np.array([1., .92, .88]), col=lit if n in (0, 1, 3) else .25)
     if inside:          # a curtain of hide where the snout narrows
         w6, h6 = _skull(.60, l, w, h)
         beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)
         m.solid((l*.18, 0, h6/2), (.12, 2*w6, h6))
-    ring = [p*(1, .97, .97) for p in P[0]]          # the back of the head, where the spine went in: hides across it, and a way in 1.1 wide
-    x = ring[0][0]+.04
-    Yr, Zr = np.array([p[1] for p in ring]), np.array([p[2] for p in ring])
+    back = [p*(1, .97, .97) for p in P[0]]          # the back of the head, where the spine went in: hides across it, and a way in 1.1 wide
+    x = back[0][0]+.04
+    Yr, Zr = np.array([p[1] for p in back]), np.array([p[2] for p in back])
     o = np.argsort(Yr)
     top = lambda y: float(np.interp(y, Yr[o], Zr[o]))
     half = .56 if door else 0.
@@ -299,10 +341,10 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
         S3 = lambda u, t: V(x, -half+2*half*u, 1.93+(top(-half+2*half*u)-1.93)*t)
         beasts.hide(m, S3, BEAST, "scraped", out=(-1, 0, 0), wide=.35, seed=9, back=.7, bands=1)
         beasts.bone(m, [V(x-.02, -half-.2, 1.96), V(x-.02, half+.2, 1.98)], [.07, .07], BEAST, "bone", 7, knob=(1.4, 1.4), seed=8)
-    for i in range(0, len(S)-1, 2):
-        for j in range(0, len(T)-1, 3):
-            if abs(T[j]) > .2 or True:
-                q = P[np.ix_([i, min(i+2, len(S)-1)], [j, min(j+3, len(T)-1)])].reshape(-1, 3)
+    a, b = len(S)//20, len(T)//14          # what stops a walker: broad plates
+    for i in range(0, len(S)-1, a):
+        for j in range(0, len(T)-1, b):
+                q = P[np.ix_([i, min(i+a, len(S)-1)], [j, min(j+b, len(T)-1)])].reshape(-1, 3)
                 m.hull(np.concatenate([q, q*(1, .93, .94)]))
     return m
 

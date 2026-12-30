@@ -1454,12 +1454,12 @@
  {
   "kind": "tree",
   "at": [
-   141794.6,
-   139411.9,
-   151.2
+   138866.7,
+   141946.2,
+   -5.6
   ],
-  "tall": 9.87,
-  "turn": 5.04411360032696,
+  "tall": 10.89,
+  "turn": 0.02431949505408339,
   "why": "the swamp forest",
   "id": "stilt-reed/6b59beea5e77e2d8"
  },
@@ -3588,38 +3588,38 @@
   "id": "stilt-reed/65b3cfb9ece95bbf"
  },
  {
-  "kind": "tallpalm",
+  "kind": "tree",
   "at": [
-   151774.1,
-   141541.4,
-   103.7
+   156434.6,
+   138360.7,
+   36.6
   ],
-  "tall": 7.84,
-  "turn": 2.2643767897542286,
+  "tall": 17.56,
+  "turn": 0.6744671503732478,
   "why": "the swamp forest",
   "id": "stilt-reed/9b3c526e8cdc572e"
  },
  {
-  "kind": "tree",
+  "kind": "tallpalm",
   "at": [
-   152323.2,
-   142671.4,
-   94.7
+   152865.9,
+   143527.5,
+   84.7
   ],
-  "tall": 16.21,
-  "turn": 3.896149058994971,
+  "tall": 9.89,
+  "turn": 1.7603292548645868,
   "why": "the swamp forest",
   "id": "stilt-reed/9c14b077d1174ec2"
  },
  {
-  "kind": "tree",
+  "kind": "tallpalm",
   "at": [
-   150748.2,
-   139288.8,
-   129.8
+   154915.7,
+   137016.5,
+   15.0
   ],
-  "tall": 16.4,
-  "turn": 1.713856176070741,
+  "tall": 12.56,
+  "turn": 2.5280730904080766,
   "why": "the swamp forest",
   "id": "stilt-reed/6d17a500e00af11d"
  },
@@ -3696,26 +3696,26 @@
   "id": "stilt-reed/3ba63f34be34659c"
  },
  {
-  "kind": "tree",
+  "kind": "tallpalm",
   "at": [
-   156655.3,
-   139184.6,
-   43.6
+   151742.3,
+   141530.9,
+   103.8
   ],
-  "tall": 19.54,
-  "turn": 6.003980978309533,
+  "tall": 9.22,
+  "turn": 5.776280676631543,
   "why": "the swamp forest",
   "id": "stilt-reed/7ab6d0512f4fdb97"
  },
  {
-  "kind": "tree",
+  "kind": "tallpalm",
   "at": [
-   151299.7,
-   137993.0,
-   116.0
+   150936.4,
+   139150.9,
+   128.0
   ],
-  "tall": 16.56,
-  "turn": 4.234313524988172,
+  "tall": 12.58,
+  "turn": 4.116688311666983,
   "why": "the swamp forest",
   "id": "stilt-reed/4388a5eae839a46e"
  },
@@ -3746,26 +3746,38 @@
  {
   "kind": "tree",
   "at": [
-   151443.4,
-   138267.0,
-   113.8
+   156592.2,
+   139006.2,
+   41.3
   ],
-  "tall": 16.27,
-  "turn": 0.400461291535233,
+  "tall": 16.06,
+  "turn": 3.0937729165355377,
   "why": "the swamp forest",
   "id": "stilt-reed/121f489b74f79647"
  },
  {
   "kind": "tree",
   "at": [
-   153372.6,
-   142747.1,
-   63.3
+   151363.6,
+   140588.8,
+   113.9
   ],
-  "tall": 19.45,
-  "turn": 2.3077462483173075,
+  "tall": 12.28,
+  "turn": 1.2443056867523579,
   "why": "the swamp forest",
   "id": "stilt-reed/0ae091f4e01a38f6"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   157795.6,
+   139851.9,
+   72.7
+  ],
+  "tall": 11.64,
+  "turn": 2.96318537541814,
+  "why": "the swamp forest",
+  "id": "stilt-reed/6478ca1ab47c051c"
  },
  {
   "kind": "tree",
@@ -3777,7 +3789,7 @@
   "tall": 19.75,
   "turn": 3.249010542174022,
   "why": "the swamp forest",
-  "id": "stilt-reed/6478ca1ab47c051c"
+  "id": "stilt-reed/e76b834f62986090"
  },
  {
   "kind": "tallpalm",
@@ -3789,7 +3801,7 @@
   "tall": 11.81,
   "turn": 3.643774724897804,
   "why": "the swamp forest",
-  "id": "stilt-reed/e76b834f62986090"
+  "id": "stilt-reed/a93dcabd09c63df7"
  },
  {
   "kind": "tree",
@@ -3801,7 +3813,7 @@
   "tall": 17.65,
   "turn": 4.917809206116992,
   "why": "the swamp forest",
-  "id": "stilt-reed/a93dcabd09c63df7"
+  "id": "stilt-reed/bc30302a27822280"
  },
  {
   "kind": "tree",
@@ -3813,7 +3825,7 @@
   "tall": 16.12,
   "turn": 4.610503133736591,
   "why": "the swamp forest",
-  "id": "stilt-reed/bc30302a27822280"
+  "id": "stilt-reed/e3f60ad7ad81619a"
  },
  {
   "kind": "tree",
@@ -3825,7 +3837,7 @@
   "tall": 19.2,
   "turn": 1.7863246026797877,
   "why": "the swamp forest",
-  "id": "stilt-reed/e3f60ad7ad81619a"
+  "id": "stilt-reed/1016aaae76f8bc2b"
  },
  {
   "kind": "tree",
@@ -3837,7 +3849,7 @@
   "tall": 15.59,
   "turn": 4.478723749107014,
   "why": "the swamp forest",
-  "id": "stilt-reed/1016aaae76f8bc2b"
+  "id": "stilt-reed/674c93aa86ea3b42"
  },
  {
   "kind": "tree",
@@ -3849,7 +3861,7 @@
   "tall": 15.24,
   "turn": 3.4422307346935255,
   "why": "the swamp forest",
-  "id": "stilt-reed/674c93aa86ea3b42"
+  "id": "stilt-reed/82005b3dd22e6d18"
  },
  {
   "kind": "tree",
@@ -3861,52 +3873,40 @@
   "tall": 14.01,
   "turn": 3.7910283097956996,
   "why": "the swamp forest",
-  "id": "stilt-reed/82005b3dd22e6d18"
- },
- {
-  "kind": "tree",
-  "at": [
-   151019.9,
-   138942.1,
-   125.4
-  ],
-  "tall": 14.95,
-  "turn": 1.8663179523209619,
-  "why": "the swamp forest",
   "id": "stilt-reed/a3a1b9b761e824cd"
  },
  {
-  "kind": "tree",
+  "kind": "tallpalm",
   "at": [
-   157310.1,
-   139832.3,
-   72.4
+   150976.5,
+   137810.0,
+   125.2
   ],
-  "tall": 16.77,
-  "turn": 2.2716837070982265,
+  "tall": 13.22,
+  "turn": 4.266526337364659,
   "why": "the swamp forest",
   "id": "stilt-reed/bb94398d38ac790c"
  },
  {
   "kind": "tree",
   "at": [
-   152507.5,
-   142173.8,
-   90.8
+   154840.5,
+   141519.4,
+   11.1
   ],
-  "tall": 11.79,
-  "turn": 4.647697850026601,
+  "tall": 17.54,
+  "turn": 0.8005189191697001,
   "why": "the swamp forest",
   "id": "stilt-reed/6d446e820e5ca3f4"
  },
  {
   "kind": "slim",
   "at": [
-   155819.4,
-   137789.1,
-   29.8
+   156410.8,
+   140714.8,
+   39.5
   ],
-  "tall": 16.4,
+  "tall": 12.3,
   "turn": 4.950375422030753,
   "why": "the swamp forest",
   "id": "stilt-reed/ed36c4c766c269eb"
@@ -4022,18 +4022,6 @@
  {
   "kind": "slim",
   "at": [
-   151383.4,
-   140550.7,
-   113.4
-  ],
-  "tall": 12.44,
-  "turn": 4.24206304959864,
-  "why": "the swamp forest",
-  "id": "stilt-reed/e20fb14a14d0e3d9"
- },
- {
-  "kind": "slim",
-  "at": [
    156641.7,
    139747.6,
    45.2
@@ -4041,7 +4029,7 @@
   "tall": 13.42,
   "turn": 0.3049800575873567,
   "why": "the swamp forest",
-  "id": "stilt-reed/06b3789b3060f6e3"
+  "id": "stilt-reed/e20fb14a14d0e3d9"
  },
  {
   "kind": "tree",
@@ -4053,7 +4041,7 @@
   "tall": 17.32,
   "turn": 1.2209206190281692,
   "why": "the swamp forest",
-  "id": "stilt-reed/d159d51439b9185a"
+  "id": "stilt-reed/06b3789b3060f6e3"
  },
  {
   "kind": "tree",
@@ -4065,7 +4053,7 @@
   "tall": 14.35,
   "turn": 3.6044843580925323,
   "why": "the swamp forest",
-  "id": "stilt-reed/2bb45071d3369320"
+  "id": "stilt-reed/d159d51439b9185a"
  },
  {
   "kind": "tree",
@@ -4077,7 +4065,7 @@
   "tall": 16.61,
   "turn": 1.3356783702012036,
   "why": "the swamp forest",
-  "id": "stilt-reed/0edf8ca67469fe5f"
+  "id": "stilt-reed/2bb45071d3369320"
  },
  {
   "kind": "mangrove tree",
@@ -4089,7 +4077,7 @@
   "tall": 19.14,
   "turn": 3.8881958774878997,
   "why": "the swamp forest",
-  "id": "stilt-reed/99e43b7f3697339a"
+  "id": "stilt-reed/0edf8ca67469fe5f"
  },
  {
   "kind": "tree",
@@ -4101,7 +4089,7 @@
   "tall": 20.65,
   "turn": 1.757689294095143,
   "why": "the swamp forest",
-  "id": "stilt-reed/1ed39164f1463f3a"
+  "id": "stilt-reed/99e43b7f3697339a"
  },
  {
   "kind": "tree",
@@ -4113,7 +4101,7 @@
   "tall": 13.42,
   "turn": 5.882365313775147,
   "why": "the swamp forest",
-  "id": "stilt-reed/881a48331d57aa6d"
+  "id": "stilt-reed/1ed39164f1463f3a"
  },
  {
   "kind": "tree",
@@ -4125,7 +4113,7 @@
   "tall": 18.31,
   "turn": 5.877445250438415,
   "why": "the swamp forest",
-  "id": "stilt-reed/17e1a34e8ab2eb07"
+  "id": "stilt-reed/881a48331d57aa6d"
  },
  {
   "kind": "tree",
@@ -4137,7 +4125,7 @@
   "tall": 18.2,
   "turn": 1.2332694602255363,
   "why": "the swamp forest",
-  "id": "stilt-reed/a263f30fb773c293"
+  "id": "stilt-reed/17e1a34e8ab2eb07"
  },
  {
   "kind": "mangrove tree",
@@ -4149,7 +4137,7 @@
   "tall": 22.0,
   "turn": 0.9188702151705539,
   "why": "the swamp forest",
-  "id": "stilt-reed/954de70867fc7634"
+  "id": "stilt-reed/a263f30fb773c293"
  },
  {
   "kind": "tallpalm",
@@ -4161,7 +4149,7 @@
   "tall": 13.56,
   "turn": 0.47384771073366505,
   "why": "the swamp forest",
-  "id": "stilt-reed/38590d6040cddeb0"
+  "id": "stilt-reed/954de70867fc7634"
  },
  {
   "kind": "tree",
@@ -4173,7 +4161,7 @@
   "tall": 18.1,
   "turn": 1.7731112633973598,
   "why": "the swamp forest",
-  "id": "stilt-reed/24a17b1e3cb51fd3"
+  "id": "stilt-reed/38590d6040cddeb0"
  },
  {
   "kind": "tree",
@@ -4185,7 +4173,7 @@
   "tall": 20.56,
   "turn": 3.2886655071652555,
   "why": "the swamp forest",
-  "id": "stilt-reed/e41ecbb693f87d24"
+  "id": "stilt-reed/24a17b1e3cb51fd3"
  },
  {
   "kind": "tree",
@@ -4197,7 +4185,7 @@
   "tall": 10.04,
   "turn": 4.267970472624981,
   "why": "the swamp forest",
-  "id": "stilt-reed/94c3532f6a647119"
+  "id": "stilt-reed/e41ecbb693f87d24"
  },
  {
   "kind": "tree",
@@ -4209,7 +4197,7 @@
   "tall": 15.99,
   "turn": 0.8108894982344637,
   "why": "the swamp forest",
-  "id": "stilt-reed/8766511653d5b156"
+  "id": "stilt-reed/94c3532f6a647119"
  },
  {
   "kind": "tree",
@@ -4221,7 +4209,7 @@
   "tall": 15.0,
   "turn": 4.026618993334316,
   "why": "the swamp forest",
-  "id": "stilt-reed/db9cb0d1d8647739"
+  "id": "stilt-reed/8766511653d5b156"
  },
  {
   "kind": "slim",
@@ -4233,7 +4221,7 @@
   "tall": 12.87,
   "turn": 4.447558702625146,
   "why": "the swamp forest",
-  "id": "stilt-reed/6576550791377698"
+  "id": "stilt-reed/db9cb0d1d8647739"
  },
  {
   "kind": "tallpalm",
@@ -4245,7 +4233,7 @@
   "tall": 12.26,
   "turn": 1.224368780380764,
   "why": "the swamp forest",
-  "id": "stilt-reed/4bc65eeca249ba83"
+  "id": "stilt-reed/6576550791377698"
  },
  {
   "kind": "tree",
@@ -4257,7 +4245,7 @@
   "tall": 14.29,
   "turn": 2.0063741183841395,
   "why": "the swamp forest",
-  "id": "stilt-reed/e5fe6f0921384cc8"
+  "id": "stilt-reed/4bc65eeca249ba83"
  },
  {
   "kind": "tree",
@@ -4269,7 +4257,7 @@
   "tall": 21.6,
   "turn": 5.543799769421281,
   "why": "the swamp forest",
-  "id": "stilt-reed/8ea7e216da68c5d0"
+  "id": "stilt-reed/e5fe6f0921384cc8"
  },
  {
   "kind": "tree",
@@ -4281,67 +4269,43 @@
   "tall": 20.4,
   "turn": 3.6369589510856994,
   "why": "the swamp forest",
-  "id": "stilt-reed/1549b533d57c5dd5"
+  "id": "stilt-reed/8ea7e216da68c5d0"
  },
  {
   "kind": "tree",
   "at": [
-   153611.5,
-   138516.1,
-   -10.8
+   155915.9,
+   137953.4,
+   28.4
   ],
-  "tall": 16.19,
-  "turn": 2.0764141147544954,
+  "tall": 20.74,
+  "turn": 4.521190032980668,
+  "why": "the swamp forest",
+  "id": "stilt-reed/1549b533d57c5dd5"
+ },
+ {
+  "kind": "slim",
+  "at": [
+   155323.3,
+   138137.4,
+   29.2
+  ],
+  "tall": 16.26,
+  "turn": 5.937349420678609,
   "why": "the swamp forest",
   "id": "stilt-reed/e4e0760ebf93b8e2"
  },
  {
   "kind": "tree",
   "at": [
-   152265.1,
-   138653.7,
-   95.2
-  ],
-  "tall": 11.4,
-  "turn": 5.936286386624215,
-  "why": "the swamp forest",
-  "id": "stilt-reed/7e4ff711df8074d6"
- },
- {
-  "kind": "tree",
-  "at": [
-   156140.5,
-   142357.4,
-   28.6
-  ],
-  "tall": 19.19,
-  "turn": 3.568608031653608,
-  "why": "the swamp forest",
-  "id": "stilt-reed/388413cc1f56fef2"
- },
- {
-  "kind": "tree",
-  "at": [
-   150746.6,
-   141428.6,
-   127.7
-  ],
-  "tall": 14.73,
-  "turn": 0.6197362606724994,
-  "why": "the swamp forest",
-  "id": "stilt-reed/419cb04bb0991222"
- },
- {
-  "kind": "tree",
-  "at": [
-   152199.8,
-   142997.4,
-   97.4
+   157305.4,
+   139205.0,
+   69.9
   ],
   "tall": 20.15,
   "turn": 5.2438807477579035,
   "why": "the swamp forest",
-  "id": "stilt-reed/e744c78f11436878"
+  "id": "stilt-reed/7e4ff711df8074d6"
  },
  {
   "kind": "tree",
@@ -4353,7 +4317,7 @@
   "tall": 21.0,
   "turn": 0.5383218739760207,
   "why": "the swamp forest",
-  "id": "stilt-reed/b5dadf4ed1a6352e"
+  "id": "stilt-reed/388413cc1f56fef2"
  },
  {
   "kind": "slim",
@@ -4365,7 +4329,7 @@
   "tall": 12.13,
   "turn": 6.075900695366162,
   "why": "the swamp forest",
-  "id": "stilt-reed/5853ff6134d11b26"
+  "id": "stilt-reed/419cb04bb0991222"
  },
  {
   "kind": "tree",
@@ -4377,7 +4341,7 @@
   "tall": 17.69,
   "turn": 3.4128835546362004,
   "why": "the swamp forest",
-  "id": "stilt-reed/62ea3fd860f9b6b7"
+  "id": "stilt-reed/e744c78f11436878"
  },
  {
   "kind": "tree",
@@ -4389,7 +4353,7 @@
   "tall": 14.07,
   "turn": 6.000744738447189,
   "why": "the swamp forest",
-  "id": "stilt-reed/b1705c6f4dfa6808"
+  "id": "stilt-reed/b5dadf4ed1a6352e"
  },
  {
   "kind": "tree",
@@ -4401,7 +4365,7 @@
   "tall": 14.01,
   "turn": 5.289253082763339,
   "why": "the swamp forest",
-  "id": "stilt-reed/cb40a85f41f82ced"
+  "id": "stilt-reed/5853ff6134d11b26"
  },
  {
   "kind": "slim",
@@ -4413,7 +4377,7 @@
   "tall": 14.7,
   "turn": 4.003473271132398,
   "why": "the swamp forest",
-  "id": "stilt-reed/ef3e1f2602928eea"
+  "id": "stilt-reed/62ea3fd860f9b6b7"
  },
  {
   "kind": "tallpalm",
@@ -4425,7 +4389,7 @@
   "tall": 8.74,
   "turn": 3.679971883309012,
   "why": "the swamp forest",
-  "id": "stilt-reed/ead0b0c633bfea91"
+  "id": "stilt-reed/b1705c6f4dfa6808"
  },
  {
   "kind": "tree",
@@ -4437,7 +4401,7 @@
   "tall": 13.65,
   "turn": 3.9578697351442984,
   "why": "the swamp forest",
-  "id": "stilt-reed/a5cbdcdf7bc164b2"
+  "id": "stilt-reed/cb40a85f41f82ced"
  },
  {
   "kind": "tree",
@@ -4449,7 +4413,7 @@
   "tall": 16.67,
   "turn": 5.820664646183535,
   "why": "the swamp forest",
-  "id": "stilt-reed/12b6b8dd93ccdf96"
+  "id": "stilt-reed/ef3e1f2602928eea"
  },
  {
   "kind": "tree",
@@ -4461,7 +4425,7 @@
   "tall": 15.33,
   "turn": 1.7938530759153615,
   "why": "the swamp forest",
-  "id": "stilt-reed/45f89c0761285934"
+  "id": "stilt-reed/ead0b0c633bfea91"
  },
  {
   "kind": "tree",
@@ -4473,43 +4437,31 @@
   "tall": 17.06,
   "turn": 2.062574969235673,
   "why": "the swamp forest",
-  "id": "stilt-reed/376f14a5bed6e08d"
+  "id": "stilt-reed/a5cbdcdf7bc164b2"
  },
  {
   "kind": "tree",
   "at": [
-   154775.2,
-   141740.6,
-   0.6
+   152287.7,
+   142741.9,
+   94.5
   ],
-  "tall": 21.03,
-  "turn": 1.787333297453558,
+  "tall": 20.57,
+  "turn": 5.4946145392341235,
   "why": "the swamp forest",
-  "id": "stilt-reed/8683f9c09f13efc8"
+  "id": "stilt-reed/12b6b8dd93ccdf96"
  },
  {
   "kind": "tree",
   "at": [
-   153065.1,
-   137527.1,
-   76.5
+   151400.6,
+   138276.7,
+   114.8
   ],
-  "tall": 19.71,
-  "turn": 3.725229606896443,
+  "tall": 19.18,
+  "turn": 5.302943530484533,
   "why": "the swamp forest",
-  "id": "stilt-reed/587b637e46bd24c5"
- },
- {
-  "kind": "tree",
-  "at": [
-   153118.8,
-   143271.8,
-   78.8
-  ],
-  "tall": 17.93,
-  "turn": 5.8560355427884,
-  "why": "the swamp forest",
-  "id": "stilt-reed/64c7adbd8cc2f90f"
+  "id": "stilt-reed/45f89c0761285934"
  },
  {
   "kind": "tallpalm",
@@ -4521,7 +4473,7 @@
   "tall": 11.71,
   "turn": 1.7494788441262465,
   "why": "the swamp forest",
-  "id": "stilt-reed/e1e3dc18353c7b13"
+  "id": "stilt-reed/376f14a5bed6e08d"
  },
  {
   "kind": "tree",
@@ -4533,7 +4485,7 @@
   "tall": 16.38,
   "turn": 1.0790964379838832,
   "why": "the swamp forest",
-  "id": "stilt-reed/f43d88d57f55f441"
+  "id": "stilt-reed/8683f9c09f13efc8"
  },
  {
   "kind": "tree",
@@ -4545,7 +4497,7 @@
   "tall": 15.13,
   "turn": 4.385704334709854,
   "why": "the swamp forest",
-  "id": "stilt-reed/2e031205b8c8d181"
+  "id": "stilt-reed/587b637e46bd24c5"
  },
  {
   "kind": "slim",
@@ -4557,7 +4509,7 @@
   "tall": 16.84,
   "turn": 2.5390842230285946,
   "why": "the swamp forest",
-  "id": "stilt-reed/a5a2740569e923fc"
+  "id": "stilt-reed/64c7adbd8cc2f90f"
  },
  {
   "kind": "tree",
@@ -4569,7 +4521,7 @@
   "tall": 14.19,
   "turn": 2.5834878363702702,
   "why": "the swamp forest",
-  "id": "stilt-reed/9d08a8149f86b6a6"
+  "id": "stilt-reed/e1e3dc18353c7b13"
  },
  {
   "kind": "tree",
@@ -4581,7 +4533,7 @@
   "tall": 18.33,
   "turn": 0.9395509635578838,
   "why": "the swamp forest",
-  "id": "stilt-reed/ea786be892e9b8cf"
+  "id": "stilt-reed/f43d88d57f55f441"
  },
  {
   "kind": "tallpalm",
@@ -4593,7 +4545,7 @@
   "tall": 11.78,
   "turn": 4.056544491678277,
   "why": "the swamp forest",
-  "id": "stilt-reed/39b860d1d8a9c9ca"
+  "id": "stilt-reed/2e031205b8c8d181"
  },
  {
   "kind": "tree",
@@ -4605,7 +4557,7 @@
   "tall": 19.93,
   "turn": 0.19558126632804326,
   "why": "the swamp forest",
-  "id": "stilt-reed/48c139cc046814d8"
+  "id": "stilt-reed/a5a2740569e923fc"
  },
  {
   "kind": "tree",
@@ -4617,7 +4569,7 @@
   "tall": 13.45,
   "turn": 4.577317421214931,
   "why": "the swamp forest",
-  "id": "stilt-reed/51fdf0d99cb2793f"
+  "id": "stilt-reed/9d08a8149f86b6a6"
  },
  {
   "kind": "tallpalm",
@@ -4629,55 +4581,91 @@
   "tall": 12.83,
   "turn": 2.9129001558296697,
   "why": "the swamp forest",
+  "id": "stilt-reed/ea786be892e9b8cf"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   151135.7,
+   138817.9,
+   122.5
+  ],
+  "tall": 10.48,
+  "turn": 1.6713065723249736,
+  "why": "the swamp forest",
+  "id": "stilt-reed/39b860d1d8a9c9ca"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   157759.8,
+   141101.8,
+   73.5
+  ],
+  "tall": 16.05,
+  "turn": 6.248735842330793,
+  "why": "the swamp forest",
+  "id": "stilt-reed/48c139cc046814d8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   153623.6,
+   142026.8,
+   -39.6
+  ],
+  "tall": 20.35,
+  "turn": 5.962393218643937,
+  "why": "the swamp forest",
+  "id": "stilt-reed/51fdf0d99cb2793f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   150542.9,
+   141385.5,
+   128.1
+  ],
+  "tall": 15.28,
+  "turn": 0.7170862821143548,
+  "why": "the swamp forest",
   "id": "stilt-reed/59f45b58ceeb0962"
  },
  {
-  "kind": "mangrove tree",
+  "kind": "tree",
   "at": [
-   153708.3,
-   137765.9,
-   -76.6
+   156352.0,
+   142769.0,
+   30.9
   ],
-  "tall": 13.85,
-  "turn": 3.684438808658157,
+  "tall": 19.22,
+  "turn": 5.9856245860925865,
   "why": "the swamp forest",
   "id": "stilt-reed/21e14d78e3e474b1"
  },
  {
   "kind": "tree",
   "at": [
-   156432.1,
-   136899.5,
-   40.0
+   156492.3,
+   142100.9,
+   39.8
   ],
-  "tall": 21.76,
-  "turn": 1.7907078403821668,
+  "tall": 16.36,
+  "turn": 0.4888079591315067,
   "why": "the swamp forest",
   "id": "stilt-reed/f23c9a8125d72995"
  },
  {
   "kind": "tree",
   "at": [
-   152261.8,
-   138378.2,
-   94.2
+   151521.6,
+   138613.9,
+   112.8
   ],
-  "tall": 13.2,
-  "turn": 3.281226347428741,
+  "tall": 12.25,
+  "turn": 4.46068457096803,
   "why": "the swamp forest",
   "id": "stilt-reed/e569fb2e17a393b8"
- },
- {
-  "kind": "tree",
-  "at": [
-   151853.2,
-   137551.6,
-   102.5
-  ],
-  "tall": 15.48,
-  "turn": 5.845557588110561,
-  "why": "the swamp forest",
-  "id": "stilt-reed/048d17dacdaa0abf"
  },
  {
   "kind": "tallpalm",
@@ -4689,7 +4677,7 @@
   "tall": 12.78,
   "turn": 2.7707416092683887,
   "why": "the swamp forest",
-  "id": "stilt-reed/6b5cdad1eb8dc5ec"
+  "id": "stilt-reed/048d17dacdaa0abf"
  },
  {
   "kind": "tree",
@@ -4701,19 +4689,19 @@
   "tall": 13.65,
   "turn": 2.9201154150808337,
   "why": "the swamp forest",
-  "id": "stilt-reed/6298e3012e6f5e3c"
+  "id": "stilt-reed/6b5cdad1eb8dc5ec"
  },
  {
-  "kind": "slim",
+  "kind": "tree",
   "at": [
-   157643.0,
-   141271.6,
-   74.7
+   155519.8,
+   142308.1,
+   27.5
   ],
-  "tall": 11.89,
-  "turn": 5.022293839228775,
+  "tall": 19.59,
+  "turn": 1.7358273606560417,
   "why": "the swamp forest",
-  "id": "stilt-reed/a87b89b88fc922f2"
+  "id": "stilt-reed/6298e3012e6f5e3c"
  },
  {
   "kind": "slim",
@@ -4725,7 +4713,7 @@
   "tall": 12.97,
   "turn": 4.065477107604447,
   "why": "the swamp forest",
-  "id": "stilt-reed/de2822de16ff493c"
+  "id": "stilt-reed/a87b89b88fc922f2"
  },
  {
   "kind": "tree",
@@ -4737,7 +4725,7 @@
   "tall": 13.18,
   "turn": 5.682210802259211,
   "why": "the swamp forest",
-  "id": "stilt-reed/f091c2540aa31036"
+  "id": "stilt-reed/de2822de16ff493c"
  },
  {
   "kind": "tallpalm",
@@ -4749,7 +4737,7 @@
   "tall": 13.64,
   "turn": 4.7512820004925596,
   "why": "the swamp forest",
-  "id": "stilt-reed/df544117318f9b58"
+  "id": "stilt-reed/f091c2540aa31036"
  },
  {
   "kind": "slim",
@@ -4761,7 +4749,7 @@
   "tall": 7.84,
   "turn": 2.5425316653897823,
   "why": "the swamp forest",
-  "id": "stilt-reed/ee9b506c22f05a59"
+  "id": "stilt-reed/df544117318f9b58"
  },
  {
   "kind": "tree",
@@ -4773,7 +4761,7 @@
   "tall": 18.55,
   "turn": 1.6138553934026316,
   "why": "the swamp forest",
-  "id": "stilt-reed/a86e00a37449f4fb"
+  "id": "stilt-reed/ee9b506c22f05a59"
  },
  {
   "kind": "slim",
@@ -4785,7 +4773,7 @@
   "tall": 17.36,
   "turn": 4.266232109626258,
   "why": "the swamp forest",
-  "id": "stilt-reed/371cf8fc7ba8156b"
+  "id": "stilt-reed/a86e00a37449f4fb"
  },
  {
   "kind": "tallpalm",
@@ -4797,7 +4785,7 @@
   "tall": 9.72,
   "turn": 0.04247072030007664,
   "why": "the swamp forest",
-  "id": "stilt-reed/2231ca2f30ea7c3c"
+  "id": "stilt-reed/371cf8fc7ba8156b"
  },
  {
   "kind": "tree",
@@ -4809,31 +4797,31 @@
   "tall": 13.98,
   "turn": 3.7901422006058794,
   "why": "the swamp forest",
-  "id": "stilt-reed/1ea7c4e69b7cb3a2"
- },
- {
-  "kind": "slim",
-  "at": [
-   152820.6,
-   142031.7,
-   83.8
-  ],
-  "tall": 10.47,
-  "turn": 3.070114101744069,
-  "why": "the swamp forest",
-  "id": "stilt-reed/b036fd74c3a01d14"
+  "id": "stilt-reed/2231ca2f30ea7c3c"
  },
  {
   "kind": "tree",
   "at": [
-   154525.1,
-   136883.8,
-   -43.7
+   155327.1,
+   137141.5,
+   29.3
   ],
-  "tall": 20.96,
-  "turn": 5.383560652217876,
+  "tall": 20.17,
+  "turn": 2.8896361137680975,
   "why": "the swamp forest",
-  "id": "stilt-reed/f041c4b49623dcda"
+  "id": "stilt-reed/1ea7c4e69b7cb3a2"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   152291.9,
+   137513.0,
+   93.6
+  ],
+  "tall": 20.57,
+  "turn": 5.052344551237474,
+  "why": "the swamp forest",
+  "id": "stilt-reed/b036fd74c3a01d14"
  },
  {
   "kind": "tree",
@@ -4845,7 +4833,7 @@
   "tall": 19.74,
   "turn": 0.5537144492077297,
   "why": "the swamp forest",
-  "id": "stilt-reed/752f02779d186dbb"
+  "id": "stilt-reed/f041c4b49623dcda"
  },
  {
   "kind": "tree",
@@ -4857,7 +4845,7 @@
   "tall": 18.83,
   "turn": 1.7117590659547317,
   "why": "the swamp forest",
-  "id": "stilt-reed/03270a10a3f7b6cb"
+  "id": "stilt-reed/752f02779d186dbb"
  },
  {
   "kind": "tallpalm",
@@ -4869,7 +4857,7 @@
   "tall": 10.12,
   "turn": 1.1320840204582001,
   "why": "the swamp forest",
-  "id": "stilt-reed/70cdabdb0f8fe67b"
+  "id": "stilt-reed/03270a10a3f7b6cb"
  },
  {
   "kind": "slim",
@@ -4881,7 +4869,7 @@
   "tall": 15.42,
   "turn": 1.3431341527984189,
   "why": "the swamp forest",
-  "id": "stilt-reed/1048dad499bc07fa"
+  "id": "stilt-reed/70cdabdb0f8fe67b"
  },
  {
   "kind": "tree",
@@ -4893,7 +4881,7 @@
   "tall": 13.18,
   "turn": 5.045760694795995,
   "why": "the swamp forest",
-  "id": "stilt-reed/3464e85aa9c64ffe"
+  "id": "stilt-reed/1048dad499bc07fa"
  },
  {
   "kind": "tallpalm",
@@ -4905,7 +4893,7 @@
   "tall": 9.71,
   "turn": 2.0348285045709114,
   "why": "the swamp forest",
-  "id": "stilt-reed/8580a5c2c31c7ebc"
+  "id": "stilt-reed/3464e85aa9c64ffe"
  },
  {
   "kind": "tree",
@@ -4917,7 +4905,7 @@
   "tall": 13.0,
   "turn": 0.8917029852435728,
   "why": "the swamp forest",
-  "id": "stilt-reed/8e9f1da2345e1e1c"
+  "id": "stilt-reed/8580a5c2c31c7ebc"
  },
  {
   "kind": "tree",
@@ -4929,7 +4917,7 @@
   "tall": 21.04,
   "turn": 5.615418546252116,
   "why": "the swamp forest",
-  "id": "stilt-reed/7cd037168cdc8eb9"
+  "id": "stilt-reed/8e9f1da2345e1e1c"
  },
  {
   "kind": "tree",
@@ -4940,6 +4928,18 @@
   ],
   "tall": 17.27,
   "turn": 5.201610725283252,
+  "why": "the swamp forest",
+  "id": "stilt-reed/7cd037168cdc8eb9"
+ },
+ {
+  "kind": "slim",
+  "at": [
+   152938.9,
+   141956.6,
+   81.2
+  ],
+  "tall": 11.22,
+  "turn": 1.4609138269315247,
   "why": "the swamp forest",
   "id": "stilt-reed/9d6f6facaf76a2c3"
  },
@@ -5028,18 +5028,6 @@
   "id": "stilt-reed/0761efd1a04b1cb3"
  },
  {
-  "kind": "slim",
-  "at": [
-   152851.2,
-   141627.4,
-   83.0
-  ],
-  "tall": 10.04,
-  "turn": 2.2209997581916285,
-  "why": "the swamp forest",
-  "id": "stilt-reed/b5fb3777295230ea"
- },
- {
   "kind": "tallpalm",
   "at": [
    157339.8,
@@ -5049,7 +5037,7 @@
   "tall": 13.31,
   "turn": 5.142172507097255,
   "why": "the swamp forest",
-  "id": "stilt-reed/977f7c5c2c39368f"
+  "id": "stilt-reed/b5fb3777295230ea"
  },
  {
   "kind": "tree",
@@ -5061,31 +5049,7 @@
   "tall": 13.37,
   "turn": 2.6777201591993514,
   "why": "the swamp forest",
-  "id": "stilt-reed/306028488c8f8b78"
- },
- {
-  "kind": "tree",
-  "at": [
-   156407.2,
-   138341.0,
-   35.1
-  ],
-  "tall": 15.16,
-  "turn": 6.051639308325154,
-  "why": "the swamp forest",
-  "id": "stilt-reed/d2ed1d67f8e9dc8b"
- },
- {
-  "kind": "tree",
-  "at": [
-   152452.7,
-   135861.5,
-   89.6
-  ],
-  "tall": 16.04,
-  "turn": 5.534582471476624,
-  "why": "the swamp forest",
-  "id": "stilt-reed/a59024ee2fd81876"
+  "id": "stilt-reed/977f7c5c2c39368f"
  },
  {
   "kind": "tree",
@@ -5097,7 +5061,7 @@
   "tall": 18.12,
   "turn": 1.6406456235799411,
   "why": "the swamp forest",
-  "id": "stilt-reed/7d6234ae281040b5"
+  "id": "stilt-reed/306028488c8f8b78"
  },
  {
   "kind": "tree",
@@ -5109,7 +5073,7 @@
   "tall": 16.68,
   "turn": 3.351418031514556,
   "why": "the swamp forest",
-  "id": "stilt-reed/cbf329783a2bbdda"
+  "id": "stilt-reed/d2ed1d67f8e9dc8b"
  },
  {
   "kind": "tallpalm",
@@ -5121,67 +5085,91 @@
   "tall": 7.42,
   "turn": 5.418087883914536,
   "why": "the swamp forest",
+  "id": "stilt-reed/a59024ee2fd81876"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   157227.7,
+   138829.1,
+   69.8
+  ],
+  "tall": 16.08,
+  "turn": 5.043950415713023,
+  "why": "the swamp forest",
+  "id": "stilt-reed/7d6234ae281040b5"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   154966.9,
+   141175.3,
+   16.9
+  ],
+  "tall": 7.36,
+  "turn": 3.658398363461034,
+  "why": "the swamp forest",
+  "id": "stilt-reed/cbf329783a2bbdda"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   151648.8,
+   142102.9,
+   107.8
+  ],
+  "tall": 10.07,
+  "turn": 5.704993310383663,
+  "why": "the swamp forest",
   "id": "stilt-reed/143c2539f063f510"
  },
  {
-  "kind": "leafy",
+  "kind": "fern",
   "at": [
-   156210.7,
-   139774.3,
-   35.5
+   155769.2,
+   138145.6,
+   36.8
   ],
-  "tall": 1.63,
-  "turn": 5.470804737631814,
+  "tall": 1.34,
+  "turn": 6.0569772440752665,
   "why": "where nobody treads",
   "id": "stilt-reed/dd02eb30789fbb65"
  },
  {
   "kind": "fern",
   "at": [
-   152932.0,
-   137854.9,
-   89.5
+   151528.3,
+   137778.6,
+   118.5
   ],
-  "tall": 0.95,
-  "turn": 4.181657427196689,
+  "tall": 0.79,
+  "turn": 5.501197655242893,
   "why": "where nobody treads",
   "id": "stilt-reed/276dd43165b3d976"
  },
  {
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
-   151223.7,
-   138415.7,
-   126.2
+   153382.1,
+   143878.8,
+   71.1
   ],
-  "tall": 1.82,
-  "turn": 0.9759057161395167,
+  "tall": 0.84,
+  "turn": 2.4640611228357296,
   "why": "where nobody treads",
   "id": "stilt-reed/ad5150fce621dc13"
  },
  {
-  "kind": "fern",
+  "kind": "banana",
   "at": [
-   152951.8,
-   141986.6,
-   88.4
+   154968.6,
+   138247.3,
+   19.4
   ],
-  "tall": 1.38,
-  "turn": 1.3285481080737247,
+  "tall": 3.0,
+  "turn": 1.6954891014411493,
   "why": "where nobody treads",
   "id": "stilt-reed/3bd38ea494257a3b"
- },
- {
-  "kind": "leafy",
-  "at": [
-   151716.9,
-   141832.5,
-   112.2
-  ],
-  "tall": 1.79,
-  "turn": 4.102716359359276,
-  "why": "where nobody treads",
-  "id": "stilt-reed/ec6c1fe8240b6d6a"
  },
  {
   "kind": "fern",
@@ -5193,7 +5181,7 @@
   "tall": 1.26,
   "turn": 2.0582083299200646,
   "why": "where nobody treads",
-  "id": "stilt-reed/385142615b3f3238"
+  "id": "stilt-reed/ec6c1fe8240b6d6a"
  },
  {
   "kind": "leafy",
@@ -5205,7 +5193,7 @@
   "tall": 1.67,
   "turn": 1.3801012258956822,
   "why": "where nobody treads",
-  "id": "stilt-reed/a97a5b3259f6e4e2"
+  "id": "stilt-reed/385142615b3f3238"
  },
  {
   "kind": "fern",
@@ -5217,7 +5205,7 @@
   "tall": 0.86,
   "turn": 0.06400225887325417,
   "why": "where nobody treads",
-  "id": "stilt-reed/c45983ec48c66cda"
+  "id": "stilt-reed/a97a5b3259f6e4e2"
  },
  {
   "kind": "leafy",
@@ -5229,7 +5217,7 @@
   "tall": 1.29,
   "turn": 4.5219288997762055,
   "why": "where nobody treads",
-  "id": "stilt-reed/a8d1d978924ae874"
+  "id": "stilt-reed/c45983ec48c66cda"
  },
  {
   "kind": "shrub",
@@ -5241,7 +5229,7 @@
   "tall": 1.8,
   "turn": 2.719536966832582,
   "why": "where nobody treads",
-  "id": "stilt-reed/0f253de2e4851a2e"
+  "id": "stilt-reed/a8d1d978924ae874"
  },
  {
   "kind": "palm",
@@ -5253,7 +5241,7 @@
   "tall": 2.13,
   "turn": 4.251283902549027,
   "why": "where nobody treads",
-  "id": "stilt-reed/2c502e9a901aafb4"
+  "id": "stilt-reed/0f253de2e4851a2e"
  },
  {
   "kind": "fern",
@@ -5265,7 +5253,7 @@
   "tall": 1.27,
   "turn": 1.0410975817114516,
   "why": "where nobody treads",
-  "id": "stilt-reed/26b7fd4520470082"
+  "id": "stilt-reed/2c502e9a901aafb4"
  },
  {
   "kind": "shrub",
@@ -5277,7 +5265,7 @@
   "tall": 1.6,
   "turn": 5.439599417969962,
   "why": "where nobody treads",
-  "id": "stilt-reed/7dcc1026c89c4018"
+  "id": "stilt-reed/26b7fd4520470082"
  },
  {
   "kind": "palm",
@@ -5289,7 +5277,7 @@
   "tall": 2.05,
   "turn": 3.950188916566496,
   "why": "where nobody treads",
-  "id": "stilt-reed/e2050684270b98e4"
+  "id": "stilt-reed/7dcc1026c89c4018"
  },
  {
   "kind": "leafy",
@@ -5301,7 +5289,7 @@
   "tall": 1.14,
   "turn": 3.1789718764401544,
   "why": "where nobody treads",
-  "id": "stilt-reed/2b81e8a56da11e68"
+  "id": "stilt-reed/e2050684270b98e4"
  },
  {
   "kind": "shrub",
@@ -5313,7 +5301,7 @@
   "tall": 1.74,
   "turn": 1.9902960589015797,
   "why": "where nobody treads",
-  "id": "stilt-reed/8b1fbcd0d3cff37a"
+  "id": "stilt-reed/2b81e8a56da11e68"
  },
  {
   "kind": "fern",
@@ -5325,7 +5313,7 @@
   "tall": 1.16,
   "turn": 4.36712481283746,
   "why": "where nobody treads",
-  "id": "stilt-reed/30f34ee389af1bef"
+  "id": "stilt-reed/8b1fbcd0d3cff37a"
  },
  {
   "kind": "leafy",
@@ -5337,7 +5325,7 @@
   "tall": 1.11,
   "turn": 1.0479483801040106,
   "why": "where nobody treads",
-  "id": "stilt-reed/1d145051f9d4bc15"
+  "id": "stilt-reed/30f34ee389af1bef"
  },
  {
   "kind": "leafy",
@@ -5349,7 +5337,7 @@
   "tall": 1.19,
   "turn": 3.082085834091272,
   "why": "where nobody treads",
-  "id": "stilt-reed/a816e16781edc40d"
+  "id": "stilt-reed/1d145051f9d4bc15"
  },
  {
   "kind": "fern",
@@ -5361,7 +5349,7 @@
   "tall": 0.8,
   "turn": 4.635738774971743,
   "why": "where nobody treads",
-  "id": "stilt-reed/a0797bece19d9678"
+  "id": "stilt-reed/a816e16781edc40d"
  },
  {
   "kind": "leafy",
@@ -5373,7 +5361,7 @@
   "tall": 1.39,
   "turn": 6.089104023362804,
   "why": "where nobody treads",
-  "id": "stilt-reed/af489fc830d5243f"
+  "id": "stilt-reed/a0797bece19d9678"
  },
  {
   "kind": "palm",
@@ -5385,7 +5373,7 @@
   "tall": 2.01,
   "turn": 0.279122436502715,
   "why": "where nobody treads",
-  "id": "stilt-reed/04b0129fd0d828bd"
+  "id": "stilt-reed/af489fc830d5243f"
  },
  {
   "kind": "shrub",
@@ -5397,7 +5385,7 @@
   "tall": 2.16,
   "turn": 2.0622897927991706,
   "why": "where nobody treads",
-  "id": "stilt-reed/3bff04626d3964be"
+  "id": "stilt-reed/04b0129fd0d828bd"
  },
  {
   "kind": "banana",
@@ -5409,7 +5397,7 @@
   "tall": 2.8,
   "turn": 1.3532187551863153,
   "why": "where nobody treads",
-  "id": "stilt-reed/b6f3d9824634a22b"
+  "id": "stilt-reed/3bff04626d3964be"
  },
  {
   "kind": "banana",
@@ -5421,7 +5409,7 @@
   "tall": 3.78,
   "turn": 5.613897941383699,
   "why": "where nobody treads",
-  "id": "stilt-reed/c6d0f13a6dd6f5a0"
+  "id": "stilt-reed/b6f3d9824634a22b"
  },
  {
   "kind": "fern",
@@ -5433,7 +5421,7 @@
   "tall": 1.32,
   "turn": 5.024897106543827,
   "why": "where nobody treads",
-  "id": "stilt-reed/779d989315da0f62"
+  "id": "stilt-reed/c6d0f13a6dd6f5a0"
  },
  {
   "kind": "fern",
@@ -5445,7 +5433,7 @@
   "tall": 1.06,
   "turn": 1.0626825177798471,
   "why": "where nobody treads",
-  "id": "stilt-reed/7dcabd8e18409537"
+  "id": "stilt-reed/779d989315da0f62"
  },
  {
   "kind": "leafy",
@@ -5457,7 +5445,7 @@
   "tall": 1.82,
   "turn": 4.313315915405028,
   "why": "where nobody treads",
-  "id": "stilt-reed/8fe5bb7deb4fbb8f"
+  "id": "stilt-reed/7dcabd8e18409537"
  },
  {
   "kind": "banana",
@@ -5469,7 +5457,7 @@
   "tall": 3.81,
   "turn": 4.593627170117355,
   "why": "where nobody treads",
-  "id": "stilt-reed/8bb89f3dd5006617"
+  "id": "stilt-reed/8fe5bb7deb4fbb8f"
  },
  {
   "kind": "fern",
@@ -5481,7 +5469,7 @@
   "tall": 1.09,
   "turn": 3.2748828408592594,
   "why": "where nobody treads",
-  "id": "stilt-reed/b536ca6ed808b61b"
+  "id": "stilt-reed/8bb89f3dd5006617"
  },
  {
   "kind": "leafy",
@@ -5493,7 +5481,7 @@
   "tall": 1.44,
   "turn": 4.645604600306547,
   "why": "where nobody treads",
-  "id": "stilt-reed/c9149a06d6fbf31d"
+  "id": "stilt-reed/b536ca6ed808b61b"
  },
  {
   "kind": "fern",
@@ -5505,7 +5493,7 @@
   "tall": 0.99,
   "turn": 5.602192996560024,
   "why": "where nobody treads",
-  "id": "stilt-reed/921e05c748681d33"
+  "id": "stilt-reed/c9149a06d6fbf31d"
  },
  {
   "kind": "palm",
@@ -5517,7 +5505,7 @@
   "tall": 2.39,
   "turn": 3.2868457051774613,
   "why": "where nobody treads",
-  "id": "stilt-reed/2d9d56679a1b7d9a"
+  "id": "stilt-reed/921e05c748681d33"
  },
  {
   "kind": "shrub",
@@ -5529,7 +5517,7 @@
   "tall": 1.99,
   "turn": 2.3365752376691105,
   "why": "where nobody treads",
-  "id": "stilt-reed/e473b288eed66175"
+  "id": "stilt-reed/2d9d56679a1b7d9a"
  },
  {
   "kind": "leafy",
@@ -5541,7 +5529,7 @@
   "tall": 1.14,
   "turn": 4.4061631304425,
   "why": "where nobody treads",
-  "id": "stilt-reed/5d83c9dc97ead009"
+  "id": "stilt-reed/e473b288eed66175"
  },
  {
   "kind": "banana",
@@ -5553,7 +5541,7 @@
   "tall": 3.96,
   "turn": 4.492055041221559,
   "why": "where nobody treads",
-  "id": "stilt-reed/76bb1698b04a3841"
+  "id": "stilt-reed/5d83c9dc97ead009"
  },
  {
   "kind": "shrub",
@@ -5565,7 +5553,7 @@
   "tall": 2.22,
   "turn": 3.369269304844848,
   "why": "where nobody treads",
-  "id": "stilt-reed/743d1ebdd5f9d7c1"
+  "id": "stilt-reed/76bb1698b04a3841"
  },
  {
   "kind": "leafy",
@@ -5577,7 +5565,7 @@
   "tall": 1.34,
   "turn": 0.8089420255955987,
   "why": "where nobody treads",
-  "id": "stilt-reed/7d6061a94dade654"
+  "id": "stilt-reed/743d1ebdd5f9d7c1"
  },
  {
   "kind": "banana",
@@ -5589,7 +5577,7 @@
   "tall": 3.88,
   "turn": 4.972707331724053,
   "why": "where nobody treads",
-  "id": "stilt-reed/93753fcbf34d5a78"
+  "id": "stilt-reed/7d6061a94dade654"
  },
  {
   "kind": "leafy",
@@ -5601,7 +5589,7 @@
   "tall": 1.46,
   "turn": 5.195571161005409,
   "why": "where nobody treads",
-  "id": "stilt-reed/bace8f14ba683d48"
+  "id": "stilt-reed/93753fcbf34d5a78"
  },
  {
   "kind": "palm",
@@ -5613,7 +5601,7 @@
   "tall": 2.52,
   "turn": 1.9968022107334764,
   "why": "where nobody treads",
-  "id": "stilt-reed/3e40067253e86fcd"
+  "id": "stilt-reed/bace8f14ba683d48"
  },
  {
   "kind": "fern",
@@ -5625,7 +5613,7 @@
   "tall": 0.77,
   "turn": 3.2006749769202383,
   "why": "where nobody treads",
-  "id": "stilt-reed/c6e5ccd7461e6b2c"
+  "id": "stilt-reed/3e40067253e86fcd"
  },
  {
   "kind": "shrub",
@@ -5637,7 +5625,7 @@
   "tall": 2.24,
   "turn": 4.861013999178766,
   "why": "where nobody treads",
-  "id": "stilt-reed/f9c07e9acbae857e"
+  "id": "stilt-reed/c6e5ccd7461e6b2c"
  },
  {
   "kind": "palm",
@@ -5649,7 +5637,7 @@
   "tall": 2.3,
   "turn": 0.95391591507553,
   "why": "where nobody treads",
-  "id": "stilt-reed/fc441409ce8b62bb"
+  "id": "stilt-reed/f9c07e9acbae857e"
  },
  {
   "kind": "reed",
@@ -5661,7 +5649,7 @@
   "tall": 1.96,
   "turn": 2.8866391100370694,
   "why": "where nobody treads",
-  "id": "stilt-reed/f724877839836c71"
+  "id": "stilt-reed/fc441409ce8b62bb"
  },
  {
   "kind": "shrub",
@@ -5673,7 +5661,7 @@
   "tall": 2.14,
   "turn": 2.885002748309028,
   "why": "where nobody treads",
-  "id": "stilt-reed/01e8e73245b47087"
+  "id": "stilt-reed/f724877839836c71"
  },
  {
   "kind": "fern",
@@ -5685,7 +5673,7 @@
   "tall": 1.07,
   "turn": 2.3945158511643063,
   "why": "where nobody treads",
-  "id": "stilt-reed/dac256576cc55dc9"
+  "id": "stilt-reed/01e8e73245b47087"
  },
  {
   "kind": "leafy",
@@ -5697,7 +5685,7 @@
   "tall": 1.78,
   "turn": 1.0786245016212797,
   "why": "where nobody treads",
-  "id": "stilt-reed/ad7362e34de5fc4e"
+  "id": "stilt-reed/dac256576cc55dc9"
  },
  {
   "kind": "banana",
@@ -5709,7 +5697,7 @@
   "tall": 2.99,
   "turn": 2.628905473993917,
   "why": "where nobody treads",
-  "id": "stilt-reed/a73c2927e805a050"
+  "id": "stilt-reed/ad7362e34de5fc4e"
  },
  {
   "kind": "leafy",
@@ -5721,7 +5709,7 @@
   "tall": 1.12,
   "turn": 2.925595690429496,
   "why": "where nobody treads",
-  "id": "stilt-reed/3cc37767e6bfa86f"
+  "id": "stilt-reed/a73c2927e805a050"
  },
  {
   "kind": "leafy",
@@ -5733,7 +5721,7 @@
   "tall": 1.29,
   "turn": 3.1911921907002587,
   "why": "where nobody treads",
-  "id": "stilt-reed/d0ed8c9bbb736bb4"
+  "id": "stilt-reed/3cc37767e6bfa86f"
  },
  {
   "kind": "palm",
@@ -5745,7 +5733,7 @@
   "tall": 1.61,
   "turn": 3.624132112417679,
   "why": "where nobody treads",
-  "id": "stilt-reed/f38cf9f62a33fab6"
+  "id": "stilt-reed/d0ed8c9bbb736bb4"
  },
  {
   "kind": "reed",
@@ -5757,7 +5745,7 @@
   "tall": 1.84,
   "turn": 2.622168154357668,
   "why": "where nobody treads",
-  "id": "stilt-reed/213fe857c2b681ae"
+  "id": "stilt-reed/f38cf9f62a33fab6"
  },
  {
   "kind": "fern",
@@ -5769,7 +5757,7 @@
   "tall": 0.78,
   "turn": 3.1690193600756724,
   "why": "where nobody treads",
-  "id": "stilt-reed/6eefff0dc009dd15"
+  "id": "stilt-reed/213fe857c2b681ae"
  },
  {
   "kind": "banana",
@@ -5781,7 +5769,7 @@
   "tall": 2.85,
   "turn": 6.128323428737459,
   "why": "where nobody treads",
-  "id": "stilt-reed/b79097219b37e054"
+  "id": "stilt-reed/6eefff0dc009dd15"
  },
  {
   "kind": "palm",
@@ -5793,7 +5781,7 @@
   "tall": 1.76,
   "turn": 6.146940368051316,
   "why": "where nobody treads",
-  "id": "stilt-reed/cf6c3158f8700ad6"
+  "id": "stilt-reed/b79097219b37e054"
  },
  {
   "kind": "palm",
@@ -5805,7 +5793,7 @@
   "tall": 2.43,
   "turn": 3.9460858556094265,
   "why": "where nobody treads",
-  "id": "stilt-reed/128e44f25e6ca47b"
+  "id": "stilt-reed/cf6c3158f8700ad6"
  },
  {
   "kind": "palm",
@@ -5817,7 +5805,7 @@
   "tall": 2.8,
   "turn": 5.720258785810323,
   "why": "where nobody treads",
-  "id": "stilt-reed/494b847df36aba24"
+  "id": "stilt-reed/128e44f25e6ca47b"
  },
  {
   "kind": "palm",
@@ -5829,7 +5817,7 @@
   "tall": 2.45,
   "turn": 5.496914379033232,
   "why": "where nobody treads",
-  "id": "stilt-reed/43d7b91b25395771"
+  "id": "stilt-reed/494b847df36aba24"
  },
  {
   "kind": "leafy",
@@ -5841,7 +5829,7 @@
   "tall": 1.74,
   "turn": 2.5729086811802837,
   "why": "where nobody treads",
-  "id": "stilt-reed/e8a857f9acc02ebf"
+  "id": "stilt-reed/43d7b91b25395771"
  },
  {
   "kind": "palm",
@@ -5853,7 +5841,7 @@
   "tall": 2.03,
   "turn": 2.114815125489982,
   "why": "where nobody treads",
-  "id": "stilt-reed/ea9b907e4ec8b808"
+  "id": "stilt-reed/e8a857f9acc02ebf"
  },
  {
   "kind": "shrub",
@@ -5865,7 +5853,7 @@
   "tall": 1.57,
   "turn": 5.362124966179548,
   "why": "where nobody treads",
-  "id": "stilt-reed/157ce27d5f6f7a01"
+  "id": "stilt-reed/ea9b907e4ec8b808"
  },
  {
   "kind": "banana",
@@ -5877,7 +5865,7 @@
   "tall": 3.96,
   "turn": 2.9623491262521706,
   "why": "where nobody treads",
-  "id": "stilt-reed/895108bafade3b89"
+  "id": "stilt-reed/157ce27d5f6f7a01"
  },
  {
   "kind": "banana",
@@ -5889,7 +5877,7 @@
   "tall": 4.1,
   "turn": 5.161903535935519,
   "why": "where nobody treads",
-  "id": "stilt-reed/73342c9230e618fc"
+  "id": "stilt-reed/895108bafade3b89"
  },
  {
   "kind": "fern",
@@ -5901,7 +5889,7 @@
   "tall": 0.84,
   "turn": 3.700433960963662,
   "why": "where nobody treads",
-  "id": "stilt-reed/8828e89bebc47c75"
+  "id": "stilt-reed/73342c9230e618fc"
  },
  {
   "kind": "banana",
@@ -5913,7 +5901,7 @@
   "tall": 3.57,
   "turn": 1.0584252503245113,
   "why": "where nobody treads",
-  "id": "stilt-reed/2e62ae547cec4f5b"
+  "id": "stilt-reed/8828e89bebc47c75"
  },
  {
   "kind": "leafy",
@@ -5925,7 +5913,7 @@
   "tall": 1.5,
   "turn": 6.035735144596062,
   "why": "where nobody treads",
-  "id": "stilt-reed/3437edb403806141"
+  "id": "stilt-reed/2e62ae547cec4f5b"
  },
  {
   "kind": "shrub",
@@ -5937,7 +5925,7 @@
   "tall": 2.23,
   "turn": 0.5366104810989489,
   "why": "where nobody treads",
-  "id": "stilt-reed/74a0a3ca4382715d"
+  "id": "stilt-reed/3437edb403806141"
  },
  {
   "kind": "banana",
@@ -5949,7 +5937,7 @@
   "tall": 2.5,
   "turn": 2.85875398143701,
   "why": "where nobody treads",
-  "id": "stilt-reed/d9d9819143b3476d"
+  "id": "stilt-reed/74a0a3ca4382715d"
  },
  {
   "kind": "palm",
@@ -5961,7 +5949,7 @@
   "tall": 2.62,
   "turn": 1.893779373691554,
   "why": "where nobody treads",
-  "id": "stilt-reed/09b7e9bd3ea8b3da"
+  "id": "stilt-reed/d9d9819143b3476d"
  },
  {
   "kind": "leafy",
@@ -5973,7 +5961,7 @@
   "tall": 1.14,
   "turn": 4.219390838806792,
   "why": "where nobody treads",
-  "id": "stilt-reed/65da82e07e1b746c"
+  "id": "stilt-reed/09b7e9bd3ea8b3da"
  },
  {
   "kind": "fern",
@@ -5985,7 +5973,7 @@
   "tall": 1.12,
   "turn": 1.0296472473676637,
   "why": "where nobody treads",
-  "id": "stilt-reed/74436bcad39e29db"
+  "id": "stilt-reed/65da82e07e1b746c"
  },
  {
   "kind": "fern",
@@ -5997,7 +5985,7 @@
   "tall": 0.71,
   "turn": 0.783076589188256,
   "why": "where nobody treads",
-  "id": "stilt-reed/f9871e152b2941b2"
+  "id": "stilt-reed/74436bcad39e29db"
  },
  {
   "kind": "leafy",
@@ -6009,7 +5997,7 @@
   "tall": 1.54,
   "turn": 0.9365509804483383,
   "why": "where nobody treads",
-  "id": "stilt-reed/c08485fb3f3d9d43"
+  "id": "stilt-reed/f9871e152b2941b2"
  },
  {
   "kind": "fern",
@@ -6021,7 +6009,7 @@
   "tall": 1.14,
   "turn": 3.7323688151949375,
   "why": "where nobody treads",
-  "id": "stilt-reed/c81401c7d5a9f307"
+  "id": "stilt-reed/c08485fb3f3d9d43"
  },
  {
   "kind": "palm",
@@ -6033,7 +6021,7 @@
   "tall": 2.17,
   "turn": 0.09441660147353723,
   "why": "where nobody treads",
-  "id": "stilt-reed/db79378bcea5bbd0"
+  "id": "stilt-reed/c81401c7d5a9f307"
  },
  {
   "kind": "palm",
@@ -6045,7 +6033,7 @@
   "tall": 1.74,
   "turn": 4.891028311895418,
   "why": "where nobody treads",
-  "id": "stilt-reed/90fbac0e10564006"
+  "id": "stilt-reed/db79378bcea5bbd0"
  },
  {
   "kind": "palm",
@@ -6057,7 +6045,7 @@
   "tall": 2.61,
   "turn": 3.604316041889499,
   "why": "where nobody treads",
-  "id": "stilt-reed/7abe57f283c147f7"
+  "id": "stilt-reed/90fbac0e10564006"
  },
  {
   "kind": "fern",
@@ -6069,7 +6057,7 @@
   "tall": 1.14,
   "turn": 1.1608718471265134,
   "why": "where nobody treads",
-  "id": "stilt-reed/9b64b7ddb33d4fa5"
+  "id": "stilt-reed/7abe57f283c147f7"
  },
  {
   "kind": "fern",
@@ -6081,7 +6069,7 @@
   "tall": 1.29,
   "turn": 3.619735773595701,
   "why": "where nobody treads",
-  "id": "stilt-reed/16e6d622a56af3a8"
+  "id": "stilt-reed/9b64b7ddb33d4fa5"
  },
  {
   "kind": "palm",
@@ -6093,7 +6081,7 @@
   "tall": 1.68,
   "turn": 2.1233234264767455,
   "why": "where nobody treads",
-  "id": "stilt-reed/bb67612403589d4f"
+  "id": "stilt-reed/16e6d622a56af3a8"
  },
  {
   "kind": "leafy",
@@ -6105,7 +6093,7 @@
   "tall": 1.14,
   "turn": 4.505992254629994,
   "why": "where nobody treads",
-  "id": "stilt-reed/b38a4ab8f3f81042"
+  "id": "stilt-reed/bb67612403589d4f"
  },
  {
   "kind": "banana",
@@ -6117,7 +6105,7 @@
   "tall": 2.96,
   "turn": 0.0849095120928535,
   "why": "where nobody treads",
-  "id": "stilt-reed/349a843a2981f447"
+  "id": "stilt-reed/b38a4ab8f3f81042"
  },
  {
   "kind": "palm",
@@ -6129,7 +6117,7 @@
   "tall": 2.09,
   "turn": 2.4800937754606833,
   "why": "where nobody treads",
-  "id": "stilt-reed/e64eb3eda8fa1191"
+  "id": "stilt-reed/349a843a2981f447"
  },
  {
   "kind": "shrub",
@@ -6141,7 +6129,7 @@
   "tall": 2.36,
   "turn": 3.9495894187812097,
   "why": "where nobody treads",
-  "id": "stilt-reed/259e25b89bf78934"
+  "id": "stilt-reed/e64eb3eda8fa1191"
  },
  {
   "kind": "palm",
@@ -6153,7 +6141,7 @@
   "tall": 1.96,
   "turn": 3.94108226036643,
   "why": "where nobody treads",
-  "id": "stilt-reed/332e26477b0db0d0"
+  "id": "stilt-reed/259e25b89bf78934"
  },
  {
   "kind": "banana",
@@ -6165,7 +6153,7 @@
   "tall": 3.13,
   "turn": 4.156293032592079,
   "why": "where nobody treads",
-  "id": "stilt-reed/3a49230dd2bf44ae"
+  "id": "stilt-reed/332e26477b0db0d0"
  },
  {
   "kind": "banana",
@@ -6177,7 +6165,7 @@
   "tall": 3.84,
   "turn": 5.676939615203883,
   "why": "where nobody treads",
-  "id": "stilt-reed/dc8ea61e610911b6"
+  "id": "stilt-reed/3a49230dd2bf44ae"
  },
  {
   "kind": "banana",
@@ -6189,7 +6177,7 @@
   "tall": 3.55,
   "turn": 1.3400195425681336,
   "why": "where nobody treads",
-  "id": "stilt-reed/3b05ee25d440f69d"
+  "id": "stilt-reed/dc8ea61e610911b6"
  },
  {
   "kind": "fern",
@@ -6201,7 +6189,7 @@
   "tall": 0.86,
   "turn": 0.07133503028155662,
   "why": "where nobody treads",
-  "id": "stilt-reed/f1f9de0b065ebef8"
+  "id": "stilt-reed/3b05ee25d440f69d"
  },
  {
   "kind": "fern",
@@ -6213,7 +6201,7 @@
   "tall": 0.93,
   "turn": 1.6572659781394095,
   "why": "where nobody treads",
-  "id": "stilt-reed/7994435eebde599f"
+  "id": "stilt-reed/f1f9de0b065ebef8"
  },
  {
   "kind": "shrub",
@@ -6225,7 +6213,7 @@
   "tall": 1.99,
   "turn": 0.03143517119943931,
   "why": "where nobody treads",
-  "id": "stilt-reed/c90d827db4d1567a"
+  "id": "stilt-reed/7994435eebde599f"
  },
  {
   "kind": "leafy",
@@ -6237,7 +6225,7 @@
   "tall": 1.72,
   "turn": 4.501337774262141,
   "why": "where nobody treads",
-  "id": "stilt-reed/851ee8b14554f055"
+  "id": "stilt-reed/c90d827db4d1567a"
  },
  {
   "kind": "fern",
@@ -6249,7 +6237,7 @@
   "tall": 0.77,
   "turn": 3.3320491801878265,
   "why": "where nobody treads",
-  "id": "stilt-reed/153c0d5dc43b61b0"
+  "id": "stilt-reed/851ee8b14554f055"
  },
  {
   "kind": "fern",
@@ -6261,7 +6249,7 @@
   "tall": 1.01,
   "turn": 6.171100613180882,
   "why": "where nobody treads",
-  "id": "stilt-reed/538a666f2d10f80e"
+  "id": "stilt-reed/153c0d5dc43b61b0"
  },
  {
   "kind": "leafy",
@@ -6273,7 +6261,7 @@
   "tall": 1.81,
   "turn": 0.9353911530781502,
   "why": "where nobody treads",
-  "id": "stilt-reed/d1edabb182719fd7"
+  "id": "stilt-reed/538a666f2d10f80e"
  },
  {
   "kind": "banana",
@@ -6285,7 +6273,7 @@
   "tall": 3.56,
   "turn": 1.0899397014920353,
   "why": "where nobody treads",
-  "id": "stilt-reed/c4112ec622b5ccdd"
+  "id": "stilt-reed/d1edabb182719fd7"
  },
  {
   "kind": "reed",
@@ -6297,7 +6285,7 @@
   "tall": 2.28,
   "turn": 4.2671972591722565,
   "why": "where nobody treads",
-  "id": "stilt-reed/db72df09349bc6a3"
+  "id": "stilt-reed/c4112ec622b5ccdd"
  },
  {
   "kind": "shrub",
@@ -6309,7 +6297,7 @@
   "tall": 1.27,
   "turn": 2.61717974948559,
   "why": "where nobody treads",
-  "id": "stilt-reed/7c2a44e36666b0a0"
+  "id": "stilt-reed/db72df09349bc6a3"
  },
  {
   "kind": "leafy",
@@ -6321,7 +6309,7 @@
   "tall": 1.28,
   "turn": 2.7822274832923855,
   "why": "where nobody treads",
-  "id": "stilt-reed/8744cf68e3d5c4ea"
+  "id": "stilt-reed/7c2a44e36666b0a0"
  },
  {
   "kind": "palm",
@@ -6333,7 +6321,7 @@
   "tall": 1.72,
   "turn": 1.404408291367572,
   "why": "where nobody treads",
-  "id": "stilt-reed/88c522290119319a"
+  "id": "stilt-reed/8744cf68e3d5c4ea"
  },
  {
   "kind": "shrub",
@@ -6345,7 +6333,7 @@
   "tall": 2.06,
   "turn": 3.598947386380935,
   "why": "where nobody treads",
-  "id": "stilt-reed/9f0660281797158b"
+  "id": "stilt-reed/88c522290119319a"
  },
  {
   "kind": "palm",
@@ -6357,7 +6345,7 @@
   "tall": 2.6,
   "turn": 4.776054393300346,
   "why": "where nobody treads",
-  "id": "stilt-reed/bfa6ae78c5635d35"
+  "id": "stilt-reed/9f0660281797158b"
  },
  {
   "kind": "leafy",
@@ -6369,7 +6357,7 @@
   "tall": 1.73,
   "turn": 5.274147319006771,
   "why": "where nobody treads",
-  "id": "stilt-reed/fac9391033283462"
+  "id": "stilt-reed/bfa6ae78c5635d35"
  },
  {
   "kind": "banana",
@@ -6381,7 +6369,7 @@
   "tall": 3.44,
   "turn": 1.5283793868950701,
   "why": "where nobody treads",
-  "id": "stilt-reed/b9d8af58ba779e2e"
+  "id": "stilt-reed/fac9391033283462"
  },
  {
   "kind": "fern",
@@ -6393,7 +6381,7 @@
   "tall": 0.92,
   "turn": 0.09817824018927176,
   "why": "where nobody treads",
-  "id": "stilt-reed/91da2a2036b73c6e"
+  "id": "stilt-reed/b9d8af58ba779e2e"
  },
  {
   "kind": "shrub",
@@ -6405,7 +6393,7 @@
   "tall": 1.61,
   "turn": 2.3577899602707797,
   "why": "where nobody treads",
-  "id": "stilt-reed/fb22cc19d89e8bf8"
+  "id": "stilt-reed/91da2a2036b73c6e"
  },
  {
   "kind": "leafy",
@@ -6417,7 +6405,7 @@
   "tall": 0.93,
   "turn": 2.1003976121145,
   "why": "where nobody treads",
-  "id": "stilt-reed/cb415dbbf3f15030"
+  "id": "stilt-reed/fb22cc19d89e8bf8"
  },
  {
   "kind": "palm",
@@ -6429,7 +6417,7 @@
   "tall": 2.27,
   "turn": 3.4538986603867445,
   "why": "where nobody treads",
-  "id": "stilt-reed/611ac9922b5d93ac"
+  "id": "stilt-reed/cb415dbbf3f15030"
  },
  {
   "kind": "leafy",
@@ -6441,7 +6429,7 @@
   "tall": 1.21,
   "turn": 2.2055954820140555,
   "why": "where nobody treads",
-  "id": "stilt-reed/f62bdfc58f5e3c5c"
+  "id": "stilt-reed/611ac9922b5d93ac"
  },
  {
   "kind": "leafy",
@@ -6453,7 +6441,7 @@
   "tall": 1.37,
   "turn": 4.874980191633187,
   "why": "where nobody treads",
-  "id": "stilt-reed/9e22225407e54dfb"
+  "id": "stilt-reed/f62bdfc58f5e3c5c"
  },
  {
   "kind": "reed",
@@ -6465,7 +6453,7 @@
   "tall": 1.66,
   "turn": 2.001279038897281,
   "why": "where nobody treads",
-  "id": "stilt-reed/c6372c439561f857"
+  "id": "stilt-reed/9e22225407e54dfb"
  },
  {
   "kind": "banana",
@@ -6477,7 +6465,7 @@
   "tall": 3.6,
   "turn": 6.026197191075353,
   "why": "where nobody treads",
-  "id": "stilt-reed/e395be64dd7707da"
+  "id": "stilt-reed/c6372c439561f857"
  },
  {
   "kind": "reed",
@@ -6489,7 +6477,7 @@
   "tall": 1.67,
   "turn": 5.427077050791721,
   "why": "where nobody treads",
-  "id": "stilt-reed/76167109f63579e9"
+  "id": "stilt-reed/e395be64dd7707da"
  },
  {
   "kind": "leafy",
@@ -6501,7 +6489,7 @@
   "tall": 1.86,
   "turn": 6.053853157433633,
   "why": "where nobody treads",
-  "id": "stilt-reed/23319d1de7940bbb"
+  "id": "stilt-reed/76167109f63579e9"
  },
  {
   "kind": "fern",
@@ -6513,7 +6501,7 @@
   "tall": 1.26,
   "turn": 3.4783695849452476,
   "why": "where nobody treads",
-  "id": "stilt-reed/e0bc6f4e45856593"
+  "id": "stilt-reed/23319d1de7940bbb"
  },
  {
   "kind": "fern",
@@ -6525,7 +6513,7 @@
   "tall": 1.32,
   "turn": 1.9375361634983228,
   "why": "where nobody treads",
-  "id": "stilt-reed/8004a60ab82cb19b"
+  "id": "stilt-reed/e0bc6f4e45856593"
  },
  {
   "kind": "leafy",
@@ -6537,7 +6525,7 @@
   "tall": 1.23,
   "turn": 0.8888450229518945,
   "why": "where nobody treads",
-  "id": "stilt-reed/7b6f590786c77019"
+  "id": "stilt-reed/8004a60ab82cb19b"
  },
  {
   "kind": "leafy",
@@ -6549,7 +6537,7 @@
   "tall": 1.73,
   "turn": 2.666117063939591,
   "why": "where nobody treads",
-  "id": "stilt-reed/6703874e1b78d07a"
+  "id": "stilt-reed/7b6f590786c77019"
  },
  {
   "kind": "leafy",
@@ -6561,7 +6549,7 @@
   "tall": 1.41,
   "turn": 5.278649260377826,
   "why": "where nobody treads",
-  "id": "stilt-reed/34c978561f318b1f"
+  "id": "stilt-reed/6703874e1b78d07a"
  },
  {
   "kind": "fern",
@@ -6573,7 +6561,7 @@
   "tall": 0.74,
   "turn": 5.278298138657158,
   "why": "where nobody treads",
-  "id": "stilt-reed/08ae6371e17dea86"
+  "id": "stilt-reed/34c978561f318b1f"
  },
  {
   "kind": "leafy",
@@ -6585,7 +6573,7 @@
   "tall": 1.44,
   "turn": 3.5894890323552926,
   "why": "where nobody treads",
-  "id": "stilt-reed/b81f8ba20710a847"
+  "id": "stilt-reed/08ae6371e17dea86"
  },
  {
   "kind": "fern",
@@ -6597,7 +6585,7 @@
   "tall": 1.39,
   "turn": 0.13148571030904319,
   "why": "where nobody treads",
-  "id": "stilt-reed/743e800d0453f38f"
+  "id": "stilt-reed/b81f8ba20710a847"
  },
  {
   "kind": "banana",
@@ -6609,7 +6597,7 @@
   "tall": 2.7,
   "turn": 3.443044400583769,
   "why": "where nobody treads",
-  "id": "stilt-reed/ada8241a9bd64b5e"
+  "id": "stilt-reed/743e800d0453f38f"
  },
  {
   "kind": "fern",
@@ -6621,7 +6609,7 @@
   "tall": 1.33,
   "turn": 1.5743666086844117,
   "why": "where nobody treads",
-  "id": "stilt-reed/527e109f1d438ea3"
+  "id": "stilt-reed/ada8241a9bd64b5e"
  },
  {
   "kind": "banana",
@@ -6633,7 +6621,7 @@
   "tall": 2.62,
   "turn": 4.522310108342299,
   "why": "where nobody treads",
-  "id": "stilt-reed/e7eb87f24103deea"
+  "id": "stilt-reed/527e109f1d438ea3"
  },
  {
   "kind": "palm",
@@ -6645,7 +6633,7 @@
   "tall": 2.19,
   "turn": 2.51306934340773,
   "why": "where nobody treads",
-  "id": "stilt-reed/b109fd1e19908c4d"
+  "id": "stilt-reed/e7eb87f24103deea"
  },
  {
   "kind": "leafy",
@@ -6657,7 +6645,7 @@
   "tall": 1.82,
   "turn": 0.7956574069654907,
   "why": "where nobody treads",
-  "id": "stilt-reed/5d2f2c53f96cee58"
+  "id": "stilt-reed/b109fd1e19908c4d"
  },
  {
   "kind": "fern",
@@ -6669,7 +6657,7 @@
   "tall": 0.77,
   "turn": 1.3689818169266539,
   "why": "where nobody treads",
-  "id": "stilt-reed/3a8bf78a117cc2dd"
+  "id": "stilt-reed/5d2f2c53f96cee58"
  },
  {
   "kind": "leafy",
@@ -6681,7 +6669,7 @@
   "tall": 1.26,
   "turn": 3.6640364066237523,
   "why": "where nobody treads",
-  "id": "stilt-reed/1ea0dcf8a5e4f272"
+  "id": "stilt-reed/3a8bf78a117cc2dd"
  },
  {
   "kind": "fern",
@@ -6693,7 +6681,7 @@
   "tall": 1.31,
   "turn": 0.34022580890366017,
   "why": "where nobody treads",
-  "id": "stilt-reed/82843b4fa12a2190"
+  "id": "stilt-reed/1ea0dcf8a5e4f272"
  },
  {
   "kind": "palm",
@@ -6705,7 +6693,7 @@
   "tall": 1.86,
   "turn": 0.6283717950072683,
   "why": "where nobody treads",
-  "id": "stilt-reed/9f3805684b33b20a"
+  "id": "stilt-reed/82843b4fa12a2190"
  },
  {
   "kind": "fern",
@@ -6717,7 +6705,7 @@
   "tall": 1.36,
   "turn": 1.2055447359429734,
   "why": "where nobody treads",
-  "id": "stilt-reed/113331b5833e2cf9"
+  "id": "stilt-reed/9f3805684b33b20a"
  },
  {
   "kind": "palm",
@@ -6729,7 +6717,7 @@
   "tall": 2.43,
   "turn": 0.7831657915279404,
   "why": "where nobody treads",
-  "id": "stilt-reed/5f197b4f719f3895"
+  "id": "stilt-reed/113331b5833e2cf9"
  },
  {
   "kind": "fern",
@@ -6741,7 +6729,7 @@
   "tall": 1.17,
   "turn": 3.5930387643044543,
   "why": "where nobody treads",
-  "id": "stilt-reed/6c6d22c6fffcb4e7"
+  "id": "stilt-reed/5f197b4f719f3895"
  },
  {
   "kind": "fern",
@@ -6753,7 +6741,7 @@
   "tall": 1.04,
   "turn": 5.331752894203674,
   "why": "where nobody treads",
-  "id": "stilt-reed/02b6878cfce83ead"
+  "id": "stilt-reed/6c6d22c6fffcb4e7"
  },
  {
   "kind": "leafy",
@@ -6765,7 +6753,7 @@
   "tall": 1.09,
   "turn": 0.40197321327401275,
   "why": "where nobody treads",
-  "id": "stilt-reed/25d298c37f115e33"
+  "id": "stilt-reed/02b6878cfce83ead"
  },
  {
   "kind": "fern",
@@ -6777,7 +6765,7 @@
   "tall": 1.14,
   "turn": 3.619145783359237,
   "why": "where nobody treads",
-  "id": "stilt-reed/b70af4f57919d581"
+  "id": "stilt-reed/25d298c37f115e33"
  },
  {
   "kind": "fern",
@@ -6789,7 +6777,7 @@
   "tall": 0.98,
   "turn": 4.742889672582109,
   "why": "where nobody treads",
-  "id": "stilt-reed/3951b6337ab70dfb"
+  "id": "stilt-reed/b70af4f57919d581"
  },
  {
   "kind": "leafy",
@@ -6801,7 +6789,7 @@
   "tall": 1.33,
   "turn": 5.446049978028857,
   "why": "where nobody treads",
-  "id": "stilt-reed/7a1fa659ff579a16"
+  "id": "stilt-reed/3951b6337ab70dfb"
  },
  {
   "kind": "palm",
@@ -6813,7 +6801,7 @@
   "tall": 2.54,
   "turn": 0.3890878215512641,
   "why": "where nobody treads",
-  "id": "stilt-reed/b187fa899cd9e12a"
+  "id": "stilt-reed/7a1fa659ff579a16"
  },
  {
   "kind": "shrub",
@@ -6825,7 +6813,7 @@
   "tall": 1.34,
   "turn": 3.020165688256758,
   "why": "where nobody treads",
-  "id": "stilt-reed/b49e5c020fbe99a3"
+  "id": "stilt-reed/b187fa899cd9e12a"
  },
  {
   "kind": "reed",
@@ -6837,7 +6825,7 @@
   "tall": 1.69,
   "turn": 3.2979344732718583,
   "why": "where nobody treads",
-  "id": "stilt-reed/6d5417008ab221d4"
+  "id": "stilt-reed/b49e5c020fbe99a3"
  },
  {
   "kind": "banana",
@@ -6849,7 +6837,7 @@
   "tall": 2.48,
   "turn": 5.350991846145059,
   "why": "where nobody treads",
-  "id": "stilt-reed/aa767546e703edca"
+  "id": "stilt-reed/6d5417008ab221d4"
  },
  {
   "kind": "palm",
@@ -6861,7 +6849,7 @@
   "tall": 2.38,
   "turn": 2.9925601261083865,
   "why": "where nobody treads",
-  "id": "stilt-reed/5c0773fa1e9e7721"
+  "id": "stilt-reed/aa767546e703edca"
  },
  {
   "kind": "fern",
@@ -6873,7 +6861,7 @@
   "tall": 0.75,
   "turn": 5.130922056369144,
   "why": "where nobody treads",
-  "id": "stilt-reed/e1aeaff5c3c05b72"
+  "id": "stilt-reed/5c0773fa1e9e7721"
  },
  {
   "kind": "fern",
@@ -6885,7 +6873,7 @@
   "tall": 1.06,
   "turn": 6.133800195800082,
   "why": "where nobody treads",
-  "id": "stilt-reed/556d6cdaec201950"
+  "id": "stilt-reed/e1aeaff5c3c05b72"
  },
  {
   "kind": "fern",
@@ -6897,7 +6885,7 @@
   "tall": 1.4,
   "turn": 3.208986005565691,
   "why": "where nobody treads",
-  "id": "stilt-reed/eab9b7f19783b7e2"
+  "id": "stilt-reed/556d6cdaec201950"
  },
  {
   "kind": "banana",
@@ -6909,7 +6897,7 @@
   "tall": 2.94,
   "turn": 0.9773490001205495,
   "why": "where nobody treads",
-  "id": "stilt-reed/96b6a0faf5ea03fe"
+  "id": "stilt-reed/eab9b7f19783b7e2"
  },
  {
   "kind": "fern",
@@ -6921,7 +6909,7 @@
   "tall": 1.27,
   "turn": 2.35849438451057,
   "why": "where nobody treads",
-  "id": "stilt-reed/8ed641dbb6fece7f"
+  "id": "stilt-reed/96b6a0faf5ea03fe"
  },
  {
   "kind": "banana",
@@ -6933,7 +6921,7 @@
   "tall": 3.79,
   "turn": 5.943321805679835,
   "why": "where nobody treads",
-  "id": "stilt-reed/c00e1f9b5a9cc437"
+  "id": "stilt-reed/8ed641dbb6fece7f"
  },
  {
   "kind": "banana",
@@ -6945,7 +6933,7 @@
   "tall": 3.93,
   "turn": 4.232779122201197,
   "why": "where nobody treads",
-  "id": "stilt-reed/7a9aae9dc4b63639"
+  "id": "stilt-reed/c00e1f9b5a9cc437"
  },
  {
   "kind": "leafy",
@@ -6957,7 +6945,7 @@
   "tall": 1.17,
   "turn": 2.3207325894763597,
   "why": "where nobody treads",
-  "id": "stilt-reed/10e0e94dfbe0d958"
+  "id": "stilt-reed/7a9aae9dc4b63639"
  },
  {
   "kind": "shrub",
@@ -6969,7 +6957,7 @@
   "tall": 1.77,
   "turn": 0.5831202702581263,
   "why": "where nobody treads",
-  "id": "stilt-reed/6ce7501b85e7e6c9"
+  "id": "stilt-reed/10e0e94dfbe0d958"
  },
  {
   "kind": "reed",
@@ -6981,7 +6969,7 @@
   "tall": 2.02,
   "turn": 2.0075980925377297,
   "why": "where nobody treads",
-  "id": "stilt-reed/e133cb2df9a49ddb"
+  "id": "stilt-reed/6ce7501b85e7e6c9"
  },
  {
   "kind": "leafy",
@@ -6993,7 +6981,7 @@
   "tall": 1.6,
   "turn": 5.887815233350428,
   "why": "where nobody treads",
-  "id": "stilt-reed/07454910c0683e55"
+  "id": "stilt-reed/e133cb2df9a49ddb"
  },
  {
   "kind": "fern",
@@ -7005,7 +6993,7 @@
   "tall": 1.12,
   "turn": 0.3421833452881926,
   "why": "where nobody treads",
-  "id": "stilt-reed/9511c2307e8680d9"
+  "id": "stilt-reed/07454910c0683e55"
  },
  {
   "kind": "leafy",
@@ -7017,7 +7005,7 @@
   "tall": 1.42,
   "turn": 0.911718391082305,
   "why": "where nobody treads",
-  "id": "stilt-reed/7c78fcc7b19cf4c6"
+  "id": "stilt-reed/9511c2307e8680d9"
  },
  {
   "kind": "leafy",
@@ -7029,7 +7017,7 @@
   "tall": 1.5,
   "turn": 1.4807280414394404,
   "why": "where nobody treads",
-  "id": "stilt-reed/e449b8b8dfeb827c"
+  "id": "stilt-reed/7c78fcc7b19cf4c6"
  },
  {
   "kind": "leafy",
@@ -7041,7 +7029,7 @@
   "tall": 1.34,
   "turn": 4.269983825086797,
   "why": "where nobody treads",
-  "id": "stilt-reed/6c4217ebbd26b637"
+  "id": "stilt-reed/e449b8b8dfeb827c"
  },
  {
   "kind": "shrub",
@@ -7053,7 +7041,7 @@
   "tall": 2.39,
   "turn": 3.7770772856068224,
   "why": "where nobody treads",
-  "id": "stilt-reed/e82c9a188444a9fa"
+  "id": "stilt-reed/6c4217ebbd26b637"
  },
  {
   "kind": "leafy",
@@ -7065,7 +7053,7 @@
   "tall": 0.97,
   "turn": 4.837884760129538,
   "why": "where nobody treads",
-  "id": "stilt-reed/f2fef76362ad822f"
+  "id": "stilt-reed/e82c9a188444a9fa"
  },
  {
   "kind": "leafy",
@@ -7077,7 +7065,7 @@
   "tall": 0.98,
   "turn": 0.37008116213518727,
   "why": "where nobody treads",
-  "id": "stilt-reed/9913cc61e5f9b137"
+  "id": "stilt-reed/f2fef76362ad822f"
  },
  {
   "kind": "leafy",
@@ -7089,7 +7077,7 @@
   "tall": 0.97,
   "turn": 0.30075530824530605,
   "why": "where nobody treads",
-  "id": "stilt-reed/b8b25f6d58cb25e6"
+  "id": "stilt-reed/9913cc61e5f9b137"
  },
  {
   "kind": "banana",
@@ -7101,7 +7089,7 @@
   "tall": 3.17,
   "turn": 4.481145848880934,
   "why": "where nobody treads",
-  "id": "stilt-reed/98a22791fddafcd7"
+  "id": "stilt-reed/b8b25f6d58cb25e6"
  },
  {
   "kind": "palm",
@@ -7113,7 +7101,7 @@
   "tall": 2.61,
   "turn": 3.7024462752446587,
   "why": "where nobody treads",
-  "id": "stilt-reed/d9ed3b01104fae0c"
+  "id": "stilt-reed/98a22791fddafcd7"
  },
  {
   "kind": "fern",
@@ -7125,7 +7113,7 @@
   "tall": 1.36,
   "turn": 1.3018775136636576,
   "why": "where nobody treads",
-  "id": "stilt-reed/5ea3a65615192cc4"
+  "id": "stilt-reed/d9ed3b01104fae0c"
  },
  {
   "kind": "fern",
@@ -7137,7 +7125,7 @@
   "tall": 0.98,
   "turn": 2.5898084029122277,
   "why": "where nobody treads",
-  "id": "stilt-reed/3f1bd7c2b9fde599"
+  "id": "stilt-reed/5ea3a65615192cc4"
  },
  {
   "kind": "leafy",
@@ -7149,7 +7137,7 @@
   "tall": 1.21,
   "turn": 3.663842257511424,
   "why": "where nobody treads",
-  "id": "stilt-reed/ff3f3543a090dedf"
+  "id": "stilt-reed/3f1bd7c2b9fde599"
  },
  {
   "kind": "fern",
@@ -7161,7 +7149,7 @@
   "tall": 1.2,
   "turn": 4.195297542315539,
   "why": "where nobody treads",
-  "id": "stilt-reed/4357c95905c51a4e"
+  "id": "stilt-reed/ff3f3543a090dedf"
  },
  {
   "kind": "palm",
@@ -7173,7 +7161,7 @@
   "tall": 2.47,
   "turn": 3.6498330420291394,
   "why": "where nobody treads",
-  "id": "stilt-reed/90c01ab6d7f577b0"
+  "id": "stilt-reed/4357c95905c51a4e"
  },
  {
   "kind": "banana",
@@ -7185,7 +7173,7 @@
   "tall": 2.91,
   "turn": 5.825470470945167,
   "why": "where nobody treads",
-  "id": "stilt-reed/4dfaede95155af0f"
+  "id": "stilt-reed/90c01ab6d7f577b0"
  },
  {
   "kind": "shrub",
@@ -7197,7 +7185,7 @@
   "tall": 2.0,
   "turn": 1.0307830123219701,
   "why": "where nobody treads",
-  "id": "stilt-reed/8916144c6b3557e8"
+  "id": "stilt-reed/4dfaede95155af0f"
  },
  {
   "kind": "leafy",
@@ -7209,7 +7197,7 @@
   "tall": 1.61,
   "turn": 1.0063341031833433,
   "why": "where nobody treads",
-  "id": "stilt-reed/4d1cf40fd005fc61"
+  "id": "stilt-reed/8916144c6b3557e8"
  },
  {
   "kind": "banana",
@@ -7221,7 +7209,7 @@
   "tall": 2.5,
   "turn": 2.8196773647773594,
   "why": "where nobody treads",
-  "id": "stilt-reed/2f5d5a3614564088"
+  "id": "stilt-reed/4d1cf40fd005fc61"
  },
  {
   "kind": "shrub",
@@ -7233,7 +7221,7 @@
   "tall": 1.58,
   "turn": 0.3063357169195563,
   "why": "where nobody treads",
-  "id": "stilt-reed/a24ce6b5e85c39c2"
+  "id": "stilt-reed/2f5d5a3614564088"
  },
  {
   "kind": "fern",
@@ -7245,7 +7233,7 @@
   "tall": 1.14,
   "turn": 0.18721703667328712,
   "why": "where nobody treads",
-  "id": "stilt-reed/6dd6d602a43973a8"
+  "id": "stilt-reed/a24ce6b5e85c39c2"
  },
  {
   "kind": "leafy",
@@ -7257,7 +7245,7 @@
   "tall": 0.95,
   "turn": 1.4993518742691776,
   "why": "where nobody treads",
-  "id": "stilt-reed/be3fd7bda44aa363"
+  "id": "stilt-reed/6dd6d602a43973a8"
  },
  {
   "kind": "shrub",
@@ -7269,7 +7257,7 @@
   "tall": 1.31,
   "turn": 3.7665723490406124,
   "why": "where nobody treads",
-  "id": "stilt-reed/de234ae883c5603a"
+  "id": "stilt-reed/be3fd7bda44aa363"
  },
  {
   "kind": "fern",
@@ -7281,7 +7269,7 @@
   "tall": 1.08,
   "turn": 0.7980562113202871,
   "why": "where nobody treads",
-  "id": "stilt-reed/810f0d46a0617766"
+  "id": "stilt-reed/de234ae883c5603a"
  },
  {
   "kind": "leafy",
@@ -7293,7 +7281,7 @@
   "tall": 1.83,
   "turn": 4.00209892951529,
   "why": "where nobody treads",
-  "id": "stilt-reed/337fd6663e8a1368"
+  "id": "stilt-reed/810f0d46a0617766"
  },
  {
   "kind": "leafy",
@@ -7305,7 +7293,7 @@
   "tall": 1.89,
   "turn": 2.447172781296364,
   "why": "where nobody treads",
-  "id": "stilt-reed/a7895ac1c3dd1be6"
+  "id": "stilt-reed/337fd6663e8a1368"
  },
  {
   "kind": "leafy",
@@ -7317,7 +7305,7 @@
   "tall": 1.16,
   "turn": 0.10964526286411416,
   "why": "where nobody treads",
-  "id": "stilt-reed/8caee17645f031d1"
+  "id": "stilt-reed/a7895ac1c3dd1be6"
  },
  {
   "kind": "fern",
@@ -7329,7 +7317,7 @@
   "tall": 1.07,
   "turn": 6.1742071014335425,
   "why": "where nobody treads",
-  "id": "stilt-reed/2a7a1e22d78b398f"
+  "id": "stilt-reed/8caee17645f031d1"
  },
  {
   "kind": "shrub",
@@ -7341,7 +7329,7 @@
   "tall": 2.26,
   "turn": 1.7150025554658848,
   "why": "where nobody treads",
-  "id": "stilt-reed/9638c12be0855b23"
+  "id": "stilt-reed/2a7a1e22d78b398f"
  },
  {
   "kind": "leafy",
@@ -7353,7 +7341,7 @@
   "tall": 1.15,
   "turn": 3.572117066700896,
   "why": "where nobody treads",
-  "id": "stilt-reed/89f0e95b384be4fc"
+  "id": "stilt-reed/9638c12be0855b23"
  },
  {
   "kind": "fern",
@@ -7365,7 +7353,7 @@
   "tall": 1.02,
   "turn": 4.6165770912118065,
   "why": "where nobody treads",
-  "id": "stilt-reed/195e2fd13036ac1a"
+  "id": "stilt-reed/89f0e95b384be4fc"
  },
  {
   "kind": "reed",
@@ -7377,7 +7365,7 @@
   "tall": 2.49,
   "turn": 1.5350137704073488,
   "why": "where nobody treads",
-  "id": "stilt-reed/873ccca46392d822"
+  "id": "stilt-reed/195e2fd13036ac1a"
  },
  {
   "kind": "leafy",
@@ -7389,7 +7377,7 @@
   "tall": 1.24,
   "turn": 1.0068302781891012,
   "why": "where nobody treads",
-  "id": "stilt-reed/143febb55e737c88"
+  "id": "stilt-reed/873ccca46392d822"
  },
  {
   "kind": "banana",
@@ -7400,6 +7388,18 @@
   ],
   "tall": 3.23,
   "turn": 3.3568808781810917,
+  "why": "where nobody treads",
+  "id": "stilt-reed/143febb55e737c88"
+ },
+ {
+  "kind": "palm",
+  "at": [
+   152639.6,
+   141802.9,
+   93.5
+  ],
+  "tall": 1.63,
+  "turn": 0.04859882548602214,
   "why": "where nobody treads",
   "id": "stilt-reed/e56e89b66334a03d"
  },
@@ -8196,40 +8196,28 @@
   "id": "stilt-reed/78ff95e74069164e"
  },
  {
-  "kind": "mangrove tree",
+  "kind": "tallpalm",
   "at": [
-   138509.4,
-   153096.0,
-   -26.7
+   137538.6,
+   156945.8,
+   129.5
   ],
-  "tall": 21.92,
-  "turn": 5.32365631535479,
+  "tall": 10.33,
+  "turn": 1.1313295123204599,
   "why": "the swamp forest",
   "id": "stilt-reed/76fca70515beca86"
  },
  {
-  "kind": "tallpalm",
-  "at": [
-   141520.7,
-   158219.2,
-   104.8
-  ],
-  "tall": 13.2,
-  "turn": 5.542933312434508,
-  "why": "the swamp forest",
-  "id": "stilt-reed/40b64b3acfc346c9"
- },
- {
   "kind": "tree",
   "at": [
-   139937.7,
-   156870.5,
-   103.8
+   136732.2,
+   156929.4,
+   129.5
   ],
-  "tall": 16.75,
-  "turn": 5.51387793290715,
+  "tall": 13.27,
+  "turn": 4.580651031868929,
   "why": "the swamp forest",
-  "id": "stilt-reed/9c5b4b68a2d4f24c"
+  "id": "stilt-reed/40b64b3acfc346c9"
  },
  {
   "kind": "mangrove tree",
@@ -8241,7 +8229,7 @@
   "tall": 13.44,
   "turn": 2.1554211179026885,
   "why": "the swamp forest",
-  "id": "stilt-reed/3f5f9174792cb685"
+  "id": "stilt-reed/9c5b4b68a2d4f24c"
  },
  {
   "kind": "tree",
@@ -8253,7 +8241,7 @@
   "tall": 18.54,
   "turn": 1.4668310310053376,
   "why": "the swamp forest",
-  "id": "stilt-reed/329c4cdd5297702b"
+  "id": "stilt-reed/3f5f9174792cb685"
  },
  {
   "kind": "tree",
@@ -8265,7 +8253,7 @@
   "tall": 18.74,
   "turn": 1.0447853362696518,
   "why": "the swamp forest",
-  "id": "stilt-reed/27469e41c1ba6dea"
+  "id": "stilt-reed/329c4cdd5297702b"
  },
  {
   "kind": "mangrove tree",
@@ -8277,7 +8265,7 @@
   "tall": 15.42,
   "turn": 2.336827703194537,
   "why": "the swamp forest",
-  "id": "stilt-reed/01708af071b99ed8"
+  "id": "stilt-reed/27469e41c1ba6dea"
  },
  {
   "kind": "tree",
@@ -8289,7 +8277,7 @@
   "tall": 18.86,
   "turn": 5.717079974887111,
   "why": "the swamp forest",
-  "id": "stilt-reed/95cc3174b09b0dc7"
+  "id": "stilt-reed/01708af071b99ed8"
  },
  {
   "kind": "tree",
@@ -8301,7 +8289,7 @@
   "tall": 16.41,
   "turn": 3.6891672857284807,
   "why": "the swamp forest",
-  "id": "stilt-reed/5c7d16e69ae211bc"
+  "id": "stilt-reed/95cc3174b09b0dc7"
  },
  {
   "kind": "tree",
@@ -8313,7 +8301,7 @@
   "tall": 21.94,
   "turn": 0.5714665433589168,
   "why": "the swamp forest",
-  "id": "stilt-reed/dc2597e430a25485"
+  "id": "stilt-reed/5c7d16e69ae211bc"
  },
  {
   "kind": "tree",
@@ -8325,7 +8313,7 @@
   "tall": 16.53,
   "turn": 4.618708917588094,
   "why": "the swamp forest",
-  "id": "stilt-reed/13569ada0a8bfaff"
+  "id": "stilt-reed/dc2597e430a25485"
  },
  {
   "kind": "tree",
@@ -8337,7 +8325,7 @@
   "tall": 21.53,
   "turn": 4.1159403824489385,
   "why": "the swamp forest",
-  "id": "stilt-reed/24717840dca2371d"
+  "id": "stilt-reed/13569ada0a8bfaff"
  },
  {
   "kind": "tree",
@@ -8349,7 +8337,7 @@
   "tall": 16.97,
   "turn": 5.642357967560326,
   "why": "the swamp forest",
-  "id": "stilt-reed/f81102cd0e99b642"
+  "id": "stilt-reed/24717840dca2371d"
  },
  {
   "kind": "tree",
@@ -8361,7 +8349,7 @@
   "tall": 14.21,
   "turn": 3.9931939297238963,
   "why": "the swamp forest",
-  "id": "stilt-reed/d44cd5b5a51e4fa4"
+  "id": "stilt-reed/f81102cd0e99b642"
  },
  {
   "kind": "slim",
@@ -8373,7 +8361,7 @@
   "tall": 11.75,
   "turn": 6.178727682507661,
   "why": "the swamp forest",
-  "id": "stilt-reed/8c9b7164dbb425d0"
+  "id": "stilt-reed/d44cd5b5a51e4fa4"
  },
  {
   "kind": "slim",
@@ -8385,7 +8373,7 @@
   "tall": 12.03,
   "turn": 5.507514616977482,
   "why": "the swamp forest",
-  "id": "stilt-reed/e0fd69252e2f8613"
+  "id": "stilt-reed/8c9b7164dbb425d0"
  },
  {
   "kind": "tree",
@@ -8397,7 +8385,7 @@
   "tall": 17.3,
   "turn": 2.2027448689645794,
   "why": "the swamp forest",
-  "id": "stilt-reed/48f579bd9ec32d19"
+  "id": "stilt-reed/e0fd69252e2f8613"
  },
  {
   "kind": "tallpalm",
@@ -8409,7 +8397,7 @@
   "tall": 13.03,
   "turn": 0.8220778925961291,
   "why": "the swamp forest",
-  "id": "stilt-reed/c1d00644e61ece61"
+  "id": "stilt-reed/48f579bd9ec32d19"
  },
  {
   "kind": "tree",
@@ -8421,7 +8409,7 @@
   "tall": 19.87,
   "turn": 2.235197312879888,
   "why": "the swamp forest",
-  "id": "stilt-reed/8ccb880db9f2186d"
+  "id": "stilt-reed/c1d00644e61ece61"
  },
  {
   "kind": "slim",
@@ -8433,7 +8421,7 @@
   "tall": 12.18,
   "turn": 1.750636832333351,
   "why": "the swamp forest",
-  "id": "stilt-reed/79e6f3205e08db32"
+  "id": "stilt-reed/8ccb880db9f2186d"
  },
  {
   "kind": "tree",
@@ -8445,7 +8433,7 @@
   "tall": 17.87,
   "turn": 1.494759538351376,
   "why": "the swamp forest",
-  "id": "stilt-reed/605199a5996abe2b"
+  "id": "stilt-reed/79e6f3205e08db32"
  },
  {
   "kind": "tree",
@@ -8457,7 +8445,7 @@
   "tall": 14.56,
   "turn": 2.6698942770023235,
   "why": "the swamp forest",
-  "id": "stilt-reed/793b2eb49fac2523"
+  "id": "stilt-reed/605199a5996abe2b"
  },
  {
   "kind": "slim",
@@ -8469,19 +8457,19 @@
   "tall": 11.52,
   "turn": 2.5699541170497975,
   "why": "the swamp forest",
-  "id": "stilt-reed/22b495115db820cd"
+  "id": "stilt-reed/793b2eb49fac2523"
  },
  {
   "kind": "tree",
   "at": [
-   141393.9,
-   157395.8,
-   109.3
+   140020.6,
+   156855.5,
+   102.8
   ],
-  "tall": 17.79,
-  "turn": 1.7846736232676919,
+  "tall": 13.89,
+  "turn": 0.12578673795966105,
   "why": "the swamp forest",
-  "id": "stilt-reed/53ef7fcb6901731a"
+  "id": "stilt-reed/22b495115db820cd"
  },
  {
   "kind": "slim",
@@ -8493,7 +8481,7 @@
   "tall": 16.68,
   "turn": 1.0445978553792485,
   "why": "the swamp forest",
-  "id": "stilt-reed/6c75365f93f6a0c4"
+  "id": "stilt-reed/53ef7fcb6901731a"
  },
  {
   "kind": "tree",
@@ -8505,7 +8493,7 @@
   "tall": 13.4,
   "turn": 3.7741229899138586,
   "why": "the swamp forest",
-  "id": "stilt-reed/c4f55a015f7f5ac6"
+  "id": "stilt-reed/6c75365f93f6a0c4"
  },
  {
   "kind": "tree",
@@ -8517,7 +8505,7 @@
   "tall": 17.87,
   "turn": 1.8967882406156515,
   "why": "the swamp forest",
-  "id": "stilt-reed/f286b92f26cc549b"
+  "id": "stilt-reed/c4f55a015f7f5ac6"
  },
  {
   "kind": "tree",
@@ -8529,7 +8517,7 @@
   "tall": 18.22,
   "turn": 1.4863652411435664,
   "why": "the swamp forest",
-  "id": "stilt-reed/0fd12fe438ac6d4a"
+  "id": "stilt-reed/f286b92f26cc549b"
  },
  {
   "kind": "slim",
@@ -8541,7 +8529,7 @@
   "tall": 10.81,
   "turn": 4.1662767226208866,
   "why": "the swamp forest",
-  "id": "stilt-reed/5a3d4922f8fa0f1e"
+  "id": "stilt-reed/0fd12fe438ac6d4a"
  },
  {
   "kind": "tree",
@@ -8553,7 +8541,7 @@
   "tall": 18.55,
   "turn": 1.5523002103628052,
   "why": "the swamp forest",
-  "id": "stilt-reed/07d6ddab4bec6b0c"
+  "id": "stilt-reed/5a3d4922f8fa0f1e"
  },
  {
   "kind": "tree",
@@ -8565,7 +8553,7 @@
   "tall": 15.5,
   "turn": 4.109768367525789,
   "why": "the swamp forest",
-  "id": "stilt-reed/3fe16d77f7ea103f"
+  "id": "stilt-reed/07d6ddab4bec6b0c"
  },
  {
   "kind": "slim",
@@ -8577,7 +8565,7 @@
   "tall": 14.78,
   "turn": 0.46668583650023504,
   "why": "the swamp forest",
-  "id": "stilt-reed/49dbc2fbde01e9db"
+  "id": "stilt-reed/3fe16d77f7ea103f"
  },
  {
   "kind": "tree",
@@ -8589,7 +8577,7 @@
   "tall": 14.04,
   "turn": 6.261108632889173,
   "why": "the swamp forest",
-  "id": "stilt-reed/6a3a4656662f4f85"
+  "id": "stilt-reed/49dbc2fbde01e9db"
  },
  {
   "kind": "mangrove tree",
@@ -8601,7 +8589,7 @@
   "tall": 15.36,
   "turn": 0.07274315009635744,
   "why": "the swamp forest",
-  "id": "stilt-reed/9ae17fe9be366b47"
+  "id": "stilt-reed/6a3a4656662f4f85"
  },
  {
   "kind": "tree",
@@ -8613,7 +8601,7 @@
   "tall": 18.55,
   "turn": 4.906130262652333,
   "why": "the swamp forest",
-  "id": "stilt-reed/54a411b71bbf933a"
+  "id": "stilt-reed/9ae17fe9be366b47"
  },
  {
   "kind": "tree",
@@ -8625,7 +8613,7 @@
   "tall": 16.79,
   "turn": 3.588805543753701,
   "why": "the swamp forest",
-  "id": "stilt-reed/11b80207bf9398de"
+  "id": "stilt-reed/54a411b71bbf933a"
  },
  {
   "kind": "slim",
@@ -8637,7 +8625,7 @@
   "tall": 15.19,
   "turn": 1.0353303628818575,
   "why": "the swamp forest",
-  "id": "stilt-reed/8585798cff7f185f"
+  "id": "stilt-reed/11b80207bf9398de"
  },
  {
   "kind": "slim",
@@ -8649,7 +8637,7 @@
   "tall": 14.38,
   "turn": 2.2729366405770506,
   "why": "the swamp forest",
-  "id": "stilt-reed/9edccd460ecf4803"
+  "id": "stilt-reed/8585798cff7f185f"
  },
  {
   "kind": "slim",
@@ -8661,7 +8649,7 @@
   "tall": 14.65,
   "turn": 6.164463783732463,
   "why": "the swamp forest",
-  "id": "stilt-reed/d12bfe4709349bae"
+  "id": "stilt-reed/9edccd460ecf4803"
  },
  {
   "kind": "tree",
@@ -8673,7 +8661,7 @@
   "tall": 15.68,
   "turn": 6.279016884573351,
   "why": "the swamp forest",
-  "id": "stilt-reed/22d322e6870081db"
+  "id": "stilt-reed/d12bfe4709349bae"
  },
  {
   "kind": "slim",
@@ -8685,7 +8673,7 @@
   "tall": 16.51,
   "turn": 5.597449920138893,
   "why": "the swamp forest",
-  "id": "stilt-reed/880c73b4f38e4e68"
+  "id": "stilt-reed/22d322e6870081db"
  },
  {
   "kind": "slim",
@@ -8697,7 +8685,7 @@
   "tall": 13.87,
   "turn": 3.837536919003475,
   "why": "the swamp forest",
-  "id": "stilt-reed/93528b725f032a72"
+  "id": "stilt-reed/880c73b4f38e4e68"
  },
  {
   "kind": "mangrove tree",
@@ -8709,7 +8697,7 @@
   "tall": 17.62,
   "turn": 2.620449400577525,
   "why": "the swamp forest",
-  "id": "stilt-reed/54bacf9bd009ea14"
+  "id": "stilt-reed/93528b725f032a72"
  },
  {
   "kind": "tallpalm",
@@ -8721,7 +8709,7 @@
   "tall": 12.15,
   "turn": 4.039466843741718,
   "why": "the swamp forest",
-  "id": "stilt-reed/a3d2d1513bfdc32d"
+  "id": "stilt-reed/54bacf9bd009ea14"
  },
  {
   "kind": "slim",
@@ -8733,7 +8721,7 @@
   "tall": 15.08,
   "turn": 5.3658938457309855,
   "why": "the swamp forest",
-  "id": "stilt-reed/4cab02f6ccc28a52"
+  "id": "stilt-reed/a3d2d1513bfdc32d"
  },
  {
   "kind": "tallpalm",
@@ -8745,7 +8733,7 @@
   "tall": 9.97,
   "turn": 3.0812006862770973,
   "why": "the swamp forest",
-  "id": "stilt-reed/4a8dd4b16c825461"
+  "id": "stilt-reed/4cab02f6ccc28a52"
  },
  {
   "kind": "tree",
@@ -8757,7 +8745,7 @@
   "tall": 21.39,
   "turn": 4.573182993708351,
   "why": "the swamp forest",
-  "id": "stilt-reed/8b8905358e0c6d6d"
+  "id": "stilt-reed/4a8dd4b16c825461"
  },
  {
   "kind": "tree",
@@ -8769,7 +8757,7 @@
   "tall": 21.91,
   "turn": 5.989378347159814,
   "why": "the swamp forest",
-  "id": "stilt-reed/116cc2c4d5556531"
+  "id": "stilt-reed/8b8905358e0c6d6d"
  },
  {
   "kind": "tree",
@@ -8781,7 +8769,7 @@
   "tall": 15.25,
   "turn": 4.915658899912867,
   "why": "the swamp forest",
-  "id": "stilt-reed/caf3309d7b0610b5"
+  "id": "stilt-reed/116cc2c4d5556531"
  },
  {
   "kind": "mangrove tree",
@@ -8793,7 +8781,7 @@
   "tall": 18.63,
   "turn": 3.5027844722757533,
   "why": "the swamp forest",
-  "id": "stilt-reed/0b66fa42f2762970"
+  "id": "stilt-reed/caf3309d7b0610b5"
  },
  {
   "kind": "tree",
@@ -8805,19 +8793,43 @@
   "tall": 14.8,
   "turn": 0.07449864766471084,
   "why": "the swamp forest",
+  "id": "stilt-reed/0b66fa42f2762970"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   140408.2,
+   157874.1,
+   129.1
+  ],
+  "tall": 20.11,
+  "turn": 5.07665107125238,
+  "why": "the swamp forest",
   "id": "stilt-reed/a04d1afcdbd5f504"
  },
  {
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
-   140255.4,
-   158594.4,
+   139503.6,
+   157740.0,
    137.2
   ],
-  "tall": 1.42,
-  "turn": 4.39755928384909,
+  "tall": 1.24,
+  "turn": 0.6303166175986643,
   "why": "where nobody treads",
   "id": "stilt-reed/bfc52e10017c0f20"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   138245.8,
+   158690.3,
+   137.2
+  ],
+  "tall": 1.4,
+  "turn": 1.0785391780896623,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a376cfb0a71d15bd"
  },
  {
   "kind": "palm",
@@ -8829,7 +8841,7 @@
   "tall": 2.27,
   "turn": 3.045292025446492,
   "why": "where nobody treads",
-  "id": "stilt-reed/a376cfb0a71d15bd"
+  "id": "stilt-reed/1a0b5d7fa6e4588f"
  },
  {
   "kind": "banana",
@@ -8841,7 +8853,7 @@
   "tall": 4.14,
   "turn": 5.515701226397337,
   "why": "where nobody treads",
-  "id": "stilt-reed/1a0b5d7fa6e4588f"
+  "id": "stilt-reed/37fb12c90b8d8242"
  },
  {
   "kind": "leafy",
@@ -8853,7 +8865,7 @@
   "tall": 1.75,
   "turn": 5.772551238304263,
   "why": "where nobody treads",
-  "id": "stilt-reed/37fb12c90b8d8242"
+  "id": "stilt-reed/f2df1695cf6a7fa9"
  },
  {
   "kind": "reed",
@@ -8865,7 +8877,7 @@
   "tall": 2.52,
   "turn": 2.2337695300523093,
   "why": "where nobody treads",
-  "id": "stilt-reed/f2df1695cf6a7fa9"
+  "id": "stilt-reed/118402491080038b"
  },
  {
   "kind": "shrub",
@@ -8877,7 +8889,7 @@
   "tall": 1.57,
   "turn": 4.462224210277438,
   "why": "where nobody treads",
-  "id": "stilt-reed/118402491080038b"
+  "id": "stilt-reed/f69362bd5feb867c"
  },
  {
   "kind": "banana",
@@ -8889,7 +8901,7 @@
   "tall": 2.43,
   "turn": 6.113990261269988,
   "why": "where nobody treads",
-  "id": "stilt-reed/f69362bd5feb867c"
+  "id": "stilt-reed/a75e6fce1a8f83f0"
  },
  {
   "kind": "palm",
@@ -8901,7 +8913,7 @@
   "tall": 2.66,
   "turn": 1.5082176909179745,
   "why": "where nobody treads",
-  "id": "stilt-reed/a75e6fce1a8f83f0"
+  "id": "stilt-reed/d78db273897a719a"
  },
  {
   "kind": "banana",
@@ -8913,7 +8925,7 @@
   "tall": 3.88,
   "turn": 1.0973021287125109,
   "why": "where nobody treads",
-  "id": "stilt-reed/d78db273897a719a"
+  "id": "stilt-reed/9eca189cb9bddd94"
  },
  {
   "kind": "reed",
@@ -8925,7 +8937,7 @@
   "tall": 2.54,
   "turn": 3.1720172926173604,
   "why": "where nobody treads",
-  "id": "stilt-reed/9eca189cb9bddd94"
+  "id": "stilt-reed/f7dc32de3c3e666b"
  },
  {
   "kind": "reed",
@@ -8937,7 +8949,7 @@
   "tall": 1.57,
   "turn": 1.907153154265289,
   "why": "where nobody treads",
-  "id": "stilt-reed/f7dc32de3c3e666b"
+  "id": "stilt-reed/3dcfa6f94cdcdc79"
  },
  {
   "kind": "fern",
@@ -8949,7 +8961,7 @@
   "tall": 1.24,
   "turn": 4.788275134426303,
   "why": "where nobody treads",
-  "id": "stilt-reed/3dcfa6f94cdcdc79"
+  "id": "stilt-reed/cc6e931eddf6f540"
  },
  {
   "kind": "fern",
@@ -8961,7 +8973,7 @@
   "tall": 1.17,
   "turn": 3.056277814955353,
   "why": "where nobody treads",
-  "id": "stilt-reed/cc6e931eddf6f540"
+  "id": "stilt-reed/6b30fd3b0f417dc1"
  },
  {
   "kind": "fern",
@@ -8973,7 +8985,7 @@
   "tall": 1.11,
   "turn": 3.2536440159840065,
   "why": "where nobody treads",
-  "id": "stilt-reed/6b30fd3b0f417dc1"
+  "id": "stilt-reed/909e2230ceed45f9"
  },
  {
   "kind": "shrub",
@@ -8985,7 +8997,7 @@
   "tall": 1.32,
   "turn": 2.6131141095136536,
   "why": "where nobody treads",
-  "id": "stilt-reed/909e2230ceed45f9"
+  "id": "stilt-reed/1ae3d4a4582956e2"
  },
  {
   "kind": "leafy",
@@ -8997,7 +9009,7 @@
   "tall": 1.7,
   "turn": 5.0791052597207464,
   "why": "where nobody treads",
-  "id": "stilt-reed/1ae3d4a4582956e2"
+  "id": "stilt-reed/b87b9c2680b640e9"
  },
  {
   "kind": "leafy",
@@ -9009,7 +9021,7 @@
   "tall": 1.26,
   "turn": 3.4057373485454434,
   "why": "where nobody treads",
-  "id": "stilt-reed/b87b9c2680b640e9"
+  "id": "stilt-reed/e0e8c8d613227f42"
  },
  {
   "kind": "palm",
@@ -9021,7 +9033,7 @@
   "tall": 2.7,
   "turn": 1.9525185202519881,
   "why": "where nobody treads",
-  "id": "stilt-reed/e0e8c8d613227f42"
+  "id": "stilt-reed/c71b803307ed155a"
  },
  {
   "kind": "palm",
@@ -9033,7 +9045,7 @@
   "tall": 1.69,
   "turn": 0.9978853581812417,
   "why": "where nobody treads",
-  "id": "stilt-reed/c71b803307ed155a"
+  "id": "stilt-reed/36f21f3bce79ce00"
  },
  {
   "kind": "banana",
@@ -9045,7 +9057,7 @@
   "tall": 4.02,
   "turn": 5.144715873423516,
   "why": "where nobody treads",
-  "id": "stilt-reed/36f21f3bce79ce00"
+  "id": "stilt-reed/fcc8790d39aa386d"
  },
  {
   "kind": "fern",
@@ -9057,7 +9069,7 @@
   "tall": 1.22,
   "turn": 2.627379934567816,
   "why": "where nobody treads",
-  "id": "stilt-reed/fcc8790d39aa386d"
+  "id": "stilt-reed/14162343559e2061"
  },
  {
   "kind": "reed",
@@ -9069,7 +9081,7 @@
   "tall": 2.45,
   "turn": 4.879682970314987,
   "why": "where nobody treads",
-  "id": "stilt-reed/14162343559e2061"
+  "id": "stilt-reed/d6404e56508741d5"
  },
  {
   "kind": "shrub",
@@ -9081,7 +9093,7 @@
   "tall": 1.39,
   "turn": 5.295676875407309,
   "why": "where nobody treads",
-  "id": "stilt-reed/d6404e56508741d5"
+  "id": "stilt-reed/90a20c4e42edb59c"
  },
  {
   "kind": "fern",
@@ -9093,7 +9105,7 @@
   "tall": 0.99,
   "turn": 5.799320675418415,
   "why": "where nobody treads",
-  "id": "stilt-reed/90a20c4e42edb59c"
+  "id": "stilt-reed/826332f8b77dde4e"
  },
  {
   "kind": "banana",
@@ -9105,7 +9117,7 @@
   "tall": 3.02,
   "turn": 4.818156919038051,
   "why": "where nobody treads",
-  "id": "stilt-reed/826332f8b77dde4e"
+  "id": "stilt-reed/e28a91cfb89f6a41"
  },
  {
   "kind": "shrub",
@@ -9117,7 +9129,7 @@
   "tall": 1.37,
   "turn": 1.2128024912322515,
   "why": "where nobody treads",
-  "id": "stilt-reed/e28a91cfb89f6a41"
+  "id": "stilt-reed/e441beb62d7296f3"
  },
  {
   "kind": "leafy",
@@ -9129,7 +9141,7 @@
   "tall": 1.69,
   "turn": 5.6188750457512935,
   "why": "where nobody treads",
-  "id": "stilt-reed/e441beb62d7296f3"
+  "id": "stilt-reed/f208fe807f5f64ca"
  },
  {
   "kind": "leafy",
@@ -9141,7 +9153,7 @@
   "tall": 1.39,
   "turn": 3.839911269777506,
   "why": "where nobody treads",
-  "id": "stilt-reed/f208fe807f5f64ca"
+  "id": "stilt-reed/9da7dd5edabce3a4"
  },
  {
   "kind": "banana",
@@ -9153,7 +9165,7 @@
   "tall": 3.86,
   "turn": 3.1674672197274014,
   "why": "where nobody treads",
-  "id": "stilt-reed/9da7dd5edabce3a4"
+  "id": "stilt-reed/1c0e2fc1f090d7e0"
  },
  {
   "kind": "palm",
@@ -9165,7 +9177,7 @@
   "tall": 2.29,
   "turn": 5.7665681219202956,
   "why": "where nobody treads",
-  "id": "stilt-reed/1c0e2fc1f090d7e0"
+  "id": "stilt-reed/fcc9fe2adb2c2ad5"
  },
  {
   "kind": "reed",
@@ -9177,7 +9189,7 @@
   "tall": 1.62,
   "turn": 3.0264048133053616,
   "why": "where nobody treads",
-  "id": "stilt-reed/fcc9fe2adb2c2ad5"
+  "id": "stilt-reed/f06c35fe05b28e51"
  },
  {
   "kind": "palm",
@@ -9189,7 +9201,7 @@
   "tall": 2.71,
   "turn": 0.4664703030075486,
   "why": "where nobody treads",
-  "id": "stilt-reed/f06c35fe05b28e51"
+  "id": "stilt-reed/87a398799fd25c76"
  },
  {
   "kind": "fern",
@@ -9201,7 +9213,7 @@
   "tall": 0.77,
   "turn": 5.24774385197507,
   "why": "where nobody treads",
-  "id": "stilt-reed/87a398799fd25c76"
+  "id": "stilt-reed/730bd53b2fde67cf"
  },
  {
   "kind": "banana",
@@ -9213,7 +9225,7 @@
   "tall": 2.5,
   "turn": 2.5766054683779736,
   "why": "where nobody treads",
-  "id": "stilt-reed/730bd53b2fde67cf"
+  "id": "stilt-reed/ae0039fd435d9b1f"
  },
  {
   "kind": "leafy",
@@ -9225,7 +9237,7 @@
   "tall": 1.47,
   "turn": 1.3405037547273033,
   "why": "where nobody treads",
-  "id": "stilt-reed/ae0039fd435d9b1f"
+  "id": "stilt-reed/1df2feb385d22a14"
  },
  {
   "kind": "reed",
@@ -9237,7 +9249,7 @@
   "tall": 1.61,
   "turn": 6.273924837532424,
   "why": "where nobody treads",
-  "id": "stilt-reed/1df2feb385d22a14"
+  "id": "stilt-reed/eabbaa228c8c523c"
  },
  {
   "kind": "reed",
@@ -9249,7 +9261,7 @@
   "tall": 1.91,
   "turn": 2.6006149112307106,
   "why": "where nobody treads",
-  "id": "stilt-reed/eabbaa228c8c523c"
+  "id": "stilt-reed/072d73c1540fbf3f"
  },
  {
   "kind": "fern",
@@ -9261,7 +9273,7 @@
   "tall": 1.01,
   "turn": 3.7342192726336108,
   "why": "where nobody treads",
-  "id": "stilt-reed/072d73c1540fbf3f"
+  "id": "stilt-reed/4a0e8d4034bbad52"
  },
  {
   "kind": "shrub",
@@ -9273,7 +9285,7 @@
   "tall": 1.38,
   "turn": 1.7347602926457921,
   "why": "where nobody treads",
-  "id": "stilt-reed/4a0e8d4034bbad52"
+  "id": "stilt-reed/f4289f917834894a"
  },
  {
   "kind": "fern",
@@ -9285,7 +9297,7 @@
   "tall": 1.19,
   "turn": 3.8151654463566693,
   "why": "where nobody treads",
-  "id": "stilt-reed/f4289f917834894a"
+  "id": "stilt-reed/554a767b304c9914"
  },
  {
   "kind": "banana",
@@ -9297,7 +9309,7 @@
   "tall": 3.35,
   "turn": 0.2598504818185124,
   "why": "where nobody treads",
-  "id": "stilt-reed/554a767b304c9914"
+  "id": "stilt-reed/09e5411806064c72"
  },
  {
   "kind": "reed",
@@ -9309,7 +9321,7 @@
   "tall": 1.97,
   "turn": 4.869192149733489,
   "why": "where nobody treads",
-  "id": "stilt-reed/09e5411806064c72"
+  "id": "stilt-reed/76e6db980db7c1ae"
  },
  {
   "kind": "banana",
@@ -9321,7 +9333,7 @@
   "tall": 3.2,
   "turn": 6.085082176197278,
   "why": "where nobody treads",
-  "id": "stilt-reed/76e6db980db7c1ae"
+  "id": "stilt-reed/b937078d988b3f1a"
  },
  {
   "kind": "shrub",
@@ -9333,7 +9345,7 @@
   "tall": 1.94,
   "turn": 1.5474936053094333,
   "why": "where nobody treads",
-  "id": "stilt-reed/b937078d988b3f1a"
+  "id": "stilt-reed/77b0b028560d26b2"
  },
  {
   "kind": "palm",
@@ -9345,7 +9357,7 @@
   "tall": 2.2,
   "turn": 2.9687379764777835,
   "why": "where nobody treads",
-  "id": "stilt-reed/77b0b028560d26b2"
+  "id": "stilt-reed/699b6e047ae68b75"
  },
  {
   "kind": "leafy",
@@ -9357,7 +9369,7 @@
   "tall": 1.43,
   "turn": 0.593814248726349,
   "why": "where nobody treads",
-  "id": "stilt-reed/699b6e047ae68b75"
+  "id": "stilt-reed/dff067b8e350a3ca"
  },
  {
   "kind": "fern",
@@ -9369,7 +9381,7 @@
   "tall": 1.25,
   "turn": 4.690129989004848,
   "why": "where nobody treads",
-  "id": "stilt-reed/dff067b8e350a3ca"
+  "id": "stilt-reed/e6ab1079063f7450"
  },
  {
   "kind": "leafy",
@@ -9381,7 +9393,7 @@
   "tall": 1.15,
   "turn": 2.2704647218465865,
   "why": "where nobody treads",
-  "id": "stilt-reed/e6ab1079063f7450"
+  "id": "stilt-reed/06687593ab34eb9c"
  },
  {
   "kind": "banana",
@@ -9393,7 +9405,7 @@
   "tall": 3.85,
   "turn": 3.8556359507692544,
   "why": "where nobody treads",
-  "id": "stilt-reed/06687593ab34eb9c"
+  "id": "stilt-reed/f5245a1325e5e2aa"
  },
  {
   "kind": "fern",
@@ -9405,7 +9417,7 @@
   "tall": 0.73,
   "turn": 0.7970092569950509,
   "why": "where nobody treads",
-  "id": "stilt-reed/f5245a1325e5e2aa"
+  "id": "stilt-reed/537fef96a53a6642"
  },
  {
   "kind": "shrub",
@@ -9417,7 +9429,7 @@
   "tall": 1.54,
   "turn": 3.798253863497865,
   "why": "where nobody treads",
-  "id": "stilt-reed/537fef96a53a6642"
+  "id": "stilt-reed/7b7461cb336bf17c"
  },
  {
   "kind": "leafy",
@@ -9429,7 +9441,7 @@
   "tall": 1.66,
   "turn": 3.6998980138709503,
   "why": "where nobody treads",
-  "id": "stilt-reed/7b7461cb336bf17c"
+  "id": "stilt-reed/76b1db40d42be5b7"
  },
  {
   "kind": "fern",
@@ -9441,7 +9453,7 @@
   "tall": 1.03,
   "turn": 4.303174636694412,
   "why": "where nobody treads",
-  "id": "stilt-reed/76b1db40d42be5b7"
+  "id": "stilt-reed/eb89d5dde4387ff5"
  },
  {
   "kind": "banana",
@@ -9453,7 +9465,7 @@
   "tall": 2.53,
   "turn": 1.4499357120381662,
   "why": "where nobody treads",
-  "id": "stilt-reed/eb89d5dde4387ff5"
+  "id": "stilt-reed/b81c091298b820aa"
  },
  {
   "kind": "reed",
@@ -9465,7 +9477,7 @@
   "tall": 1.7,
   "turn": 0.7509293192873702,
   "why": "where nobody treads",
-  "id": "stilt-reed/b81c091298b820aa"
+  "id": "stilt-reed/e33f1d0c237d1f08"
  },
  {
   "kind": "leafy",
@@ -9477,7 +9489,7 @@
   "tall": 1.38,
   "turn": 2.4877729820360455,
   "why": "where nobody treads",
-  "id": "stilt-reed/e33f1d0c237d1f08"
+  "id": "stilt-reed/56350b5d31a2948b"
  },
  {
   "kind": "palm",
@@ -9489,7 +9501,7 @@
   "tall": 2.15,
   "turn": 5.210933701220394,
   "why": "where nobody treads",
-  "id": "stilt-reed/56350b5d31a2948b"
+  "id": "stilt-reed/56a4f0db7c7286a3"
  },
  {
   "kind": "banana",
@@ -9501,7 +9513,7 @@
   "tall": 4.15,
   "turn": 0.48716361334860797,
   "why": "where nobody treads",
-  "id": "stilt-reed/56a4f0db7c7286a3"
+  "id": "stilt-reed/ccc49fc190b79ba9"
  },
  {
   "kind": "palm",
@@ -9513,7 +9525,7 @@
   "tall": 1.82,
   "turn": 1.271076501617834,
   "why": "where nobody treads",
-  "id": "stilt-reed/ccc49fc190b79ba9"
+  "id": "stilt-reed/d3883e53719d74ff"
  },
  {
   "kind": "fern",
@@ -9525,7 +9537,7 @@
   "tall": 0.71,
   "turn": 5.578333296412201,
   "why": "where nobody treads",
-  "id": "stilt-reed/d3883e53719d74ff"
+  "id": "stilt-reed/722498bccb254cb4"
  },
  {
   "kind": "leafy",
@@ -9537,7 +9549,7 @@
   "tall": 1.26,
   "turn": 4.274254014811405,
   "why": "where nobody treads",
-  "id": "stilt-reed/722498bccb254cb4"
+  "id": "stilt-reed/2b09d8a3d89ea8c1"
  },
  {
   "kind": "leafy",
@@ -9549,7 +9561,7 @@
   "tall": 1.04,
   "turn": 0.6126895039226812,
   "why": "where nobody treads",
-  "id": "stilt-reed/2b09d8a3d89ea8c1"
+  "id": "stilt-reed/a24589d8684e9040"
  },
  {
   "kind": "fern",
@@ -9561,7 +9573,7 @@
   "tall": 1.0,
   "turn": 5.785454737729709,
   "why": "where nobody treads",
-  "id": "stilt-reed/a24589d8684e9040"
+  "id": "stilt-reed/f34ed743714eeb20"
  },
  {
   "kind": "leafy",
@@ -9573,7 +9585,7 @@
   "tall": 1.53,
   "turn": 5.768540536483492,
   "why": "where nobody treads",
-  "id": "stilt-reed/f34ed743714eeb20"
+  "id": "stilt-reed/f55c868616f37cb3"
  },
  {
   "kind": "banana",
@@ -9585,7 +9597,7 @@
   "tall": 2.59,
   "turn": 5.853726007601921,
   "why": "where nobody treads",
-  "id": "stilt-reed/f55c868616f37cb3"
+  "id": "stilt-reed/903c34d6f68bbbc1"
  },
  {
   "kind": "leafy",
@@ -9597,7 +9609,7 @@
   "tall": 1.75,
   "turn": 2.5468825043192784,
   "why": "where nobody treads",
-  "id": "stilt-reed/903c34d6f68bbbc1"
+  "id": "stilt-reed/b255405d5ea4a1b6"
  },
  {
   "kind": "banana",
@@ -9609,7 +9621,7 @@
   "tall": 3.25,
   "turn": 5.8777167907863905,
   "why": "where nobody treads",
-  "id": "stilt-reed/b255405d5ea4a1b6"
+  "id": "stilt-reed/df8431625c12de07"
  },
  {
   "kind": "fern",
@@ -9621,7 +9633,7 @@
   "tall": 0.81,
   "turn": 6.123000901658815,
   "why": "where nobody treads",
-  "id": "stilt-reed/df8431625c12de07"
+  "id": "stilt-reed/733ac985a5ea9ad0"
  },
  {
   "kind": "shrub",
@@ -9633,7 +9645,7 @@
   "tall": 1.39,
   "turn": 5.873160830929002,
   "why": "where nobody treads",
-  "id": "stilt-reed/733ac985a5ea9ad0"
+  "id": "stilt-reed/50d7217f5aed83d4"
  },
  {
   "kind": "banana",
@@ -9645,7 +9657,7 @@
   "tall": 3.05,
   "turn": 1.5466264875468074,
   "why": "where nobody treads",
-  "id": "stilt-reed/50d7217f5aed83d4"
+  "id": "stilt-reed/7f2c443d3b973255"
  },
  {
   "kind": "palm",
@@ -9657,7 +9669,7 @@
   "tall": 2.1,
   "turn": 5.116492901160772,
   "why": "where nobody treads",
-  "id": "stilt-reed/7f2c443d3b973255"
+  "id": "stilt-reed/01a2a9cffdf35865"
  },
  {
   "kind": "fern",
@@ -9669,7 +9681,7 @@
   "tall": 1.22,
   "turn": 3.089454999154385,
   "why": "where nobody treads",
-  "id": "stilt-reed/01a2a9cffdf35865"
+  "id": "stilt-reed/966f2f1821ffd878"
  },
  {
   "kind": "palm",
@@ -9681,7 +9693,7 @@
   "tall": 1.63,
   "turn": 4.8858441725931145,
   "why": "where nobody treads",
-  "id": "stilt-reed/966f2f1821ffd878"
+  "id": "stilt-reed/b187d5290de61f57"
  },
  {
   "kind": "palm",
@@ -9693,7 +9705,7 @@
   "tall": 2.76,
   "turn": 0.4747022286428676,
   "why": "where nobody treads",
-  "id": "stilt-reed/b187d5290de61f57"
+  "id": "stilt-reed/371d5553fe7c93fa"
  },
  {
   "kind": "leafy",
@@ -9705,7 +9717,7 @@
   "tall": 0.91,
   "turn": 5.268820648823285,
   "why": "where nobody treads",
-  "id": "stilt-reed/371d5553fe7c93fa"
+  "id": "stilt-reed/e3f47422f30715c2"
  },
  {
   "kind": "palm",
@@ -9717,7 +9729,7 @@
   "tall": 2.59,
   "turn": 4.012648307735548,
   "why": "where nobody treads",
-  "id": "stilt-reed/e3f47422f30715c2"
+  "id": "stilt-reed/f7a263cbd026a50f"
  },
  {
   "kind": "reed",
@@ -9729,7 +9741,7 @@
   "tall": 1.99,
   "turn": 3.5130443573066064,
   "why": "where nobody treads",
-  "id": "stilt-reed/f7a263cbd026a50f"
+  "id": "stilt-reed/b9530173f1c98b79"
  },
  {
   "kind": "leafy",
@@ -9741,7 +9753,7 @@
   "tall": 0.9,
   "turn": 4.113732583984581,
   "why": "where nobody treads",
-  "id": "stilt-reed/b9530173f1c98b79"
+  "id": "stilt-reed/5705ec1bbd1497cb"
  },
  {
   "kind": "leafy",
@@ -9753,7 +9765,7 @@
   "tall": 1.51,
   "turn": 2.7330453730443183,
   "why": "where nobody treads",
-  "id": "stilt-reed/5705ec1bbd1497cb"
+  "id": "stilt-reed/c25b1613fb167a2e"
  },
  {
   "kind": "leafy",
@@ -9765,7 +9777,7 @@
   "tall": 1.57,
   "turn": 0.5518399677176362,
   "why": "where nobody treads",
-  "id": "stilt-reed/c25b1613fb167a2e"
+  "id": "stilt-reed/bedd3fb63272783c"
  },
  {
   "kind": "banana",
@@ -9777,7 +9789,7 @@
   "tall": 3.19,
   "turn": 3.182720765323232,
   "why": "where nobody treads",
-  "id": "stilt-reed/bedd3fb63272783c"
+  "id": "stilt-reed/d41b6ea2a39a59ee"
  },
  {
   "kind": "palm",
@@ -9789,7 +9801,7 @@
   "tall": 1.8,
   "turn": 1.5829622664986602,
   "why": "where nobody treads",
-  "id": "stilt-reed/d41b6ea2a39a59ee"
+  "id": "stilt-reed/ebf37b9bfa56c152"
  },
  {
   "kind": "leafy",
@@ -9801,7 +9813,7 @@
   "tall": 1.31,
   "turn": 3.3498551188015653,
   "why": "where nobody treads",
-  "id": "stilt-reed/ebf37b9bfa56c152"
+  "id": "stilt-reed/16c926f0861c19e1"
  },
  {
   "kind": "leafy",
@@ -9813,7 +9825,7 @@
   "tall": 1.67,
   "turn": 3.433533362238568,
   "why": "where nobody treads",
-  "id": "stilt-reed/16c926f0861c19e1"
+  "id": "stilt-reed/3401b0d0bf27a6fe"
  },
  {
   "kind": "fern",
@@ -9825,7 +9837,7 @@
   "tall": 1.26,
   "turn": 2.1946500176386325,
   "why": "where nobody treads",
-  "id": "stilt-reed/3401b0d0bf27a6fe"
+  "id": "stilt-reed/71665aa58d376558"
  },
  {
   "kind": "shrub",
@@ -9837,7 +9849,7 @@
   "tall": 2.4,
   "turn": 6.210868843467357,
   "why": "where nobody treads",
-  "id": "stilt-reed/71665aa58d376558"
+  "id": "stilt-reed/d6c4212a416c54c8"
  },
  {
   "kind": "palm",
@@ -9849,7 +9861,7 @@
   "tall": 1.73,
   "turn": 5.957088282068018,
   "why": "where nobody treads",
-  "id": "stilt-reed/d6c4212a416c54c8"
+  "id": "stilt-reed/c018847432c922f2"
  },
  {
   "kind": "shrub",
@@ -9861,7 +9873,7 @@
   "tall": 2.2,
   "turn": 3.3665540602870054,
   "why": "where nobody treads",
-  "id": "stilt-reed/c018847432c922f2"
+  "id": "stilt-reed/d1904c706b5efa11"
  },
  {
   "kind": "shrub",
@@ -9873,7 +9885,7 @@
   "tall": 2.07,
   "turn": 4.2643652403451275,
   "why": "where nobody treads",
-  "id": "stilt-reed/d1904c706b5efa11"
+  "id": "stilt-reed/3e95fc598c195be4"
  },
  {
   "kind": "reed",
@@ -9885,7 +9897,7 @@
   "tall": 1.53,
   "turn": 3.8114458462144736,
   "why": "where nobody treads",
-  "id": "stilt-reed/3e95fc598c195be4"
+  "id": "stilt-reed/07328d37f2827a66"
  },
  {
   "kind": "banana",
@@ -9897,7 +9909,7 @@
   "tall": 2.66,
   "turn": 1.2429832139643684,
   "why": "where nobody treads",
-  "id": "stilt-reed/07328d37f2827a66"
+  "id": "stilt-reed/bf88e641b9650f0c"
  },
  {
   "kind": "fern",
@@ -9909,7 +9921,7 @@
   "tall": 1.32,
   "turn": 4.917600679218548,
   "why": "where nobody treads",
-  "id": "stilt-reed/bf88e641b9650f0c"
+  "id": "stilt-reed/c36eea6650cf62f6"
  },
  {
   "kind": "leafy",
@@ -9921,7 +9933,7 @@
   "tall": 1.76,
   "turn": 4.700876886981835,
   "why": "where nobody treads",
-  "id": "stilt-reed/c36eea6650cf62f6"
+  "id": "stilt-reed/6807ce5193208d89"
  },
  {
   "kind": "shrub",
@@ -9933,7 +9945,7 @@
   "tall": 1.94,
   "turn": 4.65561821495438,
   "why": "where nobody treads",
-  "id": "stilt-reed/6807ce5193208d89"
+  "id": "stilt-reed/b77219f4315bcef2"
  },
  {
   "kind": "fern",
@@ -9945,31 +9957,31 @@
   "tall": 1.36,
   "turn": 0.6666140672511875,
   "why": "where nobody treads",
-  "id": "stilt-reed/b77219f4315bcef2"
- },
- {
-  "kind": "fern",
-  "at": [
-   136760.3,
-   157123.7,
-   137.2
-  ],
-  "tall": 0.94,
-  "turn": 1.174179036669419,
-  "why": "where nobody treads",
   "id": "stilt-reed/08fd93386e8f6328"
  },
  {
   "kind": "leafy",
   "at": [
-   140199.1,
-   156065.6,
-   34.3
+   140252.8,
+   158556.5,
+   137.2
   ],
-  "tall": 1.09,
-  "turn": 2.0633473373323543,
+  "tall": 1.23,
+  "turn": 4.519834062091398,
   "why": "where nobody treads",
   "id": "stilt-reed/6fe52e792360ebe0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   140426.8,
+   157000.8,
+   120.6
+  ],
+  "tall": 1.18,
+  "turn": 4.825107119483653,
+  "why": "where nobody treads",
+  "id": "stilt-reed/cb2220af003555e2"
  },
  {
   "kind": "fern",
@@ -9981,7 +9993,7 @@
   "tall": 0.9,
   "turn": 2.261020134721447,
   "why": "where nobody treads",
-  "id": "stilt-reed/cb2220af003555e2"
+  "id": "stilt-reed/40f78694f63a8e0a"
  },
  {
   "kind": "fern",
@@ -9993,7 +10005,7 @@
   "tall": 1.15,
   "turn": 5.9572752604088866,
   "why": "where nobody treads",
-  "id": "stilt-reed/40f78694f63a8e0a"
+  "id": "stilt-reed/2c7042ba70c9fdb4"
  },
  {
   "kind": "leafy",
@@ -10005,7 +10017,7 @@
   "tall": 1.82,
   "turn": 0.9682875994401554,
   "why": "where nobody treads",
-  "id": "stilt-reed/2c7042ba70c9fdb4"
+  "id": "stilt-reed/ffdcf9555ceab211"
  },
  {
   "kind": "reed",
@@ -10017,7 +10029,7 @@
   "tall": 1.59,
   "turn": 1.0448661289263774,
   "why": "where nobody treads",
-  "id": "stilt-reed/ffdcf9555ceab211"
+  "id": "stilt-reed/522152db0b28ff0c"
  },
  {
   "kind": "palm",
@@ -10029,7 +10041,7 @@
   "tall": 1.64,
   "turn": 1.1430990496516413,
   "why": "where nobody treads",
-  "id": "stilt-reed/522152db0b28ff0c"
+  "id": "stilt-reed/d831aa2dc97ac4c9"
  },
  {
   "kind": "reed",
@@ -10041,7 +10053,7 @@
   "tall": 2.28,
   "turn": 0.20124709147228423,
   "why": "where nobody treads",
-  "id": "stilt-reed/d831aa2dc97ac4c9"
+  "id": "stilt-reed/ea48e2a9fd8bc62f"
  },
  {
   "kind": "shrub",
@@ -10053,7 +10065,7 @@
   "tall": 1.92,
   "turn": 5.7247792055736975,
   "why": "where nobody treads",
-  "id": "stilt-reed/ea48e2a9fd8bc62f"
+  "id": "stilt-reed/b1e80078f4f76b77"
  },
  {
   "kind": "shrub",
@@ -10065,7 +10077,7 @@
   "tall": 1.66,
   "turn": 5.3262944830490415,
   "why": "where nobody treads",
-  "id": "stilt-reed/b1e80078f4f76b77"
+  "id": "stilt-reed/3c0e3d70d8d0c6c6"
  },
  {
   "kind": "leafy",
@@ -10077,7 +10089,7 @@
   "tall": 1.23,
   "turn": 2.0837727563073822,
   "why": "where nobody treads",
-  "id": "stilt-reed/3c0e3d70d8d0c6c6"
+  "id": "stilt-reed/07bc8bd0d4e770e4"
  },
  {
   "kind": "fern",
@@ -10089,7 +10101,7 @@
   "tall": 1.01,
   "turn": 2.880530755501792,
   "why": "where nobody treads",
-  "id": "stilt-reed/07bc8bd0d4e770e4"
+  "id": "stilt-reed/ed73133f428ab067"
  },
  {
   "kind": "leafy",
@@ -10101,7 +10113,7 @@
   "tall": 1.3,
   "turn": 3.667213578763856,
   "why": "where nobody treads",
-  "id": "stilt-reed/ed73133f428ab067"
+  "id": "stilt-reed/1e265f11220b852a"
  },
  {
   "kind": "banana",
@@ -10113,7 +10125,7 @@
   "tall": 2.91,
   "turn": 3.689400979669582,
   "why": "where nobody treads",
-  "id": "stilt-reed/1e265f11220b852a"
+  "id": "stilt-reed/ee8295e42911318f"
  },
  {
   "kind": "shrub",
@@ -10125,7 +10137,7 @@
   "tall": 1.4,
   "turn": 5.125015385013298,
   "why": "where nobody treads",
-  "id": "stilt-reed/ee8295e42911318f"
+  "id": "stilt-reed/ff7771391da703a7"
  },
  {
   "kind": "shrub",
@@ -10137,7 +10149,7 @@
   "tall": 1.98,
   "turn": 4.822036819818872,
   "why": "where nobody treads",
-  "id": "stilt-reed/ff7771391da703a7"
+  "id": "stilt-reed/01c6be1d3fdfc677"
  },
  {
   "kind": "banana",
@@ -10149,7 +10161,7 @@
   "tall": 4.06,
   "turn": 6.254288944478015,
   "why": "where nobody treads",
-  "id": "stilt-reed/01c6be1d3fdfc677"
+  "id": "stilt-reed/8e64714277a98cc5"
  },
  {
   "kind": "reed",
@@ -10161,7 +10173,7 @@
   "tall": 2.56,
   "turn": 5.840399698488989,
   "why": "where nobody treads",
-  "id": "stilt-reed/8e64714277a98cc5"
+  "id": "stilt-reed/997e99d9a72c824f"
  },
  {
   "kind": "banana",
@@ -10173,7 +10185,7 @@
   "tall": 3.76,
   "turn": 5.571392486332053,
   "why": "where nobody treads",
-  "id": "stilt-reed/997e99d9a72c824f"
+  "id": "stilt-reed/c288d804613b5501"
  },
  {
   "kind": "leafy",
@@ -10185,7 +10197,7 @@
   "tall": 1.03,
   "turn": 3.54116751299387,
   "why": "where nobody treads",
-  "id": "stilt-reed/c288d804613b5501"
+  "id": "stilt-reed/94785693c93ab69a"
  },
  {
   "kind": "banana",
@@ -10197,7 +10209,7 @@
   "tall": 3.98,
   "turn": 4.509944149793922,
   "why": "where nobody treads",
-  "id": "stilt-reed/94785693c93ab69a"
+  "id": "stilt-reed/26778055761583cd"
  },
  {
   "kind": "fern",
@@ -10209,7 +10221,7 @@
   "tall": 0.85,
   "turn": 2.2277704906307774,
   "why": "where nobody treads",
-  "id": "stilt-reed/26778055761583cd"
+  "id": "stilt-reed/0e4540fd88857327"
  },
  {
   "kind": "fern",
@@ -10221,7 +10233,7 @@
   "tall": 0.97,
   "turn": 3.154197944007713,
   "why": "where nobody treads",
-  "id": "stilt-reed/0e4540fd88857327"
+  "id": "stilt-reed/ecbb537af0153de3"
  },
  {
   "kind": "reed",
@@ -10233,7 +10245,7 @@
   "tall": 1.63,
   "turn": 0.5949620775528848,
   "why": "where nobody treads",
-  "id": "stilt-reed/ecbb537af0153de3"
+  "id": "stilt-reed/d7542e41a8ea60e2"
  },
  {
   "kind": "leafy",
@@ -10245,7 +10257,7 @@
   "tall": 1.8,
   "turn": 6.18958556991046,
   "why": "where nobody treads",
-  "id": "stilt-reed/d7542e41a8ea60e2"
+  "id": "stilt-reed/53cbfeb565f6e6f2"
  },
  {
   "kind": "palm",
@@ -10257,7 +10269,7 @@
   "tall": 2.26,
   "turn": 6.196308249191527,
   "why": "where nobody treads",
-  "id": "stilt-reed/53cbfeb565f6e6f2"
+  "id": "stilt-reed/fa3ffa9b05d3c9ac"
  },
  {
   "kind": "reed",
@@ -10269,7 +10281,7 @@
   "tall": 2.39,
   "turn": 1.704998748372285,
   "why": "where nobody treads",
-  "id": "stilt-reed/fa3ffa9b05d3c9ac"
+  "id": "stilt-reed/64c3cf53256b3fa9"
  },
  {
   "kind": "banana",
@@ -10281,7 +10293,7 @@
   "tall": 2.91,
   "turn": 2.825552512281679,
   "why": "where nobody treads",
-  "id": "stilt-reed/64c3cf53256b3fa9"
+  "id": "stilt-reed/22a84e48fa5f1056"
  },
  {
   "kind": "fern",
@@ -10293,7 +10305,7 @@
   "tall": 1.36,
   "turn": 0.3321316848600713,
   "why": "where nobody treads",
-  "id": "stilt-reed/22a84e48fa5f1056"
+  "id": "stilt-reed/98c3688866bb63f9"
  },
  {
   "kind": "palm",
@@ -10305,7 +10317,7 @@
   "tall": 1.89,
   "turn": 4.194942242106671,
   "why": "where nobody treads",
-  "id": "stilt-reed/98c3688866bb63f9"
+  "id": "stilt-reed/8237d672270caad9"
  },
  {
   "kind": "fern",
@@ -10317,7 +10329,7 @@
   "tall": 1.17,
   "turn": 5.898564085986594,
   "why": "where nobody treads",
-  "id": "stilt-reed/8237d672270caad9"
+  "id": "stilt-reed/b233600b96e34485"
  },
  {
   "kind": "fern",
@@ -10329,7 +10341,7 @@
   "tall": 1.04,
   "turn": 1.4423675588983402,
   "why": "where nobody treads",
-  "id": "stilt-reed/b233600b96e34485"
+  "id": "stilt-reed/fac8025619315b04"
  },
  {
   "kind": "palm",
@@ -10341,7 +10353,7 @@
   "tall": 1.78,
   "turn": 1.5004871894472966,
   "why": "where nobody treads",
-  "id": "stilt-reed/fac8025619315b04"
+  "id": "stilt-reed/79b9bf9e5162be0c"
  },
  {
   "kind": "shrub",
@@ -10352,18 +10364,6 @@
   ],
   "tall": 2.35,
   "turn": 0.8257410472580473,
-  "why": "where nobody treads",
-  "id": "stilt-reed/79b9bf9e5162be0c"
- },
- {
-  "kind": "palm",
-  "at": [
-   138211.4,
-   156705.4,
-   134.1
-  ],
-  "tall": 2.71,
-  "turn": 4.562573770865487,
   "why": "where nobody treads",
   "id": "stilt-reed/6194bcc6545d8ff9"
  },
@@ -11436,42 +11436,6 @@
   "id": "stilt-reed/1145e186cdb1e00a"
  },
  {
-  "kind": "tallpalm",
-  "at": [
-   154929.2,
-   152879.0,
-   42.1
-  ],
-  "tall": 7.39,
-  "turn": 4.106747047268962,
-  "why": "the swamp forest",
-  "id": "stilt-reed/f67400e1169143e6"
- },
- {
-  "kind": "tree",
-  "at": [
-   156599.0,
-   153432.0,
-   69.9
-  ],
-  "tall": 19.66,
-  "turn": 4.212886942482751,
-  "why": "the swamp forest",
-  "id": "stilt-reed/bfc8335f7227f4e8"
- },
- {
-  "kind": "tree",
-  "at": [
-   154176.5,
-   154626.0,
-   -58.1
-  ],
-  "tall": 16.33,
-  "turn": 3.943635918820141,
-  "why": "the swamp forest",
-  "id": "stilt-reed/fbd185e8266a2bbc"
- },
- {
   "kind": "tree",
   "at": [
    152205.5,
@@ -11481,7 +11445,7 @@
   "tall": 20.05,
   "turn": 2.507113425632292,
   "why": "the swamp forest",
-  "id": "stilt-reed/c9e22c24c71f00b3"
+  "id": "stilt-reed/f67400e1169143e6"
  },
  {
   "kind": "tree",
@@ -11493,7 +11457,7 @@
   "tall": 12.94,
   "turn": 5.268367984745725,
   "why": "the swamp forest",
-  "id": "stilt-reed/cda67b8f30fb3db6"
+  "id": "stilt-reed/bfc8335f7227f4e8"
  },
  {
   "kind": "slim",
@@ -11505,7 +11469,7 @@
   "tall": 15.82,
   "turn": 0.9287184494174463,
   "why": "the swamp forest",
-  "id": "stilt-reed/12a7701557cd4cd7"
+  "id": "stilt-reed/fbd185e8266a2bbc"
  },
  {
   "kind": "slim",
@@ -11517,7 +11481,7 @@
   "tall": 14.2,
   "turn": 5.091335220756077,
   "why": "the swamp forest",
-  "id": "stilt-reed/f7c9e720ad8c6333"
+  "id": "stilt-reed/c9e22c24c71f00b3"
  },
  {
   "kind": "tree",
@@ -11529,7 +11493,7 @@
   "tall": 20.47,
   "turn": 4.482977602807358,
   "why": "the swamp forest",
-  "id": "stilt-reed/603151c5853fe02c"
+  "id": "stilt-reed/cda67b8f30fb3db6"
  },
  {
   "kind": "tallpalm",
@@ -11541,7 +11505,7 @@
   "tall": 8.49,
   "turn": 1.8592770031174553,
   "why": "the swamp forest",
-  "id": "stilt-reed/aa64b24b061cd9b6"
+  "id": "stilt-reed/12a7701557cd4cd7"
  },
  {
   "kind": "tallpalm",
@@ -11553,7 +11517,7 @@
   "tall": 8.3,
   "turn": 0.8116065347184691,
   "why": "the swamp forest",
-  "id": "stilt-reed/01d18be8485d7f5b"
+  "id": "stilt-reed/f7c9e720ad8c6333"
  },
  {
   "kind": "tree",
@@ -11565,7 +11529,7 @@
   "tall": 21.41,
   "turn": 3.9737128567562814,
   "why": "the swamp forest",
-  "id": "stilt-reed/e4e899f75b673b33"
+  "id": "stilt-reed/603151c5853fe02c"
  },
  {
   "kind": "slim",
@@ -11577,7 +11541,7 @@
   "tall": 16.65,
   "turn": 3.06927876389281,
   "why": "the swamp forest",
-  "id": "stilt-reed/6e8258de3b4ccbcf"
+  "id": "stilt-reed/aa64b24b061cd9b6"
  },
  {
   "kind": "tree",
@@ -11589,7 +11553,7 @@
   "tall": 14.05,
   "turn": 5.294818279772175,
   "why": "the swamp forest",
-  "id": "stilt-reed/af26e887c00456bd"
+  "id": "stilt-reed/01d18be8485d7f5b"
  },
  {
   "kind": "tree",
@@ -11601,7 +11565,7 @@
   "tall": 20.92,
   "turn": 3.864491705284224,
   "why": "the swamp forest",
-  "id": "stilt-reed/d52afca7cc8572ef"
+  "id": "stilt-reed/e4e899f75b673b33"
  },
  {
   "kind": "tree",
@@ -11613,19 +11577,19 @@
   "tall": 18.06,
   "turn": 4.980023965359451,
   "why": "the swamp forest",
-  "id": "stilt-reed/f3f2114d7c74f9f1"
+  "id": "stilt-reed/6e8258de3b4ccbcf"
  },
  {
-  "kind": "slim",
+  "kind": "tree",
   "at": [
-   155774.2,
-   149901.4,
-   60.6
+   155006.9,
+   152708.0,
+   59.6
   ],
-  "tall": 16.75,
-  "turn": 0.13269950729910016,
+  "tall": 10.51,
+  "turn": 6.182773615598352,
   "why": "the swamp forest",
-  "id": "stilt-reed/3cdc0815064bd503"
+  "id": "stilt-reed/af26e887c00456bd"
  },
  {
   "kind": "tree",
@@ -11637,7 +11601,7 @@
   "tall": 18.67,
   "turn": 3.460919118658103,
   "why": "the swamp forest",
-  "id": "stilt-reed/96157c30937c5ae1"
+  "id": "stilt-reed/d52afca7cc8572ef"
  },
  {
   "kind": "tree",
@@ -11649,7 +11613,7 @@
   "tall": 13.68,
   "turn": 3.110251150343818,
   "why": "the swamp forest",
-  "id": "stilt-reed/7fc204b3100a7ad2"
+  "id": "stilt-reed/f3f2114d7c74f9f1"
  },
  {
   "kind": "tree",
@@ -11661,7 +11625,7 @@
   "tall": 13.19,
   "turn": 2.152147758054966,
   "why": "the swamp forest",
-  "id": "stilt-reed/6bb23f47ec065bd0"
+  "id": "stilt-reed/3cdc0815064bd503"
  },
  {
   "kind": "tree",
@@ -11673,7 +11637,7 @@
   "tall": 14.07,
   "turn": 2.30004407866379,
   "why": "the swamp forest",
-  "id": "stilt-reed/38fae6ebe9f15149"
+  "id": "stilt-reed/96157c30937c5ae1"
  },
  {
   "kind": "tree",
@@ -11685,7 +11649,7 @@
   "tall": 20.79,
   "turn": 1.995015903372399,
   "why": "the swamp forest",
-  "id": "stilt-reed/c9c344595db99773"
+  "id": "stilt-reed/7fc204b3100a7ad2"
  },
  {
   "kind": "tallpalm",
@@ -11697,7 +11661,7 @@
   "tall": 10.83,
   "turn": 1.3638764809677053,
   "why": "the swamp forest",
-  "id": "stilt-reed/0286c969001d7fa9"
+  "id": "stilt-reed/6bb23f47ec065bd0"
  },
  {
   "kind": "tree",
@@ -11709,7 +11673,7 @@
   "tall": 14.99,
   "turn": 3.6503824046625923,
   "why": "the swamp forest",
-  "id": "stilt-reed/7474b69f04305708"
+  "id": "stilt-reed/38fae6ebe9f15149"
  },
  {
   "kind": "tree",
@@ -11721,7 +11685,7 @@
   "tall": 9.98,
   "turn": 3.1747010742326114,
   "why": "the swamp forest",
-  "id": "stilt-reed/a78f2f7153e292c8"
+  "id": "stilt-reed/c9c344595db99773"
  },
  {
   "kind": "tallpalm",
@@ -11733,7 +11697,7 @@
   "tall": 12.61,
   "turn": 3.1247735731997612,
   "why": "the swamp forest",
-  "id": "stilt-reed/5a71da89871e4fc9"
+  "id": "stilt-reed/0286c969001d7fa9"
  },
  {
   "kind": "tallpalm",
@@ -11745,19 +11709,19 @@
   "tall": 9.53,
   "turn": 4.228691156544803,
   "why": "the swamp forest",
-  "id": "stilt-reed/04bc05f30046dff8"
+  "id": "stilt-reed/7474b69f04305708"
  },
  {
   "kind": "tree",
   "at": [
-   153097.5,
-   154872.4,
-   98.5
+   156605.5,
+   153358.8,
+   70.5
   ],
-  "tall": 14.31,
-  "turn": 1.747348190781114,
+  "tall": 17.96,
+  "turn": 2.916050662413714,
   "why": "the swamp forest",
-  "id": "stilt-reed/31010d8883bd7d87"
+  "id": "stilt-reed/a78f2f7153e292c8"
  },
  {
   "kind": "tree",
@@ -11769,7 +11733,7 @@
   "tall": 13.83,
   "turn": 4.734777689662899,
   "why": "the swamp forest",
-  "id": "stilt-reed/c1e1024b11df2257"
+  "id": "stilt-reed/5a71da89871e4fc9"
  },
  {
   "kind": "tree",
@@ -11781,7 +11745,7 @@
   "tall": 16.79,
   "turn": 4.819316511747336,
   "why": "the swamp forest",
-  "id": "stilt-reed/b94b9c6d7c039c93"
+  "id": "stilt-reed/04bc05f30046dff8"
  },
  {
   "kind": "tree",
@@ -11793,31 +11757,55 @@
   "tall": 14.96,
   "turn": 1.8502365779166738,
   "why": "the swamp forest",
+  "id": "stilt-reed/31010d8883bd7d87"
+ },
+ {
+  "kind": "slim",
+  "at": [
+   156522.9,
+   153607.0,
+   66.5
+  ],
+  "tall": 13.19,
+  "turn": 4.284118004566595,
+  "why": "the swamp forest",
+  "id": "stilt-reed/c1e1024b11df2257"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   157110.6,
+   151890.3,
+   100.9
+  ],
+  "tall": 17.81,
+  "turn": 3.6994198209643825,
+  "why": "the swamp forest",
+  "id": "stilt-reed/b94b9c6d7c039c93"
+ },
+ {
+  "kind": "mangrove tree",
+  "at": [
+   150648.4,
+   154342.2,
+   0.3
+  ],
+  "tall": 15.67,
+  "turn": 4.4450168819801865,
+  "why": "the swamp forest",
   "id": "stilt-reed/1d1df35b9c423e68"
  },
  {
   "kind": "tree",
   "at": [
-   155688.6,
-   151154.5,
-   61.4
+   151076.0,
+   155022.7,
+   105.4
   ],
-  "tall": 15.69,
-  "turn": 3.355642885594104,
+  "tall": 13.41,
+  "turn": 6.218816917870111,
   "why": "the swamp forest",
   "id": "stilt-reed/667199215321e923"
- },
- {
-  "kind": "tree",
-  "at": [
-   157128.3,
-   155997.6,
-   99.4
-  ],
-  "tall": 18.09,
-  "turn": 0.1638463700016132,
-  "why": "the swamp forest",
-  "id": "stilt-reed/d1a3c331b7eb3418"
  },
  {
   "kind": "tallpalm",
@@ -11829,7 +11817,7 @@
   "tall": 11.77,
   "turn": 4.441998121540164,
   "why": "the swamp forest",
-  "id": "stilt-reed/4d8540b382f2f617"
+  "id": "stilt-reed/d1a3c331b7eb3418"
  },
  {
   "kind": "tree",
@@ -11841,7 +11829,7 @@
   "tall": 21.88,
   "turn": 2.5034797775150373,
   "why": "the swamp forest",
-  "id": "stilt-reed/2c7e89a649309d08"
+  "id": "stilt-reed/4d8540b382f2f617"
  },
  {
   "kind": "tallpalm",
@@ -11853,7 +11841,7 @@
   "tall": 11.13,
   "turn": 2.6393103939258027,
   "why": "the swamp forest",
-  "id": "stilt-reed/659fd47a8de63fdb"
+  "id": "stilt-reed/2c7e89a649309d08"
  },
  {
   "kind": "tree",
@@ -11865,7 +11853,7 @@
   "tall": 17.63,
   "turn": 1.1881202353811773,
   "why": "the swamp forest",
-  "id": "stilt-reed/c82e7a661df8481e"
+  "id": "stilt-reed/659fd47a8de63fdb"
  },
  {
   "kind": "tree",
@@ -11877,7 +11865,7 @@
   "tall": 14.02,
   "turn": 0.7810759153033198,
   "why": "the swamp forest",
-  "id": "stilt-reed/01d12718f2197dd6"
+  "id": "stilt-reed/c82e7a661df8481e"
  },
  {
   "kind": "tree",
@@ -11889,7 +11877,7 @@
   "tall": 14.58,
   "turn": 5.481134787193975,
   "why": "the swamp forest",
-  "id": "stilt-reed/2bb316187b8bdae2"
+  "id": "stilt-reed/01d12718f2197dd6"
  },
  {
   "kind": "tree",
@@ -11901,7 +11889,7 @@
   "tall": 19.3,
   "turn": 2.3727150047468566,
   "why": "the swamp forest",
-  "id": "stilt-reed/025892fad1bc19e7"
+  "id": "stilt-reed/2bb316187b8bdae2"
  },
  {
   "kind": "tree",
@@ -11913,7 +11901,7 @@
   "tall": 14.84,
   "turn": 3.1906505564786345,
   "why": "the swamp forest",
-  "id": "stilt-reed/9e81f87cc224fc0b"
+  "id": "stilt-reed/025892fad1bc19e7"
  },
  {
   "kind": "slim",
@@ -11925,7 +11913,7 @@
   "tall": 16.44,
   "turn": 0.7902871425539746,
   "why": "the swamp forest",
-  "id": "stilt-reed/5a0a40911327f3d5"
+  "id": "stilt-reed/9e81f87cc224fc0b"
  },
  {
   "kind": "tallpalm",
@@ -11937,29 +11925,41 @@
   "tall": 12.59,
   "turn": 6.25539382987401,
   "why": "the swamp forest",
+  "id": "stilt-reed/5a0a40911327f3d5"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   156458.9,
+   156521.8,
+   69.6
+  ],
+  "tall": 14.9,
+  "turn": 3.57702367278802,
+  "why": "the swamp forest",
   "id": "stilt-reed/b3dc1de237d92bd5"
  },
  {
-  "kind": "fern",
+  "kind": "shrub",
   "at": [
-   151434.0,
-   154378.5,
-   31.4
+   156293.8,
+   154289.0,
+   71.1
   ],
-  "tall": 0.78,
-  "turn": 3.66165294666843,
+  "tall": 1.26,
+  "turn": 5.973138932215963,
   "why": "where nobody treads",
   "id": "stilt-reed/f25b3a009f4e4acc"
  },
  {
   "kind": "leafy",
   "at": [
-   156482.5,
-   153667.2,
-   71.3
+   154057.5,
+   158160.4,
+   28.9
   ],
-  "tall": 1.21,
-  "turn": 3.150893030122775,
+  "tall": 1.39,
+  "turn": 1.8467976313504728,
   "why": "where nobody treads",
   "id": "stilt-reed/48208730b4a4b1c4"
  },
@@ -12384,14 +12384,14 @@
   "id": "stilt-reed/8712e280c2cc562a"
  },
  {
-  "kind": "banana",
+  "kind": "leafy",
   "at": [
-   156278.1,
-   154278.6,
-   71.1
+   152635.5,
+   156439.6,
+   158.2
   ],
-  "tall": 2.56,
-  "turn": 1.1273621125258977,
+  "tall": 1.61,
+  "turn": 2.7255869620689506,
   "why": "where nobody treads",
   "id": "stilt-reed/46b11f5d18d872d4"
  },
@@ -14292,28 +14292,16 @@
   "id": "stilt-reed/d14c1c93850eb803"
  },
  {
-  "kind": "mangrove tree",
-  "at": [
-   169710.8,
-   138736.2,
-   -46.8
-  ],
-  "tall": 20.26,
-  "turn": 6.175681826838478,
-  "why": "the swamp forest",
-  "id": "stilt-reed/536dd52d7a16bbfb"
- },
- {
   "kind": "slim",
   "at": [
-   167119.3,
-   140833.3,
-   61.2
+   170218.9,
+   141068.8,
+   70.9
   ],
   "tall": 15.23,
   "turn": 1.0442960865775415,
   "why": "the swamp forest",
-  "id": "stilt-reed/56f3a06a3b5ec2ac"
+  "id": "stilt-reed/536dd52d7a16bbfb"
  },
  {
   "kind": "tree",
@@ -14325,7 +14313,7 @@
   "tall": 13.92,
   "turn": 0.21199770228946752,
   "why": "the swamp forest",
-  "id": "stilt-reed/d9b254abf1ccc194"
+  "id": "stilt-reed/56f3a06a3b5ec2ac"
  },
  {
   "kind": "tree",
@@ -14337,7 +14325,7 @@
   "tall": 21.7,
   "turn": 5.629966897747155,
   "why": "the swamp forest",
-  "id": "stilt-reed/87856ad0f3fb3707"
+  "id": "stilt-reed/d9b254abf1ccc194"
  },
  {
   "kind": "tree",
@@ -14349,7 +14337,7 @@
   "tall": 21.43,
   "turn": 4.304277471661193,
   "why": "the swamp forest",
-  "id": "stilt-reed/4bc143ebf0c8679e"
+  "id": "stilt-reed/87856ad0f3fb3707"
  },
  {
   "kind": "tree",
@@ -14361,7 +14349,7 @@
   "tall": 17.87,
   "turn": 3.816664200256332,
   "why": "the swamp forest",
-  "id": "stilt-reed/af42b6abd131b656"
+  "id": "stilt-reed/4bc143ebf0c8679e"
  },
  {
   "kind": "tallpalm",
@@ -14373,7 +14361,7 @@
   "tall": 9.7,
   "turn": 5.628509443949103,
   "why": "the swamp forest",
-  "id": "stilt-reed/50b0cea89e05ffdb"
+  "id": "stilt-reed/af42b6abd131b656"
  },
  {
   "kind": "tallpalm",
@@ -14385,7 +14373,7 @@
   "tall": 8.97,
   "turn": 5.839522101710725,
   "why": "the swamp forest",
-  "id": "stilt-reed/fec9270ee890e923"
+  "id": "stilt-reed/50b0cea89e05ffdb"
  },
  {
   "kind": "tree",
@@ -14397,7 +14385,7 @@
   "tall": 19.23,
   "turn": 5.569103138226811,
   "why": "the swamp forest",
-  "id": "stilt-reed/c59534b20e2f7493"
+  "id": "stilt-reed/fec9270ee890e923"
  },
  {
   "kind": "tree",
@@ -14409,7 +14397,7 @@
   "tall": 18.87,
   "turn": 0.9199459004446877,
   "why": "the swamp forest",
-  "id": "stilt-reed/9309503db617fe33"
+  "id": "stilt-reed/c59534b20e2f7493"
  },
  {
   "kind": "slim",
@@ -14421,7 +14409,7 @@
   "tall": 11.77,
   "turn": 0.7973914522831069,
   "why": "the swamp forest",
-  "id": "stilt-reed/29208192b675056b"
+  "id": "stilt-reed/9309503db617fe33"
  },
  {
   "kind": "tree",
@@ -14433,7 +14421,7 @@
   "tall": 13.88,
   "turn": 5.7695699549539885,
   "why": "the swamp forest",
-  "id": "stilt-reed/f6a2d23ff968e311"
+  "id": "stilt-reed/29208192b675056b"
  },
  {
   "kind": "tree",
@@ -14445,7 +14433,7 @@
   "tall": 9.84,
   "turn": 3.1156252595093754,
   "why": "the swamp forest",
-  "id": "stilt-reed/d4dc893810c90a57"
+  "id": "stilt-reed/f6a2d23ff968e311"
  },
  {
   "kind": "slim",
@@ -14457,7 +14445,7 @@
   "tall": 11.18,
   "turn": 0.18309158114073734,
   "why": "the swamp forest",
-  "id": "stilt-reed/fb7eb1e13f781c31"
+  "id": "stilt-reed/d4dc893810c90a57"
  },
  {
   "kind": "tree",
@@ -14469,7 +14457,7 @@
   "tall": 16.89,
   "turn": 3.3471383679047007,
   "why": "the swamp forest",
-  "id": "stilt-reed/63a11c9f294d5d52"
+  "id": "stilt-reed/fb7eb1e13f781c31"
  },
  {
   "kind": "tree",
@@ -14481,7 +14469,7 @@
   "tall": 17.75,
   "turn": 0.8392496776359748,
   "why": "the swamp forest",
-  "id": "stilt-reed/f708b585f045453e"
+  "id": "stilt-reed/63a11c9f294d5d52"
  },
  {
   "kind": "tree",
@@ -14493,7 +14481,7 @@
   "tall": 14.84,
   "turn": 1.9249680463899235,
   "why": "the swamp forest",
-  "id": "stilt-reed/5074b6e0c4f38f15"
+  "id": "stilt-reed/f708b585f045453e"
  },
  {
   "kind": "tallpalm",
@@ -14505,7 +14493,7 @@
   "tall": 8.99,
   "turn": 5.440761850218659,
   "why": "the swamp forest",
-  "id": "stilt-reed/c53b8b5b5e69e0fa"
+  "id": "stilt-reed/5074b6e0c4f38f15"
  },
  {
   "kind": "slim",
@@ -14517,7 +14505,7 @@
   "tall": 15.62,
   "turn": 0.03790952353522979,
   "why": "the swamp forest",
-  "id": "stilt-reed/4fc3ebe3de30ef00"
+  "id": "stilt-reed/c53b8b5b5e69e0fa"
  },
  {
   "kind": "slim",
@@ -14529,7 +14517,7 @@
   "tall": 15.7,
   "turn": 2.519811693583413,
   "why": "the swamp forest",
-  "id": "stilt-reed/2a9c914b86e66349"
+  "id": "stilt-reed/4fc3ebe3de30ef00"
  },
  {
   "kind": "tree",
@@ -14541,7 +14529,7 @@
   "tall": 17.18,
   "turn": 4.763722760274847,
   "why": "the swamp forest",
-  "id": "stilt-reed/8e6a8cecd4e4944e"
+  "id": "stilt-reed/2a9c914b86e66349"
  },
  {
   "kind": "tree",
@@ -14553,7 +14541,7 @@
   "tall": 13.49,
   "turn": 3.8983055475908963,
   "why": "the swamp forest",
-  "id": "stilt-reed/8e3877c0c005f866"
+  "id": "stilt-reed/8e6a8cecd4e4944e"
  },
  {
   "kind": "tree",
@@ -14565,7 +14553,7 @@
   "tall": 18.75,
   "turn": 4.643582191075631,
   "why": "the swamp forest",
-  "id": "stilt-reed/a7714ddb74997be5"
+  "id": "stilt-reed/8e3877c0c005f866"
  },
  {
   "kind": "tree",
@@ -14577,7 +14565,7 @@
   "tall": 15.96,
   "turn": 4.787408175790816,
   "why": "the swamp forest",
-  "id": "stilt-reed/e4f7cb267ecc2f87"
+  "id": "stilt-reed/a7714ddb74997be5"
  },
  {
   "kind": "tree",
@@ -14589,7 +14577,7 @@
   "tall": 13.09,
   "turn": 3.6660236533366444,
   "why": "the swamp forest",
-  "id": "stilt-reed/692eed6381f77a03"
+  "id": "stilt-reed/e4f7cb267ecc2f87"
  },
  {
   "kind": "slim",
@@ -14601,7 +14589,7 @@
   "tall": 11.5,
   "turn": 5.435602859441158,
   "why": "the swamp forest",
-  "id": "stilt-reed/1f3b0b03f4498e81"
+  "id": "stilt-reed/692eed6381f77a03"
  },
  {
   "kind": "tree",
@@ -14613,7 +14601,7 @@
   "tall": 21.3,
   "turn": 1.3477786254150024,
   "why": "the swamp forest",
-  "id": "stilt-reed/433716fe372cded3"
+  "id": "stilt-reed/1f3b0b03f4498e81"
  },
  {
   "kind": "slim",
@@ -14625,7 +14613,7 @@
   "tall": 13.43,
   "turn": 2.300444807393041,
   "why": "the swamp forest",
-  "id": "stilt-reed/215862071787ee54"
+  "id": "stilt-reed/433716fe372cded3"
  },
  {
   "kind": "tree",
@@ -14637,7 +14625,7 @@
   "tall": 15.68,
   "turn": 2.5779975229935994,
   "why": "the swamp forest",
-  "id": "stilt-reed/8aca16e2314cc4fb"
+  "id": "stilt-reed/215862071787ee54"
  },
  {
   "kind": "tree",
@@ -14649,7 +14637,7 @@
   "tall": 20.07,
   "turn": 4.247341514339807,
   "why": "the swamp forest",
-  "id": "stilt-reed/a0a0d0e9d5bb2764"
+  "id": "stilt-reed/8aca16e2314cc4fb"
  },
  {
   "kind": "tree",
@@ -14661,7 +14649,31 @@
   "tall": 16.09,
   "turn": 3.92317646613252,
   "why": "the swamp forest",
+  "id": "stilt-reed/a0a0d0e9d5bb2764"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167310.0,
+   140733.6,
+   58.4
+  ],
+  "tall": 12.4,
+  "turn": 4.901223233197754,
+  "why": "the swamp forest",
   "id": "stilt-reed/412a04007a723e0a"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   169575.5,
+   140143.3,
+   46.9
+  ],
+  "tall": 9.85,
+  "turn": 1.5684183591931473,
+  "why": "the swamp forest",
+  "id": "stilt-reed/265a7b847cb52427"
  },
  {
   "kind": "slim",
@@ -14673,7 +14685,7 @@
   "tall": 17.5,
   "turn": 4.078680001491113,
   "why": "the swamp forest",
-  "id": "stilt-reed/265a7b847cb52427"
+  "id": "stilt-reed/3ea1ea9ca1092d11"
  },
  {
   "kind": "tallpalm",
@@ -14685,7 +14697,7 @@
   "tall": 8.57,
   "turn": 3.152502983492133,
   "why": "the swamp forest",
-  "id": "stilt-reed/3ea1ea9ca1092d11"
+  "id": "stilt-reed/1ff0073a65da538b"
  },
  {
   "kind": "tallpalm",
@@ -14697,7 +14709,7 @@
   "tall": 9.55,
   "turn": 5.6013195416082135,
   "why": "the swamp forest",
-  "id": "stilt-reed/1ff0073a65da538b"
+  "id": "stilt-reed/e8e3faa0a843c538"
  },
  {
   "kind": "tree",
@@ -14709,7 +14721,7 @@
   "tall": 16.26,
   "turn": 1.0184874995898971,
   "why": "the swamp forest",
-  "id": "stilt-reed/e8e3faa0a843c538"
+  "id": "stilt-reed/dbd4f90d7308e58b"
  },
  {
   "kind": "slim",
@@ -14721,7 +14733,7 @@
   "tall": 17.16,
   "turn": 2.7524652547936648,
   "why": "the swamp forest",
-  "id": "stilt-reed/dbd4f90d7308e58b"
+  "id": "stilt-reed/dc6cc26efcb7326c"
  },
  {
   "kind": "tree",
@@ -14733,7 +14745,7 @@
   "tall": 17.69,
   "turn": 3.363890107583197,
   "why": "the swamp forest",
-  "id": "stilt-reed/dc6cc26efcb7326c"
+  "id": "stilt-reed/a887aa202e8d21b2"
  },
  {
   "kind": "tree",
@@ -14745,7 +14757,7 @@
   "tall": 13.57,
   "turn": 3.124658744621087,
   "why": "the swamp forest",
-  "id": "stilt-reed/a887aa202e8d21b2"
+  "id": "stilt-reed/a5bdcdab45edd319"
  },
  {
   "kind": "tree",
@@ -14757,7 +14769,7 @@
   "tall": 17.72,
   "turn": 6.203944312354607,
   "why": "the swamp forest",
-  "id": "stilt-reed/a5bdcdab45edd319"
+  "id": "stilt-reed/5034b08f103dbb89"
  },
  {
   "kind": "tree",
@@ -14769,7 +14781,7 @@
   "tall": 20.22,
   "turn": 2.2468938044653775,
   "why": "the swamp forest",
-  "id": "stilt-reed/5034b08f103dbb89"
+  "id": "stilt-reed/1be745adf9cb796c"
  },
  {
   "kind": "slim",
@@ -14781,7 +14793,7 @@
   "tall": 11.5,
   "turn": 4.825456815612421,
   "why": "the swamp forest",
-  "id": "stilt-reed/1be745adf9cb796c"
+  "id": "stilt-reed/a3ebafb88b6e6eb3"
  },
  {
   "kind": "slim",
@@ -14793,7 +14805,7 @@
   "tall": 17.04,
   "turn": 0.12447345355145291,
   "why": "the swamp forest",
-  "id": "stilt-reed/a3ebafb88b6e6eb3"
+  "id": "stilt-reed/08837277d97f33ba"
  },
  {
   "kind": "tallpalm",
@@ -14805,7 +14817,7 @@
   "tall": 11.92,
   "turn": 6.10678203445449,
   "why": "the swamp forest",
-  "id": "stilt-reed/08837277d97f33ba"
+  "id": "stilt-reed/d6838547883e98fd"
  },
  {
   "kind": "tallpalm",
@@ -14817,7 +14829,7 @@
   "tall": 8.08,
   "turn": 2.2862271671060777,
   "why": "the swamp forest",
-  "id": "stilt-reed/d6838547883e98fd"
+  "id": "stilt-reed/d9572d0339400b7e"
  },
  {
   "kind": "tree",
@@ -14829,7 +14841,7 @@
   "tall": 20.45,
   "turn": 0.7541999855232887,
   "why": "the swamp forest",
-  "id": "stilt-reed/d9572d0339400b7e"
+  "id": "stilt-reed/365a20ab77da23f8"
  },
  {
   "kind": "tree",
@@ -14841,7 +14853,7 @@
   "tall": 21.25,
   "turn": 4.457342860566532,
   "why": "the swamp forest",
-  "id": "stilt-reed/365a20ab77da23f8"
+  "id": "stilt-reed/a0594b92a9f4f88f"
  },
  {
   "kind": "tree",
@@ -14853,7 +14865,7 @@
   "tall": 13.54,
   "turn": 2.139501466467573,
   "why": "the swamp forest",
-  "id": "stilt-reed/a0594b92a9f4f88f"
+  "id": "stilt-reed/8cbecc70d13f7bb1"
  },
  {
   "kind": "tree",
@@ -14865,7 +14877,7 @@
   "tall": 13.36,
   "turn": 4.5113191922234845,
   "why": "the swamp forest",
-  "id": "stilt-reed/8cbecc70d13f7bb1"
+  "id": "stilt-reed/e1455e5b3fe7891b"
  },
  {
   "kind": "slim",
@@ -14877,7 +14889,7 @@
   "tall": 12.9,
   "turn": 0.3161717461536056,
   "why": "the swamp forest",
-  "id": "stilt-reed/e1455e5b3fe7891b"
+  "id": "stilt-reed/cee8f906bed2fabd"
  },
  {
   "kind": "tree",
@@ -14889,7 +14901,7 @@
   "tall": 13.93,
   "turn": 1.5148561204517434,
   "why": "the swamp forest",
-  "id": "stilt-reed/cee8f906bed2fabd"
+  "id": "stilt-reed/bf88e204971e70c9"
  },
  {
   "kind": "slim",
@@ -14901,26 +14913,14 @@
   "tall": 11.44,
   "turn": 2.3272683051765237,
   "why": "the swamp forest",
-  "id": "stilt-reed/bf88e204971e70c9"
- },
- {
-  "kind": "tree",
-  "at": [
-   167892.7,
-   140602.9,
-   54.3
-  ],
-  "tall": 11.02,
-  "turn": 1.5598543654010941,
-  "why": "the swamp forest",
   "id": "stilt-reed/73f787ee8d00d4cc"
  },
  {
   "kind": "tree",
   "at": [
-   167244.2,
-   142288.6,
-   120.3
+   171010.3,
+   142611.3,
+   132.9
   ],
   "tall": 15.79,
   "turn": 0.6721475160752404,
@@ -14964,6 +14964,42 @@
   "id": "stilt-reed/a1861973eea65141"
  },
  {
+  "kind": "tree",
+  "at": [
+   166897.9,
+   140821.7,
+   60.9
+  ],
+  "tall": 21.88,
+  "turn": 5.202991587155838,
+  "why": "the swamp forest",
+  "id": "stilt-reed/e63b5a67fa277f5a"
+ },
+ {
+  "kind": "tallpalm",
+  "at": [
+   170462.1,
+   142937.1,
+   146.2
+  ],
+  "tall": 9.88,
+  "turn": 5.03422074461295,
+  "why": "the swamp forest",
+  "id": "stilt-reed/5603291031b3afef"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166095.4,
+   139489.3,
+   35.6
+  ],
+  "tall": 18.8,
+  "turn": 4.579294963487119,
+  "why": "the swamp forest",
+  "id": "stilt-reed/6c041493b3c2ff9a"
+ },
+ {
   "kind": "slim",
   "at": [
    168880.8,
@@ -14973,7 +15009,7 @@
   "tall": 12.27,
   "turn": 1.876555993495014,
   "why": "the swamp forest",
-  "id": "stilt-reed/e63b5a67fa277f5a"
+  "id": "stilt-reed/81203126cca148de"
  },
  {
   "kind": "mangrove tree",
@@ -14985,7 +15021,7 @@
   "tall": 13.16,
   "turn": 4.822004482679338,
   "why": "the swamp forest",
-  "id": "stilt-reed/5603291031b3afef"
+  "id": "stilt-reed/3fe1331c48b41604"
  },
  {
   "kind": "tree",
@@ -14997,7 +15033,7 @@
   "tall": 16.7,
   "turn": 2.4585792037940446,
   "why": "the swamp forest",
-  "id": "stilt-reed/6c041493b3c2ff9a"
+  "id": "stilt-reed/ac4c450c516189e2"
  },
  {
   "kind": "tree",
@@ -15009,7 +15045,7 @@
   "tall": 17.47,
   "turn": 4.690280032193229,
   "why": "the swamp forest",
-  "id": "stilt-reed/81203126cca148de"
+  "id": "stilt-reed/80d3d3c0f42f20f0"
  },
  {
   "kind": "tree",
@@ -15021,7 +15057,7 @@
   "tall": 15.12,
   "turn": 4.861729307845355,
   "why": "the swamp forest",
-  "id": "stilt-reed/3fe1331c48b41604"
+  "id": "stilt-reed/7aeb695fbc2021ff"
  },
  {
   "kind": "tallpalm",
@@ -15033,7 +15069,7 @@
   "tall": 8.34,
   "turn": 4.663148752117604,
   "why": "the swamp forest",
-  "id": "stilt-reed/ac4c450c516189e2"
+  "id": "stilt-reed/625629a9d4e37a82"
  },
  {
   "kind": "tree",
@@ -15045,7 +15081,7 @@
   "tall": 20.09,
   "turn": 0.3328092534849206,
   "why": "the swamp forest",
-  "id": "stilt-reed/80d3d3c0f42f20f0"
+  "id": "stilt-reed/13ca8af3041cda13"
  },
  {
   "kind": "tallpalm",
@@ -15057,7 +15093,7 @@
   "tall": 11.31,
   "turn": 1.629250150965899,
   "why": "the swamp forest",
-  "id": "stilt-reed/7aeb695fbc2021ff"
+  "id": "stilt-reed/394ff5783f160f66"
  },
  {
   "kind": "slim",
@@ -15069,7 +15105,7 @@
   "tall": 11.22,
   "turn": 5.916438866832561,
   "why": "the swamp forest",
-  "id": "stilt-reed/625629a9d4e37a82"
+  "id": "stilt-reed/3b4e8e9db2e07d24"
  },
  {
   "kind": "tree",
@@ -15081,7 +15117,7 @@
   "tall": 15.2,
   "turn": 2.653231633783927,
   "why": "the swamp forest",
-  "id": "stilt-reed/13ca8af3041cda13"
+  "id": "stilt-reed/49411363b206c411"
  },
  {
   "kind": "tallpalm",
@@ -15093,7 +15129,7 @@
   "tall": 8.27,
   "turn": 2.2821813623075644,
   "why": "the swamp forest",
-  "id": "stilt-reed/394ff5783f160f66"
+  "id": "stilt-reed/2494effe66f404e4"
  },
  {
   "kind": "tree",
@@ -15105,7 +15141,7 @@
   "tall": 14.96,
   "turn": 0.5263212892672798,
   "why": "the swamp forest",
-  "id": "stilt-reed/3b4e8e9db2e07d24"
+  "id": "stilt-reed/ae97236079897e6f"
  },
  {
   "kind": "tree",
@@ -15117,7 +15153,7 @@
   "tall": 13.7,
   "turn": 0.26331605720423146,
   "why": "the swamp forest",
-  "id": "stilt-reed/49411363b206c411"
+  "id": "stilt-reed/9841a7ea3059adf9"
  },
  {
   "kind": "tree",
@@ -15129,7 +15165,7 @@
   "tall": 13.5,
   "turn": 4.6468622919390485,
   "why": "the swamp forest",
-  "id": "stilt-reed/2494effe66f404e4"
+  "id": "stilt-reed/167d2052afc8dedb"
  },
  {
   "kind": "slim",
@@ -15141,7 +15177,7 @@
   "tall": 12.8,
   "turn": 3.9646767440543846,
   "why": "the swamp forest",
-  "id": "stilt-reed/ae97236079897e6f"
+  "id": "stilt-reed/b09e9fae8d1a173e"
  },
  {
   "kind": "tallpalm",
@@ -15153,7 +15189,7 @@
   "tall": 12.77,
   "turn": 3.5924431365596003,
   "why": "the swamp forest",
-  "id": "stilt-reed/9841a7ea3059adf9"
+  "id": "stilt-reed/04a7c29a9a5e457a"
  },
  {
   "kind": "tree",
@@ -15165,7 +15201,7 @@
   "tall": 20.98,
   "turn": 0.12133939274665725,
   "why": "the swamp forest",
-  "id": "stilt-reed/167d2052afc8dedb"
+  "id": "stilt-reed/d7d91372ad2047b7"
  },
  {
   "kind": "tree",
@@ -15177,7 +15213,7 @@
   "tall": 13.64,
   "turn": 6.2648069355417935,
   "why": "the swamp forest",
-  "id": "stilt-reed/b09e9fae8d1a173e"
+  "id": "stilt-reed/6ca4a7e189e97e03"
  },
  {
   "kind": "slim",
@@ -15189,7 +15225,7 @@
   "tall": 13.31,
   "turn": 2.6571140544185514,
   "why": "the swamp forest",
-  "id": "stilt-reed/04a7c29a9a5e457a"
+  "id": "stilt-reed/17256b4c45671096"
  },
  {
   "kind": "tree",
@@ -15201,31 +15237,31 @@
   "tall": 18.9,
   "turn": 4.375726906168452,
   "why": "the swamp forest",
-  "id": "stilt-reed/d7d91372ad2047b7"
+  "id": "stilt-reed/a79b408226baac35"
  },
  {
   "kind": "slim",
   "at": [
-   169490.8,
-   139292.4,
-   33.5
+   165127.5,
+   138994.2,
+   20.3
   ],
-  "tall": 11.99,
-  "turn": 3.0159901663067337,
+  "tall": 17.39,
+  "turn": 0.9975072067222193,
   "why": "the swamp forest",
-  "id": "stilt-reed/6ca4a7e189e97e03"
+  "id": "stilt-reed/b9b83a55b3a0a29f"
  },
  {
   "kind": "tree",
   "at": [
-   164798.3,
-   142158.0,
-   113.9
+   170023.4,
+   141626.4,
+   93.8
   ],
-  "tall": 18.64,
-  "turn": 1.4074115482372203,
+  "tall": 16.06,
+  "turn": 0.9023927614607915,
   "why": "the swamp forest",
-  "id": "stilt-reed/17256b4c45671096"
+  "id": "stilt-reed/640a432e75d5e37f"
  },
  {
   "kind": "tallpalm",
@@ -15237,7 +15273,7 @@
   "tall": 8.7,
   "turn": 3.1861376227793325,
   "why": "the swamp forest",
-  "id": "stilt-reed/a79b408226baac35"
+  "id": "stilt-reed/b08541f2874be667"
  },
  {
   "kind": "tallpalm",
@@ -15249,19 +15285,19 @@
   "tall": 8.96,
   "turn": 3.987153043941376,
   "why": "the swamp forest",
-  "id": "stilt-reed/b9b83a55b3a0a29f"
+  "id": "stilt-reed/c97e0b4220acdd1a"
  },
  {
-  "kind": "tree",
+  "kind": "slim",
   "at": [
-   166163.1,
-   143150.6,
-   155.5
+   167224.6,
+   142443.7,
+   125.7
   ],
-  "tall": 20.35,
-  "turn": 5.067267693336417,
+  "tall": 11.06,
+  "turn": 5.590038131224874,
   "why": "the swamp forest",
-  "id": "stilt-reed/640a432e75d5e37f"
+  "id": "stilt-reed/a55650fb5337c4a7"
  },
  {
   "kind": "tallpalm",
@@ -15273,7 +15309,7 @@
   "tall": 13.29,
   "turn": 5.325831449922796,
   "why": "the swamp forest",
-  "id": "stilt-reed/b08541f2874be667"
+  "id": "stilt-reed/f514c5a356b2f5eb"
  },
  {
   "kind": "tallpalm",
@@ -15285,7 +15321,7 @@
   "tall": 13.13,
   "turn": 0.6197865288488221,
   "why": "the swamp forest",
-  "id": "stilt-reed/c97e0b4220acdd1a"
+  "id": "stilt-reed/0a0525790f18cc10"
  },
  {
   "kind": "slim",
@@ -15297,7 +15333,7 @@
   "tall": 16.7,
   "turn": 4.3804399858254515,
   "why": "the swamp forest",
-  "id": "stilt-reed/a55650fb5337c4a7"
+  "id": "stilt-reed/b999a81ddcdb1569"
  },
  {
   "kind": "tree",
@@ -15309,43 +15345,91 @@
   "tall": 17.21,
   "turn": 1.9331242075847523,
   "why": "the swamp forest",
-  "id": "stilt-reed/f514c5a356b2f5eb"
+  "id": "stilt-reed/ad39e7e2b532dbb6"
  },
  {
-  "kind": "tree",
+  "kind": "banana",
   "at": [
-   166501.7,
-   141388.6,
-   84.3
+   171971.9,
+   140355.4,
+   58.1
   ],
-  "tall": 15.07,
-  "turn": 0.9399398682076748,
-  "why": "the swamp forest",
-  "id": "stilt-reed/0a0525790f18cc10"
+  "tall": 3.36,
+  "turn": 2.6709113433506495,
+  "why": "where nobody treads",
+  "id": "stilt-reed/fa596d296e56357f"
  },
  {
-  "kind": "tree",
+  "kind": "fern",
+  "at": [
+   169974.3,
+   139154.2,
+   38.0
+  ],
+  "tall": 1.12,
+  "turn": 2.5553989717382155,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0703b21eee1d83a3"
+ },
+ {
+  "kind": "palm",
+  "at": [
+   169929.6,
+   139968.4,
+   51.4
+  ],
+  "tall": 2.42,
+  "turn": 2.449679981589075,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9dcbc4af4cd55740"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169563.9,
+   139857.1,
+   49.9
+  ],
+  "tall": 1.84,
+  "turn": 1.6045877977762404,
+  "why": "where nobody treads",
+  "id": "stilt-reed/47d263b5bfdd40c3"
+ },
+ {
+  "kind": "leafy",
   "at": [
    170322.5,
    139424.3,
-   35.2
+   42.9
   ],
-  "tall": 13.33,
+  "tall": 0.94,
   "turn": 3.14151010479854,
-  "why": "the swamp forest",
-  "id": "stilt-reed/b999a81ddcdb1569"
+  "why": "where nobody treads",
+  "id": "stilt-reed/e0eff5209b296e94"
  },
  {
-  "kind": "tree",
+  "kind": "fern",
   "at": [
-   169676.3,
-   140477.2,
-   52.6
+   167256.5,
+   139283.5,
+   40.9
   ],
-  "tall": 15.24,
-  "turn": 2.918021822627454,
-  "why": "the swamp forest",
-  "id": "stilt-reed/ad39e7e2b532dbb6"
+  "tall": 1.33,
+  "turn": 5.376511869473906,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f3cfacd501ba5621"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167815.5,
+   140893.6,
+   71.1
+  ],
+  "tall": 1.04,
+  "turn": 5.240493597221238,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a4ae6689e9a57213"
  },
  {
   "kind": "leafy",
@@ -15357,7 +15441,7 @@
   "tall": 1.76,
   "turn": 5.653715369400063,
   "why": "where nobody treads",
-  "id": "stilt-reed/fa596d296e56357f"
+  "id": "stilt-reed/b1dc9a58bae6a7ed"
  },
  {
   "kind": "banana",
@@ -15369,7 +15453,7 @@
   "tall": 2.86,
   "turn": 1.617073960475505,
   "why": "where nobody treads",
-  "id": "stilt-reed/0703b21eee1d83a3"
+  "id": "stilt-reed/973246c586f890de"
  },
  {
   "kind": "shrub",
@@ -15381,7 +15465,7 @@
   "tall": 1.6,
   "turn": 2.027021560921539,
   "why": "where nobody treads",
-  "id": "stilt-reed/9dcbc4af4cd55740"
+  "id": "stilt-reed/be465fbc6e512f1f"
  },
  {
   "kind": "fern",
@@ -15393,7 +15477,7 @@
   "tall": 1.32,
   "turn": 2.18693403207839,
   "why": "where nobody treads",
-  "id": "stilt-reed/47d263b5bfdd40c3"
+  "id": "stilt-reed/6120eafcd24c9507"
  },
  {
   "kind": "palm",
@@ -15405,7 +15489,7 @@
   "tall": 2.41,
   "turn": 5.6331260172695465,
   "why": "where nobody treads",
-  "id": "stilt-reed/e0eff5209b296e94"
+  "id": "stilt-reed/f7d316d536b0d626"
  },
  {
   "kind": "banana",
@@ -15417,7 +15501,7 @@
   "tall": 3.66,
   "turn": 0.10801378372929055,
   "why": "where nobody treads",
-  "id": "stilt-reed/f3cfacd501ba5621"
+  "id": "stilt-reed/c1d1336057c34a9b"
  },
  {
   "kind": "banana",
@@ -15429,7 +15513,7 @@
   "tall": 4.03,
   "turn": 4.445172705354738,
   "why": "where nobody treads",
-  "id": "stilt-reed/a4ae6689e9a57213"
+  "id": "stilt-reed/d9011d74d27a3817"
  },
  {
   "kind": "shrub",
@@ -15441,7 +15525,7 @@
   "tall": 1.21,
   "turn": 3.506665208805413,
   "why": "where nobody treads",
-  "id": "stilt-reed/b1dc9a58bae6a7ed"
+  "id": "stilt-reed/ca17ceec5b169feb"
  },
  {
   "kind": "leafy",
@@ -15453,7 +15537,7 @@
   "tall": 1.0,
   "turn": 0.710723595336166,
   "why": "where nobody treads",
-  "id": "stilt-reed/973246c586f890de"
+  "id": "stilt-reed/56b3968e51716f25"
  },
  {
   "kind": "fern",
@@ -15465,7 +15549,7 @@
   "tall": 1.19,
   "turn": 2.2493595374575746,
   "why": "where nobody treads",
-  "id": "stilt-reed/be465fbc6e512f1f"
+  "id": "stilt-reed/f293693fc42b6b2a"
  },
  {
   "kind": "fern",
@@ -15477,7 +15561,7 @@
   "tall": 1.09,
   "turn": 5.379322020219653,
   "why": "where nobody treads",
-  "id": "stilt-reed/6120eafcd24c9507"
+  "id": "stilt-reed/809b42a1df82c932"
  },
  {
   "kind": "leafy",
@@ -15489,7 +15573,7 @@
   "tall": 1.11,
   "turn": 6.154535276577619,
   "why": "where nobody treads",
-  "id": "stilt-reed/f7d316d536b0d626"
+  "id": "stilt-reed/e39a9aaf7584bf11"
  },
  {
   "kind": "banana",
@@ -15501,7 +15585,7 @@
   "tall": 2.73,
   "turn": 3.173962607275457,
   "why": "where nobody treads",
-  "id": "stilt-reed/c1d1336057c34a9b"
+  "id": "stilt-reed/bef2ba5f414a5736"
  },
  {
   "kind": "fern",
@@ -15513,7 +15597,7 @@
   "tall": 0.9,
   "turn": 3.8794151447985894,
   "why": "where nobody treads",
-  "id": "stilt-reed/d9011d74d27a3817"
+  "id": "stilt-reed/1a83c92db67d8c1f"
  },
  {
   "kind": "leafy",
@@ -15525,7 +15609,7 @@
   "tall": 0.99,
   "turn": 5.692230378094868,
   "why": "where nobody treads",
-  "id": "stilt-reed/ca17ceec5b169feb"
+  "id": "stilt-reed/3977301aac06f9eb"
  },
  {
   "kind": "reed",
@@ -15537,7 +15621,7 @@
   "tall": 1.97,
   "turn": 4.1301996887076955,
   "why": "where nobody treads",
-  "id": "stilt-reed/56b3968e51716f25"
+  "id": "stilt-reed/7a087b85b94cb349"
  },
  {
   "kind": "leafy",
@@ -15549,7 +15633,7 @@
   "tall": 1.1,
   "turn": 0.01766972798765755,
   "why": "where nobody treads",
-  "id": "stilt-reed/f293693fc42b6b2a"
+  "id": "stilt-reed/a6e43dbd23ed0493"
  },
  {
   "kind": "fern",
@@ -15561,7 +15645,7 @@
   "tall": 1.12,
   "turn": 0.6201766531052545,
   "why": "where nobody treads",
-  "id": "stilt-reed/809b42a1df82c932"
+  "id": "stilt-reed/007dde5ee24602a1"
  },
  {
   "kind": "leafy",
@@ -15573,7 +15657,7 @@
   "tall": 1.19,
   "turn": 5.962101661033151,
   "why": "where nobody treads",
-  "id": "stilt-reed/e39a9aaf7584bf11"
+  "id": "stilt-reed/dabe8789fd91d388"
  },
  {
   "kind": "shrub",
@@ -15585,7 +15669,7 @@
   "tall": 2.3,
   "turn": 2.4624720031720626,
   "why": "where nobody treads",
-  "id": "stilt-reed/bef2ba5f414a5736"
+  "id": "stilt-reed/76c1ad91feb43747"
  },
  {
   "kind": "fern",
@@ -15597,7 +15681,7 @@
   "tall": 0.93,
   "turn": 5.04220233011974,
   "why": "where nobody treads",
-  "id": "stilt-reed/1a83c92db67d8c1f"
+  "id": "stilt-reed/fca222140dba6a65"
  },
  {
   "kind": "leafy",
@@ -15609,7 +15693,7 @@
   "tall": 1.0,
   "turn": 1.7813427950000007,
   "why": "where nobody treads",
-  "id": "stilt-reed/3977301aac06f9eb"
+  "id": "stilt-reed/294581dc2dd1763c"
  },
  {
   "kind": "leafy",
@@ -15621,7 +15705,7 @@
   "tall": 1.39,
   "turn": 4.945863683718111,
   "why": "where nobody treads",
-  "id": "stilt-reed/7a087b85b94cb349"
+  "id": "stilt-reed/bc9e38f93e431385"
  },
  {
   "kind": "leafy",
@@ -15633,7 +15717,7 @@
   "tall": 1.25,
   "turn": 4.879306523221793,
   "why": "where nobody treads",
-  "id": "stilt-reed/a6e43dbd23ed0493"
+  "id": "stilt-reed/ef28e290a334c18e"
  },
  {
   "kind": "leafy",
@@ -15645,7 +15729,7 @@
   "tall": 1.3,
   "turn": 5.387256397188041,
   "why": "where nobody treads",
-  "id": "stilt-reed/007dde5ee24602a1"
+  "id": "stilt-reed/b749342b59d20118"
  },
  {
   "kind": "fern",
@@ -15657,7 +15741,7 @@
   "tall": 1.06,
   "turn": 1.4133228977851817,
   "why": "where nobody treads",
-  "id": "stilt-reed/dabe8789fd91d388"
+  "id": "stilt-reed/7e7596ddc47dbe88"
  },
  {
   "kind": "shrub",
@@ -15669,7 +15753,7 @@
   "tall": 1.69,
   "turn": 0.031307202875669495,
   "why": "where nobody treads",
-  "id": "stilt-reed/76c1ad91feb43747"
+  "id": "stilt-reed/f44e62b6d7664854"
  },
  {
   "kind": "fern",
@@ -15681,7 +15765,7 @@
   "tall": 1.06,
   "turn": 4.162298818786701,
   "why": "where nobody treads",
-  "id": "stilt-reed/fca222140dba6a65"
+  "id": "stilt-reed/b544714667d4ab55"
  },
  {
   "kind": "fern",
@@ -15693,7 +15777,7 @@
   "tall": 0.88,
   "turn": 0.7618981145420173,
   "why": "where nobody treads",
-  "id": "stilt-reed/294581dc2dd1763c"
+  "id": "stilt-reed/41abbf8a10365fb2"
  },
  {
   "kind": "palm",
@@ -15705,7 +15789,7 @@
   "tall": 2.68,
   "turn": 5.086859797625503,
   "why": "where nobody treads",
-  "id": "stilt-reed/bc9e38f93e431385"
+  "id": "stilt-reed/4b0273ce17c215bf"
  },
  {
   "kind": "fern",
@@ -15717,7 +15801,7 @@
   "tall": 0.73,
   "turn": 2.6908450640230184,
   "why": "where nobody treads",
-  "id": "stilt-reed/ef28e290a334c18e"
+  "id": "stilt-reed/6741a65995c8adab"
  },
  {
   "kind": "palm",
@@ -15729,7 +15813,7 @@
   "tall": 2.43,
   "turn": 3.2652700615469614,
   "why": "where nobody treads",
-  "id": "stilt-reed/b749342b59d20118"
+  "id": "stilt-reed/2b776cab1773fe26"
  },
  {
   "kind": "fern",
@@ -15741,7 +15825,7 @@
   "tall": 0.83,
   "turn": 3.093299168736453,
   "why": "where nobody treads",
-  "id": "stilt-reed/7e7596ddc47dbe88"
+  "id": "stilt-reed/456b0c02a8bffb65"
  },
  {
   "kind": "leafy",
@@ -15753,7 +15837,7 @@
   "tall": 1.24,
   "turn": 1.8212973534467465,
   "why": "where nobody treads",
-  "id": "stilt-reed/f44e62b6d7664854"
+  "id": "stilt-reed/c16cc846564c40a9"
  },
  {
   "kind": "fern",
@@ -15765,7 +15849,7 @@
   "tall": 0.84,
   "turn": 2.450269077110239,
   "why": "where nobody treads",
-  "id": "stilt-reed/b544714667d4ab55"
+  "id": "stilt-reed/c21d3aae93a0eadd"
  },
  {
   "kind": "shrub",
@@ -15777,7 +15861,7 @@
   "tall": 1.68,
   "turn": 2.9637240794158877,
   "why": "where nobody treads",
-  "id": "stilt-reed/41abbf8a10365fb2"
+  "id": "stilt-reed/1f1d5933c6e2aa1b"
  },
  {
   "kind": "fern",
@@ -15789,7 +15873,7 @@
   "tall": 1.17,
   "turn": 2.622133436273208,
   "why": "where nobody treads",
-  "id": "stilt-reed/4b0273ce17c215bf"
+  "id": "stilt-reed/0c4079bfb2f82799"
  },
  {
   "kind": "fern",
@@ -15801,7 +15885,7 @@
   "tall": 0.78,
   "turn": 5.009679618197697,
   "why": "where nobody treads",
-  "id": "stilt-reed/6741a65995c8adab"
+  "id": "stilt-reed/438f5e2c6a25afa0"
  },
  {
   "kind": "shrub",
@@ -15813,7 +15897,7 @@
   "tall": 1.76,
   "turn": 4.539133685363145,
   "why": "where nobody treads",
-  "id": "stilt-reed/2b776cab1773fe26"
+  "id": "stilt-reed/613b2d4bdcdc723e"
  },
  {
   "kind": "leafy",
@@ -15825,7 +15909,7 @@
   "tall": 1.54,
   "turn": 1.213607248730867,
   "why": "where nobody treads",
-  "id": "stilt-reed/456b0c02a8bffb65"
+  "id": "stilt-reed/5e0897f6a781589b"
  },
  {
   "kind": "shrub",
@@ -15837,7 +15921,7 @@
   "tall": 1.65,
   "turn": 1.781591994450506,
   "why": "where nobody treads",
-  "id": "stilt-reed/c16cc846564c40a9"
+  "id": "stilt-reed/c8c21b5c1dea3b8f"
  },
  {
   "kind": "leafy",
@@ -15849,7 +15933,7 @@
   "tall": 1.53,
   "turn": 2.7653774584237087,
   "why": "where nobody treads",
-  "id": "stilt-reed/c21d3aae93a0eadd"
+  "id": "stilt-reed/960ba24c2ba6cbe8"
  },
  {
   "kind": "fern",
@@ -15861,7 +15945,7 @@
   "tall": 0.79,
   "turn": 1.0876003013570212,
   "why": "where nobody treads",
-  "id": "stilt-reed/1f1d5933c6e2aa1b"
+  "id": "stilt-reed/9fa2110adbed0244"
  },
  {
   "kind": "shrub",
@@ -15873,7 +15957,7 @@
   "tall": 1.31,
   "turn": 4.59458868678181,
   "why": "where nobody treads",
-  "id": "stilt-reed/0c4079bfb2f82799"
+  "id": "stilt-reed/33130bf6612ba143"
  },
  {
   "kind": "fern",
@@ -15885,7 +15969,7 @@
   "tall": 1.27,
   "turn": 0.6215834090664938,
   "why": "where nobody treads",
-  "id": "stilt-reed/438f5e2c6a25afa0"
+  "id": "stilt-reed/188f392226cc1284"
  },
  {
   "kind": "fern",
@@ -15897,7 +15981,7 @@
   "tall": 0.91,
   "turn": 0.7474768858221341,
   "why": "where nobody treads",
-  "id": "stilt-reed/613b2d4bdcdc723e"
+  "id": "stilt-reed/deaa33f2903c889c"
  },
  {
   "kind": "shrub",
@@ -15909,7 +15993,7 @@
   "tall": 2.15,
   "turn": 3.192123473693882,
   "why": "where nobody treads",
-  "id": "stilt-reed/5e0897f6a781589b"
+  "id": "stilt-reed/6be820855b99a51a"
  },
  {
   "kind": "leafy",
@@ -15921,7 +16005,7 @@
   "tall": 1.88,
   "turn": 2.297782024824454,
   "why": "where nobody treads",
-  "id": "stilt-reed/c8c21b5c1dea3b8f"
+  "id": "stilt-reed/2b1844168fcf16a9"
  },
  {
   "kind": "reed",
@@ -15933,7 +16017,7 @@
   "tall": 2.02,
   "turn": 4.4816497302760165,
   "why": "where nobody treads",
-  "id": "stilt-reed/960ba24c2ba6cbe8"
+  "id": "stilt-reed/604bdbf543175061"
  },
  {
   "kind": "fern",
@@ -15945,7 +16029,7 @@
   "tall": 1.01,
   "turn": 5.948362756868208,
   "why": "where nobody treads",
-  "id": "stilt-reed/9fa2110adbed0244"
+  "id": "stilt-reed/8ee8ff6ac72613ca"
  },
  {
   "kind": "leafy",
@@ -15957,7 +16041,7 @@
   "tall": 1.19,
   "turn": 6.161981722005367,
   "why": "where nobody treads",
-  "id": "stilt-reed/33130bf6612ba143"
+  "id": "stilt-reed/0327208ffeb5c6c2"
  },
  {
   "kind": "leafy",
@@ -15969,7 +16053,7 @@
   "tall": 1.43,
   "turn": 1.625970339822198,
   "why": "where nobody treads",
-  "id": "stilt-reed/188f392226cc1284"
+  "id": "stilt-reed/202c2349f0c68355"
  },
  {
   "kind": "leafy",
@@ -15981,7 +16065,7 @@
   "tall": 1.63,
   "turn": 5.949208039411953,
   "why": "where nobody treads",
-  "id": "stilt-reed/deaa33f2903c889c"
+  "id": "stilt-reed/bfe6ff2d46d5f864"
  },
  {
   "kind": "shrub",
@@ -15993,7 +16077,7 @@
   "tall": 1.57,
   "turn": 3.229766328195558,
   "why": "where nobody treads",
-  "id": "stilt-reed/6be820855b99a51a"
+  "id": "stilt-reed/eb49293127dea1a6"
  },
  {
   "kind": "fern",
@@ -16005,7 +16089,7 @@
   "tall": 1.11,
   "turn": 3.8482819330496767,
   "why": "where nobody treads",
-  "id": "stilt-reed/2b1844168fcf16a9"
+  "id": "stilt-reed/c6842a2b5a454127"
  },
  {
   "kind": "leafy",
@@ -16017,7 +16101,7 @@
   "tall": 1.34,
   "turn": 1.9081916074030478,
   "why": "where nobody treads",
-  "id": "stilt-reed/604bdbf543175061"
+  "id": "stilt-reed/9ecea481a6b65932"
  },
  {
   "kind": "reed",
@@ -16029,7 +16113,7 @@
   "tall": 2.06,
   "turn": 3.9388455967789313,
   "why": "where nobody treads",
-  "id": "stilt-reed/8ee8ff6ac72613ca"
+  "id": "stilt-reed/ec940402d489f7bb"
  },
  {
   "kind": "palm",
@@ -16041,7 +16125,7 @@
   "tall": 2.06,
   "turn": 0.09615745611660957,
   "why": "where nobody treads",
-  "id": "stilt-reed/0327208ffeb5c6c2"
+  "id": "stilt-reed/64ae42550fd3caa7"
  },
  {
   "kind": "fern",
@@ -16053,7 +16137,7 @@
   "tall": 0.83,
   "turn": 4.842167106956173,
   "why": "where nobody treads",
-  "id": "stilt-reed/202c2349f0c68355"
+  "id": "stilt-reed/8f45651fcc445bf8"
  },
  {
   "kind": "fern",
@@ -16065,7 +16149,7 @@
   "tall": 1.28,
   "turn": 0.464879645736243,
   "why": "where nobody treads",
-  "id": "stilt-reed/bfe6ff2d46d5f864"
+  "id": "stilt-reed/a7a27f4cea84bb84"
  },
  {
   "kind": "palm",
@@ -16077,7 +16161,7 @@
   "tall": 1.61,
   "turn": 3.980509265214821,
   "why": "where nobody treads",
-  "id": "stilt-reed/eb49293127dea1a6"
+  "id": "stilt-reed/7fef7d5c8f4e0141"
  },
  {
   "kind": "palm",
@@ -16089,7 +16173,7 @@
   "tall": 1.94,
   "turn": 3.16199708994743,
   "why": "where nobody treads",
-  "id": "stilt-reed/c6842a2b5a454127"
+  "id": "stilt-reed/9c8e50e961996de4"
  },
  {
   "kind": "leafy",
@@ -16101,7 +16185,7 @@
   "tall": 1.17,
   "turn": 0.8552104043487628,
   "why": "where nobody treads",
-  "id": "stilt-reed/9ecea481a6b65932"
+  "id": "stilt-reed/efd16ce2db1e1bf8"
  },
  {
   "kind": "leafy",
@@ -16113,7 +16197,7 @@
   "tall": 1.23,
   "turn": 1.4070712241301204,
   "why": "where nobody treads",
-  "id": "stilt-reed/ec940402d489f7bb"
+  "id": "stilt-reed/c5becbbe17d38cb7"
  },
  {
   "kind": "fern",
@@ -16125,7 +16209,7 @@
   "tall": 0.76,
   "turn": 2.341684146050516,
   "why": "where nobody treads",
-  "id": "stilt-reed/64ae42550fd3caa7"
+  "id": "stilt-reed/97cbf44ded72bd48"
  },
  {
   "kind": "fern",
@@ -16137,7 +16221,7 @@
   "tall": 0.95,
   "turn": 0.7669590039338291,
   "why": "where nobody treads",
-  "id": "stilt-reed/8f45651fcc445bf8"
+  "id": "stilt-reed/4f19ff23e88ccf5d"
  },
  {
   "kind": "fern",
@@ -16149,7 +16233,7 @@
   "tall": 1.3,
   "turn": 2.354524786366059,
   "why": "where nobody treads",
-  "id": "stilt-reed/a7a27f4cea84bb84"
+  "id": "stilt-reed/55d44a6212e906d9"
  },
  {
   "kind": "palm",
@@ -16161,7 +16245,7 @@
   "tall": 2.46,
   "turn": 3.832642153477882,
   "why": "where nobody treads",
-  "id": "stilt-reed/7fef7d5c8f4e0141"
+  "id": "stilt-reed/960d16e772c6e962"
  },
  {
   "kind": "banana",
@@ -16173,7 +16257,7 @@
   "tall": 3.83,
   "turn": 2.162391620532921,
   "why": "where nobody treads",
-  "id": "stilt-reed/9c8e50e961996de4"
+  "id": "stilt-reed/6c4245491d6ab322"
  },
  {
   "kind": "banana",
@@ -16185,7 +16269,7 @@
   "tall": 3.1,
   "turn": 0.14770404084729918,
   "why": "where nobody treads",
-  "id": "stilt-reed/efd16ce2db1e1bf8"
+  "id": "stilt-reed/e18b792fb805a462"
  },
  {
   "kind": "leafy",
@@ -16197,7 +16281,7 @@
   "tall": 1.21,
   "turn": 6.008849323852128,
   "why": "where nobody treads",
-  "id": "stilt-reed/c5becbbe17d38cb7"
+  "id": "stilt-reed/ce0625960e746540"
  },
  {
   "kind": "fern",
@@ -16209,7 +16293,7 @@
   "tall": 1.03,
   "turn": 4.03546535130694,
   "why": "where nobody treads",
-  "id": "stilt-reed/97cbf44ded72bd48"
+  "id": "stilt-reed/154bfe7d386b0ba9"
  },
  {
   "kind": "fern",
@@ -16221,7 +16305,7 @@
   "tall": 1.39,
   "turn": 1.2446547792722105,
   "why": "where nobody treads",
-  "id": "stilt-reed/4f19ff23e88ccf5d"
+  "id": "stilt-reed/10c6d525ddcfc8ac"
  },
  {
   "kind": "shrub",
@@ -16233,7 +16317,7 @@
   "tall": 1.57,
   "turn": 2.7968023482557105,
   "why": "where nobody treads",
-  "id": "stilt-reed/55d44a6212e906d9"
+  "id": "stilt-reed/f2fe6c6f68b214de"
  },
  {
   "kind": "palm",
@@ -16245,7 +16329,7 @@
   "tall": 2.23,
   "turn": 5.8254101498257524,
   "why": "where nobody treads",
-  "id": "stilt-reed/960d16e772c6e962"
+  "id": "stilt-reed/f6dec37981482431"
  },
  {
   "kind": "banana",
@@ -16257,7 +16341,7 @@
   "tall": 3.02,
   "turn": 0.07038062850470947,
   "why": "where nobody treads",
-  "id": "stilt-reed/6c4245491d6ab322"
+  "id": "stilt-reed/d8ecb21917a42460"
  },
  {
   "kind": "banana",
@@ -16269,7 +16353,7 @@
   "tall": 3.56,
   "turn": 3.0020012842151718,
   "why": "where nobody treads",
-  "id": "stilt-reed/e18b792fb805a462"
+  "id": "stilt-reed/18541a291273f497"
  },
  {
   "kind": "fern",
@@ -16281,7 +16365,7 @@
   "tall": 1.24,
   "turn": 4.12903291455334,
   "why": "where nobody treads",
-  "id": "stilt-reed/ce0625960e746540"
+  "id": "stilt-reed/976865182698a263"
  },
  {
   "kind": "banana",
@@ -16293,7 +16377,7 @@
   "tall": 3.36,
   "turn": 1.5589492381749135,
   "why": "where nobody treads",
-  "id": "stilt-reed/154bfe7d386b0ba9"
+  "id": "stilt-reed/08e41c116f3045c4"
  },
  {
   "kind": "palm",
@@ -16305,7 +16389,7 @@
   "tall": 2.56,
   "turn": 3.096704335422495,
   "why": "where nobody treads",
-  "id": "stilt-reed/10c6d525ddcfc8ac"
+  "id": "stilt-reed/16e081c55b683a4c"
  },
  {
   "kind": "leafy",
@@ -16317,7 +16401,7 @@
   "tall": 1.02,
   "turn": 0.39594641187149243,
   "why": "where nobody treads",
-  "id": "stilt-reed/f2fe6c6f68b214de"
+  "id": "stilt-reed/221934988fed73a1"
  },
  {
   "kind": "fern",
@@ -16329,7 +16413,7 @@
   "tall": 0.81,
   "turn": 1.2436588016141257,
   "why": "where nobody treads",
-  "id": "stilt-reed/f6dec37981482431"
+  "id": "stilt-reed/1d78e6157da47c75"
  },
  {
   "kind": "shrub",
@@ -16341,7 +16425,7 @@
   "tall": 2.17,
   "turn": 3.847972501381716,
   "why": "where nobody treads",
-  "id": "stilt-reed/d8ecb21917a42460"
+  "id": "stilt-reed/ae273d67821e407c"
  },
  {
   "kind": "leafy",
@@ -16353,7 +16437,7 @@
   "tall": 1.17,
   "turn": 1.4858059406000372,
   "why": "where nobody treads",
-  "id": "stilt-reed/18541a291273f497"
+  "id": "stilt-reed/85d599a99d015506"
  },
  {
   "kind": "fern",
@@ -16365,7 +16449,7 @@
   "tall": 1.09,
   "turn": 2.214231423975007,
   "why": "where nobody treads",
-  "id": "stilt-reed/976865182698a263"
+  "id": "stilt-reed/568b7d9729b7facf"
  },
  {
   "kind": "shrub",
@@ -16377,7 +16461,7 @@
   "tall": 1.52,
   "turn": 4.280608445047716,
   "why": "where nobody treads",
-  "id": "stilt-reed/08e41c116f3045c4"
+  "id": "stilt-reed/c9f4f10dd5b780b4"
  },
  {
   "kind": "fern",
@@ -16389,7 +16473,7 @@
   "tall": 1.33,
   "turn": 6.241844705479507,
   "why": "where nobody treads",
-  "id": "stilt-reed/16e081c55b683a4c"
+  "id": "stilt-reed/760d833579ce55a8"
  },
  {
   "kind": "fern",
@@ -16401,7 +16485,7 @@
   "tall": 1.2,
   "turn": 0.8155776867726877,
   "why": "where nobody treads",
-  "id": "stilt-reed/221934988fed73a1"
+  "id": "stilt-reed/bfdfba91fe88bccf"
  },
  {
   "kind": "palm",
@@ -16413,7 +16497,7 @@
   "tall": 2.62,
   "turn": 0.5118658598127735,
   "why": "where nobody treads",
-  "id": "stilt-reed/1d78e6157da47c75"
+  "id": "stilt-reed/a99ae50c6b7d70a3"
  },
  {
   "kind": "leafy",
@@ -16425,7 +16509,7 @@
   "tall": 1.3,
   "turn": 4.036831006989491,
   "why": "where nobody treads",
-  "id": "stilt-reed/ae273d67821e407c"
+  "id": "stilt-reed/9d9286efdeeede05"
  },
  {
   "kind": "banana",
@@ -16437,7 +16521,7 @@
   "tall": 2.87,
   "turn": 6.133402778060577,
   "why": "where nobody treads",
-  "id": "stilt-reed/85d599a99d015506"
+  "id": "stilt-reed/0e61bbec210a1e71"
  },
  {
   "kind": "fern",
@@ -16449,7 +16533,7 @@
   "tall": 0.94,
   "turn": 0.25807415321500593,
   "why": "where nobody treads",
-  "id": "stilt-reed/568b7d9729b7facf"
+  "id": "stilt-reed/f630a975592096b4"
  },
  {
   "kind": "fern",
@@ -16461,7 +16545,7 @@
   "tall": 1.33,
   "turn": 1.0511105102354603,
   "why": "where nobody treads",
-  "id": "stilt-reed/c9f4f10dd5b780b4"
+  "id": "stilt-reed/499e160e080b85dd"
  },
  {
   "kind": "palm",
@@ -16473,7 +16557,7 @@
   "tall": 1.67,
   "turn": 2.1505005722392587,
   "why": "where nobody treads",
-  "id": "stilt-reed/760d833579ce55a8"
+  "id": "stilt-reed/df4e4b6f0ad8080d"
  },
  {
   "kind": "fern",
@@ -16485,7 +16569,7 @@
   "tall": 0.73,
   "turn": 2.0272355452404813,
   "why": "where nobody treads",
-  "id": "stilt-reed/bfdfba91fe88bccf"
+  "id": "stilt-reed/8d0e715a0cd42e18"
  },
  {
   "kind": "fern",
@@ -16497,7 +16581,7 @@
   "tall": 1.15,
   "turn": 3.1780304685409515,
   "why": "where nobody treads",
-  "id": "stilt-reed/a99ae50c6b7d70a3"
+  "id": "stilt-reed/f0824d6504262662"
  },
  {
   "kind": "fern",
@@ -16509,7 +16593,7 @@
   "tall": 0.72,
   "turn": 5.814246688117715,
   "why": "where nobody treads",
-  "id": "stilt-reed/9d9286efdeeede05"
+  "id": "stilt-reed/29cded2373df31a7"
  },
  {
   "kind": "fern",
@@ -16521,7 +16605,7 @@
   "tall": 1.07,
   "turn": 4.083887310348737,
   "why": "where nobody treads",
-  "id": "stilt-reed/0e61bbec210a1e71"
+  "id": "stilt-reed/3691c7148bcfc74c"
  },
  {
   "kind": "leafy",
@@ -16533,7 +16617,7 @@
   "tall": 1.1,
   "turn": 5.522192976429004,
   "why": "where nobody treads",
-  "id": "stilt-reed/f630a975592096b4"
+  "id": "stilt-reed/bccc398f8a4e3f9f"
  },
  {
   "kind": "shrub",
@@ -16545,7 +16629,7 @@
   "tall": 1.74,
   "turn": 0.8842855910061218,
   "why": "where nobody treads",
-  "id": "stilt-reed/499e160e080b85dd"
+  "id": "stilt-reed/48cdbb0f0d100fe8"
  },
  {
   "kind": "shrub",
@@ -16557,7 +16641,7 @@
   "tall": 1.51,
   "turn": 4.221333891862012,
   "why": "where nobody treads",
-  "id": "stilt-reed/df4e4b6f0ad8080d"
+  "id": "stilt-reed/0a1c7e49cd8050f4"
  },
  {
   "kind": "fern",
@@ -16569,7 +16653,7 @@
   "tall": 1.38,
   "turn": 5.386816760545887,
   "why": "where nobody treads",
-  "id": "stilt-reed/8d0e715a0cd42e18"
+  "id": "stilt-reed/2814eddb7b322837"
  },
  {
   "kind": "leafy",
@@ -16581,7 +16665,7 @@
   "tall": 1.82,
   "turn": 5.824935487921922,
   "why": "where nobody treads",
-  "id": "stilt-reed/f0824d6504262662"
+  "id": "stilt-reed/bda6aa1642e87ce9"
  },
  {
   "kind": "banana",
@@ -16593,7 +16677,7 @@
   "tall": 3.64,
   "turn": 4.736177106435789,
   "why": "where nobody treads",
-  "id": "stilt-reed/29cded2373df31a7"
+  "id": "stilt-reed/404bc39a61cf6c90"
  },
  {
   "kind": "fern",
@@ -16605,7 +16689,7 @@
   "tall": 0.84,
   "turn": 1.1432419545793764,
   "why": "where nobody treads",
-  "id": "stilt-reed/3691c7148bcfc74c"
+  "id": "stilt-reed/2dcb975b33f70883"
  },
  {
   "kind": "palm",
@@ -16617,7 +16701,7 @@
   "tall": 2.24,
   "turn": 5.053331578759307,
   "why": "where nobody treads",
-  "id": "stilt-reed/bccc398f8a4e3f9f"
+  "id": "stilt-reed/1275df29fd1ff514"
  },
  {
   "kind": "fern",
@@ -16629,7 +16713,7 @@
   "tall": 1.22,
   "turn": 0.3478780871316164,
   "why": "where nobody treads",
-  "id": "stilt-reed/48cdbb0f0d100fe8"
+  "id": "stilt-reed/45c0df2abd8f1923"
  },
  {
   "kind": "palm",
@@ -16641,7 +16725,7 @@
   "tall": 2.4,
   "turn": 2.144660882667991,
   "why": "where nobody treads",
-  "id": "stilt-reed/0a1c7e49cd8050f4"
+  "id": "stilt-reed/7a53ed0901aa702f"
  },
  {
   "kind": "shrub",
@@ -16653,7 +16737,7 @@
   "tall": 1.54,
   "turn": 2.382848292483416,
   "why": "where nobody treads",
-  "id": "stilt-reed/2814eddb7b322837"
+  "id": "stilt-reed/aabf2da6bd9719bf"
  },
  {
   "kind": "banana",
@@ -16665,7 +16749,7 @@
   "tall": 4.02,
   "turn": 1.9427674272044795,
   "why": "where nobody treads",
-  "id": "stilt-reed/bda6aa1642e87ce9"
+  "id": "stilt-reed/dd50a67965091f94"
  },
  {
   "kind": "leafy",
@@ -16677,7 +16761,7 @@
   "tall": 1.03,
   "turn": 4.038373978309395,
   "why": "where nobody treads",
-  "id": "stilt-reed/404bc39a61cf6c90"
+  "id": "stilt-reed/3e42c884cbe0a29a"
  },
  {
   "kind": "shrub",
@@ -16689,7 +16773,7 @@
   "tall": 2.18,
   "turn": 1.263772543286426,
   "why": "where nobody treads",
-  "id": "stilt-reed/2dcb975b33f70883"
+  "id": "stilt-reed/f372494d568c26c6"
  },
  {
   "kind": "banana",
@@ -16701,7 +16785,7 @@
   "tall": 3.83,
   "turn": 0.13079250483646457,
   "why": "where nobody treads",
-  "id": "stilt-reed/1275df29fd1ff514"
+  "id": "stilt-reed/171dfdd8294010d8"
  },
  {
   "kind": "banana",
@@ -16713,7 +16797,7 @@
   "tall": 3.29,
   "turn": 1.2540547975440688,
   "why": "where nobody treads",
-  "id": "stilt-reed/45c0df2abd8f1923"
+  "id": "stilt-reed/c186e9c774c4ffea"
  },
  {
   "kind": "banana",
@@ -16725,7 +16809,7 @@
   "tall": 2.85,
   "turn": 4.924687946636261,
   "why": "where nobody treads",
-  "id": "stilt-reed/7a53ed0901aa702f"
+  "id": "stilt-reed/9b8741e24760b560"
  },
  {
   "kind": "fern",
@@ -16737,7 +16821,7 @@
   "tall": 0.79,
   "turn": 6.2235076354679,
   "why": "where nobody treads",
-  "id": "stilt-reed/aabf2da6bd9719bf"
+  "id": "stilt-reed/9ad219194df2bf15"
  },
  {
   "kind": "leafy",
@@ -16749,7 +16833,7 @@
   "tall": 1.11,
   "turn": 5.2949372409820805,
   "why": "where nobody treads",
-  "id": "stilt-reed/dd50a67965091f94"
+  "id": "stilt-reed/5d790ba180f2607d"
  },
  {
   "kind": "shrub",
@@ -16761,7 +16845,7 @@
   "tall": 1.76,
   "turn": 3.19457995476685,
   "why": "where nobody treads",
-  "id": "stilt-reed/3e42c884cbe0a29a"
+  "id": "stilt-reed/71a81abb1de3d4ea"
  },
  {
   "kind": "leafy",
@@ -16773,7 +16857,7 @@
   "tall": 1.07,
   "turn": 0.9002526662161973,
   "why": "where nobody treads",
-  "id": "stilt-reed/f372494d568c26c6"
+  "id": "stilt-reed/12c32be554fcae63"
  },
  {
   "kind": "shrub",
@@ -16785,7 +16869,7 @@
   "tall": 2.34,
   "turn": 3.7733014790969004,
   "why": "where nobody treads",
-  "id": "stilt-reed/171dfdd8294010d8"
+  "id": "stilt-reed/652a35201c8fcae3"
  },
  {
   "kind": "leafy",
@@ -16797,7 +16881,7 @@
   "tall": 1.88,
   "turn": 4.05734352082582,
   "why": "where nobody treads",
-  "id": "stilt-reed/c186e9c774c4ffea"
+  "id": "stilt-reed/e74dd72d055d45c6"
  },
  {
   "kind": "fern",
@@ -16809,7 +16893,7 @@
   "tall": 1.31,
   "turn": 3.821968651400994,
   "why": "where nobody treads",
-  "id": "stilt-reed/9b8741e24760b560"
+  "id": "stilt-reed/15523205c7f0091e"
  },
  {
   "kind": "leafy",
@@ -16821,7 +16905,7 @@
   "tall": 1.65,
   "turn": 0.08286484470374164,
   "why": "where nobody treads",
-  "id": "stilt-reed/9ad219194df2bf15"
+  "id": "stilt-reed/11c3124e74124774"
  },
  {
   "kind": "reed",
@@ -16833,7 +16917,7 @@
   "tall": 1.97,
   "turn": 1.9629336859693192,
   "why": "where nobody treads",
-  "id": "stilt-reed/5d790ba180f2607d"
+  "id": "stilt-reed/f6b518977cbf9fb3"
  },
  {
   "kind": "palm",
@@ -16845,7 +16929,7 @@
   "tall": 1.63,
   "turn": 0.6831925538360599,
   "why": "where nobody treads",
-  "id": "stilt-reed/71a81abb1de3d4ea"
+  "id": "stilt-reed/0ff05f6bd6d10181"
  },
  {
   "kind": "banana",
@@ -16857,7 +16941,7 @@
   "tall": 3.17,
   "turn": 0.18072338450918707,
   "why": "where nobody treads",
-  "id": "stilt-reed/12c32be554fcae63"
+  "id": "stilt-reed/8ed7d8e2fab865a2"
  },
  {
   "kind": "banana",
@@ -16869,7 +16953,7 @@
   "tall": 2.62,
   "turn": 2.866478716455618,
   "why": "where nobody treads",
-  "id": "stilt-reed/652a35201c8fcae3"
+  "id": "stilt-reed/20f7ee8b51ce6a9c"
  },
  {
   "kind": "shrub",
@@ -16881,7 +16965,7 @@
   "tall": 1.72,
   "turn": 0.28784164095890674,
   "why": "where nobody treads",
-  "id": "stilt-reed/e74dd72d055d45c6"
+  "id": "stilt-reed/b89b8f0936912f77"
  },
  {
   "kind": "shrub",
@@ -16893,7 +16977,7 @@
   "tall": 1.34,
   "turn": 5.1945216364739855,
   "why": "where nobody treads",
-  "id": "stilt-reed/15523205c7f0091e"
+  "id": "stilt-reed/b9483687c701f880"
  },
  {
   "kind": "leafy",
@@ -16905,7 +16989,7 @@
   "tall": 1.77,
   "turn": 5.131133765803068,
   "why": "where nobody treads",
-  "id": "stilt-reed/11c3124e74124774"
+  "id": "stilt-reed/865de50ba222a6ad"
  },
  {
   "kind": "banana",
@@ -16917,7 +17001,7 @@
   "tall": 4.03,
   "turn": 5.108580048208584,
   "why": "where nobody treads",
-  "id": "stilt-reed/f6b518977cbf9fb3"
+  "id": "stilt-reed/281b627c66b99d52"
  },
  {
   "kind": "banana",
@@ -16929,7 +17013,7 @@
   "tall": 3.8,
   "turn": 6.140507742422833,
   "why": "where nobody treads",
-  "id": "stilt-reed/0ff05f6bd6d10181"
+  "id": "stilt-reed/b949c1eaf87fb287"
  },
  {
   "kind": "shrub",
@@ -16941,7 +17025,7 @@
   "tall": 1.35,
   "turn": 0.721595251069332,
   "why": "where nobody treads",
-  "id": "stilt-reed/8ed7d8e2fab865a2"
+  "id": "stilt-reed/b2b2d2781bc5b9f0"
  },
  {
   "kind": "fern",
@@ -16953,7 +17037,7 @@
   "tall": 0.93,
   "turn": 5.425382912359188,
   "why": "where nobody treads",
-  "id": "stilt-reed/20f7ee8b51ce6a9c"
+  "id": "stilt-reed/1b1687720bb67dd9"
  },
  {
   "kind": "fern",
@@ -16965,7 +17049,7 @@
   "tall": 1.4,
   "turn": 4.3268240464472285,
   "why": "where nobody treads",
-  "id": "stilt-reed/b89b8f0936912f77"
+  "id": "stilt-reed/e22194b2a6d0fb33"
  },
  {
   "kind": "palm",
@@ -16977,7 +17061,7 @@
   "tall": 2.01,
   "turn": 2.8467482446403998,
   "why": "where nobody treads",
-  "id": "stilt-reed/b9483687c701f880"
+  "id": "stilt-reed/2b849fa0f18465a6"
  },
  {
   "kind": "fern",
@@ -16989,7 +17073,7 @@
   "tall": 0.91,
   "turn": 0.8250105290851748,
   "why": "where nobody treads",
-  "id": "stilt-reed/865de50ba222a6ad"
+  "id": "stilt-reed/3ac601707e229aad"
  },
  {
   "kind": "fern",
@@ -17001,7 +17085,7 @@
   "tall": 0.86,
   "turn": 3.177285124799285,
   "why": "where nobody treads",
-  "id": "stilt-reed/281b627c66b99d52"
+  "id": "stilt-reed/086d1eb19951726f"
  },
  {
   "kind": "shrub",
@@ -17013,7 +17097,7 @@
   "tall": 2.22,
   "turn": 2.274154974703019,
   "why": "where nobody treads",
-  "id": "stilt-reed/b949c1eaf87fb287"
+  "id": "stilt-reed/6e3fdc74805d04ff"
  },
  {
   "kind": "palm",
@@ -17025,7 +17109,7 @@
   "tall": 2.78,
   "turn": 3.2759639018115556,
   "why": "where nobody treads",
-  "id": "stilt-reed/b2b2d2781bc5b9f0"
+  "id": "stilt-reed/2c89661e84985b8a"
  },
  {
   "kind": "leafy",
@@ -17037,7 +17121,7 @@
   "tall": 1.32,
   "turn": 2.4437495047838316,
   "why": "where nobody treads",
-  "id": "stilt-reed/1b1687720bb67dd9"
+  "id": "stilt-reed/462192ecd402e8da"
  },
  {
   "kind": "banana",
@@ -17049,7 +17133,7 @@
   "tall": 2.74,
   "turn": 5.056845714192689,
   "why": "where nobody treads",
-  "id": "stilt-reed/e22194b2a6d0fb33"
+  "id": "stilt-reed/8b9f21cc73184ebc"
  },
  {
   "kind": "fern",
@@ -17060,90 +17144,6 @@
   ],
   "tall": 1.01,
   "turn": 1.7838270935450462,
-  "why": "where nobody treads",
-  "id": "stilt-reed/2b849fa0f18465a6"
- },
- {
-  "kind": "leafy",
-  "at": [
-   165293.6,
-   140061.7,
-   53.4
-  ],
-  "tall": 1.12,
-  "turn": 0.40809202297387764,
-  "why": "where nobody treads",
-  "id": "stilt-reed/3ac601707e229aad"
- },
- {
-  "kind": "palm",
-  "at": [
-   168299.1,
-   141948.5,
-   113.7
-  ],
-  "tall": 2.79,
-  "turn": 2.116086435124027,
-  "why": "where nobody treads",
-  "id": "stilt-reed/086d1eb19951726f"
- },
- {
-  "kind": "reed",
-  "at": [
-   166290.8,
-   138906.9,
-   6.0
-  ],
-  "tall": 2.55,
-  "turn": 0.9576404105209628,
-  "why": "where nobody treads",
-  "id": "stilt-reed/6e3fdc74805d04ff"
- },
- {
-  "kind": "leafy",
-  "at": [
-   169654.0,
-   140392.8,
-   58.6
-  ],
-  "tall": 1.39,
-  "turn": 2.032719927263471,
-  "why": "where nobody treads",
-  "id": "stilt-reed/2c89661e84985b8a"
- },
- {
-  "kind": "fern",
-  "at": [
-   169632.2,
-   139754.5,
-   48.1
-  ],
-  "tall": 0.86,
-  "turn": 0.1340959414569439,
-  "why": "where nobody treads",
-  "id": "stilt-reed/462192ecd402e8da"
- },
- {
-  "kind": "fern",
-  "at": [
-   168735.0,
-   141115.6,
-   80.3
-  ],
-  "tall": 1.31,
-  "turn": 1.9863537550052572,
-  "why": "where nobody treads",
-  "id": "stilt-reed/8b9f21cc73184ebc"
- },
- {
-  "kind": "shrub",
-  "at": [
-   164910.8,
-   141836.1,
-   109.5
-  ],
-  "tall": 1.89,
-  "turn": 5.2120012964347975,
   "why": "where nobody treads",
   "id": "stilt-reed/a13f9e5dea2c8645"
  }

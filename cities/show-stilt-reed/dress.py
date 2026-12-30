@@ -191,7 +191,7 @@ def ClayCellar(r):
         d(f"Sparks{i}", lambda i=i: hang.sparks(.21, 1.9, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
     d("RootsA", lambda: hang.roots(1.2, 10, .55, 1), (-.7, .3, 2.16), 0, "roots through the roof")
     d("RootsB", lambda: hang.roots(1.0, 8, .45, 2), (.9, -.7, 2.02), 1, "roots through the roof")
-    d("Moulds", lambda: hang.moulds(1.0, 4, 1.25, 1), (-1.72, -1.50, 0), W+.75, "hands and feet of wood, dipped and hung to dry")
+    d("Moulds", lambda: hang.moulds(1.3, 5, 1.55, 1), (-2.22, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
     d("Slabs", lambda: hang.slabs(.40, .30, 6, 1), (-1.86, -.95, .80), P2, "sheets of rubber")
     d("Bowl", lambda: hang.pot("dish", .17, 1, fill=AMBER*1.1), (-1.68, .10, .80), 0, "sap to dip in")
     d("Bowl2", lambda: hang.pot("bowl", .13, 2, fill=hang.TAR*1.5), (-1.60, -.25, .80), 0, "soot for the black ones")

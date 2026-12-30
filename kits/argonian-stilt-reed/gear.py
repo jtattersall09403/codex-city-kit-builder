@@ -269,6 +269,8 @@ def lamp(who=RIVER, hang="post", seed=0, high=2.5, drop=.5):
     from stock import GLASS
     kw = dict(high=high) if hang == "post" else dict(drop=drop) if hang == "rope" else {}
     m, f = wares.lantern(who.lamp, hang, IRON, GLASS, REED, who.wood, **kw)
+    if GLASS.mat in m.parts:          # oiled hide or paper with a flame behind it: amber, not white
+        m.parts[GLASS.mat] = [(P, U, C*np.array([1., .62, .27]), N) for P, U, C, N in m.parts[GLASS.mat]]
     out = Mesh().add(m)
     out.boxes, out.hulls = m.boxes, m.hulls
     out.fires = [dict(kind=q.get("kind", "lantern"), at=list(map(float, q["at"])), light=True, fixture="built in") for q in f] if isinstance(f, list) else []

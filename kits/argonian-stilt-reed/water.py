@@ -191,13 +191,19 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                 u = (b-a)/L
                 for s, e in ((a, a+u*(L/2-.9)), (b-u*(L/2-.9), b)):
                     if np.hypot(*(e-s)) > .1:
-                        cover.mat(m, s, e, -depth, high+depth, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                        cover.mat(m, s, e, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
                         m.solid((*(s+e)/2, (high-depth)/2), (np.hypot(*(e-s)), .14, high+depth), math.atan2(u[1], u[0]))
-                cover.mat(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high-.75, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                cover.mat(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high-.75, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
                 m.solid((*(a+b)/2, .8+high/2), (L, .14, high-.7), math.atan2(u[1], u[0]))
             else:
-                cover.mat(m, a, b, -depth, high+depth, REED, col=np.asarray(who.tint)*.72, row="cane", seed=i)
+                cover.mat(m, a, b, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
                 m.solid((*(a+b)/2, (high-depth)/2), (L, .14, high+depth), math.atan2(*(b-a)[::-1]))
+        if walls:          # thick withies woven in and out of its posts, on the river's side
+            u = (b-a)/L
+            o = np.array([u[1], -u[0]])*(1 if Polygon(p).exterior.is_ccw else -1)
+            for t, z in enumerate(np.arange(.10 if i != gap else .95, high-.1, .17)):
+                Q = [V(*(a+u*L*j/(2*k)+o*(.03+(.10 if j % 2 == 0 and (j//2+t) % 2 else .02))), z+.012*math.sin(j*2.1+t)) for j in range(2*k+1)]
+                craft.rope(m, Q, .024, REED, "bark", sides=4, col=np.asarray(who.tint)*(.72+.22*((t*7+i) % 3)/2), tail=False)
     c = np.array(inner.exterior.coords)
     for a, b in zip(c, c[1:]):          # the pool's own posts, close enough that a gar cannot pass
         L = np.hypot(*(b-a))

@@ -127,6 +127,61 @@
  {
   "kind": "lantern",
   "at": [
+   139741.0,
+   153606.6,
+   376.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/c5aa4c78163857bc"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   140259.0,
+   153606.6,
+   376.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/57087b42b08cd8be"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   139118.0,
+   153972.0,
+   527.1
+  ],
+  "light": true,
+  "fixture": "built in",
+  "id": "stilt-reed/156a5ba6196e0a74"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   140217.0,
+   155148.0,
+   688.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/2bbf6bd230f8ddb5"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   140868.0,
+   153447.0,
+   194.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/b551ef7385c60921"
+ },
+ {
+  "kind": "lantern",
+  "at": [
    152411.0,
    154038.5,
    430.9
@@ -249,6 +304,61 @@
   "light": false,
   "fixture": "built in",
   "id": "stilt-reed/f3f7212b07a20526"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   152348.0,
+   154014.0,
+   205.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/460de78bee601186"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   152684.0,
+   154014.0,
+   205.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/60153f547708d06a"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   153020.0,
+   154014.0,
+   205.1
+  ],
+  "light": true,
+  "fixture": "built in",
+  "id": "stilt-reed/23012127defff555"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   153356.0,
+   154014.0,
+   205.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/a5ef8362fbe6001f"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   153692.0,
+   154014.0,
+   205.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/320db99a605a1d78"
  },
  {
   "kind": "brazier",

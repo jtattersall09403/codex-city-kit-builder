@@ -93,9 +93,10 @@ def hide(m, surface, stock, row='scraped', out=(0, 0, 1), col=1., back=.55, seed
             m.grid(stock.mat, P-N*thick*1.6, UV, np.clip(C*back, 0, 1), True, flip=not f)
 
 
-def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1.):
+def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1., tone=None):
     """A shell of bone over a bent grid of points P[i, j]: a skull, a shoulder blade, a carapace. The cracks run along i. skip(i, j): a cell left open (a socket);
-    out(i, j, middle): which way it faces, a vector; col: a tone, or a function of (i, j). 2 triangles a cell; call it again with `out` turned for its inner side."""
+    out(i, j, middle): which way it faces, a vector; col: a tone, or a function of (i, j); tone: a colour for each point of the grid, [i, j, 3], so a stain runs over cells
+    with no step between them. 2 triangles a cell; call it again with `out` turned for its inner side."""
     P = np.asarray(P, float)
     va, vb = float(stock.v(row, .06)), float(stock.v(row, .94))
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, P.shape[1]//2], axis=0), axis=1))]/stock.metres
@@ -106,9 +107,10 @@ def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1.):
             q = [P[i, j], P[i+1, j], P[i+1, j+1], P[i, j+1]]
             a, b = (va, vb) if j % 2 == 0 else (vb, va)          # folded at every other line, so no edge of the row shows
             uv = [(d[i]+j*.037, a), (d[i+1]+j*.037, a), (d[i+1]+j*.037, b), (d[i]+j*.037, b)]
+            c = (col(i, j) if callable(col) else col) if tone is None else np.array([tone[i, j], tone[i+1, j], tone[i+1, j+1], tone[i, j+1]], float)
             if out is not None and np.cross(q[1]-q[0], q[3]-q[0]) @ np.asarray(out(i, j, np.mean(q, 0)), float) < 0:
-                q, uv = q[::-1], uv[::-1]
-            m.quad(stock.mat, *q, uv, col(i, j) if callable(col) else col)
+                q, uv, c = q[::-1], uv[::-1], c if tone is None else c[::-1]
+            m.quad(stock.mat, *q, uv, c)
 
 
 def cutout(m, outline, across, stock, row='eel', col=1., thick=.012, seed=0):

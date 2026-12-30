@@ -1,0 +1,9 @@
+[
+{"scene": "weir-house", "room": "WeirHouse", "kind": "pool", "top": [0, 0, -2.2], "foot": [0, 0, -3.8], "wide": 6.0, "deep": 1.6, "colour": "green-brown, clear at the ledge", "why": "the gars' pool under the family's floor, seen through the hatch; still, with a slow turn where the river comes in by the gap"},
+{"scene": "weir-house", "room": null, "kind": "channel", "top": [-1.5, -21, 0], "foot": [1.4, 2.4, 0], "wide": 33.0, "deep": 2.4, "colour": "brown river", "why": "the river itself: it should be seen to run through the weir and turn in the fish-maze"},
+{"scene": "bone-post", "room": "ClayCellar", "kind": "pool", "top": [0, -0.6, 0.01], "foot": [0, -0.6, 0], "wide": 1.1, "deep": 0.02, "colour": "dark", "why": "a puddle on the cellar's floor under the roots; ours is a drawn sheet until docs/water.md has a puddle"},
+{"scene": "bone-post", "room": "ClayCellar", "kind": "drip", "top": [0.2, -0.6, 2.3], "foot": [0, -0.6, 0.01], "wide": 0.05, "deep": 0, "colour": "clear", "why": "the root ends drip into the puddle"},
+{"scene": "drowned-steps", "room": "StiltHall", "kind": "flooded", "top": [0, 0, -3.0], "foot": [0, 0, -4.2], "wide": 7.2, "deep": 1.2, "colour": "dark green, lit from below", "why": "the drowned villa under the tavern, reached by the stair"},
+{"scene": "two-harbours", "room": "Vault", "kind": "flooded", "top": [0, 0, -1.2], "foot": [0, 0, -4.2], "wide": 4.2, "deep": 3.0, "colour": "blue-green, lit from the arch", "why": "the lower store: swimmers come in by the arch and up the stair"},
+{"scene": "two-harbours", "room": null, "kind": "channel", "top": [199, 180, 0], "foot": [201, 204, 0], "wide": 18.0, "deep": 3.0, "colour": "dark harbour water", "why": "the harbour between Archon's quay and the haulers' shore; doors stand on its floor"}
+]

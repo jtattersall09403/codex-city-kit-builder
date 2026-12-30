@@ -225,7 +225,7 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
             P = np.array([f.at(np.array([x]), np.array([y]), np.array([.09]))[0] for x, y in q])
             if np.cross(P[1]-P[0], P[2]-P[0]) @ f.out < 0:
                 P, q = P[::-1], q[::-1]
-            mat = WHITE if i % 2 == 0 else BRICK
+            mat = WHITE
             m.quad(mat, *P, f.uv(np.array([x for x, _ in q]), np.array([y for _, y in q]), mat), np.clip(green(P, 0.)*(1.25 if mat == WHITE else .80), 0, 1))
         for x in (s0, s0+arch):
             z = quay+1.68 if not under else low+1.42
@@ -297,6 +297,7 @@ def waterstair(w=3.6, z=1.2, low=-3., seed=0, tread=.34):
     L = n*tread
     for s in (-1, 1):
         f = [V(s*(w/2+.18), 0, z), V(s*(w/2+.18), -L, low+.1), V(s*(w/2+.18), 0, low)]
+        m.hull([p+V(x, 0, dz) for p in f[:2] for x in (-.17, .17) for dz in (-.12, .22)])
         craft.member(m, f[0]+Z*.05-V(0, -.1, 0), f[1]+Z*.12, .34, .22, STONE, "all", col=.85, arris=.02, seed=s)
     return m
 
@@ -340,19 +341,43 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
     m = Mesh()
     y0, y1 = -l/2, l/2
 
-    def shell_(z0, spr, ris, tide):
+    def shell_(z0, spr, ris, tide, well=None):          # well: (x0, y0, x1, y1) left open for a stair
         n = 9
         A = np.linspace(0, math.pi, n+1)
+        if well:
+            A = np.sort(np.r_[A[np.abs(A-math.acos(-2*well[2]/w)) > .12], math.acos(-2*well[2]/w)])
         ring = [(-w/2, z0), (-w/2, spr)]+[(-w/2*math.cos(a), spr+ris*math.sin(a)) for a in A[1:-1]]+[(w/2, spr), (w/2, z0)]
         Y = np.linspace(y0, y1, 6)
+        ribs = Y[1:-1:2]
+        if well:
+            Y = np.sort(np.r_[Y[np.min(np.abs(Y[:, None]-[well[1], well[3]]), 1) > .1], well[1], well[3]])
         d = np.r_[0, np.cumsum([math.dist(a, b) for a, b in zip(ring, ring[1:])])]
         P = np.array([[V(x, y, z) for x, z in ring] for y in Y])
         UV = np.array([[(y/4, q/4) for q in d] for y in Y])
         C = green(P.reshape(-1, 3), tide).reshape(P.shape)*np.array([.90, .86, .82])
         f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0])[0] < 0
-        m.grid(BRICK, P, UV, np.clip(C, 0, 1), False, flip=bool(f))
-        for y in Y[1:-1:2]:          # ribs of white stone
+        open_ = lambda x, y: well and x < well[2]-.01 and well[1] < y < well[3]
+        if not well:
+            m.grid(BRICK, P, UV, np.clip(C, 0, 1), False, flip=bool(f))
+        else:
+            k = 1+int(np.argmin([abs(x-well[2])+(z < spr) for x, z in ring[1:]]))          # the ring's point at the well's edge
+            for i in range(len(Y)-1):
+                for a, b in ((0, 2), (1, k+1), (k, len(ring))):
+                    if (a, b) == (1, k+1) and open_(-w/2, (Y[i]+Y[i+1])/2):
+                        continue
+                    m.grid(BRICK, P[i:i+2, a:b], UV[i:i+2, a:b], np.clip(C[i:i+2, a:b], 0, 1), False, flip=bool(f))
+            x, y2, y3 = well[2], well[1], well[3]          # the well's own brick sides, from the vault up to the boards
+            arc_ = [(-w/2, floor)]+[(a, b) for a, b in ring[1:k+1]]+[(x, floor)]
+            for y, q in ((y2, arc_), (y3, arc_[::-1])):
+                Q = np.array([V(a, y, b) for a, b in q])
+                m.poly(BRICK, Q, None, .62)
+            z = ring[k][1]
+            m.quad(BRICK, V(x, y3, z), V(x, y2, z), V(x, y2, floor), V(x, y3, floor), None, .62)
+            m.quad(BRICK, V(-w/2, y2, spr), V(-w/2, y3, spr), V(-w/2, y3, floor), V(-w/2, y2, floor), None, .62)
+        for y in ribs:          # ribs of white stone
             for (a, b), (c, e) in zip(ring, ring[1:]):
+                if open_(min(a, c), y) and max(b, e) > spr:
+                    continue
                 craft.member(m, V(a*.985, y, b-.03 if b > spr else b), V(c*.985, y, e-.03 if e > spr else e), .30, .12, STONE, "all", up=(0, 1, 0) if False else unit(V(-(a+c)/2, 0, spr-(b+e)/2+.01)), arris=0, col=np.clip(green(np.array([[0, 0, (b+e)/2]]), tide)[0], 0, 1)*.95, ends=(False, False))
         return ring
     top = shell_(floor, floor+spring, rise, -9)
@@ -395,7 +420,7 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
     end(y0, top, floor, door=1.3, out=1)
     end(y1, top, floor, out=-1)
     if lower:
-        lring = shell_(low, floor-1.1, .82, water)
+        lring = shell_(low, floor-1.1, .82, water, hatch)
         end(y0, lring, low, arch_=2.2, tide=water, out=1)
         end(y1, lring, low, tide=water, out=-1)
         m.quad(WHITE, V(-w/2, y0, low), V(w/2, y0, low), V(w/2, y1, low), V(-w/2, y1, low), None, np.array([.55, .62, .52]))

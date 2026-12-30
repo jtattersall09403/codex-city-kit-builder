@@ -1696,11 +1696,11 @@
   "sig": "STAT",
   "obnd": [
    -253,
-   -214,
-   -40,
+   -217,
+   -41,
    342,
-   215,
-   282
+   216,
+   280
   ]
  },
  "ARGSrdLeafSkull": {
@@ -2841,6 +2841,18 @@
    178,
    178,
    336
+  ]
+ },
+ "ARGSrdY_LampEave": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_LampEave.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -16,
+   -74,
+   16,
+   16,
+   10
   ]
  },
  "ARGSrdY_Wash0": {
@@ -4067,6 +4079,18 @@
    15
   ]
  },
+ "ARGSrdY_LampArch": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_LampArch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -16,
+   -70,
+   16,
+   16,
+   10
+  ]
+ },
  "ARGSrdY_Pipe": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Pipe.nif",
   "sig": "STAT",
@@ -4605,6 +4629,18 @@
    16,
    16,
    10
+  ]
+ },
+ "ARGSrdY_Lit": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Lit.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -4,
+   7,
+   74,
+   2,
+   140
   ]
  },
  "ARGSrdY_ClothA": {
@@ -6171,12 +6207,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDClayCellarMoulds.nif",
   "sig": "STAT",
   "obnd": [
-   -39,
+   -50,
    -23,
    0,
-   39,
+   50,
    2,
-   95
+   116
   ]
  },
  "ARGSrdDClayCellarSlabs": {
@@ -6256,11 +6292,11 @@
   "sig": "STAT",
   "obnd": [
    -253,
-   -202,
+   -204,
    -8,
    342,
-   201,
-   245
+   200,
+   247
   ]
  },
  "ARGSrdInSkullFloor": {
@@ -6911,6 +6947,18 @@
    2
   ]
  },
+ "ARGSrdDRoseHouseNiche": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseNiche.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -20,
+   66,
+   36,
+   3,
+   154
+  ]
+ },
  "ARGSrdDRoseHouseHelm": {
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseHelm.nif",
   "sig": "STAT",
@@ -7252,7 +7300,7 @@
   "sig": "STAT",
   "obnd": [
    -34,
-   -4,
+   -5,
    88,
    34,
    1,

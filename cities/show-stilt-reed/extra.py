@@ -167,11 +167,11 @@ def harbour(s, g):
                 h = (1.9, 2.1, 1.2, 2.2, 1.6, 2.2, .9, 1.9, 1.5)[(k*(2+sd)) % 9]
                 T = np.linspace(0, 1, 6)
                 craft.bent(m, [V(x+.12*t, sd*(w*math.sin(t*1.5)+.05), .10+h*t**1.7) for t in T], .13, .15, DARK, "beam1", up=(1, 0, 0), col=(.95, .90, .84), seed=k)
+                for t0, t1 in ((0, .5), (.5, 1)):
+                    m.hull([V(x+.12*t+dx, sd*(w*math.sin(t*1.5)+.05)+dy, .10+h*t**1.7) for t in (t0, t1) for dx in (-.07, .07) for dy in (-.06, .06)])
         for sd, z, a, b in ((-1, .45, -3.2, 1.6), (-1, .75, -2.6, .4), (1, .42, -1.2, 3.2), (1, .72, .2, 2.6)):
             craft.bent(m, [V(x, sd*(1.35*math.sin(math.pi*(x+4.4)/9.4)*(1+z*.35)+.12), z) for x in np.linspace(a, b, 5)], .05, .24, DARK, "board1", up=(0, 0, 1), col=(.8, .88, .84), seed=int(z*9))
         m.solid((0, 0, .3), (8.4, .5, .6))
-        for x in (-2.2, 0, 2.2):
-            m.solid((x, 0, .4), (.6, 2.6, .8))
         return m
     s.put("Y_Wreck", wreck, (11.4, -4.6, g(11.8, -4.6)-.12), 1.15, "the ribs of one that was taken apart last")
     for i, (x, y, t) in enumerate(((10.4, -8.6, .9), (13.6, -8.0, 1.3), (14.2, -1.6, .8), (12.4, 3.6, 1.1), (18.0, -6.6, .7), (23.4, -4.8, 1.0))):

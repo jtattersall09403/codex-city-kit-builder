@@ -406,7 +406,7 @@ def captured(w=1.6, seed=0):
     works.pole(m, (-w/2, 0, 0), (w/2, 0, 0), .035, DARK, sides=7)
     helm(m, V(-w*.40, -.02, 0), .125, .8, True)
     helm(m, V(w*.12, -.02, 0), .13, 1.)
-    m.add(shield(.27, "scraped", False, seed, True, (.95, .42, .30), up=-.55), V(-w*.13, .0, 0))
+    m.add(shield(.27, "scraped", False, seed, True, (.46, .22, .16), up=-.55), V(-w*.13, .0, 0))
     craft.rope(m, [V(-w*.13, -.05, 0), V(-w*.13, -.06, -.30)], .007, REED, sides=3, tail=False)
     blade(m, V(w*.28, -.03, -.12), V(w*.29, -.03, -1.0))
     blade(m, V(w*.38, -.03, -.18), V(w*.36, -.03, -.92), .055)
@@ -607,7 +607,8 @@ def mosaic(w=1.4, l=2.2, seed=0):
     R = chance(("mosaic", seed))
     nx, ny = round(w/.135), round(l/.135)
     m.poly(WHITE, [(-w/2, -l/2, .008), (w/2, -l/2, .008), (w/2, l/2, .008), (-w/2, l/2, .008)], None, .35)
-    pal = dict(a=(.62, .84, .76), b=(1.3, 1.18, .95), c=(.98, .50, .38), d=(.40, .42, .42))
+    pal = dict(a=(.42, .70, .64), b=(1., .92, .74), c=(.86, .36, .24), d=(.26, .28, .30))
+    FLAT = ((2.72, 1.55), (3.74, 2.41), (1.67, .89), (.69, 1.39), (1.12, 1.36), (.18, 1.55), (3.27, .69), (1.36, 2.72))          # spots of the white stone with no joint in them, metres
     for i in range(nx):
         for j in range(ny):
             if R.random() < .06:
@@ -618,7 +619,8 @@ def mosaic(w=1.4, l=2.2, seed=0):
             k = "d" if e == 0 else "b" if e == 1 else "c" if .38 < q < .72 else "a" if q <= .38 else "b" if (i+j) % 3 else "a"
             x, y, s = -w/2+(i+.5)*w/nx, -l/2+(j+.5)*l/ny, .058
             P = [(x+dx*s*R.uniform(.88, 1.06), y+dy*s*R.uniform(.88, 1.06), .014) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            m.poly(WHITE, P, None, np.array(pal[k])*R.uniform(.75, 1.15))
+            c = V(*R.choice(FLAT), 0)/4
+            m.poly(WHITE, P, [(c[0]+dx*.012, c[1]+dy*.012) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))], np.clip(np.array(pal[k])*R.uniform(.72, 1.1), 0, 1))
     return m
 
 
@@ -675,7 +677,9 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
     P = [V(w*.30, d*.10, h+.04), V(w*.30, d*.10, h+.9), V(w*.30+bend[0], d*.10+bend[1], pipe-.3), V(w*.30+bend[0], d*.10+bend[1], pipe)]
     for a, b in zip(P, P[1:]):
-        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], IRON, "plate", sides=10, col=.75, cap=False)
+        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], IRON, "plate", sides=10, col=.55, cap=False)
+    for q in P[1:-1]:          # an elbow at each bend
+        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], IRON, "plate", sides=10, col=.5)
     m.add(kettle(), V(-w*.18, -.05, h+.07))
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, -d/2+.05, .20], width=.22, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]

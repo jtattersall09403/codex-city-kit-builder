@@ -928,7 +928,7 @@
 "radius": 7.9
 },
 "ARGSrdDClayCellarMoulds": {
-"triangles": 992,
+"triangles": 1184,
 "sheets": [
 "SrBeast",
 "SrDark"
@@ -936,9 +936,9 @@
 "middle": [
 0.0,
 -10.5,
-47.2
+57.8
 ],
-"radius": 62.1
+"radius": 76.7
 },
 "ARGSrdDClayCellarRootsA": {
 "triangles": 344,
@@ -1227,7 +1227,7 @@
 "radius": 36.1
 },
 "ARGSrdDHullHouseStove": {
-"triangles": 436,
+"triangles": 628,
 "sheets": [
 "SrBrick",
 "SrDark",
@@ -1236,10 +1236,10 @@
 ],
 "middle": [
 0.0,
--0.2,
+-0.5,
 89.2
 ],
-"radius": 104.0
+"radius": 104.1
 },
 "ARGSrdDHullHouseWash": {
 "triangles": 768,
@@ -2199,7 +2199,7 @@
 ],
 "middle": [
 0.0,
--1.8,
+-2.1,
 113.4
 ],
 "radius": 41.8
@@ -2437,6 +2437,20 @@
 -22.3
 ],
 "radius": 54.5
+},
+"ARGSrdDRoseHouseNiche": {
+"triangles": 360,
+"sheets": [
+"SrGoods",
+"SrRose",
+"SrWhite"
+],
+"middle": [
+0.0,
+-8.4,
+110.0
+],
+"radius": 57.7
 },
 "ARGSrdDRoseHouseRolls": {
 "triangles": 72,
@@ -2892,7 +2906,7 @@
 "radius": 68.0
 },
 "ARGSrdDStiltHallMosaic": {
-"triangles": 360,
+"triangles": 368,
 "sheets": [
 "SrWhite"
 ],
@@ -4606,7 +4620,7 @@
 "kind": "room"
 },
 "ARGSrdInPool": {
-"triangles": 6974,
+"triangles": 10798,
 "sheets": [
 "SrClay",
 "SrReed",
@@ -4667,16 +4681,16 @@
 "kind": "room"
 },
 "ARGSrdInSkull": {
-"triangles": 6488,
+"triangles": 9608,
 "sheets": [
 "SrBeast"
 ],
 "middle": [
 44.1,
--0.2,
-118.6
+-2.3,
+119.3
 ],
-"radius": 380.3,
+"radius": 380.6,
 "kind": "room"
 },
 "ARGSrdInSkullFloor": {
@@ -4693,7 +4707,7 @@
 "kind": "room"
 },
 "ARGSrdInVault": {
-"triangles": 1537,
+"triangles": 1551,
 "sheets": [
 "SrBrick",
 "SrWhite",
@@ -6549,16 +6563,16 @@
 "radius": 155.6
 },
 "ARGSrdSkull": {
-"triangles": 10620,
+"triangles": 24758,
 "sheets": [
 "SrBeast"
 ],
 "middle": [
 44.1,
-0.6,
-120.9
+-0.8,
+119.5
 ],
-"radius": 399.9,
+"radius": 400.5,
 "big": true
 },
 "ARGSrdSkullStep": {
@@ -6965,7 +6979,7 @@
 "big": true
 },
 "ARGSrdStoveRoof": {
-"triangles": 436,
+"triangles": 628,
 "sheets": [
 "SrBrick",
 "SrDark",
@@ -7522,7 +7536,7 @@
 "big": true
 },
 "ARGSrdWeirPool": {
-"triangles": 6974,
+"triangles": 10446,
 "sheets": [
 "SrClay",
 "SrReed",
@@ -7973,6 +7987,34 @@
 ],
 "radius": 90.5
 },
+"ARGSrdY_LampArch": {
+"triangles": 960,
+"sheets": [
+"SrGlass",
+"SrMetal",
+"SrReed"
+],
+"middle": [
+0.0,
+0.0,
+-30.4
+],
+"radius": 45.3
+},
+"ARGSrdY_LampEave": {
+"triangles": 960,
+"sheets": [
+"SrGlass",
+"SrMetal",
+"SrReed"
+],
+"middle": [
+0.0,
+0.0,
+-32.1
+],
+"radius": 46.8
+},
 "ARGSrdY_LampTop": {
 "triangles": 684,
 "sheets": [
@@ -7985,6 +8027,19 @@
 -30.9
 ],
 "radius": 45.7
+},
+"ARGSrdY_Lit": {
+"triangles": 182,
+"sheets": [
+"SrDark",
+"SrGlass"
+],
+"middle": [
+0.0,
+-1.2,
+73.5
+],
+"radius": 99.2
 },
 "ARGSrdY_Loft": {
 "triangles": 2796,
