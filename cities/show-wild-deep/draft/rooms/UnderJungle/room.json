@@ -29,9 +29,9 @@
   "far": 95.0,
   "most": 0.3,
   "colour": [
-   0.03,
-   0.056,
-   0.052
+   0.016,
+   0.034,
+   0.032
   ]
  },
  "built": {
@@ -150,7 +150,7 @@
   ],
   "hi": [
    34.36,
-   37.4,
+   37.51,
    19.61
   ]
  },
@@ -164,10 +164,10 @@
    ],
    "hi": [
     34.36,
-    37.4,
+    37.51,
     19.61
    ],
-   "floor": 4224.2,
+   "floor": 4232.5,
    "headroom": 3.0
   }
  ],
@@ -425,67 +425,403 @@
    "turn": 2.2
   },
   {
-   "id": "UnderJungle-fern-15",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-15",
+   "kind": "leafy",
    "at": [
-    5.596,
-    10.149,
-    0.331
+    14.6,
+    9.171,
+    0.39
    ],
-   "tall": 1.14,
-   "wide": 1.03,
+   "tall": 1.45,
+   "wide": 1.3,
    "turn": 4.6
   },
   {
-   "id": "UnderJungle-leafy-16",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-16",
+   "kind": "fern",
    "at": [
-    -3.423,
-    10.131,
-    0.963
+    5.521,
+    7.738,
+    0.084
    ],
-   "tall": 1.2,
-   "wide": 1.08,
+   "tall": 0.8,
+   "wide": 0.72,
    "turn": 0.72
   },
   {
-   "id": "UnderJungle-palm-17",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-17",
+   "kind": "leafy",
    "at": [
-    6.096,
-    7.74,
-    0.109
+    -5.838,
+    6.487,
+    0.499
    ],
-   "tall": 1.81,
-   "wide": 1.63,
+   "tall": 1.34,
+   "wide": 1.21,
    "turn": 3.12
   },
   {
    "id": "UnderJungle-fern-18",
    "kind": "fern",
    "at": [
-    -2.62,
-    9.81,
-    0.918
+    11.922,
+    11.201,
+    0.342
    ],
-   "tall": 0.67,
-   "wide": 0.61,
+   "tall": 0.81,
+   "wide": 0.73,
    "turn": 5.52
   },
   {
-   "id": "UnderJungle-palm-19",
-   "kind": "palm",
+   "id": "UnderJungle-fern-19",
+   "kind": "fern",
    "at": [
-    -3.169,
-    11.784,
-    1.09
+    12.883,
+    8.426,
+    1.643
    ],
-   "tall": 1.82,
-   "wide": 1.63,
+   "tall": 0.84,
+   "wide": 0.75,
    "turn": 1.64
   },
   {
-   "id": "UnderJungle-palm-20",
+   "id": "UnderJungle-fern-20",
+   "kind": "fern",
+   "at": [
+    11.592,
+    7.715,
+    1.79
+   ],
+   "tall": 1.09,
+   "wide": 0.98,
+   "turn": 4.04
+  },
+  {
+   "id": "UnderJungle-fern-21",
+   "kind": "fern",
+   "at": [
+    -4.741,
+    7.663,
+    0.749
+   ],
+   "tall": 1.02,
+   "wide": 0.92,
+   "turn": 0.16
+  },
+  {
+   "id": "UnderJungle-fern-22",
+   "kind": "fern",
+   "at": [
+    2.869,
+    10.046,
+    0.4
+   ],
+   "tall": 0.89,
+   "wide": 0.8,
+   "turn": 2.56
+  },
+  {
+   "id": "UnderJungle-leafy-23",
+   "kind": "leafy",
+   "at": [
+    -2.391,
+    4.408,
+    0.097
+   ],
+   "tall": 1.55,
+   "wide": 1.4,
+   "turn": 4.96
+  },
+  {
+   "id": "UnderJungle-leafy-24",
+   "kind": "leafy",
+   "at": [
+    3.372,
+    13.26,
+    0.915
+   ],
+   "tall": 1.18,
+   "wide": 1.06,
+   "turn": 1.08
+  },
+  {
+   "id": "UnderJungle-fern-25",
+   "kind": "fern",
+   "at": [
+    9.804,
+    10.128,
+    1.649
+   ],
+   "tall": 0.85,
+   "wide": 0.76,
+   "turn": 3.48
+  },
+  {
+   "id": "UnderJungle-fern-26",
+   "kind": "fern",
+   "at": [
+    12.517,
+    9.542,
+    1.734
+   ],
+   "tall": 0.76,
+   "wide": 0.69,
+   "turn": 5.88
+  },
+  {
+   "id": "UnderJungle-leafy-27",
+   "kind": "leafy",
+   "at": [
+    2.85,
+    13.043,
+    0.977
+   ],
+   "tall": 1.72,
+   "wide": 1.55,
+   "turn": 2.0
+  },
+  {
+   "id": "UnderJungle-fern-28",
+   "kind": "fern",
+   "at": [
+    -3.031,
+    11.192,
+    1.044
+   ],
+   "tall": 1.08,
+   "wide": 0.97,
+   "turn": 4.4
+  },
+  {
+   "id": "UnderJungle-fern-29",
+   "kind": "fern",
+   "at": [
+    4.521,
+    9.661,
+    0.36
+   ],
+   "tall": 1.09,
+   "wide": 0.98,
+   "turn": 0.52
+  },
+  {
+   "id": "UnderJungle-leafy-30",
+   "kind": "leafy",
+   "at": [
+    -2.758,
+    13.142,
+    1.235
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 2.92
+  },
+  {
+   "id": "UnderJungle-leafy-31",
+   "kind": "leafy",
+   "at": [
+    10.338,
+    11.56,
+    0.538
+   ],
+   "tall": 0.91,
+   "wide": 0.82,
+   "turn": 5.32
+  },
+  {
+   "id": "UnderJungle-palm-32",
+   "kind": "palm",
+   "at": [
+    3.462,
+    13.119,
+    0.871
+   ],
+   "tall": 2.38,
+   "wide": 2.14,
+   "turn": 1.44
+  },
+  {
+   "id": "UnderJungle-palm-33",
+   "kind": "palm",
+   "at": [
+    3.67,
+    9.605,
+    0.34
+   ],
+   "tall": 1.77,
+   "wide": 1.59,
+   "turn": 3.84
+  },
+  {
+   "id": "UnderJungle-leafy-34",
+   "kind": "leafy",
+   "at": [
+    2.43,
+    8.562,
+    0.165
+   ],
+   "tall": 0.95,
+   "wide": 0.85,
+   "turn": 6.24
+  },
+  {
+   "id": "UnderJungle-leafy-35",
+   "kind": "leafy",
+   "at": [
+    1.057,
+    12.841,
+    1.308
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 2.36
+  },
+  {
+   "id": "UnderJungle-palm-36",
+   "kind": "palm",
+   "at": [
+    9.484,
+    12.782,
+    0.83
+   ],
+   "tall": 1.15,
+   "wide": 1.04,
+   "turn": 4.76
+  },
+  {
+   "id": "UnderJungle-fern-37",
+   "kind": "fern",
+   "at": [
+    4.385,
+    9.474,
+    0.361
+   ],
+   "tall": 0.9,
+   "wide": 0.81,
+   "turn": 0.88
+  },
+  {
+   "id": "UnderJungle-fern-38",
+   "kind": "fern",
+   "at": [
+    -0.841,
+    6.194,
+    0.146
+   ],
+   "tall": 1.19,
+   "wide": 1.07,
+   "turn": 3.28
+  },
+  {
+   "id": "UnderJungle-leafy-39",
+   "kind": "leafy",
+   "at": [
+    10.038,
+    12.948,
+    0.865
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 5.68
+  },
+  {
+   "id": "UnderJungle-palm-40",
+   "kind": "palm",
+   "at": [
+    2.876,
+    8.643,
+    0.237
+   ],
+   "tall": 2.39,
+   "wide": 2.15,
+   "turn": 1.8
+  },
+  {
+   "id": "UnderJungle-fern-41",
+   "kind": "fern",
+   "at": [
+    -2.91,
+    10.436,
+    0.979
+   ],
+   "tall": 0.99,
+   "wide": 0.89,
+   "turn": 4.2
+  },
+  {
+   "id": "UnderJungle-fern-42",
+   "kind": "fern",
+   "at": [
+    -0.175,
+    13.762,
+    1.498
+   ],
+   "tall": 0.93,
+   "wide": 0.84,
+   "turn": 0.32
+  },
+  {
+   "id": "UnderJungle-leafy-43",
+   "kind": "leafy",
+   "at": [
+    11.187,
+    10.743,
+    1.009
+   ],
+   "tall": 1.45,
+   "wide": 1.31,
+   "turn": 2.72
+  },
+  {
+   "id": "UnderJungle-leafy-44",
+   "kind": "leafy",
+   "at": [
+    14.741,
+    9.98,
+    0.324
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 5.12
+  },
+  {
+   "id": "UnderJungle-fern-45",
+   "kind": "fern",
+   "at": [
+    14.649,
+    8.456,
+    0.091
+   ],
+   "tall": 0.95,
+   "wide": 0.86,
+   "turn": 1.24
+  },
+  {
+   "id": "UnderJungle-fern-46",
+   "kind": "fern",
+   "at": [
+    1.544,
+    7.092,
+    0.01
+   ],
+   "tall": 0.93,
+   "wide": 0.84,
+   "turn": 3.64
+  },
+  {
+   "id": "UnderJungle-leafy-47",
+   "kind": "leafy",
+   "at": [
+    8.042,
+    12.471,
+    0.642
+   ],
+   "tall": 1.35,
+   "wide": 1.21,
+   "turn": 6.04
+  },
+  {
+   "id": "UnderJungle-palm-48",
    "kind": "palm",
    "at": [
     6.042,
@@ -494,10 +830,10 @@
    ],
    "tall": 1.21,
    "wide": 1.09,
-   "turn": 4.04
+   "turn": 2.16
   },
   {
-   "id": "UnderJungle-leafy-21",
+   "id": "UnderJungle-leafy-49",
    "kind": "leafy",
    "at": [
     -0.105,
@@ -506,10 +842,10 @@
    ],
    "tall": 1.12,
    "wide": 1.01,
-   "turn": 0.16
+   "turn": 4.56
   },
   {
-   "id": "UnderJungle-fern-22",
+   "id": "UnderJungle-fern-50",
    "kind": "fern",
    "at": [
     2.127,
@@ -518,10 +854,10 @@
    ],
    "tall": 0.63,
    "wide": 0.57,
-   "turn": 2.56
+   "turn": 0.68
   },
   {
-   "id": "UnderJungle-fern-23",
+   "id": "UnderJungle-fern-51",
    "kind": "fern",
    "at": [
     2.992,
@@ -530,351 +866,15 @@
    ],
    "tall": 0.92,
    "wide": 0.83,
-   "turn": 4.96
-  },
-  {
-   "id": "UnderJungle-leafy-24",
-   "kind": "leafy",
-   "at": [
-    4.588,
-    8.725,
-    0.373
-   ],
-   "tall": 1.2,
-   "wide": 1.08,
-   "turn": 1.08
-  },
-  {
-   "id": "UnderJungle-leafy-25",
-   "kind": "leafy",
-   "at": [
-    -3.225,
-    9.587,
-    0.932
-   ],
-   "tall": 1.26,
-   "wide": 1.13,
-   "turn": 3.48
-  },
-  {
-   "id": "UnderJungle-palm-26",
-   "kind": "palm",
-   "at": [
-    10.162,
-    12.148,
-    0.702
-   ],
-   "tall": 1.3,
-   "wide": 1.17,
-   "turn": 5.88
-  },
-  {
-   "id": "UnderJungle-fern-27",
-   "kind": "fern",
-   "at": [
-    1.091,
-    11.456,
-    1.436
-   ],
-   "tall": 1.03,
-   "wide": 0.93,
-   "turn": 2.0
-  },
-  {
-   "id": "UnderJungle-leafy-28",
-   "kind": "leafy",
-   "at": [
-    6.931,
-    12.364,
-    0.563
-   ],
-   "tall": 1.39,
-   "wide": 1.25,
-   "turn": 4.4
-  },
-  {
-   "id": "UnderJungle-leafy-29",
-   "kind": "leafy",
-   "at": [
-    10.158,
-    13.118,
-    0.892
-   ],
-   "tall": 1.26,
-   "wide": 1.13,
-   "turn": 0.52
-  },
-  {
-   "id": "UnderJungle-fern-30",
-   "kind": "fern",
-   "at": [
-    0.138,
-    13.937,
-    1.528
-   ],
-   "tall": 1.26,
-   "wide": 1.13,
-   "turn": 2.92
-  },
-  {
-   "id": "UnderJungle-fern-31",
-   "kind": "fern",
-   "at": [
-    11.037,
-    8.238,
-    1.949
-   ],
-   "tall": 1.12,
-   "wide": 1.01,
-   "turn": 5.32
-  },
-  {
-   "id": "UnderJungle-fern-32",
-   "kind": "fern",
-   "at": [
-    10.165,
-    12.618,
-    0.802
-   ],
-   "tall": 1.28,
-   "wide": 1.15,
-   "turn": 1.44
-  },
-  {
-   "id": "UnderJungle-leafy-33",
-   "kind": "leafy",
-   "at": [
-    -3.386,
-    11.631,
-    1.072
-   ],
-   "tall": 1.41,
-   "wide": 1.27,
-   "turn": 3.84
-  },
-  {
-   "id": "UnderJungle-fern-34",
-   "kind": "fern",
-   "at": [
-    5.492,
-    10.791,
-    0.359
-   ],
-   "tall": 0.9,
-   "wide": 0.81,
-   "turn": 6.24
-  },
-  {
-   "id": "UnderJungle-fern-35",
-   "kind": "fern",
-   "at": [
-    -1.167,
-    8.642,
-    0.466
-   ],
-   "tall": 0.84,
-   "wide": 0.75,
-   "turn": 2.36
-  },
-  {
-   "id": "UnderJungle-fern-36",
-   "kind": "fern",
-   "at": [
-    7.406,
-    12.166,
-    0.541
-   ],
-   "tall": 1.28,
-   "wide": 1.15,
-   "turn": 4.76
-  },
-  {
-   "id": "UnderJungle-palm-37",
-   "kind": "palm",
-   "at": [
-    -1.583,
-    7.994,
-    0.458
-   ],
-   "tall": 2.07,
-   "wide": 1.87,
-   "turn": 0.88
-  },
-  {
-   "id": "UnderJungle-palm-38",
-   "kind": "palm",
-   "at": [
-    1.399,
-    6.786,
-    -0.013
-   ],
-   "tall": 2.1,
-   "wide": 1.89,
-   "turn": 3.28
-  },
-  {
-   "id": "UnderJungle-fern-39",
-   "kind": "fern",
-   "at": [
-    -1.154,
-    8.592,
-    0.455
-   ],
-   "tall": 0.87,
-   "wide": 0.78,
-   "turn": 5.68
-  },
-  {
-   "id": "UnderJungle-fern-40",
-   "kind": "fern",
-   "at": [
-    7.161,
-    13.436,
-    0.774
-   ],
-   "tall": 1.08,
-   "wide": 0.98,
-   "turn": 1.8
-  },
-  {
-   "id": "UnderJungle-leafy-41",
-   "kind": "leafy",
-   "at": [
-    -3.846,
-    11.481,
-    1.079
-   ],
-   "tall": 1.24,
-   "wide": 1.12,
-   "turn": 4.2
-  },
-  {
-   "id": "UnderJungle-palm-42",
-   "kind": "palm",
-   "at": [
-    2.735,
-    7.889,
-    0.147
-   ],
-   "tall": 2.02,
-   "wide": 1.82,
-   "turn": 0.32
-  },
-  {
-   "id": "UnderJungle-fern-43",
-   "kind": "fern",
-   "at": [
-    1.087,
-    6.079,
-    -0.19
-   ],
-   "tall": 1.12,
-   "wide": 1.01,
-   "turn": 2.72
-  },
-  {
-   "id": "UnderJungle-leafy-44",
-   "kind": "leafy",
-   "at": [
-    7.901,
-    9.789,
-    0.189
-   ],
-   "tall": 1.81,
-   "wide": 1.63,
-   "turn": 5.12
-  },
-  {
-   "id": "UnderJungle-fern-45",
-   "kind": "fern",
-   "at": [
-    7.102,
-    8.713,
-    0.263
-   ],
-   "tall": 0.86,
-   "wide": 0.77,
-   "turn": 1.24
-  },
-  {
-   "id": "UnderJungle-palm-46",
-   "kind": "palm",
-   "at": [
-    11.437,
-    7.518,
-    1.728
-   ],
-   "tall": 2.35,
-   "wide": 2.11,
-   "turn": 3.64
-  },
-  {
-   "id": "UnderJungle-fern-47",
-   "kind": "fern",
-   "at": [
-    8.582,
-    8.156,
-    0.024
-   ],
-   "tall": 1.09,
-   "wide": 0.98,
-   "turn": 6.04
-  },
-  {
-   "id": "UnderJungle-fern-48",
-   "kind": "fern",
-   "at": [
-    -1.856,
-    8.889,
-    0.657
-   ],
-   "tall": 1.09,
-   "wide": 0.98,
-   "turn": 2.16
-  },
-  {
-   "id": "UnderJungle-fern-49",
-   "kind": "fern",
-   "at": [
-    6.536,
-    9.772,
-    0.3
-   ],
-   "tall": 1.02,
-   "wide": 0.92,
-   "turn": 4.56
-  },
-  {
-   "id": "UnderJungle-palm-50",
-   "kind": "palm",
-   "at": [
-    4.948,
-    8.811,
-    0.396
-   ],
-   "tall": 1.96,
-   "wide": 1.77,
-   "turn": 0.68
-  },
-  {
-   "id": "UnderJungle-leafy-51",
-   "kind": "leafy",
-   "at": [
-    -5.155,
-    5.732,
-    0.336
-   ],
-   "tall": 1.2,
-   "wide": 1.08,
    "turn": 3.08
   },
   {
    "id": "UnderJungle-leafy-52",
    "kind": "leafy",
    "at": [
-    2.853,
-    8.388,
-    0.211
+    4.588,
+    8.725,
+    0.373
    ],
    "tall": 1.2,
    "wide": 1.08,
@@ -884,16 +884,352 @@
    "id": "UnderJungle-leafy-53",
    "kind": "leafy",
    "at": [
+    -3.225,
+    9.587,
+    0.932
+   ],
+   "tall": 1.26,
+   "wide": 1.13,
+   "turn": 1.6
+  },
+  {
+   "id": "UnderJungle-palm-54",
+   "kind": "palm",
+   "at": [
+    10.162,
+    12.148,
+    0.702
+   ],
+   "tall": 1.3,
+   "wide": 1.17,
+   "turn": 4.0
+  },
+  {
+   "id": "UnderJungle-fern-55",
+   "kind": "fern",
+   "at": [
+    1.091,
+    11.456,
+    1.436
+   ],
+   "tall": 1.03,
+   "wide": 0.93,
+   "turn": 0.12
+  },
+  {
+   "id": "UnderJungle-leafy-56",
+   "kind": "leafy",
+   "at": [
+    6.931,
+    12.364,
+    0.563
+   ],
+   "tall": 1.39,
+   "wide": 1.25,
+   "turn": 2.52
+  },
+  {
+   "id": "UnderJungle-leafy-57",
+   "kind": "leafy",
+   "at": [
+    10.158,
+    13.118,
+    0.892
+   ],
+   "tall": 1.26,
+   "wide": 1.13,
+   "turn": 4.92
+  },
+  {
+   "id": "UnderJungle-fern-58",
+   "kind": "fern",
+   "at": [
+    0.138,
+    13.937,
+    1.528
+   ],
+   "tall": 1.26,
+   "wide": 1.13,
+   "turn": 1.04
+  },
+  {
+   "id": "UnderJungle-fern-59",
+   "kind": "fern",
+   "at": [
+    11.037,
+    8.238,
+    1.949
+   ],
+   "tall": 1.12,
+   "wide": 1.01,
+   "turn": 3.44
+  },
+  {
+   "id": "UnderJungle-fern-60",
+   "kind": "fern",
+   "at": [
+    10.165,
+    12.618,
+    0.802
+   ],
+   "tall": 1.28,
+   "wide": 1.15,
+   "turn": 5.84
+  },
+  {
+   "id": "UnderJungle-leafy-61",
+   "kind": "leafy",
+   "at": [
+    -3.386,
+    11.631,
+    1.072
+   ],
+   "tall": 1.41,
+   "wide": 1.27,
+   "turn": 1.96
+  },
+  {
+   "id": "UnderJungle-fern-62",
+   "kind": "fern",
+   "at": [
+    5.492,
+    10.791,
+    0.359
+   ],
+   "tall": 0.9,
+   "wide": 0.81,
+   "turn": 4.36
+  },
+  {
+   "id": "UnderJungle-fern-63",
+   "kind": "fern",
+   "at": [
+    -1.167,
+    8.642,
+    0.466
+   ],
+   "tall": 0.84,
+   "wide": 0.75,
+   "turn": 0.48
+  },
+  {
+   "id": "UnderJungle-fern-64",
+   "kind": "fern",
+   "at": [
+    7.406,
+    12.166,
+    0.541
+   ],
+   "tall": 1.28,
+   "wide": 1.15,
+   "turn": 2.88
+  },
+  {
+   "id": "UnderJungle-palm-65",
+   "kind": "palm",
+   "at": [
+    -1.583,
+    7.994,
+    0.458
+   ],
+   "tall": 2.07,
+   "wide": 1.87,
+   "turn": 5.28
+  },
+  {
+   "id": "UnderJungle-palm-66",
+   "kind": "palm",
+   "at": [
+    1.399,
+    6.786,
+    -0.013
+   ],
+   "tall": 2.1,
+   "wide": 1.89,
+   "turn": 1.4
+  },
+  {
+   "id": "UnderJungle-fern-67",
+   "kind": "fern",
+   "at": [
+    -1.154,
+    8.592,
+    0.455
+   ],
+   "tall": 0.87,
+   "wide": 0.78,
+   "turn": 3.8
+  },
+  {
+   "id": "UnderJungle-fern-68",
+   "kind": "fern",
+   "at": [
+    7.161,
+    13.436,
+    0.774
+   ],
+   "tall": 1.08,
+   "wide": 0.98,
+   "turn": 6.2
+  },
+  {
+   "id": "UnderJungle-leafy-69",
+   "kind": "leafy",
+   "at": [
+    -3.846,
+    11.481,
+    1.079
+   ],
+   "tall": 1.24,
+   "wide": 1.12,
+   "turn": 2.32
+  },
+  {
+   "id": "UnderJungle-palm-70",
+   "kind": "palm",
+   "at": [
+    2.735,
+    7.889,
+    0.147
+   ],
+   "tall": 2.02,
+   "wide": 1.82,
+   "turn": 4.72
+  },
+  {
+   "id": "UnderJungle-fern-71",
+   "kind": "fern",
+   "at": [
+    1.087,
+    6.079,
+    -0.19
+   ],
+   "tall": 1.12,
+   "wide": 1.01,
+   "turn": 0.84
+  },
+  {
+   "id": "UnderJungle-leafy-72",
+   "kind": "leafy",
+   "at": [
+    7.901,
+    9.789,
+    0.189
+   ],
+   "tall": 1.81,
+   "wide": 1.63,
+   "turn": 3.24
+  },
+  {
+   "id": "UnderJungle-fern-73",
+   "kind": "fern",
+   "at": [
+    7.102,
+    8.713,
+    0.263
+   ],
+   "tall": 0.86,
+   "wide": 0.77,
+   "turn": 5.64
+  },
+  {
+   "id": "UnderJungle-palm-74",
+   "kind": "palm",
+   "at": [
+    11.437,
+    7.518,
+    1.728
+   ],
+   "tall": 2.35,
+   "wide": 2.11,
+   "turn": 1.76
+  },
+  {
+   "id": "UnderJungle-fern-75",
+   "kind": "fern",
+   "at": [
+    8.582,
+    8.156,
+    0.024
+   ],
+   "tall": 1.09,
+   "wide": 0.98,
+   "turn": 4.16
+  },
+  {
+   "id": "UnderJungle-fern-76",
+   "kind": "fern",
+   "at": [
+    -1.856,
+    8.889,
+    0.657
+   ],
+   "tall": 1.09,
+   "wide": 0.98,
+   "turn": 0.28
+  },
+  {
+   "id": "UnderJungle-fern-77",
+   "kind": "fern",
+   "at": [
+    6.536,
+    9.772,
+    0.3
+   ],
+   "tall": 1.02,
+   "wide": 0.92,
+   "turn": 2.68
+  },
+  {
+   "id": "UnderJungle-palm-78",
+   "kind": "palm",
+   "at": [
+    4.948,
+    8.811,
+    0.396
+   ],
+   "tall": 1.96,
+   "wide": 1.77,
+   "turn": 5.08
+  },
+  {
+   "id": "UnderJungle-leafy-79",
+   "kind": "leafy",
+   "at": [
+    -5.155,
+    5.732,
+    0.336
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 1.2
+  },
+  {
+   "id": "UnderJungle-leafy-80",
+   "kind": "leafy",
+   "at": [
+    2.853,
+    8.388,
+    0.211
+   ],
+   "tall": 1.2,
+   "wide": 1.08,
+   "turn": 3.6
+  },
+  {
+   "id": "UnderJungle-leafy-81",
+   "kind": "leafy",
+   "at": [
     2.665,
     8.646,
     0.206
    ],
    "tall": 1.2,
    "wide": 1.08,
-   "turn": 1.6
+   "turn": 6.0
   },
   {
-   "id": "UnderJungle-leafy-54",
+   "id": "UnderJungle-leafy-82",
    "kind": "leafy",
    "at": [
     -4.376,
@@ -902,10 +1238,10 @@
    ],
    "tall": 1.2,
    "wide": 1.08,
-   "turn": 4.0
+   "turn": 2.12
   },
   {
-   "id": "UnderJungle-fern-55",
+   "id": "UnderJungle-fern-83",
    "kind": "fern",
    "at": [
     6.12,
@@ -914,10 +1250,10 @@
    ],
    "tall": 0.72,
    "wide": 0.65,
-   "turn": 0.12
+   "turn": 4.52
   },
   {
-   "id": "UnderJungle-leafy-56",
+   "id": "UnderJungle-leafy-84",
    "kind": "leafy",
    "at": [
     4.745,
@@ -926,10 +1262,10 @@
    ],
    "tall": 1.55,
    "wide": 1.4,
-   "turn": 2.52
+   "turn": 0.64
   },
   {
-   "id": "UnderJungle-leafy-57",
+   "id": "UnderJungle-leafy-85",
    "kind": "leafy",
    "at": [
     7.684,
@@ -938,10 +1274,10 @@
    ],
    "tall": 1.87,
    "wide": 1.69,
-   "turn": 4.92
+   "turn": 3.04
   },
   {
-   "id": "UnderJungle-fern-58",
+   "id": "UnderJungle-fern-86",
    "kind": "fern",
    "at": [
     4.742,
@@ -950,10 +1286,10 @@
    ],
    "tall": 1.09,
    "wide": 0.98,
-   "turn": 1.04
+   "turn": 5.44
   },
   {
-   "id": "UnderJungle-fern-59",
+   "id": "UnderJungle-fern-87",
    "kind": "fern",
    "at": [
     10.206,
@@ -962,10 +1298,10 @@
    ],
    "tall": 0.96,
    "wide": 0.87,
-   "turn": 3.44
+   "turn": 1.56
   },
   {
-   "id": "UnderJungle-leafy-60",
+   "id": "UnderJungle-leafy-88",
    "kind": "leafy",
    "at": [
     5.204,
@@ -974,10 +1310,10 @@
    ],
    "tall": 1.87,
    "wide": 1.68,
-   "turn": 5.84
+   "turn": 3.96
   },
   {
-   "id": "UnderJungle-leafy-61",
+   "id": "UnderJungle-leafy-89",
    "kind": "leafy",
    "at": [
     -5.534,
@@ -986,238 +1322,298 @@
    ],
    "tall": 1.44,
    "wide": 1.3,
-   "turn": 1.96
+   "turn": 0.08
   },
   {
-   "id": "UnderJungle-leafy-62",
+   "id": "UnderJungle-fern-90",
+   "kind": "fern",
+   "at": [
+    17.541,
+    4.412,
+    0.821
+   ],
+   "tall": 1.0,
+   "wide": 0.9,
+   "turn": 2.48
+  },
+  {
+   "id": "UnderJungle-fern-91",
+   "kind": "fern",
+   "at": [
+    -1.384,
+    -11.81,
+    1.473
+   ],
+   "tall": 0.76,
+   "wide": 0.69,
+   "turn": 4.88
+  },
+  {
+   "id": "UnderJungle-fern-92",
+   "kind": "fern",
+   "at": [
+    -13.795,
+    6.319,
+    1.106
+   ],
+   "tall": 0.83,
+   "wide": 0.74,
+   "turn": 1.0
+  },
+  {
+   "id": "UnderJungle-leafy-93",
    "kind": "leafy",
    "at": [
-    7.049,
-    11.993,
-    0.5
+    19.35,
+    -1.386,
+    -0.014
    ],
-   "tall": 1.2,
-   "wide": 1.08,
-   "turn": 4.36
+   "tall": 0.67,
+   "wide": 0.61,
+   "turn": 3.4
   },
   {
-   "id": "UnderJungle-leafy-63",
+   "id": "UnderJungle-fern-94",
+   "kind": "fern",
+   "at": [
+    4.245,
+    8.998,
+    0.346
+   ],
+   "tall": 0.93,
+   "wide": 0.84,
+   "turn": 5.8
+  },
+  {
+   "id": "UnderJungle-fern-95",
+   "kind": "fern",
+   "at": [
+    -12.751,
+    5.763,
+    0.871
+   ],
+   "tall": 0.94,
+   "wide": 0.84,
+   "turn": 1.92
+  },
+  {
+   "id": "UnderJungle-leafy-96",
    "kind": "leafy",
    "at": [
-    7.963,
-    7.55,
-    -0.241
+    2.717,
+    8.947,
+    0.249
    ],
-   "tall": 1.39,
-   "wide": 1.25,
-   "turn": 0.48
+   "tall": 0.85,
+   "wide": 0.77,
+   "turn": 4.32
   },
   {
-   "id": "UnderJungle-leafy-64",
+   "id": "UnderJungle-fern-97",
+   "kind": "fern",
+   "at": [
+    -10.719,
+    -11.12,
+    0.621
+   ],
+   "tall": 0.7,
+   "wide": 0.63,
+   "turn": 0.44
+  },
+  {
+   "id": "UnderJungle-fern-98",
+   "kind": "fern",
+   "at": [
+    11.136,
+    -0.762,
+    0.165
+   ],
+   "tall": 1.18,
+   "wide": 1.06,
+   "turn": 2.84
+  },
+  {
+   "id": "UnderJungle-leafy-99",
    "kind": "leafy",
    "at": [
-    1.349,
-    13.134,
-    1.305
-   ],
-   "tall": 1.6,
-   "wide": 1.44,
-   "turn": 2.88
-  },
-  {
-   "id": "UnderJungle-fern-65",
-   "kind": "fern",
-   "at": [
-    -2.151,
-    12.067,
-    1.132
-   ],
-   "tall": 0.96,
-   "wide": 0.86,
-   "turn": 5.28
-  },
-  {
-   "id": "UnderJungle-leafy-66",
-   "kind": "leafy",
-   "at": [
-    -2.987,
-    7.14,
-    0.548
-   ],
-   "tall": 1.2,
-   "wide": 1.08,
-   "turn": 1.4
-  },
-  {
-   "id": "UnderJungle-palm-67",
-   "kind": "palm",
-   "at": [
-    4.313,
-    9.219,
-    0.355
-   ],
-   "tall": 2.37,
-   "wide": 2.14,
-   "turn": 3.8
-  },
-  {
-   "id": "UnderJungle-fern-68",
-   "kind": "fern",
-   "at": [
-    12.981,
-    7.664,
-    1.451
-   ],
-   "tall": 0.82,
-   "wide": 0.73,
-   "turn": 6.2
-  },
-  {
-   "id": "UnderJungle-palm-69",
-   "kind": "palm",
-   "at": [
-    5.659,
-    11.971,
-    0.43
-   ],
-   "tall": 1.35,
-   "wide": 1.22,
-   "turn": 2.32
-  },
-  {
-   "id": "UnderJungle-fern-70",
-   "kind": "fern",
-   "at": [
-    10.072,
-    7.85,
-    -0.054
-   ],
-   "tall": 1.3,
-   "wide": 1.17,
-   "turn": 4.72
-  },
-  {
-   "id": "UnderJungle-fern-71",
-   "kind": "fern",
-   "at": [
-    2.906,
-    10.808,
-    0.539
-   ],
-   "tall": 1.08,
-   "wide": 0.97,
-   "turn": 0.84
-  },
-  {
-   "id": "UnderJungle-leafy-72",
-   "kind": "leafy",
-   "at": [
-    13.092,
-    10.878,
-    1.703
-   ],
-   "tall": 1.2,
-   "wide": 1.08,
-   "turn": 3.24
-  },
-  {
-   "id": "UnderJungle-palm-73",
-   "kind": "palm",
-   "at": [
-    -1.5,
-    9.43,
-    0.688
-   ],
-   "tall": 1.68,
-   "wide": 1.51,
-   "turn": 5.64
-  },
-  {
-   "id": "UnderJungle-leafy-74",
-   "kind": "leafy",
-   "at": [
-    -2.121,
-    6.641,
-    0.34
-   ],
-   "tall": 1.2,
-   "wide": 1.08,
-   "turn": 1.76
-  },
-  {
-   "id": "UnderJungle-palm-75",
-   "kind": "palm",
-   "at": [
-    7.701,
-    13.796,
-    0.904
-   ],
-   "tall": 2.05,
-   "wide": 1.84,
-   "turn": 4.16
-  },
-  {
-   "id": "UnderJungle-fern-76",
-   "kind": "fern",
-   "at": [
-    5.638,
-    13.053,
-    0.582
-   ],
-   "tall": 0.69,
-   "wide": 0.62,
-   "turn": 0.28
-  },
-  {
-   "id": "UnderJungle-fern-77",
-   "kind": "fern",
-   "at": [
-    6.008,
-    9.276,
-    0.37
-   ],
-   "tall": 0.95,
-   "wide": 0.85,
-   "turn": 2.68
-  },
-  {
-   "id": "UnderJungle-fern-78",
-   "kind": "fern",
-   "at": [
-    -4.17,
-    4.452,
-    0.139
-   ],
-   "tall": 1.12,
-   "wide": 1.01,
-   "turn": 5.08
-  },
-  {
-   "id": "UnderJungle-leafy-79",
-   "kind": "leafy",
-   "at": [
-    2.677,
-    13.441,
-    1.089
-   ],
-   "tall": 1.38,
-   "wide": 1.24,
-   "turn": 1.2
-  },
-  {
-   "id": "UnderJungle-fern-80",
-   "kind": "fern",
-   "at": [
-    13.646,
-    -9.038,
-    1.296
+    7.919,
+    13.576,
+    0.874
    ],
    "tall": 0.64,
-   "wide": 0.58,
-   "turn": 3.6
+   "wide": 0.57,
+   "turn": 5.24
   },
   {
-   "id": "UnderJungle-fern-81",
+   "id": "UnderJungle-fern-100",
+   "kind": "fern",
+   "at": [
+    10.184,
+    8.383,
+    2.056
+   ],
+   "tall": 0.78,
+   "wide": 0.71,
+   "turn": 1.36
+  },
+  {
+   "id": "UnderJungle-leafy-101",
+   "kind": "leafy",
+   "at": [
+    -9.338,
+    1.946,
+    0.127
+   ],
+   "tall": 0.87,
+   "wide": 0.78,
+   "turn": 3.76
+  },
+  {
+   "id": "UnderJungle-fern-102",
+   "kind": "fern",
+   "at": [
+    -11.094,
+    -11.68,
+    0.794
+   ],
+   "tall": 0.68,
+   "wide": 0.61,
+   "turn": 6.16
+  },
+  {
+   "id": "UnderJungle-fern-103",
+   "kind": "fern",
+   "at": [
+    -3.485,
+    3.093,
+    -0.295
+   ],
+   "tall": 0.88,
+   "wide": 0.79,
+   "turn": 2.28
+  },
+  {
+   "id": "UnderJungle-fern-104",
+   "kind": "fern",
+   "at": [
+    -7.783,
+    -9.884,
+    0.671
+   ],
+   "tall": 0.65,
+   "wide": 0.58,
+   "turn": 4.68
+  },
+  {
+   "id": "UnderJungle-fern-105",
+   "kind": "fern",
+   "at": [
+    -12.321,
+    3.512,
+    0.189
+   ],
+   "tall": 1.06,
+   "wide": 0.95,
+   "turn": 0.8
+  },
+  {
+   "id": "UnderJungle-fern-106",
+   "kind": "fern",
+   "at": [
+    15.885,
+    -3.981,
+    0.615
+   ],
+   "tall": 0.89,
+   "wide": 0.8,
+   "turn": 3.2
+  },
+  {
+   "id": "UnderJungle-fern-107",
+   "kind": "fern",
+   "at": [
+    6.853,
+    12.742,
+    0.615
+   ],
+   "tall": 0.62,
+   "wide": 0.56,
+   "turn": 5.6
+  },
+  {
+   "id": "UnderJungle-leafy-108",
+   "kind": "leafy",
+   "at": [
+    4.202,
+    7.529,
+    -0.001
+   ],
+   "tall": 0.88,
+   "wide": 0.79,
+   "turn": 1.72
+  },
+  {
+   "id": "UnderJungle-leafy-109",
+   "kind": "leafy",
+   "at": [
+    18.883,
+    7.736,
+    -0.039
+   ],
+   "tall": 0.71,
+   "wide": 0.64,
+   "turn": 4.12
+  },
+  {
+   "id": "UnderJungle-fern-110",
+   "kind": "fern",
+   "at": [
+    13.855,
+    -7.689,
+    1.017
+   ],
+   "tall": 0.75,
+   "wide": 0.68,
+   "turn": 0.24
+  },
+  {
+   "id": "UnderJungle-fern-111",
+   "kind": "fern",
+   "at": [
+    -10.908,
+    3.082,
+    0.186
+   ],
+   "tall": 1.02,
+   "wide": 0.92,
+   "turn": 2.64
+  },
+  {
+   "id": "UnderJungle-fern-112",
+   "kind": "fern",
+   "at": [
+    -1.947,
+    -5.62,
+    0.349
+   ],
+   "tall": 1.18,
+   "wide": 1.06,
+   "turn": 5.04
+  },
+  {
+   "id": "UnderJungle-fern-113",
+   "kind": "fern",
+   "at": [
+    -3.087,
+    -4.347,
+    0.281
+   ],
+   "tall": 1.11,
+   "wide": 1.0,
+   "turn": 1.16
+  },
+  {
+   "id": "UnderJungle-fern-114",
    "kind": "fern",
    "at": [
     18.626,
@@ -1226,10 +1622,10 @@
    ],
    "tall": 0.74,
    "wide": 0.67,
-   "turn": 6.0
+   "turn": 3.56
   },
   {
-   "id": "UnderJungle-fern-82",
+   "id": "UnderJungle-fern-115",
    "kind": "fern",
    "at": [
     8.275,
@@ -1238,10 +1634,10 @@
    ],
    "tall": 0.74,
    "wide": 0.67,
-   "turn": 2.12
+   "turn": 5.96
   },
   {
-   "id": "UnderJungle-fern-83",
+   "id": "UnderJungle-fern-116",
    "kind": "fern",
    "at": [
     16.804,
@@ -1250,10 +1646,10 @@
    ],
    "tall": 0.84,
    "wide": 0.76,
-   "turn": 4.52
+   "turn": 2.08
   },
   {
-   "id": "UnderJungle-fern-84",
+   "id": "UnderJungle-fern-117",
    "kind": "fern",
    "at": [
     15.374,
@@ -1262,10 +1658,10 @@
    ],
    "tall": 1.1,
    "wide": 0.99,
-   "turn": 0.64
+   "turn": 4.48
   },
   {
-   "id": "UnderJungle-fern-85",
+   "id": "UnderJungle-fern-118",
    "kind": "fern",
    "at": [
     12.574,
@@ -1274,10 +1670,10 @@
    ],
    "tall": 1.15,
    "wide": 1.04,
-   "turn": 3.04
+   "turn": 0.6
   },
   {
-   "id": "UnderJungle-fern-86",
+   "id": "UnderJungle-fern-119",
    "kind": "fern",
    "at": [
     17.429,
@@ -1286,10 +1682,10 @@
    ],
    "tall": 1.11,
    "wide": 1.0,
-   "turn": 5.44
+   "turn": 3.0
   },
   {
-   "id": "UnderJungle-fern-87",
+   "id": "UnderJungle-fern-120",
    "kind": "fern",
    "at": [
     -2.967,
@@ -1298,10 +1694,10 @@
    ],
    "tall": 0.85,
    "wide": 0.77,
-   "turn": 1.56
+   "turn": 5.4
   },
   {
-   "id": "UnderJungle-fern-88",
+   "id": "UnderJungle-fern-121",
    "kind": "fern",
    "at": [
     7.153,
@@ -1310,10 +1706,10 @@
    ],
    "tall": 0.89,
    "wide": 0.8,
-   "turn": 3.96
+   "turn": 1.52
   },
   {
-   "id": "UnderJungle-fern-89",
+   "id": "UnderJungle-fern-122",
    "kind": "fern",
    "at": [
     6.4,
@@ -1322,10 +1718,10 @@
    ],
    "tall": 0.73,
    "wide": 0.66,
-   "turn": 0.08
+   "turn": 3.92
   },
   {
-   "id": "UnderJungle-fern-90",
+   "id": "UnderJungle-fern-123",
    "kind": "fern",
    "at": [
     8.221,
@@ -1334,10 +1730,10 @@
    ],
    "tall": 1.04,
    "wide": 0.94,
-   "turn": 2.48
+   "turn": 0.04
   },
   {
-   "id": "UnderJungle-leafy-91",
+   "id": "UnderJungle-leafy-124",
    "kind": "leafy",
    "at": [
     0.623,
@@ -1346,10 +1742,10 @@
    ],
    "tall": 1.15,
    "wide": 1.04,
-   "turn": 4.88
+   "turn": 2.44
   },
   {
-   "id": "UnderJungle-fern-92",
+   "id": "UnderJungle-fern-125",
    "kind": "fern",
    "at": [
     9.988,
@@ -1358,10 +1754,10 @@
    ],
    "tall": 0.91,
    "wide": 0.82,
-   "turn": 1.0
+   "turn": 4.84
   },
   {
-   "id": "UnderJungle-fern-93",
+   "id": "UnderJungle-fern-126",
    "kind": "fern",
    "at": [
     15.909,
@@ -1370,10 +1766,10 @@
    ],
    "tall": 0.93,
    "wide": 0.83,
-   "turn": 3.4
+   "turn": 0.96
   },
   {
-   "id": "UnderJungle-fern-94",
+   "id": "UnderJungle-fern-127",
    "kind": "fern",
    "at": [
     -5.275,
@@ -1382,10 +1778,10 @@
    ],
    "tall": 1.01,
    "wide": 0.91,
-   "turn": 5.8
+   "turn": 3.36
   },
   {
-   "id": "UnderJungle-fern-95",
+   "id": "UnderJungle-fern-128",
    "kind": "fern",
    "at": [
     1.125,
@@ -1394,10 +1790,10 @@
    ],
    "tall": 0.66,
    "wide": 0.59,
-   "turn": 1.92
+   "turn": 5.76
   },
   {
-   "id": "UnderJungle-fern-96",
+   "id": "UnderJungle-fern-129",
    "kind": "fern",
    "at": [
     6.588,
@@ -1406,10 +1802,10 @@
    ],
    "tall": 0.96,
    "wide": 0.87,
-   "turn": 4.32
+   "turn": 1.88
   },
   {
-   "id": "UnderJungle-fern-97",
+   "id": "UnderJungle-fern-130",
    "kind": "fern",
    "at": [
     6.32,
@@ -1418,10 +1814,10 @@
    ],
    "tall": 1.07,
    "wide": 0.96,
-   "turn": 0.44
+   "turn": 4.28
   },
   {
-   "id": "UnderJungle-fern-98",
+   "id": "UnderJungle-fern-131",
    "kind": "fern",
    "at": [
     -1.053,
@@ -1430,10 +1826,10 @@
    ],
    "tall": 0.85,
    "wide": 0.77,
-   "turn": 2.84
+   "turn": 0.4
   },
   {
-   "id": "UnderJungle-fern-99",
+   "id": "UnderJungle-fern-132",
    "kind": "fern",
    "at": [
     5.433,
@@ -1442,10 +1838,10 @@
    ],
    "tall": 1.03,
    "wide": 0.93,
-   "turn": 5.24
+   "turn": 2.8
   },
   {
-   "id": "UnderJungle-fern-100",
+   "id": "UnderJungle-fern-133",
    "kind": "fern",
    "at": [
     1.048,
@@ -1454,10 +1850,10 @@
    ],
    "tall": 0.83,
    "wide": 0.75,
-   "turn": 1.36
+   "turn": 5.2
   },
   {
-   "id": "UnderJungle-fern-101",
+   "id": "UnderJungle-fern-134",
    "kind": "fern",
    "at": [
     14.921,
@@ -1466,10 +1862,10 @@
    ],
    "tall": 0.71,
    "wide": 0.64,
-   "turn": 3.76
+   "turn": 1.32
   },
   {
-   "id": "UnderJungle-leafy-102",
+   "id": "UnderJungle-leafy-135",
    "kind": "leafy",
    "at": [
     1.968,
@@ -1478,10 +1874,10 @@
    ],
    "tall": 0.97,
    "wide": 0.87,
-   "turn": 6.16
+   "turn": 3.72
   },
   {
-   "id": "UnderJungle-fern-103",
+   "id": "UnderJungle-fern-136",
    "kind": "fern",
    "at": [
     15.505,
@@ -1490,10 +1886,10 @@
    ],
    "tall": 0.69,
    "wide": 0.62,
-   "turn": 2.28
+   "turn": 6.12
   },
   {
-   "id": "UnderJungle-fern-104",
+   "id": "UnderJungle-fern-137",
    "kind": "fern",
    "at": [
     -6.27,
@@ -1502,10 +1898,10 @@
    ],
    "tall": 0.66,
    "wide": 0.59,
-   "turn": 4.68
+   "turn": 2.24
   },
   {
-   "id": "UnderJungle-fern-105",
+   "id": "UnderJungle-fern-138",
    "kind": "fern",
    "at": [
     19.767,
@@ -1514,10 +1910,10 @@
    ],
    "tall": 1.01,
    "wide": 0.91,
-   "turn": 0.8
+   "turn": 4.64
   },
   {
-   "id": "UnderJungle-leafy-106",
+   "id": "UnderJungle-leafy-139",
    "kind": "leafy",
    "at": [
     -4.623,
@@ -1526,10 +1922,10 @@
    ],
    "tall": 0.77,
    "wide": 0.69,
-   "turn": 3.2
+   "turn": 0.76
   },
   {
-   "id": "UnderJungle-fern-107",
+   "id": "UnderJungle-fern-140",
    "kind": "fern",
    "at": [
     -7.496,
@@ -1538,10 +1934,10 @@
    ],
    "tall": 0.9,
    "wide": 0.81,
-   "turn": 5.6
+   "turn": 3.16
   },
   {
-   "id": "UnderJungle-fern-108",
+   "id": "UnderJungle-fern-141",
    "kind": "fern",
    "at": [
     4.808,
@@ -1550,10 +1946,10 @@
    ],
    "tall": 0.63,
    "wide": 0.56,
-   "turn": 1.72
+   "turn": 5.56
   },
   {
-   "id": "UnderJungle-leafy-109",
+   "id": "UnderJungle-leafy-142",
    "kind": "leafy",
    "at": [
     -5.503,
@@ -1562,418 +1958,10 @@
    ],
    "tall": 1.2,
    "wide": 1.08,
-   "turn": 4.12
-  },
-  {
-   "id": "UnderJungle-fern-110",
-   "kind": "fern",
-   "at": [
-    -12.981,
-    6.039,
-    0.955
-   ],
-   "tall": 0.66,
-   "wide": 0.59,
-   "turn": 0.24
-  },
-  {
-   "id": "UnderJungle-fern-111",
-   "kind": "fern",
-   "at": [
-    -4.8,
-    -9.305,
-    0.617
-   ],
-   "tall": 0.89,
-   "wide": 0.8,
-   "turn": 2.64
-  },
-  {
-   "id": "UnderJungle-fern-112",
-   "kind": "fern",
-   "at": [
-    -18.897,
-    7.265,
-    1.028
-   ],
-   "tall": 0.94,
-   "wide": 0.84,
-   "turn": 5.04
-  },
-  {
-   "id": "UnderJungle-fern-113",
-   "kind": "fern",
-   "at": [
-    9.84,
-    -6.788,
-    1.402
-   ],
-   "tall": 0.69,
-   "wide": 0.62,
-   "turn": 1.16
-  },
-  {
-   "id": "UnderJungle-fern-114",
-   "kind": "fern",
-   "at": [
-    13.71,
-    12.123,
-    1.314
-   ],
-   "tall": 1.0,
-   "wide": 0.9,
-   "turn": 3.56
-  },
-  {
-   "id": "UnderJungle-leafy-115",
-   "kind": "leafy",
-   "at": [
-    9.922,
-    -1.056,
-    0.133
-   ],
-   "tall": 0.62,
-   "wide": 0.55,
-   "turn": 5.96
-  },
-  {
-   "id": "UnderJungle-fern-116",
-   "kind": "fern",
-   "at": [
-    8.743,
-    -6.013,
-    1.185
-   ],
-   "tall": 0.69,
-   "wide": 0.62,
-   "turn": 2.08
-  },
-  {
-   "id": "UnderJungle-fern-117",
-   "kind": "fern",
-   "at": [
-    7.919,
-    -10.085,
-    1.503
-   ],
-   "tall": 1.06,
-   "wide": 0.96,
-   "turn": 4.48
-  },
-  {
-   "id": "UnderJungle-fern-118",
-   "kind": "fern",
-   "at": [
-    -4.924,
-    -5.153,
-    0.176
-   ],
-   "tall": 0.74,
-   "wide": 0.66,
-   "turn": 0.6
-  },
-  {
-   "id": "UnderJungle-leafy-119",
-   "kind": "leafy",
-   "at": [
-    -14.287,
-    6.8,
-    1.177
-   ],
-   "tall": 0.62,
-   "wide": 0.56,
-   "turn": 3.0
-  },
-  {
-   "id": "UnderJungle-fern-120",
-   "kind": "fern",
-   "at": [
-    -3.632,
-    -3.326,
-    0.349
-   ],
-   "tall": 0.69,
-   "wide": 0.62,
-   "turn": 5.4
-  },
-  {
-   "id": "UnderJungle-leafy-121",
-   "kind": "leafy",
-   "at": [
-    -14.217,
-    5.698,
-    0.956
-   ],
-   "tall": 0.77,
-   "wide": 0.69,
-   "turn": 1.52
-  },
-  {
-   "id": "UnderJungle-fern-122",
-   "kind": "fern",
-   "at": [
-    3.698,
-    -9.952,
-    1.393
-   ],
-   "tall": 0.83,
-   "wide": 0.75,
-   "turn": 3.92
-  },
-  {
-   "id": "UnderJungle-fern-123",
-   "kind": "fern",
-   "at": [
-    0.418,
-    5.485,
-    -0.277
-   ],
-   "tall": 0.86,
-   "wide": 0.78,
-   "turn": 0.04
-  },
-  {
-   "id": "UnderJungle-fern-124",
-   "kind": "fern",
-   "at": [
-    -11.439,
-    5.878,
-    0.793
-   ],
-   "tall": 0.87,
-   "wide": 0.79,
-   "turn": 2.44
-  },
-  {
-   "id": "UnderJungle-leafy-125",
-   "kind": "leafy",
-   "at": [
-    -12.712,
-    3.694,
-    0.241
-   ],
-   "tall": 0.89,
-   "wide": 0.8,
-   "turn": 4.84
-  },
-  {
-   "id": "UnderJungle-fern-126",
-   "kind": "fern",
-   "at": [
-    18.659,
-    4.822,
-    0.642
-   ],
-   "tall": 1.04,
-   "wide": 0.94,
-   "turn": 0.96
-  },
-  {
-   "id": "UnderJungle-fern-127",
-   "kind": "fern",
-   "at": [
-    8.43,
-    12.003,
-    0.573
-   ],
-   "tall": 0.97,
-   "wide": 0.87,
-   "turn": 3.36
-  },
-  {
-   "id": "UnderJungle-leafy-128",
-   "kind": "leafy",
-   "at": [
-    11.854,
-    -1.133,
-    0.229
-   ],
-   "tall": 0.64,
-   "wide": 0.58,
-   "turn": 5.76
-  },
-  {
-   "id": "UnderJungle-fern-129",
-   "kind": "fern",
-   "at": [
-    15.955,
-    -3.231,
-    0.516
-   ],
-   "tall": 0.81,
-   "wide": 0.73,
-   "turn": 1.88
-  },
-  {
-   "id": "UnderJungle-fern-130",
-   "kind": "fern",
-   "at": [
-    -13.746,
-    5.01,
-    0.683
-   ],
-   "tall": 0.78,
-   "wide": 0.7,
-   "turn": 4.28
-  },
-  {
-   "id": "UnderJungle-fern-131",
-   "kind": "fern",
-   "at": [
-    -14.53,
-    7.234,
-    1.194
-   ],
-   "tall": 0.99,
-   "wide": 0.89,
-   "turn": 0.4
-  },
-  {
-   "id": "UnderJungle-fern-132",
-   "kind": "fern",
-   "at": [
-    -9.075,
-    -7.619,
-    1.361
-   ],
-   "tall": 1.09,
-   "wide": 0.98,
-   "turn": 2.8
-  },
-  {
-   "id": "UnderJungle-fern-133",
-   "kind": "fern",
-   "at": [
-    4.436,
-    11.64,
-    0.467
-   ],
-   "tall": 0.74,
-   "wide": 0.67,
-   "turn": 5.2
-  },
-  {
-   "id": "UnderJungle-leafy-134",
-   "kind": "leafy",
-   "at": [
-    -12.098,
-    5.514,
-    0.761
-   ],
-   "tall": 1.11,
-   "wide": 1.0,
-   "turn": 1.32
-  },
-  {
-   "id": "UnderJungle-fern-135",
-   "kind": "fern",
-   "at": [
-    10.648,
-    7.911,
-    1.976
-   ],
-   "tall": 0.66,
-   "wide": 0.6,
-   "turn": 3.72
-  },
-  {
-   "id": "UnderJungle-fern-136",
-   "kind": "fern",
-   "at": [
-    -10.344,
-    -8.385,
-    1.425
-   ],
-   "tall": 1.06,
-   "wide": 0.96,
-   "turn": 6.12
-  },
-  {
-   "id": "UnderJungle-fern-137",
-   "kind": "fern",
-   "at": [
-    1.918,
-    9.361,
-    0.323
-   ],
-   "tall": 0.68,
-   "wide": 0.61,
-   "turn": 2.24
-  },
-  {
-   "id": "UnderJungle-fern-138",
-   "kind": "fern",
-   "at": [
-    -1.762,
-    -10.817,
-    1.313
-   ],
-   "tall": 0.7,
-   "wide": 0.63,
-   "turn": 4.64
-  },
-  {
-   "id": "UnderJungle-fern-139",
-   "kind": "fern",
-   "at": [
-    2.855,
-    -8.583,
-    1.252
-   ],
-   "tall": 0.8,
-   "wide": 0.72,
-   "turn": 0.76
-  },
-  {
-   "id": "UnderJungle-fern-140",
-   "kind": "fern",
-   "at": [
-    13.905,
-    9.849,
-    0.306
-   ],
-   "tall": 0.71,
-   "wide": 0.63,
-   "turn": 3.16
-  },
-  {
-   "id": "UnderJungle-fern-141",
-   "kind": "fern",
-   "at": [
-    10.96,
-    -10.159,
-    1.45
-   ],
-   "tall": 0.74,
-   "wide": 0.67,
-   "turn": 5.56
-  },
-  {
-   "id": "UnderJungle-fern-142",
-   "kind": "fern",
-   "at": [
-    -4.651,
-    6.207,
-    0.438
-   ],
-   "tall": 0.98,
-   "wide": 0.88,
    "turn": 1.68
   },
   {
-   "id": "UnderJungle-fern-143",
-   "kind": "fern",
-   "at": [
-    15.882,
-    -11.957,
-    1.772
-   ],
-   "tall": 0.72,
-   "wide": 0.65,
-   "turn": 4.08
-  },
-  {
-   "id": "UnderJungle-banana-144",
+   "id": "UnderJungle-banana-143",
    "kind": "banana",
    "at": [
     3.0,
@@ -1982,10 +1970,10 @@
    ],
    "tall": 6.4,
    "wide": 2.88,
-   "turn": 0.2
+   "turn": 4.08
   },
   {
-   "id": "UnderJungle-banana-145",
+   "id": "UnderJungle-banana-144",
    "kind": "banana",
    "at": [
     6.6,
@@ -1994,10 +1982,10 @@
    ],
    "tall": 5.6,
    "wide": 2.52,
-   "turn": 2.6
+   "turn": 0.2
   },
   {
-   "id": "UnderJungle-banana-146",
+   "id": "UnderJungle-banana-145",
    "kind": "banana",
    "at": [
     9.6,
@@ -2006,10 +1994,10 @@
    ],
    "tall": 4.6,
    "wide": 2.07,
-   "turn": 5.0
+   "turn": 2.6
   },
   {
-   "id": "UnderJungle-banana-147",
+   "id": "UnderJungle-banana-146",
    "kind": "banana",
    "at": [
     5.4,
@@ -2018,10 +2006,10 @@
    ],
    "tall": 5.2,
    "wide": 2.34,
-   "turn": 1.12
+   "turn": 5.0
   },
   {
-   "id": "UnderJungle-banana-148",
+   "id": "UnderJungle-banana-147",
    "kind": "banana",
    "at": [
     8.4,
@@ -2030,10 +2018,10 @@
    ],
    "tall": 4.4,
    "wide": 1.98,
-   "turn": 3.52
+   "turn": 1.12
   },
   {
-   "id": "UnderJungle-slim-149",
+   "id": "UnderJungle-slim-148",
    "kind": "slim",
    "at": [
     2.2,
@@ -2042,10 +2030,10 @@
    ],
    "tall": 4.2,
    "wide": 1.89,
-   "turn": 5.92
+   "turn": 3.52
   },
   {
-   "id": "UnderJungle-slim-150",
+   "id": "UnderJungle-slim-149",
    "kind": "slim",
    "at": [
     6.8,
@@ -2054,10 +2042,10 @@
    ],
    "tall": 3.8,
    "wide": 1.71,
-   "turn": 2.04
+   "turn": 5.92
   },
   {
-   "id": "UnderJungle-leafy-151",
+   "id": "UnderJungle-leafy-150",
    "kind": "leafy",
    "at": [
     4.0,
@@ -2066,10 +2054,10 @@
    ],
    "tall": 2.0,
    "wide": 0.9,
-   "turn": 4.44
+   "turn": 2.04
   },
   {
-   "id": "UnderJungle-palm-152",
+   "id": "UnderJungle-palm-151",
    "kind": "palm",
    "at": [
     7.2,
@@ -2078,10 +2066,10 @@
    ],
    "tall": 1.8,
    "wide": 0.81,
-   "turn": 0.56
+   "turn": 4.44
   },
   {
-   "id": "UnderJungle-palm-153",
+   "id": "UnderJungle-palm-152",
    "kind": "palm",
    "at": [
     1.0,
@@ -2090,10 +2078,10 @@
    ],
    "tall": 1.7,
    "wide": 0.77,
-   "turn": 2.96
+   "turn": 0.56
   },
   {
-   "id": "UnderJungle-leafy-154",
+   "id": "UnderJungle-leafy-153",
    "kind": "leafy",
    "at": [
     5.0,
@@ -2102,10 +2090,10 @@
    ],
    "tall": 1.6,
    "wide": 0.72,
-   "turn": 5.36
+   "turn": 2.96
   },
   {
-   "id": "UnderJungle-leafy-155",
+   "id": "UnderJungle-leafy-154",
    "kind": "leafy",
    "at": [
     -9.4,
@@ -2114,10 +2102,10 @@
    ],
    "tall": 1.4,
    "wide": 0.63,
-   "turn": 1.48
+   "turn": 5.36
   },
   {
-   "id": "UnderJungle-palm-156",
+   "id": "UnderJungle-palm-155",
    "kind": "palm",
    "at": [
     9.8,
@@ -2126,7 +2114,7 @@
    ],
    "tall": 1.6,
    "wide": 0.72,
-   "turn": 3.88
+   "turn": 1.48
   }
  ],
  "fires": [],
@@ -2207,9 +2195,9 @@
    "kind": "glow",
    "id": "caps-5",
    "at": [
-    13.6,
-    -4.6,
-    2.47
+    16.2,
+    -6.6,
+    2.66
    ],
    "radius": 7.5,
    "strength": 1.15,
@@ -2355,12 +2343,12 @@
     5.0,
     15.2
    ],
-   "radius": 26.0,
-   "strength": 13.0,
+   "radius": 28.0,
+   "strength": 20.0,
    "colour": [
-    0.9,
+    0.96,
     1.0,
-    0.84
+    0.8
    ],
    "shadow": true,
    "fixture": "the hole in the roof"
@@ -2374,11 +2362,11 @@
     4.2
    ],
    "radius": 15.0,
-   "strength": 8.0,
+   "strength": 13.0,
    "colour": [
-    0.8,
-    0.96,
-    0.56
+    0.92,
+    1.0,
+    0.6
    ],
    "shadow": false,
    "fixture": "the day that lands on the bank"
@@ -2490,16 +2478,16 @@
   ],
   "from the bank": [
    [
-    -10.4,
+    12.6,
     -5.4,
-    1.9
+    2.5
    ],
    [
-    5.6,
-    5.6,
-    6.2
+    0.8,
+    6.6,
+    4.5
    ],
-   14
+   16
   ],
   "under the hole": [
    [
@@ -2815,9 +2803,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.6,
-    -4.6,
-    0.9741
+    16.2,
+    -6.6,
+    1.1574
    ],
    "yaw": 6.8,
    "scale": 1.0,
@@ -3021,10 +3009,10 @@
   }
  ],
  "cost": {
-  "triangles": 101057,
+  "triangles": 97807,
   "draws": 54,
   "placed": 35,
   "models": 31,
-  "solids": 3176
+  "solids": 3196
  }
 }

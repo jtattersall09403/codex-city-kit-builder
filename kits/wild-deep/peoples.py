@@ -506,7 +506,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             f = np.cross(q[1]-q[0], q[3]-q[0])@(a[-1, j]-a[-3, j]) < 0
             M.quad(SHELL, *(q[::-1] if f else q), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.1)
         return G2
-    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(1.52, 1.26, 1.10), 1, -gape*1.15, (0, .72, head-.12), .15, (False, True))          # from inside its ribs spread from the hinge over the rock back over the rock
+    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(2.25, 1.26, 1.16), 1, -gape*.9, (0, 2.1, head-.05), .15, (False, True))          # from inside its ribs spread from the hinge over the rock back over the rock
     if not inside:
         lay(P*(1.02, 1.02, .55), -1, .0, (0, 0, -.12), .10*w/6, (True, True))
     roof_ = LinearNDInterpolator(top[1].reshape(-1, 3)[:, :2], top[1].reshape(-1, 3)[:, 2])
@@ -813,7 +813,14 @@ def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=6):
 def chartshell(M, at, yaw, R, w=1.7, cradle=True):
     """Half a great clam stood up in a cradle of driftwood, a coast and its shoals inked on the pearl inside it. It looks to -y before yaw, leaning back."""
     N = mesh.Mesh()
-    P, ribs = _valve(w, w*.92, w*.24, 49, 8)
+    k, n = 9, 49
+    A, T_ = np.linspace(-1.95, 1.95, n), np.linspace(.03, 1, k)
+    ribs = (.5+.5*np.cos(np.linspace(-1, 1, n)*math.pi*9))**.6
+    rho = (.5+.5*np.cos(A*.74))**.8                                    # a round shell: its sides fold down past its hinge
+    P = np.zeros((k, n, 3))
+    for i, t in enumerate(T_):
+        r = t*(1+.075*(ribs-.5)*2*t)*rho
+        P[i] = np.stack([r*np.sin(A)*w*.66, -r*np.cos(A)*w*.98-w*.24, w*.26*(math.sin(math.pi*min(1, t*.72+.04))**.8*np.cos(A*.55)+.10*ribs*t)], -1)
     G = np.stack([P[..., 0], P[..., 2]-w*.20, -P[..., 1]], -1)
     k, n = G.shape[:2]
     u0, v0, z = R.random(), R.random(), G[..., 2]

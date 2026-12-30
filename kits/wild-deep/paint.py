@@ -5,6 +5,7 @@ import hashlib
 import inspect
 import os
 import sys
+from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -14,6 +15,7 @@ from sheets import cliff, fibre, field, leaf, metal, moss, wood
 from sheets.cliff import Face, scan
 from sheets.field import N, blur, develop, noise
 
+HERE = Path(__file__).resolve().parent
 OUT = ROOT/"work"/"wild-deep"/"maps"
 Y, X = np.mgrid[0:N, 0:N].astype("f4")/N
 
@@ -150,9 +152,10 @@ def thin():
     q = _ridges(393, 6, .3)
     web = np.exp(-(_cells(392, 26, .05)[0]/.035)**1.3)
     k = ease(1-d, .06, .95)*(1-.22*(1-q.clip(0, 1)))
-    g = _srgb(130, 6, 14)*ease(k, .0, .40)[..., None]*.42+_srgb(214, 30, 10)*ease(k, .32, .85)[..., None]*.30+_srgb(255, 140, 40)*ease(k, .70, 1.)[..., None]*.26
-    g = g*(1-.55*web)[..., None]+_srgb(255, 60, 30)*(.05*web*ease(k, .1, .6))[..., None]
-    c = mix(_srgb(12, 10, 13), _srgb(120, 24, 20), ease(k, 0, .7)[..., None])
+    g = _srgb(120, 34, 48)*ease(k, .0, .45)[..., None]*.10+_srgb(190, 84, 84)*ease(k, .35, .95)[..., None]*.08+_srgb(255, 190, 160)*ease(k, .75, 1.)[..., None]*.05
+    own = _cells(392, 26, .05)[1]
+    g = g*(.55+.75*own)[..., None]*(1-.75*web)[..., None]+_srgb(255, 60, 30)*(.05*web*ease(k, .1, .6))[..., None]
+    c = mix(_srgb(10, 9, 12), _srgb(58, 22, 28), ease(k, 0, .7)[..., None])*(.45+.55*own[..., None])
     return c.astype("f4"), (.012*q).astype("f4"), np.full((N, N), .8, "f4"), 1., None, np.clip(g, 0, 1).astype("f4")
 
 
@@ -161,11 +164,11 @@ def crack():
     n1, n2, n3 = noise(395, 3, 60, 1.2), noise(396, 20, 220, .9), noise(397, 1, 9, 1.4)
     mid = .5+.035*noise(398, 1, 5, 1.2)[N//2][None]+.012*noise(399, 6, 24, 1.2)[N//2][None]
     d = np.abs(Y-mid)+.016*n1+.007*n2
-    w = .10+.028*noise(400, 1, 7, 1.2)[N//3][None]
+    w = .075+.030*noise(400, 2, 12, 1.2)[N//3][None]
     k = 1-d/np.maximum(w, .03)
     fire = ease(k, .0, .85)
     lip = ease(1-d/(w+.17+.05*n1), .0, .35)
-    g = _srgb(160, 12, 0)*ease(k, -.60, .1)[..., None]*.16+_srgb(255, 74, 0)*ease(k, -.05, .45)[..., None]*.24+_srgb(255, 176, 26)*ease(k, .50, .98)[..., None]*.26
+    g = _srgb(140, 30, 0)*ease(k, -.60, .1)[..., None]*.06+_srgb(235, 110, 8)*ease(k, .10, .60)[..., None]*.16+_srgb(255, 190, 40)*ease(k, .62, 1.)[..., None]*.18
     c = mix(_srgb(20, 15, 13), _srgb(86, 34, 18), ease(k, -.7, .1)[..., None])*(1+.25*n2)[..., None].clip(.4, 1.6)
     return np.clip(c, 0, 1).astype("f4"), (-.03*fire+.006*n1).astype("f4"), np.full((N, N), .2, "f4"), 2., np.clip(lip*1.6, 0, 1).astype("f4"), np.clip(g, 0, 1).astype("f4")
 
@@ -333,7 +336,7 @@ def egg():
     plate = ease(e, .004, .040)
     keel = ease(1-d[:, 0].reshape(N, N)/.05, 0, 1)
     n1, n2 = noise(472, 3, 30, 1.3), noise(473, 30, 260, .9)
-    c = mix(_srgb(14, 18, 24), mix(_srgb(58, 70, 86), _srgb(96, 110, 124), own[..., None]), (plate*(.55+.25*keel)+.10*n2+.10*n1).clip(0, 1)[..., None])
+    c = mix(_srgb(14, 18, 24), mix(_srgb(44, 52, 64), _srgb(74, 84, 96), own[..., None]), (plate*(.55+.25*keel)+.10*n2+.10*n1).clip(0, 1)[..., None])
     vein_ = np.zeros((N, N), "f4")                                   # they fork like lightning, up from the foot
     def run(x, y, a, w, left):
         for _ in range(left):
@@ -357,11 +360,24 @@ def egg():
     low = np.exp(-((v-.70)/.20)**2)*np.exp(-((u-.5)/.42)**2)
     curl = np.hypot((u-.52)/.20, (v-.70)/.10)
     child = ease(np.abs(curl-.75), .12, .40)*ease(np.hypot((u-.42)/.07, (v-.64)/.045), .8, 1.3)
-    gl = _srgb(60, 110, 210)*(.20*low*child*(.35+.65*plate))[..., None]+_srgb(130, 185, 255)*(.42*vein_*(.55+.45*plate))[..., None]
+    gl = _srgb(60, 110, 210)*(.07*low*child*(.35+.65*plate))[..., None]+_srgb(130, 185, 255)*(.34*vein_*(.55+.45*plate))[..., None]
     crack_ = np.exp(-(_cells(474, 18, .06)[0]/.022)**1.4)
     dead = mix(_srgb(12, 12, 13), _srgb(52, 50, 46), (plate*(.45+.3*own)+.12*n1).clip(0, 1)[..., None])*(1-.85*crack_)[..., None]
     left = (X < .5)[..., None]
     return np.where(left, c, dead).astype("f4"), (.010*plate+.004*keel-.004*vein_-.010*np.where(X < .5, 0, crack_)).astype("f4"), np.where(X < .5, .55, .25).astype("f4"), 1., None, np.where(left, gl, 0).clip(0, 1).astype("f4")
+
+
+def dead():
+    """The limed dead: colour and normals baked from sculpts once (sculpt.py), the wet of the lime added to them here."""
+    from PIL import Image
+    d, n = (np.asarray(Image.open(HERE/"made"/f"dead_{k}.jpg").convert("RGB"), "f4") for k in "dn")
+    g = d.mean(-1)/255
+    wet = np.clip(.18+.55*ease(g, .45, .85)+.12*noise(471, 4, 60, 1.2), .05, .9)
+    grey = d.mean(-1, keepdims=True)                                   # the lime of the gallery, whatever the sculpt was painted
+    d = (.45*d+.55*grey*np.array([1.10, .98, .80]))*1.05
+    OUT.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/"WilDead.png", compress_level=1)
+    Image.fromarray(np.dstack([n, np.resize(wet, n.shape[:2])*255]).clip(0, 255).astype("u1")).save(OUT/"WilDead_n.png", compress_level=1)
 
 
 def fired():
@@ -455,8 +471,8 @@ def fall():
     """Falling water: long strands that run the sheet's height, parted by clear gaps; white where they are thick, grey-green at their edges."""
     s1, s2, s3 = noise(381, 4, 60, 1.35, 16.), noise(382, 2, 14, 1.4, 7.), noise(383, 30, 240, .8, 8.)
     k = s1+.55*s2
-    c = mix(_srgb(120, 150, 156), _srgb(244, 249, 250), ease(k+.22*s3, -.4, 1.2))
-    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.05*s3, -.62, -.38).astype("f4"), (c*.03).astype("f4")
+    c = mix(_srgb(120, 150, 156), _srgb(244, 249, 250), ease(k+.30*s3, -.9, .7))
+    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.22*s3, -.95, -.55).astype("f4"), (c*.03).astype("f4")
 
 
 def bark():
@@ -559,15 +575,20 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg)))
+                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, dead)))
 
 
 def mark(name):
-    return hashlib.sha256((inspect.getsource(PAINT[name])).encode()).hexdigest()
+    made = b"".join(f.read_bytes() for f in sorted((HERE/"made").glob("dead_*.jpg"))) if name == "WilDead" else b""
+    return hashlib.sha256(inspect.getsource(PAINT[name]).encode()+made).hexdigest()
 
 
 def one(name):
     from PIL import Image
+    if name == "WilDead":
+        PAINT[name]()
+        (OUT/f"{name}.key").write_text(mark(name))
+        return name
     r = [*PAINT[name](), None, None][:6]
     r[5] = r[5] if len(r) > 5 else None
     field.save(OUT, name, *r[:4], alpha=r[4], glow=r[5])

@@ -192,7 +192,7 @@ class Hollow:
 
     def pillar(self, at, r, z0, z1, seed=0, waist=.62, tiers=0.):
         """Dripstone from floor to roof, thin in its waist, fluted. tiers: how far it swells in rings one over another, each hanging over the next, 0 to .3."""
-        m = r*3.2; b = self._box((at[0]-m, at[1]-m, z0-.6), (at[0]+m, at[1]+m, z1+.8)); P = self.P[b]; H = P[..., 2]; X, Y = P[..., 0]-at[0]-.12*np.sin(H*.9+seed), P[..., 1]-at[1]-.12*np.cos(H*.7+seed); k = np.abs(H-(z0+z1)/2)/((z1-z0)/2)
+        m = r*4.6; b = self._box((at[0]-m, at[1]-m, z0-.6), (at[0]+m, at[1]+m, z1+.8)); P = self.P[b]; H = P[..., 2]; X, Y = P[..., 0]-at[0]-.12*np.sin(H*.9+seed), P[..., 1]-at[1]-.12*np.cos(H*.7+seed); k = np.abs(H-(z0+z1)/2)/((z1-z0)/2)
         rr = r*(waist+1.05*np.clip(k, 0, 1.15)**2.3+.07*np.sin(H*1.3+seed))*(1+.22*np.abs(np.sin(4*np.arctan2(Y, X)+seed+.2*H)))*(1+tiers*(((H*.62+.21*seed+.05*np.sin(3*np.arctan2(Y, X)+seed)) % 1)*1.6-.8)); self._drip(b, np.hypot(X, Y)-rr); return self
 
     def drape(self, at, top, foot, r, seed=0):

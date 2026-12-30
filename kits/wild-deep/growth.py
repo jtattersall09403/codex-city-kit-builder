@@ -162,23 +162,25 @@ def rootfall(M, H, at, R, n=11, thick=.17, spread=1.1, reach=1., splay=1.8, floo
     if top is None or low is None:
         return
     x, y = at[0], at[1]
-    turn, tight = R.choice((-1, 1))*R.uniform(.5, 1.1), R.uniform(.28, .5)
+    turn, tight = R.choice((-1, 1))*R.uniform(.35, .8), R.uniform(.30, .5)
+    k = np.linspace(0, 1, 11)
     for i in range(n):
-        a = math.tau*i/n+R.uniform(-.3, .3)
-        q, r = spread*R.uniform(.35, 1.1), thick*R.choice((1., .8, .6, .45, .35))
+        a = math.tau*i/n+R.uniform(-.4, .4)
+        q, r = spread*R.uniform(.25, 1.1), thick*R.choice((1.7, 1.25, .9, .6, .42, .3))
         land = R.random() < reach
         z1 = low if land else low+(top-low)*R.uniform(.15, .75)
-        Z = np.linspace(top+up, z1, 7)
-        k = np.linspace(0, 1, 7)
-        rad = q*(1-k*(1-tight))*(1+.12*np.sin(k*7+i))
-        P = [(x+rad[j]*math.cos(a+turn*k[j]*3), y+rad[j]*math.sin(a+turn*k[j]*3), Z[j]) for j in range(7)]
+        own, w1, w2 = turn*R.choice((1., 1.3, .5, -.7)), R.uniform(.05, .13)*spread, R.uniform(0, 6.28)    # each goes its own way round the rest, and over them
+        foot = ease(k, .70, 1.)*splay*R.uniform(.22, .5)*land
+        rad = q*(tight+(1-tight)*(1-k)**1.6)+foot
+        t = a+own*k*3+R.uniform(.1, .3)*np.sin(k*R.uniform(5, 11)+w2)
+        P = [(x+rad[j]*math.cos(t[j])+w1*math.sin(k[j]*13+w2), y+rad[j]*math.sin(t[j])+w1*math.cos(k[j]*11+w2), top+up+(z1-top-up)*k[j]) for j in range(11)]
         if land:
-            b, s = a+turn*3+R.uniform(-.4, .4), splay*R.uniform(.5, 1.25)
+            b, s = t[-1]+R.uniform(-.4, .4), splay*R.uniform(.5, 1.25)
             for f in (.45, 1.):
-                p = np.array([P[-1][0]+0, P[-1][1]+0, 0])+np.array([math.cos(b)*s*f*.8, math.sin(b)*s*f*.8, 0])
+                p = np.array([P[10][0], P[10][1], 0])+np.array([math.cos(b)*s*f*.8, math.sin(b)*s*f*.8, 0])
                 z = H.drop((p[0], p[1], low+1.2), 4.) if floor is None else floor
                 P.append((p[0], p[1], (low if z is None else z)+(r*.25 if f < 1 else -r*.5)))
-        root(M, P, r, r*(.5 if land else .18), R, 6 if r > .1 else 5)
+        root(M, P, r, r*(.6 if land else .18), R, 7 if r > .2 else 5, n=18 if r > .1 else 12)
     c = cells()["beard"]
     for _ in range(n//2 if thick > .1 else 0):                           # hair roots
         a, z, w = R.uniform(0, 6.28), R.uniform(low+(top-low)*.35, top-.2), R.uniform(.35, .7)
@@ -356,26 +358,25 @@ def straws(M, H, at, R, n=40, spread=1.2, long=(.15, .9)):
 
 
 def riffle(M, stones_, R, way=(1., 0.), level=0.):
-    """White water: each stone of a river with the two lines of foam it trails and a ring where the water climbs it. stones_: (x, y, how wide it is at the water)."""
+    """White water: a frayed collar where a stone parts the river and a short tongue of broken strands below it. stones_: (x, y, how wide it is at the water)."""
     from stock import FALL
     f = unit(np.array([*way, 0.]))
     s = np.array([-f[1], f[0], 0])
-    def line(P, w):
+    def strand(P, w):
         P = np.array(P)
         T = unit(np.gradient(P, axis=0))
         N = np.cross(UP, T)
         u, k = R.random(), np.linspace(0, 1, len(P))
-        W = (w*(1-.85*k)*np.array([R.uniform(.6, 1.3) for _ in P]))[:, None]
+        W = (w*np.sin(np.pi*np.clip(k*.9+.08, 0, 1))**.7*np.array([R.uniform(.7, 1.3) for _ in P]))[:, None]
         G = np.stack([P-N*W/2, P+N*W/2], 1)
-        M.grid(FALL, G, np.array([[(u+q*.10, i*.09+u), (u+.10+q*.10, i*.09+u)] for i, q in enumerate(k)]), .95, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+        M.grid(FALL, G, np.array([[(u, i*.10+u), (u+w*.9, i*.10+u)] for i in range(len(k))]), .42, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
     for x, y, w in stones_:
         c = np.array([x, y, level+.02])
-        for q in (-1, 1):
-            L = w*R.uniform(.7, 1.6)
-            line([c-f*w*.42+s*q*w*.12, c-f*w*.10+s*q*w*.50, c+f*w*.45+s*q*w*.56]+[c+f*(w*.45+L*k)+s*q*(w*.56+.10*L*k+.03*math.sin(k*9+x)) for k in (.25, .5, .75, 1.)], R.uniform(.05, .11)*(.5+w*.6))
-        for _ in range(1):
-            o, L = s*R.uniform(-.35, .35)*w, R.uniform(.5, 1.6)*w
-            line([c+f*(w*.5+L*k)+o+s*.05*math.sin(k*7+y) for k in (0, .3, .6, 1.)], R.uniform(.03, .08))
+        A = np.linspace(-2.2, 2.2, 9)
+        strand([c-f*w*.50*math.cos(a)+s*w*.50*math.sin(a) for a in A[2:-2]], .05+.05*w)
+        for q in np.linspace(-.45, .45, 3 if w < .7 else 5):
+            L, o = w*R.uniform(.5, 1.1)*(1.2-abs(q)), R.uniform(-.05, .05)
+            strand([c+f*(w*.42+L*k)+s*(q*w*(1-.35*k)+o+.035*math.sin(k*11+x*3+q*9)) for k in np.linspace(0, 1, 6)], R.uniform(.10, .20)*(.5+.5*w))
 
 
 def grass(M, spots, R, tall=(.4, .95), col=(1., .92, .55), n=11):
@@ -587,108 +588,20 @@ def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.55):
 
 
 # ---------------------------------------------------------------- bodies, nests, skins
-POSES = dict(stands=((0, 0, .92), (0, .02, 1.42), (.0, .06, 1.66), ((-.22, .0, 1.38), (-.34, .10, 1.10), (-.26, .26, .92)), ((.22, .0, 1.38), (.36, .05, 1.12), (.38, .10, .84)), ((-.1, 0, .9), (-.13, .06, .48), (-.14, 0, .05)), ((.1, 0, .9), (.16, .10, .48), (.17, .02, .05))),
-             shields=((0, 0, .88), (0, .10, 1.34), (.02, .22, 1.55), ((-.2, .1, 1.3), (-.30, .42, 1.42), (-.06, .46, 1.66)), ((.2, .1, 1.3), (.34, .40, 1.30), (.12, .52, 1.60)), ((-.1, 0, .86), (-.20, .22, .50), (-.20, -.04, .05)), ((.1, 0, .86), (.14, .30, .48), (.18, .22, .05))),
-             kneels=((0, 0, .52), (0, .14, .98), (0, .26, 1.18), ((-.2, .14, .94), (-.30, .34, .70), (-.12, .50, .52)), ((.2, .14, .94), (.32, .30, .66), (.20, .50, .46)), ((-.1, 0, .5), (-.16, .36, .10), (-.16, -.06, .06)), ((.1, 0, .5), (.16, .38, .42), (.17, .36, .05))),
-             slumps=((0, 0, .16), (0, .16, .62), (.06, .32, .78), ((-.2, .14, .56), (-.36, .24, .28), (-.36, .46, .08)), ((.2, .14, .56), (.36, .16, .26), (.40, .36, .06)), ((-.1, .02, .14), (-.18, .46, .34), (-.20, .84, .06)), ((.1, .02, .14), (.14, .50, .12), (.18, .94, .06))))
+POSED = dict(stands="stands", shields="stands", kneels="kneels", slumps="sits", robed="robed")
 
 
-@functools.lru_cache(32)
-def limed(pose="stands", crust=.05, seed=0, tris=3400):
-    """A traveller the lime has covered: crust from .02 (belt, hood and folds still show) to .16 (only a shape). (corners, faces, tone), feet at 0, facing +y. Hood, cloak, tunic, belt and quiver are
-    made as solids before the crust runs over them, so what is under it can still be guessed."""
-    import fast_simplification as fs
-    from skimage.measure import marching_cubes
-    from lite.hollow import noise
-    h = .026
-    ax = [np.arange(a, b, h, dtype="f4") for a, b in ((-.95, .95), (-.80, 1.30), (-.12, 2.05))]
-    P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
-    hip, chest, head, la, ra, ll, rl = (np.array(v, "f4") if np.ndim(v) == 1 else [np.array(q, "f4") for q in v] for v in POSES[pose])
-    d = np.full(P.shape[:3], 9., "f4")
-    def join(q, k):
-        nonlocal d
-        m = np.clip(.5+.5*(d-q)/k, 0, 1)
-        d = d*(1-m)+q*m-k*m*(1-m)
-    def along(a, b):
-        t = np.clip(((P-a)@(b-a))/max(float((b-a)@(b-a)), 1e-6), 0, 1)
-        return np.linalg.norm(P-a-t[..., None]*(b-a), axis=-1), t
-    def bone(a, b, r0, r1, k=.03):
-        q, t = along(np.asarray(a, "f4"), np.asarray(b, "f4"))
-        join(q-(r0+(r1-r0)*t)*.84, k+crust*.4)
-    up = (head-hip)/np.linalg.norm(head-hip)                          # the way of the back, and what is before and behind it
-    fore = np.array([0, 1., 0])-up*up[1]
-    fore = fore/np.linalg.norm(fore)
-    side = np.cross(fore, up)
-    bone(hip, chest, .150, .175)
-    bone(chest+side*.16, chest-side*.16, .085, .085)
-    bone(chest, head, .075, .065)
-    bone(head, head+fore*.13-up*.02, .098, .06)                       # the snout says whose
-    for a, b, c in (la, ra):
-        bone(a, b, .072, .062)
-        bone(b, c, .062, .046)
-        bone(c, c+(c-b)/max(np.linalg.norm(c-b), .1)*.09, .052, .036)
-    for a, b, c in (ll, rl):
-        bone(a, b, .105, .075)
-        bone(b, c, .078, .062)
-        bone(c, c+np.array([0, .17, -.02]), .064, .048)
-    Q = P-hip
-    u, v, w = Q@side, Q@fore, Q@up                                    # in the body's own frame
-    L = float(np.linalg.norm(head-hip))
-    th = np.arctan2(u, v)
-    skirt = np.maximum(np.hypot(u, v)-(.165+.30*np.clip(-w, 0, .5))*(1+.09*np.sin(9*th+seed)), np.abs(w+.16)-.24)
-    if pose in ("stands", "shields"):
-        join(skirt, .03)
-    join(np.maximum(np.abs(np.hypot(u, v)-.185)-.022, np.abs(w-.05)-.028), .010)                                     # belt
-    hood = np.linalg.norm((P-(head-fore*.02+up*.015))@np.stack([side/1.0, fore/1.12, up/1.12]).T, axis=-1)-.138
-    hood = np.maximum(hood, -(np.linalg.norm((P-(head+fore*.17-up*.02))@np.stack([side, fore, up*.8]).T, axis=-1)-.108))
-    join(hood, .02)
-    q, t = along(head-fore*.10, chest-fore*.10)
-    join(q-(.10+.07*t), .03)
-    back = np.abs(np.arctan2(u, -v))                                   # a cloak from the shoulders down the back, in folds
-    fall = np.clip((L*.72-w)/1.05, 0, 1)
-    R_ = .20+.17*fall+(.018+.030*fall)*np.sin(11*th+2*seed)
-    cloak = np.maximum.reduce([np.abs(np.hypot(u, v)-R_)-.022, np.abs(w-(L*.72-.55))-.58, (back-1.75)*.22])
-    if pose != "slumps":
-        join(cloak, .02)
-    a, b = chest-fore*.21-side*.12-up*.28, chest-fore*.21+side*.10+up*.22
-    if seed % 2 == 0:
-        bone(a, b, .055, .062, .015)                                  # a quiver over the cloak
-    n = noise(P, seed+3, .5, 2)
-    runs = noise(P*(1, 1, .10), seed+5, .20, 1)
-    low = np.clip(1-P[..., 2]/1.4, 0, 1)
-    d = d-crust*(.8+.25*n+.30*runs)-.4*crust*low+.004*np.sin(P[..., 2]*95+3*n)*np.clip(crust/.05, .5, 1.4)
-    for c in (la[1], ra[1], la[2], ra[2], head+fore*.13):             # drips from elbow, hand and hood
-        if c[2] > .5:
-            k = np.random.default_rng(seed+int(c[2]*99)).uniform(.10, .26)
-            z = (c[2]-.04-P[..., 2])/k
-            join(np.where((z > -.4) & (z < 1.), np.hypot(P[..., 0]-c[0], P[..., 1]-c[1])-(.030+crust*.2)*(1-np.clip(z, 0, 1)), 9.), .02)
-    foot = np.hypot(P[..., 0]-hip[0], (P[..., 1]-hip[1]-.1)*.9)-(.24+2.2*crust)*(1+.12*np.sin(7*np.arctan2(P[..., 1], P[..., 0])))
-    join(np.maximum(foot+.9*(P[..., 2]), -P[..., 2]-.1), .10)
-    d[..., 0] = np.maximum(d[..., 0], .05)
-    V, T, *_ = marching_cubes(d, 0, spacing=(h,)*3)
-    V, T = fs.simplify(V.astype("f4"), T.astype("i4"), target_count=tris)
-    V = V+[a[0] for a in ax]
-    g = np.stack(np.gradient(d, h), -1)
-    from scipy.ndimage import map_coordinates
-    at = (V-[a[0] for a in ax])/h
-    N = unit(np.stack([map_coordinates(g[..., i], at.T, order=1) for i in range(3)], -1))
-    deep = np.mean([np.clip(map_coordinates(d, ((V+N*e-[a[0] for a in ax])/h).T, order=1, mode="nearest")/e, 0, 1) for e in (.05, .12)], 0)       # folds are darker
-    c = np.clip((.22+.80*deep)*(.86+.12*V[:, 2]), .16, 1.)
-    T = T if np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]).ravel()@N[T[:, 0]].ravel() > 0 else T[:, ::-1]
-    return V, T, c
-
-
-def dead(M, at, yaw, R, pose="stands", crust=.05, scale=1., col=(1., .97, .9)):
-    from lite import cliff
-    V, T, c = limed(pose, crust, R.randrange(5))
+def dead(M, at, yaw, R, pose="stands", scale=1., col=(1., .97, .9)):
+    """A traveller the lime has covered, from the sculpts of made/dead (sculpt.py). pose: shields (an arm before the eyes), kneels, slumps (sits), robed (long since covered)."""
+    from sculpt import figure
+    from stock import DEAD
+    P, N, U = figure("dead", POSED[pose])
     a, b = math.cos(yaw), math.sin(yaw)
-    V = (V*scale)@np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])+np.asarray(at, float)
-    N, u = cliff.normals(V, T, .35)
-    P = V[T]
-    ang = np.arctan2(u[:, 1], u[:, 0])[:, None]
-    side = P[..., 0]*-np.sin(ang)+P[..., 1]*np.cos(ang)
-    M.tris(CRUST, P, np.stack([side/1.6, P[..., 2]/1.6], -1), np.clip(c[T][..., None]*np.asarray(col), 0, 1), N)
-    M.hull([(at[0]+x*.28, at[1]+y*.28, at[2]+z) for x in (-1, 1) for y in (-1, 1) for z in (0, 1.6*scale)])
+    T = np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])
+    low = np.clip(.62+.38*P[..., 2:]/.8, 0, 1)                         # darker where the wet stands
+    M.tris(DEAD, P@T*scale+np.asarray(at, float), U, np.clip(low*np.asarray(col), 0, 1), N@T)
+    r, h = np.percentile(np.abs(P[..., :2]), 80), P[..., 2].max()
+    M.hull([(at[0]+x*r*scale, at[1]+y*r*scale, at[2]+z) for x in (-1, 1) for y in (-1, 1) for z in (0, h*scale)])
 
 
 def nest(M, at, r, R, sticks=110, deep=.34, feathers=9):
@@ -733,7 +646,7 @@ def castskin(M, P, r, R, flat=.35, col=(1., .95, .82)):
     tube(M, HIDE, Q, q, 8, tile=1.1, col=np.stack([np.clip(np.asarray(col)*(.86+.12*math.sin(i*1.9)), 0, 1) for i in range(n)]), flat=flat)
 
 
-def waterfall(M, top, foot, wide, turn, R, sheets=4):
+def waterfall(M, top, foot, wide, turn, R, sheets=4, back=0., spray=0):
     """The body of a fall, still: sheets of falling strands one behind another, narrow at the lip and torn wide at the foot. The game's own moving water is laid over it. turn: the way its breadth runs."""
     from stock import FALL
     top, foot = np.asarray(top, float), np.asarray(foot, float)
@@ -745,6 +658,16 @@ def waterfall(M, top, foot, wide, turn, R, sheets=4):
         G = np.array([[top+(foot-top)*np.array([q**.5, q**.5, q])+n*y*(.3+q)+d*w*(k-.5)*(.86+.42*q**2)+n*.12*math.sin(k*9+i*2+q*5) for k in np.linspace(0, 1, 5)] for q in t])
         UV = np.array([[(u+k*w/2.4, 1-(u+q*H/5.)) for k in np.linspace(0, 1, 5)] for q in t])
         M.grid(FALL, G, UV, np.linspace(.86, 1.05, 9)[:, None, None]*np.ones((9, 5, 3)), True)
+        if i < 2 and back:                                            # the stream that comes to the lip: it fills the notch behind it
+            B = np.array([[p-n*back*q+(0, 0, .10*q-.10*i) for p in G[0]] for q in (1., .66, .33, 0.)])
+            M.grid(FALL, B, np.array([[(u+k*w/2.4, 1-u+q*back/5.) for k in np.linspace(0, 1, 5)] for q in (1., .66, .33, 0.)]), .62, True, flip=np.cross(B[0, 1]-B[0, 0], B[1, 0]-B[0, 0])[2] < 0)
+    for _ in range(int(wide*spray)):                                   # where it strikes: torn water thrown up and out
+        a, r = R.uniform(0, math.tau), wide*R.uniform(.25, .75)
+        p = foot+np.array([r*math.cos(a), r*math.sin(a)*.6, 0])
+        e, h = np.array([-math.sin(a), math.cos(a), 0])*R.uniform(.25, .6), R.uniform(.5, 1.6)*min(1., H/8)
+        o, u = np.array([math.cos(a), math.sin(a), 0])*h*.45, R.random()
+        P = np.array([[p-e*.5, p+e*.5], [p-e*.8+o*.5+UP*h*.75, p+e*.8+o*.5+UP*h*.75], [p-e+o+UP*h, p+e+o+UP*h]])
+        M.grid(FALL, P, np.array([[(u, u+.3*q), (u+.25, u+.3*q)] for q in (0, 1, 1.4)]), .9, True)
 
 
 def skylight(M, at, r, wide=None, n=12):

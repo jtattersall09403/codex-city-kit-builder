@@ -205,7 +205,7 @@ def fall_stacks():
     s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1), colour=[.035, .062, .062]), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
     s.falls.append(dict(id="fall", top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
     m = mesh.Mesh()
-    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.6, 0., R, 7)
+    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.6, 0., R, 7, back=4., spray=16)
     for i in range(3):                                                # where it breaks: on the lip, on a ledge half way, on the pool
         g.waterfall(m, (R.uniform(-1.2, 1.2), .2, (TOP-4., 11., 4.)[i]), (R.uniform(-1.6, 1.6), -2.9-.3*i, (7., 2., -.2)[i]), 1.5, 0., R, 2)
     for i, (x, y, z) in enumerate(((-1.2, -3.4, .1), (1.3, -3.7, .1), (0., -4.6, .1), (0., -2.6, 5.5))):
@@ -220,7 +220,7 @@ def fall_stacks():
     s.fire("shore-fire", "hearth", (-14.6, -6.4, float(foot(-14.6, -6.4))+.06), 1.1, shadow=False, fixture="held: a ring of stones")
     from stock import ASH
     s.ground = (-110, -110, 110, 110, around, SHINGLE)
-    s.extra.update(sun=(9, 215), exposure=.55)
+    s.extra.update(sun=(9, 215), exposure=.35)
     s.view("from the sea", (-1.5, -40., 5.), (0, 0, 8.6), 20)
     s.view("on the landing", (-3.2, -13.6, 3.0), (-11., -1., 7.2), 18)
     s.view("on the bridge", (3.8, yc-.4, Q2+1.7), (-10, -2.6, P2+1.0), 18)
@@ -275,7 +275,7 @@ def clam_house():
         s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
     s.piece("ClamHouseFrame", p.shade(m, (.66, .58, .50), (DRIFT,)), kind="furniture")
     m = mesh.Mesh()
-    p.chartshell(m, (2.25, -3.05, .0), -1.15, R, 1.95)
+    p.chartshell(m, (2.3, -3.05, .0), -1.15, R, 1.55)
     s.piece("ChartShell", m, kind="furniture")
     m = mesh.Mesh()
     p.earshells(m, (-2.2, 1.5, 2.4), (-.4, 3.6, 2.4), R, H, 7, (.5, 1.0), 3)

@@ -30,16 +30,16 @@
     {
      "name": "the yard at dusk",
      "eye": [
-      1.4,
-      -28.6,
-      2.7
+      -1.6,
+      -25.6,
+      2.4
      ],
      "look": [
-      -0.6,
+      -2.2,
       0.0,
-      5.6
+      6.0
      ],
-     "lens": 18
+     "lens": 16
     },
     {
      "name": "among the glass trunks",
@@ -382,16 +382,16 @@
     {
      "name": "from the path",
      "eye": [
-      6.4,
-      286.0,
-      2.4
+      4.8,
+      289.0,
+      2.2
      ],
      "look": [
-      -3.4,
+      -2.4,
       320.0,
-      9.4
+      9.2
      ],
-     "lens": 18
+     "lens": 16
     },
     {
      "name": "the pillar from the cliff's head",
@@ -609,16 +609,16 @@
      "name": "from the bank",
      "room": "UnderJungle",
      "eye": [
-      -10.4,
+      12.6,
       -5.4,
-      1.9
+      2.5
      ],
      "look": [
-      5.6,
-      5.6,
-      6.2
+      0.8,
+      6.6,
+      4.5
      ],
-     "lens": 14
+     "lens": 16
     },
     {
      "name": "among the limed dead",
@@ -640,13 +640,13 @@
      "room": "StormPool",
      "eye": [
       -11.2,
-      -6.8,
-      1.5
+      -8.6,
+      2.3
      ],
      "look": [
-      -0.6,
-      0.8,
-      1.1
+      -1.6,
+      1.6,
+      0.3
      ],
      "lens": 16
     },

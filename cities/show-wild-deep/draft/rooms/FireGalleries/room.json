@@ -8,19 +8,19 @@
  "scene": "burnt",
  "ambient": {
   "up": [
-   0.04,
-   0.028,
-   0.024
+   0.046,
+   0.042,
+   0.042
   ],
   "down": [
-   0.036,
-   0.017,
-   0.01
+   0.03,
+   0.022,
+   0.018
   ],
   "sides": [
-   0.034,
-   0.022,
-   0.017
+   0.036,
+   0.031,
+   0.029
   ]
  },
  "fog": {
@@ -29,9 +29,9 @@
   "far": 60.0,
   "most": 0.35,
   "colour": [
-   0.06,
-   0.034,
-   0.026
+   0.04,
+   0.03,
+   0.027
   ]
  },
  "built": {
@@ -513,11 +513,11 @@
     -0.7
    ],
    "radius": 4.6,
-   "strength": 1.1,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.56,
-    0.28
+    0.68,
+    0.44
    ],
    "shadow": true,
    "fixture": "fire in the cracks of the wall"
@@ -531,11 +531,11 @@
     -0.7
    ],
    "radius": 4.6,
-   "strength": 1.1,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.56,
-    0.28
+    0.68,
+    0.44
    ],
    "shadow": true,
    "fixture": "fire in the cracks of the wall"
@@ -549,11 +549,11 @@
     -0.7
    ],
    "radius": 4.6,
-   "strength": 1.1,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.56,
-    0.28
+    0.68,
+    0.44
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"
@@ -567,11 +567,11 @@
     -0.7
    ],
    "radius": 4.6,
-   "strength": 1.1,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.56,
-    0.28
+    0.68,
+    0.44
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"
@@ -585,11 +585,11 @@
     0.8
    ],
    "radius": 5.0,
-   "strength": 1.0,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.62,
+    0.38
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"
@@ -603,11 +603,11 @@
     -1.4
    ],
    "radius": 5.0,
-   "strength": 1.0,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.62,
+    0.38
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"

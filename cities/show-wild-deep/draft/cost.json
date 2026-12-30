@@ -152,17 +152,17 @@
 "kind": "furniture"
 },
 "ARGWilBurrowRoots": {
-"triangles": 1700,
+"triangles": 3582,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilSilt"
 ],
 "middle": [
-1246.8,
-2041.7,
-153.7
+1247.8,
+2051.9,
+151.3
 ],
-"radius": 705.2,
+"radius": 698.0,
 "kind": "room"
 },
 "ARGWilCabinHangings": {
@@ -211,18 +211,18 @@
 "kind": "furniture"
 },
 "ARGWilChartShell": {
-"triangles": 1664,
+"triangles": 1856,
 "sheets": [
 "Wild\\WilChart",
 "Wild\\WilDrift",
 "Wild\\WilShell"
 ],
 "middle": [
-160.7,
--211.3,
-69.3
+164.2,
+-208.4,
+72.4
 ],
-"radius": 107.5,
+"radius": 102.3,
 "kind": "furniture"
 },
 "ARGWilClamA": {
@@ -336,7 +336,7 @@
 "kind": "room"
 },
 "ARGWilClamHouseShell": {
-"triangles": 10488,
+"triangles": 11804,
 "sheets": [
 "Wild\\WilDrift",
 "Wild\\WilFibre",
@@ -346,10 +346,10 @@
 ],
 "middle": [
 0.0,
--278.3,
-192.8
+-185.1,
+192.6
 ],
-"radius": 582.9,
+"radius": 762.6,
 "kind": "room"
 },
 "ARGWilCleftCaps": {
@@ -379,16 +379,16 @@
 "kind": "building"
 },
 "ARGWilCliffFall": {
-"triangles": 1312,
+"triangles": 1876,
 "sheets": [
 "Wild\\WilFall"
 ],
 "middle": [
--20.4,
--210.3,
-593.2
+6.2,
+-36.2,
+596.8
 ],
-"radius": 712.0,
+"radius": 761.9,
 "kind": "building"
 },
 "ARGWilCliffGreen": {
@@ -410,11 +410,11 @@
 "Wild\\WilFibre"
 ],
 "middle": [
-5.4,
--708.1,
-79.5
+1.1,
+-706.6,
+86.7
 ],
-"radius": 2209.8,
+"radius": 2217.5,
 "kind": "building"
 },
 "ARGWilCliffStones": {
@@ -1230,27 +1230,53 @@
 "Wild\\WilGlass"
 ],
 "middle": [
--1293.0,
--321.9,
+-1286.9,
+-330.6,
 8.9
 ],
-"radius": 991.9,
+"radius": 1002.6,
 "kind": "building"
 },
 "ARGWilGlassTrunk1": {
-"triangles": 6798,
+"triangles": 6800,
 "sheets": [
 "Wild\\WilGlass"
 ],
 "middle": [
 2.7,
 2.8,
-334.1
+386.7
 ],
-"radius": 681.4,
+"radius": 713.2,
 "kind": "building"
 },
 "ARGWilGlassTrunk2": {
+"triangles": 6797,
+"sheets": [
+"Wild\\WilGlass"
+],
+"middle": [
+2.8,
+2.8,
+309.9
+],
+"radius": 555.0,
+"kind": "building"
+},
+"ARGWilGlassTrunk3": {
+"triangles": 6795,
+"sheets": [
+"Wild\\WilGlass"
+],
+"middle": [
+2.8,
+2.8,
+346.4
+],
+"radius": 580.1,
+"kind": "building"
+},
+"ARGWilGlassTrunk4": {
 "triangles": 6798,
 "sheets": [
 "Wild\\WilGlass"
@@ -1258,35 +1284,9 @@
 "middle": [
 2.8,
 2.8,
-247.0
+482.5
 ],
-"radius": 515.2,
-"kind": "building"
-},
-"ARGWilGlassTrunk3": {
-"triangles": 6799,
-"sheets": [
-"Wild\\WilGlass"
-],
-"middle": [
-2.8,
-2.8,
-184.5
-],
-"radius": 434.5,
-"kind": "building"
-},
-"ARGWilGlassTrunk4": {
-"triangles": 6799,
-"sheets": [
-"Wild\\WilGlass"
-],
-"middle": [
-2.8,
-2.8,
-437.2
-],
-"radius": 698.2,
+"radius": 731.2,
 "kind": "building"
 },
 "ARGWilGlowCaps1": {
@@ -1492,24 +1492,24 @@
 "Wild\\WilFlow"
 ],
 "middle": [
--181.8,
--30.2,
-683.6
+-184.7,
+-47.2,
+594.2
 ],
-"radius": 1744.4,
+"radius": 1754.4,
 "kind": "room"
 },
 "ARGWilJungleGreen": {
-"triangles": 5808,
+"triangles": 2736,
 "sheets": [
 "Wild\\WilLeaf"
 ],
 "middle": [
-10.2,
-101.6,
-535.6
+-39.4,
+111.9,
+665.6
 ],
-"radius": 2115.6,
+"radius": 2110.9,
 "kind": "room"
 },
 "ARGWilJungleMoss": {
@@ -1518,15 +1518,15 @@
 "Wild\\WilMoss"
 ],
 "middle": [
--167.6,
-79.5,
-136.3
+-205.0,
+-66.8,
+154.8
 ],
-"radius": 849.8,
+"radius": 761.1,
 "kind": "room"
 },
 "ARGWilJungleRockA0": {
-"triangles": 6268,
+"triangles": 6085,
 "sheets": [
 "Wild\\WilFlow",
 "Wild\\WilJungle",
@@ -1534,14 +1534,14 @@
 ],
 "middle": [
 -1722.5,
--719.1,
+-717.5,
 457.0
 ],
-"radius": 1325.1,
+"radius": 1326.1,
 "kind": "room"
 },
 "ARGWilJungleRockA1": {
-"triangles": 3120,
+"triangles": 3084,
 "sheets": [
 "Wild\\WilFlow",
 "Wild\\WilJungle",
@@ -1556,7 +1556,7 @@
 "kind": "room"
 },
 "ARGWilJungleRockB0": {
-"triangles": 7893,
+"triangles": 8349,
 "sheets": [
 "Wild\\WilFlow",
 "Wild\\WilJungle",
@@ -1571,7 +1571,7 @@
 "kind": "room"
 },
 "ARGWilJungleRockB1": {
-"triangles": 9749,
+"triangles": 9598,
 "sheets": [
 "Wild\\WilFlow",
 "Wild\\WilJungle",
@@ -1586,7 +1586,7 @@
 "kind": "room"
 },
 "ARGWilJungleRockC0": {
-"triangles": 4802,
+"triangles": 4735,
 "sheets": [
 "Wild\\WilFlow",
 "Wild\\WilJungle",
@@ -1601,7 +1601,7 @@
 "kind": "room"
 },
 "ARGWilJungleRockC1": {
-"triangles": 6665,
+"triangles": 6648,
 "sheets": [
 "Wild\\WilJungle",
 "Wild\\WilLoam"
@@ -1609,9 +1609,9 @@
 "middle": [
 1560.4,
 804.9,
-406.2
+619.7
 ],
-"radius": 1293.9,
+"radius": 1396.5,
 "kind": "room"
 },
 "ARGWilJungleStones": {
@@ -1620,11 +1620,11 @@
 "Wild\\WilJungle"
 ],
 "middle": [
-151.0,
-16.9,
-138.3
+172.0,
+-42.2,
+158.3
 ],
-"radius": 2547.8,
+"radius": 2504.6,
 "kind": "room"
 },
 "ARGWilKeptWings": {
@@ -1702,33 +1702,33 @@
 "kind": "building"
 },
 "ARGWilLimeDrops": {
-"triangles": 7790,
+"triangles": 7376,
 "sheets": [
 "Wild\\WilFlow"
 ],
 "middle": [
-720.5,
--2213.9,
-453.5
+731.5,
+-2205.6,
+564.0
 ],
-"radius": 703.9,
+"radius": 656.1,
 "kind": "hall"
 },
 "ARGWilLimePebbles": {
-"triangles": 1376,
+"triangles": 3964,
 "sheets": [
 "Wild\\WilLime"
 ],
 "middle": [
-634.9,
--2301.5,
-189.6
+640.9,
+-2182.9,
+199.5
 ],
-"radius": 760.6,
+"radius": 900.9,
 "kind": "rock"
 },
 "ARGWilLimeRockA0": {
-"triangles": 23999,
+"triangles": 32998,
 "sheets": [
 "Wild\\WilCrust",
 "Wild\\WilFlow",
@@ -1761,24 +1761,24 @@
 "Wild\\WilGrow"
 ],
 "middle": [
-694.6,
--2405.1,
-179.0
+691.5,
+-2397.2,
+165.8
 ],
-"radius": 380.6,
+"radius": 367.6,
 "kind": "plant"
 },
 "ARGWilLimedDead": {
-"triangles": 30575,
+"triangles": 27593,
 "sheets": [
-"Wild\\WilCrust"
+"Wild\\WilDead"
 ],
 "middle": [
-721.7,
--2325.3,
-263.0
+735.3,
+-2317.3,
+263.6
 ],
-"radius": 619.2,
+"radius": 598.1,
 "kind": "room"
 },
 "ARGWilMineIrons": {
@@ -1912,7 +1912,7 @@
 "kind": "furniture"
 },
 "ARGWilPilotChart1": {
-"triangles": 1664,
+"triangles": 1856,
 "sheets": [
 "Wild\\WilChart",
 "Wild\\WilDrift",
@@ -1920,55 +1920,55 @@
 ],
 "middle": [
 2.7,
-2.2,
-50.8
+4.2,
+65.8
 ],
-"radius": 83.3,
+"radius": 94.2,
 "kind": "furniture"
 },
 "ARGWilPilotChart2": {
-"triangles": 1664,
+"triangles": 1856,
 "sheets": [
 "Wild\\WilChart",
 "Wild\\WilDrift",
 "Wild\\WilShell"
 ],
 "middle": [
-3.5,
-0.4,
-59.2
+3.7,
+0.9,
+76.8
 ],
-"radius": 92.1,
+"radius": 106.8,
 "kind": "furniture"
 },
 "ARGWilPilotChart3": {
-"triangles": 1664,
+"triangles": 1856,
 "sheets": [
 "Wild\\WilChart",
 "Wild\\WilDrift",
 "Wild\\WilShell"
 ],
 "middle": [
-2.6,
--2.3,
-67.6
+7.3,
+-8.3,
+87.9
 ],
-"radius": 102.4,
+"radius": 121.9,
 "kind": "furniture"
 },
 "ARGWilPilotChart4": {
-"triangles": 1664,
+"triangles": 1856,
 "sheets": [
 "Wild\\WilChart",
 "Wild\\WilDrift",
 "Wild\\WilShell"
 ],
 "middle": [
-1.1,
+2.4,
 3.4,
-50.8
+65.8
 ],
-"radius": 81.8,
+"radius": 93.8,
 "kind": "furniture"
 },
 "ARGWilRail": {
@@ -1986,29 +1986,29 @@
 "kind": "furniture"
 },
 "ARGWilRiverFall": {
-"triangles": 256,
+"triangles": 360,
 "sheets": [
 "Wild\\WilFall"
 ],
 "middle": [
-1368.8,
-421.9,
+1288.7,
+421.3,
 157.5
 ],
-"radius": 259.5,
+"radius": 299.2,
 "kind": "furniture"
 },
 "ARGWilRiverFoam": {
-"triangles": 2040,
+"triangles": 3504,
 "sheets": [
 "Wild\\WilFall"
 ],
 "middle": [
-129.7,
-79.5,
+146.6,
+87.4,
 -30.1
 ],
-"radius": 1302.9,
+"radius": 1286.7,
 "kind": "furniture"
 },
 "ARGWilRoostBrow": {
@@ -2147,72 +2147,72 @@
 "kind": "room"
 },
 "ARGWilRootFall1": {
-"triangles": 7632,
+"triangles": 4900,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilLeaf"
 ],
 "middle": [
-41.1,
-547.9,
-459.9
+65.4,
+635.0,
+454.5
 ],
-"radius": 841.8,
+"radius": 898.7,
 "kind": "room"
 },
 "ARGWilRootFall2": {
-"triangles": 1902,
+"triangles": 2050,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilLeaf"
 ],
 "middle": [
-596.7,
-529.0,
-327.0
+542.2,
+596.2,
+364.9
 ],
-"radius": 538.8,
+"radius": 481.8,
 "kind": "room"
 },
 "ARGWilRootFall3": {
-"triangles": 1956,
+"triangles": 1246,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilLeaf"
 ],
 "middle": [
--627.0,
-380.2,
-494.7
+-632.3,
+305.5,
+487.9
 ],
-"radius": 541.1,
+"radius": 539.2,
 "kind": "room"
 },
 "ARGWilRootFall4": {
-"triangles": 1368,
+"triangles": 1630,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilLeaf"
 ],
 "middle": [
-917.4,
--539.0,
-463.8
+808.1,
+-498.3,
+455.5
 ],
-"radius": 434.8,
+"radius": 471.4,
 "kind": "room"
 },
 "ARGWilRootsOnRock": {
-"triangles": 7172,
+"triangles": 6574,
 "sheets": [
 "Wild\\WilBark"
 ],
 "middle": [
-90.1,
-88.9,
-712.7
+95.7,
+138.4,
+653.2
 ],
-"radius": 2192.8,
+"radius": 2192.6,
 "kind": "room"
 },
 "ARGWilRopeLadder": {
@@ -2413,11 +2413,11 @@
 "Wild\\WilGrow"
 ],
 "middle": [
--82.9,
-43.8,
-316.6
+-95.0,
+37.7,
+318.5
 ],
-"radius": 1878.2,
+"radius": 1882.0,
 "kind": "room"
 },
 "ARGWilShellBowl": {
@@ -2530,7 +2530,7 @@
 -140.0,
 1036.0
 ],
-"radius": 168.3
+"radius": 207.9
 },
 "ARGWilSkyJungle": {
 "triangles": 10,
@@ -2542,7 +2542,7 @@
 350.0,
 1344.0
 ],
-"radius": 613.8
+"radius": 732.6
 },
 "ARGWilSkyRoost": {
 "triangles": 10,
@@ -2629,11 +2629,11 @@
 "Wild\\WilGrow"
 ],
 "middle": [
--190.2,
-155.9,
-84.3
+-148.9,
+117.3,
+63.6
 ],
-"radius": 1582.2,
+"radius": 1576.1,
 "kind": "room"
 },
 "ARGWilStackLadders": {
@@ -2830,21 +2830,21 @@
 "kind": "room"
 },
 "ARGWilStormRockA0": {
-"triangles": 8974,
+"triangles": 12383,
 "sheets": [
 "Wild\\WilJungle",
 "Wild\\WilLoam"
 ],
 "middle": [
--472.5,
--211.5,
-402.5
+-483.9,
+-211.6,
+402.3
 ],
-"radius": 1319.7,
+"radius": 1312.4,
 "kind": "room"
 },
 "ARGWilStormRockA1": {
-"triangles": 5585,
+"triangles": 7648,
 "sheets": [
 "Wild\\WilJungle",
 "Wild\\WilLoam"
@@ -2852,51 +2852,51 @@
 "middle": [
 -383.7,
 1247.6,
-234.2
+233.8
 ],
-"radius": 1118.6,
+"radius": 1118.4,
 "kind": "room"
 },
 "ARGWilStormRockB0": {
-"triangles": 8178,
+"triangles": 11223,
 "sheets": [
 "Wild\\WilJungle",
 "Wild\\WilLoam"
 ],
 "middle": [
-981.4,
--212.5,
-250.0
+995.9,
+-205.9,
+250.2
 ],
-"radius": 1227.0,
+"radius": 1221.9,
 "kind": "room"
 },
 "ARGWilStormRockB1": {
-"triangles": 1259,
+"triangles": 1741,
 "sheets": [
 "Wild\\WilJungle",
 "Wild\\WilLoam"
 ],
 "middle": [
-631.3,
-721.0,
+638.8,
+722.2,
 324.8
 ],
-"radius": 595.0,
+"radius": 584.1,
 "kind": "room"
 },
 "ARGWilStormRoots": {
-"triangles": 3082,
+"triangles": 4068,
 "sheets": [
 "Wild\\WilBark",
 "Wild\\WilLeaf"
 ],
 "middle": [
--96.3,
+-95.1,
 141.9,
-404.4
+474.0
 ],
-"radius": 1457.7,
+"radius": 1435.7,
 "kind": "room"
 },
 "ARGWilStormStones": {
@@ -2905,11 +2905,11 @@
 "Wild\\WilJungle"
 ],
 "middle": [
-6.2,
-443.2,
--9.7
+17.5,
+385.0,
+-6.6
 ],
-"radius": 1910.3,
+"radius": 1905.6,
 "kind": "rock"
 },
 "ARGWilSulphur": {
@@ -2944,11 +2944,11 @@
 "Wild\\WilLeaf"
 ],
 "middle": [
--25.0,
--1480.4,
-418.2
+-13.9,
+-1502.3,
+410.1
 ],
-"radius": 2151.9,
+"radius": 2205.9,
 "kind": "building"
 },
 "ARGWilTrunkHide": {
@@ -2973,11 +2973,11 @@
 "Wild\\WilThin"
 ],
 "middle": [
--33.3,
-4.2,
+-32.4,
+3.2,
 216.0
 ],
-"radius": 311.8,
+"radius": 314.7,
 "kind": "furniture"
 },
 "ARGWilTrunkLight2": {
@@ -2987,11 +2987,11 @@
 "Wild\\WilThin"
 ],
 "middle": [
-7.2,
--4.3,
-409.6
+-1.4,
+-4.4,
+465.6
 ],
-"radius": 201.1,
+"radius": 230.5,
 "kind": "furniture"
 },
 "ARGWilTrunkLight3": {
@@ -3000,11 +3000,11 @@
 "Wild\\WilThin"
 ],
 "middle": [
-7.5,
--1.9,
-330.5
+2.2,
+-11.8,
+559.1
 ],
-"radius": 167.4,
+"radius": 193.1,
 "kind": "furniture"
 },
 "ARGWilTrunkLight4": {
@@ -3014,11 +3014,11 @@
 "Wild\\WilThin"
 ],
 "middle": [
--6.1,
--6.5,
-577.7
+-5.1,
+-6.4,
+611.3
 ],
-"radius": 322.7,
+"radius": 351.2,
 "kind": "furniture"
 },
 "ARGWilWalkFront": {

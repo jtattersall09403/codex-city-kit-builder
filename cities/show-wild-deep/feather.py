@@ -71,7 +71,7 @@ def feather_rock():
     C, R = deep.LIME, rand("feather rock")
     H, V = carved("whitecliff", white_cliff)
     v = V.V
-    c = C.colour(V, low=.38)*np.array([1.26, 1.20, 1.10])
+    c = C.colour(V, low=.38)*np.array([1.36, 1.22, 1.0])
     drip = ease(noise(v[None]*(1, 1, .12), 9, 1.3, 2)[0], .15, .8)*(V.N[:, 2] < .4)*ease(v[:, 2], 4, 12)
     c = c*(1+drip[:, None]*np.array([.28, .28, .30]))                 # what the birds leave
     s.shell("WhiteCliff", V, C.face, LOAM, C.drip, colour=c, cell=20., reach=.5)
@@ -103,7 +103,7 @@ def feather_rock():
         y = float(front(x))+.045*z+.15
         q = H.drop((x, y, z+.2), 3.)
         if q is not None:
-            s.use("NestWide" if r > 1.25 else "NestSmall", (x, y-.35, q-.08), i*1.9, what="a hackwing's nest")
+            s.use("NestWide" if r > 1.15 else "NestSmall", (x, y-.95, q-.05), i*1.9, 1.12, what="a hackwing's nest")
     m = mesh.Mesh()
     for i, (x, z, r) in enumerate(HOLES):                              # what was stolen hangs out of them
         if i % 2:
@@ -184,6 +184,14 @@ def feather_rock():
         if z is None or 3. < z < 15.5 or np.hypot(x-STACK[0], y-STACK[1]) < 6 or z > 15 and (y < front(x)+2.5 or -7 < x < 8):
             continue
         s.plant(*((R.choice(("fern", "leafy", "shrub", "fern", "palm")), (x, y, z-.03), R.uniform(.8, 1.9))))
+    for i in range(150):                                               # both sides of the path are thick with green
+        x, y = R.uniform(-14, 20), R.uniform(-28, -11)
+        q = abs(x-3.4-.10*(y+4))
+        if q < 1.6 or np.hypot(x-STACK[0], y-STACK[1]) < 6 or R.random() < (q-3)/14:
+            continue
+        z = (H.drop((x, y, 21.)) if y > -23.5 else None) or float(around(x, y))
+        if z < 3:
+            s.plant(R.choice(("fern", "fern", "leafy", "palm")), (x, y, z-.03), R.uniform(.7, 1.6))
     m = mesh.Mesh()                                                    # dry sedge along the path and in the open
     T = [(x, y) for x, y in ((R.uniform(-28, 28), R.uniform(-24, 4)) for _ in range(900)) if abs(x-3.4-.10*(y+4)) > 1.5 and np.hypot(x-STACK[0], y-STACK[1]) > 6.2 and y < front(x)-1.5 and np.sin(x*.8)*np.sin(y*.7+1) > -.35]
     g.grass(m, [(x, y, H.drop((x, y, 5.)) or 0.) for x, y in T[:300]], R, (.35, .95), (.62, .72, .34), 12)
@@ -196,8 +204,8 @@ def feather_rock():
             g.creeper(m, (x+q*math.cos(a), y+q*math.sin(a), z0+h*R.uniform(.52, .74)), R, "beard", R.uniform(.16, .36), R.uniform(.9, 2.2))
     s.piece("TreeMoss", m, kind="building")
     s.ground = (-100, -100, 100, 100, around, LOAM)
-    s.extra.update(sun=(24, 228), exposure=-.1)
-    s.view("from the path", (6.4, -34., 2.4), (-3.4, 0, 9.4), 18)
+    s.extra.update(sun=(17, 218), exposure=-.05)
+    s.view("from the path", (4.8, -31., 2.2), (-2.4, 0, 9.2), 16)
     s.view("the pillar from the cliff's head", (-4., 9.4, HEAD+2.0), (-11., -11., TOP+2.4), 18)
     s.view("the pierced cliff", (13., -14., 2.), (1.5, 5, 7.5), 20)
     s.view("the camp on the head", (8.6, 10.8, HEAD+2.2), (-4, 14.6, HEAD+1.2), 20)

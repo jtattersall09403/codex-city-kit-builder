@@ -84,10 +84,10 @@ def burner_yard():
     band = np.sin(V.V[:, 2]*3.3+.9*np.sin(V.V[:, 0]*.3)+.5*noise(V.V[None], 9, 3., 2)[0])
     thin = np.sin(V.V[:, 2]*8.1+1.2*np.sin(V.V[:, 1]*.4))
     hill = (np.hypot((V.V[:, 0]-HILL[0])/12.5, (V.V[:, 1]-HILL[1])/10.5) < 1) & (V.V[:, 2] > .8)
-    clay = np.where(band[:, None] > .25, np.array([.78, .26, .15]), np.where(band[:, None] < -.55, np.array([.95, .82, .66]), np.array([.80, .44, .24])))*np.where(thin[:, None] > .6, .72, 1.)
+    clay = np.where(band[:, None] > .25, np.array([.60, .25, .16]), np.where(band[:, None] < -.55, np.array([.74, .60, .46]), np.array([.62, .37, .23])))*np.where(thin[:, None] > .6, .72, 1.)
     trod = np.maximum.reduce([1-ease(np.abs(V.V[:, 1]+11.+.05*(V.V[:, 0]-2)**2*.35), .6, 2.6), 1-ease(np.abs(V.V[:, 0]-10.6-.3*(V.V[:, 1]+4)), .5, 1.7)*(V.V[:, 1] > -12)])          # where feet have gone
     wet = np.max([1-ease(np.hypot((V.V[:, 0]-a)/q, (V.V[:, 1]-b)/(q*.62)), .7, 1.7) for a, b, q in POOLS], 0)
-    c = np.where(hill[:, None], np.clip(V.tone(low=.36)*1.12, 0, 1.15)[:, None]*clay, np.clip(c, 0, 1.1)*np.array([.52, .46, .44])*(1+.45*trod[:, None]*np.array([1.1, .95, .8]))*(1-.5*wet[:, None]))
+    c = np.where(hill[:, None], np.clip(V.tone(low=.36)*1.12, 0, 1.15)[:, None]*clay, np.clip(c, 0, 1.1)*np.array([.36, .325, .31])*(1+.40*trod[:, None]*np.array([1.1, .95, .8]))*(1-.5*wet[:, None]))
     s.shell("YardGround", V, *C.sheets, colour=c, cell=22., pick=glows, rim={VEIN: .05})
     # the headframe and the gallery hung in it
     F = 3.3
@@ -102,7 +102,7 @@ def burner_yard():
     p.rails(m, [(-9.15, -1.4, F), (-9.15, 1.4, F), (-6.6, 1.4, F)], R, CHARRED)
     s.piece("GalleryStair", m, kind="building")
     # the glass trunks
-    big = [(-17.5, -4., 11.0, 2.35, 3, -.55, ()), (-22.4, 2.4, 8.4, 1.7, 5, -.75, ((-.4, 4.6, .24),)), (-13.6, -11.8, 6.6, 1.45, 7, None, ()), (-23.6, -10.2, 14.2, 2.05, 9, -.35, ((-.75, 7.4, .30), (-.9, 4.8, .26)))]
+    big = [(-17.5, -4., 12.6, 2.35, 3, -.55, ()), (-22.4, 2.4, 10.4, 1.7, 5, -.75, ((-.4, 4.6, .24),)), (-13.6, -11.8, 11.2, 1.7, 7, None, ()), (-23.6, -10.2, 15.4, 2.05, 9, -.35, ((-.75, 7.4, .30), (-.9, 4.8, .26)))]
     for i, (x, y, h, r, seed, door, win) in enumerate(big):
         def make(h=h, r=r, seed=seed, door=door, win=win):
             return p.trunk(h, r, seed, door, win, tris=6800)
@@ -204,7 +204,7 @@ def burner_yard():
     s.door("burnt/trunk", "HideTrunk", (*(np.array([-17.5, -4.])+o[:2]*2.6), float(land(-17.5, -4))), math.atan2(-o[0], o[1]) if False else -.55+math.pi/2, (*(np.array([-17.5, -4.])+o[:2]*4.), .0, -.55-math.pi/2), "glass/in", "into the glass trunk", clear=(1.2, 2.2))
     s.door("burnt/mine", "DarkMine", (14.15, 3.3, .3), math.pi-.34, (13.55, 1.35, .25, math.pi-.34), "fire/in", "down into the old mine", clear=(2.6, 2.9))
     s.extra.update(exposure=1.35, haze=.0)
-    s.view("the yard at dusk", (1.4, -28.6, 2.7), (-.6, 0, 5.6), 18)
+    s.view("the yard at dusk", (-1.6, -25.6, 2.4), (-2.2, 0, 6.0), 16)
     s.view("among the glass trunks", (-7.2, -8.6, 1.7), (-21, -4.5, 5.0), 18)
     s.view("the lifted crust", (-8.6, 5.6, 1.8), (-17.4, 15.5, 2.6), 18)
     s.view("the old mouth and the hill", (4.6, -9.2, 1.75), (15.6, 6, 4.6), 20)
@@ -237,7 +237,7 @@ def glass_home():
     for w, q, a, b in THINS:
         w -= .1
         g.thinplace(m, W, (3.05*math.cos(w), 3.05*math.sin(w), q), (-math.cos(w), -math.sin(w), 0), a, b, off=.025)
-        s.light(f"thin-{w:.1f}", (2.35*math.cos(w), 2.35*math.sin(w), q), 3.4, (1., .22, .12), 1.1, False, "daylight", "the low sun through a thin place in the glass")
+        s.light(f"thin-{w:.1f}", (2.35*math.cos(w), 2.35*math.sin(w), q), 3.4, (1., .62, .58), .22, False, "daylight", "the low sun through a thin place in the glass")
     s.piece("ThinGlass", m, kind="room")
     m = mesh.Mesh()
     for i, (w, q, L) in enumerate(SHELVES):
@@ -404,7 +404,7 @@ def fire_galleries():
     s = Space("FireGalleries", "The burning galleries", "The old mine under the hill. Its first chamber is a shrine. Below, the peat has burnt away to a low black hollow where fire stands in the walls, and salts have grown back on the rock in colours.", "burnt", kind="lair", people="mine-burners")
     C, R = deep.BURNT, rand("fire galleries")
     H, V = carved("galleries", galleries)
-    c = np.clip(C.colour(V, low=.34), 0, 1.3)*np.array([.46, .50, .58])
+    c = np.clip(C.colour(V, low=.34), 0, 1.3)*np.array([.34, .43, .56])
     v = V.V
     near = np.exp(-np.maximum(0, np.hypot((v[:, 0]-28.6), (v[:, 1]-15.5))-2.6)/2.4)[:, None]
     c = c*(1+near*np.array([.9, .15, -.1]))
@@ -453,9 +453,9 @@ def fire_galleries():
     for i, (x, y, d) in enumerate(((21., 21., (0, 1, 0)), (12.2, 14., (-1, 0, 0)), (33., 11., (1, 0, 0)), (17., 9.2, (-.6, -.6, 0)))):
         q = H.hit((21.5 if i != 3 else 19., 14.4 if i != 3 else 11., -1.0), np.array([x, y, 0])-np.array([21.5 if i != 3 else 19., 14.4 if i != 3 else 11., 0]))
         if q is not None:
-            s.light(f"wall-{i+1}", q+(np.array([21.5, 14.4, -1.])-q)*.12+(0, 0, .3), 4.6, (1., .56, .28), 1.1, i < 2, fixture="fire in the cracks of the wall")
-    s.light("passage-1", (15.4, 5.6, .8), 5., (1., .36, .12), 1.0, fixture="fire in the cracks of the wall")
-    s.light("passage-2", (28.4, 3.2, -1.4), 5., (1., .36, .12), 1.0, fixture="fire in the cracks of the wall")
+            s.light(f"wall-{i+1}", q+(np.array([21.5, 14.4, -1.])-q)*.12+(0, 0, .3), 4.6, (1., .68, .44), .9, i < 2, fixture="fire in the cracks of the wall")
+    s.light("passage-1", (15.4, 5.6, .8), 5., (1., .62, .38), .9, fixture="fire in the cracks of the wall")
+    s.light("passage-2", (28.4, 3.2, -1.4), 5., (1., .62, .38), .9, fixture="fire in the cracks of the wall")
     s.light("stair", (-4.6, .1, 5.4), 5.5, (.78, .82, .80), 1.0, False, "daylight", "the day down the cold neck")
     s.light("back-way", (13., -.7, -.4), 4.5, (1., .42, .16), .8, fixture="fire in the cracks of the wall")
     # the salt-gatherers' camp in the hollow
@@ -463,9 +463,9 @@ def fire_galleries():
     s.fire("pan-fire", "cook", (20.8, 13.2, H.drop((20.8, 13.2, 0))+.12), .7, light=True, shadow=True, fixture="built in")
     s.zone("C", (13.6, 9.6, -2.07), (25.6, 18.6, .8), 2.6)
     s.door("fire/in", "DarkFire", (-8.1, 0, 4.0), -math.pi/2, (-6.3, 0, 3.95, -math.pi/2), "burnt/mine", "up to the yard", clear=(2.6, 2.9))
-    s.ambient = (.040, .028, .024), (.036, .017, .010), (.034, .022, .017)
-    s.fog = dict(near=5., far=60., most=.35, colour=(.060, .034, .026))
-    s.extra.update(exposure=1.6, haze=.005)
+    s.ambient = (.046, .042, .042), (.030, .022, .018), (.036, .031, .029)
+    s.fog = dict(near=5., far=60., most=.35, colour=(.040, .030, .027))
+    s.extra.update(exposure=1.25, haze=.005)
     s.view("down the stair", (-3.2, 0, 4.7), (6.8, 1.4, .9), 18)
     s.view("the shrine in the first chamber", (5.2, -1.9, 1.75), (9., 3.6, 1.3), 16)
     s.view("the burnt hollow", (16.6, 12.4, -.35), (28.6, 14.6, -.9), 16)
