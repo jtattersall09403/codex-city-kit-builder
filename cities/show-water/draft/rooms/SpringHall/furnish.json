@@ -39,24 +39,6 @@
    "form": "ArgonianLakeHouse.esl:000004"
   },
   {
-   "id": "jar-4",
-   "piece": "murk jar",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:M",
-    "along": 0.5
-   },
-   "why": "a jar for the marsh side, stopped with wax",
-   "pose": [
-    9.975,
-    10.697,
-    0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0A3261"
-  },
-  {
    "id": "basket",
    "piece": "net basket",
    "role": "store",
@@ -111,24 +93,6 @@
    "form": "ArgoniaOwn.esp:0F70B5"
   },
   {
-   "id": "jars",
-   "piece": "stack of jars",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:S",
-    "along": 0.955
-   },
-   "why": "spare jars, mouths down",
-   "pose": [
-    1.155,
-    0.28,
-    0.0,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70CF"
-  },
-  {
    "id": "deep",
    "piece": "deep basket",
    "role": "store",
@@ -145,6 +109,42 @@
     3.1416
    ],
    "form": "ware:DeepBasket"
+  },
+  {
+   "id": "barrel-2",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.36
+   },
+   "why": "a second barrel, for the quay's kitchen",
+   "pose": [
+    9.082,
+    0.467,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "basket-2",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:M",
+    "along": 0.5
+   },
+   "why": "moss is carried out of the cistern in it",
+   "pose": [
+    9.975,
+    10.565,
+    0.0,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
   },
   {
    "id": "chest",
@@ -185,24 +185,6 @@
     1.5708
    ],
    "form": "King of the Murkmire.esp:08EADB"
-  },
-  {
-   "id": "lid",
-   "piece": "small lidded basket",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:S",
-    "along": 0.66
-   },
-   "why": "cups and cords for the jars",
-   "pose": [
-    14.363,
-    1.272,
-    0.0,
-    4.7124
-   ],
-   "form": "ArgoniaOwn.esp:0F70D1"
   },
   {
    "id": "net",

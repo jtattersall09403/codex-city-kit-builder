@@ -393,17 +393,17 @@
 "radius": 85.1,
 "big": true
 },
-"ARGWatCurtainBC08": {
-"triangles": 6,
+"ARGWatCurtainC542": {
+"triangles": 4,
 "sheets": [
 "XanMoss"
 ],
 "middle": [
-58.8,
--21.6,
--21.6
+42.7,
+-20.0,
+-17.6
 ],
-"radius": 63.2,
+"radius": 47.0,
 "big": true
 },
 "ARGWatCurtainE54C": {
@@ -1047,6 +1047,20 @@
 393.8
 ],
 "radius": 886.7,
+"big": true
+},
+"ARGWatSeepEBDB": {
+"triangles": 150,
+"sheets": [
+"XanInner",
+"XanSlab"
+],
+"middle": [
+1.9,
+-3.1,
+15.1
+],
+"radius": 51.4,
 "big": true
 },
 "ARGWatShelf55D1": {

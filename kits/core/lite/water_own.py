@@ -87,7 +87,7 @@ def chute(path, wide, deep, name, colour='clear', speed=None):
 
 def wet_wall(path, wide, name, out=(0, -1, 0), colour='clear', speed=None):
     """A film of water down a wall or a root: the line runs on its face, `out` is the way the face looks."""
-    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'film', (.0, .8, .9, .9, .7, .3), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .22, .28, .25, .1), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
+    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; k = max(4, int(np.linalg.norm(np.diff(L, axis=0), axis=1).sum()/.25)); S = [sheet('film', L, wide, v, 3.0*v/100, 'film', (.0, .85, *[.9]*k, .8, .5), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .22, .28, .25, .1), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
     return Own('trickle', name, S, wide=float(np.max(wide)), thick=.05)
 
 

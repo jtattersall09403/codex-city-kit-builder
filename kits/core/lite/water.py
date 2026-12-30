@@ -327,6 +327,7 @@ def lattices(r):
             run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, max(a[1], .8*a[0] if q['kind'] == 'spout' else 0), .75*a[1]+.25*low, low])[:, None]*np.where((O[0, 0]-Z)[:, None] < .35, np.minimum(1, e*1.7), e)/max(max(a), .3)*.9*(1.25 if q['kind'] == 'spout' else 1)
         else: continue
         F = F*min(1., max(a)/.5) if flat else F
+        if q['kind'] == 'fall' and n and hi[0]-lo[0] > 5 and s['look'] == 'fluid' and not flat: F = F*np.clip((d-.16)/.22, 0, 1)[:, None]          # a stream that crosses a body of water shows once the water is broken, never as a crease at its lip
         if flat and q['kind'] in ('ring', 'boil') and s['look'] == 'white': base['look'] = 'ripple'; base['size'] = float(half[:2].mean())
         UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
     return out
@@ -337,7 +338,7 @@ def drops(r):
     if r.get('drops') is not None and r.get('sheets'): return r['drops']
     out = []; k = r['scale']/U
     for p in HELD.get(r['piece'], {}).get('drops', []):
-        f = p.get('from') or {}; rad = f.get('radius'); up = p.get('way') or [0, 0, 1]; kind = HELD[r['piece']]['kind']; out.append(dict(at=[v*k for v in p.get('at', [0, 0, 0])], half=[(rad or f.get('width', 60)/2)*k, (rad or f.get('depth', f.get('height', 20))/2)*k], round=bool(rad), rate=p['rate'], life=p['life'][0], speed=p.get('speed', [0])[0]*k*(0 if kind == 'drip' else 1), up=up, spread=(p.get('declination') or [0])[0], pull=(p.get('pull') or [0])[0]*k, size=p['size'][0]*k, most=p.get('max', 100), kind='sap' if r.get('tint') == 'sap' else kind))
+        f = p.get('from') or {}; rad = f.get('radius'); up = p.get('way') or [0, 0, 1]; kind = HELD[r['piece']]['kind']; out.append(dict(at=[v*k for v in p.get('at', [0, 0, 0])], half=[(rad or f.get('width', 60)/2)*k, (rad or f.get('depth', f.get('height', 20))/2)*k], round=bool(rad), rate=p['rate'], life=p['life'][0], speed=p.get('speed', [0])[0]*k, up=up, spread=(p.get('declination') or [0])[0], pull=(p.get('pull') or [0])[0]*k, size=p['size'][0]*k, most=p.get('max', 100), kind='sap' if r.get('tint') == 'sap' else kind))
     return out
 
 
@@ -369,7 +370,7 @@ def drawn(rows, still=()):
         for d in [dict(d, **({'colour': list(COLOUR[r['tint']])} if r.get('tint') not in (None, 'sap') else {})) for d in drops(r)]: D.append(dict(d, at=(R @ _arr(d['at'])+at).round(3).tolist(), cs=[round(c, 4), round(s, 4)], level=r.get('level')) if r.get('level') is not None else dict(d, at=(R @ _arr(d['at'])+at).round(3).tolist(), cs=[round(c, 4), round(s, 4)]))
         if kind == 'drop ring' and not r.get('rides'): D.append(dict(at=(at+[0, 0, .015]).round(3).tolist(), half=[round(79*r['scale']/U, 3)]*2, pulse=1.667, kind='ring'))
     for e in [e for e in D if e.get('pulse')]:                 # each drop of a drip draws its own ring, where and when it lands
-        d = next((d for d in D if d['kind'] == 'drip' and math.dist(d['at'][:2], e['at'][:2]) < .3 and 0 < d['at'][2]-e['at'][2] < .5*d['pull']*d['life']**2), None)
+        d = next((d for d in D if d['kind'] == 'drip' and math.dist(d['at'][:2], e['at'][:2]) < .3 and 0 < d['at'][2]-e['at'][2] < d['speed']*d['life']+.5*d['pull']*d['life']**2), None)
         if d: e['drip'] = {k: d[k] for k in ('at', 'half', 'round', 'rate', 'life', 'pull', 'most', 'cs', 'speed', 'kind')}
     for q in [q for q in still if 'low' in q]:                 # what falls into water that rises ends at its level of the moment
         P = _arr(q['outline']); lo, hi = P.min(0), P.max(0)

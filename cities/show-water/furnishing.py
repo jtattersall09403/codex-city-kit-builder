@@ -11,9 +11,10 @@ S, M = 'zone:S', 'zone:M'
 wall = lambda w, z, a: {'against': w, 'in': z, 'along': a}
 HALL = dict(kind='works', things=[
     t('jar-1', 'great urn', 'store', wall('s', S, .040), 'filled and left to be fetched when it is cooler'), t('jar-2', 'painted urn', 'store', wall('s', S, .135), 'the same household\'s second jar'),
-    t('jar-4', 'murk jar', 'store', wall('n', M, .5), 'a jar for the marsh side, stopped with wax'), t('basket', 'net basket', 'store', wall('s', S, .28), 'let down into the cistern to keep food cool'), t('stool', 'stool', 'seat', wall('w', S, .52), 'whoever waits for a jar to fill sits here'),
-    t('casks', 'stack of small casks', 'store', wall('s', S, .685), 'casks for the boats, rinsed and stacked'), t('jars', 'stack of jars', 'store', wall('s', S, .955), 'spare jars, mouths down'), t('deep', 'deep basket', 'store', wall('s', S, .875), 'wet moss to pack round a jar'),
-    t('chest', 'small chest', 'container', wall('w', S, .22), 'a diver\'s, with what lay at the bottom of the well', owner='free', contents='salvage', lock=2, must=True), t('fish', 'fish basket', 'store', wall('w', S, .80), 'eels that came down with the spring'), t('lid', 'small lidded basket', 'store', wall('e', S, .66), 'cups and cords for the jars'),
+    t('basket', 'net basket', 'store', wall('s', S, .28), 'let down into the cistern to keep food cool'), t('stool', 'stool', 'seat', wall('w', S, .52), 'whoever waits for a jar to fill sits here'),
+    t('casks', 'stack of small casks', 'store', wall('s', S, .685), 'casks for the boats, rinsed and stacked'), t('deep', 'deep basket', 'store', wall('s', S, .875), 'wet moss to pack round a jar'),
+    t('barrel-2', 'store barrel', 'store', wall('s', S, .36), 'a second barrel, for the quay\'s kitchen'), t('basket-2', 'net basket', 'store', wall('n', M, .5), 'moss is carried out of the cistern in it'),
+    t('chest', 'small chest', 'container', wall('w', S, .22), 'a diver\'s, with what lay at the bottom of the well', owner='free', contents='salvage', lock=2, must=True), t('fish', 'fish basket', 'store', wall('w', S, .80), 'eels that came down with the spring'),
     t('net', 'rope and net on a post', 'store', wall('e', S, .85), 'the net that strains leaves out of the cistern'), t('barrel', 'store barrel', 'store', wall('e', S, .12), 'drinking water for the quay'), t('tall', 'tall jar', 'store', wall('n', M, .22), 'left near the well, half full'), t('wide', 'wide jar', 'store', wall('n', M, .80), 'for washing'),
     t('wicker', 'wicker basket', 'store', wall('e', S, .42), 'for carrying moss'),
     goods('bench-goods', {'on': 'bench'}, 'stores', 'free', 'full', 'dippers and cups, for anybody who is thirsty', 'ladle', 'bowl', 'beaker', 'ewer', 'bowl', 'beaker', 'dish', 'soap'),

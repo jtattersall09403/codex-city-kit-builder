@@ -7,13 +7,13 @@
   "hall-right-0.jpg"
  ],
  "renders_sha": [
-  "19c2b898acfb73f17bf87d8273ee9f3aed3e619d5d1c4c0fc5ad3549e2926146",
-  "8341c11562ea3ad04c52595ff5c22b85dcdc45d1835e58756144c18ae0001f6d",
-  "15020b931c83330447d79c961bc8477a44805f07d4fa8db42e36d77542a0ade8"
+  "0fa275e4e039e0d890db16c892f20293075fe6955b617cf609afbfc7ace129de",
+  "4210524355b4f964f5566ce45c5936ffd837132595d7f07434eceda9438d0848",
+  "f93a92127509be106ec6dc09e26144b6f9956f01a6858466467b5742930dba2b"
  ],
  "whole": {
-  "score": 55,
-  "says": "Study is richer: heavy corbel runs, laid stone ceiling, hanging root mass, wet mossy walls, stepped cistern, wet cobbles. Ours has smooth slab ceiling, stick roots, a block stack hiding the spout, dry paving, a shallow cistern and floating grey drops."
+  "says": "Study richer: heavy corbel runs, laid stone ceiling, fine hanging roots, wet mossy walls, stepped cistern, wet cobbles. Ours: smooth slab ceiling, stick roots, block stack hiding the spout, dry paving, shallow cistern, floating grey drops.",
+  "score": 55
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel stack, leaf clump, teal band, slab ceiling",
-   "says": "One lone small corbel per bay, not a heavy stepped run; ceiling is smooth slabs with drawn seam lines, no laid courses; leaf clump is flat cards, no hanging moss.",
+   "there": "one corbel stack per bay, shrub card, smooth slab ceiling",
+   "says": "study richer: heavy stepped corbel runs, laid stone ceiling, hanging dead moss; ours small lone corbel, ceiling a smooth slab with ruled lines, leaf clump a flat pad across the frieze",
    "score": 55
   },
   {
@@ -40,8 +40,8 @@
     3.2
    ],
    "render": 1,
-   "there": "stick roots on a ledge, smooth slab ceiling",
-   "says": "Roots are forked smooth brown sticks fixed to a bar, no fine root mass or cracked break in the masonry; ceiling is smooth slabs.",
+   "there": "stick roots from a ceiling beam, smooth slabs, lintel over the fall",
+   "says": "study richer: cracked masonry with fine root mass, lintel and corbels; ours thick smooth rods with blunt ends that start below the ceiling with no crack, smooth ceiling",
    "score": 35
   },
   {
@@ -54,8 +54,8 @@
     3.2
    ],
    "render": 1,
-   "there": "spike roots, beam, smooth ceiling",
-   "says": "Roots read as wooden spikes or stalactites with sharp tips, no break around them; smooth ceiling with ruled lines. Grey ovals float as drops.",
+   "there": "smooth ceiling slabs, one plank-like beam, corbel, stick roots, white oval drops",
+   "says": "study richer: coursed ceiling, lintel, root tangle, deep doorway head; ours blank slabs with ruled seams, a beam ending in mid air short of the wall, spike roots, grey ovals floating as drops",
    "score": 30
   },
   {
@@ -68,9 +68,9 @@
     3.6
    ],
    "render": 3,
-   "there": "corbels, plants, moss tufts over the weeping wall",
-   "says": "No wet mossy weeping wall under the corbels; grey-white moss tufts and leaf cards float at the cornice; corbels are single small stacks.",
-   "score": 50
+   "there": "two small corbels, moss fringe card, two leaf clumps, coursed wall",
+   "says": "study richer: continuous corbel course and wet mossy weeping wall; ours moss fringe is a flat white-grey card with a straight top edge, floating ovals, no wet or moss on the wall",
+   "score": 45
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     6.6
    ],
    "render": 2,
-   "there": "serpent head over basin behind brazier",
-   "says": "Head is there and rich enough in outline but topped by loose lumpy knobs; its water is a soft smear, not an arc from the mouth; brazier stands in front so flame sits in the jaws; trough is a plain block box.",
+   "there": "serpent head over a box trough, brazier in front",
+   "says": "study richer: clean-read head arcing water from its mouth into a long stone trough; ours head carved with depth but topped by loose lumps, brazier hides the mouth so the flame sits in the jaws, water a soft smear, trough a plain block box",
    "score": 65
   },
   {
@@ -96,8 +96,8 @@
     7.8
    ],
    "render": 1,
-   "there": "cistern corner, fern, great fall",
-   "says": "Flat wall with one fern, no damp, moss or growth in the corner; block stack at left reads unfinished. Pilasters not counted.",
+   "there": "flat coursed wall behind the cistern fall, one fern, block stack at left",
+   "says": "study richer: pilasters aside, corner with ferns, growth, damp; ours flat wall, one fern, no moss or damp, plain kerb; stonework itself good",
    "score": 55
   },
   {
@@ -110,8 +110,8 @@
     6.6
    ],
    "render": 2,
-   "there": "shallow doorway with stores",
-   "says": "A shallow flat door frame set on the wall, no deep passage with depth behind it; flat walls around.",
+   "there": "shallow door frame on the wall, barrels and jars",
+   "says": "study richer: deep open passage with wet stone beyond; ours flat frame stuck on the wall with no opening depth",
    "score": 40
   },
   {
@@ -124,8 +124,8 @@
     7.2
    ],
    "render": 3,
-   "there": "weeping wall behind brazier",
-   "says": "Weeping water is a faint ghost sheet on a dry wall: no wet darkening, moss or streaks; bowl burns solid white.",
+   "there": "faint water sheet on dry wall, moss card, brazier",
+   "says": "study richer: wet darkened wall, moss, running streaks; ours a faint ghost sheet and a dark blot, no wet, moss or channel at the foot",
    "score": 40
   },
   {
@@ -138,8 +138,8 @@
     6.8
    ],
    "render": 2,
-   "there": "brazier pedestal, basin",
-   "says": "Pedestal is a smooth tapered post, not coursed carved stone; no bamboo spout or fern; basin is a plain block box; paving dry. Runnel not counted.",
+   "there": "brazier on a tapered post, box trough, block stack",
+   "says": "study richer: coursed carved pedestal, fern, bamboo spout, wet paving; ours smooth post, plain box trough, unfinished-looking block stack beside it",
    "score": 45
   },
   {
@@ -152,8 +152,8 @@
     8.0
    ],
    "render": 1,
-   "there": "three jars, paving, basin rim",
-   "says": "Jars have no handles and no ladle, stand back against the wall, not at the cistern edge; paving dry and flat; no drip rings.",
+   "there": "three jars and a fern against the far wall, dry paving",
+   "says": "study richer: handled jars and ladle at the cistern edge, steps into water, wet cobbles; ours jars plain banded, no handles or ladle, away from the water, paving flat and dry",
    "score": 50
   },
   {
@@ -166,8 +166,8 @@
     9.4
    ],
    "render": 2,
-   "there": "cistern edge and puddle",
-   "says": "Cistern has no steps and only a low flat kerb; puddle is a flat pale grey disc with drawn circles on top of the paving, reads as a decal; no drip string, no wet sheen.",
+   "there": "grey disc puddle with drawn circles, low kerb cistern",
+   "says": "study richer: stepped cistern, drips with rings in real wet sheen; ours a flat pale grey blob that reads as a decal, no drip string, no steps in the cistern",
    "score": 30
   },
   {
@@ -180,10 +180,10 @@
     9.4
    ],
    "render": 1,
-   "there": "brazier and dry basin",
-   "says": "No water spilling from the wall into a foaming foot, no fern; pedestal plain; bowl white; pale green basin is bare. Runnel not counted.",
+   "there": "brazier on plain pedestal, pale green basin, dry paving",
+   "says": "study richer: water spill with foam, fern, coursed pedestal, wet paving; ours smooth pedestal, bowl burnt white, empty pale basin, no spill, no fern",
    "score": 40
   }
  ],
- "whole_sha": "b3959beeb3f94a1c9582d7529385d3c82296a6ce57e761a22d0b20c022ad963c"
+ "whole_sha": "4ca3952441e2debdf2e50c93181b93efd7c0cd8cff51802c97a046d056e47f6d"
 }
