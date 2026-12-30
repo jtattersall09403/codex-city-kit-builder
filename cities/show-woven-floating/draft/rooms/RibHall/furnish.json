@@ -11,7 +11,7 @@
   {"id": "store4", "piece": "wide jar", "role": "store", "put": {"fills": "store4-spot"}, "why": "fat, rendered", "pose": [-4.389, 0.184, 0.0, 3.5086], "form": "ware:StoreJar"},
   {"id": "store5", "piece": "tied sack", "role": "store", "put": {"fills": "store5-spot"}, "why": "dried roots", "pose": [4.501, 0.089, 0.0, 2.9306], "form": "ware:TiedSack"},
   {"id": "store6", "piece": "rope coil", "role": "store", "put": {"fills": "store6-spot"}, "why": "snares and their cord", "pose": [-0.369, -0.936, 0.0, 6.2478], "form": "ware:RopeCoil"},
-  {"id": "store7", "piece": "small lidded basket", "role": "store", "put": {"fills": "store7-spot"}, "why": "feathers for the arrows", "pose": [-6.348, -0.365, 0.0, 3.5276], "form": "ArgoniaOwn.esp:0F70D1"},
+  {"id": "store7", "piece": "small lidded basket", "role": "store", "put": {"fills": "store7-spot"}, "why": "feathers for the arrows", "pose": [-6.345, -0.372, 0.0, 3.5276], "form": "ArgoniaOwn.esp:0F70D1"},
   {"id": "store8", "piece": "murk jar", "role": "store", "put": {"fills": "store8-spot"}, "why": "water", "pose": [-2.055, 1.244, 0.0, 3.3186], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "store9", "piece": "wicker basket", "role": "store", "put": {"fills": "store9-spot"}, "why": "clothes", "pose": [1.853, -0.273, 0.0, 6.1958], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"}
  ],
