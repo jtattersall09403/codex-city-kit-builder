@@ -1,15 +1,15 @@
 {
- "leave": "the size of the splashes: ours are fewer and lower",
+ "leave": "the size of the splashes: ours are fewer and lower; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
  "study_sha": "e18b27662dd70288648a50fb0d42a81b0b39f1c14bec2a45af8dcf9216586f81",
  "renders": [
   "potters-hill-6.jpg"
  ],
  "renders_sha": [
-  "edaf6ffd45d2520ca1dbbdf8c735719278297c96b3243df0fd58b9418baf7704"
+  "b0a2a896944b4feed9540cb382bee2684a0a4941174bda28511cc57496cb3138"
  ],
  "whole": {
-  "says": "room, counter and pole read well; no vat or smoke hole, no coloured dye bowls, niches nearly empty, dye and patches look like flat decals, floor mats flat",
-  "score": 62
+  "says": "vault and counter layout good; splashes flat clip-art, painted band a hard-edged sheet, floor dark and bare, no sunk vat, no smoke hole",
+  "score": 65
  },
  "squares": [
   {
@@ -22,36 +22,36 @@
     2.6
    ],
    "render": 1,
-   "there": "cracked plaster vault, earth patch",
-   "says": "close in relief and cracks; ours has no dye splashes, slightly flatter and more even",
-   "score": 85
+   "there": "vault plaster with cracks",
+   "says": "relief fair; study has broken patches showing earth and splashes",
+   "score": 70
   },
   {
    "square": "A2",
    "shows": "vault and smoke hole lip over the pole with varied root and straw bundles and hanks of yarn",
    "ours": [
     2.4,
-    0,
+    0.8,
     5,
-    3.5
+    4.4
    ],
    "render": 1,
-   "there": "vault with pole, herb bundles, hanging cloths",
-   "says": "ours hangs flat stiff cloth strips and card-like bundles against twisted hanks and root bundles; no smoke hole",
-   "score": 70
+   "there": "vault, pole, bundles, hanks",
+   "says": "hanks read as rope cords not dyed cloth; bundles thin leaf cards, little variety",
+   "score": 65
   },
   {
    "square": "A3",
    "shows": "smoke hole, vault, pole with bundles and hanks of cloth",
    "ours": [
     5,
-    0,
+    0.8,
     7.6,
-    3.5
+    4.4
    ],
    "render": 1,
-   "there": "vault, pole, cloths, lantern",
-   "says": "study has smoke hole with thick lip; ours no hole, blown-out pale vault, flat cloth strips, leaf-card bunches",
+   "there": "vault, pole, lantern, bundles",
+   "says": "no smoke hole with broken rim; same rope hanks and flat leaf bunches",
    "score": 55
   },
   {
@@ -64,9 +64,9 @@
     3
    ],
    "render": 1,
-   "there": "vault with earth patch, pole end",
-   "says": "relief near equal; a hard flat red painted band cuts the corner, white light streaks",
-   "score": 80
+   "there": "bare vault with one broken patch",
+   "says": "study has deeper cracks and a plastered repair",
+   "score": 65
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.8
    ],
    "render": 1,
-   "there": "red-rimmed niches, shelf, table in front",
-   "says": "study: two dug niches full of glazed ware; ours niches near empty, a smooth tube rim, a slat table hides the wall, sharp flat red splat",
-   "score": 45
+   "there": "big arched recess with one bare plank, small niche, red blot",
+   "says": "study niches deep and stocked, broken plaster; ours sparse, blot flat",
+   "score": 55
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6
    ],
    "render": 1,
-   "there": "alcove, herb rail, lamp niche, jars",
-   "says": "alcove and lamp niche good; counter pots are pale lidded clones with no red, yellow or blue powder bowls; herbs smaller",
-   "score": 75
+   "there": "alcove, herb rail, lamp niche, dye bowls",
+   "says": "close; herb rail small and thin, alcove rim grey and foreign to the wall",
+   "score": 80
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6
    ],
    "render": 1,
-   "there": "oven with logs, wicker stand, jars",
-   "says": "ours faceted hard-edged mouth and flat ledge slab, no cauldron, no mortar, weaker form",
-   "score": 60
+   "there": "oven with small pot, side crate with cups",
+   "says": "no big cauldron or clear fire; oven mouth edge faceted; no mortar",
+   "score": 65
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     5.8
    ],
    "render": 1,
-   "there": "one red-rimmed niche with two bowls, flat splashes",
-   "says": "study niche has two shelves of pots and running drips; ours two tiny bowls, smooth tube rim, stencil splats and hand marks",
-   "score": 45
+   "there": "small niche, flat blots, painted sheet",
+   "says": "study: shelved niche full of pots, long drips; ours: two pots, no shelf, clip-art blots, band ends in a straight edge over the wall",
+   "score": 40
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "slat table over bare floor",
-   "says": "study: fringed split-reed mat and clear hand prints; ours no mat, dark bare floor, table with stretched wood grain",
-   "score": 35
+   "there": "floor, table, patterned mat",
+   "says": "study wall and floor cracked with clear hand prints; ours floor dark and smooth, prints tiny",
+   "score": 50
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "counter front with drips, flat green mat",
-   "says": "counter mass good; drips and prints are flat hard-edged decals, red polygon patch for broken plaster, mat a flat flat-colour sheet",
+   "there": "counter front with drips and a red patch",
+   "says": "broken patch is a flat straight-edged red polygon, not broken plaster; drips read as blood",
    "score": 45
   },
   {
@@ -162,24 +162,19 @@
     10
    ],
    "render": 1,
-   "there": "counter end, flat mat",
-   "says": "no baskets, no splashed floor, mat without weave or fringe, red polygon patch",
-   "score": 40
+   "there": "counter end, basket, floor",
+   "says": "counter end has little break; floor no splashes or mat",
+   "score": 45
   },
   {
    "square": "C4",
    "shows": "sunk vat with stained rim and splashes, basket of stones, bamboo rack, bucket",
-   "ours": [
-    7.6,
-    5.4,
-    10,
-    9.2
-   ],
+   "ours": null,
    "render": 1,
-   "there": "bamboo rack with pots, wicker box; no vat",
-   "says": "rack equal; the sunk vat with stained rim, stone basket, floor splashes and bucket are missing",
-   "score": 45
+   "there": "no sunk vat anywhere in view",
+   "says": "the vat is missing",
+   "score": 0
   }
  ],
- "whole_sha": "c9bcbd583096c9c0c07a2b3eef3e1d63e03f3f62d0b7e061ebd4508e9aa3282f"
+ "whole_sha": "bb936dffbd06acb11df34f7924c73e9af61ce266388ab584f442cab04e20b170"
 }

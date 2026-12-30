@@ -1,0 +1,185 @@
+{
+ "leave": "the string of one-size bunches; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
+ "study_sha": "449bd69110b48246a3c4f0067207b15152a1ad5c6b5d693528248655c714e874",
+ "renders": [
+  "stormhold-foot-6.jpg"
+ ],
+ "renders_sha": [
+  "372b1aea2d1a5081ccfca6d74d7ab7488f447ce48525bb40e4c0c071aa3fb188"
+ ],
+ "whole": {
+  "says": "layout, roof frame, band and counter hold up; thatch reads as ribbed stripes, walls washed with little break, alcove rim grey faceted stone, shells pale faceted stubs, fire without flame",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thatch underside with strand detail, poles and rafters lashed with rope, two large leafy bunches, small bunches on a lower pole",
+   "ours": [
+    0,
+    0,
+    2.5,
+    4
+   ],
+   "render": 1,
+   "there": "ribbed roof, rafters, bunches",
+   "says": "thatch is flat stripes without strands; no rope lashing on poles; bunches bare strings and bead balls",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "thatch, lashed rings, smoke eye with a bound reed rim, mushroom bunch, small herb bunches",
+   "ours": [
+    2.5,
+    0,
+    5,
+    4
+   ],
+   "render": 1,
+   "there": "roof, smoke eye, bunches",
+   "says": "eye a flat white disc with thin ring, not a bound reed rim; no lashed joints or mushroom bunch",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "thatch, lashed poles, large dried bunches and small bunches tied on",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.8
+   ],
+   "render": 1,
+   "there": "roof with black slits, leaf bunches",
+   "says": "black gaps in the roof skin; leaf cards flat, stripes for thatch",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "beam with hanging mushrooms, leaves, seed heads, red berries, painted band",
+   "ours": [
+    7.5,
+    0,
+    10,
+    4.2
+   ],
+   "render": 1,
+   "there": "beam, leaf bunches, seed-ball strings",
+   "says": "fewer kinds (no mushrooms); seed strings are bare sticks with beads",
+   "score": 65
+  },
+  {
+   "square": "B1",
+   "shows": "sleeping alcove arch in cracked plaster with fallen patches, painted band, drying tray",
+   "ours": [
+    0,
+    3,
+    2.8,
+    7
+   ],
+   "render": 1,
+   "there": "alcove arch, pallet, rack",
+   "says": "arch rim a grey faceted stone band unlike the clay; no fallen plaster",
+   "score": 60
+  },
+  {
+   "square": "B2",
+   "shows": "niche with two shelves of ten bottles, chest, baskets, jar, cracked wall",
+   "ours": [
+    3,
+    3.5,
+    5.5,
+    6.8
+   ],
+   "render": 1,
+   "there": "shelved niche with three pots, chest, pot, basket",
+   "says": "niche good but sparse (3 pots to 10 bottles), wall less broken",
+   "score": 72
+  },
+  {
+   "square": "B3",
+   "shows": "hearth with tapering hood, fire under a cauldron on a stand, great jar, bowls of herbs, mortar",
+   "ours": [
+    5,
+    3,
+    7.3,
+    7
+   ],
+   "render": 1,
+   "there": "tapered hearth with small pot on a peg",
+   "says": "no flame or iron cauldron on a stand; pot tiny",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "cracked wall, hung bunches on a stick, niche with shelf and two jars",
+   "ours": [
+    7.6,
+    3.3,
+    10,
+    7
+   ],
+   "render": 1,
+   "there": "bare wall, big niche",
+   "says": "wall pale with streaks and printed cracks, little relief or broken patch",
+   "score": 60
+  },
+  {
+   "square": "C1",
+   "shows": "bed with blanket and pillow, woven fringed mats, rack with tray, basket of roots",
+   "ours": [
+    0,
+    5.8,
+    2.8,
+    9.5
+   ],
+   "render": 1,
+   "there": "floor, rack, basket, pallet",
+   "says": "floor smooth with no mats by the bed and no cracked patches",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "cracked earth floor with stains and litter, mats, stool, baskets",
+   "ours": [
+    2.2,
+    6,
+    6.2,
+    10
+   ],
+   "render": 1,
+   "there": "floor with two mats",
+   "says": "faint cracks, no stains or litter; mats crisp and unworn",
+   "score": 68
+  },
+  {
+   "square": "C3",
+   "shows": "split wood under the hearth ledge, floor, curved counter set with ribbed shells",
+   "ours": [
+    5.4,
+    6,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "counter front with pale shells, floor, wood",
+   "says": "shells a few small grey faceted stubs, counter skin smeared, few cracks",
+   "score": 60
+  },
+  {
+   "square": "C4",
+   "shows": "counter top with scales, stone bowl of roots, two bottles; thick rounded lip, cracks",
+   "ours": [
+    7,
+    5.8,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "counter top with pots and bowls",
+   "says": "lip soft and without cracks; no scales or mortar of like interest",
+   "score": 62
+  }
+ ],
+ "whole_sha": "80e399e1d8714dc9dede8bc817488ae42ab81fbf8b735fdeb45c7f8130b80ca2"
+}

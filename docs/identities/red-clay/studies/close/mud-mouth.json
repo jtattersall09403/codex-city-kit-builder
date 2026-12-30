@@ -1,15 +1,15 @@
 {
- "leave": "the pebbles at the lip; grass and wild plants on the ground, which the place lays",
+ "leave": "the pebbles at the lip; grass and wild plants on the ground, which the place lays; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
  "study_sha": "f60c34404acf7f56afdacbb165a2116aef58155442a73e1bb46e24b25c1b9445",
  "renders": [
   "mud-mouth-2.jpg"
  ],
  "renders_sha": [
-  "77d9bbeae978b97b39b8a0e6549b7ee14a6d1e4c12552b2b9723f96efb1bad31"
+  "a47f1b750ded7444cd0a0d58830b1306af8e9ea191d1461b59a89cc333ebea40"
  ],
  "whole": {
-  "says": "study is one wet red-clay mass grown into the bank with a worn, littered yard; ours is a faceted shell on flat dry sand with scattered props, flat hides and fern tufts stuck on the roof",
-  "score": 45
+  "says": "lodge shape, yard and racks read; study is a smooth heavy wet-clay mass in a worn muddy yard, ours a jagged-edged shell with flat screens on an even, dry, repeating ground, thinner in wear and depth",
+  "score": 55
  },
  "squares": [
   {
@@ -18,7 +18,7 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: free-standing trees and mist, the game's own",
+   "says": "free-standing trees or sky: the game's own, not counted",
    "score": null
   },
   {
@@ -27,7 +27,7 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: free-standing tree and mist; mound crest judged in B1/B2",
+   "says": "free-standing trees or sky: the game's own, not counted",
    "score": null
   },
   {
@@ -36,7 +36,7 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: far trees and sky",
+   "says": "free-standing trees or sky: the game's own, not counted",
    "score": null
   },
   {
@@ -45,49 +45,49 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: trees and sky",
+   "says": "free-standing trees or sky: the game's own, not counted",
    "score": null
   },
   {
    "square": "B1",
    "shows": "left flank of the clay lodge: flowing clay with runs and cracks, poking roots, moss and grass lip, mouth edge with stake wall",
    "ours": [
-    1.8,
-    3.3,
-    3.6,
-    6.3
+    2.3,
+    3.4,
+    3.9,
+    6.1
    ],
    "render": 1,
-   "there": "left flank of the lodge: faceted brown shell, flat reed screen",
-   "says": "study far richer: clay runs, cracks, roots, moss and grass lip, wet lip; ours is angular low-poly facets with a smeared texture, nothing growing or poking out",
-   "score": 35
+   "there": "left flank of our lodge with mouth edge and stake screen",
+   "says": "study richer: deep clay runs, cracks, poking roots, mossy lip; ours is lumpy facets with a smeared texture, faint flat moss, a sharp thin edge at the mouth, no roots at the foot",
+   "score": 55
   },
   {
    "square": "B2",
    "shows": "lodge mouth: thick rolled clay brow and wet glossy lip, deep dark room with stakes and goods, baskets and clay bowls, hide frame",
    "ours": [
-    2.0,
+    2.6,
     3.4,
-    4.8,
-    6.4
+    4.9,
+    6.1
    ],
    "render": 1,
-   "there": "mouth with faceted brow, reed screens, red mat, pots",
-   "says": "study has a soft rolled brow, glossy wet lip, deep room with goods; ours has a jagged polygon rim, no lip, flat paper-like screens, empty dark room",
-   "score": 50
+   "there": "lodge mouth with reed screens, red mats, dark inside",
+   "says": "study has a thick rolled brow, a swollen glossy lower lip and goods in the dark room; ours a ragged polygon brow, no lower lip or wet gloss, flat screens, an empty flat-blue interior, stuck-on stick rods",
+   "score": 55
   },
   {
    "square": "B3",
    "shows": "working yard: stretched hide, herb rack, smoking clay fire ring, woven wattle fence, pots and baskets, more clay mounds behind",
    "ours": [
-    4.8,
-    3.8,
-    9.8,
-    8.6
+    3.2,
+    4.3,
+    8.8,
+    8.3
    ],
    "render": 1,
-   "there": "herb rack, two hides, reed fence, leafy plants on bare sand",
-   "says": "racks and hung herbs are good; hides are flat identical cut-outs with no hair, edge or lacing; no smoking clay fire ring or pots in this yard; fence flat; no mounds behind; bare flat ground",
+   "there": "fire ring of stones, pots, baskets, herb rack, hide rack, reed fence",
+   "says": "racks, herbs and baskets hold up; hides are two identical flat cut-outs with no edge or lacing, fire is stones with an orange glow and no coals or smoke, no mounds behind, ground bare",
    "score": 65
   },
   {
@@ -100,9 +100,9 @@
     5.5
    ],
    "render": 1,
-   "there": "second lodge with red rock roof, log frame, wattle rail",
-   "says": "ours reads as a jagged red rock shelter, not a clay mound: faceted, stretched texture, no moss cap; wattle rail is thin and open",
-   "score": 50
+   "there": "back hut with post frame and open wattle rail",
+   "says": "reads as a faceted red rock shelter with stretched texture, not a smooth moss-capped clay mound; thin open rail against a tight woven end",
+   "score": 45
   },
   {
    "square": "C1",
@@ -110,7 +110,7 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: plants, pool, stones",
+   "says": "reeds, ferns, water and pool plants: the game's own or water, not counted",
    "score": null
   },
   {
@@ -123,9 +123,9 @@
     8.0
    ],
    "render": 1,
-   "there": "flat pale sand with fire stones, pots, mat",
-   "says": "study ground has wet churned relief, red runoff channel, banks; ours is one flat speckled sand with no relief, wet or red stain; mat is a flat polygon",
-   "score": 20
+   "there": "flat tan yard with fire ring, pots, one dark decal",
+   "says": "study ground has churned wet relief, a red runoff channel and a cut bank; ours is flat, dry, evenly toned with printed creases and a flat dark patch",
+   "score": 35
   },
   {
    "square": "C3",
@@ -137,9 +137,9 @@
     9.8
    ],
    "render": 1,
-   "there": "flat sand under rack legs, a grass tuft",
-   "says": "no ruts, clods, mud or pool edge; flat tiled speckle",
-   "score": 15
+   "there": "flat tan yard under leaf shadow",
+   "says": "study has ruts, clods, wet sheen and a broken pool edge; ours is smooth with repeating fold lines and flat round stains, no clods or litter",
+   "score": 35
   },
   {
    "square": "C4",
@@ -147,9 +147,9 @@
    "ours": null,
    "render": 1,
    "there": "none",
-   "says": "not counted: plants and water",
+   "says": "reeds, ferns, water and pool plants: the game's own or water, not counted",
    "score": null
   }
  ],
- "whole_sha": "45982a96b7b0ace5e267463cf97869903dc99d6c23cac7085882f305e6db7715"
+ "whole_sha": "e3c197742cb0d15ae4e44ad5c9d95139212013d10b3262a08f4afb12306ba145"
 }

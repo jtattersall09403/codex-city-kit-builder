@@ -1,15 +1,15 @@
 {
- "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket; the bed in this view: ours lies in an alcove at the left",
+ "leave": "the fur on the bed (no fur in a marsh house); the plaid blanket; the bed in this view: ours lies in an alcove at the left; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
  "study_sha": "bd809f4890c375ce32134730424eaf8b5cb9e4b0530a93722e03adad7896120e",
  "renders": [
   "potters-hill-5.jpg"
  ],
  "renders_sha": [
-  "41f9ec598b9c03e4a56824082e4dbe70c1b128f8edfbc994621c7ac07d4b1803"
+  "3fabedb1edd6be4475963918dd05cbbae8f6695673fbada4a75c7873f0ab1cf8"
  ],
  "whole": {
-  "says": "ours is emptier: bare floor, flat mats, no wheel or half-made pots, empty niche, no smoke hole, orange uniform light; rail and oven are the best parts",
-  "score": 48
+  "says": "study richer: layered broken plaster in relief, stocked niches, soot, worn mats; ours a streaked flat vault texture, smooth walls, grey stone rims foreign to the clay",
+  "score": 60
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.6
    ],
    "render": 1,
-   "there": "ochre vault with drawn-on crack and patch texture, herb rail",
-   "says": "study richer: real relief, layered broken plaster, niche arches cut into the vault; ours flat, stamped cracks",
-   "score": 55
+   "there": "bare vault and rail end",
+   "says": "study: relief, flaking patches, niche heads; ours: streaked flat texture with drawn-on cracks",
+   "score": 45
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.4
    ],
    "render": 1,
-   "there": "alcove arch with lantern and two small niches",
-   "says": "study: one deep smooth-lipped arch and layered skin; ours faceted jagged lip, shiny blown-out patch, flat two-colour paint",
-   "score": 50
+   "there": "vault, herb rail, back arch with a torn white smeared lip",
+   "says": "study: deep soft arch in broken skin; ours: arch edge breaks into white shreds",
+   "score": 45
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     1.6
    ],
    "render": 1,
-   "there": "plain ochre ceiling; no smoke hole",
-   "says": "study has a smoke hole with a thick lip; ours has no opening at all, only flat ceiling",
-   "score": 20
+   "there": "flat vault, no smoke hole in view",
+   "says": "study: smoke hole with thick broken rim; ours: none",
+   "score": 30
   },
   {
    "square": "A4",
@@ -64,23 +64,23 @@
     2.5
    ],
    "render": 1,
-   "there": "flat ochre vault with crack decals, rail end",
-   "says": "study: curved sweeps of laid plaster with form and depth; ours mottled flat texture, decals",
+   "there": "vault texture",
+   "says": "study: hand-laid curved sweeps with cracks; ours: random streaks, no form",
    "score": 45
   },
   {
    "square": "B1",
    "shows": "two deep stacked niches with rounded lips holding jugs and bowls, painted bands",
    "ours": [
-    2.1,
-    3.6,
-    3.2,
-    5.3
+    2.3,
+    4.2,
+    3.4,
+    5.9
    ],
    "render": 1,
-   "there": "one empty grey coiled niche",
-   "says": "study: two stacked deep niches full of glazed ware; ours one empty faceted grey frame with red slivers poking through its sill",
-   "score": 30
+   "there": "one framed niche with three shallow bowls",
+   "says": "study: two deep rounded niches full of ware; ours: grey stone frame, broken zigzag sill, nearly empty",
+   "score": 35
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.1
    ],
    "render": 1,
-   "there": "low red bench, pot, basket, cauldron",
-   "says": "study: finished bench with niches behind and worn banded wall; ours a lumpy slab with harsh crack lines, no niches behind it, no matting",
-   "score": 40
+   "there": "clay bench with folded cloth slabs",
+   "says": "study: banded wall, arched niches with jars, dressed bench; ours: bare lumpy wall and bench",
+   "score": 45
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.3
    ],
    "render": 1,
-   "there": "clay oven with logs",
-   "says": "study: rounded mouth with soot, live flame, niches, herbs, stores; ours faceted mouth and hard-edged triangular ledge, no soot, weak flat fire, short logs",
-   "score": 55
+   "there": "clay oven with logs and hearth ledge",
+   "says": "ours good mass; faceted mouth, no soot, logs are plain cylinders, no flame, no stocked wall beside",
+   "score": 65
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6
    ],
    "render": 1,
-   "there": "shelf of painted bowls, four identical stick tools",
-   "says": "study: bracketed plank shelf, varied knives, herbs, wheel and ware; ours tools are identical flat paddles floating on pegs, one brace only, a pale bone-like object in front",
-   "score": 40
+   "there": "plank shelf with painted bowls, rail of flat tools",
+   "says": "shelf fair; tools are identical flat sticks and paddles, no herbs",
+   "score": 60
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     7.3
    ],
    "render": 1,
-   "there": "bench foot, pot, basket, stool",
-   "says": "study: bench foot with fallen plaster showing earth, baskets with clay; ours bench meets floor with no wear layer, one crack patch",
-   "score": 50
+   "there": "bench foot, crate, pot, basket",
+   "says": "study: plaster fallen to earth at foot; ours: smooth, no break",
+   "score": 45
   },
   {
    "square": "C2",
@@ -148,23 +148,23 @@
     7.2
    ],
    "render": 1,
-   "there": "bench front and floor; no mat",
-   "says": "study: worn thick bench and fringed patterned mat; ours no mat here, bench front crumpled flat",
-   "score": 35
+   "there": "same bench front",
+   "says": "study: worn broken base; ours: none",
+   "score": 45
   },
   {
    "square": "C3",
    "shows": "two woven reed mats with patterned bands, fringes and wear; firewood stack",
    "ours": [
-    3.5,
-    8.8,
-    7.7,
+    1.8,
+    8,
+    7,
     10
    ],
    "render": 1,
-   "there": "one flat orange rectangle with a green stripe",
-   "says": "study: two woven mats with bands, fringes, holes; ours a flat untextured slab, no weave, fringe or thickness",
-   "score": 10
+   "there": "two patterned mats",
+   "says": "ours: hard printed diamond pattern, no fringe, no wear; study mats soft, frayed, holed",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.5
    ],
    "render": 1,
-   "there": "pole-leg slat table and stool",
-   "says": "study: heavy joinery, wheel, tools, sherds, bowls beneath; ours bare underneath, thin top, few things on it, no wheel",
-   "score": 45
+   "there": "plain table with a pale bone-like lump",
+   "says": "not counted: table and goods are the game's own plain stand-ins",
+   "score": null
   }
  ],
- "whole_sha": "649cc89a3c89f3cd55152160c3f76aeb2c9baf7f4ea19eb500f6810f15f510f8"
+ "whole_sha": "e8917c6103ff06bb066278962778ba269ed94beae566a523a5a7573d017a50b6"
 }

@@ -1,30 +1,30 @@
 {
- "leave": "the metal pot chain",
+ "leave": "the metal pot chain; furniture and goods that are the game's own and stand here as plain shapes: tables, stools, sleeping pallets, shelves, chests, urns, tall jars, sacks, racks",
  "study_sha": "209c83c52a51d2e5da36f027c5b3b8e6880d67331b2a4b1c8bc7b38c078dc48a",
  "renders": [
   "lake-wall-6.jpg"
  ],
  "renders_sha": [
-  "802d8f3552a3db49c56de8798516b806a7e901927750c229290ff986393f21cd"
+  "60b272d07add346e7356f70b4eb75ff00d428bbce8dd0591c73cb593fd83ccc7"
  ],
  "whole": {
-  "says": "Good frieze and a continuous vault, but a much emptier room: faceted openings with grey stone-like surrounds, smeared plaster, broken frieze patches, few soft goods, bare floor.",
-  "score": 50
+  "says": "study richer: deep reveals, lamp niches, made bed benches, cracked trowelled plaster; ours has smeared streaky plaster, grey stone-like blobs for arch and niche rims, a blank white window, a stretched left jamb and bare benches",
+  "score": 58
  },
  "squares": [
   {
    "square": "A1",
    "shows": "window reveal with reed blind under cracked plaster vault, painted band",
    "ours": [
-    7.5,
-    3,
+    7.2,
+    2.6,
     9,
-    6
+    6.4
    ],
    "render": 1,
-   "there": "window reveal with blind, cracked vault",
-   "says": "The window reveal is a faceted polygonal hole with a broken flap of faces at its head; study has a thick rounded splayed reveal with reed blind and daylight.",
-   "score": 40
+   "there": "window head with reed blind under vault and frieze",
+   "says": "study richer: rounded deep splayed head, soft edge, cracks; ours a pointed polygonal cut with faceted flat-shaded edge and a blind hanging loose in it",
+   "score": 55
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.6
    ],
    "render": 1,
-   "there": "vault plaster",
-   "says": "Ours has stretched, smeared texture streaks and folds; less trowel grain and relief.",
-   "score": 60
+   "there": "ceiling vault",
+   "says": "study richer: curved vault with form and fine cracks; ours a flat stretched streaked texture with smeared triangles and a stray striped patch",
+   "score": 48
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     2.8
    ],
    "render": 1,
-   "there": "vault meeting painted band",
-   "says": "Smeared texture, hard creases and a frieze broken into offset shards at the right.",
-   "score": 55
+   "there": "vault running into the frieze",
+   "says": "study richer: clean curve to the hearth wall; ours streaked stretched texture, hard facet seams and a torn frieze end",
+   "score": 48
   },
   {
    "square": "A4",
@@ -64,122 +64,122 @@
     2
    ],
    "render": 1,
-   "there": "vault above frieze",
-   "says": "Frieze strips break into overlapping triangular patches with seams; soft, flat plaster beside the study's cracked, pitted wall.",
-   "score": 45
+   "there": "vault and painted band",
+   "says": "study richer: continuous cracked plaster and band; ours the band is broken into offset stepped strips with mesh tears and blurred paint",
+   "score": 35
   },
   {
    "square": "B1",
    "shows": "deep splayed window, reed blind, jar on sill, painted wave frieze",
    "ours": [
-    7.4,
-    3.6,
-    8.6,
-    6.4
+    6.6,
+    2,
+    8.8,
+    7.4
    ],
    "render": 1,
-   "there": "window with reed blind",
-   "says": "Crude faceted opening, no splayed sill, no jar, no light through; blind is a flat slat panel.",
-   "score": 30
+   "there": "window with blind, green jar on sill, frieze",
+   "says": "study richer: splayed lit reveal, wooden frame, view outside; ours a blank pure-white slab for a window, ragged pointed opening, blind cut short, small plain jar, blown-out flat plaster",
+   "score": 45
   },
   {
    "square": "B2",
    "shows": "peg rails with nets, straw hat, baskets, herbs; bench with cushions, jars, low table with bowls and fish",
    "ours": [
-    2.4,
-    3.6,
-    4.8,
+    2.5,
+    4.2,
+    4.5,
     7.2
    ],
    "render": 1,
-   "there": "peg rails, niche, table, stools, jars",
-   "says": "Ours has thin line nets, one rope and a few herbs, flat table; no hat, baskets, cushions, bowls or fish; far emptier.",
-   "score": 40
+   "there": "pegs with nets and herbs, lamp niche, table and stools",
+   "says": "study richer: full pegs, hat, baskets, cushions, jars in a lit recess; ours thin flat line nets, no baskets, niche rimmed in grey stone with ragged red flaps under it, dark murky wall, no seat cushions",
+   "score": 55
   },
   {
    "square": "B3",
    "shows": "hooded hearth with pot and fire, log store, jars; bed niche with lamp niche, ladle",
    "ours": [
-    4.3,
-    3.3,
-    6.6,
-    6
+    4.4,
+    3.4,
+    6.8,
+    6.2
    ],
    "render": 1,
-   "there": "hooded hearth, logs, jar",
-   "says": "Hearth is a rough cone with a ragged hood edge; no pot, chain or shelf ware; bed niche beside it is a grey stone-textured slab; less fullness.",
-   "score": 50
+   "there": "hooded hearth with pot, log store, bed niche",
+   "says": "study richer: broad rounded hood, hanging pot, real flames, lamp niche, ladle; ours a narrow lumpy spire hood, small pot, hardly any flame, grey slab jamb, a log stack loose on the floor, broken frieze",
+   "score": 58
   },
   {
    "square": "B4",
    "shows": "tall bed niche with inner lamp niche, frieze over it",
    "ours": [
-    1.7,
-    4.1,
-    2.7,
-    6.2
+    5.6,
+    3.4,
+    6.8,
+    7
    ],
    "render": 1,
-   "there": "lamp niche with candle",
-   "says": "A shallow niche with a grey stone-like rim, jagged broken faces at the sill; no tall bed niche with inner niche and no frieze over it.",
-   "score": 40
+   "there": "bed alcove",
+   "says": "study richer: smooth deep arch with inner lamp niche and unbroken frieze; ours a torn pointed slot with a grey stone jamb, no lamp niche, no lamp, frieze smeared up the pier",
+   "score": 35
   },
   {
    "square": "C1",
    "shows": "bench bed end with fringed reed mat, pillow, stained wall under window",
    "ours": [
     0.9,
-    6.4,
-    2.6,
-    8.6
+    6,
+    3,
+    8.8
    ],
    "render": 1,
-   "there": "bench with mat, cushion, folded cloth",
-   "says": "Dark; mat and folds are hard flat slabs with no fringe; bench edge plain, no stained wall depth.",
-   "score": 45
+   "there": "left bench with mat and folded cloth",
+   "says": "study richer: thick rounded bench, fringed mat, pillow, stain line; ours a lumpy smeared bench, near-black, small thin bundle, grey stone lumps poking into it",
+   "score": 42
   },
   {
    "square": "C2",
    "shows": "bench bed with reed mat, folded blankets, pillow; woven runner, stool table",
    "ours": [
     1.1,
-    6.6,
-    2.5,
-    8
+    6.4,
+    4.4,
+    9.4
    ],
    "render": 1,
-   "there": "same bench bed",
-   "says": "Folded cloth reads as stacked card, no soft folds; no runner beside it, little light.",
-   "score": 40
+   "there": "left bench end with cloth and runner",
+   "says": "study richer: woven mat with fringe, folded blankets with weave, pillow, lit; ours runner is good in pattern but the bench is murky, faceted and nearly bare, cloth reads as a dark mass",
+   "score": 50
   },
   {
    "square": "C3",
    "shows": "plasterer's board with float and wet clay, staved bucket, bowl, two runners, cracked floor",
    "ours": [
-    2.6,
-    8.4,
-    5,
+    4.6,
+    7.4,
+    6.8,
     10
    ],
    "render": 1,
-   "there": "one woven mat on the floor",
-   "says": "One flat, fringeless mat; no plasterer's board, float, bucket or bowl; floor otherwise bare.",
-   "score": 30
+   "there": "slip bucket, plasterer's board with float, floor",
+   "says": "study richer: bowl, two runners, cracked floor, spilled clay; ours bucket and float are good, but the clay is a smooth faceted mound, board is three loose planks, floor cracks faint drawn lines, no bowl",
+   "score": 70
   },
   {
    "square": "C4",
    "shows": "bed niche with mat, blankets, pillow; bucket of slip; flood-stained pier",
    "ours": [
-    5.8,
-    5.8,
-    7,
-    7.8
+    5.6,
+    5.4,
+    7.8,
+    9
    ],
    "render": 1,
-   "there": "bed niche with pole-edged mattress, pier",
-   "says": "Mattress is a flat tan slab on poles, no blankets or pillow cloth; stretched texture and a box-like block on the pier; no bucket.",
-   "score": 35
+   "there": "right bed bench, pier, window sill",
+   "says": "study richer: mat, blankets, pillow, rounded stained pier; ours a smooth flat pad on a log frame, no blankets, jagged faceted bench faces, a grey strip stuck along the bench, stretched texture",
+   "score": 45
   }
  ],
- "whole_sha": "5c7cf85e30d16ca701648e9e9a3c623e26c9b65591661c35c1300d869b45cd1d"
+ "whole_sha": "c0c7e0af4ce22fab18410e8b5f885f189ac401bd558e2702067ea33599253266"
 }
