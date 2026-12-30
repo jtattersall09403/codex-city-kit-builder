@@ -25,3 +25,12 @@
 **A test that failed on main before this lane** (`test_a_bed_is_got_into_from_the_floor_it_stands_on`) was cured on main the same day; it passes here.
 
 **Rounds against the studies** are in `studies/studies.json`, one line each, with the last pair in `cities/show-red-clay/progress/pairs/`.
+
+## 30 December 2026, third session
+
+- **The eight rooms were empty shells and are now lived in.** `living.py` and eight more things a player can take (`takes.py`). The furniture that is the game's own stays plain in our pictures.
+- **Books are the game's own, by title** (`goods.json`): Ancestors and the Dunmer, the Emperor's Guide, The House of Troubles in the stone hall; Cuisine of the Murkmire with the herb woman. A book belongs to somebody who would read it, so the burrow and the kiln have none.
+- **No new study was made after the owner's word on the evening of the 30th.** The eleven we have are the bar. None is shared between two rooms: every scene and every room has one of its own, the burrow two.
+- **The plaster was painted three times.** Fine grain read as stamped, sweeps as smears; the third, a calm coat with a few real cracks, is the one that stays.
+- **The lake shore's drying net and fish frame are ours.** The held ones stand in our pictures as a heap of thick rope and a white board.
+- **What a mark cannot do:** run glaze as cut-out drips read as stencils in the kiln. The dark runs are in the tint of the coiled wall.

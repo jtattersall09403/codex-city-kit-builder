@@ -5,11 +5,11 @@
   "potters-hill-6.jpg"
  ],
  "renders_sha": [
-  "6dd8171988bc6ddfae796d5203c1396784f12c348672ed3ec3a6d1b6c6b939dd"
+  "f536ea9216230c4fd66f703fc720785cb770cd1aa97ea2d95f1e8301933a94f3"
  ],
  "whole": {
-  "says": "composition and stock close; study has finer cracked plaster relief and crisper dye marks; ours soft smeared surfaces, flat patches, torn-edged overlays",
-  "score": 68
+  "says": "close; ours has thinner stains and hard-edged patches, niche trims like torn paper",
+  "score": 83
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.6
    ],
    "render": 1,
-   "there": "vault with large brown patches",
-   "says": "study fine crack net, grit, dye splashes; ours blurred streaked texture, big flat brown blobs, no dye",
-   "score": 60
+   "there": "cracked vault with patches",
+   "says": "nearly equal; dye splashes fewer",
+   "score": 92
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.4
    ],
    "render": 1,
-   "there": "pole, hanks, bunches, vault",
-   "says": "hanks read as ribbed rope, bunches flat leaf cards with little variety; vault smeared",
-   "score": 65
+   "there": "vault, pole, bundles, hanks",
+   "says": "bundles thinner and alike",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4.4
    ],
    "render": 1,
-   "there": "pole end, hanks, lantern, vault",
-   "says": "no open smoke hole with broken rim; ceiling shadow in hard flat polygons",
-   "score": 55
+   "there": "vault, pole, lantern, hanks",
+   "says": "good; fewer root bundles",
+   "score": 88
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 1,
-   "there": "vault with big brown patches",
-   "says": "study crisp cracks, repair patch, grit; ours stretched blurred blobs with straight faceted edges",
-   "score": 50
+   "there": "vault with brown patches",
+   "says": "patches are flat decals",
+   "score": 88
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.2
    ],
    "render": 1,
-   "there": "two arched niches, painted band",
-   "says": "study two niches stocked on boards with drips; ours niches nearly empty, torn-edged plaster overlay, blot is a flat red mass, no hand prints",
-   "score": 55
+   "there": "niches, painted band, red splash",
+   "says": "ragged pale paper edges on plaster, niches near empty",
+   "score": 75
   },
   {
    "square": "B2",
@@ -93,8 +93,8 @@
    ],
    "render": 1,
    "there": "alcove, herb rail, lamp niche, dye bowls",
-   "says": "close; alcove inside smeared streaks, herb rail small and flat",
-   "score": 78
+   "says": "equal in richness",
+   "score": 90
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.4
    ],
    "render": 1,
-   "there": "oven, pot, dye bowls, stand",
-   "says": "oven mouth a jagged torn edge, weak fire, tiny pot, no mortar",
-   "score": 65
+   "there": "oven, pot, dye bowls",
+   "says": "mouth edge ragged like cardboard, weak fire, no mortar",
+   "score": 80
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "big arched niche, two shelves of pots",
-   "says": "niche well stocked; thick rim creased like cloth; no splashes, drips or hand prints beside it",
-   "score": 65
+   "there": "arched niche with ware",
+   "says": "rich; torn pale edges round it",
+   "score": 88
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "table (game's), mat, floor",
-   "says": "wall behind hidden by table; floor dark and smooth, no cracks, prints or splashes; mat clean",
-   "score": 45
+   "there": "plain benches, mat end",
+   "says": "handprinted wall hidden; mat a chevron strip, no stains",
+   "score": 65
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9
    ],
    "render": 1,
-   "there": "counter front with drips and broken patch",
-   "says": "drips are solid cut-out shapes, red patches straight-edged polygons, tiny hand prints",
-   "score": 55
+   "there": "counter with drips and patch",
+   "says": "drips are hard flat stickers; patch has a cream cut-out border",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "counter end, basket, floor",
-   "says": "counter end faceted with flat polygon paint; floor smooth with few flecks, no cracks or splash",
-   "score": 50
+   "there": "counter foot, basket, floor",
+   "says": "floor bare of mats and splash clusters",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "rack with jars, vat",
-   "says": "rack good; vat is a crumpled faceted shell holding a flat opaque bright red sheet; no dye staining on rim, no liquid",
-   "score": 50
+   "there": "cane rack and red vat",
+   "says": "vat rim faceted polygons, dye a flat red plastic sheet",
+   "score": 72
   }
  ],
- "whole_sha": "1f5e3a8fea02ff1ca35d5668a63ab5ba634aca146a9d84206eaff7de479d3c45"
+ "whole_sha": "c322cab9eb3cad2baee753d8c860d63642d4062788c2685606a526eb62b6a304"
 }

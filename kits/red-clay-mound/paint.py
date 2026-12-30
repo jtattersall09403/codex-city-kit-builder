@@ -80,6 +80,18 @@ def edges(n=2048):
     return half(C).clip(0, 1), half(H), half(S), 4., (half(A) > .4).astype('f4'), None
 
 
+def bank(n=2048):
+    """Mud that stands in the weather: parted by cracks, channelled by the rain from above to below, with root ends, grit and small stones left standing out of it."""
+    c, h, s, m = plaster.plaster(P(base=(124, 88, 64), under=(92, 62, 46), washes=(((146, 108, 80), .26), ((98, 68, 50), .26)), beneath='mud', beneathcolour=(86, 58, 42), joint=(56, 38, 28), grain='clay_plaster', relief=.0034, trowel=.0, wave=.016, drift=.14, flaked=.0, fallen=0., cracks=.2, shine=.15, seed=77), n)
+    f = lambda k, a, b, e=1.: field.noise(770+k, a, b, e, shape=(n, n)); y, x = (np.mgrid[0:n, 0:n]/n*4).astype('f4'); w = x+.10*f(1, 2, 8)+.02*f(2, 10, 40); run = np.zeros((n, n), 'f4'); g = np.random.default_rng(78)
+    for q in range(34): at = g.uniform(0, 4); half = g.uniform(.012, .045); d = np.abs((w-at+2) % 4-2)/half; run = np.maximum(run, np.exp(-d**2)*np.clip(.5+.9*f(3+q % 5, 2, 6), 0, 1.2)*g.uniform(.5, 1))
+    clod = np.maximum(f(9, 14, 50)-.4, 0); c = c*(1-.38*run+.10*np.clip(clod, 0, 1.5))[..., None]; h = h-.016*run+.009*clod; c, h = cracked(c, h.astype('f4'), 779, .40, .60, n, under=(84, 56, 40)); I = Image.new('L', (n, n), 0); d = ImageDraw.Draw(I); px = n/4
+    for _ in range(46):          # root ends
+        a, b, L, t = *g.uniform(0, n, 2), g.uniform(.05, .26)*px, g.uniform(.6, 2.5); q = [(a+L*k*math.cos(t)+.02*px*math.sin(k*7+t*5), b+L*k*math.sin(t)) for k in np.linspace(0, 1, 8)]; [d.line([(u+i, v+j) for u, v in q], fill=255, width=int(g.uniform(2, 6))) for i in (-n, 0, n) for j in (-n, 0, n)]
+    for _ in range(190): a, b, r = *g.uniform(0, n, 2), g.choice((.006, .011, .020), p=(.6, .3, .1))*px; d.ellipse([a-r, b-r*.8, a+r, b+r*.8], fill=150)
+    k = np.asarray(I.filter(ImageFilter.GaussianBlur(1.4)), 'f4')/255; c = c*(1-k[..., None])+plaster.lin((134, 110, 84))*(1+.3*f(12, 40, 200))[..., None]*k[..., None]; h = h+.008*k; return c.clip(0, 1).astype('f4'), h.astype('f4'), s, m
+
+
 def mud(n=2048):
     """Wet brown mud drawn over by fingers: rows of four strokes, each row at its own slant, worn nearly smooth in places."""
     c, h, s, m = plaster.plaster(P(base=(92, 75, 59), under=(70, 56, 44), washes=(((112, 93, 73), .22), ((74, 59, 47), .22)), beneath='mud', beneathcolour=(70, 52, 38), joint=(50, 38, 30), grain='clay_plaster', relief=.0022, trowel=.15, wave=.010, drift=.14, flaked=.03, fallen=0., cracks=.35, shine=.22, seed=75), n)
@@ -154,7 +166,7 @@ def glazed(n=1024):
 COILS = P(base=(134, 82, 60), under=(104, 62, 54), washes=(((158, 102, 72), .30), ((100, 66, 64), .30)), beneath='mud', beneathcolour=(96, 50, 40), joint=(62, 38, 32), grain='clay_plaster', relief=.0024, trowel=.2, wave=.006, drift=.10, flaked=.02, fallen=0., mends=.03, cracks=.35, seed=78)          # a kiln's wall: orange over purple and grey, where nobody smoothed it
 S = masonry.Stone
 BLOCKS = S(base=(92, 84, 80), pale=(132, 122, 112), joint=(48, 44, 42), others=(((108, 92, 80), .22), ((76, 72, 74), .2)), grain='dark_rock', high=(.34, .58), long=(.55, 1.35), split=.12, chips=.7, tool='comb', tooled=.45, vary=.6, deep=.016, proud=.008, corner=.018, gap=.012, moss=.12, stain=.5, belly=.006, seed=77)
-MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
+MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcBank': lambda: (*bank(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
         'RcBrick': lambda: (*masonry.stone(S(base=(142, 84, 56), pale=(176, 116, 80), joint=(96, 64, 48), others=(((120, 68, 48), .3), ((164, 108, 74), .2)), grain='rock_05', high=(.10, .14), long=(.26, .40), gap=.018, deep=.014, proud=.010, corner=.026, crooked=.009, chips=.9, flush=.35, pits=.5, seed=76), 1024), None, None),
         'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.080, .042, .030), (.30, .155, .098), (.50, .30, .20)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),

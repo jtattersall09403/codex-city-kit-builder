@@ -2,14 +2,16 @@
  "leave": "the orange cast; barred windows with broken rims; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
  "study_sha": "46fdcb3217c75c069ba9d795fa2bb8673a3d24621aed36c72f3856c3245b4910",
  "renders": [
-  "lake-wall-1.jpg"
+  "lake-wall-1.jpg",
+  "lake-wall-2.jpg"
  ],
  "renders_sha": [
-  "adfa70aaa27aea0668cbf1681ed2d92d7d10c7c96cea73f5b287de36e5a516ed"
+  "5ff310b89e558f6c8739b88aafcb781391e31f372a5bf563ae61a73e92ad327c",
+  "13dbc0ed5dbe62d6ee7cf8fa2669b29663b2c2d9c1636a90b79eb544b940b1ab"
  ],
  "whole": {
-  "says": "building near: fins, balconies, windows, jetty. Short: end ovens are dull unlit lumps with no smoke, plain low right wing, few broken patches, bare smooth bank and pale sand",
-  "score": 80
+  "says": "ours a near equal wall with fins, balconies, bands and boats; short at the kiln end, smoke and working clutter, and the arched windows repeat identically",
+  "score": 90
  },
  "squares": [
   {
@@ -18,7 +20,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "only tree and sky, not counted",
+   "says": "tree: not counted",
    "score": null
   },
   {
@@ -26,70 +28,70 @@
    "shows": "two round-headed fins, hooded plank balcony on struts, painted bands, barred round window",
    "ours": [
     2.9,
-    1.6,
-    4.2,
-    3.6
+    0,
+    5.4,
+    2.6
    ],
-   "render": 1,
-   "there": "two fins, plank balcony with striped awning on struts, arched door",
-   "says": "near equal; study fins rounder and more modelled, ours capped by flat facets",
-   "score": 92
+   "render": 2,
+   "there": "fins, hooded plank balcony on struts, painted bands",
+   "says": "near equal; ours has striped awning and good struts",
+   "score": 96
   },
   {
    "square": "A3",
    "shows": "wall head with fins, barred round windows, bands, row of log ends, balcony hood",
    "ours": [
-    4.3,
-    1.3,
-    6.4,
-    3.8
+    4.1,
+    1.4,
+    6.1,
+    3.9
    ],
    "render": 1,
-   "there": "wall head, round barred windows, log ends, bands, awning",
-   "says": "near equal; study has more broken and chipped plaster round the openings",
-   "score": 90
+   "there": "wall head with fins, round barred windows, log ends, bands",
+   "says": "ours as rich",
+   "score": 100
   },
   {
    "square": "A4",
    "shows": "tree, wall end with log ends and bands",
    "ours": [
-    7.7,
-    4.1,
+    7.6,
+    3.4,
     9.4,
     5.8
    ],
    "render": 1,
-   "there": "low right wall end with frieze and log ends",
-   "says": "study end is stepped rounded fins with banding; ours a flat-topped slab with one texture and a hard dark triangle patch above the frieze",
-   "score": 65
+   "there": "wall end with log ends, window, frieze, rounded fin",
+   "says": "near equal in form, depth and material",
+   "score": 96
   },
   {
    "square": "B1",
    "shows": "kiln with fire and smoke, woodpile, stair, thatched shed, fin",
    "ours": [
-    1.3,
-    4.2,
-    3.0,
-    7.3
+    1.4,
+    4.0,
+    3.1,
+    7.2
    ],
    "render": 1,
-   "there": "left end: unlit clay oven, fin, balcony, ladder",
-   "says": "study far richer: brick-mouthed lit kiln with smoke, woodpile, stair, thatched shed; ours a shapeless lump with no mouth seen, no wood, no pots",
-   "score": 35
+   "there": "end fin, balcony, rail, small kiln",
+   "says": "study richer: smoking kiln with woodpile, stair, thatched shed; ours small plain kiln, no smoke, no shed",
+   "score": 62
   },
   {
    "square": "B2",
    "shows": "wall with fins, balcony, rack of hanging fish, jars, boxes, painted frieze",
    "ours": [
-    2.2,
-    4.4,
-    4.1,
-    7.3
+    0,
+    2.4,
+    4.0,
+    7.7
    ],
-   "render": 1,
-   "there": "left wall foot, balcony, window, creeper, two jars",
-   "says": "study richer: fish rack, row of jars and boxes, deep broken holes, patched plaster; ours foot is thinly filled and behind the jetty",
-   "score": 68
+   "render": 2,
+   "there": "fin wall, balcony, frieze, barred hole, bare rack",
+   "says": "wall as rich; rack is bare",
+   "score": 92
   },
   {
    "square": "B3",
@@ -97,69 +99,69 @@
    "ours": [
     4.1,
     2.8,
-    6.2,
-    7.3
+    6.4,
+    7.2
    ],
    "render": 1,
-   "there": "arched door, windows, balcony, baskets, fish traps",
-   "says": "good; study has deeper broken window holes, plaster relief, more small gear",
-   "score": 85
+   "there": "arched plank door, balcony, arched windows, creeper, baskets",
+   "says": "near equal; the windows are one copy repeated",
+   "score": 92
   },
   {
    "square": "B4",
    "shows": "wall end fins, reed canoe, traps, smoking kiln and jars",
    "ours": [
-    7.5,
-    3.8,
-    9.7,
+    7.6,
+    4.4,
+    10,
     7.3
    ],
    "render": 1,
-   "there": "right wing, hung sheet, unlit oven",
-   "says": "study richer: rounded fins, reed canoe, traps, smoking kiln with jars; ours a blank slab, a plain cream sheet on a frame, a lump oven",
-   "score": 55
+   "there": "wall end, window, frieze, rack, small kiln, red awning",
+   "says": "ours kiln squat and smokeless, awning a flat slab; no traps at the end",
+   "score": 84
   },
   {
    "square": "C1",
    "shows": "mud bank, water, grass, woodpile and kiln foot",
    "ours": [
-    1.3,
-    6.2,
-    2.7,
-    7.5
+    0.9,
+    6.3,
+    2.6,
+    7.7
    ],
    "render": 1,
-   "there": "oven foot behind jetty on bare ground",
-   "says": "study woodpile, lit kiln, pots on trodden mud; ours smooth ground and an unlit lump with a few plants",
-   "score": 35
+   "there": "small kiln foot behind the jetty, plants",
+   "says": "study woodpile and glowing brick mouth; ours a flat pale patch for fire, no wood",
+   "score": 68
   },
   {
    "square": "C2",
    "shows": "trodden mud bank, jars, box at the wall foot, water plants",
    "ours": [
-    7.3,
+    3.4,
     6.3,
-    9.7,
-    8.2
+    6.0,
+    8.8
    ],
-   "render": 1,
-   "there": "bank at the right: smooth clay lip and pale sand",
-   "says": "study trodden wet mud with ruts, grass tufts, box and jars; ours a smooth clay ledge with a hard scalloped edge over flat pale sand",
-   "score": 50
+   "render": 2,
+   "there": "clay bank with jars and box",
+   "says": "ours bank has hard angular facets and a flat dark patch in the foreground",
+   "score": 82
   },
   {
    "square": "C3",
    "shows": "plank jetty with roped posts, canoe",
    "ours": [
-    1.1,
+    5.7,
     6.4,
-    4.6,
-    8.5
+    10,
+    10
    ],
-   "render": 1,
-   "there": "plank jetty with braced posts, canoe",
-   "says": "equal in build; post texture repeats in rings and planks read flat from this height",
-   "score": 93
+   "render": 2,
+   "there": "plank jetty on roped posts, plank boat",
+   "says": "near equal in form, depth and material",
+   "score": 98
   },
   {
    "square": "C4",
@@ -171,10 +173,10 @@
     8.4
    ],
    "render": 1,
-   "there": "plank boat on the water",
-   "says": "as rich; a well made boat",
-   "score": 92
+   "there": "plank boat with gunwale and ribs",
+   "says": "as well made",
+   "score": 96
   }
  ],
- "whole_sha": "f58195c78c33715053093eea9a59cec1b7ab1694bf0ae3dbe6ea17b6349f8582"
+ "whole_sha": "c72b66021c3ddaf1281c02a38ebd19419d2e0248a6780aa33294f45e736f106e"
 }

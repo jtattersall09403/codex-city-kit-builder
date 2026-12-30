@@ -2,14 +2,16 @@
  "leave": "the falling water as a model: the game has its own; trees, grass, ferns and reeds, the bare land between the yards, and racks and jars that are the game's own and stand here as plain shapes",
  "study_sha": "1085f39a26bcfb933c0198444105985a392c3d73949f789b8edd10819ce172e5",
  "renders": [
-  "stormhold-foot-1.jpg"
+  "stormhold-foot-1.jpg",
+  "stormhold-foot-4.jpg"
  ],
  "renders_sha": [
-  "39395aa364b544fdd8531b9bbf08c82ec510b8f6c5bdc9dede36d60cd2b8927b"
+  "eb5c39388e9364149834a283a468c7b6703f79b9976c639b4109f3cb9780b708",
+  "73800acd9960bdd9de81636e27ef9991a09ba8a6a451fd60dc004c213d1575e6"
  ],
  "whole": {
-  "says": "layout and build close; ours is paler and flat blue lit, ground sandy and bare, stream banks lined with one repeated boulder, thatch plank-like, tower slits unlit",
-  "score": 85
+  "says": "layout and build close and cliff rich; ours paler and flatter lit, ground sandy and bare, stream banks smooth, thatch plank-like, tower slits unlit, gorge arch hazy",
+  "score": 87
  },
  "squares": [
   {
@@ -17,8 +19,8 @@
    "shows": "tree boughs and sky",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "tree boughs and sky: the game's own, not counted",
+   "there": "",
+   "says": "free-standing tree and sky: not counted",
    "score": null
   },
   {
@@ -31,9 +33,9 @@
     4.4
    ],
    "render": 1,
-   "there": "horned tower and domed block with slit windows",
-   "says": "stonework and horns equal; slits are striped red shutters with no glow or deep reveal against lit slits",
-   "score": 93
+   "there": "tower with horns, dome, striped slits, domed block",
+   "says": "stonework and horns equal; slits are flat striped brown shutters with no glow or deep reveal against lit slits",
+   "score": 92
   },
   {
    "square": "A3",
@@ -45,9 +47,9 @@
     4.0
    ],
    "render": 1,
-   "there": "tall pointed arch, broken spur and column",
-   "says": "ours as rich in form; study has moss and several arches in depth, ours one bare clean grey arch",
-   "score": 93
+   "there": "tall pointed arch, pillar, broken horn",
+   "says": "ours as crisp and well cut; study has moss and arches repeated in depth, ours one bare grey arch with a stub column",
+   "score": 90
   },
   {
    "square": "A4",
@@ -59,8 +61,8 @@
     4.3
    ],
    "render": 1,
-   "there": "right tower top with dome, horns, slits",
-   "says": "equal in form; slits flat striped with no glow, no growth on the stone",
+   "there": "right tower top, dome, horns, two slits, cliff",
+   "says": "equal in form and stone; slits flat striped, unlit, no growth on the stone",
    "score": 93
   },
   {
@@ -73,9 +75,9 @@
     6.8
    ],
    "render": 1,
-   "there": "round thatched house, granary, stone stair",
-   "says": "thatch is rows of flat boards with hard edges and no loose straw fringe; wall plaster nearly plain, no flaked patches or stains",
-   "score": 82
+   "there": "round thatched house, painted band, granary, stair, jar",
+   "says": "study richer in ragged straw and flaked plaster; ours thatch is even rows of flat plank-like strips with hard edges",
+   "score": 86
   },
   {
    "square": "B2",
@@ -87,9 +89,9 @@
     6.8
    ],
    "render": 1,
-   "there": "house wall, lamp post, jars, ashlar terrace with ivy",
-   "says": "ashlar equal; ivy is neat leaf mats and stuck-on bushes with no stems; thatch board-like; slits unlit",
-   "score": 88
+   "there": "house wall, lamp post, jars, terrace with ivy, tower",
+   "says": "ashlar, post and jars equal; ours ivy a flat leaf mat and stuck-on bush without stems, slits unlit, thatch board-like",
+   "score": 90
   },
   {
    "square": "B3",
@@ -101,9 +103,9 @@
     6.8
    ],
    "render": 1,
-   "there": "stone arch, rope bridge, terraces, rock cliff",
-   "says": "bridge and masonry equal; gorge arch is a flat hazy grey shell without depth, rock pale blotched with smeared streaks, no wet darkening (water not counted)",
-   "score": 80
+   "there": "rope bridge, pointed arches in gorge, red-brown cliff, ivy",
+   "says": "rock and bridge now rich; study gorge arch is solid masonry in depth, ours reads as a flat hazy translucent-looking shell, bush mats pasted on the walls (water not counted)",
+   "score": 84
   },
   {
    "square": "B4",
@@ -112,26 +114,26 @@
     7.0,
     3.0,
     9.8,
-    7.0
+    7.6
    ],
    "render": 1,
-   "there": "granary on stilts, striped awning, tower, cliff",
-   "says": "nearly as rich; thatch board-like, awning flatter with little sag or fringe, slits unlit",
-   "score": 90
+   "there": "granary, awning stall, tower, cliff, trees",
+   "says": "nearly as rich; thatch board-like, awning flatter with little sag, slit unlit",
+   "score": 92
   },
   {
    "square": "C1",
    "shows": "red clay plinth and steps, ferns and grass tufts",
    "ours": [
-    0.0,
-    6.2,
-    3.6,
-    9.6
+    0.2,
+    5.8,
+    4.8,
+    10.0
    ],
-   "render": 1,
-   "there": "clay plinth, plank steps, ground and plants",
-   "says": "plinth is a smooth smeared brown block without rock breaks; ground pale, smooth, sparse; study plinth and steps read solid and weathered",
-   "score": 75
+   "render": 2,
+   "there": "plinth, log-edged steps, jar",
+   "says": "steps rich; plinth face smooth brown with stretched streaks and soft facets, no rock breaks, a dark slot-like seam at the stair head",
+   "score": 80
   },
   {
    "square": "C2",
@@ -143,9 +145,9 @@
     9.6
    ],
    "render": 1,
-   "there": "plinth, bridge end, bank with boulders and reeds",
-   "says": "bank is smooth sand strewn with one pale boulder model repeated, evenly spaced and sitting on top; study bank is dark wet earth with pebbles running into the water",
-   "score": 72
+   "there": "sand bank, faceted stones, bridge end, boat, reeds",
+   "says": "study dark earth bank with pebbles; ours smooth pale sand, a few faceted brown rocks sitting on top, reeds thin and dark",
+   "score": 76
   },
   {
    "square": "C3",
@@ -157,9 +159,9 @@
     9.4
    ],
    "render": 1,
-   "there": "plank bridge, rowing boat, reeds, banks",
-   "says": "bridge and boat equal; rows of identical boulders read as placed lumps, reeds thin black wires with few heads, bank smooth",
-   "score": 78
+   "there": "footbridge, boat, reeds, water",
+   "says": "bridge and boat equal; banks smooth pale with little grit, reeds thin wires with few heads",
+   "score": 86
   },
   {
    "square": "C4",
@@ -171,10 +173,10 @@
     9.6
    ],
    "render": 1,
-   "there": "stall counter, jars, barrel, ground with grass",
-   "says": "stall equal; study's rock outcrop absent, ground pale bare sand with one flat grass card repeated",
-   "score": 75
+   "there": "stall counter, jars, barrel, basket, grass",
+   "says": "stall equal; study rock outcrop absent, ground pale bare sand (plants not counted)",
+   "score": 86
   }
  ],
- "whole_sha": "26ec0d2ed429012e11e3e0c8e9a37b7d81a527f4a3a7df676dd992c519066033"
+ "whole_sha": "ee6b12eb7dac37e504082fbcde9d418d6d3ce2d79548f864354fef408ad86cf7"
 }

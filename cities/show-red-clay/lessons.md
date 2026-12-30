@@ -15,6 +15,14 @@
 | Every lit slit in the stone and every tall window was a black hole, in three scenes and two rooms. A reader said so each time; it was put down to the light | The glowing pane faced into the wall. Its corners had been turned about "to be safe". A test asks which way each pane looks | `border.slit`, `houses._tall`, `rooms.tall_window`; `tests/test_clay.py` |
 | More triangles did not take the facets off lips, domes and arches | Each corner takes its light from the body it was cut from, not from the triangles about it. A lip of six triangles is lit as round | `kits/core/lite/clay.py`, `faces` |
 | Rooms stayed flat, whatever the plaster | How much of the body stands about each corner darkens it: niches, lips, the foot of a wall. It costs nothing | `Clay.hollows`, `Clay.seams` |
-| Plaster of fine grain and cracks read as stamped on | Arm-long sweeps with a ridge at each edge, finger lines, thumb dents and straw, laid over one another; a third as many cracks | `paint.swept` |
+| Plaster read as stamped on, then, painted with arm-long sweeps, as streaks and smears | Broad and soft first, fine and sharp second: swelling by the palm, pits where straw fell out, and a few long cracks that gape in places and close to a hair in others, their lips curled. Sweeps stay as a breath under it | `paint.cracked` |
 | Shelves of one painted pot, flat mats, cloth like card | Eight more things a player can take, and mats, cushions, folded cloth, baskets and kettles made to be seen from an arm's length | `takes.py`, `living.py` |
 | A yard was the game's bare land with things stood on it | A skin of trodden earth over it: troughs where people walk, clods, wet hollows, stones half sunk | `earth.apron` |
+| Where two earths met, the edge was a cut polygon; then, with a wide ragged strip over it, torn paper | A strip a hand wide with a brushed end, only between coats that lie one on the other. A floor meets its wall in the dirt of the corner, with no strip | `Clay.ragged_edge`, `paint.edges` |
+| A great patch of bare earth came round every four metres | Several small spalls with a dark lip on one sheet, none wider than two hands | `paint.SPALLS` |
+| A smoke hole read as a closed knob in the vault | Its shaft was as deep as an arm is long, so nobody saw the sky. A roof is an arm thick at most, and the lip is fat and broken | `rooms.smoke_hole` |
+| The day behind a window was a white card | A glowing sheet takes no colour from its corners: the view has to be painted in the sheet | `paint.view`, `RcView` |
+| Every pole had rings like bamboo | The strokes of an adze lie across a squared beam. Round poles take planed grain | `paint.py`, `RcWood` |
+| Grey land showed through a yard's trodden floor | Its troughs went deeper than the floor was thick. However deep a trough, the floor keeps a hand over the land | `earth.apron` |
+| Broken pots in heaps read as folded card | Flat pieces, two to eight centimetres, trodden into the floor, a few curved ones among them | `yard.sherds` |
+| A sheet was missing and nobody noticed | A painter stopped by a time limit writes nothing and says nothing. Give it none, and look for the file | |

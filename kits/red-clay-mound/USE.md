@@ -13,19 +13,20 @@ pieces = s.finish(24000)                                         # models no wid
 
 | For | Call | What you set |
 | --- | --- | --- |
-| The ground | `earth.terrace`, `ramp`, `causeway`, `stair` with `climb`, `bridge` | radius and heights, its own clay, a painted band, a line of points for a way; `logs` under a causeway |
+| The ground | `earth.terrace`, `ramp`, `causeway`, `stair` with `climb`, `bridge(level=)`, `apron` | radius and heights, its own clay, a painted band, a rolled edge (`lip`) and ribbed flank (`ribs`), a line of points for a way; `logs` along a stair or under a causeway. `apron` is the trodden floor of a yard over the game's land, with troughs on its ways and wet hollows |
 | A great wall | `earth.long_wall`, `fin` | any line, any number of floors, where it steps down, fins, ledges at each floor, `yard.log_ends` |
 | A house | `houses.round_house`, `dome`, `front`, `tower`, `mud_mouth(eye=)` | radius, height, door, windows, band, how deep and ragged the reed hangs (`shag`, `over`) |
 | Openings | `houses.opening`, `window(tall=)`, `leaf` | plank or reed door; a round window, or a tall one with a blind; `houses.rim` is the fat coil round any opening you cut yourself |
-| Fire | `kilns.kiln`, `climbing_kiln`, `oven`, `hearth`, `chimney`, `mouth` | size, lit or cold |
-| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `rail`, `pegs`, `bedding`, `shutter`, `lath`, `sunk_jar`, `totem`, `root` | colour, length, how full, seed |
+| Fire | `kilns.kiln`, `climbing_kiln`, `oven`, `hearth(pot=)`, `chimney`, `mouth`, `arch_of_bricks`; `living.embers`, `kettle`, `spit` | size, lit, cold or `'embers'` |
+| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `rail`, `pegs`, `bedding`, `shutter`, `lath`, `sunk_jar`, `totem`, `root`, `hurdle`, `herb_rack`, `eel_rack`, `net_rack`, `laced` (a hide in its frame), `sherds` | colour, length, how full, seed |
 | A room | `rooms.chamber`, `gallery`, `home`, `way_out` | any radius, height, line and slope |
 | In its wall | `rooms.bed`, `niche`, `bench`, `window`, `tall_window`, `smoke_hole`, `egg_pit`, `wheel`, `apart` for a thing with a finer skin of its own, `dry_pole` with `bunch` and `yard.skein` | an angle, a height |
-| Its roof | `rooms.thatch_inside`, `props`, `ribs` | reed on poles, a mine's props, bent reed under mud |
+| What makes it lived in | `living.lay_mat`, `rug`, `hanging`, `screen`, `cushion`, `folded`, `throw`, `basket`, `bucket`, `plaster_board`, `firewood`, `litter`, `stock` (fills a niche), `stand`; `rooms.herb_rail`, `tool_shelf` | size, colours, what is in it, seed. They go in `s.fit`, a model of their own beside the shell |
+| Its roof | `rooms.thatch_inside`, `roof_light`, `props`, `ribs` | reed on poles, a mine's props, bent reed under mud |
 | A street underground | `rooms.street_front`, `silt`, `stopping` | two earths, doors, windows, beam ends, drifts |
 | Old Dunmer stone | `border.stone_block`, `stone_stair`, `stone_door`, `span`; inside `hall`, `pier`, `hood_hearth`, `shrine`, `silk_lantern` | sizes, horns, colours of silk |
 | Paint and stains | `b.band`, `b.rule`, `b.mark`, `s.flooded`, `s.tint` | eight friezes; a second earth, cut along any edge; hands, dye, moss and dried mud laid on the skin itself; flood lines |
-| State | `earth.broken`, `earth.glaze`, the climate | a bite with its coats showing; fired and glazed; damp, moss, dust |
+| State | `earth.broken`, `earth.glaze`, the climate, `s.age` (`age.py`) | a bite with its coats showing; fired and glazed; damp, moss, dust; how far damp climbs, soot, stains, wear |
 
 ## How they join
 

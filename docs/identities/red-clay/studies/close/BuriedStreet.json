@@ -5,11 +5,11 @@
   "lake-wall-7.jpg"
  ],
  "renders_sha": [
-  "1b9706780a674651ac61e6a3d246749dcaf0c319c0d651e67e1280d376b1e649"
+  "f3af3d9790a7596400fc0abd96c3f6de9f900264c5b210900d9bb07892eb103f"
  ],
  "whole": {
-  "says": "study is solid carved houses under a rough vault with a lit break; ours reads as torn patchwork plaster with stuck-on tubes, slats and poles, a brick end wall and no depth of roof or light",
-  "score": 55
+  "says": "study richer: arched moulded doors, house fronts, drifted sand, roof break; ours has torn paint layers, faceted walls, flat clay crack floor, brick patch at end",
+  "score": 68
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.8
    ],
    "render": 1,
-   "there": "near left wall: beam ends over cream and red plaster",
-   "says": "study richer: deep folds, cracked clay and cobweb; ours flat cream skin, paint patches with hard ragged polygon edges, beam ends stuck on",
-   "score": 55
+   "there": "left wall beam ends",
+   "says": "ours good timber, plainer wall, no cobweb; loose slat shutter",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.9
    ],
    "render": 1,
-   "there": "vault with beams, wattle and a pale log",
-   "says": "study far richer: roof break, roots, woven wattle, light; ours long straight stretched-texture poles, bare sticks floating clear of the vault, a white ribbed log",
-   "score": 40
+   "there": "vault, hanging sticks, logs",
+   "says": "study roots and daylight; ours bare bent rods like wires, logs floating unsupported, no roof break",
+   "score": 45
   },
   {
    "square": "A3",
@@ -50,23 +50,23 @@
     3.4
    ],
    "render": 1,
-   "there": "wall with shutter slats round a hole, beam ends",
-   "says": "study richer: moulded round hole and soft cracked plaster; ours loose flat slats framing a torn hole, flat triangle patches",
-   "score": 50
+   "there": "upper right house",
+   "says": "ours torn jagged plaster edge, shutter slats floating off the wall, smeared texture",
+   "score": 48
   },
   {
    "square": "A4",
    "shows": "broken plank shutter in moulded clay frame, cracked peeling plaster",
    "ours": [
-    8.0,
+    7.8,
     0,
-    9.3,
-    2.0
+    9.6,
+    2.2
    ],
    "render": 1,
-   "there": "plank shutter and beams",
-   "says": "study richer: shutter set deep in a moulded clay frame; ours a flat slat panel laid on the wall, faceted log ends",
-   "score": 40
+   "there": "shutter and beams",
+   "says": "study shutter set in moulded frame; ours slats stuck on flat wall with no opening, smooth plaster",
+   "score": 55
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.0
    ],
    "render": 1,
-   "there": "buttress and two door surrounds",
-   "says": "study richer: heavy cracked buttress, cobwebbed beam ends; ours surrounds as bulging white tubes with drips, broken patchwork, stubby pegs",
-   "score": 52
+   "there": "left house front with doors",
+   "says": "ours doors are ragged lumpy holes, no moulded arch",
+   "score": 65
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "house row with arched doors",
-   "says": "study richer: three clear fronts, niche, sill, beam rows, depth; ours one short crumbled patchwork front with no readable house line",
-   "score": 45
+   "there": "left row",
+   "says": "study reads as houses with fronts; ours lumpy, dim, no house row in depth",
+   "score": 55
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "tunnel mouth, lamp, door, pots",
-   "says": "study richer: rounded glowing passage, torch, cobweb; ours flat brick wall as tunnel end, tiny square lamp, slats piled at the corner",
-   "score": 55
+   "there": "tunnel end, door, pots",
+   "says": "ours flat brick panel pasted at end, beams float; study arch and torch",
+   "score": 60
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.0
    ],
    "render": 1,
-   "there": "red and white wall with beam ends and arch",
-   "says": "study richer: knobbled cracked red clay in relief; ours smooth wavy smear, hard-edged white scraps over red, faceted corner",
-   "score": 52
+   "there": "right red and cream wall",
+   "says": "ours sawtooth torn patches and faceted slabs",
+   "score": 45
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.3
    ],
    "render": 1,
-   "there": "left wall foot with painted triangles and hands",
-   "says": "paint present; study richer: rounded solid buttress with spall; ours flat ragged face full of holes, triangle flakes, surrounds hang short of the floor",
-   "score": 42
+   "there": "left painted dado",
+   "says": "rich paint but hard jagged edges and smeared stripes",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.6
    ],
    "render": 1,
-   "there": "sand floor, broken pot, plank",
-   "says": "study richer: drifts with ripples and cracks; ours lumpy faceted brown ground, a lone board, a shard heap that reads as dark scraps",
-   "score": 58
+   "there": "floor, board, shards",
+   "says": "study drifts and bench; ours flat cracked sheet, lone floating plank",
+   "score": 60
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     8.0
    ],
    "render": 1,
-   "there": "door foot, pots in sand",
-   "says": "pots good; study richer in cracked sand; ours door jambs end above holes in the ground with loose blocks showing",
-   "score": 55
+   "there": "pots at door foot",
+   "says": "ours door foot melts into floor, shard fragments stuck, pots oversized gloss",
+   "score": 60
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     7.4
    ],
    "render": 1,
-   "there": "arched door surround and wall",
-   "says": "study richer: tapered moulded jamb, handprints, stripes, cracked red skin; ours white tube arch with red tabs stuck through, no paint, torn plaster",
+   "there": "right door surround",
+   "says": "study clean moulding and handprints; ours broken faceted surround, triangular shreds of paint",
    "score": 42
   }
  ],
- "whole_sha": "656ac61c4c8db74d2928829e713bda954d0a2056947a2468e19915a6991cb495"
+ "whole_sha": "c0fad4a5c897ff430a2cc1b1a61b83f4eee996f653e1f9cf992b0fc90710c81e"
 }

@@ -5,11 +5,11 @@
   "lake-wall-6.jpg"
  ],
  "renders_sha": [
-  "8dd208d9035fa2eed32efa47f78e14ef403dfd55f15cbf6b086efccc61d0fffe"
+  "45540c7796c850288f3717ed0f2a10140ea226996723b42892a5035f27513ce1"
  ],
  "whole": {
-  "says": "study is solid hand-laid plaster with a crisp red and white frieze; ours streaked smeared texture, shredded tan and grey patches at feet and niche edges, broken paint, white card window, dim floor level",
-  "score": 55
+  "says": "study richer: lit soft plaster, dressed benches and niches, rugs; ours has a blotchy stretched texture, left side murky and sparse, rock-like forms, thin window",
+  "score": 72
  },
  "squares": [
   {
@@ -19,12 +19,12 @@
     6.8,
     2.0,
     8.8,
-    6.0
+    6.6
    ],
    "render": 1,
-   "there": "window head and frieze over it",
-   "says": "study richer: soft cracked reveal and clean band; ours washed pink, facets, paint torn into flakes",
-   "score": 50
+   "there": "window reveal with blind under painted band",
+   "says": "study richer: smooth deep splay; ours faceted reveal, ragged band edge",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     2.6
    ],
    "render": 1,
-   "there": "vault plaster",
-   "says": "study richer: trowelled, cracked skin; ours one smeared directional streak texture with polygon folds",
+   "there": "left vault",
+   "says": "study richer in form and plaster grain; ours flat, smeared streaked texture and a rectangular patch",
    "score": 55
   },
   {
@@ -50,50 +50,50 @@
     2.8
    ],
    "render": 1,
-   "there": "vault",
-   "says": "study richer: cracks and sweeps follow the curve; ours streaks and jagged seams",
-   "score": 55
+   "there": "vault meeting band",
+   "says": "study has swept trowel form; ours crack map, smeared, a small black gap at band end",
+   "score": 62
   },
   {
    "square": "A4",
    "shows": "cracked plaster wall and vault above the painted band",
    "ours": [
-    6.4,
     0,
-    8.8,
-    2
+    0,
+    2.6,
+    2.6
    ],
    "render": 1,
-   "there": "upper wall and paint band",
-   "says": "study richer: fine cracks, two clean lines; ours band broken into torn squares, black blot holes, triangle shards",
-   "score": 40
+   "there": "upper left vault and band",
+   "says": "ours has flat dark stickers for holes, blurred texture, torn band end",
+   "score": 50
   },
   {
    "square": "B1",
    "shows": "deep splayed window, reed blind, jar on sill, painted wave frieze",
    "ours": [
     6.7,
-    3.8,
-    8.6,
+    3.9,
+    8.8,
     7.8
    ],
    "render": 1,
-   "there": "window with blind, jar, sill",
-   "says": "study richer: round timber jamb, fine reed, view, soft plaster; ours flat white card outside, faceted reveal, glossy green pot",
-   "score": 45
+   "there": "right window with jar and blind",
+   "says": "study has timber frame, soft light; ours blown pale, faceted, blind floats with no frame, flat card outdoors",
+   "score": 62
   },
   {
    "square": "B2",
    "shows": "peg rails with nets, straw hat, baskets, herbs; bench with cushions, jars, low table with bowls and fish",
    "ours": [
-    2.5,
-    4.2,
-    4.5,
-    7.2
+    2.4,
+    4.3,
+    4.4,
+    7.3
    ],
    "render": 1,
-   "there": "peg rails with nets, rope, herbs, niche, table",
-   "says": "study richer: baskets, hat, full hanging goods; ours thin and dim, wall blotched with hard-edged patches",
+   "there": "peg rail, herbs, table, niche",
+   "says": "study fuller: hat, baskets, bench, cushions; ours dark, sparse, thin",
    "score": 60
   },
   {
@@ -106,37 +106,37 @@
     6.2
    ],
    "render": 1,
-   "there": "hooded hearth, bed niche",
-   "says": "study richer: smooth moulded hood, clear fire shelf and log hole; ours hood reads as a root stump with white torn rim, niche grey ragged stone",
-   "score": 48
+   "there": "hearth and bed niche",
+   "says": "study smooth hood, hearth shelf, pots; ours lumpy rock hood, blocky slab, melted niche jamb",
+   "score": 65
   },
   {
    "square": "B4",
    "shows": "tall bed niche with inner lamp niche, frieze over it",
    "ours": [
-    5.6,
-    3.4,
-    6.8,
-    7
+    0.9,
+    3.8,
+    2.8,
+    8.0
    ],
    "render": 1,
-   "there": "tall bed niche",
-   "says": "study richer: deep rounded arch, lit inner niche, frieze; ours ragged grey slot with paper-like torn edges, no inner niche or lamp",
-   "score": 35
+   "there": "lamp niche over bench",
+   "says": "ours dim; dark patches read as decals, bedding a black lump, no frieze depth",
+   "score": 55
   },
   {
    "square": "C1",
    "shows": "bench bed end with fringed reed mat, pillow, stained wall under window",
    "ours": [
-    1.0,
+    0.9,
     6.2,
-    2.8,
-    8.8
+    2.7,
+    8.7
    ],
    "render": 1,
-   "there": "bench with folded blankets on mat",
-   "says": "study richer: solid rounded clay bench; ours smeared dark face with flat tan torn patches",
-   "score": 35
+   "there": "bench end with mat",
+   "says": "ours nearly black, bedding unreadable",
+   "score": 45
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "bench and runner",
-   "says": "runner as good; bench far poorer, torn tan patches, crushed dark",
-   "score": 50
+   "there": "bench, mat, runner",
+   "says": "study far richer in textile and light; ours crushed dark, one flat mat",
+   "score": 45
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "board with float and clay, bucket",
-   "says": "study richer: cracked floor, bowl, clay spread; ours smooth rippled floor, clay a faceted lump",
-   "score": 65
+   "there": "board, float, bucket",
+   "says": "near equal props; ours lacks bowl, runners, board floats a little, clay a smooth lump",
+   "score": 75
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     8.6
    ],
    "render": 1,
-   "there": "bed niche on bench, bucket edge",
-   "says": "study richer: solid pier and bench; ours shredded tan flakes over pier and bench, ragged niche jamb",
-   "score": 40
+   "there": "right bed niche",
+   "says": "ours faceted stepped bench, plain flat blanket, thin pillow",
+   "score": 62
   }
  ],
- "whole_sha": "78f39c0c6124e606d9f0c2c3df4bba5147fe702032fc6aa5d0da6a030e183d3b"
+ "whole_sha": "169349ac8dedacf789ef2c2bd241e3833c299e0a288df0eff821835b89bfd82b"
 }

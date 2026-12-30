@@ -5,11 +5,11 @@
   "potters-hill-7.jpg"
  ],
  "renders_sha": [
-  "848eb35dbcb1b2766563a6bf979ed2a044c01f0f15c0eb86acdcab61d6b82ad4"
+  "442211e6eaa502e018bfbcb6717f485d0d7f751e4d37801cf7bf0a28388da55e"
  ],
  "whole": {
-  "says": "study richer: coil ridges, soot, wet glaze, rubble, grit, coals; ours a smooth smeared orange shell, flat dark drip decals, crumpled shard heap",
-  "score": 58
+  "says": "study richer: run glaze, soot, crowded ware, grit; ours uniform orange and sparse",
+  "score": 76
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    ],
    "render": 1,
    "there": "vault over arch",
-   "says": "no coil ridges or soot; smeared streaks, visible square texture seams, faceted arch lip",
-   "score": 45
+   "says": "little soot or scorched patch; faceted arch",
+   "score": 80
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.8
    ],
    "render": 1,
-   "there": "smooth vault with hanging lamp",
-   "says": "study strong coil ridges and crack net; ours flat streaks and seams; lamp a crude two-tone ball with a flat disc",
-   "score": 35
+   "there": "ridged vault, hanging lamp",
+   "says": "good ridges; flat scorch patches",
+   "score": 85
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4.0
    ],
    "render": 1,
-   "there": "vault over bricked hole, dark stick",
-   "says": "no soot over the opening; triangular patch seams; a straight dark strip runs across the vault into the arch",
-   "score": 45
+   "there": "vault over brick arch",
+   "says": "a dark stick-like streak runs down it; smeared texture at arch crown",
+   "score": 85
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "bare wall",
-   "says": "study deep cracks and relief; ours almost blank, faint lines, texture seams",
-   "score": 40
+   "there": "ridged cracked wall",
+   "says": "nearly equal",
+   "score": 88
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     8
    ],
    "render": 1,
-   "there": "arch to upper chamber, log-edged steps",
-   "says": "no flight of stairs climbing on, no glazed jamb; ledge face has flat drip stripes and torn edge",
-   "score": 50
+   "there": "arch to upper room, steps",
+   "says": "no run glaze on jamb; faceted arch",
+   "score": 75
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.7
    ],
    "render": 1,
-   "there": "wall, drips, shelf of pots",
-   "says": "shelf good; glaze is flat matt dark stripes like paint cut-outs, no gloss, run or cracks",
-   "score": 45
+   "there": "shelf stand with glossy pots",
+   "says": "no run glaze on wall, fewer pots",
+   "score": 70
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.1
    ],
    "render": 1,
-   "there": "broken brick wall, fallen bricks",
-   "says": "close; hole edge is stair-stepped blocks, hole black, no broken thickness or dripping glaze beside",
-   "score": 68
+   "there": "broken brick arch, rubble",
+   "says": "break steps in square blocks; no glaze",
+   "score": 85
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.2
    ],
    "render": 1,
-   "there": "blank wall, drip stripes, a jug",
-   "says": "no lamp or ledge, no cracked glazed relief; wall blank with stencil drips",
-   "score": 20
+   "there": "bare cracked wall, pots at edge",
+   "says": "no run glaze, no ledge lamp; blank",
+   "score": 50
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.6
    ],
    "render": 1,
-   "there": "log-edged steps, shelf, shards",
-   "says": "steps read as two laid logs on flat slabs; shard heap folded card",
-   "score": 60
+   "there": "log-nosed steps, stand, shards",
+   "says": "stand half empty",
+   "score": 70
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "floor, steps, jars",
-   "says": "floor smooth, no grit, pebbles or small shards",
-   "score": 50
+   "there": "steps, floor, jar",
+   "says": "floor lacks grit",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "heap of shards",
-   "says": "thin folded paper-like pieces with black slits piled in mid-floor; no flat shards, bricks or coals",
-   "score": 30
+   "there": "flat shards on cracked floor",
+   "says": "shards are same-thickness chips evenly scattered; no grit, brick fall or coals",
+   "score": 70
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.1
    ],
    "render": 1,
-   "there": "shelf stand with pots",
-   "says": "good form; shelves and props one bright pale orange wood-like sheet, fewer pots, no soot or wear; no coals beside",
-   "score": 65
+   "there": "stand with a few clean pots",
+   "says": "sparse; clean glossy ware and pale stand",
+   "score": 70
   }
  ],
- "whole_sha": "8e96f2df31aceb0e32379ff10b645e13a13124546d77d36acee504dc7c380673"
+ "whole_sha": "d7dee37113e13d93a692a13244c5b45ccdfa34bf8fd8a41976289c7f6664adb5"
 }

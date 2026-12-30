@@ -5,11 +5,11 @@
   "mud-mouth-8.jpg"
  ],
  "renders_sha": [
-  "15d69f20c2394c67482168efb9b273068cb528c839f6629f3e9f040efc462650"
+  "36487b7da5ee2aaef1a0c9e00048021774bcb8e7ab23a6d79779719da97c36d5"
  ],
  "whole": {
-  "says": "study is a carved toad god in a dim root-hung cave; ours a soft lumpy statue with slot eyes, stray sticks on the wall, flat even light and grey dead water; cave skin close to the study",
-  "score": 60
+  "says": "study richer: fuller statue with carved mouth and eyes, offering ledges, dense roots; ours stick roots, flat grey water (not counted), pale washed wall",
+  "score": 72
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "vault at upper left and a bent rod",
-   "says": "study richer: hanging fine roots against dark rock; ours flat hard-edged polygon sheets, no roots",
-   "score": 45
+   "there": "left vault with roots",
+   "says": "ours roots are bare straight sticks and a plank-like branch, faceted vault patches",
+   "score": 55
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "vault, statue brow and eye",
-   "says": "study richer: dark root-hung cavity, lidded eye; ours no cavity, eye a flat black oval slot with a bead",
-   "score": 52
+   "there": "vault and left eye",
+   "says": "ours eye is a glossy egg set in a rough socket, no cavity behind",
+   "score": 65
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "vault, other eye",
-   "says": "study richer: deep cavity with roots behind, carved lid; ours blotchy lump head, black slot eye, no depth",
-   "score": 52
+   "there": "vault and right eye",
+   "says": "same egg eye; no root-hung cavity",
+   "score": 62
   },
   {
    "square": "A4",
@@ -65,8 +65,8 @@
    ],
    "render": 1,
    "there": "lit scored vault",
-   "says": "near the study; ours a little washed and soft, faceted patches",
-   "score": 80
+   "says": "near equal relief, softer and washed green, smeared patches",
+   "score": 85
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     8
    ],
    "render": 1,
-   "there": "ledge with jars and lamp, wall behind",
-   "says": "study richer: cracked wall, stacked gourds, small flame; ours bare bent sticks floating off the wall, a glow with no lamp, oversized glossy jars",
-   "score": 42
+   "there": "ledge with pots and lamp",
+   "says": "ours thin wire sticks, lamp a glow without a lamp, over-glossy pots and clay",
+   "score": 55
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     8.2
    ],
    "render": 1,
-   "there": "statue side, arm and hand",
-   "says": "study richer: clawed separate fingers, cracked skin, moss; ours melted mitten arm, smeared texture, a black hole in the side",
-   "score": 55
+   "there": "statue side arm and hand",
+   "says": "ours blurred mottled skin, lumpy mitten hand, few cracks",
+   "score": 65
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     8
    ],
    "render": 1,
-   "there": "statue chest and lap, offerings bowl",
-   "says": "study richer: defined chest, mouth, hand, pots and sticks in the lap; ours smooth mud mass, flat green patch, near-empty bowl",
-   "score": 52
+   "there": "chest and hand with offerings",
+   "says": "ours smooth muddy form, no mouth depth, empty bowl, few offerings",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "lit scored wall, ledge goods",
-   "says": "near the study; ours washed pale green, shallower scoring, star-shaped facet fan on the ledge",
-   "score": 77
+   "there": "right wall and ledge",
+   "says": "near relief, but facet star artifact on ledge, pale green wash, few goods",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "ledge edge at the water",
-   "says": "study richer: rounded wet stone lip, small lamp and jars; ours flat faceted shelf like crumpled foil, floating shadow jar",
-   "score": 48
+   "there": "ledge edge at water",
+   "says": "ours knife edge thin shelf, stretched texture, glossy pots",
+   "score": 55
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     9
    ],
    "render": 1,
-   "there": "statue left base",
-   "says": "study richer: carved folds, moss, wet skin into water; ours smooth faceted boulder with holes, ending flat on the water",
+   "there": "left base",
+   "says": "ours plain rounded boulder, black notch in seam, no folds or wet line",
    "score": 48
   },
   {
@@ -162,8 +162,8 @@
     8.4
    ],
    "render": 1,
-   "there": "statue right base and lap",
-   "says": "study richer: folds and moss down to the water; ours base ends in a sharp cut slab that sits above the water",
+   "there": "right base",
+   "says": "ours faceted flat underside floating above water, no folds",
    "score": 48
   },
   {
@@ -176,10 +176,10 @@
     9.0
    ],
    "render": 1,
-   "there": "water and rock lip",
-   "says": "mostly water, the game's own",
+   "there": "water",
+   "says": "not counted: water",
    "score": null
   }
  ],
- "whole_sha": "fa03548c7c8b6555f52b35159d3447495a508aec6ce2a9b0e6777ffeede35edc"
+ "whole_sha": "22a5e8698ba042bfb79dc2e91d10f4c8304229fd3aab5a397e3c1715ec24d02b"
 }
