@@ -1,0 +1,489 @@
+{
+ "shell": "EggGallery",
+ "slot": "show-root-canopy/EggGallery",
+ "title": "The eggs against the root",
+ "about": "A passage walled with rootlets follows the great root into the bank. The clutch lies at its end in rings of moss, warm against the wood.",
+ "scene": "egg-bank",
+ "turn": 0,
+ "operator": "the egg-minder",
+ "built": {
+  "by": "Saxhleel",
+  "for": "A passage walled with rootlets follows the great root into the bank. The clutch lies at its end in rings of moss, warm against the wood.",
+  "holder": "the egg-minder",
+  "sleeps": 0
+ },
+ "gives": [
+  {
+   "kind": "gift",
+   "what": "the Egg-Minder's thanks for clearing the passage",
+   "at": [
+    "seat"
+   ]
+  },
+  {
+   "kind": "container",
+   "what": "a small box of hatching gifts",
+   "at": [
+    "gifts"
+   ]
+  }
+ ],
+ "arrival": [
+  0.0,
+  1.2,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "show-root-canopy/EggGallery/door",
+   "slot": "EggGallery",
+   "kind": "entry",
+   "leaves": 0,
+   "key": null,
+   "leaf": false,
+   "partner": "show-root-canopy/EggGallery",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    1.2,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.6
+   ],
+   "what": "out to the bank"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.062,
+   -0.554,
+   -1.103
+  ],
+  "hi": [
+   2.534,
+   19.068,
+   3.649
+  ]
+ },
+ "headroom": 2.6,
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.5,
+    10.8,
+    -0.6
+   ],
+   "hi": [
+    1.0,
+    18.3,
+    2.6
+   ],
+   "floor": 40,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {
+  "nests": [
+   -2.95,
+   14.35,
+   -0.6
+  ],
+  "passage": [
+   -1.6,
+   7.2,
+   -0.35
+  ]
+ },
+ "routes": {},
+ "views": {
+  "between the rootlets": [
+   [
+    -0.35,
+    1.0,
+    1.62
+   ],
+   [
+    -1.4,
+    8.0,
+    0.8
+   ],
+   19
+  ],
+  "the clutch": [
+   [
+    -3.25,
+    11.25,
+    1.0
+   ],
+   [
+    -2.55,
+    16.35,
+    -0.04999999999999993
+   ],
+   17
+  ]
+ },
+ "uses": [
+  {
+   "use": "pray",
+   "at": [
+    -2.75,
+    14.55,
+    -0.6
+   ],
+   "size": [
+    5.0,
+    5.0
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "ledge",
+   "role": "top",
+   "position": [
+    -5.57,
+    13.083,
+    0.4,
+    -1.0938
+   ],
+   "extent": [
+    1.25,
+    0.36,
+    0.45
+   ],
+   "built": true
+  },
+  {
+   "id": "seat",
+   "role": "seat",
+   "position": [
+    -1.119,
+    11.985,
+    -0.6,
+    0.5713
+   ],
+   "extent": [
+    1.3,
+    0.44,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "id": "moss-spot",
+   "role": "store",
+   "position": [
+    -5.487,
+    15.778,
+    -0.6,
+    4.2908
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "water-spot",
+   "role": "store",
+   "position": [
+    -4.665,
+    12.241,
+    -0.6,
+    5.5908
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "gift-spot",
+   "role": "store",
+   "position": [
+    -5.7,
+    14.525,
+    -0.6,
+    4.7208
+   ],
+   "extent": [
+    0.78,
+    0.52,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [
+  {
+   "id": "sap-0",
+   "kind": "glow",
+   "at": [
+    -2.6,
+    13.6,
+    0.1
+   ],
+   "radius": 4.6,
+   "colour": [
+    1.0,
+    0.64,
+    0.28
+   ],
+   "strength": 0.8,
+   "shadow": false,
+   "why": "drops of sap that light the moss"
+  },
+  {
+   "id": "sap-1",
+   "kind": "glow",
+   "at": [
+    -0.85,
+    14.95,
+    1.3
+   ],
+   "radius": 4.0,
+   "colour": [
+    1.0,
+    0.64,
+    0.28
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "drops of sap that light the moss"
+  },
+  {
+   "id": "sap-2",
+   "kind": "glow",
+   "at": [
+    -4.35,
+    16.75,
+    1.3
+   ],
+   "radius": 4.0,
+   "colour": [
+    1.0,
+    0.64,
+    0.28
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "drops of sap that light the moss"
+  },
+  {
+   "id": "seep-0",
+   "kind": "glow",
+   "at": [
+    -0.2,
+    3.2,
+    2.1
+   ],
+   "radius": 4.6,
+   "colour": [
+    1.0,
+    0.62,
+    0.28
+   ],
+   "strength": 0.45,
+   "shadow": false,
+   "why": "sap between the rootlets"
+  },
+  {
+   "id": "seep-1",
+   "kind": "glow",
+   "at": [
+    -1.8,
+    7.8,
+    1.6
+   ],
+   "radius": 4.6,
+   "colour": [
+    1.0,
+    0.62,
+    0.28
+   ],
+   "strength": 0.45,
+   "shadow": false,
+   "why": "sap between the rootlets"
+  }
+ ],
+ "plants": [],
+ "people": [
+  {
+   "who": "the egg-minder",
+   "at": "seat",
+   "side": "front",
+   "does": "sits with the eggs"
+  }
+ ],
+ "walls": [],
+ "held": [
+  {
+   "id": "egg-0-0",
+   "form": "King of the Murkmire.esp:1655ED",
+   "want": "an unhatched egg",
+   "at": [
+    -1.734,
+    15.9,
+    -0.28
+   ],
+   "turn": 0.0,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-0-1",
+   "form": "King of the Murkmire.esp:1655EE",
+   "want": "an unhatched egg",
+   "at": [
+    -2.0,
+    16.166,
+    -0.28
+   ],
+   "turn": 1.5708,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-0-2",
+   "form": "King of the Murkmire.esp:1655EF",
+   "want": "an unhatched egg",
+   "at": [
+    -2.266,
+    15.9,
+    -0.28
+   ],
+   "turn": 3.1416,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-0-3",
+   "form": "King of the Murkmire.esp:1655EC",
+   "want": "an unhatched egg",
+   "at": [
+    -2.0,
+    15.634,
+    -0.28
+   ],
+   "turn": 4.7124,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-1-0",
+   "form": "King of the Murkmire.esp:1655EE",
+   "want": "an unhatched egg",
+   "at": [
+    -3.383,
+    16.982,
+    -0.28
+   ],
+   "turn": 1.0,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-1-1",
+   "form": "King of the Murkmire.esp:1655EF",
+   "want": "an unhatched egg",
+   "at": [
+    -3.716,
+    16.81,
+    -0.28
+   ],
+   "turn": 3.0944,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-1-2",
+   "form": "King of the Murkmire.esp:1655EC",
+   "want": "an unhatched egg",
+   "at": [
+    -3.401,
+    16.608,
+    -0.28
+   ],
+   "turn": 5.1888,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-2-0",
+   "form": "King of the Murkmire.esp:1655EF",
+   "want": "an unhatched egg",
+   "at": [
+    -4.375,
+    15.764,
+    -0.28
+   ],
+   "turn": 2.0,
+   "why": "it lies on its broad end in the moss"
+  },
+  {
+   "id": "egg-2-1",
+   "form": "King of the Murkmire.esp:1655EC",
+   "want": "an unhatched egg",
+   "at": [
+    -4.225,
+    15.436,
+    -0.28
+   ],
+   "turn": 5.1416,
+   "why": "it lies on its broad end in the moss"
+  }
+ ],
+ "ambient": {
+  "up": [
+   0.12,
+   0.1,
+   0.07
+  ],
+  "down": [
+   0.07,
+   0.06,
+   0.04
+  ],
+  "sides": [
+   0.1,
+   0.08,
+   0.055
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-root-canopy/285518a69b9ad17c",
+   "key": "ARGRcnGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the passage between the rootlets"
+  },
+  {
+   "id": "show-root-canopy/303b94e213755254",
+   "key": "ARGRcnNestRoom",
+   "pos": [
+    -2.75,
+    14.55,
+    -0.6
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the nest room"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+"""Scene 4, three caps: a fungus as tall as a watch-tower with rooms sawn in its stem, a stair of shelf fungus round it, two lesser ones beside it."""
+import math
+
+import numpy as np
+
+from place import Place, rk
+import decks
+import fungus
+import roots
+from lite import mesh, works
+from village import far, lamp_arm, mid, recentre
+
+S = math.pi/2
+WIN = {0: (1, 4), 1: (0, 3, 5)}
+UP = 3.6
+
+
+def ground(x, y):
+    z = -1.6
+    for cx, cy, r, h in ((0, 0, 8., .8), (10.5, 5.5, 6., .7), (-9.5, 6.5, 5.6, .7), (2, -8, 6, .55), (-22, 14, 5, .4), (24, -6, 5, .4), (8, 24, 6, .4), (-14, -9, 4, .3)):
+        d = np.hypot(x-cx, y-cy)/r
+        z = np.maximum(z, -1.6+(h+1.6)*np.clip(1.32-d**2.4*.75, 0, 1))
+    return z+.05*np.sin(x*.9+np.sin(y*.7))*np.sin(y*.8)
+
+
+def outside():
+    P = Place("three-caps", (220, 220), ground)
+    g = P.g
+    t = fungus.stem(3.9, 14.5, 6, taper=.36, curve=0., clear=(-S,), flare=1.2, foot=2.0)
+    d0 = t.gap(-S, .72, w=1.4, h=2.25)
+    d1 = t.door(-.35, UP, w=1.32, h=2.26)
+    for l, W in WIN.items():
+        for k in W:
+            t.window(k*rk.EIGHTH-.35+S if k*rk.EIGHTH-.35+S < math.pi-.2 else k*rk.EIGHTH-.35+S-2*math.pi, UP+l*3.2+1.12, .74, .90)
+    t.build()
+    M = t.M
+    fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
+    P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
+    P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
+    P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
+    w, a = decks.winder(t, .75, UP, -2.35, 1, 1.35, "shelf", seed=3, rails=False, shelf=fungus.shelf)
+    P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w)
+    M = mesh.Mesh()
+    fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.30)
+    for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
+        fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.26)
+    P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M)
+    for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
+        q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
+        q.build()
+        fungus.cap(q.M, q.axis(h*.95), R, hh, seed, 44, r*.8, sag=1., folds=44)
+        for i in range(5):
+            b, z = i*1.9+seed, 1.6+i*.95
+            fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.2)
+        P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
+    M = mesh.Mesh()
+    spots = [(3.6, -4.2, .8), (-4.2, -2.6, .7), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
+    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots], 4, 1.5, 11)
+    P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M)
+    for i, (x, y, w_) in enumerate(spots[:7]):
+        P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=4., colour=[.45, .85, .72], strength=.55, why="the caps give a light of their own"))
+    M = mesh.Mesh()          # a fallen cap in rounds on the shore, where the giants have been
+    q = fungus.stem(.75, 5.0, 31, curve=.3, top="flat")
+    q.build(solid=False)
+    import trunk
+    b, _ = trunk.lay(q.M, (0, 0, .30), 2.5, .02)
+    M.add(b)
+    P.put("Fallen", 3.2, -10.6, None, 0, "a stem that was knocked down, half sunk", M)
+    P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
+    P.put("Boat", -10.6, -11.0, -.1, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
+    for i, (x, y, z, q) in enumerate(((-3.6, -6.6, 2.9, 1.2), (4.9, -3.2, UP+2.2, 2.6))):
+        P.put("LampArm", x, y, z if i == 0 else z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None) if i == 0 else None
+        if i == 0:
+            P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
+    p = t.point(-.72, UP+2.45, .30)
+    P.lantern("lamp1", p, 0)
+    M = mesh.Mesh()
+    decks.pole(M, t.point(-.72, UP+2.45, -.25), t.point(-.72, UP+2.52, .38), .04, .7, 5)
+    P.put("LampPeg", 0, 0, 0, 0, "a peg for the lamp by the door", M)
+    far(P, ((-24, 15, .2), (25, -7, 1.3), (9, 26, 2.8), (-16, 27, 4), (30, 18, .8), (-30, -4, 2.0)))
+    P.start = (-7.5, -12.4, .75, 25)
+    return P

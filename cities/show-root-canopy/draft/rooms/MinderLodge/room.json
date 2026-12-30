@@ -1,0 +1,295 @@
+{
+ "shell": "MinderLodge",
+ "slot": "show-root-canopy/MinderLodge",
+ "title": "The egg-minders' woven room",
+ "about": "Two women who mind the eggs and a hunter who feeds them share one low room of cane and thatch by the root.",
+ "scene": "egg-bank",
+ "turn": 0,
+ "operator": "the egg-minder",
+ "built": {
+  "by": "Saxhleel",
+  "for": "Two women who mind the eggs and a hunter who feeds them share one low room of cane and thatch by the root.",
+  "holder": "the egg-minder",
+  "sleeps": 2
+ },
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "cures for fever and snakebite",
+   "at": [
+    "table"
+   ]
+  }
+ ],
+ "arrival": [
+  0.0,
+  -1.2,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "show-root-canopy/MinderLodge/door",
+   "slot": "MinderLodge",
+   "kind": "entry",
+   "leaves": 0,
+   "key": null,
+   "leaf": false,
+   "partner": "show-root-canopy/MinderLodge",
+   "position": [
+    0.0,
+    -2.2,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -1.2,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.3,
+    2.2
+   ],
+   "what": "out under the lifted thatch"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.3,
+   -2.508,
+   -0.064
+  ],
+  "hi": [
+   3.3,
+   2.508,
+   3.55
+  ]
+ },
+ "headroom": 2.6,
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.7,
+    -2.2,
+    0
+   ],
+   "hi": [
+    2.7,
+    2.2,
+    2.6
+   ],
+   "floor": 23.7,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {
+  "middle": [
+   0,
+   0,
+   0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "from the door": [
+   [
+    -0.35,
+    -1.75,
+    1.6
+   ],
+   [
+    0.5,
+    1.6,
+    1.0
+   ],
+   15
+  ],
+  "by the canes": [
+   [
+    2.2,
+    1.2,
+    1.6
+   ],
+   [
+    -2.2,
+    -0.6,
+    0.9
+   ],
+   16
+  ]
+ },
+ "uses": [
+  {
+   "use": "sit",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    2.4,
+    1.4
+   ]
+  },
+  {
+   "use": "sleep",
+   "at": [
+    1.5000000000000002,
+    0,
+    0
+   ],
+   "size": [
+    2.0,
+    3.0
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [],
+ "fires": [
+  {
+   "id": "lamp-0",
+   "kind": "lantern",
+   "at": [
+    -1.296,
+    0.2,
+    2.16
+   ],
+   "width": 0.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnLamp"
+  },
+  {
+   "id": "lamp-1",
+   "kind": "lantern",
+   "at": [
+    1.296,
+    0.2,
+    2.16
+   ],
+   "width": 0.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnLamp"
+  }
+ ],
+ "lights": [
+  {
+   "id": "stripes-0",
+   "kind": "daylight",
+   "at": [
+    -2.3,
+    0.0,
+    1.4
+   ],
+   "radius": 4.0,
+   "colour": [
+    1.0,
+    0.93,
+    0.74
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "daylight between the canes"
+  },
+  {
+   "id": "stripes-1",
+   "kind": "daylight",
+   "at": [
+    2.3,
+    0.0,
+    1.4
+   ],
+   "radius": 4.0,
+   "colour": [
+    1.0,
+    0.93,
+    0.74
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "daylight between the canes"
+  },
+  {
+   "id": "stripes-2",
+   "kind": "daylight",
+   "at": [
+    0.0,
+    1.8,
+    1.4
+   ],
+   "radius": 4.0,
+   "colour": [
+    1.0,
+    0.93,
+    0.74
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "daylight between the canes"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "walls": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.12,
+   0.1,
+   0.07
+  ],
+  "down": [
+   0.07,
+   0.06,
+   0.04
+  ],
+  "sides": [
+   0.1,
+   0.08,
+   0.055
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-root-canopy/ee4d95e8446715a2",
+   "key": "ARGRcnMinderLodgeIn",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the inside of the woven lodge"
+  },
+  {
+   "id": "show-root-canopy/b0e49a474a0af05c",
+   "key": "ARGRcnLamp",
+   "pos": [
+    -1.296,
+    0.2,
+    2.78
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/bbebb29a60962a4c",
+   "key": "ARGRcnLamp",
+   "pos": [
+    1.296,
+    0.2,
+    2.78
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a lamp of hide"
+  }
+ ]
+}

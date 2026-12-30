@@ -1,0 +1,306 @@
+{
+ "shell": "HungGuest",
+ "slot": "show-root-canopy/HungGuest",
+ "title": "The guest's room that hangs",
+ "about": "A room woven like a ball, let to whoever comes: a pallet, a chest and a view of the water through scraped hide.",
+ "scene": "crown-village",
+ "turn": 0,
+ "operator": "the trapper",
+ "built": {
+  "by": "Saxhleel",
+  "for": "A room woven like a ball, let to whoever comes: a pallet, a chest and a view of the water through scraped hide.",
+  "holder": "the trapper",
+  "sleeps": 1
+ },
+ "gives": [
+  {
+   "kind": "bed",
+   "what": "a room to hire for a night",
+   "at": [
+    "berth-1"
+   ]
+  }
+ ],
+ "arrival": [
+  0.0,
+  -1.318,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "show-root-canopy/HungGuest/door",
+   "slot": "HungGuest",
+   "kind": "entry",
+   "leaves": 0,
+   "key": null,
+   "leaf": false,
+   "partner": "show-root-canopy/HungGuest",
+   "position": [
+    0.0,
+    -2.268,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -1.318,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.15,
+    1.95
+   ],
+   "what": "out on to the deck"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.995,
+   -3.283,
+   -0.95
+  ],
+  "hi": [
+   2.995,
+   2.995,
+   3.929
+  ]
+ },
+ "headroom": 2.6,
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.2678515700061728,
+    -2.2678515700061728,
+    0
+   ],
+   "hi": [
+    2.2678515700061728,
+    2.2678515700061728,
+    2.7
+   ],
+   "floor": 17.0,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {
+  "middle": [
+   0,
+   0,
+   0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "from the mouth": [
+   [
+    0.55,
+    -1.9178515700061727,
+    1.6
+   ],
+   [
+    -0.3,
+    1.4,
+    0.95
+   ],
+   15
+  ]
+ },
+ "uses": [
+  {
+   "use": "sleep",
+   "at": [
+    0,
+    1.0,
+    0
+   ],
+   "size": [
+    2.6,
+    1.6
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    0.0,
+    1.562,
+    0.43,
+    -3.1416
+   ],
+   "extent": [
+    2.12,
+    0.95,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "box-spot",
+   "role": "store",
+   "position": [
+    -1.918,
+    0.1,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    0.75,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ledge",
+   "role": "top",
+   "position": [
+    2.118,
+    0.0,
+    1.05,
+    -4.7124
+   ],
+   "extent": [
+    1.1,
+    0.3,
+    0.45
+   ],
+   "built": true
+  },
+  {
+   "id": "jar-spot",
+   "role": "store",
+   "position": [
+    -1.116,
+    -1.611,
+    0.0,
+    5.4978
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-spot",
+   "role": "store",
+   "position": [
+    1.08,
+    -1.575,
+    0.0,
+    7.0686
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "stool-spot",
+   "role": "store",
+   "position": [
+    1.468,
+    0.0,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "fires": [
+  {
+   "id": "lamp-0",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.0,
+    2.3
+   ],
+   "width": 0.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnLamp"
+  }
+ ],
+ "lights": [
+  {
+   "id": "hide",
+   "kind": "daylight",
+   "at": [
+    0.0,
+    0.6,
+    1.5
+   ],
+   "radius": 3.4,
+   "colour": [
+    1.0,
+    0.72,
+    0.4
+   ],
+   "strength": 0.4,
+   "shadow": false,
+   "why": "the evening through scraped hide"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "walls": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.12,
+   0.1,
+   0.07
+  ],
+  "down": [
+   0.07,
+   0.06,
+   0.04
+  ],
+  "sides": [
+   0.1,
+   0.08,
+   0.055
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-root-canopy/38ebbc1279a77727",
+   "key": "ARGRcnLamp",
+   "pos": [
+    0.0,
+    0.0,
+    2.92
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/c0b035e7d360c67a",
+   "key": "ARGRcnHungGuestIn",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the inside of the hanging room"
+  }
+ ]
+}

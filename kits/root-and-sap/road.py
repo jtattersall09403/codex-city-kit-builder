@@ -1,0 +1,296 @@
+"""The inside of a root, as pieces that meet: every open end is one ring, END (half as wide as it is, how high), so any piece joins any other.
+
+    road(line, seed, state)                       a length along any line of floor points, level or climbing: straight, bend, climb, drop
+    chamber(r, high, ways, seed, state)           a round place with a ring at each angle of `ways`, `out` metres from its middle: fork, den, nest, hall
+    fallen(...)                                   an end choked with splinters and earth;  mouth()  the ring in a bank, seen from outside
+Each returns a Way: its mesh M, ends [(point, angle it leaves by)], skin(s, f) and inward(s, f) for what is hung on its wall.
+Climbs stay under 32 degrees. LIVE roads are brown and damp with green in their hollows; DEAD ones grey, dry and cracked.
+"""
+import math
+
+import numpy as np
+
+import rootkit as rk
+from rootkit import DEAD, HEART, LIVE, MUD, STRAND, loft, mesh, sheet, spline, tube, unit
+
+END = (1.75, 3.05)
+F0 = np.linspace(-.02, math.pi+.02, 17)
+
+
+def ring(p, a, w=END[0], h=END[1], f=F0):
+    """The ring every piece ends in: at floor point p, crossed by someone who walks along angle a. From his right hand over his head to his left."""
+    c, s = np.cos(f), np.sin(f)
+    X, Z = np.sign(c)*abs(c)**.70*w, np.sign(s)*abs(s)**.82*h
+    side = np.array([math.sin(a), -math.cos(a), 0])
+    return np.asarray(p, float)+side*X[..., None]+np.array([0, 0, 1.])*Z[..., None]
+
+
+class Way:
+    def __init__(s, line, half=None, seed=1, state=LIVE, step=.62, loose=(1., 1.)):
+        s.M, s.g, s.state = mesh.Mesh(), rk.rng(seed), np.asarray(state)
+        s.P = spline(line, 300)
+        s.len = np.r_[0, np.cumsum(np.hypot(*np.diff(s.P[:, :2], axis=0).T))]
+        s.L = float(s.len[-1])
+        s.ph = s.g.uniform(0, 6.28, 6)
+        s.half = half or (lambda q: (0*q+END[0], 0*q+END[1]))
+        s.n = max(3, round(s.L/step)+1)
+        s.loose = loose
+        a0 = math.atan2(*(s.P[3]-s.P[0])[[1, 0]])
+        a1 = math.atan2(*(s.P[-1]-s.P[-4])[[1, 0]])
+        s.ends = [(s.P[0], a0+math.pi), (s.P[-1], a1)]
+        s.a0, s.a1 = a0, a1
+
+    def at(s, q):
+        q = np.asarray(q, float)
+        return np.stack([np.interp(q, s.len, s.P[:, i]) for i in range(3)], -1)
+
+    def way(s, q):
+        q = np.asarray(q, float)
+        d = unit((s.at(np.clip(q+.25, 0, s.L))-s.at(np.clip(q-.25, 0, s.L)))*(1, 1, 0))
+        for e, a in ((0., s.a0), (s.L, s.a1)):
+            k = np.clip(1-abs(q-e)/.5, 0, 1)[..., None]
+            d = unit(d*(1-k)+np.array([math.cos(a), math.sin(a), 0])*k)
+        return d
+
+    def skin(s, q, f, out=0.):
+        q, f = np.broadcast_arrays(np.asarray(q, float), np.asarray(f, float))
+        w, h = s.half(q)
+        e = np.clip(np.minimum(q/.9+(1-s.loose[0])*9, (s.L-q)/.9+(1-s.loose[1])*9), 0, 1)
+        p = s.ph
+        b = (.13*np.sin(f*3+q*1.0+p[0])+.10*np.sin(f*5-q*1.7+p[1])+.07*np.sin(q*2.6+f*2+p[2]))*e
+        k = np.clip(np.sin(f), 0, 1)
+        c, z = np.cos(f), np.sin(f)
+        X = np.sign(c)*abs(c)**.70*(w-(out+b*(.35+.65*k)))
+        Z = np.sign(z)*abs(z)**.82*(h-(out+b)*k)
+        d = s.way(q)
+        return s.at(q)+np.stack([d[..., 1]*X, -d[..., 0]*X, Z], -1)
+
+    def inward(s, q, f):
+        c = s.at(q)+(0, 0, 1.25)
+        return unit(c-s.skin(q, f))
+
+    def shell(s, floor=MUD, holes=()):
+        M = s.M
+        Q = np.linspace(0, s.L, s.n)
+        q, f = np.meshgrid(Q, F0, indexing="ij")
+        P, e = s.skin(q, f), .05
+        N = unit(np.cross(s.skin(np.clip(q+e, 0, s.L), f)-s.skin(np.clip(q-e, 0, s.L), f), s.skin(q, f+e)-s.skin(q, f-e)))
+        N = np.where((N*s.inward(q, f)).sum(-1, keepdims=True) < 0, -N, N)
+        UV = np.stack([q*1.25, (f-math.pi/2)*2.2*1.2+.3*np.sin(q*.7)], -1)/2.4
+        w, h = s.half(q)
+        dep = np.linalg.norm(P-s.at(q)-(0, 0, 1.2), axis=-1)
+        k = np.clip(.66+.28*np.sin(f*3+q+s.ph[0])*-1+.12*np.sin(q*2.1), .42, 1.05)
+        col = np.repeat(k[..., None], 3, -1)*s.state
+        low = np.clip(1-np.sin(np.clip(f, 0, math.pi))*2.4, 0, 1)[..., None]*(.7 if s.state[2] < 1 else .15)
+        col = col*(1-low)+col*np.array([.62, .92, .42])*low
+        sheet(M, STRAND, P, UV, N, col)
+        x = np.array([-1, -.8, -.45, 0, .45, .8, 1])
+        d = s.way(Q)
+        W = s.half(Q)[0]
+        X = x[None]*W[:, None]*1.0
+        G = s.at(Q)[:, None]+np.stack([d[:, 1:2]*X, -d[:, :1]*X, 0*X], -1)
+        e = np.clip(np.minimum(Q, s.L-Q)/.6, 0, 1)[:, None]
+        G[..., 2] += (.018*np.sin(G[..., 0]*2.7)*np.sin(G[..., 1]*2.2)+.10*np.clip((abs(x)-.7)/.3, 0, 1)**2)*e
+        sheet(M, floor, G, G[..., :2]/2.4, np.broadcast_to((0, 0, 1.), G.shape), np.repeat((np.interp(abs(x), [.4, 1], [1., .5])[None]*np.ones((len(Q), 1)))[..., None], 3, -1)*(np.array([1, .96, .9]) if s.state[2] < 1 else np.array([.95, .98, 1.])))
+        return s
+
+    def roots(s, n=None, thick=(.07, .17), sides=5, across=.5):
+        """Roots over the wall: some run with it, some come up one side, cross overhead and go down the other."""
+        n = n or round(s.L*1.5)
+        for i in range(n):
+            r = s.g.uniform(*thick)
+            t = np.linspace(0, 1, 11)
+            if s.g.random() < across:
+                a = s.g.uniform(.1, .9)*s.L
+                q = np.clip(a+s.g.uniform(-1.3, 1.3)*(t-.5)+.2*np.sin(t*6+i), .06, s.L-.06)
+                f = np.linspace(-.03, math.pi+.03, 11)
+                if s.g.random() < .5:
+                    f = f[::-1]
+                k = s.g.uniform(.55, 1.)
+                q, f = q[:max(6, int(11*k))], f[:max(6, int(11*k))]
+            else:
+                a = s.g.uniform(.0, .55)*s.L
+                q = np.clip(a+t*s.g.uniform(.4, .6)*s.L, .06, s.L-.06)
+                f = np.clip(s.g.uniform(.15, 3.)+.30*np.sin(t*s.g.uniform(3, 6)+i), .06, math.pi-.06)
+            P = s.skin(q, f)+s.inward(q, f)*r*.25
+            P[0] -= s.inward(q[0], f[0])*r*1.5
+            P[-1] -= s.inward(q[-1], f[-1])*r*1.2
+            tube(s.M, P, [r*.8, r*1.1, r, r*.4], sides, STRAND, s.state*s.g.uniform(.66, 1.12), tip=False)
+        return s
+
+    def hair(s, n=8, long=.9):
+        for i in range(n):
+            q, f = s.g.uniform(.1, .9)*s.L, math.pi/2+s.g.uniform(-.7, .7)
+            p = s.skin(q, f)
+            l = min(long*s.g.uniform(.4, 1.1), max(.2, p[2]-s.at(q)[2]-2.15))
+            tube(s.M, [p+(0, 0, .05), p-(s.g.uniform(-.1, .1), s.g.uniform(-.1, .1), l*.5), p-(s.g.uniform(-.2, .2), s.g.uniform(-.2, .2), l)], [.028, .018, .006], 4, STRAND, s.state*.75)
+        return s
+
+    def solids(s, step=1.6):
+        c = np.linspace(0, s.L, max(2, round(s.L/step)+1))
+        for a, b in zip(c, c[1:]):
+            for u, v in ((-.02, .7), (.7, 1.3), (1.84, 2.44), (2.44, math.pi+.02)):
+                s.M.hull(np.concatenate([s.skin(q, np.array([u, v]), o) for q in (a, b) for o in (0, -.35)]))
+            s.M.hull(np.concatenate([s.skin(q, np.array([1.1, 2.04]), o) for q in (a, b) for o in (0, -.35)]))
+            d = [s.way(q) for q in (a, b)]
+            s.M.hull(np.array([s.at(q)+np.array([e[1], -e[0], 0])*k*(float(s.half(np.array(q))[0])+.3)+(0, 0, z) for q, e in zip((a, b), d) for k in (-1, 1) for z in (0, -.4)]))
+        return s
+
+
+def road(line, seed=1, state=LIVE, half=None, n=None, hair=6, floor=MUD, **k):
+    w = Way(line, half, seed, state, **k).shell(floor)
+    return w.roots(n).hair(hair).solids()
+
+
+def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62):
+    """A round place. ways: angles, or (angle, metres its ring stands over the floor)."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    out = out or r+.8
+    ph = g.uniform(0, 6.28, 6)
+    W = [(w if isinstance(w, tuple) else (w, 0.)) for w in ways]
+    state = np.asarray(state)
+
+    def skin(a, v, o=0.):
+        """a: angle; v: 0 at the floor, 1 overhead."""
+        a, v = np.broadcast_arrays(np.asarray(a, float), np.asarray(v, float))
+        p = v*math.pi/2
+        b = (.11*np.sin(3*a+4*v+ph[0])+.09*np.sin(5*a-3*v+ph[1])+.06*np.sin(8*a+7*v+ph[2]))*min(1.6, r/3.2)*np.cos(p)**.3
+        R = np.cos(p)**vault*(r-b-o)
+        return np.stack([R*np.cos(a), R*np.sin(a), z+np.sin(p)**.92*(high-o)-.02], -1)
+    inward = lambda a, v: unit(np.array([0, 0, z+min(high*.4, 1.8)])-skin(a, v))
+    A = np.linspace(-math.pi, math.pi, (around or int(np.clip(2*math.pi*r/.7, 24, 60)))+1)+.5*math.pi/180
+    V = np.linspace(0, 1, 11)**.9
+    cuts = []
+    for a, dz in W:
+        a = (a+math.pi) % (2*math.pi)-math.pi
+        da = (END[0]+.12)/r
+        v1 = np.interp(dz+END[1]+.2, z*0+np.sin(V*math.pi/2)**.92*high, V)
+        v0 = np.interp(dz, np.sin(V*math.pi/2)**.92*high, V) if dz > .3 else 0.
+        cuts.append((a, da, v0, v1))
+    for a, da, v0, v1 in cuts:
+        for v in (a-da, a+da):
+            v = (v+math.pi) % (2*math.pi)-math.pi
+            A = np.append(A[abs(A-v) > .06], v) if abs(abs(v)-math.pi) > .06 else A
+        for v in (v0, v1):
+            if v > 0:
+                V = np.append(V[(abs(V-v) > .03) | (V == 0) | (V == 1)], v)
+    A, V = np.unique(A), np.unique(V.round(6))
+    if A[-1]-A[0] < 2*math.pi-1e-6:
+        A = np.append(A, A[0]+2*math.pi)
+    a, v = np.meshgrid(A, V)
+    P, e = skin(a, v), .02
+    N = unit(np.cross(skin(a+e, v)-skin(a-e, v), skin(a, np.clip(v+e, 0, 1))-skin(a, np.clip(v-e, 0, 1)))+1e-9)
+    N = np.where((N*inward(a, v)).sum(-1, keepdims=True) < 0, -N, N)
+    N[-1] = (0, 0, -1)
+    k = np.clip(.72-.26*np.sin(3*a+4*v+ph[0])+.12*np.sin(9*a), .40, 1.05)*(1-.35*v)
+    col = np.repeat(k[..., None], 3, -1)*state
+    dead = np.zeros((len(V)-1, len(A)-1), bool)
+    UV = np.stack([v*(high+r)*.62/2.4*1.3, a*r/2.4/1.0*(round(2*math.pi*r/2.4)*2.4/(2*math.pi*r))], -1)
+    am, vm = (A[:-1]+A[1:])/2, (V[:-1]+V[1:])/2
+    ends = []
+    for (w, da, v0, v1), (w_, dz) in zip(cuts, W):
+        j = np.flatnonzero(abs((am-w+math.pi) % (2*math.pi)-math.pi) < da)
+        i = np.flatnonzero((vm > v0) & (vm < v1))
+        if len(j) and j.max()-j.min() >= len(j):          # over the seam
+            j = np.concatenate([j[j > len(am)//2], j[j <= len(am)//2]])
+        dead[np.ix_(i, j)] = True
+        jj = list(j)+[(j[-1]+1)]
+        i0, i1 = i.min(), i.max()+1
+        L = np.array([P[q, jj[0]] for q in range(i0, i1+1)]+[P[i1, q] for q in jj[1:]]+[P[q, jj[-1]] for q in range(i1-1, i0-1, -1)])
+        R = ring((out*math.cos(w), out*math.sin(w), z+dz), w)
+        if np.linalg.norm(L[0]-R[0]) > np.linalg.norm(L[0]-R[-1]):
+            L = L[::-1]
+        loft(M, STRAND, L, R, .52*state, n=27, look=("to", np.array([(out*.9)*math.cos(w), (out*.9)*math.sin(w), z+dz+1.4])))
+        F = np.array([L[0]*(1, 1, 0)+(0, 0, z+dz), L[-1]*(1, 1, 0)+(0, 0, z+dz)])
+        F = F*np.array([.94, .94, 1.])
+        loft(M, floor, F, R[[0, -1]], .7, n=3, look=np.array([0, 0, 1.]))
+        c, s_ = np.array([math.cos(w), math.sin(w), 0]), np.array([-math.sin(w), math.cos(w), 0])
+        M.hull(np.array([c*x+s_*y*END[0]+(0, 0, z+dz+h) for x in (r*.85, out) for y in (-1, 1) for h in (0, -.4)]))
+        for y in (-1, 1):
+            M.hull(np.array([c*x+s_*y*(END[0]+t)+(0, 0, z+dz+h) for x in (r*.96, out) for t in (.05, .5) for h in (0, 2.6)]))
+        ends.append((np.array([out*math.cos(w), out*math.sin(w), z+dz]), w))
+    ii = np.arange(len(V)*len(A)).reshape(len(V), len(A))
+    q = np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1)[~dead]
+    t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3)
+    T, NN = P.reshape(-1, 3)[t], N.reshape(-1, 3)[t]
+    flip = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*NN.sum(1)).sum(1) < 0
+    t[flip] = t[flip][:, ::-1]
+    M.tris(STRAND, P.reshape(-1, 3)[t], UV.reshape(-1, 2)[t], col.reshape(-1, 3)[t].clip(0, 1), N.reshape(-1, 3)[t])
+    Q = np.linspace(0, 1, 6)          # the floor, up at its edge
+    G = np.stack([Q[:, None]*P[0, :, 0], Q[:, None]*P[0, :, 1], np.broadcast_to(z+.05*np.clip((Q-.8)/.2, 0, 1)[:, None], (6, len(A)))], -1)
+    G[..., 2] += .018*np.sin(G[..., 0]*2.7)*np.sin(G[..., 1]*2.2)
+    sheet(M, floor, G, G[..., :2]/2.4, np.broadcast_to((0, 0, 1.), G.shape), np.repeat(np.interp(Q, [.6, 1], [1, .55])[:, None, None]*np.ones((1, len(A), 1)), 3, -1))
+    near = lambda x: min((abs((x-w+math.pi) % (2*math.pi)-math.pi) for w, _ in W), default=9.)
+    for i in range(roots):          # roots that rise from the floor and lean over
+        b = g.uniform(-math.pi, math.pi)
+        rr = g.uniform(.09, .20)*min(1.7, max(1, r/4))
+        t_ = np.linspace(0, 1, 11)
+        aa = b+g.uniform(-.55, .55)*t_+.06*np.sin(t_*8+i)
+        vv = t_*g.uniform(.55, .96)
+        if min(near(x) for x in aa[:7]) < (END[0]+.25)/r:
+            vv = .52+t_*.40
+        p = skin(aa, vv)+inward(aa, vv)*rr*.3
+        p[0] -= (0, 0, .15)
+        p[-1] = skin(aa[-1], vv[-1], -rr*1.5)
+        tube(M, p, [rr*1.3, rr, rr*.8, rr*.4], 6, STRAND, state*g.uniform(.66, 1.1), tip=False)
+    for i in range(hair):
+        b, vv = g.uniform(-3, 3), g.uniform(.6, .95)
+        p = skin(b, vv)
+        l = g.uniform(.3, .30*high)
+        tube(M, [p+(0, 0, .1), p-(g.uniform(-.1, .1), .05, l*.5), p-(g.uniform(-.2, .2), g.uniform(-.2, .2), l)], [.035, .022, .008], 4, STRAND, state*.75)
+    m = 16
+    for i in range(m):
+        b = np.array([i, i+1])*2*math.pi/m
+        for v0, v1 in ((0, .34), (.34, .7), (.7, 1.)):
+            if v0 < .7 and any(abs((b.mean()-w+math.pi) % (2*math.pi)-math.pi) < math.pi/m+END[0]/r-.02 and z+dz < skin(0, v1)[2] and z+dz+END[1] > skin(0, v0)[2]+.2 for w, dz in W):
+                continue
+            M.hull(np.concatenate([skin(b, u, o) for u in (v0, v1) for o in (0, -.4)]))
+    k = np.linspace(0, 2*math.pi, 13)[:-1]
+    M.hull(np.array([[r*1.03*math.cos(x), r*1.03*math.sin(x), z+h] for x in k for h in (0, -.4)]))
+    w = Way([(0, 0, z), (1, 0, z)], seed=seed, state=state)
+    w.M, w.ends, w.skin, w.inward, w.r, w.high, w.z = M, ends, skin, inward, r, high, z
+    return w
+
+
+def fallen(seed=1, state=DEAD, long=2.6):
+    """The end of a dead road: its roof came in. A ring at the origin, the way in from -x."""
+    w = Way([(0, 0, 0), (long, 0, 0)], seed=seed, state=state, loose=(1., 0.)).shell()
+    M, g = w.M, w.g
+    x = np.linspace(-1, 1, 11)
+    q = np.linspace(0, 1, 8)
+    H = np.interp(q, [0, .25, .6, 1], [0, .55, 1.7, 3.2])[:, None]*(1-.22*x**2)+.16*np.sin(x*7+q[:, None]*9)*np.sin(q[:, None]*3.1)
+    X = np.stack([np.broadcast_to(q[:, None]*long, H.shape), np.broadcast_to(x[None]*END[0]*1.02, H.shape), H-.02], -1)
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
+    N = np.where(N[..., 2:] < 0, -N, N)
+    sheet(M, MUD, X, X[..., :2]/2.4, N, .72)
+    for i in range(13):
+        c = np.array([g.uniform(.3, .85)*long, g.uniform(-1.3, 1.3), 0])
+        c[2] = np.interp(c[0]/long, q, H[:, 5])*.8
+        d = unit(np.array([g.uniform(-1, .2), g.uniform(-.8, .8), g.uniform(-.1, .9)]))
+        l, r = g.uniform(.7, 1.9), g.uniform(.05, .17)
+        tube(M, [c-d*l/2, c+(0, 0, .05), c+d*l/2], [r, r*1.1, r*.5], 6, STRAND if i % 3 else HEART, state*g.uniform(.6, 1.), tip=True)
+    M.hull(np.array([[a, y, h] for a, h in ((.1, 0), (long*.6, 1.5), (long, 3.), (long, 0)) for y in (-1.8, 1.8)]))
+    return w
+
+
+def mouth(seed=1, state=LIVE, deep=3.):
+    """The end ring as it is met outside: a lip of roots, the dark behind. It opens towards -y at the origin."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    w = Way([(0, 0, 0), (0, deep, 0)], seed=seed, state=state).shell()
+    M = w.M
+    M.shade(lambda P, N: np.clip(1-P[:, 1]/deep, .03, 1)**1.5)
+    M.poly(STRAND, ring((0, deep, 0), math.pi/2)[::-1], None, .02)
+    R = ring((0, 0, 0), math.pi/2)
+    for i in range(13):
+        k = g.uniform(.05, .6)
+        o = R+(0, -g.uniform(.1, .75), 0)
+        c = np.array([0, 0, 1.3])
+        P = o+unit(o-c)*(k*.7)
+        a, b = sorted(g.choice(17, 2, replace=False))
+        if b-a < 6:
+            a, b = (0, 11) if i % 2 else (5, 16)
+        Q = P[a:b+1]
+        Q = np.vstack([Q[0]+(0, -.2, -.5) if a < 3 else Q[0]+(0, .5, .1), Q, Q[-1]+(0, -.2, -.5) if b > 13 else Q[-1]+(0, .5, .1)])
+        r = g.uniform(.12, .36)
+        tube(M, spline(Q, 14), [r*1.2, r, r*.8, r*.5], 7, STRAND, state*g.uniform(.72, 1.), tip=False)
+    return w

@@ -1,0 +1,411 @@
+{
+ "shell": "GillHall",
+ "slot": "show-root-canopy/GillHall",
+ "title": "The white hall in the foot of the fungus",
+ "about": "It was a lodging once. Gills have grown down from its roof, the lamp caps have spread over the floor, and a door has healed shut.",
+ "scene": "three-caps",
+ "turn": 0,
+ "operator": "nobody",
+ "built": {
+  "by": "Saxhleel",
+  "for": "It was a lodging once. Gills have grown down from its roof, the lamp caps have spread over the floor, and a door has healed shut.",
+  "holder": "nobody",
+  "sleeps": 1
+ },
+ "gives": [
+  {
+   "kind": "container",
+   "what": "a dead trader's strongbox",
+   "at": [
+    "strongbox"
+   ]
+  },
+  {
+   "kind": "ingredients",
+   "what": "glowing caps by the armful",
+   "at": [
+    "zone:A"
+   ]
+  }
+ ],
+ "arrival": [
+  0.0,
+  1.2,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "show-root-canopy/GillHall/door",
+   "slot": "GillHall",
+   "kind": "entry",
+   "leaves": 0,
+   "key": null,
+   "leaf": false,
+   "partner": "show-root-canopy/GillHall",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    1.2,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.6
+   ],
+   "what": "out to the shore"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.162,
+   -0.0,
+   -0.69
+  ],
+  "hi": [
+   6.194,
+   21.943,
+   5.082
+  ]
+ },
+ "headroom": 2.6,
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.0,
+    5.4,
+    -0.5
+   ],
+   "hi": [
+    5.0,
+    15.4,
+    4.1
+   ],
+   "floor": 80,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    0.8061628920807307,
+    16.561167408091926,
+    -0.5
+   ],
+   "hi": [
+    6.006162892080731,
+    21.76116740809193,
+    2.4
+   ],
+   "floor": 20,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {
+  "hall": [
+   0.0,
+   8.4,
+   -0.5
+  ],
+  "closed": [
+   3.26,
+   18.79,
+   -0.5
+  ]
+ },
+ "routes": {},
+ "views": {
+  "into the white hall": [
+   [
+    0.2,
+    4.7,
+    1.2
+   ],
+   [
+    -0.6,
+    11.6,
+    1.4
+   ],
+   17
+  ],
+  "the healed door": [
+   [
+    -1.0,
+    10.8,
+    1.1
+   ],
+   [
+    2.1741465268600404,
+    15.992234515803359,
+    0.8
+   ],
+   24
+  ],
+  "the closed bedroom": [
+   [
+    2.500268505889047,
+    16.831069693173863,
+    1.1
+   ],
+   [
+    3.913463748348074,
+    20.466022128446046,
+    0.19999999999999996
+   ],
+   16
+  ]
+ },
+ "uses": [
+  {
+   "use": "sleep",
+   "at": [
+    3.41,
+    19.16,
+    -0.5
+   ],
+   "size": [
+    3.0,
+    3.0
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    3.977,
+    20.629,
+    -0.05,
+    -3.5124
+   ],
+   "extent": [
+    2.12,
+    0.95,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "box-spot",
+   "role": "store",
+   "position": [
+    5.257,
+    18.817,
+    -0.5,
+    1.2
+   ],
+   "extent": [
+    0.78,
+    0.52,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "table-spot",
+   "role": "store",
+   "position": [
+    1.63,
+    19.422,
+    -0.5,
+    -1.9416
+   ],
+   "extent": [
+    0.56,
+    0.56,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "fires": [],
+ "lights": [
+  {
+   "id": "caps-0",
+   "kind": "glow",
+   "at": [
+    -3.2,
+    9.8,
+    0.4
+   ],
+   "radius": 5.6,
+   "colour": [
+    0.44,
+    0.9,
+    0.74
+   ],
+   "strength": 0.9,
+   "shadow": false,
+   "why": "beds of glowing caps"
+  },
+  {
+   "id": "caps-1",
+   "kind": "glow",
+   "at": [
+    1.0,
+    7.2,
+    0.4
+   ],
+   "radius": 5.0,
+   "colour": [
+    0.44,
+    0.9,
+    0.74
+   ],
+   "strength": 0.7,
+   "shadow": false,
+   "why": "beds of glowing caps"
+  },
+  {
+   "id": "caps-2",
+   "kind": "glow",
+   "at": [
+    3.6,
+    11.6,
+    0.4
+   ],
+   "radius": 5.2,
+   "colour": [
+    0.44,
+    0.9,
+    0.74
+   ],
+   "strength": 0.8,
+   "shadow": false,
+   "why": "beds of glowing caps"
+  },
+  {
+   "id": "caps-3",
+   "kind": "glow",
+   "at": [
+    -1.4,
+    13.6,
+    0.4
+   ],
+   "radius": 5.6,
+   "colour": [
+    0.44,
+    0.9,
+    0.74
+   ],
+   "strength": 0.8,
+   "shadow": false,
+   "why": "beds of glowing caps"
+  },
+  {
+   "id": "closed",
+   "kind": "glow",
+   "at": [
+    2.288,
+    19.596,
+    0.3
+   ],
+   "radius": 4.2,
+   "colour": [
+    0.44,
+    0.9,
+    0.74
+   ],
+   "strength": 0.6,
+   "shadow": false,
+   "why": "caps that came through the floor"
+  },
+  {
+   "id": "way",
+   "kind": "daylight",
+   "at": [
+    0.0,
+    2.2,
+    1.9
+   ],
+   "radius": 4.0,
+   "colour": [
+    0.62,
+    0.8,
+    0.86
+   ],
+   "strength": 0.5,
+   "shadow": false,
+   "why": "the day at the way in"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "walls": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.12,
+   0.1,
+   0.07
+  ],
+  "down": [
+   0.07,
+   0.06,
+   0.04
+  ],
+  "sides": [
+   0.1,
+   0.08,
+   0.055
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-root-canopy/a0e156f6cb575fd0",
+   "key": "ARGRcnHallWay",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the way in, sawn open"
+  },
+  {
+   "id": "show-root-canopy/e1bc13f73f38dfff",
+   "key": "ARGRcnGillHall",
+   "pos": [
+    0.0,
+    10.4,
+    -0.5
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the white hall"
+  },
+  {
+   "id": "show-root-canopy/6ba997318b17ff15",
+   "key": "ARGRcnShutDoor",
+   "pos": [
+    2.1017,
+    15.8058,
+    -0.5
+   ],
+   "turn": -0.3708,
+   "scale": 1,
+   "what": "a doorway that had healed, sawn through"
+  },
+  {
+   "id": "show-root-canopy/1d071cdc8d7596e2",
+   "key": "ARGRcnClosedRoom",
+   "pos": [
+    3.4062,
+    19.1612,
+    -0.5
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the bedroom behind it"
+  }
+ ]
+}

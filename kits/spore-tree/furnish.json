@@ -1,0 +1,359 @@
+{
+ "about": "The furnishing set of this kit: see kits/root-and-sap/dress.py. $words are filled by the room; @word:n takes n of `loose`.",
+ "peoples": {
+  "chime-keeper boatmen": {
+   "look": {
+    "built": "white flesh, rope, reed mats",
+    "colours": [
+     "bone white",
+     "blue-green light",
+     "rust brown"
+    ],
+    "habits": [
+     "Saws and dust are always about.",
+     "Nothing stands against a wall that is not moved each month.",
+     "Caps are planted for lamps."
+    ]
+   },
+   "kinds": {
+    "sawn lodging": {
+     "kind": "inn",
+     "groups": [
+      "sleep",
+      "sleeper",
+      "eat",
+      "gatherer",
+      "crew",
+      "saws",
+      "stores"
+     ],
+     "amount": "some",
+     "goods": [
+      "for sale",
+      "kitchen",
+      "tools"
+     ]
+    },
+    "gill hall": {
+     "kind": "ring",
+     "groups": [
+      "caps",
+      "lost things"
+     ],
+     "amount": "few",
+     "goods": [
+      "stores"
+     ]
+    }
+   },
+   "groups": {
+    "sleep": [
+     {
+      "id": "bed",
+      "piece": "sleeping pallet",
+      "role": "bed",
+      "put": {
+       "fills": "$berth"
+      },
+      "why": [
+       "reed under a hide, aired on the rail each morning",
+       "worn to the shape of who sleeps here"
+      ],
+      "user": "$who",
+      "must": true
+     }
+    ],
+    "sleeper": [
+     {
+      "id": "box",
+      "piece": "small chest",
+      "role": "container",
+      "put": {
+       "fills": "$spot"
+      },
+      "why": "what is one's own, in reach of the bed",
+      "owner": "$who",
+      "contents": "household",
+      "lock": 0
+     }
+    ],
+    "eat": [
+     {
+      "id": "seat-a",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "$foot",
+       "side": "left",
+       "gap": 0.02
+      },
+      "why": "cut from the same root as the table",
+      "user": "$who"
+     },
+     {
+      "id": "seat-b",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "$foot",
+       "side": "right",
+       "gap": 0.02
+      },
+      "why": "the other stool, for whoever comes",
+      "user": "$who"
+     },
+     {
+      "id": "meal",
+      "role": "goods",
+      "put": {
+       "on": "$table"
+      },
+      "goods": "kitchen",
+      "items": [
+       "@kitchen:2",
+       "@food:3",
+       "@drink"
+      ],
+      "why": "a bowl, a ladle and what the river gave today",
+      "amount": "some",
+      "owner": "$who"
+     }
+    ],
+    "lamp": [
+     {
+      "id": "lamp",
+      "piece": "candle lantern",
+      "role": "light",
+      "put": {
+       "over": "$zone",
+       "where": "$where",
+       "foot": "$foot"
+      },
+      "why": "a small lamp where hands work"
+     }
+    ],
+    "stores": [
+     {
+      "id": "jar-a",
+      "piece": [
+       "tall jar",
+       "wide jar",
+       "murk jar"
+      ],
+      "role": "store",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "kept off the floor's damp by its own thick foot",
+      "user": "$who"
+     },
+     {
+      "id": "jar-b",
+      "piece": [
+       "lidded basket",
+       "deep basket",
+       "wide basket"
+      ],
+      "role": "store",
+      "put": {
+       "at": "jar-a",
+       "side": "$beside",
+       "gap": 0.06
+      },
+      "why": "what the jar will not hold",
+      "user": "$who"
+     }
+    ],
+    "gatherer": [
+     {
+      "id": "still",
+      "piece": "work table",
+      "role": "table",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "the damp has not got into this one yet",
+      "user": "$who",
+      "must": true
+     },
+     {
+      "id": "set",
+      "piece": "alchemy set",
+      "role": "station",
+      "put": {
+       "on": "still"
+      },
+      "why": "free to whoever sleeps here",
+      "user": "$who",
+      "must": true
+     },
+     {
+      "id": "herbs",
+      "piece": "narrow herb drying frame",
+      "role": "store",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$rack"
+      },
+      "why": "turned twice a day",
+      "user": "$who"
+     },
+     {
+      "id": "caught",
+      "role": "goods",
+      "put": {
+       "on": "herbs"
+      },
+      "goods": "for sale",
+      "items": [
+       "@herb:5"
+      ],
+      "why": "moss, nightshade and caps, the poisonous ones tied with red",
+      "amount": "full",
+      "owner": "$who"
+     }
+    ],
+    "crew": [
+     {
+      "id": "bench",
+      "piece": [
+       "back bench",
+       "saxhleel back bench"
+      ],
+      "role": "seat",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "boots off here",
+      "user": "$who"
+     },
+     {
+      "id": "crewgear",
+      "role": "goods",
+      "put": {
+       "hung": "$wall",
+       "in": "$zone",
+       "along": "$gear",
+       "height": 1.6
+      },
+      "goods": "tools",
+      "items": [
+       "@river:3"
+      ],
+      "why": "a shell horn, a lantern and an oar",
+      "amount": "some",
+      "owner": "$who",
+      "wide": 1.0
+     }
+    ],
+    "saws": [
+     {
+      "id": "board",
+      "piece": "joiner's tool board",
+      "role": "dressing",
+      "put": {
+       "hung": "$wall",
+       "in": "$zone",
+       "along": "$along",
+       "height": 1.55
+      },
+      "why": "the walls grow back a hand in a month, so the saws are never put away"
+     },
+     {
+      "id": "dust",
+      "piece": "sawdust on the floor",
+      "role": "dressing",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$dust"
+      },
+      "why": "white and damp, it smells of bread"
+     }
+    ],
+    "caps": [
+     {
+      "id": "caps",
+      "role": "goods",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "goods": "stores",
+      "items": [
+       "@cap:4"
+      ],
+      "why": "caps picked for sale, laid gills down",
+      "amount": "some",
+      "owner": "$who",
+      "wide": 1.3
+     }
+    ],
+    "lost things": [
+     {
+      "id": "lost",
+      "role": "goods",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "goods": "stores",
+      "items": [
+       "@lost:4"
+      ],
+      "why": [
+       "what the gatherers dropped when they ran: a dagger, a boot and a cup",
+       "a knife, a skull and some coins"
+      ],
+      "amount": "few",
+      "owner": "$who",
+      "wide": 1.4
+     }
+    ]
+   },
+   "loose": {
+    "herb": [
+     "nightshade",
+     "death bell",
+     "hanging moss",
+     "jungle bog beacon ing",
+     "jungle mucksponge ing",
+     "jungle stinkhorn ing",
+     "swamp fungal pod",
+     "jungle bloatspore ing",
+     "jungle hanging moss ing a",
+     "somnalius frond",
+     "jungle hackle lo ing",
+     "scaly pholiota bits"
+    ],
+    "cap": [
+     "mushroom",
+     "jungle stinkhorn ing",
+     "scaly pholiota bits",
+     "swamp fungal pod",
+     "jungle bloatspore ing"
+    ],
+    "river": [
+     "ripper eel egg",
+     "argonia mullet",
+     "mudcrab chitin",
+     "shell",
+     "oar",
+     "slaughterfish scales",
+     "bucket",
+     "lantern",
+     "turtle shell"
+    ]
+   }
+  }
+ }
+}
