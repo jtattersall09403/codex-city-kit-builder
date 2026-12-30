@@ -183,7 +183,7 @@ class Room(Pieces):
         for k, x, y, a, z in self.placed:
             i = hashlib.sha1(f"{self.name} {k} {x:.2f} {y:.2f} {z:.2f} {a:.2f}".encode()).hexdigest()[:16]
             s = slot.get(tuple(r3((x, y, z)))) if "Door" in k else None
-            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=[round(v*U, 3) for v in (x, y, z)], yaw=round(-a, 5), scale=1., section=f"{CITY}/{self.name}"))
+            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=r3((x, y, z)), yaw=round(-a, 5), scale=1., section=f"{CITY}/{self.name}"))
         return out
 
     def solids(self):
