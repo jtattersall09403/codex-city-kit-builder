@@ -20,8 +20,8 @@
 {"id":"xanmeer/6a5b6e32c50a5918","mesh":"ARGXanCounterC703","type":"STAT","slot":null,"position":[4.9,2.55,0.0],"yaw":4.71239,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/cfd98d4137c34dcb","mesh":"ARGXanShelfA464","type":"STAT","slot":null,"position":[6.694,4.6864,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/6a162ebc40802c1c","mesh":"ARGXanShelf432C","type":"STAT","slot":null,"position":[8.044,2.0864,0.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/CarverShop"},
-{"id":"xanmeer/5bd66e7db9411ba0","mesh":"ARGXanNewel7881","type":"STAT","slot":null,"position":[3.98,3.6864,0.0],"yaw":0.35,"scale":1.0,"section":"show-xanmeer/CarverShop"},
-{"id":"xanmeer/efd8c05147818b09","mesh":"ARGXanHead72B6","type":"STAT","slot":null,"position":[3.86,4.0064,0.62],"yaw":0.35,"scale":1.0,"section":"show-xanmeer/CarverShop"},
+{"id":"xanmeer/a8c8e1e335c40c0f","mesh":"ARGXanWorkpiece3219","type":"STAT","slot":null,"position":[3.95,3.7064,0.0],"yaw":0.45,"scale":1.0,"section":"show-xanmeer/CarverShop"},
+{"id":"xanmeer/c005bd6252f73699","mesh":"ARGXanGrit62D8","type":"STAT","slot":null,"position":[3.9,3.3364,0.0],"yaw":0.3,"scale":1.0,"section":"show-xanmeer/CarverShop"},
 {"id":"xanmeer/940e6e7430b5d46a","mesh":"ARGXanTumble0C70","type":"STAT","slot":null,"position":[1.15,3.9364,0.0],"yaw":0.2,"scale":1.0,"section":"show-xanmeer/CarverShop"},
-{"id":"xanmeer/61dabedd8eec09de","mesh":"ARGXanWorkpiece1899","type":"STAT","slot":null,"position":[0.62,3.0664,0.0],"yaw":1.2,"scale":1.0,"section":"show-xanmeer/CarverShop"},
-{"id":"xanmeer/4926545637cc0cb6","mesh":"ARGXanHearth3223","type":"STAT","slot":null,"position":[2.6,3.3364,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/CarverShop"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":9210,"draws":28,"placed":15,"models":15,"lights":3}}
+{"id":"xanmeer/84cb0eb42f56e08d","mesh":"ARGXanBlocks2721","type":"STAT","slot":null,"position":[0.66,2.9864,0.0],"yaw":1.45,"scale":1.0,"section":"show-xanmeer/CarverShop"},
+{"id":"xanmeer/4926545637cc0cb6","mesh":"ARGXanHearth3223","type":"STAT","slot":null,"position":[2.6,3.3364,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/CarverShop"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":9519,"draws":31,"placed":15,"models":15,"lights":3}}

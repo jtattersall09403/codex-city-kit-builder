@@ -63,22 +63,20 @@
   },
   {
    "id": "chair",
-   "piece": "stool",
+   "piece": "wicker armchair",
    "role": "seat",
    "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.27
+    "fills": "fire-seat"
    },
-   "why": "she sits where she hears the water",
+   "why": "she sits by the fire, where she hears the water",
    "must": true,
    "pose": [
-    3.169,
-    4.33,
-    0.0,
-    3.1416
+    5.75,
+    3.62,
+    -0.003,
+    3.2616
    ],
-   "form": "King of the Murkmire.esp:08EAD4"
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B23"
   },
   {
    "id": "table",
@@ -159,11 +157,11 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.6
+    "along": 0.635
    },
    "why": "water from the first fall of the year",
    "pose": [
-    6.708,
+    7.072,
     4.193,
     0.0,
     0.0
@@ -341,7 +339,11 @@
     "King of the Murkmire.esp:0B7A9B",
     "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
     "Skyrim.esm:0B9BE0",
-    "HearthFires.esm:00C1DE"
+    "HearthFires.esm:00C1DE",
+    "Skyrim.esm:0B9BD2",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "King of the Murkmire.esp:0B7A9B",
+    "_ResourcePack.esl:000118"
    ]
   },
   {
@@ -376,6 +378,9 @@
     "Skyrim.esm:0B9BE0",
     "King of the Murkmire.esp:19DFC9",
     "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:0F7AE8",
+    "King of the Murkmire.esp:0A3267",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
     "King of the Murkmire.esp:9849C7"
    ]
   },
@@ -394,7 +399,10 @@
     "Skyrim.esm:034D2C",
     "ArgonianLakeHouse.esl:000009",
     "Skyrim.esm:0319E4",
-    "Skyrim.esm:0B9BE0"
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0B9BCC",
+    "King of the Murkmire.esp:0A3268",
+    "Journey to Baan Malur.esp:0A91A4"
    ]
   },
   {
@@ -466,28 +474,12 @@
    },
    "why": "a reed mat, worn pale down the middle",
    "pose": [
-    7.5,
-    1.9,
+    8.5,
+    2.6,
     0.0,
     0.0
    ],
    "form": "Journey to Baan Malur.esp:230F44"
-  },
-  {
-   "id": "trade-mat",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "wait"
-   },
-   "why": "where people wait on their knees",
-   "pose": [
-    9.3,
-    2.9,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
   },
   {
    "id": "seat",
@@ -563,6 +555,113 @@
     0.0
    ],
    "form": "ware:HungBasket"
+  },
+  {
+   "id": "low-goods",
+   "role": "goods",
+   "put": {
+    "on": "low"
+   },
+   "goods": "kitchen",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "herbs, a mortar and bowls: what she was preparing when somebody came",
+   "items": [
+    "Journey to Baan Malur.esp:0A91A4",
+    "Skyrim.esm:034D2C",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0318FA",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Skyrim.esm:034D2D",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:080CB0"
+   ]
+  },
+  {
+   "id": "pots",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.52
+   },
+   "goods": "stores",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "seeds, sap and dried leaf, each in its crock",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "Skyrim.esm:0318FA",
+    "_ResourcePack.esl:00011A"
+   ],
+   "wide": 1.0,
+   "pose": [
+    5.462,
+    0.365,
+    0.0,
+    3.1416
+   ]
+  },
+  {
+   "id": "herb-1",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.33,
+     0.92
+    ]
+   },
+   "why": "for fevers",
+   "pose": [
+    3.741,
+    4.311,
+    2.001,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "herb-2",
+   "piece": "drying frost mirriam",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.43,
+     0.92
+    ]
+   },
+   "why": "for the lungs",
+   "pose": [
+    4.874,
+    4.311,
+    2.518,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "herb-3",
+   "piece": "drying elves ear",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.66,
+     0.28
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    7.482,
+    1.312,
+    2.001,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
   }
  ],
  "left_free": [

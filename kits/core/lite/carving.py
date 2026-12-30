@@ -133,7 +133,7 @@ def surface(p):
     """The thinned skin of a solid: corners and triangles."""
     import fast_simplification as fs
     from skimage.measure import marching_cubes
-    lo, hi = np.asarray(p.lo, float), np.asarray(p.hi, float); h = p.grid or float((hi-lo).max())/190; ax = [np.arange(a-2*h, b+2.5*h, h, dtype='f4') for a, b in zip(lo, hi)]
+    lo, hi = np.asarray(p.lo, float), np.asarray(p.hi, float); h = p.grid or float((hi-lo).max())/190; ax = [np.arange(a-2.37*h, b+2.5*h, h, dtype='f4') for a, b in zip(lo, hi)]
     C = [a[::4] for a in ax]; c = np.stack(np.meshgrid(*C, indexing='ij'), -1).reshape(-1, 3); far = many(p.solid, c).reshape([len(a) for a in C]); i = [np.minimum((np.arange(len(a))+2)//4, len(b)-1) for a, b in zip(ax, C)]; F = far[np.ix_(*i)].astype('f4'); j = np.nonzero(np.abs(F) < 7*h); F[j] = many(p.solid, np.stack([a[q] for a, q in zip(ax, j)], -1))       # looked at closely only beside the skin
     X = np.meshgrid(*ax, indexing='ij', sparse=True); F = np.maximum(F, np.maximum.reduce([np.broadcast_to(np.maximum(lo[i]-X[i], X[i]-hi[i]), F.shape) for i in range(3)])).astype('f4'); V, T, *_ = marching_cubes(F, 0, spacing=(h,)*3); V = V+[a[0] for a in ax]
     from scipy.ndimage import map_coordinates
@@ -142,19 +142,27 @@ def surface(p):
     n, own = connected_components(coo_matrix((np.ones(len(T)*2), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), shape=(len(V),)*2), directed=False); big = np.bincount(own[T[:, 0]]).argmax(); T = T[own[T[:, 0]] == big]; use, T = np.unique(T, return_inverse=True); V = V[use]; T = T.reshape(-1, 3)
     c = V[T].mean(1); g = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); g /= np.maximum(np.linalg.norm(g, axis=1), 1e-12)[:, None]; q = ((c+g*h*.6-[a[0] for a in ax])/h).T
     if np.mean(map_coordinates(F, q, order=1, mode='nearest')) < 0: T = T[:, ::-1]
-    for agg in (3, 5, 7, 8, 9):
-        if len(T) > p.tris*1.08: V, T = fs.simplify(np.asarray(V, 'f4'), np.asarray(T, 'i4'), target_count=int(p.tris), agg=agg)
+    if len(T) > p.tris*12: V, T = fs.simplify(V.astype('f4'), T.astype('i4'), target_count=int(p.tris*12), agg=2)      # the easy part fast, and what costs shape by Blender's own hand
+    if len(T) > p.tris: V, T = _thin(np.asarray(V, float), T, p.tris)
     V = np.asarray(V, float)
     if p.open_ == 'foot': T = T[V[T][..., 2].max(1) > lo[2]+1.2*h]
     if p.open_ == 'back': T = T[V[T][..., 1].min(1) < hi[1]-1.2*h]
     return V, T
 
 
+def _thin(V, T, n):
+    import bpy
+    bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new('t'); me.from_pydata(V.tolist(), [], T.tolist()); o = bpy.data.objects.new('t', me); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.objects.active = o; d = o.modifiers.new('d', 'DECIMATE'); d.ratio = n/len(T); d.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d'); me = o.data; V = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', V); t = np.empty(len(me.polygons)*3, 'i4'); me.polygons.foreach_get('vertices', t); return V.reshape(-1, 3).astype(float), t.reshape(-1, 3)
+
+
 def unwrap(V, T, cell, angle=66):
     """Its places on the sheet, laid out by Blender inside `cell`: (n, 3, 2), v up."""
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new('c'); me.from_pydata(V.tolist(), [], T.tolist()); o = bpy.data.objects.new('c', me); bpy.context.scene.collection.objects.link(o); o.select_set(True); bpy.context.view_layer.objects.active = o; me.uv_layers.new(name='u')
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=.004, area_weight=.4); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(margin=.004); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=.004, area_weight=.4); bpy.ops.uv.average_islands_scale()
+    if abs(cell[3]/cell[2]-1) > .01:              # a cell that is not square: squashed first, so that its texels come out square
+        bpy.ops.object.mode_set(mode='OBJECT'); U = np.empty(len(me.loops)*2, 'f4'); me.uv_layers[0].data.foreach_get('uv', U); U[::2] *= cell[3]/cell[2]; me.uv_layers[0].data.foreach_set('uv', U); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(margin=.004, rotate=abs(cell[3]/cell[2]-1) < .01); bpy.ops.object.mode_set(mode='OBJECT')
     U = np.empty(len(me.loops)*2, 'f4'); me.uv_layers[0].data.foreach_get('uv', U); U = U.reshape(-1, 3, 2).astype(float); vi = np.empty(len(me.loops), 'i4'); me.loops.foreach_get('vertex_index', vi); vi = vi.reshape(-1, 3); x, y, w, h = cell; m = .004; return vi, np.stack([x+m+U[..., 0]*(w-2*m), y+m+U[..., 1]*(h-2*m)], -1)
 
 

@@ -139,14 +139,14 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.92
+    "along": 0.17
    },
    "why": "flour from Soulrest",
    "owner": "the quarry family",
    "contents": "food",
    "lock": 0,
    "pose": [
-    0.367,
+    0.365,
     1.928,
     0.0,
     1.5708
@@ -180,14 +180,14 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.12
+    "along": 0.95
    },
    "why": "washing",
    "pose": [
-    0.228,
-    0.407,
+    0.262,
+    5.332,
     0.0,
-    1.5708
+    1.6842
    ],
    "form": "King of the Murkmire.esp:08EADD"
   },
@@ -196,16 +196,16 @@
    "piece": "short firewood",
    "role": "store",
    "put": {
-    "against": "n",
+    "against": "s",
     "in": "zone:A",
-    "along": 0.06
+    "along": 0.1
    },
    "why": "kept dry for the ledge fire",
    "pose": [
-    0.847,
-    5.624,
+    7.958,
+    0.237,
     0.0,
-    0.0
+    3.1416
    ],
    "form": "ware:SplitLogsShort"
   },
@@ -230,7 +230,7 @@
    "wide": 1.0,
    "pose": [
     7.7,
-    5.476,
+    5.436,
     0.0,
     0.0
    ]
@@ -475,10 +475,10 @@
    },
    "why": "from the old quarter of Soulrest",
    "pose": [
-    0.259,
-    1.52,
+    0.106,
+    1.419,
     1.149,
-    1.5708
+    1.6259
    ],
    "form": "ware:WallCloth"
   },
@@ -562,10 +562,10 @@
    },
    "why": "work clothes, white with dust",
    "pose": [
-    0.246,
-    2.57,
+    0.222,
+    2.636,
     1.165,
-    1.6289
+    1.5708
    ],
    "form": "ware:CloakRail"
   },
@@ -599,7 +599,7 @@
    },
    "why": "hammers and picks for sale",
    "pose": [
-    3.029,
+    3.028,
     5.626,
     1.442,
     0.0
@@ -618,7 +618,7 @@
    },
    "why": "line for the sledges",
    "pose": [
-    6.218,
+    6.199,
     5.663,
     1.549,
     0.0
@@ -631,7 +631,7 @@
    "put": {
     "hung": "w",
     "in": "zone:A",
-    "along": 0.62,
+    "along": 0.86,
     "height": 1.7
    },
    "goods": "kitchen",
@@ -643,8 +643,8 @@
    ],
    "wide": 0.8,
    "pose": [
-    0.147,
-    3.53,
+    0.151,
+    4.738,
     1.35,
     1.5708
    ]

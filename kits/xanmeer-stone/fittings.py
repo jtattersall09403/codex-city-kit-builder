@@ -93,6 +93,32 @@ def workpiece(L=.78, seed=1):
     m.solid((0, 0, .45), (.80, 1.0, .90)); return m
 
 
+def low_table(L=1.3, w=.62, h=.42, seed=1):
+    """A table to kneel at: two thick planks, dark with use, on trestles of squared wood pegged through."""
+    m = Mesh(); R = random.Random(f'low{L}{seed}')
+    for i in (-1, 1): craft.member(m, (-L/2, i*w*.252, h-.035), (L/2+.01*i, i*w*.252, h-.035), w*.49, .07, look.WOOD, 'board1' if i > 0 else 'board2', arris=.012, seed=seed+i, col=.82)
+    for s in (-1, 1):
+        x = s*L*.36; craft.member(m, (x, -w*.46, h-.105), (x, w*.46, h-.105), .085, .07, look.WOOD, 'beam0', seed=seed+3, col=.72)
+        for g in (-1, 1): craft.member(m, (x+s*.045, g*w*.40, 0), (x, g*w*.33, h-.07), .085, .085, look.WOOD, 'beam0', seed=seed+5+g, col=.75); craft.pin(m, (x, g*w*.33, h-.02), (x, g*w*.33, h+.006), .014, look.WOOD, 'beam0')
+        craft.member(m, (x+s*.03, -w*.38, .13), (x+s*.03, w*.38, .13), .05, .06, look.WOOD, 'beam0', seed=seed+9, col=.7)
+    m.solid((0, 0, h/2), (L, w, h)); m.top = h; return m
+
+
+def drying_line(L=2.6, drop=.16, n=7, seed=1):
+    """A cord under a roof beam with small nets, gourds and feathers tied to it for keeping: it runs along x, its ends at z 0. What a hand would take (herbs, fish) hangs beside it as rows."""
+    m = Mesh(); R = random.Random(f'line{L}{seed}'); z = lambda x: -drop*(1-(2*x/L)**2); craft.rope(m, [(x, 0, z(x)) for x in np.linspace(-L/2, L/2, 11)], .010, look.REED, tail=False); [block(m, (s*L/2, 0, -.03), (.05, .07, .06), None, .01, '', 'XanWood', .8, R) for s in (-1, 1)]
+    for i in range(n):
+        x = L*((i+.5)/n-.5)+R.uniform(-.05, .05); q = z(x); d = R.uniform(.08, .20); craft.rope(m, [(x, 0, q), (x, 0, q-d)], .005, look.REED, sides=4, tail=False); q -= d; k = i % 3
+        if k == 0:                       # a gourd in a net
+            r = R.uniform(.055, .085); m.lathe('XanGoods', (x, 0, q-2.5*r), [(.003, 0), (r*.8, r*.25), (r, r*.9), (r*.55, r*1.75), (r*.28, r*2.2), (r*.20, r*2.55)], 9, [.55, .7, .9, .95, .8, .6], wraps=1); [craft.rope(m, [(x+r*1.03*math.cos(a+j*.5)*v, r*1.03*math.sin(a+j*.5)*v, q-2.5*r+zz*r) for j, (zz, v) in enumerate(((0., .15), (.9, 1.), (1.75, .60), (2.5, .22)))], .0045, look.REED, sides=4, tail=False) for a in np.linspace(0, math.tau, 6)[:-1]]
+        elif k == 1:                     # tail feathers bound with thread
+            for j in range(3): a = (j-1)*.22+R.uniform(-.06, .06); l_ = R.uniform(.24, .36); c, s = math.sin(a), -math.cos(a); w = .024; P = [(x, 0, q), (x+c*l_*.4-w, .004*j, q+s*l_*.4), (x+c*l_, .004*j, q+s*l_), (x+c*l_*.4+w, .004*j, q+s*l_*.4)]; [m.quad('XanFibre' if False else 'XanMetal', *(P if f else P[::-1]), [(.1, .62), (.12, .66), (.1, .72), (.08, .66)], (.55, .75, .62) if j != 1 else (.9, .55, .35)) for f in (0, 1)]
+            craft.turns(m, (x, 0, q-.02), (0, 0, 1), .022, .022, 4, .004, look.REED, 'rope', up=(1, 0, 0))
+        else:                            # a small bag of matting
+            m.lathe('XanFibre', (x, 0, q-.21), [(.004, 0), (.055, .02), (.075, .08), (.05, .15), (.018, .19), (.03, .22)], 8, [.6, .75, .95, .9, .7, .95], wraps=1)
+    return m
+
+
 def shelf(L=1.8, boards=3, d=.44, gap=.46, foot=.52, seed=1):
     """Stone shelves on corbels, on a wall at y 0. The lowest is `foot` over the floor and `gap` clear under the next."""
     m = Mesh(); R = random.Random(f'shelves{L}{boards}{seed}')
@@ -122,4 +148,4 @@ def oil_lamp(r=.085, seed=1):
     m = Mesh(); R = random.Random(f'lamp{seed}'); block(m, (0, .01, 0), (r*4.2, r*3.4, .10), None, .02, 'd', R=R, rough=.10, tone=.9); m.lathe(SLAB, (0, 0, .085), [(r*1.35, 0), (r*1.42, .02), (r*1.30, .034), (r*1.12, .035), (r*.80, .012), (.004, .008)], 12, [.8, .95, 1.05, .8, .4, .3], wraps=1); block(m, (0, -r*1.45, .095), (.06, .09, .026), None, .006, '', R=R); m.solid((0, 0, .06), (r*4.2, r*3.4, .12)); m.fire = ('candle', (0, -r*.95, .12), .05); return m
 
 
-PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch)}
+PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch, low_table, drying_line)}

@@ -63,24 +63,6 @@
    "form": "ArgoniaOwn.esp:0F70EF"
   },
   {
-   "id": "block",
-   "piece": "half-carved block",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.34
-   },
-   "why": "the next head, only its snout begun",
-   "pose": [
-    2.825,
-    4.325,
-    0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70B4"
-  },
-  {
    "id": "rail",
    "piece": "rope coils on a rail",
    "role": "dressing",
@@ -417,7 +399,7 @@
    },
    "why": "straw to pack a head in",
    "pose": [
-    3.263,
+    3.085,
     4.32,
     0.0,
     0.0
@@ -582,24 +564,6 @@
     1.5708
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
-  },
-  {
-   "id": "chips",
-   "piece": "heap of offcuts",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.55
-   },
-   "why": "chips of the head on the block",
-   "pose": [
-    4.645,
-    4.404,
-    0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70D7"
   }
  ],
  "left_free": [

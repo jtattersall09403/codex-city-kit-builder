@@ -124,13 +124,13 @@ def hall():
     P.door('hall-in2', (HW/2, 0, 0), math.pi, 'out to the pit')
     # the largest sits at the far wall; the rest lie as they fell, with slabs laid over them for a way across
     P.put(carved.idol, (HW/2, HD-1.7, .28), 0., h=5.4, pose='bowl'); P.put(outside.paving, (HW/2-1.8, HD-3.6, .28), 0., w=3.6, d=3.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-3.9, 0), 0., L=3.6, h=.28, w=.4, seed=2)
-    for x, y, z, a, h_, p, l, r_ in ((2.0, 5.0, -.75, 1.9, 4.2, 'knees', 1.45, .0), (9.8, 5.6, -.70, -2.3, 4.0, 'broken', 1.35, .1), (4.6, 7.9, .15, 2.9, 4.2, 'bowl', -1.70, .1), (8.6, 8.6, .10, 3.5, 3.8, 'knees', -1.68, -.1), (1.9, 9.6, -.5, -.8, 3.8, 'broken', .9, .3)): thrown(P, (x, y, z), a, h=h_, pose=p, lean=l, roll=r_)
+    for x, y, a, h_, p, l, r_ in ((1.95, 7.3, 1.90, 4.3, 'bowl', .10, -1.47), (10.85, 7.6, -1.92, 4.3, 'knees', .08, 1.50), (4.55, 11.1, 3.02, 4.1, 'knees', -1.50, .06), (8.75, 10.9, 3.35, 3.9, 'bowl', -1.46, -.10), (1.45, 10.35, 1.0, 3.7, 'broken', .24, .10)): thrown(P, (x, y, 0), a, h=h_, pose=p, lean=l, roll=r_)      # two on their sides with their faces to the way, two on their backs, one that broke as it stood
     for x, y, n, q in ((6.4, 6.4, 14, 1), (2.6, 7.4, 10, 2), (10.8, 8.0, 10, 3), (7.0, 9.6, 8, 4)): P.put(ruins.tumble, (x, y, 0), q, n=n, w=4.2, d=3.2, seed=q, big=1.1)
     way = [(6.4, 3.0, 0.), (6.2, 5.0, .85), (6.5, 7.0, 1.05), (6.3, 9.0, .8), (6.4, 10.7, 0.)]
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(g.integers(0, 9)))
-    for x, y, z, a, l_, q in ((4.35, 3.7, 0, -.5, 1.4, 3), (8.05, 4.35, 0, .45, 1.35, 4)): fallen_head(P, (x, y, z), a, l_, q)      # heads that broke off, with their faces to the door
+    for x, y, z, a, l_, q in ((11.2, 2.9, 0, -.9, 1.35, 3),): fallen_head(P, (x, y, z), a, l_, q)      # heads that broke off, with their faces to the door
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): P.put(ruins.tumble, (x, y, 0), q*.9, n=n_, w=1.7, d=1.2, seed=q, big=.28)      # chips and grit
     for x, y, w_, d_, q in ((4.6, 2.2, 3.4, 2.6, 1), (8.4, 2.4, 3.4, 2.4, 2), (2.4, 3.6, 2.6, 2.2, 3), (10.8, 2.6, 2.8, 2.6, 4), (6.4, 11.4, 3.6, 2.2, 5)): P.put(ruins.grit, (x, y, 0), q*.6, w=w_, d=d_, n=90, seed=q)
     for x, y, q in ((HW/2-.95, 3.02*U, 5), (HW/2-.2, 3.02*U, 6), (HW/2-.6, 4.98*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=.9, drop=2.1, n=5, seed=q)
@@ -146,7 +146,7 @@ def hall():
     P.spots = [dict(id='thief-1', kind='person', at=[3.0, 1.8, 0], **{'for': 'a thief sawing at a face'}), dict(id='leader', kind='person', at=[HW-2.4, HD-2.2, 0], **{'for': 'the leader of the thieves'})]
     P.info = dict(title='The hall under the pit', about='The old Argonians threw their gods in here from above until the hall was half full, and closed it. The way across is over the backs of the fallen. Thieves have come to saw the faces off.', kind='temple', by='the Argonians before the Duskfall', holder='nobody', who='nobody', dark='between the fallen', gives=[dict(kind='treasure', what='the offering chest at the feet of the largest god', new=True, at=['chest']), dict(kind='treasure', what='jade and gold in the niches', new=True, at=['niche-1'])])
     P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.2], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
-    P.views = {'the thieves at work': ((5.6, .8, 1.65), (10.6, 3.6, .9), 16), 'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
+    P.views = {'the thieves at work': ((5.6, .8, 1.65), (10.6, 3.6, .9), 16), 'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((6.5, 9.4, 2.5), (HW/2, HD-1.6, 2.6), 17), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
     return P
 
 

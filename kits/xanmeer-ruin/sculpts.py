@@ -90,7 +90,7 @@ class God:
         kl = on['kilt']; out += np.where(kl & (n[:, 1] < -.6) & (np.abs(P[..., 0]) < .19), .012*np.sign(np.sin(P[..., 0]*np.pi*2/.10))*np.sign(np.sin(z*np.pi*2/.20)), 0)+np.where(kl & (z > 1.13), .010*np.sign(np.sin(np.arctan2(P[..., 0], P[..., 1])*22)), 0)
         r = np.zeros(len(P), 'f4')
         for q in self.R: r = np.maximum(r, q(P, n))
-        out += r*(on['seat'] | on['crown']); seam = np.minimum(np.abs(z-1.335-.02*np.sign(P[..., 0])), np.minimum(np.abs(z-2.44), np.where(z < 1.335, np.abs(P[..., 0]-.30), np.where(z < 2.44, np.abs(P[..., 0]+.36), 1.)))); out -= .016*(1-ease(seam, .002, .013))*(~h)
+        out += r*(on['seat'] | on['crown']); seam = np.minimum(np.abs(z-1.335-.02*np.sign(P[..., 0])), np.minimum(np.abs(z-2.44), np.where(z < 1.335, np.abs(P[..., 0]-.30), np.where(z < 2.44, np.abs(P[..., 0]+.36), 1.)))); out -= .016*(1-ease(seam, .002, .013))*(s | cl)
         return out+cracks(P)+.0030*FINE(P)+.0014*FINE(P*3.1)
 
 
@@ -237,18 +237,18 @@ def torn(L=7.3152, h=2.44, seed=1):
     """What a tier is filled with, where its face has come away: stones of all sizes in earth, bitten back to a hollow. x from 0 to L, the face's foot at y 0."""
     from scipy.spatial import cKDTree
     r = np.random.default_rng(seed); def_ = np.array([1, 1, 1.45]); Q, S = [], []
-    for sz, n in ((.52, 420), (.30, 1500), (.17, 5200)): Q.append(r.uniform((-.3, -.6, -.3), (L+.3, 3.3, h+.3), (n, 3))); S.append(np.full(n, sz))
+    for sz, n in ((.80, 130), (.42, 420), (.20, 2600), (.11, 9000)): Q.append(r.uniform((-.3, -.6, -.3), (L+.3, 3.3, h+.3), (n, 3))); S.append(np.full(n, sz))
     Q, S = np.concatenate(Q), np.concatenate(S); t = cKDTree(Q*def_); keep = np.ones(len(Q), bool)
     for i in range(len(Q)):
         if keep[i]: j = np.array(t.query_ball_point(Q[i]*def_, S[i]*.62)); keep[j[j > i]] = False
-    Q, S = Q[keep], S[keep]; t = cKDTree(Q*def_); own = r.uniform(-1, 1, len(Q)); tone = r.uniform(.62, 1.18, len(Q)); kind = r.uniform(size=len(Q))
+    Q, S = Q[keep], S[keep]; t = cKDTree(Q*def_); own = r.uniform(-1, 1, len(Q))**3*1.5; tone = r.uniform(.62, 1.18, len(Q)); kind = r.uniform(size=len(Q))
     def base(P):
         x, y, z = P[..., 0], P[..., 1], P[..., 2]; w = np.clip(1-((x-L/2)/(L*.47))**2, 0, 1); lip = np.clip(z/h, 0, 1); back = .02+2.05*w**.6*(.16+.90*lip**.7)+.16*BIG(P*1.1); wall = (back-y)*.75; top = z-(h-.04-.55*w*(1+.5*BIG(P*.8+3))*ease(-(y-2.2), 0, 1.2)); heap = egg(P, (L*.5, .75, -.10), (L*.34, 1.30, .80)); return join(np.maximum(wall, top), heap+.10*MID(P*.5), k=.3)
-    def cells(P): d, i = t.query(P*def_, k=2); return np.clip((d[..., 1]-d[..., 0])/S[i[..., 0]]*1.6, 0, 1), i[..., 0]
-    def solid(P): c, i = cells(P); return base(P)-(.13*(1-(1-c)**2.2)*(S[i]*1.9+.25)+.125*own[i]*ease(c, 0, .35))+.03
+    def cells(P): d, i = t.query(P*def_+.05*np.stack([MID(P*.9), MID(P*.9+5), MID(P*.9+9)], -1), k=2); return np.clip((d[..., 1]-d[..., 0])/S[i[..., 0]]*1.6, 0, 1), i[..., 0]
+    def solid(P): c, i = cells(P); return base(P)-(.13*(1-(1-c)**2.2)*(S[i]*1.7+.12)+.17*own[i]*np.minimum(S[i]*2.5, 1)*ease(c, 0, .35))+.03
     def fine(P, q): c, i = cells(P); q['i'], q['c'] = i, c; return -.030*(1-ease(c, 0, .16))+.010*MID(P*1.6)+.006*FINE(P*.7)+.0035*FINE(P*1.6)+cracks(P*.8, .03, .014)
-    def colour(P, q): c, i = cells(P); s = ease(q['shade'], .05, .95); e = 1-ease(c, .05, .22); st = np.where((kind[i] < .62)[:, None], STONE*1.02, np.array([.20, .165, .115], 'f4'))*(tone[i]*(.30+.85*s)*(1+.16*MID(P)+.16*FINE(P)))[:, None]; ea = np.array([.105, .078, .046], 'f4')*(.4+.8*s*(1+.3*FINE(P)))[:, None]; c_ = st*(1-e[:, None])+ea*e[:, None]; m = ease(MID(P*.8+2)*.6+.8*q['up']-.35+.3*BIG(P), .35, .75)[:, None]; return c_*(1-m)+MOSS*(.45+.9*s[:, None])*m
-    return cv.Piece('torn', solid, (0, -1.35, 0), (L, 2.6, h), tris=5200, fine=fine, colour=colour, open_='foot', grid=.036)
+    def colour(P, q): c, i = cells(P); s = ease(q['shade'], .05, .95); e = 1-ease(c+.25*MID(P*1.3), .05, .30); st = np.where(((kind[i] < .5) | (S[i] > .3))[:, None], STONE*.86, np.array([.150, .122, .084], 'f4'))*(tone[i]*(.22+.88*s)*(1+.16*MID(P)+.16*FINE(P)))[:, None]; ea = np.array([.105, .078, .046], 'f4')*(.4+.8*s*(1+.3*FINE(P)))[:, None]; c_ = st*(1-e[:, None])+ea*e[:, None]; m = ease(MID(P*.8+2)*.6+.8*q['up']-.35+.3*BIG(P), .35, .75)[:, None]; return c_*(1-m)+MOSS*(.45+.9*s[:, None])*m
+    return cv.Piece('torn', solid, (0, -1.35, 0), (L, 2.6, h), tris=6000, fine=fine, colour=colour, open_='foot', grid=.036)
 
 
 def quarter(p, x, y, w=.5, h=.5): p.cell = (x, y, w, h); return p

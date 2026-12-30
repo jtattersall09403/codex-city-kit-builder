@@ -160,6 +160,7 @@ def pyramid(P, sizes, z0, h=2.44, who='old', state='worn', broken=(), at=(0, 0),
                 elif fell: P.put(ruins.breach, p, a, L=round(r*U, 4), h=h, who=who, seed=1+(i+s) % 3)
                 else: P.put(outside.tier, p, a, L=round(r*U, 4), h=h, who=who, state=state, band=mark, seed=1+(i+s+t) % 2)
                 if deep: o = 1.75/U if fell else .18; P.put(outside.paving, (*X(x, -half+o), z+h-.02), a, w=round(r*U, 4), d=round((deep+.12-o)*U, 4), seed=1+i % 2)
+                if deep and not fell: P.put(outside.paving, (*X(x, -half+.03), z+h-.10), a, w=round(r*U, 4), d=.9, seed=2)      # under the joint of coping and floor
                 x += r
             if deep: P.put(outside.paving, (*X(n/2-1, -half+.18), z+h-.02), a, w=round(.86*U, 4), d=round((deep+.12-.18)*U, 4), seed=3); P.put(outside.paving, (*X(-n/2+.14, -half+.18), z+h-.022), a, w=round(.86*U, 4), d=round((deep-.06)*U, 4), seed=4)
     if top: w, d = sizes[-1]; P.put(outside.paving, (at[0]-(w/2-.18)*U, at[1]-(d/2-.18)*U, z0+len(sizes)*h-.02), 0., w=round((w-.36)*U, 4), d=round((d-.36)*U, 4))

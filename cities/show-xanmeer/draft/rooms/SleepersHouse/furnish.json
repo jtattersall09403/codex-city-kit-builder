@@ -245,22 +245,28 @@
   },
   {
    "id": "pegs",
-   "piece": "cloak pegs",
-   "role": "dressing",
+   "role": "goods",
    "put": {
     "hung": "s",
     "in": "zone:A",
     "along": 0.44,
     "height": 1.7
    },
-   "why": "three wet cloaks",
-   "pose": [
-    6.044,
-    0.222,
-    1.115,
-    3.1416
+   "goods": "clothes",
+   "owner": "the quarrymen",
+   "amount": "some",
+   "why": "two wet cloaks",
+   "items": [
+    "Skyrim.esm:10CFE4",
+    "Skyrim.esm:10CFEA"
    ],
-   "form": "ware:CloakRail"
+   "wide": 1.1,
+   "pose": [
+    6.03,
+    0.181,
+    1.35,
+    3.1416
+   ]
   },
   {
    "id": "basket-2",
@@ -615,22 +621,27 @@
   },
   {
    "id": "pegs-n",
-   "piece": "cloak pegs",
-   "role": "dressing",
+   "role": "goods",
    "put": {
     "hung": "n",
     "in": "zone:A",
     "along": 0.28,
     "height": 1.75
    },
-   "why": "work clothes",
-   "pose": [
-    3.309,
-    4.482,
-    1.165,
-    0.0
+   "goods": "clothes",
+   "owner": "the quarrymen",
+   "amount": "some",
+   "why": "a pelt that one of them means to sell",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:44001F"
    ],
-   "form": "ware:CloakRail"
+   "wide": 0.9,
+   "pose": [
+    3.274,
+    4.522,
+    1.4,
+    0.0
+   ]
   },
   {
    "id": "ropes-n",
