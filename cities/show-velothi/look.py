@@ -1,6 +1,7 @@
-"""python cities/show-velothi/look.py OUT SCENE [out|ROOM ...] [--views a,b]     The scene's own views, by its own hour and lamps. SIZE=960x540 SPP=16.
+"""python cities/show-velothi/look.py OUT SCENE [out|ROOM ...] [--review GROUP] [--views a,b]     The scene's own views, by its own hour and lamps. SIZE=960x540 SPP=16.
 
 A view is written in the scene (site.views and room.views): name: (eye, aim, lens)."""
+import json
 import math
 import os
 import sys
@@ -103,8 +104,51 @@ RED = (1., .30, .14)
 
 def stand_ins(st, folder, at=np.zeros(3)):
     """The held furniture and loose things as our own plain models of their kind at their true size (props.py)."""
-    import props
-    props.draw(st, folder, at)
+    from types import SimpleNamespace
+    explorer = str(place.ROOT/"viewer"/"explorer")
+    if explorer not in sys.path:
+        sys.path.insert(0, explorer)
+    import pack
+
+    space = pack.Space(folder.name)
+    city = SimpleNamespace(refs=[], files=[], wrong=[])
+    shop = pack.props.Shop("dun")
+    pack.furnish(city, shop, space, folder, pack.load(folder/"room.json"), pack.turn(0, at), True)
+    if city.wrong:
+        raise ValueError(city.wrong)
+    paint = pack.props.paint
+    sheets = {name.lower(): name for name in paint.MAKES.values()}
+    # These props only belong in the drawing. Resolve their sheets from
+    # the dressing kit's own work folder and leave our export intact.
+    if not isinstance(st.maps, PreviewMaps):
+        st.maps = PreviewMaps(st.maps, paint.OUT)
+    if not (paint.OUT/(paint.MAKES["dun"]+".png")).exists():
+        paint.OUT.mkdir(parents=True, exist_ok=True)
+        paint.one("dun")
+    for i, (_, shapes, transform) in enumerate(space.parts):
+        for j, g in enumerate(shapes):
+            name = f"preview-{folder.name}-{i}-{j}"
+            sheet = g["sheet"].split("\\")[-1]
+            mat = sheets.get(sheet.lower(), sheet)
+            st.skins[mat] = (2., (.43, .31, .21), 35, .3)
+            pos = pack.move(transform, g["P"])
+            normals = g["N"] @ np.linalg.inv(transform[:3, :3])
+            normals /= np.maximum(1e-8, np.linalg.norm(normals, axis=1)[:, None])
+            uv = g["UV"]*[1, -1]+[0, 1]
+            idx = g["I"]
+            st.piece(name, {mat: (pos[idx], uv[idx], g["C"][idx], normals[idx])})
+            st.place(name)
+
+
+class PreviewMaps:
+    """Both renderers resolve the same sheets, even after the scene is built."""
+    def __init__(self, stone, dressing):
+        self.stone = stone
+        self.dressing = dressing
+
+    def __truediv__(self, filename):
+        path = self.stone/filename
+        return path if path.exists() else self.dressing/filename
 
 
 def outside(site, out, want, size, spp):
@@ -196,9 +240,11 @@ def inside(room, out, want, size, spp):
         st.piece(k, m.merged())
     for k, x, y, t, z in room.refs:
         st.place(k, (x, y, z), t)
-    for w in room.waters:
+    if room.water is not None:
         m = Mesh()
-        x0, y0, x1, y1, z = w["box"]
+        x0, y0 = np.min([q["lo"][:2] for q in room.zones], axis=0)
+        x1, y1 = np.max([q["hi"][:2] for q in room.zones], axis=0)
+        z = room.water
         m.quad("water", (x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))
         st.piece("w", m.merged())
         st.place("w")
@@ -221,9 +267,25 @@ def inside(room, out, want, size, spp):
 
 def main(argv):
     out, scene, *rest = argv
-    want = rest[rest.index("--views")+1].split(",") if "--views" in rest else None
-    rest = rest[:rest.index("--views")] if want else rest
+    def option(flag):
+        if flag in rest:
+            i = rest.index(flag)
+            value = rest[i+1]
+            del rest[i:i+2]
+            return value
+
+    names = option("--views")
+    want = names.split(",") if names else None
+    group = option("--review")
     place.load(scene)
+    if group:
+        # Review eyes and targets are local to the building or site.
+        rooms = {r.name: r for r in place.ROOMS}
+        for name, room, eye, aim, lens in json.loads((HERE/"review.json").read_text())[group]:
+            target = rooms.get(room) if room else place.SITES[0]
+            if target is None:
+                raise ValueError(f"{room} in {group} does not belong to {scene}")
+            target.views[name] = (eye, aim, lens)
     Path(out).mkdir(parents=True, exist_ok=True)
     size, spp = tuple(int(v) for v in os.environ.get("SIZE", "960x540").split("x")), int(os.environ.get("SPP", "16"))
     for k in rest or ["out"]:

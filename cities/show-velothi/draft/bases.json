@@ -551,16 +551,28 @@
    8
   ]
  },
- "ARGVsTowerSeam0": {
-  "model": "Argonia\\Velothi\\ARGVsTowerSeam0.nif",
+ "ARGVsTowerLock000": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock000.nif",
   "sig": "STAT",
   "obnd": [
-   -40,
-   -30,
-   -35,
-   49,
-   10,
-   26
+   -43,
+   -7,
+   -16,
+   43,
+   4,
+   3
+  ]
+ },
+ "ARGVsTowerLock001": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock001.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -13,
+   -27,
+   47,
+   5,
+   4
   ]
  },
  "ARGVsTowerSeam1": {
@@ -587,6 +599,54 @@
    28
   ]
  },
+ "ARGVsTowerLock330": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock330.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -23,
+   -101,
+   49,
+   9,
+   7
+  ]
+ },
+ "ARGVsTowerLock331": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock331.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -21,
+   -170,
+   50,
+   10,
+   3
+  ]
+ },
+ "ARGVsTowerLock020": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock020.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -7,
+   -16,
+   43,
+   3,
+   2
+  ]
+ },
+ "ARGVsTowerLock021": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock021.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -13,
+   -27,
+   46,
+   6,
+   3
+  ]
+ },
  "ARGVsTowerSeam3": {
   "model": "Argonia\\Velothi\\ARGVsTowerSeam3.nif",
   "sig": "STAT",
@@ -611,16 +671,76 @@
    26
   ]
  },
- "ARGVsTowerSeam5": {
-  "model": "Argonia\\Velothi\\ARGVsTowerSeam5.nif",
+ "ARGVsTowerLock350": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock350.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
-   -34,
-   -61,
-   66,
+   -55,
+   -23,
+   -101,
+   49,
+   9,
+   4
+  ]
+ },
+ "ARGVsTowerLock351": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock351.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -18,
+   -170,
+   52,
    10,
-   26
+   7
+  ]
+ },
+ "ARGVsTowerLock240": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock240.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -16,
+   -30,
+   45,
+   7,
+   2
+  ]
+ },
+ "ARGVsTowerLock241": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock241.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -21,
+   -50,
+   51,
+   10,
+   6
+  ]
+ },
+ "ARGVsTowerLock220": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock220.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -13,
+   -30,
+   45,
+   6,
+   3
+  ]
+ },
+ "ARGVsTowerLock221": {
+  "model": "Argonia\\Velothi\\ARGVsTowerLock221.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
+   -23,
+   -50,
+   50,
+   10,
+   5
   ]
  },
  "ARGVsChimney30": {
@@ -701,10 +821,10 @@
   "obnd": [
    -49,
    -1400,
-   -9,
+   -7,
    301,
    -420,
-   11
+   10
   ]
  },
  "ARGVsGreatBlock": {
@@ -712,7 +832,7 @@
   "sig": "STAT",
   "obnd": [
    -405,
-   -415,
+   -419,
    -35,
    405,
    405,
@@ -848,7 +968,7 @@
    -109,
    96,
    16,
-   21
+   249
   ]
  },
  "ARGVsLeaf": {
@@ -885,6 +1005,18 @@
    20,
    21,
    222
+  ]
+ },
+ "ARGVsDripCoping": {
+  "model": "Argonia\\Velothi\\ARGVsDripCoping.nif",
+  "sig": "STAT",
+  "obnd": [
+   -173,
+   -197,
+   -60,
+   180,
+   -130,
+   155
   ]
  },
  "ARGVsRiderWell": {
@@ -1047,12 +1179,84 @@
   "model": "Argonia\\Velothi\\ARGVsRun9broken.nif",
   "sig": "STAT",
   "obnd": [
+   -5,
+   -11,
    0,
-   0,
-   0,
-   630,
-   62,
-   333
+   633,
+   70,
+   304
+  ]
+ },
+ "ARGVsReturnFern0": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -22,
+   -46,
+   48,
+   10,
+   4
+  ]
+ },
+ "ARGVsReturnFern1": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -22,
+   -66,
+   56,
+   10,
+   4
+  ]
+ },
+ "ARGVsReturnFern2": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -25,
+   -97,
+   65,
+   9,
+   7
+  ]
+ },
+ "ARGVsReturnFern3": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -24,
+   -116,
+   45,
+   10,
+   4
+  ]
+ },
+ "ARGVsReturnFern4": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -17,
+   -116,
+   39,
+   10,
+   5
+  ]
+ },
+ "ARGVsReturnFern5": {
+  "model": "Argonia\\Velothi\\ARGVsReturnFern5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -96,
+   -24,
+   -116,
+   99,
+   10,
+   6
   ]
  },
  "ARGVsRun7stub": {
@@ -1398,7 +1602,7 @@
    -259,
    0,
    -12,
-   155,
+   148,
    1470,
    20
   ]
@@ -1407,12 +1611,12 @@
   "model": "Argonia\\Velothi\\ARGVsHallCrust.nif",
   "sig": "STAT",
   "obnd": [
-   -146,
-   39,
-   -14,
-   138,
-   1430,
-   7
+   -133,
+   50,
+   -2,
+   120,
+   1421,
+   5
   ]
  },
  "ARGVsCaptainCrescent": {
@@ -1455,36 +1659,36 @@
   "model": "Argonia\\Velothi\\ARGVsDriverPier1.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
+   -22,
+   -16,
    0,
-   0,
-   14,
+   22,
    26,
-   213
+   214
   ]
  },
  "ARGVsDriverPier2": {
   "model": "Argonia\\Velothi\\ARGVsDriverPier2.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
+   -22,
+   -16,
    0,
-   0,
-   14,
+   22,
    26,
-   212
+   214
   ]
  },
  "ARGVsDriverPier0": {
   "model": "Argonia\\Velothi\\ARGVsDriverPier0.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
+   -22,
+   -16,
    0,
-   0,
-   14,
+   22,
    26,
-   212
+   214
   ]
  },
  "ARGVsStrider0": {

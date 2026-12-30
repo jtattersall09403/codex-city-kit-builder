@@ -205,15 +205,15 @@ def rack(w=1.9, h=1.9, reins=()):
     for z, y in ((1.45, .10), (.55, .08)):
         craft.member(m, (-w/2, y, z), (w/2, y, z), .06, .10, DARK, "beam0", arris=.01)
         for x in np.linspace(-w/2+.2, w/2-.2, 6):
-            for a, b in (((x, y-.03, z), (x, y-.147, z-.013)), ((x, y-.147, z-.013), (x, y-.163, z+.078))):
-                craft.member(m, a, b, .027, .026, FE, "bar", arris=.003, up=(1, 0, 0), col=1.48)
+            for a, b in (((x, y-.03, z), (x, y-.183, z-.013)), ((x, y-.183, z-.013), (x, y-.201, z+.103))):
+                craft.member(m, a, b, .027, .026, FE, "bar", arris=.003, up=(1, 0, 0), col=1.86)
             # A chased backplate under the load and a knob to retain the strap.
             craft.turned(m,(x,y-.025,z),(0,-1,0),[(0,.048),(.011,.048),(.018,.035),
                          (.023,.034),(.028,.016)],BRZ,"plate",9,1.73)
             craft.turned(m,(x,y-.043,z),(0,-1,0),[(0,.038),(.006,.04),(.009,.031)],
                          FE,"strap",7,2.05,cap=False)
-            craft.turned(m,(x,y-.163,z+.072),Z,[(0,.012),(.013,.031),(.033,.006)],
-                         BRZ,"plate",7,1.82)
+            craft.turned(m,(x,y-.201,z+.098),Z,[(0,.012),(.013,.033),(.033,.006)],
+                         BRZ,"plate",7,2.21)
     # Buckled loops double over the hook and hang clear of the goods below.
     for i in reins:
         x = np.linspace(-w/2+.2, w/2-.2, 6)[i]
@@ -226,8 +226,13 @@ def rack(w=1.9, h=1.9, reins=()):
         # Studs driven through each corner. The rolled edges project
         # through the frame, catching the light from above the aisle.
         for z in (bottom+.12,bottom+.216):
-            craft.turned(m,(x+.036,-.072,z),(1,0,0),[(0,.017),(.018,.022),
-                         (.024,.020),(.09,.020),(.098,.021),(.113,.016)],FE,"strap",8,2.08)
+            craft.turned(m,(x+.036,-.072,z),(1,0,0),[(0,.017),(.012,.023),
+                         (.022,.019),(.081,.018),(.099,.024),(.113,.016)],FE,"strap",8,2.08)
+            # The tongue polishes one side of each roller. The underside
+            # and the two ends retain their original patina.
+            p,uv,c,n=m.parts[FE.mat][-1]
+            wear=np.clip((p[...,0]-x-.04)*16,0,1)*np.clip(-n[...,1],0,1)
+            c*=.64+wear[...,None]*[.72,.63,.38]
         # A through tongue, two cheeks and a bright roller around the strap.
         for z in (bottom+.12,bottom+.216):
             craft.member(m,(x+.032,-.061,z),(x+.149,-.061,z),.032,.025,BRZ,"plate",arris=.004,col=1.3)

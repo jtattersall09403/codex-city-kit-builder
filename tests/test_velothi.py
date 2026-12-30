@@ -455,3 +455,33 @@ def test_dralas_inlay_clears_the_bronze_band(radius, count):
     assert all(np.isfinite(a).all() for a in (p, uv, c, n))
     assert np.linalg.norm(p[..., :2], axis=-1).min() > outside
     assert p[..., 2].min() < 0 < p[..., 2].max() < .016
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_pier_returns_stay_in_the_uncarved_field(seed):
+    import vs_relief
+
+    pier = vs_relief.chipped_pier(seed)
+    assert set(pier.parts) == {stock.TRIM}
+    assert 0 < pier.count <= 6000
+    p, uv, c, n = pier.merged()[stock.TRIM]
+    assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+    assert stock.row("plain", 1) < uv[..., 1].min()
+    assert uv[..., 1].max() < stock.row("plain", 0)
+    assert p[..., 1].min() < -.17
+    assert p[..., 0].min() < -.28 and p[..., 0].max() > .28
+
+
+def test_riders_lip_leaves_a_clear_door():
+    import vs_rider
+
+    lip = vs_rider.lip()
+    assert lip.count <= 6000
+    points = np.concatenate([p.reshape(-1, 3) for p, *_ in lip.merged().values()])
+    assert points[:, 2].max() > 3.4
+    assert not np.any(
+        (points[:, 2] > .01) & (points[:, 2] < 2.2) & (abs(points[:, 0]) <= .75))
+    for m in (vs_rider.broken_coping(), vs_rider.ruts(), vs_rider.landing(), vs_rider.stair()):
+        assert 0 < m.count < 40000
+        for arrays in m.merged().values():
+            assert all(np.isfinite(arr).all() for arr in arrays)

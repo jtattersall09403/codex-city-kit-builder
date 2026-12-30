@@ -62,3 +62,15 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 * Put `vs_wall.shoulder(span, h)` at the centre of the back of a high lintel where the mound has slipped away. It fills the gap between the shell and the carving. The door's own lintel carries the collision.
 * Centre `vs_dralas.crossing_tiles(radius=2.045, count=60)` on `vs_mound.tide_ring(r=1.81)` at floor height. For another size add .235 m to the ring radius. Use an even number of wedges to carry the alternating wave across the last joint. Both parts need solid paving beneath them.
 * Spread `vs_dralas.wrap(width=.84, length=.55)` under a sorting place on a dry vault floor. Its centre lies .008 m above the floor. Leave the outer tenth clear where the edges turn up. Lay any salvage as goods on the flat part.
+* A street of riders uses `vs_rider.landing()` at the centre of the nine tiers. Set `stair()` 9.70 m south of it, both at the same foot level. Fit `lip()` at each upper opening. Its bronze tusks go to either side of the clear 1.5 m door. On a tower left open after four storeys, add `broken_coping(w)` at the crown's origin with the same top width as `vs_tower.head(w, "open")`.
+* In the drivers' hall use `vs_relief.chipped_pier(seed)` with seeds 0 to 2 on the 7.4 m rib. Place it .17 m in from the wall, local positive Y towards the centre of the hall. Keep the rib. It supplies the solid behind the chipped surface.
+
+### Drawing a room
+
+After building the scene and furnishing it, this draws one review view at the size used for comparison.
+
+```sh
+QUICK=1 SIZE=2560x1440 python cities/show-velothi/look.py work/drawings street HarnessHall --review riders --views 'Reins waiting for bronze'
+```
+
+The view group comes from `cities/show-velothi/review.json`. Omit both optional switches to draw just the room's own views. The explorer supplies its measured stand-ins in memory. They stay out of the kit. Check the approach, distant plants, sky and water in the explorer.

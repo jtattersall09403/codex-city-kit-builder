@@ -58,9 +58,21 @@ def towers():
             d=w/2+extra-(T.STEP*.5 if h==T.H else 0.)
             along=hand*x0*w/2
             v=(j+2*face)%6
-            s.put(f"TowerSeam{v}",lambda v=v:G.seam(1.06+.135*v,.41+.064*v,342+v),
-                  cx+along*math.cos(a)+d*math.sin(a),cy+along*math.sin(a)-d*math.cos(a),
-                  a,Z0+h-.02)
+            # The lower pockets hold the broad leaves. Higher on the
+            # face, two overlapping locks carry water down to the plinth.
+            x=cx+along*math.cos(a)+d*math.sin(a)
+            y=cy+along*math.sin(a)-d*math.cos(a)
+            if j==1 or (j==2 and cy<0):
+                s.put(f"TowerSeam{v}",lambda v=v:G.seam(1.06+.135*v,.41+.064*v,342+v),
+                      x,y,a,Z0+h-.02)
+            else:
+                for k in range(2):
+                    offset=(k-.5)*.78
+                    seed=420+v*3+k
+                    drop=min(2.52,h*.93)*(.57+.39*k)
+                    s.put(f"TowerLock{j}{v}{k}",
+                          lambda seed=seed,drop=drop:G.fringe(1.36,drop,seed),
+                          x+offset*math.cos(a),y+offset*math.sin(a),a,Z0+h-.012)
     s.put("Chimney30", lambda: T.chimney(3.2, .9), -12.6, 5.6, 0., Z0+20.)
 
 
@@ -103,6 +115,7 @@ def street():
     s.lamp("street-post-3", "post", 3.6, 20., Z0+.05, -P2)
     for i,(x,y,a) in enumerate(((-7.52,5.55,P2),(7.72,9.45,-P2))):
         s.lamp(f"street-mate-{i}", "bracket", x, y, Z0+10.7, a, light=False, why="lit by the other jamb")
+    s.put("DripCoping",R.broken_coping,-10.6,-8.6,0,Z0+4*T.H)
     s.put("RiderWell", R.lightwell, -10.6,-11.11,0,Z0+13.94)
     s.lamp("rider-beacon", "cage", -10.6,-11.71,Z0+14.92, drop=1.2, light=False,
            why="the red glass high on the empty tower catches the daylight")
@@ -151,7 +164,16 @@ def street():
     s.on("Fall2", lambda: W.fall(2.4, 18, 2), 6.2, -8.2)
     s.on("Fall1", lambda: W.fall(1.5, 11, 1), -6.4, -13.)
     s.on("Fall3", lambda: W.fall(3., 24, 3, 1.1), 14.5, -9.6)
-    s.on("Run9broken", lambda: W.run(9., 5., "broken", seed=5, whole=.25, niches=3), 7.6, -13.5, 0.)
+    # The inward end has fallen into the road. Step the surviving
+    # coping up away from the stair, with the last arch still standing.
+    heights=[(0.,1.15,.78),(1.15,2.78,1.12),(2.78,4.3,1.66),
+             (4.3,5.41,2.69),(5.41,6.38,3.8),(6.38,9.,4.14)]
+    profile=[(x,h) for left,right,h in heights for x in (left,right)]
+    s.on("Run9broken", lambda: W.run(9., 5., "broken", seed=5, niches=3,
+                                    top=profile,coping=True), 7.6, -13.5)
+    for i,(left,right,h) in enumerate(heights):
+        s.put(f"ReturnFern{i}",lambda i=i,w=right-left,h=h:G.fringe(w,min(h*.83,1.65),612+i),
+              7.6+(left+right)/2,-13.55,0,s.g(7.6,-13.5)+h+.12)
     s.on("Run7stub", lambda: W.run(7., 5., "stub", seed=6), -14.5, -16., 0.)
     s.on("Run8gate", lambda: W.run(8.5, 5.2, "broken", gate=(4.2, 2.4, 3.7), seed=8, whole=.3), -4.25, 24.2, 0.)
     s.on("WestReturn", lambda: W.run(7., 4.2, "broken", seed=19, whole=.42), -11.2, 24.2)
@@ -279,10 +301,12 @@ def harness_hall():
         if i==0:
             r.fires[-1]["colour"]=[1.,.73,.51]
         if i==3:
-            r.fires[-1]["strength"]=2.05
             r.fires[-1]["colour"]=[1., .74, .48]
         wick = r.fires[-1]["at"]
-        r.fires[-1]["light_at"] = [*wick[:2], round(wick[2]-.31, 3)]
+        # Put the spill just outside the inward pane. The open end of
+        # the last cage faces the bronze over the crypt entrance.
+        dx,dy,dz=((.12,-.39,-.02),(-.21,0,-.26),(.23,0,-.21),(-.31,-.20,.03))[i]
+        r.fires[-1]["light_at"] = [round(a+b,3) for a,b in zip(wick,(dx,dy,dz))]
     r.day("captain-south", -w/4, -a+.15, 5.9)
     r.lamp("captain", "cage", .6, -.9, 7.93, 0., 1.5)
     r.lamp("foot", "cage", 1.4, -1.0, 3.93, 0., 1.4)

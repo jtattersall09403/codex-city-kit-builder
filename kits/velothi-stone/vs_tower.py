@@ -378,7 +378,9 @@ def leaf(w=DOOR[0], t=DOOR[1]):
     F, B = [np.stack([o[:, 0], np.full(len(o), y), o[:, 1]], 1) for y in (-d, d)]
     v0, v1 = 1-metal.ROWS["plate"][0]*.5, 1-metal.ROWS["plate"][1]*.5
     uv = np.stack([.5+o[:, 0]*.9, v1+(v0-v1)*(.03+.94*o[:, 1]/t)], 1)
-    m.poly(METAL, F, uv, .49)
+    # The exposed plate greens where water runs behind the web.
+    patina = np.clip(.52+.33*np.cos(11*o[:,0]+o[:,1])-.12*o[:,1],0,1)
+    m.poly(METAL, F, uv, [.38,.46,.43]+patina[:,None]*[-.14,.69,.51])
     m.poly(METAL, B[::-1], uv[::-1], .46)
     n = len(o)
     for i in range(n):
@@ -393,22 +395,22 @@ def leaf(w=DOOR[0], t=DOOR[1]):
     for y, s in ((-d, -1), (d, 1)):
         at = lambda p, k=0.: np.array([p[0], y+s*k, p[1]])
         for a in A:
-            craft.member(m, at(edge(a, .10), .012), at(edge(a, .965), .012), .055, .034, BRZ, "bar", arris=0., up=(0, s, 0))
+            craft.member(m, at(edge(a, .10), .012), at(edge(a, .965), .012), .055, .034, BRZ, "bar", arris=0., up=(0, s, 0), col=1.84 if s<0 else 1.)
         for q in (.40, .70):
             for a, b in zip(A, np.roll(A, -1)):
                 p, r_ = edge(a, q), edge(b, q)
-                craft.member(m, at(p, .01), at(r_, .01), .045, .028, BRZ, "bar", arris=0., up=(0, s, 0))
+                craft.member(m, at(p, .01), at(r_, .01), .045, .028, BRZ, "bar", arris=0., up=(0, s, 0), col=1.84 if s<0 else 1.)
         for i in range(1, n):                               # the rim
             j = (i+1) % n
             if j == 0 and i == n-1:
                 pass
-            craft.member(m, at(o[i]*[.965, .985]+[0, .015], .008), at(o[j]*[.965, .985]+[0, .015], .008), .075, .034, BRZ, "bar", arris=0., up=(0, s, 0))
+            craft.member(m, at(o[i]*[.965, .985]+[0, .015], .008), at(o[j]*[.965, .985]+[0, .015], .008), .075, .034, BRZ, "bar", arris=0., up=(0, s, 0), col=1.84 if s<0 else 1.)
         # Scalloped hammered plates sit below the web. A rivet holds each
         # crossing on both faces, with opposed hinge straps and a kicked foot.
         for j,a in enumerate(A):
             for q in (.40,.70,.935):
                 p=at(edge(a,q),.023)
-                craft.turned(m,p,(0,s,0),[(0,.034),(.015,.034),(.033,.014)],BRZ,"plate",6)
+                craft.turned(m,p,(0,s,0),[(0,.034),(.015,.034),(.033,.014)],BRZ,"plate",6,col=1.7 if s<0 else 1.)
             b=A[(j+1)%8]
             for q in (.55,.81):
                 run=np.linspace(edge(a,q),edge(b,q),6)

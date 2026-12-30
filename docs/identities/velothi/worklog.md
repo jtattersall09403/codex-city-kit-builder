@@ -291,3 +291,15 @@ The two courses of the founders’ inlay use one zigzag joint, so they stay toge
 ### 30 December, evening check
 
 The latest order stops new studies. All seventeen have their own already, so retain their existing comparisons. The freshly built kit has 496 models, 110 distant forms and 28 texture files. The heaviest 25 squares reach 249,624 triangles. The walk checked 5,851 outdoor points and all twelve rooms without a fault. 102 tests passed. The sixteen short comparisons still block hand-over. The least convincing details remain the dark pier return and the separate plates in the hall, the shelf groups and the wear along the rim at sea, and the lips of the fracture above the ash.
+
+### 30 December, the hall from the street
+
+The close reader found a black cut beside the facing. The face followed the rib only up the front. Carry the courses round both shoulders to bury their ends behind the wall, then give each one a single unbroken patch of stone. Use the plain field of the carving sheet because the paving puts a second course through the cut. Let the silt split along the wheel tracks. The cracks fork and die in the packed mud, with the flakes pressed nearly flat.
+
+The first cage cast a shadow across the spring. Move its point beside the inward pane. The farther one throws onto the bronze where the pins hold a ruby channel in the crescent. The preview ignores the old strength setting, so remove it. The quick drawing now takes the explorer's own measured stand-ins from its shop and reads the existing water height and room zones. Checked the aisle, flooded hall and outside in the same drawing. Its sky and distant landscape differ from the explorer. Use the explorer for judging the outdoor approaches.
+
+Concentrate the broad stems on the low joints. Higher up, the longer falling locks leave room in the budget for the chipped cheeks, worn shoulders to the ruts, six shell bosses and the two tusks at each air door. Step the near wall up from its fallen end to clear the carriageway in the view from below.
+
+### 30 December, both rooms above the street
+
+The hall passed at 95 overall and 95.4 across the counted squares. The newel room had already passed. On the exterior the first moss cushions stretched the bark texture over broad triangles. Keep that grain on stems alone, put a fine ash grain on the damp cushions and add runners to them. At the crown bring the toes of the roots between the displaced header stones. An oxidised web now catches the light at the high thresholds. This build passed 106 tests. The walk recorded no faults outdoors at 5,759 points or in the twelve interiors. The costliest 25 squares have 246,519 triangles. Fifteen studies still block hand-over.

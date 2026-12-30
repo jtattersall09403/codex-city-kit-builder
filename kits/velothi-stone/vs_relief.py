@@ -1,5 +1,5 @@
 """House carving and fittings for the drivers' towers. Distances in face metres."""
-from vs_stock import (TRIM, FLOOR, METAL, BRZ, CUT, WOOD, Face, Mesh, craft, math,
+from vs_stock import (TRIM, FLOOR, METAL, LAMP, BRZ, CUT, WOOD, Face, Mesh, craft, math,
                       np, rand, row, sweep, tube, unit, curve)
 import vs_tower as T
 
@@ -243,8 +243,16 @@ def crest(w=2.6):
         face=p-np.array([0,1,0])*(.18-.15*q*q)[:,None]
         craft.bent(m,face,.174,.087,BRZ,"plate",up=(0,-1,0),taper=.12,
                    arris=.017,col=2.06,edge=1.26)
+        # A run of red glass is held in the bronze channel. Its four
+        # interruptions are the heads of the pins holding the band down.
+        channel=face-np.outer(.042*(1-.82*q*q),[0.,1.,0.])
+        for a,b in ((0,4),(4,7),(7,10),(10,13),(13,len(p)-1)):
+            line=channel[a:b+1].copy()
+            line[0]+=.086*(line[1]-line[0])
+            line[-1]+=.086*(line[-2]-line[-1])
+            tube(m,LAMP,line,.031*(1-.83*q[a:b+1]**2),7,(.76,.31,.14),cap=True)
         for j in (4,7,10,13):
-            r=.049-.034*q[j]**2
+            r=.055-.034*q[j]**2
             seat=face[j]-[0,.036-.035*q[j],0]
             craft.turned(m,seat,(0,-1,0),[(0,r),(.014,r),(.031,r*.57),(.038,r*.15)],
                          BRZ,"plate",10,1.82)
@@ -255,103 +263,113 @@ def crest(w=2.6):
 
 
 def chipped_pier(seed=0):
-    """Five fluted stones bedded into the tapered spring of the driver's hall."""
+    """Five fluted stones returning over both shoulders of the 7.4 m vault."""
+    from vs_stock import Z
     m = Mesh()
     rng = np.random.default_rng(448+seed)
-    x = np.linspace(-.169,.169,27)
-
-    def bed(z):
-        return np.interp(z,[0.,1.2,3.4],[.34,.202,.138])
-
+    # Match the actual three spring sections of vs_hall.rib. The wall
+    # is .17 behind this origin. Roll out over the chamfer and bury the
+    # last row in the wall, preserving the taper and the clear aisle.
+    shoulder = np.array([.335,.389,.435,.474,.498,.514,.521,.525,.522,.516])
+    sink = np.array([.003,.021,.055,.106,.168,.238,.317,.432,.687,1.11])
+    section = np.r_[-shoulder[::-1],np.linspace(-.282,.282,23),shoulder]
+    depth = 1.-np.r_[sink[::-1],np.zeros(23),sink]
+    g = np.arange(len(section))-len(section)//2
+    bevel = np.clip((abs(g)-11)/6,0,1)
+    # A worn cove on each return catches grazing light. The three
+    # channels on the front die into the pecked bed at the loss.
+    flute = np.minimum(1.,np.maximum(0.,12-abs(g)))*(.5+.5*np.cos(g*math.pi/3.6))**2
+    cove = .005*np.exp(-((abs(g)-18.)/1.05)**2)
     for i in range(5):
-        # The shell under the face stays continuous across the break. Centre
-        # the damage on one flute and expose its pecked core in two stages.
-        low = .61*i+.001
-        a = rng.uniform(-.12,.12)
-        width = rng.uniform(.083,.17)
-        deep = .154 if i in (0,1,3) else .065
-        tooth = np.convolve(rng.uniform(-.031,.031,len(x)),[.19,.62,.19],"same")
-        line = low+np.maximum(.042,.056+deep*np.exp(-((x-a)/width)**2)+tooth)
-        def offset(u,z):
-            h = np.interp(u,x,line)
-            fluting = .010*np.cos(6*math.pi*u/.398)
-            scar = np.clip((z-h+.025)/.083,0,1)
-            return bed(z)+.010+(.017+fluting)*scar**2*(3-2*scar)
-        levels = np.array([low+0*x,low+.015+0*x,(line+low)*.5,line-.009,line,
-                           line+.015,line+.034,line+.059,(line+low+.64)*.5,
-                           low+.579+tooth*.17,low+.599+0*x,low+.606+0*x])
-        levels[2]=np.minimum(levels[2],line-.012)
-        levels[2]=np.maximum(levels[2],low+.016)
-        if i==4:
-            levels[-3:]-=.055+tooth*.69+.025*np.sin(33*x)
-        yy = offset(x,levels)
-        yy[:7]+=rng.uniform(-.003,.003,yy[:7].shape)
-        yy[0]-=.004
-        yy[-2]-=.004
-        yy[-1]-=.008
-        # Turn both edges into the parent stone so no face ends in air.
-        # Break the silhouette as well as the front. The bare ends
-        # show almost in profile from the entrance to the hall.
-        u=np.broadcast_to(x,yy.shape).copy()
-        for side in (1,-1):
-            edge=np.arange(4) if side<0 else -1-np.arange(4)
-            loss=.007+.005*np.sin(24*levels[:,0]+side)
-            loss+=.017*np.exp(-((levels[:,0]-low-.046)/.059)**2)
-            u[:,edge]-=side*loss[:,None]*np.array([1.,.64,.36,.13])
-        front=np.stack([u,yy,levels],2)
-        shades=np.array([.67,.82,.88,.83,.76,.85,.95,.91,.89,.92,.97,.74])
-        tone=(shades[:,None]*rng.uniform(.78,.92,yy.shape))[...,None]*np.ones(3)
-        uv=np.stack([u*.79+seed*.33,levels*.79+.22*i],2)
-        m.grid(FLOOR,front,uv,tone,True,flip=True)
-        # Return the face into the rib with a continuous rebate.
-        # The buried end is inside the core even at the widest arris.
-        for edge in (front[0],front[-1,::-1]):
-            back=edge.copy()
-            back[:,1]=bed(back[:,2])-.136
-            q=np.stack([edge,back])
-            m.grid(FLOOR,q,np.stack([q[:,:,0]+q[:,:,2],q[:,:,1]],2),.69,False)
-        for sign,edge in ((1,front[:,-1]),(-1,front[::-1,0])):
-            z=edge[:,2:3]
-            t=np.array([0.,.09,.21,.4,.54,.68,.86,1.])[None,:]
-            y=(1-t)*edge[:,1:2]+t*(bed(z)-.136)
-            # The core occupies y <= bed(z). Roll under before that.
-            notch=.18+.085*np.sin(z*21)+.035*np.sin(51*z+sign)
-            feather=np.exp(-((t-notch)/.104)**2)
-            out=sign*edge[:,0:1]-.003*feather+.026*np.sin(math.pi*t)-.015*t**2
-            out[:,0]=sign*edge[:,0]
-            q=np.stack([sign*out,y,np.broadcast_to(z,y.shape)],2)
-            col=(1.04+.073*np.cos(24*z+14*t)-.12*feather-.09*t)
-            m.grid(FLOOR,q,q[:,:,[1,2]]*.79,col,True,flip=True)
-            # A thin chip straddles the corner, following the actual course
-            # on both faces. The broken lip curls outward at the arris.
-            j = 4+(seed+i+sign)%3
-            face=front[j,::sign][-4:]
-            side=q[::sign][j,1:4]
-            cut=np.vstack((face,side))
-            d=np.array([.001,.002,.004,.006,.004,.002,.001])
-            normal=np.array([(0.,1.,0.)]*3+[(sign*.71,.71,0.)]+[(sign,0.,0.)]*3)
-            cut+=.001*normal
-            chip=np.stack((cut-d[:,None]*[0,0,.48],
-                           cut+d[:,None]*normal,cut+d[:,None]*[0,0,1.6]))
-            uv=np.stack((chip[:,:,0]*sign-chip[:,:,1],chip[:,:,2]),2)*.79
-            color=np.broadcast_to(np.array([.48,1.03,.89])[:,None,None],chip.shape)
-            m.grid(FLOOR,chip,uv,color,False,flip=sign>0)
-        # Branch from the spall in the direction of the stone's grain.
-        for sign in (-1,1):
-            def hair(start,z0,length,dx,gauge,n):
-                t=np.linspace(0.,1.,n)
-                xx=np.clip(start+dx*t+rng.normal(0.,.007,n)*np.sin(math.pi*t),-.139,.139)
-                zz=z0+length*t
-                grid=xx[:,None]+gauge*(1-.94*t[:,None])*np.array([-1.,0.,1.])
-                heights=np.broadcast_to(zz[:,None],grid.shape)
-                p=np.stack([grid,offset(grid,heights)+.002,heights],2)
-                shade=np.broadcast_to(np.array([.99,.44,.71])[None,:,None],p.shape)
-                m.grid(FLOOR,p,p[...,[0,2]]*.79,shade,False,flip=True)
-                return xx,zz
-            start=a*.48+sign*.033
-            z0=np.interp(start,x,line)+.049
-            xx,zz=hair(start,z0,(low+.55-z0)*.87,sign*.081,.008,13)
-            hair(xx[5],zz[5],.069,-sign*.057,.005,7)
+        low = .61*i
+        # Follow a meandering shallow fracture from the raised rib to
+        # the broad edge and over the shoulder. Short hairline forks run
+        # back into the flutes above the lip.
+        a = rng.choice([-1,1])*rng.uniform(9,15)
+        rise = rng.uniform(.102,.26)
+        rough = rng.normal(0,.007,len(g))
+        crest = .141+.067*np.sin(.19*g+i+seed)+rough
+        crest += rise*np.exp(-((g-a)/6.3)**2)
+        crest = np.clip(crest,.081,.421)
+        z = low+np.stack([0*g,.012+0*g,.40*crest,crest-.034,crest-.012,
+                         crest,crest+.015,crest+.047,(crest+.587)*.5,
+                         .593+0*g,.608+0*g])
+        width = np.interp(z,[0,1.2,3.4],[.575,.45015,.41917])
+        reach = np.interp(z,[0,1.2,3.3744],[.51,.37221,.30721])
+        # The rolled arris is lower than the face. Never let a nick
+        # break through to the smooth inner rib.
+        damage = np.exp(-((g-a)/7.4)**2)
+        lost = np.array([.25,.32,.78,.95,1.,.42,.11,.08,.04,.01,0.])[:,None]*damage
+        nick = np.array([.006,.001,0.,.001,.002,-.001,0.,0.,0.,.001,.006])[:,None]
+        cut = .030-.016*flute-.010*lost-nick
+        cut += rng.uniform(-.0014,.0014,z.shape)
+        y = depth*reach-.17+cut*(1-bevel)
+        x = section*width+np.sign(g)*bevel*(.011-.008*lost-nick-cove)
+        p = np.stack([x,y,z],2)
+        lengths = np.linalg.norm(np.diff(p[7,:,:2],axis=0),axis=1)
+        # One quarried stone per bed. Keep the UVs between the two
+        # hairline seams of the blank field on the carved sheet. The
+        # paving map would add false courses across the flutes.
+        u = np.r_[0,np.cumsum(lengths)]
+        u = .27+.44*u/u[-1]
+        if i%2:
+            u = u[::-1]
+        uv = np.stack([np.broadcast_to(u,z.shape),row("plain",.94-1.43*(z-low))],2)
+        # Darken the broken bed and lighten its narrow projecting lip.
+        edge = np.array([.54,.88,.99,.94,.54,1.17,1.04,1.,.97,.88,.51])
+        tone = (.68+.41*bevel-.22*flute)*edge[:,None]*(1-.18*lost)
+        tone *= rng.uniform(.934,1.07,z.shape)
+        # Dust catches in the granular core just under the broken skin.
+        tone[2:5] *= 1.+.38*damage
+        m.grid(TRIM,p,uv,tone,True,back=True)
+        # Key the entire top and bottom into the solid core, including
+        # both returns, with a narrow annular bed.
+        for j in (0,-1):
+            back = p[j].copy()
+            back[:,:2] *= .674
+            back[:,1] -= .17*(1-.674)
+            cap = np.stack([p[j],back])
+            m.grid(TRIM,cap,np.stack([.51+cap[...,0]*.37,row("plain",.55-cap[...,1])],2),.53,False,back=j<0)
+
+        for sign in (1,-1):
+            # Leave two scales of surface stone on the underside of
+            # the larger spall. Each starts on the actual rolled lip.
+            j = len(g)//2+sign*(12+(seed+i)%4)
+            for c in (j,j+3*sign):
+                line = p[5,[c-sign,c,c+sign]]
+                n = unit(np.cross(Z,line[2]-line[0]))*sign
+                scale = np.stack([line+.001*n,
+                                  line+.009*n-np.outer([.003,.021,.009],Z),
+                                  line+.004*n-np.outer([.007,.027,.011],Z)])
+                tex = np.broadcast_to(uv[5,[c-sign,c,c+sign]],scale.shape[:2]+(2,)).copy()
+                tex[...,1] -= np.array([0,.004,.006])[:,None]
+                m.grid(TRIM,scale,tex,np.broadcast_to(np.array([1.06,1.46,.5])[:,None],scale.shape[:2]),
+                       False,back=sign<0)
+            # Run the torn lip along actual masonry vertices. Taper to
+            # nothing at both ends, in contrast to a straight bed joint.
+            cols = len(g)//2+sign*np.arange(3,20)
+            t = np.linspace(0,1,len(cols))
+            ridge = p[5,cols]
+            n = unit(np.cross(Z,np.gradient(ridge,axis=0)))*sign
+            n[:,2] = 0.
+            width = (.00037+.0074*np.sin(math.pi*t)**2)*rng.uniform(.66,1.26,len(cols))
+            foot = ridge+.0005*n
+            lip = np.stack([foot-.89*width[:,None]*Z,
+                            foot+width[:,None]*n,
+                            foot+width[:,None]*Z])
+            tex = np.broadcast_to(uv[5,cols],lip.shape[:2]+(2,)).copy()
+            tex[:,:,1] += np.array([-.002,0,.002])[:,None]
+            m.grid(TRIM,lip,tex,np.broadcast_to(np.array([.37,1.15,.77])[:,None],
+                                                lip.shape[:2]),False,back=sign>0)
+            # A fork climbs the grain on the face. Its root meets the
+            # fracture exactly, then the split narrows as it climbs.
+            k = len(g)//2+sign*rng.integers(6,10)
+            line = p[5:10,k]
+            width = np.array([.003,.003,.0025,.0014,.0003])[:,None]
+            cut = line[:,None,:]+width[...,None]*np.array([[-1.,.1,0.],[0.,.45,0.],[1.,.1,0.]])
+            tex = np.broadcast_to(uv[5:10,k,None],cut.shape[:2]+(2,)).copy()
+            tex[:,:,0] += width*[-.47,0,.47]
+            m.grid(TRIM,cut,tex,np.broadcast_to([1.,.29,.66],cut.shape[:2]),False,back=True)
     return m
 
 

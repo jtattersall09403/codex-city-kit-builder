@@ -7,6 +7,96 @@ import vs_tower as T
 import vs_wall as W
 
 
+def _shell_boss(m, centre, seed):
+    """Alternating raised reeds and green hollows round a hammered pin."""
+    rng=np.random.default_rng(seed)
+    t=np.linspace(0,math.tau,25)[:,None]
+    rib=np.cos(12*t)
+    rs=np.array([.024,.063,.142,.175,.191,.205,.212,.203])[None,:]
+    a=t+.32*np.sin(rs*14)
+    r=rs*(1+.032*rib)
+    relief=np.array([.171,.162,.125,.081,.124,.119,.082,-.11])
+    high=relief+rib*np.array([.003,.014,.028,.013,.001,.001,.001,.001])
+    p=np.stack([r*np.cos(a),-high,r*np.sin(a)],2)+centre
+    uv=np.stack(np.broadcast_arrays(t*.32,BRZ.v("plate",.13+rs*3.5)),2)
+    # Only the rubbed crests and the turned lip still show bright bronze.
+    patina=np.array([.37,1.52,1.23])
+    bright=np.array([1.85,1.58,.94])
+    k=np.clip(.49+.46*rib+.23*np.sin(t*3)+rng.uniform(-.09,.09,r.shape),0,1)
+    k[:,4:7]=[.47,.98,.46]
+    k[:,-1]=.19
+    k[-1]=k[0]
+    m.grid(BRZ.mat,p,uv,patina+k[...,None]*(bright-patina),False)
+    craft.turned(m,centre,(0,-1,0),[(.064,.036),(.147,.046),(.163,.043),
+                 (.18,.012)],BRZ,"plate",12,1.67)
+
+
+def _joint_moss(m, centre, w, depth, seed):
+    """Dark cushions over a joint with narrow rootlets trailing down the riser."""
+    from vs_stock import ASH
+    import vs_green as green
+    rng=np.random.default_rng(seed)
+    u=np.linspace(-.5,.5,13)
+    roll=.5+.27*np.sin(14*u+seed)+rng.uniform(-.21,.21,len(u))
+    run=.37+roll*.64
+    z=np.array([-.068,-.004,.039,.017,-.045,-.059,-.07])[:,None]
+    z=z*run-depth*roll*np.array([0,0,0,0,0,.76,1.])[:,None]
+    y=np.array([.12,.062,.016,-.018,-.033,-.019,.047])[:,None]*run
+    p=centre+np.stack([np.broadcast_to(u*w,z.shape),y,z],2)
+    # The ash field gives the damp bed a fine granular surface. The
+    # runner fibres above carry their own grain down the hanging ends.
+    uv=np.stack([p[...,0]*1.6,(p[...,1]+p[...,2])*1.6],2)
+    c=np.array([.11,.17,.046])*np.array([.31,.76,1.24,1.,.79,.54,.24])[:,None,None]
+    m.grid(ASH,p,uv,c*(roll[None,:,None]+.49),True,back=True)
+    if w>.8:
+        m.add(green.fringe(w,depth+.27,seed+301),centre)
+        for j in (2,6,10):
+            green._runner(m,p[2,j],rng.uniform(-.26,.27),.16,
+                          rng.uniform(.31,.79),rng)
+    # Narrow grass at the root of the cushion, with irregular dry ends.
+    for _ in range(4):
+        k=rng.integers(2,len(u)-2)
+        foot=p[2,k]-[0,0,.023]
+        a=rng.uniform(-1.41,1.41)
+        h=rng.uniform(.056,.187)
+        axis=h*np.array([np.sin(a),-np.cos(a),0])
+        side=.012*np.array([np.cos(a),np.sin(a),.14])
+        tip=foot+axis*.79+Z*h*rng.uniform(.35,1.05)
+        bend=foot+axis*.26+Z*h*.69
+        blade=np.array([[foot-side,foot+side],[bend-side*.86,bend+side*.86],
+                        [tip-side*.05,tip+side*.05]])
+        uv=np.stack([blade[...,2],ROPE.v("bark",np.tile([.36,.52],(3,1)))],2)
+        shade=np.array([.29,.88,1.34])[:,None,None]*np.array([.44,.84,.23])
+        for back in (False,True):
+            m.grid(ROPE.mat,blade,uv,np.broadcast_to(shade,blade.shape),back=back)
+
+
+def _knocked(m, centre, size, seed):
+    """The outer stones of the cheek take strikes at a different height on each tread."""
+    from vs_stock import FLOOR
+    rng=np.random.default_rng(seed)
+    w,d,h=size
+    x,y=w*.5,d*.5
+    u=rng.uniform(-x*.55,x*.55)
+    # Keep the break on the projecting lip and behind the line of the corner.
+    ring=np.array([[-x,-y],[u-.062,-y],[u,-y],[u+.052,-y],[x,-y],
+                   [x,0],[x,y],[-x,y],[-x,0]])
+    loss=rng.uniform(.018,.056,len(ring))
+    loss[2]=rng.uniform(.065,.125)
+    p=np.zeros((4,len(ring),3))
+    p[...,:2]=ring*(1-loss[:,None]*np.array([0.,0.,.46,.79])[:,None,None]/[x,y])
+    p[...,2]=np.array([0.,h,h,h])[:,None]-loss*np.array([0.,1.43,.52,.09])[:,None]
+    p+=centre
+    loop=np.r_[0:len(ring),0]
+    arc=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(ring[loop],axis=0),axis=1))]
+    uv=np.stack(np.broadcast_arrays(arc[None,:],p[:,loop,2]),2)/3+rng.random(2)
+    c=np.array([[.33,.38,.23],[.61,.64,.49],[1.07,1.02,.91],[.81,.85,.69]])
+    tint=c[:,None]*rng.uniform(.73,1.17,(1,len(ring),1))
+    m.grid(FLOOR,p[:,loop],uv,tint[:,loop],False)
+    m.poly(FLOOR,p[-1],p[-1,:,:2]/3,.86)
+    m.poly(FLOOR,p[0,::-1],p[0,::-1,:2]/3,.41)
+
+
 def landing(back=.5):
     """A rider can turn on the head. Catch the exposed corners with keyed stones."""
     width = 3.2+16*back
@@ -28,10 +118,16 @@ def landing(back=.5):
                 for j in range(n):
                     x = sign*(1.35+step*(j+.5))
                     block(m, (x,-r+.17,z+.57), (step-.023,.57,R.uniform(.202,.24)), R, solid=False)
+        if i < 6:
+            for sign in (-1,1):
+                spread=min(1.66,r-1.51)
+                _joint_moss(m,[sign*(r-.51*spread),-r-.119,z+.774],
+                            spread,.24+.18*(i%3),44+i*7+sign)
         if i in (0,3,6):
             for sign in (-1,1):
                 f = Face((-r,-r-.14,z), (r,-r-.14,z), (-r,-r-.14,z+.6), (r,-r-.14,z+.6))
                 fan(m, f, r+sign*(r-.17), .06, .068, .39, 7)
+                _shell_boss(m,[sign*(r-.19),-r-.202,z+.263],13*i+sign+1)
     return m
 
 
@@ -43,7 +139,9 @@ def stair():
         for i in range(27):
             y = i*.30
             h = .42+(y+.25)*6.75/8.35
-            block(m, (x,y+.12,h-.18), (.49,.34,R.uniform(.409,.45)), R, solid=False)
+            _knocked(m,(x,y+.12,h-.18),(.49,.34,R.uniform(.409,.45)),22*i+s+1)
+            if i%5==2:
+                _joint_moss(m,[x,y-.047,h+.222],.42,.17,87*i+s)
             # Heel stones flanking the worn centre.
             block(m, (s*1.05,y+.13,i*.25+.14), (.34,.315,.13), R, solid=False)
         for i in (0, 9, 18, 26):
@@ -86,6 +184,24 @@ def bridge(L, rise, sag, seed, w=1.4):
 
 def lip():
     m = T.lip(deep=1.6)
+    # Two gilt tusks rise out of the lip and curl over the egg-shaped
+    # door. Their feet bracket the clear route between the uprights.
+    from vs_stock import curve, tube, METAL
+    for hand in (-1,1):
+        rail=curve([(hand*1.18,-.09,.03),(hand*1.2,-.136,.83),
+                    (hand*1.14,-.126,1.97),(hand*.82,-.19,2.63),
+                    (hand*.47,-.15,3.04),(hand*.53,-.067,3.55)],5)
+        t=np.linspace(0,1,len(rail))
+        radius=.114-.093*t**3
+        tube(m,METAL,rail,radius,9,(1.64,1.35,.93),cap=True)
+        for j in (1,8,13,17,21):
+            r=radius[j]
+            axis=unit(rail[j+1]-rail[j-1])
+            craft.turned(m,rail[j],axis,[(-.064,r*.94),(-.046,r+.016),
+                         (.03,r+.022),(.049,r*.97)],BRZ,"strap",9,1.69,cap=False)
+            craft.member(m,rail[j],rail[j]+[0,.27,0],.076,.071,BRZ,"bar",arris=.009)
+            craft.turned(m,rail[j]-[0,r,0],(0,-1,0),[(0,.059),(.031,.067),
+                         (.056,.043),(.072,.014)],BRZ,"plate",8,1.8)
     for w,d,z,h,k in [(2.72,1.68,-.23,.14,"rib"), (2.46,1.49,-.39,.18,"names"),
                       (2.16,1.29,-.53,.14,"a"), (1.99,1.08,-.63,.11,"rib")]:
         craft.member(m,(-w/2,-d/2,z),(w/2,-d/2,z),d,h,STONE,k,arris=.024)
@@ -175,24 +291,70 @@ def lightwell():
 
 
 def ruts():
-    """The carters bend east to clear the fire. Bare flagstones show in the wheel tracks."""
-    from vs_hall import drift
-    from vs_stock import noise2
+    """Two iron rims pushed the silt aside. Mud dries first on the torn lips."""
+    from vs_stock import ASH, noise2
 
-    def track(x,y):
-        return abs(x-1.74-.64*np.sin((y+14)*.23))-.82
+    m = Mesh()
+    rng = np.random.default_rng(811)
+    # Run the fine rows along the compressed shoulders of the two tracks.
+    # The axle width stays fixed as the cart turns towards the stairs.
+    y = np.linspace(-20., -6., 115)[:, None]
+    centre = 1.74+.64*np.sin((y+14)*.23)+.052*np.sin(y*1.63)
+    offsets = np.array([.19,.38,.53,.62,.69,.735,.78,.82,.87,.919,.97,1.03,1.12,1.24])
+    rows = []
+    for sign, edge in ((-1, -.7), (1, 4.3)):
+        road = centre+sign*offsets
+        shoulder = road[:, -1:]
+        margin = shoulder+(edge-shoulder)*np.array([.32,.65,1.])
+        side = np.hstack([road,margin])
+        rows.append(side[:, ::sign])
+    x = np.hstack([rows[0],centre,rows[1]])
+    y = np.broadcast_to(y,x.shape)
+    # Leave patches of bare paving between the dried ridges, and a second
+    # fainter gouge from a wheel that slipped up the bank.
+    d = np.abs(x-centre)-.82+.037*np.sin(1.92*y+3*x)+.024*np.sin(4.31*y+x)
+    fine = noise2(12*x,8*y,52)
+    wash = noise2(3*x,2*y,33)
+    broad = noise2(x,y,4)
+    wheel = np.exp(-(d/(.103+.039*wash))**2)
+    ridge = np.exp(-((abs(d)-.162-.046*fine)/.112)**2)
+    slip = np.exp(-((d-.33-.071*np.sin(2*y))/.084)**2)*np.clip(.34-wash,0,1)
+    h = .031+.091*broad+.066*wash+.037*fine
+    h += (.066+.075*fine)*ridge-.056*slip-(.078+.022*np.cos(1.2*y))*wheel
+    rim = np.minimum.reduce([x+.7,4.3-x,y+20.,-6.-y])
+    edge = .34*rim-.137+.13*wash+.076*fine
+    z = np.clip(np.minimum.reduce([h,edge,.35*rim-.05]),-.095,.114)
+    p = np.stack([x,y,z],2)
+    dry = np.clip(.51+.65*broad+.41*fine+.42*ridge-.85*wheel-.36*slip,0,1)
+    colour = [.069,.041,.023]+dry[...,None]*[.33,.241,.168]
+    m.grid(ASH,p,p[...,:2]/2.5,colour)
 
-    def height(x,y):
-        d = track(x,y)
-        silt = .024+.055*noise2(x,y,4)+.024*np.sin(y*2+x*3)
-        bank = .058*np.exp(-((abs(d)-.21)/.13)**2)-.11*np.exp(-(d/.106)**2)
-        edge = np.minimum(np.minimum(x+.7,4.3-x), np.minimum(y+20.,-6.-y))
-        return np.minimum(silt+bank,.35*edge-.131+.22*noise2(2*x,2*y,71))
-
-    def colour(x,y):
-        return (1-.47*np.exp(-(track(x,y)/.19)**2))[...,None]*[.51,.38,.26]
-
-    return drift([(-.7,-20.),(4.3,-20.),(4.3,-6.),(-.7,-6.)], height, col=colour, cell=.17, solid=False)
+    # Small clusters of broken crust on the shoulders. Sink the skirt of
+    # each flake into the actual triangle below, even on the steep banks.
+    q = m.parts[ASH][0][0]
+    mid = q.mean(1)
+    dist = abs(mid[:,0]-1.74-.64*np.sin((mid[:,1]+14)*.23)-.052*np.sin(mid[:,1]*1.63))-.82
+    wet = np.abs(dist)
+    weight = (.15+np.exp(-((wet-.19)/.125)**2))*(mid[:,2]>.008)*(wet>.072)
+    weight *= .05+np.clip(noise2(6*mid[:,0],3*mid[:,1],21)+.14,0,1)
+    n = 260
+    chosen = rng.choice(len(q),n,replace=False,p=weight/weight.sum())
+    c = mid[chosen,None,:]
+    a = rng.uniform(0.,math.tau,(n,1))+np.arange(5)*math.tau/5
+    r = rng.uniform(.015,.067,(n,1))*rng.uniform(.68,1.24,(n,5))
+    xy = c[:,:,:2]+np.stack([r*np.cos(a),r*np.sin(a)*.8],2)
+    base = np.dstack([xy,np.broadcast_to(c[:,:,2]-.048,r.shape)])
+    top = np.dstack([xy,.013+c[:,:,2]+rng.uniform(-.009,.011,r.shape)])
+    top = .74*top+.26*c
+    peak = np.broadcast_to(c+[0,0,.024],top.shape)
+    right = np.roll(top,-1,1)
+    faces = np.stack([np.stack([base,np.roll(base,-1,1),right],2),
+                      np.stack([base,right,top],2),np.stack([top,right,peak],2)],2)
+    tint = rng.uniform(.43,1.28,(n,1,1,1,1))*[.45,.30,.18]
+    tint = tint*np.array([.58,.79,1.14])[None,None,:,None,None]
+    tri = faces.reshape(-1,3,3)
+    m.tris(ASH,tri,tri[...,:2]/2.5,np.broadcast_to(tint,faces.shape).reshape(tri.shape))
+    return m
 
 
 def pennon(w=.76,h=6.8,seed=1):
@@ -269,6 +431,10 @@ def pennon(w=.76,h=6.8,seed=1):
             if not keep[faces[index]]:
                 stack.extend(neighbours[index])
                 keep[faces[index]] = True
+        # The exposed warp along a rent bleaches before the sound dye.
+        edge_ids=np.unique([x for e in edges for x in e])
+        wear=np.isin(ids,edge_ids)
+        c[faces]*=np.where(wear[...,None],np.array([.79,1.36,1.53]),1.)
         m.parts.setdefault(CLOTH,[]).append((xyz[keep],st[keep],c[keep],n[keep]))
         for i in range(1,hi-lo,2):
             a = p[-1,i]
@@ -280,4 +446,33 @@ def pennon(w=.76,h=6.8,seed=1):
             m.grid(CLOTH,np.stack([path,b],1),tex,[1.23,.37,.26],flip=True)
     for x in (-.135*w,0,.135*w):
         craft.turns(m,(x,-.18,.02),(1,0,0),.063,.063,3,.011,ROPE)
+    return m
+
+
+def broken_coping(w=4.8, seed=18):
+    """On the south run of an unfinished tower. Six risers follow T.head."""
+    import vs_green as green
+    import vs_root as root
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    r=w/2
+    span=w/6
+    for j in range(6):
+        h=.45+.31*(5-j)
+        x=-r+span*(j+.5)
+        _knocked(m,(x,-r+.23,h-.143),(span-.018,.62,.29),seed+j)
+        # The chips seat in the exposed edge of the vertical joint.
+        for i in range(4):
+            dx=rng.uniform(-.28,.28)*span
+            z=h+.011+rng.uniform(-.061,.051)
+            block(m,(x+dx,-r+rng.uniform(-.047,.029),z),
+                  (rng.uniform(.085,.216),.146,rng.uniform(.066,.13)),
+                  rand((seed,j,i)),yaw=rng.uniform(-.5,.5),solid=False)
+        if j not in (2,3):
+            m.add(green.fringe(.92,.67+.36*(j%3),seed+j),(x,-r-.076,h+.095))
+        if j in (0,1,4):
+            line=[(x-.21,-r+.32,h-.06,.064),(x,-r-.02,h+.14,.052),
+                  (x+.09,-r-.17,h+.08,.058),(x+.22,-r-.137,h-.24,.035),
+                  (x+.36,-r-.105,h-.39,.026),(x+.42,-r+.13,h-.55,.008)]
+            root._limb(m,rng,line,6,3)
     return m

@@ -2,20 +2,22 @@
  "leave": "Keep the stripping of the place visible. The removed armour leaves empty hooks. The workers are packing goods into lidded cases. Crates, sacks, pallet, worktables and tools use measured held stand-ins. Judge the placement, leave their proxy surfaces out.",
  "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
  "renders": [
-  "trackhigh-doors-1.jpg",
-  "trackhigh-doors-2.jpg",
-  "trackhigh-doors-3.jpg",
-  "trackhigh-doors-4.jpg"
+  "HarnessHall-flute65-1.jpg",
+  "HarnessHall-flute65-3.jpg",
+  "HarnessHall-flute65-4.jpg",
+  "HarnessHall-flute65-5.jpg",
+  "HarnessHall-flute65-6.jpg"
  ],
  "renders_sha": [
-  "dbb56c9966018c30f23d6431c8bcda048e3244e94a6ab3d9e313f932bddb2815",
-  "e6bccae2b4796fe939b9adb42d7c7fd8b6b29e6cd7a2ef785250f58ca4a55f95",
-  "9ffc009a621b668575cba4de91474a826320f923e8cc6d40137247aabb78e15c",
-  "dd51d847131edf439d0e4f45fa68757819b7471f8a8eb9d0fdb37d312e6d7f04"
+  "d3b03cd85b0afdc1164b37a97bde095e52c28d49da09c18d89f76ecd4a5c5941",
+  "90d159dbe2580ca2ae66dc36c4f7a7f2ce8877dbd20ee5bcadb024d1d53e1469",
+  "b14cb49c0efafe7c33ec2802fde0554aee11d620f68bf5ce57a2ee43fcd9cbf2",
+  "1ada61ee73f01870258d0ffc34506cb880352b68b29c53f24a16966a7984aec6",
+  "f0693370ba27b17cc10194da5e89bf5c383593be58a7557cc0ca7694b2cd0370"
  ],
  "whole": {
-  "score": 89,
-  "says": "A hard black cage shadow obscures the vault ribs. The crescent fades into the back wall. Angular silt seams and a bright strip of projecting masonry compete with the hanging shells."
+  "score": 95,
+  "says": "Deeply corrugated shells, chain lamps, repeated vault bays, stripped racks and packing clusters carry the full depth of the hall. The pier wounds and silt have less local texture than the study."
  },
  "squares": [
   {
@@ -28,9 +30,9 @@
     3.3
    ],
    "render": 2,
-   "there": "Red inset with a raised spray of fluted leaves inside nested mouldings.",
-   "says": "Deep relief, layered rims and weathered brick give the niche comparable richness.",
-   "score": 98
+   "there": "Stepped pointed surround, rust backing and raised leaf sprays on a pointed slab",
+   "says": "Deep relief and nested mouldings compensate for angular petal tips.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -42,8 +44,8 @@
     3.4
    ],
    "render": 2,
-   "there": "Lantern with interlocked rings, scalloped panes and a pointed cage.",
-   "says": "The linked chain and tracery add detail beyond the study.",
+   "there": "Linked chain, scalloped metal lattice and glowing red panes between pointed caps",
+   "says": "Individual links and overlapping cage bars give ample detail.",
    "score": 100
   },
   {
@@ -56,23 +58,23 @@
     3.7
    ],
    "render": 1,
-   "there": "Jointed ribs with three narrow mouldings crossing courses of rough stone.",
-   "says": "Weathered courses and stepped rib edges have comparable depth.",
-   "score": 97
+   "there": "Moulded stone ribs with transverse joints over courses of weathered blocks",
+   "says": "The arch profiles and irregular block seams have comparable depth.",
+   "score": 98
   },
   {
    "square": "A4",
    "shows": "Wall cornice and fluted pier with broad spalled patch above the rack",
    "ours": [
-    6.5,
+    3.5,
     0,
-    8.2,
-    4.9
+    6,
+    4.5
    ],
-   "render": 1,
-   "there": "Bright projecting course of rough blocks over the fluted pier.",
-   "says": "Squared ledges interrupt the flutes. The study shows thin curling edges and fine cracks crossing the chipped corner.",
-   "score": 78
+   "render": 5,
+   "there": "Fluted pier with a dark angular break over a rounded exposed corner",
+   "says": "The study has a coarser broken core with branching flakes along the lip. Here the exposed stone remains smooth and the lip reads as a black slit.",
+   "score": 88
   },
   {
    "square": "B1",
@@ -84,9 +86,9 @@
     7.3
    ],
    "render": 1,
-   "there": "Recessed ridged end inside a corroded riveted band.",
-   "says": "The raised studs and rippled grain carry comparable detail around the opening.",
-   "score": 97
+   "there": "Ribbed shell mouth with a studded, oxidised band and pebbled ridges",
+   "says": "The built lip and fasteners add depth where the surface grain is more uniform.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -98,9 +100,9 @@
     7.5
    ],
    "render": 1,
-   "there": "Dipped bronze rails with studs, hanging stirrups and a second ribbed shell.",
-   "says": "Layered straps and fittings add depth along the finely pitted ribs.",
-   "score": 98
+   "there": "Hanging shells with curved rims, stained straps, studs and stirrups",
+   "says": "The secondary tackle gives comparable intricacy along the deeply folded sides.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -112,8 +114,8 @@
     9.9
    ],
    "render": 2,
-   "there": "Bossed crescent above stepped lintel and arch with a web pattern.",
-   "says": "The incised arch and relief in the niche exceed the detail visible in the study.",
+   "there": "Inlaid crescent with central boss on stepped ledges above an engraved arch",
+   "says": "Multiple tiers, tracery and relief enrich the end wall.",
    "score": 100
   },
   {
@@ -126,9 +128,9 @@
     9.5
    ],
    "render": 3,
-   "there": "Plank rack with capped pegs, empty hooks and four buckled harness loops.",
-   "says": "Short hooks merge into the rails. The buckles lack the thin worn edges of the study metalwork. Removed armour excluded.",
-   "score": 93
+   "there": "Plank rack with patinated stays, capped hooks, buckles and hanging loops",
+   "says": "Empty hooks are intentional. Studs, buckles, grain and layered rails carry the detail.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -140,9 +142,9 @@
     10
    ],
    "render": 1,
-   "there": "Scattered pointed fragments along thin dark seams below the shell.",
-   "says": "Repeated pyramidal chips stand upright across the silt. The study has flattened flakes that cluster along tapering splits.",
-   "score": 80
+   "there": "Silt over shadowed flags with scattered fractures beside the shell shadow",
+   "says": "The transition across the flag joints lacks the study's small rough ridges and flakes.",
+   "score": 91
   },
   {
    "square": "C2",
@@ -154,9 +156,9 @@
     10
    ],
    "render": 1,
-   "there": "Wide sandy strip with angular seams and a sawtooth edge across the flags.",
-   "says": "Long straight joints and triangular bites in the edge lack the branching fissures, lifted crust and gradual thinning onto stone.",
-   "score": 76
+   "there": "Broad dusty track with split lines and loose chips on the paving edge",
+   "says": "The long smooth stretches between cracks lack the fine crust breaking up the study's surface.",
+   "score": 94
   },
   {
    "square": "C3",
@@ -168,24 +170,24 @@
     8.3
    ],
    "render": 1,
-   "there": "Crate in front of two sacks beside a closed case at the edge of the aisle.",
-   "says": "The close grouping and staggered depths leave a clear path as in the study. Proxy surfaces excluded.",
+   "there": "Crate in front of paired sacks and adjacent lidded cases at the aisle edge",
+   "says": "Overlapping groups leave a clear path and keep goods close to the rack. Proxy surfaces excluded.",
    "score": 98
   },
   {
    "square": "C4",
    "shows": "Lower rack pegs, rolled goods, greaves and deeply flaked pier base",
    "ours": [
-    6.2,
-    6.5,
-    8.3,
+    2.9,
+    5.8,
+    6.05,
     10
    ],
-   "render": 1,
-   "there": "Lower hooks and rolled goods beside a thick strip of masonry against the pier.",
-   "says": "The facing ends in a dark slot. The study has shallow flaking and fractures that wrap around the base. Removed greaves excluded.",
-   "score": 82
+   "render": 5,
+   "there": "Pier foot with a broken fluted layer beside empty lower hooks and rolls",
+   "says": "The exposed core has nearly the same polish as the outer stone. The study shows jagged exfoliation at several scales.",
+   "score": 89
   }
  ],
- "whole_sha": "20cca5c01ad6df93a7b7b347e661673833434f65c494656c0c45029fcba33517"
+ "whole_sha": "ed6a3b33725e61e502e769c6c5a597f1ae3209872ac796f27f46f64a3e04ec91"
 }
