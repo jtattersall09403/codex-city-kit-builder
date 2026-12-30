@@ -71,3 +71,12 @@ The owner: "our images don't have to end up looking *exactly* like the reference
 2. Another shape, colour or design that is as well made and as rich scores full. What is odd or impossible in the study, or that you leave out on purpose, goes under "leave" in its row and to the reader, and is not counted.
 3. A pair must show the same thing. A square of trees is held against our trees or not counted, never against a wall.
 4. Do not change a design to look more like its study. Raise what is poorer made.
+
+## The theatre, read square by square (a trial by a fresh reader, 18:10 UTC)
+
+Ours was drawn only 680 pixels wide, so its scores are rough: about a third of the study's quality and detail. Draw it 2560 wide and have it read again. What came up, by how many squares it touches:
+
+- **The arcade** (5 squares): the scallops over the arches are scratched lines, the pilasters and mouldings nearly flat, the grilles lost in the dark. Give the scallops, ribs and arch mouldings real depth, and the bronze a worn bright edge that catches light. Your pointed arches and fluted pilasters are a design of your own and stay.
+- **The seats and steps** (3): plain blocks with clean edges and the same tuft of grass repeated. Worn lips, chipped and sunk stones, moss in the joints, growth that differs.
+- **The floor's inlay** (2): reads as painted lines. A raised metal fillet set in a cut groove.
+- **The centrepiece and the blue passage** (2): a thin hoop on a block, and a flat glowing opening. The one needs a sculpted form, the other a depth that one looks into.
