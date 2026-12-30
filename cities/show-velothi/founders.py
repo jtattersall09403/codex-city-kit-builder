@@ -1,0 +1,69 @@
+"""Dralas Tomb. The high sill has kept the water out of the founders' vault."""
+import math
+
+from place import M, Room
+import vs_hall as H
+
+
+def founders(s):
+    r = Room("Founders", "The founders of Dralas", s, "temple", "the family of Dralas",
+             "Seven names under red silk. The chief has taken the founder’s ring and left the first ship’s papers.",
+             dict(who="the robbers’ chief", before="the wet landing in AshWalk", use="temple", open="always",
+                  lock="none", gives=[dict(kind="treasure", new=True, at=["plunder"],
+                      what="the founder’s black stone ring of magicka, in the chief’s pouch by the plunder")]),
+             haze=.009, ambient=(.235, .218, .21))
+    radius = 4.
+    r.put("DralasCrown", lambda: H.round_room(radius, "duuupuuu", wall=3.4, high=2.65, seed=53), big=True)
+    r.zone("A", (-radius, -radius, 0.), (radius, radius, 6.05))
+    r.door("velothi/founders/in", 0., -radius-.48, 0., math.pi, "up the stair to AshWalk",
+           "velothi/founders", kind="inside")
+    # The chain enters the solid crown at 3.40 + 2.65 sin(1.45).
+    r.lamp("first-star", "star", 0., 0., 6.04, drop=3.2, upright=True, colour=(1., .72, .39))
+    r.put("DralasSilk", lambda: M.banner(1.54, 1.83, torn=True), 0., radius, 0., 3.24)
+    for side in (-1, 1):
+        r.lamp(f"ruby-{side}", "bracket", side*1.17, radius, 3.04, colour=(1., .34, .16), light=False, why="one lamp over the table lights both tablets and silk")
+
+    # One long support for seven tablets. The two youngest names flank the oldest pair.
+    r.put("DralasNames", lambda: M.slab(3., .68, .58, "scallop"), 0., 3.29)
+    for i, height in enumerate((.64, .96, .79, 1.21, .79, .96, .64)):
+        r.put(f"DralasTablet{i}", lambda i=i, h=height: M.tablet(.45 if i == 3 else .356, h, .04, 40+i),
+              (i-3)*.424, 3.18, 0., .58)
+
+    r.put("DralasTable", lambda: M.slab(2.76, 1.32, .71), 0., 0.)
+    # A second strip of the household silk hangs from pins in the front stone lip.
+    r.put("DralasFringe", lambda: M.banner(.75, .56, torn=True), 0., -.58, 0., .61)
+    for key, x in (("west-cup", -.91), ("east-cup", .91)):
+        r.top(key, x, 0., .71, math.pi, (.82, 1.14, .72), "glazed bowl|ash salts|coin",
+              "household", "a bowl for each shore, with ash and the fare for the crossing", amount="few")
+    r.top("passage", 0., .02, .71, math.pi, (.98, 1.14, .65), "certificate|certificate|gem ruby",
+          "household", "two rolls recording passage for the living and the dead", amount="few")
+
+    # Each recess is .98 deep. A seated .952 m urn clears the underside of the upper board by .108 m.
+    bequests = (
+        ("shipwright", "hammer|chisel|old velothi scrap|wax", "his tools and the last of the ship’s bronze"),
+        ("pilot", "chart|horn|beaker|shell", "her horn and the chart of the southern passage"),
+        ("scribe", "book|ink|pen|certificate|beaker", "the hand that wrote the names"),
+        ("guard", "chitin plate|leather strips|iron dagger|wax", "the guard’s knife and the ties of her armour"),
+        ("healer", "nightshade|glazed pot|ash salts|beaker", "his medicines in a glazed pot"),
+        ("child", "doll|shell|book|apple", "a shell and a doll that came all the way from home"),
+    )
+    for i, (person, gifts, why) in zip((1, 2, 3, 5, 6, 7), bequests):
+        a = i*math.pi/4
+        c, t = math.cos(a), math.sin(a)
+        x, y = (radius+.48)*t, -(radius+.48)*c
+        side = 1 if i < 4 else -1
+        r.stand(person+"-urn", "woven urn", x+side*.52*c, y+side*.52*t, a,
+                why=f"the {person}’s ashes, tied into a travelling case", z=.28)
+        r.top(person+"-foot", x-side*.49*c, y-side*.49*t, .28, a, (.91, .8, .94),
+              "beaker|bowl|nightshade" if i%2 else "beaker|ash salts|apple|bowl", "household",
+              "the family’s fresh offering beside the funeral beaker", amount="some")
+        r.top(person+"-crown", x, y, 1.46, a, (1.85, .8, .72), gifts, "household", why, amount="some" if i in (1, 3, 6) else "full")
+
+    r.stand("plunder", "dunmer box", -2.98, .69, -math.pi/2, "container",
+            "the chief has slipped the black ring into his pouch and shut the box on the beakers",
+            user="the robbers’ chief", contents="household", lock=1)
+    r.stand("tools", "small chest", -3.04, -.52, -math.pi/2, "container",
+            "the robbers’ prying irons and a strip of silk to wrap them", user="the robbers", contents="tools")
+    r.hold("helm", "Journey to Baan Malur.esp:29D415", -2.31, .38, .06, -.37, "the last of the plunder waits for a wrapping")
+    r.free("circuit", "a dry walk around the offering table to all six burials and back to the wet stair")
+    r.views = {"the first crossing": ((.06, -3.92, 1.54), (0., 2.9, 1.71), 17)}

@@ -21,6 +21,8 @@ For a cumulative build pass every built module to build.py. Run record.py for ne
 
 The second assembly is Sea tombs. Build with `python cities/show-velothi/build.py street sea --clean` after running rooms.py for both. Explore sea-tombs and add `python cities/show-velothi/inspect_views.py sea-tombs tide` for the west face, reverse views, road and piers. Run loose.py to test for a group of goods that finds no room in preview.
 
+The third assembly is Dralas Tomb. Build with `python cities/show-velothi/build.py street sea ash --clean` after rooms.py. Explore ash-street and add the mound views. The east door takes the visitor into AshWalk and the high wet sill leads to Founders. The three comparisons are ash-street, AshWalk and Founders. The bank returns use pairs of top points, one pair at each height. Keep the long shell cap off a stepped run.
+
 ## Still owed
 
-Ash street, Netch farm and Silk courts in order. Each needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.
+Netch farm and Silk courts in order. Each needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.

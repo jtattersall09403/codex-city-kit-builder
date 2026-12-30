@@ -10,21 +10,21 @@ Read from all 18 records of [places.md](places.md). Coldbrine Mine is built alre
 | --- | --- | --- | --- | --- | --- |
 | **Building, outside** | | | | | |
 | Black tower in storeys that taper by one step, three to nine storeys high | 8 | Bala Karag, Balormaak, Kaochalit, Kornakim, Vorannuhl, Ald Sethan, Andalas Manor, Yina | make | High doors, Sea tombs, Silk courts | `tower.stack`: one series of storeys; a small tower is the upper part of a great one |
-| Storey faces: plain, blind arch, slit, window, door, niche | 12 | Bala Karag, Balormaak, Kaochalit, Kornakim, Vorannuhl, Ald Sethan, Andalas Manor, Yina, Virtluush, Dralas Tomb, Maren Tomb, Tenmal | make | High doors, Sea tombs, Silk courts, Ash street | a letter for each side of a storey |
+| Storey faces: plain, blind arch, slit, window, door, niche | 12 | Bala Karag, Balormaak, Kaochalit, Kornakim, Vorannuhl, Ald Sethan, Andalas Manor, Yina, Virtluush, Dralas Tomb, Maren Tomb, Tenmal | make | High doors, Sea tombs, Silk courts | a letter for each side of a storey |
 | Claw buttress at a corner or on a wall | 10 | Bala Karag, Balormaak, Kaochalit, Kornakim, Vorannuhl, Ald Sethan, Andalas Manor, Virtluush, Ovezza, Tenmal | make | High doors, Sea tombs, Silk courts | `tower.claw`, foot, run and hooked tip |
 | Tower heads: stepped dome under claws, scalloped terrace, unfinished with stacked stone, fallen in | 7 | Bala Karag, Balormaak, Kaochalit, Kornakim, Vorannuhl, Ald Sethan, Andalas Manor | make | High doors, Sea tombs, Silk courts | `tower.head` |
 | Egg-headed doorway with carved surround and bronze door | 15 | Bala Karag, Balormaak, Kaochalit, Kornakim, Ovezza, Tenmal, Vorannuhl, Dralas Tomb, Andalas Manor, Ald Sethan, Maren Tomb, Virtluush, Kharraluhl, Tselan, Luntoc | make | High doors, Sea tombs, Ash street, Silk courts | one opening shape in four widths; one leaf |
 | Door high in a wall, with its lip, brackets and planks to it | 3 | Balormaak, Bala Karag, Ald Sethan | make | High doors, Sea tombs | `tower.lip` |
 | Arch from a roof to a door, and the arch of a quay | 4 | Bala Karag, Ovezza, Ald Sethan, Tenmal | make | Sea tombs | `tower.span`: any span and fall |
-| Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub | 12 | Bala Karag, Kaochalit, Ovezza, Tenmal, Vorannuhl, Andalas Manor, Virtluush, Yina, Kharraluhl, Tselan, Dralas Tomb, Luntoc | make | Silk courts, Sea tombs, High doors | `wall.run` with a top line you draw or that breaks from a seed |
+| Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub | 12 | Bala Karag, Kaochalit, Ovezza, Tenmal, Vorannuhl, Andalas Manor, Virtluush, Yina, Kharraluhl, Tselan, Dralas Tomb, Luntoc | make | Silk courts, Sea tombs, High doors, Ash street | `wall.run` with a top line you draw or that breaks from a seed |
 | Gate in a free wall | 5 | Virtluush, Yina, Kharraluhl, Kaochalit, Vorannuhl | make | High doors, Sea tombs, Silk courts | `wall.run` with a doorway |
 | Stepped dome on the ground: whole, split, sunk, broken | 4 | Kornakim, Dralas Tomb, Kaochalit, Kharraluhl | make | Ash street, Silk courts | `dome.shell`, with a crack or a bite |
 | House of stone ribs with a shell roof: whole, ribs alone | 3 | Kharraluhl, Kaochalit, Vorannuhl | make | Silk courts | `dome.ribs` |
 | Low black tomb: upright, leaning, open | 6 | Dralas Tomb, Kaochalit, Maren Tomb, Bala Karag, Kornakim, Vorannuhl | make | Ash street, Sea tombs | `tomb.low` |
 | Tomb front cut in a face, lintel for a name | 5 | Maren Tomb, Dralas Tomb, Bala Karag, Tselan, Kharraluhl | make | Ash street, Silk courts | `tomb.front`; stands on any cliff of the rocks kits |
-| Black paving in slabs: court, street, causeway, kerb | 12 | Bala Karag, Balormaak, Crooked Causeway, Kaochalit, Kornakim, Ovezza, Tenmal, Virtluush, Kharraluhl, Tselan, Vorannuhl, Ald Sethan | make | High doors, Sea tombs, Netch farm, Silk courts | `wall.paving` over any outline, with stones missing |
+| Black paving in slabs: court, street, causeway, kerb | 12 | Bala Karag, Balormaak, Crooked Causeway, Kaochalit, Kornakim, Ovezza, Tenmal, Virtluush, Kharraluhl, Tselan, Vorannuhl, Ald Sethan | make | High doors, Sea tombs, Netch farm, Silk courts, Ash street | `wall.paving` over any outline, with stones missing |
 | Outdoor stair and stepped block | 8 | Balormaak, Ovezza, Tenmal, Tselan, Yina, Maren Tomb, Virtluush, Ald Sethan | make | High doors, Sea tombs, Silk courts | `wall.stair`, `wall.stepped` |
-| Rubble and fallen blocks | 10 | Kaochalit, Vorannuhl, Kharraluhl, Andalas Manor, Virtluush, Kornakim, Ovezza, Bala Karag, Maren Tomb, Tselan | make | High doors, Silk courts, Sea tombs | `wall.fall` |
+| Rubble and fallen blocks | 10 | Kaochalit, Vorannuhl, Kharraluhl, Andalas Manor, Virtluush, Kornakim, Ovezza, Bala Karag, Maren Tomb, Tselan | make | High doors, Silk courts, Sea tombs, Ash street | `wall.fall` |
 | Chimney in black stone, any height | 4 | Yina, Luntoc, Andalas Manor, Balormaak | make | High doors | `tower.chimney` |
 | Low-pitched slab roof, whole and holed | 5 | Yina, Luntoc, Kaochalit, Tselan, Crooked Causeway | make | Netch farm | `tower.barn` roof |
 | Square stone barn or farmhouse | 3 | Crooked Causeway, Luntoc, Yina | make | Netch farm | `tower.barn` |
@@ -67,18 +67,15 @@ Read from all 18 records of [places.md](places.md). Coldbrine Mine is built alre
 | Farm things: saltrice, baskets, tools | 4 | Crooked Causeway, Tenmal, Luntoc, Tselan | held | Netch farm | table.json and the library's wares |
 | Raft, reed ground, boats | 5 | Ovezza, Yina, Luntoc, Ald Sethan, Bala Karag | floating, wreck-timber | none | their kits; the tower's foot in water is the joint |
 
-**Coverage, as planned: the five scenes would show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted. 2 scenes list 39 of 51 parts (76%).
+**Coverage, as planned: the five scenes would show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted. 3 scenes list 42 of 51 parts (82%).
 
 Still to show
 
-- Stepped dome on the ground: whole, split, sunk, broken
 - House of stone ribs with a shell roof: whole, ribs alone
-- Tomb front cut in a face, lintel for a name
 - Low-pitched slab roof, whole and holed
 - Square stone barn or farmhouse
 - Dome of netch hide sewn over hoops, three sizes, lit through
 - Round pit with a ramp down its side
-- Roots through a crack or a wall
 - Old spider silk: sheet between walls, ceiling, hanging
 - Hung cage
 - Hides on racks, vats of jelly, netch leather

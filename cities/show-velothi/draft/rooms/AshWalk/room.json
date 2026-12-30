@@ -1,0 +1,1407 @@
+{
+ "shell": "AshWalk",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/AshWalk",
+ "title": "The street of the dead",
+ "turn": 0,
+ "about": "ash gives way to mud and then to water",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.231,
+   0.2585,
+   0.264
+  ],
+  "down": [
+   0.168,
+   0.188,
+   0.192
+  ],
+  "sides": [
+   0.21,
+   0.235,
+   0.24
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the family of Dralas",
+  "for": "the family of Dralas"
+ },
+ "gives": {
+  "who": "the tomb robbers",
+  "before": "the family from Archon",
+  "use": "temple",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "funeral beakers and bonemold",
+    "new": false,
+    "at": [
+     "robbery"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "the family of Dralas",
+ "arrival": [
+  0.0,
+  0.84,
+  1.15,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/mound/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/mound",
+   "position": [
+    0.0,
+    -0.41,
+    1.15,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    0.84,
+    1.15,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "to the mound"
+  },
+  {
+   "slot": "velothi/founders",
+   "base": "ARGVsLeaf",
+   "kind": "inside",
+   "leaves": 1,
+   "partner": "velothi/founders/in",
+   "position": [
+    0.0,
+    24.4,
+    0.68,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    23.15,
+    0.68,
+    -3.1416
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "down to the first graves"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.5,
+   0.0,
+   0.0
+  ],
+  "hi": [
+   4.5,
+   24.0,
+   3.0
+  ]
+ },
+ "zones": [
+  {
+   "zone": "street",
+   "lo": [
+    -4.5,
+    0.0,
+    0.0
+   ],
+   "hi": [
+    4.5,
+    24.0,
+    3.0
+   ],
+   "floor": 216.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "street-4w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.96,
+    13.5,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "street-4w-high",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.96,
+    13.5,
+    1.46,
+    -1.5708
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "street-4e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.96,
+    13.5,
+    0.28,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "street-4e-high",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.96,
+    13.5,
+    1.46,
+    1.5708
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "street-5w-high",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.96,
+    16.5,
+    1.22,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "street-6w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.96,
+    19.5,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "street-6w-high",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.96,
+    20.0,
+    1.46,
+    -1.5708
+   ],
+   "extent": [
+    0.86,
+    0.75,
+    0.64
+   ],
+   "built": true
+  },
+  {
+   "id": "street-6e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.96,
+    19.5,
+    0.28,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "street-6e-high",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.96,
+    20.0,
+    1.46,
+    1.5708
+   ],
+   "extent": [
+    0.86,
+    0.75,
+    0.64
+   ],
+   "built": true
+  },
+  {
+   "id": "opened",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -2.58,
+    5.0,
+    1.77,
+    -1.5708
+   ],
+   "extent": [
+    1.86,
+    0.74,
+    0.68
+   ],
+   "built": true
+  },
+  {
+   "id": "robbery.spot",
+   "role": "chest",
+   "position": [
+    -3.44,
+    2.88,
+    1.15,
+    -1.5708
+   ],
+   "extent": [
+    1.456,
+    0.78,
+    0.698
+   ],
+   "built": false
+  },
+  {
+   "id": "bag.spot",
+   "role": "store",
+   "position": [
+    -3.52,
+    1.59,
+    1.15,
+    0.4
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "pail.spot",
+   "role": "store",
+   "position": [
+    -2.4,
+    1.4,
+    1.15,
+    0.25
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "tools.spot",
+   "role": "store",
+   "position": [
+    2.45,
+    2.4,
+    1.15,
+    0.17
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "leather.spot",
+   "role": "store",
+   "position": [
+    3.43,
+    2.16,
+    1.15,
+    0.4
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "drink.spot",
+   "role": "store",
+   "position": [
+    3.51,
+    1.03,
+    1.15,
+    0.4
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "jar0.spot",
+   "role": "store",
+   "position": [
+    -3.82,
+    15.76,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "jar1.spot",
+   "role": "store",
+   "position": [
+    3.73,
+    14.86,
+    0.0,
+    0.32
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "jar2.spot",
+   "role": "store",
+   "position": [
+    -3.64,
+    18.46,
+    0.0,
+    0.64
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "jar3.spot",
+   "role": "store",
+   "position": [
+    3.82,
+    19.05,
+    0.0,
+    0.96
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "jar4.spot",
+   "role": "store",
+   "position": [
+    -3.73,
+    22.6,
+    0.0,
+    1.28
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "jar5.spot",
+   "role": "store",
+   "position": [
+    3.64,
+    22.58,
+    0.0,
+    1.6
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "urn0.spot",
+   "role": "store",
+   "position": [
+    -5.0,
+    19.08,
+    1.46,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "urn1.spot",
+   "role": "store",
+   "position": [
+    5.0,
+    19.08,
+    1.46,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "stars-0",
+   "kind": "lantern",
+   "at": [
+    -1.1,
+    2.8,
+    4.92
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar21Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "stars-1",
+   "kind": "lantern",
+   "at": [
+    1.4,
+    4.7,
+    4.975
+   ],
+   "light": false,
+   "fixture": "ARGVsLampStar17Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "why": "several stars share a pool of lamplight",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "stars-2",
+   "kind": "lantern",
+   "at": [
+    0.15,
+    6.2,
+    4.9
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar24Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "stars-3",
+   "kind": "lantern",
+   "at": [
+    -1.23,
+    8.0,
+    5.108
+   ],
+   "light": false,
+   "fixture": "ARGVsLampStar16Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "why": "several stars share a pool of lamplight",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "stars-4",
+   "kind": "lantern",
+   "at": [
+    0.7,
+    11.7,
+    4.42
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar26Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "stars-5",
+   "kind": "lantern",
+   "at": [
+    1.6,
+    14.6,
+    4.637
+   ],
+   "light": false,
+   "fixture": "ARGVsLampStar20Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "why": "several stars share a pool of lamplight",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "stars-6",
+   "kind": "lantern",
+   "at": [
+    -1.55,
+    16.35,
+    4.096
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar26Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "stars-7",
+   "kind": "lantern",
+   "at": [
+    -0.6,
+    19.2,
+    5.5
+   ],
+   "light": false,
+   "fixture": "ARGVsLampStar18Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "why": "several stars share a pool of lamplight",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "stars-8",
+   "kind": "lantern",
+   "at": [
+    0.85,
+    21.5,
+    4.22
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar28Upright",
+   "colour": [
+    1.0,
+    0.69,
+    0.36
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "ruby-0",
+   "kind": "lantern",
+   "at": [
+    -2.92,
+    3.57,
+    2.229
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb0",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-1",
+   "kind": "lantern",
+   "at": [
+    2.92,
+    3.27,
+    2.411
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb1",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-2",
+   "kind": "lantern",
+   "at": [
+    2.92,
+    7.17,
+    2.153
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb2",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-3",
+   "kind": "lantern",
+   "at": [
+    -3.023,
+    12.49,
+    1.172
+   ],
+   "light": true,
+   "fixture": "ARGVsStreetTomb3",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "ruby-4",
+   "kind": "lantern",
+   "at": [
+    2.784,
+    12.0,
+    1.469
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb4",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-5",
+   "kind": "lantern",
+   "at": [
+    -2.71,
+    15.95,
+    1.09
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb5",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-6",
+   "kind": "lantern",
+   "at": [
+    3.157,
+    15.77,
+    0.775
+   ],
+   "light": true,
+   "fixture": "ARGVsStreetTomb6",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "ruby-7",
+   "kind": "lantern",
+   "at": [
+    -3.076,
+    19.43,
+    0.88
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb7",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-8",
+   "kind": "lantern",
+   "at": [
+    2.731,
+    19.25,
+    1.068
+   ],
+   "light": false,
+   "fixture": "ARGVsStreetTomb8",
+   "colour": [
+    1.0,
+    0.16,
+    0.05
+   ],
+   "why": "the stars light the graves",
+   "reach": 3.7,
+   "strength": 0.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "breach",
+   "kind": "daylight",
+   "at": [
+    -3.92,
+    10.5,
+    1.9
+   ],
+   "reach": 4.6,
+   "strength": 0.93,
+   "colour": [
+    0.5,
+    1.0,
+    0.63
+   ],
+   "shadow": false
+  }
+ ],
+ "water": 0.44,
+ "people": [],
+ "held": [
+  {
+   "id": "pick",
+   "want": "pickaxe",
+   "item": "Skyrim.esm:0E3C16",
+   "at": [
+    -1.56,
+    2.25,
+    1.2
+   ],
+   "turn": 0.0,
+   "why": "to lever up the lids"
+  }
+ ],
+ "refs": [
+  {
+   "id": "velothi/63c41dfa39a15a6d",
+   "mesh": "ARGVsBay90pp0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/15e4883285c37697",
+   "mesh": "ARGVsBay90pp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/a1dbaa9fe0da8908",
+   "mesh": "ARGVsBay90ww2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/dc75c3b0c18c6bbf",
+   "mesh": "ARGVsBay90bp0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    9.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c14ac4e7adc48d1c",
+   "mesh": "ARGVsBay90uu1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/5357be1e48694672",
+   "mesh": "ARGVsBay90ta2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/512d96fe30c28b25",
+   "mesh": "ARGVsBay90uu0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/ff6e422733c7d277",
+   "mesh": "ARGVsBay90pp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    21.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/e5b474a0a48a3614",
+   "mesh": "ARGVsAshEnd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    1.15
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/0ad7c90272ce28c7",
+   "mesh": "ARGVsOldEnd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    24.0,
+    0.68
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/db3c3a561b622a24",
+   "mesh": "ARGVsShipSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    21.22,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/7fe50ae01758d4b9",
+   "mesh": "ARGVsOldLanding",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c6f00f01d17b2d95",
+   "mesh": "ARGVsOldFace",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    23.91,
+    0.68
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/06dded34b735884b",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/mound/in",
+   "position": [
+    0.0,
+    -0.41,
+    1.15
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/1f3b0a22b4cd958b",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/founders",
+   "position": [
+    0.0,
+    24.4,
+    0.68
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/fedfa870a39795d6",
+   "mesh": "ARGVsAshStreet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/aa9c598d736a084a",
+   "mesh": "ARGVsBankRoot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.04,
+    10.5,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/17a45d3e5b034325",
+   "mesh": "ARGVsLampStar21Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.1,
+    2.8,
+    6.84
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/0cd02a0f93d9f71d",
+   "mesh": "ARGVsLampStar17Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    4.7,
+    6.495
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/6380751f3ceb8da5",
+   "mesh": "ARGVsLampStar24Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.15,
+    6.2,
+    7.12
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/eab03a06661fbf77",
+   "mesh": "ARGVsLampStar16Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.23,
+    8.0,
+    6.528
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/142057e32a71c4c2",
+   "mesh": "ARGVsLampStar26Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.7,
+    11.7,
+    6.84
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/7a78f5bbec5253bb",
+   "mesh": "ARGVsLampStar20Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6,
+    14.6,
+    6.457
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/d3d44ee09ac3d117",
+   "mesh": "ARGVsLampStar26Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    16.35,
+    6.466
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/60d696f40d8d96d4",
+   "mesh": "ARGVsLampStar18Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    19.2,
+    7.12
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/b69d598aaa9d4248",
+   "mesh": "ARGVsLampStar28Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.85,
+    21.5,
+    6.84
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/8115bee2f9488144",
+   "mesh": "ARGVsStreetTomb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.58,
+    5.0,
+    1.35
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/50937b8abd36284b",
+   "mesh": "ARGVsStreetTomb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    4.7,
+    1.46
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/d32cf495a1726d0b",
+   "mesh": "ARGVsStreetTomb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    8.6,
+    1.13
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/3e14876cf443cf98",
+   "mesh": "ARGVsStreetTomb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.58,
+    13.92,
+    0.34
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c99b18800b928a4a",
+   "mesh": "ARGVsStreetTomb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    13.43,
+    0.48
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/597f039f47fbfa56",
+   "mesh": "ARGVsStreetTomb5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.58,
+    17.38,
+    0.02
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/1f6600300fb4911b",
+   "mesh": "ARGVsStreetTomb6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    17.2,
+    0.03
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/a9216df04bdff8ea",
+   "mesh": "ARGVsStreetTomb7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.58,
+    20.86,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/690fb0a9ba9d4f05",
+   "mesh": "ARGVsStreetTomb8",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    20.68,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  }
+ ]
+}

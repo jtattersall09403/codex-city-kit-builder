@@ -27,11 +27,26 @@
  {
   "space": "SecondTomb",
   "made_by": "sea.py:second",
-  "for": "the navigator’s horn and the captain’s seal"
+  "for": "the navigator\u2019s horn and the captain\u2019s seal"
  },
  {
   "space": "BarredHall",
   "made_by": "sea.py:barred",
   "for": "the tide keeps the lowest offerings"
+ },
+ {
+  "space": "Mound",
+  "made_by": "ash.py:gifts",
+  "for": "fruit and oil at the family niche"
+ },
+ {
+  "space": "AshWalk",
+  "made_by": "ash.py:street",
+  "for": "the last dry ground before the ash turns to mud"
+ },
+ {
+  "space": "Founders",
+  "made_by": "founders.py:founders",
+  "for": "the names of the first seven"
  }
 ]

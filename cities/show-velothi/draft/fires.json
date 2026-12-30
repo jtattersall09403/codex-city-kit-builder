@@ -209,5 +209,45 @@
   "reach": 7.3,
   "strength": 1.0,
   "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/blessing",
+  "kind": "brazier",
+  "at": [
+   503.3,
+   18316.9,
+   201.6
+  ],
+  "light": true,
+  "fixture": "ARGVsOfferingBowl",
+  "width": 0.7,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/ash-street/mound",
+  "kind": "lantern",
+  "at": [
+   605.5,
+   17959.9,
+   242.2
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the brazier lights this recess",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
  }
 ]

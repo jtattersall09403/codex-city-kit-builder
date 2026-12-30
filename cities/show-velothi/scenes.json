@@ -376,6 +376,187 @@
     "Tablets with names",
     "Crates, sacks, chests and bedrolls of robbers and hired men"
    ]
+  },
+  {
+   "id": "ash-street",
+   "title": "The street of ash",
+   "peoples": [
+    "velothi"
+   ],
+   "review": true,
+   "line": "The family carried ash south for the dead. The living keep one path clear of it.",
+   "centre": [
+    0.0,
+    260.0
+   ],
+   "radius": 41,
+   "rooms": [
+    "AshWalk",
+    "Founders"
+   ],
+   "start": [
+    18.0,
+    257.84,
+    1.38,
+    270
+   ],
+   "hour": "day",
+   "props": "dun",
+   "names": {
+    "AshWalk": "The street of the dead",
+    "Founders": "The founders of Dralas"
+   },
+   "views": [
+    {
+     "name": "the ship",
+     "eye": [
+      17.8,
+      259.68,
+      3.0
+     ],
+     "look": [
+      6.0,
+      260.0,
+      5.2
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the offerings",
+     "eye": [
+      11.7,
+      263.0,
+      2.94
+     ],
+     "look": [
+      7.0,
+      259.53,
+      3.09
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the breach",
+     "eye": [
+      9.24,
+      255.41,
+      6.59
+     ],
+     "look": [
+      6.3,
+      260.1,
+      7.85
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the old crown",
+     "eye": [
+      -15.0,
+      270.0,
+      5.5
+     ],
+     "look": [
+      0.0,
+      260.0,
+      7.3
+     ],
+     "lens": 25
+    },
+    {
+     "name": "the constellation",
+     "room": "AshWalk",
+     "eye": [
+      -0.12,
+      0.24,
+      3.01
+     ],
+     "look": [
+      -0.45,
+      11.0,
+      2.29
+     ],
+     "lens": 14
+    },
+    {
+     "name": "the broken wall",
+     "room": "AshWalk",
+     "eye": [
+      -0.69,
+      11.97,
+      2.33
+     ],
+     "look": [
+      -3.87,
+      10.22,
+      1.53
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the oldest grave",
+     "room": "AshWalk",
+     "eye": [
+      -0.45,
+      16.1,
+      1.54
+     ],
+     "look": [
+      0.21,
+      23.91,
+      2.28
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the first crossing",
+     "room": "Founders",
+     "eye": [
+      0.06,
+      -3.92,
+      1.54
+     ],
+     "look": [
+      0.0,
+      2.9,
+      1.71
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "velothi-ruin-23-m97",
+    "velothi-ruin-28-m92",
+    "kornakim",
+    "kaochalit"
+   ],
+   "covers": [
+    "Egg-headed doorway with carved surround and bronze door",
+    "Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub",
+    "Stepped dome on the ground: whole, split, sunk, broken",
+    "Low black tomb: upright, leaning, open",
+    "Tomb front cut in a face, lintel for a name",
+    "Black paving in slabs: court, street, causeway, kerb",
+    "Rubble and fallen blocks",
+    "Hall in bays of three metres, three widths, ribbed egg vault",
+    "Bay sides: plain, urn shelves, tomb shelf, ash alcove, panelled, doorway, broken through",
+    "Round room under a dome",
+    "Ash pit with a name over it",
+    "Ash drift: dry, deep, turned to mud; the same shape in sand or silt",
+    "Water standing in a hall: ankle, knee, waist",
+    "Bronze door, inside and out",
+    "Stone stair between levels",
+    "Roots through a crack or a wall",
+    "Shelves and niches sized for urns",
+    "Burial urns, bowls, beakers",
+    "Ancestor altar with its web or ship, offering ledge",
+    "Hanging lamp of bronze and red glass; star lamp; bracket lamp; post lamp",
+    "Fire bowl of stone or bronze",
+    "Stone bench and stone table of the hall",
+    "Banner and hanging of red silk",
+    "Crates, sacks, chests and bedrolls of robbers and hired men",
+    "Bronze armour, bonemold, ebony and elven blades"
+   ]
   }
  ]
 }

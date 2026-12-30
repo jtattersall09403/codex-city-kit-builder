@@ -63,6 +63,27 @@ def test_scene_place_ids_and_return_routes():
             record = json.loads((DRAFT/"rooms"/room/"room.json").read_text())
             for door in record["doors"]:
                 pairs[door["partner"]] = (door["slot"], room)
-    assert len(pairs) == len(outside)
+    street = {d["slot"] for d in outside}
+    for slot, (other, room) in pairs.items():
+        if slot not in street:
+            assert pairs[other][0] == slot and pairs[other][1] != room
     for door in outside:
         assert pairs[door["slot"]] == (door["partner"], door["building"])
+
+
+def test_outdoor_flames_share_light_only_where_needed():
+    import itertools
+    import math
+    fires = json.loads((DRAFT/"fires.json").read_text())
+    for fire in fires:
+        assert not fire.get("shadow")
+        if not fire.get("light"):
+            assert fire["why"]
+    for a, b in itertools.combinations((f for f in fires if f["light"]), 2):
+        assert math.dist(a["at"], b["at"]) >= 8.4*70, (a["id"], b["id"])
+
+
+def test_published_groups_match_the_furnished_examples():
+    import runpy
+    source = runpy.run_path(str(CITY/"sets.py"))
+    assert source["build"]() == json.loads((KIT/"furnish.json").read_text())

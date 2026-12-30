@@ -91,7 +91,7 @@ def paving(outline, z=0., seed=0, gone=.06, kerb=True, mat=FLOOR, thick=.35, cel
                 continue
             n = np.array([(b-a)[1], -(b-a)[0]])/d
             zz = float(zf(*((a+b)/2)))
-            block(m, (*((a+b)/2+n*.10), zz-thick), (d-.02, .34, thick+.05), R, mat=mat, yaw=math.atan2(*(b-a)[::-1]), solid=False)
+            block(m, (*((a+b)/2+n*.10), zz-thick), (d-.02, .34, thick+.05), R, mat=mat, yaw=math.atan2(*(b-a)[::-1]), solid=True)
     from lite import collide
     collide.slab(m, g, zf, thick)
     return m

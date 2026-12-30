@@ -105,6 +105,35 @@ SPACES = {
         "salvage": group("The heavy box has sunk. The broken offerings lie against the opposite wall.",
                          ["heirloom"], ["lost lost2"], (0,1)),
     }),
+    "Mound": ("outdoors", {"stone": "wet basalt", "flowers": "nightshade violet", "fruit": "apple red"}, {
+        "visitors": group("Leave fresh fruit and a beaker on the lip of the niche. Stand the old flowers below it.",
+                          ["fruit-goods vase"], ["alms", "seat"], (0, 2)),
+        "lamps": group("Stand the oil by the lamp. Keep the tapers dry across the path with the next offering.",
+                       ["oil case"], ["bag"], (0, 1)),
+    }),
+    "AshWalk": ("rooms", {"ash": "dove grey", "metal": "warm brass", "water": "peat brown", "light": "leaf green"}, {
+        "digging": group("Leave one burial half cleared. Lay the pick flat on the dry landing, clear of the descent.",
+                         ["opened-goods pick"], ["pail", "tools"], (1, 2)),
+        "packing": group("Lock the first sale away from the damp. Keep the new beakers wrapped for the journey to Archon.",
+                         ["robbery bag"], ["leather", "drink"], (0, 2)),
+        "tideline": group("Give each family a beaker on both ledges. A sealed lower grave takes gifts only above its lid.",
+                          [], ["g-street-4w-low g-street-4w-high", "g-street-4e-low g-street-4e-high",
+                               "g-street-5w-high"], (1, 3)),
+        "oldest": group("Offset the urn on the upper shelf to leave room for its bowl. Keep the heavy bronze below.",
+                        [], ["urn0 g-street-6w-low g-street-6w-high", "urn1 g-street-6e-low g-street-6e-high"], (1, 2)),
+        "oil": group("Set sealed oil jars in pairs on opposite sides of the drowned road, leaving the middle open.",
+                     [], ["jar0 jar1", "jar2 jar3", "jar4 jar5"], (1, 3)),
+    }),
+    "Founders": ("rooms", {"silk": "faded madder", "metal": "honey gold", "stone": "sooty charcoal", "glass": "ruby red"}, {
+        "passage": group("Set a bowl for each shore. Lay the two rolls between them under the star, facing the names.",
+                         ["west-cup-goods passage-goods east-cup-goods"]),
+        "voyage": group("Keep the crossing chart above the pilot’s urn. Give each traveller a beaker beside the ashes.",
+                        [burial("pilot")], [burial("shipwright"), burial("scribe")], (0, 2)),
+        "household": group("Leave fresh gifts on the low board. Put each person’s possessions high in the arch.",
+                           [], [burial("guard"), burial("healer"), burial("child")], (1, 3)),
+        "plunder": group("Set the chief’s box by the side aisle where the robbers can see the stair without crossing the table.",
+                         ["plunder helm"], ["tools"], (0, 1)),
+    }),
 }
 
 

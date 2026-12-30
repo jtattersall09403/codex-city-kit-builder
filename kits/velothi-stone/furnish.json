@@ -4170,6 +4170,1294 @@
           ]
         }
       }
+    },
+    "Mound": {
+      "kind": "temple",
+      "palette": {
+        "stone": "wet basalt",
+        "flowers": "nightshade violet",
+        "fruit": "apple red"
+      },
+      "leave_free": [
+        "the way up to the ancestor door"
+      ],
+      "groups": {
+        "visitors": {
+          "habit": "Leave fresh fruit and a beaker on the lip of the niche. Stand the old flowers below it.",
+          "always": [
+            [
+              "fruit-goods",
+              "vase"
+            ]
+          ],
+          "optional": [
+            [
+              "alms"
+            ],
+            [
+              "seat"
+            ]
+          ],
+          "take": [
+            0,
+            2
+          ]
+        },
+        "lamps": {
+          "habit": "Stand the oil by the lamp. Keep the tapers dry across the path with the next offering.",
+          "always": [
+            [
+              "oil",
+              "case"
+            ]
+          ],
+          "optional": [
+            [
+              "bag"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "fruit-goods": {
+          "id": "fruit-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "fruit on the brow of the ledge",
+          "on": "fruit",
+          "extent": [
+            1.98,
+            0.56,
+            0.65
+          ]
+        },
+        "oil": {
+          "id": "oil",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "oil for the lamps",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "vase": {
+          "id": "vase",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "the old flowers",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "alms": {
+          "id": "alms",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "a basket of petals",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "seat": {
+          "id": "seat",
+          "piece": "stool",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "the old woman rests before going home",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "case": {
+          "id": "case",
+          "piece": "dunmer box",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "a dry box for the tapers",
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "bag": {
+          "id": "bag",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the family from Archon",
+          "why": "ash yams",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        }
+      }
+    },
+    "AshWalk": {
+      "kind": "temple",
+      "palette": {
+        "ash": "dove grey",
+        "metal": "warm brass",
+        "water": "peat brown",
+        "light": "leaf green"
+      },
+      "leave_free": [
+        "the dry way down to the flooded passage"
+      ],
+      "groups": {
+        "digging": {
+          "habit": "Leave one burial half cleared. Lay the pick flat on the dry landing, clear of the descent.",
+          "always": [
+            [
+              "opened-goods",
+              "pick"
+            ]
+          ],
+          "optional": [
+            [
+              "pail"
+            ],
+            [
+              "tools"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "packing": {
+          "habit": "Lock the first sale away from the damp. Keep the new beakers wrapped for the journey to Archon.",
+          "always": [
+            [
+              "robbery",
+              "bag"
+            ]
+          ],
+          "optional": [
+            [
+              "leather"
+            ],
+            [
+              "drink"
+            ]
+          ],
+          "take": [
+            0,
+            2
+          ]
+        },
+        "tideline": {
+          "habit": "Give each family a beaker on both ledges. A sealed lower grave takes gifts only above its lid.",
+          "always": [],
+          "optional": [
+            [
+              "g-street-4w-low",
+              "g-street-4w-high"
+            ],
+            [
+              "g-street-4e-low",
+              "g-street-4e-high"
+            ],
+            [
+              "g-street-5w-high"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "oldest": {
+          "habit": "Offset the urn on the upper shelf to leave room for its bowl. Keep the heavy bronze below.",
+          "always": [],
+          "optional": [
+            [
+              "urn0",
+              "g-street-6w-low",
+              "g-street-6w-high"
+            ],
+            [
+              "urn1",
+              "g-street-6e-low",
+              "g-street-6e-high"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "oil": {
+          "habit": "Set sealed oil jars in pairs on opposite sides of the drowned road, leaving the middle open.",
+          "always": [],
+          "optional": [
+            [
+              "jar0",
+              "jar1"
+            ],
+            [
+              "jar2",
+              "jar3"
+            ],
+            [
+              "jar4",
+              "jar5"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        }
+      },
+      "things": {
+        "opened-goods": {
+          "id": "opened-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:19DFC8",
+            "Dragonborn.esm:02B04E"
+          ],
+          "why": "the half-cleared burial",
+          "on": "opened",
+          "extent": [
+            1.86,
+            0.74,
+            0.68
+          ]
+        },
+        "g-street-4w-low": {
+          "id": "g-street-4w-low",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-4w-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "g-street-4w-high": {
+          "id": "g-street-4w-high",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-4w-high",
+          "extent": [
+            1.5,
+            0.8,
+            0.85
+          ]
+        },
+        "g-street-4e-low": {
+          "id": "g-street-4e-low",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-4e-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "g-street-4e-high": {
+          "id": "g-street-4e-high",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-4e-high",
+          "extent": [
+            1.5,
+            0.8,
+            0.85
+          ]
+        },
+        "g-street-5w-high": {
+          "id": "g-street-5w-high",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-5w-high",
+          "extent": [
+            2.05,
+            0.8,
+            0.85
+          ]
+        },
+        "g-street-6w-low": {
+          "id": "g-street-6w-low",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-6w-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "g-street-6w-high": {
+          "id": "g-street-6w-high",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-6w-high",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "g-street-6e-low": {
+          "id": "g-street-6e-low",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-6e-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "g-street-6e-high": {
+          "id": "g-street-6e-high",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "what the tide leaves in the shelf",
+          "on": "street-6e-high",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "robbery": {
+          "id": "robbery",
+          "piece": "fine chest",
+          "role": "container",
+          "owner": "the family of Dralas",
+          "why": "the first sale of the day",
+          "contents": "household",
+          "lock": 1,
+          "size": [
+            1.396,
+            0.72,
+            0.698
+          ],
+          "extent": [
+            1.456,
+            0.78,
+            0.698
+          ]
+        },
+        "bag": {
+          "id": "bag",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the new beakers",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "pail": {
+          "id": "pail",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "ash to sift",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "tools": {
+          "id": "tools",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "wrapped chisels",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "leather": {
+          "id": "leather",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "packing leather",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "drink": {
+          "id": "drink",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "clean water",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "jar0": {
+          "id": "jar0",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "jar1": {
+          "id": "jar1",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "jar2": {
+          "id": "jar2",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "jar3": {
+          "id": "jar3",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "jar4": {
+          "id": "jar4",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "jar5": {
+          "id": "jar5",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "burial oil sealed against the flood",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "urn0": {
+          "id": "urn0",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "an older burial",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "urn1": {
+          "id": "urn1",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "an older burial",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "pick": {
+          "id": "pick",
+          "role": "held",
+          "items": [
+            "Skyrim.esm:0E3C16"
+          ],
+          "why": "to lever up the lids"
+        }
+      }
+    },
+    "Founders": {
+      "kind": "temple",
+      "palette": {
+        "silk": "faded madder",
+        "metal": "honey gold",
+        "stone": "sooty charcoal",
+        "glass": "ruby red"
+      },
+      "leave_free": [
+        "a dry walk around the offering table to all six burials and back to the wet stair"
+      ],
+      "groups": {
+        "passage": {
+          "habit": "Set a bowl for each shore. Lay the two rolls between them under the star, facing the names.",
+          "always": [
+            [
+              "west-cup-goods",
+              "passage-goods",
+              "east-cup-goods"
+            ]
+          ],
+          "optional": [],
+          "take": [
+            0,
+            0
+          ]
+        },
+        "voyage": {
+          "habit": "Keep the crossing chart above the pilot’s urn. Give each traveller a beaker beside the ashes.",
+          "always": [
+            [
+              "pilot-urn",
+              "pilot-foot-goods",
+              "pilot-crown-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "shipwright-urn",
+              "shipwright-foot-goods",
+              "shipwright-crown-goods"
+            ],
+            [
+              "scribe-urn",
+              "scribe-foot-goods",
+              "scribe-crown-goods"
+            ]
+          ],
+          "take": [
+            0,
+            2
+          ]
+        },
+        "household": {
+          "habit": "Leave fresh gifts on the low board. Put each person’s possessions high in the arch.",
+          "always": [],
+          "optional": [
+            [
+              "guard-urn",
+              "guard-foot-goods",
+              "guard-crown-goods"
+            ],
+            [
+              "healer-urn",
+              "healer-foot-goods",
+              "healer-crown-goods"
+            ],
+            [
+              "child-urn",
+              "child-foot-goods",
+              "child-crown-goods"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "plunder": {
+          "habit": "Set the chief’s box by the side aisle where the robbers can see the stair without crossing the table.",
+          "always": [
+            [
+              "plunder",
+              "helm"
+            ]
+          ],
+          "optional": [
+            [
+              "tools"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "west-cup-goods": {
+          "id": "west-cup-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "few",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "a bowl for each shore, with ash and the fare for the crossing",
+          "on": "west-cup",
+          "extent": [
+            0.82,
+            1.14,
+            0.72
+          ]
+        },
+        "east-cup-goods": {
+          "id": "east-cup-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "few",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "a bowl for each shore, with ash and the fare for the crossing",
+          "on": "east-cup",
+          "extent": [
+            0.82,
+            1.14,
+            0.72
+          ]
+        },
+        "passage-goods": {
+          "id": "passage-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "few",
+          "items": [
+            "Skyrim.esm:033761",
+            "Skyrim.esm:033761",
+            "Skyrim.esm:063B42"
+          ],
+          "why": "two rolls recording passage for the living and the dead",
+          "on": "passage",
+          "extent": [
+            0.98,
+            1.14,
+            0.65
+          ]
+        },
+        "shipwright-urn": {
+          "id": "shipwright-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the shipwright’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "shipwright-foot-goods": {
+          "id": "shipwright-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "shipwright-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "shipwright-crown-goods": {
+          "id": "shipwright-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:05CAE1",
+            "Journey to Baan Malur.esp:04EF1F",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "ccBGSSSE037-Curios.esl:000827"
+          ],
+          "why": "his tools and the last of the ship’s bronze",
+          "on": "shipwright-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "pilot-urn": {
+          "id": "pilot-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the pilot’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "pilot-foot-goods": {
+          "id": "pilot-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0A9185",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "pilot-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "pilot-crown-goods": {
+          "id": "pilot-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "King of the Murkmire.esp:0F26BF",
+            "HearthFires.esm:00303F",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "her horn and the chart of the southern passage",
+          "on": "pilot-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "scribe-urn": {
+          "id": "scribe-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the scribe’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "scribe-foot-goods": {
+          "id": "scribe-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "scribe-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "scribe-crown-goods": {
+          "id": "scribe-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:04C3C8",
+            "Skyrim.esm:033761",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "the hand that wrote the names",
+          "on": "scribe-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "guard-urn": {
+          "id": "guard-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the guard’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "guard-foot-goods": {
+          "id": "guard-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "guard-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "guard-crown-goods": {
+          "id": "guard-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:0800E4",
+            "Skyrim.esm:01397E",
+            "ccBGSSSE037-Curios.esl:000827"
+          ],
+          "why": "the guard’s knife and the ties of her armour",
+          "on": "guard-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "healer-urn": {
+          "id": "healer-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the healer’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "healer-foot-goods": {
+          "id": "healer-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0A9185",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "healer-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "healer-crown-goods": {
+          "id": "healer-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:0B9BD2",
+            "Journey to Baan Malur.esp:0A9185",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "his medicines in a glazed pot",
+          "on": "healer-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "child-urn": {
+          "id": "child-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the child’s ashes, tied into a travelling case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "child-foot-goods": {
+          "id": "child-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the family’s fresh offering beside the funeral beaker",
+          "on": "child-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "child-crown-goods": {
+          "id": "child-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of Dralas",
+          "amount": "full",
+          "items": [
+            "HearthFires.esm:00C1DE",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:064B2E"
+          ],
+          "why": "a shell and a doll that came all the way from home",
+          "on": "child-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "plunder": {
+          "id": "plunder",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "the robbers’ chief",
+          "why": "the chief has slipped the black ring into his pouch and shut the box on the beakers",
+          "contents": "household",
+          "lock": 1,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "tools": {
+          "id": "tools",
+          "piece": "small chest",
+          "role": "container",
+          "owner": "the robbers",
+          "why": "the robbers’ prying irons and a strip of silk to wrap them",
+          "contents": "tools",
+          "size": [
+            0.724,
+            0.487,
+            0.524
+          ],
+          "extent": [
+            0.784,
+            0.547,
+            0.524
+          ]
+        },
+        "helm": {
+          "id": "helm",
+          "role": "held",
+          "items": [
+            "Journey to Baan Malur.esp:29D415"
+          ],
+          "why": "the last of the plunder waits for a wrapping"
+        }
+      }
     }
   },
   "items": {
@@ -4375,6 +5663,20 @@
         0.11,
         0.14,
         0.2
+      ]
+    },
+    "Journey to Baan Malur.esp:29D415": {
+      "name": "armun-an bonemold helm",
+      "kind": "armour",
+      "lo": [
+        -0.17,
+        -0.19,
+        -0.06
+      ],
+      "hi": [
+        0.17,
+        0.16,
+        0.27
       ]
     },
     "Journey to Baan Malur.esp:29D416": {
@@ -4652,6 +5954,15 @@
         0.28
       ]
     },
+    "Skyrim.esm:0B9BCC": {
+      "name": "glazed bowl",
+      "kind": "clutter",
+      "size": [
+        0.52,
+        0.52,
+        0.21
+      ]
+    },
     "Skyrim.esm:0B9BD2": {
       "name": "glazed pot",
       "kind": "clutter",
@@ -4686,6 +5997,20 @@
         0.4,
         0.25,
         0.07
+      ]
+    },
+    "Skyrim.esm:0E3C16": {
+      "name": "pickaxe",
+      "kind": "weapon",
+      "lo": [
+        -0.32,
+        -0.12,
+        -0.05
+      ],
+      "hi": [
+        0.32,
+        0.51,
+        0.1
       ]
     },
     "_ResourcePack.esl:000118": {

@@ -26,14 +26,26 @@ def _glass(m, c, r, h, n=6, waist=.72):
     craft.turned(m, c+[0, 0, -.10], Z, [(0, .012), (.05, r*.22), (.11, r*.55), (.13, r*.50)], BRZ, "plate", n)
 
 
-def lamp(kind="cage", drop=1.2):
+def lamp(kind="cage", drop=1.2, upright=False):
     """cage: hangs at z = 0 by its chain, `drop` long. star: eight bronze points round the glass. bracket: from a wall at y = 0, out to -y, its hook at z = 0. post: stands at z = 0, 3.1 high."""
     m = Mesh()
     if kind in ("cage", "star"):
         craft.chain(m, [(0, 0, 0), (0, 0, -drop+.42)], BRZ, "bar", link=.11, bar=.010) if drop < 1.6 else tube(m, METAL, [(0, 0, 0), (0, 0, -drop+.42)], .012, 5)
         c = np.array([0, 0, -drop-.02])
         _glass(m, c, .17, .40)
-        if kind == "star":
+        if kind == "star" and upright:
+            Y = np.array([0.,1.,0.])
+            for i in range(8):
+                a = i*math.tau/8
+                e = np.array([math.cos(a), 0., math.sin(a)])
+                s = np.array([-e[2], 0., e[0]])
+                tip = c+e*(.58 if i%2 else .46)
+                ring = [c+e*.155+d*.091 for d in (s,Y,-s,-Y)]
+                for j in range(4):
+                    p = [ring[j-1], ring[j], tip]
+                    if np.dot(np.cross(p[1]-p[0],tip-p[0]),p[0]-c) < 0: p.reverse()
+                    m.tris(METAL,p,[(.1,.6),(.2,.65),(.1,.81)],1.25)
+        elif kind == "star":
             o = c+[0, 0, .18]
             for i in range(8):
                 a = i*math.tau/8

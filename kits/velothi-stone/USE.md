@@ -32,3 +32,11 @@ For a run of graves let each new sill meet the previous terrace. In the sea exam
 Take `FirstTomb` for a family ash pit and `SecondTomb` for a shrine. At Dralas Tomb pick individual family groups for a chamber half lost in ash. At Ald Sethan take `BarredHall` for the upper offerings and drowned plate. `Catchers` fits a small camp in the footings of a house. Reserve a clear 84 × 64 cm between bowls for the long horn. Run `cities/show-velothi/loose.py` after furnishing to catch an offering that the preview cannot place.
 
 For a low crossing use `W.pier(width=4.55, depth=1.18, height=5.4)` across a 3.8 m walk. Put the crown of a 4.8 m span .10 m above the pier cap, with `rise=1.18, walk=False`. A .31 m paving bed starts .07 m below the arch crown. Carry its own paving over the kerb. At Ovezza short spans can run under a quay in the same way.
+
+## The ash street
+
+At Dralas Tomb combine `vs_tomb.shell(r,h,crack=a)` and `vs_root.crown(r,h,a)` on the same centre. Sink the drum into the mound. Put `front(mark="ship")` in the cut and `niche()` beside it, facing outwards. The niche takes gifts at .82 m. Turn the opening and roots together. Maren Tomb can take the front by itself. The simple bark at the opening gives root-and-sap a joint for longer roots.
+
+Set `hall("Street","pp bp uu",9.)` on a level floor. Centre `vs_root.breach()` on the west wall of the second bay, 4.5 m along. Carry the floor up out of the water with `drift`, whose colour and height can both be functions of x and y. Let a bank turn to mud where it meets the one water level. Keep the standing places of tools level. `leaning(angle)` takes the same measures as `low()`. At Kornakim use the split dome and the ash bank separately. Give the names and offerings to the local family. The fittings for the return through a dry round vault are in `Founders`.
+
+`low(dressed=True, lantern=1)` gives a deep burial a band of names and hangs a light at the positive end. Use −1 for the other end. Take its centre from the maker's note, tilt about local x by the grave angle and then carry it to the room. For lamps seen along an aisle use `M.lamp("star", drop=2.4, upright=True)`. Leave upright off to see the points from below.

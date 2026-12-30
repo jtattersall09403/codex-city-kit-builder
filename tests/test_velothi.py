@@ -124,6 +124,7 @@ def test_quay_edges_keep_the_scale_of_the_flags():
     paved = wall.paving([(0, 0), (3.8, 0), (3.8, 12), (0, 12)], gone=0, thick=.31)
     p, uv, *_ = paved.merged()[stock.FLOOR]
     high = p[..., 2].min(axis=1) > .03
+    assert len(paved.boxes) >= 12
     assert high.sum() >= 24
     world_edges = np.linalg.norm((p-np.roll(p, 1, axis=1))[high], axis=-1)
     sheet_edges = np.linalg.norm((uv-np.roll(uv, 1, axis=1))[high], axis=-1)
@@ -136,3 +137,60 @@ def test_pier_carries_the_arch_below_the_walk():
     assert abs(p.bounds()[1][2]-5.4) < .015
     with pytest.raises(ValueError):
         wall.pier(3, 1, .1)
+
+
+def test_leaning_tomb_carries_lid_and_collision():
+    import vs_tomb as tomb
+    angle = -.27
+    a = tomb.low(h=1.55)
+    b = tomb.leaning(angle, h=1.55)
+    assert len(b.hulls) == len(a.boxes) + len(a.hulls)
+    assert not b.boxes
+    c, s = np.cos(angle), np.sin(angle)
+    rot = np.array([[1., 0, 0], [0, c, -s], [0, s, c]])
+    for mat, (p, uv, _, n) in a.merged().items():
+        q, st, _, normal = b.merged()[mat]
+        np.testing.assert_allclose(p @ rot.T, q)
+        np.testing.assert_allclose(uv, st)
+        np.testing.assert_allclose(n @ rot.T, normal, atol=1.e-6)
+
+
+def test_root_tracks_the_opening():
+    import vs_root
+    a = vs_root.crown(seed=17)
+    b = vs_root.crown(seed=17, crack=np.pi/2)
+    p, uv, *_ = a.merged()[stock.PANEL]
+    q, st, *_ = b.merged()[stock.PANEL]
+    np.testing.assert_allclose(q, p[..., [1,0,2]]*[-1,1,1], atol=.001)
+    np.testing.assert_allclose(st, uv)
+    assert np.isfinite(uv).all()
+
+
+@pytest.mark.parametrize("angle,end", [(.29, -1), (-.2, 1)])
+def test_leaning_lamp_follows_the_foot_of_the_grave(angle, end):
+    import vs_tomb
+    h = 1.81
+    m = vs_tomb.leaning(angle, lantern=end, h=h, dressed=True)
+    p = m.merged()[stock.LAMP][0].reshape(-1, 3)
+    c, s = np.cos(angle), np.sin(angle)
+    y, z = -.34, h*.72-.28
+    centre = [end*1.43, c*y-s*z, s*y+c*z]
+    assert np.max(np.linalg.norm(p-centre, axis=1)) < .19
+    assert np.all((p.min(axis=0) < centre) & (centre < p.max(axis=0)))
+
+
+def test_star_can_read_from_aisle_or_below():
+    lo, hi = made.lamp("star", drop=2.4, upright=True).bounds()
+    assert hi[0]-lo[0] > .88
+    assert hi[1]-lo[1] < .48
+    assert lo[2] < -2.76
+    assert abs(hi[2]) < .025
+
+
+def test_tower_foot_has_two_solid_courses_and_a_clear_door():
+    m = tower.storey(9.6, "DAAA", foot=True)
+    assert len(m.boxes) == 10
+    for x, y, z, w, d, h, a in m.boxes:
+        assert z+h/2 == pytest.approx(.42 if z < 0 else .80)
+        if y < -4.8:
+            assert abs(x)-w/2 >= tower.DOOR[0]/2

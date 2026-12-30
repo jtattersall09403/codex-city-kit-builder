@@ -180,5 +180,31 @@
   "facing": -3.1416,
   "what": "into the tomb",
   "partner": "velothi/sea-2/in"
+ },
+ {
+  "id": "velothi/mound",
+  "slot": "velothi/mound",
+  "building": "AshWalk",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   501.2,
+   18049.5,
+   96.6
+  ],
+  "turn": -1.5708,
+  "middle": [
+   501.2,
+   18049.5,
+   191.1
+  ],
+  "arrival": [
+   613.2,
+   18049.5,
+   96.6
+  ],
+  "facing": 1.5708,
+  "what": "the ship door",
+  "partner": "velothi/mound/in"
  }
 ]

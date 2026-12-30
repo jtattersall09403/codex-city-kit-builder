@@ -110,6 +110,9 @@ def storey(w, sides="AAAA", band="rib", foot=False, seed=0):
                 E = [(-o, f.L+o)] if not gap else [(-o, gap[0][0]), (gap[0][1], f.L+o)]
                 for a, b in E:
                     P = lambda s, y, d: f.bl+(f.br-f.bl)*(s/f.L)+np.array([0, 0, y])+f.out*d
+                    # The stepped plinth projects beyond the tapered hull.
+                    # A foot can reach either course from adjoining rubble.
+                    m.solid(P((a+b)/2, (y0+y1)/2, (o-.07)/2), (b-a, o+.07, y1-y0), f.yaw())
                     c = [P(a, y0, o), P(b, y0, o), P(b, y1-.07, o), P(a, y1-.07, o)]
                     e = [P(a, y1-.07, o), P(b, y1-.07, o), P(b, y1, o-.07), P(a, y1, o-.07)]
                     t = [P(a, y1, o-.07), P(b, y1, o-.07), P(b, y1, -.05), P(a, y1, -.05)]

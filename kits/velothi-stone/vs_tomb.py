@@ -13,8 +13,11 @@ import vs_tower as T
 STONE = craft.Stock(TRIM, dict(a=CUT["plain"], names=CUT["names"], rib=CUT["rib"], end=CUT["plain"]), 2., "stone")
 
 
-def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4):
-    """Its foot is at y = -w/2 .. w/2; its name faces -y."""
+def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4, *, dressed=False, lantern=0):
+    """Its name faces -y. dressed: carved courses at their native height.
+    lantern: signed end along x, -1 or 1. Its light is at
+    (lantern*(L/2+.18), -.34, h*.72-.28) before the burial tips.
+    """
     m, R = Mesh(), rand(f"low{L}{h}{seed}")
     A = lambda a, b, z: [np.array((x*a/2, y*b/2, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     lv = [(L+.34, w+.34, -sunk), (L+.34, w+.34, .16), (L+.18, w+.18, .24), (L, w, .24), (L-.12, w-.10, h*.72)]
@@ -27,6 +30,27 @@ def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4):
             d = np.linalg.norm(P[j]-P[k])
             u = R.random() if i == 3 else k*.3+i*.21
             tall = z1-z0 > .3 and i == 3
+            if dressed and i == 0:
+                m.quad(WALL, P[k], P[j], Q[j], Q[k], None, [.46, .46, .78, .78])
+                continue
+            if dressed and tall:
+                # The short ends show two complete ships, one third of a
+                # repeat each. A narrow register of names runs down the sides.
+                end = k in (1, 3)
+                band = "ship" if end else "names"
+                length = np.linalg.norm(Q[k]-P[k])
+                rise = min(.40 if end else .28, length)
+                t = rise/length
+                a = P[k]*(1-t)+Q[k]*t
+                b = P[j]*(1-t)+Q[j]*t
+                start = (seed % 3)/3 if end else u
+                stop = start+max(1, round(d*1.5))/3 if end else start+d/2
+                v0, v1 = row(band, .985), row(band, .015)
+                m.quad(TRIM, P[k], P[j], b, a,
+                       [(start, v0), (stop, v0), (stop, v1), (start, v1)], .98)
+                if t < 1:
+                    m.quad(WALL, a, b, Q[j], Q[k], None, .82)
+                continue
             s = "names" if tall and k in (0, 2) else "ship" if tall else "plain"
             v0, v1 = (row(s, 1), row(s, 0)) if tall else (row("plain", .9), row("plain", max(.1, .9-np.linalg.norm(Q[k]-P[k])/.32)))
             m.quad(TRIM, P[k], P[j], Q[j], Q[k], [(u, v0), (u+d/2, v0), (u+d/2, v1), (u, v1)], [.5, .5, .85, .85] if i == 0 else .78 if z0 < .3 and i < 3 else 1.02 if abs(z1-z0) > .05 else 1.12)
@@ -35,7 +59,9 @@ def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4):
         I, B = A(L-.44, w-.42, h*.72), A(L-.50, w-.48, .30)
         for k in range(4):
             j = (k+1) % 4
-            m.quad(TRIM, top[k], top[j], I[j], I[k], [(0, row("plain", .1)), (1, row("plain", .1)), (1, row("plain", .5)), (0, row("plain", .5))], 1.1)
+            u = np.linalg.norm(top[j]-top[k])/2 if dressed else 1.
+            v = .6 if dressed else .5
+            m.quad(TRIM, top[k], top[j], I[j], I[k], [(0, row("plain", .1)), (u, row("plain", .1)), (u, row("plain", v)), (0, row("plain", v))], 1.1)
             m.quad(WALL, I[k], I[j], B[j], B[k], None, .5)
         g = [p+[0, 0, .12] for p in B]
         m.poly(ASH, g, None, .5)
@@ -50,10 +76,22 @@ def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4):
         m.poly(TRIM, top, [(p[0]/2, row("plain", .5)+p[1]*.12) for p in top], 1.12)
         m.solid((0, 0, h*.42-sunk/2), (L+.16, w+.18, h*.84+sunk))
         craft.turned(m, (0, 0, h-.01), T.Z_, [(0, .13), (.05, .13), (.10, .07), (.19, .09), (.27, .02)], BRZ, "plate", 7)
+    if lantern:
+        from vs_made import _glass
+        from vs_stock import LAMP
+        x, y, z = lantern*(L/2+.18), -.34, h*.72-.28
+        craft.member(m, (x-lantern*.34, y, z+.29), (x+lantern*.045, y, z+.29),
+                     .07, .055, BRZ, "bar", arris=.006)
+        craft.member(m, (x-lantern*.29, y, z+.18), (x-lantern*.06, y, z+.29),
+                     .035, .04, BRZ, "strap", arris=0.)
+        lamp = Mesh()
+        _glass(lamp, (x, y, z-.15), .13, .30)
+        lamp.parts[LAMP] = [(p, uv, c*[1., .12, .15], n) for p, uv, c, n in lamp.parts[LAMP]]
+        m.add(lamp)
     return m
 
 
-def front(w=3.2, h=3.7, door=True, deep=.6, seed=0):
+def front(w=3.2, h=3.7, door=True, deep=.6, seed=0, mark="names"):
     """A tomb's face: its plane is y = 0, looks to -y. door: shut with a dark leaf's place; False: an open mouth to join a passage."""
     m, R = Mesh(), rand(f"front{w}{seed}")
     f = Face((-w/2, 0, 0), (w/2, 0, 0), (-w/2+.12, .10, h), (w/2-.12, .10, h))
@@ -65,8 +103,16 @@ def front(w=3.2, h=3.7, door=True, deep=.6, seed=0):
         m.parts[METAL][-1] = tuple(v*.12 if i == 2 else v for i, v in enumerate(m.parts[METAL][-1]))
         m.solid((0, deep+.1, 1.4), (1.7, .3, 2.8))
     T.surround(m, f, o, .30, .15, "web")
-    craft.member(m, f.at(w*.12, 3.18, .10), f.at(w*.88, 3.18, .10), .30, .34, STONE, "names", arris=.02, col=1.1)
+    craft.member(m, f.at(w*.12, 3.18, .10), f.at(w*.88, 3.18, .10), .30, .34, craft.Stock(TRIM, dict(a=CUT[mark], end=CUT["plain"]), 2., "stone"), "a", arris=.02, col=1.1)
     craft.member(m, f.at(-.02, h*.86+.05, .02), f.at(w+.02, h*.86+.05, .02), .62, .12, STONE, "a", arris=.02, col=1.1)
+    if mark == "ship":
+        outline = egg(w/2, 3.01, w*.65, .85, foot=.94)
+        pos = f.at(outline[:,0],outline[:,1],.294)
+        uv = np.stack([.5+(outline[:,0]/w-.5)/1.95, row(mark,1)+(row(mark)-row(mark,1))*(outline[:,1]-3.01)/.85],1)
+        m.poly(TRIM,pos,uv,1.22)
+        for i in range(len(pos)):
+            a,b=pos[i-1],pos[i]
+            m.quad(WALL,a,a+[0,.34,0],b+[0,.34,0],b,None,.83)
     T.shells(m, (-w*.29, .12), (w*.29, .12), h, high=.62, each=.95, thick=.3)
     for s in (0., w):
         P = curve([f.at(s, -.3, .5), f.at(s, .6, .30), f.at(s, 1.8, .12), f.at(s, h*.84, .06), f.at(s, h*1.03, .20), f.at(s, h*1.13, -.02)], 3)
@@ -203,4 +249,44 @@ def ribs(L=9., w=6., h=5.2, n=5, roof=None, seed=0, down=()):
                     fl(B, uv, c*.4)
                     m.quad(TRIM, P[0], P[1], B[1], B[0], [(0, .1), (.5, .1), (.5, .12), (0, .12)], c*1.1)
                     T.assert_out(m, TRIM, (0, 0, -1))
+    return m
+
+
+def niche(w=3.25, h=4., ledge=.82, depth=1.12):
+    """An outdoor recess cut into a bank, with a stone for fresh offerings."""
+    m = Mesh()
+    f = Face((-w/2,0,0),(w/2,0,0),(-w/2,.06,h),(w/2,.06,h))
+    o = egg(w/2,ledge,w-.8,h-ledge-.43)
+    faced(m,f,WALL,holes=[o],cuts=(.45,1.2),tint=damp(0,1.5))
+    parts.opening(m,f,o,depth,WALL,back=False,col=.8,inner=.62)
+    m.poly(WALL,f.at(o[:,0],o[:,1],-depth),None,.62)
+    T.surround(m,f,o,.27,.14,"scallop",notch=False)
+    for side in (-1,1):
+        m.solid((side*(w/2-.2),.45,h/2),(.4,1.,h))
+        X=side*w/2
+        q=[(X,0,0),(X,depth+.3,0),(X,depth+.3,h),(X,.06,h)]
+        m.quad(WALL,*(q if side>0 else q[::-1]),None,.78)
+    m.solid((0,depth+.24,h/2),(w,.25,h))
+    m.solid((0,.25,ledge/2),(w,1.55,ledge))
+    craft.member(m,(-w/2,-.12,ledge-.1),(w/2,-.12,ledge-.1),1.02,.2,STONE,"rib",arris=.02)
+    block(m,(0,.66,0),(w,1.12,ledge),rand("back"),mat=FLOOR)
+    block(m,(0,.65,h-.04),(w+.25,1.55,.23),rand("niche"),mat=FLOOR)
+    return m
+
+
+def leaning(angle=.22, **kwargs):
+    """A collapsed burial. Carry the collision into the fall about local X."""
+    src=low(**kwargs)
+    c,s=math.cos(angle),math.sin(angle)
+    Q=np.array([[1,0,0],[0,c,-s],[0,s,c]])
+    m=Mesh()
+    for k,(p,uv,col,n) in src.merged().items():
+        m.tris(k,p@Q.T,uv,col,n@Q.T)
+    for x,y,z,w,d,h,a in src.boxes:
+        ca,sa=math.cos(a),math.sin(a)
+        axes=np.array([[ca,sa,0],[-sa,ca,0],[0,0,1.]])
+        m.hull([(np.array([i,j,k])@axes+[x,y,z])@Q.T for i in (-w/2,w/2)
+                for j in (-d/2,d/2) for k in (-h/2,h/2)])
+    for hull in src.hulls:
+        m.hull(np.asarray(hull)@Q.T)
     return m

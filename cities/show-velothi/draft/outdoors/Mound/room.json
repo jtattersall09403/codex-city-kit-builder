@@ -1,0 +1,222 @@
+{
+ "shell": "Mound",
+ "title": "The family offering",
+ "outdoors": true,
+ "about": "fresh fruit and the old lamp above the ash",
+ "world": [
+  743.4,
+  18173.8,
+  96.6
+ ],
+ "turn": 0,
+ "operator": "the family from Archon",
+ "arrival": [
+  2.78,
+  -1.775,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.78,
+    -1.775,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    2.78,
+    -1.775,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "blessing",
+   "kind": "brazier",
+   "at": [
+    -3.43,
+    2.045,
+    1.5
+   ],
+   "light": true,
+   "fixture": "ARGVsOfferingBowl",
+   "width": 0.7,
+   "reach": 3.7,
+   "colour": [
+    0.77,
+    0.61,
+    0.44
+   ],
+   "strength": 1.0,
+   "shadow": false
+  },
+  {
+   "id": "mound",
+   "kind": "lantern",
+   "at": [
+    -1.97,
+    -3.055,
+    2.08
+   ],
+   "light": false,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "why": "the brazier lights this recess",
+   "reach": 7.3,
+   "strength": 0.0,
+   "shadow": false
+  }
+ ],
+ "reserves": [
+  {
+   "id": "fruit",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -2.764,
+    2.045,
+    0.82,
+    -1.5708
+   ],
+   "extent": [
+    1.98,
+    0.56,
+    0.65
+   ],
+   "built": true
+  },
+  {
+   "id": "oil.spot",
+   "role": "store",
+   "position": [
+    -2.1,
+    3.095,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "vase.spot",
+   "role": "store",
+   "position": [
+    -1.37,
+    3.095,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "alms.spot",
+   "role": "store",
+   "position": [
+    -0.44,
+    3.095,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "seat.spot",
+   "role": "store",
+   "position": [
+    0.74,
+    2.935,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "case.spot",
+   "role": "store",
+   "position": [
+    -0.12,
+    -3.135,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "bag.spot",
+   "role": "store",
+   "position": [
+    0.83,
+    -3.165,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.98,
+    -3.625,
+    0.0
+   ],
+   "hi": [
+    2.98,
+    3.625,
+    3.6
+   ],
+   "floor": 43.2,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Dunmer"
+ },
+ "held": []
+}

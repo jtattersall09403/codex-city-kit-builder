@@ -79,10 +79,12 @@ class Bench:
         self.lights.append(dict(id=id, kind="daylight", at=r3((x, y, z)), reach=reach,
                                 strength=strength, colour=r3(colour), shadow=False))
 
-    def lamp(self, i, kind, x, y, z, a=0., drop=1.2, light=True, why="its neighbour lights the spot", colour=(1., .53, .38)):
+    def lamp(self, i, kind, x, y, z, a=0., drop=1.2, light=True, why="its neighbour lights the spot", colour=(1., .53, .38), upright=False):
         """A lamp of the kit where it stands or hangs, and the row for its flame."""
         k = f"Lamp{kind.title()}{round(drop*10) if kind in ('cage', 'star') else ''}"
-        self.put(k, lambda: M.lamp(kind, drop), x, y, a, z)
+        if upright:
+            k += "Upright"
+        self.put(k, lambda: M.lamp(kind, drop, upright), x, y, a, z)
         p = spin(a) @ np.array(M.LIGHT[kind](drop), float)+[x, y, z]
         self.fire(i, "lantern", p, None, k, light, colour=r3(colour), **({} if light else {"why": why}))
 
@@ -205,7 +207,7 @@ def signature():
             h.update(f.read_bytes())
     # A kit maker may close over a width, trim or lip set by a scene.
     # Such a change can leave both its triangle count and its key intact.
-    for name in ("place", "land", *land.SCENES):
+    for name in ("place", "land", "founders", *land.SCENES):
         src = HERE/(name+".py")
         if src.is_file():
             h.update(src.read_bytes())
