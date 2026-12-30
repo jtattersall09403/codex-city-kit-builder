@@ -1,0 +1,567 @@
+{
+ "shell": "FallStacks",
+ "slot": "show-wild-deep/FallStacks",
+ "title": "The stacks by the fall",
+ "turn": 0,
+ "about": "Two ragged stacks of shells and ships' ends stand on props either side of a waterfall. The water is so loud that the people talk with their hands.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "falls",
+ "outdoors": true,
+ "world": [
+  22400.0,
+  0.0,
+  0.0
+ ],
+ "views": {},
+ "built": {
+  "by": "spray-folk",
+  "for": "spray-folk",
+  "holder": "spray-folk",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "spray-folk",
+  "gives": [
+   {
+    "kind": "trader",
+    "what": "pearls and salvage",
+    "at": [
+     "salvage-stone"
+    ]
+   },
+   {
+    "kind": "travel",
+    "what": "the pilots' boat",
+    "at": [
+     "jetty"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "spray-folk",
+ "arrival": [
+  12.557,
+  -3.871,
+  8.6,
+  2.5585
+ ],
+ "doors": [
+  {
+   "slot": "falls/clam",
+   "base": "ARGWilClamDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "clam/in",
+   "position": [
+    12.457,
+    -2.821,
+    8.6,
+    -0.5831
+   ],
+   "arrival": [
+    12.557,
+    -3.871,
+    8.6,
+    2.5585
+   ],
+   "clear": [
+    1.2,
+    2.1
+   ],
+   "says": "into the pilot-elder's house"
+  },
+  {
+   "slot": "falls/stern",
+   "base": "ARGWilSternDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "stern/in",
+   "position": [
+    8.6,
+    -1.436,
+    3.5,
+    3.1416
+   ],
+   "arrival": [
+    8.6,
+    -0.636,
+    3.5,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.1
+   ],
+   "says": "into the stern"
+  },
+  {
+   "slot": "falls/ear",
+   "base": "ARGWilDarkEar",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "ear/in",
+   "position": [
+    0.3,
+    10.1,
+    1.5,
+    0.0
+   ],
+   "arrival": [
+    0.3,
+    7.6,
+    1.5,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "behind the fall"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -30.5,
+   -25.5,
+   -3.86
+  ],
+  "hi": [
+   30.83,
+   14.2,
+   21.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -30.5,
+    -25.5,
+    -3.86
+   ],
+   "hi": [
+    30.83,
+    14.2,
+    21.4
+   ],
+   "floor": 2434.7,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "net",
+   "role": "store",
+   "position": [
+    -10.6,
+    -6.2,
+    1.513,
+    0.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "frame",
+   "role": "store",
+   "position": [
+    -17.8,
+    -5.6,
+    1.512,
+    0.2
+   ],
+   "extent": [
+    2.6,
+    2.7,
+    2.6
+   ],
+   "built": false
+  },
+  {
+   "id": "slab",
+   "role": "top",
+   "position": [
+    -12.2,
+    -7.6,
+    1.444,
+    0.3
+   ],
+   "extent": [
+    1.3,
+    0.8,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "ropes",
+   "role": "store",
+   "position": [
+    -5.6,
+    -7.6,
+    1.485,
+    0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.2
+   ],
+   "built": false
+  },
+  {
+   "id": "bench",
+   "role": "seat",
+   "position": [
+    -14.4,
+    -4.8,
+    1.512,
+    3.1
+   ],
+   "extent": [
+    1.6,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "barrel",
+   "role": "store",
+   "position": [
+    13.4,
+    -4.4,
+    1.512,
+    0
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "crates",
+   "role": "store",
+   "position": [
+    15.2,
+    -4.6,
+    1.51,
+    0.2
+   ],
+   "extent": [
+    1.0,
+    0.5,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "salvage-stone",
+   "role": "top",
+   "position": [
+    6.4,
+    -6.4,
+    1.536,
+    0.3
+   ],
+   "extent": [
+    1.3,
+    0.8,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-2",
+   "role": "seat",
+   "position": [
+    -15.0,
+    -8.2,
+    1.129,
+    0.2
+   ],
+   "extent": [
+    1.6,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "jars",
+   "role": "store",
+   "position": [
+    16.8,
+    -4.4,
+    1.488,
+    0.1
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "coil-2",
+   "role": "store",
+   "position": [
+    10.0,
+    -6.2,
+    1.555,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.2
+   ],
+   "built": false
+  },
+  {
+   "id": "net-2",
+   "role": "store",
+   "position": [
+    9.4,
+    -4.8,
+    1.577,
+    0.8
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "fish-2",
+   "role": "store",
+   "position": [
+    -11.6,
+    -5.0,
+    1.52,
+    0.3
+   ],
+   "extent": [
+    0.9,
+    0.9,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "pot-stone",
+   "role": "top",
+   "position": [
+    -13.4,
+    -7.4,
+    1.394,
+    0.0
+   ],
+   "extent": [
+    0.9,
+    0.7,
+    0.6
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "lamp-1",
+   "kind": "lantern",
+   "at": [
+    -9.2,
+    -3.918,
+    4.7
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from the rail or a peg"
+  },
+  {
+   "id": "lamp-2",
+   "kind": "lantern",
+   "at": [
+    19.2,
+    -4.163,
+    9.6
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from the rail or a peg"
+  },
+  {
+   "id": "lamp-3",
+   "kind": "lantern",
+   "at": [
+    11.8,
+    -16.0,
+    2.3
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from the rail or a peg"
+  },
+  {
+   "id": "lamp-4",
+   "kind": "lantern",
+   "at": [
+    -4.9,
+    -1.558,
+    9.3
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from the rail or a peg"
+  },
+  {
+   "id": "lamp-5",
+   "kind": "lantern",
+   "at": [
+    -4.9,
+    -2.6,
+    2.7
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from the rail or a peg"
+  },
+  {
+   "id": "shore-fire",
+   "kind": "hearth",
+   "at": [
+    -14.6,
+    -6.4,
+    1.56
+   ],
+   "width": 1.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "held: a ring of stones"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "stern-1",
+   "at": [
+    -8.8,
+    -8.78,
+    9.75
+   ],
+   "radius": 6.5,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.66,
+    0.34
+   ],
+   "shadow": false,
+   "fixture": "lamplight through the stern's windows"
+  },
+  {
+   "kind": "glow",
+   "id": "stern-2",
+   "at": [
+    8.6,
+    -9.44,
+    4.95
+   ],
+   "radius": 6.5,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.66,
+    0.34
+   ],
+   "shadow": false,
+   "fixture": "lamplight through the stern's windows"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "water": [
+  {
+   "id": "sea",
+   "level": 0.0,
+   "outline": [
+    [
+     -30,
+     -25
+    ],
+    [
+     30,
+     -25
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     -30,
+     0
+    ]
+   ],
+   "what": "the sea, grey-green, a swell on it",
+   "tint": [
+    0.12,
+    0.24,
+    0.22,
+    1
+   ]
+  },
+  {
+   "id": "stream",
+   "level": 17.15,
+   "outline": [
+    [
+     -1.8,
+     -0.6
+    ],
+    [
+     1.8,
+     -0.6
+    ],
+    [
+     1.8,
+     13.4
+    ],
+    [
+     -1.8,
+     13.4
+    ]
+   ],
+   "what": "the stream over the cliff"
+  }
+ ],
+ "falls": [
+  {
+   "id": "fall",
+   "top": [
+    0.0,
+    0.6,
+    17.1
+   ],
+   "foot": [
+    0.0,
+    -2.8,
+    0.0
+   ],
+   "wide": 3.0,
+   "turn": 0.0,
+   "what": "the fall: the game's own falling water, its foot in the pool, spray round it"
+  }
+ ]
+}

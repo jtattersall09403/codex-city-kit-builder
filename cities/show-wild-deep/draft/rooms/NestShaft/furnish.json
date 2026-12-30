@@ -1,0 +1,149 @@
+{
+ "room": "NestShaft",
+ "kind": "cave",
+ "about": "An old river's shaft from the foot of the cliff to its head. A ledge climbs round it nearly three times, past low rooms where hackwings nest among what they have stolen.",
+ "whose": "hackwings",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "rest",
+   "at": "foot-stone",
+   "why": "a shaft of rock and birds"
+  }
+ ],
+ "things": [
+  {
+   "id": "nest-1",
+   "made": "a hackwing's nest of sticks, 1.7 to 2.7 m; the held nests are straw and lie flat",
+   "role": "dressing",
+   "put": {
+    "fills": "nest-top-1"
+   },
+   "fixed": "woven into the rock",
+   "why": "stolen things lie in it"
+  },
+  {
+   "id": "nest-1-loot",
+   "role": "goods",
+   "put": {
+    "on": "nest-top-1"
+   },
+   "goods": "offerings",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0123BD",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:023D6F"
+   ],
+   "why": "silver and a strip of red cloth"
+  },
+  {
+   "id": "nest-2",
+   "made": "a hackwing's nest of sticks, 1.7 to 2.7 m; the held nests are straw and lie flat",
+   "role": "dressing",
+   "put": {
+    "fills": "nest-top-2"
+   },
+   "fixed": "woven into the rock",
+   "why": "stolen things lie in it"
+  },
+  {
+   "id": "nest-2-loot",
+   "role": "goods",
+   "put": {
+    "on": "nest-top-2"
+   },
+   "goods": "household",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0123BD",
+    "Skyrim.esm:063B44",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:034CD6"
+   ],
+   "why": "eggs and a candle"
+  },
+  {
+   "id": "nest-3",
+   "made": "a hackwing's nest of sticks, 1.7 to 2.7 m; the held nests are straw and lie flat",
+   "role": "dressing",
+   "put": {
+    "fills": "nest-top-3"
+   },
+   "fixed": "woven into the rock",
+   "why": "stolen things lie in it"
+  },
+  {
+   "id": "nest-3-loot",
+   "role": "goods",
+   "put": {
+    "on": "nest-top-3"
+   },
+   "goods": "offerings",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:05ACE3",
+    "Skyrim.esm:023D6F",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "a ring's stone among feathers"
+  },
+  {
+   "id": "nest-4",
+   "made": "a hackwing's nest of sticks, 1.7 to 2.7 m; the held nests are straw and lie flat",
+   "role": "dressing",
+   "put": {
+    "fills": "nest-top-4"
+   },
+   "fixed": "woven into the rock",
+   "why": "stolen things lie in it"
+  },
+  {
+   "id": "nest-4-loot",
+   "role": "goods",
+   "put": {
+    "on": "nest-top-4"
+   },
+   "goods": "household",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0B9BE0",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "Skyrim.esm:05ACE3",
+    "Skyrim.esm:023D6F"
+   ],
+   "why": "a coin and a blue stone"
+  },
+  {
+   "id": "lost",
+   "role": "goods",
+   "put": {
+    "on": "foot-stone"
+   },
+   "goods": "household",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:034CD6",
+    "Skyrim.esm:016FFF",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:033761"
+   ],
+   "why": "what fell from the nests"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

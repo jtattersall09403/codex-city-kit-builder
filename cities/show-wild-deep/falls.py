@@ -1,0 +1,393 @@
+"""The Spray-Folk's village: two ragged stacks of shells and ships' ends on props against a sea cliff, either side of a waterfall, and the quiet cave behind the water."""
+import math
+
+import numpy as np
+
+import deep
+import growth as g
+import peoples as p
+from base import Space, carved, pads
+from jungle import dark
+from stock import BLEACHED, DRIFT, REED, SEA, SHINGLE, ease, mesh, rand
+from lite import craft, wares, works
+from lite.hollow import Hollow, noise
+
+TOP = 19.5
+
+
+def front(x):
+    x = np.asarray(x, float)
+    return .6*np.sin(x*.21+.4)+.35*np.sin(x*.53)-5.5*ease(np.abs(x), 23., 31.)+2.2*np.exp(-(x/3.2)**2)
+
+
+def brow(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    return TOP+1.1*np.sin(x*.13+2)+.5*np.sin(x*.37)+.3*np.sin(y*.4)-2.6*np.exp(-(x/2.6)**2)-(TOP+2.)*ease(np.abs(x+.8*np.sin(y*.3)), 21.5, 33.)
+
+
+def foot(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    d = -y+.8*np.sin(x*.4)
+    bank = 1.5-5.2*ease(d, 7.5+2.*np.cos(x*.12), 15.5)
+    pool = np.hypot(x/4.4, (y+3.6)/3.4)
+    return bank-(bank+2.2)*(1-ease(pool, .62, 1.05))
+
+
+def around(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    return np.where((np.abs(x) < 29) & (y > -24) & (y < 13), -7., np.where((y > 8) & (np.abs(x) < 60), np.maximum(brow(x, y)-.2-.12*np.clip(y-14, 0, 60), -4.), -4.))
+
+
+def cliffside():
+    H = Hollow((-30.5, -25.5, -5.2), (30.5, 14, 23.4), deep.SEA.rock(seed=71, out=1.5), h=.31).level((-10.6, -6.2, .8), (-17.4, -6.6, 2.), (-14.4, -4.8, 1.2), (13.4, -4.4, .8), (15.2, -4.6, .9))
+    H.port((.3, 10.2, 1.5), (0, 1), "walk")
+    H.cliff(front, brow, foot, lean=.05)
+    H.way([(0, 13.5, TOP-2.7), (0, 8, TOP-2.8), (0, 3.4, TOP-3.0), (0, -1., TOP-3.2)], [(3.8, 5), (3.8, 5), (3.4, 5), (3.2, 5)])
+    H.way([(.3, 10.2, 1.5), (.3, 7.2, 1.5), (.1, 4.4, 1.5), (0, 1.5, 1.5)], ["walk", (3.0, 3.1), (3.6, 3.4), (5.5, 4.2)])
+    H.shelf([(-4.8, -3.8, 1.45), (-3.6, -.2, 1.5), (-1.4, 1.7, 1.5), (.3, 3.0, 1.5)], 1.9, thick=1.8, under=.2)
+    for i, (x, y, z, h) in enumerate(((-5.2, -9.4, -.6, (1.8, 1.4, 1.2)), (5., -8.6, -.9, (2., 1.5, 1.3)), (-22, -9, -.8, (2.6, 1.9, 1.8)), (22.6, -10.4, -1.0, (2.4, 2., 1.8)), (16., -15.5, -2.0, (1.8, 1.4, 1.6)), (-12.4, -16.4, -2.4, (2.0, 1.5, 1.8)), (2.6, -.4, 1.5, (1.0, .8, .9)))):
+        H.block((x, y, z), h, i*1.3, .2, i)
+    pads(H, "FallStacks")
+    return H, H.cut(30000)
+
+
+def yaw_out(o):
+    return math.atan2(o[0], -o[1])
+
+
+# ---- spaces
+def fall_stacks():
+    s = Space("FallStacks", "The stacks by the fall", "Two ragged stacks of shells and ships' ends stand on props either side of a waterfall. The water is so loud that the people talk with their hands.", "falls", inside=False, kind="street", people="spray-folk", hour="dusk")
+    C, R = deep.SEA, rand("fall stacks")
+    H, V = carved("cliffside", cliffside)
+    v = V.V
+    c = C.colour(V, wet=.15, low=.36)
+    z = v[:, 2]
+    weed = ease(1.6-z, 0, 1.2)[:, None]*(ease(noise(v[None], 5, 1.6, 2)[0], -.3, .5)[:, None])
+    c = c*(1+weed*(np.array([.66, .74, .40])-1))
+    spray = np.exp(-(v[:, 0]/5.)**2)[:, None]*(v[:, 1:2] < 5)
+    c = c*(1-spray*np.array([.42, .30, .38]))
+    s.shell("SeaCliff", V, *C.sheets, colour=c, cell=21.)
+    m = mesh.Mesh()
+    g.talus(m, V, R, 130, (.15, .9), SEA, (.95, .98, .95), lambda q: q[:, 2] < 4)
+    s.piece("ShoreStones", m, kind="building")
+    m = mesh.Mesh()                                                    # what the spray waters
+    for i in range(80):
+        x = R.choice((R.uniform(-7, 7), R.uniform(-24, 24)))
+        q = H.hit((x, -14., R.uniform(3, 18)), (0, 1, 0), 30.)
+        if q is None or abs(x) < 2.2:
+            continue
+        o = H.out_(q)*(1, 1, 0)
+        g.creeper(m, q+(0, 0, .3), R, R.choice(("curtain", "ivy", "trails", "beard")), R.uniform(.7, 1.6), R.uniform(.8, 2.8), o/max(np.linalg.norm(o), .3))
+    s.piece("CliffGreen", m, kind="building")
+    # what stands where: name, model, x, how far its back is let into the cliff, height of its floor
+    P1, P2, P3 = 3.7, 8.3, 12.6
+    Q1, Q2, Q3 = 3.5, 8.6, 13.6
+    houses = [("ClamA", p.clam(6., seed="clam a", door=.4), -12.6, 2.2, P1), ("SternA", p.hull(6.2, 4.2, 2.9, seed="stern a"), -8.8, -1.7, P2), ("ClamB", p.clam(4., seed="clam b", door=0., head=1.6), -18.2, 1.4, P3),
+              ("SternB", p.hull(7., 5., 3.1, seed="stern b", windows=4), 8.6, -1.7, Q1), ("ClamC", p.clam(8., seed="clam c", door=-.6, head=2.0), 13., 3.0, Q2), ("BowC", p.hull(5., 3.4, 2.6, "bow", "bow c"), 6.6, -1.7, Q3)]
+    at = {}
+    for k, m, x, back, zf in houses:
+        y = float(front(x))+.05*(zf-1)+back
+        at[k] = (x, y, zf, m)
+        s.piece(k, m, kind="building", at=(x, y, zf))
+    # the way up: planks, stairs and ladders along the rock
+    F = lambda x, z, off=-1.0: (x, float(front(x))+.05*(z-1)+off, z)
+    ya = at["ClamA"][1]-6.4
+    yc = at["ClamC"][1]-8.5
+    walks = [("WalkLow", [(-5.2, ya+.2, 1.55), (-8.4, ya, P1), (-17.4, ya, P1), (-21.2, ya+1.2, P1), F(-22.4, P1, -1.2)], "l", "l"), ("WalkMid", [F(-22.2, P1), F(-16.4, P2-.02), F(-4.6, P2)], "l", "r"),
+             ("WalkHigh", [(-15.2, at["ClamB"][1]-4.6, P3), (-21., at["ClamB"][1]-4.6, P3)], "l", "l"), ("WalkRight", [F(20.8, 1.5), F(17.6, Q1), F(5.0, Q1)], "l", "r"), ("WalkFront", [F(20.4, Q1-.6), (21., yc+2., Q2-1.4), (20.2, yc, Q2), (8.6, yc, Q2)], "l", "r"),
+             ("WalkTop", [F(18.4, Q3), F(3.6, Q3)], "l", "r")]
+    s.walks = {}
+    for k, path, cliffward, rail in walks:
+        P = np.array(path)
+        d = P[-1]-P[0]
+        side = "l" if d[0] < 0 else "l"
+        left = "r" if d[0] < 0 else "l"                               # the cliff is north: on the right of who walks west
+        s.piece(k, p.plankwalk(path, 1.35, k, rail="l" if left == "r" else "r", props=left), kind="building")
+        s.walks[k] = path
+    m = mesh.Mesh()
+    for x, z0, z1, off in ((-15.6, P2, P3, -1.0), (17.8, Q2, Q3, -1.2)):
+        q = F(x, z0, off)
+        n = mesh.Mesh()
+        n.add(works.ladder(z1-z0, BLEACHED, REED, w=.5, seed=3))
+        m.add(n, at=(q[0], q[1]+.55, z0))
+    p.deck(m, 16.9, F(17.8, Q2)[1]-1.5, 18.6, F(17.8, Q2)[1]+.2, Q2, BLEACHED, R)
+    p.deck(m, -16.6, F(-15.6, P3)[1]-3.6, -14.8, F(-15.6, P3)[1]+.2-1.0, P3, BLEACHED, R)
+    s.piece("StackLadders", m, kind="building")
+    s.piece("SprayBridge", p.ropebridge(F(-4.4, P2, -1.05), (5.2, yc+.3, Q2-.1), 1.1, .9, "spray"), kind="building")
+    # what holds them up: masts from the shore and the rock
+    m = mesh.Mesh()
+    for k, xs, ys in (("ClamA", (-2.1, .2, 2.2), (-4.4, -2.0)), ("SternA", (-1.5, 1.5), (-1.2, -5.2)), ("ClamC", (-3.0, 0., 3.0), (-6.2, -3.0)), ("SternB", (-1.8, 1.8), (-1.4, -6.)), ("ClamB", (-1.2, 1.3), (-2.9,)), ("BowC", (-1.0, 1.0), (-1.2, -3.8))):
+        x, y, zf, _ = at[k]
+        for u in xs:
+            for w in ys:
+                top = np.array([x+u, y+w, zf-(.35 if "Clam" not in k else .55)-(.35 if k[0] == "S" else 0)])
+                q = H.hit(top-(0, 0, .3), (u*.10, .55 if w > -3.5 or zf > 6 else .12, -1.), 14.)
+                if q is not None:
+                    if any(abs(q[0]-a[0]) < 2.6 and q[2] > a[2] and abs(q[1]-a[1]) < .1 for a in ()):
+                        continue
+                    p.prop(m, q+(0, .1, -.3), top, R, R.uniform(.10, .16))
+    s.piece("StackProps", m, kind="building")
+    # masts, sailcloth, nets, kelp, the hands that tell
+    m = mesh.Mesh()
+    for k, u, w, h in (("SternA", 0, -3.6, 4.6), ("BowC", .2, -2.6, 5.2), ("SternB", 1.2, -4.4, 3.4)):
+        x, y, zf, _ = at[k]
+        d = 2.9 if k != "BowC" else 2.6
+        works.pole(m, (x+u, y+w, zf+d-.2), (x+u+.1, y+w, zf+d+h), .11, BLEACHED, sides=8, seed=2)
+        works.pole(m, (x+u-1.5, y+w, zf+d+h*.72), (x+u+1.6, y+w, zf+d+h*.76), .06, BLEACHED, sides=6, seed=4)
+        for q in (-1.3, -.5, .4, 1.3):
+            L = R.uniform(.8, 1.9)
+            craft.rope(m, [(x+u+q, y+w, zf+d+h*.73), (x+u+q*1.03, y+w, zf+d+h*.73-L)], .012, REED, sides=3)
+            p.earshells(m, (x+u+q, y+w, zf+d+h*.73-.2), (x+u+q+.02, y+w, zf+d+h*.73-.2), R, None, 1, (L, L+.1), 3)
+        for q in ((-2.1, -1.), (2.1, -1.), (0, 2.2)):
+            craft.rope(m, [(x+u+.1, y+w, zf+d+h-.2), (x+u+q[0], y+w+q[1], zf+d)], .016, REED, sides=3)
+    s.piece("StackMasts", m, kind="building")
+    m = mesh.Mesh()                                                    # the landing: nets on a line, a capstan for the hull that is wound up
+    s.piece("Capstan", p.capstan(), kind="furniture", at=(-7.4, -7.4, float(foot(-7.4, -7.4))-.02), yaw=.4)
+    s.piece("Anchor", p.anchor(), kind="furniture", at=(-9.6, -8.6, float(foot(-9.6, -8.6))-.1), yaw=1.1)
+    s.piece("HalfHull", works.boat(5.4, 1.6, .62, BLEACHED, "lapped", REED, seed=5), kind="furniture", at=(8.4, -9.4, float(foot(8.4, -9.4))+.35), yaw=1.9)
+    s.piece("LandingJetty", works.jetty([(11.6, -6.6), (11.8, -16.5)], 2., BLEACHED, REED, z=1.25, water=0., foot=-3.6, start=True), kind="building")
+    m = mesh.Mesh()                                                    # nets and washed sailcloth on lines from house to house
+    from stock import MOSS
+    for a, b, k in (((-16.6, ya+.4, P1+2.6), (-9.8, ya+.2, P1+2.7), 0), ((9.4, yc+.3, Q2+2.5), (18.6, yc+.3, Q2+2.4), 1), ((-20., -4.6, 4.4), (-16.6, -9.2, 4.2), 2)):
+        a, b = np.array(a), np.array(b)
+        L = craft.sag(a, b, .25, 8)
+        craft.rope(m, L, .014, REED, sides=3)
+        for e in (a, b):
+            z = H.drop(e+(0, 0, 0)) if k == 2 else e[2]-2.6
+            works.pole(m, (e[0], e[1], z-.2), (e[0], e[1], e[2]+.15), .06, BLEACHED, sides=6, seed=2)
+        for i in range(6):
+            t = (i+.5)/6
+            q = a+(b-a)*t-(0, 0, .25*math.sin(math.pi*t))
+            w = (b-a)/np.linalg.norm(b-a)*R.uniform(.3, .5)
+            if R.random() < .75:
+                p.hidedrop(m, q-w, q+w, R.uniform(.7, 1.5), 1, R, (np.array([1.5, 1.6, 1.6]), np.array([.62, .85, .95]), np.array([1.5, 1.1, .8]))[R.randrange(3)], 2)
+    s.piece("DryingLines", m, kind="building")
+    # doors
+    x, y, zf, m = at["ClamC"]
+    dx, dy, _, a = m.door
+    s.piece("ClamDoor", plank_door("clam door"), kind="furniture", at=(x+dx, y+dy, zf), yaw=a, door=True, what="the pilot-elder's")
+    s.door("falls/clam", "ClamDoor", (x+dx, y+dy, zf), a, (x+dx+.1, y+dy-1.05, zf, a+math.pi), "clam/in", "into the pilot-elder's house", clear=(1.2, 2.1), leaves=1)
+    x, y, zf, m = at["SternB"]
+    s.piece("SternDoor", plank_door("stern door"), kind="furniture", at=(x, y+.07, zf), yaw=math.pi, door=True, what="the lodging in a stern")
+    s.door("falls/stern", "SternDoor", (x, y, zf), math.pi, (x, y+.8, zf, 0.), "stern/in", "into the stern", clear=(1.2, 2.1), leaves=1)
+    s.piece("DarkEar", dark("walk"), at=(.3, 10.1, 1.5), yaw=0., door=True, what="the cave behind the water")
+    s.door("falls/ear", "DarkEar", (.3, 10.1, 1.5), 0., (.3, 7.6, 1.5, math.pi), "ear/in", "behind the fall", clear=(2.6, 2.9))
+    s.water += [dict(id="sea", level=0., outline=[(-30, -25), (30, -25), (30, 0), (-30, 0)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1)), dict(id="stream", level=TOP-2.35, outline=[(-1.8, -.6), (1.8, -.6), (1.8, 13.4), (-1.8, 13.4)], what="the stream over the cliff")]
+    s.falls.append(dict(id="fall", top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
+    for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
+        x, y, zf, _ = at[k]
+        s.light(f"stern-{i+1}", (x, y-(8.0 if k == "SternB" else 7.2), zf+dz), 6.5, (1., .66, .34), 1.0, fixture="lamplight through the stern's windows")
+    for i, (x, y, z) in enumerate(((-9.2, ya+.75, P1+1.0), (19.2, yc+.75, Q2+1.0), (11.8, -16., 2.3), (-4.9, F(-4.9, P2)[1]-.6, P2+1.0), (-4.9, -2.6, 2.7))):
+        s.fire(f"lamp-{i+1}", "lantern", (x, y, z), fixture="held: a lantern hung from the rail or a peg")
+    s.fire("shore-fire", "hearth", (-14.6, -6.4, float(foot(-14.6, -6.4))+.06), 1.1, shadow=False, fixture="held: a ring of stones")
+    from stock import ASH
+    s.ground = (-110, -110, 110, 110, around, SHINGLE)
+    s.extra.update(sun=(9, 215), exposure=.55)
+    s.view("from the sea", (-1.5, -40., 5.), (0, 0, 8.6), 20)
+    s.view("on the landing", (-3.2, -13.6, 3.0), (-11., -1., 7.2), 18)
+    s.view("on the bridge", (3.8, yc-.4, Q2+1.7), (-10, -2.6, P2+1.0), 18)
+    s.view("the right stack from the jetty", (15.5, -22., 2.6), (11., -2, 8.), 20)
+    return s
+
+
+def plank_door(seed):
+    """A leaf of wreck boards on rope hinges, with a cleat for a handle; 1.22 by 2.1."""
+    m, R = mesh.Mesh(), rand(seed)
+    x = -.61
+    while x < .60:
+        t = min(R.uniform(.18, .26), .61-x)
+        p.bar(m, (x+t/2, 0, .02), (x+t/2, 0, 2.1), t-.008, .045, R, BLEACHED, up=(0, 1, 0))
+        x += t
+    for z in (.4, 1.7):
+        p.bar(m, (-.58, -.04, z), (.58, -.04, z), .15, .04, R, BLEACHED)
+        craft.bind(m, (-.60, 0, z), (0, 0, 1), .045, 4, REED, sides=6)
+    p.bar(m, (.40, -.075, .98), (.40, -.075, 1.22), .05, .05, R, BLEACHED, up=(0, 1, 0))
+    m.solid((0, 0, 1.05), (1.22, .08, 2.1))
+    return m
+
+
+def behind_clam():
+    H = Hollow((-5.4, -2.6, -1.2), (5.4, 7.6, 4.8), deep.SEA.rock(seed=81, out=.5, rough=.12), h=.13).level((0, 2, 9))
+    H.room((0, 1.4, 0), (3.4, 4.6), 2.9, seed=3, bays=.05, shape=Hollow.LOW)
+    H.shelf([(-2.9, 2.6, .52), (-1.9, 4.9, .52), (.4, 5.7, .52)], 1.5, thick=1., under=.1, head=0)
+    return H, H.cut(7000, keep=lambda q: q[:, 1] > .10)
+
+
+def clam_house():
+    s = Space("ClamHouse", "The pilot-elder's house in a clam", "The front half is a giant clam, the back is cut in the rock. She draws the shoals from memory inside shells and teaches the way through them.", "falls", kind="home", people="spray-folk")
+    R = rand("clam house")
+    c = p.clam(8., seed="clam c", door=-.6, head=2.2, inside=True)
+    s.piece("ClamHouseShell", c, kind="room")
+    H, V = carved("behindclam", behind_clam)
+    col = deep.SEA.colour(V, low=.5)*np.array([1.35, 1.30, 1.18])
+    for q in V.meshes(*deep.SEA.sheets, colour=col, cell=None, solid=True).values():
+        s.piece("ClamHouseRock", q, kind="room")
+    m = mesh.Mesh()                                                    # where rock meets shell: a frame of ship's timber packed with weed and rope
+    for x in (-3.0, 3.0):
+        p.bar(m, (x, .05, -.05), (x*1.0, .05, 2.05), .26, .30, R, BLEACHED, up=(0, 1, 0))
+    p.bar(m, (-3.3, .05, 2.15), (3.3, .05, 2.15), .30, .30, R, BLEACHED)
+    p.bar(m, (-2.9, .02, .0), (2.9, .02, .0), .24, .12, R, BLEACHED)
+    works.pole(m, (-2.7, -2.4, 2.62), (2.7, -2.5, 2.58), .06, BLEACHED, sides=6, seed=3)
+    s.piece("ClamHouseFrame", m, kind="furniture")
+    m = mesh.Mesh()
+    p.chartshell(m, (2.45, -3.0, .0), -1.25, R, 1.75)
+    s.piece("ChartShell", m, kind="furniture")
+    m = mesh.Mesh()
+    p.earshells(m, (-2.2, 1.5, 2.4), (-.4, 3.6, 2.4), R, H, 7, (.5, 1.0), 3)
+    s.piece("KinShells", m, kind="furniture")
+    s.piece("StoneHearth", hearth(), kind="furniture", at=(-2.35, -.95, .0), yaw=-math.pi/2)
+    s.fire("hearth", "cook", (-2.35, -.95, .32), .60, light_at=[-1.7, -.95, 1.0], shadow=True, fixture="built in")
+    s.fire("lamp", "lantern", (.6, -2.45, 2.05), fixture="held: a lantern on the pole")
+    dx, dy, _, a = c.door
+    s.piece("ClamDoorIn", plank_door("clam door"), kind="furniture", at=(dx, dy, 0), yaw=a+math.pi, door=True, what="out to the planks")
+    t = np.array([math.cos(a), math.sin(a)])
+    s.door("clam/in", "ClamDoorIn", (dx, dy, 0), a+math.pi, (dx-.1, dy+1.05, 0, a), "falls/clam", "out to the planks", clear=(1.2, 2.1), leaves=1)
+    s.zone("A", (-2.9, -4.6, 0), (2.9, -.1, 2.4), 2.3)
+    s.zone("B", (-2.3, .3, 0), (2.3, 4.2, 2.3), 2.2)
+    s.reserve("ledge", "top", (-.9, 5.2, .55), math.pi, (2.2, .8, .8), True)
+    s.light("lights", (0, -5.0, 1.5), 5., (.82, .90, .95), 1.1, True, "daylight", "the sea's light through the panes in the front")
+    s.ambient = (.070, .078, .082), (.040, .042, .042), (.054, .060, .062)
+    s.extra.update(exposure=1.0, haze=.003)
+    s.lives = [dict(who="the pilot-elder", use="sleep", at="bed")]
+    s.view("from the door", (-.9, -5.0, 1.65), (.6, 1.4, 1.1), 15)
+    s.view("from the bed", (1.2, 3.4, 1.6), (-1., -4, 1.2), 15)
+    s.view("the chart shell", (-1.2, -2.4, 1.6), (2.4, -3.1, .9), 17)
+    return s
+
+
+def hearth():
+    """A hearth of shore stones built up to the knee, a whale's vertebra on either side, open at the front (-y)."""
+    from stock import SHELL, ASH
+    m, R = mesh.Mesh(), rand("hearth")
+    m.box(SEA, (0, .05, 0), (1.35, .95, .26), 0., 1.1, .95)
+    g.stones(m, [(x, y, .24, R.uniform(.26, .38)) for x, y in ((-.55, -.3), (-.6, 0), (-.55, .32), (-.25, .42), (.05, .45), (.35, .42), (.58, .3), (.6, 0), (.55, -.3))], R, SEA, 1.3, .1)
+    m.quad(ASH, (-.42, -.42, .275), (.42, -.42, .275), (.42, .38, .275), (-.42, .38, .275), None, 1.2)
+    for k in (-1, 1):
+        m.lathe(SHELL, (k*.84, -.1, 0), [(.22, 0), (.17, .14), (.18, .30), (.24, .40), (.20, .43), (.0, .40)], n=10, col=.95)
+    m.solid((0, .05, .2), (1.5, 1.0, .5))
+    return m
+
+
+def stern_cabin():
+    s = Space("SternCabin", "A lodging in half a ship's stern", "A captain's cabin, cut off with the stern it was in and hung on a cliff. Four windows look down the fall to the sea.", "falls", kind="inn", people="spray-folk")
+    R = rand("stern cabin")
+    L, b = 8.6, 5.6
+    s.piece("SternCabinShell", p.hull(L, b, 3.1, seed="stern inside", inside=True, windows=4), kind="room")
+    s.piece("SternDoorIn", plank_door("stern door"), kind="furniture", at=(0, -.05, 0), yaw=0., door=True, what="out to the planks")
+    s.door("stern/in", "SternDoorIn", (0, 0, 0), 0., (0, -1.15, 0, math.pi), "falls/stern", "out to the planks", clear=(1.2, 2.1), leaves=1)
+    m = mesh.Mesh()                                                    # the window seat across the stern, two built bunks in the ship's side
+    W = 2.05
+    p.deck(m, -W, -L+.12, W, -L+.72, .44, BLEACHED, R, "x", .2, .05)
+    for x in np.arange(-W+.12, W, .42):
+        p.bar(m, (x, -L+.72, 0.), (x, -L+.72, .42), .40, .04, R, BLEACHED, up=(0, 1, 0))
+    p.bar(m, (-W, -L+.70, .44), (W, -L+.70, .44), .09, .07, R, BLEACHED)
+    s.piece("WindowSeat", m, kind="furniture")
+    s.piece("ShipStove", stove(), kind="furniture", at=(1.95, -2.4, 0.), yaw=math.pi/2)
+    s.fire("stove", "shut", (1.95, -2.4, .5), light=False, why="only a red slit is seen", fixture="built in")
+    s.fire("cabin-lamp", "lantern", (0., -4.4, 2.15), fixture="held: a ship's lantern on the middle beam")
+    s.fire("bunk-lamp", "lantern", (-1.9, -2.0, 1.9), light=False, why="the middle lamp reaches it", fixture="held: a lantern on a peg")
+    s.light("stove-glow", (1.4, -2.4, .8), 3.4, (1., .46, .18), .8, True, fixture="the stove's slit")
+    for i, x in enumerate((-1.1, 1.1)):
+        s.light(f"windows-{i+1}", (x, -L+.6, 1.6), 5., (.62, .74, .86), 1.0, i == 0, "daylight", "the evening over the sea, in the stern windows")
+    for i in range(4):
+        s.windows.append(dict(id=f"pane-{i+1}", at=[-1.65+1.1*i, -L, 1.45], size=[.7, 1.1], yaw=0.))
+    s.zone("A", (-2.15, -L+.8, 0), (2.15, -.2, 2.7), 2.6)
+    s.reserve("seat", "top", (0, -L+.42, .47), math.pi, (3.9, .56, 1.), True)
+    s.ambient = (.062, .060, .056), (.036, .032, .028), (.050, .046, .042)
+    s.extra.update(exposure=1.1, haze=.003)
+    s.view("from the door", (.4, -.9, 1.7), (-.2, -8, 1.1), 16)
+    s.view("from the window seat", (-1.3, -7.5, 1.6), (.8, -.6, 1.1), 16)
+    s.view("the stove", (-1.5, -4.6, 1.6), (2., -2.2, .8), 17)
+    return s
+
+
+def stove():
+    """A ship's stove: an iron box on a slab of slate, its pipe bent out through the side, a rail round its top so that nothing slides."""
+    from stock import RUST
+    m = mesh.Mesh()
+    m.box(SEA, (0, 0, 0), (1.05, .9, .09), 0., 1.1)
+    for x in (-.32, .32):
+        for y in (-.22, .22):
+            craft.member(m, (x, y, .08), (x, y, .24), .07, .07, RUST, "bar", seed=1)
+    for z, h, w in ((.24, .46, 0), (.70, .05, .05)):
+        craft.member(m, (-.40-w, 0, z+h/2), (.40+w, 0, z+h/2), .62+w*2, h, RUST, "plate", seed=2)
+    craft.member(m, (-.2, -.33, .50), (.2, -.33, .50), .03, .26, RUST, "plate", seed=3)
+    from stock import VEIN
+    m.quad(VEIN, (-.16, -.349, .40), (.16, -.349, .40), (.16, -.349, .44), (-.16, -.349, .44), None, 1.3)
+    for a, b in (((-.45, -.36), (.45, -.36)), ((.45, -.36), (.45, .36)), ((.45, .36), (-.45, .36)), ((-.45, .36), (-.45, -.36))):
+        craft.member(m, (*a, .82), (*b, .82), .025, .025, RUST, "bar", seed=4)
+    g.tube(m, RUST.mat, g.smooth([(0, .18, .74), (0, .18, 1.7), (0, .30, 2.1), (0, .95, 2.35)], 8), .085, 8, tile=1.)
+    m.solid((0, 0, .42), (.95, .8, .84))
+    return m
+
+
+def ear():
+    H = Hollow((-14, -7.6, -6), (27.5, 12, 9.5), deep.SEA.rock(seed=91, out=1.0), h=.21)
+    H.port((0, -6.2, 1.2), (0, -1), "walk")
+    bed = lambda x, y: .9+.4*ease(np.hypot(x/7.6, (y-3)/5.6), .5, 1.)-3.6*(1-ease(np.hypot((np.asarray(x)-3.6)/2.7, (np.asarray(y)-4.4)/2.2), .55, 1.))
+    H.way([(0, -6.2, 1.2), (0, -4, 1.1), (0, -1.6, 1.)], ["walk", (3., 3.), (4.4, 4)]).room((0, 3, .9), (8.6, 6.4), 6.6, bed=bed, seed=2)
+    H.way([(3.8, 4.4, -2.6), (7., 4.8, -3.6), (10.6, 4.4, -3.9), (14., 3.4, -3.0)], [(3.2, 3.), (2.8, 2.5), (2.9, 2.5), (4, 3.6)])
+    chart = lambda x, y: -2.4+3.3*ease((np.asarray(x)-15.4+.3*np.sin(np.asarray(y)*.8)), 0, 4.6)
+    H.room((18, 3, -.6), (6.6, 5.4), 5.4, bed=chart, seed=6, bays=.09)
+    H.shaft((19.6, 4.2), .5, 4., 9.5, seed=1)
+    pads(H, "EarCave")
+    return H, H.cut(17000)
+
+
+def ear_cave():
+    s = Space("EarCave", "The cave behind the water", "Hundreds of ear-shells hang here on cords, one for each of the village's dead. A pool in the floor goes down and comes up in the cave where the pilots scratch their charts.", "falls", kind="temple", people="spray-folk")
+    C, R = deep.SEA, rand("ear cave")
+    H, V = carved("ear", ear)
+    s.shell("EarRock", V, *C.sheets, colour=C.colour(V, wet=.45, low=.36)*np.array([1.12, 1.14, 1.12]), cell=None)
+    m = mesh.Mesh()
+    g.talus(m, V, R, 80, (.1, .6), SEA, (1.1, 1.12, 1.1))
+    s.piece("EarStones", m, kind="rock")
+    n = 0
+    for i, (a, b, k) in enumerate((((-5.6, 1., 4.), (-1.4, 6.6, 4.), 15), ((-4.4, -.4, 4.), (.6, 5.6, 4.), 16), ((-2.6, 7.4, 4.), (5.6, 7.2, 4.), 14), ((2.4, -.2, 4.), (6.4, 3., 4.), 12))):
+        m = mesh.Mesh()
+        p.earshells(m, a, b, rand(f"ears {i}"), H, k, (.6, 2.1), 5)
+        s.piece(f"EarShells{i+1}", m, kind="room")
+        n += k*5
+    s.shells = n
+    m = mesh.Mesh()
+    for i, (x, y, a) in enumerate(((21.4, 5.4, -.9), (22.6, 2.6, -1.5), (20.6, .1, -2.3), (18.6, 6.6, -.2))):
+        z = H.drop((x, y, 2.6))
+        p.chartshell(m, (x, y, (z or .8)-.06), a, rand(f"chart {i}"), 1.4+.25*(i % 3))
+    s.piece("PilotCharts", m, kind="furniture")
+    m = mesh.Mesh()
+    works.pole(m, (-6.1, 2.2, 3.0), (-3.2, 7.4, 3.1), .07, BLEACHED, sides=6, seed=3)
+    s.piece("DarkEarIn", dark("walk"), at=(0, -6.1, 1.2), yaw=math.pi, door=True, what="out behind the fall")
+    s.piece("ShellBowl", bowl(), kind="furniture", at=(-3.4, 3.0, H.drop((-3.4, 3., 3.))-.02))
+    s.fire("bowl", "candle", (-3.4, 3.0, H.drop((-3.4, 3., 3.))+.86), shadow=True, fixture="built in")
+    for i, (x, y) in enumerate(((-6.3, 4.6), (1.4, 7.6), (6.4, 1.4))):
+        z = H.drop((x, y, 3.))
+        s.fire(f"candle-{i+1}", "candle", (x, y, z+.10), light=i < 2, **({} if i < 2 else {"why": "the pool's own light reaches it"}), fixture="held: candles in a shell")
+    s.light("pool", (3.8, 4.5, -.6), 6.5, (.30, .86, .80), 1.7, True, fixture="light that comes through the water from the chart cave")
+    s.light("chart-sky", (19.6, 4.2, 4.2), 8., (.74, .90, .92), 2.0, True, "daylight", "a hole to the sky, a hand wide")
+    s.light("under", (9., 4.6, -2.4), 5., (.24, .74, .72), 1.0, fixture="the light of the far cave, in the water")
+    s.light("mouth", (0, -4.4, 3.0), 5.5, (.70, .84, .88), 1.3, False, "daylight", "the day through the fall")
+    s.water.append(dict(id="pool", level=.45, outline=[(1, 1.6), (17.2, -2.6), (17.2, 8.8), (1, 8.8)], what="salt water, clear: a short dive through to the chart cave", tint=(.16, .42, .42, 1)))
+    s.door("ear/in", "DarkEarIn", (0, -6.1, 1.2), math.pi, (0, -4.0, 1.15, 0.), "falls/ear", "out behind the fall", clear=(2.6, 2.9))
+    s.zone("A", (-6.2, -1., .9), (1.4, 7., 4.), 3.4)
+    s.zone("C", (18.6, -.6, .8), (22.8, 6.2, 4.), 3.)
+    s.ambient = (.052, .070, .074), (.030, .040, .042), (.040, .054, .058)
+    s.extra.update(exposure=1.05, haze=.006)
+    s.view("under the shells", (-.4, -3., 2.7), (-2., 5.4, 2.6), 16)
+    s.view("at the pool", (-5.4, 1.6, 2.6), (4., 4.6, 1.0), 17)
+    s.view("the chart cave", (17.4, .6, 1.7), (21.4, 4.2, 1.3), 16)
+    return s
+
+
+def bowl():
+    """A clam's half on a post of driftwood: oil in it and a wick for each of the newly dead."""
+    m, R = mesh.Mesh(), rand("bowl")
+    works.pole(m, (0, 0, -.1), (.02, 0, .74), .11, BLEACHED, sides=8, seed=2)
+    P, ribs = p._valve(.86, .80, .20, 25, 5)
+    from stock import SHELL
+    for off, v, up in ((0, (.02, .3), -1), (.035, (.55, .8), 1)):
+        G = P*(1, 1, -1)+np.array([0, .42, .92+off])
+        f = np.cross(G[2, 13]-G[2, 12], G[3, 12]-G[2, 12])[2]*up < 0
+        m.grid(SHELL, G, np.array([[(j/24, 1-(v[0]+(v[1]-v[0])*i/4)) for j in range(25)] for i in range(5)]), 1., True, flip=f)
+    m.solid((0, 0, .45), (.7, .7, .9))
+    return m

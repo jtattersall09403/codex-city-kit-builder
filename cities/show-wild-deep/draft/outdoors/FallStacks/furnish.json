@@ -1,0 +1,254 @@
+{
+ "room": "FallStacks",
+ "kind": "street",
+ "about": "Two ragged stacks of shells and ships' ends stand on props either side of a waterfall. The water is so loud that the people talk with their hands.",
+ "whose": "spray-folk",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [],
+ "things": [
+  {
+   "id": "catch-net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "net"
+   },
+   "why": "the net that is used today, still wet",
+   "pose": [
+    -10.6,
+    -6.2,
+    1.505,
+    3.5416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "catch-frame",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "fills": "frame"
+   },
+   "why": "fish dries in the wind off the fall",
+   "pose": [
+    -17.8,
+    -5.6,
+    1.5,
+    3.3416
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
+   "id": "catch-fish",
+   "put": {
+    "on": "slab"
+   },
+   "goods": "for sale",
+   "owner": "the divers",
+   "amount": "some",
+   "why": "the morning's fish on a slab",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "Skyrim.esm:106E1A",
+    "King of the Murkmire.esp:08EAE5",
+    "ccBGSSSE001-Fish.esm:000EFE",
+    "King of the Murkmire.esp:0FD88D"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "ropes",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "ropes"
+   },
+   "why": "for the capstan",
+   "pose": [
+    -5.6,
+    -7.6,
+    1.477,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench"
+   },
+   "user": "the village",
+   "why": "round the fire, facing one another, so that hands can be read",
+   "pose": [
+    -14.4,
+    -4.8,
+    1.501,
+    6.2416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "barrel"
+   },
+   "owner": "the village",
+   "contents": "stock",
+   "lock": 0,
+   "why": "salt fish for the winter",
+   "pose": [
+    13.4,
+    -4.4,
+    1.496,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "crates"
+   },
+   "why": "off the last wreck, not yet shared out",
+   "pose": [
+    15.2,
+    -4.6,
+    1.498,
+    3.3416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "salvage",
+   "role": "goods",
+   "put": {
+    "on": "salvage-stone"
+   },
+   "goods": "for sale",
+   "owner": "the divers",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:05ACE3",
+    "King of the Murkmire.esp:03611A",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:0F2012"
+   ],
+   "why": "lanterns, a bottle and a pot: the diver sells what she found"
+  },
+  {
+   "id": "bench-2-more",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-2"
+   },
+   "user": "the village",
+   "why": "facing the other across the fire",
+   "pose": [
+    -15.0,
+    -8.2,
+    1.119,
+    3.3416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "jars-more",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "jars"
+   },
+   "why": "oil for the lamps on the walks",
+   "pose": [
+    16.8,
+    -4.4,
+    1.472,
+    3.2416
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "coil-2-more",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "coil-2"
+   },
+   "why": "the boat's line",
+   "pose": [
+    10.0,
+    -6.2,
+    1.545,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "net-2-more",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "net-2"
+   },
+   "why": "to be mended",
+   "pose": [
+    9.4,
+    -4.8,
+    1.563,
+    3.9416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "fish-2-more",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "fish-2"
+   },
+   "why": "the last of the morning",
+   "pose": [
+    -11.6,
+    -5.0,
+    1.509,
+    3.4416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "supper",
+   "role": "goods",
+   "put": {
+    "on": "pot-stone"
+   },
+   "goods": "kitchen",
+   "owner": "the village",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0319E5",
+    "Skyrim.esm:0EBA03",
+    "ArgonianLakeHouse.esl:000009"
+   ],
+   "why": "a pot of clams that everybody eats from"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

@@ -1,0 +1,582 @@
+{
+ "shell": "SternCabin",
+ "slot": "show-wild-deep/SternCabin",
+ "title": "A lodging in half a ship's stern",
+ "turn": 0,
+ "about": "A captain's cabin, cut off with the stern it was in and hung on a cliff. Four windows look down the fall to the sea.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "falls",
+ "ambient": {
+  "up": [
+   0.062,
+   0.06,
+   0.056
+  ],
+  "down": [
+   0.036,
+   0.032,
+   0.028
+  ],
+  "sides": [
+   0.05,
+   0.046,
+   0.042
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "spray-folk",
+  "for": "spray-folk",
+  "holder": "spray-folk",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "spray-folk",
+  "gives": [
+   {
+    "kind": "bed",
+    "what": "a bunk for the night",
+    "at": [
+     "bunk-1"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the landlady's chest",
+    "at": [
+     "till"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "spray-folk",
+ "arrival": [
+  0.0,
+  -1.15,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "stern/in",
+   "base": "ARGWilSternDoorIn",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "falls/stern",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -1.15,
+    0.0,
+    3.1416
+   ],
+   "clear": [
+    1.2,
+    2.1
+   ],
+   "says": "out to the planks"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.79,
+   -8.83,
+   -1.15
+  ],
+  "hi": [
+   2.73,
+   0.09,
+   3.89
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.15,
+    -7.8,
+    0.0
+   ],
+   "hi": [
+    2.15,
+    -0.2,
+    2.7
+   ],
+   "floor": 32.7,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "seat",
+   "role": "top",
+   "position": [
+    0.0,
+    -8.18,
+    0.47,
+    3.1416
+   ],
+   "extent": [
+    3.9,
+    0.56,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "barrel-at",
+   "role": "store",
+   "position": [
+    1.75,
+    -0.72,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.9,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "bunk-1-at",
+   "role": "berth",
+   "position": [
+    -1.45,
+    -2.5,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-at",
+   "role": "chest",
+   "position": [
+    -1.35,
+    -4.05,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "bunk-2-at",
+   "role": "berth",
+   "position": [
+    -1.0,
+    -5.95,
+    0.0,
+    -1.5208
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-at",
+   "role": "store",
+   "position": [
+    -1.7,
+    -0.75,
+    0.0,
+    2.6
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-at",
+   "role": "store",
+   "position": [
+    1.8,
+    -1.5,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "till-at",
+   "role": "chest",
+   "position": [
+    1.45,
+    -3.7,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "board-at",
+   "role": "table",
+   "position": [
+    1.05,
+    -5.4,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "rug-at",
+   "role": "floor",
+   "position": [
+    0.15,
+    -3.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    2.2,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "net-at",
+   "role": "store",
+   "position": [
+    1.0,
+    -7.3,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "coil-at",
+   "role": "store",
+   "position": [
+    -0.75,
+    -7.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "walls": [],
+ "windows": [
+  {
+   "id": "pane-1",
+   "at": [
+    -1.65,
+    -8.6,
+    1.45
+   ],
+   "size": [
+    0.7,
+    1.1
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "pane-2",
+   "at": [
+    -0.5499999999999998,
+    -8.6,
+    1.45
+   ],
+   "size": [
+    0.7,
+    1.1
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "pane-3",
+   "at": [
+    0.5500000000000003,
+    -8.6,
+    1.45
+   ],
+   "size": [
+    0.7,
+    1.1
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "pane-4",
+   "at": [
+    1.6500000000000004,
+    -8.6,
+    1.45
+   ],
+   "size": [
+    0.7,
+    1.1
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "plants": [],
+ "fires": [
+  {
+   "id": "stove",
+   "kind": "shut",
+   "at": [
+    1.95,
+    -2.4,
+    0.5
+   ],
+   "light": false,
+   "why": "only a red slit is seen",
+   "fixture": "built in"
+  },
+  {
+   "id": "cabin-lamp",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    -4.4,
+    2.15
+   ],
+   "light": true,
+   "fixture": "held: a ship's lantern on the middle beam"
+  },
+  {
+   "id": "bunk-lamp",
+   "kind": "lantern",
+   "at": [
+    -1.9,
+    -2.0,
+    1.9
+   ],
+   "light": false,
+   "why": "the middle lamp reaches it",
+   "fixture": "held: a lantern on a peg"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "stove-glow",
+   "at": [
+    1.4,
+    -2.4,
+    0.8
+   ],
+   "radius": 3.4,
+   "strength": 0.8,
+   "colour": [
+    1.0,
+    0.46,
+    0.18
+   ],
+   "shadow": true,
+   "fixture": "the stove's slit"
+  },
+  {
+   "kind": "daylight",
+   "id": "windows-1",
+   "at": [
+    -1.1,
+    -8.0,
+    1.6
+   ],
+   "radius": 5.0,
+   "strength": 1.0,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": true,
+   "fixture": "the evening over the sea, in the stern windows"
+  },
+  {
+   "kind": "daylight",
+   "id": "windows-2",
+   "at": [
+    1.1,
+    -8.0,
+    1.6
+   ],
+   "radius": 5.0,
+   "strength": 1.0,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the evening over the sea, in the stern windows"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "water": [],
+ "falls": [],
+ "views": {
+  "from the door": [
+   [
+    0.4,
+    -0.9,
+    1.7
+   ],
+   [
+    -0.2,
+    -8.0,
+    1.1
+   ],
+   16
+  ],
+  "from the window seat": [
+   [
+    -1.3,
+    -7.5,
+    1.6
+   ],
+   [
+    0.8,
+    -0.6,
+    1.1
+   ],
+   16
+  ],
+  "the stove": [
+   [
+    -1.5,
+    -4.6,
+    1.6
+   ],
+   [
+    2.0,
+    -2.2,
+    0.8
+   ],
+   17
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/SternCabin/0",
+   "mesh": "ARGWilSternCabinShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/1",
+   "mesh": "ARGWilSternDoorIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.05,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/2",
+   "mesh": "ARGWilWindowSeat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/3",
+   "mesh": "ARGWilShipStove",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.95,
+    -2.4,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  }
+ ],
+ "cost": {
+  "triangles": 7788,
+  "draws": 8,
+  "placed": 4,
+  "models": 4,
+  "solids": 12
+ }
+}

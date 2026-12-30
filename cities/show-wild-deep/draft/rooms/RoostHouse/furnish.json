@@ -1,0 +1,256 @@
+{
+ "room": "RoostHouse",
+ "kind": "home",
+ "about": "The only way in is the hole at the top, down a pole with pegs. It is round, soft underfoot and full of feathers, and everything in it hangs.",
+ "whose": "sarpa",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "it is a nest: woven sticks and lit hide, with the kept wings on the north-east"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "it is a nest: woven sticks and lit hide, with the kept wings on the north-east"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "it is a nest: woven sticks and lit hide, with the kept wings on the north-east"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "it is a nest: woven sticks and lit hide, with the kept wings on the north-east"
+  },
+  {
+   "id": "pole",
+   "at": "zone:A",
+   "why": "the middle stays clear for whoever comes down the pole"
+  }
+ ],
+ "things": [
+  {
+   "id": "hearth-mat",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "mat"
+   },
+   "why": "where they squat to eat",
+   "pose": [
+    0.95,
+    0.1,
+    0.0,
+    3.3416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "hearth-meal",
+   "put": {
+    "on": "meal-top"
+   },
+   "goods": "kitchen",
+   "owner": "the band's eldest",
+   "amount": "some",
+   "why": "half a fowl, eggs and a cup of something stolen",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0123BD",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:065C9C",
+    "Skyrim.esm:065C9D",
+    "Skyrim.esm:104B40"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "hoard-basket",
+   "piece": "wicker basket",
+   "role": "container",
+   "put": {
+    "fills": "hoard"
+   },
+   "owner": "the band's eldest",
+   "contents": "household",
+   "lock": 0,
+   "why": "what was brought back and never used",
+   "pose": [
+    2.05,
+    -0.75,
+    0.0,
+    5.0416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "hoard-spoils",
+   "put": {
+    "on": "hoard-top"
+   },
+   "goods": "household",
+   "owner": "the band's eldest",
+   "amount": "few",
+   "why": "a cup, silver and somebody's letter",
+   "items": [
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:063B45",
+    "Skyrim.esm:0B91D7",
+    "Skyrim.esm:034CD6"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "kept-row",
+   "put": {
+    "on": "kept-top"
+   },
+   "goods": "offerings",
+   "owner": "the band's eldest",
+   "amount": "some",
+   "why": "each lies where it lay on the wing",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Skyrim.esm:0E7ED0",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "Dragonborn.esm:03CD8E"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "rug"
+   },
+   "why": "off a merchant's cart",
+   "pose": [
+    -0.45,
+    0.1,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "nest-bed",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "nest-bed"
+   },
+   "user": "the eldest's grandchild",
+   "must": true,
+   "why": "for the young one, who still falls out of a hammock",
+   "pose": [
+    -1.2,
+    -0.1,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "basket-2",
+   "piece": "small lidded basket",
+   "role": "container",
+   "put": {
+    "fills": "basket-2"
+   },
+   "owner": "the band's eldest",
+   "contents": "household",
+   "lock": 0,
+   "why": "needles, sinew and good feathers for the great wings",
+   "pose": [
+    2.2,
+    0.35,
+    0.0,
+    4.7416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D1"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-2"
+   },
+   "why": "honeyed gourds",
+   "pose": [
+    1.35,
+    2.0,
+    0.0,
+    3.5416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "coil"
+   },
+   "why": "for the ladder down the rock",
+   "pose": [
+    -0.6,
+    -2.35,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "jar"
+   },
+   "why": "rain off the hides",
+   "pose": [
+    -1.6,
+    -1.6,
+    0.0,
+    3.9416
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "keep",
+   "role": "goods",
+   "put": {
+    "on": "keep-top"
+   },
+   "goods": "household",
+   "owner": "the band's eldest",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:06BC04",
+    "Skyrim.esm:03AD68",
+    "Skyrim.esm:0319E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4"
+   ],
+   "why": "a claw, a flute and teeth on a string"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay",
+  "ARGWilRoostHatchIn": "it is the way out: a flap of hide laced to the ring",
+  "ARGWilKeptWings": "sewn to the poles in their order"
+ }
+}

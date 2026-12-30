@@ -1,0 +1,361 @@
+{
+ "shell": "FeatherRock",
+ "slot": "show-wild-deep/FeatherRock",
+ "title": "The rock of wings",
+ "turn": 0,
+ "about": "A band of the Sarpa, the winged people, nest on a pillar of white rock. Their houses are woven like nests and have no door at the ground. The great wings are sewn from the wings of their dead.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "feather",
+ "outdoors": true,
+ "world": [
+  0.0,
+  22400.0,
+  0.0
+ ],
+ "views": {},
+ "built": {
+  "by": "sarpa",
+  "for": "sarpa",
+  "holder": "sarpa",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "sarpa",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "what the band took from the road",
+    "at": [
+     "raid-basket"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "sarpa",
+ "arrival": [
+  -10.9,
+  -7.1,
+  14.35,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "feather/roost",
+   "base": "ARGWilRoostHatchOut",
+   "kind": "trap",
+   "leaves": 0,
+   "partner": "roost/in",
+   "position": [
+    -11.0,
+    -10.7,
+    17.87,
+    0.0
+   ],
+   "arrival": [
+    -10.9,
+    -7.1,
+    14.35,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    1.2
+   ],
+   "says": "down into the roost"
+  },
+  {
+   "slot": "feather/cleft",
+   "base": "ARGWilDarkCleft",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "shaft/foot",
+   "position": [
+    3.2,
+    14.3,
+    1.7,
+    0.0
+   ],
+   "arrival": [
+    3.1,
+    11.8,
+    1.8,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "into the cliff"
+  },
+  {
+   "slot": "feather/head",
+   "base": "ARGWilDarkHead",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "shaft/head",
+   "position": [
+    15.2,
+    21.5,
+    14.9,
+    0.0
+   ],
+   "arrival": [
+    15.1,
+    19.4,
+    14.9,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "down the shaft"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -30.07,
+   -25.0,
+   -0.85
+  ],
+  "hi": [
+   30.32,
+   25.22,
+   22.21
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -30.07,
+    -25.0,
+    -0.85
+   ],
+   "hi": [
+    30.32,
+    25.22,
+    22.21
+   ],
+   "floor": 3032.7,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "mat",
+   "role": "floor",
+   "position": [
+    -2.0,
+    13.2,
+    16.545,
+    0.4
+   ],
+   "extent": [
+    1.1,
+    2.3,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "meal-stone",
+   "role": "top",
+   "position": [
+    -1.9,
+    13.0,
+    16.545,
+    0.4
+   ],
+   "extent": [
+    1.0,
+    0.7,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "hoard",
+   "role": "store",
+   "position": [
+    3.6,
+    16.4,
+    17.485,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "hoard-stone",
+   "role": "top",
+   "position": [
+    2.2,
+    16.6,
+    17.325,
+    0.0
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "bed-1",
+   "role": "berth",
+   "position": [
+    0.6,
+    15.4,
+    16.911,
+    0.1
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "hides",
+   "role": "store",
+   "position": [
+    -6.6,
+    14.8,
+    16.333,
+    0.5
+   ],
+   "extent": [
+    1.7,
+    1.6,
+    2.3
+   ],
+   "built": false
+  },
+  {
+   "id": "war-stone",
+   "role": "top",
+   "position": [
+    4.2,
+    14.2,
+    17.203,
+    1.2
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "jar",
+   "role": "store",
+   "position": [
+    4.4,
+    15.4,
+    17.336,
+    0.0
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    -4.9,
+    13.4,
+    16.371,
+    0.7
+   ],
+   "extent": [
+    1.1,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "bed-2",
+   "role": "berth",
+   "position": [
+    1.6,
+    13.9,
+    16.841,
+    0.05
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-3",
+   "role": "store",
+   "position": [
+    -1.0,
+    16.4,
+    16.923,
+    0.3
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "head-fire",
+   "kind": "hearth",
+   "at": [
+    -3.4,
+    14.8,
+    16.494
+   ],
+   "width": 1.2,
+   "light": true,
+   "fixture": "held: a ring of stones"
+  },
+  {
+   "id": "rock-fire",
+   "kind": "brazier",
+   "at": [
+    -7.9,
+    -9.0,
+    14.65
+   ],
+   "width": 0.6,
+   "light": true,
+   "fixture": "held: a fire bowl"
+  }
+ ],
+ "lights": [],
+ "held": [],
+ "people": [],
+ "water": [],
+ "falls": []
+}

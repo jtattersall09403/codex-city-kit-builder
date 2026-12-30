@@ -1,0 +1,56 @@
+{
+ "room": "JungleMouth",
+ "kind": "yard",
+ "about": "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark.",
+ "whose": "nobody",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [],
+ "things": [
+  {
+   "id": "totem",
+   "made": "a rune totem of charred timber split from top to foot, 5 m; the held totems are whole and carved for other peoples",
+   "role": "dressing",
+   "put": {
+    "fills": "totem-top"
+   },
+   "fixed": "its foot is in the bank",
+   "why": "it turned beasts away until the storm split it"
+  },
+  {
+   "id": "post",
+   "role": "goods",
+   "put": {
+    "on": "totem-top"
+   },
+   "goods": "offerings",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:08895A",
+    "Skyrim.esm:06BC02",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "what the hunters laid at its foot"
+  },
+  {
+   "id": "dell",
+   "role": "goods",
+   "put": {
+    "on": "dell-top"
+   },
+   "goods": "offerings",
+   "owner": "nobody",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:02F44C",
+    "Skyrim.esm:07EE01",
+    "Skyrim.esm:057F91",
+    "Here There Be Monsters - Curse of Cipactli.esp:70CFBB",
+    "Skyrim.esm:06F950"
+   ],
+   "why": "fungus in the shade of the roots"
+  }
+ ]
+}

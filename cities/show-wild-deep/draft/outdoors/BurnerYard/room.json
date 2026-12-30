@@ -1,0 +1,654 @@
+{
+ "shell": "BurnerYard",
+ "slot": "show-wild-deep/BurnerYard",
+ "title": "The yard under the great wheel",
+ "turn": 0,
+ "about": "Families of the Mine-Burners live in what they took from the Empire's mines: a gallery hung in a headframe, and hollow trunks of black glass on ground that is still warm.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "burnt",
+ "outdoors": true,
+ "world": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "views": {},
+ "built": {
+  "by": "mine-burners",
+  "for": "mine-burners",
+  "holder": "mine-burners",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "mine-burners",
+  "gives": [
+   {
+    "kind": "station",
+    "what": "an anvil and a grindstone",
+    "at": [
+     "smithy-anvil"
+    ]
+   },
+   {
+    "kind": "trader",
+    "what": "black glass blades",
+    "at": [
+     "sale"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "mine-burners",
+ "arrival": [
+  -7.7,
+  0.0,
+  3.3,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "burnt/hall",
+   "base": "ARGWilHideWest",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "hall/in",
+   "position": [
+    -6.35,
+    0.0,
+    3.3,
+    -1.5708
+   ],
+   "arrival": [
+    -7.7,
+    0.0,
+    3.3,
+    -1.5708
+   ],
+   "clear": [
+    1.25,
+    2.1
+   ],
+   "says": "into the hung gallery"
+  },
+  {
+   "slot": "burnt/trunk",
+   "base": "ARGWilHideTrunk",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "glass/in",
+   "position": [
+    -15.283,
+    -5.359,
+    0.091,
+    1.0208
+   ],
+   "arrival": [
+    -14.09,
+    -6.091,
+    0.0,
+    -2.1208
+   ],
+   "clear": [
+    1.2,
+    2.2
+   ],
+   "says": "into the glass trunk"
+  },
+  {
+   "slot": "burnt/mine",
+   "base": "ARGWilDarkMine",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "fire/in",
+   "position": [
+    14.15,
+    3.3,
+    0.3,
+    2.8016
+   ],
+   "arrival": [
+    12.8,
+    0.1,
+    0.2,
+    2.8016
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "down into the old mine"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -32.5,
+   -28.0,
+   -2.35
+  ],
+  "hi": [
+   32.6,
+   28.11,
+   17.35
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -32.5,
+    -28.0,
+    -2.35
+   ],
+   "hi": [
+    32.6,
+    28.11,
+    17.35
+   ],
+   "floor": 3652.8,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "anvil",
+   "role": "station",
+   "position": [
+    0.4,
+    -11.6,
+    -0.098,
+    0.6
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "wheel",
+   "role": "station",
+   "position": [
+    6.6,
+    -10.9,
+    -0.151,
+    -0.5
+   ],
+   "extent": [
+    0.8,
+    1.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "slab",
+   "role": "top",
+   "position": [
+    1.0,
+    -8.6,
+    -0.125,
+    -0.5
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "hides",
+   "role": "store",
+   "position": [
+    -9.6,
+    -5.6,
+    0.113,
+    1.0
+   ],
+   "extent": [
+    1.7,
+    1.6,
+    2.3
+   ],
+   "built": false
+  },
+  {
+   "id": "bench",
+   "role": "seat",
+   "position": [
+    -1.4,
+    -8.2,
+    0.083,
+    -2.2
+   ],
+   "extent": [
+    1.6,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "jars",
+   "role": "store",
+   "position": [
+    -10.6,
+    -3.6,
+    0.183,
+    0.4
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    6.0,
+    -8.2,
+    -0.315,
+    0.8
+   ],
+   "extent": [
+    1.1,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "sale",
+   "role": "table",
+   "position": [
+    -12.4,
+    -7.8,
+    0.189,
+    -0.6
+   ],
+   "extent": [
+    1.5,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "bench-2",
+   "role": "seat",
+   "position": [
+    1.6,
+    -6.6,
+    -0.121,
+    0.2
+   ],
+   "extent": [
+    1.6,
+    0.5,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "barrel",
+   "role": "store",
+   "position": [
+    -10.0,
+    -1.6,
+    0.141,
+    0
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "crates",
+   "role": "store",
+   "position": [
+    -14.6,
+    -8.6,
+    0.217,
+    0.7
+   ],
+   "extent": [
+    1.0,
+    0.5,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "sacks",
+   "role": "store",
+   "position": [
+    7.6,
+    -7.4,
+    -0.314,
+    0.0
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "line",
+   "role": "store",
+   "position": [
+    -4.6,
+    -9.6,
+    0.167,
+    0.9
+   ],
+   "extent": [
+    3.0,
+    0.8,
+    2.0
+   ],
+   "built": false
+  },
+  {
+   "id": "basket",
+   "role": "store",
+   "position": [
+    -3.2,
+    -15.6,
+    0.015,
+    0.4
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "pot-stone",
+   "role": "top",
+   "position": [
+    1.9,
+    -11.9,
+    -0.147,
+    0.0
+   ],
+   "extent": [
+    0.9,
+    0.7,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "urn",
+   "role": "store",
+   "position": [
+    13.6,
+    -3.4,
+    0.028,
+    0.0
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "shrine-stone",
+   "role": "top",
+   "position": [
+    10.2,
+    -4.6,
+    -0.185,
+    -0.3
+   ],
+   "extent": [
+    1.1,
+    0.7,
+    0.6
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "ever-fire",
+   "kind": "forge",
+   "at": [
+    2.445,
+    -10.982,
+    -0.062
+   ],
+   "width": 0.8,
+   "light": true,
+   "light_at": [
+    2.3,
+    -12.2,
+    1.4
+   ],
+   "shadow": false,
+   "fixture": "built in"
+  },
+  {
+   "id": "ever-smoke",
+   "kind": "smoke",
+   "at": [
+    3.2,
+    -9.6,
+    2.938
+   ],
+   "light": false,
+   "why": "the head of the kiln"
+  },
+  {
+   "id": "pit-1",
+   "kind": "hearth",
+   "at": [
+    -17.0,
+    15.6,
+    2.538
+   ],
+   "width": 1.7,
+   "light": true,
+   "own_logs": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "pit-2",
+   "kind": "hearth",
+   "at": [
+    -20.4,
+    15.8,
+    2.763
+   ],
+   "width": 1.4,
+   "light": true,
+   "own_logs": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "pit-3",
+   "kind": "hearth",
+   "at": [
+    -13.6,
+    15.9,
+    2.829
+   ],
+   "width": 1.5,
+   "light": true,
+   "own_logs": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "pit-4",
+   "kind": "hearth",
+   "at": [
+    -16.0,
+    12.6,
+    0.009
+   ],
+   "width": 1.0,
+   "light": false,
+   "why": "three beside it light the pit",
+   "own_logs": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "ledge-1",
+   "kind": "brazier",
+   "at": [
+    -19.4,
+    17.58,
+    4.9
+   ],
+   "width": 0.7,
+   "light": false,
+   "why": "the pit's fires light it",
+   "fixture": "built in"
+  },
+  {
+   "id": "ledge-2",
+   "kind": "brazier",
+   "at": [
+    -13.6,
+    15.875,
+    2.8
+   ],
+   "width": 0.7,
+   "light": false,
+   "why": "the pit's fires light it",
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-1",
+   "kind": "lantern",
+   "at": [
+    -6.9,
+    -1.0,
+    5.3
+   ],
+   "light": true,
+   "fixture": "held: a lantern on its hook"
+  },
+  {
+   "id": "lamp-2",
+   "kind": "lantern",
+   "at": [
+    8.9,
+    0.8,
+    5.3
+   ],
+   "light": true,
+   "fixture": "held: a lantern on its hook"
+  },
+  {
+   "id": "lamp-3",
+   "kind": "lantern",
+   "at": [
+    -15.0,
+    -5.5,
+    2.3
+   ],
+   "light": true,
+   "fixture": "held: a lantern on its hook"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "seam-1",
+   "at": [
+    -8.5,
+    -9.6,
+    0.7
+   ],
+   "radius": 6.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.34,
+    0.1
+   ],
+   "shadow": false,
+   "fixture": "fire in the cracks of the ground"
+  },
+  {
+   "kind": "glow",
+   "id": "seam-2",
+   "at": [
+    4.6,
+    -6.0,
+    0.7
+   ],
+   "radius": 6.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.34,
+    0.1
+   ],
+   "shadow": false,
+   "fixture": "fire in the cracks of the ground"
+  },
+  {
+   "kind": "glow",
+   "id": "seam-3",
+   "at": [
+    -10.6,
+    6.0,
+    0.7
+   ],
+   "radius": 6.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.34,
+    0.1
+   ],
+   "shadow": false,
+   "fixture": "fire in the cracks of the ground"
+  },
+  {
+   "kind": "glow",
+   "id": "seam-4",
+   "at": [
+    13.0,
+    -9.8,
+    0.7
+   ],
+   "radius": 6.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.34,
+    0.1
+   ],
+   "shadow": false,
+   "fixture": "fire in the cracks of the ground"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "water": [],
+ "falls": []
+}

@@ -121,11 +121,11 @@ def under_jungle():
         q = np.array([-5.4+5.6*t, 13.8-26.6*t, 4.1])
         p = H.snap(q+(R.choice((-1, 1))*1.3, 0, 0), .04)
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.6, 1.1), R.uniform(.7, 2.0), H.out_(p)*(1, 1, 0))
-    for i in range(150):                                         # tufts in every ledge the day reaches
+    for i in range(420):                                         # tufts in every ledge the day reaches
         a, q = R.uniform(0, 6.28), R.uniform(5, 15)
         p = H.snap((4.5+q*math.cos(a), 5+q*.8*math.sin(a), R.uniform(2.5, 12)), .02)
         o = H.out_(p)
-        if o[2] < -.5:
+        if o[2] < -.5 or abs(H.at(p)) > .12:
             continue
         e, w = np.array([-o[1], o[0], 0])/max(np.hypot(*o[:2]), .2), R.uniform(.35, .8)
         for t in (-.5, .1, .6):
@@ -312,7 +312,7 @@ def storm_pool():
     s.water.append(dict(id="pool", level=0., outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
     s.light("crack", (-3., -2., 9.6), 9., (.72, .84, .92), 1.8, True, "daylight", "a crack in the roof, choked with roots")
     s.light("way-out", (18.5, -7.4, 3.2), 6., (.66, .80, .86), 1.1, False, "daylight", "the day down the way out")
-    s.ambient = (.030, .040, .066), (.016, .022, .034), (.024, .032, .050)
+    s.ambient = (.052, .070, .110), (.030, .038, .058), (.042, .056, .086)
     s.fog = dict(near=6., far=50., most=.35, colour=(.08, .13, .22))
     s.extra.update(exposure=1.0, haze=.006)
     s.held("bones", "Dawnguard.esm:00E3E3", (-13.2, 1.2, .45), 1.2, "what the beasts have eaten", .45)
@@ -351,7 +351,7 @@ def mouth():
     H.shaft((6, 8), (3.7, 4.6), -9., 4.5, seed=2, flare=.2)
     H.way([(-28.4, 5.6, -4.0), (-24.5, 4.8, -4.1), (-20.5, 3.6, -4.2), (-16, 3, -4.2)], ["walk", (3., 3.6), (3.6, 5.), (5, 6)])
     H.way([(13.4, -9.6, -3.6), (13.2, -13, -3.8), (12.6, -17, -4.2), (12., -21, -4.9)], ["walk", (3., 3.), (3.6, 3.4), (5, 5)])
-    for i, (x, y, z, h) in enumerate(((-20.6, 7.8, -2.4, (2.2, 1.7, 2.4)), (-21.4, -.6, -2.6, (2.4, 1.8, 2.8)), (1.0, 11.2, 2.3, (1.7, 1.2, 1.2)), (10.6, 4.8, 2.0, (1.9, 1.4, 1.1)), (2.4, 3.6, 1.8, (1.3, 1., 1.)), (8., -19.4, -4.6, (1.6, 1.3, 1.)), (17.4, -19., -4.2, (2.1, 1.6, 1.5)))):
+    for i, (x, y, z, h) in enumerate(((-20.6, 7.8, -2.4, (2.2, 1.7, 2.4)), (-21.4, -.6, -2.6, (2.4, 1.8, 2.8)), (1.0, 11.2, 2.3, (1.7, 1.2, 1.2)), (10.6, 4.8, 2.0, (1.9, 1.4, 1.1)), (2.4, 3.6, 1.8, (1.3, 1., 1.)), (5., -19.4, -4.9, (1.6, 1.3, 1.)), (17.4, -19., -4.2, (2.1, 1.6, 1.5)))):
         H.block((x, y, z), h, i*1.1, .2, i)
     V = H.cut(27000)
     return H, V
@@ -380,13 +380,13 @@ def jungle_mouth():
     for i in range(34):
         a = R.uniform(0, 6.28)
         p = H.snap((6+4.3*math.cos(a), 8+4.3*math.sin(a), R.uniform(-1, 2.4)), .05)
-        g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.8, 1.4), R.uniform(1.2, 3.2), H.out_(p)*(1, 1, 0))
+        g.creeper(m, p, R, R.choice(("curtain", "ivy", "trails")), R.uniform(.8, 1.4), R.uniform(1.2, 3.2), H.out_(p)*(1, 1, 0))
     for i in range(16):
         p = H.snap((-20.6+R.uniform(-1.5, 1.5), R.uniform(.4, 7), R.uniform(-.6, .8)), .05)
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.7, 1.3), R.uniform(.8, 2.2), (1, 0, 0))
     for i in range(18):
         p = H.snap((R.uniform(5, 20), -17.4, R.uniform(-2, -.6)), .05)
-        g.creeper(m, p, R, R.choice(("curtain", "beard")), R.uniform(.8, 1.4), R.uniform(.8, 2.), (0, -1, 0))
+        g.creeper(m, p, R, R.choice(("curtain", "ivy", "trails")), R.uniform(.8, 1.4), R.uniform(1., 2.6), (0, -1, 0))
     s.piece("DellGreen", m, kind="building")
     s.piece("DarkMouth", dark("walk"), at=(-28.3, 5.6, -4.0), yaw=math.pi/2, door=True, what="down into the wood under the ground")
     s.piece("DarkBank", dark("walk"), at=(13.4, -9.7, -3.6), yaw=0., door=True, what="in to the storm pool")
@@ -395,8 +395,10 @@ def jungle_mouth():
     totem(s, H)
     for x, y, h in ((-9, 12, 11), (-20, 13.5, 12), (18, 14, 12.5), (22, 2, 11), (-4, -9, 10), (-22, -10, 12), (0, 20, 12), (24, 20, 11), (-27, 22, 12), (12, 22, 10)):
         s.plant("tree", (x, y, float(wood(x, y))-.1), h, h*.6)
-    for i in range(46):
+    for i in range(190):
         x, y = R.uniform(-26, 27), R.uniform(-13, 26)
+        if np.sin(x*.55+1)*np.sin(y*.5+.6) < -.1:                    # they stand in drifts, with ground between
+            continue
         z = H.drop((x, y, 6.))
         if z is None or np.hypot(x-6, y-8) < 5.4 or z < -4.6 or (x < -15 and 1 < y < 7):
             continue

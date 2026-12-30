@@ -1,0 +1,322 @@
+{
+ "room": "BurnerYard",
+ "kind": "yard",
+ "about": "Families of the Mine-Burners live in what they took from the Empire's mines: a gallery hung in a headframe, and hollow trunks of black glass on ground that is still warm.",
+ "whose": "mine-burners",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [],
+ "things": [
+  {
+   "id": "smithy-anvil",
+   "piece": "anvil",
+   "role": "station",
+   "put": {
+    "fills": "anvil"
+   },
+   "user": "the smith",
+   "must": true,
+   "why": "within a step of the kiln's mouth",
+   "pose": [
+    0.4,
+    -11.6,
+    -0.11,
+    3.7416
+   ],
+   "form": "Skyrim.esm:01A2AD"
+  },
+  {
+   "id": "smithy-wheel",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "fills": "wheel"
+   },
+   "user": "the smith",
+   "why": "old iron is ground clean here before it is sold",
+   "pose": [
+    6.6,
+    -10.9,
+    -0.163,
+    2.6416
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "smithy-iron",
+   "put": {
+    "on": "slab"
+   },
+   "goods": "tools",
+   "owner": "the smith",
+   "amount": "some",
+   "why": "tongs, a hammer and iron from the hill in ingots",
+   "items": [
+    "Skyrim.esm:05AD93",
+    "Skyrim.esm:05CAE1",
+    "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+    "Skyrim.esm:05CAE0",
+    "Skyrim.esm:05ACE4",
+    "HearthFires.esm:00300F"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "rack",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "fills": "hides"
+   },
+   "user": "the tanner",
+   "why": "crocodile hides for the doors",
+   "pose": [
+    -9.6,
+    -5.6,
+    0.105,
+    4.1416
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench"
+   },
+   "user": "the yard",
+   "why": "for the evening, facing the fire",
+   "pose": [
+    -1.4,
+    -8.2,
+    0.071,
+    0.9416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "jars"
+   },
+   "why": "water from the river, carried up each morning",
+   "pose": [
+    -10.6,
+    -3.6,
+    0.17,
+    3.5416
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "wood"
+   },
+   "why": "old props sawn for the kiln, which burns coal and does not care",
+   "pose": [
+    6.0,
+    -8.2,
+    -0.327,
+    3.9416
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "sale",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "fills": "sale"
+   },
+   "user": "the knapper",
+   "why": "the knapper's stall: a hatch on two trestles",
+   "pose": [
+    -12.4,
+    -7.8,
+    0.174,
+    2.5416
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "sale-top",
+   "role": "goods",
+   "put": {
+    "on": "sale"
+   },
+   "goods": "for sale",
+   "owner": "the knapper",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0800E4",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0AEBF7"
+   ],
+   "why": "arrows, knives and raw glass for whoever comes up from the landing"
+  },
+  {
+   "id": "bench-2-more",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "bench-2"
+   },
+   "user": "the yard",
+   "why": "facing the other, with the fire between",
+   "pose": [
+    1.6,
+    -6.6,
+    -0.133,
+    3.3416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "barrel-more",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "barrel"
+   },
+   "why": "rain off the gallery's roof",
+   "pose": [
+    -10.0,
+    -1.6,
+    0.129,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crates-more",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "crates"
+   },
+   "why": "blades and ingots for the boat",
+   "pose": [
+    -14.6,
+    -8.6,
+    0.205,
+    3.8416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "sacks-more",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "sacks"
+   },
+   "why": "coal from the hill",
+   "pose": [
+    7.6,
+    -7.4,
+    -0.325,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "line-more",
+   "piece": "clothes line with washing",
+   "role": "store",
+   "put": {
+    "fills": "line"
+   },
+   "why": "it dries in an hour over warm ground",
+   "pose": [
+    -4.6,
+    -9.6,
+    0.155,
+    4.0416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BA"
+  },
+  {
+   "id": "basket-more",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "fills": "basket"
+   },
+   "why": "reed for the walls",
+   "pose": [
+    -3.2,
+    -15.6,
+    0.002,
+    3.5416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "urn-more",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "urn"
+   },
+   "why": "wet clay, for guests' hands",
+   "pose": [
+    13.6,
+    -3.4,
+    0.016,
+    3.1416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "supper",
+   "role": "goods",
+   "put": {
+    "on": "pot-stone"
+   },
+   "goods": "kitchen",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0319E5",
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:10D666"
+   ],
+   "why": "supper is cooked at the ever-fire: a pot, bowls, bread"
+  },
+  {
+   "id": "mouth",
+   "role": "goods",
+   "put": {
+    "on": "shrine-stone"
+   },
+   "goods": "offerings",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:01D4EC"
+   ],
+   "why": "iron, a candle and a wreath at the old mouth"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

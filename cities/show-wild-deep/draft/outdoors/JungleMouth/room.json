@@ -1,0 +1,217 @@
+{
+ "shell": "JungleMouth",
+ "slot": "show-wild-deep/JungleMouth",
+ "title": "The dell of roots",
+ "turn": 0,
+ "about": "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "jungle",
+ "outdoors": true,
+ "world": [
+  22400.0,
+  22400.0,
+  0.0
+ ],
+ "views": {},
+ "built": {
+  "by": "nobody",
+  "for": "nobody",
+  "holder": "nobody",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "gives": [
+   {
+    "kind": "take",
+    "what": "mushrooms and moss",
+    "at": [
+     "dell-top"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "nobody",
+ "arrival": [
+  -26.2,
+  5.2,
+  -4.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "jungle/mouth",
+   "base": "ARGWilDarkMouth",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "jungle/west",
+   "position": [
+    -28.3,
+    5.6,
+    -4.0,
+    -1.5708
+   ],
+   "arrival": [
+    -26.2,
+    5.2,
+    -4.0,
+    -1.5708
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "down into the wood under the ground"
+  },
+  {
+   "slot": "jungle/bank",
+   "base": "ARGWilDarkBank",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "storm/east",
+   "position": [
+    13.4,
+    -9.7,
+    -3.6,
+    3.1416
+   ],
+   "arrival": [
+    13.3,
+    -12.2,
+    -3.7,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "in to the storm pool"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -30.0,
+   -30.0,
+   -9.09
+  ],
+  "hi": [
+   30.21,
+   30.21,
+   4.43
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -30.0,
+    -30.0,
+    -9.09
+   ],
+   "hi": [
+    30.21,
+    30.21,
+    4.43
+   ],
+   "floor": 3625.2,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "totem-top",
+   "role": "top",
+   "position": [
+    14.8,
+    -12.4,
+    0.206,
+    0
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "dell-top",
+   "role": "top",
+   "position": [
+    -13.6,
+    6.4,
+    -4.647,
+    0.5
+   ],
+   "extent": [
+    1.4,
+    1.0,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "flicker",
+   "at": [
+    12.8,
+    -14.2,
+    -2.6
+   ],
+   "radius": 6.0,
+   "strength": 1.6,
+   "colour": [
+    0.45,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "light that flickers out of the hole in the bank, after dark"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "water": [
+  {
+   "id": "river",
+   "level": -5.2,
+   "outline": [
+    [
+     -30,
+     -30
+    ],
+    [
+     30,
+     -30
+    ],
+    [
+     30,
+     -14
+    ],
+    [
+     -30,
+     -14
+    ]
+   ],
+   "what": "the brown river, slow, over a man's head in the middle",
+   "tint": [
+    0.16,
+    0.2,
+    0.1,
+    1
+   ]
+  }
+ ],
+ "falls": []
+}

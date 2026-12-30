@@ -1,0 +1,1106 @@
+{
+ "about": "Furnishing of the Mine-Burners, the Spray-Folk and the Sarpa, and of caves that nobody built. `things` gives each loose thing's id; a pool is a list of them; a group is rows for furnish.json. kits/wild-deep/households.py lays them.",
+ "things": {
+  "apple": "Skyrim.esm:064B2E",
+  "bread": "Skyrim.esm:065C98",
+  "bun": "Skyrim.esm:064B38",
+  "knife": "Skyrim.esm:0AEBF7",
+  "knife-long": "Skyrim.esm:104B40",
+  "book": "Skyrim.esm:01ACB9",
+  "boot": "Skyrim.esm:016FFF",
+  "boots-high": "Skyrim.esm:0E80A8",
+  "bottle": "Skyrim.esm:0F2012",
+  "bottle-tall": "Skyrim.esm:0F2013",
+  "bowl": "Skyrim.esm:03199A",
+  "shell bowl": "ArgonianLakeHouse.esl:00000C",
+  "shell dish": "ArgonianLakeHouse.esl:000009",
+  "shell cup": "ArgonianLakeHouse.esl:00000B",
+  "cup": "Skyrim.esm:0319E3",
+  "cup-tall": "Skyrim.esm:098620",
+  "bucket": "Skyrim.esm:012FDF",
+  "broom": "Skyrim.esm:06717F",
+  "candle": "Skyrim.esm:0B9BE0",
+  "letter": "Skyrim.esm:033761",
+  "deed": "King of the Murkmire.esp:03611A",
+  "charcoal": "Skyrim.esm:033760",
+  "chart": "King of the Murkmire.esp:0F26BF",
+  "chart-sea": "King of the Murkmire.esp:0F26C3",
+  "chisel": "Journey to Baan Malur.esp:04EF1F",
+  "claw": "Skyrim.esm:06BC02",
+  "coin": "King of the Murkmire.esp:19DFC8",
+  "crab": "ccBGSSSE001-Fish.esm:000EFE",
+  "crock": "_ResourcePack.esl:000118",
+  "crock-small": "_ResourcePack.esl:00011A",
+  "crocodile head": "Skyrim.esm:03AD8E",
+  "cushion": "_ResourcePack.esl:0000EC",
+  "turtle doll": "King of the Murkmire.esp:19DFC9",
+  "drum": "Skyrim.esm:0DABA9",
+  "kettle": "Skyrim.esm:012FE6",
+  "ladle": "Skyrim.esm:0319E5",
+  "lantern": "Skyrim.esm:0318EC",
+  "hammer": "Skyrim.esm:05CAE1",
+  "tongs": "Skyrim.esm:05CAE0",
+  "saw": "Skyrim.esm:0F5D0A",
+  "shovel": "Skyrim.esm:0F5D05",
+  "nails": "HearthFires.esm:00300F",
+  "hinge": "HearthFires.esm:003011",
+  "glazed bowl": "Skyrim.esm:0B9BCC",
+  "glazed pot": "Skyrim.esm:0B9BD2",
+  "pot": "Skyrim.esm:0318FA",
+  "meat": "Skyrim.esm:065C9C",
+  "haunch": "Skyrim.esm:0EDB2E",
+  "fowl": "Skyrim.esm:065C9D",
+  "ink": "Skyrim.esm:04C3C6",
+  "pen": "Skyrim.esm:04C3C8",
+  "mushroom": "Skyrim.esm:07EE01",
+  "oar": "Skyrim.esm:050E77",
+  "resin": "King of the Murkmire.esp:080CB0",
+  "resin-lump": "King of the Murkmire.esp:0A3261",
+  "root": "Skyrim.esm:01BCBC",
+  "salt": "Skyrim.esm:074A19",
+  "bone flute": "King of the Murkmire.esp:098ECC",
+  "metal pot": "King of the Murkmire.esp:1AD5D1",
+  "shell": "King of the Murkmire.esp:0B7A9B",
+  "skull": "Skyrim.esm:0319E4",
+  "teeth": "Skyrim.esm:06BC04",
+  "tusk": "Skyrim.esm:03AD68",
+  "wax": "ccBGSSSE037-Curios.esl:000827",
+  "leviathan hide": "King of the Murkmire.esp:000864",
+  "basket": "Skyrim.esm:012FE8",
+  "basket-wide": "Skyrim.esm:012FE9",
+  "cloak": "Skyrim.esm:10CFE4",
+  "mortar": "Journey to Baan Malur.esp:0A91A4",
+  "bird egg": "Skyrim.esm:023D6F",
+  "egg": "Skyrim.esm:07E8C8",
+  "bone meal": "Skyrim.esm:034CDD",
+  "chaurus eggs": "Skyrim.esm:03AD56",
+  "small fish": "Skyrim.esm:106E18",
+  "small fish-2": "Skyrim.esm:106E1A",
+  "mullet": "King of the Murkmire.esp:0FD88D",
+  "frog leg": "Here There Be Monsters - Curse of Cipactli.esp:0B8A84",
+  "fire salts-like ash": "Journey to Baan Malur.esp:0A9185",
+  "ash creep": "Dragonborn.esm:01CD74",
+  "ghoul ash": "Dragonborn.esm:01CD6D",
+  "hackwing egg": "Here There Be Monsters - Curse of Cipactli.esp:0123BD",
+  "hackwing feathers": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+  "serpent feathers": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+  "hawk feathers": "Skyrim.esm:0E7ED0",
+  "tern feathers": "Dragonborn.esm:03CD8E",
+  "hanging moss": "Skyrim.esm:057F91",
+  "jungle moss": "Here There Be Monsters - Curse of Cipactli.esp:516174",
+  "bog beacon": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+  "stinkhorn": "Here There Be Monsters - Curse of Cipactli.esp:70CFB5",
+  "bloatspore": "Here There Be Monsters - Curse of Cipactli.esp:70CFBB",
+  "nightshade": "Skyrim.esm:02F44C",
+  "fungal pod": "Skyrim.esm:07E8B7",
+  "pholiota": "Skyrim.esm:06F950",
+  "eel egg": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+  "eel scales": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+  "slaughterfish scales": "Skyrim.esm:03AD70",
+  "turtle shell": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+  "small turtle shell": "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+  "mudcrab chitin": "Skyrim.esm:06BC00",
+  "wamasu scales": "Here There Be Monsters - Curse of Cipactli.esp:0BDB98",
+  "great wamasu scales": "Here There Be Monsters - Curse of Cipactli.esp:0BDB9A",
+  "centipede part": "King of the Murkmire.esp:000B3B",
+  "trama root": "Dragonborn.esm:017008",
+  "lizard tooth": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+  "chitin plate": "Dragonborn.esm:02B04E",
+  "crocodile hide": "King of the Murkmire.esp:000A09",
+  "crocodile pelt": "Here There Be Monsters - Curse of Cipactli.esp:440021",
+  "leather": "Skyrim.esm:0DB5D2",
+  "leather strips": "Skyrim.esm:0800E4",
+  "jaguar pelt": "Here There Be Monsters - Curse of Cipactli.esp:44001F",
+  "ale": "Skyrim.esm:034C5E",
+  "bog brew": "King of the Murkmire.esp:01AAD6",
+  "dead trodh": "King of the Murkmire.esp:08EAE2",
+  "fresh trodh": "King of the Murkmire.esp:08EAE5",
+  "crocodile meat": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+  "fat sleeper stew": "King of the Murkmire.esp:102BED",
+  "clam meat": "Skyrim.esm:0EBA03",
+  "oyster": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+  "gourd": "Skyrim.esm:10D666",
+  "wine": "Skyrim.esm:03133B",
+  "brandy": "Skyrim.esm:0B91D7",
+  "fish soup": "King of the Murkmire.esp:102BD5",
+  "mud chowder": "Here There Be Monsters - Curse of Cipactli.esp:805D0E",
+  "eelfin": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+  "eelfin cooked": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+  "snapper": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+  "snapper cooked": "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+  "ray meat": "Here There Be Monsters - Curse of Cipactli.esp:44519A",
+  "saltrice flatbread": "King of the Murkmire.esp:005C43",
+  "saltrice porridge": "Journey to Baan Malur.esp:1E4816",
+  "snail meat": "King of the Murkmire.esp:0009B4",
+  "guar meat": "Here There Be Monsters - Curse of Cipactli.esp:3CFF5D",
+  "turtle soup": "Here There Be Monsters - Curse of Cipactli.esp:36F36A",
+  "ember wine": "King of the Murkmire.esp:0F7A99",
+  "theilul": "King of the Murkmire.esp:00AF47",
+  "bog iron": "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+  "iron ingot": "Skyrim.esm:05ACE4",
+  "steel ingot": "Skyrim.esm:05ACE5",
+  "corundum": "Skyrim.esm:05AD93",
+  "silver ingot": "Skyrim.esm:05ACE3",
+  "gold ingot": "Skyrim.esm:05AD9E",
+  "obsidian": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+  "glass ingot": "Skyrim.esm:05ADA1",
+  "lockpick": "Skyrim.esm:00000A",
+  "linen": "Skyrim.esm:034CD6",
+  "axe": "Skyrim.esm:02F2F4",
+  "dagger": "Skyrim.esm:01397E",
+  "torch": "Skyrim.esm:01D4EC",
+  "amethyst": "Skyrim.esm:063B46",
+  "garnet": "Skyrim.esm:063B45",
+  "emerald": "Skyrim.esm:063B43",
+  "sapphire": "Skyrim.esm:063B44",
+  "ruby": "Skyrim.esm:063B42",
+  "clothes": "Skyrim.esm:06C1D8",
+  "clothes-2": "Skyrim.esm:06C1DA",
+  "soap": "ccBGSSSE037-Curios.esl:00081E",
+  "garland": "Skyrim.esm:08895A",
+  "flute": "Skyrim.esm:105177"
+ },
+ "peoples": {
+  "mine-burners": {
+   "look": "Burnt mine timber, black glass, slag and rusted iron, with reed between the beams. Black, rust and red fire.",
+   "colours": [
+    "#1b1614",
+    "#7a3b22",
+    "#c2461a",
+    "#8d7a52"
+   ],
+   "habits": [
+    "Nothing of the Empire's is used as it was meant: a cart is a planter, a rail is a hearth's edge, a boiler plate is a table.",
+    "No flame is carried near a seam. Lamps hang; coals are fetched in a pot.",
+    "Every guest presses clay on the wall or the shrine.",
+    "Iron from each burnt mine hangs on a wall and its story is told.",
+    "Sleeping places keep to the warm side."
+   ],
+   "never": [
+    "Clean new timber",
+    "Anything Cyrodiilic in use as it was meant",
+    "Silver on show",
+    "A banner"
+   ],
+   "pools": {
+    "black-glass": [
+     "glass ingot",
+     "obsidian",
+     "dagger",
+     "knife",
+     "chisel",
+     "leather strips"
+    ],
+    "smith": [
+     "hammer",
+     "tongs",
+     "iron ingot",
+     "bog iron",
+     "nails",
+     "hinge",
+     "corundum",
+     "steel ingot"
+    ],
+    "table": [
+     "bowl",
+     "cup",
+     "bread",
+     "saltrice flatbread",
+     "snail meat",
+     "guar meat",
+     "bog brew",
+     "knife",
+     "crocodile meat",
+     "gourd"
+    ],
+    "stores": [
+     "crock",
+     "crock-small",
+     "metal pot",
+     "gourd",
+     "root",
+     "salt",
+     "charcoal",
+     "saltrice porridge"
+    ],
+    "keepsakes": [
+     "skull",
+     "turtle doll",
+     "bone flute",
+     "letter",
+     "lantern",
+     "coin",
+     "book",
+     "claw"
+    ],
+    "offerings": [
+     "charcoal",
+     "bog iron",
+     "garland",
+     "candle",
+     "resin",
+     "skull",
+     "torch",
+     "bread"
+    ],
+    "salts": [
+     "ghoul ash",
+     "ash creep",
+     "fire salts-like ash",
+     "salt",
+     "garnet",
+     "emerald",
+     "amethyst",
+     "corundum"
+    ],
+    "clothes": [
+     "cloak",
+     "clothes",
+     "boots-high",
+     "leather"
+    ],
+    "tools": [
+     "shovel",
+     "saw",
+     "axe",
+     "hammer",
+     "tongs",
+     "torch",
+     "lantern"
+    ]
+   },
+   "groups": {
+    "knap": {
+     "for": "where glass is knapped hot: a bench, a seat, blades set out to cool",
+     "rows": [
+      {
+       "id": "bench",
+       "piece": [
+        "narrow workbench",
+        "work table"
+       ],
+       "role": "table",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "blades are finished here, near the coals and under the light"
+      },
+      {
+       "id": "seat",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "bench",
+        "side": "front"
+       },
+       "user": "$who",
+       "why": "a knapper sits to it all day"
+      },
+      {
+       "id": "blades",
+       "put": {
+        "on": "bench"
+       },
+       "goods": "for sale",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "black-glass",
+       "take": 5,
+       "why": "a dagger, a knife and raw glass set out in the order they were struck"
+      }
+     ]
+    },
+    "sleep": {
+     "for": "a bed on the warm side with a chest at hand",
+     "rows": [
+      {
+       "id": "bed",
+       "piece": "sleeping pallet",
+       "role": "bed",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "on the side the ground warms"
+      },
+      {
+       "id": "by",
+       "piece": [
+        "small lidded basket",
+        "small chest"
+       ],
+       "role": "container",
+       "put": {
+        "at": "bed",
+        "side": "$side",
+        "gap": 0.12
+       },
+       "owner": "$who",
+       "contents": "household",
+       "lock": 0,
+       "why": "clothes and a few coins"
+      }
+     ]
+    },
+    "table": {
+     "for": "where a family eats: a low table, stools, what is left of a meal",
+     "rows": [
+      {
+       "id": "board",
+       "piece": [
+        "square table",
+        "small table",
+        "round table"
+       ],
+       "role": "table",
+       "put": {
+        "middle": "$in"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "eaten at in turns, whoever comes off the yard first"
+      },
+      {
+       "id": "a",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "board",
+        "side": "front"
+       },
+       "user": "$who",
+       "why": "a place at the table"
+      },
+      {
+       "id": "b",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "board",
+        "side": "back"
+       },
+       "user": "$who",
+       "why": "a place at the table"
+      },
+      {
+       "id": "meal",
+       "put": {
+        "on": "board"
+       },
+       "goods": "kitchen",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "table",
+       "take": 5,
+       "why": "a bowl, bread, a cup and the end of a haunch"
+      }
+     ]
+    },
+    "stores": {
+     "for": "a metre and a half of jars and sacks against a wall",
+     "rows": [
+      {
+       "id": "row",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "wide": 1.5,
+       "goods": "stores",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "stores",
+       "take": 5,
+       "why": "rice, roots and lamp oil"
+      }
+     ]
+    },
+    "hang": {
+     "for": "tools or clothes on pegs over a piece of furniture",
+     "rows": [
+      {
+       "id": "pegs",
+       "put": {
+        "hung": "$wall",
+        "in": "$in",
+        "along": "$along",
+        "height": 1.65
+       },
+       "wide": 1.0,
+       "goods": "$what",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "$pool",
+       "take": 4,
+       "why": "within reach of whoever works below them"
+      }
+     ]
+    },
+    "smithy": {
+     "for": "out of doors: an anvil and a wheel near the kiln",
+     "rows": [
+      {
+       "id": "anvil",
+       "piece": "anvil",
+       "role": "station",
+       "put": {
+        "fills": "$anvil"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "within a step of the kiln's mouth"
+      },
+      {
+       "id": "wheel",
+       "piece": "grindstone",
+       "role": "station",
+       "put": {
+        "fills": "$wheel"
+       },
+       "user": "$who",
+       "why": "old iron is ground clean here before it is sold"
+      },
+      {
+       "id": "iron",
+       "put": {
+        "on": "$top"
+       },
+       "goods": "tools",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "smith",
+       "take": 6,
+       "why": "tongs, a hammer and iron from the hill in ingots"
+      }
+     ]
+    }
+   }
+  },
+  "spray-folk": {
+   "look": "Bleached wreck timber, giant shell, rope and salt, stacked against wet rock. White, grey and the colours inside a shell.",
+   "colours": [
+    "#d8d2c2",
+    "#8e8778",
+    "#5c6b66",
+    "#c9b8b4"
+   ],
+   "habits": [
+    "Everything is tied down or stands behind a rail, as if the house could still sail.",
+    "Shells are plates, lamps, seats and the names of the dead.",
+    "They talk with their hands: seats face one another across the light.",
+    "What the sea brought is used again: an oar is a shelf, a hatch is a table.",
+    "One ear-shell for each of the dead."
+   ],
+   "never": [
+    "Fields and their goods",
+    "New sawn timber",
+    "Furs"
+   ],
+   "pools": {
+    "table": [
+     "shell bowl",
+     "shell dish",
+     "shell cup",
+     "clam meat",
+     "oyster",
+     "snapper cooked",
+     "eelfin cooked",
+     "fish soup",
+     "ale",
+     "brandy"
+    ],
+    "pilot": [
+     "chart",
+     "chart-sea",
+     "shell",
+     "charcoal",
+     "ink",
+     "pen",
+     "lantern",
+     "book"
+    ],
+    "catch": [
+     "mullet",
+     "small fish",
+     "small fish-2",
+     "eelfin",
+     "snapper",
+     "ray meat",
+     "crab",
+     "fresh trodh"
+    ],
+    "stores": [
+     "crock",
+     "salt",
+     "crock-small",
+     "bucket",
+     "basket",
+     "brandy",
+     "gourd",
+     "wax"
+    ],
+    "keepsakes": [
+     "shell",
+     "turtle doll",
+     "bone flute",
+     "small turtle shell",
+     "coin",
+     "letter",
+     "tusk",
+     "flute"
+    ],
+    "salvage": [
+     "silver ingot",
+     "lantern",
+     "wine",
+     "bottle",
+     "bottle-tall",
+     "linen",
+     "hinge",
+     "boot",
+     "deed",
+     "glazed pot"
+    ],
+    "offerings": [
+     "shell",
+     "candle",
+     "coin",
+     "oyster",
+     "garland",
+     "small turtle shell",
+     "salt"
+    ],
+    "clothes": [
+     "cloak",
+     "clothes-2",
+     "boots-high",
+     "linen"
+    ],
+    "tools": [
+     "oar",
+     "knife-long",
+     "saw",
+     "bucket",
+     "basket-wide",
+     "lantern"
+    ]
+   },
+   "groups": {
+    "table": {
+     "for": "a hatch-cover table with seats that face one another",
+     "rows": [
+      {
+       "id": "board",
+       "piece": [
+        "small table",
+        "square table"
+       ],
+       "role": "table",
+       "put": {
+        "middle": "$in"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "under the lamp, so that hands can be read"
+      },
+      {
+       "id": "a",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "board",
+        "side": "left"
+       },
+       "user": "$who",
+       "why": "faces the other seat: talk here is done with the hands"
+      },
+      {
+       "id": "b",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "board",
+        "side": "right"
+       },
+       "user": "$who",
+       "why": "faces the other seat"
+      },
+      {
+       "id": "meal",
+       "put": {
+        "on": "board"
+       },
+       "goods": "kitchen",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "table",
+       "take": 5,
+       "why": "shell dishes, clams and a cup"
+      }
+     ]
+    },
+    "sleep": {
+     "for": "a bed with its head from the draught and a sea-chest at its foot",
+     "rows": [
+      {
+       "id": "bed",
+       "piece": "sleeping pallet",
+       "role": "bed",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "the driest place there is"
+      },
+      {
+       "id": "chest",
+       "piece": "small chest",
+       "role": "container",
+       "put": {
+        "at": "bed",
+        "side": "$side",
+        "gap": 0.12
+       },
+       "owner": "$who",
+       "contents": "household",
+       "lock": "$lock",
+       "why": "a sea-chest that came ashore with its lock whole"
+      }
+     ]
+    },
+    "chartdesk": {
+     "for": "a pilot's work place: a table with charts and the shells they are scratched in",
+     "rows": [
+      {
+       "id": "desk",
+       "piece": [
+        "work table",
+        "narrow table"
+       ],
+       "role": "table",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "user": "$who",
+       "must": true,
+       "why": "by the panes, where the sea can be seen from the seat"
+      },
+      {
+       "id": "seat",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "desk",
+        "side": "front"
+       },
+       "user": "$who",
+       "why": "whoever is learning the shoals sits here"
+      },
+      {
+       "id": "work",
+       "put": {
+        "on": "desk"
+       },
+       "goods": "papers",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "pilot",
+       "take": 5,
+       "why": "two charts, a shell and a stick of charcoal"
+      }
+     ]
+    },
+    "catch": {
+     "for": "nets, a basket and the day's catch at a landing",
+     "rows": [
+      {
+       "id": "net",
+       "piece": "net basket",
+       "role": "store",
+       "put": {
+        "fills": "$net"
+       },
+       "why": "the net that is used today, still wet"
+      },
+      {
+       "id": "frame",
+       "piece": "fish frame",
+       "role": "store",
+       "put": {
+        "fills": "$frame"
+       },
+       "why": "fish dries in the wind off the fall"
+      },
+      {
+       "id": "fish",
+       "put": {
+        "on": "$top"
+       },
+       "goods": "for sale",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "catch",
+       "take": 6,
+       "why": "the morning's fish on a slab"
+      }
+     ]
+    },
+    "stores": {
+     "for": "crocks and baskets lashed along a wall",
+     "rows": [
+      {
+       "id": "row",
+       "put": {
+        "against": "$wall",
+        "in": "$in",
+        "along": "$along"
+       },
+       "wide": 1.5,
+       "goods": "stores",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "stores",
+       "take": 5,
+       "why": "salt fish, oil and brandy, roped so that nothing slides"
+      }
+     ]
+    },
+    "hang": {
+     "for": "oilskins, oars and nets on pegs",
+     "rows": [
+      {
+       "id": "pegs",
+       "put": {
+        "hung": "$wall",
+        "in": "$in",
+        "along": "$along",
+        "height": 1.6
+       },
+       "wide": 1.0,
+       "goods": "$what",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "$pool",
+       "take": 4,
+       "why": "dry by morning if the stove is lit"
+      }
+     ]
+    }
+   }
+  },
+  "sarpa": {
+   "look": "Poles, sticks, hide, feather and bone, woven on something tall that was there before them. Bone white, hide brown, dark red.",
+   "colours": [
+    "#e4dbc6",
+    "#8a6a45",
+    "#7c2a20",
+    "#2b2622"
+   ],
+   "habits": [
+    "Everything hangs or lies in a hollow: there is no leg to stand a table on.",
+    "A roost is entered from above. What is dropped by the pole is a visitor's.",
+    "The feathers of the dead are kept in order till a place is sewn for them.",
+    "They take by raiding: fine things lie about with no use for them.",
+    "A rail to perch on takes the place of a chair."
+   ],
+   "never": [
+    "A door at the ground",
+    "A fence",
+    "Benches and tables in a row"
+   ],
+   "pools": {
+    "raided": [
+     "wine",
+     "silver ingot",
+     "glazed bowl",
+     "linen",
+     "letter",
+     "coin",
+     "ruby",
+     "garnet",
+     "candle",
+     "brandy",
+     "deed"
+    ],
+    "feathers": [
+     "hackwing feathers",
+     "serpent feathers",
+     "hawk feathers",
+     "tern feathers"
+    ],
+    "keepsakes": [
+     "skull",
+     "claw",
+     "teeth",
+     "bone flute",
+     "hackwing feathers",
+     "serpent feathers",
+     "tusk",
+     "lizard tooth"
+    ],
+    "table": [
+     "haunch",
+     "fowl",
+     "guar meat",
+     "bird egg",
+     "hackwing egg",
+     "bowl",
+     "knife-long",
+     "meat",
+     "ember wine"
+    ],
+    "stores": [
+     "basket",
+     "gourd",
+     "crock-small",
+     "root",
+     "leather",
+     "hackwing egg"
+    ],
+    "war": [
+     "axe",
+     "dagger",
+     "knife-long",
+     "chitin plate",
+     "leather strips",
+     "drum"
+    ]
+   },
+   "groups": {
+    "hearth": {
+     "for": "a flat stone by the fire bowl where they eat, squatting",
+     "rows": [
+      {
+       "id": "mat",
+       "piece": [
+        "small rug"
+       ],
+       "role": "dressing",
+       "put": {
+        "fills": "$mat"
+       },
+       "why": "where they squat to eat"
+      },
+      {
+       "id": "meal",
+       "put": {
+        "on": "$top"
+       },
+       "goods": "kitchen",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "table",
+       "take": 5,
+       "why": "half a fowl, eggs and a cup of something stolen"
+      }
+     ]
+    },
+    "hoard": {
+     "for": "a raider's things in a basket and beside it",
+     "rows": [
+      {
+       "id": "basket",
+       "piece": [
+        "wicker basket",
+        "small wide basket"
+       ],
+       "role": "$basket_role",
+       "put": {
+        "fills": "$spot"
+       },
+       "owner": "$who",
+       "contents": "household",
+       "lock": 0,
+       "why": "what was brought back and never used"
+      },
+      {
+       "id": "spoils",
+       "put": {
+        "on": "$top"
+       },
+       "goods": "household",
+       "owner": "$who",
+       "amount": "few",
+       "pool": "raided",
+       "take": 4,
+       "why": "a cup, silver and somebody's letter"
+      }
+     ]
+    },
+    "kept": {
+     "for": "feathers of the dead, laid in order",
+     "rows": [
+      {
+       "id": "row",
+       "put": {
+        "on": "$top"
+       },
+       "goods": "offerings",
+       "owner": "$who",
+       "amount": "some",
+       "pool": "feathers",
+       "take": 4,
+       "why": "each lies where it lay on the wing"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "common": {
+  "cave": [
+   "mushroom",
+   "hanging moss",
+   "jungle moss",
+   "fungal pod",
+   "bog beacon",
+   "stinkhorn",
+   "bloatspore",
+   "pholiota",
+   "nightshade"
+  ],
+  "lost": [
+   "torch",
+   "boot",
+   "coin",
+   "knife",
+   "bottle",
+   "lockpick",
+   "skull",
+   "leather strips",
+   "linen",
+   "letter"
+  ],
+  "eggs": [
+   "wamasu scales",
+   "great wamasu scales",
+   "bone meal",
+   "skull",
+   "torch"
+  ],
+  "band": [
+   "ale",
+   "bread",
+   "coin",
+   "bottle",
+   "meat",
+   "cup",
+   "knife",
+   "lockpick",
+   "torch",
+   "bowl"
+  ],
+  "snake": [
+   "skull",
+   "boot",
+   "lizard tooth",
+   "bone meal",
+   "coin",
+   "dagger",
+   "torch"
+  ],
+  "nestloot": [
+   "coin",
+   "ruby",
+   "sapphire",
+   "linen",
+   "silver ingot",
+   "hackwing egg",
+   "bird egg",
+   "hackwing feathers",
+   "candle"
+  ]
+ },
+ "groups": {
+  "camp": {
+   "for": "a band's beds round a fire in a cave: spots the builder levelled",
+   "rows": [
+    {
+     "id": "bed-a",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "$bed_a"
+     },
+     "user": "$who",
+     "must": true,
+     "why": "near the fire, its head to the rock"
+    },
+    {
+     "id": "bed-b",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "$bed_b"
+     },
+     "user": "$who",
+     "why": "the one whose watch it is not"
+    },
+    {
+     "id": "box",
+     "piece": "small table",
+     "role": "table",
+     "put": {
+      "fills": "$box"
+     },
+     "why": "a crate's lid on legs: their only table",
+     "user": "$who"
+    },
+    {
+     "id": "leavings",
+     "put": {
+      "on": "box"
+     },
+     "goods": "kitchen",
+     "owner": "$who",
+     "amount": "some",
+     "pool": "band",
+     "take": 5,
+     "why": "bread, a cup, a knife and what they threw dice for"
+    },
+    {
+     "id": "chest",
+     "piece": "household chest",
+     "role": "container",
+     "put": {
+      "fills": "$chest"
+     },
+     "owner": "$who",
+     "contents": "stock",
+     "lock": 2,
+     "why": "what they came down here for"
+    }
+   ]
+  },
+  "found": {
+   "for": "what is found on a flat place in a cave",
+   "rows": [
+    {
+     "id": "lie",
+     "put": {
+      "on": "$top"
+     },
+     "goods": "$goods",
+     "owner": "nobody",
+     "amount": "$amount",
+     "pool": "$pool",
+     "take": 4,
+     "why": "$why"
+    }
+   ]
+  }
+ }
+}

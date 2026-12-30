@@ -1,0 +1,419 @@
+"""The Mine-Burners' yard: a headframe moved bodily and lived in, homes in trunks of black glass, a clay hill that breathes through two necks, and the burning galleries under it."""
+import math
+
+import numpy as np
+
+import deep
+import growth as g
+import peoples as p
+from base import Space, carved, pads
+from jungle import dark
+from stock import ASH, BURN, CHAR, CHARRED, GLASS, REED, RUST, VEIN, ease, mesh, rand
+from lite import craft, hoist, works
+from lite.hollow import Hollow, Rock, noise
+
+HILL = (17.5, 9.)
+
+
+def land(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    z = .22*np.sin(x*.19+.5)*np.sin(y*.23)+.12*np.sin(x*.41-y*.3)
+    d = np.hypot((x-HILL[0])/12.5, (y-HILL[1])/10.5)
+    z = z+6.6*(1-ease(d, .36, 1.))
+    return z-1.0*(1-ease(np.hypot((x+17)/7.5, (y-17)/4.6), .5, 1.))*2.2                  # the pit the slab was lifted from
+
+
+def seam(x, y):
+    """How near a fire seam a place lies, 0 far to 1 on it."""
+    a = np.abs(y+7.5+3.2*np.sin(x*.17+1.2)+1.1*np.sin(x*.5))
+    b = np.abs(x+11+2.6*np.sin(y*.22)+.9*np.sin(y*.63))
+    return np.maximum(1-ease(a, .1, .85), (1-ease(b, .1, .75))*ease(y, 2, 6))*ease(np.sin(x*.31+y*.27+.8), -.6, .1)
+
+
+def around(x, y):
+    return np.where((np.abs(x) < 31) & (np.abs(y) < 27), -5., land(x, y)-.05)
+
+
+def yard():
+    H = Hollow((-32.5, -28, -4.6), (32.5, 28, 15.), deep.BURNT.rock(seed=51, out=.62), h=.31).level((.4, -11.6, 1.2), (5.8, -11.4, 1.5), (-11, -7, 1.4), (-1.4, -8.2, 1.2), (-10.6, -3.6, 1.), (6, -8.2, 1.), (-13, -6.6, 1.3), (3.2, -9.6, 2.4))
+    H.port((14.2, 3.4, .3), (.35, 1), "walk")
+    H.sky(land)
+    P = H.P
+    # two hollow necks, banded, as tall as trees: one warm, one cold
+    for i, (x, y, r0, r1, top) in enumerate(((14.8, 9.5, 3.4, 1.35, 13.6), (21.6, 10.8, 3.2, 1.05, 11.4))):
+        def neck(q, x=x, y=y, r0=r0, r1=r1, top=top, i=i):
+            z = q[..., 2]
+            t = np.clip((z-3.)/(top-3.), 0, 1)
+            r = r1+(r0-r1)*(1-t)**2.2+.12*np.sin(z*2.6+i)+.25*ease(t, .90, 1.)
+            d = np.hypot(q[..., 0]-x-.5*np.sin(z*.3+i), q[..., 1]-y-.3*np.cos(z*.27))
+            return np.maximum.reduce([d-r, z-top-.2*np.sin(3*np.arctan2(q[..., 1]-y, q[..., 0]-x)), (r-.42)-d-9.*(z < top-5.)])
+        H.stone((x-5, y-5, 1.), (x+5, y+5, 15.), neck)
+    H.way([(14.2, 3.4, .3), (13.2, .8, .2), (12.3, -1.8, .0), (11.6, -4.6, -.05)], ["walk", (3.0, 3.), (3.8, 3.4), (5, 4)])
+    # the lid of crust, tipped up on one edge
+    c, s_ = math.cos(.86), math.sin(.86)
+    def slab(q):
+        u, v, w = q[..., 0]+17, q[..., 1]-14., q[..., 2]+.2
+        a, b = v*c+w*s_, -v*s_+w*c
+        edge = np.maximum(np.abs(u+.3*np.sin(b*3))-7.4-.9*np.sin(a*1.1+u*.3), np.abs(a-4.6)-5.4-.9*np.sin(u*.8)-.4*np.sin(u*2.1))
+        return np.maximum(edge, np.abs(b)-.50-.10*np.sin(u*1.7)-.08*np.sin(a*2.3))+.10*noise(q, 5, .9, 2)
+    H.stone((-27, 8, -2.4), (-7, 25, 11.5), slab)
+    pads(H, "BurnerYard")
+    return H, H.cut(29000)
+
+
+def glows(m, n, up):
+    k = seam(m[:, 0], m[:, 1])
+    a = np.where((k > .30) & (up < 1.6), VEIN, "").astype(object)
+    pit = (np.hypot((m[:, 0]+17)/6.6, (m[:, 1]-16.6)/3.8) < 1) & (m[:, 2] < .2)
+    a[pit] = VEIN
+    under = (m[:, 1] > 13) & (m[:, 0] < -9.5) & (m[:, 0] > -25) & (n[:, 1] < -.2) & (n[:, 2] < .2) & (m[:, 2] < 5.4) & (np.sin(m[:, 0]*1.1+m[:, 2]*.8) > .45)
+    a[under] = VEIN
+    return a
+
+
+# ---- spaces
+def burner_yard():
+    s = Space("BurnerYard", "The yard under the great wheel", "Families of the Mine-Burners live in what they took from the Empire's mines: a gallery hung in a headframe, and hollow trunks of black glass on ground that is still warm.", "burnt", inside=False, kind="yard", people="mine-burners", hour="dusk")
+    C, R = deep.BURNT, rand("burner yard")
+    H, V = carved("yard", yard)
+    c = C.colour(V, low=.36)
+    band = np.sin(V.V[:, 2]*2.7+.8*np.sin(V.V[:, 0]*.3))
+    hill = (np.hypot((V.V[:, 0]-HILL[0])/12.5, (V.V[:, 1]-HILL[1])/10.5) < 1) & (V.V[:, 2] > .8)
+    clay = np.where(band[:, None] > .35, np.array([2.5, 1.35, .95]), np.where(band[:, None] < -.45, np.array([1.2, .95, .85]), np.array([2.0, 1.02, .66])))
+    c = np.where(hill[:, None], c*clay, c)
+    c = c*(1+seam(V.V[:, 0], V.V[:, 1])[:, None]*np.array([.5, .1, 0]))
+    s.shell("YardGround", V, *C.sheets, colour=c, cell=22., pick=glows, rim={VEIN: .05})
+    # the headframe and the gallery hung in it
+    F = 3.3
+    s.piece("Headframe", p.headframe(14., 6.6), kind="building", at=(0, 0, float(land(0, 0))-.1), yaw=0.)
+    s.piece("HungGallery", p.gallery(15., 4.2, 2.9, 2.15, "yard gallery", ("hide", "door"), holes=((1, -1), (3, 1), (5, -1), (5, 1)), legs=F+.5), kind="building", at=(-6.4, 0, F))
+    m = mesh.Mesh()
+    p.deck(m, -9.2, -1.5, -6.5, 1.5, F, CHARRED, R, "y")
+    for x, y in ((-9., -1.3), (-9., 1.3)):
+        p.bar(m, (x, y, -.4), (x, y, F-.1), .24, .24, R, up=(1, 0, 0))
+        p.solid_bar(m, (x, y, -.4), (x, y, F-.1), .24)
+    p.treads(m, (-8., -5.4, .0), (-8., -1.5, F), 1.5, R, CHARRED)
+    p.rails(m, [(-9.15, -1.4, F), (-9.15, 1.4, F), (-6.6, 1.4, F)], R, CHARRED)
+    s.piece("GalleryStair", m, kind="building")
+    # the glass trunks
+    big = [(-17.5, -4., 9.6, 2.75, 3, -.55, ((1.6, 5.2, .34), (-2.3, 3.9, .3))), (-22.8, .8, 6.4, 2.0, 5, None, ((.4, 3., .3),)), (-13.2, -10.6, 5.0, 1.75, 7, None, ()), (-24.6, -7.6, 11.5, 2.3, 9, None, ((-.6, 6.4, .34), (-.2, 3.6, .3)))]
+    for i, (x, y, h, r, seed, door, win) in enumerate(big):
+        def make(h=h, r=r, seed=seed, door=door, win=win):
+            return p.trunk(h, r, seed, door, win)
+        T, W = carved(f"trunk{i}", make)
+        z = float(land(x, y))-.25
+        for q in W.meshes(GLASS, None, None, colour=p.glass_colour(W, .8), cell=None).values():
+            s.piece(f"GlassTrunk{i+1}", q, kind="building", at=(x, y, z))
+    m = mesh.Mesh()                                                    # hides over the gaps, a mat roof on the tallest home
+    x, y, r = -17.5, -4., 2.75
+    o = np.array([math.cos(-.55), math.sin(-.55), 0])
+    t = np.array([-o[1], o[0], 0])
+    q = np.array([x, y, float(land(x, y))-.25])+o*(r+.34)
+    p.hidedrop(m, q-t*.95+(0, 0, 2.6), q+t*.10+(0, 0, 2.6), 2.35, 1, R)
+    p.bar(m, q-t*1.2+(0, 0, 2.62), q+t*1.2+(0, 0, 2.62), .12, .12, R)
+    s.piece("TrunkHide", m, kind="furniture")
+    for i in range(1):
+        m = mesh.Mesh()
+        for k in range(26):                                            # casts of the roots, washed out of the ground
+            j = k % 4
+            a = k*2.4+j
+            X, Y, h, r = big[j][:4]
+            q = [(X+(r+.2+e)*math.cos(a+.1*e), Y+(r+.2+e)*math.sin(a+.1*e)) for e in (0, .9, 1.9, 2.8)]
+            g.tube(m, GLASS, g.smooth([(u, v, float(land(u, v))+w) for (u, v), w in zip(q, (.30, .16, .05, -.2))], 8), np.linspace(.30, .07, 8)*R.uniform(.6, 1.1), 7, col=R.uniform(.9, 1.3))
+        s.piece("GlassRoots", m, kind="building")
+    # the fire in the middle, the salvage, the old mouth
+    K, bed, wide = p.kiln(1.75, 2.9)
+    kx, ky = 3.2, -9.6
+    s.piece("EverKiln", K, kind="building", at=(kx, ky, float(land(kx, ky))-.05), yaw=-.5)
+    b = np.array([[math.cos(-.5), -math.sin(-.5)], [math.sin(-.5), math.cos(-.5)]])@np.array(bed[:2])
+    s.fire("ever-fire", "forge", (kx+b[0], ky+b[1], float(land(kx, ky))+bed[2]), .8, light_at=[round(kx-.9, 2), round(ky-2.6, 2), 1.4], shadow=False, fixture="built in")
+    s.fire("ever-smoke", "smoke", (kx, ky, float(land(kx, ky))+3.2), light=False, why="the head of the kiln")
+    s.piece("Rail", p.rail(9.), kind="furniture", at=(4.4, -4.9, float(land(8, -4.6))-.02), yaw=.06)
+    s.store("OreCart", p.ore_cart(), kind="furniture")
+    s.use("OreCart", (7.4, -4.72, float(land(7.4, -4.7))+.18), .06, what="slag for the kiln")
+    s.store("OreCartEmpty", p.ore_cart("empty", None), kind="furniture")
+    s.use("OreCartEmpty", (-1.2, -14.4, float(land(-1.2, -14.4))-.02), .9, what="turned to a planter for reed cuttings")
+    s.piece("SlagHeap", p.slagheap(3.0, 1.6), kind="furniture", at=(9.4, -12.4, float(land(9.4, -12.4))))
+    s.piece("SlagHeapSmall", p.slagheap(1.7, .8, "slag two", 50), kind="furniture", at=(-4.6, -17.6, float(land(-4.6, -17.6))))
+    m = mesh.Mesh()
+    hoist.wheel(m, (0, 0, 1.18), (0, 1, 0), 1.25, p.RUST_WOOD, "bar", deep=.12, wide=.12, spokes=7, spoke=.06, hub=(.13, .3), n=18)
+    s.piece("OldWheel", m, kind="furniture", at=(6.6, -14.9, float(land(6.6, -14.9))-.1), yaw=.5)
+    s.piece("MouthShrine", p.portal(2.5, 2.7), kind="furniture", at=(11.7, -3.2, float(land(11.7, -3.2))-.15), yaw=-.30)
+    s.piece("DarkMine", dark("walk"), at=(14.15, 3.3, .3), yaw=-.34, door=True, what="the old mine")
+    m = mesh.Mesh()
+    g.talus(m, V, R, 90, (.12, .55), BURN, (1.2, 1.1, 1.05))
+    g.crust(m, V, R, (.95, .85, .16), 150, (.04, .16), lambda v: (seam(v[:, 0], v[:, 1]) > .05) & (seam(v[:, 0], v[:, 1]) < .8))
+    s.piece("YardStones", m, kind="building")
+    for i, (x, y, w) in enumerate(((-17., 15.6, 1.7), (-20.4, 15.8, 1.4), (-13.6, 15.9, 1.5), (-16., 12.6, 1.))):
+        z = H.drop((x, y, 3.))
+        s.fire(f"pit-{i+1}", "hearth", (x, y, z), w, light=i != 3, **({"why": "three beside it light the pit"} if i == 3 else {}), own_logs=True, fixture="built in")
+    for i, x in enumerate((-19.4, -13.6)):
+        z = H.hit((x, 9., 4.9-i*2.1), (0, 1, 0))
+        if z is not None:
+            s.fire(f"ledge-{i+1}", "brazier", (z[0], z[1]-.1, z[2]), .7, light=False, why="the pit's fires light it", fixture="built in")
+    for i, (x, y) in enumerate(((-8.5, -9.6), (4.6, -6.), (-10.6, 6.), (13., -9.8))):
+        s.light(f"seam-{i+1}", (x, y, .7), 6., (1., .34, .10), 1.0, fixture="fire in the cracks of the ground")
+    for i, (x, y, z) in enumerate(((-6.9, -1., F+2.0), (8.9, .8, F+2.0), (-15.0, -5.5, 2.3))):
+        s.fire(f"lamp-{i+1}", "lantern", (x, y, z), fixture="held: a lantern on its hook")
+    s.ground = (-100, -100, 100, 100, around, ASH)
+    s.door("burnt/hall", "HideWest", (-6.35, 0, F), -math.pi/2, (-7.7, 0, F, -math.pi/2), "hall/in", "into the hung gallery", clear=(1.25, 2.1))
+    s.door("burnt/trunk", "HideTrunk", (*(np.array([-17.5, -4.])+o[:2]*2.6), float(land(-17.5, -4))), math.atan2(-o[0], o[1]) if False else -.55+math.pi/2, (*(np.array([-17.5, -4.])+o[:2]*4.), .0, -.55-math.pi/2), "glass/in", "into the glass trunk", clear=(1.2, 2.2))
+    s.door("burnt/mine", "DarkMine", (14.15, 3.3, .3), math.pi-.34, (12.8, .1, .2, math.pi-.34), "fire/in", "down into the old mine", clear=(2.6, 2.9))
+    s.extra.update(exposure=1.35, haze=.0)
+    s.view("the yard at dusk", (3., -26., 3.2), (-1.5, 0, 5.2), 20)
+    s.view("among the glass trunks", (-9.4, -15.5, 1.7), (-19, -2, 3.6), 20)
+    s.view("the lifted crust", (-9.5, 1.5, 1.8), (-17.4, 15.5, 2.2), 20)
+    s.view("the old mouth and the hill", (4.6, -9.2, 1.75), (15.6, 6, 4.6), 20)
+    return s
+
+
+def glass_in():
+    return p.trunk(6.6, 3.7, 4, None, ((-1.0, 1.7, .30), (1.9, 1.6, .26), (.2, 5.0, .32), (2.9, 4.8, .28)), .42, 9000, inside=True)
+
+
+def glass_home():
+    s = Space("GlassHome", "A knapper's home in a glass trunk", "One round room over another in a trunk of black glass. The knapper works below, on the warm side; the family sleeps above.", "burnt", kind="home", people="mine-burners")
+    R = rand("glass home")
+    T, W = carved("glasshome", glass_in)
+    d = np.linalg.norm(W.V[:, :2], axis=1)
+    for q in W.meshes(GLASS, None, None, colour=np.clip(p.glass_colour(W, .5, .5)*1.5+np.array([.10, .015, .01]), 0, 1.6), cell=None, pick=lambda m, n, up: np.where((n*m*(1, 1, 0)).sum(1) > 0, "drop", "")).values():
+        M = mesh.Mesh()
+        for k, v in q.merged().items():
+            if k != "drop":
+                M.tris(k, v[0], v[1], v[2], v[3])
+        A = np.linspace(0, math.tau, 17)
+        for a, b in zip(A[:-1], A[1:]):
+            M.hull([(r*math.cos(w), r*math.sin(w), z) for w in (a, b) for r in (3.2, 3.9) for z in (-.3, 6.4)])
+        s.piece("GlassHomeWall", M, kind="room")
+    m = mesh.Mesh()
+    from shapely.geometry import Point, box
+    from stock import CRYSTAL
+    from lite import cover
+    disc = Point(0, 0).buffer(3.30, 32)
+    F2 = 3.05
+    cover.boards_over(m, disc, (1, 0), 0., CHARRED, w=.27, seed=3)
+    hole = box(-.55, 1.5, .85, 3.0)
+    m.poly(CHAR, [(3.4*math.cos(a), 3.4*math.sin(a), -.045) for a in np.linspace(0, math.tau, 25)[:-1]], [(0, .6)]*24, .12)
+    for w, q, k in ((-1.0, 1.7, .30), (1.9, 1.6, .26), (.2, 5.0, .32), (2.9, 4.8, .28)):      # thin sheets of glass set in the holes, red as wine
+        c, t = np.array([math.cos(w)*3.62, math.sin(w)*3.62, q]), np.array([-math.sin(w), math.cos(w), 0])
+        m.poly(CRYSTAL, [c-t*k*1.3*math.cos(a)+np.array([0, 0, k*1.6*math.sin(a)]) for a in np.linspace(0, math.tau, 11)[:-1]], [(.3*math.cos(a), .3*math.sin(a)) for a in np.linspace(0, math.tau, 11)[:-1]], np.array([1.5, .42, .22]))
+    cover.boards_over(m, disc.difference(hole), (0, 1), F2, CHARRED, w=.26, seed=5)
+    A = np.linspace(0, math.tau, 13)
+    m.hull([(3.3*math.cos(a), 3.3*math.sin(a), z) for a in A[:-1] for z in (-.3, 0.)])
+    for x0, y0, x1, y1 in ((-3.1, -3.0, 3.1, 1.5), (-2.9, 1.5, -.55, 2.8), (.85, 1.5, 2.9, 2.8)):
+        m.solid(((x0+x1)/2, (y0+y1)/2, F2-.1), (x1-x0, y1-y0, .2))
+    for y in (-2.0, -.7, .7, 1.42):
+        h = math.sqrt(3.42**2-y*y)
+        p.bar(m, (-h, y, F2-.19), (h, y, F2-.19), .20, .24, R)
+    for x in (-.62, .92):
+        p.bar(m, (x, 1.42, F2-.19), (x, 3.1, F2-.19), .18, .22, R)
+    m.add(works.ladder(F2, CHARRED, REED, w=.6, kind="pole", seed=4), at=(.15, 2.72, 0.))
+    for x in (-.62, .92):
+        works.pole(m, (x, 1.5, F2-.1), (x, 1.5, F2+1.0), .05, CHARRED, sides=6, seed=1)
+    works.pole(m, (-.62, 1.5, F2+.92), (-.62, 3.0, F2+.92), .04, CHARRED, sides=6, seed=2)
+    works.pole(m, (-.62, 1.5, F2+.92), (.92, 1.5, F2+.92), .04, CHARRED, sides=6, seed=5)
+    s.piece("GlassHomeFloors", m, kind="room")
+    m = mesh.Mesh()                                                    # the top closed with poles and hide, a smoke hole in it
+    top = 5.75
+    for i in range(12):
+        a = math.tau*i/12
+        g.tube(m, CHAR, [(3.35*math.cos(a), 3.35*math.sin(a), top-.5), (1.9*math.cos(a), 1.9*math.sin(a), top+.45), (.5*math.cos(a+.2), .5*math.sin(a+.2), top+.95)], [.07, .06, .045], 6, col=1.1)
+    from stock import HIDE
+    A = np.linspace(0, math.tau, 25)
+    G = np.array([[(r*math.cos(a)*(1+.015*(i % 2)), r*math.sin(a)*(1+.015*(i % 2)), z+.05) for i, a in enumerate(A)] for r, z in ((3.38, top-.95), (1.95, top+.5), (.5, top+1.))])
+    m.grid(HIDE, G, np.array([[(a*1.3, r) for a in A] for r in (0, .9, 1.7)]), .85, True, flip=True)
+    s.piece("GlassHomeRoof", m, kind="room")
+    s.piece("KnapHearth", knap_hearth(), kind="furniture", at=(-2.25, -.75, 0.), yaw=-math.pi/2-.3)
+    s.fire("knap-fire", "coals", (-2.22, -.75, .42), .60, light_at=[-1.55, -.55, 1.15], shadow=True, fixture="built in")
+    x, y = 2.84*math.cos(-.1), 2.84*math.sin(-.1)
+    m = mesh.Mesh()
+    p.hidedrop(m, (0-.62, 0, 2.12), (.62, 0, 2.12), 2.1, 1, R)
+    for k in (-1, 1):
+        p.bar(m, (k*.70, .02, 0), (k*.70, .02, 2.2), .15, .17, R, up=(0, 1, 0))
+    p.bar(m, (-.92, .02, 2.26), (.92, .02, 2.26), .18, .18, R)
+    s.piece("HideTrunkIn", m, kind="furniture", at=(x, y, 0), yaw=-.1+math.pi/2-math.pi, door=True, what="out to the yard")
+    s.door("glass/in", "HideTrunkIn", (x, y, 0), -.1+math.pi/2-math.pi+math.pi, (1.68, -.17, 0., -.1+math.pi/2), "burnt/trunk", "out to the yard", clear=(1.24, 2.1))
+    s.zone("A", (-2.75, -2.75, 0), (2.75, 2.75, 2.8), 2.7)
+    s.zone("B", (-2.75, -2.75, F2), (2.75, 1.4, F2+2.6), 2.4)
+    s.reserve("hearth", "top", (-2.25, -.75, .46), -math.pi/2-.3, (1.5, .3, .3), True)
+    s.light("day-low", (2.2, -1.9, 1.8), 4.5, (1., .50, .32), 2.4, True, "daylight", "the day through the thin places of the glass, red")
+    s.light("day-high", (.6, -.6, F2+2.3), 5., (1., .66, .46), 2.6, True, "daylight", "the smoke hole and the thin glass")
+    s.ambient = (.17, .12, .10), (.10, .062, .050), (.135, .092, .078)
+    s.extra.update(exposure=1.0, haze=.004)
+    s.lives = [dict(who="the knapper", use="sleep", at="bed-1"), dict(who="the knapper's mate", use="sleep", at="bed-2")]
+    s.view("from the door", (2.35, -.35, 1.65), (-2.4, -.4, 1.0), 15)
+    s.view("the sleeping floor", (2.2, .9, F2+1.6), (-1.8, -1.2, F2+.7), 15)
+    s.view("from the hearth", (-2.1, .9, 1.7), (2.2, -.3, 1.1), 15)
+    return s
+
+
+def knap_hearth():
+    """A low table of slag and clay with coals in it, where glass is kept hot to be knapped; iron rails for its edge. It is worked from -y."""
+    m, R = mesh.Mesh(), rand("knap")
+    m.box(BURN, (0, 0, 0), (1.5, .82, .40), 0., np.array([1.5, 1.2, 1.1]), .97, skip="t")
+    m.quad(ASH, (-.73, -.4, .40), (-.36, -.4, .40), (-.36, .4, .40), (-.73, .4, .40), None, 1.3)
+    m.quad(ASH, (.36, -.4, .40), (.73, -.4, .40), (.73, .4, .40), (.36, .4, .40), None, 1.3)
+    m.quad(VEIN, (-.36, -.4, .37), (.36, -.4, .37), (.36, .4, .37), (-.36, .4, .37), None, 1.2)
+    for y in (-.42, .42):
+        craft.member(m, (-.80, y, .41), (.80, y, .41), .07, .11, RUST, "bar", seed=1)
+    for x in (-.78, .78, -.36, .36):
+        craft.member(m, (x, -.44, .43), (x, .44, .43), .06, .07, RUST, "bar", seed=2)
+    g.stones(m, [(R.uniform(-.68, -.42), R.uniform(-.3, .3), .42, R.uniform(.10, .2)) for _ in range(5)], R, GLASS, 1.4)
+    m.solid((0, 0, .21), (1.56, .9, .44))
+    return m
+
+
+def gallery_hall():
+    s = Space("GalleryHall", "The hung gallery", "The hall of the yard: a mine gallery lifted into the headframe. Its people eat, mend and quarrel here, before a small kiln lit from the fire outside.", "burnt", kind="hall", people="mine-burners")
+    R = rand("gallery hall")
+    L, w = 15.4, 5.2
+    s.piece("GalleryHallShell", p.gallery(L, w, 3.0, 2.2, "hall inside", ("hide", "closed"), inside=True, holes=((1, -1), (3, 1), (5, -1), (5, 1))), kind="room")
+    K, bed, wide = p.kiln(1.0, 1.9, "hall kiln", .38)
+    s.piece("HallKiln", K, kind="furniture", at=(L-1.5, 0, .02), yaw=-math.pi/2)
+    s.fire("hall-fire", "forge", (L-1.5-.75, 0, .20), .60, light_at=[L-3.5, 0, 1.15], shadow=True, fixture="built in")
+    m = mesh.Mesh()                                                    # a bed of slag and clay under the kiln, a hood of hide over it
+    m.box(BURN, (L-1.5, 0, -.0), (2.9, 3.0, .055), 0., 1.3)
+    s.piece("HallKilnBed", m, kind="furniture")
+    m = mesh.Mesh()
+    p.hidedrop(m, (0, -.62, 2.1), (0, .62, 2.1), 2.08, 1, R)
+    s.piece("HideHall", m, kind="furniture", at=(.09, 0, 0), door=True, what="out to the stair")
+    m = mesh.Mesh()                                                    # what is told: iron from nine burnt mines, hung along one wall
+    for i, x in enumerate(np.arange(4.75, 6.4, .3)):
+        craft.chain(m, [(x, w/2+.06, 2.45), (x, w/2+.06, 2.45-.2-.1*(i % 3))], RUST, "bar", link=.07, bar=.008)
+        z = 2.15-.1*(i % 3)
+        if i % 3 == 0:
+            hoist.wheel(m, (x, w/2+.04, z-.16), (0, 1, 0), .16, p.RUST_WOOD, "bar", deep=.04, wide=.04, spokes=5, spoke=.03, hub=(.04, .06), n=10)
+        elif i % 3 == 1:
+            craft.member(m, (x, w/2+.04, z), (x+.03, w/2+.02, z-.5), .05, .025, RUST, "bar", seed=i)
+        else:
+            m.lathe(RUST.mat, (x, w/2+.04, z-.24), [(.10, 0), (.09, .08), (.05, .18), (.02, .22)], n=9)
+    works.pole(m, (4.6, w/2+.08, 2.47), (6.5, w/2+.08, 2.47), .04, CHARRED, sides=6, seed=9)
+    s.piece("MineIrons", m, kind="furniture")
+    s.zone("A", (.15, -w/2+.12, 0), (L-3.1, w/2-.12, 2.9), 2.8)
+    s.door("hall/in", "HideHall", (.06, 0, 0), math.pi/2, (1.3, 0, 0., -math.pi/2), "burnt/hall", "out to the stair", clear=(1.25, 2.1))
+    for i, (x, k) in enumerate(((3.3, -1), (7.7, 1), (12.1, -1), (12.1, 1))):
+        s.windows.append(dict(id=f"gap-{i+1}", at=[x, k*w/2, 1.6], size=[2., 1.], yaw=0. if k < 0 else math.pi))
+        s.light(f"gap-{i+1}", (x, k*(w/2-.35), 1.9), 4.4, (1., .60, .38), 2.2, i < 2, "daylight", "the evening through an open bay")
+    s.fire("hall-lamp-1", "lantern", (4.4, 0, 2.35), fixture="held: a lantern hung from a cap")
+    s.fire("hall-lamp-2", "lantern", (8.8, 0, 2.35), fixture="held: a lantern hung from a cap")
+    s.ambient = (.16, .12, .096), (.10, .07, .055), (.13, .096, .076)
+    s.extra.update(exposure=1.1, haze=.004)
+    s.view("from the stair", (.7, .5, 1.7), (12, -.4, 1.2), 17)
+    s.view("from the kiln", (11.6, -1.7, 1.7), (2, .8, 1.2), 17)
+    s.view("the wall of irons", (7.8, -1.7, 1.6), (5.4, 2.6, 1.4), 18)
+    return s
+
+
+def galleries():
+    H = Hollow((-10, -9.5, -7), (38, 27, 8.4), deep.BURNT.rock(seed=61, out=.8, rough=.26), h=.21).level((17.4, 17., 1.6), (21., 17.4, 1.6), (18.8, 13.4, 1.), (14.2, 11.8, 1.3), (20.8, 13.2, 1.4), (9.1, 3.7, 1.6), (4., 1., 2.))
+    H.port((-8.2, 0, 4.0), (-1, 0), "walk")
+    H.way([(-8.2, 0, 4.0), (-5.6, 0, 3.9), (-3, 0, 3.0), (-.4, .4, 1.6), (2.4, .9, .4)], ["walk", (3., 3.), (3.4, 3.2), (3.6, 3.4), (5, 4)])
+    H.room((6.6, 1.2, 0), (5.4, 4.4), 4.4, shape=Hollow.DOME, seed=2)                                    # the shrine chamber
+    H.way([(10, 2, 0), (14, 4.4, -.4), (17.4, 8.6, -1.4), (19.6, 11, -1.9)], [(3.4, 3.1), (2.6, 2.7), (2.9, 2.7), (5, 3)])
+    H.room((21.5, 14.4, -2.1), (12.4, 7.6), 3.7, shape=Hollow.LOW, seed=5, bays=.10, bed=lambda x, y: -2.1+.5*ease(np.hypot((x-21.5)/12.4, (y-14.4)/7.6), .6, 1.)-1.4*(1-ease(np.hypot((x-28.6)/3.0, (y-15.5)/2.1), .35, 1.)))       # the burnt hollow
+    H.way([(27, 9.6, -2.), (29, 5.4, -2.4), (28.4, .8, -2.9), (25., -2.6, -3.1)], [(3.6, 3), (2.4, 2.6), (2.6, 2.7), (4.6, 3.4)])
+    H.room((21.4, -3.6, -3.2), (6.2, 3.8), 4.2, seed=7, bays=.11)                                         # the crystal gallery
+    H.way([(16.2, -2.2, -3.1), (13.4, -.8, -2.2), (11.2, .4, -.7), (9.6, .9, .0)], [(2.6, 2.6), (2.2, 2.4), (2.2, 2.5), (3, 3)])                 # and round again to the shrine
+    for i, (x, y, h) in enumerate(((16.4, 14.2, (1.0, .9, 2.6)), (23.8, 18., (1.2, .9, 2.6)), (25., 12.2, (.9, .9, 2.8)), (18.8, 19., (1.2, 1.0, 2.4)))):
+        H.block((x, y, -.5), h, i, .08, i)                            # pillars that did not burn
+    pads(H, "FireGalleries")
+    return H, H.cut(30000)
+
+
+def burning(m, n, up):
+    x, y, z = m.T
+    a = np.sin(x*.62+1.3*np.sin(y*.45)+.5*z)+.5*np.sin(y*.9+z*.7+x*.2)
+    wall = (n[:, 2] < .75) & (((x > 12.) & (y > 3.5) & (a > 1.02)) | ((x > 24) & (y < 6) & (y > -1.) & (a > .55)))
+    floor = (n[:, 2] > .6) & (np.hypot((x-28.6)/2.9, (y-15.5)/2.0) < 1)
+    crack = (n[:, 2] > .6) & (x > 14) & (y > 4) & (np.abs(y-14.2-2.4*np.sin(x*.42)) < .30) & (x < 27)
+    return np.where(wall | floor | crack, VEIN, "")
+
+
+def fire_galleries():
+    s = Space("FireGalleries", "The burning galleries", "The old mine under the hill. Its first chamber is a shrine. Below, the peat has burnt away to a low black hollow where fire stands in the walls, and salts have grown back on the rock in colours.", "burnt", kind="lair", people="mine-burners")
+    C, R = deep.BURNT, rand("fire galleries")
+    H, V = carved("galleries", galleries)
+    c = C.colour(V, low=.34)*1.35
+    v = V.V
+    near = np.exp(-np.maximum(0, np.hypot((v[:, 0]-28.6), (v[:, 1]-15.5))-2.6)/2.4)[:, None]
+    c = c*(1+near*np.array([.9, .15, -.1]))
+    s.shell("FireRock", V, *C.sheets, colour=c, cell=24., pick=burning, rim={VEIN: .05})
+    m = mesh.Mesh()
+    g.talus(m, V, R, 120, (.1, .55), BURN, (1.5, 1.3, 1.2))
+    s.piece("FireStones", m, kind="rock")
+    # the shrine chamber: a burnt set over the stair's foot, the first cart, hands on the wall
+    s.piece("ShrineSet", p.portal(2.7, 2.7, "shrine set", 1.7), kind="furniture", at=(3.0, 1.0, .25), yaw=-math.pi/2)
+    s.piece("ShrineTable", shrine_table(), kind="furniture", at=(9.1, 3.7, .02), yaw=-.65)
+    s.fire("shrine-fire", "brazier", (9.1, 3.7, 1.02), .62, light_at=[8.4, 2.9, 1.7], shadow=True, fixture="built in")
+    s.piece("DarkFire", dark("walk"), at=(-8.1, 0, 4.0), yaw=math.pi/2, door=True, what="up to the yard")
+    # crystal, by its salt: green from copper, yellow, violet, red
+    m = mesh.Mesh()
+    for i, (x, y, z, col, n, k) in enumerate(((17.4, -6.2, -2.6, (.18, .85, .42), 13, 1.5), (21.6, -7.0, -2.4, (.95, .72, .12), 11, 1.3), (25.6, -5.4, -2.4, (.58, .28, .95), 13, 1.6), (17.0, -1.6, -2.4, (.95, .22, .12), 9, 1.0), (22.6, -.2, -2.6, (.20, .62, .95), 11, 1.2), (20., -3.6, 1.2, (.18, .85, .42), 9, 1.0), (24., -3.8, 1.0, (.95, .72, .12), 8, .9))):
+        g.crystals(m, H, (x, y, z), R, col, n, (.2, k), .75)
+    for col, f in (((.18, .85, .42), lambda q: (q[:, 0] < 19.5) & (q[:, 1] < -2.)), ((.95, .72, .12), lambda q: (q[:, 0] > 19.5) & (q[:, 0] < 23) & (q[:, 1] < -2.)), ((.58, .28, .95), lambda q: (q[:, 0] > 23) & (q[:, 0] < 28) & (q[:, 1] < -2.)), ((.95, .22, .12), lambda q: (q[:, 0] < 20) & (q[:, 0] > 15) & (q[:, 1] > -3) & (q[:, 1] < 2) & (q[:, 2] < 1.5))):
+        g.crust(m, V, R, col, 130, (.05, .34), lambda q, f=f: f(q) & (q[:, 1] < 2.) & (q[:, 2] < 1.6))
+    s.piece("SaltCrystal", m, kind="room")
+    m = mesh.Mesh()
+    for i in range(9):
+        a = i*2.1
+        q = H.snap((28.6+3.6*math.cos(a), 15.5+2.7*math.sin(a), -1.6), 0)
+        g.crystals(m, H, q, R, (.95, .82, .14), 6, (.08, .3), .4)
+    s.piece("Sulphur", m, kind="plant" if m.count < 1790 else "room")
+    for i, (x, y, col) in enumerate(((18.2, -4.4, (.30, .95, .55)), (24.6, -4.2, (.72, .45, 1.)), (21.4, -2., (.95, .75, .35)))):
+        s.light(f"salt-{i+1}", (x, y, -1.9), 5.5, col, 2.2, i == 0, fixture="crystal lit by the fire in the wall behind it")
+    for i, (x, y, w, on) in enumerate(((28.0, 15.0, 1.4, True), (29.6, 16.0, 1.1, False), (28.9, 14.6, .9, False), (27.4, 16.2, .8, False))):
+        z = H.drop((x, y, -.8))
+        s.fire(f"vent-{i+1}", "hearth" if w > 1 else "brazier", (x, y, z), w, light=on, **({} if on else {"why": "the first of them lights the pit"}), own_logs=True, **({"light_at": [27.2, 14.6, -.2], "shadow": True} if on else {}), fixture="built in")
+    for i, (x, y, d) in enumerate(((21., 21., (0, 1, 0)), (12.2, 14., (-1, 0, 0)), (33., 11., (1, 0, 0)), (17., 9.2, (-.6, -.6, 0)))):
+        q = H.hit((21.5 if i != 3 else 19., 14.4 if i != 3 else 11., -1.0), np.array([x, y, 0])-np.array([21.5 if i != 3 else 19., 14.4 if i != 3 else 11., 0]))
+        if q is not None:
+            s.light(f"wall-{i+1}", q+(np.array([21.5, 14.4, -1.])-q)*.12+(0, 0, .3), 6.5, (1., .36, .12), 1.35, i < 2, fixture="fire in the cracks of the wall")
+    s.light("passage-1", (15.4, 5.6, .8), 5., (1., .36, .12), 1.0, fixture="fire in the cracks of the wall")
+    s.light("passage-2", (28.4, 3.2, -1.4), 5., (1., .36, .12), 1.0, fixture="fire in the cracks of the wall")
+    s.light("stair", (-4.6, .1, 5.4), 5.5, (.78, .82, .80), 1.0, False, "daylight", "the day down the cold neck")
+    s.light("back-way", (13., -.7, -.4), 4.5, (1., .42, .16), .8, fixture="fire in the cracks of the wall")
+    # the salt-gatherers' camp in the hollow
+    s.piece("BoilingPans", pans(), kind="furniture", at=(20.8, 13.2, H.drop((20.8, 13.2, 0))+.0), yaw=.4)
+    s.fire("pan-fire", "cook", (20.8, 13.2, H.drop((20.8, 13.2, 0))+.12), .7, light=True, shadow=True, fixture="built in")
+    s.zone("S", (3.2, -1.6, 0.), (10.4, 4.0, 3.), 3.)
+    s.zone("C", (13.6, 9.6, -1.75), (25.6, 18.6, .8), 2.6)
+    s.zone("X", (17., -5.6, -3.2), (25., -1.4, -.4), 3.)
+    s.door("fire/in", "DarkFire", (-8.1, 0, 4.0), -math.pi/2, (-6.3, 0, 3.95, -math.pi/2), "burnt/mine", "up to the yard", clear=(2.6, 2.9))
+    s.ambient = (.088, .060, .050), (.080, .036, .022), (.076, .046, .036)
+    s.fog = dict(near=5., far=44., most=.45, colour=(.26, .10, .05))
+    s.extra.update(exposure=1.6, haze=.005)
+    s.view("down the stair", (-3.2, 0, 4.7), (6.8, 1.4, .9), 18)
+    s.view("the shrine in the first chamber", (5.2, -1.9, 1.75), (9., 3.6, 1.3), 16)
+    s.view("the burnt hollow", (17.6, 11.4, -.3), (28.6, 15.6, -1.1), 16)
+    s.view("the wall of fire", (21.4, 16.4, -.4), (29.4, 14.6, -1.3), 18)
+    s.view("the salt gallery", (25.2, -2.4, -1.5), (18.4, -4.8, -2.0), 16)
+    return s
+
+
+def shrine_table():
+    """Two sleepers and a sheet of boiler iron, the fire dish on it, clay pressed along its edge by every guest."""
+    m, R = mesh.Mesh(), rand("shrine table")
+    for x in (-.75, .75):
+        for z in (.14, .42, .70):
+            p.bar(m, (x, -.45, z), (x, .45, z), .28, .27, R)
+    craft.member(m, (-1.15, 0, .88), (1.15, 0, .88), .95, .07, RUST, "plate", seed=2)
+    m.lathe(RUST.mat, (0, 0, .92), [(.18, 0), (.36, .06), (.44, .16), (.41, .17), (.33, .08), (.0, .06)], n=14)
+    for i in range(16):
+        x = -1.1+2.2*i/15
+        m.lathe(ASH, (x, -.46, .90), [(.055, 0), (.05, .04), (.02, .07), (.001, .075)], n=6, col=R.uniform(1., 1.5))
+    m.solid((0, 0, .46), (2.3, .95, .92))
+    return m
+
+
+def pans():
+    """Two iron pans over a trench of coals, where salt and sulphur are boiled down."""
+    m, R = mesh.Mesh(), rand("pans")
+    g.stones(m, [(.95*math.cos(a), .62*math.sin(a), 0., R.uniform(.26, .38)) for a in np.linspace(0, math.tau, 15)[:-1]], R, BURN, 1.5)
+    m.quad(VEIN, (-.7, -.4, .06), (.7, -.4, .06), (.7, .4, .06), (-.7, .4, .06), None, 1.1)
+    for y in (-.34, .34):
+        craft.member(m, (-1.15, y, .34), (1.15, y, .34), .05, .07, RUST, "bar", seed=1)
+    for x in (-.5, .52):
+        m.lathe(RUST.mat, (x, 0, .38), [(.30, 0), (.42, .05), (.47, .17), (.44, .17), (.39, .07), (.0, .05)], n=14)
+        m.lathe(ASH, (x, 0, .47), [(.42, 0), (.0, .012)], n=12, col=1.5)
+    m.solid((0, 0, .28), (2.1, 1.3, .56))
+    return m

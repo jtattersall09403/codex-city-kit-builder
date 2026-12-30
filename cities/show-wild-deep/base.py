@@ -104,10 +104,18 @@ def sources(*more):
     return [*sorted((ROOT/"kits"/"wild-deep").glob("*.py")), ROOT/"kits/core/lite/hollow.py", HERE/"base.py", *more]
 
 
+def pads(H, space):
+    """Flat ground where the space's furniture is to stand (furnishing.SPOTS)."""
+    from furnishing import SPOTS
+    for k, role, x, y, z, turn, size, made in SPOTS.get(space, ()):
+        if isinstance(z, (int, float)) and all(a[0]+.5 < v < a[-1]-.5 for a, v in zip(H.ax[:2], (x, y))) and H.o[2]+.5 < z < H.ax[2][-1]:
+            H.pad(x, y, max(.75 if made else .9, math.hypot(*size[:2])/2*1.45), z)
+
+
 def carved(name, make):
     """The hollow and its cut surface, (H, V), kept while the function that carves it and the carver stand as they are."""
     import inspect
-    h = hashlib.sha1(inspect.getsource(make).encode()+(ROOT/"kits/core/lite/hollow.py").read_bytes()+(ROOT/"kits/wild-deep/deep.py").read_bytes()).hexdigest()[:12]
+    h = hashlib.sha1(inspect.getsource(make).encode()+(repr(__import__("furnishing").SPOTS).encode() if "pads(" in inspect.getsource(make) else b"")+(ROOT/"kits/core/lite/hollow.py").read_bytes()+(ROOT/"kits/wild-deep/deep.py").read_bytes()).hexdigest()[:12]
     f = CACHE/f"cut-{name}-{h}.pkl"
     if not f.exists():
         H, V = make()

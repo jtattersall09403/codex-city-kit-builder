@@ -1,0 +1,160 @@
+{
+ "room": "FireGalleries",
+ "kind": "cave",
+ "about": "The old mine under the hill. Its first chamber is a shrine. Below, the peat has burnt away to a low black hollow where fire stands in the walls, and salts have grown back on the rock in colours.",
+ "whose": "mine-burners",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "rest",
+   "at": "zone:C",
+   "why": "a cave: rock, fire and what people carried in"
+  }
+ ],
+ "things": [
+  {
+   "id": "camp-bed-a",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-a"
+   },
+   "user": "the salt-gatherers",
+   "must": true,
+   "why": "near the fire, its head to the rock",
+   "pose": [
+    17.4,
+    17.0,
+    -2.1,
+    5.1124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "camp-bed-b",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-b"
+   },
+   "user": "the salt-gatherers",
+   "why": "the one whose watch it is not",
+   "pose": [
+    21.0,
+    17.4,
+    -2.099,
+    4.5124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "camp-box",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "box"
+   },
+   "why": "a crate's lid on legs: their only table",
+   "user": "the salt-gatherers",
+   "pose": [
+    18.6,
+    13.4,
+    -2.1,
+    3.4416
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "camp-leavings",
+   "put": {
+    "on": "camp-box"
+   },
+   "goods": "kitchen",
+   "owner": "the salt-gatherers",
+   "amount": "some",
+   "why": "bread, a cup, a knife and what they threw dice for",
+   "items": [
+    "Skyrim.esm:01D4EC",
+    "Skyrim.esm:00000A",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0AEBF7"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "camp-chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "fills": "chest"
+   },
+   "owner": "the salt-gatherers",
+   "contents": "stock",
+   "lock": 2,
+   "why": "what they came down here for",
+   "pose": [
+    14.2,
+    11.8,
+    -2.035,
+    1.9416
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "shrine",
+   "made": "a table of sleepers and boiler plate for the fire dish, 2.3 by .95 m; the held offering stands are carved stone and new wood",
+   "role": "table",
+   "put": {
+    "fills": "shrine-top"
+   },
+   "fixed": "part of the building",
+   "why": "every guest of the yard has pressed clay on its edge"
+  },
+  {
+   "id": "offerings",
+   "role": "goods",
+   "put": {
+    "on": "shrine-top"
+   },
+   "goods": "offerings",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:08895A",
+    "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E4",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:01D4EC"
+   ],
+   "why": "iron from the first mine, a wreath, somebody's skull"
+  },
+  {
+   "id": "salts",
+   "role": "goods",
+   "put": {
+    "on": "salt-stone"
+   },
+   "goods": "offerings",
+   "owner": "the salt-gatherers",
+   "amount": "some",
+   "items": [
+    "Dragonborn.esm:01CD6D",
+    "Skyrim.esm:063B45",
+    "Journey to Baan Malur.esp:0A9185",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:063B46"
+   ],
+   "why": "coloured salts picked and left to dry"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

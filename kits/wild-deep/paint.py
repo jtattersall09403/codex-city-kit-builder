@@ -46,7 +46,7 @@ def burn():
 
 
 def silt():
-    return cliff.face(Face(scans=(("excavated_soil_wall", 1.), ("brown_mud", .5)), ramp=((.040, .026, .016), (.170, .115, .072), (.29, .215, .145)), contrast=.6, beds=17, bed=.75, bands=(((.31, .24, .155), .20), ((.085, .080, .070), .16), ((.22, .11, .05), .10)), runs=.25, run=(.07, .045, .028), shine=.42, metres=4., seed=181, depth=.8))
+    return cliff.face(Face(scans=(("excavated_soil_wall", 1.), ("brown_mud", .5)), ramp=((.040, .026, .016), (.170, .115, .072), (.29, .215, .145)), contrast=.7, beds=7, bed=.28, bands=(((.23, .165, .105), .22), ((.125, .092, .064), .18)), runs=.25, run=(.07, .045, .028), shine=.42, metres=4., seed=181, depth=.8))
 
 
 def flow():
@@ -97,7 +97,7 @@ def ash():
     s, _ = _cells(222, 900)
     L, H = scan("brown_mud_03")
     h = .022*ease(d, 0, .16)+.012*np.exp(-((d-.13)/.07)**2)*(own-.2)+.004*ease(s, 0, .2)+.004*H
-    c = mix(_srgb(30, 26, 24), mix(_srgb(74, 52, 42), _srgb(112, 66, 48), own[..., None]), ease(d, .0, .12)[..., None])*np.clip(L, .4, 1.6)[..., None]
+    c = mix(_srgb(30, 26, 24), mix(_srgb(64, 52, 45), _srgb(98, 68, 53), own[..., None]), ease(d, .0, .12)[..., None])*np.clip(L, .4, 1.6)[..., None]
     c = mix(c, _srgb(134, 126, 116), .5*ease(noise(223, 3, 30, 1.2), .5, 1.6)[..., None])
     return (*develop(c.astype("f4"), h.astype("f4"), np.full((N, N), .16, "f4"), 3., "stone", .7), 3.)
 
@@ -112,7 +112,7 @@ def vein():
     b = np.exp(-(s/.05)**1.4)*ease(open_, .45, .95)*.7
     f = np.clip(np.maximum(a, b), 0, 1)
     h = .05*ease(d, 0, .22)+.014*ease(s, 0, .2)+.010*H-.03*f
-    c = mix(_srgb(18, 15, 14), _srgb(64, 50, 43), ease(d, .05, .4)[..., None])*np.clip(L, .35, 1.7)[..., None]
+    c = mix(_srgb(24, 20, 18), _srgb(84, 66, 56), ease(d, .05, .4)[..., None])*np.clip(L, .35, 1.7)[..., None]
     near = np.exp(-(d/.16)**1.3)*open_
     c = mix(c, _srgb(112, 40, 22), .55*near[..., None])
     c, h, sh = develop(c.astype("f4"), h.astype("f4"), np.full((N, N), .3, "f4"), 3., "stone", .8)
@@ -131,7 +131,8 @@ def glass():
     thin = ease(noise(242, 2, 12, 1.4)-.3*b, .5, 1.7)[..., None]
     c = mix(_srgb(15, 14, 17), _srgb(92, 20, 16), .8*thin)*(1+.35*np.clip(b, -1, 2))[..., None]
     c = c+_srgb(70, 78, 84)*.35*ease(b, .8, 1.9)[..., None]
-    return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.80-.25*ease(-b, .3, 1.5), 0, 1).astype("f4"), 2.
+    g = (_srgb(150, 22, 12)*ease(noise(242, 2, 12, 1.4)+.35*b, .3, 2.6)[..., None]**1.6*.42).clip(0, 1)
+    return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.80-.25*ease(-b, .3, 1.5), 0, 1).astype("f4"), 2., None, g.astype("f4")
 
 
 # WilGrow, from the top, shares of its height: caps from above (two colours), gills, stems, shelf fungus, egg shell (alive), egg shell (dark), mould
@@ -170,7 +171,7 @@ def grow():
     r, v = row("egg")
     vein_ = np.exp(-(np.abs(noise(255, 3, 26, 1.1)[r])/.09)**1.3)
     c[r] = mix(_srgb(186, 190, 170), _srgb(226, 226, 208), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.4*vein_[..., None])
-    g[r] = (_srgb(90, 150, 255)*.55*ease(n3[r], -1, 1.4)[..., None]+_srgb(200, 225, 255)*vein_[..., None])*.85
+    g[r] = (_srgb(90, 150, 255)*.55*ease(n3[r], -1, 1.4)[..., None]+_srgb(200, 225, 255)*vein_[..., None]*1.2)*.42
     h[r] = .003*n2[r]-.004*vein_
     r, v = row("dead")
     c[r] = mix(_srgb(78, 80, 76), _srgb(128, 128, 116), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.55*np.exp(-(d[r]/.05)**2)[..., None])
@@ -213,7 +214,7 @@ def mould():
 
 def char():
     """Mine timber that has been through a fire and does not rot: black, checked in squares, brown where hands and boots go."""
-    c, h, s, m = wood.timber(wood.Wood(base=(46, 38, 33), grey=.0, smoke=.75, wear=.3, checks=1., knots=4., tool="adze", depth=1.2, seed=271), n=N)[:4]
+    c, h, s, m = wood.timber(wood.Wood(base=(78, 62, 50), grey=.05, smoke=.55, wear=.3, checks=1., knots=4., tool="adze", depth=1.2, seed=271), n=N)[:4]
     n = c.shape[0]
     across, along = np.abs(np.sin(np.mgrid[0:n, 0:n][0]/n*np.pi*64)), np.abs(np.sin(np.mgrid[0:n, 0:n][1]/n*np.pi*46+2.2*noise(272, 3, 40)[:n, :n]))
     k = (np.exp(-(along/.10)**1.5)*ease(noise(273, 2, 14)[:n, :n], -.5, .8)*.8+.35*np.exp(-(across/.10)**2))

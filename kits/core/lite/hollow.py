@@ -87,6 +87,18 @@ class Hollow:
         self.E = .05*noise(self.P, rock.seed+12, 1.3, 2)+min(.10, .12*rock.out)*(own-.4)                                                                             # the same for a floor: low steps
         self.F = np.full(own.shape, 9., 'f4'); self.up = np.full(own.shape, 9., 'f4')              # F < 0: air. up: metres over the floor that a place belongs to
 
+    def level(self, *spots):
+        """Where furniture will stand: (x, y, radius) of floor laid smooth. Say it before what is carved there."""
+        for x, y, r in spots: b = self._box((x-r, y-r, -99), (x+r, y+r, 99)); d = np.hypot(self.P[b][..., 0]-x, self.P[b][..., 1]-y)/r; self.E[b] = self.E[b]*ease(d, .8, 1.)
+        return self
+
+    def pad(self, x, y, r, z):
+        """A flat place on the floor under a point, for furniture: radius r, blended into what is round it. Said last, before the cut."""
+        i, j = (int(round((v-o)/self.h)) for v, o in zip((x, y), self.o)); c = self.F[i, j]; k = int((z-self.o[2])/self.h)
+        while k > 0 and c[k] < 0: k -= 1
+        z0 = self.o[2]+self.h*(k+c[k]/max(c[k]-c[k+1], 1e-3)); b = self._box((x-r, y-r, z0-1.1), (x+r, y+r, z0+1.6)); P = self.P[b]; w = (1-ease(np.hypot(P[..., 0]-x, P[..., 1]-y)/r, .72, 1.))*(1-ease(np.abs(P[..., 2]-z0-.2), .9, 1.3))
+        self.F[b] = (self.F[b]*(1-w)+(z0-P[..., 2])*w).astype('f4'); self.up[b] = np.where(w > .3, np.abs(P[..., 2]-z0), self.up[b]).astype('f4'); return self
+
     # ---- pieces of the grid
     def _box(self, lo, hi):
         i = [slice(max(0, int(math.floor((a-o)/self.h))), min(len(x), int(math.ceil((b-o)/self.h))+1)) for a, b, o, x in zip(lo, hi, self.o, self.ax)]; return tuple(i)
@@ -168,8 +180,8 @@ class Hollow:
         return self
 
     def spiral(self, at, r, z0, turns, rise, wide=1.8, start=0., way=1, **k):
-        """A ledge winding round a shaft's wall. r: how far its middle stands from the shaft's. Returns the points of its middle, for what stands on it."""
-        n = max(8, int(turns*20)); a = start+way*np.linspace(0, math.tau*turns, n); z = z0+rise*np.linspace(0, turns, n); r = np.broadcast_to(r, n) if np.isscalar(r) or len(np.shape(r)) else r; C = np.column_stack((at[0]+r*np.cos(a), at[1]+r*np.sin(a), z)); self.shelf(C, wide, **k); return C
+        """A ledge winding round a shaft's wall. r: how far its middle stands from the shaft's, one number or several from its foot to its head. Returns the points of its middle, for what stands on it."""
+        n = max(8, int(turns*20)); a = start+way*np.linspace(0, math.tau*turns, n); z = z0+rise*np.linspace(0, turns, n); r = np.broadcast_to(r, n) if np.isscalar(r) else np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(r)), r); C = np.column_stack((at[0]+r*np.cos(a), at[1]+r*np.sin(a), z)); self.shelf(C, wide, **k); return C
 
     def block(self, at, half, turn=0., tip=.1, seed=0):
         """A great fallen block, or a rock that stands in a pool."""
@@ -230,6 +242,10 @@ class Hollow:
         if not len(i) or z[i[0]] < self.o[2] or z[i[0]] > self.ax[2][-1]: return None
         i = i[0]; return float(z[i]+(z[i+1]-z[i])*f[i]/(f[i]-f[i+1]))
 
+    def hit(self, p, d, most=40.):
+        """Where a line from p along d first meets rock, or None."""
+        d = unit(d); t = np.arange(0, most, self.h*.5); Q = np.asarray(p, float)+d*t[:, None]; i = np.flatnonzero(self.at(Q) >= 0); return Q[i[0]] if len(i) else None
+
     def roof(self, p, most=40.): return self.drop(p, most, 1)
 
     def _drip(self, b, inside):
@@ -252,7 +268,7 @@ class Hollow:
         if (n_*np.stack([at(G[..., i], m) for i in range(3)], -1)).sum() > 0: T = T[:, ::-1]
         ok = np.ones(len(T), bool); hi = np.array([a[-1] for a in self.ax])-self.o
         m = V[T].mean(1)
-        for c, d, w, z in self.ports: q = m+self.o-c; ok &= ~((q[:, 0]*d[0]+q[:, 1]*d[1] > 0) & (np.abs(q[:, 0]*d[1]-q[:, 1]*d[0]) < w) & (np.abs(q[:, 2]-z/2) < z))
+        for c, d, w, z in self.ports: q = m+self.o-c; ok &= ~((q[:, 0]*d[0]+q[:, 1]*d[1] > 0) & (q[:, 0]*d[0]+q[:, 1]*d[1] < 2.2) & (np.abs(q[:, 0]*d[1]-q[:, 1]*d[0]) < w/2+.45) & (q[:, 2] > -.6) & (q[:, 2] < z+.35))
         if keep is not None: ok &= keep(m+self.o)
         V, T = fs.simplify(V.astype('f4'), T[ok].astype('i4'), target_count=int(tris), agg=agg); V = V.astype(float); n_ = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); g = np.linalg.norm(n_, axis=1) > 1e-6; T, n_ = T[g], n_[g]
         N = np.zeros_like(V); np.add.at(N, T.ravel(), np.repeat(n_, 3, 0)); N = unit(N); deep = np.zeros(len(V))
@@ -284,8 +300,8 @@ class Skin:
         if wet is not None: t = t*np.interp(self.V[:, 2]-wet, [-3., -.3, .05, .5, 1.1], [.75, .62, .40, .62, 1.])
         return t
 
-    def meshes(self, rock, floor=None, drip=None, colour=None, cell=22., tiles=4., pick=None, sharp=.70, level=.80, reach=.42, solid=True):
-        """{(i, j): Mesh}: the surface in models of `cell` metres. rock, floor, drip: materials; colour [n, 3] a corner, or None for its tone; pick(middle, normal, up) -> a material's name a face, '' for the usual one."""
+    def meshes(self, rock, floor=None, drip=None, colour=None, cell=22., tiles=4., pick=None, sharp=.70, level=.80, reach=.42, solid=True, rim=None):
+        """{(i, j): Mesh}: the surface in models of `cell` metres. rock, floor, drip: materials; colour [n, 3] a corner, or None for its tone; pick(middle, normal, up) -> a material's name a face, '' for the usual one. rim: {material: share}: how much of its colour, and so of its glow, is left where it meets another."""
         from . import cliff, mesh
         V, T = self.V, self.T; C = self.tone()[:, None]*np.ones(3) if colour is None else colour; n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); u = unit(n); m = V[T].mean(1); mat = np.full(len(T), rock, object); N = cliff.normals(V, T, sharp)[0]; up = self.up[T].mean(1)
         if floor: mat[(u[:, 2] > level) & (up < reach)] = floor
@@ -297,7 +313,9 @@ class Skin:
             for k in np.unique(mat[here]):
                 f = here & (mat == k); t = mesh.TILE.get(k, tiles); uv = np.empty((f.sum(), 3, 2)); Q, ax = P[f], axis[f]
                 for a, (x, y) in enumerate(((1, 2), (0, 2), (0, 1))): g = ax == a; uv[g] = np.stack([Q[g][..., x], Q[g][..., y]], -1)/t+a*.37
-                M.tris(k, Q, uv, np.clip(C, 0, 1)[T[f]], N[f])
+                c = np.clip(C, 0, 1)[T[f]]
+                if rim and k in rim: edge = np.zeros(len(V), bool); edge[T[mat != k].ravel()] = True; c = c*np.where(edge[T[f]], rim[k], 1.)[..., None]
+                M.tris(k, Q, uv, c, N[f])
             if solid: self.solid(M, here)
         return out
 

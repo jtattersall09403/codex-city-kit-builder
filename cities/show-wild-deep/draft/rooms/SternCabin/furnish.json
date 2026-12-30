@@ -1,0 +1,296 @@
+{
+ "room": "SternCabin",
+ "kind": "inn",
+ "about": "A captain's cabin, cut off with the stern it was in and hung on a cliff. Four windows look down the fall to the sea.",
+ "whose": "spray-folk",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the door"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the four windows and the seat under them"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "a ship's side: ribs and planks are its dressing"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "a ship's side, the bunks along it"
+  }
+ ],
+ "things": [
+  {
+   "id": "barrel",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "barrel-at"
+   },
+   "why": "kelp beer"
+  },
+  {
+   "id": "bunk-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bunk-1-at"
+   },
+   "user": "a guest",
+   "must": true,
+   "why": "the captain's side",
+   "pose": [
+    -1.45,
+    -2.5,
+    -0.005,
+    3.1416
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "chest-at"
+   },
+   "owner": "free",
+   "contents": "household",
+   "lock": 0,
+   "why": "for whoever pays for the night",
+   "pose": [
+    -1.35,
+    -4.05,
+    -0.005,
+    1.5708
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "bunk-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bunk-2-at"
+   },
+   "user": "a guest",
+   "must": true,
+   "why": "the mate's side",
+   "pose": [
+    -1.0,
+    -5.95,
+    -0.005,
+    3.1916
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-at"
+   },
+   "why": "sweet water",
+   "pose": [
+    -1.7,
+    -0.75,
+    -0.005,
+    5.7416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "crate-at"
+   },
+   "why": "stew-roots and dried kelp",
+   "pose": [
+    1.8,
+    -1.5,
+    -0.005,
+    4.7124
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "till",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "fills": "till-at"
+   },
+   "owner": "the landlady",
+   "contents": "stock",
+   "lock": 3,
+   "why": "the lodging's coin, chained to a rib",
+   "pose": [
+    1.45,
+    -3.7,
+    -0.005,
+    4.7124
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "board",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "board-at"
+   },
+   "user": "a guest",
+   "must": true,
+   "why": "by the windows, under the lamp",
+   "pose": [
+    1.05,
+    -5.4,
+    -0.005,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "rug-at"
+   },
+   "why": "sailcloth plaited with rope",
+   "pose": [
+    0.15,
+    -3.3,
+    -0.005,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "net-at"
+   },
+   "why": "somebody's, left for a debt",
+   "pose": [
+    1.0,
+    -7.3,
+    -0.005,
+    3.5416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "coil-at"
+   },
+   "why": "in case the cabin has to be lowered",
+   "pose": [
+    -0.75,
+    -7.2,
+    -0.005,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "board-a",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "board",
+    "side": "left"
+   },
+   "user": "a guest",
+   "why": "a place at the table",
+   "pose": [
+    1.05,
+    -4.618,
+    -0.005,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "board-b",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "board",
+    "side": "right"
+   },
+   "user": "the landlady",
+   "why": "a place at the table, facing the other: talk is with the hands",
+   "pose": [
+    1.05,
+    -6.182,
+    -0.005,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "board"
+   },
+   "goods": "kitchen",
+   "owner": "the landlady",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:102BD5",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:034C5E",
+    "Skyrim.esm:0EBA03"
+   ],
+   "why": "two bowls of stew and a beer"
+  },
+  {
+   "id": "sill",
+   "role": "goods",
+   "put": {
+    "on": "seat"
+   },
+   "goods": "household",
+   "owner": "the landlady",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0318EC",
+    "Skyrim.esm:01ACB9",
+    "_ResourcePack.esl:0000EC"
+   ],
+   "why": "an empty bottle, a shell and a book left by a guest"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

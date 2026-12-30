@@ -1,0 +1,615 @@
+{
+ "shell": "NestShaft",
+ "slot": "show-wild-deep/NestShaft",
+ "title": "The flute in the rock",
+ "turn": 0,
+ "about": "An old river's shaft from the foot of the cliff to its head. A ledge climbs round it nearly three times, past low rooms where hackwings nest among what they have stolen.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "feather",
+ "ambient": {
+  "up": [
+   0.07,
+   0.08,
+   0.084
+  ],
+  "down": [
+   0.04,
+   0.042,
+   0.036
+  ],
+  "sides": [
+   0.054,
+   0.062,
+   0.06
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "hackwings",
+  "for": "hackwings",
+  "holder": "hackwings",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "hackwings",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "silver, cloth and stones in the nests",
+    "at": [
+     "nest-top-1"
+    ]
+   },
+   {
+    "kind": "take",
+    "what": "shed hackwing hide on the lower ledge",
+    "at": [
+     "foot-stone"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "hackwings",
+ "arrival": [
+  -1.6,
+  -9.3,
+  0.05,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "shaft/foot",
+   "base": "ARGWilDarkFoot",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "feather/cleft",
+   "position": [
+    -1.6,
+    -11.3,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    -1.6,
+    -9.3,
+    0.05,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "out at the cliff's foot"
+  },
+  {
+   "slot": "shaft/head",
+   "base": "ARGWilDarkTop",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "feather/head",
+   "position": [
+    9.6,
+    12.3,
+    14.4,
+    0.0
+   ],
+   "arrival": [
+    9.4,
+    10.0,
+    14.4,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "out on the cliff's head"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -10.06,
+   -11.4,
+   -2.54
+  ],
+  "hi": [
+   11.69,
+   14.0,
+   21.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -10.06,
+    -11.4,
+    -2.54
+   ],
+   "hi": [
+    11.69,
+    14.0,
+    21.6
+   ],
+   "floor": 552.3,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "nest-top-1",
+   "role": "top",
+   "position": [
+    -3.204,
+    7.002,
+    4.008,
+    2.0
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "nest-top-2",
+   "role": "top",
+   "position": [
+    2.184,
+    -7.384,
+    7.457,
+    5.0
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "nest-top-3",
+   "role": "top",
+   "position": [
+    6.355,
+    4.348,
+    9.453,
+    0.6
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "nest-top-4",
+   "role": "top",
+   "position": [
+    -6.815,
+    -3.363,
+    11.586,
+    3.6
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "foot-stone",
+   "role": "top",
+   "position": [
+    -4.4,
+    -4.0,
+    0.513,
+    0.7
+   ],
+   "extent": [
+    1.2,
+    0.9,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [
+  {
+   "id": "NestShaft-fern-0",
+   "kind": "fern",
+   "at": [
+    -4.4,
+    4.2,
+    0.15
+   ],
+   "tall": 0.8,
+   "wide": 0.72,
+   "turn": 0.0
+  },
+  {
+   "id": "NestShaft-fern-1",
+   "kind": "fern",
+   "at": [
+    4.9,
+    -3.8,
+    3.59
+   ],
+   "tall": 0.8,
+   "wide": 0.72,
+   "turn": 2.4
+  },
+  {
+   "id": "NestShaft-fern-2",
+   "kind": "fern",
+   "at": [
+    5.2,
+    3.2,
+    2.868
+   ],
+   "tall": 0.8,
+   "wide": 0.72,
+   "turn": 4.8
+  }
+ ],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "sky",
+   "at": [
+    0.0,
+    0.0,
+    18.4
+   ],
+   "radius": 22.0,
+   "strength": 8.0,
+   "colour": [
+    0.9,
+    0.96,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the open sky at the head of the shaft"
+  },
+  {
+   "kind": "daylight",
+   "id": "sky-low",
+   "at": [
+    0.2,
+    0.0,
+    7.4
+   ],
+   "radius": 10.0,
+   "strength": 1.6,
+   "colour": [
+    0.78,
+    0.88,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the day that reaches the pool"
+  },
+  {
+   "kind": "glow",
+   "id": "hole-1",
+   "at": [
+    -3.08,
+    6.73,
+    5.4
+   ],
+   "radius": 4.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.82,
+    0.56
+   ],
+   "shadow": false,
+   "fixture": "evening light through the nest's hole in the cliff"
+  },
+  {
+   "kind": "glow",
+   "id": "hole-2",
+   "at": [
+    6.11,
+    4.18,
+    10.8
+   ],
+   "radius": 4.0,
+   "strength": 1.0,
+   "colour": [
+    1.0,
+    0.82,
+    0.56
+   ],
+   "shadow": false,
+   "fixture": "evening light through the nest's hole in the cliff"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "water": [
+  {
+   "id": "pool",
+   "level": -0.25,
+   "outline": [
+    [
+     -4.4,
+     -3.8
+    ],
+    [
+     5.6,
+     -3.8
+    ],
+    [
+     5.6,
+     5.4
+    ],
+    [
+     -4.4,
+     5.4
+    ]
+   ],
+   "what": "rain and an old spring, green, over a man's head in the middle",
+   "tint": [
+    0.16,
+    0.34,
+    0.22,
+    1
+   ]
+  }
+ ],
+ "falls": [],
+ "views": {
+  "from the foot": [
+   [
+    0.6,
+    -4.9,
+    1.9
+   ],
+   [
+    -0.6,
+    3.4,
+    9.5
+   ],
+   14
+  ],
+  "from the second turn": [
+   [
+    -5.2,
+    -2.6,
+    9.6
+   ],
+   [
+    4.6,
+    3.4,
+    6.2
+   ],
+   15
+  ],
+  "at a nest": [
+   [
+    0.0,
+    5.8,
+    5.9
+   ],
+   [
+    -3.4,
+    7.4,
+    4.5
+   ],
+   16
+  ],
+  "looking down": [
+   [
+    4.9,
+    2.0,
+    16.1
+   ],
+   [
+    -1.4,
+    0.2,
+    0.0
+   ],
+   14
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/NestShaft/0",
+   "mesh": "ARGWilShaftRockA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/1",
+   "mesh": "ARGWilShaftStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/2",
+   "mesh": "ARGWilNestWide",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.2043,
+    7.0016,
+    3.9555
+   ],
+   "yaw": 2.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/3",
+   "mesh": "ARGWilNestSmall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.1842,
+    -7.3837,
+    7.4047
+   ],
+   "yaw": 5.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/4",
+   "mesh": "ARGWilNestWide",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.3551,
+    4.3477,
+    9.4016
+   ],
+   "yaw": 0.6,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/5",
+   "mesh": "ARGWilNestSmall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.8154,
+    -3.3632,
+    11.5338
+   ],
+   "yaw": 3.6,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/6",
+   "mesh": "ARGWilNestSmall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.5264,
+    -2.3365,
+    12.2824
+   ],
+   "yaw": -0.4,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/7",
+   "mesh": "ARGWilNestSmall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.7287,
+    1.4116,
+    14.76
+   ],
+   "yaw": 2.9,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/8",
+   "mesh": "ARGWilShaftGreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/9",
+   "mesh": "ARGWilShaftRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/10",
+   "mesh": "ARGWilDarkFoot",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -1.6,
+    -11.3,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/11",
+   "mesh": "ARGWilDarkTop",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    9.6,
+    12.3,
+    14.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  }
+ ],
+ "cost": {
+  "triangles": 34981,
+  "draws": 20,
+  "placed": 12,
+  "models": 8,
+  "solids": 1259
+ }
+}

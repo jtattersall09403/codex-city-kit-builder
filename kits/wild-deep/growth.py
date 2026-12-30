@@ -230,8 +230,9 @@ def egg(M, at, h, R, lit=True, sides=12, tip=.25):
     t = unit(np.array([math.cos(a)*tip, math.sin(a)*tip, 1.]))
     x = unit(np.cross(t, (0, 1., .1)))
     y = np.cross(t, x)
-    k = np.linspace(0, 1, 8)
-    rad = np.sin(np.pi*k)**.62*(1.12-.34*k)*.36*h
+    k = np.linspace(0, 1, 9)
+    k = .5-.5*np.cos(np.pi*k)
+    rad = np.sqrt(np.clip(1-(2*k-1)**2, 0, 1))*(1.10-.26*k)*.37*h
     A = np.linspace(0, math.tau, sides+1)
     G = np.array([[np.asarray(at, float)+t*(q-.10)*h+(x*math.cos(b)+y*math.sin(b))*max(r, 1e-3) for b in A] for q, r in zip(k, rad)])
     UV = np.array([[(u+b/math.tau*2.*round(max(h, .5)*2)/2, 1-(v0+(v1-v0)*(1-q))) for b in A] for q in k])
@@ -347,13 +348,20 @@ def crystals(M, H, at, R, col=(.35, .6, 1.), n=9, tall=(.25, 1.3), spread=.7, ou
         blade(M, H.snap(p+s*q, -.04), o+s*(.15+.8*i/n)*R.uniform(.6, 1.2), L, .05+.11*L, R, np.asarray(col)*R.uniform(.75, 1.15), 6 if L > .5 else 5)
 
 
-def crust(M, V, R, col, n=160, size=(.05, .28), where=None):
-    """Small crystal in a crust over rock: single points standing off its faces. where(points) picks the ground."""
+def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=10, wide=.75):
+    """Small crystal in a crust over rock, in `beds` patches that thin out at their edges: points standing off its faces. where(points) picks the ground."""
     k = np.flatnonzero(where(V.V) if where else np.ones(len(V.V), bool))
-    for i in (R.choices(list(k), k=n) if len(k) else ()):
-        L = size[0]+(size[1]-size[0])*R.random()**2
-        p = V.V[i]+np.array([R.uniform(-.25, .25) for _ in range(3)])*(1-np.abs(V.N[i]))
-        blade(M, V.H.snap(p, -.02), V.N[i]+np.array([R.uniform(-.5, .5) for _ in range(3)]), L, .02+.17*L, R, np.asarray(col)*R.uniform(.7, 1.2), 5)
+    for b in (R.choices(list(k), k=beds) if len(k) else ()):
+        c, o = V.V[b], V.N[b]
+        x = unit(np.cross(o, (.3, .2, .93)))
+        y = np.cross(o, x)
+        for i in range(n//beds):
+            q, a = wide*math.sqrt((i+.5)*beds/n), i*2.4+R.uniform(-.3, .3)
+            p = V.H.snap(c+x*q*math.cos(a)+y*q*math.sin(a), -.02)
+            if np.linalg.norm(p-c) > wide*1.5:
+                continue
+            L = size[0]+(size[1]-size[0])*(1-q/wide)*R.uniform(.4, 1.1)
+            blade(M, p, V.H.out_(p)+np.array([R.uniform(-.5, .5) for _ in range(3)]), L, .02+.17*L, R, np.asarray(col)*R.uniform(.7, 1.2), 5)
 
 
 # ---------------------------------------------------------------- bodies, nests, skins

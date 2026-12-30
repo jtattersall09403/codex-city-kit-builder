@@ -1,0 +1,483 @@
+{
+ "room": "ClamHouse",
+ "kind": "home",
+ "about": "The front half is a giant clam, the back is cut in the rock. She draws the shoals from memory inside shells and teaches the way through them.",
+ "whose": "spray-folk",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "A-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "it is open to the rock behind"
+  },
+  {
+   "id": "A-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the door and the panes"
+  },
+  {
+   "id": "A-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the great chart shell"
+  },
+  {
+   "id": "A-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the hearth"
+  },
+  {
+   "id": "B-n",
+   "at": "zone:B",
+   "wall": "n",
+   "why": "the ledge cut in the rock"
+  },
+  {
+   "id": "B-e",
+   "at": "zone:B",
+   "wall": "e",
+   "why": "bare rock over the bed"
+  },
+  {
+   "id": "B-s",
+   "at": "zone:B",
+   "wall": "s",
+   "why": "open to the front"
+  },
+  {
+   "id": "B-w",
+   "at": "zone:B",
+   "wall": "w",
+   "why": "her kin's shells hang before it"
+  }
+ ],
+ "things": [
+  {
+   "id": "desk",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "fills": "desk-at"
+   },
+   "user": "the pilot-elder",
+   "must": true,
+   "why": "by the panes, where the sea can be seen from the seat",
+   "pose": [
+    1.2,
+    -4.55,
+    -0.005,
+    3.4616
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "board",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "board-at"
+   },
+   "user": "the pilot-elder",
+   "must": true,
+   "why": "for one, or for two who sit close",
+   "pose": [
+    2.15,
+    -0.95,
+    -0.005,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "net-at"
+   },
+   "why": "she still mends for the divers",
+   "pose": [
+    -2.35,
+    -3.7,
+    -0.005,
+    4.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "coil-at"
+   },
+   "why": "a line for the ladder",
+   "pose": [
+    -2.0,
+    -4.5,
+    -0.005,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "fills": "mat-at"
+   },
+   "why": "wet feet stop here",
+   "pose": [
+    -0.5,
+    -4.0,
+    -0.005,
+    3.2416
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-at"
+   },
+   "why": "sweet water from over the fall",
+   "pose": [
+    -2.35,
+    -2.3,
+    -0.005,
+    1.7416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "bed",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-at"
+   },
+   "user": "the pilot-elder",
+   "must": true,
+   "why": "in the rock, where the fall is only a hum",
+   "pose": [
+    1.35,
+    2.55,
+    0.0,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "rug-at"
+   },
+   "why": "woven of kelp cord",
+   "pose": [
+    0.45,
+    2.4,
+    0.0,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "fills": "chest-at"
+   },
+   "owner": "the pilot-elder",
+   "contents": "household",
+   "lock": 2,
+   "why": "clothes, the boat's coin and a tome of her own",
+   "pose": [
+    -1.55,
+    0.95,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "basket",
+   "piece": "small lidded basket",
+   "role": "container",
+   "put": {
+    "fills": "basket-at"
+   },
+   "owner": "the pilot-elder",
+   "contents": "household",
+   "lock": 0,
+   "why": "needles, pearls to be drilled",
+   "pose": [
+    1.7,
+    1.1,
+    0.0,
+    5.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D1"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "jars-at"
+   },
+   "why": "potions for divers, stoppered with wax",
+   "pose": [
+    1.95,
+    0.6,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "lamp",
+   "piece": "lamp stand",
+   "role": "light",
+   "put": {
+    "fills": "lamp-at"
+   },
+   "why": "by the ledge, for reading shells",
+   "pose": [
+    0.75,
+    4.3,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D0"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "crate-at"
+   },
+   "why": "off the last wreck",
+   "pose": [
+    0.9,
+    -0.4,
+    -0.005,
+    3.4416
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "stool-at"
+   },
+   "user": "the pilot-elder",
+   "why": "before the hearth",
+   "pose": [
+    -0.95,
+    -1.1,
+    -0.005,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "mug",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "mug-at"
+   },
+   "why": "lamp oil",
+   "pose": [
+    -0.2,
+    3.9,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "fish-at"
+   },
+   "why": "salt fish",
+   "pose": [
+    -0.95,
+    2.8,
+    0.0,
+    2.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "desk-seat",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front"
+   },
+   "user": "a pilot's pupil",
+   "why": "whoever is learning the shoals sits here",
+   "pose": [
+    0.985,
+    -3.903,
+    -0.005,
+    3.4616
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "board-a",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "board",
+    "side": "front"
+   },
+   "user": "the pilot-elder",
+   "why": "she eats looking at the great chart",
+   "pose": [
+    1.468,
+    -0.95,
+    -0.005,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "desk-top",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "papers",
+   "owner": "the pilot-elder",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:0F26BF",
+    "King of the Murkmire.esp:0F26C3",
+    "Skyrim.esm:033760",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:04C3C6"
+   ],
+   "why": "two charts, a shell and a stick of charcoal"
+  },
+  {
+   "id": "ledge-top",
+   "role": "goods",
+   "put": {
+    "on": "ledge"
+   },
+   "goods": "household",
+   "owner": "the pilot-elder",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:19DFC9",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:0B9BE0",
+    "ArgonianLakeHouse.esl:000009"
+   ],
+   "why": "what her mother left: a flute, a turtle and a candle to them"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "board"
+   },
+   "goods": "kitchen",
+   "owner": "the pilot-elder",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0EBA03",
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "Skyrim.esm:0B91D7"
+   ],
+   "why": "clams, a fish and a mouthful of brandy"
+  },
+  {
+   "id": "pail",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "fills": "pail-at"
+   },
+   "why": "kelp for the pot",
+   "pose": [
+    -1.6,
+    -3.1,
+    -0.005,
+    3.5416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "spool",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "spool-at"
+   },
+   "why": "wax and stoppers",
+   "pose": [
+    1.9,
+    -2.15,
+    -0.005,
+    4.5416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "tub",
+   "piece": "small firewood stack",
+   "role": "store",
+   "put": {
+    "fills": "tub-at"
+   },
+   "why": "driftwood, dry",
+   "pose": [
+    -1.3,
+    1.85,
+    0.0,
+    4.7416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C5"
+  },
+  {
+   "id": "lid",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "lid-at"
+   },
+   "why": "shells still to be scratched",
+   "pose": [
+    -0.1,
+    -1.9,
+    -0.005,
+    3.5416
+   ],
+   "form": "ware:DeepBasket"
+  }
+ ]
+}

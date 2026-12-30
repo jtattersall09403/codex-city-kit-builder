@@ -37,7 +37,7 @@ def stage(s):
                 p.inputs["Emission Strength"].default_value = LOOKS[k].get("glow", 1.)*(1. if s.inside else 1.4)
             return m
     dusk = s.hour in ("dusk", "night")
-    st = S(skins(), CUT, MAPS, sun=s.extra.get("sun", (38, 205) if not dusk else (7, 265)), sky=1. if not dusk else .35)
+    st = S(skins(), CUT, MAPS, sun=s.extra.get("sun", (38, 205) if not dusk else (9, 240)), sky=1. if not dusk else .35, both=("WilHide", "WilGrow"))
     w = st.s.world.node_tree
     if s.inside:
         for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
@@ -55,7 +55,7 @@ def stage(s):
     elif dusk:
         for o in bpy.data.objects:
             if o.type == "LIGHT":
-                o.data.energy, o.data.color = 1.1, (1., .55, .30)
+                o.data.energy, o.data.color = 2.6, (1., .58, .34)
     haze = s.extra.get("haze", .010 if s.inside else 0.)
     if haze:
         v = w.nodes.new("ShaderNodeVolumeScatter")
@@ -83,7 +83,7 @@ def lamps(st, s):
     from lite import fire
     rows = [(f["at"], f["colour"], 26.*f["strength"]*(f["radius"]/4)**1.5*f.get("power", 1.), f["shadow"]) for f in s.lights]
     for f in fire.lights(s.fires, outside=not s.inside):
-        rows.append((f["at"], f.get("colour", (1., .6, .3)), 30.*(f.get("radius", 4.)/4)**1.5, True))
+        rows.append((f["at"], f.get("colour", (1., .6, .3)), 55.*(f.get("radius", 4.)/4)**1.5, True))
     for at, c, e, shadow in rows:
         L = bpy.data.lights.new("lamp", "POINT")
         L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, c, .18, shadow
@@ -117,8 +117,9 @@ def water(st, s):
             l.new(a, c)
 
     def foam(n, l, o):
-        t, d, x, z, m, c = [n.new("ShaderNode"+k) for k in ("BsdfTransparent", "BsdfTranslucent", "MixShader", "TexNoise", "Mapping", "TexCoord")]
-        d.inputs[0].default_value = (.86, .93, .95, 1)
+        t, d, x, z, m, c = [n.new("ShaderNode"+k) for k in ("BsdfTransparent", "Emission", "MixShader", "TexNoise", "Mapping", "TexCoord")]
+        d.inputs[0].default_value = (1., 1., 1., 1)
+        d.inputs[1].default_value = .55 if not s.inside else .16
         m.inputs["Scale"].default_value = (5., 5., .35)
         z.inputs["Detail"].default_value = 6.
         r = n.new("ShaderNodeMapRange")
