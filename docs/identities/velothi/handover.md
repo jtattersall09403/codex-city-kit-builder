@@ -115,3 +115,7 @@ Three pass. The last full five-scene build measured 542 models, 112 far models, 
 BarredHall is equal from the eight sea views, the hall approach and all seven shoal cameras. The sagging lip and streaks are cut into the inner stone. The jagged end of the aperture now looks into rock and the mineral colonies curl under the shelf. After the trial draw the hanging tips gained tiny end caps and an unrolled mapping. The full draft includes these.
 
 Return to the Dralas approach. The last exterior score predates the change of the four pale ropes back onto the common timber sheet. Draw again before the next cure. Watch the sharp wedges at the foot of the ash fall, the dark upper roots and the separate family heaps on the lip. Do not repeat the west-facing doorway experiment. Keep the east entry. No revised export until the other studies pass.
+
+## Checkpoint requested at 22:23 UTC
+
+The current Ash Street source and cities/show-velothi/progress/pairs/ash-street.jpg are ahead of the five-scene draft above. The right half shows the new isolated build. Its detail cameras are still drawing. The scores in the table remain the last independent readings. The 119 tests and cost numbers above describe the previous full build. Reread this exterior, rebuild all five from source and repeat the checks. The old export is unchanged.

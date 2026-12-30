@@ -8,7 +8,7 @@ from lite import cliff
 from sheets.cliff import COVER, ROWS
 
 
-def _limb(m, rng, nodes, sides=7, steps=3):
+def _limb(m, rng, nodes, sides=7, steps=3, *, exposed=False):
     """Nodes include the radius at a throat or a swollen fork. Ends are buried."""
     spline = curve(nodes, steps)
     path, radii = spline[:, :3], np.maximum(.0025, spline[:, 3])
@@ -36,7 +36,12 @@ def _limb(m, rng, nodes, sides=7, steps=3):
     scale = (1+.095*ridge+.06*np.sin(length*7+phase))
     p += normals*((scale-1)*thick)[..., None]
     tone = .83+.18*z+.13*ridge+.041*np.cos(6*length+phase)
-    m.tris(DARK.mat, p, uv, tone[..., None]*[.86, .98, .8], normals)
+    tint = tone[..., None]*[.86, .98, .8]
+    if exposed:
+        # Dry, worn crests on the open drum. Keep colour in the furrows.
+        wear = .5+.5*ridge
+        tint *= (1.13+.47*wear[..., None])*[1., 1.08, 1.21]
+    m.tris(DARK.mat, p, uv, tint, normals)
 
 
 def crown(r=7., h=6., crack=0., seed=1):
@@ -47,40 +52,29 @@ def crown(r=7., h=6., crack=0., seed=1):
     # enter different joints along the split, clear of the neighbouring door.
     def root(nodes, sides=7, steps=3):
         A = np.array(nodes)*[r/7, r/7, h/6, min(r/7, h/6)]
-        _limb(m, rng, A, sides, steps)
+        _limb(m, rng, A, sides, steps, exposed=True)
 
-    root([(.72,.86,5.12,.14), (1., .58, 5.55, .32), (1.58, .28, 6.09, .28), (2.5, -.18, 5.98, .23),
-          (3.48, .09, 5.47, .29), (4.52, .42, 5.12, .24), (5.37, .08, 4.74, .31),
-          (5.94, -.62, 4.37, .18), (6.43, -.84, 3.79, .22), (6.55, -.35, 3.15, .14),
-          (6.83, -.2, 2.19, .12), (7.24, -.08, 1.3, .17), (7.39, -.24, .73, .12),
-          (7.22, -.18, .12, .082), (6.77, -.24, -.4, .07), (5.78, -.27, -.65, .035)], 10)
-    root([(3.48, .09, 5.47, .17), (3.8, -.28, 5.63, .14), (4.32, -.45, 5.12, .09),
-          (4.8, -.12, 4.83, .11), (5.37, .08, 4.74, .125)])
-    root([(5.37, .08, 4.74, .19), (5.95, .36, 4.27, .16), (6.48, .87, 3.76, .115),
-          (6.79, .73, 3.22, .145), (6.93, .6, 2.52, .08), (6.55, .85, 2.09, .04)])
-    root([(5.94, -.62, 4.37, .135), (6.04, -1.17, 4.4, .12), (6.24, -1.62, 3.85, .105),
-          (6.66, -1.34, 3.46, .08), (6.52, -.8, 2.82, .045)])
-    root([(6.43, -.84, 3.79, .15), (6.78, -.92, 3.39, .095), (6.89, -.7, 2.84, .082),
-          (7.02, -.86, 2.24, .065), (6.8, -.79, 1.77, .035)])
-    root([(7.24, -.08, 1.3, .12), (7.39, .065, 1.05, .082), (7.37, .07, .39, .075),
-          (6.94, .035, -.23, .057), (5.77, -.03, -.65, .026)])
-    # Fine forks sink into the dark recess behind the break.
-    for x, y, z, width in [(2.5, -.18, 5.98, .32), (4.52, .42, 5.12, .56),
-                            (5.37, .08, 4.74, .64), (6.55, -.35, 3.15, .42)]:
-        for sign in (-1, 1):
-            v = sign*rng.uniform(.18, .42)
-            root([(x, y, z, .082), (x+width*.6, y+v, z-.33, .058),
-                  (x+width, y+v*.5, z-.83, .043), (x-.95, y+v, z-1.58, .018)], 5, 2)
-    # Lateral toes clasp the ledge on either side of the slot. Sink the
-    # narrow ends back through the shell, well past the exposed return.
-    for x,y,z in ((5.37,.08,4.74),(6.43,-.84,3.79),(6.55,-.35,3.15),
-                  (6.83,-.2,2.19),(7.24,-.08,1.3)):
-        for sign in (-1,1):
-            u=x+.31
-            v=sign*rng.uniform(1.04,1.58)
-            root([(x,y,z,.077),(u,y+.34*sign,z-.16,.066),
-                  (u+.17,v*.64,z-.31,.042),(u+.12,v,z-.57,.032),
-                  (x-.11,v+.14*sign,z-.65,.019),(x-.68,v,z-.83,.0035)],5,3)
+    root([(.72,.86,5.12,.07), (1.,.58,5.55,.25), (1.58,.28,6.09,.24),
+          (2.5,-.18,5.98,.21), (3.48,.09,5.47,.29), (4.52,.42,5.12,.22),
+          (5.37,.08,4.74,.27), (5.94,-.62,4.37,.17), (6.43,-.84,3.79,.18),
+          (6.55,-.57,3.15,.12), (6.83,-.68,2.19,.086), (7.24,-.87,1.3,.07),
+          (7.32,-1.17,.79,.037), (6.94,-1.41,.66,.008)], 10, 4)
+    root([(3.48,.09,5.47,.13), (3.8,-.28,5.63,.12), (4.32,-.45,5.12,.07),
+          (4.8,-.12,4.83,.08), (5.37,.08,4.74,.095)])
+    root([(5.37,.08,4.74,.15), (5.95,.36,4.27,.15), (6.48,.87,3.76,.11),
+          (6.79,.73,3.22,.092), (6.93,.86,2.52,.047), (6.55,1.15,2.09,.006)])
+    root([(5.94,-.62,4.37,.11), (6.04,-1.17,4.4,.092), (6.24,-1.62,3.85,.074),
+          (6.66,-1.34,3.46,.042), (6.52,-1.17,2.82,.009)])
+    # The smaller forks turn away from the slot into alternating beds.
+    for x,y,z,reach,step,drop in ((2.5,-.18,5.98,.32,-.54,.69),
+                                  (4.52,.42,5.12,.71,.77,.49),
+                                  (5.95,.36,4.27,.5,.81,.67),
+                                  (6.55,-.57,3.15,.51,-.96,.89),
+                                  (6.83,-.68,2.19,.27,-.65,.44)):
+        v=step*rng.uniform(.84,1.08)
+        root([(x,y,z,.063),(x+reach*.62,y+v*.18,z-drop*.28,.054),
+              (x+reach,y+v*.56,z-drop*.44,.037),(x+reach-.05,y+v,z-drop,.018),
+              (x+reach-.54,y+v*1.21,z-drop-.19,.004)],6,3)
     # The loose moss takes the wet sides of the ledges adjoining the roots.
     from vs_green import fringe
     for i,(x,y,z) in enumerate(((5.94,-1.39,3.81),(6.65,1.02,2.55),(6.94,-.87,1.15))):
@@ -190,33 +184,29 @@ def curtain(r=7., h=6., seed=14):
     """The split feeds a fan of long roots over the lintel and around the foot of the shell."""
     m=Mesh()
     rng=np.random.default_rng(seed)
-    leader=np.array([(3.4,.1,5.51,.24),(5.63,-.02,4.89,.37),(6.42,-.53,4.19,.33),
-        (7.14,-.72,3.42,.28),(7.35,-.38,2.75,.33),(7.41,-.69,2.01,.24),
-        (7.53,-1.2,1.4,.21),(7.37,-1.91,1.18,.20),(7.11,-2.53,.81,.18),
-        (6.81,-3.49,.35,.14),(6.2,-4.1,-.11,.13),(5.53,-4.63,-.53,.08)])
-    for i in range(7):
-        path=leader.copy()
-        if i:
-            t=np.linspace(0,7,len(path))
-            path[:,0]+=.17*np.cos(t*1.94+i)+.14
-            path[:,1]+=.28*np.sin(t*1.74+i)+(.16 if i%2 else -.13)
-            path[:,2]+=.21*np.cos(t*2.6+i)
-            path[:,3]*=rng.uniform(.18,.47)
-        # All seven origins enter the deep bed of the previous step.
-        path=np.vstack([[2.76,.81,4.97,.028],path])
-        _limb(m,rng,path*[r/7,r/7,h/6,min(r/7,h/6)],7,3)
-    for i in range(11):
-        a=rng.uniform(.13,.43)
-        z=rng.uniform(.46,1.43)
-        path=np.array([(7.18,-.42,3.33,.11),(7.41,-a,2.28,.086),
-                       (7.44+a,-.38+i*.045,z,.063),(7.72,-a,z-.53,.044),
-                       (7.63,-a-.03,-.43,.027),(7.31,-a,-1.13,.018)])
-        _limb(m,rng,path*[r/7,r/7,h/6,1],5,2)
-    # Sunburn along the exposed ropes. Keep the same beam sheet as
-    # the shaded roots and let the grain follow the original turn.
-    for i in (0,2,4,6):
-        p,uv,c,n=m.parts[DARK.mat][i]
-        m.parts[DARK.mat][i]=(p,uv,c*[1.37,1.63,1.74],n)
+    scale=[r/7,r/7,h/6,min(r/7,h/6)]
+    def root(nodes, sides=7, steps=3):
+        _limb(m,rng,np.array(nodes)*scale,sides,steps,exposed=True)
+
+    # Start within the crown. Halfway down the cleft the weight shifts
+    # onto the lintel, then the root curls under the projecting course.
+    root([(3.48,.09,5.47,.125),(4.58,.19,5.03,.21),(5.63,-.02,4.89,.258),
+          (6.42,-.53,4.19,.18),(7.01,-.66,3.42,.195),(7.19,-.46,2.75,.226),
+          (7.34,-.81,2.08,.176),(7.51,-1.2,1.4,.159),(7.37,-1.91,1.18,.17),
+          (7.11,-2.53,.81,.123),(6.81,-3.49,.35,.089),(6.2,-4.1,-.11,.045),
+          (5.53,-4.63,-.53,.009)],12,4)
+    root([(7.19,-.46,2.75,.115),(7.25,-.93,2.36,.111),(7.16,-1.48,2.19,.102),
+          (7.18,-1.89,1.75,.076),(7.37,-1.91,1.18,.093),
+          (7.12,-2.55,1.04,.052),(6.78,-2.98,1.11,.029),(6.31,-3.18,.79,.006)])
+    root([(7.37,-1.91,1.18,.095),(7.45,-2.31,.91,.082),(7.34,-2.74,.85,.068),
+          (7.09,-3.18,.54,.041),(6.98,-3.24,.09,.023),(6.35,-3.36,-.14,.005)])
+    # Separate toes run into the ash at different heights.
+    for x,y,z,d,bed in ((7.01,-.66,3.42,.27,1.95),(7.19,-.46,2.75,-.04,1.19),
+                        (7.34,-.81,2.08,.17,.61),(7.51,-1.2,1.4,.06,.27)):
+        bend=rng.uniform(.12,.26)
+        root([(x,y,z,.072),(x+.18,y+d*.65,.74*z+.26*bed,.058),
+              (x+.19+bend,y+d,.45*z+.55*bed,.039),
+              (x+.27,y+d-bend,bed,.021),(6.82,y+d-bend,bed-.33,.004)],6)
     return m
 
 
@@ -244,78 +234,77 @@ def feeders(seed=15):
     return m
 
 
+# Landmarks shared by the secondary fork and the toes that grip the headers.
+_JAMB = np.array([(5.37,.08,4.74,.082),(5.95,.36,4.27,.119),
+                  (6.67,.48,3.89,.154),(7.12,.72,3.24,.132),
+                  (7.38,.58,2.78,.118),(7.49,.73,2.17,.096),
+                  (7.62,.52,1.58,.117),(7.53,.78,.94,.087),
+                  (7.59,.65,.38,.082),(7.74,.49,-.41,.068),
+                  (7.98,.38,-.98,.08),(7.85,.47,-1.62,.056),
+                  (7.91,.33,-2.34,.044),(7.93,.24,-3.08,.036),
+                  (8.14,.09,-3.46,.019),(7.56,-.07,-3.72,.004)])
+
+
 def fork(seed=17):
     """A secondary buttress winding down the dry jamb. Set on the split drum's datum."""
     m=Mesh()
     rng=np.random.default_rng(seed)
-    path=np.array([(5.91,-.92,3.83,.08),(6.58,-.42,3.85,.23),(7.35,-.25,3.24,.22),
-                   (7.67,.16,2.78,.169),(7.58,.43,2.17,.123),
-                   (7.79,.27,1.58,.153),(7.77,.43,.94,.128),
-                   (7.84,.27,.38,.111),(7.89,.25,-.41,.099),
-                   (7.98,.15,-.98,.131),(7.85,.38,-1.62,.087),
-                   (7.91,.33,-2.34,.063),(7.93,.24,-3.08,.046),
-                   (8.43,.09,-3.79,.039),(8.74,.29,-4.17,.018)])
-    _limb(m,rng,path,10,5)
-    for i in range(11):
-        start=1+i%6
-        end=10+i%5
-        strand=path[start:end+1].copy()
-        t=np.arange(len(strand))
-        r=strand[:,3].copy()
-        a=1.8*t+i*2.4
-        strand[:,0]+=r*np.cos(a)
-        strand[:,1]+=r*np.sin(a)+.14*np.sin(t*.81)*np.sin(i)
-        strand[:,3]*=rng.uniform(.16,.39)
-        strand[0]=path[start]*[1,1,1,.28]
-        strand[-1,0]-=.49
-        strand[-1,3]=.004
-        strand=np.vstack([strand,strand[-1]+[-.64,.048,-.13,0.]])
-        _limb(m,rng,strand,5,3)
+    _limb(m,rng,_JAMB,10,4,exposed=True)
+    # Short runners peel off at successive knuckles and seek the inside
+    # arris. Let the parent show through between them.
+    for start,end,side in ((2,5,1),(4,7,-1),(7,10,1),(10,13,-1)):
+        strand=_JAMB[start:end+1].copy()
+        t=np.linspace(0.,1.,len(strand))
+        strand[:,0]+=.125*np.sin(t*3.8)
+        strand[:,1]+=side*rng.uniform(.14,.29)*np.sin(t*2.6)
+        strand[:,3]*=.46-.27*t
+        strand=np.vstack([strand,[*(strand[-1,:3]+[-.59,-.12,-.16]),.004]])
+        _limb(m,rng,strand,6,3,exposed=True)
     return m
 
 
+def _fragment(m, at, size, R, **opts):
+    """The cleft exposes the underside of every levering stone."""
+    from vs_stock import block, FLOOR
+    start=len(m.parts.get(FLOOR,()))
+    block(m,at,size,R,mat=FLOOR,solid=False,**opts)
+    corners=[face[0][0,0] for face in m.parts[FLOOR][start:start+4]]
+    m.quad(FLOOR,*corners[::-1],None,.64)
+
+
 def wedges(seed=9):
-    """A set of fine toes levering stones out of the split above the ship."""
-    from vs_stock import block, FLOOR, rand
+    """Fine toes levering stones out of the split above the ship."""
+    from vs_stock import rand
     rng=np.random.default_rng(seed)
     R=rand(("drum wedges",seed))
     m=Mesh()
-    # Each starts within the exposed fork and enters the next bed down.
-    for j,(x,y,z) in enumerate([(6.58,-.42,3.85),(7.35,-.25,3.24),
-                              (7.67,.16,2.78),(7.58,.43,2.17),(7.79,.27,1.58)]):
-        for hand in (-1,1):
-            step=hand*rng.uniform(.57,1.06)
-            path=np.array([[x,y,z,.09],[x+.13,y+.28*step,z-.19,.071],
-                           [x+.21,y+.69*step,z-.27,.054],
-                           [x+.17,y+step,z-.52,.038],
-                           [x-.28,y+step*1.13,z-.64,.021],
-                           [x-1.13,y+step*1.18,z-.89,.006]])
-            _limb(m,rng,path,7,3)
-            for k in (1,2,3):
-                fork=path[k:k+3].copy()
-                fork[:,3]*=[.46,.53,.26]
-                fork[1,:3]+=[.084,-step*.27,-.063]
-                fork[2,:3]+=[-.21,-step*.12,-.18]
-                _limb(m,rng,fork,5,3)
-            if j in (0,2,4):
-                # Ends of broken headers. Their long tails disappear
-                # into the drum and their fronts tilt under the roots.
-                h=z-.54
-                block(m,(x-.52,y+step*.6,h), (1.31,.37,.19),R,mat=FLOOR,
-                      yaw=hand*.15,tilt=R.uniform(-.12,.11),solid=False)
-    # Clamps round the loose bed high on the shoulder. Side roots
-    # split just before they disappear under the nearest broken block.
-    for x,y,z in ((5.37,.08,4.74),(5.95,.36,4.27),(6.43,-.84,3.79)):
-        for side in (-1,1):
-            d=side*rng.uniform(.52,1.23)
-            b=np.array([x+.17,y+.53*d,z-.29])
-            for j in range(3):
-                p=b+np.array([.18+.085*j,d*(.28+.26*j),-.101*j])
-                _limb(m,rng,[[x,y,z,.071],[*b,.057],[*p,.034],
-                       [*(p+[.014,.112*side,-.29]),.018],
-                       [*(p+[-.714,.06*side,-.46]),.003]],5,2)
-            block(m,b-[.385,0,.145],(.96,.41,.25),R,mat=FLOOR,
-                  yaw=.22*side,tilt=R.uniform(-.3,.3),solid=False)
+    # Follow one broken header at a time. The heel stays in the wall
+    # while the front projects just short of the knuckles.
+    for (x,y,z,r),reach,drop in zip(_JAMB[2:7],(.84,.51,.88,.61,.68),
+                                    (.49,.42,.56,.37,.59)):
+        step=reach*rng.uniform(.91,1.08)
+        _fragment(m,(x-.58,y+step*.61,z-drop), (1.31,.37,.19),R,
+              yaw=R.uniform(-.16,.17),tilt=R.uniform(-.1,.11))
+        path=np.array([[x,y,z,r*.57],[x+.068,y+.28*step,z-.14,r*.46],
+                       [x+.096,y+.69*step,z-drop+.13,.038],
+                       [x+.14,y+step,z-drop-.04,.024],
+                       [x-.21,y+step*1.13,z-drop-.14,.013],
+                       [x-1.13,y+step*1.18,z-drop-.29,.004]])
+        _limb(m,rng,path,7,3,exposed=True)
+        if reach>.65:
+            _limb(m,rng,[[*path[2,:3],.026],[x+.12,y+.51*step,z-drop,.019],
+                         [x+.08,y+.31*step,z-drop-.18,.012],
+                         [x-.89,y+.21*step,z-drop-.28,.003]],5,3,exposed=True)
+    # Clamps round the loose bed high on the shoulder.
+    for x,y,z,side in ((5.37,.08,4.74,-1),(5.95,.36,4.27,1),(6.43,-.84,3.79,-1)):
+        d=side*rng.uniform(.69,1.12)
+        b=np.array([x+.17,y+.53*d,z-.29])
+        _fragment(m,b-[.385,0,.145],(.96,.41,.25),R,
+              yaw=.22*side,tilt=R.uniform(-.16,.16))
+        p=b+[.12,.28*d,-.101]
+        _limb(m,rng,[[x,y,z,.068],[*b,.052],[*p,.033],
+                     [*(p+[.014,.112*side,-.29]),.018],
+                     [*(p+[-.714,.06*side,-.46]),.003]],6,3,exposed=True)
     return m
 
 
@@ -323,7 +312,7 @@ def crown_break(seed=63):
     """Set on the seven metre split shell with wedges. Broken headers,
     their exposed bedding and the roots gripping them share its support.
     """
-    from vs_stock import FLOOR, Z, block, rand
+    from vs_stock import FLOOR, rand
     from vs_overgrowth import _leaf
     m=Mesh()
     rng=np.random.default_rng(seed)
@@ -349,31 +338,36 @@ def crown_break(seed=63):
             end[8,0]-=.142
             heel=c+np.c_[np.full(len(rim),x-.74-face),rim*1.08]
             neck=c+np.c_[np.full(len(rim),-.255),rim*1.13]
+            m.poly(FLOOR,heel[::-1],None,.56)
             for a,b,col in ((heel,neck,.76),(neck,end,1.34)):
                 for j in range(len(rim)):
                     m.quad(FLOOR,a[j-1],a[j],b[j],b[j-1],None,col*rng.uniform(.71,1.22))
             for j in range(len(rim)):
                 m.poly(FLOOR,[c,end[j-1],end[j]],None,rng.uniform(1.07,1.83))
             for j in (6,8,10):
-                block(m,end[j]+[-.065,0,-.051],(.177,.105,.086),R,mat=FLOOR,
+                _fragment(m,end[j]+[-.065,0,-.051],(.177,.105,.086),R,
                       yaw=R.uniform(-.43,.43),tilt=R.uniform(-.31,.31),
-                      col=R.uniform(1.1,1.62),solid=False)
+                      col=R.uniform(1.1,1.62))
+            # Leave a few sheared ends bare on opposing sides of the slot.
+            if (i,hand) in ((0,1),(2,-1),(3,1)):
+                continue
             # A split root comes forward over the header. Hair roots
             # divide again before turning into the lower mortar bed.
             elbow=c+[.067,-hand*.18,.102]
             knee=c+[.112,-hand*.065,-.13]
             foot=c+[.079,hand*.11,-.34]
-            _limb(m,rng,[[x-.54,y,height+.074,.031],
-                         [face-.21,y-hand*.16,height+.194,.074],
-                         [*elbow,.063],[*knee,.044],[*foot,.024],
-                         [x-.56,y+hand*.36,height-.53,.006]],6,2)
-            for j,start in enumerate((elbow,knee)):
+            width=rng.uniform(.65,1.08)
+            _limb(m,rng,[[x-.54,y,height+.074,.008],
+                         [face-.21,y-hand*.16,height+.194,.074*width],
+                         [*elbow,.063*width],[*knee,.044*width],[*foot,.024*width],
+                         [x-.56,y+hand*.36,height-.53,.004]],7,3,exposed=True)
+            for j,start in enumerate((elbow,knee)[:1+i%2]):
                 d=hand*(.35 if j==0 else -.21)
                 tip=start+[.009,.66*d,-.21]
                 _limb(m,rng,[[*start,.029],[*(start+[.052,.39*d,-.104]),.019],
                              [*tip,.012],[*(tip+[-.083,.18*d,-.112]),.008],
-                             [x-.56,tip[1]+d,tip[2]-.24,.003]],4,2)
-            for j in range(8):
+                             [x-.56,tip[1]+d,tip[2]-.24,.003]],5,2,exposed=True)
+            for j in range(int(rng.integers(4,10))):
                 _leaf(m,rng,elbow,.33+j*2.4,rng.uniform(.18,.44),
                       rng.uniform(.36,1.36),broad=j==0)
     return m

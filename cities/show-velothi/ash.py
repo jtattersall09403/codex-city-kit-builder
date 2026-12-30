@@ -43,6 +43,9 @@ def east():
         s.put("KeeperHood",D.light_house,*radial(7.40),a+P/2,7.12)
         s.lamp("crown-"+str(j),"cage",*radial(7.21),8.94,a,drop=1.1,light=j in (0,3),
                colour=(1.,.54,.31),why="sealed votive glass in the upper drum")
+        if s.fires[-1]["light"]:
+            # Bring the lamp just beyond the hood and its deep sill.
+            s.fires[-1]["light_at"]=[*radial(8.31),7.98]
     for j,(r0,h) in enumerate(((7.54,6.50),(7.24,6.91),(7.14,7.75),(6.88,8.9),(6.26,9.73))):
         for i,a in enumerate(np.linspace(-1.46,1.46,13)):
             a+=.038*math.sin(j*8+i)
@@ -59,12 +62,14 @@ def east():
     s.put("ShipScree",vs_scarp.threshold,7.55,-2.15,P/2,z)
     s.put("ShipShoulder",W.shoulder,7.58,-2.15,P/2,z+3.08)
     s.put("Crossing",D.crossing,7.754,-2.15,P/2,z+3.03)
+    s.put("Whitecaps",D.whitecaps,7.754,-2.15,P/2,z+3.03)
     def recess():
         niche=B.niche(3.5,4.12)
         niche.add(vs_pilgrim.sill())
         return niche
     s.put("Fresh",recess,7.55,1.67,P/2,z,big=True)
     s.put("SillFlowers",vs_pilgrim.garland,7.55,1.67,P/2,z)
+    s.put("SillFern",vs_pilgrim.lip,7.55,1.67,P/2,z)
     s.put("FreshSilk",lambda:vs_dralas.cloth(w=1.03,h=2.19),7.78,2.82,P/2,z+3.32)
     s.put("OfferingBowl",vs_pilgrim.brazier,7.19,1.67,0,z+.82)
     s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="one bracket lights the offerings and the gate")
@@ -138,7 +143,7 @@ def east():
         s.plants.append(dict(id=f"bank-{j}",kind=kind,at=[70*x,70*(y+260),70*(s.g(x,y)-.45)],turn=j,tall=h))
     s.lamp("mound","bracket",7.63,-.85,z+2.88,P/2,light=True,colour=(1.,.83,.65))
     # Bring the light beyond the projecting split so both faces receive it.
-    s.fires[-1]["light_at"]=[9.66,-.18,z+2.54]
+    s.fires[-1]["light_at"]=[9.28,.27,z+2.36]
 
 
 def gifts():
@@ -160,7 +165,7 @@ s.info=dict(title="The street of ash",peoples=["velothi"],review=True,radius=41,
             stands_for=["velothi-ruin-23-m97","velothi-ruin-28-m92","kornakim","kaochalit"],
             covers=[q[0] for q in requirements.R if len(q)>1 and "ash" in q[3].split()])
 s.hour="day"
-s.views={"the ship":((17.8,-.32,3.0),(6,0,5.2),19),"the offerings":((11.42,.44,3.24),(7,.15,3.10),16),
+s.views={"the ship":((18.1,-.32,3.21),(6,0,5.65),21),"the offerings":((11.42,.44,3.24),(7,.15,3.10),16),
          "the breach":((9.24,-4.59,6.59),(6.3,.1,7.85),17),"the old crown":((-15,10,5.5),(0,0,7.3),25)}
 east()
 

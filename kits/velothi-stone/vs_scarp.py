@@ -214,15 +214,18 @@ def tangle(seed, reverse=False, roots=False):
     for j,(x,h) in enumerate(((4.87,2.092),(6.49,1.042))):
         dx=rng.uniform(-.17,.17)
         foot=5.53 if not reverse else 5.84
-        y=-1.33 if not reverse else -.99
+        # The lowest step projects farther than its retaining wall.
+        # Take one mature buttress over the rubble and let the second
+        # cling to the narrow return behind it.
+        y=(-1.36 if not reverse else -1.14)-.37*(1-j)
         path=np.array([point(x-.26,.31,h-.051),point(x-.18,.14,h+.077),
                        point(x,-.088,h+.108),point(x+dx,-.27,h+.065),
                        point(x+.17,-.39,.72*h+.21),point(x+.26,-.55,.58*h+.24),
-                       point(.46*x+.54*foot,y*.71,.82),point(foot+.14*j,y,.61),
-                       point(foot+.15,y-.35,.426),point(foot-.09,y-.44,.343)])
+                       point(.46*x+.54*foot,y*.71,1.067-.27*j),point(foot+.23*j,y,.749-.14*j),
+                       point(foot+.19-.49*j,y-.31,.451),point(foot-.21+.57*j,y-.52,.333)])
         path=_round_bends(path)
         from vs_root import _limb
-        _limb(bark,rng,np.c_[path,[.081,.086,.071,.068,.083,.071,.052,.04,.023,.017]],10,5)
+        _limb(bark,rng,np.c_[path,[.109,.114,.099,.083,.108,.079,.092,.067,.028,.006]],10,5)
         for k in range(4):
             a=path[2:10].copy()
             t=np.linspace(0,1,len(a))[:,None]
@@ -234,6 +237,8 @@ def tangle(seed, reverse=False, roots=False):
             a[-3]+=(.06+.09*j)*front+(k-1.5)*.05*end
             a[-2]+=.09*math.sin(k*4.)*end+(.054+.029*k)*front
             a[-1,2]=.31
+            a[-1]+=(k-1.5)*.21*end
+            a[-2]+=.16*math.cos(k*5)*front+.22*math.sin(k*5)*end
             a[2:6,0]+=rng.uniform(-.068,.061,4)
             a=_round_bends(a)
             _limb(bark,rng,np.c_[a,[.031,.037,.045,.031,.021,.018,.011,.003]],6,4)
@@ -255,11 +260,23 @@ def tangle(seed, reverse=False, roots=False):
         strand.wand(m,stem,[.043,.028,.008],ROPE,'bark',6,(.71,1.38,.26))
         for k,node in enumerate(stem[2:]):
             a=sign*(-1)**k*rng.uniform(.4,1.73)
-            _leaf(m,rng,node,a,rng.uniform(.33,.66),.48+.126*k,k<5)
+            _leaf(m,rng,node,a,rng.uniform(.33,.66),.48+.126*k,k<4)
         for k in range(10):
             _leaf(m,rng,root,rng.uniform(-1.67,1.67),rng.uniform(.146,.36),
                   rng.uniform(.52,1.55),False)
         _moss(m,rng,point(x,-.078,h-.025),front,.63,.29)
+        # Hair roots break off the wet waist and pass into the floor
+        # at a different angle to the hook of the main stem.
+        toes=np.random.default_rng(seed*15+j)
+        for i in range(4):
+            start=path[6+i%2]
+            lateral=(.27+.12*i)*(-1)**i
+            root=np.stack([start,start+.18*front+.13*lateral*end-.071*Z,
+                           start+.23*front+.58*lateral*end-.195*Z,
+                           start+.315*front+lateral*end,
+                           start+.44*front+1.22*lateral*end])
+            root[-2:,2]=[.418,.324]
+            _limb(bark,toes,np.c_[root,[.046,.038,.026,.012,.003]],5,3)
 
     if roots:
         return bark

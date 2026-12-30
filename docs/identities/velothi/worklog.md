@@ -343,3 +343,7 @@ The cost tool allowed 13 sheets, but the written small-place limit is 12. Only t
 ### 30 December, blue stone behind the opening
 
 The narrow picture showed two courses of intact wall beyond the breach. The inside face of the shaft still used the coursed wall sheet. Drew rough rock instead, dark along the rill and with an irregular surface between the returns. Grew salt teeth down from the sheltered undersides of the stone. The 26th hall reader gave the whole 95 and the squares 95.33. Finished the tips with tiny caps on the underside and unrolled their UVs. The draft has 5,196 triangles per deposit group. The hall walk took 410 samples and found no fault. The five-scene build now counts 12 sheets in the busiest view. No Claude transcript was present for tools/spent.py. This is one further continuing Codex turn, with no generation calls.
+
+### 30 December, 22:23 UTC, requested progress view
+
+Pushed the current source and Dralas comparison as requested while the detail cameras draw. The close crop showed many upright triangular wedges against the ash. Replaced them with low irregular fans, left the coarser chips on the shallow planes, and opened the split by thinning the roots. The five upper roots now take 11,072 fewer triangles. Spent part of that on the wave scrolls, low hair roots and wet sill plants. The pilgrim silk hangs from two different levels. Adjusted the approach camera to show the door and offerings larger in the frame.

@@ -228,42 +228,44 @@ def cloth(runner=False, w=1.54, h=1.67):
         rows,cols=np.indices((37,count))
         u=cols/68
         v=rows/36
-        hem=np.interp(cols[0],[0,4,8,13,17,19,23,26,32,36,42,46,51,54,59,63,66,68],
-                      [23,22,17,14,19,16,24,22,26,29,26,25,18,15,24,32,36,29])
-        hem+=rng.uniform(-1.3,1.3,count)
-        # A deep swag and two smaller rolls sag between the fastenings.
-        # Pinch the outer pleats into the bronze heads, letting the weight
-        # open them below. The right selvage hangs low on its long tie.
+        hem=np.interp(cols[0],[0,3,7,12,15,19,23,29,33,38,41,46,51,55,60,64,66,68],
+                      [21,25,19,13,16,22,18,24,26,29,25,27,22,19,29,32,36,30])
+        hem+=rng.uniform(-1.5,1.5,count)
+        # Draw both corners to points on the pole and the long tie.
+        # Pack more silk into each pin than into the open span. The
+        # outermost two warps turn back down just beyond the heads.
         span=np.clip((cols-2)/64,0,1)
         bow=4*span*(1-span)
-        sag=bow*(.37-.18*span)
-        drop=.32*span+sag*(1-.56*v)+(h-.18)*v
-        roll=bow*np.exp(-5*v)*np.sin(39*v/(.62+.6*bow)+2*span)
+        gathered=span-.095*np.sin(math.tau*span)
+        x=w*(gathered-.5)*64/68+.007*(cols-2-64*span)
+        slack=v*(.62+.38*v)
+        drop=.53*span+.42*bow*(1-.42*slack)+1.62*slack
+        drop+=.031*np.abs(cols-2-64*span)
+        # Radiating pleats open into the belly. The ridges between
+        # them dip lower towards the right as the lower tie takes load.
         crease=np.zeros_like(u)
-        pinch=np.zeros_like(u)
-        for anchor,side in ((2,1),(66,-1)):
-            arm=(cols-anchor)*side/68
-            spread=.044+.48*v
-            ray=arm/spread
-            pinch+=side*.46*arm*np.exp(-.6*ray**2-6*v)
-            crease+=np.sin(6*np.arctan(ray)+side*.6)*np.exp(-.17*ray**2-2*v)
-            crease+=.52*np.sin(13*np.arctan(ray))*np.exp(-.32*ray**2-4*v)
-        crease*=1-np.exp(-38*v)
-        fold=np.sin(21*u+2*np.sin(4*v))+.42*np.sin(45*u-5*v+.8*np.sin(8*v))
-        fold*=1-np.exp(-4*v)
-        x=w*(u-.5-pinch)+.046*v+.026*np.sin(10*u+7*v)*v
-        d=.18+.061*bow+.07*roll+.061*crease+.067*fold+.044*v
-        p=np.stack((x,-d,-drop+.019*roll+.013*crease),2)
+        for arm,phase in ((u-2/68,.4),(66/68-u,-.7)):
+            angle=np.arctan2(1.4*v,.044+arm)
+            crease+=np.sin(14*angle+phase)*np.exp(-6*arm-2*v)
+        roll=np.sin(42*v/(.46+.67*bow)+3.4*span-1.2)*bow*np.exp(-3*v)
+        fold=np.sin(27*u+2.4*np.cos(7*v+3*u))+.41*np.sin(59*u-8*v+np.sin(9*v))
+        fold*=1-np.exp(-6*v)
+        crease*=1-np.exp(-24*v)
+        # The free ends twist back around the surviving selvages.
+        x+=drop*(drop-.53)*(.027+.008*np.sin(7*drop+9*u))
+        d=.18+.15*bow+.068*slack+.105*roll+.092*crease+.058*fold
+        p=np.stack((x,-d,-drop),2)
         repeat=np.interp(v,[0,1/3,2/3,1],[.028,.553,.028,.553])
-        uv=np.stack((.002+.496*u,DYES.v("red",repeat)),2)
-        nap=np.clip(.5+.3*np.cos(23*u-20*v)+rng.normal(0,.17,u.shape),0,1)
-        tint=(.73+.21*fold+.26*roll+.23*crease+.27*nap)[...,None]*[1.02,.57,.51]
+        uv=np.stack((.002+.846*u,DYES.v("red",repeat)),2)
+        nap=np.clip(.5+.3*np.cos(23*u-20*v)+rng.normal(0,.21,u.shape),0,1)
+        shade=np.clip(.67+.32*fold+.52*roll+.43*crease+.33*nap,.25,1.24)
+        tint=shade[...,None]*[1.04,.51,.47]
         # The lining turns out along the bias of a rent. Wider burns
         # split the edge while only small punctures reach the middle.
         cuts=rows-hem
-        for j,k,a,b,lean in ((10,12,3.4,2.3,-1.4),(20,9,1.3,1.8,.7),
-                             (29,21,1.7,2.3,1.1),(42,17,2.5,1.5,-1.8),
-                             (54,12,2.6,3.1,1.1),(62,21,1.3,2.8,.4),
+        for j,k,a,b,lean in ((12,15,3.5,3.9,3.),(21,10,1.4,1.1,.7),
+                             (29,21,1.6,2.5,1.6),(39,13,2.1,1.4,-1.8),
+                             (54,18,5.,5.3,-2.6),(62,25,1.3,2.8,.4),
                              (1,16,2.6,2.7,.8),(67,26,2.,2.6,-.5)):
             along=(rows-k)/b
             across=(cols-j-lean*along-.44*np.sin(rows*2+j))/a
@@ -272,6 +274,13 @@ def cloth(runner=False, w=1.54, h=1.67):
         p[:,:,1]-=lip*(.024+.013*np.sin(cols+rows))
         tint+=lip[...,None]*[.37,.35,.26]+(v*nap)[...,None]*[.16,.27,.23]
         tube(m,ROPE.mat,p[0]+[0,-.005,0],.009,3,col=(1.4,.96,.54))
+        # Overcast the rolled edge with short diagonal stitches. Work
+        # along the actual turn of the cloth so each end bites into it.
+        for j in range(2,66,2):
+            a=p[0,j]
+            b=.58*p[0,j+1]+.42*p[1,j+1]
+            tube(m,ROPE.mat,[a,(a+b)*.5+[0,-.014,0],b],.0036,3,
+                 col=(1.62,1.11,.58) if j%6 else (1.15,.26,.21))
         m.grid(CLOTH,p,uv,tint,True,flip=True)
         P,U,C,N=m.parts[CLOTH].pop()
         # Use the same diagonal as the flipped grid so every filament
@@ -288,6 +297,17 @@ def cloth(runner=False, w=1.54, h=1.67):
         keep&=(np.bincount(key[keep].ravel(),minlength=key.max()+1)[key]>1).any(1)
         m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
         loose=np.intersect1d(faces[keep],faces[~keep])
+        # A few intact wefts still span a tear. Match its two lips on
+        # the same pick, leaving slack where the warp has pulled free.
+        for k,j in ((11,21),(12,39),(13,39),(15,55),(16,55),(17,55),(19,53),(21,29)):
+            ends=loose[loose//count==k]%count
+            left,right=ends[ends<j],ends[ends>j]
+            if not len(left) or not len(right) or right[0]-left[-1]>12:
+                continue
+            a,b=p[k,[left[-1],right[0]]]
+            mid=.5*(a+b)+[0,-.018,-.012*(k%4+1)]
+            tube(m,ROPE.mat,[a,.35*a+.65*mid,.23*b+.77*mid,b],.0027,3,
+                 col=(1.53,.89,.55))
         for idx in rng.choice(loose,min(82,len(loose)),replace=False):
             k,j=divmod(idx,count)
             a=p[k,j]

@@ -194,3 +194,33 @@ def garland():
                 _leaf(m,rng,stem[k],(-1)**k*rng.uniform(.76,1.47),
                       rng.uniform(.065,.156),rng.uniform(-.61,.24),False)
     return m
+
+
+def lip(seed=47):
+    """Rosettes in the cracks of the offering stone, below the serving surface."""
+    from vs_overgrowth import _leaf
+    from vs_stock import BRINE, ROPE
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j,x in enumerate((-1.6,-1.106,-.381,.446,1.16,1.58)):
+        # Each hummock at the edge rolls around the damaged corner.
+        t,u=np.meshgrid(np.linspace(0,math.pi,10),np.linspace(-1.,1.,14))
+        width=rng.uniform(.093,.203)
+        depth=rng.uniform(.035,.11,t.shape)*np.sin(t)*(1-u*u)**.51
+        p=np.stack([x+u*width,-.613-depth-.066*np.sin(t),
+                    .692+.076*np.cos(t)+.13*depth],2)
+        uv=np.stack([u*.32,.56+t*.1],2)
+        m.grid(BRINE,p,uv,rng.uniform(.64,1.19,t.shape)[...,None]*[.31,.89,.18])
+        for k in range(3):
+            t=np.linspace(0,1,9)
+            fall=rng.uniform(.17,.43)
+            dr=rng.uniform(-.16,.16)
+            v=x+dr*t+.061*np.sin(6*t+j+k)
+            y=-.618-.136*np.sin(2.27*t+.23)+.197*t**2
+            z=.774-fall*t
+            q=np.stack([v,y,z],1)
+            tube(m,ROPE.mat,q,.009-.005*t,4,(.46,.52,.17))
+            for i in (2,3,4,5):
+                _leaf(m,rng,q[i],(-1)**(i+k)*rng.uniform(.54,1.55),
+                      rng.uniform(.071,.146),rng.uniform(-.7,.09),False)
+    return m

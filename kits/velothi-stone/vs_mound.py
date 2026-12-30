@@ -143,8 +143,12 @@ def spill(h, *, grains=False):
                 b=np.clip(b,4,17)
                 q=bed[a:a+2,b:b+2].reshape(4,3)
                 face=q[[0,1,3] if rng.random()<.5 else [0,3,2]]
-                r=rng.uniform(.051,.106) if j==0 else rng.uniform(.012,.048)
-                flake(face,rng.dirichlet([2,2,2]),r,rng.uniform(.057,.33),j==0)
+                # Large flakes lie in the folds. On the near-vertical
+                # face only the fine grains embedded in the bank remain.
+                n=unit(np.cross(face[1]-face[0],face[2]-face[0]))
+                r=rng.uniform(.069,.117) if j==0 else rng.uniform(.012,.052)
+                r*=.21+.91*max(0.,n[2])
+                flake(face,rng.dirichlet([2,2,2]),r,rng.uniform(.082,.31),j==0)
         return grit
     tone=.261+.042*np.sin(7*v+3*u)-.16*v**2+.049*np.sin(45*u+7*v)-1.08*cut+.063*shelf
     c=(tone+rng.uniform(-.105,.113,tone.shape)).clip(.078,.48)[...,None]*[.87,.91,1.]
@@ -165,30 +169,34 @@ def talus(level, seed=43):
     """Flaked stone washed ahead of the slide, leaves trapped at its edges."""
     m=Mesh()
     rng=np.random.default_rng(seed)
-    n=675
-    a=rng.uniform(-1.38,1.38,n)
-    r=rng.uniform(.26,5.21,n)
-    x=7.62+r*np.cos(a)
-    y=np.clip(-.16+.67*r*np.sin(a),-1.28,1.71)
-    y+=rng.normal(0,.12,n)
-    # A broken shard has a broad tipped face and a dark lip. Three
-    # striking surfaces diverge from one longer fracture along the flow.
-    radius=rng.uniform(.013,.091,(n,1))*np.clip(1.36-.21*(x[:,None]-8.),.43,1.)
-    turn=rng.uniform(-1.7,1.7,(n,1))+a[:,None]
-    u=np.c_[np.cos(turn),np.sin(turn)]*radius
-    v=np.c_[-np.sin(turn),np.cos(turn)]*radius*rng.uniform(.31,1.22,(n,1))
-    q=np.stack([1.47*u,-u+v,-u-v],1)*rng.uniform(.54,1.26,(n,3,1))
-    xy=np.c_[x,y][:,None,:]
-    low=xy+q
-    high=xy+q*rng.uniform(.39,1.,(n,3,1))
-    def points(track,z):
-        return np.concatenate([track,(np.maximum(0.,level(*track.transpose(2,0,1))+.012)+z)[...,None]],2)
-    sole=points(low,-.016)
-    lip=points(high,radius*rng.uniform(.10,.66,(n,3)))
-    p=np.concatenate([sole,lip],1)[:,[[0,1,4],[0,4,3],[1,2,5],[1,5,4],[2,0,3],[2,3,5],[3,4,5]]]
-    tone=rng.uniform(.21,.73,(n,1,1,1))*np.array([.91,.89,.91])
-    tone=tone*np.array([.58,.74,.49,.61,.76,.81,1.09])[None,:,None,None]
-    m.tris(ASH,p,p[...,:2]/2.5,np.broadcast_to(tone,p.shape))
+    # Powder collects in long, flat fans. The first stones block
+    # the wash, leaving handfuls of fine charcoal at their feet.
+    # Give each fragment a buried perimeter and one uneven ridge.
+    for count,sides,base,reach in ((154,8,.061,3.3),(260,6,.022,4.6),(423,4,.008,4.91)):
+        theta=rng.uniform(-1.12,1.32,count)
+        distance=rng.uniform(.42,reach,count)
+        x=7.72+distance*np.cos(theta)
+        y=-.18+.69*distance*np.sin(theta)
+        y=np.clip(y,-1.14,1.41)+rng.normal(0,.091,count)
+        r=base*rng.uniform(.33,1.48,(count,1))
+        u=np.arange(sides)[None,:]*math.tau/sides+rng.uniform(-.21,.21,(count,sides))
+        angle=theta[:,None]+rng.normal(0,.72,(count,1))
+        cs,sn=np.cos(angle),np.sin(angle)
+        a=r*np.cos(u)*rng.uniform(.75,1.46,u.shape)
+        b=r*np.sin(u)*rng.uniform(.39,.93,u.shape)
+        X=x[:,None]+a*cs-b*sn
+        Y=y[:,None]+a*sn+b*cs
+        # The walkable stone is the second bed wherever ash peters out.
+        bed=np.maximum(.0,level(X,Y)+.012)
+        z=bed-rng.uniform(.003,.014,u.shape)
+        skirt=np.stack([X,Y,z],2)
+        h=np.maximum(.0,level(x,y)+.012)+r[:,0]*rng.uniform(.12,.58,count)
+        high=np.broadcast_to(np.c_[x,y,h][:,None,:],skirt.shape)
+        tri=np.stack([skirt,np.roll(skirt,-1,axis=1),high],2)
+        colour=rng.uniform(.063,.44,(count,1,1,1))*np.array([.92,.94,.86])
+        colour=colour*rng.uniform(.79,1.24,(count,sides,1,1))
+        colour=colour*np.array([.62,.62,1.19])[None,None,:,None]
+        m.tris(ASH,tri,tri[...,:2]*1.2,colour)
     # Tangled slips of dry leaf gather against larger fragments and
     # along the outer edge of the wet paving, beyond the powdered rock.
     for i in range(100):
@@ -568,4 +576,46 @@ def dust(level):
         tip=np.broadcast_to(p+n*r*rng.uniform(.15,.46),rim.shape)
         tri=np.stack([np.roll(rim,-1,axis=0),rim,tip],1)
         m.tris(ASH,tri,tri[...,:2]*1.7,rng.uniform(.09,.35))
+    return m
+
+
+def whitecaps(w=2.1,seed=227):
+    """Chased inlay behind the loaded ship. Share crossing's lower datum."""
+    from vs_stock import BRZ, craft
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    # The black bed runs into the carved stone. A thin upturned
+    # shoulder carries a hammered and a verdigris fillet.
+    a=np.linspace(0,math.pi,77)
+    h=np.stack([.535*np.cos(a),0*a,.027+.37*np.sin(a)**.76],1)
+    h[:,1]=-.016
+    out=np.stack([np.cos(a),0*a,np.sin(a)],1)
+    profiles=[(-.017,.061),(-.017,-.009),(-.011,-.026),(.002,-.035),
+              (.007,-.028),(.013,-.019),(.018,-.023),(.022,.054)]
+    p=np.stack([h+out*d+[0,depth,0] for d,depth in profiles])
+    uv=np.stack(np.broadcast_arrays(a[None,:]*2.4,BRZ.v("strap",np.linspace(.02,.98,len(p)))[:,None]),2)
+    wash=.51+.26*np.cos(a*23)+.13*np.cos(45*a)+.17*np.sin(113*a)
+    tones=np.array([.38,.64,.93,1.53,1.13,.38,1.31,.6])
+    c=tones[:,None,None]*(1.-wash[None,:,None]*[.76,.19,-.17])
+    m.grid(METAL,p*w,uv,c,True,flip=True)
+    for j in range(3,76,4):
+        craft.turned(m,p[3,j]*w,(0,-1,0),[(-.016,.019),(.005,.024),(.021,.009)],
+                     BRZ,"worn",6,(1.51,1.42,1.26))
+    # Rolled spray breaks through the two cast waves in the troughs.
+    # Each scroll ends in a bead, with its tail cast into the plaque.
+    for j,at in enumerate((-.388,-.265,-.127,.077,.229,.366)):
+        t=np.linspace(.0,1.,22)
+        r=rng.uniform(.041,.064)*(1.-.79*t)
+        a=7.54*t-.81
+        x=at+np.sign(at)*r*np.cos(a)
+        z=.084+r*np.sin(a)
+        y=-.071+.087*np.exp(-t*23)+.006*np.sin(5*t)
+        q=np.stack([x,y,z],1)
+        start=len(m.parts[METAL])
+        tube(m,METAL,q*w,w*(.003+.006*(1.-t)),6,(.46,1.17,1.18))
+        for xyz,uv,c,n in m.parts[METAL][start:]:
+            uv[...,1]=BRZ.v("worn",.51+.36*n[...,2])
+            c[...,0]*=1.54+.6*np.sin(41*xyz[...,0]+18*xyz[...,2])
+        craft.turned(m,q[-1]*w,(0,-1,0),[(-.016,.011),(0,.019),(.014,.01)],
+                     BRZ,"worn",6,(1.5,1.27,1.01))
     return m
