@@ -1,18 +1,17 @@
 # Root-canopy: handed over, 30 December 2026, evening
 
-The kit is **not finished**. Everything but the look passes its checks. The bar for the look is 95 of 100 against each study, for the whole picture and for the mean of its squares (`docs/studies.md`). No scene or room is there: the best is TrunkHall at 89, the worst RootRoad at 48, and the average is 77. So nothing is exported or merged into main, and the register's three rows stay `in work`. `tools/studied.py check` and `tools/handover.py check` fail on that.
+The kit is **not finished**. Everything but the look passes its checks. The bar for the look is 95 of 100 against each study, for the whole picture and for the mean of its squares (`docs/studies.md`). No scene or room is there: the best is egg-bank at 92, the worst RootRoad at 48, and the average is 78. So nothing is exported or merged into main, and the register's three rows stay `in work`. `tools/studied.py check` and `tools/handover.py check` fail on that.
 
 ## Where each stands
 
 Whole picture / mean of its squares, each by a fresh reader. Two readers of the same picture differ by up to about 5, so a change smaller than that says little.
 
-| Scene or room | First scored reading | Fifth, the last |
+| Scene or room | First scored reading | Last reading |
 |---|---|---|
 | RootRoad | 45 / 33 | 48 / 36 |
 | crown-village | 55 / 46 | 68 / 65 |
 | three-caps | 70 / 62 | 73 / 64 |
 | GillHall | 70 / 65 | 73 / 70 |
-| wardens-camp | 76 / 74 | 76 / 72 |
 | tapped-root | 68 / 69 | 76 / 75 |
 | fallen-tree | 80 / 68 | 77 / 72 |
 | EggGallery | 70 / 66 | 78 / 76 |
@@ -20,13 +19,18 @@ Whole picture / mean of its squares, each by a fresh reader. Two readers of the 
 | SedgeLodge | 76 / 71 | 81 / 77 |
 | MinderLodge | 73 / 68 | 81 / 78 |
 | HungFamily | 72 / 68 | 81 / 80 |
+| wardens-camp | 76 / 74 | 83 / 81 |
 | HungGuest | 74 / 74 | 84 / 84 |
-| egg-bank | 82 / 86 | 85 / 84 |
 | StemLodging | 82 / 81 | 87 / 85 |
 | TrunkHall | 88 / 86 | 89 / 85 |
-| **Average** | **73 / 69** | **77 / 74** |
+| egg-bank | 82 / 86 | 92 / 92 |
+| **Average** | **73 / 69** | **78 / 75** |
 
-After the fifth reading these were changed and **not read again**: the Wardens' camp (three poles over the fire, straw, coils of rope, a hide in the lodge's door, no bar over the hearth) and the fence round the young Hist, now woven. The readers' words for every square are in `studies/close/*.json`.
+Two went down as whole pictures, TrunkHouse and fallen-tree: another reader, and no cure of theirs that showed.
+
+**Changed since its last reading:** nothing. Egg-bank and wardens-camp were read once more at the very end, as they now stand; the other fourteen stand as the fifth reading saw them. Part of what egg-bank and wardens-camp gained is that bare ground is no longer counted: that is the owner's rule, and it was not in the readers' notes before. The other four outdoor scenes have the note now and were not read with it.
+
+The readers' words for every square are in `studies/close/*.json`. A reader keeps the box of an earlier look unless told to find it anew: when something is added or moved, say so, or the new thing is cropped out and marked missing.
 
 ## Start here
 
@@ -50,17 +54,26 @@ A changed painter: `rootkit.paint(["RooStrand"])`, then build. One model over it
 
 ## What is left, worst first
 
-| Where | What the readers name | Owner |
-|---|---|---|
-| RootRoad | The jambs of the round mouth are straight posts: they need roots that flare into the floor, moss and rootlets. Pools need a rim and depth; columns should fork into the roof; the wall of sap and a basket show through the gap in the braid | `road.chamber`, `sap.pool`, `sap.glaze`, `rooms.root_road` |
-| crown-village | The root stair is a straight slab with block treads; no struts seen under the deck; thin bridge ropes; no ropes or lashings on the limbs; lanterns all of one make | `roots.ramp`, `decks.ring`, `decks.bridge`, `crown`, `village.basket_lamp` |
-| GillHall | Gills are thin sheets with a sawtooth hem; brackets are flat discs; the floor wants fine pale twigs and wet hollows | `fungus.ceiling`, `fungus.shelf`, `fungus.twigs` |
-| three-caps | Stair treads thin and its rail like wire; log ends blunt; shallow gills and no torn veil; nothing by the door | `decks.winder`, `trunk.lay`, `fungus.cap`, `caps.py` |
-| tapped-root | The way in is a shallow blank recess: the ground closes it after three metres. The bank has no overhanging lip | `rootroad.ground`, `road.mouth` |
-| fallen-tree | The awning reads as flaps with gaps; canoe bare inside; fungus all of one shape | `fallen.py`, `works.canopy`, `works.boat` |
-| Woven rooms | Smooth bedding, drawn-looking zigzags, few lashings, leaf bunches like cards | `hung.py`, `herbs.py`; the pallet is the shared reed pallet |
-| Sedge lodge | Bare floor, thin fish traps, no pot over the fire, ribs not lashed | `lodge.py`, `rooms.sedge_lodge` |
-| TrunkHall, StemLodging, TrunkHouse | Half-empty shelves and benches; roof hatch flat; hides seen as flat | the rooms' `goods` rows, `cell.py`, `trade.stretched` |
+| Where, and its lowest squares | What the readers name | The cure to try | What already failed |
+|---|---|---|---|
+| RootRoad: C4 20, C1 22, B4 26 | Jambs of the round mouth are straight posts; pools flat; columns end at the roof; the wall of sap and a basket show through the gap in the braid | In `road.chamber`, give each jamb a foot of its own: three or four roots that flare and go under the floor, moss and rootlets on it. `sap.pool`: a floor under clear sap, a rim that stands over it. Move the basket | New bark, moss on the floor and a view from the mouth: 45 to 48 in all |
+| crown-village: B1 48, A2 55, A4 60 | Root stair a straight slab with block treads; no struts seen; thin ropes; bare limbs; lanterns of one make | `roots.ramp` as an arch with treads notched into it; thicker hand ropes in `decks.bridge`; rope wound on limbs in `crown.boughs`; three makes of `village.basket_lamp` | More vines under the deck: they hang where the view does not see them |
+| GillHall: A1 62, A4 62, A2 64 | Gills thin with a sawtooth hem; brackets flat | `fungus.ceiling` with thickness at the hem and a second, shorter tier; `fungus.shelf` cupped, its rim rolled | Straight painted lines, then torn hems; pale twigs still draw dark |
+| three-caps: C4 46, C3 60, B2 62 | Blunt log ends under ferns; thin stair treads and wire rail; shallow gills, no torn veil; bare door | A splintered end in `trunk.lay`; thicker treads and rope in `decks.winder`; deeper folds in `fungus.cap`; a lamp, creels and a net by the door | A longer veil read as a clean band |
+| tapped-root: B3 50, B2 65, B1 68 | The way in is a shallow blank recess; no overhanging lip | Lower `rootroad.ground` along the way in for eight metres, roof it with the bank's roots, a lamp inside | Roots laid on the slope: they read as painted strips |
+| fallen-tree: C3 66, B1 to B3 68 | Awning like separate flaps; canoe bare; fungus all of one shape, root clumps stuck on | One sheet of hide with seams in `works.canopy`; ribs and thwarts in the canoe; three shapes of bracket | |
+| wardens-camp: B1 60, C2 60 | No zigzag screen or long fence in sight; embers do not read; coils of rope out of view; thatch hems straight | Move the zigzag screen to the left of the lodge; embers and a visible flame; uneven hems in `cover.thatch` | Loose blades at each hem: 76 to 83 with the tripod |
+| TrunkHouse: C4 55, B4 62, B3 66 | Hides and pelts read as flat; shelves sparse; roof hatch plain | Thicker folds in `hang.pelt`; more `goods` on the shelves; rope round the hatch in `cell.py` | Hair on the hides: too dark there to be seen |
+| EggGallery: C1 65, C2 65 | Floor one even texture; beads dull | Rootlets and wet hollows raised in the floor's mesh | |
+| Woven rooms and the Sedge lodge: B3 to C1 | Smooth bedding, drawn-looking zigzags, few lashings, leaf bunches like cards, thin traps | Lashings where every rib crosses a hoop; bedding is the shared reed pallet, whose owner should be asked | Paler cord on the skins; leaves modelled one by one |
+| StemLodging, TrunkHall: C1 68, 70 | Half-empty benches and shelves | More `goods` rows and held pieces under the bench | Straw on the floor |
+| egg-bank: B4 77 | Yard front bare, no fish on a rack | A rack with hung fish (a harvest row) and two traps before the fire | |
+
+## What others owe, or should know
+
+- **The lead**: whether 95 is meant for a picture drawn in the browser against a generated one. Five readings moved the average from 73 to 78, and the closest scene took the most hand work.
+- **The intake**: nothing is exported. `kits/root-and-sap/items.json` holds eight hung harvests that need their models and records; `docs/identities/root-canopy/water.json` holds seven rows of sap for the water lane's recipe.
+- **Everything shared is on main** (`tools/shared.py owed` lists nothing): bark, hewn wood, fungus flesh, earth, the rod's covering, books by title.
 
 ## Decisions, and why
 
