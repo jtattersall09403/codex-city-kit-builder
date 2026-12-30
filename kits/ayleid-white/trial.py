@@ -1,5 +1,8 @@
 """python kits/ayleid-white/trial.py bays|arches OUT     The parts by themselves, for whoever works on them."""
+import math
 import sys
+
+import numpy as np
 
 import bays
 import halls
@@ -29,7 +32,6 @@ def main(what, out):
         view_ay.shots(h, dict(a=((3.2, -1.1, 1.7), (3, 12, 1.8), 17), b=((6.9, 9.6, 1.7), (0, 1, 1.9), 17), c=((-1., 9.6, 2.2), (7.5, 2.4, 1.4), 17), d=((3, 12, 1.7), (3, 20, 2.6), 17)), out, inside=True, exposure=.9)
         view_ay.sheet([f"{out}/{k}.jpg" for k in "abcd"], f"{out}/{what}.jpg")
     elif what == "round":
-        import math
         h = halls.Place("round")
         for i in range(12):
             a = math.pi/24+i*math.pi/12
@@ -49,7 +51,6 @@ def main(what, out):
         view_ay.shots(h, dict(a=((-5, -13, 5), (1, 6, 1), 20), b=((23, -21, 2.2), (32, -4, 1), 20), c=((-28, -20, 2), (-28, 4, 6), 20)), out, extra=dict(ground=g), size=(900, 540), spp=10)
         view_ay.sheet([f"{out}/{k}.jpg" for k in "abc"], f"{out}/{what}.jpg", 1, 900)
     elif what == "well":
-        import math
         h = halls.Place("well")
         for f in range(2):
             for i in range(12):
@@ -70,6 +71,22 @@ def main(what, out):
         h.light((0, 0, 14), (.8, .9, 1.), 3000, 20, "day", True, beam=1.0), h.light((20, 0, 2.5), watts=120)
         print({k: halls.Place.PIECES[k].count for k in halls.Place.PIECES})
         view_ay.shots(h, dict(a=((-3.8, -2.6, 8.6), (2, 1.5, .5), 14), b=((17.5, -2, 1.7), (22, 2, 4.4), 14)), out, inside=True, size=(900, 600), spp=10, exposure=.9)
+        view_ay.sheet([f"{out}/{k}.jpg" for k in "ab"], f"{out}/{what}.jpg", 1, 900)
+    elif what == "orma":
+        import carve
+        h = halls.Place("orma")
+        R = carve.Hollow("Orma", seed=3, rough=.03, hand=1.12)
+        R.way([(0, -6, 0), (0, 4, 0), (2, 9, 0)], 2.4, 2.8).vault((3, 14, 0), (5.2, 4.4), 4.2).way([(3, 14, 0), (12, 16, -1.2), (18, 15, -1.2)], 2.2, 2.6)
+        for i in range(3):
+            R.hole((1.35*(-1)**i, -3+i*2.6, 1.75), .38)
+        R.slot((-1.9, 15, .75), (.55, 1.05, .45)), R.slot((7.8, 12.6, .75), (.5, 1.0, .45))
+        for k, m in {**R.pieces(tris=14000), **carve.rail(R, (1.12,))}.items():
+            h.put(k, lambda m=m: m, 0, 0)
+        W_ = carve.ways("w", [[(o*.24, -5), (o*.24, 4), (2+o*.24, 9.), (2.6+o*.24, 13)] for o in (-1, 0, 1)]+[[(3+r*math.cos(a), 14+r*math.sin(a)) for a in np.linspace(0, math.tau, 40)] for r in (.6, 1.1, 1.6)], lambda x, y: 0.)
+        h.put("w", lambda: W_["w"], 0, 0)
+        h.light((3, 14, 2.6), (.5, .8, .95), 130), h.light((0, 0, 1.6), (.7, .8, .8), 40), h.light((0, -5, 1.6), (.7, .8, .8), 40)
+        print({k: (halls.Place.PIECES[k].count, len(halls.Place.PIECES[k].boxes), len(halls.Place.PIECES[k].hulls)) for k in halls.Place.PIECES})
+        view_ay.shots(h, dict(a=((0, -5.5, 1.65), (.4, 6, 1.2), 15), b=((-.6, 12, 1.65), (7, 15.5, 1.1), 15)), out, inside=True, size=(900, 560), spp=10, exposure=.9)
         view_ay.sheet([f"{out}/{k}.jpg" for k in "ab"], f"{out}/{what}.jpg", 1, 900)
     else:
         h = halls.Place("arches")

@@ -1,7 +1,7 @@
 """The materials of the Ayleid kit, and the few small helpers its parts share. Metres everywhere.
 
 White stone: AyWhite (dressed courses), AyPave (floor slabs), AyTrim (carved bands), AyWelk (welkynd crystal, glows), AyMetal (bronze gone green, silver).
-Orma: AyDark (cut dark limestone). What time brought: AySilt, AyCover (turf, rubble, hanging green), AyBook (pressed books), AyLeaf (creepers).
+Orma: AyDark (cut dark limestone), AyWorn (the same where hands and feet have polished it). What time brought: AySilt, AyCover (turf, rubble, hanging green), AyBook (pressed books), AyLeaf (creepers).
 The frontier: AyBrick, AyPlaster, AyTile, AyWood, AyPane, AyFibre, AyCloth.
 """
 import math
@@ -17,12 +17,13 @@ from lite import craft, mesh  # noqa: E402
 from sheets import fibre, metal, wood  # noqa: E402
 
 WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF = ("AyWhite", "AyPave", "AyTrim", "AyWelk", "AyMetal", "AyDark", "AySilt", "AyCover", "AyBook", "AyLeaf")
+WORN = "AyWorn"
 BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH = ("AyBrick", "AyPlaster", "AyTile", "AyWood", "AyPane", "AyFibre", "AyCloth")
-OWN = (WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
-mesh.TILE.update({WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
+OWN = (WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
+mesh.TILE.update({WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
 _f = "Ayleid\\"
 LOOKS = {WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=60, spec=.5), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
-         DARK: dict(gloss=70, spec=.5), SILT: dict(gloss=60, spec=.35, solid="dirt"), COVER: dict(gloss=12, spec=.1, cutout=True, two=True, solid="dirt"), BOOK: dict(gloss=18, spec=.15, solid="cloth"),
+         DARK: dict(gloss=70, spec=.5), WORN: dict(gloss=110, spec=.8), SILT: dict(gloss=60, spec=.35, solid="dirt"), COVER: dict(gloss=12, spec=.1, cutout=True, two=True, solid="dirt"), BOOK: dict(gloss=18, spec=.15, solid="cloth"),
          LEAF: dict(gloss=15, spec=.1, cutout=True, two=True, solid="cloth"), BRICK: dict(gloss=30, spec=.3), PLASTER: dict(gloss=20, spec=.2), TILE: dict(gloss=35, spec=.35), WOOD: dict(gloss=30, spec=.3, solid="wood"),
          PANE: dict(gloss=150, spec=.9, glow=1., solid="wood"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), CLOTH: dict(gloss=14, spec=.12, two=True, solid="cloth")}
 for _k, _v in LOOKS.items():

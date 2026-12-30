@@ -9,7 +9,7 @@ from stock import HERE
 from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, wood
 
 OUT = HERE/"draft"/"maps"
-WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(74, 84, 84), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.007, deep=.009,
+WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134, 128), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.006, deep=.009,
                      proud=.003, corner=.018, crooked=.003, chips=.55, pits=.35, tool="none", vary=.45, moss=.16, mosscolour=(86, 104, 70), runs=.55, stain=.55, wet=.15, shine=.24, seed=41)
 
 
@@ -96,7 +96,7 @@ def carved(n=2048, seed=44):
     dip = np.clip(-field.cavity(H, 9), 0, 1.6)
     C = C*(1-.42*np.clip(dip, 0, 1))[..., None]*(.86+.9*(H-.03).clip(-.02, .03)/.075)[..., None]
     c, h, s = field.develop(C.clip(0, 1).astype("f4"), (H*.55+h*.35).astype("f4"), s, 4., "stone", .8)
-    return whitened((c, h, s, 4.), .56, .72)
+    return whitened((c, h, s, 4.), .62, .72)
 
 
 def crystal(n=512, seed=9):
@@ -108,6 +108,18 @@ def crystal(n=512, seed=9):
     c = field.mix(np.array((.10, .34, .48), "f4"), np.array((.62, .90, .96), "f4"), t)
     c = c+(vein*.25)[..., None]
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.35+.65*t)[..., None]*.95).clip(0, 1).astype("f4")
+
+
+def worn(n=1024, seed=71):
+    """Dark limestone rubbed by hands for a thousand years: no crack left open, soft beds and pale fossils under a shine."""
+    N = field.noise
+    q = lambda k, a, b, c, **e: N(seed+k, a, b, c, shape=(n, n), **e)
+    bed, cloud, fine, pit = q(0, 3, 40, 1.0, stretch=.7), q(1, 2, 9, 1.4), q(2, 60, 300, .5), q(3, 30, 120, .4)
+    C = field.mix(np.array((.070, .078, .084), "f4"), np.array((.205, .212, .208), "f4"), np.clip(.45+.13*bed+.15*cloud+.10*fine, 0, 1))
+    shell = field.ease(pit, 2.0, 2.5)
+    C = field.mix(C, np.array((.30, .30, .27), "f4"), .6*shell)
+    h = .0025*bed+.005*cloud+.0006*fine-.0006*shell
+    return C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(.55+.12*cloud-.1*fine, .2, .9).astype("f4"), 3.2, None, None
 
 
 def books(n=2048, seed=61):
@@ -175,22 +187,23 @@ def plain(t):
     return (*t[:4], None, None)
 
 
-def whitened(t, level=.54, hold=.6, tint=(.97, 1.01, 1.0)):
+def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
     """This people's stone is white: the recipe's own depth brings every pale sheet down to Skyrim's grey, so its level is set here, and its contrast eased as far."""
     c = np.asarray(t[0], "f4")
     y = c @ np.array((.2126, .7152, .0722), "f4")
     k = (np.maximum(y, .004)/y.mean())**(hold-1)*level/y.mean()
     grey = y[..., None]
-    c = (grey+(c-grey)*.8)*k[..., None]*np.asarray(tint, "f4")
+    c = (grey+(c-grey)*.6)*k[..., None]*np.asarray(tint, "f4")
     return (np.clip(c, 0, .92), *t[1:4], None, None)
 
 
 ALL = dict(
     AyWhite=lambda: whitened(masonry.stone(WALL)),
-    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.010, chips=.6, seed=43)), .38, .7),
+    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.010, chips=.6, seed=43)), .46, .66),
     AyTrim=carved, AyWelk=crystal, AyBook=books, land=land,
     AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
-    AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.42, contrast=.7, seed=12))),
+    AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),
+    AyWorn=worn,
     AySilt=lambda: plain(plaster.plaster(plaster.Plaster(base=(128, 124, 112), under=(96, 92, 82), beneath="mud", trowel=0., wave=.012, drift=.12, flaked=0., fallen=0., cracks=.55, mends=0., shine=.3, seed=17))),
     AyCover=lambda: (*cliff.cover(3), None),
     AyLeaf=lambda: _leaf(leaf.leaf(leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226), flowers=.35, plants=leaf.PLANTS))),

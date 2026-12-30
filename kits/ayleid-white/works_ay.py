@@ -5,7 +5,7 @@ import numpy as np
 
 import bays
 from bays import H, band, block, bone, rng, root, run, shaft, spun, toward
-from stock import BRONZE, COVER, DARK, PAVE, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
+from stock import BRONZE, COVER, DARK, PAVE, SILT, SILVER, TRIM, WELK, WHITE, jag, slab, sweep, unit
 from lite import craft, parts
 from lite.mesh import TILE, Face, Mesh
 
@@ -434,6 +434,42 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
     return m
 
 
+def walk(r0=15.5, r1=18.2, span=math.pi/12, col=1., post=True):
+    """A wedge of the walk behind the highest seats, with a kerb on its outer side and a block for a column to stand on."""
+    m = Mesh()
+    ringband(m, PAVE, r0-.1, 0, r1-.35, 0, -span/2, span/2, 3, None, col)
+    ringband(m, TRIM, r1-.35, 0, r1-.35, .24, -span/2, span/2, 3, (.13, .24), .9)
+    ringband(m, WHITE, r1-.35, .24, r1, .24, -span/2, span/2, 3, None, 1.)
+    a, b = arc(r1, -span/2, span/2, 3), None
+    for i in range(3):
+        toward(m, WHITE, [(*a[i], -.6), (*a[i+1], -.6), (*a[i+1], .24), (*a[i], .24)], (99, 0, 0), .8)
+    m.solid(((r0+r1)/2, 0, -.2), (r1-r0+.1, 2*r1*math.tan(span/2), .4))
+    m.solid((r1-.17, 0, .1), (.35, 2*r1*math.tan(span/2), .3))
+    if post:
+        slab(m, TRIM, r1-1.25, -.45, r1-.35, .45, 0, .16, .02, row=band("plain"))
+    return m
+
+
+def lintel(r=17.4, span=math.pi/12, seed=0):
+    """A curved beam from column to column round a ring, a frieze of script on both faces. It lies at z = 0."""
+    m, g = Mesh(), rng(f"lintel{seed}")
+    n = 3
+    A = np.linspace(-span/2-.02, span/2+.02, n+1)
+    P = np.array([(r*math.cos(a), r*math.sin(a), .32) for a in A])
+    for o0, o1, z0, z1, row in ((-.32, -.32, 0, .5, "script"), (.32, .32, 0, .5, "script"), (-.32, .32, 0, 0, "plain"), (-.40, .40, .66, .66, "plain"), (-.32, -.40, .5, .66, "mould"), (.32, .40, .5, .66, "mould")):
+        for i in range(n):
+            q = [np.array(((r+o)*math.cos(A[k]), (r+o)*math.sin(A[k]), z)) for k, o, z in ((i, o0, z0), (i+1, o0, z0), (i+1, o1, z1), (i, o1, z1))]
+            c = P[i]*.5+P[i+1]*.5
+            mid = sum(q)/4
+            v0, v1 = band(row)
+            toward_uv(m, TRIM, q, c+(mid-c)*30, [(i*.38, v0), (i*.38+.38, v0), (i*.38+.38, v1), (i*.38, v1)], .55 if z1 == 0 else 1.)
+    for k in (0, -1):
+        c = np.array((math.cos(A[k]), math.sin(A[k]), 0))
+        toward(m, WHITE, [c*(r-.32), c*(r+.32), c*(r+.4)+(0, 0, .66), c*(r-.4)+(0, 0, .66)], c*r+np.array((-c[1], c[0], 0))*(9 if k else -9), .85)
+    m.solid((r, 0, .33), (.7, 2*r*math.tan(span/2), .66))
+    return m
+
+
 def disc(r=7.5, n=48, mark=True):
     """A round paved stage with a ring of script and the well at its middle."""
     m = Mesh()
@@ -537,11 +573,11 @@ def toward_uv(m, mat, P, eye, uv, col):
 
 
 def spiral_step(rise=.75, n=5, wide=1.45, ring=12):
-    """The stair of a shaft, one bay of it: five steps that stand out of the wall. The bay's face is at y = 0, the room on +y; it rises towards -x, to the left of whoever faces the wall."""
+    """The stair of a shaft, one bay of it: five steps that stand out of the wall. The bay's face is at y = 0, the room on +y; it rises towards +x, to the left of whoever faces the wall."""
     m = Mesh()
     ap = SIDES_OF[ring]
     half = math.pi/ring
-    A = np.linspace(half, -half, n+1)
+    A = np.linspace(-half, half, n+1)
     pt = lambda a, r: np.array((r*math.sin(a), ap-r*math.cos(a), 0.))
     for i in range(n):
         a, b = A[i], A[i+1]
@@ -553,7 +589,7 @@ def spiral_step(rise=.75, n=5, wide=1.45, ring=12):
         toward(m, PAVE, up, (0, 2, 50), 1.)
         toward(m, WHITE, dn, (0, 2, -50), .5)
         toward_uv(m, TRIM, [dn[3], dn[2], up[2], up[3]], (0, ap*3, z), [(0, .13), (.12, .13), (.12, .24), (0, .24)], .95)
-        toward(m, WHITE, [dn[0], dn[3], up[3], up[0]], (60, 1, z), .72)
+        toward(m, WHITE, [dn[0], dn[3], up[3], up[0]], (-60, 1, z), .72)
         c = (pt((a+b)/2, ap-wide/2))
         m.solid((c[0], c[1], z-.2), (abs(P[0][0]-P[1][0])+.12, wide, .4), (a+b)/2)
     return m
@@ -568,7 +604,7 @@ def half_dome(r=8.5, foot=3.2, part=12, seed=0):
     top = [lv+1]*(part+1)
     for i in range(part+1):
         e = min(i, part-i)
-        top[i] = min(lv+1, 2+round(e*1.9+g.uniform(-.8, .8))) if e < 5 else lv+1
+        top[i] = min(lv+1, 2+round(e*(1.0, 2.2)[i < part/2]+g.uniform(-1.6, 1.6))) if e < 6 else lv+1-int(g.integers(0, 2))
     a = lambda i: (i-part/2)*math.pi/12
     k = TILE[WHITE]
     for i in range(part):
@@ -656,17 +692,21 @@ def sluice(open_=.25):
     return m
 
 
-def silt(x0, y0, x1, y1, high, seed=0, edge=.02):
+def silt(x0, y0, x1, y1, high, seed=0, edge=.04, base=0.):
     """A drift of grey silt over a floor or a fen. high(x, y): how deep it lies."""
     m, g = Mesh(), rng(f"silt{seed}")
-    nx, ny = max(2, round((x1-x0)/1.0)), max(2, round((y1-y0)/1.0))
+    nx, ny = max(2, round((x1-x0)/.7)), max(2, round((y1-y0)/.7))
     X, Y = np.linspace(x0, x1, nx+1), np.linspace(y0, y1, ny+1)
     P = np.array([[(x, y, high(x, y)+(.05*math.sin(x*2.3)*math.sin(y*1.9) if high(x, y) > .1 else 0)) for y in Y] for x in X])
-    C = np.clip(.62+.25*np.clip(P[..., 2], 0, 1.4)+g.uniform(-.06, .06, P.shape[:2]), .3, 1.)
+    C = np.clip(.62+.25*np.clip(P[..., 2]-base, 0, 1.4)+g.uniform(-.06, .06, P.shape[:2]), .3, 1.)
     m.grid(SILT, P, P[..., :2]/TILE[SILT], C, True)
     if m.parts[SILT][-1][3][..., 2].mean() < 0:
         m.parts[SILT].pop()
         m.grid(SILT, P, P[..., :2]/TILE[SILT], C, True, back=True)
+    r = m.parts[SILT].pop()                                  # no sheet of it where none lies
+    c = r[0].mean(1)
+    on = np.array([high(x, y) > base+edge for x, y, _ in c])
+    m._put(SILT, *[u[on] for u in r])
     from lite import collide
     for h in collide.follow(m.parts[SILT][-1][0], skin=.2, pitch=.5):
         m.hull(h)
@@ -693,4 +733,368 @@ def stake(h=2.3, seed=0, carved=True):
         p = a+lean*(h*.60)
         craft.rope(m, [p+(.09*(i-1), .09, 0), p+(.10*(i-1), .12, -.22-.06*i), p+(.11*(i-1), .11, -.40-.10*i)], .012, F, sides=4)
     m.solid((0, .22*h/2, h/2), (.2, .4, h))
+    return m
+
+
+# ---- doors and the stage ------------------------------------------------------------------------------------------------------------------------------------
+
+def leaf(w=1.56, t=2.86, bent=False):
+    """Their door: one bone of green bronze on a pivot, ribs like reeds, a ring to pull. Its foot is at the origin, its face to +y; the hinge is on -x."""
+    m = Mesh()
+    o = bone(w, t, 8)
+    for y, s in ((.05, 1), (-.05, -1)):
+        P = [(x, y, z) for x, z in o]
+        toward_poly(m, "AyMetal", P, s, [(p[0]*.5+.5, .04+.40*p[2]/t) for p in P], .8)
+    for i in range(len(o)):
+        a, b = o[i], o[(i+1) % len(o)]
+        toward(m, "AyMetal", [(a[0], -.05, a[1]), (b[0], -.05, b[1]), (b[0], .05, b[1]), (a[0], .05, a[1])], ((a[0]+b[0])*9, 0, t/2+((a[1]+b[1])/2-t/2)*9), .7)
+    for y, s in ((.055, 1), (-.055, -1)):
+        for q in (.62, .34):
+            i = bone(w*q, t*(q*.75+.25), 7)
+            craft.bent(m, [np.array((x, y, z+.12)) for x, z in i[1:]]+[np.array((i[0][0], y, .12))], .045, .035, BRONZE, "strap", up=(0, 1, 0), arris=0.)
+        craft.member(m, (0, y, .1), (0, y, t-.25), .06, .035, BRONZE, "strap", up=(0, 1, 0), arris=0.)
+        for z in (.55, 1.55):
+            x = float(np.interp(z, o[1:10][:, 1], o[1:10][:, 0]))-.03
+            craft.member(m, (-x, y, z), (x, y, z), .10, .03, BRONZE, "strap", up=(0, 0, 1), arris=0.)
+        A = np.linspace(0, math.tau, 11)
+        craft.bent(m, [np.array((w*.27+.09*math.cos(a), y+s*.05, 1.12+.09*math.sin(a))) for a in A], .022, .022, BRONZE, "worn", up=(0, 1, 0), arris=0.)
+    if bent:
+        for rows in m.parts.values():
+            for i, (P, U, C, N) in enumerate(rows):
+                P = P.copy()
+                P[..., 1] += .22*np.clip(P[..., 2]/t, 0, 1)**2*np.sin(P[..., 0]*2.2+.6)
+                rows[i] = (P, U, C, N)
+    m.solid((0, 0, t/2), (w*.9, .12, t))
+    return m
+
+
+def toward_poly(m, mat, P, s, uv, col):
+    n = sum((np.cross(np.subtract(P[i], P[0]), np.subtract(P[i+1], P[0])) for i in range(1, len(P)-1)), np.zeros(3))
+    if n[1]*s < 0:
+        P, uv = P[::-1], uv[::-1]
+    m.poly(mat, P, uv, col)
+
+
+def stage_bay(kind="grate", seed=0):
+    """A bay of a stage wall, 6 m high and finished behind: a tall niche with a bronze grating, or the singers' way with its door thrown down."""
+    from bays import wall
+    from bays import strip as strip_
+    m = Mesh()
+    if kind == "way":
+        m.add(wall("door"))
+    elif kind == "torn":
+        m.add(wall("grate", seed))
+    else:
+        m.add(wall("grate", seed))
+        a = Mesh()
+        parts.panel(a, Face((bays_B/2, 0, 0), (-bays_B/2, 0, 0), (bays_B/2, 0, H), (-bays_B/2, 0, H)), WHITE, [])
+        m.add(a, (0, -.5, 0), math.pi)
+    m.add(strip_("top", True), (0, 0, H))
+    slab(m, TRIM, -bays_B/2, -.62, bays_B/2, .30, H+1.5, H+1.72, .03, row=band("plain"))
+    return m
+
+
+bays_B = 3.
+
+
+def rubble(r=1.8, n=14, seed=0, mat=WHITE, big=.55):
+    """A spill of fallen blocks, the large ones in the middle."""
+    m, g = Mesh(), rng(f"rubble{seed}")
+    for i in range(n):
+        a, q = g.uniform(0, math.tau), r*math.sqrt(g.uniform(0, 1))
+        s = big*g.uniform(.4, 1.)*(1.1-.6*q/r)
+        block(m, (q*math.cos(a), q*math.sin(a), max(0., .25*(1-q/r)*g.uniform(0, 1))), g, s, mat, g.uniform(.75, .95), solid=s > .3)
+    return m
+
+
+def coffer(w=1.15, d=.62, h=.62):
+    """A lord's stone chest: a small tomb with a ridged lid and bronze at its corners. The player opens the game's container set over it."""
+    m = Mesh()
+    slab(m, TRIM, -w/2-.05, -d/2-.05, w/2+.05, d/2+.05, 0, .09, .015, row=band("mould"))
+    slab(m, TRIM, -w/2, -d/2, w/2, d/2, .09, h-.10, 0, row=band("wells"))
+    slab(m, TRIM, -w/2-.04, -d/2-.04, w/2+.04, d/2+.04, h-.10, h, .02, row=band("script"), under=True)
+    slab(m, TRIM, -w/2+.08, -d/2+.10, w/2-.08, d/2-.10, h-.01, h+.09, .04, row=band("plain"))
+    for q in (-1, 1):
+        for s in (-1, 1):
+            craft.member(m, (q*(w/2+.005), s*(d/2+.005), .10), (q*(w/2+.005), s*(d/2+.005), h-.10), .09, .09, BRONZE, "strap", arris=.004)
+    m.solid((0, 0, h/2), (w+.08, d+.08, h+.1))
+    return m
+
+
+# ---- what the dead places are full of -----------------------------------------------------------------------------------------------------------------------
+
+def book_slope(high, x0, y0, x1, y1, loose=260, seed=0, step=.8):
+    """A hillside of books: high(x, y) metres over the ground, pressed below and loose on top."""
+    from carve import loose_books
+    from stock import BOOK
+    m, g = Mesh(), rng(f"slope{seed}")
+    nx, ny = round((x1-x0)/step), round((y1-y0)/step)
+    X, Y = np.linspace(x0, x1, nx+1), np.linspace(y0, y1, ny+1)
+    P = np.array([[(x, y, high(x, y)+g.uniform(-.07, .07)*(high(x, y) > .15)) for y in Y] for x in X])
+    q = np.stack([P[:-1, :-1], P[1:, :-1], P[1:, 1:], P[:-1, 1:]], 2).reshape(-1, 4, 3)
+    q = q[q[..., 2].max(1) > .03]
+    for f in q:                                              # each patch lies as one thing: steps and ledges of pressed books, not a cloth over them
+        n = unit(np.cross(f[2]-f[0], f[3]-f[1]))
+        a = int(np.argmax(np.abs(n*(1, 1, .75))))
+        i, j = ((1, 2), (0, 2), (0, 1))[a]
+        m.quad(BOOK, *f, f[:, [i, j]]/2.+g.integers(0, 4)*.25, np.interp(f[:, 2], [0, 1.2], [.55, 1.])*g.uniform(.8, 1.1))
+    spots = [(x, y) for x, y in zip(g.uniform(x0, x1, loose*3), g.uniform(y0, y1, loose*3)) if high(x, y) > .06][:loose]
+    for i, (x, y) in enumerate(spots):
+        loose_books(m, (x, y, 0), 1, (.01, .01), seed*999+i, high)
+    from lite import collide
+    T = np.concatenate([r[0] for r in m.parts[BOOK]])[:len(q)*2]
+    for h in collide.follow(T, skin=.25, pitch=.5):
+        m.hull(h)
+    return m
+
+
+def shelf_books(m, w, d, h, shelves=4, full=.8, seed=0, back=.06):
+    """Fills a cabinet's boards with rows of old books, standing, leaning and lying."""
+    from stock import BOOK
+    g = rng(f"shelf{seed}")
+    for i in range(shelves):
+        z = .16+(h-.36)*i/shelves
+        x = -w/2+.17
+        while x < w/2-.24:
+            if g.random() > full:
+                x += g.uniform(.1, .4)
+                continue
+            L = min(g.uniform(.25, .7), w/2-.17-x)
+            t, b = g.uniform(.22, .30), g.uniform(.17, .25)
+            if g.random() < .2:
+                t, b, L = g.uniform(.08, .2), .24, min(L, .24)
+            u, v = g.uniform(0, 1), .02+.25*g.integers(0, 4)
+            y0, y1 = back+.10, back+.10+b
+            m.quad(BOOK, (x+L, y1, z), (x, y1, z), (x, y1, z+t), (x+L, y1, z+t), [(u+L/2, v), (u, v), (u, v+t/2), (u+L/2, v+t/2)], g.uniform(.7, 1.1))
+            m.quad(BOOK, (x, y0, z+t), (x+L, y0, z+t), (x+L, y1, z+t), (x, y1, z+t), [(u, v), (u+L/2, v), (u+L/2, v+.05), (u, v+.05)], .5)
+            for e, s in ((x, -1), (x+L, 1)):
+                toward(m, BOOK, [(e, y0, z), (e, y1, z), (e, y1, z+t), (e, y0, z+t)], (e+s*9, .3, z), .5)
+            x += L+g.uniform(.0, .05)
+    return m
+
+
+def bookcase(w=1.8, h=2.7, seed=0, full=.8):
+    m = cabinet(w, h, .52, 5)
+    return shelf_books(m, w, .52, h, 5, full, seed)
+
+
+def rock(size, seed=0, tris=900, rough=.16, hole=None, voxel=None, mat=DARK, worn=.25):
+    """A slab or boulder of the dark limestone, its beds showing. size: half its width, depth and height, its foot at -.6. hole: (radius, height of its middle, depth from the front) of a round mouth worn through it."""
+    import fast_simplification as fs
+    from skimage.measure import marching_cubes
+    from lite import collide
+    s = np.asarray(size, float)
+    v = voxel or max(s)/16
+    lo, hi = -s-v*3, s+v*3
+    ax = [np.arange(a, b+v, v) for a, b in zip(lo, hi)]
+    Q = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
+    e = np.abs(Q)*(1, 1, 1)-s+worn
+    F = np.linalg.norm(np.maximum(e, 0), axis=1)+np.minimum(e.max(1), 0)-worn
+    n = 0
+    for a, k in ((1.1, .6), (2.6, .3), (6., .14)):
+        n = n+k*np.sin(Q[:, 0]*a+seed+1.3*np.sin(Q[:, 1]*a))*np.sin(Q[:, 1]*a*1.2+seed*2+np.sin(Q[:, 2]*a))*np.sin(Q[:, 2]*a*.9+seed*3+Q[:, 0]*a*.3)
+    beds = np.abs(((Q[:, 2]*1.0+.25*Q[:, 0]+seed) % 1.3)-.65)
+    F = F+rough*2*n+.12*np.exp(-(beds/.09)**2)
+    if hole:
+        r, z, d = hole
+        c = np.hypot(Q[:, 0], (Q[:, 2]-z)*.86)-r
+        F = np.maximum(F, -np.where(Q[:, 1] < s[1]+1, np.maximum(c, -(Q[:, 1]+s[1]-9)), 9)) if d is None else np.maximum(F, -np.maximum(c, Q[:, 1]-(-s[1]+d)))
+    V, T, *_ = marching_cubes(F.reshape([len(a) for a in ax]), 0, spacing=(v,)*3)
+    V = V+[a[0] for a in ax]
+    if len(T) > tris:
+        V, T = fs.simplify(V.astype("f4"), T.astype("i4"), target_count=int(tris), agg=4)
+    n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]])
+    ok = np.linalg.norm(n, axis=1) > 1e-7
+    T, n = T[ok], n[ok]
+    if np.einsum("ij,ij->", n, V[T].mean(1)) < 0:
+        T, n = T[:, ::-1], -n
+    N = np.zeros_like(V, float)
+    for k in range(3):
+        np.add.at(N, T[:, k], n)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+    u = n/np.linalg.norm(n, axis=1, keepdims=True)
+    P = V[T].astype(float)
+    side, uv = np.abs(u).argmax(1), np.empty((len(T), 3, 2))
+    for a, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+        q = side == a
+        uv[q] = np.stack((P[q][..., i], P[q][..., j]), -1)/3.2+a*.3
+    green = np.clip((N[:, 2]-.35)*1.6, 0, 1)[:, None]*.55
+    col = (1-green)*1.25+green*np.array((.55, .95, .42))*1.1
+    m = Mesh()
+    m._put(mat, P, uv, np.clip(col*.8, 0, 1)[T], np.where((np.einsum("ijk,ik->ij", N[T], u) > .5)[..., None], N[T], u[:, None]))
+    for h in ([V] if not hole else []):
+        m.hull(h[np.linspace(0, len(h)-1, min(len(h), 60)).astype(int)])
+    if hole:
+        r = hole[0]
+        for q in (-1, 1):
+            m.solid((q*(s[0]+r)/2, 0, 0), (s[0]-r, s[1]*2, s[2]*2))
+        m.solid((0, 0, hole[1]+r+(s[2]-hole[1]-r)/2), (2*r, 2*s[1], s[2]-hole[1]-r))
+    return m
+
+
+def tilt(m, about, a):
+    """Turn a piece about a level axis through its origin ('x' or 'y')."""
+    c, s = math.cos(a), math.sin(a)
+    R = np.array([[1, 0, 0], [0, c, -s], [0, s, c]]) if about == "x" else np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    for rows in m.parts.values():
+        for i, (P, U, C, N) in enumerate(rows):
+            rows[i] = (P @ R.T, U, C, N @ R.T)
+    m.hulls = [np.asarray(h) @ R.T for h in m.hulls]
+    for b in m.boxes:
+        k = np.array([(i, j, q) for i in (-.5, .5) for j in (-.5, .5) for q in (-.5, .5)])*b[3:6]
+        d, e = math.cos(b[6]), math.sin(b[6])
+        m.hulls.append((k @ np.array([[d, -e, 0], [e, d, 0], [0, 0, 1]]).T+b[:3]) @ R.T)
+    m.boxes = []
+    return m
+
+
+def drape(n=6, seed=0, long=(1.2, 3.2), wide=2.6):
+    """Roots that hang over an edge at y = 0, z = 0 and down its face on -y."""
+    m, g = Mesh(), rng(f"drape{seed}")
+    for i in range(n):
+        x = g.uniform(-wide, wide)
+        P = [np.array((x, .12, -.02)), np.array((x, -.07, .03))]
+        L, k = g.uniform(*long), 11
+        s, q = g.uniform(0, 6), g.uniform(.03, .09)
+        for j in range(1, k+1):
+            P.append(np.array((x+q*math.sin(s+j*.9)+q*.6*math.sin(s*2+j*1.7), -.13-.05*math.sin(s+j*.6)**2, -L*j/k)))
+        root(m, P, g.uniform(.025, .06), .85, 6)
+    return m
+
+
+# ---- the Orma's things ---------------------------------------------------------------------------------------------------------------------------------------
+
+def smooth(m, c, prof, n=14, squash=1.):
+    from stock import WORN
+    m.lathe(WORN, c, prof, n, 1.1, squash)
+
+
+def echo_jar(s=1.):
+    """A jar of cut stone that gives back the note of a footstep: it lies on its side in a hole of the wall, its mouth to the way (+y)."""
+    m = Mesh()
+    smooth(m, (0, 0, 0), [(.02, 0), (.20*s, .04*s), (.30*s, .20*s), (.28*s, .38*s), (.15*s, .52*s), (.17*s, .58*s), (.13*s, .57*s), (.11*s, .50*s), (.2*s, .3*s), (.02, .12*s)])
+    return tilt(m, "x", -math.pi/2)
+
+
+def ringing_stones(n=7):
+    """Bars of stone laid on two soft ridges, from the longest to the shortest: struck by hand, each says which way is which. 2.2 m long, 0.9 high."""
+    from stock import WORN
+    m = Mesh()
+    g = rng("ring")
+    for q in (-1, 1):
+        craft.bent(m, [np.array((-1.1, q*.18, .62)), np.array((0, q*.15, .66)), np.array((1.1, q*.10, .62))], .10, .10, craft.Stock(WORN, {"r": (.1, .16), "end": (.1, .16)}, 3.2), "r", arris=.03)
+        for x in (-.95, .95):
+            craft.member(m, (x, q*.17, 0), (x, q*.15, .62), .16, .16, craft.Stock(WORN, {"r": (.2, .28), "end": (.2, .28)}, 3.2), "r", arris=.05, taper=.75)
+    for i in range(n):
+        x, L = -.9+i*1.8/(n-1), .98-.085*i
+        craft.member(m, (x, -L/2, .73), (x, L/2, .73), .17, .085, craft.Stock(WORN, {"r": (.4+.04*i, .5+.04*i), "end": (.4, .5)}, 3.2), "r", arris=.03, col=1.1+g.uniform(-.1, .2))
+    m.solid((0, 0, .39), (2.2, .9, .78))
+    return m
+
+
+def knob_wall(seed=0, w=2.2, h=.7):
+    """Writing for fingers: rows of knobs, hollows and short bars on a smooth slab, at the height of a hand. Its back is at y = 0."""
+    from stock import WORN
+    m, g = Mesh(), rng(f"knobs{seed}")
+    k = 3.2
+    P = np.array([[(x, .07-.05*max(abs(x)/(w/2), abs(z-.9-h/2)/(h/2))**8, z) for x in np.linspace(w/2, -w/2, 9)] for z in np.linspace(.9, .9+h, 5)])
+    m.grid(WORN, P, P[..., [0, 2]]/k, 1.15, True)
+    for r in range(4):
+        x = -w/2+.12
+        while x < w/2-.12:
+            z = .9+.11+r*(h-.2)/3.2
+            if g.random() < .7:
+                c = np.array((x, .068, z))
+                q = g.uniform(.016, .028)
+                A = np.linspace(0, math.tau, 7)
+                R = np.stack([np.stack([c[0]+q*np.cos(A), 0*A+c[1], c[2]+q*np.sin(A)], -1), np.stack([c[0]+q*.6*np.cos(A), 0*A+c[1]+q*.8, c[2]+q*.6*np.sin(A)], -1), np.stack([c[0]+0*A, 0*A+c[1]+q, c[2]+0*A], -1)])
+                m.grid(WORN, R, R[..., [0, 2]]/k, 1.4, True, back=True)
+            x += g.uniform(.07, .15)
+    return m
+
+
+def foxfire(seed=0, s=1.):
+    """Pale fungus that gives its own light: what grew in the Orma's dark after them. Small caps on a patch of rot."""
+    m, g = Mesh(), rng(f"fox{seed}")
+    for i in range(13):
+        a, r = g.uniform(0, math.tau), .55*s*math.sqrt(g.uniform(0, 1))
+        h, q = g.uniform(.05, .22)*s, g.uniform(.03, .085)*s
+        c = np.array((r*math.cos(a), r*math.sin(a), -.02))
+        m.lathe("AyWelk", c, [(q*.25, 0), (q*.2, h*.8), (q, h*.82), (q*.75, h+q*.35), (.004, h+q*.5)], 7, np.array((.55, .7, .9, 1., 1.)))
+    return m
+
+
+# ---- the frontier: a living house in a dead arch --------------------------------------------------------------------------------------------------------------
+
+def infill(kind="window", w=5.2, t=4.6, seed=0, inner=False):
+    """What closes an arch of the causeway: brick to the hip, plaster between oak above, following the bone. Its outer face is y = 0 looking to -y. kind: door, window, plain."""
+    from stock import BRICK, PANE, PLASTER, W as OAK
+    m, g = Mesh(), rng(f"infill{kind}{seed}{inner}")
+    f = Face((-w/2, 0, 0), (w/2, 0, 0), (-w/2, 0, t), (w/2, 0, t)) if not inner else Face((w/2, .26, 0), (-w/2, .26, 0), (w/2, .26, t), (-w/2, .26, t))
+    o = bone(w, t, 9, w/2)
+    from shapely import Polygon, box as sbox, get_parts, orient_polygons
+    hole = {"door": sbox(w/2-.62, 0, w/2+.62, 2.25), "window": sbox(w/2-.62, 1.35, w/2+.62, 2.55), "plain": Polygon()}[kind]
+    whole = Polygon(o)
+    for mat, part, c in ((BRICK, whole & sbox(0, 0, w, 1.12), .85), (PLASTER, whole & sbox(0, 1.12, w, t), 1.)):
+        for p in get_parts(part-hole):
+            if p.geom_type != "Polygon" or p.area < .01:
+                continue
+            q = np.array(orient_polygons(p).exterior.coords)[:-1]
+            m.poly(mat, f.at(q[:, 0], q[:, 1]), f.uv(q[:, 0]+seed*1.3, q[:, 1], mat), c)
+    p3 = lambda x, z, d=.03: f.at(x, z, d)
+    O = lambda a, b, ww=.17, h=.12, r="beam0": craft.member(m, a, b, ww, h, OAK, r, col=g.uniform(.75, 1.), seed=int(g.integers(999)), up=f.out, arris=.012)
+    half = lambda z: float(np.interp(z, o[1:11][:, 1], o[1:11][:, 0]-w/2))
+    O(p3(w/2-half(1.12)+.05, 1.14), p3(w/2+half(1.12)-.05, 1.14), .20, .16)
+    O(p3(w/2-half(2.72)+.05, 2.72), p3(w/2+half(2.72)-.05, 2.72), .16, .12, "beam1")
+    for x in (-1.45, -.75, .75, 1.45):
+        zt = float(np.interp(abs(x), o[1:11][::-1, 0]-w/2, o[1:11][::-1, 1]))
+        O(p3(w/2+x, 1.2), p3(w/2+x, zt-.05), .15, .11)
+    O(p3(w/2-1.45, 1.3), p3(w/2-half(2.6)+.15, 2.6), .13, .09, "beam1"), O(p3(w/2+1.45, 1.3), p3(w/2+half(2.6)-.15, 2.6), .13, .09, "beam1")
+    if kind == "window":
+        q = [(w/2-.62, 1.35), (w/2+.62, 1.35), (w/2+.62, 2.55), (w/2-.62, 2.55)]
+        for i in range(4):
+            a, b = q[i], q[(i+1) % 4]
+            toward(m, PLASTER, [f.at(*a), f.at(*b), f.at(*b, -.13), f.at(*a, -.13)], f.at(w/2, 1.95, 2.), .7)
+        m.quad(PANE, *[f.at(*p, -.12) for p in q], [(0, 0), (1, 0), (1, 1), (0, 1)], 1.)
+        for x in (-.62, 0, .62):
+            O(p3(w/2+x, 1.3, -.05), p3(w/2+x, 2.6, -.05), .07, .07)
+        O(p3(w/2-.8, 1.32, .06), p3(w/2+.8, 1.32, .06), .10, .22, "edge")
+        if not inner:
+            for q_ in (-1, 1):                               # shutters laid back
+                for b in range(3):
+                    x = w/2+q_*(.72+b*.19)
+                    craft.member(m, p3(x, 1.4, .07), p3(x, 2.52, .07), .18, .035, OAK, f"board{b}", up=f.out, col=.9, arris=0.)
+                for z in (1.6, 2.3):
+                    craft.member(m, p3(w/2+q_*.64, z, .10), p3(w/2+q_*1.2, z, .10), .09, .03, OAK, "board3", up=f.out, arris=0.)
+    elif kind == "door":
+        for x in (-.70, .70):
+            O(p3(w/2+x, 0, .02), p3(w/2+x, 2.35, .02), .18, .20)
+        O(p3(w/2-.85, 2.36, .04), p3(w/2+.85, 2.36, .04), .22, .24)
+        for i in range(4):
+            q = [(w/2-.62, 0), (w/2+.62, 0), (w/2+.62, 2.25), (w/2-.62, 2.25)]
+            a, b = q[i], q[(i+1) % 4]
+            toward(m, OAK.mat, [f.at(*a), f.at(*b), f.at(*b, -.26), f.at(*a, -.26)], f.at(w/2, 1., 2.), .6)
+    if not inner:
+        if kind == "door":
+            for q in (-1, 1):
+                m.solid((q*(w/4+.31), .13, t/2), (w/2-.62, .26, t))
+            m.solid((0, .13, (2.3+t)/2), (1.24, .26, t-2.3))
+        else:
+            m.solid((0, .13, t/2), (w, .26, t))
+    return m
+
+
+def oak_leaf(w=1.2, h=2.22):
+    """The house's own door: oak boards, two bronze straps taken from the ruin. Hinge at -x, face to -y."""
+    from stock import W as OAK
+    m = Mesh()
+    n = 5
+    for i in range(n):
+        x = -w/2+(i+.5)*w/n
+        craft.member(m, (x, 0, .02), (x, 0, h), w/n-.008, .055, OAK, f"board{i % 4}", up=(0, 1, 0), col=.8+.05*(i % 3), arris=.004)
+    for z in (.45, 1.7):
+        craft.member(m, (-w/2+.02, -.035, z), (w/2-.12, -.035, z), .09, .016, BRONZE, "strap", up=(0, 0, 1), arris=0.)
+        craft.member(m, (-w/2+.02, .035, z), (w/2-.02, .035, z), .14, .03, OAK, "board1", up=(0, 0, 1), arris=0.)
+    craft.pin(m, (w/2-.14, -.09, 1.08), (w/2-.14, .09, 1.08), .022, BRONZE, "worn")
+    m.solid((0, 0, h/2), (w, .1, h))
     return m

@@ -178,18 +178,25 @@ def wall(kind="plain", seed=0):
         m.solid((0, -T/2, (t+H)/2), (w, T, H-t))
         return m
     if kind == "broken":
-        n = 17
-        o = np.array([(s+1.02*math.cos(a)*(1.12 if q % 2 else .82)*g.uniform(.86, 1.12), 1.72+1.25*math.sin(a)*(.84 if q % 2 else 1.12)*g.uniform(.88, 1.1)) for q, a in enumerate(np.linspace(0, math.tau, n+1)[:-1])])
+        from shapely import box as sbox, orient_polygons, union_all
+        rows = []                                           # it broke along its courses: a stack of missing blocks
+        for q in range(5):
+            w = (.55, 1.0, .95, .72, .35)[q]*g.uniform(.85, 1.2)
+            c = s+g.uniform(-.18, .18)
+            rows.append(sbox(c-w, .55+q*.52, c+w, .55+(q+1)*.52))
+        o = np.array(orient_polygons(union_all(rows)).exterior.coords)[:-1]
         parts.panel(m, f, WHITE, [o], tint=tone)
-        O = f.at(o[:, 0], o[:, 1])
-        D = O+np.array([(0, -g.uniform(.16, .34), 0) for _ in O])
-        E = f.at(s+(o[:, 0]-s)*.55, 1.6+(o[:, 1]-1.6)*.5)+np.array([(0, g.uniform(-.10, .10), 0) for _ in O])
-        c = np.array((0, .16, 1.35))
-        for i in range(n):                                  # the broken edge, and the earth behind it swelling into the room
-            j = (i+1) % n
-            toward(m, WHITE, (O[i], O[j], D[j], D[i]), (0, .6, 1.7), .62)
-            toward(m, SILT, (D[i], D[j], E[j], E[i]), (0, 3, 1.7), .55)
-            toward(m, SILT, (E[i], E[j], c), (0, 3, 1.7), .8)
+        for i in range(len(o)):
+            a, q = f.at(*o[i]), f.at(*o[(i+1) % len(o)])
+            toward(m, WHITE, (a, q, q-(0, .34, 0), a-(0, .34, 0)), (0, .4, 1.8), .62)
+        X, Y = np.linspace(-1.35, 1.35, 9), np.linspace(.4, 3.3, 9)
+        E = np.array([[(x, -.36+.20*math.exp(-((x/.8)**2+((z-1.2)/.9)**2))+g.uniform(-.05, .05), z) for x in X] for z in Y])
+        k = TILE[COVER]
+        m.grid(COVER, E, np.stack([E[..., 0]/k+.3, .565+.17*(E[..., 2]-.4)/2.9], -1), g.uniform(.5, .75, (9, 9, 1))*np.array((1., .86, .7)), True)
+        if m.parts[COVER][-1][3][..., 1].mean() < 0:
+            x = m.parts[COVER].pop()
+            m._put(COVER, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
+        c = np.array((0, -.10, 1.5))
         for i in range(5):                                  # roots that broke it
             p = [c+(g.uniform(-.5, .5), -.02, g.uniform(-.1, .7))]
             for q in range(6):
@@ -198,6 +205,19 @@ def wall(kind="plain", seed=0):
         for i in range(6):
             block(m, (g.uniform(-1.1, 1.1), g.uniform(.18, .75), 0), g, g.uniform(.22, .46))
         dress(m, 0, None)
+    elif kind in ("raw", "begun"):                           # rock not yet faced: begun has its plinth and first courses laid
+        n, z0 = 9, 0. if kind == "raw" else 1.55
+        X, Y = np.linspace(-B/2, B/2, n), np.linspace(z0, H, 11)
+        edge = lambda x: 1-abs(x/(B/2))**6
+        E = np.array([[(x, .02+edge(x)*(.05+.13*math.sin(x*2.1+seed*2+z)*math.sin(z*1.7+seed)+g.uniform(-.05, .09)), z) for x in X[::-1]] for z in Y])
+        m.grid(DARK, E, np.stack([E[..., 0]/3.2+seed*.3, E[..., 2]/3.2], -1), 1.35*np.interp(E[..., 2], [0, 2], [.6, 1.]).clip(0, .75), True)
+        if kind == "begun":
+            parts.panel(m, f, WHITE, [], h1=1.55-.02, tint=tone)
+            slab(m, WHITE, -B/2, -.3, B/2, .10, 1.5, 1.58, .02)
+            for q in range(3):
+                x = -1.2+q*1.05
+                slab(m, WHITE, x, -.24, x+g.uniform(.7, .95), .09, 1.58, 1.58+g.uniform(.3, .46), .02, g.uniform(.9, 1.))
+            run(m, PLINTH, -B/2, B/2, 0, band("mould"), col=.86)
     elif kind == "arch":
         o = bone(2.05, 3.0, s=s, h=.50)
         parts.panel(m, f, WHITE, [o], tint=tone)
@@ -309,8 +329,6 @@ def strip(kind="mid", both=False):
         if kind == "top":
             run(a, [(.03, 0), (.03, .44)], -B/2, B/2, .62, band("wells"))
             run(a, CORNICE, -B/2, B/2, UP-.42, band("mould"))
-        else:
-            run(a, [(0, 0), (.04, .03), (.04, .22), (0, .25)], -B/2, B/2, .62, band("plain"))
         m.add(a, (0, -T if back else 0, 0), math.pi if back else 0.)
     if both:
         m.quad(WHITE, (-B/2, -T, 0), (B/2, -T, 0), (B/2, 0, 0), (-B/2, 0, 0), None, .55)
@@ -392,6 +410,14 @@ def ceiling(kind="coffer", seed=0):
                 p.append(p[-1]+(g.uniform(-.14, .14)-.05*math.cos(a), g.uniform(-.14, .14)-.05*math.sin(a), -g.uniform(.25, .52)))
             root(m, p, g.uniform(.03, .07), .7)
         return m
+    if kind == "raw":
+        n = 7
+        X = np.linspace(-s, s, n)
+        E = np.array([[(x, y, -(1-max(abs(x), abs(y))/s)**.5*g.uniform(.05, .32)) for y in X] for x in X])
+        m.grid(DARK, E, E[..., :2]/3.2+seed*.3, .62, True, back=True)
+        if m.parts[DARK][-1][3][..., 2].mean() > 0:
+            x = m.parts[DARK].pop()
+            m._put(DARK, *[u[:, ::-1] for u in x[:3]], -x[3][:, ::-1])
     m.quad(TRIM, (-s, s, 0), (s, s, 0), (s, -s, 0), (-s, -s, 0), [(0, .01), (.75, .01), (.75, .12), (0, .12)], .8) if kind == "plain" else None
     if kind == "coffer":
         lv = [(s, 0.), (1.22, 0.), (1.22, .16), (.84, .16), (.84, .32), (.46, .32), (.46, .46), (.0, .46)]

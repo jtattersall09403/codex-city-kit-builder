@@ -18,7 +18,6 @@ import numpy as np
 
 import bays
 from bays import B, H, UP
-from lite.mesh import Mesh
 
 SIDES = dict(n=(0, 1), e=(1, 0), s=(0, -1), w=(-1, 0))
 TURN = dict(n=math.pi, s=0., w=-math.pi/2, e=math.pi/2)     # a wall on that side of a bay: its room face looks back into the bay
@@ -32,6 +31,7 @@ class Place:
 
     def __init__(self, name):
         self.name, self.refs, self.lights, self.fires, self.plants, self.water, self.spots, self.big = name, [], [], [], [], [], [], set()
+        self.things, self.loose, self.furn, self.zones, self.doors, self.free = [], [], [], [], [], []
 
     def put(self, key, make, x, y, z=0., turn=0.):
         """make: a function that gives the piece, called once however often the piece stands."""
@@ -41,13 +41,35 @@ class Place:
         self.refs.append((key, float(x), float(y), float(z), float(turn)))
         return self
 
-    def light(self, at, colour=(.62, .86, 1.), watts=60., radius=6., why="welkynd", shadow=False, beam=None, id=None):
+    def light(self, at, colour=(.80, .93, 1.), watts=60., radius=6., why="welkynd", shadow=False, beam=None, id=None):
         self.lights.append(dict(id=id or f"{why.split()[0]}-{len(self.lights)}", at=[round(float(v), 3) for v in at], colour=list(colour), watts=watts, radius=radius, shadow=shadow, fixture=why, **({"beam": beam} if beam else {})))
+
+    def thing(self, id, key, make, x, y, z=0., turn=0., role="table", top=None, size=(1., 1., 1.), why="", tried="", holds=None, sit=None):
+        """A piece of furniture the kit makes: set down, and told to the room's record. top: (wide, deep, height) of what goods can lie on. size: its outline and height."""
+        self.put(key, make, x, y, z, turn)
+        self.things.append(dict(id=id, key=key, at=[x, y, z], turn=turn, role=role, top=top, size=list(size), why=why, tried=tried, holds=holds, sit=sit))
+        return self
+
+    def goods(self, on, items, why, kind="household", amount="some", owner="free", **k):
+        """Loose things of the game's on a thing of ours, by their ids: on = a thing's id, or a `put` of kits/core/furnish."""
+        self.loose.append(dict(id=f"{on if isinstance(on, str) else 'floor'}-goods-{len(self.loose)}", role="goods", put={"on": on} if isinstance(on, str) else on, goods=kind, owner=owner, amount=amount, items=list(items), why=why, **k))
+        return self
+
+    def held(self, id, piece, role, put, why, **k):
+        """A piece of furniture the game or a mod holds, by its word in kits/core/furnish/table.json."""
+        self.furn.append(dict(id=id, piece=piece, role=role, put=put, why=why, **k))
+        return self
 
     def add(self, other, at=(0, 0, 0), turn=0.):
         c, s = math.cos(turn), math.sin(turn)
         q = lambda x, y, z: (x*c-y*s+at[0], x*s+y*c+at[1], z+at[2])
         self.refs += [(k, *q(x, y, z), a+turn) for k, x, y, z, a in other.refs]
+        self.things += [dict(t, at=list(q(*t["at"])), turn=t["turn"]+turn) for t in other.things]
+        self.loose, self.furn, self.free = self.loose+other.loose, self.furn+other.furn, self.free+other.free
+        for r in other.zones:
+            a, b = q(*r["lo"]), q(*r["hi"])
+            self.zones.append(dict(r, lo=[min(u, v) for u, v in zip(a, b)], hi=[max(u, v) for u, v in zip(a, b)]))
+        self.doors += [dict(d, at=list(q(*d["at"])), turn=d["turn"]+turn) for d in other.doors]
         for a, b in ((self.lights, other.lights), (self.fires, other.fires), (self.plants, other.plants)):
             a += [dict(r, at=[round(v, 3) for v in q(*r["at"])]) for r in b]
         self.water += [dict(w, at=list(q(*w["at"]))) for w in other.water]
@@ -80,7 +102,9 @@ class Halls(Place):
         self.mix, self.g = dict(mix or MIX), bays.rng(f"{name}{seed}")
         self.ceilings = ceilings or dict(coffer=10, broken=.6)
 
-    def room(self, i0, j0, nx, ny, z=0., high=H, floor=0, ceil=None, slab=None):
+    def room(self, i0, j0, nx, ny, z=0., high=H, floor=0, ceil=None, slab=None, name=None):
+        if name:
+            self.zones.append(dict(zone=name, lo=[(i0-.5)*B, (j0-.5)*B, z], hi=[(i0+nx-.5)*B, (j0+ny-.5)*B, z+min(high, H)]))
         for i in range(i0, i0+nx):
             for j in range(j0, j0+ny):
                 self.cells[i, j, floor] = dict(z=float(z), high=float(high), ceil=ceil, slab=slab)
@@ -95,6 +119,7 @@ class Halls(Place):
     def stair(self, i, j, way, z=0., high=H, floor=0, ceil="plain"):
         self.cells[i, j, floor] = dict(z=float(z), high=high+UP, ceil=ceil, slab="none")
         self.stairs[i, j, floor] = way
+        return self
 
     def set(self, i, j, floor=0, **k):
         self.cells[i, j, floor].update(k)
@@ -106,7 +131,7 @@ class Halls(Place):
         """kind: a word of bays.wall, or None for no wall at all (something else stands there), or (key, maker)."""
         self.walls[(*cell, floor), side] = kind
 
-    def lamp(self, cell, side, along=0., z=2.35, floor=0, watts=55.):
+    def lamp(self, cell, side, along=0., z=2.35, floor=0, watts=110.):
         """A welkynd lamp on a wall."""
         import works_ay
         c = self.cells[(*cell, floor)]
@@ -141,7 +166,7 @@ class Halls(Place):
                 self.put(f"AyFloor{k.title()}{n}", lambda k=k, n=n: bays.floor(k, n), x, y, z, math.pi/2*int(g.integers(4)))
             k = c["ceil"] or cn[g.choice(len(cn), p=cw)]
             if k != "none":
-                n = int(g.integers(3)) if k == "broken" else 0
+                n = int(g.integers(3)) if k in ("broken", "raw") else 0
                 self.put(f"AyCeil{k.title()}{n}", lambda k=k, n=n: bays.ceiling(k, n), x, y, top, math.pi/2*int(g.integers(4)))
             for s, (dx, dy) in SIDES.items():
                 o = (i+dx, j+dy, f)
@@ -161,7 +186,7 @@ class Halls(Place):
                     if isinstance(k, tuple):
                         self.put(k[0], k[1], ex, ey, z, t)
                     else:
-                        n = int(g.integers(3)) if k in ("plain", "broken") else 0
+                        n = int(g.integers(3)) if k in ("plain", "broken", "raw", "begun") else 0
                         self.put(f"AyWall{k.title()}{n}", lambda k=k, n=n: bays.wall(k, n), ex, ey, z, t)
                     self.top(z+H, top, ex, ey, t, k)
                     continue
@@ -223,8 +248,24 @@ class Halls(Place):
                     self.put(f"AyPierUp{arc.title()}", lambda arc=arc: bays.pier_up(arc), x, y, z0+H+k*UP, a)
 
 
-def floor_mesh(m=None):
-    return m or Mesh()
+def ring_room(name, n=8, storeys=1, doors=(), kinds=("arch", "plain", "niche"), domed=2.8, mark=True, z=0., seed=0):
+    """A round room or a shaft: n bays (8 or 12) about the origin. doors: {(storey, bay): 'door' or None}; bay i looks towards angle i/n of a turn from east."""
+    import works_ay as W
+    P, doors = Place(name), dict(doors)
+    ap = W.SIDES_OF[n]
+    for f in range(storeys):
+        for i in range(n):
+            a = i*math.tau/n
+            k = doors.get((f, i), kinds[(i+f+seed) % len(kinds)])
+            if k:
+                P.put(f"AyWall{k.title()}0", lambda k=k: bays.wall(k, 0), ap*math.cos(a), ap*math.sin(a), z+f*H, a+math.pi/2)
+            b, r = a+math.pi/n, ap/math.cos(math.pi/n)
+            P.put("AyPierHalf", bays.pier, r*math.cos(b), r*math.sin(b), z+f*H, b+math.pi/2)
+    P.put(f"AyRoundFloor{n}{int(mark)}", lambda: W.round_floor(n, mark=mark), 0, 0, z)
+    if domed:
+        P.put(f"AyDome{n}", lambda: W.dome(n, domed), 0, 0, z+storeys*H)
+    P.zones.append(dict(zone=name, lo=[-ap*.8, -ap*.8, z], hi=[ap*.8, ap*.8, z+H]))
+    return P
 
 
 def write(path, data):

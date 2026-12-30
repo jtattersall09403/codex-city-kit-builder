@@ -11,11 +11,11 @@ from lite.show import Stage
 
 SKINS = {k: (1, (.5, .5, .5), v["gloss"], v["spec"]) for k, v in stock.LOOKS.items()}
 SKINS.update(land=(1, (.1, .1, .05), 12, .1), water=(1, (.01, .015, .012), 400, .5), _wood=(1, (.10, .062, .036), 20, .15), _cloth=(1, (.22, .16, .10), 8, .05))
-HOURS = dict(day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(9, 262), sky=.42), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(10, 95), sky=.5))
+HOURS = dict(day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(13, 262), sky=.8), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(10, 95), sky=.5))
 
 
 class Look(Stage):
-    def __init__(self, hour="day", inside=False, ambient=(.045, .055, .065)):
+    def __init__(self, hour="day", inside=False, ambient=(.030, .034, .038)):
         h = HOURS[hour]
         super().__init__(SKINS, cutout=(stock.LEAF, stock.COVER, stock.FIBRE), maps=stock.HERE/"draft"/"maps", sun=h["sun"], sky=h["sky"], both=("water", "land", stock.CLOTH))
         self.hour, self.inside = hour, inside
@@ -103,9 +103,6 @@ class Look(Stage):
                 o = self.b.data.objects.new("fire", L)
                 o.location = q["at"]
                 self.s.collection.objects.link(o)
-        if P.plants:
-            from lite import plants
-            plants.draw(self.b, P.plants)
 
     def haze(self, d=.012, colour=(.75, .85, .9)):
         w = self.s.world.node_tree
@@ -114,7 +111,42 @@ class Look(Stage):
         w.links.new(v.outputs[0], next(n for n in w.nodes if n.type == "OUTPUT_WORLD").inputs["Volume"])
 
 
-def shots(P, views, out, hour="day", inside=False, size=(1100, 690), spp=20, exposure=0., extra=None, ambient=(.045, .055, .065)):
+def grass(land, clear=(), seed=3, n=5200, half=42., water=.06):
+    """For the pictures only: the marsh's own grass and fern, which the game lays itself, kept off whatever stands on it. land: the drawn ground; clear: the drawn pieces' triangles."""
+    from lite.mesh import Mesh
+    from scipy.interpolate import RegularGridInterpolator
+    from sheets import leaf
+    P = land.parts["land"][0][0].reshape(-1, 3)
+    X, Y = np.unique(P[:, 0].round(3)), np.unique(P[:, 1].round(3))
+    Z = np.zeros((len(X), len(Y)))
+    Z[np.searchsorted(X, P[:, 0].round(3)), np.searchsorted(Y, P[:, 1].round(3))] = P[:, 2]
+    f = RegularGridInterpolator((X, Y), Z, bounds_error=False, fill_value=-9)
+    taken = set()
+    for T in clear:
+        T = T.reshape(-1, 3, 3)
+        for w in np.random.default_rng(1).dirichlet((1, 1, 1), 40):
+            taken |= set(map(tuple, np.floor((T*w[None, :, None]).sum(1)[:, :2]/.7).astype(int).tolist()))
+    g, m = np.random.default_rng(seed), Mesh()
+    C = leaf.CELLS
+    for _ in range(n):
+        x, y = g.uniform(-half, half, 2)
+        z = float(f((x, y)))
+        k = (int(np.floor(x/.7)), int(np.floor(y/.7)))
+        if z < water or k in taken:
+            continue
+        c = "fern" if g.random() < .16 else "grass"
+        r = C[c]
+        s, a = g.uniform(.45, 1.05)*(1. if c == "grass" else .9), g.uniform(0, math.pi)
+        for q in (0, 1.57):
+            d = np.array((math.cos(a+q), math.sin(a+q), 0))*s*.55
+            o = np.array((x, y, z-.04))
+            t = np.array((g.uniform(-.12, .12), g.uniform(-.12, .12), s))
+            v = g.uniform(.6, 1.05)
+            m.quad(stock.LEAF, o-d, o+d, o+d+t, o-d+t, [(r[0], 1-r[3]), (r[2], 1-r[3]), (r[2], 1-r[1]), (r[0], 1-r[1])], [v*.6, v*.6, v, v], [(0, 0, 1)]*4)
+    return m
+
+
+def shots(P, views, out, hour="day", inside=False, size=(1100, 690), spp=20, exposure=0., extra=None, ambient=(.030, .034, .038)):
     S = Look(hour, inside, ambient)
     S.show(P, extra)
     for n, (eye, aim, lens, *e) in views.items():
