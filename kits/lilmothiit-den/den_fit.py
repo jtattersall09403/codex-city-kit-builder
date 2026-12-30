@@ -107,11 +107,11 @@ def mouth(m, at, a, w, h, seed=0, charms_=True, cloth=True):
     tops = []
     for k in (-1, 1):
         q = at+s*k*(w/2+.17)
-        tops.append(post(m, q-[0, 0, .05], h*.93, .125, (-s*k*.07)[:2], seed+k+2, rings=(.40, .80)))
+        tops.append(post(m, q-[0, 0, .55], h*.93+.50, .125, (-s*k*.09)[:2], seed+k+2, rings=((.40*h+.5)/(h*.93+.5), (.76*h+.5)/(h*.93+.5))))
     P, r = [], []
     for t in np.linspace(-1, 1, 13):                        # the lintel: bowed up, its ends turned down and in
         x = t*(w/2+.46)
-        z = h*.93+.34*(1-t*t)-.02
+        z = h*.93+.34*(1-t*t)-.34*(1-((w/2+.10)/(w/2+.46))**2)+.05      # it lies in the posts' forked heads
         P.append(at+s*x+[0, 0, z]+o*.02)
         r.append(.135-.03*abs(t))
     for k, i in ((-1, 0), (1, -1)):
@@ -123,8 +123,9 @@ def mouth(m, at, a, w, h, seed=0, charms_=True, cloth=True):
     F.limb(m, P, r, W, "beam1", 8, C)
     for q in tops:
         craft.bind(m, q-[0, 0, .16], (0, 0, 1.), .125, 5, S, rope=.013, sides=8, col=(1.1, .8, .55))
-    ring_of_tails(m, at+[0, 0, h*.93+.32], s, .132, 7, seed, .34)
-    F.limb(m, [at-s*(w/2+.1)+[0, 0, -.02], at+[0, 0, -.005], at+s*(w/2+.1)+[0, 0, -.02]], .075, W, "beam0", 7, (1.15, 1.08, .95))
+        craft.bind(m, q+s*0+[0, 0, .10], s, .150, 6, S, rope=.014, sides=8, col=(1.0, .72, .48))
+    ring_of_tails(m, at+[0, 0, h*.93+.05+.34*((w/2+.10)/(w/2+.46))**2], s, .132, 7, seed, .34)
+    F.limb(m, [at-s*(w/2+.1)+[0, 0, -.07], at+[0, 0, -.055], at+s*(w/2+.1)+[0, 0, -.07]], .095, W, "beam0", 7, (1.15, 1.08, .95))
     if cloth:
         z = h*.93+.12
         m.add(wares.cloth([at-s*w*.46-o*.10+[0, 0, z], at+s*w*.46-o*.10+[0, 0, z], at+s*w*.45-o*.05+[0, 0, z-.03], at-s*w*.45-o*.05+[0, 0, z-.03]], dyes(), "orange", sag=.03, hem="swag", drop=.26, seed=seed))
@@ -165,15 +166,18 @@ def door(w, h, seed=0):
 def rib(m, at, a, w, h, seed=0, t=.12, col=.9, ties=True, broken=False, grow=.0):
     """A bent rib under a dug roof: two poles pulled together and bound at the crown. at: the floor under its middle; it stands across the turn a."""
     at, s = np.asarray(at, float), side(a)
-    A = F.arch(w-.06+grow, h-.05+grow, 15)
+    A = F.arch(w-.06+grow, h-.05+grow, 25)
     P = [at+s*x+[0, 0, max(z-.06, -.1)] for x, z in A]
     if broken:
-        P = P[:10]
-    for q, k in ((P[:9], 1), (P[:5:-1], 2)):
+        P = P[:16]
+    for q, k in ((P[:15], 1), (P[:9:-1], 2)):
         if len(q) > 2:
             craft.bent(m, q, t, t*.85, W, "beam0" if k == 1 else "beam1", up=out(a), arris=.014, col=col, seed=seed+k)
     if ties and not broken:
-        craft.turns(m, at+[0, 0, h-.06], s, t*1.15, t*1.9, 4, .012, S, up=(0, 0, 1), col=(1.1, .8, .55))
+        for x in (-.16, .16):                               # where the two poles lie side by side they are bound twice
+            craft.turns(m, at+s*x+[0, 0, h-.135], s, t*1.25, t*1.25, 4, .011, S, up=(0, 0, 1), col=(.85, .62, .42))
+    for k in (-1, 1):
+        cliff_stone(m, at+s*k*(w/2-.03)-[0, 0, .06], t*1.25, seed+k+5)
 
 
 def prop(m, a, b, seed=0, r=.075):
@@ -331,6 +335,20 @@ def shelf(c, a, z=.95, w=1.5, h=.50, deep=.42):
 SHELVES = (.9, 1.5, 2.3)
 
 
+def awning(m, a, b, c, d, row="brown", seed=0):
+    """A cloth pitched for shade: a, b its high edge, c, d its low one (c under b). It sags between its ties, laps its ridge pole, and every corner is roped to a peg or a pole."""
+    a, b, c, d = (np.asarray(p, float) for p in (a, b, c, d))
+    X, Y = np.linspace(0, 1, 13), np.linspace(-.10, 1, 9)
+    over = lambda y: max(0., -y)
+    G = np.array([[(a*(1-x)+b*x)*(1-max(y, 0))+(d*(1-x)+c*x)*max(y, 0)+F.unit(a-d)*over(y)*1.1-np.array([0, 0, 1.])*(over(y)*2.6+(.13*math.sin(math.pi*x)*math.sin(math.pi*max(y, 0))+.05*abs(math.sin(2*math.pi*x))*max(y, 0)+.018*math.sin(x*23+y*5+seed)*max(y, 0))) for x in X] for y in Y])
+    D = dyes()
+    m.grid("LmCloth", G, np.stack(np.broadcast_arrays(X[None]*.8+.1, D.v(row, np.linspace(.97, .04, 9))[:, None]), -1), np.interp(Y, [-.1, 0, .1, 1.], [.7, .8, 1., .92])[:, None, None]*np.ones(G.shape), True)
+    m.grid("LmCloth", G-[0, 0, .012], np.stack(np.broadcast_arrays(X[None]*.8+.1, D.v(row, np.linspace(.97, .04, 9))[:, None]), -1), .55, True)
+    F.limb(m, [a-(b-a)*.08, (a+b)/2+[0, 0, .02], b+(b-a)*.08], .038, W, "beam1", 6, .95)
+    for p, k in ((a, 1), (b, -1)):
+        craft.bind(m, p+(b-a)*.02*k, b-a, .05, 4, S, rope=.010, sides=7)
+
+
 def cloth_panel(m, c, a, z, w, h, row="orange", seed=0):
     """A hanging on a chamber's wall, from a pole."""
     s, o = c.side(a), -c.dir(a)
@@ -341,20 +359,33 @@ def cloth_panel(m, c, a, z, w, h, row="orange", seed=0):
 
 
 def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
-    """Roots come through a dug roof."""
+    """Roots come through a dug roof and feel their way down its wall: thick where they enter, lying on the earth all the way, forked, each end pressed into it."""
     g = np.random.default_rng(seed+9)
-    for i in range(n):
-        a, k = g.uniform(0, TAU), g.uniform(.15, spread)
-        r = c.R*k
-        z = float(np.interp(-r, -c.r_, c.z_))
-        p = c.at+c.dir(a)*r+[0, 0, z+.12]
-        L = g.uniform(*long)
-        d, P, q = np.array([g.normal(0, .5), g.normal(0, .5), -1.]), [p], p
-        for j in range(5):
-            d = F.unit(d+[g.normal(0, .30), g.normal(0, .30), -.12])
-            q = q+d*L/5
-            P.append(q)
-        F.limb(m, P, np.linspace(g.uniform(.025, .055), .004, 6), W, "beam0", 5, np.array([.95, .85, .72])*g.uniform(.8, 1.1), tip=False)
+    col = np.array([.95, .85, .72])
+    L, busy = c.v_[-1], [(q[0], q[1]) for q in c.niches]
+    def crawl(u, v, length, r, k, away):
+        P, d = [], g.normal(0, .5)
+        while length > 0 and v > 1.0:
+            a = u/c.R
+            z = float(np.interp(v, c.v_, c.z_))
+            if any(abs(math.remainder(a-b, TAU))*c.rz(z) < .55 and -.2 < z-h < .75 for b, h in busy) or z < 2.7 and any(abs(math.remainder(a-q[0], TAU))*c.R < q[5]/2+.3 for q in c.gates):
+                break
+            p = c.f(np.array(u), np.array(v))
+            P.append(p-np.array([*(p-c.at)[:2], 0])/max(.3, np.hypot(*(p-c.at)[:2]))*r*(.55-.75*len(P)/9))
+            t = .22
+            d = .7*d+g.normal(0, .32)
+            q = max(.35, float(np.interp(v, c.v_, c.r_)))
+            u, v, length = u+t*math.sin(d)*c.R/q, v-t*math.cos(d*.8), length-t
+        if len(P) > 2:
+            P[-1] = P[-1]+F.unit(P[-1]-(c.at+[0, 0, c.H*.4]))*(r+.03)      # its end goes back into the earth
+            F.limb(m, P, np.linspace(r, r*.22, len(P)), W, "beam0", 6 if r > .03 else 5, col*k, tip=False)
+        return P
+    for _ in range(n):
+        a, v = g.uniform(0, TAU), L*(1-g.uniform(.12, .42))
+        r, k, ln = g.uniform(.030, .062), g.uniform(.75, 1.05), g.uniform(*long)*1.25
+        P = crawl(a*c.R, v, ln, r, k, 0)
+        for q in range(2):                                  # and forks off it
+            crawl(a*c.R+g.normal(0, .12)*c.R/max(.4, c.rz(float(np.interp(v, c.v_, c.z_)))), v-g.uniform(.15, .5), ln*g.uniform(.4, .7), r*.55, k, 1)
 
 
 # ---------------------------------------------------------------- furniture the fox-folk alone have
@@ -526,6 +557,9 @@ def jar(m, at, h=.8, r=.26, ware=0, seed=0, lid=False, state="whole", sunk=0., l
         m.poly(GOODS, q[::-1], [(.1, v(.5)), (.16, v(.5)), (.16, v(.62)), (.1, v(.62))], .5)
 
 
+CLAY_ = craft.Stock(EARTH, dict(all=(0., 1.)), 4., "all")
+
+
 def neck_jars(m, c, turns, z=.5, seed=0, deep=.34):
     """Jars bedded in a chamber's wall up to their necks, mouths out: whole, open and smashed by turns."""
     for i, a in enumerate(turns):
@@ -540,6 +574,10 @@ def neck_jars(m, c, turns, z=.5, seed=0, deep=.34):
             for P, UV, C, N in rows:
                 q._put(mat, P @ R, UV, C, N @ R)
         m.add(q, c.at+c.dir(a)*(r+deep)+[0, 0, z], a)
+        o, y = -c.dir(a), c.side(a)                         # pressed into a collar of clay, thickest under it
+        e = c.at+c.dir(a)*(r-.01)+[0, 0, z+.03]
+        A = np.linspace(0, TAU, 15)
+        F.limb(m, [e+y*math.cos(b)*.24+np.array([0, 0, 1.])*math.sin(b)*.235+o*.02*math.sin(b*3+i) for b in A], .06+.035*np.clip(-np.sin(A), 0, 1), CLAY_, "all", 6, .95, tip=False, up=(0, 0, 1))
 
 
 def vent(m, at, h=.7, r=.19, seed=0, lean=(.05, 0)):
@@ -563,9 +601,11 @@ def line_pole(m, at, bend, h=3.2, pipe=None, seed=0):
         if seed % 3 != 1:                                   # a streamer of oiled paper that has torn in the wind
             d = np.array([*(bend/max(.01, np.hypot(*bend))), 0.])
             t = np.linspace(0, 1, 6)
-            top = P[-3]
+            top = P[-3]-d*.07+np.array([0, 0, .11])
+            craft.bind(m, P[-3], P[-2]-P[-3], .030, 5, S, rope=.008, sides=6, col=(1.1, .8, .55))
             card(m, [[top+d*1.5*x+np.array([0, 0, -.22*y*(1-.5*x)-.30*x*x+.10*math.sin(x*8+seed)]) for x in t] for y in (0., 1.)], PAPERS["ribbon"], col=1.05)
-        kite_scrap = [[P[-2]+[x*.12, .02*x, -y*.3] for x in (-.5, .5)] for y in (0, .5, 1.)]
+        craft.bind(m, P[-2], P[-1]-P[-2], .022, 3, S, rope=.007, sides=6)
+        kite_scrap = [[P[-2]+[x*.12, .02*x, .04-y*.3] for x in (-.5, .5)] for y in (0, .5, 1.)]
         card(m, kite_scrap, PAPERS["charm2"])
 
 

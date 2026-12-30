@@ -42,14 +42,14 @@ def outside(s):
     p, a, w, hh, _ = h.face(0)
     m = Mesh()
     K.mouth(m, (0, 0, 0), a, w, hh, 1)
-    s.put("MouthTwo", m, o+p+K.out(a)*1.0)
+    s.put("MouthTwo", m, o+p+K.out(a)*1.28)
     s.put("DenDoor", K.door(w, hh, 1), o+p, a)
     s.slot("den/warren", "DomeClan", "DenDoor", o+p, a, hh, "the great dome's door: boards in a bent hoop")
     h, o = dome(s, "DomeBack", *BACK, "home", 11, [(-.75, "two")])
     p, a, w, hh, _ = h.face(0)
     m = Mesh()
     K.mouth(m, (0, 0, 0), a, w, hh, 4, cloth=False)
-    s.put("MouthTwoB", m, o+p+K.out(a)*1.0)
+    s.put("MouthTwoB", m, o+p+K.out(a)*1.28)
     s.put("DenDoor", K.door(w, hh, 1), o+p, a)
     s.slot("den/back", "DomeBack", "DenDoor", o+p, a, hh, "the small dome's door: the warren's other way out")
     # the rest of the village: one fallen in, one sunk to its roof, stores, and dens for kits
@@ -132,6 +132,20 @@ def outside(s):
     P = np.array([(1.+1.25*r*math.cos(t), -5.+r*math.sin(t)) for t, r in zip(np.linspace(0, math.tau, 150), 6.35+.5*np.sin(np.arange(150)*2.4))])
     P = P[[not way.contains(Point(*p)) for p in P]]
     E_.sward(m, np.column_stack([P, lift(P[:, 0], P[:, 1])]), 41, "grass", (.4, .9))
+    g = np.random.default_rng(12)                           # the bank's own face: sedge hanging over it, roots out of it, stones slid down it
+    P = np.array([(1.+1.25*r*math.cos(t), -5.+r*math.sin(t)) for t, r in zip(g.uniform(0, math.tau, 420), g.uniform(5.35, 6.3, 420))])
+    E_.sward(m, np.column_stack([P, lift(P[:, 0], P[:, 1])-.03])[::2], 43, "dune", (.25, .60))
+    E_.sward(m, np.column_stack([P, lift(P[:, 0], P[:, 1])-.02])[1::2], 44, "low")
+    for i in range(30):
+        t, q = g.uniform(0, math.tau), []
+        for r in np.linspace(6.35, 5.3, 6):
+            t += g.normal(0, .035)
+            q.append((1.+1.25*r*math.cos(t), -5.+r*math.sin(t)))
+        F.limb(m, [(x, y, float(lift(x, y))+.02+.03*math.sin(j*1.7)) for j, (x, y) in enumerate(q)], np.linspace(g.uniform(.025, .05), .008, 6), W, "beam0", 5, (.95, .86, .72), tip=False)
+    for i in range(34):
+        t, r = g.uniform(0, math.tau), g.uniform(5.3, 6.3)
+        x, y = 1.+1.25*r*math.cos(t), -5.+r*math.sin(t)
+        E_.boulder(m, (x, y, float(lift(x, y))+.02), g.uniform(.10, .28), i+60)
     for i, (x, y, r, n_) in enumerate(((4.6, -7.6, 2.0, 20), (-3.4, -3.6, 1.9, 18), (2.4, -1.9, 1.2, 10), (-1.8, -8.6, 1.7, 14), (6.0, -3.6, 1.3, 10))):
         E_.pads(m, (x, y), r, n_, 0., i)
     for i, (x, y, r) in enumerate(((-5.9, -7.2, .62), (-6.3, -5.9, .40), (7.4, -9.0, .70), (8.6, -7.6, .46), (3.9, 1.3, .52), (-4.4, .3, .55), (6.9, -.4, .44), (-1.2, -12.1, .5))):
@@ -266,7 +280,8 @@ def warren():
     for i, t in enumerate((-.95, .12, .66)):                # a scrap of curtain before some of the holes
         p = sleep.at+sleep.dir(t)*(sleep.rz(1.1)-.05)
         q = [p+sleep.side(t)*x+[0, 0, z] for x, z in ((.46, 1.12), (.02, 1.12), (.16, .48), (.44, .46))]
-        m.add(K.wares.cloth(q, K.dyes(), "orange" if i % 2 == 0 else "brown", sag=.12, hem="raw", seed=i))
+        F.limb(m, [p+sleep.side(t)*x+[0, 0, 1.15] for x in (.60, 0, -.60)], .020, W, "beam1", 6, K.PALE)
+        M_.curtain(m, p+sleep.side(t)*.52+[0, 0, 1.15], -sleep.side(t), -sleep.dir(t), (.62, .40, .55)[i], (.68, .74, .60)[i], "orange" if i % 2 == 0 else "brown", i)
         M_.cushion(soft, sleep.at+sleep.dir(t)*(sleep.rz(.7)+.75)+sleep.side(t)*.2+[0, 0, .46], t, .36, .28, .12, "hide", i)
     for i, t in enumerate((-.95, .66)):
         K.charms(m, sleep.at+sleep.dir(t-.2)*2.75+[0, 0, 2.12], sleep.at+sleep.dir(t+.2)*2.75+[0, 0, 2.12], .08, 3, i, .13)

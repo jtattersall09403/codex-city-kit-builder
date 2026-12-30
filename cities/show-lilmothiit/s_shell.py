@@ -51,17 +51,21 @@ def outside(s):
     z = gz(15.5, 0.)+.10
     c = F.Chamber((0, 0, 0), 3.0, 3.5, "shell", 57, open_=.8, up=.35)
     K.neck_jars(Mesh(), c, ())
-    li = c.slice(-H+.25, .55)
+    li = c.slice(-H+.25, .92)
     m = Mesh()
     c.build(m)
     ou = F.Chamber((0, 0, -.2), 4.3, 4.0, "shell", 58, outer=True, floor=False, open_=.85, up=.1)
-    lo = ou.slice(-H+.25, .95)
+    lo = ou.slice(-H+.25, 1.34)
     a = -H+.25
     n = 40
     re = lambda L_: np.stack([np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(L_)), L_[:, k]) for k in (0, 1)], -1)
     pt = lambda L_, d, z0: np.array([K.out(a)*d-K.side(a)*x+[0, 0, zz+z0] for x, zz in L_])
     ou.build(m, solid=False)
-    F.loft(m, SHELL, pt(re(lo), .95, -.2), pt(re(li), .55, 0.), 3., (.95, .92, .86), 1, away=K.out(a)*30+[0, 0, 2.])
+    O_, I_ = pt(re(lo), 1.34, -.2), pt(re(li), .92, 0.)
+    O_ += np.stack([.05*np.sin(np.arange(n)*1.7), .05*np.sin(np.arange(n)*2.3), .06*np.sin(np.arange(n)*1.3)], -1)
+    F.loft(m, SHELL, O_, I_, 3., (.95, .92, .86), 1, away=K.out(a)*30+[0, 0, 2.])
+    for L_, r_ in ((O_, .13), (I_, .10)):                    # both edges crumbled round, no seam between face and skin
+        F.limb(m, L_-K.out(a)*.05, r_*(1+.35*np.sin(np.arange(n)*2.1)), M_.CLAY[SHELL], "all", 6, (.92, .88, .80), tip=False)
     M_.jar_mouths(m, c, [t for t in np.arange(-.2, 3.6, .20)], 1.25, .21, 3, .26)
     M_.jar_mouths(m, c, [t for t in np.arange(0., 3.4, .23)], .55, .20, 8, .24)
     K.jar(m, K.out(1.4)*2.1, .8, .26, 0, 4, state="smashed")
@@ -78,9 +82,10 @@ def outside(s):
             E_.sward(m, [q+[.2*math.sin(i), .2*math.cos(i*2), -.05], q*[1.25, 1.25, .90]], i, "dune", (.35, .8))
     for i in range(12):
         x = -2.6+5.2*(i+.5)/12
-        z_ = float(np.interp(x, [-3.6, -2.4, 0, 2.4, 3.6], [1.6, 3.0, 3.85, 3.0, 1.6]))
-        q = K.out(a)*1.05-K.side(a)*x+[0, 0, z_]
-        K.cliff.card(m, q-K.side(a)*.25, q+K.side(a)*.25, np.array([0, 0, -.5-.3*math.sin(i*2)])+K.out(a)*.08, row="fringe", slide=i*.6, bow=.08, col=(1.3, 1.15, .8), N=K.out(a)+[0, 0, .7])
+        j = int(np.argmin(abs((O_ @ K.side(a))+x)+(O_[:, 2] < 1.2)*9))
+        q, t = O_[j]+K.out(a)*.09+[0, 0, .05], F.unit(O_[min(j+1, n-1)]-O_[max(j-1, 0)])
+        K.cliff.card(m, q-t*.27, q+t*.27, np.array([0, 0, -.42-.26*math.sin(i*2)])+K.out(a)*.10, row="fringe", slide=i*.6, bow=.08, col=(1.3, 1.15, .8), N=K.out(a)+[0, 0, .7])
+        E_.sward(m, [q-K.out(a)*(.10+.1*k)+t*g_ for k, g_ in ((0, -.2), (1, .05), (0, .22))], i+70, "dune", (.25, .5))
     s.put("BrokenPit", m, o+[15.5, 0., z], 0., "building")
     m = Mesh()                                              # what lies between the bank and the tide: slides of shell, driftwood, blocks that fell
     for i, (x, y, r, h_) in enumerate(((-9.5, -4.6, 2.6, .5), (-3.6, -4.9, 2.2, .42), (1.4, -4.4, 2.9, .55), (8.2, -4.8, 2.4, .5), (12.2, -4.2, 2.6, .62), (15.6, -5.4, 2.6, .35))):
@@ -96,6 +101,20 @@ def outside(s):
         m = Mesh()
         E_.sod(m, lift, (x0-.5, -20., x0+20.5, 2.2), lambda x, y: x0-.2 <= x <= x0+20.2 and y < -.6+.8*math.sin(x*.5), 1.0, .03, i, "LmSand", (1.1, 1.08, 1.04))
         s.put(f"ShellSand{i}", m, o, 0., "building")
+    m = Mesh()                                              # what the tide has sown: shells by themselves about the foot of every heap, and the sand's edges grown over
+    g = np.random.default_rng(21)
+    heaps = [(-9.5, -4.6, 2.6), (-3.6, -4.9, 2.2), (1.4, -4.4, 2.9), (8.2, -4.8, 2.4), (12.2, -4.2, 2.6), (15.6, -5.4, 2.6)]
+    for i in range(420):
+        a_, b_, r_ = heaps[i % 6]
+        t, q = g.uniform(-math.pi, .3), r_*g.uniform(.72, 1.35)
+        x, y, k = a_+q*math.cos(t), b_+q*.75*math.sin(t)-.3, g.uniform(.035, .10)
+        m.lathe(SHELL, (x, y, float(lift(x, y))+.030), [(k, 0.), (k*.85, k*.28), (k*.45, k*.48), (.004, k*.52)], 6, g.uniform(.95, 1.3))
+    edge = [(20.4+g.normal(0, .5), y) for y in g.uniform(-19, 3, 150)]+[(-20.2+g.normal(0, .5), y) for y in g.uniform(-19, 3, 150)]
+    E_.sward(m, [(x, y, float(lift(x, y))) for x, y in edge], 23, "dune", (.3, .8))
+    for i in range(60):
+        x, y = (20.4 if i % 2 else -20.2)+g.normal(0, .35), g.uniform(-19, 2.5)
+        E_.boulder(m, (x, y, float(lift(x, y))+.02), g.uniform(.08, .30), i+300, .6, (.8, .8, .76), .25)
+    s.put("TideLine", m, o, 0., "building")
     grow = lambda x, y: y > 5.6 and math.hypot(x-2.6, y-8) > 4.4 and math.hypot(x+14.6, y-2) > 4.4 and math.hypot(x+17.2, y-7.8) > 4.2
     for i, (x0, x1) in enumerate(((-22, 0), (0, 22))):
         m = Mesh()
@@ -116,7 +135,7 @@ def outside(s):
             p, a_, w, hh, _ = h.face(0)
             m = Mesh()
             K.mouth(m, (0, 0, 0), a_, w, hh, 9, cloth=False)
-            s.put("MouthTwoC", m, q+p+K.out(a_)*1.0)
+            s.put("MouthTwoC", m, q+p+K.out(a_)*1.22)
             s.put("DenDoor", K.door(w, hh, 1), q+p, a_)
             s.slot("shell/pits", "DomeShell0", "DenDoor", q+p, a_, hh, "the way down to the pits")
     # the smugglers' own door, on the side away from the sea
@@ -124,7 +143,8 @@ def outside(s):
     q = np.array([CX+x, CY+y, gz(x, y+1.2)])
     m = Mesh()
     N.shored(m, (0, 0, 0), H, 1.12, 2.14, 3)
-    m.add(wares.cloth([(-1.5, .1, 2.75), (1.6, .1, 2.72), (1.75, 2.1, 2.25), (-1.6, 2.1, 2.3)], K.dyes(), "brown", sag=.14, hem="raw", seed=4))
+    K.awning(m, (-1.6, .1, 2.75), (1.6, .1, 2.75), (1.70, 2.1, 2.28), (-1.70, 2.1, 2.28), "brown", 4)
+    F.limb(m, [(-1.85, 2.07, 2.27), (1.85, 2.07, 2.27)], .036, W, "beam1", 6, .95)
     for k in (-1, 1):
         F.limb(m, [(k*1.62, 2.05, -.3), (k*1.60, 2.05, 2.36)], .05, W, "beam1", 6, 1.)
     s.put("ShoredDoor", m, q)
@@ -192,6 +212,9 @@ def pits():
             foot = c.at+K.out(t)*(.55 if i != 3 else .9)
             M_.notched_log(m, foot-[0, 0, .06], c.at+K.out(t+math.pi)*r_*.62+[0, 0, c.z_[-1]-.1], .115, i)
             m.solid(foot+[0, 0, .9], (.24, .24, 1.8))
+            for j in range(5):                              # wedged at its foot, lashed to the collar at its head
+                K.cliff_stone(m, foot+K.out(j*1.26+i)*.24-[0, 0, .02], .15+.03*(j % 3), i*7+j)
+            craft.turns(m, c.at+K.out(t+math.pi)*r_*.60+[0, 0, c.z_[-1]-.42], K.side(t), .30, .30, 4, .014, K.S, up=(0, 0, 1), col=(1., .75, .5))
         M_.drift(soft, c.at+[.25, .15, .01], (1.25, 1.3, 1.1, 1.9, 1.15)[i], (.20, .22, .10, .30, .16)[i], seed=i+2, col=(1.1, 1.08, 1.02))
         for j, t in enumerate(M_.ring_of(c, 2.2, .5, .7+i)):
             M_.drift(soft, c.at+c.dir(t)*(c.R-.35), .75+.2*(j % 2), .20, seed=i*7+j)
@@ -245,9 +268,12 @@ def pits():
         R.here("Shell"+k, m, r.P[r.n//2])
     m = Mesh()                                              # a crab's scrape through a wall, the smugglers' shoring and awning
     N.shored(m, db-[0, .12, 0], -H, 1.12, 2.14, 4, deep=1.0)
-    m.add(wares.cloth([P[2].at+[-1.9, 2.0, 2.45], P[2].at+[.4, 2.55, 2.5], P[2].at+[.5, .4, 2.2], P[2].at+[-1.7, .1, 2.15]], K.dyes(), "brown", sag=.16, hem="raw", seed=2))
-    for x, y in ((.5, .4), (-1.7, .1)):
-        K.prop(m, P[2].at+[x, y, 0], P[2].at+[x, y, 2.2], 3, .05)
+    q = [P[2].at+np.array(v) for v in ([-1.8, 2.0, 2.45], [.45, 2.3, 2.45], [.5, .4, 2.10], [-1.7, .1, 2.10])]
+    K.awning(m, *q, "brown", 2)
+    F.limb(m, [q[3]-[.2, 0, .02], q[2]+[.2, 0, -.02]], .032, W, "beam1", 6, .95)
+    for p in q:
+        K.prop(m, [p[0], p[1], P[2].at[2]], p-[0, 0, .03], 3, .05)
+        K.cliff_stone(m, [p[0]+.10, p[1]+.06, P[2].at[2]+.02], .16, int(p[0]*50) % 90)
     R.here("Shoring", m, P[2].at)
     R.put("DenDoor", K.door(*F.WIDTHS["two"], 1), da, .25)
     R.door("shell/pits", "DenDoor", "", da, .25, *F.WIDTHS["two"], "out to the low end of the bank")

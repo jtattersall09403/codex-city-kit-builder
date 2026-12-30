@@ -211,7 +211,7 @@ def worn(pen, seed, loss=.5, base=None):
         C[:] = lin(CREAM)*.7
     for m, c in pen.rows:
         k = m*(1-.26*field.ease(brush, .4, 1.6))
-        col = c*(1+.09*mid+.09*brush)[..., None]
+        col = c*(1+.055*mid+.05*brush)[..., None]
         C = field.mix(C, col, k)
         A = np.maximum(A, m)
     keep = 1-field.ease(n(seed+3, 5, 40, 1.3)*.9+big*.7+mid*.15, 1.75-1.2*loss, 1.95-1.2*loss)
@@ -229,8 +229,11 @@ def mural(n=2048):
         p.line([(x-26, y-10), (x-8, y+4), (x, y+8), (x+8, y+4), (x+26, y-12)], 7, CREAM)
     for i in range(5):
         x, y = 200+i*410, 270+40*math.sin(i*3.)
-        for k in range(3):
-            p.line([(x-90+k*26, y+k*20), (x+90-k*20, y+k*20)], 13, (170, 190, 190))
+        w = (110, 64, 150, 88, 120)[i]
+        q = np.linspace(-1, 1, 14)
+        p.line([(x+w*t, y-24*(1-t*t)*(1+.4*math.sin(t*6+i))) for t in q], (15, 9, 18, 12, 14)[i], (176, 194, 190))      # a cloud: a back, a flat belly, a curl
+        p.line([(x+w*(.85*t+.1), y+12+5*math.sin(t*4+i)) for t in q], (9, 12, 8, 14, 10)[i], (158, 180, 180))
+        p.line([(x-w*.5+20*math.cos(t), y+30+12*math.sin(t)) for t in np.linspace(.2, 4.6, 12)], 7, (170, 190, 188))
     hill = lambda y0, a, c, f: p.shape([(0, h), *[(x, y0+a*math.sin(x/n*2*math.pi*f)+.4*a*math.sin(x/n*2*math.pi*(f+3)+1)) for x in range(0, n+1, 32)], (n, h)], c)
     hill(640, 46, (124, 118, 62), 2)
     hill(730, 36, (148, 112, 52), 3)
@@ -262,7 +265,7 @@ def mural(n=2048):
         p.line([(cx+(i-3)*15, cy+66), (cx+math.cos(a)*L*.55, cy+30+math.sin(a)*L*.7), (cx+math.cos(a)*L*.8, cy+40+math.sin(a)*L)], 15, (226, 166, 62) if i % 2 else (188, 60, 24))
     # drawings in ash and red earth: a teacher and her kits, a hand, a moon, a tally
     ax, ay = 760, h+70
-    ash = (58, 50, 46)
+    ash = (92, 78, 68)
     p.fox(ax+150, ay+130, 210, ash, (150, 140, 124))
     for i in range(5):
         p.fox(ax+330+i*70, ay+185+8*(i % 2), 64, ash, (150, 140, 124))
@@ -297,7 +300,7 @@ def mural(n=2048):
         p.line([(x, q+4*math.sin(x/90)) for x in range(-20, n+40, 24)], 12, (150, 70, 30))
     for i in range(7):
         p.fox(146+i*n/7, y-4+7*math.sin(i*2.3), 250, ((176, 84, 34), (150, 66, 28), (196, 112, 52))[i % 3], (214, 178, 122), tilt=.05*math.sin(i*1.7))
-    C, A, keep, mid = worn(p, 51, .42)
+    C, A, keep, mid = worn(p, 51, .24)
     return (*field.develop(C.clip(0, 1), (.00015*mid*A).astype("f4"), np.full((n, n), .06, "f4"), 4., "plaster", .5), 4., (A*keep).astype("f4"))
 
 

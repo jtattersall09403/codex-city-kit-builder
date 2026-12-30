@@ -1252,6 +1252,36 @@
    "section": "show-lilmothiit/ShellPits"
   },
   {
+   "id": "show-lilmothiit/7e3ff0b3976dba91",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.533,
+    9.493,
+    -1.128
+   ],
+   "yaw": -6.52493,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/528d0c84023bb3a8",
+   "mesh": "ARGLmSoftCushionBrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.291,
+    8.134,
+    -1.128
+   ],
+   "yaw": -7.05826,
+   "scale": 1.0,
+   "section": "show-lilmothiit/ShellPits",
+   "item": "lilmothiit-den:cushion-brown"
+  },
+  {
    "id": "show-lilmothiit/e5e4f1750ed9bc3f",
    "mesh": "ARGLmFoxHouse",
    "type": "STAT",
@@ -1266,8 +1296,8 @@
    "section": "show-lilmothiit/ShellPits"
   },
   {
-   "id": "show-lilmothiit/fbee7724c9a76bfa",
-   "mesh": "ARGLmHungTuft",
+   "id": "show-lilmothiit/ebcbe4f89a92fde9",
+   "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1281,8 +1311,8 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/f348767ffc1f54fc",
-   "mesh": "ARGLmHungTuft",
+   "id": "show-lilmothiit/eff6e55a8f034e01",
+   "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1296,8 +1326,8 @@
    "item": "lilmothiit-den:hung-tuft"
   },
   {
-   "id": "show-lilmothiit/0292e9713f570500",
-   "mesh": "ARGLmHungFern",
+   "id": "show-lilmothiit/55051e918eba61dc",
+   "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1466,10 +1496,10 @@
   }
  ],
  "cost": {
-  "triangles": 96243,
-  "draws": 99,
-  "placed": 27,
-  "models": 26,
-  "solids": 397
+  "triangles": 133010,
+  "draws": 112,
+  "placed": 29,
+  "models": 28,
+  "solids": 399
  }
 }

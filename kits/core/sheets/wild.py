@@ -133,12 +133,12 @@ def sand(n=1024):
     big, mid, fine, rip = f(101, 2, 8, 1.3), f(102, 10, 90, 1.), f(103, 160, 500, .2), f(104, 8, 30, 1., stretch=.25)
     y = np.arange(n)[:, None]/n
     r = np.sin(y*math.tau*26+2.2*rip+1.4*big)*field.ease(big, -.8, .8)
-    C = field.mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((116, 108, 94)), field.ease(.8*big+.3*mid-.25*r, -.6, 1.5))
+    C = field.mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((116, 108, 94)), field.ease(.55*big+.3*mid-.12*r, -.6, 1.9))
     C = C*(1+.12*fine)[..., None]
     g = np.random.default_rng(5)
     im, dk = Image.new("L", (n, n), 0), Image.new("L", (n, n), 0)
     a, b = ImageDraw.Draw(im), ImageDraw.Draw(dk)
-    for _ in range(900):
+    for _ in range(420):
         x, yy, q, t = g.uniform(0, n), g.uniform(0, n), g.uniform(1.2, 5.5), g.uniform(0, math.pi)
         a.polygon([(x+q*math.cos(t+k)*(1.5 if k in (0, math.pi) else .7), yy+q*math.sin(t+k)) for k in (0, 1.2, 2.2, math.pi, 4.4, 5.3)], fill=int(g.uniform(120, 255)))
     for _ in range(60):
@@ -146,7 +146,7 @@ def sand(n=1024):
         b.line([(x+k*9*math.cos(t+.3*math.sin(k)), yy+k*9*math.sin(t+.3*math.sin(k))) for k in range(int(g.integers(3, 9)))], fill=200, width=2)
     sh, wd = np.asarray(im, "f4")/255, np.asarray(dk, "f4")/255
     C = field.mix(field.mix(C, lin((228, 222, 206)), .85*sh), lin((58, 48, 34)), .7*wd)
-    return (*field.develop(C.clip(0, 1).astype("f4"), (.012*r*.5+.006*big+.002*mid+.004*sh).astype("f4"), (.10+.2*sh).astype("f4"), 4., "plaster", .8), 4., None)
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.0035*r+.006*big+.002*mid+.004*sh).astype("f4"), (.10+.2*sh).astype("f4"), 4., "plaster", .8), 4., None)
 
 
 def river_stone(n=1024):

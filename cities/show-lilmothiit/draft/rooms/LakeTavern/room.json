@@ -1032,8 +1032,8 @@
    "item": "lilmothiit-den:hung-gourd"
   },
   {
-   "id": "show-lilmothiit/a9eb5eb330d6e828",
-   "mesh": "ARGLmHungWeed",
+   "id": "show-lilmothiit/e5a2ec0b612cb548",
+   "mesh": "ARGLmHungBunchB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1092,8 +1092,8 @@
    "item": "lilmothiit-den:hung-gourd"
   },
   {
-   "id": "show-lilmothiit/5140944b3277f03a",
-   "mesh": "ARGLmHungTuft",
+   "id": "show-lilmothiit/917c4729df04146f",
+   "mesh": "ARGLmHungBunchC",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1167,8 +1167,8 @@
    "item": "lilmothiit-den:hung-gourd"
   },
   {
-   "id": "show-lilmothiit/039e1e19f05b8575",
-   "mesh": "ARGLmHungFern",
+   "id": "show-lilmothiit/35c508384aee4c77",
+   "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1212,8 +1212,8 @@
    "item": "lilmothiit-den:hung-eel"
   },
   {
-   "id": "show-lilmothiit/1bb1933c1d1ad700",
-   "mesh": "ARGLmHungFern",
+   "id": "show-lilmothiit/c75ff96a9e8e8cfa",
+   "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1362,8 +1362,8 @@
    "item": "lilmothiit-den:hung-eel"
   },
   {
-   "id": "show-lilmothiit/f6d2a9a18d90cef2",
-   "mesh": "ARGLmHungWeed",
+   "id": "show-lilmothiit/c3d532fbd0e68cfe",
+   "mesh": "ARGLmHungBunchB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1377,8 +1377,8 @@
    "item": "lilmothiit-den:hung-weed"
   },
   {
-   "id": "show-lilmothiit/ad0bb95d1523a618",
-   "mesh": "ARGLmHungWeed",
+   "id": "show-lilmothiit/095c81bbb7f0eb71",
+   "mesh": "ARGLmHungBunchB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1392,8 +1392,8 @@
    "item": "lilmothiit-den:hung-weed"
   },
   {
-   "id": "show-lilmothiit/f6c63203054bf8e5",
-   "mesh": "ARGLmHungFern",
+   "id": "show-lilmothiit/580b750e470b4d30",
+   "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1422,8 +1422,8 @@
    "item": "lilmothiit-den:hung-eel"
   },
   {
-   "id": "show-lilmothiit/63dbaabfcfe56b6d",
-   "mesh": "ARGLmHungFern",
+   "id": "show-lilmothiit/2b5fca8583c8e029",
+   "mesh": "ARGLmHungBunchA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1452,8 +1452,8 @@
    "item": "lilmothiit-den:hung-gourd"
   },
   {
-   "id": "show-lilmothiit/483533321d2ffc3e",
-   "mesh": "ARGLmHungWeed",
+   "id": "show-lilmothiit/ff630dd5f3dafbf2",
+   "mesh": "ARGLmHungBunchB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1467,8 +1467,8 @@
    "item": "lilmothiit-den:hung-weed"
   },
   {
-   "id": "show-lilmothiit/1a69f8642ba5fff0",
-   "mesh": "ARGLmHungWeed",
+   "id": "show-lilmothiit/3223d4d108c2929b",
+   "mesh": "ARGLmHungBunchB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1494,6 +1494,51 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
+  },
+  {
+   "id": "show-lilmothiit/0243901e22943b38",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.68,
+    -0.75,
+    4.47
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/1b626726f9fbdaa0",
+   "mesh": "ARGLmSoftCushionBrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.68,
+    -0.2,
+    4.47
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:cushion-brown"
+  },
+  {
+   "id": "show-lilmothiit/cd2c38a0830aa91c",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.68,
+    0.35,
+    4.47
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:cushion-orange"
   },
   {
    "id": "show-lilmothiit/2b1f781c45b85ad4",
@@ -1623,10 +1668,10 @@
   }
  ],
  "cost": {
-  "triangles": 29693,
-  "draws": 92,
-  "placed": 43,
-  "models": 17,
+  "triangles": 29733,
+  "draws": 94,
+  "placed": 46,
+  "models": 19,
   "solids": 124
  }
 }

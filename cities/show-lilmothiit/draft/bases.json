@@ -3,10 +3,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeClan.nif",
   "sig": "STAT",
   "obnd": [
-   -418,
-   -478,
+   -424,
+   -469,
    -44,
-   422,
+   418,
    409,
    451
   ]
@@ -17,10 +17,10 @@
   "obnd": [
    -98,
    -34,
-   -11,
+   -46,
    97,
    33,
-   180
+   173
   ]
  },
  "ARGLmDenDoor": {
@@ -40,10 +40,10 @@
   "sig": "STAT",
   "obnd": [
    -314,
-   -328,
+   -326,
    -43,
    338,
-   323,
+   313,
    355
   ]
  },
@@ -53,10 +53,10 @@
   "obnd": [
    -69,
    -75,
-   -11,
+   -46,
    71,
    73,
-   180
+   173
   ]
  },
  "ARGLmDomeFallen": {
@@ -66,9 +66,9 @@
    -313,
    -318,
    -45,
-   319,
+   318,
    314,
-   190
+   194
   ]
  },
  "ARGLmDomeSunk": {
@@ -76,10 +76,10 @@
   "sig": "STAT",
   "obnd": [
    -318,
-   -301,
+   -307,
    -112,
-   300,
-   315,
+   303,
+   320,
    135
   ]
  },
@@ -99,10 +99,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeKitB.nif",
   "sig": "STAT",
   "obnd": [
-   -257,
-   -221,
+   -265,
+   -220,
    -42,
-   222,
+   223,
    214,
    246
   ]
@@ -111,10 +111,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDomeKitC.nif",
   "sig": "STAT",
   "obnd": [
-   -215,
+   -214,
    -267,
    -44,
-   214,
+   215,
    217,
    246
   ]
@@ -124,10 +124,10 @@
   "sig": "STAT",
   "obnd": [
    -213,
-   -207,
+   -208,
    -41,
    223,
-   212,
+   208,
    246
   ]
  },
@@ -354,7 +354,7 @@
    -164,
    -11,
    -1,
-   415,
+   410,
    133,
    237
   ]
@@ -437,7 +437,7 @@
   "obnd": [
    -549,
    -877,
-   0,
+   -21,
    704,
    143,
    143
@@ -461,10 +461,10 @@
   "obnd": [
    -117,
    -22,
-   -11,
+   -46,
    117,
    21,
-   196
+   191
   ]
  },
  "ARGLmDenDoorWide": {
@@ -486,8 +486,8 @@
    -610,
    -495,
    -103,
-   676,
-   772,
+   672,
+   770,
    433
   ]
  },
@@ -523,7 +523,7 @@
    -331,
    62,
    263,
-   324,
+   325,
    300
   ]
  },
@@ -603,12 +603,12 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmScholarCamp.nif",
   "sig": "STAT",
   "obnd": [
-   -211,
-   -52,
-   -7,
-   160,
+   -251,
+   -111,
+   -10,
+   191,
    112,
-   143
+   145
   ]
  },
  "ARGLmShellCliff": {
@@ -692,7 +692,7 @@
    -23,
    324,
    305,
-   300
+   302
   ]
  },
  "ARGLmShellFall": {
@@ -704,7 +704,7 @@
    69,
    1268,
    204,
-   165
+   134
   ]
  },
  "ARGLmShellSand0": {
@@ -729,6 +729,18 @@
    1435,
    70,
    101
+  ]
+ },
+ "ARGLmTideLine": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmTideLine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1522,
+   -1341,
+   -31,
+   1550,
+   224,
+   148
   ]
  },
  "ARGLmShellSward0": {
@@ -760,10 +772,10 @@
   "sig": "STAT",
   "obnd": [
    -315,
-   -351,
+   -368,
    -41,
-   314,
-   314,
+   327,
+   315,
    280
   ]
  },
@@ -773,10 +785,10 @@
   "obnd": [
    -87,
    -54,
-   -11,
+   -46,
    86,
    52,
-   180
+   173
   ]
  },
  "ARGLmDomeShell1": {
@@ -784,23 +796,23 @@
   "sig": "STAT",
   "obnd": [
    -312,
-   -309,
+   -311,
    -114,
-   311,
+   314,
    318,
-   132
+   133
   ]
  },
  "ARGLmShoredDoor": {
   "model": "Argonia\\LilmothiitDen\\ARGLmShoredDoor.nif",
   "sig": "STAT",
   "obnd": [
-   -117,
+   -130,
    -9,
    -22,
-   124,
+   130,
    148,
-   194
+   198
   ]
  },
  "ARGLmLakeDoor": {
@@ -947,8 +959,8 @@
    1
   ]
  },
- "ARGLmHungWeed": {
-  "model": "Argonia\\LilmothiitDen\\ARGLmHungWeed.nif",
+ "ARGLmHungBunchB": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungBunchB.nif",
   "sig": "STAT",
   "obnd": [
    -10,
@@ -959,8 +971,8 @@
    4
   ]
  },
- "ARGLmHungTuft": {
-  "model": "Argonia\\LilmothiitDen\\ARGLmHungTuft.nif",
+ "ARGLmHungBunchC": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungBunchC.nif",
   "sig": "STAT",
   "obnd": [
    -11,
@@ -971,8 +983,8 @@
    4
   ]
  },
- "ARGLmHungFern": {
-  "model": "Argonia\\LilmothiitDen\\ARGLmHungFern.nif",
+ "ARGLmHungBunchA": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungBunchA.nif",
   "sig": "STAT",
   "obnd": [
    -12,
@@ -1276,11 +1288,11 @@
   "sig": "STAT",
   "obnd": [
    -289,
-   -344,
+   -347,
    -42,
-   287,
+   284,
    277,
-   231
+   240
   ]
  },
  "ARGLmMouthTwoD": {
@@ -1289,10 +1301,10 @@
   "obnd": [
    -99,
    -24,
-   -11,
+   -46,
    98,
    25,
-   180
+   173
   ]
  },
  "ARGLmBoneHill": {
@@ -1604,7 +1616,7 @@
    -11,
    326,
    293,
-   325
+   315
   ]
  },
  "ARGLmFoxMask0": {
@@ -1635,12 +1647,48 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftHearth.nif",
   "sig": "STAT",
   "obnd": [
-   -269,
-   -232,
+   -259,
+   -224,
    1,
-   222,
-   282,
-   42
+   217,
+   274,
+   34
+  ]
+ },
+ "ARGLmSoftCushionOrange": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmSoftCushionOrange.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -14,
+   -1,
+   12,
+   14,
+   9
+  ]
+ },
+ "ARGLmSoftCushionPlain": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmSoftCushionPlain.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -14,
+   -1,
+   12,
+   14,
+   9
+  ]
+ },
+ "ARGLmSoftCushionBrown": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmSoftCushionBrown.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -14,
+   -1,
+   12,
+   14,
+   9
   ]
  },
  "ARGLmRoomSleep": {
@@ -1652,7 +1700,7 @@
    -10,
    330,
    257,
-   221
+   220
   ]
  },
  "ARGLmSoftSleep": {
@@ -1660,11 +1708,11 @@
   "sig": "STAT",
   "obnd": [
    -167,
-   -230,
+   -167,
    1,
-   281,
-   195,
-   41
+   187,
+   134,
+   7
   ]
  },
  "ARGLmRoomStore": {
@@ -1685,10 +1733,10 @@
   "obnd": [
    -83,
    -81,
-   -2,
-   93,
-   115,
-   8
+   -11,
+   88,
+   119,
+   19
   ]
  },
  "ARGLmRoomElder": {
@@ -1700,19 +1748,19 @@
    -10,
    229,
    198,
-   210
+   209
   ]
  },
  "ARGLmSoftElder": {
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftElder.nif",
   "sig": "STAT",
   "obnd": [
-   -72,
-   -139,
+   -62,
+   -101,
    1,
    103,
    98,
-   27
+   6
   ]
  },
  "ARGLmRoomKits": {
@@ -1732,11 +1780,11 @@
   "sig": "STAT",
   "obnd": [
    -58,
-   -102,
+   -58,
    1,
    85,
    71,
-   22
+   6
   ]
  },
  "ARGLmRunIn": {
@@ -1748,7 +1796,7 @@
    -23,
    97,
    253,
-   179
+   178
   ]
  },
  "ARGLmRunSleep": {
@@ -1772,7 +1820,7 @@
    -27,
    60,
    219,
-   189
+   186
   ]
  },
  "ARGLmRunBack": {
@@ -1784,7 +1832,7 @@
    -35,
    282,
    133,
-   205
+   202
   ]
  },
  "ARGLmRunElder": {
@@ -1796,7 +1844,7 @@
    -5,
    106,
    83,
-   159
+   158
   ]
  },
  "ARGLmRunCrawl": {
@@ -1851,9 +1899,9 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteRamp.nif",
   "sig": "STAT",
   "obnd": [
-   -597,
-   -614,
-   -217,
+   -620,
+   -616,
+   -228,
    623,
    616,
    280
@@ -1875,11 +1923,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmHallRibs.nif",
   "sig": "STAT",
   "obnd": [
-   -505,
-   -489,
-   -368,
-   598,
-   557,
+   -516,
+   -477,
+   -370,
+   610,
+   568,
    192
   ]
  },
@@ -1914,9 +1962,9 @@
    -79,
    -511,
    -5,
-   113,
+   115,
    448,
-   212
+   211
   ]
  },
  "ARGLmWayKitchen": {
@@ -1928,7 +1976,7 @@
    -15,
    109,
    97,
-   191
+   187
   ]
  },
  "ARGLmWaySchool": {
@@ -1940,7 +1988,7 @@
    -7,
    98,
    136,
-   200
+   195
   ]
  },
  "ARGLmWaySick": {
@@ -1952,7 +2000,7 @@
    -15,
    119,
    105,
-   191
+   187
   ]
  },
  "ARGLmKitchen": {
@@ -1973,10 +2021,10 @@
   "obnd": [
    -181,
    -189,
-   0,
+   -18,
    158,
    173,
-   8
+   19
   ]
  },
  "ARGLmSchool": {
@@ -1988,19 +2036,19 @@
    -10,
    266,
    249,
-   228
+   227
   ]
  },
  "ARGLmSoftSchool": {
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftSchool.nif",
   "sig": "STAT",
   "obnd": [
-   -202,
+   -191,
    -215,
    1,
-   202,
+   189,
    186,
-   34
+   9
   ]
  },
  "ARGLmSickroom": {
@@ -2012,7 +2060,7 @@
    -10,
    265,
    247,
-   214
+   212
   ]
  },
  "ARGLmSoftSick": {
@@ -2024,7 +2072,7 @@
    1,
    163,
    164,
-   22
+   19
   ]
  },
  "ARGLmHallLamps": {
@@ -2057,10 +2105,10 @@
   "obnd": [
    -253,
    -269,
-   -3,
+   -21,
    204,
    247,
-   16
+   21
   ]
  },
  "ARGLmPit1": {
@@ -2081,10 +2129,10 @@
   "obnd": [
    -241,
    -257,
-   -3,
+   -19,
    238,
    244,
-   17
+   23
   ]
  },
  "ARGLmPit2": {
@@ -2105,10 +2153,10 @@
   "obnd": [
    -264,
    -266,
-   -3,
+   -17,
    207,
    261,
-   15
+   16
   ]
  },
  "ARGLmPit3": {
@@ -2129,10 +2177,10 @@
   "obnd": [
    -322,
    -357,
-   -3,
+   -19,
    330,
    352,
-   22
+   26
   ]
  },
  "ARGLmPit4": {
@@ -2153,10 +2201,10 @@
   "obnd": [
    -205,
    -233,
-   -3,
+   -17,
    226,
    234,
-   15
+   16
   ]
  },
  "ARGLmPitBeds": {
@@ -2175,12 +2223,12 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftFox.nif",
   "sig": "STAT",
   "obnd": [
-   -216,
+   -181,
    -187,
    1,
    167,
    145,
-   35
+   8
   ]
  },
  "ARGLmFoxHouse": {
@@ -2284,7 +2332,7 @@
   "sig": "STAT",
   "obnd": [
    -167,
-   1,
+   0,
    -1,
    55,
    504,
@@ -2331,12 +2379,12 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftTavern.nif",
   "sig": "STAT",
   "obnd": [
-   -341,
+   -287,
    -204,
    281,
    337,
    65,
-   322
+   288
   ]
  },
  "ARGLmDrownedRoom": {
@@ -2480,7 +2528,31 @@
    -10,
    347,
    351,
-   285
+   283
+  ]
+ },
+ "ARGLmMouldShelf0": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmMouldShelf0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -21,
+   -34,
+   15,
+   22,
+   30
+  ]
+ },
+ "ARGLmMouldShelf1": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmMouldShelf1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -41,
+   -34,
+   22,
+   27,
+   30
   ]
  },
  "ARGLmMouldB": {
@@ -2492,7 +2564,7 @@
    -11,
    300,
    296,
-   242
+   241
   ]
  },
  "ARGLmMouldC": {
@@ -2516,7 +2588,7 @@
    -9,
    228,
    274,
-   221
+   214
   ]
  },
  "ARGLmSoftMouldD": {

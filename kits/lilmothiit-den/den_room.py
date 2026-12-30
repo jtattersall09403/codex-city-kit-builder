@@ -54,6 +54,8 @@ def ribs(m, c, n=7, start=.2, t=.13, crown=None, rails=(.62,), col=.9, foot=0., 
             z = foot+(zc-foot)*h
             j = int(np.argmin(abs(P[:, 2]-c.at[2]-z)))
             craft.bind(m, P[j], P[min(j+1, 10)]-P[j-1], t*1.18, 3, S, rope=.014, sides=7, col=(1.1, .85, .6))
+        if foot > 2.6:                                      # it springs from a clay corbel, on a wall-plate that runs round
+            K.cliff_stone(m, P[0]-[0, 0, .10], t*2.4, i+seed, EARTH, (.95, .9, .82))
         if foot < .1 and not c.outer:
             K.cliff_stone(m, P[0]+[0, 0, .05], t*1.9, i+seed)
     if ring:
@@ -178,7 +180,7 @@ def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
         d = F.unit(q-p)
         c = (p+q)/2
         w = F.unit(np.cross(d, [0, 0, 1.]))*g.normal(0, .05)
-        K.card(m, [[c+d*x*size*1.4-np.array([0, 0, y*size])+w*y for x in (-.5, 0, .5)] for y in (0., .5, 1.)], PAPERS["fox"], col=g.uniform(.85, 1.05))
+        K.card(m, [[c+d*x*size*1.4-np.array([0, 0, (y-.16)*size])+w*y for x in (-.5, 0, .5)] for y in (0., .5, 1.)], PAPERS["fox"], col=g.uniform(.85, 1.05))
 
 
 def hang(m, kind, at, a=0.):
@@ -186,7 +188,7 @@ def hang(m, kind, at, a=0.):
     m.__dict__.setdefault("hang", []).append((kind, tuple(map(float, at)), float(a)))
 
 
-BUNCHES = ("Fern", "Weed", "Tuft")
+BUNCHES = ("BunchA", "BunchB", "BunchC")
 
 
 def bunch(m, at, h=.42, seed=0, cell=None):
@@ -211,6 +213,11 @@ def taken(kind):
         den_lake.eel(m, (0, 0, 0), .78, 3)
     elif kind == "HungGourd":
         den_lake.gourd(m, (0, 0, -.03), .33, 2)
+    elif kind.startswith("SoftCushion"):
+        n = kind[11:].lower()
+        pillow(m, (0, 0, 0), 0., .40, .34, .12, {"plain": "hide"}.get(n, n), len(n))
+    elif kind.startswith("MouldShelf"):
+        shelves(m, (.27, .34)[int(kind[-1])], (5, 4)[int(kind[-1])], 7+int(kind[-1]))
     elif kind.startswith("FoxMask"):
         K.mask_of(m, (0, 0, 0), 0., int(kind[-1]), .24)
     return m
@@ -260,6 +267,16 @@ def coil(m, at, a, r=.17, seed=0):
         P.append(at+s*k*.78*math.sin(t)+[0, 0, -k*1.25*(1-math.cos(t))]+o*(.02+.018*t/TAU+g.uniform(-.004, .004)))
     craft.rope(m, P, .013, S, sides=5, tail=False)
     craft.bind(m, at-[0, 0, r*1.9]+o*.045, (0, 0, 1.), .045, 3, S, rope=.010, sides=7, col=K.RUST)
+
+
+def curtain(m, at, s, o, w, h, row, seed=0):
+    """A small curtain drawn along its pole: it hangs in folds from loops, its hem uneven. at: its top corner; s: along the pole; o: into the room."""
+    X, Y = np.linspace(0, 1, 17), np.linspace(0, 1, 7)
+    G = np.array([[at+s*w*x*(1-.10*y*math.sin(x*3+seed))+o*(.030+(.020+.030*y)*math.cos(x*26+seed)+.03*y)-[0, 0, .01+h*y*(1+.05*math.sin(x*9+seed))+.012*(1-y)*(1+math.cos(x*26+seed))] for x in X] for y in Y])
+    D = K.dyes()
+    m.grid("LmCloth", G, np.stack(np.broadcast_arrays(X[None]*w*.6+.1, D.v(row, np.linspace(.96, .05, 7))[:, None]), -1), (.72+.28*np.cos(X*26+seed))[None, :, None]*np.linspace(.85, 1., 7)[:, None, None]*np.ones(G.shape), True)
+    for x in np.arange(.02, 1., math.tau/26):
+        craft.bind(m, at+s*w*x, s, .024, 2, S, rope=.006, sides=6)
 
 
 def bag(m, at, h=.42, r=.15, seed=0, net=False):
@@ -337,8 +354,8 @@ def plain_mat(m, p, u, v, g, col, row="cane"):
         cover.fringe(m, a, b, q-[0, 0, .08], .13, [0, 0, 1.], S, np.array(col)*.9, g, lift=.004)
 
 
-def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
-    """A stuffed cushion, dented where somebody sat; tilt: leant back against a wall."""
+def pillow(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
+    """The cushion itself. A stuffed cushion, dented where somebody sat; tilt: leant back against a wall."""
     g = np.random.default_rng(seed)
     X = np.linspace(-1, 1, 7)
     u, v = K.side(a), K.out(a)
@@ -354,6 +371,11 @@ def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
         v_ = S.v("cane", .08+.8*(X+1)/2) if plain else D.v(row, .52+.42*(X+1)/2)
         UV = np.stack(np.broadcast_arrays((.10+.11*(X+1)/2+.13*seed % .7)[None], v_[:, None]), -1)
         m.grid(S.mat if plain else CLOTH, G, UV, np.array((1.4, 1.3, 1.1) if plain else (.80, .70, .62))*g.uniform(.72, 1.), True, back=k < 0)
+
+
+def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
+    """A cushion laid on a bench or a mat: a player can take it, so it is a piece of its own (items.json), of one size to a colour."""
+    hang(m, "SoftCushion"+{"orange": "Orange", "brown": "Brown"}.get(row, "Plain"), at, a)
 
 
 def stool(m, at, a=0., w=.44, d=.28, h=.34, seed=0):
@@ -422,18 +444,27 @@ def drift(m, at, r=1.2, h=.30, mat=SCREE, seed=0, tile=2., col=1., squash=1., ya
 
 
 def sherds(m, at, r=.6, n=14, seed=0, col=(.95, .8, .72)):
-    """What is left of a jar or two."""
+    """What is left of a jar or two: curved pieces as thick as a finger, some on their backs, half trodden in."""
     g = np.random.default_rng(seed)
     v = lambda t: 1-(.01+.24*t)
     for i in range(n):
-        p = np.asarray(at, float)+K.out(g.uniform(0, TAU))*r*g.uniform(.05, 1.)**.7+[0, 0, .02]
-        b, k = g.uniform(0, TAU), g.uniform(.05, .12)
-        t = g.normal(0, .25, 2)
-        q = [p+K.out(b+j*TAU/5+g.normal(0, .2))*k*g.uniform(.6, 1.1) for j in range(5)]
-        q = [x+[0, 0, (x-p)[0]*t[0]+(x-p)[1]*t[1]+.02] for x in q]
-        c = np.mean(q, 0)+[0, 0, .012]
-        for j in range(5):
-            m.tris("LmGoods", [[c, q[j], q[(j+1) % 5]]], [[(.1+.03*j, v(.5)), (.1+.03*j, v(.62)), (.13+.03*j, v(.62))]], np.array(col)*g.uniform(.7, 1.))
+        p = np.asarray(at, float)+K.out(g.uniform(0, TAU))*r*g.uniform(.05, 1.)**.7+[0, 0, .012]
+        k, b, flip = g.uniform(.06, .15), g.uniform(0, TAU), 1 if g.random() < .7 else -1
+        x, y = K.out(b), K.side(b)
+        s = int(g.integers(5, 8))
+        R = [k*g.uniform(.65, 1.1) for _ in range(s)]
+        bend = lambda q: np.array([0, 0, flip*(k*.30-2.2*float(q @ y)**2/max(k, .05))+(k*.12 if flip < 0 else 0)])
+        E = [x*c*math.cos(j*TAU/s)+y*c*math.sin(j*TAU/s) for j, c in enumerate(R)]
+        U = [p+q+bend(q)+[0, 0, .014] for q in E]
+        D = [p+q*.97+bend(q) for q in E]
+        c = p+bend(np.zeros(3))+[0, 0, .014]
+        C = np.array(col)*g.uniform(.6, 1.)
+        a_ = g.uniform(.05, .8)
+        for j in range(s):
+            q = (j+1) % s
+            w = lambda e: (a_+float(e @ x)*.4, v(.55+float(e @ y)*.8))
+            m.tris("LmGoods", [[c, U[j], U[q]]], [[w(0*E[0]), w(E[j]), w(E[q])]], C)
+            m.tris("LmGoods", [[U[j], D[j], D[q]], [U[j], D[q], U[q]]], [[(.02, v(.9)), (.02, v(.93)), (.05, v(.93))], [(.02, v(.9)), (.05, v(.93)), (.05, v(.9))]], C*.8)
 
 
 # ---------------------------------------------------------------- the crown
@@ -454,7 +485,7 @@ def withy_hood(m, at, r=.95, z=2.0, top=3.4, seed=0):
     g = np.random.default_rng(seed)
     for i in range(26):                                     # stakes that stick out under the rim
         a = i*TAU/26+g.normal(0, .05)
-        F.limb(m, [at+K.out(a)*(r*.80+.02)+[0, 0, z+.28], at+K.out(a)*(r*1.03)+[0, 0, z-g.uniform(.04, .15)]], [.014, .010], W, "beam1", 4, (.9, .75, .6), tip=False)
+        F.limb(m, [at+K.out(a)*(r*.80+.02)+[0, 0, z+.28], at+K.out(a)*(r*.99+.015)+[0, 0, z+.01], at+K.out(a)*(r*1.01)+[0, 0, z-g.uniform(.02, .06)]], [.014, .013, .010], W, "beam1", 4, (.9, .75, .6), tip=False)
     for i in range(4):
         a = i*TAU/4+.5
         craft.rope(m, [at+K.out(a)*r*.98+[0, 0, z+.04], at+K.out(a)*r*.55+[0, 0, top]], .014, S, sides=4, tail=False)
@@ -510,9 +541,9 @@ def jar_mouths(m, c, turns, z=.6, r=.17, seed=0, out=.20):
         kind = int(g.choice(3, p=(.55, .27, .18)))
         ware = .25*0
         v = lambda t: 1-(.01+.24*t)
-        prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.45*out, .92, 1.), (.72*out, .66, 1.), (.86*out, .60, .95), (1.0*out, .72, 1.1), (1.02*out, .60, .8), (.75*out, .50, .35), (.10*out, .48, .10), (.10*out, .01, .06)]
+        prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.45*out, .92, 1.), (.72*out, .66, 1.), (.86*out, .60, .95), (1.0*out, .72, 1.1), (1.02*out, .60, .8), (.75*out, .50, .35), (.40*out, .47, .14), (.36*out, .01, .10)]
         if kind == 2:                                       # its neck is gone
-            prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.52*out, .90, 1.), (.50*out, .84, .6), (.16*out, .82, .22), (.12*out, .60, .10), (.12*out, .01, .06)]
+            prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.52*out, .90, 1.), (.50*out, .84, .6), (.36*out, .80, .30), (.30*out, .60, .16), (.30*out, .01, .12)]
         j = g.uniform(-.06, .06, n)*(kind == 2)
         j[-1] = j[0]
         G = np.array([[p+o*(d+(j[b] if 1 < q < 4 else 0))+(s*math.cos(t)+u*math.sin(t))*k*f for b, t in enumerate(A)] for q, (d, f, _) in enumerate(prof)])
@@ -520,6 +551,8 @@ def jar_mouths(m, c, turns, z=.6, r=.17, seed=0, out=.20):
         UV = np.stack(np.broadcast_arrays(np.linspace(0, .6, n)[None]+.3*i % 1, np.array([v(.12+.80*q/len(prof)) for q in range(len(prof))])[:, None]-.25*(i % 2)), -1)
         back = np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0]) @ (G[2, 0]-p) < 0
         m.grid("LmGoods", G, UV, np.array([q[2] for q in prof])[:, None, None]*np.ones(G.shape)*g.uniform(.8, 1.05), True, back=bool(back))
+        T_ = np.linspace(0, TAU, 14)                        # shell and clay packed up round its shoulder
+        F.limb(m, [p+o*(.015+.02*math.sin(t*4+i))+(s*math.cos(t)+u*math.sin(t))*k*(1.06+.05*math.sin(t*5+i*2)) for t in T_], np.full(14, .042)*(1+.3*np.sin(T_*3+i)), CLAY[c.look.back] if c.look.back in CLAY else CLAY[EARTH], "all", 5, .92, tip=False, up=(0, 0, 1))
         if kind == 1:
             e = p+o*out*.98
             m.poly(EARTH, [e+(s*math.cos(t)+u*math.sin(t))*k*.60 for t in (A[:-1] if np.cross(s, u) @ o > 0 else A[:-1][::-1])], None, (1.05, .95, .82))
@@ -553,14 +586,14 @@ def mould_line(m, c, P, wide=.028, off=.022):
     d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]
     q = np.stack([-d[:, 1], d[:, 0]], -1)
     G = []
-    for e in (-1, 0, 1):
-        u = P+q*wide*e
+    for e in (-1, -.5, 0, .5, 1):
+        u = P+q*wide*e*(1+.35*np.sin(np.arange(len(P))*1.7+wide*90))[:, None]
         X = c.f(u[:, 0], np.interp(u[:, 1], c.z_, c.v_))
         n = F.unit(np.stack([c.at[0]-X[:, 0], c.at[1]-X[:, 1], .3*(c.at[2]+c.H*.4-X[:, 2])], -1))
-        G.append(X+n*(off if e == 0 else off*.2))
+        G.append(X+n*off*(1-.95*e*e))
     G = np.array(G)
     s = np.arange(len(P))
-    UV = np.stack(np.broadcast_arrays((.5+.02*np.sin(s*.9))[None], np.array([.485, .5, .515])[:, None]), -1)
+    UV = np.stack(np.broadcast_arrays((.5+.02*np.sin(s*.9))[None], np.array([.485, .492, .5, .508, .515])[:, None]), -1)
     back = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (c.at+[0, 0, 1.5]-G[0, 0]) < 0
     m.grid(SHINE, G, UV, 1., True, back=bool(back))
 
@@ -575,35 +608,36 @@ def coast(m, c, a, z=.85, w=4.2, h=2.0):
     from den_paint import bez
     put = lambda P: np.stack([c.R*a-w/2+w*(1-np.asarray(P, float)[:, 0]/660), z+h*(1-np.asarray(P, float)[:, 1]/680)], -1)
     line = lambda P, k: put(bez(P, 7)[:(len(P)-1)*7+1])
-    mould_line(m, c, line(COAST, 0), .055, .05)
+    mould_line(m, c, line(COAST, 0), .045, .034)
     for R in RIVERS:
-        mould_line(m, c, line(R, 0), .026, .045)
+        mould_line(m, c, line(R, 0), .024, .030)
     for i, (x, y) in enumerate(DENS):
         for r, t in ((26, .024), (7, .026)):
-            mould_line(m, c, put([(x+r*math.cos(b), y+r*math.sin(b)) for b in np.linspace(0, TAU, 13)]), t, .045)
+            mould_line(m, c, put([(x+r*math.cos(b), y+r*math.sin(b)) for b in np.linspace(0, TAU, 13)]), t, .030)
 
 
 def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
-    """Shelves of glowing mould, one over another, out of a chamber's wall: thick, round-lipped, dark on top and brightest at the growing edge."""
+    """A stair of glowing shelves grown out of a chamber's wall at the turn a: harvested, so each stair is a piece of its own (items.json)."""
+    if (clear(c, a, .3) or z > 2.9) and not any(abs(math.remainder(a-q[0], TAU))*c.R < np.ptp(q[2][:, 0])/2+.45 and q[1]-.5 < z < q[1]+1.2 for q in c.niches):
+        p = c.f(np.array((a % TAU)*c.R), np.array(float(np.interp(z, c.z_, c.v_))))      # on the wall as it really is
+        hang(m, f"MouldShelf{seed % 2}", p-c.dir(a)*.05, a+math.pi)
+
+
+def shelves(m, size=.22, n=5, seed=0):
+    """The shelves themselves, one over another, thick, round-lipped, brightest at the growing edge. The wall is at x 0; they look along +x."""
     g = np.random.default_rng(seed)
+    o, t = np.array([1., 0, 0]), np.array([0, 1., 0])
     for i in range(n):
-        q = a+g.normal(0, .28)*.6/c.R*2
-        zz = z+(i-(n-1)/2)*size*.62+g.normal(0, .03)
-        if not clear(c, q, size) and zz < 2.7:
-            continue
-        s = size*g.uniform(.6, 1.25)
-        o = -c.dir(q)
-        t = c.side(q)
-        p = c.at+c.dir(q)*(c.rz(zz)+.02)+[0, 0, zz]
+        s = size*g.uniform(.55, 1.25)
+        p = np.array([-.03, g.normal(0, .09), (i-(n-1)/2)*size*.66+g.normal(0, .02)])
         B = np.linspace(-math.pi/2, math.pi/2, 10)
         f = lambda k, h: [p+(o*math.cos(b)*.85+t*math.sin(b))*s*k*(1+.07*math.sin(b*5+i))+[0, 0, h] for b in B]
         G = np.array([f(.02, .30*s), f(.45, .24*s), f(.82, .10*s), f(1., -.03*s), f(.93, -.13*s), f(.62, -.24*s), f(.05, -.46*s)])
-        uv = lambda k: [(.5+.028*k*math.cos(b), .5+.028*k*math.sin(b)) for b in B]
-        k = np.cross(G[1, 3]-G[0, 3], G[1, 4]-G[1, 3])[2]
         body = lambda q, e: [((q*.5*math.cos(b)+e)*s, (q*.5*math.sin(b)+i*.37)*s) for b in B]
+        k = np.cross(G[1, 3]-G[0, 3], G[1, 4]-G[1, 3])[2]
         flesh = np.array([.60, .86, .74])
         m.grid("LmBone", G[:4], [body(q, .1) for q in (.1, .45, .8, 1.)], np.array([.45, .75, 1., 1.])[:, None, None]*np.ones(G[:4].shape)*flesh, True, back=k > 0)
-        m.grid(SHINE, G[3:5], [uv(1.), uv(.9)], 1., True, back=k > 0)                           # only the growing lip is light
+        m.grid(SHINE, G[3:5], [[(.5+.028*q*math.cos(b), .5+.028*q*math.sin(b)) for b in B] for q in (1., .9)], 1., True, back=k > 0)      # only the growing lip is light
         m.grid("LmBone", G[4:], [body(q, .6) for q in (.95, .7, .3)], np.array([.9, .55, .25])[:, None, None]*np.ones(G[4:].shape)*flesh, True, back=k > 0)
 
 

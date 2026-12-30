@@ -41,7 +41,7 @@ def outside(s):
     p, a, w, hh, _ = h.face(0)
     m = Mesh()
     K.mouth(m, (0, 0, 0), a, w, hh, 6)
-    s.put("MouthWay", m, o+p+K.out(a)*1.0)
+    s.put("MouthWay", m, o+p+K.out(a)*1.22)
     s.put("DenDoorWide", K.door(w, hh, 2), o+p, a)
     s.slot("kites/hall", "DomeGate", "DenDoorWide", o+p, a, hh, "the door of the kite hall")
     m = Mesh()                                              # the wind's poles, all bent one way, each with its pipe
@@ -113,7 +113,7 @@ def outside(s):
         q = r+1.5*math.sin(i*2.7)
         if not camp.buffer(2.5).contains(Point(q*math.cos(t), q*math.sin(t))):
             s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
-    s.lamp("scholar-fire", (CX+11.6, CY+21.2, gz(11.6, 21.2)+.12), "hearth", width=.6)
+    s.lamp("scholar-fire", (CX+11.6, CY+21.2, gz(11.6, 21.2)+.12), "cook", width=.6)
     m = Mesh()
     for i in range(9):
         t = i*math.tau/9
@@ -122,7 +122,22 @@ def outside(s):
         F.limb(m, [(CX+8.2+k*1.05, CY+21.4+q, gz(8.2, 21.4)-.1+z) for q, z in ((-1.1, 0.), (-.95, 1.1), (-.4, 1.85), (.3, 1.95), (.95, 1.2), (1.15, 0.))], .04, W, "beam1", 6, 1.)
     from lite import wares
     z = gz(8.2, 21.4)
-    m.add(wares.cloth([(CX+9.4, CY+21.75, z+2.0), (CX+7.0, CY+21.75, z+2.0), (CX+7.0, CY+20.35, z+.75), (CX+9.4, CY+20.35, z+.75)], K.dyes(), "brown", sag=.10, hem="raw", seed=3))
+    q = [(CX+9.5, CY+21.75, z+1.98), (CX+6.9, CY+21.75, z+1.98), (CX+6.9, CY+20.25, z+.70), (CX+9.5, CY+20.25, z+.70)]
+    K.awning(m, *q, "brown", 3)
+    from den_stock import S as CORD, craft as cr
+    for p, dx in ((q[2], -.45), (q[3], .45), (((q[2][0]+q[3][0])/2, q[2][1], z+.66), 0.)):     # pegged down on its low side
+        e = np.array([p[0]+dx, p[1]-.75, gz(p[0]+dx-CX, p[1]-.75-CY)+.10])
+        cr.rope(m, [np.array(p), e], .010, CORD, sides=4, tail=False)
+        F.limb(m, [e+[0, .06, -.25], e+[0, -.05, .10]], [.022, .028], W, "beam1", 5, .95)
+    M_.mats(m, [(CX+8.2, CY+21.0, .03, 2.1, .95)], 4, z+.03)
+    M_.log_seat(m, (CX+10.6, CY+20.5, gz(10.6, 20.5)-.03), .20, .34, 2)
+    M_.log_seat(m, (CX+12.5, CY+20.4, gz(12.5, 20.4)-.03), .22, .36, 5)
+    from den_green import boulder
+    g = np.random.default_rng(6)
+    for i in range(12):                                     # ash and burnt ends round the fire
+        t = g.uniform(0, math.tau)
+        e = np.array([CX+11.6+.8*math.cos(t), CY+21.2+.8*math.sin(t), gz(11.6, 21.2)+.02])
+        F.limb(m, [e, e+[g.normal(0, .16), g.normal(0, .16), .02]], [.022, .014], W, "beam0", 5, (.22, .20, .19))
     s.here("ScholarCamp", m, (CX+10, CY+21, 1.2))
 
 
@@ -176,7 +191,11 @@ def hall():
         if i % 5 in (1, 2):
             p = c.at+c.dir(a)*(c.rz(z+.3)-.10)
             w = .20+.06*(i % 3)
-            m.add(K.wares.cloth([p+c.side(a)*.42+[0, 0, z+.64], p+c.side(a)*(.42-2*w)+[0, 0, z+.64], p+c.side(a)*(.46-1.5*w)+[0, 0, z+.04], p+c.side(a)*.42+[0, 0, z+.02]], K.dyes(), "orange" if i % 3 else "brown", sag=.10, hem="raw", seed=i))
+            F.limb(m, [p+c.side(a)*x+[0, 0, z+.70] for x in (.52, -.52)], .018, W, "beam1", 5, K.PALE)
+            M_.curtain(m, p+c.side(a)*.44+[0, 0, z+.70], -c.side(a), -c.dir(a), 2.2*w, .55+.05*(i % 3), "orange" if i % 3 else "brown", i)
+        if i % 5 in (0, 3):                                 # what they slept in is still there: a roll of matting, straw pushed to the mouth
+            b = c.at+c.dir(a)*(c.rz(z+.2)+.16)+[0, 0, z+.10]
+            F.limb(m, [b+c.side(a)*x+c.dir(a)*.03*math.sin(x*9+i) for x in (-.30, 0, .30)], .075, K.S, "mat", 7, (1.25, .95, .62) if i % 2 else (1.3, .72, .40))
         elif i % 5 == 4:
             M_.wheel(m, c.at+c.dir(a)*(c.rz(z+.3)-.04)+c.side(a)*.62+[0, 0, z+.36], a+math.pi, .24, i)
     for i in range(13):
@@ -190,6 +209,12 @@ def hall():
     m = Mesh()
     F.ledge(m, c, a_in+.24, a_in-.22, TOP, TOP, 2.0, 1.1, 5)
     F.ledge(m, c, a0, a1, TOP, .02, 1.95, 1.0, 6)
+    from den_green import boulder
+    g = np.random.default_rng(15)
+    for i in range(120):                                    # the water's edge: stones and clods that have come off the walls
+        t = g.uniform(0, math.tau)
+        if all(abs(math.remainder(t-q[0], math.tau))*c.R > q[5]/2+.35 for q in c.gates if q[2] < 2.):
+            boulder(m, c.dir(t)*(c.rz(.1)-g.uniform(.0, .55)**1.4)+[0, 0, .02], g.uniform(.10, .34), i, .7, (.66, .56, .46), .5)
     R.here("KiteRamp", m, (0, 0, 3.))
     # a kerb of bent rails along the ramp's edge, on stub posts, with cords of charms
     m = Mesh()
@@ -227,6 +252,8 @@ def hall():
         F.limb(m, P, np.linspace(.24, .15, 12), W, "beam0", 8, np.linspace(.75, .95, 12), tip=False)
         b = P[0]+c.dir(t)*.34-[0, 0, .55]
         F.limb(m, [b, P[0]+[0, 0, .1]], [.17, .15], W, "beam1", 7, .85)
+        K.cliff_stone(m, b-c.dir(t)*.16-[0, 0, .10], .44, i, "LmEarth", (1., .94, .86))      # a corbel of clay carries each
+        craft.member(m, P[0]-K.side(t)*.55-[0, 0, .08]+c.dir(t)*.10, P[0]+K.side(t)*.55-[0, 0, .08]+c.dir(t)*.10, .20, .16, W, "beam0", up=(0, 0, 1), col=.85, seed=i)
         for z in (9.6, 11.0):
             if z < P[0, 2]:
                 continue
@@ -320,7 +347,7 @@ def hall():
     F.limb(m, [q+school.dir(t)*(school.rz(2.0)-.05)+[0, 0, 2.05] for t in np.linspace(1.06, .52, 6)], .035, W, "beam1", 6)
     M_.pegs(m, school, 2.32, 1.52, 1.25, "cccb", 4)
     M_.pegs(m, school, .80, 1.52, 1.25, "cc-c", 7)
-    M_.garland(m, q+[-2.75, .9, 2.45], q+[2.75, 1.2, 2.45], .30, 11, .24, 5)
+    M_.garland(m, q+[-2.55, .5, 2.72], q+[2.55, .8, 2.72], .22, 11, .22, 5)
     K.roots(m, school, 12, 8, (.4, 1.1))
     R.here("School", m, school.at, "room")
     m = Mesh()
@@ -380,7 +407,9 @@ def hall():
         F.limb(m, [c.dir(a)*(c.rz(min(z, 11))+.1)+[0, 0, z+.12], p+[0, 0, .1], p], .03, W, "beam1", 6)
         L.append(K.lantern(m, p))
     for q, z in ((kitchen, 2.75), (school, 2.85), (sick, 2.65)):
-        L.append(K.lantern(m, q.at+q.dir(-.6 if q is not kitchen else 2.6)*1.15+[0, 0, z]))
+        p = q.at+q.dir(-.6 if q is not kitchen else 2.6)*1.15+[0, 0, z]
+        craft.rope(m, [p+[0, 0, .5], p-[0, 0, .05]], .009, K.S, sides=4, tail=False)
+        L.append(K.lantern(m, p))
     p, a, w, h = painted.at(.55)
     L.append(K.lantern(m, p+[0, 0, h-.03], .32, .12))
     R.here("HallLamps", m, (0, 0, 5))
@@ -408,7 +437,7 @@ def hall():
     R.gives = dict(who=WHO, before="a painted way", use="dungeon", open="by day", lock="none", gives=[dict(kind="treasure", what="the teacher's chest", new=False, at=["chest"]), dict(kind="goods", what="dye-root, a flute and medicines", new=False, at=["k-shelf-2", "s-shelf"])], why="eighty holes, and somebody has hung a kite before each")
     R.view("from the ramp's head", (.2, -6.9, TOP+1.62), (-2.9, 2.0, 4.9), 16)
     R.view("from the water", (-4.2, -4.6, 1.65), (1.6, 1.8, 5.2), 16)
-    R.view("the painted way", (.15, -18.6, TOP+2.05), (.3, -9.5, TOP+1.25), 22)
+    R.view("the painted way", (.15, -17.3, TOP+1.62), (.3, -9.5, TOP+1.40), 20)
     p = c.dir(a0-1.05)*6.8
     R.view("half way down", (p[0], p[1], zr(a0-1.05)+1.6), tuple(c.dir(a0-2.4)*7.4+[0, 0, zr(a0-2.4)+1.3]), 19)
     R.view("the school", tuple(school.at+[-.4, -2.6, 1.6]), tuple(school.at+[.1, 2., .9]), 18)

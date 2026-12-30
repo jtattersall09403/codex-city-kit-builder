@@ -143,18 +143,23 @@ class Hump:
             far = float(self.r_at(a, s[:, 1].max()*.55))-.95-.12
             B = self.at+self.dir(a)*far+np.array([-math.sin(a), math.cos(a), 0])*s[:, :1]*.985+np.array([0, 0, 1.])*s[:, 1:]
             F.loft(m, EARTH, A, B, 4., (.62, .60, .56), 2, away=(A.mean(0)+B.mean(0))/2-[0, 0, .3])
+            from den_room import CLAY
+            F.limb(m, A-self.dir(a)*.03, .085+.03*np.sin(np.arange(len(A))*1.9), CLAY[EARTH], "all", 6, (.60, .58, .44), tip=False)       # the edge is a roll of sod, as thick as an arm
             c = A.mean(0)
+            for i in (*range(1, 4), *range(len(A)-5, len(A)-2)):      # grass leans over it down both cheeks
+                out = self.dir(a)*.06+F.unit(A[i]-c)*.08
+                cliff.card(m, A[i]+out, A[i+1]+out, (c-A[i])*[.12, .12, 0]+[0, 0, -.30], row="fringe", slide=i*.7, bow=.10, col=(1.25, 1.2, .9), N=self.dir(a)+[0, 0, .4])
             for i in range(3, len(A)-4):
                 out = self.dir(a)*.07+F.unit(A[i]-c)*.05
                 cliff.card(m, A[i]+out+[0, 0, .05], A[i+1]+out+[0, 0, .05], F.unit(np.array([0, 0, -1.])+self.dir(a)*.35)*(.30+.05*(i % 3)), row="fringe", slide=i*.7, bow=.12, col=(1.35, 1.25, 1.), N=self.dir(a)+[0, 0, .6])
         if self.ruin:
             self._broken(m, hole)
-        plants = round(R2*10) if plants is None else plants
+        plants = round(R2*19) if plants is None else plants
         if plants:                                          # never bare: fern and grass, thick in the damp at the foot, thin where the roof keeps it dry
             from den_green import sward
             g = np.random.default_rng(self.seed+1)
-            u, v = g.uniform(start, start+R2, plants), self.L*.62*g.random(plants)**1.25
-            v[:plants//3] *= .10
+            u, v = g.uniform(start, start+R2, plants), self.L*.66*g.random(plants)**1.05
+            v[:plants//4] *= .10
             keep = shapely.contains_xy(region.buffer(-.14), u, np.maximum(v, .15))
             P = self.f(u[keep], v[keep])
             n = self.away(P)
@@ -191,8 +196,21 @@ class Hump:
         ring = np.array(hole.exterior.coords)
         A = self.f(ring[:, 0], ring[:, 1])
         B = A-self.away(A)*.42
-        F.loft(m, EARTH, A, B, 4., (.72, .66, .58), 1, away=A.mean(0))
         g = np.random.default_rng(self.seed+3)
+        J = np.array([.42*(1+.5*math.sin(i*1.9)+.3*math.sin(i*.7)) for i in range(len(A))])[:, None]      # torn, not cut: the sod's own depth differs all round
+        J[-1] = J[0]
+        M = A-self.away(A)*.16+[0, 0, -.03]
+        F.loft(m, "LmScree", A, M, 3., (.50, .46, .38), 1, away=A.mean(0))
+        F.loft(m, EARTH, M, A-self.away(A)*(.16+J), 4., (.72, .66, .58), 1, away=A.mean(0))
+        c = A.mean(0)
+        for i in range(len(A)-1):                           # turf hangs over the edge, and roots out of the break
+            d = F.unit(c-A[i])
+            cliff.card(m, A[i]+self.away(A[i])*.05, A[i+1]+self.away(A[i+1])*.05, F.unit(d*.8+[0, 0, -.55])*g.uniform(.30, .60), row="fringe", slide=i*.7, bow=.10, col=(1.35, 1.25, 1.), N=self.away(A[i]))
+            if i % 3 == 0:
+                P = [A[i]-self.away(A[i])*.2]
+                for _ in range(4):
+                    P.append(P[-1]+d*g.uniform(.03, .16)+[g.normal(0, .04), g.normal(0, .04), -g.uniform(.14, .26)])
+                F.limb(m, P, np.linspace(.028, .006, 5), W, "beam0", 5, (1., .9, .78), tip=False)
         R, L = self.R, self.L
         T = F.tiles(box(0, -.2, TAU*R, L).difference(unary_union([shapely.affinity.translate(hole.buffer(-.05), k*TAU*R) for k in (-1, 0, 1)])), np.linspace(0, TAU*R, 19), np.linspace(-.2, L, 7))
         inner = lambda u, v: self.at+(self.f(u, v)-self.at)*np.array([.88, .88, .86])
@@ -207,7 +225,24 @@ class Hump:
         for v in np.linspace(L*.30, L*.86, 4):
             P = [self.at+(self.f(a*R, v)-self.at)*.915 for a in np.linspace(a0-w*1.15, a0+w*1.15, 10)]
             craft.bent(m, P, .05, .05, W, "beam1", arris=.01, col=.75, seed=int(v*10))
-        for i in range(6):
+        from den_green import boulder, sward
+        lo = self.at+[0, 0, self.sink]
+        q = R*.78*np.sqrt(g.random(70))
+        t = g.uniform(0, TAU, 70)
+        P = np.column_stack([lo[0]+q*np.cos(t), lo[1]+q*np.sin(t), lo[2]+.06+.30*np.exp(-q*q/(R*R*.2))])
+        sward(m, P[:34], self.seed+31, "fern", (.35, .8))    # the rain comes in, and it has grown green
+        sward(m, P[34:], self.seed+32, "grass", (.2, .5))
+        for i in range(22):                                 # sods, clods and dead roof leaves on the heap
+            p = P[int(g.integers(70))]
+            boulder(m, p, g.uniform(.10, .30), i+self.seed, .6, (.62, .52, .40), .8)
+        for i in range(12):
+            t, r_ = g.uniform(0, TAU), g.uniform(.1, .7)*R
+            p, d = lo+[r_*math.cos(t), r_*math.sin(t), .16+.30*math.exp(-r_*r_/(R*R*.2))], self.dir(g.uniform(0, TAU))
+            s_ = np.array([-d[1], d[0], 0])
+            k = int(g.integers(4))/4
+            X = np.array([[p+d*(y-.5)*.95+s_*x*.27+[0, 0, .10*math.sin(y*3+i)+.05*x*x] for x in (-1, 0, 1)] for y in np.linspace(0, 1, 4)])
+            m.grid("LmLeaf", X, np.array([[(k+.125+.12*x, y) for x in (-1, 0, 1)] for y in np.linspace(.01, .98, 4)]), (.80, .70, .58), True)
+        for i in range(9):
             p = self.at+[g.uniform(-.5, .5)*R, g.uniform(-.5, .5)*R, .35+self.sink]
             d = F.unit([g.normal(), g.normal(), g.uniform(-.1, .35)])*g.uniform(.5, 1.2)
             craft.member(m, p-d, p+d, .08, .08, W, "beam1", col=.7, seed=i)
@@ -270,8 +305,13 @@ def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., 
         m.grid(LEAF, G, UV, np.clip(np.broadcast_to(c, G.shape), 0, 1.2), True, back=q < 0)
     for i in range(ropes):                                  # the net: cords from the crown, each with a stone at its end
         b = i*TAU/ropes+.4+g.normal(0, .08)
+        if any(abs(math.remainder(b-q[0], TAU))*h.R < q[1]/2+.7 for q in h.mouths):
+            continue
         P = [top((b+.10*math.sin(t*5+i))*h.R, L*(.985-(.985-low+.09)*t))+h.away(top(b*h.R, L*.6))*.13 for t in np.linspace(0, 1, 9)]
         craft.rope(m, P, .016, S, sides=4, tail=False)
+        from den_green import boulder
+        boulder(m, P[-1]-[0, 0, .09], .10, i+seed, .9, moss=.2)
+        craft.bind(m, P[-1]-[0, 0, .05], (0, 0, 1.), .075, 3, S, rope=.010, sides=6)
     for q in (low+.10, low+.30):
         P = [top(b*h.R, L*q)+h.away(top(b*h.R, L*q))*.15 for b in np.linspace(0, TAU, 25)]
         craft.rope(m, P, .014, S, sides=4, tail=False)

@@ -1,8 +1,8 @@
 {"id": "show-lilmothiit/4e8d8e58377003a9", "key": "ARGLmDomeClan", "section": "show-lilmothiit/den", "pos": [0.0, 805.0, 87.2], "turn": -0.0, "scale": 1.0, "what": "DomeClan"}
-{"id": "show-lilmothiit/968219fbaf802115", "key": "ARGLmMouthTwo", "section": "show-lilmothiit/den", "pos": [-76.8, 381.2, 87.2], "turn": -0.0, "scale": 1.0, "what": "MouthTwo"}
+{"id": "show-lilmothiit/7421e8c668bd1c65", "key": "ARGLmMouthTwo", "section": "show-lilmothiit/den", "pos": [-80.3, 361.9, 87.2], "turn": -0.0, "scale": 1.0, "what": "MouthTwo"}
 {"id": "show-lilmothiit/199565148c33ec01", "key": "ARGLmDenDoor", "section": "show-lilmothiit/den", "pos": [-64.3, 450.0, 87.2], "turn": 1.75, "scale": 1.0, "what": "DenDoor"}
 {"id": "show-lilmothiit/1bb3c9bb56a4c06d", "key": "ARGLmDomeBack", "section": "show-lilmothiit/den", "pos": [-945.0, 525.0, 81.4], "turn": -0.0, "scale": 1.0, "what": "DomeBack"}
-{"id": "show-lilmothiit/17fac9aa2f5a6099", "key": "ARGLmMouthTwoB", "section": "show-lilmothiit/den", "pos": [-702.3, 298.9, 81.4], "turn": -0.0, "scale": 1.0, "what": "MouthTwoB"}
+{"id": "show-lilmothiit/8229249c71b6f926", "key": "ARGLmMouthTwoB", "section": "show-lilmothiit/den", "pos": [-687.9, 285.5, 81.4], "turn": -0.0, "scale": 1.0, "what": "MouthTwoB"}
 {"id": "show-lilmothiit/c48e8838eb30e658", "key": "ARGLmDenDoor", "section": "show-lilmothiit/den", "pos": [-753.5, 346.6, 81.4], "turn": 0.75, "scale": 1.0, "what": "DenDoor"}
 {"id": "show-lilmothiit/05625e5a280338c2", "key": "ARGLmDomeFallen", "section": "show-lilmothiit/den", "pos": [875.0, 455.0, 83.6], "turn": -0.0, "scale": 1.0, "what": "DomeFallen"}
 {"id": "show-lilmothiit/128c12fa8872263a", "key": "ARGLmDomeSunk", "section": "show-lilmothiit/den", "pos": [-910.0, -385.0, 81.9], "turn": -0.0, "scale": 1.0, "what": "DomeSunk"}
@@ -37,7 +37,7 @@
 {"id": "show-lilmothiit/7618585fa4e2a444", "key": "ARGLmDenSward3", "section": "show-lilmothiit/den", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "DenSward3"}
 {"id": "show-lilmothiit/5f4a907b015c1a6f", "key": "ARGLmPoolGreen", "section": "show-lilmothiit/den", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "PoolGreen"}
 {"id": "show-lilmothiit/d2442340a7d646e6", "key": "ARGLmDomeGate", "section": "show-lilmothiit/kites", "pos": [14700.0, -854.0, 84.0], "turn": -0.0, "scale": 1.0, "what": "DomeGate"}
-{"id": "show-lilmothiit/b876dfaa92da7d2e", "key": "ARGLmMouthWay", "section": "show-lilmothiit/kites", "pos": [14700.0, -1229.4, 84.0], "turn": -0.0, "scale": 1.0, "what": "MouthWay"}
+{"id": "show-lilmothiit/67ca2bc18ab44c29", "key": "ARGLmMouthWay", "section": "show-lilmothiit/kites", "pos": [14700.0, -1244.8, 84.0], "turn": -0.0, "scale": 1.0, "what": "MouthWay"}
 {"id": "show-lilmothiit/7ad26c64f3829e12", "key": "ARGLmDenDoorWide", "section": "show-lilmothiit/kites", "pos": [14700.0, -1159.4, 84.0], "turn": 1.570796, "scale": 1.0, "what": "DenDoorWide"}
 {"id": "show-lilmothiit/91e8c2cd7a49bd53", "key": "ARGLmHillPoles", "section": "show-lilmothiit/kites", "pos": [14700.0, 0.0, 420.0], "turn": -0.0, "scale": 1.0, "what": "HillPoles"}
 {"id": "show-lilmothiit/0337e97840838dae", "key": "ARGLmWayPosts", "section": "show-lilmothiit/kites", "pos": [14700.0, -1400.0, 84.0], "turn": -0.0, "scale": 1.0, "what": "WayPosts"}
@@ -60,10 +60,11 @@
 {"id": "show-lilmothiit/2259f22e5c2cef93", "key": "ARGLmShellFall", "section": "show-lilmothiit/shell", "pos": [29400.0, -350.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ShellFall"}
 {"id": "show-lilmothiit/44b6a3820d7ad5ef", "key": "ARGLmShellSand0", "section": "show-lilmothiit/shell", "pos": [29400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ShellSand0"}
 {"id": "show-lilmothiit/edac07759e402af8", "key": "ARGLmShellSand1", "section": "show-lilmothiit/shell", "pos": [29400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ShellSand1"}
+{"id": "show-lilmothiit/c667a221a18cade7", "key": "ARGLmTideLine", "section": "show-lilmothiit/shell", "pos": [29400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "TideLine"}
 {"id": "show-lilmothiit/3ce4081249403300", "key": "ARGLmShellSward0", "section": "show-lilmothiit/shell", "pos": [29400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ShellSward0"}
 {"id": "show-lilmothiit/1e263c276210114e", "key": "ARGLmShellSward1", "section": "show-lilmothiit/shell", "pos": [29400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "ShellSward1"}
 {"id": "show-lilmothiit/5b0eef7d51659d7c", "key": "ARGLmDomeShell0", "section": "show-lilmothiit/shell", "pos": [28378.0, 140.0, 89.0], "turn": -0.0, "scale": 1.0, "what": "DomeShell0"}
-{"id": "show-lilmothiit/eccb537f4171237b", "key": "ARGLmMouthTwoC", "section": "show-lilmothiit/shell", "pos": [28210.5, -146.4, 89.0], "turn": -0.0, "scale": 1.0, "what": "MouthTwoC"}
+{"id": "show-lilmothiit/79017e2747b8f11a", "key": "ARGLmMouthTwoC", "section": "show-lilmothiit/shell", "pos": [28202.8, -159.6, 89.0], "turn": -0.0, "scale": 1.0, "what": "MouthTwoC"}
 {"id": "show-lilmothiit/2ac38b8428587591", "key": "ARGLmDenDoor", "section": "show-lilmothiit/shell", "pos": [28245.9, -85.9, 89.0], "turn": 2.1, "scale": 1.0, "what": "DenDoor"}
 {"id": "show-lilmothiit/63b55809cd7e8713", "key": "ARGLmDomeShell1", "section": "show-lilmothiit/shell", "pos": [28196.0, 546.0, 89.8], "turn": -0.0, "scale": 1.0, "what": "DomeShell1"}
 {"id": "show-lilmothiit/a98305870e81da32", "key": "ARGLmShoredDoor", "section": "show-lilmothiit/shell", "pos": [29582.0, 350.0, 92.0], "turn": -0.0, "scale": 1.0, "what": "ShoredDoor"}
@@ -81,10 +82,10 @@
 {"id": "show-lilmothiit/1cc6ca0f6b92732d", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [-303.3, 14364.0, 433.6], "turn": -0.564772, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/bf5521658659cbfa", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-270.4, 14364.0, 432.0], "turn": -0.958433, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/0a1a9a576c0c70e5", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-231.2, 14364.0, 430.9], "turn": -0.682032, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/1fffc89e63bf724e", "key": "ARGLmHungWeed", "section": "show-lilmothiit/lake", "pos": [-201.0, 14364.0, 430.5], "turn": -0.425235, "scale": 1.0, "what": "HungWeed", "item": "lilmothiit-den:hung-weed"}
+{"id": "show-lilmothiit/9cf38d1c8ebb16c3", "key": "ARGLmHungBunchB", "section": "show-lilmothiit/lake", "pos": [-201.0, 14364.0, 430.5], "turn": -0.425235, "scale": 1.0, "what": "HungBunchB", "item": "lilmothiit-den:hung-weed"}
 {"id": "show-lilmothiit/06039c60bb54be61", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-165.5, 14364.0, 430.9], "turn": 2.762394, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/202afc076c9a2fa0", "key": "ARGLmHungTuft", "section": "show-lilmothiit/lake", "pos": [-126.2, 14364.0, 432.1], "turn": 2.71125, "scale": 1.0, "what": "HungTuft", "item": "lilmothiit-den:hung-tuft"}
-{"id": "show-lilmothiit/afa3b38c7a1a08ce", "key": "ARGLmHungFern", "section": "show-lilmothiit/lake", "pos": [-97.5, 14364.0, 433.5], "turn": 0.803136, "scale": 1.0, "what": "HungFern", "item": "lilmothiit-den:hung-fern"}
+{"id": "show-lilmothiit/37fbc96c83a5efcb", "key": "ARGLmHungBunchC", "section": "show-lilmothiit/lake", "pos": [-126.2, 14364.0, 432.1], "turn": 2.71125, "scale": 1.0, "what": "HungBunchC", "item": "lilmothiit-den:hung-tuft"}
+{"id": "show-lilmothiit/a317363160129746", "key": "ARGLmHungBunchA", "section": "show-lilmothiit/lake", "pos": [-97.5, 14364.0, 433.5], "turn": 0.803136, "scale": 1.0, "what": "HungBunchA", "item": "lilmothiit-den:hung-fern"}
 {"id": "show-lilmothiit/774b4128c81ac00e", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-57.4, 14364.0, 436.3], "turn": -1.756324, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/a7d08cda300896e1", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [88.5, 14364.0, 435.4], "turn": 0.425723, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/fc19fd8c26be8377", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [113.1, 14364.0, 433.7], "turn": 2.63905, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
@@ -100,10 +101,10 @@
 {"id": "show-lilmothiit/f9bee2270959b037", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [-2415.1, 15099.7, 496.6], "turn": -1.064772, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/03d86413dcd0750f", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-2386.2, 15115.5, 495.0], "turn": -1.458433, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/68f3c9c6a7f656f4", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-2351.8, 15134.3, 493.9], "turn": -1.182032, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/f862e3907155450c", "key": "ARGLmHungWeed", "section": "show-lilmothiit/lake", "pos": [-2325.3, 15148.8, 493.5], "turn": -0.925235, "scale": 1.0, "what": "HungWeed", "item": "lilmothiit-den:hung-weed"}
+{"id": "show-lilmothiit/82d59229354f8be0", "key": "ARGLmHungBunchB", "section": "show-lilmothiit/lake", "pos": [-2325.3, 15148.8, 493.5], "turn": -0.925235, "scale": 1.0, "what": "HungBunchB", "item": "lilmothiit-den:hung-weed"}
 {"id": "show-lilmothiit/cece66f76df05068", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-2294.1, 15165.8, 493.9], "turn": 2.262394, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/fd95af50e6db8591", "key": "ARGLmHungTuft", "section": "show-lilmothiit/lake", "pos": [-2259.6, 15184.6, 495.1], "turn": 2.21125, "scale": 1.0, "what": "HungTuft", "item": "lilmothiit-den:hung-tuft"}
-{"id": "show-lilmothiit/3c18c8ed008a3e4c", "key": "ARGLmHungFern", "section": "show-lilmothiit/lake", "pos": [-2234.5, 15198.4, 496.5], "turn": 0.303136, "scale": 1.0, "what": "HungFern", "item": "lilmothiit-den:hung-fern"}
+{"id": "show-lilmothiit/82ee31ea5db61133", "key": "ARGLmHungBunchC", "section": "show-lilmothiit/lake", "pos": [-2259.6, 15184.6, 495.1], "turn": 2.21125, "scale": 1.0, "what": "HungBunchC", "item": "lilmothiit-den:hung-tuft"}
+{"id": "show-lilmothiit/add58749b1c1a3f5", "key": "ARGLmHungBunchA", "section": "show-lilmothiit/lake", "pos": [-2234.5, 15198.4, 496.5], "turn": 0.303136, "scale": 1.0, "what": "HungBunchA", "item": "lilmothiit-den:hung-fern"}
 {"id": "show-lilmothiit/32c8c85da15413cf", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [-2199.3, 15217.6, 499.3], "turn": -2.256324, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/fde619260c5d9737", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [-2071.3, 15287.6, 498.4], "turn": -0.074277, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/751cb99132569954", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [-2049.6, 15299.4, 496.7], "turn": 2.13905, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
@@ -121,10 +122,10 @@
 {"id": "show-lilmothiit/5bef0f738c79d5f5", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [2723.2, 14155.5, 496.6], "turn": -1.764772, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/d28a5e46d2003c28", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [2735.2, 14186.2, 495.0], "turn": -2.158433, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/99609601e9b1dc74", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [2749.4, 14222.7, 493.9], "turn": -1.882032, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/678722e44d2384e9", "key": "ARGLmHungWeed", "section": "show-lilmothiit/lake", "pos": [2760.3, 14250.9, 493.5], "turn": -1.625235, "scale": 1.0, "what": "HungWeed", "item": "lilmothiit-den:hung-weed"}
+{"id": "show-lilmothiit/66ce4848dd348a70", "key": "ARGLmHungBunchB", "section": "show-lilmothiit/lake", "pos": [2760.3, 14250.9, 493.5], "turn": -1.625235, "scale": 1.0, "what": "HungBunchB", "item": "lilmothiit-den:hung-weed"}
 {"id": "show-lilmothiit/30722ca8bf629fe0", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [2773.2, 14284.0, 493.9], "turn": 1.562394, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
-{"id": "show-lilmothiit/a9ea323b12884a3b", "key": "ARGLmHungTuft", "section": "show-lilmothiit/lake", "pos": [2787.4, 14320.7, 495.1], "turn": 1.51125, "scale": 1.0, "what": "HungTuft", "item": "lilmothiit-den:hung-tuft"}
-{"id": "show-lilmothiit/ecb1e444c0a5c747", "key": "ARGLmHungFern", "section": "show-lilmothiit/lake", "pos": [2797.8, 14347.4, 496.5], "turn": -0.396864, "scale": 1.0, "what": "HungFern", "item": "lilmothiit-den:hung-fern"}
+{"id": "show-lilmothiit/f125a299325bd9d2", "key": "ARGLmHungBunchC", "section": "show-lilmothiit/lake", "pos": [2787.4, 14320.7, 495.1], "turn": 1.51125, "scale": 1.0, "what": "HungBunchC", "item": "lilmothiit-den:hung-tuft"}
+{"id": "show-lilmothiit/fa79b64c951f6e7c", "key": "ARGLmHungBunchA", "section": "show-lilmothiit/lake", "pos": [2797.8, 14347.4, 496.5], "turn": -0.396864, "scale": 1.0, "what": "HungBunchA", "item": "lilmothiit-den:hung-fern"}
 {"id": "show-lilmothiit/f84c1d0dffd28317", "key": "ARGLmHungEel", "section": "show-lilmothiit/lake", "pos": [2812.4, 14384.7, 499.3], "turn": -2.956324, "scale": 1.0, "what": "HungEel", "item": "lilmothiit-den:hung-eel"}
 {"id": "show-lilmothiit/21fec0f606323c48", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [2865.2, 14520.7, 498.4], "turn": -0.774277, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
 {"id": "show-lilmothiit/97299df5307ff61b", "key": "ARGLmHungGourd", "section": "show-lilmothiit/lake", "pos": [2874.2, 14543.7, 496.7], "turn": 1.43905, "scale": 1.0, "what": "HungGourd", "item": "lilmothiit-den:hung-gourd"}
@@ -164,7 +165,7 @@
 {"id": "show-lilmothiit/61b396f626105baf", "key": "ARGLmBambooGrown", "section": "show-lilmothiit/mould", "pos": [14532.0, 14749.0, 6.7], "turn": -0.0, "scale": 1.0, "what": "BambooGrown"}
 {"id": "show-lilmothiit/ee98c5560d73e290", "key": "ARGLmBambooYoung", "section": "show-lilmothiit/mould", "pos": [14938.0, 14819.0, 40.3], "turn": -0.0, "scale": 1.0, "what": "BambooYoung"}
 {"id": "show-lilmothiit/7e12aa9cdd7a0a13", "key": "ARGLmDomeHollow", "section": "show-lilmothiit/mould", "pos": [14714.0, 15148.0, 11.7], "turn": -0.0, "scale": 1.0, "what": "DomeHollow"}
-{"id": "show-lilmothiit/525ba9c9350e10d7", "key": "ARGLmMouthTwoD", "section": "show-lilmothiit/mould", "pos": [14683.4, 14843.3, 11.7], "turn": -0.0, "scale": 1.0, "what": "MouthTwoD"}
+{"id": "show-lilmothiit/5f3f60f7bf01cc99", "key": "ARGLmMouthTwoD", "section": "show-lilmothiit/mould", "pos": [14681.9, 14828.0, 11.7], "turn": -0.0, "scale": 1.0, "what": "MouthTwoD"}
 {"id": "show-lilmothiit/c3e939b2e5867cec", "key": "ARGLmDenDoor", "section": "show-lilmothiit/mould", "pos": [14690.4, 14913.0, 11.7], "turn": 1.670796, "scale": 1.0, "what": "DenDoor"}
 {"id": "show-lilmothiit/3c03ad2fbdd4f7cc", "key": "ARGLmBoneHill", "section": "show-lilmothiit/mould", "pos": [14700.0, 14700.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "BoneHill"}
 {"id": "show-lilmothiit/5bf33c0d656bc072", "key": "ARGLmBoneSward", "section": "show-lilmothiit/mould", "pos": [14700.0, 14700.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "BoneSward"}

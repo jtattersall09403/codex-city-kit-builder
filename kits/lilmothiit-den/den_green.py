@@ -154,7 +154,7 @@ def boulder(m, at, r, seed=0, squash=.68, col=(.74, .74, .68), moss=.5):
 
 
 def stone_bank(m, line, h=.8, lift=None, seed=0, r=(.20, .42), into=(0, 0)):
-    """A dry bank of river stones laid by hand, two or three courses, leaning into the earth behind. into: the way the earth lies."""
+    """A dry bank of river stones laid by hand, two or three courses, packed with earth and small stones, leaning into the earth behind. into: the way the earth lies."""
     g = np.random.default_rng(seed)
     P = np.asarray(line, float)
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(P[:, :2], axis=0).T))]
@@ -164,15 +164,26 @@ def stone_bank(m, line, h=.8, lift=None, seed=0, r=(.20, .42), into=(0, 0)):
         big = r[1]-(r[1]-r[0])*min(1, z0/h)
         while t < s[-1]:
             q = big*g.uniform(.50, 1.18)
-            if g.random() < (.10 if z0 < .1 else .24):      # one that has rolled away
+            if z0 > h*.5 and g.random() < .20:      # one that has rolled away
                 t += q*1.2
                 continue
             x, y = np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1])
-            z = (float(lift(x, y)) if lift else 0.)+z0+q*.42
+            z = (float(lift(x, y)) if lift else 0.)+z0+q*.30
             boulder(m, (x+into[0]*z0*.45, y+into[1]*z0*.45, z), q, int(g.integers(9999)), .74, moss=.35+.4*(z0 > h*.4))
-            t += q*1.62
-        z0 += big*1.02
+            t += q*1.45
+        z0 += big*.92
         course += 1
+    k = int(np.ceil(s[-1]/.5))+1                            # the packing between and behind them
+    S_ = np.linspace(0, s[-1], k)
+    L_ = np.column_stack([np.interp(S_, s, P[:, 0]), np.interp(S_, s, P[:, 1])])
+    G = np.array([[(x+into[0]*(.10+t*h*.5), y+into[1]*(.10+t*h*.5), (float(lift(x, y)) if lift else 0.)-.1+t*(h+.12)) for x, y in L_] for t in (0., .4, .8, 1.)]+[[(x+into[0]*(.6+h*.5), y+into[1]*(.6+h*.5), (float(lift(x, y)) if lift else 0.)+h-.12) for x, y in L_]])
+    G += F.noise3(G, seed, .5, 2)[..., None]*.05
+    d_ = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ np.array([-into[0], -into[1], .3])
+    m.grid("LmScree", G, np.stack(np.broadcast_arrays(S_[None]/2., np.array([0, .25, .5, .62, .95])[:, None]), -1), np.array([.45, .6, .7, .8, .9])[:, None, None]*np.array([1., .95, .8])*np.ones(G.shape), True, back=bool(d_ < 0))
+    for i in range(int(s[-1]*7)):                           # small ones wedged in the gaps
+        t, z = g.uniform(0, s[-1]), g.uniform(0, h)
+        x, y = np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1])
+        boulder(m, (x+into[0]*(z*.45+.02), y+into[1]*(z*.45+.02), (float(lift(x, y)) if lift else 0.)+z), g.uniform(.06, .12), int(g.integers(9999)), .8, moss=.4)
     for a, b in zip(P, P[1:]):
         c, d = (a+b)/2, b-a
         m.solid((c[0]+into[0]*h*.2, c[1]+into[1]*h*.2, (float(lift(c[0], c[1])) if lift else 0.)+h/2), (float(np.hypot(*d[:2]))+.1, r[1]*1.7, h), math.atan2(d[1], d[0]))
@@ -182,8 +193,8 @@ def bough(m, at, a, long=2.6, r=.09, seed=0):
     """A fallen bough, half sunk, with its broken arms."""
     g = np.random.default_rng(seed)
     at = np.asarray(at, float)
-    P = [at+K.out(a)*long*t+K.side(a)*.18*math.sin(t*4+seed)+[0, 0, r*.6+.10*math.sin(t*3)] for t in np.linspace(-.5, .5, 7)]
+    P = [at+K.out(a)*long*t+K.side(a)*.18*math.sin(t*4+seed)+[0, 0, r*.15+.07*math.sin(t*3)] for t in np.linspace(-.5, .5, 7)]
     F.limb(m, P, np.linspace(r, r*.45, 7), W, "beam0", 7, (1.0, .97, .92))
     for i in (2, 3, 4, 5):
-        d = K.out(a+g.uniform(.5, 1.1)*(1 if i % 2 else -1))+[0, 0, g.uniform(.1, .7)]
-        F.limb(m, [P[i], P[i]+F.unit(d)*long*.16, P[i]+F.unit(d+[0, 0, .2])*long*g.uniform(.22, .36)], [r*.5, r*.34, r*.12], W, "beam1", 5, (1.0, .97, .92))
+        d = K.out(a+g.uniform(.4, 1.5)*(1 if g.random() < .5 else -1))+[0, 0, g.uniform(-.05, .28)]
+        F.limb(m, [P[i], P[i]+F.unit(d)*long*.14, P[i]+F.unit(d+[0, 0, g.uniform(-.25, .25)]+K.out(a)*.4)*long*g.uniform(.20, .34)], [r*.5, r*.34, r*.12], W, "beam1", 5, (1.0, .97, .92))

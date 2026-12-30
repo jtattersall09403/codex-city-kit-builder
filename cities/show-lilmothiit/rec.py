@@ -42,7 +42,7 @@ def held_id(name):
 
 def item_of(k):
     """The row of the kit's items.json that a piece is, for what a player takes from where it hangs."""
-    return {"item": "lilmothiit-den:"+{"HungFern": "hung-fern", "HungWeed": "hung-weed", "HungTuft": "hung-tuft", "HungEel": "hung-eel", "HungGourd": "hung-gourd", "FoxMask0": "fox-mask-0", "FoxMask1": "fox-mask-1"}[k]} if k.startswith(("Hung", "FoxMask")) else {}
+    return {"item": "lilmothiit-den:"+{"HungBunchA": "hung-fern", "HungBunchB": "hung-weed", "HungBunchC": "hung-tuft", "HungEel": "hung-eel", "HungGourd": "hung-gourd", "SoftCushionOrange": "cushion-orange", "SoftCushionBrown": "cushion-brown", "SoftCushionPlain": "cushion-plain", "MouldShelf0": "mould-shelf-0", "MouldShelf1": "mould-shelf-1", "FoxMask0": "fox-mask-0", "FoxMask1": "fox-mask-1"}[k]} if k.startswith(("Hung", "FoxMask", "MouldShelf", "SoftCushion")) else {}
 
 
 def moved(m, at):

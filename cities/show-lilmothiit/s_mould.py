@@ -50,7 +50,7 @@ def outside(s):
     p, a, w, hh, _ = h.face(0)
     m = Mesh()
     K.mouth(m, (0, 0, 0), a, w, hh, 12, cloth=False, charms_=False)
-    s.put("MouthTwoD", m, q+p+K.out(a)*1.0)
+    s.put("MouthTwoD", m, q+p+K.out(a)*1.22)
     s.put("DenDoor", K.door(w, hh, 1), q+p, a)
     s.slot("mould/halls", "DomeHollow", "DenDoor", q+p, a, hh, "the door in the hollow")
     # the bone hill, split along its top, plates standing in the split
@@ -142,7 +142,7 @@ def outside(s):
         t = -1.75+i*(math.tau-.95)/34+.05*math.sin(i*5)
         r, k, h_ = ring[i*3 % 8]
         if -.35 < t < 1.25 and h_ > 6:                      # behind the plates the sky stays open
-            k, h_ = (("shrub", 2.4), ("banana", 4.6), ("palm", 3.))[i % 3]
+            k, h_ = (("shrub", 2.1), ("banana", 5.4), ("palm", 2.5))[i % 3]
         q = r+1.5*math.sin(i*2.7)
         s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
 
@@ -193,14 +193,21 @@ def halls():
             for i, t in enumerate(dict(A=(2.2, 2.62, 3.7), B=(2.3, 3.2, 4.5), C=(2.2, 2.7, .2, .6))[k]):
                 K.jar(m, c.at+c.dir(t)*(c.rz(.5)-.36)+[0, 0, .50], .62+.06*(i % 3), .22+.02*(i % 2), i % 2, i+ord(k), i == 1, state="smashed" if i == 2 else "whole")
         if k == "C":                                        # the clans' coast, cut in the clay of the last hall, and the mould has grown in the cuts
-            M_.coast(m, c, 1.72, .95, 4.6, 2.2)
+            M_.coast(m, c, 1.66, .95, 4.4, 2.2)
         if k == "D":                                        # what the beast's neck left: two ribs of a side cage round the room
             for t in np.arange(8)*math.tau/8+.45:
                 if any(abs(math.remainder(t-g[0], math.tau)) < .42 for g in c.gates) or abs(math.remainder(t+.9, math.tau)) < .4:
                     continue
                 P = [c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.05 for v in np.linspace(-.05, c.v_[-1]*.93, 9)]
                 F.limb(m, P, np.linspace(.10, .05, 9), N.B, "all", 7, np.array(N.OLD)*.95)
-            M_.mats(soft, [(c.at[0]+.6, c.at[1]+.4, .5, 1.8, 1.1)], 3, c.at[2]+.018)
+            M_.mats(soft, [(c.at[0]+.6, c.at[1]+.4, .5, 1.8, 1.1), (c.at[0]-.8, c.at[1]-.6, 1.9, 1.7, 1.0), (c.at[0]+.9, c.at[1]-1.0, .2, 1.5, .9)], 3, c.at[2]+.018)
+            M_.log_seat(m, c.at+[-.15, -1.25, -.02], .20, .34, 3)
+            M_.log_seat(m, c.at+[-1.15, .35, -.02], .17, .30, 8)
+            for i in range(3):                              # bales of cut reed that he slept against
+                q = c.at+c.dir(1.15+.28*i)*(c.rz(.3)-.40)+[0, 0, .17]
+                F.limb(m, [q-c.side(1.15+.28*i)*.42, q, q+c.side(1.15+.28*i)*.42], [.15, .17, .15], K.S, "reed", 8, (1.1, .95, .62))
+                for x in (-.22, .22):
+                    craft.bind(m, q+c.side(1.15+.28*i)*x, c.side(1.15+.28*i), .172, 3, K.S, rope=.012, sides=8)
             M_.litter(soft, c.at, 2.6, 30, 5, (.06, .14))
             M_.pegs(m, c, -1.15, 1.6, 1.3, "bnb-h", 5)
             M_.drift(soft, c.at+c.dir(-2.2)*2.5, 1.1, .34, "LmEarth", 4, 4., .9)

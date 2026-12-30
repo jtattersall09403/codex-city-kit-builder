@@ -159,7 +159,7 @@ def outside(s):
         m = Mesh()
         p = Q.lamp_pole(m, (0, 0, .3), BED(x, y), h_, i, .75, t)
         s.put(f"LampPole{i}", m, o+[x, y, 0])
-        s.lamp(f"lake-lamp-{i}", o+[x, y, 0]+p)
+        s.lamp(f"lake-lamp-{i}", o+[x, y, 0]+p, fixture=f"ARGLmLampPole{i}")
     m = Mesh()
     p = np.array([4.3, -3.55, FL+2.05])
     F.limb(m, [p+[0, .15, .12], p+[0, -.35, .16], p+[0, -.4, .05]], .03, G, "beam1", 6)
@@ -329,7 +329,12 @@ def tavern():
         craft.member(m, (x+.12, y0, zb(x+.12)), (x+.12, y1, zb(x+.12)), .26, .04, G, f"board{int(x*5) % 4}", arris=0., col=.42, seed=int(x*31) % 99, ends=(False, False))
     craft.member(m, (x0, (y0+y1)/2, zb(x0)-.1), (x0, (y0+y1)/2, FL-.02), y1-y0, .04, G, "board1", up=(1, 0, 0), arris=0., col=.45, ends=(False, False))
     for i in range(12):                                     # the mat skirt, seen from inside, on its poles
-        if i in (4, 5):
+        if i in (4, 5):                                     # beside the shaft the gap is boarded
+            for t in np.linspace(T_[i], T_[i+1], 7)[:-1]+math.tau/144:
+                x, y = 2.62*math.cos(t), 2.62*math.sin(t)
+                if y0-.02 < y < y1+.02 and x > x0-.4:
+                    continue
+                craft.member(m, (x, y, z1-.08), (x, y, FL-.05), .245, .04, G, f"board{int(t*20) % 4}", up=(-math.cos(t), -math.sin(t), 0), arris=0., col=.5, seed=int(t*40) % 99, ends=(False, False))
             continue
         a, b = 2.62*np.array([math.cos(T_[i]), math.sin(T_[i])]), 2.62*np.array([math.cos(T_[i+1]), math.sin(T_[i+1])])
         cover.mat_over(m, [(*a, FL-.1), (*b, FL-.1), (*b, z1-.05), (*a, z1-.05)], S, fringe=0., hem=False, thick=.02, col=.62, seed=i, out=(-a[0], -a[1], 0))
