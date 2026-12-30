@@ -78,7 +78,12 @@ For the few things that a scene is known by, and for any figure. Walls, roofs, f
 2. **The sculpt.** An image-to-model maker, medium detail, textured. Keep the file out of the repository.
 3. **Bake it:** `python kits/core/lite/sculpt.py bake DIR kits/<kit>/made/<sheet> name=height:triangles ...`, four to a sheet. The tool keeps the outside alone (a sculpt is full of shells nobody sees, which would take half the triangles), then bakes colour, normals and the shade in the folds.
 4. **Look at it from two sides** before you place it. It looks to -y. What was thin in the picture may have closed up: thin sticks want more triangles.
-5. **Lay it as a stored model** (`Space.store` and `use`), turned and scaled, so that many cost one. Sink its foot a little, and give it a simple block to walk into.
+5. **Lay it with `sculpt.place`**, once as a stored model that you then turn and scale, so that many cost one. Sink its foot a little, and give it a simple block to walk into.
+   * **A slab of rock is four slabs.** `roll` turns it by quarters in its own plane, `edge` bends its rim back into the wall so that no square shows, `lay` puts it on a floor or under a roof. Let it stand out of the wall by a hand: sunk to its middle, nothing of it is seen.
+   * **What is higher than three metres wears a sheet at its own scale**: `tile=(material, metres)`. A quarter of a sheet is a blur on a tree of ten metres. The sculpt's light and dark stay, at the corners.
+   * **A bank or a shore follows the floor**: `ground=` takes the carved space.
+   * **What must carry a walker stays code.** Draw the sculpt over it, bent along the same line and a hand higher.
+6. **Fire or lit glass in a sculpt** gets its glow sheet from its own colour: what is orange or red gives light, and nothing else (`made` in `kits/wild-deep/paint.py`).
 
 `kits/wild-deep/growth.py`, `made`, is the pattern.
 
