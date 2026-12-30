@@ -58,13 +58,16 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
             o, p = np.cross(way(t), Z)*side, at(t)
             H, w, q_ = top(t, side)*g.uniform(.58, 1.04), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
             c = leaf*g.uniform(.62, 1.10)
-            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=8, col=c, rope=.020, pinch=.80, seed=seed*31+i)          # tied hard, by its own cord
+            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=8, col=c, rope=0, pinch=.80, seed=seed*31+i)          # tied hard, by its own cord
             tip = p+o*thick*.36+Z*(H-.12)+q_
             for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
                 b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
                 cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)
             for r, d_ in ((-1, 0), (1, .10), (1, -.16)):
                 cover.fringe(m, tip-way(t)*w*1.25*r+o*d_, tip+way(t)*w*1.25*r+o*d_, unit(Z+o*(g.uniform(-.1, .3)+d_*2)+way(t)*g.uniform(-.3, .3)), g.uniform(.8, 1.4), unit(o*r+Z*.2), F, c*(1.1 if r > 0 else .8), g)
+        for z in (.27, .60):                                # one long cord a height, from sheaf to sheaf, drawn in between them
+            k_ = round(s[-1]/.52)
+            craft.rope(m, [at(float(np.clip(q*s[-1]/(2*k_), 0, s[-1])))+np.cross(way(float(np.clip(q*s[-1]/(2*k_), 0, s[-1]))), Z)*side*(thick*.45+(.34 if q % 2 else .20))+Z*high*z*(.86+.02*math.sin(q*1.7)) for q in range(2*k_+1)], .019, F, sides=5, col=.8, tail=False)
         for z in (.30, .66):                                # two rails a side hold it up, lashed to a post at every length
             Q = [at(t)+np.cross(way(t), Z)*side*(thick*.46+.24)+Z*high*z*(1+.03*math.sin(t*2+seed)) for t in np.linspace(.0, s[-1], max(3, round(s[-1]/1.6)+1))]
             for a, b in zip(Q, Q[1:]):

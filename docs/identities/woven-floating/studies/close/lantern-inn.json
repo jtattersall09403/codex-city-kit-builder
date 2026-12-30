@@ -6,11 +6,11 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "973dafe1571ae3b0cbc5328e6ae9f56fe878da740dbdb6c031c9988a817aee2f",
-  "d6c5698a152c276078864115156e55d831f88497792ef7e0e35263543c104c4f"
+  "d20c3c2deba8fc08c58afd65468f220de74429b313d6ffe314f6b02305faadb3",
+  "7b0c08ae1f6fa1eea0ecdeda7efc31a409c4a59924521a1a3f5343a4ae592b35"
  ],
  "whole": {
-  "says": "Ours matches the layout and objects closely. The study is richer in material and wear: stitched mottled hides, ropes and moss on posts, weed on the raft, wet grown boards, a plank door, the painted ship.",
+  "says": "Ours has the same building, raft, jetty and boats; study is richer in the cap (dome, finial), hide depth and stitching, plank door, rope, moss and hanging weed on posts, rim and boards, wet planks",
   "score": 80
  },
  "squares": [
@@ -19,8 +19,8 @@
    "shows": "sky with a far tree crown",
    "ours": null,
    "render": 1,
-   "there": "nothing given",
-   "says": "Not counted: sky and a far tree only",
+   "there": "",
+   "says": "sky, haze, far or free-standing trees only: not counted",
    "score": null
   },
   {
@@ -33,9 +33,9 @@
     3.33
    ],
    "render": 1,
-   "there": "left of cap, ring, rim, hide panels",
-   "says": "study richer: aged worn metal with verdigris left aside, moulded rim and seams; ours flat dark brown, faceted ring, smooth panels",
-   "score": 78
+   "there": "cap left half: faceted ring, bare cone with thin spokes over open gaps, thin brown rim, hide panels",
+   "says": "study richer: moulded dome and finial under the ring, bolted rim; ours has wire spokes, no knob, a ring with visible facets",
+   "score": 70
   },
   {
    "square": "A3",
@@ -47,17 +47,17 @@
     3.33
    ],
    "render": 1,
-   "there": "ring, dome, rim, hide panels",
-   "says": "study richer in rim moulding, bolts and hide stitching; ours rim nearly a black silhouette, hides flat with repeating blotches",
-   "score": 76
+   "there": "cap right half: ring on cone tip, spokes, rim, hides",
+   "says": "study richer: dome tiers, finial, rim moulding with bolts, stitched hide relief; ours thin and flat",
+   "score": 70
   },
   {
    "square": "A4",
    "shows": "sky only",
    "ours": null,
    "render": 1,
-   "there": "nothing given",
-   "says": "Not counted: sky only",
+   "there": "",
+   "says": "sky, haze, far or free-standing trees only: not counted",
    "score": null
   },
   {
@@ -65,8 +65,8 @@
    "shows": "free-standing trees, mist and shore",
    "ours": null,
    "render": 1,
-   "there": "nothing given",
-   "says": "Not counted: free-standing trees, mist, water",
+   "there": "",
+   "says": "sky, haze, far or free-standing trees only: not counted",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "hide wall, fish, bamboo hoop, wrapped arch with hide-hung doorway, hung basket, stretched pelt, basket",
-   "says": "study richer: deep stitched seams, three clear fish, hung hides, plank door with ironwork; ours hide pattern repeats, doorway is a flat murky flap",
-   "score": 76
+   "there": "hide wall with fish, ribs and hoop, hung fish trap, hide on frame, baskets, arched door with dark patched panel",
+   "says": "study richer: plank door with boards and ironwork against ours flat dark patchwork leaf; stitched, mottled hides against a regular repeated blotch",
+   "score": 75
   },
   {
    "square": "B3",
@@ -93,17 +93,17 @@
     7.2
    ],
    "render": 1,
-   "there": "hide wall, centipede, lantern post, heron banner, jars",
-   "says": "study richer: seam relief, painted ship, weathered banner cloth; ours lacks the ship, hides and banner flat and same-patterned",
-   "score": 80
+   "there": "hide wall, painted centipede, lantern on braced post, heron banner, jars",
+   "says": "study richer: painted ship, deeper hide stitching and wear, weathered banner cloth; post and lantern are about equal",
+   "score": 83
   },
   {
    "square": "B4",
    "shows": "far trees, mist and water; a small fish trap and a floating lamp",
    "ours": null,
    "render": 1,
-   "there": "nothing given",
-   "says": "Not counted: far trees, mist and water; the built bits (trap tip, lamp) are tiny and cut by the square edge",
+   "there": "",
+   "says": "sky, haze, far or free-standing trees only: not counted",
    "score": null
   },
   {
@@ -116,9 +116,9 @@
     10
    ],
    "render": 1,
-   "there": "bundled reed boat with chevron deck, reeds, raft rim",
-   "says": "boat as good; study has the small jetty and lily pads with green scum; ours lilies are black flat flakes",
-   "score": 89
+   "there": "reed boat with chevron deck and lashings, raft rim, reeds, post",
+   "says": "near equal; study has finer straw, rope knots at the prow and a small jetty; ours prow ends in a flat faceted cut",
+   "score": 90
   },
   {
    "square": "C2",
@@ -130,9 +130,9 @@
     10
    ],
    "render": 1,
-   "there": "raft rim, plank walkway, post, three woven sacks, baskets",
-   "says": "study richer: worn wet mossy boards, rope on post, hanging weed, bench and rope coil; ours clean even boards, bare post, faceted sacks blocking the walk",
-   "score": 70
+   "there": "plank walkway, bare post, raft rim, baskets, three patterned sacks on the boards",
+   "says": "study richer: rope-wrapped mossy post, hanging weed, moss and wet on split boards; ours boards uniform and dry, sacks faceted",
+   "score": 68
   },
   {
    "square": "C3",
@@ -144,9 +144,9 @@
     10
    ],
    "render": 1,
-   "there": "post, clinker rowboat, raft rim, jars, crate",
-   "says": "boat equal; study richer in roped mossy post, weed on raft rim, rope coils, moss on boards; ours post and raft bare",
-   "score": 76
+   "there": "bare post, clinker rowboat, raft rim, jars, crate",
+   "says": "boat about equal; study richer: rope binding and moss on post, weed hanging from rim, rope coils, mossy boards",
+   "score": 75
   },
   {
    "square": "C4",
@@ -158,10 +158,10 @@
     10
    ],
    "render": 1,
-   "there": "boat stern, two posts, floating lamp, raft end",
-   "says": "study richer: roped moss-crusted near post, cattails, lily pads; ours near post a bare cylinder, lilies black flakes",
-   "score": 77
+   "there": "rowboat stern, roped far post, bare near post, floating lamp, flat lily pads",
+   "says": "boat about equal; study near post has rope, moss, lichen; ours is a smooth bare cylinder; lilies flat angular shapes",
+   "score": 76
   }
  ],
- "whole_sha": "3d5de1dd2becd9bc8591106a339cff6be96081b1b56ad62e9ef2b893a1637a3e"
+ "whole_sha": "11af32dfe749f678f7c0aeebdf9bf595c3f253e77f0ab50bccd3c4a022841634"
 }

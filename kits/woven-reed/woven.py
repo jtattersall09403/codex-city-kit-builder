@@ -850,7 +850,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):
         a = d0+(i+.5)*TAU/bays
-        rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, .97*cut, 13)], big, kindr, seed+i, age, dim=.72)
+        rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, (.999 if skin == "lit" else .97)*cut, 13)], big, kindr, seed+i, age, dim=.72)
     for i in range(hoops):
         t = T.height((h-wall)*(i+1)/(hoops+1)*cut)
         A = np.linspace(0, TAU, 2*bays+1)

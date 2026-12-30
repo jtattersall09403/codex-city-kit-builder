@@ -5,11 +5,11 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "8bfbea52b0d0ab18332beb2d7c64d915cd2a699acf1d89c8a53a40a895fba1de"
+  "b29da8a7dfada5a8f045d2bee632cf7e97c1ccbe01b761e2defcecb87836313b"
  ],
  "whole": {
-  "says": "Very close and as full: windows, cots, table, mats, herbs and jars are well made. Short in the structure and finish: no stout round posts with lashings, walls and floor lack wear, blankets lie stiff and the floor mats read as flat cut slabs.",
-  "score": 91
+  "says": "Ours is very nearly as rich: reed walls, windows, hung fish and herbs, cots, blankets, pots, lantern and mats. It falls short in stiff unwrinkled blankets, slab-edged floor mats, thin posts without heavy lashings and flat even lighting with no wear on the walls.",
+  "score": 92
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.0
    ],
    "render": 1,
-   "there": "reed wall, poles, hung woven fish shapes and leaves, the top of a framed oval window",
-   "says": "Study richer in a stout lashed round post and heavy tied pole; ours has thin cord lines and a flat wall, with large hung pieces crowding the window (fish as food not counted).",
-   "score": 85
+   "there": "hung fish and leaves on a cord, reed wall, oval bundle window",
+   "says": "Ours is fuller; study has a heavy lashed timber post and pole with relief, ours poles are thin and some fish read as flat cards.",
+   "score": 93
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.0
    ],
    "render": 1,
-   "there": "banded lantern, fish on a cord, rope coil, reed sheaf, trap, gourd",
-   "says": "Lantern and hung things as good; study richer in round timber posts and rails lashed together.",
-   "score": 88
+   "there": "fish on cord, faceted lantern, grain sheaf, gourd, coil, fish trap",
+   "says": "Near; study has a stout lashed post, herb bunches, a draped net and shell chime; ours post and ties are slight.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.0
    ],
    "render": 1,
-   "there": "shelf with candle and pot, poles, three herb bunches on a cord",
-   "says": "Herbs are rich; study richer in the big lashed beam and post joint and hanging ropes; ours wall is flat with thin poles that end in air.",
-   "score": 82
+   "there": "shelf with candle and dish, hung herb bunches, poles, lantern edge",
+   "says": "Herbs are rich; study has a heavy lashed beam and post with rope depth, ours upper wall and pole are bare and thin.",
+   "score": 88
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.2
    ],
    "render": 1,
-   "there": "herb and leaf bunches on a cord, bundle-framed oval window, reed wall",
-   "says": "As rich: bunches and window frame hold up; study slightly richer in the lashed pole.",
-   "score": 94
+   "there": "hung herbs and leaves, oval bundle window with bars, reed wall",
+   "says": "As rich or richer in herbs and window; the pole is a thinner cord.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.0
    ],
    "render": 1,
-   "there": "framed window, rail on brackets, rolled mat, rope coil, reed wall",
-   "says": "Close; study richer in the post foot and worn, stained wall.",
-   "score": 90
+   "there": "oval window, rail, rope coil, rolled woven mat on straps, reed wall",
+   "says": "Nearly equal; study has a stout wrapped post and a stained, worn wall foot.",
+   "score": 93
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.8
    ],
    "render": 1,
-   "there": "woven chest, fish trap, gourd, lashed reed posts, small cot with rolled mat and hide",
-   "says": "As full; study richer in the draped net, tall sheaf, chime and wall wear; ours posts and sheaf are smoother.",
+   "there": "fish trap, lattice chest, gourd, sheaf, cot with rolled mat and hide, blanket",
+   "says": "Nearly as full with other things; the sheaf is a thin tube, no draped net or chime, and the post lashings are slight.",
    "score": 91
   },
   {
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "shelf, candle, herbs, shell chime, hung pot, painted jars, rolled mats on a cot",
-   "says": "Jars are rich; study richer in the rope-hung shelf, stout posts and a finely staved tub.",
-   "score": 92
+   "there": "shelf with candle, herbs, shell strings, jars and pots, cot ends",
+   "says": "About as full and well made; shells are flat paper fans and the hanging rope shelf has less depth.",
+   "score": 93
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.0
    ],
    "render": 1,
-   "there": "framed oval window, rail on brackets, rolled mat, reed wall",
-   "says": "As well made and as rich.",
+   "there": "oval bundle window, rail, pole and rolled mats on straps",
+   "says": "Equal in form and detail.",
    "score": 96
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "cot with woven top and rolled mat, fringed bordered blanket, straw clump, floor mat",
-   "says": "Close; study richer in blanket folds and long loose reeds; ours blanket is a stiff smooth drape and the straw a tangled patch.",
-   "score": 90
+   "there": "cot with woven top, spiral mat end, bordered blanket, straw on mat",
+   "says": "Study richer: a thick rolled mat and a folded, creased blanket with long loose reeds; ours roll is a flat spiral disc, the blanket lies stiff and the straw is one clump.",
+   "score": 87
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "low lashed round table with bread and mugs on patterned mats",
-   "says": "Table is as good; study richer in layered fringed mats with frayed edges and worn patches (food not counted).",
-   "score": 90
+   "there": "round woven table with rim, mugs and flatbread, floor mats",
+   "says": "Table is near equal; study mats are layered with frayed fringes and lit relief, ours are one repeated weave.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "table rim and mugs, overlapping patterned mats",
-   "says": "Study richer: thin frayed mats with real fringe, wear and loose reeds; ours mats are thick cut slabs with wavy edges and faint fringe.",
-   "score": 82
+   "there": "table rim, two mugs, overlapping floor mats",
+   "says": "Study richer: fringed overlapping mats of different weaves; ours mats have thick slab edges, stubby fringe and one pattern.",
+   "score": 85
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "cot with bordered tasselled blanket, rolled mat, floor mats and straw",
-   "says": "Blanket pattern and tassels are rich; study richer in folds and cloth depth; ours lies like a stiff board.",
+   "there": "cot with bordered tasselled blanket, woven top, roll, mats",
+   "says": "Pattern and tassels are rich; the cloth has no folds or weight and floor straw is slight.",
    "score": 88
   }
  ],
- "whole_sha": "d8652bec3b39564f2b52585a7ddc66e87299d8b9d4fb51731c6fc9527a0a0aca"
+ "whole_sha": "8b1b4fdb68c052227565fa23bb6ef1e43a90e330c27dded6f73fd803e0fd5341"
 }

@@ -378,8 +378,8 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                     which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
                     p = V(x, y, z-r*.5)
                     if kind == "trunk": hang(m, "HungMeat0" if which < .46 else "HungMeat1" if which < .82 else "HungMeat2", p, yaw)
-                    else: hang(m, "HungFish2" if which < .52 else "HungFish1" if which < .70 else "HungFish0" if which < .88 else "HungMeat2", p, yaw)
-                    x += g.uniform(.24, .33) if kind != "trunk" else g.uniform(.34, .60)
+                    else: hang(m, "HungFish2" if which < .20 else "HungFish1" if which < .42 else "HungFish0" if which < .64 else "HungFish3" if which < .90 else "HungMeat2", p, yaw+g.uniform(-.5, .5))
+                    x += g.uniform(.22, .42) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
     m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
@@ -667,8 +667,8 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
         from lived import WOOL, _cell
         at_, tone = _cell(WOOL[row][0]), V(*WOOL[row][1])*.8
         st = type("q", (), dict(mat=P.soft))
-        uv = np.array([[at_((u*(x1+w/2)*1.25) % 1. if False else u, min(1., t*1.6)) for u in U] for t in T_])
-    for s_ in (1, -1):
+        uv = np.array([[at_(u, min(1., t*1.6)) for u in U] for t in T_])
+    for s_ in (1,) if st.mat == P.soft else (1, -1):          # wool shows both its sides by its material
         m.grid(st.mat, G+V(0, -.006*s_, 0), uv, fold[..., None]*tone*(1. if s_ > 0 else .8), True, flip=s_ < 0)
     for i in range(n+1):
         p = F(i/n, .985)

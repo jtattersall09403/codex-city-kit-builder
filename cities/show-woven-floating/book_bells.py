@@ -47,7 +47,7 @@ def build():
     u, v = np.array([5.0, -9.2, 0]), np.array([10.4, 1.0, 0])
     sc.put("RaftSmall", A.raft(P, 5.8, 5.8, round=True, floor="boards", seed=2), u, 0., "a round raft of bound reed", big=True)
     sc.put("RaftSmall", None, v, 1.1)
-    sc.put("TowerTall", tower(P, 1.55, 10.4, "shards", 5, -.6), u+[0, 0, RAFT], 2.2, "a lookout: a painted shaft with a ladder up its open side", big=True)
+    sc.put("TowerTall", tower(P, 1.55, 10.4, "shards", 5, -.6), u+[0, 0, RAFT], .75, "a lookout: a painted shaft with a ladder up its open side", big=True)
     sc.put("TowerLow", tower(P, 1.75, 6.4, "steps", 7, .5), v+[0, 0, RAFT], 2.9, "a lookout, low and stepped in colour", big=True)
     for k, (p, s, d) in enumerate(((u, 2, -3.0), (v, 5, -3.9))):
         sc.put(f"BellSmall{k}", B.bell(P, 1.75, 2.3, s, foot=("shut", "open")[k]), p+[0, 0, d], 0., "a clay bell"+(", open at its foot: something has come up into it" if k else ""), big=True)

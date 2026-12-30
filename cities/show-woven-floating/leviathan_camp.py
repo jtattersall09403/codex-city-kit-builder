@@ -95,12 +95,12 @@ def build():
 
     def lie(x, y):
         x, y = np.asarray(x, float), np.asarray(y, float)
-        e = np.clip(np.minimum(np.minimum(x+17.5, 12.5-x), np.minimum(y+10.4, 10.6-y))/2.2, 0, 1)*np.clip(1.35-np.hypot((x+2.5)/15, (y-.2)/11.), 0, .35)/.35
+        e = np.clip(np.minimum(np.minimum(x+17.5, 12.5-x), np.minimum(y+12.6, 10.6-y))/2.2, 0, 1)*np.clip(1.35-np.hypot((x+2.5)/15, (y+.8)/13.), 0, .35)/.35
         rough = .022*np.sin(x*5.1+y*1.3)*np.sin(y*4.3-x*.7)+.014*np.sin(x*11+2*y)*np.sin(9*y)
         w = worn(x, y)
         rut = w*(.5+.5*np.sin(x*9.5+3*np.sin(y*4.1)))*(.5+.5*np.sin(y*8.7+2*np.sin(x*3.7)))          # feet, one over another
         return sc.ground(x, y)+.150*e-.16*(1-e)**2+(rough-.050*w-.050*rut)*e, e, rough, w, rut
-    X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-10.4, 10.6, ny+1))
+    X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-12.6, 10.6, ny+1))
     H_, e, rough, w_, rut = lie(X, Y)
     tone = (.52+7.*rough-.20*w_-.16*rut)*np.clip(e, .25, 1)
     mud.grid(P.mud, np.stack([X, Y, H_], -1), np.stack([X/2.4, Y/2.4], -1), np.clip(tone, .14, 1.)[..., None]*np.array([1.04, 1., .94]), True)
@@ -151,22 +151,18 @@ def build():
     # ---- the false bank
     B = [(-15.0, -7.2), (-10.6, -9.6), (-5.4, -10.8), (0., -10.7), (5.4, -9.4), (9.8, -7.0)]
     bank = false_bank(P, B[::-1])
-    foot_, g = mesh.Mesh(), np.random.default_rng(77)          # what a bank has at the waterline, or nobody is deceived: stones it has let go, root, grass hanging over
+    foot_, g = mesh.Mesh(), np.random.default_rng(77)          # what a bank has at the waterline, or nobody is deceived: stones it has let go
     line_ = A._smooth(np.array([[*p, 0] for p in B], float), 5)
-    for i in range(150):
+    for i in range(110):
         k = int(g.integers(1, len(line_)-1))
         f_ = unit(line_[k+1]-line_[k-1])
         o_ = np.array([f_[1], -f_[0], 0])*(1 if (line_[k] @ np.array([f_[1], -f_[0], 0])) > 0 else -1)
         p = line_[k]+f_*g.uniform(-.5, .5)+o_*g.uniform(2.75, 3.9)+[0, -.4, 0]
-        if i < 90:
-            e_ = g.uniform(.08, .34)
-            p[2] = max(-.25, float(shore(p[0], p[1])))+e_*.15
-            K = [[p+[e_*math.cos(b_)*math.cos(h_)*(1+.22*math.sin(2*b_+i)+.12*math.sin(3*b_)), e_*math.sin(b_)*math.cos(h_)*.8, e_*.62*math.sin(h_)] for b_ in np.linspace(0, TAU, 9)] for h_ in (-.5, .15, .75, 1.3, 1.55)]
-            foot_.grid(P.earth, np.array(K), np.array([[(b_/8*e_*3+i*.3, h_*e_*.7) for b_ in range(9)] for h_ in range(5)]), np.array([[np.array((.50, .54, .56))*g.uniform(.55, .95)*(.55+.12*h_)*(np.array((.7, 1., .55)) if h_ > 2 and i % 3 else 1) for _ in range(9)] for h_ in range(5)]), True)
-        else:
-            q = p*[1, 1, 0]+Z*g.uniform(.05, .5)-o_*g.uniform(.1, .5)
-            cover.bundle(foot_, [q-o_*.2, q+o_*.15+Z*.03, q+o_*.35-Z*.12+f_*g.uniform(-.2, .2), q+o_*.42-Z*.42+f_*g.uniform(-.3, .3)], [.035, .030, .022, .006], P.fibre, tie=9, sides=5, row="bark", col=np.array((.34, .27, .20))*g.uniform(.6, 1.1), rope=0, pinch=1., seed=i)
-    sc.put("BankFoot", foot_, (0, 0, 0), 0., "stones and root at the bank's foot", big=True)
+        e_ = g.uniform(.08, .40)
+        p[2] = max(-.25, float(shore(p[0], p[1])))+e_*.15
+        K = [[p+[e_*math.cos(b_)*math.cos(h_)*(1+.22*math.sin(2*b_+i)+.12*math.sin(3*b_)), e_*math.sin(b_)*math.cos(h_)*.8, e_*.62*math.sin(h_)] for b_ in np.linspace(0, TAU, 9)] for h_ in (-.5, .15, .75, 1.3, 1.55)]
+        foot_.grid(P.earth, np.array(K), np.array([[(b_/8*e_*3+i*.3, h_*e_*.7) for b_ in range(9)] for h_ in range(5)]), np.array([[np.array((.50, .54, .56))*g.uniform(.55, .95)*(.55+.12*h_)*(np.array((.7, 1., .55)) if h_ > 2 and i % 3 else 1) for _ in range(9)] for h_ in range(5)]), True)
+    sc.put("BankFoot", foot_, (0, 0, 0), 0., "stones at the bank's foot", big=True)
     sc.put("FalseBank", bank, (0, -.4, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
     # ---- the hunters' huts
     h = np.array([10.6, 2.9, .48])

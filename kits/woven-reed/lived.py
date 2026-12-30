@@ -68,7 +68,6 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone
     G, C, UV = np.array(G), np.clip(np.array(C), .05, 1.6), np.array(UV)
     up = np.cross(G[-2, 9]-G[-2, 8], G[-1, 8]-G[-2, 8])[2] > 0
     m.grid(P.soft, G, UV, C, True, flip=not up)
-    m.grid(P.soft, G+np.where(G[..., 2:] < h, V(0, .012, 0), V(0, 0, -.012)), UV, C*.45, True, flip=up)
     return m
 
 
@@ -82,7 +81,7 @@ def skin_outline(w, l, seed=0):
 
 def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True):
     """A skin with its hair on, on any surface: at(x, y) the point under it, way(x, y) the way it looks. Neck at +y. Pegged out on a wall, thrown on a bed: its rim curls up
-    a little and is never quite flat. 280 triangles. fur: False for one that is scraped and bare."""
+    a little and is never quite flat. 140 triangles. fur: False for one that is scraped and bare."""
     way = way or (lambda x, y: Z)
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -98,7 +97,6 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     G = P_+N*(H+.010)
     face = np.cross(G[5, 4]-G[5, 3], G[6, 3]-G[5, 3]) @ N[5, 3] > 0
     m.grid(P.soft, G, UV, C, True, flip=not face)
-    m.grid(P.soft, P_+N*(H+.002), UV, C*.5+V(.10, .07, .05), True, flip=bool(face))
     return m
 
 

@@ -1,7 +1,7 @@
 """What hangs from a beam to dry, painted and cut out: whole fish, split fish, a joint in its net, bunches of herbs, flowers and seed heads. One sheet of 2048 for a metre.
 
-    colour, height, shine, metres, alpha = hung.hung(hung.Hung())        # LOOKS: cutout=True, gloss=30, spec=.25
-    hung.fish(m, 'MyHung', at, .42, yaw, which=0)                          # hung by its tail; a body with its fins, 80 triangles
+    colour, height, shine, metres, alpha = hung.hung(hung.Hung())        # LOOKS: cutout=True, two=True, gloss=30, spec=.25
+    hung.fish(m, 'MyHung', at, .42, yaw, which=0)                          # hung by its tail; a body with its fins, 70 triangles
     hung.split(m, 'MyHung', at, .42, yaw)                                  # opened flat, 24 triangles
     hung.bunch(m, 'MyHung', at, .5, seed, which=0)                         # herbs head down: bent cards through one another, 48 triangles
     hung.sprig(m, 'MyHung', at, .5, seed, which=2)                         # the same leaves growing from the ground, for a garden
@@ -241,10 +241,9 @@ def hung(look=Hung(), n=2048):
 def _spin(a): return np.array([math.cos(a), math.sin(a), 0])
 
 
-def _card(m, mat, G, uv, col, both=True):
+def _card(m, mat, G, uv, col):
+    """One face, seen from both its sides by the material. A second face in the same plane fights it for the same depth, and holes in a grid show through."""
     m.grid(mat, G, uv, col, True)
-    if both:
-        m.grid(mat, G, uv, np.asarray(col)*.86, True, flip=True)
 
 
 def fish(m, mat, at, l=.42, yaw=0., which=0, col=1.):

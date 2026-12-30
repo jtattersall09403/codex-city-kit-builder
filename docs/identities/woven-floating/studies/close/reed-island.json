@@ -7,12 +7,12 @@
   "reed-island-2.jpg"
  ],
  "renders_sha": [
-  "d993a57a87fd11fa2807cf0637cc7b393174c821a99e80368e4c5aaad574b449",
-  "1edf534b4232e2d8f06c17034fa98ec233768c8c97bfd55696cc02521c29dbce",
-  "4b00c67bf2b457b26a3281cb85a73f4a311858cd731950121c2ef47323c8360e"
+  "a0c78c564518594c5442a84960da8b8d6f9a5cdcd5ebb513ad77d6e5ac25aba6",
+  "61cd2e41edda206821b10f7023c3935da2f0e0719d8c5d1eb85e4411c5466795",
+  "a9fb4f90255af141d7b58991ca07e60f446b4a2d70e521a84ca9032ca9ad3b36"
  ],
  "whole": {
-  "says": "Ours reads as a reed village with well-built houses and boats, but the study is richer: fine reed stems, lashed battens, a matted deck with posts and ropes, garlands and ridge finials, planted beds; ours has smooth fat bundles, plain grass ground, fewer fittings and flat dark planters.",
+  "says": "Study is richer: three thatched houses close together with finely laid thatch, garlands, planters with rows of crops, boats, lanterns and ropes on matted decks. Ours has well built reed houses and bundle edges, but decks and planters are plainer, fine detail is coarser and the near water and planting are flat and dark.",
   "score": 82
  },
  "squares": [
@@ -21,31 +21,31 @@
    "shows": "sky, haze, far jungle and palms",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky, haze and far plants",
+   "there": "not held: no counted thing of ours",
+   "says": "sky, haze and far trees",
    "score": null
   },
   {
    "square": "A2",
    "shows": "mast head: bound pole and yard, rope stays, draped knotted nets, strings of shells",
    "ours": [
-    3.2,
-    1.0,
+    3.3,
+    1.1,
     4.3,
-    3.6
+    3.4
    ],
    "render": 3,
-   "there": "mast with yard, rope stays, two cloth flags, slack nets and strings of small shells",
-   "says": "Close: ours has stays, nets and flags; its shells are tiny and sparse, the nets a thin even mesh with little drape and the yard barely lashed.",
-   "score": 90
+   "there": "mast with bound head, stays, yard, net, banners and shell strings",
+   "says": "Near equal; ours has flat chip shells and a flat lattice net where the study drapes knotted swags and round shells.",
+   "score": 88
   },
   {
    "square": "A3",
    "shows": "thatched cone with a finial (left out), sky, far trees",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: the cone is left out; sky and far trees",
+   "there": "not held: no counted thing of ours",
+   "says": "thatch finial is left out; the rest is sky and far trees",
    "score": null
   },
   {
@@ -53,8 +53,8 @@
    "shows": "sky, haze, far trees and palms",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky, haze and far plants",
+   "there": "not held: no counted thing of ours",
+   "says": "sky and far trees",
    "score": null
   },
   {
@@ -62,14 +62,14 @@
    "shows": "floating planter bed of reed bundles with plants, two lanterns on little rafts, a reed boat, deck with posts and ropes, hooded doorway",
    "ours": [
     0,
-    5.9,
-    2.4,
+    4.1,
+    3.9,
     8.9
    ],
    "render": 1,
-   "there": "a lantern on a small raft, bundle pieces half sunk in reeds, the island's bundle edge",
-   "says": "Study far richer: planter bed, reed boat, deck with posts and ropes, hooded door. Ours is a lamp on a ragged stick raft and two cut bundle ends; no boat, posts or ropes there.",
-   "score": 66
+   "there": "one lantern raft, bundle raft edge, curled prow, stacked bundles, reeds",
+   "says": "Study is richer: planter bed, two glass lanterns, a slim reed boat, posted and roped deck and a hooded door. Ours has one plain lantern and repeated fat bundles.",
+   "score": 72
   },
   {
    "square": "B2",
@@ -81,9 +81,9 @@
     6.5
    ],
    "render": 1,
-   "there": "domed thatch hut with arched door, finial, bundle raft edge, boat prow, lamp",
-   "says": "Hut itself is nearly as good; study richer in close ribbed reed, goods at the door, deck posts, ropes, plank walk and boats; ours has flatter thatch and little around it.",
-   "score": 85
+   "there": "domed thatch hut with rings, arched porch, finial; bundle boat in front",
+   "says": "Study richer: finer thatch, deeper hooded porch, pots and baskets, braced mast foot and a plank walk. Ours dome is good but the porch is shallow and the surround bare.",
+   "score": 80
   },
   {
    "square": "B3",
@@ -95,8 +95,8 @@
     8.0
    ],
    "render": 2,
-   "there": "tall reed house gable with bundle arch, framed door, paddles, pots and a basket on grass ground",
-   "says": "Study richer: garlands and tassels, crossed finials, woven wall texture, matted deck, post with rope. Ours has a plain slat wall, bare bundle arch and grass underfoot.",
+   "there": "barrel reed house gable with bound arch ribs, slat wall, arched door, oars and pots",
+   "says": "Study richer: crossed finials on the gable, swagged garlands and tassels, woven wall, matted deck and roped post. Ours gable is flat slats with no ornament above the door.",
    "score": 80
   },
   {
@@ -109,17 +109,17 @@
     7.2
    ],
    "render": 2,
-   "there": "long barrel roof of layered thatch with ribs, two round lit windows, ridge ornament, leaf vane",
-   "says": "Good; study richer in a close grid of lashed battens and ridge with crossed finial over a raft edge; ours has few battens, soft blurred thatch and a lumpy ridge.",
-   "score": 87
+   "there": "long barrel roof with overlapping thatch courses, arched ribs, two round windows",
+   "says": "Close in quality; study has denser lashed battens and a crossed ridge finial; ours ridge is plain and the courses are smoother.",
+   "score": 88
   },
   {
    "square": "C1",
    "shows": "reed and grass clump, water, water plants",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: free-standing reeds, water and water plants",
+   "there": "not held: no counted thing of ours",
+   "says": "reeds, water and water plants are the game and water kit",
    "score": null
   },
   {
@@ -132,9 +132,9 @@
     7.4
    ],
    "render": 1,
-   "there": "reed boat of lashed bundles with poles beside the island edge",
-   "says": "Study richer: canoe with ribs and curled stem, raft of many fine reeds with cut ends, matted top, post and rope. Ours is fat smooth bundles with dark straps, no ribs, cut ends or rope.",
-   "score": 78
+   "there": "reed boat of lashed bundles and the raft edge behind",
+   "says": "Ours boat is solid but coarse: fat segments, no fine stems, inner ribs or rope; no thatched mat top or cut reed ends showing at the raft.",
+   "score": 80
   },
   {
    "square": "C3",
@@ -146,8 +146,8 @@
     9.0
    ],
    "render": 1,
-   "there": "planter frame of thick bundle rolls with a flat mat of grass",
-   "says": "Study far richer: fine-reed frame, soil, seedlings in rows, lantern on a lashed raft, deck edge. Ours is octagonal logs with painted ends, uniform grass, no soil or lantern.",
+   "there": "frame of lashed reed rolls filled with grass",
+   "says": "Study richer: soil with seedlings in rows, fine bound stems, lantern raft. Ours is one even grass fill with faceted log ends, very dark.",
    "score": 68
   },
   {
@@ -160,10 +160,10 @@
     9.0
    ],
    "render": 1,
-   "there": "the same planter frame with uniform grass",
-   "says": "Study richer: two beds with leafy crops in soil and lashed reed frames; ours has one kind of grass, coarse faceted rolls, no crop or soil.",
-   "score": 68
+   "there": "the same grass-filled reed frame",
+   "says": "Study has leafy crops in soil, lilies with a flower; ours has no crops, no soil, no leaf variety.",
+   "score": 64
   }
  ],
- "whole_sha": "7f196a4dd51fbcd190a676ce9c2fbbc172629b613c2d0e83ae643a08866a68ff"
+ "whole_sha": "fd463b0f1cc23c3051e033ada9423db22cd6a6ba513df96ba15e41dbdaa97e00"
 }

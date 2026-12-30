@@ -296,8 +296,7 @@ def lantern_room():
         x_, o_ = W.spin(q+TAU/4), -W.spin(q)
         G_ = np.array([[c_+x_*(u-.5)*.82+o_*(.030+.03*math.sin(u*11+i))*(1 if v < .5 else -1)*min(1, abs(v-.5)*9)-Z*abs(v-.5)*1.45*(1. if v < .5 else .8) for u in np.linspace(0, 1, 9)] for v in np.linspace(0, 1, 11)])
         uv_ = np.array([[cell(u, .02+1.7*v if v < .5 else .02+1.7*(1-v)) for u in np.linspace(0, 1, 9)] for v in np.linspace(0, 1, 11)])
-        for f_ in (False, True):
-            m.grid(P.soft, G_+o_*(.004 if f_ else 0), uv_, np.array(w_[1])*.8, True, flip=f_)
+        m.grid(P.soft, G_, uv_, np.array(w_[1])*.8, True)
     L_.swag(m, P, hang(3.12, zg+.86), hang(3.55, zg+.86), .7, .5, 3)
     m.add(L_.pegs(P, 1.5, ("gourd", "gourd", "bag", "coil"), 4), hang(4.36, zg-.55, 1.02), 4.36-TAU/4)
     for i, (q, d) in enumerate(((.12, 2.55), (.30, 3.05), (.62, 3.15), (2.30, 1.62), (2.80, 1.55))):
@@ -391,8 +390,6 @@ def hull_store():
     m.add(wares.crate("roots", P.wood, P.goods, .92, .64, .56, 3), (-2.75, -1.50, 0), .05, tint=.55)
     m.add(wares.barrel("rice", P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .29, 2), (-3.52, -1.38, 0), .4, tint=.55)
     L_.swag(m, P, (-3.2, -1.16, .72), (-2.3, -1.16, .72), .5, .3, 9, floats=False)
-    m.add(works.ladder(2.35, P.wood, P.fibre, w=.42, lean=.12, past=.0), (-.75, 1.62, 0), math.pi)          # up to a hatch in the deck, battened down
-    cover.boards(m, (-1.15, 1.0), (1, 0), (0, 1), .85, .75, 2.36, P.wood, wide=.2, thick=.05, seed=3)
     for i, (x, y) in enumerate(((-.62, -1.52), (.05, -1.62), (-.30, -1.12))):
         m.add(wares.barrel(("rice", "roots", "rice")[i], P.wood, P.goods, P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), .84, .28, 5+i), (x-1.0, y, 0), i*1.3, tint=.5)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)

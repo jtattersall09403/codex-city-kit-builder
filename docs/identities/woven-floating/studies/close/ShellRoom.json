@@ -5,11 +5,11 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "35ca78f5bc4fa2c6f415d6f6c16005675a73920572f6e796171a857fd7106a67"
+  "3d7e658c65e618bc1b158d72e5d9c6adf91d5750601ab4f7979915697f64db4e"
  ],
  "whole": {
-  "says": "Walls, windows, posts, lamp and the plan of the room are fully as good. The lower half falls short: an even striped floor with no reed mats or wet, a crude shell band of loose chips, flat brown mounds for shell heaps, bare black shaft walls with no growth, and faceted rim lashings.",
-  "score": 81
+  "says": "Walls, posts, windows, lamp and ladder are equal; study is much richer in the inlaid daub band, shell work and table goods, worn mixed floor with wet, rope lashings and growth in the pool.",
+  "score": 82
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mat wall, post, rail, window, amber lamp, rope coils",
-   "says": "as rich as the study",
-   "score": 97
+   "there": "mat wall, post, rail, oval window, hung lamp, rope coils",
+   "says": "Equal weave, window and lamp.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mat wall, post, rails, lamp, hung shells and rope",
-   "says": "neither is richer: weave, post, rails, lamp and hung shells match in material and detail",
-   "score": 96
+   "there": "mat wall, post, rails, window, hung shells, net",
+   "says": "Equal in material and fullness.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "shell-filled net hanger, rows of hung scallops, mat wall",
-   "says": "the net bag is a tangled stiff frame and the scallops hang in flat even rows; no knotted rope line",
-   "score": 87
+   "there": "hung net basket of shells and a string of fan shells on the mat wall",
+   "says": "Study has knotted rope swags and fine-meshed net bags; ours shells are flat folded fans, all alike, in a row.",
+   "score": 84
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.6
    ],
    "render": 1,
-   "there": "oval window, rails, post, mat wall",
-   "says": "window as good; no net bag of goods, shells at the corner are flat fans",
-   "score": 91
+   "there": "oval window with bound rim, rails, post",
+   "says": "Window equal; study adds a fine net bag of goods hung across it and a worn rim shadow.",
+   "score": 93
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.4
    ],
    "render": 1,
-   "there": "trestle table, basket of eggs or shells, brown mound with a few shells, band with chips",
-   "says": "the shell heap under the table is a smooth brown mound with a few flat fans; the inlaid band is sparse grey chips on a rod (jar shelf and table goods not counted)",
-   "score": 58
+   "there": "trestle table, basket of eggs or pearls, heap of shells, daub band",
+   "says": "Study far richer: open nacre shells with depth, set into the daub as inlay; ours shells read as crumpled paper fans, the band is bare and the table goods are blank discs and blobs.",
+   "score": 64
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "band, table end, cot with blanket, floor, rim",
-   "says": "inlay crude and sparse; floor one plain stripe with no reed mats or wet; lashings are angular blocks",
-   "score": 70
+   "there": "table end, cot with roll and blanket, floor, lashed rim, plain daub band",
+   "says": "Study has inlaid mother of pearl, rope ladder head, patched mat over planks with wet; ours band carries a few white scraps standing off it, floor is uniform, the pale rim glows flat.",
+   "score": 72
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "cot with blanket, lidded basket and creels, band, rim",
-   "says": "baskets full and good; band crude, floor plain, no net bags over the cot",
-   "score": 78
+   "there": "cot with patterned blanket, woven baskets, post, rim",
+   "says": "Baskets good; study has inlay, hung net bags and a plank floor with wear; ours blanket is a stiff sheet with square holes in it.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "table with pale lumps, basket under, inlaid band",
-   "says": "band has few flat chips and no shine; one basket where the study has a full group; plank top thin and flat (loose table goods not counted)",
-   "score": 65
+   "there": "table with goods, basket of eggs or pearls, daub band, shells on the floor",
+   "says": "Study richer: inlaid band, hung pearl strings, fine vessels and lamp; ours goods are smooth pale low-facet lumps and the band is plain.",
+   "score": 62
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "striped floor, mound, straw, tipped basket, rim",
-   "says": "no laid reed mats with edges, no stain or wear; rim facets hard, lashings blocky instead of rope",
-   "score": 60
+   "there": "reed floor, basket, shells, lashed pool rim",
+   "says": "Study has laid mats over planks, a wet stain and round rope lashings; ours floor is one even stripe and the lashings are flat angular collars.",
+   "score": 74
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "rim, posts, rope ladder, dark shaft",
-   "says": "shaft wall is black and bare with no moss or growth, no line of nets; leaves are flat polygons",
-   "score": 66
+   "there": "pool rim, posts, rope ladder, hanging weed, wall",
+   "says": "Ladder and posts good; study wall is mossy and thick with growth, ours is dark and smooth with a flat fringe of weed.",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "hanging pots of shells, posts, rim",
-   "says": "no hanging growth on the wall; shell holders are stiff identical tubs, not net bags",
-   "score": 66
+   "there": "hung baskets of shells, posts, rim, pool wall",
+   "says": "Study has trailing growth and fine net cages on a line; ours baskets are solid but alike, the wall bare, rim collars angular.",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "mooring posts, rim, striped floor, flat mat",
-   "says": "floor lacks planking, mat fringes and wet; mound flat; no basket",
-   "score": 68
+   "there": "mooring posts, lashed rim, floor, mat, shells",
+   "says": "Study has planks, mat and wet sheen with texture and rope lashing; ours is even stripes, flat collars and paper-like shells.",
+   "score": 74
   }
  ],
- "whole_sha": "bbc6f53576a307d8c7482bed33b0c716382f263cbdec9a2bf1951d1d7294fb73"
+ "whole_sha": "42b9fb5d5eb65a81c2b8f06ceabc5f024e9a8bdb6a77010de66fe81a236fea82"
 }

@@ -76,7 +76,7 @@ def build():
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
     sc.put("ShellSkirt", skirt(P, SHELL["r"], DECK+.05, -2.5), d, .3, "the dome's wall, going down under the water", big=True)
     sc.door("shell-dome", type("q", (), dict(id="ShellRoom")), d+[0, 0, DECK]+spin(ld) @ W.door_at(SHELL["r"], SHELL["h"], "dome", 0.)[0], ld, "LeafMat", "ShellDome", "the small door strangers use")
-    k = np.array([16.6, -3.6, 0])
+    k = np.array([19.4, -5.2, 0])
     sc.put("ShellBroken", broken(P), k, .7, "a dome begun or fallen: its frame, and shell half way up", big=True)
     a = d+spin(ld) @ np.array([3.9, 0, 0])
     sc.put("ShellPlank", works.jetty([tuple(a[:2]), (3.6, 4.0)], 1.0, P.wood, P.fibre, z=DECK, water=0., foot=-2.2, start=True, end=False, seed=8), (0, 0, 0), 0., "a narrow plank out to the dome", big=True)
@@ -255,10 +255,9 @@ def broken(P):
     TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 44, 8, (.10, .30))
     for i in range(10):
         a = i*TAU/10
-        k = (1, 1, .62, 1, 1, .45, .8, 1, 1, .7)[i]
-        W.rib(m, P, [T.at(a, t*k*.985, -.10) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
-    for z, a1 in ((.30, TAU), (.52, 4.4), (.74, 3.4)):
-        cover.bundle(m, [T.at(a, T.height(z*4.4), -.10) for a in np.linspace(.2, .2+a1, 19)], .045, P.fibre, tie=.6, sides=5, col=P.age(.6), rope=.012)
+        W.rib(m, P, [T.at(a, t*.985, .24-.20*t) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
+    for z, a1 in ((.40, TAU), (.62, TAU), (.82, TAU)):
+        cover.bundle(m, [T.at(a, T.height(z*4.4), .24-.20*T.height(z*4.4)) for a in np.linspace(.2, .2+a1, 19)], .045, P.fibre, tie=.6, sides=5, col=P.age(.6), rope=.012)
     cover.bundle(m, [W.spin(a)*2.78+Z*.38 for a in np.linspace(0, TAU, 25)], .17, P.fibre, tie=.7, sides=7, col=P.age(.5), rope=.018)
     m2 = mesh.Mesh().add(m, (0, 0, -.35))
     for i in range(10):
@@ -422,7 +421,7 @@ def shell_room():
     r = Room("ShellRoom", "A jeweller's dome", m, (2.3, 2.3), 3.8, "the eldest jeweller", "shop", "a jeweller cuts pearl on a dry ledge round open water, over her own clams", "tower-and-shell")
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
-    L_.pearled(m, P, T, 1.00, 1.26, 5, n=15)
+    L_.pearled(m, P, T, 1.16, 1.42, 5, n=15)
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):

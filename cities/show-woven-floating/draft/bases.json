@@ -671,27 +671,15 @@
    165
   ]
  },
- "ARGWfHungFish0": {
-  "model": "Argonia\\WovenFloating\\ARGWfHungFish0.nif",
+ "ARGWfHungFish3": {
+  "model": "Argonia\\WovenFloating\\ARGWfHungFish3.nif",
   "sig": "STAT",
   "obnd": [
-   -10,
+   -9,
    -3,
-   -38,
-   10,
+   -32,
+   9,
    3,
-   2
-  ]
- },
- "ARGWfHungFish2": {
-  "model": "Argonia\\WovenFloating\\ARGWfHungFish2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -15,
-   -1,
-   -36,
-   16,
-   7,
    2
   ]
  },
@@ -719,6 +707,30 @@
    4
   ]
  },
+ "ARGWfHungFish0": {
+  "model": "Argonia\\WovenFloating\\ARGWfHungFish0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -3,
+   -38,
+   10,
+   3,
+   2
+  ]
+ },
+ "ARGWfHungFish2": {
+  "model": "Argonia\\WovenFloating\\ARGWfHungFish2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -1,
+   -36,
+   16,
+   7,
+   2
+  ]
+ },
  "ARGWfDressCrate09": {
   "model": "Argonia\\WovenFloating\\ARGWfDressCrate09.nif",
   "sig": "STAT",
@@ -741,18 +753,6 @@
    8,
    42,
    63
-  ]
- },
- "ARGWfHungFish3": {
-  "model": "Argonia\\WovenFloating\\ARGWfHungFish3.nif",
-  "sig": "STAT",
-  "obnd": [
-   -9,
-   -3,
-   -32,
-   9,
-   3,
-   2
   ]
  },
  "ARGWfHungHerb2": {
@@ -1756,8 +1756,8 @@
   "sig": "STAT",
   "obnd": [
    -1225,
-   -728,
-   -84,
+   -882,
+   -98,
    875,
    742,
    61
@@ -1769,7 +1769,7 @@
   "obnd": [
    -1036,
    -700,
-   6,
+   23,
    227,
    203,
    64
@@ -1815,12 +1815,12 @@
   "model": "Argonia\\WovenFloating\\ARGWfBankFoot.nif",
   "sig": "STAT",
   "obnd": [
-   -1122,
-   -1075,
-   -27,
-   803,
-   -696,
-   38
+   -1126,
+   -1072,
+   -22,
+   765,
+   -718,
+   17
   ]
  },
  "ARGWfFalseBank": {
@@ -2972,7 +2972,7 @@
    -225,
    207,
    207,
-   280
+   290
   ]
  },
  "ARGWfShellPlank": {
