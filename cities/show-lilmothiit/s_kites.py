@@ -6,6 +6,7 @@ import numpy as np
 import den_fit as K
 import den_form as F
 import den_green as E_
+import den_rich as R_
 import den_room as M_
 import den_turf as T
 import land
@@ -188,6 +189,11 @@ def hall():
         up = i % 2
         if up:
             M_.signs(m, c, [(a, z+.70)], .26)
+        if i % 5 in (0, 3) or i % 5 == 4:                   # something small hangs in the mouth: a kite, a charm on a cord
+            q = c.at+c.dir(a)*(c.rz(z+.5)-.13)+c.side(a)*(.36 if i % 2 else -.36)+[0, 0, z+.70]
+            craft.rope(m, [q+c.dir(a)*.12+[0, 0, .05], q, q-[0, 0, .10]], .006, K.S, sides=3, tail=False)
+            K.card(m, [[q-[0, 0, .08+y*.30]+c.side(a)*x*w_-c.dir(a)*.03*(1-abs(x)) for x in (-1, 0, 1)] for y, w_ in ((0, .015), (.42, .12), (1., .012))], K.PAPERS["ribbon"], col=(1., .95, .9))
+            craft.rope(m, [q-[0, 0, .37], q-[0, 0, .46]+c.side(a)*.03, q-[0, 0, .56]], .008, K.S, sides=3, col=(1.5, .7, .3), tail=False)
         if i % 5 in (1, 2):
             p = c.at+c.dir(a)*(c.rz(z+.3)-.10)
             w = .20+.06*(i % 3)
@@ -202,7 +208,7 @@ def hall():
         a = a0-.55-i*.46
         z = zr(a)+2.72
         if z < 9.5:
-            M_.runners(m, c, a-.235, a+.235, z, 1.0, i*.49)
+            M_.runners(m, c, a-.232, a+.232, z, 1.0, i*.49, climb=TOP/(a0-a1)/c.R)
     for i, a in enumerate(np.arange(a0-.8, a1+.3, -1.05)):  # pegs with small things on them where the wall between the holes is wide
         z = zr(a)+2.45
     R.here("KiteHall", m, (0, 0, 0), "hall")
@@ -226,10 +232,21 @@ def hall():
         r = c.rz(max(z, 0.))+.12-1.95+.06
         P.append(c.dir(a)*r+[0, 0, z-.05])
         if i % 2 == 0 and i < N:
-            F.limb(m, [P[-1]-[0, 0, .25], P[-1]+[0, 0, .92]], [.06, .045], W, "beam0", 7, .95)
+            w_ = .05*math.sin(i*2.3)
+            R_.log(m, [P[-1]-[0, 0, .25], P[-1]+[w_, -w_, .45], P[-1]+[w_*.6, w_, .98]], [.068, .058, .050], W, "beam0", i, .95, 7, 2)
+            for h_ in (.86, .45):
+                R_.lashing(m, P[-1]+[w_*.6, 0, h_], (0, 0, 1.), .066, 4, .013, c.side(a))
     X = np.array(P)
     for h_ in (.86, .45):
-        F.limb(m, X[:-1]+[0, 0, h_], .035, W, "beam1", 6, 1.05 if h_ > .5 else .9)
+        R_.log(m, X[:-1]+[[0, 0, h_+.028*math.sin(i*1.7+h_*9)] for i in range(len(X)-1)], np.full(len(X)-1, .042), W, "beam1", int(h_*10), 1.05 if h_ > .5 else .9, 7, 9)
+    for i in range(0, N-2):                                 # and under the upper one cords with a child's treasures: shells, seeds, a scrap of paper
+        for u in (.25, .5, .75):
+            q = X[i]*(1-u)+X[i+1]*u+[0, 0, .84]
+            l_ = .18+.16*((i*7+int(u*4)*5) % 5)/4
+            craft.rope(m, [q, q-[0, 0, l_]], .0045, K.S, sides=3, tail=False)
+            for j in range(3):
+                e = q-[0, 0, l_*(.4+.3*j)]
+                F.limb(m, [e+[0, 0, .022], e+[0, 0, .006], e-[0, 0, .020]], [.004, .018-.003*j, .004], W if (i+j) % 2 else K.S, "beam1" if (i+j) % 2 else "reed", 5, ((1.3, 1.1, .8), (1.5, .7, .3), (.7, .5, .4))[(i+j) % 3])
     L_ = c.dir(a_in+.24)*(c.rz(TOP)-1.8)
     for a in np.linspace(a_in+.24, a_in-.2, 3):
         q = c.dir(a)*(c.rz(TOP)+.12-1.94)+[0, 0, TOP]
@@ -255,29 +272,43 @@ def hall():
         k = int(np.argmax(c.r_ < 1.62))
         P = np.array([c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.16 for v in np.linspace(v0, c.v_[k], 12)])
         P[-1, 2] -= .1
-        F.limb(m, P, np.linspace(.24, .15, 12), W, "beam0", 8, np.linspace(.75, .95, 12), tip=False)
+        Q = M_.smooth(P, 2)
+        R_.log(m, Q, np.linspace(.27, .17, len(Q)), W, "beam0", i, np.linspace(.75, .95, len(Q)), 9, 3)
+        for k in (-1, 1):                                   # two thinner poles bound to each, that were pulled down with it
+            R_.log(m, Q[::2]+K.side(t)*k*np.linspace(.27, .15, len(Q[::2]))[:, None]+c.dir(t)*.03, np.linspace(.10, .06, len(Q[::2])), W, "beam1", i+20+9*k, .85, 6, 1)
+        for j in (1, 4, 7, 10):
+            craft.bind(m, P[j], P[min(j+1, 11)]-P[j-1], .36-.013*j, 7, K.S, rope=.026, sides=11, col=(1.0, .78, .52))
         b = P[0]+c.dir(t)*.34-[0, 0, .55]
-        F.limb(m, [b, P[0]+[0, 0, .1]], [.17, .15], W, "beam1", 7, .85)
+        R_.log(m, [b, P[0]+[0, 0, .1]], [.20, .17], W, "beam1", i, .85, 8, 1)
         K.cliff_stone(m, b-c.dir(t)*.16-[0, 0, .10], .44, i, "LmEarth", (1., .94, .86))      # a corbel of clay carries each
         craft.member(m, P[0]-K.side(t)*.55-[0, 0, .08]+c.dir(t)*.10, P[0]+K.side(t)*.55-[0, 0, .08]+c.dir(t)*.10, .20, .16, W, "beam0", up=(0, 0, 1), col=.85, seed=i)
         for z in (9.6, 11.0):
             if z < P[0, 2]:
                 continue
             j = int(np.argmin(abs(P[:, 2]-z)))
-            craft.bind(m, P[j], P[min(j+1, 11)]-P[j-1], .23, 4, K.S, rope=.02, sides=8, col=(1.1, .85, .6))
-    for z in (9.6, 11.0):
-        K.cover_ring(m, (0, 0, z), c.rz(z)-.34, .085, col=(1., .92, .82), row="beam0")
+            R_.lashing(m, P[j]-c.dir(t)*.10, P[min(j+1, 11)]-P[j-1], .27, 6, .024, c.side(t))
+    for z in (9.6, 11.0):                                   # bundles of withies round the hill's inside, bound every pace
+        for k, (y, w, r_) in enumerate(((0, .075, .34), (.12, .050, .30), (-.11, .055, .31), (.03, .045, .44))):
+            A = np.linspace(0, math.tau, 41)
+            F.limb(m, [c.dir(b)*(c.rz(z+y)-r_+.015*math.sin(b*9+k*2))+[0, 0, z+y+.03*math.sin(b*7+k)] for b in A], w, W, "beam0" if k % 2 else "beam1", 6, (1.0-.08*k, .90-.07*k, .78-.06*k), tip=False)
+        for b in np.arange(0, math.tau, .30):
+            craft.bind(m, c.dir(b)*(c.rz(z)-.36)+[0, 0, z], c.side(b), .165, 3, K.S, rope=.020, sides=8, col=(.95, .72, .48))
     zc = float(c.z_[int(np.argmax(c.r_ < 1.62))])-.18
-    K.cover_ring(m, (0, 0, zc), 1.62, .17, None, .95, "beam0")
-    K.cover_ring(m, (0, 0, zc-.2), 1.68, .07, None, 1.1)
-    K.roots(m, c, 40, 5, (.8, 2.8), .8)
+    crown = Mesh()
+    R_.frame_rows(crown, c, 1.62, zc, .20, 3, 9)
+    R_.fringe(crown, c, 1.66, zc+.05, 34, (.35, 1.5), 4)
+    R.here("HallCrown", crown, (0, 0, 10.))
+    for k, (lo, hi) in enumerate(((.60, .74), (.74, .88))):
+        grown = Mesh()
+        R_.roots_of(grown, c, 7, 5+k, 1.5, lo, hi)
+        R.here(f"HallRoots{k}", grown, (0, 0, 10.))
     R.here("HallRibs", m, (0, 0, 10.))
     # kites: a few great ones in the middle, the rest before the holes
     m = Mesh()
     g = np.random.default_rng(8)
     for i in range(7):
         a, r, z = i*2.4, 1.2+i*.52, 9.2-i*1.02+g.uniform(-.3, .3)
-        K.kite(m, (r*math.cos(a), r*math.sin(a), z), "great" if i % 2 == 0 else "fox", a+1.9, .30+.1*(i % 3), (r*.5*math.cos(a), r*.5*math.sin(a), min(12.4, c.H-.1-.05*r*r)), i)
+        K.kite(m, (r*math.cos(a), r*math.sin(a), z), "great" if i % 3 == 0 else "fox", a+1.9, .30+.1*(i % 3), (r*.5*math.cos(a), r*.5*math.sin(a), min(12.4, c.H-.1-.05*r*r)), i)
     R.here("KitesGreat", m, (0, 0, 7))
     m = Mesh()
     for i in range(16):
@@ -344,7 +375,8 @@ def hall():
     school.build(m)
     M_.lips(m, school, .055)
     M_.ribs(m, school, 6, .52, .12, .5, (.72,), seed=7)
-    K.painting(m, school, H+.02, .95, 3.1, 1.35, "ash")
+    K.painting(m, school, H+.10, .92, 2.15, 1.50, "ash")
+    R_.plaster(R_.more(m, "Lath"), school, 8, 3, spare=[(H+.10, .92, 2.15, 1.5), (.80, 1.0, 1.7, 1.3), (2.32, 1., 1.5, .8)])
     M_.runners(m, school, -.75, .42, 1.62, .42)
     M_.runners(m, school, 2.62, 3.9, 1.62, .42, .4)
     q = school.at
@@ -368,7 +400,10 @@ def hall():
         M_.cushion(m, q+[x, y, .05], i, .36, .36, .10, ("plain", "orange")[i % 2], i)
     for i, (p, a) in enumerate((B1[0], B1[-1], B2[0], B2[-1])):
         M_.cushion(m, p, a+math.pi, .40, .32, .11, ("orange", "brown")[i % 2], i+4)
-    M_.litter(m, q, 3.1, 46, 9, (.06, .15))
+    M_.litter(m, q, 3.1, 60, 9, (.06, .15))
+    for t in np.arange(0, 6.2, .55):
+        R_.scatter(m, q+school.dir(t)*(school.rz(.2)-.75), .5, 9, int(t*10), "crumb")
+        R_.scatter(m, q+school.dir(t)*1.9, .9, 9, int(t*11), "straw")
     R.here("SoftSchool", m, school.at)
     m = Mesh()
     sick.build(m)
@@ -380,23 +415,31 @@ def hall():
         K.nest(m, p, t+H, 1.0, .74, i)
         M_.cushion(soft, p+sick.side(t)*.27+[0, 0, .20], t+math.pi, .32, .24, .10, "plain", i)
         M_.sheet(soft, [p+sick.side(t)*x+sick.dir(t)*y+[0, 0, .245] for x, y in ((-.44, .28), (-.44, -.28), (.10, -.30), (.10, .30))], (1.35, 1.25, 1.08), .018, i, 4, 4, .06)
-        M_.wheel(m, sick.at+sick.dir(t)*(sick.rz(1.6)-.05)+[0, 0, 1.78], t+math.pi, .34, i)
-        M_.signs(m, sick, [(t, 1.22)], .28)
+        M_.wheel(m, sick.at+sick.dir(t)*(sick.rz(1.62)-.05)+[0, 0, 1.50], t+math.pi, .34, i)
+        M_.signs(m, sick, [(t, .96)], .26)
     K.mask(soft, sick.at+sick.dir(3.30)*1.92+[0, 0, .33], 3.30+math.pi, 0, .22)
-    M_.wall_herbs(m, sick, 1.5, 4.5, 2.10, 15, 3, .32)
+    M_.wall_herbs(m, sick, 1.5, 4.5, 2.10, 27, 3, .32)
+    for t in (1.3, 1.95, 2.62, 3.3, 3.98, 4.6, 5.4):
+        R_.scatter(soft, sick.at+sick.dir(t)*(sick.rz(.2)-.75), .55, 9, int(t*10), "crumb")
+        R_.scatter(soft, sick.at+sick.dir(t+.2)*(sick.rz(.2)-1.35), .7, 14, int(t*11), "straw")
     for i, t in enumerate((2.285, 3.64)):                   # undyed cloth between two beds, worn to holes
         p = sick.at+sick.dir(t)*(sick.rz(1.9)-.40)
         o = sick.dir(t)
         M_.sheet(m, [p-o*.60+[0, 0, 2.08], p+o*.28+[0, 0, 2.10], p+o*.30+[0, 0, .42], p-o*.46+[0, 0, .50]], (1.5, 1.42, 1.25), .06, i, 6, 7, .3)
     K.painting(m, sick, .60, .8, 1.6, .55, "tally")
+    R_.plaster(R_.more(m, "Lath"), sick, 7, 5, low=1.9, high=2.9, spare=[(.60, .8, 1.6, .55)])
     CASE = []
     for i, t in enumerate((2.96, 1.60, 4.33)):              # cases of clay between the beds, with what was given
         CASE += K.clay_case(m, sick.at+sick.dir(t)*(sick.rz(.4)-.22), t+math.pi, .62, .32, .80, i)
     K.roots(m, sick, 10, 4, (.4, 1.2))
     p = sick.at+[.35, -.1, 0]                               # a cold brazier of clay on three feet
-    m.lathe("LmGoods", p, [(.10, .34), (.30, .42), (.36, .56), (.33, .58), (.27, .48), (.01, .44)], 14, np.array([.7, .85, 1., .9, .4, .3]))
+    prof = [(.04, .30), (.17, .32), (.27, .38), (.335, .47), (.345, .54), (.375, .555), (.38, .585), (.35, .60), (.31, .585), (.285, .52), (.20, .46), (.01, .44)]
+    m.lathe("LmEarth", p, prof, 20, np.array([.6, .75, .85, .92, .8, 1.05, 1.15, 1.1, .8, .5, .35, .3])[:, None]*np.array([1.15, .82, .66]), wraps=1)
     for i in range(3):
-        F.limb(m, [p+K.out(i*math.tau/3+.4)*.24+[0, 0, .42], p+K.out(i*math.tau/3+.4)*.32], [.05, .035], M_.CLAY[M_.EARTH], "all", 6, .7)
+        a_ = i*math.tau/3+.4
+        F.limb(m, [p+K.out(a_)*.20+[0, 0, .42], p+K.out(a_)*.31+[0, 0, .30], p+K.out(a_)*.30+[0, 0, .12], p+K.out(a_)*.36+[0, 0, .015]], [.085, .070, .050, .062], M_.CLAY[M_.EARTH], "all", 7, (1.05, .76, .60))
+        F.limb(m, [p+K.out(a_+1.05)*.36+[0, 0, .50], p+K.out(a_+1.05)*.42+[0, 0, .515], p+K.out(a_+1.05)*.41+[0, 0, .46], p+K.out(a_+1.05)*.345+[0, 0, .43]], .017, M_.CLAY[M_.EARTH], "all", 5, (1.0, .72, .56), tip=False)
+    M_.ash(m, p+[0, 0, .44], .22, 5)
     m.solid(p+[0, 0, .29], (.6, .6, .58))
     M_.stool(m, sick.at+[-.35, .75, 0], .6, .42, .28, .32, 4)
     R.here("Sickroom", m, sick.at, "room")
@@ -451,7 +494,7 @@ def hall():
     R.spot("chest", c, a_in+.75, 4.9, a_in+.75+H, (.75, .52, .55), "chest")
     X += [box("chest", "small chest", "treasure", 2, "the teacher's: silver, and a light coat; it stands in the water under the ramp's foot", "free", fills="chest")]
     R.gives = dict(who=WHO, before="a painted way", use="dungeon", open="by day", lock="none", gives=[dict(kind="treasure", what="the teacher's chest", new=False, at=["chest"]), dict(kind="goods", what="dye-root, a flute and medicines", new=False, at=["k-shelf-2", "s-shelf"])], why="eighty holes, and somebody has hung a kite before each")
-    R.view("from the ramp's head", (.2, -6.9, TOP+1.62), (-2.9, 2.0, 4.9), 16)
+    R.view("from the ramp's head", (1.5, -6.9, TOP+1.62), (-2.2, 2.0, 6.1), 12)
     R.view("from the water", (-4.2, -4.6, 1.65), (1.6, 1.8, 5.2), 16)
     R.view("the painted way", (.15, -17.3, TOP+1.62), (.3, -9.5, TOP+1.40), 20)
     p = c.dir(a0-1.05)*6.8

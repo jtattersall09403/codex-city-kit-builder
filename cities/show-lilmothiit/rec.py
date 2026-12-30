@@ -56,6 +56,8 @@ def moved(m, at):
     o.add(m, tuple(-np.asarray(at, float)))
     if hasattr(m, "hang"):
         o.hang = [(k, tuple(np.asarray(p)-at), a) for k, p, a in m.hang]
+    if hasattr(m, "more"):
+        o.more = {k: moved(x, at) for k, x in m.more.items()}
     return o
 
 
@@ -99,6 +101,8 @@ class Pieces:
         for kind, p, turn in getattr(m, "hang", ()):       # what a player takes hangs as a piece of its own
             q = np.asarray(at, float)+spin(a) @ np.asarray(p)
             self.put(kind, self.pieces.get(kind) or den_room.taken(kind), q, a+turn)
+        for part, x in getattr(m, "more", {}).items():      # what grows into a wall is a model by itself: each stays small, and one of roots can go when it is far
+            self.put(key+part, x, at, a)
         return m
 
     def here(self, key, m, at, big=None):

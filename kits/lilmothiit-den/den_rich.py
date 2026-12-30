@@ -67,16 +67,64 @@ def root_mass(m, p, o, size=1., seed=0, many=5, hair=14):
         F.limb(m, [q, q-UP*l*.5+s*g.normal(0, .03), q-UP*l+s*g.normal(0, .05)+o*g.normal(0, .02)], [.0050*size, .0035*size, .0015], W, "beam0", 3, ROOT*g.uniform(.8, 1.2), tip=False)
 
 
+def spread(m, c, a, z, size=1., seed=0, many=5, stock=None, col=None, thin=1.):
+    """Roots that broke in at one place and felt their way over the wall: they lie on it, fork and fork again, thin to threads, and let go of it only at their ends."""
+    g = np.random.default_rng(seed)
+    v0, u0 = float(np.interp(z, c.z_, c.v_)), (a % TAU)*c.R
+    mid = c.at+[0, 0, c.H*.4]
+    busy = [(q[0], q[1]-.12, np.ptp(q[2][:, 0])/2+.12, q[1]+np.ptp(q[2][:, 1])+.12) for q in c.niches]
+    def crawl(u, v, d, long, r, deep):
+        n = max(3, round(long/(.15*size)))
+        P, D, t = [], [], long/n
+        for i in range(n+1):
+            zz = float(np.interp(v, c.v_, c.z_))
+            b = u/c.R
+            if i and (v > c.v_[-1]-.15 or zz < .7 or any(abs(math.remainder(b-k, TAU))*c.rz(zz) < w and lo < zz < hi for k, lo, w, hi in busy) or zz < 2.7 and any(abs(math.remainder(b-q[0], TAU))*c.R < q[5]/2+.2 for q in c.gates)):
+                break
+            p = c.f(np.array(u), np.array(v))
+            o = F.unit(mid-p)
+            P.append(p+o*(r*(.35 if deep else .55)+(.10*(i/n)**5 if deep > 1 else 0)-(.09 if i == 0 and not deep else 0)))
+            D.append((u, v, d))
+            d += g.normal(0, .26)-(.10*d if deep < 2 else 0)
+            q = max(.35, float(np.interp(v, c.v_, c.r_)))
+            u, v = u+t*math.sin(d)*c.R/q, v-t*math.cos(d)
+        if len(P) < 3:
+            return
+        P = np.array(P)
+        if i < n:                                           # stopped by a hole: its end goes back into the earth
+            P[-1] -= F.unit(mid-P[-1])*(r+.02)
+        F.limb(m, P, r*np.linspace(1., .16 if deep else .30, len(P)), *(stock or (W, "beam0")), 6 if r > .025 else (4 if r > .009 else 3), (ROOT if col is None else np.asarray(col))*g.uniform(.72, 1.12), tip=False)
+        if deep < 3 and r > .004*thin:
+            for j in range(1, len(P)-1):
+                if g.random() < (.62, .42, .22)[deep]:
+                    uu, vv, dd = D[j]
+                    crawl(uu, vv, dd+g.choice((-1, 1))*g.uniform(.35, 1.0), long*(1-j/len(P)*.6)*g.uniform(.35, .62), r*(1-.6*j/len(P))*g.uniform(.42, .60), deep+1)
+    for i in range(many):
+        x = (i-(many-1)/2)/max(1, many-1)
+        crawl(u0+x*.22*size, v0+g.normal(0, .04), x*2.1+g.normal(0, .15), g.uniform(.65, 1.35)*size, g.uniform(.020, .042)*size**.5*thin, 0)
+
+
+def more(m, part="Roots"):
+    """A second model that stands with m (rec.py puts it): what grows in a room is not one mesh with its walls."""
+    from lite.mesh import Mesh
+    return m.__dict__.setdefault("more", {}).setdefault(part, Mesh())
+
+
 def roots_of(m, c, n=8, seed=0, size=1., low=.52, high=.86):
     """Root masses round a chamber's shoulder and roof, clear of its ways and its niches."""
     from den_room import clear
     g = np.random.default_rng(seed+21)
     for i in range(n):
-        a, z = (i+g.uniform(.1, .9))/n*TAU, c.H*g.uniform(low, high)
-        if not (clear(c, a, .3) or z > 2.8) or any(abs(math.remainder(a-q[0], TAU))*c.rz(z) < .7 and q[1]-.2 < z < q[1]+1.6 for q in c.niches):
+        for _ in range(12):
+            a, z = (i+g.uniform(-.2, 1.2))/n*TAU, c.H*g.uniform(low, high)
+            if (clear(c, a, .3) or z > 2.8) and not any(abs(math.remainder(a-q[0], TAU))*c.rz(z) < np.ptp(q[2][:, 0])/2+.2 and q[1]-.2 < z < q[1]+np.ptp(q[2][:, 1])+.45 for q in c.niches):
+                break
+        else:
             continue
         p, o, _ = skin_at(c, a, z)
-        root_mass(m, p, o, size*g.uniform(.65, 1.2), seed*31+i, int(g.integers(3, 6)), 12)
+        k = size*g.uniform(.7, 1.2)
+        spread(m, c, a, z, k*1.35, seed*31+i, int(g.integers(4, 7)))
+        root_mass(m, p, o, k*.62, seed*31+i, 3, 12)
 
 
 def fringe(m, c, r, z, n=26, long=(.25, .9), seed=0):
@@ -146,8 +194,8 @@ def broken(m, c, a, z, r=.34, seed=0, lath=True, lip=LIME):
             F.limb(m, at(np.array(X), np.array(Y), np.full(7, .002)), np.linspace(.012, .003, 7), clay(lip), "all", 4, (.62, .54, .46), tip=False)
 
 
-def plaster(m, c, n=6, seed=0, r=(.20, .46), low=.7, high=None, lip=LIME):
-    """Broken places over a plastered room, clear of ways and niches, most of them high where the wet comes in."""
+def plaster(m, c, n=6, seed=0, r=(.20, .46), low=.7, high=None, lip=LIME, spare=()):
+    """Broken places over a plastered room, clear of ways and niches, most of them high where the wet comes in. spare: (turn, foot, wide, high) of what must stay whole, a painting."""
     from den_room import clear
     g = np.random.default_rng(seed+41)
     done = []
@@ -157,11 +205,42 @@ def plaster(m, c, n=6, seed=0, r=(.20, .46), low=.7, high=None, lip=LIME):
             break
         if not clear(c, a, q+.25) and z < 2.9 or any(abs(math.remainder(a-k[0], TAU))*c.R < np.ptp(k[2][:, 0])/2+q+.2 and k[1]-q-.2 < z < k[1]+.9+q for k in c.niches):
             continue
+        if any(abs(math.remainder(a-k, TAU))*c.rz(z) < w/2+q*1.7 and y-q*1.5 < z < y+h+q*1.5 for k, y, w, h in spare):
+            continue
         if any(math.hypot(math.remainder(a-b, TAU)*c.R, z-y) < (q+w)*1.7 for b, y, w in done):
             continue
         broken(m, c, a, z, q, seed*13+i, q > .26, lip)
         done.append((a, z, q))
     return done
+
+
+def run_at(r, t, k, z):
+    """(a place on a passage's wall z metres up, the way into it, along it): k 1 for the left of the way it runs."""
+    i = int(np.clip(round(t*r.n), 0, r.n))
+    G = r.ring(i)
+    n = len(G)//2
+    H = G[n:] if k > 0 else G[:n+1][::-1]
+    H = H[::-1]
+    p = np.array([np.interp(z+r.P[i][2], H[:, 2], H[:, j]) for j in range(3)])
+    return p, F.unit(-r.S[i]*k-UP*max(0, z-1.2)*.4), r.T[i]
+
+
+def run_claws(m, r, t, k, z=1.4, w=.28, long=.5, seed=0, tilt=.3):
+    """The same as claws, on a passage's wall."""
+    i = np.clip(t*r.n, 1, r.n-1)
+    def at(x, y):
+        p, o, s = run_at(r, float(np.clip(t+x/r.length, 0, 1)), k, z+y)
+        a, *_ = run_at(r, math.floor(np.clip(t*r.n+x/r.length*r.n, 0, r.n))/r.n, k, z+y)
+        b, *_ = run_at(r, math.ceil(np.clip(t*r.n+x/r.length*r.n, 0, r.n))/r.n, k, z+y)
+        q = (t*r.n+x/r.length*r.n) % 1
+        return a+(b-a)*q, o, s
+    for i in range(4):
+        x = (i-1.5)*w/3
+        Q = [at(x+tilt*-y, y) for y in np.linspace(0, -long*(1-.12*abs(i-1.5)), 7)]
+        P, o, s = np.array([q[0] for q in Q]), Q[3][1], Q[3][2]
+        for e in (-1, 1):
+            F.limb(m, P+s*e*.021+o*.004, np.array([.004, .012, .015, .015, .014, .011, .004]), clay(EARTH), "all", 4, 1.02, tip=False)
+        F.limb(m, P+o*.002, np.array([.004, .014, .016, .016, .015, .012, .004])*.62, clay(EARTH), "all", 4, .30, tip=False)
 
 
 def claws(m, c, a, z, w=.30, long=.5, seed=0, tilt=.25):
@@ -198,6 +277,8 @@ def log(m, P, r, stock=W, row="beam0", seed=0, col=.9, sides=9, knots=3):
     P = np.asarray(P, float)
     n = len(P)
     q = np.asarray(r)*(1+.07*np.sin(np.arange(n)*1.7+seed)+.05*np.sin(np.arange(n)*3.1+seed*2))
+    if np.shape(col) == (3,) and n != 3:                    # one colour for the whole of it
+        col = np.asarray(col, float)[None]*(1+.10*np.sin(np.arange(n)*2.3+seed))[:, None]
     C = np.broadcast_to(np.asarray(col, float), (n,)) if np.ndim(col) < 2 else np.asarray(col)
     F.limb(m, P, q, stock, row, sides, C*(1+.10*np.sin(np.arange(n)*2.3+seed)) if np.ndim(col) < 2 else C, tip=False)
     for _ in range(knots):
@@ -225,16 +306,16 @@ def bunch(m, h=.44, seed=0, cells=("fern", "weed"), col=(1.0, .95, .55)):
         r, l, w = g.uniform(.01, .07), g.uniform(.55, 1.)*h, g.uniform(.055, .095)
         q = o*r-UP*g.uniform(.09, .20)
         d = -UP*l*.80+o*g.uniform(.02, .10)
-        c = np.array(col)*g.uniform(.65, 1.25)*np.array([1, g.uniform(.9, 1.05), g.uniform(.7, 1.1)])
+        c = np.array(col)*g.uniform(1.0, 1.75)*np.array([1, g.uniform(.9, 1.05), g.uniform(.7, 1.1)])
         for k in (1, -1):                                   # seen from both sides, each side with its own light
-            cliff.card(m, q+d+s*w*k, q+d-s*w*k, -d, cells[i % len(cells)], bow=.03*k, col=c, N=o*k*.6+UP*.5)
+            cliff.card(m, q+d-s*w*k, q+d+s*w*k, -d, cells[i % len(cells)], bow=.03*k, col=c, N=o*k*.6+UP*.5)
 
 
 def soft(m, at, a=0., w=.42, d=.38, h=.15, row="orange", seed=0):
     """A cushion that has been sat on for years: full in the middle, pinched along its seam, buttoned, its corners drawn out into tufts."""
     g = np.random.default_rng(seed)
     D = K.dyes()
-    row = "brown" if row in ("hide", "plain") else row
+    plain = row in ("hide", "plain")
     at = np.asarray(at, float)
     u, v = K.side(a), K.out(a)
     n = 11
@@ -244,9 +325,9 @@ def soft(m, at, a=0., w=.42, d=.38, h=.15, row="orange", seed=0):
     pull = lambda x, y: .10*math.sin(x*9+seed)*(1-abs(y))**2*abs(y)*4*.3+.05*math.sin(y*11+seed*2)*abs(x)**3
     for k in (1, -1):
         G = np.array([[at+UP*h/2+u*f(x)*w/2*(1-.10*(1-y*y))+v*f(y)*d/2*(1-.10*(1-x*x))+UP*k*h/2*(.05+edge(x, y)*(1-(.30 if k > 0 else 0)*math.exp(-(x*x+y*y)*9))+pull(x, y)*(k > 0)) for x in X] for y in X])
-        UV = np.stack(np.broadcast_arrays((.10+.13*(X+1)/2+.13*seed % .7)[None], D.v(row, .50+.44*(X+1)/2)[:, None]), -1)
-        C = np.array([[.62+.38*edge(x, y)**.6 for x in X] for y in X])[..., None]*np.array((.92, .80, .70))
-        m.grid(CLOTH, G, UV, C*g.uniform(.8, 1.02), True, back=k < 0)
+        UV = np.stack(np.broadcast_arrays((.10+.13*(X+1)/2+.13*seed % .7)[None], (.320+.130*(X+1)/2 if plain else D.v(row, .50+.44*(X+1)/2))[:, None]), -1)
+        C = np.array([[.62+.38*edge(x, y)**.6 for x in X] for y in X])[..., None]*np.array((1.5, 1.42, 1.28) if plain else (.92, .80, .70))
+        m.grid("LmGoods" if plain else CLOTH, G, UV, C*g.uniform(.8, 1.02), True, back=k < 0)
     E = [(x, y) for x, y in [*[(t, -1) for t in X[:-1]], *[(1, t) for t in X[:-1]], *[(-t, 1) for t in X[:-1]], *[(-1, -t) for t in X]]]
     F.limb(m, [at+UP*h/2+u*f(x)*w/2*(1-.10*(1-y*y))*1.01+v*f(y)*d/2*(1-.10*(1-x*x))*1.01 for x, y in E], .0085, S, "rope", 5, (.95, .72, .46), tip=False)
     for x in (-1, 1):
@@ -310,7 +391,7 @@ def relief(m, c, z=1.75, h=.42, a0=0., a1=TAU, deep=.045, outside=False, seed=0,
     Q = bez(FOX, 3)-(.5, .6)
     w = h*1.42
     n = max(1, int((a1-a0)*c.R/(w*1.12)))
-    body = np.array([(-.38, -.14), (-.27, -.13), (-.10, -.09), (.08, -.09), (.22, .00), (.36, .02), (.47, -.12)])
+    body = np.array([(-.40, -.14), (-.33, -.17), (-.22, -.10), (-.08, -.09), (.10, -.09), (.20, -.13), (.34, -.19), (.48, -.20)])
     I = earcut.triangulate_float64(Q, np.array([len(Q)], "uint32")).reshape(-1, 3)
     # rings toward the body's middle line give it a back
     def near(q):

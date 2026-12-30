@@ -382,7 +382,73 @@ class Run:
         t = np.linspace(0, 1, n+1)
         t = t*t*(3-2*t)
         self.w, self.h = wa[0]+(wb[0]-wa[0])*t, wa[1]+(wb[1]-wa[1])*t
-        self.n = n
+        self.n, self.holes = n, []
+
+    def hole(self, t, k, z=.95, high=.5, wide=.55, deep=.38):
+        """A hollow in a passage's wall, cut before build: k 1 for the left of the way it runs, -1 for the right. Returns (the middle of its floor, the turn it looks out by, (wide, deep, high)) as Room.top takes it."""
+        n = max(1, round(wide/(self.length/self.n)))
+        i = int(np.clip(round(t*self.n-n/2), 1, self.n-1-n))
+        G = self.ring(i)
+        zz = G[:, 2]-self.P[i, 2]
+        J = [j for j in range(len(zz)-1) if ((j < len(zz)//2) == (k < 0))]
+        a = min(J, key=lambda j: abs(min(zz[j], zz[j+1])-z)+(0 if min(zz[j], zz[j+1]) > z-.35 else 9))
+        J = [a]
+        step = -1 if zz[a] > zz[a+1] else 1
+        while abs(zz[J[-1]+(step > 0)]-min(zz[a], zz[a+1])) < high*.8 and 0 < J[-1]+step < len(zz)-1:
+            J.append(J[-1]+step)
+        j0, j1 = min(J), max(J)+1
+        self.holes.append((i, i+n, j0, j1, deep))
+        Q = [self.ring(q)[[j0, j1]] for q in (i, i+n)]
+        lo = min((0, 1), key=lambda q: Q[0][q][2]+Q[1][q][2])
+        foot = (Q[0][lo]+Q[1][lo])/2
+        o = -self.S[i]*k
+        top = (Q[0][1-lo]+Q[1][1-lo])/2
+        w = float(np.linalg.norm(self.P[i+n]-self.P[i]))
+        return foot-o*deep*.42+[0, 0, .10*(top[2]-foot[2])+.012], math.atan2(-o[1], -o[0]), (w*.62, deep*.7, (top[2]-foot[2])*.72)
+
+    def _holed(self, m, G, UV, C):
+        """The wall with its hollows: each a round mouth in the place of some of its faces, a floor, cheeks and a back."""
+        N = np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1))
+        mid = (self.P+[0, 0, 1.]*(self.h*.45)[:, None])[:, None]
+        N = unit(np.where(np.sum(N*(mid-G), -1, keepdims=True) < 0, -N, N))
+        keep = np.ones((G.shape[0]-1, G.shape[1]-1), bool)
+        for a, b, c, d, _ in self.holes:
+            keep[a:b, c:d] = False
+        q = np.arange(G.shape[0]*G.shape[1]).reshape(G.shape[:2])
+        T = np.concatenate([np.stack([q[:-1, :-1], q[1:, :-1], q[1:, 1:]], -1)[keep], np.stack([q[:-1, :-1], q[1:, 1:], q[:-1, 1:]], -1)[keep]])
+        P, NN = G.reshape(-1, 3)[T], N.reshape(-1, 3)[T]
+        U, CC = UV.reshape(-1, 2)[T], C.reshape(-1, 3)[T]
+        f = np.sum(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])*NN.mean(1), -1) < 0
+        for X in (P, NN, U, CC):
+            X[f] = X[f][:, ::-1]
+        m.tris(self.look.wall, P, U, CC, NN)
+        from den_room import CLAY
+        for h, (a, b, c, d, deep) in enumerate(self.holes):
+            e = np.r_[G[a:b, c], G[b, c:d], G[b:a:-1, d], G[a, d:c:-1]]
+            e = np.r_[e, e[:1]]
+            s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(e, axis=0), axis=1))]
+            s = s/s[-1]
+            K_ = np.unique(np.r_[s, np.linspace(0, 1, 21)])
+            E = np.stack([np.interp(K_, s, e[:, i]) for i in range(3)], -1)      # every corner of the wall's own edge, and more between
+            mid_ = E[:-1].mean(0)
+            o = unit(self.P[(a+b)//2]+[0, 0, mid_[2]-self.P[(a+b)//2][2]]-mid_)
+            side_ = unit(np.cross([0, 0, 1.], o))
+            x, y = (E-mid_) @ side_, E[:, 2]-mid_[2]
+            wx, wy = np.ptp(x)/2, np.ptp(y)/2
+            ang = np.arctan2(y/wy, x/wx)
+            R = lambda k: mid_+side_*(np.cos(ang)*wx*k)[:, None]+np.array([0, 0, 1.])*(np.where(np.sin(ang) < 0, np.sin(ang)*.93, np.sin(ang))*wy*k)[:, None]
+            flat = (E-mid_) @ o
+            rows = [E, R(.86)+o*(flat*.8+.015)[:, None], R(.80)-o*.03, R(.86)-o*deep*.45, R(.78)-o*deep*.86, R(.4)-o*deep, R(.02)-o*deep*1.02]
+            H = np.array(rows)
+            H[2:5] += noise3(H[2:5], self.seed+h, .5, 2)[..., None]*.03
+            H[:, -1] = H[:, 0]
+            uv = np.stack(np.broadcast_arrays(K_[None]*2*(wx+wy)*2/self.look.tile, np.array([0, .1, .16, .4, .7, 1., 1.2])[:, None]*max(wx, deep)/self.look.tile+.3*h), -1)
+            t_ = np.cross(H[3, 5]-H[3, 4], H[4, 4]-H[3, 4]) @ (mid_-o*deep*.4-H[3, 4])
+            m.grid(self.look.back, H, uv, np.array([.9, 1.02, .85, .62, .46, .36, .32])[:, None, None]*self.look.tint*np.ones(H.shape), True, back=bool(t_ < 0))
+            L_ = R(.84)+o*(flat*.8+.012)[:, None]
+            low = np.clip(-np.sin(ang), 0, 1)
+            L_[-1] = L_[0]
+            limb(m, L_, .040+.030*low+.006*np.sin(np.arange(len(L_))*2.1)*(np.arange(len(L_)) % (len(L_)-1) > 0), CLAY[self.look.back], "all", 6, .92+.2*low[:, None]*np.ones(3), tip=False, up=(0, 0, 1))
 
     def ring(self, i, grow=0., wander=True):
         a = arch(self.w[i]+2*grow, self.h[i]+grow)
@@ -396,7 +462,7 @@ class Run:
         L = self.look
         G = np.stack([self.ring(i) for i in range(self.n+1)])
         run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[self.n//2], axis=0), axis=1))]
-        k = max(1, round(self.s[-1]/L.tile))*L.tile/self.s[-1] if self.s[-1] > 2 else 1.
+        k = max(1, round(self.s[-1]/L.tile))*L.tile/self.s[-1] if self.s[-1] > 1.5*L.tile else 1.      # a short way takes a piece of the picture as it is
         # the wall's beds stay level: the picture's upright is height on the walls, and runs over the roof
         UV = np.stack(np.broadcast_arrays(self.s[:, None]*k/L.tile, run[None]/L.tile), -1)
         hz = (G[..., 2]-self.P[:, None, 2])/self.h[:, None]
@@ -406,7 +472,10 @@ class Run:
         i = self.n//2
         q = np.cross(G[i, 1:]-G[i, :-1], G[min(i+1, self.n), :-1]-G[i, :-1]) if i < self.n else 0
         s = np.sum(q*(mid-(G[i, 1:]+G[i, :-1])/2), -1).sum()
-        m.grid(L.wall, G, UV, C, True, back=bool(s < 0))
+        if self.holes:
+            self._holed(m, G, UV, C)
+        else:
+            m.grid(L.wall, G, UV, C, True, back=bool(s < 0))
         if self.floor:
             X = np.linspace(-1, 1, 5)
             P0, P1 = self.P[0]-self.T[0]*(THICK+.35)-[0, 0, .015], self.P[-1]+self.T[-1]*(THICK+.35)-[0, 0, .015]

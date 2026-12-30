@@ -6,6 +6,7 @@ import numpy as np
 import den_fit as K
 import den_form as F
 import den_green as E_
+import den_rich as R_
 import den_room as M_
 import den_lake as Q
 import den_turf as T
@@ -24,7 +25,7 @@ gz = lambda x, y: float(land.ground(CX+x, CY+y))
 def SCENE(v):
     k = "shell"
     return dict(id="shell-pits", key=k, title="The store pits in the shell bank", peoples=["lilmothiit"], review=False, line="The fox-folk kept their stores in pits dug in a bank of old shells. The sea has broken one open, smugglers use another, and a great crab sits in front of the last.", radius=34, rooms=["ShellPits"], start=(-20., -9., 60.), hour="day",
-                views=[v(k, "from the beach", (21.5, -10.6), (4., 0., 1.5), 22), v(k, "the broken pit", (12.6, -7.4), (15.2, -.3, 2.0), 20), v(k, "the sunken domes", (-22., -5.), (-14.5, 1.5, 1.9), 26), v(k, "the smugglers' door", (4.6, 13.), (2.6, 5., 2.2), 26), v(k, "from the tide", (4., -15.5), (9., 0., 2.2), 24)],
+                views=[v(k, "from the beach", (20.6, -7.6), (5., -.6, 1.9), 26), v(k, "the broken pit", (11.2, -8.2), (15., -.3, 1.7), 24), v(k, "the sunken domes", (-22., -5.), (-14.5, 1.5, 1.9), 26), v(k, "the smugglers' door", (4.6, 13.), (2.6, 5., 2.2), 26), v(k, "from the tide", (4., -15.5), (9., 0., 2.2), 24)],
                 inside=("ShellPits", "s_shell", "pits"), stands_for=["lilmothiit-ruin-12-m110", "lilmothiit-ruin-14-m113", "shalaia", "lilmothiit-ruin-23-m103"],
                 covers=["dome", "mouth", "den-door", "pit", "shell-bank", "shell-wall", "neck-jars", "smugglers", "chamber", "run", "hearth", "murals", "fox-bed", "clay-shelf", "store-jars", "kit-cache"])
 
@@ -68,8 +69,15 @@ def outside(s):
         K.cover_ring(m, (0, 0, z_), r_, .17, M_.CLAY[SHELL], (.85, .80, .70), "all")
     for L_, r_ in ((O_, .13), (I_, .10)):                    # both edges crumbled round, no seam between face and skin
         F.limb(m, L_-K.out(a)*.05, r_*(1+.35*np.sin(np.arange(n)*2.1)), M_.CLAY[SHELL], "all", 6, (.92, .88, .80), tip=False)
-    M_.jar_mouths(m, c, [t for t in np.arange(.22, 2.95, .20)], 1.25, .21, 3, .26)
-    M_.jar_mouths(m, c, [t for t in np.arange(.22, 2.95, .23)], .55, .20, 8, .24)
+    jars = Mesh()
+    M_.jar_mouths(jars, c, [t for t in np.arange(.22, 2.95, .20)], 1.72, .19, 3, .42)
+    M_.bench(m, c, .16, 2.98, .62, .62, 1., 1.1, 6)         # a ledge left in the shell, and the tall jars that stand on it to their waists
+    for i, t in enumerate(np.arange(.30, 2.90, .21)):
+        K.jar(jars, c.at+c.dir(t)*(c.rz(.7)-.36)+[0, 0, .50], (.86, .78, .92, .70)[i % 4], (.20, .22, .19, .21)[i % 4], (i*2) % 3 % 2, i+3, i % 5 == 2, state="smashed" if i % 5 == 4 else "whole")
+    c_ = Mesh()
+    M_.throat(c_, c, .84, c.z_[-1], 7, .8)
+    s.put("BrokenJars", jars, o+[15.5, 0., z])
+    s.put("BrokenThroat", c_, o+[15.5, 0., z])
     K.jar(m, K.out(1.4)*2.1, .8, .26, 0, 4, state="smashed")
     K.jar(m, K.out(.7)*2.0, .7, .24, 1, 6, state="smashed")
     K.jar(m, K.out(2.2)*2.2, .85, .28, 1, 7)
@@ -82,6 +90,21 @@ def outside(s):
         q = ou.at+ou.dir(t)*2.35+[0, 0, float(np.interp(-2.35, -ou.r_[:-3], ou.z_[:-3]))]
         if (q @ K.out(a)) < .9:
             E_.sward(m, [q+[.2*math.sin(i), .2*math.cos(i*2), -.05], q*[1.25, 1.25, .90]], i, "dune", (.35, .8))
+    T_ = [(q, i) for i, q in enumerate(O_) if q[2] > 1.7]      # the soil it was dug through, as thick as a man's thigh, that hangs over the broken edge with its roots
+    lip_ = Mesh()
+    L_ = np.array([q for q, _ in T_])
+    up_ = F.unit(L_-(K.out(a)*1.34+[0, 0, 1.6]))
+    S_ = []
+    for d, o_ in ((.34, -.60), (.36, -.10), (.28, .16), (.10, .24), (-.10, .14), (-.20, -.06), (-.16, -.40)):
+        S_.append(L_+up_*(d+.05*np.sin(np.arange(len(L_))*1.9)[:, None])+K.out(a)*(o_+.06*np.sin(np.arange(len(L_))*1.3+d*9))[:, None])
+    S_ = np.array(S_)
+    S_ += F.noise3(S_, 5, .4, 2)[..., None]*.05
+    f_ = np.cross(S_[3, 6]-S_[3, 5], S_[4, 5]-S_[3, 5]) @ K.out(a) < 0
+    lip_.grid("LmEarth", S_, np.stack(np.broadcast_arrays((np.arange(len(L_))*.11)[None], np.array([0, .2, .3, .38, .48, .56, .7])[:, None]), -1), np.array([.9, .95, .85, .66, .5, .36, .3])[:, None, None]*np.array([.40, .46, .50])*np.ones(S_.shape), True, back=bool(f_))
+    for i in range(1, len(L_), 2):
+        R_.root_mass(lip_, S_[4, i]+K.out(a)*.02, K.out(a)*.8-[0, 0, .6], .42+.25*(i*7 % 4)/3, i+40, 3, 8)
+        E_.sward(lip_, [S_[1, i], S_[2, i], S_[1, i]*.5+S_[0, i]*.5], i+90, "dune", (.25, .6))
+    s.put("BrokenLip", lip_, o+[15.5, 0., z])
     for i in range(12):
         x = -2.6+5.2*(i+.5)/12
         j = int(np.argmin(abs((O_ @ K.side(a))+x)+(O_[:, 2] < 1.2)*9))
@@ -203,12 +226,17 @@ def pits():
         two = i in (0, 1, 3, 4)
         if two:                                             # two rings of jars, but for where a shelf is
             free = [t for t in M_.ring_of(c, .50, .26, .1*i) if all(abs(math.remainder(t-q[0], math.tau))*c.R > np.ptp(q[2][:, 0])/2+.18 for q in c.niches)]
-            M_.jar_mouths(m, c, free, 1.45, .21, i*3, .26)
-            M_.jar_mouths(m, c, [t+.06 for t in free], .62, .20, i*5+1, .24)
+            jars = R_.more(m, "Jars")
+            M_.jar_mouths(jars, c, free, 1.45, .19, i*3, .42)
+            M_.jar_mouths(R_.more(m, "JarsLow"), c, [t+.06 for t in free], .62, .19, i*5+1, .40)
         M_.lips(m, c, .05, SHELL, 1.05)
         M_.seams(m, c)
         r_ = c.open
-        M_.collar(m, c, r_*1.02, c.z_[-1]-.62, i, .55)
+        crown = R_.more(m, "Throat")
+        M_.throat(crown, c, r_*1.02, c.z_[-1], i, .95)
+        M_.collar(crown, c, r_*1.02, c.z_[-1]-.62, i, .55)
+        for j in range(len(c.gates)):
+            M_.bent_door(crown, c, j, i*4)
         M_.crown_day(m, c, r_*1.05)
         if i != 2:
             t = (-2.6, 2.3, 0, -1.9, .4)[i]
@@ -223,9 +251,15 @@ def pits():
             M_.drift(soft, c.at+c.dir(t)*(c.R-.35), .75+.2*(j % 2), .20, seed=i*7+j)
         for j in range(3 if i != 2 else 1):
             t = 1.1+2.1*j+i
-            M_.sherds(soft, c.at+c.dir(t)*(c.R-.85), .5, 13, i*9+j)
+            q_ = c.at+c.dir(t)*(c.R-.85)
+            for l in range(3):                              # a heap of them, swept together
+                M_.sherds(soft, q_+[0, 0, .045*l], .46-.12*l, 12-3*l, i*9+j+l*50)
+            if j != 1:
+                K.jar(soft, q_+K.side(t)*.55, .52, .19, j % 2, i*3+j, state="smashed", lean=.35)
+            R_.scatter(soft, q_, 1., 10, i+j, "twig")
         g_ = np.random.default_rng(i+90)
-        for _ in range(90):                                 # shells by themselves, where the wall sheds them and a foot kicks them
+        M_.mats(soft, [(c.at[0]+1.2*math.cos(i+2.), c.at[1]+1.5*math.sin(i+2.), i*.9, 1.5, .9)], i+3, c.at[2]+.03) if i != 2 else None
+        for _ in range(150):                                 # shells by themselves, where the wall sheds them and a foot kicks them
             t, r_g = g_.uniform(0, math.tau), c.R*g_.uniform(.35, .97)**.6
             if M_.clear(c, t, .2):
                 k = g_.uniform(.03, .085)
@@ -325,7 +359,7 @@ def pits():
     R.gives = dict(who=WHO, before="a square door in white shell", use="dungeon", open="by day", lock="none", gives=[dict(kind="goods", what="the sealed jar in the last pit", new=False, at=["mix"]), dict(kind="treasure", what="the smugglers' strongbox", new=False, at=["box"])], why="daylight falls through each pit's mouth on what is left in it")
     R.view("the first pit", (-2.2, .9, 1.62), (1.9, -.5, 1.0), 17)
     R.view("the smugglers' pit", tuple(p2.at+[1.9, -1.4, 1.62]), tuple(p2.at+[-1.1, 1.0, 1.]), 17)
-    R.view("the great pit", tuple(P[3].at+[-3.2, -1.2, 1.62]), tuple(P[3].at+[2.0, 1.2, 1.2]), 16)
+    R.view("the great pit", tuple(P[3].at+[-3.35, -1.3, 1.62]), tuple(P[3].at+[2.0, 1.1, 2.05]), 13)
     R.view("the last pit", tuple(e.at+[-1.3, 1.6, 1.62]), tuple(e.at+[.5, -1.6, .6]), 16)
     R.view("the fox's house", tuple(fox.at+[.6, -2.3, 1.62]), tuple(fox.at+[-.3, 1.9, 1.1]), 17)
     return R

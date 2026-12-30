@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import den_stock as D
-from sheets import cliff, cloth, fibre, field, glass, goods, masonry, metal, plaster, wild, wood
+from sheets import beast, cliff, cloth, fibre, field, glass, goods, masonry, metal, plaster, sand, wild, wood
 
 ORANGE, ORANGE2, BROWN, SKY, CREAM, INK = (204, 98, 30), (170, 66, 22), (92, 58, 34), (104, 124, 128), (222, 202, 160), (44, 30, 22)
 
@@ -95,7 +95,7 @@ def mould():
 
 
 def sand():
-    return wild.sand()
+    return sand.sand()
 
 
 def rock():
@@ -146,7 +146,7 @@ def leaf():
 
 
 def bone():
-    return wild.bone()
+    return beast.bone()
 
 
 # ---- drawn by hand: the fox-folk's line. Closed curves only, no knots, no beasts that bite each other
@@ -162,8 +162,9 @@ def bez(P, n=24):
     return np.concatenate(out)
 
 
-FOX = [(.02, .50), (.10, .42), (.16, .40), (.18, .27), (.25, .37), (.36, .38), (.55, .36), (.66, .40), (.76, .52), (.86, .50), (.95, .34), (1.0, .16), (1.04, .34), (1.0, .56), (.90, .68), (.76, .68), (.71, .66), (.70, .84), (.735, .97), (.68, .97), (.645, .82),
-       (.60, .68), (.42, .66), (.35, .72), (.30, .86), (.325, .97), (.27, .97), (.255, .82), (.24, .64), (.17, .56), (.08, .56)]          # a running fox with a great tail, snout to the left
+FOX = [(x*.92, y) for x, y in [(.00, .475), (.08, .405), (.13, .375), (.130, .245), (.180, .345), (.205, .235), (.235, .365), (.31, .425), (.43, .445), (.56, .420), (.67, .430), (.76, .405), (.88, .330), (1.02, .320), (1.15, .405), (1.02, .465), (.88, .500), (.775, .505),
+       (.76, .570), (.82, .670), (.92, .765), (.885, .795), (.76, .715), (.665, .630), (.635, .725), (.60, .830), (.560, .825), (.578, .690), (.550, .590), (.43, .575), (.35, .600), (.25, .690), (.125, .755), (.10, .720), (.205, .625), (.245, .550), (.195, .505), (.12, .515), (.04, .505)]]
+# a fox at full stretch: its snout to the left, two ears, legs thrown out before and behind, its brush streaming
 
 
 class Pen:
@@ -193,11 +194,11 @@ class Pen:
         c, s = math.cos(tilt), math.sin(tilt)
         put = lambda p: np.stack([x+w*(p[:, 0]*c-p[:, 1]*s), y+w*(p[:, 0]*s+p[:, 1]*c)], -1)
         self.shape(put(q), colour)
-        t = np.array([(.945, .36), (1.0, .16), (1.04, .34), (1.01, .44)])-(.5, .6)
+        t = np.array([(.90, .325), (.945, .322), (1.058, .405), (.94, .462), (.915, .40)])-(.5, .6)
         self.shape(put(bez(t*((-1, 1) if flip else (1, 1)), 6)), tip)
-        b = np.array([(.10, .53), (.17, .555), (.26, .64), (.42, .655), (.40, .62), (.28, .57), (.18, .50)])-(.5, .6)
+        b = np.array([(.05, .500), (.11, .508), (.18, .500), (.23, .545), (.30, .585), (.29, .555), (.21, .475), (.12, .480)])-(.5, .6)
         self.shape(put(bez(b*((-1, 1) if flip else (1, 1)), 6)), tip)
-        e = np.array([(.135, .46), (.15, .455), (.155, .47), (.14, .475)])-(.5, .6)
+        e = np.array([(.092, .425), (.107, .418), (.112, .432), (.097, .438)])-(.5, .6)
         self.shape(put(e*((-1, 1) if flip else (1, 1))), INK)
 
 
@@ -211,7 +212,7 @@ def worn(pen, seed, loss=.5, base=None):
         C[:] = lin(CREAM)*.7
     for m, c in pen.rows:
         k = m*(1-.26*field.ease(brush, .4, 1.6))
-        col = c*(1+.055*mid+.05*brush)[..., None]
+        col = c*(1+.020*mid+.05*brush)[..., None]
         C = field.mix(C, col, k)
         A = np.maximum(A, m)
     keep = 1-field.ease(n(seed+3, 5, 40, 1.3)*.9+big*.7+mid*.15, 1.75-1.2*loss, 1.95-1.2*loss)
@@ -266,13 +267,53 @@ def mural(n=2048):
     # drawings in ash and red earth: a teacher and her kits, a hand, a moon, a tally
     ax, ay = 760, h+70
     ash = (92, 78, 68)
-    p.fox(ax+150, ay+130, 210, ash, (150, 140, 124))
-    for i in range(5):
-        p.fox(ax+330+i*70, ay+185+8*(i % 2), 64, ash, (150, 140, 124))
+    coal, red = (58, 48, 42), (170, 84, 40)
+    gj = np.random.default_rng(23)
+    def drawn(P, w=6, c=coal, jit=2.2):                     # a line of charcoal gone over twice by a small hand
+        P = np.asarray(P, float)
+        for k in range(2):
+            p.line(P+gj.normal(0, jit, P.shape)+gj.normal(0, 1.5, 2), w*(1-.35*k), c)
+    def drew(x, y, w, flip=False, tilt=0., fill=red):       # a fox: red earth rubbed in, then its outline, its legs, an eye, whiskers
+        q = (bez(FOX, 5)-(.5, .6))*((-1, 1) if flip else (1, 1))
+        c_, s_ = math.cos(tilt), math.sin(tilt)
+        put = lambda e: np.stack([x+w*(e[:, 0]*c_-e[:, 1]*s_), y+w*(e[:, 0]*s_+e[:, 1]*c_)], -1)
+        p.shape(put(q*.94), fill)
+        drawn(put(np.r_[q, q[:2]]), max(4, w*.030), coal, 1.2)
+        f = -1 if flip else 1
+        for e in ([(-.41*f, -.175), (-.385*f, -.17)], [(-.46*f, -.13), (-.54*f, -.15)], [(-.45*f, -.11), (-.54*f, -.105)], [(.36*f, -.25), (.42*f, -.15)], [(-.12*f, -.12), (-.10*f, -.06)], [(0, -.12), (.03*f, -.06)], [(.12*f, -.13), (.14*f, -.06)]):
+            drawn(put(np.array(e)), max(3, w*.02), coal, .8)
+    hill_ = lambda y0, a_, f_, o_, x0=10, x1=590: [(ax+x, ay+y0-a_*math.sin((x/600)*math.pi*f_+o_)) for x in np.linspace(x0, x1, 26)]
+    drawn(hill_(96, 44, 1., .1), 7)
+    drawn(hill_(112, 30, 1.6, 1.3, 250), 6)
+    p.line(hill_(104, 44, 1., .1), 13, (150, 118, 84))
+    drew(ax+232, ay+46, 104, tilt=-.03)
+    drew(ax+150, ay+166, 196, True)
+    drew(ax+408, ay+178, 214, True, .05)
+    for i in range(3):
+        drew(ax+300+i*46, ay+122+5*(i % 2), 42)
+    sx, sy = ax+500, ay+42                                  # the sun, with a face
+    drawn([(sx+27*math.cos(q_), sy+27*math.sin(q_)) for q_ in np.linspace(0, 6.5, 22)], 6, (196, 132, 48))
+    for i in range(11):
+        q_ = i*math.tau/11
+        drawn([(sx+36*math.cos(q_), sy+36*math.sin(q_)), (sx+(52+6*(i % 2))*math.cos(q_), sy+(52+6*(i % 2))*math.sin(q_))], 5, (196, 132, 48), 1.)
+    for i, (x, h_) in enumerate(((36, 82), (58, 100), (84, 74), (566, 60))):      # bamboo, leaning
+        drawn([(ax+x+6*k*k/4, ay+92-h_*k/4) for k in range(5)], 5)
+        for k in (1, 2, 3, 4):
+            for s_ in (-1, 1):
+                drawn([(ax+x+6*k*k/4, ay+92-h_*k/4), (ax+x+6*k*k/4+s_*15, ay+92-h_*k/4+9)], 3.5, coal, .8)
+    kx, ky = ax+356, ay+34                                  # a kite on its line, and who holds it
+    drawn([(kx, ky-22), (kx+17, ky), (kx, ky+24), (kx-17, ky), (kx, ky-22)], 5, red, 1.)
+    drawn([(kx, ky+24), (kx-14, ky+46), (kx+4, ky+62), (kx-22, ky+82)], 3.5, coal, 1.)
+    for i in range(15):                                     # grass
+        x, y_ = ax+30+i*37, ay+246+7*math.sin(i*1.9)
+        for d_ in (-9, 0, 10):
+            drawn([(x, y_), (x+d_, y_-19-abs(d_)*-.6)], 3.2, coal, .7)
+    drawn([(ax+330+i*13, ay+318+14*math.sin(i*1.5)) for i in range(7)], 5)
+    drawn([(ax+320, ay+372), (ax+320, ay+344), (ax+346, ay+324), (ax+372, ay+344), (ax+372, ay+372), (ax+320, ay+372)], 5)
     for i in range(13):
-        p.line([(ax+20+i*22, ay+300), (ax+24+i*22, ay+352)], 7, ORANGE2)
+        p.line([(ax+20+i*22, ay+300), (ax+24+i*22, ay+352)], 7, coal)
         if i % 5 == 4:
-            p.line([(ax+20+(i-4)*22-8, ay+348), (ax+24+i*22+4, ay+302)], 7, ORANGE2)
+            p.line([(ax+20+(i-4)*22-8, ay+348), (ax+24+i*22+4, ay+302)], 7, coal)
     p.line([(ax+470+52*math.cos(a), ay+350+52*math.sin(a)) for a in np.linspace(.7, 5.4, 20)], 13, ash)
     for i in range(3):
         hx, hy = ax+90+i*170, ay+520+20*(i % 2)
@@ -296,6 +337,7 @@ def mural(n=2048):
             p.line([(X+c+u[0], Y+d+u[1]), (X+(a+c)/2+14, Y+(b+d)/2-12), (X+a-u[0], Y+b-u[1])], 5, (96, 64, 44))
     # a band of runners between two lines, for any wall; and signs, one to a bed
     y = n-128
+    p.shape([*[(x, y-106+5*math.sin(x/70)) for x in range(-20, n+40, 32)], *[(x, y+94+5*math.sin(x/83)) for x in range(n+40, -20, -32)]], (196, 160, 112))      # lime wash under it
     for q in (y-108, y+96):
         p.line([(x, q+4*math.sin(x/90)) for x in range(-20, n+40, 24)], 12, (150, 70, 30))
     for i in range(7):
@@ -304,7 +346,7 @@ def mural(n=2048):
     return (*field.develop(C.clip(0, 1), (.00015*mid*A).astype("f4"), np.full((n, n), .06, "f4"), 4., "plaster", .5), 4., (A*keep).astype("f4"))
 
 
-MURALS = dict(frieze=(0., .5, 1., 1.), hearth=(.02, .02, .33, .47), ash=(.36, .10, .66, .47), coast=(.665, .13, .99, .485), run=(0., .003, 1., .122), tally=(.374, .325, .515, .362), moon=(.565, .29, .635, .365), **{f"hand{i}": ((850+i*170-84)/2048, 1-(1614+20*(i % 2)+50)/2048, (850+i*170+84)/2048, 1-(1614+20*(i % 2)-124)/2048) for i in range(3)})        # u0, v0, u1, v1 of the sheet, v up
+MURALS = dict(frieze=(0., .5, 1., 1.), hearth=(.02, .02, .33, .47), ash=(.366, .262, .662, .471), coast=(.665, .13, .99, .485), run=(0., .003, 1., .122), tally=(.374, .325, .515, .362), moon=(.565, .29, .635, .365), **{f"hand{i}": ((850+i*170-84)/2048, 1-(1614+20*(i % 2)+50)/2048, (850+i*170+84)/2048, 1-(1614+20*(i % 2)-124)/2048) for i in range(3)})        # u0, v0, u1, v1 of the sheet, v up
 
 
 def paper(n=1024):

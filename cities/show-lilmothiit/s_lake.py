@@ -7,6 +7,7 @@ import den_fit as K
 import den_form as F
 import den_green as E_
 import den_lake as Q
+import den_rich as R_
 import den_room as M_
 import den_turf as T
 import land

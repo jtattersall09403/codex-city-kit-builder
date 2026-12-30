@@ -167,15 +167,16 @@ def rib(m, at, a, w, h, seed=0, t=.12, col=.9, ties=True, broken=False, grow=.0)
     """A bent rib under a dug roof: two poles pulled together and bound at the crown. at: the floor under its middle; it stands across the turn a."""
     at, s = np.asarray(at, float), side(a)
     A = F.arch(w-.06+grow, h-.05+grow, 25)
+    import den_rich as R_
     P = [at+s*x+[0, 0, max(z-.06, -.1)] for x, z in A]
     if broken:
         P = P[:16]
     for q, k in ((P[:15], 1), (P[:9:-1], 2)):
         if len(q) > 2:
-            craft.bent(m, q, t, t*.85, W, "beam0" if k == 1 else "beam1", up=out(a), arris=.014, col=col, seed=seed+k)
+            R_.log(m, q, np.linspace(t*.72, t*.50, len(q)), W, "beam0" if k == 1 else "beam1", seed*5+k, col, 8, 2)
     if ties and not broken:
         for x in (-.16, .16):                               # where the two poles lie side by side they are bound twice
-            craft.bind(m, at+s*x+[0, 0, h-.125], s, t*.74, 6, S, rope=.012, sides=9, col=(.85, .62, .42))
+            R_.lashing(m, at+s*x+[0, 0, h-.125], s, t*.86, 6, .015, col=(.9, .66, .44))
     for k in (-1, 1):
         cliff_stone(m, at+s*k*(w/2-.03)-[0, 0, .06], t*1.25, seed+k+5)
 
@@ -238,8 +239,12 @@ def kite(m, at, size="fox", yaw=0., tilt=.35, line=None, seed=0, tail=True):
         F.limb(m, np.array(q)+n*(-.012), .008*max(1, L), W, "beam1", 4, PALE, tip=False)
     if tail:
         p = G[4, 2]
-        P = [p-f*.0*L+(-f*t+np.array([0, 0, -.55*t*t])+s*(.16*math.sin(t*6+seed)*t+.10*math.sin(t*11+2*seed)*t*t))*L*.85 for t in np.linspace(0, 1, 9)]
-        R = np.interp(np.linspace(0, 1, 9), [0, .25, .7, 1.], [.010, .026, .036, .004])*L**.6
+        P = [p-f*.0*L+(-f*t+np.array([0, 0, -.55*t*t])+s*(.16*math.sin(t*6+seed)*t+.10*math.sin(t*11+2*seed)*t*t))*L*.62 for t in np.linspace(0, 1, 9)]
+        R = np.interp(np.linspace(0, 1, 9), [0, .25, .72, 1.], [.012, .040, .068, .006])*L**.7      # a brush of dyed reed, fat below its middle, its tip left pale
+        for k in range(9):                                  # its hairs stand off it
+            i = 2+k % 6
+            e = F.unit(np.asarray(P[min(i+1, 8)])-P[i-1]+g.normal(0, .35, 3)*.22*L)
+            F.limb(m, [P[i], P[i]+e*.10*L+g.normal(0, .02, 3)*L], [R[i]*.7, .002], S, "reed", 4, (1.4, 1.3, 1.1) if i > 5 else (1.5, .66, .28), tip=False)
         F.limb(m, P, R, S, "reed", 6, np.r_[np.tile([1.45, .62, .26], (6, 1)), np.tile([1.4, 1.3, 1.1], (3, 1))], tip=False)
     if line is not None:
         craft.rope(m, craft.sag(at+n*.1*L, line, .10*L, 5), .005, S, sides=3, tail=False)
@@ -262,19 +267,25 @@ def mask_of(m, at, a, which=0, size=.27):
 def lantern(m, at, h=.42, r=.15):
     """A paper lamp on bent canes, hung by a cord from `at`, its flame hidden. Returns where the light is."""
     at = np.asarray(at, float)
-    prof = [(.05, -h-.08), (r*.86, -h*.86-.08), (r, -h*.5-.08), (r*.82, -h*.16-.08), (.05, -.08)]
-    A = np.linspace(0, TAU, 13)
+    T_ = np.linspace(.10, .92, 9)
+    prof = [(r*(.52+.48*math.sin(math.pi*t)**.6)*(1.03 if i % 2 else .985), -h*(1-t)-.08) for i, t in enumerate(T_)]
+    A = np.linspace(0, TAU, 17)
     G = np.array([[(at[0]+q*math.cos(a), at[1]+q*math.sin(a), at[2]+z) for a in A] for q, z in prof])
-    m.grid(PANE, G, np.stack(np.meshgrid(np.linspace(0, 2, 13), np.linspace(0, .6, 5)), -1), 1., True)
-    for i in range(0, 12, 2):
-        F.limb(m, G[:, i]*1.0+(G[:, i]-[at[0], at[1], 0])*[.03, .03, 0], .007, W, "beam1", 4, .8, tip=False)
+    m.grid(PANE, G, np.stack(np.meshgrid(np.linspace(0, 2, 17), np.linspace(0, .6, 9)), -1), np.array([.8 if i % 2 == 0 else 1. for i in range(9)])[:, None, None]*np.ones((9, 17, 3)), True)
+    for z, q in ((prof[0][1], prof[0][0]), (prof[-1][1], prof[-1][0])):      # two turned rings of wood hold the paper, a bail over them, a tassel under
+        F.limb(m, [at+[0, 0, z-.022], at+[0, 0, z-.012], at+[0, 0, z+.012], at+[0, 0, z+.022]], [q*.90, q*1.10, q*1.10, q*.90], W, "beam1", 12, (.62, .50, .42))
+    for k in (-1, 1):
+        F.limb(m, [at+[k*prof[-1][0]*.95, 0, prof[-1][1]], at+[k*prof[-1][0]*.8, 0, -.01], at+[k*.012, 0, .05]], .006, W, "beam1", 4, .6, tip=False)
+    for i in range(7):
+        a = i*TAU/7
+        F.limb(m, [at+[0, 0, prof[0][1]-.02], at+out(a)*.012+[0, 0, prof[0][1]-.07], at+out(a)*.020+[0, 0, prof[0][1]-.15]], [.006, .005, .002], S, "reed", 3, (1.4, .62, .28), tip=False)
     craft.rope(m, [at+[0, 0, .30], at-[0, 0, .1]], .009, S, sides=4, tail=False)
     return at-[0, 0, h*.5+.08]
 
 
 # ---------------------------------------------------------------- on a chamber's or a run's wall
-def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0.):
-    """A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops. which: a word of MURALS or a box of the sheet."""
+def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0., climb=0.):
+    """climb: how far it rises for each metre round the wall, for a band beside a ramp. A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops. which: a word of MURALS or a box of the sheet."""
     b = MURALS[which] if isinstance(which, str) else which
     a = a % TAU
     nu, nv = max(3, round(w/.35)), max(3, round(h/.35))
@@ -285,6 +296,12 @@ def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0.):
     g = np.random.default_rng(int(abs(a)*100)+7)              # its edge is where the plaster has let go, never a ruled line
     e = [(x, v[0]+g.uniform(0, .10)*h) for x in np.linspace(u[0], u[-1], 11)]+[(u[-1]-g.uniform(0, .09)*w, y) for y in np.linspace(v[0], v[-1], 6)[1:-1]]
     e += [(x, v[-1]-g.uniform(0, .13)*h) for x in np.linspace(u[-1], u[0], 11)]+[(u[0]+g.uniform(0, .09)*w, y) for y in np.linspace(v[-1], v[0], 6)[1:-1]]
+    if climb:                                              # laid level in its own measure, and leant over by the way a point on it is found
+        flat, mid_ = c.f, c.R*a
+        lean = lambda uu, vv: flat(uu, np.asarray(vv)+(np.asarray(uu)-mid_)*climb)
+        e = [(x, v[0]+(y-v[0])*.5 if y < v[0]+.3*h else v[-1]+(y-v[-1])*.5) for x, y in [(u[0], v[0]), (u[-1], v[0]), (u[-1], v[-1]), (u[0], v[-1])]]
+    else:
+        lean = c.f
     region = Polygon(e).buffer(0)
     for q in c.cuts:
         import shapely.affinity as af
@@ -294,7 +311,7 @@ def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0.):
     if not len(T):
         return
     axis = lambda P: F.unit(np.stack([c.at[0]-P[..., 0], c.at[1]-P[..., 1], .25*(c.at[2]+c.H*.3-P[..., 2])], -1))
-    fn = lambda uu, vv: (lambda P: P+axis(P)*off)(c.f(uu, vv))
+    fn = lambda uu, vv: (lambda P: P+axis(P)*off)(lean(uu, vv))
     def uv(P, uu, vv):
         x, y = (uu-u[0])/(u[-1]-u[0]), (vv-v[0])/(v[-1]-v[0])
         x = x if flip else 1-x                              # seen from inside, the wall runs the other way
@@ -361,6 +378,8 @@ def cloth_panel(m, c, a, z, w, h, row="orange", seed=0):
 def run_roots(m, r, n=20, seed=0):
     """Roots down the walls of a passage: out of the roof's shoulder, over the earth between what holds it up."""
     g = np.random.default_rng(seed+5)
+    import den_rich as R_
+    R_.run_masses(R_.more(m), r, max(2, n//4), seed, .62)
     for i in range(n):
         p, a, w, h = r.at(g.uniform(.05, .95))
         k, o, s = (1 if i % 2 else -1), out(a), side(a)
@@ -378,14 +397,39 @@ def run_roots(m, r, n=20, seed=0):
 def clay_case(m, at, a, w=.78, d=.34, h=.82, seed=0):
     """A small case of clay and lath against a wall: two shelves and a top, its corners rubbed round. Returns its shelves for Room.top: (middle, turn it backs to, (wide, deep, high))."""
     at, o, s = np.asarray(at, float), out(a), side(a)
-    C = CLAY_L
-    for k in (-1, 0, 1):
-        craft.member(m, at+s*k*(w/2-.04)-o*0+[0, 0, -.04], at+s*k*(w/2-.04)+[0, 0, h-.03], .085 if k else .05, d, C, "all", up=o, col=.95, seed=seed+k+1, arris=.022) if k else None
+    g = np.random.default_rng(seed+61)
+    t = .085                                                # it was built up by hand as one lump: two holes in a block, every edge as round as a loaf's
+    def sheet(rows, col, flip=False):
+        G = np.array(rows)
+        G = G+F.noise3(G, seed+5, .35, 2)[..., None]*o*.010
+        w_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, G.shape[1]//2], axis=0), axis=1))]
+        l_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[G.shape[0]//2], axis=0), axis=1))]
+        k = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])
+        m.grid(EARTH, G, np.stack(np.broadcast_arrays(l_[None]/2.2+seed*.31, w_[:, None]/2.2+seed*.17), -1), np.asarray(col, float).reshape(-1, 1, 1)*np.array([1.06, .94, .84])*np.ones(G.shape), True, back=bool((k @ way > 0) == flip))
+    X = np.linspace(-1, 1, 7)
+    bow = lambda x, z: 1+.03*math.sin(z*7+seed)+.10*max(0, 1-z/.16)      # it spreads where it meets the floor
+    way = UP_ = np.array([0, 0, 1.])
+    sheet([[at+s*x*w/2+o*y*d/2+[0, 0, z+.012*math.cos(x*5+seed)] for x in X] for y, z in ((-1.02, h-.04), (-.85, h), (.7, h), (.98, h-.022), (1.06, h-.06))], [.8, .98, 1.12, 1.2, .9])
+    for k in (-1, 1):
+        way = s*k
+        sheet([[at+s*k*(w/2*bow(k, z)-q)+o*y*d/2+[0, 0, z] for z, q in ((-.04, 0), (.12, 0), (h*.5, .004), (h*.85, 0), (h-.02, .022))] for y in (-1, 0, .82, 1.0)], [.7, .85, .98, 1.1])
+    way = o
+    zs = ((.10, h*.5-t*.5), (h*.5+t*.5, h-t))
     got = []
-    for i, z in enumerate((.08, h*.52, h)):
-        craft.member(m, at-s*w/2+[0, 0, z-.03], at+s*w/2+[0, 0, z-.03], d+(.05 if i == 2 else 0), .075, C, "all", up=(0, 0, 1), col=1.05 if i == 2 else .9, seed=seed+i+4, arris=.026)
-        got.append((at+[0, 0, z+.012], a+math.pi, (w-.2, d-.06, h*.38 if i < 2 else .4)))
-    craft.member(m, at-o*(d/2-.02)-s*w*.45+[0, 0, h*.5], at-o*(d/2-.02)+s*w*.45+[0, 0, h*.5], .04, h-.1, C, "all", up=o, col=.6, arris=0.)
+    for i, (z0, z1) in enumerate(zs):                       # each hole: a mouth with a round rim, its floor, roof, cheeks and back
+        A = np.linspace(0, TAU, 21)
+        e = lambda q: np.stack([np.sign(np.cos(A))*np.abs(np.cos(A))**.42*(w/2-t)*q, (z0+z1)/2+np.sign(np.sin(A))*np.abs(np.sin(A))**.42*(z1-z0)/2*q], -1)
+        rows = [[at+s*x+o*y+[0, 0, z] for x, z in e(q)] for q, y in ((1.10, d/2*1.00), (1.03, d/2*1.03), (1.0, d/2*.93), (.99, 0), (.96, -d/2*.85), (.02, -d/2*.90))]
+        G = np.array(rows)
+        k = np.cross(G[2, 6]-G[2, 5], G[3, 5]-G[2, 5]) @ (at+[0, 0, (z0+z1)/2]-G[2, 5]) < 0
+        m.grid(EARTH, G, np.stack(np.broadcast_arrays(A[None]*.14+seed*.3, np.array([0, .03, .07, .2, .34, .5])[:, None]*.6), -1), np.array([1., 1.22, .95, .62, .42, .34])[:, None, None]*np.array([1.06, .94, .84])*np.ones(G.shape), True, back=bool(k))
+        got.append((at+[0, 0, z0+.004], a+math.pi, (w-.26, d-.08, z1-z0-.03)))
+    got.append((at+[0, 0, h+.008], a+math.pi, (w-.12, d-.06, .4)))
+    Z = [(-.05, .10), (h*.5-t*.5, h*.5+t*.5), (h-t, h-.03)]
+    for z0, z1 in Z:                                        # the face between the holes
+        sheet([[at+s*x*w/2*.98+o*(d/2+.022*math.sin(math.pi*y)+(.03 if z0 < 0 else 0)*(1-y))+[0, 0, z0+(z1-z0)*y] for x in X] for y in (0, .33, .67, 1.)], [.72 if z0 < 0 else .95, 1.04, 1.1, 1.])
+    for k in (-1, 1):
+        sheet([[at+s*k*(w/2-t+t*y)+o*(d/2+.020*math.sin(math.pi*y))+[0, 0, z] for y in (0., .4, .8, 1.02)] for z in np.linspace(-.04, h-.03, 6)], [.7, .95, 1.03, 1., 1.05, 1.1])
     m.solid(at+[0, 0, h/2], (d, w, h), a)
     return got
 
@@ -413,7 +457,9 @@ def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
             P[-1] = P[-1]+F.unit(P[-1]-(c.at+[0, 0, c.H*.4]))*(r+.03)      # its end goes back into the earth
             F.limb(m, P, np.linspace(r, r*.22, len(P)), W, "beam0", 6 if r > .03 else 5, col*k, tip=False)
         return P
-    for _ in range(n):
+    import den_rich as R_
+    R_.roots_of(R_.more(m), c, max(3, round(n*.55)), seed, .62+.05*min(c.R, 5))
+    for _ in range(max(3, n//2)):
         a, v = g.uniform(0, TAU), L*(1-g.uniform(.12, .42))
         r, k, ln = g.uniform(.030, .062), g.uniform(.75, 1.05), g.uniform(*long)*1.25
         P = crawl(a*c.R, v, ln, r, k, 0)
@@ -428,12 +474,23 @@ def hearth(m, at, r=.62, hood=None, seed=0):
     prof = [(r*.02, .03), (r*.62, .025), (r*.70, .10), (r*.74, .24), (r*.88, .27), (r*1.02, .22), (r*1.10, .0)]
     m.lathe(EARTH, at, prof, 18, np.array([.16, .22, .3, .75, .95, .9, .6]), wraps=1)
     g = np.random.default_rng(seed)
-    for i in range(11):
-        a = i*TAU/11+g.normal(0, .06)
-        cliff_stone(m, at+out(a)*r*.93+[0, 0, .15], .10*g.uniform(.8, 1.3), seed+i)
-    for i in range(5):                                      # what is left of the last logs
-        a = i*TAU/5+.4
-        F.limb(m, [at+out(a)*r*.60+[0, 0, .06], at+out(a+.3)*.05+[0, 0, .17]], [.045, .035], W, "beam1", 6, (.22, .19, .17))
+    from den_green import boulder
+    import den_rich as R_
+    for ring, (q, z, k) in enumerate(((1.0, .10, .125), (.90, .245, .080))):      # river stones as they came, bedded in the clay and sooted on the side of the fire
+        a = g.uniform(0, 1)
+        end = a+TAU
+        while a < end-.12:
+            b = k*g.uniform(.75, 1.35)
+            if ring == 0 or g.random() < .72:
+                boulder(m, at+out(a)*r*(q+g.normal(0, .02))+[0, 0, z], b, seed*50+int(a*30)+ring*400, .74, np.array([.80, .78, .74])*g.uniform(.55, 1.05), .12)
+            a += b*1.75/(r*q)
+    for i in range(6):                                      # what is left of the last logs, their ends in the ring's middle
+        a = i*TAU/6+.4+g.normal(0, .15)
+        l = g.uniform(.45, .70)
+        R_.log(m, [at+out(a)*r*l+[0, 0, .07], at+out(a+.1)*r*l*.5+[0, 0, .13], at+out(a+.3)*.05+[0, 0, .19+.02*i]], [.052, .046, .034], W, "beam0", seed+i, np.array([.55, .24, .12]), 7, 1)
+    for i in range(26):                                     # charcoal, and ash round it
+        a, q = g.uniform(0, TAU), r*.62*math.sqrt(g.random())
+        boulder(m, at+out(a)*q+[0, 0, .055], g.uniform(.016, .040), seed+i, .8, (.16, .14, .13) if i % 3 else (.62, .58, .54), 0.)
     if hood:
         z = 2.12
         P = [(r*1.22, z), (r*1.26, z+.07), (r*1.02, z+.30), (r*.62, z+.62), (.24, z+1.0), (.20, max(z+1.05, hood+.1))]
@@ -461,15 +518,18 @@ def nest(m, at, a=0., long=1.15, wide=.95, seed=0, pillow=True):
     e = lambda k, kk: [d*long/2*k*math.cos(q)*(1+.05*math.cos(q))+s*wide/2*kk*math.sin(q) for q in A]
     rows = [(1.0, 1.0, .10, .85), (1.03, 1.04, .22, 1.), (1.16, 1.20, .235, 1.05), (1.24, 1.30, .14, .95), (1.27, 1.34, -.02, .6)]
     G = np.array([[at+p+[0, 0, z] for p in e(k, kk)] for k, kk, z, _ in rows])
-    m.grid(LIME, G, np.stack(np.broadcast_arrays(np.linspace(0, 1, 19)[None], np.arange(5)[:, None]*.05), -1), np.array([r[3] for r in rows])[:, None, None]*np.ones(G.shape)*(.86, .80, .72), True, back=True)
+    G = G+F.noise3(G, seed+9, .45, 2)[..., None]*[.016, .016, .010]
+    m.grid(EARTH, G, np.stack(np.broadcast_arrays(np.linspace(0, 1, 19)[None], np.arange(5)[:, None]*.05), -1), np.array([r[3] for r in rows])[:, None, None]*np.ones(G.shape)*(.86, .80, .72)*(1+.10*F.noise3(G, seed+3, .5, 2))[..., None], True, back=True)
     if not pillow:                                          # reed strewn under the pallet
         cover.mat_over(m, [at+d*x*long*.40+s*y*wide*.36+[0, 0, .015] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], S, fringe=.2, hem=False, thick=.012, seed=seed)
     if pillow and long < 1.6:                               # withies woven round stakes on the kerb, so that no child rolls out
-        for j, z in enumerate((.26, .305, .35)):
-            F.limb(m, [at+p*(1+.012*math.sin(i*math.pi+j*math.pi))+[0, 0, z+.012*math.sin(i*2.1+j+seed)] for i, p in enumerate(e(1.10, 1.13))], .021, W, "beam1", 5, np.array([.95, .80, .60])*(1-.08*j), tip=False)
+        import den_rich as R_
+        R_.scatter(m, at+[0, 0, .185], min(long, wide)*.40, 34, seed, "straw")
+        for j, z in enumerate((.25, .285, .32, .355, .39)):
+            F.limb(m, [at+p*(1+.012*math.sin(i*math.pi+j*math.pi))+[0, 0, z+.012*math.sin(i*2.1+j+seed)] for i, p in enumerate(e(1.10, 1.13))], .021, W, "beam1", 5, np.array([.95, .80, .60])*(1.02-.10*(j*3 % 5)), tip=False)
         for i in range(0, 18, 2):
             p = at+e(1.10, 1.13)[i]
-            F.limb(m, [p+[0, 0, .18], p+[0, 0, .40+.02*math.sin(i)]], [.017, .012], W, "beam1", 5, (1., .86, .66))
+            F.limb(m, [p+[0, 0, .18], p+[0, 0, .455+.03*math.sin(i*2.)]], [.017, .012], W, "beam1", 5, (1., .86, .66))
     if pillow:
         K = np.linspace(-1, 1, 5)
         G = np.array([[at+d*x*long*.46+s*y*wide*.46*math.sqrt(max(0, 1.03-x*x*.75))+[0, 0, .13+.05*(1-x*x)*(1-y*y)+.012*g.normal()] for y in K] for x in np.linspace(-1, 1, 6)])

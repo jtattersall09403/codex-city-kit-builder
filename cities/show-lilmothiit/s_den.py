@@ -6,6 +6,7 @@ import numpy as np
 import den_fit as K
 import den_green as E_
 import den_form as F
+import den_rich as R_
 import den_room as M_
 import den_turf as T
 import land
@@ -398,7 +399,7 @@ def warren():
     st(kits, (2.55, "small wide basket", "feathers"), (3.55, "small lidded basket", "carved foxes"), (4.05-.12, "small wide basket", "nuts"), who="free")
     R.people = [dict(who=WHO, at="table", side="left", does="draws the den by lamplight")]
     R.gives = dict(who=WHO, before="a way behind the hearth", use="dungeon", open="by day", lock="none", gives=[dict(kind="treasure", what="the kits' hidden box", new=False, at=["kit-chest"]), dict(kind="treasure", what="the digger's chest", new=False, at=["chest"])], why="a player who asks why a wall has roots on one side alone finds the kits' room")
-    R.view("at the hearth", (1.75, -2.75, 1.62), (-.9, 1.6, 1.28), 17)
+    R.view("at the hearth", (1.75, -2.95, 1.62), (-.9, 1.6, 1.55), 14.5)
     R.view("from the door", (-.95, -7.4, 1.95), (-.1, 0, 1.0), 24)
     R.view("sleeping-holes", sleep.at+[-1.9, -1.2, 1.6], sleep.at+[2.4, .7, 1.05], 20)
     R.view("the stores", store.at+[1.6, -1.2, 1.6], store.at+[-.4, 1.8, .95], 20)

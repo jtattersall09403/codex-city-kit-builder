@@ -133,7 +133,20 @@ def fence(m, line, h=.85, lift=None, seed=0, stakes=1.1, lean=0.):
         F.limb(m, [(*x, z-.3), (x[0]+g.normal(0, .03), x[1]+g.normal(0, .03), z+h*g.uniform(1.05, 1.28))], [.052, .040], W, "beam0", 6, .95)
     for i, (a, b) in enumerate(zip(X, X[1:])):
         z = min(Z[i], Z[i+1])
-        cover.wattle(m, tuple(a), tuple(b), z-.05, max(Z[i], Z[i+1])+h*g.uniform(.82, .98), S, W, gap=.37, seed=seed+i, col=(.80, .72, .60), ragged=.12, broken=.04)
+        k = 3                                               # withies as thick as a thumb, each behind one stake and before the next, some of them broken off, brushwood packed low
+        L = np.array([a+(b-a)*t for t in np.linspace(0, 1, 2*k+1)])
+        G = np.interp(np.linspace(0, 1, 2*k+1), [0, 1], [Z[i], Z[i+1]])
+        w = np.array([-(b-a)[1], (b-a)[0]])/max(.01, np.hypot(*(b-a)))
+        for j in range(1, k):
+            q = L[2*j]
+            F.limb(m, [(*q, G[2*j]-.15), (*(q+w*g.normal(0, .02)), G[2*j]+h*g.uniform(.95, 1.22))], [.024, .015], W, "beam1", 5, np.array([1., .88, .72])*g.uniform(.7, 1.))
+        y, top = .02, h*g.uniform(.84, .98)
+        while y < top:
+            r = g.uniform(.016, .026)
+            e = slice(0, None) if g.random() > .22 else (slice(0, int(g.integers(3, 6))) if g.random() < .5 else slice(int(g.integers(1, 4)), None))
+            P = np.array([[*(q+w*.030*math.cos(math.pi*n/2+(int(y/.034) % 2)*math.pi)), z_+y+.012*math.sin(n*1.3+y*40)] for n, (q, z_) in enumerate(zip(L, G))])[e]
+            F.limb(m, P, r*np.linspace(1.1, .75, len(P)), W, "beam1", 3, np.array([.98, .82, .64])*g.uniform(.55, 1.1), tip=False)
+            y += r*1.95
         c = (a+b)/2
         d = b-a
         m.solid((*c, z+h/2), (float(np.hypot(*d))+.05, .10, h), math.atan2(d[1], d[0]))

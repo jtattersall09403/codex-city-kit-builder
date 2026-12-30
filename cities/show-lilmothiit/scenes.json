@@ -110,15 +110,15 @@
      "room": "Warren",
      "eye": [
       1.75,
-      -2.75,
+      -2.95,
       1.62
      ],
      "look": [
       -0.9,
       1.6,
-      1.28
+      1.55
      ],
-     "lens": 17
+     "lens": 14.5
     },
     {
      "name": "from the door",
@@ -325,16 +325,16 @@
      "name": "from the ramp's head",
      "room": "KiteHall",
      "eye": [
-      0.2,
+      1.5,
       -6.9,
       8.62
      ],
      "look": [
-      -2.9,
+      -2.2,
       2.0,
-      4.9
+      6.1
      ],
-     "lens": 16
+     "lens": 12
     },
     {
      "name": "from the water",
@@ -481,30 +481,30 @@
     {
      "name": "from the beach",
      "eye": [
-      441.5,
-      -10.6,
-      2.89
+      440.6,
+      -7.6,
+      2.91
      ],
      "look": [
-      424.0,
-      0.0,
-      1.5
+      425.0,
+      -0.6,
+      1.9
      ],
-     "lens": 22
+     "lens": 26
     },
     {
      "name": "the broken pit",
      "eye": [
-      432.6,
-      -7.4,
-      2.91
+      431.2,
+      -8.2,
+      2.89
      ],
      "look": [
-      435.2,
+      435.0,
       -0.3,
-      2.0
+      1.7
      ],
-     "lens": 20
+     "lens": 24
     },
     {
      "name": "the sunken domes",
@@ -582,16 +582,16 @@
      "name": "the great pit",
      "room": "ShellPits",
      "eye": [
-      23.0,
-      0.4,
+      22.85,
+      0.3,
       0.82
      ],
      "look": [
       28.2,
-      2.8,
-      0.4
+      2.7,
+      1.25
      ],
-     "lens": 16
+     "lens": 13
     },
     {
      "name": "the last pit",
@@ -931,16 +931,16 @@
     {
      "name": "the bone hill",
      "eye": [
-      212.6,
-      200.6,
-      3.65
+      214.6,
+      196.4,
+      3.76
      ],
      "look": [
-      223.2,
-      213.2,
-      3.3
+      222.6,
+      210.0,
+      2.9
      ],
-     "lens": 19
+     "lens": 20
     },
     {
      "name": "among the plates",
@@ -1018,16 +1018,16 @@
      "name": "the coast on the wall",
      "room": "MouldHalls",
      "eye": [
-      -5.4,
-      12.5,
+      -2.9,
+      11.9,
       1.7
      ],
      "look": [
-      -6.75,
-      18.4,
-      1.95
+      -7.1,
+      18.0,
+      1.75
      ],
-     "lens": 18
+     "lens": 15
     },
     {
      "name": "under the backbone",
@@ -1040,9 +1040,9 @@
      "look": [
       16.24,
       17.76,
-      2.5
+      2.7
      ],
-     "lens": 19
+     "lens": 15
     },
     {
      "name": "the dry room",

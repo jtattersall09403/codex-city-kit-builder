@@ -43,7 +43,7 @@ L = form.Look
 form.SKINS.update(
     earth=L(EARTH, FLOOR, tint=(1., 1., 1.)),
     lime=L(LIME, FLOOR, tint=(.97, .88, 1.), rough=.03, soot=.30, foot=.72, back=EARTH),
-    shell=L(SHELL, SCREE, 3., 2.6, rough=.045, bands=True, soot=.15, foot=.62, ftint=(.66, .60, .52)),
+    shell=L(SHELL, FLOOR, 3., 4., rough=.045, bands=True, soot=.15, foot=.62, ftint=(.52, .62, .76)),
     mould=L(MOULD, FLOOR, 5.8, rough=.07, soot=.1, foot=.7, ftint=(.5, .55, .5), back=EARTH),
     stone=L(STONE, FLAG, rough=.012, bands=True, soot=.35, foot=.6),
     bone=L(EARTH, FLOOR, rough=.05, tint=(.78, .80, .74), ftint=(.7, .72, .66)))
