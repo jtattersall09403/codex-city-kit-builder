@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 22:15 UTC
+## Current sitting, 30 December 2026, after 22:27 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The old walkthrough on export/show-velothi at ba5ac712 predates the higher bar and the new work. Main is merged through 9f7c1273. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The previous export ba5ac712 predates the higher bar. Main is merged through 9f7c1273. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -13,7 +13,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FirstTomb | 81 | 80.00 | 11 | short | B2 · The wall lacks the broken trails of salt and moss that trace water down several courses in the study. |
 | SecondTomb | 87 | 85.17 | 12 | short | C4 · A smooth ridge with one pointed mound replaces the raised footing. Fine deposits crossing the masonry joints are missing. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
-| ash-street | 87 | 87.08 | 12 | short | C3 · Repeated wedge shapes have sheer streaked sides. Smooth ash stops sharply at the stones with little dust on top or grit banked around their bases. |
+| ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
 | AshWalk | 82 | 82.82 | 11 | short | C2 · Only part of the case is visible and it sits isolated from any sacks or loose finds. |
 | Founders | 90 | 91.33 | 12 | short | C1 · The textile lies flat under the rear case. Bare paving around the nearer case lacks the study’s pooled folds and scattered small objects. Closed lids and preview geometry are exempt. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
@@ -108,14 +108,8 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint after the flooded hall, 22:15 UTC
+## Review copy, 22:31 UTC
 
-Three pass. The last full five-scene build measured 542 models, 112 far models, 34 texture files and 133,438,005 bytes. The heaviest view and 25 squares have 249,161 triangles, 13 joined draws, 12 sheets and three lights. All 119 tests passed. The walk printed its warning about subtracting non-finite distances and found zero faults at 5,995 outdoor samples and in all rooms. Handover still fails for the fourteen short readings.
+All five exteriors and twelve rooms were rebuilt together, including the Dralas changes. This copy is for the owner's review while fourteen studies remain short. HighHome, HarnessHall and BarredHall pass. The most recent Dralas reading found persistent wedges in the rubble and light lost on the bowl. The farm and silk courts still have the largest deficits.
 
-BarredHall is equal from the eight sea views, the hall approach and all seven shoal cameras. The sagging lip and streaks are cut into the inner stone. The jagged end of the aperture now looks into rock and the mineral colonies curl under the shelf. After the trial draw the hanging tips gained tiny end caps and an unrolled mapping. The full draft includes these.
-
-Return to the Dralas approach. The last exterior score predates the change of the four pale ropes back onto the common timber sheet. Draw again before the next cure. Watch the sharp wedges at the foot of the ash fall, the dark upper roots and the separate family heaps on the lip. Do not repeat the west-facing doorway experiment. Keep the east entry. No revised export until the other studies pass.
-
-## Checkpoint requested at 22:23 UTC
-
-The current Ash Street source and cities/show-velothi/progress/pairs/ash-street.jpg are ahead of the five-scene draft above. The right half shows the new isolated build. Its detail cameras are still drawing. The scores in the table remain the last independent readings. The 119 tests and cost numbers above describe the previous full build. Reread this exterior, rebuild all five from source and repeat the checks. The old export is unchanged.
+There are 544 models, 110 far models and 34 texture files. The busiest 25 squares have 247,113 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,203 triangles. All 119 tests pass. Every room and 5,940 outside samples returned zero walk faults. The shared walk printed its runtime warning about subtracting non-finite distances. Only the fourteen short readings block the handover check. Match this commit with made_at in the separate export manifest before opening the review copy.

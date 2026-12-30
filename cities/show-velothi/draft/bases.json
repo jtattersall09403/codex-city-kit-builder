@@ -3111,12 +3111,12 @@
   "model": "Argonia\\Velothi\\ARGVsSplitRoot.nif",
   "sig": "STAT",
   "obnd": [
-   42,
-   -122,
-   -48,
-   545,
-   115,
-   446
+   46,
+   -120,
+   34,
+   517,
+   97,
+   443
   ]
  },
  "ARGVsSplitMantle": {
@@ -3135,24 +3135,24 @@
   "model": "Argonia\\Velothi\\ARGVsRootCurtain.nif",
   "sig": "STAT",
   "obnd": [
-   191,
-   -347,
-   -80,
-   555,
-   59,
-   405
+   240,
+   -325,
+   -38,
+   560,
+   29,
+   390
   ]
  },
  "ARGVsRootFork": {
   "model": "Argonia\\Velothi\\ARGVsRootFork.nif",
   "sig": "STAT",
   "obnd": [
-   410,
-   -70,
-   -302,
-   613,
-   48,
-   286
+   372,
+   -6,
+   -261,
+   572,
+   64,
+   337
   ]
  },
  "ARGVsRootWedges": {
@@ -3160,11 +3160,11 @@
   "sig": "STAT",
   "obnd": [
    324,
-   -146,
-   35,
-   568,
-   127,
-   337
+   -119,
+   48,
+   546,
+   113,
+   336
   ]
  },
  "ARGVsRootBreak": {
@@ -3172,11 +3172,11 @@
   "sig": "STAT",
   "obnd": [
    309,
-   -115,
-   115,
-   535,
-   112,
-   381
+   -120,
+   119,
+   542,
+   118,
+   378
   ]
  },
  "ARGVsAshCinders": {
@@ -3184,11 +3184,11 @@
   "sig": "STAT",
   "obnd": [
    -56,
-   -46,
-   21,
+   -45,
+   22,
    109,
    53,
-   449
+   448
   ]
  },
  "ARGVsAshThroat": {
@@ -3467,6 +3467,18 @@
    54
   ]
  },
+ "ARGVsWhitecaps": {
+  "model": "Argonia\\Velothi\\ARGVsWhitecaps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -13,
+   3,
+   82,
+   7,
+   62
+  ]
+ },
  "ARGVsFresh": {
   "model": "Argonia\\Velothi\\ARGVsFresh.nif",
   "sig": "STAT",
@@ -3491,13 +3503,25 @@
    96
   ]
  },
+ "ARGVsSillFern": {
+  "model": "Argonia\\Velothi\\ARGVsSillFern.nif",
+  "sig": "STAT",
+  "obnd": [
+   -125,
+   -59,
+   24,
+   125,
+   -34,
+   55
+  ]
+ },
  "ARGVsFreshSilk": {
   "model": "Argonia\\Velothi\\ARGVsFreshSilk.nif",
   "sig": "STAT",
   "obnd": [
    -57,
-   -28,
-   -165,
+   -35,
+   -155,
    57,
    26,
    7
@@ -3531,12 +3555,12 @@
   "model": "Argonia\\Velothi\\ARGVsFallenChips.nif",
   "sig": "STAT",
   "obnd": [
-   532,
+   550,
    -237,
-   -2,
-   1024,
-   173,
-   52
+   -1,
+   1027,
+   170,
+   53
   ]
  },
  "ARGVsFallenApron": {
@@ -3675,12 +3699,12 @@
   "model": "Argonia\\Velothi\\ARGVsBankFork0.nif",
   "sig": "STAT",
   "obnd": [
-   317,
-   -126,
+   315,
+   -158,
    21,
    478,
-   26,
-   159
+   27,
+   161
   ]
  },
  "ARGVsBankTangle0": {
@@ -3819,12 +3843,12 @@
   "model": "Argonia\\Velothi\\ARGVsBankFork1.nif",
   "sig": "STAT",
   "obnd": [
-   20,
-   -102,
+   17,
+   -143,
    21,
-   180,
-   26,
-   159
+   182,
+   28,
+   161
   ]
  },
  "ARGVsBankTangle1": {

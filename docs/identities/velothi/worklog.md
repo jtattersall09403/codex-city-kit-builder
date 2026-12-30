@@ -347,3 +347,9 @@ The narrow picture showed two courses of intact wall beyond the breach. The insi
 ### 30 December, 22:23 UTC, requested progress view
 
 Pushed the current source and Dralas comparison as requested while the detail cameras draw. The close crop showed many upright triangular wedges against the ash. Replaced them with low irregular fans, left the coarser chips on the shallow planes, and opened the split by thinning the roots. The five upper roots now take 11,072 fewer triangles. Spent part of that on the wave scrolls, low hair roots and wet sill plants. The pilgrim silk hangs from two different levels. Adjusted the approach camera to show the door and offerings larger in the frame.
+
+### 30 December, 22:27 UTC, owner's review copy
+
+The owner asked to get all the kit and scenes into review and to finish this sitting at the available allowance whatever the scores. Use the current independent scores and mark the export for review. Never record an equal for a short reading. At 22:27 UTC the reported usage was 31 percentage points over about 556 elapsed minutes, with 17 left. At that rate the estimate is 3.35 points per hour. The live allowance is not exposed. Reserve five points for variation and final delivery. No scheduled checks.
+
+The nineteenth exterior reading of Dralas gives 86 whole and 87.08 in the squares. The upper break is more open. The lowest score remains the gravel in the grey bank. Extra detail alone has not solved it.

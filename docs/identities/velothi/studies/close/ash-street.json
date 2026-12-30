@@ -2,34 +2,34 @@
  "leave": "Keep the mound green and one bronze leaf at the east door. The low pools belong below the hill. The offering fruit, basket, beakers, boxes and sacks are measured held stand-ins. Judge what is where, leave the plain proxy surfaces out. The flame comes from the game under docs/fire-kit.md. Judge the made bronze bowl and how the fire sits in it. The explorer supplies the flame shape.",
  "study_sha": "312f7460b450dae990ed419c202f6f9ee17681aba625c650d3113bb5f0e21e27",
  "renders": [
-  "gift88ash-street-1.jpg",
-  "gift88ash-street-2.jpg",
-  "gift88ash-street-3.jpg",
-  "gift88ash-street-4.jpg",
-  "gift88ash-street-5.jpg",
-  "gift88ash-street-6.jpg",
-  "gift88ash-street-7.jpg",
-  "gift88ash-street-8.jpg",
-  "copper88ash-street-1.jpg",
-  "copper88ash-street-2.jpg",
-  "copper88ash-street-3.jpg"
+  "gift91ash-street-1.jpg",
+  "gift91ash-street-2.jpg",
+  "gift91ash-street-3.jpg",
+  "gift91ash-street-4.jpg",
+  "gift91ash-street-5.jpg",
+  "gift91ash-street-6.jpg",
+  "gift91ash-street-7.jpg",
+  "gift91ash-street-8.jpg",
+  "copper91ash-street-1.jpg",
+  "copper91ash-street-2.jpg",
+  "copper91ash-street-3.jpg"
  ],
  "renders_sha": [
-  "aeca7bf5b9437c6f0411a023616186abd3515b17385919ffde0a3013bf936664",
-  "1e3d73caa0c83ac82ae821a0074a2fa22f6a805f1bee6c233b3c95ccb42cc9c3",
-  "9ec40416a6ebe206f2965062d2fbe2ee58c378cae59154ab6c03d93d45e450fb",
-  "8328d7ade439b070ba001f98028df826b71f4f5edc41c36f0883892d49a8ce71",
-  "a7a68ae5fd35cdd4c819c984fa7533a7de570dba4113459d34db0a96ccaeb843",
-  "5f672daa0c1790e38c7155bcc66157ae49e6081c6edfb679b5bea61ce773adf9",
-  "6166dc4f45cce543b4fbcf6207f565ff3736d9fc4356ae96ce842fabbff7e89a",
-  "44ef011d2a336a580b02fbd9b269e8bc59856b2fded9a1fd90722e542516b4e5",
-  "3eb7d68bbc309845c8fe129bc5ab184f466bfea775b28b130d2425d349e5df52",
-  "7ce4bca4b8142fe3b30726e9cd12511f16046fff8e70f0e105acdeb942b6ca10",
-  "cc49be8f07b084316e09aa0b3bd7866ba94e106846889b7657c875305b0bdd68"
+  "841cce721969bbcc95e458e618a6f0180218f4d37b5c3c11d7315e26129e6da7",
+  "44383ef8ce87a09356d799c9b86b85a1209fc9bf9215d1bfb4506105c2929b94",
+  "7cf4e17d27752c8e7d491c9dda231653720ffa7b759a26f07244f6f90952fec7",
+  "433401ab01d66e422e82d791b3f534f21d143e64a22e54158aaede22d87c6703",
+  "1c53bcc08fa97d51096dcf1a64d7c0c31d412690912279876e407a1c6b9b5063",
+  "97e58fc05c76493f4108b6e1448264b8e65b9c87723133126861f6a5a0ce35d0",
+  "be938ae664852c377897c66691ad6d5bc6c7aab247f09bed3124dfc1c4574c0f",
+  "d579784718c87324f2e79438e8460d52174e2ab99fd2cca63e20f1758a7c6bd2",
+  "625b354d8d285fd0746ea072b221d88b55cdeff0ad526a9ab33323535e124e65",
+  "a7f1931f5ef849565ebdae766a14055f1026372aeffc7058695c1aea195d4fe5",
+  "92dc77f572fef55aa7fae1cc8dd476856d916cce320117d5452e8712de2b5578"
  ],
  "whole": {
-  "score": 87,
-  "says": "At street distance the dark crown hides the root forks. The pale stripe of ash ends in a hard pile, while the ship and low offerings lose detail in shadow."
+  "score": 86,
+  "says": "At street distance the dark crown obscures the root forks. The ash reads as a continuous raised strip above the rubble, and the ship and bronze door fittings lose definition in shadow."
  },
  "squares": [
   {
@@ -42,9 +42,9 @@
     5.1
    ],
    "render": 4,
-   "there": "A suspended red cage lights a deep carved opening between stone ribs and trailing plants.",
-   "says": "The cut border, layered vault and individual chain links give the opening at least as much depth as the study.",
-   "score": 98
+   "there": "A chained lantern casts light over recessed blocks inside a braided arch on the curved shoulder.",
+   "says": "Carved edging, cage and stepped masonry give the recess depth equal to the study.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -56,9 +56,9 @@
     7
    ],
    "render": 3,
-   "there": "A faceted lamp hangs from large links inside an incised arch with a thick projecting sill.",
-   "says": "The metal lattice and vaulted courses add detail comparable to the study’s chipped surround.",
-   "score": 97
+   "there": "Faceted red glass hangs in a metal cage under a carved vault with a projecting sill.",
+   "says": "The interwoven carving, individual chain links and deep reveals match the richness of the study.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -70,9 +70,9 @@
     8.6
    ],
    "render": 5,
-   "there": "A pale root crosses reddish branches above two short stacks of projecting stone.",
-   "says": "The thick limbs hide the split. Smaller roots end abruptly at the blocks and little loose stone or growth fills the joints.",
-   "score": 82
+   "there": "A thick fork passes through displaced slabs with short offshoots and small leaf clusters.",
+   "says": "The fork fills the split. Few fine roots or chips bridge the gaps, and the bright leaves lack stems where they meet the stone.",
+   "score": 81
   },
   {
    "square": "A4",
@@ -84,9 +84,9 @@
     4
    ],
    "render": 1,
-   "there": "An inset red lantern and patterned arch stand above a dark sill on the curved wall.",
-   "says": "The straight underside of the sill shows little wear or growth where it meets the courses.",
-   "score": 93
+   "there": "Carved arch and red cage on a broad sill stand above patches of greenery on the curved flank.",
+   "says": "The sill has a long clean lower edge with little weathering or trailing growth.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -98,9 +98,9 @@
     6.6
    ],
    "render": 6,
-   "there": "Red blooms and thin hanging stems spill over dark blockwork in dense green patches.",
-   "says": "The foliage ends in straight shelves with few individual leaves and rootlets breaking up the bare wall below.",
-   "score": 88
+   "there": "Red flowers rise above mats of small leaves with thin vines trailing down the blockwork.",
+   "says": "The mats end in straight shelves. Few distinct leaves or branching roots overlap the wall below.",
+   "score": 87
   },
   {
    "square": "B2",
@@ -112,9 +112,9 @@
     8
    ],
    "render": 9,
-   "there": "A deep bronze hull with three curved sails rises above intertwined strips.",
-   "says": "The wave strips keep a uniform width and sharp bends. Broad smooth bronze edges have little of the study’s pitting and streaked patina.",
-   "score": 87
+   "there": "Three curved sails, fine rigging, hull ribs and rings project above crossed wave strips.",
+   "says": "The wave crests turn in identical loops. The bright raised bands lack the fine wear and mottled patina of the sails.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -126,9 +126,9 @@
     7
    ],
    "render": 2,
-   "there": "A steep ash face studded with fragments borders the carved arch. A looped bronze rim surrounds the fire.",
-   "says": "Small chips cling to nearly vertical ash with little powder banked on the ledges below. The rim relief fades into shadow beneath the fire.",
-   "score": 80
+   "there": "A pale channel studded with blocks descends beside the patterned vault and a fire nested in a bronze bowl with curled braces.",
+   "says": "Chips sit against a nearly vertical smooth sheet of ash. Little powder catches on the projecting blocks. The bowl relief loses definition beneath the rim.",
+   "score": 79
   },
   {
    "square": "B4",
@@ -140,23 +140,23 @@
     7.4
    ],
    "render": 2,
-   "there": "Red patterned fabric hangs in several torn strips from a curved support.",
-   "says": "The fabric has few gathered folds at the ties. Straight tears leave the bright pattern almost undisturbed down each strip.",
-   "score": 84
+   "there": "Red patterned cloth hangs from a crossbar with a scalloped fold and several long torn strips.",
+   "says": "Few folds gather at the ties. The pattern stays bright and regular right up to the torn edges.",
+   "score": 86
   },
   {
    "square": "C1",
    "shows": "Wet crossing roots, waxy leaves and a fallen block amid shoots.",
    "ours": [
-    5.4,
     3.7,
-    10,
-    10
+    3.7,
+    7.2,
+    9.9
    ],
-   "render": 8,
-   "there": "Slender crossing roots and leafy stems reach over a fractured block.",
-   "says": "Long parallel roots have little taper or branching where they cross the block. Flat leaves sit well clear of the bare stone.",
-   "score": 83
+   "render": 6,
+   "there": "A thick root rises between tilted blocks with fine strands spread over the paving and low growth.",
+   "says": "Thin roots project straight from the block faces with little branching or contact with the paving. The leaves lie flat along the stone.",
+   "score": 84
   },
   {
    "square": "C2",
@@ -168,9 +168,9 @@
     10
    ],
    "render": 2,
-   "there": "A ring pull and riveted radial straps fill the engraved arch above rectangular paving.",
-   "says": "The bronze straps show little edge wear. Sparse leaf litter leaves the straight paving joints exposed.",
-   "score": 90
+   "there": "A studded web of bronze straps and a ring pull sit within an engraved surround above flagstones and fallen leaves.",
+   "says": "The straps show little edge wear. Sparse litter leaves long straight paving joints exposed.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -182,24 +182,24 @@
     10
    ],
    "render": 11,
-   "there": "Mossy blocks and pale pointed fragments rise from a fan of fine grey ash.",
-   "says": "Repeated wedge shapes have sheer streaked sides. Smooth ash stops sharply at the stones with little dust on top or grit banked around their bases.",
-   "score": 78
+   "there": "Large tipped blocks and scattered smaller wedges protrude from a fan of pale ash beside the threshold.",
+   "says": "Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges.",
+   "score": 77
   },
   {
    "square": "C4",
    "shows": "Moss creeps down the offering sill under the fruit and torn fabric.",
    "ours": [
-    1.7,
-    5,
-    8.7,
+    2.2,
+    5.6,
+    7.6,
     10
    ],
-   "render": 10,
-   "there": "Fruit surrounds the bowl on stepped ledges above a chipped and carved stone band.",
-   "says": "The offerings sit mostly in a single layer with several bare dishes. Very little moss trails from the broken edge or takes hold in its cracks.",
+   "render": 7,
+   "there": "Loose offerings and a central stack sit above a carved ledge with round moss clumps and pendant shoots.",
+   "says": "Most offerings sit one deep with wide gaps between them. Isolated moss clumps leave the cracks and broken lip bare.",
    "score": 85
   }
  ],
- "whole_sha": "06ea6ffa90c451af1e9cb1011fc1c5b223ee3436ec4c92f07c1e60456e848db0"
+ "whole_sha": "0828dd66d54ff3f9aa98c33407ca25540ffe51a13ce578ab623e3813c1b271c2"
 }

@@ -39,7 +39,7 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 
 ### Carving, salt and the way down
 
-* `vs_mound.crossing(w)` gives the pilot's ship for a shrine, lintel or altar, seen from negative Y. Seat the origin .055w behind the face and allow .36w above the bottom. `plinth()` puts a pair under the founders' table. `tide_ring(r,n)` sets out its processional inlay.
+* `vs_mound.crossing(w)` gives the pilot's ship for a shrine, lintel or altar, seen from negative Y. Seat the origin .055w behind the face and allow .38w above the bottom. For the larger Dralas lintel add `vs_mound.whitecaps(w)` on the same origin and rotation. Its arch and spray need 1.12w of width and .42w above the bottom. `plinth()` puts a pair under the founders' table. `tide_ring(r,n)` sets out its processional inlay.
 * `vs_mound.drum(r,base,h)` follows the six courses of a breached `vs_tomb.shell` opening east. Plant the ledges with `vs_green.fringe`. Put a cage in each `light_house()` with its hook at 1.82 m, .22 m into the hood.
 * `vs_relief.stele(w,h,seed)` and `crest(w)` are carved fittings for the captain's household. `vs_relief.frame` follows an existing outline in face metres. Use the open bottom on a door.
 * `vs_tide.bay`, `grate` and `pendant` belong to the sea graves. The large lidded shrines are secured to the ledges. Small burial gifts still need goods rows. The stair and home can borrow the pendant where the cage has room to swing.
@@ -82,3 +82,11 @@ QUICK=1 SIZE=2560x1440 python cities/show-velothi/look.py work/drawings street H
 ```
 
 The view group comes from `cities/show-velothi/review.json`. Omit both optional switches to draw just the room's own views. The explorer supplies its measured stand-ins in memory. They stay out of the kit. Check the approach, distant plants, sky and water in the explorer.
+
+
+### Reusing the wet and dry returns
+
+* In a three-metre run of the flooded hall, put `vs_tide.underside(seed,w)` at the origin of `vs_tide.bay(w)`. It grows over both shelf undersides. Change the seed from bay to bay. The two pieces share no collision. Keep the bay's collision when the deposits are omitted.
+* For a broken spring at the east end, set `split=True` in that bay and add `vs_tide.broken_spring(w,seed)` at its origin. The fluted support on the far joint belongs to the **next** bay. Set `broken_pier=True` there. The second bay may itself be split. The causeway tomb uses two adjacent breaks followed by one sound vault with a damaged pier.
+* Use `vs_pilgrim.sill()` inside the 3.5 m offering recess. Plant `garland()` and `lip()` at the same origin. Keep the top plane at .82 m and the two side heaps at least .5 m from the centre of the fire pan. The fruit, cakes and drinking vessels belong to the visitors group in Mound.
+* The apron of the ash slope has three loose layers. Give `vs_mound.apron`, `talus` and `dust` the same height function in metres and the same origin. Lay the drift itself 12 mm higher. Keep the lower ends of the stones below the paving and the nearer walk clear.

@@ -287,7 +287,12 @@
   ],
   "reach": 7.3,
   "strength": 1.0,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   269.0,
+   17684.2,
+   558.6
+  ]
  },
  {
   "id": "velothi/ash-street/crown-1",
@@ -346,7 +351,12 @@
   ],
   "reach": 7.3,
   "strength": 1.0,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   269.0,
+   18715.8,
+   558.6
+  ]
  },
  {
   "id": "velothi/ash-street/blessing",
@@ -388,9 +398,9 @@
   "strength": 1.0,
   "shadow": false,
   "light_at": [
-   676.2,
-   18187.4,
-   274.4
+   649.6,
+   18218.9,
+   261.8
   ]
  },
  {
