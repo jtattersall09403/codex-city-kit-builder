@@ -1,0 +1,24 @@
+{"spots": [
+  {"id": "break-sledge-spot", "at": [-16.2, 22.2], "looks": "e", "size": [1.1, 2.1]},
+  {"id": "break-blocks-spot", "at": [-10.3, 21.9], "looks": "n", "size": [1.4, 1.2]},
+  {"id": "break-offcuts-spot", "at": [-13.15, 22.4], "looks": "n", "size": [1.9, 1.6]}
+ ],
+ "things": [
+  {"id": "labour-pallet", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bedroll"}, "user": "the debtor", "must": true, "serves": ["owing-work"], "why": "for whoever is working a debt off"},
+  {"id": "labour-jar", "piece": "murk jar", "role": "store", "put": {"against": "s", "along": 0.36, "in": "zone:A"}, "owner": "the debtor", "serves": ["owing-work"], "why": "the debtor's water"},
+  {"id": "break-offcuts", "piece": "offcuts", "role": "store", "put": {"fills": "break-offcuts-spot"}, "owner": "the quarry crews", "serves": ["owing-work"], "why": "what has been broken today"},
+  {"id": "break-blocks", "piece": "great block", "role": "store", "put": {"fills": "break-blocks-spot"}, "owner": "the quarry crews", "why": "what has not been broken yet"},
+  {"id": "break-sledge", "piece": "sledge", "role": "store", "put": {"fills": "break-sledge-spot"}, "owner": "the quarry crews", "why": "empty, for the next load"},
+  {"id": "crew-jar", "piece": "deep basket", "role": "store", "put": {"against": "QuarryHouse 1", "along": "left"}, "owner": "the quarry crews", "why": "water for the crews"},
+  {"id": "crew-basket", "piece": "lidded basket", "role": "store", "put": {"beside": "crew-jar", "to": "right", "gap": 0.1, "against": "QuarryHouse 1"}, "owner": "the quarry crews", "why": "their midday food"},
+  {"id": "crew-sack", "piece": "tied sack", "role": "store", "put": {"at": "crew-basket", "side": "right", "slide": 0, "gap": 0.06}, "owner": "the crew", "why": "sand"},
+  {"id": "crew-coil", "piece": "rope coil", "role": "store", "put": {"at": "break-sledge", "side": "right", "slide": 0.3, "gap": 0.1}, "owner": "the crew", "why": "the drag rope"},
+  {"id": "crew-floor", "role": "goods", "put": {"against": "n", "in": "zone:A", "along": 0.25}, "goods": "tools", "owner": "the crew", "amount": "few", "why": "a mallet, a chisel and an empty jug, left where they were dropped", "wide": 1.0}
+ ],
+ "people": [
+  {"who": "the debtor", "at": "labour-pallet", "side": "right", "does": "breaking stone at the block beside it", "when": "day"},
+  {"who": "a quarryman", "at": "built bench 1", "side": "front", "does": "resting", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "stone", "at": "labour-work", "why": "chips fly here"}
+ ]}

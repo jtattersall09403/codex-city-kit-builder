@@ -27,3 +27,8 @@ def test_doors_join_by_partner_both_ways():
     class C: doors = [dict(slot='a', partner='a/in', pos=[0, 0, 0], turn=0.)]; wrong = []
     W, R = pack.Space('world'), pack.Space('Hut'); R.extra.update(doors=[], title='The hut'); R.rec = dict(doors=[dict(slot='a/in', position=[0, 0, 0, 0], arrival=[0, 1, 0, 0])]); pack.join(C, W, {'Hut': R}, lambda p: list(p), lambda p, m=1.: True, dict(id='s', title='Outside'))
     assert W.extra['doors'][0]['to'] == 'Hut' and R.extra['doors'][0]['to'] == 'world' and W.extra['doors'][0]['arrive'][1] < 0 and not C.wrong
+
+
+def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
+    S = dict(centre=[0, 4], start=[1, 2, 3, 90], views=[dict(eye=[0, 0, 1], look=[0, 1, 1]), dict(room='R', eye=[0, 0, 1], look=[0, 1, 1])]); q = pack.moved(dict(S, at=[180, 0]))
+    assert q['centre'] == [180, 4] and q['start'] == [181, 2, 3, 90] and q['views'][0]['eye'] == [180, 0, 1] and q['views'][1]['eye'] == [0, 0, 1] and pack.moved(S) is S
