@@ -290,7 +290,7 @@ def page(kits, seen):
          '| b. Solved coverings | Thatch, reed walls, mats, wattle, boards, shingles, rope, moss and the rest of [solved materials](solved-materials.md): one call each | Call it first, for every surface. A covering laid by hand fails the check |',
          '| c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |',
          '| d. Family | Parts shared inside one family of kits | Only by the kits of that family |', '| e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |',
-         '| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree and every loose thing a player takes is held, never made |', '']
+         '| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |', '']
     for kind, title in KINDS.items():
         rows = [k for k in kits if k['kind'] == kind]
         if not rows:
