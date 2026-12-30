@@ -14,3 +14,31 @@ Merge main, then read again in `docs/identities/README.md` the sections named he
 1. **"What a player can take".** What lies loose and looks as if one could take it is an item laid by a `goods` row, never part of a model. Hung herbs, garlic, fish and game are harvested where they hang. Tools, rope and nets that hang may stay part of the room. New items are allowed now and then, with weight and value inside their kin's (`python tools/loose.py like WORD`); a new weapon only on purpose, working as a held one; no armour. Go once through what you have already modelled, put right what lies loose in it, and pass `python tools/loose.py check show-<lane>`.
 2. **"What the study is held against".** The explorer's light, haze, sky and water are not part of the bar and never a reason for `short`. Judge form, detail, depth, material, wear, growth and fullness. Take the verdicts again by that.
 3. **"Water, and anything that moves".** Build only what holds the water, and write each fall, pool or run as a row in `docs/identities/<lane>/water.json`. A lane of its own makes the water and its recipe.
+
+## 30 December, 17:00Z: not finished; what each picture is short of
+
+Read against its study, picture by picture. The rooms join, the doors work, the loose things are right and the plan of each scene is good. What is short is the look, and `python tools/studied.py check show-velothi` refuses the hand-over because no study has a verdict. Light, haze, sky, water and the plain stand-ins for held things are not counted here.
+
+**The nearest first.** `HighHome` and `HarnessHall` are close. Their studies were painted over your own render, so they show how good the surface must be, not what the room could be. Write their verdicts, then carry what makes their stone and shell good to every other room.
+
+**What is wrong in many pictures**
+1. **Stone is one print of even courses on a flat face.** The studies have big worn blocks with real depth at the joints, broken arrises, bands and mouldings that stand out, stains that run from sills and joints, salt at the tide line, moss and roots that sit in the cracks. Model the large relief; let the sheet do the small.
+2. **Towers are boxes with one window repeated.** Give each the taper, the stepped plinth, the bands, one great oval opening with its deep reveal, small slits beside it, broken crowns, horns that grow out of the corners and differ from tower to tower.
+3. **Netch hide is pale, flat and one pattern all over.** It should be amber to brown, panel by panel different, thick at the seams, with laced edges, patches, sag between the ribs and darker folds.
+4. **Rooms are empty in the middle and at the walls.** The fittings that carry each room are yours: carved altars, stepped daises, railings with worked posts, stone hearth rings, lined niches with several shelves, benches, bed alcoves, racks, hoists.
+5. **Edges are straight and thin.** Arches, sills, well rims and chests need rounded, chipped and uneven edges.
+
+**One by one**
+- `ash-street`: the mound is a bare dome. It is the scene's heart: tiers of stone bands, oval lamp niches in the upper ring, a great root splitting the crown and running down, a carved lintel over the door, grass and moss on every ledge, the ash spilling from the crack.
+- `high-doors`: from the front only two towers read. The stepped pyramid with its stair should stand in the middle with the walks going out from it to towers on both sides. Torn cloth hangs in long narrow strips, not as a square rug.
+- `sea-tombs`: three plain blocks. Each tower steps in from a wide base, the bridges spring from its shoulder, and the causeway of broken slabs leads the eye to them.
+- `netch-farm`: beds of rice in rows beside the road, kerbs, brine tanks of stone, the barn with its lit arch.
+- `silk-courts`: the ribs of the great shell curve over the court, the gate leaves are worked bronze, silk hangs in sagging sheets with thick threads and not as a torn print.
+- `AshWalk`: drifts with real slopes, tombs that lean and have sunk, oval windows with roots through them, the flooded end.
+- `BarredHall`: the great urn in each niche, the scalloped well rim, bars from floor to vault.
+- `CalfShed`, `CuringHouse`, `FarmHouse`: the stone ring wall below the hide with round windows in it; pens, troughs, straw; beds in alcoves; the tripod over a stone hearth.
+- `FeedingPit`: the curved stone parapet, the big wheel and chain, the floor of webs is a flat print.
+- `FirstTomb`, `Founders`, `SecondTomb`: carved panels on basin, table and altar; the relief slab behind the altar with its ship and star; niches full, shelf over shelf; metal rails.
+- `StoneBarn`: roof slabs and window slits with depth; the floor wet and worn along the way the carts go.
+
+**How to go on.** Take one outside (`ash-street`) and one room (`BarredHall`) right up to their studies first and find what made the difference, then carry it to the rest. Have a fresh reader, told nothing, compare each pair in tiles. Write each study's row in `docs/identities/velothi/studies/studies.json` with its verdict and what it says. You are finished when every row is `equal` and all the checks pass; only then write `Finished: nothing owed`.
