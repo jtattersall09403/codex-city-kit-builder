@@ -16,6 +16,7 @@ ITEMS = dict(
     supper=["Journey to Baan Malur.esp:1E4816", B+"85C5A4", BEAKER, DISH, K+"005C43"],
     home=[K+"19DFC9", K+"098ECC", S+"0B9BE0", K+"0B7A9B"],
     books=[S+"01ACB9", S+"04C3C6", S+"04C3C8", K+"0F26BF", S+"0B9BE0"],
+    volumes=[S+"01ACB9", K+"0F26BF"],
     charts=[K+"0F26BF", K+"0F26C3", S+"01ACB9"],
     scholar=[S+"04C3C6", S+"04C3C8", S+"01ACB9", BEAKER],
     curios=[K+"0B7A9B", K+"0F7AE8", B+"0B8A8C", S+"0319E4", K+"0A3268"],

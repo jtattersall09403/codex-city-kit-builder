@@ -112,81 +112,86 @@
    "role": "top",
    "id": "case0.0-0",
    "position": [
-    2.062,
-    -1.148,
+    2.148,
+    -0.994,
     0.18,
     -2.079
    ],
    "extent": [
-    0.478,
+    0.095,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.0-1",
    "position": [
-    2.266,
-    -0.66,
+    2.303,
+    -0.532,
     0.18,
     -1.854
    ],
    "extent": [
-    0.478,
+    0.181,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.0-2",
    "position": [
-    2.356,
-    -0.14,
+    2.347,
+    -0.286,
     0.18,
     -1.63
    ],
    "extent": [
-    0.478,
+    0.156,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.0-3",
    "position": [
-    2.328,
-    0.388,
+    2.306,
+    0.52,
     0.18,
     -1.406
    ],
    "extent": [
-    0.478,
+    0.18,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.0-4",
    "position": [
-    2.183,
-    0.896,
+    2.237,
+    0.765,
     0.18,
     -1.182
    ],
    "extent": [
-    0.478,
+    0.166,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -202,39 +207,42 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.0-6",
    "position": [
-    1.579,
-    1.754,
+    1.686,
+    1.657,
     0.18,
     -0.733
    ],
    "extent": [
-    0.478,
+    0.159,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.1-0",
    "position": [
-    1.927,
-    -1.073,
+    1.995,
+    -0.95,
     0.62,
     -2.079
    ],
    "extent": [
-    0.443,
+    0.132,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -250,7 +258,8 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -266,23 +275,25 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.1-3",
    "position": [
-    2.176,
-    0.362,
+    2.199,
+    0.225,
     0.62,
     -1.406
    ],
    "extent": [
-    0.443,
+    0.135,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -298,103 +309,110 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.1-5",
    "position": [
-    1.803,
-    1.27,
+    1.887,
+    1.151,
     0.62,
     -0.957
    ],
    "extent": [
-    0.443,
+    0.121,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.1-6",
    "position": [
-    1.476,
-    1.639,
+    1.569,
+    1.556,
     0.62,
     -0.733
    ],
    "extent": [
-    0.443,
+    0.164,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-0",
    "position": [
-    1.838,
-    -1.023,
+    1.908,
+    -0.898,
     1.06,
     -2.079
    ],
    "extent": [
-    0.421,
+    0.104,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-1",
    "position": [
-    2.019,
-    -0.588,
+    1.976,
+    -0.737,
     1.06,
     -1.854
    ],
    "extent": [
-    0.421,
+    0.081,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-2",
    "position": [
-    2.1,
-    -0.125,
+    2.107,
+    -0.012,
     1.06,
     -1.63
    ],
    "extent": [
-    0.421,
+    0.164,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-3",
    "position": [
-    2.075,
-    0.345,
+    2.094,
+    0.233,
     1.06,
     -1.406
    ],
    "extent": [
-    0.421,
+    0.163,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -410,103 +428,110 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-5",
    "position": [
-    1.72,
-    1.211,
+    1.647,
+    1.314,
     1.06,
     -0.957
    ],
    "extent": [
-    0.421,
+    0.139,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.2-6",
    "position": [
-    1.407,
-    1.563,
+    1.302,
+    1.657,
     1.06,
     -0.733
    ],
    "extent": [
-    0.421,
+    0.109,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-0",
    "position": [
-    1.754,
-    -0.976,
+    1.703,
+    -1.067,
     1.5,
     -2.079
    ],
    "extent": [
-    0.399,
+    0.16,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-1",
    "position": [
-    1.927,
-    -0.562,
+    1.962,
+    -0.44,
     1.5,
     -1.854
    ],
    "extent": [
-    0.399,
+    0.115,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-2",
    "position": [
-    2.004,
-    -0.119,
+    2.012,
+    0.017,
     1.5,
     -1.63
    ],
    "extent": [
-    0.399,
+    0.096,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-3",
    "position": [
-    1.98,
-    0.33,
+    1.957,
+    0.468,
     1.5,
     -1.406
    ],
    "extent": [
-    0.399,
+    0.089,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -522,87 +547,93 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-5",
    "position": [
-    1.641,
-    1.156,
+    1.715,
+    1.051,
     1.5,
     -0.957
    ],
    "extent": [
-    0.399,
+    0.112,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case0.3-6",
    "position": [
-    1.343,
-    1.492,
+    1.427,
+    1.416,
     1.5,
     -0.733
    ],
    "extent": [
-    0.399,
+    0.143,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case1.0-0",
    "position": [
-    0.529,
-    2.009,
+    0.682,
+    1.969,
     1.2,
     -0.257
    ],
    "extent": [
-    0.496,
+    0.151,
     0.22,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case1.0-1",
    "position": [
-    -0.019,
-    2.078,
+    0.155,
+    2.08,
     1.2,
     0.009
    ],
    "extent": [
-    0.496,
+    0.119,
     0.22,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case1.0-2",
    "position": [
-    -0.566,
-    1.999,
+    -0.441,
+    2.034,
     1.2,
     0.276
    ],
    "extent": [
-    0.496,
+    0.207,
     0.22,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -618,7 +649,8 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -634,7 +666,8 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -650,7 +683,8 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -666,23 +700,25 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.0-1",
    "position": [
-    -1.938,
-    1.347,
+    -1.852,
+    1.471,
     0.18,
     0.963
    ],
    "extent": [
-    0.475,
+    0.144,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -698,23 +734,25 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.0-3",
    "position": [
-    -2.329,
-    0.38,
+    -2.349,
+    0.256,
     0.18,
     1.409
    ],
    "extent": [
-    0.475,
+    0.193,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -730,7 +768,8 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -746,23 +785,25 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.0-6",
    "position": [
-    -2.063,
-    -1.146,
+    -2.133,
+    -1.019,
     0.18,
     2.078
    ],
    "extent": [
-    0.475,
+    0.155,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -778,55 +819,59 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.1-1",
    "position": [
-    -1.811,
-    1.259,
+    -1.738,
+    1.364,
     0.62,
     0.963
    ],
    "extent": [
-    0.44,
+    0.155,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.1-2",
    "position": [
-    -2.045,
-    0.827,
+    -2.001,
+    0.936,
     0.62,
     1.186
    ],
    "extent": [
-    0.44,
+    0.174,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.1-3",
    "position": [
-    -2.177,
-    0.355,
+    -2.158,
+    0.473,
     0.62,
     1.409
    ],
    "extent": [
-    0.44,
+    0.172,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -842,39 +887,42 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.1-5",
    "position": [
-    -2.117,
-    -0.618,
+    -2.08,
+    -0.745,
     0.62,
     1.855
    ],
    "extent": [
-    0.44,
+    0.146,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.1-6",
    "position": [
-    -1.928,
-    -1.071,
+    -1.995,
+    -0.951,
     0.62,
     2.078
    ],
    "extent": [
-    0.44,
+    0.136,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -890,103 +938,110 @@
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-1",
    "position": [
-    -1.727,
-    1.2,
+    -1.806,
+    1.086,
     1.06,
     0.963
    ],
    "extent": [
-    0.418,
+    0.111,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-2",
    "position": [
-    -1.95,
-    0.789,
+    -2.004,
+    0.655,
     1.06,
     1.186
    ],
    "extent": [
-    0.418,
+    0.098,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-3",
    "position": [
-    -2.076,
-    0.338,
+    -2.054,
+    0.474,
     1.06,
     1.409
    ],
    "extent": [
-    0.418,
+    0.113,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-4",
    "position": [
-    -2.099,
-    -0.129,
+    -2.09,
+    -0.276,
     1.06,
     1.632
    ],
    "extent": [
-    0.418,
+    0.093,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-5",
    "position": [
-    -2.019,
-    -0.59,
+    -2.05,
+    -0.486,
     1.06,
     1.855
    ],
    "extent": [
-    0.418,
+    0.17,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.2-6",
    "position": [
-    -1.839,
-    -1.021,
+    -1.91,
+    -0.893,
     1.06,
     2.078
    ],
    "extent": [
-    0.418,
+    0.096,
     0.22,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -1002,39 +1057,42 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.3-1",
    "position": [
-    -1.649,
-    1.146,
+    -1.581,
+    1.244,
     1.5,
     0.963
    ],
    "extent": [
-    0.396,
+    0.127,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.3-2",
    "position": [
-    -1.861,
-    0.753,
+    -1.903,
+    0.649,
     1.5,
     1.186
    ],
    "extent": [
-    0.396,
+    0.141,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -1050,7 +1108,8 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -1066,39 +1125,42 @@
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.3-5",
    "position": [
-    -1.927,
-    -0.563,
+    -1.887,
+    -0.701,
     1.5,
     1.855
    ],
    "extent": [
-    0.396,
+    0.078,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
    "id": "case2.3-6",
    "position": [
-    -1.755,
-    -0.975,
+    -1.814,
+    -0.869,
     1.5,
     2.078
    ],
    "extent": [
-    0.396,
+    0.123,
     0.22,
     0.42
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -1114,7 +1176,8 @@
     0.45,
     0.7
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "seat",
@@ -1239,7 +1302,7 @@
   }
  ],
  "cost": {
-  "triangles": 14578,
+  "triangles": 19500,
   "draws": 5,
   "placed": 2,
   "models": 2,

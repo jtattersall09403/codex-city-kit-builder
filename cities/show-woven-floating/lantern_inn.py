@@ -72,11 +72,11 @@ def build():
         sc.put(f"Moor{i}", A.moor(P, 5.0, 1.3, 30+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
     for i, (x, y) in enumerate(((-2.4, -17.6), (13.4, -16.6), (-13.8, -4.0), (12.2, 3.4))):
-        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
+        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", light=i not in (0, 3), what="a lamp on a raft a hand wide")
     for i, (x, y, z, a) in enumerate(((1.35, -9.0, .60, 0.), (-1.35, -19.0, .60, 3.1))):
         sc.lamp("LampPost", lamps[1] if i == 0 else (None, lamps[1][1]), (x, y, z), a, f"lamp-post{i}", what="a gourd lamp on a post")
     # what the lantern itself gives the water at night: one low light each side of it
-    for i, a in enumerate((.6, 2.5, 4.1)):
+    for i, a in enumerate((.45, 2.7)):
         sc.fires.append(dict(id=f"glow{i}", kind="lantern", at=r3(np.array([5.6*math.cos(a), 5.6*math.sin(a), RAFT+2.4])), light=True, fixture="ARGWfLantern"))
     g = np.random.default_rng(21)
     n = t = 0
@@ -191,7 +191,7 @@ def lantern_room():
     for i in range(20):
         works.pole(m, W.spin(A_[i])*k+Z*(H-.10), W.spin(A_[i])*.5+Z*(H+.62), .045, P.wood, sides=5, seed=i, caps=(False, False))
     craft.turned(m, (0, 0, H+.50), Z, [(0, .50), (.02, .62), (.16, .62), (.18, .50), (.02, .46)], P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), sides=16)
-    m.poly(P.pane, [W.spin(a)*.6+Z*(H+.62) for a in np.linspace(TAU, 0, 14, endpoint=False)], [(.2+.05*math.cos(a), .36+.02*math.sin(a)) for a in np.linspace(TAU, 0, 14, endpoint=False)], (.5, .6, .7))
+    m.poly(P.pane, [W.spin(a)*.6+Z*(H+.62) for a in np.linspace(TAU, 0, 14, endpoint=False)], [(.2+.05*math.cos(a), .495+.008*math.sin(a)) for a in np.linspace(TAU, 0, 14, endpoint=False)], (.5, .6, .7))
     r = Room("LanternRoom", "The inn in the lantern", m, (3.1, 3.1), 5.0, "the pilot's widow", "inn", "travellers sleep in bunks round a lamp that pilots steer by", "lantern-inn")
     r.door("lantern", *ends[0], "LeafAmber", "out to the raft")
     # the lamp on its clay hearth
@@ -253,7 +253,7 @@ def hull_store():
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
     for i, x in enumerate((-.9, .35, 1.6)):                 # hides on a rail, folded over
         for s in (1, -1):
-            cover.skin(m, lambda u, t: np.array([x-.45+.9*u, -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.78, .56, .34))*(1.05-.12*i), both=True, seed=i)
+            cover.skin(m, lambda u, t: np.array([x-.45+.9*u, -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.46, .30, .18))*(1.1-.16*i), seed=i)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
         works.pole(m, (x, -.80, 0), (x, -.80, 2.12), .05, P.wood, seed=4)

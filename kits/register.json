@@ -547,7 +547,7 @@
    "id": "woven-reed",
    "name": "Woven reed",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Thatch over bent poles in domes, humps, cones and tunnels; open screens",
    "own": [
     "buildings as large as a hall and as light as a basket"
@@ -586,9 +586,28 @@
     "xi-inou",
     "yuva-goli"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "the woven-floating lane, pull request 22",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
+   "branch": "kits/id-woven-floating",
+   "folders": [
+    "kits/woven-reed",
+    "cities/show-woven-floating"
+   ],
+   "repo": "kits",
+   "cost": "reed-island 183,917 triangles, 134 draws; book-bells 123,541 triangles, 106 draws; leviathan-camp 88,979 triangles, 74 draws; lantern-inn 80,488 triangles, 77 draws; tower-and-shell 135,883 triangles, 78 draws outside, before joining",
+   "pieces": "kits/woven-reed/USE.md",
+   "held": [
+    "every Hist tree",
+    "every loose thing a player can take",
+    "jars, baskets, sacks and racks named in furnish.json"
+   ],
+   "family": [
+    "floating"
+   ],
+   "parts": [
+    "kits/woven-reed/"
+   ]
   },
   {
    "id": "canopy",
@@ -626,7 +645,7 @@
    "id": "floating",
    "name": "Floating villages",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Rafts of reed and timber houses, rice beds and painted screens, lying still on the water",
    "own": [
     "a village that floats"
@@ -649,9 +668,27 @@
     "xibcan",
     "yina"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "the woven-floating lane, pull request 22",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
+   "branch": "kits/id-woven-floating",
+   "folders": [
+    "kits/floating"
+   ],
+   "repo": "kits",
+   "cost": "reed-island 183,917 triangles, 134 draws; book-bells 123,541 triangles, 106 draws; leviathan-camp 88,979 triangles, 74 draws; lantern-inn 80,488 triangles, 77 draws; tower-and-shell 135,883 triangles, 78 draws outside, before joining",
+   "pieces": "kits/floating/USE.md",
+   "held": [
+    "every Hist tree",
+    "every loose thing a player can take",
+    "jars, baskets, sacks and racks named in furnish.json"
+   ],
+   "family": [
+    "woven-reed"
+   ],
+   "parts": [
+    "kits/floating/"
+   ]
   },
   {
    "id": "wreck-timber",

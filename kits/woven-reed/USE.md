@@ -1,0 +1,58 @@
+# Woven reed: how to build with it
+
+Houses of bent poles under a skin, as large as a hall and as light as a basket. Look at all of it in `cities/show-woven-floating` (five scenes, [requirements](../../docs/identities/woven-floating/requirements.md)); what floats is in [floating](../floating/USE.md).
+
+```python
+import folk, woven as W, fittings as F            # kits/woven-reed on sys.path, kits/core before it
+P = folk.three_waters(fibre=..., wood=..., skin=..., ...)      # your sheets; cities/show-woven-floating/stock.py has every one to copy
+hall = W.run(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windows=((.3, 1),), hole=.44, age=.16)
+room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windows=((.3, 1),), hole=.44, age=.16)
+```
+
+**The outside and the inside take the same arguments**, so a window, a door and a smoke hole are in both by themselves. A house with doors has no hole outside: its hood stands out from the skin and the leaf closes it.
+
+## The pieces
+
+| Piece | Call | What you set |
+| --- | --- | --- |
+| Long house | `W.run`, `run_inside` | a path; a width and a height, or one a point; section `round`, `loaf`, `ogive`, `slope` (one side: a bank, a lean-to); ends `door`, `wall`, `open` |
+| Round house | `W.round_`, `round_inside` | foot radius, height, profile `dome`, `hump`, `cone`, `basket`, `quill`, `lantern`; a lean; a door at each angle |
+| Skin of either | `skin=` | `thatch`, `woven` (two tones), `painted`, `hide`, `lit` (figures, a lamp behind), `shell`, `turf`, `reed`, `none` |
+| What holds it | `ribs=` | `reed` (bundles), `pole`, `bone` |
+| Door, window, smoke hole, tops | `W.leaf`, `mouth`, `window`, `smoke_cap`, `finial`, `vane`, `token` | one door size fits every house |
+| Legs | `W.stakes` | an outline, the floor's height and the mud's |
+| Built furniture | `F.hearth`, `berth`, `bench`, `low_table`, `counter`, `hung_shelf`, `round_shelf`, `old_books`, `round_desk`, `hammock`, `curtain` | each gives back the tops where goods lie |
+| Up a round wall | `F.ring_shelf`, `round_stair`, `ledge` | the wall's own radius at a height |
+| Yard | `F.rack` (`reed`, `trunk`), `net`, `creel`, `drying_mat`, `shade`, `strings`, `mast`, `float_lamp`; `fields.sedge`, `weir`, `stook`, `sheaves`, `turf` | |
+| Paint | `paint.planes`, `panel`, `blade`, `lit_wall` | a people's colours, a pattern `sails`, `steps`, `shards` |
+| Bone | `bones.rib`, `spine`, `skull`, `jaw` | |
+| Under water | `bells.bell`, `bell_inside`, `sleeve`, `tether` | a foot shut or open, a sleeve whole or torn |
+
+## How they join
+
+- Bays are 2.4 m. Widths 2.4, 3.6, 4.8, 6.0; heights 2.6, 3.6, 4.8. Foot radii 1.6, 2.2, 3.0, 4.2. Anything between works; these leave no odd bay.
+- Every door is 1.16 wide and 2.12 high. `W.door_at(r, h, kind, angle)` says where a round house's leaf stands outside, and `round_inside` gives it back for the room.
+- Everything stands on z = 0: on a raft, on reed ground, on stakes, on another lane's plinth.
+- **Age is one number**, 0 new to 1 rotten: tone, and past .7 also a slump. Do not make a second model of an old house.
+- A people is `folk.Folk`: stocks, tones, colours, a top, a rib, a door. A new people is a new function there.
+
+## Eight outlines from the same parts
+
+| Place | How |
+| --- | --- |
+| Siluo, a centipede of thatch | `run` along a ring of points with `bulge=.25`, one bay a hump, `stakes` down both sides, age by the ring |
+| Amalaja, a trap as long as a street | `run`, open ends, widths 3 to 14 and heights to match, skin `woven`, twice, one inside the other |
+| Thatched Reach, a roof over a river | `run`, both ends `open`, a height at each end, on `stakes` from bank to bank |
+| Surkina, a flood tower | `round_` cone 4.2 by 11, `round_stair(inside=False)`, two `ring_shelf` inside |
+| Creel Ford, an upturned basket | `round_` basket, skin `woven`, on `stakes`, `weir` for the two arms |
+| Xal-Jum, a woven tower round a Hist | `round_` quill, skin `woven`, `cut=.84` so that it is open to the sky, the root lane's ribs |
+| Tei-Kur, one folded mat | `run` in short lengths at a sharp angle each to the next, section `ogive`, skin `painted` |
+| Fort Gysilla, a mountain of thatch | three `round_` cones one over another at ages .2, .6 and .9, `round_stair` between the coats |
+
+## Furnishing
+
+`furnish.json` holds, for each people and kind of room, what always stands there and what may; `sets.room('tumnatu', 'home', 'any name')` draws one. The same name gives the same room. Poses come from the room's free floor: `place.Room.stand` in the show finds it before it puts anything down.
+
+## Left for a place to make
+
+The centipede's head, the straw man's hat and coat, the wall of cable, the shell hill, the loom with a wall growing from it, and anything else [requirements](../../docs/identities/woven-floating/requirements.md) lists as left for the place. A Hist is always the held tree.

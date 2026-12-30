@@ -117,7 +117,7 @@ class Room:
         for s in S:
             p = spin(yaw) @ np.array([*s.get("at", (0, 0)), 0.])+at
             name = (f"{id}.{s['id']}" if s.get("id") else id)
-            self.reserves.append(dict(role=s["role"], id=name, position=r3([*p[:2], p[2]+(s["z"] if s["role"] == "top" else 0), yaw+s.get("yaw", 0.)]), extent=r3(s["size"]), built=True))
+            self.reserves.append(dict(role=s["role"], id=name, position=r3([*p[:2], p[2]+(s["z"] if s["role"] == "top" else 0), yaw+s.get("yaw", 0.)]), extent=r3(s["size"]), built=True, **({"top": 0.} if s["role"] == "top" else {})))
             if s["role"] == "berth":
                 self.spots.append(dict(id=name, kind="bed", at=r3([*p[:2], p[2]+s["z"]]), turn=round(yaw+(math.pi/2 if s.get("head") == "left" else -math.pi/2), 4), **{"for": "somebody lies on the built bench; its mat is its bedding"}))
         return self
@@ -259,7 +259,7 @@ class Yard:
 
     def top(self, id, at, yaw, size, z):
         """A built top out of doors: at in the scene's metres."""
-        self.reserves.append(dict(role="top", id=id, position=r3([at[0]-self.at[0], at[1]-self.at[1], at[2]-self.at[2]+z, yaw]), extent=list(size), built=True))
+        self.reserves.append(dict(role="top", id=id, position=r3([at[0]-self.at[0], at[1]-self.at[1], at[2]-self.at[2]+z, yaw]), extent=list(size), built=True, top=0.))
 
 
 def yard_solids(sc, y):

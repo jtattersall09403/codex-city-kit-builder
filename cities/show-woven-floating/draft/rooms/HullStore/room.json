@@ -77,7 +77,7 @@
   "hi": [
    4.2,
    2.407,
-   2.514
+   2.512
   ]
  },
  "zones": [
@@ -117,7 +117,8 @@
     0.62,
     0.6
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -133,14 +134,15 @@
     0.62,
     0.6
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "store",
    "id": "store1-spot",
    "position": [
     -2.9,
-    2.025,
+    1.997,
     0.0,
     0.0
    ],
@@ -172,7 +174,7 @@
    "id": "store3-spot",
    "position": [
     -2.9,
-    -1.991,
+    -1.962,
     0.0,
     -3.142
    ],
@@ -204,7 +206,7 @@
    "id": "store5-spot",
    "position": [
     -2.05,
-    -1.923,
+    -1.894,
     0.0,
     -3.142
    ],
@@ -295,7 +297,7 @@
   }
  ],
  "cost": {
-  "triangles": 8852,
+  "triangles": 8660,
   "draws": 5,
   "placed": 2,
   "models": 2,

@@ -78,14 +78,14 @@
  ],
  "bounds": {
   "lo": [
-   -2.818,
-   -6.05,
+   -3.056,
+   -6.224,
    -2.6
   ],
   "hi": [
-   2.819,
-   6.0,
-   4.408
+   3.059,
+   6.224,
+   4.638
   ]
  },
  "zones": [
@@ -162,7 +162,7 @@
    ],
    "extent": [
     2.2,
-    0.46,
+    0.42,
     1.1
    ],
    "built": true
@@ -178,7 +178,7 @@
    ],
    "extent": [
     2.2,
-    0.46,
+    0.42,
     1.1
    ],
    "built": true
@@ -194,7 +194,7 @@
    ],
    "extent": [
     2.2,
-    0.46,
+    0.42,
     1.1
    ],
    "built": true
@@ -210,7 +210,7 @@
    ],
    "extent": [
     2.2,
-    0.46,
+    0.42,
     1.1
    ],
    "built": true
@@ -229,7 +229,8 @@
     0.62,
     0.6
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -261,7 +262,8 @@
     0.3,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -277,7 +279,8 @@
     0.3,
     0.5
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -293,7 +296,8 @@
     0.3,
     0.36
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -309,7 +313,8 @@
     0.3,
     0.5
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   }
  ],
  "spots": [],
@@ -364,6 +369,24 @@
   }
  ],
  "lights": [
+  {
+   "kind": "daylight",
+   "id": "lattice",
+   "at": [
+    0.0,
+    5.3,
+    1.9
+   ],
+   "radius": 7.0,
+   "strength": 1.1,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day through the lattice of the end wall"
+  },
   {
    "kind": "daylight",
    "id": "smoke-hole",
@@ -435,10 +458,10 @@
   }
  ],
  "cost": {
-  "triangles": 33352,
-  "draws": 5,
+  "triangles": 45415,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 58
+  "solids": 62
  }
 }

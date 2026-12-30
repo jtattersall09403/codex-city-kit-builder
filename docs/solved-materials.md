@@ -47,6 +47,9 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 | ![jetty](images/shared/jetty.jpg) | **jetty**<br>A boarded jetty on piles along any line | `works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)` | `wood.timber` | about 340 triangles a metre | Fort Thornmoth, river.py |
 | ![ladder](images/shared/ladder.jpg) | **ladder**<br>A ladder of poles or bamboo, its rungs bound | `works.ladder(3., W, S)` | `wood.timber` | 290 to 1,340 triangles | the fort and Tsonac's rooms |
 | ![stairs](images/shared/stairs.jpg) | **stairs**<br>A timber stair with rail and landing, planned with headroom over every tread | `works.stairs(rooms.stairs(lower, upper), W)` | `wood.timber` | 560 to 1,000 triangles | Thorn's rooms |
+| ![hide, bone and shell](images/solved/hide.jpg) | **hide, bone and shell**<br>Scraped hide over ribs, painted hide, bone, shells laid as scales: any curved face | `cover.skin(m, lambda u, t: point, H, 'hide', out=way, col=lambda u, t: tone)` | `hide.hide` | 4 to 9 triangles a square metre; shells 90 | the woven-floating lane, in lite/cover.py and sheets/hide.py |
+| ![lit hide](images/solved/lit-hide.jpg) | **lit hide**<br>Oiled hide panels with painted figures and a lamp behind them | `paint.lit_wall(m, S, out, P, bays)` | `hide.panels` | 48 triangles a panel | the woven-floating lane, kits/woven-reed/paint.py |
+| ![bundled reed](images/solved/bundle.jpg) | **bundled reed**<br>Reed bound into a pole along any path: an arch, a raft's edge, a mast, a boat | `cover.bundle(m, points, .17, S, tie=.6)` | `fibre.sheet` | 14 triangles a tie and side | the woven-floating lane, in lite/cover.py |
 
 ## Your list
 

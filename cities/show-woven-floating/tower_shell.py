@@ -86,7 +86,7 @@ def build():
         sc.put(f"Moor{i}", A.moor(P, 2.9, 1.3, 40+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
     for i, (x, y) in enumerate(((10.6, -5.4), (17.6, 8.0), (-3.6, -11.6))):
-        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
+        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", light=i != 0, what="a lamp on a raft a hand wide")
     for i, (x, y, a_) in enumerate(((-4.2, -1.9, .4), (3.0, 5.0, 2.0))):
         sc.lamp("LampPost", lamps[1] if i == 0 else (None, lamps[1][1]), (x, y, g_(sc, x, y)-.05), a_, f"lamp-post{i}", what="a gourd lamp on a post")
     # the light of the dome's own water comes out under its wall

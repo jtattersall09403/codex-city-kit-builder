@@ -32,7 +32,7 @@ def build():
     sc.put("IslandMoot", A.ground(P, main, wells=[well], horns=[1, 8, 14], age=.22, seed=3, size=2.1), what="an island of cut reed, its edge swept up at three corners", big=True)
     hall = (-2.0, 1.6, DECK)
     ha = .28
-    sc.put("MootHall", W.run(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "wall"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4), hall, ha, "the moot hall: bent bundles under thatch", big=True)
+    sc.put("MootHall", W.run(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4), hall, ha, "the moot hall: bent bundles under thatch", big=True)
     top = spin(ha) @ np.array([0, 3.6, 0])+hall
     sc.put("Vane", W.vane(P, 5.2, 1.3, 2), top+[0, 0, HALL["h"]-.35], ha+.5, "a leaf of bound reed over the hall, to steer by", big=True)
     sc.put("LeafMat", W.leaf(P, seed=1), (0, 0, -200), 0., "a door of mat in a pole frame", sig="DOOR")
@@ -101,7 +101,7 @@ def build():
         sc.put(f"Moor{i}", A.moor(P, 4.6, 1.3, i, to=(tx, ty, .5)), (x, y, 0), 0., "a mooring stake and its line")
     lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
     for i, (x, y) in enumerate(((-9.4, -11.4), (7.4, -11.9), (15.4, 2.4), (-15.8, 5.0), (26.4, -13.6))):
-        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
+        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", light=i not in (1, 2), what="a lamp on a raft a hand wide")
     for i, (x, y, a) in enumerate(((1.8, -7.4, .3), (17.2, -3.9, 2.2))):
         sc.lamp("LampPost", lamps[1] if i == 0 else (None, lamps[1][1]), (x, y, DECK), a, f"lamp-post{i}", what="a gourd lamp on a post")
     # ---- the way in to the houses
@@ -158,20 +158,22 @@ def link(sc, name, a, ca, b, cb, seed):
 # ---------------------------------------------------------------------------------------------- the moot hall
 def moot_room():
     w = (0, 2.7)
-    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "wall"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4, wells=[w])
+    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4, wells=[w])
     r = Room("MootRoom", "The moot hall", m, (2.70, 5.9), 4.3, "the raft-masters", "hall", "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end", "reed-island")
     r.door("moot-hall", (0, -5.90), -TAU/4, "LeafMat", "out to the island")
     hy = -12*(.5-.44)
     r.add(F.hearth(P, .74, 5), (0, hy, 0), .5)
     r.fires.append(dict(id="hearth", kind="hearth", at=[0, r3([hy])[0], .22], width=.90, light=True, fixture="built in"))
     for i, (x, y, l) in enumerate(((-1.86, -2.4, 2.2), (-1.86, .5, 2.2), (1.86, -2.4, 2.2), (1.86, .5, 2.2))):
-        r.add(F.bench(P, l, .46, .40, 11+i), (x, y, 0), TAU/4 if x > 0 else -TAU/4, id=f"bench{i+1}")
+        r.add(F.log_seat(P, l, .21, 11+i), (x, y, 0), TAU/4 if x > 0 else -TAU/4, id=f"bench{i+1}")
     r.add(F.low_table(P, 1.5, .62, .34, 3), (-1.12, -4.35, 0), .12, id="fish-table")
     r.add(F.berth(P, 1.7, .9, .30, 4), (0, 5.05, 0), 0., id="high-seat")                 # the oldest one's place: a low dais of canes with a mat
     r.reserves[-1].update(role="top", extent=[1.6, .8, 1.])
     r.reserves[-1]["position"][2] = .36
     r.spots.pop()
-    m.add(W.vane(P, 2.9, .62, 5), (0, 5.62, .55), 0., (1, .5, 1))
+    for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
+        m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
+    r.day("lattice", (0, 5.3, 1.9), 7., 1.1, what="the day through the lattice of the end wall")
     for i, (x, y, a) in enumerate(((-1.9, 3.3, TAU/4), (1.9, 3.3, TAU/4))):
         r.add(F.hung_shelf(P, 1.5, .34, 1.15, 2, .46, i), (x*.94, y, 2.35), a, id=f"shelf{i+1}")
     r.add(F.strings(P, 9, 1.0, 1.9, 6), (0, 1.0, 3.50), .0)
@@ -191,11 +193,11 @@ def moot_room():
     r.goods("east", {"against": "e", "in": "zone:A", "along": .93}, "tools", ITEMS["cord"], "reed knives, a coil of rope and a wet basket", "some", wide=1.2)
     r.piece("jar1", "murk jar", {"against": "w", "in": "zone:A", "along": .93}, "store", "drinking water, with a lid against the smoke")
     r.piece("jar2", "deep basket", {"against": "e", "in": "zone:A", "along": .10}, "store", "shellfish for tonight")
-    r.piece("bask", "wide basket", {"against": "e", "in": "zone:A", "along": .72}, "store", "shell counters: one from each family is a vote")
+    r.piece("bask", "wide basket", {"against": "e", "in": "zone:A", "along": .62}, "store", "shell counters: one from each family is a vote")
     for i, (k, n, u) in enumerate((("w", "flat basket", .30), ("e", "net and snare rail", .30), ("w", "woven star", .56), ("e", "flat basket", .52), ("e", "rope coils on a rail", .82))):
         r.piece(f"wall{i+1}", n, {"hung": k, "in": "zone:A", "along": u, "height": 1.35}, "dressing", "each family hangs its own work where it sits")
-    for i, y in enumerate((-4.6, 4.4)):
-        r.piece(f"over{i+1}", ("hanging fish", "drying net")[i], {"over": "zone:A", "where": [.5, .5+y/11.8], "foot": 2.02}, "dressing", "smoke from the hearth cures it")
+    for i, y in enumerate((-4.6,)):
+        r.piece(f"over{i+1}", ("hanging fish",)[i], {"over": "zone:A", "where": [.5, .5+y/11.8], "foot": 2.02}, "dressing", "smoke from the hearth cures it")
     r.left = [dict(id="floor", at="zone:A", why="the moot stands and dances round the hearth, and swimmers come up through the well")]
     r.gives = [dict(kind="service", what="the raft-masters sell passage by channels that no officer watches", new=True), dict(kind="treasure", what="a bundle of poisoned darts on the hung shelf", new=True, at=["cords"])]
     r.people = [dict(who="the oldest raft-master", at="high-seat", side="front", does="hears whoever comes")]

@@ -112,7 +112,7 @@
 "kind": "room"
 },
 "ARGWfBeastHouse": {
-"triangles": 13550,
+"triangles": 13564,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -209,7 +209,7 @@
 "big": true
 },
 "ARGWfBellRoom": {
-"triangles": 14578,
+"triangles": 19500,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -833,7 +833,7 @@
 "kind": "room"
 },
 "ARGWfHullStore": {
-"triangles": 8852,
+"triangles": 8660,
 "sheets": [
 "WrFibre",
 "WrLit",
@@ -844,7 +844,7 @@
 "middle": [
 -1.8,
 0.0,
-87.0
+86.9
 ],
 "radius": 351.8,
 "kind": "room"
@@ -1462,7 +1462,7 @@
 "radius": 227.9
 },
 "ARGWfMootHall": {
-"triangles": 18221,
+"triangles": 24012,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -1478,20 +1478,21 @@
 "big": true
 },
 "ARGWfMootRoom": {
-"triangles": 33352,
+"triangles": 45415,
 "sheets": [
 "WrEarth",
 "WrFibre",
+"WrGoods",
 "WrPane",
 "WrSkin",
 "WrWood"
 ],
 "middle": [
+0.1,
 0.0,
--1.8,
-63.3
+71.3
 ],
-"radius": 526.3,
+"radius": 547.5,
 "kind": "hall"
 },
 "ARGWfNetDry": {
@@ -1835,55 +1836,55 @@
 "radius": 134.2
 },
 "ARGWfSedge0": {
-"triangles": 1134,
+"triangles": 1474,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
--1243.2,
--244.0,
-139.4
+-1242.1,
+-242.7,
+150.0
 ],
-"radius": 350.1,
+"radius": 362.9,
 "big": true
 },
 "ARGWfSedge1": {
-"triangles": 690,
+"triangles": 894,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
--628.0,
--148.3,
-126.8
+-625.3,
+-155.3,
+139.0
 ],
-"radius": 255.9,
+"radius": 256.0,
 "big": true
 },
 "ARGWfSedge2": {
-"triangles": 838,
+"triangles": 1126,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
--1004.5,
-8.6,
-135.6
+-1002.9,
+10.8,
+150.1
 ],
-"radius": 285.3,
+"radius": 295.5,
 "big": true
 },
 "ARGWfSedge3": {
-"triangles": 1948,
+"triangles": 2518,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
--1253.0,
-498.3,
-134.2
+-1258.6,
+492.3,
+149.4
 ],
-"radius": 542.5,
+"radius": 548.9,
 "big": true
 },
 "ARGWfSedgeLeant": {
@@ -2166,6 +2167,20 @@
 ],
 "radius": 181.4
 },
+"ARGWfToken": {
+"triangles": 1286,
+"sheets": [
+"WrFibre",
+"WrSkin",
+"WrWood"
+],
+"middle": [
+-0.0,
+-4.4,
+-24.6
+],
+"radius": 87.4
+},
 "ARGWfTowerHall": {
 "triangles": 45049,
 "sheets": [
@@ -2214,7 +2229,7 @@
 "big": true
 },
 "ARGWfTowerRoom": {
-"triangles": 13301,
+"triangles": 14233,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -2259,7 +2274,7 @@
 "radius": 93.5
 },
 "ARGWfTrunkRack": {
-"triangles": 4556,
+"triangles": 9656,
 "sheets": [
 "WrFibre",
 "WrSkin",

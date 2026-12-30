@@ -203,7 +203,7 @@ def tower_room():
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
-    lots(r, "shelf", ("books", "charts", "scholar"), "mission books they have finished with, some with a lesson in them", "for sale")
+    lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "some")
     r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
@@ -213,14 +213,28 @@ def tower_room():
     return r
 
 
-def lots(r, shelf, kinds, why, goods="household", skip=()):
-    """A row of goods on each bay of a round shelf: one kind to a board, so no board is a jumble."""
-    for q in [q["id"] for q in r.reserves if q["id"].startswith(shelf+".")]:
-        k, i = map(int, q.split(".")[1].split("-"))
+def lots(r, shelf, kinds, why, goods="household", skip=(), books=.62):
+    """The bays of a round shelf: most hold old books corded together, which are part of the shelf, with something loose beside them; the rest hold only loose things,
+    one kind to a board."""
+    g = np.random.default_rng(len(shelf)*7+len(r.reserves))
+    for q in [q for q in r.reserves if q["id"].startswith(shelf+".")]:
+        k, i = map(int, q["id"].split(".")[1].split("-"))
         if (k, i) in skip:
-            r.left.append(dict(id=q, at=q, why="its books are out"))
+            r.left.append(dict(id=q["id"], at=q["id"], why="its books are out"))
             continue
-        r.goods("on-"+q.replace(".", "-"), dict(on=q), goods, ITEMS[kinds[(k+i) % len(kinds)]] if (k+i) % 3 else ITEMS[kinds[0]], why, ("full", "some", "full", "few")[(k*3+i) % 4])
+        (x, y, z, a), (w, d, h) = q["position"], q["extent"]
+        kind = kinds[(k+i) % len(kinds)] if (k+i) % 3 else kinds[0]
+        if g.random() < books and h > .24:
+            l = w*g.uniform(.52, .74)
+            s = 1 if g.random() < .5 else -1
+            c = spin(a) @ np.array([s*(w-l)/2, .015, 0])
+            r.mesh.add(F.old_books(P, l, min(.29, h-.05), min(.20, d-.03), int(g.integers(999))), (x+c[0], y+c[1], z), a)
+            c = spin(a) @ np.array([-s*l/2, 0, 0])
+            q["position"][:2], q["extent"][0] = r3([x+c[0], y+c[1]]), round(w-l-.03, 3)
+            if q["extent"][0] < .17:
+                r.left.append(dict(id=q["id"], at=q["id"], why="old books fill it from end to end"))
+                continue
+        r.goods("on-"+q["id"].replace(".", "-"), dict(on=q["id"]), goods, ITEMS[kind], why, ("full", "some", "full", "few")[(k*3+i) % 4])
 
 
 def bell_room():
@@ -229,7 +243,7 @@ def bell_room():
     r.door("bell-sleeve", *ends[0], "LeafPaint", "up the ladder to the tower", partner="tower-hatch")
     for i, (a0, a1) in enumerate(((-.62, .95), (1.18, 1.98), (2.20, 3.76))):
         r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.18, .62, 1.06, 1.50) if i != 1 else (1.20, 1.62), .27, i, radius=rad), id=f"case{i}")
-        lots(r, f"case{i}", ("books", "books", "charts", "curios"), "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
+        lots(r, f"case{i}", ("volumes", "volumes", "charts", "curios"), "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
     r.add(F.round_desk(P, 3, 1.05, .52, .68), (0, 1.52, 0), 0., id="desk")
     r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "some")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
@@ -274,7 +288,7 @@ def rider_room():
         p, q = T.at(a, T.height(H*.36), -.03), T.at(a, T.height(H*.60), -.03)
         s = np.cross(q-p, W.spin(a))
         s = s/np.linalg.norm(s)*.035
-        m.quad(P.pane, p-s, q-s*.4, q+s*.4, p+s, [(.05, .32), (.25, .32), (.25, .36), (.05, .36)], (.86, .94, 1.))
+        m.quad(P.pane, p-s, q-s*.4, q+s*.4, p+s, [(.05, .486), (.25, .486), (.25, .504), (.05, .504)], (.86, .94, 1.))
     r.add(F.hearth(P, .62, 5, pot=False), (0, 0, 0))
     r.fires.append(dict(id="hearth", kind="cook", at=[0, 0, .22], width=.76, light=True, fixture="built in"))
     for i, q in enumerate((2.75, 3.65)):

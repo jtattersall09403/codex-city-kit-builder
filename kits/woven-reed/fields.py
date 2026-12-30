@@ -49,29 +49,31 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
     leaf = np.array(P.age(age))*(1-green)+V(.52, .74, .34)*green
     F = P.fibre
     va, vb = F.v("thatch", .03), F.v("thatch", .97)
-    n = max(2, round(s[-1]/.55))
+    n = max(3, round(s[-1]/.34))
     top = lambda t, d: high*(1+.05*math.sin(t*1.7+seed)+.03*math.sin(t*4.1+d*3))
     for side in (-1, 1):
         for i in range(n):                                  # two skins a side: the inner whole, the outer in armfuls that lean
-            for k, (off, w, tone, up) in enumerate(((.36, 1.04, .40, .88), (.44, 1.35, .74, .86), (.52, 1.05, .98, .74))):
+            for k, (off, w, tone, up) in enumerate(((.34, 1.06, .40, .84), (.44, 1.7, .74, .84), (.54, 1.35, 1.0, .72))):
                 j0 = g.uniform(-.35, .35)*(k > 0)
                 t0, t1 = s[-1]*(i+j0+.5-w/2)/n, s[-1]*(i+j0+.5+w/2)/n
                 a, b = at(max(0, t0)), at(min(s[-1], t1))
                 o = np.cross(way((t0+t1)/2), Z)*side
                 q = g.uniform(-.06, .10) if k else 0
-                H = top((t0+t1)/2, side)*up*g.uniform(.90, 1.08)
+                H = top((t0+t1)/2, side)*up*g.uniform(.80, 1.16)
                 lo = [a+o*thick*off, b+o*thick*off]
                 mid = [p+o*(q+.04)+Z*H*.5+way(t0)*g.uniform(-.05, .05)*k for p in lo]
-                hi = [p+o*(q*1.8-.05)+Z*H+way(t0)*g.uniform(-.12, .12)*k for p in lo]
+                c_ = (lo[0]+lo[1])/2
+                lean_ = way(t0)*g.uniform(-.22, .22)*(k > 0)
+                hi = [c_+(p-c_)*(.62 if k else 1.)+o*(q*1.8-.05)+Z*(H+g.uniform(-.16, .16)*(k > 0))+lean_ for p in lo]
                 f = g.random()
                 c = leaf*tone*g.uniform(.80, 1.12)
                 N = [unit(o*1.2+way(t0)*j*.4) for j in (-1, 1)]
                 for (x, y), (z, w_), h0, h1, k0, k1 in ((lo, mid, 0, .5, .42, .82), (mid, hi, .5, 1., .82, 1.05)):
                     craft._quad(m, F.mat, [x, y, w_, z], [(f+h0*H/2, va), (f+h0*H/2, vb), (f+h1*H/2, vb), (f+h1*H/2, va)], [c*k0, c*k0, c*k1, c*k1], [N[0], N[1], N[1], N[0]])
                 if k:
-                    for r, ln in ((0, .72), (1, .60), (2.6, .55)):
+                    for r, ln in ((0, .95), (1.2, .70)):
                         d = unit(Z*1.0+o*g.uniform(.0, .5)+way(t0)*g.uniform(-.25, .25))
-                        cover.fringe(m, hi[0]-Z*.25*r, hi[1]-Z*.25*r, d, ln*g.uniform(1.0, 1.7), unit(o+Z*.2), F, c*1.12, g)
+                        cover.fringe(m, hi[0]-Z*.25*r, hi[1]-Z*.25*r, d, ln*g.uniform(1.0, 1.6), unit(o+Z*.2), F, c*1.12, g)
                         cover.fringe(m, hi[1]-Z*.25*r-o*.02, hi[0]-Z*.25*r-o*.02, d, ln*g.uniform(1.0, 1.7), unit(-o+Z*.2), F, c*.8, g)
     q = [at(t) for t in np.linspace(0, s[-1], n+1)]         # what is seen from over it: the feathered top, dark between
     G = np.array([[p+np.cross(way(t), Z)*thick*.40*j+Z*high*.86 for p, t in zip(q, np.linspace(0, s[-1], n+1))] for j in (-1, 1)])

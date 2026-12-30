@@ -101,6 +101,26 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
     return m, [dict(role="seat", size=[l, w, 1.1], z=h)]
 
 
+def log_seat(P, l=1.9, r=.21, seed=0, age=.1):
+    """The seat of a hall: one great bundle of reed, as thick as a thigh is long, bound hand by hand and laid on two chocks. Along x; sit at 2r."""
+    m = Mesh()
+    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=11, seed=seed, col=P.age(age), rope=.018, brush=(True, True), pinch=.90)
+    for x in (-l*.32, l*.32):
+        for s in (-1, 1):
+            _pole(m, P, (x, s*r*.85, -.02), (x, s*r*.62, .13), .05, seed+int(x*9))
+    m.solid((0, 0, r), (l, 2*r, 2*r))
+    return m, [dict(role="seat", size=[l, 2*r, 1.1], z=2*r)]
+
+
+def catch(P, drop=.9, seed=0):
+    """A net of shellfish hung from a rib to drip, a small creel tied beside it. Its rope's top at z = 0."""
+    from afloat import hung_net
+    m = hung_net(P, drop, seed, "shell")
+    m.add(creel(P, .42, .13, seed), (.26, .05, -drop-.30))
+    craft.rope(m, [V(0, 0, -.05), V(.26, .05, -drop+.13)], .008, P.fibre, sides=3)
+    return m
+
+
 def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
     """A table for people who sit on the floor: canes on two hoops, or a round one on a drum of bound reed."""
     m = Mesh()
@@ -347,7 +367,11 @@ def haunch(m, P, at, l, yaw, g):
     a = at-Z*.10
     craft.rope(m, [at+Z*.04, a], .010, P.fibre, sides=3, tail=False)
     q = spin(yaw)*.06
-    cover.bundle(m, [a, a-Z*l*.22+q*.3, a-Z*l*.55+q, a-Z*l*.86+q*.8, a-Z*l], [.030, .055, .135*l+.03, .15*l+.02, .04], P.skin, tie=2, sides=7, row="hide", col=V(.34, .15, .11)*g.uniform(.7, 1.3), rope=0, pinch=.97, seed=int(g.integers(999)))
+    L = [a, a-Z*l*.10+q*.1, a-Z*l*.26+q*.4, a-Z*l*.44+q*.8, a-Z*l*.62+q, a-Z*l*.79+q*.9, a-Z*l*.92+q*.6, a-Z*l*1.0+q*.4]
+    w = l*.155
+    k = V(.30, .20, .15)*g.uniform(.75, 1.25)
+    cover.bundle(m, L[1:], [.028, .055, w*.80, w*1.06, w*1.0, w*.62, .012], P.skin, tie=l*.36, sides=8, row="hide", col=k, rope=0, pinch=.985, seed=int(g.integers(999)))
+    cover.bundle(m, L[:3], [.030, .021, .024], P.skin, tie=1., sides=5, row="bone", col=(.88, .82, .70), rope=0, pinch=1.)
 
 
 def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
@@ -520,6 +544,34 @@ def paddles(P, n=3, seed=0):
         x = (i-(n-1)/2)*.20
         _pole(m, P, (x, -.34, .42), (x+.05*(i-1), -.04, 1.80), .020, seed+i)
         craft.member(m, V(x, -.34, .46), V(x-.01, -.43, .02), .17, .022, P.wood, f"board{i % 4}", up=(0, -1, 0), col=.9, taper=.8, seed=i)
+    return m
+
+
+def old_books(P, l=.5, h=.27, d=.20, seed=0, lean=True):
+    """Old books past reading, corded together by the armful so that they hold each other up: they are fast to their shelf, and what can be read lies loose beside
+    them. Along x, spines to -y, their foot at z = 0. 10 triangles a book."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    x, S = -l/2, P.skin
+    tones = [V(.42, .13, .10), V(.16, .24, .26), V(.46, .32, .16), V(.26, .20, .15), V(.22, .28, .15), V(.36, .30, .24), V(.30, .12, .20)]
+    while x < l/2-.03:
+        w, hh, dd = g.uniform(.028, .062), h*g.uniform(.74, 1.), d*g.uniform(.82, 1.)
+        w = min(w, l/2-x)
+        t = g.uniform(-.02, .05) if lean and g.random() < .3 else 0.
+        c = tones[int(g.integers(len(tones)))]*g.uniform(.75, 1.2)
+        f = g.random()
+        y0 = -d/2+g.uniform(0, .018)
+        A = [V(x, y0+.008, 0), V(x+w*.5, y0, 0), V(x+w, y0+.008, 0), V(x+w, y0+dd, 0), V(x, y0+dd, 0)]
+        B = [p+Z*hh+V(t, 0, 0) for p in A]
+        for i, j, k in ((0, 1, 1.), (1, 2, .92), (2, 3, .6), (4, 0, .7)):
+            n = unit(np.cross(A[j]-A[i], Z))
+            va, vb = S.v("hide", .1+.6*f), S.v("hide", .16+.6*f)
+            craft._quad(m, S.mat, [A[i], A[j], B[j], B[i]], [(f, va), (f, vb), (f+hh/2, vb), (f+hh/2, va)], [c*k*.72, c*k*.72, c*k, c*k], [n]*4)
+        craft._quad(m, S.mat, [B[0]-Z*.006, B[2]-Z*.006, B[3]-Z*.006, B[4]-Z*.006], [(f, S.v("bone", .2)), (f+.03, S.v("bone", .2)), (f+.03, S.v("bone", .7)), (f, S.v("bone", .7))], V(.80, .72, .56), [Z]*4)
+        for z in (.18, .80):                                # the raised bands of its spine
+            craft._quad(m, S.mat, [A[0]+V(t*z, -.002, hh*z), A[2]+V(t*z, -.002, hh*z), A[2]+V(t*z, -.002, hh*z+.012), A[0]+V(t*z, -.002, hh*z+.012)], [(f, S.v("hide", .3)), (f+.02, S.v("hide", .3)), (f+.02, S.v("hide", .32)), (f, S.v("hide", .32))], c*1.7, [V(0, -1, 0)]*4)
+        x += w+.002
+    for z in (h*.30, h*.58):
+        craft.rope(m, [V(-l/2-.01, d/2-.02, z), V(-l/2-.012, -d/2-.012, z), V(l/2+.012, -d/2-.012, z), V(l/2+.01, d/2-.02, z)], .006, P.fibre, sides=3, tail=False)
     return m
 
 

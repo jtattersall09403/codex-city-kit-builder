@@ -579,12 +579,12 @@
   "model": "Argonia\\WovenFloating\\ARGWfMootRoom.nif",
   "sig": "STAT",
   "obnd": [
-   -198,
-   -424,
+   -214,
+   -436,
    -183,
-   198,
-   420,
-   309
+   215,
+   436,
+   325
   ]
  },
  "ARGWfHomeRoom": {
@@ -1911,48 +1911,48 @@
   "model": "Argonia\\WovenFloating\\ARGWfSedge0.nif",
   "sig": "STAT",
   "obnd": [
-   -1555,
-   -324,
+   -1561,
+   -331,
    0,
-   -932,
-   -164,
-   279
+   -923,
+   -154,
+   300
   ]
  },
  "ARGWfSedge1": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
   "sig": "STAT",
   "obnd": [
-   -819,
-   -264,
+   -808,
+   -270,
    0,
-   -438,
-   -32,
-   254
+   -443,
+   -40,
+   279
   ]
  },
  "ARGWfSedge2": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge2.nif",
   "sig": "STAT",
   "obnd": [
-   -1115,
+   -1117,
    -218,
    0,
-   -894,
-   235,
-   272
+   -889,
+   239,
+   301
   ]
  },
  "ARGWfSedge3": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
   "sig": "STAT",
   "obnd": [
-   -1468,
-   18,
+   -1488,
+   16,
    0,
-   -1038,
-   979,
-   269
+   -1029,
+   968,
+   299
   ]
  },
  "ARGWfSedgeLeant": {

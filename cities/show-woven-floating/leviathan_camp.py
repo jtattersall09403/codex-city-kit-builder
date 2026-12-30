@@ -55,7 +55,7 @@ def build():
     # ---- the false bank
     B = [(-15.0, -7.2), (-10.6, -9.6), (-5.4, -10.8), (0., -10.7), (5.4, -9.4), (9.8, -7.0)]
     bank = false_bank(P, B[::-1])
-    sc.put("FalseBank", bank, (0, -1.6, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
+    sc.put("FalseBank", bank, (0, -.4, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
     # ---- the hunters' huts
     h = np.array([10.4, 1.2, .50])
     ha = 3.5
@@ -90,7 +90,7 @@ def build():
         sc.put(f"Moor{i}", A.moor(P, 2.2, 1.0, i, to=((1.6, -.8), (-1.5, .6))[i]+(.4,)), (x+(-1.6, 1.8)[i], y+1.2, 0), 0., "a mooring stake")
     sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish")
     sc.put("Stairs", works_plank(P), (-17.9, -3.4, 0), .35, "a trunk laid to land by")
-    sc.lamp("LampPost", F.lamp(P, "post", seed=2), (-10.6, -3.6, g_(sc, -10.6, -3.6)), .8, "lamp-post", what="a gourd lamp on a post")
+    sc.lamp("LampPost", F.lamp(P, "post", seed=2), (-12.6, 4.4, g_(sc, -12.6, 4.4)), .8, "lamp-post", what="a gourd lamp on a post")
     # ---- the reed they hide in
     g = np.random.default_rng(14)
     n = 0
@@ -101,7 +101,7 @@ def build():
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.3, 3.1)), 2), turn=0.))
             n += 1
     for i, (x, y) in enumerate(((-12.6, -8.3), (-8.0, -10.6), (-2.4, -11.4), (3.0, -10.8), (8.0, -8.8))):
-        sc.plants.append(dict(id=f"willow{i}", kind="shrub", at=[x, y-1.4, 2.0+.34], tall=1.6+.2*(i % 3), turn=0.))
+        sc.plants.append(dict(id=f"willow{i}", kind="shrub", at=[x, y-.3, 2.0+.34], tall=1.6+.2*(i % 3), turn=0.))
     sc.rooms = [rib_hall(), hut_room()]
     return sc
 
