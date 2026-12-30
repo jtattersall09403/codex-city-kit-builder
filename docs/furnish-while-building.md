@@ -102,7 +102,7 @@ How it reads what you give it:
 
 **Owners.** Every container and every lot of goods has an `owner`: the person or household whose it is, in the word `room.json` uses for them. What a customer may take without theft has the owner `free`, and that is rare.
 
-**Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Pieces of the kind `store` look like stores and do not open.
+**Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Place it for its open lid and for whoever stands before it together; in a tight aisle slide it along the wall, not away from it. Pieces of the kind `store` look like stores and do not open.
 
 **Small things.** You choose them. Look them up by name in the list of the game's own loose things, `python tools/furnished.py held [WORD] [--kind food] [--wide .3]`, and put the ids of what lies there in `items`: `"items": ["Skyrim.esm:0B9BDC", "Skyrim.esm:064B2E"]`. The list has each thing's name, kind and true size (`kits/core/furnish/held.json`). A thing that must be there for the story of the room is on it once; a kind of which there are many is on it once and `amount` says how many. For a board between uprights, a niche or a locker, try each thing's three sizes against the clear width, the depth and the height to the board above, and for things that must all be there add their widths with a finger between. A word such as `bowl` or `beaker` covers very different sizes, so choose by id. A shelf has a place for goods on every board, and one full of ruined stock leaves a board clear for what can be taken. You never write a position. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
 
@@ -172,6 +172,10 @@ A great room is full where people are and bare between. Put the pieces at its wa
 **May I use Skyrim's and the mods' pieces? May I make new ones?** Yes to both. A word in the table is a piece the game already has, a mod's or our own ware, and you use it by its word alone: the model stays with skyrim-argonia. Ask for any other held piece on your pull request and it is measured into the table. Where nothing held looks right, make it: write the row with `made` (what it is, its size, what was tried first), model it in your kit like any other kit piece, and export it with the kit. A loose thing a player can take is a held one, or now and then a new item of the kit's `items.json` ([the rule](identities/README.md#what-a-player-can-take)); it is never part of a model.
 
 ## A piece you make
+
+A built shelf, bench or bunk gives a reserve: its `position` is on the floor under it and its height is `extent[2]`. With the height in `position` the goods float.
+
+What you hang on a wall (strings, bunches, creepers) goes into a mesh of its own while the room is checked and is joined to the shell after, as `Room.deco` does in `cities/show-root-canopy/rooms.py`: joined before, the check finds no flat wall behind a peg rail.
 
 A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.
 

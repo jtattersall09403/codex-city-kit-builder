@@ -31,6 +31,8 @@ def main():
     mid = lambda s: [c+a for c, a in zip(s['centre'], s.get('at') or (0, 0))]
     bad += [f"{a_['id']} and {b['id']} lie on one another: each scene's `centre` is in the city's metres, or give each its `at`" for i, a_ in enumerate(S) for b in S[:i] if sum((p-q)**2 for p, q in zip(mid(a_), mid(b))) < 100]
     out = ROOT/'work/explore'/a.city; out.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(ROOT/'kits/core')); from lite import whole; old = whole.unfinished(at/'draft')
+    if old: raise SystemExit(old)
     if not a.drawn:
         with ProcessPoolExecutor(min(2, len(S))) as ex:
             for i, w, t in ex.map(one, [(a.city, a.folder, s, out) for s in S]): print(f'{i}: packed in {t:.0f} s'); bad += [f'{i}: {q}' for q in w]
