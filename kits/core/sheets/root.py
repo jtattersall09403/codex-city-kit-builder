@@ -262,9 +262,9 @@ def gill(N=1024, metres=1., seed=131, n=17):
     s = (N, N)
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
     g = np.random.default_rng(seed)
-    bend = .55*noise(seed, 1, 5, 1.6, stretch=2.5, shape=s)+.16*noise(seed+3, 4, 24, 1.2, stretch=2., shape=s)
+    bend = .30*noise(seed, 1, 4, 1.6, stretch=3.5, shape=s)+.05*noise(seed+3, 4, 24, 1.2, stretch=2., shape=s)
     q = abs(((xx*n+bend) % 1)*2-1)          # the long veins
-    p = abs(((xx*n*2+bend*2.6+.5*np.sin(yy*2*math.pi)) % 1)*2-1)          # finer ones that leave them and come back
+    p = abs(((xx*n*3+bend*3.2+.35*np.sin(yy*2*math.pi)) % 1)*2-1)          # finer ones that leave them and come back
     vein = np.exp(-(1-q)**2/.012)
     fine = np.exp(-(1-p)**2/.010)*ease(noise(seed+4, 1, 7, 1.4, stretch=2., shape=s), -.3, .8)
     fold = .5+.5*np.cos(q*math.pi)

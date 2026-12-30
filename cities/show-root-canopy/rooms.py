@@ -171,6 +171,8 @@ def trunk_house():
     trade.mat(F, (.55, -1.45, .002), .1, 1.05, 1.9, "straw", 3)
     trade.mat(F, (-1.75, -1.35, .002), .75, .95, 1.6, "brown", 5, "red")
     trade.mat(F, (0, .1, 3.202), .0, 1.1, 2.0, "straw", 8)
+    hang.pelt(F, (1.75, .55, .012), .5, 1.25, 1.7, .10, 51, (.60, .46, .33), 5200)
+    hang.pelt(F, (-.15, -.75, .012), 1.7, .95, 1.3, .06, 52, (.44, .36, .29), 4200)
     trade.mat(F, (0, .2, 6.402), .4, 1.6, 2.3, "straw", 9, "green")
     def rail(f, k, l, u0, u1, z, *a_, **kw):
         q_ = c.face(k, l)
@@ -362,6 +364,15 @@ def finish_basket(r, b, M, a):
     r.add(r.name+"In", M, what="the inside of the hanging room")
 
 
+def clear_of(ways, half):
+    """u of 0 to 1 as an angle round a chamber's wall that leaves out `half` a radian on each side of every way."""
+    a = np.linspace(-math.pi, math.pi, 721)
+    w = [q[0] if isinstance(q, tuple) else q for q in ways]
+    ok = np.array([all(abs((x-q+math.pi) % (2*math.pi)-math.pi) > half for q in w) for x in a])
+    k = a[ok]
+    return lambda u: k[np.clip((np.asarray(u, float)*(len(k)-1)).round().astype(int), 0, len(k)-1)]
+
+
 # ---- scene 2
 def root_road():
     r = Room("RootRoad", "The road inside the root", "ring", "nobody", "A round road the rootworms once used runs down inside the root, past a hollow where the gatherers kept their sap, to a hall where three roots braid.", "tapped-root")
@@ -401,7 +412,8 @@ def root_road():
     sap.drips(M, [(.8, -1.0, 4.4), (-1.0, .6, 4.4), (2.2, 2.0, 4.0), (3.4, -1.6, 4.5), (3.9, -2.6, 4.5), (-2.6, 3.6, 4.0), (-1.9, 2.6, 4.2)], 2, 1.9, .085)
     stuck = sap.glaze(M, H.skin, 1.55, 2.25, .03, .42, H.inward, .55, 3)
     sap.glaze(M, H.skin, -.35, .30, .04, .36, H.inward, .45, 6)
-    hang.creepers(M, lambda u, v: (H.skin((u*2-1)*math.pi, .10+v*.8), H.inward((u*2-1)*math.pi, .10+v*.8)), 34, 21, (.02, .08), rk.LIVE*np.array([.62, .54, .44]), 1., .9, .2)
+    W_ = clear_of(ka, .40)          # what creeps over the wall goes round the ways, never over them
+    hang.creepers(M, lambda u, v: (H.skin(W_(u), .10+v*.8), H.inward(W_(u), .10+v*.8)), 30, 21, (.02, .08), rk.LIVE*np.array([.62, .54, .44]), 1., .9, .2)
     Q.append(("Knot", M, kn))
     F = r.deco["KnotFit"] = mesh.Mesh()
     G_ = mesh.Mesh()          # moss where the sap's warmth keeps the wood wet, on the roots of the braid and over the floor
@@ -411,11 +423,27 @@ def root_road():
     hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), .9, 12) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
     HR = r.deco["KnotHair"] = mesh.Mesh()
     hr = mesh.Mesh()
-    hang.rootlets(hr, lambda u, v: (H.skin((u*2-1)*math.pi, .03+v*.7), H.inward((u*2-1)*math.pi, .03+v*.7)), 90, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    g7 = rk.rng(77)
+    for i in range(3):          # the braid stands on roots of its own: they leave its foot thick, fork, and go under the floor
+        a = i*2.1+.9
+        for j in range(5):
+            b_ = a+(j-2)*.62+g7.uniform(-.15, .15)
+            t_ = np.linspace(0, 1, 14)
+            l_ = g7.uniform(1.3, 2.5)
+            th = b_+.35*np.sin(t_*5+j)*t_
+            P_ = np.stack([2.3*math.cos(a)+(.75+l_*t_)*np.cos(th), 2.3*math.sin(a)+(.75+l_*t_)*np.sin(th), .42*(1-t_)**2.2+.05*(1-t_)+.03*np.sin(t_*13)-.06*t_], 1)
+            R_ = g7.uniform(.13, .24)
+            rk.tube(hr, P_, [R_*1.5, R_, R_*.7, R_*.4, R_*.15], 9, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*g7.uniform(.75, 1.05), tip=True)
+            for k_ in (6, 9):
+                e_ = np.array([math.cos(th[k_]+.8*(-1)**k_), math.sin(th[k_]+.8*(-1)**k_), 0])
+                q_ = P_[k_]+e_*np.linspace(0, .8, 7)[:, None]
+                q_[:, 2] = np.linspace(P_[k_][2], -.02, 7)
+                rk.tube(hr, q_, [R_*.45, R_*.3, R_*.1], 6, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*.9, tip=True)
+    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 90, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
     J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
     hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "mat", "mat", "trails"), 1.3, (.78, .84, .44))
     HR.add(hr, tuple(kn), 0.)
-    hang.creepers(G_, lambda u, v: (H.skin((u*2-1)*math.pi, .06+v*.86), H.inward((u*2-1)*math.pi, .06+v*.86)), 90, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
+    hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 80, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
     for i, (t, w_) in enumerate(((.05, 1.9), (2.15, 1.8))):          # the gatherers' screens still stand
         p, e_ = np.array([4.7*math.cos(t), 4.7*math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
         hang.zigzag(G_, p-e_*w_/2, p+e_*w_/2, .10, 1.72, ("straw", "brown", "straw", "brown"), .07, 7, 3+i)
@@ -882,7 +910,7 @@ def gill_hall():
         a = i*S+.35
         x, y = 2.9*math.cos(a), 2.9*math.sin(a)
         z = np.linspace(-.1, 5.0, 9)
-        rk.tube(M, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1), [.66, .40, .33, .37, .78], 20, rk.FLESH, fungus.PALE*.70, tip=False)
+        rk.tube(M, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1), [1.02, .60, .43, .36, .34, .36, .46, .78], 22, rk.FLESH, fungus.PALE*.70, tip=False)
         M.hull(np.array([(x+.4*math.cos(t), y+.4*math.sin(t), v) for t in np.arange(8)*E8 for v in (0, 4.)]))
         for j in range(1 if i == 3 else 0, 5):
             b = a+math.pi+(j*2.1-4.2)*.55
@@ -913,7 +941,8 @@ def gill_hall():
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
     fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 8, 1.3)
-    fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 7, .8)
+    fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 11, .85)
+    fungus.twigs(U_, [(4.4*math.cos(q), 4.4*math.sin(q), .02) for q in np.arange(9)*.7+.2], 19, 10, 1.1)
     V.add(U_, tuple(c), 0.)
     s_ = fungus.shut(2.7, 2.7, True, 5)
     r.add("ShutDoor", s_, e-de*.2, 1.2-S, "a doorway that had healed, sawn through")

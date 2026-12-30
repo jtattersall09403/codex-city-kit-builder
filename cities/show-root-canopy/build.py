@@ -19,7 +19,7 @@ from lite import mesh, shade
 
 SCENES = ("village", "rootroad", "eggbank", "caps", "fallen")
 WORK = ROOT/"work/root-canopy"
-BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe"          # a blade's foot stands in the mud: shaded like a solid it goes black
+BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip"          # a blade's foot stands in the mud: shaded like a solid it goes black
 SKIP = (rk.LEAF, rk.MOSS, rk.HIDE, rk.AMBER, rk.GLOW)
 TEX = r"Argonia\RootAndSap"
 

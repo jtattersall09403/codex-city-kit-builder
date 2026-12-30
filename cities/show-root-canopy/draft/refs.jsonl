@@ -62,61 +62,62 @@
 {"id": "show-root-canopy/f081a78896d0ebb5", "key": "ARGRcnHungHackle", "section": "crown-village", "pos": [326.2, -288.8, 375.2], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
 {"id": "show-root-canopy/98c416b19e080747", "key": "ARGRcnHungBloom", "section": "crown-village", "pos": [371.8, -237.5, 375.2], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
 {"id": "show-root-canopy/2b60373b5c254e86", "key": "ARGRcnRooRearing", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the root that rears out of the bank, furred with taps"}
-{"id": "show-root-canopy/3d7b93d72781657f", "key": "ARGRcnRooBracing", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "roots that hold the bank"}
-{"id": "show-root-canopy/520632721be30525", "key": "ARGRcnRooUndergrowth", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the bank"}
-{"id": "show-root-canopy/a6c01f75f2ffd6b9", "key": "ARGRcnRooGatherYard", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the gatherers' bench, creels, split wood and skins to dry"}
-{"id": "show-root-canopy/f9f076b15a5b6d2c", "key": "ARGRcnRooDownLog0", "section": "tapped-root", "pos": [14952.0, -182.0, 42.9], "turn": -0.3, "scale": 1, "what": "a log that came down with the bank"}
-{"id": "show-root-canopy/78fa376a0ca3a680", "key": "ARGRcnRooDownLog1", "section": "tapped-root", "pos": [15162.0, -350.0, 43.4], "turn": -2.7, "scale": 1, "what": "a log that came down with the bank"}
-{"id": "show-root-canopy/0f35c7153e18b689", "key": "ARGRcnRooSapSkins", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins of sap hung to thicken"}
-{"id": "show-root-canopy/5e44d7ca080cce82", "key": "ARGRcnRooRoadMouth", "section": "tapped-root", "pos": [15400.0, 280.0, 38.5], "turn": -0.0, "scale": 1, "what": "the mouth of the road inside the root"}
-{"id": "show-root-canopy/43f9869bc1be1ffe", "key": "ARGRcnRooHideShelter0", "section": "tapped-root", "pos": [16072.0, -112.0, 42.4], "turn": -0.35, "scale": 1, "what": "a shelter of laced hide"}
-{"id": "show-root-canopy/d907d7217d2ab88f", "key": "ARGRcnRooHideShelter1", "section": "tapped-root", "pos": [16282.0, 238.0, 30.6], "turn": -1.2, "scale": 1, "what": "a shelter of laced hide"}
-{"id": "show-root-canopy/f84201d200b8ff58", "key": "ARGRcnRooReeds", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
-{"id": "show-root-canopy/de6abbab70a3b8b5", "key": "ARGRcnRooSward", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
-{"id": "show-root-canopy/1c4e1d985791f8d5", "key": "ARGRcnRooHearth", "section": "tapped-root", "pos": [15862.0, -308.0, 35.2], "turn": -0.6, "scale": 1, "what": "a ring of clay and root for the fire"}
-{"id": "show-root-canopy/c86c1058bac665f5", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [15561.0, 182.0, 192.5], "turn": -2.4, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/c508f8b1c1cc091e", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [15523.8, 216.0, 192.5], "turn": -2.4, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/b6a61c709f2800ef", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [14770.0, -182.0, 203.0], "turn": -0.5, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/e88678e5e76f8e1e", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [14814.2, -157.8, 203.0], "turn": -0.5, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/10ec8219ace16bb0", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [16394.0, 42.0, 210.0], "turn": -2.6, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/48c17ae388832050", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [16350.8, 68.0, 210.0], "turn": -2.6, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/3818c0916095a4cb", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [16170.0, -168.0, 46.0], "turn": -0.0, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/042bba9cab128e10", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [16208.5, -140.0, 45.5], "turn": -1.1, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/505acf93a12171fd", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [16128.0, -189.0, 45.5], "turn": -2.2, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/a2b321aa5a82cc13", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [15603.0, -224.0, 30.8], "turn": -3.3, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/3c4c408d2f5c0e48", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [15645.0, -245.0, 30.4], "turn": -4.4, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/dbf71b3d1cf8dbc5", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [16324.0, 273.0, 35.0], "turn": -5.5, "scale": 1, "what": "a jar for sap"}
-{"id": "show-root-canopy/d7d789645b4f7a2c", "key": "ARGRcnRooTrough", "section": "tapped-root", "pos": [15442.0, -350.0, 37.3], "turn": -0.5, "scale": 1, "what": "a trough under the head of the root, half full"}
-{"id": "show-root-canopy/bb97ed1ef6b2f039", "key": "ARGRcnRooJetty", "section": "tapped-root", "pos": [15764.0, -469.0, 0.0], "turn": 1.5708, "scale": 1, "what": "the gatherers' landing"}
-{"id": "show-root-canopy/76c9ffce61ba341c", "key": "ARGRcnRooBoat", "section": "tapped-root", "pos": [15960.0, -1022.0, -14.0], "turn": -1.3, "scale": 1, "what": "a gatherers' boat"}
-{"id": "show-root-canopy/026be02672448708", "key": "ARGRcnRooStake0", "section": "tapped-root", "pos": [16485.0, -238.0, 39.2], "turn": -0.0, "scale": 1, "what": "a grave-stake"}
-{"id": "show-root-canopy/d760d56b9dcf0138", "key": "ARGRcnRooStake1", "section": "tapped-root", "pos": [16565.5, -199.8, 35.4], "turn": -1.0, "scale": 1, "what": "a grave-stake"}
-{"id": "show-root-canopy/6a75f6d776f2e723", "key": "ARGRcnRooStake2", "section": "tapped-root", "pos": [16646.0, -269.8, 32.7], "turn": -2.0, "scale": 1, "what": "a grave-stake"}
-{"id": "show-root-canopy/1fb9a53c70a6d018", "key": "ARGRcnRooStake0", "section": "tapped-root", "pos": [16726.5, -249.7, 30.6], "turn": -3.0, "scale": 1, "what": "a grave-stake"}
-{"id": "show-root-canopy/3ae3dcd15e0f3af2", "key": "ARGRcnRooStake1", "section": "tapped-root", "pos": [16807.0, -196.4, 30.4], "turn": -4.0, "scale": 1, "what": "a grave-stake"}
-{"id": "show-root-canopy/8bcdea3a071eb03c", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14280.0, 1190.0, 315.2], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3db728f64fe7a99b", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [16520.0, 1260.0, 329.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/e663a3b0c63e9350", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [15330.0, 1680.0, 343.6], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/b66884659184aec5", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13440.0, 840.0, 363.3], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/31d7f7779ce59184", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17500.0, 980.0, 336.8], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3fc96aa17b0e5618", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [17080.0, -140.0, 39.7], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/a4f9bfeb67186010", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14000.0, -210.0, 40.2], "turn": -5.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/120bea18986933e5", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13500.4, 1706.5, 342.6], "turn": -2.80887, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/39c27a5ae61b592a", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14548.2, 2640.9, 373.1], "turn": -4.45202, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/efa105c78db3e1ce", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [15981.3, 2609.6, 319.9], "turn": -0.84865, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d9116bf479534fb4", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17780.6, -186.4, 31.5], "turn": -3.63995, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ca8bbaa91331624d", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [15334.8, 2576.2, 317.0], "turn": -0.88429, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6d495b3a76d01aa6", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17045.6, 1500.6, 331.3], "turn": -3.45301, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ad3f99616c78f32f", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [12746.3, 51.3, 36.9], "turn": -3.24184, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/3f5bf3bdb76ebc66", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [12861.5, 679.4, 373.0], "turn": -1.10661, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ee549c348fb2c6d8", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13207.2, -580.9, -112.0], "turn": -4.37736, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/7291ee2247832a14", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [13905.5, 2250.6, 357.8], "turn": -1.07547, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/5c124d38455f67c0", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [14421.2, 2030.9, 363.2], "turn": -0.65134, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/ce891e0a0353ba94", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16002.0, -122.5, 197.8], "turn": -0.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/9937756ff0023acd", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16038.4, -109.2, 197.8], "turn": -1.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/5470ce7bd98e7268", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16074.8, -95.9, 197.8], "turn": -2.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/33ecb53ce316d025", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16111.2, -82.6, 197.8], "turn": -3.0, "scale": 1, "what": "a skin of sap hung to thicken"}
-{"id": "show-root-canopy/24f5346a62ee4bc8", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16147.6, -69.3, 197.8], "turn": -4.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/fe8a36bcaf7d8584", "key": "ARGRcnRooBankLip", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "turf over the cut bank, and the roots that hang from under it"}
+{"id": "show-root-canopy/6abe7063ec9aa650", "key": "ARGRcnRooBracing", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "roots that hold the bank"}
+{"id": "show-root-canopy/098873c41e487537", "key": "ARGRcnRooUndergrowth", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "moss, fern and creeper on the bank"}
+{"id": "show-root-canopy/6e13a0ce3672c7b5", "key": "ARGRcnRooGatherYard", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "the gatherers' bench, creels, split wood and skins to dry"}
+{"id": "show-root-canopy/df49db99d4a62103", "key": "ARGRcnRooDownLog0", "section": "tapped-root", "pos": [14952.0, -182.0, 42.9], "turn": -0.3, "scale": 1, "what": "a log that came down with the bank"}
+{"id": "show-root-canopy/c4e6d157b95e08d6", "key": "ARGRcnRooDownLog1", "section": "tapped-root", "pos": [15162.0, -350.0, 43.4], "turn": -2.7, "scale": 1, "what": "a log that came down with the bank"}
+{"id": "show-root-canopy/421ed632cefbe392", "key": "ARGRcnRooSapSkins", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "skins of sap hung to thicken"}
+{"id": "show-root-canopy/a869be642e9ff528", "key": "ARGRcnRooRoadMouth", "section": "tapped-root", "pos": [15400.0, 280.0, 38.5], "turn": -0.0, "scale": 1, "what": "the mouth of the road inside the root"}
+{"id": "show-root-canopy/6ee45e8fec80b2dc", "key": "ARGRcnRooHideShelter0", "section": "tapped-root", "pos": [16072.0, -112.0, 42.4], "turn": -0.35, "scale": 1, "what": "a shelter of laced hide"}
+{"id": "show-root-canopy/06164fde4ddb1b55", "key": "ARGRcnRooHideShelter1", "section": "tapped-root", "pos": [16282.0, 238.0, 30.6], "turn": -1.2, "scale": 1, "what": "a shelter of laced hide"}
+{"id": "show-root-canopy/dd8c104a70307b55", "key": "ARGRcnRooReeds", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
+{"id": "show-root-canopy/3424fd2f599a86c7", "key": "ARGRcnRooSward", "section": "tapped-root", "pos": [15400.0, 0.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
+{"id": "show-root-canopy/bdf0127b0ffccba9", "key": "ARGRcnRooHearth", "section": "tapped-root", "pos": [15862.0, -308.0, 35.2], "turn": -0.6, "scale": 1, "what": "a ring of clay and root for the fire"}
+{"id": "show-root-canopy/073294d65e03883f", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [15561.0, 182.0, 192.5], "turn": -2.4, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/74bbd0e38dd57a97", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [15523.8, 216.0, 192.5], "turn": -2.4, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/ff8230655af030f9", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [14770.0, -182.0, 203.0], "turn": -0.5, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/605964bd8c9f5b08", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [14814.2, -157.8, 203.0], "turn": -0.5, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/4fffd0e56b8052b7", "key": "ARGRcnRooLampArm", "section": "tapped-root", "pos": [16394.0, 42.0, 210.0], "turn": -2.6, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/a85cd1d0c91c7176", "key": "ARGRcnLamp", "section": "tapped-root", "pos": [16350.8, 68.0, 210.0], "turn": -2.6, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/a7354bc03aa533da", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [16170.0, -168.0, 46.0], "turn": -0.0, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/505acf93a12171fd", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [16208.5, -140.0, 45.5], "turn": -1.1, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/4cb8de7e6da234f8", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [16128.0, -189.0, 45.5], "turn": -2.2, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/445901ad49266c8e", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [15603.0, -224.0, 30.8], "turn": -3.3, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/5f5da272296a8c96", "key": "ARGRcnRooSapJar1", "section": "tapped-root", "pos": [15645.0, -245.0, 30.4], "turn": -4.4, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/8a30a594277993aa", "key": "ARGRcnRooSapJar0", "section": "tapped-root", "pos": [16324.0, 273.0, 35.0], "turn": -5.5, "scale": 1, "what": "a jar for sap"}
+{"id": "show-root-canopy/5d64ca86a8b6f2d5", "key": "ARGRcnRooTrough", "section": "tapped-root", "pos": [15442.0, -350.0, 37.3], "turn": -0.5, "scale": 1, "what": "a trough under the head of the root, half full"}
+{"id": "show-root-canopy/32991bb0c1a86f7b", "key": "ARGRcnRooJetty", "section": "tapped-root", "pos": [15764.0, -469.0, 0.0], "turn": 1.5708, "scale": 1, "what": "the gatherers' landing"}
+{"id": "show-root-canopy/1cd4740cd84149b3", "key": "ARGRcnRooBoat", "section": "tapped-root", "pos": [15960.0, -1022.0, -14.0], "turn": -1.3, "scale": 1, "what": "a gatherers' boat"}
+{"id": "show-root-canopy/2c7dab773bb085e9", "key": "ARGRcnRooStake0", "section": "tapped-root", "pos": [16485.0, -238.0, 39.2], "turn": -0.0, "scale": 1, "what": "a grave-stake"}
+{"id": "show-root-canopy/6d4cdd57ed5bd026", "key": "ARGRcnRooStake1", "section": "tapped-root", "pos": [16565.5, -199.8, 35.4], "turn": -1.0, "scale": 1, "what": "a grave-stake"}
+{"id": "show-root-canopy/3177d451c956f5b8", "key": "ARGRcnRooStake2", "section": "tapped-root", "pos": [16646.0, -269.8, 32.7], "turn": -2.0, "scale": 1, "what": "a grave-stake"}
+{"id": "show-root-canopy/a1d2d455392fe9d6", "key": "ARGRcnRooStake0", "section": "tapped-root", "pos": [16726.5, -249.7, 30.6], "turn": -3.0, "scale": 1, "what": "a grave-stake"}
+{"id": "show-root-canopy/9dc0629f167ceb23", "key": "ARGRcnRooStake1", "section": "tapped-root", "pos": [16807.0, -196.4, 30.4], "turn": -4.0, "scale": 1, "what": "a grave-stake"}
+{"id": "show-root-canopy/165dacbc9ece22d9", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14280.0, 1190.0, 315.2], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/2b1b7a8c7bdf39f0", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [16520.0, 1260.0, 329.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/7e739e71707e59be", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [15330.0, 1680.0, 343.6], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/b643925631c2ea48", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13440.0, 840.0, 363.3], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/28c3cab3407107ac", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17500.0, 980.0, 336.8], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ac28a1955ee56910", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [17080.0, -140.0, 39.7], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/a3d5b466dce7c419", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14000.0, -210.0, 40.2], "turn": -5.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/492f3b56fd5310a7", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13500.4, 1706.5, 342.6], "turn": -2.80887, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4097398ff966e2a2", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [14548.2, 2640.9, 373.1], "turn": -4.45202, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/dd6f5edaa1fae3b8", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [15981.3, 2609.6, 319.9], "turn": -0.84865, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/cb631ea7315a4bbc", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17780.6, -186.4, 31.5], "turn": -3.63995, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/ba2dfda6c5c9414e", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [15334.8, 2576.2, 317.0], "turn": -0.88429, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/73df577ed1e5d5e9", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [17045.6, 1500.6, 331.3], "turn": -3.45301, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/644cf02ccf09e452", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [12746.3, 51.3, 36.9], "turn": -3.24184, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/01ca33ccee3a4270", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [12861.5, 679.4, 373.0], "turn": -1.10661, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/6487d7b7473b75a8", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [13207.2, -580.9, -112.0], "turn": -4.37736, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/f1676c6f9a748a2b", "key": "ARGRcnRooFarTrunk0", "section": "tapped-root", "pos": [13905.5, 2250.6, 357.8], "turn": -1.07547, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/c1f1aa15758d45ba", "key": "ARGRcnRooFarTrunk1", "section": "tapped-root", "pos": [14421.2, 2030.9, 363.2], "turn": -0.65134, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/9937756ff0023acd", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16002.0, -122.5, 197.8], "turn": -0.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/5470ce7bd98e7268", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16038.4, -109.2, 197.8], "turn": -1.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/33ecb53ce316d025", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16074.8, -95.9, 197.8], "turn": -2.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/24f5346a62ee4bc8", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16111.2, -82.6, 197.8], "turn": -3.0, "scale": 1, "what": "a skin of sap hung to thicken"}
+{"id": "show-root-canopy/ed40108fc9e86207", "key": "ARGRcnHungSapSkin", "section": "tapped-root", "pos": [16147.6, -69.3, 197.8], "turn": -4.0, "scale": 1, "what": "a skin of sap hung to thicken"}
 {"id": "show-root-canopy/111590d9757927b0", "key": "ARGRcnEggArch", "section": "egg-bank", "pos": [-84.0, 15260.0, 38.5], "turn": -0.08, "scale": 1, "what": "the root's great hump, steps pared along its back"}
 {"id": "show-root-canopy/d0c8cc970b7b117f", "key": "ARGRcnEggRuns", "section": "egg-bank", "pos": [0.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the same root, going under and coming up"}
 {"id": "show-root-canopy/5a588b5941c92871", "key": "ARGRcnEggMinderBall", "section": "egg-bank", "pos": [-672.0, 14882.0, 87.5], "turn": -0.35, "scale": 1, "what": "the egg-minders' woven room, let into the bank"}
@@ -185,7 +186,7 @@
 {"id": "show-root-canopy/b8f976b005a95eda", "key": "ARGRcnCapReeds", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/9538c598c1da056a", "key": "ARGRcnCapSward", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/b7cf08dc081d5762", "key": "ARGRcnCapGreatCap", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the greatest of the three, its stem sawn into rooms"}
-{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15584.3, 15283.5, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
+{"id": "show-root-canopy/21bb41d2e893f64a", "key": "ARGRcnLeaf", "section": "three-caps", "pos": [15586.8, 15282.6, 252.0], "turn": -1.2208, "scale": 1, "what": "the boatmen's door, half way up the stem"}
 {"id": "show-root-canopy/ad7a38b21d03defd", "key": "ARGRcnCapShelfStair", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "shelf fungus grown into a stair"}
 {"id": "show-root-canopy/b8552e7eacac07fc", "key": "ARGRcnCapShelves", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "the landing before the door, and shelves that give light"}
 {"id": "show-root-canopy/50056cea5b36a018", "key": "ARGRcnCapEastCap", "section": "three-caps", "pos": [16135.0, 15785.0, 47.1], "turn": -0.0, "scale": 1, "what": "a lesser cap"}
@@ -200,7 +201,7 @@
 {"id": "show-root-canopy/4231f4ddbb926fd2", "key": "ARGRcnCapBoat", "section": "three-caps", "pos": [14658.0, 14630.0, -14.0], "turn": 1.2, "scale": 1, "what": "a river boat"}
 {"id": "show-root-canopy/dfc4725a8ed82cd6", "key": "ARGRcnCapLampArm", "section": "three-caps", "pos": [15148.0, 14938.0, 203.0], "turn": -1.2, "scale": 1, "what": "a bent withy for a lamp"}
 {"id": "show-root-canopy/78e30fa7a60c5e88", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15166.3, 14985.0, 203.0], "turn": -1.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15592.5, 15231.2, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/0bbb148a5e8a1b8f", "key": "ARGRcnLamp", "section": "three-caps", "pos": [15584.1, 15238.5, 423.5], "turn": -0.0, "scale": 1, "what": "a lamp of hide"}
 {"id": "show-root-canopy/d60bdefeecd2c8ba", "key": "ARGRcnCapLampPeg", "section": "three-caps", "pos": [15400.0, 15400.0, 0.0], "turn": -0.0, "scale": 1, "what": "a peg for the lamp by the door"}
 {"id": "show-root-canopy/ffeb5f71f06f9446", "key": "ARGRcnCapFarTrunk0", "section": "three-caps", "pos": [13720.0, 16450.0, 27.1], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
 {"id": "show-root-canopy/111926ece3ca0b3e", "key": "ARGRcnCapFarTrunk1", "section": "three-caps", "pos": [17150.0, 14910.0, 25.8], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
@@ -234,33 +235,34 @@
 {"id": "show-root-canopy/dc4e23a7198a655a", "key": "ARGRcnFalShapingWork", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "the shapers' bench, their staves, creels and wood"}
 {"id": "show-root-canopy/4c461bc60d9a6f16", "key": "ARGRcnFalReeds", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
 {"id": "show-root-canopy/4e0f65dc2f5e83c6", "key": "ARGRcnFalSward", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "what grows at the water's edge"}
-{"id": "show-root-canopy/733db3a90c42f93e", "key": "ARGRcnFalCanoe", "section": "fallen-tree", "pos": [7637.0, -15330.0, -7.0], "turn": -0.35, "scale": 1, "what": "a canoe drawn up on the bank"}
-{"id": "show-root-canopy/25f48f7ffe2deffa", "key": "ARGRcnFalYardLitter", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "curls of wood and staves leant to season"}
-{"id": "show-root-canopy/74c9bdcaa0e02d73", "key": "ARGRcnFalLadder", "section": "fallen-tree", "pos": [7952.0, -14871.5, 55.5], "turn": -0.0, "scale": 1, "what": "a ladder to the deck"}
-{"id": "show-root-canopy/9768e703e94ef7b3", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7812.0, -14889.0, 224.0], "turn": 1.2, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/454addab11ba4135", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7830.3, -14936.0, 224.0], "turn": 1.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/570ce6db23fbfaf1", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [8358.0, -14994.0, 343.0], "turn": 2.2, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/69978110c3d1679f", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [8328.3, -15034.7, 343.0], "turn": 2.2, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/1b8a3ca06b9ebed0", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7224.0, -15022.0, 245.0], "turn": 0.6, "scale": 1, "what": "a bent withy for a lamp"}
-{"id": "show-root-canopy/00a0e8d7130588dc", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7265.6, -15050.5, 245.0], "turn": 0.6, "scale": 1, "what": "a lamp of hide"}
-{"id": "show-root-canopy/c10babaf7a912b34", "key": "ARGRcnFalCutBridge", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a rope bridge, cut"}
-{"id": "show-root-canopy/f284cc76b757d7fd", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5880.0, -13860.0, -101.7], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/e6ac2ed1cdb48798", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9730.0, -14700.0, -97.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/28d2408f91e753b7", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [7910.0, -13160.0, -94.4], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/507e1b9df13da674", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7070.0, -13230.0, -97.9], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/337b9a55599d00b4", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5740.0, -15680.0, -93.7], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/6a838016aa6f88db", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9590.0, -15890.0, -95.9], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/5f157bdeeea355ec", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10024.5, -13344.1, -92.6], "turn": -3.65574, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/4b74371f77141ddd", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [10315.4, -13811.3, -104.1], "turn": -3.28533, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/01a08a044c7ef446", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10432.9, -14946.7, -96.1], "turn": -5.03125, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/05f26a585489fc1b", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7396.2, -12318.2, -104.8], "turn": -2.38898, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/e45deafd7ad54efc", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5338.7, -13210.2, -97.5], "turn": -1.72815, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/d94c6f297852d01d", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [6066.0, -12445.6, -95.0], "turn": -1.42347, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/e4ae6f535332eb21", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8444.3, -12011.4, -94.4], "turn": -2.27975, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/4ef469eb0c794167", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7910.6, -12060.9, -101.6], "turn": -1.34312, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/7676d503fc75057e", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [4973.6, -14426.1, -96.2], "turn": -1.15529, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/95f8db8c99e551df", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9353.4, -12714.9, -91.3], "turn": -3.95297, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/4e4fb3d962f8f6c3", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8825.5, -12703.6, -103.1], "turn": -3.22142, "scale": 1, "what": "a swamp cypress"}
-{"id": "show-root-canopy/66d53b2879231898", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/c66f8d9939db56d5", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
-{"id": "show-root-canopy/6c0a845065b5ba6e", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/9574d89c83cc37c4", "key": "ARGRcnFalJetty", "section": "fallen-tree", "pos": [8288.0, -15218.0, 0.0], "turn": 1.5708, "scale": 1, "what": "a plank landing for the shapers' boats"}
+{"id": "show-root-canopy/63df22c19a568b6e", "key": "ARGRcnFalCanoe", "section": "fallen-tree", "pos": [7637.0, -15330.0, -7.0], "turn": -0.35, "scale": 1, "what": "a canoe drawn up on the bank"}
+{"id": "show-root-canopy/ea245f58e53b7c33", "key": "ARGRcnFalYardLitter", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "curls of wood and staves leant to season"}
+{"id": "show-root-canopy/98b0f270fd2d579e", "key": "ARGRcnFalLadder", "section": "fallen-tree", "pos": [7952.0, -14871.5, 55.5], "turn": -0.0, "scale": 1, "what": "a ladder to the deck"}
+{"id": "show-root-canopy/85a230571214aa8c", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7812.0, -14889.0, 224.0], "turn": 1.2, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/099ae3c2d637216e", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7830.3, -14936.0, 224.0], "turn": 1.2, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/196329742abda969", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [8358.0, -14994.0, 343.0], "turn": 2.2, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/479c5f7a0b009b8e", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [8328.3, -15034.7, 343.0], "turn": 2.2, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/5a8df212ad334482", "key": "ARGRcnFalLampArm", "section": "fallen-tree", "pos": [7224.0, -15022.0, 245.0], "turn": 0.6, "scale": 1, "what": "a bent withy for a lamp"}
+{"id": "show-root-canopy/5f8ada5a3f551bd6", "key": "ARGRcnLamp", "section": "fallen-tree", "pos": [7265.6, -15050.5, 245.0], "turn": 0.6, "scale": 1, "what": "a lamp of hide"}
+{"id": "show-root-canopy/a4ed6e5924972674", "key": "ARGRcnFalCutBridge", "section": "fallen-tree", "pos": [7700.0, -14700.0, 0.0], "turn": -0.0, "scale": 1, "what": "a rope bridge, cut"}
+{"id": "show-root-canopy/07eccc9b70bc8263", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5880.0, -13860.0, -101.7], "turn": -0.2, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/b3d0679039639ebf", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9730.0, -14700.0, -97.3], "turn": -1.3, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4668192a27ef2f8b", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [7910.0, -13160.0, -94.4], "turn": -2.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/daeae4f6c2b5c5c4", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7070.0, -13230.0, -97.9], "turn": -4.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/9f9fdb387f1a0c46", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5740.0, -15680.0, -93.7], "turn": -0.8, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/caa6525f4d3a46a0", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9590.0, -15890.0, -95.9], "turn": -2.0, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/bfcce9ab099a738a", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10024.5, -13344.1, -92.6], "turn": -3.65574, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/4fb06bab185f7a1f", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [10315.4, -13811.3, -104.1], "turn": -3.28533, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/058b393c5ccb9275", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [10432.9, -14946.7, -96.1], "turn": -5.03125, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/dcdfc05bdca73e6c", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7396.2, -12318.2, -104.8], "turn": -2.38898, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/c2d59299ae3bd393", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [5338.7, -13210.2, -97.5], "turn": -1.72815, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/0041248da64bc1c6", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [6066.0, -12445.6, -95.0], "turn": -1.42347, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/8eb282a15cf17305", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8444.3, -12011.4, -94.4], "turn": -2.27975, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/3377ad6818632574", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [7910.6, -12060.9, -101.6], "turn": -1.34312, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/69b5e66250bee13f", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [4973.6, -14426.1, -96.2], "turn": -1.15529, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/d80de0fbcb41c62b", "key": "ARGRcnFalFarTrunk1", "section": "fallen-tree", "pos": [9353.4, -12714.9, -91.3], "turn": -3.95297, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/1fe5400a0fda6158", "key": "ARGRcnFalFarTrunk0", "section": "fallen-tree", "pos": [8825.5, -12703.6, -103.1], "turn": -3.22142, "scale": 1, "what": "a swamp cypress"}
+{"id": "show-root-canopy/f388427044fd4eba", "key": "ARGRcnHungSwampLeaf", "section": "fallen-tree", "pos": [7322.0, -15042.8, 210.6], "turn": -5.55952, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/09b2db51c66cc92a", "key": "ARGRcnHungHackle", "section": "fallen-tree", "pos": [7378.0, -15037.8, 210.6], "turn": -4.9674, "scale": 1, "what": "herbs hung to dry"}
+{"id": "show-root-canopy/c6f0e4da28787d56", "key": "ARGRcnHungBloom", "section": "fallen-tree", "pos": [7462.0, -15030.2, 210.6], "turn": -1.68742, "scale": 1, "what": "herbs hung to dry"}

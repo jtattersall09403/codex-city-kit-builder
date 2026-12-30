@@ -84,6 +84,23 @@ def outside():
         Q[0, 2] -= t*2
         rk.tube(M, Q, [t*1.2, t, t*.75, t*.3], 6 if t > .1 else 5, rk.STRAND, rk.DEAD*g_.uniform(.6, 1.), tip=True)
     hang.mossy(M, .85, seed=6)
+    LIP = mesh.Mesh()          # the bank's lip: turf that hangs over the cut, and the fine roots that hang out from under it
+    xs = np.r_[np.linspace(-15, -2.6, 90), np.linspace(2.6, 17, 104)]
+    for i, x in enumerate(xs):
+        b_ = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)
+        ys = np.linspace(b_-4.4, b_+.9, 24)
+        zs = np.array([float(g(x, y)) for y in ys])
+        k = int(np.argmax(zs > zs.max()*.86))
+        y, z = ys[k], zs[k]
+        for j in range(2):
+            hang.tuft(LIP, (x+g_.uniform(-.1, .1), y+g_.uniform(-.25, .5), z+g_.uniform(-.02, .05)), g_.uniform(.22, .5), 4, g_, (.48, .66, .28), spread=1.1, w=.026)
+        for j in range(1+i % 2):          # each hangs free of the clay, forks once
+            l_, w_ = g_.uniform(.5, 1.9), g_.uniform(-.3, .3)
+            q = np.linspace(0, 1, 7)
+            Q = np.stack([x+w_*q+.05*np.sin(q*9+i+j), y-.10-.42*np.sin(q*1.5)*l_/1.6-.12*np.sin(q*7+j), z-.05-l_*q], 1)
+            Q[:, 2] = np.maximum(Q[:, 2], [float(g(u, v))+.03 for u, v in Q[:, :2]])
+            rk.tube(LIP, Q, [.022, .013, .004], 3, rk.STRAND, rk.DEAD*np.array([.80, .62, .46])*g_.uniform(.6, 1.2), tip=True)
+    P.put("BankLip", 0, 0, 0, 0, "turf over the cut bank, and the roots that hang from under it", LIP, True)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
     for i in range(5):

@@ -18,7 +18,7 @@ PALE, DIM = np.array([1., .97, .90]), np.array([.72, .66, .58])
 
 
 def stem(r=2.8, h=14., seed=1, **k):
-    q = dict(flare=.75, foot=1.7, lobes=6, taper=.30, flute=.07, ridge=.55, top="flat", mat=FLESH, inner=FLESH, tint=PALE, curve=.8)
+    q = dict(flare=.75, foot=1.7, lobes=9, taper=.30, flute=.13, ridge=.95, top="flat", mat=FLESH, inner=FLESH, tint=PALE, curve=.8)
     q.update(k)
     return Trunk(r, h, seed, **q)
 
@@ -52,14 +52,14 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     w = np.interp(b, a, lip)
     d = np.interp(b, a, drop)
     p = np.r_[.985, np.linspace(.93, max(.10, stem_r*.55/R), 5)]
-    deep = np.array([.0, .30, .46, .50, .44, .26])*h*.42
+    deep = np.array([.0, .42, .62, .66, .58, .34])*h*.46
     zz = np.interp(p, [.12, .5, .8, .93, .985], [.42, .30, .10, -.10, -.27])*h
     Y = np.stack([c[0]+p[:, None]*w*R*np.cos(b), c[1]+p[:, None]*w*R*np.sin(b), c[2]+zz[:, None]+d*p[:, None]**3-sag*p[:, None]**4-deep[:, None]*(np.arange(m+1) % 2)], -1)
-    col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.05, .40)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
+    col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.05, .22)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
     sheet(M, FLESH, Y, np.stack([np.broadcast_to((1-p)[:, None]*R/2, Y.shape[:2]), np.broadcast_to(np.arange(m+1)[None]*.21, Y.shape[:2])], -1), np.broadcast_to((0, 0, -1.), Y.shape), col)
-    tc = np.linspace(0, 2*math.pi, n*2+1)          # what is left of the veil: a torn hem of flesh round the rim
+    tc = np.linspace(0, 2*math.pi, n*5+1)          # what is left of the veil: a torn hem of flesh round the rim
     wl, wd = np.interp(tc, a, lip), np.interp(tc, a, drop)
-    l = R*.055*(.5+.5*np.abs(np.sin(tc*5+ph[0]))**2+.7*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.25*np.abs(np.sin(tc*29)))
+    l = R*.050*(.25+.5*np.abs(np.sin(tc*5+ph[0]))**2+1.5*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.55*np.abs(np.sin(tc*29))*np.abs(np.sin(tc*17+1)))
     l[-1] = l[0]
     H = np.stack([np.stack([c[0]+k_*wl*R*np.cos(tc), c[1]+k_*wl*R*np.sin(tc), c[2]-.24*h+wd-sag-v_*l], -1) for k_, v_ in ((.992, -.3), (.985, .35), (.955, 1.))])
     rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
@@ -133,7 +133,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
         l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.025*np.sin(t*24+i*2))
-        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.09*g.random(len(q))**4)          # torn along its hem
+        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.03*g.random(len(q)))          # torn along its hem
         l = np.minimum(l, np.maximum(zt-under, .10))
         T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))
