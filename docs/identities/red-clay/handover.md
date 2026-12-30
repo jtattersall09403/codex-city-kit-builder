@@ -49,3 +49,23 @@
 4. The Dunmer hall: a plain square room so far.
 5. The potters' hill from the road at dusk, against `mound-village.jpg`: ours has less smoke, moss and age.
 6. The inside of the kiln: how a fired chamber's wall looks, glazed and slagged.
+
+## What the reader said
+
+One sitting, 32 pictures of ours: **24 broken, 8 basic, none good.** The kit is far from its bar of 90. Each picture's own words are in `cities/show-red-clay/draft/seen.json`. The reader says that many of its tiles of the hill, the lake wall and the mud mouth were not shown to it, and that it looked at those 21 again at full size only: a second sitting on the cured pictures should cut them smaller. Of the two finished cities set among them it called Thorn basic and Tsonac good.
+
+What comes back most, with where I would look first. The causes are my reading of the code and are not yet proved:
+
+| Fault | Pictures | Look first at |
+| --- | --- | --- |
+| Flat shards and hard triangles in vaults, jambs, broken lips, cliffs | about 20 | `Clay.uv`: neighbouring faces change between the round and the side laying one by one, so a face stands out as a patch. Choose it by region, not by face. Then `Clay.faces`: too few triangles where a body bends; and `ragged` at the grid's own size |
+| Friezes cut into teeth or drawn straight over openings | hill 6, lake 7, stormhold 6 | `Clay.skin`: a band is kept or dropped by whole faces; cut along its ends as `edge` does for a rule |
+| The totem is a mass of facets | mud 8 | give it a body of its own, as the houses have |
+| Stair on the back of the lake wall reads as a broken sliver | lake 4 | `earth.stair(lip=)`: a wider step, a landing that shows, windows on that face |
+| Balcony struts end in air | lake 1, 2 | `yard.balcony`: the wall leans in, so the struts miss it: read the wall's face |
+| Shelf boards stand out of their niches | hill 6, stormhold 6 | `rooms.niche(board=True)`: cut the board to the arch |
+| Root ends cut off flat at the wall | hill 8 | start them a metre deeper in the clay |
+| Cloth runs up through the tower | hill 2 | `hill.py`, the fourth pole |
+| Falling water is torn sheets | stormhold 1, 5 | leave it out and mark the spot: the game's own takes its place |
+| Bare great faces: counter, causeway, plinth, kilns | many | an edge, a coping, wear, coils that show: this is what the studies are for |
+| Lights with no lamp, candle through a shelf, hides and frames that float, reeds in the causeway | 8 | the explorer's own stand-ins and its scatter, or our `fires` rows with no lamp in `held`: look at each before curing |
