@@ -14,6 +14,7 @@ import math
 from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageDraw
+from . import field
 from .field import develop, ease, mix, noise
 from .masonry import lin
 
@@ -78,6 +79,20 @@ def hide(look=Hide(), n=1024):
         m = t.stop-t.start
         if k == 'hide':
             c, h, thick, v = _skin(look, n, (n, n))
+            # laid as leather lies: folds that cross one another, lit on one lip; the knife's strokes; hair left in patches; rings where it was wet
+            q = lambda k, lo, hi, b=1.4, **w: noise(s+k, lo, hi, b, shape=(n, n), **w)
+            wx, wy = 14*q(60, 2, 20), 14*q(61, 2, 20)
+            yy, xx = np.mgrid[:n, :n]
+            warp = lambda a: a[(yy+wy*n/1024).astype(int) % n, (xx+wx*n/1024).astype(int) % n]
+            bill = lambda k, lo, hi, b, e: 1-np.minimum(1, np.abs(warp(q(k, lo, hi, b, stretch=e)))/1.1)**.62          # crumpled: broad cushions between sharp folds
+            fold = 1.0*bill(62, 3, 9, 1.4, .7)*ease(q(66, 1, 5, 1.2), -.7, .8)+.62*bill(63, 8, 26, 1.3, 1.5)*ease(q(67, 1, 7, 1.2), -.5, .9)+.34*bill(64, 26, 80, 1.1, .8)
+            soft = field.blur(fold, n/500); lip = soft-np.roll(soft, (round(n/220), round(n/340)), (0, 1)); crease = np.clip(soft-.62, 0, 1)*1.1
+            knife = q(70, 20, 300, .7, stretch=9.)*ease(q(71, 1, 6, 1.2), .1, 1.2)
+            hair = ease(q(72, 30, 400, .5, stretch=.12), .5, 1.9)*ease(q(73, 1, 9, 1.3), .7, 1.5)
+            wet = q(74, 1, 7, 1.5); ring = np.exp(-((wet-.75)/.07)**2)+.45*ease(wet, .75, .95)
+            c = c*(1+np.clip(1.15*lip, -.42, .42)+.03*knife)[..., None]
+            c = mix(c, lin(look.dark)*.55, (.52*crease+.45*hair+.26*ring*(1-.5*look.smoke)).clip(0, .85))
+            h = h-.0052*soft+.0002*knife+.0014*hair
             C[t], H[t] = c[t], h[t]
             G[t] = .16+.10*(1-thick[t])
         elif k in ('bone', 'horn'):
@@ -90,6 +105,10 @@ def hide(look=Hide(), n=1024):
             C[t] = mix(c, lin(look.dark), np.clip(.20*ease(z, .2, 2), 0, 1))
             H[t] = (.0012 if k != 'bone' else .0004)*g+.002*z-.0030*crack-.0020*pit
             G[t] = .22
+            if k == 'bone':                                 # it splits along its length as it dries, and is stained in the splits and where it was held
+                split = np.exp(-(noise(s+80, 1, 40, 1.1, stretch=.035, shape=(n, n))[t]/.085)**2)*ease(noise(s+81, 1, 9, 1.2, stretch=.4, shape=(n, n))[t], -.2, .9)
+                old = ease(noise(s+82, 1, 12, 1.4, stretch=.5, shape=(n, n))[t], .1, 1.6)
+                C[t] = mix(C[t], lin(look.dark)*.5, (.72*split+.34*old).clip(0, .85)); H[t] -= .0028*split
         else:
             y, x = np.mgrid[:m, :n].astype('f4')
             y, w = y/m, n/CELLS
@@ -219,8 +238,14 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
         k = max(1, round(look.sewn)); Q = np.array([((i+.5*(j % 2)+g.uniform(.15, .85))*w/1.5, (j+g.uniform(.2, .8))*t/k) for i in range(-1, 6) for j in range(-1, 2*k+1)])
         d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(N, n).astype('f4'); i0 = i[:, 0].reshape(N, n)
         seam, rim, each = np.exp(-(far/4.6)**2), np.exp(-far/34.), g.uniform(.34, 1.12, len(Q)).astype('f4')[i0]
-        along = np.sin((xx+yy)*.17+3*wob)*np.sin((xx-yy)*.17-3*wob); seam = np.maximum(seam, ((far < 11) & (along > .52)).astype('f4')*.85)
-        c = mix(c, lin(look.dark), (.55*rim+.30*(1.1-each)).clip(0, .8)); h = h+.0022*rim-.003*seam
+        i1 = i[:, 1].reshape(N, n); way = Q[i1]-Q[i0]; way /= np.linalg.norm(way, axis=-1, keepdims=True)+1e-9; way *= np.where(i0 < i1, 1, -1)[..., None]
+        run = ((-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/27.)                      # how far along its seam: a stitch every 27 dots, across it, both hides drawn in at each
+        near = np.abs(run % 1-.5); thread = ((near < .15) & (far < 19)).astype('f4'); hole = np.exp(-((far-19)/4.)**2)*(near < .20); pull = np.exp(-far/40.)*np.cos(run*math.tau)
+        pale = ease(noise(look.seed+913, 2, 14, 1.3, shape=(N, n)), .3, 1.6)*.5; stain = ease(noise(look.seed+914, 3, 22, 1.5, shape=(N, n)), .2, 1.7)
+        crease = np.exp(-(noise(look.seed+915, 3, 26, 1.4, shape=(N, n))/.045)**2)*ease(noise(look.seed+916, 2, 9, 1.2, shape=(N, n)), .0, 1.)
+        c = mix(c, lin(look.dark), (.60*rim+.40*(1.1-each)+.50*stain+.22*crease+.10*pull*(pull > 0)).clip(0, .85)); c = c*(1+.35*pale)[..., None]
+        h = h+.0022*rim-.003*seam+.0045*thread+.0016*pull-.0022*crease; seam = np.maximum(seam*(1-thread), .9*hole)
+        rim = np.maximum(rim, .80*thread); thick = thick+.62*stain+.40*crease+.16*pull-.22*pale; c = mix(c, lin((128, 98, 60)), .8*thread)
     c = mix(c, lin(look.paint), M*.93)
     c = mix(c, lin(look.paint), .8*seam)
     through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(N, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each
