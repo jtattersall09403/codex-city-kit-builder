@@ -1,0 +1,54 @@
+"""The same physical stock must survive different wear, colour and receiving widths."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture(scope="module")
+def kit():
+    # The show runs with its own stock, bays and works modules.
+    location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
+    paths = sys.path[:]
+    names = ("stock", "bays", "works_ay")
+    old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
+    try:
+        sys.path.insert(0, str(location))
+        import stock
+        import works_ay
+        yield stock, works_ay
+    finally:
+        sys.path[:] = paths
+        for name in names:
+            sys.modules.pop(name, None)
+        sys.modules.update(old)
+
+
+@pytest.mark.parametrize("span,gap", [(7.32, 3.), (3.66, 1.96), (9., 4.5)])
+def test_foreign_sill(kit, span, gap):
+    stock, _ = kit
+    part = stock.shoulder(span, gap)
+    p = part.merged()[stock.WHITE][0]
+    assert np.isclose(p[..., 2].max(), 0.)
+    assert np.isclose(abs(p[..., 0]).max(), span/2)
+    # No face or solid bridges the opening.
+    assert np.all(np.abs(p[..., 0].mean(1)) >= gap/2 - 1e-6)
+    for x, _, _, w, *_ in part.boxes:
+        assert np.isclose(abs(x) - w/2, gap/2)
+
+
+def test_palette_does_not_repaint_neighbours(kit):
+    stock, works = kit
+    part = works.column(6., .31, broken=3.4)
+    before = part.merged()[stock.WHITE]
+    tint = [.66, .92, .84]
+    second = stock.finish(lambda: part, colours={stock.WHITE: tint})
+    after = second.merged()[stock.WHITE]
+    np.testing.assert_allclose(after[2], np.clip(before[2]*tint, 0., 1.), atol=1e-6)
+    np.testing.assert_array_equal(part.merged()[stock.WHITE][2], before[2])
+    np.testing.assert_allclose(after[0], before[0])
+    np.testing.assert_allclose(after[1], before[1])
+    np.testing.assert_allclose(part.boxes, second.boxes)
+    with pytest.raises(ValueError):
+        stock.finish(lambda: part, colours={stock.WHITE: [-1, 0, 1]})

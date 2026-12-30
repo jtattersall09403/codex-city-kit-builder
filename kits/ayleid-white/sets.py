@@ -6,6 +6,8 @@ Each entry is one bay of wall: a made piece, what lies on it, and why. A bay wit
 furnish.json beside this file says the same for a reader: rooms by kind, their pieces, loose things, colours, amounts and habits.
 """
 import math
+import json
+from pathlib import Path
 
 import numpy as np
 
@@ -99,15 +101,16 @@ PIECES = dict(
     chest=("AyCoffer", W.coffer, .50, "container", None, (1.2, .7, .75), "held ayleid reliquary: a record only"),
     wreck=("AyPressFallen", fallen_press, .5, "dressing", None, (2., 1.6, .4), "nothing held is broken white stone"))
 
-# set: [(piece, [what may lie on it], the goods' kind, why)]
-SETS = dict(
-    arms=[("press", [MOON, STRAPS, DAGGER, CUP], "tools", "a rack of the lord's guard, half emptied by whoever came first"), ("seat", [], "", "a guard's seat, worn hollow"), ("urn", [], "", "lamp oil once"), ("bearer", [], "", "one of the hall's bearers"), ("bench", [CUP, STRAPS], "household", "somebody rested here and left in a hurry"), ("wreck", [], "", "a press thrown down for what was in it")],
-    shrine=[("bearer", [], "", "one of the hall's bearers: it has no face, as none of them has"), ("bowl", [GARNET, SILVER, BONES], "offerings", "what was given, and nobody has dared to take"), ("plinth", [AMETHYST, CANDLE, BOWL], "offerings", "an offering for the Ten Ancestors"), ("urn", [], "", "water for the hands"), ("lamp", [], "", "a crystal kept for this wall")],
-    tomb=[("urn", [], "", "his household's ashes"), ("shard", [], "", "broken for its ring"), ("chest", [], "", "grave goods"), ("bowl", [GOLD, GARNET, BONES], "offerings", "gold for the road down"), ("bearer", [], "", "it was set to watch him"), ("plinth", [SILVER, BONE], "offerings", "what he was proudest of")],
-    bath=[("bench", [LINEN, RESIN], "household", "a bather's place"), ("bowl", [RESIN, BOWL], "household", "scented resin for the water"), ("urn", [], "", "oil"), ("shard", [], "", "the flood knocked it over"), ("press", [LINEN, BEAKER, RESIN, BOWL], "household", "towels, oils and combs"), ("seat", [], "", "to lie down hot from the water")],
-    work=[("press", [CHISEL, SILVER, GARNET, BEAKER], "tools", "tools and what they were used on"), ("table", [CHISEL, BONES, BEAKER, NOTE], "tools", "a second bench, for the fine work"), ("urn", [], "", "ground bone"), ("plinth", [BONE, CHISEL], "tools", "a piece begun and left"), ("shard", [], "", "plaster gone hard in it")],
-    books=[("press", [BOOK, NOTE, CANDLE], "papers", "the few that were shelved by hand"), ("bench", [BOOK, NOTE], "papers", "a reader's place, the book still open"), ("table", [BOOK, NOTE, CANDLE, CUP], "papers", "a copyist's table"), ("lamp", [], "", "a reading crystal"), ("wreck", [], "", "a press that its own books pushed over")],
-    camp=[("bench", [CUP, TORCH, DISH], "household", "looters eat here"), ("shard", [], "", "used as a bucket, then not"), ("plinth", [CANDLE, SILVER, GARNET], "household", "what they mean to sell"), ("wreck", [], "", "searched")])
+CATALOGUE = json.loads(Path(__file__).with_name("furnish.json").read_text())
+SETS = {name: [(piece["piece"], piece["items"], piece["goods"], piece["why"]) for piece in group]
+        for name, group in CATALOGUE["groups"].items()}
+
+
+def furnish(h, zone, use, **options):
+    """Pick the Barsaebic group and its default share by the intended use."""
+    profile = CATALOGUE["people"]["barsaebic"]["rooms"][use]
+    options.setdefault("share", profile["share"])
+    return dress(h, zone, profile["group"], **options)
 
 
 def dress(h, zone, what, share=.6, owner="free", lock=0, most=99):

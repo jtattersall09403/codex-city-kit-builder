@@ -115,3 +115,36 @@ def slab(m, mat, x0, y0, x1, y1, z0, z1, ease=.03, col=1., under=False, row=None
 def turn(p, a):
     c, s = math.cos(a), math.sin(a)
     return np.array([p[0]*c-p[1]*s, p[0]*s+p[1]*c, *p[2:]])
+
+
+def finish(make, *dimensions, colours=None, **settings):
+    """Construct at the requested dimensions and multiply linear RGB per sheet.
+
+    Example: finish(works_ay.column, 6., .31, broken=3.4,
+                    colours={WHITE:(.82, .95, .90), TRIM:(.72, .84, .80)})
+    Native dimensions preserve tile frequency, contacts and the collision skin.
+    A new mesh owns its colours even if the source builder caches its work.
+    """
+    source = make(*dimensions, **settings)
+    result = mesh.Mesh().add(source)
+    for mat, colour in (colours or {}).items():
+        if mat not in OWN:
+            raise KeyError(mat)
+        rgb = np.asarray(colour, float)
+        if rgb.shape != (3,) or not np.isfinite(rgb).all() or np.min(rgb) < 0:
+            raise ValueError(f"Expected three nonnegative colour multipliers for {mat}")
+        for _, _, c, _ in result.parts.get(mat, ()):
+            c[:] = np.clip(c*rgb, 0., 1.)
+    return result
+
+
+def shoulder(width=7.32, opening=3., depth=.60, height=.45, colours=None):
+    """Two buried return stones centred on a clear passage, top at z=0."""
+    if not (width > opening > 0 and min(depth, height, (width-opening)/2) > .08):
+        raise ValueError("The passage needs a positive bearing on each side")
+    m = mesh.Mesh()
+    for side in (-1, 1):
+        a,b = sorted([side*opening/2, side*width/2])
+        slab(m, WHITE, a, -depth, b, 0, -height, 0, .018)
+        m.solid(((a+b)/2, -depth/2, -height/2), (b-a, depth, height))
+    return finish(lambda: m, colours=colours)

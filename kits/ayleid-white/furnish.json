@@ -1,0 +1,393 @@
+{
+  "groups": {
+    "arms": [
+      {
+        "piece": "press",
+        "items": [
+          "Skyrim.esm:05AD9F",
+          "Skyrim.esm:0800E4",
+          "Skyrim.esm:01397E",
+          "Skyrim.esm:0319E3"
+        ],
+        "goods": "tools",
+        "why": "a rack of the lord's guard, half emptied by whoever came first"
+      },
+      {
+        "piece": "seat",
+        "items": [],
+        "goods": "",
+        "why": "a guard's seat, worn hollow"
+      },
+      {
+        "piece": "urn",
+        "items": [],
+        "goods": "",
+        "why": "lamp oil once"
+      },
+      {
+        "piece": "bearer",
+        "items": [],
+        "goods": "",
+        "why": "one of the hall's bearers"
+      },
+      {
+        "piece": "bench",
+        "items": [
+          "Skyrim.esm:0319E3",
+          "Skyrim.esm:0800E4"
+        ],
+        "goods": "household",
+        "why": "somebody rested here and left in a hurry"
+      },
+      {
+        "piece": "wreck",
+        "items": [],
+        "goods": "",
+        "why": "a press thrown down for what was in it"
+      }
+    ],
+    "shrine": [
+      {
+        "piece": "bearer",
+        "items": [],
+        "goods": "",
+        "why": "one of the hall's bearers: it has no face, as none of them has"
+      },
+      {
+        "piece": "bowl",
+        "items": [
+          "Skyrim.esm:063B45",
+          "Skyrim.esm:05ACE3",
+          "Skyrim.esm:034CDD"
+        ],
+        "goods": "offerings",
+        "why": "what was given, and nobody has dared to take"
+      },
+      {
+        "piece": "plinth",
+        "items": [
+          "Skyrim.esm:063B46",
+          "Skyrim.esm:0B9BE0",
+          "ArgonianLakeHouse.esl:00000C"
+        ],
+        "goods": "offerings",
+        "why": "an offering for the Ten Ancestors"
+      },
+      {
+        "piece": "urn",
+        "items": [],
+        "goods": "",
+        "why": "water for the hands"
+      },
+      {
+        "piece": "lamp",
+        "items": [],
+        "goods": "",
+        "why": "a crystal kept for this wall"
+      }
+    ],
+    "tomb": [
+      {
+        "piece": "urn",
+        "items": [],
+        "goods": "",
+        "why": "his household's ashes"
+      },
+      {
+        "piece": "shard",
+        "items": [],
+        "goods": "",
+        "why": "broken for its ring"
+      },
+      {
+        "piece": "chest",
+        "items": [],
+        "goods": "",
+        "why": "grave goods"
+      },
+      {
+        "piece": "bowl",
+        "items": [
+          "Skyrim.esm:05AD9E",
+          "Skyrim.esm:063B45",
+          "Skyrim.esm:034CDD"
+        ],
+        "goods": "offerings",
+        "why": "gold for the road down"
+      },
+      {
+        "piece": "bearer",
+        "items": [],
+        "goods": "",
+        "why": "it was set to watch him"
+      },
+      {
+        "piece": "plinth",
+        "items": [
+          "Skyrim.esm:05ACE3",
+          "Skyrim.esm:03ADA4"
+        ],
+        "goods": "offerings",
+        "why": "what he was proudest of"
+      }
+    ],
+    "bath": [
+      {
+        "piece": "bench",
+        "items": [
+          "Skyrim.esm:034CD6",
+          "King of the Murkmire.esp:080CB0"
+        ],
+        "goods": "household",
+        "why": "a bather's place"
+      },
+      {
+        "piece": "bowl",
+        "items": [
+          "King of the Murkmire.esp:080CB0",
+          "ArgonianLakeHouse.esl:00000C"
+        ],
+        "goods": "household",
+        "why": "scented resin for the water"
+      },
+      {
+        "piece": "urn",
+        "items": [],
+        "goods": "",
+        "why": "oil"
+      },
+      {
+        "piece": "shard",
+        "items": [],
+        "goods": "",
+        "why": "the flood knocked it over"
+      },
+      {
+        "piece": "press",
+        "items": [
+          "Skyrim.esm:034CD6",
+          "ArgonianLakeHouse.esl:00000B",
+          "King of the Murkmire.esp:080CB0",
+          "ArgonianLakeHouse.esl:00000C"
+        ],
+        "goods": "household",
+        "why": "towels, oils and combs"
+      },
+      {
+        "piece": "seat",
+        "items": [],
+        "goods": "",
+        "why": "to lie down hot from the water"
+      }
+    ],
+    "work": [
+      {
+        "piece": "press",
+        "items": [
+          "Journey to Baan Malur.esp:04EF1F",
+          "Skyrim.esm:05ACE3",
+          "Skyrim.esm:063B45",
+          "ArgonianLakeHouse.esl:00000B"
+        ],
+        "goods": "tools",
+        "why": "tools and what they were used on"
+      },
+      {
+        "piece": "table",
+        "items": [
+          "Journey to Baan Malur.esp:04EF1F",
+          "Skyrim.esm:034CDD",
+          "ArgonianLakeHouse.esl:00000B",
+          "Skyrim.esm:033761"
+        ],
+        "goods": "tools",
+        "why": "a second bench, for the fine work"
+      },
+      {
+        "piece": "urn",
+        "items": [],
+        "goods": "",
+        "why": "ground bone"
+      },
+      {
+        "piece": "plinth",
+        "items": [
+          "Skyrim.esm:03ADA4",
+          "Journey to Baan Malur.esp:04EF1F"
+        ],
+        "goods": "tools",
+        "why": "a piece begun and left"
+      },
+      {
+        "piece": "shard",
+        "items": [],
+        "goods": "",
+        "why": "plaster gone hard in it"
+      }
+    ],
+    "books": [
+      {
+        "piece": "press",
+        "items": [
+          "Skyrim.esm:01ACB9",
+          "Skyrim.esm:033761",
+          "Skyrim.esm:0B9BE0"
+        ],
+        "goods": "papers",
+        "why": "the few that were shelved by hand"
+      },
+      {
+        "piece": "bench",
+        "items": [
+          "Skyrim.esm:01ACB9",
+          "Skyrim.esm:033761"
+        ],
+        "goods": "papers",
+        "why": "a reader's place, the book still open"
+      },
+      {
+        "piece": "table",
+        "items": [
+          "Skyrim.esm:01ACB9",
+          "Skyrim.esm:033761",
+          "Skyrim.esm:0B9BE0",
+          "Skyrim.esm:0319E3"
+        ],
+        "goods": "papers",
+        "why": "a copyist's table"
+      },
+      {
+        "piece": "lamp",
+        "items": [],
+        "goods": "",
+        "why": "a reading crystal"
+      },
+      {
+        "piece": "wreck",
+        "items": [],
+        "goods": "",
+        "why": "a press that its own books pushed over"
+      }
+    ],
+    "camp": [
+      {
+        "piece": "bench",
+        "items": [
+          "Skyrim.esm:0319E3",
+          "Skyrim.esm:01D4EC",
+          "ArgonianLakeHouse.esl:000009"
+        ],
+        "goods": "household",
+        "why": "looters eat here"
+      },
+      {
+        "piece": "shard",
+        "items": [],
+        "goods": "",
+        "why": "used as a bucket, then not"
+      },
+      {
+        "piece": "plinth",
+        "items": [
+          "Skyrim.esm:0B9BE0",
+          "Skyrim.esm:05ACE3",
+          "Skyrim.esm:063B45"
+        ],
+        "goods": "household",
+        "why": "what they mean to sell"
+      },
+      {
+        "piece": "wreck",
+        "items": [],
+        "goods": "",
+        "why": "searched"
+      }
+    ]
+  },
+  "people": {
+    "barsaebic": {
+      "colours": [
+        "chalk white",
+        "verdigris",
+        "blue-white"
+      ],
+      "rooms": {
+        "guard": {
+          "group": "arms",
+          "share": 0.75,
+          "habit": "Keep the muster line clear. Leave an open press beside a seat, then break the next run."
+        },
+        "stage": {
+          "group": "shrine",
+          "share": 0.35,
+          "habit": "Stone benches and oil jars face the upright. The foot of each aisle stays open."
+        },
+        "keystone gallery": {
+          "group": "shrine",
+          "share": 0.9,
+          "habit": "Set offerings at the edges. Only the last stone shines."
+        },
+        "tomb": {
+          "group": "tomb",
+          "share": 0.8,
+          "habit": "Give the grave a head wall and a clear foot. The coffer opens towards the visitor."
+        },
+        "mortuary": {
+          "group": "tomb",
+          "share": 0.65,
+          "habit": "Urns and a bier stand apart from the trade counters."
+        },
+        "robing hall": {
+          "group": "bath",
+          "share": 0.62,
+          "habit": "Hang the oils above the flood line with a short way back to dry steps."
+        },
+        "sluice": {
+          "group": "bath",
+          "share": 0.32,
+          "habit": "Keep the lip clear for a swimmer. Store a chest beside the last dry step."
+        },
+        "workroom": {
+          "group": "work",
+          "share": 0.7,
+          "habit": "Lay the tools in use on a bench, metal on the shelf behind."
+        },
+        "trading hall": {
+          "group": "work",
+          "share": 0.55,
+          "habit": "Present cut garnets and tools towards the aisle and keep stock by the wall."
+        },
+        "court": {
+          "group": "shrine",
+          "share": 0.45,
+          "habit": "Place rod stands along the edges of the light. Leave the centre free."
+        },
+        "library": {
+          "group": "books",
+          "share": 0.85,
+          "habit": "Raise the last dry volumes above the advancing heap."
+        },
+        "store": {
+          "group": "arms",
+          "share": 0.65,
+          "habit": "Keep long weapons on full length racks and ingots on the stone presses."
+        },
+        "tower": {
+          "group": "camp",
+          "share": 0.5,
+          "habit": "Break up the ring with a pair of looters’ perches beside their cache."
+        },
+        "dig": {
+          "group": "camp",
+          "share": 0.45,
+          "habit": "Stand the finds above silt on the highest extant course."
+        },
+        "landing": {
+          "group": "camp",
+          "share": 0.3,
+          "habit": "Keep the fork open. Leave a searched box against the return."
+        }
+      }
+    }
+  }
+}

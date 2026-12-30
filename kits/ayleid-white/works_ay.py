@@ -437,6 +437,43 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
     return m
 
 
+def seat_end(rows=10, deep=.80, rise=.42, thickness=.52):
+    """Stepped retaining cheek across the exposed cut at either end of a fan.
+
+    Local x runs from the foot towards the rim. The middle of the masonry
+    straddles the radial cut. Its buried half backs the outermost seat stones.
+    """
+    m = Mesh()
+    for i in range(rows):
+        x, end = i*deep, rows*deep
+        z = i*rise
+        y = thickness/2
+        bed = z if i else -.25
+        slab(m, TRIM, x, -y, end, y, bed, z+rise+.015, .018,
+             row=band("knots" if i % 3 == 0 else "plain"))
+        m.solid(((x+end)/2, 0, (bed+z+rise)/2), (end-x, thickness, z+rise-bed))
+    return m
+
+
+def backfill(width=3., depth=3., height=4.6):
+    """Retaining course below exposed hilltop paving. Top at zero, back on -Y."""
+    m = Mesh()
+    x, y = width/2, depth/2
+    slab(m, WHITE, -x, -y, x, y, -height, -.24, .035, .82, under=True)
+    slab(m, TRIM, -x-.02, -y-.02, x+.02, y+.02, -.32, 0, .03, row=band("mould"), under=True)
+    m.solid((0, 0, -height/2), (width,depth,height))
+    return m
+
+
+def coping(length=3., breadth=.94, rise=.14):
+    """Dressed cap projecting over a wing wall and the engaged piers."""
+    m = Mesh()
+    slab(m, TRIM, -length/2, -breadth/2, length/2, breadth/2, 0., rise, .026,
+         row=band("mould"), under=True)
+    m.solid((0, 0, rise/2), (length, breadth, rise))
+    return m
+
+
 def walk(r0=15.5, r1=18.2, span=math.pi/12, col=1., post=True):
     """A wedge of the walk behind the highest seats, with a kerb on its outer side and a block for a column to stand on."""
     m = Mesh()
@@ -653,6 +690,10 @@ def keystone(live=True):
     o = bone(1.0, 1.75, 8)
     for y in (-.20, .20):
         craft.bent(m, [np.array((x, y, .72+z)) for x, z in o[1:]]+[np.array((o[0][0], y, .72))], .05, .06, BRONZE, "strap", up=(0, 1, 0), arris=.006)
+    # A cross pin carries the stone even after the light has failed.
+    craft.member(m, (0, -.24, 2.45), (0, .24, 2.45), .065, .065, BRONZE, "bar", arris=.005)
+    craft.member(m, (0, 0, 1.92), (0, 0, 2.45), .045, .045, BRONZE, "bar", up=(0,1,0), arris=.004)
+    slab(m, TRIM, -.195, -.14, .195, .14, 1.92, 2.02, .02, row=band("mould"))
     P = [(-.17, 1.95), (.17, 1.95), (.11, 1.18), (0, 1.02), (-.11, 1.18)]
     mat = WELK if live else WHITE
     for y, s in ((-.12, -1), (.12, 1)):

@@ -1,0 +1,37 @@
+# Building on white stone
+
+Add this folder and `kits/core` to the import path. Work in metres, Z up, +Y into a room. A positive turn is anticlockwise. The exporter converts references to game units and reverses their turns. Room bounds, arrivals, furnishing and light positions stay in metres.
+
+```python
+from halls import Halls
+import sets, stock, works_ay as w
+
+hall = Halls("WestGallery", seed=27)
+hall.room(0, 0, 3, 4, high=6., name="watch")
+hall.wall((1, 0), "s", "door")
+hall.lamp((0, 2), "w")
+hall.finish()
+hall.bearing((0, 1), (2, 2))
+sets.dress(hall, "watch", "arms", .7)
+post = stock.finish(w.column, 6., .31, broken=3.4, colours={stock.WHITE:(.82,.95,.90)})
+joint = stock.shoulder(width=7.32, opening=3., depth=.60, height=.45)
+```
+
+**Snap.** A bay spans 3 m from centre minus 1.5 to centre plus 1.5. Its 0.5 m wall stands outside that line. Turn through 90°. Put piers at the ends. Rise from 4.5 m by 1.5 m strips. Stair directions point uphill, so a south stair descends as you go north. A clear foreign threshold on the centreline takes two sunk shoulders. Measure the receiving piece again at intake. A ring of n sides has apothem 1.5 / tan(π/n). Keep the same n for its floor, wall and cap. Give each dimension, state and palette combination a distinct placement key. The first use of a key supplies its mesh for the scene.
+
+**Borrow by outline**
+
+|Place|Assembly|
+|---|---|
+|Loriasel and Daystone Cut|Turn twelve `seats` wedges through 15° each. Set two aisles, alternate whole and worn, break the outer rows. Use `stage_bay` across the chord. At Daystone change the row count to twelve, enclose and flood the foot.|
+|Aransel and White-Tooth|Use a single `tusk_arch` above a shaft or bury the stems of `column` in a `silt` bank. Leave a dry stair to the gallery.|
+|Stormhold and Orestheia|Step galleries down behind the fall or off the drowned street. Terminate with `shoulder` against fieldstone. Keep the waterfall and the sap pool separate.|
+|Joxhi|Stack `ring_room` levels with a turning stair inside clay. Vary the wall openings at each landing.|
+|Anutasil and Vanua Nen|Chain `causeway` arches to a roof breach or turn `rim` around a basin and lead out to a string of dry ledges.|
+|Gandranen and Shard Hills|A broken `half_dome` with book banks above a rough-cut tomb, or just a single store vault across the split.|
+|Gemin|Use dark cut rock, rounded hand ways and touch niches. Leave all visual signs and fixtures out.|
+|Gideon’s frontier|Set the occupied front in a causeway opening. Return plank and reed work against a salvaged timber sill.|
+
+**Fitting out.** Place the entrance, stations and clear ways before filling the wall bays. Give the stands their measured tops. Use the local furnishing register only for kit-made fixtures. Use the held catalogue for everything a visitor takes. Keep the crystal fittings cold and pair each emitter with its source. Record light, door and arrival on both sides.
+
+The show covers sections of places. Leave named rewards, posed bodies, trade ownership, the full book slide, Hist models, living canopy, other peoples’ construction and puzzles to the places. See the [demand schedule](../../docs/identities/ayleid/requirements.md).

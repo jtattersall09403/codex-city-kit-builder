@@ -28,22 +28,29 @@ def outside():
         k = "way" if abs(x-WAY) < .1 else "grate"
         vine = (3, 2, 0, 1, 0, 2, 4, 1, 0, 3)[i]
         P.put(f"AyStageBay{k.title()}{vine}", lambda: W.stage_bay(k, vine), x, -8.4, Z)
+        P.put("AyWingFoot", lambda: W.coping(rise=.25), x, -8.55, Z-.25)
         for j in range(3):
             y = -6.9+3*j
             if math.hypot(x, y) > 5.0 and y < 1:
                 P.put(f"AyFloor{'Crack' if (i*7+j*3) % 5 == 0 else 'Slab'}{(i+j) % 3}", lambda i=i, j=j: bays.floor("crack" if (i*7+j*3) % 5 == 0 else "slab", (i+j) % 3), x, y, Z-.03, math.pi/2*((i+j) % 4))
-        P.put(f"AyFloorSlab{i % 3}", lambda i=i: bays.floor("slab", i % 3), x, -10.45, Z+4.52, math.pi/2*(i % 4))
+        if k == "way":
+            P.put("AyPassageCrown", lambda: W.coping(3., 3.1, .22), x, -10.45, Z+4.30)
+        else:
+            P.put("AyRetaining", W.backfill, x, -10.4, Z+4.52)
         if abs(x-WAY) < 3.5:
-            P.put(f"AyFloorCrack{i % 3}", lambda i=i: bays.floor("crack", i % 3), x, -13.4, Z+4.5, math.pi/2*(i % 4))
+            P.put("AyRetaining", W.backfill, x, -13.4, Z+4.52)
         if i < 9:
             P.put("AyPierHalf", bays.pier, x+1.5, -8.4, Z), P.put("AyPierUpHalf", bays.pier_up, x+1.5, -8.4, Z+4.5)
     for q in (-1, 1):                                        # the wings that hold the hill back
+        P.put("AySeatEnd", W.seat_end, q*7.5, 0, Z, 0 if q > 0 else math.pi)
         for j in range(3):
             k = ("arch", "broken", "plain")[(j+(q > 0)) % 3]
-            P.put(f"AyWall{k.title()}0", lambda k=k: bays.wall(k, 0), q*15.3, -6.9+3*j, Z, -q*math.pi/2 if q < 0 else math.pi/2)
-            P.put("AyFloorSlab1", lambda: bays.floor("slab", 1), q*17., -6.9+3*j, Z+4.45, 0.)
+            P.put(f"AyWall{k.title()}0", lambda k=k: bays.wall(k, 0), q*15.3, -6.9+3*j, Z, q*math.pi/2)
+            P.put("AyWingFoot", lambda: W.coping(rise=.25), q*15.37, -6.9+3*j, Z-.25, q*math.pi/2)
+            P.put("AyWingCoping", W.coping, q*15.37, -6.9+3*j, Z+4.5, q*math.pi/2)
+            P.put("AyRetaining", W.backfill, q*17., -6.9+3*j, Z+4.45, 0.)
         for j in range(2):
-            P.put("AyPierHalf", bays.pier, q*15.3, -5.4+3*j, Z, -q*math.pi/2 if q < 0 else math.pi/2)
+            P.put("AyPierHalf", bays.pier, q*15.3, -5.4+3*j, Z, q*math.pi/2)
         P.put("AyPierIn", lambda: bays.pier("in"), q*15.0, -8.4, Z, 0 if q < 0 else math.pi/2)
     floor = Z+.015
     P.zones.append(dict(zone="stage", lo=[-5., -5., floor], hi=[5., 5., floor+6.]))
@@ -63,8 +70,8 @@ def outside():
     P.put("AyLeafBent", lambda: W.leaf(bent=True), WAY-1.5, -6.4, Z+.10, .5)      # lies thrown down before its way
     P.refs[-1] = ("AyLeafDown", WAY-2.1, -5.4, Z+.05, .5)
     Place.PIECES["AyLeafDown"] = laid(W.leaf(bent=True))
-    for i in range(3):                                       # the way behind: half dark, with a second door that still stands
-        P.put(f"AyFloorSlab{i}", lambda i=i: bays.floor("slab", i), WAY+(0, 0, 0)[i], -10.4-3*(i > 0), Z-.02) if i < 2 else None
+    # The load door ends the passage. The hill resumes behind its threshold.
+    P.put("AyFloorSlab0", lambda: bays.floor("slab", 0), WAY, -10.4, Z-.02)
     for q in (-1, 1):
         P.put("AyWallPlain1", lambda: bays.wall("plain", 1), WAY+q*1.5, -10.4, Z, q*math.pi/2)
     P.put("AyCeilPlain0", lambda: bays.ceiling("plain"), WAY, -10.4, Z+4.5)
@@ -194,7 +201,7 @@ def cave_mouth():
     return m
 
 
-VIEWS = dict(outside={"from the fens": ((-25, -26, 11.2), (6, 4, 9.6), 22), "from the top row": ((-12.5, 9.5, 10.4), (4, -6, 5.5), 20), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((3.4, -1.6, Z+1.7), (7.8, -9.4, Z+1.7), 24), "from behind": ((27, 21, 10.8), (-4, 0, 9.5), 22)},
-             inside={"down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((4., 17.6, -4.3), (12, 27, -4.), 16), "among the keystones": ((9, 34.8, -5.8), (8.4, 52, -5.2), 17), "from the tomb": ((11.6, 64.6, -4.3), (6, 48, -5.5), 17)})
+VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-12.5, 9.5, 10.4), (4, -6, 5.5), 20), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((3.4, -1.6, Z+1.7), (7.8, -9.4, Z+1.7), 24), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
+             inside={"down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((10.4, 49.7, -5.85), (5.45, 51.1, -6.0), 20), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
 HOUR = "dusk"
-EXPOSURE = dict(outside=.4, inside=1.3)
+EXPOSURE = dict(outside=.4, inside=.18)
