@@ -109,6 +109,16 @@ def sources(*more):
     return [*sorted((ROOT/"kits"/"wild-deep").glob("*.py")), ROOT/"kits/core/lite/hollow.py", HERE/"base.py", *more]
 
 
+def trod(H, *lines, r=1.3):
+    """The floor along these lines is worn smooth before anything is carved there: a walker steps up 40 cm and no more, and a rock's own beds stand higher than that."""
+    for L in lines:
+        L = np.array(L, float)[:, :2]
+        for a, b in zip(L[:-1], L[1:]):
+            n = max(1, int(np.linalg.norm(b-a)/(r*.55)))
+            H.level(*[(*(a+(b-a)*k/n), r) for k in range(n+1)])
+    return H
+
+
 def pads(H, space):
     """Flat ground where the space's furniture is to stand (furnishing.SPOTS)."""
     from furnishing import SPOTS

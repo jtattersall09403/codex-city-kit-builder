@@ -1,5 +1,5 @@
 {
- "leave": "the beams of light; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the beams of light; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "6b6857aeaa029d26369f334056a0c59522c72f11f81b90ce8837287f51f90eb2",
  "renders": [
   "wood-under-the-ground-5.jpg",
@@ -7,13 +7,13 @@
   "wood-under-the-ground-4.jpg"
  ],
  "renders_sha": [
-  "03f9f16c35e6fc87fe6848444077059899c27c0a7f4ad091468c34d2f047af18",
-  "54e8f2a1b7bc2c86b5207f20eba140649ecad2cce0268ee979bf3be94a8c3aa0",
-  "b35a0e35a043dd359c44bacce5f61a52abd2af6916a47010d78e1898557ac953"
+  "83065297668e124f005715e102ebc068f129b705446b8cacc8b111c8f2f3ca62",
+  "da21d61a58dbc246ea67d935daea8630afdbabeeb66524c867d7ec59433b6539",
+  "40545b18631cec32724d8378618a5643e53716389f17ee3d7e88f1f1e61ae7bb"
  ],
  "whole": {
-  "says": "flat textured roof and walls with no jointed rock, bridge a thin flat beam, roots smooth pale, few stalactites; study far richer in relief, wear and growth",
-  "score": 50
+  "says": "roof and walls are one textured skin with no jointed blocks, bridge a flat straight beam, columns ribbed by rule, root and boulders smooth, no pebble shore; study far richer in relief and growth",
+  "score": 52
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     7
    ],
    "render": 2,
-   "there": "two ribbed lathe columns, one small mushroom, flat wall",
-   "says": "study richer: ledged rock arch, mushroom clump, ferns, moss; ours columns ribbed by rule, ledge and growth absent",
-   "score": 50
+   "there": "two ribbed lathe columns, flat wall, a few fern tufts",
+   "says": "study richer: ledged rock arch and mossy ledge with fern; ours columns ribbed and waisted by rule, ledge absent",
+   "score": 42
   },
   {
    "square": "A2",
@@ -40,8 +40,8 @@
     3.5
    ],
    "render": 1,
-   "there": "flat textured roof, six small pale cones",
-   "says": "study richer: deep ledged rock, long stalactites, hanging root mats, ferns; ours one flat sheet",
+   "there": "flat textured roof sheet, a row of small pale cones",
+   "says": "study richer: deep ledged rock, long stalactites, root mats, ferns; ours one flat sheet, cones like paper teeth",
    "score": 30
   },
   {
@@ -54,8 +54,8 @@
     4.2
    ],
    "render": 2,
-   "there": "roof hole with card creeper, roof roots, rock shelf",
-   "says": "study richer: rounded layered rim, thick twisted root mass, fine creeper; ours cards with hard cut-out edges, flat slabs",
+   "there": "roof hole with stepped rock, creeper cards, thin vines",
+   "says": "study richer: rounded layered rim, thick twisted root mass, fine creeper; ours flat slabs, hard-edged leaf cards, no root mass at the rim",
    "score": 55
   },
   {
@@ -68,9 +68,9 @@
     4.2
    ],
    "render": 1,
-   "there": "flat textured wall, one vine trunk, grass tufts",
-   "says": "study richer: blocky jointed overhang, roots, fern fringe; ours flat sheet, tufts stuck on",
-   "score": 30
+   "there": "textured wall with a vine trunk, flat fern cards",
+   "says": "study richer: blocky jointed overhang, hanging roots, fern fringe; ours lumpy sheet, fern cards lie flat on it",
+   "score": 35
   },
   {
    "square": "B1",
@@ -83,7 +83,7 @@
    ],
    "render": 2,
    "there": "two ribbed columns",
-   "says": "study richer: rock abutment with moss and hanging creeper, shelf fungus, tall glowing mushrooms; ours bare smooth columns, repeated flutes",
+   "says": "study richer: mossy rock abutment with hanging creeper and ledged pillar; ours bare smooth columns, repeated flutes (fungus not counted)",
    "score": 35
   },
   {
@@ -96,9 +96,9 @@
     6.5
    ],
    "render": 1,
-   "there": "thin straight beam with leaf cards and hanging rock points",
-   "says": "study richer: thick rounded rock arch, moss, ferns, long ivy curtains and roots; ours flat beam, bright cut-out cards",
-   "score": 35
+   "there": "straight flat beam with evenly spaced leaf clumps",
+   "says": "study richer: thick rounded rock arch, moss, ferns, long ivy curtains and roots; ours flat beam, bright clumps at equal spacing",
+   "score": 38
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.3
    ],
    "render": 1,
-   "there": "great root foot, stems with leaves, ferns, stone step",
-   "says": "ours root form good but smooth pale plastic with no bark or moss; ground growth thinner, palm stems are bundled straws",
-   "score": 65
+   "there": "great root foot, palm stems, ferns, stones",
+   "says": "ours root form good but smooth tan plastic with no bark or moss; ground growth thinner, palm stems are bundled straws",
+   "score": 62
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     7.8
    ],
    "render": 1,
-   "there": "flat ledged wall, fronds, one vine",
-   "says": "study richer: stacked blocky mossy rock with deep joints; ours flat smeared texture, teal and white glitches",
+   "there": "straw-stem palm on a flat ledge, rock overhang, fronds",
+   "says": "study richer: stacked blocky mossy wall with deep joints; ours smeared flat rock, teal patch, bright orange-white gap behind the fronds",
    "score": 35
   },
   {
@@ -138,8 +138,8 @@
     10
    ],
    "render": 1,
-   "there": "flat mossy floor, flat fern fronds, slabs behind",
-   "says": "study richer: rounded deep-mossed ledge, pebbles, litter; ours flat plane, bright repeated fronds",
+   "there": "flat mossy floor, big flat fronds, stacked slabs behind",
+   "says": "study richer: rounded deep-mossed ledge, pebbles, litter; ours flat plane with a painted photo, oversized hard fronds",
    "score": 40
   },
   {
@@ -152,9 +152,9 @@
     9.5
    ],
    "render": 1,
-   "there": "cloned smooth round boulders, flat water",
+   "there": "cloned smooth round boulders in flat water",
    "says": "study richer: cracked mossy boulder, pebble shore; ours same boulder repeated, smooth, no pebbles (water not counted)",
-   "score": 40
+   "score": 42
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "smooth slab with painted moss",
-   "says": "study richer: cracked weathered ledge, small stones, mossy fur; ours smooth clay-like slab, flat bright moss",
-   "score": 55
+   "there": "stacked smooth slabs with painted moss",
+   "says": "study richer: cracked weathered ledge, small stones, mossy fur; ours soft clay-like slabs, flat bright moss",
+   "score": 52
   },
   {
    "square": "C4",
@@ -181,9 +181,9 @@
    ],
    "render": 1,
    "there": "straight flat bank wall",
-   "says": "study richer: mossy bank ledge, pebble shore, exposed roots, fern and flower fringe; ours bare wall into water",
-   "score": 30
+   "says": "study richer: mossy bank ledge, pebble shore, exposed roots, fern fringe; ours one block face straight into water",
+   "score": 35
   }
  ],
- "whole_sha": "8fa2e45423b0882d55b87cfa55a19c7fd4dcef7e1013f1230279b9b1632b7747"
+ "whole_sha": "a42ec119e98643aa68ae894516d3e3096b81d63c08c26991d5b6e45aa0d97b23"
 }

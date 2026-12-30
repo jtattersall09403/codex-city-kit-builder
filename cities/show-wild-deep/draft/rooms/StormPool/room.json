@@ -151,7 +151,7 @@
    "position": [
     3.4,
     9.7,
-    3.154,
+    3.153,
     0.2
    ],
    "extent": [
@@ -806,6 +806,7 @@
   "draws": 36,
   "placed": 29,
   "models": 16,
-  "solids": 1655
- }
+  "solids": 1684
+ },
+ "ref_frame": "metres-ccw"
 }

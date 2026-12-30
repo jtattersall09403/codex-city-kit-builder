@@ -119,7 +119,7 @@
  ],
  "bounds": {
   "lo": [
-   -10.06,
+   -10.28,
    -11.4,
    -2.54
   ],
@@ -133,7 +133,7 @@
   {
    "zone": "A",
    "lo": [
-    -10.06,
+    -10.28,
     -11.4,
     -2.54
    ],
@@ -142,7 +142,7 @@
     12.4,
     21.6
    ],
-   "floor": 517.5,
+   "floor": 522.7,
    "headroom": 3.0
   }
  ],
@@ -157,7 +157,7 @@
    "position": [
     -3.204,
     7.002,
-    4.008,
+    4.055,
     2.0
    ],
    "extent": [
@@ -173,7 +173,7 @@
    "position": [
     2.184,
     -7.384,
-    7.457,
+    6.892,
     5.0
    ],
    "extent": [
@@ -189,7 +189,7 @@
    "position": [
     6.355,
     4.348,
-    9.453,
+    8.616,
     0.6
    ],
    "extent": [
@@ -205,7 +205,7 @@
    "position": [
     -6.815,
     -3.363,
-    11.586,
+    11.364,
     3.6
    ],
    "extent": [
@@ -221,7 +221,7 @@
    "position": [
     -4.4,
     -4.0,
-    0.513,
+    0.162,
     0.7
    ],
    "extent": [
@@ -241,7 +241,7 @@
    "at": [
     -4.4,
     4.2,
-    0.15
+    0.12
    ],
    "tall": 0.8,
    "wide": 1.68,
@@ -253,7 +253,7 @@
    "at": [
     4.9,
     -3.8,
-    3.59
+    0.696
    ],
    "tall": 0.8,
    "wide": 1.68,
@@ -265,7 +265,7 @@
    "at": [
     5.2,
     3.2,
-    2.868
+    2.203
    ],
    "tall": 0.8,
    "wide": 1.68,
@@ -509,7 +509,7 @@
    "position": [
     -3.2043,
     7.0016,
-    3.9555
+    4.0034
    ],
    "yaw": 2.0,
    "scale": 1.0,
@@ -523,7 +523,7 @@
    "position": [
     2.1842,
     -7.3837,
-    7.4047
+    6.8396
    ],
    "yaw": 5.0,
    "scale": 1.0,
@@ -537,7 +537,7 @@
    "position": [
     6.3551,
     4.3477,
-    9.4016
+    8.5637
    ],
    "yaw": 0.6,
    "scale": 1.0,
@@ -551,7 +551,7 @@
    "position": [
     -6.8154,
     -3.3632,
-    11.5338
+    11.3121
    ],
    "yaw": 3.6,
    "scale": 1.0,
@@ -559,34 +559,6 @@
   },
   {
    "id": "show-wild-deep/NestShaft/6",
-   "mesh": "ARGWilNestSmall",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    5.5264,
-    -2.3365,
-    12.2824
-   ],
-   "yaw": -0.4,
-   "scale": 1.0,
-   "section": "show-wild-deep/NestShaft"
-  },
-  {
-   "id": "show-wild-deep/NestShaft/7",
-   "mesh": "ARGWilNestSmall",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -5.7287,
-    1.4116,
-    14.76
-   ],
-   "yaw": 2.9,
-   "scale": 1.0,
-   "section": "show-wild-deep/NestShaft"
-  },
-  {
-   "id": "show-wild-deep/NestShaft/8",
    "mesh": "ARGWilShaftGreen",
    "type": "STAT",
    "slot": null,
@@ -600,17 +572,45 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
+   "id": "show-wild-deep/NestShaft/7",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6029,
+    -5.3412,
+    12.3253
+   ],
+   "yaw": 13.79995,
+   "scale": 1.1157689931304946,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/8",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0202,
+    -5.2777,
+    9.6838
+   ],
+   "yaw": 15.69647,
+   "scale": 0.9979660786325687,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
    "id": "show-wild-deep/NestShaft/9",
    "mesh": "ARGWilFallenFeathers",
    "type": "STAT",
    "slot": null,
    "position": [
-    5.3477,
-    -2.2731,
-    7.2565
+    -0.5475,
+    5.8969,
+    7.0525
    ],
-   "yaw": 17.64377,
-   "scale": 0.8101260542866306,
+   "yaw": 4.99012,
+   "scale": 0.835465488827759,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -619,12 +619,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.299,
-    2.7697,
-    14.3645
+    5.9734,
+    -1.3753,
+    1.2704
    ],
-   "yaw": 1.44491,
-   "scale": 0.8473336835603229,
+   "yaw": 18.1707,
+   "scale": 1.1641360120583428,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -633,12 +633,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.3093,
-    -2.2409,
-    10.4052
+    -0.3891,
+    5.2766,
+    9.581
    ],
-   "yaw": 10.62297,
-   "scale": 1.0421536807456389,
+   "yaw": 4.93322,
+   "scale": 1.0694880135540676,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -647,12 +647,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.0022,
-    2.5449,
-    4.622
+    -1.442,
+    -5.4182,
+    6.3451
    ],
-   "yaw": 8.0129,
-   "scale": 1.0504266394650041,
+   "yaw": 13.35685,
+   "scale": 1.0132092464072766,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -661,12 +661,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.1185,
-    5.8105,
-    4.0229
+    6.1349,
+    1.6289,
+    1.8815
    ],
-   "yaw": 5.76123,
-   "scale": 1.1843418368488319,
+   "yaw": 0.77859,
+   "scale": 0.8613331140669507,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -675,12 +675,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.6893,
-    5.5792,
-    8.7515
+    4.9835,
+    -2.0908,
+    7.6688
    ],
-   "yaw": 4.34364,
-   "scale": 1.1194586906860136,
+   "yaw": 17.65783,
+   "scale": 0.9975380200569681,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -689,12 +689,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.2778,
-    -6.1021,
-    1.4001
+    -5.7982,
+    -2.2693,
+    11.315
    ],
-   "yaw": 14.75644,
-   "scale": 1.161067397976311,
+   "yaw": 10.54396,
+   "scale": 0.9736089966167214,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -703,12 +703,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.8831,
-    -5.2797,
-    6.004
+    -5.6837,
+    2.5547,
+    10.6013
    ],
-   "yaw": 13.10936,
-   "scale": 1.0534100601538159,
+   "yaw": 8.15751,
+   "scale": 1.1611572372560042,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -717,12 +717,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.9185,
-    -4.308,
-    1.7749
+    -5.1821,
+    2.6424,
+    10.5282
    ],
-   "yaw": 16.35144,
-   "scale": 1.105691729455947,
+   "yaw": 8.01017,
+   "scale": 1.0702699633292976,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -731,12 +731,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -4.3548,
-    -3.0295,
-    0.3838
+    -4.3187,
+    3.9693,
+    10.2691
    ],
-   "yaw": 11.24821,
-   "scale": 0.9889894697731649,
+   "yaw": 7.19497,
+   "scale": 1.1137677137677606,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -745,12 +745,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.7931,
-    -4.9943,
-    5.7553
+    2.5563,
+    4.9968,
+    2.9309
    ],
-   "yaw": 12.18855,
-   "scale": 1.1428568644273644,
+   "yaw": 3.29376,
+   "scale": 0.9235214127424374,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -759,12 +759,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.9794,
-    2.037,
-    13.2202
+    6.2843,
+    0.5194,
+    1.6662
    ],
-   "yaw": 0.98502,
-   "scale": 1.1998197606895813,
+   "yaw": 0.2474,
+   "scale": 0.8742552990168497,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -773,12 +773,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.9737,
-    4.2625,
-    4.3438
+    5.4602,
+    -0.4872,
+    7.9528
    ],
-   "yaw": 6.96342,
-   "scale": 1.1653782816028198,
+   "yaw": 18.5826,
+   "scale": 1.022124134528252,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -787,12 +787,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.4505,
-    0.1597,
-    10.0686
+    1.4632,
+    -5.5686,
+    6.8296
    ],
-   "yaw": 9.33692,
-   "scale": 0.949905767322733,
+   "yaw": 14.90803,
+   "scale": 0.9830963897336698,
    "section": "show-wild-deep/NestShaft"
   },
   {
@@ -801,44 +801,16 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.7195,
-    6.196,
-    12.2507
+    2.8893,
+    5.328,
+    12.2944
    ],
-   "yaw": 5.05922,
-   "scale": 0.9443382030151618,
+   "yaw": 3.2217,
+   "scale": 1.153588941959243,
    "section": "show-wild-deep/NestShaft"
   },
   {
    "id": "show-wild-deep/NestShaft/24",
-   "mesh": "ARGWilFallenFeathers",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    4.3805,
-    -3.4345,
-    12.1162
-   ],
-   "yaw": 16.85476,
-   "scale": 0.8187108761515645,
-   "section": "show-wild-deep/NestShaft"
-  },
-  {
-   "id": "show-wild-deep/NestShaft/25",
-   "mesh": "ARGWilFallenFeathers",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    3.6945,
-    4.7236,
-    13.5299
-   ],
-   "yaw": 2.72115,
-   "scale": 1.0390298990144449,
-   "section": "show-wild-deep/NestShaft"
-  },
-  {
-   "id": "show-wild-deep/NestShaft/26",
    "mesh": "ARGWilShaftRoots",
    "type": "STAT",
    "slot": null,
@@ -852,7 +824,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/27",
+   "id": "show-wild-deep/NestShaft/25",
    "mesh": "ARGWilSkyShaft",
    "type": "STAT",
    "slot": null,
@@ -866,7 +838,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/28",
+   "id": "show-wild-deep/NestShaft/26",
    "mesh": "ARGWilDarkFoot",
    "type": "DOOR",
    "slot": null,
@@ -880,7 +852,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/29",
+   "id": "show-wild-deep/NestShaft/27",
    "mesh": "ARGWilDarkTop",
    "type": "DOOR",
    "slot": null,
@@ -895,10 +867,11 @@
   }
  ],
  "cost": {
-  "triangles": 62319,
-  "draws": 32,
-  "placed": 30,
+  "triangles": 53322,
+  "draws": 30,
+  "placed": 28,
   "models": 10,
-  "solids": 1656
- }
+  "solids": 1475
+ },
+ "ref_frame": "metres-ccw"
 }

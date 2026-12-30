@@ -110,6 +110,7 @@ def one(name, plan=None):
     check.write_solids(d/"solids.json", B)
     np.save(d/"shell.npy", T)
     f = dict(room=name, kind=KIND[s.kind], about=s.about, whose=s.people or "nobody", narrow=[], table=check.table()["digest"], left_free=s.left, things=s.things, **({"fixed": s.extra["fixed"]} if s.extra.get("fixed") else {}))
+    r["ref_frame"] = "metres-ccw"                                     # the walk tool reads it: without it every part stands at the room's middle
     (d/"room.json").write_text(json.dumps(r, indent=1)+"\n")
     faults, room = check.check(r, f, check.read_solids(d/"solids.json"), drawn=T)
     (d/"furnish.json").write_text(json.dumps(f, indent=1, ensure_ascii=False)+"\n")

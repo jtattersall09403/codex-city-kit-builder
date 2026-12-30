@@ -1,5 +1,5 @@
 {
- "leave": "the milky water, which is the water lane's; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the milky water, which is the water lane's; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "f4cb741ad788d4baa96f807e3142ebdeb63a42c6b287da2ebea9f6f3ac03ed7b",
  "renders": [
   "wood-under-the-ground-6.jpg"
@@ -8,7 +8,7 @@
   "278eff8170df0dc778c00c89263330af64a745795c2d3dcb3ad3be4edcac3cba"
  ],
  "whole": {
-  "says": "floor a flat slab-stone photo with no lime flow; rimstone terraces are small clay-like dishes; columns one ribbed profile repeated; roof one flat sheet; study wetter, deeper, more varied",
+  "says": "floor a flat photo of cracked slabs with no lime flow and straight plate edges; rimstone basins small clay dishes; columns one ribbed profile repeated; roof one flat photo sheet with clumps stuck on; matte and dry",
   "score": 55
  },
  "squares": [
@@ -22,9 +22,9 @@
     4.5
    ],
    "render": 1,
-   "there": "one ribbed column, capital, flat roof",
-   "says": "study richer: irregular wet flutes, drips, flowstone mounds behind; ours even lathe ribs, matte",
-   "score": 60
+   "there": "one ribbed waisted column, flat roof",
+   "says": "study richer: irregular wet flutes and drips, flowstone mounds behind; ours even lathe ribs, matte",
+   "score": 55
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3
    ],
    "render": 1,
-   "there": "flat roof sheet, hanging clumps, straws, column cap",
-   "says": "study richer: ledged wet rock in depth; ours flat smeared texture, straws are grey rods, clumps hang on nothing",
+   "there": "flat roof, hanging clumps, grey rods, column cap",
+   "says": "study richer: ledged wet rock in depth, fine straws; ours flat smeared photo, straws are untapered grey rods, some hang short of the roof",
    "score": 45
   },
   {
@@ -50,9 +50,9 @@
     3
    ],
    "render": 1,
-   "there": "flat disc boss with stalactites",
-   "says": "study richer: straws growing from ledged rock; ours disc stuck on a flat roof with striped texture",
-   "score": 45
+   "there": "flat oval slab with a stalactite cluster under it",
+   "says": "study richer: straws growing out of ledged rock; ours a slab stuck on a flat roof, striped texture on the drips",
+   "score": 42
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "two ribbed columns, stalactite fringe",
-   "says": "study richer: capital fused into ledged roof, varied stalactites; ours regular ribs, blurred texture, no thin straws",
-   "score": 50
+   "there": "two ribbed columns, short stalactite fringe",
+   "says": "study richer: capital fused into ledged roof, long varied stalactites; ours regular ribs, soft texture, no straws",
+   "score": 48
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.5
    ],
    "render": 1,
-   "there": "ribbed column, two figures",
-   "says": "study richer: tiered flowstone mounds, terraces; ours regular column, bare base, dark wall",
-   "score": 55
+   "there": "ribbed column, hooded figures",
+   "says": "study richer: tiered flowstone mounds and terraces; ours regular column, sand foot, dark bare wall",
+   "score": 52
   },
   {
    "square": "B2",
@@ -107,8 +107,8 @@
    ],
    "render": 1,
    "there": "kneeling figure",
-   "says": "study richer: drips and crust folds, stalagmites, columns around; ours chest has a smooth round blob for a face, faceted",
-   "score": 65
+   "says": "study richer: thick drip folds, stalagmites and columns about; ours a flat round disc for a face, faceted shoulders, nothing behind but water",
+   "score": 62
   },
   {
    "square": "B4",
@@ -121,8 +121,8 @@
    ],
    "render": 1,
    "there": "two ribbed columns, a sleeve",
-   "says": "study richer: knobbed wet column, stalagmites, rock wall; ours smooth ribs, stretched texture, dark stripe at the base",
-   "score": 50
+   "says": "study richer: knobbed wet column, stalagmites, rock wall; ours smooth ribs, stretched texture, dark band at the base, no stalagmites",
+   "score": 48
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.2
    ],
    "render": 1,
-   "there": "clay-like lipped basins",
-   "says": "study richer: fluted flowstone foot, scalloped dripping rim, pebbles; ours smooth pots on sand, no pebbles",
+   "there": "clay-like lipped basins on a sand sheet",
+   "says": "study richer: flowstone foot, dripping scalloped rim, pebbles; ours smooth moulded pots, pitted sand, no pebbles",
    "score": 35
   },
   {
@@ -148,9 +148,9 @@
     8.8
    ],
    "render": 1,
-   "there": "figure legs, angular floor shards",
-   "says": "study richer: feet flowing into wet floor, fallen boot; ours flat polygon plates, sharp edges, a floating-looking stone between legs",
-   "score": 50
+   "there": "figure legs over jagged floor shards",
+   "says": "study richer: feet flowing into wet floor, fallen boot, pebbles; ours holed floor with sharp polygon plates, a stone floating between the legs",
+   "score": 40
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "kneeling skirts on flat slab floor",
-   "says": "study richer: rippled lime ledges and shallows; ours flat cracked-stone photo, skirt cut by floor, hard polygon edges (bow not counted)",
-   "score": 40
+   "there": "kneeling skirts on a flat cracked slab",
+   "says": "study richer: rippled lime ledges and shallows; ours flat cracked-stone photo, hem cut off by the floor, straight plate edge (bow not counted)",
+   "score": 38
   },
   {
    "square": "C4",
@@ -176,9 +176,9 @@
     9
    ],
    "render": 1,
-   "there": "seated legs cut by floor, basin",
-   "says": "study richer: rippled floor, rubble, legs resting on it; ours legs sunk into a flat plate with straight edge",
-   "score": 35
+   "there": "seated legs cut by the floor plate, one basin",
+   "says": "study richer: rippled floor, rubble, legs resting on it; ours legs sunk into a flat plate with a straight edge",
+   "score": 32
   }
  ],
  "whole_sha": "c01388bf5ac24dd4eed076d836e45ceab169276ed82de04ea08a776eb0d73b79"

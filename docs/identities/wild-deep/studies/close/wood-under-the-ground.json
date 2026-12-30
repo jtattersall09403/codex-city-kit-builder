@@ -1,17 +1,15 @@
 {
- "leave": "the light between the trees; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the light between the trees; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "1a11cf8db9871c1c56ed1489773364311df44018dd72b37f038c09a0ccf01486",
  "renders": [
-  "wood-under-the-ground-1.jpg",
-  "wood-under-the-ground-2.jpg"
+  "wood-under-the-ground-1.jpg"
  ],
  "renders_sha": [
-  "69302e446b42a08136202e9ed2547d59f9a74c996379ec655fa0bf0fbff19fe7",
-  "b9beed4bd9b60c9aadaee78dbfad5898a482d954e80576528f53b8920ce6af64"
+  "e6ee24ae83569e32e3d7116545c4c632258a82281681af00fca92f0567ac7f3b"
  ],
  "whole": {
-  "says": "study richer: braided round roots down both sides of the cleft, broken ledged walls, littered floor with logs, warm light and depth; ours a flat bark slab for a trunk, sheer walls with a straight rim, bare floor",
-  "score": 55
+  "says": "study richer: braided round roots down both sides of the cleft, broken ledged walls, littered floor with fallen wood, warm light and depth; ours a broad bark sheet for a trunk, smooth walls with straight rim, floor nearly bare, flat teal hole",
+  "score": 58
  },
  "squares": [
   {
@@ -24,9 +22,9 @@
     4.8
    ],
    "render": 1,
-   "there": "rim rock with thin roots and ferns",
-   "says": "study thick round roots wrapping a broken rim; ours thinner, flatter roots on a smooth edge",
-   "score": 65
+   "there": "rim rock, thin roots, large ferns",
+   "says": "study thick round roots wrapping a broken rim; ours fewer, flatter roots, straight rim",
+   "score": 62
   },
   {
    "square": "A2",
@@ -38,9 +36,9 @@
     4.8
    ],
    "render": 1,
-   "there": "fig trunk, hanging sticks",
-   "says": "study braided buttress roots in depth; ours one flat bark slab with holes cut in it, straight stick aerial roots, a jagged black shard branch",
-   "score": 45
+   "there": "trunk and limbs, straight rod aerial roots, holes through to sky, jagged dark flat shards",
+   "says": "study braided buttress roots and vine bundles in depth; ours a bark-textured mass with cut holes, straight sticks, black jagged shards beside the trunk",
+   "score": 55
   },
   {
    "square": "A3",
@@ -52,9 +50,9 @@
     4.6
    ],
    "render": 1,
-   "there": "limbs, hanging rods, rim rock",
-   "says": "study heavy rim roots and vine bundles; ours single straight rods, few roots on the rock",
-   "score": 58
+   "there": "limbs, rod roots, rim",
+   "says": "study heavy roots sprawled over the rim rock and vine bundles; ours single straight rods, few roots on the rock",
+   "score": 55
   },
   {
    "square": "A4",
@@ -66,9 +64,9 @@
     4.8
    ],
    "render": 1,
-   "there": "rim rock with moss",
-   "says": "study rim broken in blocks; ours one straight smooth edge",
-   "score": 65
+   "there": "rim wall with fern and grass cards (free tree not counted); an orange and blue thing on a stub at the right edge",
+   "says": "study rim broken into blocks with a shaped lip; ours one smooth straight edge, flat fern stuck on the face",
+   "score": 62
   },
   {
    "square": "B1",
@@ -80,9 +78,9 @@
     7
    ],
    "render": 1,
-   "there": "mossy wall, thin roots",
-   "says": "study ledged rock and thick roots pouring down; ours rock softer and flatter, roots thinner",
-   "score": 65
+   "there": "mossy wall, roots, fern, bush",
+   "says": "study ledged rock with roots pouring down; ours rock flatter and softer, roots thinner",
+   "score": 70
   },
   {
    "square": "B2",
@@ -94,9 +92,9 @@
     7.6
    ],
    "render": 1,
-   "there": "bark wall and cleft mouth, fern",
-   "says": "study separate thick roots and mossy rock; ours a sheet of bark texture, no roots standing off, serrated polygon mouth",
-   "score": 40
+   "there": "trunk base, flat bark, large comb-like frond, teal mouth",
+   "says": "study separate thick roots and mossy rock framing the mouth, root floor, mist; ours one sheet of bark with a ragged polygon hole, frond cards in place of roots",
+   "score": 50
   },
   {
    "square": "B3",
@@ -108,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "bark wall, rock, blue-white seam",
-   "says": "study roots pouring down and hanging moss; ours no roots standing off, blue-white sliver seam between bark and rock",
-   "score": 45
+   "there": "bark sheet, thin blue-white seam between bark and rock, wall with fern",
+   "says": "study twisting roots standing off, hanging moss, mushrooms; ours no roots standing off, a pale sliver seam, flat wall",
+   "score": 48
   },
   {
    "square": "B4",
@@ -122,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "flat rock face with grass cards",
-   "says": "study ledges and deep cracks; ours flat wall, thin flat growth",
-   "score": 58
+   "there": "flat rock wall with grass cards",
+   "says": "study ledges and deep cracks with a hanging beard; ours flat wall, thin flat growth",
+   "score": 65
   },
   {
    "square": "C1",
@@ -136,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "wall foot with thin roots (bush not counted)",
-   "says": "study broken rock and stones at the foot; ours smooth join, no stones",
-   "score": 55
+   "there": "bare mossy floor, roots, a bush (bush not counted)",
+   "says": "study wall foot with a stone and crevice; ours smooth join, no stone",
+   "score": 58
   },
   {
    "square": "C2",
@@ -150,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "root tangle on mossy ground",
-   "says": "study leaf litter and a dense root tangle; ours thinner roots, hardly any litter",
-   "score": 55
+   "there": "floor with flat roots",
+   "says": "study leaf litter and a dense root tangle; ours thinner roots, little litter (mushrooms not counted)",
+   "score": 60
   },
   {
    "square": "C3",
@@ -164,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "mossy ground with two thin roots",
-   "says": "study rotten log, fallen branches, twigs, pools; ours almost bare",
-   "score": 35
+   "there": "flat mottled floor, two roots, a few twigs",
+   "says": "study rotten log, fallen branches, twigs, dark pool with edge; ours almost bare",
+   "score": 38
   },
   {
    "square": "C4",
@@ -178,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "wall foot with broken slat fans (mushrooms not counted)",
-   "says": "study mossy rocks and debris; ours flat wall, broken slat fan objects, no rock",
+   "there": "wall foot, mushrooms, flat slat debris",
+   "says": "study mossy rock and debris at the foot; ours flat wall, broken slat shapes, no rock",
    "score": 48
   }
  ],
- "whole_sha": "d647a40c96ffdc460d8a932370e6176199ba85d708b913c06e2c691a121d1cf3"
+ "whole_sha": "403841adbe1120638ce5af8a64019b51511e0250640e24ea5d3be477a1fe13cf"
 }

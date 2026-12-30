@@ -1,17 +1,17 @@
 {
- "leave": "the shingle at the foot; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the shingle at the foot; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "f85edded8678c8667c7f7367d795c81a9e4e5e246205efc739c386f68cf5914b",
  "renders": [
   "rock-of-wings-7.jpg",
   "rock-of-wings-8.jpg"
  ],
  "renders_sha": [
-  "d989e18dc920c6af20efd4c956919a94c15c24d8b429dce609718d4f4712ac3c",
+  "6e53a8ae3c4ece17e7d2c06153448a8eb3a41941302daab649743b2d9d4618c4",
   "87734f49bde043f7ef24b5abd7a28523dbb8ca3ab63c6406a13817c2de3183ba"
  ],
  "whole": {
-  "says": "study richer: curtains of creeper, roots and ferns, stick nests, streaks, a lit side against blue shade; ours small repeated creeper cards, nests read as lumps, the foot with its blocks and nest hole is out of frame",
-  "score": 66
+  "says": "study richer: root masses and long curtains, stick nests that read, droppings streaks, fallen blocks and nest hole at the foot, lit side against blue shade; ours small repeated creeper cards, nests as brown lumps, bare foot, even light",
+  "score": 68
  },
  "squares": [
   {
@@ -24,7 +24,7 @@
     3.3
    ],
    "render": 1,
-   "there": "cracked overhang with a lip",
+   "there": "cracked overhang and lip",
    "says": "close; study has creeper in the crease",
    "score": 90
   },
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "rim wall, small nest with red cloth, creeper cards",
-   "says": "study richer: hanging root masses, long curtains, ferns, a ragged stick nest; ours flat leaf cards, nest a dark hole with red scraps",
-   "score": 62
+   "there": "rim wall, flat leaf cards, dark nest with red scraps, two bare sticks",
+   "says": "study richer: hanging root masses, long curtains, ferns, a stick nest; ours flat leaf cards, two forked rods for roots, nest a dark lump",
+   "score": 64
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "rim with short creeper cards and two poles",
-   "says": "study long creeper curtains and roots; ours small repeated cards, smooth rim line, two bare sticks",
-   "score": 60
+   "there": "rim ledges with creeper cards, red nest hole",
+   "says": "study long creeper curtains and roots; ours small repeated cards, smooth hard rim line, no hanging roots",
+   "score": 68
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "dark overhang with lip",
-   "says": "as rich as the study in form, depth and wear; study only a little darker",
-   "score": 95
+   "there": "dark overhang with pale lip",
+   "says": "close; study slightly warmer and deeper",
+   "score": 92
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "arch lip, deep hole, ledges",
-   "says": "close; ours some flat facets at the lip",
-   "score": 90
+   "there": "arch lip and side hole",
+   "says": "close; ours flat facets and a straight-edged block in the hole",
+   "score": 88
   },
   {
    "square": "B2",
@@ -94,8 +94,8 @@
     7.8
    ],
    "render": 1,
-   "there": "ledge with a lump nest behind a rock",
-   "says": "study white droppings streaks, stick nest, deep scoops; ours no streaks, nest a smooth brown lump half hidden",
+   "there": "ledge with a brown nest with red strips",
+   "says": "study white droppings streaks, stick nest, deep scoops; ours no streaks, nest a smooth brown heap with no sticks",
    "score": 55
   },
   {
@@ -108,8 +108,8 @@
     5.4
    ],
    "render": 1,
-   "there": "ledge, hole with red scraps, creeper",
-   "says": "study nest of sticks in a lit hole, hanging sticks and droppings; ours no sticks to read, no droppings",
+   "there": "ledge lip, hanging creeper cards, nest hole at the edge of the crop",
+   "says": "study stick nest in a lit hole, hanging sticks and droppings; ours no sticks to read, no droppings, hole unlit",
    "score": 62
   },
   {
@@ -123,8 +123,8 @@
    ],
    "render": 1,
    "there": "dark bedded overhang",
-   "says": "close; study slightly warmer and deeper",
-   "score": 92
+   "says": "close; ours a little flatter, greyer",
+   "score": 90
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.5
    ],
    "render": 1,
-   "there": "straight dark shelves",
-   "says": "study fallen blocks under the overhang; ours parallel straight shelves, nothing fallen",
-   "score": 55
+   "there": "straight shelves, one rock",
+   "says": "study fallen blocks under the overhang (shingle not counted); ours parallel straight shelves, nothing fallen",
+   "score": 60
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.5
    ],
    "render": 1,
-   "there": "sunlit ramp and lump nest",
-   "says": "study low nest hole full of sticks and a boulder; ours neither",
-   "score": 52
+   "there": "straight bedded wall, one fern, two rocks",
+   "says": "study low nest hole full of sticks and a boulder, sloping rib; ours neither hole nor sticks",
+   "score": 50
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     8
    ],
    "render": 1,
-   "there": "bedded wall with tall crack",
-   "says": "wall as good; no fallen block with sticks",
-   "score": 80
+   "there": "ledges, tall crack, small blocks",
+   "says": "wall as good; no large fallen block with sticks",
+   "score": 78
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "straight shelf and fern",
-   "says": "study fallen boulders under a bedded wall; ours a straight bar-like shelf",
+   "there": "a bar-like shelf over a dark slot",
+   "says": "study fallen boulders under a bedded wall (shingle not counted); ours a straight bar-like shelf, no boulders",
    "score": 55
   }
  ],
- "whole_sha": "40304234fbc135f7fab101bc80667af755e30bf4173af13b461fdf3b26f235da"
+ "whole_sha": "1277a4ee9ec3f0b37bc6b126f77443ff96df0475c50241d6de0b3066afa62664"
 }

@@ -1,15 +1,15 @@
 {
- "leave": "the arched windows: hers are square, as her outside has them; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the arched windows: hers are square, as her outside has them; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "a0bfe123d4dd49ab5dc4e4fcdcda5a67a39df85a4091ed09282bb14636c4cb0e",
  "renders": [
   "stacks-by-the-fall-6.jpg"
  ],
  "renders_sha": [
-  "ced4ff3e476e0ed6ff5ec8c021ef781b66101675a2294d20da5ba107af0f1a27"
+  "acede93cc180aece351d906527b7d9be36149b142bfbc9c2e26f2133e7e8eba0"
  ],
  "whole": {
   "score": 74,
-  "says": "study richer: weathered peeling green planking, curved knees, iron hooks and ropes, framed windows, carved bunk; ours cleaner orange-tan wood, flat windows with things floating across them"
+  "says": "study richer: peeling green planking, curved knees, iron hooks and rope, deep-framed windows, knotwork bunk; ours washed orange and ashen wood, flat frameless windows with things floating over the glass, flat weed curtains, a soft melted stove"
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     5
    ],
    "render": 1,
-   "there": "stovepipe, frames, planking, wicker ring",
-   "says": "study richer: rusty riveted elbow pipe and curved knee; ours a plain straight pipe and no knee",
-   "score": 75
+   "there": "stovepipe, frames, planking, rope coil",
+   "says": "study richer: rusty riveted elbow pipe and curved knee; ours a blurred straight pipe, no knee",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4
    ],
    "render": 1,
-   "there": "beam, one hook, weed curtains, shell strings",
-   "says": "study richer: three forged iron hooks, rope swag, curved knee; ours one thin flat hook and weed as flat paper strips",
-   "score": 68
+   "there": "beam, weed curtains, one hook, shell string",
+   "says": "study richer: three forged hooks, rope swag, curved knee; ours one thin bright hook and weed as flat paper strips hiding the beam work",
+   "score": 60
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4.2
    ],
    "render": 1,
-   "there": "ceiling, frames, weed, shell string",
-   "says": "study richer: hooks with coiled rope, curved knee, peeling planks; ours none of these, shells flat discs on a stick",
-   "score": 68
+   "there": "ceiling, frames, shell string, weed curtain",
+   "says": "study richer: iron hooks with coiled rope, curved knee, grained dark beam; ours flat discs on a stick and paper-strip weed",
+   "score": 60
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.8
    ],
    "render": 1,
-   "there": "raked frames, planking, bunk top rail",
-   "says": "study richer slightly: heavier split frames, peeling paint; ours smoother",
-   "score": 90
+   "there": "raked frames, planking, bunk top rail, hung discs",
+   "says": "study richer: heavier split frames and peeling green paint; ours smoother, two flat discs hanging in front",
+   "score": 86
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.5
    ],
    "render": 1,
-   "there": "frames, wicker ring, net on planking",
-   "says": "study richer: thick worn frames and netted floats; ours ring broken into black pixel holes, net faint and flat",
+   "there": "frames, rope coil, two floats on the planking",
+   "says": "study richer: netted glass floats, net, thick worn green planking; ours plain smooth balls, net barely there",
    "score": 70
   },
   {
@@ -92,9 +92,9 @@
     7.5
    ],
    "render": 1,
-   "there": "net, frames, table stand-in, square windows",
-   "says": "study richer: deep framed leaded windows, carved brackets, full net; ours flat panes with no frame and shelves, shells and lantern stuck floating over the glass",
-   "score": 68
+   "there": "frames, table stand-in, square windows",
+   "says": "study richer: deep framed leaded windows, carved brackets, hung net; ours flat openings with no frame or reveal, shelf, shells and lantern floating over the glass",
+   "score": 65
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "windows, bench, frames, cot stand-in",
-   "says": "study richer: framed leaded windows, panelled seat, cross-braced frames; ours frameless panes, bare flat bench",
-   "score": 70
+   "there": "window wall, bench, raked frames, cot stand-in",
+   "says": "study richer: framed leaded windows, panelled window seat, cross-braced frames; ours frameless panes and a bare plank bench",
+   "score": 66
   },
   {
    "square": "B4",
@@ -121,8 +121,8 @@
    ],
    "render": 1,
    "there": "bunk with wave-carved rail and curtain",
-   "says": "study richer: deep knotwork carving, net and oar beside; ours shallow repeated curls, smooth posts, nothing at the frame",
-   "score": 70
+   "says": "study richer: deep knotwork rail, hung net and oar; ours shallow stamped curls, soft smooth posts",
+   "score": 72
   },
   {
    "square": "C1",
@@ -135,8 +135,8 @@
    ],
    "render": 1,
    "there": "stove with kettle",
-   "says": "study richer: riveted rusty iron with hinged door, rail, vents; ours soft blurred washed-orange surface, melted shapes, no vents or hinges",
-   "score": 65
+   "says": "study richer: riveted rusty iron, hinged door with vents, round kettle; ours a melted, lumpy washed-out surface, no vents or hinges, kettle misshapen",
+   "score": 58
   },
   {
    "square": "C2",
@@ -148,7 +148,7 @@
     10
    ],
    "render": 1,
-   "there": "plank deck, chest and stool stand-ins",
+   "there": "plank deck, stand-ins",
    "says": "study richer: worn, stained, nailed boards; ours even boards with drawn joints",
    "score": 80
   },
@@ -162,9 +162,9 @@
     9
    ],
    "render": 1,
-   "there": "deck, cot frames, wall",
-   "says": "study richer: wear, pale scuffed path and nail heads; ours even boards",
-   "score": 82
+   "there": "deck, cot and chest stand-ins, bunk post",
+   "says": "study richer: scuffed pale path, gaps and nail heads; ours even boards",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "lower bunk, curtain, log rail",
+   "there": "lower bunk, curtain, log rail, wall",
    "says": "study richer: carved bunk board, oar on the wall; ours a plain pole rail and smooth wood",
    "score": 65
   }
  ],
- "whole_sha": "d8a3123501af319433cf1f4bb4e99fbd69da3b062dd4360ef7959c0dcc3d3331"
+ "whole_sha": "d11cfd6158fba8d271df6be1e8d75191acb6794536cb666a59c2d818078b5be1"
 }

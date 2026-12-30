@@ -1,14 +1,14 @@
 {
- "leave": "the sparks in the roof; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the sparks in the roof; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "30ec05400bc8c756bed90700c96b82c5f35841345b75e9d7c3de5b526362ee37",
  "renders": [
   "wood-under-the-ground-7.jpg"
  ],
  "renders_sha": [
-  "74238a3f07bde66c07dd323588445a6534cdeafde9f4207be24020272b7b66a8"
+  "9b4f66cc172dc297cc4da7050b0e18426c0a2e776c53ef5ee663346e1355c9c5"
  ],
  "whole": {
-  "says": "near shore is faceted shards, a striped dome and smooth black shells; walls a flat banded sheet; high shelf bare; no daylight shaft or reed nests; study far richer",
+  "says": "eggs float in a flat sheet of water with no shore; white rubbery dish and empty thorn ring for nests; standing stones cut bullet shapes; walls one banded photo; shelf bare; no roof opening, reeds or bones; study far richer",
   "score": 45
  },
  "squares": [
@@ -22,8 +22,8 @@
     3.5
    ],
    "render": 1,
-   "there": "flat rock texture, stalactite tips",
-   "says": "study richer: deep faceted boulders in relief; ours flat streaked sheet (veins not counted)",
+   "there": "flat banded rock sheet, stalactite tips",
+   "says": "study richer: deep faceted boulders in relief; ours flat sheet with stripes (veins not counted)",
    "score": 40
   },
   {
@@ -36,7 +36,7 @@
     3.2
    ],
    "render": 1,
-   "there": "flat wall, pale stalactite clump, root strip",
+   "there": "flat wall, pale stalactite clump, root strips",
    "says": "study richer: ledged overhang, stalactites, root hair; ours flat, clump pale and pasted on, roots flat strips",
    "score": 40
   },
@@ -50,8 +50,8 @@
     3.5
    ],
    "render": 1,
-   "there": "straight pale rods, two clumps, dead-end wall",
-   "says": "study richer: roof opening, thick stalactites, fine roots; ours no opening, straight rod strands hanging like sticks",
+   "there": "long straight pale rods, two clumps, closed wall",
+   "says": "study richer: roof opening, thick stalactites, fine roots; ours no opening, ruler-straight rods hanging to mid wall, clumps pale",
    "score": 25
   },
   {
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "dark textured rock",
-   "says": "study richer: ledged roof with stalactites and root hair; ours rough form only",
-   "score": 50
+   "there": "dark rough rock",
+   "says": "study richer: ledged roof with stalactites and root hair; ours rough form only, no stalactites",
+   "score": 48
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.5
    ],
    "render": 1,
-   "there": "plain wall and ledge, eggs in water",
-   "says": "study richer: layered shelf, shed scales, bones, silt shore with debris; ours shelf bare, no shore",
+   "there": "plain wall with a niche, mossy flat ledge, eggs in water",
+   "says": "study richer: layered shelf, shed scales, bones, silt shore with debris; ours shelf bare, no shore, pale crumpled sheet at the left edge",
    "score": 35
   },
   {
@@ -92,9 +92,9 @@
     7.2
    ],
    "render": 1,
-   "there": "faceted stone, eggs on flat water",
-   "says": "stone and eggs have some texture; study richer: cracked rounded stone, shelf with bones and hide behind; ours nest a few bones",
-   "score": 55
+   "there": "faceted pointed stone, eggs on a stick ring",
+   "says": "stone and eggs have some texture; study richer: cracked rounded stone, shelf with bones and hide behind; ours cut bullet stone, nothing behind but water",
+   "score": 52
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     7
    ],
    "render": 1,
-   "there": "one faceted pointed stone, one egg",
-   "says": "study richer: two cracked mossy stones, shelf behind; ours cut bullet shape, hard facets",
+   "there": "one faceted pointed stone, an egg behind",
+   "says": "study richer: two cracked mossy stones, shelf behind; ours cut bullet shape, hard facets, stretched blotch texture",
    "score": 40
   },
   {
@@ -120,7 +120,7 @@
     7.2
    ],
    "render": 1,
-   "there": "eggs on a bone ring",
+   "there": "four eggs on a stick ring",
    "says": "egg scale detail good; study richer: reed and bone nest, dead egg; ours eggs cut flat by water, thin nest, floating moss disc, stick lightning (water not counted)",
    "score": 60
   },
@@ -134,9 +134,9 @@
     8.8
    ],
    "render": 1,
-   "there": "black shells in a pale glossy dish",
-   "says": "study richer: woven reed nest, veined egg with embryo, silt and pebbles; ours plastic dish, flat black egg with white slits",
-   "score": 20
+   "there": "black broken egg in a white rubbery dish",
+   "says": "study richer: woven reed nest, veined egg with embryo, silt and pebbles; ours plastic dish with spikes, plain black egg with white slits",
+   "score": 18
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "eggs beside a thorny ring",
-   "says": "study richer: bone heap on reeds, broken shells, pebble bed; ours empty ring, smooth low-poly eggs",
-   "score": 30
+   "there": "empty thorn ring, smooth dark egg, scaled egg",
+   "says": "study richer: bone heap on reeds, broken shells, pebble bed; ours empty ring floating on water, smooth low-poly eggs",
+   "score": 28
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "faceted black and white shards",
-   "says": "study richer: pebbles and shells on the bed; ours a heap of broken-looking polygons",
-   "score": 10
+   "there": "flat rock lip with black shards, bare water",
+   "says": "study richer: pebbles and shells over the bed, mossy rock; ours black glassy shards on one slab, nothing on the bed (water not counted)",
+   "score": 25
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "striped dome and faceted shards",
-   "says": "study richer: cracked grey rocks, pebble shore; ours unreadable striped dome and shards",
-   "score": 10
+   "there": "flat rock slab with black shards",
+   "says": "study richer: cracked rounded grey rocks, pebble shore, shells; ours one slab strewn with black angular shards",
+   "score": 28
   }
  ],
- "whole_sha": "dce273ea76e744af8081aee2c6e9dc9afede04338531aa5f9df60e2de4bbdb27"
+ "whole_sha": "e29f6fc9dd2ead81170a4e81ed4ed5734f2e27deff84f9aba0c0309ce549117a"
 }

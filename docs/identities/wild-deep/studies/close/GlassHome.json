@@ -1,15 +1,15 @@
 {
- "leave": "the round hatch: the ladder goes up through a square one; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the round hatch: the ladder goes up through a square one; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "ad0a1d9d8a656e33de52673d71f7e1f57a961d60af402c6854cd727b9bcd7626",
  "renders": [
   "great-wheel-5.jpg"
  ],
  "renders_sha": [
-  "48fc32018557362cbfa6227be53f65d651a5bd27f7902dc3826711f06d74cc59"
+  "6edaa96434677f38d8cae9b0256805b18ee86de23177a2c9d6cddf2416a9da28"
  ],
  "whole": {
-  "says": "study richer: deep glossy glass wall, wide wine red windows with depth, glass-strewn charred floor, coals; ours a repeating rubbery wall, small pink knobs, stiff orange hides, clean warm floor",
-  "score": 50
+  "says": "study richer: deep glossy glass wall, wide wine red windows with depth, glass-strewn charred floor, coals; ours a repeating dashed rubbery wall, two small pink bosses, stiff orange hides, a clean warm floor",
+  "score": 54
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     4.6
    ],
    "render": 1,
-   "there": "bark wall, coil, stiff hide, yellow tuft",
-   "says": "study richer: deep ridged black glass with gloss; ours a smeared rubber texture dotted with dash marks, one black blotch; hide a flat orange card (herbs not counted)",
-   "score": 38
+   "there": "wall with an orange hide, rope coil, shelf ends, a black blotch",
+   "says": "study richer: deep ridged black glass with real relief and gloss; ours a smeared texture dotted with dash marks and one black blotch, hide a flat orange card (herbs, rope not counted)",
+   "score": 36
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "beams, plank ceiling, hide line",
-   "says": "beams near; study richer: worn board edges and thonged, soft hides; ours hides stiff with chevron texture and square metal staples, ceiling boards flat",
-   "score": 66
+   "there": "ceiling beams and boards, rope line with hides",
+   "says": "study richer: worn split board edges, joists, soft thonged hide; ours flat ceiling boards, hides stiff with chevron texture and wire clips",
+   "score": 65
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "beams, hide line, net",
-   "says": "study richer: jointed beams, hatch edge, limp hides; ours blown-out glare on a beam, stiff pennant hides on square wire clips (hatch shape not counted)",
-   "score": 60
+   "there": "beams, boards, hides on a line",
+   "says": "study richer: jointed crossing beams, hatch rim, limp hides; ours one beam blown out by glare, stiff pennant hides on square wire clips (hatch shape not counted)",
+   "score": 58
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     6.5
    ],
    "render": 1,
-   "there": "bare wall and the top of a leaning ladder",
-   "says": "study richer: lashed ladder up through a framed hatch beside a plank door; ours ladder cut off at the picture's edge, no hatch or door in view",
-   "score": 25
+   "there": "the wall and part of a ladder cut off by the picture edge",
+   "says": "study richer: lashed ladder up through a framed hatch beside a plank door; ours ladder half out of view, no hatch and no door (round hatch not counted)",
+   "score": 36
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5
    ],
    "render": 1,
-   "there": "pink boss set in the wall",
-   "says": "study a deep window of thin glass with cracks and a sharp broken rim; ours a small blurred low-poly pink knob like flesh",
-   "score": 22
+   "there": "a red oval knob in a flat collar on the wall",
+   "says": "study far richer: deep window of thin glass with crack net and sharp broken rim; ours a small blurred low-poly boss like flesh",
+   "score": 24
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wall, pink boss, hearth edge",
-   "says": "study richer: glossy furrowed glass wall; ours repeating rubbery texture and the pink boss (shelves and wares not counted)",
-   "score": 38
+   "there": "wall, pink boss, bare shelf boards, hearth edge",
+   "says": "study richer: glossy furrowed glass wall, bracketed shelves; ours repeating rubbery texture, the pink boss and boards with tiny pegs (wares not counted)",
+   "score": 40
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.5
    ],
    "render": 1,
-   "there": "wall, one pink boss, table",
-   "says": "study richer: two large glowing windows with crack net and depth; ours one small knob on a flat grey flap (furniture not counted)",
-   "score": 30
+   "there": "pink boss on a flat grey flap, bare shelves, small table",
+   "says": "study richer: two large glowing windows with cracks and depth; ours one small knob on a flap (table, wares not counted)",
+   "score": 32
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     9
    ],
    "render": 1,
-   "there": "wall, leaning ladder, floor",
-   "says": "study richer: knobbed poles with cord lashings, plank door, glowing window; ours smooth rods, pale paper-like ties, no door",
-   "score": 48
+   "there": "ladder against the wall",
+   "says": "study richer: knobbed poles with cord lashings, plank door, glowing window; ours smooth rods with pale paper-like ties, no door, no window",
+   "score": 46
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     9
    ],
    "render": 1,
-   "there": "plain table and bowls",
-   "says": "bench, blades, glass, bones and basket are all furniture or the game's own things, shown as stand-ins; not counted",
+   "there": "a table with bowls and a stool",
+   "says": "not counted: the workbench, tools, blades and basket are all the game's own things",
    "score": null
   },
   {
@@ -148,8 +148,8 @@
     8.4
    ],
    "render": 1,
-   "there": "domed clay hearth with stone kerb, glass flecks",
-   "says": "study richer: dark stone ring with glowing coals, many glossy shards; ours a smooth pale dome with a white flame blob, no coals, few flat flecks",
+   "there": "domed clay hearth with a white flame, floor with a few chips",
+   "says": "study richer: dark rough stone ring, glowing coals, many glossy shards; ours a smooth pale dome, a white flame blob, no coals, few flat flecks",
    "score": 52
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor under the mat",
-   "says": "study richer: charred, split boards strewn with glass; ours even brown boards with flat dark chips (mat and stools not counted)",
-   "score": 74
+   "there": "plank floor under a flat peach mat",
+   "says": "study richer: charred split boards strewn with glass; ours even brown boards with flat dark chips (mat and stools not counted)",
+   "score": 72
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "floor, wall foot, ladder foot",
-   "says": "study richer: plank door with forged handle, charred boards, glass chips; ours no door, clean boards, smooth ladder",
-   "score": 45
+   "there": "floor and ladder foot",
+   "says": "study richer: plank door with forged handle, charred boards, glass chips; ours no door, clean boards, smooth ladder (jar, mat, basket not counted)",
+   "score": 50
   }
  ],
- "whole_sha": "17a4d4763c7a028aa5b732191da2d466114d452c7c38018382bed074a1f8ea1b"
+ "whole_sha": "dfeb84c9f77d6ee433c711beaa191e2da46dc4f3957a47876ba5b6b1b5defa22"
 }

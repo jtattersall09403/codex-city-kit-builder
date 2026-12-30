@@ -122,7 +122,7 @@
  ],
  "bounds": {
   "lo": [
-   -30.5,
+   -30.76,
    -25.5,
    -3.86
   ],
@@ -136,7 +136,7 @@
   {
    "zone": "A",
    "lo": [
-    -30.5,
+    -30.76,
     -25.5,
     -3.86
    ],
@@ -145,7 +145,7 @@
     14.51,
     21.4
    ],
-   "floor": 2447.8,
+   "floor": 2458.3,
    "headroom": 3.0
   }
  ],
@@ -581,5 +581,6 @@
    "turn": 0.0,
    "what": "the fall: the game's own falling water, its foot in the pool, spray round it"
   }
- ]
+ ],
+ "ref_frame": "metres-ccw"
 }

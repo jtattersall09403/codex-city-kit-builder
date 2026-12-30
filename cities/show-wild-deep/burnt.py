@@ -6,7 +6,7 @@ import numpy as np
 import deep
 import growth as g
 import peoples as p
-from base import Space, carved, pads
+from base import Space, carved, pads, trod
 from jungle import dark
 from stock import shine
 from stock import ASH, BURN, CHAR, CHARRED, COLD, HIDE, FIRED, GLASS, REED, RUST, VEIN, ease, mesh, rand, unit
@@ -393,14 +393,16 @@ def gallery_hall():
 
 def galleries():
     H = Hollow((-10, -9.5, -7), (38, 27, 8.4), deep.BURNT.rock(seed=61, out=.8, rough=.26), h=.21).level((17.4, 17., 1.6), (21., 17.4, 1.6), (18.8, 13.4, 1.), (14.2, 11.8, 1.3), (20.8, 13.2, 1.4), (9.1, 3.7, 1.6), (4., 1., 2.))
+    trod(H, [(-9, 0), (-3, 0), (-.4, .4), (4, .9), (9, 2)], [(9, 2), (14, 4.4), (17.4, 8.6), (19.6, 11), (20.5, 14)], [(24, 11), (27, 9.6), (29, 5.4), (28.4, .8), (25., -2.6), (21, -3.4)], [(20, -3.4), (16.2, -2.2), (13.4, -.8), (11.2, .4), (8., .9)])
     H.port((-8.2, 0, 4.0), (-1, 0), "walk")
-    H.way([(-8.2, 0, 4.0), (-5.6, 0, 3.9), (-3, 0, 3.0), (-.4, .4, 1.6), (2.4, .9, .4)], ["walk", (3., 3.), (3.4, 3.2), (3.6, 3.4), (5, 4)])
+    H.way([(-8.2, 0, 4.0), (-6.2, 0, 3.9), (-3.6, 0, 2.7), (-1.0, .3, 1.3), (1.4, .7, .1)], ["walk", (3., 3.), (3.4, 3.2), (3.6, 3.4), (5, 4)])
     H.room((6.6, 1.2, 0), (5.4, 4.4), 4.4, shape=Hollow.DOME, seed=2)                                    # the shrine chamber
     H.way([(10, 2, 0), (14, 4.4, -.4), (17.4, 8.6, -1.4), (19.6, 11, -1.9)], [(3.4, 3.1), (2.6, 2.7), (2.9, 2.7), (5, 3)])
     H.room((21.5, 14.4, -2.1), (12.4, 7.6), 3.7, shape=Hollow.LOW, seed=5, bays=.10, roof=.25, bed=lambda x, y: -2.1+.5*ease(np.hypot((x-21.5)/12.4, (y-14.4)/7.6), .6, 1.)-1.4*(1-ease(np.hypot((x-28.6)/3.0, (y-15.5)/2.1), .35, 1.)))       # the burnt hollow
     H.way([(27, 9.6, -2.), (29, 5.4, -2.4), (28.4, .8, -2.9), (25., -2.6, -3.1)], [(3.6, 3), (2.4, 2.6), (2.6, 2.7), (4.6, 3.4)])
     H.room((21.4, -3.6, -3.2), (6.2, 3.8), 4.2, seed=7, bays=.11)                                         # the crystal gallery
     H.way([(16.2, -2.2, -3.1), (13.4, -.8, -2.2), (11.2, .4, -.7), (9.6, .9, .0)], [(2.6, 2.6), (2.2, 2.4), (2.2, 2.5), (3, 3)])                 # and round again to the shrine
+    H.shelf([(-7.0, 0, 3.97), (-6.0, 0, 3.86), (-3.6, 0, 2.7), (-1.0, .3, 1.3), (1.6, .7, .03)], 2.9, thick=1.6, under=.1, rough=.1)              # the stair's own floor, laid over what the beds have left
     pads(H, "FireGalleries")
     return H, H.cut(30000)
 

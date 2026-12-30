@@ -1,15 +1,15 @@
 {
- "leave": "the pale light in the bay; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the pale light in the bay; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "221b2b67c242fd3d38e9161f42694205dc12b5da2e65cd34a6ea05f95948f2a4",
  "renders": [
   "great-wheel-4.jpg"
  ],
  "renders_sha": [
-  "5ce75fba768068286d20c4b01a8be9a70048b7de17186cbcfdaa779f8e898ed7"
+  "7a180fa2920463c002d372eaaa9a755d1a23095f1dd7e2a8332b8028a2629ad2"
  ],
  "whole": {
-  "says": "frames, ceiling and floor near the study; study richer in the open bays and their torn hides, rough reed walls, the kiln mouth and deep shadow; ours flatter, with blank cream and black openings",
-  "score": 76
+  "says": "study richer: knotted stick walls, iron straps, torn hide awning, ropes and worn light; ours the same frame and floor but ruled reed walls, plain open bays with a blank tan backdrop and a flatter, brighter light",
+  "score": 82
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ruled wall, post with strap, brace",
-   "says": "study richer: uneven real reeds and riveted iron strap; ours even ruled stripes, plain strap, a pale blank disc cuts the left edge",
-   "score": 80
+   "there": "reed wall, rail, post, brace, roof beam, a flat tan disc at the left edge",
+   "says": "study richer: ragged irregular sticks and a riveted iron strap; ours evenly ruled reeds, a dull strap with no rivets and a blank tan shape at the edge",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "mat ceiling, dark beams, braces",
-   "says": "ours nearly as good; study richer: iron straps on the beams; ours brighter and flatter",
-   "score": 87
+   "there": "mat ceiling, poles, adzed beams, braces",
+   "says": "close; study richer in iron hangers on the beams and hanging cord; ours ceiling mat flat and even",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.3
    ],
    "render": 1,
-   "there": "mat ceiling and beams",
-   "says": "ours near equal; study richer in loose fibres and a hung cord (light not counted)",
-   "score": 90
+   "there": "mat ceiling and beams with a glow under the far one",
+   "says": "study richer: iron strap, hanging cords, rope, frayed fibres; ours clean bare beams and a floating round glow",
+   "score": 84
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "beam, post, brace, pale sky opening with a hide edge below",
-   "says": "study richer: torn hide awning with cracks and poles; ours a flat sky wedge with a black gap under the roof and a smooth hide slab",
-   "score": 55
+   "there": "beam, post, brace, open bay with a pale hide on a rail",
+   "says": "study richer: torn stained cracked hide awning, coiled rope, riveted straps; ours plain sky with a black gap at the beam end and a smooth pale hide",
+   "score": 68
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "ruled wall, post, hung wheels and bell, jars",
-   "says": "ours close; study richer in rough reed depth; ours a regular stripe texture, pale disc at the left edge",
-   "score": 83
+   "there": "reed wall, post, rails, two wheels and bells on chains",
+   "says": "study richer: uneven knotted sticks and worn wood; ours ruled reeds with even stripes (jars not counted)",
+   "score": 82
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "table, kiln, bays",
-   "says": "study richer: arched stone kiln mouth with embers, view through the bay, iron lantern; ours a flat box hearth, blank cream bay, pure black slot, flat hide cards",
-   "score": 68
+   "there": "end wall, clay hearth, window bay, table",
+   "says": "study richer: hearth with a stone arch, dark mouth, red embers, stone apron; ours mottled clay, a flat box frame, one white flame card and black holes beside the window posts (table goods not counted)",
+   "score": 80
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.7
    ],
    "render": 1,
-   "there": "wall, posts, bay, bench and shelf unit",
-   "says": "study richer: lit window with frame, tools and hung goods on the wall; ours a black hole for a window and a bare wall (shelf and benches not counted)",
-   "score": 70
+   "there": "far wall, bay, bench, shelf unit before the wall",
+   "says": "study richer: window frame with light through it, herbs and tools hung close on the wall; ours a black void in the bay, a bare far corner (furniture and herbs not counted)",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.7
    ],
    "render": 1,
-   "there": "post, sill, pale bay, shelf slab",
-   "says": "study richer: torn hide awning on a pole and a view; ours a blank cream panel with smeared shapes and no awning (shelf not counted)",
+   "there": "post, sill and open bay, shelf side in front",
+   "says": "study richer: ragged cracked hide awning on poles, textured view and sill; ours a blank tan sheet with blurred shapes filling the bay, awning barely in view (shelf and light beams not counted)",
    "score": 55
   },
   {
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "shelf unit, jars",
-   "says": "shelf, jars, bowl and chest are stand-ins for the game's own things; not counted",
+   "there": "shelf unit, jars, chest",
+   "says": "not counted: shelf, jars, bowl, kindling and chest are all the game's own things",
    "score": null
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "chest and plank floor",
-   "says": "floor as rich; study has slightly more wear and pale scuffs",
-   "score": 95
+   "there": "plank floor and chest",
+   "says": "ours nearly equal; study a little more worn with pale scuffs and nail wear (chest not counted)",
+   "score": 94
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, mat",
-   "says": "floor nearly as rich; study has more wear and chipped edges (mat not counted; ours is broken in two with floating tiles)",
+   "there": "plank floor with a pale green mat",
+   "says": "floor nearly as worn, less patchy than the study (mat and sacks not counted; ours mat reads as flat paper in two pieces)",
    "score": 90
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "reed half wall with rails, floor",
-   "says": "study richer: rough separate reeds in depth; ours even ruled stripes (basket not counted)",
-   "score": 80
+   "there": "reed half wall with rails, post, floor",
+   "says": "study richer: ragged sticks, gaps and depth in the wall; ours ruled reeds (basket, mat, carrots not counted)",
+   "score": 82
   }
  ],
- "whole_sha": "625ae61acdf278d56fb54b9854e89fcbb73e0004821f293a020e4ae20d2864a3"
+ "whole_sha": "d8e9bae114c8ab3600129ac36f6adc231d80eee15ffc18591908cbaa7966dcee"
 }

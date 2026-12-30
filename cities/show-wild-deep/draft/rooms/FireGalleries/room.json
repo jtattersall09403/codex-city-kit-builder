@@ -96,7 +96,7 @@
  "bounds": {
   "lo": [
    -8.2,
-   -8.03,
+   -7.96,
    -3.56
   ],
   "hi": [
@@ -277,7 +277,7 @@
    "position": [
     19.2,
     11.6,
-    -2.04,
+    -2.088,
     0.0
    ],
    "extent": [
@@ -855,7 +855,7 @@
    "position": [
     24.2,
     9.2,
-    -2.0634
+    -2.0636
    ],
    "yaw": 8.4,
    "scale": 1.1,
@@ -1093,10 +1093,10 @@
    "position": [
     25.2,
     12.0,
-    -2.1992
+    -2.2018
    ],
    "yaw": 3.0,
-   "scale": 1.135030993919195,
+   "scale": 1.1357823756539571,
    "section": "show-wild-deep/FireGalleries"
   },
   {
@@ -1525,11 +1525,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.8051,
-    4.0996,
-    -0.3622
+    2.8055,
+    4.1002,
+    -0.3623
    ],
-   "yaw": 1.02452,
+   "yaw": 1.02841,
    "scale": 0.95,
    "section": "show-wild-deep/FireGalleries"
   },
@@ -1539,12 +1539,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    2.8621,
-    -2.1098,
-    -0.2833
+    2.8607,
+    -2.1066,
+    -0.2817
    ],
-   "yaw": 1.97999,
-   "scale": 1.029622746514845,
+   "yaw": 2.00207,
+   "scale": 1.033713858806942,
    "section": "show-wild-deep/FireGalleries"
   },
   {
@@ -1913,10 +1913,11 @@
   }
  ],
  "cost": {
-  "triangles": 249649,
+  "triangles": 249650,
   "draws": 96,
   "placed": 85,
   "models": 28,
-  "solids": 1221
- }
+  "solids": 1211
+ },
+ "ref_frame": "metres-ccw"
 }

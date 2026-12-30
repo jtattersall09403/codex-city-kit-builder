@@ -1,5 +1,5 @@
 {
- "leave": "the smoke, the many people's goods, the steep plank roof; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "leave": "the smoke, the many people's goods, the steep plank roof; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, fungus, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "d2325016e1393bc4bff534d20530da6d8afc19a8991529ab489df12e50819a8a",
  "renders": [
   "great-wheel-1.jpg",
@@ -7,12 +7,12 @@
   "great-wheel-2.jpg"
  ],
  "renders_sha": [
-  "b412a0f9da5f2dfb05681178141e17fcaba251a316d552b9c58834a102b67512",
-  "9a09469e65523514954663e6d5ac03d1acfaa6e95cba7302ef588d02f1a8bc92",
-  "5688f0f60dc1ae90038f3686b7a3fe34dfd5160cd778edab52934c11f1e7c578"
+  "b8f85161775c8b47b9985e1dc92b0035cf115e8d87302b648c8c6bfd70cd8310",
+  "4ea3ac7ac527a8afa88a849661f590ef8f1f67adc6b765938eeac88de6de2879",
+  "ff9a19ea509810d87f967cb874842e897977835f65d0d25e3f7681a5278b5356"
  ],
  "whole": {
-  "says": "study richer in ground, gallery, glass trunks and yard detail; ours a smeared orange cobble ground, flat matte forms, blank plank gallery, sparse open yard",
+  "says": "study richer in ground, gallery, glass trunks and yard fill; ours a glossy orange cobbled ground, a flat slat gallery box with no pitched roof, matte trunks with star-shaped twigs, an open sparse yard with white discs",
   "score": 52
  },
  "squares": [
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 3,
-   "there": "two torn trunk tops with red inside and twig branches",
-   "says": "study richer: thick torn lips, glossy chipped ridges; ours faceted matte black, flat star-like twigs",
-   "score": 65
+   "there": "two torn hollow trunk tops with red inside and side boughs",
+   "says": "study richer: thick torn lips, glossy chipped bark ridges; ours faceted matte near-black, thin rim, flat star-shaped twigs",
+   "score": 62
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     5
    ],
    "render": 1,
-   "there": "headframe legs and wheel",
-   "says": "study richer: grained, rusted, pegged timber; ours a near-black flat silhouette with thin members",
-   "score": 65
+   "there": "headframe leg, wheel and platform",
+   "says": "study richer: grained, rusted, pegged timber; ours a near-black flat silhouette with thin members (the dead branch and tree not counted)",
+   "score": 68
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.6
    ],
    "render": 1,
-   "there": "spoked wheel on braced headframe",
-   "says": "study richer: deep rim, hub, many spokes, rust; ours a thin polygon ring with stick spokes and no real hub",
-   "score": 55
+   "there": "the wheel on its braced frame",
+   "says": "study richer: deep rusty rim, hub, many spokes, grain; ours a thin polygon ring with stick spokes and no hub",
+   "score": 57
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.7
    ],
    "render": 1,
-   "there": "two crooked clay chimneys",
-   "says": "ours nearly as good in form and band texture; smoke not counted; no brush at the foot, mouths flat",
-   "score": 88
+   "there": "two crooked chimneys on the hill",
+   "says": "ours nearly as good in form and banding; study richer in the hill crest brush and soft clay lips; ours mouths flat with no hollow (smoke not counted)",
+   "score": 86
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     8.9
    ],
    "render": 3,
-   "there": "a glass trunk with hung hides and a door hole",
-   "says": "study richer: ridged glossy bark, real hides, fire in holes; ours a smooth grey smeared base, orange slab hides with chevrons, no fire",
-   "score": 38
+   "there": "one glass trunk with two hides on a pole over a doorway",
+   "says": "study far richer: glossy ridged bark, real skins, fire in holes; ours a smooth grey-white smeared base, orange sheet hides with chevrons, no fire, dark flat door",
+   "score": 36
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.4
    ],
    "render": 1,
-   "there": "trunk, rope-railed stair and gallery end on posts",
-   "says": "study richer: patched cabin with sheets, awning, railed solid stair; ours thin stair behind a brace, blank plank box, flat orange panel",
-   "score": 48
+   "there": "trunk, stair with rope rail, stilted slat cabin",
+   "says": "study richer: patched cabin with sheets and roof, awning, solid railed stair; ours thin stair behind a brace, blank slat box, flat tan panel leaning at the foot",
+   "score": 46
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.3
    ],
    "render": 1,
-   "there": "gallery on posts with kiln before it",
-   "says": "study richer: rusty corrugated sheets, mats, awning, braces, window; ours one repeated slat wall, flat and dark",
-   "score": 48
+   "there": "gallery on posts with hide strips, kiln in front",
+   "says": "study richer: pitched plank roof edge, rusty corrugated sheets, mats, awning, window; ours one repeated slat wall, flat and dark, three identical small hides (steep roof itself not counted)",
+   "score": 46
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     7.8
    ],
    "render": 2,
-   "there": "banded hill with timbered mine mouth and wreaths",
-   "says": "dressing near; hill texture stretched and smeared with no cracks, the door a black hole without timbering inside, hide frame absent from the foot",
+   "there": "banded hill with timber mine mouth, rings, rags, hand prints",
+   "says": "mouth dressing near; study richer: cracked rough clay and timbering inside; ours texture stretched and smeared, the door a black hole",
    "score": 68
   },
   {
@@ -138,9 +138,9 @@
     9.4
    ],
    "render": 1,
-   "there": "heap of black and brown glass blocks",
-   "says": "study richer: sharp blue-black glass with a burnt stump and reeds; ours brown box-like lumps, no stump, thin reeds",
-   "score": 50
+   "there": "heap of dark blocks with dry stalks",
+   "says": "study richer: sharp blue-black glass, burnt stump, thick reeds; ours brown box-like lumps, no stump, a few card stalks",
+   "score": 45
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     7.9
    ],
    "render": 1,
-   "there": "clay kiln with fire, anvil block",
-   "says": "study richer: smooth clay with cracks, iron belts, arched stone mouth, anvil; ours noisy smeared stone skin, a flat box frame, pot floating in the mouth, crude anvil",
+   "there": "clay kiln with fire, anvil on a block",
+   "says": "study richer: smooth cracked clay, iron belts, arched stone mouth; ours noisy smeared stone skin, flat box frame, a pot floating in the mouth, crude anvil (bench, stool not counted)",
    "score": 48
   },
   {
@@ -166,8 +166,8 @@
     8.6
    ],
    "render": 1,
-   "there": "ore cart, ground with puddle disc",
-   "says": "study richer: cracked wet earth with glow cracks and a slag heap; ours soft blotched ground, no glow cracks, no slag, one empty box cart (water not counted)",
+   "there": "empty cart and basket on the ground by a flat white disc",
+   "says": "study richer: cracked wet earth with glow cracks, slag heap; ours soft blotched glossy ground, no glow cracks, no slag, a plain box cart (water not counted, yet the disc reads as a paper sheet)",
    "score": 40
   },
   {
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "glass lumps, grass tufts, hide frame",
-   "says": "study richer: burnt stump, ash bed, fine dry grass; ours no stump or ash, a few lumps and stiff tufts",
+   "there": "dark lumps under a hide frame",
+   "says": "study richer: burnt stump, ash bed, fine dry grass; ours no stump or ash, a few lumps (vessels not counted)",
    "score": 42
   }
  ],
- "whole_sha": "fa3687bef51c866dc8fb443a8e3e5e5159a7e363b984bc32e73767d435d4cf19"
+ "whole_sha": "d26d6a09dd7665b56526e5179d9036fa69455dcf0667e194c8e6dff336578ea1"
 }

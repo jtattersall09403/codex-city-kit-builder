@@ -6,7 +6,7 @@ import numpy as np
 import deep
 import growth as g
 import peoples as p
-from base import Space, carved, pads
+from base import Space, carved, pads, trod
 from jungle import dark
 from stock import BLEACHED, DRIFT, HIDE, LIME, LOAM, REED, SHINGLE, STRAW, ease, mesh, rand
 from lite import craft, works
@@ -243,18 +243,24 @@ def hatch():
     return m
 
 
+TURN = np.linspace(-1.12, .56+2*math.tau, 70)                         # the ledge: it starts beside the way in, climbs to the first nest, and ends where the way out begins
+TURN = TURN, np.linspace(6.0, 5.7, 70), np.interp(TURN, (-1.12, 2.0, .56+2*math.tau), (.14, 4.05, 14.4))
+
+
 def shaft():
     H = Hollow((-12.4, -12.6, -4.2), (14.4, 14., 21.5), deep.LIME.rock(seed=111, out=.95, whole=.7), h=.2)
+    A = TURN[0]
+    trod(H, [(-1.6, -12), (-1.6, -9), (-1.4, -5.8), (0., -5.), (2.4, -5.4)], [(5.85*math.cos(a), 5.85*math.sin(a)) for a in A], [(5.6*math.cos(A[-1]), 5.6*math.sin(A[-1])), (4.6, 3.), (7., 4.6), (9.2, 8.), (9.6, 13)], r=1.2)
     H.port((-1.6, -11.4, 0.), (0, -1), "walk").port((9.6, 12.4, 14.4), (.0, 1), "walk")
     bed = lambda x, y: .15-2.6*(1-ease(np.hypot((np.asarray(x)-.6)/3.8, (np.asarray(y)-.8)/3.4), .5, 1.))
     H.room((0, 0, 0), (7.6, 7.2), 7., bed=bed, seed=1, shape=((0, 1.), (.5, 1.), (.8, .94), (1., .86)))
     H.shaft((0, 0), (6.9, 6.1), 4.2, 21.5, seed=2, flare=.05)
     H.way([(-1.6, -11.4, 0.), (-1.6, -9., .05), (-1.4, -5.8, .15)], ["walk", (2.8, 3.2), (4, 4)])
-    rooms = ((2.0, 4.0, 1.5), (5.0, 7.4, 1.4), (.6, 9.4, 1.7), (3.6, 11.6, 1.4))
+    rooms = [(a, float(np.interp(b, TURN[0], TURN[2])), r) for a, b, r in ((2.0, 2.0, 1.5), (5.0, 5.0, 1.4), (.6, .6+math.tau, 1.7), (3.6, 3.6+math.tau, 1.4))]
     for i, (a, z, r) in enumerate(rooms):
         c, s_ = math.cos(a), math.sin(a)
         H.way([(5.4*c, 5.4*s_, z), (7.0*c, 7.0*s_, z), (8.7*c, 8.7*s_, z+.05)], [(2.6, 2.2), (2.4, 2.0), (r*2., r*1.35)], square=2.2)
-    H.spiral((0, 0), np.linspace(6.1, 5.6, 60), .5, 2.72, 5.1, 2.0, start=-2.4, thick=1.0, under=.4)
+    H.shelf([(r*math.cos(a), r*math.sin(a), z) for a, r, z in zip(*TURN)], 2.0, thick=1.0, under=.4)
     H.way([(4.6, 3., 14.4), (7., 4.6, 14.4), (9.2, 8., 14.4), (9.6, 12.4, 14.4)], [(3.4, 3.4), (3., 3.2), (2.8, 3.), "walk"])
     pads(H, "NestShaft")
     return H, H.cut(25000)
@@ -271,20 +277,16 @@ def nest_shaft():
     c = np.clip(c+streak[:, None]*.40, 0, 1)                          # what the birds leave, and black where water has run
     s.shell("ShaftRock", V, C.face, C.floor, C.drip, colour=c, cell=None, pick=lambda q, n, up: np.where((n[:, 2] > .55) & (q[:, 2] > 9.5+3*np.sin(q[:, 0]*.8)) & (up < 4), LOAM, ""))
     m = mesh.Mesh()
-    g.talus(m, V, R, 170, (.1, 1.5), LIME, (1.1, 1.04, .92))
+    g.talus(m, V, R, 120, (.1, 1.5), LIME, (1.1, 1.04, .92), lambda q: (q[:, 2] < .6) & (np.abs(q[:, 0]+1.5+.3*(q[:, 1]+9)) > 1.5))
+    g.talus(m, V, R, 80, (.06, .28), LIME, (1.1, 1.04, .92), lambda q: q[:, 2] >= .6)
     s.piece("ShaftStones", m, kind="room")
     s.store("NestWide", nest(1.75, "nest wide", 170, .42), kind="furniture")
     s.store("NestSmall", nest(1.1, "nest small", 120, .45, 6), kind="furniture")
-    spots = [(2.0, 4.0, 7.7, "NestWide"), (5.0, 7.4, 7.7, "NestSmall"), (.6, 9.4, 7.7, "NestWide"), (3.6, 11.6, 7.6, "NestSmall")]
+    spots = [(2.0, 4.0, 7.7, "NestWide"), (5.0, 6.8, 7.7, "NestSmall"), (.6, 8.5, 7.7, "NestWide"), (3.6, 11.2, 7.6, "NestSmall")]
     for a, z, q, k in spots:
         x, y = q*math.cos(a), q*math.sin(a)
         f = H.drop((x, y, z+1.0))
         s.use(k, (x, y, f-.04), a, what="a hackwing's nest")
-    for a, q in ((-.4, 6.), (2.9, 5.9)):
-        x, y = q*math.cos(a), q*math.sin(a)
-        f = H.drop((x, y, 17.5), 8.)
-        if f:
-            s.use("NestSmall", (x, y, f-.05), a)
     m = mesh.Mesh()
     for i in range(210):
         a = R.uniform(0, 6.28)
