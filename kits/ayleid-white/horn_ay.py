@@ -375,6 +375,22 @@ def _crumble(q,uv,col,sign,t,g):
     bare = (fade*(.73+.21*loss))[...,None]
     limestone = (.85-.34*shear+.18*rough-.16*pocket)[...,None]*[1.,.83,.61]
     col[shoulder:] = col[shoulder:]*(1.-bare)+bare*limestone
+    # At the break the original fillets are spaced more closely than the
+    # transverse cuts. Span a whole splinter with a single stone facet.
+    # Resample back onto the shared grid for the moss and the closed cap.
+    for k in range(1,h):
+        stride = 4 if k<11 else 6
+        sample = np.r_[0,np.arange(g.integers(2,stride+1),w-2,stride),w-1]
+        ids = np.interp(np.arange(w),sample,np.arange(len(sample)))
+        a = np.minimum(ids.astype(int),len(sample)-2)
+        def plane(field):
+            points = field[k,sample].copy()
+            points[-1] = points[0]
+            return points[a]+(ids-a)[:,None]*(points[a+1]-points[a])
+        weight = min(.98,k*.25)
+        end[k] += weight*(plane(end)-end[k])
+        color = col[shoulder:]
+        color[k] += weight*(plane(color)-color[k])
     end[:,-1] = end[:,0]
     col[:,-1] = col[:,0]
     return q,uv,col

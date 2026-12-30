@@ -242,3 +242,5 @@ The earlier workbench row used a glass dagger. The place names a silver Ayleid w
 The new rubble caught two shifted stands and half buried the fallen collar. Moved the right side fall towards the entrance and eased a second group back behind the line. The placement check saw the preview knife as a fixed building over the bench. Separate pickups from the shell and check each vertex against the bearing in the bench's local coordinates, including the knife's own rotation. The renewed walk found 2,377 indoor points and no faults.
 
 At the fourth reading the arch bases had improved, but the straight cuts above still resembled grain. The broad white patch in front was the flush landing seen end on. Recessed the wet cap joints and looked along the curve of the stair as well as straight at the break.
+
+The narrow cuts near the two tips had nearly eight times the length of their width. Grouped them into broader fracture planes with losses across the grain. Both exact closure tests held at 101,025 triangles across both horns.
