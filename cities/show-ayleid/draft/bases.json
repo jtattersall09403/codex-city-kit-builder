@@ -1551,12 +1551,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyPages.nif",
   "obnd": [
-   -1776,
-   -1795,
-   0,
-   1644,
-   -205,
-   71
+   -1664,
+   -1340,
+   1,
+   1764,
+   -201,
+   68
   ]
  },
  "ARGAyPaperGate": {
@@ -2365,6 +2365,19 @@
    585
   ]
  },
+ "ARGAyShelfEnd": {
+  "edid": "ARGAyShelfEnd",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShelfEnd.nif",
+  "obnd": [
+   -26,
+   -21,
+   0,
+   26,
+   21,
+   40
+  ]
+ },
  "ARGAyShellFall0": {
   "edid": "ARGAyShellFall0",
   "sig": "STAT",
@@ -2450,10 +2463,10 @@
   "obnd": [
    -722,
    -1095,
-   -3,
+   -5,
    22,
    -782,
-   117
+   115
   ]
  },
  "ARGAySleepingSpines1": {
@@ -2463,10 +2476,10 @@
   "obnd": [
    -625,
    -815,
-   79,
+   77,
    42,
    -503,
-   240
+   238
   ]
  },
  "ARGAySleepingSpines2": {
@@ -2476,10 +2489,10 @@
   "obnd": [
    -759,
    -535,
-   -5,
+   -8,
    -54,
    -226,
-   332
+   330
   ]
  },
  "ARGAySlideEast": {

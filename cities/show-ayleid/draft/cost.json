@@ -871,7 +871,7 @@
   "radius": 110.0
  },
  "ARGAyBookDoor": {
-  "triangles": 611,
+  "triangles": 613,
   "sheets": [
    "Ayleid\\AyMetal",
    "Ayleid\\AyWood"
@@ -898,9 +898,10 @@
   "radius": 1391.9
  },
  "ARGAyBookcase1": {
-  "triangles": 260,
+  "triangles": 1380,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -914,7 +915,7 @@
   "kind": "furniture"
  },
  "ARGAyBowlStand": {
-  "triangles": 245,
+  "triangles": 246,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -3298,9 +3299,10 @@
   "radius": 82.7
  },
  "ARGAyHighStacks0": {
-  "triangles": 448,
+  "triangles": 2467,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3313,9 +3315,10 @@
   "radius": 156.0
  },
  "ARGAyHighStacks1": {
-  "triangles": 456,
+  "triangles": 2473,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3328,9 +3331,10 @@
   "radius": 156.0
  },
  "ARGAyHighStacks3": {
-  "triangles": 464,
+  "triangles": 2480,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3343,9 +3347,10 @@
   "radius": 156.0
  },
  "ARGAyHighStacks4": {
-  "triangles": 442,
+  "triangles": 2459,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3949,7 +3954,7 @@
   "radius": 320.8
  },
  "ARGAyLibraryColumn0": {
-  "triangles": 252,
+  "triangles": 253,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3988,7 +3993,7 @@
   "radius": 146.0
  },
  "ARGAyLibraryColumn3": {
-  "triangles": 158,
+  "triangles": 157,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -4778,19 +4783,19 @@
   "kind": "furniture"
  },
  "ARGAyPages": {
-  "triangles": 760,
+  "triangles": 423,
   "sheets": [
    "Ayleid\\AyBook"
   ],
   "middle": [
-   -66.3,
-   -1000.0,
-   35.8
+   49.8,
+   -770.8,
+   34.7
   ],
-  "radius": 1885.5
+  "radius": 1806.1
  },
  "ARGAyPaperGate": {
-  "triangles": 1409,
+  "triangles": 1408,
   "sheets": [
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
@@ -5815,7 +5820,7 @@
   "radius": 587.9
  },
  "ARGAyShelfCrown": {
-  "triangles": 1038,
+  "triangles": 1041,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -5826,6 +5831,19 @@
    292.4
   ],
   "radius": 346.6
+ },
+ "ARGAyShelfEnd": {
+  "triangles": 18,
+  "sheets": [
+   "Ayleid\\AyPave",
+   "Ayleid\\AyTrim"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   19.6
+  ],
+  "radius": 37.8
  },
  "ARGAyShellFall0": {
   "triangles": 244,
@@ -5942,14 +5960,14 @@
   "radius": 10.0
  },
  "ARGAySleepingSpines0": {
-  "triangles": 5321,
+  "triangles": 5322,
   "sheets": [
    "Ayleid\\AyBook"
   ],
   "middle": [
    -350.2,
    -938.3,
-   57.2
+   55.0
   ],
   "radius": 407.5
  },
@@ -5961,7 +5979,7 @@
   "middle": [
    -291.2,
    -659.0,
-   159.4
+   157.2
   ],
   "radius": 376.4
  },
@@ -5973,7 +5991,7 @@
   "middle": [
    -406.2,
    -380.3,
-   163.2
+   161.0
   ],
   "radius": 419.5
  },
@@ -6414,9 +6432,10 @@
   "radius": 111.8
  },
  "ARGAyTomePress": {
-  "triangles": 228,
+  "triangles": 1124,
   "sheets": [
    "Ayleid\\AyBook",
+   "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -6571,7 +6590,7 @@
   "radius": 246.0
  },
  "ARGAyWallArch0": {
-  "triangles": 385,
+  "triangles": 386,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -6654,7 +6673,7 @@
   "radius": 196.8
  },
  "ARGAyWallDoor": {
-  "triangles": 422,
+  "triangles": 423,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -6680,7 +6699,7 @@
   "radius": 192.4
  },
  "ARGAyWallGrate0": {
-  "triangles": 242,
+  "triangles": 241,
   "sheets": [
    "Ayleid\\AyDark",
    "Ayleid\\AyMetal",
@@ -6695,7 +6714,7 @@
   "radius": 190.6
  },
  "ARGAyWallNiche0": {
-  "triangles": 197,
+  "triangles": 196,
   "sheets": [
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
@@ -6784,7 +6803,7 @@
   "radius": 272.0
  },
  "ARGAyWallWide": {
-  "triangles": 519,
+  "triangles": 520,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
