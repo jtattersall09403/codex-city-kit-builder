@@ -57,6 +57,8 @@ class City:
             if m and p and len(m) == 3: return np.array([p[0]-m[0]*U, p[1]-m[1]*U, 0.])
         m = load(self.at/'kit.json', {}); w = m.get('world') or m.get('anchor')
         if w: return np.array([*w[:2], 0.], float)
+        P = np.array([r['pos'][:2] for r in self.refs] or [[0, 0]], float)/U
+        if np.abs(np.median(P, 0)).max() < 1200: return np.zeros(3)                      # a show of scenes, whose metres begin at the world's own nought
         self.wrong.append('no anchor: neither draft/counts.json ("anchor": [x, y] in world units) nor a spot with `metres` says where the metres of scenes.json begin; taken as 0, 0'); return np.zeros(3)
 
     def metres(self, p): return (np.asarray(p, float)-self.anchor)/U
@@ -259,11 +261,11 @@ def foot(space, L, radius, n=1024):
 
 def scatter(shop, space, L, centre, radius, seed=11):
     """Grass and reeds: tufts where the ground is green, reeds along the water's edge. Thick near the scene, thin beyond."""
-    rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(30000, math.pi*R*R*2.6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
+    rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(60000, math.pi*R*R*6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
     at = lambda A: A[j0, i0]*(1-u)*(1-v)+A[j0, i0+1]*u*(1-v)+A[j0+1, i0]*(1-u)*v+A[j0+1, i0+1]*u*v
-    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*(1-.55*(r/R)); reeds = ~grass & (w > -.60) & (w < .16) & (q < .12) & (at(L['level']) > -50)
-    for k, on, lo, hi in (('grass', grass, .16, .46), ('reed', reeds, 1.0, 1.9)):
-        for e in np.flatnonzero(on)[:15000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(rng.uniform(lo, hi)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
+    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*(1-.55*(r/R)); reeds = ~grass & (w > -.60) & (w < .16) & (q < .06) & (at(L['level']) > -50)
+    for k, on, lo, hi in (('grass', grass, .14, .40), ('reed', reeds, 1.0, 1.9)):
+        for e in np.flatnonzero(on)[:26000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(rng.uniform(lo, hi)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
 
 
 # ---- the scene -----------------------------------------------------------------------------------------------------------------
@@ -329,7 +331,7 @@ def scene(city, S, out, shop=None):
         rec = load(f, {}); w = rec.get('world') or rec.get('origin')
         if w is None: q = next((q for q in load(d/'spaces.json', {}).get('spaces', []) if q['id'] == f.parent.name), None); o = q and q.get('outline'); w = [*np.mean(o, 0)[:2], q.get('ground', 0.)] if o else None
         if w is None: city.wrong.append(f'outdoors/{f.parent.name}/room.json has no `world`: its furniture has no place'); continue
-        p = np.array(world(w)) if abs(w[0]) > 1000 else np.array(local(w))
+        p = np.array(world(w)) if rec.get('world') or w is not rec.get('origin') else np.array(local(w))         # world: the game's units; origin: metres
         if near(p, 1.15): things += furnish(city, shop, W, f.parent, rec, turn(float(rec.get('turn') or 0.), p), world)
     for h in load(d/'held.json'):
         p = h.get('pos') or h.get('at')
@@ -359,6 +361,7 @@ def scene(city, S, out, shop=None):
     views = [dict(name=v.get('name') or f'view {i+1}', room=v.get('room'), eye=(v['eye'] if v.get('room') else local(v['eye'])), look=(v['look'] if v.get('room') else local(v['look'])), lens=v.get('lens', 28), hour=v.get('hour')) for i, v in enumerate(S.get('views') or [])]
     for v in views:
         if v['room'] and v['room'] not in taken: city.wrong.append(f"{S['id']}: the view `{v['name']}` is in {v['room']}, which is not in `rooms`")
+    views = [v for v in views if not v['room'] or v['room'] in taken]
     st = S.get('start') or [0, 0, 0, 0]; J = dict(id=S['id'], city=city.name, title=S.get('title', S['id']), line=S.get('line', ''), hour=S.get('hour', 'day'), radius=radius, start=[*local([*st[:2], st[2] if len(st) > 3 else 0.]), st[-1]], origin=O.tolist(), materials=[dict(sheet=k[0], cut=k[1], two=k[2], glow=k[3], gloss=k[4], spec=k[5]) for k in mats], sheets=pics, world=head, rooms={r['name']: r for r in R}, views=views)
     (out/'scene.json').write_text(json.dumps(J, separators=(',', ':'))); size = sum(p.stat().st_size for p in out.iterdir())
     say(f"{S['id']}: {len(list(out.iterdir()))} files, {size/1e6:.1f} MB; outside {head['triangles']:,} triangles in {len(head['meshes'])} draws, {len(W.lights)} lights; rooms {', '.join(f'{r['name']} {r['triangles']:,}/{len(r['meshes'])}' for r in R) or 'none'}; {things} loose things, {len(W.extra['doors'])} doors outside")

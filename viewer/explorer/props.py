@@ -334,6 +334,10 @@ class Leaves:
 
     def card(self, cell, path, w, side, col=1., mid=None, fold=.12):
         P = np.asarray(path, float); n = len(P); s = np.asarray(side, float); w = np.broadcast_to(w, n); ox, oy = CELL[cell]; t = np.linspace(.01, .99, n); at = sum(len(p) for p in self.P)
+        if not fold:                                                             # a plain card, for what grows by the thousand
+            q = np.tile([0., 0., 1.], (n, 1)); c = np.broadcast_to(np.asarray(col, float), 3)*(np.linspace(.62, 1.05, n)[:, None])
+            for e in (-1, 1): self.P.append(P+s*(e*w[:, None]/2)); self.U.append(np.stack([np.full(n, (ox+.5+e*.49)/4), (oy+1-t)/2], 1)); self.N.append(q); self.C.append(c)
+            self.I += [f for j in range(n-1) for f in ((at+j, at+n+j, at+n+j+1), (at+j, at+n+j+1, at+j+1))]; return
         dip = np.cross(s, np.gradient(P, axis=0)); dip /= np.maximum(np.linalg.norm(dip, axis=1, keepdims=True), 1e-6); dip *= np.sign(dip[:, 2:]+1e-9); fold = fold*w[:, None]
         for e in (-1, 0, 1): self.P.append(P+s*(e*w[:, None]/2)+dip*fold*(abs(e)-.5)); self.U.append(np.stack([np.full(n, (ox+.5+e*.49)/4), (oy+1-t)/2], 1))      # folded a little along its rib
         q = P-(P.mean(0) if mid is None else np.asarray(mid)); q = q/np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)*.7+[0, 0, .8]; q /= np.linalg.norm(q, axis=1, keepdims=True); q = np.tile([0., 0., 1.], (n, 1)) if cell in ('grass', 'reed') else q; k = s*.45; self.N += [q-k, q, q+k]
@@ -377,7 +381,7 @@ def grow(kind_, i, k):
             a = j*2.4; z = .42+.50*(j+.5)/9; r = w*(1.05-abs(z-.60)*1.4); p = np.array((r*math.cos(a), r*math.sin(a), z)); k.round([(.01, .01, z-.16), p*[.6, .6, 1]-[0, 0, .05], p], [.010, .007, .003], 'bark', 5, .9, (False, False)); L.clump(p, .15 if not slim else .10, 13, i*11+j)
         L.clump((0, 0, .90), .12 if not slim else .09, 12, i)
     elif kind_ == 'reed': [L.card('reed', [(x, y, -.04), (x+.02, y, .5), (x+.05+.08*c(j), y+.05*c(j, 2), 1.-.3*c(j, 3))], .34, (math.cos(a), math.sin(a), 0), .8, fold=.2) for j, (x, y, a) in enumerate(((0, 0, 0), (.12, .16, 1.1), (-.14, .08, 2.2), (.02, -.17, 2.9), (-.10, -.12, .6)))]
-    elif kind_ == 'grass': [L.card('grass', [(.3*c(j)*math.cos(j*2), .3*c(j)*math.sin(j*2), -.05), (.04*math.cos(a+1), .04*math.sin(a+1), .45), (.16*math.cos(a+1), .16*math.sin(a+1), .95-.35*c(j, 7))], 1.7, (math.cos(a), math.sin(a), 0), (.62, .66, .56), fold=.25) for j, a in enumerate((0, .8, 1.6, 2.5))]
+    elif kind_ == 'grass': [L.card('grass', [(.3*c(j)*math.cos(j*2), .3*c(j)*math.sin(j*2), -.05), (.04*math.cos(a+1), .04*math.sin(a+1), .45), (.16*math.cos(a+1), .16*math.sin(a+1), .95-.35*c(j, 7))], 1.25, (math.cos(a), math.sin(a), 0), (.50, .56, .46), fold=0) for j, a in enumerate((0, 1.05, 2.1))]
     elif kind_ == 'hist':                                                     # a stand-in for the held Hist: one great bole, its roots, a broad crown
         k.round([(0, 0, -.02), (.01, 0, .06), (.02, .01, .20), (0, .02, .42), (-.01, .01, .60)], [.115, .075, .058, .052, .045], 'bark', 16, (.92, .84, .74), (False, False))
         for j in range(9): a = j*T/9+.3*c(j); r = .20+.10*c(j, 2); k.round([(.02*math.cos(a), .02*math.sin(a), .12), (.09*math.cos(a), .09*math.sin(a), .035), (.16*math.cos(a+.2), .16*math.sin(a+.2), .02), (r*math.cos(a+.1), r*math.sin(a+.1), -.02)], [.035, .026, .015, .006], 'bark', 7, .85, (False, False))
