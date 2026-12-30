@@ -107,7 +107,7 @@
    "pose": [
     5.6,
     2.081,
-    0.053,
+    0.138,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -662,6 +662,24 @@
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "basket-d",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "reed for mending",
+   "pose": [
+    4.585,
+    0.361,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
   }
  ],
  "left_free": [

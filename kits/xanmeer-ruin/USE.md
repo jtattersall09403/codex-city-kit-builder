@@ -6,9 +6,10 @@ What the Argonians built before the Duskfall, as it stands now: bleached stone w
 
 | File | Pieces |
 | --- | --- |
-| `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots, lianas, curtain of moss |
+| `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots (over a step with `trunk=True`, down a wall without), lianas, curtain of moss, grit (chips on a floor) |
 | `halls.py` | vault (closed, or open as a light well), gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
-| `carved.py` | head (reptile, or a crocodile as long as a house with a way in), serpent pier, idol in three poses, leaning at any angle |
+| `carved.py` | head (feathered reptile, or a crocodile as long as a house with a way in), serpent pier, rearing (the cobra alone), idol in three poses, leaning at any angle |
+| `sculpts.py` | the sculpts those are laid from, written in code: `python kits/xanmeer-ruin/sculpts.py [gods beasts earth]` carves them into `made/` (sheets XanGods, XanBeasts, XanEarth); needed only when a shape changes |
 | `relics.py` | altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw, hoist |
 | `furnish.json` | what the priests left in rows, and what smugglers and robbers bring |
 
@@ -18,7 +19,7 @@ What the Argonians built before the Duskfall, as it stands now: bleached stone w
 - `roots` stands on the edge of a step: the game's tree goes at (0, 0.7, h), and the piece is its foot.
 - A hall is walls, then `vault` lengths along it over their heads, then a `gable` at each end. Give one length `open_=True` for the light.
 - `curtain` and `lianas` hang from z 0. Keep them off the line from the door to what the room is for.
-- A thrown god is `idol(lean=1.4)`; stand a `tripod` over one and it tells who is here now.
+- A thrown god is `idol(lean=-1.5)` on its back or `idol(roll=1.5)` on its side, its face to whoever comes in, sunk 10 cm; stand a `tripod` over one and it tells who is here now.
 - A room stands at a slope when every piece of it is turned as one about a corner. `Place.put` turns a piece about the upright alone, so a tilted hall needs a turn of its own there, and its walks measured by hand.
 
 ## Six outlines

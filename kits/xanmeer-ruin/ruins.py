@@ -45,9 +45,9 @@ def grit(w=3., d=2., n=70, seed=1):
     """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger. No solid: a foot does not feel it."""
     m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
     for i in range(n):
-        r = R.random()**.75; a = R.uniform(0, 6.283); s = .035+.13*R.random()**3; p = np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), 0)); k = 5; T = [R.uniform(0, .5)+j*math.tau/k for j in range(k)]; Q = [p+(s*R.uniform(.7, 1.2)*math.cos(t), s*R.uniform(.7, 1.2)*math.sin(t), -.005) for t in T]; U_ = [p+(q-p)*R.uniform(.45, .8)+(0, 0, s*R.uniform(.45, .95)) for q in Q]; c = R.uniform(.55, 1.1); mat = SLAB if R.random() < .7 else 'XanRock'
+        r = R.random()**.75; a = R.uniform(0, 6.283); s = .035+.13*R.random()**3; p = np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), 0)); k = R.choice((4, 5, 6)); T = [R.uniform(-.35, .35)+j*math.tau/k for j in range(k)]; Q = [p+(s*R.uniform(.7, 1.2)*math.cos(t), s*R.uniform(.7, 1.2)*math.sin(t), -.005) for t in T]; U_ = [p+(q-p)*R.uniform(.55, 1.05)+(0, 0, s*R.uniform(.22, .85)) for q in Q]; c = R.uniform(.55, 1.1); mat = SLAB if R.random() < .7 else 'XanRock'
         for j in range(k): m.quad(mat, Q[j], Q[(j+1) % k], U_[(j+1) % k], U_[j], None, c*.8)
-        o = sum(U_)/k
+        o = sum(U_)/k+np.array((R.uniform(-.3, .3)*s, R.uniform(-.3, .3)*s, -.04*s))
         for j in range(k): m.tris(mat, [U_[j], U_[(j+1) % k], o], [(v[0]/4, v[1]/4) for v in (U_[j], U_[(j+1) % k], o)], c)
     return m
 
@@ -57,7 +57,7 @@ def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
     m = Mesh(); R = random.Random(f'tumble{w}{d}{n}{seed}')
     for i in range(n):
         s = big*R.uniform(.45, 1.); r = R.random()**.7; a = R.uniform(0, 6.28); z = max(-.15*s, (.55-r)*big*1.0) if i > n//3 else -.12*s
-        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.65, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.38, .75)), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .05, '', R=R, rough=.42))
+        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.65, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.38, .75)), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .085*s, '', R=R, rough=.38, tone=R.uniform(.78, 1.05)))
     return weather(m)
 
 
@@ -105,7 +105,7 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., seed=1):
     from lite import sculpt
     name = 'grip' if trunk else 'hanging'; m = Mesh(); P, N, U = sculpt._figure(carved.MADE, 'earth', name); full = 2.44 if trunk else P[..., 2].max(); k = h/full; S = np.array((wide/(3.6 if trunk else 2.6), k*thick if trunk else thick, k))
     if not trunk: q = P[..., 2].min(1) > -.16; P, N, U = P[q], N[q], U[q]
-    if trunk: P = P.copy(); up = P[..., 2] > h/k; P[..., 1] = np.where(up, .7/S[1]+(P[..., 1]-.7), P[..., 1])
+    if trunk: P = P.copy(); up = P[..., 2] > h/k; P[..., 1] = np.where(up, .7/S[1]+(P[..., 1]-.7), P[..., 1]); over = np.maximum(P[..., 2]*k-h-.45, 0); q = np.clip(1-over/1.9, .22, 1); mid = .7/S[1]; P[..., 0] *= q; P[..., 1] = mid+(P[..., 1]-mid)*q; P[..., 2] = np.where(over > 0, (h+.45+over*.62)/k, P[..., 2])      # it closes round the trunk of the game's own tree
     W, V = P*S, N/S
     if seed % 2: W, V, U = W[:, ::-1]*(-1, 1, 1), V[:, ::-1]*(-1, 1, 1), U[:, ::-1]
     m.tris('XanEarth', W, U, 1., V/np.maximum(np.linalg.norm(V, axis=-1, keepdims=True), 1e-9))

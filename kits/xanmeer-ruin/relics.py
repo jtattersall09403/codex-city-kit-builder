@@ -58,6 +58,15 @@ def bier(L=2.1, w=.86, h=.62, seed=1):
     m.solid((0, 0, h/2), (L, w, h)); return weather(m, damp=.2, green=.1)
 
 
+def figure(kind='knees', h=.50, seed=1):
+    """A small god of green stone let into a socket, for a niche or a shelf: too heavy to carry off. kind: 'knees', 'bowl', 'head'."""
+    import carved
+    m = Mesh(); w = h*(.62 if kind != 'head' else .95); block(m, (0, 0, 0), (w, w, .05), None, .012, 'd', R=random.Random(seed), rough=.1); tint = (.50, .92, .66)
+    if kind == 'head': carved.laid(m, 'head', h*.95, (0, h*.42, .045), col=tint)
+    else: carved.laid(m, f'god_{kind}', h/4.02, (0, h*.03, .045), col=tint)
+    m.solid((0, 0, h/2), (w, w, h)); return m
+
+
 def great_lamp(h=2.6, r=.72, seed=1):
     """A lamp for ships to steer by: a bronze bowl as wide as a cart's wheel on a stepped stone."""
     m = Mesh(); R = random.Random(f'lamp{h}'); z = 0.
@@ -124,7 +133,7 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         import carved
         carved.laid(m, 'half', .80, (0, -.42, .30), math.pi); m.solid((0, 0, .5), (.70, 1.05, .70))
         for i in range(9): x = (i-4)*w*.115; craft.bent(m, [(x, -L*.40, .215), (x+R.uniform(-.04, .04), 0, .225+.02*(i % 2)), (x, L*.42, .205)], .10, .04, look.REED, 'thatch')      # straw under it
-        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.47, y, .17), (-.45, y, .45), (-.42, y+.02, .98), (-.30, y, 1.05), (.30, y, 1.05), (.42, y-.02, .98), (.45, y, .45), (.47, y, .17)], .2), .017, look.REED, tail=False)
+        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.405, y, .45), (-.375, y+.02, .84), (-.29, y, .975), (0, y, 1.005), (.29, y, .975), (.375, y-.02, .84), (.405, y, .45), (.43, y, .17)], .2), .017, look.REED, tail=False)
     return m
 
 
@@ -133,4 +142,4 @@ def saw(L=1.7, seed=1):
     m = Mesh(); block(m, (0, 0, 0), (L, .012, .16), None, .004, '', 'XanMetal', .8, random.Random(1)); [craft.member(m, (s*(L/2-.05), 0, .06), (s*(L/2-.05), 0, .52), .045, .045, look.WOOD, 'beam0') for s in (-1, 1)]; m.solid((0, 0, .1), (L, .05, .2)); return m
 
 
-PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw, hoist)}
+PIECES = {f.__name__: f for f in (altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar, tripod, sledge, saw, hoist, figure)}

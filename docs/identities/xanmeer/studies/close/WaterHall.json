@@ -7,13 +7,13 @@
   "drowned-temple-7.jpg"
  ],
  "renders_sha": [
-  "850d844494a77f08b98a9649d03a3783e39294e88ece9527a66cdd64bfc03a2e",
-  "e142a2877038472d83ec074908a042fdf2bec8c59585049517c6427cd6bd7158",
-  "b2a1bda69cdbe3e510c47256e1047fb118242a059cfe0020fbe811787e41a107"
+  "c172afcedee32f9764613ccd8760f1581678b1919359315d1d3384be93292361",
+  "e1c1eeb162f896521d8a6660ef9720328854dceefb0d0453abee17a09fd55f02",
+  "b422abd81f9a7904facde6b1bc0e2cc199d984d9800f59b93ff667130204fce4"
  ],
  "whole": {
-  "says": "Study is richer: broken, chipped, mossed stone with deep shadow relief, roots, thick ledges, ornate sun disc. Ours has crisp flat slabs, a plain straight pool wall, little wear or growth at ledges, a simpler disc; serpent columns are good. Light and water not counted.",
-  "score": 72
+  "says": "Study is richer in wear, dark moss, hanging and climbing roots and deep carving; ours is well built with fine serpent columns but cleaner, its edges more even and its roots few.",
+  "score": 89
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "serpent column, capital, corbels",
-   "says": "study head has open jaws, carved band and a deep niche beside; ours head small and plain, capital fret good",
-   "score": 76
+   "there": "serpent column with fret capital under corbels",
+   "says": "Study richer in deep scale relief and a moulded niche beside; our column faces are smooth.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.9
    ],
    "render": 1,
-   "there": "corbel vault, skylight shaft, end wall",
-   "says": "study courses have chipped depth and a lined square shaft; ours flat planks with open slits, shaft washed out with thin white sticks",
-   "score": 68
+   "there": "corbel vault, skylight shaft, coursed end wall and sun disc top",
+   "says": "Study richer in close stepped courses and a crisp stone-lined shaft; ours shaft has bare stick roots and broken pale bits.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "corbel courses and capitals",
-   "says": "study courses chipped, heavy and mossed; ours thin uniform planks with white streaks and black gaps; capitals good",
-   "score": 72
+   "there": "corbel courses, fret capitals and serpent heads",
+   "says": "As rich as the study in forms and joints.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.8
    ],
    "render": 3,
-   "there": "reared serpent on column, capital, corbels",
-   "says": "study cobra has fangs, belly plates and heavy carved capital; ours cobra smaller with plainer head, corbels flat",
-   "score": 80
+   "there": "serpent column, capital and corbels",
+   "says": "Study richer: large cobra with deep belly plates and carved band; ours is smaller with shallow plates.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.0
    ],
    "render": 1,
-   "there": "serpent columns, ledge, niche",
-   "says": "ours coils scaled and rich; ledge thin and clean, no roots, moss a flat tint",
-   "score": 80
+   "there": "serpent columns on moulded bases, niche, coping ledge",
+   "says": "Study richer in mossy overhanging ledge and roots over it; ours coping is a row of like blocks.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.7
    ],
    "render": 1,
-   "there": "sun disc bay and stair",
-   "says": "study disc finely worked with verdigris, framed bay; ours disc flat and simple, pilasters plain strips; branching stairs not counted",
-   "score": 68
+   "there": "sun disc, altar, niches and stair on a coursed wall",
+   "says": "Study richer: disc with layered rays and rings in a framed bay; our disc is flatter with blotched paint and the wall is even.",
+   "score": 86
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.0
    ],
    "render": 1,
-   "there": "serpent columns, root, pool ledge",
-   "says": "study has deep niches, a thick root trunk, lower doorway, roots over a mossy ledge; ours root reads as a hanging brown ribbon sheet, wall below flat",
-   "score": 62
+   "there": "serpent columns, coping, root on the wall behind",
+   "says": "Study richer in deep niches, a great root down the face and a lower doorway; ours root is thin and hidden.",
+   "score": 90
   },
   {
    "square": "B4",
@@ -124,23 +124,23 @@
     7.6
    ],
    "render": 1,
-   "there": "column, niche frame, jar, ledge",
-   "says": "study deep canted niche on a corbelled mossy ledge; ours niche shallow and hidden, ledge plain; jars not counted",
-   "score": 68
+   "there": "serpent column, coursed wall, coping and jar",
+   "says": "Study richer: deep canted moulded niche and a mossy corbelled ledge; our wall is flat.",
+   "score": 87
   },
   {
    "square": "C1",
    "shows": "mossy wall face with roots, sunken doorway and drowned stepped block seen through clear water",
    "ours": [
-    0.0,
-    6.6,
-    3.0,
-    9.6
+    1.8,
+    5.8,
+    4.3,
+    9.3
    ],
    "render": 1,
-   "there": "pool side wall",
-   "says": "study has a sunken doorway, pilaster depth and hanging roots; ours one flat wall with thin bars stuck along it, no roots",
-   "score": 55
+   "there": "corbelled pool wall with a sunken doorway",
+   "says": "Study richer in rough mossy face and hanging roots; ours is clean, square blocks with none.",
+   "score": 85
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.5
    ],
    "render": 1,
-   "there": "stair into the pool",
-   "says": "under water not counted; above water ours steps are even clean slabs against worn individual stones",
-   "score": 70
+   "there": "straight stair running into water with flags below",
+   "says": "Study richer in worn broken treads and a flagged landing; ours treads are identical and straight.",
+   "score": 88
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10.0
    ],
    "render": 1,
-   "there": "near parapet and pool edge",
-   "says": "study broad broken parapet with steps and moss; ours a thin flat kerb of planks with hard colour seams; under water not counted",
-   "score": 55
+   "there": "pool edge coping, side wall and floor under water",
+   "says": "Study richer: thick worn parapet with broken profile and steps; our near edge is a thin flat plain slab strip.",
+   "score": 80
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10.0
    ],
    "render": 3,
-   "there": "flagstone floor and curb",
-   "says": "ours flags and moss close to study; curb less continuous, a thin dark stick lies loose, pale flat slab at the edge",
-   "score": 82
+   "there": "jointed mossy flagstones and curb blocks",
+   "says": "Flags are good; the study has a continuous worn curb and a tall rough wall, ours curb is loose like blocks.",
+   "score": 92
   }
  ],
- "whole_sha": "4422c3a6b1c56c6af2faee61fefe1570b7027bc8bcbc8305c8841dfbafb4c0c1"
+ "whole_sha": "6897ab7734f1df0757e861826bbeedba75986800706b90edfef111085006bf3e"
 }

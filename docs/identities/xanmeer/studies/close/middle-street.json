@@ -6,12 +6,12 @@
   "stair-street-1.jpg"
  ],
  "renders_sha": [
-  "90472fa10067c3f778b194306b5c56c16acaf58c2a5aef2f1b1ce77f5c1e0fec",
-  "6a43b9a1e4c1e689dff0b4a0fe747ca9d623fa587d01220a1060aab64cb88f7b"
+  "49aa524a39f370b188c07877c97abff8d5d2d9e82ee737088201408fda27a445",
+  "3e968de741ea0b42b1c6499c80dc2b2899a5a10020d7a5afb86f5fa54968cc7b"
  ],
  "whole": {
-  "says": "The colonnade, frieze, wall and flags hold up. The planter side is far poorer: large smooth slabs with moss painted on in flat patches, no ivy or ferns growing on or between them, smooth bare soil, and open water beyond where the study has a full terrace. The cooking bays read dark and nearly empty.",
-  "score": 86
+  "says": "Masonry, friezes, arcade, awning and paving are close to the study; the planter side is poorer: plain blocks with stippled moss, leaf-card tangles, a dark gap under a course and no weeds or ferns in the joints.",
+  "score": 93
  },
  "squares": [
   {
@@ -24,23 +24,23 @@
     2.8
    ],
    "render": 1,
-   "there": "Frieze, coping, hanging vine strings, striped cloth",
-   "says": "Study is fuller: a thick mat of growth lies on the coping and spills down; ours is separate thin flat strings, and the frieze paint looks smeared",
-   "score": 92
+   "there": "painted frieze, lintel courses, long trailing vines, striped cloth",
+   "says": "As rich; frieze and vines match, the leaf mass on the coping is only a little thinner.",
+   "score": 96
   },
   {
    "square": "A2",
    "shows": "Parapet with painted frieze, pole-railed green awning, big-leaf plant, ivy over the coping; jungle behind",
    "ours": [
     2.4,
-    0.8,
-    4.4,
+    0.3,
+    4.6,
     3.2
    ],
    "render": 1,
-   "there": "Parapet with frieze, striped cloth, heavy vines, fern",
-   "says": "Ours is as rich in edges, growth and material",
-   "score": 100
+   "there": "frieze, parapet, hanging vines, striped awning, fern",
+   "says": "As full and detailed as the study.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -48,7 +48,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Sky and free-standing trees only, not counted",
+   "says": "Only sky and free-standing trees.",
    "score": null
   },
   {
@@ -57,7 +57,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Sky and far trees only, not counted",
+   "says": "Only sky and far trees.",
    "score": null
   },
   {
@@ -65,113 +65,113 @@
    "shows": "Cooking bay: hung herb bunches, trestle table with crockery, benches, carved pillar, cauldron on a tripod over a stone-ringed fire with steam",
    "ours": [
     0.9,
-    4.5,
-    2.6,
-    6.3
+    4.4,
+    2.8,
+    6.4
    ],
    "render": 2,
-   "there": "Hearth bay from above: fire on a stand, jars, barrel, washing on poles, stone wall, carved pillar",
-   "says": "Study richer: a stone-ringed hearth is built and the bay has a clear rail and depth; ours has a fire stand on bare floor with no stone ring",
-   "score": 88
+   "there": "cooking bay with fire, barrel, jars, cloths, stools, carved pillars",
+   "says": "Bay and pillars are good, but the fire sits between thin upright slabs on the floor with no built stone-ringed hearth. Seen only from far in render 2.",
+   "score": 94
   },
   {
    "square": "B2",
    "shows": "Arcade: strings of peppers and herbs, hung baskets, two pillars, stacked firewood, woven baskets, jars, drying mat with fish, leaning loom frame, door",
    "ours": [
-    2.0,
-    2.9,
-    5.0,
-    8.2
+    0.8,
+    2.4,
+    5.2,
+    8.4
    ],
    "render": 1,
-   "there": "Pillars, stacked wood, mat, basket, fern, wall, under a red awning",
-   "says": "Stonework equal; the woodpile is identical smooth cylinders in a neat prism, and no vine curtains fall over this stretch of cornice as seen",
-   "score": 93
+   "there": "arcade bays, pillars, firewood stack, mat, baskets, door, loom",
+   "says": "Architecture as rich as the study.",
+   "score": 96
   },
   {
    "square": "B3",
    "shows": "Red awning with cloths, pole frame, stone planters full of broadleaf crops and gourds",
    "ours": [
-    5.0,
-    3.8,
-    8.2,
-    6.8
+    5.2,
+    3.4,
+    9.0,
+    7.0
    ],
    "render": 1,
-   "there": "Stone lamp post, smooth planter walls, thin grass, bare awning frame far off",
-   "says": "Study richer: planters read as stepped, full beds with red awning and cloths behind; ours is broad bare slabs with flat moss patches and a far bare frame",
-   "score": 85
+   "there": "lamp post, low block planter walls, awning poles, shrubs",
+   "says": "Planter walls are plainer repeated blocks with flat moss speckle, and the upper course stands over a dark open gap.",
+   "score": 92
   },
   {
    "square": "B4",
    "shows": "River and far jungle; a stone planter corner with gourds and trailing leaves",
    "ours": [
-    7.6,
-    5.2,
-    9.6,
-    6.8
+    6.6,
+    4.8,
+    9.8,
+    7.0
    ],
    "render": 1,
-   "there": "Planter corner of smooth blocks, grass and shrub, water",
-   "says": "Study richer in growth: ivy trails down the planter face; ours is bare smooth block with no trailing leaves",
-   "score": 82
+   "there": "planter corner of blocks, shrubs and grass, lamp",
+   "says": "Corner is plain blocks with no trailing leaves over the stone, and the dark gap runs under its course.",
+   "score": 92
   },
   {
    "square": "C1",
    "shows": "Flagstones with mossy joints, long slat mat with fish and bread, plant tufts, pillar base with ferns, indoor mat",
    "ours": [
     0.6,
-    6.6,
+    6.4,
     4.3,
     9.6
    ],
    "render": 1,
-   "there": "Flagstones with mossy joints, woven mat, woodpile, pillar base",
-   "says": "Flags equal; no ferns or tufts at the pillar base or breaking the joints, and the light on the indoor floor shows no mat",
-   "score": 90
+   "there": "flagstones with mossy joints, mat, firewood, pillar base",
+   "says": "Paving is paler and flatter, and the pillar base here has no weed or fern tufts.",
+   "score": 94
   },
   {
    "square": "C2",
    "shows": "Flagstones with moss and weeds in joints (puddles left out), a stone block fitting with ledge (the pitted cube, left out)",
    "ours": [
     3.6,
-    6.2,
+    5.8,
     6.8,
-    9.8
+    9.6
    ],
    "render": 1,
-   "there": "Flagstones with moss joints, pole, grass tuft, lamp base",
-   "says": "Flags nearly equal in relief and cracks; far fewer weeds in the joints and along the fitting",
+   "there": "flagstones with cracked joints, grass clump, post, block edge",
+   "says": "Slabs are flatter and bleached, joints carry almost no weeds or small leaf growth.",
    "score": 93
   },
   {
    "square": "C3",
    "shows": "Low stone planter walls with stepped block ends, ferns in the gaps, mat with onions and leaves, ivy",
    "ours": [
-    5.8,
-    5.8,
-    8.4,
+    5.6,
+    6.0,
+    8.0,
     8.8
    ],
    "render": 1,
-   "there": "Lamp post on flags between large smooth planter slabs",
-   "says": "Study much richer: stepped moulded block ends, pitted stone, ferns in every gap, ivy; ours is plain rounded slabs with painted moss and nothing growing between",
-   "score": 78
+   "there": "tapered blocks, lamp base, leaf-card shrub",
+   "says": "Smooth tapered blocks with stuck-on moss specks against worn, pitted, stepped planter ends with ferns in the gaps; a flat black leaf sheet juts from the shrub.",
+   "score": 88
   },
   {
    "square": "C4",
    "shows": "Stone planter trough with soil, tall grass, leafy shrub, moss and ivy on the rim",
    "ours": [
-    7.4,
+    7.2,
     6.0,
     10,
-    9.8
+    10
    ],
    "render": 1,
-   "there": "Stone trough with soil, shrub, tall grass, palm fronds",
-   "says": "Plants equal; soil is a flat smooth brown with no litter or clods, and no ivy or moss grows over the rim",
-   "score": 87
+   "there": "dense overlapping leaf cards, grass, palm fronds over blocks",
+   "says": "The trough, soil and rim are lost under a tangle of same-size leaf cards with a black sheet through it; no clean bed or worn rim to read.",
+   "score": 84
   }
  ],
- "whole_sha": "c809a1589216d6fc8c7cd9ef780c688c0400a69954174dab47d8875121a2f47d"
+ "whole_sha": "bc7c40f2ee411950a5312328c3466142e86896c53d7e8392ff8cec3434798ca4"
 }

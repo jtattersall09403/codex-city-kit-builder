@@ -49,6 +49,9 @@ class God:
         self.pose = pose; w, d = 2.06, 1.02
         X, Z = (1, 0, 0), (0, 0, 1); back = (-1, 0, 0); self.R = [panel('serpent', (.52, 1.0, .62), back, Z, 1.04, 1.86, 3.0), band('glyph', (1.03, 1.0, 2.56), back, Z, 2.06, .22, 3.), band('glyph', (1.03, 1.0, .30), back, Z, 2.06, .24, 3.), band('glyph', (.98, 1.0, .56), Z, X, 1.98, .34, 3.), band('glyph', (-.98+.34, 1.0, .56), Z, X, 1.98, .34, 3.),
             band('glyph', (-1.03, -1.29, .03), X, Z, 2.06, .20, 3.), band('fret', (-.46, -.36, 3.42), X, Z, .92, .15, 2.4), band('glyph', (-.37, -.30, 3.585), X, Z, .74, .15, 2.4)]
+        for w_, d_, z_, h_ in ((.94, .98, 3.42, .15), (.76, .86, 3.585, .15), (.54, .66, 3.765, .21)):          # signs round the other faces of the crown, and on its top, which a thrown god shows
+            self.R += [band('glyph', (w_/2, .14+d_/2, z_), back, Z, w_, h_, 2.4), band('glyph', (w_/2, .14-d_/2, z_), (0, 1, 0), Z, d_, h_, 2.4), band('glyph', (-w_/2, .14+d_/2, z_), (0, -1, 0), Z, d_, h_, 2.4)]
+        self.R += [panel('maze', (-.24, -.17, 4.0), X, (0, 1, 0), .48, .62, 2.6)]
         for g in (-1, 1): self.R += [band('glyph', (g*1.03, .94 if g < 0 else -1.26, .03), (0, 1, 0) if g > 0 else (0, -1, 0), Z, 2.2, .20, 3.), band('glyph', (g*1.03, .98 if g < 0 else .64, .62), (0, -1, 0) if g < 0 else (0, 1, 0), Z, .34, 1.98, 2.4)]
 
     def parts(self, P):
@@ -85,9 +88,9 @@ class God:
         e = on['eye']; ex = X-np.array([.41, -.255, 3.25], 'f4'); r = np.hypot(ex[..., 1], ex[..., 2]); out += np.where(e, -.022*(1-ease(r, .030, .040))+.006*(1-ease(np.abs(r-.055), 0, .010)), 0)
         cl = on['cloth']; w = np.where(z > 3.05, np.abs(X[..., 0])*1.+z*.6, z); out += np.where(cl, .013*np.sign(np.sin(w*np.pi*2/.115))*ease(np.abs(np.sin(w*np.pi*2/.115)), .0, .35), 0)
         co = on['collar']; rr = length(np.stack([P[..., 0], (P[..., 1]-.22)*1.3, P[..., 2]-2.75], -1)); out += np.where(co, .012*np.sign(np.sin(rr*np.pi*2/.12)), 0)
-        cr = on['crown']; a = np.where(np.abs(n[:, 0]) > .7, P[..., 1], P[..., 0]); out += np.where(cr & (np.abs(n[:, 2]) < .6) & (z > 3.76), .010*np.sign(np.sin(a*np.pi*2/.10)), 0)
-        if 'bowl' in on: b = on['bowl']; a = np.arctan2(P[..., 0], -(P[..., 1]+.9)); out += np.where(b & (z > 1.80) & (z < 2.03), .010*np.sign(np.sin(a*14))*np.sign(np.sin((z-1.80)*np.pi/.115)), 0)+np.where(b, -.012*((np.abs(z-1.79) < .010) | (np.abs(z-2.035) < .009)), 0)
-        kl = on['kilt']; out += np.where(kl & (n[:, 1] < -.6) & (np.abs(P[..., 0]) < .19), .012*np.sign(np.sin(P[..., 0]*np.pi*2/.10))*np.sign(np.sin(z*np.pi*2/.20)), 0)+np.where(kl & (z > 1.13), .010*np.sign(np.sin(np.arctan2(P[..., 0], P[..., 1])*22)), 0)
+        cr = on['crown']; a = np.where(np.abs(n[:, 0]) > .7, P[..., 1], P[..., 0]); out += np.where(cr & (np.abs(n[:, 2]) < .6) & (z > 9.), .010*np.sign(np.sin(a*np.pi*2/.10)), 0)
+        if 'bowl' in on: b = on['bowl']; a = np.arctan2(P[..., 0], -(P[..., 1]+.9)); out += np.where(b & (z > 1.80) & (z < 2.03), .020*np.abs(np.sin(a*11))**.7-.010, 0)+np.where(b, -.012*((np.abs(z-1.79) < .010) | (np.abs(z-2.035) < .009)), 0)
+        kl = on['kilt']; out += np.where(kl & (n[:, 1] < -.6) & (np.abs(P[..., 0]) < .19), .016*np.abs(np.sin(P[..., 0]*np.pi/.076))**.6-.010-.010*(np.abs(np.abs(z-.74)-.40) < .012), 0)+np.where(kl & (z > 1.13), .010*np.sign(np.sin(np.arctan2(P[..., 0], P[..., 1])*22)), 0)
         r = np.zeros(len(P), 'f4')
         for q in self.R: r = np.maximum(r, q(P, n))
         out += r*(on['seat'] | on['crown']); seam = np.minimum(np.abs(z-1.335-.02*np.sign(P[..., 0])), np.minimum(np.abs(z-2.44), np.where(z < 1.335, np.abs(P[..., 0]-.30), np.where(z < 2.44, np.abs(P[..., 0]+.36), 1.)))); out -= .016*(1-ease(seam, .002, .013))*(s | cl)

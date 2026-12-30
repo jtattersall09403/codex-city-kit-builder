@@ -7,13 +7,13 @@
   "crocodile-light-9.jpg"
  ],
  "renders_sha": [
-  "2d09d84d7f1be50eb3a7e8d9a5b1d171618018731fefca2b8d2dd83c65ea5891",
-  "3b045dbb0afbca0ddeb4a85a1859ea15b1eaa3fcb4edb814f739c8e391160716",
-  "1e35790d7dcebf8ef216a29bff46ed40c71a0b26a4e783e15f8fe1fa1130624a"
+  "1ed0118bb917996ed19a0e3783d40bda14c1ac006831bafdbc4e54ddf6b2b8f0",
+  "d39279888096349d839ad39ff3cc85a84f8cb6cd449ace6286656c5f8b7061c5",
+  "a6de09a18906504ec262a5ea229913c2e0b69769b41d26794a3e3910eaa904b6"
  ],
  "whole": {
-  "says": "As rich overall; study a little ahead in the head's coursed relief and in the things on the platform by the stair",
-  "score": 95
+  "says": "The head, teeth, tower, stair, platform and near ruin are as rich as the study's, the growth richer; the stair side lacks the rubble mound and painted corner panel and the boats are plainer.",
+  "score": 96
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "plain evening sky with cloud",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky",
+   "there": "sky",
+   "says": "sky or water only, not counted",
    "score": null
   },
   {
@@ -35,9 +35,9 @@
     3.7
    ],
    "render": 1,
-   "there": "the head crest blocks, scaled stone with moss",
-   "says": "Equal: ours has scales and moss; study has slightly deeper joints",
-   "score": 95
+   "there": "Scaled crest blocks with moss",
+   "says": "Ours against the study: richer in quality and detail.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -49,17 +49,17 @@
     3.6
    ],
    "render": 2,
-   "there": "the snout nostril bumps from the close render",
-   "says": "Equal: ours has scales, cracks, moss; front face a little flat and faceted",
-   "score": 95
+   "there": "Scaled jointed snout bumps",
+   "says": "Ours against the study: richer in quality and detail.",
+   "score": 100
   },
   {
    "square": "A4",
    "shows": "plain evening sky with cloud",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: sky",
+   "there": "sky",
+   "says": "sky or water only, not counted",
    "score": null
   },
   {
@@ -72,8 +72,8 @@
     7.0
    ],
    "render": 1,
-   "there": "the near ruin, zigzag band, tilted blocks, growth",
-   "says": "Equal or richer in ours",
+   "there": "Banded tower, tilted blocks, growth",
+   "says": "Ours against the study: equal in quality and detail.",
    "score": 100
   },
   {
@@ -86,9 +86,9 @@
     6.7
    ],
    "render": 1,
-   "there": "head side, tower, teeth, glyph band, platform, plants",
-   "says": "Study richer in form: deep coursed blocks and brow ledges; ours a flat fish-scale skin with less relief",
-   "score": 93
+   "there": "Side of head, teeth, glyph band, platform, plants",
+   "says": "Ours against the study: equal in quality and detail.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -96,27 +96,27 @@
    "ours": [
     5.0,
     4.0,
-    7.6,
-    6.9
+    7.7,
+    6.8
    ],
    "render": 1,
-   "there": "jaws, fire bowl, round tower, jars, pedestals, stair, boat",
-   "says": "Study richer: painted panel under the platform, broken rubble mass right of the stair, crisper boats; ours dark flat stair-side wall and bare platform edge there",
+   "there": "Jaws, fire bowl, drum tower, stairs, pedestals, jars, boats",
+   "says": "No rubble mound right of the stair, no painted panel on the platform corner, boats flat and dark.",
    "score": 90
   },
   {
    "square": "B4",
    "shows": "far shore, boats, a low flat ruined platform with stones",
    "ours": [
-    8.6,
-    5.9,
+    7.6,
+    5.6,
     10,
-    6.6
+    6.8
    ],
    "render": 1,
-   "there": "the far low platform with stone",
-   "says": "Equal in edges, material and moss",
-   "score": 100
+   "there": "Low platform with one stone, a boat end, far bank",
+   "says": "Slightly fewer stones on the platform.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -125,11 +125,11 @@
     0,
     6.2,
     2.3,
-    7.7
+    7.8
    ],
    "render": 1,
-   "there": "vine-hung ruin wall",
-   "says": "Equal or richer in ours",
+   "there": "Ruin wall hung with vines",
+   "says": "Ours against the study: richer in quality and detail.",
    "score": 100
   },
   {
@@ -137,8 +137,8 @@
    "shows": "open water and reflections, no built thing",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: open water and reflection, nothing built",
+   "there": "water",
+   "says": "sky or water only, not counted",
    "score": null
   },
   {
@@ -146,8 +146,8 @@
    "shows": "open water and reflections, no built thing (a game boat)",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: open water and reflection, nothing built",
+   "there": "water",
+   "says": "sky or water only, not counted",
    "score": null
   },
   {
@@ -155,10 +155,10 @@
    "shows": "open water and reflections, no built thing",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: open water and reflection, nothing built",
+   "there": "water",
+   "says": "sky or water only, not counted",
    "score": null
   }
  ],
- "whole_sha": "aba0da116ffa4c0b98ca6bf81fdf82db1e64845e3b76a167577d19f7f5c7566b"
+ "whole_sha": "921af4aa38ee9354bfab34f1c0dda05c419c82da3db09c298baf1b52333b01c9"
 }

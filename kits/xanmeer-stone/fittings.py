@@ -47,11 +47,13 @@ def hearth(w=1.35, seed=1, uprights=False):
     """A square hearth of field stones set on edge, blackened within, a bank of ash, and two flat stones to stand a pot's feet on."""
     m = Mesh(); R = random.Random(f'hearth{w}{seed}'); s = .24
     for i in range(4):
-        A = rot(i*math.pi/2); q = cuts(R, w-s, .36, .22)
-        for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.82, 1.0)), A @ rot(R.uniform(-.10, .10), R.uniform(-.03, .03), R.uniform(-.04, .04)), .045, 'd', R=R, rough=.30, tone=np.array([.86, .80, .74])*R.uniform(.8, 1.))
+        A = rot(i*math.pi/2); q = cuts(R, w-s, .46, .20)
+        for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.90, 1.0)), A @ rot(R.uniform(-.05, .05), R.uniform(-.02, .02), R.uniform(-.02, .02)), .026, 'd', R=R, rough=.20, tone=np.array([.86, .80, .74])*R.uniform(.8, 1.))
         m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
     for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
     g = np.random.default_rng(seed); n = 9; r = w/2-s+.03; X, Y = np.meshgrid(np.linspace(-r, r, n), np.linspace(-r, r, n)); Z = .03+.05*np.clip(1-np.hypot(X, Y)/r, 0, 1)+.012*g.uniform(-1, 1, X.shape); C = np.clip(.30+.34*np.clip(np.hypot(X, Y)/r, 0, 1)+.10*g.uniform(-1, 1, X.shape), .1, 1)[..., None]*np.array([1., .97, .93]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*.9, C)
+    for i in range(26): a = R.uniform(0, 6.28); q_ = r*.80*R.random()**.6; s_ = R.uniform(.03, .065); block(m, (q_*math.cos(a), q_*math.sin(a), .045), (s_*1.4, s_, s_*.8), rot(a*3, R.uniform(-.4, .4)), s_*.2, 'd', 'XanRock', np.array([.30, .22, .19])*R.uniform(.5, 1.2), R, .5)      # coals
+    for i in range(3): a = .5+i*2.1; p_ = np.array((math.cos(a), math.sin(a), 0))*r*.62; craft.member(m, tuple(p_+(0, 0, .09)), tuple(-p_*.35+(0, 0, .15+.03*i)), .085, .08, look.WOOD, 'beam0', seed=seed+i, col=.34)      # logs, burnt at the heart
     if uprights:                # two standing stones with a bar across them, sooted on the fire's side, for whatever hangs over it
         for g in (-1, 1): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
         craft.member(m, (-w/2-.02, .04, .665), (w/2+.02, .04, .665), .035, .035, look.BRONZE, 'bar')

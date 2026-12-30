@@ -7,13 +7,13 @@
   "stair-street-4.jpg"
  ],
  "renders_sha": [
-  "eb7e047cbcc6a8ebd411ceaf6b35905aa59a0531f4c5b81c39809c8d07343fb8",
-  "6a43b9a1e4c1e689dff0b4a0fe747ca9d623fa587d01220a1060aab64cb88f7b",
-  "01ccbdce7be01299df7f44632480f3eedef4295b2cb37e010c29d415e5d35bf1"
+  "ec14d68cac7f343991a7f82aa413baa22310c61b0d670c8897a5a9dcb7be0f7f",
+  "3e968de741ea0b42b1c6499c80dc2b2899a5a10020d7a5afb86f5fa54968cc7b",
+  "c5de05fc359d9db654dde06b39a73915bf9ed8c44ce2917e60bfa956f52def75"
  ],
  "whole": {
-  "says": "Same richness of massing, stairs, colonnades, masonry, friezes, crane and quay. Ours is thinner in soft dressing of the building: the upper parapets carry bare awning frames or thin ones where the study has full red cloth, the long trailing creepers beside the falls and over the colonnade are missing, the crane yard is large plain slabs, and there is no smoking chimney.",
-  "score": 93
+  "says": "Stone, friezes, stairs, quay and crane are as rich as the study's; the planting is poorer: repeated pale leaf mats and short creepers where the study hangs long dense curtains.",
+  "score": 95
  },
  "squares": [
   {
@@ -21,13 +21,13 @@
    "shows": "Jungle canopy, palm and hanging vines in mist; the head of the timber crane jib with ropes; a stone parapet course with painted band and fern planting",
    "ours": [
     0,
-    1.4,
+    1.5,
     2.5,
     4.5
    ],
    "render": 1,
-   "there": "Crane jib head with pulleys, ropes and hook; painted parapet with plants",
-   "says": "As rich or richer: rope lashings, hook, frieze, coping",
+   "there": "crane jib head, pulley, lashings, frieze parapet with ferns",
+   "says": "Ours is as detailed: lashed joints, hook, coursed parapet and painted band. Trees not counted.",
    "score": 100
   },
   {
@@ -36,13 +36,13 @@
    "ours": [
     1.4,
     2.7,
-    4.3,
-    4.0
+    4.4,
+    4.1
    ],
    "render": 1,
-   "there": "Painted parapet with coping, heavy planting, a thin green awning frame",
-   "says": "Parapet as rich; no chimney, and the awning is a thin low frame where the study has a red cloth canopy that stands out",
-   "score": 88
+   "there": "upper parapet with frieze, leaf mats, bare-pole awning frame",
+   "says": "Upper parapet is smothered by same-shaped pale leaf mats that hide the coping and band, and the awning is a thin frame with a narrow valance where the study has a full red cloth and a chimney.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.9
    ],
    "render": 1,
-   "there": "Upper pavilion: coping blocks, painted serpent frieze, square capitals",
-   "says": "Ours is richer: painted frieze and columns",
+   "there": "pavilion roof with frieze and crenels on square columns",
+   "says": "Ours roof is richer: painted band and raised coping blocks.",
    "score": 100
   },
   {
@@ -64,36 +64,36 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Free-standing trees only, not counted",
+   "says": "Only free-standing trees, nothing built.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "Timber treadwheel crane with slung crate, rope drum, spoked wheel, cut blocks and pallets, coursed wall with painted frieze and planted terraces",
    "ours": [
-    0.6,
-    3.8,
-    2.6,
+    0.2,
+    3.7,
+    2.7,
     6.8
    ],
    "render": 1,
-   "there": "Treadwheel crane with rope drum, spoked wheel, slung block, big stone blocks, fern tufts",
-   "says": "Crane as good. The slung load is a plain slab box with no bracing, and the yard is a few large flat slabs where the study has cut blocks of several sizes on timber pallets",
-   "score": 90
+   "there": "treadwheel crane, slung block, drum, wheel, big ashlar blocks, ferns",
+   "says": "Timber is as good, but the slung load is a blank mossy box against a strapped plank crate, and large plain slabs without pallets or broken-down sizes pile across the crane foot.",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "Broad stair with cheek walls, columned opening with jars inside, cloths over parapet, awning, plank door in stone frame, jars, barrels, crates, rope, bollard",
    "ours": [
-    2.6,
-    3.8,
+    2.7,
+    4.0,
     5.3,
-    6.8
+    6.7
    ],
    "render": 1,
-   "there": "Stair with cheek walls, columned opening, frieze walls, door, lamp, washing",
-   "says": "Stonework and stair equal; the red awning above is missing from the upper parapet",
-   "score": 95
+   "there": "stair with cheeks, columned opening, frieze, door, lamp, ferns",
+   "says": "As rich; the stair, frieze and door surround match the study.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Coursed wall with lit windows, frieze, two falls, upper stair, planted terraces",
-   "says": "Masonry equal; no long curtain of creeper beside the lower fall or over the upper one",
-   "score": 93
+   "there": "two falls, upper stair, windows, frieze, lamp, leaf mats",
+   "says": "Masonry is equal; the growth is poorer: round flat leaf clumps on the ledges and no long hanging creeper beside the lower fall.",
+   "score": 94
   },
   {
    "square": "B4",
@@ -116,12 +116,12 @@
     7.2,
     4.0,
     9.7,
-    6.7
+    6.6
    ],
    "render": 1,
-   "there": "Colonnade with capitals, dark bays, swags, bare red rail, planting",
-   "says": "Columns and frieze equal; the awning is a bare rail with no canopy cloth, and the long hanging creeper over the colonnade is missing",
-   "score": 90
+   "there": "colonnade, frieze, swags, terrace leaf mats, bare rail",
+   "says": "Colonnade and frieze are good, but the long dense creeper over the colonnade is only thin strands, the terrace planting is one repeated leaf mat, and the awning is a flat thin red rail.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -129,56 +129,56 @@
    "ours": [
     0,
     6.6,
-    2.5,
-    8.4
+    2.6,
+    8.0
    ],
    "render": 1,
-   "there": "Quay wall of squared blocks under mossy coping, pallets above",
-   "says": "Equal in depth and wear",
+   "there": "quay wall of squared blocks, coping with moss, waterline shadow",
+   "says": "As rich as the study.",
    "score": 100
   },
   {
    "square": "C2",
    "shows": "Quay wall and coping, a weathered plank boat moored, coiled rope above",
    "ours": [
-    2.6,
+    2.8,
     6.6,
     5.6,
-    8.4
+    7.9
    ],
    "render": 1,
-   "there": "Quay wall, coping, plank boat",
-   "says": "Equal wall; our boat has more planking detail",
+   "there": "quay wall, coping, plank boat",
+   "says": "Boat planking and wall are as detailed.",
    "score": 100
   },
   {
    "square": "C3",
    "shows": "Water stair with stepped treads and sloped cheek stones, mossy, quay wall, boat bow",
    "ours": [
-    5.0,
+    5.8,
     6.4,
-    8.0,
-    8.2
+    8.3,
+    7.8
    ],
    "render": 1,
-   "there": "Water stair with mossy cheeks, quay wall, boat bow",
-   "says": "Equal in treads, cheek stones, masonry and moss",
+   "there": "water stair with sloped cheeks and moss",
+   "says": "Ours is as rich or richer in moss and wear.",
    "score": 100
   },
   {
    "square": "C4",
    "shows": "Water stair cheek, quay wall with a spout pouring a fall into the water, boat end",
    "ours": [
-    7.0,
+    7.8,
     6.4,
     10,
-    8.2
+    7.8
    ],
    "render": 1,
-   "there": "Water stair cheek, quay wall, spout fall, boat end",
-   "says": "Equal in masonry, coping and stair depth",
-   "score": 100
+   "there": "quay wall, coping, spout fall, boat end",
+   "says": "Wall as good; water not counted.",
+   "score": 97
   }
  ],
- "whole_sha": "fbcd6fa2dd83c3e08cfb5c232f4eac2f7b8cb454da0c85a8156a143a2429cf54"
+ "whole_sha": "51d44ad5066be7045bf7dd76e3b7e67e7a3f20e2058f77cfc760fa2dae7278d5"
 }

@@ -8,14 +8,14 @@
   "drowned-temple-12.jpg"
  ],
  "renders_sha": [
-  "254adfa230cacd37a19dfe099b3e7ee83e7b60057ec9243bc42a06322540c179",
-  "f6ad4e945676f210ea10fd629c633e0abde4d0c79ce01af0963a7820ad7aba43",
-  "ab02d54f61d8bb63d1422acaebe671732b488b816e605172c7fc012a93f06d5b",
-  "9d9333e67a43d9375ae6e55709edcdb68f638b0c6e84b032150739262437b5f1"
+  "9de8c2add485c48a51eb9c8525f04752ca4b2870e1c3abe330059ec007780a99",
+  "2c11d78a1fc5659b42b4c2c8eecc3fc3f4c5077d9052d394ca6d6bee6b13f033",
+  "5d3d2c151a9e2517e57f3babb4977b88469c71d49c440d44c6e1d729042b16e4",
+  "cffb94363334c95186648f5078ca3ce3ccf59fe5e96fff8dbcb1a9da8d31661a"
  ],
  "whole": {
-  "says": "Study is richer: deep relief, weathered and stained stone, roots gripping the masonry, a torn core, growth hanging over edges. Ours has flat repeated fret bands, clean uniform blocks, a rubble flank of shards and a tree that stands beside the ruin more than grows through it; see-through slots in the terrace top and plinth.",
-  "score": 68
+  "says": "Study is richer in wear, dark streaked stone, carved courses and roots that split the masonry; ours is well carved but cleaner, its broken face a flat cobble patch and its tree standing in front of the stone.",
+  "score": 83
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    "shows": "canopy of a great tree with hanging moss over misty jungle; nothing built",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: free-standing tree and mist, nothing built",
+   "there": "",
+   "says": "only jungle, haze and far trees: nothing built, not counted",
    "score": null
   },
   {
@@ -37,9 +37,9 @@
     5.4
    ],
    "render": 2,
-   "there": "top shrine, frieze, doorway, stair",
-   "says": "study richer in relief depth and wear; ours frieze is flat painted discs and the fret shallow and regular; dark slot under the roof coping",
-   "score": 80
+   "there": "shrine with fret frieze, door, carved tiers and stair",
+   "says": "Study slightly richer: carved stone band and corner tiers in relief; our upper frieze reads flat painted and the shrine walls are plain blocks.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -51,46 +51,46 @@
     5.6
    ],
    "render": 2,
-   "there": "stair balustrade and stepped tier corner",
-   "says": "study coursed and weathered; ours tier is two flat fret panels, clean and regular",
-   "score": 78
+   "there": "stair balustrade and stepped fret tiers with creepers",
+   "says": "Ours is richer in built form than the small stair corner the study shows.",
+   "score": 100
   },
   {
    "square": "A4",
    "shows": "jungle and hanging moss; only the roof edge of the small house, which is left out on purpose",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: jungle; roof edge of the house left out on purpose",
+   "there": "",
+   "says": "only jungle, haze and far trees: nothing built, not counted",
    "score": null
   },
   {
    "square": "B1",
    "shows": "stepped broken stone base with roots gripping broken masonry, a fallen block, and a balustrade with serpent head running into water",
    "ours": [
-    0.0,
-    5.2,
-    3.0,
-    8.3
+    0.2,
+    4.1,
+    3.3,
+    7.1
    ],
-   "render": 2,
-   "there": "broken base, roots, fallen blocks",
-   "says": "study has a coursed flank balustrade with serpent head, a stepped broken base and roots clasping the stone; ours is a heap of flat shards and like blocks, no built form and no balustrade or head on this flank",
-   "score": 50
+   "render": 1,
+   "there": "left balustrade with serpent head, tree roots over a plinth, rubble",
+   "says": "Study richer: roots grip and break the masonry, head seated on the balustrade; ours serpent head hangs beside its pedestal and the roots lie in front of the wall.",
+   "score": 80
   },
   {
    "square": "B2",
    "shows": "broken carved terraces with fret friezes, torn masonry core, roots, fallen blocks and a serpent head on the balustrade",
    "ours": [
-    1.4,
-    4.3,
-    5.1,
-    8.0
+    0.8,
+    4.2,
+    4.8,
+    8.2
    ],
    "render": 2,
-   "there": "collapsed flank and serpent head balustrade",
-   "says": "study has overhanging broken cornices, carved courses, torn core and roots; ours is an even rubble field of triangular shards against a flat slope; the head is good",
-   "score": 62
+   "there": "broken tier with rubble core, fallen blocks, fret panels above",
+   "says": "Study richer: deep torn core, overhanging broken cornice and stepped carved ledges; our core is a shallow flat cobble slope with loose boxes.",
+   "score": 80
   },
   {
    "square": "B3",
@@ -102,17 +102,17 @@
     8.6
    ],
    "render": 2,
-   "there": "main stair, balustrades, serpent heads",
-   "says": "heads and stair are rich; steps and balustrades more uniform, less worn; no carved panel or coursed terrace beside it",
-   "score": 87
+   "there": "long stair, balustrades, two serpent heads, fret tiers",
+   "says": "Serpent heads of ours are rich; treads and balustrades are smoother and more uniform, with less edge wear than the study.",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "the small house with its own stair, red painted joints: left out on purpose, ours is a ruined camp",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: small house left out on purpose",
+   "there": "",
+   "says": "only jungle, haze and far trees: nothing built, not counted",
    "score": null
   },
   {
@@ -120,14 +120,14 @@
    "shows": "fallen squared blocks half sunk in water, a bare root and a mossy stone ledge, drowned blocks seen under water",
    "ours": [
     0.0,
-    6.6,
-    2.8,
-    8.6
+    6.5,
+    3.2,
+    8.4
    ],
    "render": 2,
-   "there": "fallen blocks and tree roots at waterline",
-   "says": "study has fewer, larger squared blocks, a mossy ledge and bare root; ours blocks and sharp shards crowd evenly with little settled form",
-   "score": 65
+   "there": "fallen blocks, bare roots and a plinth at the waterline",
+   "says": "Study richer: bevelled worn blocks half sunk with drowned ones below; ours are clean sharp boxes resting on a ledge.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -139,33 +139,33 @@
     8.6
    ],
    "render": 2,
-   "there": "coffered plinth at waterline",
-   "says": "study ledge walk is worn and stained; ours plinth is clean and behind its top a see-through hole shows a flat sheet and a hairline",
-   "score": 68
+   "there": "panelled plinth and ledge at the waterline with a gap",
+   "says": "Ours has more built form; the wet worn lip of the study is absent and a slot under the fallen block opens onto a flat sheet.",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "stair and balustrades continuing down under green water, algae on the stone",
    "ours": [
     4.3,
-    7.8,
+    7.6,
     7.9,
-    9.8
+    9.6
    ],
    "render": 2,
-   "there": "foot of stair entering water",
-   "says": "under water not counted; above it ours is comparable, moss dabbed evenly, less staining",
-   "score": 88
+   "there": "stair and balustrades entering the water",
+   "says": "Above water ours is clean and even; the study has broken joints, stains and algae at the waterline.",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "open water with reflections and a sliver of muddy bank",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: water",
+   "there": "",
+   "says": "only water and a sliver of bank, not counted",
    "score": null
   }
  ],
- "whole_sha": "40a02b594a7dc6e624bd543884ad7e9a82e0b73b4e35de5da1c845b8a90e0560"
+ "whole_sha": "953cf2130df75c3a8801de607490764437f90d9c105c223f35298e4003b70dea"
 }

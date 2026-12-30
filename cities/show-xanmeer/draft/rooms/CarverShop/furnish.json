@@ -564,6 +564,76 @@
     1.5708
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "basket-t",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.7
+   },
+   "why": "arrow shafts",
+   "pose": [
+    5.529,
+    4.331,
+    0.0,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "crate-s",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "nails",
+   "pose": [
+    7.783,
+    2.139,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "jar-w",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.35
+   },
+   "why": "lamp oil",
+   "pose": [
+    7.679,
+    2.966,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "mat-2",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sell"
+   },
+   "why": "he stands on it all day",
+   "pose": [
+    6.5,
+    2.55,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RushRug"
   }
  ],
  "left_free": [

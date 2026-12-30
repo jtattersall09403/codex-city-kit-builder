@@ -6,68 +6,68 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "c848bce237303758664c4c006968ae22850d8fd2325e2774a1522b514dc10d62",
-  "5520327ab6b50487a8a707359724eceedb0e8864a453b3e92cee215d44ded250"
+  "ddd8ba3d6d74508eb8d8e1c91b9247f03c0d7379b620d439099cf40a75870fff",
+  "f39ce4cef422ae06627c279172370608e47633cc6ec586e20155488832c33e6b"
  ],
  "whole": {
-  "says": "The room itself (walls, ceiling, floor, shaft) is as rich; the cargo net and the hoist fitting in the middle of the view are stiffer and cruder than the study's",
-  "score": 94
+  "says": "Masonry, frieze, floor and shaft equal or beat the study; the room is much emptier, the left wall is a dark patch with bare slats, the niche is empty.",
+  "score": 84
  },
  "squares": [
   {
    "square": "A1",
    "shows": "hanging lantern on a hook, painted glyph frieze with moulding, ashlar blocks",
    "ours": [
-    0.3,
+    0,
     0.9,
     2.8,
     3.5
    ],
    "render": 1,
-   "there": "frieze, ashlar, lantern, beam end",
-   "says": "Study a little richer: its frieze keeps paint; ours on the left wall is grey and dim",
-   "score": 95
+   "there": "lantern, glyph frieze, ashlar",
+   "says": "Equal relief; left glyphs greyer and less painted.",
+   "score": 98
   },
   {
    "square": "A2",
    "shows": "dark ceiling slab, glyph frieze, niche lintel, timber hoist beam and rope",
    "ours": [
-    2.6,
-    0,
-    5.1,
+    2.5,
+    0.3,
+    5.2,
     3.3
    ],
    "render": 1,
-   "there": "ceiling ribs, long timber beam, frieze",
-   "says": "Ours has more form; the beam grain is stretched and streaky",
-   "score": 97
+   "there": "ceiling, frieze, timber beam, rope",
+   "says": "Equal or richer.",
+   "score": 100
   },
   {
    "square": "A3",
    "shows": "hoist pulley with lashing and rope, shaft opening, frieze, wall",
    "ours": [
-    4.6,
+    4,
     0,
-    7.3,
-    3.2
+    6.7,
+    3
    ],
    "render": 1,
-   "there": "ceiling, frieze, beam with hoist fitting and rope",
-   "says": "Ceiling and frieze equal; study hoist far richer (strapped wheel, lashing): ours has a pale ribbed plug and a plain wooden box",
-   "score": 88
+   "there": "shaft opening, hoist rope, beam, frieze",
+   "says": "Study pulley and lashing read as a made hoist; ours joint is a pale ridged block on a plain beam.",
+   "score": 90
   },
   {
    "square": "A4",
    "shows": "glyph frieze large with colour, ceiling, big wall blocks",
    "ours": [
-    7.5,
-    0.9,
+    7.2,
+    1,
     10,
-    3.5
+    3.6
    ],
    "render": 1,
-   "there": "frieze, ceiling, wall blocks",
-   "says": "Equal in carving, paint and block relief",
+   "there": "frieze, ceiling, big blocks",
+   "says": "Equal or richer.",
    "score": 100
   },
   {
@@ -75,56 +75,56 @@
    "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
    "ours": [
     0,
-    3.6,
-    2.6,
-    7.0
+    3.9,
+    2.9,
+    7.2
    ],
    "render": 1,
-   "there": "wall, table, stool, mossy slat rack",
-   "says": "Wall equal; the rest are stand-ins",
-   "score": 97
+   "there": "table with bottles, stool, slat rack",
+   "says": "Study is full (net, straw crate, many vessels, papers); ours has a few wares and bare mossy slats with a stool inside them.",
+   "score": 76
   },
   {
    "square": "B2",
    "shows": "niche of statuettes and cups, maps, blades and cloak, lantern on crate, casks on rack, basket, hammock, mats",
    "ours": [
-    2.4,
+    2.5,
     3.2,
-    5.0,
-    6.7
+    5,
+    6.2
    ],
    "render": 1,
-   "there": "niche frame on wall, stand-ins, net edge",
-   "says": "Study richer: a deep dark recess; ours is a shallow lit frame with flat wall behind, reads as a window surround",
-   "score": 93
+   "there": "niche, peg board, sack, small box",
+   "says": "Stone niche equal; it is empty, and casks, lit crate, goods and clutter are absent.",
+   "score": 72
   },
   {
    "square": "B3",
    "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
    "ours": [
-    4.4,
-    3.7,
-    7.4,
-    6.6
+    4.3,
+    3.6,
+    7.2,
+    6.8
    ],
    "render": 1,
-   "there": "hanging net of blocks, slab bench, fire bowl edge",
-   "says": "Study richer: heavy sagging knotted net and a thick seated bench; ours a symmetrical wire-like balloon and a row of thin blank slabs",
-   "score": 85
+   "there": "cargo net, stone bench, brazier edge",
+   "says": "Net is well made; bench is rough separate blocks, bare of the bundles, cloth and rolled mat.",
+   "score": 83
   },
   {
    "square": "B4",
    "shows": "fire bowl on pedestal, ashlar wall, cask, bundle",
    "ours": [
-    7.0,
-    3.4,
+    7,
+    4,
     10,
-    6.8
+    7
    ],
    "render": 1,
-   "there": "fire bowl on pedestal, ashlar wall",
-   "says": "Wall equal; study bowl has embers and a rounder lip, ours a faceted bowl with a blank white top",
-   "score": 96
+   "there": "brazier bowl on pedestal, ashlar",
+   "says": "Wall equal; bowl is blown white with no coal bed; cask missing.",
+   "score": 93
   },
   {
    "square": "C1",
@@ -132,56 +132,56 @@
    "ours": [
     0,
     6.4,
-    2.6,
+    2.8,
     10
    ],
    "render": 1,
-   "there": "flagstones, rug, rack",
-   "says": "Flagstones equal",
-   "score": 100
+   "there": "flagstones by the rack",
+   "says": "Flags equal; no bale, rope coil or crate, corner bare.",
+   "score": 84
   },
   {
    "square": "C2",
    "shows": "shaft curb and worn flagstones",
    "ours": [
-    2.6,
+    2.8,
     6.2,
-    5.2,
-    9.6
+    5.4,
+    9.4
    ],
    "render": 1,
-   "there": "shaft curb, flagstones",
-   "says": "Equal or richer",
+   "there": "shaft curb and flagstones",
+   "says": "Equal or richer.",
    "score": 100
   },
   {
    "square": "C3",
    "shows": "shaft curb, flagstones with moss in the joints, wet shine",
    "ours": [
-    5.0,
+    5,
     6.2,
-    7.6,
-    9.6
+    7.4,
+    9.4
    ],
    "render": 1,
-   "there": "shaft curb, mossy flagstones",
-   "says": "Equal; study wet shine slightly stronger",
-   "score": 97
+   "there": "shaft curb, mossy flags",
+   "says": "Equal; slightly less wet shine.",
+   "score": 100
   },
   {
    "square": "C4",
    "shows": "bed with woven cover and bolster, cask, chair back, flagstones",
    "ours": [
-    7.5,
-    6.4,
+    7.6,
+    6.5,
     10,
     10
    ],
    "render": 1,
-   "there": "flagstones, bed, chair",
-   "says": "Flagstones equal; bedding is a stand-in",
-   "score": 100
+   "there": "flags, bed with stand-in cover, chair",
+   "says": "Floor equal; cask and clutter beyond the bed missing.",
+   "score": 96
   }
  ],
- "whole_sha": "43142c3212521ee594c91f4a90780026361c6b8c418960f3541cc54ade24bdd7"
+ "whole_sha": "f31be3df144fc623a978073394e7e16fd4e2da8e082c87076267362ae77e2348"
 }

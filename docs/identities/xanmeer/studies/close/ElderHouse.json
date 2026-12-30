@@ -6,55 +6,55 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "8491cb06539089f1e88a1892c993e865972f8bba2bd2e98373865a0aa0592852",
-  "89637b084adfca24f561196aa0cf47cc605e81e6226f4e3f50153d9e081bd97c"
+  "878acea3bfa15a86eba13bba0db7b79112af05faca76a1fb8c43a21f4267e6f0",
+  "a2c05f4a6d11df236cd12dcdd6ec81cef8062099a9002e9e4b33e87c1b8a4cdf"
  ],
  "whole": {
-  "says": "The same room with as rich walls, frieze, ceiling and floor; study somewhat fuller at the mask niche and shelves. Stand-ins not counted.",
-  "score": 95
+  "says": "Masonry, frieze, ceiling and windows equal the study; shelves, bath corner and niche are thinner, the fire is washed out, so it feels less full.",
+  "score": 90
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Bundles of dried herbs and a net bag on cords before the serpent frieze and ashlar",
    "ours": [
-    2.8,
     0,
-    4.5,
+    0,
+    2.8,
     3
    ],
    "render": 1,
-   "there": "Frieze, cornice, ceiling slats, hung stand-ins",
-   "says": "Frieze and ashlar as rich as the study's; hung herbs not counted",
-   "score": 99
+   "there": "frieze, ashlar, beam, hung stand-ins",
+   "says": "Built work equal; hung things not counted.",
+   "score": 100
   },
   {
    "square": "A2",
    "shows": "Serpent frieze, cornice, ceiling slats and beam, cords",
    "ours": [
+    1.8,
     0,
-    0,
-    3,
-    2.8
+    4.6,
+    3
    ],
    "render": 1,
-   "there": "Serpent frieze, cornice, ceiling with moss",
-   "says": "Ours is as rich in relief and tile, with added moss",
+   "there": "frieze, cornice, ceiling slats and beam",
+   "says": "Equal or richer.",
    "score": 100
   },
   {
    "square": "A3",
    "shows": "Ceiling beam with a cord hung with feathers, dried things, gourd and herbs",
    "ours": [
-    4.2,
-    0,
-    8,
-    3.3
+    5.2,
+    0.6,
+    8.2,
+    3.6
    ],
    "render": 1,
-   "there": "Ceiling beam and slats, frieze corner, two hung baskets",
-   "says": "Ceiling as rich, with moss; cord and hung things not counted",
-   "score": 98
+   "there": "beam, ceiling, frieze, hung line",
+   "says": "Equal or richer in wear.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -63,25 +63,25 @@
     7.6,
     0,
     10,
-    3.5
+    3.4
    ],
    "render": 1,
-   "there": "Cornice, side wall of big ashlar, window head",
-   "says": "Neither is richer: same masonry depth and wear; hung things not counted",
-   "score": 99
+   "there": "side wall ashlar, cornice, reveal",
+   "says": "Equal in form, depth and wear.",
+   "score": 100
   },
   {
    "square": "B1",
    "shows": "Big weathered ashlar and the stone jamb of a niche with green masks",
    "ours": [
     0,
-    2,
-    3.3,
+    2.6,
+    3,
     6
    ],
    "render": 1,
-   "there": "Ashlar wall and niche jamb",
-   "says": "Neither is richer: same block depth, joints and wear",
+   "there": "ashlar and niche jamb",
+   "says": "Equal depth and weathering, ours mossier.",
    "score": 100
   },
   {
@@ -90,12 +90,12 @@
    "ours": [
     2,
     3,
-    5.6,
-    6.9
+    5.3,
+    6.8
    ],
    "render": 1,
-   "there": "Niche with flat pale relief panels and candles, hanging, jar, stone steps",
-   "says": "Study richer: its niche holds carved masks and a shell in deep relief; ours is a flat pale printed-looking panel washed by the candles. Chair and spear not counted",
+   "there": "carved niche panels with candles, hanging, jar, chair",
+   "says": "Study niche is deep and full (masks, shell, lamps, cloth); ours holds flat pale panels and two candles.",
    "score": 88
   },
   {
@@ -104,27 +104,27 @@
    "ours": [
     5.4,
     3.4,
-    8,
+    8.1,
     6.6
    ],
    "render": 1,
-   "there": "Stone trough, window, hanging, ferns, shelf end",
-   "says": "Trough and window equal; study fuller in shelves and ferns, ours a little barer",
-   "score": 95
+   "there": "stone tub, window, hanging, fern planter, bed",
+   "says": "Stone and window equal; study has full shelves, water, several plants and pot stacks, ours shelf and floor are nearly bare.",
+   "score": 82
   },
   {
    "square": "B4",
    "shows": "Side wall of ashlar, window reveal with cloth, jars, bed",
    "ours": [
-    7.7,
+    7.6,
     3,
     10,
     7.6
    ],
    "render": 1,
-   "there": "Side wall ashlar, window reveal with cloth",
-   "says": "Neither is richer: same relief, cracks and staining",
-   "score": 100
+   "there": "side wall, window reveal, hanging",
+   "says": "Wall equal; jar stack by the bed foot missing.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,52 +136,52 @@
     9.6
    ],
    "render": 1,
-   "there": "Plain box chest with a lid and two straps",
-   "says": "The chest is the game's own and left out by name; not counted",
+   "there": "plain stand-in chest on flags",
+   "says": "The dragon chest is left out by the notes and the mat is a stand-in: not counted.",
    "score": null
   },
   {
    "square": "C2",
    "shows": "Hearth kerb blocks and fire with logs and embers, chair legs, pot, rush mat",
    "ours": [
-    3.6,
+    3.5,
     6.3,
     5.8,
     9.4
    ],
    "render": 1,
-   "there": "Hearth kerb blocks, uprights, fire, flagstones",
-   "says": "Kerb and floor as rich; fire and pot not counted",
-   "score": 98
+   "there": "hearth kerb, fire, pan",
+   "says": "Ours kerb is small pillowy lumps and the fire is a white blaze with no logs or ember bed.",
+   "score": 88
   },
   {
    "square": "C3",
    "shows": "Hearth blocks, low wooden bench, rush mats, bed foot",
    "ours": [
-    4.6,
-    5.9,
-    7.4,
+    4.9,
+    6,
+    7.8,
     9.4
    ],
    "render": 1,
-   "there": "Hearth blocks, flagstones, flat mats",
-   "says": "Kerb and floor as rich; bench, mats and bed not counted",
-   "score": 98
+   "there": "hearth blocks, bench, floor",
+   "says": "Flags equal; kerb blocks smaller and rounder, less cut form than study.",
+   "score": 93
   },
   {
    "square": "C4",
    "shows": "Stone kerb along the wall foot, ashlar, mat, bed foot",
    "ours": [
-    7.6,
-    6,
+    7.2,
+    5.8,
     10,
     10
    ],
    "render": 1,
-   "there": "Stone kerb at the wall foot, ashlar, flags",
-   "says": "Neither is richer: same kerb, wall depth and growth",
+   "there": "stone kerb, wall foot, ashlar",
+   "says": "Equal or richer.",
    "score": 100
   }
  ],
- "whole_sha": "9114d65b50db39796ad911480874554199610c66487c1f9854161cea1a5e6430"
+ "whole_sha": "f551620a3979dfc6ed98b85d08542920199f70e1859571e568200ae0bc66dbc7"
 }

@@ -107,7 +107,7 @@
    "lock": 1,
    "must": true,
    "pose": [
-    2.364,
+    2.028,
     0.418,
     0.0,
     3.1416
@@ -134,24 +134,21 @@
   },
   {
    "id": "barrel",
-   "piece": "store barrel",
-   "role": "container",
+   "piece": "painted urn",
+   "role": "store",
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.17
+    "along": 0.08
    },
    "why": "flour from Soulrest",
-   "owner": "the quarry family",
-   "contents": "food",
-   "lock": 0,
    "pose": [
-    0.365,
-    1.928,
+    0.538,
+    5.309,
     0.0,
     1.5708
    ],
-   "form": "ware:OakBarrelStore"
+   "form": "ArgonianLakeHouse.esl:000004"
   },
   {
    "id": "lamp",
@@ -160,54 +157,18 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.42,
-     0.3
+     0.5,
+     0.6
     ]
    },
    "why": "the evening lamp",
    "pose": [
-    3.997,
-    1.756,
-    1.981,
+    4.572,
+    3.511,
+    2.14,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "basket",
-   "piece": "wide basket",
-   "role": "store",
-   "put": {
-    "against": "w",
-    "in": "zone:A",
-    "along": 0.95
-   },
-   "why": "washing",
-   "pose": [
-    0.262,
-    5.332,
-    0.0,
-    1.6842
-   ],
-   "form": "King of the Murkmire.esp:08EADD"
-  },
-  {
-   "id": "wood",
-   "piece": "short firewood",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.1
-   },
-   "why": "kept dry for the ledge fire",
-   "pose": [
-    7.958,
-    0.237,
-    0.0,
-    3.1416
-   ],
-   "form": "ware:SplitLogsShort"
   },
   {
    "id": "jars",
@@ -246,10 +207,10 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.625,
-    0.166,
+    0.901,
+    0.157,
     0.0,
-    3.1055
+    3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },
@@ -494,7 +455,7 @@
    "why": "what he takes off at night",
    "pose": [
     8.986,
-    1.869,
+    1.715,
     0.0,
     4.7124
    ],
@@ -647,6 +608,42 @@
     4.738,
     1.35,
     1.5708
+   ]
+  },
+  {
+   "id": "low-goods-0",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "stores",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "roots, dried fish and a sack of meal",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0318FA",
+    "_ResourcePack.esl:000119",
+    "Skyrim.esm:0318FA"
+   ]
+  },
+  {
+   "id": "low-goods-1",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1"
+   },
+   "goods": "household",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "their bowls and plates",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:03199A",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0318FA"
    ]
   }
  ],

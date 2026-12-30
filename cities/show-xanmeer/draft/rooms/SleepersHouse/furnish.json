@@ -142,7 +142,7 @@
    "pose": [
     6.55,
     1.631,
-    0.053,
+    0.138,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -245,28 +245,22 @@
   },
   {
    "id": "pegs",
-   "role": "goods",
+   "piece": "woven star",
+   "role": "dressing",
    "put": {
     "hung": "s",
     "in": "zone:A",
     "along": 0.44,
     "height": 1.7
    },
-   "goods": "clothes",
-   "owner": "the quarrymen",
-   "amount": "some",
-   "why": "two wet cloaks",
-   "items": [
-    "Skyrim.esm:10CFE4",
-    "Skyrim.esm:10CFEA"
-   ],
-   "wide": 1.1,
+   "why": "their sister wove it",
    "pose": [
-    6.03,
-    0.181,
-    1.35,
+    6.095,
+    0.169,
+    1.363,
     3.1416
-   ]
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
   },
   {
    "id": "basket-2",
@@ -621,27 +615,22 @@
   },
   {
    "id": "pegs-n",
-   "role": "goods",
+   "piece": "flat basket",
+   "role": "dressing",
    "put": {
     "hung": "n",
     "in": "zone:A",
     "along": 0.28,
     "height": 1.75
    },
-   "goods": "clothes",
-   "owner": "the quarrymen",
-   "amount": "some",
-   "why": "a pelt that one of them means to sell",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:44001F"
-   ],
-   "wide": 0.9,
+   "why": "for winnowing",
    "pose": [
-    3.274,
-    4.522,
-    1.4,
+    3.25,
+    4.447,
+    1.365,
     0.0
-   ]
+   ],
+   "form": "King of the Murkmire.esp:0157E5"
   },
   {
    "id": "ropes-n",
@@ -701,6 +690,49 @@
     0.0
    ],
    "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "crocks",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "goods": "stores",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "pickles and oil",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "Skyrim.esm:0318FA"
+   ],
+   "wide": 0.9,
+   "pose": [
+    9.22,
+    4.324,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "box",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "wedges",
+   "pose": [
+    9.0,
+    0.268,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
   }
  ],
  "left_free": [

@@ -797,6 +797,42 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
+   "id": "sack-b",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.02
+   },
+   "why": "wool, for the next boat",
+   "pose": [
+    6.908,
+    0.346,
+    -3.95,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "sack-w",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:B",
+    "along": 0.55
+   },
+   "why": "saltrice",
+   "pose": [
+    6.785,
+    3.981,
+    -3.95,
+    4.7124
+   ],
+   "form": "Skyrim.esm:10E886"
   }
  ],
  "left_free": [

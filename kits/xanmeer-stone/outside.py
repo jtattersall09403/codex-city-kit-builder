@@ -290,7 +290,7 @@ def bed(L=2*U, w=.95, h=.44, seed=1):
     m = Mesh(); R = random.Random(f'bed{L}{w}{seed}'); t = .20
     for i in range(4):
         A = rot(i*math.pi/2); a, y = ((L, w) if i % 2 == 0 else (w-2*t, L)); q = cuts(R, a, .95)
-        for s, e in zip(q, q[1:]): block(m, A @ np.array(((s+e)/2-a/2, -y/2+t/2, 0)), (e-s-.008, t, h-.12+R.uniform(-.015, .015)), A, .035, 'd', R=R, rough=.16); block(m, A @ np.array(((s+e)/2-a/2+R.uniform(-.01, .01), -y/2+t/2-.02, h-.12)), (e-s-.012, t+.07, .125+R.uniform(-.012, .02)), A @ rot(R.uniform(-.012, .012)), .05, '', R=R, rough=.26)
+        for s, e in zip(q, q[1:]): block(m, A @ np.array(((s+e)/2-a/2, -y/2+t/2, 0)), (e-s-.004, t, h-.085+R.uniform(-.01, .01)), A, .035, 'd', R=R, rough=.16); block(m, A @ np.array(((s+e)/2-a/2+R.uniform(-.01, .01), -y/2+t/2-.02, h-.12)), (e-s-.012, t+.07, .125+R.uniform(-.012, .02)), A @ rot(R.uniform(-.012, .012)), .05, '', R=R, rough=.26)
         m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2)
     [block(m, (i*(L/2-t/2), j*(w/2-t/2), 0), (t+.12, t+.12, h+.10+.05*R.random()), None, .055, 'd', R=R, rough=.22) for i in (-1, 1) for j in (-1, 1)]; [block(m, (i*(L/2-t/2), j*(w/2-t/2), h+.10), (t*.80, t*.80, .13), None, .05, 'd', R=R, rough=.3) for i in (-1, 1) for j in (-1, 1)]      # its corners step up
     n = max(3, round(L/.24)); X = np.linspace(-L/2+t-.02, L/2-t+.02, n+1); g = np.random.default_rng(seed); P = np.array([[(x, y, h-.10+g.uniform(-.045, .055)) for x in X] for y in np.linspace(-w/2+t-.02, w/2-t+.02, 5)]); m.grid('XanRock', P, P[..., :2]/2, (EARTH*.62)[None, None]*g.uniform(.6, 1.25, P.shape[:2])[..., None], smooth=False)
