@@ -1115,6 +1115,42 @@
    283
   ]
  },
+ "ARGRcnEggBallHide": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggBallHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -193,
+   5,
+   18,
+   -180,
+   135
+  ]
+ },
+ "ARGRcnEggDoorPost": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggDoorPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -4,
+   -183,
+   5,
+   4,
+   9
+  ]
+ },
+ "ARGRcnEggBankRoots": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggBankRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   -927,
+   -1089,
+   -109,
+   -271,
+   -622,
+   95
+  ]
+ },
  "ARGRcnEggGalleryMouth": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggGalleryMouth.nif",
   "sig": "STAT",
@@ -1242,21 +1278,21 @@
    -952,
    -1094,
    -46,
-   1331,
+   1303,
    780,
-   121
+   122
   ]
  },
  "ARGRcnEggSward": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggSward.nif",
   "sig": "STAT",
   "obnd": [
-   -942,
+   -938,
    -1074,
    -41,
    1347,
    809,
-   195
+   198
   ]
  },
  "ARGRcnEggCampSward": {

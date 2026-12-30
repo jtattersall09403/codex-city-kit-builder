@@ -245,6 +245,7 @@ def green(name, d, w):
                 keep.append((u, v, .75))
     keep.append((*d["start"][:2], 2.5))
     keep += [(*q["at"][:2], 5.5) for q in d["hist"]]
+    keep += dict([("egg-bank", [(6.2, -5.6, 2.8), (6.6, -3.2, 2.2)])]).get(d["scene"], [])          # the way up from the bridge to the Wardens' yard: nothing tall stands in it
     K = np.array(keep)
     out = []
     kinds = dict(fern=(.46, .78, 1.0), leafy=(.66, 1.1, .9), shrub=(.9, 1.6, 1.4), palm=(1.4, 2.5, 1.8))

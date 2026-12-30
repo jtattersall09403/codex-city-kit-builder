@@ -392,6 +392,32 @@
 "radius": 739.0,
 "big": true
 },
+"ARGRcnEggBallHide": {
+"triangles": 548,
+"sheets": [
+"RooCloth",
+"RooFibre"
+],
+"middle": [
+-13.1,
+-186.6,
+70.0
+],
+"radius": 71.7
+},
+"ARGRcnEggBankRoots": {
+"triangles": 6762,
+"sheets": [
+"RooStrand"
+],
+"middle": [
+-598.9,
+-855.7,
+-6.6
+],
+"radius": 414.3,
+"big": true
+},
 "ARGRcnEggBoat": {
 "triangles": 1892,
 "sheets": [
@@ -445,6 +471,18 @@
 59.4
 ],
 "radius": 113.1
+},
+"ARGRcnEggDoorPost": {
+"triangles": 30,
+"sheets": [
+"RooStrand"
+],
+"middle": [
+0.1,
+0.1,
+-86.6
+],
+"radius": 95.6
 },
 "ARGRcnEggFar0": {
 "triangles": 3800,
@@ -622,7 +660,7 @@
 "RooFibre"
 ],
 "middle": [
--14.5,
+-14.6,
 -205.9,
 74.9
 ],
@@ -687,16 +725,16 @@
 "radius": 181.1
 },
 "ARGRcnEggReeds": {
-"triangles": 13968,
+"triangles": 13864,
 "sheets": [
 "SpoFlesh"
 ],
 "middle": [
-189.8,
+175.9,
 -157.4,
-37.7
+38.0
 ],
-"radius": 1478.5,
+"radius": 1467.8,
 "big": true
 },
 "ARGRcnEggRuns": {
@@ -781,17 +819,17 @@
 "radius": 416.9
 },
 "ARGRcnEggSward": {
-"triangles": 34572,
+"triangles": 34928,
 "sheets": [
 "RooFibre",
 "SpoFlesh"
 ],
 "middle": [
-202.5,
+204.8,
 -132.6,
-76.7
+78.5
 ],
-"radius": 1486.5,
+"radius": 1484.8,
 "big": true
 },
 "ARGRcnEggUndergrowth": {

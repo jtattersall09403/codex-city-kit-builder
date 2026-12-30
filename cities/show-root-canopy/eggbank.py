@@ -33,6 +33,23 @@ def ground(x, y):
     return z*(1-m)+1.15*m
 
 
+def door_hide(w, h, y, z=0.):
+    """A hide hung in a door as wide as w and as high as h, `y` before the origin, drawn to its left side and tied."""
+    M = mesh.Mesh()
+    u, v = np.meshgrid(np.linspace(0, 1, 13), np.linspace(0, 1, 12))
+    pinch = 1-.62*np.exp(-((v-.60)/.22)**2)-.30*v
+    wave = np.sin(u*17+v*2)
+    X = np.stack([-w/2-.01+u*w*.73*pinch, -y-.05*wave*(.5+v), z+h-(h-.08)*v], -1)
+    N = rk.unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1))+(0, -1e-3, 0))
+    N = np.where(N[..., 1:2] > 0, -N, N)
+    a, b = rk.strand.rise(rk.DYES, "hide")
+    for k in (1, -1):
+        rk.sheet(M, rk.CLOTH, X-(0, .004*k, 0), np.stack([u*.5, a+(b-a)*(.04+.92*v)], -1), N*k, np.repeat((.95-.18*wave)[..., None], 3, -1)*np.array([.95, .72, .50])*(1 if k > 0 else .6))
+    q = z+h*.43
+    rk.wand(M, [(-w/2-.05, -y, q), (-w/2+.20, -y-.09, q-.03), (-w/2+.43, -y, q)], .014, row="rope", sides=5, col=.8)
+    return M
+
+
 def outside():
     P = Place("egg-bank", (0, 220), ground)
     g = P.g
@@ -61,6 +78,24 @@ def outside():
     P.put("MinderRoots", -9.6, -7.4, z, .35, "living roots that hold it down", roots.cage(3.25, 3.75, (-S,), 11, seed=8, thick=.17, weave=1, way=1.9), True)
     c, q = math.cos(.35), math.sin(.35)
     P.door("MinderLodge", dict(at=(0, -b.prof(b.fz)-.05, z+.10), angle=-S, w=1.15, h=1.95), -9.6, -7.4, .35, "the round mouth of the woven room, a hide drawn aside", leaf=None)
+    P.put("BallHide", -9.6, -7.4, z+.10, .35, "a hide drawn aside in the round door", door_hide(1.15, 1.92, b.prof(b.fz)+.10))
+    ly = -(b.prof(b.fz)+.55)
+    lp = np.array([-9.6+c*.95-q*ly, -7.4+q*.95+c*ly, z+2.35])
+    LP = mesh.Mesh()
+    decks.pole(LP, (0, 0, -2.6), (0, 0, .12), .045, .7, 6)
+    P.put("DoorPost", *(lp-(.10, 0, 0)), 0, "a post for the lamp by the door", LP)
+    P.lantern("lampball", tuple(lp), 0)
+    BR = mesh.Mesh()          # roots the water has washed bare along the near bank
+    g6 = rk.rng(66)
+    for i in range(46):
+        x0, y0 = g6.uniform(-12.5, -5.0), g6.uniform(-13.2, -9.6)
+        h_ = g6.uniform(-.9, .9)-.9
+        t_ = np.linspace(0, 1, 11)
+        l_, r_ = g6.uniform(1.0, 3.2), g6.uniform(.025, .10)
+        xs, ys = x0+l_*t_*np.cos(h_+.7*np.sin(t_*4+i)), y0+l_*t_*np.sin(h_+.7*np.sin(t_*4+i))
+        zs = np.array([float(g(a, b_)) for a, b_ in zip(xs, ys)])+r_*(.5+.7*np.sin(t_*8+i))
+        rk.tube(BR, np.stack([xs, ys, zs], 1), [r_*1.3, r_, r_*.7, r_*.3], 7, rk.STRAND, rk.LIVE*g6.uniform(.6, 1.), tip=True)
+    P.put("BankRoots", 0, 0, 0, 0, "roots washed bare along the bank", BR, True)
     m = road.mouth(5)
     x, y = -14.6, 8.4
     P.put("GalleryMouth", x, y, 1.15, 0, "where the rootlets part: the way to the eggs", m.M)
@@ -68,17 +103,7 @@ def outside():
     # the Wardens: a long lodge, a pen of cane round the young Hist
     l = lodge.Lodge(5.6, 8.2, 3.8, seed=2)
     P.put("WardenLodge", 14.5, 9.5, None, -.28, "the Sedge-Wardens' long lodge", l.outside(), True)
-    HD = mesh.Mesh()          # the hide that hangs in the lodge's door, drawn to one side and tied
-    u_, v_ = np.meshgrid(np.linspace(0, 1, 13), np.linspace(0, 1, 12))
-    pinch = 1-.62*np.exp(-((v_-.60)/.22)**2)-.30*v_
-    X_ = np.stack([-.66+u_*.95*pinch, -2.93-.05*np.sin(u_*17+v_*2)*(.5+v_), 2.06-1.98*v_], -1)
-    N_ = rk.unit(np.cross(np.gradient(X_, axis=0), np.gradient(X_, axis=1))+(0, -1e-3, 0))
-    N_ = np.where(N_[..., 1:2] > 0, -N_, N_)
-    w0, w1 = rk.strand.rise(rk.DYES, "hide")
-    for k in (1, -1):
-        rk.sheet(HD, rk.CLOTH, X_-(0, .004*k, 0), np.stack([u_*.5, w0+(w1-w0)*(.04+.92*v_)], -1), N_*k, np.repeat((.95-.35*np.cos(u_*17+v_*2)*.5)[..., None], 3, -1)*np.array([.95, .72, .50])*(1 if k > 0 else .6))
-    rk.wand(HD, [(-.70, -2.93, .90), (-.45, -3.02, .87), (-.22, -2.93, .90)], .014, row="rope", sides=5, col=.8)
-    P.put("LodgeHide", 14.5, 9.5, None, -.28, "the hide in the lodge's door, tied back", HD)
+    P.put("LodgeHide", 14.5, 9.5, None, -.28, "the hide in the lodge's door, tied back", door_hide(1.3, 2.06, 2.93))
     P.put("WardenFringe", 14.5, 9.5, None, -.28, "the loose ends of its sedge", l.fringe(), True)
     P.door("SedgeLodge", dict(at=(0, -2.85, .05+float(g(14.5, 9.5))), angle=-S, w=1.3, h=2.1), 14.5, 9.5, -.28, "the lodge's door, a hide hung in a hoop of poles", leaf=None)
     hx, hy = 15.5, -7.5
@@ -101,7 +126,7 @@ def outside():
     a_, b_ = np.array([7.3, -10.2, .72]), np.array([-6.3, -11.2, 1.22])
     P.put("FenBridge", *mid(a_, b_), 0, 0, "a low bridge of planks and rope", recentre(decks.bridge(a_, b_, seed=8, sag=.45), mid(a_, b_)))
     P.put("NotchedLog", -11.4, .4, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4000, 91, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4000, 91, keep=lambda x, y: not (-7.5 < x < 9. and abs(y+10.7-.0735*(x-.5)) < 1.3) and math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3100, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
     P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth(False))
