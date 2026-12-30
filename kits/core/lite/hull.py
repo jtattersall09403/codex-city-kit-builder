@@ -218,12 +218,17 @@ def slab(m, A, z, thick=.12, wide=2.4):
                 if q.geom_type == 'Polygon' and q.area > .02: P = np.array(q.convex_hull.exterior.coords)[:-1]; m.hull(np.vstack([np.column_stack((P, np.full(len(P), v))) for v in (z, z-thick)]))
 
 
-def beams(m, L, stock, z, xs, w=.22, h=.24, knees=True, off=.08, col=.88, seed=0, holes=()):
-    """Deck beams with their tops at z, a knee at each end. knees: False, or a call (x, side) that says whether one stands there: none over a run of shelves."""
+def beams(m, L, stock, z, xs, w=.22, h=.24, knees=True, off=.08, col=.88, seed=0, holes=(), iron=None):
+    """Deck beams with their tops at z, a knee at each end. knees: False, or a call (x, side) that says whether one stands there: none over a run of shelves. iron: a metal stock; a strap then goes round each beam's ends, bolted, and one down each knee."""
     for x in xs:
         y = float(L.half(x, z-h/2))-off
         if y < .3 or any(p.x0 < x < p.x1 for p in holes): continue
         r = float(L.rake(x, z)); craft.member(m, (r, -y, z-h/2), (r, y, z-h/2), w, h, stock, 'beam0', arris=.014, col=col, seed=int(x*7)+seed, ends=(False, False))
+        if iron:
+            for s in (-1, 1):
+                for d in (.42, min(1.5, y*.62)):
+                    yy = s*(y-d); craft.member(m, (r-w/2-.012, yy, z-h/2), (r+w/2+.012, yy, z-h/2), .075, h+.022, iron, 'strap', arris=.003)
+                    for e in (-1, 1): craft.turned(m, (r+e*(w/2+.008), yy, z-h*.5), (e, 0, 0), [(0, .022), (.012, .020), (.020, .008)], iron, 'worn', 6)
         if knees:
             k = min(.8, y*.4)
             for s in (-1, 1):

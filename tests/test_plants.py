@@ -78,5 +78,12 @@ class Climbers(unittest.TestCase):
         m = Mesh(); climber.climb(m, self.f, 2.4, LOOK, high=4.3, wide=3.2, holes=[self.hole], seed=4); self.assertTrue(np.array_equal(self.leaf(m), self.leaf(self.a)))
 
 
+    def test_a_plant_over_a_slot_and_a_reed_under_a_deck_are_found(self):
+        flat = lambda x0, x1, z: [[(x0, 0, z), (x1, 0, z), (x1, 4, z)], [(x0, 0, z), (x1, 4, z), (x0, 4, z)]]
+        T = np.array(flat(0, 2, 0.)+flat(2, 4, -1.)); rows = [dict(id='on', at=[1., 1.5, .05]), dict(id='over', at=[3., 1.5, 0.]), dict(id='off', at=[9., 1., 0.])]
+        out = dict(plants.unfounded(rows, T)); self.assertEqual(set(out), {'over', 'off'}); self.assertAlmostEqual(out['over'], 1., places=3); self.assertIsNone(out['off'])
+        over = plants.roofed(np.array(flat(0, 2, .5))); self.assertTrue(over(1, 2, 0)); self.assertTrue(over(2.2, 2, 0)); self.assertFalse(over(3, 2, 0)); self.assertFalse(over(1, 2, .6))
+
+
 if __name__ == '__main__':
     unittest.main()
