@@ -12,6 +12,7 @@ A hall runs along +y in bays of 3 m. Three sections: 5.0 wide and 4.2 high, 7.4 
 """
 from vs_stock import *  # noqa: F401,F403
 from vs_stock import WALL, TRIM, FLOOR, METAL, LAMP, ASH, PANEL, PLANK, BRZ, DARK, WOOD, CUT, Face, Mesh, Polygon, block, box, craft, curve, egg, faced, math, mesh, noise2, np, parts, rand, row, sh, strip, sweep, tube, unit
+from lite import cover
 import vs_tower as T
 
 BAY = 3.
@@ -381,14 +382,9 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
             craft.member(m, (-a, a-1.36, h-.25), (a, a-1.36, h-.25), .24, .32, DARK, "beam0", arris=.015)
         g = box(-a, -a, a, a)
         g = g.difference(hole) if up else g
-        n = 12
-        for i in range(n):
-            y0, y1 = -a+i*w/n, -a+(i+1)*w/n
-            for q in sh.get_parts(g.intersection(box(-a, y0, a, y1))):
-                if q.geom_type == "Polygon" and q.area > .01:
-                    A = np.array(sh.geometry.polygon.orient(q, -1).exterior.coords)[:-1]
-                    v0, v1 = DARK.rows[f"board{i % 4}"]
-                    m.poly(PANEL, [(*p, h-.09) for p in A], np.stack([A[:, 0]/2+i*.37, 1-(v0+.004+(v1-v0-.008)*(A[:, 1]-y0)/(y1-y0))], 1), R.uniform(.5, .72))
+        # Real sawn edges along the stair well, underside flush with the joists.
+        cover.boards_over(m, g, (1, 0), h-.024, DARK, w=.34, thick=.066,
+                          col=1.16, over=(0., .004), gap=.004, seed=12)
         m.solid((0, -.66 if up else 0, h-.13), (w, w-1.32 if up else w, .24))
         if up:
             H_ = [(-a+1.0, a-1.28), (a-.9, a-1.28), (a-.9, a-.02), (-a+1.0, a-.02)]

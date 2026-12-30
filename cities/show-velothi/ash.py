@@ -53,7 +53,7 @@ def east():
     s.put("Fresh",lambda:B.niche(3.5,4.12),7.55,1.67,P/2,z)
     s.put("FreshSilk",lambda:M.banner(1.13,2.08,torn=True,frayed=True,gather=True),7.78,2.82,P/2,z+3.32)
     s.put("OfferingBowl",lambda:M.bowl(.43,.75),7.19,1.67,0,z+.82)
-    s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl")
+    s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="the entrance lantern lights both sides of the split")
     s.door("velothi/mound","AshWalk",7.40,-2.15,z,P/2,says="the ship door",out=1.6)
     s.put("Pilgrim",lambda:W.paving([(6.1,-4.3),(12,-4.3),(19,-3.1),(19,.7),(13,3.5),(6.1,3.5)],z,seed=14,gone=0,thick=.59,cell=1.41),0,0,0)
     def ash(x,y):
@@ -100,7 +100,7 @@ def east():
         kind="banana" if j in (0,1,2,5) else ("fern","flowering","fern")[j%3]
         h=4.1 if kind=="banana" else rng.uniform(1.1,2.14)
         s.plants.append(dict(id=f"bank-{j}",kind=kind,at=[70*x,70*(y+260),70*(s.g(x,y)-.45)],turn=j,tall=h))
-    s.lamp("mound","bracket",7.89,-3.43,z+2.68,P/2,light=False,why="the brazier lights this recess")
+    s.lamp("mound","bracket",7.91,-3.43,z+2.68,P/2,light=True,colour=(1.,.77,.53))
 
 
 def gifts():
@@ -179,15 +179,18 @@ def street():
         if q["id"].startswith("street-"):
             if q["id"] in ("street-6w-high","street-6e-high"):
                 q["position"][1]=20.
-                q["extent"]=[.86,.75,.64]
+                q["extent"][:2]=[.86,.75]
+                q["head"]=.64
             r.goods("g-"+q["id"],"household","what the tide leaves in the shelf","beaker|old velothi ingot|bowl|nightshade",on=q["id"],amount="full")
+    r.top("haul",-2.57,2.86,1.15,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
+    r.top("wrap",2.37,1.59,1.15,.35,(1.,.62,.48),"beaker|coin|chitin plate|wax|leather strips|coin","household","a plate and silver to wrap before the journey","the tomb robbers","full")
     r.stand("robbery","dunmer box",-3.39,2.59,-P/2,"container","the first sale of the day",z=1.15,contents="household",lock=1)
     r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.15)
-    r.stand("pail","ashlander basket",-2.4,1.4,.25,why="ash to sift",z=1.15)
+    r.stand("pail","ashlander basket",-2.68,1.79,.25,why="ash to sift",z=1.15)
     r.stand("tools","small crate",2.45,2.4,.17,why="wrapped chisels",z=1.15)
-    r.stand("leather","tied sack",3.43,2.16,.4,why="packing leather",z=1.15)
+    r.stand("leather","tied sack",3.26,2.25,.4,why="packing leather",z=1.15)
     r.stand("drink","tall jar",3.51,1.03,.4,why="clean water",z=1.15)
-    r.hold("pick","Skyrim.esm:0E3C16",-1.56,2.25,1.2,why="to lever up the lids")
+    r.hold("pick","Skyrim.esm:0E3C16",-2.02,2.51,1.2,why="to lever up the lids")
     for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,19.05),(-1,22.6),(1,22.58)]):
         r.stand("jar"+str(i),"tall jar" if i%3 else "woven urn",side*(3.82-.09*(i%3)),v,.32*i,why="burial oil sealed against the flood")
     for i,side in enumerate([-1,1]):

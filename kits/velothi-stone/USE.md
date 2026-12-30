@@ -35,7 +35,7 @@ supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 
 ## What stays local
 
-Omit groups for a whole furnishing set. Use complete=True for all its choices. Keep each bundle on its support and fit the stated clear paths around it. Supply the family names, owners, locks, goods worth stealing and door destinations. Run the furnishing solver and check that the preview places every bundle with cities/show-velothi/loose.py.
+Omit groups for a whole furnishing set. Use complete=True for all its choices. Keep each bundle on its support and fit the stated clear paths around it. Supply the family names, owners, locks, goods worth stealing and door destinations. Run the furnishing solver and check that the preview places every bundle with cities/show-velothi/check_goods.py.
 
 ### Carving, salt and the way down
 

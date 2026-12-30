@@ -163,3 +163,65 @@ def ruts():
         return (1-.47*np.exp(-(track(x,y)/.19)**2))[...,None]*[.51,.38,.26]
 
     return drift([(-.7,-20.),(4.3,-20.),(4.3,-6.),(-.7,-6.)], height, col=colour, cell=.17, solid=False)
+
+
+def pennon(w=.76,h=6.8,seed=1):
+    """Gathered warp at the rod. One heavy tongue and two lighter, tattered streamers."""
+    from vs_stock import CLOTH, DYES
+    from vs_made import banner
+    m = banner(w,h,torn=True)
+    del m.parts[CLOTH]
+    rng = np.random.default_rng(seed)
+    phase = rng.uniform(-1.4,1.4)
+    wind = -1 if seed%2 else 1
+    warp = np.linspace(0,1,45)
+    ends = np.interp(warp,[0,.07,.12,.2,.25,.29,.35,.39,.47,.56,.6,.68,.78,.86,.92,1],
+                     [.46,.72,.61,.85,.74,.54,.71,.59,.96,.87,.98,.66,.49,.73,.55,.39])
+    ends += rng.uniform(-.044,.035,len(warp))
+    # Two splits begin below the woven band. Keep matching vertices on
+    # either side of a split until it reaches the wind.
+    for j,(lo,hi) in enumerate([(0,13),(13,30),(30,44)]):
+        u = warp[None,lo:hi+1]
+        t = np.linspace(0,1,56)[:,None]**1.23
+        v = t+np.clip((t-.32)/.68,0,1)*(ends[None,lo:hi+1]-1)
+        fold = np.sin(32*u+2.7*v+phase)+.42*np.cos(53*u-6*v)
+        billow = np.sin(v*7.1+phase)
+        spread = .29+.86*(1-np.exp(-9*v))
+        pull = np.maximum(0,v-.276)
+        twist = pull*(j-1)
+        x = w*(u-.5)*spread+wind*(.29*billow*v+.51*v*v)
+        x += twist*(1.41+.42*np.cos(v*9+j))+.053*fold*np.sin(v*14)*spread
+        out = .18+.085*fold*(1-np.exp(-42*v))+.49*v+.24*v*np.sin(v*11+phase+4*u)
+        out += pull*(.59+j*.37)+.19*twist*np.sin(v*17)
+        z = -v*h+.19*v*np.sin(9*u+7*v)+.36*twist*np.sin(11*v)
+        p = np.stack([x,-out,z],2)
+        # A narrow woven border survives only at the head of the dye.
+        dye = .043+.17*(1-np.exp(-27*v))+.182*v
+        uv = np.stack(np.broadcast_arrays(u*.239+.005,DYES.v("red",dye)),-1)
+        col = (.95+.18*fold+.12*np.cos(v*33+4*u))[...,None]*[1.39,.42,.38]
+        q = Mesh()
+        q.grid(CLOTH,p,uv,col,flip=True)
+        # Ragged voids grow along runs in the weave. Keep one unbroken
+        # length of cord in each tail, with yarn hanging from the splits.
+        xyz,st,c,n = q.parts[CLOTH][0]
+        keep = np.ones(len(xyz),bool)
+        d = -xyz[:,:,2].mean(1)/h
+        s = (st[:,:,0].mean(1)-.005)/.239
+        mid = (lo+hi)/88
+        for i in range(13):
+            side = (-1)**i
+            cx = mid+side*rng.uniform(.087,.163)
+            cy = rng.uniform(.10,.67)
+            notch = s-cx+.027*np.sin(43*d+phase+i)
+            cut = (notch/rng.uniform(.038,.081))**2+((d-cy)/rng.uniform(.022,.072))**2
+            keep &= (cut>rng.uniform(.69,1.33,len(d)))|(abs(s-mid)<.029)
+        m.parts.setdefault(CLOTH,[]).append((xyz[keep],st[keep],c[keep],n[keep]))
+        for i in range(1,hi-lo,2):
+            a = p[-1,i]
+            path = np.array([a,a+[.041,-.083,-.15],a+[.088,-.098,-rng.uniform(.24,.45)]])
+            b = path+np.array([[.024,0,0],[.013,0,0],[.003,0,0]])
+            tex = np.stack(np.broadcast_arrays(np.array([.01,.016]),DYES.v("red",np.array([.25,.27,.29])[:,None])),-1)
+            m.grid(CLOTH,np.stack([path,b],1),tex,[1.23,.37,.26],flip=True)
+    for x in (-.135*w,0,.135*w):
+        craft.turns(m,(x,-.18,.02),(1,0,0),.063,.063,3,.011,ROPE)
+    return m

@@ -181,3 +181,20 @@ def test_each_reading_place_has_its_own_loose_title():
         "SecondTomb": "The Wispmother",
         "Founders": "The Third Era Timeline",
     }
+
+
+def test_built_shelves_keep_clearance_separate_from_the_board():
+    for f in (DRAFT/"rooms").glob("*/room.json"):
+        room = json.loads(f.read_text())
+        assert room["ref_frame"] == "metres-ccw"
+        tops = {q["id"]: q for q in room["reserves"] if q["role"] == "top"}
+        for q in tops.values():
+            assert "top" not in q and q["head"] > 0
+            assert 0 < q["extent"][2] <= .12
+        if f.parent.name == "HarnessHall":
+            for key, height in [("cap-a-high", 5.46), ("cap-a-low", 4.28)]:
+                q = tops[key]
+                assert q["position"][2] + q["extent"][2] == pytest.approx(height)
+        for row in furnish(f.parent.name, complete=True)["things"]:
+            if row.get("on") in tops:
+                assert row["head"] == tops[row["on"]]["head"]

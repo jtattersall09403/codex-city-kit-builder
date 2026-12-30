@@ -20,7 +20,10 @@ def landing():
         for j in range(5):
             s.put("WashPier"+str(j),V.tide(lambda j=j:F.stumps(72+j),0,seed=17+j),
                   side*(3.26+.7*math.cos(j*3.7)), -41+j*4.65,.46*j,0)
+        for j,v in enumerate((-38.4,-31.05,-26.72)):
+            s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(3.42+.46*j),v,.46*j+side*.34,-.057*j)
     s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
+    s.put("ShoreHawser",F.hawser,3.51,-19.43,P/2,z+.036)
     s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
     for i in range(6):
         s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74), 0,-45+i*4.8,0,z-5.74)
@@ -91,7 +94,7 @@ s.info=dict(title="The sea tombs",peoples=["velothi"],review=True,radius=59,star
             stands_for=["bala-karag","velothi-ruin-28-m82","virtluush"],covers=[r[0] for r in requirements.R if len(r)>1 and "sea" in r[3].split()])
 s.hour="dusk"
 s.hours={"from the water":"day","the catchers":"day"}
-s.views={"from the water":((-11.2,-37.,4.25),(.65,-.3,9.35),21),"the catchers":((-.65,-19.7,3.29),(-4.1,-14.7,2.65),16),
+s.views={"from the water":((-44.,-10.,4.26),(0.,8.,8.54),21),"the catchers":((-.65,-19.7,3.29),(-4.1,-14.7,2.65),16),
          "the unguarded arch":((1.1,-1.3,11.25),(0,11,11.8),19),"the unfinished crown":((-26,42,3.2),(0,20,12),17)}
 landing()
 catchers()
@@ -257,8 +260,8 @@ def barred():
     r.stand("lost","tall jar",-2.93,5.12,-P/2,why="part of the collapsed burial")
     r.stand("lost2","woven urn",-2.85,4.06,-P/2,why="a weighted urn fallen from the ledge")
     r.free("pit","the coping shows the mouth of the deeper shaft, pass to either side","zone:tide")
-    r.views={"the lower water":((.04,.49,1.58),(0,9.75,1.79),17),
-             "the shelf of the lord":((1.48,2.38,1.75),(3.53,4.59,1.84),23)}
+    r.views={"the lower water":((.04,.49,1.58),(0,9.75,1.79),17)}
+
 
 
 barred()

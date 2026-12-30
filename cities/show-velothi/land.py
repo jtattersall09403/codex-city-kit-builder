@@ -39,7 +39,7 @@ def ash(x, y):
     """A green mound."""
     r = np.hypot(x*1.0, y)
     m = 5.2*(1-ease((r-7.)/15.))
-    cut = 1-ease((np.abs(y)-4.25)/1.8)                    # the way in to the low door, on the east
+    cut = 1-ease((np.abs(y+.32)-4.71)/1.75)                    # the way in to the low door, on the east
     m = np.where(x > 5.9, m*(1-cut)+cut*np.minimum(m, .15), m)
     return 1.1+m+.25*noise(x, y, 5)*ease((r-9)/10)
 

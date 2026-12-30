@@ -173,35 +173,35 @@
   {
    "id": "hall-1w-low",
    "role": "top",
-   "top": 0.0,
    "position": [
     2.36,
     -9.2,
-    0.28,
+    0.16,
     1.5708
    ],
    "extent": [
     2.05,
     0.8,
-    1.0
+    0.12
    ],
+   "head": 1.0,
    "built": true
   },
   {
    "id": "hall-1w-high",
    "role": "top",
-   "top": 0.0,
    "position": [
     2.36,
     -9.2,
-    1.46,
+    1.34,
     1.5708
    ],
    "extent": [
     1.5,
     0.8,
-    0.85
+    0.12
    ],
+   "head": 0.85,
    "built": true
   },
   {
@@ -319,69 +319,69 @@
   {
    "id": "cap-a-low",
    "role": "top",
-   "top": 0.0,
    "position": [
     4.08,
     2.31,
-    4.28,
+    4.16,
     1.5708
    ],
    "extent": [
     0.96,
     0.8,
-    1.0
+    0.12
    ],
+   "head": 1.0,
    "built": true
   },
   {
    "id": "cap-a-high",
    "role": "top",
-   "top": 0.0,
    "position": [
     4.08,
     1.8,
-    5.46,
+    5.34,
     1.5708
    ],
    "extent": [
     1.85,
     0.8,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
    "id": "cap-b-low",
    "role": "top",
-   "top": 0.0,
    "position": [
     4.08,
     -1.8,
-    4.28,
+    4.16,
     1.5708
    ],
    "extent": [
     2.0,
     0.8,
-    1.0
+    0.12
    ],
+   "head": 1.0,
    "built": true
   },
   {
    "id": "cap-b-high",
    "role": "top",
-   "top": 0.0,
    "position": [
     4.08,
     -1.8,
-    5.46,
+    5.34,
     1.5708
    ],
    "extent": [
     1.85,
     0.8,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
@@ -788,7 +788,7 @@
    "id": "h-out0.spot",
    "role": "store",
    "position": [
-    -3.7,
+    -4.01,
     -11.3,
     0.0,
     2.2
@@ -865,37 +865,102 @@
    "built": false
   },
   {
+   "id": "h-wadding.spot",
+   "role": "store",
+   "position": [
+    -4.36,
+    -11.92,
+    0.0,
+    0.23
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-bedding.spot",
+   "role": "store",
+   "position": [
+    -3.92,
+    -12.35,
+    0.0,
+    -0.72
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-binding.spot",
+   "role": "store",
+   "position": [
+    -4.39,
+    -12.66,
+    0.0,
+    0.32
+   ],
+   "extent": [
+    0.533,
+    0.507,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "wrapping",
+   "role": "top",
+   "position": [
+    -4.06,
+    -10.44,
+    -0.008,
+    0.29
+   ],
+   "extent": [
+    0.86,
+    0.67,
+    0.02
+   ],
+   "head": 0.62,
+   "built": true
+  },
+  {
    "id": "grave-bowl",
    "role": "top",
-   "top": 0.0,
    "position": [
     -1.27,
     -30.5,
-    1.46,
+    1.34,
     0.0
    ],
    "extent": [
     0.68,
     0.62,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
    "id": "prised-loose",
    "role": "top",
-   "top": 0.0,
    "position": [
     -2.33,
     -30.5,
-    1.46,
+    1.34,
     0.0
    ],
    "extent": [
     0.68,
     0.62,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
@@ -917,18 +982,18 @@
   {
    "id": "gifts-1",
    "role": "top",
-   "top": 0.0,
    "position": [
     -4.544,
     -27.456,
-    1.46,
+    1.34,
     -2.3562
    ],
    "extent": [
     1.5,
     0.8,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
@@ -950,18 +1015,18 @@
   {
    "id": "gifts-3",
    "role": "top",
-   "top": 0.0,
    "position": [
     -4.544,
     -32.944,
-    1.46,
+    1.34,
     -0.7854
    ],
    "extent": [
     1.5,
     0.8,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
@@ -983,18 +1048,18 @@
   {
    "id": "gifts-5",
    "role": "top",
-   "top": 0.0,
    "position": [
     0.944,
     -32.944,
-    1.46,
+    1.34,
     0.7854
    ],
    "extent": [
     1.5,
     0.8,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
@@ -1016,18 +1081,18 @@
   {
    "id": "gifts-7",
    "role": "top",
-   "top": 0.0,
    "position": [
     0.944,
     -27.456,
-    1.46,
+    1.34,
     2.3562
    ],
    "extent": [
     1.5,
     0.8,
-    0.8
+    0.12
    ],
+   "head": 0.8,
    "built": true
   },
   {
@@ -1132,7 +1197,12 @@
     0.38
    ],
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 1.0,
+   "light_at": [
+    -3.3,
+    -6.4,
+    3.24
+   ]
   },
   {
    "id": "hall-2",
@@ -1150,7 +1220,12 @@
     0.38
    ],
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 1.0,
+   "light_at": [
+    -0.3,
+    -12.2,
+    3.24
+   ]
   },
   {
    "id": "hall-3",
@@ -1168,25 +1243,35 @@
     0.38
    ],
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 1.0,
+   "light_at": [
+    -3.3,
+    -18.1,
+    3.24
+   ]
   },
   {
    "id": "hall-4",
    "kind": "lantern",
    "at": [
-    -1.12,
+    -0.34,
     -24.46,
-    3.57
+    3.55
    ],
    "light": true,
-   "fixture": "ARGVsLampCage23",
+   "fixture": "ARGVsLampCage19",
    "colour": [
     1.0,
     0.53,
     0.38
    ],
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 1.0,
+   "light_at": [
+    -0.34,
+    -24.46,
+    3.24
+   ]
   },
   {
    "id": "captain",
@@ -1765,12 +1850,12 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/e824e79b4256bd0d",
+   "id": "velothi/6958d522e0370f4b",
    "mesh": "ARGVsStrider1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.05,
+    -1.47,
     -15.1,
     5.93
    ],
@@ -1779,14 +1864,14 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/d42354b356862e80",
+   "id": "velothi/3b3e08c637d6c3ab",
    "mesh": "ARGVsStrider2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.86,
+    -0.5,
     -21.1,
-    5.93
+    5.32
    ],
    "yaw": 1.6308,
    "scale": 1.0,
@@ -1835,14 +1920,14 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/4de7337804923f83",
-   "mesh": "ARGVsLampCage23",
+   "id": "velothi/9c02e8ef3005e946",
+   "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.12,
+    -0.34,
     -24.46,
-    5.69
+    5.27
    ],
    "yaw": 0.0,
    "scale": 1.0,

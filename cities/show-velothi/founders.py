@@ -4,6 +4,7 @@ import math
 from place import M, Room
 import vs_hall as H
 import vs_mound as D
+import vs_dralas as V
 
 
 def founders(s):
@@ -20,7 +21,7 @@ def founders(s):
         b=i*math.pi/4
         t=radius/math.cos(math.pi/8)-.08
         r.put("AncestorCapital",D.capital,t*math.sin(a),-t*math.cos(a),a+math.pi)
-        r.put("AncestorFrieze",D.cornice,radius*math.sin(b),-radius*math.cos(b),b+math.pi,3.4)
+        r.put("AncestorFrieze",V.frieze,radius*math.sin(b),-radius*math.cos(b),b+math.pi,3.4)
     r.zone("A", (-radius, -radius, 0.), (radius, radius, 6.05))
     r.door("velothi/founders/in", 0., -radius-.48, 0., math.pi, "up the stair to AshWalk",
            "velothi/founders", kind="inside")
@@ -33,12 +34,11 @@ def founders(s):
     # One long support for seven tablets. The two youngest names flank the oldest pair.
     r.put("DralasNames", lambda: M.slab(3., .68, .58, "scallop"), 0., 3.29)
     for i, height in enumerate((.64, .96, .79, 1.21, .79, .96, .64)):
-        r.put(f"DralasTablet{i}", lambda i=i, h=height: M.tablet(.45 if i == 3 else .356, h, .04, 40+i),
+        r.put(f"DralasTablet{i}", lambda i=i, h=height: V.tablet(i,h),
               (i-3)*.424, 3.18, 0., .58)
 
-    r.put("DralasTable", lambda: M.slab(2.76, 1.32, .71), 0., 0.)
+    r.put("DralasTable", V.altar, 0., 0.)
     r.put("CrossingInlay", D.tide_ring, 0., 0.)
-    r.put("TableShip", D.plinth, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
     r.put("DralasFringe", lambda: M.banner(.85, .625, torn=True, frayed=True, gather=True), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
@@ -69,19 +69,22 @@ def founders(s):
     for (i, stone, offset, depth), (person, gifts, why) in zip(cases, bequests):
         a = i*math.pi/4
         c, t = math.cos(a), math.sin(a)
-        x, y = (radius+.48)*t, -(radius+.48)*c
+        x, y = (radius+.184)*t, -(radius+.184)*c
+        r.put("DralasSeat"+person.title(),lambda i=i: V.shrine(i),radius*t,-radius*c,a+math.pi)
         side = 1 if i < 4 else -1
         ux = (radius+depth)*t + side*offset*c
         uy = -(radius+depth)*c + side*offset*t
+        case = stone[-2:] if stone else None
+        r.put("DralasCage"+(case or "Woven"),lambda case=case: V.mount(case),ux,uy,a,.28)
         if stone:
             r.hold(person+"-urn", stone, ux, uy, .28, a, f"the {person}’s ashes in a local stone jar")
         else:
             r.stand(person+"-urn", "woven urn", ux, uy, a,
                     why=f"the {person}’s ashes, tied into a travelling case", z=.28)
-        r.top(person+"-foot", x-side*.49*c, y-side*.49*t, .28, a, (.91, .8, .94),
+        r.top(person+"-foot", x-side*.49*c, y-side*.49*t, .28, a, (.91, .538, .94),
               "beaker|bowl|nightshade" if i%2 else "beaker|ash salts|apple|bowl", "household",
               "the family’s fresh offering beside the funeral beaker", amount="full")
-        r.top(person+"-crown", x, y, 1.46, a, (1.85, .8, .72), gifts, "household", why, amount="full")
+        r.top(person+"-crown", x, y, 1.46, a, (1.86, .538, .53), gifts, "household", why, amount="full")
 
     r.stand("plunder", "dunmer box", -2.98, .69, -math.pi/2, "container",
             "the chief has slipped the black ring into his pouch and shut the box on the beakers",

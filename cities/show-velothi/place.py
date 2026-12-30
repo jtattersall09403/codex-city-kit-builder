@@ -142,7 +142,11 @@ class Room(Bench):
 
     def top(self, i, x, y, z, a, size, items=None, kind="household", why="", owner=None, amount="some"):
         """A built top, and what lies on it. a: a thing on it looks to its own +y turned by a."""
-        self.res.append(dict(id=i, role="top", top=0., position=[*r3((x, y, z)), wrap(a)], extent=r3(size), built=True))
+        # The support is the board itself. Clearance belongs above it.
+        width, depth, head = size
+        thickness = .02 if z <= .02 else min(.12, z)
+        self.res.append(dict(id=i, role="top", position=[*r3((x, y, z-thickness)), wrap(a)],
+                             extent=r3((width, depth, thickness)), head=round(head, 3), built=True))
         if items:
             self.goods(i+"-goods", kind, why, items, owner, amount, on=i)
 
@@ -195,7 +199,8 @@ class Room(Bench):
             for side, k in zip((-1, 1), s):
                 for n, h, width, depth, tall in H.shelf_tops(k, H.bay_variant(i, seed), side):
                     p = Q @ np.array([side*(w/2+.46), (i+.5)*H.BAY, 0.])+[x, y, z+h]
-                    self.res.append(dict(id=f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", role="top", top=0., position=[*r3(p), wrap(a+(-math.pi/2 if side < 0 else math.pi/2))], extent=[width, depth, tall], built=True))
+                    self.top(f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", *p,
+                             a+(-math.pi/2 if side < 0 else math.pi/2), (width, depth, tall))
         n = len(bays.split())*H.BAY
         C = np.array([Q @ np.array([sx*w/2, v, 0.]) for sx in (-1, 1) for v in (0, n)])+[x, y, z]
         self.zone(zone or name, C.min(0), [*C.max(0)[:2], z+3.])

@@ -118,86 +118,86 @@
   {
    "id": "west-cup",
    "role": "top",
-   "top": 0.0,
    "position": [
     -0.91,
     0.0,
-    0.71,
+    0.59,
     -3.1416
    ],
    "extent": [
     0.82,
     1.14,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
    "id": "east-cup",
    "role": "top",
-   "top": 0.0,
    "position": [
     0.91,
     0.0,
-    0.71,
+    0.59,
     -3.1416
    ],
    "extent": [
     0.82,
     1.14,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
    "id": "passage",
    "role": "top",
-   "top": 0.0,
    "position": [
     0.0,
     0.02,
-    0.71,
+    0.59,
     -3.1416
    ],
    "extent": [
     0.98,
     1.14,
-    0.65
+    0.12
    ],
+   "head": 0.65,
    "built": true
   },
   {
    "id": "shipwright-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    2.821,
-    -3.514,
-    0.28,
+    2.612,
+    -3.305,
+    0.16,
     0.7854
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "shipwright-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    3.168,
-    -3.168,
-    1.46,
+    2.959,
+    -2.959,
+    1.34,
     0.7854
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
@@ -219,69 +219,69 @@
   {
    "id": "pilot-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    4.48,
+    4.184,
     -0.49,
-    0.28,
+    0.16,
     1.5708
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "pilot-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    4.48,
+    4.184,
     -0.0,
-    1.46,
+    1.34,
     1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
    "id": "scribe-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    3.514,
-    2.821,
-    0.28,
+    3.305,
+    2.612,
+    0.16,
     2.3562
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "scribe-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    3.168,
-    3.168,
-    1.46,
+    2.959,
+    2.959,
+    1.34,
     2.3562
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
@@ -303,103 +303,103 @@
   {
    "id": "guard-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -3.514,
-    2.821,
-    0.28,
+    -3.305,
+    2.612,
+    0.16,
     -2.3562
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "guard-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -3.168,
-    3.168,
-    1.46,
+    -2.959,
+    2.959,
+    1.34,
     -2.3562
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
    "id": "healer-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -4.48,
+    -4.184,
     -0.49,
-    0.28,
+    0.16,
     -1.5708
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "healer-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -4.48,
+    -4.184,
     0.0,
-    1.46,
+    1.34,
     -1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
    "id": "child-foot",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -2.821,
-    -3.514,
-    0.28,
+    -2.612,
+    -3.305,
+    0.16,
     -0.7854
    ],
    "extent": [
     0.91,
-    0.8,
-    0.94
+    0.538,
+    0.12
    ],
+   "head": 0.94,
    "built": true
   },
   {
    "id": "child-crown",
    "role": "top",
-   "top": 0.0,
    "position": [
-    -3.168,
-    -3.168,
-    1.46,
+    -2.959,
+    -2.959,
+    1.34,
     -0.7854
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.12
    ],
+   "head": 0.53,
    "built": true
   },
   {
@@ -1031,20 +1031,6 @@
    "section": "velothi/Founders"
   },
   {
-   "id": "velothi/7539588a1b28daab",
-   "mesh": "ARGVsTableShip",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "velothi/Founders"
-  },
-  {
    "id": "velothi/6d7dfe3724acf420",
    "mesh": "ARGVsDralasFringe",
    "type": "STAT",
@@ -1055,6 +1041,174 @@
     0.61
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/3ce24b7ee1949541",
+   "mesh": "ARGVsDralasSeatShipwright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/babe4e5f90a98270",
+   "mesh": "ARGVsDralasCage49",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.352,
+    -2.814,
+    0.28
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ce3a437ca1c3b4a6",
+   "mesh": "ARGVsDralasSeatPilot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.0,
+    -0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/55c89f8e0bd91645",
+   "mesh": "ARGVsDralasCageWoven",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.55,
+    0.51,
+    0.28
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/5adaf66dbf9d20d3",
+   "mesh": "ARGVsDralasSeatScribe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": -0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/4499e2e84bb08d74",
+   "mesh": "ARGVsDralasCage48",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.821,
+    3.274,
+    0.28
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/582f67a74403bb52",
+   "mesh": "ARGVsDralasSeatGuard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    2.828,
+    0.0
+   ],
+   "yaw": 0.7854,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/0c2233cc55640797",
+   "mesh": "ARGVsDralasCageWoven",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.729,
+    3.507,
+    0.28
+   ],
+   "yaw": -2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cfff5ebe5a1b2294",
+   "mesh": "ARGVsDralasSeatHealer",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/8d12d96a30b13916",
+   "mesh": "ARGVsDralasCage49",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.58,
+    0.46,
+    0.28
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/516e06e7aae62abf",
+   "mesh": "ARGVsDralasSeatChild",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.828,
+    -2.828,
+    0.0
+   ],
+   "yaw": 2.35619,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/ae490031b3c44f53",
+   "mesh": "ARGVsDralasCage48",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.373,
+    -2.878,
+    0.28
+   ],
+   "yaw": -0.7854,
    "scale": 1.0,
    "section": "velothi/Founders"
   }

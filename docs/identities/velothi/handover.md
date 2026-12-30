@@ -38,7 +38,7 @@ python cities/show-velothi/thresholds.py street sea ash farm silk
 python cities/show-velothi/build.py street sea ash farm silk --clean
 python cities/show-velothi/requirements.py
 python cities/show-velothi/sets.py
-python cities/show-velothi/loose.py
+python cities/show-velothi/check_goods.py
 python cities/show-velothi/loft_walk.py
 python cities/show-velothi/court_walk.py
 python cities/show-velothi/pit_walk.py

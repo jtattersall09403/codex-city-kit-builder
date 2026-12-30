@@ -1,7 +1,7 @@
 """Bala Karag. Scoured tower footings and the fishermen's broken approach."""
 import math
 import numpy as np
-from vs_stock import Mesh, WALL, FLOOR, TRIM, ROPE, block, rand, tube, curve
+from vs_stock import PLANK, BRZ, craft, Mesh, WALL, FLOOR, TRIM, ROPE, block, rand, tube, curve
 
 
 def batter(w, level, seed):
@@ -63,12 +63,66 @@ def net(w=2.56,h=1.44):
     for side in (-1,1):
         block(m,(side*w/2,0,-.48),(.31,.27,h+.71),R,solid=True)
     def sag(u,v):
-        z=h*(1-.79*v)-.45*(1-u*u)
-        return np.stack([w*u*.5,-.19-.34*v*v+.063*np.cos(u*12+v),z],1)
+        z=h*(1-.73*v)-.345*(1-u*u)
+        return np.stack([w*u*.5,-.119-(1-u*u)*(.12+.34*v*v-.063*np.cos(u*12+v)),z],1)
     for u in np.linspace(-1,1,17):
         v=np.linspace(0,1,9)
         tube(m,ROPE.mat,sag(u+v*0,v),.012,4)
     for v in np.linspace(0,1,9):
         u=np.linspace(-1,1,17)
         tube(m,ROPE.mat,sag(u,v+u*0),.029 if v in (0,1) else .012,4)
+    # Cork floats along the headrope and heavy bronze rings below.
+    for x,y,z in sag(np.linspace(-.875,.875,8),np.zeros(8)):
+        m.lathe(PLANK,(x,y,z),[(.018,-.084),(.058,-.05),(.069,.032),(.041,.081),(.009,.095)],7,col=.93)
+    for x,y,z in sag(np.linspace(-.96,.96,5),np.ones(5)):
+        a=np.linspace(0,math.tau,13)
+        tube(m,BRZ.mat,np.c_[x+.056*np.cos(a),y+0*a,z-.044+.056*np.sin(a)],.012,5)
+    for sign in (-1,1):
+        craft.lashing(m,(sign*w/2,0,h),(0.,0.,1.),.33,.285,4,.019,ROPE)
+    return m
+
+
+def hawser():
+    """A wet fowling line flaked down on the paving, tied off at the net."""
+    m=Mesh()
+    a=np.linspace(0,14*math.pi,169)
+    r=.105+.0069*a
+    turns=np.stack([r*np.cos(a),.86*r*np.sin(a)+.021*np.cos(3*a),
+                    .022+.003*np.cos(5*a)],1)
+    lead=curve([turns[-1],(.39,.15,.026),(.22,.26,.048),
+                (-.17,.19,.055),(-.54,.32,.029),(-.71,.37,.11)],6)
+    tube(m,ROPE.mat,np.vstack([turns,lead[1:]]),.021,7,.82,cap=True)
+    return m
+
+
+def wrack(seed=61):
+    """Pale clumps fixed to the pier stones, orange above the tide mark."""
+    from vs_tide import bloom, crust
+    from vs_stock import ASH
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    # A detached end of the outer row of quay piers. Its crawl of weed
+    # follows each joint around the corner, submerged at one shoulder.
+    for j in range(5):
+        base=-1.1+j*.41
+        block(m,(0.,0.,base),(.92,.92,.416),rand(seed+j),mat=WALL,tilt=0.)
+    for j in range(4):
+        a=math.pi/2*j
+        n=np.array([math.cos(a),math.sin(a),0])
+        t=np.cross([0.,0.,1.],n)
+        u=np.linspace(-.438,.438,31)
+        z=.29+.084*np.sin(7*u+j)+.052*np.sin(21*u+seed)+rng.uniform(-.035,.035,len(u))
+        line=.46*n+u[:,None]*t+z[:,None]*[0.,0.,1.]
+        crust(m,line,n,rand(seed+23+j),.26,True)
+        bloom(m,line[::5],n,seed+j,.083)
+        for k in rng.choice(len(u),6,replace=False):
+            root=line[k]+[0.,0.,.36]
+            angle=np.linspace(0.,math.tau,10)
+            edge=(np.sin(angle)[:,None]*[0.,0.,1.]+np.cos(angle)[:,None]*t)
+            radius=rng.uniform(.018,.072)*rng.uniform(.75,1.25,(10,1))
+            radius[-1]=radius[0]
+            p=np.stack([root+radius*edge-n*.024,root+radius*edge*.81+n*.021,
+                        root+radius*edge*.16+n*.027])
+            m.grid(ASH,p,np.stack([p@t,p[...,2]],2),
+                   np.broadcast_to(np.array([[.52,.29,.09],[1.32,.78,.17],[.87,.41,.08]])[:,None,:],p.shape))
     return m

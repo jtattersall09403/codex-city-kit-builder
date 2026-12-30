@@ -61,7 +61,7 @@ SPACES = {
                                                      "carrier ties", "f-south"], (2, 6)),
         "packing": group("Wipe the bronze at one cabinet and nail the boxes at another. Seat the workers out of the aisle.",
                          ["h-tableA h-tableA-top h-out1", "h-tableB h-tableB-top h-out3"],
-                         ["h-stackA", "h-boxA", "h-boxB2", "h-sackA", "h-crateC", "h-out0", "h-out2"], (3, 7)),
+                         ["h-stackA", "h-boxA", "h-boxB2", "h-sackA", "h-crateC", "h-out0 wrapping-goods h-wadding h-bedding h-binding", "h-out2"], (3, 7)),
         "armour": group("Lay a helm and its smaller piece side by side on a low board, ready for wrapping.",
                         [], ["rack-0-0 rack-0-1", "rack-1-0 rack-1-1"], (1, 2)),
         "mender": group("Give the good hide the low ledge. Put scrap above it and tools on the shelf within reach.",
@@ -130,7 +130,7 @@ SPACES = {
         "digging": group("Leave one burial half cleared. Lay the pick flat on the dry landing, clear of the descent.",
                          ["opened-goods pick"], ["pail", "tools"], (1, 2)),
         "packing": group("Lock the first sale away from the damp. Keep the new beakers wrapped for the journey to Archon.",
-                         ["robbery bag"], ["leather", "drink"], (0, 2)),
+                         ["robbery bag haul-goods wrap-goods"], ["leather", "drink"], (0, 2)),
         "tideline": group("Give each family a beaker on both ledges. A sealed lower grave takes gifts only above its lid.",
                           [], ["g-street-4w-low g-street-4w-high", "g-street-4e-low g-street-4e-high",
                                "g-street-5w-high"], (1, 3)),
@@ -221,6 +221,8 @@ def collect(name, folder, palette, groups, pieces, items):
                 row["board"] = put["board"]
             if row["on"] in reserves:
                 row["extent"] = reserves[row["on"]]["extent"]
+                if "head" in reserves[row["on"]]:
+                    row["head"] = reserves[row["on"]]["head"]
         else:
             row["wall"] = next(k for k in ("hung", "against") if k in put)
             row["side"] = put[row["wall"]]

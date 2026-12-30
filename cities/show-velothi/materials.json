@@ -52,5 +52,16 @@
   "tried": "cloth.cloth's hide row: one beast's outline with a dark spine, no seams and no light sheet",
   "since": "2026-12-30",
   "then": "a library hide painter"
+ },
+ "strips": {
+  "cities/show-velothi/sets.py": {
+   "boards": "The board field is the shelf number in a furnishing record, with no geometry."
+  },
+  "kits/velothi-stone/vs_green.py": {
+   "thatch": "Folded blades of hanging leaves and individual locks of moss from the fibre comb."
+  },
+  "kits/velothi-stone/vs_made.py": {
+   "boards": "Curved vat staves, flared and stained inside at the jelly line."
+  }
  }
 }

@@ -133,137 +133,137 @@
   {
    "id": "keeper-2",
    "role": "top",
-   "top": 0.0,
    "position": [
     4.639,
     -4.639,
-    6.898,
+    6.778,
     0.7854
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-5",
    "role": "top",
-   "top": 0.0,
    "position": [
     6.061,
     2.51,
-    5.67,
+    5.55,
     1.9635
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-7",
    "role": "top",
-   "top": 0.0,
    "position": [
     2.51,
     6.061,
-    5.67,
+    5.55,
     2.7489
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-9",
    "role": "top",
-   "top": 0.0,
    "position": [
     -2.51,
     6.061,
-    5.67,
+    5.55,
     -2.7489
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-11",
    "role": "top",
-   "top": 0.0,
    "position": [
     -6.061,
     2.51,
-    5.67,
+    5.55,
     -1.9635
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-13",
    "role": "top",
-   "top": 0.0,
    "position": [
     -6.061,
     -2.51,
-    5.67,
+    5.55,
     -1.1781
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "keeper-15",
    "role": "top",
-   "top": 0.0,
    "position": [
     -2.51,
     -6.061,
-    7.48,
+    7.36,
     -0.3927
    ],
    "extent": [
     1.04,
     0.7,
-    0.58
+    0.12
    ],
+   "head": 0.58,
    "built": true
   },
   {
    "id": "vow",
    "role": "top",
-   "top": 0.0,
    "position": [
     -0.23,
     4.42,
-    0.98,
+    0.86,
     -3.1416
    ],
    "extent": [
     1.93,
     0.74,
-    0.78
+    0.12
    ],
+   "head": 0.78,
    "built": true
   },
   {

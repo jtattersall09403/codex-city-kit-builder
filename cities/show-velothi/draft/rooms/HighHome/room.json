@@ -152,69 +152,69 @@
   {
    "id": "urns-low",
    "role": "top",
-   "top": 0.0,
    "position": [
     -3.38,
     0.94,
-    0.28,
+    0.16,
     -1.5708
    ],
    "extent": [
     0.96,
     0.8,
-    1.0
+    0.12
    ],
+   "head": 1.0,
    "built": true
   },
   {
    "id": "urns-high",
    "role": "top",
-   "top": 0.0,
    "position": [
     -3.38,
     1.45,
-    1.46,
+    1.34,
     -1.5708
    ],
    "extent": [
     1.85,
     0.8,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
    "id": "low-low",
    "role": "top",
-   "top": 0.0,
    "position": [
     -3.38,
     -1.45,
-    0.28,
+    0.16,
     -1.5708
    ],
    "extent": [
     2.0,
     0.8,
-    1.0
+    0.12
    ],
+   "head": 1.0,
    "built": true
   },
   {
    "id": "low-high",
    "role": "top",
-   "top": 0.0,
    "position": [
     -3.38,
     -1.45,
-    1.46,
+    1.34,
     -1.5708
    ],
    "extent": [
     1.85,
     0.8,
-    0.72
+    0.12
    ],
+   "head": 0.72,
    "built": true
   },
   {
@@ -536,7 +536,12 @@
     2.61
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15",
+   "fixture": "ARGVsDriverLamp",
+   "light_at": [
+    0.63,
+    -0.74,
+    2.3
+   ],
    "colour": [
     1.0,
     0.53,
@@ -691,8 +696,8 @@
    "section": "velothi/HighHome"
   },
   {
-   "id": "velothi/33e745bfbcc53ea2",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/0ea8195fba3d3658",
+   "mesh": "ARGVsDriverLamp",
    "type": "STAT",
    "slot": null,
    "position": [

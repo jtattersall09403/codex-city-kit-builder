@@ -34,6 +34,19 @@ def towers():
     s.many(*q, -10.6, -8.6, 0., Z0)
     q = high("E", 6.4, ["AAAA", "ASAS", "SASA", "AWAW", "SASA", "WWWW"], "dome", seed=4, over=4.6, hook=.83)
     s.many(*q, -10.8, 17.5, 0., Z0)
+    # Water running off the returns leaves long locks at the lower
+    # corners. Get the rooting depth from the course below each joint.
+    for i,(cx,cy,w,storey,side,along,drop) in enumerate([
+            (-10.6,-8.6,6.4,1,0,.67,2.28),(-10.6,-8.6,6.4,2,1,-.71,2.61),
+            (-10.6,-8.6,6.4,3,0,-.62,1.19),(-11,4,8.,2,1,-.74,2.31),
+            (11,-3.2,8.,1,0,-.69,1.92),(11,-3.2,8.,2,3,.64,2.19),
+            (12,11,9.6,1,3,.56,1.52),(12,11,9.6,3,3,-.47,1.47)]):
+        a=side*P2
+        d=(w-storey*T.STEP)/2
+        x=cx+along*d*math.cos(a)+(d+.085)*math.sin(a)
+        y=cy+along*d*math.sin(a)-(d+.085)*math.cos(a)
+        s.put(f"TowerDrip{i}",lambda i=i,drop=drop:G.fringe(1.14+.26*(i%3),drop,seed=392+i),
+              x,y,a,Z0+storey*T.H-.056)
     s.put("Chimney30", lambda: T.chimney(3.2, .9), -12.6, 5.6, 0., Z0+20.)
 
 
@@ -82,7 +95,7 @@ def street():
     for i,(x,y,a,h) in enumerate([(-12.,-11.23,0,15.81),(-7.25,6.13,P2,11.94),
                                   (7.36,8.65,-P2,11.94),(10.66,-6.97,0,7.87)]):
         s.put("HighFringe"+str(i), lambda i=i: G.fringe(1.32,1.25+.26*i,seed=36+i),x,y,a,Z0+h)
-    s.put("BannerRed", lambda: M.banner(.76, 6.8, torn=True, frayed=True), -11+3.68, 4+2.38, P2, Z0+10.9)
+    s.put("BannerRed", lambda: R.pennon(.76,6.8,6), -11+3.68, 4+2.38, P2, Z0+10.9)
     s.put("BannerRed", None, 12-4.48, 11-2.38, -P2, Z0+10.9)
     s.put("BannerDark", lambda: M.banner(1.2, 1., "dark"), -10.6+3.05, -6.7, P2, Z0+7.4)
     # The high owner's colours survive on the sheltered faces.
@@ -90,8 +103,8 @@ def street():
                                       (10., -7.14, 0, 6.6), (13.6, 6.85, 0, 18.7),
                                       (-8.25, 16.5, P2, 18.7)]):
         s.put("PennonLong" if i != 2 else "PennonShort",
-              (lambda: M.banner(.68, 9.4, torn=True, frayed=True)) if i != 2 else
-              (lambda: M.banner(.83, 4.7, torn=True, frayed=True)), x, y, a, Z0+h)
+              (lambda: R.pennon(.86,9.4,3)) if i != 2 else
+              (lambda: R.pennon(.83,4.7,5)), x, y, a, Z0+h)
     # Silt holds reeds in the joints along the street edges.
     rng = S.np.random.default_rng(94)
     s.plants = []
@@ -191,7 +204,8 @@ def high_home():
     r.day("driver-south", -w/4, -a+.15, 1.9, reach=1.99, strength=1.7)
     for side in (-1, 1):
         r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9, reach=1.79 if side==1 else 4., strength=1.55 if side==1 else 1.)
-    r.lamp("home-lamp", "cage", .63, -.74, 3.93, 0., 1.5)
+    r.put("DriverLamp", D.driver_lamp, .63, -.74, 0., 3.93)
+    r.fire("home-lamp", "lantern", (.63, -.74, 2.61), None, "DriverLamp", light_at=[.63, -.74, 2.30], colour=[1.,.53,.38])
     # above: where they slept
     r.stand("bed", "dunmer bed", 1.75, -1.35, 0., "bed", "the driver's own bed, new blankets", z=4., head="left", must=True, user="the archer")
     r.rank(-a, -a+.45, P2, -P2, [("chest", "fine chest", "the driver's: a coat of shell plates, a purse; the key is on a nail behind it", dict(contents="household", lock=1)), ("shelf", "dunmer short shelf", "hers: thread, a doll and little boxes")], z=4.)
@@ -241,10 +255,14 @@ def harness_hall():
         for side in (-1,1):
             r.put(f"DriverPier{i%3}", lambda i=i: D.chipped_pier(i%3),
                   x+side*3.53, y0-3*i, side*P2)
-    for i, v in enumerate((4.6, 10.4, 16.4)):               # the riding hollows, hung down the middle
-        r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 4.21)[i], seed=i)), x+(.25, -.25, .94)[i], y0-v, P2+(.12, -.2, .06)[i], 5.93)
+    # Hang the last hollow from the lower spring on the east side, leaving
+    # the captain's crescent clear from the packing side of the aisle.
+    for i, v in enumerate((4.6, 10.4, 16.4)):
+        r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 3.60)[i], seed=i)), x+(.25, .33, 1.30)[i], y0-v, P2+(.12, -.2, .06)[i], (5.93, 5.93, 5.32)[i])
     for i, v in enumerate((1.7, 7.5, 13.4, 19.76)):
-        r.lamp(f"hall-{i+1}", "cage", x+(-1.5,1.5,-1.5,.68)[i], y0-v, 5.69 if i == 3 else 5.27, 0., 2.3 if i == 3 else 1.9)
+        r.lamp(f"hall-{i+1}", "cage", x+(-1.5,1.5,-1.5,1.46)[i], y0-v, 5.27, 0., 1.9)
+        wick = r.fires[-1]["at"]
+        r.fires[-1]["light_at"] = [*wick[:2], round(wick[2]-.31, 3)]
     r.day("captain-south", -w/4, -a+.15, 5.9)
     r.lamp("captain", "cage", .6, -.9, 7.93, 0., 1.5)
     r.lamp("foot", "cage", 1.4, -1.0, 3.93, 0., 1.4)
@@ -285,8 +303,12 @@ def harness_hall():
     side(-1, bay(3), [("h-urnC", "dunmer urn", "harness grease, gone to stone"), ("h-jarC", "tall jar", "wax"), ("h-crateC", "crate", "open")])
     side(-1, bay(4), [("h-stackC", "stack of small casks", "sujamma for eight men"), ("h-barrelC", "store barrel", "water", dict(role="container", contents="stock", lock=0))])
     side(-1, bay(5), [("h-basketC", "ashlander basket", "rings, sorted by size"), ("h-urnB", "ashlander urn", "it held feed for the beasts")])
-    for i, (u, v, t) in enumerate(((1.9, 6.6, 2.2), (-1.9, 7.6, -2.0), (1.9, 12.4, 1.2), (-1.8, 13.8, .4), (2.0, 18.4, 2.8))):       # what stands out on the floor, beside the shells
+    for i, (u, v, t) in enumerate(((2.21, 6.6, 2.2), (-1.9, 7.6, -2.0), (1.9, 12.4, 1.2), (-1.8, 13.8, .4), (2.0, 18.4, 2.8))):       # what stands out on the floor, beside the shells
         r.stand(f"h-out{i}", ("crate", "dunmer bench", "small crate", "stool", "stack of small casks")[i], *at(u, v), t, ("store", "seat", "store", "seat", "store")[i], ("half packed", "dragged out to sit on", "lids", "for whoever wipes", "empty, most of them")[i])
+    r.stand("h-wadding", "tied sack", *at(2.56, 7.22), .23, why="wool for padding the half-packed case")
+    r.stand("h-bedding", "tied sack", *at(2.12, 7.65), -.72, why="a porter's bedding tied up for the journey")
+    r.stand("h-binding", "rope coil", *at(2.59, 7.96), .32, why="line to lash the lid down")
+    r.top("wrapping", *at(2.26, 5.74), .012, .29, (.86, .67, .62), "netch leather|chitin plate|leather strips", "tools", "a replacement plate, straps and hide beside the open case", "the packers", "full")
     r.goods("h-shelfB-top", "tools", "a hammer, tongs and a chisel, and netch leather cut in strips", "hammer|tong|chisel|netch leather", on="h-shelfB", amount="some")
     r.goods("h-tableA-top", "tools", "a hammer, nails and a cup", "hammer|nail|beaker", on="h-tableA", amount="some")
     r.goods("h-tableB-top", "for sale", "a cloth, wax and a beaker", "napkin|wax|beaker", on="h-tableB", amount="few")
@@ -335,7 +357,7 @@ def harness_hall():
     r.free("foot-way", "from the stair to the hall", "zone:foot")
     r.free("up-way", "from the door to the stair", "zone:up")
     r.free("crypt-way", "round the captain", "zone:crypt")
-    r.views = {"down the hall": ((x-2.45, y0-.65, 1.68), (x-.55, y0-10.5, 1.85), 16),
+    r.views = {"down the hall": ((x-2.45, y0-.65, 1.68), (x-1.52, y0-10.5, 2.03), 16),
                "the captain's crypt": ((x+.45, yc+2.7, 1.68), (x-.25, yc-.5, 1.05), 16)}
 
 

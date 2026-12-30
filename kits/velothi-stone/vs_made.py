@@ -453,6 +453,37 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
             for side in (-1, 1):
                 a = (p[0],side*abs(p[1])*.89,p[2]-.053)
                 craft.member(m, a, (p[0], side*abs(p[1])*1.04, a[2]), .24, .06, BRZ, "strap", arris=0.)
+    if seats and L<2.2:
+        # The short pack saddle has doubled girths; the heavier passenger
+        # shells keep their single webbing and exposed rivets.
+        for i in (3,7):
+            for j,side in ((0,-1),(-1,1)):
+                a=G[i,j]
+                out=np.array([0,side,0])
+                belt=a+out*.10-Z*.235
+                craft.bent(m,[a+out*.026,a+out*.092-Z*.126,belt,
+                             a+out*.139-Z*.431,a+out*.118-Z*.58],
+                           .124,.034,DARK,"board2",up=out,taper=.72,col=1.39)
+                for height in (-.074,.074):
+                    b=belt+Z*height+out*.029
+                    craft.member(m,b-[.095,0,0],b+[.095,0,0],.034,.03,BRZ,"plate",arris=.006,col=1.34)
+                for dx in (-.078,.078):
+                    b=belt+[dx,0,0]+out*.03
+                    craft.member(m,b-Z*.081,b+Z*.081,.035,.034,BRZ,"bar",arris=.005)
+                craft.member(m,belt-Z*.079+out*.035,belt+Z*.021+out*.042,.02,.022,BRZ,"bar",arris=0.)
+                craft.pin(m,belt-Z*.15,belt-Z*.15+out*.068,.014,BRZ,"plate",heads=(False,True))
+        # Flutes radiate from the top edge of the end plate. The ribs
+        # broaden where they meet the caps on the sawn shell.
+        for i,side in ((0,-1),(-1,1)):
+            axial=np.array([side,0,0])
+            root=(G[i,0]+G[i,-1])*.5-Z*.013
+            for k in range(1,12):
+                edge=G[i,k]
+                p=root+(edge-root)*np.array([.10,.49,.82,1])[:,None]
+                p=p+axial*np.array([.016,.032,.026,.011])[:,None]
+                tube(m,METAL,p,[.009,.021,.026,.008],6,1.42)
+            craft.turned(m,root,axial,[(0,.087),(.03,.092),(.046,.073),
+                         (.049,.056),(.075,.045),(.083,.018)],BRZ,"plate",12,col=1.31)
     m.hull([at(u, v) for u in (.0, .5, 1.) for v in (.0, math.pi*.25, math.pi*.5, math.pi*.75, math.pi)])
     return m
 
@@ -531,7 +562,24 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False, ga
         fold = np.sin(19*u+2.1*t) + .35*np.sin(32*u-3*t)
         x = w*((u-.5)*(1+.15*t)+.11*t*np.sin(t*5))
         y = -.18-.08*drop-min(.075, .075*w)*fold*np.minimum(1, 4*t)
-        if gather:
+        if gather and h<w:
+            # Closely spaced nails hold the short valance flat at the lip.
+            # Let the warps separate for the last handspan below the band.
+            along = np.linspace(0,1,15)[:,None]
+            t = along*(.92+.035*np.sin(u*15)+.024*np.sin(3*u))
+            t = t+.06*np.maximum(0,along-.9)*10*np.cos(151*u)**4
+            drop = h*t
+            x = w*(u-.5)*(.99+.035*t)
+            fold = np.sin(31*u+.39*t)+.64*np.sin(57*u-1.5*t)
+            y = -.18-.094*t-.022*fold*(.32+t)
+            for a in (-.42,-.21,0,.21,.42):
+                craft.turned(m,(a*w,-.159,-.033),(0,-1,0),
+                             [(0,.022),(.046,.026),(.06,.011)],BRZ,"plate",7)
+            for j in range(0,x.shape[1],2):
+                p=np.array([x[-1,j],y[-1,j],-drop[-1,j]])
+                tube(m,CLOTH,[p,p+[.008,-.007,-.032],p+[.002,-.008,-.057+.014*np.sin(j)]],
+                     [.005,.007,.003],4,(1.24,.46,.26))
+        elif gather:
             x*=.2+.88*np.minimum(t*2,1)
             y-=.126*fold*(.45+.55*t)
             drop+=.21*np.abs(2*u-1)*(1-t)

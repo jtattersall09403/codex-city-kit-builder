@@ -32,7 +32,7 @@ def silt(length):
     p = np.stack((u,v,h),2)
     m.grid(ASH,p,p[:,:,:2]/2.5,brown*.88,True)
     # Flat plates of dried mud: sink one edge and leave the other curling up.
-    q = 1350
+    q = 1080
     v = rng.uniform(.68,length-.68,q)
     side = rng.choice([-1,1],q)
     u = np.where(side>0,bank(v,1),bank(v,-1))+side*rng.exponential(.106,q)
@@ -46,6 +46,9 @@ def silt(length):
     col = np.repeat(rng.uniform(.76,1.23,(q,1))*brown,15,0)
     m.tris(ASH,p,p[:,:2]/2.5,col)
     # Hairline splits collect darker dust in two lines where carts ran.
+    # A lip of brittle fragments along the splits. One end of each flake
+    # is still in the road and the opposite side curls above the crevice.
+    spall=[]
     for i in range(68):
         y0=rng.uniform(1.,length-1.)
         x0=track(y0)+rng.choice((-1,1))*rng.uniform(.23,.83)
@@ -60,9 +63,23 @@ def silt(length):
             shift=d[:,None]*np.c_[np.cos(a),-np.sin(a),0*t]
             cut=np.stack([points-shift,points,points+shift],1)
             m.grid(ASH,cut,cut[...,:2]/2.5,np.broadcast_to(
-                np.array([.69,.21,.63])[None,:,None]*brown,cut.shape),False,back=True)
+                np.array([.69,.21,.63])[None,:,None]*brown,cut.shape),False)
             return xy
-        v=vein(x0,y0,angle,.43,.013,11)
+        v=vein(x0,y0,angle,.49,.016,11)
+        for j in range(1,9):
+            along=v[j+1]-v[j]
+            cross=along[::-1]*[1.,-1.]*rng.choice([-1,1])*rng.uniform(.48,1.15)
+            x=v[j]+.09*cross
+            spall.append([x,x+.8*along,x+.78*along+cross,x+cross*.68])
         for sign,j in ((-1,4),(1,7)):
-            vein(*v[j],angle+sign*1.18,.147,.008,5)
+            vein(*v[j],angle+sign*1.18,.19,.009,5)
+    plates=np.array(spall)
+    # Keep the two banks facing up, with the high edge next to the cut.
+    z=ground(*np.moveaxis(plates,2,0))+[.011,.014,-.002,-.004]
+    plates=np.concatenate([plates,z[...,None]],2)
+    t=plates[:,[0,1,2,0,2,3]].reshape(-1,3,3)
+    turn=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])[:,2]<0
+    t[turn]=t[turn,::-1]
+    c=rng.uniform(.69,1.37,(len(t),1,1))*brown
+    m.tris(ASH,t,t[...,:2]/2.5,np.broadcast_to(c,t.shape))
     return m

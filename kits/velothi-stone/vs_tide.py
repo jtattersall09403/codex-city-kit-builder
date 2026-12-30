@@ -36,7 +36,7 @@ def bloom(m, paths, out, seed, depth=.048):
     for j,(base,n) in enumerate(zip(paths,D)):
         if rng.random()<.29:
             continue
-        tangent=np.cross(n,Z)
+        tangent=np.cross(Z,n)
         age=rng.uniform(.16,1.24)
         for k in range(3):
             r=depth*age*(1.-.31*k)
@@ -49,7 +49,7 @@ def bloom(m, paths, out, seed, depth=.048):
             q=np.array([[edge[i-1],edge[i],rim[i],rim[i-1]] for i in range(7)])
             p=np.concatenate([q[:,[0,1,2]],q[:,[0,2,3]],np.array([[rim[i-1],rim[i],centre] for i in range(7)])])
             colour=rng.uniform(.72,1.32)*np.array([.96,1.09,.82])
-            m.tris(ASH,p,p[...,[0,2]]*.44,colour)
+            m.tris(ASH,p,np.stack([p@tangent,p[...,2]],2)*.84,colour)
 
 
 def coping(m, mid, r, lip, R, count=24):
@@ -64,40 +64,51 @@ def coping(m, mid, r, lip, R, count=24):
         A = np.stack([mid+D*(r+x)+Z*y for x,y in section],1)
         uv = np.stack(np.broadcast_arrays((a/math.pi)[:,None],np.arange(len(section))*.036),2)
         m.grid(WALL,A,uv,.49 if dz<.4 else .68,smooth=False)
+    # An irregular salt rim along the sheltered return, below the overflow.
+    rim=mid+D*(r-.128)+Z*(lip*.673+.019)
+    crust(m,rim,-D,R,.064)
+    bloom(m,rim[::2],-D[::2],419,.036)
     # The inner face steps in twice above the water-dark shaft.
     for i in range(count):
-        angles = (i+np.linspace(.003,.997,11))*math.tau/count
+        angles = (i+np.linspace(.0004,.9996,11))*math.tau/count
         d = np.c_[np.cos(angles),np.sin(angles),np.zeros(len(angles))]
         slump = np.clip(.54+.65*d[:,1],0,1)
-        peak = (.819+.18*slump+R.uniform(-.025,.015))*lip
-        top = peak-np.abs(np.linspace(-1,1,11))**1.52*(.052+.051*slump)
-        dr = R.uniform(-.008,.012)
+        peak = (.842+.154*slump+R.uniform(-.025,.015))*lip
+        top = peak-np.abs(np.linspace(-1,1,11))**2.23*(.034+.039*slump)
+        dr = R.uniform(-.003,.004)
         section = [(-.012,top*0-.04),(-.012,top-.067),(.008,top-.024),
                    (.046,top),(.205,top-.008),(.225,top-.031),(.251,top-.067),(.269,top*0+.48),(.27,top*0-.04)]
         P = np.stack([mid+d*(r+x+dr)+Z*y[:,None] for x,y in section],1)
         for k in (1,2,3,4,5,6,7):
             for l in range(1,len(P)-1):
-                chip = R.uniform(.002,.009) if R.random()>.14 else R.uniform(.012,.029)
+                chip = R.uniform(.002,.009) if R.random()>.083 else R.uniform(.012,.029)
                 P[l,k] += chip*(d[l]*(3-k)*.27-Z*.69)
         u = angles*r/2
         v = np.cumsum(np.linalg.norm(np.diff(P[5],axis=0),axis=1))/2
         uv = np.stack(np.broadcast_arrays(u[:,None],np.r_[0,v]+R.random()),2)
         tone = np.array([.54,.91,1.07,1.22,1.18,1.12,.99,.85,.37])[None,:,None]*np.ones((11,1,3))
         tone *= R.uniform(.78,1.08)
-        m.grid(FLOOR,P,uv,tone)
+        uv[...,1] = np.cumsum(np.linalg.norm(np.diff(P,axis=1,prepend=P[:,:1]),axis=2),axis=1)*.72+R.random()
+        m.grid(FLOOR,P,uv,tone*1.43,smooth=False)
         # At zero azimuth the starting end faces -y.
         m.poly(WALL,P[0,::-1],None,.57)
         m.poly(WALL,P[-1],None,.57)
         m.hull(np.vstack([P[0],P[5],P[-1]]))
-        for q in (1,6):
-            p = P[:,q]
-            crust(m,p,(-1 if q==1 else 1)*d,R,.044,True)
-        bloom(m,P[::2,7],d[::2],111+i,.041)
-        for x in (2,5,8):
-            p=P[x,6]
-            t=np.linspace(0,1,6)
-            trail=p+(P[x,7]-p)*t[:,None]+d[x]*.006
-            tube(m,ASH,trail,.006+.012*t,5,(1.06,1.09,.86))
+        # Salt follows the joints. Its upper edge feathers into hairline
+        # streaks up the face, with the thickest accretion just above water.
+        top=P[:,6]
+        wet=P[:,7]+(R.uniform(-.022,.011)+.009*np.sin(angles*33))[:,None]*Z
+        foot=wet-.052*Z
+        wt=np.array([R.uniform(.13,.84) for _ in angles])[:,None]
+        wt[0]=wt[-1]=1.
+        edge=wet+(top-wet)*wt
+        q=np.stack([edge,wet,foot],1)+d[:,None]*.009
+        uv=np.stack(np.broadcast_arrays(u[:,None]*2,q[:,:,2]),2)
+        m.grid(ASH,q,uv,np.stack([np.broadcast_to([.44,.52,.45],wet.shape),
+               wt*[.85,.82,.73]+.74,np.broadcast_to([.5,.53,.38],wet.shape)],1))
+        bloom(m,wet[::2],d[::2],111+i,.052)
+        if R.random()>.46:
+            bloom(m,edge[::4],d[::4],381+i,.028)
 
 
 def _shrine(m, base, r, height, seed):
@@ -106,7 +117,17 @@ def _shrine(m, base, r, height, seed):
                (.64,.99),(.69,.89),(.72,.77),(.75,.81),(.78,.68),
                (.81,.83),(.85,.74),(.90,.33),(.91,.11),(.95,.22),(.99,.1)]
     p = [(h*height,w*r) for h,w in profile]
-    craft.turned(m,base,Z,p,BRZ,"plate",16,col=(.72,.88,.82))
+    start=len(m.parts.get(METAL,[]))
+    craft.turned(m,base,Z,p,BRZ,"plate",28,col=(.52,.84,.72))
+    # Verdigris follows the underside of the lip and the base of the vessel.
+    for k,(p0,uv,colour,norm) in enumerate(m.parts[METAL][start:],start):
+        d=p0-base
+        z=d[...,2]/height
+        a=np.arctan2(d[...,1],d[...,0])
+        tide=np.sin(a*12+z*32)+.7*np.cos(a*9-z*21)
+        green=np.clip(.37+.24*tide+.6*np.cos(z*math.tau*5),0,1)
+        tint=1-green[...,None]*[.81,.15,.08]
+        m.parts[METAL][k]=(p0,uv,colour*tint,norm)
     def radius(z):
         return r*np.interp(z,*np.array(profile).T)
     for z in (.054,.694,.765,.81):
@@ -118,7 +139,14 @@ def _shrine(m, base, r, height, seed):
         def point(z, da):
             return base+np.array([math.cos(a+da),math.sin(a+da),0])*(radius(z)+.014)+Z*(z*height)
         stem = [point(z,t) for z,t in [(.12,0),(.25,-.14),(.41,.06),(.55,.11),(.67,0)]]
-        tube(m,METAL,stem,.021,5,col=(1.35,1.17,.78))
+        from vs_stock import curve
+        tube(m,METAL,curve(stem,3),.017,6,col=(1.61,1.34,.71))
+        # Engraved spiral at the fork. These faces are beaten thinner
+        # towards the curled end than at the root of the stem.
+        phi=np.linspace(0,math.pi*1.74,13)
+        spiral=[point(.608+.059*d*math.cos(t),.12+.165*d*math.sin(t))
+                for t,d in zip(phi,np.linspace(1,.19,len(phi)))]
+        tube(m,METAL,spiral,np.linspace(.013,.005,len(phi)),5,(1.36,1.47,.99))
         for sign in (-1,1):
             for j in range(3):
                 z=.22+j*.105
@@ -189,6 +217,11 @@ def _side(m,w,side,seed,split):
     seat = np.array([side*(w/2-.234),2.105,1.46])
     craft.turned(m,seat,Z,[(0,.22),(.045,.237),(.09,.131),(.169,.11),
                          (.192,.226),(.284,.336),(.312,.346)],BRZ,"plate",14,col=1.16)
+    for k in range(16):
+        a=k*math.pi/8
+        outward=np.array([math.cos(a),math.sin(a),0.])
+        craft.turned(m,seat+.329*outward+Z*.286,outward,
+                     [(-.017,.014),(.012,.016),(.026,.008)],BRZ,"plate",6,col=1.29)
     m.solid(seat+.156*Z,(.41,.41,.312))
 
 

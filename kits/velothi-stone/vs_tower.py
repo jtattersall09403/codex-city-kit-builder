@@ -269,7 +269,18 @@ def head(w, kind="dome", seed=0, gap=""):
             f = Face((*a, 0), (*b, 0), (*(a*(1-.03)), 4.), (*(b*(1-.03)), 4.))
             L = f.L
             if kind == "open":                              # courses as the masons left them, rising to one corner
-                top = [(s_, y_) for k in range(6) for s_, y_ in ((L*k/6, lo+.31*(k if i % 2 else 5-k)*(1. if i < 2 else .5)), (L*(k+1)/6, lo+.31*(k if i % 2 else 5-k)*(1. if i < 2 else .5)))]
+                # Leave the unfinished courses legible under knocks to the
+                # arris. Keep the corners level where the two walls meet.
+                top = []
+                for k in range(6):
+                    left,right=L*k/6,L*(k+1)/6
+                    height=lo+.31*(k if i%2 else 5-k)*(1. if i<2 else .5)
+                    loss=R.uniform(.03,.145)
+                    top.extend([(left,height-(loss*.58 if k else 0)),
+                                (left+(right-left)*.18,height),
+                                (left+(right-left)*.62,height-.019),
+                                (right-(right-left)*.16,height-loss*.3),
+                                (right,height-(loss if k<5 else 0))])
             else:
                 top = ragged(L, hi, lo if i != seed % 4 else .15, f"{seed}{i}".__hash__() % 9973 if False else seed*10+i)
             if "senw"[i] in gap:
@@ -400,8 +411,8 @@ def leaf(w=DOOR[0], t=DOOR[1]):
                 craft.turned(m,p,(0,s,0),[(0,.034),(.015,.034),(.033,.014)],BRZ,"plate",6)
             b=A[(j+1)%8]
             for q in (.55,.81):
-                run=np.linspace(edge(a,q),edge(b,q),7)
-                run+=(np.array([0.,c[2]])-run)*(.108*np.sin(np.linspace(0,math.pi,7)))[:,None]
+                run=np.linspace(edge(a,q),edge(b,q),6)
+                run+=(np.array([0.,c[2]])-run)*(.108*np.sin(np.linspace(0,math.pi,6)))[:,None]
                 tube(m,METAL,[at(k,.013) for k in run],.012,5)
         for height,half in ((.115,.545),(.62,.63),(1.85,.62)):
             z=height*t/2.7
@@ -410,8 +421,8 @@ def leaf(w=DOOR[0], t=DOOR[1]):
                          .078,.025,BRZ,"strap",arris=.004,up=(0,s,0))
             for v in (-.92,-.61,.61,.92):
                 craft.turned(m,(x*v,y+s*.026,z),(0,s,0),[(0,.029),(.021,.023)],BRZ,"plate",6)
-        craft.turned(m, (0, y, c[2]), (0, s, 0), [(0, .16), (.03, .16), (.06, .10), (.09, .035)], BRZ, "plate", 10)
-        ring = [(.27*0+x, y+s*.075, 1.12+z) for x, z in [(.32+.128*math.sin(a), .128*math.cos(a)-.128) for a in np.linspace(0, math.tau, 9)]]
+        craft.turned(m, (0, y, c[2]), (0, s, 0), [(0, .16), (.03, .16), (.06, .10), (.09, .035)], BRZ, "plate", 18)
+        ring = [(x, y+s*.075, 1.12+z) for x, z in [(.32+.128*math.sin(a), .128*math.cos(a)-.128) for a in np.linspace(0, math.tau, 22)]]
         tube(m, METAL, ring, .032, 8, 1.48)
         craft.pin(m, (.34, y, 1.12), (.34, y+s*.08, 1.12), .025, BRZ, "plate", heads=(False, True))
     m.solid((0, 0, t/2), (w*.92, .10, t))

@@ -46,8 +46,9 @@
     2.045,
     1.5
    ],
-   "light": true,
+   "light": false,
    "fixture": "ARGVsOfferingBowl",
+   "why": "the entrance lantern lights both sides of the split",
    "width": 0.7,
    "reach": 3.7,
    "colour": [
@@ -55,27 +56,26 @@
     0.61,
     0.44
    ],
-   "strength": 1.0,
+   "strength": 0.0,
    "shadow": false
   },
   {
    "id": "mound",
    "kind": "lantern",
    "at": [
-    -1.97,
+    -1.95,
     -3.055,
     2.08
    ],
-   "light": false,
+   "light": true,
    "fixture": "ARGVsLampBracket",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.77,
+    0.53
    ],
-   "why": "the brazier lights this recess",
    "reach": 7.3,
-   "strength": 0.0,
+   "strength": 1.0,
    "shadow": false
   }
  ],
@@ -83,18 +83,18 @@
   {
    "id": "fruit",
    "role": "top",
-   "top": 0.0,
    "position": [
     -2.764,
     2.045,
-    0.82,
+    0.7,
     -1.5708
    ],
    "extent": [
     2.16,
     0.56,
-    0.65
+    0.12
    ],
+   "head": 0.65,
    "built": true
   },
   {

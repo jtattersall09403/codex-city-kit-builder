@@ -31,6 +31,32 @@ def frame(m, f, o, w, out, band, notch=False):
         m.grid(TRIM,q,uv,(.56,1.12,1,.58,.85,1.04,.98,.76,.6)[i],False)
 
 
+    if band=="rib" and not notch and math.isclose(f.L,2.9):
+        # The driver's blind niches have two vine scrolls growing out of
+        # the heel of each fan and following the curve of its moulding.
+        arc = 2*u
+        apex = np.argmax(p[:,1])
+        for side in (-1,1):
+            for top in (False,True):
+                if not top and w<.17:
+                    continue
+                origin = arc[apex] if top else arc[1]*.5
+                length = min(.92,arc[1]*.48) if not top else 1.49
+                def scroll(t,shift):
+                    at = origin+t*length*side
+                    c = .51+.112*np.sin(t*12)*side+shift
+                    return np.stack([np.interp(at,arc,p[:,j])+w*c*np.interp(at,arc,normal[:,j]) for j in range(2)],1)
+                t = np.linspace(0,1,31)
+                stem = scroll(t,0)
+                sweep(m,TRIM,f.at(*stem.T,out*.69),.023-.014*t,.028-.013*t,
+                      f.out,1.19,band="plain")
+                for i in range(7 if top else 4):
+                    t = np.linspace(.023+i*.128,.167+i*.128,5)
+                    phase = np.linspace(0.,math.pi*.87,5)
+                    tip = scroll(t,(-1)**i*.24*np.sin(phase))
+                    sweep(m,TRIM,f.at(*tip.T,out*.73),[.007,.02,.033,.021,.004],
+                          [.016,.021,.027,.02,.009],f.out,1.13,band="plain")
+
     if band=="web":
         # Two plaits laid across the carved web. Lift only the overpassing
         # strand at each crossing and seat the other in the ribbon.
@@ -47,6 +73,11 @@ def frame(m, f, o, w, out, band, notch=False):
 
 def fan(m, f, x, z, depth, size=.32, count=7, spread=1.18):
     """A spray of fluted stone leaves, emerging from one heel."""
+    # A flared stone ferrule bridges the heel and the raised strands below.
+    h=np.array([-.16,-.08,-.057,.019,.058,.09])
+    axis=f.at(x+0*h,z+size*h,depth+size*(.023+.08*h))
+    sweep(m,TRIM,axis,size*np.array([.18,.26,.31,.34,.43,.41]),
+          size*np.array([.14,.21,.245,.23,.275,.246]),f.out,1.12,band="plain")
     for i,t in enumerate(np.linspace(-spread,spread,count)):
         length = size*(1-.22*abs(t))
         p = np.array([0,.35,.72,.9,1.])
@@ -92,10 +123,25 @@ def stair_trim(m, x, y, h, run):
         return
     along = unit(posts[-1]-posts[0])
     rise = np.array([-along[2],0,along[0]])
+    compact = math.isclose(run,4.15)
     for i,(a,b) in enumerate(zip(posts,posts[1:])):
-        craft.member(m,a+.067*rise,b+.067*rise,.106,.068,WOOD,f"beam{i%2}",arris=.015,seed=i+12)
+        if compact:
+            length = np.linalg.norm(b-a)
+            craft.turned(m,a+.068*rise,along,
+                         [(0,.057),(.047,.057),(.078,.054),(.24*length,.052),
+                          (.63*length,.05),(length-.058,.054),(length,.057)],
+                         WOOD,f"beam{i%2}",16,1.23)
+        else:
+            craft.member(m,a+.067*rise,b+.067*rise,.106,.068,WOOD,f"beam{i%2}",arris=.015,seed=i+12)
     for a in posts:
-        craft.hoop(m,a+.031*rise,along,.124,.159,.055,BRZ,"strap",up=rise,gauge=.012)
+        if compact:
+            craft.turned(m,a+.068*rise,along,[(-.041,.054),(-.036,.065),(-.026,.066),
+                         (-.021,.061),(.021,.061),(.026,.066),(.036,.065),(.041,.054)],
+                         BRZ,"strap",16,1.33)
+            craft.turned(m,a,[0,0,-1],[(.112,.047),(.172,.046),(.189,.053),
+                         (.202,.053),(.222,.041),(.697,.039),(.742,.055),(.78,.05)],BRZ,"bar",12)
+        else:
+            craft.hoop(m,a+.031*rise,along,.124,.159,.055,BRZ,"strap",up=rise,gauge=.012)
         craft.turned(m,a,[0,0,-1],[(.06,.045),(.095,.061),(.124,.041),(.18,.035)],BRZ,"plate",8)
 
 
@@ -104,8 +150,20 @@ def stair_trim(m, x, y, h, run):
     for i in range(n):
         t = h/n
         c = np.array([x+(i+.5)*run/n,y-.55,(i+1)*t-.114])
-        craft.member(m,c-[run/n*.493,0,0],c+[run/n*.493,0,0],
-                     r.uniform(.069,.089),r.uniform(.154,.203),STONE,"rib",arris=.018,seed=i)
+        if compact:
+            # Stepped stone return behind the rounded nose. The top
+            # radius wears away towards the exposed end of the tread.
+            end = c-[run/n*.5+.025,0,-.069]
+            craft.turned(m,end,(0,-1,0),[(-.31,.045),(-.12,.044),(.02,.043),
+                         (.043,.042),(.054,.036),(.061,.026),(.063,.017)],STONE,"a",12,
+                         col=r.uniform(.97,1.17))
+            craft.turned(m,end,(0,-1,0),[(.059,.022),(.066,.021),(.07,.016),(.072,.006)],
+                         BRZ,"plate",10,1.21)
+            craft.member(m,c-[run/n*.52,0,0],c+[run/n*.5,0,0],.096,.218,
+                         STONE,"a",arris=.037,seed=i)
+        else:
+            craft.member(m,c-[run/n*.493,0,0],c+[run/n*.493,0,0],
+                         r.uniform(.069,.089),r.uniform(.154,.203),STONE,"rib",arris=.018,seed=i)
     a = np.array([x,y-.55,0])
     d = np.array([run,0,h-.1])
     for i in range(0,n,3):
@@ -116,6 +174,16 @@ def stair_trim(m, x, y, h, run):
             o = np.array([0,-.076,0])+side*rise*.055
             craft.member(m,p+o,q+o,.016,.024,BRZ,"bar",up=rise,arris=.005,col=r.uniform(.86,1.24))
 
+
+    if compact:
+        # The cut ends of four floor beams rest in iron shoes on the
+        # stair header. Turn the straps under each joist and pin them.
+        for u in np.linspace(x-.15,x+run+.3,6)[1:-1]:
+            p = np.array([u,y-.955,h-.24])
+            craft.hoop(m,p,(0,1,0),.22,.30,.092,BRZ,"strap",gauge=.009)
+            craft.member(m,p+[0,-.10,-.164],p+[0,.319,-.164],.079,.021,BRZ,"strap",arris=.004)
+            for v in (-.063,.26):
+                craft.pin(m,p+[0,v,0],p+[0,v,-.174],.015,BRZ,"plate",heads=(False,True),sides=9)
 
 def stele(w=1., h=2., seed=0, *, deep=0.):
     """Pointed red-backed panel with a double edge and a carved flowering stem."""
@@ -174,7 +242,7 @@ def chipped_pier(seed=0):
 
     for i in range(5):
         base = i*.61
-        flute = .024*np.cos(6*math.pi*x/.39)
+        flute = .012*np.cos(6*math.pi*x/.39)+rng.uniform(-.002,.002,len(x))
         high = np.full_like(x,base+.578)
         low = np.full_like(x,base+.002)
         core = rng.uniform(.004,.013,len(x))
@@ -182,7 +250,7 @@ def chipped_pier(seed=0):
             centre = rng.uniform(-.097,.097)
             radius = rng.uniform(.087,.174)
             loss = np.sqrt(np.maximum(0.,1-((x-centre)/radius)**2))
-            rough = rng.uniform(.48,1.,len(x))*.36
+            rough = np.convolve(rng.uniform(.14,.42,len(x)), [.18,.64,.18], mode="same")
         else:
             loss,rough = 0.,0.
         split = low+.037+loss*rough+rng.uniform(.0,.025,len(x))
@@ -204,6 +272,26 @@ def chipped_pier(seed=0):
             u = (g[:,:,2]+g[:,:,1]*.48)/1.25+seed*.43
             col = profile[j][2]*rng.uniform(.88,1.09,(2,len(x),1))*np.ones(3)
             m.grid(TRIM,g,np.stack((u,v),2),col,False,flip=True)
+        # Two forks in the broken face. Fit their roots between the flutes
+        # and taper the ends before they reach the joint above.
+        if i in (0,1,3):
+            for sign in (-1,1):
+                start = rng.uniform(-.062,.062)
+                za = np.interp(start,x,split)+.019
+                def split_line(x0,z0,dx,dz,w,n):
+                    t=np.linspace(0.,1.,n)
+                    xx=x0+dx*t+rng.normal(0.,.006,n)*np.sin(math.pi*t)
+                    zz=z0+dz*t
+                    xx=np.stack([xx-w*(1-t),xx,xx+w*(1-t)],1)
+                    zz=np.broadcast_to(zz[:,None],xx.shape)
+                    yy=np.interp(zz,[0.,1.2,2.4,3.05],[.34,.20,.17,.152])
+                    yy+=np.interp(xx,x,flute)+.068
+                    grid=np.stack([xx,yy,zz],2)
+                    tone=np.broadcast_to(np.array([.93,.17,.64])[None,:,None],grid.shape)
+                    m.grid(TRIM,grid,np.stack([zz,row("plain",.5+xx)],2),tone,False,flip=True)
+                    return xx[:,1],zz[:,1]
+                xx,zz=split_line(start,za,sign*.087,(base+.52-za)*.88,.007,21)
+                split_line(xx[8],zz[8],-sign*.054,.071,.004,9)
         for k,d in [(0,-1),(-1,1)]:
             p = np.array([r[k] for r in rows])[::d]
             m.poly(FLOOR,p,None,.81)
@@ -224,9 +312,17 @@ def cheek(run=4.15,h=4.,width=1.1):
         craft.member(m,p,q,.122,.245,STONE,"rib",up=normal,arris=.021,seed=89+i)
         for j in (-1,1):
             o=normal*.098*j-[0,.069,0]
-            tube(m,METAL,[p+o,q+o],.013,7,1.29)
+            length = np.linalg.norm(q-p)
+            craft.turned(m,p+o,v,[(0,.021),(.011,.023),(.02,.019),
+                         (length-.02,.019),(length-.011,.023),(length,.021)],
+                         BRZ,"bar",12,1.32)
+        # A weathered half-round bead down the centre of each length,
+        # closed behind the studs and rebated to leave a dark quirk.
+        o=np.array([0,-.058,0])
+        craft.turned(m,p+o,v,[(0,.048),(.009,.051),(.024,.046),
+                     (length-.024,.046),(length-.009,.051),(length,.048)],STONE,"a",14,1.08)
     for i in range(n):
-        base=a+np.array([run*(i+.5)/n,-.073,h*(i+.5)/n])
+        base=a+np.array([run*(i+.5)/n,-.099,h*(i+.5)/n])
         craft.turned(m,base,(0,-1,0),[(-.031,.046),(.011,.047),(.026,.035),
                     (.034,.022)],BRZ,"plate",9,col=r.uniform(1.04,1.4))
         for j in range(5):
@@ -236,4 +332,41 @@ def cheek(run=4.15,h=4.,width=1.1):
             d=r.uniform(.026,.074)
             tube(m,TRIM,[(x+.005,y,z),(x-.003,y+.34*d,z-.012),(x+.002,y+d,z+.009)],
                  [.001,.008,.002],5,r.uniform(.47,.79))
+    return m
+
+
+def driver_lamp():
+    """Ruby glass for the driver's table. Each pane shades from a dark leaded edge to a honey-coloured streak."""
+    from vs_made import lamp
+    from vs_stock import LAMP, Z
+    drop = 1.5
+    m = lamp("cage",drop)
+    c = np.array([0,0,-drop-.02])
+    m.parts[LAMP] = []
+    levels = [(.17*.72*.6,0),(.17,.168),(.153,.288),(.085,.40)]
+    rng = np.random.default_rng(74)
+    u,v = np.meshgrid(np.linspace(0,1,8),np.linspace(0,1,6))
+    for i in range(6):
+        a = np.arange(i,i+2)*math.pi/3
+        edge = np.stack([np.cos(a),np.sin(a),a*0],1)
+        ray = edge[0]+u[...,None]*(edge[1]-edge[0])
+        phase = rng.uniform(0,math.tau)
+        for j,((r,z),(r1,z1)) in enumerate(zip(levels,levels[1:])):
+            p = c+ray*(r+(r1-r)*v[...,None])+Z*(z+(z1-z)*v[...,None])
+            wave = np.exp(-((u-.44-.212*np.sin(phase+v*.92+j*.92))/.158)**2)
+            shoulder = .32+.68*np.sin(v*math.pi)*np.sin(u*math.pi)
+            mottled = shoulder*(.84+rng.uniform(-.23,.17,u.shape))
+            col = mottled[...,None]*([.51,.058,.067]+wave[...,None]*[.37,.14,.068])
+            uv = np.stack((.17*i+.126*u+.015*np.sin(5*v+phase),.25*j+.25*v),2)
+            m.grid(LAMP,p,uv,col,True)
+    # Turned lip, pierced points of the cap and three rings at the last link.
+    craft.turned(m,c,Z,[(.404,.113),(.408,.131),(.414,.131),(.421,.11),
+                        (.428,.104),(.431,.115),(.437,.114),(.446,.09)],BRZ,"strap",18,1.46)
+    for i in range(12):
+        a = i*math.pi/6
+        d = np.array([math.cos(a),math.sin(a),0])
+        craft.pin(m,c+Z*.411,c+Z*.411+d*.131,.006,BRZ,"plate",heads=(False,True),sides=8,col=1.41)
+    craft.turned(m,c,Z,[(.49,.062),(.503,.053),(.51,.056),(.519,.056),(.53,.037),
+                        (.541,.046),(.549,.046),(.556,.031)],BRZ,"plate",14,1.29)
+    craft.turned(m,(0,0,0),-Z,[(0,.112),(.025,.103),(.046,.058),(.066,.039)],BRZ,"plate",14)
     return m

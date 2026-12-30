@@ -2,18 +2,20 @@
  "leave": "The three oarsmen sleep beside the altar so the passage behind the bench stays clear.",
  "study_sha": "cf27b51a96c0ed0ab70eb8c576882b7a6a64132122c9b26002dae84280fa1d5a",
  "renders": [
-  "nextsea-tombs-6.jpg",
-  "nextsea-tombs-7.jpg",
-  "nextsea-tombs-8.jpg"
+  "fourthsea-tombs-7.jpg",
+  "fifthsea-tombs-1.jpg",
+  "fifthsea-tombs-2.jpg",
+  "fifthsea-tombs-3.jpg"
  ],
  "renders_sha": [
-  "4c2939b6e1c5c242f0e7b07eda904a55e71e09cd472d139de2fbaa538a68e9f3",
-  "75a0dad5eefa6bf7ec958ccbe688d9804023e85c9cd64b52ce4a0c9547888bf1",
-  "9c1fd2313f237dcdca1cbd9bbbc9f7ea75fd475f5ed1a0c42f29e1ee95c79c93"
+  "8586fb4167dfb3035341bb082950f2d6fb680d9c10ce276b4e49d2a1c87066fe",
+  "701bfcffe139910d035fa10f7e3422b8ee18e21d95a1bc74268d4bc27decbe8c",
+  "9d7a65536d106cf4d75b462c4918c909f0a47c5bd08d7f026f3e7538db65a6df",
+  "206ff46d9e8c79063ab2f67223c4c5bbe91034fa3409b063f9481693addb4127"
  ],
  "whole": {
-  "score": 74,
-  "says": "The empty horn rest, plain jars and unfilled right recess leave the lower half much sparser than the study. The view cuts off the bench and foreground."
+  "score": 82,
+  "says": "The altar centerpiece reads as a bone and the right urns hide the lower shelf. The dark left recess loses the small gifts and the foreground cuts through the compass rose."
  },
  "squares": [
   {
@@ -26,9 +28,9 @@
     3.6
    ],
    "render": 3,
-   "there": "A chain supports a ribbed globe under a stepped arch with a fan key.",
-   "says": "The cage, individual links and layered arch match the study's fine metal and deep reveal.",
-   "score": 96
+   "there": "A linked chain holds a caged globe under a fluted arch with a fan crest.",
+   "says": "The layered moldings and jointed masonry give the niche as much depth as the study.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,8 +42,8 @@
     4
    ],
    "render": 1,
-   "there": "Openwork star around a faceted lamp above a second star within an engraved arch.",
-   "says": "The nested rays and paired stars have comparable depth and finish.",
+   "there": "Open metal star around a caged light, second star flanked by waves below exposed beams.",
+   "says": "The nested frames and cut rays match the study for depth and intricacy.",
    "score": 96
   },
   {
@@ -54,22 +56,22 @@
     6.9
    ],
    "render": 1,
-   "there": "Curved metal infill hangs between capped posts above a fluted stringer.",
-   "says": "Our treads have straight, evenly cut edges and the posts lack the study's mottled patina.",
+   "there": "Capped posts, undulating infill and striped stringer with pointed drips.",
+   "says": "Our stair has sharp, even tread edges and abrupt bends in the infill. The study has worn nosings and mottled posts.",
    "score": 86
   },
   {
    "square": "A4",
    "shows": "Deep curved window reveal beside another lamp niche and worn door edge.",
    "ours": [
-    8.6,
-    0.2,
-    10,
-    5.8
+    6.2,
+    0,
+    8.9,
+    3.4
    ],
-   "render": 1,
-   "there": "Stepped window ring with an incised scroll band set into cracked blocks.",
-   "says": "The etched band and layers give the visible reveal comparable detail.",
+   "render": 4,
+   "there": "Scale panes between mullions in an engraved surround with a projecting sill.",
+   "says": "The chased edges and layered sill equal the study in detail.",
    "score": 95
   },
   {
@@ -82,9 +84,9 @@
     8.2
    ],
    "render": 3,
-   "there": "A thick-ringed sphere and cups above a large clay jar and stiff diamond lattice.",
-   "says": "The coarsely spaced hoops and straight lattice lack the fine joints and loose woven strands in the study. The large pot leaves little room for smaller gifts.",
-   "score": 75
+   "there": "Armillary, cups and pale lumps above a net and large jar with a few small dishes.",
+   "says": "Thick globe hoops and an open lattice lack the fine fittings and knotted fibers in the study. The lower gifts are lost in shadow.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -96,94 +98,94 @@
     8.5
    ],
    "render": 2,
-   "there": "Metal ship and twisted waves over a bare rectangular stand between two flat dishes.",
-   "says": "The horn is missing from the rest. Only the left dish carries a bowl and the ship sits on a flat rectangular panel.",
-   "score": 52
+   "there": "A pale shaft swollen at both ends rests between two bowls beneath a three-sailed ship.",
+   "says": "The centerpiece reads as a bone with closed ends, lacking the horn's hollow mouth, taper and metal collars. Two narrow rails give the sea little depth beneath the hull.",
+   "score": 57
   },
   {
    "square": "B3",
    "shows": "Tapered horn tip and bowl above a weathered altar pier, three wave-banded lidded urns with loop handles.",
    "ours": [
-    6.4,
-    5,
-    9.3,
-    8.5
+    4.3,
+    1.7,
+    6.6,
+    4.7
    ],
-   "render": 1,
-   "there": "Three faceted clay jars with flared open mouths and a darker stripe.",
-   "says": "The jars beside the altar lack fitted lids, loop handles, raised wave bands and wear around the rims.",
-   "score": 34
+   "render": 4,
+   "there": "Three clay jars in metal cradles with loop handles, lattice bands and stepped lids.",
+   "says": "The clay bellies have uniform horizontal grain and the bands stand clear of the shoulders. The study shows fitted relief and fine patches of wear.",
+   "score": 88
   },
   {
    "square": "B4",
    "shows": "Globe and chest with tiny marine gifts on two tiers beside a round window and door pull.",
    "ours": [
-    6.55,
-    3,
-    8,
-    6
+    7.7,
+    1.5,
+    10,
+    6.5
    ],
-   "render": 1,
-   "there": "A fan crowns the moulded right arch behind two jar mouths.",
-   "says": "The recess shows bare masonry where the study has two shelves of instruments and marine offerings.",
-   "score": 28
+   "render": 2,
+   "there": "Illuminated sphere and star dial above the lid of a foreground urn.",
+   "says": "The urns obscure the lower tier. The dial has broad unmarked faces where the study's instruments have fine fittings and a weathered finish.",
+   "score": 70
   },
   {
    "square": "C1",
    "shows": "Net fringe hangs above streaked skirting and paving with an inset border.",
    "ours": [
-    1,
-    5.7,
-    6,
+    1.1,
+    4.6,
+    5.5,
     10
    ],
    "render": 3,
-   "there": "Rigid mesh ends against the pot above a crusted sill and narrow floor inlay.",
-   "says": "The mesh lacks knots and loose ends. The deposits form isolated triangles instead of running down the masonry.",
+   "there": "Diamond mesh hangs over a jar above sparse tufts, pale drips and inlaid paving.",
+   "says": "The net ends in stiff short bars. The study has twisting fibers and mineral deposits that spread over the joints.",
    "score": 72
   },
   {
    "square": "C2",
    "shows": "Stone bench on block legs behind a fringed rug with compass star and curling waves.",
    "ours": [
-    3,
-    7.9,
-    6.6,
+    3.7,
+    4.4,
+    7.5,
     10
    ],
-   "render": 1,
-   "there": "The corner of a smooth bench and bare paving between it and the altar.",
-   "says": "No fringed rug or compass pattern is visible. The framing cuts off the legs and the floor in front of the bench.",
-   "score": 38
+   "render": 4,
+   "there": "Block bench and fringed geometric rug with a star inside two rings.",
+   "says": "The compass rings cut across the repeating pattern. The study has finer fringe, faded pile and chips on the bench legs.",
+   "score": 83
   },
   {
    "square": "C3",
    "shows": "Striped cloth folded over bench with knotted ends above bound carpet edge.",
    "ours": [
-    6.1,
-    8.1,
-    8.6,
-    10
+    5.5,
+    6.4,
+    7.5,
+    8.8
    ],
    "render": 1,
-   "there": "Red and gold zigzag cloth over a smooth bench, with stone showing through the pattern.",
-   "says": "The fabric intersects the seat at the fold. The visible section lacks woven grain and wear, and the fringe is out of frame.",
-   "score": 66
+   "there": "A pointed red cloth crosses the bench with a straight row of tassels below.",
+   "says": "The fringe hangs in midair on either side of the point. The cloth lacks the study's woven grain and worn folds.",
+   "score": 61
   },
   {
    "square": "C4",
    "shows": "Mineral runs down wall panels onto raised footing above double border of flags near door ring.",
    "ours": [
-    8.6,
     6.4,
-    10,
-    10
+    2.9,
+    9,
+    7.6
    ],
-   "render": 1,
-   "there": "A jagged grey strip along the brick base and two inset lines across the floor.",
-   "says": "The angular strip lacks the raised stone footing and mineral trails across joints in the study.",
-   "score": 68
+   "render": 4,
+   "there": "Pale ridge along the bottom course above two narrow floor strips.",
+   "says": "The ridge sends isolated spikes up the wall. The study has a raised footing with broken trails of salt crossing the joints.",
+   "score": 73
   }
  ],
- "whole_sha": "108b2050ec93e5632a85e1da24ee9fa59b1cf33f18181f4d0339da8ac6690254"
+ "whole_sha": "e2ef070d9fd9593a740bc2b0bcdacb1a4a91adbcd02e28b836f8723ff81e3ff2"
 }

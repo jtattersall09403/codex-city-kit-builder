@@ -24,7 +24,18 @@ def light_house():
     m = Mesh()
     f = Face((-1,0,0),(1,0,0),(-1,0,2),(1,0,2))
     o = egg(1,.14,.94,1.62)
-    T.surround(m,f,o,.21,.16,"web",False)
+    import vs_relief as D
+    D.frame(m,f,o,.224,.187,"web",False)
+    R=rand("votive")
+    for a,b in zip(o,np.roll(o,-1,0)):
+        n=b-a
+        d=np.array([n[1],-n[0]])/np.linalg.norm(n)
+        up=R.uniform(.067,.113)
+        x=.18*a+.82*b+.244*d
+        y=.82*a+.18*b+.244*d
+        from vs_stock import craft
+        craft.member(m,f.at(*y,.043),f.at(*x,.043),.11,up,D.STONE,"a",
+                     up=f.out,arris=.014,col=R.uniform(.84,1.12))
     m.poly(METAL,f.at(o[:,0],o[:,1],-.64),o*.1,.14)
     for a,b in zip(o,np.roll(o,-1,0)):
         for d,c in ((1,.46),(1.39,.85)):
@@ -32,6 +43,8 @@ def light_house():
             u=[f.at(*p),f.at(*p,-1.05),f.at(*q,-1.05),f.at(*q)]
             m.quad(TRIM,*(u if d==1 else u[::-1]),None,c)
     block(m,(0,-.04,-.07),(1.45,.89,.22),rand("sill"),solid=False)
+    import vs_green as G
+    m.add(G.fringe(.84,.47,52),(.377,-.437,.13),scale=.72)
     return m
 
 
@@ -47,7 +60,7 @@ def spill(h):
     trace=.063*np.sin(16*z)+.09*z+.108*np.sin(z*27)*toe
     y=a*width+trace+grit
     x=(.28+.67*toe+.12*np.cos(23*z)+.048*np.sin(13*y+z*15)
-       -(.29+.49*toe)*abs(a)**1.41+grit*1.42-.53*z**7)
+       -(.42+.66*toe)*abs(a)**1.41+grit*1.42-1.11*z**7)
     p=np.stack([x,y,z*h+grit],-1)
     c=(.69+.21*(1-abs(a))+.08*np.sin(y*16-z*8)+grit*3)
     m.grid(ASH,p,p[...,1:]/1.73,np.repeat(c[...,None],3,axis=-1))
@@ -178,7 +191,7 @@ def trail(seed=84):
     for j in range(7):
         a=np.linspace(0,1,9)
         v=j*.19+.27*np.sin(a*8+j*.54)
-        p=np.stack([a*rng.uniform(2.3,4.47),v,.29*(1-a)**7+.024*np.cos(a*17+j)-.14*a**6,
+        p=np.stack([a*rng.uniform(2.3,4.47),v,.042*(1-a)**7+.024*np.cos(a*17+j)-.14*a**6,
                     (.09-.081*a)*rng.uniform(.29,1.3)],1)
         R._limb(m,rng,p,7,3)
     return m

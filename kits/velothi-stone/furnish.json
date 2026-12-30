@@ -80,8 +80,9 @@
           "extent": [
             2.5,
             0.92,
-            0.65
-          ]
+            0.12
+          ],
+          "head": 0.65
         },
         "cord": {
           "id": "cord",
@@ -353,8 +354,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-5-goods": {
           "id": "keeper-5-goods",
@@ -372,8 +374,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-7-goods": {
           "id": "keeper-7-goods",
@@ -391,8 +394,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-9-goods": {
           "id": "keeper-9-goods",
@@ -409,8 +413,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-11-goods": {
           "id": "keeper-11-goods",
@@ -428,8 +433,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-13-goods": {
           "id": "keeper-13-goods",
@@ -447,8 +453,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "keeper-15-goods": {
           "id": "keeper-15-goods",
@@ -465,8 +472,9 @@
           "extent": [
             1.04,
             0.7,
-            0.58
-          ]
+            0.12
+          ],
+          "head": 0.58
         },
         "vow-goods": {
           "id": "vow-goods",
@@ -488,8 +496,9 @@
           "extent": [
             1.93,
             0.74,
-            0.78
-          ]
+            0.12
+          ],
+          "head": 0.78
         },
         "bed": {
           "id": "bed",
@@ -864,8 +873,9 @@
           "extent": [
             0.96,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "urns-high-goods": {
           "id": "urns-high-goods",
@@ -886,8 +896,9 @@
           "extent": [
             1.85,
             0.8,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "low-low-goods": {
           "id": "low-low-goods",
@@ -908,8 +919,9 @@
           "extent": [
             2.0,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "low-high-goods": {
           "id": "low-high-goods",
@@ -930,8 +942,9 @@
           "extent": [
             1.85,
             0.8,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "table": {
           "id": "table",
@@ -1465,7 +1478,11 @@
               "h-crateC"
             ],
             [
-              "h-out0"
+              "h-out0",
+              "wrapping-goods",
+              "h-wadding",
+              "h-bedding",
+              "h-binding"
             ],
             [
               "h-out2"
@@ -1804,8 +1821,9 @@
           "extent": [
             0.96,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "cap-a-high-goods": {
           "id": "cap-a-high-goods",
@@ -1826,8 +1844,9 @@
           "extent": [
             1.85,
             0.8,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "cap-b-low-goods": {
           "id": "cap-b-low-goods",
@@ -1848,8 +1867,9 @@
           "extent": [
             2.0,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "cap-b-high-goods": {
           "id": "cap-b-high-goods",
@@ -1872,8 +1892,9 @@
           "extent": [
             1.85,
             0.8,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "f-crates": {
           "id": "f-crates",
@@ -2425,6 +2446,77 @@
             0.71
           ]
         },
+        "h-wadding": {
+          "id": "h-wadding",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "wool for padding the half-packed case",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "h-bedding": {
+          "id": "h-bedding",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "a porter's bedding tied up for the journey",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "h-binding": {
+          "id": "h-binding",
+          "piece": "rope coil",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "line to lash the lid down",
+          "size": [
+            0.473,
+            0.447,
+            0.145
+          ],
+          "extent": [
+            0.533,
+            0.507,
+            0.145
+          ]
+        },
+        "wrapping-goods": {
+          "id": "wrapping-goods",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the packers",
+          "amount": "full",
+          "items": [
+            "Dragonborn.esm:01CD7C",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:0800E4"
+          ],
+          "why": "a replacement plate, straps and hide beside the open case",
+          "on": "wrapping",
+          "extent": [
+            0.86,
+            0.67,
+            0.02
+          ],
+          "head": 0.62
+        },
         "h-shelfB-top": {
           "id": "h-shelfB-top",
           "role": "goods",
@@ -2522,8 +2614,9 @@
           "extent": [
             2.05,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "salvage": {
           "id": "salvage",
@@ -2544,8 +2637,9 @@
           "extent": [
             1.5,
             0.8,
-            0.85
-          ]
+            0.12
+          ],
+          "head": 0.85
         },
         "grave-bowl-goods": {
           "id": "grave-bowl-goods",
@@ -2563,8 +2657,9 @@
           "extent": [
             0.68,
             0.62,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "prised-loose-goods": {
           "id": "prised-loose-goods",
@@ -2583,8 +2678,9 @@
           "extent": [
             0.68,
             0.62,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "family-1": {
           "id": "family-1",
@@ -2619,8 +2715,9 @@
           "extent": [
             1.5,
             0.8,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "family-3": {
           "id": "family-3",
@@ -2655,8 +2752,9 @@
           "extent": [
             1.5,
             0.8,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "family-5": {
           "id": "family-5",
@@ -2691,8 +2789,9 @@
           "extent": [
             1.5,
             0.8,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "family-7": {
           "id": "family-7",
@@ -2727,8 +2826,9 @@
           "extent": [
             1.5,
             0.8,
-            0.8
-          ]
+            0.12
+          ],
+          "head": 0.8
         },
         "bed": {
           "id": "bed",
@@ -3323,8 +3423,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "guard-crown-goods": {
           "id": "guard-crown-goods",
@@ -3344,8 +3445,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "sailor-urn": {
           "id": "sailor-urn",
@@ -3382,8 +3484,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "sailor-crown-goods": {
           "id": "sailor-crown-goods",
@@ -3403,8 +3506,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "wife-urn": {
           "id": "wife-urn",
@@ -3441,8 +3545,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "wife-crown-goods": {
           "id": "wife-crown-goods",
@@ -3462,8 +3567,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "kin-urn": {
           "id": "kin-urn",
@@ -3500,8 +3606,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "kin-crown-goods": {
           "id": "kin-crown-goods",
@@ -3521,8 +3628,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tutor-urn": {
           "id": "tutor-urn",
@@ -3559,8 +3667,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "tutor-crown-goods": {
           "id": "tutor-crown-goods",
@@ -3580,8 +3689,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "pilot-urn": {
           "id": "pilot-urn",
@@ -3618,8 +3728,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "pilot-crown-goods": {
           "id": "pilot-crown-goods",
@@ -3639,8 +3750,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "heirloom": {
           "id": "heirloom",
@@ -3867,8 +3979,9 @@
           "extent": [
             0.47,
             0.47,
-            0.5
-          ]
+            0.12
+          ],
+          "head": 0.5
         },
         "horn-goods": {
           "id": "horn-goods",
@@ -3884,8 +3997,9 @@
           "extent": [
             0.9,
             0.65,
-            0.61
-          ]
+            0.12
+          ],
+          "head": 0.61
         },
         "starboard-goods": {
           "id": "starboard-goods",
@@ -3901,8 +4015,9 @@
           "extent": [
             0.47,
             0.47,
-            0.5
-          ]
+            0.12
+          ],
+          "head": 0.5
         },
         "rug": {
           "id": "rug",
@@ -3956,8 +4071,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "son-crown-goods": {
           "id": "son-crown-goods",
@@ -3977,8 +4093,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "father-urn": {
           "id": "father-urn",
@@ -4015,8 +4132,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "father-crown-goods": {
           "id": "father-crown-goods",
@@ -4036,8 +4154,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "sister-urn": {
           "id": "sister-urn",
@@ -4074,8 +4193,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "sister-crown-goods": {
           "id": "sister-crown-goods",
@@ -4095,8 +4215,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "son2-urn": {
           "id": "son2-urn",
@@ -4133,8 +4254,9 @@
           "extent": [
             0.91,
             0.8,
-            0.94
-          ]
+            0.12
+          ],
+          "head": 0.94
         },
         "son2-crown-goods": {
           "id": "son2-crown-goods",
@@ -4154,8 +4276,9 @@
           "extent": [
             1.86,
             0.538,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "oar-0": {
           "id": "oar-0",
@@ -4622,8 +4745,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-0w": {
           "id": "tide-0w",
@@ -4641,8 +4765,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-0e": {
           "id": "urn-0e",
@@ -4677,8 +4802,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-0e": {
           "id": "tide-0e",
@@ -4696,8 +4822,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-1w": {
           "id": "urn-1w",
@@ -4732,8 +4859,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-1w": {
           "id": "tide-1w",
@@ -4751,8 +4879,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-1e": {
           "id": "urn-1e",
@@ -4787,8 +4916,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-1e": {
           "id": "tide-1e",
@@ -4806,8 +4936,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-2w": {
           "id": "urn-2w",
@@ -4842,8 +4973,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-2w": {
           "id": "tide-2w",
@@ -4861,8 +4993,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-2e": {
           "id": "urn-2e",
@@ -4897,8 +5030,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-2e": {
           "id": "tide-2e",
@@ -4916,8 +5050,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-3w": {
           "id": "urn-3w",
@@ -4952,8 +5087,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-3w": {
           "id": "tide-3w",
@@ -4971,8 +5107,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "urn-3e": {
           "id": "urn-3e",
@@ -5006,8 +5143,9 @@
           "extent": [
             0.47,
             0.47,
-            0.53
-          ]
+            0.12
+          ],
+          "head": 0.53
         },
         "tide-3e": {
           "id": "tide-3e",
@@ -5025,8 +5163,9 @@
           "extent": [
             1.0,
             0.85,
-            0.91
-          ]
+            0.08
+          ],
+          "head": 0.91
         },
         "heirloom": {
           "id": "heirloom",
@@ -5160,8 +5299,9 @@
           "extent": [
             2.16,
             0.56,
-            0.65
-          ]
+            0.12
+          ],
+          "head": 0.65
         },
         "oil": {
           "id": "oil",
@@ -5305,7 +5445,9 @@
           "always": [
             [
               "robbery",
-              "bag"
+              "bag",
+              "haul-goods",
+              "wrap-goods"
             ]
           ],
           "optional": [
@@ -5403,8 +5545,9 @@
           "extent": [
             1.86,
             0.74,
-            0.68
-          ]
+            0.12
+          ],
+          "head": 0.68
         },
         "g-street-4w-low": {
           "id": "g-street-4w-low",
@@ -5423,8 +5566,9 @@
           "extent": [
             2.05,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "g-street-4w-high": {
           "id": "g-street-4w-high",
@@ -5443,8 +5587,9 @@
           "extent": [
             1.5,
             0.8,
-            0.85
-          ]
+            0.12
+          ],
+          "head": 0.85
         },
         "g-street-4e-low": {
           "id": "g-street-4e-low",
@@ -5463,8 +5608,9 @@
           "extent": [
             2.05,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "g-street-4e-high": {
           "id": "g-street-4e-high",
@@ -5483,8 +5629,9 @@
           "extent": [
             1.5,
             0.8,
-            0.85
-          ]
+            0.12
+          ],
+          "head": 0.85
         },
         "g-street-5w-high": {
           "id": "g-street-5w-high",
@@ -5503,8 +5650,9 @@
           "extent": [
             2.05,
             0.8,
-            0.85
-          ]
+            0.12
+          ],
+          "head": 0.85
         },
         "g-street-6w-low": {
           "id": "g-street-6w-low",
@@ -5523,8 +5671,9 @@
           "extent": [
             2.05,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "g-street-6w-high": {
           "id": "g-street-6w-high",
@@ -5543,8 +5692,9 @@
           "extent": [
             0.86,
             0.75,
-            0.64
-          ]
+            0.12
+          ],
+          "head": 0.64
         },
         "g-street-6e-low": {
           "id": "g-street-6e-low",
@@ -5563,8 +5713,9 @@
           "extent": [
             2.05,
             0.8,
-            1.0
-          ]
+            0.12
+          ],
+          "head": 1.0
         },
         "g-street-6e-high": {
           "id": "g-street-6e-high",
@@ -5583,8 +5734,57 @@
           "extent": [
             0.86,
             0.75,
-            0.64
-          ]
+            0.12
+          ],
+          "head": 0.64
+        },
+        "haul-goods": {
+          "id": "haul-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the tomb robbers",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:063B42",
+            "King of the Murkmire.esp:19DFC8",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:0800E4"
+          ],
+          "why": "the beakers and small change left over after the first division",
+          "on": "haul",
+          "extent": [
+            1.06,
+            0.65,
+            0.12
+          ],
+          "head": 0.41
+        },
+        "wrap-goods": {
+          "id": "wrap-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the tomb robbers",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8",
+            "Dragonborn.esm:02B04E",
+            "ccBGSSSE037-Curios.esl:000827",
+            "Skyrim.esm:0800E4",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "a plate and silver to wrap before the journey",
+          "on": "wrap",
+          "extent": [
+            1.0,
+            0.62,
+            0.12
+          ],
+          "head": 0.48
         },
         "robbery": {
           "id": "robbery",
@@ -5954,8 +6154,9 @@
           "extent": [
             0.82,
             1.14,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "east-cup-goods": {
           "id": "east-cup-goods",
@@ -5976,8 +6177,9 @@
           "extent": [
             0.82,
             1.14,
-            0.72
-          ]
+            0.12
+          ],
+          "head": 0.72
         },
         "passage-goods": {
           "id": "passage-goods",
@@ -5998,8 +6200,9 @@
           "extent": [
             0.98,
             1.14,
-            0.65
-          ]
+            0.12
+          ],
+          "head": 0.65
         },
         "shipwright-foot-goods": {
           "id": "shipwright-foot-goods",
@@ -6016,9 +6219,10 @@
           "on": "shipwright-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "shipwright-crown-goods": {
           "id": "shipwright-crown-goods",
@@ -6035,10 +6239,11 @@
           "why": "his tools and the last of the ship’s bronze",
           "on": "shipwright-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "pilot-urn": {
           "id": "pilot-urn",
@@ -6073,9 +6278,10 @@
           "on": "pilot-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "pilot-crown-goods": {
           "id": "pilot-crown-goods",
@@ -6092,10 +6298,11 @@
           "why": "her horn and the chart of the southern passage",
           "on": "pilot-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "scribe-foot-goods": {
           "id": "scribe-foot-goods",
@@ -6112,9 +6319,10 @@
           "on": "scribe-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "scribe-crown-goods": {
           "id": "scribe-crown-goods",
@@ -6132,10 +6340,11 @@
           "why": "The Third Era Timeline beside the ink the scribe used to record the years",
           "on": "scribe-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "guard-urn": {
           "id": "guard-urn",
@@ -6169,9 +6378,10 @@
           "on": "guard-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "guard-crown-goods": {
           "id": "guard-crown-goods",
@@ -6188,10 +6398,11 @@
           "why": "the guard’s knife and the ties of her armour",
           "on": "guard-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "healer-foot-goods": {
           "id": "healer-foot-goods",
@@ -6209,9 +6420,10 @@
           "on": "healer-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "healer-crown-goods": {
           "id": "healer-crown-goods",
@@ -6228,10 +6440,11 @@
           "why": "his medicines in a glazed pot",
           "on": "healer-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "child-foot-goods": {
           "id": "child-foot-goods",
@@ -6248,9 +6461,10 @@
           "on": "child-foot",
           "extent": [
             0.91,
-            0.8,
-            0.94
-          ]
+            0.538,
+            0.12
+          ],
+          "head": 0.94
         },
         "child-crown-goods": {
           "id": "child-crown-goods",
@@ -6267,10 +6481,11 @@
           "why": "a shell and a doll that came all the way from home",
           "on": "child-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
-          ]
+            1.86,
+            0.538,
+            0.12
+          ],
+          "head": 0.53
         },
         "plunder": {
           "id": "plunder",
@@ -7683,8 +7898,9 @@
           "extent": [
             0.38,
             1.36,
-            0.44
-          ]
+            0.12
+          ],
+          "head": 0.44
         },
         "lick-west-goods": {
           "id": "lick-west-goods",
@@ -7703,8 +7919,9 @@
           "extent": [
             0.38,
             1.36,
-            0.44
-          ]
+            0.12
+          ],
+          "head": 0.44
         },
         "bed": {
           "id": "bed",
