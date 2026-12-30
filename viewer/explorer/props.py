@@ -74,25 +74,6 @@ def fish(k, i):
     k.turned((-.2, 0, .024), (1, 0, 0), [(x+.2, r*(.9), .8+.3*(j % 2)) for j, (x, r) in enumerate(X)], 'shell', 10, c, (False, False), .5, False)
     for s in (-1, 1): k.sheet((.145, 0, .024), (.21, s*.055, .026), (.20, s*.02, .024), (.145, s*.002, .024), 'shell', np.array(c)*.8); k.sheet((.21, s*.055, .0255), (.145, 0, .0235), (.145, s*.002, .0235), (.20, s*.02, .0235), 'shell', np.array(c)*.8)
     k.turned((-.165, .012, .036), (0, .4, 1), [(0, .006), (.003, .004)], 'clay', 6, .15, grain=False)
-@kind('hungfish')
-def hungfish(k, i):
-    """Three split fish on one cord, head down."""
-    k.round([(0, 0, .88), (.004, 0, .60), (0, 0, .52)], .004, 'bark', 5, 1.)
-    for j, (x, y, z, q) in enumerate(((-.07, .01, .60, 1.), (.07, -.02, .54, .92), (.0, .05, .47, .84))):
-        c = np.array(((.60, .52, .40), (.52, .46, .38), (.64, .50, .36))[(i+j) % 3]); L = .42*q; k.round([(0, 0, z+.10), (x, y, z)], .003, 'bark', 4, 1.)
-        k.turned((x, y, z), (x*.10, y*.1, -1), [(0, .006), (L*.10, .014), (L*.32, .046*q, .9), (L*.55, .054*q), (L*.80, .036*q, .8), (L, .008)], 'shell', 9, c, (False, False), .42, False)
-        for g in (-1, 1): k.sheet((x, y, z-.02), (x+g*.055, y, z+.055), (x+g*.02, y, z+.03), (x, y+.002, z), 'shell', c*.8); k.sheet((x+g*.055, y+.001, z+.055), (x, y+.001, z-.02), (x, y+.003, z), (x+g*.02, y+.001, z+.03), 'shell', c*.8)
-@kind('hungherbs')
-def hungherbs(k, i):
-    """A bunch hung head down on a cord."""
-    c = np.array(((.42, .54, .24), (.62, .60, .30), (.50, .40, .28), (.34, .46, .30))[i % 4]); k.round([(0, 0, .46), (0, 0, .36)], .004, 'bark', 5, 1.); k.tie((0, 0, .355), (0, 0, 1), .05, .05, 3, .004)
-    for j in range(15):
-        a = j*2.4; o = .025+.055*chance(j, i); L = .24+.12*chance(j, 3); d = np.array((math.cos(a), math.sin(a), 0)); p, q = d*.012+(0, 0, .37), d*o+(0, 0, .37-L); k.round([p, q], .0022, 'reed', 3, c, (False, False)); w = np.array((-math.sin(a), math.cos(a), 0))*.020
-        for f in (.45, .72, 1.): r = p+(q-p)*f; k.sheet(r-w, r+(q-p)*.18, r+w, r-(q-p)*.14, 'cloth', c*(.8+.4*chance(j, 7)))
-@kind('hungbasket')
-def hungbasket(k, i):
-    k.turned((0, 0, 0), Z, [(0, .10), (.02, .14), (.13, .185), (.25, .19), (.27, .20), (.27, .175), (.14, .16, .6), (.05, .11, .5)], 'mat', 14, 1., (True, False), grain=False)
-    for a in (0, 2.09, 4.19): k.round([(.19*math.cos(a), .19*math.sin(a), .26), (.10*math.cos(a), .10*math.sin(a), .50), (0, 0, .72)], .006, 'bark', 5, 1.1)
 @kind('apple fruit tomato egg eggs fig plum berry berries peach orange fruits nut onion potato yam')
 def fruit(k, i): c = ((.90, .22, .12), (.62, .70, .22), (1.05, .62, .20), (1.0, .92, .80))[i % 4]; ball(k, (0, 0, .036), .038, c, 'clay', 10, tall=.95); k.round([(0, 0, .066), (.004, 0, .082)], .0022, 'bark', 4, .6)
 @kind('root carrot leek ginger tuber trama radish turnip garlic')
@@ -286,11 +267,7 @@ def loom(k, i): [k.bar((x, y, 0), (x, y*.6, 1.7), .07) for x in (-.6, .6) for y 
 @kind('tanning frame')
 def tanning(k, i): [k.bar((x, 0, 0), (x*.94, .08, 1.7), .06) for x in (-.6, .6)]; [k.bar((-.68, .01+.06*(z > 1), z), (.68, .01+.06*(z > 1), z), .05) for z in (.18, 1.58)]; q = [(-.40, .02, .42), (.42, .02, .38), (.36, .07, 1.36), (-.38, .07, 1.40)]; k.sheet(*q, 'cloth', (.74, .58, .40)); k.sheet(*q[::-1], 'cloth', (.60, .44, .30)); [k.rope([p, r], .004, 1., 4, False) for p, r in zip(q, ((-.6, .02, .2), (.6, .02, .2), (.58, .07, 1.56), (-.58, .07, 1.56)))]
 @kind('grindstone wheel')
-def grindstone(k, i):
-    """A wheel of stone in a long frame, a trough under it and a seat behind."""
-    k.turned((-.07, .12, .56), (1, 0, 0), [(0, .27, .7), (.012, .30), (.128, .30), (.14, .27, .7)], 'clay', 24, (.62, .60, .55), grain=False); k.turned((-.078, .12, .56), (1, 0, 0), [(0, .05), (.156, .05)], 'beam0', 8, .8); k.round([(-.26, .12, .56), (.30, .12, .56)], .018, 'strap', 7, IRON)
-    for s in (-1, 1): k.bar((s*.18, -.72, .50), (s*.18, .52, .50), .07); [k.bar((s*.20, y, 0), (s*.17, y, .50), .065) for y in (-.62, .44)]
-    k.board(-.22, .22, -.74, -.38, .535, .575, 'board0'); k.board(-.12, .12, -.16, .40, .16, .30, 'board1'); [k.bar((-.18, y, .20), (.18, y, .20), .05) for y in (-.62, .44)]; k.round([(.30, .12, .56), (.30, .12, .38), (.40, .12, .38)], .014, 'strap', 6, IRON)
+def grindstone(k, i): k.turned((-.05, 0, .62), (1, 0, 0), [(0, .32), (.10, .32)], 'bone', 22, (.62, .60, .56), grain=False); k.round([(-.28, 0, .62), (.36, 0, .62)], .022, 'strap', 7, IRON); [k.bar((x, y, 0), (x, 0, .64), .06) for x in (-.18, .20) for y in (-.32, .32)]; k.bar((-.18, -.30, .08), (.20, -.30, .08), .05); k.round([(.36, 0, .62), (.36, 0, .45), (.46, 0, .45)], .014, 'strap', 6, IRON)
 @kind('block stump chopping')
 def block(k, i): k.turned((0, 0, 0), Z, [(0, .27), (.10, .25), (.50, .24)], 'bark', 14, 1., (True, True), grain=True)
 @kind('cart handcart wheelbarrow')
@@ -427,9 +404,9 @@ def tokens(t): return re.findall('[a-z]+', str(t).lower())
 
 
 FURNITURE = {'store': 'crate', 'shelf': 'shelf', 'hung': 'hanging', 'table': 'table', 'seat': 'stool', 'container': 'chest', 'bed': 'bed', 'station': 'table', 'small': 'box', 'rug': 'rug', 'hearth': 'cookpot'}
-SAID = {'hanging fish': 'hungfish', 'hanging basket': 'hungbasket', 'drying elves ear': 'hungherbs', 'drying frost mirriam': 'hungherbs', 'long-stemmed herb bunch': 'hungherbs', 'broad-leaved herb bunch': 'hungherbs', 'seed-head bunch': 'hungherbs', 'sleeping pallet': 'bedroll', 'work table': 'table', 'round table': 'roundtable', 'long bench': 'bench', 'back bench': 'backbench', 'tall jar': 'storejar', 'wide jar': 'storejar', 'murk jar': 'storejar', 'iron cooking pot': 'cookpot', 'cooking pot': 'cookpot', 'rope coil': 'rope', 'chopping block': 'block', 'straw post': 'dummy', 'armour stand': 'armourstand', 'weapon rack': 'weaponrack',
+SAID = {'sleeping pallet': 'bedroll', 'work table': 'table', 'round table': 'roundtable', 'long bench': 'bench', 'back bench': 'backbench', 'tall jar': 'storejar', 'wide jar': 'storejar', 'murk jar': 'storejar', 'iron cooking pot': 'cookpot', 'cooking pot': 'cookpot', 'rope coil': 'rope', 'chopping block': 'block', 'straw post': 'dummy', 'armour stand': 'armourstand', 'weapon rack': 'weaponrack',
         'shield stand': 'shieldstand', 'candle stand': 'candlestand', 'lidded basket': 'bigbasket', 'deep basket': 'bigbasket', 'wide basket': 'bigbasket', 'fish basket': 'bigbasket', 'net basket': 'bigbasket', 'wicker basket': 'bigbasket', 'hide frame': 'tanning', 'fish frame': 'tanning', 'cloak pegs': 'pegs', 'wall map': 'hanging', 'cloth rack': 'loom', 'strongbox': 'chest', 'counter': 'table',
-        'wood burner': 'forge', 'enchanting set': 'table', 'armour bench': 'table', 'washstand': 'table', 'table candle': 'candle', 'small rug': 'rug', 'mirror': 'hanging', 'painting': 'hanging', 'wind chimes': 'hanging', 'resin strings': 'hungherbs', 'candle lantern': 'lantern', 'spinning wheel': 'grindstone', 'handcart on its legs': 'cart', 'leaf tray': 'plate', 'drying net': 'net'}
+        'wood burner': 'forge', 'enchanting set': 'table', 'armour bench': 'table', 'washstand': 'table', 'table candle': 'candle', 'small rug': 'rug', 'mirror': 'hanging', 'painting': 'hanging', 'wind chimes': 'hanging', 'resin strings': 'herbs', 'candle lantern': 'lantern', 'spinning wheel': 'grindstone', 'handcart on its legs': 'cart', 'leaf tray': 'plate', 'drying net': 'net'}
 THING = dict(chain='rope', skeleton='bone', shackle='rope', shackles='rope', hinge='coin', clay='ore', ing='herbs', slime='bowl', loot='bone', resin='gem', milkof='jug', sa='bottle', lel='bottle', pot='kettle', crocodile='hide', bell='herbs', sap='gem', flower='herbs', gourd='fruit', cushion='cloth', soap='ingot', bark='hide', board='plate', stone='ore', rock='ore', iron='ingot', spider='crab', lamp='lantern', table='box')
 WALLED = {'hanging', 'pegs'}
 

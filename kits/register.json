@@ -270,13 +270,13 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
+   "cost": "heaviest view outside 94,459 triangles and 18 draws once joined, 10 sheets; heaviest 25 squares 97,715 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
-    "every flame, plant, falling water and Hist tree: a row or a stand-in here",
-    "every loose thing a player can take",
+    "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
+    "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
-   "pieces": "35 functions that take their sizes: outside 23, inside 3, fittings 9, and 16 furnishing groups",
+   "pieces": "34 functions that take their sizes: outside 22, inside 3, fittings 9, and 14 furnishing groups",
    "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
    "parts": [
     "kits/xanmeer-stone/"
@@ -298,10 +298,10 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
+   "cost": "heaviest view outside 94,459 triangles and 18 draws once joined, 10 sheets; heaviest 25 squares 97,715 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
-    "every flame, plant, falling water and Hist tree: a row or a stand-in here",
-    "every loose thing a player can take",
+    "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
+    "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
    "id": "xanmeer-ruin",
@@ -495,10 +495,10 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
+   "cost": "heaviest view outside 94,459 triangles and 18 draws once joined, 10 sheets; heaviest 25 squares 97,715 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
-    "every flame, plant, falling water and Hist tree: a row or a stand-in here",
-    "every loose thing a player can take",
+    "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
+    "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
    "pieces": "3 functions over the other two kits' pieces (drown, silt, egg_tier), and 2 furnishing groups",

@@ -54,7 +54,7 @@ def piece(f, kw, wet=None, tide=.35):
 
 class Place:
     def __init__(self, name, water=None, sky=False):
-        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.falls = [], [], [], [], [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
 
     def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
@@ -69,6 +69,7 @@ class Place:
         c, s = math.cos(yaw), math.sin(yaw)
         if getattr(m, 'berth', None): bx, by, bz, bl, bd = m.berth; extent = [bl, bd, 1.2]; at = (at[0]+c*bx-s*by, at[1]+s*bx+c*by, at[2]+bz)
         elif m is not None: P = np.concatenate([r[0].reshape(-1, 3) for q in m.parts.values() for r in q]); lo, hi = P.min(0), P.max(0); mid = (lo+hi)/2; extent = [*(hi-lo)[:2], getattr(m, 'top', hi[2])]; at = (at[0]+c*mid[0]-s*mid[1], at[1]+s*mid[0]+c*mid[1], at[2])
+        for i, z in enumerate(getattr(m, 'boards', ())[:-1]): self.reserves.append(dict(id=f'{id}-low{i}', role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round([*extent[:2], z], 3).tolist(), built=True))      # a row of goods for each board under the top one
         self.reserves.append(dict(id=id, role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round(extent, 3).tolist(), built=role == 'top'))
 
     def zone(self, name, lo, hi, high=3.): self.zones.append(dict(zone=name, lo=[round(float(v), 3) for v in lo], hi=[*[round(float(v), 3) for v in hi[:2]], round(lo[2]+high, 3)], headroom=high))

@@ -81,8 +81,12 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
     if state == 'hung':                                        # by two bronze straps on the edge it was hinged to, and a chain that caught it
         from lite import craft
-        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.36, .14, thick+.52), None, .012, '', 'XanMetal', .9, R); craft.chain(m, craft.sag((w/2-hole*.44, d/2+s*hole*.42, -thick+.02), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
-    if state == 'hung': block(m, (w/2+hole/2-.12, d/2, -thick-hole+.1), (.24, hole-.1, hole-.1), rot(0, .10), .03, '', R=R, rough=.1)
+        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.30, .11, thick+.52), None, .012, '', 'XanMetal', .42, R); craft.chain(m, craft.sag((w/2-hole*.44, d/2+s*hole*.42, -thick+.02), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
+    if state == 'hung':
+        A = rot(0, .10); o = np.array((w/2+hole/2-.12, d/2, -thick-hole+.1)); e = hole-.1; block(m, o, (.24, e, e), A, .05, '', R=R, rough=.14); x0, y0, x1, y1 = look.PANEL['keeper']
+        for g, back in ((-1, 0), (1, 1)): q = [o+A @ np.array((g*.128, s*e*.36, e*(.10 if t == 0 else .90))) for s, t in ((1, 0), (-1, 0), (-1, 1), (1, 1))]; uv = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; m.quad('XanRelief', *(q if not back else [q[1], q[0], q[3], q[2]]), uv, .95)      # a guardian cut on both faces
+    if state != 'none':
+        for g in (-1, 1): block(m, (w/2+g*(hole/2+.42), d/2, -thick-.25), (.34, d, .27), None, .035, 'uk', R=R, tone=.8, rough=.06)      # the beams that carry the floor, one each side of the trap
     return m
 
 

@@ -14,7 +14,7 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 
 | File | Pieces |
 | --- | --- |
-| `outside.py` | tier, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, fall, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry |
+| `outside.py` | tier, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry |
 | `inside.py` | wall (doors, niches, windows, bays, cut rock), ceiling, chamber |
 | `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin |
 | `groups.py`, `furnish.json` | the people's furnishing set: `group('xanmeer-stone', 'dried food', over='zone:A', x=.4, y=.5)` |
@@ -25,7 +25,7 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 ## Six outlines
 
 1. **Tselan**: `house` and `loggia` rows, each on the roof of the last, and `crane` on the `quay`: one broad stair with a crane against the sky.
-2. **Ayiin**: four `tier` steps on every side, `channel` to each edge and `fall` over it, `house` fronts behind the water: a black pyramid in a white cloud.
+2. **Ayiin**: four `tier` steps on every side, `channel` with a spout to each edge, `house` fronts behind the water: a black pyramid in a white cloud.
 3. **Oxayo**: `kits/xanmeer-ruin`'s `drum`, seven high, with this kit's `house` doors and windows and `quay` below: a round tower on a rise.
 4. **Undercut Hill**: `quarry` benches, `ramp` and `blocks` under a lid of rock: daylight under a wooded hill.
 5. **A terrace farm**: `tier` at 1.22 m, `bed` along each, one `house` at the top, `channel` down the middle: a green stair with a small square head.
@@ -37,4 +37,4 @@ Soulrest takes tier, flight and black stone for the bare sides of its pyramid. S
 
 ## Left for the place
 
-Undercut Hill's lid and four legs; Oxayo's pointed tie-stones and horn; Ayiin's bronze gates; Tselan's buried Velothi street; Soulrest's Palace, avenue and ministries. The falling water is a stand-in: the game's own goes at the rows of `draft/falls.json`.
+Undercut Hill's lid and four legs; Oxayo's pointed tie-stones and horn; Ayiin's bronze gates; Tselan's buried Velothi street; Soulrest's Palace, avenue and ministries. No water is in the kit: `channel` with a spout, `basin` and `carved.head` hold it, and each spot where it falls or runs is a row of `docs/identities/xanmeer/water.json`, which the water lane fills.

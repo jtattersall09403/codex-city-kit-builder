@@ -59,7 +59,7 @@ def shelf(L=1.8, boards=3, d=.34, gap=.46, foot=.52, seed=1):
     m = Mesh(); R = random.Random(f'shelves{L}{boards}{seed}')
     for i in range(boards):
         z = foot+gap*i; block(m, (0, -d/2, z), (L, d, .07), None, .018, 'k', R=R, rough=.04); m.solid((0, -d/2, z+.035), (L, d, .07)); [block(m, (g*(L/2-.22), -d*.36, z-.16), (.14, d*.72, .16), None, .03, 'ku', R=R) for g in (-1, 1)]
-    return m
+    m.boards = [foot+gap*i+.07 for i in range(boards)]; return m
 
 
 def basin(w=1.8, d=1.3, h=.52, seed=1):
@@ -75,8 +75,8 @@ def cold_brazier(h=.98, r=.40, seed=1):
 
 
 def oil_lamp(r=.085, seed=1):
-    """A lamp of carved soapstone as wide as a hand: oil and a wick. For a niche, a step or the top of a post."""
-    m = Mesh(); m.lathe(SLAB, (0, 0, 0), [(r*.62, 0), (r*.70, .015), (r*.95, .035), (r, .055), (r*.84, .056), (r*.60, .034), (.004, .030)], 10, [.7, .75, .9, 1.05, .8, .45, .4], wraps=1); block(m, (0, -r*.98, .034), (.05, .06, .022), None, .006, '', R=random.Random(seed)); m.solid((0, 0, .03), (2*r, 2*r, .06)); m.fire = ('candle', (0, -r*.55, .056), .05); return m
+    """A lamp hollowed out of one squared stone that is bedded where it stands: oil, a lip and a wick. Nobody takes it for a dish: it is a building stone. For a niche, a step or a post."""
+    m = Mesh(); R = random.Random(f'lamp{seed}'); block(m, (0, .01, 0), (r*4.2, r*3.4, .10), None, .02, 'd', R=R, rough=.10, tone=.9); m.lathe(SLAB, (0, 0, .085), [(r*1.35, 0), (r*1.42, .02), (r*1.30, .034), (r*1.12, .035), (r*.80, .012), (.004, .008)], 12, [.8, .95, 1.05, .8, .4, .3], wraps=1); block(m, (0, -r*1.45, .095), (.06, .09, .026), None, .006, '', R=R); m.solid((0, 0, .06), (r*4.2, r*3.4, .12)); m.fire = ('candle', (0, -r*.95, .12), .05); return m
 
 
 PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin)}

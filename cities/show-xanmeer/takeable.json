@@ -1,0 +1,814 @@
+[
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-1.jpg",
+  "where": "drowned-temple",
+  "none": true
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-3.jpg",
+  "where": "drowned-temple",
+  "thing": "trailing pale-green vine clump hanging over the lower terrace ledge, left",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-3.jpg",
+  "where": "drowned-temple",
+  "thing": "trailing pale-green vine clump hanging over the upper terrace ledge, centre",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-3.jpg",
+  "where": "drowned-temple",
+  "thing": "leafy fern-like herbs growing at the foot of the wall, bottom centre",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "two wooden-hilted knives hanging on the back wall above the table",
+  "item": "Skyrim.esm:01397E"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "two round woven wicker discs (shields or mats) hanging on the back wall",
+  "fixed": "hung up on the wall or the line it belongs to, tied to it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "small stacked clay cups on the table top, left",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "dark handled pan on the table top, centre",
+  "item": "King of the Murkmire.esp:1AD5D1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "round clay pot on the table top, right",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "clay cup on the lower shelf of the table, left",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "hourglass-shaped drum on the lower shelf",
+  "item": "King of the Murkmire.esp:1AD5D1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "clay pot on the lower shelf, right",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "coil of rope on the floor right of the big basket",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-4.jpg",
+  "where": "drowned-temple",
+  "thing": "stack of firewood logs on the floor, left",
+  "fixed": "a stack of split logs, 0.6 m long and tied: too big to carry, like the game's own wood piles"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-5.jpg",
+  "where": "WaterHall",
+  "thing": "small pale stone figurine on the altar at the far end",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-5.jpg",
+  "where": "WaterHall",
+  "thing": "small red clay pot on the floor by the right-hand pillars",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-5.jpg",
+  "where": "WaterHall",
+  "thing": "small pale object in the lit wall niche, left",
+  "item": "Skyrim.esm:0319E4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-6.jpg",
+  "where": "WaterHall",
+  "thing": "cluster of small stacked clay pots on the far floor by the wall",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-6.jpg",
+  "where": "WaterHall",
+  "thing": "single small clay pot beside the far pillar",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-6.jpg",
+  "where": "WaterHall",
+  "thing": "small squat red pot on the floor at the right edge of the pool",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-6.jpg",
+  "where": "WaterHall",
+  "thing": "glowing white egg-shaped object on a niche ledge, far right",
+  "fixed": "a vakka stone clenched in a socket that is one with the stone under it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-6.jpg",
+  "where": "WaterHall",
+  "thing": "coil of rope in the mouth of the big foreground jar",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "glowing pointed crystal in the middle of the stone table",
+  "fixed": "a vakka stone clenched in a socket that is one with the stone under it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "two metal ingots on the stone table",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "small lidded clay pot on the table, right",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "small lidded clay pot at the far edge of the table",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "loose coins on the table, front",
+  "item": "King of the Murkmire.esp:19DFC8"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "small coin-like or gem trinkets on the table, left corner",
+  "item": "King of the Murkmire.esp:19DFC8"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "small pale figurine on the stepped altar at the back",
+  "item": "Skyrim.esm:0319E4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "two small clay cups on the altar",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "pale bundle (cloth or bones) on the altar",
+  "item": "Skyrim.esm:0319E4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "flat red clay plate on the altar",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-8.jpg",
+  "where": "WaterHall",
+  "thing": "small pale item at the right end of the altar",
+  "item": "Skyrim.esm:0319E4"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-10.jpg",
+  "where": "drowned-temple",
+  "thing": "trailing green vines hanging over the terrace ledges",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-12.jpg",
+  "where": "drowned-temple",
+  "thing": "trailing green vine clump hanging over the terrace edge, left",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/drowned-temple-14.jpg",
+  "where": "WaterHall",
+  "none": true
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-1.jpg",
+  "where": "stair-street",
+  "thing": "leafy plants growing in the rooftop planter beds",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-1.jpg",
+  "where": "stair-street",
+  "thing": "coil of rope on the quay at the foot of the crane",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-1.jpg",
+  "where": "stair-street",
+  "thing": "small clay pot on the quay near the big basket",
+  "fixed": "a store jar as high as a knee, full: too heavy to carry"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-3.jpg",
+  "where": "stair-street",
+  "thing": "trailing vines hanging from the roof edge, upper left and centre",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-3.jpg",
+  "where": "stair-street",
+  "thing": "ferns and leafy herbs growing at the foot of the wall by the lantern",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-3.jpg",
+  "where": "stair-street",
+  "thing": "small stack of firewood logs on the ground beside the woven basket",
+  "fixed": "a lidded basket as wide as an arm is long, full: too big to carry"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-4.jpg",
+  "where": "stair-street",
+  "thing": "red-brown shirt hanging on the washing line, right",
+  "fixed": "hung up on the wall or the line it belongs to, tied to it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-4.jpg",
+  "where": "stair-street",
+  "thing": "two cloths (tan and green) hanging on the washing line",
+  "fixed": "hung up on the wall or the line it belongs to, tied to it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-4.jpg",
+  "where": "stair-street",
+  "thing": "small red clay pot on the ground left of the big basket",
+  "fixed": "a store jar as high as a knee, full: too heavy to carry"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-4.jpg",
+  "where": "stair-street",
+  "thing": "coil of rope on the ground beside the big basket",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-5.jpg",
+  "where": "stair-street",
+  "thing": "trailing vines hanging from the roof edge above the colonnade",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-5.jpg",
+  "where": "stair-street",
+  "thing": "leafy plants growing in the planter bed, right",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "two small lanterns standing on the stone counter",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "flat red clay plate on the counter, left end",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "small metal tools on the counter",
+  "item": "Journey to Baan Malur.esp:04EF1F"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "brown block (wood or bar) on the counter",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "two brown clay jugs on the upper shelf of the niche",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "small lantern at the back of the niche shelf",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "cluster of small cups and bowls (terracotta and green) on the niche shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "clay cup on the lower ledge inside the niche",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "round clay pot on the right-hand upper shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "clay cups on the right-hand upper shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "small spouted or spider-legged clay vessel on the right-hand upper shelf",
+  "item": "King of the Murkmire.esp:19DFC9"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
+  "where": "CarverShop",
+  "thing": "flat brown items on the right-hand upper shelf",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "dark red-brown mug on the slatted table",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "two red wooden spoons on the slatted table",
+  "item": "ArgonianLakeHouse.esl:00000C"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "round woven tray or platter on the slatted table",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "pale green jugs on the upper wall shelf at the far end",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "small clay cups and bowls on the same far shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "small pale green lidded pots at either end of the far shelf",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "coils of rope or cord hanging on pegs on the left wall",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
+  "where": "SleepersHouse",
+  "thing": "stack of firewood sticks on the floor at the far right",
+  "fixed": "a stack of split logs, 0.6 m long and tied: too big to carry, like the game's own wood piles"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "bunch of dried flowers or herbs hanging from the ceiling",
+  "item": "Skyrim.esm:034D2D"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "small candle or oil lamp on the niche ledge, left",
+  "fixed": "a lamp hollowed out of a squared stone that is bedded where it stands"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "small clay pot on the floor beside the big jar",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "stack of firewood sticks on the floor by the steps",
+  "fixed": "a stack of split logs, 0.6 m long and tied: too big to carry, like the game's own wood piles"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "small clay cup on the stepped shelf at the back",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "clay vessel on the stepped shelf at the back",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "pale stone or clay figures on the stepped shelf at the back",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
+  "where": "ElderHouse",
+  "thing": "stacked small round clay pots in the right-hand corner by the bed",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-9.jpg",
+  "where": "stair-street",
+  "thing": "leafy fern growing at the foot of the shrine stairs",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "two small lanterns on the stone counter",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "small brass or wooden bits (coins or tools) on the counter",
+  "item": "Journey to Baan Malur.esp:04EF1F"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "metal ingot or brown block on the counter",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "flat red clay plate on the counter",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "coils of rope or cord hanging on pegs on the back wall",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "small lantern on the upper right shelf",
+  "item": "Skyrim.esm:0318EC"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "pale small jar on the upper right shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "flat clay dishes and a dark tray on the upper right shelf",
+  "item": "Skyrim.esm:05ADA1"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "white and pale green items on the upper right shelf, far right",
+  "item": "King of the Murkmire.esp:19DFC9"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
+  "where": "CarverShop",
+  "thing": "clay cup on the middle right shelf",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-13.jpg",
+  "where": "SleepersHouse",
+  "thing": "row of long blades hanging on the wall rack, left",
+  "fixed": "hung up on the wall or the line it belongs to, tied to it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-13.jpg",
+  "where": "SleepersHouse",
+  "thing": "clay cup on the table by the stools",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-13.jpg",
+  "where": "SleepersHouse",
+  "thing": "coils of rope or cord hanging on pegs on the right wall",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/stair-street-14.jpg",
+  "where": "ElderHouse",
+  "thing": "small clay cup on the side table at the far right",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-1.jpg",
+  "where": "crocodile-light",
+  "thing": "tufts of moss hanging from the roof of the stone crocodile mouth",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-1.jpg",
+  "where": "crocodile-light",
+  "thing": "small pale clay jug on the terrace, right of the stairs",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-1.jpg",
+  "where": "crocodile-light",
+  "thing": "leafy fern plants along the left terrace edge",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-3.jpg",
+  "where": "crocodile-light",
+  "thing": "leafy fern plants growing on the terrace at both sides outside the jaws",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-5.jpg",
+  "where": "LampRooms",
+  "thing": "two small clay cups on the sill of the back window niche",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-5.jpg",
+  "where": "LampRooms",
+  "thing": "large pale jug or flask on the floor by the back wall",
+  "item": "Skyrim.esm:02C35A"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "three red clay mugs on the table",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "flat red clay plate on the table",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "two bottles (one brown, one pale) on the table",
+  "item": "Skyrim.esm:02C35A"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "small dark utensil on the table",
+  "item": "Skyrim.esm:01397E"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "small candle or oil lamp on the window niche sill",
+  "fixed": "a lamp hollowed out of a squared stone that is bedded where it stands"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "large pale jug on the floor beside the table",
+  "item": "Skyrim.esm:02C35A"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-6.jpg",
+  "where": "LampRooms",
+  "thing": "round coil or flat dish on the floor by the back wall",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-7.jpg",
+  "where": "LampRooms",
+  "none": true
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/crocodile-light-8.jpg",
+  "where": "LampRooms",
+  "none": true
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-1.jpg",
+  "where": "idol-pit",
+  "thing": "trailing green vines draped over the pit ledges",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-1.jpg",
+  "where": "idol-pit",
+  "thing": "hanging bundles of dry roots or vines on the upper pit wall",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-3.jpg",
+  "where": "idol-pit",
+  "thing": "trailing green vines over the pit ledges and under the seated idols",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-3.jpg",
+  "where": "idol-pit",
+  "thing": "tufts of grass or herbs on the bare earth in the foreground",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-4.jpg",
+  "where": "idol-pit",
+  "thing": "trailing green vine clumps hanging from the ledges above the doors",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "three green jugs on the upper wall shelf",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "three lit candles on the upper wall shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "dark trays or flat items on the upper wall shelf",
+  "item": "Skyrim.esm:01ACB9"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "small pale stone or item on the upper wall shelf",
+  "item": "Skyrim.esm:01ACB9"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "four coils of rope hanging on pegs, right wall",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "two clay cups on the small table",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "flat red clay plate on the small table",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "small items (dish and stacked pieces) on the window niche sill",
+  "item": "ArgonianLakeHouse.esl:000009"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
+  "where": "QuarryCave",
+  "thing": "two small spindle-shaped objects hanging on the left wall above the bed",
+  "fixed": "hung up on the wall or the line it belongs to, tied to it"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-6.jpg",
+  "where": "IdolHall",
+  "thing": "small oil lamp on the floor, bottom left",
+  "fixed": "a lamp hollowed out of a squared stone that is bedded where it stands"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-6.jpg",
+  "where": "IdolHall",
+  "thing": "small oil lamp on the floor, bottom right",
+  "fixed": "a lamp hollowed out of a squared stone that is bedded where it stands"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-6.jpg",
+  "where": "IdolHall",
+  "thing": "small orange clay pots half hidden behind the walkway",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-7.jpg",
+  "where": "IdolHall",
+  "thing": "stack of small clay pots on the floor by the back wall, left",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-10.jpg",
+  "where": "idol-pit",
+  "thing": "trailing vines hanging from the statue ledge, upper left",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-10.jpg",
+  "where": "idol-pit",
+  "thing": "flat clay dishes or discs on the wooden table",
+  "item": "HearthFires.esm:003011"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-10.jpg",
+  "where": "idol-pit",
+  "thing": "small round clay lid or bowl on the wooden table",
+  "item": "HearthFires.esm:003011"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-10.jpg",
+  "where": "idol-pit",
+  "thing": "small tools or utensils on the wooden table",
+  "item": "Journey to Baan Malur.esp:04EF1F"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-10.jpg",
+  "where": "idol-pit",
+  "thing": "leafy green herb beside the table by the wall",
+  "fixed": "a growing plant, rooted in the joint or the bed it stands in: a row of plants.json"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "coils of rope hanging on pegs, upper right",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "jugs and bottles on the lit upper shelf, right",
+  "item": "Skyrim.esm:0F2012"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "small cups or candle pots on the lit upper shelf",
+  "item": "Skyrim.esm:0B9BE0"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "clay cups on the small table",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "small stone bowl or item at the end of the bed",
+  "item": "ArgonianLakeHouse.esl:00000B"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "small woven basket on the floor by the far wall",
+  "fixed": "a lidded basket as wide as an arm is long, full: too big to carry"
+ },
+ {
+  "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",
+  "where": "QuarryCave",
+  "thing": "coil of rope in the mouth of the big jar, bottom right",
+  "fixed": "line hung up on its pegs or its post, as part of the room; what lay coiled on the floor was taken out"
+ }
+]

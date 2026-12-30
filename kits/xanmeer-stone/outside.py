@@ -203,7 +203,7 @@ def channel(L=2*U, w=.55, seed=1, spout=False):
     m = Mesh(); R = random.Random(f'channel{L}{seed}{spout}')
     for s in (-1, 1): course(m, (0, s*(w/2+.17)+.17), (L, s*(w/2+.17)+.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .015, rough=.1); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, .55); m.solid((L/2, 0, 0), (L, w, .24))
-    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*(w/2+.06), .14), (1.0, .16, .20), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2))
+    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*(w/2+.06), .14), (1.0, .16, .20), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+c, .30), None, .05, 'd', R=R, rough=.08) for a, b, c, z in ((-.16, 1.6, .10, -.36), (-.42, 1.08, -.12, -.66))]      # two courses that step out and carry the spout
     return weather(m)
 
 
@@ -258,25 +258,6 @@ def crane(seed=1):
     sys.path.append(str(look.ROOT/'tools'))
     import cranes_proof as cp
     pins = craft.Stock('XanMetal', {**look.BRONZE.rows, 'a': look.BRONZE.rows['bar']}, 1., 'bronze'); cp.stocks = lambda: (look.WOOD, pins, look.REED); m = Mesh(); cp.tsonac(m); rows = m.parts.pop('block'); m.parts[SLAB] = [(P, UV, C*.95, N) for P, UV, C, N in rows]; m.solid((-.3, 0, 1.6), (3.6, 2.4, 3.2)); return m
-
-
-def _foam(m, w, seed):
-    r = np.random.default_rng(seed)
-    for i in range(16): a = r.uniform(0, math.tau); x, y = r.uniform(-w/2, w/2), -.50+r.uniform(-.16, .22); s, z = r.uniform(.12, .30), r.uniform(.10, .34); c, q = math.cos(a)*s, math.sin(a)*s; u = r.uniform(0, .7); m.quad('XanFall', (x-c, y-q, -.02), (x+c, y+q, -.02), (x+c*.6, y+q*.6, z), (x-c*.6, y-q*.6, z), [(u, 0), (u+.2, 0), (u+.2, .10), (u, .10)], 1.15)
-
-
-def stream(L=2., w=.8, seed=1):
-    """Water running in a channel along x, for our own pictures: a dark bed and what glitters on it. The game's own water lies here."""
-    m = Mesh(); n = max(1, round(L/1.5)); [(m.quad('XanGoods' if False else SLAB, (L*i/n, -w/2, 0), (L*(i+1)/n, -w/2, 0), (L*(i+1)/n, w/2, 0), (L*i/n, w/2, 0), None, np.array([.10, .17, .15])), m.quad('XanFall', (L*i/n, -w/2, .012), (L*(i+1)/n, -w/2, .012), (L*(i+1)/n, w/2, .012), (L*i/n, w/2, .012), [(.1+.37*i, .0), (.1+.37*i, .5), (.1+.37*i+w/5, .5), (.1+.37*i+w/5, 0)], .55)) for i in range(n)]; return m
-
-
-def fall(w=1.1, h=3.4, seed=1):
-    """Falling water for our own pictures. In the game the game's own fall stands here."""
-    m = Mesh(); n = 7
-    _foam(m, w, seed)
-    for k, (o, t) in enumerate(((.0, .62), (.07, .85), (.13, 1.))):
-        S = np.linspace(-w/2, w/2, 6); T = np.linspace(0, 1, n); P = np.array([[(s*(1+.12*t_), -o-.42*math.sqrt(t_)-.03*math.cos(9*s+k*2), h*(1-t_)) for s in S] for t_ in T]); UV = np.array([[(s/w*.5+.5*k+.5, 1-t_*h/4) for s in S] for t_ in T]); m.grid('XanFall', P, UV, np.ones(3)*t, flip=True)
-    return m
 
 
 EARTH = np.array([.40, .31, .22])
@@ -373,4 +354,4 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape, stream)}
+PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}

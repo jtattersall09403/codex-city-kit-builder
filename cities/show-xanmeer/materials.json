@@ -50,12 +50,6 @@
  "XanGlow": {
   "by": "glass.window"
  },
- "XanFall": {
-  "new": "falling water, a stand-in for the game's own fall in our pictures",
-  "tried": "glass.window and cloth.cloth, both read as a solid sheet with an edge; the library has no water",
-  "since": "2026-12-30",
-  "only_here": "the game has its own moving falls, and the intake puts one in this one's place"
- },
  "XanCarve": {
   "by": "stone.hide"
  }

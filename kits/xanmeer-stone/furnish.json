@@ -76,7 +76,7 @@
    "rows": [
     {
      "id": "hang-1",
-     "piece": "resin strings",
+     "piece": "drying elves ear",
      "role": "store",
      "put": {
       "over": "$over",
@@ -91,11 +91,11 @@
        ]
       ]
      },
-     "why": "onions and peppers on strings"
+     "why": "elves ear, hung head down; whoever wants some takes it from the bunch"
     },
     {
      "id": "hang-2",
-     "piece": "long-stemmed herb bunch",
+     "piece": "drying frost mirriam",
      "role": "store",
      "put": {
       "over": "$over",
@@ -110,30 +110,11 @@
        ]
       ]
      },
-     "why": "healing herbs, hung head down"
-    },
-    {
-     "id": "hang-3",
-     "piece": "hanging fish",
-     "role": "store",
-     "put": {
-      "over": "$over",
-      "where": [
-       [
-        "$x",
-        0.08
-       ],
-       [
-        "$y",
-        -0.03
-       ]
-      ]
-     },
-     "why": "river fish, split and smoked"
+     "why": "frost mirriam for the pot and for fevers, taken from the bunch"
     },
     {
      "id": "hang-4",
-     "piece": "broad-leaved herb bunch",
+     "piece": "drying elves ear",
      "role": "store",
      "put": {
       "over": "$over",
@@ -148,7 +129,7 @@
        ]
       ]
      },
-     "why": "leaves for tea"
+     "why": "a second bunch, hung later and still green"
     }
    ]
   },

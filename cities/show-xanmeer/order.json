@@ -75,6 +75,11 @@
   "for": "the elder's sister weaves in the street"
  },
  {
+  "space": "CookEdge",
+  "made_by": "street.py:STRIPS",
+  "for": "food dries in the sun before the cooks"
+ },
+ {
   "space": "RoofEdge",
   "made_by": "street.py:STRIPS",
   "for": "roots and washing dry in the sun"

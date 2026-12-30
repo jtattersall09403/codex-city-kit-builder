@@ -82,12 +82,17 @@ def outdoors():
     P.put(outside.house, (sx, o, top+3.0-.30), 0., w=u(4.6), d=u(2.6), h=.30, crown='wave', parapet=.38, who='sleeper', doors=()); P.put(inside.ceiling, (sx-2.2*U, o-1.2*U, top+3.0), 0., w=u(4.4), d=u(2.4), kind='sleeper', beams=1); P.put(relics.altar, (sx, o+.2, top), 0., w=1.7, who='sleeper'); P.put(fittings.firebowl, (sx-1.15*U, o-.2, top), 0.); P.put(fittings.cold_brazier, (sx+1.15*U, o-.2, top), 0.)       # one burns, one is for water: two fires so near cost what one does not
     P.put(carved.head, (fx, o-2.5*U-.05, z3+.02), 0., L=1.7)
     # the water: out of the head, along the street, over three edges
-    w0 = 1.0; P.put(outside.channel, (fx, o-2.5*U-1.75, z3), -math.pi/2, L=round(o-2.5*U-1.75-(Y2+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, Y2-.2, z), 0., w=w0-.1, h=S+.1, tag='game'); P.falls.append(dict(id='upper', at=[fx, Y2-.4, z+S+.1], high=S, wide=w0, turn=0.))
-    P.put(outside.channel, (fx, Y2-.9, z), -math.pi/2, L=round(Y2-.9-(Y1+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, Y1-.2, Q), 0., w=w0-.1, h=S+.1, tag='game'); P.falls.append(dict(id='lower', at=[fx, Y1-.4, Q+S+.1], high=S, wide=w0, turn=0.)); P.put(outside.channel, (fx, Y1-.9, Q), -math.pi/2, L=round(Y1-.9-(RIVER+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, RIVER-.2, -1.6), 0., w=w0-.1, h=Q+1.7, tag='game')
+    w0 = 1.0; P.put(outside.channel, (fx, o-2.5*U-1.75, z3), -math.pi/2, L=round(o-2.5*U-1.75-(Y2+.6), 4), w=w0, spout=True);
+    P.put(outside.channel, (fx, Y2-.9, z), -math.pi/2, L=round(Y2-.9-(Y1+.6), 4), w=w0, spout=True); P.put(outside.channel, (fx, Y1-.9, Q), -math.pi/2, L=round(Y1-.9-(RIVER+.6), 4), w=w0, spout=True)
     for y, zz, d in ((Y1, Q, 5.5), (Y2, z, 5.5)):       # the back and the bed of the slot
+        P.put(outside.paving, (WF[0]-.3, y-.35, zz-.015), 0., w=round(WF[1]-WF[0]+.6, 4), d=1.75, seed=5); P.put(outside.paving, (WF[0]-.45, y+1.0, zz+S-.035), 0., w=round(WF[1]-WF[0]+.9, 4), d=round(d+3.3-1.0, 4), seed=6)      # the slot's floor, and what shuts the joints of the street over it
         P.wall((WF[0], y+1.3), (WF[1], y+1.3), zz, S-.1, kind='sleeper', band=None, plinth=False); P.put(outside.paving, (WF[0], y+.9, zz+S), 0., w=round(WF[1]-WF[0], 4), d=round(d+3.3-.9, 4), seed=4); P.put(fittings.basin, (fx, y-.62, zz), 0., w=1.75, d=1.3)
-    for ya, yb, zz in ((o-2.5*U-1.75, Y2+.6, z3), (Y2-.9, Y1+.6, z), (Y1-.9, RIVER+.6, Q)): P.put(outside.stream, (fx, ya, zz+.20), -math.pi/2, L=round(ya-yb+.9, 4), w=w0+.06, tag='game')
-    for y, zz in ((Y1, Q), (Y2, z)): P.put(outside.stream, (fx-.66, y-.62, zz+.38), 0., L=1.32, w=.88, tag='game')
+    # the water itself is the water lane's: each spot is a row of docs/identities/xanmeer/water.json, written by water.py from these
+    heads = ((o-2.5*U-1.75, Y2+.6, z3), (Y2-.9, Y1+.6, z), (Y1-.9, RIVER+.6, Q)); W_ = P.waters
+    for n_, (ya, yb, zz) in zip(('upper', 'middle', 'lower'), heads): W_.append(dict(kind='channel', top=[fx, ya, zz+.20], foot=[fx, yb-.8, zz+.20], wide=w0, deep=.18, why=f'the spring runs along the {n_} street in a cut channel'))
+    for n_, y, zz, foot in (('upper', Y2, z3, z+.38), ('middle', Y1, z, Q+.38), ('last', RIVER, Q, 0.)): W_.append(dict(kind='fall', top=[fx, y-.2, zz+.20], foot=[fx, y-.62, foot], wide=w0-.1, deep=.18, why=f'the {n_} fall: over a stone spout '+('into the river' if n_ == 'last' else 'into a basin that spills into the next channel')))
+    for n_, y, zz in (('upper', Y2, z), ('lower', Y1, Q)): W_.append(dict(kind='pool', top=[fx, y-.62, zz+.38], foot=[fx, y-.62, zz+.10], wide=1.32, deep=.28, why=f'the {n_} basin that takes the fall'))
+    W_.append(dict(kind='spout', top=[fx, o-2.5*U-1.6, z3+.45], foot=[fx, o-2.5*U-1.75, z3+.20], wide=.5, deep=.1, why='the spring comes out of the stone head\'s mouth'))
     for y, zz in ((RIVER+4.0, Q), (Y1-3.2, Q), (Y1+6.9, z), (Y3+.2, z3)): P.put(outside.crossing, (fx, y, zz), 0., w=w0)
     # what is grown and kept on the roofs
     beds = [(-9.2, Y1+1.35, z, 3.4), (-7.2, Y1+3.6, z, 1.6), (-1.6, Y1+1.35, z, 3.0), (1.4, Y1+1.35, z, 2.4), (7.4, Y1+1.35, z, 3.6), (9.7, Y1+3.4, z, 1.8), (-9.2, Y2+1.35, z3, 3.2), (-5.6, Y2+1.35, z3, 2.8), (-1.8, Y2+1.35, z3, 2.6), (1.4, Y2+1.35, z3, 2.6), (9.5, Y2+1.4, z3, 2.2), (9.5, Y2+3.4, z3, 2.2), (-9.4, Y3+1.35, z3+S, 2.4), (-6.8, Y3+1.35, z3+S, 2.4), (8.6, Y3+4, z3, 3.4), (8.6, Y3+6.2, z3, 3.4), (8.6, Y3+8.4, z3, 3.4)]
@@ -111,8 +116,8 @@ def outdoors():
     for i, (x, y, zz, w_, dye) in enumerate(((-8.3*U, Y1, Q, 1.3, 'jade'), (-7.2*U, Y1, Q, 1.1, 'red'), (-.2*U, Y1, Q, 1.2, 'straw'), (.7*U, Y1, Q, 1.0, 'red'), (8.6*U, Y1, Q, 1.3, 'jade'), (-6.8*U, Y2, z, 1.2, 'red'), (-5.9*U, Y2, z, 1.1, 'straw'), (.2*U, Y2, z, 1.2, 'jade'), (-8.4*U, Y3, z3, 1.3, 'red'))): P.put(outside.drape, (x, y, zz+S-.22), 0., w=w_, dye=dye, seed=1+i % 3, front=(.62, .8, .5)[i % 3])
     P.land = land; P.ground = ground(land, (-52, -46), (52, 50)); jungle(P, land, (-52, RIVER-1), (52, 50), lambda x, y: max(abs(x)-W-1.8, y-Y3-13.8) if y > RIVER+1 else abs(x)-W-1.8, tries=2600, seed=8, trees=.40, belt=1.6)
     for x, y, zz, L, d in ((WF[0]-1.6, Y1-.0, Q+S+.5, 1.5, 1.3), (WF[1]+.1, Y1-.0, Q+S+.4, 1.6, 1.1), (WF[0]-1.4, Y2, z+S+.5, 1.3, 1.2), (WF[1]+.1, Y2, z+S-.05, 1.8, 1.0)): P.put(outside.wall_creeper, (x, y-.12, zz-S), 0., L=L, h=S, seed=int(x*3) % 7, full=.9)      # green where the spray falls
-    for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.5), (10.6*U, RIVER+.5), Q, 9, 12)): seam(P, a, b, zz, n, q)
-    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-10.3*U, Y2-1.1, z+1.7), (fx-1, Y2-.2, z+1.3), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
+    for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.72), (10.6*U, RIVER+.72), Q, 9, 12)): seam(P, a, b, zz, n, q)
+    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-W+1.0, Y2-3.3, z+1.75), (fx-4, Y2-.9, z+1.1), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
 
 
@@ -178,7 +183,9 @@ def strip(name, box, z, title, about, holder='the hamlet', uses=(), walk=None, *
     """A stretch of street against a house's front, or along an open edge, furnished as a space of its own."""
     def f():
         P = part(name, box, z+.02, title=title, about=about, holder=holder, arrival=[box[0]-2.6, box[1]+.1, z+.02, -math.pi/2], **k); P.use('walk', (*(walk or ((box[0]+box[2])/2, (box[1]+box[3])/2)), z+.02), (1., .9), 'the way along')
-        for n, at, size in uses: P.use(n, (*at, z+.02), size, n)
+        for n, at, size in uses:
+            P.use(n, (*at, z+.02), size, n)
+            if n in ('dry', 'sort'): P.reserve(f'{n}-top', (*at, z+.02), math.pi, extent=[1.5, .75, .03])      # what is laid out on the mat
         return P
     return f
 
@@ -190,5 +197,6 @@ STRIPS = dict(
     QuayEdge=strip('QuayEdge', (-5.6*U, RIVER+.75, -.2*U, RIVER+4.2), Q, 'The edge of the quay', 'Nets and fish dry over the water.', 'the boatman', walk=(-2.9*U, RIVER+3.4), uses=(('edge', (-2.6*U, RIVER+1.3), (1.6, .8)),)),
     QuayEast=strip('QuayEast', (5.6*U, RIVER+.75, 9.0*U, RIVER+4.2), Q, 'The fishers\' end of the quay', 'The boats tie up here, and the catch is sorted on the stones.', 'the boatman', walk=(7.3*U, RIVER+3.4), uses=(('edge', (7.0*U, RIVER+1.3), (1.6, .8)),)),
     MiddleStreet=strip('MiddleStreet', (-1.9*U, Y2-2.0, 3.0*U, Y2-.16), Z1, "Before the elder's house", 'The street over the roofs, where the elder\'s sister weaves.'),
+    CookEdge=strip('CookEdge', (-10.7*U, Y2-2.15, -4.6*U, Y2-.10), Z1, "Before the cooks' row", 'Food is laid out in the sun here before it goes to the pots.', walk=(-7.6*U, Y2-1.75), uses=(('dry', (-9.5*U, Y2-1.0), (1.9, .9)), ('sort', (-6.1*U, Y2-1.0), (1.9, .9)))),
     RoofEdge=strip('RoofEdge', (-10.6*U, Y1+4.6, -6.4*U, Y1+6.4), Z1, 'The edge of the street', 'Roots and washing dry in the sun between the beds.', walk=(-9.6*U, Y1+5.9), uses=(('dry', (-7.8*U, Y1+5.7), (1.9, .9)),)),
     ShrineCourt=strip('ShrineCourt', (4.75*U, Y3+.3, 7.5*U, Y3+6.2-2.5*U-.3), Z1+S, "The spring's court", 'What people bring to the spring stands along its first step.'))

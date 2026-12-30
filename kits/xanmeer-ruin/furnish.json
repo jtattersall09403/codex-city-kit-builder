@@ -308,7 +308,7 @@
     },
     {
      "id": "rope",
-     "piece": "rope coil",
+     "piece": "small wide basket",
      "role": "store",
      "put": {
       "against": "$wall",
@@ -355,8 +355,7 @@
     },
     {
      "id": "jars",
-     "piece": "stack of jars",
-     "role": "store",
+     "role": "goods",
      "put": {
       "against": "$wall",
       "in": "$in",
@@ -365,7 +364,17 @@
        0.14
       ]
      },
-     "why": "pickled roots"
+     "goods": "stores",
+     "owner": "the household",
+     "amount": "full",
+     "why": "pickled roots",
+     "items": [
+      "_ResourcePack.esl:000118",
+      "Skyrim.esm:0B9BD2",
+      "Skyrim.esm:0318FA",
+      "_ResourcePack.esl:000118"
+     ],
+     "wide": 0.9
     }
    ]
   },

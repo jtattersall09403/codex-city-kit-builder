@@ -45,10 +45,10 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
 
 
 def vakka(s=.30, seed=1):
-    """A vakka stone: a cut crystal that holds daylight. s: across."""
-    m = Mesh(); r = np.random.default_rng(seed); n = 6; a = np.linspace(0, math.tau, n, endpoint=False); L = [np.column_stack((k*np.cos(a+t), k*np.sin(a+t), np.full(n, z))) for k, z, t in ((.30*s, 0, 0), (.5*s, .30*s, .5), (.40*s, .95*s, .4))]; tip = np.array([0, 0, 1.35*s])
+    """A vakka stone: a cut crystal that holds daylight, clenched in a socket of stone that is part of what it stands on. s: across."""
+    m = Mesh(); m.lathe(SLAB, (0, 0, -.01), [(.86*s, 0), (.84*s, .20*s), (.70*s, .34*s), (.50*s, .36*s), (.40*s, .20*s)], 6, [.6, .85, 1., .9, .4], wraps=1); r = np.random.default_rng(seed); n = 6; a = np.linspace(0, math.tau, n, endpoint=False); L = [np.column_stack((k*np.cos(a+t), k*np.sin(a+t), np.full(n, z))) for k, z, t in ((.30*s, 0, 0), (.5*s, .30*s, .5), (.40*s, .95*s, .4))]; tip = np.array([0, 0, 1.35*s])
     for p, q in zip(L, L[1:]): [m.quad('XanGlow', p[i], p[(i+1) % n], q[(i+1) % n], q[i], [(.23, .63), (.37, .63), (.37, .77), (.23, .77)], r.uniform(.7, 1.)) for i in range(n)]
-    [m.tris('XanGlow', [L[2][i], L[2][(i+1) % n], tip], [(.23, .63), (.37, .63), (.3, .77)], r.uniform(.8, 1.)) for i in range(n)]; m.solid((0, 0, .6*s), (.7*s, .7*s, 1.2*s)); return m
+    [m.tris('XanGlow', [L[2][i], L[2][(i+1) % n], tip], [(.23, .63), (.37, .63), (.3, .77)], r.uniform(.8, 1.)) for i in range(n)]; m.solid((0, 0, .6*s), (.7*s, .7*s, 1.2*s)); m.solid((0, 0, .16*s), (1.3*s, 1.3*s, .34*s)); return m
 
 
 def bier(L=2.1, w=.86, h=.62, seed=1):
