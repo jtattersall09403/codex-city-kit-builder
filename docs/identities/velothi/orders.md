@@ -42,3 +42,9 @@ Read against its study, picture by picture. The rooms join, the doors work, the 
 - `StoneBarn`: roof slabs and window slits with depth; the floor wet and worn along the way the carts go.
 
 **How to go on.** Take one outside (`ash-street`) and one room (`BarredHall`) right up to their studies first and find what made the difference, then carry it to the rest. Have a fresh reader, told nothing, compare each pair in tiles. Write each study's row in `docs/identities/velothi/studies/studies.json` with its verdict and what it says. You are finished when every row is `equal` and all the checks pass; only then write `Finished: nothing owed`.
+
+## 30 December, 17:05Z: a correction to the list above
+
+The lead wrote that no study has a verdict. That was wrong: `studies.json` has a row for each, and all 17 say `equal`. The fault is that they are far too kind. The list above stands. Set the 15 rows it speaks of back to `short`.
+
+**The builder never gives the verdict.** A fresh reader does, who is shown the pair and asked only: "Which of the two is richer in form, depth, detail, material, wear, growth and things made for the place, and where?" `equal` is written when it cannot say which, or says yours. What the reader said goes in `says`, not what you built.
