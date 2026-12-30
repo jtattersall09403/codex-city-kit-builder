@@ -15,3 +15,9 @@
 | The tower's door stands 1.65 m up its drum | the ledge of the drum below stood before it, and nobody could get out |
 | Every piece is made in one fixed place for its corner shade | a piece's shade followed its neighbours in a list, so one change rewrote every model |
 | `settle` prints what it leaves out and why | tables and beds vanished without a word |
+| Loose bricks are modelled in the plain stone sheet, tinted to clay | the brick sheet is a wall, and showed three courses on one brick |
+| Chalk wears two sheets: one with beds on its walls, one without on what is walked on | beds in a floor read as boards |
+| Tools, nets and rope on pegs belong to the wall; what lies loose is an item | the owner's rule of 30 December in the README |
+| The view of the fort was moved to its south-east lip, and that of the cistern to the south gallery | from there the stair, the crane and the cells are seen, as in their studies; the scenes were not changed for it |
+| The fourth reading was stopped five minutes in | the lead's order of 20:32 UTC: no new reading |
+| Handed over unfinished | the same order; the budget is nearly used |

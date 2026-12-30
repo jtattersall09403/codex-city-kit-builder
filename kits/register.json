@@ -438,10 +438,13 @@
    "id": "imperial-workings",
    "name": "Imperial Workings",
    "kind": "family",
-   "state": "planned",
-   "look": "Timbered mine drifts, brick vaults and cells with roots and water breaking in",
+   "state": "in work",
+   "look": "Brick vaults on stone piers, leaning and split drums, timbered drifts, a burnt mine and a fort cut whole from chalk, all losing to roots and water",
    "own": [
-    "Imperial work losing to the marsh as you watch"
+    "the split drum, cell fronts and hung cages of the prison",
+    "three drums that lean each its own way over a well stair",
+    "the fort cut from its own quarry and the street of front doors under it",
+    "the broken seal and the cavern behind it"
    ],
    "picture": "images/kits/imperial-workings.jpg",
    "styles": [
@@ -471,14 +474,21 @@
     "tribal-camp-m2-m71",
     "vicrium"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
+   "by": "kit lane imperial-workings",
+   "updated": "2026-12-30",
    "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
    "folders": [
     "cities/show-imperial-workings",
     "kits/imperial-workings"
    ],
-   "branch": "kits/id-imperial-workings"
+   "branch": "kits/id-imperial-workings",
+   "session": "cloud session, pull request 30",
+   "cost": "292,726 triangles and 71 draws in the heaviest view of the show; 523,210 in the heaviest 25 squares; 518 models; inside the limits",
+   "held": [
+    "every tree: likenesses here, the held trees in the mod",
+    "every loose thing a player can take",
+    "held arms for the racks"
+   ]
   },
   {
    "id": "wild-deep",
