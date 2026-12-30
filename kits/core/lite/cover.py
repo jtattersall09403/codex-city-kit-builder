@@ -6,6 +6,7 @@
     cover.shingles(m, lambda u, t: point, W)                    # split shingles on any roof shape
     cover.reed_wall(m, a, b, z0, 2.1, S)    cover.mat(m, a, b, z0, .9, S)    cover.wattle(m, a, b, z0, z1, S, wood)
     cover.boards(m, corner, along, across, 4., 3., z, wood)     cover.moss(m, points, 'Moss')
+    cover.woven(m, grid, S, bands=stripes)                      # a soft cloth in folds: blanket, curtain, throw
     cover.mat_over(m, corners, S, sag=.1, fringe=.14)           cover.boards_over(m, outline, along, z, wood)      # on any outline
 
 Each was the best of what the cities had made (tools/solved.py list). `python tools/solved.py check <city>` fails a kit that lays one of these
@@ -451,6 +452,55 @@ def moss(m, points, mat, seed=0, long=(.35, 1.1), wide=(.30, .55), col=1.):
             sway = np.array([*g.uniform(-.05, .05, 2), 0])*L
             n = [-d[1], d[0], 0]
             craft._quad(m, mat, [p-d, p+d, p+d+sway-[0, 0, L], p-d+sway-[0, 0, L]], [(u, v-.004), (u+.242, v-.004), (u+.242, v-.488), (u, v-.488)], c, [n]*4)
+
+
+def run(P):
+    """How far along its first axis each line of a grid lies, in metres."""
+    P = np.asarray(P, float)
+    return np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=-1).mean(1))]
+
+
+def woven(m, P, stock, row="cane", col=1., fine=1.8, thick=.012, bands=None, hem=True, under=.62, out=(0, 0, 1), tone=None, deep=1.):
+    """A soft cloth with two faces draped over a bent grid P[i, j], in the weave of the sheet's `cane` or two-coloured `mat` row laid `fine` times smaller, its hollows darkened: a blanket, a curtain, a throw, a floor mat. bands: a colour for each cell along i. under: the tone of its other face, None for a cloth whose back nobody sees. hem: a rolled edge round it, or the sides that have one ('lrtb': j=0, j=last, i=0, i=last).
+    deep: how much its hollows are darkened. out: the way its face looks at the middle of the grid."""
+    P = np.asarray(P, float)
+    n, k = P.shape[:2]
+    N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))
+    N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
+    if N[n//2, k//2] @ np.asarray(out, float) < 0:
+        N = -N
+    wide = np.linalg.norm(np.diff(P, axis=1), axis=-1).mean()
+    tall = stock.tall(row)*.94/fine
+    c = max(1, int(round(tall/max(wide, 1e-6))))
+    w = np.arange(k)/c
+    v = np.asarray(stock.v(row, .03+.94*(1-np.abs(w % 2-1))*min(1., c*wide/tall)), float)
+    u = run(P)*fine/stock.metres
+    Q = np.pad(P, ((1, 1), (1, 1), (0, 0)), mode="reflect", reflect_type="odd")
+    lap = (Q[2:, 1:-1]+Q[:-2, 1:-1]+Q[1:-1, 2:]+Q[1:-1, :-2])/4-P
+    hollow = (lap*N).sum(-1)/max(wide, 1e-6)
+    C = np.clip(1-deep*np.clip(2.6*hollow, -.12, .55), .3, 1.12)[..., None]*np.asarray(1. if tone is None else tone, float)*np.asarray(col, float)*np.ones((n, k, 3))
+    I = np.arange(n)
+    if bands is not None:
+        bands = [tuple(map(float, b)) for b in bands]
+        I, T = [0], [bands[0]]
+        for i in range(1, n):
+            I.append(i)
+            T.append(bands[i-1])
+            if i < n-1 and bands[i] != bands[i-1]:
+                I.append(i)
+                T.append(bands[i])
+        I = np.array(I)
+        C = C[I]*np.array(T)[:, None]
+    UV = np.stack(np.broadcast_arrays(u[I][:, None], v[None]), -1)
+    for s in (1, -1) if under is not None else (1,):
+        G = P[I]+N[I]*s*thick/2
+        m.grid(stock.mat, G, UV, np.clip(C*(1 if s > 0 else under), 0, 1), True, flip=bool(np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))[n//2, k//2] @ N[n//2, k//2]*s < 0))
+    if hem:
+        sides = dict(l=P[:, 0], r=P[:, -1], t=P[0], b=P[-1])
+        for q in "lrtb" if hem is True else hem:
+            c_ = np.asarray(col, float)*(np.mean(bands, 0) if bands is not None else 1.)
+            craft.rope(m, list(sides[q]), thick*.62, stock, "braid", sides=3, tail=False, col=np.clip(c_*.9, 0, 1))
+    return N
 
 
 # ---------------------------------------------------------------- bent-pole houses: bundled reed, one skin on any curve, shell scales
