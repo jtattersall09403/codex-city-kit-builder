@@ -36,9 +36,23 @@ At most three tries for one study. `google/nano-banana-3` at 1K, 16 to 9, costs 
 
 For a room, a space or a hard corner, give the place's own built pictures as reference images, so that shape and layout stay as they are built and the study shows only what is missing: finish, depth, wear, what stands there. A study is a guide to character and level of detail, never a list of objects to copy.
 
+## Hold your render against it
+
+The owner has ruled this several times, last on 30 December 2026: the judging is "done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." It is done for every study, in every round, in this order:
+
+1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it.
+2. **A fresh reader** starts, a subagent that built nothing and is told nothing of what was hard. Its whole message: "Hold RENDER against STUDY by `python tools/closeup.py --help`, steps 1 to 3, in the folder DIR, for the names NAME in STUDIES.json. Open every picture the tool makes. Return only what is short, worst first."
+3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged.
+4. The tool writes the verdict from what the reader found: `equal` only when the whole is and no square is short. **You never write a verdict yourself.**
+5. **Cure** what is short, at the lowest level that owns it, and draw and read again. What the squares show is remembered, so a later round only looks at the pairs.
+
+`tools/studied.py check` refuses an `equal` that no reader's squares stand behind, and so do `tools/handover.py check` and with it every hand-over, of a kit or of a place.
+
+A study is also only a picture. Where it shows nonsense (books laid like masonry right round a ceiling, a stair to nowhere), say so under "what is left out", and the square is `not counted` for that part.
+
 ## What is kept
 
-The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. Put the kept study beside your own render at each hand-over and say what still falls short of it.
+The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. The list beside them, `studies.json`, has a row for each ([its form](../tools/studied.py)).
 
 ## Who makes them
 

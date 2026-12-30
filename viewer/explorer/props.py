@@ -65,9 +65,9 @@ def jar(k, i): dress.jar(k, i)
 def loaf(k, i): dress.loaf(k, i)
 @kind('cheese')
 def cheese(k, i):
-    A = np.linspace(.5, T, 13); c = (1.15, .86, .42)
+    A = np.linspace(.5, T, 13); c = (.92, .74, .42)
     k.turned((0, 0, 0), Z, [(0, .10), (.01, .108), (.06, .108), (.07, .10)], 'clay', 16, c, (True, True), grain=False)
-    k.sheet((0, 0, .0705), (.10, 0, .0705), (.085, .05, .0705), (0, 0.004, .0705), 'clay', (.8, .55, .25))
+    k.sheet((0, 0, .0705), (.10, 0, .0705), (.085, .05, .0705), (0, 0.004, .0705), 'clay', (.96, .84, .56))
 @kind('fish trodh mullet shiner salmon trogfish snapper eelfin eel slaughterfish ray shark carp trout tadpole')
 def fish(k, i):
     c = ((.62, .66, .68), (.70, .58, .44), (.50, .58, .52))[i % 3]; X = [(-.20, .006), (-.17, .018), (-.10, .040), (0, .050), (.08, .040), (.13, .016), (.15, .010)]
@@ -246,6 +246,10 @@ def firewood(k, i):
     n = 0
     for r in range(4):
         for j in range(6-r): k.round([(-.27+.03*chance(n), (j-(5-r)/2)*.105, .05+.09*r), (.27-.03*chance(n, 2), (j-(5-r)/2)*.105+.01, .05+.09*r)], .046+.008*chance(n, 3), 'bark' if n % 3 else 'beam0', 7, 1., cap='end'); n += 1
+@kind('charred')
+def charred(k, i):
+    for j in range(7): a = j*2.4+i; r = .10+.05*chance(j, i); k.round([(-math.cos(a)*r*2.6, -math.sin(a)*r*2.6, .035), (math.cos(a)*r, math.sin(a)*r, .07+.10*chance(j, 3))], [.036, .024], 'bark', 7, np.array((.30, .24, .21))*(.5+.6*chance(j, 5)), cap='end', capcol=.35)
+    for j in range(16): a = j*2.4; r = .26*math.sqrt(chance(j, 7)); ball(k, (r*math.cos(a), r*math.sin(a), .03), .03, .16, 'dust', 6)
 @kind('rug mat_ carpet runner')
 def rug(k, i, W=1.8, D=1.15):
     c = np.array(k.dye[i % 5]); k.slab(-W/2, W/2, -D/2, D/2, 0, .012, 'mat' if i % 2 else 'cloth', 'braid', 1. if i % 2 else c, 'b'); q = k.dye[(i+2) % 5]
@@ -380,7 +384,7 @@ def grow(kind_, i, k):
         for j in range(9):
             a = j*2.4; z = .42+.50*(j+.5)/9; r = w*(1.05-abs(z-.60)*1.4); p = np.array((r*math.cos(a), r*math.sin(a), z)); k.round([(.01, .01, z-.16), p*[.6, .6, 1]-[0, 0, .05], p], [.010, .007, .003], 'bark', 5, .9, (False, False)); L.clump(p, .15 if not slim else .10, 13, i*11+j)
         L.clump((0, 0, .90), .12 if not slim else .09, 12, i)
-    elif kind_ == 'reed': [L.card('reed', [(x, y, -.04), (x+.02, y, .5), (x+.05+.08*c(j), y+.05*c(j, 2), 1.-.3*c(j, 3))], .34, (math.cos(a), math.sin(a), 0), .8, fold=.2) for j, (x, y, a) in enumerate(((0, 0, 0), (.12, .16, 1.1), (-.14, .08, 2.2), (.02, -.17, 2.9), (-.10, -.12, .6)))]
+    elif kind_ == 'reed': [L.card('reed', [(x, y, -.04), (x+.02, y, .5), (x+.09+.22*c(j), y+.16*(c(j, 2)-.4), 1.-.35*c(j, 3))], .34, (math.cos(a), math.sin(a), 0), .8, fold=.2) for j, (x, y, a) in enumerate(((0, 0, 0), (.12, .16, 1.1), (-.14, .08, 2.2), (.02, -.17, 2.9), (-.10, -.12, .6)))]
     elif kind_ == 'grass': [L.card('grass', [(.3*c(j)*math.cos(j*2), .3*c(j)*math.sin(j*2), -.05), (.04*math.cos(a+1), .04*math.sin(a+1), .45), (.16*math.cos(a+1), .16*math.sin(a+1), .95-.35*c(j, 7))], 1.25, (math.cos(a), math.sin(a), 0), (.50, .56, .46), fold=0) for j, a in enumerate((0, 1.05, 2.1))]
     elif kind_ == 'hist':                                                     # a stand-in for the held Hist: one great bole, its roots, a broad crown
         k.round([(0, 0, -.02), (.01, 0, .06), (.02, .01, .20), (0, .02, .42), (-.01, .01, .60)], [.115, .075, .058, .052, .045], 'bark', 16, (.92, .84, .74), (False, False))
@@ -471,6 +475,7 @@ class Shop:
             if key not in self.made: self.made[key] = _shape(shapes.build(word, self.make).m, self.sheet)
             return key, self.fit(key, s, mid, foot, False)
         W = tokens(word); n = SAID.get(word) or SAID.get(bare) or next((q for w in reversed(W) for q in KINDS if w == q or w in KINDS[q]['words'] and q in ('chair', 'stool', 'bench', 'table', 'bed', 'bedroll', 'shelf', 'cupboard', 'chest', 'barrel', 'crate', 'sack', 'firewood', 'rug', 'hanging', 'brazier', 'anvil', 'forge', 'loom', 'grindstone', 'lantern', 'storejar', 'bigbasket', 'basket', 'rope', 'fish', 'meat', 'mushroom', 'herbs', 'cart', 'pegs')), None)
+        if not n and {'drying', 'bunch', 'garlic'} & {*word.split()}: n = 'herbs'                    # a hung bunch, harvested where it hangs
         if not n: n = FURNITURE.get(r.get('kind'), 'crate'); self.unknown[word] = n
         if n == 'basket': n = 'bigbasket'
         if n == 'bedroll': s[2] = min(s[2], .36)

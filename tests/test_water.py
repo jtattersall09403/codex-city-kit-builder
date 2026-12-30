@@ -1,0 +1,54 @@
+"""The hole code of kits/core/lite/water.py: every size it offers fits, and its own lip and basin never stand in the water."""
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'kits/core'))
+import numpy as np
+from lite import water, water_own
+
+CASES = [(1.5, .6, 1.), (2., .3, .5), (3.5, .28, .9), (3.5, .9, 1.2), (6., 1.5, 2.), (12., 4., 6.), (12., 2., 3.), (30., 8., 4.), (60., 8., 3.)]
+
+
+class Falls(unittest.TestCase):
+    def test_fits(self):
+        for a in CASES:
+            f = water.fall(*a); h = f.hole; self.assertEqual(f.say, [], a); self.assertLess(h['under'], a[1], a); self.assertGreater(h['under'], 0, a); self.assertLess(h['notch'], h['sheet']); self.assertLessEqual(f.draws, 60)
+            self.assertEqual(water.faults(f.put(), f.still), [], a)
+
+    def test_stone_stands_clear(self):
+        for a in CASES:
+            f = water.fall(*a); m = f.lip('s'); m.add(f.basin('s')); self.assertEqual(f.through(m), [], a)
+
+    def test_curtain_and_tiers(self):
+        f = water.curtain(20, 3, 14); self.assertLessEqual(f.draws, 60); self.assertEqual(f.through(f.lip('s')), [])
+        for t, _ in water.tiers([6, 7, 9], 1.5, 2): self.assertEqual(t.say, [])
+
+    def test_stone_in_the_water_is_found(self):
+        f = water.fall(3.5, .9, 1.2); m = f.basin('s'); m.box('s', (0, -.6, -2), (3, .8, .3)); self.assertTrue(f.through(m))
+        self.assertTrue(f.through(m.__class__().add(m, (5, 5, 1), np.pi/2), (5, 5, 1), 90))
+
+    def test_never_a_shut_piece(self):
+        self.assertFalse([n for a in CASES for n, *_ in water.choices(*a) if water.HELD[n].get('shut')])
+
+    def test_turned(self):
+        f = water.fall(3.5, .9, 1.2); r = f.put((10, 20, 3), 90)[1]; self.assertAlmostEqual(r['at'][0], 10-f.rows[1]['at'][1], 3); self.assertAlmostEqual(r['at'][1], 20, 3)
+
+    def test_speed_is_the_measured(self):
+        """Tiles a second times metres a tile is the piece's measured speed, on the lattice itself."""
+        for n in ('fxwaterfallthin512x128', 'fxwaterfallbodytall', 'fxwaterfallthinleak', 'fxrapids'):
+            for s in water.lattices(water.row(n)):
+                P, V = s['P'][:, 3], s['UV'][:, 3, 1]; d = np.linalg.norm(np.diff(P, axis=0), axis=1)[2:]/np.diff(V)[2:]; got = d*abs(s['v'][0])/s['v'][1]*water.U; self.assertLess(abs(np.median(got)/s['speed']-1), .05, (s['name'], np.median(got), s['speed']))
+
+    def test_still(self):
+        s = water.pool([(0, 0), (4, 0), (4, 4), (0, 4)], 0, 6); self.assertEqual(s['how'], 'plane'); self.assertFalse(s['deep_enough'] and s['wet'] < 6)
+        r = water.rising([(0, 0), (4, 0), (4, 9), (0, 9)], -8, -6, -1, 30); self.assertGreaterEqual(r['wet'], 7); self.assertIn('way_out', r)
+
+
+    def test_our_own(self):
+        O = water_own; Z = (0, 0, 0)
+        for c in (O.channel([Z, (0, -9, 0)], 1, .18, 'a'), O.channel([Z, (0, -5, 0), (4, -5, -.1)], 1, .3, 'b'), O.chute([Z, (0, -6, -3)], 1.2, .2, 'c')): self.assertEqual(c.through(c.trough('s')), [], c.rows[0]['model'])
+        f = O.coloured_fall(3, 1.2, .8, 'd'); m = f.lip('s'); m.add(f.basin('s')); self.assertEqual(f.through(m), [])
+        for c in (f, O.sap([Z, (0, -3, 0)], .3, 'e'), O.wet_wall([(0, 0, 3), Z], .6, 'g')):
+            for s in c.rows[0]['sheets']: self.assertEqual(s['v'][0], 1)
+
+
+if __name__ == '__main__': unittest.main()
