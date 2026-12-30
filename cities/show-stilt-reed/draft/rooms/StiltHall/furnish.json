@@ -35,36 +35,46 @@
   "ARGSrdDStiltHallNetACords": "dressing, part of the building: its cords 19, tied, sewn or pegged where it is",
   "ARGSrdDStiltHallNetB": "dressing, part of the building: a net with its glass floats 20, tied, sewn or pegged where it is",
   "ARGSrdDStiltHallNetBCords": "dressing, part of the building: its cords 21, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallFish": "dressing, part of the building: fish and onions 22, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallFishCords": "dressing, part of the building: its cords 23, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHerbs": "dressing, part of the building: herbs over the counter 24, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHerbsCords": "dressing, part of the building: its cords 25, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallFish2": "dressing, part of the building: fish over the long table 26, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallFish2Cords": "dressing, part of the building: its cords 27, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHerb2": "dressing, part of the building: herbs and onions 28, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHerb2Cords": "dressing, part of the building: its cords 29, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallPot": "dressing, part of the building: the stew 30, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallCurtainL0": "dressing, part of the building: a curtain for whoever sleeps 31, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallCurtainR0": "dressing, part of the building: the curtain's other half 32, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankL0": "dressing, part of the building: a blanket 33, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankM0": "dressing, part of the building: a mattress stuffed with reed 34, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankU0": "dressing, part of the building: a blanket on the upper berth 35, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankP0": "dressing, part of the building: a pillow 36, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallCurtainL1": "dressing, part of the building: a curtain for whoever sleeps 37, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallCurtainR1": "dressing, part of the building: the curtain's other half 38, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankL1": "dressing, part of the building: a blanket 39, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankM1": "dressing, part of the building: a mattress stuffed with reed 40, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankU1": "dressing, part of the building: a blanket on the upper berth 41, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallBlankP1": "dressing, part of the building: a pillow 42, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHangN2": "dressing, part of the building: blue cloth behind the ancestor 43, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallStatue": "dressing, part of the building: somebody's ancestor 44, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallMosaic": "dressing, part of the building: a piece of a villa's floor 45, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHangN": "dressing, part of the building: rose cloth of the coast 46, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHangE": "dressing, part of the building: blue cloth of the coast 47, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallHangE2": "dressing, part of the building: a cloth given for a debt 48, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallShelfE": "dressing, part of the building: gourds and jugs 49, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallMugs": "dressing, part of the building: cups 50, tied, sewn or pegged where it is",
-  "ARGSrdDStiltHallCoil": "dressing, part of the building: a diver's line 51, tied, sewn or pegged where it is"
+  "ARGSrdDStiltHallGlobe0": "dressing, part of the building: a net-maker's float 22, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe0Cords": "dressing, part of the building: its cords 23, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe1": "dressing, part of the building: a net-maker's float 24, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe1Cords": "dressing, part of the building: its cords 25, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe2": "dressing, part of the building: a net-maker's float 26, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe2Cords": "dressing, part of the building: its cords 27, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe3": "dressing, part of the building: a net-maker's float 28, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallGlobe3Cords": "dressing, part of the building: its cords 29, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerb4": "dressing, part of the building: herbs drying over the food 30, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerb4Cords": "dressing, part of the building: its cords 31, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFish": "dressing, part of the building: fish and onions 32, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFishCords": "dressing, part of the building: its cords 33, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerbs": "dressing, part of the building: herbs over the counter 34, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerbsCords": "dressing, part of the building: its cords 35, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFish2": "dressing, part of the building: fish over the long table 36, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallFish2Cords": "dressing, part of the building: its cords 37, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerb2": "dressing, part of the building: herbs and onions 38, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHerb2Cords": "dressing, part of the building: its cords 39, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallPot": "dressing, part of the building: the stew 40, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainL0": "dressing, part of the building: a curtain for whoever sleeps 41, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainR0": "dressing, part of the building: the curtain's other half 42, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankL0": "dressing, part of the building: a blanket 43, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankM0": "dressing, part of the building: a mattress stuffed with reed 44, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankU0": "dressing, part of the building: a blanket on the upper berth 45, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankP0": "dressing, part of the building: a pillow 46, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainL1": "dressing, part of the building: a curtain for whoever sleeps 47, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCurtainR1": "dressing, part of the building: the curtain's other half 48, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankL1": "dressing, part of the building: a blanket 49, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankM1": "dressing, part of the building: a mattress stuffed with reed 50, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankU1": "dressing, part of the building: a blanket on the upper berth 51, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallBlankP1": "dressing, part of the building: a pillow 52, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangN2": "dressing, part of the building: blue cloth behind the ancestor 53, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallStatue": "dressing, part of the building: somebody's ancestor 54, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallMosaic": "dressing, part of the building: a piece of a villa's floor 55, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangN": "dressing, part of the building: rose cloth of the coast 56, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangE": "dressing, part of the building: blue cloth of the coast 57, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallHangE2": "dressing, part of the building: a cloth given for a debt 58, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallShelfE": "dressing, part of the building: gourds and jugs 59, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallMugs": "dressing, part of the building: cups 60, tied, sewn or pegged where it is",
+  "ARGSrdDStiltHallCoil": "dressing, part of the building: a diver's line 61, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -225,7 +235,7 @@
    },
    "why": "ale for tomorrow",
    "pose": [
-    -0.921,
+    -1.136,
     4.27,
     0.0,
     0.0
@@ -271,6 +281,24 @@
    "form": "ware:OilJar"
   },
   {
+   "id": "basket-1",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "roots for the pot",
+   "pose": [
+    3.321,
+    1.789,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
    "id": "wood",
    "piece": "firewood",
    "role": "store",
@@ -302,8 +330,8 @@
    },
    "why": "over the divers",
    "pose": [
-    0.198,
-    -1.903,
+    0.386,
+    -2.023,
     2.05,
     0.0
    ],
@@ -514,14 +542,16 @@
    },
    "goods": "kitchen",
    "owner": "the tavern-keeper",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:034C5E",
     "ArgonianLakeHouse.esl:00000C",
     "King of the Murkmire.esp:1C1C86",
-    "Skyrim.esm:065C98"
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0B9BE0",
+    "ccBGSSSE001-Fish.esm:000EFE"
    ],
-   "why": "ale, stew and the end of a loaf"
+   "why": "ale, stew, a crab and the end of a loaf"
   },
   {
    "id": "on-2",
@@ -536,7 +566,9 @@
     "King of the Murkmire.esp:19DFC8",
     "Skyrim.esm:03133C",
     "King of the Murkmire.esp:0F26BF",
-    "Skyrim.esm:0B9BE0"
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:065C98"
    ],
    "why": "a chart, a candle and a coin that was cut from one of the old ones"
   },
@@ -585,14 +617,19 @@
    },
    "goods": "kitchen",
    "owner": "the tavern-keeper",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "HearthFires.esm:003538",
     "Skyrim.esm:0319E5",
     "Skyrim.esm:0669A5",
-    "Journey to Baan Malur.esp:0A91A4"
+    "Journey to Baan Malur.esp:0A91A4",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:064B31"
    ],
-   "why": "dough, a leek and a ladle"
+   "why": "dough, a leek, bread and a ladle"
   },
   {
    "id": "fenced",
