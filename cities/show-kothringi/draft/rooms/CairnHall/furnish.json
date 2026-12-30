@@ -6,7 +6,7 @@
   {"id": "c3", "piece": "rope coil", "role": "store", "put": {"fills": "c3"}, "why": "to bring it up", "pose": [3.4, -5.2, 0.0, 1.5708], "form": "ware:RopeCoil"},
   {"id": "c4", "piece": "wide jar", "role": "store", "put": {"fills": "c4"}, "why": "ashes", "pose": [2.4, 7.4, 0.0, 6.2832], "form": "ware:StoreJar"},
   {"id": "c5", "piece": "painted urn", "role": "store", "put": {"fills": "c5"}, "why": "ashes", "pose": [-1.4, 7.6, 0.0, 6.2832], "form": "ArgonianLakeHouse.esl:000004"},
-  {"id": "c6", "piece": "painted urn", "role": "store", "put": {"fills": "c6"}, "why": "ashes", "pose": [5.9, 1.6, 0.0, 5.0615], "form": "ArgonianLakeHouse.esl:000004"},
+  {"id": "c6", "piece": "painted urn", "role": "store", "put": {"fills": "c6"}, "why": "ashes", "pose": [5.9, 1.9, 0.0, 5.0615], "form": "ArgonianLakeHouse.esl:000004"},
   {"id": "c7", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "c7"}, "why": "a robber keeps the night here", "pose": [3.6, -3.0, 0.0, 1.5708], "form": "ware:ReedPallet"},
   {"id": "c8", "piece": "great urn", "role": "store", "put": {"fills": "c8"}, "why": "the ashes of a whole house", "pose": [-6.6, 2.6, 0.0, 1.2217], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
   {"id": "c9", "piece": "tall jar", "role": "store", "put": {"fills": "c9"}, "why": "oil for the dead", "pose": [-7.0, -3.0, 0.0, 1.9199], "form": "ware:OilJar"},

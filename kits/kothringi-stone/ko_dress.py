@@ -19,7 +19,7 @@ CELL = leaf.cells(GREEN)
 def bunch(m, at, L=.45, w=.26, seed=0, dry=.5):
     """A bunch of herbs hung by its stalks from `at`, tied with cord: six leaves of the green sheet about one middle, browner the drier."""
     g, at = np.random.default_rng(seed), np.asarray(at, float)
-    u0, v0, u1, v1 = CELL[("fern", "broad", "ivy")[seed % 3]]
+    u0, v0, u1, v1 = CELL[("fern", "fern", "ivy")[seed % 3]]
     c = np.array([1., 1., 1.])*(1-dry)+np.array([1.15, .82, .50])*dry
     for i in range(4):
         a = i*math.pi/4+g.uniform(-.2, .2)
@@ -39,7 +39,7 @@ def herbs(w=1.4, n=5, seed=0, L=.42):
     for s in (-1, 1):
         craft.rope(m, [(s*w*.42, 0, .35), (s*w*.42, 0, -.02)], .008, NEW, sides=4, tail=False)
     for i in range(n):
-        bunch(m, (-w/2+w*(i+.5)/n+g.uniform(-.03, .03), 0, -.05), L*g.uniform(.75, 1.1), .24, seed*7+i, g.uniform(.2, .95))
+        bunch(m, (-w/2+w*(i+.5)/n+g.uniform(-.03, .03), 0, -.05), L*g.uniform(.75, 1.1), .24, seed*7+i, g.uniform(.55, 1.))
     return m
 
 

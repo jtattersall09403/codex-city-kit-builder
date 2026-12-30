@@ -12,6 +12,7 @@ import ko_green as L
 import ko_metal as T
 import ko_stone as K
 from ko_base import MOON, ROCK, STONE, Mesh, cuboid, heap, stones, wave
+import site_
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
 A0, TURN, DROP, RS = 90., 420., 8., 3.7                   # where the gallery starts, how far it winds, how deep, the shaft's radius
@@ -45,15 +46,17 @@ def models():
             continue
         for row, (z, kk) in enumerate(((.28, k), (1.06, kinds[(i*5+3) % len(kinds)]))):            # two rows of graves, one over the other
             kk = "grave" if kk == "niche" else kk
-            holes.append(dict(side="r", s=s+(.0 if row else .06), w=1.75, h=.60, z=z, kind="opened" if kk == "opened" and not row else "niche" if kk == "opened" else kk, square=True, cell=("hand", "tri0", "harp", "wind")[(i+row) % 4], depth=.78))
+            holes.append(dict(side="r", s=s+(.0 if row else .06), w=1.62, h=.60, z=z, kind="opened" if kk == "opened" and not row else "niche" if kk == "opened" else kk, square=True, cell=("hand", "tri0", "harp", "wind")[(i+row) % 4], depth=.78))
             if kk == "opened":
                 OPEN.append((s, z))
     n = 5
     for j in range(n):                                    # five lengths, each its own model, so that what is behind the walker is not drawn
         s0, s1 = PATH.L*j/n, PATH.L*(j+1)/n
         part = Q.Part(PATH, s0, s1)
-        piece(f"Gallery{j}", lambda part=part, s0=s0, s1=s1, j=j: Q.gallery(part, W, WALL, [dict(q, s=q["s"]-s0) for q in holes if s0+.0 <= q["s"] < s1], rib=2.6, seed=3, moss=.10, ends=(j == 0, True))[0], big=True)
+        piece(f"Gallery{j}", lambda part=part, s0=s0, s1=s1, j=j: Q.gallery(part, W, WALL, [dict(q, s=q["s"]-s0) for q in holes if s0+.0 <= q["s"] < s1], rib=2.2, seed=3, moss=.10, grain=1.4, stout=.20, out=.26, sill=('r', .27), ends=(j == 0, True))[0], big=True)
     top = [dict(a=a % 360, w=.95, h=1.25, z=10.+PATH.at(at(a))[0][2]+.72, day=False) for a in WINDOWS]
+    for j in range(n):                                    # a burial way: lamp smoke on its stone, darker overhead
+        site_.PIECES[f"Gallery{j}"].shade(lambda P, N: np.array([.80, .74, .66])*(1-.22*np.clip(-N[:, 2:], 0, 1)))
     piece("Shaft", lambda: Q.shaft(RS, 13.4, top, seed=6, rings=4.4), big=True)
     piece("ShaftTop", lambda: K.corbel(RS, 13.3, 3.2, 6, side="in", eye=.9, seed=4))
     piece("ShaftFloor", lambda: Q.cavefloor(RS*1.02, 3, (0, 0, 2.7, .9)))
@@ -159,9 +162,21 @@ def bank():
     """What holds the hillside: mossed rock breaking out of it, and the roots of the trees on top running down to the tomb's wall."""
     m, g = Mesh(), np.random.default_rng(14)
     h = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
-    for i, (x, y, r) in enumerate(((-6.4, 2.9, 1.1), (-9.3, 3.6, 1.5), (-12.6, 4.6, 1.2), (6.5, 3.0, 1.0), (9.2, 3.4, 1.6), (12.8, 4.9, 1.3), (-5.2, 4.6, .8), (5.4, 5.0, .9), (-10.8, 2.3, .7), (11.0, 2.0, .6))):
-        b = K.boulder(r, i+3, .75)
-        m.add(b, (x, y, h(x, y)-r*.25), g.uniform(0, 6))
+    for i, (x, y, r) in enumerate(((-6.6, 2.5, 1.2), (-9.6, 2.7, 1.6), (6.7, 2.6, 1.1), (9.6, 2.7, 1.7), (12.9, 3.3, 1.3), (-12.9, 3.1, 1.2))):
+        b = K.boulder(r, i+3, .9)
+        b.shade(lambda P, N: np.where(N[:, 2:] > .30, np.array([.58, .80, .36]), 1.))
+        m.add(b, (x, y, h(x, y)-r*.62), g.uniform(0, 6))
+    class Slope(L.Face):                                     # the bank as a creeper reads it: along, down from its brow, and out of the ground
+        def __init__(self, x0, wide):
+            self.x0, self.L, self.H, self.out = x0, wide, 4.2, np.array([0, -1., 0])
+        def at(self, s, up, d=0.):
+            s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
+            x, y = self.x0+s, 1.5+3.5*up/self.H
+            return np.stack([x, y-d*.7, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.7], -1)
+    for i, (x0, w) in enumerate(((-16., 3.6), (-12.8, 3.8), (-9.4, 3.2), (-6.9, 2.4), (4.5, 2.6), (6.8, 3.4), (9.9, 3.6), (13.2, 3.2))):
+        L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(3.2, 2.4, 3.6, 3.0)[i % 4], seed=i+50, back=.6)
+        for j in range(2):
+            L.climber.climb(m, Slope(x0, w), w*(.3+.4*j), L.LOOK, high=3.6-.5*j, wide=2.3, seed=i*2+j+70)
     for x0, y0, x1 in ((-6.5, 8.4, -4.4), (-6.5, 8.4, -7.8), (-6.5, 8.4, -10.4), (-1.6, 12.0, -2.2), (9.4, 13.0, 6.2), (9.4, 13.0, 9.9), (-6.5, 8.4, -3.0), (4.0, 9.0, 4.6)):
         n = 9
         P = []
@@ -237,7 +252,7 @@ def mouth(S):
 
 
 def gallery(S):
-    R = Space(S, "ChimeGallery", "The chime gallery", "a vaulted way that winds down round a shaft hung with chimes, the singers' graves on its outer side", "ring", "the dead", ambient=.085, tone=(.72, .86, 1.), tall=3., exposure=.8, zone=(-7, -7, 7, 7))
+    R = Space(S, "ChimeGallery", "The chime gallery", "a vaulted way that winds down round a shaft hung with chimes, the singers' graves on its outer side", "ring", "the dead", ambient=.045, tone=(.72, .86, 1.), tall=3., exposure=.8, zone=(-7, -7, 7, 7))
     for j in range(5):
         R.put(f"Gallery{j}")
     R.put("Shaft", 0, 0, -10.); R.put("ShaftTop", 0, 0, -10.); R.put("ShaftFloor", 0, 0, -9.9)
@@ -259,11 +274,13 @@ def gallery(S):
     for s, k in ((0., -1), (PATH.L, 1)):
         p, a = PATH.frame(s)
         R.put("Behind", *(p+np.array([math.cos(a), math.sin(a), 0])*k*.42), a-math.pi/2+(math.pi if k < 0 else 0), "what lies past the bars")
+    for i, a in enumerate(WINDOWS[1::2]):                    # the shaft's cold day, thrown in at every other window
+        R.lights.append(dict(id=f"cold{i}", kind="glow", at=[float(v) for v in (4.7*math.cos(a*D), 4.7*math.sin(a*D), float(PATH.at(at(a))[0][2])+1.4)], radius=3., strength=1.0, colour=[.42, .66, 1.], shadow=False, fixture="day from the shaft"))
     for i, a in enumerate((A0+14, A0+72, A0+128, A0+190, A0+252, A0+318, A0+372, A0+404)):
         p, y = PATH.frame(at(a))
         n = np.array([math.sin(y), -math.cos(y)])
         q = p[:2]+n*(W/2-.12)
-        R.fires.append(dict(id=f"torch{i}", kind="candle", fixture="built in", at=[*map(float, q), float(p[2]+.95)], light=True, why="the robbers' torches mark how far they have come" if i < 3 else "left burning by the last who went down"))
+        R.fires.append(dict(id=f"torch{i}", kind="candle", fixture="built in", at=[*map(float, q), float(p[2]+1.02)], light=True, why="the robbers' torches mark how far they have come" if i < 3 else "left burning by the last who went down"))
     R.lights += [dict(id="day", kind="daylight", at=[0, 0, 5.2], radius=9., strength=1.5, colour=[.72, .86, 1.], shadow=True, fixture="the eye of the shaft"), dict(id="low", kind="glow", at=[0, 0, -7.6], radius=5., strength=.6, colour=[.35, .75, .85], shadow=False, fixture="the water at the foot")]
     for i, (s, p, side, why, role, k) in enumerate(((3.0, "painted urn", -1, "a singer's ashes", "store", {}), (10.2, "wide jar", 1, "lamp oil", "store", {}), (17.4, "small crate", -1, "a robber's own share, hidden from the others", "store", {}), (23.6, "tied sack", 1, "chimes cut down for their copper", "store", {}),
                                                  (29.8, "rope coil", -1, "enough to reach the shaft's foot", "store", {}), (36.6, "painted urn", -1, "a singer's ashes", "store", {}), (14.0, "rope coil", 1, "left when they ran", "store", {}), (39.2, "wide jar", 1, "water", "store", {}))):
@@ -295,15 +312,20 @@ def gallery(S):
     for i, s in enumerate((9.0, 19.5, 30.0, 38.0)):
         p, y = PATH.frame(s)
         L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .018, i, 3)
+    for i, s in enumerate((2.2, 6.4, 12.4, 16.0, 21.0, 26.2, 31.4, 35.0, 40.0)):
+        p, y = PATH.frame(s)
+        n = np.array([math.sin(y), -math.cos(y)])
+        R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16, few=2)
     piece("GalleryDress", w); R.put("GalleryDress")
     R.left += [dict(id="way", at="zone:A", why="a way down for people carrying the dead"), *[dict(id=f"w{q}", at="zone:A", wall=q, why="graves and windows") for q in "nesw"]]
     R.gives = [dict(kind="treasure", what="the robber's hidden crate"), dict(kind="treasure", what="the opened graves' masks")]
     p, y = PATH.frame(1.6)
     q, _ = PATH.frame(8.6)
     R.view("coming in", p+[0, 0, 1.7], q+[0, 0, 1.4], 18)
-    p, y = PATH.frame(17.)
-    q, _ = PATH.frame(23.)
-    R.view("half way down", p+[0, 0, 1.75], q+[0, 0, 1.2], 17)
+    p, y = PATH.frame(13.6)
+    q, y2 = PATH.frame(17.8)
+    q = q+[-.25*math.sin(y2), .25*math.cos(y2), 0]
+    R.view("half way down", p+[.80*math.sin(y), -.80*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
     a = WINDOWS[2]*D
     z = float(PATH.at(at(WINDOWS[2]))[0][2])
     R.view("out of a window into the shaft", (3.3*math.cos(a), 3.3*math.sin(a), z+1.5), (-2.4*math.cos(a), -2.4*math.sin(a), z-1.4), 15)
@@ -348,6 +370,8 @@ def cairns(S):
     R.goods("book", "lap", "offerings", "a spell book open in her lap", "book", "few")
     R.goods("headman", "bier", "offerings", "a shield and a headdress on the slab, a skull between them", "kothringi wheel shield|kothringi headdress|skull", "few")
     R.left += [dict(id="open", at="zone:A", why="mourners walked round the cairns"), *[dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, with figures cut in it") for q in "nesw"]]
+    for i, q in enumerate(((3.0, .95, .84), (2.4, -.25, .84), (6.35, -.75, .06), (-3.4, 6.7, .92), (6.3, 1.2, .05))):
+        R.flames(q, 6, i, lit=i in (0, 3), few=3)
     R.gives = [dict(kind="treasure", what="the chest, the headman's shield"), dict(kind="knowledge", what="the book in the statue's lap")]
     for i, a in enumerate((73, 128, -122, -36)):
         R.fires.append(dict(id=f"f{i}", kind="candle", fixture="held", at=[7.4*math.cos((a+4)*D), 7.4*math.sin((a+4)*D), .05], light=True, why="set down before the carved singer"))

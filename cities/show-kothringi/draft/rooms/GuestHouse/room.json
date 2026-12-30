@@ -420,12 +420,45 @@
     0.037
    ],
    "built": false
+  },
+  {
+   "role": "dressing",
+   "id": "rug2",
+   "position": [
+    -2.05,
+    -0.35,
+    0.0,
+    -1.2217
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "role": "dressing",
+   "id": "rug3",
+   "position": [
+    1.75,
+    1.45,
+    0.0,
+    -0.5236
+   ],
+   "extent": [
+    1.429,
+    2.1119999999999997,
+    0.014
+   ],
+   "built": false
   }
  ],
  "fires": [
   {
    "id": "hearth",
-   "kind": "cook",
+   "kind": "hearth",
+   "own_logs": true,
    "fixture": "ARGKoHearthG",
    "at": [
     0,
@@ -550,19 +583,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.204,
-   0.189,
-   0.171
+   0.106,
+   0.099,
+   0.091
   ],
   "down": [
-   0.148,
-   0.138,
-   0.125
+   0.08,
+   0.075,
+   0.069
   ],
   "sides": [
-   0.18,
-   0.167,
-   0.151
+   0.095,
+   0.089,
+   0.081
   ]
  },
  "mostLightsAtOneSpot": 6,

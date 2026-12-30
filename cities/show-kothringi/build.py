@@ -156,7 +156,7 @@ def sheets():
 
 
 DOORS = {"DoorPlank", "DoorReed", "DoorReedS", "DoorOld", "TombDoor", "ChimeDoor"}
-NOGOODS = set()
+NOGOODS = {"BarracksDress", "Ledge", "WayYard"}          # names in which a word for a shelf stands, and nothing is laid on them
 
 if __name__ == "__main__":
     sheets() if "--sheets" in sys.argv else main()

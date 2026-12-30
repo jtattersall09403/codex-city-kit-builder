@@ -333,14 +333,15 @@
  "fires": [
   {
    "id": "hearth",
-   "kind": "cook",
+   "kind": "hearth",
+   "own_logs": true,
    "fixture": "ARGKoHearthG",
    "at": [
     0.75,
     2.35,
     0.12
    ],
-   "width": 0.6,
+   "width": 0.62,
    "light": true,
    "why": "supper"
   },
@@ -401,19 +402,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.169,
-   0.158,
-   0.143
+   0.101,
+   0.094,
+   0.086
   ],
   "down": [
-   0.124,
-   0.116,
-   0.105
+   0.076,
+   0.072,
+   0.066
   ],
   "sides": [
-   0.15,
-   0.14,
-   0.127
+   0.09,
+   0.084,
+   0.077
   ]
  },
  "mostLightsAtOneSpot": 6,

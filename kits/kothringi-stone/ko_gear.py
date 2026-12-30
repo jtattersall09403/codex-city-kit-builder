@@ -27,11 +27,11 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
             d = np.array([math.cos(a), math.sin(a), 0])
             craft.member(m, d*.05+[0, 0, .19+.03*(i % 2)], d*r*.78+[0, 0, .11], .095, .085, TIMBER, "beam0", arris=.02, seed=i, col=.34)
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
-        q = [(.0, 0), (.13, .012), (.205, .07), (.235, .16), (.215, .245), (.185, .275), (.205, .30)]
+        q = [(.0, 0), (.10, .010), (.155, .055), (.178, .12), (.163, .185), (.140, .208), (.155, .226)]
         m.lathe("KoMetal", (0, 0, .60), q, 14, .82 if not cold else .7)
-        m.lathe("KoMetal", (0, 0, .605), [(.0, .20), (.21, .205)], 14, .22 if cold else .36)
+        m.lathe("KoMetal", (0, 0, .605), [(.0, .15), (.16, .155)], 14, .22 if cold else .36)
         A_ = np.linspace(0, math.pi, 8)
-        craft.rope(m, [(.205*math.cos(t), 0, .88+.17*math.sin(t)) for t in A_], .010, T.WIRE, sides=4, tail=False)
+        craft.rope(m, [(.155*math.cos(t), 0, .81+.22*math.sin(t)) for t in A_], .010, T.WIRE, sides=4, tail=False)
         for s in (-1, 1):
             craft.member(m, (s*(r+.12), 0, -.05), (s*(r+.02), 0, 1.36), .05, .05, IRON, "bar", arris=.004)
         craft.member(m, (-r-.16, 0, 1.36), (r+.16, 0, 1.36), .05, .05, IRON, "bar", arris=.004)

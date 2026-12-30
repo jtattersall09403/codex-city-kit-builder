@@ -144,7 +144,7 @@ def models():
     piece("Ledge", ledge, big=True)
     piece("Forge", lambda: G.forge(3)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("Kiln2", lambda: K.kiln(.9, 5))
     piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
-    piece("Props", lambda: props()); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
+    piece("Props", lambda: props(), big=True); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
     piece("Slag", slag); piece("WayYard", lambda: K.way([(-8.5, -34), (-6.5, -24), (-1.2, -17.5), (.4, -12), (-3.2, -7.2), (-8.6, -4.4)], 2.4, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 8, ragged=.7)); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))
     piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
     piece("RockHeap", lambda: (lambda m: (heap(m, (0, 0, 0), 2.6, .7, 22, np.random.default_rng(8), (.4, 1.3), mat=ROCK, bevel=.12), m)[1])(Mesh()))
@@ -159,8 +159,8 @@ def cliffgreen():
         def at(self, s, h, d=0.):
             s, h, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(h, float), np.asarray(d, float))
             return face(self.x0+s, self.z0+h, d)
-    for i, (x0, w, top, drop) in enumerate(((-15.5, 4.5, CH, 3.4), (-10.2, 3.6, CH, 2.2), (-5.4, 5.0, CH, 4.2), (1.6, 3.4, CH, 2.6), (6.4, 5.2, CH, 2.4), (12.4, 3.2, CH, 4.4), (-11.8, 2.6, 6.9, 1.6), (-3.6, 2.8, 9.2, 1.5), (10.4, 2.6, 7.4, 1.8), (2.8, 2.4, 8.6, 1.2))):
-        r = Rock(x0, w, top-6, 6)
+    for i, (x0, w, top, drop) in enumerate(((-15.5, 5.0, CH, 6.5), (-10.4, 4.6, CH, 4.4), (-5.8, 5.6, CH, 5.2), (-.4, 4.4, CH, 3.4), (4.2, 3.6, CH, 4.4), (7.4, 4.6, CH, 3.0), (11.6, 4.2, CH, 6.0), (-15.0, 3.0, 9.0, 2.6), (-7.6, 3.4, 10.0, 2.2), (-11.8, 2.6, 6.9, 1.6), (-3.6, 2.8, 9.2, 1.5), (10.4, 2.6, 7.4, 1.8), (2.8, 2.4, 8.6, 1.2))):
+        r = Rock(x0, w, max(top-7, .2), top-max(top-7, .2))
         L_.climber.spill(m, r, .1, w-.1, L_.LOOK, drop=drop, seed=i+3)
     for i, (x0, high) in enumerate(((-16.2, 5.0), (11.2, 4.6), (-10.8, 3.0), (14.0, 6.0))):
         L_.climber.climb(m, Rock(x0, 3.4, 0, 8), 1.7, L_.LOOK, high=high, wide=2.6, seed=i+21)
@@ -276,7 +276,9 @@ def build():
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
     S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
     S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("Kiln2", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
-    S.fire("kiln", "coals", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
+    S.fire("kiln", "cook", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
+    for i, q in enumerate(((-1.4, -12.6, 5.3), (-7.9, -10.2, 3.5))):
+        S.fire(f"smoke{i}", "smoke", (q[0], q[1], BASE+q[2]), None, ("Chimney5", "Chimney3")[i], what="the kilns' smoke")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
     for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]-2.2, -.62, LEDGES[1][1]+2.5))):
         piece("LampR", lambda: T.lamp(4, .9)[0])
@@ -362,14 +364,14 @@ def house(S):
     piece("RockRoom", rockroom, big=True)
     piece("FrontIn", lambda: K.wall(6.0, 3.3, .55, [dict(x=.9, w=1.05, h=2.05), dict(x=-1.5, w=.62, h=.72, z=1.15)], seed=3, side="out", moss=0, lime=0, cap=False, ends=False))
     piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("ShelfS2", lambda: G.shelf(1.9, (.9, 1.38))); piece("WorkBench", lambda: G.workbench(1.9)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("PropIn", lambda: G.prop(2.35, 2.6, 4))
-    R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.13, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
+    R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.07, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
     R.put("RockRoom"); piece("FounderDress", founderdress, big=True); R.put("FounderDress"); R.lights.append(dict(id="roof", kind="glow", at=[.3, 2.6, 2.0], radius=4.5, strength=.45, colour=[1., .72, .42], shadow=False, fixture="firelight thrown back by the rock")); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
     R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorReedS", partner="seam/house/out")
     R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.72, 0, 0, "shelves")
     R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 3.45, 0, math.pi/2, "his bench")
     piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
     R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.45, .88, -math.pi/2, (1.7, .6, .8), True)
-    R.fires.append(dict(id="hearth", kind="cook", fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.6, light=True, why="supper"))
+    R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.62, light=True, why="supper"))
     R.put("LampR", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
     R.lights.append(dict(id="win", kind="daylight", at=[1.5, .35, 1.6], radius=4.5, strength=.8, colour=[1., .72, .48], shadow=True, fixture="the window"))
     R.spot("bunktop", "top", 2.14, 1.6, .50, math.pi/2, (1.9, .8, 1.), True)
@@ -413,7 +415,7 @@ def mine(S):
     B2 = Q.Path(np.array([B.at(np.array(s))[0] for s in np.linspace(1.6, B.L, 10)]))
     piece("MineB", lambda: Q.gallery(B2, 2.5, 1.35, [dict(side="r", s=4.4, w=1.5, h=1.1, z=.3, kind="niche", depth=.7)], seed=9, **kw)[0], big=True)
     piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
-    piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
+    [site_dark(k) for k in ("MineA", "MineB", "MineEnd")]; piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, False)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
@@ -474,6 +476,12 @@ def mine(S):
     R.view("coming in", (.1, .8, 1.7), (.3, 9, 1.2), 18); R.view("where it forks", (.9, 8.6, 1.7), (2.2, 13.5, 1.2), 15); q, _ = A.frame(A.L-3.6)
     R.view("the clay wall", q+[0, .2, 1.65], p+[0, 0, 1.25], 22); R.view("behind the wall", (float(p[0])+.7, float(p[1])+.1, 1.6), (float(p[0])+4.4, float(p[1])-.1, .7), 16); q, _ = B2.frame(1.2)
     R.view("the working face", q+[0, 0, 1.7], p2+[0, 0, 1.1], 18)
+
+
+def site_dark(k):
+    """Old workings: five hundred years of lamp smoke on the rock."""
+    from site_ import PIECES
+    PIECES[k].shade(lambda P, N: np.array([.66, .62, .56])*(1-.25*np.clip(P[:, 2:]-1.3, 0, 1)))
 
 
 def site_size(p):

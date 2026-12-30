@@ -129,14 +129,14 @@
   ],
   "half way down": [
    [
-    -0.490004121197146,
-    -5.54431997216852,
-    -1.5823876312701266
+    -4.093689459659473,
+    -4.8716618469240665,
+    -0.965910105016101
    ],
    [
-    4.648985687990298,
-    -3.0541311480182665,
-    -3.308524442306643
+    0.29501612071576094,
+    -5.304197057319474,
+    -2.239205872741663
    ],
    17
   ],
@@ -454,7 +454,7 @@
    "at": [
     -1.6191431478374885,
     6.494421072510952,
-    0.6833333333333333
+    0.7533333333333334
    ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
@@ -466,7 +466,7 @@
    "at": [
     -6.372078659177529,
     2.07041386231215,
-    -0.42142857142857126
+    -0.3514285714285712
    ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
@@ -478,7 +478,7 @@
    "at": [
     -5.274384022200168,
     -4.120679893733918,
-    -1.4880952380952375
+    -1.4180952380952374
    ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
@@ -490,7 +490,7 @@
    "at": [
     1.1623581577737603,
     -6.591513719421373,
-    -2.6690476190476184
+    -2.5990476190476186
    ],
    "light": true,
    "why": "left burning by the last who went down"
@@ -502,7 +502,7 @@
    "at": [
     6.372078659177527,
     -2.0704138623121535,
-    -3.8499999999999988
+    -3.779999999999999
    ],
    "light": true,
    "why": "left burning by the last who went down"
@@ -514,7 +514,7 @@
    "at": [
     4.483175062604347,
     4.979070330698545,
-    -5.107142857142858
+    -5.037142857142857
    ],
    "light": true,
    "why": "left burning by the last who went down"
@@ -526,7 +526,7 @@
    "at": [
     -1.3930083284789831,
     6.5535889249164985,
-    -6.135714285714285
+    -6.065714285714286
    ],
    "light": true,
    "why": "left burning by the last who went down"
@@ -538,13 +538,337 @@
    "at": [
     -4.649429634646237,
     4.814762057748727,
-    -6.7452380952380935
+    -6.675238095238093
    ],
    "light": true,
    "why": "left burning by the last who went down"
+  },
+  {
+   "id": "wax8",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -2.549,
+    6.152,
+    -0.363
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax9",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -2.655,
+    6.183,
+    -0.307
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax10",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -6.04,
+    2.784,
+    -1.176
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax11",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.951,
+    2.76,
+    -1.108
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax12",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.257,
+    -4.106,
+    -2.285
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax13",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -4.999,
+    -4.0,
+    -2.348
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax14",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.439,
+    -6.598,
+    -2.992
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax15",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.838,
+    -6.449,
+    -3.024
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax16",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.833,
+    -5.407,
+    -3.955
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax17",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.674,
+    -5.396,
+    -3.972
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax18",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    6.55,
+    -0.128,
+    -5.02
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax19",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    6.86,
+    -0.036,
+    -5.031
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax20",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    4.173,
+    5.456,
+    -6.054
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax21",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    3.802,
+    5.333,
+    -6.024
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax22",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -0.022,
+    6.698,
+    -6.719
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax23",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -0.095,
+    6.616,
+    -6.796
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax24",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.511,
+    4.055,
+    -7.745
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax25",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -5.603,
+    4.128,
+    -7.733
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
   }
  ],
  "lights": [
+  {
+   "id": "cold0",
+   "kind": "glow",
+   "at": [
+    -4.628596439157378,
+    0.8161464350345723,
+    -0.12380952380952381
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold1",
+   "kind": "glow",
+   "at": [
+    -0.8161464350345726,
+    -4.628596439157378,
+    -1.838095238095237
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold2",
+   "kind": "glow",
+   "at": [
+    4.628596439157378,
+    -0.8161464350345728,
+    -3.5523809523809526
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
+  {
+   "id": "cold3",
+   "kind": "glow",
+   "at": [
+    0.8161464350345731,
+    4.628596439157378,
+    -5.266666666666666
+   ],
+   "radius": 3.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "day from the shaft"
+  },
   {
    "id": "day",
    "kind": "daylight",
@@ -587,19 +911,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.09,
-   0.104,
-   0.118
+   0.057,
+   0.065,
+   0.072
   ],
   "down": [
-   0.069,
-   0.078,
-   0.088
+   0.046,
+   0.051,
+   0.056
   ],
   "sides": [
-   0.081,
-   0.093,
-   0.105
+   0.052,
+   0.059,
+   0.065
   ]
  },
  "mostLightsAtOneSpot": 6,

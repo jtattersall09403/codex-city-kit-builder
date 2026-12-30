@@ -137,7 +137,7 @@ def models():
     piece("ShelfC", lambda: G.curved_shelf(3.3, -28, 28))
     piece("Bunk", lambda: G.bunk(seed=1))
     piece("Hearth", lambda: G.hearth(seed=2, pot=True, cold=True))
-    piece("HearthCold", lambda: G.hearth(seed=5, cold=True))
+    piece("HearthCold", lambda: G.hearth(seed=5))
 
 
 def wires(only):
@@ -236,7 +236,7 @@ def build():
     S.put("ChimeDoor", 0, 1.2+7.95, TOP+.05, 0, "the door of chimes", door="hill/deep/out")
     S.doors.append(dict(id="deep", slot="hill/deep/out", building="HallWall", key="ChimeDoor", to="ChimeGallery", at=[0, 9.15, TOP+.05], turn=0., arrival=[0, 7.9, TOP+.05], w=1.7, h=2.6))
     S.views = {
-        "from the causeway": ((-13, -52, 2.6), (2, 0, 9.), 26), "at the gate": ((1.6, -40.5, 3.2), (-1.5, -20, 6.2), 24), "on the lower street": ((3.2, -22.6, 6.0), (-13, -14.6, 6.4), 20),
+        "from the causeway": ((-5.2, -55, 2.7), (1.5, -8, 9.4), 25), "at the gate": ((1.6, -40.5, 3.2), (-1.5, -20, 6.2), 24), "on the lower street": ((3.2, -22.6, 6.0), (-13, -14.6, 6.4), 20),
         "up the high steps": ((17.6, -19.2, 5.9), (2, -1, 10.), 24), "the ring and the hall": ((8.8, -11.6, 8.3), (-1.5, 1, 9.4), 20), "from the air": ((42, -44, 30), (0, 0, 6), 30), "from the north": ((-24, 42, 5), (0, 4, 9), 26)}
     hall(S)
     house(S)
@@ -250,7 +250,7 @@ def hall(S):
     S.put("ChimeFrame", -3.4, 1.2+5.3, TOP+.06, .55, "a frame of chimes")
     S.put("HearthCold", 0, 1.0, TOP+.05, .2, "the hall's hearth, lit by the robbers")
     R.arrival = [0, -5.6, 0, 0]
-    S.fire("hall-fire", "cook", (0, 1.0, TOP+.17), .7, "HearthCold", what="the robbers' fire on the kings' hearth")
+    S.fire("hall-fire", "hearth", (0, 1.0, TOP+.17), .7, "HearthCold", what="the robbers' fire on the kings' hearth", own_logs=True)
     for i, (x, y, a) in enumerate(((-3.6, -1.4, 20), (-3.7, 1.4, -20), (3.7, -1.0, 160))):
         R.stand(f"bed{i}", "sleeping pallet", "bed", x, y, a+90, "a robber sleeps with their feet to the fire", user="a robber")
     for i, p, r, x, y, a, why, k in (("chest", "household chest", "container", 2.3, 5.2, -110, "what they have found so far, under the leader's eye", dict(owner="the robbers", contents="loot", lock=2, must=True)), ("table", "small table", "table", 1.9, -3.0, 90, "carried up from a house to lay the finds on", {}),
@@ -273,7 +273,7 @@ def house(S):
         return m
     piece("HouseBeads", beads_in)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
-    R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.12)
+    R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.045)
     for k in ("HouseIn", "HouseRoof", "HouseBeads", "HouseDress"):
         R.put(k)
     R.put("BenchA")
@@ -282,7 +282,7 @@ def house(S):
     R.put("ShelfC", 0, 0, 0, 90*D, "stone shelves")
     R.round("Bunk", 2.86, 0, 0, "a stone bunk")
     R.round("Bunk", 2.86, 180, 0, "a stone bunk")
-    R.lights += [dict(id="hole", kind="daylight", at=[.15, 1.35, 4.3], radius=8.5, strength=1.9, colour=[1., .95, .82], shadow=True, fixture="the hole in the thatch"), dict(id="floor", kind="glow", at=[0, .7, .9], radius=4.2, strength=.55, colour=[1., .93, .78], shadow=False, fixture="day thrown back by the floor"), dict(id="day1", kind="daylight", at=[2.9*math.cos(-20*D), 2.9*math.sin(-20*D), 1.7], radius=5., strength=.9, colour=[1., .90, .72], shadow=True, fixture="the window"), dict(id="day2", kind="daylight", at=[2.9*math.cos(200*D), 2.9*math.sin(200*D), 1.7], radius=5., strength=.6, colour=[.80, .90, 1.], shadow=False, fixture="the window"),
+    R.lights += [dict(id="hole", kind="daylight", at=[.2, 2.0, 5.7], radius=9., strength=1.1, colour=[1., .95, .82], shadow=True, fixture="the hole in the thatch"), dict(id="floor", kind="glow", at=[.1, .75, 1.5], radius=3.0, strength=1.3, colour=[1., .95, .82], shadow=False, fixture="day thrown back by the floor"), dict(id="day1", kind="daylight", at=[2.9*math.cos(-20*D), 2.9*math.sin(-20*D), 1.7], radius=5., strength=.9, colour=[1., .90, .72], shadow=True, fixture="the window"), dict(id="day2", kind="daylight", at=[2.9*math.cos(200*D), 2.9*math.sin(200*D), 1.7], radius=5., strength=.6, colour=[.80, .90, 1.], shadow=False, fixture="the window"),
                  dict(id="beads", kind="glow", at=[2.2*math.cos(-58*D), 2.2*math.sin(-58*D), 1.6], radius=2.4, strength=.35, colour=[1., .55, .35], shadow=False, fixture="the beads in the wall")]
     for i, a in ((0, 0), (1, 180)):
         q = 2.86-.48
@@ -343,5 +343,11 @@ def out(S):
     S.grow(FOOT, [((R2+.7+.5*(i % 3))*math.cos(a*D), (R2+.7+.5*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(0, 360, 4)) if abs((a+90+180) % 360-180) > 9], 3)
     S.grow(FOOT, [((R1+.7+.4*(i % 3))*math.cos(a*D), (R1+.7+.4*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(0, 360, 6)) if abs((a+45+180) % 360-180) > 14], 4, built)
     S.grow(FOOT, [((20.3+4.35*math.cos(b*D))*math.cos(a*D)-4.35*math.sin(b*D)*math.sin(a*D), (20.3+4.35*math.cos(b*D))*math.sin(a*D)+4.35*math.sin(b*D)*math.cos(a*D)) for a in (-124, -152, 176, -8, 34, 92) for b in range(0, 360, 40) if abs(b-180) > 50 or a in (176, 92)], 5, way)
-    S.grow(FOOT, [(s*(1.9+.8*(i % 3)), -36-1.6*i) for i in range(9) for s in (-1, 1)], 6)
+    road = [(float(np.interp(y, [-72, -60, -50, -41, -36], [-11, -8, -3.2, -.4, 0])), y, 2.3) for y in np.arange(-72, -35, 1.2)]
+    S.grow(FOOT, [(s*(1.9+.8*(i % 3))-.35*i, -36-1.6*i) for i in range(12) for s in (-1, 1)], 6, road)
+    S.grow((('tree', 11.5, 13.),), [(-14, -39), (-19, -45), (12.5, -41), (17.5, -36.5), (9, -50), (-20, -36)], 37)
+    S.grow((("tree", 11., 13.), ("tree", 12., 13.), ("tallpalm", 12., 16.)), [((36.5+3.2*(i % 3))*math.cos(a*D), (36.5+3.2*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(-8, 214, 5)) if abs(a-118) > 5], 31)
+    S.grow(LOWPLANTS, [((35.4+2.5*(i % 4))*math.cos(a*D), (35.4+2.5*(i % 4))*math.sin(a*D)) for i, a in enumerate(range(-60, 236, 2))], 32)
+    S.grow(FOOT, [(x+1.3*math.sin(y*3+x), y) for x in range(-22, 24, 3) for y in range(-58, -36, 3)], 33, way+[(x, y, 2.3) for y in np.arange(-72, -35, 1.2) for x in [float(np.interp(y, [-72, -60, -50, -41, -36], [-11, -8, -3.2, -.4, 0]))]])
+    S.grow((('tree', 11., 13.),), [(13.4*math.cos(a*D), 13.4*math.sin(a*D)) for a in (62, 116, 152)]+[(r*math.cos(a*D), r*math.sin(a*D)) for r, a in ((24.6, 76), (24.2, 109), (24.4, 152), (24.3, 203), (24.6, -34), (24.4, 48), (20.3, -8), (20.2, 176), (30, -128), (31, -58), (32, 200), (31.5, -20))], 36)
     S.forest(37, 80, 95, 21, gaps=[(253, 272)], clear=[(-13, -52, 5), (42, -44, 9), (-24, 42, 5)])

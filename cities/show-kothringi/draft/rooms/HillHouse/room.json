@@ -349,12 +349,12 @@
    "id": "hole",
    "kind": "daylight",
    "at": [
-    0.15,
-    1.35,
-    4.3
+    0.2,
+    2.0,
+    5.7
    ],
-   "radius": 8.5,
-   "strength": 1.9,
+   "radius": 9.0,
+   "strength": 1.1,
    "colour": [
     1.0,
     0.95,
@@ -367,16 +367,16 @@
    "id": "floor",
    "kind": "glow",
    "at": [
-    0,
-    0.7,
-    0.9
+    0.1,
+    0.75,
+    1.5
    ],
-   "radius": 4.2,
-   "strength": 0.55,
+   "radius": 3.0,
+   "strength": 1.3,
    "colour": [
     1.0,
-    0.93,
-    0.78
+    0.95,
+    0.82
    ],
    "shadow": false,
    "fixture": "day thrown back by the floor"
@@ -443,19 +443,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.158,
-   0.147,
-   0.133
+   0.072,
+   0.068,
+   0.062
   ],
   "down": [
-   0.116,
-   0.108,
-   0.099
+   0.056,
+   0.053,
+   0.05
   ],
   "sides": [
-   0.14,
-   0.13,
-   0.118
+   0.065,
+   0.061,
+   0.057
   ]
  },
  "mostLightsAtOneSpot": 6,

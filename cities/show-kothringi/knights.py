@@ -268,7 +268,7 @@ def camp(S, y0):
     Y = Space(S, "GuardCamp", "The guards' camp", "the first pair of swords, where a patrol eats its supper and tells recruits about the hall", "works", "Gideon's guards", by="Kothringi", outdoors=(0, y0, S.g(0, y0)+.02), zone=(-2.6, -2.5, 2.6, 2.5), tall=5.)
     Y.arrival = [0, -2.2, 0, 0]
     S.put("HearthPot", 1.0, y0+.7, S.g(0, y0)+.02, .4, "the patrol's fire")
-    S.fire("camp", "cook", (1.0, y0+.7, S.g(0, y0)+.15), .6, "HearthPot", what="the patrol's fire")
+    S.fire("camp", "hearth", (1.0, y0+.7, S.g(0, y0)+.15), .6, "HearthPot", what="the patrol's fire", own_logs=True)
     for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -2.0, .9, 0, "a guard's", {}), ("stool", "seat", 1.5, -.5, 100, "by the fire", {}), ("stool", "seat", .3, 1.7, -60, "by the fire", {}), ("crate", "store", -1.6, -1.2, 0, "rations", {}), ("household chest", "container", 2.0, 1.95, -90, "the patrol's gear", dict(owner="Gideon's guards", contents="household", lock=2)), ("short firewood", "store", 2.2, -.9, 180, "cut this morning", {}), ("tied sack", "store", -2.1, -1.7, 0, "meal", {}))):
         Y.stand(f"k{i}", p, r, x, y, a, why, user="a guard" if r in ("bed", "seat") else None, **k)
     Y.goods("supper", "k4", "kitchen", "bread, ale and a bowl on the lid", "food bread a|ale|bowl", "few")
@@ -276,7 +276,7 @@ def camp(S, y0):
 
 
 def barracks(S):
-    R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.09, tone=(.80, .90, 1.), tall=3.4, exposure=.8, zone=(-2.75, .3, 2.75, L-.3))
+    R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.05, tone=(.80, .90, 1.), tall=3.4, exposure=.8, zone=(-2.75, .3, 2.75, L-.3))
     R.put("KnightsIn"); R.put("BarracksDress"); R.put("KnightsEnds")
     R.door("barracks/in", 0, -.12, 0, 90, 1.5, 2.5, "knights", "out to the hall of swords", leaf="DoorOld", partner="knights/barracks/out")
     R.door("tomb/door", 0, L+.12, 0, -90, 1.2, 2.05, "CaptainsTomb", "the captain's tomb", leaf="TombDoor", partner="knights/tomb/in")
@@ -309,12 +309,14 @@ def barracks(S):
 
 
 def tomb(S):
-    R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.13, tone=(.8, .9, 1.), tall=3.4, exposure=1., zone=(-2.6, -2.6, 2.6, 2.6))
+    R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.06, tone=(.8, .9, 1.), tall=3.4, exposure=1., zone=(-2.6, -2.6, 2.6, 2.6))
     R.put("TombDome"); R.put("TombDress"); R.put("CaptainBier", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
     R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
+    for i, q in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
+        R.flames(q, 6, i+20, .18, few=2)
     R.lights.append(dict(id="wax", kind="glow", at=[0, -.6, .55], radius=3.2, strength=.7, colour=[1., .66, .34], shadow=False, fixture="the candles on the coffin's step"))
-    R.fires += [dict(id=f"c{i}", kind="candle", fixture="held", at=[x, y, .06], light=True, why="set down by the coffin's corner") for i, (x, y) in enumerate(((1.35, -.5), (-1.35, -.4)))]
+    R.fires += [dict(id=f"c{i}", kind="candle", fixture="held", at=[x, y, .06], light=False, why="set down by the coffin's corner") for i, (x, y) in enumerate(((1.35, -.5), (-1.35, -.4)))]
     R.door("tomb/in", 0, -3.15, 0, 90, 1.2, 2.05, "Barracks", "back to the barracks", leaf="TombDoor", partner="knights/tomb/door")
     R.spot("lid", "top", 0, .55, .88, 0, (1.7, .7, .6), True); R.spot("shelf", "top", 0, 2.70, .80, math.pi, (2.2, .28, .44), True); R.spot("shelf2", "top", 0, 2.70, 1.30, math.pi, (2.2, .28, .44), True)
     R.goods("arms", "lid", "offerings", "his shield, his mask and a silver necklace", "silver jeweled necklace|coin", "few")

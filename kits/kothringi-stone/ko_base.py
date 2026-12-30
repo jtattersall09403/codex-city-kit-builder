@@ -286,6 +286,11 @@ def surround(m, f, o, wide=.30, out=.07, back=.10, size=.34, mat=STONE, g=None, 
     n = max(5, round(L[-1]/size))
     n += 1-n % 2
     E = np.linspace(0, L[-1], n+1)
+    if len(o) > 4:                                # jambs end where the arch springs: no stone is bent over that place
+        a0, a1 = float(L[1]), float(L[len(o)-2])
+        j, k = max(1, round(a0/size)), max(5, round((a1-a0)/size)) | 1
+        E = np.concatenate([np.linspace(0, a0, j+1)[:-1], np.linspace(a0, a1, k+1), np.linspace(a1, L[-1], j+1)[1:]])
+        n = len(E)-1
     at = lambda t: np.array([np.interp(t, L, q[:, 0]), np.interp(t, L, q[:, 1])])
     def way(t):
         d = at(min(t+.02, L[-1]))-at(max(t-.02, 0))

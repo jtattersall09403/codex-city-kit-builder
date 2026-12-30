@@ -243,6 +243,146 @@
    "why": "lit again by those who opened the door"
   },
   {
+   "id": "wax1",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.065,
+    0.067,
+    0.216
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax2",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -0.925,
+    -0.055,
+    0.214
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax3",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    1.015,
+    0.089,
+    0.275
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax4",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    0.941,
+    -0.078,
+    0.246
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax5",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.752,
+    0.813,
+    0.073
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax6",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    -1.239,
+    0.785,
+    0.149
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax7",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    1.52,
+    1.216,
+    0.077
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax8",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    1.498,
+    1.047,
+    0.084
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax9",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    0.343,
+    -0.005,
+    0.261
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
+   "id": "wax10",
+   "kind": "candle",
+   "fixture": "built in",
+   "at": [
+    0.039,
+    -0.046,
+    0.291
+   ],
+   "light": false,
+   "width": 0.035,
+   "high": 0.085,
+   "why": "somebody still brings a light"
+  },
+  {
    "id": "c0",
    "kind": "candle",
    "fixture": "held",
@@ -251,7 +391,7 @@
     -0.5,
     0.06
    ],
-   "light": true,
+   "light": false,
    "why": "set down by the coffin's corner"
   },
   {
@@ -263,7 +403,7 @@
     -0.4,
     0.06
    ],
-   "light": true,
+   "light": false,
    "why": "set down by the coffin's corner"
   }
  ],
@@ -292,19 +432,19 @@
  "held": [],
  "ambient": {
   "up": [
-   0.14,
-   0.155,
-   0.169
+   0.075,
+   0.082,
+   0.089
   ],
   "down": [
-   0.103,
-   0.114,
-   0.124
+   0.058,
+   0.063,
+   0.068
   ],
   "sides": [
-   0.124,
-   0.137,
-   0.15
+   0.068,
+   0.074,
+   0.08
   ]
  },
  "mostLightsAtOneSpot": 6,

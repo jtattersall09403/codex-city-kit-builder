@@ -208,6 +208,12 @@ class Space:
                 f["out"] = [round(float(x), 3) for x in v/max(np.linalg.norm(v), 1e-6)]
         return self.fires
 
+    def flames(self, at, n=6, seed=0, spread=.22, lit=False, few=99):
+        """Flames on the stubs that ko_dress.wax lays with the same numbers; lit: the first of them lights the room, the rest only burn."""
+        import ko_dress
+        for i, p in enumerate(ko_dress.wax(Mesh(), at, n, seed, spread)[:few]):
+            self.fires.append(dict(id=f"wax{len(self.fires)}", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], light=bool(lit and i == 0), width=.035, high=.085, why="somebody still brings a light"))
+
     def view(self, name, eye, look, lens=20):
         self.views[name] = [list(map(float, eye)), list(map(float, look)), lens]
 

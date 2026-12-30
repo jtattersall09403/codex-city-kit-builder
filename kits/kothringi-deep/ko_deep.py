@@ -69,9 +69,10 @@ def line(*P):
     return Path(Q)
 
 
-def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None, rough=.05, floor=PAVE, moss=.12, fallen=(), ends=(True, True), lime=0., cell=.9, ribs=True):
+def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None, rough=.05, floor=PAVE, moss=.12, fallen=(), ends=(True, True), lime=0., cell=.9, ribs=True, grain=1., stout=.17, out=.15, sill=None):
     """holes: dicts of side 'l' or 'r', s along, w, h, z over the floor, depth (the wall's thickness there), kind: 'door' and 'window' go through; 'niche' has a back;
     'grave' is a niche with its slab, 'opened' one with the slab thrown down; square for a lintel. fallen: (s0, s1) stretches where the vault has come down.
+    stout, out: half a rib's width and how far it stands into the way. sill: ('r', height): a course of dressed stone along that wall, under its graves.
     mat=ROCK and ribs=False with rough=.22 gives a mine. Gives (mesh, {hole index: (point on the floor, outward turn)})."""
     m, g, at = Mesh(), np.random.default_rng(seed+21), {}
     R, V = w/2, 2*wall+math.pi*w/2
@@ -117,7 +118,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if wet is not None:
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
-    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], proud=.85 if mat == FIELD else 0, seed=seed)
+    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], proud=.85 if mat == FIELD else 0, seed=seed, grain=grain)
     # the floor
     fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 3))[..., None]], -1))(*path.at(s))
     skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)))
@@ -139,22 +140,37 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             if z1 > .05:
                 m.hull([(*(path.at(s)[0][:2]+np.array([-path.at(s)[1][1], path.at(s)[1][0]])*k*x), path.at(s)[0][2]+z) for s in (a, b) for x in (R, R+.4) for z in (z0-.2, z1)])
     if ribs:
-        k = max(1, round(path.L/rib))
+        # a rib goes where nothing is cut in either wall: the free places are found first, then one is taken about every `rib` metres
+        S = np.arange(.14, path.L-.13, .06)
+        S = S[[not (any(a-.2 < s < b+.2 for a, b in fallen) or any(abs(s-q["s"]) < q["w"]/2+stout+.03 for q, *_ in H)) for s in S]]
+        want = [v for v, on in zip(np.linspace(.14, path.L-.14, max(1, round(path.L/rib))+1), [ends[0], *[True]*(max(1, round(path.L/rib))-1), ends[1]]) if on]
+        put = []
+        for v in want:
+            near = S[np.abs(S-v) < rib*.6]
+            if len(near):
+                v = float(near[np.argmin(np.abs(near-v))])
+                if all(abs(v-o) > rib*.45 for o in put):
+                    put.append(v)
         C = []
-        for i in range(k+1):
-            if (i == 0 and not ends[0]) or (i == k and not ends[1]):
-                continue
-            s = min(max(path.L*i/k, .14), path.L-.14)
-            if any(a-.2 < s < b+.2 for a, b in fallen) or any(abs(s-q["s"]) < q["w"]/2+.12 for q, *_ in H):
-                continue
+        for s in put:
             n = 2*max(1, round(wall/.42))+max(7, round(math.pi*R/.42)) | 1
             E2 = np.linspace(0, V, n+1)
             for a, b in zip(E2, E2[1:]):
-                w2 = .17*g.uniform(.9, 1.12)
+                w2 = stout*g.uniform(.9, 1.12)
                 lo = [f(s+u, v, .10) for u, v in ((-w2, a+.008), (w2, a+.008), (w2, b-.008), (-w2, b-.008))]
-                hi = [f(s+u, v, -.15*g.uniform(.85, 1.12)) for u, v in ((-w2, a+.008), (w2, a+.008), (w2, b-.008), (-w2, b-.008))]
+                hi = [f(s+u, v, -out*g.uniform(.85, 1.12)) for u, v in ((-w2, a+.008), (w2, a+.008), (w2, b-.008), (-w2, b-.008))]
                 C.append(lo+hi)
         stones(m, C, STONE, tone(g, len(C), .74, .98), .025, .008, g, skip=(0,))
+    if sill:
+        k, z = max(1, round(path.L/.62)), sill[1]
+        C = []
+        for a, b in zip(np.linspace(0, path.L, k+1), np.linspace(0, path.L, k+1)[1:]):
+            v0, v1 = (z-.15, z) if sill[0] == "l" else (V-z+.15, V-z)
+            d = g.uniform(.15, .21)
+            if any(q.get("kind") == "door" and abs((a+b)/2-q["s"]) < q["w"]/2+.3 for q, _, _, sd in H if sd == sill[0]):
+                continue
+            C.append([f(u, v, .06) for u, v in ((a+.005, v0), (b-.005, v0), (b-.005, v1), (a+.005, v1))]+[f(u, v, -d) for u, v in ((a+.005, v0), (b-.005, v0), (b-.005, v1), (a+.005, v1))])
+        stones(m, C, STONE, tone(g, len(C), .76, .98), .022, .008, g, skip=(0,))
     for q, o0, o, side in H:
         kind = q.get("kind", "niche")
         dp = q.get("depth", .62)

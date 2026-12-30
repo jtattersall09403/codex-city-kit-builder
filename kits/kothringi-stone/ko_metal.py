@@ -44,17 +44,24 @@ def tie(m, at, axis, r, n=4, rope=.02):
     wire(m, [at+f*(a/math.tau-n/2)*rope*2.1+(x*math.cos(a)+y*math.sin(a))*(r+rope*.6) for a in A], rope)
 
 
+def old(P, c=1., seed=0, size=.5):
+    """The colour of copper left out for five hundred years: green where the wet lies, brown metal where the wind and hands have kept it, in runs down its length."""
+    from ko_base import wave
+    k = np.clip(.5+1.1*wave(np.asarray(P)*[1, 1, .55]+[seed*.73, 0, seed*.31], size, 5), 0, 1)[..., None]
+    return np.clip((np.array([.80, 1., .92])*(1-k)+np.array([1.12, .66, .40])*k)*c, 0, 1)
+
+
 def tube(m, at, L, r=.028, seed=0, sides=8, tip=0.):
     """One chime hanging from `at`: a copper tube, its foot cut slant, its mouth dark."""
     A = np.linspace(0, math.tau, sides+1)
     at = np.asarray(at, float)
     top, bot = at-[0, 0, .10], at-[0, 0, .10+L]+[tip*L, 0, 0]
-    P = np.stack([np.stack([c[0]+r*np.cos(A), c[1]+r*np.sin(A), c[2]+(np.cos(A)*r*.7 if c is bot else 0*A)], -1) for c in (bot, (top+bot)/2, top)])
+    P = np.stack([np.stack([c[0]+r*np.cos(A), c[1]+r*np.sin(A), c[2]+(np.cos(A)*r*.7 if c is bot else 0*A)], -1) for c in (bot, *(bot+(top-bot)*k for k in (.2, .42, .66, .86)), top)])
     v0, v1 = COPPER.v("plate", .05), COPPER.v("plate", .95)
-    U = np.stack([np.stack([np.full(sides+1, u*L/2+seed*.37), v0+(v1-v0)*((np.arange(sides+1)/sides*.6+seed*.21) % 1)], -1) for u in (0, .5, 1)])
+    U = np.stack([np.stack([np.full(sides+1, u*L/2+seed*.37), v0+(v1-v0)*((np.arange(sides+1)/sides*.6+seed*.21) % 1)], -1) for u in (0, .2, .42, .66, .86, 1)])
     c = .82+.18*((seed*37) % 7)/6
-    m.grid(METAL, P, U, np.clip(np.array([.86, 1., .94])*c, 0, 1))
-    m.poly(METAL, P[2, :-1], [(.1, v0)]*sides, .7)
+    m.grid(METAL, P, U, old(P, c, seed))
+    m.poly(METAL, P[-1, :-1], [(.1, v0)]*sides, .7)
     m.poly(METAL, P[0, :-1][::-1]+[0, 0, .012], [(.1, v0)]*sides, .10)
     m.beam(METAL, at, top, .008, .008, .8, (v0, v0+.01))
 
@@ -166,7 +173,7 @@ def bell(r=.8, h=None, seed=0, clapper=True):
     v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
     P = np.array([[(q*r*math.cos(a), q*r*math.sin(a), -h+h*z) for a in A] for q, z in prof])
     U = np.array([[(i/18*math.tau*r/2, v0+(v1-v0)*z) for i in range(19)] for _, z in prof])
-    C = np.clip(np.array([[(.80, .98, .90)]*19 for _ in prof])*(.9+.1*wave_(P, r))[..., None], 0, 1)
+    C = old(P, 1., seed+3, .8*r)*.94
     m.grid(METAL, P, U, C)
     I = P[:-1]*[.90, .90, 1]+[0, 0, .02]
     m.grid(METAL, I, U[:-1], .30, back=True)
