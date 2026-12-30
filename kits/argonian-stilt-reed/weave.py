@@ -141,8 +141,8 @@ def lash(m, at, axis, r, n=4, rope=.011, across=2, turn=0., col=1., per=8, sides
         craft.rope(m, [c(2*math.pi*i/per, s*(n*h*.62)*math.cos(2*math.pi*i/per)+(i/per-across/2)*rope*1.2, r+rope*(2.1 if s > 0 else 1.8)) for i in range(int(across*per/2)*2+1)], rope*.92, REED, sides=sides, tail=False, col=np.asarray(col)*.92)
 
 
-def lump(m, p, r, stock=None, row="all", col=1., seed=0, sides=11, rings=7, flat=.8, rough=.13):
-    """A river stone, a coal, a nut: rounded, no two alike. r: a radius, or one for each way."""
+def lump(m, p, r, stock=None, row="all", col=1., seed=0, sides=11, rings=7, flat=.8, rough=.13, cut=0):
+    """A river stone, a coal, a nut: rounded, no two alike. r: a radius, or one for each way. cut: how many flats have been knocked off it, for a stone that was never in a river long."""
     stock = stock or POTTERY
     if not NEAR[0]:
         sides, rings = min(sides, 7), min(rings, 5)
@@ -150,7 +150,12 @@ def lump(m, p, r, stock=None, row="all", col=1., seed=0, sides=11, rings=7, flat
     r = np.broadcast_to(np.asarray(r, float), 3)*(1, 1, flat)
     q = [R.uniform(0, 6.3) for _ in range(5)]
     A, B = np.linspace(0, 2*math.pi, sides+1), np.linspace(0, math.pi, rings)
-    f = lambda a, b: 1+rough*(math.sin(2*a+q[0])*math.sin(b)+.7*math.cos(3*b+q[1])*math.sin(a+q[2])*math.sin(b)+.4*math.sin(3*a+q[3])*math.sin(b)**2)
+    F = [(unit(V(R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, .8))), R.uniform(.66, .90)) for _ in range(cut)]
+
+    def f(a, b):
+        k = 1+rough*(math.sin(2*a+q[0])*math.sin(b)+.7*math.cos(3*b+q[1])*math.sin(a+q[2])*math.sin(b)+.4*math.sin(3*a+q[3])*math.sin(b)**2)
+        d = V(math.sin(b)*math.cos(a), math.sin(b)*math.sin(a), -math.cos(b))
+        return min([k]+[h/(d @ n) for n, h in F if d @ n > h*.8])
     a0 = R.uniform(0, 6.3)
     G = np.array([[np.asarray(p, float)+V(math.sin(b)*math.cos(a+a0), math.sin(b)*math.sin(a+a0), -math.cos(b))*r*f(a, b) for a in A] for b in B])
     k = max(r)*2.4/stock.metres
@@ -161,28 +166,96 @@ def lump(m, p, r, stock=None, row="all", col=1., seed=0, sides=11, rings=7, flat
     m.grid(stock.mat, G, uv, np.clip(c, 0, 1), True)
 
 
-def embers(m, w, d, z, seed=0, n=34, stock=None):
-    """A bed of coals, w by d across, its foot at z: ash with fire under it, black lumps heaped to the middle, each lit from below in its cracks."""
+HEAT = (.1955, .2030)          # up the glass sheet from a dark slat to the lit lead over it: a coal's heat is where on this it lies, 0 to 1
+
+
+def coal(m, p, r, hot=.6, seed=0, ash=.3):
+    """A piece of broken charcoal: flat breaks, sharp edges, fire in its foot that dies out up its sides, ash on some of its tops. hot: how far up it glows."""
     from stock import DARK
-    n = n if NEAR[0] else n//3
-    R = chance(("embers", seed))
-    A = np.linspace(0, 2*math.pi, 19)
-    Q = (0., .3, .55, .8, 1.)
-    h = lambda q: .045*(1-q*q)
-    G = np.array([[V(w/2*q*math.cos(a), d/2*q*math.sin(a), z+h(q)+.006*math.sin(5*a+9*q+seed)) for a in A] for q in Q])
-    hot = np.array([[max(.05, (.95-.85*q)*(.45+.55*math.sin(3*a+7*q+seed)**2)) for a in A] for q in Q])
-    c = np.stack([np.clip(hot*1.1, .04, 1), hot**1.5*.42, hot**2.4*.07], -1)
-    uv = np.stack([.1+.2*A[None]/6.3+0*G[..., 0], np.broadcast_to(np.array([.203, .205, .208, .216, .224])[:, None], G.shape[:2])], -1)
-    m.grid("SrGlass", G, uv, c, True)
+    R = chance(("coal", seed))
+    n = R.choice((4, 5, 5, 6)) if NEAR[0] else 4
+    a0, w = R.uniform(0, 6.3), R.uniform(.62, 1.)
+    tilt = V(R.uniform(-.35, .35), R.uniform(-.35, .35), 1.)
+    A = [a0+(i+R.uniform(-.28, .28))*2*math.pi/n for i in range(n)]
+    ring = lambda q, z, j: [np.asarray(p, float)+V(r*q*math.cos(a)*R.uniform(1-j, 1+j), r*w*q*math.sin(a)*R.uniform(1-j, 1+j), 0)+Z*(z*r+r*(tilt[0]*math.cos(a)+tilt[1]*math.sin(a))*(z > 0)) for a in A]
+    lo, mid, hi = ring(.92, -.7, .05), ring(1.04, -.62+.9*hot, .12), ring(.72, .55, .16)
+    tone = np.array([.105, .09, .085])*R.uniform(.6, 1.5)
+    grey = np.array([.42, .40, .38])*R.uniform(.6, 1.) if R.random() < ash else tone*1.25
+    u = R.random()
     for i in range(n):
-        a, q = i*2.39996+R.uniform(-.2, .2), math.sqrt((i+.5)/n)
-        r = R.uniform(.020, .040)*(1.1-.25*q)
-        p = V(w/2*q*.95*math.cos(a), d/2*q*.95*math.sin(a), z+h(q)+r*.35)
-        lump(m, p, r, DARK, "beam0", np.array([.08, .07, .07])*R.uniform(.6, 1.6) if R.random() < .75 else np.array([.62, .58, .54])*R.uniform(.7, 1.), i+seed*50, 7, 5, .8, .24)
-    for i in range(5 if NEAR[0] else 1):          # sticks burnt through at their ends
-        a = i*1.26+R.uniform(-.3, .3)
-        p, e = V(w*.44*math.cos(a), d*.44*math.sin(a), z+.05), V(w*.10*math.cos(a+.5), d*.10*math.sin(a+.5), z+.085)
-        beasts.bone(m, [p, (p+e)/2+Z*.004, e], [.017, .016, .010], DARK, "beam0", 6, step=.1, col=.32, seed=i)
+        k = (i+1) % n
+        m.quad("SrGlass", lo[i], lo[k], mid[k], mid[i], [(u, HEAT[1]), (u+.03, HEAT[1]), (u+.03, HEAT[0]), (u, HEAT[0]+R.uniform(0, .004))], np.array([.20, .035, .012]))
+        m.quad(DARK.mat, mid[i], mid[k], hi[k], hi[i], None, tone*R.uniform(.7, 1.25))
+    m.poly(DARK.mat, hi, None, grey)
+
+
+def embers(m, w, d, z, seed=0, n=46, stock=None):
+    """A bed of coals, w by d across, its foot at z: a crust of ash and cinders over fire, open in cracks where the fire shows, and broken charcoal heaped on it, hottest at the middle."""
+    from stock import DARK
+    n = n if NEAR[0] else n//4
+    R = chance(("embers", seed))
+    na, nq = (30, 9) if NEAR[0] else (14, 5)
+    A, Q = np.linspace(0, 2*math.pi, na+1), np.linspace(0, 1, nq)
+    sq = lambda a, q: V(math.copysign(abs(math.cos(a))**.72, math.cos(a))*w/2*q, math.copysign(abs(math.sin(a))**.72, math.sin(a))*d/2*q, 0)
+    h = lambda q: .050*(1-q*q)
+    g = np.random.default_rng(seed+5)
+    N = g.uniform(-1, 1, (nq, na+1))
+    N[:, -1] = N[:, 0]
+    N[0] = N[0, 0]
+    fire_ = np.array([[sq(a, q)+Z*(z+h(q)) for a in A] for q in Q])
+    crust = fire_+(.0015+.0085*N+.030*np.clip(Q-.62, 0, 1)[:, None])[..., None]*Z
+    v = HEAT[1]+.004*g.random((nq, na+1))
+    m.grid("SrGlass", fire_, np.stack([.1+.2*np.broadcast_to(A[None], v.shape), v], -1), np.array([.30, .05, .015]), True)
+    c = np.clip(.10+.10*g.random((nq, na+1, 1))+.22*np.clip(Q-.55, 0, 1)[:, None, None], 0, 1)*np.array([1., .95, .92])
+    m.grid(DARK.mat, crust, np.stack([crust[..., 0]*.9+.3, float(DARK.v("beam0", .5))+crust[..., 1]*.12], -1), c, True)
+    for i in range(n):
+        a, q = i*2.39996+R.uniform(-.2, .2), ((i+.5)/n)**.62
+        r = R.uniform(.017, .034)*(1.15-.30*q)
+        coal(m, sq(a, q*.93)+Z*(z+h(q)+r*(.45+.7*(R.random() < .3)*(q < .7))), r, max(.10, R.uniform(.45, .95)*(1.05-q)), i+seed*50, .15+.45*q)
+    for i in range(4 if NEAR[0] else 1):          # sticks burnt through at their ends
+        a = i*1.57+R.uniform(-.4, .4)
+        p, e = sq(a, .92)+Z*(z+.045), sq(a+.5, .20)+Z*(z+.090)
+        beasts.bone(m, [p, (p+e)/2+Z*.004, e], [.016, .015, .009], DARK, "beam0", 7, step=.07, col=.20, seed=i)
+        coal(m, e, .014, 1.1, i+900, 0.)
+
+
+def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):
+    """A stick of split firewood from a to b: two raw faces and a round of bark, the rings at its ends. r: how thick."""
+    stock = stock or WOOD
+    R = chance(("billet", seed))
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f, x, y = craft.frame(a, b)
+    t0, op = R.uniform(0, 6.3), R.uniform(1.5, 2.5)
+    B = np.linspace(-op/2, op/2, 5)
+    sec = [V(-.42*r, R.uniform(-.1, .1)*r, 0)]+[V(r*math.cos(t)*.95-.1*r, r*math.sin(t), 0) for t in B]
+    S = [0., .33, .67, 1.]
+    wob = [1.]+[R.uniform(.9, 1.06) for _ in S[2:]]+[R.uniform(.82, 1.)]
+    at = lambda s, k, q: a+(b-a)*s+(x*math.cos(t0)+y*math.sin(t0))*q[0]*k+(y*math.cos(t0)-x*math.sin(t0))*q[1]*k
+    L = np.linalg.norm(b-a)
+    u0 = R.random()
+    P = np.array([[at(s, k, q) for q in sec] for s, k in zip(S, wob)])
+    cen = (a+b)/2
+    col = np.asarray(col, float)
+    for idx, c, lo, hi in ((range(1, 6), col*.42, .05, .45), ((5, 0), col, .5, .8), ((0, 1), col*.95, .55, .9)):
+        G = P[:, list(idx)]
+        v = stock.v("beam0", np.linspace(lo, hi, G.shape[1]))
+        o = G.mean((0, 1))-cen
+        o -= unit(b-a)*(o @ unit(b-a))
+        m.grid(stock.mat, G, np.stack(np.broadcast_arrays((u0+np.array(S)*L/stock.metres)[:, None], np.asarray(v)[None]), -1), np.clip(c*R.uniform(.85, 1.1), 0, 1), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ o < 0))
+    for s, w_ in ((0, -1), (-1, 1)):
+        q = list(P[s])
+        if np.cross(q[2]-q[1], q[0]-q[1]) @ (b-a)*w_ < 0:
+            q = q[::-1]
+        e = unit(b-a)
+        m.poly(stock.mat, q, [(.3+((k-P[s][0]) @ x)/stock.metres, float(stock.v("end", .3))+((k-P[s][0]) @ y)/stock.metres) for k in q], np.clip(col*1.05, 0, 1))
+
+
+def knot(m, p, r, stock=None, seed=0, col=1.):
+    """A knot in a cord, a stopper or a wall knot: three turns that go over each other."""
+    R = chance(("knot", seed))
+    a0 = R.uniform(0, 6.3)
+    P = [np.asarray(p, float)+V(math.cos(t+a0)*(1+.35*math.cos(1.5*t)), math.sin(t+a0)*(1+.35*math.cos(1.5*t)), .75*math.sin(1.5*t))*r*.72 for t in np.linspace(0, 4*math.pi, 13)]
+    craft.rope(m, P, r*.50, stock or REED, sides=4, tail=False, col=col)
 
 
 def feather(m, p, way, L, wide, col=(.3, .3, .34), row="black", bend=.2, turn=0., seed=0, bars=0, seg=8):
@@ -210,7 +283,7 @@ def feather(m, p, way, L, wide, col=(.3, .3, .34), row="black", bend=.2, turn=0.
     craft.rope(m, [c(t) for t in (0, .3, .62, .97)], max(.0018, wide*.045), BEAST, "bone", sides=3, tail=False, col=.8 if col.mean() > .4 else .55)
 
 
-def sprig(m, p, L, col, seed=0, stems=6, pairs=7, leaf=.040, spread=.30):
+def sprig(m, p, L, col, seed=0, stems=6, pairs=7, leaf=.040, spread=.42):
     """A bunch of a herb hung head down from p: stalks that part from their tie, with pairs of cupped leaves, larger to the head."""
     R = chance(("sprig", seed))
     col = np.asarray(col, float)
@@ -256,7 +329,7 @@ def fish(m, p, L, turn=0., col=(.72, .76, .78), back=(.30, .34, .36), deep=.24, 
     if split:          # opened and smoked: the cut down its belly
         C[2:5, [sides//2]] = (.46, .16, .10)
     mid = c(.5)
-    tube(m, G, BEAST, "eel" if split else "bone", lambda q: (q-mid)*(1, 1, 0), np.clip(C, 0, 1))
+    tube(m, G, BEAST, "bone", lambda q: (q-mid)*(1, 1, 0), np.clip(C, 0, 1))
     tip = c(1.)
     for i in range(sides):          # the mouth, a little open
         q = [G[-1, i], G[-1, i+1], tip+Z*L*.004]
@@ -287,9 +360,9 @@ def skull(m, p, r, turn=0., col=1.02, beak=1.):
         for j, a in enumerate(A):
             e = math.exp(-((s-.40)/.085)**2-((abs(math.atan2(math.sin(a), math.cos(a)))-1.02)/.36)**2)          # the sockets, either side of its front
             n = math.exp(-((s-.66)/.05)**2-((abs(math.atan2(math.sin(a), math.cos(a)))-.75)/.3)**2)
-            k = 1-.46*e
+            k = 1-.62*e+.10*math.exp(-((s-.27)/.05)**2-((abs(math.atan2(math.sin(a), math.cos(a)))-1.0)/.5)**2)-.10*math.exp(-(a-math.pi)**2/.03)*(s < .4)
             G[i, j] = np.asarray(p, float)-Z*L*s+d*(D[i]*k*math.cos(a)-r*.55*max(0, s-.62)**2*4)+o*W[i]*k*math.sin(a)
-            C[i, j] *= (1-.93*min(1, 1.25*e))*(1-.7*n)*(1 if s < .5 else .88)
+            C[i, j] *= (1-.95*min(1, 1.35*e))*(1-.8*n)*(1 if s < .5 else .80)*(.86+.14*math.sin(7*a+19*s)*math.sin(13*s+3*a))
     tube(m, G, BEAST, "bone", lambda q: q-(np.asarray(p, float)-Z*L*.3), C)
 
 

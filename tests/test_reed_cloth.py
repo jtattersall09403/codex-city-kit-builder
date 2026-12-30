@@ -70,3 +70,42 @@ def test_a_thing_out_of_doors_is_lighter_and_hung_food_is_one_model():
         herb = hang.bunch("herb", 5).count
     assert all(f < .75*n for f, n in zip(far, near)), (near, far)
     assert herb == hang.bunch("herb", 5).count and weave.NEAR[0]
+
+
+@pytest.mark.parametrize("w,d", [(.44, .71), (1.1, .5)])
+def test_a_bed_of_coals_is_as_wide_as_asked_and_burns(w, d):
+    import weave
+    from stock import Mesh
+    m = Mesh()
+    weave.embers(m, w, d, .2, seed=91)
+    e = whole(m)
+    assert abs(e[0]-w) < .08 and abs(e[1]-d) < .08 and "SrGlass" in m.parts and "SrDark" in m.parts
+
+
+def test_there_is_one_of_each_name():
+    """A second definition further down silently replaces the first."""
+    import ast
+    for f in ("weave", "hang", "gear"):
+        names = [n.name for n in ast.parse((ROOT/f"kits/argonian-stilt-reed/{f}.py").read_text()).body if isinstance(n, ast.FunctionDef)]
+        assert len(names) == len(set(names)), f
+
+
+@pytest.mark.parametrize("make,least", [
+    (lambda h: h.thrown(.9, 1.3, .15, "blood", 1., 92), (.7, 1., .06)),
+    (lambda h: h.benchwork(1.1, .45, 93), (.8, .3, .05)),
+    (lambda h: h.pegrail(1.2, 5, 94), (1.1, .04, .2)),
+    (lambda h: h.modelboat(.6, 95), (.55, .1, .2)),
+    (lambda h: h.knots(.7, 4, 96), (.08, .02, .4)),
+    (lambda h: h.patch(.5, .2, seed=97), (.4, .02, .15)),
+    (lambda h: h.paintedpot(.22, .5, 98), (.4, .4, .45)),
+    (lambda h: h.sparkjar(.2, .4, 99), (.35, .35, .4)),
+    (lambda h: h.woodstack(.7, .5, 4, 100), (.5, .5, .3)),
+    (lambda h: h.fireirons(.8, 101), (.1, .02, .6)),
+    (lambda h: h.globes(3, .2, .5, 102, .6), (1.2, .3, .5)),
+    (lambda h: h.game(103), (.5, .4, .06)),
+    (lambda h: h.chart(1.3, .8, 1.5, 104), (1.1, .02, .7)),
+    (lambda h: h.cauldron(.4, .5), (.7, .7, .9)),
+    (lambda h: h.kettle(.2), (.35, .5, .3))], ids="thrown benchwork pegrail modelboat knots patch paintedpot sparkjar woodstack fireirons globes game chart cauldron kettle".split())
+def test_the_things_of_a_room_have_body_at_other_sizes(make, least):
+    import hang
+    assert (whole(make(hang)) >= np.array(least)).all()
