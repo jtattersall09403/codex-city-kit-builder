@@ -1,5 +1,7 @@
 {
  "shell": "ArchYard",
+ "ref_units_per_metre": 70,
+ "ref_turns": "clockwise radians",
  "slot": "ayleid/arches",
  "title": "ArchYard",
  "turn": 0,
@@ -10,17 +12,17 @@
  },
  "gives": "two beds to let, elven things for sale, beer",
  "arrival": [
-  6.5,
-  -6.1,
-  0.75,
+  5.65,
+  -9.15,
+  0.795,
   0.0
  ],
  "doors": [],
  "bounds": {
   "lo": [
-   2.6,
+   2.8,
    -9.2,
-   0.75
+   0.795
   ],
   "hi": [
    10.4,
@@ -32,65 +34,81 @@
   {
    "zone": "yard",
    "lo": [
-    2.6,
+    2.8,
     -9.2,
-    0.75
+    0.795
    ],
    "hi": [
     10.4,
     -3.0,
     3.35
    ],
-   "floor": 48.4,
-   "headroom": 2.6
+   "floor": 47.1,
+   "headroom": 2.56
   }
  ],
  "reserves": [
   {
-   "id": "drum-table",
-   "role": "top",
-   "position": [
-    5.4,
-    -7.0,
-    1.51,
-    0.3
-   ],
-   "extent": [
-    1.0,
-    1.0,
-    0.5
-   ],
-   "built": true
-  },
-  {
-   "id": "yard-bench-0",
+   "id": "west-foot",
    "role": "seat",
    "position": [
-    4.2,
-    -7.3,
-    0.73,
-    1.5708
-   ],
-   "extent": [
-    1.6,
-    0.46,
-    0.44
-   ],
-   "built": true
-  },
-  {
-   "id": "yard-bench-1",
-   "role": "seat",
-   "position": [
-    6.6,
-    -7.2,
-    0.73,
+    3.72,
+    -7.05,
+    0.795,
     -1.5708
    ],
    "extent": [
     1.6,
     0.46,
-    0.44
+    0.445
+   ],
+   "built": true
+  },
+  {
+   "id": "east-foot",
+   "role": "seat",
+   "position": [
+    7.58,
+    -7.05,
+    0.795,
+    1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.445
+   ],
+   "built": true
+  },
+  {
+   "id": "drum-table-foot",
+   "role": "store",
+   "position": [
+    5.65,
+    -7.05,
+    0.795,
+    0.0
+   ],
+   "extent": [
+    1.24,
+    1.14,
+    0.78
+   ],
+   "built": true
+  },
+  {
+   "id": "weighing-foot",
+   "role": "store",
+   "position": [
+    5.65,
+    -3.65,
+    0.795,
+    3.1416
+   ],
+   "extent": [
+    2.39,
+    0.86,
+    0.93
    ],
    "built": true
   }
@@ -106,31 +124,31 @@
   {
    "kind": "lantern",
    "at": [
-    1.05,
-    -1.33,
-    0.582
+    -1.02,
+    -3.15,
+    2.922
    ],
    "light": true,
-   "id": "door-lamp",
+   "id": "door-lamp-0",
    "fixture": "AyHouseLamp"
   },
   {
    "kind": "lantern",
    "at": [
-    1.0,
-    -2.38,
-    6.032
+    1.02,
+    -3.15,
+    2.922
    ],
    "light": true,
-   "id": "gallery-lamp",
+   "id": "door-lamp-1",
    "fixture": "AyHouseLamp"
   },
   {
    "id": "smoke",
    "kind": "smoke",
    "at": [
-    3.4,
-    3.0,
+    5.26,
+    1.72,
     11.4
    ],
    "light": false,
@@ -143,14 +161,105 @@
    "at": [
     9.0,
     -6.2,
-    0.85
+    0.935
    ],
-   "width": 0.7,
+   "width": 0.79,
    "light": true,
-   "fixture": "AyFireRing"
+   "fixture": "AyYardFirePit"
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "arch-pane-0",
+   "at": [
+    -4.0,
+    -4.5,
+    7.89
+   ],
+   "radius": 4.37,
+   "strength": 0.75,
+   "colour": [
+    1.0,
+    0.53,
+    0.21
+   ],
+   "shadow": false,
+   "fixture": "light through leaded glass"
+  },
+  {
+   "kind": "glow",
+   "id": "arch-pane-1",
+   "at": [
+    4.0,
+    -4.5,
+    7.89
+   ],
+   "radius": 1.96,
+   "strength": 0.75,
+   "colour": [
+    1.0,
+    0.53,
+    0.21
+   ],
+   "shadow": false,
+   "fixture": "light through leaded glass"
+  },
+  {
+   "kind": "glow",
+   "id": "arch-pane-2",
+   "at": [
+    -6.3,
+    -3.06,
+    2.91
+   ],
+   "radius": 2.39,
+   "strength": 0.3,
+   "colour": [
+    1.0,
+    0.53,
+    0.21
+   ],
+   "shadow": false,
+   "fixture": "light through leaded glass"
+  },
+  {
+   "kind": "glow",
+   "id": "arch-pane-3",
+   "at": [
+    6.3,
+    -3.06,
+    2.91
+   ],
+   "radius": 2.39,
+   "strength": 0.3,
+   "colour": [
+    1.0,
+    0.53,
+    0.21
+   ],
+   "shadow": false,
+   "fixture": "light through leaded glass"
+  },
+  {
+   "kind": "glow",
+   "id": "arch-pane-4",
+   "at": [
+    0.0,
+    3.0,
+    3.01
+   ],
+   "radius": 2.1,
+   "strength": 0.3,
+   "colour": [
+    1.0,
+    0.53,
+    0.21
+   ],
+   "shadow": false,
+   "fixture": "light through leaded glass"
+  }
+ ],
  "waters": [],
  "views": {},
  "people": [],

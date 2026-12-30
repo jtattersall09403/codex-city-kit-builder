@@ -553,6 +553,334 @@
           ]
         }
       }
+    },
+    "gideon-frontier": {
+      "colours": [
+        "burnt umber",
+        "lime yellow",
+        "old ivory",
+        "cane"
+      ],
+      "rooms": {
+        "yard": {
+          "assembly": "river_ay.yard",
+          "share": 1.0,
+          "habit": "One cook fire east of each eating place, behind a windbreak. Weigh goods on the old lintel.",
+          "stations": [
+            {
+              "id": "drum-table",
+              "why": "The family share a dish of turtle soup under the mat.",
+              "goods": "kitchen",
+              "items": [
+                "ArgonianLakeHouse.esl:00000C",
+                "Skyrim.esm:0319E3",
+                "Here There Be Monsters - Curse of Cipactli.esp:36F36A"
+              ]
+            },
+            {
+              "id": "weighing",
+              "why": "A traveller can see the salvage from the boat steps.",
+              "goods": "for sale",
+              "items": [
+                "Skyrim.esm:05AD9F",
+                "Skyrim.esm:063B45",
+                "Skyrim.esm:01ACB9",
+                "ArgonianLakeHouse.esl:00000B"
+              ]
+            }
+          ]
+        },
+        "common": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Warm the seats with the hearth. The table leaves a way from the door past the fire.",
+          "count": 9,
+          "pieces": [
+            "AyTrestleSet",
+            "AyIngleSeat",
+            "AyIngleSeat",
+            "cloak pegs",
+            "narrow rail for tokens and cords",
+            "small wall map",
+            "short cloak pegs",
+            "wide jar",
+            "short firewood"
+          ],
+          "dress": [
+            {
+              "place": {
+                "on": "table"
+              },
+              "items": [
+                "ArgonianLakeHouse.esl:000009",
+                "ArgonianLakeHouse.esl:00000B",
+                "Skyrim.esm:0319E3",
+                "King of the Murkmire.esp:005C43",
+                "King of the Murkmire.esp:1C1C86"
+              ],
+              "amount": "some",
+              "goods": "kitchen"
+            }
+          ]
+        },
+        "kitchen": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Keep the mortar and working board in window light. Use sealed jars for flour and spices.",
+          "count": 15,
+          "pieces": [
+            "AyCookBoard",
+            "cup rack",
+            "plate rail",
+            "spools of twine on a rail",
+            "short cloak pegs",
+            "flat basket",
+            "rope coils on a rail",
+            "net and snare rail",
+            "small lidded basket",
+            "wide basket",
+            "saxhleel low cupboard",
+            "tall jar",
+            "open sack stand",
+            "stack of jars",
+            "broom, bucket and basket on a board"
+          ],
+          "dress": [
+            {
+              "place": {
+                "on": "cooktable"
+              },
+              "items": [
+                "HearthFires.esm:003538",
+                "Here There Be Monsters - Curse of Cipactli.esp:0BDB9E",
+                "Journey to Baan Malur.esp:0A91A4",
+                "HearthFires.esm:003534"
+              ],
+              "amount": "some",
+              "goods": "kitchen"
+            },
+            {
+              "place": {
+                "on": "cupboard"
+              },
+              "items": [
+                "ArgonianLakeHouse.esl:00000C",
+                "ArgonianLakeHouse.esl:000009",
+                "HearthFires.esm:00353C"
+              ],
+              "amount": "some",
+              "goods": "kitchen"
+            },
+            {
+              "place": {
+                "on": "baking"
+              },
+              "items": [
+                "Skyrim.esm:074A19",
+                "King of the Murkmire.esp:005C40"
+              ],
+              "amount": "some",
+              "goods": "kitchen"
+            }
+          ]
+        },
+        "store": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Keep beer and chips against the pier. Leave room for the cellar stair.",
+          "count": 4,
+          "pieces": [
+            "small crate",
+            "wide jar",
+            "stack of small casks",
+            "stack of crates"
+          ],
+          "dress": [
+            {
+              "place": {
+                "in": "zone:store",
+                "along": 0.5,
+                "hung": "e",
+                "height": 1.69
+              },
+              "items": [
+                "Skyrim.esm:02F2F4",
+                "Skyrim.esm:05CAE1",
+                "Skyrim.esm:0F5D0A",
+                "Journey to Baan Malur.esp:04EF1F",
+                "Skyrim.esm:0800E4",
+                "Skyrim.esm:0DB5D2",
+                "Skyrim.esm:0800E4",
+                "Dragonborn.esm:01CD7C"
+              ],
+              "amount": "some",
+              "goods": "tools"
+            }
+          ]
+        },
+        "family": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Sleep above the flood. Keep a cradle by the parents and a locked chest on the dry floor.",
+          "count": 11,
+          "pieces": [
+            "woven star",
+            "shelf of folded cloth",
+            "mirror",
+            "narrow rail for tokens and cords",
+            "unfinished basket",
+            "flat basket",
+            "wide bed",
+            "cradle",
+            "household chest",
+            "narrow chest of drawers",
+            "lidded basket"
+          ],
+          "dress": [
+            {
+              "place": {
+                "on": "drawers"
+              },
+              "items": [
+                "HearthFires.esm:00C1DE",
+                "Skyrim.esm:0B9BE0"
+              ],
+              "amount": "some",
+              "goods": "household"
+            }
+          ]
+        },
+        "landing": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Wait for a bed on a street bench. Ask to see what the creek gave up.",
+          "count": 9,
+          "pieces": [
+            "narrow rail for tokens and cords",
+            "flat basket",
+            "clothes line with washing",
+            "small wall map",
+            "deep basket",
+            "rush rug",
+            "short street bench",
+            "narrow tall book shelves",
+            "small chest"
+          ],
+          "dress": [
+            {
+              "place": {
+                "on": "shelf"
+              },
+              "items": [
+                "Skyrim.esm:05AD9F",
+                "Skyrim.esm:063B45",
+                "Skyrim.esm:01ACB9",
+                "ArgonianLakeHouse.esl:00000B"
+              ],
+              "amount": "some",
+              "goods": "for sale"
+            }
+          ]
+        },
+        "lodgers": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Give travellers two free beds and water to share, apart from the household.",
+          "count": 6,
+          "pieces": [
+            "short cloak pegs",
+            "feather hanging",
+            "woven star",
+            "cot",
+            "cot",
+            "narrow night table"
+          ],
+          "dress": [
+            {
+              "place": {
+                "on": "night"
+              },
+              "items": [
+                "Skyrim.esm:0B9BE0",
+                "Skyrim.esm:0319E3"
+              ],
+              "amount": "some",
+              "goods": "household"
+            }
+          ]
+        },
+        "cellar": {
+          "assembly": "underroad_ay.furnish",
+          "habit": "Store butter in the old press. Keep the beer cool and the saltrice above the floor.",
+          "count": 11,
+          "pieces": [
+            "AyCabinet",
+            "stack of small casks",
+            "store barrel",
+            "lidded basket",
+            "wide jar",
+            "small crate",
+            "small crate",
+            "stack of crates",
+            "narrow barrel stand",
+            "stack of jars",
+            "tied sack"
+          ],
+          "dress": [
+            {
+              "place": {
+                "in": "zone:cellar",
+                "along": 0.87,
+                "hung": "e",
+                "height": 1.78
+              },
+              "items": [
+                "Skyrim.esm:034D22",
+                "Skyrim.esm:064B40",
+                "Skyrim.esm:034D22",
+                "Skyrim.esm:064B40"
+              ],
+              "amount": "some",
+              "goods": "kitchen"
+            },
+            {
+              "place": {
+                "in": "zone:cellar",
+                "along": 0.18,
+                "hung": "n",
+                "height": 1.66
+              },
+              "items": [
+                "Skyrim.esm:02F2F4",
+                "Skyrim.esm:05CAE1",
+                "Skyrim.esm:0F5D0A",
+                "Journey to Baan Malur.esp:04EF1F"
+              ],
+              "amount": "some",
+              "goods": "tools"
+            },
+            {
+              "place": {
+                "on": "rack"
+              },
+              "items": [
+                "HearthFires.esm:00353C",
+                "Skyrim.esm:03199A",
+                "HearthFires.esm:003043"
+              ],
+              "amount": "some",
+              "goods": "stores"
+            },
+            {
+              "place": {
+                "against": "w",
+                "in": "zone:cellar",
+                "along": 0.84
+              },
+              "items": [
+                "Skyrim.esm:034CD6",
+                "Skyrim.esm:0319E3"
+              ],
+              "amount": "few",
+              "goods": "stores"
+            }
+          ]
+        }
+      }
     }
   }
 }

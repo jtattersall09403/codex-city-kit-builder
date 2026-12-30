@@ -343,6 +343,41 @@ def gemin(w, outside):
     w.leg("tablets and pack", chamber(-27.15, -9.15), (-27.15, -24.92, -9.15), dry_above=water)
 
 
+def arches(w, outside):
+    """Two doors to the same home. Follow each stair through its landing."""
+    if outside:
+        def yard(x, y, z=.75):
+            return x, y, z
+
+        front = yard(0, -10.27)
+        w.path("yard approach", [yard(-1.24, -15.9), yard(0, -14), front])
+        w.path("front steps", [front, yard(0, -5.2), yard(0, -4.82, .89), yard(0, -4.44, 1.03),
+                               yard(0, -3.53, 1.03)])
+        w.path("jetty", [front, yard(-8.25, -10.27), yard(-8.25, -5.2), yard(-14.8, -5.2)])
+        w.path("market yard", [front, yard(9.95, -10.27)])
+        w.path("drum table", [yard(5.65, -10.27), yard(5.65, -8.22)])
+        w.path("cooking fire", [yard(9, -10.27), yard(9, -7.7)])
+        w.path("counter", [yard(2.97, -10.27), yard(2.97, -5.05), yard(5.65, -5.05), yard(5.65, -4.7)])
+        w.path("stair foot", [yard(9.95, -10.27), yard(9.95, -12.7), yard(11.68, -12.7),
+                              yard(11.68, -12.05)])
+        w.path("road stair", [yard(11.68, -12.05), yard(11.68, -2.8, 6.58), yard(11.68, 0, 6.58),
+                              yard(10.79, 0, 6.58)])
+        return
+
+    # The route under the arches turns round the pier into the store.
+    w.path("common room", [(0, -1.55, 0), (0, 0, 0), (0, 1.25, 0)])
+    w.path("kitchen", [(0, 0, 0), (-6.3, 0, 0), (-6.3, .82, 0)])
+    w.path("hearth seats", [(-2.04, 0, 0), (-2.04, 1.14, 0)])
+    w.path("east seat", [(2.04, 0, 0), (2.04, 1.14, 0)])
+    w.path("store", [(0, 0, 0), (3.88, 0, 0), (3.88, -1.84, 0), (8.05, -1.84, 0), (8.05, 2.55, 0)])
+    w.path("cellar", [(8.05, 2.55, 0), (8.05, 8.55, -3), (8.05, 16.05, -3)])
+    w.path("cellar press", [(8.05, 16.05, -3), (5.46, 15.37, -3)])
+    w.path("loft stair", [(5.08, -1.84, 0), (5.08, -1.21, 0), (5.08, 1.35, 2.775), (5.08, 1.95, 2.775),
+                          (6.44, 1.95, 2.775), (6.44, 1.35, 2.775), (6.44, -1.21, 5.55), (6.44, -1.84, 5.55)])
+    w.path("loft door", [(6.44, -1.84, 5.55), (8.05, -1.84, 5.55), (8.05, 0, 5.55), (8.4, 0, 5.55)])
+    w.path("sleeping loft", [(6.44, -1.84, 5.55), (3.65, -1.84, 5.55), (3.65, 0, 5.55), (-6.3, 0, 5.55)])
+
+
 def fit(place):
     """Check the furniture tops against the made mesh and the held dimensions.
 
@@ -389,7 +424,7 @@ def fit(place):
     return len(bad)
 
 
-ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath, "library": library, "gemin": gemin}
+ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath, "library": library, "gemin": gemin, "arches": arches}
 
 
 def main(scene):

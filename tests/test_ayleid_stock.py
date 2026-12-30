@@ -167,3 +167,38 @@ def test_orma_niches_leave_one_measured_pair(kit):
     width, depth, height = room.things[2]["top"]
     assert width >= 2*.35 and depth >= .42
     assert np.isclose(room.PIECES["AyOrmaNiche"].bounds()[1][2], height)
+
+
+def test_river_counter_and_court(kit):
+    import river_ay as yard
+    from halls import Place
+    for width, depth in [(2.35,.82), (3.25,.92)]:
+        counter=yard.weighing(width,depth)
+        assert counter.bounds()[1][2] == pytest.approx(.93)
+        assert counter.count < 6000
+    p=yard.yard(Place("ford"),0.,0.,.5,shade=False,prefix="ford-")
+    assert "AyRiverMat" not in [r[0] for r in p.refs]
+    assert all(t["id"].startswith("ford-") for t in p.things+p.furn)
+    assert {g["put"]["on"] for g in p.loose} == {"ford-drum-table","ford-weighing"}
+    for piece in p.things:
+        assert piece["at"][2] == pytest.approx(.545)
+        if piece["top"]:
+            assert p.PIECES[piece["key"]].bounds()[1][2] == pytest.approx(piece["top"][2])
+
+
+def test_household_groups_recombine(kit):
+    from halls import Place
+    from underroad_ay import furnish
+    from collections import Counter
+
+    def kitchen(seed):
+        return furnish(Place("inn"), "kitchen", 0, 0, seed=seed).loose
+
+    first = kitchen(5)
+    assert first == kitchen(5) and first != kitchen(7)
+    assert [Counter(g["items"]) for g in first] == [Counter(g["items"]) for g in kitchen(None)]
+    h = furnish(Place("inn"), "lodgers", 0, 0)
+    assert all(t["put"]["in"] == "zone:lodgers" for t in h.furn)
+    inn = furnish(Place("inn"), "landing", -3, 0)
+    furnish(inn, "lodgers", 0, 0)
+    assert next(t for t in inn.furn if t["id"] == "night")["put"]["in"] == "zone:landing"

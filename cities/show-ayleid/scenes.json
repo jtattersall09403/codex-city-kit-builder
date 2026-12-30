@@ -87,20 +87,6 @@
           "lens": 24
         },
         {
-          "name": "from behind",
-          "eye": [
-            18.0,
-            14.0,
-            10.7
-          ],
-          "look": [
-            -4.0,
-            0.0,
-            8.5
-          ],
-          "lens": 22
-        },
-        {
           "name": "down the stair",
           "eye": [
             0,
@@ -159,6 +145,20 @@
           ],
           "lens": 15,
           "room": "KeystoneHall"
+        },
+        {
+          "name": "from behind",
+          "eye": [
+            18.0,
+            14.0,
+            10.7
+          ],
+          "look": [
+            -4.0,
+            0.0,
+            8.5
+          ],
+          "lens": 22
         }
       ],
       "stands_for": [
@@ -416,34 +416,6 @@
           "lens": 18
         },
         {
-          "name": "at the altar",
-          "eye": [
-            431.9,
-            -9.85,
-            3.15
-          ],
-          "look": [
-            425.8,
-            0.6,
-            2.6
-          ],
-          "lens": 26
-        },
-        {
-          "name": "under the hood",
-          "eye": [
-            446.8,
-            -10.43,
-            3.15
-          ],
-          "look": [
-            452.7,
-            -12.5,
-            2.5
-          ],
-          "lens": 16
-        },
-        {
           "name": "the wood on arches",
           "eye": [
             473.0,
@@ -545,6 +517,34 @@
           ],
           "lens": 17,
           "room": "BathHalls"
+        },
+        {
+          "name": "at the altar",
+          "eye": [
+            431.9,
+            -9.85,
+            3.15
+          ],
+          "look": [
+            425.8,
+            0.6,
+            2.6
+          ],
+          "lens": 26
+        },
+        {
+          "name": "under the hood",
+          "eye": [
+            446.8,
+            -10.43,
+            3.15
+          ],
+          "look": [
+            452.7,
+            -12.5,
+            2.5
+          ],
+          "lens": 16
         }
       ],
       "stands_for": [
@@ -843,20 +843,6 @@
           "lens": 23
         },
         {
-          "name": "the way out",
-          "eye": [
-            220.0,
-            221.32,
-            1.79
-          ],
-          "look": [
-            220.32,
-            232.0,
-            1.0
-          ],
-          "lens": 21
-        },
-        {
           "name": "the listening room",
           "eye": [
             0.82,
@@ -884,21 +870,6 @@
             -1.83
           ],
           "lens": 16,
-          "room": "VaultsOfGemin"
-        },
-        {
-          "name": "the low hum",
-          "eye": [
-            15.45,
-            -18.69,
-            -4.37
-          ],
-          "look": [
-            15.32,
-            -24.29,
-            -4.92
-          ],
-          "lens": 15,
           "room": "VaultsOfGemin"
         },
         {
@@ -930,6 +901,35 @@
           ],
           "lens": 15,
           "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the way out",
+          "eye": [
+            220.0,
+            221.32,
+            1.79
+          ],
+          "look": [
+            220.32,
+            232.0,
+            1.0
+          ],
+          "lens": 21
+        },
+        {
+          "name": "the low hum",
+          "eye": [
+            15.45,
+            -18.69,
+            -4.37
+          ],
+          "look": [
+            15.32,
+            -24.29,
+            -4.92
+          ],
+          "lens": 15,
+          "room": "VaultsOfGemin"
         }
       ],
       "stands_for": [
@@ -948,7 +948,7 @@
         "gideon-frontier"
       ],
       "review": true,
-      "line": "A river family sells salvage and lets beds beneath the old road.",
+      "line": "A river family sells salvage under the arches and lets beds in the loft above.",
       "centre": [
         440.0,
         220.0
@@ -958,155 +958,156 @@
         "ArchHouse"
       ],
       "start": [
-        449.5,
-        203.5,
-        0.6081,
-        325
+        438.76,
+        204.1,
+        0.75,
+        4
       ],
-      "hour": "dusk",
+      "hour": "dawn",
       "water": 0.0,
       "views": [
         {
           "name": "from the yard",
           "eye": [
-            449.5,
-            203.5,
-            3.0
+            434.53,
+            202.48,
+            2.43
           ],
           "look": [
-            439.0,
-            220.0,
-            4.6
+            438.35,
+            219.0,
+            4.0
           ],
-          "lens": 22
+          "lens": 21
         },
         {
           "name": "from the creek",
           "eye": [
-            419.0,
-            207.0,
-            2.0
+            425.92,
+            214.8,
+            2.39
           ],
           "look": [
-            437.0,
-            220.0,
-            4.6
-          ],
-          "lens": 24
-        },
-        {
-          "name": "at the door",
-          "eye": [
-            443.6,
-            211.4,
-            2.4
-          ],
-          "look": [
-            439.4,
-            219.0,
-            3.0
+            435.8,
+            218.6,
+            3.97
           ],
           "lens": 18
         },
         {
-          "name": "at the yard fire",
+          "name": "at the door",
           "eye": [
-            443.4,
-            210.4,
-            2.3
+            436.86,
+            210.44,
+            2.38
           ],
           "look": [
-            448.8,
-            215.4,
-            1.5
+            440.0,
+            217.4,
+            2.55
           ],
           "lens": 22
         },
         {
-          "name": "from behind",
+          "name": "at the yard fire",
           "eye": [
-            455.0,
-            235.5,
-            3.2
+            442.38,
+            209.36,
+            2.4
           ],
           "look": [
-            440.0,
-            220.0,
-            5
+            447.26,
+            214.45,
+            1.83
           ],
-          "lens": 22
+          "lens": 20
         },
         {
           "name": "the common room",
           "eye": [
-            2.3,
-            -1.2,
-            1.7
+            1.13,
+            -2.29,
+            1.49
           ],
           "look": [
-            -3,
-            0.8,
-            1.3
-          ],
-          "lens": 13,
-          "room": "ArchHouse"
-        },
-        {
-          "name": "the kitchen",
-          "eye": [
-            -4.1,
-            -1.2,
-            1.7
-          ],
-          "look": [
-            -8.4,
-            0.5,
-            1.1
-          ],
-          "lens": 13,
-          "room": "ArchHouse"
-        },
-        {
-          "name": "the loft",
-          "eye": [
-            3.4,
-            1.9,
-            7.2
-          ],
-          "look": [
-            -7,
-            -0.8,
-            6.4
+            -1.51,
+            0.38,
+            1.11
           ],
           "lens": 14,
           "room": "ArchHouse"
         },
         {
-          "name": "the beds to let",
+          "name": "the kitchen",
           "eye": [
-            5.8,
-            -1.9,
-            7.25
+            -3.61,
+            -0.83,
+            1.6
           ],
           "look": [
-            9.2,
-            1.0,
-            6.1
+            -6.74,
+            0.87,
+            1.13
           ],
-          "lens": 13,
+          "lens": 16,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the loft",
+          "eye": [
+            -0.08,
+            1.47,
+            7.1
+          ],
+          "look": [
+            -7,
+            -0.68,
+            6.81
+          ],
+          "lens": 15,
           "room": "ArchHouse"
         },
         {
           "name": "the elves' cellar",
           "eye": [
-            9.6,
-            12.2,
+            9.57,
+            12.24,
             -1.35
           ],
           "look": [
-            4.8,
-            19.0,
-            -2.0
+            5.47,
+            18.76,
+            -1.92
+          ],
+          "lens": 16,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the stair",
+          "eye": [
+            8.67,
+            -2.15,
+            1.63
+          ],
+          "look": [
+            5.79,
+            1.09,
+            2.32
+          ],
+          "lens": 13,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the beds to let",
+          "eye": [
+            -0.52,
+            -1.35,
+            7.07
+          ],
+          "look": [
+            2.4,
+            0.77,
+            6.53
           ],
           "lens": 14,
           "room": "ArchHouse"

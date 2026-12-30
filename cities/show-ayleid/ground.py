@@ -84,10 +84,14 @@ def gemin(x, y, h):
 
 
 def arches(x, y, h):
-    d = np.maximum(np.abs(y)-7, 0)
-    h = h+(.75-h)*(1-ease(2, 13, d))*(1-ease(18, 34, np.abs(x)))
-    ch = np.abs(x+13.2)                                      # the creek under the first arches
-    return np.where(ch < 3.4, np.minimum(h, -1.15+ .14*ch**1.5), h)
+    """A level apron of earth above the creek, patchy woodland on the far shore."""
+    edge = np.maximum(np.abs(y+5.)-15.,np.abs(x)-16.)
+    hill = .67+.46*np.sin(.28*x+.36*y)*np.cos(.45*y)+.32*np.sin(x*.38)
+    h = h+(hill-h)*(1-ease(26,45,np.hypot(x,y)))
+    h += (.75-h)*(1-ease(.8,7.,edge))
+    channel = np.abs(x+13.18+.82*np.sin(.42*y)*ease(7.,15.,np.abs(y)))
+    channel -= 2.72*ease(10.74,17.7,-y)*(1-ease(21.,31.,-y))
+    return h+(-1.08-h)*(1-ease(2.18,3.96,channel))
 
 
 def ground(x, y):

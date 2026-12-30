@@ -64,6 +64,20 @@ class Look(Stage):
             t.image = self.b.data.images.load(str(g))
             l.new(t.outputs[0], p.inputs["Emission Color"])
             p.inputs["Emission Strength"].default_value = 2.6 if self.inside or self.hour == "night" else 1.4
+            if k == stock.PANE and not self.inside:
+                p.inputs["Emission Strength"].default_value = 4.6
+        if new and k == stock.PANE and self.inside:
+            # Lamp panes are drawn opaque in the working view. They must
+            # transmit the light of the wick, while cage bars cast shadows.
+            path = n.new("ShaderNodeLightPath")
+            glass = n.new("ShaderNodeBsdfTransparent")
+            glass.inputs[0].default_value = (.87, .77, .64, 1.)
+            blend = n.new("ShaderNodeMixShader")
+            output = next(node for node in n if node.type == "OUTPUT_MATERIAL")
+            l.new(path.outputs["Is Shadow Ray"], blend.inputs[0])
+            l.new(output.inputs[0].links[0].from_socket, blend.inputs[1])
+            l.new(glass.outputs[0], blend.inputs[2])
+            l.new(blend.outputs[0], output.inputs[0])
         if new and k == "water":
             n.clear()
             t, q, f, x, o = [n.new("ShaderNode"+v) for v in ("BsdfTransparent", "BsdfGlossy", "Fresnel", "MixShader", "OutputMaterial")]

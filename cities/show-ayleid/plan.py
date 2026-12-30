@@ -17,8 +17,8 @@ PLANS = {
                 ["gandranen","orestheia","kothringi-ruin-m23-m76"], [1,2,3,4,5,6,7,8,15,17,20,21,23], (-.8,-16.35,None,6), "barsaebic"),
     "gemin": ("The listening vaults", "VaultsOfGemin", "Your light catches a worn ridge. Follow it down. Hold Q to dive between landings.",
               ["gemin"], [24,25,26], (0,13.2,.14,180), "orma"),
-    "arches": ("A house in the causeway", "ArchHouse", "A river family sells salvage and lets beds beneath the old road.",
-               ["stormhold","hixinoag","umpholo","gul-tej"], [1,3,4,9,27,28], (9.5,-16.5,None,325), "gideon-frontier"),
+    "arches": ("A house in the causeway", "ArchHouse", "A river family sells salvage under the arches and lets beds in the loft above.",
+               ["stormhold","hixinoag","umpholo","gul-tej"], [1,3,4,9,27,28], (-1.24,-15.9,None,4), "gideon-frontier"),
 }
 YARDS = {"gemin":"WardenBank", "bath":"WestSpring", "sculptor":"ShaftFoot", "theatre":"StageFloor", "library":"ReadingFloor", "arches":"ArchYard"}
 
@@ -37,6 +37,13 @@ def write():
                 if side == "inside":
                     v.update(room=room, eye=eye, look=look)
                 views.append(v)
+        # The owner’s gallery shows the first eight. Keep the longer walks
+        # available in the explorer and show their destinations on the page.
+        extra = {"gemin":{"the way out","the low hum"}, "theatre":{"from behind"},
+                 "bath":{"under the hood","at the altar"}, "arches":{"the stair","the beds to let"}}
+        if name == "arches":
+            views = [v for v in views if v["name"] != "from the stair"]
+        views.sort(key=lambda v: v["name"] in extra.get(name, ()))
         a, b, z, yaw = start
         if z is None:
             z = max(.05, float(ground.ground(x+a, y+b)))
