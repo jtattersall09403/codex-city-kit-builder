@@ -60,8 +60,9 @@ def spike(s, g):
     for i, (x, y, a) in enumerate(((-19.9, -3.2, 1.2), (-13.2, 4.0, -.6))):
         s.put(f"Y_Mask{i}", lambda i=i: base.many([lambda m: [works.pole(m, (0, 0, -.3), (0, 0, 2.3), .07, DARK, sides=7), m.add(hang.mask(.46, .70, "beast", "black", i+3), (0, -.07, 1.9)), m.add(hang.line(.5, "feather", 3, i+2), (0, -.05, 1.45))]]), (x, y, g(x, y)), a, f"a face on a post {i}")
     s.put("Y_Moulds", lambda: bone.dipped(1.2, 2, 1.5, 1, 4), (-22.0, -7.4, g(-22, -7.4)), .9, "rubber drying in the yard")
+    s.put("Y_RackFire", lambda: water.rack(1.5, 1.75, NAGA, seed=12, deep=.7), (22.35, 1.9, z0+.10), math.pi/2, "strips drying by the band's fire")
     s.put("Y_HideFrame", lambda: bone.hideframe(1.7, 2.0, 3), (17.9, -5.2, g(17.9, -5.2)), .75, "a skin being scraped")
-    s.put("Y_SpearsRow", lambda: bone.spears([(-1.3, 0), (1.3, .15)], 1.7, 21, .40, dressed=.8), (17.2, -7.2, g(17.2, -7.2)), .5, "spears of the beaten by the way in")
+    s.put("Y_SpearsRow", lambda: bone.spears([(-1.3, 0), (1.3, .15)], 1.9, 21, .40, dressed=.9), (17.2, -7.2, g(17.2, -7.2)), .5, "spears of the beaten by the way in")
 
 
 def steps(s, g):

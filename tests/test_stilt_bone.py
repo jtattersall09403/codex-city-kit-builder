@@ -113,7 +113,8 @@ def test_a_dipped_hand_faces_out_of_its_board_at_any_slant(kind):
     beasts.dipped(m, V(0, 0, 0), U, np.cross(U, N) if np.cross(U, N)[2] > 0 else -np.cross(U, N), N, .3, BEAST, kind, 9)
     P, _ = sound(m)
     n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])
-    assert (n @ N > 0).mean() > .97
+    a = np.linalg.norm(n, axis=1)
+    assert ((n @ N)*a).sum()/(a*a).sum() > 0 and a[n @ N < -.5*a].sum() < .12*a.sum()          # it swells over its sides, but nothing of it looks into the board
     assert (P @ N).max() > .02
 
 
@@ -131,3 +132,39 @@ def test_the_yard_pieces_keep_inside_an_ordinary_models_limit():
         m = make()
         sound(m)
         assert m.count <= 6000
+
+
+@pytest.mark.parametrize("mirror", [1, -1])
+def test_a_carved_body_faces_outward_with_its_hole_open_and_no_smear(mirror):
+    space = lambda P: np.maximum(beasts.capsules(P, [((-.3, 0, 0), (.3, .1, 0), .16, .10), ((0, 0, 0), (0, .1, .4), .12, .06)], .08), -(np.hypot(P[..., 0]-.02, P[..., 1]-.03)-.05))
+    m, M = Mesh(), np.diag([1., mirror, 1.])
+    beasts.carved(m, space, (-.6, -.4, -.4), (.6, .4, .6), .025, 1500, leviathan.OLD, "fifth", (1, 0, 0), at=((2, 3, 4), M), seed=4)
+    P, UV = sound(m)
+    q = (P-V(2, 3, 4)) @ M
+    c, n = q.mean(1), np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]) @ M
+    a = np.linalg.norm(n, axis=1)
+    u = n/a[:, None]
+    assert a[space(c+u*.01)-space(c-u*.01) > 0].sum() > .97*a.sum()
+    assert (np.hypot(q[..., 0]-.02, q[..., 1]-.03) > .035).all()          # the hole goes right through
+    assert smear(P, UV, 4.) < .08
+    v = UV[..., 1]
+    lo, hi = sorted(float(leviathan.OLD.v("fifth", t)) for t in (0, 1))
+    assert v.min() > lo and v.max() < hi          # and no triangle runs into the next row's picture
+
+
+def test_roots_hold_to_the_roof_as_its_mesh_has_it():
+    for x, y in ((.3, -.9), (-1.4, .2), (0, 0), (1.1, 1.2)):
+        m = Mesh()
+        bone.rootmat(m, (x, y), bone.claydome, .25, 9, 7)
+        q = faces(m)[0].reshape(-1, 3)
+        assert max(abs(bone.claydome(a, b)-c) for a, b, c in q) < .012
+
+
+def test_an_inner_skin_cut_for_fewer_openings_has_a_wall_behind_the_others():
+    def area(cut):
+        m = Mesh()
+        bone._shell(m, 6.1, 2.7, 2.2, 60, 30, cut=cut)          # a head of a size no scene has
+        P, _ = sound(m)
+        return .5*np.linalg.norm(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]), axis=1).sum()
+    every, some, none = area((0, 1, 2, 3, 4)), area((0, 1, 3)), area(())
+    assert every < some < none

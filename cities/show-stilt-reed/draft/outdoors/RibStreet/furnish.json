@@ -138,6 +138,54 @@
    "form": "ware:SplitLogsShort"
   },
   {
+   "id": "cask-2",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "spot-cask-2"
+   },
+   "why": "wine, from a boat that was not asked",
+   "pose": [
+    21.5,
+    -5.6,
+    -0.005,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "sack-2",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack-2"
+   },
+   "why": "meal",
+   "pose": [
+    21.4,
+    -3.85,
+    0.011,
+    1.571
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar-2"
+   },
+   "why": "oil",
+   "pose": [
+    21.7,
+    -2.98,
+    0.001,
+    1.571
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
    "id": "meal",
    "role": "goods",
    "put": {

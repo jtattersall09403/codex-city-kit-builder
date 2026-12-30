@@ -187,6 +187,9 @@ def RibStreet():
     r.at("jar", "tall jar", "store", 26.8, -.4, 90, "water, when there is no brandy")
     r.at("basket", "deep basket", "store", 21.2, 4.6, -90, "bones for the cords")
     r.at("wood-2", "short firewood", "store", 21.2, .2, -90, "oars")
+    r.at("cask-2", "stack of small casks", "store", 21.5, -5.6, -90, "wine, from a boat that was not asked")
+    r.at("sack-2", "tied sack", "store", 21.4, -3.85, -90, "meal")
+    r.at("jar-2", "wide jar", "store", 21.7, -2.98, -90, "oil")
     r.lay("meal", 22.9, 3.3, "kitchen", ["crocodile meat cooked", "ale", "bowl"], "crocodile and stolen ale")
     r.lay("loot", 25.7, -1.2, "stores", ["boot", "horn", "cloak", "chitin plate"], "boots, a horn, a cloak, a plate", w=1.2, amount="full")
     return r

@@ -176,6 +176,54 @@
    "built": false
   },
   {
+   "id": "spot-cask-2",
+   "role": "store",
+   "position": [
+    21.5,
+    -5.6,
+    -0.005071324294124935,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sack-2",
+   "role": "store",
+   "position": [
+    21.4,
+    -3.85,
+    0.0106755816158568,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar-2",
+   "role": "store",
+   "position": [
+    21.7,
+    -2.98,
+    0.0012811649552514348,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
    "id": "floor-meal",
    "role": "store",
    "position": [

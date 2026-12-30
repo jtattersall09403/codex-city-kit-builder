@@ -209,15 +209,28 @@ def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6):
     k = w/px
     N = lambda i, lo, hi, b=1., st=1.: noise(s+i, lo*k, hi*k, b, stretch=st, shape=(w, w))[:h]
     broad, mid, fine = N(1, .7, 4, 1.3), N(2, 3, 26, 1.1), N(3, 40, 240, .4)
-    vein = ease(np.abs(N(4, 1.5, 22, 1.35)), .055, .0)*ease(N(5, 1, 6, 1.2), -.2, .9)
-    fold = np.abs(N(6, 2.5, 30, 1.3, .7))
-    crease = ease(fold, .16, .0)
-    c = lin(base)*(1+.14*broad+.10*mid+.05*fine)[..., None]
-    c = mix(c, lin(blood)*(1+.25*mid)[..., None], .60*ease(broad+.75*mid, .1, 2.6))
-    c = mix(c, lin(base)*np.array([1.30, 1.42, 1.5], 'f4'), .55*ease(-broad+.5*mid, .6, 1.9))
-    c = mix(c, lin(base)*np.array([.36, .24, .18], 'f4'), .62*vein+.38*crease)
-    c = c*(1-.35*ease(N(7, 14, 60, .5), 1.9, 2.8))[..., None]
-    z = .0050*np.minimum(fold, 1.3)+.0016*mid+.0011*vein+.0005*fine+.004*broad
+    def lines(q, lo, hi, thin, b=1.35, st=1.):          # where a wandering field crosses nothing: a thread of even width, however steep the field is there
+        f = N(q, lo, hi, b, st)
+        gy, gx = np.gradient(f)
+        return np.clip(1.25-np.abs(f)/(np.hypot(gx, gy)*thin*px+1e-6), 0, 1)
+    vein = lines(4, 1.2, 9, .0060)*ease(N(5, 1, 6, 1.2), -.3, .8)+.75*lines(14, 3, 22, .0036)*ease(N(15, 1.5, 8, 1.2), -.1, .9)
+    vein = np.clip(vein, 0, 1)
+    # it lies as leather lies: broad cushions between sharp folds that cross one another, lit on one lip and dark on the other
+    wx, wy = (.014*px*N(q, 2, 20, 1.4) for q in (20, 21))
+    Y, X = np.mgrid[:h, :w]
+    warp = lambda a: a[(Y+wy).astype(int).clip(0, h-1), (X+wx).astype(int) % w]
+    bill = lambda q, lo, hi, b, st: 1-np.minimum(1, np.abs(warp(N(q, lo, hi, b, st)))/1.1)**.62
+    fold = bill(6, 1.5, 5, 1.4, .6)*ease(N(16, .6, 3, 1.2), -.6, .8)+.55*bill(17, 4, 13, 1.3, 1.4)*ease(N(18, .7, 4, 1.2), -.4, .9)
+    from .field import blur
+    soft = blur(fold.astype('f4'), px*.004)
+    lip = soft-np.roll(soft, (round(px*.009), round(px*.006)), (0, 1))
+    crease = np.clip(soft-.62, 0, 1)*1.1
+    c = lin(base)*(1+.12*broad+.06*mid+.05*fine)[..., None]*(1+np.clip(1.15*lip, -.42, .42))[..., None]
+    c = mix(c, lin(blood)*(1+.20*mid)[..., None], .62*ease(broad+.45*mid, .0, 2.3))
+    c = mix(c, lin(base)*np.array([1.30, 1.42, 1.5], 'f4'), .55*ease(-broad+.4*mid, .5, 1.9))
+    c = mix(c, lin(base)*np.array([.34, .20, .15], 'f4'), .58*vein+.50*crease)
+    c = c*(1-.40*ease(N(7, 14, 60, .5), 2.0, 2.8))[..., None]
+    z = .0006*mid+.0013*vein-.0050*soft+.0004*fine+.0035*broad
     return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)
 
 
