@@ -495,8 +495,8 @@ def _salt_shelf(m,f,seed):
     lip=[(.595,1.44),(.62,1.44),(.6415,1.44),(.6635,1.418),
          (.6635,1.398),(.6635,1.373),(.6635,1.343),(.6635,1.302),
          (.6635,1.242),(.6415,1.22)]
-    for at in np.linspace(.5,2.5,7)+rng.uniform(-.054,.054,7):
-        patch(lip,at,rng.uniform(.052,.139),6,3,2)
+    for at in rng.uniform(.57,2.43,6):
+        patch(lip,at,rng.uniform(.027,.194),6,3,2)
     foot=[(.109,z) for z in (.499,.478,.451,.42,.39,.36,.34,.333)]
     for at in rng.uniform(.48,2.52,4):
         patch(foot,at,rng.uniform(.061,.147),6,5,1)
@@ -663,8 +663,17 @@ def bay(w=7.4,seed=1,floor=True,split=False,broken_pier=False):
             for j in range(4):
                 if (j==3 and i<len(p)-2) or (j==1 and i>len(p)-5):
                     continue
-                m.quad(WALL,edge[j-1],edge[j],back[j],back[j-1])
-            m.quad(WALL,*back,col=(.72,1.73,2.4))
+                m.quad(BRINE,edge[j-1],edge[j],back[j],back[j-1],col=(.59,.73,.74))
+            # Weathered bedrock at the end of the shaft. Keep its
+            # edges on the returns and carry a rill along the centre.
+            rng=np.random.default_rng(79*seed+i)
+            u,t=np.meshgrid(np.linspace(0,1,8),np.linspace(0,1,7))
+            rock=back[0]+u[...,None]*(back[1]-back[0])+t[...,None]*(back[3]-back[0])
+            wash=np.sin(7*u+3*t+i)+np.sin(16*u-4*t)
+            depth=np.sin(math.pi*u)*np.sin(math.pi*t)*(.124+.044*wash+rng.uniform(-.043,.064,u.shape))
+            rock-=depth[...,None]*[1.,0.,.73]
+            uv=np.stack([rock[...,1]*.48,.6+.21*t],2)
+            m.grid(BRINE,rock,uv,(.79+.22*wash)[...,None]*[.49,.87,1.42],smooth=False)
     for y in (0.,1.5):
         # Follow the smooth intrados across the central channel.
         t = np.linspace(0,math.pi,21)
@@ -838,4 +847,41 @@ def broken_spring(w=7.4,seed=701):
         for y in (1.82,2.52):
             spall(np.array([a[0]+.057,y,a[1]+.064]),
                   np.array([b[0]-.063,y+.04,b[1]-.074]),.31,.326)
+    return m
+
+
+def underside(seed,w=7.4):
+    """Underhung deposits on the carved ledge and its two corbels."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for side in (-1,1):
+        x=side*w/2
+        a,b=(0,3) if side<0 else (3,0)
+        f=Face((x,a,0),(x,b,0),(x,a,H.SPRING),(x,b,H.SPRING))
+        # Narrow fangs, with broad, irregular skirts running into
+        # the underside. Each colony has a single deep wet centre.
+        def teeth(u,z,d,span,count,drop):
+            v=np.linspace(-1.,1.,count)
+            height=rng.uniform(.14,.54,count)+.57*np.exp(-((v-rng.uniform(-.5,.5))/.38)**2)
+            centres=u+v*span+rng.uniform(-.33,.33,count)*span/count
+            for k,length in zip(centres,height):
+                r=rng.uniform(.58,1.71)*span/count
+                low=length*drop
+                a=rng.random()+np.linspace(0,math.tau,6)
+                scale=np.array([1.21,.99,.61,.062])[:,None]*r
+                depth=d+rng.uniform(-.016,.006)
+                pos=f.at(k+scale*np.cos(a),z+np.array([.036,-.006,-.43*low,-low])[:,None]+0*a,
+                         depth+scale*np.sin(a))
+                uv=np.stack([.5*k+a[None,:]*r+0*pos[...,2],.51+pos[...,2]*.82],2)
+                col=np.array([[.32,.34,.24],[.97,.95,.77],[.65,.75,.51],[.27,.42,.31]])
+                m.grid(BRINE,pos,uv,np.broadcast_to(col[:,None],pos.shape)*rng.uniform(.68,1.47))
+                m.poly(BRINE,pos[-1,:-1],None,col[-1])
+        for at in (.53,2.47):
+            for k in range(3):
+                teeth(at,1.013-.195*k,.518-.161*k,.093-.025*k,5,rng.uniform(.031,.132))
+        for u in rng.uniform(.54,2.46,4):
+            teeth(u,1.22,.629,rng.uniform(.057,.174),10,rng.uniform(.032,.125))
+        for u in rng.uniform(.59,2.41,4):
+            v=np.linspace(-.193,.193,19)+u
+            crust(m,f.at(v,.518,.105),f.out,rand((seed,side,u)),.112)
     return m

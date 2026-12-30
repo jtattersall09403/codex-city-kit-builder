@@ -229,6 +229,7 @@ def barred():
             m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2),broken_pier=j in (2,3))
             return m
         r.put(f"TideArcade{j}",course,0,3*j,big=True)
+        r.put(f"SaltTeeth{j}",lambda j=j:D.underside(301+j),0,3*j)
     r.put("TideShaft",lambda:H.well_bay(lip=.78,seed=45,shell=H.Mesh()),0,3,big=True)
     for j in (1,2):
         r.put("SeaBreach"+str(j),lambda j=j:D.broken_spring(seed=613+j),0,3*j)

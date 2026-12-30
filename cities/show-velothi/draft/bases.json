@@ -2831,6 +2831,18 @@
    414
   ]
  },
+ "ARGVsSaltTeeth0": {
+  "model": "Argonia\\Velothi\\ARGVsSaltTeeth0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -254,
+   27,
+   32,
+   254,
+   183,
+   88
+  ]
+ },
  "ARGVsTideArcade1": {
   "model": "Argonia\\Velothi\\ARGVsTideArcade1.nif",
   "sig": "STAT",
@@ -2841,6 +2853,18 @@
    342,
    210,
    414
+  ]
+ },
+ "ARGVsSaltTeeth1": {
+  "model": "Argonia\\Velothi\\ARGVsSaltTeeth1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -254,
+   29,
+   32,
+   254,
+   182,
+   88
   ]
  },
  "ARGVsTideArcade2": {
@@ -2855,6 +2879,18 @@
    414
   ]
  },
+ "ARGVsSaltTeeth2": {
+  "model": "Argonia\\Velothi\\ARGVsSaltTeeth2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -254,
+   28,
+   32,
+   254,
+   182,
+   88
+  ]
+ },
  "ARGVsTideArcade3": {
   "model": "Argonia\\Velothi\\ARGVsTideArcade3.nif",
   "sig": "STAT",
@@ -2865,6 +2901,18 @@
    342,
    210,
    414
+  ]
+ },
+ "ARGVsSaltTeeth3": {
+  "model": "Argonia\\Velothi\\ARGVsSaltTeeth3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -254,
+   28,
+   32,
+   254,
+   182,
+   88
   ]
  },
  "ARGVsTideShaft": {

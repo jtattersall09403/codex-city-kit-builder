@@ -785,8 +785,36 @@
    "section": "velothi/BarredHall"
   },
   {
+   "id": "velothi/0e89f7d542200166",
+   "mesh": "ARGVsSaltTeeth0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
    "id": "velothi/9375460ec3597ebf",
    "mesh": "ARGVsTideArcade1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/2cd1795abec0c2c5",
+   "mesh": "ARGVsSaltTeeth1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -813,8 +841,36 @@
    "section": "velothi/BarredHall"
   },
   {
+   "id": "velothi/e027898b8ee85135",
+   "mesh": "ARGVsSaltTeeth2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
    "id": "velothi/1b51939075b89815",
    "mesh": "ARGVsTideArcade3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    9.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/269553cb6e55959a",
+   "mesh": "ARGVsSaltTeeth3",
    "type": "STAT",
    "slot": null,
    "position": [

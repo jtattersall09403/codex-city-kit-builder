@@ -2,28 +2,28 @@
  "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
  "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
  "renders": [
-  "nick89sea-tombs-1.jpg",
-  "nick89sea-tombs-2.jpg",
-  "nick89sea-tombs-3.jpg",
-  "nick89sea-tombs-4.jpg",
-  "nick89sea-tombs-5.jpg",
-  "nick89sea-tombs-6.jpg",
-  "nick89sea-tombs-7.jpg",
-  "nick89sea-tombs-8.jpg"
+  "crust90sea-tombs-1.jpg",
+  "crust90sea-tombs-2.jpg",
+  "crust90sea-tombs-3.jpg",
+  "crust90sea-tombs-4.jpg",
+  "crust90sea-tombs-5.jpg",
+  "crust90sea-tombs-6.jpg",
+  "crust90sea-tombs-7.jpg",
+  "crust90sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "19f53b84b884c5017c5e7e47361f629a7cde52b6eba6ebcac3dc21ecd47d836c",
-  "d72120014d200ed08d528fd362a4c6cdbd585fcc494e769266425cbdef1d2934",
-  "89c2fdb502c7da2460c6fdd5e099ee901037477502dafeaad1a990dbfab59554",
-  "b27bb8412bfc6fa2686784132947f8e3f48cb7eee8f64543330b7010054dad5c",
-  "f2d9afd48eacd5061489f83d987add6b8fc5814dc4ac61f56a6ff417259fb341",
-  "46766d26d6322bc903856084a93457e42176ff4e91017b663bb67f8a91dbe85f",
-  "3f74584c90eb2350552b3114d1f3629f675fbab63d1f1058cd712a744bd499c1",
-  "57601abd3f2352903344d156ce3c23ac727e54fd0daa5832848b5cf183d909c1"
+  "8c6bbbd3e376d88fe8c17b7d03245d1ba8aff91d5e23554122494082ce5da136",
+  "62f733d329314a114274df48c9c51b3ed7381d1a5dfcf9ce89ae2a0e54f48382",
+  "93e88fa5314a73e1025f46f21c0e80822ec5709c993115206fb10856f5f5fa42",
+  "72ba7ae2379bf236597aacf27ce957c3efcf763cb4c29fc92dd2006a11d79a5f",
+  "ea07ae8601d907e9591b0a5cddc1afa2528c23b07137fb88a0770f380336f6d6",
+  "e9d87cd2e933999b231bd4ebd144af0fbd9355cef938791530f19cd162c18424",
+  "8d363186779f8f1b7309589395e3eb5ae5ee87eef7c7f3d843158160219f9714",
+  "fcbc55c149ca8f69d073d7948ee554ceb9e44cc160a36e1cb41d3ee4abe22aa3"
  ],
  "whole": {
-  "score": 94,
-  "says": "The upper breach closes against intact brick. Evenly spaced pale patches on the shelves give way to clean trim with little trace of flooding below."
+  "score": 95,
+  "says": "The carved ribs, hanging glass, deep alcoves, barred door and individually rounded coping carry comparable detail across the hall. The study has finer wear on metal and stone."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     4
    ],
    "render": 4,
-   "there": "Coursed arch with a deep brick return over a knobbed lid with twisted rims",
-   "says": "The stepped reveal and tightly worked bands match the depth and finish of the worn niche.",
-   "score": 97
+   "there": "Jointed arch with deep soffit over a knob and double patterned rim.",
+   "says": "The study gives the dome and bands finer tarnish and separates the knob more clearly from the recess.",
+   "score": 94
   },
   {
    "square": "A2",
@@ -50,8 +50,8 @@
     4
    ],
    "render": 1,
-   "there": "Chains, petal glass cages and pointed drops beneath incised ribs",
-   "says": "The alternating panes and engraved rib borders give at least as much detail as the lobes and rings.",
+   "there": "Fan-carved rib edges, stepped masonry and linked chains with petal panes and pendant rings.",
+   "says": "Ours has richer cuts in the ribs and intricate leading across the glass.",
    "score": 99
   },
   {
@@ -64,9 +64,9 @@
     6.8
    ],
    "render": 3,
-   "there": "Two ragged openings between decorated ribs and staggered lanterns",
-   "says": "Deeply exposed masonry and interlocking glass petals carry comparable relief.",
-   "score": 96
+   "there": "Two broken vault bays between decorated ribs with chain lamps at different depths.",
+   "says": "The layered broken stone and lamp cages give ours comparable depth and finer silhouettes.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     10
    ],
    "render": 6,
-   "there": "Coarse blocks projecting from both sides of a slot above the niche",
-   "says": "Intact brick courses show through the split. Flat shelves and a continuous straight edge down the pier make the rubble look stacked.",
-   "score": 85
+   "there": "Blue recess behind rows of projecting stones above the arch and fluted pier.",
+   "says": "The study fracture runs through the masonry. Ours ends in conspicuously flat block faces and a shelf above an intact arch.",
+   "score": 89
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     7.8
    ],
    "render": 4,
-   "there": "Raised leaves, twisted foot and fruit dish with trailing flowers",
-   "says": "Overlapping stems and individual blooms match the richness of the finer chasing.",
-   "score": 97
+   "there": "Raised branching leaves, fruit and trailing flowers above incised and encrusted brackets.",
+   "says": "The study has finer chased leaves. Ours adds modeled sprigs and more layers under the shelf.",
+   "score": 95
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     6.1
    ],
    "render": 1,
-   "there": "Receding vessels, fluted dividers and a riveted grille backed by steps",
-   "says": "Depth between the ironwork and stairs and the layered shelf edges match the carved backdrop.",
-   "score": 98
+   "there": "Receding relief vessels with stems and flowers beside riveted rails and recessed wall courses.",
+   "says": "The deep brackets, vines and metal fittings give similar richness to the carved background in the study.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -120,23 +120,23 @@
     6.1
    ],
    "render": 1,
-   "there": "Studded wicket and straps with steps behind and vessels to the side",
-   "says": "The decorated wicket frame and offerings balance the simpler steps.",
-   "score": 96
+   "there": "Bolted wicket, twisted verticals, inset stepped stone and rows of decorated urns.",
+   "says": "The study has finer patina on the bars. The twisted rods and successive arches give comparable detail.",
+   "score": 95
   },
   {
    "square": "B4",
    "shows": "Split down to flood line, carved urn, full dish and dripping mineral buildup on sill",
    "ours": [
-    2,
+    2.9,
     1,
-    9,
-    10
+    7.7,
+    9.7
    ],
-   "render": 7,
-   "there": "Pale patches on an inscribed sill above stepped brackets and pleated trim",
-   "says": "The deposits repeat at even intervals and end in flat patches. The study has finer hanging crust and buildup around the lower edges.",
-   "score": 88
+   "render": 5,
+   "there": "Fluted pier below broken stones, pale offerings and raised leafwork above a carved sill.",
+   "says": "The study carries erosion down the pier. Ours stops abruptly above the flutes and the pale deposits cross the lettering in broad smooth patches.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     9
    ],
    "render": 8,
-   "there": "Pitted left rim with deeply shaded joints and pale rough streaks",
-   "says": "The coarse stone and irregular runoff match the weathering of the study.",
-   "score": 98
+   "there": "Rounded coping with recessed joints and coarse dark deposits on outer faces.",
+   "says": "Ours has similarly deep wear and more variation between individual stone shoulders.",
+   "score": 97
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 2,
-   "there": "Rounded stones and inset blocks meeting the low worn sill",
-   "says": "The joints nearly disappear where the inner course meets the low sill. The study retains narrow dark seams and streaks across the lip.",
-   "score": 94
+   "there": "Low saddle in the front coping rising to two rows of worn blocks.",
+   "says": "The irregular back course and recessed ledge carry comparable detail at the shared flood level.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -176,9 +176,9 @@
     9.9
    ],
    "render": 2,
-   "there": "Uneven block crowns, recessed ledge and heavily stained outer faces",
-   "says": "The two visible courses have equally distinct profiles and deep wear at the joints. The shared water level is intentional.",
-   "score": 97
+   "there": "Raised uneven backs, smaller ledge blocks and encrusted outer faces.",
+   "says": "The separate joints and mottled deposits are comparably rich at the intended water level.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     9
    ],
    "render": 2,
-   "there": "Rough right curve with dark grooves and pale crust down its face",
-   "says": "The mottled buildup and rounded corners are as varied as the study rim.",
-   "score": 98
+   "there": "Worn crowns over dark streaks and pale crust along the right curve.",
+   "says": "Ours gives the outer curve deep joints and comparable variation in wear.",
+   "score": 97
   }
  ],
- "whole_sha": "b179ff4234740ab2f80dc64e1cb602fddad10b099bb1cdc016dd92ce7a00fe7d"
+ "whole_sha": "154f769e045d4b4ab22e775f74ef97cff0aa9181e0c1632ad4ad67c75d357def"
 }

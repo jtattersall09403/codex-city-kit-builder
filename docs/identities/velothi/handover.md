@@ -1,6 +1,6 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 22:04 UTC
+## Current sitting, 30 December 2026, after 22:15 UTC
 
 PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The old walkthrough on export/show-velothi at ba5ac712 predates the higher bar and the new work. Main is merged through 9f7c1273. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
@@ -12,7 +12,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | sea-tombs | 68 | 73.27 | 11 | short | B4 · The strip obscures the stone joints. The study layers flecked salt, green staining and orange colonies over visible wet masonry. |
 | FirstTomb | 81 | 80.00 | 11 | short | B2 · The wall lacks the broken trails of salt and moss that trace water down several courses in the study. |
 | SecondTomb | 87 | 85.17 | 12 | short | C4 · A smooth ridge with one pointed mound replaces the raised footing. Fine deposits crossing the masonry joints are missing. |
-| BarredHall | 94 | 95.25 | 12 | short | A4 · Intact brick courses show through the split. Flat shelves and a continuous straight edge down the pier make the rubble look stacked. |
+| BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
 | ash-street | 87 | 87.08 | 12 | short | C3 · Repeated wedge shapes have sheer streaked sides. Smooth ash stops sharply at the stones with little dust on top or grit banked around their bases. |
 | AshWalk | 82 | 82.82 | 11 | short | C2 · Only part of the case is visible and it sits isolated from any sacks or loose finds. |
 | Founders | 90 | 91.33 | 12 | short | C1 · The textile lies flat under the rear case. Bare paving around the nearer case lacks the study’s pooled folds and scattered small objects. Closed lids and preview geometry are exempt. |
@@ -26,7 +26,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Continue here
 
-Keep the passed High Doors rooms. Finish the Dralas exterior and the barred hall first, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
+Keep the passed High Doors rooms and BarredHall. Finish the Dralas exterior first, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
 Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
@@ -108,10 +108,10 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint after the repaired bearing and split spring, 22:06 UTC
+## Checkpoint after the flooded hall, 22:15 UTC
 
-The five-scene build measured 538 models, 112 far models, 34 texture files and 133,935,744 bytes. The busiest 25 squares contain 249,145 triangles, 14 joined draws, 13 sheets and three lights. The lamp gap passes again. All 119 tests passed. The walk across 5,995 exterior samples and all twelve rooms found zero faults. The shared walk still prints a runtime warning subtracting non-finite distances. Only the fifteen short studies prevent handover.
+Three pass. The last full five-scene build measured 542 models, 112 far models, 34 texture files and 133,438,005 bytes. The heaviest view and 25 squares have 249,161 triangles, 13 joined draws, 12 sheets and three lights. All 119 tests passed. The walk printed its warning about subtracting non-finite distances and found zero faults at 5,995 outdoor samples and in all rooms. Handover still fails for the fourteen short readings.
 
-The checker accepted 13 sheets but docs/cost.md allows 12 here. The source now shares the existing dark timber on all the roots, dropping the single use of VsPlank at Dralas. The last BarredHall reading is from the separate hall build with the new inner ledge and salt crust. Run the full build again to renew the draft costs and model bounds for these latest changes before export. Reread the changed root group at the next exterior reading.
+BarredHall is equal from the eight sea views, the hall approach and all seven shoal cameras. The sagging lip and streaks are cut into the inner stone. The jagged end of the aperture now looks into rock and the mineral colonies curl under the shelf. After the trial draw the hanging tips gained tiny end caps and an unrolled mapping. The full draft includes these.
 
-BarredHall reached 95.25 in the squares but only 94 whole. Look closely at the dark rectangular masonry seen beyond the breach and the pale deposits on the trim. Ash Street still lacks fine powder and irregular breaks. The broad straps and basket of the fire get lost in shade. Keep the two approved High Doors rooms. Remain on these two active studies before taking the changes to the rest.
+Return to the Dralas approach. The last exterior score predates the change of the four pale ropes back onto the common timber sheet. Draw again before the next cure. Watch the sharp wedges at the foot of the ash fall, the dark upper roots and the separate family heaps on the lip. Do not repeat the west-facing doorway experiment. Keep the east entry. No revised export until the other studies pass.
