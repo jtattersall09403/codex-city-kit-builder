@@ -39,43 +39,9 @@ def lit(m, at, a, w, h, lamp=True):
 
 
 def canoe(m, at, yaw=0., L=4.4, B=.95, D=.44, seed=0, turn=None, col=.95):
-    """A river canoe of the lake people: five strakes a side, each lapped on the one below, drawn up to a high stem at both ends, a rail, bent ribs and three thwarts inside. turn: a matrix that heels it, for one hung up or drawn ashore."""
-    g = np.random.default_rng(seed)
-    at = np.asarray(at, float)
-    c, s_ = math.cos(yaw), math.sin(yaw)
-    Rz = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.]]) @ (np.eye(3) if turn is None else np.asarray(turn, float))
-    put = lambda P: at+np.asarray(P, float) @ Rz.T
-    T = np.sin(np.linspace(-1, 1, 17)*math.pi/2)
-    keel = lambda t: D*(.03+.62*abs(t)**4.5)
-    top = lambda t: D*(1+.75*abs(t)**3.2)
-    wide = lambda t: max(.012, B/2*(1-abs(t)**2.3)**.72)
-    def at_(t, q, k, off=0.):
-        a = q*math.pi/2
-        y, z = math.sin(a)**.72*wide(t), keel(t)+(top(t)-keel(t))*(1-math.cos(a))**.82
-        n = np.array([0, math.sin(a)*.9+.1, -math.cos(a)*.8])
-        return np.array([t*L/2*(1+.05*(z/D)*abs(t)**6), k*y, z])+np.array([0, k*n[1], n[2]])*off
-    N = 5
-    for k in (-1, 1):
-        for i in range(N):
-            q0, q1 = max(0, i/N-.03), (i+1)/N
-            tone = np.array([1., .95, .86])*g.uniform(.68, 1.08)*col
-            for inn in (0, 1):                              # each strake its own board, bent to her: seen from both sides
-                off = lambda e: (.026-.016*e if not inn else -.004-.002*e)
-                f_ = lambda u, e: put(at_(math.sin((2*u-1)*math.pi/2), q0+(q1-q0)*e, k, off(e)))
-                w_ = lambda u, e: (put(at_(math.sin((2*u-1)*math.pi/2), (q0+q1)/2, k, .2))-put(at_(math.sin((2*u-1)*math.pi/2), (q0+q1)/2, k)))*(-1 if inn else 1)
-                cover.skin(m, f_, G, f"board{i % 4}", w_, wide=L/14, high=.12, col=tone*(.62 if inn else 1.), along="u", seed=seed+i*3+k)
-            e_ = np.array([[put(at_(t, q0, k, d)) for t in T] for d in (.026, .008)])      # the lap's own edge
-            w = np.cross(e_[0, 8]-e_[0, 7], e_[1, 7]-e_[0, 7]) @ (put([0, 0, -1.])-put([0, 0, 0]))
-            m.grid(G.mat, e_, np.stack(np.broadcast_arrays((T*L/2/G.metres)[None], np.asarray(G.v("beam0", np.array([.1, .2])))[:, None]), -1), .42*np.ones(e_.shape), True, back=bool(w < 0))
-        F.limb(m, put([at_(t, 1., k, .006) for t in T]), .026, G, "beam1", 6, 1.05*col, tip=False)
-    for e in (-1, 1):                                       # stem and stern, that stand over the rail and turn in
-        P = [[e*L/2*x, 0, z] for x, z in ((.62, keel(.62)-.01), (.86, keel(.86)), (.97, D*.75), (1.05, D*1.35), (1.075, D*1.85), (1.03, D*2.05))]
-        F.limb(m, put(P), [.030, .034, .036, .034, .030, .018], G, "beam0", 7, .85*col)
-    for t in np.linspace(-.66, .66, 8):
-        F.limb(m, put([at_(t, q, k, -.022) for k, Q in ((-1, (1., .8, .55, .3, .06)), (1, (.06, .3, .55, .8, 1.))) for q in Q]), .017, G, "beam1", 5, .78*col, tip=False)
-    for t in (-.42, .05, .46):
-        a, b = put(at_(t, .86, -1, -.01)), put(at_(t, .86, 1, -.01))
-        craft.member(m, a, b, .17, .030, G, f"board{int(abs(t)*9) % 4}", up=Rz @ [0, 0, 1.], col=.95*col, seed=seed+int(t*50) % 90)
+    """The lake people's boat, in their silvered timber."""
+    from lite import hand
+    hand.canoe(m, at, yaw, L, G, B, D, seed, turn, col)
 
 
 class House:
@@ -334,9 +300,9 @@ def hoop_skin(m, at, a, r=.42, kind="hide", seed=0, tall=1.25):
     g = np.random.default_rng(seed)
     at, s, o = np.asarray(at, float), K.side(a), K.out(a)
     up = np.array([0, 0, 1.])
-    A = np.linspace(0, math.tau, 17)
+    A = np.linspace(0, math.tau, 29)
     R = np.array([at+s*math.cos(t)*r+up*math.sin(t)*r*tall for t in A])
-    F.limb(m, R, .017, W, "beam1", 5, (1.2, 1.05, .85), tip=False)
+    F.limb(m, R, .017, W, "beam1", 6, (1.2, 1.05, .85), tip=False)
     from sheets import cloth
     from den_paint import CLOTHS
     c = cloth.cells(CLOTHS)[kind]

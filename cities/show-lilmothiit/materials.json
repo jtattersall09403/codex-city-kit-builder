@@ -1,13 +1,12 @@
 {
  "LmEarth": {
-  "by": "plaster.plaster",
-  "note": "dug earth; the marks of claws, stones and roots are laid over it"
+  "by": "soil.dug"
  },
  "LmFloor": {
-  "by": "plaster.plaster"
+  "by": "soil.trodden"
  },
  "LmLime": {
-  "by": "plaster.plaster"
+  "by": "soil.limewash"
  },
  "LmStone": {
   "by": "masonry.stone"
@@ -46,13 +45,13 @@
   "by": "wild.shell"
  },
  "LmMould": {
-  "by": "wild.mould"
+  "by": "soil.mould"
  },
  "LmLeaf": {
   "by": "wild.leaf"
  },
  "LmBone": {
-  "by": "beast.bone"
+  "by": "soil.bone"
  },
  "LmPaper": {
   "new": "oiled paper cut as kites, masks and charms",
@@ -83,5 +82,8 @@
  },
  "LmShine": {
   "by": "wild.shine"
+ },
+ "LmHung": {
+  "by": "hung.hung"
  }
 }

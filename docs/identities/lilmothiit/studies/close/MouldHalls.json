@@ -6,11 +6,11 @@
   "mould-halls--the-first-hall.jpg"
  ],
  "renders_sha": [
-  "c799addaa61727b839c0e165c69c312b6ba0cd0426e5e1eb11ecb7a765c5de10",
-  "6fd1f7cee80c066e7b0dbe00b073b5a2abbbbbbc2daedee456de8ec8e68e114b"
+  "cd16031c75a2998163c1242e284ed05c97c451fc885e127d1b4ecfb3319c9533",
+  "66a1042b374b9c6470e203491ef1db53f7906a21d218d793171a9304f404f932"
  ],
  "whole": {
-  "says": "Study is far richer: ours has no earthen bank round the pool, a crude ribbon map, hardly any hanging roots and flat evenly spattered mould",
+  "says": "Study far richer: ours lacks the deep earth wall, the pegged plank rail, the drawn coast map, dense hanging roots and a dressed bank; bare smooth banks, repeated flat mould cards, and a bench standing in the pool",
   "score": 45
  },
  "squares": [
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 2,
-   "there": "rib, poles, flat mould decal on wall",
-   "says": "Study is richer: dome ours has no hanging roots or branching filament tufts, mould is a flat printed layer and the earth has no cracks or relief",
-   "score": 55
+   "there": "rib, poles, flat polygon mould shards and a bundle of stiff stick roots",
+   "says": "Study richer: mould is flat cut-out polygons with hard edges, roots are a bunch of flat slats, no fine filaments or cracked earth",
+   "score": 45
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 2,
-   "there": "ribs, ring poles, flat mould decal",
-   "says": "Study is richer: the bundles of hanging roots and fluffy mould are missing; ours has flat mould and repeated comb scratches",
-   "score": 45
+   "there": "rib, ring poles, mould print and a few hanging spikes",
+   "says": "Study richer: no dense root bundles or branching filaments; hanging roots are a few straight spikes, wall is flat with printed scratch marks",
+   "score": 50
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 2,
-   "there": "rib, ring pole, a few bent stick roots",
-   "says": "Study is richer: ours roots are a few bent square-section sticks, not root threads; mould has no body; no shelf fungi",
-   "score": 45
+   "there": "crown ring, upright rib, pole and hanging straight sticks",
+   "says": "Study richer: roots are straight pale sticks not fine root masses; no shelf fungi or fluffy mould clumps, wall flat",
+   "score": 50
   },
   {
    "square": "A4",
@@ -66,23 +66,23 @@
     3.3
    ],
    "render": 2,
-   "there": "ribs, poles, two forked sticks",
-   "says": "Study is richer: two forked sticks stand in for dense hanging roots; wall has repeated comb marks and no cracked relief",
-   "score": 40
+   "there": "lashed rib and pole over printed wall with angular twigs",
+   "says": "Study richer: roots are bent angular rods, mould is a flat print, no depth or cracked earth",
+   "score": 45
   },
   {
    "square": "B1",
    "shows": "Heavy plank rail with a row of projecting pegs, large bracket fungi, mould mats, roots, a fallen jar",
    "ours": [
     0,
-    3.8,
+    2.6,
     3,
-    7
+    6.4
    ],
    "render": 1,
-   "there": "thin peg pole, shelf trough, jar, fungus wedges on post",
-   "says": "Study is richer: peg rail is a thin lath with tiny pegs, not a heavy plank; bracket fungi are flat hard wedges; no roots",
-   "score": 50
+   "there": "left wall with a plain pole, fungus discs, flat mould cutout and smooth bank",
+   "says": "Study far richer: no plank rail with pegs and no fallen jar; fungi are flat discs with white edge stripes, mould is a flat cut-out card",
+   "score": 35
   },
   {
    "square": "B2",
@@ -94,23 +94,23 @@
     6.2
    ],
    "render": 2,
-   "there": "pole, niche shelf with bottles, jars, fungus on post",
-   "says": "Study is richer: rail has no pegs, brackets are flat blades edge on, no hanging roots, mould has no fluffy depth",
-   "score": 60
+   "there": "pole, niche shelf with bottles, jars, fungus discs and a mound",
+   "says": "Study richer: no pegged rail or potsherds; fungi are striped flat discs, one jar hangs in the air with nothing under it, the post cuts through the niche shelf",
+   "score": 55
   },
   {
    "square": "B3",
    "shows": "A coast map scored finely into the earth wall with glowing outlines, rivers, drawn mountains and marks; fungi and jars around",
    "ours": [
-    4,
+    4.4,
     3.3,
     7,
-    6.3
+    6
    ],
    "render": 1,
-   "there": "flat pale ribbon lines and rings floating over mould",
-   "says": "Study far richer: the coast map is a handful of thick twisted ribbons and rings with no coastline, no drawn hills, no incised lines on a cleared earth panel",
-   "score": 20
+   "there": "a map patch on a flat ochre sheet with rings, jagged pale strips and black blotches",
+   "says": "Study far richer: coast map is jagged white shards and target rings on a torn flat sheet, no coastline, rivers or drawn mountains; dead roots and a pole cross it",
+   "score": 25
   },
   {
    "square": "B4",
@@ -122,66 +122,66 @@
     6.5
    ],
    "render": 2,
-   "there": "a flat arched porch with a water-like painted band",
-   "says": "Study far richer: our doorway is a thin smooth arched hood with a streaked band that reads as falling water; no rough earth thickness, roots or view of further arches",
-   "score": 30
+   "there": "a thin arched doorway lined with stretched mould texture",
+   "says": "Study far richer: arch is a thin smooth band with faceted edge, not a thick rough earth tunnel; its mould texture is stretched and no halls show beyond with depth",
+   "score": 35
   },
   {
    "square": "C1",
    "shows": "Rounded earthen bank kerb with a tipped jar, bones, a fringed woven mat draped over the edge",
    "ours": [
     0,
-    6,
-    2.5,
-    8.3
+    5.4,
+    2.6,
+    7.3
    ],
    "render": 1,
-   "there": "plain flat ledge slab with a standing jar",
-   "says": "Study is richer: ours bank is a short straight plank-like slab, no rounded earth kerb, mat, tipped jar or bones",
-   "score": 40
+   "there": "a smooth lumpy bank under mould card",
+   "says": "Study far richer: bank is one smooth tube with repeated claw print; no tipped jar, bones or fringed mat",
+   "score": 25
   },
   {
    "square": "C2",
    "shows": "Earthen bank kerb with stones and a lumpy edge curving along the pool, mat end and litter on it",
    "ours": [
     2,
-    6,
+    5.5,
     4.5,
-    8
+    6.8
    ],
    "render": 1,
-   "there": "water meets the wall; hanging jar and shelf",
-   "says": "Study is richer: there is no bank kerb here at all, the wall drops straight into the water, and the jar beside the shelf floats unsupported",
-   "score": 10
+   "there": "smooth bank with a jar and niche",
+   "says": "Study richer: smooth extruded bank, no stones, mat end or litter",
+   "score": 35
   },
   {
    "square": "C3",
    "shows": "Rocky bank edge with potsherds, sticks and jars along the pool",
    "ours": [
     4.5,
-    6,
+    5.4,
     7.5,
-    8
+    7
    ],
    "render": 1,
-   "there": "water meets the wall; a bench",
-   "says": "Study is richer: no rocky bank, potsherds or jars; the wall goes straight into the pool",
-   "score": 5
+   "there": "two smooth mounds, post feet and a plank bench in the pool",
+   "says": "Study far richer: bank breaks into bare smooth mounds with no rock edge, sherds, sticks or jars; a plank bench stands in the water",
+   "score": 30
   },
   {
    "square": "C4",
    "shows": "Channel running out of the hall between two rocky banks into the passage",
    "ours": [
-    1.3,
-    4.8,
-    3.2,
+    1,
+    4.6,
+    3.5,
     7
    ],
    "render": 2,
-   "there": "flat floor slab through the arched porch",
-   "says": "Study is richer: no rocky banks on either side of the channel, only a flat plate under the arch",
+   "there": "doorway mouth at the pool with a tall jar standing in the water",
+   "says": "Study richer: no rocky channel banks, only the thin doorway edge; a jar stands sunk in the pool in the opening",
    "score": 30
   }
  ],
- "whole_sha": "24ceb10232cf8f5806fdfe78f01ef6e2903dc9ee73f0c863f51e9e11d434fdaf"
+ "whole_sha": "571b8d0ac3e96d6ec78b701386833927160ffd23935f86fb6ff93901745d3c56"
 }

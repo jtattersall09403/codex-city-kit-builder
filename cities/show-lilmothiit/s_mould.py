@@ -240,7 +240,7 @@ def halls():
             bones = R_.more(m, "Spine")
             N.backbone(bones, r, .05, .95, .84, 4)
             K.run_roots(m, r, 40, 3)
-            N.banks(m, r, .42, .40, 7)
+            N.banks(m, r, .48, .52, 7)
             for i, t in enumerate((.09, .145, .27, .33, .46, .60, .74, .86)):
                 R_.run_claws(m, r, t, 1 if i % 2 else -1, 1.45+.12*(i % 3), .26, .5, i)
             g = np.random.default_rng(6)

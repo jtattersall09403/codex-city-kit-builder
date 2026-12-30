@@ -1,45 +1,47 @@
 {
- "leave": "the crabs and the fishing net",
+ "leave": "the crabs and the fishing net; the two huts stand at the bank's near end in ours, in the third render",
  "study_sha": "8edac1bb6d8cbb139f4214c3e6754df623e9abf17ab0f171d3c3d005fd19cd2c",
  "renders": [
+  "shell-pits--from-the-beach.jpg",
   "shell-pits--the-broken-pit.jpg",
-  "shell-pits--from-the-beach.jpg"
+  "shell-pits--the-sunken-domes.jpg"
  ],
  "renders_sha": [
-  "57b8e808d05bbd415e0ae3f621219f6724b67baa6afa96f9250d9dc7871b8565",
-  "c69886af116f3c6963b3f1803073fb364622c98b2fee0ba04bbb0488d757d2db"
+  "d052de9870073d314aa4131672e298a26c1d11fdd724ffc5de8c34d58813ba49",
+  "6bc2e5994a1b5aceed34eca8c0e0d8e2511570bba2938a9226f6a8a42b4054c4",
+  "47a60014dbce9b367e351a7d0571217e667d1db09e53659dae19275ed1707c94"
  ],
  "whole": {
-  "says": "study far richer: a continuous eroded shell bank with rounded buttresses, soil lips, roots, racked amphorae and litter; ours one smooth arch, identical domed shell mounds that hide the alcove, flat wedges along the bank",
-  "score": 48
+  "says": "Ours: a near alcove with pots, smooth shell-textured humps and flat turf slabs under one repeated shell texture. Study much richer: one eroded face with buttresses, ash bands, talus and growth.",
+  "score": 50
  },
  "squares": [
   {
    "square": "A1",
    "shows": "turf lip overhanging a shell-strata face, bare roots hanging in front",
    "ours": [
+    2,
     0,
-    0.3,
-    3,
-    3.5
+    4.6,
+    3.4
    ],
-   "render": 1,
-   "there": "turf lip as a thin flat brown slab with a curtain of flat green strands; one bare stick root; shells below",
-   "says": "study far richer: thick rounded soil lip, many fine branching roots, deep undercut",
-   "score": 45
+   "render": 2,
+   "there": "a smooth brown limb as the lip, flat grass cards on it, a few thick roots, shell face under",
+   "says": "Lip reads as a polished log, not a crumbling soil edge; roots few and thick; grass flat cards.",
+   "score": 55
   },
   {
    "square": "A2",
    "shows": "thick earthen lip over the alcove arch, trailing ivy, shell-cobbled cap behind",
    "ours": [
-    3,
+    3.8,
     0,
-    7,
-    2
+    7.8,
+    3
    ],
-   "render": 1,
-   "there": "alcove arch crown with shell voussoirs, a ring-shaped hole lip and hanging grass cards",
-   "says": "study richer: thick soil lip and leafy trailing ivy; ours has a thin rim, grass cards, no ivy",
+   "render": 2,
+   "there": "the alcove arch with a brown limb lip, hanging roots, a dark shell vault and the roof ring",
+   "says": "No soil lip over the arch, no trailing ivy, no cobbled cap behind.",
    "score": 55
   },
   {
@@ -47,131 +49,131 @@
    "shows": "rounded shell-cobbled turret caps along the bank top",
    "ours": [
     3.4,
-    2.3,
+    2.2,
     6.3,
-    3.9
+    4.2
    ],
-   "render": 2,
-   "there": "bank top of turf slabs on flat grey angular wedges, palms behind",
-   "says": "study richer: rounded cobbled turret caps and soil lips; ours faceted flat wedges and square-edged turf trays",
-   "score": 45
+   "render": 1,
+   "there": "a row of flat turf slabs on angular grey facets with dark gaps",
+   "says": "No rounded shell turret caps; hard-edged plates and card grass.",
+   "score": 25
   },
   {
    "square": "A4",
    "shows": "sky and far palms",
    "ours": null,
    "render": 1,
-   "there": "sky and far plants",
-   "says": "not counted: only sky and far palms",
+   "there": "nothing",
+   "says": "Sky and far palms only: not counted.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "layered shell buttress with large clams and dark ash bands, red amphorae racked in the alcove",
    "ours": [
-    1.7,
-    2,
-    4.4,
-    6
+    2.4,
+    2.2,
+    5.8,
+    5.6
    ],
-   "render": 1,
-   "there": "tall shell-faced jamb of the alcove with dark bands, pot mouths beyond",
-   "says": "shell relief good; study richer in projecting layered buttress, thick ash seams and whole amphorae standing out from the wall; ours a smooth-profiled jamb, pots sunk flush",
-   "score": 60
+   "render": 2,
+   "there": "shell pier, roots and racked pots in the alcove",
+   "says": "Pots are as good; the pier and wall are one flat shell texture without proud layers or broad ash bands.",
+   "score": 65
   },
   {
    "square": "B2",
    "shows": "row of amphorae, some broken, broken pots below, banded shell wall, ivy",
    "ours": [
-    4,
-    3,
-    7,
-    5.3
+    5,
+    2.4,
+    7.8,
+    5
    ],
-   "render": 1,
-   "there": "two rows of round pot mouths set flush in the dark back wall",
-   "says": "study far richer: whole and broken amphorae with bodies and handles, broken pots below; ours only discs, no floor pots",
-   "score": 35
+   "render": 2,
+   "there": "pot rows on a ledge, shell wall and right pier",
+   "says": "Pots rich; wall nearly flat and uniform, no thrown-down broken pots or growth.",
+   "score": 68
   },
   {
    "square": "B3",
    "shows": "eroded shell buttresses with talus fans, roots, ash bands",
    "ours": [
     3.4,
-    3,
-    6.4,
+    2.4,
+    6.3,
     5.6
    ],
-   "render": 2,
-   "there": "row of flat-fronted bays with turf trays over a smooth uniform shell ramp",
-   "says": "study far richer: deep rounded buttresses, talus fans, strata, roots; ours a flat apron with stretched texture and shallow bays",
-   "score": 40
+   "render": 1,
+   "there": "angular slabs and facets over a flat shell slope",
+   "says": "No eroded buttresses or talus fans; reads as folded sheets with gaps.",
+   "score": 28
   },
   {
    "square": "B4",
    "shows": "bank end, two turf-roofed mound huts with doors, driftwood beach",
    "ours": [
-    2.3,
-    3.4,
-    4.1,
-    5.3
+    0,
+    0.5,
+    10,
+    7.9
    ],
-   "render": 2,
-   "there": "bank running out into a low-poly orange-brown rock with a brown twisted post",
-   "says": "study has two turf mound huts with doors and a textured bank end; ours has no hut and a crude faceted lump",
-   "score": 15
+   "render": 3,
+   "there": "a turf hut with carved door posts, leaf thatch and grass tufts, shell slope behind",
+   "says": "Hut doorway is richer; the mound skin is flat with card tufts and loose floating leaves, the bank end has no buttress, the beach no litter.",
+   "score": 78
   },
   {
    "square": "C1",
    "shows": "near shell heap of separate large clam shells, driftwood lying across",
    "ours": [
-    0,
-    4,
-    3,
-    7
+    2.5,
+    6,
+    6,
+    9.5
    ],
    "render": 1,
-   "there": "near shell heaps of separate modelled shells",
-   "says": "shells are dense and modelled; study mixes sizes, grit and matrix between, ours one even scallop size tile; no driftwood against it",
-   "score": 70
+   "there": "shell-textured humps, sand with stamped shell dots",
+   "says": "Smooth domes with painted-looking small shells; no large clams standing proud, no driftwood lying across.",
+   "score": 55
   },
   {
    "square": "C2",
    "shows": "alcove floor with broken pots and shell spill onto sand",
    "ours": [
-    5.5,
-    4.8,
-    9,
-    8
+    3.6,
+    4,
+    7.4,
+    7
    ],
    "render": 2,
-   "there": "smooth domed shell mounds meeting bare sand, a few identical small shells",
-   "says": "study richer: ragged spill of shells into the alcove floor, broken pots; ours smooth identical domes hiding the floor, hard edge at the sand, no broken pots",
-   "score": 45
+   "there": "a shell hump filling the alcove front, pots behind",
+   "says": "No sand floor, broken pots or shell spill; a smooth mound hides the alcove foot.",
+   "score": 35
   },
   {
    "square": "C3",
    "shows": "driftwood branches and stones by the shell foot at the water",
    "ours": [
-    1.8,
-    4.5,
-    4.5,
-    7
+    0,
+    5,
+    3.5,
+    7.6
    ],
-   "render": 2,
-   "there": "plain brown cylinder sticks, green stones, evenly spaced identical ribbed shells",
-   "says": "study richer: gnarled weathered driftwood and a ragged shell margin; ours cylinder sticks and repeated shell, sparse",
-   "score": 35
+   "render": 1,
+   "there": "smooth brown sticks and mossy stones on sand",
+   "says": "Driftwood is a few plain smooth rods, not weathered branching wood; no shell foot meeting it.",
+   "score": 50
   },
   {
    "square": "C4",
    "shows": "surf, sand and crabs",
    "ours": null,
    "render": 1,
-   "there": "surf and crabs",
-   "says": "not counted: water; crabs and net left out",
+   "there": "nothing",
+   "says": "Water, with crabs and net that are left out: not counted.",
    "score": null
   }
  ],
- "whole_sha": "7bfeb7e239730f9dbc7739f523eac8490427f110c443aee6856fa6edd2b027bd"
+ "whole_sha": "4f9f46f597e0bbad77f9b9cb7fbf50c20066a62093227d7cc412f5d9814a5997"
 }

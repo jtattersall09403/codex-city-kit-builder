@@ -6,41 +6,41 @@
   "lake-tavern--from-the-counter.jpg"
  ],
  "renders_sha": [
-  "78e01210dd9c43406ca9932b99ae5c86347210cd6473be90d9b688b0a202c585",
-  "743378c03c2a58b7f4b1e8bdc98c56428085efa3a3e22be3fc97568ee69327bd"
+  "d4a229e10795994e70fa66b4dbbcb1163507d17fe2c0c05ed4e9e9944259abd3",
+  "db766d86887f77b9ae410de13f5a5d3d8790528e7affc57d26a3b494dc797f91"
  ],
  "whole": {
-  "says": "A full room with hung goods, lamps and tables, but short of the study in the boat, the roof weave, the shelving and casks, the stove and the heft of timber and furniture.",
-  "score": 60
+  "says": "Ours has the hooped roof, ties, slung boat, hung goods, rail and counter. It is short in the roof weave (a flat print), draped nets, a shaped boat, the full back shelving with tapped casks, hide-spread benches and broken floor boards.",
+  "score": 68
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Wattle roof on round ribs, a heavy wall-plate beam, a corner brace, horizontal plank wall, a hanging reed blind on cords over the top of a lattice window.",
    "ours": [
+    0.3,
     0,
-    0,
-    2.8,
-    4
+    4,
+    5.6
    ],
    "render": 1,
-   "there": "Left wall planks with a battened door rail, beams, a mat hanging edge-on, ribbed matting roof.",
-   "says": "Study richer: the wall beam and brace are heavy round timbers with a hung reed blind; ours is flat boards, square bars and no blind, brace or net in this corner.",
-   "score": 65
+   "there": "Posts, plank wall, curved braces and ribs, purlins under a thatch roof, tufts hung on cords, a flat woven mat by a window.",
+   "says": "Study is richer in the roof: woven wattle with depth where ours is a flat straw print, and it has a hanging reed blind of separate rods that ours lacks. Frame timbers are comparable.",
+   "score": 75
   },
   {
    "square": "A2",
    "shows": "Curved ribs crossed by round purlins with woven wattle between, a tie beam with rope lashings, a draped knotted net, eels, a gourd and a caged lantern hung from it.",
    "ours": [
-    1,
+    3,
     0,
-    5,
-    3.8
+    8,
+    4.4
    ],
    "render": 2,
-   "there": "Flat matting roof with a broad board surface, one pole and a lantern, a rag strip.",
-   "says": "Study richer: ours has no curved purlin grid, no woven relief in the roof (a flat print) and no draped net or rope lashings on the tie beam.",
-   "score": 50
+   "there": "A canoe hull overhead, a tie pole, rope lines, two lanterns, long hung eels, a hide, a gourd, flat thatch behind.",
+   "says": "Study is richer: a draped knotted net with real mesh and rope lashings on the tie beam; ours has no draped net and the beams are not lashed, and the roof is a flat print.",
+   "score": 65
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     2.2
    ],
    "render": 2,
-   "there": "A long flat plank shape slung under the roof on two ropes, crossed by a pole.",
-   "says": "Study far richer: ours hull reads as a flat stack of boards, with no curved strakes, gunwale, ribs, thwarts, inner hollow or rope slings round it, and no floats or shells beside it.",
-   "score": 40
+   "there": "The underside of the slung canoe: a smooth long plank hull, one rope, a pole across it, a corner of net.",
+   "says": "Study's boat has gunwale, clinker strakes, thwarts, ribs and roped slings with knots, with floats and shell strings beside it; ours reads as a flat board hull with none of these.",
+   "score": 45
   },
   {
    "square": "A4",
@@ -63,40 +63,40 @@
     6.8,
     0,
     10,
-    3.8
+    4.8
    ],
    "render": 1,
-   "there": "Smooth matting vault, two ribs, poles and two lanterns.",
-   "says": "Study richer: ours roof is a flat woven print with thin flat ribs, no withy depth, no braced post, no rope lashings, no shell strings.",
-   "score": 55
+   "there": "Thatch roof on ribs and purlins, a dark tie beam, two lamps on cords.",
+   "says": "Study is richer: wattle weave with depth, heavy round ribs, a braced wall plate with lashings and shell strings; ours roof is a flat printed sheet with thin ribs and no brace, lashing or strings.",
+   "score": 65
   },
   {
    "square": "B1",
    "shows": "A framed leaded lattice window with a sill, a reed blind with rods and cords, a bark post, an iron stove pipe, candles and bowls below.",
    "ours": [
-    1.6,
-    2.8,
-    4.6,
+    2.6,
+    2.9,
+    5.8,
     6
    ],
    "render": 2,
-   "there": "A window of paper panes in a thin frame, a flat hanging mat panel, plank wall, the orange block seat.",
-   "says": "Study richer: ours window has a plain square grid and thin frame, the blind is a flat weave sheet with no rods or cords, and there is no bark post or stove pipe.",
-   "score": 55
+   "there": "A lattice window in a thin frame on a plank wall, two flat woven mat panels, a table with bottle and candles.",
+   "says": "Study is richer: deep frame and sill, a reed blind with rods and cords, a bark post; ours window is shallow and the blind is a flat panel with no rods or cords.",
+   "score": 65
   },
   {
    "square": "B2",
    "shows": "A rounded clay stove with fire and an iron pot, a table with benches under hides, set with candles and bowls, a post-and-rope rail round the well, hides and baskets on the wall.",
    "ours": [
-    2.2,
-    3.6,
-    5,
-    7.4
+    1.8,
+    4.4,
+    5.4,
+    9.6
    ],
    "render": 1,
-   "there": "Far wall with window, stretched hides on hoops, tables with bottle, bowl, candles, a jar, stools, rail.",
-   "says": "Study richer: ours has no clay stove with fire, pot and pipe, no benches with hides, no hung baskets; the rail and tables are thinner.",
-   "score": 65
+   "there": "Orange block with a tray (stand-in for the held burner), round table with stools, a second table, a roped rail round the well, hides in hoops, a jar.",
+   "says": "Burner and pot not counted (stand-in). Study still has benches spread with hides, hung gourds and baskets and a fuller wall; ours has no bench with hide and the tables are sparsely set.",
+   "score": 70
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     6.8
    ],
    "render": 1,
-   "there": "Hung gourds, fish and hides on a line, window, rope rail round the stair, a table counter, a cask.",
-   "says": "Near on fullness overhead; ours lacks the hung nets and baskets, the far laid tables, and the counter top is a thin table.",
+   "there": "Far wall with hides, hung gourds, herbs and fish, the roped rail, the counter with a few beakers and a jug.",
+   "says": "Hanging goods and rail are good; study has draped nets, more tables with candles and a fuller counter, and ours has no net here.",
    "score": 75
   },
   {
@@ -122,9 +122,9 @@
     7.2
    ],
    "render": 1,
-   "there": "One narrow cane shelf with a few bottles and cups against a patterned mat, bottles above.",
-   "says": "Study far richer: ours is one small thin shelf unit, sparsely set, with no second bay, no tapped casks on cradles and no shell strings.",
-   "score": 40
+   "there": "A narrow shelf unit with a few bottles and beakers, small shell string along the top, a mat panel beside it.",
+   "says": "Study is far richer: two deep bays of shelving crowded with jugs, bowls and bottles, two tapped casks on cradles and long shell strings; ours has one small thin unit, mostly bare, and no tapped casks.",
+   "score": 45
   },
   {
    "square": "C1",
@@ -136,22 +136,22 @@
     7.8
    ],
    "render": 2,
-   "there": "A round pedestal table with candles, bottle, bowl and cup, two stools, a mat.",
-   "says": "Study richer: ours lacks a heavy joined plank table with a bench and draped hide, and the board is thinly laid (no food, horn or cards).",
+   "there": "A round table on a single post with stools, two candles, a bottle, a bowl, a beaker, mats below.",
+   "says": "Study is richer: a heavy plank table with cross rails, a bench with a draped hide, food in bowls, horn and cards; ours has no bench with cloth or hide and no food or cards on it.",
    "score": 65
   },
   {
    "square": "C2",
    "shows": "Uneven split floor boards with gaps over water, two woven reed mats, a joined stool.",
    "ours": [
-    2.6,
+    3,
     6.2,
-    5.4,
-    8.2
+    5.8,
+    9.2
    ],
    "render": 1,
-   "there": "Plank floor, woven mats with bound edges, two round stools.",
-   "says": "Study richer: ours floor is evenly laid flat boards with little gap, split end or raised edge; the mats and stools are fair.",
+   "there": "Plank floor, several woven mats and a patterned rug, three-legged stools, a table foot.",
+   "says": "Mats and stools are good; study floor has split, uneven boards with real gaps over water and edges in depth, ours boards are flat and even.",
    "score": 75
   },
   {
@@ -164,8 +164,8 @@
     9.8
    ],
    "render": 1,
-   "there": "A long plain reed runner on boards, bottles under the table counter.",
-   "says": "Study richer: the runner is a plain weave with no pattern or fringe to match the rug, the boards are flat, the counter side is only thin legs (the canoe itself is left out).",
+   "there": "A long woven runner, plank floor, bottles under the counter table.",
+   "says": "Study is richer in the floor: broken, raised board ends and gaps; its rug has border and fringe, ours runner is plain but fringed at the end. The stool and boat side are not counted against (held counter).",
    "score": 70
   },
   {
@@ -178,10 +178,10 @@
     9.4
    ],
    "render": 1,
-   "there": "Under the table counter only loose bottles on the floor and a shelf.",
-   "says": "Canoe left out on purpose; behind it the study has crocks and lidded baskets, ours has none under the counter.",
+   "there": "The counter table, two bottles on the floor behind it, plank wall and a mat panel.",
+   "says": "Canoe prow left out. Behind it the study has crocks and lidded baskets packed together; ours has two bottles and bare floor.",
    "score": 55
   }
  ],
- "whole_sha": "4ab9a51964b5396a9f1fd62b7aabd03f3a020a935102a39e3b3da2b0cf593702"
+ "whole_sha": "14be63062441fa2908cad941b4e7834a9fc119832e1d43ecef496b6ba78d6b62"
 }

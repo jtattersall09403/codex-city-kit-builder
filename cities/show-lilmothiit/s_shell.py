@@ -100,7 +100,7 @@ def outside(s):
     S_ = np.array(S_)
     S_ += F.noise3(S_, 5, .4, 2)[..., None]*.05
     f_ = np.cross(S_[3, 6]-S_[3, 5], S_[4, 5]-S_[3, 5]) @ K.out(a) < 0
-    lip_.grid("LmEarth", S_, np.stack(np.broadcast_arrays((np.arange(len(L_))*.11)[None], np.array([0, .2, .3, .38, .48, .56, .7])[:, None]), -1), np.array([.9, .95, .85, .66, .5, .36, .3])[:, None, None]*np.array([.40, .46, .50])*np.ones(S_.shape), True, back=bool(f_))
+    lip_.grid("LmEarth", S_, np.stack(np.broadcast_arrays((np.arange(len(L_))*.11)[None], np.array([0, .2, .3, .38, .48, .56, .7])[:, None]), -1), np.array([.9, .95, .85, .66, .5, .36, .3])[:, None, None]*np.array([.86, .80, .74])*np.ones(S_.shape), True, back=bool(f_))
     for i in range(1, len(L_), 2):
         R_.root_mass(lip_, S_[4, i]+K.out(a)*.02, K.out(a)*.8-[0, 0, .6], .42+.25*(i*7 % 4)/3, i+40, 3, 8)
         E_.sward(lip_, [S_[1, i], S_[2, i], S_[1, i]*.5+S_[0, i]*.5], i+90, "dune", (.25, .6))

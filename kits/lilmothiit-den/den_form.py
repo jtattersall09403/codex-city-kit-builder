@@ -10,6 +10,8 @@ changes what the walls are made of and never where the pieces meet: earth, paint
 Every wall may be cut by any outline (`cut`), so sleeping-holes, shelves, windows and doors are one thing: an opening with a niche behind it or without.
 """
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 import shapely
@@ -17,6 +19,11 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 import mapbox_earcut as earcut
+
+CORE = str(Path(__file__).resolve().parents[1]/"core")
+if CORE not in sys.path:
+    sys.path.insert(0, CORE)
+from lite.hand import limb  # noqa: E402
 
 TAU = math.tau
 # name: (wide, high). "kit" is for children of the fox-folk: no grown player passes it. "one" is as narrow as the game's own walker can go
@@ -546,38 +553,6 @@ def ledge(m, c, a0, a1, z0, z1, wide=1.9, deep=1.0, seed=0, kerb=None, step=.7):
     for i in range(n):
         q = [G[j, k]-[0, 0, d] for j in (i, i+1) for k in (0, 3) for d in (0., .35)]
         m.hull(q)
-    return G
-
-
-def limb(m, path, r, stock, row, sides=6, col=1., tip=True, up=None):
-    """A grown round thing along a path, its grain along it: a root, a carved tail, a bundle of reed. r: a number or one a point. craft.turned is for what is straight."""
-    X = np.asarray(path, float)
-    r = np.broadcast_to(np.asarray(r, float), len(X))
-    T = unit(np.gradient(X, axis=0))
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]
-    A = np.linspace(0, TAU, sides+1)
-    x = np.cross(T[0], [0, 0, 1.] if abs(T[0][2]) < .85 else [1., 0, 0]) if up is None else np.cross(T[0], up)
-    G = []
-    for p, t, q in zip(X, T, r):
-        x = unit(x-t*(x @ t))
-        y = np.cross(t, x)
-        G.append(p+q*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y))
-    G = np.array(G)
-    half = sides//2
-    h = np.r_[np.linspace(0, 1, half+1), np.linspace(1, 0, sides-half+1)[1:]]
-    wide = min(.96, math.pi*max(r.max(), .01)/stock.tall(row))
-    o = float(np.random.default_rng([int(abs(v)*97) % 65521 for v in X[0]]).random())
-    UV = np.stack(np.broadcast_arrays((o+s/stock.metres)[:, None], stock.v(row, .02+(o*7 % 1)*(.96-wide)+wide*h)[None]), -1)
-    c = np.asarray(col, float)
-    c = c[:, None]*np.ones(3) if c.ndim == 1 and len(c) == len(X) != 3 else c      # one shade a point, or one colour a point
-    C = np.broadcast_to(c[:, None] if c.ndim == 2 else c, G.shape)
-    k = np.cross(G[1, 1]-G[1, 0], G[2 if len(G) > 2 else 0, 0]-G[1, 0])*(1 if len(G) > 2 else -1) @ (G[1, 0]-X[1])
-    m.grid(stock.mat, G, UV, C, True, back=k < 0)
-    if tip:
-        for i, d in ((0, -1), (-1, 1)):
-            if r[i] > .012:
-                q = G[i, :-1]
-                m.poly(stock.mat, q if np.cross(q[1]-q[0], q[2]-q[0]) @ T[i]*d > 0 else q[::-1], [(float(UV[i, 0, 0])+.02*math.cos(a), float(stock.v(row, .5+.2*math.sin(a)))) for a in A[:-1]], np.clip(np.asarray(C[i, 0])*.7, 0, 1))
     return G
 
 

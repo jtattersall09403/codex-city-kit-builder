@@ -7,12 +7,28 @@ import numpy as np
 
 import den_fit as K
 import den_form as F
-from den_stock import CARVE, CLOTH, EARTH, LIME, PAPER, S, STONE, W, craft
-from lite import cliff
+from den_stock import CARVE, CLOTH, EARTH, HUNG, LIME, PAPER, S, STONE, W, craft
+from lite import cliff, hand
+from lite.hand import ROOT, log  # noqa: F401
 
 TAU = math.tau
 UP = np.array([0, 0, 1.])
-ROOT = np.array([.80, .66, .50])
+
+
+def strand(m, p, d, long, r, g, wall=None, sag=.5, sides=4, col=1., n=6):
+    return hand.strand(m, p, d, long, r, g, W, "beam0", wall, sag, sides, col, n)
+
+
+def root_mass(m, p, o, size=1., seed=0, many=5, hair=14):
+    hand.root_mass(m, p, o, W, "beam0", size, seed, many, hair)
+
+
+def lashing(m, at, axis, r, n=8, rope=.020, cross=None, col=(.72, .60, .46)):
+    hand.lashing(m, at, axis, r, S, n, rope, cross, col)
+
+
+def arch_ring(m, line, o, wide=.42, deep=.34, seed=0, col=1.):
+    hand.arch_ring(m, line, o, STONE, wide, deep, seed, col)
 
 
 def clay(mat):
@@ -33,40 +49,6 @@ def skin_at(c, a, z):
 
 
 # ---------------------------------------------------------------- roots
-def strand(m, p, d, long, r, g, wall=None, sag=.5, sides=4, col=1., n=6):
-    """One root from p on the way d: it wanders, sinks with its own weight and thins to a hair. wall: the way out of the wall, which it never goes back into."""
-    P, d, q = [np.asarray(p, float)], F.unit(np.asarray(d, float)), np.asarray(p, float)
-    for i in range(n):
-        d = F.unit(d+g.normal(0, .30, 3)-UP*sag*.55)
-        if wall is not None and d @ wall < -.05:
-            d = F.unit(d-wall*(d @ wall)*1.3)
-        q = q+d*long/n
-        P.append(q)
-    F.limb(m, P, r*np.linspace(1, .12, n+1)**.8, W, "beam0", sides, ROOT*col, tip=False)
-    return np.array(P)
-
-
-def root_mass(m, p, o, size=1., seed=0, many=5, hair=14):
-    """A knot of roots breaking out of earth or plaster at p, looking out by o: a few as thick as a wrist, forks off them, and hair that hangs from the forks."""
-    g = np.random.default_rng(seed)
-    p, o = np.asarray(p, float), F.unit(np.asarray(o, float))
-    s = F.unit(np.cross(UP, o)) if abs(o[2]) < .95 else np.array([1., 0, 0])
-    tips = []
-    for i in range(many):
-        x = (i-(many-1)/2)/max(1, many-1)
-        q = p+s*x*.34*size-o*.10+UP*g.normal(0, .06)*size
-        d = o*.55+s*x*1.4-UP*g.uniform(.1, .8)
-        P = strand(m, q, d, g.uniform(.55, 1.25)*size, g.uniform(.028, .055)*size, g, o, .5, 6, g.uniform(.75, 1.05), 7)
-        for j in (2, 3, 4, 5):
-            if g.random() < .75:
-                Q = strand(m, P[j], (P[j+1]-P[j])*2+s*g.normal(0, .25)+o*.05, g.uniform(.3, .75)*size, .017*size*g.uniform(.6, 1.1), g, o, .8, 4, g.uniform(.7, 1.05), 5)
-                tips += [Q[2], Q[3], Q[4]]
-    for i in range(min(hair, len(tips)*2)):
-        q = tips[int(g.integers(len(tips)))]
-        l = g.uniform(.14, .55)*size
-        F.limb(m, [q, q-UP*l*.5+s*g.normal(0, .03), q-UP*l+s*g.normal(0, .05)+o*g.normal(0, .02)], [.0050*size, .0035*size, .0015], W, "beam0", 3, ROOT*g.uniform(.8, 1.2), tip=False)
-
-
 def spread(m, c, a, z, size=1., seed=0, many=5, stock=None, col=None, thin=1.):
     """Roots that broke in at one place and felt their way over the wall: they lie on it, fork and fork again, thin to threads, and let go of it only at their ends."""
     g = np.random.default_rng(seed)
@@ -114,10 +96,11 @@ def roots_of(m, c, n=8, seed=0, size=1., low=.52, high=.86):
     """Root masses round a chamber's shoulder and roof, clear of its ways and its niches."""
     from den_room import clear
     g = np.random.default_rng(seed+21)
+    kept = getattr(c, "kept", ())                           # paintings: nothing grows over them
     for i in range(n):
         for _ in range(12):
             a, z = (i+g.uniform(-.2, 1.2))/n*TAU, c.H*g.uniform(low, high)
-            if (clear(c, a, .3) or z > 2.8) and not any(abs(math.remainder(a-q[0], TAU))*c.rz(z) < np.ptp(q[2][:, 0])/2+.2 and q[1]-.2 < z < q[1]+np.ptp(q[2][:, 1])+.45 for q in c.niches):
+            if (clear(c, a, .3) or z > 2.8) and not any(abs(math.remainder(a-q[0], TAU))*c.rz(z) < np.ptp(q[2][:, 0])/2+.2 and q[1]-.2 < z < q[1]+np.ptp(q[2][:, 1])+.45 for q in c.niches) and not any(abs(math.remainder(a-k, TAU))*c.rz(z) < w_/2+.35 and y_-.2 < z < y_+h_+.75 for k, y_, w_, h_ in kept):
                 break
         else:
             continue
@@ -257,58 +240,12 @@ def claws(m, c, a, z, w=.30, long=.5, seed=0, tilt=.25):
 
 
 # ---------------------------------------------------------------- timber
-def lashing(m, at, axis, r, n=8, rope=.020, cross=None, col=(1.0, .76, .50)):
-    """Rope as thick as a finger, many times round and pulled across itself. cross: the way a second pole lies here, and the lashing goes round that too."""
-    at, f = np.asarray(at, float), F.unit(np.asarray(axis, float))
-    craft.bind(m, at, f, r*1.02, n, S, rope=rope, sides=9, col=col)
-    if cross is not None:
-        q = F.unit(np.asarray(cross, float))
-        for k in (-1, 1):
-            craft.bind(m, at+q*k*r*1.15, q, r*.62, max(3, n//2), S, rope=rope*.85, sides=8, col=np.array(col)*.92)
-    g = np.random.default_rng(int(abs(at @ [13, 7, 3])*100))
-    x = F.unit(np.cross(f, UP+[.1, 0, 0]))
-    for k in (-1, 1):
-        craft.rope(m, [at+x*r*1.05+f*k*.02, at+x*r*1.25+f*k*.05-UP*.06, at+x*r*1.2+f*k*.06-UP*g.uniform(.12, .22)], rope*.36, S, sides=4, tail=False)
-
-
-def log(m, P, r, stock=W, row="beam0", seed=0, col=.9, sides=9, knots=3):
-    """A tree used as it grew: it swells and pinches, the stubs of its branches stand on it, its bark is gone in places."""
-    g = np.random.default_rng(seed)
-    P = np.asarray(P, float)
-    n = len(P)
-    q = np.asarray(r)*(1+.07*np.sin(np.arange(n)*1.7+seed)+.05*np.sin(np.arange(n)*3.1+seed*2))
-    if np.shape(col) == (3,) and n != 3:                    # one colour for the whole of it
-        col = np.asarray(col, float)[None]*(1+.04*np.sin(np.arange(n)*2.3+seed))[:, None]
-    C = np.broadcast_to(np.asarray(col, float), (n,)) if np.ndim(col) < 2 else np.asarray(col)
-    F.limb(m, P, q, stock, row, sides, C*(1+.04*np.sin(np.arange(n)*2.3+seed)) if np.ndim(col) < 2 else C, tip=False)
-    for _ in range(knots):
-        i = int(g.integers(1, max(2, n-1)))
-        d = g.normal(0, 1, 3)
-        f = F.unit(P[min(i+1, n-1)]-P[i-1])
-        d = F.unit(d-f*(d @ f))
-        t = float(np.broadcast_to(q, (n,))[i])
-        F.limb(m, [P[i]+d*t*.6, P[i]+d*t*1.12, P[i]+d*t*g.uniform(1.25, 1.7)+f*.03], [t*.55, t*.36, t*.24], stock, row, 6, float(np.mean(C))*.85)
-
-
 # ---------------------------------------------------------------- what people hung and laid
-def bunch(m, h=.44, seed=0, cells=("fern", "weed"), col=(1.0, .95, .55)):
-    """Herbs tied by the stalk, heads down, round as a bunch is: stalks in a sheaf above the string, leaves all round below it. Its hook is at nought."""
-    g = np.random.default_rng(seed)
-    craft.rope(m, [(0, 0, .06), (0, 0, -.05)], .006, S, sides=4, tail=False)
-    craft.bind(m, (0, 0, -.075), UP, .020, 4, S, rope=.008, sides=7, col=(1.1, .8, .5))
-    for i in range(9):
-        a, k = g.uniform(0, TAU), g.uniform(.2, 1.)
-        o = K.out(a)
-        F.limb(m, [o*.020*k+UP*g.uniform(-.02, .035), o*.012*k-UP*.075, o*.035*k-UP*.17, o*.075*k-UP*g.uniform(.26, h*.8)], [.0045, .005, .004, .002], S, "bark", 4, np.array([.70, .66, .34])*g.uniform(.7, 1.2), tip=False)
-    for i in range(13):
-        a = i*2.4+g.uniform(-.3, .3)
-        o, s = K.out(a), K.side(a)
-        r, l, w = g.uniform(.01, .07), g.uniform(.55, 1.)*h, g.uniform(.055, .095)
-        q = o*r-UP*g.uniform(.09, .20)
-        d = -UP*l*.80+o*g.uniform(.02, .10)
-        c = np.array(col)*g.uniform(1.0, 1.75)*np.array([1, g.uniform(.9, 1.05), g.uniform(.7, 1.1)])
-        for k in (1, -1):                                   # seen from both sides, each side with its own light
-            cliff.card(m, q+d-s*w*k, q+d+s*w*k, -d, cells[i % len(cells)], bow=.03*k, col=c, N=o*k*.6+UP*.5)
+def bunch(m, h=.44, seed=0, which=0):
+    """Herbs tied by the stalk, heads down, from the shared sheet of what hangs (sheets/hung.py): 0 leaves, 1 flowers, 2 broad leaves, 3 seed heads. Its hook is at nought."""
+    from sheets import hung
+    craft.rope(m, [(0, 0, .06), (0, 0, -.02)], .006, S, sides=4, tail=False)
+    hung.bunch(m, HUNG, (0, 0, 0), h, seed, which=which, cards=4)
 
 
 def soft(m, at, a=0., w=.42, d=.38, h=.15, row="orange", seed=0):
@@ -415,7 +352,7 @@ def relief(m, c, z=1.75, h=.42, a0=0., a1=TAU, deep=.045, outside=False, seed=0,
         uv = np.array([[(p[0]*.12+.3+.02*j, .02+.06*(p[1]+.6)) for p in t] for j in range(4)])
         face_ = (c.dir(a) if outside else -c.dir(a))
         flip = np.cross(G[1, 6]-G[1, 5], G[2, 5]-G[1, 5]) @ face_ < 0
-        m.grid(CARVE, G, uv, np.array([.34, .70, 1.10, 1.18])[:, None, None]*np.ones(G.shape)*g.uniform(.85, 1.08), True, back=bool(flip))
+        m.grid(CARVE, G, uv, np.array([.62, .82, 1.04, 1.08])[:, None, None]*np.ones(G.shape)*g.uniform(.85, 1.08), True, back=bool(flip))
         F_ = rings[3][I]
         F_ = np.where((np.sum(np.cross(F_[:, 1]-F_[:, 0], F_[:, 2]-F_[:, 0])*face_, -1) < 0)[:, None, None], F_[:, ::-1], F_)
         loc = lambda X: np.stack([(X-c.at) @ c.side(a)*.45+.3, X[..., 2]*.45], -1)
@@ -447,29 +384,6 @@ def vault_ribs(m, c, turns, z0, r1, w=.30, t=.17, seed=0, stock=STONE):
             for q, y in ((0, -1), (1, 1)):                  # its two beds
                 X = E[q]
                 m.poly(stock, X if np.cross(X[1]-X[0], X[3]-X[0]) @ f*y > 0 else X[::-1], None, tone*.45)
-
-
-def arch_ring(m, line, o, wide=.42, deep=.34, seed=0, stock=STONE, col=1.):
-    """A ring of voussoirs along a line that stands, foot to foot: line: points of its inner edge; o: the way it looks. Each stone a wedge with its own face."""
-    g = np.random.default_rng(seed)
-    L, o = np.asarray(line, float), F.unit(np.asarray(o, float))
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
-    n = max(5, round(s[-1]/.40))
-    at = lambda q: np.array([np.interp(q, s, L[:, i]) for i in range(3)])
-    mid = L.mean(0)
-    for i in range(n):
-        a, b = at(s[-1]*(i+.012)/n), at(s[-1]*(i+.988)/n)
-        f = F.unit(b-a)
-        u = F.unit(np.cross(f, o))
-        u = u if u @ (mid-a) > 0 else -u                    # into the opening
-        d, k = deep*g.uniform(.90, 1.08), wide/2*g.uniform(.95, 1.04)
-        E = np.array([[p-o*k-u*.10, p-o*k+u*(d-.035), p-o*(k-.035)+u*d, p+o*(k-.035)+u*d, p+o*k+u*(d-.035), p+o*k-u*.10] for p in (a, b)])
-        t = g.uniform(.72, 1.06)*col
-        w = np.cross(E[0, 3]-E[0, 2], E[1, 2]-E[0, 2]) @ u < 0
-        q = np.array([0, deep, deep+.04, deep+wide, deep+wide+.04, 2*deep+wide])/2.
-        m.grid(stock, E, np.stack(np.broadcast_arrays((q+g.random())[None], (np.array([0, s[-1]/n])/2.+g.random())[:, None]), -1), np.array([.62, .95, 1.06, 1.06, .95, .62])[None, :, None]*t*np.ones(E.shape), False, back=bool(w))
-        for X, y in ((E[0], -1), (E[1], 1)):
-            m.poly(stock, X if np.cross(X[1]-X[0], X[3]-X[0]) @ f*y > 0 else X[::-1], None, t*.42)
 
 
 def kerb(m, line, r=(.11, .22), seed=0, col=(.74, .74, .68), moss=.4, rows=2):

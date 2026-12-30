@@ -1,17 +1,17 @@
 {
- "leave": "cypress trees",
+ "leave": "cypress trees; the timbered barrow door at the hill's far end: ours is behind the last plate, with two of the beast's ribs for posts, and no path runs along the hill",
  "study_sha": "e24856cf21e78a6508069ca1baf792a6a3e3c6271ca1e691b1e7541279ae2352",
  "renders": [
-  "mould-halls--among-the-plates.jpg",
-  "mould-halls--the-bone-hill.jpg"
+  "mould-halls--the-bone-hill.jpg",
+  "mould-halls--among-the-plates.jpg"
  ],
  "renders_sha": [
-  "97d0e5946e640b9f31c8b75bde87efb8dfc6a6dae2da41ea57cf352d0ac6da95",
-  "63e7725e3bf3c45e5a6a376093e52f3824c079e69e9e05a15066bd90f005145a"
+  "e8603b40b17f40c247b17ea275fc14a179ce9d6105f3d60efa605767d00798e3",
+  "535c531289401ea3631a6ecf226b9da4d67ce4f7504c096c2e26fc40e4398503"
  ],
  "whole": {
-  "says": "Study is far richer: ours has flat jagged plates, a smooth orange cut face, loose cone bones and no barrow entrance, with thin growth on the mound",
-  "score": 35
+  "says": "Study far richer: ours lacks the broken turf lip with hanging roots, the jointed backbone set in a dark hollow, the low plates running down the spine and dense cover on the mound; bare tan faces and an orange sheet cut show",
+  "score": 45
  },
  "squares": [
   {
@@ -20,22 +20,22 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: a free-standing bamboo and far trees are the game's own plants",
+   "says": "Not counted: a free-standing bamboo clump, the game's own plant",
    "score": null
   },
   {
    "square": "A2",
    "shows": "Tall weathered dorsal stone plates with cracks, strata and moss, before cypresses",
    "ours": [
-    7.5,
+    7,
     0,
     10,
     4.8
    ],
-   "render": 1,
-   "there": "two zigzag flat-faceted stone plates",
-   "says": "Study is richer: ours plates are thin flat cut-outs with sawtooth outlines and a speckle texture, no rounded mass, fissures, strata or mossed foot",
-   "score": 35
+   "render": 2,
+   "there": "close tall plates with stone print",
+   "says": "Study richer: plates are flat faceted cones with sharp polygon notches, little moss, strata or deep cracks",
+   "score": 75
   },
   {
    "square": "A3",
@@ -47,9 +47,9 @@
     4.4
    ],
    "render": 1,
-   "there": "row of faceted pointed plates",
-   "says": "Study is richer: ours are jagged flat triangles, fewer, with no cracks or rounded tips, and the row stops instead of running on as a long diminishing spine",
-   "score": 35
+   "there": "tall plate cluster on the mound with a few small stubs",
+   "says": "Study richer: no long diminishing row; a bunched clump of tall plates then tiny stubs, little moss at the feet",
+   "score": 65
   },
   {
    "square": "A4",
@@ -57,50 +57,50 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Ours shows no timber barrow entrance at the far end of the mound in either render",
-   "score": 0
+   "says": "Not counted: the far door is left out by design (ours is behind the last plate) and trees and haze are the game's",
+   "score": null
   },
   {
    "square": "B1",
    "shows": "A low stone plate in grass, and an islet with a mossy overhanging earth bank",
    "ours": [
+    1.3,
+    4,
     3.3,
-    6,
-    5,
-    7.6
+    5.7
    ],
-   "render": 1,
-   "there": "smooth round lumps on bare sandy slope",
-   "says": "Study is richer: our low stones are smooth potato lumps lying loose on bare slope, not a fissured mossed slab set in turf",
-   "score": 30
+   "render": 2,
+   "there": "far mound with printed bank and grass cards",
+   "says": "Study far richer: far bank is a smooth printed lump with no mossy overhang, soil lip or exposed roots, and no low plate at the near end",
+   "score": 35
   },
   {
    "square": "B2",
    "shows": "A run of low angular mossed stone plates seated in grass, ferns and cover plants among them",
    "ours": [
-    3.5,
+    3.4,
     3,
-    5,
-    4.4
+    5.4,
+    5
    ],
-   "render": 1,
-   "there": "small pointed plates on crest",
-   "says": "Study is richer: the low near-end plates seated in ferns and cover are missing; ours are thin flat spikes standing on a bare line",
+   "render": 2,
+   "there": "thin cone spikes behind square grass clumps",
+   "says": "Study far richer: no run of low angular mossed plates seated in grass and ferns; thin smooth cones poke from flat grass cards",
    "score": 30
   },
   {
    "square": "B3",
    "shows": "Broken turf overhang with hanging roots, a jointed backbone with processes in the dark hollow, long smooth curved ribs, ivy and grass",
    "ours": [
-    4.2,
-    4.5,
-    8.6,
-    8.8
+    2.7,
+    3.3,
+    7.6,
+    7.6
    ],
-   "render": 1,
-   "there": "pointed bone cones, faceted skull-like blocks and ribs lying on the slope",
-   "says": "Study far richer: our vertebrae are loose cones and faceted blocks with no jointed backbone shape, lying on an orange slab; no hollow, hanging roots or turf overhang, ribs are short and pale tubes",
-   "score": 25
+   "render": 2,
+   "there": "vertebrae and curved ribs lying on an orange folded sheet with grass patches",
+   "says": "Study far richer: no torn turf overhang, roots or dark hollow; bones lie on top of a flat orange sheet, straight peg struts stick out, ribs end loose in air, grass cards hang with square edges",
+   "score": 35
   },
   {
    "square": "B4",
@@ -108,50 +108,50 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Ours has no entrance, posts, lintel or path to it",
-   "score": 0
+   "says": "Not counted: the timber entrance is not ours by design, no path by design, water and trees are the game's",
+   "score": null
   },
   {
    "square": "C1",
    "shows": "A weathered stone set deep in long grass with a fern",
    "ours": [
-    2,
-    9,
-    5.5,
+    1.8,
+    7.8,
+    4.8,
     10
    ],
-   "render": 1,
-   "there": "rocks on a mud patch",
-   "says": "Study is richer: our rocks are smooth lumps on a flat speckled mud patch with sparse grass tufts, no seating or moss",
-   "score": 40
+   "render": 2,
+   "there": "loose grey rocks on a flat brown patch among grass tufts",
+   "says": "Study richer: stones sit on a flat hard-edged brown patch, not bedded in deep grass and fern",
+   "score": 50
   },
   {
    "square": "C2",
    "shows": "A mossy bank foot with ferns, ivy and exposed roots over stones",
    "ours": [
-    5,
+    5.5,
     7,
-    8.5,
+    9,
     10
    ],
-   "render": 1,
-   "there": "flat orange bank with bones and grass cards",
-   "says": "Study far richer: our cut bank is a smooth orange sheet with hard edges; no ferns, ivy, moss, stones or roots",
-   "score": 15
+   "render": 2,
+   "there": "sparse grass on a flat earth slope beside the orange cut",
+   "says": "Study far richer: bank foot is a flat bare slope, no ivy, moss, stones or exposed roots",
+   "score": 30
   },
   {
    "square": "C3",
    "shows": "The end of the backbone with roots wrapped over it, ground plants and grass",
    "ours": [
-    5.2,
-    6.4,
-    7,
-    8.8
+    3.6,
+    6,
+    7.2,
+    9.2
    ],
-   "render": 1,
-   "there": "faceted bone ends on the orange slab",
-   "says": "Study is richer: no roots wrapping the bone, no rounded processes or pits, no ground plants at its foot; blocks are plainly faceted",
-   "score": 30
+   "render": 2,
+   "there": "end of the backbone on the orange sheet",
+   "says": "Study far richer: no roots wrapped over the bone and no ground plants at its foot; bare smooth clay around and striped wood-like bone",
+   "score": 35
   },
   {
    "square": "C4",
@@ -159,9 +159,9 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: water edge and grass, ground plants",
+   "says": "Not counted: grass and water edge only",
    "score": null
   }
  ],
- "whole_sha": "954f23a373c43654bfa70f830abed0efc9521d16fab2d7624fd4e51eb84d0649"
+ "whole_sha": "90e108a7c4ef1abea2b4aa50fd01869def5d3d2221246a9f7d6044f10e7efd30"
 }

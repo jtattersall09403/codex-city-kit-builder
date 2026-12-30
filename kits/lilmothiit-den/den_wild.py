@@ -6,10 +6,11 @@ import numpy as np
 import den_fit as K
 import den_form as F
 from den_stock import BONE, EARTH, LEAF, R, ROCK, SCREE, SHELL, W, craft
-from lite import beasts, cliff
+from lite import beasts, cliff, hand
+from lite.hand import smooth
 
 B = craft.Stock(BONE, dict(all=(0., 1.)), 2., "bone")
-BLACK, OLD = (.105, .125, .165), (1.12, 1.06, .94)
+BLACK, OLD = (.105, .125, .165), (.86, .81, .73)
 PLATES = dict(low=2.0, mid=3.4, high=5.0)
 BAMBOO = dict(young=6., grown=10., old=14.)
 
@@ -25,33 +26,6 @@ def lip(m, at, r=.75, h=.55, seed=0, mat=SHELL):
     m.grid(mat, G, np.stack(np.broadcast_arrays(np.linspace(0, 3, 19)[None], np.array([0, .2, .4, .5, .6, .85, 1.1])[:, None]), -1), np.array([p[2] for p in prof])[:, None]*np.ones(19), True)
 
 
-def vertebra(m, c, o, s, k=1., step=.8, seed=0, down=(0, 0, -1.)):
-    """One joint of a great spine seen from under: a waisted body, a broad saddle that hangs below it with a keel and two hollows, and on each side a stout horn that ends in the cup a rib turns in. Returns the two cups."""
-    g = np.random.default_rng(seed)
-    c, o, s, d = (np.asarray(v, float) for v in (c, o, s, down))
-    craft.turned(m, c-o*step*.40, o, [(0, .10*k), (.015, .20*k), (.05, .255*k), (.10, .245*k), (.17, .19*k), (step*.45, .155*k), (step*.60, .180*k), (step*.70, .235*k), (step*.77, .255*k), (step*.80, .22*k), (step*.81, .12*k)], B, "all", 12, OLD)
-    U, V = np.linspace(-1, 1, 15), np.linspace(-1, 1, 8)
-    half = lambda u: step*(.50-.30*abs(u)**.8+.16*abs(u)**3)*k
-    dip = lambda u, v: (.235-.17*abs(u)**1.4+.085*math.exp(-(u/.10)**2)*(1-.5*v*v)-.055*math.exp(-((abs(u)-.40)/.14)**2-(v/.55)**2)+.035*math.exp(-((abs(u)-.86)/.12)**2)-.05*v**4)*k
-    G = np.array([[c+s*u*.50*k+o*(v*half(u)+.06*abs(u)*k)+d*dip(u, v) for u in U] for v in V])
-    G += F.noise3(G, seed+3, .22, 2)[..., None]*d*.014
-    way = np.cross(G[3, 7]-G[3, 6], G[4, 6]-G[3, 6]) @ d
-    C = np.array([[.62+.50*min(1, dip(u, v)/.26)-.22*(abs(v) > .9) for u in U] for v in V])[..., None]*np.array(OLD)
-    m.grid(B.mat, G, np.stack(np.broadcast_arrays(U[None]*.30+.37*seed % 1, V[:, None]*.20+.21*seed % 1), -1), C, True, back=bool(way < 0))
-    E = np.array([[p-d*z for p in np.r_[G[0], G[1:, -1], G[-1, ::-1][1:], G[::-1, 0][1:]]] for z in (0, .09)])      # its broken rim has a thickness
-    out_ = E[0, 3]-c
-    w_ = np.cross(E[0, 3]-E[0, 2], E[1, 2]-E[0, 2]) @ (out_-d*(out_ @ d))
-    m.grid(B.mat, E, np.stack(np.broadcast_arrays(np.linspace(0, 1.4, E.shape[1])[None], np.array([0, .05])[:, None]), -1), np.array([.75, .4])[:, None, None]*np.array(OLD)*np.ones(E.shape), True, back=bool(w_ < 0))
-    cups = []
-    for q in (-1, 1):
-        e = c+s*q*.60*k+d*.055*k
-        beasts.bone(m, [c+s*q*.14*k+d*.05, c+s*q*.36*k+d*.02-o*.03, e], np.array([.105, .078, .085])*k, B, "all", 8, .85, (None, 1.55), OLD, seed*3+q+1)
-        cups.append(e)
-        for z in (-1, 1):                                   # and two small ones, fore and aft, where the next joint bears
-            F.limb(m, [c+s*q*.17*k+o*z*step*.24+d*.12, c+s*q*.25*k+o*z*step*.40+d*.15, c+s*q*.22*k+o*z*step*.53+d*.12], [.055*k, .056*k, .020*k], B, "all", 6, np.array(OLD)*.88, tip=False)
-    return cups
-
-
 def backbone(m, run, t0=.04, t1=.96, step=.82, seed=0, ribs=True):
     """The roof of a passage made of a giant's backbone: a run of vertebrae down its crown, and a pair of ribs a joint, each with its head in a cup, that sweep out along the walls and come in again to a point in the earth."""
     g = np.random.default_rng(seed)
@@ -61,7 +35,7 @@ def backbone(m, run, t0=.04, t1=.96, step=.82, seed=0, ribs=True):
         o, s = K.out(a), K.side(a)
         c = p+[0, 0, h-.06]
         k = g.uniform(.92, 1.08)
-        cups = vertebra(m, c, o, s, k, step, seed*40+i)
+        cups = hand.vertebra(m, c, o, s, B, k, step, seed*40+i)
         if not ribs:
             continue
         for q, e in zip((-1, 1), cups):
@@ -73,14 +47,15 @@ def backbone(m, run, t0=.04, t1=.96, step=.82, seed=0, ribs=True):
                 lean = .13*max(0, 1-z/1.15)**1.6             # under the hip it comes in again
                 P.append(p+s*q*(abs(x)-lean)+[0, 0, z]+o*(.10*math.sin((h-z)*1.3)))
             P.append(P[-1]+s*-q*.02-[0, 0, .34])
+            P = smooth(P, 2)
             broken = g.random() < .15
             if broken:
                 P = P[:max(4, len(P)-int(g.integers(4, 7)))]
             u = np.linspace(0, 1, len(P))
-            beasts.bone(m, P, np.interp(u, [0, .12, .45, .8, 1.], [.070, .080, .098, .078, .040 if not broken else .07])*g.uniform(.92, 1.12), B, "all", 9, .80, (1.65, None), np.array(OLD)*g.uniform(.85, 1.05), i*7+q+1, (0, 0, 1), .26)
+            beasts.bone(m, P, np.interp(u, [0, .12, .45, .8, 1.], [.072, .082, .100, .086, .062 if not broken else .07])*g.uniform(.92, 1.12), B, "all", 9, .80, (1.65, None), np.array(OLD)*g.uniform(.85, 1.05), i*7+q+1, (0, 0, 1), .15)
 
 
-def banks(m, r, wide=.40, high=.42, seed=0, col=(.70, .60, .52)):
+def banks(m, r, wide=.46, high=.50, seed=0, col=(1.0, .95, .90)):
     """Earth that has come down along both feet of a passage's walls and been pushed back by feet: heaped, slumped, running out to the floor."""
     I = np.arange(0, r.n+1)
     for k in (-1, 1):
@@ -157,7 +132,7 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=
     G = np.array([[f(x, y) for x in X] for y in Y])
     G += (F.noise3(G, seed, .8, 4)*.17)[..., None]*o+(F.noise3(G, seed+5, .3, 2)*.05)[..., None]*up
     k = np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0]) @ o
-    soil = np.array([.50, .50, .50])
+    soil = np.array([.92, .88, .84])
     C = np.interp(np.abs(X), [0, .8, 1.], [1., .95, .7])[None, :, None]*np.interp(Y, [0, .5, .85, 1.], [1.05, .95, .62, .34])[:, None, None]*soil*(1+.22*F.noise3(G, seed+8, .5, 3))[..., None]
     m.grid(EARTH, G, np.stack(np.broadcast_arrays(X[None]*long/5, Y[:, None]*high/2), -1), C, True, back=bool(k < 0))
     # the torn lip: a mat of turf as thick as a forearm, its under side all roots
@@ -172,7 +147,7 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=
     L = np.array(L)
     L[:, 1:] += F.noise3(L[:, 1:], seed+4, .35, 2)[..., None]*.05
     f_ = np.cross(L[5, 2]-L[5, 1], L[6, 1]-L[5, 1]) @ (up+o*.3) < 0
-    m.grid(EARTH, L, np.stack(np.broadcast_arrays(E[:, None]*long/4, np.array([0, .2, .32, .36, .42, .55])[None]), -1), np.array([[.40, .52, .22], [.42, .55, .24], [.44, .52, .26], [.42, .42, .36], [.30, .29, .27], [.15, .15, .14]])[None]*np.ones(L.shape), True, back=bool(f_))
+    m.grid(EARTH, L, np.stack(np.broadcast_arrays(E[:, None]*long/4, np.array([0, .2, .32, .36, .42, .55])[None]), -1), np.array([[.40, .52, .22], [.42, .55, .24], [.44, .52, .26], [.62, .58, .48], [.46, .43, .40], [.22, .21, .20]])[None]*np.ones(L.shape), True, back=bool(f_))
     sward(m, [L[i, j]*(1-q)+L[i, j+1]*q+s*g.normal(0, .06) for i in range(27) for j in (0, 1) for q in (.2, .7)], seed+60, "mixed", (.14, .42))
     sward(m, [L[i, 2]+s*g.normal(0, .08)-up*.03 for i in range(27)], seed+61, "grass", (.2, .5))
     n = max(4, round(long*1.1))
@@ -193,7 +168,7 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=
             d = F.unit(o*.75+up*.65+s*g.normal(0, .05))
             d = F.unit(d-ax*(d @ ax))
             q = F.unit(np.cross(ax, d))
-            vertebra(m, c+d*.10*big, ax, q, .72*big*g.uniform(.94, 1.05), st, seed*50+i, d)
+            hand.vertebra(m, c+d*.10*big, ax, q, B, .72*big*g.uniform(.94, 1.05), st, seed*50+i, d)
             beasts.bone(m, [c+d*.20*big, c+d*.52*big-ax*.05, c+d*.78*big-ax*.16*big], np.array([.085, .060, .040])*big, B, "all", 8, .45, (1.2, 1.5), np.array(OLD)*g.uniform(.9, 1.05), i+seed)      # the blade that stood up from its back
         for i in range(8):                                  # threads of root over the bones
             x = g.uniform(-.7, .7)
@@ -240,7 +215,7 @@ def shell_cliff(m, top, line, high=3.3, seed=0, lift=None, sea=(0, -1), ends=(1.
             else:
                 if len(run) > 2:
                     R__ = np.array(run)
-                    F.limb(m, R__, w_*(1+.4*np.sin(np.arange(len(run))*2.1+j)), CLAY[EARTH], "all", 6, (.22, .27, .33), tip=False)
+                    F.limb(m, R__, w_*(1+.4*np.sin(np.arange(len(run))*2.1+j)), CLAY[EARTH], "all", 6, (.56, .52, .48), tip=False)
                 run = []
     nn = np.cross(A[5, 1:]-A[5, :-1], A[6, :-1]-A[5, :-1]).sum(0) @ e
     m.grid(SCREE, A[:4], np.stack(np.broadcast_arrays(s[None]/2, up[:4, None]/2), -1), np.array([1.1, 1.12, 1.05, .90])[:, None, None]*np.ones(A[:4].shape), True, back=bool(nn < 0))
@@ -250,7 +225,7 @@ def shell_cliff(m, top, line, high=3.3, seed=0, lift=None, sea=(0, -1), ends=(1.
     U = np.insert(U, 1, B_[0]+e*.10-[0, 0, .06], 0)       # it stands out over the shell, as thick as a man's arm is long
     U[2] = B_[0]+e*.12-[0, 0, .26]
     U[1:4] += F.noise3(U[1:4], seed+6, .6, 2)[..., None]*(e*.12+np.array([0, 0, .07]))
-    m.grid(EARTH, U, np.stack(np.broadcast_arrays(s[None]/4, np.array([0, .05, .12, .22, .33])[:, None]), -1), np.array([.95, .85, .66, .46, .36])[:, None, None]*np.array([.40, .46, .50])*np.ones(U.shape), True, back=bool(np.cross(U[0, 1]-U[0, 0], U[1, 0]-U[0, 0]) @ e < 0))
+    m.grid(EARTH, U, np.stack(np.broadcast_arrays(s[None]/4, np.array([0, .05, .12, .22, .33])[:, None]), -1), np.array([.95, .85, .66, .46, .36])[:, None, None]*np.array([.86, .80, .74])*np.ones(U.shape), True, back=bool(np.cross(U[0, 1]-U[0, 0], U[1, 0]-U[0, 0]) @ e < 0))
     for x0, half, back in notch:
         on = np.abs(r.P[:, 0]-x0) < half
         for i in range(4, len(turf)):
@@ -270,7 +245,7 @@ def shell_cliff(m, top, line, high=3.3, seed=0, lift=None, sea=(0, -1), ends=(1.
     for i in range(0, n-1):                                 # what hangs over the edge
         a, b = B_[0, i]+e*.05+[0, 0, .10], B_[0, i+1]+e*.05+[0, 0, .10]
         cliff.card(top, a, b, np.array([0, 0, -g.uniform(.35, .95)])+e*.10, row="fringe", slide=i*.55, bow=.10, col=(1.35, 1.2, .8), N=e+[0, 0, .7])
-        if g.random() < .42:                                # and its roots, out of the soil under it
+        if g.random() < .30:                                # and its roots, out of the soil under it
             R_.root_mass(top, (B_[0, i]*.4+A[-1, i]*.6)+e*.04-[0, 0, .16], e*.8-np.array([0, 0, .5]), g.uniform(.5, 1.05), seed*30+i, 3, 8)
         if g.random() < .22:
             w = K.side(math.atan2(e[1], e[0]))*.5

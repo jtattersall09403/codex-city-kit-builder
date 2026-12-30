@@ -2,14 +2,16 @@
  "leave": "the watch hut on its tower",
  "study_sha": "7c76e1837cfbc9b9a821ae70ee22c92f0b0ba5455a676ebee7e09238fe8b420e",
  "renders": [
-  "lake-tavern--from-the-landing.jpg"
+  "lake-tavern--from-the-landing.jpg",
+  "lake-tavern--from-a-boat.jpg"
  ],
  "renders_sha": [
-  "8a3e9a87ececcd54ce49370dd1dce5884159b2de51efdda518e76cfc2001861f"
+  "cddb7e240cc519a48d118055160383f2fb4a9bf2d915ad09db956d9e31e164dc",
+  "93af0d296aaae6cf60ee0116d2d47c959b61507db49fe9db020a81dd7b7c96f0"
  ],
  "whole": {
-  "says": "house is well made; study richer in roof depth and battens, chimney, lived-in balcony and hung goods, braces, dome door and neighbouring stilt houses",
-  "score": 65
+  "says": "A tall lit stilt house of equal ambition over a carved stone base. Short in roof relief and raggedness, nets, the drowned door, and weight and wear in the timbers.",
+  "score": 82
  },
  "squares": [
   {
@@ -18,35 +20,35 @@
    "ours": [
     1.2,
     3.8,
-    2.7,
-    5.5
+    2.8,
+    6
    ],
    "render": 1,
-   "there": "annex roof with flat colour patches, open railed end",
-   "says": "study richer: ragged hide patches with sewn edges and depth over a braced plank lean-to; ours smooth flat rectangles",
-   "score": 60
+   "there": "a small patched barrel-roofed lean-to on posts with braces",
+   "says": "Framed and ribbed, but the skin is a flat painted sheet with a clean edge; no hanging hide flaps or plank walling.",
+   "score": 78
   },
   {
    "square": "A2",
    "shows": "patched hide roof held by pole battens, stovepipe with smoke, candle window, lattice windows, wicker panels",
    "ours": [
-    2.6,
+    3,
     0,
     7,
-    3.6
+    4.2
    ],
    "render": 1,
-   "there": "long curved roof with flat patch texture, awning, lantern; no chimney",
-   "says": "study richer: overlapping frayed hides lashed with raised pole battens, stovepipe with smoke; ours smooth skin, no battens, no chimney",
-   "score": 55
+   "there": "long patched barrel roof with ribs, awning, hung gourds, lantern, lattice window",
+   "says": "Roof patches are painted on one smooth shell, with no thickness, ragged lap or sag; no stovepipe; wall weave reads as flat grid texture.",
+   "score": 72
   },
   {
    "square": "A3",
    "shows": "watch hut on its tower, thatched",
    "ours": null,
    "render": 1,
-   "there": "watch hut",
-   "says": "not counted: left out by the builder's note",
+   "there": "nothing",
+   "says": "Watch hut is left out: not counted.",
    "score": null
   },
   {
@@ -54,8 +56,8 @@
    "shows": "tree and sky",
    "ours": null,
    "render": 1,
-   "there": "tree",
-   "says": "not counted: free tree and sky",
+   "there": "nothing",
+   "says": "Free-standing tree and sky: not counted.",
    "score": null
   },
   {
@@ -63,113 +65,113 @@
    "shows": "braced house posts, stair, lantern post, railed boardwalk",
    "ours": [
     1.3,
-    5,
-    3.6,
-    8.2
+    4.8,
+    4.4,
+    9
    ],
    "render": 1,
-   "there": "posts, stair, screen mats, ladder",
-   "says": "study richer in stout bark posts and knee braces; ours thin posts, few braces",
-   "score": 70
+   "there": "open stair with rails, piles, stone base, boat",
+   "says": "Stair and piles are full; posts are thin, even and clean, with few heavy braces and no joints or rope lashings.",
+   "score": 82
   },
   {
    "square": "B2",
    "shows": "plank house wall with braces, hung nets and basket, mossy stone dome with arched door",
    "ours": [
-    3.3,
-    4.8,
-    7.2,
-    8
+    4.2,
+    4.4,
+    7.6,
+    8.6
    ],
    "render": 1,
-   "there": "tapered carved stone drum under posts, plain mat panel above",
-   "says": "study richer: whole dome with arched door, plank wall with braces, hung nets and baskets above; ours no door in view, bare mat panel, nothing hung under the floor",
-   "score": 60
+   "there": "carved ringed stone base under the floor, piles, hung nets",
+   "says": "Carving and courses good; no door in the dome, nets are bare line lattices, no hung baskets, the upper drum is flat grid matting.",
+   "score": 70
   },
   {
    "square": "B3",
    "shows": "laden balcony with laundry, fish, ropes, nets, stair, canoes, lantern post",
    "ours": [
-    6.4,
-    3.4,
-    8.2,
-    7
+    2,
+    2.6,
+    5.2,
+    6.6
    ],
    "render": 1,
-   "there": "house end with one window and a single strung net on thin posts",
-   "says": "study far richer: laden balcony with laundry, fish, ropes, barrels, nets; ours bare end wall",
-   "score": 30
+   "there": "balcony with hung fish and cloth, floats, rings, lattice window, stair",
+   "says": "Well hung; nets are straight thin lines and nothing is stacked or heaped on the deck.",
+   "score": 85
   },
   {
    "square": "B4",
    "shows": "far stilt house with lantern and long pile walkway",
    "ours": [
-    8.3,
-    5,
+    7.8,
+    3.2,
     10,
-    7.2
+    7.4
    ],
-   "render": 1,
-   "there": "a lone lantern post, a hut sliver at the edge",
-   "says": "study has a far stilt house and pile walkway; ours none",
-   "score": 15
+   "render": 2,
+   "there": "a far barrel-roofed house with lit windows and lamp on piles",
+   "says": "Far house is plainer: a blank dark box with no porch, stair or walkway detail of its own.",
+   "score": 72
   },
   {
    "square": "C1",
    "shows": "boardwalk piles and reed clumps at the water",
    "ours": [
-    0,
-    6.6,
-    2.8,
-    9
+    6.4,
+    5.8,
+    9,
+    8
    ],
    "render": 1,
-   "there": "basket, stool, canoe, stair over water",
-   "says": "as built and rich; walkway piles not the same but equal work",
-   "score": 95
+   "there": "bare piles, stone base edge, lily pads, far bank",
+   "says": "No reed clumps about the piles; piles are smooth rods with no tide stain or growth.",
+   "score": 75
   },
   {
    "square": "C2",
    "shows": "dome's carved band, submerged arched door with ring, lilies, reeds",
    "ours": [
-    4,
-    6.5,
-    7,
-    9.3
+    3,
+    6.8,
+    7.6,
+    10
    ],
    "render": 1,
-   "there": "carved bands, coursed stone, grass, lilies",
-   "says": "bands and stone rich; no arched door in view",
-   "score": 70
+   "there": "stone base with two carved bands, grass, lilies",
+   "says": "Bands are as rich; no half-drowned arched door with its ring, the focus of the study square.",
+   "score": 72
   },
   {
    "square": "C3",
    "shows": "plank jetty with stout mooring posts, canoes",
    "ours": [
     0,
-    7.6,
-    2.8,
+    7,
+    3,
     10
    ],
    "render": 1,
-   "there": "plank deck with barrels, stool, bottle",
-   "says": "study richer: separate weathered planks with gaps and stout mooring posts; ours flat flush planks, no posts",
-   "score": 75
+   "there": "jetty with basket, stool, bottle, kegs and canoe",
+   "says": "Fuller than the study; planks tight and even, no stout mooring posts.",
+   "score": 88
   },
   {
    "square": "C4",
    "shows": "jetty edge with mooring posts, reed bank",
    "ours": [
-    6.8,
+    7,
     6.8,
     10,
     10
    ],
    "render": 1,
-   "there": "long railed boardwalk with rope rail",
-   "says": "as rich as the study's jetty edge",
-   "score": 95
+   "there": "plank walkway with rope rail",
+   "says": "Planks and rail made; posts thin, no heavy weathered mooring posts with split heads, edge very straight.",
+   "score": 82
   }
  ],
- "whole_sha": "63f55f7d3b1e8b10c85dc1d22874cf7ad3607790fd5a17d40ed96fd5f896ac48"
+ "whole_sha": "df87e8281119061f2b8b0a3d6d1ddb63f75ecb313b283cf383ba1743b97ebb7c"
 }

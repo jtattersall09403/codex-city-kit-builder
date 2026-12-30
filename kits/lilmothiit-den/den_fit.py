@@ -291,6 +291,8 @@ def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0., c
     """climb: how far it rises for each metre round the wall, for a band beside a ramp. A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops. which: a word of MURALS or a box of the sheet."""
     b = MURALS[which] if isinstance(which, str) else which
     a = a % TAU
+    if which not in ("run",) and isinstance(which, str) and not which.startswith("hand"):
+        c.__dict__.setdefault("kept", []).append((a, z, w, h))
     nu, nv = max(3, round(w/.35)), max(3, round(h/.35))
     v0 = float(np.interp(z, c.z_, c.v_))
     u = c.R*a+np.linspace(-w/2, w/2, nu+1)*c.R/max(c.rz(z+h/2), .5)
@@ -464,6 +466,8 @@ def roots(m, c, n=7, seed=0, long=(.6, 1.6), spread=.75):
     R_.roots_of(R_.more(m), c, max(4, round(n*.62)), seed, .80+.07*min(c.R, 5))
     for _ in range(max(3, n//2)):
         a, v = g.uniform(0, TAU), L*(1-g.uniform(.12, .42))
+        if any(abs(math.remainder(a-k, TAU))*c.R < w_/2+.5 for k, _, w_, _ in getattr(c, "kept", ())):
+            continue
         r, k, ln = g.uniform(.030, .062), g.uniform(.75, 1.05), g.uniform(*long)*1.25
         P = crawl(a*c.R, v, ln, r, k, 0)
         for q in range(2):                                  # and forks off it

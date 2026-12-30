@@ -68,6 +68,12 @@ def main(argv=()):
         for k, m in r.pieces.items():
             P.setdefault(k, m)
         big.update(r.big)
+    from lite import shade                                  # corner shade into the vertices: each room by itself, then what stands outside
+    (rec.DRAFT/"shade").mkdir(exist_ok=True)
+    dark = (D.PANE, D.SHINE)
+    for r in R.values():
+        shade.place(r.pieces, [(k, np.array([x, y, z]), a, 1., k) for k, x, y, a, z in r.placed if k in r.pieces], low=.30, skip=dark, reach=1.7, store=rec.DRAFT/"shade"/f"{r.name}.pkl")
+    shade.place(s.pieces, [(k, np.array([x, y, z]), a, 1., k) for k, x, y, a, z in s.placed if k in s.pieces], low=.42, skip=dark, reach=2.0, store=rec.DRAFT/"shade"/"outside.pkl")
     import backs
     P.update(backs.cured(s, list(R.values()), build.have([a for a in argv if not a.startswith("-")])))
     for f in ("Data/meshes", "Data/LOD"):                   # our own last export, ignored by git

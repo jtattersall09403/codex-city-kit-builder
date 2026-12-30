@@ -6,12 +6,12 @@
   "kite-hall--at-the-door.jpg"
  ],
  "renders_sha": [
-  "92654e432e6fa397efa0aae7cb01caa2a4ea4c42aaa13eec37b2a5586635598b",
-  "068bd0306f90b1c0436191465cb97ff496c6cc8c543991f1b49e2a15e337f8f5"
+  "c182c8acc8b19cba9f799d079d2d03ed3f7ebf4b4ccb68d13cb45a3d72d2bf60",
+  "b8a7194c9bd1889d28342ded71ef53708d32304c3947578edfb2127acf894554"
  ],
  "whole": {
-  "says": "The mound, rods, arch, fence and wall are all there; the fence, porch shell and roof are flatter and cleaner, with no growth on the built work.",
-  "score": 72
+  "says": "Mound, rods, arch, fence and walls are all there; porch roof, path and bank junctions are flatter and cleaner, with no growth on the built work.",
+  "score": 78
  },
  "squares": [
   {
@@ -24,7 +24,7 @@
     5
    ],
    "render": 1,
-   "there": "a free-standing tree and a tag-line post",
+   "there": "free-standing tree and a tag-line post",
    "says": "Free-standing tree and air: not counted.",
    "score": null
   },
@@ -38,8 +38,8 @@
     4.5
    ],
    "render": 1,
-   "there": "bent rods with lines and pennants rising behind the roof",
-   "says": "The rods have no clay sockets at their feet (none seen), and the pennants are flat untorn ribbons.",
+   "there": "bent rods with lines and pennants behind the roof",
+   "says": "Bent rods lack clay sockets at their feet, and the pennants are flat untorn ribbons.",
    "score": 75
   },
   {
@@ -52,8 +52,8 @@
     4.5
    ],
    "render": 1,
-   "there": "more rods, lines, pennants",
-   "says": "No clay sockets; pennants are identical flat wavy strips.",
+   "there": "bent rods, lines and pennants",
+   "says": "Rods lack clay sockets; pennants are identical flat wavy strips.",
    "score": 75
   },
   {
@@ -61,8 +61,8 @@
    "shows": "moss-hung tree; one rod edge",
    "ours": null,
    "render": 1,
-   "there": "nothing paired",
-   "says": "A moss-hung free-standing tree: not counted.",
+   "there": "",
+   "says": "Tree and palm; only a sliver of rod: not counted.",
    "score": null
   },
   {
@@ -75,9 +75,9 @@
     7.8
    ],
    "render": 1,
-   "there": "stepped wattle fence, two posts with claw bundles, tag line",
-   "says": "The fence is flat ribbon slats in stepped blocks, not round withies; the tags are few and tiny.",
-   "score": 65
+   "there": "woven withy fence, two carved posts with a tag line",
+   "says": "Tag line lacks long cloth tags and hung goods (only a few tiny scraps); the fence is as rich.",
+   "score": 80
   },
   {
    "square": "B2",
@@ -89,9 +89,9 @@
     8
    ],
    "render": 1,
-   "there": "fence, leaf-plate porch roof, beam, posts, cloth, door",
-   "says": "The porch roof is flat jagged plates over a faceted clay shell, thinner than the study's small layered leaves.",
-   "score": 70
+   "there": "fence, stone bank, leaf roof and lintel",
+   "says": "Door leaf roof lacks dense small overlapping leaves: large flat plates, patchy over the clay, and the tag line is sparse.",
+   "score": 75
   },
   {
    "square": "B3",
@@ -103,8 +103,8 @@
     8.5
    ],
    "render": 1,
-   "there": "porch roof, curled beam, clawed posts, plank door",
-   "says": "Posts and beam are good; the porch shell is bare faceted tan with no ivy or stonework where it meets the wall.",
+   "there": "leaf roof, carved arch, cloth and plank door",
+   "says": "Porch leaf roof is thin flat plates with no thick rounded eave, and no ivy or stonework joins the porch to the bank.",
    "score": 70
   },
   {
@@ -117,9 +117,9 @@
     8
    ],
    "render": 1,
-   "there": "fence, two posts, tag line",
-   "says": "Ribbon fence; the hanging goods are small leaves and rings, with no long tags or gourds.",
-   "score": 65
+   "there": "fence, posts and tag line with rings and leaves",
+   "says": "Tag line lacks long cloth tags and gourds: tiny leaves and rings.",
+   "score": 75
   },
   {
    "square": "C1",
@@ -131,9 +131,9 @@
     10
    ],
    "render": 1,
-   "there": "a stacked stone wall under the flat fence",
-   "says": "The stones are good but alike and rounded like sacks; no ferns or ivy grow out of the wall.",
-   "score": 80
+   "there": "stacked mossy stones below the withy fence",
+   "says": "Stone bank is near-identical rounded lumps with no ferns or leaf growth in the joints.",
+   "score": 75
   },
   {
    "square": "C2",
@@ -145,9 +145,9 @@
     10
    ],
    "render": 1,
-   "there": "stone wall, grass tufts, door corner",
-   "says": "No ivy or growth on the wall or bank; the earth at the porch is a smooth hard-edged slab.",
-   "score": 70
+   "there": "stone bank end beside the door post",
+   "says": "Bank end lacks ivy and the raw earth face with roots: a smooth clay shell meets the stones.",
+   "score": 65
   },
   {
    "square": "C3",
@@ -159,9 +159,9 @@
     10
    ],
    "render": 1,
-   "there": "a painted earth path",
-   "says": "The path is bare ground: not counted.",
-   "score": null
+   "there": "flat mud path decal with grass cards",
+   "says": "Path lacks its set flagstones: a flat smooth printed strip with hard edges.",
+   "score": 55
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     10
    ],
    "render": 1,
-   "there": "stone wall with a smooth clay strip and flat fence above",
-   "says": "A smooth tan ribbon of clay with a crack runs between wall and fence; no growth on either.",
-   "score": 65
+   "there": "stone bank, bare clay strip and woven fence",
+   "says": "A smooth bare clay ribbon runs between stones and fence, with no growth over it.",
+   "score": 70
   }
  ],
- "whole_sha": "52b25e8efc37258d5d6ab0dd97002cbf8f918def1eb0b6aaab7f44a5265c95a6"
+ "whole_sha": "7c1d430a18f6c5cfd5cd194188f7e006361a58c49d73fa2f080898c800c6c4e6"
 }

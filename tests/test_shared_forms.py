@@ -98,3 +98,11 @@ def test_fieldstone_lies_wider_than_it_is_high():
         who = masonry._slabs(3, 30, 256, 0., flat, 2)[0]
         return np.mean([np.ptp(x)/np.ptp(y) for y, x in (np.nonzero(who == k) for k in range(30)) if len(x) and max(np.ptp(x), np.ptp(y)) < 200])
     assert long(2.) > 1.5*long(1.)
+
+
+def test_the_soil_sheets_are_whole_and_dark_where_they_should_be():
+    from sheets import soil
+    C, H, s, metres, _ = soil.dug(n=1024)
+    assert C.shape == (1024, 1024, 3) and np.isfinite(C).all() and .03 < C.mean() < .2 and H.std() > .002 and metres == 4.
+    C, H, s, metres, _, g = soil.mould(n=1024)
+    assert .05 < (g.max(-1) > .02).mean() < .6 and g.max() <= 1

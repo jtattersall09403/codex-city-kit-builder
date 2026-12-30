@@ -5,11 +5,11 @@
   "mould-halls--under-the-backbone.jpg"
  ],
  "renders_sha": [
-  "2cd2966000be09a96d6729a5547868752cb14a55bf4b1b8fe4d6ffb28262962b"
+  "81854de5f09159c5f31cc78411b510537ad77ae1a88271311d06ee43b4b3b1b8"
  ],
  "whole": {
-  "says": "Study is far richer: ours is a clean regular corridor of repeated pole ribs on smooth wall and floor, without niches, nest, roots or floor litter",
-  "score": 40
+  "says": "Study far richer: ribs are stiff pale sticks with blunt or hanging feet, the spine is mirrored faceted slabs, earth is smooth tan with scratch prints, no jar niches or lamp niches and a thinly littered floor",
+  "score": 45
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     4.4
    ],
    "render": 1,
-   "there": "faceted ribs, string with leaf flags",
-   "says": "Study is richer: ribs read as wrapped wood poles with no bone form, no lashing, roots, teeth or paper tags; string of small leaves only",
+   "there": "rib tops, printed scratch wall, a bunch of flat dark sticks",
+   "says": "Study richer: no rope lashing, tags or teeth on the rib, roots are flat straight slats, wall has no crumbs or cracks",
    "score": 45
   },
   {
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs and faceted spine blocks",
-   "says": "Study is richer: ribs do not joint into knobbed vertebrae, spine is faceted blocks, no hanging roots",
-   "score": 40
+   "there": "ribs meeting a mirrored slab spine",
+   "says": "Study richer: spine is mirrored chevron slabs with stretched streaks, not knobbed vertebrae with sockets; no roots",
+   "score": 35
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.3
    ],
    "render": 1,
-   "there": "stacked spine blocks with spikes",
-   "says": "Study is far richer: the spine is a stack of angular blocks with blade spikes, not jointed pitted vertebrae with sockets; no roots",
-   "score": 35
+   "there": "spine seen from below as stacked chevron slabs",
+   "says": "Study far richer: no vertebrae, processes or jointed rib heads, only a mirrored streaked slab repeated; no roots",
+   "score": 30
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rib, stick strut, flag string",
-   "says": "Study is richer: no broken rib end, lashing or root; a flat angular dark stick and a string that ends in mid air",
-   "score": 35
+   "there": "rib, a tag cord and thin angular rods",
+   "says": "Study richer: no broken rib end, rope lashing or branching root; roots are bent angular rods and the cord ends in the air",
+   "score": 45
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "two ribs on a painted flat wall",
-   "says": "Study far richer: no carved niche or oil lamp; wall is flat plaster with drawn hatch marks",
-   "score": 30
+   "there": "an empty dark round hollow with a thick rim between ribs",
+   "says": "Study far richer: no lit niche with oil lamp or small jar niche, only an empty black hollow",
+   "score": 35
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "far ribs and hanging lantern",
-   "says": "Study is richer: far end is the same ribs repeated to a flat stop, no opening into a rough chamber, rubble or roots",
-   "score": 50
+   "there": "the far run of ribs and a hanging lantern to a plain end",
+   "says": "Study richer: ribs are thin pointed sticks ending short of the floor, the gallery ends in a plain wall with no rough chamber, shaft mouth or rubble",
+   "score": 55
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "rib row and one flag string",
-   "says": "Study far richer: no lamp niches, jar niche, fang string or lantern on a crate; ribs are bent in flat segments",
-   "score": 30
+   "there": "row of ribs with dried roots and printed scratches",
+   "says": "Study far richer: no lamp niches, jar niche, fang string or lantern on a crate",
+   "score": 35
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "a rib on flat wall with scratches",
-   "says": "Study far richer: no jar niche or side hollow, claw marks are painted lines with no depth",
-   "score": 25
+   "there": "flat wall with painted scratch lines between ribs",
+   "says": "Study far richer: no niche with jar or side hollow; claw marks are dense drawn stripes with no depth",
+   "score": 30
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "two straight poles against flat wall",
-   "says": "Study is richer: ribs stand as straight poles with no curve or banked earth at the foot, no debris",
+   "there": "rib ends over a printed wall and the rim of the hollow",
+   "says": "Study richer: rib ends in a point in the air instead of sinking into banked earth; no stones or debris at the foot",
    "score": 35
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flat floor with lumps round each rib foot",
-   "says": "Study far richer: flat smooth floor with the same stone lump at every foot; no mats, bones, sticks or wet relief",
-   "score": 25
+   "there": "floor with a mat, two stones, bones and twigs along a smooth clay bank",
+   "says": "Study richer: floor is flat printed patches with sparse litter, one mat, bank is a smooth extruded orange ridge, rib ends hang above it",
+   "score": 45
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "flat floor and row of stone lumps",
-   "says": "Study far richer: no crate lantern, bones, shards or uneven mud; lumps repeat in a regular line",
-   "score": 25
+   "there": "smooth bank, hanging rib points, a mat and three stones",
+   "says": "Study far richer: no crate lantern, shards, uneven mud or heaped debris; bank lumps repeat in a regular line and rib points hang in the air",
+   "score": 35
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "poles on a flat scratched wall",
-   "says": "Study far richer: no egg nest hollow, boulder or bones",
-   "score": 15
+   "there": "two straight rib shafts before a flat printed wall",
+   "says": "Study far richer: no rib foot bedded in earth, boulder or bones; wall is flat with drawn hatching",
+   "score": 30
   }
  ],
- "whole_sha": "d42e8ae63b2acf11e61943e8e9d803d050993e7a7d66e72933bc4bf19054e328"
+ "whole_sha": "3704995d3ac3774a88441f8d68ad1c035c8e9cdcf855fffeeb2ecb9c4af34380"
 }

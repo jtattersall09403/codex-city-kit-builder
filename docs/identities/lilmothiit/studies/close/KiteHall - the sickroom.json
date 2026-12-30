@@ -5,11 +5,11 @@
   "kite-hall--the-sickroom.jpg"
  ],
  "renders_sha": [
-  "3df2822dc769e4ea43e17cb9b4a678c4a5d0ba5439e3bbe78bc83dd251b72d13"
+  "61dd27d2e006bdea57c74866ec95cd97d940f8554d74027659b134d510275268"
  ],
  "whole": {
-  "says": "beds, ribs and herb rail are in place, but the study's roots and wattle holes, full herb bunches, paper wheels, stocked clay cases, straw bedding and hanging lamp are missing or flat",
-  "score": 52
+  "says": "The plan reads well with beds, brazier, herb rail and wheels; short in lantern, root breaks, straw bedding, stocked shelves and wash bowl.",
+  "score": 60
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "a post, a beam, a cord, flat herb cards, patched plaster",
-   "says": "the rib and beam are there but thin; no roots, the herbs hang without ties and plaster damage is flat",
-   "score": 65
+   "there": "Plaster wall, a post with collar, a rail with rope and tied green herb tufts.",
+   "says": "Study richer: the curved vault rib and stain streaks; ours rail and ties are well built, the roof above the rail is flat texture.",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.8
    ],
    "render": 1,
-   "there": "patched plaster, a post, a beam, cord, a cloth strip",
-   "says": "no roots and no broken holes showing wattle; ours is a flat printed wall",
-   "score": 40
+   "there": "A torn plaster ring round a brown folded shape, post, rail, cloth.",
+   "says": "Study richer: thick branching roots breaking through woven wattle; ours is a floating plaster rim with no wattle and no roots.",
+   "score": 30
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     2.8
    ],
    "render": 1,
-   "there": "plaster, a stray bent stick, beam, herbs, no lamp",
-   "says": "no root mass, no wattle holes and no hanging lantern; one bent stick floats on the wall",
+   "there": "A small wattle patch behind the rail, bare sticks, post, no lantern.",
+   "says": "Study richer: the hung lantern is missing and there is no great root mass; only a small wattle patch half hidden by the rail.",
    "score": 25
   },
   {
@@ -64,9 +64,9 @@
     2.8
    ],
    "render": 1,
-   "there": "a post, a beam, a loose cord end, a herb card",
-   "says": "no wattle hole in the plaster; the cord ends in mid air",
-   "score": 45
+   "there": "Post, rail, rope, herb tufts, stained plaster.",
+   "says": "Study richer: the wattle hole and crack with relief are missing; ours is plaster texture above the rail.",
+   "score": 55
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.5
    ],
    "render": 1,
-   "there": "flat leaf cards, a tiny paper half-fan, a hand print, a round niche, a stiff cloth strip",
-   "says": "herbs are flat cards with no tied stems, the paper wheel is a tiny flat half-fan, and there is no clay case with its bowl and bottles",
-   "score": 40
+   "there": "Green herb tufts, a paper wheel, post, ring niche, a brown cloth, bare sticks.",
+   "says": "Study richer: varied herb bunches with leaves and stems, a clay shelf case with bowl and bottles; ours tufts are identical flat fringes and no shelf or vessels are here.",
+   "score": 45
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     5.7
    ],
    "render": 1,
-   "there": "a stiff woven strip, two herb cards, a half-fan, a niche, a thin white rack with three jugs",
-   "says": "the case is a thin plank rack, not a moulded clay one, with no bowls or mortar; the cloth is a rigid mat with no holes or folds",
+   "there": "Tufts, paper wheel, cloth, a narrow case with two bottles stacked against a ring niche.",
+   "says": "Study richer: torn gauze, full shelf with bowls, jars and mortar; ours case is empty and the bottles float in front of the niche.",
    "score": 45
   },
   {
@@ -106,8 +106,8 @@
     5.6
    ],
    "render": 1,
-   "there": "a stiff strip of matting, two herb cards, a half-fan, a niche",
-   "says": "the study's case, bottles, folded cloths and two full wheels are missing here; the matting does not drape",
+   "there": "Tufts, paper wheel, stiff brown cloth, ring niche, bed rims.",
+   "says": "Study richer: the clay case with bottles, bowls and folded cloths is missing and the hung cloth is a stiff leaf-like slab.",
    "score": 35
   },
   {
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "one herb card, a small half-fan, a plank rack with two cups",
-   "says": "one bunch where the study has five, no full wheel, a nearly bare rack with no bottles, herbs or bandages",
-   "score": 35
+   "there": "Tufts, part of a paper wheel, an empty two-shelf case with one cup.",
+   "says": "Study richer: the case is nearly bare, with no bottles, herbs or rolled bandages, and the herb bunches are few and uniform.",
+   "score": 48
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.4
    ],
    "render": 1,
-   "there": "an oval woven rim on a pale clay base, a flat orange sheet, a mat and a slatted headrest",
-   "says": "the rim and base are well made; no straw, the blanket is a flat folded polygon, there is no soft pillow and no straw on the floor",
-   "score": 65
+   "there": "Clay-based oval bed with a woven rim, a flat pale sheet and a small slatted block.",
+   "says": "Study richer: straw, a soft pillow and creased blanket are missing; the rim is stacked straight rods rather than weave.",
+   "score": 55
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "a ribbed bowl on striped legs with an orange flat centre, a mat, a stool",
-   "says": "the bowl is faceted and its coals are a flat orange splash; there is no water bowl on its stool and the mat is not worn or fringed",
-   "score": 55
+   "there": "Brazier with charred sticks on a mat.",
+   "says": "Study richer: the wash bowl on its stool is missing, and the brazier's clay is smooth and waxy.",
+   "score": 45
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     8
    ],
    "render": 1,
-   "there": "a plank stool, the brazier's rim, beds with orange sheets",
-   "says": "the stool is solid; beds have no straw and no mask or other left thing, sheets are flat polygons",
-   "score": 65
+   "there": "A small bench, brazier, mat edge and bed bases.",
+   "says": "Stool and mat are there; study richer in worn wood and fringe, and the beds carry no straw.",
+   "score": 60
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     7.5
    ],
    "render": 1,
-   "there": "a bed with woven rim on clay, flat orange sheet and mat",
-   "says": "no straw and no plump pillow; the bedding is flat shapes with hard points",
-   "score": 60
+   "there": "Bed with woven rim and flat sheet, empty floor around.",
+   "says": "Study richer: full straw, pillow and straw spilt on the floor are missing.",
+   "score": 55
   }
  ],
- "whole_sha": "5141a19b2c3d45019d5ccb0e00c7263a3e56fbb937c8aa13b9fbc0cda8f99549"
+ "whole_sha": "0e6ed4da04dbf145d939e84f9036e2c9f46a664d2de0eaee2e213e32b06f1cd0"
 }

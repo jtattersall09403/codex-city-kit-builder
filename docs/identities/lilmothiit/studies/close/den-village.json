@@ -7,12 +7,12 @@
   "den-village--the-fallen-dome.jpg"
  ],
  "renders_sha": [
-  "75a1d720c29bc84e5118ec47474c9c1f4bbc4dec71412bffe635d53d61d8105e",
-  "3341921e94aabef053dd82b1abcdd592595052e3eb835e16a327c7cc7421a923",
-  "86a2fdb0c774cead88252e17eed2b311b8b6030240fb314a8107a7a05f13ea1c"
+  "398b8c7290552d1ebd588feab089b50f64a5cfc5816e54424f34e1a1444798c9",
+  "231fa92ced4b5d75b68a52506922cf9c7a9014c7d0553300dbd286b016a20a21",
+  "de3ffe8d84e39399f79d30eb1a9dc728857ef2d0151b2f9c6d8c0de83022054d"
  ],
  "whole": {
-  "says": "The study is a ring of six leaf-roofed, deeply turfed huts with carved doorways and lines between; ours shows two huts and a holed mound, spread thin, with smooth flat mounds and card leaves.",
+  "says": "Village lacks its ring of huts: two huts and a holed mound stand far apart, with smoother mounds and flatter leaves than the study.",
   "score": 65
  },
  "squares": [
@@ -26,9 +26,9 @@
     4
    ],
    "render": 1,
-   "there": "a curved horn finial of wrapped reed with cord bands on a flat-planed roof cap",
-   "says": "Study's finial is a full curl of leaves over fine roof; ours is a stubby hook and the roof under it is large flat facets.",
-   "score": 70
+   "there": "horn finial bound with cords on a smooth faceted roof cap",
+   "says": "Left hut's roof cap lacks leaves: it is a smooth folded shell with pale painted stripes under a plain horn.",
+   "score": 50
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.4
    ],
    "render": 1,
-   "there": "a hook finial on the great hut's roof of long painted leaves",
-   "says": "Study's roof has crisp overlapping leaves and the finial is twisted out of them; ours leaves are flat printed cards and the hook is a separate smooth horn.",
-   "score": 70
+   "there": "banded horn finial on a layered leaf roof",
+   "says": "Centre finial is a smooth banded horn, not twisted out of the roof leaves; the leaves are flat printed cards.",
+   "score": 75
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     5.2
    ],
    "render": 1,
-   "there": "a small hut's finial, a straight stub post, behind the drying rack",
-   "says": "Study shows a curl; ours reads as a plain cut post with no curl.",
-   "score": 50
+   "there": "a short stub tip on a small hut behind the hide rack",
+   "says": "Rear hut's finial lacks a visible curl (only 205 px wide here; needs a closer render).",
+   "score": 55
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.6
    ],
    "render": 1,
-   "there": "left hut's finial and roof cap",
-   "says": "Study's curl sits on a roof of thick shingle leaves; ours roof cap is bare flat facets with leaf print, little depth.",
-   "score": 55
+   "there": "horn finial over a crumpled tan cap with a few grass tufts",
+   "says": "Left hut roof lacks overlapping leaves at the crown: a lumpy striped sheet.",
+   "score": 45
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     10
    ],
    "render": 2,
-   "there": "great door: two posts with claw-like bundles, rope bindings, curled beam, hung cloth, plank door, on a faceted earth porch",
-   "says": "Posts and beam are as rich as the study; the earth porch round the door is a smooth folded shell with sharp facets and no turf, ferns or flowers.",
-   "score": 72
+   "there": "carved bound posts, curled lintel and cloth over a board door, grassed mound",
+   "says": "Great door frame is rich, but the mound is a faceted smooth shell with spaced grass cards and no ferns or flowers, and the porch reveal is plain folded brown.",
+   "score": 70
   },
   {
    "square": "B2",
@@ -96,8 +96,8 @@
     6
    ],
    "render": 1,
-   "there": "great hut with leaf thatch, turf skirt, porch, tag line, barrel and table",
-   "says": "Ours has thatch and porch, but the turf wall is a smooth painted cone with sparse tufts where the study's is shaggy and flowered; leaves lie flat.",
+   "there": "leaf-roofed hut with framed barred door on a green mound",
+   "says": "Centre hut mound lacks shaggy turf and flowers: a smooth painted cone with flat sprigs.",
    "score": 70
   },
   {
@@ -110,8 +110,8 @@
     6.1
    ],
    "render": 1,
-   "there": "drying frame with a woven striped blanket, posts, barrel; the small hut mostly hidden",
-   "says": "The frame is well made; the small hut behind has no readable mouth, mound or leaf roof, only a flat cone tip.",
+   "there": "hide rack with woven cloth; the hut behind mostly hidden",
+   "says": "The hut beside the rack lacks a readable doorway, turf mound and leaf roof from this view.",
    "score": 55
   },
   {
@@ -124,8 +124,8 @@
     7.9
    ],
    "render": 3,
-   "there": "the fallen dome: an oval hole in a turf mound showing lashed bent ribs",
-   "says": "Ribs are good; no leaf roof left on it, no broken edge of thatch, the rim is a hard polygon cut and the floor nearly empty; no door with lintel beside it.",
+   "there": "bare lashed rib frame in a grassed mound",
+   "says": "Fallen dome lacks broken leaf thatch on its ribs and fallen debris; the back is a closed flat brown panel.",
    "score": 65
   },
   {
@@ -138,8 +138,8 @@
     10
    ],
    "render": 1,
-   "there": "tall reed grass and grey rocks",
-   "says": "Ground and plants only, the game's own stand-ins: not counted.",
+   "there": "grass and stones at the pool edge",
+   "says": "Free-standing plants and ground: not counted.",
    "score": null
   },
   {
@@ -152,9 +152,9 @@
     9
    ],
    "render": 1,
-   "there": "pool bank with stones and lily pads",
-   "says": "Bare ground, water and stand-in plants: not counted.",
-   "score": null
+   "there": "pool bank of dark earth with set stones and grass",
+   "says": "Pool bank lacks a trodden worn edge: a steep smooth earth face with similar stones.",
+   "score": 75
   },
   {
    "square": "C3",
@@ -166,8 +166,8 @@
     9
    ],
    "render": 1,
-   "there": "grass clumps and stones on the bank",
-   "says": "Stand-in plants and bare ground: not counted.",
+   "there": "grass and stones at the pool edge",
+   "says": "Free-standing plants and ground: not counted.",
    "score": null
   },
   {
@@ -180,10 +180,10 @@
     8
    ],
    "render": 1,
-   "there": "bank, grass, lily pads",
-   "says": "Stand-in plants, bare ground and water: not counted.",
+   "there": "grass and stones at the pool edge",
+   "says": "Free-standing plants and ground: not counted.",
    "score": null
   }
  ],
- "whole_sha": "e7ebb1da886e05b5199a5e8b3cd4c9d729eefd62162fad8cb58be23c41b18a81"
+ "whole_sha": "d3634569488943813f9c9b990cffcf57a0d563d7d2cb2684dd51761cca9a5833"
 }

@@ -587,10 +587,10 @@
    "id": "bench-r",
    "role": "top",
    "position": [
-    -0.4,
-    15.175,
+    -0.541,
+    14.492,
     0.732,
-    -1.8849
+    -1.6634
    ],
    "extent": [
     0.8,
@@ -1152,9 +1152,9 @@
    "id": "lantern-6",
    "kind": "lantern",
    "at": [
-    3.549,
-    13.551,
-    2.92
+    3.098,
+    15.562,
+    2.49
    ],
    "light": true,
    "fixture": "built in"
@@ -1163,9 +1163,9 @@
    "id": "lantern-7",
    "kind": "lantern",
    "at": [
-    -12.051,
-    3.951,
-    2.72
+    -13.982,
+    4.971,
+    2.45
    ],
    "light": true,
    "fixture": "built in"
@@ -2145,31 +2145,31 @@
    "item": "lilmothiit-den:cushion-brown"
   },
   {
-   "id": "show-lilmothiit/7a838ccc3ae0ba85",
+   "id": "show-lilmothiit/cce98f8b11733004",
    "mesh": "ARGLmSoftCushionOrange",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.029,
-    15.944,
+    -0.331,
+    15.366,
     0.732
    ],
-   "yaw": -0.58576,
+   "yaw": -0.37859,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-orange"
   },
   {
-   "id": "show-lilmothiit/d4470272c5a231f4",
+   "id": "show-lilmothiit/371b93ff1dc4f857",
    "mesh": "ARGLmSoftCushionBrown",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.341,
-    11.998,
+    0.325,
+    12.015,
     0.732
    ],
-   "yaw": 0.77257,
+   "yaw": 0.76541,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-brown"
@@ -2531,10 +2531,10 @@
   }
  ],
  "cost": {
-  "triangles": 345571,
+  "triangles": 372765,
   "draws": 192,
   "placed": 74,
   "models": 34,
-  "solids": 1042
+  "solids": 1041
  }
 }

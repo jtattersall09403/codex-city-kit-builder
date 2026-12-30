@@ -5,10 +5,10 @@
   "den-village--at-the-hearth.jpg"
  ],
  "renders_sha": [
-  "32eba2f1f3098c4d0fb1b02dcf8a76541b060f2470799771bc835e380b622142"
+  "36d190d86e4d42ccfe129f8e318b18e1fcfbc25b2d146f03816f41982f150231"
  ],
  "whole": {
-  "says": "The room has the plan and fittings, but the dome lacks roots, the niches are empty, and surfaces are smoother and flatter.",
+  "says": "Plan and fittings are there, but the dome lacks roots, the niches are empty and surfaces are smoother and flatter.",
   "score": 70
  },
  "squares": [
@@ -22,8 +22,8 @@
     3
    ],
    "render": 1,
-   "there": "flat clay dome with printed scratch marks, a rope with tags on a batten",
-   "says": "No hanging roots, no crossing ribs: a broad bare painted surface.",
+   "there": "painted dome with printed claw marks and a rib",
+   "says": "Dome lacks hanging roots, crossing ribs and cracks: a broad flat painted surface.",
    "score": 35
   },
   {
@@ -36,9 +36,9 @@
     2.5
    ],
    "render": 1,
-   "there": "a rib, the roped collar ring and ropes against bare clay",
-   "says": "Ribs and ring are good; the study's dense hanging roots are absent and there are no lashings at the ring.",
-   "score": 60
+   "there": "rib, smoke ring and ropes over bare clay",
+   "says": "Dome lacks the dense hanging roots, and the ring ribs have no rope lashings at this side.",
+   "score": 55
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     2.5
    ],
    "render": 1,
-   "there": "ring, rope, rib, bare clay",
-   "says": "As A2: no roots, no cross ribs, flat surface.",
+   "there": "smoke ring, faceted ribs, one lashing",
+   "says": "Dome beside the ring lacks roots and depth; ring and ribs are visibly polygonal.",
    "score": 55
   },
   {
@@ -64,8 +64,8 @@
     3
    ],
    "render": 1,
-   "there": "bare clay, a rib, a line of fox cut-outs",
-   "says": "No roots or cracks; flat dome with repeated scratch prints.",
+   "there": "one rib across bare clay",
+   "says": "Dome lacks roots, second ribs, cracks and the tag line's fullness: nearly empty surface.",
    "score": 45
   },
   {
@@ -78,9 +78,9 @@
     6
    ],
    "render": 1,
-   "there": "three round niches, frieze, peg rail with rings, a gourd and herb bunches",
-   "says": "Niches are empty black holes with no pots or cloth and no shelf lips; the frieze is broken cut-outs with gaps.",
-   "score": 55
+   "there": "round holes behind a beam, fox frieze, rack with herbs and rings",
+   "says": "Wall niches are black holes with no shelf lips, pots or cloth, partly hidden by a beam; the frieze has torn gaps.",
+   "score": 50
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "an arched recess framed by two thin poles with a flat clay wall behind",
-   "says": "The study has a deep passage with things in it; ours reads as a blank alcove with no depth, with no herb line or hand prints by it.",
-   "score": 40
+   "there": "arched alcove with a thin frame and one niche",
+   "says": "Side passage lacks depth and anything beyond it, and has no handprints or hanging herb line.",
+   "score": 45
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6
    ],
    "render": 1,
-   "there": "a big woven hood and a woven door in an arch",
-   "says": "Hood and door are as rich as the study's; no herb line or pots beside them.",
-   "score": 85
+   "there": "banded woven hood on cords over a small woven door",
+   "says": "Herb line beside the hood is missing and the door is a small flat panel; the hood itself is as rich.",
+   "score": 80
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6
    ],
    "render": 1,
-   "there": "three dark niches, frieze, peg rail",
-   "says": "Empty niches, no bones or jars; frieze figures torn into fragments.",
+   "there": "empty round holes, broken frieze, rack with rings and herbs",
+   "says": "Niches lack pots, bones and shelf lips, and the rack lacks the big net bags.",
    "score": 55
   },
   {
@@ -134,8 +134,8 @@
     7.8
    ],
    "render": 1,
-   "there": "clay bench with a woven runner, two flat orange cushions, baskets",
-   "says": "Cushions are hard flat slabs; no blanket or bowl; the bench is smooth.",
+   "there": "plain clay bench with two small cushions and a basket",
+   "says": "Bench lacks blanket, bowl, full cushions and a cracked worn face.",
    "score": 65
   },
   {
@@ -148,9 +148,9 @@
     8.2
    ],
    "render": 1,
-   "there": "a smooth log stack, a stool, a lidded basket, mats",
-   "says": "Logs are identical smooth dowels with no bark or cut ends; mats are flat.",
-   "score": 70
+   "there": "smooth dowel woodpile, stool, mats, bright fire",
+   "says": "Woodpile logs are identical smooth dowels with no bark or cut ends; mats are flat printed sheets.",
+   "score": 65
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     9.6
    ],
    "render": 1,
-   "there": "raised clay fire ring with stones stuck round its side, sticks, a pot on legs behind, two stools",
-   "says": "Stones are evenly spaced lumps glued on a smooth bowl; no embers or coals, no pot over the fire.",
+   "there": "rimmed hearth with mossy lumps, unfed flame, stools",
+   "says": "Hearth lacks an ember bed and a pot over the flame (it stands apart behind); the stones are faceted and set on a smooth bowl.",
    "score": 65
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bench with runner and cushions, baskets, stool, mats",
-   "says": "No jar or big handled baskets, cushions flat, mats thin printed sheets.",
-   "score": 70
+   "there": "bench with thin cushions, flat mats, small basket",
+   "says": "Bench corner lacks the jar, large handled baskets and thick-woven fringed mats.",
+   "score": 65
   }
  ],
- "whole_sha": "d4225e0dcb7d5e6eb08a31b20b50fb62fc39104fa6760777b584de81c0d09971"
+ "whole_sha": "c3aa128a64ef9841a90de5f54c929372ab2fc510644bf97fc52397f2c86bebd0"
 }

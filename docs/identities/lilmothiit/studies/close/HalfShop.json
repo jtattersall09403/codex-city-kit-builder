@@ -6,11 +6,11 @@
   "lake-tavern--from-the-back.jpg"
  ],
  "renders_sha": [
-  "cf4b0bd607b8304a1e52fd054e594cbb505c4cd50b789c003210f6b5fd0dcf0f",
-  "993d76bcbaa6fe2fbb8326b3fcede6fb088e842b9787f65ec9ab7852ea92b184"
+  "b07eaa8b371a51c448f9b64948717ba5be2abbc7f8dd5cb8c949ee3ef6b9a059",
+  "ede35c1441823a0e4f3f48ce5b9be85046b5270a7339d1b7ec47adbc39c7a9ed"
  ],
  "whole": {
-  "says": "The domed stone room and hung skins are there, but the shelves are nearly bare, the frieze flat, the arches missing and the floor goods thin.",
+  "says": "Ours has the stone half dome, plank front with a window, hoop skins and shelves. It is short in the fox frieze (reads as flat scraps), the moulded arches, the goods on the shelves (nearly bare), the work bench and the baskets of horns.",
   "score": 55
  },
  "squares": [
@@ -24,9 +24,9 @@
     4
    ],
    "render": 2,
-   "there": "Plank wall with battens and two hoop skins in front; no arch or reed panel.",
-   "says": "Study richer: ours door wall is flat planks with no curved frame, fine reed lattice panels or stone arch round it.",
-   "score": 50
+   "there": "The plank front with rails, hides in hoops in front of it, a beam.",
+   "says": "Study is richer: a curved timber frame following the dome, filled with fine reed lattice; ours front is straight boards with no curved frame and no reed panel.",
+   "score": 60
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "A lantern on a cord by a pole, big hoop skins, a flat coursed vault.",
-   "says": "Study richer: ours has no moulded stone arch and no lashed beam end or lashing rope at the lantern; the lantern is a faceted shell without fine ribs.",
-   "score": 60
+   "there": "Coursed stone vault with a stepped rib, a plank pole, hoop skins, a paper lantern.",
+   "says": "Study is richer: a moulded stone arch, a beam end with lashed rope carrying the lantern, a twisted rope; ours arch is a thin strip of courses with no moulding and the pole has no lashing.",
+   "score": 65
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.2
    ],
    "render": 2,
-   "there": "Several hoop skins of mixed size hung on cords from a pole, over the vault.",
-   "says": "Study richer: ours hides are flat smooth cut-outs with no scale relief, the hoops are faceted polygons, and there is no twisted rope run.",
-   "score": 65
+   "there": "Several hoop-laced hides hung from poles before the stone vault, a lantern.",
+   "says": "Hoops and lacing are well made; study's hides have scale relief and hang from twisted ropes, ours are smooth flat printed skins on straight poles.",
+   "score": 75
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Plain flat vault blocks, a pole, the frieze band edge.",
-   "says": "Study far richer: ours has no projecting arch of voussoirs crossing the dome, only flat wall texture.",
-   "score": 45
+   "there": "Flat coursed wall pieces with a vertical seam and offset, meeting the plank front.",
+   "says": "Study is far richer: a deep arch of big voussoirs standing proud; ours has no arch, and the masonry breaks at a hard straight seam with mismatched courses.",
+   "score": 35
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     7
    ],
    "render": 2,
-   "there": "Plank door and wall with a small paper window in a plain grid.",
-   "says": "Study richer: ours lacks the stone pilaster with carved cap, the heavy moulded door frame, iron strap, reed panels and leaded lattice.",
+   "there": "Plank door and boarding with rails, a small square lattice window, hides on hoops and on the door.",
+   "says": "Study is richer: heavy deep frame, reed panels, a tall window with reveals, a stone pilaster with carved cap, brass scales; ours is shallow boarding with a tiny window, no reed and no pilaster.",
    "score": 50
   },
   {
@@ -94,9 +94,9 @@
     5.8
    ],
    "render": 1,
-   "there": "Faint painted-looking fox band, two bare thin shelves (one bottle), moss tufts, a niche.",
-   "says": "Study far richer: ours frieze is a flat faint decal rather than a relief in a moulded band, and the shelves are bare of folded hides, boots and leather.",
-   "score": 40
+   "there": "Stone wall with a jagged grey band, two narrow shelves with one bottle, ferns, hoops in front.",
+   "says": "Study is far richer: a moulded frieze with readable running foxes and shelves of folded hides, boots and leather goods; ours frieze reads as torn flat shards and the shelves are nearly bare.",
+   "score": 35
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     5.4
    ],
    "render": 1,
-   "there": "Fox band, two empty thin shelves behind hoops, a lantern.",
-   "says": "Study far richer: ours shelves are empty, with no boots, belts, rolls, pots or bowls, and the frieze is flat.",
-   "score": 35
+   "there": "Stone wall with broken band pieces, a lantern, hoops, two empty shelves.",
+   "says": "Study is far richer: readable fox relief and long bracketed shelves full of boots, belts, skins, jars and bowls; ours shelves are empty and the relief does not read as foxes.",
+   "score": 30
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.4
    ],
    "render": 1,
-   "there": "Two thin shelves with three candles and one jug, flat fox band, stone wall.",
-   "says": "Study far richer: ours has no jars, rope coil or basket of horns, plain stick brackets, flat frieze and no stone pier.",
-   "score": 35
+   "there": "A round moulding, flat cut-out shapes standing off it, a bracketed shelf with candles and one jar.",
+   "says": "Study is far richer: crisp foxes carved in the band, a shelf with jars, bottles, coiled rope and a basket of horns; ours foxes are loose flat plates and the shelf is nearly bare.",
+   "score": 40
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.4
    ],
    "render": 2,
-   "there": "Plank door with battens, table edge.",
-   "says": "Desk on barrels left out; ours door has no iron pull handle, iron work or reed panel and reads as flat boards.",
-   "score": 60
+   "there": "The plank door with a hide hung on it, rails.",
+   "says": "Desk left out. Study door has a thick frame, iron pull handle and reed panel; ours door is flat boards with no handle or reed in view.",
+   "score": 65
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.6
    ],
    "render": 1,
-   "there": "A thin bamboo-topped table with a hide and bones, stool, mats, cobbles.",
-   "says": "Desk left out as held; behind it ours has no chest bench with leather goods or sack, and mats are fair.",
-   "score": 70
+   "there": "A slatted table with a hide and pale lumps on it, a stool, mats, cobbles, a small jar.",
+   "says": "Desk on barrels left out. Study still has knives, a ledger, a chest bench with leather goods and a sack behind; ours behind is a bare wall and floor.",
+   "score": 65
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.4
    ],
    "render": 2,
-   "there": "A loom frame, a sack, a small basket, stool, mat, cobbles.",
-   "says": "Study richer: ours has no joined work bench with tools and lamp, no coiled pad and fewer pots and baskets.",
-   "score": 65
+   "there": "A frame rack, a stool, a mat, a sack, a woven basket, a large jar.",
+   "says": "Study is richer: a joined work bench with tools and a lamp, a woven basket and two pots together with a coiled pad; ours has no work bench or tools.",
+   "score": 60
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     8.8
    ],
    "render": 2,
-   "there": "A sack and one small patterned basket under a candle niche.",
-   "says": "Study far richer: ours has no large coiled baskets of horns, no coiled rope on a shelf and no stone pier.",
-   "score": 35
+   "there": "A shelf, woven rings, a sack, a small patterned basket, a large jar.",
+   "says": "Study has two large coiled baskets full of horns and a coiled rope on the shelf; ours has no basket of horns or claws and no rope coil there.",
+   "score": 60
   }
  ],
- "whole_sha": "fbe90560fc4718c53829c3511cb015bbf95032388d90d3a38a5c7d3e9ab0db33"
+ "whole_sha": "e637358addc9fe400ebc9d6d272eeb1ea8cdfc2b403670e2235fda6ebeb556ad"
 }

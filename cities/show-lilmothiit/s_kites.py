@@ -375,12 +375,12 @@ def hall():
     school.build(m)
     M_.lips(m, school, .055)
     M_.ribs(m, school, 6, .52, .12, .5, (.72,), seed=7)
-    K.painting(m, school, 2.09, .86, 2.45, 1.72, "ash")
-    R_.plaster(R_.more(m, "Lath"), school, 8, 3, spare=[(2.09, .86, 2.45, 1.72), (.80, 1.0, 1.7, 1.3)])
+    K.painting(m, school, 2.07, .92, 2.75, 1.22, "ash")
+    R_.plaster(R_.more(m, "Lath"), school, 8, 3, spare=[(2.07, .92, 2.75, 1.22), (.80, 1.0, 1.7, 1.3)])
     M_.runners(m, school, -.75, .42, 1.62, .42)
     M_.runners(m, school, 2.62, 3.9, 1.62, .42, .4)
     q = school.at
-    B1, B2 = M_.bench(m, school, -.95, .72, .36, .55), M_.bench(m, school, 2.42, 4.05, .36, .55)
+    B1, B2 = M_.bench(m, school, -.95, .72, .36, .55, mat="LmLime"), M_.bench(m, school, 2.62, 4.05, .36, .55, mat="LmLime")
     K.low_table(m, q+[0., 1.55, 0], .62, .38, 1)
     for i, (x, y) in enumerate(((-1.45, .15), (-.5, -.12), (.5, -.12), (1.45, .15), (-1.0, -.95), (0., -1.1), (1.0, -.95))):
         (M_.log_seat if i % 3 != 1 else K.seat)(m, q+[x, y, 0], .20, .27 if i % 3 != 1 else .16, i)
@@ -465,8 +465,9 @@ def hall():
         F.limb(m, [c.dir(a)*(c.rz(min(z, 11))+.1)+[0, 0, z+.12], p+[0, 0, .1], p], .03, W, "beam1", 6)
         L.append(K.lantern(m, p))
     for q, z in ((kitchen, 2.75), (school, 2.85), (sick, 2.65)):
-        p = q.at+q.dir(-.6 if q is not kitchen else 2.6)*1.15+[0, 0, z]
-        craft.rope(m, [p+[0, 0, .5], p-[0, 0, .05]], .009, K.S, sides=4, tail=False)
+        t_, r_, z = {id(kitchen): (2.6, 1.15, 2.75), id(school): (1.22, 1.45, 2.42), id(sick): (2.78, 1.05, 2.38)}[id(q)]
+        p = q.at+q.dir(t_)*r_+[0, 0, z]
+        craft.rope(m, [p+[0, 0, q.H-z-.15], p-[0, 0, .05]], .009, K.S, sides=4, tail=False)
         L.append(K.lantern(m, p))
     p, a, w, h = painted.at(.55)
     L.append(K.lantern(m, p+[0, 0, h-.03], .32, .12))
