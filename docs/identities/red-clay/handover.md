@@ -6,7 +6,7 @@
 
 ## Scores
 
-Whole picture / mean of the squares that count. The last reading is the third, of a build of about 21:05 UTC. A round of cures came after it and **nobody has read that round**. The first reading of the stone hall was of the older build.
+Whole picture / mean of the squares that count. The last reading is the third, of a build of about 21:05 UTC. A round of cures came after it and **nobody has read that round**.
 
 | Study | Scene or room | First | Last | Poorest squares at the last reading |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ What a reader said of each square is in `studies/close/<name>.json`, the side by
 3. **BuriedStreet.** The break in the roof is out of the picture, the log ends under it look unsupported, the tunnel ends in a flat brick wall. Straight rods and heaps of curved shards failed here.
 4. **WallRoom.** The near bench is dark and its bedding cannot be read; cloth is the shared fault. The painted band breaks where it passes a bulge.
 5. **Last room.** The toad's base and hands are lumps. Cutting more grooves in the body did not help; try `lite/carving.py`, which cured the xanmeer figures.
-6. **Kiln.** Shelves half empty, the right wall bare, a dark streak in the vault over the brick arch (it is a shadow of the lamp's cord).
+6. **Kiln.** Shelves half empty, the right wall bare, a dark streak in the vault over the brick arch (perhaps the shadow of the lamp's cord: not looked into).
 7. **Potters' hill.** The view from the road looks at the side in shade. Three views from the lit side were tried: a tree or a house stands in each.
 
 What did not work: more triangles against facets; arm-long sweeps as the main relief of plaster (they read as streaks); a wide ragged strip where two coats meet (it read as torn paper). What did: a calm coat with a few real cracks (`paint.cracked`), a hand's breadth of brushed edge, corners darkened from the body itself.
@@ -63,7 +63,7 @@ Fail or not done:
 
 `pip install -r requirements.txt fast_simplification bpy==5.2.6`; nifly built as `targets/skyrim-se/compile.sh` does, its folder in `NIFLY`.
 
-    python kits/red-clay-mound/paint.py cities/show-red-clay/draft/maps        # about three minutes; never under a time limit
+    python kits/red-clay-mound/paint.py cities/show-red-clay/draft/maps        # some minutes; never under a time limit
     bash cities/show-red-clay/make.sh                                          # record, build; read its last line: over the cost it writes nothing
     python tools/explore.py show-red-clay --pictures                           # packs and pictures; draw 2560 wide for a reading
     QUICK=1 python cities/show-red-clay/room_look.py OUT WallRoom in           # one room in seconds
