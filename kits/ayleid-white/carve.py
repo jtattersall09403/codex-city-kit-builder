@@ -297,25 +297,3 @@ def ways(name, lines, floor, mat=WORN, high=.035, wide=.075, step=.3, col=.95):
         Q = np.column_stack((P, [floor(*p) for p in P]))
         sweep(m, mat, Q, ring, col=col, caps=(True, True))
     return {name: m}
-
-
-def loose_books(m, at, n, spread, seed=0, floor=None, mat=None):
-    """Books that slid out: closed, open and lying anyhow. They are part of the heap; the ones a player can take are the game's."""
-    from stock import BOOK
-    g = rng(f"books{seed}")
-    k = 2.
-    for i in range(n):
-        x, y = at[0]+g.normal(0, spread[0]), at[1]+g.normal(0, spread[1])
-        z = at[2] if floor is None else floor(x, y)
-        w, d, h = g.uniform(.17, .24), g.uniform(.24, .32), g.uniform(.03, .075)
-        a, b, e = g.uniform(0, math.tau), g.uniform(-.35, .35), g.uniform(-.35, .35)
-        X = np.array([(p*w/2, q*d/2, r*h) for r in (0, 1) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-        X[:, 2] += X[:, 0]*math.tan(b)+X[:, 1]*math.tan(e)
-        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
-        X = X @ R.T+(x, y, z-.01)
-        o = g.uniform(0, 1, 2)
-        for q, s in (((4, 5, 6, 7), (w, d)), ((0, 1, 5, 4), (w, h)), ((1, 2, 6, 5), (d, h)), ((2, 3, 7, 6), (w, h)), ((3, 0, 4, 7), (d, h))):
-            cover = q == (4, 5, 6, 7) or q == (3, 0, 4, 7)
-            uv = [(o[0], o[1]), (o[0]+.012, o[1]), (o[0]+.012, o[1]+.012), (o[0], o[1]+.012)] if cover else [(o[0], o[1]), (o[0]+s[0]/k, o[1]), (o[0]+s[0]/k, o[1]+s[1]/k), (o[0], o[1]+s[1]/k)]
-            m.quad(mat or BOOK, *X[list(q)], uv, g.uniform(.6, 1.2) if cover else 1.)
-    return m

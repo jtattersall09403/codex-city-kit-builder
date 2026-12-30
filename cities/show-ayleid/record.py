@@ -139,7 +139,7 @@ def record(scene, P, name, kind, outdoor=None, pieces=None):
         arrival = r4([(lo[0]+hi[0])/2, hi[1]-.9, lo[2], math.pi])
     else:
         arrival = r4([*np.mean([zones[0]["lo"][:2], zones[0]["hi"][:2]], 0), zones[0]["lo"][2], 0])
-    res = []
+    res = list(getattr(P, "shelf_tops", []))
     for t in P.things:
         piece = pieces[word(t)] if pieces else measure(t)
         role = dict(seat="seat", container="chest").get(t["role"], "store")

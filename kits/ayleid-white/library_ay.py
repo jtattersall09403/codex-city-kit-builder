@@ -204,7 +204,7 @@ def bindings(grid, sign, count=475, seed=4):
 
 
 def spill(grid, low, high, seed=8, bands=10):
-    """Books lying on their backs across a patch of the slide. Worn
+    """Bindings half buried in the compressed face of the slide. Worn
     rounded spines rolled downhill, fore-edges and raised boards visible.
     """
     m,g = Mesh(),bays.rng(f"spill{seed}")
@@ -233,7 +233,7 @@ def spill(grid, low, high, seed=8, bands=10):
             ends = []
             for sign in (-1,1):
                 delta = axis*(sign*w)+cross*profile[:,:1]*d
-                ends.append(np.column_stack([delta+(x,y),z-.031+h*profile[:,1]+delta @ grade]))
+                ends.append(np.column_stack([delta+(x,y),z-.062+h*profile[:,1]+delta @ grade]))
             u,v = ((.132,.258),(.27,.371),(.39,.518),(.762,.882))[g.integers(4)]
             tint = g.uniform(.65,1.16)
             # The end grain of the pages is paler than the spine leather.
@@ -266,6 +266,7 @@ def stack(w=3.05,h=3.1,seed=1):
     g = bays.rng(f"stack{seed}")
     for i in range(6):
         z = .16+(h-.36)*i/6
+        W.guard_stock(m,w,z,(h-.36)/6)
         x = -w/2+.152
         while x<w/2-.21:
             edge = min(w/2-.15,x+g.uniform(.24,.64))
@@ -491,7 +492,7 @@ def shell_shard(width=1.68, seed=9):
 
 
 def pages(soil, grid, span=(12.5, 26.), count=200, seed="pages", water=0.):
-    """Folded and loose leaves blown beyond the slide onto soil and water."""
+    """Torn paper pulp pressed into the wet mud far beyond the slide."""
     m,g = Mesh(),bays.rng(seed)
     for _ in range(count):
         a,r = g.uniform(-2.92,-.19),g.uniform(*span)
@@ -501,8 +502,19 @@ def pages(soil, grid, span=(12.5, 26.), count=200, seed="pages", water=0.):
         angle,w,d = g.uniform(0.,math.tau),g.uniform(.081,.134),g.uniform(.115,.192)
         f,t = np.array([math.cos(angle),math.sin(angle)]),np.array([-math.sin(angle),math.cos(angle)])
         p = np.array([[((x,y)+u*w*f+v*d*t) for u in (-1,0,1)] for v in (-1,1)])
-        z = np.array([[max(water,soil(*q)) for q in row] for row in p])
-        z[:,1] += g.uniform(.008,.044)
+        p += g.uniform(-.055,.055,p.shape)
+        z = np.array([[soil(*q) for q in row] for row in p])
+        if z.min()<water+.01:
+            continue
+        z += np.array([[-.022,.007,-.008],[.004,.009,-.018]])
         uv = np.array([[(u,v) for u in (.003,.062,.125)] for v in (.971,.997)])
-        m.grid(BOOK,np.dstack([p,z+.012]),uv,g.uniform(.7,1.1))
+        m.grid(BOOK,np.dstack([p,z]),uv,g.uniform(.46,.8))
+    return m
+
+
+def shelf_end():
+    """Exposed level top of a broken shelf thrust through the slide."""
+    m = Mesh()
+    slab(m,TRIM,-.36,-.29,.36,.29,0.,.56,.023,row=bays.band("script"))
+    m.solid((0,0,.28),(.72,.58,.56))
     return m

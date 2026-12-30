@@ -53,6 +53,16 @@ def outside():
         P.put("AyShelfCrown",L.crown,x,y,G+5.,a+math.pi/2)
         if i != 2:
             P.put(f"AyHighStacks{i}",lambda i=i: L.stack(seed=i),x,y,G+5.,a+math.pi/2)
+    # Stray volumes at the two shoulders and the foot of the slide.
+    P.shelf_tops = []
+    for i,(y,side,item) in enumerate([(-13.,1,"Skyrim.esm:108160"),(-9.,-1,sets.BOOK),(-4.,1,"Skyrim.esm:0FF7D1")]):
+        x = L.trail(y)+1.36*side
+        z = G+L.height_at(grid,x,y)-.185
+        key = f"shelf-slide-{i}"
+        P.put("AyShelfEnd",L.shelf_end,x,y,z)
+        P.shelf_tops.append(dict(id=key,role="top",position=[x,y,z,0.],
+                                 extent=[.64,.5,.56],top=.56,built=True))
+        P.goods(key,[item],"A salvageable leaf or volume on the exposed stone.","papers","few")
     reading(P,G)
     P.stands = {"reading": (0., 1., G+5.)}
     P.put("AyBrokenShoulder",L.return_wall,0,0,G)

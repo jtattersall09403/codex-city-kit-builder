@@ -1034,39 +1034,26 @@ def coffer(w=1.15, d=.62, h=.62):
 
 # ---- what the dead places are full of -----------------------------------------------------------------------------------------------------------------------
 
-def book_slope(high, x0, y0, x1, y1, loose=260, seed=0, step=.8):
-    """A hillside of books: high(x, y) metres over the ground, pressed below and loose on top."""
-    from carve import loose_books
-    from stock import BOOK
-    m, g = Mesh(), rng(f"slope{seed}")
-    nx, ny = round((x1-x0)/step), round((y1-y0)/step)
-    X, Y = np.linspace(x0, x1, nx+1), np.linspace(y0, y1, ny+1)
-    P = np.array([[(x, y, high(x, y)+g.uniform(-.07, .07)*(high(x, y) > .15)) for y in Y] for x in X])
-    q = np.stack([P[:-1, :-1], P[1:, :-1], P[1:, 1:], P[:-1, 1:]], 2).reshape(-1, 4, 3)
-    q = q[q[..., 2].max(1) > .03]
-    for f in q:                                              # each patch lies as one thing: steps and ledges of pressed books, not a cloth over them
-        n = unit(np.cross(f[2]-f[0], f[3]-f[1]))
-        a = int(np.argmax(np.abs(n*(1, 1, .75))))
-        i, j = ((1, 2), (0, 2), (0, 1))[a]
-        m.quad(BOOK, *f, f[:, [i, j]]/2.+g.integers(0, 4)*.25, np.interp(f[:, 2], [0, 1.2], [.55, 1.])*g.uniform(.8, 1.1))
-    spots = [(x, y) for x, y in zip(g.uniform(x0, x1, loose*3), g.uniform(y0, y1, loose*3)) if high(x, y) > .06][:loose]
-    for i, (x, y) in enumerate(spots):
-        loose_books(m, (x, y, 0), 1, (.01, .01), seed*999+i, high)
-    from lite import collide
-    T = np.concatenate([r[0] for r in m.parts[BOOK]])[:len(q)*2]
-    for h in collide.follow(T, skin=.25, pitch=.5):
-        m.hull(h)
+def guard_stock(m,w,z,tall,d=.49):
+    """Retain a solid course of waterlogged paper behind bronze crossbars."""
+    for level in (.23,.61):
+        craft.member(m,(-w/2+.11,d,z+level*tall),(w/2-.11,d,z+level*tall),
+                     .032,.038,BRONZE,"strap",arris=.005)
+    for x in np.linspace(.17-w/2,w/2-.17,max(4,round(w/.32))):
+        craft.member(m,(x,d+.021,z-.02),(x,d+.021,z+tall),
+                     .026,.032,BRONZE,"strap",up=(0,1,0),arris=.004)
     return m
 
 
 def shelf_books(m, w, d, h, shelves=4, full=.8, seed=0, back=.06, clear=()):
-    """Fills a cabinet's boards with rows of old books, standing, leaning and lying."""
+    """Solid courses of ruined paper behind guards. Leave usable shelves clear."""
     from stock import BOOK
     g = rng(f"shelf{seed}")
     for i in range(shelves):
         z = .16+(h-.36)*i/shelves
         if i in clear:
             continue
+        guard_stock(m,w,z,(h-.36)/shelves)
         x = -w/2+.17
         while x < w/2-.24:
             if g.random() > full:

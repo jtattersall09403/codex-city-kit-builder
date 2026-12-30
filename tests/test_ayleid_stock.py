@@ -252,3 +252,30 @@ def test_twisted_bank_uses_metric_soil_on_both_faces(kit):
         def lengths(points):
             return np.linalg.norm(points-np.roll(points,1,axis=1),axis=-1)
         np.testing.assert_allclose(lengths(p),2*lengths(uv),atol=1e-6)
+
+
+def test_takeable_reading_stock_is_reachable_and_fits(kit):
+    import json
+    root = Path(__file__).resolve().parents[1]
+    show = root / 'cities/show-ayleid'
+    floor = show / 'draft/outdoors/ReadingFloor'
+    core = root / 'kits/core/furnish'
+    measured = {q['id']: np.subtract(q['hi'], q['lo'])
+                for q in map(json.loads, (core/'measures.jsonl').read_text().splitlines())}
+    measured.update({k: v['size'] for k,v in json.loads((core/'held.json').read_text())['things'].items()})
+    shelves = {r['id']: r for r in json.loads((floor/'room.json').read_text())['reserves']
+               if r['id'].startswith('shelf-slide-')}
+    items = {r['put']['on']: r for r in json.loads((floor/'furnish.json').read_text())['things']
+             if r['role'] == 'goods'}
+    audit = json.loads((show/'takeable.json').read_text())
+    assert len(shelves) == 3
+    for key, top in shelves.items():
+        row = items[key]
+        item, = row['items']
+        assert any(r.get('item') == item and r.get('goods') == row['id'] for r in audit)
+        assert np.all(np.sort(measured[item][:2]) <= np.sort(top['extent'][:2]))
+    # A hand must reach the dry board past the guards above and below it.
+    stock, works = kit
+    m = works.bookcase(seed=9, clear=(2,))
+    bars = np.concatenate([p for p,*_ in m.parts[stock.BRONZE.mat]])
+    assert not np.any((bars[...,2] > 1.13) & (bars[...,2] < 1.50))

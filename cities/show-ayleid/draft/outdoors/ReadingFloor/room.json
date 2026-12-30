@@ -49,6 +49,57 @@
  ],
  "reserves": [
   {
+   "id": "shelf-slide-0",
+   "role": "top",
+   "position": [
+    2.0316224285437743,
+    -13.0,
+    0.8690325838035442,
+    0.0
+   ],
+   "extent": [
+    0.64,
+    0.5,
+    0.56
+   ],
+   "top": 0.56,
+   "built": true
+  },
+  {
+   "id": "shelf-slide-1",
+   "role": "top",
+   "position": [
+    -0.09835959291808805,
+    -9.0,
+    3.2563131320507277,
+    0.0
+   ],
+   "extent": [
+    0.64,
+    0.5,
+    0.56
+   ],
+   "top": 0.56,
+   "built": true
+  },
+  {
+   "id": "shelf-slide-2",
+   "role": "top",
+   "position": [
+    -0.19815620940511214,
+    -4.0,
+    5.073506624693362,
+    0.0
+   ],
+   "extent": [
+    0.64,
+    0.5,
+    0.56
+   ],
+   "top": 0.56,
+   "built": true
+  },
+  {
    "id": "dry-board-foot",
    "role": "store",
    "position": [

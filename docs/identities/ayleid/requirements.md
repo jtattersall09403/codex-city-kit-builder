@@ -137,7 +137,7 @@ Each row names the built room and outdoor work area. Numbers in the second colum
 |The singers’ stair|1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 17, 28|KeystoneHall|StageFloor|13|32|
 |The court below the reeds|1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 17, 18, 19, 22|SculptorsCourt|ShaftFoot|9|24|
 |The flooded baths|1, 2, 3, 4, 5, 6, 7, 9, 15, 16, 17, 19, 22|BathHalls|WestSpring|8|23|
-|The broken dome|1, 2, 3, 4, 5, 6, 7, 8, 15, 17, 20, 21, 23|BookTunnels|ReadingFloor|14|34|
+|The broken dome|1, 2, 3, 4, 5, 6, 7, 8, 15, 17, 20, 21, 23|BookTunnels|ReadingFloor|17|37|
 |The listening vaults|24, 25, 26|VaultsOfGemin|WardenBank|4|10|
 |A house in the causeway|1, 3, 4, 9, 27, 28|ArchHouse|ArchYard|14|50|
 

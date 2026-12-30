@@ -1,0 +1,314 @@
+[
+  {
+    "picture": "arches-at-the-door.jpg",
+    "where": "arches",
+    "none": true
+  },
+  {
+    "picture": "arches-from-the-creek.jpg",
+    "where": "arches",
+    "none": true
+  },
+  {
+    "picture": "arches-from-the-yard.jpg",
+    "where": "arches",
+    "none": true
+  },
+  {
+    "picture": "arches-the-common-room.jpg",
+    "where": "ArchHouse",
+    "thing": "striped cloth",
+    "fixed": "Sewn around the seat pad and secured under the end stones."
+  },
+  {
+    "picture": "arches-the-common-room.jpg",
+    "where": "ArchHouse",
+    "thing": "hanging bowl",
+    "fixed": "The sconce is attached to the wall."
+  },
+  {
+    "picture": "arches-the-stair.jpg",
+    "where": "ArchHouse",
+    "none": true
+  },
+  {
+    "picture": "bath-across-the-warm-hall.jpg",
+    "where": "BathHalls",
+    "thing": "white lamp crystals",
+    "fixed": "The tips are set into the fixed light fitting on its carved stone stand."
+  },
+  {
+    "picture": "bath-across-the-warm-hall.jpg",
+    "where": "BathHalls",
+    "thing": "vessels behind bench",
+    "fixed": "The silver oil baths are lined with metal inside carved marble petals, about 80 cm high."
+  },
+  {
+    "picture": "bath-on-the-warm-ledge.jpg",
+    "where": "BathHalls",
+    "thing": "white lamp crystals",
+    "fixed": "The tips are set into the fixed light fitting on its carved stone stand."
+  },
+  {
+    "picture": "bath-on-the-warm-ledge.jpg",
+    "where": "BathHalls",
+    "thing": "vessels behind bench",
+    "fixed": "The silver oil baths are lined with metal inside carved marble petals, about 80 cm high."
+  },
+  {
+    "picture": "bath-over-the-basin.jpg",
+    "where": "bath",
+    "thing": "white lamp crystals",
+    "fixed": "The tips are set into the fixed light fitting on its carved stone stand."
+  },
+  {
+    "picture": "bath-the-silted-gate.jpg",
+    "where": "bath",
+    "none": true
+  },
+  {
+    "picture": "bath-the-wood-on-arches.jpg",
+    "where": "bath",
+    "none": true
+  },
+  {
+    "picture": "gemin-at-the-cleft.jpg",
+    "where": "gemin",
+    "none": true
+  },
+  {
+    "picture": "gemin-the-cistern.jpg",
+    "where": "VaultsOfGemin",
+    "none": true
+  },
+  {
+    "picture": "gemin-the-listening-room.jpg",
+    "where": "VaultsOfGemin",
+    "thing": "jug shapes by the walls and shelf",
+    "fixed": "These are 78 cm stone resonators built into the floor. Closing the finger bore changes the note."
+  },
+  {
+    "picture": "gemin-the-vault-at-the-foot.jpg",
+    "where": "VaultsOfGemin",
+    "thing": "chest to search",
+    "fixed": "This is a full-size storage container. Loot comes from inside it."
+  },
+  {
+    "picture": "gemin-the-vault-at-the-foot.jpg",
+    "where": "VaultsOfGemin",
+    "thing": "jug shapes by the walls and shelf",
+    "fixed": "These are 78 cm stone resonators built into the floor. Closing the finger bore changes the note."
+  },
+  {
+    "picture": "gemin-two-slabs-on-the-marsh.jpg",
+    "where": "gemin",
+    "none": true
+  },
+  {
+    "picture": "library-before-the-throne.jpg",
+    "where": "BookTunnels",
+    "thing": "large urns",
+    "fixed": "The metre-high stone vessels are 70 cm across. The broken versions have lost their rims."
+  },
+  {
+    "picture": "library-before-the-throne.jpg",
+    "where": "BookTunnels",
+    "thing": "chest to search",
+    "fixed": "This is a full-size storage container. Loot comes from inside it."
+  },
+  {
+    "picture": "library-the-half-cut-hall.jpg",
+    "where": "BookTunnels",
+    "thing": "white crystal outcrops",
+    "fixed": "Seven intersecting growths root through the paving at each patch. Their living tips light the floor."
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "leaf at foot",
+    "item": "Skyrim.esm:108160",
+    "goods": "shelf-slide-0-goods-0"
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "volume on left return",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "shelf-slide-1-goods-1"
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "upper right volume",
+    "item": "Skyrim.esm:0FF7D1",
+    "goods": "shelf-slide-2-goods-2"
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "exposed spines on the hillside",
+    "fixed": "Half-buried courses of waterlogged bindings make up the bank itself. Separate finds rest on projecting shelf ends."
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "book rows in the high presses",
+    "fixed": "Bronze guards hold the swollen mass across each ruined board."
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:109112",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-hillside-of-books.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:0FF7D1",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "white lamp crystals",
+    "fixed": "The tips are set into the fixed light fitting on its carved stone stand."
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "book rows in the high presses",
+    "fixed": "Bronze guards hold the swollen mass across each ruined board."
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:109112",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "dry shelf volumes",
+    "item": "Skyrim.esm:0FF7D1",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "pile below the shelves",
+    "fixed": "This is the upper edge of the compacted bank below the reading floor."
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "loose reading material",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "loose reading material",
+    "item": "Skyrim.esm:033761",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "library-the-shelves-that-stand.jpg",
+    "where": "library",
+    "thing": "loose reading material",
+    "item": "Skyrim.esm:04C3C6",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "library-through-the-books.jpg",
+    "where": "BookTunnels",
+    "thing": "bindings overhead and along both sides",
+    "fixed": "The ends of compressed courses form the two walls and the arch itself."
+  },
+  {
+    "picture": "sculptor-into-the-court.jpg",
+    "where": "SculptorsCourt",
+    "thing": "gold centre of flower",
+    "fixed": "The rain drain runs down through the flags at the centre of the lotus."
+  },
+  {
+    "picture": "sculptor-into-the-court.jpg",
+    "where": "SculptorsCourt",
+    "thing": "long metal piece at right",
+    "fixed": "The rods are fixed in paired stone sockets."
+  },
+  {
+    "picture": "sculptor-into-the-well.jpg",
+    "where": "sculptor",
+    "none": true
+  },
+  {
+    "picture": "sculptor-over-the-stakes.jpg",
+    "where": "sculptor",
+    "none": true
+  },
+  {
+    "picture": "sculptor-the-tomb.jpg",
+    "where": "SculptorsCourt",
+    "thing": "large urns",
+    "fixed": "The metre-high stone vessels are 70 cm across. The broken versions have lost their rims."
+  },
+  {
+    "picture": "sculptor-the-tomb.jpg",
+    "where": "SculptorsCourt",
+    "thing": "chest to search",
+    "fixed": "This is a full-size storage container. Loot comes from inside it."
+  },
+  {
+    "picture": "theatre-among-the-keystones.jpg",
+    "where": "KeystoneHall",
+    "thing": "pointed stones",
+    "fixed": "Through pins suspend the shards from the circular frames."
+  },
+  {
+    "picture": "theatre-at-the-broken-door.jpg",
+    "where": "theatre",
+    "thing": "large urns",
+    "fixed": "The metre-high stone vessels are 70 cm across. The broken versions have lost their rims."
+  },
+  {
+    "picture": "theatre-at-the-tomb.jpg",
+    "where": "KeystoneHall",
+    "thing": "chest to search",
+    "fixed": "This is a full-size storage container. Loot comes from inside it."
+  },
+  {
+    "picture": "theatre-from-behind.jpg",
+    "where": "theatre",
+    "none": true
+  },
+  {
+    "picture": "theatre-from-the-stage.jpg",
+    "where": "theatre",
+    "thing": "white crystal outcrops",
+    "fixed": "Seven intersecting growths root through the paving at each patch. Their living tips light the floor."
+  },
+  {
+    "picture": "theatre-from-the-top-row.jpg",
+    "where": "theatre",
+    "thing": "white crystal outcrops",
+    "fixed": "Seven intersecting growths root through the paving at each patch. Their living tips light the floor."
+  }
+]

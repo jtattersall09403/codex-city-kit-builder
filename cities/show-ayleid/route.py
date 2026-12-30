@@ -392,6 +392,8 @@ def fit(place):
             measures[item["id"]] = np.subtract(item["hi"], item["lo"])
     measures.update({key: item["size"] for key, item in json.loads((folder/"held.json").read_text())["things"].items()})
     tops, bad = {}, []
+    for shelf in getattr(place, "shelf_tops", []):
+        tops[shelf["id"]] = (np.array(shelf["extent"][:2]),None)
     for t in place.things:
         if t["role"] == "container" and not 0 <= t["lock"] <= 5:
             bad.append(f"{t['id']}: lock is outside 0 to 5")
