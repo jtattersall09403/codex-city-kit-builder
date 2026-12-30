@@ -1,0 +1,93 @@
+[
+ {
+  "id": "HungHackle",
+  "name": "Hung hackle-lo",
+  "kind": "harvest",
+  "model": "ARGRcnHungHackle.nif",
+  "size": [
+   0.39,
+   0.41,
+   0.47
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:632A9A",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungFrond",
+  "name": "Hung somnalius fronds",
+  "kind": "harvest",
+  "model": "ARGRcnHungFrond.nif",
+  "size": [
+   0.4,
+   0.37,
+   0.54
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungSwampLeaf",
+  "name": "Hung swamp leaf",
+  "kind": "harvest",
+  "model": "ARGRcnHungSwampLeaf.nif",
+  "size": [
+   0.4,
+   0.34,
+   0.49
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungMoss",
+  "name": "Hung moss",
+  "kind": "harvest",
+  "model": "ARGRcnHungMoss.nif",
+  "size": [
+   0.25,
+   0.24,
+   0.61
+  ],
+  "gives": "Skyrim.esm:057F91",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungBloom",
+  "name": "Hung nightshade",
+  "kind": "harvest",
+  "model": "ARGRcnHungBloom.nif",
+  "size": [
+   0.39,
+   0.33,
+   0.45
+  ],
+  "gives": "Skyrim.esm:02F44C",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungGourds",
+  "name": "Gourds in a net",
+  "kind": "harvest",
+  "model": "ARGRcnHungGourds.nif",
+  "size": [
+   0.32,
+   0.32,
+   0.49
+  ],
+  "gives": "Skyrim.esm:10D666",
+  "why": "Tried the held net basket and hanging baskets: no held piece is food hung in a net."
+ },
+ {
+  "id": "HungRoots",
+  "name": "Trama roots on a string",
+  "kind": "harvest",
+  "model": "ARGRcnHungRoots.nif",
+  "size": [
+   0.11,
+   0.11,
+   0.58
+  ],
+  "gives": "Dragonborn.esm:017008",
+  "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ }
+]

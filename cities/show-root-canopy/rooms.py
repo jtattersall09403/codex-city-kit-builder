@@ -383,6 +383,7 @@ def root_road():
     for x, y, t, l in ((3.0, -.8, 2.5, 1.2), (-1.9, 2.4, -.6, .9), (2.4, 2.1, 1.0, 1.0)):
         sap.run(G_, [(x, y, .05), (x+l*.4*math.cos(t), y+l*.4*math.sin(t), .045), (x+l*math.cos(t), y+l*math.sin(t), .04)], .09)
     F.add(G_, tuple(kn), 0.)
+    hang.mossy(M, .8, low=0., seed=6, foot=1.1)
     # three: the dead road round, and back over the ledge into the hall
     g1 = kn+H.ends[1][0]
     g2 = kn+H.ends[2][0]
@@ -823,6 +824,7 @@ def gill_hall():
     fungus.bed(X, beds, 5, .95, 12)
     V = r.deco['HallThreads'] = mesh.Mesh()
     r.add("HallWay", q.M, what="the way in, sawn open")
+    hang.stained(M, (rk.FLESH,), .55, 6, low=0., foot=1.2)
     r.add("GillHall", M, c, 0, "the white hall")
     r.caps = X
     U_ = mesh.Mesh()

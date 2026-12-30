@@ -58,6 +58,7 @@ def outside():
         p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
         rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
         rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .10], 7, rk.HEART, .45, tip=True)
+    hang.mossy(M, 1., seed=5)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
@@ -89,6 +90,7 @@ def outside():
     M.add(q, tuple(f*1.2))
     L_ = np.array([f*k for k in np.linspace(1.5, 15, 14)])
     hang.green(M, L_, np.linspace(1.75, 1.0, 14), 60, 8, 1., side=.9)
+    hang.mossy(M, .8, seed=6)
     P.put("LeaningTrunk", lx, ly, G(lx, ly)-LUMP-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
     # the nest
     nx, ny = 18.5, 13.5

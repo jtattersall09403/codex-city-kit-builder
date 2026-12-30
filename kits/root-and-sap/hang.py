@@ -396,6 +396,44 @@ def billets(M, at, along, n=(5, 4, 3), long=.7, r=.075, seed=1, col=(1.05, .95, 
     M.hull(np.array([at+f*x*long/2+s*y*w+(0, 0, z) for x in (-1, 1) for y in (-1, 1) for z in (0, len(n)*r*1.75)]))
 
 
+def drift(P, seed=1):
+    """A slow, uneven number from 0 to 1 over space: where moss or a stain has taken and where it has not."""
+    p = rk.rng(seed).uniform(0, 6.28, 9)
+    x, y, z = np.asarray(P, float)[..., 0], np.asarray(P, float)[..., 1], np.asarray(P, float)[..., 2]
+    v = np.sin(1.1*x+.7*y+p[0])*np.sin(.9*y-.6*z+p[1])+.7*np.sin(2.3*x-1.7*z+p[2])*np.sin(2.1*y+1.3*x+p[3])+.5*np.sin(5.1*x+3.7*y+p[4])*np.sin(4.3*z-2.9*y+p[5])
+    return np.clip(.5+.42*v, 0, 1)
+
+
+def mossy(M, amount=.9, mats=(STRAND,), low=None, seed=1, tint=(.56, .86, .30), foot=1.6):
+    """Moss as a colour of the bark itself, thick on what looks up and, with low=, on every side near that height: cards alone lie on it like leaves that fell. No triangle is added."""
+    t = np.array(tint)
+    for k in mats:
+        rows = M.parts.get(k, [])
+        for i, (P, U, C, N) in enumerate(rows):
+            P, N = np.asarray(P), np.asarray(N)
+            u = np.clip(N[..., 2]*1.25+.05, 0, 1)
+            if low is not None:
+                u = np.maximum(u*np.clip(1.2-(P[..., 2]-low)/9, .25, 1), .95*np.exp(-np.clip(P[..., 2]-low, 0, None)/foot))
+            u = np.clip(u*amount*(.25+1.15*drift(P, seed)), 0, .96)[..., None]
+            rows[i] = (P, U, np.asarray(C)*(1-u)+np.asarray(C)*t*u*1.12, N)
+    return M
+
+
+def stained(M, mats, amount=.7, seed=1, tint=(.66, .50, .34), low=None, foot=2.5):
+    """Damp, bruising and the droppings of years on pale flesh: brown in drifts that run down, darkest at the foot."""
+    t = np.array(tint)
+    for k in mats:
+        rows = M.parts.get(k, [])
+        for i, (P, U, C, N) in enumerate(rows):
+            P = np.asarray(P)
+            u = drift(P*(1.6, 1.6, .35), seed)**1.4+.35*drift(P*(4.2, 4.2, .8), seed+1)
+            if low is not None:
+                u = u*.8+.9*np.exp(-np.clip(P[..., 2]-low, 0, None)/foot)
+            u = np.clip(u*amount, 0, .95)[..., None]
+            rows[i] = (P, U, np.asarray(C)*(1-u+t*u), N)
+    return M
+
+
 def undergrowth(M, ground, spots, seed=1, tint=(.80, .95, .66), size=1., keep=None):
     """Moss, fern and creeper over bare mud. ground(x, y) -> height; spots: (x, y, how wide the patch is, how many plants); keep(x, y): False where feet go."""
     g = rk.rng(seed)

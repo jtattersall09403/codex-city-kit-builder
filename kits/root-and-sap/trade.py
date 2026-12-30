@@ -223,7 +223,7 @@ def creel(M, at, r=.22, h=.62, fill="staves", seed=1, col=(1., .92, .75), solid=
             d = np.array([math.cos(a), math.sin(a), 0])
             if fill == "moss":
                 e = np.array([math.cos(a*3), math.sin(a*3), 0])
-                rk.card(M, at+d*u+UP*(h*.93-u*.25)-e*r*.45, np.cross(UP, e)*r*.95, e*r*.9+UP*.02, "mat", (.9, 1., .66), bend=.2, out=UP)
+                rk.card(M, at+d*u+UP*(h*.93-u*.25)-e*r*.45, np.cross(UP, e)*r*.95, e*r*.9+UP*.02, "mat", (.60, .68, .36), bend=.2, out=UP)
             else:
                 v = d*r*1.35+UP*g.uniform(.20, .38)
                 rk.card(M, at+d*u*.3+UP*h*.85, np.cross(d, UP)*r*1.1, v, "fern", np.array((.72, .86, .52))*g.uniform(.75, 1.1), out=unit(UP+d*.4), both=True)

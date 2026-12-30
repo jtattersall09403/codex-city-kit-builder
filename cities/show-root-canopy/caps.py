@@ -40,6 +40,8 @@ def outside():
     M = t.M
     crown.mossed(M, t, 80, -.1, 6., 9, (.70, .80, .42))
     fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
+    hang.stained(M, (rk.FLESH,), .85, 3, low=.3)
+    hang.mossy(M, .7, (rk.FLESH,), low=.3, seed=4, foot=1.1)
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
@@ -65,6 +67,7 @@ def outside():
         for i in range(5):
             b, z = i*1.9+seed, 1.6+i*.95
             fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.2)
+        hang.stained(q.M, (rk.FLESH,), .85, seed, low=0., foot=1.8)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
     spots = [(4.6, -4.0, .6), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6)]
@@ -99,6 +102,7 @@ def outside():
         trade.creel(F, (x, y, G(x, y)-.02), r_h, h_, f_, int(-x*9)+50)
     hang.billets(F, (.9, -4.9, G(.9, -4.9)), (1, .3, 0), (4, 3, 2), .75, .075, 58)
     fungus.twigs(F, [(x, y, G(x, y)+.02) for x, y in ((4.8, -5.2), (-5.4, -3.2), (2.2, -9.0), (-7.0, 4.2), (7.4, .2))], 63, 9, 1.1, (.62, .54, .44))
+    hang.mossy(F, 1., seed=8)
     P.put("ShoreWood", 0, 0, 0, 0, "a mossy trunk across the shore, creels and split wood by the landing", F, True)
     P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
     P.put("Boat", -10.6, -11.0, -.20, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))

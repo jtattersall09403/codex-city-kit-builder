@@ -57,6 +57,7 @@ def outside():
     crown.vines(M, [C[k]+rk.unit(np.cross(f[k], (0, 0, 1.)))*sd*R[k]*.9-(0, 0, R[k]*.3) for k in range(5, len(C)-8) for sd in (-1, 1)], 1, 1.7, 9)
     g_ = rk.rng(8)
     sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]-(0, 0, .15) for i in range(12)], 3, 1.5, .06)
+    hang.mossy(M, .8, seed=5)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)
     # two more that hold the bank up, and what runs over the shelf
     M = mesh.Mesh()
@@ -77,6 +78,7 @@ def outside():
         Q[:, 2] += t*.45
         Q[0, 2] -= t*2
         rk.tube(M, Q, [t*1.2, t, t*.75, t*.3], 6 if t > .1 else 5, rk.STRAND, rk.DEAD*g_.uniform(.6, 1.), tip=True)
+    hang.mossy(M, .85, seed=6)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
     for i in range(5):
@@ -103,6 +105,7 @@ def outside():
         M_ = mesh.Mesh()
         A_, r_ = roots.great(M_, [(-l_/2, 0, .22), (0, .1, .26), (l_/2, 0, .18)], [.34, .38, .30], rk.DEAD, sides=12, plies=2, n=8, strands=1, ends=(True, True), seed=50+i)
         hang.green(M_, A_, r_, 22, 51+i, .6, ("mat", "mat", "fern"), .9, (.66, .76, .40))
+        hang.mossy(M_, 1., seed=7+i)
         P.put(f"DownLog{i}", x, y, None, a_, "a log that came down with the bank", M_)
     P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
     m = road.mouth(3, rk.DEAD)

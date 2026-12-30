@@ -42,6 +42,7 @@ def outside():
     hang.green(a, top[:, :3]-(0, 0, .95), .97, 150, 21, .8, ("mat", "mat", "mat", "mat", "fern", "trails"), 1.5, (.66, .76, .38), bare=.75)
     hang.hair(a, top[:, :3]-(0, 0, .95), .95, 46, 1.5, 22, rk.LIVE)
     crown.vines(a, [p_-(0, sd*.8, 1.0) for p_ in top[2:-2] for sd in (-1, 1)], 1, 1.5, 23)
+    hang.mossy(a, 1., seed=3)
     P.put("Arch", -1.2, -2.0, .55, .08, "the root's great hump, steps pared along its back", a, True)
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
     A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
@@ -50,6 +51,7 @@ def outside():
     hang.green(M, A_, r_, 170, 4, 1., ("mat", "mat", "mat", "fern", "ivy", "trails"), 1.4)
     hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
     roots.great(M, [(-17.5, 1.5, -.6), (-17.0, 4.5, 1.4), (-16.0, 8.0, 3.6), (-15.6, 11.5, 3.0)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
+    hang.mossy(M, 1., seed=4)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
     # the egg-minders' woven room, leaning into the root where it lands
     from rooms import minder_ball
@@ -138,7 +140,7 @@ def outside():
     hang.billets(F, (9.4, 2.0, G(9.4, 2.0)), (1, .5, 0), (4, 3, 2), .7, .07, 8)
     trade.stretched(F, (3.9, 4.4, G(3.9, 4.4)+.1), (.5, -.85, 0), .9, 1.3, 5, lean=-.15)
     for x, y in ((8.2, 6.6), (12.6, 8.2)):
-        hang.litter(F, (x, y, G(x, y)+.02), 1.8, 90, int(x), long=(.15, .5))
+        hang.litter(F, (x, y, G(x, y)+.02), 2.2, 170, int(x), long=(.15, .5))
     P.put("WardenYard", 0, 0, 0, 0, "creels, cut sedge in bundles and a skin to dry", F, True)
     P.put("WardenWork", 0, 0, 0, 0, "a basket half made, as big as its maker", M)
     M = mesh.Mesh()
