@@ -43,7 +43,7 @@ def pole(m, a, b, r, stock, kind='pole', col=.88, sides=7, taper=.86, tide=None,
         sides = min(sides, 6 if r > .06 else 5); n = max(2, round(L/.46)); S, R, dark = [0.], [r], [.9]
         for i in range(1, n): s = (i+g.uniform(-.12, .12))/n; e = min(.012/L, .2/n); S += [s-e, s, s+e]; R += [r*.97, r*1.10, r*.95]; dark += [1., 1.12, .62]
         S, R, dark = np.r_[S, 1.], np.r_[R, r]*(1-(1-taper)*np.r_[S, 1.]), np.r_[dark, .95]; bend = np.zeros((len(S), 2)); row = 'bark'
-    A = np.linspace(0, math.tau, sides+1); C = a+(b-a)*S[:, None]+x*bend[:, :1]+y*bend[:, 1:]; P = C[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*y); i, half = np.arange(sides+1), (sides+1)//2; t = np.where(i <= half, i/half, (sides-i)/(sides-half)); t = .04+.92*t if kind == 'pole' else .22+.5*t; u0 = g.random(); c = np.ones((len(S), sides+1, 3))*(col*g.uniform(.92, 1.06)*dark)[:, None, None]
+    A = np.linspace(0, math.tau, sides+1); C = a+(b-a)*S[:, None]+x*bend[:, :1]+y*bend[:, 1:]; P = C[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*y); i, half = np.arange(sides+1), (sides+1)//2; t = np.where(i <= half, i/half, (sides-i)/(sides-half)); t = .04+.92*t if kind == 'pole' else .22+.5*t; u0 = g.random(); c = np.ones((len(S), sides+1, 3))*np.asarray(col, float)*(g.uniform(.92, 1.06)*dark)[:, None, None]
     if tide is not None: c = c*(1-np.clip(1-(P[..., 2]-tide)/.70, 0, 1)[..., None]*np.array([.58, .48, .66]))
     m.grid(stock.mat, P, np.stack(np.broadcast_arrays((u0+S*L/stock.metres)[:, None], stock.v(row, t)[None]), -1), c, True, flip=True)
     end = 'end' if 'end' in stock.rows else row; size = stock.tall(end)/stock.metres*.48; o = math.floor(g.random()/(2*size+.004))*(2*size+.004)+size+.002

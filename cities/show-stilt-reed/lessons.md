@@ -12,3 +12,6 @@
 | A tint above 1 did nothing in the file | Vertex colours are cut to 1: lighten the sheet, darken with the tint |
 | Words of a reader turned into item ids by a rule gave answers that passed the check and were false | Each answer is written by hand from the goods rows that lie in that very space |
 | One reader's verdict moved by five pairs of 17 between two sittings of the same work | Score square by square with `tools/closeup.py` |
+| Arch stones set by hand at even angles stood apart | `mason.arch` cuts every stone to its neighbour's joint and lays the mortar behind |
+| A bust put together from balls stayed a lump at any count | `sculpt.py` lets a grid down onto one distance field, dense at the face |
+| A net drawn as a flat lattice read as wire | `fit.netting` lays its cords over a heap's own height field |

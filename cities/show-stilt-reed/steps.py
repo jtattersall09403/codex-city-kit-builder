@@ -7,7 +7,7 @@ ROSE = House(COAST, square(4.2, 5.4), [Door(0, 1.3), Win(0, 3.1, wide=.8), Win(1
 V1, V2 = (0., 0.), (12.2, 8.4)
 ZH, ZR, ZL = 3.6, 6.0, 1.2
 RO = (-10.2, 4.2)
-VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.6, 1.3, 2.3)], floor=-.62)
+VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0, -1.0, 1.0, 1.7), (1, 7.0, -1.0, 1.0, 1.7), (3, 2.6, -1.0, 1.0, 1.7), (0, 1.5, -1.0, 1.0, 1.7)], doors=[(0, 4.4, -.6, 1.3, 2.3)], floor=-.62, coats=.30)
 
 
 def ground(x, y):
@@ -65,7 +65,7 @@ def build():
     legs("LegsWalk", [(9.5, 0), (10.9, 0), (9.5, -2.4), (10.9, -2.4), (9.5, 4.3), (10.9, 4.3)], ZL)
     s.put("LampLow", lambda: gear.lamp(COAST, "post"), (9.1, -4.9, ZL), 0, "lamp at the water boards")
     # the villa with squatters in it
-    s.put("VillaDry", lambda: old.villa(8.4, 7.2, -3.4, (3.0, 1.9, 4.2, 4.0), doors=[(0, 2.2, .9, 1.5, 3.4)], wins=[(3, 2.2, 1.7, 1.0, 1.3), (3, 5.0, 1.7, 1.0, 1.3), (2, 2.4, 1.7, 1.0, 1.3), (1, 2.6, -1.9, 1., 1.4), (0, 6.0, -1.9, 1., 1.4)], roof=(.5, 1.), floor=1.18, seed=2), (*V2, 0), 0, "the villa with squatters in it", kind="building")
+    s.put("VillaDry", lambda: old.villa(8.4, 7.2, -3.4, (3.0, 1.9, 4.2, 4.0), doors=[(0, 2.2, .9, 1.5, 3.4)], wins=[(3, 2.2, 1.7, 1.0, 1.3), (3, 5.0, 1.7, 1.0, 1.3), (2, 2.4, 1.7, 1.0, 1.3), (1, 2.6, -1.9, 1., 1.4), (0, 6.0, -1.9, 1., 1.4)], roof=(.5, 1.), floor=1.18, seed=2, coats=.62), (*V2, 0), 0, "the villa with squatters in it", kind="building")
     s.put("Fence", fence, (V2[0]-4.2+2.2, V2[1]-3.6, 1.2), 0, "the squatters' fence")
     x, y = V2
     for key, make, dx, dy, dz, a, what in (

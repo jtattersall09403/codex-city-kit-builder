@@ -1,13 +1,14 @@
 """Scene 4: two harbours face each other. West, a corner of Archon: the Company's brick arcade with its doors under water and a stilt house on its roof. East, the Topal coast: half a ship for a house, a slip, a haul-wheel, fires in the ground."""
 import base  # noqa: F401
 from base import *  # noqa: F403
+import mason
 
 ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, wall="matband", seed=31)
 NB, BAYW, X0 = 5, 4.8, -26.
 QZ, RZ = 1.2, 4.4
 HULLAT = (17.4, 9.0, 1.3)
 HTURN = math.pi+.42
-HULL = dict(l=12.6, b=5.2, d=2.75, cut=.24, enddoor=0., post=.6, seed=2)
+HULL = dict(l=12.6, b=5.2, d=2.75, cut=.24, enddoor=0., post=.6, seed=2, lights=((1, .47, .66), (1, .73, .66), (-1, .62, .66)))
 
 
 def ground(x, y):
@@ -41,13 +42,14 @@ def build():
         if i == 2:
             s.door("harbour/vault", "Vault", "LeafVault", lambda: leaf(ARCHON, 1.3, 2.12, "plank", 3), (x, .87, QZ+.01), 0., "the warehouse's upper door", out=1.7)
         else:
-            s.put("Shut", shut, (x, .84, QZ), 0, f"a store's shut hatch {i}")
+            k = (1, 0, None, 0, 1)[i]
+            s.put(f"Shut{k}", lambda k=k: shut(k), (x, .84, QZ), 0, f"a store's shut door {i}")
     s.door("harbour/vault-under", "Vault", "LeafUnder", under, (vx, .86, -3.0), 0., "the warehouse's door under the water", partner="Vault/arch", out=2.4)
     for i in range(2, NB):
         if i != 2:
             s.put("LeafUnder", under, (X0+BAYW*i+2.4, .86, -3.0), 0, f"a store's door under the water {i}")
-        s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i, -1.1, -3.0), i, f"lamp stone on the harbour floor {i}")
-        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -1.85), (.50, .95, .85), 5.5, 1.1, "the lamp stone")
+        s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i, -1.35, -3.0), i, f"lamp stone on the harbour floor {i}")
+        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -2.1), (.50, .95, .85), 2.4, 1.1, "the lamp stone")
     s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
     s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
     s.put("StairRoof", lambda: frame.stair(3.2, 3.2, 1.2, ARCHON, "n"), (X0-3.4, -1.2, QZ), 0, "stair to the roof road")
@@ -87,22 +89,50 @@ def endwall(side=1):
         P = [V(0, y[0], a), V(0, y[1], a), V(0, y[1], b), V(0, y[0], b)]
         m.quad("SrBrick", *P, f.uv(np.array([0, 6, 6, 0]), np.array([a, a, b, b])+3, "SrBrick"), np.clip(old.green(np.array(P), 0.), 0, 1))
     m.box("SrBrick", (.05*side, 3., 4.4), (.24, 6., .62), col=.9, skip="b")
-    craft.member(m, V(.05*side, -.1, 5.08), V(.05*side, 6.1, 5.08), .36, .13, old.STONE, "all", arris=.02)
-    for z in (4.08, 1.08):
-        craft.member(m, V(.05*side, 0, z), V(.05*side, 6, z), .22, .20, old.STONE, "all")
+    for k in range(7):
+        craft.member(m, V(.05*side, -.1+.886*k+.005, 5.08), V(.05*side, -.1+.886*(k+1)-.005, 5.08), .38, .13, old.STONE, "all", arris=.02, col=.84+.14*(k*7 % 3)/2, seed=k)
+    for z in (4.28, 1.08):
+        for k in range(6):
+            craft.member(m, V(.06*side, k+.004, z), V(.06*side, k+.996, z), .30, .18, old.STONE, "all", arris=.016, col=.84+.14*(k*5 % 3)/2, seed=k)
+    for k in range(4):          # its own pier at the corner that looks at the water
+        mason.stone(m, (.12*side, .30, -.45+.34*k), (.60, (.74, .56)[k % 2], .34), 0, 0, old.STONE, lambda P: old._weather(P, .1), k+30, .02)
+    w = mason.blob(3., 1.6, 1.4, .6, 3).union(mason.blob(4.6, 3.6, .9, .4, 4)).union(mason.blob(1.4, 3.2, .8, .5, 5))
+    import shapely
+    mason.laid(m, (0, 0) if side > 0 else (0, 6), (0, 6) if side > 0 else (0, 0), 0, 4.1, keep=lambda s, h: w.contains(shapely.Point(s, h)), bed=False, seed=4, col=lambda P: old._weather(P, .1))
     m.solid((-.15*side, 3, .7), (.3, 6, 7.4))
     m.solid((.05*side, 3, 4.75), (.3, 6, .7))
-    m.box("SrBrick", (0, -.16, -3), (.62, .34, 6.9), col=.92)
-    m.box("SrWhite", (0, -.18, 3.9), (.70, .42, .16))
+    old.buttress(m, 0, 0, -3., 3.45, ring=True, seed=side+4)
     return m
 
 
-def shut():
-    """A store that is not in use: its door boarded over with three planks and a bar."""
+def shut(kind=0):
+    """A store that is not in use, seen under its arch. 0: an iron gate with the dark behind it; 1: a planked door in iron straps; 2: a door boarded over with whatever was at hand."""
     m = Mesh()
-    m.add(leaf(ARCHON, 1.3, 2.12, "plank", 6))
-    for z in (.5, 1.2, 1.8):
-        craft.member(m, (-.82, -.10, z), (.82, -.10, z+.05), .035, .20, WOOD, "board2", up=(0, 0, 1), seed=int(z*9))
+    if kind == 0:
+        m.quad("SrDark", V(-.65, .05, 0), V(.65, .05, 0), V(.65, .05, 2.12), V(-.65, .05, 2.12), None, .10)
+        for i in range(8):
+            x = -.56+.16*i
+            craft.rope(m, [V(x, -.02, .03), V(x, -.02, 2.10)], .016, IRON, "bar", sides=6, tail=False, col=.8)
+        for z in (.12, .78, 1.42, 2.0):
+            craft.member(m, (-.64, -.03, z), (.64, -.03, z), .022, .065, IRON, "strap", arris=.004, col=.8)
+            for i in range(8):
+                craft.pin(m, V(-.56+.16*i, .0, z), V(-.56+.16*i, -.045, z), .013, IRON, "bar", heads=(False, True))
+        m.box(IRON.mat, (.50, -.05, 1.0), (.14, .06, .20), col=.55)
+        m.solid((0, 0, 1.06), (1.3, .1, 2.12))
+        return m
+    m.add(leaf(ARCHON, 1.3, 2.12, "plank", 6+kind))
+    m.solid((0, 0, 1.06), (1.3, .1, 2.12))
+    if kind == 1:
+        for z in (.34, 1.08, 1.80):
+            craft.member(m, (-.63, -.062, z), (.40, -.062, z), .014, .085, IRON, "strap", arris=.004, col=.85)
+            for i in range(5):
+                craft.pin(m, V(-.56+.22*i, -.03, z), V(-.56+.22*i, -.071, z), .014, IRON, "bar", heads=(False, True))
+        craft.rope(m, [V(.48+.075*math.sin(a), -.09, 1.02+.075*math.cos(a)) for a in np.linspace(0, 2*math.pi, 11)], .012, IRON, "bar", sides=5, tail=False, col=.8)
+    else:
+        for z, t in ((.5, .09), (1.16, -.07), (1.8, .04)):
+            craft.member(m, (-.80, -.10, z), (.80, -.10, z+t), .035, .20, WOOD, "board2", up=(0, 0, 1), arris=.008, col=.82, seed=int(z*9))
+            for s_ in (-1, 1):
+                craft.pin(m, V(s_*.66, -.08, z+t/2+s_*t/2), V(s_*.66, -.122, z+t/2+s_*t/2), .013, IRON, "bar", heads=(False, True))
     return m
 
 
@@ -176,7 +206,7 @@ def east(s, g):
     x, y = turned((7.4, 0), 0., (12.0, -9.0))
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
     s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
-    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, DARK, "lapped", oars=False, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, WOOD, "lapped", oars=True, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
     for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
             ("RackEast", lambda: water.rack(3.2, 2.1, SOUL, seed=9), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
             ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),
