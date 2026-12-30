@@ -25,7 +25,7 @@ SKIP = {'RcDark'}
 
 
 def outside(n):
-    sc = importlib.import_module(n).make(); return n, sc.at, sc.pieces, sc.refs, sc.fires, sc.doors, sc.waters, sc.lights, heights(sc)
+    sc = importlib.import_module(n).make(); return n, sc.at, sc.pieces, sc.refs, sc.fires, sc.doors, sc.waters, sc.lights, sc.plants, heights(sc)
 
 
 def heights(sc):
@@ -68,14 +68,14 @@ GROUND = {}
 
 def main():
     with ProcessPoolExecutor(4) as ex: O, I = ex.map(outside, SCENES), ex.map(inside, insides.ALL); O, I = list(O), list(I)
-    P, R, F, X, W = {}, [], [], [], []; sha = lambda *q: hashlib.sha1(repr(q).encode()).hexdigest()[:16]; w = lambda at, p: [round(float(a+b)*U, 1) for a, b in zip((*at, 0.), p)]
+    P, R, F, X, W, G = {}, [], [], [], [], []; sha = lambda *q: hashlib.sha1(repr(q).encode()).hexdigest()[:16]; w = lambda at, p: [round(float(a+b)*U, 1) for a, b in zip((*at, 0.), p)]
     for k, a in (('Leaf', ('plank',)), ('LeafLow', ('plank', 1.3, 2.05)), ('LeafMat', ('mat',))): P[k] = houses.leaf(*a)
     room_door = {}
     for n, Q in I:
         P.update({k: m for k, m in Q.items()}); rec = json.loads((D/'rooms'/n/'room.json').read_text())
         for d in rec['doors']: room_door[d['slot']] = (n, d)
-    for n, at, Q, refs, fires, doors, waters, lights, ground in O:
-        GROUND[n] = at, ground
+    for n, at, Q, refs, fires, doors, waters, lights, plants, ground in O:
+        GROUND[n] = at, ground; G += [{**q, 'at': w(at, q['at']), 'scene': n, 'setting': q['kind'] in ('tree', 'slim')} for q in plants]
         new = {}          # two scenes may call two things by one name: the second takes its scene's initial
         for k, m in Q.items():
             same = k in P and P[k].count == m.count and np.allclose(P[k].bounds(), m.bounds(), atol=.01); new[k] = k if k not in P or same else k+n[0].upper(); P.setdefault(new[k], m)
@@ -88,7 +88,7 @@ def main():
             X.append(dict(id=out, slot=out, building=n, kind='entry', key='ARGRc'+d['key'], pos=w(at, d['at']), turn=round(-d['yaw'], 4), middle=w(at, mid), arrival=w(at, d['out']), facing=round(-(a-math.pi/2), 4), partner=back, what=f'into {room}'))
             p = r['position']; X.append(dict(id=back, slot=back, building=room, kind='entry', room=f'rooms/{room}', key=r['base'], pos=[round(v*U, 1) for v in p[:3]], turn=round(-p[3], 4), middle=[round(v*U, 1) for v in (*p[:2], p[2]+1.15)], arrival=[round(v*U, 1) for v in r['arrival'][:3]], facing=round(-r['arrival'][3], 4), partner=out, what=f'out of {room}'))
     print(len(P), 'models', len(R), 'placed', len(X), 'doors', {k: m.count for k, m in P.items() if m.count > 6000})
-    room_keys = {k for _, Q in I for k in Q}; kind = lambda k, m: {'kind': 'room'} if k in room_keys else {'big': True} if m.count > 6000 or len(m.parts) > 9 else {'kind': 'ware'} if k.startswith('Jar') else {}
+    room_keys = {k for _, Q in I for k in Q}; kind = lambda k, m: {'kind': 'hall' if k in ('Kiln', 'BuriedStreet', 'Burrow') else 'room'} if k in room_keys else {'big': True} if m.count > 6000 or len(m.parts) > 9 else {'kind': 'ware'} if k.startswith('Jar') else {}
     models = [dict(path=D/f'Data/meshes/Argonia/RedClay/ARGRc{k}.nif', parts={q: v for q, v in m.merged().items()}, boxes=m.boxes, hulls=m.hulls, goods=False, **kind(k, m)) for k, m in P.items()]; looks = {**stock.LOOKS, 'dye': dict(sheet='RedClay\\RcDye', gloss=300, spec=.6)}
     n = nif.write(models, 'Argonia', looks); print(len(n), 'written', sum(v['triangles'] for v in n.values()), 'triangles')
     big = {k: far(m) for k, m in P.items() if k not in room_keys and np.ptp(m.bounds(), axis=0).max() > 7.}; f = nif.write([dict(path=D/f'Data/LOD/meshes/Argonia/RedClay/ARGRc{k}_lod_0.nif', name=f'ARGRc{k}_lod_0', far=True, parts=m.merged()) for k, m in big.items()], 'Argonia', looks); (D/'lod').mkdir(exist_ok=True)
@@ -96,7 +96,7 @@ def main():
     B = {}
     for k, m in P.items(): lo, hi = m.bounds(); B['ARGRc'+k] = dict(model=f'Argonia\\RedClay\\ARGRc{k}.nif', sig='DOOR' if k.startswith('Leaf') else 'STAT', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
     J = lambda name, v: (D/name).write_text(json.dumps(v, indent=1)+'\n')
-    J('bases.json', B); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in R)); J('interactions.json', X); J('fires.json', F); J('water.json', W); J('counts.json', dict(anchor=[0, 0], placed=len(R), models=len(B), doors=len(X), rooms=len(I), textures=len(TEX))); J('lights.json', []); J('plants.json', []); J('reservations.json', [])
+    J('bases.json', B); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in R)); J('interactions.json', X); J('fires.json', F); J('water.json', W); J('counts.json', dict(anchor=[0, 0], placed=len(R), models=len(B), doors=len(X), rooms=len(I), textures=len(TEX))); J('lights.json', []); J('plants.json', G); J('reservations.json', [])
     land()
     t = D/'Data/textures/Argonia/RedClay'; want = [k for k in {**stock.LOOKS, 'RcDye': 0} if (D/f'maps/{k}_d.png').exists() and (not (t/f'{k}.dds').exists() or (t/f'{k}.dds').stat().st_mtime < (D/f'maps/{k}_d.png').stat().st_mtime)]
     if want: print(dds.pack(D/'maps', t, want, {}, 3))

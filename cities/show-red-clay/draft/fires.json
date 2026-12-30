@@ -140,6 +140,40 @@
   "why": "smoke"
  },
  {
+  "kind": "cook",
+  "at": [
+   -1150.4,
+   14003.6,
+   46.2
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   -1174.2,
+   13956.8,
+   62.0
+  ],
+  "width": 0.56,
+  "id": "red-clay/lakewall/shoreoven0-0-2"
+ },
+ {
+  "kind": "cook",
+  "at": [
+   967.8,
+   13914.0,
+   46.2
+  ],
+  "light": true,
+  "fixture": "built in",
+  "light_at": [
+   989.9,
+   13866.4,
+   62.0
+  ],
+  "width": 0.56,
+  "id": "red-clay/lakewall/shoreoven1-0-3"
+ },
+ {
   "kind": "smoke",
   "at": [
    2243.8,
@@ -148,7 +182,7 @@
   ],
   "light": false,
   "fixture": "built in",
-  "id": "red-clay/lakewall/bridge-0-2",
+  "id": "red-clay/lakewall/bridge-0-4",
   "why": "smoke"
  },
  {

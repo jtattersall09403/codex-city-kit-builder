@@ -9,10 +9,21 @@ import houses
 import yard
 from lite import wares, works
 from lite.mesh import Mesh
-from stock import BORDER, DUNMER, DYES, FIBRE, GLASS_, METAL, OCHRE, SHELF, SLIP, TROD, WHITE, WOOD
+from stock import BORDER, DUNMER, DYES, FIBRE, GLASS_, METAL, OCHRE, SHELF, SLIP, TROD, VINE, WHITE, WOOD
 
 
 def ground(x, y): return .05*np.sin(x*.4)*np.sin(y*.3)-1.5*np.exp(-((x-2.6)/2.2)**2)*np.clip((14-y)/3, 0, 1)*np.clip((y+40)/4, 0, 1)-1.3*np.exp(-((x-2.6)/6.)**2-((y-7.5)/4.)**2)
+
+
+def ivy(sc):
+    """Green out of the joints of the old stone: up the shelves from the ground, and over their edges."""
+    from lite import climber
+    from lite.mesh import Face
+    m = Mesh(); wall = lambda x0, x1, y0, y1, z: Face((x0, y0, 0), (x1, y0, 0), (x0, y1, z), (x1, y1, z)); f, e = wall(-19., -2., 4.42, 4.68, 5.2), wall(6.2, 19.1, 5.50, 5.76, 5.2)
+    for i, (F, x, h, w) in enumerate(((f, 5.2, 3.6, 2.6), (f, 9.4, 2.2, 1.8), (f, 16.0, 4.4, 2.4), (e, 3.0, 4.2, 2.6), (e, 8.6, 2.6, 2.0), (e, 12.0, 3.6, 2.0))): climber.climb(m, F, x, VINE, high=h, wide=w, seed=i+3)
+    F, E = wall(-19., -2., 4.34, 4.34, 5.75), wall(6.2, 19.1, 5.36, 5.36, 5.75)
+    for i, (G, a, b, d) in enumerate(((F, 6.8, 9.6, 1.5), (F, 13.2, 15.2, 1.9), (E, .6, 2.6, 1.7), (E, 6.2, 9.4, 1.4))): climber.spill(m, G, a, b, VINE, drop=d, back=.3, seed=i+20)
+    sc.put('ShelfIvy', m)
 
 
 def make():
@@ -23,15 +34,15 @@ def make():
     t = border.stone('Tower', 72); border.stone_block(t, (-3.9, 10.9), 4.8, 4.8, 10.2, Z, .055, course=(3.6, 7.2), steps=2, horns=True); [border.slit(t, (-3.9, 8.68+.055*q, Z+q), -90*DEG) for q in (2.0, 5.4, 8.4)]; border.slit(t, (-1.88, 10.9, Z+5.4), 0.); sc.site(t, 6200, h=.12)
     e = border.stone('ShelfEast', 73); border.stone_block(e, (12.6, 9.6), 13., 8., Z, course=(3.2,), crown=.4, ribs=False); e.b.dig(clay.block((6.9, 8.2, Z+.7), (2.4, 1.7, 1.2), 0, .02), k=0.); e.b.flat(clay.block((12.6, 9.6, Z-.1), (11.6, 6.6, .3), 0, .01)); border.stone_block(e, (14.8, 10.4), 5.6, 5.6, 5.6, Z, .07, course=(3.6,), steps=2, horns=True); [border.slit(e, (14.8, 7.72+.07*q, Z+q), -90*DEG) for q in (2., 4.9)]; sc.site(e, 7500, h=.15)
     sc.small('Span', border.span((-2.5, 8.2, Z+.06), (7.2, 8.2, Z+.06), 1.7, .35), (0, 0, 0, 0))
-    c = earth.Site('Cliff', 74, DUNMER, BORDER, uneven=(.55, 5.), hand=(.06, 1.1), rain=(.30, 1.9)); c.b.flat_ = None; c.b.put(clay.block((-9., 18.5, 5.), (24., 8., 13.), 0, 1.2), clay.block((14.5, 18.5, 5.), (20., 8., 12.), 0, 1.2), clay.block((2.6, 21.5, 5.4), (9., 4., 11.4), 0, .8), k=1.2); c.b.rule(lambda C, n: n[:, 2] > .6, TROD, (.62, .72, .46)); c.b.rule(lambda C, n: n[:, 2] > -2, 'RcMud', (.86, .84, .86)); c.m.solid((-9., 18.5, 5.), (23., 7.4, 12.6)); c.m.solid((14.5, 18.5, 5.), (19., 7.4, 11.6)); sc.site(c, 15000, h=.24)
-    a = border.stone('Arch', 75, WHITE); border.white_arch(a, (2.6, 17.4, -.6), -90*DEG, 4.6, 8.2, 1.1); border.white_arch(a, (2.6, 14.6, -.6), -90*DEG, 3.4, 5.4, .9, broken=True); sc.site(a, 8000, h=.12); sc.put('Fall', border.fall((2.6, 19.3), -90*DEG, 3.2, -1., 11.))
+    c = earth.Site('Cliff', 74, DUNMER, BORDER, uneven=(.55, 5.), hand=(.06, 1.1), rain=(.30, 1.9)); c.b.flat_ = None; c.b.put(clay.block((-9., 18.5, 5.), (24., 8., 13.), 0, 1.2), clay.block((14.5, 18.5, 5.), (20., 8., 12.), 0, 1.2), clay.block((2.6, 21.5, 5.), (9., 5., 11.8), 0, .8), k=1.2); c.b.rule(lambda C, n: n[:, 2] > .6, TROD, (.62, .72, .46)); c.b.rule(lambda C, n: n[:, 2] > -2, 'RcMud', (.86, .84, .86)); c.m.solid((-9., 18.5, 5.), (23., 7.4, 12.6)); c.m.solid((14.5, 18.5, 5.), (19., 7.4, 11.6)); sc.site(c, 15000, h=.24)
+    a = border.stone('Arch', 75, WHITE); border.white_arch(a, (2.6, 17.4, -.6), -90*DEG, 4.6, 8.2, 1.1); border.white_arch(a, (2.6, 14.6, -.6), -90*DEG, 3.4, 5.4, .9, broken=True); sc.site(a, 8000, h=.12); b_ = border.stone('ArchHigh', 79, WHITE); border.white_arch(b_, (.6, 20.6, 10.8), -90*DEG, 3.0, 6.4, .8); border.white_arch(b_, (4.6, 21.6, 10.6), -90*DEG, 3.0, 5.2, .8, broken=True); sc.site(b_, 6000, h=.12)
     m = earth.Site('Foot', 76, 'RcMud', BORDER, uneven=(.06, 1.7), rain=(.07, 1.2)); earth.terrace(m, (-8.6, -5.4), 6.4, 0, 1.1); earth.stair(m, [(-5.2, -13.6, 0), (-6.4, -12.0, 1.1), (-6.9, -11.2, 1.1)], 1.7); sc.site(m, 5000, h=.15)
-    sc.part('HerbHut', 77, 9000, lambda s: houses.round_house(s, (-8.8, -5.2), 3.8, 1.1, -72*DEG, windows=(-128*DEG, -18*DEG, 120*DEG), band='teeth', seed=5, rise=2.8, mat=OCHRE, over=.7), wall=OCHRE, climate=BORDER)
+    sc.part('HerbHut', 77, 9000, lambda s: houses.round_house(s, (-8.8, -5.2), 3.8, 1.1, -72*DEG, windows=(-128*DEG, -18*DEG, 120*DEG), band='teeth', seed=5, rise=2.9, mat=OCHRE, over=1.0, shag=.8), wall=OCHRE, climate=BORDER)
     p = earth.Site('Quay', 78, 'RcMud', BORDER, uneven=(.05, 1.7)); yard.bench(p, [(-1.2, -9.), (-.9, -7.), (-1.1, -5.)], 0.); sc.site(p, 700, h=.12); sc.small('LowSpan', border.span((-1.0, -11.8, .12), (6.4, -11.4, .12), 1.8, -.25, 4), (0, 0, 0, 0))
     sc.small('Granary', yard.granary(seed=4), (-15.6, -8.6, 0, 40*DEG), (9.6, -7.4, 0, -60*DEG)); L, F = wares.lantern('box', 'post', METAL, glass(), FIBRE, WOOD, high=2.9); sc.small('LampPost', L, (-3.4, -13.2, 0, 0), (7.8, -9.4, 0, 1.), (-15.6, 2.6, 0, .5), (-6.9, 5.4, Z+.05, 0)); [wares.burn(sc.fires, f'lamp-{i}', p, y, fixture='LampPost') if False else sc.fires.extend(lamp(F, i, p, y)) for i, (p, y) in enumerate((((-3.4, -13.2, 0), 0), ((7.8, -9.4, 0), 1.), ((-15.6, 2.6, 0), .5), ((-6.9, 5.4, Z+.05), 0)))]
     sc.small('Stall', works.canopy(3.2, 2.4, DYES, 'yellow', WOOD, FIBRE), (10.6, -12.4, 0, .25), (4.6+6., -2.6, 0, -1.2)); sc.small('Counter', counter(), (10.6, -12.2, 0, .25), (10.6, -2.6, 0, -1.2)); sc.small('Jar', wares.jar(SHELF, 'ware0', .86, .28), (-5.2, -9.0, 1.1, 0), (-11.4, -9.6, 1.1, 1), (8.6, -13.2, 0, 2)); sc.small('JarB', wares.jar(SHELF, 'ware1', .62, .22), (-4.7, -8.4, 1.1, 0), (12.5, -13., 0, 1)); sc.small('Boat', works.boat(5.2, 1.4, .56, WOOD, 'smooth', FIBRE), (2.6, -17.5, -.62, 90*DEG))
     sc.waters = [([(-90, -90), (90, -90), (90, 90), (-90, 90)], -.62)]; sc.bare = lambda x, y: np.clip(1.7-np.hypot(x, y+3)/14, 0, 1)
-    sc.views = {'front': ((3.5, -31, 2.0), (-.6, 6, 5.2), 26), 'west': ((-29, -15, 1.9), (-6, 5, 4.6), 26), 'east': ((25, -18, 1.9), (0, 4, 4.6), 26), 'house': ((-1.6, -16.8, 1.7), (-8, -4, 2.6), 24), 'shelf': ((-15.6, 5.4, Z+1.75), (4, 9.4, Z+1.9), 20), 'under': ((1.0, -4.5, 1.7), (2.8, 16, 4.6), 22), 'back': ((-26, 27, 9.), (0, 6, 7.), 26)}; return sc
+    sc.views = {'front': ((3.5, -31, 2.0), (-.6, 6, 5.2), 26), 'west': ((-29, -15, 1.9), (-6, 5, 4.6), 26), 'east': ((25, -18, 1.9), (0, 4, 4.6), 26), 'house': ((-1.6, -16.8, 1.7), (-8, -4, 2.6), 24), 'shelf': ((-15.6, 5.4, Z+1.75), (4, 9.4, Z+1.9), 20), 'under': ((1.0, -4.5, 1.7), (2.8, 16, 4.6), 22), 'back': ((-26, 27, 9.), (0, 6, 7.), 26)}; ivy(sc); sc.grove(20, 54, 90, 9, [(2.6, -16, 6), (0, 13, 21), (-9, -5, 8), (10, -10, 7)], wet=-1.2); sc.grow('fern', .85, *[(x, y) for x, y in ((-18.4, 4.2), (-14.2, 4.), (-11.2, 4.1), (-6.6, 4.3), (-3.2, 3.6), (7.2, 5.2), (11., 5.3), (15.6, 5.2), (18.6, 5.4), (-2.2, -2.), (.2, .8), (5.6, 1.2), (-1., -14.6), (6.4, -14.8), (-14.8, -4.), (-13.6, -10.4), (-3.6, -4.2))]); sc.grow('leafy', 1.1, (-15.8, 4.2), (13.4, 5.1), (-.6, -1.6), (6.2, -3.4), (-16.4, -6.4)); sc.grow('grass', .5, *[(-8.6+7.*math.cos(a), -5.4+7.*math.sin(a)) for a in np.arange(0, 6.2, .33) if abs(a-5.) > .4], *[(x, 4.25+.3*math.sin(x*3)) for x in np.arange(-18, -2.4, .8)], *[(x, 5.35+.2*math.sin(x*3)) for x in np.arange(6.6, 19, .8)]); return sc
 
 
 def lamp(F, i, p, y):

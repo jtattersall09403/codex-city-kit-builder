@@ -27,23 +27,31 @@ def opening(s, at, a, w=1.5, h=2.3, deep=.62, frame=.24, trim=SLIP, tint=1., lea
     v = np.array([-o[1], o[0], 0]); s.m.quad(DARK, *[at-o*(deep+.03)+v*x+[0, 0, z] for x, z in ((-w*.62, -.1), (w*.62, -.1), (w*.62, h+.1), (-w*.62, h+.1))], None, .12); return r
 
 
-def window(s, at, a, r=.34, deep=.42, square=False, lit=True):
-    """A round hole with a clay rim and slats of split cane in it, lamplight behind."""
+def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
+    """A round hole with a clay rim and slats of split cane in it, lamplight behind. tall: a round-topped one instead, so high, 2r wide, a reed blind let half down in it."""
+    if tall: return _tall(s, np.asarray(at, float), a, 2*r, tall, deep, lit, trim)
     at = np.asarray(at, float); o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; s.b.put(clay.blob(at, np.abs(o)*.16+np.abs(v)*(r+.17)+[0, 0, r+.17]+.02), k=.12)
     q = _hole(at, o, v, r, deep); s.b.dig(q, k=.06); A = np.linspace(0, math.tau, 13)[:-1]; c = at-o*(deep-.06)
     s.m.poly(GLASS_, [c+(v*math.cos(t)+np.array([0, 0, math.sin(t)]))*(r+.05) for t in A], [(.5+.42*math.cos(t), .5+.42*math.sin(t)) for t in A], 1. if lit else .3)
     for x in (-.34, 0, .34): works.pole(s.m, c+o*.05+v*x*r*1.5+[0, 0, -math.sqrt(1-x*x*2)*r], c+o*.05+v*x*r*1.5+[0, 0, math.sqrt(1-x*x*2)*r], .022, WOOD, sides=5, caps=(False, False), seed=int(s.g.integers(99)))
 
 
+def _tall(s, at, a, w, h, deep, lit, trim):
+    o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; f = at-[0, 0, h/2]; s.b.put(clay.door(f+o*.02, yaw, w+.34, h+.17, .30, low=.17), k=.10)
+    if trim: e = clay.door(f, yaw, w+.40, h+.20, .8, low=.20); s.b.rule(lambda C, n: e(C.astype('f4')) < 0, trim)
+    s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))][::-1], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
+    cover.reed_wall(s.m, tuple((b+o*.07-v*w*.5)[:2]), tuple((b+o*.07+v*w*.5)[:2]), b[2]+h*.02, h*.5, FIBRE, ragged=.02, seed=int(abs(at[0]*9)) % 50); works.pole(s.m, b+o*.09-v*w*.55+[0, 0, h*.02], b+o*.09+v*w*.55+[0, 0, h*.02], .028, WOOD, sides=6, seed=3)
+
+
 def _hole(at, o, v, r, deep):
     def f(P): q = P-at.astype('f4'); return np.maximum(np.hypot(q @ v.astype('f4'), q[:, 2])-r, np.abs(q @ o.astype('f4')+deep/2-.3)-deep/2-.3)
-    e = r+deep+.4; return clay.Shape(f, at-e, at+e)
+    e = r+deep+.4; return clay.Shape(f, at-e, at+e, True)
 
 
-def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, rafters=14, wall=None, cap=True):
+def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, rafters=14, wall=None, cap=True, shag=0.):
     """A deep reed roof over a round plan R(angle), eave at z, its edge uneven, round at the shoulder. cap: a clay collar round its smoke hole."""
-    g = np.random.default_rng(seed); w = [(n, g.uniform(0, math.tau), g.uniform(.4, 1)) for n in (3, 5, 7)]; wave = lambda a: sum(q*math.sin(n*a+p) for n, p, q in w)/3
-    def f(u, t): a = math.tau*u; e = R(a)+over+.10*wave(a); r = e*(1-t)+collar*.8*t; k = r/e; return np.array([c[0]+r*math.cos(a), c[1]+r*math.sin(a), z+high*(1-k**1.7)-sag*(1-t)**6+.05*wave(a+t)*(1-t)])
+    g = np.random.default_rng(seed); w = [(n, g.uniform(0, math.tau), g.uniform(.4, 1)) for n in (3, 5, 7)]; wave = lambda a: sum(q*math.sin(n*a+p) for n, p, q in w)/3; deep = 1.+shag
+    def f(u, t): a = math.tau*u; e = R(a)+over+.10*deep*wave(a); r = e*(1-t)+collar*.8*t; k = r/e; return np.array([c[0]+r*math.cos(a), c[1]+r*math.sin(a), z+high*(1-k**1.7)-sag*(1-t)**6+.05*deep*wave(a+t)*(1-t)-.16*shag*(1-t)**3])
     cover.thatch(m, f, FIBRE, course=.95, sheaf=.60, thick=thick, seed=seed, col=1.15, out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.)); wall = R if wall is None else wall
     for i in range(rafters): a = math.tau*(i+g.uniform(-.15, .15))/rafters; p, q = f(a/math.tau, .02), f(a/math.tau, .42); works.pole(m, p-[0, 0, .13], q-[0, 0, .15], .055, WOOD, sides=5, seed=seed+i, caps=(True, False))
     A = np.linspace(0, math.tau, 15); craft.rope(m, [f(a/math.tau, .07)-[0, 0, .10] for a in A], .035, FIBRE, sides=5, tail=False)
@@ -51,7 +59,7 @@ def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, raft
     A = np.linspace(0, math.tau, 13)[:-1]; m.hull([f(a/math.tau, t) for a in A for t in (0., 1.)]+[f(a/math.tau, 0)-[0, 0, .1] for a in A]); return f
 
 
-def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, rise=None, mat=None, trim=SLIP, reed=True, over=.8, leaf='Leaf', seed=None, uneven=.05, foot=True):
+def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, rise=None, mat=None, trim=SLIP, reed=True, over=.8, leaf='Leaf', seed=None, uneven=.05, foot=True, shag=0.):
     """A round house under a deep reed roof. c, r: middle and radius of its wall's foot. door: the angle its door looks out at. windows: more angles. rise: the roof's height.
     Returns its plan and the door's row."""
     seed = s.seed*31+len(s.b.ops) if seed is None else seed; R = clay.outline(r, seed, uneven); lean = 1/14; s.b.put(clay.drum(c, r, z-.4, z+high+.25, lean, .28 if foot else .1, plan=R, soft=.2), k=.22)
@@ -62,13 +70,13 @@ def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, 
     d = opening(s, [*face(door, 0)[:2], z], door, trim=trim, leaf=leaf)
     for a in windows: window(s, face(a, 1.62), a)
     earth.ring(s.m, c, R, z-.3, z+high, .9, [(door, 1.5)], lean=lean); o = np.array([math.cos(door), math.sin(door)]); s.m.solid((c[0]+o[0]*(R(door)-1.3), c[1]+o[1]*(R(door)-1.3), z+1.2), (1.2, 1.7, 2.6), door)
-    if reed: roof(s.m, c, R, z+high-.12, rise or .62*r, over, seed=seed)
+    if reed: roof(s.m, c, R, z+high-.12, rise or .62*r, over, seed=seed, shag=shag, thick=.11+.07*shag)
     return R, d
 
 
 def dome(s, c, r, z, door=None, high=None, windows=(), band=None, smoke=True, leaf='Leaf', mat=None, trim=SLIP, sink=.35):
     """A low dome of one skin of clay, with no roof but itself. sink: how much of it is under the ground."""
-    h = high or .85*r; q = clay.blob((*c, z-sink*h), (r, r, h*(1+sink))); s.b.put(q, k=.5); s.b.chart(Round(c, r*.9, z-.3, z+h*.55, r*.35))
+    h = high or .85*r; q = clay.blob((*c, z-sink*h), (r, r, h*(1+sink))); s.b.put(q, k=.5); s.b.chart(Round(c, r*.95, z-.3, z+h+.2, r*.25, dome=True))
     if mat: s.b.rule(lambda C, n: (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < r*1.02) & (C[:, 2] > z+.05), mat)
     face = lambda a, y: np.array([c[0], c[1], z+y])+np.array([math.cos(a), math.sin(a), 0])*r*math.sqrt(max(0, 1-((y+sink*h)/(h*(1+sink)))**2))
     if band: s.b.band(Round(c, r*.93, z, z+h, .5), z+1.1, .5, BANDS[band], BAND, where=None if door is None else lambda C, n: np.abs((np.arctan2(C[:, 1]-c[1], C[:, 0]-c[0])-door+math.pi) % math.tau-math.pi)*r > 1.15)
@@ -84,19 +92,19 @@ def dome(s, c, r, z, door=None, high=None, windows=(), band=None, smoke=True, le
     s.m.hull([face(q, y) for q in A for y in (.5*h, .8*h)]); return face, d
 
 
-def front(s, at, a, w=4.6, high=2.9, z=0., bay=.55, windows=(-1.55, 1.55), band=None, eave=True, leaf='Leaf', trim=SLIP):
+def front(s, at, a, w=4.6, high=2.9, z=0., bay=.55, windows=(-1.55, 1.55), band=None, eave=True, leaf='Leaf', trim=SLIP, over=0., tall=False):
     """A house front in a bank: a swelling face of plaster with its door, under a lip of reed; the rooms go back into the hill. at: the middle of its foot, a: the way it looks."""
     o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; yaw = a+math.pi/2; body = clay.blob(at-o*1.2+[0, 0, .9], np.abs(o)*(1.2+bay)+np.abs(v)*w*.62+[0, 0, high*.86]+.01) if min(abs(o[0]), abs(o[1])) < .1 else clay.block(at-o*.7+[0, 0, high/2-.2], (w, 1.4+2*bay, high+.4), yaw, .45)
     s.b.put(clay.block(at-o*(1.2-bay)+[0, 0, high/2-.3], (w, 2.4, high+.6), yaw, .4), k=.4); del body; p = at+o*bay
     if band: s.b.band(clay.Along([p-v*w*.6, p+v*w*.6], .5, z, z+high), z+2.32 if high > 2.9 else z+1.35, .5, BANDS[band], BAND, where=lambda C, n: (n @ o > .5) & (np.abs((C-at) @ v) > (0 if high > 2.9 else 1.05)))
-    d = opening(s, p-o*.02, a, trim=trim, leaf=leaf)
-    for x in windows: window(s, p+v*x+[0, 0, 1.6]-o*.02, a, .30)
-    for sg in (-1, 1): s.m.hull([p+v*sg*x-o*y+[0, 0, t] for x in (.76, w/2) for y in (0, 1.6) for t in (-.4, high)])
+    d = opening(s, p-o*.02, a, trim=trim, leaf=leaf) if leaf else None
+    for x in windows: window(s, p+v*x+[0, 0, 1.5 if tall else 1.6]-o*.02, a, .32 if tall else .30, tall=.95 if tall else 0.)
+    for sg in (-1, 1): s.m.hull([p+v*sg*x-o*y+[0, 0, t] for x in (.76 if leaf else 0., w/2) for y in (0, 1.6) for t in (-.4, high)])
     s.m.solid((*(p-o*1.25)[:2], z+1.2), (1.6, 1.1, 2.8), yaw)
     if eave:
-        g = np.random.default_rng(int(abs(at[0]*31+at[1]*17))); f = lambda u, t: p+v*(u-.5)*(w+1.0)*(1-.10*t)+o*(.95-1.75*t)*(1-.45*(2*u-1)**2)+[0, 0, high-.16+.62*math.sin(t*1.5)-.42*(2*u-1)**2-.05*math.sin(9*u)]
+        g = np.random.default_rng(int(abs(at[0]*31+at[1]*17))); f = lambda u, t: p+v*(u-.5)*(w+1.0+over)*(1-.10*t)+o*(.95+over*.5-(1.75+over)*t)*(1-.45*(2*u-1)**2)+[0, 0, high-.16-.10*over+(.62+.25*over)*math.sin(t*1.5)-.42*(2*u-1)**2-(.05+.05*over)*math.sin(9*u+at[0])]
         cover.thatch(s.m, f, FIBRE, course=.62, sheaf=.55, seed=int(g.integers(99)), out=(*(o[:2]*.6), 1.))
-        for x in np.linspace(-.44, .44, 7): q = f(.5+x, .03); works.pole(s.m, q-[0, 0, .13], q-o*1.5+[0, 0, .30], .05, WOOD, sides=5, seed=int(x*90)+50, caps=(True, False))
+        for x in np.linspace(-.44, .44, max(7, round(w*1.5))): q = f(.5+x, .03); works.pole(s.m, q-[0, 0, .13], q-o*1.5+[0, 0, .30], .05, WOOD, sides=5, seed=int(x*90)+50, caps=(True, False))
     return p, d
 
 
@@ -119,9 +127,13 @@ def tower(s, c, r, z, high, door=None, lean=(0, 0), rim=.22, mouth=.55, windows=
     return at, d
 
 
-def mud_mouth(s, at, a, z=0., w=3.4, h=2.3, deep=3.2, low=.4, lip=.5):
+def mud_mouth(s, at, a, z=0., w=3.4, h=2.3, deep=3.2, low=.4, lip=.5, eye=False):
     """The Paatru's way in: a wide wet mouth under a swollen lip, no higher than it must be, going down. low: how far its floor lies under the ground before it."""
     o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; A = np.linspace(.12, math.pi-.12, 9)
+    if eye:          # wider than high, pointed at its corners like an eye half shut, its brow swollen over it
+        for x in np.linspace(-1, 1, 11): q = 1-abs(x)**1.7; s.b.put(clay.blob(at+v*(w/2+.15)*x+[0, 0, max(.05, (h-.05)*q)+.10]+o*(.35*q-.1), (lip+.25*q, lip+.25*q, lip*(.75+.35*q))), k=.5)
+        for x in np.linspace(-.9, .9, 7): s.b.put(clay.blob(at+v*(w/2)*x+[0, 0, -.16]+o*.25, (lip*1.3, lip*1.3, .24)), k=.4)
+        line = [at+o*1.8+[0, 0, .02], at-o*.4+[0, 0, -low*.4], at-o*deep+[0, 0, -low]]; s.b.dig(clay.tunnel(line, w, h, p=1.45), k=.16); return line
     for t in A: s.b.put(clay.blob(at+v*(w/2+.10)*math.cos(t)+[0, 0, (h+.05)*math.sin(t)-.15]+o*.1*math.sin(t*5), (lip+.12, lip+.12, lip*(.9+.2*math.sin(t*7)))), k=.4)
     line = [at+o*1.6+[0, 0, -low*.1], at-o*.4+[0, 0, -low*.4], at-o*deep+[0, 0, -low]]; s.b.dig(clay.tunnel(line, w, h, p=2.3), k=.14); return line
 

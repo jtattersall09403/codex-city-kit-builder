@@ -8,14 +8,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import stock
 from stock import BANDS, ROWS
-from sheets import cloth, fibre, field, glass, goods, masonry, metal, plaster, wood
+from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, wood
 P = plaster.Plaster
 # beneath='mud': the wall is earth all through. ribs: the strokes of the hand that smoothed it.
 CLAYS = {
-    'RcRed': P(base=(150, 86, 62), under=(128, 72, 52), washes=(((170, 106, 80), .24), ((130, 72, 54), .24)), beneath='mud', beneathcolour=(112, 54, 38), joint=(78, 40, 30), grain='clay_plaster', relief=.0024, trowel=.35, ribs=.0016, wave=.007, drift=.16, flaked=.045, fallen=.002, thick=.012, mends=.05, cracks=.8, seed=71),
-    'RcOchre': P(base=(186, 150, 104), under=(150, 112, 76), washes=(((204, 172, 126), .24), ((166, 126, 84), .20)), beneath='mud', beneathcolour=(132, 96, 62), joint=(92, 66, 44), grain='clay_plaster', relief=.0022, trowel=.45, ribs=.0012, wave=.006, drift=.14, flaked=.045, fallen=.002, thick=.012, mends=.05, cracks=.7, seed=72),
-    'RcSlip': P(base=(212, 196, 168), under=(172, 116, 84), washes=(((222, 210, 188), .24), ((190, 164, 132), .18)), beneath='mud', beneathcolour=(150, 82, 54), joint=(104, 60, 42), grain='white_plaster_rough_01', relief=.0016, trowel=.3, brush=.4, wave=.006, drift=.10, flaked=.06, fallen=.004, thick=.006, mends=.03, cracks=.6, seed=73),
-    'RcTrodden': P(base=(134, 84, 58), under=(104, 62, 44), washes=(((156, 104, 74), .25), ((108, 66, 48), .25)), beneath='mud', beneathcolour=(92, 56, 42), joint=(64, 40, 32), grain='clay_plaster', relief=.0030, trowel=.1, wave=.010, drift=.18, flaked=.07, fallen=.0, mends=.08, cracks=1., seed=74),
+    'RcRed': P(base=(132, 82, 62), under=(112, 67, 51), washes=(((150, 101, 79), .30), ((110, 66, 51), .30)), beneath='mud', beneathcolour=(112, 54, 38), joint=(78, 40, 30), grain='clay_plaster', relief=.0024, trowel=.55, ribs=.0022, wave=.008, drift=.07, flaked=.014, fallen=.0, thick=.010, mends=.07, cracks=.55, seed=71),
+    'RcOchre': P(base=(172, 140, 100), under=(150, 112, 76), washes=(((190, 160, 120), .24), ((166, 126, 84), .20)), beneath='mud', beneathcolour=(132, 96, 62), joint=(92, 66, 44), grain='clay_plaster', relief=.0022, trowel=.45, ribs=.0012, wave=.006, drift=.06, flaked=.014, fallen=.0, thick=.010, mends=.07, cracks=.5, seed=72),
+    'RcSlip': P(base=(212, 196, 168), under=(172, 116, 84), washes=(((222, 210, 188), .24), ((190, 164, 132), .18)), beneath='mud', beneathcolour=(166, 130, 100), joint=(120, 88, 66), grain='white_plaster_rough_01', relief=.0016, trowel=.3, brush=.4, wave=.006, drift=.05, flaked=.02, fallen=.002, thick=.006, mends=.05, cracks=.45, seed=73),
+    'RcTrodden': P(base=(116, 80, 60), under=(92, 60, 46), washes=(((138, 100, 76), .25), ((94, 62, 48), .25)), beneath='mud', beneathcolour=(92, 56, 42), joint=(64, 40, 32), grain='clay_plaster', relief=.0030, trowel=.1, wave=.010, drift=.08, flaked=.018, fallen=.0, mends=.10, cracks=.8, seed=74),
 }
 
 
@@ -85,7 +85,52 @@ def band(n=2048):
 def glazed(n=1024):
     """Glaze that ran down the wall and pooled: pale, so that a place's own colour goes over it."""
     g = lambda k, a, b, **q: field.noise(k, a, b, shape=(n, n), **q); run, big, fine = g(101, 4, 40, stretch=4.), g(102, 2, 10), g(103, 80, 480); craze = np.abs(g(104, 14, 60)); craze = np.exp(-(craze/.05)**2)*.5
-    c = plaster.lin((176, 158, 132))*(1+.12*run+.12*big+.03*fine-.30*craze)[..., None]; bare = field.ease(.8*big+.5*run+.4*fine, 1.5, 2.); c = c*(1-bare[..., None])+plaster.lin((150, 78, 50))*bare[..., None]; h = .004*run+.006*big+.0004*fine-.0006*craze-.003*bare; return *field.develop(c.clip(0, 1).astype('f4'), h.astype('f4'), (.62*(1-.85*bare)).astype('f4'), 3., 'plaster', .7), 3.
+    c = plaster.lin((176, 158, 132))*(1+.12*run+.12*big+.03*fine-.30*craze)[..., None]; bare = field.ease(.9*big+.5*run+.10*fine, 1.7, 2.3); c = c*(1-bare[..., None])+plaster.lin((150, 78, 50))*bare[..., None]; h = .004*run+.006*big+.0004*fine-.0006*craze-.003*bare; return *field.develop(c.clip(0, 1).astype('f4'), h.astype('f4'), (.62*(1-.85*bare)).astype('f4'), 3., 'plaster', .7), 3.
+
+
+def coil(n=2048):
+    """Clay laid in fat coils and thumbed together, fired again and again: rings a hand high, orange over purple and grey, where nobody smoothed it."""
+    c, h, s, m = plaster.plaster(P(base=(134, 82, 60), under=(104, 62, 54), washes=(((158, 102, 72), .30), ((100, 66, 64), .30)), beneath='mud', beneathcolour=(96, 50, 40), joint=(62, 38, 32), grain='clay_plaster', relief=.0024, trowel=.2, wave=.006, drift=.10, flaked=.02, fallen=0., mends=.03, cracks=.8, seed=78), n)
+    y = np.mgrid[0:n, 0:n][0]/n*4; w = .05*field.noise(79, 1, 6, shape=(n, n)); t = ((y+w)/.2) % 1; ring = np.sin(np.pi*t)**.6; thumb = field.noise(80, 24, 60, shape=(n, n))*(1-ring); gap = np.exp(-(np.minimum(t, 1-t)/.06)**2); hold = field.ease(field.noise(81, 2, 7, shape=(n, n)), -1.3, .3)
+    return c*(1-(.34*gap+.06*thumb)*hold)[..., None], h+(.016*ring+.004*thumb)*hold, s, m
+
+
+def carved(n=2048):
+    """Dunmer stone with a band of running curls cut in it, a course high, twice in the sheet's height; plain ashlar between."""
+    c, h, s, m, *_ = MAKE['RcDunmer'](); I = Image.new('L', (n, n), 0); d = ImageDraw.Draw(I); px = n/4
+    for y0 in (.0, 2.):
+        d.rectangle([0, y0*px, n, (y0+.62)*px], fill=70)
+        for v in (.05, .57): d.line([(0, (y0+v)*px), (n, (y0+v)*px)], fill=255, width=int(.045*px))
+        for x in np.arange(0, 4, .5):
+            for sg in (1, -1):
+                q = [(x+.25*(sg < 0)+.25+sg*.145*np.cos(a)*np.exp(-.16*a)*1.0-sg*.02, y0+.31+sg*.03-sg*.19*np.sin(a)*np.exp(-.16*a)) for a in np.linspace(-.6, 9.5, 44)]; [d.line([((u+o)*px, v*px) for u, v in q], fill=255, width=int(.034*px), joint='curve') for o in (-4, 0, 4)]
+    k = np.asarray(I.filter(ImageFilter.GaussianBlur(.006*px)), 'f4')/255; on = np.zeros((n, n), 'f4'); y = np.mgrid[0:n, 0:n][0]/px; on[(y % 2) < .62] = 1.; wear = .55+.45*field.ease(field.noise(85, 4, 40, shape=(n, n)), -1., .8); g = k*on*wear
+    flat = c.mean((0, 1)); c = c*(1-on[..., None])+(flat*(.80+.10*field.noise(86, 30, 400, .5, shape=(n, n)))[..., None])*on[..., None]*(.62+.62*g[..., None]); return c.clip(0, 1), h*(1-on)+.022*g*on, s, m
+
+
+def marks(n=1024):
+    """Sixteen stains and prints on nothing: hands, splashes, runs, moss, soot, a fresh patch, a dried crust, a wet slick. Cut out by its alpha."""
+    g = np.random.default_rng(97); N = 2048; q = N//4; A = Image.new('L', (N, N), 0); D = ImageDraw.Draw(A); C = np.zeros((N, N, 3), 'f4'); f = lambda k, a, b, e=1.: field.noise(k, a, b, e, shape=(N, N)); rag = f(98, 8, 60)+.6*f(99, 60, 400, .5); alpha = np.zeros((N, N), 'f4')
+    col = {'red': (118, 48, 38), 'blue': (62, 74, 92), 'yellow': (172, 130, 60), 'white': (206, 192, 164), 'dark': (54, 42, 36), 'moss': (62, 66, 36), 'moss-2': (78, 78, 46), 'soot': (30, 25, 23), 'patch': (172, 112, 86), 'dry': (150, 112, 82), 'slick': (112, 46, 32)}
+    def hand(cx, cy, s, a0):
+        D.ellipse([cx-s*.42, cy-s*.40, cx+s*.42, cy+s*.48], fill=255)
+        for a, L in ((-.62, 1.15), (-.20, 1.42), (.20, 1.40), (.95, 1.02)): e = cx+s*L*np.sin(a+a0), cy-s*L*np.cos(a+a0); D.line([(cx+s*.2*np.sin(a+a0), cy-s*.2*np.cos(a+a0)), e], fill=255, width=int(s*.24)); r = s*.12; D.ellipse([e[0]-r, e[1]-r, e[0]+r, e[1]+r], fill=255)
+    for i, k in enumerate(stock.CELLS):
+        x0, y0 = (i % 4)*q, (i//4)*q; kind, _, c = k.partition('-'); C[y0:y0+q, x0:x0+q] = plaster.lin(col.get(k, col.get(c, col.get(kind))))
+        if kind == 'hands': [hand(x0+q*u+g.normal()*9, y0+q*v+g.normal()*9, 48*g.uniform(.85, 1.1), g.uniform(-.3, .3)) for u, v in ((.2, .32), (.55, .26), (.84, .36), (.3, .76), (.7, .78))]
+        if kind == 'splash':
+            for _ in range(46): r = abs(g.normal())*q*.17; a = g.uniform(0, 6.3); s = q*.085*np.exp(-r/(q*.16))*g.uniform(.4, 1.4)+3; cx, cy = x0+q*.5+r*np.cos(a), y0+q*.36+r*.8*np.sin(a); D.ellipse([cx-s, cy-s, cx+s, cy+s], fill=255)
+            for _ in range(9): cx = x0+q*.5+g.normal()*q*.12; L = g.uniform(.15, .55)*q; D.line([(cx, y0+q*.36), (cx+g.normal()*3, min(y0+q*.36+L, y0+q-14))], fill=255, width=int(g.uniform(4, 13)))
+        if kind == 'run':
+            for _ in range(15): cx = x0+g.uniform(.10, .90)*q; D.line([(cx, y0+12), (cx+g.normal()*5, y0+q*g.uniform(.25, .95)-14)], fill=255, width=int(g.uniform(6, 22)))
+            for _ in range(60): cx, cy, s = x0+g.uniform(.08, .92)*q, y0+18+g.uniform(0, 26), g.uniform(4, 15); D.ellipse([cx-s, cy-s*.6, cx+s, cy+s*.9], fill=255)
+    a = np.asarray(A.filter(ImageFilter.GaussianBlur(2.2)), 'f4')/255
+    for i, k in enumerate(stock.CELLS):
+        x0, y0 = (i % 4)*q, (i//4)*q; sl = np.s_[y0:y0+q, x0:x0+q]; yy, xx = (np.mgrid[0:q, 0:q]+.5)/q-.5; kind = k.partition('-')[0]; w = rag[sl]
+        if kind in ('hands', 'splash', 'run'): alpha[sl] = np.clip(a[sl]*1.3-.16*np.clip(w, -1, 3), 0, 1); continue
+        edge = np.maximum(np.abs(xx), np.abs(yy)); round_ = np.hypot(xx, yy); base = dict(moss=.40-round_+.10*w, soot=.40-np.hypot(xx, (yy-.08)*.8)+.06*w, patch=.42-round_*.8-edge*.25+.03*f(100, 3, 9)[sl], dry=.44-round_+.03*w, slick=.43-round_+.05*w)[kind]; alpha[sl] = np.clip(.5+base*9, 0, 1)*(edge < .488)
+        if kind == 'dry': cr = np.abs(f(104, 5, 16)[sl]); line = np.exp(-(cr/.09)**2); C[sl] *= (1-.62*line)[..., None]
+    C = C*(1+.16*f(101, 6, 60)+.12*f(102, 80, 600, .5))[..., None]; h = .004*alpha+.002*f(103, 20, 300, .6); half = lambda X: np.asarray(X, 'f4').reshape(n, 2, n, 2, -1).mean((1, 3)).squeeze(); return half(C).clip(0, 1), half(h).astype('f4'), np.full((n, n), .12, 'f4'), 2., half(alpha), None
 
 
 S = masonry.Stone
@@ -98,7 +143,7 @@ MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CL
         'RcGoods': lambda: (*goods.goods(stock.WARES), None, None), 'RcCloth': lambda: (*cloth.cloth(stock.CLOTHS), None),
         'RcMetal': lambda: (*metal.pair(metal.of(metal.IRON, rust=.35) if hasattr(metal, 'of') else metal.IRON, metal.BRONZE), None, None),
         'RcGlass': lambda: (lambda c, h, s, m, g: (c, h, s, m, None, g))(*glass.window(glass.Window(pattern='slat', panes=(1, 9), tints=(((150, 104, 60), 1.),), lead=(66, 48, 34), bar=.034, raised=.014, clear=.1, lamp=(236, 140, 62), dirt=.6, seed=65))),
-        'RcDye': lambda: vat(), 'RcWater': lambda: spray(), 'RcDay': lambda: day(), 'ground': lambda: ground()}
+        'RcCoil': lambda: (*coil(), None, None), 'RcCarved': lambda: (*carved(), None, None), 'RcMarks': lambda: marks(), 'RcLeaf': lambda: (*leaf.leaf(stock.GREEN), None) if len(leaf.leaf(stock.GREEN, 64)) == 5 else leaf.leaf(stock.GREEN), 'RcSilk': lambda: silk(), 'RcDye': lambda: vat(), 'RcWater': lambda: spray(), 'RcDay': lambda: day(), 'ground': lambda: ground()}
 
 
 def day(n=256):
@@ -109,6 +154,11 @@ def day(n=256):
 def spray(n=512):
     """Falling water: long white strings with the dark between them cut out."""
     f = lambda k, a, b, e, s: field.noise(k, a, b, e, stretch=s, shape=(n, n)); w = f(111, 5, 90, 1., 9.)+.6*f(112, 20, 200, .7, 5.); c = plaster.lin((198, 214, 216))*np.clip(.72+.22*w, .3, 1.1)[..., None]; return c.clip(0, 1), (.01*w).astype('f4'), np.full((n, n), .5, 'f4'), 3., field.ease(w, -.75, -.35), None
+
+
+def silk(n=256):
+    """Oiled silk with a flame behind it: brightest at its middle, its weave just seen. Pale: the lantern's colour goes over it."""
+    y = np.mgrid[0:n, 0:n][0]/n; w = field.noise(131, 2, 12, shape=(n, n)); f = field.noise(132, 60, 120, .5, stretch=4., shape=(n, n)); c = np.clip(.74+.06*w+.05*f, 0, 1)[..., None]*plaster.lin((250, 236, 214)); return c, (.001*f).astype('f4'), np.full((n, n), .3, 'f4'), 1., None, c*(.55+.45*np.sin(np.pi*np.clip(y, 0, 1)))[..., None]
 
 
 def vat(n=256):

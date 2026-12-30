@@ -387,6 +387,70 @@
    "built": true
   },
   {
+   "role": "store",
+   "id": "ware-5",
+   "position": [
+    -1.62,
+    15.2,
+    3.0,
+    1.5708
+   ],
+   "extent": [
+    1.55,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-6",
+   "position": [
+    1.72,
+    15.4,
+    3.0,
+    -1.5708
+   ],
+   "extent": [
+    1.35,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-7",
+   "position": [
+    0.92,
+    11.72,
+    2.0,
+    -0.5236
+   ],
+   "extent": [
+    1.0,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "ware-8",
+   "position": [
+    -1.62,
+    4.6,
+    1.0,
+    1.5708
+   ],
+   "extent": [
+    1.35,
+    0.5,
+    1.3
+   ],
+   "built": true
+  },
+  {
    "role": "top",
    "id": "top-shelf",
    "position": [
@@ -486,10 +550,10 @@
    "role": "store",
    "id": "ware-rack",
    "position": [
-    -1.697,
-    5.089,
+    -1.5,
+    5.974,
     1.0,
-    4.66
+    4.1364
    ],
    "extent": [
     0.996,
@@ -566,10 +630,10 @@
    "role": "store",
    "id": "x3-1",
    "position": [
-    -1.9,
-    16.407,
+    -1.295,
+    13.942,
     3.0,
-    4.311
+    5.62
    ],
    "extent": [
     0.998,
@@ -582,10 +646,10 @@
    "role": "store",
    "id": "x3-2",
    "position": [
-    -2.067,
-    15.564,
+    -1.786,
+    16.471,
     3.0,
-    4.7298
+    4.2586
    ],
    "extent": [
     0.568,
@@ -929,8 +993,8 @@
   }
  ],
  "cost": {
-  "triangles": 37392,
-  "draws": 9,
-  "solids": 1312
+  "triangles": 48992,
+  "draws": 12,
+  "solids": 1318
  }
 }

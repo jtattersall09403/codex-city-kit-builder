@@ -37,7 +37,7 @@ def mouth(s, at, a, w=.85, h=.9, deep=1.3, z=0., lit=True, hood=.3):
 
 def kiln(s, c, z=0., r=1.25, high=2., door=-math.pi/2, lit=True, seed=0):
     """One family's pot kiln: a beehive on a plinth, sooted over its mouth, a vent at its crown."""
-    s.b.put(clay.drum(c, r+.35, z-.3, z+.32, .0, .12, soft=.15, seed=seed), k=.2); s.b.put(clay.blob((*c, z+.55), (r, r, high-.55)), k=.22); s.b.chart(Round(c, r, z, z+high*.8, .7)); s.b.dig(clay.Shape(lambda P: np.maximum(np.hypot(P[:, 0]-c[0], P[:, 1]-c[1])-.22, z+high-.6-P[:, 2]), (c[0]-.3, c[1]-.3, z+high-.6), (c[0]+.3, c[1]+.3, z+high+.4)), k=.10)
+    s.b.put(clay.drum(c, r+.35, z-.3, z+.32, .0, .12, soft=.15, seed=seed), k=.2); s.b.put(clay.blob((*c, z+.55), (r, r, high-.55)), k=.22); s.b.chart(Round(c, r, z, z+high+.1, .7, dome=True)); s.b.dig(clay.Shape(lambda P: np.maximum(np.hypot(P[:, 0]-c[0], P[:, 1]-c[1])-.22, z+high-.6-P[:, 2]), (c[0]-.3, c[1]-.3, z+high-.6), (c[0]+.3, c[1]+.3, z+high+.4)), k=.10)
     o = np.array([math.cos(door), math.sin(door)]); mouth(s, np.asarray(c)+o*(r*.93), door, .76, .78, r*1.1, z+.32, lit, .22); s.soot.append((*c, z+high-.6, .5)); A = np.linspace(0, math.tau, 11)[:-1]; s.m.hull([(c[0]+q*math.cos(a), c[1]+q*math.sin(a), z+h) for a in A for q, h in ((r+.35, -.2), (r+.35, .3), (r*.95, 1.), (r*.4, high))])
 
 
@@ -48,7 +48,7 @@ def climbing_kiln(s, line, r=(2., 2.3), door=None, holes=True, lit=True):
     P = np.asarray(line, float); n = len(P); d = None
     for i, (x, y, z) in enumerate(P):
         q = r[0]+(r[1]-r[0])*i/max(n-1, 1); w = P[min(i+1, n-1)]-P[max(i-1, 0)]; w /= np.hypot(*w[:2]); h = q*1.15
-        s.b.put(clay.blob((x, y, z-.2), (q, q, h+.2)), k=.35); s.b.chart(Round((x, y), q*.95, z-1, z+h*.6, q*.4)); v = np.array([-w[1], w[0]]); A = np.linspace(0, math.tau, 11)[:-1]
+        s.b.put(clay.blob((x, y, z-.2), (q, q, h+.2)), k=.35); s.b.chart(Round((x, y), q*.95, z-1, z+h+.1, q*.25, dome=True)); v = np.array([-w[1], w[0]]); A = np.linspace(0, math.tau, 11)[:-1]
         gone = door is not None and door[0] == i
         if not gone: s.m.hull([(x+q*k*math.cos(a), y+q*k*math.sin(a), z+t) for a in A for k, t in ((1., -.5), (.9, h*.4), (.35, h))])
         else:

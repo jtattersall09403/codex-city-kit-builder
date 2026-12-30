@@ -48,7 +48,7 @@ def fill(s, pieces, c=(0, 0), z=0., start=0., way=1, off=.10, arc=360, used=None
         w, d, h = size(word); k = TABLE[word].get('kind'); f = FRONT.get(k if k in FRONT else 'store', .05)
         for t in A:
             a = (start+way*t)*rooms.DEG; o = rooms._out(a); v = rooms._out(a+math.pi/2)
-            far = min((rooms.wall_at(s, a+math.atan2(x*w/2, 3.)*1., z+q, c)[:2]-c) @ o[:2] for x in (-1, 0, 1) for q in (.10, .5, min(h, 1.4)))-off
+            far = min((rooms.wall_at(s, a+math.atan2(x*w/2, 3.)*1., z+q, c, 1.15)[:2]-c) @ o[:2] for x in (-1, 0, 1) for q in (.10, .5, min(h, 1.4)))-off
             pts = lambda r: np.array([[*(np.asarray(c)+o[:2]*(r-y)+v[:2]*x*w/2), z+q] for x in (-1, -.5, 0, .5, 1) for y in (0, d/2) for q in (.10, .3, .8, min(h, 1.7))], 'f4')
             while far > d+.4 and s.b.field(pts(far)).max() > -tight: far -= .04
             p = np.asarray(c)+o[:2]*(far-d/2)

@@ -19,11 +19,14 @@ def make():
     sc = Scene('hill', AT); sc.hour = 'dusk'; T0, T1, T2 = (0, 0), (-1.4, 3.4), (-2.2, 5.6); s = earth.Site('Hill', 5, rain=(.10, 1.3))
     earth.terrace(s, T2, 4.6, 4.6, 7., mat=SLIP, tint=(1., .80, .72)); earth.terrace(s, T1, 8.4, 2., 4.6, mat=OCHRE, band='roots'); earth.terrace(s, T0, 13., 0, 2., mat=RED, tint=(.88, .84, .84))
     s.b.add(clay.bank([(15.6, -7.4, .2), (14.2, -4.6, .8), (12.0, -.9, 1.85), (9.4, 2.4, 3.), (7., 5., 3.9)], 3.6, -.8, .4, .5), k=.6)
-    P, w = earth.climb(T0, 13., 2., -79*DEG, -1, w=2.0); earth.stair(s, P, w); P, w = earth.climb(T1, 8.4, 4.6, -112*DEG, -1, z0=2.); earth.stair(s, P, w); P, w = earth.climb(T2, 4.6, 7., -128*DEG, 1, z0=4.6, w=1.3); earth.stair(s, P, w); a = -50*DEG; o = np.array([math.cos(a), math.sin(a)]); s.b.dig(clay.door((*(np.array(T1)+o*8.3), 2.), a+90*DEG, 2.1, 2.7, 3.0), k=.02); s.b.rules.insert(0, (lambda C, n: np.abs((C[:, :2]-(np.array(T1)+o*8.3)) @ [-o[1], o[0]]) < 1.2, OCHRE, .5)) if False else None; sc.site(s, 22000, h=.15)
-    sc.part('Potter', 11, 9000, lambda s: houses.round_house(s, (-7.2, -6.0), 3.9, 2., door=-58*DEG, windows=(-112*DEG, -8*DEG, 168*DEG), band='steps', seed=11, rise=2.5)); a = -50*DEG
-    sc.part('Shop', 12, 7000, lambda s: houses.front(s, (-1.4+8.0*math.cos(a), 3.4+8.0*math.sin(a)), a, 5.2, 3.1, 2., band='water'), wall=OCHRE); sc.part('Shelter', 13, 3000, lambda s: shelter(s, T2, 7.))
+    P, w = earth.climb(T0, 13., 2., -79*DEG, -1, w=2.0); earth.stair(s, P, w); P, w = earth.climb(T1, 8.4, 4.6, -112*DEG, -1, z0=2.); earth.stair(s, P, w); P, w = earth.climb(T2, 4.6, 7., -128*DEG, 1, z0=4.6, w=1.3); earth.stair(s, P, w); a = -50*DEG; o = np.array([math.cos(a), math.sin(a)]); s.b.dig(clay.door((*(np.array(T1)+o*8.3), 2.), a+90*DEG, 2.1, 2.7, 3.0), k=.02); s.b.rules.insert(0, (lambda C, n: np.abs((C[:, :2]-(np.array(T1)+o*8.3)) @ [-o[1], o[0]]) < 1.2, OCHRE, .5)) if False else None; 
+    for q, z in ((-28, 1.1), (-150, 1.3), (-170, 1.), (-128, 1.2), (150, 1.1), (60, 1.2)): s.b.mark((13.2*math.cos(q*DEG), 13.2*math.sin(q*DEG), z), (math.cos(q*DEG), math.sin(q*DEG), .1), 2.2, 1.5, 'moss-2', deep=1.2, tint=.8)
+    s.flooded((.34, .62)); s.climate = HOT_WET; sc.site(s, 24000, h=.15)
+    sc.part('Potter', 11, 9000, lambda s: houses.round_house(s, (-7.2, -6.0), 3.9, 2., door=-58*DEG, windows=(-112*DEG, -8*DEG, 168*DEG), band='steps', seed=11, rise=2.9, over=1.05, shag=1.)); a = -50*DEG
+    sc.part('Shop', 12, 7000, lambda s: houses.front(s, (-1.4+8.0*math.cos(a), 3.4+8.0*math.sin(a)), a, 5.6, 3.1, 2., band='water', over=.9, tall=True), wall=OCHRE); sc.part('Shelter', 13, 3000, lambda s: shelter(s, T2, 7.))
     sc.part('Climber', 14, 10500, lambda s: (kilns.climbing_kiln(s, KILN, (1.9, 2.35), door=(1, -28*DEG)), earth.stair(s, [(19.9, -7.6, 0.), (18.3, -6.75, 1.), (17.5, -6.35, 1.), (16.4, -5.8, 1.)], 1.7)), h=.11)
     for i, (x, y, a, lit) in enumerate(((5.6, -17.0, -96, 1), (9.4, -16.2, -80, 1), (13.0, -14.4, -62, 0))): sc.part(f'Kiln{i}', i, 3200, lambda s: kilns.kiln(s, (x, y), 0., 1.2+.1*(i % 2), 2.05, a*DEG, bool(lit), i), h=.08)
+    b = -140*DEG; sc.part('Loggia', 21, 6000, lambda s: loggia(s, (12.2*math.cos(b), 12.2*math.sin(b)), b)); b = -152*DEG; sc.part('UpperHouse', 22, 6000, lambda s: houses.front(s, (-1.4+7.7*math.cos(b), 3.4+7.7*math.sin(b)), b, 6.4, 3.0, 2., windows=(-2.0, 0., 2.0), band='hands', leaf=None, over=1., tall=True), wall=OCHRE)
     sc.part('Oven', 15, 2600, lambda s: kilns.oven(s, (-1.2, -9.4), 2., -112*DEG), h=.06); t = (-16.8, 6.4); sc.part('Tower', 16, 5000, lambda s: houses.tower(s, t, 1.8, 0., 9.4, None, (.5, -.35), poles=5, band='eels', rim=.28), rain=(.05, .9))
     C = {'red': (.40, .05, .03), 'yellow': (.56, .33, .04), 'blue': (.05, .13, .26)}
     for i, (c, r, k) in enumerate((((-20.6, 1.2), 1.9, 'red'), ((-16.4, .2), 1.6, 'yellow'), ((-19.4, -3.2), 1.5, 'blue'))): sc.part('Pool'+k.title(), 17+i, 3000, lambda s: yard.pool(s, c, r, 0., C[k], seed=int(r*10)), h=.07)
@@ -35,14 +38,29 @@ def make():
     sc.put('HillCloth', m)
     sc.small('PotRackA', yard.pot_rack(2.6, 3, 1), (2.4, -8.6, 2., 14*DEG), (4.4, -14.2, 0., 24*DEG)); sc.small('PotRackB', yard.pot_rack(1.9, 2, 5), (9.4, -6.0, 2., 60*DEG))
     sc.small('ClothRackA', yard.drying_rack(5., 2.7, ('red', 'yellow', 'red'), seed=2), (-22.8, 7.4, 0., 74*DEG)); sc.small('ClothRackB', yard.drying_rack(3.4, 2.5, ('brown', 'red'), 1.7, 1, seed=7), (6.4, 9.2, 2., 140*DEG), (-14.4, -10.6, 0., -20*DEG))
-    sc.small('Granary', yard.granary(seed=4), (-11.0, 5.2, 2., 200*DEG), (-18.4, -8.6, 0., 40*DEG)); sc.small('Shards', yard.shards(2.3, .65, 150, 3), (17.6, -14.8, -.05, .4))
+    sc.small('Granary', yard.granary(seed=4), (-11.0, 5.2, 2., 200*DEG), (-18.4, -8.6, 0., 40*DEG)); sc.small('Shards', yard.shards(2.3, .65, 150, 3), (17.6, -14.8, -.05, .4)); sc.small('KilnShelf', yard.kiln_shelf(1.7, 3, .46, 12), (3.4, -16.0, 0., .15), (11.3, -18.4, 0., 2.9))
     sc.small('Jar', wares.jar(SHELF, 'ware0', .86, .28), (-3.4, -8.9, 2., .3), (-8.2, -10.6, 2., 1.3), (7.6, -2.0, 2., 2.), (15.6, -12.6, 0., 0.), (-17.6, -5.4, 0., 0.)); sc.small('JarB', wares.jar(SHELF, 'ware1', .62, .22), (-8.9, -10.2, 2., .3), (7.9, -2.7, 2., .7), (1.6, -5.4, 2., 1.7))
     sc.small('Firewood', wood_stack(), (7.6, -14.6, 0., 1.2), (11.4, -13.9, 0., 1.3))
     sc.ground = lambda x, y: -.02-.6*np.clip((np.hypot(x-2, y+1)-26)/16, 0, 1)+.05*np.sin(x*.3)*np.sin(y*.27); sc.bare = lambda x, y: np.clip((25+3*np.sin(np.arctan2(y, x)*5)-np.hypot(x-1, y+3))/7, 0, 1)
     sc.waters.append(([(-90, -90), (90, -90), (90, 90), (-90, 90)], -.42))
     for c, r, k in (((-20.6, 1.2), 1.9, 'red'), ((-16.4, .2), 1.6, 'yellow'), ((-19.4, -3.2), 1.5, 'blue')): R = clay.outline(r, int(r*10), .10); sc.waters.append(([(c[0]+R(a)*math.cos(a), c[1]+R(a)*math.sin(a)) for a in np.linspace(0, math.tau, 19)[:-1]], .36, ('dye', list(C[k]))))
     sc.views = {'front': ((1, -33, 2.0), (-1, 0, 3.6), 30), 'left': ((-31, -13, 1.8), (-7, 3, 3.6), 30), 'back': ((-14, 32, 1.8), (-3, 4, 3.6), 30), 'right': ((31, -11, 1.8), (3, 0, 3.2), 30), 'kilns': ((9.5, -23.5, 1.7), (7, -10, 1.9), 26), 'door': ((-1.6, -13.4, 3.7), (-6.0, -6, 3.2), 24), 'pools': ((-26, -5, 1.7), (-16, 5, 3.2), 24), 'shop': ((9.6, -7.8, 3.7), (3, -1.8, 3.4), 26), 'top': ((-3.4, .8, 8.6), (-2.2, 6, 8.), 20)}
+    F = [(-16.8, 6.4, 4), (-20, -1, 5), (-22.8, 7.4, 4), (18, -9, 5), (6, -20, 9), (-14.4, -10.6, 3), (-18.4, -8.6, 3)]; sc.grove(19.5, 52, 95, 5, F, wet=-1.1)
+    T = lambda r, a, z, c=(0, 0): (c[0]+r*math.cos(a*DEG), c[1]+r*math.sin(a*DEG), z); sc.grow('fern', .75, *[T(12.2, a, 1.95) for a in (-24, -30, 40, 62, 100, 126, 160, 176, -164)], *[T(7.9, a, 4.5, (-1.4, 3.4)) for a in (-10, 24, 70, 118, 160, -170)], *[T(15.2, a, 0.) for a in (-20, 12, 50, 84, 140, 170, -168, -130, -122)]); sc.grow('grass', .5, *[T(12.5+.3*math.sin(a*3), a, 1.9) for a in range(-34, 200, 9)], *[T(8.0, a, 4.5, (-1.4, 3.4)) for a in range(-20, 200, 12)], *[T(4.3, a, 6.9, (-2.2, 5.6)) for a in range(0, 360, 24)]); sc.grow('leafy', 1.1, *[T(15.0, a, 0.) for a in (-6, 30, 70, 120, 156)])
     return sc
+
+
+from stock import weather  # noqa: E402
+HOT_WET = weather.Climate(damp=1., foot=.45, green=.45, runs=.5, dust=.05, moss=.22, bleach=.05, depth=1.3)
+
+
+def loggia(s, at, a):
+    """A potters' lean-to cut into the foot of the hill: open under a deep reed roof on forked posts, its back wall shelved with ware. No door was ever meant for it."""
+    o, v = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]); p = np.r_[np.asarray(at, float), 0.]; s.b.put(clay.block(p-o*1.1+[0, 0, 1.2], (7.4, 3.2, 3.0), a+90*DEG, .5), k=.5); s.b.dig(clay.block(p-o*.2+[0, 0, 1.12], (5.9, 2.6, 2.3), a+90*DEG, .35), k=.2); s.b.rule(lambda C, n: (n[:, 2] > .8) & (C[:, 2] < .2), 'RcTrodden'); yard.bench(s, [(p-o*1.05+v*x)[:2] for x in (-2.5, 0, 2.5)], 0., .52, .6)
+    for x in (-2.9, -1., 1., 2.9): q = p+o*1.5+v*x; works.pole(s.m, q-[0, 0, .3], q+[0, 0, 2.05], .10, WOOD, sides=7, seed=int(x*5)+20); s.m.solid(q+[0, 0, 1.], (.2, .2, 2.1), 0)
+    works.pole(s.m, p+o*1.5-v*3.5+[0, 0, 2.05], p+o*1.5+v*3.5+[0, 0, 2.1], .085, WOOD, sides=7, seed=8); f = lambda u, t: p+v*(u-.5)*8.*(1-.12*t)+o*(2.3-3.4*t)*(1-.18*(2*u-1)**2)+[0, 0, 1.86+1.05*math.sin(t*1.45)-.34*(2*u-1)**2-.09*math.sin(10*u)]
+    from lite import cover; cover.thatch(s.m, f, FIBRE, course=.62, sheaf=.6, thick=.17, seed=9, out=(*(o[:2]*.6), 1.)); [works.pole(s.m, f(.5+x, .04)-[0, 0, .15], f(.5+x, .8)-[0, 0, .15], .05, WOOD, sides=5, seed=int(x*80)+50) for x in np.linspace(-.45, .45, 11)]
+    r = yard.pot_rack(2.4, 2, 9); s.m.add(r, p-o*.75-v*1.35+[0, 0, .50], a+90*DEG) if False else None; [s.m.add(yard.small_pot(.12+.05*(i % 3), .22+.07*(i % 4), i), p-o*(1.02+.08*(i % 2))+v*(-2.4+i*.42)+[0, 0, .52]) for i in range(12)]
 
 
 def shelter(s, c, z):

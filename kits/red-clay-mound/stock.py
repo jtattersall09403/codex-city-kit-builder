@@ -10,15 +10,16 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'core'))
-from lite import craft, mesh, wares, weather  # noqa: E402
-from sheets import cloth, fibre, goods, metal, wood  # noqa: E402
+from lite import climber, craft, mesh, wares, weather  # noqa: E402
+from sheets import cloth, fibre, goods, leaf, metal, wood  # noqa: E402
 
 RED, OCHRE, SLIP, MUD, TROD, BAND, COAT = 'RcRed', 'RcOchre', 'RcSlip', 'RcMud', 'RcTrodden', 'RcBand', 'RcCoats'
+COIL, MARK, LEAF, CARVED, SILK = 'RcCoil', 'RcMarks', 'RcLeaf', 'RcCarved', 'RcSilk'
 GLAZE, BRICK, DUNMER, WHITE = 'RcGlaze', 'RcBrick', 'RcDunmer', 'RcWhite'
 WOOD_, REED, GOODS_, CLOTH_, METAL_, GLASS_, DARK = 'RcWood', 'RcReed', 'RcGoods', 'RcCloth', 'RcMetal', 'RcGlass', 'RcDark'
-mesh.TILE.update({RED: 4., OCHRE: 4., SLIP: 4., MUD: 4., TROD: 4., BAND: 4., COAT: 2., GLAZE: 3., BRICK: 3., DUNMER: 4., WHITE: 4., WOOD_: 2., REED: 2., GOODS_: 1., CLOTH_: 1., METAL_: 1., GLASS_: 1., DARK: 1., 'RcDay': 1., 'RcWater': 1.})
+mesh.TILE.update({COIL: 4., SILK: 1., MARK: 1., LEAF: 1., CARVED: 4., RED: 4., OCHRE: 4., SLIP: 4., MUD: 4., TROD: 4., BAND: 4., COAT: 2., GLAZE: 3., BRICK: 3., DUNMER: 4., WHITE: 4., WOOD_: 2., REED: 2., GOODS_: 1., CLOTH_: 1., METAL_: 1., GLASS_: 1., DARK: 1., 'RcDay': 1., 'RcWater': 1.})
 _f = 'RedClay\\'
-LOOKS = {**{k: dict(sheet=_f+k, gloss=22, spec=.18, solid='dirt') for k in (RED, OCHRE, SLIP, TROD, BAND, COAT)}, MUD: dict(sheet=_f+MUD, gloss=55, spec=.5, solid='dirt'),
+LOOKS = {SILK: dict(sheet=_f+SILK, gloss=30, spec=.2, glow=1.1), COIL: dict(sheet=_f+COIL, gloss=30, spec=.25, solid='dirt'), CARVED: dict(sheet=_f+CARVED, gloss=30, spec=.3), MARK: dict(sheet=_f+MARK, gloss=20, spec=.15, cutout=True), LEAF: dict(sheet=_f+LEAF, gloss=20, spec=.2, cutout=True, two=True), **{k: dict(sheet=_f+k, gloss=22, spec=.18, solid='dirt') for k in (RED, OCHRE, SLIP, TROD, BAND, COAT)}, MUD: dict(sheet=_f+MUD, gloss=55, spec=.5, solid='dirt'),
          GLAZE: dict(sheet=_f+GLAZE, gloss=160, spec=.9), BRICK: dict(sheet=_f+BRICK, gloss=20, spec=.2), DUNMER: dict(sheet=_f+DUNMER, gloss=30, spec=.3), WHITE: dict(sheet=_f+WHITE, gloss=45, spec=.4),
          WOOD_: dict(sheet=_f+WOOD_, gloss=30, spec=.3, solid='wood'), REED: dict(sheet=_f+REED, gloss=16, spec=.2, cutout=True, solid='wood'), GOODS_: dict(sheet=_f+GOODS_, gloss=60, spec=.5),
          CLOTH_: dict(sheet=_f+CLOTH_, gloss=10, spec=.1, cutout=True, two=True, solid='cloth'), METAL_: dict(sheet=_f+METAL_, **metal.LOOK) if 'sheet' not in getattr(metal, 'LOOK', {}) else {**metal.LOOK, 'sheet': _f+METAL_},
@@ -29,6 +30,11 @@ METAL = craft.Stock(METAL_, metal.rows(0), 1., 'iron', metal.EDGED if hasattr(me
 # the painted bands of slip, eight rows of half a metre: each family has one
 ROWS = 'steps', 'water', 'teeth', 'hands', 'eels', 'eggs', 'roots', 'stripes'
 BANDS = {k: (1-(i+1)/8+.002, 1-i/8-.002) for i, k in enumerate(ROWS)}
+
+# stains, prints and patches: sixteen cells of one sheet, laid by Clay.mark: (u0, v0, u1, v1), v up
+CELLS = 'hands-red', 'hands-white', 'hands-blue', 'splash-red', 'splash-blue', 'splash-yellow', 'run-red', 'run-blue', 'moss', 'moss-2', 'soot', 'patch', 'dry', 'slick', 'run-dark', 'run-white'
+MARKS = {k: ((i % 4)/4+.004, 1-(i//4+1)/4+.004, (i % 4+1)/4-.004, 1-(i//4)/4-.004) for i, k in enumerate(CELLS)}
+GREEN = leaf.Leaf(low=(44, 58, 28), high=(98, 112, 52), broad=1.4, dry=.18, flowers=.0, size=1.5, form='lobed', plants=('mat', 'trails', 'posy', 'mat2', 'fern', 'bush', 'beard', 'broad'), seed=66); VINE = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD_, flower=0., full=.9)
 
 CLOTHS = cloth.Cloth(cells=dict(red=((146, 40, 28), (196, 132, 62), 'fringe:band'), yellow=((196, 146, 52), (132, 48, 30), 'fringe:stripe'), brown=((112, 78, 52), (178, 140, 92), 'fringe:step'), hide=((132, 96, 66), (84, 58, 40), 'hide')), fade=.25, dirt=.4, seed=61)
 WARES = goods.Goods(wares=(goods.Ware(base=(150, 70, 42), belt=(206, 178, 138), line=(52, 34, 28), foot=(128, 64, 40), pattern='step', glaze=.15), goods.Ware(base=(44, 84, 88), belt=(150, 92, 48), line=(210, 190, 150), foot=(136, 70, 44), pattern='comb', glaze=.85)), sack=(150, 122, 84), mark=(120, 40, 26), heaps=('madder', 'saffron', 'roots'), age=.25, seed=62)
@@ -46,7 +52,7 @@ CLAYS = {'black': (MUD, (.42, .40, .42)), 'grey': (SLIP, (.58, .56, .56)), 'brow
 HOT = weather.Climate(damp=.7, foot=.35, green=.25, runs=.35, dust=.10, moss=.0, bleach=.10, depth=1.2)
 BORDER = weather.Climate(damp=1.1, foot=.45, green=.5, runs=.55, dust=.05, moss=.3, bleach=.05, depth=1.3)
 WET = weather.Climate(damp=1.4, foot=.4, green=.5, runs=.2, dust=.0, moss=.25, bleach=0., depth=1.2)
-KIND = {RED: 'plaster', OCHRE: 'plaster', SLIP: 'plaster', MUD: 'plaster', TROD: 'plaster', BAND: 'plaster', COAT: 'plaster', GLAZE: 'glass', BRICK: 'brick', DUNMER: 'stone', WHITE: 'stone', WOOD_: 'timber', REED: 'reed', CLOTH_: 'cloth', GOODS_: 'glass', METAL_: 'metal', GLASS_: 'glass', DARK: 'glass', 'RcDay': 'glass', 'RcWater': 'glass'}
+KIND = {SILK: 'glass', COIL: 'plaster', CARVED: 'stone', MARK: 'plaster', LEAF: 'reed', RED: 'plaster', OCHRE: 'plaster', SLIP: 'plaster', MUD: 'plaster', TROD: 'plaster', BAND: 'plaster', COAT: 'plaster', GLAZE: 'glass', BRICK: 'brick', DUNMER: 'stone', WHITE: 'stone', WOOD_: 'timber', REED: 'reed', CLOTH_: 'cloth', GOODS_: 'glass', METAL_: 'metal', GLASS_: 'glass', DARK: 'glass', 'RcDay': 'glass', 'RcWater': 'glass'}
 
 
 def spin(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])

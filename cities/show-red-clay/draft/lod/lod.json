@@ -2,27 +2,32 @@
  {
   "model": "Argonia\\RedClay\\ARGRcHillC.nif",
   "lod": "Argonia\\RedClay\\ARGRcHillC_lod_0.nif",
-  "triangles": 615
+  "triangles": 875
  },
  {
   "model": "Argonia\\RedClay\\ARGRcHillB.nif",
   "lod": "Argonia\\RedClay\\ARGRcHillB_lod_0.nif",
-  "triangles": 987
+  "triangles": 1583
  },
  {
   "model": "Argonia\\RedClay\\ARGRcHillD.nif",
   "lod": "Argonia\\RedClay\\ARGRcHillD_lod_0.nif",
-  "triangles": 674
+  "triangles": 1065
  },
  {
   "model": "Argonia\\RedClay\\ARGRcHillA.nif",
   "lod": "Argonia\\RedClay\\ARGRcHillA_lod_0.nif",
-  "triangles": 731
+  "triangles": 1167
  },
  {
   "model": "Argonia\\RedClay\\ARGRcPotter.nif",
   "lod": "Argonia\\RedClay\\ARGRcPotter_lod_0.nif",
-  "triangles": 1350
+  "triangles": 1483
+ },
+ {
+  "model": "Argonia\\RedClay\\ARGRcShop.nif",
+  "lod": "Argonia\\RedClay\\ARGRcShop_lod_0.nif",
+  "triangles": 996
  },
  {
   "model": "Argonia\\RedClay\\ARGRcShelter.nif",
@@ -32,12 +37,22 @@
  {
   "model": "Argonia\\RedClay\\ARGRcClimber.nif",
   "lod": "Argonia\\RedClay\\ARGRcClimber_lod_0.nif",
-  "triangles": 1217
+  "triangles": 1257
+ },
+ {
+  "model": "Argonia\\RedClay\\ARGRcLoggia.nif",
+  "lod": "Argonia\\RedClay\\ARGRcLoggia_lod_0.nif",
+  "triangles": 932
+ },
+ {
+  "model": "Argonia\\RedClay\\ARGRcUpperHouse.nif",
+  "lod": "Argonia\\RedClay\\ARGRcUpperHouse_lod_0.nif",
+  "triangles": 852
  },
  {
   "model": "Argonia\\RedClay\\ARGRcTower.nif",
   "lod": "Argonia\\RedClay\\ARGRcTower_lod_0.nif",
-  "triangles": 627
+  "triangles": 721
  },
  {
   "model": "Argonia\\RedClay\\ARGRcBench.nif",
@@ -45,54 +60,54 @@
   "triangles": 157
  },
  {
+  "model": "Argonia\\RedClay\\ARGRcHumpsA.nif",
+  "lod": "Argonia\\RedClay\\ARGRcHumpsA_lod_0.nif",
+  "triangles": 1623
+ },
+ {
   "model": "Argonia\\RedClay\\ARGRcHumpsB.nif",
   "lod": "Argonia\\RedClay\\ARGRcHumpsB_lod_0.nif",
-  "triangles": 637
+  "triangles": 610
  },
  {
   "model": "Argonia\\RedClay\\ARGRcHumpsD.nif",
   "lod": "Argonia\\RedClay\\ARGRcHumpsD_lod_0.nif",
-  "triangles": 664
- },
- {
-  "model": "Argonia\\RedClay\\ARGRcHumpsA.nif",
-  "lod": "Argonia\\RedClay\\ARGRcHumpsA_lod_0.nif",
-  "triangles": 1375
+  "triangles": 737
  },
  {
   "model": "Argonia\\RedClay\\ARGRcOldDome.nif",
   "lod": "Argonia\\RedClay\\ARGRcOldDome_lod_0.nif",
-  "triangles": 577
+  "triangles": 717
  },
  {
   "model": "Argonia\\RedClay\\ARGRcCausewayB.nif",
   "lod": "Argonia\\RedClay\\ARGRcCausewayB_lod_0.nif",
-  "triangles": 220
+  "triangles": 260
  },
  {
   "model": "Argonia\\RedClay\\ARGRcCausewayA.nif",
   "lod": "Argonia\\RedClay\\ARGRcCausewayA_lod_0.nif",
-  "triangles": 245
+  "triangles": 287
  },
  {
   "model": "Argonia\\RedClay\\ARGRcWallB.nif",
   "lod": "Argonia\\RedClay\\ARGRcWallB_lod_0.nif",
-  "triangles": 2411
+  "triangles": 3838
  },
  {
   "model": "Argonia\\RedClay\\ARGRcWallA.nif",
   "lod": "Argonia\\RedClay\\ARGRcWallA_lod_0.nif",
-  "triangles": 2505
+  "triangles": 4003
  },
  {
   "model": "Argonia\\RedClay\\ARGRcBridgeB.nif",
   "lod": "Argonia\\RedClay\\ARGRcBridgeB_lod_0.nif",
-  "triangles": 842
+  "triangles": 901
  },
  {
   "model": "Argonia\\RedClay\\ARGRcBridgeA.nif",
   "lod": "Argonia\\RedClay\\ARGRcBridgeA_lod_0.nif",
-  "triangles": 762
+  "triangles": 846
  },
  {
   "model": "Argonia\\RedClay\\ARGRcLanding.nif",
@@ -132,17 +147,17 @@
  {
   "model": "Argonia\\RedClay\\ARGRcCliffB.nif",
   "lod": "Argonia\\RedClay\\ARGRcCliffB_lod_0.nif",
-  "triangles": 594
+  "triangles": 844
  },
  {
   "model": "Argonia\\RedClay\\ARGRcCliffC.nif",
   "lod": "Argonia\\RedClay\\ARGRcCliffC_lod_0.nif",
-  "triangles": 523
+  "triangles": 725
  },
  {
   "model": "Argonia\\RedClay\\ARGRcCliffA.nif",
   "lod": "Argonia\\RedClay\\ARGRcCliffA_lod_0.nif",
-  "triangles": 545
+  "triangles": 775
  },
  {
   "model": "Argonia\\RedClay\\ARGRcArch.nif",
@@ -150,23 +165,28 @@
   "triangles": 887
  },
  {
-  "model": "Argonia\\RedClay\\ARGRcFall.nif",
-  "lod": "Argonia\\RedClay\\ARGRcFall_lod_0.nif",
-  "triangles": 84
+  "model": "Argonia\\RedClay\\ARGRcArchHigh.nif",
+  "lod": "Argonia\\RedClay\\ARGRcArchHigh_lod_0.nif",
+  "triangles": 665
  },
  {
   "model": "Argonia\\RedClay\\ARGRcFoot.nif",
   "lod": "Argonia\\RedClay\\ARGRcFoot_lod_0.nif",
-  "triangles": 567
+  "triangles": 697
  },
  {
   "model": "Argonia\\RedClay\\ARGRcHerbHut.nif",
   "lod": "Argonia\\RedClay\\ARGRcHerbHut_lod_0.nif",
-  "triangles": 1362
+  "triangles": 1690
  },
  {
   "model": "Argonia\\RedClay\\ARGRcLowSpan.nif",
   "lod": "Argonia\\RedClay\\ARGRcLowSpan_lod_0.nif",
   "triangles": 136
+ },
+ {
+  "model": "Argonia\\RedClay\\ARGRcShelfIvy.nif",
+  "lod": "Argonia\\RedClay\\ARGRcShelfIvy_lod_0.nif",
+  "triangles": 645
  }
 ]

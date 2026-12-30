@@ -5,7 +5,7 @@ import numpy as np
 
 import clay
 import rooms
-from stock import DARK, DUNMER, FIBRE, SLIP, TROD, WHITE, WOOD
+from stock import CARVED, DARK, DUNMER, FIBRE, SLIP, TROD, WHITE, WOOD
 from lite import cover, craft, works
 from lite.mesh import Mesh
 
@@ -98,11 +98,54 @@ def fall(at, a, w, z0, z1, mat='RcWater'):
     return m
 
 
-def hall(s, w=9., d=7., high=3.6):
-    """The inside of a square stone hall: ribs that lean in to a flat ceiling of beams, a dais at its end. A room: rooms.Room with DUNMER walls."""
-    s.b.dig(clay.block((0, 0, high/2), (w, d, high), 0, .01), k=0.); s.chambers.append(((0, 0), min(w, d)/2, 0., [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)])); s.b.rule(lambda C, n: (n[:, 2] > .9) & (C[:, 2] < .1), DUNMER, (.80, .76, .72)); s.levels |= {0.}
-    for x in np.linspace(-w/2, w/2, 4)[1:-1]:
-        for y in (-1, 1): s.b.put(_lean((x, y*(d/2-.12), -.1), (.62, .62, high+.2), -.05), k=0.); s.b.put(clay.block((x, y*(d/2-.15), .2), (.86, .86, .42), 0, .03), k=0.)
-    for x in np.linspace(-w/2, w/2, 7)[1:-1]: craft.member(s.m, (x, -d/2-.05, high-.16), (x, d/2+.05, high-.16), .24, .30, WOOD, 'beam0', col=.62, seed=int(x*9), arris=.014); s.m.solid((x, 0, high-.16), (.24, d, .30))
-    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high-.0), (w/2+.05, q, high-.0), d/24-.01, .04, WOOD, f'board{i % 4}', col=.50+.1*(i % 3), seed=i, arris=0.)
-    s.b.put(clay.block((0, 0, .5), (w-.02, .001, .001), 0, 0), k=0.) if False else None; return s
+DARKER = (.40, .36, .35)          # Dunmer plaster: the pale sheet with soot and ash in it
+
+
+def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
+    """The inside of a square stone hall: round piers with stepped heads along its walls and in its corners, dark plaster between them over a carved band, beams and a coffered
+    ceiling. A room: rooms.Room with DUNMER walls. piers: how many along its length and its depth, corners too."""
+    s.b.dig(clay.block((0, 0, high/2), (w, d, high), 0, .01), k=0.); s.chambers.append(((0, 0), min(w, d)/2, 0., [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)])); s.b.rule(lambda C, n: (n[:, 2] > .9) & (C[:, 2] < .1), DUNMER, (.74, .70, .67)); s.levels |= {0.}
+    X, Y = np.linspace(-w/2, w/2, piers[0]), np.linspace(-d/2, d/2, piers[1]); at = [(x, y*(d/2)) for x in X for y in (-1, 1)]+[(x*(w/2), y) for y in Y[1:-1] for x in (-1, 1)]; at = [(x*(1-.10/(w/2)), y*(1-.10/(d/2))) for x, y in at]; at = [q for q in at if not (abs(q[0]) < 1.6 and q[1] < 0)]
+    for x, y in at: pier(s, (x, y), 0., high)
+    flat = lambda C, n: (np.minimum(np.abs(np.abs(C[:, 0])-w/2), np.abs(np.abs(C[:, 1])-d/2)) < .05) & (np.abs(n[:, 2]) < .5) & (C[:, 2] > 1.42) & (C[:, 2] < high-.42) & (np.min([np.hypot(C[:, 0]-x, C[:, 1]-y) for x, y in at], 0) > .50); s.b.rule(flat, SLIP, lambda P, N: np.array(DARKER)*(1-.25*np.clip((P[:, 2:]-2.2)/1.4, 0, 1)))
+    for z0 in (.72, high-.44):          # a course that stands proud, with running curls cut in it
+        for sg in (-1, 1): s.b.put(clay.block((0, sg*d/2, z0+.31), (w, .16, .66), 0, .02), clay.block((sg*w/2, 0, z0+.31), (.16, d, .66), 0, .02), k=0.)
+        for sg in (-1, 1):
+            for path in ([(-w/2, sg*d/2), (w/2, sg*d/2)], [(sg*w/2, -d/2), (sg*w/2, d/2)]): s.b.band(clay.Along(path, .22), z0, .62, (.8455, 1.0), CARVED, .95)
+    for x in np.linspace(-w/2, w/2, 5)[1:-1]: craft.member(s.m, (x, -d/2-.05, high-.13), (x, d/2+.05, high-.13), .30, .36, WOOD, 'beam0', col=.58, seed=int(x*9)+20, arris=.018); s.m.solid((x, 0, high-.13), (.30, d, .36))
+    for y in np.linspace(-d/2, d/2, 6)[1:-1]:
+        for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]): craft.member(s.m, (a+.13, y, high-.06), (b-.13, y, high-.06), .17, .20, WOOD, 'beam1', col=.66, seed=int(a*7+y*5)+50, arris=.012)
+    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high+.02), (w/2+.05, q, high+.02), d/24-.01, .04, WOOD, f'board{i % 4}', col=.44+.08*(i % 3), seed=i, arris=0.)
+    return s
+
+
+def pier(s, c, z, high, r=.34):
+    """A round pier of drums on a square foot, its head stepped out to carry a beam."""
+    s.b.put(clay.drum(c, r, z-.1, z+high+.2, 1/60, .0, uneven=0., soft=.02), k=0.); s.b.put(clay.block((*c, z+.14), (2.5*r, 2.5*r, .34), 0, .03), clay.drum(c, r*1.18, z+.2, z+.46, 0, 0, uneven=0., soft=.05), k=0.)
+    for i, q in enumerate((1.12, 1.30, 1.50)): s.b.put(clay.drum(c, r*q, z+high-.86+.17*i, z+high-.70+.17*i+(.4 if i == 2 else 0), 0, 0, uneven=0., soft=.03), k=0.)
+    s.b.chart(clay.Round(c, r, z+.3, z+high, .22)); s.m.solid((*c, z+high/2), (1.9*r, 1.9*r, high), 0)
+
+
+def hood_hearth(s, at, high, w=2.5, deep=.95):
+    """A broad hearth in a carved surround against the wall at the top of the room (it looks down -y): two short piers, a carved lintel, a hood that sweeps in to the ceiling."""
+    x, y = at; b = s.b; b.put(clay.block((x, y-deep/2+.05, .62), (w, deep, 1.44), 0, .03), clay.block((x, y-deep/2-.05, 1.40), (w+.30, deep+.20, .22), 0, .03), clay.block((x, y-deep/2-.18, .07), (w+.2, deep+.56, .18), 0, .03), k=0.)
+    for sg in (-1, 1): b.put(clay.drum((x+sg*(w/2-.10), y-deep+.02), .17, .1, 1.32, 0, 0, uneven=0., soft=.03), k=0.)
+    def f(P): h = np.clip((P[:, 2]-1.5)/(high-1.5), 0, 1); k = (1-h)**2.2; return np.maximum(np.maximum(np.abs(P[:, 0]-x)-(.46+(w/2-.42)*k), np.abs(P[:, 1]-y)-(.36+(deep-.36)*k)), np.maximum(1.45-P[:, 2], P[:, 2]-high-.1))*.8
+    b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.50, .44, .40)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
+    b.dig(clay.door((x, y-deep/2+.1, .16), 0, 1.42, .98, deep+.5), k=0.); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < .715) & (C[:, 1] > y-deep+.02) & (C[:, 1] < y+.6) & (C[:, 2] < 1.16), 'RcBrick', (.40, .34, .31)); s.fire('hearth', (x, y-deep/2+.05, .20), .9, id='hearth', light_at=[x, y-deep-.45, .9]); s.hold('hearth', 'hearth', (x, y-deep/2), math.pi, (w+.3, deep+.35, 1.7)); s.m.solid((x, y-deep/2+.05, high/2), (w-.3, deep-.2, high)); s.soot.append((x, y-deep, 1.2, .5))
+
+
+def shrine(s, at, a, z=.98, w=.86, h=1.15):
+    """The household's dead: a deep round-headed niche in the plaster with a shelf, a red cloth over its edge, an urn and two candles."""
+    from stock import DYES
+    import yard
+    o = rooms._out(a); v = rooms._out(a+math.pi/2); p = np.r_[np.asarray(at, float), z]; yaw = a-math.pi/2; s.b.put(clay.door(p-o*.02-[0, 0, .10], yaw, w+.40, h+.34, .26, low=.0), clay.block(p-o*.12-[0, 0, .12], (w+.62, .46, .16), yaw, .03), k=0.); s.b.dig(clay.door(p+o*.2, yaw, w, h, .8), k=0.); s.b.flat(clay.block(p+o*.2-[0, 0, .05], (w+.1, .75, .1), yaw, .0), cut=True, k=0.); s.levels |= {z}
+    yard.hang(s.m, p-o*.32-v*(w/2+.12)-[0, 0, .05], p-o*.32+v*(w/2+.12)-[0, 0, .05], .52, 'red', 5, .03, .06); s.hold('shrine', 'top', p+o*.14, a+math.pi/2, (w-.1, .42, .02), z)
+    for sg in (-1, 1): s.fire('candle', p-o*.12+v*sg*.33+[0, 0, .0], id=f'shrine-{sg+1}')
+
+
+def silk_lantern(s, at, top, colour='amber', seed=0, r=.17):
+    """A Dunmer lantern of oiled silk on hoops, hung by a cord from a beam. Tried: the paper lantern, held: it comes in one colour. colour: amber, red or blue."""
+    c = dict(amber=(1., .66, .30), red=(1., .22, .14), blue=(.40, .56, 1.))[colour]; at = np.asarray(at, float); h = r*(2.3 if seed % 2 else 1.5); prof = [(r*.42, 0), (r*.86, h*.16), (r, h*.42), (r*.97, h*.62), (r*.72, h*.88), (r*.40, h)]; s.m.lathe('RcSilk', at, prof, 12, np.tile(np.array(c)*1.1, (len(prof), 1)))
+    for q, z in ((.44, 0), (.42, h)): s.m.lathe(WOOD.mat, at+[0, 0, z-.012], [(r*q*.3, 0), (r*(q+.06), 0), (r*(q+.06), .025), (r*q*.3, .025)], 10, .5)
+    [s.m.lathe(WOOD.mat, at+[0, 0, h*t-.004], [(r*k*.98, 0), (r*k*1.035, .004), (r*k*.98, .008)], 12, .4) for t, k in ((.16, .86), (.34, .97), (.52, .99), (.70, .92))]; craft.rope(s.m, [at+[0, 0, h], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.5]], light=True, fixture='built in', id=f'silk-{seed}', colour=[round(v, 2) for v in c], shadow=seed == 0, **({'strength': .7} if colour != 'amber' else {})))

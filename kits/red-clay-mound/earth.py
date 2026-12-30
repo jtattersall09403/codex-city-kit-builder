@@ -31,6 +31,11 @@ class Site:
         for c, r, h in self.tops: z = np.where((np.hypot(x-c[0], y-c[1]) < r+.6) & (z < h), h, z)
         return z
 
+    def flooded(self, lines, tint=(.80, .68, .58), wide=.055):
+        """The lines where one flood after another stood, pale and never quite level."""
+        for i, z in enumerate(lines): self.b.rule(lambda C, n, z=z, i=i: (np.abs(C[:, 2]-z-.05*np.sin(C[:, 0]*.9+i)-.03*np.sin(C[:, 0]*2.3+C[:, 1]*1.7+i*2)) < wide*(1+.5*np.sin(C[:, 0]*1.3+i*4))) & (np.abs(n[:, 2]) < .7), SLIP, tint)
+        return self
+
     def finish(self, tris, h=.13, run=18., tint=1., part=True, sills=(), keep=None, reach=5., flood=None, **k):
         """Skin the mass, weather it, shade its corners, and cut it into models no wider than `run`."""
         m = self.b.skin(Mesh(), tris, self.wall, self.tint or tint, h=h, keep=keep, **k)
@@ -140,15 +145,16 @@ def ramp(s, line, w=2.4, z0=None, fall=.45, top=TROD):
 def causeway(s, line, w=2.2, z0=-1.5, top=TROD): return ramp(s, line, w, z0, .6, top)
 
 
-def long_wall(s, line, thick, z0, z1, top=None, lean=1/30, fins=(), mat=None, bands=(), chart=True, solid=True, gaps=()):
+def long_wall(s, line, thick, z0, z1, top=None, lean=1/30, fins=(), mat=None, bands=(), chart=True, solid=True, gaps=(), ledges=(), stout=1., left=1.5):
     """A great wall of rooms along any line, of any number of floors. top(metres along): where it steps down. fins: metres along, on the side the line's left hand
     is not on. bands: (height, frieze). gaps: (metres along, width) left out of its solids for a door."""
     L = np.asarray(line, float)[:, :2]; s.b.put(clay.wall(L, thick, z0-.8, z1, lean, .3, .3, top), k=.35); run = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]
     if chart: s.b.chart(Along(L, thick/2+1.2))
+    for h in ledges: t = (lambda q, h=h, T=top: np.where(T(q) > h+.5, h+.13, -9.)) if top else None; s.b.put(clay.wall(L, thick+.20-2*lean*(h-z0), h-.16, h+.13, 0., .0, .13, t), k=.16)          # each new floor was begun a hand wider than the old
     for h, row in bands: s.b.band(Along(L, thick/2+.5), h, .5, BANDS[row], BAND)
     at = lambda q: np.array([np.interp(q, run, L[:, 0]), np.interp(q, run, L[:, 1])]); T = top or (lambda q: np.full(np.shape(q), z1))
     way = lambda q: (lambda e: e/np.hypot(*e))(at(min(q+.3, run[-1]))-at(max(q-.3, 0)))
-    for q in fins: d = way(q); fin(s, at(q)+np.array([d[1], -d[0]])*(thick/2-.2), math.atan2(-d[0], d[1]), z0, float(T(np.float64(q)))+1.5)
+    for q in fins: d = way(q); fin(s, at(q)+np.array([d[1], -d[0]])*(thick/2-.2), math.atan2(-d[0], d[1]), z0, float(T(np.float64(q)))+left*(.8+.4*math.sin(q*2.7)), .75*stout, 1.5*stout)
     if solid:
         E = np.unique(np.r_[np.linspace(0, run[-1], max(2, math.ceil(run[-1]/3)+1)), [g+o*w/2 for g, w in gaps for o in (-1, 1)]])
         for a, b in zip(E, E[1:]):

@@ -94,21 +94,60 @@ def root(s, line, r0=.35, r1=.12, mat=FIBRE, skin='bark'):
     for p, q in zip(P[::2], P[2::2]): s.m.hull([a+d for a in (p, q) for d in np.array([(i, j, k) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)])*r0*.6])
 
 
-def totem(s, at, a, high=2.4, z=0.):
-    """The Paatru's own: a seated toad-like figure of mud, coat upon coat, hands on its knees, its mouth open for what is given."""
-    o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; k = high/2.4; p = lambda f, l, h: at+(o*f+v*l+[0, 0, h])*k
-    r3 = lambda f, l, h: (max(f, l)*k*.5+(abs(o[0])*f+abs(v[0])*l)*k*.5, max(f, l)*k*.5+(abs(o[1])*f+abs(v[1])*l)*k*.5, h*k); b = s.b
-    b.put(clay.blob(p(-.1, 0, .75), r3(.72, .82, .95)), k=.2); b.put(clay.blob(p(.12, 0, 1.75), r3(.62, .78, .46)), k=.22)
-    for sg in (-1, 1): b.put(clay.blob(p(.42, .70*sg, .42), r3(.62, .34, .44)), k=.12); b.put(clay.blob(p(.80, .62*sg, .12), r3(.42, .26, .16)), k=.08); b.put(clay.blob(p(.18, .44*sg, 2.16), .24*k), k=.08); b.put(clay.blob(p(.42, .82*sg, .95), .2*k), k=.2); b.put(clay.blob(p(.72, .60*sg, .74), .17*k), k=.10)
-    q = clay.blob(p(.72, 0, 1.66), r3(.42, .60, .15)); b.dig(q, k=.06)
-    for sg in (-1, 1): e = p(.38, .46*sg, 2.20); b.dig(clay.blob(e, .10*k), k=.03)
-    s.m.solid(p(.1, 0, 1.05), (1.5*k, 1.6*k, 2.1*k), a)
+def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
+    """The Paatru's own: a seated toad of river clay, rolled and pressed by hand. Its mouth runs from side to side, its lids are heavy, its arms are folded down to its knees and its
+    lap holds what is given. A body of its own, so that it is as fine as a face must be. Returns the middle of its lap."""
+    o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; k = high/2.4; p = lambda f, l, h: at+(o*f+v*l+[0, 0, h])*k; b = clay.Clay(int(abs(at[0]*7+at[1])) % 90, uneven=(.012, .7), hand=(.008, .22))
+    def egg(f, l, h, rf, rl, rh):          # an egg in the figure's own frame
+        c, r = p(f, l, h).astype('f4'), np.array([rf, rl, rh], 'f4')*k; F = np.stack((o, v, [0, 0, 1.])).astype('f4')
+        def d(P): q = ((P-c) @ F.T)/r; n = np.linalg.norm(q, axis=1); return np.where(n < .3, -r.min()*.7, (n-1)*n/np.maximum(np.linalg.norm(q/r, axis=1), 1e-6))
+        return clay.Shape(d, c-r.max(), c+r.max())
+    b.add(egg(-.10, 0, .62, .66, .74, .72), egg(.0, 0, 1.12, .52, .60, .52), k=.30); b.add(egg(.10, 0, 1.78, .60, .74, .40), k=.16); b.add(egg(.34, 0, 1.62, .46, .70, .24), k=.12); b.add(egg(.14, 0, 1.40, .44, .56, .26), k=.14)
+    for sg in (-1, 1):
+        b.add(egg(.34, .36*sg, 2.10, .27, .26, .25), k=.08); b.add(clay.limb([p(-.10, .70*sg, .34), p(.42, .74*sg, .42), p(.78, .62*sg, .34)], np.array([.40, .37, .28])*k), k=.10); b.add(clay.limb([p(.66, .64*sg, .16), p(1.06, .56*sg, .06)], np.array([.24, .15])*k), k=.10)
+        for j in (-1, 0, 1): b.add(clay.limb([p(.96, (.56+.10*j)*sg, .07), p(1.20, (.56+.17*j)*sg, .04)], np.array([.075, .05])*k), k=.04)
+        b.add(clay.limb([p(-.02, .56*sg, 1.30), p(.12, .84*sg, .98), p(.52, .66*sg, .84), p(.72, .44*sg, .76)], np.array([.20, .18, .14, .11])*k, .10), k=.10)
+        for j in range(4): b.add(clay.limb([p(.70, (.46-.05*j)*sg, .77), p(.90-.02*j, (.52-.12*j)*sg, .70-.02*j), p(.98-.03*j, (.54-.13*j)*sg, .60-.02*j)], np.array([.055, .045, .035])*k), k=.03)
+        b.cut(egg(.62, .37*sg, 2.07, .20, .21, .125), k=.02); b.add(egg(.43, .36*sg, 2.08, .175, .175, .165), k=.0)
+        b.cut(egg(.66, .10*sg, 1.80, .05, .03, .03), k=.03)
+    A = np.linspace(-1, 1, 15); b.cut(clay.limb([p(.10+.70*math.sqrt(max(0, 1-(t*.99)**2))*1.0, .74*t, 1.63+.09*t*t) for t in A], .032*k, .0), k=.04); b.add(clay.limb([p(.13+.68*math.sqrt(max(0, 1-(t*.98)**2)), .725*t, 1.55+.09*t*t) for t in A], .050*k, .0), k=.05)
+    b.add(egg(.56, 0, .52, .34, .44, .16), k=.10); b.cut(egg(.58, 0, .66, .26, .34, .14), k=.05)
+    for i in range(16): t = -.8+1.6*(i % 8)/7; h = 1.98+.10*(i//8); b.add(egg(-.12-.16*(i//8)+.10*(1-t*t), .52*t, h-.16*t*t, .06, .05, .04), k=.03)
+    b.rule(lambda C, n: np.min([np.linalg.norm(C-p(.43, .36*sg, 2.08), axis=1) for sg in (-1, 1)], 0) < .186*k, GOODS_, (.10, .09, .08))
+    b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=.052*k); s.m.add(m); s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
+
+
+def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
+    """Shelves as a kiln has them: slabs of fired clay on stubs of clay, bowls and jars in rows, some slumped. Nothing in it burns. Tried: the open shelf, which is timber."""
+    m, g = Mesh(), np.random.default_rng(seed); X = np.linspace(-l/2+.12, l/2-.12, max(2, round(l/.7)+1))
+    for b in range(boards):
+        z = .16+rise*b
+        for x in X:
+            for y in (-deep/2+.09, deep/2-.09): r = g.uniform(.055, .075); h = rise-.05 if b else .16; m.lathe(RED, (x+g.normal()*.012, y, z-h-.045+(.0 if b else -.06)), [(r*1.25, 0), (r*.85, h*.3), (r*.8, h*.65), (r*1.3, h+.06*(not b))], 8, g.uniform(.55, .8))
+        for x0, x1 in zip(X, X[1:]): c = (x0+x1)/2; w = x1-x0+(.10 if x0 == X[0] else 0)+(.10 if x1 == X[-1] else 0); e = (.05 if x1 == X[-1] else 0)-(.05 if x0 == X[0] else 0); m.box(RED, (c+e, 0, z-.045), (w-.012, deep+g.uniform(-.03, .03), .045), g.normal()*.012, g.uniform(.7, .95))
+        m.solid((0, 0, z-.02), (l, deep, .05)); x = -l/2+.12
+        while x < l/2-.10:
+            r = g.uniform(.075, .15); h = min(rise-.12, r*g.uniform(.8, 2.4)) if b < boards-1 else r*g.uniform(1., 2.6)
+            if g.random() < full: q = small_pot(r, h, int(g.integers(999))); m.add(q, (x+r, g.uniform(-.06, .06), z), tint=g.choice([1., .75, .55]))
+            x += 2*r+g.uniform(.01, .07)
+    return m
+
+
+def skein(m, at, row, long=.62, seed=0, w=.15):
+    """A hank of dyed yarn or a folded length of cloth over a pole, part of the pole."""
+    at = np.asarray(at, float); a = seed*.0; u = np.array([math.cos(a), math.sin(a), 0]); hang(m, at-u*w/2, at+u*w/2, long, row, seed, .03, .8)
+
+
+def log_ends(s, at, way, face, z, spans, out=.42, r=.085, every=1.1):
+    """A row of beam ends that stand out of a clay wall under a floor or a roof. at, way: a wall's own (earth.long_wall). face(q, z): a point on its skin. spans: (from, to) metres along."""
+    for a, b in spans:
+        for i, q in enumerate(np.arange(a, b, every)): p = np.asarray(face(q, z), float); o = np.array([way(q)[1], -way(q)[0], 0]); o = o if (p[:2]-at(q)) @ o[:2] > 0 else -o; works.pole(s.m, p-o*.5+[0, 0, .05], p+o*(out+.14*math.sin(i*2.7))-[0, 0, .02], r*(1+.15*math.sin(i*1.9)), WOOD, sides=7, seed=i+int(z*7), taper=1.)
 
 
 def balcony(s, at, a, z, w=2., deep=.95):
     """A small balcony of poles let into a clay wall, floored and railed with cane, a pot on its corner."""
     o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; m = Mesh()
-    for x in (-w/2+.1, 0, w/2-.1): works.pole(m, (x, .5, -.12), (x, -deep-.12, -.10), .07, WOOD, sides=6, seed=int(x*9)+9); works.pole(m, (x, .02, -.85), (x, -deep*.8, -.14), .05, WOOD, sides=6, seed=int(x*9)+19)
+    for x in (-w/2+.1, 0, w/2-.1): works.pole(m, (x, .5, -.12), (x, -deep-.12, -.10), .07, WOOD, sides=6, seed=int(x*9)+9); works.pole(m, (x, .30, -1.05), (x, -deep*.8, -.14), .05, WOOD, sides=6, seed=int(x*9)+19)
     cover.boards(m, (-w/2, -deep), (1, 0), (0, 1), w, deep+.1, 0, WOOD, wide=.2, thick=.045, seed=3); rail = [(-w/2+.05, 0), (-w/2+.05, -deep+.05), (w/2-.05, -deep+.05), (w/2-.05, 0)]
     for x, y in rail[1:3]: works.pole(m, (x, y, -.1), (x, y, .98), .045, WOOD, sides=6, seed=2)
     for (x0, y0), (x1, y1) in zip(rail, rail[1:]): works.pole(m, (x0, y0, .92), (x1, y1, .92), .035, WOOD, sides=6, seed=3); cover.reed_wall(m, (x0, y0), (x1, y1), .02, .84, FIBRE, ragged=.03); m.solid(((x0+x1)/2, (y0+y1)/2, .5), (max(abs(x1-x0), .06), max(abs(y1-y0), .06), 1.))

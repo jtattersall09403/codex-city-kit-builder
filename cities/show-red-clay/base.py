@@ -13,11 +13,27 @@ DEG = math.pi/180
 
 class Scene:
     """pieces {key: Mesh}; refs (key, (x, y, z), turn, scale); fires, doors, lamps, waters in the scene's own metres. at: where its middle lies on the one ground."""
-    def __init__(self, id, at): self.id, self.at, self.pieces, self.refs, self.fires, self.doors, self.waters, self.lights, self.soil = id, np.asarray(at, float), {}, [], [], [], [], [], 'RcTrodden'
+    def __init__(self, id, at): self.id, self.at, self.pieces, self.refs, self.fires, self.doors, self.waters, self.lights, self.plants, self.soil = id, np.asarray(at, float), {}, [], [], [], [], [], [], 'RcTrodden'
 
     def put(self, key, mesh=None, at=(0, 0, 0), yaw=0., scale=1.):
         if mesh is not None and key not in self.pieces: self.pieces[key] = mesh
         self.refs.append((key, tuple(float(v) for v in at), float(yaw), float(scale))); return self
+
+    def grow(self, kind, tall, *at, seed=0):
+        """What grows from earth (docs/plant-kit.md): a row each, the game's own plants."""
+        g = np.random.default_rng(seed+len(self.plants)); self.plants += [dict(kind=kind, at=[round(float(x), 2), round(float(y), 2), round(float(p[0] if p else self.ground(np.float64(x), np.float64(y))), 2)], tall=round(float(tall*g.uniform(.8, 1.25)), 2), turn=round(float(g.uniform(0, math.tau)), 3), id=str(int(g.integers(8)))) for x, y, *p in at]; return self
+
+    def grove(self, r0, r1, n, seed=0, free=(), wet=-1.6, open_=.22, under=2.2):
+        """The swamp round a scene: trees from r0 to r1 metres out, none in what its views look across, ferns and bushes at their feet."""
+        g = np.random.default_rng(seed); V = [(np.asarray(e, float)[:2], np.asarray(t, float)[:2]) for e, t, *_ in self.views.values()]; got = []
+        for _ in range(n*30):
+            if len(got) >= n: break
+            a, r = g.uniform(0, math.tau), math.sqrt(g.uniform(r0*r0, r1*r1)); p = np.array([r*math.cos(a), r*math.sin(a)]); z = float(self.ground(*p.astype(np.float64)))
+            if z < wet or any(np.hypot(*(p-q)) < 3.4 for q in got) or any(np.hypot(p[0]-x, p[1]-y) < q for x, y, q in free): continue
+            if any((lambda d, L: (lambda t, e: -3 < t < L+4 and e < 2.6+max(t, 0)*open_)((p-e_) @ d/L, abs(np.cross(np.r_[d/L, 0], np.r_[p-e_, 0])[2])))(t_-e_, np.hypot(*(t_-e_))) for e_, t_ in V): continue
+            got.append(p); self.grow('tree' if g.random() < .72 else 'slim', 13.5, p, seed=seed)
+            for _ in range(int(g.poisson(under))): q = p+g.normal(size=2)*1.7; self.ground(*q) > wet+1.0 and self.grow(('fern', 'fern', 'leafy', 'shrub')[int(g.integers(4))], 1.0, q, seed=seed)
+        return self
 
     def site(self, s, *a, **k):
         for key, m in s.finish(*a, **k).items(): self.put(key, m)

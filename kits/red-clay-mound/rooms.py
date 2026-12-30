@@ -16,7 +16,7 @@ from shapely.geometry import LineString, Polygon
 import clay
 import earth
 from clay import Along, Round
-from stock import BAND, BANDS, BRICK, COAT, DARK, FIBRE, KIND, MUD, RED, SLIP, TROD, WOOD, weather
+from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, MUD, RED, SLIP, TROD, WOOD, weather
 from lite import collide, cover, craft, shade, works
 from lite.mesh import Mesh
 
@@ -28,12 +28,12 @@ DEG = math.pi/180
 class Room(earth.Site):
     """A hollow in the earth. floors: (outline or None, height); ways: lines with their heights and widths; reserves, lights, spots: rows for its record."""
     def __init__(self, name, seed=0, wall=RED, climate=INSIDE, uneven=(.05, 1.5), hand=(.014, .4)):
-        super().__init__(name, seed, wall, climate, True, uneven, hand); self.reserves, self.lights, self.spots, self.levels, self.ways, self.chambers, self.waters, self.free = [], [], [], set(), [], [], [], []
+        super().__init__(name, seed, wall, climate, True, uneven, hand); self.hidden = []; self.reserves, self.lights, self.spots, self.levels, self.ways, self.chambers, self.waters, self.free = [], [], [], set(), [], [], [], []
 
     def hold(self, id, role, at, turn, size, z=0., built=True): self.reserves.append(dict(role=role, id=id, position=[*np.round(np.asarray(at, float)[:2], 3).tolist(), round(z, 3), round(turn, 4)], extent=[round(float(v), 3) for v in size], built=built)); return self
 
     def finish(self, tris, h=.09, solids=True, step=.8, reach=3.5, part=False, run=18., low=.52):
-        m = self.b.skin(Mesh(), tris, self.wall, h=h); self.shell = m
+        m = self.b.skin(Mesh(), tris, self.wall, 1. if self.tint is None else self.tint, h=h, keep=(lambda C: ~np.any([f(C) for f in self.hidden], 0)) if self.hidden else None); self.shell = m
         if solids: self._solid(m, step)
         weather.apply(m, self.climate, KIND, foot=lambda x, y: self.depth(x, y), fires=self.soot, indoors=True); weather.apply(self.m, self.climate, KIND, foot=-9., fires=self.soot, indoors=True); m.add(self.m)
         shade.place({'all': m}, [('all', (0, 0, 0), 0., 1.)], reach=reach, low=low, skip=(DAY,)); return earth.parted(self.name, m, run) if part else {self.name: m}
@@ -78,17 +78,17 @@ def _out(a): return np.array([math.cos(a), math.sin(a), 0.])
 def chamber(s, c, r, z, high, dome=.55, floor=TROD, seed=0, uneven=.06, chart=True):
     """A round hollow with a domed roof: c its middle, r its radius, z its floor, high to its crown. dome: where the wall begins to bend in, as a share."""
     y = high*dome; s.b.dig(clay.blob((*c, z+y), (r, r*1.0, high-y)), clay.drum(c, r, z-.4, z+y+.02, -.02, .0, seed=seed, uneven=uneven, soft=.02), k=.35); level(s, clay.Shape(lambda P: np.maximum(np.maximum(P[:, 2]-z, z-1.-P[:, 2]), np.hypot(P[:, 0]-c[0], P[:, 1]-c[1])-r-.5), (c[0]-r-.5, c[1]-r-.5, z-1.), (c[0]+r+.5, c[1]+r+.5, z)), z, floor)
-    if chart: s.b.chart(Round(c, r, z-.5, z+high, r*.6))
+    if chart: s.b.chart(Round(c, r, z-.5, z+high+.3, .8, dome=True))
     s.chambers.append((tuple(c), r, z, None)); s.levels |= {z, z+.02}; return s
 
 
-def level(s, shape, z, mat=TROD, tint=1.): s.b.flat(shape, cut=True, k=.0); s.b.rule(lambda C, n: (C[:, 2] < z+.05) & (C[:, 2] > z-.25) & (n[:, 2] > .1) & (shape(C.astype('f4')-np.array([0, 0, .1], 'f4')) < .1), mat, tint, clay.slab(z-1, z+.05, shape.lo[:2], shape.hi[:2]))
+def level(s, shape, z, mat=TROD, tint=1.): s.b.flat(shape, cut=True, k=.0); s.b.rule(lambda C, n: (C[:, 2] < z+.10) & (C[:, 2] > z-.25) & (n[:, 2] > .1) & (shape(C.astype('f4')-np.array([0, 0, .1], 'f4')) < .1), mat, tint, clay.slab(z-1, z+.05, shape.lo[:2], shape.hi[:2]))
 
 
 def gallery(s, line, w=1.7, h=2.2, p=2.8, mat=TROD, chart=True, steps=False):
     """A way dug along any line of points with their heights. steps: where it is steeper than a ramp, treads are cut in its floor."""
     L = np.asarray(line, float); s.b.dig(clay.tunnel(L, w, h, p), k=.25); s.ways.append((L, w, h)); s.b.rule(lambda C, n: (n[:, 2] > .75) & (clay._line(L, C.astype('f4'))[0] < w/2) & (np.abs(C[:, 2]-clay._line(L, C.astype('f4'))[3]) < .2), mat)
-    if chart: s.b.chart(Along(L, w/2+.6, L[:, 2].min()-.5, L[:, 2].max()+h+.5))
+    if chart: s.b.chart(Along(L, w/2+.6, L[:, 2].min()-.5, L[:, 2].max()+h+.5, vault=w/2))
     if steps:
         run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; q = L if L[-1, 2] > L[0, 2] else L[::-1]; earth.steps(s.m, q, w*.86, mat, .95, s.g)
     s.levels |= {round(float(v), 2) for v in L[:, 2]}; return s
@@ -109,7 +109,7 @@ def wall_at(s, a, z, c=(0, 0), r0=.5, far=12.):
 def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, board=False, at=None):
     """A round-topped recess in the wall to keep things in, its sill level. board: a plank shelf half way up it."""
     a = a*DEG; p = wall_at(s, a, z+.2, c) if at is None else np.asarray(at, float); p = np.r_[p[:2], z]; o = _out(a); yaw = a-math.pi/2; s.b.dig(clay.door(p+o*(deep/2-.15), yaw, w, h, deep+.3), k=.07); sill = clay.block(p+o*(deep/2-.05)-[0, 0, .1], (w+.1, deep+.2, .2), yaw, .005); s.b.flat(sill, cut=True, k=0.); s.levels |= {round(z, 3), round(z+h, 3)}
-    if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .5, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .8), trim, 1., e)
+    if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .9, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .7), trim, 1., e)
     s.m.solid((*(p+o*(deep/2-.02))[:2], z-.08), (w+.02, deep+.02, .16), yaw)
     if board: b = Mesh(); cover.boards(b, (-w/2-.03, -deep+.04), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
     if id: s.hold(id, 'top', p+o*(deep/2-.06), a+math.pi/2, (w-.10, deep-.12, .02), z)
@@ -118,9 +118,9 @@ def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, bo
 
 def bed(s, a, c=(0, 0), z=0., w=2.35, h=1.5, deep=.92, high=.0, id='bed', small=True, trim=SLIP):
     """A sleeping place hollowed out of the wall: a bed-place for a mat, a low kerb's height over the floor, a low arch over it, a niche by the head."""
-    a = a*DEG; p = wall_at(s, a, z+high+.3, c); p = np.r_[p[:2], z]; o = _out(a); v = np.array([-o[1], o[0], 0]); yaw = a-math.pi/2; q = lambda P: _arch(P, p, yaw, w, high, h); s.b.dig(clay.Shape(lambda P: np.maximum(q(P), np.abs((P-(p+o*(deep/2-.35)).astype('f4')) @ o.astype('f4'))-(deep+.7)/2), p-[w, w, 0], p+[w, w, high+h]), k=.10)
+    a = a*DEG; p = wall_at(s, a, z+high+.3, c); p = np.r_[p[:2], z]; o = _out(a); v = np.array([-o[1], o[0], 0]); yaw = a-math.pi/2; q = lambda P: _arch(P, p, yaw, w, high, h); s.b.dig(clay.Shape(lambda P: np.maximum(q(P), np.abs((P-(p+o*(deep/2-.35)).astype('f4')) @ o.astype('f4'))-(deep+.7)/2), p-[w, w, 0], p+[w, w, high+h], True), k=.10)
     ledge = high > .02 and clay.block(p+o*(deep/2-.09)+[0, 0, high/2-.2], (w+.3, deep+.35, high+.4), yaw, .06); (s.b.flat(ledge, cut=True, k=.03) if ledge else level(s, clay.block(p+o*(deep/2)-[0, 0, .5], (w+.3, deep+.6, 1.), yaw, .01), z)); s.levels |= {z+high}; s.m.solid((*(p+o*(deep/2-.09))[:2], z+high/2-(.01 if high < .02 else 0)), (w+.1, deep+.35, max(high, .02)), yaw)
-    if trim: e = clay.Shape(lambda P: np.maximum(_arch(P, p, yaw, w+.26, high-.2, h+.33), np.abs((P-p.astype('f4')) @ o.astype('f4'))-.30), p-[w, w, .1], p+[w, w, high+h+.3]); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (C[:, 2] > z+high+.03), trim, 1., e)
+    if trim: e = clay.Shape(lambda P: np.maximum(_arch(P, p, yaw, w+.26, high-.2, h+.33), np.abs((P-p.astype('f4')) @ o.astype('f4'))-.30), p-[w, w, .1], p+[w, w, high+h+.3]); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (C[:, 2] > z+high+.03) & (n[:, 2] < .6), trim, 1., e)
     if small: t = p+v*(w*.24)+o*(deep+.02)+[0, 0, high+.62]; s.b.dig(clay.door(t, yaw, .42, .42, .5), k=.05); s.b.flat(clay.block(t+o*.05-[0, 0, .1], (.5, .4, .2), yaw, .005), cut=True, k=0.); s.levels |= {round(z+high+.62, 3)}
     s.hold(id, 'berth', p+o*(deep/2-.16), a+math.pi/2, (2.12, .98, 1.1), z+high); return p
 
@@ -146,9 +146,76 @@ def window(s, a, z=1.65, r=.30, c=(0, 0), day=(.70, .78, .84), strength=.6):
     """The inside of a round window: its splayed reveal and its slats, the day behind them."""
     a = a*DEG; p = wall_at(s, a, z, c); o = _out(a); v = np.array([-o[1], o[0], 0])
     def f(P): q = P-p.astype('f4'); t = q @ o.astype('f4'); return np.maximum(np.hypot(q @ v.astype('f4'), q[:, 2])-r-.16*np.clip(.45-t, 0, .6), np.abs(t-.15)-.42)
-    s.b.dig(clay.Shape(f, p-.9, p+.9), k=.06); A = np.linspace(0, math.tau, 13)[:-1]; b = p+o*.50; s.m.poly('RcGlass', [b+(-v*math.cos(t)+np.array([0, 0, math.sin(t)]))*(r+.06) for t in A], [(.5+.42*math.cos(t), .5+.42*math.sin(t)) for t in A], 1.)
+    s.b.dig(clay.Shape(f, p-.9, p+.9, True), k=.06); A = np.linspace(0, math.tau, 13)[:-1]; b = p+o*.50; s.m.poly('RcGlass', [b+(-v*math.cos(t)+np.array([0, 0, math.sin(t)]))*(r+.06) for t in A], [(.5+.42*math.cos(t), .5+.42*math.sin(t)) for t in A], 1.)
     for x in (-.4, 0, .4): works.pole(s.m, b-o*.07+v*x*r-[0, 0, r], b-o*.07+v*x*r+[0, 0, r], .02, WOOD, sides=5, caps=(False, False))
     s.lights.append(dict(kind='daylight', id=f'day-{len(s.lights)}', at=(p-o*.4).round(3).tolist(), radius=3.4, strength=strength, colour=list(day), shadow=False, fixture='the round window')); return p
+
+
+def tall_window(s, a, z=.85, w=.86, h=1.15, c=(0, 0), day=(.86, .82, .72), strength=.8, deep=.62):
+    """The inside of a round-topped window: a deep sill to set a jar on, splayed sides, a reed blind half down, the day behind it. Its place outside is houses.window(tall=)."""
+    a = a*DEG; p = wall_at(s, a, z+.4, c); p = np.r_[p[:2], z]; o = _out(a); v = np.array([-o[1], o[0], 0]); yaw = a-math.pi/2; co, si = math.cos(yaw), math.sin(yaw)
+    def f(P): q = P-p.astype('f4'); t = q @ o.astype('f4'); u = np.abs(q @ v.astype('f4')); g = .20*np.clip(.5-t, 0, .7); W = w/2+g; top = q[:, 2]-(h+g*.7); return np.maximum(np.maximum(np.where(top > -W, np.hypot(u, top+W)-W, u-W), -q[:, 2]), np.abs(t-deep/2+.2)-deep/2-.2)
+    s.b.dig(clay.Shape(f, p-1.1, p+1.5, True), k=.09); s.b.flat(clay.block(p+o*(deep/2-.02)-[0, 0, .1], (w+.4, deep+.1, .2), yaw, .01), cut=True, k=.02); s.levels |= {round(z, 3), round(z+h, 3)}; b = p+o*(deep-.03); s.m.quad('RcDay', *[b-v*x*(w/2+.06)+[0, 0, t] for x, t in ((-1, -.04), (1, -.04), (1, h+.05), (-1, h+.05))][::-1], [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (.9, .86, .74))
+    cover.reed_wall(s.m, tuple((b-o*.09-v*w*.5)[:2]), tuple((b-o*.09+v*w*.5)[:2]), z+h*.42, h*.56, FIBRE, ragged=.02, seed=int(abs(a*9))); works.pole(s.m, b-o*.10-v*w*.52+[0, 0, h*.42], b-o*.10+v*w*.52+[0, 0, h*.42], .024, WOOD, sides=6, seed=5); del co, si
+    s.lights.append(dict(kind='daylight', id=f'day-{len(s.lights)}', at=(p-o*.45+[0, 0, h*.5]).round(3).tolist(), radius=4.2, strength=strength, colour=list(day), shadow=False, fixture='the window')); return p
+
+
+def thatch_inside(s, c, r, z, high, hole=.36, seed=0, rafters=14):
+    """The underside of a round reed roof in place of a dome: rafters to a ring at the top, ring poles roped to them, reed over all, black with smoke near the hole. r: the wall's head."""
+    top = z+high; f = lambda a, t, d=0.: np.array([c[0]+(r*(1-t)+hole*t)*math.cos(a), c[1]+(r*(1-t)+hole*t)*math.sin(a), z+high*max(t, 0.)**.92+high*min(t, 0.)-d]); s.b.dig(clay.Shape(lambda P: np.maximum(np.hypot(P[:, 0]-c[0], P[:, 1]-c[1])-(r+.35-(r-hole)*np.clip((P[:, 2]-z)/high, 0, 1)), np.maximum(z-.25-P[:, 2], P[:, 2]-top-.6)), (c[0]-r-.4, c[1]-r-.4, z-.25), (c[0]+r+.4, c[1]+r+.4, top+.6)), k=.03); s.hidden.append(lambda C: C[:, 2] > z+.10)
+    g = np.random.default_rng(seed); t_ = Mesh(); cover.thatch(t_, lambda u, t: f(math.tau*u, 1.06*t-.03, -.02), FIBRE, course=.62, sheaf=.60, thick=.06, seed=seed, col=.95, out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.))
+    for k, rows in t_.parts.items():          # only what is seen from below
+        for P, U, C, N in rows: n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); C_ = P.mean(1); i = n[:, 2] < 0; i.any() and s.m._put(k, P[i], U[i], C[i]*np.clip(1.15-.55*(C_[i, 2]-z)/high, .4, 1.15)[:, None, None], N[i])
+    B = [math.tau*(i+g.uniform(-.10, .10))/rafters for i in range(rafters)]
+    for i, a in enumerate(B): works.pole(s.m, f(a, -.03, .12), f(a, .99, .10), .058, WOOD, sides=6, seed=seed+i, taper=.7, col=.62)
+    for j, t in enumerate((.20, .42, .63, .82)):
+        for i, (a, b) in enumerate(zip(B, [*B[1:], B[0]+math.tau])): works.pole(s.m, f(a-.02, t, .20-.03*j), f(b+.02, t, .20-.03*j), .034, WOOD, sides=5, seed=i+j*31, taper=1., col=.66, caps=(False, False)); (i+j) % 2 or craft.bind(s.m, f(a, t, .16-.02*j), f(a, t+.05)-f(a, t), .078, 3, FIBRE, .011)
+    for d, q in ((.10, .05), (.17, .04)): K = [f(a, 1., d) for a in np.linspace(0, math.tau, 15)]; [works.pole(s.m, a, b, q, WOOD, sides=6, seed=i, taper=1., col=.5, caps=(False, False)) for i, (a, b) in enumerate(zip(K, K[1:]))]
+    head = [(c[0]+(r+.06)*math.cos(a), c[1]+(r+.06)*math.sin(a), z-.02) for a in np.linspace(0, math.tau, 19)]; [works.pole(s.m, a, b, .075, WOOD, sides=6, seed=i+60, taper=1., col=.6, caps=(False, False)) for i, (a, b) in enumerate(zip(head, head[1:]))]
+    d = np.linspace(0, math.tau, 15)[:-1]; s.m.poly('RcDay', [(c[0]+(hole+.06)*math.cos(t), c[1]+(hole+.06)*math.sin(t), top+.10) for t in d[::-1]], [(.5+.4*math.cos(t), .5+.4*math.sin(t)) for t in d[::-1]], 1.); s.lights.append(dict(kind='daylight', id=f'day-{len(s.lights)}', at=[round(c[0], 3), round(c[1], 3), round(top-.7, 3)], radius=6., strength=1.1, colour=[.70, .76, .80], shadow=False, fixture='the hole in the roof')); return f
+
+
+def shells(s, line, z0, z1, out, n=14, seed=0, off=.0):
+    """Shells and river pebbles pressed into the wet clay of a counter's front. line: its middle in plan, out: which way its front looks, off: from the middle to the front."""
+    from stock import moved
+    g = np.random.default_rng(seed); L = np.asarray(line, float)[:, :2]; run = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]
+    for i in range(n):
+        q = g.uniform(.12, run[-1]-.12); p = np.array([np.interp(q, run, L[:, j]) for j in (0, 1)]); e = np.array([np.interp(min(q+.1, run[-1]), run, L[:, j])-np.interp(max(q-.1, 0), run, L[:, j]) for j in (0, 1)]); e /= np.hypot(*e); o = np.array([-e[1], e[0]]); o = o if o @ np.asarray(out, float)[:2] > 0 else -o; z = g.uniform(z0, z1); f = np.r_[p+o*(off-.06), z][None].astype('f4'); t = 0
+        while s.b.field(f+np.r_[o, 0].astype('f4')*t)[0] > 0 and t < .25: t += .01
+        r = g.uniform(.022, .042); m = Mesh(); m.lathe(SLIP, (0, 0, 0), [(r, -.006), (r*.92, r*.28), (r*.55, r*.55), (.001, r*.66)], 7, g.uniform(.85, 1.1)); a = math.atan2(o[1], o[0]); R = np.stack((np.r_[-o[1], o[0], 0]*1.0, [0, 0, 1.], np.r_[o, 0]), 1); c, d = math.cos(i*1.3), math.sin(i*1.3); s.m.add(moved(m, R @ np.array([[c*1.35, -d, 0], [d*1.35, c, 0], [0, 0, 1]])), f[0]+np.r_[o, 0]*(t-.004)); del a
+
+
+def ribs(s, line, w, h, every=1.2, r=.035, seed=0):
+    """Bent reed ribs that show through a mud vault, half sunk in it. line: the middle of the room's floor, w and h: how wide and high the vault is there."""
+    L = np.asarray(line, float); run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; g = np.random.default_rng(seed)
+    for q in np.arange(every*.5, run[-1], every):
+        p = np.array([np.interp(q, run, L[:, j]) for j in range(3)]); e = np.array([np.interp(min(q+.1, run[-1]), run, L[:, j])-np.interp(max(q-.1, 0), run, L[:, j]) for j in (0, 1)]); e /= max(np.hypot(*e), 1e-9); v = np.array([-e[1], e[0], 0]); K = []
+        for t in np.linspace(.12, math.pi-.12, 13):
+            d = v*math.cos(t)+np.array([0, 0, math.sin(t)]); b = p+[0, 0, h*.35]; R = np.arange(.4, max(w, h)*1.3, .03); f = s.b.field((b+R[:, None]*d).astype('f4')); i = np.argmax(f > 0); K.append(b+d*(R[i]-r*.45) if f[i] > 0 else None)
+        for a, b in zip(K, K[1:]):
+            if a is not None and b is not None and math.dist(a, b) < .8 and g.random() < .8: works.pole(s.m, a, b, r, WOOD, sides=6, seed=int(g.integers(99)), taper=1., col=.62, caps=(False, False))
+
+
+def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doors=(), windows=(), beams=2.5, seed=0):
+    """One house of a street that is roofed over: an upright front between two points of a wide gallery's wall, standing out from its neighbours, in two earths, with its door sunk in
+    silt, its small windows and its beam ends. side: the way it looks. doors, windows: metres along (and height)."""
+    a, b, o = np.asarray(a, float), np.asarray(b, float), np.asarray(side, float); o = o/np.hypot(*o); d = b-a; L = np.hypot(*d); u = d/L; yaw = math.atan2(u[1], u[0]); mid = (a+b)/2; s.b.put(clay.block((*(mid-o*(.8-out)), z+1.9), (L, 1.6, 4.4), yaw, .16), k=.10); at = lambda q, h, e=0.: np.r_[a+u*q+o*(out+e), z+h]; near = lambda C: (np.abs((C[:, :2]-mid) @ u) < L/2+.06) & (np.abs((C[:, :2]-mid) @ o-out) < .55) & (C[:, 2] < z+3.6)
+    s.b.chart(clay.Along([a+o*out, b+o*out], .8)); way = math.atan2(o[1], o[0]); g = np.random.default_rng(seed)
+    for q, sink in doors:
+        p = at(q, -sink); w = 1.12; s.b.put(clay.door(p+np.r_[o, 0]*.02, yaw, w+.44, 2.25, .34, low=.3), k=.05); e = clay.door(p, yaw, w+.50, 2.30, .9, low=.3); s.b.rule(lambda C, n, e=e: (e(C.astype('f4')) < 0) & near(C), SLIP, (.92, .88, .80)); s.b.dig(clay.door(p-np.r_[o, 0]*.5, yaw, w, 2.02, 1.8), k=.05); r = p-np.r_[o, 0]*1.32
+        s.m.quad(DARK, *[r+np.r_[u, 0]*x*.7+[0, 0, t] for x, t in ((-1, 0), (1, 0), (1, 2.1), (-1, 2.1))][::(1 if np.cross(np.r_[u, 0], [0, 0, 1.]) @ np.r_[o, 0] > 0 else -1)], None, .05)
+    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); s.soot.append((*(p+np.r_[o, 0]*.05), .3))
+    if mat: s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line+.05*np.sin((C[:, :2] @ u)*5)), mat)
+    s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+.02), low)
+    for q in np.arange(.35, L-.2, .62): p = at(q, beams+.04*math.sin(q*9)); works.pole(s.m, p-np.r_[o, 0]*.3, p+np.r_[o, 0]*(.22+.12*math.sin(q*5)), .075, WOOD, sides=7, seed=int(q*31)+seed, taper=1., col=.6)
+    return at
+
+
+def silt(s, line, side, z=0., high=.55, wide=.95, seed=0, mat=TROD):
+    """A drift of dried mud against a wall, higher in some places than in others."""
+    L = np.asarray(line, float)[:, :2]; run = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]; g = np.random.default_rng(seed); o = np.asarray(side, float); o = o/np.hypot(*o); K = []
+    for q in np.arange(0, run[-1]+.1, .8): p = np.array([np.interp(q, run, L[:, j]) for j in (0, 1)])+o*g.uniform(-.05, .15); h = high*g.uniform(.45, 1.15); b = clay.blob((*p, z-.06), (wide*g.uniform(.8, 1.15), wide*g.uniform(.8, 1.15), h)); K.append(b); s.b.put(b, k=.45)
+    s.b.rules.insert(0, (lambda C, n: (C[:, 2] < z+high*1.4) & (n[:, 2] > -.1) & (np.min([q(C.astype('f4')) for q in K], 0) < .07), mat, 1.)); return s
 
 
 def frieze(s, row, z=1.85, c=(0, 0), r=None, reach=.9, where=None, tint=1.):
@@ -215,7 +282,15 @@ def dry_pole(s, a, b, z, r=.045):
     p, q = (wall_at(s, t*DEG, z)+_out(t*DEG)*.15 for t in (a, b)); works.pole(s.m, p, q, r, WOOD, sides=7, taper=1., seed=int(a)); d = q-p; n = np.linalg.norm(d); s.m.solid((p+q)/2, (n, 2*r, 2*r), math.atan2(d[1], d[0])); return (p+q)/2
 
 
-def bunch(m, at, long=.55, r=.10, col=(.62, .46, .24), seed=0):
-    """A bunch tied to a drying pole, dye-weed or herb, by its own cord: part of the pole. Tried: the game's herb bunches; at their length a tall visitor walks into them."""
-    g = np.random.default_rng(seed); at = np.asarray(at, float); craft.bind(m, at-[0, 0, .02], (0, 0, 1), .035, 3, FIBRE, .010)
-    for i in range(7): a = g.uniform(0, math.tau); o = _out(a); v = np.array([-o[1], o[0], 0]); L = long*g.uniform(.75, 1.1); p, q = at-v*r*.5+o*.01, at+v*r*.5+o*.01; e = o*r*g.uniform(.6, 1.5); d = e-[0, 0, L]; cover.fringe(m, p, q, d/np.linalg.norm(d), L*1.25, o, FIBRE, np.asarray(col)*g.uniform(.7, 1.15), g, .004)
+def bunch(m, at, long=.55, r=.10, col=(.62, .46, .24), seed=0, kind='reed'):
+    """A bunch tied to a drying pole by its own cord: part of the pole. kind: reed, or leaf: a sprig of the kit's own leaves. Tried: the game's herb bunches; at their length a tall visitor
+    walks into them."""
+    g = np.random.default_rng(seed); at = np.asarray(at, float)+[0, 0, -.05*g.random()]; craft.bind(m, at-[0, 0, .02], (0, 0, 1), .032, 3, FIBRE, .010)
+    if kind == 'leaf':
+        from stock import GREEN, LEAF
+        from sheets import leaf
+        C = leaf.cells(GREEN); u0, w0, u1, w1 = C[('mat', 'fern', 'bush', 'beard')[seed % 4]]
+        for i in range(3):
+            a = math.pi*i/3+g.uniform(-.3, .3); v = np.array([math.cos(a), math.sin(a), 0]); W, L = r*g.uniform(.9, 1.3), long*g.uniform(.75, 1.0); P = np.array([[at+v*x*W*q+np.array([-v[1], v[0], 0])*.05*math.sin(3*q+x)-[0, 0, L*t] for x in (-1, 0, 1)] for t, q in ((0, .25), (.35, 1.), (.75, .9), (1., .5))]); UV = np.stack(np.broadcast_arrays(np.array([u0, (u0+u1)/2, u1])[None], (1-(w1+(w0-w1)*np.array([0, .35, .75, 1.])))[:, None]), -1); m.grid(LEAF, P, UV, np.asarray(col)*g.uniform(.8, 1.1), True)
+        return
+    for i in range(7): a = g.uniform(0, math.tau); o = _out(a); v = np.array([-o[1], o[0], 0]); L = long*g.uniform(.6, 1.1); p, q = at-v*r*.4+o*.01, at+v*r*.4+o*.01; e = o*r*g.uniform(.6, 1.7); d = e-[0, 0, L]; cover.fringe(m, p, q, d/np.linalg.norm(d), L*1.25, o, FIBRE, np.asarray(col)*g.uniform(.7, 1.15), g, .004)

@@ -73,5 +73,32 @@
   "tried": "the game's water: it has one colour in a cell",
   "since": "2026-12-30",
   "only_here": "only dye works have it"
+ },
+ "RcCoil": {
+  "new": "clay laid in fat coils and fired: the wall of a kiln",
+  "tried": "plaster.plaster with ribs: they are a hand's strokes and not rings that run round a room",
+  "since": "2026-12-30",
+  "then": "plaster.coiled"
+ },
+ "RcCarved": {
+  "new": "Dunmer ashlar with a course of running curls cut in it",
+  "tried": "masonry.stone alone: it has no carved course",
+  "since": "2026-12-30",
+  "then": "masonry.curled"
+ },
+ "RcMarks": {
+  "new": "sixteen stains and prints on a wall: hands, dye, soot, moss, a dried crust",
+  "tried": "moss.moss and weather.apply: one hangs, the other can only darken a corner of a triangle",
+  "since": "2026-12-30",
+  "then": "stains.stains"
+ },
+ "RcSilk": {
+  "new": "oiled silk with a flame behind it",
+  "tried": "glass.window: it has bars and leads",
+  "since": "2026-12-30",
+  "then": "glass.silk"
+ },
+ "RcLeaf": {
+  "by": "leaf.leaf"
  }
 }

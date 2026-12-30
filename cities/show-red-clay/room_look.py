@@ -16,7 +16,7 @@ HUE = dict(bed=(.42, .26, .15), seat=(.30, .19, .11), table=(.33, .21, .12), sto
 
 class Look(Inside):
     def __init__(self, ambient):
-        skins = {k: (1, (.4, .3, .2), v.get('gloss', 30), v.get('spec', .3)) for k, v in stock.LOOKS.items()}; skins[stock.DARK] = (1, (.03, .02, .015), 5, .05); skins.update(water=(1, (.03, .035, .025), 400, .5), sap=(1, (.50, .20, .03), 300, .6), red=(1, (.22, .06, .035), 200, .5)); [skins.__setitem__('h_'+k, (1, v, 25, .2)) for k, v in HUE.items()]
+        skins = {k: (1, (.4, .3, .2), v.get('gloss', 30), v.get('spec', .3)) for k, v in stock.LOOKS.items()}; skins[stock.DARK] = (1, (.03, .02, .015), 5, .05); skins.update(water=(1, (.03, .035, .025), 400, .5), dye=(1, (1., 1., 1.), 300, .5), sap=(1, (.50, .20, .03), 300, .6), red=(1, (.22, .06, .035), 200, .5)); [skins.__setitem__('h_'+k, (1, v, 25, .2)) for k, v in HUE.items()]
         super().__init__(skins, HERE/'draft/maps', [k for k, v in stock.LOOKS.items() if v.get('cutout')], ambient=0., tone=(1., .92, .84), lit='-')
         for turn, e in (((0, 0, 0), 1.15), ((math.pi, 0, 0), .6), ((math.pi/2, 0, 0), .9), ((-math.pi/2, 0, 0), .8), ((0, math.pi/2, 0), .85), ((0, -math.pi/2, 0), .95)):          # the game's own even light: from every side, shaded by nothing
             L = self.b.data.lights.new('ambient', 'SUN'); L.energy, L.color, L.use_shadow, L.angle, L.specular_factor = ambient*e, (1., .90, .80), False, 0., 0.; o = self.b.data.objects.new('ambient', L); o.rotation_euler = turn; o.visible_glossy = False; self.s.collection.objects.link(o)
