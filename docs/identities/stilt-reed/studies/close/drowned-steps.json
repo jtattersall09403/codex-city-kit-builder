@@ -7,13 +7,13 @@
   "steps-right.jpg"
  ],
  "renders_sha": [
-  "7227d4c38734371a3eaf13c462e9476352a1e248baa2d1f7c50dff527889f1ff",
-  "6f28c48cbc9e70ef7334ac33c71e120dd7f3f4ec581775b0698bf1fb353e290d",
-  "8d67e9ef1595ae478dd03246994aca8aa005ebe3f800af8839f37f5725c321da"
+  "5b65aa76bf20b00aab3c9940f58f0427a083e6ac2121d5b3f4041e2bd5e354f9",
+  "8cef6bc70de662af83b1586ff7031789e60c851a42cffdec45a7c3159b7025b7",
+  "7cc26e6e47f2a0ce756d3bc77e51523fce06a55fc2818a0da2d1a621f535fef8"
  ],
  "whole": {
-  "says": "same composition and nearly as full; ours short in wood material (green-grey posts), the brick ruin, sunken foundations, floating specks and statue-like figures in the water",
-  "score": 75
+  "says": "ours short: sunken foundations are loose faceted slabs, piles and posts read as flat print, no weed or barnacle growth at the waterline; thatch, tower and stall hold",
+  "score": 80
  },
  "squares": [
   {
@@ -22,7 +22,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "not counted: sky",
+   "says": "only sky and a sliver of eave, not counted",
    "score": null
   },
   {
@@ -35,8 +35,8 @@
     4.2
    ],
    "render": 1,
-   "there": "tower thatch, finials, shutters, second cone",
-   "says": "equal; ours thatch slightly paler and more uniform",
+   "there": "pink tower, thatch hip with two finials, shutters, thatch cone",
+   "says": "near equal; ours has full layered thatch, peeling plaster, blinds",
    "score": 95
   },
   {
@@ -49,8 +49,8 @@
     4.0
    ],
    "render": 1,
-   "there": "tiered thatch cone with finial",
-   "says": "study thatch is shaggier with soft straw ends; ours tiers are sharp-edged and regular",
+   "there": "tall thatch cone with finial",
+   "says": "study a little richer: ragged tufted edges; ours tiers are even straight fringes",
    "score": 90
   },
   {
@@ -59,7 +59,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "not counted: sky and trees",
+   "says": "sky and far trees, not counted",
    "score": null
   },
   {
@@ -67,14 +67,14 @@
    "shows": "deck corner with big clay jars, netting, stilts (tree and far bank not counted)",
    "ours": [
     4.0,
-    3.0,
-    5.2,
-    8.4
+    2.8,
+    5.3,
+    9.2
    ],
    "render": 2,
-   "there": "one jar, small pot, deck rail, posts",
-   "says": "study has several big jars, hanging netting and more cross bracing; ours deck end is thinner and the post stump is flat green",
-   "score": 75
+   "there": "patterned jars, lattice rail, stilts with lashings, post",
+   "says": "near equal; study posts and braces have more wear",
+   "score": 90
   },
   {
    "square": "B2",
@@ -86,9 +86,9 @@
     9.0
    ],
    "render": 2,
-   "there": "stilted deck, braces, lit hut, ruin core of flat plaster slabs and a few bricks",
-   "says": "study ruin is layered red brick with arch, round vent and broken top; ours is a smooth pale slab with cut-out holes and pasted brick patches; posts grey-green with a repeated grid texture, not brown wood",
-   "score": 70
+   "there": "tower, deck with braces, lamp, lit hut wall and door, brick ruin",
+   "says": "study richer: round timber with grain, dark woven hut wall, brick ruin with arch and depth; ours piles carry a flat checked print, hut wall flat stripes, ruin plaster a flat pale patch",
+   "score": 80
   },
   {
    "square": "B3",
@@ -100,9 +100,9 @@
     9.8
    ],
    "render": 3,
-   "there": "deck, cloths, carved post, stair, column, ruin",
-   "says": "wood is grey-green with repeating texture; potted plant and pot on deck weaker; ruined wall behind lacks brick and openings",
-   "score": 78
+   "there": "hut deck with cloths, carved post, stair, stone column, ruin wall",
+   "says": "study richer: potted plant and red jar clear on deck, drying racks against pink ruin; ours piles and post flat printed, deck goods dim and boxy",
+   "score": 82
   },
   {
    "square": "B4",
@@ -114,9 +114,9 @@
     8.4
    ],
    "render": 3,
-   "there": "stall, woven counter, awning, drying rack, lanterns",
-   "says": "near equal; drying rack sparser, pink ruin behind it a flatter mound",
-   "score": 90
+   "there": "stall with awning, woven counter, baskets, lanterns, drying rack, ruin",
+   "says": "near equal; a rough statue stands in front of the rack and ours ruin is flatter",
+   "score": 88
   },
   {
    "square": "C1",
@@ -125,40 +125,40 @@
     0,
     6.0,
     3.0,
-    9.5
+    9.8
    ],
    "render": 1,
-   "there": "flat green post stumps and a carved figure in water",
-   "says": "study post is weathered brown wood with barnacle line; ours turquoise, plain cylinders; flat white diamonds float on the water",
-   "score": 55
+   "there": "statue, post, flat broken slabs on the water",
+   "says": "study richer: smooth weathered stones seen under water with weed; ours faceted low-poly slabs with flat tops lying on the surface",
+   "score": 60
   },
   {
    "square": "C2",
    "shows": "sunken stone foundation walls with slabs and rubble, post stumps",
    "ours": [
-    2.2,
-    6.0,
-    5.8,
-    9.8
+    0.3,
+    6.8,
+    5.3,
+    9.4
    ],
    "render": 1,
-   "there": "two plain green stumps over open water",
-   "says": "sunken foundation walls, slabs and rubble are not visible anywhere in our three views",
-   "score": 10
+   "there": "scattered broken slabs and two blocks, post stumps",
+   "says": "study much richer: laid courses of a sunken foundation making a room outline, rubble boulders and weed; ours loose faceted shards, no wall line, no growth",
+   "score": 40
   },
   {
    "square": "C3",
    "shows": "moored rowing boat with ropes, stone column, sunken stones",
    "ours": [
-    5.2,
+    5.1,
     5.5,
-    7.5,
-    8.2
+    7.7,
+    9.6
    ],
    "render": 1,
-   "there": "boat and column",
-   "says": "boat sits waterlogged, green, no mooring ropes; column good form but green; no sunken stones",
-   "score": 65
+   "there": "column, moored boat on rope, faceted rocks",
+   "says": "boat and column about equal; study richer in sunken masonry, round stones, weed; ours rocks are angular low-poly lumps, orange topped",
+   "score": 70
   },
   {
    "square": "C4",
@@ -170,10 +170,10 @@
     9.8
    ],
    "render": 3,
-   "there": "plank steps and boat edge",
-   "says": "steps are thin flat boards with weak treads and repeated texture; boat barely in frame; no rocks; small gold balls float over the steps",
-   "score": 72
+   "there": "plank steps into water, edge of long boat",
+   "says": "study richer: thick worn treads, barnacled posts, rope, long boat in view, round rocks; ours thin flat slats, post feet bare, boat mostly cut off",
+   "score": 75
   }
  ],
- "whole_sha": "b7ded3cef5503f6aa8cafee78ae3814a8a9a10ebf2f73131c72fba51a61f1d26"
+ "whole_sha": "ee00d9d5e19f4f0cd2a957c1fa4866810831c330f6a34c5a449aa5b941c6a0e2"
 }

@@ -19,7 +19,7 @@
   "picture": "WeirHouse.jpg",
   "price": 0.049,
   "take": "smoke-dark straw, blinds not quite down, hung lines and nets, shelves with things on them",
-  "leave": "the wicker heap in the way of the door",
+  "leave": "the wicker heap in the way of the door. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (fish basket, hanging lantern, household chest, murk jar, narrow shop shelves, rope coil, short firewood, sleeping pallet, store barrel, wide jar, woven star); loose items (argonia mullet, basket, beaker, bottle, bowl, chisel, eelfin meat cooked, ewer, iron dagger, leather strips, lizard tooth, resin, ripper eel scales, saltrice porridge, saxhleel bone flute, swamp ray meat cooked).",
   "against": "docs/identities/stilt-reed/studies/close/WeirHouse.jpg",
   "close": "close/WeirHouse.json",
   "verdict": "short",
@@ -32,7 +32,7 @@
   "picture": "PostHouse.jpg",
   "price": 0.0497,
   "take": "a slot cut in the floor with green light in it, gaffs tied in the rail, a string of fish",
-  "leave": "cobwebs",
+  "leave": "cobwebs. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, murk jar, narrow wall shelf, small chest, small wide basket, stool); loose items (bucket, kettle, leather strips, lizard tooth, resin).",
   "against": "docs/identities/stilt-reed/studies/close/PostHouse.jpg",
   "close": "close/PostHouse.json",
   "verdict": "short",
@@ -58,7 +58,7 @@
   "picture": "HutLow.jpg",
   "price": 0.0579,
   "take": "dipped hands on pegs, pinned sheets of rubber, feathers and teeth overhead",
-  "leave": "coats and boots: no clothes are modelled",
+  "leave": "coats and boots: no clothes are modelled. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (deep basket, lidded basket, small wide basket); loose items (boot, bowl, claw, gwar hide, resin, saxhleel bone flute, snail meat cooked, wamasu scales).",
   "against": "docs/identities/stilt-reed/studies/close/HutLow.jpg",
   "close": "close/HutLow.json",
   "verdict": "short",
@@ -71,7 +71,7 @@
   "picture": "HutHigh.jpg",
   "price": 0.0551,
   "take": "painted hide faces, brown croc walls, gourds over the beds",
-  "leave": "spears, a bow and a quiver as part of the room",
+  "leave": "spears, a bow and a quiver as part of the room. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (lidded basket, small chest, small wide basket); loose items (bowl, claw, drum, saxhleel bone spear, saxhleel metal pot, snail meat, snail meat cooked).",
   "against": "docs/identities/stilt-reed/studies/close/HutHigh.jpg",
   "close": "close/HutHigh.json",
   "verdict": "short",
@@ -84,7 +84,7 @@
   "picture": "ClayCellar.jpg",
   "price": 0.0477,
   "take": "a rack of dipped hands, scorched feet of the posts, roots",
-  "leave": "still water drawn on the floor: the water lane has it",
+  "leave": "still water drawn on the floor: the water lane has it. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (small chest, tall jar, tied sack, wide jar); loose items (bone meal, bucket, resin, skull, snail slime ingredient).",
   "against": "docs/identities/stilt-reed/studies/close/ClayCellar.jpg",
   "close": "close/ClayCellar.json",
   "verdict": "short",
@@ -97,7 +97,7 @@
   "picture": "SkullRoom.jpg",
   "price": 0.0547,
   "take": "great stained hides sewn over the holes, a corded crown",
-  "leave": "blood on the walls, armour in a heap",
+  "leave": "blood on the walls, armour in a heap. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (small chest, small wide basket, table candle); loose items (boot, chitin plate, cloak, coin, gem garnet, imperial sword, iron dagger, iron mace, swamp leviathan claws, wedl cyrodilic brandy).",
   "against": "docs/identities/stilt-reed/studies/close/SkullRoom.jpg",
   "close": "close/SkullRoom.json",
   "verdict": "short",
@@ -114,7 +114,7 @@
   "against": "docs/identities/stilt-reed/studies/close/drowned-steps.jpg",
   "close": "close/drowned-steps.json",
   "verdict": "short",
-  "says": "C2 at 10: sunken foundation walls, slabs and rubble are not visible anywhere in our three views C1 at 55: study post is weathered brown wood with barnacle line; ours turquoise, plain cylinders; flat white diamonds float on the water C3 at 65: boat sits waterlogged, green, no mooring ropes; column good form but green; no sunken stones B2 at 70: study ruin is layered red brick with arch, round vent and broken top; ours is a smooth pale slab with cut-out holes and pasted brick patches; posts grey-green with a repeated grid texture, not brown wood C4 at 72: steps are thin flat boards with weak treads and repeated texture; boat barely in frame; no rocks; small gold balls float over the steps B1 at 75: study has several big jars, hanging netting and more cross bracing; ours deck end is thinner and the post stump is flat green the whole at 75: same composition and nearly as full; ours short in wood material (green-grey posts), the brick ruin, sunken foundations, floating specks and statue-like figures in the water B3 at 78: wood is grey-green with repeating texture; potted plant and pot on deck weaker; ruined wall behind lacks brick and openings A3 at 90: study thatch is shaggier with soft straw ends; ours tiers are sharp-edged and regular B4 at 90: near equal; drying rack sparser, pink ruin behind it a flatter mound"
+  "says": "C2 at 40: study much richer: laid courses of a sunken foundation making a room outline, rubble boulders and weed; ours loose faceted shards, no wall line, no growth C1 at 60: study richer: smooth weathered stones seen under water with weed; ours faceted low-poly slabs with flat tops lying on the surface C3 at 70: boat and column about equal; study richer in sunken masonry, round stones, weed; ours rocks are angular low-poly lumps, orange topped C4 at 75: study richer: thick worn treads, barnacled posts, rope, long boat in view, round rocks; ours thin flat slats, post feet bare, boat mostly cut off B2 at 80: study richer: round timber with grain, dark woven hut wall, brick ruin with arch and depth; ours piles carry a flat checked print, hut wall flat stripes, ruin plaster a flat pale patch the whole at 80: ours short: sunken foundations are loose faceted slabs, piles and posts read as flat print, no weed or barnacle growth at the waterline; thatch, tower and stall hold B3 at 82: study richer: potted plant and red jar clear on deck, drying racks against pink ruin; ours piles and post flat printed, deck goods dim and boxy B4 at 88: near equal; a rough statue stands in front of the rack and ours ruin is flatter A3 at 90: study a little richer: ragged tufted edges; ours tiers are even straight fringes B1 at 90: near equal; study posts and braces have more wear"
  },
  {
   "of": [
@@ -123,7 +123,7 @@
   "picture": "StiltHall.jpg",
   "price": 0.0551,
   "take": "curtained bunks, a rope rail at the stair, an ancestor in the corner, food overhead",
-  "leave": "the carved front of the counter: theirs is of shell",
+  "leave": "the carved front of the counter: theirs is of shell. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (drying elves ear, firewood, hanging lantern, narrow barrel stand, rope coils on a rail, round table, saxhleel low cupboard, sleeping pallet, small hanging, small wall map, square table, stack of crates, stool, strongbox, tall jar, tied sack, wide barrel stand, wide shop shelves); loose items (ale, beaker, bog brew, bottle, bowl, bread, candle, chart, coin, crock, dish, dough, ewer, fat sleeper stew, food leek, food wine alto, food wine bottle, gem amethyst, honey, ingot silver, ladle, lockpick, moon sugar, mortar, murkmire stew).",
   "against": "docs/identities/stilt-reed/studies/close/StiltHall.jpg",
   "close": "close/StiltHall.json",
   "verdict": "short",
@@ -136,11 +136,11 @@
   "picture": "RoseHouse.jpg",
   "price": 0.0709,
   "take": "a niche with a bust, painted frets, vases with weed, things on hooks",
-  "leave": "the carved cabinet",
+  "leave": "the carved cabinet. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (armour stand, chest of drawers, hanging lantern, mirror, narrow table, narrow tall book shelves, painted urn, painting, saxhleel bed, saxhleel chair, small chest, small hanging, stool, wide shop shelves); loose items (beaker, blade, book, bottle, candle, chart, coin, crock, dish, ewer, gem sapphire, glazed bowl, ingot silver, ink, lockpick, napkin, old velothi ingot, old velothi scrap, pen, shell, skull, soap).",
   "against": "docs/identities/stilt-reed/studies/close/RoseHouse.jpg",
   "close": "close/RoseHouse.json",
   "verdict": "short",
-  "says": "C4 at 15: no crate, amphora, straw, strapped chest or glazed jars; frames read as a jumble B1 at 35: bust is a faceted lump with no face or drapery; arch blocks separated and jagged; frieze behind faint A1 at 45: arch stones stand apart with wedge gaps, broken-looking flat boxes; no curved brace, cobweb or carved cabinet (cabinet not counted) B2 at 45: plain giant roll hides the counter; shelf nearly empty against books, plates, jars, mask; no ledger or coin tray; gems are flat blobs C3 at 45: pads are flat sheets with no upholstery or wear; mat is a placeholder B4 at 50: no iron-strapped post, rolled rugs or statuette; dummy is crude; frieze nearly invisible the whole at 62: shell and materials close; furnishing much poorer: flat mat, bare counter and shelf, crude bust and armour dummy, broken arch, no floor clutter at the right, frieze faint B3 at 65: stair has thin flat ladder treads; dummy is a faceted dark block filling the view; no gilt frames, hung cloth, candles here C2 at 65: counter equal; mat is a flat two-colour rectangle with five diamonds, no weave, pattern or fringe A2 at 70: ceiling equal; hung goods are flat low-poly shapes, no iron hooks, no cobweb, no brace; strings start in air or on a thin rod A3 at 80: no iron hooks or helmet; hung pieces simple A4 at 82: no curved carved brace, iron plate or post; plaster and beams equal"
+  "says": "C4 at 0: no crate with amphora, strapped chest or glazed jars B1 at 45: study far richer: ours bust a lumpy faceless mass, stone a camouflage-like mottle, blocky stepped courses B2 at 50: study richer: ledger, coin tray, lens, mask, stocked books and plates; ours shelf near empty, flat slab books, thin scales B4 at 50: study richer: heavy strapped post, crisp painted frieze, rolled rugs, carved torso; ours frieze a translucent floating strip, statue lumpy A2 at 60: study richer: curved brace, cobweb, iron hooks, shells; ours white polygon discs, flat blades, lantern a plain cream box A4 at 60: study richer: curved brace, iron plate and bolt, heavy post, cobweb the whole at 60: Study richer: modelled bust and goods, braces and posts, sound painted frieze, patterned rug, packed corner of crate and chest. Ours has blotchy niche, faceted hanging goods, floating frieze strip, bare right side A1 at 65: study: finer dressed stone, frieze, brace and cobweb; ours blotchy mottled blocks with hard facets, bare plaster A3 at 65: study richer: modelled helmet, iron hooks and chains, lamp; ours faceted primitives C2 at 65: counter and floor equal; study rug far finer in pattern and pile, ours coarse pixel blocks C3 at 75: ours bench as built; cushions smooth and unworn, rug coarse B3 at 82: ours stair and blind as good; study has gilt frames, hung cloth, lamp C1 at 85: ours as rich in form and wear; stone texture blotchier"
  },
  {
   "of": [
@@ -153,7 +153,7 @@
   "against": "docs/identities/stilt-reed/studies/close/two-harbours.jpg",
   "close": "close/two-harbours.json",
   "verdict": "short",
-  "says": "B3 at 55: study richer: overlapping plank strakes, keel line, lit window, chimney pipes, slipway ladder, nets and bank clutter; ours is a smooth blurred shell with a dark hole B1 at 60: study richer: proud buttresses with stone caps, deep stepped voussoirs, barred gate, iron rings, a quay crowded with crates, a readable crane jib, mossy solid lower arches; ours is one flat brick plane, repeating brick, arch rims thin, teal glowing patches at the waterline B2 at 60: study richer: deep recessed doorway, stone steps and jars on the quay, buttresses, mangrove roots at the end; ours has flat pale infill, identical shutters, a square cut-off wall end and an empty deck B4 at 60: study richer: planked curved hull with ports, slung net between masts, crates, baskets, net heaps; ours is sparse with bare ground and dark undetailed ribs C4 at 65: boat is a dark smooth shell with little planking or wear; reeds are bare straight sticks the whole at 65: the study quay has deep moulded arches, buttress caps and a crowded deck; ours has a flat tiled-looking brick wall with shallow plank shutters and few goods, smooth patched hull houses, no slung net and a thin right bank A3 at 85: yard is a bare stick: the study hangs a furled net sail under it"
+  "says": "B4 at 68: study much fuller: net heaps, spread net, stacked crates and baskets, log pile, smoke; ours wide empty sand, and the black ribs stand over the rack as loose curved sticks B3 at 70: study richer: chimney pipes, patched tarred strakes, long ladder slipway, nets and wrack on the bank; ours hull clean and even, no chimney seen, bank nearly empty B1 at 78: study richer: heavy timber crane with jib, deep piers with stone caps, iron rings, mossy water arches; ours hoist is thin and lost in the lattice, brick is a busy flat checker, wall has no standing piers B2 at 78: study richer: piers and caps that break the wall, sagging cloth awning, group of round jars, mossy wet base, tangled roots at the quay end; ours wall one flat plane, awning stiff, end bank a smooth bare slope with stick reeds the whole at 78: ours short: far bank camp thinly dressed (little clutter, nets, crates), boat ribs read as loose sticks, quay wall flat without standing piers or a strong crane, little moss or weed at the waterline C4 at 85: boat about equal; study has wet stony edge and thick reed clump, ours reeds are bare thin lines and no mooring rope A4 at 92: near equal; ours poles are very dark with little grain (153 px wide, needs a closer render)"
  },
  {
   "of": [
@@ -162,11 +162,11 @@
   "picture": "Vault.jpg",
   "price": 0.0544,
   "take": "a beam with chain and hook, a tally, a net over the catch, light up the well",
-  "leave": "wet shine on boards",
+  "leave": "wet shine on boards. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (desk, fish basket, high stool, net basket, rope coils on a rail, stack of crates, stack of jars, stack of small casks, store barrel, tall jar, wide jar); loose items (blade, claw, greef, horn, imperial sword, ingot iron, ingot steel, ink, iron dagger, lantern, oyster meat, pen, potent shein, shell, turtle shell).",
   "against": "docs/identities/stilt-reed/studies/close/Vault.jpg",
   "close": "close/Vault.json",
   "verdict": "short",
-  "says": "C3 at 45: study richer: heaped net with folds, coiled rope, a pile of modelled shells; ours is a flat lattice over flat orange discs A2 at 55: study richer: black iron cage lantern with bars, rings and a visible flame on a chain, iron straps on the beam; ours is a low-poly cream box in a smooth brown frame, floating, beam bare B3 at 60: study richer: brass scales, ledger, oil lamp, stamps, hooked cord bundles; ours has an unreadable blank disc in a frame, two sticks and a box lantern, rope loops flat C4 at 60: shellfish and net flat as in C3; wall foot lacks the damp green growth C2 at 75: planks read as one streaked texture: faint joints, no nails, grit or raised edges C1 at 78: all one woven texture, no sacking bale or plank crates, little wear or grime at the foot the whole at 82: vault and brickwork match; the goods do not: flat paper-box lanterns, a blank disc where the scales stand, flat orange shellfish, no heaped net or coiled rope, flatter floor A3 at 88: vault as rich; no iron rail at the rib, far lantern is the same plain box B4 at 88: board good but marks are one stamped pattern; wall lacks lime patches and worn bricks B2 at 90: near as rich; hatch timbers and pilaster smooth and pale, hooks are plain bent bar, hatch opening reads black under the ladder"
+  "says": "C3 at 65: study richer: draped net, coiled rope, dark ridged shellfish; ours a smooth ball for the net, pale faceted shells, no coil C4 at 65: study richer shellfish, soft net and damp green foot; ours low-polygon pale lumps A2 at 75: study richer lantern: iron cage, clear panes, real flame, chain; ours flat orange stripes, a plain glow with no flame B3 at 75: study richer: brass scales, ledger, oil lamp, stamps; ours table holds only two plain lanterns and pots C1 at 80: study richer: sacking bale and plank grain; ours every crate and basket has one flat weave texture the whole at 86: Brick, stone, floor and joinery as rich as the study. Short in the lanterns, the clerk's table goods, the net, rope and shellfish on the bench, and crates of one weave texture B2 at 88: as full; hatch lining reads as flat pale tiles and the plaster flake as a pasted shape B1 at 92: equal brick and growth; ours plaster patch is a flat paper-edged cut-out B4 at 94: board and rope as rich; study has lime patches on the brick"
  },
  {
   "of": [
@@ -175,7 +175,7 @@
   "picture": "RoofHouse.jpg",
   "price": 0.0717,
   "take": "patterned mats in the walls, plants at the sill, a chart, a stove",
-  "leave": "the oil lamp",
+  "leave": "the oil lamp. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, household chest, round rug, round table, saxhleel bed, stool, tall jar); loose items (beaker, bottle, bowl, dish, doll turtle, ewer, food gourd, pot, red snapper meat cooked, shell).",
   "against": "docs/identities/stilt-reed/studies/close/RoofHouse.jpg",
   "close": "close/RoofHouse.json",
   "verdict": "short",
@@ -188,11 +188,11 @@
   "picture": "HullHouse.jpg",
   "price": 0.054,
   "take": "ribs and strakes with old paint, a brick stove with its bent pipe, net bags, lines on a bar",
-  "leave": "a run of cushioned benches",
+  "leave": "a run of cushioned benches. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (crate, hanging lantern, household chest, murk jar, rope coil, short firewood, sleeping pallet, stool, strongbox); loose items (ale, bottle, bowl, bread, chisel, food salmon cooked, hammer, hinge, leather strips, nail, root, saw, saxhleel metal pot).",
   "against": "docs/identities/stilt-reed/studies/close/HullHouse.jpg",
   "close": "close/HullHouse.json",
   "verdict": "short",
-  "says": "B2 at 55: Theirs much richer: ours bed is a smooth padded slab and faceted checker skirt with no rumpled blanket; curtain is a ribbed flat panel against patched cloth; no garments, shelves with jars or rope coil; round window is a blank glowing disc C4 at 58: Theirs richer: ours is a smooth low box with stretched grain, no plank joints, rope bands, rope handle or hasp; no loose rope beside it C1 at 60: Theirs richer: bricks smeared with shallow mortar; broad smooth stone slab and flat metal plate; fire is a few flat cards behind bars; no iron pots or pans B3 at 62: Theirs richer: ours pad is a flat smooth red slab; curtain stiff slats with no folds; no barrel; bread and ware flat; woven hammock is good C3 at 65: Theirs richer: no rope coils, no tools of any shape; round mat reads as a smeared disc; runner good A3 at 68: Theirs richer: ours lantern pane is a blank cream slab with no flame, glass or hook; food is smooth orange beads and flat fish cut-outs, no onion skins, stalks or cords B1 at 72: Theirs richer: pipe lacks rust and rivets; washing is stiff flat strips, not cloth with shape; no line sag or pegs; no kettle A2 at 75: Theirs richer: fine knotted mesh full of goods and red onions; ours is a coarse open cage with a few lumps inside C2 at 75: Stool and rug as good. No firewood under the stove, stone kerb or litter on the floor; bed skirt faceted the whole at 76: Close in layout and hull. Short: soft goods (bedding, curtains, washing) are smooth slabs and stiff strips, no rope coils or iron pots, chest and pipe smooth and plain, lantern blank, stove front shallow A1 at 82: Ribs as good. Pipe is a smooth faceted tube with a stretched hammered skin, no rust, rivets or bands, and it meets the roof with no collar; strakes lack flaking paint, gaps are ruled black lines A4 at 90: Nearly as good; paint is flat green-brown wash with no flaking, fewer knots and nail holes; ruled black seam lines B4 at 92: Wall nearly as good, a little flatter and smoother"
+  "says": "C1 at 35: study far richer: iron pots, kettles, embers, mortared worn brick; ours one pan, flat orange bricks, smeared top, no fire B2 at 52: study richer: folded clothes, patched curtain, woven blanket, shelves of jars, barred window; ours flat cards, a corrugated slat screen, smooth slab bedding, a blank disc window, no shelves B3 at 52: study richer: sagging cloth hammock, patched curtain, barrel, run of cushions, bread; ours one smooth orange pad, slat screen, no barrel or bread A3 at 60: study richer: flame behind clear glass, onions, dried fish, turned bar; ours blank cream panes, lumpy orange beads, no fish C4 at 60: study richer: separate planks with depth, rope bands and rope handle, loose coils; ours a low-facet box with stretched grain, coil barely there C3 at 62: study richer: bowl, knife, fids, two full coils; ours no tools or bowl, coil under table half hidden B1 at 65: study richer: kettle, sagging cloth with folds, rust; ours flat card cloths, no kettle, copper pipe C2 at 68: study richer: stone kerb, firewood, litter; ours clean flat bricks, no firewood, stool thin and pale the whole at 68: Hull ribs and strakes hold up. The things do not: bedding, curtains, washing and hammock end are smooth or flat shapes, the hearth has no iron pots or embers, hanging food is missing or crude, old paint reads as ragged grey-green stickers A2 at 70: study richer: fine knotted mesh full of goods, red onions; ours coarse rope cages with blocky bundles A1 at 78: study richer: rusty riveted pipe with a collar and worn blue paint; ours glossy copper with a lumpy sheen and no collar, smeared strips between strakes A4 at 85: study richer in worn paint; ours strakes show black slots and blurred stretched strips B4 at 85: ribs and planks as rich; ours paint patches are flat ragged stickers and lower planks show hard dark seams"
  },
  {
   "of": [
@@ -214,7 +214,7 @@
   "picture": "BurntRoom.jpg",
   "price": 0.0485,
   "take": "walls of cracked char with scorched reed between, soot under the roof, a tool lath",
-  "leave": "an oil lamp on the shelf",
+  "leave": "an oil lamp on the shelf. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, narrow rail for tokens and cords, short firewood, sleeping pallet, small chest, small table, smith's tool board, stool, wide jar); loose items (beaker, blade, bottle, bowl, charcoal, glass dagger, leather strips, mud chowder, obsidian, teeth).",
   "against": "docs/identities/stilt-reed/studies/close/BurntRoom.jpg",
   "close": "close/BurntRoom.json",
   "verdict": "short",
