@@ -36,3 +36,5 @@ You are Claude Opus 5.6 at medium effort, in a cloud session on this repository.
 Then merge, and look every so often at `git fetch; git branch -r | grep kits/id-` for a lane that has a `scenes.json` and an export: run your tool on it, cure what fails in the tool, and tell the lane's pull request in one line when a fault is the lane's. Stop when the money says so, or when three lanes have run through clean. End with `Finished: nothing owed` on your pull request and `docs/identities/explorer/handover.md`.
 
 Quality bar: 90 in 100 for how the pictures and the walk look, 100 for what is listed above working.
+
+**The page's limit.** The owner's page holds 512 files in all, for about 35 scenes. So one scene is at most 5 files for the walk (sheets and rooms packed into `.bin` files with an index, none over 24 MB; the inside of a room loaded by its part of the file or by its own pack), and at most 8 pictures. A sheet two scenes of one city share may be a pack of the city's.
