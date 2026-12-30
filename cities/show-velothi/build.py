@@ -123,6 +123,12 @@ def records():
         cx, cy = s.c
         for k, x, y, a, z in s.refs:
             refs.append(dict(id=place.ident(s.id, k, r3((x, y, z)), round(a, 3)), key=PRE+k, section=f"velothi/{s.id}", pos=world(x+cx, y+cy, z), turn=round(-math.remainder(a, math.tau), 6), scale=1., what=s.whats.get(k, "")))
+            if k in getattr(s, "skins", {}):
+                radius, rise, foot = s.skins[k]
+                glass.append(dict(id=refs[-1]["id"]+"/skin", kind="glow",
+                                  at=world(x+cx, y+cy, z+foot+rise/2), colour=[1., .55, .19],
+                                  reach=radius, strength=S.GLOW[S.HIDE], shadow=False,
+                                  material=S.HIDE, casts_light=False))
             # Storey keys include the tapered width and the four sides.
             face = re.search(r"Storey(\d+)([PASWDN]{4})", k)
             if face:

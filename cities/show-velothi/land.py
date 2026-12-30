@@ -46,7 +46,7 @@ def ash(x, y):
 
 def farm(x, y):
     """Flooded fields in level terraces, a causeway through them, a dry bank at the back."""
-    bank = 1.5*ease((x+y*.2-24)/8)+1.5*ease((-y-24)/8)
+    bank = 1.5*ease((x+y*.2-24)/8)+.68*ease((-y-24)/8)
     t = np.where(y > 12, .10, np.where(y > -2, -.12, -.30))
     return np.maximum(t+.05*noise(x, y, 6), bank-.2)+.0
 

@@ -474,7 +474,7 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False):
 
 
 def hide_rack(w=2.6, h=2.3, hides=2, seed=0):
-    """A frame of bent poles with netch hides laced in it to dry. The light comes through them."""
+    """A frame of bent poles with netch hides laced in it to dry. Raw skins still have their thick backing."""
     m, R = Mesh(), rand(f"hrack{seed}")
     for x in (-w/2, w/2):
         for s in (-1, 1):
@@ -482,20 +482,32 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0):
         craft.lashing(m, (x, 0, h-.03), (1, 0, 0), .16, .16, 3, .014, ROPE)
     for z in (h, .35):
         craft.member(m, (-w/2-.15, (.0 if z == h else -.5), z), (w/2+.15, (.0 if z == h else -.5), z), .075, .075, WOOD, "beam1", arris=.012)
+    # Match the slope between the top and bottom rails. Give each hide
+    # two side strings under tension so all eyelets have an anchor.
+    for x in np.linspace(-w/2,w/2,hides+1):
+        tube(m,FIBRE_,[(x,-.5,.35),(x,0,h)],.019,6)
     for i in range(hides):
         c = -w/2+(i+.5)*w/hides
         k = w/hides*.42
-        A = np.linspace(0, math.tau, 15)[:-1]
-        q = 1+.10*np.sin(A*5+i)+.06*np.sin(A*9+i*3)
+        A = np.linspace(0, math.tau, 21)[:-1]
+        # Each tied point pulls the raw edge outward. Alternate those
+        # points with a receding scallop, unevenly cut about the shoulders.
+        phase = R.uniform(0, math.tau)
+        q = .94+.09*np.sin(A*5+phase)+.08*np.sin(A*3+i)+.085*np.cos(10*A)
         o = np.stack([c+k*np.cos(A)*q, np.clip(.5+.46*np.sin(A)*q, .04, .96)], 1)
         P = np.array([(x, -.5*(1-t), .35+(h-.35)*t) for x, t in o])
         for s in (1, -1):
-            m.poly(HIDE, P[::s]+[0, -.006*s, 0], o[::s]*[.4, .6], .95)
-        for j in range(0, 14, 2):
-            e = o[j]-[c, .5]
-            g = o[j]+e*np.array([.22, .16])
-            g = np.array([np.clip(g[0], c-w/hides/2, c+w/hides/2), np.clip(g[1], 0, 1)])
-            tube(m, FIBRE_, [P[j], (g[0], -.5*(1-g[1]), .35+(h-.35)*g[1])], .006, 4)
+            m.poly(ASH, P[::s]+[0, -.006*s, 0], o[::s]*[.73, .91], (1., .53+.09*i, .17))
+        for j, (x,t) in enumerate(o):
+            if j%2:
+                continue
+            # Stretch to the first edge of the bay met by this ray.
+            half = w/(2*hides)
+            dx, dt = x-c,t-.5
+            f = 1/max(abs(dx)/half, 2*abs(dt))
+            v = .5+dt*f
+            tube(m, FIBRE_, [P[j], (c+dx*f, -.5*(1-v), .35+(h-.35)*v)], .012, 5)
+    m.solid((0.,-.50,.35),(w+.30,.075,.075))
     m.solid((0, -.2, h/2), (w, .5, h))
     return m
 
@@ -513,7 +525,6 @@ def vat(r=.72, h=.92, full=.8):
         v = [WOOD.v("board0", t) if hasattr(WOOD, "v") else t for t in (.05, .95)]
         uv = np.stack(np.broadcast_arrays(np.array([z0, z1])[:, None]/2, np.array([v[i % 2] for i in range(n+1)])[None]), -1)
         m.grid(WOOD.mat, G, uv, .8 if out > 0 else .5, False)
-        T.assert_out(m, WOOD.mat, (0, 0, 0)) if False else None
     G = np.array([[(q*math.cos(a), q*math.sin(a), h) for a in A] for q in (r*1.10, r*1.02)])
     m.grid(WOOD.mat, G, np.stack(np.broadcast_arrays((A*r/2)[None], np.array([.05, .09])[:, None]), -1), 1.05, False)
     T.assert_out(m, WOOD.mat, (0, 0, 1))
@@ -522,9 +533,14 @@ def vat(r=.72, h=.92, full=.8):
         for a, b in zip(A, A[1:]):
             craft.member(m, (q*math.cos(a), q*math.sin(a), z), (q*math.cos(b), q*math.sin(b), z), .012, .055, BRZ, "strap", arris=0.)
     zf = h*full
-    P = [(r*.99*math.cos(a), r*.99*math.sin(a), zf) for a in A[:-1]]
-    C = np.array([(.52, .62, .80)]*len(P))
-    m.poly(LAMP, P, np.full((len(P), 2), .03), (.10, .30, .55)) if False else m.poly(SHELL, P, None, (.30, .55, 1.0))
+    # A narrow line of pale froth breaks around the staves. Reuse the
+    # fine mineral grain in blue, with a different edge on every ring.
+    rings = [(.96,.014),(.925,.009),(.84,0),(.61,.005),(.32,-.002)]
+    G = np.array([[(r*q*math.cos(a),r*q*math.sin(a),zf+dz) for a in A] for q,dz in rings])
+    uv = G[...,:2]*.28
+    tint = np.array([(.71,.89,1.),(.85,1.,1.),(.33,.61,.95),(.34,.58,.84),(.3,.48,.74)])
+    m.grid(ASH,G,uv,np.broadcast_to(tint[:,None,:],G.shape))
+    m.poly(ASH,G[-1,:-1],uv[-1,:-1],tint[-1])
     m.solid((0, 0, h/2), (r*1.9, r*1.9, h))
     return m
 

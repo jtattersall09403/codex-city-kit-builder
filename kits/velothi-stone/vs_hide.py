@@ -11,135 +11,167 @@ import vs_tower as T
 STONE = craft.Stock(TRIM, dict(a=CUT["plain"], end=CUT["plain"]), 2., "stone")
 
 
-def _skin(r, h, nu=28, nv=7, k=1., gap=None, sag=.05, hoops=14):
-    A = np.linspace(0, math.tau, nu+1) if gap is None else np.linspace(-math.pi/2+gap, 1.5*math.pi-gap, nu+1)
-    V = np.linspace(0, 1, nv+1)
-    q = r*np.cos(V*math.pi/2)**.72*k
-    z = h*np.sin(V*math.pi/2)**.95*k
-    dip = 1-sag*np.abs(np.sin(A*hoops/2))[None]*np.sin(V*math.pi)[:, None]
-    q = np.maximum(q, .30)
-    return A, V, np.stack([q[:, None]*dip*np.cos(A)[None], q[:, None]*dip*np.sin(A)[None], np.broadcast_to(z[:, None], (nv+1, nu+1))], -1)
+def _canopy(m, r, h, wall, n, inside, R):
+    """Six cuts between ribs. The first bay ends at the porch head."""
+    sign = -1 if inside else 1
+    a = -math.pi/2-math.pi/n+np.linspace(0, math.tau, 6*n+1)
+    radial = np.stack([np.cos(a), np.sin(a), np.zeros_like(a)], 1)
+    t = np.linspace(0, math.pi/2, 10)
+    radius = np.maximum(.36, r/math.cos(math.pi/n)*np.cos(t)**.8)
+    height = wall+h*np.sin(t)
+    G = radius[:, None, None]*radial + height[:, None, None]*T.Z_
+    for i in range(n):
+        bay = G[:, 6*i:6*i+7]
+        # Seat the foot on the straight stone edge. Above it the wet skin
+        # draws in between the timbers by up to a hand's breadth.
+        u = np.linspace(0, 1, 7)
+        sag = R.uniform(.055, .115)*np.sin(2*t)[:, None]*np.sin(math.pi*u)
+        bay -= sag[..., None]*radial[6*i:6*i+7]
+        bay[0] = np.linspace(bay[0, 0], bay[0, -1], 7)
+        start = 3 if i == 0 else 0
+        # Cut each sewn panel in metres, narrowing its pattern at the crown.
+        run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bay[:, 0], axis=0), axis=1))]
+        width = np.linalg.norm(bay[:, 0]-bay[:, -1], axis=1)
+        uv = np.stack(np.broadcast_arrays(width[:, None]*(u-.5), run[:, None]), -1)/3
+        uv += [R.random(), R.random()]
+        shade = (.96+.10*np.sin(2*t)-.15*np.cos(t))[:, None]*(1-.24*np.abs(2*u-1)**3)
+        m.grid(HIDE, bay[start:], uv[start:], shade[start:], back=inside)
+
+    # Take the spars, lashings and spreaders from the actual hide stations.
+    for i in range(0, 6*n, 6):
+        c = G[:, i]+sign*.043*(radial[i]*np.cos(t)[:, None]+T.Z_*np.sin(t)[:, None])
+        sizes = np.linspace(.108, .066, len(c))*R.uniform(.96, 1.04)
+        tube(m, PLANK, c, sizes, 6, R.uniform(.54, .69))
+        craft.turned(m, c[0]-.08*T.Z_, T.Z_, [(0, .134), (.17, .134), (.21, .104)], BRZ, "plate", 7)
+        for j in (1, 3, 6):
+            craft.bind(m, c[j], c[j+1]-c[j-1], sizes[j], 3, ROPE, rope=.024, sides=6)
+    if inside:
+        for j in (3, 6):
+            tube(m, PLANK, G[j, ::3]-.07*radial[::3]-.045*T.Z_, .041, 5, .64)
+    return G
+
+
+def _porch(m, G, r, inside):
+    """Match every vertex of the open bay to one on the egg. The roof and
+    both cheeks therefore end exactly on the hide, even on a small hut."""
+    w, h, y = (2.3, 3., -r-1.) if inside else (2.5, 3.3, -r-1.1)
+    p = egg(0, 0, w, h, foot=.98, n=3)
+    xz = np.roll(p, -1, axis=0)
+    front = np.column_stack([xz[:, 0], np.full(len(p), y), xz[:, 1]])
+    foot = G[0, [6, 0]].copy()
+    foot[:, 2] = 0
+    rear = np.vstack([foot[0], G[:3, 6], G[3, 6::-1], G[2::-1, 0], foot[1]])
+    # Split the hide at both hoops. A single diagonal spanning a twisted
+    # porch panel otherwise cuts through the bent timber at its shoulder.
+    stations = np.array([0., .04, .64, 1.])[:, None, None]
+    shell = front+stations*(rear-front)
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(front, axis=0), axis=1))]
+    uv = np.stack(np.broadcast_arrays(run, shell[..., 1]-y), -1)
+    for sl, mat in ((slice(0, 2), WALL), (slice(1, -1), HIDE), (slice(-2, None), WALL)):
+        m.grid(mat, shell[:, sl], uv[:, sl]/mesh.TILE[mat], .87, back=not inside)
+    for seat in shell[1:-1]:
+        normal = unit(np.cross(rear-front, np.gradient(seat, axis=0)))
+        # Leave a third of the spar radius bedded in the skin.
+        hoop = seat+(-.052 if inside else .052)*normal
+        tube(m, PLANK, hoop, .078, 6, .61, cap=True)
+        for j in (2, -3):
+            craft.bind(m, hoop[j], hoop[j+1]-hoop[j-1], .078, 3, ROPE, rope=.022)
+    x = w/2 if inside else -w/2
+    f = Face((x, y, 0), (-x, y, 0), (x, y, h), (-x, y, h))
+    o = egg(w/2, 0, *T.DOOR)
+    faced(m, f, WALL, Polygon(p+[w/2, 0]), [o], tint=damp(0., 1.))
+    parts.opening(m, f, o, .42, TRIM, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.8, inner=.4)
+    m.parts[METAL][-1] = tuple(v*.12 if i == 2 else v for i, v in enumerate(m.parts[METAL][-1]))
+    T.surround(m, f, o, .22, .10, "web")
+    # The separate door leaf owns collision at 16 cm into the reveal.
+    for s in (-1, 1):
+        m.hull([(s*x, yy, z) for yy, lo, hi in ((y, .76, w/2), (-r, .76, max(.84, foot[0, 0])))
+                for x in (lo, hi) for z in (0., 2.7)])
+    m.solid((0, y+.28, 2.85), (1.6, .56, .28))
+    return front[[0, -1]]
+
+
+def _house(r, h, wall, seed, n, inside):
+    m, R = Mesh(), rand(("netch", r, h, seed))
+    G = _canopy(m, r, h, wall, n, inside, R)
+    P = G[0, :-1:6, :2]
+    # Start at the right jamb and leave the final edge for the porch.
+    P = np.roll(P, -1, axis=0)
+    ring = P[::-1] if inside else P
+    for a, b in zip(ring, ring[1:]):
+        base = 0 if inside else -.4
+        f = Face((*a, base), (*b, base), (*a, wall), (*b, wall))
+        faced(m, f, WALL, cuts=(.4,), tint=damp(0., 1.), turn=R.random())
+        if inside:
+            m.solid(f.at(f.L/2, (wall+2.4)/2, -.15), (f.L+.1, .3, wall+2.4), f.yaw())
+    parts.ringstrip(m, ring, wall-.14, wall, .10, TRIM, strip("rib" if inside else "scallop"),
+                    flags=[1]*(n-1)+[0], col=1.05, back=.20)
+    front = _porch(m, G, r, inside)
+    z = wall+h
+    if inside:
+        footprint = np.vstack([np.column_stack([P, np.zeros(n)]), front[::-1]])
+        m.poly(FLOOR, footprint, None, .92)
+        m.hull([(*p[:2], zz) for p in footprint[:-2] for zz in (-.3, 0)])
+        m.hull([(*p[:2], zz) for p in footprint[[0, -3, -2, -1]] for zz in (-.3, 0)])
+        craft.turned(m, (0, 0, z-.21), T.Z_, [(0, .52), (.10, .55), (.25, .48),
+                     (.25, .36), (0, .36), (0, .52)], BRZ, "plate", 16, cap=False)
+        m.poly(HIDE, G[-1, :-1][::-1], None, 1.2)
+    else:
+        craft.turned(m, (0, 0, z-.14), T.Z_, [(0, .53), (.14, .56), (.25, .39), (.32, .35)], BRZ, "plate", 12)
+        # A bent smoke horn with a rolled lip and a dark throat.
+        path = np.array([(0, 0, z+.14), (0, 0, z+.36), (0, -.08, z+.56),
+                         (0, -.24, z+.73), (0, -.46, z+.84)])
+        tube(m, METAL, path, [.31, .29, .26, .24, .245], 10, .86)
+        axis = unit(path[-1]-path[-2])
+        craft.turned(m, path[-1]-.045*axis, axis, [(0, .26), (.08, .27), (.08, .21),
+                     (-.1, .20)], BRZ, "plate", 10, cap=False)
+        craft.turned(m, path[-1]-.16*axis, axis, [(0, .22), (.03, .22)], BRZ, "plate", 10, col=.08)
+        m.hull([(*p, zz) for p in P for zz in (-.4, wall)])
+        m.hull(G[::3, :-1:6].reshape(-1, 3))
+    return m
 
 
 def hide_dome(r=4., h=4.4, wall=.9, seed=0):
-    """Door to -y. Stands on z = 0: a low ring of black stone, the hide over fourteen hoops, a horn vent at its crown."""
-    m, R = Mesh(), rand(f"hide{r}")
-    n = 14
-    q = r/math.cos(math.pi/n)
-    B = -math.pi/2+math.pi/n+np.arange(n)*math.tau/n
-    P = np.stack([q*np.cos(B), q*np.sin(B)], 1)
-    for i in range(n):
-        a, b = P[i-1], P[i]
-        if i == 0:
-            continue                                        # the porch stands here
-        f = Face((*a, -.4), (*b, -.4), (*(a*.985), wall), (*(b*.985), wall))
-        faced(m, f, WALL, tint=damp(0., 1.), turn=i*.21)
-    parts.ringstrip(m, P*.985, wall-.14, wall, .10, TRIM, strip("scallop"), flags=[0 if i == n-1 else 1 for i in range(n)], col=1.05, back=.25)
-    A, V, G = _skin(r*.985, h, 56, 8, hoops=n)
-    G = G+[0, 0, wall]
-    uv = np.stack(np.broadcast_arrays((A*r/3)[None], (V*h*1.3/3)[:, None]), -1)
-    tint = np.interp(V, [0, .5, 1], [1.05, .95, .7])
-    m.grid(HIDE, G, uv, tint[:, None, None]*np.ones((9, 57, 3)), True)
-    T.assert_out(m, HIDE, (0, 0, 1))
-    for i in range(n):                                      # the hoops show as ridges, bound at the ring
-        a = i*math.tau/n
-        t = np.linspace(0, .93, 9)
-        c = np.stack([np.maximum(r*.985*np.cos(t*math.pi/2)**.72, .3)*math.cos(a), np.maximum(r*.985*np.cos(t*math.pi/2)**.72, .3)*math.sin(a), wall+h*np.sin(t*math.pi/2)**.95], 1)
-        tube(m, PLANK, c*[1.004, 1.004, 1.], np.linspace(.055, .035, 9), 6, .75)
-        craft.turned(m, (c[0][0]*1.0, c[0][1]*1.0, wall-.06), T.Z_, [(0, .10), (.16, .10), (.22, .07)], BRZ, "plate", 7)
-    z = wall+h
-    craft.turned(m, (0, 0, z-.10), T.Z_, [(0, .46), (.12, .50), (.20, .38), (.42, .30), (.60, .40), (.66, .40)], WOOD, "beam0", 10)
-    for i in range(3):
-        a = i*math.tau/3+.5
-        K = curve([(.34*math.cos(a), .34*math.sin(a), z+.40), (.55*math.cos(a), .55*math.sin(a), z+.95), (.30*math.cos(a), .30*math.sin(a), z+1.55), (-.1*math.cos(a), -.1*math.sin(a), z+1.9)], 3)
-        d = np.gradient(K, axis=0)
-        o = np.array([math.cos(a), math.sin(a), 0.])
-        O = unit(np.array([o*v[2]-T.Z_*(v@o) for v in d]))
-        sweep(m, TRIM, K, np.linspace(.12, .02, len(K)), np.linspace(.12, .02, len(K)), O, 1.1)
-    # the porch: the doorway of the stone people, a hood of hide on two hoops
-    w = 2.5
-    y0, y1 = -r-1.1, -r*.90
-    f = Face((-w/2, y0, 0), (w/2, y0, 0), (-w/2, y0, 3.3), (w/2, y0, 3.3))
-    g = Polygon(egg(w/2, -.0, w, 3.3, foot=.98))
-    o = egg(w/2, 0, *T.DOOR)
-    faced(m, f, WALL, g, [o], (.6,), tint=damp(0., 1.), turn=.3)
-    parts.opening(m, f, o, .42, TRIM, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.8, inner=.4)
-    m.parts[METAL][-1] = tuple(v*.12 if i == 2 else v for i, v in enumerate(m.parts[METAL][-1]))
-    T.surround(m, f, o, .26, .12, "web")
-    p = egg(0, 0, w, 3.3, foot=.98)
-    s = np.r_[p[1:], p[:1]]
-    for a, b in zip(s, s[1:]):
-        Q = [(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])]
-        low = max(a[1], b[1]) < .9
-        m.quad(WALL if low else HIDE, *Q, None, .9)
-        T.assert_out(m, WALL if low else HIDE, (a[0]+b[0], 0, a[1]+b[1]-3.))
-    for y in (y0+.02, (y0+y1)/2):
-        tube(m, PLANK, [(x*1.03, y, zz*1.015) for x, zz in s], .06, 6, .75)
-    m.hull([(x, y, zz) for x, zz in p[::2] for y in (y0+.3, y1)])
-    m.hull([(q*c_*math.cos(a), q*c_*math.sin(a), zz) for a in B for c_, zz in ((1, -.4), (1, wall))])
-    m.hull([(r*c_*math.cos(a), r*c_*math.sin(a), wall+zz) for a in B for c_, zz in ((.97, 0), (.75, h*.62), (.2, h))])
-    return m
+    """Stone foot, sewn netch hide and bent smoke horn. The door faces -y."""
+    return _house(r, h, wall, seed, 14, False)
 
 
 def hide_room(r=3.6, h=3.9, wall=1.0, seed=0, n=14):
-    """One round room, gold by day. Its door is at -y, through a short porch."""
-    m, R = Mesh(), rand(f"hroom{r}")
-    q = r/math.cos(math.pi/n)
-    B = -math.pi/2+math.pi/n+np.arange(n)*math.tau/n
-    P = np.stack([q*np.cos(B), q*np.sin(B)], 1)
-    for i in range(n):
-        a, b = P[i], P[i-1]
-        if i == 0:
-            continue
-        f = Face((*a, 0), (*b, 0), (*a, wall), (*b, wall))
-        faced(m, f, WALL, None, (), (.4,), tint=lambda X: (.65+.35*np.clip(X[:, 2]/.8, 0, 1))[:, None]*np.ones(3), turn=i*.17)
-        m.solid(f.at(f.L/2, wall/2, -.2), (f.L+.1, .4, wall), f.yaw())
-        m.solid(f.at(f.L/2, wall+1.2, -.1), (f.L, .3, 2.4), f.yaw())
-    O = [P[i] for i in range(n)][::-1]
-    parts.ringstrip(m, O, wall-.12, wall, .06, TRIM, strip("rib"), flags=[0 if i == n-1 else 1 for i in range(n)], col=1.05, back=.2)
-    A, V, G = _skin(r*1.0, h, 56, 8, hoops=n)
-    G = G+[0, 0, wall]
-    uv = np.stack(np.broadcast_arrays((A*r/3)[None], (V*h*1.3/3)[:, None]), -1)
-    door = lambda T3: (np.abs(np.arctan2(T3[..., 0], -T3[..., 1])) < .26) & (T3[..., 2] < 2.9) & (T3[..., 1] < 0)
-    m.grid(HIDE, G, uv, np.interp(V, [0, .5, 1], [.95, 1., .7])[:, None, None]*np.ones((9, 57, 3)), True)
-    T.assert_out(m, HIDE, (0, 0, -1))
-    X, U, C, N = m.parts[HIDE][-1]
-    k = ~door(X.mean(1))
-    m.parts[HIDE][-1] = (X[k], U[k], C[k], N[k])
-    for i in range(n):
-        a = i*math.tau/n
-        t = np.linspace(0, .95, 9)
-        c = np.stack([np.maximum(r*np.cos(t*math.pi/2)**.72, .3)*math.cos(a), np.maximum(r*np.cos(t*math.pi/2)**.72, .3)*math.sin(a), wall+h*np.sin(t*math.pi/2)**.95], 1)
-        tube(m, PLANK, c*[.985, .985, 1.], np.linspace(.065, .045, 9), 7, .8)
-        craft.turned(m, (c[0][0]*.985, c[0][1]*.985, wall-.02), T.Z_, [(0, .09), (.12, .09), (.18, .06)], BRZ, "plate", 7)
-    for z, k in ((.42, None), (.74, None)):                 # two rings of withy that hold the hoops apart
-        q2 = r*math.cos(z*math.pi/2)**.72*.965
-        tube(m, PLANK, [(q2*math.cos(a), q2*math.sin(a), wall+h*math.sin(z*math.pi/2)**.95) for a in np.linspace(0, math.tau, 25)], .035, 5, .7)
-    craft.turned(m, (0, 0, wall+h-.22), T.Z_, [(0, .34), (.10, .42), (.26, .40)], WOOD, "beam0", 12)
-    w = 2.3                                                 # the porch, from within
-    p = egg(0, 0, w, 3.0, foot=.98)
-    s = np.r_[p[1:], p[:1]]
-    y0, y1 = -r-1.0, -r*.93
-    for a, b in zip(s, s[1:]):
-        Q = [(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])]
-        mat = WALL if max(a[1], b[1]) < 1. else HIDE
-        m.quad(mat, *Q, None, .8)
-        T.assert_out(m, mat, (-(a[0]+b[0]), 0, 2.4-(a[1]+b[1])))
-    tube(m, PLANK, [(x*.99, y1, zz*.995) for x, zz in s], .09, 7, .8)
-    f = Face((w/2, y0, 0), (-w/2, y0, 0), (w/2, y0, 3.), (-w/2, y0, 3.))
-    o = egg(w/2, 0, *T.DOOR)
-    faced(m, f, WALL, Polygon(p+[w/2, 0]), [o])
-    parts.opening(m, f, o, .4, TRIM, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.8, inner=.4)
-    m.parts[METAL][-1] = tuple(v*.12 if i == 2 else v for i, v in enumerate(m.parts[METAL][-1]))
-    T.surround(m, f, o, .22, .08, "web")
-    m.solid((0, y0-.5, 1.4), (2.4, .3, 2.8))
-    for x in (-w/2-.1, w/2+.1):
-        m.solid((x, (y0+y1)/2, 1.4), (.2, y1-y0+.4, 2.8))
-    F = [(*v, 0.) for v in P]
-    m.poly(FLOOR, F, None, .92)
-    m.quad(FLOOR, (-w/2, y0-.5, .0), (w/2, y0-.5, .0), (w/2, -r*.95, .0), (-w/2, -r*.95, .0), None, .85)
-    m.solid((0, -.6, -.2), (2*q, 2*q+1.4, .4))
-    return m
+    """The room under the hide, with its short porch at -y."""
+    return _house(r, h, wall, seed, n, True)
+
+
+def _roof_slab(m, top, uv, broken, R):
+    """Expose the beds and chipped fractures of a roof over a loft."""
+    A, B, C, D = top
+    outlines = [top]
+    if broken:
+        outlines = []
+        for left, right, end, start in ((A, B, C, D), (B, A, D, C)):
+            edge = []
+            bias = R.uniform(.33, .39)
+            for t in (0., .27, .47, .78, 1.):
+                a, b = left+t*(start-left), right+t*(end-right)
+                edge.append(a+(b-a)*(bias+R.uniform(-.055, .055)))
+            outlines.append([left, *edge, start])
+        outlines[1].reverse()
+    # Use one planar UV mapping across both remnants.
+    basis = np.array([B-A, D-A])
+    tex = np.array([uv[1], uv[3]])-uv[0]
+    for points in outlines:
+        X = np.asarray(points)
+        if np.linalg.norm(X[-1]-X[-2]) < .001:
+            X = X[:-1]
+        U = uv[0]+(X-A)@np.linalg.pinv(basis)@tex
+        Y = X-[0, 0, .16]
+        m.poly(FLOOR, X, U, R.uniform(.85, 1.02))
+        m.poly(FLOOR, Y[::-1], U[::-1], .50)
+        for k in range(len(X)):
+            length = math.dist(X[k-1], X[k])
+            m.quad(TRIM, Y[k-1], Y[k], X[k], X[k-1],
+                   [(0, row("plain", .85)), (length/2, row("plain", .85)),
+                    (length/2, row("plain", .1)), (0, row("plain", .1))], R.uniform(.65, .93))
+        m.hull(np.vstack([X, Y]))
 
 
 def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
@@ -153,7 +185,7 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
         hs = []
         if i == 0:
             o = egg(f.L/2, .4, *T.DOOR)
-            hs = [o, np.array([(f.L/2-.55, -.1), (f.L/2+.55, -.1), (f.L/2+.55, .41), (f.L/2-.55, .41)])]
+            hs = [o]
             parts.opening(m, f, o, .42, TRIM, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.8, inner=.4)
             m.parts[METAL][-1] = tuple(v*.12 if k == 2 else v for k, v in enumerate(m.parts[METAL][-1]))
             T.surround(m, f, o, .30, .14, "web")
@@ -183,15 +215,27 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
             L = np.linalg.norm(P[1]-P[0])
             X = [P[0]+up, P[1]+up, P[2]+up*.3, P[3]+up*.3]
             uv = [(np.dot(x-p, unit(q-p))/4+j*.27+i*.4, u0*1.1+k*.24) for x, k in zip(X, (0, 0, 1, 1))]
+            if holes > 0:
+                _roof_slab(m, X, uv, i < holes and j in (1, 2), R)
+                continue
             m.quad(FLOOR, *X, uv, R.uniform(.85, 1.02)) if np.linalg.norm(X[2]-X[3]) > .01 else m.tris(FLOOR, X[:3], uv[:3], .95)
             m.quad(TRIM, P[0]-up*.2, P[1]-up*.2, X[1], X[0], [(0, row("plain", .6)), (L/2, row("plain", .6)), (L/2, row("plain", .2)), (0, row("plain", .2))], 1.0)
-    m.poly(FLOOR, [c-[0, 0, .03] for c in corners[::-1]], None, .4)
+    if holes > 0:
+        # The lost slabs expose the loft deck and the undersides of their neighbours.
+        m.poly(FLOOR, [(*xy, h) for xy in Q], None, .38)
+    else:
+        m.poly(FLOOR, [c-[0, 0, .03] for c in corners[::-1]], None, .4)
     craft.member(m, ridge[0]+[0, -.2, .10], ridge[1]+[0, .2, .10], .42, .22, STONE, "a", arris=.03, col=1.1)
     for p in corners:
         r_ = ridge[0] if p[1] < 0 else ridge[1]
         craft.member(m, p+[0, 0, .14], r_+[0, 0, .08], .30, .16, STONE, "a", arris=.02, col=1.05)
-    m.solid((0, 0, h/2-.2), (w, d, h+.4))
-    m.hull([*(c for c in corners), *ridge])
+    # Recess the central solid behind the leaf and return both jambs.
+    m.solid((0, .23, h/2-.2), (w, d-.46, h+.4))
+    for s in (-1, 1):
+        m.solid((s*(a+.76)/2, -b+.23, h/2-.2), (a-.76, .46, h+.4))
+    m.solid((0, -b+.23, (h+2.71)/2), (1.52, .46, h-2.71))
+    if holes <= 0:
+        m.hull([*corners, *ridge])
     return m
 
 

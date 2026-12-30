@@ -127,7 +127,7 @@ def street():
             grave=V.tide(grave,h-r.water,seed=i,inland=True)
         r.put(f"StreetTomb{i}",grave,x,y,sign*P/2,h)
         q=(1.61+.1*(i%3))*.72-.28
-        r.fire(f"ruby-{i}","lantern",(x+sign*(.34*math.cos(angle)+q*math.sin(angle)),y-1.43,h+q*math.cos(angle)-.34*math.sin(angle)),None,f"StreetTomb{i}",light=i in (3,6),colour=(1.,.16,.05),why="the stars light the graves")
+        r.fire(f"ruby-{i}","lantern",(x+sign*(.34*math.cos(angle)+q*math.sin(angle)),y-1.43,h+q*math.cos(angle)-.34*math.sin(angle)),None,f"StreetTomb{i}",light=i==6,colour=(1.,.16,.05),why="the stars light the graves")
     r.top("opened",-2.58,5,1.77,-P/2,(1.86,.74,.68),"beaker|bowl|coin|chitin plate","household","the half-cleared burial","the family","full")
     for q in r.res.copy():
         if q["id"].startswith("street-"):

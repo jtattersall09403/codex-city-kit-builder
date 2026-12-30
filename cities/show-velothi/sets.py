@@ -134,6 +134,49 @@ SPACES = {
         "plunder": group("Set the chief’s box by the side aisle where the robbers can see the stair without crossing the table.",
                          ["plunder helm"], ["tools"], (0, 1)),
     }),
+    "RiceBank": ("outdoors", {"reed": "straw gold", "hide": "amber", "stone": "wet charcoal"}, {
+        "ditch": group("Give the picker a stool beside the ditch. Leave the dropped hide on the bank within reach.",
+                       ["picking bench skins"], ["water"], (0, 1)),
+        "sorting": group("Keep the blade on the sorting board with the binding. Separate the bark from the fresh jelly.",
+                         ["table knife", "barrel"], ["basket", "salt"], (1, 2)),
+    }),
+    "FarmHouse": ("rooms", {"weave": "russet", "hide": "honey gold", "enamel": "garnet", "wood": "dark brown"}, {
+        "hearth": group("Set the iron pot over its own low cooking fire under the smoke vent. Leave room for the cook.",
+                        ["pot kindling"], ["red", "rush"], (1, 2)),
+        "breakfast": group("Set four places, including one for the son who sleeps above the calves. Keep rice by the pot.",
+                           ["meal breakfast her-seat his-seat old-seat loft-seat", "pantry pantry-top"],
+                           ["eggs", "catch", "seed"], (1, 3)),
+        "family": group("Follow the curve of the dry wall with three beds. Put the mother’s remedies beside her pillow.",
+                        ["farmer wife mother", "remedy remedy-top"], ["drink drink-top", "mat"], (1, 2)),
+        "weaving": group("Keep the wearer’s collar on the sewing table. Set the loom across the fire from breakfast.",
+                         ["sew mending sew-seat", "loom wool"], ["dyes", "oil", "fibre"], (1, 3)),
+        "shrine": group("Put flowers and a garnet beside the first farmer’s bowl. Keep spare wicks under a lid.",
+                        ["shrine garnet"], ["wick"], (0, 1)),
+    }),
+    "CuringHouse": ("rooms", {"hide": "amber", "jelly": "violet blue", "metal": "dark bronze", "salt": "chalk white"}, {
+        "brine": group("Keep dry salt on the shelf above the vats. Leave a pail by the frames for dosing the brine.",
+                       ["salt pickling", "brine pail"], ["lime", "bark"], (1, 2)),
+        "scraping": group("Spread the hide at the edge of the table. Keep a second pail at the blade end for rinsing.",
+                          ["scrape knife rinse"], ["offcuts", "straps", "wax", "sand"], (2, 4)),
+        "medicine": group("Keep samples and bottles together on the small table, apart from the scraps and rinse water.",
+                          ["cure samples"]),
+    }),
+    "CalfShed": ("rooms", {"wood": "oiled brown", "glass": "ruby", "rope": "flax gold"}, {
+        "watch": group("Keep the bed and clothes above the pen with a clear route to the stair.",
+                       ["bed chest"], ["basket"], (0, 1)),
+        "stores": group("Tuck grain sacks against the far wall with an empty carrying basket beside each supply.",
+                        ["grain-2 grain-3"], ["grain-1", "grain-4", "grain-5 grain-6"], (1, 3)),
+        "feed": group("Put a day’s feed close to each gate and leave the approach to the troughs clear.",
+                      ["grain-0 grain-8 grain-9", "lick-goods lick-west-goods"], ["grain-7", "grain-10", "grain-11"], (1, 3)),
+    }),
+    "StoneBarn": ("rooms", {"stone": "ash grey", "wood": "smoke brown", "rope": "straw yellow"}, {
+        "door": group("Hang the broom and the door rope on opposite sides of the entrance. Keep the swept floor empty.",
+                      ["rail-0 rail-1"], ["rail-2"], (0, 1)),
+        "threshing": group("Give the flail and fans opposite walls. Stow all ties high on rails.",
+                           ["rail-4 rail-5"], ["rail-3", "rail-6"], (1, 2)),
+        "haul": group("Keep the long rope between the rake pegs on the wall opposite the door.",
+                      ["rail-7 rail-8 rail-9"]),
+    }),
 }
 
 
@@ -151,20 +194,22 @@ def collect(name, folder, palette, groups, pieces, items):
         row = {k: v for k, v in q.items() if k not in ("pose", "form", "put")}
         if "piece" in q:
             row["size"] = pieces[q["piece"]]["size"]
-            if "fills" in put:
-                row["extent"] = reserves[put["fills"]]["extent"]
-            else:
-                row["at"], row["side"] = put["at"], put["side"]
+        if "fills" in put:
+            row["extent"] = reserves[put["fills"]]["extent"]
             if "head" in put:
                 row["head"] = put["head"]
+        elif "at" in put:
+            row["at"], row["side"] = put["at"], put["side"]
         elif "on" in put:
             row["on"] = put["on"]
             if row["on"] in reserves:
                 row["extent"] = reserves[row["on"]]["extent"]
         else:
             row["wall"] = next(k for k in ("hung", "against") if k in put)
-            if "height" in put:
-                row["height"] = put["height"]
+            row["side"] = put[row["wall"]]
+            for field in ("height", "along"):
+                if field in put:
+                    row[field] = put[field]
         things[key] = row
     for q in room.get("held", []):
         things[q["id"]] = dict(id=q["id"], role="held", items=[q["item"]], why=q["why"])

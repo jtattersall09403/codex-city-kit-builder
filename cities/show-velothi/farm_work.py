@@ -1,0 +1,73 @@
+"""The empty barn and Saveri's bed over the calf pen."""
+import math
+
+from place import Room
+import vs_farm as F
+import vs_hide as H
+
+P = math.pi
+family = "the Vandrels"
+
+
+def barn(s):
+    r = Room("StoneBarn", "The stone barn", s, "store", family, "a dry floor for threshing, swept clean for the next crop",
+             dict(who=family, before="the last harvest", use="store", open="locked", lock="key", gives=[]),
+             ambient=(.31,.30,.26))
+    r.put("BarnRoom", F.barn_room, big=True)
+    r.door("velothi/barn/in",0,-3.74,0,P,"back to the bend", "velothi/barn")
+    r.zone("A",(-3.58,-3.58,0),(3.58,3.58,5.7))
+    r.no_loose = "Crooked Causeway calls for a bare, lockable barn. The threshing floor has been swept and the last crop carried out."
+    r.free("thresh","room to turn a flail, all grain carried out, only the rails on the walls remain")
+    # Three slits in each wall share a single pool of light.
+    for wall, x, y in [("west",-3.29,0), ("east",3.29,0), ("north",0,3.29)]:
+        r.day("vents-"+wall,x,y,3.55,reach=4.67,strength=2.65,colour=(1.,.88,.59))
+        r.lights[-1]["openings"] = [[x if x else off, y if y else off, 3.55] for off in (-2.4,0,2.4)]
+    r.lamp("bolt","bracket",3.56,-2.13,2.63,-P/2)
+    for i,(wall,along,piece,height,why) in enumerate([
+        ("s",.21,"broom, bucket and basket on a board",1.41,"the broom goes back on its peg when the grain is out"),
+        ("s",.78,"rope coils on a rail",1.71,"a line to haul the doors shut"),
+        ("w",.19,"short cloak pegs",1.64,"the workers leave their wet cloaks here"),
+        ("w",.53,"rope coils on a rail",1.82,"ties for the hurdle"),
+        ("w",.82,"short cloak pegs",1.67,"to hang a flail on"),
+        ("e",.49,"short cloak pegs",1.61,"to hang the winnowing fans"),
+        ("e",.83,"rope coils on a rail",1.84,"lashings for the sacks"),
+        ("n",.19,"short cloak pegs",1.67,"to keep the long rakes clear of the floor"),
+        ("n",.5,"rope coils on a rail",1.73,"the long haul rope"),
+        ("n",.83,"short cloak pegs",1.67,"to keep the long rakes clear of the floor")]):
+        r.thing(f"rail-{i}",piece,"dressing",why,hung=wall,along=along,height=height,**{"in":"zone:A"})
+    r.views={"a season between harvests":((.36,-2.02,1.66),(0,2.55,1.87),15)}
+    return r
+
+
+def calf(s):
+    r = Room("CalfShed", "The calf shed", s, "works", family, "Saveri sleeps above the young netch",
+             dict(who="Saveri", before="the farmer and his wife", use="works", open="always", lock="none",
+                  gives=[dict(kind="bed",what="the bed over the pen",new=False,at=["bed"])]),["Saveri"],
+             ambient=(.34,.29,.23))
+    r.put("CalfShell",lambda:H.hide_room(5.,5.,1.2),big=True)
+    r.put("CalfLoft",F.loft)
+    r.put("CalfPen",F.calf_pen,3.31,-1.86)
+    r.put("CalfFold",lambda:F.calf_pen(1.92),-2.57,.43)
+    r.put("CalfTrough",F.manger,1.89,-1.21)
+    r.put("CalfTrough",F.manger,-1.16,1.37)
+    r.door("velothi/calf/in",0,-6.16,0,P,"back to the paddock","velothi/calf",inn=1.55)
+    r.zone("A",(-5.,-6.,0),(5.,5.,6.2))
+    r.zone("loft",(-2.92,-.24,F.LEVEL),(2.08,2.86,5.1))
+    for name,x,y in [("lick",1.89,-1.21),("lick-west",-1.16,1.37)]:
+        r.top(name,x,y,.268,0,(.38,1.36,.44),"salt|salt|salt|salt","stores","salt for the calves",family,"full")
+    r.free("feed","the way from the door to the feed gates")
+    r.stand("bed","dunmer bed",-.33,.84,P/2,"bed","Saveri keeps watch by night",z=F.LEVEL,head="right",must=True,user="Saveri")
+    r.stand("chest","dunmer box",1.42,2.16,P/2,why="the clothes he keeps up out of reach",z=F.LEVEL)
+    r.stand("basket","small wide basket",1.52,.54,why="spare twine",z=F.LEVEL)
+    for i,(piece,x,y) in enumerate([
+        ("tied sack",-3.5,-1.36),("small crate",-2.14,3.48),("tied sack",-1.51,3.47),
+        ("ashlander basket",-1.,3.95),("tall jar",.84,3.92),("tied sack",1.5,3.68),
+        ("ashlander basket",2.27,3.21),("tied sack",2.78,-2.66),("tied sack",2.21,-3.04),
+        ("ashlander basket",1.61,-3.52),("tall jar",.86,-3.99),("small crate",3.32,-2.43)]):
+        r.stand(f"grain-{i}",piece,x,y,.39*i,why="a day's feed and the baskets to carry it")
+    r.day("morning",-1.53,-2.6,4.7,reach=6.1,strength=2.4,colour=(1.,.79,.54))
+    r.day("gate",-3.48,-2.,2.17,reach=4.15,strength=1.56,colour=(1.,.74,.48))
+    r.lamp("watch","cage",0,0,6.13,drop=1.53)
+    r.lamp("pens","cage",1.64,-.14,2.23,drop=.75)
+    r.views={"the night watch":((.56,-5.14,1.67),(-.12,.95,2.12),17)}
+    return r

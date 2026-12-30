@@ -23,6 +23,8 @@ The second assembly is Sea tombs. Build with `python cities/show-velothi/build.p
 
 The third assembly is Dralas Tomb. Build with `python cities/show-velothi/build.py street sea ash --clean` after rooms.py. Explore ash-street and add the mound views. The east door takes the visitor into AshWalk and the high wet sill leads to Founders. The three comparisons are ash-street, AshWalk and Founders. The bank returns use pairs of top points, one pair at each height. Keep the long shell cap off a stepped run.
 
+The fourth assembly is Crooked Causeway. Run rooms.py farm, then build.py street sea ash farm --clean. Explore netch-farm and add the crop views. Use the doorway on the left at dusk for the Vandrels’ house, the next on the right for the brine room. Take the stairs in the last dome to Saveri’s bed. The bare barn is under lock round the bend. The branch includes both a single selection by group and furnish_many for distinct inventories. It tests a hundred choices apiece for the two houses, ash street and the harness hall. Run thresholds.py farm to check that the slabs stop at each foundation and carry the arrivals. Run loft_walk.py on a built draft to sample the farm floors and check the stair reaches the bed. Run budget.py for each light contact and inventory.py for the export list. The field rows carry rice locations and the explorer uses grass there. Add the herd and its behaviour at the place.
+
 ## Still owed
 
-Netch farm and Silk courts in order. Each needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.
+Silk courts needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.

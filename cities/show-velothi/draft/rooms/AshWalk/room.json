@@ -770,7 +770,7 @@
     12.49,
     1.172
    ],
-   "light": true,
+   "light": false,
    "fixture": "ARGVsStreetTomb3",
    "colour": [
     1.0,
@@ -779,7 +779,7 @@
    ],
    "why": "the stars light the graves",
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 0.0
   },
   {
    "id": "ruby-4",

@@ -5,12 +5,13 @@ Put this directory on the Python path. Use metres, Z up and counterclockwise rad
 ```python
 import vs_stock as S, vs_tower as T, vs_hall as H, vs_made as M
 import vs_set as V, vs_wall as W, vs_tomb as B, vs_root as R
-from vs_furnish import furnish
+from vs_furnish import furnish, furnish_many
 
 house = T.stack("West", 8., ["AAAA", "SSSS", "WDAA", "SASA"], "shells")
 makers, refs = V.finish("Wet", house, {S.WALL: (.68, .76, .70)})
 cloth = V.part(M.banner, 1.25, 6.8, torn=True, colours={S.CLOTH: (.9, .72, .6)})
 passage = H.hall("Urns", "pu tt ap", 7.4, "open", "altar")
+houses = furnish_many("HighHome", 100)
 supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 ```
 
@@ -18,7 +19,7 @@ supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 
 * Tower letters run south, east, north, west. A is blind, S a slit, W a window, D a door, N a niche, P plain. Each 4 m rise costs .4 m of width. At the third floor of an 8 m tower the lip sits 3.6 m from the centre. Pair up and down flights at the same inside width. Match entered windows to glass bays.
 * Hall pairs read west then east, advancing 3 m north. Widths are 5, 7.4 and 9 m. Use p for blind, u for urns, t for tombs, a for ash, w for panels, d for a door, o for open, b for a breach and g for glass. Check H.shelf_tops before filling a ledge.
-* Start walls at their left end facing −y. For a stepped return use W.run with two top points per level and coping=True. V.part scales a fragment and its collision. Preserve walking dimensions. Give each lamp its M.LIGHT offset and a flame row. Use upright=True for stars seen along an aisle.
+* Start walls at their left end facing −y. For a stepped return use W.run with two top points per level and coping=True. V.part scales a fragment and its collision. V.section splits long paving between pools of light. Call twice at one origin with the same seed and cut, once with far=False and once with far=True. Preserve walking dimensions. Give each lamp its M.LIGHT offset and a flame row. Use upright=True for stars seen along an aisle.
 
 ## Outlines to borrow
 
@@ -27,6 +28,8 @@ supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 * **Ald Sethan** has a river tower on each bank. Give each salt line its own V.tide maker with z measured above water. Carry BarredHall below the river with H.well_bay under a separate water level. Ovezza can repeat short spans on W.pier along a quay.
 * **Dralas Tomb** sinks B.shell and R.crown on one centre with the same crack angle. Set B.niche beside the ship front, with gifts at .82 m. Raise H.drift above the water in a nine-metre hall. Put R.breach halfway along a broken bay. B.leaning takes the measures of B.low. Turn the lamp centre with the grave. Use V.tide with inland=True on submerged burials to keep the masonry free from marine crust. Use Mound, AshWalk and Founders in succession.
 * **Maren Tomb** stacks four lines of B.front on cliff ledges. Break the ledges between storeys. Borrow the offerings and plank crossings. The cliff and the route up it belong to the place.
+* **Crooked Causeway** sets three hide domes on the straight part of a hooked path of W.paving. Use vs_hide.hide_dome outside and hide_room with .25 m less radius and .2 m less rise inside. Set the leaves .16 m behind porch faces at −r−1.10 outside and −r−1.00 inside. Use FarmHouse, CuringHouse and CalfShed. The last takes vs_farm.loft at the centre, with the bed at 2.4 m. Fit M.hide_rack and M.vat in the workshop or at RiceBank.
+* **Luntoc** can borrow the square barn above the fields. Match vs_hide.barn and vs_farm.barn_room at 8 m square and 4.2 m to the eaves. Keep the StoneBarn rails or bring in the farm stores. Yina can lose two courses on a roof pitch with holes=1.
 
 ## What stays local
 

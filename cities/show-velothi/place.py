@@ -207,7 +207,7 @@ def signature():
             h.update(f.read_bytes())
     # A kit maker may close over a width, trim or lip set by a scene.
     # Such a change can leave both its triangle count and its key intact.
-    for name in ("place", "land", "founders", *land.SCENES):
+    for name in ("place", "land", "founders", "farm_work", "farm_home", *land.SCENES):
         src = HERE/(name+".py")
         if src.is_file():
             h.update(src.read_bytes())
@@ -294,6 +294,8 @@ def write_room(r, P):
         if q["type"] == "DOOR":
             q["slot"] = min(doors, key=lambda e: math.dist(e["position"][:3], q["position"]))["slot"]
     furnish = dict(room=r.name, kind=r.kind, whose=r.whose, about=r.about, narrow=r.narrow, things=r.things, left_free=r.left)
+    if getattr(r, "no_loose", None):
+        furnish["no_loose"] = r.no_loose
     return prove(d, room, furnish, solids, np.concatenate(tri).reshape(-1, 3, 3))
 
 

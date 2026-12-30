@@ -1,0 +1,645 @@
+{
+ "shell": "FarmHouse",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/FarmHouse",
+ "title": "The Vandrels\u2019 farmhouse",
+ "turn": 0,
+ "about": "The rice pot simmers under the vent. A fourth place waits at breakfast for Saveri.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.37400000000000005,
+   0.319,
+   0.264
+  ],
+  "down": [
+   0.272,
+   0.23199999999999998,
+   0.192
+  ],
+  "sides": [
+   0.34,
+   0.29,
+   0.24
+  ]
+ },
+ "haze": 0.008,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "the Vandrels",
+  "before": "the raised causeway",
+  "use": "home",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "station",
+    "what": "cook over the farmhouse hearth",
+    "new": false,
+    "at": [
+     "pot"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the Dunmer farmer",
+  "his Argonian wife",
+  "the farmer\u2019s mother"
+ ],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -4.51,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/home/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/home",
+   "position": [
+    0.0,
+    -5.76,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -4.51,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the flooded fields"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.6,
+   -6.0,
+   0.0
+  ],
+  "hi": [
+   4.6,
+   4.6,
+   5.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.6,
+    -6.0,
+    0.0
+   ],
+   "hi": [
+    4.6,
+    4.6,
+    5.4
+   ],
+   "floor": 97.5,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "light-hearth",
+   "role": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.46,
+    1.46,
+    0.59
+   ],
+   "built": true
+  },
+  {
+   "id": "farmer.spot",
+   "role": "berth",
+   "position": [
+    -2.443,
+    2.234,
+    0.0,
+    0.83
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "wife.spot",
+   "role": "berth",
+   "position": [
+    -0.0,
+    3.31,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "mother.spot",
+   "role": "berth",
+   "position": [
+    2.443,
+    2.234,
+    0.0,
+    -0.83
+   ],
+   "extent": [
+    0.912,
+    2.063,
+    0.826
+   ],
+   "built": false
+  },
+  {
+   "id": "drink.spot",
+   "role": "table",
+   "position": [
+    -1.47,
+    3.72,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
+   "id": "remedy.spot",
+   "role": "table",
+   "position": [
+    1.47,
+    3.72,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
+   "id": "mat.spot",
+   "role": "dressing",
+   "position": [
+    -0.06,
+    1.61,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    1.071,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "red.spot",
+   "role": "dressing",
+   "position": [
+    0.3,
+    -1.92,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "rush.spot",
+   "role": "dressing",
+   "position": [
+    0.0,
+    -3.28,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    1.071,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "meal.spot",
+   "role": "table",
+   "position": [
+    -2.16,
+    -1.53,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.403,
+    1.371,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "pantry.spot",
+   "role": "store",
+   "position": [
+    -3.91,
+    0.44,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "sew.spot",
+   "role": "table",
+   "position": [
+    2.5,
+    -1.57,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.465,
+    0.927,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "id": "loom.spot",
+   "role": "store",
+   "position": [
+    3.68,
+    -0.52,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.665,
+    0.795,
+    2.114
+   ],
+   "built": false
+  },
+  {
+   "id": "shrine.spot",
+   "role": "store",
+   "position": [
+    3.75,
+    1.16,
+    0.0,
+    1.9008
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "kindling.spot",
+   "role": "store",
+   "position": [
+    3.76,
+    -1.84,
+    0.0,
+    1.1157
+   ],
+   "extent": [
+    0.68,
+    0.442,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "catch.spot",
+   "role": "store",
+   "position": [
+    -2.99,
+    -2.88,
+    0.0,
+    -0.8041
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "eggs.spot",
+   "role": "store",
+   "position": [
+    -2.63,
+    -3.21,
+    0.0,
+    -0.6864
+   ],
+   "extent": [
+    0.47,
+    0.526,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "fibre.spot",
+   "role": "store",
+   "position": [
+    2.48,
+    -2.95,
+    0.0,
+    0.6991
+   ],
+   "extent": [
+    0.944,
+    0.853,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "id": "wool.spot",
+   "role": "store",
+   "position": [
+    1.73,
+    -3.5,
+    0.0,
+    0.4591
+   ],
+   "extent": [
+    0.525,
+    0.527,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "dyes.spot",
+   "role": "store",
+   "position": [
+    1.69,
+    -2.66,
+    0.0,
+    0.566
+   ],
+   "extent": [
+    1.008,
+    0.376,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "id": "oil.spot",
+   "role": "store",
+   "position": [
+    3.23,
+    -2.3,
+    0.0,
+    0.952
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "wick.spot",
+   "role": "store",
+   "position": [
+    2.86,
+    1.73,
+    0.0,
+    2.1148
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "seed.spot",
+   "role": "store",
+   "position": [
+    -1.6,
+    -3.76,
+    0.0,
+    -0.4023
+   ],
+   "extent": [
+    0.362,
+    0.345,
+    0.161
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "coals",
+   "kind": "cook",
+   "at": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "light": true,
+   "fixture": "ARGVsRiceHearth",
+   "width": 0.88,
+   "reach": 3.7,
+   "colour": [
+    0.77,
+    0.61,
+    0.44
+   ],
+   "strength": 1.0
+  },
+  {
+   "id": "hoop--1",
+   "kind": "lantern",
+   "at": [
+    -1.676,
+    2.102,
+    2.567
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage24",
+   "colour": [
+    1.0,
+    0.49,
+    0.26
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "hoop-1",
+   "kind": "lantern",
+   "at": [
+    1.676,
+    2.102,
+    2.567
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage24",
+   "colour": [
+    1.0,
+    0.49,
+    0.26
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "morning",
+   "kind": "daylight",
+   "at": [
+    0.61,
+    -2.31,
+    4.02
+   ],
+   "reach": 7.0,
+   "strength": 2.45,
+   "colour": [
+    1.0,
+    0.83,
+    0.6
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/405f4abcffa0597e",
+   "mesh": "ARGVsFarmHouseSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/a31813a36de91a89",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/home/in",
+   "position": [
+    0.0,
+    -5.76,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/90f4a199ec57b677",
+   "mesh": "ARGVsRiceHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/9c974d407fc60fb6",
+   "mesh": "ARGVsLampCage24",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.676,
+    2.102,
+    4.787
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f511e7375d9eb3c9",
+   "mesh": "ARGVsLampCage24",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.676,
+    2.102,
+    4.787
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  }
+ ]
+}

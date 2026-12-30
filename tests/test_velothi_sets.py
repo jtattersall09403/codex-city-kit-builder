@@ -7,7 +7,7 @@ import pytest
 
 KIT = Path(__file__).resolve().parents[1] / "kits/velothi-stone"
 sys.path.insert(0, str(KIT))
-from vs_furnish import furnish
+from vs_furnish import furnish, furnish_many
 
 SPACES = json.loads((KIT / "furnish.json").read_text())["spaces"]
 
@@ -87,3 +87,35 @@ def test_published_groups_match_the_furnished_examples():
     import runpy
     source = runpy.run_path(str(CITY/"sets.py"))
     assert source["build"]() == json.loads((KIT/"furnish.json").read_text())
+
+
+def test_farm_residents_and_breakfast():
+    home = furnish("FarmHouse")
+    loft = furnish("CalfShed", groups="watch")
+    sleepers = [x["user"] for x in home["things"] + loft["things"] if x["role"] == "bed"]
+    seats = [x["user"] for x in home["things"] if x.get("at") == "meal"]
+    assert len(set(sleepers)) == 4
+    assert sorted(seats) == sorted(sleepers)
+    pot, = (x for x in home["things"] if x["role"] == "station")
+    assert pot["on"] == "light-hearth"
+    assert all(a <= b for a, b in zip(pot["size"][:2], pot["extent"][:2]))
+
+
+def test_barn_floor_stays_clear():
+    for row in furnish("StoneBarn", complete=True)["things"]:
+        assert row["wall"] == "hung"
+        assert row["side"] in ("n", "e", "s", "w")
+        assert row["height"] > row["size"][2] / 2
+
+
+@pytest.mark.parametrize("name", ["HighHome", "FarmHouse", "HarnessHall", "AshWalk"])
+def test_hundred_arrangements(name):
+    # Ignore differences of order. Show that we can select a hundred
+    # different inventories even before placing them around the room.
+    draws = {frozenset(row["id"] for row in plan["things"]) for plan in furnish_many(name, 100)}
+    assert len(draws) == 100
+
+
+def test_small_group_reports_repetition():
+    with pytest.raises(ValueError, match="distinct selections"):
+        furnish_many("StoneBarn", 2, groups="haul")

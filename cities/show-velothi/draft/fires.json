@@ -249,5 +249,81 @@
   "reach": 7.3,
   "strength": 0.0,
   "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-home",
+  "kind": "lantern",
+  "at": [
+   17612.0,
+   17102.4,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-cure",
+  "kind": "lantern",
+  "at": [
+   17944.5,
+   17732.4,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-calf",
+  "kind": "lantern",
+  "at": [
+   17591.0,
+   18723.6,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/netch-farm/post-barn",
+  "kind": "lantern",
+  "at": [
+   19062.4,
+   18553.5,
+   218.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.31,
+   0.12
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  }
 ]

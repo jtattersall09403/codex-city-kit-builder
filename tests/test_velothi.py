@@ -232,3 +232,44 @@ def test_inland_flood_preserves_the_carved_stone():
         for i in (0, 1, 3):
             np.testing.assert_allclose(dry[mat][i], wet[mat][i])
     assert np.any(wet[stock.WALL][2] < dry[stock.WALL][2])
+
+
+@pytest.mark.parametrize("w,h,n", [(2.42,2.19,2), (1.25,2.09,1)])
+def test_drying_rail_carries_the_lower_ties(w,h,n):
+    m = made.hide_rack(w,h,n)
+    low = next(box for box in m.boxes if np.isclose(box[2], .35))
+    np.testing.assert_allclose(low[:6], [0., -.5, .35, w+.3, .075, .075])
+    fibres = m.merged()[stock.FIBRE][0].reshape(-1, 3)
+    for x in np.linspace(-w/2,w/2,n+1):
+        for y,z in [(-.5,.35),(0,h)]:
+            assert np.min(np.linalg.norm(fibres-(x,y,z), axis=1)) < .022
+
+
+@pytest.mark.parametrize("r,h,full", [(.78,.89,.93), (.74,.98,.73), (.59,.78,.55)])
+def test_surface_meets_inner_staves(r,h,full):
+    vat = made.vat(r,h,full)
+    pos,uv,_,normals = vat.merged()[stock.ASH]
+    assert np.all(normals[...,2] > 0)
+    assert np.isfinite(uv).all()
+    assert pos[...,2].max() < h
+    rim = np.linalg.norm(pos[...,:2],axis=-1).max()
+    assert .94*r < rim < 1.02*r
+
+
+def test_lighting_sections_keep_each_triangle_and_solid_once():
+    import vs_wall
+    from collections import Counter
+
+    def make():
+        return vs_wall.paving([(-2,-3),(2,-3),(2,3),(-2,3)], seed=3, gone=0.)
+
+    def signatures(m):
+        marks = Counter((mat, *(v.tobytes() for v in tri))
+                        for mat, data in m.merged().items() for tri in zip(*data))
+        marks.update(("hull", h.tobytes()) for h in m.hulls)
+        marks.update(("box", tuple(b)) for b in m.boxes)
+        return marks
+
+    sections = [signatures(finish.section(make, .73, far=s)) for s in (False, True)]
+    assert all(sections)
+    assert signatures(make()) == sections[0] + sections[1]

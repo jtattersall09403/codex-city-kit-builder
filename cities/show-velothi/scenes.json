@@ -557,6 +557,174 @@
     "Crates, sacks, chests and bedrolls of robbers and hired men",
     "Bronze armour, bonemold, ebony and elven blades"
    ]
+  },
+  {
+   "id": "netch-farm",
+   "title": "Crooked Causeway",
+   "peoples": [
+    "velothi"
+   ],
+   "review": true,
+   "line": "The Vandrels cure netch hides over flooded rice. Follow the hook of the old road to their locked barn.",
+   "centre": [
+    260.0,
+    260.0
+   ],
+   "radius": 38,
+   "rooms": [
+    "FarmHouse",
+    "CuringHouse",
+    "CalfShed",
+    "StoneBarn"
+   ],
+   "start": [
+    254.0,
+    234.0,
+    0.57,
+    0
+   ],
+   "hour": "dusk",
+   "props": "dun",
+   "names": {
+    "FarmHouse": "The Vandrels\u2019 farmhouse",
+    "CuringHouse": "The brine room",
+    "CalfShed": "The calf shed",
+    "StoneBarn": "The stone barn"
+   },
+   "views": [
+    {
+     "name": "the three skins",
+     "eye": [
+      253.13,
+      234.56,
+      2.28
+     ],
+     "look": [
+      256.0,
+      255.0,
+      2.85
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the washing place",
+     "eye": [
+      256.0,
+      239.26,
+      2.18
+     ],
+     "look": [
+      260.37,
+      242.53,
+      1.56
+     ],
+     "lens": 17,
+     "hour": "day"
+    },
+    {
+     "name": "around the hook",
+     "eye": [
+      269.8,
+      282.0,
+      2.18
+     ],
+     "look": [
+      272.0,
+      263.0,
+      2.4
+     ],
+     "lens": 22,
+     "hour": "day"
+    },
+    {
+     "name": "back across the rice",
+     "eye": [
+      273.74,
+      268.32,
+      2.18
+     ],
+     "look": [
+      250.0,
+      256.0,
+      3.06
+     ],
+     "lens": 22
+    },
+    {
+     "name": "breakfast",
+     "room": "FarmHouse",
+     "eye": [
+      1.07,
+      -3.95,
+      1.72
+     ],
+     "look": [
+      -0.07,
+      2.2,
+      1.36
+     ],
+     "lens": 15
+    },
+    {
+     "name": "from the causeway",
+     "room": "CuringHouse",
+     "eye": [
+      0.07,
+      -4.31,
+      1.75
+     ],
+     "look": [
+      0.0,
+      2.14,
+      1.44
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the night watch",
+     "room": "CalfShed",
+     "eye": [
+      0.56,
+      -5.14,
+      1.67
+     ],
+     "look": [
+      -0.12,
+      0.95,
+      2.12
+     ],
+     "lens": 17
+    },
+    {
+     "name": "a season between harvests",
+     "room": "StoneBarn",
+     "eye": [
+      0.36,
+      -2.02,
+      1.66
+     ],
+     "look": [
+      0.0,
+      2.55,
+      1.87
+     ],
+     "lens": 15
+    }
+   ],
+   "stands_for": [
+    "farm-m1-m64"
+   ],
+   "covers": [
+    "Black paving in slabs: court, street, causeway, kerb",
+    "Low-pitched slab roof, whole and holed",
+    "Square stone barn or farmhouse",
+    "Dome of netch hide sewn over hoops, three sizes, lit through",
+    "Round room under a dome",
+    "Hanging lamp of bronze and red glass; star lamp; bracket lamp; post lamp",
+    "Dunmer beds, tables, chairs, shelves",
+    "Hides on racks, vats of jelly, netch leather",
+    "Farm things: saltrice, baskets, tools"
+   ]
   }
  ]
 }

@@ -171,3 +171,19 @@ def _colonies(m, p, z, rng):
         colour[:, 0] = col
         fan = np.array([(0, k, k % 7+1) for k in range(1, 8)])
         m.tris(ASH, q[valid][:, fan], xy[valid][:, fan]/2.5, colour[valid][:, fan])
+
+
+def section(make, along, *, far, axis=1):
+    """Sort whole triangles and collision blocks into adjacent lighting sections.
+
+    Call twice at the same origin, once for each side. A deterministic maker
+    keeps the same triangulation, UVs and normals along the irregular joint.
+    """
+    m, result = make(), Mesh()
+    for material, data in m.merged().items():
+        mask = (data[0][...,axis].mean(1) >= along) == far
+        if mask.any():
+            result.parts[material] = [tuple(x[mask] for x in data)]
+    result.boxes = [b for b in m.boxes if (b[axis] >= along) == far]
+    result.hulls = [p for p in m.hulls if (np.mean(p[:,axis]) >= along) == far]
+    return result

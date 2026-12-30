@@ -1,0 +1,201 @@
+"""A slab barn from within, and the sleeping stage over a calf pen.
+
+The plan leaves the middle of the barn free for the threshing. In the
+round shed the first step sits just off the left side of the porch.
+"""
+import math
+import numpy as np
+
+import vs_tower as T
+import vs_wall as W
+from vs_stock import (BRZ, DARK, FLOOR, HIDE, METAL, ROPE, TRIM, WALL, WOOD,
+                      Face, Mesh, Polygon, craft, damp, egg, faced, parts)
+from lite import cover, rooms, works
+
+LEVEL = 2.4
+
+
+def _beam(m, a, b, w=.17, h=.19, seed=0):
+    craft.member(m, a, b, w, h, DARK, f"beam{seed%2}", arris=.012, seed=seed)
+
+
+def barn_room(w=8., d=8., h=4.2, rise=1.5, seed=1):
+    """The matching inside of hide.barn. The door sits at y=-d/2."""
+    a, b = w/2-.42, d/2-.42
+    corners = np.array([(a, -b), (-a, -b), (-a, b), (a, b)])
+    m = W.paving(corners[::-1], seed=seed, gone=0, kerb=False, cell=1.2)
+    for i, p in enumerate(corners):
+        q = corners[(i+1)%4]
+        f = Face((*p, 0), (*q, 0), (*p, h), (*q, h))
+        holes = []
+        if not i:
+            o = egg(a, 0, *T.DOOR)
+            holes.append(o)
+            parts.opening(m, f, o, .47, WALL, backmat=METAL, rect=lambda uv: uv*.02+.3)
+            m.parts[METAL][-1] = tuple(v*.1 if k == 2 else v for k,v in enumerate(m.parts[METAL][-1]))
+            T.surround(m, f, o, .24, .08, "rib")
+            m.quad(FLOOR, (-.83,-b-.5,0), (.83,-b-.5,0), (.83,-b,0), (-.83,-b,0))
+            m.solid((0,-b-.25,-.15),(1.66,.5,.30))
+            m.solid((0,-b-.58,1.4),(1.7,.25,2.8))
+            for side in (-1, 1):
+                m.solid((side*(a+.8)/2,-b-.2,h/2),(a-.8,.4,h))
+        else:
+            # The same three cuts as the outside. The splayed cheeks catch
+            # the light from the strip of hide stretched across the opening.
+            for j in (-1, 0, 1):
+                s = f.L/2+j*(f.L+.84)*.3
+                corners2 = np.array([[-1,-1],[1,-1],[1,1],[-1,1]])
+                base = np.array([s, h-.65])
+                o = base+corners2*[.32,.46]
+                holes.append(o)
+                outside = base+corners2*[.16,.35]
+                A = f.at(*o.T)
+                B = f.at(*outside.T, -.36)
+                for k in range(4):
+                    m.quad(WALL,A[k-1],A[k],B[k],B[k-1],None,.91)
+                m.poly(HIDE,B, outside/3, .95)
+            m.solid(f.at(f.L/2,h/2,-.2),(f.L,.4,h),f.yaw())
+        faced(m, f, WALL, holes=holes, cuts=(.24,.78,1.3), tint=damp(0,1.4), turn=i*.26)
+        # Seat the timbers on high stone shoulders clear of rising damp.
+        x,y = p-np.sign(p)*.165
+        m.box(WALL, (x,y,-.03), (.37,.37,2.46), col=.81)
+        m.box(WALL, (x,y,2.43), (.445,.445,.15))
+        m.solid((x,y,1.29),(.4,.4,2.58))
+        _beam(m,(x,y,2.56),(x,y,h),.23,.23,i)
+        _beam(m,(*p,h-.06),(*q,h-.06),.24,.18,i)
+    # Hips meet at the same short ridge as the roof outside.
+    tip = b-.85*a
+    ridge = np.array([(0,-tip,h+rise),(0,tip,h+rise)])
+    _beam(m,*ridge,.23,.23)
+    for i,p in enumerate(corners):
+        q = corners[(i+1)%4]
+        e, f = (ridge[int(t[1]>0)] for t in (p,q))
+        poly = [( *p,h), (*q,h), f]
+        if not np.array_equal(e,f):
+            poly.append(e)
+        m.poly(FLOOR, poly, None, .85)
+        _beam(m,(*p,h-.04),e-[0,0,.06],.19,.24,i)
+    for j,y in enumerate((-b+.16, -b*.36, b*.36, b-.16)):
+        z = h-1.09
+        _beam(m,(-a-.03,y,z),(a+.03,y,z),.21,.27,j)
+        peak = h+rise*min(1,(b-abs(y))/(b-tip))-.09
+        _beam(m,(0,y,z),(0,y,peak),.17,.18,j)
+        for side in (-1,1):
+            x = side*(a-.16)
+            if j in (1,2):
+                _beam(m,(x,y,0),(x,y,h),.22,.22,j)
+                m.solid((x,y,h/2),(.22,.22,h))
+            _beam(m,(x,y,z-.78),(x-side*.78,y,z),.15,.16,j)
+            _beam(m,(side*a,y,h-.1),(0,y,peak),.18,.18,j)
+            _beam(m,(0,y,z+.24),(side*a*.43,y,h+(peak-h)*.57-.1),.10,.12,j)
+        for x in (-a+.35,0,a-.35):
+            craft.hoop(m,(x,y,z),(1,0,0),.21,.27,.12,BRZ,"strap")
+            for dz in (-.07,.07):
+                craft.pin(m,(x,y-.117,z+dz),(x,y+.117,z+dz),.016,BRZ,"bar")
+    return m
+
+
+def loft(seed=1):
+    """A timber stage, 5 by 3.1 m with a 1.28 m wide open flight up its left."""
+    z = LEVEL
+    m = Mesh()
+    lo, hi, front, back = -2.92, 2.08, -.24, 2.86
+    p = np.array([lo, front-3.25])
+    q = np.array([lo, front])
+    width = 1.28
+    shift = np.array([width,0])
+    flight = (p+shift, q+shift, 0., .25, 13, z/13, p, q, np.array([0.,1.]))
+    stair = rooms.Stair([], [flight], None, None, p, q, 0, z, width, [])
+    run = works.stairs(stair, WOOD, risers=False, rail=.79, seed=seed, thick=.067)
+    # Open treads stop at the actual board underside. Keep the same nosing
+    # as the visible boards, which project slightly beyond the riser line.
+    for box in run.boxes:
+        box[2] += (box[5]-.067)/2
+        box[5] = .067
+        box[1] -= .014
+        box[3] += .036
+    m.add(run)
+    # Match the two inclined strings and the handrail carried by the newels.
+    # A tread solid alone leaves the high arris of each string unsupported.
+    axis = np.array([0.,3.25,z])
+    slope = axis/np.linalg.norm(axis)
+    up = np.array([0.,-slope[2],slope[1]])
+    for off in (.020,width-.006):
+        base = np.array([lo+off,p[1],z/13*.45])
+        m.hull([base+length+up*v+[u,0,0] for length in (-slope*.02,axis)
+                for u in (-.021,.021) for v in (-.15,.15)])
+    m.hull([(lo+width-.03+dx,y,h+dz) for dx in (-.031,.031)
+            for y,h in ((p[1]-.02,z/26+.76),(front+.02,z+z/26+.76)) for dz in (-.04,.04)])
+    # Broad boards bear on cross members, with knee braces under the landing.
+    corners = [(lo,front),(hi,front),(hi,back),(lo,back)]
+    cover.boards_over(m,Polygon(corners),(1,0),z,WOOD,.215,.08,.97,(0,0),seed=seed)
+    m.solid(((lo+hi)/2,(front+back)/2,z-.04),(hi-lo,back-front,.08))
+    for x in np.linspace(lo+.1,hi-.1,5):
+        _beam(m,(x,front,z-.19),(x,back,z-.19),.17,.22)
+    for y in (front+.1,back-.1):
+        _beam(m,(lo-.03,y,z-.16),(hi+.03,y,z-.16),.19,.17)
+        for side,x in ((1,lo+.1),(-1,hi-.1)):
+            _beam(m,(x,y,-.1),(x,y,z+.9),.18,.18)
+            m.solid((x,y,(z+.9)/2),(.18,.18,z+.9))
+            _beam(m,(x,y,z-.8),(x+side*.64,y,z-.19),.135,.14)
+            for off in (-.36,.71):
+                craft.lashing(m,(x,y,z+off),(0,0,1),.18,.18,3,.018,ROPE)
+    for start,end in [((lo+.1,front+.1),(lo+.1,back-.1)),
+                      ((hi-.1,front+.1),(hi-.1,back-.1)),
+                      ((lo+.1,back-.1),(hi-.1,back-.1)),
+                      ((lo+width,front+.1),(hi-.1,front+.1))]:
+        for t in (.42,.76):
+            _beam(m,(*start,z+t),(*end,z+t),.06,.072)
+        a,b = np.array(start),np.array(end)
+        for c in np.linspace(a,b,round(math.dist(a,b)/1.18)+1)[1:-1]:
+            _beam(m,(*c,z-.03),(*c,z+.84),.085,.085)
+            craft.lashing(m,(*c,z+.68),(0,0,1),.085,.085,2,.012,ROPE)
+        m.solid((*((a+b)/2),z+.398),(*(abs(a-b)+.06),.796))
+    return m
+
+
+def calf_pen(length=3.8, width=1.92):
+    """Timber folds, tied over to keep a floating calf down. Gate faces -y.
+    The held reed fences have no head hoops, gate straps or integral manger.
+    """
+    m = Mesh()
+    half = width/2
+    for y in np.linspace(0.,length,round(length/1.35)+1):
+        for x in (-half, half):
+            _beam(m,(x,y,-.04),(x,y,1.08),.109,.109)
+            craft.lashing(m,(x,y,.89),(0,0,1),.116,.116,2,.016,ROPE)
+        arch = [(half*math.cos(t),y,1.+.55*math.sin(t)) for t in np.linspace(0,math.pi,11)]
+        craft.bent(m,arch,.08,.078,DARK,"beam0",up=(1,0,0),arris=.009)
+    for x in (-half,half):
+        for z in (.27,.6,.96):
+            _beam(m,(x,-.06,z),(x,length+.06,z),.072,.091)
+        m.solid((x,length/2,.52),(.13,length,1.04))
+    for z in (.27,.6,.96):
+        _beam(m,(-half,length,z),(half,length,z),.072,.091)
+    for y in (0.,length):
+        m.solid((0,y,.52),(width,.14,1.04))
+    # A latched gate below the first bow.
+    for j,x in enumerate(np.linspace(-half+.15,half-.15,9)):
+        craft.member(m,(x,0,.14),(x,0,.98+.035*math.cos(x*6)),(width-.12)/9-.006,.058,
+                     WOOD,f"board{j%4}",up=(0,1,0),arris=.007)
+    for z in (.29,.82):
+        craft.member(m,(-half,-.05,z),(half-.09,-.05,z),.047,.09,BRZ,"strap",arris=.005)
+        for x in (-.73,-.30,.30,.73):
+            craft.pin(m,(x,-.075,z),(x,.03,z),.014,BRZ,"bar")
+    return m
+
+
+def manger():
+    """Low salt trough, pegged at each end. Length along y."""
+    m = Mesh()
+    for y in (-.55,.55):
+        _beam(m,(-.32,y,.11),(.32,y,.11),.13,.22)
+        m.solid((0,y,.11),(.64,.13,.22))
+    for x in (-.115,.115):
+        craft.member(m,(x,-.77,.24),(x,.77,.24),.23,.055,WOOD,"board1",arris=.007)
+    for x in (-.24,.24):
+        craft.member(m,(x,-.78,.35),(x,.78,.35),.06,.265,DARK,"beam1")
+    for y in (-.74,.74):
+        craft.member(m,(-.21,y,.365),(.21,y,.365),.06,.22,WOOD,"board0")
+    m.solid((0,0,.235),(.54,1.56,.47))
+    return m

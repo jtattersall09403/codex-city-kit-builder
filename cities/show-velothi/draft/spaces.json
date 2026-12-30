@@ -227,6 +227,82 @@
     }
    ],
    "for": "fresh fruit and the old lamp above the ash"
+  },
+  {
+   "id": "RiceBank",
+   "name": "The washing place",
+   "use": "yard",
+   "holder": "the Vandrels",
+   "ground": 39.9,
+   "outline": [
+    [
+     17895.5,
+     16669.8
+    ],
+    [
+     18330.2,
+     16669.8
+    ],
+    [
+     18330.2,
+     17084.2
+    ],
+    [
+     17895.5,
+     17084.2
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      17907.4,
+      16851.8,
+      39.9
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       17907.4,
+       16851.8,
+       39.9
+      ],
+      [
+       18112.8,
+       16877.0,
+       39.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      17907.4,
+      16851.8,
+      154.9
+     ],
+     "target": [
+      18112.8,
+      16877.0,
+      39.9
+     ]
+    }
+   ],
+   "for": "a place to scrape the hide and salt it by the ditch"
   }
  ]
 }

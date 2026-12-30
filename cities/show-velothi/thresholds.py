@@ -2,6 +2,8 @@
 import sys
 import numpy as np
 import place
+from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
 
 
 def check(space, models):
@@ -41,8 +43,24 @@ def check(space, models):
         print(d["slot"], "clear")
 
 
+def farm_foundations(site, road):
+    """No continuous walkable road through a locked building."""
+    import farm
+    top = road.merged()[place.S.FLOOR][0]
+    paving = unary_union([Polygon(tri[:,:2]) for tri in top if tri[:,2].min() > farm.z-.05])
+    for slot, name, x, y, _, radius, _, _ in farm.houses:
+        if paving.distance(Point(x,y)) < radius-.2:
+            raise ValueError(f"Slabs run under {name}")
+    for door in site.doors:
+        if not paving.contains(Point(door["arrival"][:2])):
+            raise ValueError(f"No road under {door['slot']}")
+
+
 if __name__ == "__main__":
     place.load(*sys.argv[1:])
     models = place.models()
     for s in place.SITES + place.ROOMS:
         check(s, models)
+    for s in place.SITES:
+        if s.id == "netch-farm":
+            farm_foundations(s, models["Crook"])

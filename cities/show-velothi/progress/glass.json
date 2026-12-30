@@ -1290,5 +1290,62 @@
   "shadow": false,
   "material": "VsLamp",
   "casts_light": false
+ },
+ {
+  "id": "velothi/d5f2d8b78ea629af/skin",
+  "kind": "glow",
+  "at": [
+   17136.0,
+   17220.0,
+   274.4
+  ],
+  "colour": [
+   1.0,
+   0.55,
+   0.19
+  ],
+  "reach": 4.85,
+  "strength": 0.9,
+  "shadow": false,
+  "material": "VsHide",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/6c98c5c8983e386d/skin",
+  "kind": "glow",
+  "at": [
+   18375.0,
+   17850.0,
+   260.4
+  ],
+  "colour": [
+   1.0,
+   0.55,
+   0.19
+  ],
+  "reach": 4.2,
+  "strength": 0.9,
+  "shadow": false,
+  "material": "VsHide",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ed5a891af3c10207/skin",
+  "kind": "glow",
+  "at": [
+   17087.0,
+   18606.0,
+   305.9
+  ],
+  "colour": [
+   1.0,
+   0.55,
+   0.19
+  ],
+  "reach": 5.25,
+  "strength": 0.9,
+  "shadow": false,
+  "material": "VsHide",
+  "casts_light": false
  }
 ]

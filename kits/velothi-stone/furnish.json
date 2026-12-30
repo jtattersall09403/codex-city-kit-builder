@@ -421,7 +421,9 @@
           "why": "the archer’s hat, boots and carrying basket",
           "wide": 0.82,
           "wall": "hung",
-          "height": 1.55
+          "side": "s",
+          "height": 1.55,
+          "along": 0.5
         },
         "bed": {
           "id": "bed",
@@ -1340,7 +1342,9 @@
           ],
           "why": "baskets and buckets for the small bronze",
           "wide": 1.8,
-          "wall": "against"
+          "wall": "against",
+          "side": "s",
+          "along": 0.78
         },
         "f-pegs": {
           "id": "f-pegs",
@@ -1355,7 +1359,9 @@
           "why": "the carriers' coats and hats",
           "wide": 1.2,
           "wall": "hung",
-          "height": 1.6
+          "side": "s",
+          "height": 1.6,
+          "along": 0.95
         },
         "h-stackA": {
           "id": "h-stackA",
@@ -1777,7 +1783,9 @@
           "why": "coils of rein, a bucket and a basket, on the drivers' own pegs",
           "wide": 1.2,
           "wall": "hung",
-          "height": 1.75
+          "side": "e",
+          "height": 1.75,
+          "along": 0.36
         },
         "h-hung2": {
           "id": "h-hung2",
@@ -1793,7 +1801,9 @@
           "why": "a basket and the packers’ spare clothes",
           "wide": 1.6,
           "wall": "hung",
-          "height": 1.75
+          "side": "e",
+          "height": 1.75,
+          "along": 0.64
         },
         "mending": {
           "id": "mending",
@@ -5422,6 +5432,1841 @@
           "why": "the last of the plunder waits for a wrapping"
         }
       }
+    },
+    "RiceBank": {
+      "kind": "works",
+      "palette": {
+        "reed": "straw gold",
+        "hide": "amber",
+        "stone": "wet charcoal"
+      },
+      "leave_free": [
+        "room for a carrying pole from the brine to the road"
+      ],
+      "groups": {
+        "ditch": {
+          "habit": "Give the picker a stool beside the ditch. Leave the dropped hide on the bank within reach.",
+          "always": [
+            [
+              "picking",
+              "bench",
+              "skins"
+            ]
+          ],
+          "optional": [
+            [
+              "water"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "sorting": {
+          "habit": "Keep the blade on the sorting board with the binding. Separate the bark from the fresh jelly.",
+          "always": [
+            [
+              "table",
+              "knife"
+            ],
+            [
+              "barrel"
+            ]
+          ],
+          "optional": [
+            [
+              "basket"
+            ],
+            [
+              "salt"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        }
+      },
+      "things": {
+        "picking": {
+          "id": "picking",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "saltrice from the ditch",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "bench": {
+          "id": "bench",
+          "piece": "stool",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the farmer’s mother sits to work",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "water": {
+          "id": "water",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "ditch water",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "salt": {
+          "id": "salt",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "coarse salt",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "barrel": {
+          "id": "barrel",
+          "piece": "store barrel",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the first of the spring jelly",
+          "size": [
+            0.693,
+            0.682,
+            0.985
+          ],
+          "extent": [
+            0.753,
+            0.742,
+            0.985
+          ]
+        },
+        "basket": {
+          "id": "basket",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "shredded bark",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "table": {
+          "id": "table",
+          "piece": "small table",
+          "role": "table",
+          "user": "the Vandrels",
+          "why": "the sorting board",
+          "size": [
+            0.927,
+            0.867,
+            0.853
+          ],
+          "extent": [
+            0.987,
+            0.927,
+            0.853
+          ]
+        },
+        "knife": {
+          "id": "knife",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:01397E",
+            "Skyrim.esm:0800E4",
+            "King of the Murkmire.esp:005C43",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "a knife, a binding and a midday meal",
+          "on": "table"
+        },
+        "skins": {
+          "id": "skins",
+          "role": "held",
+          "items": [
+            "Dragonborn.esm:01CD7C"
+          ],
+          "why": "the dropped hide waiting to be bundled"
+        }
+      }
+    },
+    "FarmHouse": {
+      "kind": "home",
+      "palette": {
+        "weave": "russet",
+        "hide": "honey gold",
+        "enamel": "garnet",
+        "wood": "dark brown"
+      },
+      "leave_free": [
+        "bring water from the fields past the pot to the beds on either side"
+      ],
+      "groups": {
+        "hearth": {
+          "habit": "Set the iron pot over its own low cooking fire under the smoke vent. Leave room for the cook.",
+          "always": [
+            [
+              "pot",
+              "kindling"
+            ]
+          ],
+          "optional": [
+            [
+              "red"
+            ],
+            [
+              "rush"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "breakfast": {
+          "habit": "Set four places, including one for the son who sleeps above the calves. Keep rice by the pot.",
+          "always": [
+            [
+              "meal",
+              "breakfast",
+              "her-seat",
+              "his-seat",
+              "old-seat",
+              "loft-seat"
+            ],
+            [
+              "pantry",
+              "pantry-top"
+            ]
+          ],
+          "optional": [
+            [
+              "eggs"
+            ],
+            [
+              "catch"
+            ],
+            [
+              "seed"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "family": {
+          "habit": "Follow the curve of the dry wall with three beds. Put the mother’s remedies beside her pillow.",
+          "always": [
+            [
+              "farmer",
+              "wife",
+              "mother"
+            ],
+            [
+              "remedy",
+              "remedy-top"
+            ]
+          ],
+          "optional": [
+            [
+              "drink",
+              "drink-top"
+            ],
+            [
+              "mat"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "weaving": {
+          "habit": "Keep the wearer’s collar on the sewing table. Set the loom across the fire from breakfast.",
+          "always": [
+            [
+              "sew",
+              "mending",
+              "sew-seat"
+            ],
+            [
+              "loom",
+              "wool"
+            ]
+          ],
+          "optional": [
+            [
+              "dyes"
+            ],
+            [
+              "oil"
+            ],
+            [
+              "fibre"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "shrine": {
+          "habit": "Put flowers and a garnet beside the first farmer’s bowl. Keep spare wicks under a lid.",
+          "always": [
+            [
+              "shrine",
+              "garnet"
+            ]
+          ],
+          "optional": [
+            [
+              "wick"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "pot": {
+          "id": "pot",
+          "piece": "iron cooking pot",
+          "role": "station",
+          "user": "his Argonian wife",
+          "why": "a pot of saltrice for the family",
+          "size": [
+            0.545,
+            0.521,
+            0.74
+          ],
+          "on": "light-hearth",
+          "extent": [
+            1.46,
+            1.46,
+            0.59
+          ]
+        },
+        "farmer": {
+          "id": "farmer",
+          "piece": "narrow bed",
+          "role": "bed",
+          "user": "the Dunmer farmer",
+          "must": true,
+          "why": "the dry end of the dome, away from the wet boots",
+          "size": [
+            0.852,
+            2.003,
+            0.826
+          ],
+          "extent": [
+            0.912,
+            2.063,
+            0.826
+          ]
+        },
+        "wife": {
+          "id": "wife",
+          "piece": "narrow bed",
+          "role": "bed",
+          "user": "his Argonian wife",
+          "must": true,
+          "why": "the dry end of the dome, away from the wet boots",
+          "size": [
+            0.852,
+            2.003,
+            0.826
+          ],
+          "extent": [
+            0.912,
+            2.063,
+            0.826
+          ]
+        },
+        "mother": {
+          "id": "mother",
+          "piece": "narrow bed",
+          "role": "bed",
+          "user": "the farmer’s mother",
+          "must": true,
+          "why": "the dry end of the dome, away from the wet boots",
+          "size": [
+            0.852,
+            2.003,
+            0.826
+          ],
+          "extent": [
+            0.912,
+            2.063,
+            0.826
+          ]
+        },
+        "drink": {
+          "id": "drink",
+          "piece": "saxhleel small table",
+          "role": "table",
+          "user": "the Vandrels",
+          "why": "a low table between beds",
+          "size": [
+            0.534,
+            0.534,
+            0.505
+          ],
+          "extent": [
+            0.594,
+            0.594,
+            0.505
+          ]
+        },
+        "drink-top": {
+          "id": "drink-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0F2012"
+          ],
+          "why": "within reach from either pillow",
+          "on": "drink"
+        },
+        "remedy": {
+          "id": "remedy",
+          "piece": "saxhleel small table",
+          "role": "table",
+          "user": "the Vandrels",
+          "why": "a low table between beds",
+          "size": [
+            0.534,
+            0.534,
+            0.505
+          ],
+          "extent": [
+            0.594,
+            0.594,
+            0.505
+          ]
+        },
+        "remedy-top": {
+          "id": "remedy-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0A91A4",
+            "Skyrim.esm:034D2C",
+            "Skyrim.esm:0F2012"
+          ],
+          "why": "within reach from either pillow",
+          "on": "remedy"
+        },
+        "mat": {
+          "id": "mat",
+          "piece": "rush rug",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "a dry step out of bed",
+          "size": [
+            1.97,
+            1.011,
+            0.014
+          ],
+          "extent": [
+            2.03,
+            1.071,
+            0.014
+          ]
+        },
+        "red": {
+          "id": "red",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "the red rug saved from the first house",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "rush": {
+          "id": "rush",
+          "piece": "rush rug",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "take the mud off boots at the door",
+          "size": [
+            1.97,
+            1.011,
+            0.014
+          ],
+          "extent": [
+            2.03,
+            1.071,
+            0.014
+          ]
+        },
+        "meal": {
+          "id": "meal",
+          "piece": "dunmer square table",
+          "role": "table",
+          "user": "the Vandrels",
+          "why": "the four eat here before work",
+          "size": [
+            1.343,
+            1.311,
+            0.889
+          ],
+          "extent": [
+            1.403,
+            1.371,
+            0.889
+          ]
+        },
+        "her-seat": {
+          "id": "her-seat",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "his Argonian wife",
+          "why": "a place for his Argonian wife",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "at": "meal",
+          "side": "front"
+        },
+        "his-seat": {
+          "id": "his-seat",
+          "piece": "stool",
+          "role": "seat",
+          "user": "the Dunmer farmer",
+          "why": "a place for the Dunmer farmer",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "at": "meal",
+          "side": "right"
+        },
+        "old-seat": {
+          "id": "old-seat",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "the farmer’s mother",
+          "why": "a place for the farmer’s mother",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "at": "meal",
+          "side": "left"
+        },
+        "loft-seat": {
+          "id": "loft-seat",
+          "piece": "stool",
+          "role": "seat",
+          "user": "Saveri",
+          "why": "a place for Saveri",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "at": "meal",
+          "side": "back"
+        },
+        "breakfast": {
+          "id": "breakfast",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:1E4816",
+            "Journey to Baan Malur.esp:1E4816",
+            "Journey to Baan Malur.esp:19D459",
+            "HearthFires.esm:003534",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:005C43",
+            "Skyrim.esm:0B9BCC"
+          ],
+          "why": "saltrice porridge and sliced yam for four with a jug of milk",
+          "on": "meal"
+        },
+        "pantry": {
+          "id": "pantry",
+          "piece": "dunmer short shelf",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "bowls on the low shelf for family meals",
+          "size": [
+            1.444,
+            0.833,
+            0.923
+          ],
+          "extent": [
+            1.504,
+            0.893,
+            0.923
+          ]
+        },
+        "pantry-top": {
+          "id": "pantry-top",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:0B9BD2",
+            "King of the Murkmire.esp:005C43",
+            "_ResourcePack.esl:000118",
+            "Skyrim.esm:0319E5"
+          ],
+          "why": "salt, crockery and the last of the flatbread",
+          "on": "pantry"
+        },
+        "sew": {
+          "id": "sew",
+          "piece": "work table",
+          "role": "table",
+          "user": "his Argonian wife",
+          "why": "fitting armoured collars to the leather",
+          "size": [
+            1.405,
+            0.867,
+            0.853
+          ],
+          "extent": [
+            1.465,
+            0.927,
+            0.853
+          ]
+        },
+        "mending": {
+          "id": "mending",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0800E4",
+            "King of the Murkmire.esp:080CB0",
+            "Skyrim.esm:0AEBF7",
+            "Skyrim.esm:0DB5D2",
+            "Dwarfsphere.esp:501865"
+          ],
+          "why": "a leather patch and resin to mend a collar",
+          "on": "sew"
+        },
+        "sew-seat": {
+          "id": "sew-seat",
+          "piece": "woven chair",
+          "role": "seat",
+          "user": "his Argonian wife",
+          "why": "the weaver’s place",
+          "size": [
+            0.617,
+            0.586,
+            1.002
+          ],
+          "at": "sew",
+          "side": "front"
+        },
+        "loom": {
+          "id": "loom",
+          "piece": "loom",
+          "role": "store",
+          "user": "his Argonian wife",
+          "why": "weaving the cloth between the plates",
+          "size": [
+            1.605,
+            0.735,
+            2.114
+          ],
+          "extent": [
+            1.665,
+            0.795,
+            2.114
+          ]
+        },
+        "shrine": {
+          "id": "shrine",
+          "piece": "dunmer short shelf",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the family’s little altar",
+          "size": [
+            1.444,
+            0.833,
+            0.923
+          ],
+          "extent": [
+            1.504,
+            0.893,
+            0.923
+          ]
+        },
+        "garnet": {
+          "id": "garnet",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:068521",
+            "Skyrim.esm:077E1D",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:077E1E"
+          ],
+          "why": "a garnet, flowers and a daily bowl for the first Vandrel",
+          "on": "shrine"
+        },
+        "kindling": {
+          "id": "kindling",
+          "piece": "short firewood",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "dry wood for the rice pot",
+          "size": [
+            0.62,
+            0.382,
+            0.269
+          ],
+          "extent": [
+            0.68,
+            0.442,
+            0.269
+          ]
+        },
+        "catch": {
+          "id": "catch",
+          "piece": "deep basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "this morning’s catch",
+          "size": [
+            0.465,
+            0.467,
+            0.535
+          ],
+          "extent": [
+            0.525,
+            0.527,
+            0.535
+          ]
+        },
+        "eggs": {
+          "id": "eggs",
+          "piece": "lidded basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "eggs kept under a lid",
+          "size": [
+            0.41,
+            0.466,
+            0.535
+          ],
+          "extent": [
+            0.47,
+            0.526,
+            0.535
+          ]
+        },
+        "fibre": {
+          "id": "fibre",
+          "piece": "wicker basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "cut rushes to mend the mats",
+          "size": [
+            0.884,
+            0.793,
+            1.013
+          ],
+          "extent": [
+            0.944,
+            0.853,
+            1.013
+          ]
+        },
+        "wool": {
+          "id": "wool",
+          "piece": "deep basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "thread for the loom",
+          "size": [
+            0.465,
+            0.467,
+            0.535
+          ],
+          "extent": [
+            0.525,
+            0.527,
+            0.535
+          ]
+        },
+        "dyes": {
+          "id": "dyes",
+          "piece": "stack of jars",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "red and yellow dyes",
+          "size": [
+            0.948,
+            0.316,
+            0.757
+          ],
+          "extent": [
+            1.008,
+            0.376,
+            0.757
+          ]
+        },
+        "oil": {
+          "id": "oil",
+          "piece": "murk jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "oil for the loom",
+          "size": [
+            0.292,
+            0.292,
+            0.369
+          ],
+          "extent": [
+            0.352,
+            0.352,
+            0.369
+          ]
+        },
+        "wick": {
+          "id": "wick",
+          "piece": "small lidded basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "wicks in a covered basket",
+          "size": [
+            0.304,
+            0.292,
+            0.307
+          ],
+          "extent": [
+            0.364,
+            0.352,
+            0.307
+          ]
+        },
+        "seed": {
+          "id": "seed",
+          "piece": "small wide basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "seed for the lower field",
+          "size": [
+            0.302,
+            0.285,
+            0.161
+          ],
+          "extent": [
+            0.362,
+            0.345,
+            0.161
+          ]
+        }
+      }
+    },
+    "CuringHouse": {
+      "kind": "works",
+      "palette": {
+        "hide": "amber",
+        "jelly": "violet blue",
+        "metal": "dark bronze",
+        "salt": "chalk white"
+      },
+      "leave_free": [
+        "two hands on a wet skin between the vats and the frames"
+      ],
+      "groups": {
+        "brine": {
+          "habit": "Keep dry salt on the shelf above the vats. Leave a pail by the frames for dosing the brine.",
+          "always": [
+            [
+              "salt",
+              "pickling"
+            ],
+            [
+              "brine",
+              "pail"
+            ]
+          ],
+          "optional": [
+            [
+              "lime"
+            ],
+            [
+              "bark"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "scraping": {
+          "habit": "Spread the hide at the edge of the table. Keep a second pail at the blade end for rinsing.",
+          "always": [
+            [
+              "scrape",
+              "knife",
+              "rinse"
+            ]
+          ],
+          "optional": [
+            [
+              "offcuts"
+            ],
+            [
+              "straps"
+            ],
+            [
+              "wax"
+            ],
+            [
+              "sand"
+            ]
+          ],
+          "take": [
+            2,
+            4
+          ]
+        },
+        "medicine": {
+          "habit": "Keep samples and bottles together on the small table, apart from the scraps and rinse water.",
+          "always": [
+            [
+              "cure",
+              "samples"
+            ]
+          ],
+          "optional": [],
+          "take": [
+            0,
+            0
+          ]
+        }
+      },
+      "things": {
+        "salt": {
+          "id": "salt",
+          "piece": "low crockery shelf",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "dry salt above the wet floor",
+          "size": [
+            0.88,
+            0.343,
+            1.004
+          ],
+          "extent": [
+            0.94,
+            0.403,
+            1.004
+          ]
+        },
+        "pickling": {
+          "id": "pickling",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E5",
+            "Skyrim.esm:0B9BD2",
+            "Skyrim.esm:0F2012"
+          ],
+          "why": "a fresh bowl of coarse salt by the ladle",
+          "on": "salt"
+        },
+        "scrape": {
+          "id": "scrape",
+          "piece": "dunmer short table",
+          "role": "table",
+          "user": "the Vandrels",
+          "why": "an edge to soften the skins against",
+          "size": [
+            2.389,
+            1.628,
+            0.914
+          ],
+          "extent": [
+            2.449,
+            1.688,
+            0.914
+          ]
+        },
+        "knife": {
+          "id": "knife",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Dragonborn.esm:01CD7C",
+            "Skyrim.esm:104B40",
+            "Skyrim.esm:0800E4",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:0AEBF7",
+            "King of the Murkmire.esp:080CB0"
+          ],
+          "why": "a broad knife for scraping and a cured netch hide ready to cut",
+          "on": "scrape"
+        },
+        "cure": {
+          "id": "cure",
+          "piece": "small table",
+          "role": "table",
+          "user": "the farmer’s mother",
+          "why": "the mother’s mixing table",
+          "size": [
+            0.927,
+            0.867,
+            0.853
+          ],
+          "extent": [
+            0.987,
+            0.927,
+            0.853
+          ]
+        },
+        "samples": {
+          "id": "samples",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "the Vandrels",
+          "amount": "some",
+          "items": [
+            "Dragonborn.esm:01CD72",
+            "Dragonborn.esm:01CD72",
+            "Skyrim.esm:0F2012",
+            "Journey to Baan Malur.esp:0A91A4",
+            "Skyrim.esm:074A19"
+          ],
+          "why": "a dose of netch jelly and bottles for carrying it out to the fields",
+          "on": "cure"
+        },
+        "brine": {
+          "id": "brine",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the day’s brine in a sealed jar",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bark": {
+          "id": "bark",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "bark liquor to darken the leather",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "offcuts": {
+          "id": "offcuts",
+          "piece": "deep basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the little scraps fit an archer’s glove",
+          "size": [
+            0.465,
+            0.467,
+            0.535
+          ],
+          "extent": [
+            0.525,
+            0.527,
+            0.535
+          ]
+        },
+        "straps": {
+          "id": "straps",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "sorted straps",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "sand": {
+          "id": "sand",
+          "piece": "wide jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "grit to hone the long blade",
+          "size": [
+            0.49,
+            0.493,
+            0.626
+          ],
+          "extent": [
+            0.55,
+            0.553,
+            0.626
+          ]
+        },
+        "wax": {
+          "id": "wax",
+          "piece": "murk jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "wax to dress the cut edges",
+          "size": [
+            0.292,
+            0.292,
+            0.369
+          ],
+          "extent": [
+            0.352,
+            0.352,
+            0.369
+          ]
+        },
+        "lime": {
+          "id": "lime",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "lime to scour the staves",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "pail": {
+          "id": "pail",
+          "role": "held",
+          "items": [
+            "Skyrim.esm:0747FB"
+          ],
+          "why": "to measure brine for each frame"
+        },
+        "rinse": {
+          "id": "rinse",
+          "role": "held",
+          "items": [
+            "Skyrim.esm:0747FE"
+          ],
+          "why": "wash the blade before cutting a fresh skin"
+        }
+      }
+    },
+    "CalfShed": {
+      "kind": "works",
+      "palette": {
+        "wood": "oiled brown",
+        "glass": "ruby",
+        "rope": "flax gold"
+      },
+      "leave_free": [
+        "the way from the door to the feed gates"
+      ],
+      "groups": {
+        "watch": {
+          "habit": "Keep the bed and clothes above the pen with a clear route to the stair.",
+          "always": [
+            [
+              "bed",
+              "chest"
+            ]
+          ],
+          "optional": [
+            [
+              "basket"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "stores": {
+          "habit": "Tuck grain sacks against the far wall with an empty carrying basket beside each supply.",
+          "always": [
+            [
+              "grain-2",
+              "grain-3"
+            ]
+          ],
+          "optional": [
+            [
+              "grain-1"
+            ],
+            [
+              "grain-4"
+            ],
+            [
+              "grain-5",
+              "grain-6"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "feed": {
+          "habit": "Put a day’s feed close to each gate and leave the approach to the troughs clear.",
+          "always": [
+            [
+              "grain-0",
+              "grain-8",
+              "grain-9"
+            ],
+            [
+              "lick-goods",
+              "lick-west-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "grain-7"
+            ],
+            [
+              "grain-10"
+            ],
+            [
+              "grain-11"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        }
+      },
+      "things": {
+        "lick-goods": {
+          "id": "lick-goods",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19"
+          ],
+          "why": "salt for the calves",
+          "on": "lick",
+          "extent": [
+            0.38,
+            1.36,
+            0.44
+          ]
+        },
+        "lick-west-goods": {
+          "id": "lick-west-goods",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:074A19"
+          ],
+          "why": "salt for the calves",
+          "on": "lick-west",
+          "extent": [
+            0.38,
+            1.36,
+            0.44
+          ]
+        },
+        "bed": {
+          "id": "bed",
+          "piece": "dunmer bed",
+          "role": "bed",
+          "user": "Saveri",
+          "must": true,
+          "why": "Saveri keeps watch by night",
+          "size": [
+            1.684,
+            2.64,
+            1.502
+          ],
+          "extent": [
+            1.744,
+            2.7,
+            1.502
+          ],
+          "head": "right"
+        },
+        "chest": {
+          "id": "chest",
+          "piece": "dunmer box",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the clothes he keeps up out of reach",
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "basket": {
+          "id": "basket",
+          "piece": "small wide basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "spare twine",
+          "size": [
+            0.302,
+            0.285,
+            0.161
+          ],
+          "extent": [
+            0.362,
+            0.345,
+            0.161
+          ]
+        },
+        "grain-0": {
+          "id": "grain-0",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "grain-1": {
+          "id": "grain-1",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "grain-2": {
+          "id": "grain-2",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "grain-3": {
+          "id": "grain-3",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "grain-4": {
+          "id": "grain-4",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "grain-5": {
+          "id": "grain-5",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "grain-6": {
+          "id": "grain-6",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "grain-7": {
+          "id": "grain-7",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "grain-8": {
+          "id": "grain-8",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "grain-9": {
+          "id": "grain-9",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "grain-10": {
+          "id": "grain-10",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "grain-11": {
+          "id": "grain-11",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a day's feed and the baskets to carry it",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        }
+      }
+    },
+    "StoneBarn": {
+      "kind": "store",
+      "palette": {
+        "stone": "ash grey",
+        "wood": "smoke brown",
+        "rope": "straw yellow"
+      },
+      "leave_free": [
+        "room to turn a flail, all grain carried out, only the rails on the walls remain"
+      ],
+      "groups": {
+        "door": {
+          "habit": "Hang the broom and the door rope on opposite sides of the entrance. Keep the swept floor empty.",
+          "always": [
+            [
+              "rail-0",
+              "rail-1"
+            ]
+          ],
+          "optional": [
+            [
+              "rail-2"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "threshing": {
+          "habit": "Give the flail and fans opposite walls. Stow all ties high on rails.",
+          "always": [
+            [
+              "rail-4",
+              "rail-5"
+            ]
+          ],
+          "optional": [
+            [
+              "rail-3"
+            ],
+            [
+              "rail-6"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "haul": {
+          "habit": "Keep the long rope between the rake pegs on the wall opposite the door.",
+          "always": [
+            [
+              "rail-7",
+              "rail-8",
+              "rail-9"
+            ]
+          ],
+          "optional": [],
+          "take": [
+            0,
+            0
+          ]
+        }
+      },
+      "things": {
+        "rail-0": {
+          "id": "rail-0",
+          "piece": "broom, bucket and basket on a board",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "the broom goes back on its peg when the grain is out",
+          "size": [
+            0.7,
+            0.257,
+            1.383
+          ],
+          "wall": "hung",
+          "side": "s",
+          "height": 1.41,
+          "along": 0.21
+        },
+        "rail-1": {
+          "id": "rail-1",
+          "piece": "rope coils on a rail",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "a line to haul the doors shut",
+          "size": [
+            0.982,
+            0.121,
+            0.402
+          ],
+          "wall": "hung",
+          "side": "s",
+          "height": 1.71,
+          "along": 0.78
+        },
+        "rail-2": {
+          "id": "rail-2",
+          "piece": "short cloak pegs",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "the workers leave their wet cloaks here",
+          "size": [
+            0.5,
+            0.105,
+            0.1
+          ],
+          "wall": "hung",
+          "side": "w",
+          "height": 1.64,
+          "along": 0.19
+        },
+        "rail-3": {
+          "id": "rail-3",
+          "piece": "rope coils on a rail",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "ties for the hurdle",
+          "size": [
+            0.982,
+            0.121,
+            0.402
+          ],
+          "wall": "hung",
+          "side": "w",
+          "height": 1.82,
+          "along": 0.53
+        },
+        "rail-4": {
+          "id": "rail-4",
+          "piece": "short cloak pegs",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "to hang a flail on",
+          "size": [
+            0.5,
+            0.105,
+            0.1
+          ],
+          "wall": "hung",
+          "side": "w",
+          "height": 1.67,
+          "along": 0.82
+        },
+        "rail-5": {
+          "id": "rail-5",
+          "piece": "short cloak pegs",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "to hang the winnowing fans",
+          "size": [
+            0.5,
+            0.105,
+            0.1
+          ],
+          "wall": "hung",
+          "side": "e",
+          "height": 1.61,
+          "along": 0.49
+        },
+        "rail-6": {
+          "id": "rail-6",
+          "piece": "rope coils on a rail",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "lashings for the sacks",
+          "size": [
+            0.982,
+            0.121,
+            0.402
+          ],
+          "wall": "hung",
+          "side": "e",
+          "height": 1.84,
+          "along": 0.83
+        },
+        "rail-7": {
+          "id": "rail-7",
+          "piece": "short cloak pegs",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "to keep the long rakes clear of the floor",
+          "size": [
+            0.5,
+            0.105,
+            0.1
+          ],
+          "wall": "hung",
+          "side": "n",
+          "height": 1.67,
+          "along": 0.19
+        },
+        "rail-8": {
+          "id": "rail-8",
+          "piece": "rope coils on a rail",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "the long haul rope",
+          "size": [
+            0.982,
+            0.121,
+            0.402
+          ],
+          "wall": "hung",
+          "side": "n",
+          "height": 1.73,
+          "along": 0.5
+        },
+        "rail-9": {
+          "id": "rail-9",
+          "piece": "short cloak pegs",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "to keep the long rakes clear of the floor",
+          "size": [
+            0.5,
+            0.105,
+            0.1
+          ],
+          "wall": "hung",
+          "side": "n",
+          "height": 1.67,
+          "along": 0.83
+        }
+      }
     }
   },
   "items": {
@@ -5446,6 +7291,15 @@
         0.12,
         0.46,
         0.06
+      ]
+    },
+    "Dragonborn.esm:01CD72": {
+      "name": "netch jelly",
+      "kind": "ingredient",
+      "size": [
+        0.19,
+        0.19,
+        0.19
       ]
     },
     "Dragonborn.esm:01CD7C": {
@@ -5475,6 +7329,15 @@
         0.23
       ]
     },
+    "Dwarfsphere.esp:501865": {
+      "name": "dye",
+      "kind": "clutter",
+      "size": [
+        0.11,
+        0.11,
+        0.12
+      ]
+    },
     "HearthFires.esm:00300F": {
       "name": "nail",
       "kind": "clutter",
@@ -5491,6 +7354,15 @@
         0.67,
         0.4,
         0.14
+      ]
+    },
+    "HearthFires.esm:003534": {
+      "name": "milk",
+      "kind": "clutter",
+      "size": [
+        0.25,
+        0.25,
+        0.48
       ]
     },
     "HearthFires.esm:00C1DE": {
@@ -5554,6 +7426,15 @@
         0.11,
         0.1,
         0.05
+      ]
+    },
+    "Journey to Baan Malur.esp:0A91A4": {
+      "name": "mortar",
+      "kind": "clutter",
+      "size": [
+        0.21,
+        0.2,
+        0.16
       ]
     },
     "Journey to Baan Malur.esp:0DB1A6": {
@@ -5664,6 +7545,15 @@
         0.32,
         0.46,
         0.08
+      ]
+    },
+    "King of the Murkmire.esp:080CB0": {
+      "name": "resin",
+      "kind": "clutter",
+      "size": [
+        0.46,
+        0.47,
+        0.17
       ]
     },
     "King of the Murkmire.esp:0B7A9B": {
@@ -5792,6 +7682,15 @@
         0.17
       ]
     },
+    "Skyrim.esm:0319E5": {
+      "name": "ladle",
+      "kind": "clutter",
+      "size": [
+        0.46,
+        0.11,
+        0.16
+      ]
+    },
     "Skyrim.esm:033761": {
       "name": "certificate",
       "kind": "clutter",
@@ -5799,6 +7698,15 @@
         0.79,
         0.08,
         0.08
+      ]
+    },
+    "Skyrim.esm:034D2C": {
+      "name": "herb",
+      "kind": "clutter",
+      "size": [
+        0.6,
+        0.5,
+        0.81
       ]
     },
     "Skyrim.esm:03C9FE": {
@@ -5891,6 +7799,38 @@
         0.07
       ]
     },
+    "Skyrim.esm:068521": {
+      "name": "gem garnet flawless",
+      "kind": "gem",
+      "size": [
+        0.07,
+        0.11,
+        0.03
+      ]
+    },
+    "Skyrim.esm:0747FB": {
+      "name": "bucket",
+      "kind": "clutter",
+      "size": [
+        0.52,
+        0.53,
+        0.66
+      ]
+    },
+    "Skyrim.esm:0747FE": {
+      "name": "bucket",
+      "kind": "loose",
+      "lo": [
+        -0.26,
+        -0.3,
+        -0.0
+      ],
+      "hi": [
+        0.26,
+        0.3,
+        0.74
+      ]
+    },
     "Skyrim.esm:074A19": {
       "name": "salt",
       "kind": "clutter",
@@ -5898,6 +7838,24 @@
         0.19,
         0.18,
         0.08
+      ]
+    },
+    "Skyrim.esm:077E1D": {
+      "name": "mountain flower red",
+      "kind": "ingredient",
+      "size": [
+        0.1,
+        0.21,
+        0.09
+      ]
+    },
+    "Skyrim.esm:077E1E": {
+      "name": "mountain flower purple",
+      "kind": "ingredient",
+      "size": [
+        0.1,
+        0.21,
+        0.09
       ]
     },
     "Skyrim.esm:0800E4": {
@@ -5916,6 +7874,15 @@
         0.21,
         0.21,
         0.28
+      ]
+    },
+    "Skyrim.esm:0AEBF7": {
+      "name": "blade",
+      "kind": "clutter",
+      "size": [
+        0.31,
+        0.02,
+        0.02
       ]
     },
     "Skyrim.esm:0B9BCC": {
@@ -5975,6 +7942,24 @@
         0.32,
         0.51,
         0.1
+      ]
+    },
+    "Skyrim.esm:0F2012": {
+      "name": "bottle",
+      "kind": "clutter",
+      "size": [
+        0.25,
+        0.24,
+        0.36
+      ]
+    },
+    "Skyrim.esm:104B40": {
+      "name": "blade",
+      "kind": "clutter",
+      "size": [
+        0.04,
+        0.47,
+        0.03
       ]
     },
     "XanmeerResources.esp:000048": {

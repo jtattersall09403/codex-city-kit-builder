@@ -19,16 +19,16 @@ R = [
  ("Arch from a roof to a door, and the arch of a quay", "kar ove set_ ten", "make", "sea", "`tower.span`: any span and fall"),
  ("Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub", "kar kao ove ten vor and_ vir yin kha tse dra lun", "make", "silk sea street ash", "`wall.run` with a top line you draw or that breaks from a seed"),
  ("Gate in a free wall", "vir yin kha kao vor", "make", "street sea silk", "`wall.run` with a doorway"),
- ("Stepped dome on the ground: whole, split, sunk, broken", "kor dra kao kha", "make", "ash silk", "`dome.shell`, with a crack or a bite"),
- ("House of stone ribs with a shell roof: whole, ribs alone", "kha kao vor", "make", "silk", "`dome.ribs`"),
+ ("Stepped dome on the ground: whole, split, sunk, broken", "kor dra kao kha", "make", "ash silk", "`tomb.shell`, with a crack or a bite"),
+ ("House of stone ribs with a shell roof: whole, ribs alone", "kha kao vor", "make", "silk", "`tomb.ribs`"),
  ("Low black tomb: upright, leaning, open", "dra kao mar kar kor vor", "make", "ash sea", "`tomb.low`"),
  ("Tomb front cut in a face, lintel for a name", "mar dra kar tse kha", "make", "ash silk", "`tomb.front`; stands on any cliff of the rocks kits"),
  ("Black paving in slabs: court, street, causeway, kerb", "kar bal net kao kor ove ten vir kha tse vor set_", "make", "street sea farm silk ash", "`wall.paving` over any outline, with stones missing"),
  ("Outdoor stair and stepped block", "bal ove ten tse yin mar vir set_", "make", "street sea silk", "`wall.stair`, `wall.stepped`"),
  ("Rubble and fallen blocks", "kao vor kha and_ vir kor ove kar mar tse", "make", "street silk sea ash", "`wall.fall`"),
  ("Chimney in black stone, any height", "yin lun and_ bal", "make", "street", "`tower.chimney`"),
- ("Low-pitched slab roof, whole and holed", "yin lun kao tse net", "make", "farm", "`tower.barn` roof"),
- ("Square stone barn or farmhouse", "net lun yin", "make", "farm", "`tower.barn`"),
+ ("Low-pitched slab roof, whole and holed", "yin lun kao tse net", "make", "farm", "`hide.barn` roof"),
+ ("Square stone barn or farmhouse", "net lun yin", "make", "farm", "`hide.barn`"),
  ("Dome of netch hide sewn over hoops, three sizes, lit through", "net", "make", "farm", "Thorn's Dunmer have no light house in their kit; a farm and a camp both use it"),
  ("Round pit with a ramp down its side", "vir kao kha vor", "make", "silk", "`wall.pit`"),
  ("Still plank bridge and gangplank", "bal mar kor set_ ove", "make", "street", "`made.planks`"),
@@ -87,9 +87,10 @@ def count():
 
 
 def main():
-    n, k = count()
+    _, k = count()
     path = Path(__file__).with_name("scenes.json")
     scenes = json.loads(path.read_text())["scenes"] if path.exists() else []
+    by_id = {scene["id"]: scene["covers"] for scene in scenes}
     shown = {part for scene in scenes for part in scene.get("covers", [])}
     kinds = [r[0] for r in R if len(r)>1 and r[3] and r[0] in shown]
     label = "One scene lists" if len(scenes) == 1 else f"{len(scenes)} scenes list"
@@ -103,8 +104,9 @@ def main():
             L.append(f"| **{r[0].strip('*')}** | | | | | |")
             continue
         q = r[1].split()
-        L.append(f"| {r[0]} | {len(q)} | {', '.join(P[i] for i in q)} | {r[2]} | {', '.join(S[i] for i in r[3].split()) or 'none'} | {r[4]} |")
-    L += ["", f"**Coverage, as planned: the five scenes would show {n} of the {k} parts that are this kit's to make or to choose, {round(100*n/k)} in 100.** What another kit owns and what is left for one place is not counted. {progress}", "",
+        names = [S[i] for i in r[3].split() if r[0] in by_id.get(S[i].lower().replace(" ", "-"), [])]
+        L.append(f"| {r[0]} | {len(q)} | {', '.join(P[i] for i in q)} | {r[2]} | {', '.join(names) or 'none'} | {r[4]} |")
+    L += ["", f"**{progress}** The count covers what the kit makes or chooses. It excludes work assigned to another kit or to a single place.", "",
           *(["Still to show", "", *["- "+t for t in todo], ""] if todo else []),
           "## Rooms and spaces", "", "| Kind | Places | Who uses it | What makes it |", "| --- | --- | --- | --- |"]
     L += [f"| {a} | {', '.join(P[i] for i in b.split())} | {c} | {d} |" for a, b, c, d in SPACES]
@@ -112,7 +114,7 @@ def main():
           "- Kornakim's railed beam and fire basket at the tip of its hooked tower: `made.planks`, `made.bowl` and the hooked head are the parts.", "- Tselan's houses of pale stone (the xanmeer kit) and its quay crane (the library's `hoist`).",
           "- Ovezza's log raft and hulls (the wreck timber kit)."]
     (ROOT/"docs/identities/velothi/requirements.md").write_text("\n".join(L)+"\n")
-    print(n, "of", k)
+    print(len(kinds), "of", k)
 
 
 if __name__ == "__main__":

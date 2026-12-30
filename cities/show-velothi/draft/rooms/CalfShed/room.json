@@ -1,0 +1,618 @@
+{
+ "shell": "CalfShed",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/CalfShed",
+ "title": "The calf shed",
+ "turn": 0,
+ "about": "Saveri sleeps above the young netch",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.37400000000000005,
+   0.319,
+   0.25300000000000006
+  ],
+  "down": [
+   0.272,
+   0.23199999999999998,
+   0.18400000000000002
+  ],
+  "sides": [
+   0.34,
+   0.29,
+   0.23
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "Saveri",
+  "before": "the farmer and his wife",
+  "use": "works",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "bed",
+    "what": "the bed over the pen",
+    "new": false,
+    "at": [
+     "bed"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "Saveri"
+ ],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -4.61,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/calf/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/calf",
+   "position": [
+    0.0,
+    -6.16,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -4.61,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the paddock"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.0,
+   -6.0,
+   0.0
+  ],
+  "hi": [
+   5.0,
+   5.0,
+   6.2
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.0,
+    -6.0,
+    0.0
+   ],
+   "hi": [
+    5.0,
+    5.0,
+    6.2
+   ],
+   "floor": 110.0,
+   "headroom": 3.0
+  },
+  {
+   "zone": "loft",
+   "lo": [
+    -2.92,
+    -0.24,
+    2.4
+   ],
+   "hi": [
+    2.08,
+    2.86,
+    5.1
+   ],
+   "floor": 15.5,
+   "headroom": 2.7
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "lick",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    1.89,
+    -1.21,
+    0.268,
+    0.0
+   ],
+   "extent": [
+    0.38,
+    1.36,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "id": "lick-west",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -1.16,
+    1.37,
+    0.268,
+    0.0
+   ],
+   "extent": [
+    0.38,
+    1.36,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    -0.33,
+    0.84,
+    2.4,
+    1.5708
+   ],
+   "extent": [
+    1.744,
+    2.7,
+    1.502
+   ],
+   "built": false
+  },
+  {
+   "id": "chest.spot",
+   "role": "store",
+   "position": [
+    1.42,
+    2.16,
+    2.4,
+    1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "basket.spot",
+   "role": "store",
+   "position": [
+    1.52,
+    0.54,
+    2.4,
+    0.0
+   ],
+   "extent": [
+    0.362,
+    0.345,
+    0.161
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-0.spot",
+   "role": "store",
+   "position": [
+    -3.5,
+    -1.36,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-1.spot",
+   "role": "store",
+   "position": [
+    -2.14,
+    3.48,
+    0.0,
+    0.39
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-2.spot",
+   "role": "store",
+   "position": [
+    -1.51,
+    3.47,
+    0.0,
+    0.78
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-3.spot",
+   "role": "store",
+   "position": [
+    -1.0,
+    3.95,
+    0.0,
+    1.17
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-4.spot",
+   "role": "store",
+   "position": [
+    0.84,
+    3.92,
+    0.0,
+    1.56
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-5.spot",
+   "role": "store",
+   "position": [
+    1.5,
+    3.68,
+    0.0,
+    1.95
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-6.spot",
+   "role": "store",
+   "position": [
+    2.27,
+    3.21,
+    0.0,
+    2.34
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-7.spot",
+   "role": "store",
+   "position": [
+    2.78,
+    -2.66,
+    0.0,
+    2.73
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-8.spot",
+   "role": "store",
+   "position": [
+    2.21,
+    -3.04,
+    0.0,
+    3.12
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-9.spot",
+   "role": "store",
+   "position": [
+    1.61,
+    -3.52,
+    0.0,
+    -2.7732
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-10.spot",
+   "role": "store",
+   "position": [
+    0.86,
+    -3.99,
+    0.0,
+    -2.3832
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "grain-11.spot",
+   "role": "store",
+   "position": [
+    3.32,
+    -2.43,
+    0.0,
+    -1.9932
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "watch",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.0,
+    4.78
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "pens",
+   "kind": "lantern",
+   "at": [
+    1.64,
+    -0.14,
+    1.66
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage8",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "morning",
+   "kind": "daylight",
+   "at": [
+    -1.53,
+    -2.6,
+    4.7
+   ],
+   "reach": 6.1,
+   "strength": 2.4,
+   "colour": [
+    1.0,
+    0.79,
+    0.54
+   ],
+   "shadow": false
+  },
+  {
+   "id": "gate",
+   "kind": "daylight",
+   "at": [
+    -3.48,
+    -2.0,
+    2.17
+   ],
+   "reach": 4.15,
+   "strength": 1.56,
+   "colour": [
+    1.0,
+    0.74,
+    0.48
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/e0c1e9d2b37cedb6",
+   "mesh": "ARGVsCalfShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/463f6a96a8ea6c8e",
+   "mesh": "ARGVsCalfLoft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/48d7f40a57c71f3e",
+   "mesh": "ARGVsCalfPen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.31,
+    -1.86,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/841dd7feb44ab11e",
+   "mesh": "ARGVsCalfFold",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.57,
+    0.43,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/73a533f3c8080c37",
+   "mesh": "ARGVsCalfTrough",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.89,
+    -1.21,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/02ded9beea191c14",
+   "mesh": "ARGVsCalfTrough",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.16,
+    1.37,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/078286cb45d7a460",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/calf/in",
+   "position": [
+    0.0,
+    -6.16,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/a0e29ea770e1da5a",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    6.13
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/847f661ec8cca777",
+   "mesh": "ARGVsLampCage8",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.64,
+    -0.14,
+    2.23
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  }
+ ]
+}

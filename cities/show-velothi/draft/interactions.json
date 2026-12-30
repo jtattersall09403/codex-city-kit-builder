@@ -206,5 +206,109 @@
   "facing": 1.5708,
   "what": "the ship door",
   "partner": "velothi/mound/in"
+ },
+ {
+  "id": "velothi/home",
+  "slot": "velothi/home",
+  "building": "FarmHouse",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   17541.3,
+   17220.0,
+   39.9
+  ],
+  "turn": -1.5708,
+  "middle": [
+   17541.3,
+   17220.0,
+   134.4
+  ],
+  "arrival": [
+   17632.3,
+   17220.0,
+   39.9
+  ],
+  "facing": 1.5708,
+  "what": "the Vandrels\u2019 house",
+  "partner": "velothi/home/in"
+ },
+ {
+  "id": "velothi/cure",
+  "slot": "velothi/cure",
+  "building": "CuringHouse",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   18015.2,
+   17850.0,
+   39.9
+  ],
+  "turn": 1.5708,
+  "middle": [
+   18015.2,
+   17850.0,
+   134.4
+  ],
+  "arrival": [
+   17924.2,
+   17850.0,
+   39.9
+  ],
+  "facing": -1.5708,
+  "what": "the brine room",
+  "partner": "velothi/cure/in"
+ },
+ {
+  "id": "velothi/calf",
+  "slot": "velothi/calf",
+  "building": "CalfShed",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   17520.3,
+   18606.0,
+   39.9
+  ],
+  "turn": -1.5708,
+  "middle": [
+   17520.3,
+   18606.0,
+   134.4
+  ],
+  "arrival": [
+   17611.3,
+   18606.0,
+   39.9
+  ],
+  "facing": 1.5708,
+  "what": "up to the loft",
+  "partner": "velothi/calf/in"
+ },
+ {
+  "id": "velothi/barn",
+  "slot": "velothi/barn",
+  "building": "StoneBarn",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   19180.0,
+   18482.8,
+   39.9
+  ],
+  "turn": -3.1416,
+  "middle": [
+   19180.0,
+   18482.8,
+   134.4
+  ],
+  "arrival": [
+   19180.0,
+   18573.8,
+   39.9
+  ],
+  "facing": -0.0,
+  "what": "the locked barn",
+  "partner": "velothi/barn/in"
  }
 ]

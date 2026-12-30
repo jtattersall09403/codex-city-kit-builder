@@ -27,7 +27,7 @@
  {
   "space": "SecondTomb",
   "made_by": "sea.py:second",
-  "for": "the navigator\u2019s horn and the captain\u2019s seal"
+  "for": "the navigator’s horn and the captain’s seal"
  },
  {
   "space": "BarredHall",
@@ -48,5 +48,30 @@
   "space": "Founders",
   "made_by": "founders.py:founders",
   "for": "the names of the first seven"
+ },
+ {
+  "space": "RiceBank",
+  "made_by": "farm.py:bank",
+  "for": "washing the hide on the bank and carrying it to the road"
+ },
+ {
+  "space": "FarmHouse",
+  "made_by": "farm_home.py:home",
+  "for": "the Vandrels sleep and eat by the hearth"
+ },
+ {
+  "space": "CuringHouse",
+  "made_by": "farm_home.py:cure",
+  "for": "salt the jelly and scrape the hides before stretching them"
+ },
+ {
+  "space": "CalfShed",
+  "made_by": "farm_work.py:calf",
+  "for": "Saveri sleeps over the calves"
+ },
+ {
+  "space": "StoneBarn",
+  "made_by": "farm_work.py:barn",
+  "for": "a swept floor kept under lock until the harvest"
  }
 ]

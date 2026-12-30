@@ -46,3 +46,24 @@ def furnish(space, seed=0, groups=None, *, complete=False):
                     items[item] = kit["items"][item]
     return dict(space=space, kind=room["kind"], palette=room["palette"], habits=habits,
                 leave_free=room["leave_free"], things=things, items=items)
+
+
+def furnish_many(space, count, seed=0, groups=None):
+    """Draw distinct inventories for a run of similar rooms.
+
+    Ignore changes of order within a group. Small sets such as the bare
+    barn have few choices. Report a shortfall instead of silently reusing
+    the same selection. A single room can always use furnish directly.
+    """
+    if count < 0:
+        raise ValueError("negative room count")
+    picked = {}
+    for offset in range(4*count):
+        plan = furnish(space, seed=seed+offset, groups=groups)
+        key = frozenset(row["id"] for row in plan["things"])
+        picked.setdefault(key, plan)
+        if len(picked) == count:
+            break
+    if len(picked) < count:
+        raise ValueError(f"{space}: found {len(picked)} distinct selections for {count} rooms")
+    return list(picked.values())

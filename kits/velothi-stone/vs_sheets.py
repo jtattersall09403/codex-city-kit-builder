@@ -230,13 +230,16 @@ def hide(n=1024):
     v = np.abs(k(72, 3, 26, 1.1))                           # veins lie where a slow noise crosses zero
     v2 = np.abs(k(73, 8, 60, 1.0))
     vein = np.exp(-(v/.055)**2)*.8+np.exp(-(v2/.05)**2)*.35
-    patch = np.floor(y*3+.12*np.sin(x*math.tau))
-    off = (patch*.37) % 1
-    sx = np.abs(((x*2+off+.03*w) % 1)-.5)/2
-    sy = np.abs(((y*3+.12*np.sin(x*math.tau)+.02*w) % 1)-.5)/3
+    # Change the stagger on the seam itself. Wrap indices at the tile edge
+    # so the next piece of leather starts at a stitch, even at a corner.
+    course = y*3+.12*np.sin(x*math.tau)+.02*w
+    patch = np.floor(course+.5) % 3
+    panel = x*2+patch*.37+.03*w
+    sx = np.abs((panel % 1)-.5)/2
+    sy = np.abs((course % 1)-.5)/3
     seam = np.maximum(np.exp(-(sx/.006)**2), np.exp(-(sy/.006)**2))
     st = np.maximum(np.exp(-(sx/.016)**2)*(np.sin(y*math.tau*70) > .3), np.exp(-(sy/.016)**2)*(np.sin(x*math.tau*70) > .3))
-    tone = (np.sin(patch*7+np.floor(x*2+off)*3)*.5)
+    tone = (np.sin(patch*7+(np.floor(panel+.5) % 2)*3)*.5)
     thin = np.clip(.62+.16*w+.10*tone-.42*vein-.75*seam-.25*st, .03, 1)
     C = field.mix(f4(.115, .052, .022)*np.ones((n, n, 3), "f4"), f4(.46, .26, .115), thin)
     h = .004*seam+.0025*st+.002*vein+.0012*k(74, 40, 300, .5)+.004*w

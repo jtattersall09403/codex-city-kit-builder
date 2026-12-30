@@ -1,0 +1,193 @@
+{
+ "shell": "RiceBank",
+ "title": "The washing place",
+ "outdoors": true,
+ "about": "a place to scrape the hide and salt it by the ditch",
+ "world": [
+  18112.8,
+  16877.0,
+  39.9
+ ],
+ "turn": 0,
+ "operator": "the Vandrels",
+ "arrival": [
+  -2.935,
+  -0.36,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -2.935,
+    -0.36,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -2.935,
+    -0.36,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "picking.spot",
+   "role": "store",
+   "position": [
+    -2.415,
+    -2.41,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "bench.spot",
+   "role": "store",
+   "position": [
+    -1.375,
+    -2.37,
+    0.0,
+    0.3
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "water.spot",
+   "role": "store",
+   "position": [
+    2.585,
+    -0.72,
+    0.0,
+    1.57
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "salt.spot",
+   "role": "store",
+   "position": [
+    -2.585,
+    2.39,
+    0.0,
+    0.32
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "barrel.spot",
+   "role": "store",
+   "position": [
+    2.415,
+    -2.39,
+    0.0,
+    1.57
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "id": "basket.spot",
+   "role": "store",
+   "position": [
+    1.235,
+    0.13,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "table.spot",
+   "role": "table",
+   "position": [
+    0.495,
+    -2.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.987,
+    0.927,
+    0.853
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.105,
+    -2.96,
+    0.0
+   ],
+   "hi": [
+    3.105,
+    2.96,
+    3.6
+   ],
+   "floor": 36.8,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Dunmer"
+ },
+ "held": [
+  {
+   "id": "skins",
+   "want": "netch leather",
+   "item": "Dragonborn.esm:01CD7C",
+   "at": [
+    1.625,
+    -0.64,
+    0.09
+   ],
+   "turn": 0.64,
+   "why": "the dropped hide waiting to be bundled"
+  }
+ ]
+}

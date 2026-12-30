@@ -6,6 +6,7 @@ from place import M, S, T, Mesh, Room, Site, Yard, flat, turned
 import vs_hall as H
 import vs_tomb as B
 import vs_wall as W
+import vs_set as V
 from land import CENTRE
 
 P2 = math.pi/2
@@ -28,9 +29,13 @@ def towers():
 
 
 def street():
-    s.put("StreetPaving", lambda: W.paving([(-6.6, -17), (6.6, -17), (6.6, 23), (-6.6, 23)], Z0+.06, seed=3, gone=0.), 0, 0)
+    paving = lambda: W.paving([(-6.6, -17), (6.6, -17), (6.6, 23), (-6.6, 23)], Z0+.06, seed=3, gone=0.)
+    for north in (False, True):
+        s.put("StreetPaving"+("North" if north else ""), lambda n=north: V.section(paving, 11., far=n), 0, 0)
     dz = lambda x, y: .05*(abs(x)/6.)**2+.16*S.np.exp(-((abs(x)-6.6)/.7)**2)*(1+.5*S.np.sin(y*.7))+.09*S.noise2(x, y, 4)-.05
-    s.put("StreetSilt", lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), col=(.52, .44, .34), cell=.75, solid=False), 0, 0, 0, Z0+.06)
+    silt = lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), col=(.52, .44, .34), cell=.75, solid=False)
+    for north in (False, True):
+        s.put("StreetSilt"+("North" if north else ""), lambda n=north: V.section(silt, 11., far=n), 0, 0, 0, Z0+.06)
     # Two courses of the old road bend past the packers' fire.
     s.put("Approach", lambda: W.paving([(-5.2, -30), (.1, -30), (4.2, -21.), (4.2, -17.02),
                                         (-1.8, -17.02), (-1.8, -21.)],
@@ -151,9 +156,9 @@ def high_home():
     r.rank(-a, -a+.42, P2, -P2, [("k-jar", "tall jar", "saltrice, a third full"), ("k-basket", "ashlander basket", "kindling and dry moss"), .05, ("k-urn", "dunmer urn", "water, carried up the planks"), ("k-sack", "tied sack", "meal")])
     r.stand("k-crate", "small crate", 2.45, .62, P2, why="arrows, by the bundle")
     r.goods("south-wall", "tools", "the archer’s hat, boots and carrying basket", "hat|boot|basket", "the archer", "some", .82, hung="s", along=.50, height=1.55, **{"in": "zone:A"})
-    r.day("driver-south", -w/4, -a+.15, 1.9)
+    r.day("driver-south", -w/4, -a+.15, 1.9, reach=1.99, strength=1.7)
     for side in (-1, 1):
-        r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9)
+        r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9, reach=1.79 if side==1 else 4., strength=1.55 if side==1 else 1.)
     r.lamp("home-lamp", "cage", .35, -1.0, 3.93, 0., 1.5)
     # above: where they slept
     r.stand("bed", "dunmer bed", 1.75, -1.35, 0., "bed", "the driver's own bed, new blankets", z=4., head="left", must=True, user="the archer")

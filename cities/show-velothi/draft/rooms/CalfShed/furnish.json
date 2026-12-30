@@ -1,0 +1,21 @@
+{"room": "CalfShed", "kind": "works", "whose": "the Vandrels", "about": "Saveri sleeps above the young netch", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "lick-goods", "role": "goods", "put": {"on": "lick"}, "goods": "stores", "owner": "the Vandrels", "amount": "full", "items": ["Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19"], "why": "salt for the calves"},
+  {"id": "lick-west-goods", "role": "goods", "put": {"on": "lick-west"}, "goods": "stores", "owner": "the Vandrels", "amount": "full", "items": ["Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19"], "why": "salt for the calves"},
+  {"id": "bed", "piece": "dunmer bed", "role": "bed", "put": {"fills": "bed.spot", "head": "right"}, "user": "Saveri", "must": true, "why": "Saveri keeps watch by night", "pose": [-0.33, 0.84, 2.399, 4.7124], "form": "Dragonborn.esm:021749"},
+  {"id": "chest", "piece": "dunmer box", "role": "store", "put": {"fills": "chest.spot"}, "user": "the Vandrels", "why": "the clothes he keeps up out of reach", "pose": [1.42, 2.16, 2.4, 4.7124], "form": "Journey to Baan Malur.esp:318165"},
+  {"id": "basket", "piece": "small wide basket", "role": "store", "put": {"fills": "basket.spot"}, "user": "the Vandrels", "why": "spare twine", "pose": [1.52, 0.54, 2.4, 3.1416], "form": "ArgoniaOwn.esp:0F70F7"},
+  {"id": "grain-0", "piece": "tied sack", "role": "store", "put": {"fills": "grain-0.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [-3.5, -1.36, 0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "grain-1", "piece": "small crate", "role": "store", "put": {"fills": "grain-1.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [-2.14, 3.48, 0.0, 3.5316], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "grain-2", "piece": "tied sack", "role": "store", "put": {"fills": "grain-2.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [-1.51, 3.47, 0.0, 3.9216], "form": "ware:TiedSack"},
+  {"id": "grain-3", "piece": "ashlander basket", "role": "store", "put": {"fills": "grain-3.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [-1.0, 3.95, 0.0, 4.3116], "form": "CampNewZainab.esp:0002D0"},
+  {"id": "grain-4", "piece": "tall jar", "role": "store", "put": {"fills": "grain-4.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [0.84, 3.92, 0.0, 4.7016], "form": "ware:OilJar"},
+  {"id": "grain-5", "piece": "tied sack", "role": "store", "put": {"fills": "grain-5.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [1.5, 3.68, 0.0, 5.0916], "form": "ware:TiedSack"},
+  {"id": "grain-6", "piece": "ashlander basket", "role": "store", "put": {"fills": "grain-6.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [2.27, 3.21, 0.0, 5.4816], "form": "CampNewZainab.esp:0002D0"},
+  {"id": "grain-7", "piece": "tied sack", "role": "store", "put": {"fills": "grain-7.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [2.78, -2.66, 0.0, 5.8716], "form": "ware:TiedSack"},
+  {"id": "grain-8", "piece": "tied sack", "role": "store", "put": {"fills": "grain-8.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [2.21, -3.04, 0.0, 6.2616], "form": "ware:TiedSack"},
+  {"id": "grain-9", "piece": "ashlander basket", "role": "store", "put": {"fills": "grain-9.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [1.61, -3.52, 0.0, 0.3684], "form": "CampNewZainab.esp:0002D0"},
+  {"id": "grain-10", "piece": "tall jar", "role": "store", "put": {"fills": "grain-10.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [0.86, -3.99, 0.0, 0.7584], "form": "ware:OilJar"},
+  {"id": "grain-11", "piece": "small crate", "role": "store", "put": {"fills": "grain-11.spot"}, "user": "the Vandrels", "why": "a day's feed and the baskets to carry it", "pose": [3.32, -2.43, 0.0, 1.1484], "form": "ArgoniaOwn.esp:0F70BF"}
+ ],
+ "left_free": [{"id": "feed", "at": "zone:A", "why": "the way from the door to the feed gates"}]}

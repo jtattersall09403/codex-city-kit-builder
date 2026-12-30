@@ -1,0 +1,120 @@
+"""Two skins beside the causeway. The Vandrels eat together before the morning round."""
+import math
+
+from place import M, Room
+import vs_hide as H
+
+P = math.pi
+Q = P/2
+FAMILY = "the Vandrels"
+FARMER, WIFE, MOTHER = "the Dunmer farmer", "his Argonian wife", "the farmer’s mother"
+
+
+def _skin(r, slot, radius, height):
+    r.put(r.name+"Skin", lambda: H.hide_room(radius, height, 1.1), big=True)
+    r.zone("A", (-radius, -radius-1.4, 0.), (radius, radius, height+1.1))
+    r.door("velothi/"+slot+"/in", 0., -radius-1.16, 0., P, "back to the flooded fields", "velothi/"+slot)
+    if slot == "home":
+        r.day("morning", .61, -2.31, 4.02, 7., 2.45, (1., .83, .6))
+        return
+    # Sun through the eastern skins and a weaker wash over the opposite low wall.
+    r.day("morning", radius*.72, -.82, 3.18, 6.4, 1.68, (1., .77, .48))
+    r.day("rice", -radius*.68, 1.36, 2.82, 5.6, 1.43, (1., .83, .60))
+
+
+def home(s):
+    r = Room("FarmHouse", "The Vandrels’ farmhouse", s, "home", FAMILY,
+             "The rice pot simmers under the vent. A fourth place waits at breakfast for Saveri.",
+             dict(who=FAMILY, before="the raised causeway", use="home", open="day", lock="none",
+                  gives=[dict(kind="station", what="cook over the farmhouse hearth", new=False, at=["pot"])]),
+             [FARMER, WIFE, MOTHER], ambient=(.34, .29, .24), haze=.008)
+    _skin(r, "home", 4.6, 4.3)
+    r.put("RiceHearth", lambda: M.bowl(.72, .59))
+    r.fire("coals", "cook", (0., 0., .45), .88, "RiceHearth")
+    r.res.append(dict(id="light-hearth", role="light", position=[0., 0., 0., P], extent=[1.46, 1.46, .59], built=True))
+    r.thing("pot", "iron cooking pot", "station", "a pot of saltrice for the family", WIFE, on="light-hearth")
+    # A link at the sixth joint of each bent hoop takes the weight of the cage.
+    u = P/3
+    for side in (-1, 1):
+        d = 4.6/math.cos(P/14)*math.cos(u)**.8 - .043*math.cos(u)
+        r.lamp(f"hoop-{side}", "cage", side*d*math.cos(2*P/7), d*math.sin(2*P/7),
+               1.1+(4.3-.043)*math.sin(u), drop=2.4, colour=(1., .49, .26))
+
+    for key, who, turn in (("farmer", FARMER, .83), ("wife", WIFE, 0.), ("mother", MOTHER, -.83)):
+        r.stand(key, "narrow bed", -3.31*math.sin(turn), 3.31*math.cos(turn), turn,
+                "bed", "the dry end of the dome, away from the wet boots", must=True, user=who)
+    for side, key, things in ((-1, "drink", "beaker|bottle"), (1, "remedy", "mortar|herb|bottle")):
+        r.stand(key, "saxhleel small table", side*1.47, 3.72, P, "table", "a low table between beds")
+        r.goods(key+"-top", "household", "within reach from either pillow", things, on=key)
+    r.stand("mat", "rush rug", -.06, 1.61, 0., "dressing", "a dry step out of bed")
+    r.stand("red", "woven rug", .30, -1.92, Q, "dressing", "the red rug saved from the first house")
+    r.stand("rush", "rush rug", 0., -3.28, 0., "dressing", "take the mud off boots at the door")
+
+    r.stand("meal", "dunmer square table", -2.16, -1.53, 0., "table", "the four eat here before work")
+    for key, side, who, piece in (("her", "front", WIFE, "dunmer chair"), ("his", "right", FARMER, "stool"),
+                                  ("old", "left", MOTHER, "dunmer chair"), ("loft", "back", "Saveri", "stool")):
+        r.thing(key+"-seat", piece, "seat", "a place for "+who, who, at="meal", side=side)
+    r.goods("breakfast", "kitchen", "saltrice porridge and sliced yam for four with a jug of milk",
+            "saltrice porridge|saltrice porridge|baked ash yam|milk|beaker|beaker|saltrice flatbread|glazed bowl",
+            on="meal", amount="full")
+    r.stand("pantry", "dunmer short shelf", -3.91, .44, -Q, why="bowls on the low shelf for family meals")
+    r.goods("pantry-top", "kitchen", "salt, crockery and the last of the flatbread",
+            "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", amount="full")
+    r.stand("sew", "work table", 2.5, -1.57, Q, "table", "fitting armoured collars to the leather", user=WIFE)
+    r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew")
+    r.thing("sew-seat", "woven chair", "seat", "the weaver’s place", WIFE, at="sew", side="front")
+    r.stand("loom", "loom", 3.68, -.52, Q, why="weaving the cloth between the plates", user=WIFE)
+    r.stand("shrine", "dunmer short shelf", 3.75, 1.16, Q+.33, why="the family’s little altar")
+    r.goods("garnet", "offerings", "a garnet, flowers and a daily bowl for the first Vandrel",
+            "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine")
+    for key, piece, x, y, why in (
+            ("kindling", "short firewood", 3.76, -1.84, "dry wood for the rice pot"),
+            ("catch", "deep basket", -2.99, -2.88, "this morning’s catch"),
+            ("eggs", "lidded basket", -2.63, -3.21, "eggs kept under a lid"),
+            ("fibre", "wicker basket", 2.48, -2.95, "cut rushes to mend the mats"),
+            ("wool", "deep basket", 1.73, -3.5, "thread for the loom"),
+            ("dyes", "stack of jars", 1.69, -2.66, "red and yellow dyes"),
+            ("oil", "murk jar", 3.23, -2.3, "oil for the loom"),
+            ("wick", "small lidded basket", 2.86, 1.73, "wicks in a covered basket"),
+            ("seed", "small wide basket", -1.6, -3.76, "seed for the lower field")):
+        r.stand(key, piece, x, y, math.atan2(x, -y), why=why)
+    r.free("way", "bring water from the fields past the pot to the beds on either side")
+    r.views = {"breakfast": ((1.07, -3.95, 1.72), (-.07, 2.2, 1.36), 15)}
+
+
+def cure(s):
+    r = Room("CuringHouse", "The brine room", s, "works", FAMILY,
+             "Green hides come off the scraping table and go straight onto the drying frames.",
+             dict(who=FAMILY, before="the rice fields", use="works", open="day", lock="none",
+                  gives=[dict(kind="ingredient", what="netch jelly, both cure and poison", new=False, at=["samples"])]),
+             ambient=(.31, .27, .22), haze=.013)
+    _skin(r, "cure", 3.95, 3.9)
+    r.lamp("vat-light", "cage", 0., .43, 4.85, drop=2.3, colour=(1., .59, .31))
+    # Splay the feet into three bays, with a narrow skin in the middle.
+    for i, (a, w, h) in enumerate(((.91, 1.55, 2.46), (0., 1.25, 2.09), (-.87, 1.5, 2.35))):
+        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i),
+              -2.91*math.sin(a), 2.91*math.cos(a), a)
+    r.put("BrineFull", lambda: M.vat(.78, .89, .93), -1.48, -1.92)
+    r.put("BrineHalf", lambda: M.vat(.74, .98, .73), -1.53, -.04)
+    r.stand("salt", "low crockery shelf", -3.57, -.65, -Q, why="dry salt above the wet floor")
+    r.goods("pickling", "stores", "a fresh bowl of coarse salt by the ladle", "salt|salt|bowl|ladle|glazed pot|bottle",
+            on="salt", amount="full")
+    r.stand("scrape", "dunmer short table", 2.04, -1.12, Q, "table", "an edge to soften the skins against")
+    r.goods("knife", "tools", "a broad knife for scraping and a cured netch hide ready to cut",
+            "netch leather|Skyrim.esm:104B40|leather strips|salt|blade|resin", on="scrape", amount="some")
+    r.stand("cure", "small table", 1.27, .80, Q, "table", "the mother’s mixing table", user=MOTHER)
+    r.goods("samples", "stores", "a dose of netch jelly and bottles for carrying it out to the fields",
+            "netch jelly|netch jelly|bottle|mortar|salt", on="cure", amount="some")
+    for key, piece, x, y, why in (
+            ("brine", "dunmer urn", -.89, 1.72, "the day’s brine in a sealed jar"),
+            ("bark", "tall jar", .62, 1.83, "bark liquor to darken the leather"),
+            ("offcuts", "deep basket", 1.62, -2.79, "the little scraps fit an archer’s glove"),
+            ("straps", "tied sack", 3.23, -1.17, "sorted straps"),
+            ("sand", "wide jar", 3.19, -.43, "grit to hone the long blade"),
+            ("wax", "murk jar", 3.09, .21, "wax to dress the cut edges"),
+            ("lime", "tied sack", -3.12, .69, "lime to scour the staves")):
+        r.stand(key, piece, x, y, math.atan2(x, -y), why=why)
+    r.hold("pail", "Skyrim.esm:0747FB", -.17, 1.77, .0, .48, "to measure brine for each frame")
+    r.hold("rinse", "Skyrim.esm:0747FE", 1.04, -2.66, .0, -.12, "wash the blade before cutting a fresh skin")
+    r.free("carry", "two hands on a wet skin between the vats and the frames")
+    r.views = {"from the causeway": ((.07, -4.31, 1.75), (0., 2.14, 1.44), 17)}

@@ -1,0 +1,283 @@
+{
+ "shell": "StoneBarn",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/StoneBarn",
+ "title": "The stone barn",
+ "turn": 0,
+ "about": "a dry floor for threshing, swept clean for the next crop",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.341,
+   0.33,
+   0.28600000000000003
+  ],
+  "down": [
+   0.248,
+   0.24,
+   0.20800000000000002
+  ],
+  "sides": [
+   0.31,
+   0.3,
+   0.26
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the Vandrels",
+  "for": "the Vandrels"
+ },
+ "gives": {
+  "who": "the Vandrels",
+  "before": "the last harvest",
+  "use": "store",
+  "open": "locked",
+  "lock": "key",
+  "gives": []
+ },
+ "lives": [],
+ "operator": "the Vandrels",
+ "arrival": [
+  0.0,
+  -2.49,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/barn/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/barn",
+   "position": [
+    0.0,
+    -3.74,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -2.49,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the bend"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.58,
+   -3.58,
+   0.0
+  ],
+  "hi": [
+   3.58,
+   3.58,
+   5.7
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.58,
+    -3.58,
+    0.0
+   ],
+   "hi": [
+    3.58,
+    3.58,
+    5.7
+   ],
+   "floor": 51.3,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "bolt",
+   "kind": "lantern",
+   "at": [
+    2.8,
+    -2.13,
+    2.03
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "vents-west",
+   "kind": "daylight",
+   "at": [
+    -3.29,
+    0.0,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     -3.29,
+     -2.4,
+     3.55
+    ],
+    [
+     -3.29,
+     0,
+     3.55
+    ],
+    [
+     -3.29,
+     2.4,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "vents-east",
+   "kind": "daylight",
+   "at": [
+    3.29,
+    0.0,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     3.29,
+     -2.4,
+     3.55
+    ],
+    [
+     3.29,
+     0,
+     3.55
+    ],
+    [
+     3.29,
+     2.4,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "vents-north",
+   "kind": "daylight",
+   "at": [
+    0.0,
+    3.29,
+    3.55
+   ],
+   "reach": 4.67,
+   "strength": 2.65,
+   "colour": [
+    1.0,
+    0.88,
+    0.59
+   ],
+   "shadow": false,
+   "openings": [
+    [
+     -2.4,
+     3.29,
+     3.55
+    ],
+    [
+     0,
+     3.29,
+     3.55
+    ],
+    [
+     2.4,
+     3.29,
+     3.55
+    ]
+   ]
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/5db73cf881eaef13",
+   "mesh": "ARGVsBarnRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/51de1e022106f128",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/barn/in",
+   "position": [
+    0.0,
+    -3.74,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/b115df1fb6663a9d",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.56,
+    -2.13,
+    2.63
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  }
+ ]
+}
