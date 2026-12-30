@@ -130,7 +130,7 @@ def outside():
     trade.blanks(F, (-4.2, -9.1, G(-4.2, -9.1)), (1, .5, 0), (4, 3, 2), .9, .12, 10)
     trade.stretched(F, (3.4, -5.6, G(3.4, -5.6)+.1), (-.5, -.85, 0), .9, 1.3, 7, lean=-.15)
     P.put("ShapingWork", 0, 0, 0, 0, "the shapers' bench, their staves, creels and wood", F, True)
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-15, -14, 17, -3), 2700, 91, keep=lambda x, y: not (-7. < x < -1. and -8.6 < y < -2.) and abs(x) > .9)):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-15, -14, 17, -3), 2350, 91, keep=lambda x, y: not (-7. < x < -1. and -8.6 < y < -2.) and abs(x) > .9)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Canoe", -.9, -9.0, max(G(-.9, -9.0)-.04, -.10), .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
     P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M, True)

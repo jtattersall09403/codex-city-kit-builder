@@ -53,7 +53,7 @@ def outside():
     for i in g_.choice(up_, 1100):          # grass that has seeded on its back, thickest on its crown and along its shoulder
         p_ = V_[i]+rk.unit(np.cross(N_[i], (.3, 1., 0)))*g_.uniform(-.25, .25)
         if math.sin(p_[0]*.9)*math.sin(p_[1]*.7+1)+.25*(p_[2]-14.) > g_.uniform(-.5, .5):
-            hang.tuft(TF, p_, g_.uniform(.14, .42), 7, g_, (.48, .72, .28), up=rk.unit(N_[i]+(0, 0, .6)), spread=.7, w=.03)
+            hang.tuft(TF, p_, g_.uniform(.14, .42), 5, g_, (.48, .72, .28), up=rk.unit(N_[i]+(0, 0, .6)), spread=.7, w=.03)
     P.put("CapTurf", 0, 0, 0, 0, "grass on the great cap", TF, True)
     for i in g_.choice(up_, 60):          # turf, fern and moss that have seeded on its back
         a_, S_ = g_.uniform(0, 6.28), g_.uniform(.5, 1.25)

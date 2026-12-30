@@ -1,6 +1,6 @@
 """python cities/show-root-canopy/wide.py [study ...]     Each study's own view at 2560 pixels, for tools/closeup.py, into work/explore/show-root-canopy/wide/<study>.jpg.
 
-Run tools/explore.py first: it packs the scenes. With no names, every pair of pairs.py."""
+Run `tools/explore.py show-root-canopy --all` first: it packs the scenes, and without --all it leaves the long trunk as it was. With no names, every pair of pairs.py."""
 import re
 import subprocess
 import sys

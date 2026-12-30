@@ -245,7 +245,10 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
             q_ = ring((0, 0, 0), w, END[0]*(1.10+.05*i), END[1]*(1.03+.035*i), -.02+t_*(math.pi+.04))
             y_ = q_ @ s_
             rr = min(.30, .11+.030*r)*g.uniform(.7, 1.15)*(1.25 if i == 0 else .9)
-            xx = np.sqrt(np.clip((r*.985)**2-y_**2, .2, None))*np.interp(q_[:, 2]/high, [0, .4, .9], [1., .95, .74])-rr*(.1+.35*i)
+            if i == 4:          # the widest lies against the wall itself, and shuts what is seen past the others from aside
+                rr, q_ = min(.34, .13+.032*r)*1.3, ring((0, 0, 0), w, END[0]*1.24, END[1]*1.12, -.02+t_*(math.pi+.04))
+                y_ = q_ @ s_
+            xx = np.sqrt(np.clip((r*.985)**2-y_**2, .2, None))*np.interp(q_[:, 2]/high, [0, .4, .9], [1., .95, .74])-rr*(.1+.35*i if i < 4 else -.25)
             q_ = c*xx[:, None]+s_*(y_+.06*np.sin(t_*11+i*2+ph[0]))[:, None]+np.array([0, 0, 1.])*(q_[:, 2]+z+dz)[:, None]
             q_[[0, -1], 2] -= .25
             if dz > .3:          # a way with a ledge: its jambs go on down to the floor

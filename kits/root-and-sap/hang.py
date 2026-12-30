@@ -212,8 +212,8 @@ def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.95, 1.62, 1.16)):
             sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.62, 1.05)*(1. if u < 0 else .72))
 
 
-def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.)):
-    """A flat blade along P, `w` wide, that lies on something and is lit from over it. A round one this thin is shaded as if it were buried, and reads as a black needle."""
+def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
+    """A flat blade along P, `w` wide, that lies on something and is lit from over it. A round one this thin is shaded as if it were buried, and reads as a black needle. both: its back is lit as its face is, for a blade that stands."""
     P, up = np.asarray(P, float), np.asarray(up, float)
     e = unit(np.gradient(P, axis=0))
     o = unit(np.cross(up, e)+1e-9)*np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(w)), np.atleast_1d(w))[:, None]/2
@@ -222,6 +222,11 @@ def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.)):
     k = (P[0, 1]*7.3) % .7
     X = np.stack([P-o, P+o])
     sheet(M, FIBRE.mat, X, np.stack([np.stack([s, s]), np.stack([0*s+v0+(v1-v0)*k, 0*s+v0+(v1-v0)*(k+.25)])], -1), np.broadcast_to(up, X.shape), col)
+    if both:
+        k = unit(np.cross(P[-1]-P[0], o[0]))*.004
+        k = k if k@up > 0 else -k
+        p, uv, c, n = M.parts[FIBRE.mat][-1]
+        M.parts[FIBRE.mat].append(((np.asarray(p)-k)[:, ::-1], np.asarray(uv)[:, ::-1], np.asarray(c)[:, ::-1], n))
 
 
 def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75, forks=4, off=.02, top=.97, across=1.):
@@ -539,7 +544,7 @@ def tuft(M, p, h=.3, n=6, g=None, col=(.62, .80, .36), up=(0, 0, 1.), spread=.55
         d = a*math.cos(t)+b*math.sin(t)
         l, s = h*g.uniform(.6, 1.15), spread*g.uniform(.3, 1.2)
         q = p+d*.03*(i % 3)
-        straw(M, [q-up*.03, q+up*l*.62+d*l*s*.30, q+up*l*(1-.35*s)+d*l*s], [w, w*.8, w*.12], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.45))
+        straw(M, [q-up*.03, q+up*l*.62+d*l*s*.30, q+up*l*(1-.35*s)+d*l*s], [w, w*.8, w*.12], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.25), both=True)
 
 
 def pad(M, p, r, g, col=(.34, .56, .26)):
@@ -563,12 +568,12 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
         if keep and not keep(x, y):
             continue
         if -.62 < z < .04 and g.random() < k*1.1:
-            tuft(R, (x, y, z), tall*g.uniform(.6, 1.1)+max(0, -z), 7, g, (.60, .88, .40) if g.random() < .75 else (1., .86, .55), spread=.24, w=.030)
+            tuft(R, (x, y, z), tall*g.uniform(.6, 1.1)+max(0, -z), 5, g, (.60, .88, .40) if g.random() < .75 else (1., .86, .55), spread=.24, w=.030)
         elif -1.3 < z < -.30 and k > .55 and g.random() < .5:
             for i in range(int(g.integers(3, 8))):
                 pad(R, (x+g.normal(0, .5), y+g.normal(0, .5), .006), g.uniform(.10, .24), g)
         elif z >= .04 and g.random() < k*(1. if z < .5 else .55):
-            tuft(G_, (x, y, z), g.uniform(.14, .38), 9, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
+            tuft(G_, (x, y, z), g.uniform(.14, .38), 6, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
             if g.random() < .5:
                 a = g.uniform(0, 6.28)
                 d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.06, .16)
