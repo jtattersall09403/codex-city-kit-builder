@@ -101,21 +101,22 @@ def cords(high, w=0., drop=.1):
 
 def glove(m, p, L, col, d=V(1, 0, 0)):
     """A glove of dipped rubber, hung by its cuff at p."""
-    beasts.bone(m, [p, p-Z*L*.45, p-Z*L*.62], [L*.20, L*.17, L*.19], BEAST, "horn", 6, flat=.6, col=col, up=d)
+    beasts.bone(m, [p, p-Z*L*.45, p-Z*L*.62], [L*.17, L*.15, L*.17], BEAST, "scraped", 9, flat=.42, col=col, up=d)
     for k in (-1.2, -.4, .4, 1.2):
-        beasts.bone(m, [p-Z*L*.58+d*k*L*.12, p-Z*L*(1.0-.05*abs(k))+d*k*L*.15], [L*.058, L*.045], BEAST, "horn", 4, col=col)
-    beasts.bone(m, [p-Z*L*.40+d*L*.15, p-Z*L*.66+d*L*.32], [L*.06, L*.045], BEAST, "horn", 4, col=col)
+        beasts.bone(m, [p-Z*L*.58+d*k*L*.12, p-Z*L*(1.0-.05*abs(k))+d*k*L*.15], [L*.050, L*.036], BEAST, "scraped", 6, knob=(None, .9), col=col)
+    beasts.bone(m, [p-Z*L*.40+d*L*.15, p-Z*L*.66+d*L*.32], [L*.056, L*.040], BEAST, "scraped", 6, knob=(None, .9), col=col)
 
 
 def coat(row="scraped", col=(1, 1, 1), L=1.05, w=.46, seed=0):
     """A long coat of hide or rubber on a peg, its peg at z = 0, its back to the wall."""
     m = Mesh()
     R = chance(("coat", seed))
-    S, A = np.linspace(0, 1, 8), np.linspace(0, math.pi, 9)
+    S, A = np.linspace(0, 1, 9), np.linspace(0, math.pi, 21)
     half = np.interp(S, [0, .10, .2, .5, 1], [.16, .42, .46, .44, .58])*w
-    G = np.array([[V(-h*math.cos(a), -.02-(.05+.05*u)*math.sin(a)-.018*math.sin(9*a+2*u+seed)*u, -.02-L*u) for a in A] for u, h in zip(S, half)])
+    G = np.array([[V(-h*math.cos(a), -.02-(.05+.05*u)*math.sin(a)-.026*math.sin(9*a+2*u+seed)*(.3+u), -.02-L*u) for a in A] for u, h in zip(S, half)])
     for f, k in ((1, 1.), (-1, .4)):
-        beasts.plate(m, G, BEAST, row, out=lambda i, j, p, f=f: V(0, -f, 0), col=lambda i, j, k=k: np.asarray(col)*k*(.5 if j in (3, 4) and i > 0 else .8+.05*min(j, 7-j)))
+        fold_ = np.array([[(.62+.38*math.sin(9*a+2*u+seed)**2)*(1-.55*math.exp(-((a-math.pi/2)/.07)**2)*(u > .12))*(1-.35*max(0, u-.8)/.2) for a in A] for u in S])
+        beasts.skin(m, G, BEAST, row, out=(0, -f, 0), tone=np.asarray(col, float)*k*fold_[..., None])
     for s in (-1, 1):
         beasts.bone(m, [V(s*w*.40, -.05, -.10), V(s*w*.56, -.06, -.34), V(s*w*.52, -.09, -.62+R.uniform(-.04, .04))], [.065, .06, .068], BEAST, row, 6, col=np.asarray(col)*.92)
     craft.turned(m, (0, .0, .0), (0, -1, .15), [(0, .014), (.12, .012)], WOOD, "beam0", sides=5)
@@ -155,7 +156,7 @@ def mask(w=.34, h=.52, kind="beast", row="black", seed=0, up=0.):
             z, p, e = _face(u, v, kind)
             G[j, i] = V(u*k*w/2, -.02-.07*(1-u*u)**.5-.045*z, up+v*h/2)
             C[j, i] = (CHALK*.95 if p else np.ones(3)*.55)*(1-.75*min(1, e*1.3))
-    beasts.plate(m, G, BEAST, "bone", out=lambda i, j, p: V(0, -1, 0), col=lambda i, j: C[i:i+2, j:j+2].mean((0, 1)))
+    beasts.skin(m, G, BEAST, "bone", out=(0, -1, 0), tone=C)
     if kind == "beast":
         for s in (-1, 1):
             beasts.bone(m, [V(s*w*.34, -.05, up+h*.40), V(s*w*.62, -.06, up+h*.58), V(s*w*.60, -.08, up+h*.86)], [.030, .022, .003], BEAST, row, 6)
@@ -267,7 +268,7 @@ def curtain(w=.9, h=1.2, row="rose", drawn=.55, col=1., seed=0, rail=True):
     R = chance(("curtain", seed))
     n = 22
     X = np.linspace(0, 1, n)
-    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.045*math.sin(u*n*.85+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
+    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.062*math.sin(u*n*.85+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
     _drape(m, G, DYES, row, col)
     if rail:
         works.pole(m, (-w/2-.05, 0, 0), (w/2+.05, 0, 0), .014, WOOD, sides=5)
@@ -672,17 +673,29 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     m.box(WHITE, (0, 0, h), (w+.08, d+.08, .05), col=.62)
     m.box("SrMetal", (0, -.02, h+.05), (w*.7, d*.8, .02), col=.7)
     m.box("SrDark", (0, -d/2-.004, .16), (.34, .02, .26), col=.12)
+    for k in range(9):          # the fire behind its door
+        x, z = -.13+.13*(k % 3), .10+.055*(k//3)
+        craft.turned(m, (x, -d/2-.012, z), (0, -1, 0), [(0, .055), (.012, .04), (.02, .01)], GLOW, "all", sides=6, col=np.array([1., .36, .08])*(1-.22*(k//3)))
+    for k in range(4):
+        craft.member(m, (-.15+.10*k, -d/2-.045, .12), (-.15+.10*k, -d/2-.045, .42), .016, .016, IRON, "bar", arris=0, col=.45)
+    for k in range(7):          # its wood, at its side
+        works.pole(m, (w/2+.12+.11*(k % 4), -d/2+.05, .055+.10*(k//4)), (w/2+.12+.11*(k % 4), d/2-.08, .055+.10*(k//4)), .052, WOOD, seed=k, sides=6)
+    m.add(pot("bowl", .15, 3, fill=TAR), V(w*.02, .10, h+.07))
+    m.add(pot("dish", .12, 4), V(-w*.38, .16, h+.05))
     for s in (-1, 1):
         craft.member(m, (s*.20, -d/2-.02, .12), (s*.20, -d/2-.02, .46), .05, .04, IRON, "strap", arris=0)
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
     P = [V(w*.30, d*.10, h+.04), V(w*.30, d*.10, h+.9), V(w*.30+bend[0], d*.10+bend[1], pipe-.3), V(w*.30+bend[0], d*.10+bend[1], pipe)]
     for a, b in zip(P, P[1:]):
-        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], IRON, "plate", sides=10, col=.55, cap=False)
+        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], IRON, "plate", sides=10, col=.36, cap=False)
+        L_ = np.linalg.norm(b-a)
+        for s in np.arange(.35, L_-.2, .42):          # riveted collars
+            craft.turned(m, a+(b-a)/L_*s, b-a, [(0, .086), (.004, .095), (.045, .095), (.05, .086)], IRON, 'plate', sides=10, col=.30, cap=False)
     for q in P[1:-1]:          # an elbow at each bend
         craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], IRON, "plate", sides=10, col=.5)
     m.add(kettle(), V(-w*.18, -.05, h+.07))
     m.solid((0, 0, h/2), (w, d, h))
-    m.fires = [dict(kind="coals", at=[0, -d/2+.05, .20], width=.22, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
+    m.fires = [dict(kind="coals", at=[0, -d/2-.03, .14], width=.20, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
     return m
 
 
@@ -768,7 +781,7 @@ def frame_net(w=1.3, h=1.35, seed=0):
     return m
 
 
-def handprints(m, P, n=5, seed=0, col=(.55, .12, .08)):
+def handprints(m, P, n=5, seed=0, col=(.34, .13, .09)):
     """Hands pressed in blood on a surface P(u, v) -> (point, outward), u and v in 0..1."""
     R = chance(("hands", seed))
     for _ in range(n):
@@ -779,10 +792,10 @@ def handprints(m, P, n=5, seed=0, col=(.55, .12, .08)):
         a = R.uniform(-.5, .5)
         t, b = t*math.cos(a)+b*math.sin(a), b*math.cos(a)-t*math.sin(a)
         for x, y, w, h in ((0, 0, .045, .05), (-.036, .07, .010, .045), (-.012, .085, .010, .05), (.012, .082, .010, .05), (.036, .062, .010, .04), (.06, .01, .012, .035)):
-            q = [c+o*.012+t*(x+sx*w)+b*(y+sy*h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            q = [c+o*.028+t*(x+sx*w)+b*(y+sy*h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             if np.cross(q[1]-q[0], q[2]-q[0]) @ o < 0:
                 q = q[::-1]
-            m.poly(CLAY, q, None, col)
+            m.poly(CLAY, q, None, np.asarray(col)*R.uniform(.55, 1.))
 
 
 def game(seed=0):

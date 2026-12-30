@@ -682,7 +682,37 @@
    "what": "HullHouse: a cable she is splicing 11"
   },
   {
-   "id": "stilt-reed/b1c9c6cb253c32f0",
+   "id": "stilt-reed/63d8ea05004339ad",
+   "mesh": "ARGSrdDHullHouseNetB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.9,
+    -1.15,
+    2.4
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: a net hung up to dry 12"
+  },
+  {
+   "id": "stilt-reed/976025f6287ec409",
+   "mesh": "ARGSrdDHullHouseHerbB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.0,
+    0.25,
+    2.55
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: fish in the stove's smoke 13"
+  },
+  {
+   "id": "stilt-reed/5ff52a3f07adbf1e",
    "mesh": "ARGSrdDHullHouseFid",
    "type": "STAT",
    "slot": null,
@@ -694,10 +724,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a fid and a mallet 12"
+   "what": "HullHouse: a fid and a mallet 14"
   },
   {
-   "id": "stilt-reed/f1e42d71d8fae29e",
+   "id": "stilt-reed/56be0033a2ebd9dc",
    "mesh": "ARGSrdDHullHousePort",
    "type": "STAT",
    "slot": null,
@@ -709,10 +739,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a round light from her stern 13"
+   "what": "HullHouse: a round light from her stern 15"
   },
   {
-   "id": "stilt-reed/a4884054b48b390c",
+   "id": "stilt-reed/fdeb03add712cf3a",
    "mesh": "ARGSrdDHullHouseLady",
    "type": "STAT",
    "slot": null,
@@ -724,10 +754,10 @@
    "yaw": 2.641593,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: her figurehead, brought in out of the rain 14"
+   "what": "HullHouse: her figurehead, brought in out of the rain 16"
   },
   {
-   "id": "stilt-reed/7cefc569c08c8084",
+   "id": "stilt-reed/d9f86d490739da8d",
    "mesh": "ARGSrdDHullHouseBoat",
    "type": "STAT",
    "slot": null,
@@ -739,7 +769,7 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: mitts and floats 15"
+   "what": "HullHouse: mitts and floats 17"
   }
  ]
 }

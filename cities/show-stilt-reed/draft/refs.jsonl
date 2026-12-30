@@ -59,8 +59,8 @@
 {"id": "stilt-reed/df26bf8c201d4617", "key": "ARGSrdStair12", "section": "show-stilt-reed/weir", "pos": [139496.0, 139440.0, 70.0], "turn": -1.570796, "scale": 1.0, "what": "stair to the landing"}
 {"id": "stilt-reed/9298451903629fcb", "key": "ARGSrdMoor", "section": "show-stilt-reed/weir", "pos": [139580.0, 139097.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "mooring post"}
 {"id": "stilt-reed/46d983fc775ed503", "key": "ARGSrdMoor", "section": "show-stilt-reed/weir", "pos": [139412.0, 139272.0, 70.0], "turn": -1.0, "scale": 1.0, "what": "mooring post, west"}
-{"id": "stilt-reed/019409696b5d48c9", "key": "ARGSrdCanoe", "section": "show-stilt-reed/weir", "pos": [139629.0, 139216.0, 0.0], "turn": 1.5, "scale": 1.0, "what": "the gar-hunter's boat"}
-{"id": "stilt-reed/75568c541e873e19", "key": "ARGSrdCanoe2", "section": "show-stilt-reed/weir", "pos": [139342.0, 139132.0, 0.0], "turn": 1.9, "scale": 1.0, "what": "the ferryman's boat"}
+{"id": "stilt-reed/019409696b5d48c9", "key": "ARGSrdCanoe", "section": "show-stilt-reed/weir", "pos": [139629.0, 139216.0, -9.1], "turn": 1.5, "scale": 1.0, "what": "the gar-hunter's boat"}
+{"id": "stilt-reed/75568c541e873e19", "key": "ARGSrdCanoe2", "section": "show-stilt-reed/weir", "pos": [139342.0, 139132.0, -9.1], "turn": 1.9, "scale": 1.0, "what": "the ferryman's boat"}
 {"id": "stilt-reed/6f285d6198361233", "key": "ARGSrdTrap", "section": "show-stilt-reed/weir", "pos": [139468.0, 139258.0, 70.0], "turn": -1.4, "scale": 1.0, "what": "an eel trap 0"}
 {"id": "stilt-reed/c378d8351a850256", "key": "ARGSrdTrap", "section": "show-stilt-reed/weir", "pos": [139524.0, 139188.0, 70.0], "turn": -1.8, "scale": 1.0, "what": "an eel trap 1"}
 {"id": "stilt-reed/1a600d10c6a3f3ca", "key": "ARGSrdTrap2", "section": "show-stilt-reed/weir", "pos": [139006.0, 140161.0, -7.0], "turn": -0.1, "scale": 1.0, "what": "an eel trap in the weir"}
@@ -130,7 +130,7 @@
 {"id": "stilt-reed/dd039801edffc01d", "key": "ARGSrdCellarLid", "section": "show-stilt-reed/spike", "pos": [152712.0, 139202.0, 97.6], "turn": -0.2, "scale": 1.0, "what": "the clay head of the cellar"}
 {"id": "stilt-reed/c124434de9c12841", "key": "ARGSrdLeafCellar", "section": "show-stilt-reed/spike", "pos": [152726.2, 139132.0, 96.2], "turn": -0.2, "scale": 1.0, "what": "the cellar's door", "slot": "spike/cellar"}
 {"id": "stilt-reed/1c614988615e5fff", "key": "ARGSrdLandWest", "section": "show-stilt-reed/spike", "pos": [153468.0, 140364.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the Hutan-Tzel's landing"}
-{"id": "stilt-reed/17ac658ccf0c6f9c", "key": "ARGSrdCanoe3", "section": "show-stilt-reed/spike", "pos": [153692.0, 140238.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a bark canoe"}
+{"id": "stilt-reed/17ac658ccf0c6f9c", "key": "ARGSrdCanoe3", "section": "show-stilt-reed/spike", "pos": [153692.0, 140238.0, -9.1], "turn": -0.1, "scale": 1.0, "what": "a bark canoe"}
 {"id": "stilt-reed/422f4a68dea36e5a", "key": "ARGSrdRib0W", "section": "show-stilt-reed/spike", "pos": [155680.0, 139496.0, 31.5], "turn": -0.0, "scale": 1.0, "what": "rib 0 west"}
 {"id": "stilt-reed/09a56a49d628b874", "key": "ARGSrdRib0E", "section": "show-stilt-reed/spike", "pos": [155680.0, 139496.0, 31.5], "turn": -0.0, "scale": 1.0, "what": "rib 0 east"}
 {"id": "stilt-reed/ad57dda6f1debf07", "key": "ARGSrdRib1W", "section": "show-stilt-reed/spike", "pos": [155680.0, 139689.2, 31.5], "turn": -0.0, "scale": 1.0, "what": "rib 1 west"}
@@ -149,9 +149,9 @@
 {"id": "stilt-reed/f34e5f6c76e2039e", "key": "ARGSrdTail0", "section": "show-stilt-reed/spike", "pos": [155680.0, 140546.0, 364.0], "turn": -1.570796, "scale": 1.0, "what": "tail bone 0"}
 {"id": "stilt-reed/7cef226e6af67f54", "key": "ARGSrdTail1", "section": "show-stilt-reed/spike", "pos": [155701.0, 140721.0, 219.1], "turn": -1.570796, "scale": 1.0, "what": "tail bone 1"}
 {"id": "stilt-reed/338578d8b9ecd1aa", "key": "ARGSrdTail2", "section": "show-stilt-reed/spike", "pos": [155722.0, 140896.0, 74.2], "turn": -1.570796, "scale": 1.0, "what": "tail bone 2"}
-{"id": "stilt-reed/59d35b5b0e311e32", "key": "ARGSrdSkull", "section": "show-stilt-reed/spike", "pos": [155680.0, 139132.0, 74.9], "turn": 1.570796, "scale": 1.0, "what": "the leviathan's skull"}
-{"id": "stilt-reed/2a433fd4babf679b", "key": "ARGSrdLeafSkull", "section": "show-stilt-reed/spike", "pos": [155680.0, 139376.2, 74.9], "turn": -3.141593, "scale": 1.0, "what": "the hide at the back of the skull", "slot": "spike/skull"}
-{"id": "stilt-reed/892244da67525ac3", "key": "ARGSrdSkullStep", "section": "show-stilt-reed/spike", "pos": [155680.0, 139428.7, 73.5], "turn": -0.0, "scale": 1.0, "what": "step before the skull"}
+{"id": "stilt-reed/59d35b5b0e311e32", "key": "ARGSrdSkull", "section": "show-stilt-reed/spike", "pos": [155680.0, 139132.0, 59.5], "turn": 1.570796, "scale": 1.0, "what": "the leviathan's skull"}
+{"id": "stilt-reed/2a433fd4babf679b", "key": "ARGSrdLeafSkull", "section": "show-stilt-reed/spike", "pos": [155680.0, 139376.2, 59.5], "turn": -3.141593, "scale": 1.0, "what": "the hide at the back of the skull", "slot": "spike/skull"}
+{"id": "stilt-reed/892244da67525ac3", "key": "ARGSrdSkullStep", "section": "show-stilt-reed/spike", "pos": [155680.0, 139428.7, 58.1], "turn": -0.0, "scale": 1.0, "what": "step before the skull"}
 {"id": "stilt-reed/d5f2d485770942c0", "key": "ARGSrdJaw", "section": "show-stilt-reed/spike", "pos": [154938.0, 139195.0, 15.4], "turn": -3.491593, "scale": 1.0, "what": "the jaw, their landing"}
 {"id": "stilt-reed/3835a5e3304b74ec", "key": "ARGSrdStreet0", "section": "show-stilt-reed/spike", "pos": [155680.0, 139566.0, 53.9], "turn": -0.0, "scale": 1.0, "what": "the street under the spine 0"}
 {"id": "stilt-reed/f047b7327782d577", "key": "ARGSrdStreet1", "section": "show-stilt-reed/spike", "pos": [155680.0, 139772.5, 53.2], "turn": -0.0, "scale": 1.0, "what": "the street under the spine 1"}
@@ -228,8 +228,8 @@
 {"id": "stilt-reed/4eee66ed355972ee", "key": "ARGSrdMarketC", "section": "show-stilt-reed/steps", "pos": [140868.0, 153545.0, 84.0], "turn": -0.0, "scale": 1.0, "what": "the shell-seller's awning"}
 {"id": "stilt-reed/3287e29e36c24a21", "key": "ARGSrdCounterC", "section": "show-stilt-reed/steps", "pos": [140868.0, 153510.0, 84.0], "turn": -0.0, "scale": 1.0, "what": "the shell-seller's counter"}
 {"id": "stilt-reed/beb37c58306e73e9", "key": "ARGSrdRackC", "section": "show-stilt-reed/steps", "pos": [140602.0, 153622.0, 84.0], "turn": -0.0, "scale": 1.0, "what": "a fish rack"}
-{"id": "stilt-reed/335d9c6993ca823d", "key": "ARGSrdSkiff", "section": "show-stilt-reed/steps", "pos": [140770.0, 153258.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a lighter-man's skiff"}
-{"id": "stilt-reed/d1ccf1314804beea", "key": "ARGSrdSkiff2", "section": "show-stilt-reed/steps", "pos": [140392.0, 153174.0, 0.0], "turn": -1.3, "scale": 1.0, "what": "a diver's skiff"}
+{"id": "stilt-reed/335d9c6993ca823d", "key": "ARGSrdSkiff", "section": "show-stilt-reed/steps", "pos": [140644.0, 153237.0, -9.1], "turn": -0.1, "scale": 1.0, "what": "a lighter-man's skiff"}
+{"id": "stilt-reed/d1ccf1314804beea", "key": "ARGSrdSkiff2", "section": "show-stilt-reed/steps", "pos": [140392.0, 153174.0, -9.1], "turn": -1.3, "scale": 1.0, "what": "a diver's skiff"}
 {"id": "stilt-reed/18a9903490ad5c1d", "key": "ARGSrdWalkLow", "section": "show-stilt-reed/steps", "pos": [140714.0, 153664.0, 84.0], "turn": -1.570796, "scale": 1.0, "what": "low way to the old villa"}
 {"id": "stilt-reed/be9dbb7fd249917e", "key": "ARGSrdWalkLow2", "section": "show-stilt-reed/steps", "pos": [140714.0, 154000.0, 84.0], "turn": -1.570796, "scale": 1.0, "what": "low way to the old villa, its far end"}
 {"id": "stilt-reed/314a5a4540270199", "key": "ARGSrdLegsWalk", "section": "show-stilt-reed/steps", "pos": [140000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "legs LegsWalk"}
@@ -287,15 +287,16 @@
 {"id": "stilt-reed/f2fbe90a2ae0b891", "key": "ARGSrdY_Pot1", "section": "show-stilt-reed/steps", "pos": [139146.0, 154210.0, 420.0], "turn": -5.2, "scale": 1.0, "what": "a pot with a plant in it steps 4"}
 {"id": "stilt-reed/d9b31b1580a5f9ff", "key": "ARGSrdY_Pot2", "section": "show-stilt-reed/steps", "pos": [139608.0, 154350.0, 420.0], "turn": -6.5, "scale": 1.0, "what": "a pot with a plant in it steps 5"}
 {"id": "stilt-reed/9ca959b4882f8ffc", "key": "ARGSrdY_Pot0", "section": "show-stilt-reed/steps", "pos": [140532.0, 153643.0, 84.0], "turn": -7.8, "scale": 1.0, "what": "a pot with a plant in it steps 6"}
-{"id": "stilt-reed/3d4a31d3b259ea91", "key": "ARGSrdY_Statue0", "section": "show-stilt-reed/steps", "pos": [140448.0, 152978.0, -87.5], "turn": -0.4, "scale": 1.0, "what": "a statue of the drowned street 0"}
-{"id": "stilt-reed/c80b3f01b94e1e8b", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [140448.0, 152978.0, -87.5], "turn": -0.4, "scale": 1.0, "what": "its plinth 0"}
-{"id": "stilt-reed/b9c3f818389def38", "key": "ARGSrdY_Statue1", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -94.5], "turn": 0.5, "scale": 1.0, "what": "a statue of the drowned street 1"}
-{"id": "stilt-reed/98a3a43cbdb061a6", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -94.5], "turn": 0.5, "scale": 1.0, "what": "its plinth 1"}
-{"id": "stilt-reed/5f66e9a6a6046b80", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [139874.0, 152810.0, 38.5], "turn": -0.0, "scale": 1.0, "what": "drifting shines 0"}
-{"id": "stilt-reed/82c38fe5ebc817b6", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [140616.0, 153062.0, 56.0], "turn": -1.0, "scale": 1.0, "what": "drifting shines 1"}
-{"id": "stilt-reed/0546b59708d73440", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [139048.0, 153398.0, 49.0], "turn": -2.0, "scale": 1.0, "what": "drifting shines 2"}
-{"id": "stilt-reed/6dfb1287fa9e7d4e", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [141302.0, 153440.0, 63.0], "turn": -3.0, "scale": 1.0, "what": "drifting shines 3"}
-{"id": "stilt-reed/47032d2edece8533", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [140210.0, 153188.0, 35.0], "turn": -4.0, "scale": 1.0, "what": "drifting shines 4"}
+{"id": "stilt-reed/e4802e2955a14746", "key": "ARGSrdY_StepsW", "section": "show-stilt-reed/steps", "pos": [140882.0, 153146.0, -84.0], "turn": -1.570796, "scale": 1.0, "what": "steps from the water boards down into the water"}
+{"id": "stilt-reed/2ecfbbc49b1fde1b", "key": "ARGSrdY_Statue0", "section": "show-stilt-reed/steps", "pos": [140448.0, 152978.0, -87.5], "turn": -0.4, "scale": 1.0, "what": "a statue of the drowned street 0"}
+{"id": "stilt-reed/881ff7517305f09f", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [140448.0, 152978.0, -87.5], "turn": -0.4, "scale": 1.0, "what": "its plinth 0"}
+{"id": "stilt-reed/4ac3d4fdf57ac445", "key": "ARGSrdY_Statue1", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -94.5], "turn": 0.5, "scale": 1.0, "what": "a statue of the drowned street 1"}
+{"id": "stilt-reed/c19c3287fd17930f", "key": "ARGSrdY_Plinth", "section": "show-stilt-reed/steps", "pos": [139412.0, 153034.0, -94.5], "turn": 0.5, "scale": 1.0, "what": "its plinth 1"}
+{"id": "stilt-reed/6731665e09479d29", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [139874.0, 152810.0, 38.5], "turn": -0.0, "scale": 1.0, "what": "drifting shines 0"}
+{"id": "stilt-reed/f3446b09c7c2bab9", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [140616.0, 153062.0, 56.0], "turn": -1.0, "scale": 1.0, "what": "drifting shines 1"}
+{"id": "stilt-reed/aa27874c1e8d2f23", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [139048.0, 153398.0, 49.0], "turn": -2.0, "scale": 1.0, "what": "drifting shines 2"}
+{"id": "stilt-reed/161ef2f79cfd04f7", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [141302.0, 153440.0, 63.0], "turn": -3.0, "scale": 1.0, "what": "drifting shines 3"}
+{"id": "stilt-reed/5332ea887ebd277f", "key": "ARGSrdY_Shine", "section": "show-stilt-reed/steps", "pos": [140210.0, 153188.0, 35.0], "turn": -4.0, "scale": 1.0, "what": "drifting shines 4"}
 {"id": "stilt-reed/c2f2e941c9d494dc", "key": "ARGSrdBayQ0", "section": "show-stilt-reed/harbour", "pos": [152180.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 0"}
 {"id": "stilt-reed/b189f499dc98e123", "key": "ARGSrdBayQ1", "section": "show-stilt-reed/harbour", "pos": [152516.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 1"}
 {"id": "stilt-reed/dbe7eae11be53eeb", "key": "ARGSrdBayW0", "section": "show-stilt-reed/harbour", "pos": [152852.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "arcade bay 2"}
@@ -340,7 +341,7 @@
 {"id": "stilt-reed/708d4367c930a775", "key": "ARGSrdBollard", "section": "show-stilt-reed/harbour", "pos": [152236.0, 153737.5, 84.0], "turn": -0.0, "scale": 1.0, "what": "a bollard 0"}
 {"id": "stilt-reed/60e4c4f5de6dbd19", "key": "ARGSrdBollard", "section": "show-stilt-reed/harbour", "pos": [152544.0, 153737.5, 84.0], "turn": -1.0, "scale": 1.0, "what": "a bollard 1"}
 {"id": "stilt-reed/6183d93d391bf5d8", "key": "ARGSrdBollard", "section": "show-stilt-reed/harbour", "pos": [152824.0, 153737.5, 84.0], "turn": -2.0, "scale": 1.0, "what": "a bollard 2"}
-{"id": "stilt-reed/887b4e8688ed2722", "key": "ARGSrdLighter", "section": "show-stilt-reed/harbour", "pos": [152712.0, 153580.0, 0.0], "turn": -0.05, "scale": 1.0, "what": "a lighter at the quay"}
+{"id": "stilt-reed/887b4e8688ed2722", "key": "ARGSrdLighter", "section": "show-stilt-reed/harbour", "pos": [152712.0, 153580.0, -9.1], "turn": -0.05, "scale": 1.0, "what": "a lighter at the quay"}
 {"id": "stilt-reed/d07e2a56626b283e", "key": "ARGSrdHull", "section": "show-stilt-reed/harbour", "pos": [155218.0, 154630.0, 91.0], "turn": -3.561593, "scale": 1.0, "what": "half a ship, upside down"}
 {"id": "stilt-reed/00ea151f00ae16d9", "key": "ARGSrdHullFloor", "section": "show-stilt-reed/harbour", "pos": [155141.3, 154595.7, 89.6], "turn": -3.561593, "scale": 1.0, "what": "the hull's floor"}
 {"id": "stilt-reed/db1e0d27d2dfa7b8", "key": "ARGSrdHullLegs", "section": "show-stilt-reed/harbour", "pos": [154000.0, 154000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the hull's legs"}
@@ -411,19 +412,25 @@
 {"id": "stilt-reed/292c98706f88ec3a", "key": "ARGSrdY_Weed0", "section": "show-stilt-reed/harbour", "pos": [153692.0, 153991.6, 77.0], "turn": -0.0, "scale": 1.0, "what": "weed and roots on the brick 4"}
 {"id": "stilt-reed/17d78db241cec6c8", "key": "ARGSrdY_FlagE", "section": "show-stilt-reed/harbour", "pos": [152852.0, 153974.8, 269.5], "turn": -0.0, "scale": 1.0, "what": "a cloth on the pier, for the pilots to steer by"}
 {"id": "stilt-reed/eb7793e49e60e9c7", "key": "ARGSrdY_FlagW", "section": "show-stilt-reed/harbour", "pos": [153524.0, 153974.8, 269.5], "turn": -0.0, "scale": 1.0, "what": "a cloth on the pier"}
-{"id": "stilt-reed/5545fd87c7131ecf", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [152348.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 0"}
-{"id": "stilt-reed/2ded8409ba3d45d0", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [152684.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 1"}
-{"id": "stilt-reed/0ee72279ece066f6", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153020.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 2"}
-{"id": "stilt-reed/ef3d4c1d7c584f1c", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153356.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 3"}
-{"id": "stilt-reed/e9a00bbede29855d", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153692.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 4"}
-{"id": "stilt-reed/9a1366a353a72b4d", "key": "ARGSrdY_Pipe", "section": "show-stilt-reed/harbour", "pos": [155281.0, 154735.0, 248.5], "turn": -0.0, "scale": 1.0, "what": "the galley's pipe, up through her side"}
-{"id": "stilt-reed/00159d92f32ec75b", "key": "ARGSrdY_WashE", "section": "show-stilt-reed/harbour", "pos": [154784.0, 154182.0, 203.0], "turn": -0.5, "scale": 1.0, "what": "washing between the masts"}
-{"id": "stilt-reed/8b136ee5430b1167", "key": "ARGSrdY_CoilE", "section": "show-stilt-reed/harbour", "pos": [155008.0, 154112.0, 68.7], "turn": -0.0, "scale": 1.0, "what": "hauling cable, as thick as a wrist"}
-{"id": "stilt-reed/fae1ee0f7ea65182", "key": "ARGSrdY_CoilE2", "section": "show-stilt-reed/harbour", "pos": [155372.0, 154462.0, 71.4], "turn": -1.0, "scale": 1.0, "what": "hauling cable"}
-{"id": "stilt-reed/31d0bbfd3bb740e9", "key": "ARGSrdY_Oars", "section": "show-stilt-reed/harbour", "pos": [155064.0, 154448.0, 69.2], "turn": -0.42, "scale": 1.0, "what": "sweeps against her side"}
-{"id": "stilt-reed/b4233888c09e005a", "key": "ARGSrdY_Strakes", "section": "show-stilt-reed/harbour", "pos": [155078.0, 153692.0, 69.4], "turn": -0.5, "scale": 1.0, "what": "her planks, sorted"}
-{"id": "stilt-reed/577ad3d3464860cb", "key": "ARGSrdY_Wreck", "section": "show-stilt-reed/harbour", "pos": [154798.0, 153678.0, -4.1], "turn": -1.15, "scale": 1.0, "what": "the ribs of one that was taken apart last"}
-{"id": "stilt-reed/7657e03cd5f46a75", "key": "ARGSrdY_Strakes", "section": "show-stilt-reed/harbour", "pos": [155722.0, 153468.0, 72.4], "turn": -1.9, "scale": 1.0, "what": "her planks, sorted, by the slip"}
+{"id": "stilt-reed/0b965ae45ead11b8", "key": "ARGSrdY_Pier", "section": "show-stilt-reed/harbour", "pos": [152852.0, 153998.6, 0.0], "turn": -0.0, "scale": 1.0, "what": "a pier of the arcade 2"}
+{"id": "stilt-reed/5ff20f18f82370da", "key": "ARGSrdY_Pier", "section": "show-stilt-reed/harbour", "pos": [153188.0, 153998.6, 0.0], "turn": -0.0, "scale": 1.0, "what": "a pier of the arcade 3"}
+{"id": "stilt-reed/447b7e25dd4fd1c2", "key": "ARGSrdY_Pier", "section": "show-stilt-reed/harbour", "pos": [153524.0, 153998.6, 0.0], "turn": -0.0, "scale": 1.0, "what": "a pier of the arcade 4"}
+{"id": "stilt-reed/70984f504b0865e7", "key": "ARGSrdY_StepsV", "section": "show-stilt-reed/harbour", "pos": [153118.0, 153828.5, 0.0], "turn": -0.0, "scale": 1.0, "what": "steps from the landing down into the water"}
+{"id": "stilt-reed/71450662408f8339", "key": "ARGSrdY_RigA", "section": "show-stilt-reed/harbour", "pos": [154868.0, 154112.0, 43.2], "turn": -0.0, "scale": 1.0, "what": "the stays of the first mast"}
+{"id": "stilt-reed/b5e2ae047912d924", "key": "ARGSrdY_RigB", "section": "show-stilt-reed/harbour", "pos": [155428.0, 154042.0, 70.8], "turn": -0.0, "scale": 1.0, "what": "the stays of the leaning mast"}
+{"id": "stilt-reed/363f88cdddbef23e", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [152348.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 0"}
+{"id": "stilt-reed/dab6202ea0e7852c", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [152684.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 1"}
+{"id": "stilt-reed/384219a3b3ede67f", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153020.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 2"}
+{"id": "stilt-reed/86c9efaa97980d2b", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153356.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 3"}
+{"id": "stilt-reed/7c7747d04308fa76", "key": "ARGSrdY_LampArch", "section": "show-stilt-reed/harbour", "pos": [153692.0, 154014.0, 255.5], "turn": -0.0, "scale": 1.0, "what": "a lamp under the arch 4"}
+{"id": "stilt-reed/8157af491d5c89e8", "key": "ARGSrdY_Pipe", "section": "show-stilt-reed/harbour", "pos": [155281.0, 154735.0, 248.5], "turn": -0.0, "scale": 1.0, "what": "the galley's pipe, up through her side"}
+{"id": "stilt-reed/27663efd8718f0ce", "key": "ARGSrdY_WashE", "section": "show-stilt-reed/harbour", "pos": [154784.0, 154182.0, 203.0], "turn": -0.5, "scale": 1.0, "what": "washing between the masts"}
+{"id": "stilt-reed/7f2fc631ec2e0af3", "key": "ARGSrdY_CoilE", "section": "show-stilt-reed/harbour", "pos": [155008.0, 154112.0, 68.7], "turn": -0.0, "scale": 1.0, "what": "hauling cable, as thick as a wrist"}
+{"id": "stilt-reed/400e8dff3ab39909", "key": "ARGSrdY_CoilE2", "section": "show-stilt-reed/harbour", "pos": [155372.0, 154462.0, 71.4], "turn": -1.0, "scale": 1.0, "what": "hauling cable"}
+{"id": "stilt-reed/139852d7c1a40069", "key": "ARGSrdY_Oars", "section": "show-stilt-reed/harbour", "pos": [155064.0, 154448.0, 69.2], "turn": -0.42, "scale": 1.0, "what": "sweeps against her side"}
+{"id": "stilt-reed/9a5ee1394f70ea9a", "key": "ARGSrdY_Strakes", "section": "show-stilt-reed/harbour", "pos": [155078.0, 153692.0, 69.4], "turn": -0.5, "scale": 1.0, "what": "her planks, sorted"}
+{"id": "stilt-reed/b850fff41d3b5989", "key": "ARGSrdY_Wreck", "section": "show-stilt-reed/harbour", "pos": [154798.0, 153678.0, -4.1], "turn": -1.15, "scale": 1.0, "what": "the ribs of one that was taken apart last"}
+{"id": "stilt-reed/fe3249c4a47b15e1", "key": "ARGSrdY_Strakes", "section": "show-stilt-reed/harbour", "pos": [155722.0, 153468.0, 72.4], "turn": -1.9, "scale": 1.0, "what": "her planks, sorted, by the slip"}
 {"id": "stilt-reed/35b10255893e7940", "key": "ARGSrdGal0", "section": "show-stilt-reed/gallery", "pos": [168000.0, 140000.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "gallery bay 0"}
 {"id": "stilt-reed/ef8d87b575f65e7a", "key": "ARGSrdGal1", "section": "show-stilt-reed/gallery", "pos": [168168.0, 140000.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "gallery bay 1"}
 {"id": "stilt-reed/df16653435a4f2dd", "key": "ARGSrdGal2", "section": "show-stilt-reed/gallery", "pos": [168336.0, 140000.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "gallery bay 2"}
@@ -452,7 +459,7 @@
 {"id": "stilt-reed/841fe3863aa3536c", "key": "ARGSrdBurnt7", "section": "show-stilt-reed/gallery", "pos": [168000.0, 140000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "burnt stakes 7"}
 {"id": "stilt-reed/9e184b07301d00db", "key": "ARGSrdBurnt8", "section": "show-stilt-reed/gallery", "pos": [168000.0, 140000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "burnt stakes 8"}
 {"id": "stilt-reed/a2dbd737a2dba9a7", "key": "ARGSrdJettyB", "section": "show-stilt-reed/gallery", "pos": [168224.0, 138978.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the landing"}
-{"id": "stilt-reed/dfed53aa33a9c1b4", "key": "ARGSrdCanoeB", "section": "show-stilt-reed/gallery", "pos": [168350.0, 138698.0, 0.0], "turn": -1.5, "scale": 1.0, "what": "a canoe"}
+{"id": "stilt-reed/dfed53aa33a9c1b4", "key": "ARGSrdCanoeB", "section": "show-stilt-reed/gallery", "pos": [168350.0, 138698.0, -9.1], "turn": -1.5, "scale": 1.0, "what": "a canoe"}
 {"id": "stilt-reed/57115dcab1316ff9", "key": "ARGSrdGraveB0", "section": "show-stilt-reed/gallery", "pos": [167888.0, 139482.0, 45.3], "turn": -0.0, "scale": 1.0, "what": "a burnt grave-post 0"}
 {"id": "stilt-reed/7b11f9c6e50b49de", "key": "ARGSrdGraveB1", "section": "show-stilt-reed/gallery", "pos": [167972.0, 139440.0, 45.3], "turn": -1.0, "scale": 1.0, "what": "a burnt grave-post 1"}
 {"id": "stilt-reed/fec609763c0bb83b", "key": "ARGSrdGraveB2", "section": "show-stilt-reed/gallery", "pos": [168056.0, 139496.0, 47.0], "turn": -2.0, "scale": 1.0, "what": "a burnt grave-post 2"}
@@ -474,9 +481,15 @@
 {"id": "stilt-reed/61d738a895050903", "key": "ARGSrdY_Lit", "section": "show-stilt-reed/gallery", "pos": [168756.0, 140082.6, 248.5], "turn": -0.0, "scale": 1.0, "what": "a lit blind at the back of the gallery 4"}
 {"id": "stilt-reed/2c348ba00afec3c1", "key": "ARGSrdY_Lit", "section": "show-stilt-reed/gallery", "pos": [168252.0, 140082.6, 430.5], "turn": -0.0, "scale": 1.0, "what": "a lit blind at the back of the gallery 5"}
 {"id": "stilt-reed/c26780a0a2dc9e8a", "key": "ARGSrdY_Lit", "section": "show-stilt-reed/gallery", "pos": [168588.0, 140082.6, 430.5], "turn": -0.0, "scale": 1.0, "what": "a lit blind at the back of the gallery 6"}
-{"id": "stilt-reed/cbb3ef1ab861946f", "key": "ARGSrdY_ClothA", "section": "show-stilt-reed/gallery", "pos": [168168.0, 139886.6, 567.0], "turn": -0.0, "scale": 1.0, "what": "red cloth on the third gallery"}
-{"id": "stilt-reed/688baef7e46bddfb", "key": "ARGSrdY_ClothB", "section": "show-stilt-reed/gallery", "pos": [168672.0, 139886.6, 567.0], "turn": -0.0, "scale": 1.0, "what": "red cloth on the third gallery, east"}
-{"id": "stilt-reed/ae7e642f931cbc88", "key": "ARGSrdY_Cart", "section": "show-stilt-reed/gallery", "pos": [167692.0, 139342.0, 43.6], "turn": -0.35, "scale": 1.0, "what": "an ore cart with a garden in it"}
-{"id": "stilt-reed/57bcf4e369d0cfc6", "key": "ARGSrdY_Blades", "section": "show-stilt-reed/gallery", "pos": [168070.0, 139762.0, 50.1], "turn": -0.3, "scale": 1.0, "what": "black glass blades on a rack, made fast"}
-{"id": "stilt-reed/0d931ee2200407d5", "key": "ARGSrdY_Peat", "section": "show-stilt-reed/gallery", "pos": [167538.0, 139580.0, 48.4], "turn": -0.5, "scale": 1.0, "what": "the ground still burns here"}
-{"id": "stilt-reed/5f6da7d363ab22d2", "key": "ARGSrdY_ChainF", "section": "show-stilt-reed/gallery", "pos": [167776.0, 138918.5, 16.2], "turn": -0.0, "scale": 1.0, "what": "chain along the stakes"}
+{"id": "stilt-reed/37b7e2088e119852", "key": "ARGSrdY_WatchDeck", "section": "show-stilt-reed/gallery", "pos": [168420.0, 140007.0, 668.5], "turn": -0.0, "scale": 1.0, "what": "the floor of the street's watch"}
+{"id": "stilt-reed/c09d2db37a3ef255", "key": "ARGSrdY_WatchLegs", "section": "show-stilt-reed/gallery", "pos": [168000.0, 140000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "its legs"}
+{"id": "stilt-reed/092c11ab4516377e", "key": "ARGSrdY_Watch", "section": "show-stilt-reed/gallery", "pos": [168420.0, 140010.5, 668.5], "turn": -0.0, "scale": 1.0, "what": "the watch, under a roof of tarred reed"}
+{"id": "stilt-reed/86e549c694935199", "key": "ARGSrdY_WatchLamp", "section": "show-stilt-reed/gallery", "pos": [168420.0, 140007.0, 815.5], "turn": -0.0, "scale": 1.0, "what": "the watch's lamp"}
+{"id": "stilt-reed/a438f8abacbc8a7d", "key": "ARGSrdY_LadA", "section": "show-stilt-reed/gallery", "pos": [168554.4, 139877.5, 248.5], "turn": -0.0, "scale": 1.0, "what": "a ladder up the street's face"}
+{"id": "stilt-reed/a7cda100dbb506f2", "key": "ARGSrdY_LadB", "section": "show-stilt-reed/gallery", "pos": [168532.0, 139877.5, 430.5], "turn": -0.0, "scale": 1.0, "what": "the watch's ladder"}
+{"id": "stilt-reed/708a4e3f3353bbec", "key": "ARGSrdY_ClothA", "section": "show-stilt-reed/gallery", "pos": [168168.0, 139886.6, 567.0], "turn": -0.0, "scale": 1.0, "what": "red cloth on the third gallery"}
+{"id": "stilt-reed/312531aedcecfa7c", "key": "ARGSrdY_ClothB", "section": "show-stilt-reed/gallery", "pos": [168672.0, 139886.6, 567.0], "turn": -0.0, "scale": 1.0, "what": "red cloth on the third gallery, east"}
+{"id": "stilt-reed/76936f4d59d44b62", "key": "ARGSrdY_Cart", "section": "show-stilt-reed/gallery", "pos": [167692.0, 139342.0, 43.6], "turn": -0.35, "scale": 1.0, "what": "an ore cart with a garden in it"}
+{"id": "stilt-reed/137436ee6e0b012b", "key": "ARGSrdY_Blades", "section": "show-stilt-reed/gallery", "pos": [168070.0, 139762.0, 50.1], "turn": -0.3, "scale": 1.0, "what": "black glass blades on a rack, made fast"}
+{"id": "stilt-reed/f8233d47cf383f98", "key": "ARGSrdY_Peat", "section": "show-stilt-reed/gallery", "pos": [167538.0, 139580.0, 48.4], "turn": -0.5, "scale": 1.0, "what": "the ground still burns here"}
+{"id": "stilt-reed/d7b9e60802573e44", "key": "ARGSrdY_ChainF", "section": "show-stilt-reed/gallery", "pos": [167776.0, 138918.5, 16.2], "turn": -0.0, "scale": 1.0, "what": "chain along the stakes"}

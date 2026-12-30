@@ -373,7 +373,7 @@
    "light_at": [
     0.2,
     0.7,
-    0.75
+    0.95
    ]
   },
   {
@@ -810,7 +810,67 @@
    "what": "StiltHall: its cords 9"
   },
   {
-   "id": "stilt-reed/23e4d409948ca452",
+   "id": "stilt-reed/35429e324ffcd1d5",
+   "mesh": "ARGSrdDStiltHallFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2,
+    -3.2,
+    2.95
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 10"
+  },
+  {
+   "id": "stilt-reed/2ee27290468b9c17",
+   "mesh": "ARGSrdDStiltHallFish2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2,
+    -3.2,
+    2.95
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 11"
+  },
+  {
+   "id": "stilt-reed/728b9ac7b81c41bb",
+   "mesh": "ARGSrdDStiltHallHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    2.2,
+    2.9
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 12"
+  },
+  {
+   "id": "stilt-reed/3210426f95d78bed",
+   "mesh": "ARGSrdDStiltHallHerb2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    2.2,
+    2.9
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 13"
+  },
+  {
+   "id": "stilt-reed/4bb5b8d35986b7ab",
    "mesh": "ARGSrdDStiltHallPot",
    "type": "STAT",
    "slot": null,
@@ -822,10 +882,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: the stew 10"
+   "what": "StiltHall: the stew 14"
   },
   {
-   "id": "stilt-reed/f6e4202edce6c072",
+   "id": "stilt-reed/812ad9da78010268",
    "mesh": "ARGSrdDStiltHallCurtainL0",
    "type": "STAT",
    "slot": null,
@@ -837,10 +897,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps 11"
+   "what": "StiltHall: a curtain for whoever sleeps 15"
   },
   {
-   "id": "stilt-reed/fe9f8a1cbe7c398d",
+   "id": "stilt-reed/1f108e2c7126b574",
    "mesh": "ARGSrdDStiltHallCurtainU0",
    "type": "STAT",
    "slot": null,
@@ -852,10 +912,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps above 12"
+   "what": "StiltHall: a curtain for whoever sleeps above 16"
   },
   {
-   "id": "stilt-reed/010d80fa8e80b139",
+   "id": "stilt-reed/e5b91f57828d5a35",
    "mesh": "ARGSrdDStiltHallBlankL0",
    "type": "STAT",
    "slot": null,
@@ -867,10 +927,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a blanket 13"
+   "what": "StiltHall: a blanket 17"
   },
   {
-   "id": "stilt-reed/f5c60d8e0ddf8c05",
+   "id": "stilt-reed/fa0a20a81bfe1232",
    "mesh": "ARGSrdDStiltHallBlankU0",
    "type": "STAT",
    "slot": null,
@@ -882,10 +942,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blankets 14"
+   "what": "StiltHall: blankets 18"
   },
   {
-   "id": "stilt-reed/812ad9da78010268",
+   "id": "stilt-reed/4c8ebc321cd43073",
    "mesh": "ARGSrdDStiltHallCurtainL1",
    "type": "STAT",
    "slot": null,
@@ -897,10 +957,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps 15"
+   "what": "StiltHall: a curtain for whoever sleeps 19"
   },
   {
-   "id": "stilt-reed/1f108e2c7126b574",
+   "id": "stilt-reed/54a5052a6badcc63",
    "mesh": "ARGSrdDStiltHallCurtainU1",
    "type": "STAT",
    "slot": null,
@@ -912,10 +972,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps above 16"
+   "what": "StiltHall: a curtain for whoever sleeps above 20"
   },
   {
-   "id": "stilt-reed/e5b91f57828d5a35",
+   "id": "stilt-reed/369d6d5ba5212a2f",
    "mesh": "ARGSrdDStiltHallBlankL1",
    "type": "STAT",
    "slot": null,
@@ -927,10 +987,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a blanket 17"
+   "what": "StiltHall: a blanket 21"
   },
   {
-   "id": "stilt-reed/fa0a20a81bfe1232",
+   "id": "stilt-reed/e1f01c2772fffe99",
    "mesh": "ARGSrdDStiltHallBlankU1",
    "type": "STAT",
    "slot": null,
@@ -942,10 +1002,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blankets 18"
+   "what": "StiltHall: blankets 22"
   },
   {
-   "id": "stilt-reed/d496dc9dc92843e6",
+   "id": "stilt-reed/28ec3016fef7af1b",
    "mesh": "ARGSrdDStiltHallStatue",
    "type": "STAT",
    "slot": null,
@@ -957,10 +1017,10 @@
    "yaw": -0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: somebody's ancestor, with hats on 19"
+   "what": "StiltHall: somebody's ancestor, with hats on 23"
   },
   {
-   "id": "stilt-reed/6afdedf967c116f4",
+   "id": "stilt-reed/4f50fce4c1fe17f3",
    "mesh": "ARGSrdDStiltHallCloak",
    "type": "STAT",
    "slot": null,
@@ -972,10 +1032,10 @@
    "yaw": -0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a coat on the ancestor 20"
+   "what": "StiltHall: a coat on the ancestor 24"
   },
   {
-   "id": "stilt-reed/c5467c865a6d7fa7",
+   "id": "stilt-reed/bb4277fdc3047616",
    "mesh": "ARGSrdDStiltHallMosaic",
    "type": "STAT",
    "slot": null,
@@ -987,10 +1047,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a piece of a villa's floor 21"
+   "what": "StiltHall: a piece of a villa's floor 25"
   },
   {
-   "id": "stilt-reed/82425dfd228601cc",
+   "id": "stilt-reed/9099b79b0d39f0f9",
    "mesh": "ARGSrdDStiltHallHangN",
    "type": "STAT",
    "slot": null,
@@ -1002,10 +1062,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: rose cloth of the coast 22"
+   "what": "StiltHall: rose cloth of the coast 26"
   },
   {
-   "id": "stilt-reed/3ee5ae8a058a3404",
+   "id": "stilt-reed/e5fcd9b8af138eb7",
    "mesh": "ARGSrdDStiltHallHangE",
    "type": "STAT",
    "slot": null,
@@ -1017,10 +1077,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blue cloth of the coast 23"
+   "what": "StiltHall: blue cloth of the coast 27"
   },
   {
-   "id": "stilt-reed/c99cd9841758d89c",
+   "id": "stilt-reed/4b5eb751275d0e4f",
    "mesh": "ARGSrdDStiltHallHangE2",
    "type": "STAT",
    "slot": null,
@@ -1032,10 +1092,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a cloth given for a debt 24"
+   "what": "StiltHall: a cloth given for a debt 28"
   },
   {
-   "id": "stilt-reed/d873eaef2a4a3919",
+   "id": "stilt-reed/3c9b7efb847b6c01",
    "mesh": "ARGSrdDStiltHallShelfE",
    "type": "STAT",
    "slot": null,
@@ -1047,10 +1107,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: gourds and jugs 25"
+   "what": "StiltHall: gourds and jugs 29"
   },
   {
-   "id": "stilt-reed/b534c50b2896986a",
+   "id": "stilt-reed/004aaf4d48a26d23",
    "mesh": "ARGSrdDStiltHallMugs",
    "type": "STAT",
    "slot": null,
@@ -1062,10 +1122,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: cups 26"
+   "what": "StiltHall: cups 30"
   },
   {
-   "id": "stilt-reed/13835f79aa995475",
+   "id": "stilt-reed/38ccc2c7096f1046",
    "mesh": "ARGSrdDStiltHallCoil",
    "type": "STAT",
    "slot": null,
@@ -1077,10 +1137,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a diver's line 27"
+   "what": "StiltHall: a diver's line 31"
   },
   {
-   "id": "stilt-reed/7ef58bb3358d4389",
+   "id": "stilt-reed/16ce4e2f227a1299",
    "mesh": "ARGSrdDStiltHallCandles",
    "type": "STAT",
    "slot": null,
@@ -1092,7 +1152,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: candles in a dish 28"
+   "what": "StiltHall: candles in a dish 32"
   }
  ]
 }

@@ -92,6 +92,7 @@ def steps(s, g):
     for q, z in zip(s.plants[-7:], (ZH, ZH, ZR, ZR, ZR, ZR, ZL)):
         q["at"][2] += z
 
+    s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 1.7, COAST, "", seed=14), (12.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
     for i, (x, y, z, a) in enumerate(((6.4, -14.6, -1.25, .4), (-8.4, -13.8, -1.35, -.5))):
         s.put(f"Y_Statue{i}", lambda i=i: hang.statue(3.1, i+8), (x, y, z), a, f"a statue of the drowned street {i}")
@@ -133,6 +134,32 @@ def harbour(s, g):
         s.put(f"Y_Weed{i % 2}", lambda i=i: hang.roots(3.4, 22, 1.0, i+60), (x+2.4, -.12, QZ-.10 if i > 1 else RZ-.35), 0, f"weed and roots on the brick {i}")
     s.put("Y_FlagE", lambda: hang.hanging(.9, 1.9, "indigo", 1.3, 22), (X0+BAYW*2, -.36, RZ-.55), 0, "a cloth on the pier, for the pilots to steer by")
     s.put("Y_FlagW", lambda: hang.hanging(.9, 1.9, "rose", 1.0, 23), (X0+BAYW*4, -.36, RZ-.55), 0, "a cloth on the pier")
+    def pier():          # a buttress between two arches, white at its foot and head
+        m = Mesh()
+        for z0, z1, d, w, mat, c in ((-3., .35, .62, 1.0, "SrWhite", (.56, .66, .52)), (.35, RZ-.75, .44, .82, "SrBrick", (.80, .78, .74)), (RZ-.75, RZ-.45, .56, .96, "SrWhite", (.92, .90, .84))):
+            m.box(mat, (0, -d/2, z0), (w, d, z1-z0), col=c)
+        m.solid((0, -.28, (RZ-3.)/2), (.9, .56, RZ+2.4))
+        for z in (.9,):
+            craft.rope(m, [V(-.12, -.46, z), V(-.10, -.50, z-.17), V(0, -.52, z-.24), V(.10, -.50, z-.17), V(.12, -.46, z), V(0, -.46, z+.05), V(-.12, -.46, z)], .017, hang.IRON, "bar", sides=5, tail=False, col=.6)
+        return m
+    for i in (2, 3, 4):
+        s.put("Y_Pier", pier, (X0+BAYW*i, -.02, 0), 0, f"a pier of the arcade {i}")
+    s.put("Y_StepsV", lambda: old.waterstair(1.5, QZ-.02, -3.), (-12.6, -2.45, 0), 0, "steps from the landing down into the water")
+
+    def rig(h, lean, yaw):          # the stays of a mast, with a net of ratlines on two of them
+        m = Mesh()
+        t = V(lean*h*math.cos(yaw), lean*h*math.sin(yaw), h-.4)
+        F_ = [V(2.6*math.cos(a), 2.6*math.sin(a), .05) for a in (.3, .95, 2.4, 3.05, 4.6)]
+        for q in F_:
+            craft.rope(m, [q, (q+t)/2-Z*.12, t], .020, REED, sides=4, tail=False, col=.6)
+            works.pole(m, q-Z*.4, q+Z*.35, .05, DARK, sides=6)
+        for a, b in ((0, 1), (2, 3)):
+            for s_ in np.linspace(.06, .74, 13):
+                p, q = (F_[a]+(t-F_[a])*s_-Z*.48*s_*(1-s_), F_[b]+(t-F_[b])*s_-Z*.48*s_*(1-s_))
+                craft.rope(m, [p, (p+q)/2-Z*.04, q], .010, REED, sides=3, tail=False, col=.7)
+        return m
+    s.put("Y_RigA", lambda: rig(12., .10, .5), (12.4, 1.6, g(12.4, 1.6)), 0, "the stays of the first mast")
+    s.put("Y_RigB", lambda: rig(9.5, -.12, .2), (20.4, .6, g(20, .6)), 0, "the stays of the leaning mast")
     for i in range(5):
         s.put("Y_LampArch", lambda: gear.lamp(ARCHON, "rope", drop=.30), (X0+BAYW*i+2.4, .20, QZ+2.45), 0, f"a lamp under the arch {i}")
     # the haulers' shore
@@ -192,9 +219,19 @@ def gallery(s, g):
             works.pole(m, (x, -.02, .1), (x, -.02, 2.0), .035, DARK, sides=5, col=.6)
         for z in (.22, 1.9):
             works.pole(m, (-1.05, -.02, z), (1.05, -.02, z), .035, DARK, sides=5, col=.6)
+        for x in np.linspace(-.95, .35, 5):          # a lattice of split props before it
+            for a, b in ((x, x+.6), (x+.6, x)):
+                works.pole(m, (a, -.045, .25), (b, -.045, 1.87), .016, DARK, sides=4, col=.5, caps=(False, False))
         return m
     for i, (x, lv) in enumerate(((B*.5, 0), (B*3.5, 0), (B*.5, 1), (B*2.5, 1), (B*4.5, 1), (B*1.5, 2), (B*3.5, 2))):
         s.put("Y_Lit", lit, (x, 1.18, F+lv*U), 0, f"a lit blind at the back of the gallery {i}")
+    # the watch over the street: a roof on posts above the third gallery, its ladder, and ladders from floor to floor
+    s.put("Y_WatchDeck", lambda: frame.deck(4.8, 3.0, who=BURNER, edges="nesw", gaps=[("s", 3.4, 4.6)], seed=31), (B*2.5, .1, F+3*U+.80), 0, "the floor of the street's watch")
+    s.put("Y_WatchLegs", lambda: frame.piles([(B*2.5+x, .1+y) for x in (-2.2, 2.2) for y in (-1.3, 1.3)], F+3*U-.1, BURNER, -9., top=F+3*U+.55, brace=False, r=.10), (0, 0, 0), 0, "its legs")
+    s.put("Y_Watch", lambda: house.shelter(4.0, 2.5, 2.1, BURNER, "flare", 33, 1.1), (B*2.5, .15, F+3*U+.80), 0, "the watch, under a roof of tarred reed", kind="building")
+    s.put("Y_WatchLamp", lambda: gear.lamp(BURNER, "rope", drop=.35), (B*2.5, .1, F+3*U+2.9), 0, "the watch's lamp")
+    s.put("Y_LadA", lambda: works.ladder(U, DARK, REED, past=.8), (B*3.3, -1.75, F+U), 0, "a ladder up the street's face")
+    s.put("Y_LadB", lambda: works.ladder(U+.8, DARK, REED, past=.8), (B*2.5+1.6, -1.75, F+2*U), 0, "the watch's ladder")
     s.put("Y_ClothA", lambda: hang.hanging(.9, 1.7, "blood", 1.9, 30), (B*1., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery")
     s.put("Y_ClothB", lambda: hang.hanging(.9, 1.7, "blood", 1.6, 31), (B*4., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery, east")
 

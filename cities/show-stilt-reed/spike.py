@@ -3,7 +3,7 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 
 LOW = House(SPIKE, round_(5.4), [Door(0, .7, wide=1.0), Win(4, .7, wide=.6, high=.5, sill=1.2, prop=False), Win(8, .7, wide=.6, high=.5, sill=1.2, prop=False)], roof="tent", high=2.2, seed=11)
-HIGH = House(SPIKE, round_(5.4), [Door(0, .7, wide=1.0), Win(3, .7, wide=.6, high=.5, sill=1.2, prop=False), Win(9, .7, wide=.6, high=.5, sill=1.2, prop=False)], roof="tent", high=2.2, seed=12, wall="croc")
+HIGH = House(SPIKE, round_(5.4), [Door(0, .7, wide=1.0), Win(3, .7, wide=.6, high=.5, sill=1.2, prop=False), Win(9, .7, wide=.6, high=.5, sill=1.2, prop=False)], roof="tent", high=2.2, seed=12, wall="croc", wash=(1., .70, .46))
 MAST = (-21., 1.)
 A, ZA, TA = (-13.5, -7.5), 3.4, .55          # the low hut: where, how high over the water, its turn
 B, ZB, TB = (-14.0, 9.5), 5.8, math.pi-.55
@@ -82,7 +82,7 @@ def build():
     s.put("CellarLid", cellarhead, (cx, cy, g(cx, cy)), .2, "the clay head of the cellar")
     s.door("spike/cellar", "ClayCellar", "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3), turned3((0, -1.02), .2, (cx, cy), g(cx, cy)-.02), .2, "the cellar's door", out=1.2)
     s.put("LandWest", lambda: works.jetty([(0, 0), (4.6, 0)], 1.8, DARK, REED, z=.9, foot=-2.6), (-7.6, 5.2, 0), 0, "the Hutan-Tzel's landing")
-    s.put("Canoe3", lambda: works.boat(5.0, 1.1, .44, DARK, "smooth", REED, seats=2, seed=5), (-4.4, 3.4, 0), .1, "a bark canoe")
+    s.put("Canoe3", lambda: works.boat(5.0, 1.1, .44, DARK, "smooth", REED, seats=2, seed=5), (-4.4, 3.4, -.13), .1, "a bark canoe")
     naga(s, g)
     import extra
     extra.spike(s, g)
@@ -137,7 +137,7 @@ def naga(s, g):
         s.put(f"Spine{i}", lambda i=i: bone.spine(5.4, .46, i, walk=False), (RIBS, y, z+.35), math.pi/2, f"backbone {i}")
     for i in range(3):          # the tail, gone down into the mud
         s.put(f"Tail{i}", lambda i=i: bone.spine(2.4, .36-.07*i, 9+i, walk=False), (RIBS+.3*i, 7.8+2.5*i, 5.2-2.3*i*.9), math.pi/2, f"tail bone {i}")
-    zs = z0+.62
+    zs = z0+.40
     s.put("Skull", lambda: bone.skull(), (*SKULL, zs), -math.pi/2, "the leviathan's skull", kind="building")
     p = (SKULL[0], SKULL[1]+8.4*.42-.04)
     s.door("spike/skull", "SkullRoom", "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5), (*p, zs), math.pi, "the hide at the back of the skull", out=1.2)

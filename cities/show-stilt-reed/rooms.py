@@ -180,7 +180,7 @@ def cellar(r=2.7, high=2.3):
                 continue
             q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
             c = (.62 if i % 2 else .50)*(1 if i < 6 else .8)*np.array([1., .90, .82])
-            m.quad("SrClay", *q, [(Al[j+1]*r/4, i*.09), (Al[j]*r/4, i*.09), (Al[j]*r/4, i*.09+.09), (Al[j+1]*r/4, i*.09+.09)], c)
+            m.quad("SrClay", *q, [(p[0]/4+.5, p[1]/4+.5) for p in q] if i > 4 else [(Al[j+1]*r/4, i*.09), (Al[j]*r/4, i*.09), (Al[j]*r/4, i*.09+.09), (Al[j+1]*r/4, i*.09+.09)], c)
             m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
     coil = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
     for z, q in ((.02, .98), (.36, 1.0), (.72, .985), (1.07, 1.0), (1.42, .955), (1.76, .87), (2.09, .65)):          # the coils it was built of, thumbed together
@@ -416,7 +416,7 @@ def RoseHouse():
     r.goods("book", dict(on="drawers"), "household", ["book", "candle"], "a book and a candle")
     r.free("stair-n", "zone:A", "the stair goes up along it", wall="e")
     r.free("rose-e", "zone:B", "the stair comes up here", wall="e")
-    r.view("door", (-1.3, -2.35, 1.7), (.4, 1.6, 1.), 14)
+    r.view("door", (.95, -2.35, 1.7), (-1.0, 1.4, 1.0), 14)
     r.view("counter", (-1.6, 2.2, 1.7), (1.0, -1.8, .9), 14)
     r.view("above", (1.5, -2.2, 4.3), (-1.4, 1.4, 3.3), 14)
     return r

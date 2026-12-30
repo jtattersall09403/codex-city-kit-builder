@@ -282,7 +282,7 @@
    351,
    -226,
    -217,
-   413,
+   414,
    55,
    45
   ]
@@ -351,7 +351,7 @@
   "model": "Argonia\\StiltReed\\ARGSrdMaze4.nif",
   "sig": "STAT",
   "obnd": [
-   -331,
+   -332,
    -18,
    -217,
    -234,
@@ -363,7 +363,7 @@
   "model": "Argonia\\StiltReed\\ARGSrdMaze5.nif",
   "sig": "STAT",
   "obnd": [
-   -329,
+   -330,
    -247,
    -217,
    -172,
@@ -402,7 +402,7 @@
    80,
    -269,
    -217,
-   249,
+   250,
    -40,
    102
   ]
@@ -498,7 +498,7 @@
    -1237,
    89,
    -217,
-   -964,
+   -965,
    120,
    76
   ]
@@ -2975,6 +2975,18 @@
    64
   ]
  },
+ "ARGSrdY_StepsW": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_StepsW.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -63,
+   -15,
+   185,
+   63,
+   165
+  ]
+ },
  "ARGSrdY_Statue0": {
   "model": "Argonia\\StiltReed\\ARGSrdY_Statue0.nif",
   "sig": "STAT",
@@ -4079,6 +4091,54 @@
    15
   ]
  },
+ "ARGSrdY_Pier": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Pier.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -44,
+   -210,
+   35,
+   0,
+   277
+  ]
+ },
+ "ARGSrdY_StepsV": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_StepsV.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -480,
+   -225,
+   77,
+   11,
+   93
+  ]
+ },
+ "ARGSrdY_RigA": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_RigA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -185,
+   -185,
+   -25,
+   177,
+   152,
+   813
+  ]
+ },
+ "ARGSrdY_RigB": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_RigB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -185,
+   -185,
+   -25,
+   177,
+   152,
+   638
+  ]
+ },
  "ARGSrdY_LampArch": {
   "model": "Argonia\\StiltReed\\ARGSrdY_LampArch.nif",
   "sig": "STAT",
@@ -4636,11 +4696,83 @@
   "sig": "STAT",
   "obnd": [
    -74,
-   -4,
+   -5,
    7,
    74,
    2,
    140
+  ]
+ },
+ "ARGSrdY_WatchDeck": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WatchDeck.nif",
+  "sig": "STAT",
+  "obnd": [
+   -173,
+   -109,
+   -21,
+   173,
+   109,
+   81
+  ]
+ },
+ "ARGSrdY_WatchLegs": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WatchLegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   259,
+   -92,
+   570,
+   583,
+   106,
+   652
+  ]
+ },
+ "ARGSrdY_Watch": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Watch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -224,
+   -174,
+   -21,
+   224,
+   174,
+   323
+  ]
+ },
+ "ARGSrdY_WatchLamp": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_WatchLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -17,
+   -72,
+   16,
+   16,
+   10
+  ]
+ },
+ "ARGSrdY_LadA": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_LadA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -30,
+   -3,
+   21,
+   6,
+   239
+  ]
+ },
+ "ARGSrdY_LadB": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_LadB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -38,
+   -3,
+   21,
+   6,
+   295
   ]
  },
  "ARGSrdY_ClothA": {
@@ -5105,7 +5237,7 @@
   "obnd": [
    -168,
    -190,
-   -9,
+   -14,
    168,
    190,
    358
@@ -5307,11 +5439,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDPostHouseSlot.nif",
   "sig": "STAT",
   "obnd": [
-   -36,
-   -18,
-   -1,
-   36,
-   18,
+   -72,
+   -52,
+   -112,
+   72,
+   52,
    4
   ]
  },
@@ -5633,8 +5765,8 @@
   "obnd": [
    -37,
    -7,
-   -31,
-   38,
+   -30,
+   37,
    4,
    2
   ]
@@ -6296,7 +6428,7 @@
    -8,
    342,
    200,
-   247
+   245
   ]
  },
  "ARGSrdInSkullFloor": {
@@ -6460,10 +6592,10 @@
   "sig": "STAT",
   "obnd": [
    -177,
-   -162,
-   62,
+   -161,
+   52,
    15,
-   158,
+   157,
    113
   ]
  },
@@ -6659,6 +6791,54 @@
    101
   ]
  },
+ "ARGSrdDStiltHallFish2": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallFish2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -6,
+   -33,
+   56,
+   6,
+   3
+  ]
+ },
+ "ARGSrdDStiltHallFish2Cords": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallFish2Cords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -1,
+   0,
+   50,
+   1,
+   88
+  ]
+ },
+ "ARGSrdDStiltHallHerb2": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallHerb2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -6,
+   -32,
+   49,
+   6,
+   6
+  ]
+ },
+ "ARGSrdDStiltHallHerb2Cords": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallHerb2Cords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -1,
+   0,
+   43,
+   1,
+   190
+  ]
+ },
  "ARGSrdDStiltHallPot": {
   "model": "Argonia\\StiltReed\\ARGSrdDStiltHallPot.nif",
   "sig": "STAT",
@@ -6676,10 +6856,10 @@
   "sig": "STAT",
   "obnd": [
    -76,
-   -4,
+   -5,
    -80,
    76,
-   4,
+   5,
    2
   ]
  },
@@ -6688,10 +6868,10 @@
   "sig": "STAT",
   "obnd": [
    -76,
-   -4,
+   -5,
    -39,
    76,
-   4,
+   5,
    2
   ]
  },
@@ -6724,10 +6904,10 @@
   "sig": "STAT",
   "obnd": [
    -76,
-   -4,
+   -5,
    -80,
    76,
-   4,
+   5,
    2
   ]
  },
@@ -6736,10 +6916,10 @@
   "sig": "STAT",
   "obnd": [
    -76,
-   -4,
+   -5,
    -39,
    76,
-   4,
+   5,
    2
   ]
  },
@@ -7288,9 +7468,9 @@
   "sig": "STAT",
   "obnd": [
    -33,
-   -24,
-   0,
-   33,
+   -25,
+   -1,
+   66,
    24,
    217
   ]
@@ -7493,8 +7673,8 @@
   "obnd": [
    -47,
    -27,
-   0,
-   47,
+   -1,
+   79,
    26,
    179
   ]
@@ -7540,10 +7720,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -4,
+   -5,
    -124,
    39,
-   4,
+   5,
    1
   ]
  },
@@ -7552,10 +7732,10 @@
   "sig": "STAT",
   "obnd": [
    -39,
-   -4,
+   -5,
    -124,
    39,
-   4,
+   5,
    1
   ]
  },
@@ -7619,6 +7799,30 @@
    9
   ]
  },
+ "ARGSrdDHullHouseNetB": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHullHouseNetB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -37,
+   -46,
+   40,
+   33,
+   2
+  ]
+ },
+ "ARGSrdDHullHouseHerbB": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHullHouseHerbB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -6,
+   -34,
+   39,
+   6,
+   2
+  ]
+ },
  "ARGSrdDHullHouseFid": {
   "model": "Argonia\\StiltReed\\ARGSrdDHullHouseFid.nif",
   "sig": "STAT",
@@ -7661,7 +7865,7 @@
   "obnd": [
    -32,
    -7,
-   -29,
+   -28,
    32,
    7,
    2

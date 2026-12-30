@@ -234,11 +234,11 @@
    "id": "burner-1",
    "kind": "coals",
    "at": [
-    1.62,
+    1.54,
     -1.86,
-    0.2
+    0.14
    ],
-   "width": 0.22,
+   "width": 0.2,
    "light": true,
    "fixture": "the stove's fire door",
    "light_at": [

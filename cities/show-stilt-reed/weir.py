@@ -4,7 +4,7 @@ from base import *  # noqa: F403
 
 W = RIVER
 WEIR = House(W, back(6, 9.6, 1.8), [Door(0, 1.2), Win(2, 1.5), Win(2, 4.6), Win(6, 3.0)], roof="back", over=1.1, high=2.1, gables=(0, 4), pitch=.62, seed=3, hatch=(-2.75, -.5, -1.7, 1.75), smoke=True)
-POST = House(W, square(3.6, 4.2), [Door(0, 1.8), Win(1, 2.1), Win(3, 2.1), Win(2, 1.8)], roof="flare", over=.75, pitch=1.15, seed=5, high=2.3)
+POST = House(W, square(3.6, 4.2), [Door(0, 1.8), Win(1, 2.1), Win(3, 2.1), Win(2, 1.8)], roof="flare", over=.75, pitch=1.15, seed=5, high=2.3, hatch=(-.42, .40, .62, .86))
 H0, H1 = 2.2, 4.6
 AT = (-7., 3.)               # the round-backed house
 MID = (1.4, 2.4)             # the maze's heart, under the house on its post
@@ -96,8 +96,8 @@ def build():
     s.put("Stair12", lambda: frame.stair(1.2, who=W), (-7.2, -8.0, 1.0), math.pi/2, "stair to the landing")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-6.0, -12.9, 1.0), 0, "mooring post")
     s.put("Moor", lambda: frame.mooring(1.0, -3.2, W), (-8.4, -10.4, 1.0), 1, "mooring post, west")
-    s.put("Canoe", lambda: works.boat(5.2, 1.15, .46, W.wood, "smooth", REED, seats=2), (-5.3, -11.2, 0), -1.5, "the gar-hunter's boat")
-    s.put("Canoe2", lambda: works.boat(4.4, 1.05, .42, W.wood, "lapped", REED, seats=2, seed=3), (-9.4, -12.4, 0), -1.9, "the ferryman's boat")
+    s.put("Canoe", lambda: works.boat(5.2, 1.15, .46, W.wood, "smooth", REED, seats=2), (-5.3, -11.2, -.13), -1.5, "the gar-hunter's boat")
+    s.put("Canoe2", lambda: works.boat(4.4, 1.05, .42, W.wood, "lapped", REED, seats=2, seed=3), (-9.4, -12.4, -.13), -1.9, "the ferryman's boat")
     for i, (x, y, a) in enumerate(((-7.6, -10.6, 1.4), (-6.8, -11.6, 1.8))):
         s.put("Trap", lambda: water.trap(), (x, y, 1.0), a, f"an eel trap {i}")
     s.put("Trap2", lambda: water.trap(1.5, .3, 2, 0), (-14.2, 2.3, -.1), .1, "an eel trap in the weir")

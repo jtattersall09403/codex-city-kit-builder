@@ -24,6 +24,12 @@ def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, bo
         h = (H(S[i])+H(S[i+1]))/2
         t = np.asarray(who.tint)*R.uniform(.78, .98)
         cover.mat(m, a, b, foot, h-.10-foot, REED, col=t, row="cane", seed=i, both=both)
+        u = unit(b-a)
+        for r_, z in enumerate(np.arange(.06, h-.16, .19)):          # thick withies in and out of the stakes, over the fine weave
+            for sd in ((-1, 1) if both else (-1,)):
+                o = V(-u[1], u[0], 0)*sd
+                k = .085 if (i+r_) % 2 else .035
+                craft.rope(m, [a+o*(.12-k)+Z*z, (a+b)/2+o*k*.9+Z*(z+R.uniform(-.02, .02)), b+o*k+Z*z], .021, REED, "bark", sides=3, col=t*R.uniform(.72, 1.12), tail=False)
         if crest:
             for k in range(3):          # the last withies, thick enough to walk a hand along
                 off = .055*(1 if (i+k) % 2 else -1)

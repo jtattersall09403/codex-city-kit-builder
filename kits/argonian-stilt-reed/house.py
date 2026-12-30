@@ -155,9 +155,9 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
             if (k+seed) % 2 or n == 1:
-                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*np.array([.44, .43, .45]), ragged=.02, wide=.26)
+                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*np.array([.20, .19, .20]), ragged=.02, wide=.26)
             else:
-                cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*1.25, seed=seed+k, ragged=0., ties=(.12, .5, .88))
+                cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*(.80, .72, .62), seed=seed+k, ragged=0., ties=(.12, .5, .88))
     elif wall == "plank":
         planks(m, a, b, z0, high, who.wood, seed, col=wash, ragged=ragged or .02)
     elif wall in SKINS:
@@ -223,6 +223,7 @@ def frame_(m, h, p, u, o, inside):
     n = V(u[1], -u[0], 0)
     w, t, wood = o.wide, o.high, h.who.wood
     thick = .20 if h.stuff in FLAT else .14
+    who_reed = WOOD
     R = chance((h.seed, o.edge, o.at, o.floor))
     for s in (-1, 1):
         craft.member(m, p+u*s*(w/2+.03)-Z*(.06 if isinstance(o, Win) else .02), p+u*s*(w/2+.03)+Z*(t+.05), .09, thick, wood, "beam0", up=n, col=.95, seed=R.randrange(99), ends=(False, True))
@@ -233,7 +234,19 @@ def frame_(m, h, p, u, o, inside):
         U = R.random()
         uv = [(U, 0), (U+w, 0), (U+w, t), (U, t)]
         m.quad("SrGlass", *q, uv, PANE)
-        m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
+        if not inside:
+            m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
+        else:          # seen from the room: the light, and before it the reeds of the blind, their two cords, and a hand's width left open at the sill
+            back = [x+n*.03 for x in q]
+            m.quad("SrGlass", *back[::-1], uv[::-1], PANE*(.62, .56, .50))
+            foot_, k = .10+.10*((o.at*7) % 1), 0
+            while foot_+k*.062 < t-.02:
+                z = foot_+k*.062
+                works.pole(m, p-u*(w/2-.02)-n*.035+Z*(z+R.uniform(-.004, .004)), p+u*(w/2-.02)-n*.035+Z*(z+R.uniform(-.006, .006)), .021, who_reed, sides=4, col=R.uniform(.62, .95), caps=(False, False), taper=1.)
+                k += 1
+            for x in (-w*.28, w*.28):
+                craft.rope(m, [p+u*x-n*.062+Z*(t-.01), p+u*x-n*.062+Z*(foot_-.05)], .006, REED, sides=3, tail=False, col=.6)
+            works.pole(m, p-u*(w/2-.01)-n*.04+Z*foot_, p+u*(w/2-.01)-n*.04+Z*foot_, .028, wood, sides=5, col=.8, taper=1.)
         if not inside and o.prop:          # a mat on a frame, propped out from its head
             A = p+Z*(t+.10)+n*(thick/2+.03)
             d = unit(n*.80-Z*.62)
@@ -318,7 +331,7 @@ def roof(m, h, z, inside=False, seed=0):
     base = z-f0(h.over)+.03
     sec = (lambda d: f0(d)) if not inside else (lambda d: f0(d+h.over-over))
     tone = lambda q: 1.-.34*float(np.clip((q[2]-(base+f0(D0)*.80))/(f0(D0)*.25+.01), 0, 1))*h.smoke
-    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72 if not inside else 1.4, sheaf=.6 if not inside else 1.2, tint=tone, wood=None, under="thatch" if inside else True)
+    peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_*(1. if not inside else .52), seed=h.seed, course=.72 if not inside else 1.4, sheaf=.6 if not inside else 1.2, tint=tone, wood=None, under="thatch" if inside else True)
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
         gable(m, h, z, base, f0, inside)
@@ -334,6 +347,7 @@ def roof(m, h, z, inside=False, seed=0):
     else:          # rafters to the crown, purlins, and the smoke-dark tie poles
         K = [q-Z*.10 for q, _ in top]
         n = len(p)
+        c_ = p.mean(0)
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
             L = np.hypot(*(b-a))
@@ -360,6 +374,10 @@ def roof(m, h, z, inside=False, seed=0):
                 line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)
                 if np.linalg.norm(line[-1]-line[0]) < .25:
                     continue
+                for f0_, f1_ in zip(line, line[1:]):          # the straw's loose ends come through over each withy
+                    if np.linalg.norm(f1_-f0_) > .2:
+                        dn = unit(V(*((a+b)/2-c_), 0)*.8-Z)
+                        cover.fringe(m, f0_+Z*.02, f1_+Z*.02, dn, R.uniform(.26, .40), unit(V(*(c_-(a+b)/2), 0)*.5-Z), REED, col=np.asarray(who.tint)*R.uniform(.42, .70))
                 for w0, w1 in zip(line, line[1:]):
                     works.pole(m, w0, w1, r_, who.wood, seed=i+t, sides=4, col=.80 if t < 3 else .55, taper=1., caps=(False, False))
                 if t < 3:

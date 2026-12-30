@@ -93,15 +93,19 @@ def PostHouse(r):
 
     def slot():
         m = Mesh()
-        w, l = .95, .42
-        G = np.array([V(-w/2, -l/2, .012), V(w/2, -l/2, .012), V(w/2, l/2, .012), V(-w/2, l/2, .012)])
-        m.quad("SrGlass", *G, [(.0, .05), (.3, .05), (.3, .07), (.0, .07)], np.array([.22, .80, .52]))
-        for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):
-            craft.member(m, G[a]+Z*.01, G[b]+Z*.01, .07, .05, WOOD, "beam1", col=.8)
-        for x in (-.16, .16):
-            craft.member(m, (x, -l/2, .02), (x, l/2, .02), .04, .04, WOOD, "beam0", col=.7)
+        w, l = 1.04, .46
+        G = np.array([V(-w/2-.5, -l/2-.5, -1.6), V(w/2+.5, -l/2-.5, -1.6), V(w/2+.5, l/2+.5, -1.6), V(-w/2-.5, l/2+.5, -1.6)])
+        m.quad("SrGlass", *G, [(.0, .05), (.3, .05), (.3, .07), (.0, .07)], np.array([.10, .42, .28]))
+        E = [V(-w/2, -l/2, 0), V(w/2, -l/2, 0), V(w/2, l/2, 0), V(-w/2, l/2, 0)]
+        for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):          # the shaft, lined with boards, and its kerb
+            for k in range(6):
+                craft.member(m, E[a]-Z*(.12+.26*k), E[b]-Z*(.12+.26*k), .05, .25, WOOD, works.BOARDS[k % 4], arris=0, up=(0, 0, 1), col=np.array([.7, .85, .72])*(.8-.09*k))
+            craft.member(m, E[a]+Z*.01, E[b]+Z*.01, .08, .07, WOOD, "beam1", col=.8)
+        for x in (-.26, 0, .26):
+            works.pole(m, (x, -l/2, .015), (x, l/2, .015), .022, WOOD, sides=6, col=.7)
+        m.solid((0, 0, -.03), (w, l, .06))
         return m
-    d("Slot", slot, (.1, .62, 0), 0, "the slot they watch the lane through")
+    d("Slot", slot, (.1, .63, 0), 0, "the slot they watch the lane through")
 
 
 def _hut(r, h, high):
@@ -273,8 +277,8 @@ def SkullRoom(r):
                 o = V(0, -side, -.35*t)
                 return V(x, y, z)+o*.05, unit(o)
             return P
-        hang.handprints(m, wall(1), 6, 3)
-        hang.handprints(m, wall(-1), 7, 4)
+        hang.handprints(m, wall(1), 4, 3, (.30, .10, .07))
+        hang.handprints(m, wall(-1), 4, 4, (.30, .10, .07))
         return m
     d("Hands", hands, (0, 0, 0), 0, "a hand on the bone for each boat")
 
@@ -307,6 +311,8 @@ def StiltHall(r):
     d.over("NetB", lambda: hang.netdrape(2.0, 1.4, .42, 2, 3), -1.75, 1.0, 3.25, 1.2, 1.8, "a net with its glass floats")
     d.over("Fish", lambda: hang.line(1.4, ["fish", "fish", "onion"], 9, 6), -1.35, -1.55, 3.0, P2, 1.2, "fish and onions")
     d.over("Herbs", lambda: hang.line(1.5, "herb", 9, 7), 1.9, .9, 2.9, 0, 1.3, "herbs over the counter")
+    d.over("Fish2", lambda: hang.line(1.6, ["fish", "herb", "fish", "float"], 12, 16), .2, -3.2, 2.95, .1, 1.4, "fish over the long table")
+    d.over("Herb2", lambda: hang.line(1.4, ["herb", "onion", "herb"], 9, 17), -.6, 2.2, 2.9, .3, 1.2, "herbs and onions")
     d("Pot", lambda: hang.cauldron(.27, .30), (.2, .7, 1.14), .4, "the stew")
     for i, y in enumerate((-.95, -3.25)):
         d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, .78, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
@@ -355,7 +361,7 @@ def RoseHouse(r):
         m = Mesh()
         hang.helm(m, V(0, 0, 0), .15, .95, True)
         return m
-    d("Niche", lambda: hang.niche(), (-1.98, -1.72, 0), W, "a niche off a villa's wall")
+    d("Niche", lambda: hang.niche(), (-1.98, -.02, 0), W, "a niche off a villa's wall")
     d("Helm", helm_, (.35, -.25, 2.38), .5, "a centurion's helmet out of the canal")
     d("Statue", lambda: hang.statue(1.0, 5), (1.72, -.95, 0), -1.2, "a small ancestor with barnacles")
 
@@ -505,6 +511,8 @@ def HullHouse(r):
         craft.turned(m, (0, 0, .02), (1, .1, 0), [(0, .022), (.24, .003)], BEAST, "bone", sides=6)
         craft.turned(m, (.05, .12, .025), (1, -.3, 0), [(0, .03), (.10, .03), (.11, .012), (.30, .012)], WOOD, "beam0", sides=7, col=1.1)
         return m
+    d("NetB", lambda: hang.netdrape(1.1, .9, .6, 6, 7), (-1.9, -1.15, 2.40), .3, "a net hung up to dry")
+    d("HerbB", lambda: hang.line(1.1, ["fish", "herb", "onion", "fish"], 9, 13), (-2.0, .25, 2.55), P2, "fish in the stove's smoke")
     d("Fid", fid, (-.95, .18, .77), .3, "a fid and a mallet")
 
     def lantern_window():          # the stern window

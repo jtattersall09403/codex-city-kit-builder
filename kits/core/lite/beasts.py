@@ -113,6 +113,36 @@ def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1., ton
             m.quad(stock.mat, *q, uv, c)
 
 
+def skin(m, P, stock, row='bone', skip=None, out=(0, 0, 1), tone=1., up=1.):
+    """One unbroken skin over a bent grid of points P[i, j]: a skull, a coat, a mask. Its light is smooth, and the row runs on over many cells, turned back only where its own width
+    is used up, so no cell shows. tone: a colour, or one for each point [i, j, 3]; skip(i, j): a cell left open; out: which way it faces, or a function of a point; up: how much of the row's width to use before it turns."""
+    P = np.asarray(P, float)
+    n, k = P.shape[:2]
+    a, b = np.gradient(P, axis=0), np.gradient(P, axis=1)
+    N = np.cross(a, b)
+    N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
+    mid = P[n//2, k//2]
+    o = np.asarray(out(mid) if callable(out) else out, float)
+    s = np.sign(np.nansum([N[i, j] @ (np.asarray(out(P[i, j]) if callable(out) else o, float)) for i in range(0, n, max(1, n//8)) for j in range(0, k, max(1, k//8))])) or 1.
+    N *= s
+    wide = np.linalg.norm(np.diff(P, axis=1), axis=-1).mean()
+    c = max(1, int(round(stock.tall(row)*up*.88/max(wide, 1e-6))))
+    w = np.arange(k)/c
+    w = 1-np.abs((w % 2)-1)
+    v = np.asarray(stock.v(row, .06+.88*w*min(1., c*wide/(stock.tall(row)*.88))), float)
+    u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=-1).mean(1))]/stock.metres
+    C = np.broadcast_to(np.asarray(tone, float), P.shape) if np.ndim(tone) else np.full(P.shape, float(tone))
+    C = np.clip(C, 0, 1)
+    for i in range(n-1):
+        for j in range(k-1):
+            if skip and skip(i, j):
+                continue
+            q = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
+            if s < 0:
+                q = q[::-1]
+            m.quad(stock.mat, *(P[e] for e in q), [(u[e[0]], v[e[1]]) for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
+
+
 def cutout(m, outline, across, stock, row='eel', col=1., thick=.012, seed=0):
     """One flat piece of skin or shell cut to an outline, both its sides: a split fish, a sole, a shield's face. outline: points in order; across: each one's place over the row, 0 to 1."""
     O = np.asarray(outline, float)

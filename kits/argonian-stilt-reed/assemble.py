@@ -13,7 +13,7 @@ import numpy as np
 
 from stock import CUT, LOOKS, mesh
 
-FLAME = dict(lantern=((1., .66, .34), 75.), torch=((1., .55, .24), 60.), hearth=((1., .50, .22), 90.), coals=((1., .40, .16), 36.), candle=((1., .70, .40), 28.), cook=((1., .50, .22), 70.), brazier=((1., .50, .22), 80.), shut=((1., .5, .22), 20.), forge=((1., .45, .18), 90.))
+FLAME = dict(lantern=((1., .66, .34), 75.), torch=((1., .55, .24), 60.), hearth=((1., .50, .22), 90.), coals=((1., .40, .16), 22.), candle=((1., .70, .40), 28.), cook=((1., .50, .22), 70.), brazier=((1., .50, .22), 80.), shut=((1., .5, .22), 20.), forge=((1., .45, .18), 90.))
 
 
 class Site:

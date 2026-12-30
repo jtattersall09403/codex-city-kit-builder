@@ -71,7 +71,7 @@ def build():
     s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
     for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
-    s.put("Lighter", lambda: works.boat(6.4, 1.9, .7, WOOD, "lapped", REED, seats=2), (X0+7.6, -6.0, 0), .05, "a lighter at the quay")
+    s.put("Lighter", lambda: works.boat(6.4, 1.9, .7, WOOD, "lapped", REED, seats=2), (X0+7.6, -6.0, -.13), .05, "a lighter at the quay")
     east(s, g)
     import extra
     extra.harbour(s, g)

@@ -462,6 +462,17 @@
   "id": "stilt-reed/7c53d885cbe121c3"
  },
  {
+  "kind": "candle",
+  "at": [
+   168420.0,
+   140007.0,
+   755.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/ad79291c7807c5dd"
+ },
+ {
   "kind": "coals",
   "at": [
    167538.0,
@@ -471,6 +482,6 @@
   "width": 0.84,
   "light": true,
   "fixture": "the burning peat",
-  "id": "stilt-reed/ad79291c7807c5dd"
+  "id": "stilt-reed/cdd9bb912205fb81"
  }
 ]

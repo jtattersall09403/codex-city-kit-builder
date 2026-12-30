@@ -32,7 +32,7 @@ def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
 def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0):
     """A hide laced over a low frame of bone: a bed for people who keep no metal. Head at +x."""
     m = Mesh()
-    row = row or who.wall
+    row = row or "scraped"
     bone_ = "black" if who.trim == "spike" else "bone"
     for s in (-1, 1):
         beasts.bone(m, [V(-l/2-.08, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.08, s*w/2, .47)], [.05, .042, .05], BEAST, bone_, 6, knob=(1.5, 1.5), seed=s+1)
@@ -41,7 +41,10 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0):
             beasts.bone(m, [V(s*(l/2-.03), q*w/2, 0), V(s*l/2, q*w/2, .60)], [.055, .045], BEAST, bone_, 6, knob=(1.3, 1.4), seed=s+q+7)
             craft.bind(m, (s*l/2, q*w/2, .44), Z, .062, 3, REED, .014)
     S = lambda u, t: V(-l/2+.05+(l-.1)*u, -w/2+.04+(w-.08)*t, .47-.05*math.sin(math.pi*u)*math.sin(math.pi*t))
-    beasts.hide(m, S, BEAST, row, out=(0, 0, 1), seed=seed, bands=2, wide=.35, back=.6)
+    beasts.hide(m, S, BEAST, row, out=(0, 0, 1), seed=seed, bands=2, wide=.35, back=.6, col=(.62, .50, .42))
+    for s in (-1, 1):          # laced to its frame
+        T = np.linspace(-l/2+.12, l/2-.12, 23)
+        craft.rope(m, [V(x, s*(w/2+(.045 if k % 2 else -.055)), .485 if k % 2 else .478) for k, x in enumerate(T)], .010, REED, sides=4, tail=False, col=.8)
     beasts.bone(m, [V(l/2-.24, -w*.30, .53), V(l/2-.24, w*.30, .53)], [.09, .09], BEAST, "scraped", 8, flat=1.3, seed=3)
     m.solid((0, 0, .24), (l, w, .48))
     return m
@@ -78,14 +81,20 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     A = np.linspace(0, 2*math.pi, n+1)
     sq = lambda a, k: V(math.copysign(abs(math.cos(a))**.6, math.cos(a))*w/2*k, math.copysign(abs(math.sin(a))**.6, math.sin(a))*d/2*k, 0)
     G = np.array([[sq(a, k)+Z*z for a in A] for k, z in ((1.0, 0), (1.03, .10), (.97, .20), (.80, .21), (.72, .12), (.0, .11))])
-    c = np.array([.85, .95, 1.05, .75, .42, .22])[:, None, None]*np.ones((6, n+1, 3))
+    c = np.array([.62, .74, .80, .36, .14, .05])[:, None, None]*np.ones((6, n+1, 3))
     m.grid(CLAY, G, np.stack([G[..., 0]/4+G[..., 2]/4+seed*.3, G[..., 1]/4+G[..., 2]/4], -1), c, True)
     for i in range(9):
         a = i*2*math.pi/9+R.uniform(-.1, .1)
         p = sq(a, .62)+Z*.15
-        craft.turned(m, p-Z*.07, Z, [(0, .06), (.05, .095), (.12, .07), (.15, .02)], craft.Stock(CLAY, dict(all=(0, .06)), 4., "stone"), "all", sides=6, col=R.uniform(.35, .7))
+        craft.turned(m, p-Z*.07, Z, [(0, .06), (.05, .095), (.12, .07), (.15, .02)], craft.Stock(CLAY, dict(all=(0, .06)), 4., "stone"), "all", sides=6, col=R.uniform(.14, .34))
+    for i in range(16):          # what burns: black lumps with fire in their cracks
+        a, q = R.uniform(0, 6.3), R.uniform(.05, .50)
+        p = sq(a, q)+Z*.12
+        r = R.uniform(.030, .055)
+        craft.turned(m, p-Z*.02, Z, [(0, r), (r*.8, r*.95), (r*1.5, r*.25)], DARK, 'beam0', sides=5, col=.10)
+        craft.turned(m, p-Z*.02, Z, [(0, r*1.25), (r*.35, r*1.1)], craft.Stock('SrGlass', dict(all=(.20, .235)), 1., 'glass'), 'all', sides=5, col=np.array([1., .34, .08]), cap=False)
     m.solid((0, 0, .10), (w, d, .20))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, .75])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
         for s in (-1, 1):
             works.pole(m, (s*w*.44, 0, .1), (s*w*.44, 0, 1.15), .032, who.wood, sides=6, col=.7)
