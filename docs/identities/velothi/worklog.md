@@ -249,3 +249,35 @@ The comparison of all 93 indoor boards now gives the same top heights. The outdo
 The door and stair view showed where the stripes came from. Move the source one hand below the cage, as in fire-kit.md, keeping the flame inside. Vary the light across the glass sheet itself, because vertex colour has no control of the glow map. Five far arches did not help if the last lantern covered the captain's crescent. Move it with the two riding shells. Bed the extra packing in the case group so that another drawing of the same room can take them together.
 
 Keep the lower water among the eight main views and the ninth, close to the bronze, with the further views of the shoal. The street of high doors needed a view of the netch leather binding and another looking back at the lamp from the foot of the flight. The steps of the open crown are intentional masonry left unfinished. Let the corners stand but take small chips out of the edges and put the trailing growth on the returns.
+
+### After the first lamp move
+
+The driver’s room reached 93 whole and 94.33 in the squares. The wax on both shelves was drawn as lighted candles. Keep the sealed slip but give the archer charcoal and the driver leather strips. The preview feather still looked as though it hung in the air above the porridge. A spoon is a better fit for the meal and the reader’s request for pale utensils. Keep the travelling knife. Only the measure and the id belong here. Close both ends of the lamp panes behind a bronze lip. Replace the diagonal comb with finer peck marks and a dressed grain. The wall tint stays dark and volcanic.
+
+Old stone at the flight gets two hollows underfoot per step. A test measures the projected area on each side and compares the collision with the original straight stair. The new test for encrustation checks the front of each raised colony. In the sea the older quay hid the broken ends from the road. Move those ends farther out and thin the white line to a single narrow belt. The moss below the line now follows the joints.
+
+The ash had a vertical fin of solid powder and a clipped foot. Sink the seam back into the breach, expose the ends of the courses and seat the fine debris on the apron itself. Keep heavy debris away from the goods. A free flame among the packing leather was the same wax preview as in the driver's room.
+
+The shading cache stores one answer per triangle batch. A quad becoming two triangles in separate batches left the same key as before but a different number of corners in the first answer. Give the shader one batch per material, exactly as the writer will get it. This keeps the correction local to the Velothi build.
+
+### 30 December, after the stair and the sill
+
+Close reading from the stair still found glare on the driver's lantern. Move the light below the bottom collar and remove the machine-like pecking on the floor. The captain's piers needed their fractures carried around the side facing the entrance. Cut into the sides and the upper arris and curl the edges of the silt flakes higher. Keep the middle of the cart track beaten flat.
+
+The full writer refused the 49,250-triangle combined vault and well. The shaft with its floor is a reusable piece in its own right. Place the open-bottomed arcade around it, keeping their original shared origin. The salt on the rim looked like teeth. Shorten the deposits and sink both ends into the stone. At the first tomb, the ends of the stair treads lie 50 mm beyond the post centres. Move the mineral beds back from 121 mm and use patches against the tread. The navigator's hanging border now stays on the solid part of the weave.
+
+At Dralas, carry the dry hanging of the founders back to the sheltered niche, since the long strips on the riders' poles make little sense there. Split the silk around small holes and fade the hem. Spread light from the brackets out toward the family seats and replace loose wax that showed up as flames among the gifts. The chief's cases and the floor ring want a wider view. Preserve the damp tracks under the loads in AshWalk and hang short growth from the breach.
+
+### 30 December, second close reading from the stair
+
+HighHome now has 96 overall and 95.75 across the squares. Keep its light position, floor and room. The other 16 readings remain short. Broaden the entrance view in the street to keep the packers' saddle in shot and give it a view of its own. Use a hook of iron with a bronze end to separate the two from the wood grain. The drinking water at the south end of AshWalk looked suspended above the ash even with a damp patch. Pin a low duckboard down each side of the room, with the goods and pick on it. The smooth shaft and the rough arcade now also have a collision equivalence test.
+
+A whole model made of ash crumbs vanished from the walk reader's triangles. That reader removes triangles below six square centimetres because they cannot carry a foot. The lane's light budget needs every triangle. Read them back from the export and use the walk reader's placement transform. That found the light reaching through the floor at the island tombs. Keep the lamps on the high floor as catches for the daylight and shorten the reach of the daylight at the two windows of the navigator's tomb.
+
+### 30 December, the new walk
+
+All twelve rooms walked without a fault. The outdoor walk found an invisible lid over the jelly. On the small vat the reader drops triangles below six square centimetres. At the centre of the old concentric mesh neighbouring vertices got closer and closer. Space the radii by the square root of the enclosed area and choose the number of rings from the innermost pair of rings. The surface still has one rim and the full meniscus. Test the result with the actual walk filter at every radius in the scenes. The inventory checker now reads strips as the index of the same sheets, since there is no separate sheet of that name.
+
+### 30 December, approaches
+
+Move the uphill view down so that the trestle shows beneath the owners' colours. Read the street with three extra views from the porters. Carry the silt cracks around discrete clay plates. A low patch down the centre shows the wear of wheels. The removable surface sits over a continuous bed. On the sea tombs, the lowest fan stones passed through the independent course beneath. Keep a shoulder higher than the bed by the thickness of the lower course's bevel. The close view from the water is the test. On the ash street, the old rectangular trim strip stretched over the broad top of a fallen stone. Map the top to the paving sheet and lay the sides out by arclength. Add a return behind the ship above the head of the opening to stop the wedge of sky behind the capital.

@@ -47,3 +47,16 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 * The street of riders in `vs_rider` and `vs_captain` has the paired bridge fittings, riding gear and the silt left on the floor of a long hall. Use `silt(length)` down the nave with the clear aisle between the racks.
 * For a second sea grave, combine `vs_island.chamber` with `tier`, `chart` or `basin`. Check the working space under the stair. The shore uses `vs_shore.batter` on each face about the foot, `causeway` along its outer edges, and `stumps` at the sites of lost arches. Seat the posts of `net` in the rock.
 * Set `vs_green.seam` into the wall beside a fractured bed joint. `vs_mound.reach` spreads along the base. The capital and cornice in the same file fit the eight-sided chamber of the founders.
+
+### At walking height
+
+* Use `vs_wall.stair(2.45, 27, .25, .30, seed=2, worn=True)` at a busy landing. The twin scuffs leave the back edge level and the collision ramp unchanged. A new flight can leave out `worn`.
+* In the captain's hall, centre `vs_relief.chipped_pier(seed)` .17 m in from the wall with local +Y into the room. Its taper fits the rib of the 7.4 m section. Three neighbouring seeds give different breaks.
+* Put `vs_shore.wrack(seed)` at the water plane on an old quay. For the fowler's line lay `hawser()` .71 m to the right and .37 m behind the foot of the left post of `net()`, in the same axes. The free end turns back to that post.
+* On a slumped bank use `vs_mound.talus(level)` in the same coordinates as the Dralas entrance apron. Give it the same height function as the drift, relative to the flags. Its chips have no collision. Keep ankle-high rubble separate and solid.
+* Lay the cracked crust of the captain's hall over the bed with a second call to `vs_captain.silt(length, cracked=True)` at the same origin. Keep the bed alone for a swept passage.
+* The sea keeper's well is a separate paving and shaft. Set `vs_hall.well_bay(lip=.78, seed=45, shell=Mesh())` at the origin of a `vs_tide.bay(floor=False, split=True)`. The arcade provides the walls. Use only one copy of the paving and leave four metres clear below for the shaft.
+* At the mouth of a damp grave put `vs_bank.drying_boards(w=1.97, depth=1.83)` on level ash. Set goods .082 m higher. The peg heads mark the two bearers under the planks. Dralas uses one board on each side of the door.
+* A banner in a sheltered niche takes `vs_dralas.cloth(w=1.03, h=2.19)`. The same wet hem appears on the altar runner. Use `vs_rider.pennon` only in an exposed position with space for the tails to lift out.
+* For close rubble at a tomb entry use `vs_wall.fall(.9, 9, 10, spalled=True)`. The blocks have damp faces, variable arris chips and a separate rubbed top. Each large block carries its own tilted hull. Keep the heap clear of the entrance and low enough to step around.
+* Put `vs_wall.shoulder(span, h)` at the centre of the back of a high lintel where the mound has slipped away. It fills the gap between the shell and the carving. The door's own lintel carries the collision.

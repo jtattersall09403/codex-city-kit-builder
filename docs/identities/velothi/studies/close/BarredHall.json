@@ -2,20 +2,20 @@
  "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
  "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
  "renders": [
-  "fourthsea-tombs-1.jpg",
-  "fourthsea-tombs-2.jpg",
-  "fourthsea-tombs-3.jpg",
-  "fourthsea-tombs-4.jpg"
+  "lotussea-tombs-1.jpg",
+  "lotussea-tombs-2.jpg",
+  "lotussea-tombs-3.jpg",
+  "lotussea-tombs-4.jpg"
  ],
  "renders_sha": [
-  "b04845efef530af95672ca550084f56fd0b7a71b4280d36325b5ce9bcfcc19bc",
-  "5dddf85aaf04337807a17b1de25ccefdaa27b0134563d24468c27e40e8b3ab81",
-  "39d27f6affe6179d4d4937493d16a24be55aa7ffc6ae51f49419c963c49c3e9d",
-  "769836c3b0b51fd0d953360949a80dc37569bd1ed56e212074fe9fd1273f11f4"
+  "6ea018ff74d040dcb5a18535afa87466e77126b28cdfa9da45470d79acab09f9",
+  "898d5e8142eb782760371cb4b7572733b92ba5cfb55bf9fc48b55abbb2281860",
+  "d8096195d6a5e60057c85955621d31bb0d5ce32c1528ee4d35fa19e841b4ff35",
+  "ed444eaced9860aa39fab10041bf8aedac7db828da1108d8e6b9e4f0db993550"
  ],
  "whole": {
-  "score": 78,
-  "says": "Smooth streaked coping with deep black gaps dominates the foreground. Sparse flecks at the waterline leave the wall bases and coping bare. The urn relief is thin and the lamp glass lacks depth."
+  "score": 90,
+  "says": "The hall has comparable depth and richness overhead. Repeated bright patches along the sills, smooth urns and angular gaps in the near coping lose the finer traces of age visible across the study. Shared water level and single opening allowed."
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     4
    ],
    "render": 4,
-   "there": "Round arch of separate blocks above a knobbed lid with double rims.",
-   "says": "Black gaps widen between the arch blocks. The lid has stretched vertical grain and lacks mottled tarnish.",
-   "score": 84
+   "there": "Layered masonry arch over a rolled lid with a ball knob and green streaks.",
+   "says": "The recess has rich joints and depth. The study has finer mottled tarnish and detailing around the lid.",
+   "score": 91
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     4
    ],
    "render": 1,
-   "there": "Fan-carved ribs with linked chains and caged globes.",
-   "says": "The panes glow evenly and the lower fittings merge into dark silhouettes.",
-   "score": 91
+   "there": "Linked chains, petal panes and stepped finials among fan-carved ribs.",
+   "says": "The carved ribs and glass tracery match the richness of the study.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     6
    ],
    "render": 3,
-   "there": "A ribbed globe with a faceted cup and loop beside a break in the vault.",
-   "says": "The glass lacks internal highlights and the cup lacks fine rim work.",
-   "score": 86
+   "there": "Glazed lobes held by metal ribs and a lower loop against a broken vault bay.",
+   "says": "The lamp and broken courses carry comparable depth and detail.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -70,9 +70,9 @@
     7.7
    ],
    "render": 3,
-   "there": "A narrow opening with two rows of projecting masonry above an intact arch.",
-   "says": "The projections form a regular comb and end abruptly at uninterrupted wall courses.",
-   "score": 77
+   "there": "Jagged blocks frame a breach over the niche with a thin crack descending beside a rib.",
+   "says": "Layered broken edges and recessed masonry are as rich as the study.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -84,9 +84,9 @@
     7.8
    ],
    "render": 4,
-   "there": "Urn with segmented stems beside two fruits on a studded dish over a carved shelf.",
-   "says": "The stems have angular elbows and few leaves. The shelf deposit forms a flat strip without fine drips.",
-   "score": 74
+   "there": "Raised stems with angular leaves, a studded fruit dish and a carved shelf with repeated white patches.",
+   "says": "The study has finer branching relief, denser offerings and much more irregular mineral runs on the shelf.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     6.1
    ],
    "render": 1,
-   "there": "Two niches with matching urns beside a bolted grid and banded masonry.",
-   "says": "The same bare sprigs repeat on each urn. Broad bands behind the gate lack fine carving.",
-   "score": 88
+   "there": "Riveted straps and bars in front of a stepped arch beside two urns and bowls.",
+   "says": "The gate has substantial depth. The study shows finer wear on the bars and more intricate relief beyond.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     6.1
    ],
    "render": 1,
-   "there": "Riveted gate and wicket with stepped wall panels beyond and two side niches.",
-   "says": "The bars lack worn edges and the panels beyond have little surface relief.",
-   "score": 91
+   "there": "Studded wicket, rails, layered masonry behind and two occupied niches.",
+   "says": "The study has more varied surface corrosion and finer carving behind the bars.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     10
    ],
    "render": 3,
-   "there": "A green-streaked urn beside a footed dish with one fruit and a small bundle.",
-   "says": "The dish looks sparse. The polished urn and shelf lack accumulated corrosion and mineral streaks.",
-   "score": 72
+   "there": "Smooth streaked bronze with raised leaves, a footed dish holding pale shapes and a patterned sill.",
+   "says": "The study has more finely chased metal, more individually legible offerings and layered drips across the sill.",
+   "score": 84
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     8.5
    ],
    "render": 2,
-   "there": "Rounded left capstones divided by wide black seams with pale flecks at their feet.",
-   "says": "Open black joints cut across the coping. Stretched grain replaces granular stone and only isolated flecks mark the waterline.",
-   "score": 62
+   "there": "Pitted left coping with a deep black triangular gap and overlapping pointed faces at the dip.",
+   "says": "The study has continuous rounded wear at the low spot and more varied deposits down the sides.",
+   "score": 78
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     9.8
    ],
    "render": 2,
-   "there": "Scalloped backs above a narrow inner ledge with a deep gap at the near step.",
-   "says": "The low lip breaks at a black wedge. Vertical smears cover the backs and the ledge lacks weathered joints and deposits.",
-   "score": 59
+   "there": "Rounded backs and narrow stepped inner ledge, with broad near blocks and a thin pale fringe.",
+   "says": "The study has more continuous erosion across joints. Ours has abrupt texture cuts and evenly spaced spikes along the base.",
+   "score": 85
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     9.8
    ],
    "render": 2,
-   "there": "Rounded blocks on a thin inner ledge and a broad sloping front stone.",
-   "says": "The front slope is faceted with streaks across the top. Small pale crescents sit apart from one another below bare faces.",
-   "score": 63
+   "there": "Staggered crowns above a second course, with a sloping near block and pale basal strip.",
+   "says": "The study has finer streaks across the rounded lip. The pale strip here has regular teeth and little variation.",
+   "score": 87
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     8.5
    ],
    "render": 2,
-   "there": "Curved right rim with smooth block tops and scattered pale chips below.",
-   "says": "The tops lack pitting and chipped edges. The few chips at the base have no mineral trails above them.",
-   "score": 65
+   "there": "Block coping with dark seams and a narrow pale skirt at its foot.",
+   "says": "The study has softly worn joints and varied vertical deposits. Here one joint opens into a sharp black wedge.",
+   "score": 86
   }
  ],
- "whole_sha": "a17f3367c4d0193f1b87d1705ae80e6eabaf13ec9f9e51f73c244f9d465b2957"
+ "whole_sha": "3674975d60c0dc4f4be49614827efcf9ad9920bf4dd5aee7220222bf2a99806b"
 }

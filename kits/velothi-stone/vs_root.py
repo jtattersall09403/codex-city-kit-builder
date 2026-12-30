@@ -11,7 +11,7 @@ from sheets.cliff import COVER, ROWS
 def _limb(m, rng, nodes, sides=7, steps=3):
     """Nodes include the radius at a throat or a swollen fork. Ends are buried."""
     spline = curve(nodes, steps)
-    path, radii = spline[:, :3], np.maximum(.012, spline[:, 3])
+    path, radii = spline[:, :3], np.maximum(.0025, spline[:, 3])
     phase = rng.uniform(0, 6.28)
     # The shared sweep carries a frame round each bend. Map its folded bark
     # strip to a single beam on the dark timber sheet, grain along the root.
@@ -21,17 +21,21 @@ def _limb(m, rng, nodes, sides=7, steps=3):
     a, h = ROWS['bark']
     t = (1-uv[..., 1]-a)/(h-a)
     length = uv[..., 0]*COVER
-    uv[..., 0] = length/DARK.metres
-    uv[..., 1] = DARK.v(rng.choice(['beam0', 'beam1']), t)
+    # Narrow roots follow the same handful of fibres down to the tip.
+    # A gradual twist obscures the transition at a swollen branch.
+    s = np.r_[0., np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    thick = np.interp(length-length.min(), s, radii)
+    width = np.clip(thick*8.,.15,1.)
+    uv[..., 0] = (length+.053*width*np.sin(t*4.1+phase+length*3))/DARK.metres
+    across = .5+(t-.5)*width+.046*np.sin(phase+length*2.6)
+    uv[..., 1] = DARK.v(rng.choice(['beam0', 'beam1']), across)
     # Raised sinews wind slowly round the bark. Give the hollows a cool,
     # dark stain and catch more light along the shoulders and exposed ridges.
     x, y, z = np.moveaxis(normals, -1, 0)
     ridge = np.sin(6*x+3*y-4*z+length*1.6+phase)
     scale = (1+.095*ridge+.06*np.sin(length*7+phase))
-    s = np.r_[0., np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    thick = np.interp(length-length.min(), s, radii)
     p += normals*((scale-1)*thick)[..., None]
-    tone = .74+.23*z+.19*ridge+.05*np.cos(9*length+phase)
+    tone = .83+.18*z+.13*ridge+.041*np.cos(6*length+phase)
     m.tris(DARK.mat, p, uv, tone[..., None]*[.86, .98, .8], normals)
 
 
@@ -45,7 +49,7 @@ def crown(r=7., h=6., crack=0., seed=1):
         A = np.array(nodes)*[r/7, r/7, h/6, min(r/7, h/6)]
         _limb(m, rng, A, sides, steps)
 
-    root([(1., .58, 5.55, .32), (1.58, .28, 6.09, .28), (2.5, -.18, 5.98, .23),
+    root([(.72,.86,5.12,.14), (1., .58, 5.55, .32), (1.58, .28, 6.09, .28), (2.5, -.18, 5.98, .23),
           (3.48, .09, 5.47, .29), (4.52, .42, 5.12, .24), (5.37, .08, 4.74, .31),
           (5.94, -.62, 4.37, .18), (6.43, -.84, 3.79, .22), (6.55, -.35, 3.15, .14),
           (6.83, -.2, 2.19, .12), (7.24, -.08, 1.3, .17), (7.39, -.24, .73, .12),
@@ -67,6 +71,20 @@ def crown(r=7., h=6., crack=0., seed=1):
             v = sign*rng.uniform(.18, .42)
             root([(x, y, z, .082), (x+width*.6, y+v, z-.33, .058),
                   (x+width, y+v*.5, z-.83, .043), (x-.95, y+v, z-1.58, .018)], 5, 2)
+    # Lateral toes clasp the ledge on either side of the slot. Sink the
+    # narrow ends back through the shell, well past the exposed return.
+    for x,y,z in ((5.37,.08,4.74),(6.43,-.84,3.79),(6.55,-.35,3.15),
+                  (6.83,-.2,2.19),(7.24,-.08,1.3)):
+        for sign in (-1,1):
+            u=x+.31
+            v=sign*rng.uniform(1.04,1.58)
+            root([(x,y,z,.077),(u,y+.34*sign,z-.16,.066),
+                  (u+.17,v*.64,z-.31,.042),(u+.12,v,z-.57,.032),
+                  (x-.11,v+.14*sign,z-.65,.019),(x-.68,v,z-.83,.0035)],5,3)
+    # The loose moss takes the wet sides of the ledges adjoining the roots.
+    from vs_green import fringe
+    for i,(x,y,z) in enumerate(((5.94,-1.39,3.81),(6.65,1.02,2.55),(6.94,-.87,1.15))):
+        m.add(fringe(.58,.66,seed+i), (x*r/7,y*r/7,z*h/6),np.pi/2,scale=min(r/7,h/6))
     return Mesh().add(m, yaw=crack)
 
 
@@ -105,14 +123,6 @@ def breach(seed=1):
          (.74, -.36, .31, .029), (.8, -.3, -.34, .012)],
     ]:
         _limb(m, rng, nodes, 6, 3)
-    # Mirror the grain twice round each half of the two thick limbs. The
-    # folds land on ring vertices, so there are no seams across a triangle.
-    for (_, uv, _, _), mid in zip(m.parts[DARK.mat], (.5, .6)):
-        v = uv[..., 1]
-        t = (v-v.min())/np.ptp(v)
-        fold = np.minimum(t/mid, (1-t)/(1-mid))
-        v[:] = v.min()+np.ptp(v)*fold
-
     # An old branch scar: oblique flared collar, two broken growth rings,
     # recessed dark knot. The skirt closes inside the swelling at the fork.
     def knot(at, face, r):
@@ -151,10 +161,29 @@ def breach(seed=1):
                 v = y+side*(run*(.52+.46*j)+.13*np.sin(4*run+i))
                 u = x+run*(1.03-.38*j)+.087*np.sin(6*run+j)
                 nodes.append((u,v,z*(1-run)+.085*np.sin(4*run+i)-.13*run,r*(1-run*.76)))
-            _limb(m,rng,nodes,6,2)
+            _limb(m,rng,nodes,5,2)
+            _twig(m,rng,nodes,side*(-1 if j else 1),i+j)
     from vs_stock import WOOD
     m.parts[WOOD.mat]=[(p,uv,c*[.94,.97,.81],n) for p,uv,c,n in m.parts.pop(DARK.mat)]
     return m
+
+
+def _twig(m,rng,nodes,side,phase):
+    """A fine root peels from an exposed leg and runs along the ash.
+    The final turn pierces the bank even where it falls away to the aisle.
+    """
+    from vs_bank import level
+    nodes=np.asarray(nodes)
+    ground=level(nodes[:,0]-4.04,nodes[:,1]+10.5)-.58
+    k=max(0,np.argmax(nodes[:,2]<ground+.086)-1)
+    x,y,z,r=nodes[k]
+    t=np.linspace(0.,1.,6)
+    X=x+t*rng.uniform(.36,.67)
+    Y=y+side*(.37*t+.086*np.sin(6*t))
+    bed=level(X-4.04,Y+10.5)-.58
+    height=bed+(z-bed[0])*(1.-t)**3+.047*np.sin(7*t+phase)*t-.205*t**6
+    radius=min(r*.78,.024)*(1.-.91*t)
+    _limb(m,rng,np.stack([X,Y,height,radius],1),5,1)
 
 
 def curtain(r=7., h=6., seed=14):
@@ -173,6 +202,8 @@ def curtain(r=7., h=6., seed=14):
             path[:,1]+=.28*np.sin(t*1.74+i)+(.16 if i%2 else -.13)
             path[:,2]+=.21*np.cos(t*2.6+i)
             path[:,3]*=rng.uniform(.18,.47)
+        # All seven origins enter the deep bed of the previous step.
+        path=np.vstack([[2.76,.81,4.97,.028],path])
         _limb(m,rng,path*[r/7,r/7,h/6,min(r/7,h/6)],7,3)
     for i in range(11):
         a=rng.uniform(.13,.43)
@@ -181,4 +212,58 @@ def curtain(r=7., h=6., seed=14):
                        (7.44+a,-.38+i*.045,z,.063),(7.72,-a,z-.53,.044),
                        (7.63,-a-.03,-.43,.027),(7.31,-a,-1.13,.018)])
         _limb(m,rng,path*[r/7,r/7,h/6,1],5,2)
+    return m
+
+
+def feeders(seed=15):
+    """Fine roots wrapped round the upstream forks of breach, same origin."""
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    # The thick ends dive inside the fork. Keep the thin ones below the
+    # mud even at the driest part of the approach.
+    for side in (-1,1):
+        for i in range(7):
+            t=np.linspace(0.,1.,14)
+            run=1.08+.095*i
+            turn=t*(6.5+i*.49)+i*2.21
+            reach=.62+run*t+.08*np.sin(turn)
+            y=.04+side*(.73*t+.22*np.sin(t*3.2)+.15*np.sin(turn*1.61))
+            h=.87-.81*t+.17*np.cos(turn)*np.sin(np.pi*t)-.46*t**5
+            r=(.042-.002*i)*(.95-.74*t)
+            nodes=np.stack([reach,y,h,r],1)
+            nodes[0]=(.68,.04,.84,r[0])
+            _limb(m,rng,nodes,6,2)
+            _twig(m,rng,nodes,side,i)
+    from vs_stock import WOOD
+    m.parts[WOOD.mat]=[(p,uv,c*[.78,.91,.66],n) for p,uv,c,n in m.parts.pop(DARK.mat)]
+    return m
+
+
+def fork(seed=17):
+    """A secondary buttress winding down the dry jamb. Set on the split drum's datum."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    path=np.array([(5.91,-.92,3.83,.08),(6.58,-.42,3.85,.23),(7.35,-.25,3.24,.22),
+                   (7.67,.16,2.78,.169),(7.58,.43,2.17,.123),
+                   (7.79,.27,1.58,.153),(7.77,.43,.94,.128),
+                   (7.84,.27,.38,.111),(7.89,.25,-.41,.099),
+                   (7.98,.15,-.98,.131),(7.85,.38,-1.62,.087),
+                   (7.91,.33,-2.34,.063),(7.93,.24,-3.08,.046),
+                   (8.43,.09,-3.79,.039),(8.74,.29,-4.17,.018)])
+    _limb(m,rng,path,10,5)
+    for i in range(11):
+        start=1+i%6
+        end=10+i%5
+        strand=path[start:end+1].copy()
+        t=np.arange(len(strand))
+        r=strand[:,3].copy()
+        a=1.8*t+i*2.4
+        strand[:,0]+=r*np.cos(a)
+        strand[:,1]+=r*np.sin(a)+.14*np.sin(t*.81)*np.sin(i)
+        strand[:,3]*=rng.uniform(.16,.39)
+        strand[0]=path[start]*[1,1,1,.28]
+        strand[-1,0]-=.49
+        strand[-1,3]=.004
+        strand=np.vstack([strand,strand[-1]+[-.64,.048,-.13,0.]])
+        _limb(m,rng,strand,5,3)
     return m

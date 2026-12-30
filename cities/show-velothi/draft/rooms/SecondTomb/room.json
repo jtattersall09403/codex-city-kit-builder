@@ -8,19 +8,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.22440000000000002,
-   0.2706,
-   0.3234
+   0.275,
+   0.3113,
+   0.34650000000000003
   ],
   "down": [
-   0.1632,
-   0.1968,
-   0.2352
+   0.2,
+   0.2264,
+   0.252
   ],
   "sides": [
-   0.204,
-   0.246,
-   0.294
+   0.25,
+   0.283,
+   0.315
   ]
  },
  "haze": 0.012,
@@ -555,7 +555,12 @@
     0.38
    ],
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 1.0,
+   "light_at": [
+    0.32,
+    0.02,
+    2.58
+   ]
   },
   {
    "id": "pilot-loft",
@@ -565,15 +570,16 @@
     0.14,
     6.32
    ],
-   "light": true,
+   "light": false,
    "fixture": "ARGVsLampCage18",
    "colour": [
     1.0,
     0.53,
     0.38
    ],
+   "why": "lit by daylight through the gallery glass",
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 0.0
   },
   {
    "id": "pilot-son",
@@ -587,8 +593,13 @@
    "fixture": "ARGVsChartLamp",
    "colour": [
     1.0,
-    0.22,
-    0.136
+    0.38,
+    0.21
+   ],
+   "light_at": [
+    -2.8800000000000003,
+    -1.84,
+    1.68
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -605,10 +616,10 @@
    "fixture": "ARGVsChartLamp",
    "colour": [
     1.0,
-    0.22,
-    0.136
+    0.38,
+    0.21
    ],
-   "why": "its paired lamp lights both ledges",
+   "why": "the paired lamp lights the ledge",
    "reach": 3.7,
    "strength": 0.0
   },
@@ -624,10 +635,10 @@
    "fixture": "ARGVsChartLamp",
    "colour": [
     1.0,
-    0.22,
-    0.136
+    0.38,
+    0.21
    ],
-   "why": "its paired lamp lights both ledges",
+   "why": "the high window lights the loft",
    "reach": 3.7,
    "strength": 0.0
   },
@@ -639,15 +650,16 @@
     1.035,
     6.151
    ],
-   "light": true,
+   "light": false,
    "fixture": "ARGVsChartLamp",
    "colour": [
     1.0,
-    0.22,
-    0.136
+    0.38,
+    0.21
    ],
+   "why": "the high window lights the loft",
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 0.0
   },
   {
    "id": "meridian",
@@ -659,6 +671,11 @@
    ],
    "light": true,
    "fixture": "ARGVsMeridianLamp",
+   "light_at": [
+    2.22,
+    1.42,
+    1.4
+   ],
    "colour": [
     1.0,
     0.58,
@@ -677,7 +694,7 @@
     -1.6,
     1.85
    ],
-   "reach": 4.0,
+   "reach": 1.88,
    "strength": 1.0,
    "colour": [
     0.42,
@@ -692,9 +709,9 @@
    "at": [
     -1.6,
     -3.04,
-    6.0
+    6.42
    ],
-   "reach": 4.0,
+   "reach": 2.27,
    "strength": 1.0,
    "colour": [
     0.8,
@@ -792,13 +809,13 @@
    "section": "velothi/SecondTomb"
   },
   {
-   "id": "velothi/bc9e5965756b8aa8",
+   "id": "velothi/70c67279d781bd0a",
    "mesh": "ARGVsPrayerCompass",
    "type": "STAT",
    "slot": null,
    "position": [
     0.52,
-    -1.81,
+    -1.73,
     0.0
    ],
    "yaw": 0.0,

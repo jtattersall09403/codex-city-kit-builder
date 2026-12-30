@@ -2,20 +2,20 @@
  "leave": "Keep the stripping of the place visible. The removed armour leaves empty hooks. The workers are packing goods into lidded cases. Crates, sacks, pallet, worktables and tools use measured held stand-ins. Judge the placement, leave their proxy surfaces out.",
  "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
  "renders": [
-  "fourthhigh-doors-4.jpg",
-  "fourthhigh-doors-5.jpg",
-  "fourthhigh-doors-6.jpg",
-  "fourthhigh-doors-7.jpg"
+  "pleathigh-doors-1.jpg",
+  "pleathigh-doors-2.jpg",
+  "pleathigh-doors-3.jpg",
+  "pleathigh-doors-4.jpg"
  ],
  "renders_sha": [
-  "fbd852b282ac192d671522a861e4af4459591d9b78dd3d247ac818d996284f02",
-  "705386ead081194c76735986d55f9ed8f4d2d32b59826fad7519355733fbcd58",
-  "669f007dcd2e41634af488da0d255a95a854000bbbab3d046695370566b401d1",
-  "6e01eb69c918bb9ced002eb4e9a12f73e7f58705680940f200c2e7b585f1ad03"
+  "07a587c8cf353334c3837ffea31e60faac4f317fb5356bb372f230b0f17d88cf",
+  "c1d219a0e3cd7739fc583d6c61adac5abe3de80515ec6d1cee47857de02ded17",
+  "46ff8d828dfaf8bc96b9bd570e9512793e372cb9d54751c70d7747286a1f19cd",
+  "13974df365e29460f7f7bd40af251dd8e9cb853acfc3ad6c5051ee78f1f005d9"
  ],
  "whole": {
-  "score": 86,
-  "says": "The far shell hides the crescent and much of the end arch. Hard shadows cross smooth silt, the case sits apart from the bench and the foreground pier breaks into sharp wedges."
+  "score": 89,
+  "says": "The bright block facing and dark polygon seams dominate the foreground. The distant crescent and carved recess merge with the rear wall at aisle distance."
  },
  "squares": [
   {
@@ -28,23 +28,23 @@
     3.3
    ],
    "render": 2,
-   "there": "Stepped red niche with twin fans of raised stone petals.",
-   "says": "Heavy shadows cut through the flower and the petals lack fine incised lines.",
-   "score": 88
+   "there": "Paired ranks of raised petals in a deeply moulded red niche.",
+   "says": "The facets cast clear shadows but the tablet lacks the finer branching cuts between petals.",
+   "score": 94
   },
   {
    "square": "A2",
    "shows": "Suspended lantern with streaked panes, wire cage, finials and chain",
    "ours": [
-    3.3,
+    3.5,
     0,
-    4.7,
-    4.3
+    4.55,
+    2.6
    ],
    "render": 2,
-   "there": "Linked chain, crossed metal cage, pointed finials and luminous panes.",
-   "says": "The cage and individual links give the lamp comparable depth and intricacy.",
-   "score": 97
+   "there": "Chain, pointed cap and crossing braces over scalloped red glass.",
+   "says": "The intricate cage and layered panes exceed the detail of the study.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Segmented ribs with several mouldings above rough blocks.",
-   "says": "The stepped profiles and relief in the individual stones match the study in detail.",
-   "score": 96
+   "there": "Stepped stone ribs and courses of individually worn blocks.",
+   "says": "The irregular joints, grooves and shadows give comparable depth throughout the vault.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -70,9 +70,9 @@
     4.9
    ],
    "render": 1,
-   "there": "Pier with pitted inset stone and a jagged projecting band.",
-   "says": "The break cuts straight across the mouldings and leaves a sharp ledge without a fine flaking rim.",
-   "score": 77
+   "there": "A narrow stack of projecting stones against the smooth pier.",
+   "says": "The facing ends in square ledges and deep slots. The study shows a thin broken skin with hairline cracks running around the corner.",
+   "score": 78
   },
   {
    "square": "B1",
@@ -84,9 +84,9 @@
     7.3
    ],
    "render": 1,
-   "there": "Studded oxidised bronze band around the rippled shell mouth.",
-   "says": "The added rivets and patina complement the finely textured ridges and deep recess.",
-   "score": 99
+   "there": "A hollow ribbed end with green patina and raised studs.",
+   "says": "The deeply textured folds and studded edge match the richness of the swirling grain.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     7.5
    ],
    "render": 1,
-   "there": "Two ribbed bodies, curved metal lips, straps and hanging hardware.",
-   "says": "The hanging fittings and textured flanks give comparable depth and detail.",
-   "score": 97
+   "there": "Two undulating shells with slung rims, straps and stirrups.",
+   "says": "The fittings and changing rib depth give both shells comparable detail.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     9.9
    ],
    "render": 2,
-   "there": "Crescent above a tiered shelf, carved pointed arch and floral panel.",
-   "says": "The incised arch and offsets in the cornice give the end wall comparable richness up close.",
-   "score": 96
+   "there": "A studded crescent on stepped mouldings over a web-carved arch.",
+   "says": "The layered relief and incised arch add detail even beyond the study.",
+   "score": 99
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     9.5
    ],
    "render": 3,
-   "there": "Looped straps with rectangular buckles on a timber rack with bronze uprights and pegs.",
-   "says": "Hooks disappear against the rail and the buckle edges lack reflected light. Removed armour excluded.",
-   "score": 85
+   "there": "Four woven harness loops with studded ends on a timber and bronze rack.",
+   "says": "The buckles have blunt bars with little wear and the short hooks disappear against the rails. Removed armour excluded.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     10
    ],
    "render": 1,
-   "there": "Tapering silt with scattered fissures beneath the shell.",
-   "says": "The silt forms a smooth sheet between narrow dark slits. It lacks the raised crumbling lips along the cracks.",
-   "score": 82
+   "there": "Silt breaking into flat plates beneath the suspended shell.",
+   "says": "Straight cuts of nearly constant width stop abruptly. Fine crumbling lips and shallow secondary cracks are missing.",
+   "score": 79
   },
   {
    "square": "C2",
@@ -154,8 +154,8 @@
     10
    ],
    "render": 1,
-   "there": "Thin branching cracks across a broad sandy strip with scattered patches on the flags.",
-   "says": "Flat angular patches separate from the margin and the centre lacks the chipped relief along the main fissure.",
+   "there": "A broad strip of polygonal silt plates over the paving.",
+   "says": "The dark seams make the silt look like another paving pattern. The study has scattered fine fissures, lifting flakes and grit grading into bare stone.",
    "score": 76
   },
   {
@@ -168,9 +168,9 @@
     8.3
    ],
    "render": 1,
-   "there": "A single case beside candles with a gap to the bench.",
-   "says": "The gap behind the case leaves the packing area sparse. Placement only.",
-   "score": 69
+   "there": "A crate set across two sacks beside the case at the aisle edge.",
+   "says": "The overlapping heights and clear passage match the study. Proxy surfaces excluded.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     10
    ],
    "render": 1,
-   "there": "Lower pegs, two rolls and deeply split stone at the foot of the pier.",
-   "says": "Tall pointed slabs divide the base with deep voids. The faces lack the fine network of fractures around the spall. Removed greaves excluded.",
-   "score": 78
+   "there": "A projecting block facing beside the lower pegs and rolls.",
+   "says": "A dark gap separates the thick facing from the pier. The study carries fine flaking and fractures across the corner. Removed greaves excluded.",
+   "score": 81
   }
  ],
- "whole_sha": "bdc0b6c3034c4669d83ed5d6dfc0b580e3a896b296fcd9a883de35bd3670f333"
+ "whole_sha": "79ea65bff5476cb9c96b3b87ef5318cf2569c842a945047e2d2887a41b42e006"
 }

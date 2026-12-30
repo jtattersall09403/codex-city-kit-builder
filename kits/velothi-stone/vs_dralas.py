@@ -5,7 +5,8 @@ import vs_island as I
 import vs_made as M
 import vs_mound as D
 import vs_relief as relief
-from vs_stock import Mesh, Face, Z, WALL, TRIM, METAL, BRZ, block, craft, egg, rand, row, tube, unit
+from lite import cover, wares
+from vs_stock import DYES, ROPE, CLOTH, LAMP, FLOOR, sweep, Mesh, Face, Z, WALL, TRIM, METAL, BRZ, block, craft, egg, rand, row, tube, unit
 
 
 def _swell(m, a, b, height, gauge):
@@ -44,6 +45,23 @@ def tablet(i,h):
     relief.fan(m,f,w/2,z,.033,size,7,.98)
     craft.turned(m,f.at(w/2,z,.005),f.out,
                  [(0,.032),(.028,.031),(.041,.014)],BRZ,"strap",10,1.44)
+    # Each gap between the name and the crown holds a growing stem.
+    foot=.245
+    t=np.linspace(0,1,11)
+    wave=lambda q:.033*np.sin(q*5+i*.73)*np.sin(q*math.pi)
+    stem=f.at(w/2+wave(t),foot+(z-foot)*t,.018)
+    sweep(m,TRIM,stem,.029-.008*t,.027-.008*t,f.out,1.52,band="plain")
+    for j in range(3 if h<.7 else 5):
+        for sign in (-1,1):
+            t0=.022+j*(.185 if h<.7 else .156)+(.044 if sign<0 else 0)
+            v=np.linspace(0,1,6)
+            dx=wave(t0)*(1-v)+sign*w*.30*np.sin(v*1.86)
+            dz=(.24-.018*j)*(v**1.5)
+            p=f.at(w/2+dx,foot+(z-foot)*(t0+dz),.018+.008*np.sin(math.pi*v))
+            sweep(m,TRIM,p,[.007,.023,.043,.039,.022,.004],[.023,.034,.042,.038,.029,.008],
+                  f.out,1.23+.12*(j%2),band="plain")
+    craft.member(m,(-w*.455,-.019,.041),(w*.455,-.019,.041),.087,.066,M.STONE,
+                 "rib",arris=.011,col=1.23)
     return m
 
 
@@ -55,6 +73,13 @@ def shrine(seed):
     I._urn_relief(q,side*.34,.68+.062*(seed%4),.19,seed)
     I._urn_relief(q,side*.771,.41+.061*(seed%3),.141,seed+1)
     m.add(q,(0,0,-1.179))
+    # Vary the size of the central bronze memorial among the households.
+    # The backing stays at its original depth and its tenon remains seated.
+    for p,uv,c,n in m.parts[METAL]:
+        if p[:,:,2].min()>1.45 and abs(p[:,:,0]).max()<.31:
+            p[:,:,2]=1.459+(p[:,:,2]-1.459)*(.83+.046*(seed%5))
+            n[:,:,2]/=.83+.046*(seed%5)
+            n[:]=unit(n)
     for z,d,h in ((.051,.33,.099),(.127,.284,.061),(1.31,.275,.052)):
         craft.member(m,(-1.195,-.009,z),(1.195,-.009,z),d,h,M.STONE,"rib",arris=.013)
     m.solid((0,-.077,.14),(2.22,.133,.28))
@@ -85,19 +110,24 @@ def altar():
         # Knocked corners and nicks occur on the lower bevel, never on the bed.
         for i in range(8):
             j=(i+1)%8
-            n=max(5,round(math.dist(lo[i],lo[j])/.043))
+            n=max(5,round(math.dist(lo[i],lo[j])/.052))
             t=np.linspace(0,1,n)[:,None]
             bottom=lo[i]+(lo[j]-lo[i])*t
             top=hi[i]+(hi[j]-hi[i])*t
             jitter=np.array([R.uniform(-.014,.014) for k in t])[:,None]
+            jitter=np.clip(jitter,-.015,min(.014,(h-.058)*.39))
             jitter[[0,-1]]=0
+            if h>.11:
+                for k in range(3,n-1,6):
+                    jitter[k,0]=max(-.024,jitter[k,0]-R.uniform(.012,.026))
             edge=rim(x,y,z+.031,cut)
             a=edge[i]+(edge[j]-edge[i])*t
             normal=unit(np.cross(lo[j]-lo[i],Z))
             p=np.stack([bottom,a+jitter*(normal+Z),a+Z*(h-.058)+jitter*(normal-Z),top])
             uv=np.stack(np.broadcast_arrays(t.T*math.dist(lo[i],lo[j])*.5,
                         row("plain",np.array([.96,.78,.26,.06]))[:,None]),-1)
-            m.grid(TRIM,p,uv,tint)
+            shade = np.clip(1.+jitter*8.,.52,1.13)
+            m.grid(TRIM,p,uv,shade[None,:,:]*np.array([.72,.92,1.11,1.02])[:,None,None]*np.ones(3)*tint,False)
         m.poly(TRIM,lo[::-1],None,.49)
         m.poly(WALL,hi,None,tint)
         m.solid((0,0,z+h/2),(2*x,2*y,h))
@@ -106,7 +136,15 @@ def altar():
     course(1.318,.608,.127,.066,.219,1.28)
     course(1.366,.646,.515,.071,.205,1.17)
     course(1.38,.66,.572,.138,.131,1.36)
-    P=rim(1.29,.571,.173,.217)
+    m.solid((0,0,.35),(2.58,1.142,.36))
+    return m
+
+
+def panels():
+    m,R=Mesh(),rand("panelwork")
+    x,y,z,cut=1.29,.571,.173,.217
+    P=np.array([(-x+cut,-y,z),(x-cut,-y,z),(x,-y+cut,z),(x,y-cut,z),
+                (x-cut,y,z),(-x+cut,y,z),(-x,y-cut,z),(-x,-y+cut,z)])
     for i,a in enumerate(P):
         b=P[(i+1)%8]
         n=unit(np.cross(b-a,Z))
@@ -121,5 +159,131 @@ def altar():
             craft.member(m,c,d,.038,.314,BRZ,"plate",arris=.014,col=(.68,.92,.9))
             _swell(m,left+u*.042+n*.032+Z*.053,right-u*.042+n*.032+Z*.053,.246,.017)
             block(m,left+n*.021,(.072,.067,.352),R,yaw=math.atan2(u[1],u[0]),solid=False)
-    m.solid((0,0,.35),(2.58,1.142,.36))
+            for z in (.025,.321):
+                off=n*.044+Z*z
+                craft.member(m,left+off,right+off,.041,.046,M.STONE,"a",arris=.007,col=1.24)
+            craft.pin(m,c,c+n*.055,.021,BRZ,"plate",heads=(False,True),col=1.24)
+    return m
+
+
+def sill(seed):
+    """The lower part of a household shrine, proud of the urn ledge."""
+    m,R=Mesh(),rand(f"sill{seed}")
+    for k,(z,d,h) in enumerate(((.002,.30,.116),(.102,.252,.108),(.198,.214,.066))):
+        count=5 if k%2 else 4
+        length=2.47/count
+        for j in range(count):
+            x=-1.235+length*(j+.5)
+            block(m,(x,-d/2+.016,z),(length-.009,d+R.uniform(-.014,.015),h),
+                  R,col=R.uniform(.94,1.25),solid=False)
+    m.solid((0,-.125,.119),(2.47,.25,.238))
+    for sign in (-1,1):
+        for z,b,d,h in ((0,.446,.476,.158),(.147,.381,.386,.147),(.28,.325,.36,.092)):
+            block(m,(sign*1.326,-.099,z),(b,d,h),R,solid=False)
+        m.solid((sign*1.326,-.11,.17),(.4,.407,.34))
+    # The arch springs from behind the caps. Separate voussoirs follow the
+    # egg-shaped opening all the way over the recessed family ledge.
+    path=egg(0,.28,2.35,2.36,foot=.94,n=16)[1:]
+    t=unit(np.gradient(path,axis=0))
+    path=path+.189*t[:,[1,0]]*[1,-1]
+    p=np.c_[path[:,0],np.full(len(path),.021),path[:,1]]
+    for j in range(0,len(path)-1,3):
+        q=p[j:j+4].copy()
+        q[0]+=.002*unit(q[1]-q[0])
+        q[-1]+=.002*unit(q[-2]-q[-1])
+        sweep(m,TRIM,q,.136,R.uniform(.146,.17),I.FRONT,R.uniform(.94,1.24),band="plain")
+    return m
+
+
+def cloth(runner=False, w=1.54, h=1.67):
+    """Madder silk drawn up at the nails, losing its warp in unequal tassels."""
+    if runner:
+        w,h=.85,.58
+    m=Mesh()
+    if runner:
+        # The runner turns over the ledge in front of the offering rectangle.
+        m.add(wares.cloth([(-.425,.017,.104),(.425,.017,.104),(.435,-.126,.104),
+                           (-.435,-.126,.104)],DYES,"red",sag=0.,hem="roll",
+                          thick=.008,col=(.93,.64,.51),held=True,seed=17))
+        craft.member(m,(-.45,-.095,.054),(.45,-.095,.054),.048,.073,BRZ,"strap",arris=.007)
+    else:
+        m=M.banner(w,h,torn=True)
+        del m.parts[CLOTH]
+    rng=np.random.default_rng(225 if runner else 8)
+    count=69
+    u=np.linspace(0,1,count)
+    # Pull the worn hem up from the bottom between surviving tassels.
+    ends=(.89+.045*np.sin(u*21)+rng.uniform(-.04,.044,count))
+    for x,deep,b in ((.115,.13,.012),(.28,.22,.019),(.62,.14,.025),(.85,.16,.02)):
+        ends-=deep*np.exp(-((u-x)/b)**2)
+    if not runner:
+        ends-=.212*np.exp(-((u-.53)/.064)**2)
+    v=np.linspace(0,1,31)[:,None]
+    t=v*.58+v**2*(ends[None]-.58)
+    u=u[None]
+    fold=np.sin(36*u+.91*np.sin(6*t))+ .47*np.sin(61*u-3.8*t)
+    gather=np.minimum(1.,t*5)
+    x=w*(u-.5)*(1+.048*gather)+w*.022*t*np.sin(18*u+2*t)
+    d=(.123 if runner else .18)+.053*t+fold*(.031 if runner else .069)*gather
+    if runner:
+        d+=.037*np.sin(4*t)
+    z=(.105 if runner else 0)-h*t-.023*np.sin(4*math.pi*u)**2*(1-t)
+    p=np.stack([x,-d,z],2)
+    uv=np.stack(np.broadcast_arrays(.008+u*.234,DYES.v("red",.044+.46*t)),-1)
+    # The sill has wicked damp up both lengths of silk. Broken
+    # warp threads open into narrow holes just above the tassels.
+    wear=np.clip(t+.11*np.sin(36*u+7*t)+rng.normal(0,.076,t.shape),0,1)
+    tint=(.85+.21*fold-.25*wear)[...,None]*[1.04,.57,.51]
+    tint+=wear[...,None]**3*[.055,.12,.09]
+    m.grid(CLOTH,p,uv,tint,True,flip=True)
+    P,U,C,N=m.parts[CLOTH].pop()
+    centre=P.mean(axis=1)
+    x,z=centre[:,0]/w+.5,((.105 if runner else 0)-centre[:,2])/h
+    holes=np.full(len(x),np.inf)
+    for i in range(22):
+        a,b=rng.uniform(.04,.96),rng.uniform(.32,.85)
+        d=((x-a)/rng.uniform(.004,.017))**2+((z-b)/rng.uniform(.017,.056))**2
+        holes=np.minimum(holes,d)
+    keep=holes>1.
+    C[holes<2.2]*=[1.22,1.54,1.48]
+    m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
+    for j in range(count-1):
+        a,b=p[-1,j],p[-1,j+1]
+        cover.fringe(m,b,a,(.08*math.sin(j),-.19,-1),rng.uniform(.061,.154)*(1 if runner else 1.54),
+                     I.FRONT,ROPE,(1.03,.31,.31),rng,lift=.005)
+        if j%3==0:
+            end=a+[.015,-.022,-rng.uniform(.045,.169)]
+            craft.rope(m,[a,(end+a)*.5+[.01,0,0],end],.005,ROPE,sides=4,col=(1.12,.32,.29),tail=False)
+    for j in (2,18,34,50,66):
+        a=p[0,j]
+        craft.turned(m,a+[0,.058,0],I.FRONT,[(0,.015),(.046,.016),(.061,.028),
+                     (.071,.028),(.083,.012)],BRZ,"plate",9,col=1.31)
+    return m
+
+
+def star():
+    """Chain and piercing made for the star above the crossing papers."""
+    from vs_bank import star_screen
+    m=M.lamp("star",3.18,True)
+    m.add(star_screen(),(0,0,-3.02))
+    for p,uv,c,n in m.parts[LAMP]:
+        c*=[.91,.50,.31]
+    return m
+
+
+def capital():
+    """Jointed facing on the vault rib, projecting clear of the scalloped courses."""
+    m=D.capital()
+    r=4./math.cos(math.pi/8)-.08
+    q=np.linspace(0,1.22,11)
+    for j,(a,b) in enumerate(zip(q,q[1:])):
+        t=np.linspace(a+.0007,b-.0007,4)
+        p=np.stack((0*t,4.11*np.cos(t)-r,3.395+2.66*np.sin(t)),1)
+        n=unit(np.stack((0*t,-2.66*np.cos(t),-4.11*np.sin(t)),1))
+        sweep(m,TRIM,p,.282-.048*t,.245-.038*t,n,.98+.09*(j%2),band="rib")
+        if j in (1,3,6,8):
+            t=np.linspace(a-.011,a+.011,3)
+            p=np.stack((0*t,4.11*np.cos(t)-r,3.395+2.66*np.sin(t)),1)
+            n=unit(np.stack((0*t,-2.66*np.cos(t),-4.11*np.sin(t)),1))
+            sweep(m,TRIM,p,.31-.048*t,.273-.038*t,n,1.21,band="plain")
     return m

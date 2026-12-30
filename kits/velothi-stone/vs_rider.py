@@ -36,7 +36,7 @@ def landing(back=.5):
 
 
 def stair():
-    m = W.stair(2.45, 27, .25, .30, seed=2)
+    m = W.stair(2.45, 27, .25, .30, seed=2, worn=True)
     R = rand("great flight")
     for s in (-1, 1):
         x = 1.435*s
@@ -128,6 +128,36 @@ def cradle():
         craft.member(m,(x,-.51,.74),(x,.51,.74),.116,.1,WOOD,"beam1")
         craft.turns(m,(x,0,2.53),(1,0,0),.2,.18,6,.018,ROPE)
         m.solid((x,0,.4),(.16,1.06,.8))
+    # Lash a roll of hide to the transverse foot rail. Two straps go
+    # all the way round it and back through the rail. The seam is uppermost.
+    from vs_stock import CLOTH, DYES, tube
+    a,t = np.meshgrid(np.linspace(0,math.tau,25),np.linspace(-.54,.54,19))
+    b = np.exp(-((abs(t)-.30)/.049)**2)
+    radius = .198-.018*b+.005*np.sin(5*a+13*t)+.005*np.sin(27*t)
+    x,z = 1.36,.78
+    p = np.stack((x+radius*np.cos(a),t,z+radius*np.sin(a)),2)
+    uv = np.stack((.125+.084*t,DYES.v("hide",.28+.064*a)),2)
+    m.grid(CLOTH,p,uv,[1.15,.79,.63],True,flip=True)
+    for s in (-1,1):
+        end = np.array([x,.54*s,z])
+        edge = p[-1 if s>0 else 0,:-1]
+        m.poly(CLOTH,edge[::-s],np.stack((.125+(edge[:,0]-x)*.22,
+               DYES.v("hide",.47+(edge[:,2]-z)*.86)),1),[.87,.61,.39])
+        turn = np.linspace(0,math.tau*3.6,86)
+        r = np.linspace(.035,.188,len(turn))
+        spiral = end+np.stack((r*np.cos(turn),turn*0+s*.007,r*np.sin(turn)),1)
+        tube(m,DARK.mat,spiral,.012,5,.94)
+        # The flat back of each belt follows the timber.
+        angle = np.linspace(-2.,2.,18)
+        strap = [(1.064,s*.3,.724),*[(x+.194*np.cos(q),s*.3,z+.194*np.sin(q)) for q in angle],
+                 (1.064,s*.3,.81),(1.064,s*.3,.724)]
+        craft.bent(m,strap,.031,.086,DARK,"board2",up=(0,1,0),arris=.004)
+        for y in (.3*s-.064,.3*s+.064):
+            craft.member(m,(1.557,y,.716),(1.557,y,.843),.023,.028,BRZ,"plate",arris=.004)
+        for h in (.716,.843):
+            craft.member(m,(1.557,.3*s-.076,h),(1.557,.3*s+.076,h),.026,.025,BRZ,"plate",arris=.004)
+        craft.member(m,(1.569,.3*s,.724),(1.569,.3*s,.799),.013,.016,BRZ,"bar",arris=0.)
+    m.solid((x,0,z),(.34,1.06,.35))
     return m
 
 
@@ -157,7 +187,7 @@ def ruts():
         silt = .024+.055*noise2(x,y,4)+.024*np.sin(y*2+x*3)
         bank = .058*np.exp(-((abs(d)-.21)/.13)**2)-.11*np.exp(-(d/.106)**2)
         edge = np.minimum(np.minimum(x+.7,4.3-x), np.minimum(y+20.,-6.-y))
-        return np.minimum(silt+bank,.53*edge-.09)
+        return np.minimum(silt+bank,.35*edge-.131+.22*noise2(2*x,2*y,71))
 
     def colour(x,y):
         return (1-.47*np.exp(-(track(x,y)/.19)**2))[...,None]*[.51,.38,.26]
@@ -186,19 +216,23 @@ def pennon(w=.76,h=6.8,seed=1):
         v = t+np.clip((t-.32)/.68,0,1)*(ends[None,lo:hi+1]-1)
         fold = np.sin(32*u+2.7*v+phase)+.42*np.cos(53*u-6*v)
         billow = np.sin(v*7.1+phase)
-        spread = .29+.86*(1-np.exp(-9*v))
-        pull = np.maximum(0,v-.276)
+        # The warp fans out from three ties. Small creases travel
+        # down from the rail and die away on the free ends.
+        pleat=np.sin(88*u+2.34*np.sin(9*v+phase)+v*7)
+        spread = .36+.91*(1-np.exp(-11*v))
+        pull = np.maximum(0,v-.43)
         twist = pull*(j-1)
         x = w*(u-.5)*spread+wind*(.29*billow*v+.51*v*v)
-        x += twist*(1.41+.42*np.cos(v*9+j))+.053*fold*np.sin(v*14)*spread
+        x += twist*(.76+.32*np.cos(v*9+j))+.053*fold*np.sin(v*14)*spread
         out = .18+.085*fold*(1-np.exp(-42*v))+.49*v+.24*v*np.sin(v*11+phase+4*u)
+        out += .039*pleat*np.sin(np.pi*v)**.5+.12*np.sin(16*v+phase)*v
         out += pull*(.59+j*.37)+.19*twist*np.sin(v*17)
         z = -v*h+.19*v*np.sin(9*u+7*v)+.36*twist*np.sin(11*v)
         p = np.stack([x,-out,z],2)
         # A narrow woven border survives only at the head of the dye.
-        dye = .043+.17*(1-np.exp(-27*v))+.182*v
+        dye = .043+.14*(1-np.exp(-27*v))+.32*v
         uv = np.stack(np.broadcast_arrays(u*.239+.005,DYES.v("red",dye)),-1)
-        col = (.95+.18*fold+.12*np.cos(v*33+4*u))[...,None]*[1.39,.42,.38]
+        col = (.88+.18*fold+.14*pleat+.12*np.cos(v*33+4*u))[...,None]*[1.39,.42,.38]
         q = Mesh()
         q.grid(CLOTH,p,uv,col,flip=True)
         # Ragged voids grow along runs in the weave. Keep one unbroken
@@ -215,9 +249,31 @@ def pennon(w=.76,h=6.8,seed=1):
             notch = s-cx+.027*np.sin(43*d+phase+i)
             cut = (notch/rng.uniform(.038,.081))**2+((d-cy)/rng.uniform(.022,.072))**2
             keep &= (cut>rng.uniform(.69,1.33,len(d)))|(abs(s-mid)<.029)
+        # Discard any isolated scrap cut free between two holes. Adjacent
+        # triangles must share an edge, not just a corner, to carry tension.
+        faces = np.flatnonzero(keep)
+        ids = np.unique(xyz[keep].reshape(-1,3),axis=0,return_inverse=True)[1].reshape(-1,3)
+        edges,neighbours = {},[[] for _ in faces]
+        for index,(u0,u1,u2) in enumerate(ids):
+            for a,b in ((u0,u1),(u1,u2),(u2,u0)):
+                other = edges.get((b,a))
+                if other is None:
+                    edges[a,b] = index
+                else:
+                    neighbours[index].append(other)
+                    neighbours[other].append(index)
+        stack = [0]
+        keep[:] = False
+        while stack:
+            index = stack.pop()
+            if not keep[faces[index]]:
+                stack.extend(neighbours[index])
+                keep[faces[index]] = True
         m.parts.setdefault(CLOTH,[]).append((xyz[keep],st[keep],c[keep],n[keep]))
         for i in range(1,hi-lo,2):
             a = p[-1,i]
+            if not np.any(np.all(xyz[keep]==a,axis=2)):
+                continue
             path = np.array([a,a+[.041,-.083,-.15],a+[.088,-.098,-rng.uniform(.24,.45)]])
             b = path+np.array([[.024,0,0],[.013,0,0],[.003,0,0]])
             tex = np.stack(np.broadcast_arrays(np.array([.01,.016]),DYES.v("red",np.array([.25,.27,.29])[:,None])),-1)

@@ -206,8 +206,22 @@ def stele(w=1., h=2., seed=0, *, deep=0.):
     s = o*[.69,.78]+[w*.155,.04*h]
     T.surround(m,f,s,.045,.068,"names",notch=False)
     m.poly(TRIM,f.at(s[:,0],s[:,1],.048),np.stack((s[:,1]/2+seed*.13,row("plain",.06+.88*s[:,0]/w)),1),.75)
+    # Paired shoots fork off the stalk behind each spray. The last one
+    # stops short of the pointed arch, with a bud in place of the shoots.
     for i in range(3):
-        fan(m,f,w/2,h*(.13+.208*i),.074,min(w*.37,h*.23),5,1.04)
+        z=h*(.13+.208*i)
+        fan(m,f,w/2,z,.074,min(w*.37,h*.23),5,1.04)
+        if i==2:
+            continue
+        for side in (-1,1):
+            xp=w*(.5+side*np.array([.0,.118,.218,.243,.205,.174]))
+            zp=z+h*np.array([.012,.078,.104,.148,.164,.141])
+            branch=f.at(xp,zp,.063)
+            sweep(m,TRIM,branch,[.038,.034,.028,.024,.028,.012],.031,f.out,1.21,band="plain")
+            tip=branch[2:4].copy()
+            tip[1]+=np.array([.038*side,0.,.045])
+            tip=np.vstack((tip[0],tip.mean(0),tip[1]))
+            sweep(m,TRIM,tip,[.015,.052,.006],.043,f.out,1.21,band="plain")
     return m
 
 
@@ -223,78 +237,121 @@ def crest(w=2.6):
         p=curve([(0,-.36,.63),(s*.44,-.36,.67),(s*.86,-.36,.92),
                  (s*1.04,-.36,1.37),(s*.98,-.36,1.88)],4)
         q=np.linspace(0,1,len(p))
-        sweep(m,TRIM,p,.32-.30*q*q,.18-.15*q*q,(0,-1,0),1.37)
-        tube(m,METAL,p-np.array([0,1,0])*(.18-.15*q*q)[:,None],.029-.019*q,8,1.4)
+        sweep(m,TRIM,p,.36-.33*q*q,.18-.15*q*q,(0,-1,0),1.65)
+        # The broad chased bronze inset follows the full arc to either
+        # point, picked out against the white stone with a line of bosses.
+        face=p-np.array([0,1,0])*(.18-.15*q*q)[:,None]
+        craft.bent(m,face,.174,.087,BRZ,"plate",up=(0,-1,0),taper=.12,
+                   arris=.017,col=2.06,edge=1.26)
+        for j in (4,7,10,13):
+            r=.049-.034*q[j]**2
+            seat=face[j]-[0,.036-.035*q[j],0]
+            craft.turned(m,seat,(0,-1,0),[(0,r),(.014,r),(.031,r*.57),(.038,r*.15)],
+                         BRZ,"plate",10,1.82)
         craft.member(m,(s*.96,-.05,-.45),(s*.96,-.29,.04),.17,.21,STONE,"a",arris=.026)
+    craft.turned(m,(0,-.535,.63),(0,-1,0),[(0,.153),(.072,.156),(.091,.144),
+                 (.093,.108),(.119,.096),(.15,.048),(.158,.014)],BRZ,"plate",16,1.8)
     return m
 
 
 def chipped_pier(seed=0):
-    """A spalling outer course that follows the taper of the vault rib beneath it."""
+    """Five fluted stones bedded into the tapered spring of the driver's hall."""
     m = Mesh()
     rng = np.random.default_rng(448+seed)
-    x = np.linspace(-.195,.195,35)
+    x = np.linspace(-.199,.199,27)
 
-    def surface(z, offset):
-        # Existing rib depth relative to the placement, .17 from the wall.
-        d = np.interp(z,[0.,1.2,2.4,3.05],[.34,.20,.17,.152])
-        return np.stack((x,d+offset,z),1)
+    def bed(z):
+        return np.interp(z,[0.,1.2,2.4,3.05],[.34,.20,.17,.152])
 
     for i in range(5):
-        base = i*.61
-        flute = .012*np.cos(6*math.pi*x/.39)+rng.uniform(-.002,.002,len(x))
-        high = np.full_like(x,base+.578)
-        low = np.full_like(x,base+.002)
-        core = rng.uniform(.004,.013,len(x))
-        if i in (0,1,3):
-            centre = rng.uniform(-.097,.097)
-            radius = rng.uniform(.087,.174)
-            loss = np.sqrt(np.maximum(0.,1-((x-centre)/radius)**2))
-            rough = np.convolve(rng.uniform(.14,.42,len(x)), [.18,.64,.18], mode="same")
-        else:
-            loss,rough = 0.,0.
-        split = low+.037+loss*rough+rng.uniform(.0,.025,len(x))
-        profile = [
-            (low,-.10,.55),
-            (low,core,.61),
-            (split-.02,core,.73),
-            (split-.014,core+rng.uniform(.012,.04,len(x)),.89),
-            (split,.044+flute*.6,.57),
-            (split+.014,.066+flute,1.04),
-            (high,.066+flute,1.09),
-            (high+.022,.04+flute*.78,1.16),
-            (high+.024,-.1,.8)]
-        rows = [surface(z,t) for z,t,c in profile]
-        for j,(p,q) in enumerate(zip(rows,rows[1:])):
-            # Run the stone along the exposed core and across the flute.
-            g = np.stack((p,q))
-            v = np.stack([row("plain",.05+np.arange(len(x))*.9/(len(x)-1))]*2)
-            u = (g[:,:,2]+g[:,:,1]*.48)/1.25+seed*.43
-            col = profile[j][2]*rng.uniform(.88,1.09,(2,len(x),1))*np.ones(3)
-            m.grid(TRIM,g,np.stack((u,v),2),col,False,flip=True)
-        # Two forks in the broken face. Fit their roots between the flutes
-        # and taper the ends before they reach the joint above.
-        if i in (0,1,3):
-            for sign in (-1,1):
-                start = rng.uniform(-.062,.062)
-                za = np.interp(start,x,split)+.019
-                def split_line(x0,z0,dx,dz,w,n):
-                    t=np.linspace(0.,1.,n)
-                    xx=x0+dx*t+rng.normal(0.,.006,n)*np.sin(math.pi*t)
-                    zz=z0+dz*t
-                    xx=np.stack([xx-w*(1-t),xx,xx+w*(1-t)],1)
-                    zz=np.broadcast_to(zz[:,None],xx.shape)
-                    yy=np.interp(zz,[0.,1.2,2.4,3.05],[.34,.20,.17,.152])
-                    yy+=np.interp(xx,x,flute)+.068
-                    grid=np.stack([xx,yy,zz],2)
-                    tone=np.broadcast_to(np.array([.93,.17,.64])[None,:,None],grid.shape)
-                    m.grid(TRIM,grid,np.stack([zz,row("plain",.5+xx)],2),tone,False,flip=True)
-                    return xx[:,1],zz[:,1]
-                xx,zz=split_line(start,za,sign*.087,(base+.52-za)*.88,.007,21)
-                split_line(xx[8],zz[8],-sign*.054,.071,.004,9)
-        for k,d in [(0,-1),(-1,1)]:
-            p = np.array([r[k] for r in rows])[::d]
-            m.poly(FLOOR,p,None,.81)
+        # The shell under the face stays continuous across the break. Centre
+        # the damage on one flute and expose its pecked core in two stages.
+        low = .61*i+.001
+        a = rng.uniform(-.12,.12)
+        width = rng.uniform(.083,.17)
+        deep = .154 if i in (0,1,3) else .065
+        tooth = np.convolve(rng.uniform(-.031,.031,len(x)),[.19,.62,.19],"same")
+        line = low+np.maximum(.042,.056+deep*np.exp(-((x-a)/width)**2)+tooth)
+        def offset(u,z):
+            h = np.interp(u,x,line)
+            fluting = .010*np.cos(6*math.pi*u/.398)
+            scar = np.clip((z-h+.025)/.083,0,1)
+            return bed(z)+.020+(.027+fluting)*scar**2*(3-2*scar)
+        levels = np.array([low+0*x,low+.015+0*x,(line+low)*.5,line-.009,line,
+                           line+.015,line+.034,line+.059,(line+low+.64)*.5,
+                           low+.579+tooth*.17,low+.599+0*x,low+.606+0*x])
+        levels[2]=np.minimum(levels[2],line-.012)
+        levels[2]=np.maximum(levels[2],low+.016)
+        if i==4:
+            levels[-3:]-=.055+tooth*.69+.025*np.sin(33*x)
+        yy = offset(x,levels)
+        yy[:7]+=rng.uniform(-.003,.003,yy[:7].shape)
+        yy[0]-=.007
+        yy[-2]-=.009
+        yy[-1]-=.014
+        # Turn both edges into the parent stone so no face ends in air.
+        # Break the silhouette as well as the front. The bare ends
+        # show almost in profile from the entrance to the hall.
+        u=np.broadcast_to(x,yy.shape).copy()
+        for side in (1,-1):
+            edge=np.arange(4) if side<0 else -1-np.arange(4)
+            loss=.007+.005*np.sin(24*levels[:,0]+side)
+            loss+=.017*np.exp(-((levels[:,0]-low-.046)/.059)**2)
+            u[:,edge]-=side*loss[:,None]*np.array([1.,.64,.36,.13])
+        front=np.stack([u,yy,levels],2)
+        shades=np.array([.67,.82,.88,.83,.76,.85,.95,.91,.89,.92,.97,.74])
+        tone=(shades[:,None]*rng.uniform(.91,1.1,yy.shape))[...,None]*np.ones(3)
+        uv=np.stack([u*.79+seed*.33,levels*.79+.22*i],2)
+        m.grid(FLOOR,front,uv,tone,True,flip=True)
+        # Return the face into the rib with a continuous rebate.
+        # The buried end is inside the core even at the widest arris.
+        for edge in (front[0],front[-1,::-1]):
+            back=edge.copy()
+            back[:,1]=bed(back[:,2])-.136
+            q=np.stack([edge,back])
+            m.grid(FLOOR,q,np.stack([q[:,:,0]+q[:,:,2],q[:,:,1]],2),.69,False)
+        for sign,edge in ((1,front[:,-1]),(-1,front[::-1,0])):
+            z=edge[:,2:3]
+            t=np.array([0.,.09,.21,.4,.54,.68,.86,1.])[None,:]
+            y=(1-t)*edge[:,1:2]+t*(bed(z)-.136)
+            # The core occupies y <= bed(z). Roll under before that.
+            notch=.18+.085*np.sin(z*21)+.035*np.sin(51*z+sign)
+            feather=np.exp(-((t-notch)/.104)**2)
+            out=sign*edge[:,0:1]-.008*feather-.047*t**1.54
+            out[:,0]=sign*edge[:,0]
+            q=np.stack([sign*out,y,np.broadcast_to(z,y.shape)],2)
+            col=(.89+.063*np.cos(24*z+14*t)-.19*feather-.14*t)
+            m.grid(FLOOR,q,q[:,:,[1,2]]*.79,col,True,flip=True)
+            # A thin chip straddles the corner, following the actual course
+            # on both faces. The broken lip curls outward at the arris.
+            j = 4+(seed+i+sign)%3
+            face=front[j,::sign][-4:]
+            side=q[::sign][j,1:4]
+            cut=np.vstack((face,side))
+            d=np.array([.001,.002,.004,.006,.004,.002,.001])
+            normal=np.array([(0.,1.,0.)]*3+[(sign*.71,.71,0.)]+[(sign,0.,0.)]*3)
+            cut+=.001*normal
+            chip=np.stack((cut-d[:,None]*[0,0,.48],
+                           cut+d[:,None]*normal,cut+d[:,None]*[0,0,1.6]))
+            uv=np.stack((chip[:,:,0]*sign-chip[:,:,1],chip[:,:,2]),2)*.79
+            color=np.broadcast_to(np.array([.48,1.03,.89])[:,None,None],chip.shape)
+            m.grid(FLOOR,chip,uv,color,False,flip=sign>0)
+        # Branch from the spall in the direction of the stone's grain.
+        for sign in (-1,1):
+            def hair(start,z0,length,dx,gauge,n):
+                t=np.linspace(0.,1.,n)
+                xx=np.clip(start+dx*t+rng.normal(0.,.007,n)*np.sin(math.pi*t),-.163,.163)
+                zz=z0+length*t
+                grid=xx[:,None]+gauge*(1-.94*t[:,None])*np.array([-1.,0.,1.])
+                heights=np.broadcast_to(zz[:,None],grid.shape)
+                p=np.stack([grid,offset(grid,heights)+.002,heights],2)
+                shade=np.broadcast_to(np.array([.99,.44,.71])[None,:,None],p.shape)
+                m.grid(FLOOR,p,p[...,[0,2]]*.79,shade,False,flip=True)
+                return xx,zz
+            start=a*.48+sign*.033
+            z0=np.interp(start,x,line)+.049
+            xx,zz=hair(start,z0,(low+.55-z0)*.87,sign*.081,.008,13)
+            hair(xx[5],zz[5],.069,-sign*.057,.005,7)
     return m
 
 
@@ -343,7 +400,7 @@ def driver_lamp():
     m = lamp("cage",drop)
     c = np.array([0,0,-drop-.02])
     m.parts[LAMP] = []
-    levels = [(.17*.72*.6,0),(.17,.168),(.153,.288),(.085,.40)]
+    levels = [(.062,.008),(.164,.168),(.147,.288),(.071,.378)]
     rng = np.random.default_rng(74)
     u,v = np.meshgrid(np.linspace(0,1,8),np.linspace(0,1,6))
     for i in range(6):
@@ -359,6 +416,20 @@ def driver_lamp():
             col = mottled[...,None]*([.51,.058,.067]+wave[...,None]*[.37,.14,.068])
             uv = np.stack((.17*i+.126*u+.015*np.sin(5*v+phase),.25*j+.25*v),2)
             m.grid(LAMP,p,uv,col,True)
+        # Six hammered bronze eyes, bowed across the widest belt.
+        # Lay them proud of the diagonals and seat each end in a stile.
+        t=np.linspace(0.,1.,13)
+        for side in (-1,1):
+            z=.22+side*.041*np.sin(math.pi*t)
+            width=.17-(z-.168)*(.017/.12)
+            line=c+(edge[0]+t[:,None]*(edge[1]-edge[0]))*(width+.011)[:,None]+z[:,None]*Z
+            tube(m,METAL,line,.0056,5,1.42)
+        normal=unit(edge.sum(axis=0))
+        craft.turned(m,c+Z*.22+.139*normal,normal,
+                     [(0,.022),(.015,.023),(.019,.014),(.025,.005)],BRZ,"plate",10,1.34)
+    # Opaque return lips behind both ends of the cut glass.
+    for z,r in ((.006,.073),(.379,.089)):
+        craft.turned(m,c+Z*z,Z,[(-.01,.005),(-.008,r),(.004,r),(.007,.005)],BRZ,"plate",12)
     # Turned lip, pierced points of the cap and three rings at the last link.
     craft.turned(m,c,Z,[(.404,.113),(.408,.131),(.414,.131),(.421,.11),
                         (.428,.104),(.431,.115),(.437,.114),(.446,.09)],BRZ,"strap",18,1.46)

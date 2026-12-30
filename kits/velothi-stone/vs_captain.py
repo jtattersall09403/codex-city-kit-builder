@@ -1,8 +1,8 @@
 """The silt carried down to the captain's hall, measured from its first bay."""
-from vs_stock import ASH, Mesh, np, noise2, math
+from vs_stock import ASH, Mesh, np, noise2, math, sh
 
 
-def silt(length):
+def silt(length, *, cracked=False):
     """A continuous crust tapering at the edges with a scatter of detached flakes."""
     m = Mesh()
     rng = np.random.default_rng(402)
@@ -31,55 +31,94 @@ def silt(length):
     h = np.minimum(h,.64*np.minimum.reduce([u+3.7,-.72-u,length-v,v-length+4.5])-.04)
     p = np.stack((u,v,h),2)
     m.grid(ASH,p,p[:,:,:2]/2.5,brown*.88,True)
+    # The crust is a separate removable dressing. The floor beneath
+    # is continuous, so it also works as a swept and packed surface.
+    if not cracked:
+        return m
+    m = Mesh()
     # Flat plates of dried mud: sink one edge and leave the other curling up.
-    q = 1080
+    q = 390
     v = rng.uniform(.68,length-.68,q)
     side = rng.choice([-1,1],q)
-    u = np.where(side>0,bank(v,1),bank(v,-1))+side*rng.exponential(.106,q)
-    radius = rng.uniform(.008,.062,(q,1))*rng.uniform(.58,1.3,(q,5))
+    u = np.where(side>0,bank(v,1),bank(v,-1))+side*rng.exponential(.073,q)-.027
+    radius = rng.uniform(.007,.046,(q,1))*rng.uniform(.58,1.3,(q,5))
     t = rng.uniform(0,math.tau,(q,1))+np.arange(5)*(math.tau/5)
     edge = np.stack((u[:,None]+radius*np.cos(t),v[:,None]+radius*np.sin(t),
-                     rng.uniform(-.004,.006,(q,5))),2)
+                     rng.uniform(-.007,.009,(q,5))),2)
+    # Chisel the thin, turned up lip on each broken plate. Sink the
+    # torn undersides into the paving so no shape appears to float.
     centre = np.stack((u,v,rng.uniform(.005,.016,q)),1)
-    chips = np.stack((edge,np.roll(edge,-1,1),np.broadcast_to(centre[:,None],edge.shape)),2)
-    p = chips.reshape(-1,3)
-    col = np.repeat(rng.uniform(.76,1.23,(q,1))*brown,15,0)
-    m.tris(ASH,p,p[:,:2]/2.5,col)
-    # Hairline splits collect darker dust in two lines where carts ran.
-    # A lip of brittle fragments along the splits. One end of each flake
-    # is still in the road and the opposite side curls above the crevice.
-    spall=[]
-    for i in range(68):
-        y0=rng.uniform(1.,length-1.)
-        x0=track(y0)+rng.choice((-1,1))*rng.uniform(.23,.83)
-        angle=rng.uniform(-.8,.8)
-        def vein(x0,y0,angle,reach,width,n):
-            a=angle+rng.uniform(-.94,.94,n)
-            xy=np.c_[x0+reach*np.cumsum(np.sin(a))/n,y0+reach*np.cumsum(np.cos(a))/n]
-            t=np.arange(n)
-            d=width*(1-t/n)*rng.uniform(.31,1.51,n)
-            points=np.c_[xy,ground(*xy.T)+.0035]
-            points[:,2]=np.maximum(points[:,2],.001)
-            shift=d[:,None]*np.c_[np.cos(a),-np.sin(a),0*t]
-            cut=np.stack([points-shift,points,points+shift],1)
-            m.grid(ASH,cut,cut[...,:2]/2.5,np.broadcast_to(
-                np.array([.69,.21,.63])[None,:,None]*brown,cut.shape),False)
-            return xy
-        v=vein(x0,y0,angle,.49,.016,11)
-        for j in range(1,9):
-            along=v[j+1]-v[j]
-            cross=along[::-1]*[1.,-1.]*rng.choice([-1,1])*rng.uniform(.48,1.15)
-            x=v[j]+.09*cross
-            spall.append([x,x+.8*along,x+.78*along+cross,x+cross*.68])
-        for sign,j in ((-1,4),(1,7)):
-            vein(*v[j],angle+sign*1.18,.19,.009,5)
-    plates=np.array(spall)
-    # Keep the two banks facing up, with the high edge next to the cut.
-    z=ground(*np.moveaxis(plates,2,0))+[.011,.014,-.002,-.004]
-    plates=np.concatenate([plates,z[...,None]],2)
-    t=plates[:,[0,1,2,0,2,3]].reshape(-1,3,3)
-    turn=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])[:,2]<0
-    t[turn]=t[turn,::-1]
-    c=rng.uniform(.69,1.37,(len(t),1,1))*brown
-    m.tris(ASH,t,t[...,:2]/2.5,np.broadcast_to(c,t.shape))
+    lip=.76*edge+.24*centre[:,None]
+    lip[:,:,2]+=radius*.22
+    foot=edge.copy()
+    foot[:,:,2]=-.004
+    peaks=np.broadcast_to(centre[:,None],edge.shape)
+    right=np.roll(lip,-1,1)
+    hull=np.stack([np.stack([foot,np.roll(foot,-1,1),right],2),
+                   np.stack([foot,right,lip],2),np.stack([lip,right,peaks],2)],2)
+    p=hull.reshape(-1,3,3)
+    col=rng.uniform(.68,1.23,(q,1,1,1,1))*brown
+    col=col*np.array([.46,.82,1.13])[None,None,:,None,None]
+    m.tris(ASH,p,p[:,:,:2]/2.5,np.broadcast_to(col,hull.shape).reshape(p.shape))
+    # The cracks are open joints between neighbouring plates. Break each
+    # common edge in the same place on both sides before parting the lips.
+    n = 506
+    v = rng.uniform(.61,length-.61,n)
+    u = track(v)+rng.uniform(-1.18,1.18,n)
+    cells = sh.voronoi_polygons(sh.MultiPoint(np.c_[u,v]))
+    pieces = sh.intersection(sh.get_parts(cells),sh.box(-1.59,.61,1.59,length-.61))
+    pieces = pieces[~sh.is_empty(pieces)]
+    xy, ids = sh.get_coordinates(sh.orient_polygons(pieces),return_index=True)
+    first = np.r_[True,np.diff(ids)!=0]
+    ends = np.stack([xy[~np.roll(first,-1)],xy[~first]],1)
+    ids = ids[~first]
+    mid = ends.mean(1)
+    dist = np.linalg.norm(ends[:,0]-ends[:,1],axis=1)
+    mid += np.sin(mid*[133.,93.])*np.minimum(dist[:,None]*.074,.019)
+    # The polygon centroid keeps the fan inside even on the boundary.
+    c = sh.get_coordinates(sh.centroid(pieces))[ids]
+    taper = rng.uniform(.012,.039,len(pieces))[ids,None]
+    curl = rng.uniform(.005,.016,len(pieces))[ids,None]
+    def rings(xy):
+        lip = xy+taper*(c-xy)
+        core = xy+.32*(c-xy)
+        cover = ground(*lip.T)
+        # Foot traffic at the centre crushes the edges almost flush.
+        d = np.abs(lip[:,0]-track(lip[:,1]))
+        lift = curl[:,0]*(.83+.23*np.sin(lip[:,0]*48+lip[:,1]*19))
+        lift *= .14+.86*np.clip(d/.64,0,1)
+        lift *= np.clip(cover/.021,0,1)
+        toe = xy+.74*taper*(c-xy)
+        return (np.c_[toe,cover-.014],np.c_[lip,cover+lift],
+                np.c_[core,ground(*core.T)+.46*lift])
+    start, hinge, end = rings(ends[:,0]),rings(mid),rings(ends[:,1])
+    peak = np.c_[c,ground(*c.T)+.004]
+    tint = rng.uniform(.92,1.18,len(pieces))[ids,None,None,None]*brown
+    for (a,b,c0),(d,e,f) in ((start,hinge),(hinge,end)):
+        vertices = np.stack((a,b,c0,d,e,f,peak),1)
+        faces = [[0,3,4],[0,4,1],[1,4,5],[1,5,2],[2,5,6]]
+        tri = vertices[:,faces]
+        # Dark dust below the rim, sun-bleached flakes on the curl.
+        shade = np.array([[.67,.67,.91],[.67,.91,.91],[1.06,1.06,1.],
+                          [1.11,1.,1.],[1.,1.,.98]])
+        col = tint*shade[None,:,:,None]
+        p = tri.reshape(-1,3,3)
+        m.tris(ASH,p,p[:,:,:2]/2.5,col.reshape(p.shape))
+    # Each crumbling edge leaves a small family of flakes. Bury the
+    # feet in the road, leaving the disturbed lip above the dust.
+    n=782
+    chosen=rng.choice(len(mid),n)
+    centre=mid[chosen]
+    r=rng.uniform(.004,.028,(n,1))
+    a=rng.uniform(-math.pi,math.pi,(n,1))+np.arange(4)*math.pi/2
+    xy=centre+rng.normal(0.,.033,(n,2))
+    h=ground(*xy.T)
+    q=xy[:,None]+r[...,None]*np.stack([np.cos(a),np.sin(a)],2)
+    top=np.c_[xy,np.maximum(h,0.)+r[:,0]*.58+.005]
+    edge=np.dstack([q,np.minimum(h[:,None]-.006+0*a,ground(*np.moveaxis(q,2,0))-.002)])
+    chips=np.stack([edge,np.roll(edge,-1,1),np.broadcast_to(top[:,None],edge.shape)],2)
+    chips=chips[h>.005]
+    col=rng.uniform(.61,1.22,(len(chips),1,1,1))*brown
+    p=chips.reshape(-1,3,3)
+    m.tris(ASH,p,p[...,:2]/2.5,np.broadcast_to(col,chips.shape).reshape(p.shape))
     return m

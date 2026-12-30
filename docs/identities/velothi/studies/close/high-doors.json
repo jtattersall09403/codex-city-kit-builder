@@ -2,22 +2,20 @@
  "leave": "Five identical tombs fanning out would lose the two rows and the captain's house.",
  "study_sha": "f6672d18f6115021ecf24ccaf49af4d1153570b08700f9ff7931b0baaa9e455d",
  "renders": [
-  "fourthhigh-doors-8.jpg",
-  "fifthhigh-doors-1.jpg",
-  "fifthhigh-doors-2.jpg",
-  "fifthhigh-doors-3.jpg",
-  "fifthhigh-doors-4.jpg"
+  "pleathigh-doors-5.jpg",
+  "pleathigh-doors-6.jpg",
+  "pleathigh-doors-7.jpg",
+  "pleathigh-doors-8.jpg"
  ],
  "renders_sha": [
-  "221720b0fcf52e41e31b64ba58a31daea1ef1bb4a055a420a8dcd1af53e0fcb0",
-  "9c1c21ab66f0128b038009dc24feb67d0aa1912c9cf6aa3926484463eb9335bd",
-  "20f3a54a689b5e9a512cd4d9a67270b80289559a4b5d900b5760ebc6e4bf6413",
-  "72a42e84e47c7de31c7b8de1bc218a0d445973d526c7efcaf72b4ba70386206d",
-  "f396e6b3287da1dbac1a9e9b27052d68320d3459b00acd5d29de3a21939cd1d6"
+  "ee9bc89c4c4f633706462305a5b3759e0f87ae3969ac63a81bed58078860240b",
+  "330e54ce303b0512d4601c49b097cc6ff9d4f23827bec5157f033402ad18fce9",
+  "aad9acb6c9d1552da6854ee5b6752f2d3a1afb181f19375cd2e2aea1962009b8",
+  "445b0a7ea38c333abdfb57ff2ab7e86c676e57b96fb3ebf3cb7f345f248a4b3b"
  ],
  "whole": {
-  "score": 82,
-  "says": "The study carries fine wear and growth from broken crowns through the steps to churned ground. In our view repeated recesses and stiff cloth dominate, the sand tracks have sharp margins and the foreground wall obscures part of the lower building. The detailed door fittings are hard to see from here."
+  "score": 85,
+  "says": "The study has richer variation in the road ruts and masonry weathering. The high entrances recede into repeated window bays and the near right wall hides part of the approach."
  },
  "squares": [
   {
@@ -25,169 +23,169 @@
    "shows": "Horned tiered crown with wall plants, deep round cavity and hanging lamp",
    "ours": [
     1.2,
-    0.3,
-    2.8,
-    3.3
+    0,
+    3.1,
+    3.1
    ],
    "render": 1,
-   "there": "Chained cage lamp inside a ringed opening, projecting beam, fern and fluted corner.",
-   "says": "The study has deeper wear at the crown and growth rooted in several joints. Our beam ends in a clean square and the ruin steps evenly.",
-   "score": 91
+   "there": "Chained lamp in a ringed recess with a red light behind it, fluted ribs and fronds.",
+   "says": "Comparable depth and fine detail in the layered rim, chain and window grille.",
+   "score": 96
   },
   {
    "square": "A2",
    "shows": "Layered tapering crowns, one broken, with hooked ribs",
    "ours": [
-    2.6,
+    2.5,
     0,
-    6,
-    3
+    7.9,
+    2.9
    ],
-   "render": 5,
-   "there": "Fluted hooks and braces above a descending staircase of blocks.",
-   "says": "The study has a much richer fracture with broken courses and exposed interior edges. Our blocks end in clean planes.",
-   "score": 83
+   "render": 4,
+   "there": "Stepped break in the parapet beside hooked ribs and carved cresting.",
+   "says": "The study has a rougher fracture with smaller fragments and vegetation in exposed joints. Ours breaks in even full blocks.",
+   "score": 90
   },
   {
    "square": "A3",
    "shows": "Forest canopy against sun and mist above a distant horned roof",
    "ours": [
     5.9,
-    0.4,
+    0.6,
     7.4,
     2.3
    ],
    "render": 1,
-   "there": "Domed roof with a spike, scalloped carved crest and two curved ribs.",
-   "says": "Comparable roof detail with extra carved relief here and finer joints on the study ribs.",
-   "score": 97
+   "there": "Pointed dome between ribbed hooks above a carved fan parapet.",
+   "says": "The multiple layers of relief and finial carry as much detail at distance.",
+   "score": 98
   },
   {
    "square": "A4",
    "shows": "Flanking horns and recessed red pendant, silk gathered at the horn",
    "ours": [
-    6,
-    0.5,
-    7.5,
-    4.6
+    2.4,
+    0,
+    5.9,
+    5.5
    ],
-   "render": 1,
-   "there": "Horned dome above a leaded red light and a banner in a recessed arch.",
-   "says": "The study has stronger depth around the light and more varied tension and wear where cloth hangs off the crown.",
+   "render": 4,
+   "there": "Hooked corner ribs above recessed red glazing and a banner on a rail, pendant at the corner.",
+   "says": "The study has more depth around the pendant and more surface variation along the hooked ribs.",
    "score": 89
   },
   {
    "square": "B1",
    "shows": "Two windblown perforated silk tails under embossed double doors and twin lamps",
    "ours": [
-    2.2,
-    2.6,
-    4.8,
-    10
+    1.3,
+    1.2,
+    3.6,
+    6.4
    ],
-   "render": 5,
-   "there": "Two striped banners cut into smooth long parallel strips on rods.",
-   "says": "The study cloth has much finer folds at its anchors, irregular holes, fraying and differently loaded tails. Ours bends in repeated hard bands.",
-   "score": 69
+   "render": 1,
+   "there": "Two striped banners drape across arched bays and curl into narrow ribbons.",
+   "says": "The study has finer holes, fraying and irregular folds. Our tails split into long smooth strips.",
+   "score": 87
   },
   {
    "square": "B2",
    "shows": "Sagging bridge with lashings, projecting crosspieces and loose ropes under high doors",
    "ours": [
-    5.7,
-    0,
-    8.5,
-    3.6
+    5.9,
+    2.3,
+    8.3,
+    4.2
    ],
    "render": 3,
-   "there": "Wood grain, crossing beams, wrapped posts, two rope rails and hanging ends.",
-   "says": "The study has more varied ties and deck edges. Our tails end at almost the same length.",
-   "score": 94
+   "there": "Sagging rope rails with bindings, dangling ends and projecting beams below deck.",
+   "says": "Comparable detail in the rope turns and underside framing.",
+   "score": 97
   },
   {
    "square": "B3",
    "shows": "Stairhead and rope bridge rising to doors with lights on each jamb",
    "ours": [
-    3.3,
-    1.5,
-    8.6,
-    4.2
+    3,
+    1.3,
+    5.9,
+    4.3
    ],
    "render": 3,
-   "there": "Shell carved newels between the two spans, hanging rope ends and paired lamp brackets at the landing.",
-   "says": "Comparable depth and detail at the junction. The study has more edge wear and ours has more carved stone relief.",
-   "score": 95
+   "there": "Worn stairhead with shell reliefs and lashed rails reaching a lit arched door.",
+   "says": "Comparable relief in the landing supports, stair treads and lamp fittings.",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "Patinated green double doors with raised fans and rings, projecting sill, lamp brackets and silk",
    "ours": [
-    1.7,
-    0,
-    9.1,
-    10
+    7.8,
+    5.6,
+    9.7,
+    9.2
    ],
    "render": 4,
-   "there": "Riveted web on timber, engraved arch, patinated straps, pull ring and two caged lamps.",
-   "says": "Comparable detail with richer metal joinery here and more variation in patina in the study.",
-   "score": 97
+   "there": "Engraved arch, geometric door with ring, bracket lamps and timber landing.",
+   "says": "The study shows richer relief and rubbed highlights across the door face. The narrow dark metalwork blends into the backing here.",
+   "score": 88
   },
   {
    "square": "C1",
    "shows": "Layers of reeds, broad leaves and trailing growth up the tower foot",
    "ours": [
-    7.6,
-    5.5,
-    10,
-    9.3
+    0.9,
+    6,
+    2.6,
+    8.5
    ],
-   "render": 3,
-   "there": "Flowers and broad fronds against the flared ribs of the tower base.",
-   "says": "The study has trailing growth rooted in the joints. Our smooth bare ribs rise above a sharply bounded bed.",
-   "score": 73
+   "render": 1,
+   "there": "Ferns in separate clumps on the bottom courses and above a blind arch.",
+   "says": "Growth on the study wall trails through several joints. Ours repeats isolated fronds over clean ledges with little staining.",
+   "score": 74
   },
   {
    "square": "C2",
    "shows": "Wide tiered dismounting block with shell bosses, moss and rutted verge",
    "ours": [
-    5.8,
-    3.4,
-    9.1,
+    6.3,
+    4,
+    9.2,
     10
    ],
    "render": 3,
-   "there": "Fan reliefs and mats of hanging leaves on capped stepped masonry.",
-   "says": "The study has finer relief in the boss, streaks under the lips and fine moss. Our growth forms repeated pointed sheets.",
-   "score": 80
+   "there": "Staggered ledges bearing fan reliefs and hanging leaves.",
+   "says": "The study has deeper modelling and patina on the bosses. Our leaves end in broad triangles and the ledges lack fine moss or runoff.",
+   "score": 79
   },
   {
    "square": "C3",
    "shows": "Chipped stairs with grass at the edges, wheel tracks, baggage and pot over fire",
    "ours": [
-    1.3,
-    3.7,
-    5.4,
+    0.6,
+    4,
+    4.7,
     10
    ],
    "render": 3,
-   "there": "Jointed stone treads with stepped curbs, a few chipped corners and a relief.",
-   "says": "The study has unevenly worn noses and growth along the edges. Long matching bevels dominate our lower flight.",
-   "score": 84
+   "there": "Rough jointed stair treads between smooth chamfered blocks.",
+   "says": "The study has more irregular broken nosings and growth in the margins. The side blocks here are uniformly clean.",
+   "score": 90
   },
   {
    "square": "C4",
    "shows": "Shell saddle on trestle, stirrups, loose cloth, buckled roll and stacked crates",
    "ours": [
-    2.4,
+    2,
     0,
-    8.5,
-    8.3
+    9.2,
+    9.7
    ],
    "render": 2,
-   "there": "Suspended hide seat with oxidized rim, rivets and straight straps ending in angular stirrups.",
-   "says": "The study has much richer overlapping leather, buckles, fluted relief and wear. Our fittings are flat strips and the seat has little layered construction.",
-   "score": 71
+   "there": "Suspended saddle with rivets, buckles, stirrups and a tied spiral roll.",
+   "says": "The study has richer tooling and layered straps. Our roll is smooth and tightly cylindrical with little fabric creasing.",
+   "score": 89
   }
  ],
- "whole_sha": "607614f3efd44be96bd85a9c20939b69a6d40f758e2e3b8b4b3b57707b869408"
+ "whole_sha": "9be72fe5ba07e8a13ce7ae03323a8f8bddca880d65853d51d6dab80990375b64"
 }

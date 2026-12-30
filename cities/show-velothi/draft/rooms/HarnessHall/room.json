@@ -1185,23 +1185,23 @@
    "id": "hall-1",
    "kind": "lantern",
    "at": [
-    -3.3,
-    -6.4,
-    3.55
+    -4.01,
+    -8.06,
+    3.17
    ],
    "light": true,
-   "fixture": "ARGVsLampCage19",
+   "fixture": "ARGVsLampCage23",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.73,
+    0.51
    ],
    "reach": 3.7,
    "strength": 1.0,
    "light_at": [
-    -3.3,
-    -6.4,
-    3.24
+    -4.01,
+    -8.06,
+    2.86
    ]
   },
   {
@@ -1209,7 +1209,7 @@
    "kind": "lantern",
    "at": [
     -0.3,
-    -12.2,
+    -12.96,
     3.55
    ],
    "light": true,
@@ -1223,7 +1223,7 @@
    "strength": 1.0,
    "light_at": [
     -0.3,
-    -12.2,
+    -12.96,
     3.24
    ]
   },
@@ -1254,23 +1254,23 @@
    "id": "hall-4",
    "kind": "lantern",
    "at": [
-    -0.34,
-    -24.46,
-    3.55
+    -1.26,
+    -24.13,
+    4.37
    ],
    "light": true,
-   "fixture": "ARGVsLampCage19",
+   "fixture": "ARGVsLampCage11",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.74,
+    0.48
    ],
    "reach": 3.7,
-   "strength": 1.0,
+   "strength": 1.65,
    "light_at": [
-    -0.34,
-    -24.46,
-    3.24
+    -1.26,
+    -24.13,
+    4.06
    ]
   },
   {
@@ -1612,6 +1612,20 @@
    "section": "velothi/HarnessHall"
   },
   {
+   "id": "velothi/288a176bd4440e5e",
+   "mesh": "ARGVsHallCrust",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -4.7,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
    "id": "velothi/46215e00bc009407",
    "mesh": "ARGVsCaptainCrescent",
    "type": "STAT",
@@ -1878,13 +1892,13 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/196c3c349887a481",
-   "mesh": "ARGVsLampCage19",
+   "id": "velothi/b5e827ab4be9b78b",
+   "mesh": "ARGVsLampCage23",
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.3,
-    -6.4,
+    -4.01,
+    -8.06,
     5.27
    ],
    "yaw": 0.0,
@@ -1892,13 +1906,13 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/2fbaafd38381562a",
+   "id": "velothi/5f286cc0d12be5a3",
    "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
     -0.3,
-    -12.2,
+    -12.96,
     5.27
    ],
    "yaw": 0.0,
@@ -1920,13 +1934,13 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/9c02e8ef3005e946",
-   "mesh": "ARGVsLampCage19",
+   "id": "velothi/4e0ed425d49efe86",
+   "mesh": "ARGVsLampCage11",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.34,
-    -24.46,
+    -1.26,
+    -24.13,
     5.27
    ],
    "yaw": 0.0,

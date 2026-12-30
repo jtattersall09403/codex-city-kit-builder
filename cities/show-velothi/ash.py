@@ -9,6 +9,7 @@ import vs_wall as W
 import vs_hall as H
 import vs_set as V
 import vs_root as R
+import vs_dralas
 import vs_green as G
 import vs_mound as D
 from founders import founders
@@ -23,6 +24,7 @@ def east():
     s.put("SplitRoot",R.crown,0,0,0,5.45)
     s.put("SplitMantle",D.drum,0,0,0,5.45)
     s.put("RootCurtain",R.curtain,0,0,0,5.45)
+    s.put("RootFork",R.fork,0,0,0,5.45)
     s.put("AshThroat",lambda:D.spill(6.78),7.54,-.24,0,z)
     for j,a in enumerate((-.96,-.39,.39,.96)):
         def radial(r):
@@ -49,22 +51,30 @@ def east():
         s.put("AshTrail"+str(i),lambda i=i:D.trail(73+i),7.59,-3.83 if side<0 else 1.9,
               .048 if side<0 else -.073,z)
     s.put("ShipGate",lambda:B.front(3.56,4.05,mark="ship"),7.55,-2.15,P/2,z)
+    s.put("ShipShoulder",W.shoulder,7.58,-2.15,P/2,z+3.08)
     s.put("Crossing",D.crossing,7.724,-2.15,P/2,z+3.03)
     s.put("Fresh",lambda:B.niche(3.5,4.12),7.55,1.67,P/2,z)
-    s.put("FreshSilk",lambda:M.banner(1.13,2.08,torn=True,frayed=True,gather=True),7.78,2.82,P/2,z+3.32)
+    s.put("FreshSilk",lambda:vs_dralas.cloth(w=1.03,h=2.19),7.78,2.82,P/2,z+3.32)
     s.put("OfferingBowl",lambda:M.bowl(.43,.75),7.19,1.67,0,z+.82)
     s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="the entrance lantern lights both sides of the split")
     s.door("velothi/mound","AshWalk",7.40,-2.15,z,P/2,says="the ship door",out=1.6)
     s.put("Pilgrim",lambda:W.paving([(6.1,-4.3),(12,-4.3),(19,-3.1),(19,.7),(13,3.5),(6.1,3.5)],z,seed=14,gone=0,thick=.59,cell=1.41),0,0,0)
     def ash(x,y):
-        ripple=.065*np.sin(6*x+3*y)+.074*np.sin(12*y-x)
-        run=y+.22+.11*np.sin(x*2.7)
-        foot=.94*np.exp(-(run*1.53)**2-((x-7.72)/1.76)**2)
-        tail=.29*np.exp(-((y+.62)*2.7)**2-((x-9.13)/1.27)**2)
-        spill=3.04*np.exp(-((y+.22+ripple*.35)*4.73)**2-((x-7.42)/.43)**2)
-        edge=np.minimum(.96-y,y+1.45)
-        return np.maximum(-.1,np.minimum(edge*.65-.10,foot+tail+spill+ripple*.44+.049*np.sin(17*x-10*y)-.058))
-    s.put("Powder",lambda:H.drift([(6.2,-1.45),(11,-1.45),(11,.96),(6.2,.96)],ash,cell=.075,solid=False,grit=450),0,0,0,z+.012)
+        # Three slumps around the fallen masonry. The outer two split to
+        # either side, losing depth as they spread across the flagstones.
+        run=y+.18-.085*np.sin(3.72*x)
+        bed=.83*np.exp(-((x-7.86)/.94)**2-(run/.64)**2)
+        left=.33*np.exp(-((x-8.83)/1.28)**2-((run+.47)/.44)**2)
+        right=.27*np.exp(-((x-8.98)/1.31)**2-((run-.58)/.52)**2)
+        tail=.104*np.exp(-((x-10.16)/1.36)**2-((run+.08)/.73)**2)
+        drift=bed+left+right+tail
+        ripple=.022*np.sin(6*x+3*y)+.018*np.sin(12*y-x)+.012*np.sin(17*x-10*y)
+        lip=np.minimum.reduce([x-7.07,12.26-x,1.79-y,y+1.51])
+        return np.minimum(lip*.61-.076,drift+ripple*np.minimum(1.,.48+drift*2.)-.059)
+    s.put("FallenChips",lambda:D.talus(ash),0,0,0,z)
+    s.put("FallenApron",lambda:D.apron(ash),0,0,0,z)
+    s.put("Powder",lambda:H.drift([(7.07,-1.51),(12.26,-1.51),(12.26,1.79),(7.07,1.79)],
+          ash,cell=.087,solid=False,grit=480,col=(.53,.51,.48)),0,0,0,z+.012)
     s.put("MoundBed",lambda:W.run(8.3,4.67,thick=2.56,cap=False),6.32,-4.35,P/2,1.)
     for i,side in enumerate((-1,1)):
         yy=4.03*side+.32
@@ -80,7 +90,7 @@ def east():
         for k,x in enumerate((9.06,11.94,14.22)):
             s.put(f"BankShoots{k}",lambda k=k:D.reach(21+k),x,-yy+.66*side,P if side==1 else 0,z)
         s.put(f"MoundCheek{i}",cheek,7.3 if not i else 14.4,-yy,0 if not i else P,1.)
-        s.put("MoundFall"+str(i),lambda i=i:W.fall(.9,9,10+i),13.16,-yy*.84,.83*i,z-.09)
+        s.put("MoundFall"+str(i),lambda i=i:W.fall(.9,9,10+i,spalled=True),13.16,-yy*.84,.83*i,z-.09)
     for i,(x,y) in enumerate([(-6,5),(4,-7)]):
         s.on("BankFall"+str(i),lambda i=i:W.fall(1.18,12,9+i),x,y,.84*i,.25)
     rng=np.random.default_rng(29)
@@ -106,7 +116,7 @@ def east():
 def gifts():
     y=Yard(s,"Mound","The family offering","the family from Archon","fresh fruit and the old lamp above the ash",
            (7.64,-4.,13.6,3.25),(13.4,-2.15,0,z),"the way up to the ancestor door",kind="temple",z=z,ground=False)
-    y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"apple|baked ash yam|nightshade|bowl|apple|beaker|apple|apple|baked ash yam|nightshade|apple|apple","offerings","fruit on the brow of the ledge","the family","full")
+    y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"glazed bowl|apple|baked ash yam|nightshade|bowl|beaker|apple|shell|baked ash yam|nightshade|apple|apple|apple|ash salts|apple|baked ash yam","offerings","fruit on the brow of the ledge","the family","full")
     for i,k,x,v,why in [("oil","tall jar",8.52,2.72,"oil for the lamps"),("vase","dunmer urn",9.25,2.72,"the old flowers"),("alms","ashlander basket",10.18,2.72,"a basket of petals"),("seat","stool",11.36,2.56,"the old woman rests before going home"),("case","dunmer box",10.5,-3.51,"a dry box for the tapers"),("bag","tied sack",11.45,-3.54,"ash yams")]:
         y.stand(i,k,x,v,P if v>0 else 0,why=why,z=z)
 
@@ -126,7 +136,14 @@ def ash_floor():
     from vs_bank import level
     def grey(x,y):
         mud=np.clip((y-6.+np.sin(x*1.7))/7.,0,1)[...,None]
-        return (1-mud)*[.96,.96,1.]+mud*[.34,.27,.21]
+        # Damp ash darkens round the foot of each load. Keep the gate
+        # approach dry and the ground under the actual supports level.
+        colour = (1-mud)*[.96,.96,1.]+mud*[.34,.27,.21]
+        for cx,cy,width in ((3.22,1.26,.4),(2.45,2.4,.47),(3.26,2.25,.34),
+                            (-3.39,2.59,.52),(-3.52,1.59,.36),(-2.68,1.79,.55)):
+            soil=np.exp(-((x-cx)**2+(y-cy)**2)/width**2)
+            colour*=1.-soil[...,None]*[.42,.48,.56]
+        return colour
     return H.drift([(-4.55,0),(4.55,0),(4.55,15.5),(-4.55,15.5)],level,col=grey,cell=.21)
 
 
@@ -150,11 +167,16 @@ def street():
         r.put("AshStreetNorth" if far else "AshStreet",lambda far=far:V.section(ash_floor,8.,far=far),big=True)
     for i,(y0,y1) in enumerate(((.92,4.14),(4.14,8.5),(8.5,13.5))):
         r.put(f"BankGrit{i}",lambda i=i,a=y0,b=y1:bank.scree(133+i,a,b,225))
+    # Fine grains left by the feet of the men crossing between heaps.
+    r.put("PowderTrail",bank.grains)
     for y in range(3,25,3):
         r.put("BankKeystone",bank.vault_key,0,y)
     r.put("BankRoot",R.breach,-4.04,10.5,0,.58)
+    r.put("BankFeeders",R.feeders,-4.04,10.5,0,.58)
     r.put("BankReveal",bank.reveal,-4.5,10.5)
     r.put("BankShade",bank.shade,-4.5,10.5)
+    for i,(y,h,w,d) in enumerate(((9.68,1.95,.42,.7),(10.31,2.42,.57,.47),(11.24,2.12,.45,.92))):
+        r.put("RootMoss"+str(i),lambda i=i,w=w,d=d:G.seam(w,d,235+i),-4.19,y,P/2,h)
     for j,(side,along) in enumerate([(-1,1.5),(1,1.5),(-1,4.5),(1,4.5),(1,10.5)]):
         r.put("MoundMoss"+str(j),lambda j=j:G.fringe(1.13+.105*j,.42+.112*j,87+j),
               side*4.41,along,-side*P/2,2.89)
@@ -182,15 +204,17 @@ def street():
                 q["extent"][:2]=[.86,.75]
                 q["head"]=.64
             r.goods("g-"+q["id"],"household","what the tide leaves in the shelf","beaker|old velothi ingot|bowl|nightshade",on=q["id"],amount="full")
-    r.top("haul",-2.57,2.86,1.15,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
-    r.top("wrap",2.37,1.59,1.15,.35,(1.,.62,.48),"beaker|coin|chitin plate|wax|leather strips|coin","household","a plate and silver to wrap before the journey","the tomb robbers","full")
-    r.stand("robbery","dunmer box",-3.39,2.59,-P/2,"container","the first sale of the day",z=1.15,contents="household",lock=1)
-    r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.15)
-    r.stand("pail","ashlander basket",-2.68,1.79,.25,why="ash to sift",z=1.15)
-    r.stand("tools","small crate",2.45,2.4,.17,why="wrapped chisels",z=1.15)
-    r.stand("leather","tied sack",3.26,2.25,.4,why="packing leather",z=1.15)
-    r.stand("drink","tall jar",3.51,1.03,.4,why="clean water",z=1.15)
-    r.hold("pick","Skyrim.esm:0E3C16",-2.02,2.51,1.2,why="to lever up the lids")
+    for side in (-1,1):
+        r.put("AshDuckboard",bank.drying_boards,side*2.83,2.14,0,1.15)
+    r.top("haul",-2.57,2.86,1.232,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
+    r.top("wrap",2.33,1.68,1.232,.35,(1.,.62,.48),"beaker|coin|chitin plate|netch leather|leather strips|coin|bowl|beaker","household","a plate and silver to wrap before the journey","the tomb robbers","full")
+    r.stand("robbery","dunmer box",-3.39,2.59,-P/2,"container","the first sale of the day",z=1.232,contents="household",lock=1)
+    r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.232)
+    r.stand("pail","ashlander basket",-2.68,1.79,.25,why="ash to sift",z=1.232)
+    r.stand("tools","small crate",2.45,2.4,.17,why="wrapped chisels",z=1.232)
+    r.stand("leather","tied sack",3.26,2.25,.4,why="packing leather",z=1.232)
+    r.stand("drink","tall jar",3.22,1.39,.4,why="clean water",z=1.232)
+    r.hold("pick","Skyrim.esm:0E3C16",-1.89,2.41,1.272,why="to lever up the lids")
     for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,19.05),(-1,22.6),(1,22.58)]):
         r.stand("jar"+str(i),"tall jar" if i%3 else "woven urn",side*(3.82-.09*(i%3)),v,.32*i,why="burial oil sealed against the flood")
     for i,side in enumerate([-1,1]):

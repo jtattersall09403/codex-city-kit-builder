@@ -15,6 +15,8 @@ def check():
     sheets = json.loads((HERE / "materials.json").read_text())
     expected = {"meshes/" + row["model"].replace("\\", "/") for row in bases.values()}
     expected.update("LOD/meshes/" + row["lod"].replace("\\", "/") for row in far)
+    # Strip assignments describe UV ranges within existing sheets.
+    sheets.pop("strips", None)
     for name in sheets:
         maps = [".dds", "_n.dds"]
         if name in ("VsLamp", "VsHide"):

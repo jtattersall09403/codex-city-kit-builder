@@ -76,7 +76,12 @@ def finished():
         G = np.stack([X, Y, land.ground(X, Y)], -1)
         q = np.stack([G[:-1, :-1], G[1:, :-1], G[1:, 1:], G[:-1, 1:]], 2).reshape(-1, 4, 3)
         grounds.append(q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3, 3))
-    shade.place(P, R, extra=grounds, low=.42, store=DRAFT/"work"/"shade.pkl")
+    # Shade remembers the corners of each batch separately. A sealed
+    # edge can repartition the same triangles, so always give each
+    # material one batch, as it will have in the exported mesh.
+    for m in P.values():
+        m.parts = {mat: [batch] for mat, batch in m.merged().items()}
+    shade.place(P, R, extra=grounds, low=.42, store=DRAFT/"work"/"shade-by-material.pkl")
     f.write_bytes(pickle.dumps((h.hexdigest(), {k: (m.parts, m.boxes, m.hulls) for k, m in P.items()})))
     print("shaded", round(time.time()-t), "s", flush=True)
     return P, R

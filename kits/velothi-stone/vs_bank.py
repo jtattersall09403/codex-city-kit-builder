@@ -125,6 +125,16 @@ def star_screen():
             tube(m,METAL,[base+t*.059,.55*base+.45*tip,base-t*.059],.009,5,1.25)
             p=e*.094+[0,.183*side,0]
             tube(m,METAL,[base-.052*t,p,base+.052*t],.008,6,1.29)
+        # Four petals in the central pane, bent out to follow the glass.
+        for j in range(4):
+            a=math.pi*.5*j
+            u=np.array([math.cos(a),0.,math.sin(a)])
+            v=np.array([-u[2],0.,u[0]])
+            eye=np.array([0.,.183*side,0.])
+            t=np.linspace(0,1,9)[:,None]
+            path=eye+u*(.094-.084*np.sin(math.pi*t))+v*.022*np.sin(math.tau*t)
+            path[:,1:2]+=.018*side*np.sin(math.pi*t)
+            tube(m,METAL,path,.005,4,1.11)
         t=np.linspace(0,math.tau,25)
         tube(m,METAL,np.stack([.094*np.cos(t),np.full_like(t,.183*side),.094*np.sin(t)],1),.009,5,1.25)
     return m
@@ -175,4 +185,48 @@ def burial(angle,seed,sign):
         m.tris(k,p@rot.T,uv,col,n@rot.T)
     # A small light deep in ruby glass, with dark flecks in each pane.
     m.parts[LAMP] = [(p,uv*2.35,col*[.48,.39,.56],n) for p,uv,col,n in m.parts[LAMP]]
+    return m
+
+
+def grains(seed=79):
+    """Fan-shaped deposits, thin in the centre where the street is worn."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    n=1120
+    y=rng.uniform(.7,6.3,n)
+    x=rng.choice([-1,1],n)*rng.normal(1.33,.48,n)
+    use=(abs(x)<1.83)&(abs(x)>.26)&((y>3.27)|(abs(x)<1.46))
+    x,y=x[use],y[use]
+    n=len(x)
+    a=np.arange(5)*math.tau/5+rng.uniform(-1,1,(n,1))
+    size=rng.uniform(.006,.031,(n,1))
+    edge=np.stack([x[:,None]+size*np.cos(a),y[:,None]+.74*size*np.sin(a)],2)
+    h=level(x,y)
+    foot=np.concatenate([edge,np.broadcast_to((h-.003)[:,None,None],(n,5,1))],2)
+    crown=np.stack([x,y,h+.38*size[:,0]],1)
+    p=np.stack([foot,np.roll(foot,-1,1),np.broadcast_to(crown[:,None],foot.shape)],2).reshape(-1,3,3)
+    col=np.repeat(rng.uniform(.43,1.07,(n,1,1)),5,0)*np.array([.84,.76,.68])
+    m.tris(ASH,p,p[...,:2]/2.5,np.broadcast_to(col,p.shape))
+    return m
+
+
+def drying_boards(w=1.97, depth=1.83, seed=16):
+    """Pegged duckboard at the south gate. Goods stand on the plane z=.082."""
+    from vs_stock import WOOD
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    n=round(depth/.203)
+    for k in (-1,1):
+        x=k*(w/2-.18)
+        craft.member(m,(x,-depth/2,.011),(x,depth/2,.011),.14,.071,DARK,"beam0",arris=.013)
+    for j in range(n):
+        y=depth*((j+.5)/n-.5)
+        x0=-w/2-rng.uniform(.01,.072)
+        x1=w/2+rng.uniform(.01,.072)
+        craft.member(m,(x0,y,.063),(x1,y,.063),depth/n-.006,.038,WOOD,
+                     "board0",arris=.006,seed=seed+j,col=rng.uniform(.54,.93))
+        for side in (-1,1):
+            x=side*(w/2-.18)
+            craft.turned(m,(x,y,.078),(0,0,1),[(0,.012),(.005,.015),(.008,.01)],BRZ,"plate",6)
+    m.solid((0,0,.032),(w,depth,.10))
     return m

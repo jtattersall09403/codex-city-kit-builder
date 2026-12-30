@@ -49,57 +49,196 @@ def light_house():
 
 
 def spill(h):
-    """A slumped seam against the exposed bed. Only the centre reaches the crown."""
+    """A split pier retaining the bank, with powder still caught in its steps."""
+    from vs_stock import FLOOR
     m=Mesh()
+    R=rand("broken courses")
     rng=np.random.default_rng(59)
-    z=np.linspace(0,1,69)[:,None]
-    a=np.linspace(-1,1,21)[None,:]
-    grit=rng.normal(0,.018,(len(z),21))
-    toe=np.exp(-3.7*z)
-    width=.19+.78*toe+.069*np.sin(z*12)+.26*np.maximum(z-.68,0)
-    trace=.063*np.sin(16*z)+.09*z+.108*np.sin(z*27)*toe
-    y=a*width+trace+grit
-    x=(.28+.67*toe+.12*np.cos(23*z)+.048*np.sin(13*y+z*15)
-       -(.42+.66*toe)*abs(a)**1.41+grit*1.42-1.11*z**7)
-    p=np.stack([x,y,z*h+grit],-1)
-    c=(.69+.21*(1-abs(a))+.08*np.sin(y*16-z*8)+grit*3)
-    m.grid(ASH,p,p[...,1:]/1.73,np.repeat(c[...,None],3,axis=-1))
-    # Fragments of the jamb caught as the powder settled.
-    R=rand("talus")
-    for j in range(116):
-        i=R.randrange(1,17)
-        b=R.choice([4,5,6,14,15,16])
-        w=R.uniform(.032,.132)
-        block(m,p[i,b]-[.036,0,.023],(w,w*1.23,.81*w),R,yaw=R.uniform(-1,1),
-              col=R.uniform(.48,.92),tilt=R.uniform(-.51,.51),solid=False)
+    def ledge(mat,at,size,**opts):
+        # The broken ends overhang the stones below. Close the soffits
+        # with the actual four displaced corners of each dressed block.
+        start=len(m.parts.get(mat,()))
+        block(m,at,size,R,mat=mat,solid=False,**opts)
+        corners=[face[0][0,0] for face in m.parts[mat][start:start+4]]
+        m.quad(mat,*corners[::-1],None,.64)
+    # The ends of the stones step back into the drum. The long tails
+    # overlap in the wall, beneath the root, even where a face is gone.
+    beds=h*np.array([0,.081,.166,.218,.283,.336,.418,.482,.524,
+                     .611,.659,.736,.811,.875,.934,1.])
+    ends=[.88,.74,.82,.51,.72,.48,.41,.53,.33,.51,.35,.17,.26,-.02,-.32]
+    for j,(low,high,tip) in enumerate(zip(beds,beds[1:],ends)):
+        bottom=-1.41-.75*(high/h)**4
+        width=.88-.32*(high/h)+R.uniform(-.09,.09)
+        cy=.08*math.sin(j*1.79)+.05
+        angle=R.uniform(-.11,.11)
+        centre=np.array([(bottom+tip)/2,cy,low-.034])
+        ledge(FLOOR,centre,(tip-bottom,width,high-low+.034),yaw=angle,col=R.uniform(.76,1.14))
+        # A broken second stone binds each ledge to one cheek of the gap.
+        side=1 if j%3==1 else -1
+        ledge(T.WALL,(tip-.52,cy+side*width*(.39 if side>0 else .52),low-.037),
+              (R.uniform(.62,1.08),.31,(high-low)*R.uniform(.54,.99)),
+              yaw=R.uniform(-.19,.21),tilt=R.uniform(-.13,.13))
+        if j in (1,4,8,11):
+            continue
+        # Each patch has its own closed footprint within the supporting
+        # stone. Its front and side edges die into the knocked upper arris.
+        u,v=np.meshgrid(np.linspace(0,1,12),np.linspace(-1,1,11))
+        x=(tip-bottom)*.5-.02-.75*u
+        y=v*width*.46
+        lip=np.minimum.reduce([u*3.,(1-u)*3.,1.-abs(v)])
+        ripple=.022*np.sin(12*u+4*v+j)+rng.uniform(-.014,.014,u.shape)
+        z=high-.087+lip**.62*(.24+.092*u)+ripple
+        cs,sn=math.cos(angle),math.sin(angle)
+        pts=np.stack([centre[0]+cs*x-sn*y,cy+sn*x+cs*y,z],2)
+        c=.51+.12*lip+ripple*2
+        m.grid(ASH,pts,pts[:,:,:2]/2.5,c,True,flip=True)
+        for _ in range(6):
+            pt=pts[R.randrange(2,9),R.randrange(2,8)]
+            r=R.uniform(.026,.109)
+            ledge(FLOOR,pt-[0,0,.57*r],(1.48*r,.96*r,r),
+                  yaw=R.uniform(-1,1),tilt=R.uniform(-.34,.34))
+    return m
+
+
+def talus(level, seed=43):
+    """Fans of crumbled grit, with narrow runs of fines in the paving joints."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    n=806
+    a=rng.uniform(-1.38,1.38,n)
+    r=rng.uniform(.26,4.66,n)
+    x=7.62+r*np.cos(a)
+    y=-.16+.67*r*np.sin(a)
+    # The paving sheet repeats at four metres. Bias the fines into the
+    # course where it repeats and into small pockets beside fallen masonry.
+    v=rng.choice([-.72,0.,.72,1.44],360)
+    x=np.r_[x,rng.uniform(8.15,12.32,len(v))]
+    y=np.r_[y,v+rng.normal(0,.053,len(v))]
+    xy=np.c_[x,y]
+    xy=xy[(y>-1.28)&(y<1.79)]
+    n=len(xy)
+    radius=rng.uniform(.009,.089,(n,1))*np.clip(1.36-.21*(xy[:,0:1]-8.),.43,1.)
+    angle=rng.uniform(0.,math.tau,(n,1))+np.arange(5)*math.tau/5
+    d=radius*rng.uniform(.44,1.55,(n,5))
+    q=xy[:,None,:]+np.stack([d*np.cos(angle),d*np.sin(angle)],2)
+    rim=np.concatenate([q,(np.maximum(0.,level(q[:,:,0],q[:,:,1])+.012)-.012)[...,None]],2)
+    h=np.maximum(0.,level(*xy.T)+.012)
+    peak=np.c_[xy,h+radius[:,0]*rng.uniform(.24,.92,n)]
+    p=np.stack([rim,np.roll(rim,-1,1),np.broadcast_to(peak[:,None,:],rim.shape)],2).reshape(-1,3,3)
+    tint=np.repeat(rng.uniform(.29,.93,(n,1,1)),5,0)*np.array([.92,.85,.78])
+    m.tris(ASH,p,p[:,:,:2]/2.5,np.broadcast_to(tint,p.shape))
+    return m
+
+
+def apron(level):
+    """The fallen end of the retaining wall, tailing off into shards."""
+    from vs_stock import FLOOR
+    m=Mesh()
+    rng=np.random.default_rng(125)
+    def fragment(x,y,w,d,h,angle,tilt):
+        # Start with the eight corners of a roughly chamfered block.
+        # Fracture one end diagonally and peel a thinner layer off the top.
+        a=np.array([[-.86,-1.],[.79,-1.],[1.,-.72],[1.,.74],
+                    [.51,1.],[-.84,1.],[-1.,.66],[-1.,-.79]])
+        a[2:4,0]-=rng.uniform(.0,.54,2)
+        a+=rng.uniform(-.065,.065,a.shape)
+        a*=np.array([w,d])*.5
+        cs,sn=math.cos(angle),math.sin(angle)
+        shift=np.array([[cs,sn],[-sn,cs]])
+        base=max(-.012,level(x,y))+.012
+        top=base+.64*h+tilt*a[:,1]+h*rng.uniform(-.06,.06,len(a))
+        def course(size,z):
+            return np.c_[(a*size)@shift+[x,y],z]
+        sole=course(.93,np.minimum(-.014+0*top,top-h))
+        rim=course(1.,top-h*rng.uniform(.18,.36,len(a)))
+        cap=course(rng.uniform(.77,.95,(len(a),1)),top)
+        tone=rng.uniform(.77,1.16)
+        for lower,upper,c in ((sole,rim,.87),(rim,cap,1.14)):
+            for j in range(len(a)):
+                m.quad(FLOOR,lower[j-1],lower[j],upper[j],upper[j-1],None,tone*c)
+        m.poly(FLOOR,cap,cap[:,:2]/4,tone*1.14)
+    pieces=[
+        (8.23,-.17,.78,.73,.85,-.24,.5),(8.53,.24,.82,.58,.68,.87,-.37),
+        (8.61,-.69,.72,.41,.44,.46,.47),(8.63,.86,.41,.39,.31,-.38,.27),
+        (8.97,-.24,.79,.48,.56,-.66,-.51),(9.36,.56,.99,.47,.44,.41,.39),
+        (9.53,-.87,.57,.42,.32,-.75,-.35),(10.02,.31,.42,.33,.29,.26,.32),
+        (10.28,-.28,.36,.39,.19,.36,.29),(10.67,.82,.26,.19,.15,.81,.19)]
+    for x,y,w,d,h,angle,tilt in pieces:
+        fragment(x,y,w,d,h,angle,tilt)
+        for _ in range(11):
+            a=rng.uniform(0,math.tau)
+            b=rng.uniform(.45,1.46)
+            u=x+b*w*math.cos(a)
+            v=y+b*d*math.sin(a)
+            if u<8.03 or v< -1.23 or v>1.38:
+                continue
+            size=rng.uniform(.096,.29)
+            fragment(u,v,size,size*rng.uniform(.56,.92),size*rng.uniform(.45,.88),
+                     a,rng.uniform(-.55,.55))
     return m
 
 
 def crossing(w=2.1):
-    """Repoussé insert. Origin at the middle of the bottom of the plate."""
+    """The bronze crossing. The first and last masts stand below the peak."""
+    from vs_stock import BRZ, craft
     m=Mesh()
-    def line(coords,r=.013,c=1.96,y=-.065):
-        tube(m,METAL,np.array([(x,y,z) for x,z in coords])*w,r*w,7,c,True)
-    t=np.linspace(-1,1,21)
-    for i in range(3):
-        line(zip(t*(.27+.044*i),.092+i*.021+(.034+.016*i)*t**4),.012,1.51)
-    for s in (-1,1):
-        x=s*.358
-        line([(x,.206),(s*.39,.244),(s*.37,.254),(s*.362,.232)])
+    def wire(path,r=.005,c=1.94,sides=6):
+        tube(m,METAL,np.asarray(path)*w,r*w,sides,c,True)
+    # Hammered belly, turning back into the plaque under both raised rims.
+    t=np.linspace(-1,1,25)
+    hull=[]
+    for breadth,y,z,bend in ((.263,-.004,.079,.041),(.276,-.064,.083,.045),
+                             (.318,-.081,.111,.060),(.351,-.072,.144,.077),
+                             (.351,-.004,.144,.077)):
+        hull.append(np.stack([breadth*t,y+0*t,z+bend*t**4],1))
+    hull=np.array(hull)
+    uv=np.stack(np.broadcast_arrays(.64*t[None,:],BRZ.v("plate",np.linspace(.06,.94,5))[:,None]),2)
+    colour=np.broadcast_to(np.array([.77,1.52,1.74,1.36,.81])[:,None,None],hull.shape)
+    m.grid(METAL,hull*w,uv,colour,True)
+    for i in (1,3):
+        wire(hull[i],.009,2.11)
+    for j in range(2,len(t)-2,2):
+        wire(hull[1:4,j],.0035,1.85,5)
+        craft.turned(m,hull[2,j]*w,(0,-1,0),[(0,.018),(.009,.017),(.016,.006)],
+                     BRZ,"plate",7,2.15)
+    for side in (-1,1):
+        k=0 if side==-1 else -1
+        cap=hull[:,k]*w
+        m.poly(METAL,cap if side==-1 else cap[::-1],None,1.34)
+        wire([(side*x,-.071,z) for x,z in [(.324,.19),(.359,.223),(.38,.254),
+                                             (.362,.267),(.35,.245)]],.011,1.98)
     for i in range(2):
-        line(zip(.465*t,.033+.02*i+.012*np.sin(17*t+2*i)),.008,1.55,-.046)
+        wave=np.stack([.465*t,-.059+0*t,.032+.023*i+.012*np.sin(17*t+2*i)],1)
+        wire(wave,.007,1.53)
+        for sign in (-1,1):
+            strip=np.stack([wave+[0,.059,sign*.005],wave+[0,0,sign*.005]])
+            uv=np.stack(np.broadcast_arrays(t[None,:]*1.8,np.array([.32,.39])[:,None]),2)
+            m.grid(METAL,strip*w,uv,.81,True,flip=sign>0)
     for j in (-1,0,1):
-        a=j*.175
-        h=.36-.063*abs(j)
-        line([(a,.133),(a,h)],.008)
-        line([(a-.109,.143),(a,h-.02),(a+.098,.14)],.004)
-        for i in range(5):
-            z=.162+i*(h-.189)/5
-            b=.079-.006*i
-            p=np.stack([a+t*b,-.066-.027*(1-t*t),z+.008*t*t],1)*w
-            q=p+[0,0,(h-.189)*w/5]
-            m.grid(METAL,np.stack([p,q]),np.stack(np.broadcast_arrays(.4+t[None]*.09,np.array([.72,.74])[:,None]),-1),
-                   (1.24,2.17,1.82),True)
+        centre=j*.172
+        head=.366-.068*abs(j)
+        wire([(centre,-.058,.124),(centre,-.058,head)],.008,1.66)
+        # Stays come right down to the gunwale, leaving the edges of
+        # the sails in silhouette.
+        for side in (-1,1):
+            reach=.145 if side*j==1 else .104
+            wire([(centre,-.058,head-.012),(centre+side*reach*.52,-.065,head*.5+.06),
+                  (centre+side*reach,-.071,.144+.077*((centre+side*reach)/.351)**4)],.004,2.25,5)
+        # Swell the middle of each sail. Its seam lines and rolled hems
+        # sit on that surface instead of crossing the space behind it.
+        a,b=np.meshgrid(np.linspace(-1,1,13),np.linspace(0,1,7))
+        x=centre+a*(.079-.018*b)+.008*b
+        y=-.064-(1-a*a)*(.029+.033*np.sin(math.pi*b))-.006*np.cos(3*math.pi*a)
+        z=.164+b*(head-.212)+.011*a*a+.008*a*b
+        sail=np.stack([x,y,z],2)
+        uv=np.stack([x*w/BRZ.metres,BRZ.v("plate",.04+.92*b)],2)
+        col=(1.93+.23*a-.32*b+.16*np.sin(3*math.pi*a))[...,None]*np.array([1.,.96,.81])
+        m.grid(METAL,sail*w,uv,col,True)
+        for edge in (sail[0],sail[-1],sail[:,0],sail[:,-1]):
+            wire(edge,.0046,2.25,5)
+        for i in (4,8):
+            wire(sail[:,i],.0026,1.35,5)
+        wire([sail[-1,0],(centre,-.058,head-.013),sail[-1,-1]],.003,2.12,5)
     return m
 
 

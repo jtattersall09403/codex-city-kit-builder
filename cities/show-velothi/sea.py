@@ -21,7 +21,7 @@ def landing():
             s.put("WashPier"+str(j),V.tide(lambda j=j:F.stumps(72+j),0,seed=17+j),
                   side*(3.26+.7*math.cos(j*3.7)), -41+j*4.65,.46*j,0)
         for j,v in enumerate((-38.4,-31.05,-26.72)):
-            s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(3.42+.46*j),v,.46*j+side*.34,-.057*j)
+            s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(5.33+.54*j),v,.46*j+side*.34,-.057*j)
     s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
     s.put("ShoreHawser",F.hawser,3.51,-19.43,P/2,z+.036)
     s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
@@ -119,9 +119,9 @@ def offerings(r, key, x, y, z, angle, sign=1):
         lamp="ChartLamp"
         xx,yy=edge+.706*side,y+.565*side
         r.put(lamp,lambda:V.part(D.pendant,.87,scale=.47),xx,yy,angle,z+2.56)
-        live=key in ("son","son2")
+        live=key=="son"
         r.fire("pilot-"+key,"lantern",(xx,yy,z+2.151),None,lamp,light=live,
-               colour=(1.,.22,.136),**({} if live else {"why":"its paired lamp lights both ledges"}))
+               colour=(1.,.38,.21),**({"light_at":[edge-.32*side,y+.24*side,z+1.68]} if live else {"why":"the high window lights the loft" if z else "the paired lamp lights the ledge"}))
     r.put("FamilyCage",lambda:I.urn_mount(True),x,y+sign*.47,angle,z+.28)
     r.stand(key+"-urn","woven urn",x,y+sign*.47,angle,why="the ashes of a member of the household",z=z+.28)
     r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade|apple|gem ruby","household",
@@ -152,8 +152,8 @@ def first():
     r.put("LowName",lambda:M.tablet(.85,1.24),.25,.82)
     from vs_tide import pendant
     r.put("IslandRuby",lambda:pendant(1.87,.191),.25,-.34,0,3.92)
-    r.fire("ruby","lantern",(.25,-.34,2.05),None,"IslandRuby",colour=(1.,.31,.21))
-    r.lamp("loft","star",.65,.1,7.9,drop=1.5)
+    r.fire("ruby","lantern",(.25,-.34,2.05),None,"IslandRuby",light_at=(.25,-.34,1.74),colour=(1.,.31,.21))
+    r.lamp("loft","star",.65,.1,7.9,drop=1.5,light=False,why="the high glass fills the loft with daylight")
     r.ambient=(.212,.265,.31)
     for side in (-1,1):
         r.lamp("gallery"+str(side),"bracket",side*3.006,-.013,2.93,side*(-P/2),
@@ -186,20 +186,21 @@ def second():
     r.door("velothi/sea-1/in",-1.6,-3.68,0,P,"back to the first roof","velothi/sea-1")
     r.door("velothi/roof-1/in",3.68,-1.6,4,-P/2,"the last arch","velothi/roof-1")
     r.put("PilotAltar",I.chart,.32,.87)
-    r.ambient=(.204,.246,.294)
+    r.ambient=(.25,.283,.315)
     for k,x,item in [("port",-.53,"bowl"),("horn",.32,"horn"),("starboard",1.17,"bowl")]:
         r.top(k,x,.42,1.201 if k=="horn" else 1.21,P,(.9,.65,.61) if k=="horn" else (.47,.47,.5),item,"household","the navigator’s horn and tribute","the family","full")
     r.put("PrayerBench",I.seat,.52,-1.064)
-    r.put("PrayerCompass",I.mariner_floor,.52,-1.81)
+    r.put("PrayerCompass",I.mariner_floor,.52,-1.73)
     r.stand("rug","woven rug",.6,-1.73,0,"dressing","the line of the old coast",z=4)
     r.lamp("pilot","star",.32,.02,3.93,drop=1.13,upright=True)
-    r.lamp("pilot-loft","cage",-.32,.14,7.91,drop=1.77)
-    r.day("blue",3.02,-1.6,1.85,colour=(.42,.84,1.))
-    r.day("roof",-1.6,-3.04,6.)
+    r.fires[-1]["light_at"]=[.32,.02,2.58]
+    r.lamp("pilot-loft","cage",-.32,.14,7.91,drop=1.77,light=False,why="lit by daylight through the gallery glass")
+    r.day("blue",3.02,-1.6,1.85,reach=1.88,colour=(.42,.84,1.))
+    r.day("roof",-1.6,-3.04,6.42,reach=2.27)
     for key,y,h,v in [("son",-1.6,0,-1),("father",1.6,0,1),("sister",-1.6,4,1),("son2",1.6,4,-1)]:
         offerings(r,key,-3.68,y,h,-P/2,v)
     r.put("MeridianLamp",lambda:V.part(M.lamp,"cage",.99,scale=.48),2.82,1.61,0,2.244)
-    r.fire("meridian","lantern",(2.82,1.61,1.855),None,"MeridianLamp",colour=(1.,.58,.26))
+    r.fire("meridian","lantern",(2.82,1.61,1.855),None,"MeridianLamp",light_at=[2.22,1.42,1.40],colour=(1.,.58,.26))
     for i in range(3):
         r.put("OarsmanCage",I.urn_mount,2.65,-.62+i*.86,P/2)
         r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen")
@@ -209,7 +210,7 @@ def second():
     r.stand("grain","ashlander basket",2.59,1.31,P/2,why="spoiled tribute",z=4)
     r.free("offer","keep a line round the table for offerings","zone:altar")
     r.free("climb","clear route to the roof","zone:loft")
-    r.views={"the navigator":((-.34,-3.087,1.324),(.24,.84,1.035),12)}
+    r.views={"the navigator":((-.75,-2.91,1.44),(.32,.72,.42),10.5)}
 
 
 second()
@@ -226,8 +227,9 @@ def barred():
     for j in range(4):
         def course(j=j):
             m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2))
-            return H.well_bay(lip=.78,seed=45,shell=m) if j==1 else m
-        r.put("TideShaft" if j==1 else f"TideArcade{j}",course,0,3*j,big=True)
+            return m
+        r.put(f"TideArcade{j}",course,0,3*j,big=True)
+    r.put("TideShaft",lambda:H.well_bay(lip=.78,seed=45,shell=H.Mesh()),0,3,big=True)
     for j in (1,2):
         r.put("SeaBreach"+str(j),lambda j=j:D.broken_spring(seed=613+j),0,3*j)
     r.put("TideWicket",D.grate,0,11.92)
@@ -243,7 +245,7 @@ def barred():
         r.put(key,lambda d=drop:D.pendant(d),x,y,0,h)
         live=i in (0,1,3,6)
         r.fire(f"grate-{i}","lantern",(x,y,h-drop),None,key,light=live,
-               colour=(1.,.31,.19),**({} if live else {"why":"the next chain lights this bay"}))
+               colour=(1.,.42,.27),**({"light_at":[x,y,round(h-drop-.54,3)]} if live else {"why":"the next chain lights this bay"}))
     r.day("sea",3.46,5.83,3.21,colour=(.4,.85,1.))
     for i in range(8):
         side=1 if i%2 else -1
@@ -251,7 +253,7 @@ def barred():
         k=f"{i//2}{'e' if side>0 else 'w'}"
         r.stand("urn-"+k,"dunmer urn",side*4.31,y-.51,side*P/2,why="the ashes below the bronze memorial",z=.08)
         r.top("bowl-"+k,3.466*side,y+.605,1.772,side*P/2,(.47,.47,.53),
-              "beaker|coin" if k=="3e" else "apple|nightshade|coin" if i%2 else "apple|apple|gem ruby","household",
+              "apple|beaker|coin|nightshade|shell" if k=="3e" else "apple|apple|shell|nightshade|coin" if i%2 else "apple|apple|baked ash yam|gem ruby|shell","household",
               "fruit laid on the bronze dish of the memorial","the family","full")
         r.top("tide-"+k+"-low",side*4.31,y+.5,.08,side*P/2,(1.,.85,.91))
         r.goods("tide-"+k,"household","a few heavy things that the sea has not taken",

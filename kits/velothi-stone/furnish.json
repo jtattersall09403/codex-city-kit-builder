@@ -889,7 +889,7 @@
             "HearthFires.esm:00303F",
             "Skyrim.esm:0DB5D2",
             "Dragonborn.esm:02B04E",
-            "ccBGSSSE037-Curios.esl:000827"
+            "Skyrim.esm:0800E4"
           ],
           "why": "a horn to call the beast in, a chitin patch and waxed leather",
           "on": "urns-high",
@@ -930,7 +930,7 @@
           "owner": "the archer",
           "amount": "full",
           "items": [
-            "ccBGSSSE037-Curios.esl:000827",
+            "Skyrim.esm:033760",
             "Skyrim.esm:0319E3",
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:04C3C8",
@@ -1009,10 +1009,9 @@
             "Skyrim.esm:0319E3",
             "Skyrim.esm:065C98",
             "Skyrim.esm:01397E",
-            "Dragonborn.esm:03CD8E",
-            "Dragonborn.esm:03CD8E"
+            "Skyrim.esm:0AEBF4"
           ],
-          "why": "two cups, saltrice and broken bread beside the archer's half-trimmed fletching",
+          "why": "two cups, saltrice and broken bread with the archer's spoon and travelling knife",
           "on": "table"
         },
         "rug": {
@@ -1124,11 +1123,10 @@
           "owner": "the archer",
           "amount": "some",
           "items": [
-            "Skyrim.esm:01BCA7",
-            "Skyrim.esm:016FFF",
-            "Skyrim.esm:012FE8"
+            "Skyrim.esm:0800E4",
+            "Dragonborn.esm:01CD7C"
           ],
-          "why": "the archer’s hat, boots and carrying basket",
+          "why": "the archer’s spare bowstrings and leather",
           "wide": 0.82,
           "wall": "hung",
           "side": "s",
@@ -4738,7 +4736,9 @@
           "items": [
             "Skyrim.esm:064B2E",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:063B42"
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:063B42",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-0w",
@@ -4794,6 +4794,8 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "King of the Murkmire.esp:0B7A9B",
             "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
@@ -4852,7 +4854,9 @@
           "items": [
             "Skyrim.esm:064B2E",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:063B42"
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:063B42",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-1w",
@@ -4908,6 +4912,8 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "King of the Murkmire.esp:0B7A9B",
             "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
@@ -4966,7 +4972,9 @@
           "items": [
             "Skyrim.esm:064B2E",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:063B42"
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:063B42",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-2w",
@@ -5022,6 +5030,8 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "King of the Murkmire.esp:0B7A9B",
             "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
@@ -5080,7 +5090,9 @@
           "items": [
             "Skyrim.esm:064B2E",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:063B42"
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:063B42",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-3w",
@@ -5135,8 +5147,11 @@
           "owner": "the family",
           "amount": "full",
           "items": [
+            "Skyrim.esm:064B2E",
             "Skyrim.esm:0319E3",
-            "King of the Murkmire.esp:19DFC8"
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:02F44C",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-3e",
@@ -5281,18 +5296,22 @@
           "owner": "the family",
           "amount": "full",
           "items": [
+            "Skyrim.esm:0B9BCC",
             "Skyrim.esm:064B2E",
             "Journey to Baan Malur.esp:19D459",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
-            "Skyrim.esm:064B2E",
             "Skyrim.esm:0319E3",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
+            "King of the Murkmire.esp:0B7A9B",
             "Journey to Baan Malur.esp:19D459",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E"
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:0A9185",
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:19D459"
           ],
           "why": "fruit on the brow of the ledge",
           "on": "fruit",
@@ -5773,9 +5792,11 @@
             "Skyrim.esm:0319E3",
             "King of the Murkmire.esp:19DFC8",
             "Dragonborn.esm:02B04E",
-            "ccBGSSSE037-Curios.esl:000827",
+            "Dragonborn.esm:01CD7C",
             "Skyrim.esm:0800E4",
-            "King of the Murkmire.esp:19DFC8"
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3"
           ],
           "why": "a plate and silver to wrap before the journey",
           "on": "wrap",
@@ -6120,7 +6141,8 @@
           "always": [
             [
               "plunder",
-              "helm"
+              "helm",
+              "sort-goods"
             ]
           ],
           "optional": [
@@ -6193,7 +6215,7 @@
             "Skyrim.esm:063B42",
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:04C3C8",
-            "ccBGSSSE037-Curios.esl:000827"
+            "Skyrim.esm:033760"
           ],
           "why": "two rolls recording passage for the living and the dead",
           "on": "passage",
@@ -6211,15 +6233,17 @@
           "owner": "the family of Dralas",
           "amount": "full",
           "items": [
-            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0B9BD2",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
             "Skyrim.esm:03199A",
-            "Skyrim.esm:02F44C"
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "shipwright-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6234,7 +6258,7 @@
             "Skyrim.esm:05CAE1",
             "Journey to Baan Malur.esp:04EF1F",
             "Journey to Baan Malur.esp:0DB1A8",
-            "ccBGSSSE037-Curios.esl:000827"
+            "Skyrim.esm:033760"
           ],
           "why": "his tools and the last of the ship’s bronze",
           "on": "shipwright-crown",
@@ -6270,15 +6294,16 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
+            "Skyrim.esm:0B9BCC",
+            "Journey to Baan Malur.esp:19D459",
             "Journey to Baan Malur.esp:0A9185",
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:03199A"
+            "Skyrim.esm:064B2E"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "pilot-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6311,15 +6336,17 @@
           "owner": "the family of Dralas",
           "amount": "full",
           "items": [
+            "Skyrim.esm:0C5348",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:033761",
+            "King of the Murkmire.esp:0B7A9B"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "scribe-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6370,15 +6397,17 @@
           "owner": "the family of Dralas",
           "amount": "full",
           "items": [
-            "Skyrim.esm:0319E3",
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:0B9BD2",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:0800E4",
+            "Skyrim.esm:0319E3"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "guard-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6393,7 +6422,7 @@
             "Dragonborn.esm:02B04E",
             "Skyrim.esm:0800E4",
             "Skyrim.esm:01397E",
-            "ccBGSSSE037-Curios.esl:000827"
+            "Skyrim.esm:033760"
           ],
           "why": "the guard’s knife and the ties of her armour",
           "on": "guard-crown",
@@ -6411,16 +6440,17 @@
           "owner": "the family of Dralas",
           "amount": "full",
           "items": [
-            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
             "Journey to Baan Malur.esp:0A9185",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:03199A"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:0319E3"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "healer-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6453,15 +6483,17 @@
           "owner": "the family of Dralas",
           "amount": "full",
           "items": [
-            "Skyrim.esm:0319E3",
-            "Skyrim.esm:03199A",
+            "Skyrim.esm:0B9BCC",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:064B2E",
+            "King of the Murkmire.esp:0B7A9B",
             "Skyrim.esm:02F44C"
           ],
           "why": "the family’s fresh offering beside the funeral beaker",
           "on": "child-foot",
           "extent": [
             0.91,
-            0.538,
+            0.67,
             0.12
           ],
           "head": 0.94
@@ -6523,6 +6555,28 @@
             0.547,
             0.524
           ]
+        },
+        "sort-goods": {
+          "id": "sort-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the robbers",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0800E4",
+            "King of the Murkmire.esp:19DFC8",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:063B42"
+          ],
+          "why": "bronze to melt, leather for packing and the chief’s share of the coin",
+          "on": "sort",
+          "extent": [
+            0.76,
+            0.48,
+            0.02
+          ],
+          "head": 0.32
         },
         "shipwright-urn": {
           "id": "shipwright-urn",
@@ -9031,6 +9085,15 @@
         0.21,
         0.21,
         0.28
+      ]
+    },
+    "Skyrim.esm:0AEBF4": {
+      "name": "fork",
+      "kind": "clutter",
+      "size": [
+        0.27,
+        0.04,
+        0.02
       ]
     },
     "Skyrim.esm:0AEBF7": {

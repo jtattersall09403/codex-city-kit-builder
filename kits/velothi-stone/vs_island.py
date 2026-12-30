@@ -57,8 +57,8 @@ def chamber(w, sides, seed, loft=False):
             posts.append(p)
         if j>1:
             t = np.linspace(-.103,.103,8)
-            line = p+np.c_[t,0*t-.121,0*t-.137]
-            _efflorescence(m,line,FRONT,R,R.uniform(.09,.33),True)
+            line = p+np.c_[t,0*t-.050,0*t-.079]
+            _efflorescence(m,line,FRONT,R,R.uniform(.116,.195),True)
     for p,q in zip(posts,posts[1:]):
         _wave(m,p+.45*Z,q+.45*Z,.237,.021)
         mid = (p+q)/2+.45*Z
@@ -111,7 +111,16 @@ def _orrery(m, x, z, r):
     for i,b in enumerate(((1,0,0),(.56,.83,0),(0,1,0),(-.64,.77,0),(1,0,0))):
         v = np.array([0,.94,.34]) if i==4 else Z
         ring = c+r*(np.cos(t)*v+np.sin(t)*b)
-        tube(m,METAL,ring,.014 if i!=4 else .021,5,1.44)
+        tube(m,METAL,ring,.009 if i!=4 else .014,5,1.44)
+        if i==4:
+            # Riveted quarter marks and short subdivisions on the ecliptic.
+            for j,point in enumerate(ring[:-1:2]):
+                n=unit(point-c)
+                gauge=.014 if j%2 else .023
+                craft.turned(m,point-.008*n,n,[(0,gauge),(.015,gauge),(.022,.005)],
+                             BRZ,"plate",6,col=1.67,cap=False)
+    for dz,radius in ((.061,.139),(.107,.083),(.164,.066)):
+        tube(m,METAL,at+Z*dz+radius*np.c_[np.sin(t),np.cos(t),0*t],.008,4,1.67)
     craft.turned(m,c-Z*r,Z,[(0,.018),(2*r+.046,.018)],BRZ,"bar",6)
     craft.turned(m,c-.08*Z,Z,[(0,.016),(.042,.07),(.087,.086),(.126,.069),(.16,.022)],BRZ,"plate",9)
     craft.member(m,c,c+[0,.27,0],.043,.04,BRZ,"bar",arris=0.)
@@ -165,6 +174,10 @@ def basin(r=1.02,h=.44,seed=24):
         u=np.cross(Z,f)
         t=np.linspace(-.426,.426,21)[:,None]
         _efflorescence(m,t*u+f*((r+.12)*d)+Z*.068,f,R,.075)
+        # Bare patches between branching trails from the top rim.
+        from vs_tide import bloom
+        bloom(m,t[::3]*u+f*((r+.12)*d)+Z*.04,f,seed*11+i,.027)
+        _efflorescence(m,t*.89*u+f*((r+.09)*d)+Z*(h-.022),f,R,.044,True)
         p=t*u+f*((r+.044)*d)+Z*(h-.02)
         p[:,2]+=[R.uniform(-.011,.009) for _ in p]
         tube(m,TRIM,p,.035,6,R.uniform(.74,1.05))
@@ -181,12 +194,12 @@ def basin(r=1.02,h=.44,seed=24):
                 tube(m,METAL,[origin-.066*Z,origin+.082*v],.012,5,1.26)
     # Broad flaky chips, bedded in the slope on at least one side.
     # Blunt tops lean towards the centre. No repeated cone tip.
-    for _ in range(192):
+    for _ in range(308):
         angle=R.uniform(0,math.tau)
         t=.654*math.sqrt(R.random())
         xy=t*np.array([math.cos(angle),math.sin(angle)])
         arc=np.arange(5)*math.tau/5+R.uniform(0,6.28)
-        rim=np.c_[np.cos(arc),np.sin(arc)]*[R.uniform(.017,.089),R.uniform(.021,.052)]
+        rim=np.c_[np.cos(arc),np.sin(arc)]*[R.uniform(.012,.054),R.uniform(.011,.046)]
         rim*=np.array([R.uniform(.73,1.21) for _ in rim])[:,None]
         def layer(corners):
             a=np.arctan2(corners[:,1],corners[:,0])
@@ -194,7 +207,7 @@ def basin(r=1.02,h=.44,seed=24):
             return np.interp(radial,[.01,r*.3,r*.62,r-.28],[h+.02,h-.03,h-.13,h-.2])
         foot=np.c_[xy+rim,layer(xy+rim)-.012]
         head=xy+rim*R.uniform(.61,.94)+R.uniform(-.01,.01)
-        top=np.c_[head,layer(head)+[R.uniform(.002,.033) for _ in rim]]
+        top=np.c_[head,layer(head)+[R.uniform(.002,.021) for _ in rim]]
         c=R.uniform(.27,.84)
         m.poly(ASH,top,top[:,:2]/.38,c)
         sides=np.stack([foot,top])[:,[0,1,2,3,4,0]]
@@ -278,10 +291,18 @@ def seat(length=1.36):
     t=np.linspace(0,1,len(y))[:,None]
     folds=np.sin(48*x+2*t)
     p=np.stack(np.broadcast_arrays(x[None],y[:,None]+.011*folds,z[:,None]+.008*folds),2)
-    uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.06+.89*t)),2)
-    m.grid(CLOTH,p,uv,1.06)
+    uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.04+.508*t)),2)
+    # The tongue cutout begins at .585. Keep the whole hem on the
+    # uncut part of the strip so every tassel has a stitched root.
+    m.grid(CLOTH,p,uv,1.06,back=True)
+    tube(m,METAL,p[-1],.009,6,.94)
+    tube(m,METAL,p[-2],.005,5,1.25)
     for i,c in enumerate(p[-1]):
-        tube(m,METAL,[c,c-[.004,0,.031],c-[.005,.012,.065-.015*(i%3)]],.006,4,(.96,.83,.53))
+        for j in (-1.,1.):
+            d=c+[.004*j,0,0]
+            tube(m,METAL,[d,d-[.002,.007,.024],d+[j*.006,-.011,-.066+.009*(i%3)]],
+                 [.004,.0038,.002],4,(.96,.83,.53))
+        craft.turned(m,c,-Z,[(0,.008),(.009,.009),(.015,.006)],BRZ,"plate",6)
     for y in (.195,-.197):
         for x in (.103,.563):
             craft.turned(m,(x,y,.419),Z,[(0,.015),(.053,.022),(.065,.014)],BRZ,"plate",7)
@@ -298,19 +319,23 @@ def mariner_floor():
         craft.member(m,(x,-.407,.013),(x,.407,.013),.046,.023,BRZ,"bar",arris=.004)
         for y in (-.383,.383):
             craft.member(m,(0,y,.012),(x,y,.012),.033,.024,BRZ,"strap",arris=.003)
-        for j in range(15):
-            y=-.35+j*.048
+        for j in range(31):
+            y=-.36+j*.024
             tube(m,METAL,[[x,y,.009],[x*1.044,y+.008,.014],[x*(1.086+.014*(j%3)),y,.009]],.006,4,1.11)
         for dy in (-.173,.173):
             _wave(m,np.array([i*.368,dy,.017]),np.array([i*.926,dy,.017]),.006,.007)
     p=np.array([[x,y,.005] for x,y in [(-1,-.39),(1,-.39),(1,.39),(-1,.39)]])
     m.quad(CLOTH,*p,[(0,DYES.v("red",.05)),(.98,DYES.v("red",.05)),
-                      (.98,DYES.v("red",.81)),(0,DYES.v("red",.81))],.71)
+                      (.98,DYES.v("red",.54)),(0,DYES.v("red",.54))],.71)
+    # A worn disc covers the weave within the compass. The needles
+    # stand clear of it, while the outside of the woven band stays red.
+    craft.turned(m,(0,0,.005),Z,[(0,.271),(.004,.276),(.005,.26),(.005,0.)],
+                 BRZ,"plate",40,.71)
     a=np.linspace(0,math.tau,41)
-    for j,r in enumerate((.29,.334)):
+    for j,r in enumerate((.246,.281)):
         tube(m,METAL,c+r*np.c_[np.cos(a),np.sin(a),0*a],.009,4,1.2)
     g=Mesh()
-    _star(g,np.zeros(3),.298,Z)
+    _star(g,np.zeros(3),.253,Z)
     m.add(g,c,scale=(1,1,.18))
     return m
 
@@ -325,23 +350,17 @@ def _efflorescence(m,line,normal,R,reach=.16,hanging=False):
     t=np.linspace(0,length,n)
     centres=line[0]+t[:,None]*across
     v=np.array([R.uniform(.45,1.) for i in t])*(.68+.19*np.sin(t*21)+.12*np.sin(t*8))
-    offsets=np.array([-.19,-.05,.085,.23])
-    p=centres[:,None]+normal*np.array([-.006,.013,.011,-.004])[:,None]
-    p+=Z*sign*(v[:,None]*offsets*reach)[:,:,None]
+    # A porous scalloped bloom settles flush against the masonry.
+    # Broader stains travel along the joint, with no unsupported threads.
+    offsets=np.array([-.28,-.15,-.042,.07,.21,.37,.64])
+    depth=np.array([-.012,.004,.011,.016,.010,.004,-.009])
+    seep=v+.33*np.sin(t*9)**6+.16*np.cos(t*37)
+    p=centres[:,None]+normal*depth[:,None]
+    p+=Z*sign*(seep[:,None]*offsets*reach)[:,:,None]
     uv=np.stack(np.broadcast_arrays(t[:,None]*1.2,offsets[None]*.18),2)
-    c=(.72+v[:,None,None]*.39)*np.array([[.28,.35,.23],[.87,.86,.77],[.72,.71,.62],[.39,.48,.34]])
+    tone=np.array([.29,.44,.74,.96,.77,.54,.33])
+    c=(.65+v[:,None,None]*.61)*tone[None,:,None]*[1.,.93,.74]
     m.grid(ASH,p,uv,c,back=np.dot(np.cross(Z*sign,across),normal)<0)
-    for i in range(1,n-1,4):
-        h=reach*R.uniform(.28,1.21)*(.6+.45*math.sin(t[i]*11))
-        q=np.linspace(0,1,6)
-        path=centres[i]+normal*.006+(sign*Z*h)*q[:,None]
-        path+=across*(.013*np.sin(6*q+t[i]))[:,None]
-        # Each narrow drip has one outward face. Its back is against the stone.
-        half=np.array([.012,.009,.006,.008,.004,.002])[:,None]*across
-        strand=np.stack([path-half,path+half],1)
-        tex=np.stack(np.broadcast_arrays(np.array([.08,.12]),q[:,None]*.25),2)
-        turn=np.dot(np.cross(across,sign*Z),normal)<0
-        m.grid(ASH,strand,tex,R.uniform(.64,1.04),back=turn)
 
 
 def urn_mount(woven=False):

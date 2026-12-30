@@ -566,6 +566,11 @@
    ],
    "light": true,
    "fixture": "ARGVsIslandRuby",
+   "light_at": [
+    0.25,
+    -0.34,
+    1.74
+   ],
    "colour": [
     1.0,
     0.31,
@@ -582,15 +587,16 @@
     0.1,
     6.58
    ],
-   "light": true,
+   "light": false,
    "fixture": "ARGVsLampStar15",
    "colour": [
     1.0,
     0.53,
     0.38
    ],
+   "why": "the high glass fills the loft with daylight",
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 0.0
   },
   {
    "id": "gallery-1",

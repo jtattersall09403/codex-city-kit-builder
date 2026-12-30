@@ -18,16 +18,16 @@ from sheets import cloth, fibre, field, glass, masonry, metal, wood  # noqa: E40
 
 n_ = field.noise
 f4 = lambda *c: np.array(c, "f4")
-WALL = masonry.Stone(base=(50, 47, 51), pale=(104, 98, 96), joint=(33, 31, 30), others=(((43, 43, 50), .28), ((58, 51, 49), .16)), grain="dark_rock", high=(.20, .42), long=(.55, 1.45), gap=.008, deep=.009, rough=.0021, pits=.76, flush=.14,
-                     tool="comb", tooled=.35, chips=.75, split=.2, belly=.006, stain=.5, runs=.35, moss=.10, mosscolour=(84, 82, 46), vary=.45, shine=.22, seed=11)
-FLOOR = masonry.Stone(base=(60, 56, 58), pale=(112, 104, 98), joint=(57, 53, 49), others=(((50, 49, 55), .25),), grain="dark_rock", high=(.55, .85), long=(.60, 1.35), split=.15, gap=.006, deep=.004, rough=.0018, pits=.75, flush=.61, chips=.67, worn=.61, tool="peck", tooled=.14, vary=.6, stain=.5, shine=.22, seed=12)
+WALL = masonry.Stone(base=(50, 47, 51), pale=(104, 98, 96), joint=(33, 31, 30), others=(((43, 43, 50), .28), ((58, 51, 49), .16)), grain="rock_08", high=(.20, .42), long=(.55, 1.45), gap=.008, deep=.009, rough=.0021, pits=.76, flush=.14,
+                     tool="peck", tooled=.24, chips=.75, split=.2, belly=.006, stain=.5, runs=.35, moss=.10, mosscolour=(84, 82, 46), vary=.45, shine=.22, seed=11)
+FLOOR = masonry.Stone(base=(60, 56, 58), pale=(112, 104, 98), joint=(57, 53, 49), others=(((50, 49, 55), .25),), grain="dark_rock", high=(.55, .85), long=(.60, 1.35), split=.15, gap=.006, deep=.004, rough=.0018, pits=.75, flush=.61, chips=.67, worn=.61, tool="peck", tooled=0., vary=.6, stain=.5, shine=.22, seed=12)
 CLOTHS = cloth.Cloth(cells=dict(red=((122, 26, 24), (176, 132, 70), "tongue:rich"), dark=((58, 30, 34), (134, 92, 54), "dagged:band"), ash=((132, 122, 112), (92, 36, 32), "fringe:step"), hide=((150, 104, 62), (96, 60, 36), "hide")), fade=.4, dirt=.5, folds=.7, seed=5)
 FIBRE = fibre.Fibre(straw=(150, 130, 98), cane=(128, 104, 74), rope=(140, 120, 90), dark=(48, 38, 30), dye=(112, 34, 30), age=.4, weave="lozenge", seed=6)
 PLANK = wood.Wood(base=(98, 84, 72), grey=.65, wear=.5, checks=.8, tool="adze", seed=7)
 PANEL = wood.Wood(base=(70, 40, 30), grey=.05, smoke=.35, wear=.4, checks=.5, tool="planed", seed=8)
 BRONZE = metal.of(metal.BRONZE, base=(74, 58, 40), bright=(170, 138, 90), skin=(40, 33, 26), green=.62, greencolour=(74, 116, 100), pits=.35, seed=4)
 IRON = metal.of(metal.IRON, rust=.4, seed=4)
-LAMP = glass.Window(pattern="scale", panes=(6, 6), tints=(((150, 28, 20), .7), ((190, 60, 26), .3)), lead=(52, 40, 28), bar=.012, raised=.008, clear=.8, lamp=(255, 92, 48), inside=.89, even=.18, dirt=.42, seed=3)
+LAMP = glass.Window(pattern="scale", panes=(6, 6), tints=(((150, 28, 20), .7), ((190, 60, 26), .3)), lead=(52, 40, 28), bar=.019, raised=.008, clear=.8, lamp=(158, 53, 24), inside=.89, even=.18, dirt=.42, seed=3)
 
 # the carved sheet: 2 m square, rows from its top. metres each
 TRIM = dict(scallop=.36, web=.40, names=.28, ship=.40, rib=.24, plain=.32)      # what stands over them is a border

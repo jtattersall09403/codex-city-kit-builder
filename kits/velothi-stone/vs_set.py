@@ -91,7 +91,7 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     level = h+z+.085*np.sin(7*x+5*y+phase)+.06*np.cos(13*y-11*x)
     cross = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
     normal = unit(cross)
-    cut = (level.min(1) < .75) & (level.max(1) > .18) & (abs(normal[:, 2]) < .76)
+    cut = (level.min(1) < .565) & (level.max(1) > .365) & (abs(normal[:, 2]) < .76)
     if mat == TRIM:  # leave the narrow carved arrises visible through the salt
         cut &= np.linalg.norm(cross, axis=1) > .095
     if (~cut).any():
@@ -101,8 +101,15 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     data = np.concatenate((p[cut], uv[cut], c[cut], n[cut], level[cut, :, None]), axis=2)
     dry, crust = [], []
     for face in data:
-        below, rest = _split(face, .18)
-        belt, above = _split(rest, .75)
+        below, rest = _split(face, .365)
+        belt, above = _split(rest, .565)
+        # Leave the original joints above and below the narrow chalk rim.
+        # Brine darkens the stone nearly to green below it.
+        if len(below):
+            below[:,5:8]*=[.41,.78,.51]
+        if len(above):
+            t=np.exp(-3.4*(above[:,-1:]-.565))
+            above[:,5:8]+=t*[.18,.19,.08]
         for q in (below, above):
             dry.extend(q[[0, j-1, j]] for j in range(2, len(q)))
         if mat == TRIM or len(belt) == 3:
@@ -122,7 +129,7 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     uv = p @ np.stack((u, v), axis=2)/2.5
     x, y, h = np.moveaxis(p, -1, 0)
     grit = .21*np.sin(17*x-11*y+phase)+.16*np.cos(23*y+13*x+h*7)
-    core = 1-abs(q[..., -1]-.465)/.285
+    core = 1-abs(q[..., -1]-.465)/.1
     chalk = np.clip(.53+.5*core+grit, .18, 1.)
     m.tris(ASH, p, uv, chalk[..., None]*[1., .97, .88], unit(q[..., 8:11]))
 
@@ -134,7 +141,7 @@ def _colonies(m, p, z, rng):
     area = np.linalg.norm(cross, axis=1)*.5
     height = p[..., 2].mean(axis=1)+z
     weight = area*(unit(cross)[:, 2] > -.25)*(height > .08)*np.clip(5/height.clip(.1), .12, 1)
-    count = min(18, round(weight.sum()/6))
+    count = min(34, round(weight.sum()/2.5))
     if not count:
         return
     hosts = rng.choice(len(p), count, p=weight/weight.sum())
@@ -147,7 +154,7 @@ def _colonies(m, p, z, rng):
     axes = np.stack((u, v), axis=1)
     # Work in the triangle's tangent plane with the colony as origin.
     corners = (a-centre) @ axes.transpose(0, 2, 1)
-    radius = rng.uniform(.12, .25, (count, 1, 1))
+    radius = rng.uniform(.075, .205, (count, 1, 1))
     for size in (1., .67, .46, .28, .20):
         offset = rng.normal(0, 1-size, (count, 1, 2))*radius*1.9
         angles = np.arange(7)*np.pi*2/7+rng.uniform(0, 1, (count, 1))

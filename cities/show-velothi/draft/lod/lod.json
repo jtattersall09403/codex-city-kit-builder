@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\Velothi\\ARGVsStorey96AAAAFr.nif",
   "lod": "Argonia\\Velothi\\ARGVsStorey96AAAAFr_lod_0.nif",
-  "triangles": 339
+  "triangles": 338
  },
  {
   "model": "Argonia\\Velothi\\ARGVsStorey92AAAAs.nif",
@@ -27,7 +27,7 @@
  {
   "model": "Argonia\\Velothi\\ARGVsStorey76WWWWw.nif",
   "lod": "Argonia\\Velothi\\ARGVsStorey76WWWWw_lod_0.nif",
-  "triangles": 202
+  "triangles": 200
  },
  {
   "model": "Argonia\\Velothi\\ARGVsHead72Dome.nif",
@@ -35,9 +35,14 @@
   "triangles": 196
  },
  {
-  "model": "Argonia\\Velothi\\ARGVsClaw96n6h3610.nif",
-  "lod": "Argonia\\Velothi\\ARGVsClaw96n6h3610_lod_0.nif",
-  "triangles": 93
+  "model": "Argonia\\Velothi\\ARGVsClaw96n6h3216.nif",
+  "lod": "Argonia\\Velothi\\ARGVsClaw96n6h3216_lod_0.nif",
+  "triangles": 90
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsHornBeltA.nif",
+  "lod": "Argonia\\Velothi\\ARGVsHornBeltA_lod_0.nif",
+  "triangles": 134
  },
  {
   "model": "Argonia\\Velothi\\ARGVsStorey80AAAAFr1.nif",
@@ -60,9 +65,9 @@
   "triangles": 158
  },
  {
-  "model": "Argonia\\Velothi\\ARGVsClaw80n5h366.nif",
-  "lod": "Argonia\\Velothi\\ARGVsClaw80n5h366_lod_0.nif",
-  "triangles": 85
+  "model": "Argonia\\Velothi\\ARGVsClaw80n5h417.nif",
+  "lod": "Argonia\\Velothi\\ARGVsClaw80n5h417_lod_0.nif",
+  "triangles": 83
  },
  {
   "model": "Argonia\\Velothi\\ARGVsStorey80AAAAFr2.nif",
@@ -72,27 +77,32 @@
  {
   "model": "Argonia\\Velothi\\ARGVsStorey76SSAAw2.nif",
   "lod": "Argonia\\Velothi\\ARGVsStorey76SSAAw2_lod_0.nif",
-  "triangles": 413
+  "triangles": 411
  },
  {
   "model": "Argonia\\Velothi\\ARGVsHead72Fallenw2.nif",
   "lod": "Argonia\\Velothi\\ARGVsHead72Fallenw2_lod_0.nif",
-  "triangles": 92
+  "triangles": 91
  },
  {
   "model": "Argonia\\Velothi\\ARGVsClaw80n2h223.nif",
   "lod": "Argonia\\Velothi\\ARGVsClaw80n2h223_lod_0.nif",
-  "triangles": 60
+  "triangles": 58
  },
  {
-  "model": "Argonia\\Velothi\\ARGVsClaw64n4h3010.nif",
-  "lod": "Argonia\\Velothi\\ARGVsClaw64n4h3010_lod_0.nif",
+  "model": "Argonia\\Velothi\\ARGVsHornBeltC.nif",
+  "lod": "Argonia\\Velothi\\ARGVsHornBeltC_lod_0.nif",
+  "triangles": 96
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsClaw64n4h2613.nif",
+  "lod": "Argonia\\Velothi\\ARGVsClaw64n4h2613_lod_0.nif",
   "triangles": 72
  },
  {
-  "model": "Argonia\\Velothi\\ARGVsClaw64n6h4210.nif",
-  "lod": "Argonia\\Velothi\\ARGVsClaw64n6h4210_lod_0.nif",
-  "triangles": 88
+  "model": "Argonia\\Velothi\\ARGVsClaw64n6h468.nif",
+  "lod": "Argonia\\Velothi\\ARGVsClaw64n6h468_lod_0.nif",
+  "triangles": 87
  },
  {
   "model": "Argonia\\Velothi\\ARGVsStreetPaving.nif",
@@ -120,29 +130,39 @@
   "triangles": 64
  },
  {
+  "model": "Argonia\\Velothi\\ARGVsRuts.nif",
+  "lod": "Argonia\\Velothi\\ARGVsRuts_lod_0.nif",
+  "triangles": 637
+ },
+ {
   "model": "Argonia\\Velothi\\ARGVsGreatBlock.nif",
   "lod": "Argonia\\Velothi\\ARGVsGreatBlock_lod_0.nif",
-  "triangles": 86
+  "triangles": 841
  },
  {
   "model": "Argonia\\Velothi\\ARGVsGreatStair.nif",
   "lod": "Argonia\\Velothi\\ARGVsGreatStair_lod_0.nif",
-  "triangles": 140
+  "triangles": 1699
  },
  {
   "model": "Argonia\\Velothi\\ARGVsPlankA.nif",
   "lod": "Argonia\\Velothi\\ARGVsPlankA_lod_0.nif",
-  "triangles": 345
+  "triangles": 557
  },
  {
   "model": "Argonia\\Velothi\\ARGVsPlankC.nif",
   "lod": "Argonia\\Velothi\\ARGVsPlankC_lod_0.nif",
-  "triangles": 345
+  "triangles": 562
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsBannerRed.nif",
+  "lod": "Argonia\\Velothi\\ARGVsBannerRed_lod_0.nif",
+  "triangles": 522
  },
  {
   "model": "Argonia\\Velothi\\ARGVsPennonLong.nif",
   "lod": "Argonia\\Velothi\\ARGVsPennonLong_lod_0.nif",
-  "triangles": 86
+  "triangles": 537
  },
  {
   "model": "Argonia\\Velothi\\ARGVsRun9broken.nif",
@@ -153,6 +173,16 @@
   "model": "Argonia\\Velothi\\ARGVsRun8gate.nif",
   "lod": "Argonia\\Velothi\\ARGVsRun8gate_lod_0.nif",
   "triangles": 57
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsSeaKerb0.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSeaKerb0_lod_0.nif",
+  "triangles": 321
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsSeaKerb2.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSeaKerb2_lod_0.nif",
+  "triangles": 290
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSeaRoad.nif",
@@ -175,6 +205,11 @@
   "triangles": 14
  },
  {
+  "model": "Argonia\\Velothi\\ARGVsSaltSkirt0.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSaltSkirt0_lod_0.nif",
+  "triangles": 211
+ },
+ {
   "model": "Argonia\\Velothi\\ARGVsSalt0Storey88PPPPFr10.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Storey88PPPPFr10_lod_0.nif",
   "triangles": 24
@@ -182,32 +217,37 @@
  {
   "model": "Argonia\\Velothi\\ARGVsSalt0Storey84AAAAs10.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Storey84AAAAs10_lod_0.nif",
-  "triangles": 412
+  "triangles": 451
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt0Storey80DAAAr10.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Storey80DAAAr10_lod_0.nif",
-  "triangles": 287
+  "triangles": 344
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt0Storey76WAAAw10.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Storey76WAAAw10_lod_0.nif",
-  "triangles": 278
+  "triangles": 341
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt0Head72Shellsn10.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Head72Shellsn10_lod_0.nif",
-  "triangles": 107
+  "triangles": 150
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt0Claw88n4h327.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt0Claw88n4h327_lod_0.nif",
-  "triangles": 91
+  "triangles": 99
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSeaSpan0.nif",
   "lod": "Argonia\\Velothi\\ARGVsSeaSpan0_lod_0.nif",
   "triangles": 47
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsSaltSkirt1.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSaltSkirt1_lod_0.nif",
+  "triangles": 265
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey96PPPPFr11.nif",
@@ -217,42 +257,47 @@
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey92AAAAs11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Storey92AAAAs11_lod_0.nif",
-  "triangles": 425
+  "triangles": 475
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey88SSAAr11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Storey88SSAAr11_lod_0.nif",
-  "triangles": 384
+  "triangles": 428
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey84AASAs11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Storey84AASAs11_lod_0.nif",
-  "triangles": 348
+  "triangles": 404
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey80DWAAr11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Storey80DWAAr11_lod_0.nif",
-  "triangles": 259
+  "triangles": 305
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey76WAAAw11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Storey76WAAAw11_lod_0.nif",
-  "triangles": 267
+  "triangles": 295
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Head72Shellsn11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Head72Shellsn11_lod_0.nif",
-  "triangles": 90
+  "triangles": 115
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt1Claw96n6h387.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt1Claw96n6h387_lod_0.nif",
-  "triangles": 97
+  "triangles": 120
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSeaSpan1.nif",
   "lod": "Argonia\\Velothi\\ARGVsSeaSpan1_lod_0.nif",
   "triangles": 47
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsSaltSkirt2.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSaltSkirt2_lod_0.nif",
+  "triangles": 259
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey104PPPPFr12.nif",
@@ -262,47 +307,47 @@
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey100AAAAs12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey100AAAAs12_lod_0.nif",
-  "triangles": 424
+  "triangles": 491
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey96AAAWr12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey96AAAWr12_lod_0.nif",
-  "triangles": 302
+  "triangles": 352
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey92AASSs12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey92AASSs12_lod_0.nif",
-  "triangles": 399
+  "triangles": 436
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey88AASWr12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey88AASWr12_lod_0.nif",
-  "triangles": 307
+  "triangles": 350
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey84WSASs12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey84WSASs12_lod_0.nif",
-  "triangles": 333
+  "triangles": 373
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Storey80DAAAw12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Storey80DAAAw12_lod_0.nif",
-  "triangles": 269
+  "triangles": 307
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Head76Openn12.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Head76Openn12_lod_0.nif",
-  "triangles": 90
+  "triangles": 146
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSalt2Claw104n7h447.nif",
   "lod": "Argonia\\Velothi\\ARGVsSalt2Claw104n7h447_lod_0.nif",
-  "triangles": 109
+  "triangles": 120
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSplitDome.nif",
   "lod": "Argonia\\Velothi\\ARGVsSplitDome_lod_0.nif",
-  "triangles": 558
+  "triangles": 507
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSplitRoot.nif",
@@ -310,9 +355,19 @@
   "triangles": 313
  },
  {
+  "model": "Argonia\\Velothi\\ARGVsSplitMantle.nif",
+  "lod": "Argonia\\Velothi\\ARGVsSplitMantle_lod_0.nif",
+  "triangles": 679
+ },
+ {
+  "model": "Argonia\\Velothi\\ARGVsRootFork.nif",
+  "lod": "Argonia\\Velothi\\ARGVsRootFork_lod_0.nif",
+  "triangles": 588
+ },
+ {
   "model": "Argonia\\Velothi\\ARGVsPilgrim.nif",
   "lod": "Argonia\\Velothi\\ARGVsPilgrim_lod_0.nif",
-  "triangles": 54
+  "triangles": 64
  },
  {
   "model": "Argonia\\Velothi\\ARGVsMoundBed.nif",
@@ -332,17 +387,17 @@
  {
   "model": "Argonia\\Velothi\\ARGVsFarmHouseCover.nif",
   "lod": "Argonia\\Velothi\\ARGVsFarmHouseCover_lod_0.nif",
-  "triangles": 1123
+  "triangles": 1122
  },
  {
   "model": "Argonia\\Velothi\\ARGVsCuringHouseCover.nif",
   "lod": "Argonia\\Velothi\\ARGVsCuringHouseCover_lod_0.nif",
-  "triangles": 1122
+  "triangles": 1124
  },
  {
   "model": "Argonia\\Velothi\\ARGVsCalfShedCover.nif",
   "lod": "Argonia\\Velothi\\ARGVsCalfShedCover_lod_0.nif",
-  "triangles": 1340
+  "triangles": 1339
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSquareBarn.nif",
@@ -387,7 +442,7 @@
  {
   "model": "Argonia\\Velothi\\ARGVsSilkWall11.nif",
   "lod": "Argonia\\Velothi\\ARGVsSilkWall11_lod_0.nif",
-  "triangles": 275
+  "triangles": 274
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSilkWall12.nif",
@@ -412,7 +467,7 @@
  {
   "model": "Argonia\\Velothi\\ARGVsSilkWall21.nif",
   "lod": "Argonia\\Velothi\\ARGVsSilkWall21_lod_0.nif",
-  "triangles": 113
+  "triangles": 112
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSilkWall22.nif",
@@ -427,12 +482,12 @@
  {
   "model": "Argonia\\Velothi\\ARGVsCourtRibs.nif",
   "lod": "Argonia\\Velothi\\ARGVsCourtRibs_lod_0.nif",
-  "triangles": 499
+  "triangles": 497
  },
  {
   "model": "Argonia\\Velothi\\ARGVsCourtHouse.nif",
   "lod": "Argonia\\Velothi\\ARGVsCourtHouse_lod_0.nif",
-  "triangles": 599
+  "triangles": 600
  },
  {
   "model": "Argonia\\Velothi\\ARGVsSpiderPath0.nif",
@@ -477,7 +532,7 @@
  {
   "model": "Argonia\\Velothi\\ARGVsVeil141.nif",
   "lod": "Argonia\\Velothi\\ARGVsVeil141_lod_0.nif",
-  "triangles": 149
+  "triangles": 148
  },
  {
   "model": "Argonia\\Velothi\\ARGVsVeil169.nif",

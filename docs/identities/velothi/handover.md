@@ -52,4 +52,18 @@ The first four are on the review page. The command with --all includes the extra
 
 All five assemblies cover the 51 requirements. The 17 reusable sets include single goods at an exact pose in room.held. Read their item once. The items list on that same row identifies the goods in the reusable set. Check takeable.json with `python tools/loose.py check show-velothi` and the placement links with `python -m pytest -q tests/test_velothi_sets.py`. The reader's terms describe the stand-ins. Each name and ID give what the player actually finds.
 
-The final reader cleared the twelve revised views of Virtluush. All 68 readings are in draft/seen.json. Nothing remains half built or unstarted in the kit. For a new place start with the six outlines in kits/velothi-stone/USE.md and add the place-specific dressing in requirements.md. The export contains the kit’s own geometry and sheets. The lead can identify the corresponding source commit in its manifest.
+The first walkthrough cleared the twelve revised views of Virtluush. All 68 walkthrough readings are in draft/seen.json. The later study comparison is a separate check, still under way. For a new place start with the six outlines in kits/velothi-stone/USE.md and add the place-specific dressing in requirements.md. The export contains the kit’s own geometry and sheets. The lead can identify the corresponding source commit in its manifest.
+
+## Review under the owner's new rule
+
+Use the latest verdicts in studies/close, with the matching rows of studies/studies.json. Each of the 17 views needs both the whole and the mean of the counted squares at 95 or better. The earlier walkthrough and the original pairs alone cannot clear that check. Keep the original squares through revisions. The further groups in review.json include riders, porters, shoal, island, nets, coast and robbers. Each gives a closer view of the work behind another piece or below the edge of the main frame.
+
+The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
+
+## Second sitting, around 19:35 UTC
+
+HighHome has passed the independent scoring check on both measures. Keep the house and the positions of its lights. HarnessHall's last two weak details are the cracked bed of the road and the facing of the nearest fluted pier. Both read differently from the aisle and from the racks. In the street take the close views in porters as well as the avenue. Use the hall's own long view for the first comparison.
+
+For Dralas read the sill, the ash under the fork, the joints at the feet of the walls and the stepped shoulders of the lintel. Look at AshWalk from both ends. The two duckboards at the entry have their own supports, under the loose pick, food and packing. For Bala Karag check the two stones at the near edge of the shaft at water level. The island tombs share the lamp and salt details. The first walk through the farm and silk courts is complete but those pairs still need their full art pass under the later rule.
+
+Refresh the measured kit row and all five scene bounds after each full build. The old export is the earlier walkthrough. Update it only when the complete revised kit is ready. None of the later comparisons can be inferred from that export.

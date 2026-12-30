@@ -2,31 +2,33 @@
  "leave": "Move the glass to the loft so the solid stair does not close across it.",
  "study_sha": "92f1fb9df863ee5e9134d71a9fb06bd5575e1dff217a9e61b3bfa647f022c1ab",
  "renders": [
-  "fourthsea-tombs-5.jpg",
-  "fourthsea-tombs-6.jpg"
+  "lordssea-tombs-1.jpg",
+  "lordssea-tombs-2.jpg",
+  "lordssea-tombs-3.jpg"
  ],
  "renders_sha": [
-  "857e655f6df8da24e6591a94f4fb4ae3db5a6ef7663d980dd010c7d61a577051",
-  "e8c3d8b374ed8434ad12ee8982d1c5a86686395e09903f53531673d1bbb19c89"
+  "54078c7d3124b86261a85d67eb1179e843adefc7e21e4fa10571e1325bed842b",
+  "559795391c46d92f68c68099d3c010657b82e751ffea11adf795c1bd5ca2a202",
+  "c5905982e3e7a41c356e32af3ee8fb8ee7902fe912490ac463f535e6be32ecd1"
  ],
  "whole": {
   "score": 81,
-  "says": "The lower niches lose their jars in shadow and the basin relief is hard to read. The study carries fine weathering across the shelves, stair wall and paving where ours has separate lines of drips."
+  "says": "The study carries fine pitting, tarnish and mineral deposits from the urns and stair down to the floor. Ours loses that texture across broad smooth vessels and the basin rim, with repeated thin drips isolated from the wall."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Upper left barrel niche beneath stepped courses, three knobbed lids with wave bands and a riveted green door edge.",
    "ours": [
-    0.95,
-    1.3,
-    2.9,
-    4.25
+    2.75,
+    0,
+    7,
+    4.4
    ],
-   "render": 1,
-   "there": "Fluted arch and fan keystone above two lidded urns with interlaced bands, scrolls and a hanging lantern.",
-   "says": "The study has pitted metal and worn rim highlights. Long vertical streaks cover our tall jar and its lid merges into the arch.",
-   "score": 89
+   "render": 3,
+   "there": "Three diamond-banded urns under a grooved arch of deep masonry blocks.",
+   "says": "The study shows finer mottling on the urns and softer lid bevels. Broad vertical streaks cross the middle vessel here.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -34,26 +36,21 @@
    "ours": [
     4,
     1,
-    5.25,
+    5.5,
     3.5
    ],
    "render": 1,
-   "there": "Two collared posts with diamond caps and doubled wave infill against the cornice.",
-   "says": "The study has smoother bends and sharper separation between post caps and rail. Our metal shows little wear at the joints.",
-   "score": 86
+   "there": "Collared posts with paired bent rods, joint discs and a linked lamp chain.",
+   "says": "The study has smoother rail curves and more varied patina down the posts. The glass moved to the loft by design.",
+   "score": 89
   },
   {
    "square": "A3",
    "shows": "Two deep oval openings above a stained sill with trailing leaves, individual chain links in front.",
-   "ours": [
-    4.9,
-    0,
-    6.4,
-    2.2
-   ],
+   "ours": null,
    "render": 1,
-   "there": "Chain suspended below the beams with the flight passing behind.",
-   "says": "The glass openings moved to the loft by design.",
+   "there": "The loft is beyond these views.",
+   "says": "The builder moved these openings to the loft to clear the stair, so the ground floor comparison excludes them.",
    "score": null
   },
   {
@@ -66,23 +63,23 @@
     4.25
    ],
    "render": 1,
-   "there": "Shell crown and ribbed molding framing two knopped vessels under a lantern.",
-   "says": "The study has finer grain across the lids and shoulder bands. Our broad smooth faces show through the highlights.",
-   "score": 90
+   "there": "Deep block vault with ribbed surround and fan crest, hanging lamp and interlaced urn bands.",
+   "says": "The study has finer grain on the vessel shoulders and lid rims. The large jar here has a broad smooth shoulder.",
+   "score": 94
   },
   {
    "square": "B1",
    "shows": "White runs down the shelf lip, low arch below, flanking lidded jars, flower and burning dish beside a ring pull.",
    "ours": [
-    1.15,
-    3.9,
-    2.95,
-    6.3
+    2.9,
+    4.2,
+    6.95,
+    9
    ],
-   "render": 1,
-   "there": "Single large orange jar behind a corbel, cup and bowl in a dark recess below a crusted shelf.",
-   "says": "The jar neck disappears behind the bracket. The right half of our shelf is nearly empty where the study groups smaller vessels and offerings.",
-   "score": 71
+   "render": 3,
+   "there": "Stepped brackets above one large handled jar, cup and bowl, with a dark vacant right half.",
+   "says": "The study fills the recess at several scales. Here the jar neck crowds the bracket while much of the shelf beside it stays bare.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -94,9 +91,9 @@
     6.15
    ],
    "render": 1,
-   "there": "Pale drips on diagonal trim above blockwork with hanging leaves at the foot.",
-   "says": "The study carries mineral trails from tread to floor. Our deposits repeat along the trim and leave the wall below bare.",
-   "score": 79
+   "there": "Thin white hooks hang from the stair trim above plain blocks and spaced leaves.",
+   "says": "The study traces runoff across several courses into mossy joints. Here each deposit ends in air and the wall below remains clean.",
+   "score": 65
   },
   {
    "square": "B3",
@@ -108,9 +105,9 @@
     4.3
    ],
    "render": 2,
-   "there": "Lower collared shafts, central disc between paired rods and ribbed stair edge.",
-   "says": "The study has mottled shafts and rounded fittings. Our bottom post cap meets the rail at a sharp angle and the infill bends in segments.",
-   "score": 85
+   "there": "Turned posts, paired tubular waves with central disc and exposed tread edges.",
+   "says": "The study has continuous curves and finely worn metal. The rods here kink at bright joints and the post surfaces have long flat highlights.",
+   "score": 87
   },
   {
    "square": "B4",
@@ -122,23 +119,23 @@
     3.65
    ],
    "render": 2,
-   "there": "Large handled jar with a woven metal girdle beside a cup, bowl and red offering.",
-   "says": "The jar fills the recess to the shelf above, losing the lid in shadow. The study shows distinct lid profiles and more varied wear across the bodies.",
-   "score": 78
+   "there": "One banded clay vessel with handles, a small cup and bowl under a carved shelf.",
+   "says": "The study has greater variety in vessel size and finish. The jar here nearly touches the shelf above and its broad belly is uniformly striated.",
+   "score": 80
   },
   {
    "square": "C1",
    "shows": "Ring handle and studded lower door beside salt and moss following the niche foot onto flags.",
    "ours": [
-    1,
-    5.45,
-    3.1,
-    7.55
+    3.2,
+    7.5,
+    7,
+    10
    ],
-   "render": 1,
-   "there": "Strip of white buildup with hanging points and leaf clumps along a stepped sill above bordered paving.",
-   "says": "Our white strip follows the molding in a straight line. The study has branching deposits across the joints and dense moss at floor level.",
-   "score": 74
+   "render": 3,
+   "there": "Grooved sill with pale hanging strands and two tufts over dark paving.",
+   "says": "The study builds irregular crust up from the floor. A continuous pale cord with narrow spikes leaves the lower stone bare here.",
+   "score": 68
   },
   {
    "square": "C2",
@@ -150,9 +147,9 @@
     9.2
    ],
    "render": 2,
-   "there": "Wide chipped lip over patterned sides and a splayed base, angular fragments set in pale fill.",
-   "says": "Our ash has large flat-sided chunks on a smooth bed. The study breaks the surface into fine overlapping flakes and crusts the foot of the basin.",
-   "score": 73
+   "there": "Faceted fill, chipped overhanging rim, scroll fascia and scattered pale stones.",
+   "says": "The study has finer broken ash and mineral wear. Here the angular chunks sit on smooth fill and the wide rim shows stretched grain.",
+   "score": 82
   },
   {
    "square": "C3",
@@ -164,9 +161,9 @@
     9.1
    ],
    "render": 2,
-   "there": "Dark central metal ornament, angular raised rim patches and split pale edging on the lower course.",
-   "says": "The study relief stands clear against a worn panel. Our motif disappears into shadow and the thin pale edging breaks at the corner.",
-   "score": 72
+   "there": "Dark relief panel under a layered lip, scattered crystals along the angled foot.",
+   "says": "The study articulates the relief with worn edges and dense crust at the foot. The central spray is hard to read here and isolated polygons dot the base.",
+   "score": 79
   },
   {
    "square": "C4",
@@ -178,10 +175,10 @@
     5.5
    ],
    "render": 2,
-   "there": "Molded shelf base with white hanging strands, striped leaves and an inlaid paving border.",
-   "says": "Our strands end in midair and the tufts sit apart. In the study, deposits collect between floor and plinth and spread across the flags.",
-   "score": 75
+   "there": "Tiered right sill with long drips, striped leaf clumps and a bare floor seam.",
+   "says": "The study has clustered growth and broken stains spanning the seam. Here thin drips repeat across clean trim and the leaves end abruptly.",
+   "score": 69
   }
  ],
- "whole_sha": "4bf1f96038b198ff7061645e3af1d15053bcf455a87cf8cc04761127bd710ad1"
+ "whole_sha": "7e5964b3744f1aae0d6438c0f55302018b52e017b6fd6fcf53278b60782346ea"
 }

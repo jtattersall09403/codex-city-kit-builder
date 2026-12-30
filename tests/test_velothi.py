@@ -359,3 +359,82 @@ def test_web_hem_has_a_continuous_thread_at_each_crossing():
         pts = cloth[np.isclose(cloth[:, 0], x)]
         hem = pts[pts[:, 2].argmin()]
         assert np.linalg.norm(line-hem, axis=-1).min() < .016
+
+
+def test_worn_treads_keep_the_flight_and_bear_on_both_sides():
+    import vs_wall as wall
+
+    straight = wall.stair(2.45, 27, .25, .30, seed=2)
+    floor = wall.stair(2.45, 27, .25, .30, seed=2, worn=True)
+    for before, after in zip(straight.hulls, floor.hulls, strict=True):
+        np.testing.assert_allclose(before, after)
+    p = floor.merged()[stock.FLOOR][0]
+    n = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
+    for sign in (-1, 1):
+        rising = (n[:, 2] > 0) & (p[:, :, 0].mean(1)*sign > 0)
+        # Project the worn tops to plan. Each covers almost half the flight.
+        assert .5*n[rising, 2].sum() > 1.12*27*.30
+
+
+def test_salt_colonies_face_out_of_the_host():
+    import vs_tide
+
+    m = stock.Mesh()
+    vs_tide.bloom(m, np.array([[x, 0., .6] for x in range(12)]), [0., -1., 0.], 78)
+    p = m.merged()[stock.ASH][0]
+    n = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
+    assert (n[:, 1] < 0).all()
+
+
+def test_removable_shaft_keeps_the_same_collision():
+    import vs_tide
+
+    def vault():
+        return vs_tide.bay(seed=15, floor=False, split=True)
+
+    joined = hall.well_bay(lip=.78, seed=45, shell=vault())
+    shaft = hall.well_bay(lip=.78, seed=45, shell=stock.Mesh())
+    arcade = vault()
+    assert max(shaft.count, arcade.count) < 40000
+    assert joined.count == shaft.count + arcade.count
+    for key in ("boxes", "hulls"):
+        separate = getattr(arcade, key) + getattr(shaft, key)
+        for before, after in zip(getattr(joined, key), separate, strict=True):
+            np.testing.assert_allclose(before, after)
+
+
+def test_crust_fits_the_cart_track():
+    import vs_captain
+
+    bed = vs_captain.silt(21)
+    crust = vs_captain.silt(21, cracked=True)
+    assert not crust.boxes and not crust.hulls
+    for m in (bed, crust):
+        assert 0 < m.count <= 40000
+        p, uv, c, n = m.merged()[stock.ASH]
+        assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+        assert p[:, :, 1].min() >= 0 and p[:, :, 1].max() <= 21
+    assert p[:, :, 2].min() < 0 < p[:, :, 2].max() < .14
+
+
+@pytest.mark.parametrize("r,h,full", [(.71,.94,.83), (.59,.78,.55), (.78,.89,.93), (.74,.98,.73)])
+def test_walk_sees_all_of_the_vat_surface(r,h,full):
+    from lite import walked
+    t = made.vat(r,h,full).merged()[stock.ASH][0]
+    assert len(walked.plain(t)) == len(t)
+
+
+def test_fallen_slabs_keep_grain_along_the_arris():
+    import vs_wall
+    m = vs_wall.fall(.9, 9, 10, spalled=True)
+    assert set(m.parts) == {stock.FLOOR}
+    assert m.count < 6000
+    assert m.hulls
+    p, uv, _, _ = m.merged()[stock.FLOOR]
+    lengths = np.linalg.norm(p-np.roll(p, 1, axis=1), axis=-1)
+    grain = np.linalg.norm(uv-np.roll(uv, 1, axis=1), axis=-1)*4
+    # The bevel narrows the top. The large flat surfaces still have a
+    # four-metre repeat in both directions, even on tilted slabs.
+    q = lengths > .35
+    assert q.any()
+    assert np.percentile(abs(grain[q]-lengths[q])/lengths[q], 90) < .20

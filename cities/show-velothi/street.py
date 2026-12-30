@@ -47,6 +47,20 @@ def towers():
         y=cy+along*d*math.sin(a)-(d+.085)*math.cos(a)
         s.put(f"TowerDrip{i}",lambda i=i,drop=drop:G.fringe(1.14+.26*(i%3),drop,seed=392+i),
               x,y,a,Z0+storey*T.H-.056)
+    # New runners find the two narrow steps of the damp plinth. The
+    # highest strand starts below the projecting edge of the moulding.
+    for cx,cy,w,face,hand in ((-10.6,-8.6,6.4,0,1),(-10.6,-8.6,6.4,1,-1),
+                             (-11.,4.,8.,1,-1),(11.,-3.2,8.,0,-1),
+                             (11.,-3.2,8.,3,1),(12.,11.,9.6,3,-1)):
+        a=face*P2
+        for j,(h,extra,x0) in enumerate(((.42,.236,.46),(.8,.126,.67),
+                                          (.8,.121,-.55),(T.H,.125,.48))):
+            d=w/2+extra-(T.STEP*.5 if h==T.H else 0.)
+            along=hand*x0*w/2
+            v=(j+2*face)%6
+            s.put(f"TowerSeam{v}",lambda v=v:G.seam(1.06+.135*v,.41+.064*v,342+v),
+                  cx+along*math.cos(a)+d*math.sin(a),cy+along*math.sin(a)-d*math.cos(a),
+                  a,Z0+h-.02)
     s.put("Chimney30", lambda: T.chimney(3.2, .9), -12.6, 5.6, 0., Z0+20.)
 
 
@@ -187,25 +201,25 @@ def high_home():
     # The 1.06 m lower recess takes the .952 m woven urn. Reserve only the rest for bowls.
     r.stand("driver-urn", "woven urn", -a-.48, 1.99, -P2, why="water for the journey, still in its carrying case", z=.28)
     r.top("urns-low", -a-.48, .94, .28, -P2, (.96, .8, 1.), "bowl|beaker|dish|ewer", "household", "the driver's bowl and beaker beside her water jug", "the first household", "full")
-    r.top("urns-high", -a-.48, 1.45, 1.46, -P2, (1.85, .8, .72), "beaker|old velothi scrap|horn|leather|chitin plate|wax", "household", "a horn to call the beast in, a chitin patch and waxed leather", "the first household", "full")
+    r.top("urns-high", -a-.48, 1.45, 1.46, -P2, (1.85, .8, .72), "beaker|old velothi scrap|horn|leather|chitin plate|leather strips", "household", "a horn to call the beast in, a chitin patch and waxed leather", "the first household", "full")
     r.top("low-low", -a-.48, -1.45, .28, -P2, (2., .8, 1.), "greef|baked ash yam|saltrice porridge|cheese|glazed pot|salt", "kitchen", "a pot of porridge beside the archer's greef, salt and yams", "the archer", "full")
-    r.top("low-high", -a-.48, -1.45, 1.46, -P2, (1.85, .8, .72), "wax|beaker|ink|pen|certificate|ewer", "household", "the archer's pay slip sealed with wax beside his ink", "the archer", "full")
+    r.top("low-high", -a-.48, -1.45, 1.46, -P2, (1.85, .8, .72), "charcoal|beaker|ink|pen|certificate|ewer", "household", "the archer's pay slip sealed with wax beside his ink", "the archer", "full")
     r.stand("table", "dunmer round table", .35, -1.0, 0., "table", "in the light of the red window")
     r.stand("chair", "dunmer chair", .35, -2.05, 0., "seat", "he sits with his back to the glass and his face to the door")
     r.stand("chair2", "dunmer chair", -.70, -1.0, -P2, "seat", "for whoever brings him his pay")
     # The tall beaker marks the archer's place. Leave the second cup for his paymaster.
-    r.goods("table-top", "household", "two cups, saltrice and broken bread beside the archer's half-trimmed fletching",
-            "saltrice porridge|Skyrim.esm:098620|beaker|bread|iron dagger|tern feathers|tern feathers", on="table", amount="full")
+    r.goods("table-top", "household", "two cups, saltrice and broken bread with the archer's spoon and travelling knife",
+            "saltrice porridge|Skyrim.esm:098620|beaker|bread|iron dagger|Skyrim.esm:0AEBF4", on="table", amount="full")
     r.stand("rug", "woven rug", .1, -1.0, 0., "dressing", "hers, by the pattern: a net of red threads")
     r.rank(-a, -a+.42, P2, -P2, [("k-jar", "tall jar", "saltrice, a third full"), ("k-basket", "ashlander basket", "kindling and dry moss"), .05, ("k-urn", "dunmer urn", "water, carried up the planks"), ("k-sack", "tied sack", "meal")])
     r.stand("k-crate", "small crate", 2.45, .62, P2, why="arrows, by the bundle")
-    r.goods("south-wall", "tools", "the archer’s hat, boots and carrying basket", "hat|boot|basket", "the archer", "some", .82, hung="s", along=.50, height=1.55, **{"in": "zone:A"})
+    r.goods("south-wall", "tools", "the archer’s spare bowstrings and leather", "leather strips|netch leather", "the archer", "some", .82, hung="s", along=.50, height=1.55, **{"in": "zone:A"})
     r.put("DriverRings", D.stirrups, 0., -a, math.pi, 1.54)
     r.day("driver-south", -w/4, -a+.15, 1.9, reach=1.99, strength=1.7)
     for side in (-1, 1):
         r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9, reach=1.79 if side==1 else 4., strength=1.55 if side==1 else 1.)
     r.put("DriverLamp", D.driver_lamp, .63, -.74, 0., 3.93)
-    r.fire("home-lamp", "lantern", (.63, -.74, 2.61), None, "DriverLamp", light_at=[.63, -.74, 2.30], colour=[1.,.53,.38])
+    r.fire("home-lamp", "lantern", (.63, -.74, 2.61), None, "DriverLamp", light_at=[.63, -.74, 2.03], colour=[1.,.53,.38])
     # above: where they slept
     r.stand("bed", "dunmer bed", 1.75, -1.35, 0., "bed", "the driver's own bed, new blankets", z=4., head="left", must=True, user="the archer")
     r.rank(-a, -a+.45, P2, -P2, [("chest", "fine chest", "the driver's: a coat of shell plates, a purse; the key is on a nail behind it", dict(contents="household", lock=1)), ("shelf", "dunmer short shelf", "hers: thread, a doll and little boxes")], z=4.)
@@ -224,7 +238,7 @@ def high_home():
     r.lamp("bed-lamp", "cage", -.3, -.7, 7.93, 0., 1.4)
     r.free("floor", "the way from the plank to the stair")
     r.free("upper", "the way round the stair's rail", "zone:B")
-    r.views = {"from the door": ((a-.5, -1.9, 1.7), (-2.2, 1.2, 1.2), 17), "the sleeping floor": ((-2.3, 1.0, 5.7), (1.6, -1.8, 4.7), 17)}
+    r.views = {"from the door": ((a-.5, -1.9, 1.7), (-2.2, 1.2, 1.64), 16), "the sleeping floor": ((-2.3, 1.0, 5.7), (1.6, -1.8, 4.7), 17)}
 
 
 def harness_hall():
@@ -246,6 +260,7 @@ def harness_hall():
     # silt from the street has come down the stair; it lies thick only at the broken bay and in the middle of the way
     import vs_captain
     r.put("HallSilt", lambda: vs_captain.silt(n), x, y0, math.pi, 0., big=True)
+    r.put("HallCrust", lambda: vs_captain.silt(n,cracked=True), x, y0, math.pi, 0., big=True)
     # The crypt remains open below the three courses of its lintel.
     r.put("CaptainCrescent", D.crest, x, y0-n, math.pi, 3.08)
     r.put("DriverCrown", lambda: D.stele(.96,1.14,deep=.51), x+3.23, y0-4.5, -P2, 3.06)
@@ -259,8 +274,13 @@ def harness_hall():
     # the captain's crescent clear from the packing side of the aisle.
     for i, v in enumerate((4.6, 10.4, 16.4)):
         r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 3.60)[i], seed=i)), x+(.25, .33, 1.30)[i], y0-v, P2+(.12, -.2, .06)[i], (5.93, 5.93, 5.32)[i])
-    for i, v in enumerate((1.7, 7.5, 13.4, 19.76)):
-        r.lamp(f"hall-{i+1}", "cage", x+(-1.5,1.5,-1.5,1.46)[i], y0-v, 5.27, 0., 1.9)
+    for i, v in enumerate((3.36, 8.26, 13.4, 19.43)):
+        r.lamp(f"hall-{i+1}", "cage", x+(-2.21,1.5,-1.5,.54)[i], y0-v, 5.27, 0., (2.28,1.9,1.9,1.08)[i])
+        if i==0:
+            r.fires[-1]["colour"]=[1.,.73,.51]
+        if i==3:
+            r.fires[-1]["strength"]=1.65
+            r.fires[-1]["colour"]=[1., .74, .48]
         wick = r.fires[-1]["at"]
         r.fires[-1]["light_at"] = [*wick[:2], round(wick[2]-.31, 3)]
     r.day("captain-south", -w/4, -a+.15, 5.9)
@@ -364,7 +384,7 @@ def harness_hall():
 s.hour = "day"
 s.info = dict(title="The street of high doors", peoples=["velothi"], review=True, radius=44, start=(2.6, -20., 1.5, 350), line="A Velothi family street with its doors three floors up, where riders stepped down from silt striders. Hired men have laid planks to the doors and are packing the bronze from the hall below.",
               stands_for=["balormaak", "kaochalit", "bala-karag", "yina", "velothi-ruin-28-m82"], covers=[row[0] for row in requirements.R if len(row)>1 and "street" in row[3].split()])
-s.views = {"up the street": ((3.3, -25.4, 8.8), (-.6, 2.7, 9.95), 15), "from the marsh": ((-25., -32., 4.2), (-4., 4., 12.), 19), "the planks": ((-3.6, 15.4, 3.1), (2.2, 2.6, 8.4), 20), "from the driver's door": ((-6.7, 5.0, 11.0), (8., -.6, 8.0), 20)}
+s.views = {"up the street": ((2.41, -24.98, 7.02), (-.68, 2.7, 8.97), 14), "from the marsh": ((-25., -32., 4.2), (-4., 4., 12.), 19), "the planks": ((-3.6, 15.4, 3.1), (2.2, 2.6, 8.4), 20), "from the driver's door": ((-6.7, 5.0, 11.0), (8., -.6, 8.0), 20)}
 s.stands = [(0, 3, Z0+6.75), (-6.3, 4, Z0+8), (6.5, 11, Z0+8), (11, -3.2, Z0+8)]
 towers()
 street()

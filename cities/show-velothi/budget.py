@@ -44,13 +44,15 @@ for path in sorted((DRAFT/"rooms").glob("*/room.json")):
 # the other. Count independent sphere contacts as well. Use the boxes
 # of the drawn triangles and count the whole model as a single shape,
 # a conservative upper bound for any of its separate material shapes.
-from lite import walked
+from lite import walked, readback
 
 
 def contacts(rows, sources):
     peak = 0
     for row in rows:
         tri = row["drawn"].reshape(-1, 3, 3)
+        if not len(tri):
+            raise ValueError(f"no light contact geometry for {row['name']}")
         lo, hi = tri.min(1), tri.max(1)
         near = [p for p,r in sources if np.linalg.norm(p-np.clip(p,lo.min(0),hi.max(0))) <= r
                 and (np.sum((p-np.clip(p,lo,hi))**2,axis=1) <= r*r).any()]
@@ -60,21 +62,35 @@ def contacts(rows, sources):
     return peak
 
 
-for name, rows, _, missing in walked.rooms(DRAFT):
-    if missing:
-        raise ValueError(missing)
-    r = json.loads((DRAFT/"rooms"/name/"room.json").read_text())
+# Walking omits triangles too small to stand on. A grit model can
+# consist entirely of these. Read all its faces for the light count.
+files = {p.stem:p for p in (DRAFT/"Data"/"meshes").rglob("*.nif")}
+made = {}
+
+
+def placed(key, xyz, turn, size):
+    if key not in made:
+        raw = readback.model(files[key])
+        made[key] = np.concatenate(list(raw["drawn"].values()))
+    scale = [size]*3 if np.isscalar(size) else size
+    return walked.stand(key, made[key], np.empty((0,3,3)), (key, *xyz, turn, None, *scale))
+
+
+for path in sorted((DRAFT/"rooms").glob("*/room.json")):
+    name = path.parent.name
+    r = json.loads(path.read_text())
+    local = r.get("ref_frame") == "metres-ccw"
+    rows = []
+    for ref in r["refs"]:
+        pos = np.array(ref.get("position") or ref["pos"])
+        yaw = ref["yaw"] if "yaw" in ref else ref["turn"]
+        rows.append(placed(ref.get("mesh") or ref["key"], pos if local else pos/U,
+                           yaw if local else -yaw, ref.get("scale", 1)))
     sources = [(x["at"], x["reach"]) for x in r["lights"]]
     sources.extend((x["at"], x["radius"]) for x in fire.lights(r["fires"]))
     print(name, contacts(rows, sources), "lights per model at most")
 
-files = {p.stem:p for p in (DRAFT/"Data"/"meshes").rglob("*.nif")}
-made, rows = {}, []
-for key, xyz, turn, size in R:
-    if key not in made:
-        made[key] = walked._model(files[key])
-    t, solid, roof = made[key]
-    rows.append(walked.stand(key, t, solid, (key, *(np.array(xyz)/U), -turn, None, size, size, size), roof))
+rows = [placed(key, np.array(xyz)/U, -turn, size) for key, xyz, turn, size in R]
 sources = [(x["at"],x["radius"]) for x in out]
 sources.extend((np.array(x["at"])/U,x["reach"]) for x in json.loads((DRAFT/"lights.json").read_text()))
 print("Outside", contacts(rows, sources), "lights per model at most")

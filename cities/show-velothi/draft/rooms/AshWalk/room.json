@@ -315,7 +315,7 @@
    "position": [
     -2.57,
     2.86,
-    1.03,
+    1.112,
     -1.5708
    ],
    "extent": [
@@ -330,9 +330,9 @@
    "id": "wrap",
    "role": "top",
    "position": [
-    2.37,
-    1.59,
-    1.03,
+    2.33,
+    1.68,
+    1.112,
     0.35
    ],
    "extent": [
@@ -349,7 +349,7 @@
    "position": [
     -3.39,
     2.59,
-    1.15,
+    1.232,
     -1.5708
    ],
    "extent": [
@@ -365,7 +365,7 @@
    "position": [
     -3.52,
     1.59,
-    1.15,
+    1.232,
     0.4
    ],
    "extent": [
@@ -381,7 +381,7 @@
    "position": [
     -2.68,
     1.79,
-    1.15,
+    1.232,
     0.25
    ],
    "extent": [
@@ -397,7 +397,7 @@
    "position": [
     2.45,
     2.4,
-    1.15,
+    1.232,
     0.17
    ],
    "extent": [
@@ -413,7 +413,7 @@
    "position": [
     3.26,
     2.25,
-    1.15,
+    1.232,
     0.4
    ],
    "extent": [
@@ -427,9 +427,9 @@
    "id": "drink.spot",
    "role": "store",
    "position": [
-    3.51,
-    1.03,
-    1.15,
+    3.22,
+    1.39,
+    1.232,
     0.4
    ],
    "extent": [
@@ -942,9 +942,9 @@
    ],
    "item": "Skyrim.esm:0E3C16",
    "at": [
-    -2.02,
-    2.51,
-    1.2
+    -1.89,
+    2.41,
+    1.272
    ],
    "turn": 0.0,
    "why": "to lever up the lids"
@@ -1246,6 +1246,20 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/cb6830998cad6b8a",
+   "mesh": "ARGVsPowderTrail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/9363a79e5e3894c9",
    "mesh": "ARGVsBankKeystone",
    "type": "STAT",
@@ -1372,6 +1386,20 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/ab5b3392f88e22a3",
+   "mesh": "ARGVsBankFeeders",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.04,
+    10.5,
+    0.58
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/af5cb90cdbd7726a",
    "mesh": "ARGVsBankReveal",
    "type": "STAT",
@@ -1396,6 +1424,48 @@
     0.0
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/dcaea0dcb5f8f077",
+   "mesh": "ARGVsRootMoss0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.19,
+    9.68,
+    1.95
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/24710eb7f37beb0a",
+   "mesh": "ARGVsRootMoss1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.19,
+    10.31,
+    2.42
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/66fe0c954de16970",
+   "mesh": "ARGVsRootMoss2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.19,
+    11.24,
+    2.12
+   ],
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   },
@@ -1844,6 +1914,34 @@
     0.0
    ],
    "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/89d6ffe30f91d8fd",
+   "mesh": "ARGVsAshDuckboard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.83,
+    2.14,
+    1.15
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/a862d64fa1d9955f",
+   "mesh": "ARGVsAshDuckboard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.83,
+    2.14,
+    1.15
+   ],
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   }

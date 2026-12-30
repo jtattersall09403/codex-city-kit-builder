@@ -127,13 +127,36 @@ def paving(outline, z=0., seed=0, gone=.06, kerb=True, mat=FLOOR, thick=.35, cel
     return m
 
 
-def stair(w=2.4, n=8, rise=.19, tread=.34, cheeks=True, seed=0, broken_=()):
+def stair(w=2.4, n=8, rise=.19, tread=.34, cheeks=True, seed=0, broken_=(), worn=False):
     """A flight that climbs to +y from (0, 0, 0); cheeks: a low wall each side."""
     m, R = Mesh(), rand(f"stair{w}{n}{seed}")
     for i in range(n):
         if i in broken_:
             continue
         z, y = i*rise, i*tread
+        if worn:
+            # Two scuffed hollows at the nosing. Every course has its
+            # own pair of knock-outs but keeps the full rear bearing.
+            for side in (-1,1):
+                u=np.linspace(.004,w/2,15)
+                wear=np.exp(-((u-R.uniform(.38,.61))/.24)**2)
+                knock=np.exp(-((u-R.uniform(.09,1.1))/.08)**2)
+                wear=.032*wear+.045*knock
+                x=u*side
+                front=y-.01+wear*.41
+                lip=z+rise-wear
+                levels=[(front,z-.12+0*u),(front,lip-.043),
+                        (front+.019,lip-.012),(front+.051,lip),
+                        (y+tread+.048+0*u,z+rise+0*u)]
+                points=np.array([np.stack([x,b,c],1) for b,c in levels])
+                v=np.cumsum(np.linalg.norm(np.diff(points,axis=0,prepend=points[:1]),axis=2),axis=0)
+                uv=np.stack([points[...,0]*.67+R.random(),v*.67+R.random()],2)
+                tint=np.array([.58,.86,1.21,1.,.79])[:,None,None]*np.array([1.,.94,.86])
+                m.grid(FLOOR,points,uv,np.broadcast_to(tint,points.shape),False,flip=side<0)
+                for ix in (0,-1):
+                    q=np.vstack([points[:,ix], [x[ix],y+tread+.048,z-.12]])
+                    m.poly(FLOOR,q if (side==1)==(ix==0) else q[::-1],None,.67)
+            continue
         k = max(1, round(w/1.3))
         for j in range(k):
             block(m, (-w/2+(j+.5)*w/k, y+tread*.5+.04, z-.12), (w/k-.012, tread+.10, rise+.12), R, solid=False)
@@ -179,14 +202,61 @@ def stepped(w=5., n=5, rise=.62, back=.62, seed=0, climb=True):
     return m
 
 
-def fall(r=2., n=14, seed=0, big=1.):
+def _spalled(m, centre, size, yaw, tilt, colour, seed):
+    """Fallen voussoir with a rain-blackened base and chipped shoulder."""
+    w,d,h=size
+    rng=np.random.default_rng(seed)
+    x,y=w/2,d/2
+    e=min(.07,x*.27,y*.29,h*.26)
+    q=np.array([[-x+e,-y],[x-e,-y],[x,-y+e],[x,y-e],
+                [x-e,y],[-x+e,y],[-x,y-e],[-x,-y+e]])
+    pts=[]
+    for j,(a,b) in enumerate(zip(q,np.roll(q,-1,axis=0))):
+        n=5 if j%2==0 else 1
+        pts.extend(a+(b-a)*t/n for t in range(n))
+    pts=np.array(pts)
+    n=len(pts)
+    # Different arris losses at each strike. Keep the lower course
+    # intact where the rubble can be used as a step.
+    loss=rng.uniform(.36,1.21,n)
+    loss[rng.integers(n,size=3)]=1.76
+    rise=np.array([np.zeros(n),h-e*1.31*loss,h-e*.42*loss,h-e*.09*loss])
+    inset=e*np.array([.04,.01,.39,1.])[:,None]*loss
+    xy=pts*(1-inset[...,None]/[x,y])
+    p=np.concatenate([xy,rise[...,None]],2)
+    arc=np.r_[0.,np.cumsum(np.linalg.norm(pts-np.roll(pts,-1,axis=0),axis=1))]
+    uv=np.stack(np.broadcast_arrays(arc/4,rise[:,np.r_[0:n,0]]/4),2)+rng.random(2)
+    shade=np.array([[.42,.49,.31],[.76,.79,.65],[1.12,1.11,.97],[.94,.93,.86]])
+    shades=colour*shade[:,None]*rng.uniform(.84,1.14,(1,n,1))
+    c,s=math.cos(tilt),math.sin(tilt)
+    rotation=np.array([[1.,0,0],[0,c,s],[0,-s,c]])
+    part=Mesh()
+    loop=np.r_[0:n,0]
+    part.grid(FLOOR,p[:,loop]@rotation,uv,shades[:,loop],False)
+    lid=p[-1]
+    apex=np.array([0.,0.,h+.004])
+    top=np.stack([lid,np.roll(lid,-1,axis=0),np.broadcast_to(apex,lid.shape)],1)
+    part.tris(FLOOR,top@rotation,top[...,:2]/4+rng.random(2),colour)
+    part.poly(FLOOR,p[0,::-1]@rotation,p[0,::-1,:2]/4,.46)
+    if min(w,d)>.34:
+        part.hull(np.vstack([p[0],p[-1]])@rotation)
+    m.add(part,centre,yaw)
+
+
+def fall(r=2., n=14, seed=0, big=1., *, spalled=False):
     """Blocks as they fell, the great ones underneath."""
     m, R = Mesh(), rand(f"fall{r}{n}{seed}")
     for i in range(n):
         a, q = R.uniform(0, math.tau), r*math.sqrt(R.random())*(1 if i > n*.3 else .6)
         s = big*(R.uniform(.55, 1.05) if i < n*.4 else R.uniform(.25, .6))
         z = max(0, (.5*(1-q/r))*big)*R.random()-.14*s
-        block(m, (q*math.cos(a), q*math.sin(a), z), (s*R.uniform(1., 1.5), s*R.uniform(.6, .9), s*R.uniform(.45, .7)), R, yaw=R.uniform(0, 6), tilt=R.uniform(-.45, .45), col=R.uniform(.7, 1.05), solid=s > .4)
+        centre=(q*math.cos(a),q*math.sin(a),z)
+        size=(s*R.uniform(1.,1.5),s*R.uniform(.6,.9),s*R.uniform(.45,.7))
+        yaw,col,tilt=R.uniform(0,6),R.uniform(.7,1.05),R.uniform(-.45,.45)
+        if spalled:
+            _spalled(m,centre,size,yaw,tilt,col,seed*100+i)
+        else:
+            block(m,centre,size,R,yaw=yaw,tilt=tilt,col=col,solid=s>.4)
     return m
 
 
@@ -241,4 +311,20 @@ def pier(width, depth, height, cap=.28, ledge=.12, seed=0):
     m.solid((0,0,h/2), (2*a,2*b,h))
     _cap(m, (0,0,h-.03), (width,depth,cap+.03), r)
     parts.ringstrip(m, foot, h-.19, h, ledge*.65, TRIM, strip("rib"), back=.06)
+    return m
+
+
+def shoulder(span=3.56, h=1.64, seed=63):
+    """Returns behind a high relief. Centre on the lintel above the clear opening."""
+    m=Mesh()
+    rng=rand(f"shoulder{seed}")
+    for j in range(5):
+        offset=.15 if j%2 else -.15
+        z=j*h/5
+        for side in (-1,1):
+            lo=offset
+            hi=side*(span*.5+.12-.027*j)
+            mid=(lo+hi)*.5
+            block(m,(mid,.38,z), (abs(hi-lo),.64,h/5+.012),rng,
+                  mat=WALL,solid=False,col=rng.uniform(.67,.84))
     return m

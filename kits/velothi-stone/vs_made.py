@@ -192,6 +192,7 @@ def bowl(r=.62, h=.95):
 
 def rack(w=1.9, h=1.9, reins=()):
     """For arms: two bronze uprights on feet, two rails with hooks at 1.45 and .55, a boarded foot. Blades .9 to 1.5 long stand or hang on it; its back at y = .22."""
+    from vs_stock import FE
     m = Mesh()
     for x in (-w/2, w/2):
         P = curve([(x, -.26, .02), (x, .02, .16), (x, .12, .7), (x, .14, h-.2), (x, .04, h)], 3)
@@ -204,8 +205,15 @@ def rack(w=1.9, h=1.9, reins=()):
     for z, y in ((1.45, .10), (.55, .08)):
         craft.member(m, (-w/2, y, z), (w/2, y, z), .06, .10, DARK, "beam0", arris=.01)
         for x in np.linspace(-w/2+.2, w/2-.2, 6):
-            for a, b in (((x, y-.03, z), (x, y-.13, z-.01)), ((x, y-.13, z-.01), (x, y-.15, z+.06))):
-                craft.member(m, a, b, .016, .016, BRZ, "bar", arris=0., up=(1, 0, 0))
+            for a, b in (((x, y-.03, z), (x, y-.147, z-.013)), ((x, y-.147, z-.013), (x, y-.163, z+.078))):
+                craft.member(m, a, b, .027, .026, FE, "bar", arris=.003, up=(1, 0, 0), col=1.48)
+            # A chased backplate under the load and a knob to retain the strap.
+            craft.turned(m,(x,y-.025,z),(0,-1,0),[(0,.048),(.011,.048),(.018,.035),
+                         (.023,.034),(.028,.016)],BRZ,"plate",9,1.73)
+            craft.turned(m,(x,y-.043,z),(0,-1,0),[(0,.038),(.006,.04),(.009,.031)],
+                         FE,"strap",7,2.05,cap=False)
+            craft.turned(m,(x,y-.163,z+.072),Z,[(0,.012),(.013,.031),(.033,.006)],
+                         BRZ,"plate",7,1.82)
     # Buckled loops double over the hook and hang clear of the goods below.
     for i in reins:
         x = np.linspace(-w/2+.2, w/2-.2, 6)[i]
@@ -215,6 +223,11 @@ def rack(w=1.9, h=1.9, reins=()):
         points = curve([path[-1], *path, *path[:2]], 4)
         craft.bent(m,points[4:-4],.061,.033,WOOD,"board0",arris=.006,
                    up=(0,1,0),col=(1.26,1.05,.82),seed=i)
+        # Studs driven through each corner. The rolled edges project
+        # through the frame, catching the light from above the aisle.
+        for z in (bottom+.12,bottom+.216):
+            craft.turned(m,(x+.036,-.072,z),(1,0,0),[(0,.017),(.018,.022),
+                         (.024,.020),(.09,.020),(.098,.021),(.113,.016)],FE,"strap",8,2.08)
         # A through tongue, two cheeks and a bright roller around the strap.
         for z in (bottom+.12,bottom+.216):
             craft.member(m,(x+.032,-.061,z),(x+.149,-.061,z),.032,.025,BRZ,"plate",arris=.004,col=1.3)
@@ -472,6 +485,25 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
                     craft.member(m,b-Z*.081,b+Z*.081,.035,.034,BRZ,"bar",arris=.005)
                 craft.member(m,belt-Z*.079+out*.035,belt+Z*.021+out*.042,.02,.022,BRZ,"bar",arris=0.)
                 craft.pin(m,belt-Z*.15,belt-Z*.15+out*.068,.014,BRZ,"plate",heads=(False,True))
+        # The scalloped skirt folds over the front rim between the two
+        # girths. Stitching follows the grain down to the pointed hem.
+        u,t = np.meshgrid(np.linspace(-1.,1.,21),np.linspace(0,1,13))
+        height = np.interp(u*.13+.5,U,G[:,0,2])
+        radius = np.interp(u*.13+.5,U,-G[:,0,1])
+        depth = .353+.118*np.cos(3*u)+.039*np.cos(11*u)
+        x = .294*u*(1-.125*t*t)
+        y = -radius-.057+.204*t*t+.021*np.sin(14*u+3*t)*t
+        z = height+.046-depth*t
+        edge = np.stack((x,y,z),2)
+        uv = np.stack((.125+.048*u,DYES.v("hide",.26+t*.40)),2)
+        m.grid(CLOTH,edge,uv,[.98,.68,.52],True,flip=True)
+        turn = edge[0]+[0,.101,-.009]
+        m.grid(CLOTH,np.stack([turn,edge[0]]),np.stack([uv[0]+[0,.014],uv[0]]),[.94,.68,.49],True,flip=True)
+        for path in (edge[-1],edge[0]):
+            tube(m,METAL,path,.012,5,1.31)
+        for k in (3,10,17):
+            p=edge[2,k]
+            craft.pin(m,p+[0,.066,0],p-[0,.012,0],.016,BRZ,"plate",heads=(False,True),sides=7)
         # Flutes radiate from the top edge of the end plate. The ribs
         # broaden where they meet the caps on the sawn shell.
         for i,side in ((0,-1),(-1,1)):
@@ -717,7 +749,11 @@ def vat(r=.72, h=.92, full=.8):
     # a single continuous sheet, with a different centre at each fill level.
     side = np.c_[np.cos(A), np.sin(A)]
     rim = (side[:-1,None]+np.arange(4)[None,:,None]/4*np.diff(side,axis=0)[:,None]).reshape(-1,2)
-    t = np.linspace(1.,.04,24)[:,None]
+    # Equal-area annuli avoid a dense patch of slivers in the centre.
+    # The smallest triangle joins the first and second rings.
+    inner_area = (r*.946)**2*math.sin(math.tau/n)/8*(math.sqrt(2)-1)
+    rings = min(24, max(2, int(inner_area/.00066)))
+    t = np.sqrt(np.arange(rings,0,-1)/rings)[:,None]
     xy = r*.946*t[...,None]*np.vstack([rim,rim[0]])
     x,y = xy.transpose(2,0,1)/r
     d = np.hypot(x-.31*np.sin(15*full),y+.24*np.cos(9*full))
