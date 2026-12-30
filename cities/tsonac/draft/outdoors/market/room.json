@@ -1,0 +1,565 @@
+{
+ "shell": "Tsonac outdoors, market",
+ "world": [
+  128456.9,
+  143807.8,
+  367.99
+ ],
+ "turn": 0,
+ "arrival": [
+  10.38,
+  -4.89,
+  0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "id": "from Bank Walk",
+   "position": [
+    11.18,
+    -4.89,
+    0.0,
+    1.5708
+   ],
+   "arrival": [
+    10.38,
+    -4.89,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "from Upper Market",
+   "position": [
+    6.93,
+    9.86,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    6.93,
+    9.06,
+    0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "from the pupils' pass",
+   "position": [
+    -11.32,
+    -8.14,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -10.52,
+    -8.14,
+    0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "from Thorn Gate",
+   "position": [
+    5.68,
+    -9.89,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    5.68,
+    -9.09,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Tsonac/FruitReturn.1",
+   "position": [
+    -3.199,
+    -12.64,
+    0.02,
+    -0.0
+   ],
+   "arrival": [
+    -3.199,
+    -11.34,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    3.201,
+    -10.054,
+    0.0
+   ],
+   "hi": [
+    11.43,
+    10.06,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -11.427,
+    -10.054,
+    0.0
+   ],
+   "hi": [
+    3.201,
+    -5.483,
+    3.0
+   ]
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -8.684,
+    -5.483,
+    0.0
+   ],
+   "hi": [
+    3.201,
+    -4.569,
+    3.0
+   ]
+  },
+  {
+   "zone": "LowerMarket",
+   "lo": [
+    -8.384,
+    -4.269,
+    0.0
+   ],
+   "hi": [
+    2.901,
+    -1.669,
+    2.8
+   ]
+  },
+  {
+   "zone": "LowerMarket E",
+   "lo": [
+    -4.179,
+    -4.269,
+    0.0
+   ],
+   "hi": [
+    2.901,
+    9.76,
+    2.8
+   ]
+  },
+  {
+   "zone": "LowerMarket N",
+   "lo": [
+    -8.384,
+    7.16,
+    0.0
+   ],
+   "hi": [
+    2.901,
+    9.76,
+    2.8
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -14.427,
+   -13.054,
+   0.0
+  ],
+  "hi": [
+   14.43,
+   13.06,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "stall-cloth",
+   "at": [
+    10.217,
+    -4.934,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  },
+  {
+   "use": "stall-tools",
+   "at": [
+    10.217,
+    -0.729,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  },
+  {
+   "use": "stall-cooked",
+   "at": [
+    10.217,
+    3.477,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  },
+  {
+   "use": "stall-baskets",
+   "at": [
+    -6.673,
+    -9.116,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  },
+  {
+   "use": "stall-pots",
+   "at": [
+    -1.919,
+    -9.116,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "counter-cloth",
+   "role": "top",
+   "position": [
+    9.417,
+    -4.934,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "counter-tools",
+   "role": "top",
+   "position": [
+    9.417,
+    -0.729,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "counter-cooked",
+   "role": "top",
+   "position": [
+    9.417,
+    3.477,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "counter-baskets",
+   "role": "top",
+   "position": [
+    -6.673,
+    -8.316,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "counter-pots",
+   "role": "top",
+   "position": [
+    -1.919,
+    -8.316,
+    0.0,
+    -0.0
+   ],
+   "extent": [
+    2.5,
+    0.6,
+    0.87
+   ],
+   "built": true
+  },
+  {
+   "id": "eat-table-spot",
+   "role": "spot",
+   "position": [
+    4.33,
+    8.56,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "pot-ledge-spot",
+   "role": "spot",
+   "position": [
+    -0.57,
+    -4.99,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.85,
+    0.6,
+    2.0
+   ]
+  },
+  {
+   "id": "cloth-rack-spot",
+   "role": "spot",
+   "position": [
+    3.83,
+    2.06,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.5,
+    0.95,
+    2.0
+   ]
+  },
+  {
+   "id": "general-table-spot",
+   "role": "spot",
+   "position": [
+    -5.57,
+    7.66,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.9,
+    0.8,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "FruitReturn 1",
+   "position": [
+    -1.834,
+    -12.34,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    0.93,
+    0.1,
+    2.6
+   ],
+   "belongs": "The fruit seller"
+  }
+ ],
+ "checks": {
+  "buyer cloth": [
+   8.317,
+   -4.934,
+   0.0
+  ],
+  "buyer tools": [
+   8.317,
+   -0.729,
+   0.0
+  ],
+  "buyer cooked": [
+   8.317,
+   3.477,
+   0.0
+  ],
+  "buyer baskets": [
+   -6.673,
+   -7.216,
+   0.0
+  ],
+  "buyer pots": [
+   -1.919,
+   -7.216,
+   0.0
+  ]
+ },
+ "lights": [
+  {
+   "kind": "lantern",
+   "at": [
+    -6.703,
+    -3.319,
+    2.577
+   ],
+   "radius": 7.3
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    9.217,
+    -5.984,
+    2.0
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [
+  "market"
+ ],
+ "views": {
+  "1": [
+   [
+    11.18,
+    -4.89,
+    1.65
+   ],
+   [
+    7.316,
+    2.746,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    6.93,
+    9.86,
+    1.65
+   ],
+   [
+    7.316,
+    2.746,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    -11.32,
+    -8.14,
+    1.65
+   ],
+   [
+    7.316,
+    2.746,
+    1.6
+   ],
+   24
+  ],
+  "4": [
+   [
+    5.68,
+    -9.89,
+    1.65
+   ],
+   [
+    7.316,
+    2.746,
+    1.6
+   ],
+   24
+  ],
+  "5": [
+   [
+    29.63,
+    20.86,
+    -2.007
+   ],
+   [
+    7.316,
+    2.746,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "food and wares from the Thorn road",
+  "by": "Saxhleel",
+  "holder": "the stall keepers",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "the cloth seller",
+   "at": "counter-cloth",
+   "side": "back",
+   "does": "selling",
+   "when": "day"
+  },
+  {
+   "who": "the tool seller",
+   "at": "counter-tools",
+   "side": "back",
+   "does": "selling",
+   "when": "day"
+  },
+  {
+   "who": "the cook",
+   "at": "cook",
+   "side": "front",
+   "does": "cooking",
+   "when": "midday"
+  },
+  {
+   "who": "the basket weaver",
+   "at": "counter-baskets",
+   "side": "back",
+   "does": "selling",
+   "when": "day"
+  },
+  {
+   "who": "the potter",
+   "at": "counter-pots",
+   "side": "back",
+   "does": "selling",
+   "when": "day"
+  }
+ ]
+}
