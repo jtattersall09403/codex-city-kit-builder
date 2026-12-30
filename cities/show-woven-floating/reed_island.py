@@ -220,7 +220,6 @@ def moot_room():
     for i, (x, y, a) in enumerate(((-1.9, 3.3, TAU/4), (1.9, 3.3, TAU/4))):
         r.add(F.hung_shelf(P, 1.5, .34, 1.15, 2, .46, i), (x*.94, y, 2.35), a, id=f"shelf{i+1}")
     r.add(F.strings(P, 9, 1.0, 1.9, 6), (0, 1.0, 3.50), .0)
-    r.add(F.net(P, 2.0, 1.4, 6, posts=False), (1.62, -4.5, 1.25), TAU/4-.12)
     r.add(F.creel(P, 1.0, .32, 9), (2.0, -5.35, 0))
     for i, (x, y, z) in enumerate(((0, -2.7, 3.72), (-1.1, 3.5, 3.45), (1.1, 3.5, 3.45))):
         r.lamp(F.lamp(P, "rope", 1.05, i), (x, y, z), i*.7, f"lamp{i+1}")
@@ -238,7 +237,7 @@ def moot_room():
     r.piece("jar1", "murk jar", {"against": "w", "in": "zone:A", "along": .93}, "store", "drinking water, with a lid against the smoke")
     r.piece("jar2", "deep basket", {"against": "e", "in": "zone:A", "along": .10}, "store", "shellfish for tonight")
     r.piece("bask", "wide basket", {"against": "e", "in": "zone:A", "along": .62}, "store", "shell counters: one from each family is a vote")
-    for i, (k, n, u) in enumerate((("w", "flat basket", .30), ("e", "net and snare rail", .30), ("w", "woven star", .56), ("e", "flat basket", .52), ("e", "rope coils on a rail", .82))):
+    for i, (k, n, u) in enumerate((("w", "flat basket", .30), ("e", "net and snare rail", .30), ("w", "woven star", .56), ("e", "rope coils on a rail", .82))):
         r.piece(f"wall{i+1}", n, {"hung": k, "in": "zone:A", "along": u, "height": 1.35}, "dressing", "each family hangs its own work where it sits")
     r.left = [dict(id="floor", at="zone:A", why="the moot stands and dances round the hearth, and swimmers come up through the well")]
     r.gives = [dict(kind="service", what="the raft-masters sell passage by channels that no officer watches", new=True), dict(kind="treasure", what="a bundle of poisoned darts on the hung shelf", new=True, at=["cords"])]

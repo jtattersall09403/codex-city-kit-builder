@@ -552,6 +552,9 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
                 craft.rope(m, [So(u, s)+Z*(.02 if i % 2 == 0 else -.03) for i, u in enumerate(np.linspace(0, 1, 2*path.bays+1))], .024, P.fibre, "rope", sides=4, col=.8, tail=False)
     if under and not slope:                                 # open at an end: the frame inside it, and what ties it
         Si, _ = path.skin(sec, -.16 if skin == "thatch" else -.07)
+        if skin == "thatch":
+            Sl, _ = path.skin(sec, -.11)
+            cover.skin(m, Sl, P.fibre, "reed", lambda u, t: -np.asarray(out(u, t), float), wide=.55, high=.45, col=lambda u, t: P.age(min(1, age+.2))*(.40+.16*math.sin(u*19)*math.sin(t*23)), seed=seed+7)
         for i in range(path.bays*2+1):
             rib(m, P, hoop(Si, min(max(i/(2*path.bays), .02), .98), 13), .070 if i % 2 == 0 else .045, "reed" if i % 2 == 0 else "pole", seed+60+i, min(1, age+.2), dim=.55)
         for s in (.18, .34, .50, .66, .82):
@@ -639,7 +642,8 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
     for i in range(path.bays):                              # a low wall of matting behind the frame, where backs lean
         for s in (0, 1):
             u0, u1 = i/path.bays, (i+1)/path.bays
-            f = (lambda u, t, u0=u0, u1=u1, s=s: Sf(u0+(u1-u0)*u, abs(s-.001-t*.155))-out(.5, abs(s-.05))*.01)
+            tall = .155 if not any(math.floor(q*path.bays) == i and (sd < 0) == (s == 0) for q, sd in windows) else .155*.52          # under a window it stops at the sill
+            f = (lambda u, t, u0=u0, u1=u1, s=s, tall=tall: Sf(u0+(u1-u0)*u, abs(s-.001-t*tall))-out(.5, abs(s-.05))*.01)
             cover.skin(m, f, P.fibre, "mat", lambda u, t, s=s: inn((u0+u1)/2, abs(s-.08)), wide=.6, high=.35, col=lambda u, t: P.age(age+.2)*(.36+.30*t+.08*((i+s) % 2)), seed=seed+i+9*s) if kind != "bone" and skin != "plank" else None
     ground(m, P, path, floor, seed, age, wells)
     for e, (u, look) in enumerate(((0., 1), (1., -1))):

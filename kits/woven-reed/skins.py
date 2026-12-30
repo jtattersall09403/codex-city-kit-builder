@@ -75,11 +75,16 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         W = np.array(W)
         o = np.asarray(out((us[i]+us[i+1])/2, ts[1]), float)
         m.grid(F.mat, W, np.array(UV), np.array(c), True, flip=bool(np.cross(W[1, 2]-W[1, 1], W[2, 1]-W[1, 1]) @ o < 0))
-        for _ in range(int(g.random() < .55)+int(g.random() < .30)):          # reed that has worked loose, and hangs by one end
-            j = int(g.integers(1, len(ts)-1))
-            p, w_ = W[j, 1]*.5+W[j, 2]*.5+o*.012, unit(W[j, 2]-W[j, 1])*g.uniform(.06, .12)
-            d = unit(W[j-1, 1]-W[j, 1])+unit(w_)*g.uniform(-.35, .35)
-            cover.fringe(m, p-w_, p+w_, unit(d if d[2] < 0 else -d), g.uniform(.22, .55), o, F, np.asarray(c[j][1])*g.uniform(.9, 1.9), g)
+        if g.random() < .5:                                 # a stalk or two that has sprung from the wall, still held at one end
+            for _ in range(int(g.integers(1, 3))):
+                j = int(g.integers(1, len(ts)-1))
+                p = W[j, 1]*g.uniform(.2, .8)+W[j, 2]*.4+o*.006
+                p = W[j, 1]+(W[j, 2]-W[j, 1])*g.uniform(.1, .9)+o*.008
+                d, x_ = unit(W[j-1, 1]-W[j, 1]), unit(W[j, 2]-W[j, 1])
+                e = p+(d+x_*g.uniform(-.28, .28))*g.uniform(.18, .46)+o*g.uniform(.01, .05)
+                s_ = x_*.006
+                for q in ([p-s_, p+s_, e], [e, p+s_, p-s_]):
+                    m.tris(F.mat, q, [(0, va), (.02, va), (.01, vb)], np.asarray(c[j][1])*g.uniform(.9, 1.5))
     return m
 
 

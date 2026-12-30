@@ -606,7 +606,7 @@ def cluster(P, seed=0, n=4, what=("jar", "basket", "sack", "jar", "low jar", "bu
         big = i < 2
         h, r = (g.uniform(.56, .74), g.uniform(.19, .23)) if big else (g.uniform(.40, .52), g.uniform(.165, .20))
         if "jar" in k:
-            q = wares.jar(P.goods, f"ware{(i+seed) % 2}", h*(.7 if "low" in k else 1), r*(1.15 if "low" in k else 1), lid=P.wood if g.random() < .6 else None, seed=seed+i)
+            q = wares.jar(P.goods, f"ware{(i+seed) % 2}", h*(.88 if "low" in k else 1), r*(1.15 if "low" in k else 1), lid=P.wood if g.random() < .6 else None, seed=seed+i)
             if big:
                 for z in (.62, .68):
                     craft.rope(q, [spin(a)*r*.92+Z*h*z for a in np.linspace(0, TAU, 13)], .010, P.fibre, sides=4, tail=False)

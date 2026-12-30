@@ -380,6 +380,10 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True):
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
         cover.fringe(m, a-t, a+t, d, g.uniform(.34, .72), o+Z*.4, P.fibre, P.age(g.uniform(.2, .8))*col*g.uniform(.7, 1.3), g)
+        if weed and g.random() < .42:                        # sedge that has rooted in the rot
+            for _ in range(2):
+                b = p+Z*(z+.02)-o*g.uniform(-.06, .16)+t*g.uniform(-1, 1)
+                cover.fringe(m, b-t*.8, b+t*.8, unit(-Z+o*g.uniform(-.5, .1)+t*g.uniform(-.8, .8))*-1, -1*-g.uniform(.22, .50), o, P.fibre, V(.20, .34, .10)*g.uniform(.6, 1.3), g)
         if weed and g.random() < .60:
             pts.append(p+o*.24+Z*g.uniform(.0, .16))
     if pts:

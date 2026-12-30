@@ -214,6 +214,20 @@ def false_bank(P, line):
         cover.skin(m, lambda u, t: S(u0+(u1-u0)*u, .02+.98*t)-np.asarray(out(u0, .02+.98*t))*.16*(1-t**6), P.fibre, "mat", lambda u, t: -np.asarray(out(u0+(u1-u0)*u, .02+.98*t)), wide=1., col=P.age(.5)*(.80 if i % 2 else .68), seed=i)
         foot = lambda u, t: S(u0+(u1-u0)*u, .02)-np.asarray(out(u0, .02))*.16-Z*1.3*(1-t)          # and on down into the bank it stands on
         cover.skin(m, foot, P.fibre, "mat", lambda u, t: -np.asarray(out(u0, .02))*[1, 1, 0], wide=1., col=P.age(.5)*.6, seed=i, both=True)
+    U_, Q_ = np.linspace(.004, .996, 33), np.linspace(0, 1, 7)          # earth thrown up inside against the wattle, so that whoever waits there stands dry
+    def heaped(u, q):
+        p, f, l, w, h = path.at(u)
+        a = S(u, .02)-np.asarray(out(u, .02))*.10
+        b = p-l*(w-1.9)
+        x, y = (a*(1-q)+b*q)[:2]
+        g_ = shore_at(x, y-.4)-.34
+        return np.array([x, y, max(g_-.10*q**3, .22*(1-q)**1.5+max(g_, -.16)*q+.05*math.sin(u*41)*math.sin(q*7)*(1-q))+(.02 if q < .9 else -.06)])
+    E_ = np.array([[heaped(u, q) for u in U_] for q in Q_])
+    k_ = np.cross(E_[1, 1]-E_[1, 0], E_[2, 0]-E_[1, 0])[2] < 0
+    m.grid(P.earth, E_, E_[..., :2]/2.2, np.array([[np.array((.20, .19, .17))*(1+.9*q)*(.85+.2*math.sin(u*57+q*5)) for u in U_] for q in Q_]), True, flip=bool(k_))
+    for i in range(16):
+        c_ = [heaped(u, q) for u in (i/16+.004, (i+1)/16-.004) for q in (0, .5, 1)]
+        m.hull(np.array([*c_, *[v-[0, 0, .5] for v in c_]]))
     for i in range(9):
         u = min(max(i/8, .01), .99)
         W.rib(m, P, [S(u, t)-np.asarray(out(u, t))*.24 for t in np.linspace(.02, 1, 9)], .075, "pole", i, .5)
@@ -364,7 +378,7 @@ def rib_hall():
     for i, (u, s, what) in enumerate(((.18, 1, ("coil", "bag", "teeth")), (.34, 1, ("net", "coil", "gourd")), (.60, 1, ("bag", "coil", "teeth")), (.84, 1, ("coil", "bark", "bag")), (.66, -1, ("teeth", "bag", "coil")), (.92, -1, ("net", "coil")))):
         p, f, l, w, h = path.at(u)
         m.add(L_.pegs(P, 1.25 if len(what) == 3 else .85, what, i), on(u, s, 1.72), math.atan2(l[1]*s, l[0]*s)-TAU/4)
-    for i, (u, s) in enumerate(((.50, 1), (.76, -1))):      # what they are proudest of, pegged to the wall
+    for i, (u, s) in enumerate(((.585, 1), (.75, -1))):      # what they are proudest of, pegged to the wall
         p, f, l, w, h = path.at(u)
         L_.pelt(m, P, lambda px, py, u=u, s=s, f=f: on(u+px/path.L, s, 1.62+py), 1.05, 1.35, ((.52, .30, .16), (.34, .28, .24))[i], 4+i, lambda px, py, l=l, s=s: -l*s+Z*-.1)
     for i, (u0, u1, s) in enumerate(((.08, .20, 1), (.22, .34, -1), (.44, .54, 1), (.56, .68, -1), (.80, .92, 1), (.38, .50, -1))):

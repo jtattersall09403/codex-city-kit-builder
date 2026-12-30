@@ -12,7 +12,7 @@ import woven as W
 from items import ITEMS
 from place import Room, Scene, islets, r3, spin
 from stock import THREE as P, mesh
-from lite import cover, craft, works
+from lite import cover, craft, wares, works
 
 TAU, DECK = math.tau, A.DECK
 Z = np.array([0, 0, 1.])
@@ -71,7 +71,7 @@ def build():
             continue
         t_ = T_.height(z_)
         o_ = T_.out(a_, t_)
-        TH.valve(grown, P, T_.at(a_, t_, .22), o_+[0, 0, g_s.uniform(-.1, .5)], np.array([g_s.uniform(-.5, .5), g_s.uniform(-.5, .5), -1.]), g_s.uniform(.10, .27), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
+        TH.valve(grown, P, T_.at(a_, t_, .15), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
     TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 30)], 60, 4, (.12, .34))
     TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
@@ -159,7 +159,7 @@ def build():
 
 def creels(P):
     m = mesh.Mesh()
-    for i, (x, y, z, l) in enumerate(((0, 0, 0, False), (.62, .10, 0, False), (.30, -.05, .98, True), (-.10, .72, 0, True))):
+    for i, (x, y, z, l) in enumerate(((0, 0, 0, False), (.72, .10, 0, False), (.32, .95, 0, True), (1.35, .70, 0, True))):
         m.add(F.creel(P, 1.0, .32, i, lie=l), (x, y, z), i*.4)
     return m
 
@@ -251,7 +251,7 @@ def broken(P):
     for i in range(46):
         a_, z_ = g.uniform(0, TAU), g.uniform(.15, 2.7)
         t_ = T.height(z_)
-        TH.valve(m, P, T.at(a_, t_, .20), T.out(a_, t_)+[0, 0, g.uniform(-.1, .5)], np.array([g.uniform(-.6, .6), g.uniform(-.6, .6), -1.]), g.uniform(.09, .30), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
+        TH.valve(m, P, T.at(a_, t_, .16), T.out(a_, t_), (T.at(a_, max(.0, t_-.03))-T.at(a_, t_))+W.spin(a_+TAU/4)*g.uniform(-.06, .06), g.uniform(.08, .17), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
     TH.moss_on(m, P, [T.at(q, .02, .26) for q in np.linspace(0, TAU, 30)], 70, 4, (.14, .40))
     TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 44, 8, (.10, .30))
     for i in range(10):
@@ -329,6 +329,9 @@ def tower_hall():
         r.stores(P, a, T.radius(z1)-.42, 9+i, 3, z1)
     for i, (q, d, t, w_, d_) in enumerate(((.9, 2.2, .4, 1.5, 1.0), (1.75, 1.5, 2.3, 1.2, .8), (4.4, 2.1, 1.4, 1.5, 1.0))):
         W.torn_mat(m, P, (d*math.cos(q), d*math.sin(q)), t, w_, d_, .020+.004*i, 33+i, (.7, .55, .62)[i])
+    for i, (q, n_) in enumerate(((.12, 6), (.50, 5))):       # sacks and baskets against the mud under the stair
+        r.stores(P, q, 3.45, 21+i*4, n_)
+    m.add(L_.rolls(P, 5, 1.5, .11, 6, "mat"), W.spin(.30)*2.75, .30-TAU/4)
     r.litter(P, 260, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.6*math.sqrt(g.uniform(.08, 1))), 6, .5)
     for i, q in enumerate((1.62, 2.38, 3.14)):
         r.add(F.bench(P, 1.7, .46, .40, 4+i, .9), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
@@ -415,17 +418,19 @@ def shell_room():
     r = Room("ShellRoom", "A jeweller's dome", m, (2.3, 2.3), 3.8, "the eldest jeweller", "shop", "a jeweller cuts pearl on a dry ledge round open water, over her own clams", "tower-and-shell")
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
-    L_.pearled(m, P, T, 1.00, 1.26, 5, n=100)
-    for i, (a, k) in enumerate(((.6, 2), (1.3, 2), (2.7, 2))):
+    L_.pearled(m, P, T, 1.00, 1.26, 5, n=48)
+    for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
     m.add(L_.shell_heap(P, .46, .20, 13, 3), W.spin(3.18)*(R-.55))
-    m.add(L_.shell_heap(P, .30, .13, 7, 5), W.spin(.28)*(R-.40))
+    m.add(L_.shell_heap(P, .30, .13, 5, 5), W.spin(.28)*(R-.40))
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
     r.stores(P, 3.62, 2.62, 2, 3)
-    r.stores(P, -.30, 2.64, 5, 4)
+    m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
+    for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
+        m.add(wares.basket(k_, P.fibre, P.goods, r=.24, h=.24, ears=False, seed=i), W.spin(a_)*(R-.46), i*2., tint=.45)
     r.litter(P, 40, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3.6, 1., "the lagoon's own light, thrown up on the wall")

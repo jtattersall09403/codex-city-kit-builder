@@ -109,7 +109,7 @@ def build():
         sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
     sc.lamp("LampPost", lamps[1], t+[1.5, 3.2, RAFT], 1.0, "lamp-post", what="a gourd lamp on a post")
     # from tower to tower: washing and bells; what lies about on the rafts
-    for i, (a, b, k) in enumerate(((t+[1.6, 1.6, 5.4], v+[-.9, .4, 5.2], "bell"), (c+[-3.2, -2.6, 3.6], t+[-1.2, 1.9, 5.0], "cloth"))):
+    for i, (a, b, k) in enumerate(((t+[1.6, 1.6, 5.4], v+[-.9, .4, 5.2], "bell"), (c+[-3.2, -2.6, 3.6], t+[-1.2, 1.9, 5.0], "cloth"), (t+[1.7, -1.2, 5.3], u+[-.8, .9, 6.4], "bell"))):
         sc.put(f"HighLine{i}", L_.line(mesh_(), P, a, b, k, 3+i, drop=.55, on=1.3), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
     for i, (p, a) in enumerate(((t+[-3.0, -1.6, RAFT], .4), (t+[-2.5, -2.4, RAFT], 1.7), (c+[4.4, 1.6, RAFT], .9), (c+[-4.6, 1.2, RAFT], 2.2))):
         sc.put("BookCrate", crate(P) if i == 0 else None, p, a, "salvaged books in a crate, a hide tied over them")
@@ -184,7 +184,7 @@ def tower(P, r, h, pattern, seed, lean):
     S, out = T.surface(gap, TAU-gap, 0, 1)
     W.lay(m, S, out, P, "painted", .15, seed, bays=5, planes=pattern)
     from lite import cover
-    cover.skin(m, S, P.fibre, "reed", lambda u, t: -out(u, t), wide=.5, high=1., along="t", col=P.age(.3)*.7, off=.03)
+    cover.skin(m, S, P.fibre, "reed", lambda u, t: -out(u, t), wide=.5, high=1., along="t", col=P.age(.3)*.5, off=.03, both=True)
     for i in range(6):
         a = gap+(TAU-2*gap)*i/5
         W.rib(m, P, [T.at(a, t, .045) for t in np.linspace(0, .84, 9)], .062, None, seed+i)
@@ -349,13 +349,16 @@ def rider_room():
         r.add(F.berth(P, 1.95, .84, .36, i), spin(q) @ np.array([3.45, 0, 0]), q-TAU/4, id=f"bed{i+1}")
     r.add(F.bench(P, 1.7, .46, .40, 4), spin(-.62) @ np.array([3.3, 0, 0]), -.62-TAU/4, id="bench1")
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
+    r.stores(P, .30, 3.30, 8, 5)
     r.stores(P, 3.20, 3.70, 2, 5)
+    m.add(L_.rolls(P, 5, 1.5, .11, 9), spin(-.10) @ np.array([2.75, 0, 0]), -.10-TAU/4+.2)
     r.stores(P, -.34, 3.72, 5, 4)
     r.add(L_.trestle(P, 2.7, .62, 34), spin(2.02) @ np.array([2.95, 0, 0]), 2.02-TAU/4+.12)
     r.reserves.append(dict(role="top", id="paint-table", position=r3([*(spin(2.02) @ np.array([2.95, 0, 0])+spin(2.02-TAU/4) @ np.array([-.85, .05, 0]))[:2], .74, 2.02-TAU/4+.12]), extent=[.7, .5, .7], built=True, top=0.))
     for i, k in enumerate(("red", "teal")):
         r.bed(f"bed{i+1}", P, k, 1.95, .84, .36, 8+i, long=.55)
-    for i, (a, z) in enumerate(((.52, 2.05), (.66, 2.42), (.80, 2.02), (.94, 2.45), (1.08, 2.08), (1.22, 2.44))):      # the faces they carve, where the stair passes them
+    for i, a in enumerate((.62, .78, .94, 1.10, 1.26, 1.42)):          # the faces they carve, over the heads of whoever climbs
+        z = 3.3*(a-.10)/2.15+2.35+.42*(i % 2)
         t = T.height(z)
         o_ = -T.out(a, t)
         TH.hang(m, f"Face{i}", T.at(a, t, -.30), W.facing(math.atan2(o_[1], o_[0])))
