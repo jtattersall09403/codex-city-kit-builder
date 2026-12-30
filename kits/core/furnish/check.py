@@ -267,7 +267,7 @@ def loose(record, furnish):
         got = LOOSE & set(re.findall(r'[a-z]+', f"{r['id']} {r.get('made')}".lower().split(', tried')[0])) if r.get('made') and not r.get('fixed') else ()
         if got:
             out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
-    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
+    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh') and not q.get('item')}):          # a row with `item` is one of the kit's own things to take (items.json), placed by itself
         got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
         if got and not k.startswith(LAMPS) and k not in (furnish.get('fixed') or {}):
             out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
@@ -461,7 +461,8 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
                 say(i, f"with it there the way is too narrow to {', '.join(freed)}")
         if not found:
             say('room', f"furniture leaves no way 1.0 m wide to {', '.join(lost)}")
-    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for d in doors]
+    over = {i for i, d in enumerate(record.get('doors') or []) if d.get('kind') == 'trap' and d['position'][2] - d['arrival'][2] > TALL}      # a hatch overhead swings over nobody's bed
+    leaves = [(Point(d['at'][:2]).buffer(LEAF), d['at'][2]) for i, d in enumerate(doors) if i not in over]
     for i, t in L.items():
         k, o = t.t.piece, t.t
         works = 'use' in k and not any(q.t.piece['kind'] == 'seat' and (q.t.row.get('put') or {}).get('at') == i for q in L.values())      # else people sit at it

@@ -40,7 +40,7 @@ class Inside(Stage):
         for i, kind, o, a, b in check.shapes(room):
             o = np.asarray(o, float); o = o[:-1] if np.allclose(o[0], o[-1]) else o; o = o if np.sum(o[:, 0]*np.roll(o[:, 1], -1)-np.roll(o[:, 0], -1)*o[:, 1]) > 0 else o[::-1]; lo, hi = np.column_stack((o, np.full(len(o), a))), np.column_stack((o, np.full(len(o), b)))
             m.poly('_block', hi); [m.quad('_block', lo[k], lo[(k+1) % len(o)], hi[(k+1) % len(o)], hi[k]) for k in range(len(o))]
-        if m.count: self.skins['_block'] = (1., (.34, .25, .17), 20, .1); self.piece('_furniture', m.merged()); self.place('_furniture')
+        if m.count: self.skins.setdefault('_block', (1., (.34, .25, .17), 20, .1)); self.piece('_furniture', m.merged()); self.place('_furniture')
 
     def shoot(self, *a, **k):
         if not getattr(self, 'furnished', None): _rule().before_picture()
