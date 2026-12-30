@@ -48,3 +48,13 @@ The owner, today: "Keep getting the skills and reusable codebase stuff updated t
 ## Push after every round
 
 Nothing of yours has been pushed for about an hour. Commit and push what stands now, faults and all, then after each round of cures: a session that ends takes unpushed work with it. Merge main in the same step (the joined shared code, and new: `lite/sculpt.py`, `lite/winding.py`), and build only the scenes a cure touches.
+
+## No more generating: your existing studies are the bar (the owner, 30 Dec, evening)
+
+His words: "Looks like we're out of Fal credit so no more generating for this session, agents should just use their various existing studies for their quality bars (95% of it)".
+
+- Make no more pictures, sculpts or anything else by Fal or any other generator, and do not retry a call that failed for credit. This replaces every earlier order here to make a study.
+- The bar stays 95 per cent of the overall quality and detail of the studies you already have, read whole and then square by square with `tools/closeup.py`.
+- A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
+- Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
+- Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
