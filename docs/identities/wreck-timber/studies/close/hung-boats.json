@@ -6,12 +6,12 @@
   "hung-boats-2.jpg"
  ],
  "renders_sha": [
-  "3c6a58e2f4025573885e104ee0838cd469edceb9d311995b618b8c453d0f76d1",
-  "27c38846e631bf98d023a3a1057f7d610c37a471f7d789758b8c956c351cb9b9"
+  "144f8baf952ed3e46e04eeff10f7bec99a4a8c97e0788facba3ca142b30b3015",
+  "2fb5a88e1da8e0c79035c9f2107f4215199a681ccc16e5d8a39d110b38e07cd2"
  ],
  "whole": {
-  "says": "composition and jetty, skiff, rocks hold up; study richer in hull strakes and colour, camp goods, nets and clutter; ours hull dark and flat, camp bare, ground flat",
-  "score": 70
+  "says": "hulls, gallows, rock piers, skiff, jetty all built and near; study richer in hull plank relief and weathered paint, goods around the openings, rope fittings, hung nets and lanterns; ours darker smeared hulls, thinner yard, flat back cloth",
+  "score": 76
  },
  "squares": [
   {
@@ -19,8 +19,8 @@
    "shows": "free-standing tree with hanging moss against dusk sky",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "not counted: free-standing tree and far foliage",
+   "there": "nothing",
+   "says": "free-standing tree and sky: not counted",
    "score": null
   },
   {
@@ -33,9 +33,9 @@
     4.0
    ],
    "render": 1,
-   "there": "hull top under a beam, two ropes, a flat patch",
-   "says": "study richer: clear strakes, rim, lashed patch; ours dark smeared planking, ropes stiff tubes, lashings ribbed cylinders, patch a flat quad",
-   "score": 58
+   "there": "hull top, beam, rope lashings, square patch",
+   "says": "study's top edge and patch read as laid planks; ours flat smeared hull, plain square patch, faceted collars",
+   "score": 70
   },
   {
    "square": "A3",
@@ -48,16 +48,16 @@
    ],
    "render": 1,
    "there": "hull end, beam on rock, ropes, patch",
-   "says": "study shows only a sliver; ours strakes faint, hull end thin and jagged, ribbed-cylinder lashings, rope as bent pipe",
-   "score": 60
+   "says": "only a sliver of hull in study; ours faceted rope bands, stiff angular ropes, flat patch",
+   "score": 70
   },
   {
    "square": "A4",
    "shows": "tree canopy and sky only",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "not counted: tree and sky",
+   "there": "nothing",
+   "says": "tree canopy and sky: not counted",
    "score": null
   },
   {
@@ -70,9 +70,9 @@
     6.6
    ],
    "render": 1,
-   "there": "hung boat on gallows, striped cloth, rocks, ropes",
-   "says": "study richer: lantern, barrel, fish traps and nets, stores behind, stronger strakes; ours empty under the boat",
-   "score": 68
+   "there": "second hung hull on gallows, striped cloth, rocks, trap",
+   "says": "hull, gallows and rocks near; study has hung lantern, plank patches, barrel and netted trap, deeper dressing under the hull",
+   "score": 74
   },
   {
    "square": "B2",
@@ -84,9 +84,9 @@
     6.6
    ],
    "render": 1,
-   "there": "main hull, striped curtain, rack, table, jars",
-   "says": "study far richer: strong coloured strakes with patches, rope through block, fish on rack, crates, sacks, barrels; ours flat dark hull, small sparse goods, floating dark squares on curtain",
-   "score": 58
+   "there": "main hull, ropes, patches, striped curtain, rack, table, jars",
+   "says": "study far richer: proud weathered planks, plank patch, rope and block, crowded sacks and crates; ours dark smeared hull, thin ropes, flat patches, sparse floor, plain back cloth",
+   "score": 63
   },
   {
    "square": "B3",
@@ -98,9 +98,9 @@
     6.8
    ],
    "render": 1,
-   "there": "hull end, fire, rock, lantern, posts, small pots",
-   "says": "study richer: nets on posts, stools and crates, coiled rope, rope knot, drape; ours bare ground round fire",
-   "score": 68
+   "there": "hull end, fire, rock pier, lantern post, rope rail",
+   "says": "lantern and rail a par; study has knotted rope on hull, nets draped on rock and rail, rope coil, stacked crates and stools by the cloth",
+   "score": 70
   },
   {
    "square": "B4",
@@ -112,9 +112,9 @@
     7.6
    ],
    "render": 1,
-   "there": "rope rail on lashed posts, deck",
-   "says": "the built rail matches in rope and lashing; mangroves and water not counted",
-   "score": 92
+   "there": "post with lashing, two rope rails, driftwood",
+   "says": "rails equal; no lantern posts behind; water and mangroves not counted",
+   "score": 88
   },
   {
    "square": "C1",
@@ -126,8 +126,8 @@
     8.2
    ],
    "render": 1,
-   "there": "iron anchor with wood stock, trap, grass",
-   "says": "anchor as well made; flat-faced slightly, arm end plain",
+   "there": "anchor, trap frame, bale, grass tufts",
+   "says": "anchor equal; study's dark weed wrack and rippled sand richer than our smooth ground",
    "score": 85
   },
   {
@@ -141,8 +141,8 @@
    ],
    "render": 1,
    "there": "planked skiff with ribs and thwarts",
-   "says": "ours as rich or richer",
-   "score": 100
+   "says": "equal or richer: plank wear and ribs",
+   "score": 96
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     8.6
    ],
    "render": 1,
-   "there": "plank jetty, posts, braces, rope rail",
-   "says": "ours as rich: braces, lashings, planks",
-   "score": 98
+   "there": "jetty with posts, braces, rope rail, wrack",
+   "says": "jetty equal; no rope coil, ground smoother",
+   "score": 93
   },
   {
    "square": "C4",
@@ -169,9 +169,9 @@
    ],
    "render": 1,
    "there": "jetty deck, posts, braces, rail",
-   "says": "ours as rich",
-   "score": 98
+   "says": "equal in planks and joints; water not counted",
+   "score": 95
   }
  ],
- "whole_sha": "898cd358828262155fbf61a641b6fe5f75e671842a438355b97db382c4b87a75"
+ "whole_sha": "5f7b400967d5312d42f8cbdfc645aff355020608faf0e33d64b61f74e5127220"
 }

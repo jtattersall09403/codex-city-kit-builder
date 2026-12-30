@@ -796,7 +796,7 @@
   "sig": "STAT",
   "obnd": [
    -168,
-   108,
+   99,
    21,
    -77,
    157,
@@ -808,7 +808,7 @@
   "sig": "STAT",
   "obnd": [
    70,
-   106,
+   97,
    21,
    182,
    158,
@@ -823,7 +823,7 @@
    -160,
    21,
    119,
-   -114,
+   -106,
    166
   ]
  },
@@ -1264,7 +1264,7 @@
   "sig": "STAT",
   "obnd": [
    249,
-   250,
+   242,
    91,
    423,
    312,
@@ -1468,7 +1468,7 @@
   "sig": "STAT",
   "obnd": [
    -759,
-   238,
+   230,
    309,
    -585,
    290,
@@ -1504,7 +1504,7 @@
   "sig": "STAT",
   "obnd": [
    -759,
-   208,
+   200,
    91,
    -585,
    290,
@@ -1516,7 +1516,7 @@
   "sig": "STAT",
   "obnd": [
    -1011,
-   163,
+   155,
    91,
    -837,
    260,
@@ -1531,7 +1531,7 @@
    -260,
    91,
    -837,
-   -163,
+   -155,
    219
   ]
  },
@@ -2323,8 +2323,8 @@
    -225,
    38,
    171,
-   -170,
-   180
+   -161,
+   182
   ]
  },
  "ARGWtHulkRack": {
@@ -2723,6 +2723,90 @@
    438
   ]
  },
+ "ARGWtTackle0": {
+  "model": "Argonia\\WreckTimber\\ARGWtTackle0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -6,
+   -87,
+   12,
+   6,
+   18
+  ]
+ },
+ "ARGWtTackle1": {
+  "model": "Argonia\\WreckTimber\\ARGWtTackle1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -6,
+   -107,
+   12,
+   6,
+   18
+  ]
+ },
+ "ARGWtHangCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtHangCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -15,
+   -59,
+   15,
+   3,
+   3
+  ]
+ },
+ "ARGWtStorePoleRack": {
+  "model": "Argonia\\WreckTimber\\ARGWtStorePoleRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -22,
+   0,
+   45,
+   -1,
+   159
+  ]
+ },
+ "ARGWtStoreAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -42,
+   -21,
+   112,
+   42,
+   53
+  ]
+ },
+ "ARGWtStoreCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -38,
+   -1,
+   35,
+   83,
+   23
+  ]
+ },
+ "ARGWtStoreBlocks": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreBlocks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -23,
+   0,
+   35,
+   23,
+   33
+  ]
+ },
  "ARGWtStoreWheel": {
   "model": "Argonia\\WreckTimber\\ARGWtStoreWheel.nif",
   "sig": "STAT",
@@ -2752,11 +2836,11 @@
   "sig": "STAT",
   "obnd": [
    165,
-   254,
+   242,
    91,
    325,
    314,
-   238
+   241
   ]
  },
  "ARGWtStoreShelf1": {
@@ -2764,11 +2848,11 @@
   "sig": "STAT",
   "obnd": [
    -157,
-   260,
+   248,
    91,
    3,
    316,
-   238
+   241
   ]
  },
  "ARGWtStoreShelf2": {
@@ -2779,8 +2863,8 @@
    -314,
    91,
    325,
-   -254,
-   238
+   -242,
+   241
   ]
  },
  "ARGWtStoreRack": {
@@ -2920,11 +3004,11 @@
   "sig": "STAT",
   "obnd": [
    -255,
-   183,
+   172,
    52,
    -165,
    221,
-   175
+   176
   ]
  },
  "ARGWtSternDress": {
@@ -2983,8 +3067,8 @@
    -194,
    103,
    -417,
-   -155,
-   175
+   -144,
+   177
   ]
  },
  "ARGWtSternNet": {

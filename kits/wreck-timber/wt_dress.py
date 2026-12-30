@@ -263,7 +263,7 @@ def growth(m, at, seed=0, n=40, big=.16):
 def hangcoil(m, p, n, P, r=.26, seed=0):
     """A coil of line hung over a pin on her side at p, n out of the planks."""
     g = np.random.default_rng(seed); p, n = np.asarray(p, float), craft.unit(np.asarray(n, float)); u = craft.unit(np.cross(Z, n)); craft.turned(m, p-n*.03, n, [(0, .028), (.16, .022), (.17, .032), (.20, .026)], P.trim, 'beam1', 7)
-    for k in range(5): e = 1+.09*g.normal(); A = np.linspace(0, math.tau, 13); craft.rope(m, [p+n*(.05+.024*k)+u*r*.62*e*math.sin(a)+Z*(-r*1.35*e*(1-math.cos(a))+.02) for a in A], .017, P.fibre, sides=5, tail=False)
+    for k in range(8): e = 1+.09*g.normal(); A = np.linspace(0, math.tau, 17); craft.rope(m, [p+n*(.035+.017*k)+u*r*.62*e*math.sin(a)+Z*(-r*1.35*e*(1-math.cos(a))+.02) for a in A], .017, P.fibre, sides=5, tail=False)
     craft.turns(m, p+n*.10-Z*r*.6, Z, .17, .12, 4, .015, P.fibre)
 
 

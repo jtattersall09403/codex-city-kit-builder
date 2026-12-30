@@ -55,8 +55,8 @@ def stove(P, pipe=2.6, s=1.):
     for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)): craft.member(b, (x*X, c[1]+y*Y, t), (x*X, c[1]+y*Y, t+.11), .02, .02, I, 'worn', arris=.003)
     R = [(-X, c[1]-Y, t+.10), (X, c[1]-Y, t+.10), (X, c[1]+Y, t+.10), (-X, c[1]+Y, t+.10)]
     for p, q in zip(R, R[1:]+R[:1]): craft.member(b, p, q, .016, .02, I, 'worn', arris=.003)
-    craft.turned(b, (X*.45, c[1]+Y*.25, t), Z, [(0, .11), (.05, .10), (pipe*.45, .085), (pipe*.45+.01, .10), (pipe*.45+.05, .10), (pipe*.45+.06, .085), (pipe-t, .085)], I, 'plate', 9, cap=False)
-    b.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array([.62, .50, .44]) if len(P_) else 1.) if False else [rows.__setitem__(i, (V, U, C*np.array([.50, .43, .39]), N_)) for k_, rows in b.parts.items() if k_ == I.mat for i, (V, U, C, N_) in enumerate(rows)]          # fired and rusted
+    craft.turned(b, (X*.45, c[1]+Y*.25, t), Z, [(0, .11), (.05, .10), *[q_ for f_ in (.24, .47, .70) for q_ in ((pipe*f_, .085), (pipe*f_+.008, .100), (pipe*f_+.045, .100), (pipe*f_+.053, .085))], (pipe-t, .085)], I, 'plate', 9, cap=False)
+    b.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array([.62, .50, .44]) if len(P_) else 1.) if False else [rows.__setitem__(i, (V, U, C*np.array([.36, .32, .30]), N_)) for k_, rows in b.parts.items() if k_ == I.mat for i, (V, U, C, N_) in enumerate(rows)]          # fired and rusted
     m.add(b); m.solid(c, (w, d, h+.1)); m.solid((0, -.35*s, .03), (1.24*s, .9*s, .06)); return m
 
 
@@ -173,6 +173,44 @@ def ship_wheel(P, r=.62):
     for q, w in ((r, .040), (r*.86, .022)): craft.rope(m, [(q*math.cos(a), -.10, q*math.sin(a)) for a in A], w, P.trim, 'beam1', 6, tail=False)
     for a in np.arange(8)*math.pi/4: d = arr(math.cos(a), 0, math.sin(a)); craft.member(m, d*.05-arr(0, .10, 0), d*r-arr(0, .10, 0), .040, .040, P.trim, 'beam1', arris=.006, up=(0, 1, 0)); craft.turned(m, d*r-arr(0, .10, 0), d, [(0, .022), (.05, .018), (.10, .028), (.17, .030), (.20, .012)], P.trim, 'beam1', 7)
     craft.turned(m, (0, 0, 0), (0, -1, 0), [(0, .10), (.05, .12), (.13, .12), (.15, .06), (.17, .02)], BR, 'worn', 12); return m
+
+
+def tackle(P, drop=.6, seed=0):
+    """A ship's block hung from a beam at z = 0: wooden cheeks, an iron strop, the sheave between them, its fall coiled up and a hook under it."""
+    m = Mesh(); g = np.random.default_rng(seed); craft.turns(m, (0, 0, .08), (0, 1, 0), .30, .30, 3, .016, P.fibre); craft.rope(m, [(0, 0, -.05), (.01, 0, -drop*.5), (0, 0, -drop)], .016, P.fibre, sides=6, tail=False); c = arr(0, 0, -drop-.17); s = g.uniform(.85, 1.15)
+    for e in (-1, 1): craft.turned(m, c+arr(0, e*.022*s, 0), (0, e, 0), [(0, .115*s), (.022*s, .118*s), (.036*s, .100*s), (.042*s, .05*s)], P.trim, 'end', 12, col=1.15)
+    craft.turned(m, c-arr(0, .024*s, 0), (0, 1, 0), [(0, .085*s), (.018*s, .066*s), (.030*s, .066*s), (.048*s, .085*s)], BR, 'worn', 12); craft.turned(m, c-arr(0, .075*s, 0), (0, 1, 0), [(0, .010), (.006, .022), (.144*s, .022), (.150*s, .010)], FE, 'worn', 8)
+    A = np.linspace(-.35, math.pi+.35, 13); [craft.bent(m, [c+arr(.128*s*math.cos(a), e*.056*s, .150*s*math.sin(a)-.02) for a in A], .030, .010, FE, 'strap', up=(0, 1, 0), arris=.002) for e in (-1, 1)]
+    h = c-Z*.13*s; craft.bent(m, [h, h-Z*.06, h+arr(.035, 0, -.10), h+arr(.030, 0, -.15), h+arr(-.015, 0, -.165), h+arr(-.040, 0, -.125)], .020, .018, FE, 'bar', up=(0, 1, 0), arris=.004, taper=.6); q = c+arr(.075*s, 0, 0)
+    craft.rope(m, [c+arr(.070*s, 0, .02), q-Z*.18, q-Z*.36+arr(.01, .01, 0)], .012, P.fibre, sides=5, tail=False); [craft.rope(m, [q-Z*.36+arr(.055*math.sin(a)*(1+.1*k), .018*k-.02, -.09*(1-math.cos(a))) for a in np.linspace(0, math.tau, 10)], .011, P.fibre, sides=5, tail=False) for k in range(3)]
+    return m
+
+
+def polerack(P, n=7, w=1.15):
+    """Boat hooks, harpoons and oars stood in a floor rack: two pierced rails on posts. Its back at y = 0. Gear as long as a man is never carried in a bag."""
+    m = Mesh(); g = np.random.default_rng(3)
+    for s in (-1, 1): timber(m, (s*w/2, -.16, 0), (s*w/2, -.16, 1.18), .08, .08, P.trim, seed=2); craft.turned(m, (s*w/2, -.16, 1.18), Z, [(0, .045), (.02, .055), (.05, .04), (.07, .015)], P.trim, 'edge', 8)
+    for z in (.12, 1.08): plank(m, (-w/2, -.16, z), (w/2, -.16, z), .24, .05, P.trim, seed=int(z*5)); [craft.member(m, (s*w/2-.03, -.03-.26*k, z+.03), (s*w/2+.03, -.03-.26*k, z+.03), .02, .012, P.metal, 'strap', arris=0) for s in (-1, 1) for k in (0, 1)]
+    for i in range(n):
+        x = -w/2+.11+(w-.22)*i/(n-1); y = -.16+.05*(-1)**i; l = g.uniform(1.75, 2.15); q = g.uniform(-.05, .05); b = arr(x+q, y*.6, l); works.pole(m, (x, y, .08), b, .019, SALTW if i % 2 else P.trim, seed=i, sides=7, taper=.9)
+        if i % 3 == 0: craft.member(m, b-Z*.02, b+Z*.13, .030, .016, P.metal, 'bar', arris=.004, taper=.3); craft.bent(m, [b+Z*.02, b+arr(.05, 0, .05), b+arr(.09, 0, .02), b+arr(.095, 0, -.03)], .016, .014, P.metal, 'bar', up=(0, 1, 0), arris=.003, taper=.5); craft.turned(m, b-Z*.10, Z, [(0, .022), (.01, .027), (.11, .024)], P.metal, 'worn', 7)
+        elif i % 3 == 1: craft.member(m, b-Z*.05, b+Z*.20, .055, .012, P.metal, 'bar', arris=.004, taper=.15, up=(0, 1, 0)); [craft.member(m, b+arr(e*.012, 0, .05), b+arr(e*.055, 0, -.02), .014, .010, P.metal, 'bar', arris=0, taper=.4) for e in (-1, 1)]; craft.turns(m, b-Z*.10, Z, .044, .044, 5, .007, P.fibre)
+        else: craft.member(m, b-Z*.45, b+Z*.12, .145, .022, SALTW, f'board{i % 4}', arris=.006, up=(0, 1, 0), taper=.82, col=1.05); craft.turns(m, b-Z*.52, Z, .05, .05, 4, .007, P.fibre)
+    m.solid((0, -.16, .9), (w, .30, 1.8)); return m
+
+
+def blockbin(P, l=.95, w=.62, h=.42):
+    """An open bin of blocks, deadeyes and shackles, each as heavy as a head: her rigging sorted for sale."""
+    m = Mesh(); g = np.random.default_rng(6)
+    for s in (-1, 1):
+        for k in range(2): plank(m, (-l/2, s*w/2, (k+.5)*h/2), (l/2, s*w/2, (k+.5)*h/2), .03, h/2-.008, P.hull, seed=k+s+2); plank(m, (s*l/2, -w/2, (k+.5)*h/2), (s*l/2, w/2, (k+.5)*h/2), .03, h/2-.008, P.hull, seed=k+s+4)
+        for e in (-1, 1): timber(m, (s*(l/2-.03), e*(w/2-.03), 0), (s*(l/2-.03), e*(w/2-.03), h+.03), .06, .06, P.trim, seed=1, arris=.006); craft.member(m, (s*(l/2+.018), e*(w/2-.12), .06), (s*(l/2+.018), e*(w/2-.12), h-.02), .04, .008, P.metal, 'strap', arris=.002, up=(1, 0, 0))
+    plank(m, (-l/2, 0, h*.52), (l/2, 0, h*.52), w-.05, .02, P.hull, seed=3, col=.3)
+    for i in range(17):
+        x, y = g.uniform(-l/2+.13, l/2-.13), g.uniform(-w/2+.13, w/2-.13); c = arr(x, y, h*.56+.10*g.random()+.05); u = craft.unit(g.normal(0, 1, 3)); r = g.uniform(.06, .095)
+        if i % 4: craft.turned(m, c-u*r*.45, u, [(0, r*.55), (r*.15, r*.95), (r*.36, r), (r*.45, r*.84), (r*.54, r), (r*.75, r*.95), (r*.9, r*.55)], P.trim if i % 3 else SALTW, 'end', 11, col=1.1); craft.turned(m, c-u*r*.52, u, [(0, .012), (.005, r*.26), (r*1.02, r*.26), (r*1.04, .010)], FE, 'worn', 7)
+        else: v = craft.unit(np.cross(u, Z)); craft.rope(m, [c+(u*math.cos(a)+v*math.sin(a))*r*.9 for a in np.linspace(.5, math.tau-.5, 9)], .015, P.metal, 'bar', 6, tail=False)
+    m.solid((0, 0, h/2), (l, w, h)); return m
 
 
 def ceiling_table(P, l=1.5, w=.8, h=.62):

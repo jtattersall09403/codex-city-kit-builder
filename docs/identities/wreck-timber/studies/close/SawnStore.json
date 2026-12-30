@@ -5,11 +5,11 @@
   "sawn-street-6.jpg"
  ],
  "renders_sha": [
-  "45dcd32c3fb5930002e16f4fc7cb5dec5744e308284ed00534e772cc4a59093b"
+  "6064354739019e796e8f1bee8e56d9cb40c3de16cef6cbbcc54b9dd6a7391727"
  ],
  "whole": {
-  "says": "Loft, mast and counter stand close; the shop is thin: empty shelves and floor goods that are closed boxes and baskets, white lamp panes",
-  "score": 67
+  "says": "Study far fuller and warmer: coils, spears, axes, oars, blocks, anchors, stocked shelves. Ours has the loft, mast, ladder, counter and name boards well placed, but speckled grain, empty shelves and a floor of repeated baskets and pale crates.",
+  "score": 62
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "boarded loft wall, posts, edge beam, coil and nets",
-   "says": "as full as the study or more; beam texture shows a tiled block pattern",
-   "score": 92
+   "there": "boarded loft wall, rope coil, net, loft edge beam with strap",
+   "says": "Ours: grain noisy, beam has blocky repeat, strap a flat grey tab, no turned post.",
+   "score": 70
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rail posts, chest, floats, lantern, baskets, planks",
-   "says": "close; posts are plain rough sticks against turned balusters, chest is a grey lump with stretched skin",
-   "score": 82
+   "there": "loft rail, floats, chest, lantern, baskets, plank ceiling",
+   "says": "Study: turned balusters, sail roll. Ours: balusters are rough plain sticks, grain streaks, dome chest smeared.",
+   "score": 63
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "mast with rope wrap, rail, net, curtain",
-   "says": "mast and wrap as good; net is a flat grid with no floats, balusters plain",
-   "score": 80
+   "there": "mast with rope wrap, loft rail, net, curtain",
+   "says": "Mast and wrap close; ours lacks net floats and turned balusters, net is thin and flat.",
+   "score": 70
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "net, row of hung lanterns, planks",
-   "says": "study richer: warm brass lamps with shaped bodies and lit glass; ours blank white panes with painted dashes, grey shells",
-   "score": 72
+   "there": "net, hung lanterns on a line, big lantern top, planks",
+   "says": "Study: aged brass lamps, black iron lantern. Ours: pale grey untextured metal, blank cream panes, red-orange planks.",
+   "score": 60
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "two ladders, window, rope rings",
-   "says": "ladder as good; study has a real hanging coil and patterned leaded glass, ours stiff polygon loops and flat pane",
-   "score": 82
+   "there": "ladder with rope sides, window, hung rings, plank wall",
+   "says": "Study: thick coil, spear heads, leaded quarries. Ours: thin polygon rings, plain window, no spears.",
+   "score": 62
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "post with rope wrap, counter, name boards, peg rail, lantern",
-   "says": "study richer: axes, coils, stocked shelf, tools on counter; ours bare peg rail and clear counter",
-   "score": 68
+   "there": "post with rope wrap, peg rail, counter, name boards, lantern",
+   "says": "Name boards and counter good; study has lashed axes, coils, shelf of goods, ours mostly bare wall.",
+   "score": 62
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "mast with band, lantern, rack with two pots",
-   "says": "study far fuller: two shelf units of jars; ours nearly empty rails; band has no rivets",
-   "score": 66
+   "there": "mast with band, lantern, open shelf frame with two jars",
+   "says": "Study: full shelves, riveted band, barrel of tools. Ours: shelves nearly empty, band smooth, heron beak crosses as a stick.",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "frame, empty shelf rails, a lamp",
-   "says": "study far richer: oars, coil, full shelves of jars and blocks; ours empty rails",
-   "score": 42
+   "there": "big lantern, wheel behind it, ship frames, thin shelf unit",
+   "says": "Study: oars, coil, boathook, stocked shelves. Ours: no oars or tools, shelves bare, lantern toy-like, wall empty.",
+   "score": 40
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "big pale cask on its side, basket, ladder foot",
-   "says": "study richer: plank crate with straw and pewter, barrel, coiled rope; ours a pale cask with rope-striped hoops and stretched grain",
-   "score": 48
+   "there": "ladder foot, a large pale cask on its side, basket, jar",
+   "says": "Study: crate of pewter in straw, rope coil, spear barrel. Ours: ladder good; no rope or spears, the pale cask and straw-less floor are thin.",
+   "score": 45
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "jars, crate, two lidded baskets",
-   "says": "study richer: iron hooks, pulley blocks, anchor, rope; ours closed plain things, faceted jars",
-   "score": 54
+   "there": "post, counter foot with rope, jars, crate, baskets, floor",
+   "says": "Study: box of hooks, pulley blocks, rope, anchor. Ours: none of them, rope is one straight line.",
+   "score": 42
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "roped grey crates, carved heron",
-   "says": "study richer: open crates with contents, carved feather detail, anchor, coils, rug; ours closed boxes and a smoother heron",
-   "score": 55
+   "there": "carved heron in a basket, stacked crates, floor",
+   "says": "Study: carved feathered heron, anchor, coil. Ours: heron is a stringy smooth form with a stick beak, set in a pot; no anchor or coil.",
+   "score": 42
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "two lidded baskets, one small crate, bare floor",
-   "says": "study far richer: rope coil, open baskets of goods, barrel of tools, rug",
-   "score": 40
+   "there": "ship frames, shelf post, baskets, one crate, floor",
+   "says": "Study: rope coil, tool barrel, pulley blocks, tool rack, shelf. Ours: bare floor, none of the rigging goods.",
+   "score": 38
   }
  ],
- "whole_sha": "676c2536028f84ca48d04403f0d58504a9dddba650621b416c7e03d73e822a0a"
+ "whole_sha": "ece0c19ca80e5837adda3f020ebbca23e41a757a7ad37edf8ac9fb7ee4cd6d38"
 }

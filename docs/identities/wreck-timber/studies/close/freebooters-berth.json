@@ -6,12 +6,12 @@
   "freebooters-berth-2.jpg"
  ],
  "renders_sha": [
-  "0175b48d531bda25f367763f571c88b324ab95fd1cf3894c28127d7ae3938422",
-  "24bba055cd848a89b74298a0ac561a353372a0abc2ab40d02f4f393e3270cbe2"
+  "dc7539fd4cc2edf34d52baeec5770663434b79f4ccb0c7dacb24961255d2983c",
+  "902f552e40679d487492cb7c8800da826061fc30653028297cbcada4f7d3f980"
  ],
  "whole": {
-  "says": "Same ship, jetty and boats; study richer: carving in relief, red strake, hull fittings, growth, cargo on the jetty; our hull side is a dark flat wall over a bare pale bank",
-  "score": 65
+  "says": "Ours has the whole ship, gallery, jetty, rigging and boats. Study is richer in hull relief and red strake, carving, furled canvas, glazing, rigging density and the mud bank and weed under the jetty; our upper hull reads as one dark flat plank wall.",
+  "score": 68
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.4
    ],
    "render": 1,
-   "there": "crest with shells, small scroll hooks, pegs, lantern, name board",
-   "says": "study richer: deep interlaced carving; ours small flat hooks and flat fans on plain planks, name board clipped by shadow",
-   "score": 55
+   "there": "stern crest with scroll hooks, shells, pegs, lantern, name board",
+   "says": "study richer in carving: ours are sparse separate hooks and flat fan shells, pegs thin",
+   "score": 68
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "dark hull side, striped sail, one shroud ladder",
-   "says": "study richer: rail cap, deadeyes, channel, many ropes; ours a flat dark plank wall",
-   "score": 45
+   "there": "upper hull planking, mast, shrouds, jagged striped sail ends",
+   "says": "study richer: rail cap, channel with deadeyes, ropes; ours a plain plank wall, sail tails are flat pointed blades",
+   "score": 55
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.8
    ],
    "render": 1,
-   "there": "mast, coopered top, yard with rolled sail, shrouds",
-   "says": "study richer: full furled sails with folds and more rigging; ours a thin striped roll",
+   "there": "mast with coopered top, yard with striped furled sail, stays",
+   "says": "study richer in furled canvas folds and rigging lines; ours a smooth striped sausage, few stays",
    "score": 70
   },
   {
@@ -62,7 +62,7 @@
    "ours": null,
    "render": 1,
    "there": "nothing",
-   "says": "sky only, not counted",
+   "says": "not counted: the square holds only sky",
    "score": null
   },
   {
@@ -75,9 +75,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stern windows, railed gallery on brackets",
-   "says": "study richer: carved posts, glazing bars with warm depth, turned balusters; ours flat white panes, plain surrounds",
-   "score": 65
+   "there": "stern windows, railed gallery on curved brackets, lower windows",
+   "says": "study richer: carved window posts, fine glazing bars, warm glass; ours flat cream panes with few bars",
+   "score": 72
   },
   {
    "square": "B2",
@@ -89,23 +89,23 @@
     7
    ],
    "render": 1,
-   "there": "hull side with lit ports, two small fenders, braces, lantern post, cask",
-   "says": "study richer: red strake, big netted fenders, rope coils, port lids, traps and weed; ours near black and bare",
-   "score": 45
+   "there": "dark hull side, lantern post, shore braces, hung fenders, small ports, cask",
+   "says": "study richer: red strake, rope-net fenders, port lids, traps, weed; ours very dark, fenders smooth pale turnings",
+   "score": 55
   },
   {
    "square": "B3",
    "shows": "red awning over lit door, stair up the hull, washing line, rails, casks, lantern post",
    "ours": [
     3,
-    3,
+    0.8,
     9,
     7.8
    ],
    "render": 2,
-   "there": "striped awning, lit door and windows, stair, rails, sign",
-   "says": "study richer: washing, casks, rope coils and open stair tower; ours door and awning well made, little clutter",
-   "score": 75
+   "there": "awning over lit door, stair up the hull, washing line, rails, lanterns",
+   "says": "study slightly richer: port lids, casks by the door, stair landing tower; ours hull above is flat",
+   "score": 74
   },
   {
    "square": "B4",
@@ -113,7 +113,7 @@
    "ours": null,
    "render": 1,
    "there": "nothing",
-   "says": "far trees and water, not counted",
+   "says": "not counted: only far trees and water",
    "score": null
   },
   {
@@ -126,9 +126,9 @@
     10
    ],
    "render": 1,
-   "there": "jetty corner with planks, braced posts, rope rail",
-   "says": "nearly as well made; no crate or sack, mud bank plain",
-   "score": 80
+   "there": "jetty corner: planks, braced piles, rope rail",
+   "says": "planks and braces nearly as good; no crate or sack, bare sand with no mud or debris under",
+   "score": 83
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.3
    ],
    "render": 1,
-   "there": "jetty walk, posts, rope, two casks",
-   "says": "nearly as well made; study has more plank wear and growth on posts and hull",
-   "score": 82
+   "there": "jetty walk with planks, braces, rope rail, casks",
+   "says": "planks and joinery close; no weed or wet wear on hull and piles",
+   "score": 84
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     8.8
    ],
    "render": 1,
-   "there": "two boats, piles, chain, bank",
-   "says": "study richer: ribs and thwarts, barnacles, mud with debris; ours boats thin inside, bank smooth",
-   "score": 65
+   "there": "two rowing boats, chained piles, jetty",
+   "says": "study richer: clinker strakes, thwarts, barnacles, mud bank with debris; ours thin dark shells, bare bank",
+   "score": 58
   },
   {
    "square": "C4",
@@ -164,9 +164,9 @@
    "ours": null,
    "render": 1,
    "there": "nothing",
-   "says": "water only, not counted",
+   "says": "not counted: only water and the edge of a boat counted in C3",
    "score": null
   }
  ],
- "whole_sha": "4d7a8c9cff37fc6dd0ad0a78c3c39683b0967b9f9b15faa56fdb92948779a89a"
+ "whole_sha": "dc3bb25a317a0803d701c429bf1f91bcfc845ec945070c0962ff46ddbb6a6a04"
 }

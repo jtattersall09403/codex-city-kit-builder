@@ -6,12 +6,12 @@
   "hung-boats-7.jpg"
  ],
  "renders_sha": [
-  "cd462944789ab6681df0b6c779ef2e7483517538234667f7b9236031f386c483",
-  "b946b7973d74ab42eacc2ccad05ca74c88eab8093636ee6bc26aa920d0216f3e"
+  "f724261d2607c78f963e8a0aaa9f4369572f23e210a7b169e8fbd97cadd4d37d",
+  "b4f1bba504f9dc109d11c8bae67f1aaa43720585fb0a9442eaae7e0ae8aaf77d"
  ],
  "whole": {
-  "says": "Timber shell as rich as the study; furnishing thinner: no coats, cutlass rack, barrel, chests or roped bales by the cloth, hammock and sacks smooth, curtain ribbed, pale pieces stand out",
-  "score": 75
+  "says": "Hull, ribs, beams, ladder, floor and curtain are as rich as the study. Study is richer in furnishing: coats, hung net, rigged hammocks, made bunks, cutlass rack, cupboard, chest, boots and roped bales; our far end is a bare wall and floor. Our wood grain is noisy and sharp.",
+  "score": 79
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3
    ],
    "render": 1,
-   "there": "ladder, treads, rope, beam with iron straps, knee",
-   "says": "study hardly richer: ours as well made, only brighter and grainier",
+   "there": "ladder posts, treads, rope, knee brace, iron straps",
+   "says": "as rich: form and depth match; ours grain harsher",
    "score": 95
   },
   {
@@ -38,9 +38,9 @@
     2.8
    ],
    "render": 1,
-   "there": "deck beams and lapped planks",
-   "says": "study a little richer: ours as well made, but texture streaks and a stair-stepped bright patch on one beam",
-   "score": 90
+   "there": "deck beams, plank ceiling, knee, rope",
+   "says": "as rich; study has softer worn grain, ours a blocky stepped band on the beam",
+   "score": 92
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3
    ],
    "render": 1,
-   "there": "lapped ceiling, beam, hanger rope, rod end",
-   "says": "study a little richer: ours as well made, but the same stepped patch on the upper beam",
+   "there": "lapped ceiling planks, beam, iron strap, rod on a rope hanger",
+   "says": "nearly equal; ours plank grain is streaked noise and beam ends look blocky",
    "score": 90
   },
   {
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "rod with rope rings, curtain top, straps",
-   "says": "study a little richer: rod and hanging as good, but cloth top flat-cut and stiff",
-   "score": 85
+   "there": "curtain rod with rope rings, beam straps, curtain top",
+   "says": "nearly equal; study curtain top has weave and folds, ours flat ribbed top edge",
+   "score": 88
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "ladder treads, rib, rope coil on a peg board",
-   "says": "study hardly richer: ladder, treads and rib equal; only a hung net against our rope coil",
-   "score": 95
+   "there": "ladder treads, ribs, cleat with rope coil",
+   "says": "as rich; study has a hung net, ours a coil and cleat",
+   "score": 93
   },
   {
    "square": "B2",
@@ -94,8 +94,8 @@
     7.6
    ],
    "render": 1,
-   "there": "table with flasks and candles, bunks, hung food, stool",
-   "says": "study richer: coats, net, bedding, mugs and plates, solid table; ours bunks bare, table spindly",
+   "there": "ribs, hung dried fish and garlic, lantern, bunk frame, table with jars (stand-in), stool",
+   "says": "study richer and fuller: coats, net, slung hammock, bunks with pillows and blankets, bench; ours bunks nearly bare",
    "score": 70
   },
   {
@@ -108,9 +108,9 @@
     6.4
    ],
    "render": 1,
-   "there": "lantern, flat striped hammock, ports, plain wall, one chest",
-   "says": "study much richer: cutlass rack, cupboard, boots, kegs, netted hammock",
-   "score": 40
+   "there": "lantern, two ports, plain plank wall, small chest (stand-in), flat striped hammock",
+   "says": "study much richer: cutlass rack, cupboard, chest, boots, kegs, roped hammock; ours wall bare and hammock a flat cloth ribbon with no cords",
+   "score": 50
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     9.3
    ],
    "render": 1,
-   "there": "striped curtain with a pale crate before it",
-   "says": "study richer: woven cloth, stitched patches, deep folds; ours regular ribbed pleats like plastic",
-   "score": 60
+   "there": "striped curtain with folds",
+   "says": "study richer in cloth: weave and stitched patches; ours uniform ribbed stripes",
+   "score": 80
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "ladder foot, a smooth pale jar, stacked small kegs",
-   "says": "study richer: large hooped barrel and drawer chest; ours jar is a featureless blob",
-   "score": 70
+   "there": "ladder foot, a rolled striped cloth and stand-in casks behind",
+   "says": "ladder as rich; study richer behind it: hooped barrel and drawer chest, ours a plain smooth cloth bundle",
+   "score": 82
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "planks with nail heads, two jars, table legs",
-   "says": "study richer: floor as good, but it has drawer chest and keg; a pale square patch on our floor",
-   "score": 75
+   "there": "plank floor with nail heads, stand-in pots, table legs and stool",
+   "says": "floor as rich; puddle not counted, less furniture at the wall",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "two drum crates with rope-twill hoops",
-   "says": "study richer: creased leather bales tied with cord; ours faceted and striped, reads as a toy keg",
-   "score": 45
+   "there": "a stack of casks",
+   "says": "not counted: the square shows only stand-ins (stack of casks); the study's roped bales have no built counterpart",
+   "score": null
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.6
    ],
    "render": 2,
-   "there": "smooth pale sacks, lidded basket, crate",
-   "says": "study richer: coarse burlap with folds and a gathered neck; ours smooth like pottery",
-   "score": 60
+   "there": "lidded baskets, sack and crate",
+   "says": "not counted: the square shows only stand-ins (baskets, tied sack, crate)",
+   "score": null
   }
  ],
- "whole_sha": "060b0f6d53767070232d1c2108913919cd02d2c537c00208329e2a5e206cdd43"
+ "whole_sha": "40bd4b64fd73b425fd0a46502e544cdd6c84b10c7f98e7f34e174818feeb55a1"
 }

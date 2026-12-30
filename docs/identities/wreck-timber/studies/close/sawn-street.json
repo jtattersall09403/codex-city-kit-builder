@@ -6,12 +6,12 @@
   "sawn-street-3.jpg"
  ],
  "renders_sha": [
-  "84e2c5328baa95ca5ccde3c2ddb91b3f0351be6c4c351da5e7efc8e44d4da2f3",
-  "e9621fb1c9e1abab72317abb0db1149f43e0daf46d0586dc8055f5b0982e1637"
+  "485c1a892666ebab37900beea374d844c06c86292dcdd74318da60a2b4f3f1ec",
+  "54edc518c1666f04085a4912ad688f4ec888b779b173e800bb27ddcfe6a50ef9"
  ],
  "whole": {
-  "says": "study richer: deep wavy planks, leafy ivy and fern on wales, muddy rutted street with grass, tool-filled yard; ours flat ruled planking, bare sand, sparse props",
-  "score": 68
+  "says": "same street of two hulls, well built lids and forge; study richer: deep planks, leafy ivy and moss on wales, muddy rutted ground, tool-filled yard; ours flat ruled planking, bare sand, sparse props",
+  "score": 67
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "plank wall, rail, hanging blade tufts",
-   "says": "planks flat ruled boards with uniform dots, no depth; growth is flat blade strips, not leafy ivy; no moss",
-   "score": 68
+   "there": "flat ruled planks, rail, hanging blade tufts",
+   "says": "study richer: deep wavy planks, leafy ivy hanging, moss on rail; ours ruled boards with uniform dots, flat blade tufts, no moss",
+   "score": 67
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "corner post, side wall, hanging blades",
-   "says": "same flat planking; growth is a comb of blades; no moss or fern",
-   "score": 70
+   "there": "upper planks, corner post, comb of blades",
+   "says": "post and rail built; planks flat; growth a comb of blades, no leafy ivy or moss",
+   "score": 69
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.6
    ],
    "render": 1,
-   "there": "post, gallery with sign, hull edge",
-   "says": "gallery and post well built, close to study; planks a little flatter",
+   "there": "gallery, name board, corner post",
+   "says": "gallery and post well built, close to study; planks a little flatter; trees not counted",
    "score": 88
   },
   {
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "top wall, rail, blade tufts, shore head",
-   "says": "flat planking; no hung cloth or patch planks, blade tufts repeat",
-   "score": 63
+   "there": "upper hull, blade tufts, shore head",
+   "says": "study richer: hung cloth, patch planks, trailing vines; ours one flat plank field, tufts repeat",
+   "score": 62
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.3
    ],
    "render": 1,
-   "there": "two lidded windows, oars, wale",
-   "says": "lids good; planking flat, no patches or hung cloth, window a flat amber card, little weathering",
-   "score": 68
+   "there": "two lids, lit windows, oars, rail",
+   "says": "lids good; planking flat, no patches or hung cloth, windows flat amber cards, little weathering",
+   "score": 69
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "corner, side windows, awning, lamp, shore",
+   "there": "green planks, side wall, windows, awning, lamp, shore",
    "says": "side face, windows and lamp close; no fern or moss on wale, planks flat",
-   "score": 78
+   "score": 77
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.4
    ],
    "render": 2,
-   "there": "open hull bay with forge, hood, fire, bench, barrel",
-   "says": "rich in form and depth; no wall-hung tools or anvil seen, bench thin",
-   "score": 85
+   "there": "open forge gallery with hood, fire, bench, lamp",
+   "says": "forge rich in form and depth; no wall-hung tools or anvil seen, bench thin",
+   "score": 84
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.6
    ],
    "render": 1,
-   "there": "lower hull, wale, hanging tufts, shore poles",
-   "says": "hull falls to a dark featureless surface with no plank relief or wear; shores are round poles without squared foot blocks",
-   "score": 58
+   "there": "lower hull, shores, window, cloth",
+   "says": "study richer: deep lit plank relief and moss; ours dark low-contrast surface, shores plain round poles without foot blocks",
+   "score": 59
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "plank bench, plank stack on bearers, bare sand",
-   "says": "stack built well; bench top empty of tools; bare flat ground with no grass at the pieces",
-   "score": 70
+   "there": "plank stacks on bare sand",
+   "says": "stacks built well; bench top empty of tools; no rough ground at the pieces",
+   "score": 74
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.6
    ],
    "render": 2,
-   "there": "crates, two barrels, rope coil",
-   "says": "barrels have printed speckle skin and no staves; crates thin; flat sand without ruts",
-   "score": 60
+   "there": "barrels, crate stand-ins, rope coil on flat sand",
+   "says": "barrels read with staves but speckled skin; flat sand without ruts, mud or plank pile; crates not counted for make",
+   "score": 67
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.4
    ],
    "render": 1,
-   "there": "two trestles, rope coil, jars",
-   "says": "rope coil looks a ribbed hose; trestles bare of tools, no tub or grindstone here; flat ground",
-   "score": 62
+   "there": "trestles, rope coil, jars, flat sand",
+   "says": "rope coil looks a ribbed hose; trestles bare of tools; no tub or anchor; flat ground",
+   "score": 61
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.4
    ],
    "render": 1,
-   "there": "two round shores, barrel, sand",
+   "there": "shores on bare sand, barrel, ferns",
    "says": "shores bare poles on flat sand; no planted tub, little growth at hull foot",
    "score": 45
   }
  ],
- "whole_sha": "d7616005aed3815c6894862a073207e6bd7489ab381c69b60b1e7db41df8623b"
+ "whole_sha": "ba85d6656ba1113679f1b03c79c316eb4b8826b80cc0d36aa0b6a6bc79329db3"
 }

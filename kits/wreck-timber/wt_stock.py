@@ -94,9 +94,9 @@ def lamp(n=512):
 
 
 SHEETS = {
-    TAR: lambda: caulked(wood.timber(wood.Wood(base=(92, 66, 46), grey=.12, smoke=.50, wear=.55, checks=.6, tool='adze', moss=.08, seed=3)), deep=1.45),
-    SALT: lambda: caulked(wood.timber(wood.Wood(base=(150, 124, 94), grey=.56, smoke=.02, wear=.30, checks=.95, knots=6., tool='sawn', seed=5)), deep=1.45),
-    OAK: lambda: caulked(wood.timber(wood.Wood(base=(116, 90, 64), grey=.24, smoke=.20, wear=.34, checks=.6, tool='sawn', depth=1., seed=7)), deep=1.45),
+    TAR: lambda: caulked(wood.timber(wood.Wood(base=(92, 66, 46), grey=.12, smoke=.50, wear=.55, checks=.45, tool='sawn', moss=.08, seed=3)), deep=1.18),
+    SALT: lambda: caulked(wood.timber(wood.Wood(base=(150, 124, 94), grey=.56, smoke=.02, wear=.30, checks=.95, knots=6., tool='sawn', seed=5)), deep=1.18),
+    OAK: lambda: caulked(wood.timber(wood.Wood(base=(116, 90, 64), grey=.24, smoke=.20, wear=.34, checks=.42, tool='sawn', depth=1., seed=7)), deep=1.18),
     FIB: lambda: fibre.sheet(fibre.Fibre(straw=(158, 134, 92), cane=(140, 116, 80), rope=(132, 108, 74), age=.45)),
     SAIL: lambda: cloth.cloth(CLOTH), IRO: lambda: metal.pair(metal.of(metal.IRON, pits=.45) if hasattr(metal.IRON, 'pits') else metal.IRON, metal.BRONZE),
     GLA: lambda: glass.window(glass.Window(pattern='square', panes=(4, 4), tints=(((104, 128, 104), .5), ((128, 132, 98), .3), ((84, 112, 108), .2)), lead=(52, 40, 30), bar=.016, raised=.010, lamp=(240, 158, 74), dirt=.5), 512),

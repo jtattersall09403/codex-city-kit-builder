@@ -6,12 +6,12 @@
   "keel-beach-6.jpg"
  ],
  "renders_sha": [
-  "45b41d65f6cbc3aa212de80c358edf85b8db62b6f98181782e42b21341e9a93f",
-  "338b88551dc5204d2142dc9b52c91059a3ccae91ed3e43fc29d3210dcbb68fbc"
+  "bd90c97db47b670c81b269d0ba6b4a323d50334c88a83ebcb2e71547d9ce7a05",
+  "f226b87afed306c726f250aea2f91d377542217c14ba284d89359195157835b4"
  ],
  "whole": {
-  "says": "Same vault and layout, well ribbed and hung; short in bare floor, thin goods on the shelves, stiff bunk and curtain, flat panes and light that bleaches the timber",
-  "score": 68
+  "says": "Study richer: darker adzed timber with depth, aged iron, a full room of stores. Ours has the ribbed vault, bunks, table and stove but noisy streaked grain, grey flat ribs, glossy or blank metal and lamp glass, and a bare far end and floor.",
+  "score": 62
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "faceted ribs and planked vault",
-   "says": "study's ribs are darker, adzed and deeper; ours are smooth pale bars with streaked grain, nearly as deep",
-   "score": 82
+   "there": "faceted ribs and planked vault, a rope, a shelf end",
+   "says": "Study: deep adzed ribs, seated planks. Ours: smoother pale ribs, grain is stretched streaks, odd blue-grey boards.",
+   "score": 67
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.5
    ],
    "render": 1,
-   "there": "ribs, stringers, net with floats, lantern, one end window",
-   "says": "close in form; net is a flat even grid without the gathered bag, timbers lack hewn faces",
-   "score": 80
+   "there": "net with floats, ribs and planks, lantern, window, herbs",
+   "says": "Net and lantern are close; timber is flatter, grain noisy, ridge joinery thinner.",
+   "score": 70
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.5
    ],
    "render": 1,
-   "there": "net, ribs, planking, lantern, hanging strings",
-   "says": "study richer: heavy cork floats, gathered net and fine fish; ours floats missing and hangings are flat faceted shapes",
-   "score": 68
+   "there": "net, ribs, lantern, herb bunches, strung floats, window",
+   "says": "Study: scaled fish, turned cork floats, leafy herbs. Ours: herbs are flat spikes, floats plain blobs, no fish bunch here.",
+   "score": 62
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "rib, planking, big lamp, pipe",
-   "says": "study richer: lit flame in glass and rusty riveted pipe; ours blank cream panes and a smooth glossy pipe",
-   "score": 74
+   "there": "lamp, stove pipe, ribs, planks, rope with hangings",
+   "says": "Study: flame behind clear glass, rusty riveted pipe. Ours: blank cream glass, smooth gloss-black pipe, streaked planks.",
+   "score": 58
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "near shelf rack and far shelf unit",
-   "says": "study far richer: braced shelves full of sorted goods; ours bare planks with stretched grain and a few blob shapes",
-   "score": 48
+   "there": "open timber shelves with a few pots and sacks, far shelf unit",
+   "says": "Study: bracketed shelves packed full, tall cupboard. Ours: shelves thin and largely empty, no brackets, smeared grain.",
+   "score": 52
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "end wall windows, table, bunks, sacks",
-   "says": "study richer: barrels, bales, crates, loft and ladder, leaded green glass; ours mostly bare wall, flat white panes",
-   "score": 60
+   "there": "three leaded windows, table, bunks with curtain, bales",
+   "says": "Study: loft bed, ladder, stacked barrels and crates, herb line. Ours: windows are plain, end wall and floor under them are near bare.",
+   "score": 55
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7
    ],
    "render": 1,
-   "there": "bunk frame with stiff curtain",
-   "says": "study richer: blankets, pillows, tied gathered curtain, window, basket; ours box bunks of plain boards, curtain a row of straight flutes",
-   "score": 62
+   "there": "two-tier bunk, flat striped curtain, table, wall and ribs",
+   "says": "Study: bedding, gathered curtain on ringed pole, hung basket. Ours: curtain is stiff flat slats, bunk plain box boards, little bedding.",
+   "score": 52
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "planked wall, ribs, peg board, stove rail, pipe",
-   "says": "wall and ribs as full as study's with more hung things; pipe smooth and shiny, no kettle or pans",
-   "score": 80
+   "there": "planked wall, ribs, rope coil, net, pipe, stove top",
+   "says": "Study: hewn ribs, rusty pipe, pans and kettle. Ours: stove top bare, pipe is a gloss tube, planks smeared.",
+   "score": 55
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "shelf rack with big pots, chest, floor",
-   "says": "study richer: folded cloth, tied parcels, fringed rug; ours coarse faceted pots, plain rails, no rug",
-   "score": 52
+   "there": "shelf frame with crude jars, chest, floor",
+   "says": "Study: folded blankets, tied parcels, worn boards, rug. Ours: faceted jars, shelf sticks, speckled streaked floor, no rug.",
+   "score": 48
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "table, two stools, floor",
-   "says": "stools thin sticks under a slab, no rugs; table comparable but slighter",
-   "score": 64
+   "there": "two stools, table leg, floor",
+   "says": "Study: chunky turned stools, heavy legs, worn boards. Ours: spindly stools and legs, floor grain is noise, no rugs.",
+   "score": 58
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "table end, bare floor, two jars",
-   "says": "study richer: rugs, chest with cloth, sacks; ours a wide empty floor",
-   "score": 55
+   "there": "thin trestle table, stool, two jars, wide floor",
+   "says": "Study: pegged heavy trestle, chest, sack, rugs. Ours: thin table, no pegs, floor bare.",
+   "score": 52
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.5
    ],
    "render": 1,
-   "there": "stove with door and feet on a plinth, two jars",
-   "says": "study richer: black iron with latch and hinges, pans, kettle, stacked logs; ours reads as hammered foil, no logs or kettle",
+   "there": "cast stove with barred door, latch and feet on hearth, two jars",
+   "says": "Study: dark worn iron, hinges, split logs. Ours: stove has form but reads as pale hammered tin, no logs.",
    "score": 62
   }
  ],
- "whole_sha": "51b83876672243e82c84951ba7a455b5f15c72f1ffbd023abf83111a3bf8ca13"
+ "whole_sha": "9bd2c30e09fa4a812e1514884f4012c31ec8b9900289062f346caef7a2119d46"
 }

@@ -6,12 +6,12 @@
   "freebooters-berth-6.jpg"
  ],
  "renders_sha": [
-  "c3be714df791960a0684cc575a5f2d9a06f4d72cf6aab0ea959c03ea9cab3d0a",
-  "d5405430c247ccc413e4a7c787a1c4b95bf3958187dda344a66621a07dbf52a9"
+  "837b94ce6f7b29ab959576358fce388c6c45708d0f6e19af1679bf3154d104f2",
+  "4dca17b6b63f4c199af1898d2a51db8c79897cb93e4881c69223e40592378457"
  ],
  "whole": {
-  "says": "study richer: warm pools from candle lanterns, striped bunk curtains, hung nets and end-wall fittings, crowded tables; ours plain end wall, paper-bright lamps, sparse ware",
-  "score": 74
+  "says": "same hall, well framed; study richer: warm candle pools, striped bunk curtains, hung nets and end-wall fittings; ours plain end wall, paper-white lamps and windows, flat sails, streaky grain",
+  "score": 73
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "planks, beam, knee, pipe, hung herbs",
-   "says": "equal build; ours grain is streaky and red-banded, knee lacks bolt and clean edge",
-   "score": 85
+   "there": "planked wall, beam, curved knee, stove pipe, hung herbs",
+   "says": "equal build; ours grain streaky and red-banded, knee has no bolt or clean edge",
+   "score": 84
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "hung lantern with milk-white panes, sail",
-   "says": "lantern panes are flat glowing cards with stuck dashes, no candle or glass; sail smooth with no weave or rope hem",
-   "score": 65
+   "there": "hanging lantern, plain awning",
+   "says": "study richer: candle in clear glass, woven sail with rope hem; ours flat glowing cards with stuck dashes, smooth untextured sail",
+   "score": 64
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "smooth sail, striped awning, hung strip, rope lamp (cage lamp not counted)",
-   "says": "sail and awning are flat untextured sheets, pale blocky strip and block; no rope hem, skylight or hung frame",
-   "score": 55
+   "there": "sails overhead, hung lamp, pale blocky strip",
+   "says": "study richer: rope-hemmed burlap, skylight; ours flat untextured sheets, pale blocky strip and block (cage lamp left out)",
+   "score": 53
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "name boards on plank front, knees",
-   "says": "boards and lettering equal; planks brighter, a little flatter",
-   "score": 92
+   "there": "upper planks, braces, two name boards",
+   "says": "boards and lettering equal; planks paler and a little flatter",
+   "score": 90
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     7.2
    ],
    "render": 1,
-   "there": "rib, planks, coil, net, cask, stove and pipe",
-   "says": "stove and pipe close; stove less detailed and hazed by a glow; planks streaked",
+   "there": "curved rib, wall, stove and pipe, hung coil and net",
+   "says": "stove and pipe close; stove less detailed in a glow, planks streaked red",
    "score": 85
   },
   {
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "shelves of bottles, two tables, kegs",
-   "says": "shelf and table thinner; ware is a few repeated smooth bottles, no candles, mugs or chairs",
-   "score": 65
+   "there": "wall and ribs, shelf, post; tables, ware and casks are stand-ins",
+   "says": "built wall and ribs: study richer in hung cords, lamp and relief; ours dark streaked wall, pale white windows, thin hangings",
+   "score": 72
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     7
    ],
    "render": 1,
-   "there": "bunks with red curtain strips, baskets, pegs, name board",
-   "says": "end wall nearly bare and dark: no nets, figurehead, chart, rack or casks; curtains are thin flat strips, no bedding drawn",
+   "there": "end wall, lettering, bunks with curtains",
+   "says": "study richer: nets with floats, figurehead, chart, blades, plaid gathered curtains, bedding; ours bare dark wall, thin flat curtain strips, plain box bunks",
    "score": 50
   },
   {
@@ -122,9 +122,9 @@
     8.2
    ],
    "render": 1,
-   "there": "door and frame with paper window",
-   "says": "frames good; door has no iron straps or studs, lattice coarse 3 by 4 flat white with no depth",
-   "score": 70
+   "there": "door, framed lattice window",
+   "says": "frames good; door has no iron straps or studs; lattice coarse, flat white, no depth",
+   "score": 69
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "painted plank table with bread and bowls",
-   "says": "table built with less edge wear and thickness; streaky texture; loose ware not counted",
-   "score": 72
+   "there": "long table and loose ware, stand-ins",
+   "says": "mostly stand-ins: long table and loose ware",
+   "score": null
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "table leg, stools, boards",
-   "says": "stools spindly and dark, no strewn litter or mat here, floor flat",
-   "score": 72
+   "there": "floor under stand-in table and stools",
+   "says": "built floor only: study has strewn litter and a mat; ours clean flat floor with hard round light patch",
+   "score": 74
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "grating, mat, floor",
-   "says": "grating as good or better; mat flat pale with no fringe; no straw litter",
-   "score": 87
+   "there": "grating, planks, rug",
+   "says": "grating as good; floor equal in boards, no litter",
+   "score": 89
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "sill shelf, plank front, plain crate",
-   "says": "no barrel and no stool where study has them; sill and frame built well",
-   "score": 45
+   "there": "window sill and wall, a crate where study has barrel and stool",
+   "says": "sill and frame built well; streaked planks; one crate where study has barrel and stool",
+   "score": 66
   }
  ],
- "whole_sha": "92d3117e3214c0a7957e5a06463e00a3336e83604337af1e347292cd689f8cc1"
+ "whole_sha": "8fd1b2c55096badc816ab25eecc65f3cc0b55259a91112d7825ee7826e4683cf"
 }

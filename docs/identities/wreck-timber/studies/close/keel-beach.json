@@ -6,11 +6,11 @@
   "keel-beach-2.jpg"
  ],
  "renders_sha": [
-  "3858d78f30a027425dba90cbe1fb77d74188e7da7cfd1611b01fa0155e4c2445",
-  "282b7e07cbfdd20b1316dc722873980b83b0289368ff32f0814fcb4febbedd49"
+  "b00faff580f79d1fb04741cbf8337e12e478b001cf1da0fb15bcd5d161279aa7",
+  "f9e3ea9f6bde67594e6cc375c86359811917e7af4e84ddce789d8d562c15f369"
  ],
  "whole": {
-  "says": "study richer: deep plank relief and worn blue band, crowded dressed yard, dark tide wrack and trees close behind; ours flat hull, bare sand, thin litter",
+  "says": "same layout and well built jetty, masts and keels; study richer: deep plank relief and worn blue band, crowded yard, dark tide wrack; ours flat hull, bare sand, thin litter, thin net",
   "score": 72
  },
  "squares": [
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "post, lashing, floats, net sag",
-   "says": "study has knotted bunched sag and hung shells; ours thin stippled mesh, no hung things",
-   "score": 78
+   "there": "pole, lashing, stay, net corner with floats",
+   "says": "study richer: knotted bunched sag and hung shells; ours thin stippled mesh, nothing hung",
+   "score": 76
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     3
    ],
    "render": 1,
-   "there": "net sheet with floats",
-   "says": "mesh breaks into dots and dashes, no strings hung",
+   "there": "net sheet with floats, post",
+   "says": "ours mesh breaks into dots and dashes; no hung strings",
    "score": 80
   },
   {
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mast through net",
-   "says": "mesh fainter and dotted; mast and lashings on a par",
-   "score": 85
+   "there": "banded mast through net, stays",
+   "says": "mast and lashings on a par; mesh fainter and dotted",
+   "score": 83
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "post, floats, bare ropes",
+   "there": "post, ropes, net edge",
    "says": "net fades out before the corner, leaving loose lines; no bag, sag or hung floats",
-   "score": 65
+   "score": 62
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6.6
    ],
    "render": 1,
-   "there": "hauled keel, gallows, barrel, pots, basket (fish rack not counted)",
-   "says": "planks flatter, no patches of weed or net heaps, small boat dim and plain",
+   "there": "raised keel on props, gallows, barrel, baskets, traps, coil",
+   "says": "study richer: deeper planks and blue band, nets heaped; ours planks flatter, small dim boat, open bare ground",
    "score": 80
   },
   {
@@ -94,8 +94,8 @@
     6.4
    ],
    "render": 1,
-   "there": "hull, canopy stall, baskets, shaggy post",
-   "says": "hull is flat print-like planking with stuck-on patches; stall has nearly no goods; post is a furry shape where study has a turned stove pipe",
+   "there": "keel hull, awning stall, post",
+   "says": "study richer: relief in planks, stall full of goods, turned stove pipe; ours print-like hull with stuck-on patches, nearly empty stall, furry post",
    "score": 68
   },
   {
@@ -108,8 +108,8 @@
     6.4
    ],
    "render": 1,
-   "there": "door with hood and lamp, window, oars, basket, barrel",
-   "says": "door and hardware good; hull relief and blue paint weaker, window dark, fewer casks and crates",
+   "there": "door with hood and lamp, window, oars, jars, casks",
+   "says": "door and hardware good; study richer in hull relief and blue paint, lit window, fewer casks and crates in ours",
    "score": 76
   },
   {
@@ -122,9 +122,9 @@
     6.7
    ],
    "render": 1,
-   "there": "upturned boat shelter and barrel house",
-   "says": "boat shelter nearly equal; no basket or growth; barrel front flat with no rim depth or roof row",
-   "score": 78
+   "there": "upturned boat shelter, barrel house door",
+   "says": "shelter nearly equal; ours no basket or growth at it; barrel front flat, no deep rim or roof row",
+   "score": 79
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.8
    ],
    "render": 1,
-   "there": "thin curled wrack strips, a forked stick",
-   "says": "wrack is flat scattered ribbons, not heaped dark matted weed and twigs",
-   "score": 50
+   "there": "scattered flat wrack ribbons and a driftwood log",
+   "says": "study richer: heaped dark matted weed and twigs; ours flat tan ribbons",
+   "score": 52
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.6
    ],
    "render": 1,
-   "there": "ribbon wrack, posts with rope",
-   "says": "no heaps, shells or pebbles; posts on a par",
-   "score": 62
+   "there": "flat wrack strip, bollards with rope",
+   "says": "posts on a par; no heaps, shells or pebbles",
+   "score": 61
   },
   {
    "square": "C3",
@@ -165,7 +165,7 @@
    ],
    "render": 1,
    "there": "plank jetty, posts, ropes",
-   "says": "very close: planks, nails, ropes all built; ends slightly more regular",
+   "says": "very close: planks, nails, ropes all built; ends a bit regular",
    "score": 92
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "three bound bollards",
-   "says": "posts and grain good; rope coils are saw-toothed rings, no driftwood behind",
-   "score": 84
+   "there": "rope-bound bollards, bare sand, wrack",
+   "says": "posts and grain good; rope coils saw-toothed rings; no driftwood tangle behind",
+   "score": 82
   }
  ],
- "whole_sha": "e5d47994a83c04220ab9b1552e87b20f506f7bbc07cfdb2a7c3b2f3e8bea3ac6"
+ "whole_sha": "90076489e20b78b1f8aea826d3652cb21e653fb212151501c1a19441548860d1"
 }

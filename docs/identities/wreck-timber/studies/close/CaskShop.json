@@ -5,11 +5,11 @@
   "keel-beach-7.jpg"
  ],
  "renders_sha": [
-  "7422cb89e17a56be118b2f9ba62f0d72f0d0ae38c2e88220fc26fb6d7dd1cb93"
+  "c13e2994e7f02be07c30bf765105ff8fe5f72f07ed9270dddd6773e4b8206dca"
  ],
  "whole": {
-  "says": "study richer: deep gouged timber, rusted riveted hoops, dense goods, bed and crates, curtain, mat; ours grey flat grain, thin frames, much bare wall and floor, blown pale end",
-  "score": 48
+  "says": "hoops, kegged counter and name board built; study far richer: porthole, curtain, bed corner, stacked crates, full pegs and shelves, deep pitted wine-dark wood; ours streaked flat planks, pale upper vault, bare floor and end wall",
+  "score": 66
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     4
    ],
    "render": 1,
-   "there": "shelf frame, pale bottles, two hoop arcs, floats; no lantern",
-   "says": "study richer: modelled brackets, glazed jars, riveted rusty hoop, ringed lantern; ours thin smooth hoops and untapered bottles",
-   "score": 50
+   "there": "riveted hoops, plank shelf frame, bottles, cork floats",
+   "says": "study richer: deep pitted planks, rusty thick hoop, hung lantern, bracketed shelf; ours flat streaked planks, thin frame, no lantern",
+   "score": 68
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "chain lantern, hanging fish, round end wall, name board",
-   "says": "lantern is good; study richer: net with knots, rope coil, curved rim, rail, deep grain; ours end wall flat with no rim",
-   "score": 55
+   "there": "lantern on chain, end planking, name board",
+   "says": "lantern on a par; no net or rope coil, no curved rim or rail on the end, planks a flat bleached print",
+   "score": 62
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     5.6
    ],
    "render": 1,
-   "there": "two rope coils, net with floats, peg rail, hoops",
-   "says": "study richer: fish, meat, sacks, jars, shelf; ours repeats one stiff coil, net a flat lattice",
-   "score": 45
+   "there": "rope coils on peg rail, net with floats, two ribs",
+   "says": "rope good; study fuller: fish rail, shelf, rusty riveted hoop; ours ribs thin and net flat",
+   "score": 70
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.4
    ],
    "render": 1,
-   "there": "peg rail with rope coil, planked wall, hoop",
-   "says": "study richer: gouged plank relief, rusted hoop, pegs with gloves and candles; ours flat printed grain, grey",
-   "score": 48
+   "there": "peg rail, rope coil, net, rib",
+   "says": "study richer in plank relief, hoop rust and hung goods; ours smooth planks with stretched grain",
+   "score": 68
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.2
    ],
    "render": 1,
-   "there": "open shelf frame, bottles, one candle, floats and net",
-   "says": "study richer: folded cloth, labelled bottles, candle bundle, bracketed boards, fish, bag net; ours sparse bare frame",
-   "score": 40
+   "there": "open ladder shelf, net and floats",
+   "says": "study richer: bracketed shelves with folded goods, filled net bag; ours a crude ladder frame, mostly bare",
+   "score": 62
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.2
    ],
    "render": 1,
-   "there": "open shelf unit with few plain bottles, two candles, flat end wall, sliver of low tub",
-   "says": "study far richer: bed, braced crates, chest, porthole, rail timber; ours one thin shelf unit and bare wall",
-   "score": 28
+   "there": "tall shelf unit, sliver of bunk behind it",
+   "says": "study far richer: bed, braced crates, porthole, keg; ours a plain shelf hides the bunk, no porthole, bare end wall",
+   "score": 45
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.4
    ],
    "render": 1,
-   "there": "counter on casks with cups, jug, scroll-like block, shelf rack",
-   "says": "study richer: bracketed shelves full of baskets, bread, bottles, curtain, keg; ours sparse rack and a shapeless cream block; no curtain",
-   "score": 45
+   "there": "counter on kegs, shelf rack, lanterns",
+   "says": "study richer: gathered curtain, three filled bracketed shelves; ours no curtain, open thin rack",
+   "score": 58
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "planked hull with hoop",
-   "says": "study richer: gouges, seams, iron with rivets; ours flatter, hoop thin",
-   "score": 65
+   "there": "rib and hull planking",
+   "says": "study's planks pitted and ridged, hoop broad and rusty; ours flat streaks, hoop thin with few rivets",
+   "score": 70
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "planking, hoop, shelf legs, basket",
-   "says": "study richer: relief and colour in planks, tied parcel; ours dark, shelf frame crosses the hoop",
-   "score": 52
+   "there": "planks, rib, shelf foot, basket",
+   "says": "study's wood darker and deeply worn; ours noisy streaked grain, plain shelf posts",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bare plank floor, hoop foot",
-   "says": "study richer: mat with fringe, sack, iron-bound chest; ours bare boards",
-   "score": 38
+   "there": "bare plank floor and rib foot",
+   "says": "sack, chest and mat are stand-ins, but study's corner is full and ours empty",
+   "score": 45
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     8.7
    ],
    "render": 1,
-   "there": "two casks, sign on chains, floor, pot",
-   "says": "sign matches in quality; casks read as bark or wicker with no staves or bulge, faceted; study staves, hoops, depth",
-   "score": 50
+   "there": "two hooped casks with name board",
+   "says": "close: casks, hoops and board built; ours staves read as noisy stripes with less depth, hoops thin",
+   "score": 85
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "dark plank floor and wall, hoop end, shelf post",
-   "says": "study richer in gouge relief and colour; ours flat and murky",
-   "score": 62
+   "there": "dark planking",
+   "says": "study richer: ridges, pits, knots, tone changes; ours flat with printed grain",
+   "score": 68
   }
  ],
- "whole_sha": "34a8e0b0e5944f6da8d948d6c1d8a217685f1f73e44d8f56fe86bab2ccd7de73"
+ "whole_sha": "753640638df0f0c039d3927c90bf006e8cc93749423dcef76f04409dcd1661cd"
 }

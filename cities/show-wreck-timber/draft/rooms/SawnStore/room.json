@@ -55,7 +55,7 @@
   "lo": [
    -3.13,
    -4.621,
-   1.069
+   0.986
   ],
   "hi": [
    5.897,
@@ -123,13 +123,13 @@
    "role": "top",
    "position": [
     3.5,
-    3.812,
+    3.732,
     1.69,
     -3.1416
    ],
    "extent": [
     2.0799999999999996,
-    0.2699999999999998,
+    0.42999999999999994,
     0.03
    ],
    "built": true,
@@ -140,7 +140,7 @@
    "role": "top",
    "position": [
     3.5,
-    3.922,
+    3.762,
     2.13,
     -3.1416
    ],
@@ -157,7 +157,7 @@
    "role": "top",
    "position": [
     3.5,
-    3.922,
+    3.762,
     2.57,
     -3.1416
    ],
@@ -174,7 +174,7 @@
    "role": "top",
    "position": [
     3.5,
-    3.922,
+    3.762,
     2.99,
     -3.1416
    ],
@@ -184,20 +184,20 @@
     0.03
    ],
    "built": true,
-   "head": 0.29
+   "head": 0.33
   },
   {
    "id": "StoreShelf1-0",
    "role": "top",
    "position": [
     -1.1,
-    3.896,
+    3.816,
     1.69,
     -3.1416
    ],
    "extent": [
     2.08,
-    0.2699999999999998,
+    0.42999999999999994,
     0.03
    ],
    "built": true,
@@ -208,7 +208,7 @@
    "role": "top",
    "position": [
     -1.1,
-    4.006,
+    3.846,
     2.13,
     -3.1416
    ],
@@ -225,7 +225,7 @@
    "role": "top",
    "position": [
     -1.1,
-    4.006,
+    3.846,
     2.57,
     -3.1416
    ],
@@ -242,7 +242,7 @@
    "role": "top",
    "position": [
     -1.1,
-    4.006,
+    3.846,
     2.99,
     -3.1416
    ],
@@ -252,20 +252,20 @@
     0.03
    ],
    "built": true,
-   "head": 0.29
+   "head": 0.33
   },
   {
    "id": "StoreShelf2-0",
    "role": "top",
    "position": [
     3.5,
-    -3.812,
+    -3.732,
     1.69,
     0.0
    ],
    "extent": [
     2.0799999999999996,
-    0.2699999999999998,
+    0.42999999999999994,
     0.03
    ],
    "built": true,
@@ -276,7 +276,7 @@
    "role": "top",
    "position": [
     3.5,
-    -3.922,
+    -3.762,
     2.13,
     0.0
    ],
@@ -293,7 +293,7 @@
    "role": "top",
    "position": [
     3.5,
-    -3.922,
+    -3.762,
     2.57,
     0.0
    ],
@@ -310,7 +310,7 @@
    "role": "top",
    "position": [
     3.5,
-    -3.922,
+    -3.762,
     2.99,
     0.0
    ],
@@ -320,7 +320,7 @@
     0.03
    ],
    "built": true,
-   "head": 0.29
+   "head": 0.33
   },
   {
    "id": "rack",
@@ -389,39 +389,7 @@
    "built": false
   },
   {
-   "id": "at-g1",
-   "role": "store",
-   "position": [
-    1.9,
-    -2.6,
-    1.3,
-    0.0
-   ],
-   "extent": [
-    0.62,
-    0.682,
-    0.943
-   ],
-   "built": false
-  },
-  {
    "id": "at-g2",
-   "role": "store",
-   "position": [
-    2.2,
-    1.2,
-    1.3,
-    -3.1416
-   ],
-   "extent": [
-    0.465,
-    0.467,
-    0.535
-   ],
-   "built": false
-  },
-  {
-   "id": "at-g3",
    "role": "store",
    "position": [
     2.75,
@@ -437,7 +405,7 @@
    "built": false
   },
   {
-   "id": "at-g5",
+   "id": "at-g4",
    "role": "store",
    "position": [
     0.1,
@@ -453,7 +421,7 @@
    "built": false
   },
   {
-   "id": "at-g6",
+   "id": "at-g5",
    "role": "store",
    "position": [
     1.1,
@@ -469,7 +437,7 @@
    "built": false
   },
   {
-   "id": "at-g7",
+   "id": "at-g6",
    "role": "store",
    "position": [
     4.2,
@@ -485,7 +453,7 @@
    "built": false
   },
   {
-   "id": "at-g8",
+   "id": "at-g7",
    "role": "store",
    "position": [
     4.1,
@@ -501,7 +469,7 @@
    "built": false
   },
   {
-   "id": "at-g9",
+   "id": "at-g8",
    "role": "chest",
    "position": [
     -0.2,
@@ -517,7 +485,7 @@
    "built": false
   },
   {
-   "id": "at-g10",
+   "id": "at-g9",
    "role": "store",
    "position": [
     -1.7,
@@ -533,7 +501,7 @@
    "built": false
   },
   {
-   "id": "at-g11",
+   "id": "at-g10",
    "role": "store",
    "position": [
     -0.95,
@@ -549,7 +517,7 @@
    "built": false
   },
   {
-   "id": "at-g12",
+   "id": "at-g11",
    "role": "store",
    "position": [
     0.1,
@@ -565,23 +533,7 @@
    "built": false
   },
   {
-   "id": "at-g13",
-   "role": "store",
-   "position": [
-    -1.9,
-    2.7,
-    1.3,
-    -3.0416
-   ],
-   "extent": [
-    0.5,
-    0.434,
-    0.666
-   ],
-   "built": false
-  },
-  {
-   "id": "at-g15",
+   "id": "at-g14",
    "role": "store",
    "position": [
     1.9,
@@ -616,10 +568,10 @@
    "id": "at-af00",
    "role": "store",
    "position": [
-    -0.15,
-    1.15,
+    -1.65,
+    1.55,
     1.3,
-    -0.3927
+    -2.7489
    ],
    "extent": [
     0.5,
@@ -632,10 +584,10 @@
    "id": "at-af01",
    "role": "store",
    "position": [
-    -0.55,
-    -2.75,
+    0.95,
+    1.05,
     1.3,
-    1.1781
+    1.9635
    ],
    "extent": [
     0.465,
@@ -664,10 +616,10 @@
    "id": "at-af03",
    "role": "store",
    "position": [
-    -0.05,
-    -1.75,
+    2.95,
+    1.85,
     1.3,
-    -2.3562
+    1.1781
    ],
    "extent": [
     0.292,
@@ -680,8 +632,8 @@
    "id": "at-af04",
    "role": "store",
    "position": [
-    -1.15,
-    -1.85,
+    2.15,
+    -1.35,
     1.3,
     2.7489
    ],
@@ -696,10 +648,10 @@
    "id": "at-af05",
    "role": "store",
    "position": [
-    0.75,
-    1.55,
+    -0.35,
+    -2.55,
     1.3,
-    -2.7489
+    0.3927
    ],
    "extent": [
     0.649,
@@ -712,8 +664,8 @@
    "id": "at-af06",
    "role": "store",
    "position": [
-    1.05,
-    -0.55,
+    -1.05,
+    -1.85,
     1.3,
     2.7489
    ],
@@ -728,10 +680,10 @@
    "id": "at-af07",
    "role": "store",
    "position": [
-    0.15,
-    -2.65,
+    -1.95,
+    -0.85,
     1.3,
-    0.0
+    -2.7489
    ],
    "extent": [
     0.302,
@@ -744,26 +696,10 @@
    "id": "at-af08",
    "role": "store",
    "position": [
-    -1.85,
-    -1.05,
+    -0.15,
+    -1.75,
     1.3,
     -2.7489
-   ],
-   "extent": [
-    0.62,
-    0.682,
-    0.943
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af09",
-   "role": "store",
-   "position": [
-    -1.15,
-    -0.85,
-    1.3,
-    1.5708
    ],
    "extent": [
     0.39,
@@ -773,13 +709,29 @@
    "built": false
   },
   {
-   "id": "at-af011",
+   "id": "at-af09",
    "role": "store",
    "position": [
-    -0.95,
-    1.35,
+    -0.25,
+    1.15,
     1.3,
     0.0
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af010",
+   "role": "store",
+   "position": [
+    1.35,
+    -0.65,
+    1.3,
+    -2.7489
    ],
    "extent": [
     0.55,
@@ -789,13 +741,13 @@
    "built": false
   },
   {
-   "id": "at-af012",
+   "id": "at-af011",
    "role": "store",
    "position": [
-    0.95,
     0.45,
+    1.65,
     1.3,
-    0.3927
+    2.7489
    ],
    "extent": [
     0.39,
@@ -805,13 +757,13 @@
    "built": false
   },
   {
-   "id": "at-af013",
+   "id": "at-af012",
    "role": "store",
    "position": [
-    -0.55,
-    -1.75,
+    -1.15,
+    -0.85,
     1.3,
-    -3.1416
+    1.5708
    ],
    "extent": [
     0.292,
@@ -824,26 +776,10 @@
    "id": "at-af014",
    "role": "store",
    "position": [
-    1.05,
-    -1.25,
+    0.95,
+    0.45,
     1.3,
-    -0.7854
-   ],
-   "extent": [
-    0.41,
-    0.422,
-    0.268
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af015",
-   "role": "store",
-   "position": [
-    1.65,
-    -0.65,
-    1.3,
-    -3.1416
+    0.3927
    ],
    "extent": [
     0.302,
@@ -853,7 +789,7 @@
    "built": false
   },
   {
-   "id": "at-bf016",
+   "id": "at-bf015",
    "role": "store",
    "position": [
     -1.05,
@@ -869,13 +805,13 @@
    "built": false
   },
   {
-   "id": "at-bf017",
+   "id": "at-bf016",
    "role": "store",
    "position": [
     -1.75,
-    -3.05,
+    -1.65,
     3.9,
-    1.9635
+    1.5708
    ],
    "extent": [
     0.39,
@@ -885,11 +821,11 @@
    "built": false
   },
   {
-   "id": "at-bf018",
+   "id": "at-bf017",
    "role": "store",
    "position": [
     -1.85,
-    -1.95,
+    -2.65,
     3.9,
     1.5708
    ],
@@ -901,7 +837,7 @@
    "built": false
   },
   {
-   "id": "at-bf019",
+   "id": "at-bf018",
    "role": "store",
    "position": [
     -1.65,
@@ -917,11 +853,11 @@
    "built": false
   },
   {
-   "id": "at-bf020",
+   "id": "at-bf019",
    "role": "store",
    "position": [
-    -1.65,
-    -3.55,
+    -1.55,
+    -3.45,
     3.9,
     -3.1416
    ],
@@ -933,13 +869,29 @@
    "built": false
   },
   {
-   "id": "at-bf022",
+   "id": "at-bf020",
    "role": "store",
    "position": [
-    -0.65,
-    -0.55,
+    -1.15,
+    -0.45,
     3.9,
-    -0.3927
+    0.0
+   ],
+   "extent": [
+    0.49,
+    0.493,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "at-bf021",
+   "role": "store",
+   "position": [
+    0.15,
+    1.85,
+    3.9,
+    0.3927
    ],
    "extent": [
     0.55,
@@ -949,13 +901,13 @@
    "built": false
   },
   {
-   "id": "at-bf023",
+   "id": "at-bf022",
    "role": "store",
    "position": [
-    -0.35,
-    1.95,
+    0.15,
+    0.05,
     3.9,
-    0.0
+    -1.9635
    ],
    "extent": [
     0.465,
@@ -965,13 +917,13 @@
    "built": false
   },
   {
-   "id": "at-bf024",
+   "id": "at-bf023",
    "role": "store",
    "position": [
-    -1.65,
-    -0.45,
+    -2.15,
+    -1.75,
     3.9,
-    0.0
+    1.5708
    ],
    "extent": [
     0.39,
@@ -984,10 +936,26 @@
    "id": "at-af10",
    "role": "store",
    "position": [
-    1.05,
-    -3.15,
+    -1.45,
+    2.15,
     1.3,
     -1.5708
+   ],
+   "extent": [
+    0.465,
+    0.467,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af11",
+   "role": "store",
+   "position": [
+    1.95,
+    0.65,
+    1.3,
+    -2.7489
    ],
    "extent": [
     0.39,
@@ -1000,15 +968,47 @@
    "id": "at-af12",
    "role": "store",
    "position": [
-    2.15,
-    -0.15,
+    1.05,
+    -3.15,
     1.3,
     -1.5708
    ],
    "extent": [
-    0.945,
-    0.4,
-    0.715
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af13",
+   "role": "store",
+   "position": [
+    2.15,
+    -0.25,
+    1.3,
+    -1.1781
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af14",
+   "role": "store",
+   "position": [
+    2.85,
+    -1.15,
+    1.3,
+    -2.3562
+   ],
+   "extent": [
+    0.41,
+    0.422,
+    0.268
    ],
    "built": false
   }
@@ -1148,7 +1148,245 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/2-StoreWheel",
+   "id": "sawn-street/SawnStore/2-Tackle0",
+   "mesh": "ARGWtTackle0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.6,
+    -1.9,
+    5.65
+   ],
+   "yaw": 0.2,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/3-Tackle1",
+   "mesh": "ARGWtTackle1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.6,
+    -1.35,
+    5.65
+   ],
+   "yaw": 1.4,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/4-Tackle0",
+   "mesh": "ARGWtTackle0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.6,
+    1.1,
+    5.65
+   ],
+   "yaw": 0.7,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/5-Tackle1",
+   "mesh": "ARGWtTackle1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2,
+    1.7,
+    5.65
+   ],
+   "yaw": 2.0,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/6-Tackle0",
+   "mesh": "ARGWtTackle0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2,
+    -1.5,
+    5.65
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/7-Tackle1",
+   "mesh": "ARGWtTackle1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.6,
+    1.75,
+    5.65
+   ],
+   "yaw": 2.6,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/8-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3,
+    -1.25,
+    3.25
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/9-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3,
+    -2.05,
+    3.25
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/10-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3,
+    -2.85,
+    3.2
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/11-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3,
+    1.75,
+    3.2
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/12-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.3,
+    2.55,
+    3.2
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/13-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.72,
+    -1.2,
+    3.78
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/14-HangCoil",
+   "mesh": "ARGWtHangCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.72,
+    0.75,
+    3.78
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/15-StorePoleRack",
+   "mesh": "ARGWtStorePoleRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    2.35,
+    1.3
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/16-StoreAnchor",
+   "mesh": "ARGWtStoreAnchor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.35,
+    -1.05,
+    1.28
+   ],
+   "yaw": 0.7,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/17-StoreCoil",
+   "mesh": "ARGWtStoreCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.55,
+    1.55,
+    1.3
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/18-StoreBlocks",
+   "mesh": "ARGWtStoreBlocks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    1.15,
+    1.3
+   ],
+   "yaw": 0.35,
+   "scale": 1.0,
+   "section": "sawn-street/SawnStore"
+  },
+  {
+   "id": "sawn-street/SawnStore/19-StoreWheel",
    "mesh": "ARGWtStoreWheel",
    "type": "STAT",
    "slot": null,
@@ -1162,7 +1400,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/3-StoreCounter",
+   "id": "sawn-street/SawnStore/20-StoreCounter",
    "mesh": "ARGWtStoreCounter",
    "type": "STAT",
    "slot": null,
@@ -1176,7 +1414,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/4-StoreShelf0",
+   "id": "sawn-street/SawnStore/21-StoreShelf0",
    "mesh": "ARGWtStoreShelf0",
    "type": "STAT",
    "slot": null,
@@ -1190,7 +1428,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/5-StoreShelf1",
+   "id": "sawn-street/SawnStore/22-StoreShelf1",
    "mesh": "ARGWtStoreShelf1",
    "type": "STAT",
    "slot": null,
@@ -1204,7 +1442,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/6-StoreShelf2",
+   "id": "sawn-street/SawnStore/23-StoreShelf2",
    "mesh": "ARGWtStoreShelf2",
    "type": "STAT",
    "slot": null,
@@ -1218,7 +1456,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/7-StoreRack",
+   "id": "sawn-street/SawnStore/24-StoreRack",
    "mesh": "ARGWtStoreRack",
    "type": "STAT",
    "slot": null,
@@ -1232,7 +1470,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/8-StoreBunk",
+   "id": "sawn-street/SawnStore/25-StoreBunk",
    "mesh": "ARGWtStoreBunk",
    "type": "STAT",
    "slot": null,
@@ -1246,7 +1484,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/9-StoreLocker",
+   "id": "sawn-street/SawnStore/26-StoreLocker",
    "mesh": "ARGWtStoreLocker",
    "type": "STAT",
    "slot": null,
@@ -1260,7 +1498,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/10-StoreDress0",
+   "id": "sawn-street/SawnStore/27-StoreDress0",
    "mesh": "ARGWtStoreDress0",
    "type": "STAT",
    "slot": null,
@@ -1274,7 +1512,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/11-StoreDress1",
+   "id": "sawn-street/SawnStore/28-StoreDress1",
    "mesh": "ARGWtStoreDress1",
    "type": "STAT",
    "slot": null,
@@ -1288,7 +1526,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/12-StoreLamp",
+   "id": "sawn-street/SawnStore/29-StoreLamp",
    "mesh": "ARGWtStoreLamp",
    "type": "STAT",
    "slot": null,
@@ -1302,7 +1540,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/13-StoreLamp2",
+   "id": "sawn-street/SawnStore/30-StoreLamp2",
    "mesh": "ARGWtStoreLamp2",
    "type": "STAT",
    "slot": null,
@@ -1316,7 +1554,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/14-StoreLamp2",
+   "id": "sawn-street/SawnStore/31-StoreLamp2",
    "mesh": "ARGWtStoreLamp2",
    "type": "STAT",
    "slot": null,

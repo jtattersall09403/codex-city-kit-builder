@@ -147,7 +147,7 @@ class Room:
     def books(s, id, titles, on, why, kind='household'):
         """Real books, by title: ids of kits/core/furnish/books.jsonl."""
         s.things.append(dict(id=id, role='goods', put=dict(on=on), goods=kind, owner=s.whose, amount='full', items=[f'{q}' for q in titles], why=why))
-    def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.36, seed=0, turn=None, amount='full', **k):
+    def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.48, seed=0, turn=None, amount='full', **k):
         """Shelves let in between two ribs, and what lies on each board: stock is a row a board, (items, why)."""
         from wt_dress import sideshelf
         m, tops = sideshelf(P, back, x0, x1, hs, side, deep, z, seed=seed, **k); s.put(key, m)

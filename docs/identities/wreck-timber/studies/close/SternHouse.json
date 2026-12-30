@@ -5,11 +5,11 @@
   "sawn-street-8.jpg"
  ],
  "renders_sha": [
-  "90447e86241f57bd268d1b1eec537d3340c3a95b7509c77a8cb4f73cba4ad7b5"
+  "0c26cf66322ca7df0d66c56fb20a1af6a7dd18ba9dd2f41c8b94d379eaa0e531"
  ],
  "whole": {
-  "says": "hull shape, ribs, nets and lantern carry it; study far richer in goods (stove corner, baskets, shelves, curtain) and dark worn timber; ours bare, over-bright, flat white panes, faceted leaves and floats",
-  "score": 62
+  "says": "ribs, knees, ceiling net, lantern and windows built and well formed; study richer in deep weathered wood with blue-grey tones, curtain, filled shelves, hung goods, stove corner and floor goods; ours streaked orange planks, flat bright panes, thin dressing, pale flat cloth and faceted herbs",
+  "score": 70
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.8
    ],
    "render": 1,
-   "there": "net, plain rope, post, knee brace, plank wall",
-   "says": "study richer: wound floats on the rope, pots and twine on shelf, deeper grain; ours timber good, net edge bare",
-   "score": 72
+   "there": "ceiling net, rope, post and knee",
+   "says": "knee and net built well; study has rope-wound floats and relief planks, shelf; ours grain stretched and streaked",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.2
    ],
    "render": 1,
-   "there": "net, lantern, beams, second hanging net",
-   "says": "net as good; study has floats, loose cords, heavier lantern; ours lantern panes a flat cream card",
-   "score": 76
+   "there": "ceiling net, hung net, lantern",
+   "says": "net and lantern near; study has floats, hanging lines and block, knotted cord; ours cord smooth and pale",
+   "score": 84
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "net, beam, stacked faceted floats, pale cloth strip, herbs",
-   "says": "study richer: hewn beam, curtain on rod and rings, cords; ours white stiff untextured cloth, faceted float stack",
-   "score": 55
+   "there": "net, stacked corks, sagging cloth, beam, hung herbs",
+   "says": "study's adzed beam and roped curtain rail crisper; ours faceted corks, plastic-smooth cloth, flat herb shapes",
+   "score": 68
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "brace and post behind a bunch of flat leaves",
-   "says": "study richer: hewn timber, pots on shelf; ours leaves flat card polygons hiding the joint",
-   "score": 55
+   "there": "post, knee, faceted leaf bunch",
+   "says": "timbers near but streaked; leaf bunch is flat paper polygons hiding the knee; no shelf",
+   "score": 70
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "port frame on rib, plank wall, a side board (shutters inside not counted)",
-   "says": "frame and rib near; study richer: shelf, herbs, rope coil, plank relief; ours bare wall, flat panes",
-   "score": 68
+   "there": "glazed window on rib, shutter leaf, planks",
+   "says": "rib and frame built (shutters not counted); no shelf, herbs or rope coil beside; planks streaked red with flat patches",
+   "score": 70
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.0
    ],
    "render": 1,
-   "there": "open rack with a few pots under a net, chest, bench, lantern",
-   "says": "study richer: hung trinkets, garlic, hammock, baskets, coiled rope, cushion, net, iron-bound chest; ours sparse, thin rack",
-   "score": 48
+   "there": "ribs, open rack with net, chest, bench, lantern",
+   "says": "ribs good; study richer: hung strings, hammock, shelf row, cushions and net on bench; ours thin rack, bare bench, pale flat panes",
+   "score": 64
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.0
    ],
    "render": 1,
-   "there": "windows, plank bench, basket, bunks, table with candles",
-   "says": "study richer: full striped curtain, coils, cushions, nets, leaded round panes, table goods; ours bench bare, curtain a thin strip, panes flat white",
-   "score": 52
+   "there": "two windows, bench, bunk frame, narrow hanging, table",
+   "says": "study far richer: full curtain, leaded roundels, dressed bench; ours curtain a thin flat strip, blank panes, plain bunk, bare bench",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "port frame on rib, planking",
-   "says": "study richer: shelf on brackets, gloves, herbs; ours bare, glossy streaks, flat pane",
-   "score": 64
+   "there": "window on rib, planks",
+   "says": "frame near; no bracketed shelf or peg goods; flat bright pane and smeared planks",
+   "score": 62
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.4
    ],
    "render": 1,
-   "there": "blocky stove, pot, sack, plank floor",
-   "says": "study far richer: iron stove with hinges and legs, log stack, kettle, pan, basket; ours stove a tan box, no logs or kettle",
-   "score": 35
+   "there": "stove, pot and sack",
+   "says": "study's black iron stove with legs, hinges and hearth plate far richer; ours pale blotched boxy stove, no hearth plate; logs, pot and sack stand-ins",
+   "score": 48
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flat mat, basket with sticks, chest, sack",
-   "says": "study richer: woven mat with thick fringe, three full baskets; ours mat a flat grid with a pale square patch, sack smooth",
-   "score": 48
+   "there": "rug, sack, basket, chest",
+   "says": "mostly stand-ins (rush rug, sack, basket, chest)",
+   "score": null
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.7
    ],
    "render": 1,
-   "there": "table and stool with candles",
-   "says": "table and stool sound; study richer: chunky worn legs, rungs, twine, knife, bowl; ours thin, grey, top nearly bare",
-   "score": 70
+   "there": "small table, stool",
+   "says": "mostly stand-ins (small table, stool)",
+   "score": null
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.6
    ],
    "render": 1,
-   "there": "curved rib, planking, table leg",
-   "says": "near equal; study has more grain relief and colour",
-   "score": 85
+   "there": "rib and floor planks",
+   "says": "rib and boards built; study's deeper grain, gaps and tone changes; ours streaked and uniform",
+   "score": 84
   }
  ],
- "whole_sha": "637cd9c7ae573766617360be8209f023e99f72fa946a60ad6d04c0da5573be5e"
+ "whole_sha": "8f6f8350f897d00ceeca50efa6e1653543a685ec4a54bc945d64200448da7509"
 }
