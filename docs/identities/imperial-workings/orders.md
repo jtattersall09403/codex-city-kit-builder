@@ -24,3 +24,12 @@ The owner, today: the judging "should be done in part based on the whole image a
 4. Cure by what comes up most often across the squares, in the shared parts first, so one cure lifts many. Then read those pairs again.
 
 **Books**, where any of your rooms or scenes has them. The owner: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." Choose real ones by title from `kits/core/furnish/books.jsonl` for that room and its people, and lay them by `goods` rows. The README's "What a player can take" has the rule. Books are never a building material: no wall, hill or ceiling of them.
+
+## The bar against a study is quality and detail, not likeness (changes the order above)
+
+The owner: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%".
+
+1. Merge `origin/main` again: `tools/closeup.py` now takes a score for each square, not a word. It passes at 95 per cent of the study's quality and detail, for the whole and for the mean of the squares that count. One weaker square no longer fails a picture.
+2. Another shape, colour or design that is as well made and as rich scores full. What is odd or impossible in the study, or that you leave out on purpose, goes under "leave" in its row and to the reader, and is not counted.
+3. A pair must show the same thing. A square of trees is held against our trees or not counted, never against a wall.
+4. Do not change a design to look more like its study. Raise what is poorer made.
