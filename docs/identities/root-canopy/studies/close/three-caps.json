@@ -5,11 +5,11 @@
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "507713e35c67597787e306dccd33a3eead79c63625d901e15c16c029aadbb9b2"
+  "a7fb7eff61f73e7d58f714f3422d68b1ee2243e56f480923a4e5dc367810b5cb"
  ],
  "whole": {
-  "says": "Study richer: caps and stems ridged and knotted, door lanterns, crates, canoes, a great mossy fallen tree with roots, dark littered shore. Ours has the three caps well, but the stems are smoother, the door front is bare, the fallen log is a plain cylinder buried in ferns, the islets are bare smooth earth, the stair thin.",
-  "score": 70
+  "says": "Study richer in material, wear and fullness: deeply fissured stem, thick wooden stair, lit and furnished doorway, littered dark banks, mossy barked log with broken roots. Ours has good caps and pier, but a smooth streaked stem, bare smooth mud mounds, a thin slat stair and a plain tan log.",
+  "score": 68
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "dense cypress crowns, snag trunk",
-   "says": "Not counted: free-standing trees and sky.",
+   "there": "free-standing tree crowns and a broken trunk",
+   "says": "Not counted: only free-standing trees, the game's own, and sky.",
    "score": null
   },
   {
@@ -36,9 +36,9 @@
     4
    ],
    "render": 1,
-   "there": "left side of the great cap: red pored top with grass tufts, plain rim band, gills, chimes, stem, one shelf",
-   "says": "Study richer: torn ragged veil peeling off the rim, deep radial gill folds meeting the stem, peeling flap on the stem. Ours rim is a clean smooth band, gills are shallow painted waves that do not run into the stem, stem flat.",
-   "score": 72
+   "there": "cap top with tufts, pale torn rim band, gills, stem top",
+   "says": "Study richer in depth and edges: deep sharp gills and ragged torn skin with hanging shreds. Ours gills are shallow and soft, the rim a plain pale skirt, tufts sparse and separate.",
+   "score": 78
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "right side of the great cap with grass, rim band, chimes, gills",
-   "says": "Study richer: deep sharp gill folds radiating from the stem, hanging rim shreds, chime with visible ring and cords. Ours gills are a near flat textured sheet, the rim has no shreds, the chime tubes float without cords.",
-   "score": 70
+   "there": "cap rim, gills, hanging chimes",
+   "says": "Study richer in form: crisp deep gill ribs radiating into the stem, finer chime. Ours gills are a soft mottled surface and the chime a clump of dark sticks with hardly a hanger.",
+   "score": 75
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.3
    ],
    "render": 1,
-   "there": "cypress crown with hanging moss",
-   "says": "Not counted: free-standing tree.",
+   "there": "cypress crown",
+   "says": "Not counted: a free-standing tree, the game's own.",
    "score": null
   },
   {
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "left cap, stem and four shelf brackets",
-   "says": "Cap is on a par in form and pore texture. Stem smoother with weaker ridges and no mottling; shelves thin and uniform.",
-   "score": 88
+   "there": "left cap, stem, shelf brackets",
+   "says": "Study a little richer: mottled pitted cap and solid shelf fungi. Ours shelves are thin pale blades and the stem a smooth streak.",
+   "score": 85
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.3
    ],
    "render": 1,
-   "there": "main stem with two small windows, shelves, door frame, one lantern, stair foot",
-   "says": "Study richer: deep bark folds, splits and a peeled slab, framed windows with sills and hoods, two lanterns at the door head. Ours stem is a smooth cone with a flat fibre texture, windows tiny with thin frames, door head bare beyond the hood (the absent leaf is left out).",
-   "score": 62
+   "there": "main stem, shelf brackets, small windows, open doorway, hanging lantern on post",
+   "says": "Study far richer in depth and wear: torn bark folds and fissures, peeling flap, deep-framed lit windows, lanterns at the door head. Ours stem is a smooth streaked cone, windows small and nearly flush, brackets thin fins, doorway a bare arch with no lanterns.",
+   "score": 58
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.1
    ],
    "render": 1,
-   "there": "window, lantern, open curved stair with thin rail, third cap",
-   "says": "Study richer: thick worn wooden treads, posts and roped rail, warm light on bark. Ours treads are thin pale flat slats on a wire-like rail, stem ridges and splits missing.",
-   "score": 68
+   "there": "stem windows, stair with thin rail, third cap",
+   "says": "Study far richer: thick wooden treads, roped posts, cracked bark, lantern-lit door at the head. Ours stair is thin pale slats with wire-like rails that read as a metal fire stair, and the stem is smooth.",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     7
    ],
    "render": 1,
-   "there": "game cypresses",
-   "says": "Not counted: free-standing tree and far swamp.",
+   "there": "free-standing cypresses",
+   "says": "Not counted: free-standing trees, the game's own.",
    "score": null
   },
   {
@@ -134,9 +134,9 @@
     9.2
    ],
    "render": 1,
-   "there": "left islet with reeds, ferns, shrubs, a sunken canoe",
-   "says": "Study richer: dark soil with litter, stones and dead wood, red shelf shells at the stem foot, canoe with planks and thwarts. Ours earth is smooth orange mound and flat dark patch, no shells or litter, canoe a thin shallow hull hidden in stalks.",
-   "score": 55
+   "there": "islet, reeds, small plants, canoe",
+   "says": "Study richer in material and fullness: dark littered soil, shelf shells, dense ferns, boards in the canoe. Ours islet is a smooth bare orange-brown mound, reeds and tufts are thin, evenly spaced single cards, no shells or litter.",
+   "score": 58
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     8.9
    ],
    "render": 1,
-   "there": "pier with posts and lashings, doorway, lantern on a pole, a few baskets, stair",
-   "says": "Pier is nearly as good. Study richer: two wall lanterns, crates, planters, nets, a full canoe. Ours door wall is bare: two small baskets, no crates, planters or nets.",
-   "score": 65
+   "there": "plank pier with posts, doorway, baskets, lantern post, canoe",
+   "says": "Pier and posts about as good. Study richer around the door: crates, planters, nets heaped on the shore, lit lanterns. Ours has two small baskets, an empty yard and a blank doorway.",
+   "score": 68
   },
   {
    "square": "C3",
@@ -162,24 +162,24 @@
     8
    ],
    "render": 1,
-   "there": "stair foot, smooth log, small glow, ferns, bare banded earth bank",
-   "says": "Study richer: mossy barked log, glowing mushroom cluster, crates, littered shore with sticks, stones and tufts. Ours log is a plain smooth tube with a flat cut end, mushrooms barely visible, bank is smooth striped clay.",
-   "score": 45
+   "there": "stair foot, fallen log, shore with plants",
+   "says": "Study far richer: furrowed mossy log, glowing mushrooms, crates, dark litter and roots on the bank. Ours log is a smooth tan cylinder with no moss, the bank bare smooth mud, the mushrooms nearly hidden.",
+   "score": 50
   },
   {
    "square": "C4",
    "shows": "log end with broken roots and branches, reeds, lily pads, far buttress trunk",
    "ours": [
-    5.8,
-    6.2,
-    8.4,
-    8
+    6.4,
+    6.3,
+    8.6,
+    8.2
    ],
    "render": 1,
-   "there": "log behind large ferns, banded earth bank, reeds",
-   "says": "Study far richer: shattered log end, twisting roots and branches reaching into the water, moss. Ours has no broken end, no roots or branches, no moss; the bank is smooth clay with stripe banding.",
-   "score": 35
+   "there": "log end behind ferns, bare bank, reeds",
+   "says": "Study far richer: broken split log end with spreading roots and moss over the water. Ours log end has no splinters or roots, is hidden behind ferns, on a smooth bare mound.",
+   "score": 45
   }
  ],
- "whole_sha": "57a61f8b9b9ad54861dacb817a28e813e35aef37aac832ebf2fd35d8daeabdd8"
+ "whole_sha": "236355d96807ace335ebbf4b6f2ac10303db5b7b3fdc438dcedaf41635255215"
 }

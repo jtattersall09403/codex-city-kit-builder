@@ -5,11 +5,11 @@
   "hung-family.jpg"
  ],
  "renders_sha": [
-  "59b589d831129863ae04c2a35ad19f8fa32a36cff54291fa3760e3eaf8f750ea"
+  "2d3ca5e4417b935060c3f64c10200f5465eae657a441249810703b0ddf9a2a15"
  ],
  "whole": {
-  "says": "Study richer: furs and coarse woven bedding, bow, quiver, sausages and sack, thinner irregular withies with moss. Ours has a repeating wall tile, frayed straw slabs for blankets, smeared pillows, loose white slivers on floor and mat.",
-  "score": 72
+  "says": "Study richer: furs and coarse woven bedding, bow, quiver, sausages and sack, thin irregular withies with moss. Ours has a repeating wall tile of spindle blades, frayed straw slabs for blankets, smeared pillows and loose white slivers on floor and mat. Chest and loose things not counted.",
+  "score": 74
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "window, post, cords of pendants, herb bundle, wicker",
-   "says": "Study richer: wicker is a repeating spindle tile with no woven depth or moss; window stitching a blurred painted stripe; pendants are faceted lumps.",
-   "score": 68
+   "there": "hide window, battens, post, cord of hung charms, herb bunch",
+   "says": "Study richer: wicker is a repeating spindle tile with no woven rods or moss; window seam is a blurred dashed stripe; charms are faceted lumps and plain blades; bunch leaves are flat dark cards. Frame and lashings near.",
+   "score": 70
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     4.6
    ],
    "render": 1,
-   "there": "wicker, lashed posts, bow, roll, brushes, gourd net, window",
-   "says": "Study richer: wicker a repeating flat tile; no strung bow read or fletched quiver (thin stick and plain tube); window seam blurred.",
+   "there": "wicker, posts, a thin stick and tube, rope loop, brushes, gourd net, window",
+   "says": "Study richer: wicker is a flat repeating tile; no bow that reads as strung and no fletched quiver (thin stick and plain brown tube); hanks are bare straight rods.",
    "score": 66
   },
   {
@@ -50,8 +50,8 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, two windows, gourd net, hung roots, wicker",
-   "says": "Study richer: wicker tile repeats and reads flat; window seams smeared; lantern hide smooth with no vein marks or stitched ribs. Frame and lashings near.",
+   "there": "faceted lantern, windows, gourd net, wicker",
+   "says": "Study richer: wicker tile reads flat; lantern hide is smooth with no vein marks or stitched ribs; window seams blurred; a hung brown strip reads as scraps. Frame and lashings near.",
    "score": 74
   },
   {
@@ -64,9 +64,9 @@
     3.6
    ],
    "render": 1,
-   "there": "wicker, lashed post, hung herb bunches, rope ring",
-   "says": "Study richer: wicker is a regular tile with black gaps, no rods or moss; lower bunch is bare wire sticks; no sausages or sack. Bound leaf bunches are near.",
-   "score": 70
+   "there": "wicker, leaning post, lashed herb and maize bunches, rope ring",
+   "says": "Study richer: wicker is a regular tile with black gaps, no rods or moss; bunches are flat blade cards and bare wire sticks; sack and sausages are loose things. Post near.",
+   "score": 72
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "tall window, post, wicker, pendant cords, bed edge",
-   "says": "Study richer: stitched seam is a blurred stripe; wicker flat tile; no tooth and feather charms; straw mat edge where the fur is.",
-   "score": 65
+   "there": "tall hide window, post, wicker, strung bow stave, straw blanket edge",
+   "says": "Study richer: stitched seam is a blurred dashed stripe; wicker a flat tile; no tooth and feather charms here; straw edge where the fur is.",
+   "score": 66
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "far bed with pillow and straw throw, window, hung bunches, wicker",
-   "says": "Study richer: fur and stitched pads against smooth plain cushions and a ragged straw slab; wicker tiled.",
-   "score": 68
+   "there": "far bed with pads and straw throw, log frame, hung brushes, window",
+   "says": "Study richer: coarse stitched pads and fur against smooth plain cushions, a flat red disc and a jagged straw slab; wicker tiled. Log frame near.",
+   "score": 70
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "bed end, shelf with two pale vessels, gourd net, window, cradle",
-   "says": "Study richer: shelf goods are two smooth pale discs, no bowl, tool or knife grain; no fur; gourd net small and thin.",
-   "score": 68
+   "there": "shelf with two pale pots, bed with straw throw, gourd net, cradle",
+   "says": "Study richer: shelf holds two smooth pale discs, no bowl or knife grain (candle not counted); straw throw jagged against fur; gourd net small and thin. Cradle and bench good.",
+   "score": 70
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.6
    ],
    "render": 1,
-   "there": "wicker wall, curved post, cradle hood, hung grass and rope ring",
-   "says": "Study richer: wicker tile repeats in bands with black dashes; post lashings and rods cruder; no sack or full herb bunch. Cradle is good.",
+   "there": "wicker wall, curved lashed post, cradle hood",
+   "says": "Study richer: wicker tile repeats in bands with black dashes; post lashings and rods read as striped hose; no full bunch or sack. Cradle good.",
    "score": 68
   },
   {
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "near bed with straw throw, two pillows, woven side band",
-   "says": "Study richer: fur and burlap weave against pillows smeared with streaked texture and a ragged flat straw sheet with a dark void under it. Side band near.",
+   "there": "near bed with straw throw, pillows, woven side band",
+   "says": "Study richer: fur and burlap weave against pillows smeared with streaked texture and a ragged straw sheet over a dark void. Side band and timber near.",
    "score": 55
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed rail, straw throw edge, plank floor, mat with cord edge",
-   "says": "Study richer: mat weave is a flat checker, not herringbone; fringe is sparse white spikes; white slivers strewn on planks; straw edge jagged cards. Planks and rail near.",
-   "score": 70
+   "there": "bed rail, straw edge, fringed mat, planks",
+   "says": "Study richer: mat weave is a flat checker, not herringbone; fringe is sparse white spikes; white slivers strewn on planks; straw edge is jagged cards. Planks and rail near.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "mat, planks, bench leg, cradle",
-   "says": "Study richer: flat checker mat with no wear; fringe and litter read as white needles lying over it. Planks and cradle near.",
-   "score": 72
+   "there": "mat with corded border, planks, bench leg, cradle",
+   "says": "Study richer: flat checker mat with little wear; white needle fringe and stray slivers read as litter. Planks and cradle near.",
+   "score": 74
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "cradle, wattle wall, floor, plain box (chest and rope not counted)",
-   "says": "Study richer: wall behind is the dashed spindle tile without depth. Cradle weave and floor near equal.",
-   "score": 78
+   "there": "cradle, plain box with two wire hoops, wicker wall",
+   "says": "Cradle and floor near equal. Study richer in the wall behind: ours is the dashed tile without depth. The chest is left out and not counted, though ours reads as a plain block with floating hoops.",
+   "score": 80
   }
  ],
- "whole_sha": "7773162ed97fff83b0d02169b96c43a2140d7dbedd13b2e9480134381031db53"
+ "whole_sha": "7c82db992ab09dcfcfb59a28a537a2ef8078ed28b03d72f17b9c8578a4552749"
 }

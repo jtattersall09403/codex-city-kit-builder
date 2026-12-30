@@ -5,11 +5,11 @@
   "trunk-hall.jpg"
  ],
  "renders_sha": [
-  "ad3eecb57d4f7e328e327300901940d6d6c78a5cbb190ffd9566b7a655b550ae"
+  "47c3c261d368920d997b70f6c34ac8a9d2a29134d52f37fe45677f27313d4425"
  ],
  "whole": {
   "says": "architecture near equal; study richer in small goods: tools laid on shelves and benches, baskets, hides and herb rope, furs on the bed",
-  "score": 88
+  "score": 87
  },
  "squares": [
   {
@@ -23,8 +23,8 @@
    ],
    "render": 1,
    "there": "adzed vault wall and arch rib",
-   "says": "near equal; ours a little softer and smeared, rib without tool cuts",
-   "score": 94
+   "says": "near equal; ours wall a softer smear with a honeycomb pattern showing, rib without tool cuts",
+   "score": 93
   },
   {
    "square": "A2",
@@ -37,8 +37,8 @@
    ],
    "render": 1,
    "there": "ribs, roof hatch plate, lanterns",
-   "says": "study richer: roped bracing over the hatch, seam in boards; ours hatch a flat plate and window outside the box's edge",
-   "score": 87
+   "says": "study richer: roped bracing over the hatch, seam and beam in the boards; ours hatch a flat bevelled plate",
+   "score": 86
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "hatch plate, lantern, ribs, window frame",
+   "there": "hatch plate, lantern, ribs",
    "says": "study richer: hatch ropes and beam; ours hatch a flat faceted disc",
-   "score": 86
+   "score": 85
   },
   {
    "square": "A4",
@@ -65,8 +65,8 @@
    ],
    "render": 1,
    "there": "arch rib and adzed wall",
-   "says": "equal in form, grain and wear; the study rib shows slightly more cut marks",
-   "score": 95
+   "says": "near equal; study wall and rib show more cut marks, ours a smeared grain",
+   "score": 94
   },
   {
    "square": "B1",
@@ -80,7 +80,7 @@
    "render": 1,
    "there": "tool rail, shelf top with one shallow dish and mallet",
    "says": "study richer: basket, figures, chisel racks below (masks left out); ours shelf top nearly bare, plain dish",
-   "score": 75
+   "score": 74
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.6
    ],
    "render": 1,
-   "there": "stave rack, coil, end wall, table and stool",
-   "says": "near equal; study's frame heavier with shaped bows",
+   "there": "stave rack, hung nets, end wall, table and stool",
+   "says": "near equal; study frame heavier with shaped bows",
    "score": 92
   },
   {
@@ -122,7 +122,7 @@
    "render": 1,
    "there": "post with leaf bunches, tool rail, staves",
    "says": "rail equal; study richer: rope hung with dried herbs and stakes, basket; ours wall below rail bare, leaves flat cards",
-   "score": 82
+   "score": 80
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "shelves with a few tool stubs, candles, green object, basket",
-   "says": "study far richer: many handled tools, wood blocks, basket, stones; ours shelves thin and a pale green lump that reads as nothing",
-   "score": 72
+   "there": "shelves with a few tool stubs, candles, a pale green lump, basket",
+   "says": "study far richer: many handled tools, wood blocks, baskets; ours shelves thin and the green lump reads as nothing",
+   "score": 71
   },
   {
    "square": "C2",
@@ -149,8 +149,8 @@
    ],
    "render": 1,
    "there": "basket of staves, shavings, mat, planks",
-   "says": "near equal; ours mat fringe is stiff pale pegs",
-   "score": 93
+   "says": "near equal; ours mat fringe is stiff pale pegs, curls evenly sprinkled",
+   "score": 92
   },
   {
    "square": "C3",
@@ -177,9 +177,9 @@
    ],
    "render": 1,
    "there": "bench with candle, clamp, stacked boards, stool",
-   "says": "study richer: tools on top, reed bundle, shavings; ours bench top nearly bare and candle glare",
-   "score": 76
+   "says": "study richer: tools on top, reed bundle, baskets; ours bench top nearly bare, candle glare",
+   "score": 75
   }
  ],
- "whole_sha": "fa7b62cba8020b24f6078a97db0c26c947961b1e1ca33b15d99f3d1ef6b60ac8"
+ "whole_sha": "bdbfc2f0c298d8e34d17f4237f84f2948c26e7a7ba8620da65c531aa32ff9109"
 }

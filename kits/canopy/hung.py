@@ -55,6 +55,7 @@ class Basket:
                 k = j//2
                 a = A[j:j+3]
                 P = s.at(a[None], z[:, None], -.03 if inside else 0)
+                W = s.at(a[None], z[:, None], .012 if inside else -.034)          # the dark behind the weave stands clear of it: nearer, it cuts every withy off where it passes behind a stake, and what is left reads as blades
                 c = np.cos(a)[None]
                 N = unit(np.stack([np.broadcast_to(np.cos(a)[None], P.shape[:2]), np.broadcast_to(np.sin(a)[None], P.shape[:2]), np.broadcast_to(((z/s.h-.45)*1.3)[:, None], P.shape[:2])], -1))*(-1 if inside else 1)
                 hide = k in s.hides and .24*s.h < (z0+z1)/2 < .80*s.h
@@ -65,7 +66,7 @@ class Basket:
                     w = float(s.prof(z).mean())
                     t = s.g.uniform(.80, 1.05)*(.80 if inside else 1.)
                     t *= .42          # what is seen between the withies: the stakes and the dark
-                    sheet(M, WICK, P, np.stack([np.broadcast_to((a-A[0])[None]*max(w, .4), P.shape[:2]), np.broadcast_to(z[:, None], P.shape[:2])], -1)/1.2, N, np.array([.62, 1., .74])[:, None, None]*np.ones((1, 3, 1))*t*s.wick)
+                    sheet(M, WICK, W, np.stack([np.broadcast_to((a-A[0])[None]*max(w, .4), P.shape[:2]), np.broadcast_to(z[:, None], P.shape[:2])], -1)/1.2, N, np.array([.62, 1., .74])[:, None, None]*np.ones((1, 3, 1))*t*s.wick)
                     if s.g.random() < (.55 if inside else .8):          # a withy's end left sticking out
                         q = s.at(s.g.uniform(a[0], a[-1]), s.g.uniform(z0, z1), 0)
                         d = np.array([-math.sin(m), math.cos(m), 0])*s.g.choice([-1, 1])

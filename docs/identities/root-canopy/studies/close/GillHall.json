@@ -5,11 +5,11 @@
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "8a9e913f32ab8e8ee7a1f806c3f0ffd5d82d0f80f4b6b492f16f3f88cbd30146"
+  "f25f112624f1fa533001c0da6c8d8d8e501e947f8f203a9673ff745915140c8a"
  ],
  "whole": {
-  "says": "study richer: veined layered gill plates, ribbed caps, dense pale twig mats; ours gills are flat jagged sheets with swirl paint, caps cut-off slabs, floor nearly free of twigs",
-  "score": 70
+  "says": "study richer: veined thin layered gill plates, round ribbed caps, dense pale twig mats; ours gills are broad flat sawtooth cards with ruled stripes, caps flat slabs with slatted cut undersides, floor nearly free of twigs",
+  "score": 66
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "foreground arch wood over flat jagged gill sheets, a stem",
-   "says": "study far richer: veined blades with edges and a ribbed cap; ours zigzag flat cards, swirl texture, brown backs showing",
-   "score": 50
+   "there": "foreground arch wood over flat jagged gill sheets, stem, a brown gap",
+   "says": "study far richer: veined blades with edges and a ribbed cap; ours zigzag flat cards, ruled stripes, brown backs showing through",
+   "score": 48
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "gill sheets in tiers, stem top",
-   "says": "study far richer: thin veined tiers, ragged layered folds; ours broad flat sawtooth polygons, swirl paint, one overlit",
-   "score": 48
+   "there": "broad gill sheets in tiers, stem tops",
+   "says": "study far richer: thin veined tiers, ragged layered folds; ours flat low-polygon sawtooth sheets, no thickness",
+   "score": 45
   },
   {
    "square": "A3",
@@ -51,8 +51,8 @@
    ],
    "render": 1,
    "there": "stem with slatted caps before gill sheets",
-   "says": "study richer: smooth ribbed cap with rim; ours cap is a cut fan of slats with open top and a gap from the stem, gills flat",
-   "score": 60
+   "says": "study richer: smooth ribbed cap with rim; ours cap a cut fan of slats with a rough open top, painted rim strip, gaps at the stem",
+   "score": 55
   },
   {
    "square": "A4",
@@ -65,8 +65,8 @@
    ],
    "render": 1,
    "there": "arch wood, flat gill sheets, two slatted caps",
-   "says": "study far richer: overlapping veined plates and a fine cap; ours flat cards, caps slatted",
-   "score": 50
+   "says": "study far richer: overlapping veined plates and a fine cap; ours flat cards, caps slatted and cut",
+   "score": 46
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "wall, slatted cap, stem, gill points",
-   "says": "wall near equal; study has fine gill folds and twig bush; ours cap slats open, no twigs",
-   "score": 82
+   "there": "wall, arch post, slatted cap, stem, gill points",
+   "says": "wall near equal; study has fine gill folds and a twig bush; ours cap slats open with see-through gaps, no twigs",
+   "score": 78
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stems with caps, bench, mushrooms",
-   "says": "study richer: rounded ribbed caps, table; ours caps flat-topped slabs with pale painted rim, stems' caps cut",
-   "score": 72
+   "there": "stems with flat caps, bench, mushrooms",
+   "says": "study richer: rounded ribbed caps; ours caps flat plates with a pale painted rim, several broken-looking (furniture left out)",
+   "score": 68
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.5
    ],
    "render": 1,
-   "there": "stem, deep arches, mushrooms, jar",
-   "says": "arches and stem near equal; ours caps poorer",
-   "score": 85
+   "there": "stems, deep arches, mushrooms, jar",
+   "says": "arches and stem near equal; ours caps poorer, jar plain",
+   "score": 82
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "wall, stem, broken slatted caps, gill points",
-   "says": "study richer: gill folds down the stem, twig bush; ours slats and box backs of caps show",
-   "score": 72
+   "there": "wall, stem, slatted caps, gill points",
+   "says": "study richer: gill folds down the stem, twig bush; ours box backs and slats of caps show",
+   "score": 68
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "mushroom drift, stem, wall, floor",
-   "says": "study far richer: dense white twig mats, rock, varied caps; ours few thin sticks, mushroom stems crude and caps faceted",
-   "score": 65
+   "there": "mushroom drift, stem foot, floor with a few sticks, big faceted caps in front",
+   "says": "study far richer: dense white twig mats, rock, varied caps; ours few dark sticks, caps faceted and glaring",
+   "score": 60
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.6
    ],
    "render": 1,
-   "there": "mushrooms, stem, crate, jar, floor",
-   "says": "study richer: twig mats round stem and path; ours sparse sticks, floor flat",
-   "score": 65
+   "there": "mushrooms, stems, crate, jar, floor with sticks",
+   "says": "study richer: twig mats round stem and path, cracked wet path; ours sparse sticks, flat floor",
+   "score": 64
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "great stem base, mushrooms, jar",
-   "says": "stem bark good (gloss left out); study richer: root flare in twig mats; ours stem goes straight into floor, mushrooms pale and faceted",
-   "score": 68
+   "there": "great stem foot, mushrooms, jar",
+   "says": "bark fair (gloss left out); study richer: root flare in twig mats and mushroom heap; ours stem foot bare, few small mushrooms",
+   "score": 62
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "mushroom bank, fallen sticks, a small dark sprig",
+   "there": "mushroom bank, fallen sticks, a dark rack-like sprig",
    "says": "study richer: twig bushes, soil heap; ours a flat-card sprig stand like a broken rack, no bushes",
-   "score": 68
+   "score": 65
   }
  ],
- "whole_sha": "4074afa870e44f3f3519df538033fabbbd94392c1978f79a194dcfc6f1f379a3"
+ "whole_sha": "2c9eadff510024b8960efadf2e50680c4083031eb1643712f5688c3b1bb0bb9d"
 }

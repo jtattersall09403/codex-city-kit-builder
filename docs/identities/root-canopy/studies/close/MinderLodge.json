@@ -5,11 +5,11 @@
   "minder-lodge.jpg"
  ],
  "renders_sha": [
-  "750637c5860cd7bb5b85730672b425ce465e9e2dc21c8810a62964f73bbfebaa"
+  "c06e680411ba0ea3ebbd1474f9ffd244a0f3d20899f89270d75944b3e43d827b"
  ],
  "whole": {
-  "says": "Study richer: round-rod wicker, fibrous roots, coarse woven cushions, patterned mat, egg in mossy basket, moss on floor. Ours has a repeating wall tile, smooth cream bedding, straw-card throw, a red ball and a pink spider shape that read as errors, white slivers. Loose things not counted.",
-  "score": 73
+  "says": "Study richer: thin round withies, hairy fibrous roots, coarse woven cushions, bold patterned mat, egg in a mossy basket, moss on floor. Ours has a repeating wall tile, smooth cream bedding, a ragged straw-card throw, a red ball that reads as a giant apple and white slivers. Loose things not counted.",
+  "score": 74
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.5
    ],
    "render": 1,
-   "there": "window, post-like pale trunk, rope ties, wicker, round disc",
-   "says": "Study richer: fibrous forked root with fine rootlets against a smooth faceted trunk with no hairs; wicker is a repeating spindle tile.",
-   "score": 66
+   "there": "thick twisted branch up the wall, wicker, rope disc, window",
+   "says": "Study richer: hairy forked root with fine rootlets against a smooth bent branch with no hairs or fibres; wicker is a repeating spindle tile.",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.2
    ],
    "render": 1,
-   "there": "bead strings, hoop charm, window, smooth branch, wicker",
-   "says": "Study richer: clear pale shells or eggs on twigs against small dull beads; root bundle absent beside lantern; wicker tiled.",
-   "score": 63
+   "there": "bead strings and a hoop, window, wicker, branch",
+   "says": "Study richer: clear pale shells or eggs on twigs against small dull brown beads; root bundle absent beside the lantern; wicker tiled.",
+   "score": 68
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, windows, two smooth wavy branches, bead charm",
-   "says": "Study richer: rod wicker and seeded herb bunches against spindle tile and smooth faceted branches.",
-   "score": 70
+   "there": "lantern, windows, two twisted branches, bead hoop",
+   "says": "Study richer: rod wicker and seeded herb bunches against spindle tile; branches smooth and faceted.",
+   "score": 76
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     4.5
    ],
    "render": 1,
-   "there": "window, hung bunches, rails, rope ring, reed pipes",
-   "says": "Study richer: bunches flatter, leaves are dark square cards, others bare sticks; window and ribs near equal.",
+   "there": "window with rails, dry bunches, sticks, rope ring",
+   "says": "Study richer: bunches are flat dark square cards or needles against full seeded herbs. Window and ribs equal.",
    "score": 76
   },
   {
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "window, forked smooth trunk, round woven disc, wicker, bed edge",
-   "says": "Study richer: hairy root and rod wicker against a smooth low-poly trunk with straight facets; wicker tiled.",
-   "score": 65
+   "there": "window edge, branch with struts, wicker, rope disc, pad",
+   "says": "Study richer: thin hairy hanging roots against a smooth low-poly branch with straight facets and bare sticks; wicker tiled; pad smooth.",
+   "score": 70
   },
   {
    "square": "B2",
@@ -92,7 +92,7 @@
     7
    ],
    "render": 1,
-   "there": "two beds, window, strings, branches",
+   "there": "window, two beds with cream pads, branch",
    "says": "Study richer: coarse woven cushions against smooth cream pads with streaked texture; wicker tiled. Frames equal.",
    "score": 68
   },
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "far bed with straw throw, basket with red ball",
-   "says": "Study richer: egg in mossy basket against a flat red ball that reads as a fruit error; throw is jagged straw cards; no woven cushion.",
-   "score": 55
+   "there": "bed with straw throw, pillow, red ball in a basket",
+   "says": "Study richer: speckled egg in a mossy handled basket against a flat red ball that reads as a fruit error; throw is a ragged straw card; no woven cushion. Cloak and lamp not counted.",
+   "score": 56
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "window, shelf with pink spider-like shape and mushrooms, rope rings",
-   "says": "Study richer: shelf goods absent bar mushrooms; pink faceted spider shape reads as an error. Window and shelf near.",
-   "score": 58
+   "there": "window, shelf with mushrooms and green stems, hung bunch, rope rings",
+   "says": "Study richer: hung bunch is flat black cards; green stems are flat straps; wicker tiled. Window and shelf near. Bottles, mortar and lamp not counted.",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "cushions, woven bed mat, basket, frame",
-   "says": "Study richer: cushions are coarse weave against smooth streaked pads; no floor moss. Frame, side mat and basket equal.",
-   "score": 78
+   "there": "beds frame, smooth pads, patterned basket",
+   "says": "Study richer: coarse woven cushions against smooth streaked pads; no floor moss. Frame, side mat and basket equal.",
+   "score": 76
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed frame, planks, mat with rope edge and spike fringe",
-   "says": "Study richer: bold diamond pattern and moss against a faint plain checker with white spike fringe and slivers.",
-   "score": 70
+   "there": "mat with corded border, bed frame, planks",
+   "says": "Study richer: bold diamond weave and moss against a faint plain checker with white spike fringe and slivers.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "mat, planks, bench, basket",
-   "says": "Study richer: diamond mat and moss litter against faint checker, white needles strewn.",
-   "score": 70
+   "there": "mat with fringe, planks, basket",
+   "says": "Study richer: diamond mat and floor litter against faint checker with white needle fringe.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "stool, box, jar, wicker",
-   "says": "Study richer: two baskets of moss absent; wall tile dashed. Stool, box and jar equal.",
-   "score": 80
+   "there": "stool, box with hoop handle, clay jar, wicker",
+   "says": "Study richer: two baskets of moss absent; wall tile dashed; stool top slightly faceted. Box, jar and floor equal.",
+   "score": 82
   }
  ],
- "whole_sha": "125d6cda24e0ed67e6c6b7b0ec1f5b643e220b452aad6e9036d3de6b358b177a"
+ "whole_sha": "454e5c3c7c9da9196d87a0764c2cdc70aa37db1f2956776855eced38d4aef5a0"
 }

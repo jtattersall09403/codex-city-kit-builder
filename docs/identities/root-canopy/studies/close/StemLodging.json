@@ -5,11 +5,11 @@
   "stem-lodging.jpg"
  ],
  "renders_sha": [
-  "5ad2837c4de6f567b30b7c38242f5289a785c251b35b0e61a91e4d38cdfa9c21"
+  "e5cc516c3eed64429903e868d067736ac0d51e813f112b199c6f6e72787c363e"
  ],
  "whole": {
-  "says": "study richer in what fills the benches and floor: herbs, dried vines, crates, sacks, tub, straw heaps, laid table; ours room and fittings are near equal but sparse and bare-floored",
-  "score": 82
+  "says": "study richer in what fills benches and floor: herbs, scrolls, crates, sacks, tub, straw heaps, laid table; ours room and fittings near equal but goods sparse, corners bare",
+  "score": 81
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3
    ],
    "render": 1,
-   "there": "stem wall, beam, corner, window head",
-   "says": "wall and beam equal; ours has no herb vine on the post and the window head is pale and flat",
-   "score": 86
+   "there": "stem wall, beam, corner, pale window head",
+   "says": "wall and beam equal; ours no herb vine on the post and the window head is washed pale with flat stripes",
+   "score": 85
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.2
    ],
    "render": 1,
-   "there": "plank ceiling, beams, lantern, net bag",
-   "says": "beams and lantern equal; no herb vine, no hung root bundle",
+   "there": "plank ceiling, beams, lantern, herb bunch, net bag",
+   "says": "beams and lantern equal; no vine on the post, no hung root bundle",
    "score": 88
   },
   {
@@ -50,9 +50,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ceiling, lantern, stair treads, thin green rod",
-   "says": "study richer: fishing net and tube chime; ours wall bare, chime a single green stick",
-   "score": 80
+   "there": "ceiling, lantern, ringed chime, stair treads",
+   "says": "chime now as rich; study richer: fishing net, ours wall bare there",
+   "score": 84
   },
   {
    "square": "A4",
@@ -65,8 +65,8 @@
    ],
    "render": 1,
    "there": "fungus stair treads on posts",
-   "says": "near: ours treads pale, jagged saw-edged and flatter in underside; no handrail",
-   "score": 88
+   "says": "near: ours treads pale, thin jagged saw edges, flatter underside; no handrail",
+   "score": 86
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7
    ],
    "render": 1,
-   "there": "bench with ladder shelf, pots and bottle at window",
-   "says": "study far richer: herbs, scrolls, mortar, sacks; ours few plain smooth pots, bench top bare",
-   "score": 70
+   "there": "bench with ladder shelf, large smooth pots, bottle, cup",
+   "says": "study far richer: herbs, scrolls, mortar, sacks; ours few plain smooth pots, a flat untextured grey jar, bench top bare",
+   "score": 66
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "tool rail, wall shelf, stool, baskets, fungi",
-   "says": "rail good; study richer: saws of differing size, crates, herb bunch, shelf fungi on post",
-   "score": 82
+   "there": "tool rail, wall shelf, stool, baskets, rod bundle, shelf fungi",
+   "says": "rail good; study richer: saws of differing size, crates, herb bunch; ours fungi are floating striped cones, shelf goods tiny",
+   "score": 81
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "table with stool, rail of cord and tools, mat rolls, glow fungi",
-   "says": "study richer: laid table with bread, cups, bowls; ours table near bare, tool board is line drawing on a panel",
-   "score": 80
+   "there": "small table with plates and jug, stool, hung cord rail, tool board, mat rolls",
+   "says": "study richer: laid table with bread, cups, bowls; ours table near bare, tool board is a line drawing on a panel",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6
    ],
    "render": 1,
-   "there": "arched barred window, net hammock, stair treads, barrel",
-   "says": "near equal; hung goods crowd the window and cross the hammock",
-   "score": 93
+   "there": "window, net hammock, chime, hung broom and rings, barrel",
+   "says": "hammock good; hung rings and broom crowd the window and cross the hammock in a tangle",
+   "score": 86
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bench legs, shelf, floor, glow fungi",
-   "says": "study far richer: tub, sacks, bolts, chest, straw; under ours bench and shelf nothing",
-   "score": 60
+   "there": "bench legs, shelves, floor, glow fungi",
+   "says": "study far richer: tub, sacks, bolts, chest, straw; under ours bench nothing",
+   "score": 58
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     9.5
    ],
    "render": 1,
-   "there": "floor with woven mat and straws, fungi",
-   "says": "floor equal; no straw heaps or herb sprig, straws are single pale sticks",
+   "there": "floor, mat edge, fungi, basket",
+   "says": "floor equal; no straw heaps or herb sprig",
    "score": 85
   },
   {
@@ -162,8 +162,8 @@
     9.8
    ],
    "render": 1,
-   "there": "floor, woven mat, litter",
-   "says": "equal floor; straw heaps thin pale lines",
+   "there": "floor, woven mat, dry litter",
+   "says": "floor and mat equal; no straw heaps, litter is scattered brown chips",
    "score": 86
   },
   {
@@ -177,9 +177,9 @@
    ],
    "render": 1,
    "there": "barrel, standing mat roll, small box, fungi",
-   "says": "study richer: two lying tied rolls, big braced crate, straw heap; ours corner empty",
-   "score": 72
+   "says": "study richer: lying tied rolls, big braced crate, straw heap; ours corner near empty",
+   "score": 70
   }
  ],
- "whole_sha": "f56a6102e2d7cc48f82d01722f05e80749908e56cfc2f00a53f2e94561fbf056"
+ "whole_sha": "46456a10ccfcfcff9b36382a6eea523e62d3075845d751c1f21e68feac1b4494"
 }
