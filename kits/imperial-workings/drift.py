@@ -170,9 +170,8 @@ def toadstool(high=1.3, seed=0, n=3):
 
 
 def heap_ore(seed=0, half=(.75, .5, .30), n=44):
-    """What a cart has spilled: broken rock with gold in it."""
+    """What a cart has spilled: broken rock. What of it is worth picking up is laid on it as held ore, by a goods row."""
     m = heap(Mesh(), (0, 0, 0), half, n, seed, mats=('iwrock',), big=.26, col=(1.25, 1.1, .9)); g = rnd(seed, 65)
-    for i in range(22): t, r = g.uniform(0, math.tau), g.uniform(0, 1)**.6; stone(m, (half[0]*r*math.cos(t), half[1]*r*math.sin(t), half[2]*(1-r*r)+.05), g.uniform(.04, .09, 3), seed*60+i, 'iwchalk', (1.1, .74, .2), .25)
     return m
 
 

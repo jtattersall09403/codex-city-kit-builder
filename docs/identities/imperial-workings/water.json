@@ -1,0 +1,211 @@
+[
+ {
+  "scene": "burnt-gold-mine",
+  "room": "MineLevels",
+  "kind": "fall",
+  "top": [
+   -6.9,
+   18.5,
+   3.3999999999999995
+  ],
+  "foot": [
+   -6.9,
+   18.5,
+   -4.62
+  ],
+  "wide": 1.1,
+  "deep": 0.15,
+  "colour": "clear, pale where it is lit",
+  "why": "rain from the forest floor comes in through the cavern's roof and is all the light there is"
+ },
+ {
+  "scene": "burnt-gold-mine",
+  "room": "MineLevels",
+  "kind": "pool",
+  "top": [
+   -8.4,
+   15.9,
+   -4.62
+  ],
+  "foot": [
+   -8.4,
+   15.9,
+   -6.4
+  ],
+  "wide": 16,
+  "deep": 1.8,
+  "colour": "black green",
+  "why": "the cavern's lake"
+ },
+ {
+  "scene": "burnt-gold-mine",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   431,
+   2,
+   -2.75
+  ],
+  "foot": [
+   431,
+   2,
+   -3.4
+  ],
+  "wide": 26,
+  "deep": 0.7,
+  "colour": "brown green",
+  "why": "the hollow under the trestle has filled"
+ },
+ {
+  "scene": "drowned-prison",
+  "room": "PrisonWard",
+  "kind": "flooded",
+  "top": [
+   10.5,
+   12.6,
+   0.26
+  ],
+  "foot": [
+   10.5,
+   12.6,
+   -2.4
+  ],
+  "wide": 21,
+  "deep": 2.6,
+  "colour": "black green",
+  "why": "the marsh stands over the lower walk and fills the cistern"
+ },
+ {
+  "scene": "drowned-prison",
+  "room": "PrisonWard",
+  "kind": "drip",
+  "top": [
+   8.4,
+   12.6,
+   8.0
+  ],
+  "foot": [
+   8.4,
+   12.6,
+   0.26
+  ],
+  "wide": 0.1,
+  "deep": 0.1,
+  "colour": "clear",
+  "why": "it comes in where the vault has gone"
+ },
+ {
+  "scene": "drowned-prison",
+  "room": "PrisonWard",
+  "kind": "spout",
+  "top": [
+   12.6,
+   2.9,
+   0.55
+  ],
+  "foot": [
+   12.6,
+   3.2,
+   0.26
+  ],
+  "wide": 0.2,
+  "deep": 0.2,
+  "colour": "rust",
+  "why": "the outfall still runs"
+ },
+ {
+  "scene": "drowned-prison",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   0,
+   -12,
+   -0.3
+  ],
+  "foot": [
+   0,
+   -12,
+   -1.9
+  ],
+  "wide": 150,
+  "deep": 1.6,
+  "colour": "black green",
+  "why": "the swamp the walls have sunk in"
+ },
+ {
+  "scene": "sunken-watchtower",
+  "room": "SunkenTower",
+  "kind": "flooded",
+  "top": [
+   0,
+   0,
+   -7.45
+  ],
+  "foot": [
+   0,
+   0,
+   -8.4
+  ],
+  "wide": 12.7,
+  "deep": 0.95,
+  "colour": "green black",
+  "why": "the spring stands in the lowest floor"
+ },
+ {
+  "scene": "sunken-watchtower",
+  "room": "SunkenStable",
+  "kind": "channel",
+  "top": [
+   -1.5,
+   0.9,
+   0.01
+  ],
+  "foot": [
+   14,
+   0.9,
+   -0.02
+  ],
+  "wide": 0.42,
+  "deep": 0.06,
+  "colour": "black",
+  "why": "the stable's drain"
+ },
+ {
+  "scene": "sunken-watchtower",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   200,
+   -8,
+   -0.45
+  ],
+  "foot": [
+   200,
+   -8,
+   -1.9
+  ],
+  "wide": 150,
+  "deep": 1.5,
+  "colour": "green",
+  "why": "the swamp round the tower"
+ },
+ {
+  "scene": "cut-fort",
+  "room": "CutStreet",
+  "kind": "trickle",
+  "top": [
+   -11,
+   0,
+   0.0
+  ],
+  "foot": [
+   11,
+   0,
+   -0.1
+  ],
+  "wide": 0.3,
+  "deep": 0.05,
+  "colour": "milky with chalk",
+  "why": "the worn gutter down the lane"
+ }
+]
