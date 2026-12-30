@@ -1,6 +1,7 @@
 """Scene 4: two harbours face each other. West, a corner of Archon: the Company's brick arcade with its doors under water and a stilt house on its roof. East, the Topal coast: half a ship for a house, a slip, a haul-wheel, fires in the ground."""
 import base  # noqa: F401
 from base import *  # noqa: F403
+import hang
 import mason
 
 ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, wall="matband", seed=31)
@@ -69,7 +70,7 @@ def build():
     s.put("RoofCounter", lambda: gear.counter(2.2, .7, ARCHON, 2, "mat"), (X0+BAYW*3.9, 1.9, RZ), 0, "the pearl-seller's counter")
     s.put("RoofLamp", lambda: gear.lamp(ARCHON, "post"), (X0+BAYW*.6, .55, RZ), 0, "lamp on the roof road")
     s.put("RoofLamp", None, (X0+BAYW*4.7, .55, RZ), 0, "lamp on the roof road, east")
-    s.put("Hoist", hoist, (X0+BAYW*1.6, .1, RZ), 0, "the hoist over the quay")
+    s.put("Hoist", hoist, (X0+BAYW*1.72, .75, RZ), -.95, "the jib crane over the quay")
     s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
     for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
@@ -159,30 +160,47 @@ def bollard():
 
 
 def hoist():
-    """A beam out over the quay from two posts on the roof's edge, a wheel at its end, its rope down to a sling and back to a windlass."""
+    """A jib crane on the roof's edge: a post in a braced frame, a long jib that leans out along -y with a strut under it and two ties over it, an iron wheel at its nose, a windlass at its foot, and a pallet of goods in its sling."""
     m = Mesh()
-    for x in (-.5, .5):
-        craft.member(m, (x, .5, 0), (x, .5, 2.0), .26, .26, WOOD, "beam0", seed=int(x*4))
-        craft.member(m, (x, 1.7, 0), (x, .55, 1.5), .19, .20, WOOD, "beam1")
-        m.solid((x, .5, 1.), (.2, .2, 2.))
-    craft.member(m, (0, 2.0, 1.86), (0, -2.0, 2.36), .30, .34, WOOD, "beam0", col=.95)
-    craft.member(m, (-.8, .5, 2.02), (.8, .5, 2.02), .28, .24, WOOD, "beam1")
-    craft.member(m, (0, .5, .9), (0, -1.2, 2.10), .20, .22, WOOD, "beam1")
-    for y in (-1.6, -.6, 1.4):          # shod in iron
-        craft.hoop(m, (0, y, 1.86+(2.0-y)*.125), (0, -4., .5), .31, .35, .08, IRON, "strap", col=(1., .74, .56))
-    c = V(0, -1.85, 1.98)
-    craft.turned(m, c-V(.05, 0, 0), (1, 0, 0), [(0, .23), (.02, .24), (.04, .19), (.06, .19), (.08, .24), (.10, .23)], WOOD, "beam0", sides=12)
-    craft.pin(m, c-V(.12, 0, 0), c+V(.12, 0, 0), .025, IRON, "bar")
-    craft.turned(m, (-.42, .5, .85), (1, 0, 0), [(0, .09), (.84, .09)], WOOD, "beam1", sides=10)
-    for i in range(6):
-        craft.rope(m, [V(-.18+.06*i, .5+.115*math.sin(a), .85+.115*math.cos(a)) for a in np.linspace(0, 6.28, 9)], .024, REED, sides=4, tail=False)
-    craft.rope(m, [V(.05, .42, .95), c+V(0, .06, .15), c+V(0, -.1, .11), c+V(0, -.16, 0), c+V(0, -.16, -3.4)], .022, REED, sides=5)
-    b = c+V(0, -.16, -3.4)
-    for s_ in (-1, 1):
-        craft.rope(m, [b, b+V(s_*.4, 0, -.5)], .016, REED, sides=4, tail=False)
-    m.add(wares.crate("roots", WOOD, GOODS, .72, .52, .46), tuple(b+V(0, 0, -1.0)))
-    for s_ in (-1, 1):
-        craft.rope(m, [b+V(s_*.4, 0, -.5), b+V(s_*.37, 0, -1.02), b+V(0, 0, -1.04)], .016, REED, sides=4, tail=False)
+    top, nose, foot = V(0, .35, 3.1), V(0, -4.6, 3.35), V(0, .1, .75)
+    for a, b in (((-1.2, .35), (1.2, .35)), ((0, -.35), (0, 2.3))):
+        craft.member(m, (*a, .13), (*b, .13), .24, .24, WOOD, "beam0", arris=.02, col=.8)
+    craft.member(m, (0, .35, .2), top, .32, .32, WOOD, "beam0", arris=.03, col=.92)
+    for q in ((-1.05, .35), (1.05, .35), (0, 2.1)):
+        craft.member(m, (*q, .22), (q[0]*.10, .35+(q[1]-.35)*.10, 2.1), .17, .17, WOOD, "beam1", arris=.015, col=.84)
+    craft.member(m, foot, nose, .24, .30, WOOD, "beam1", arris=.025, col=.98)          # the jib
+    k = foot*.42+nose*.58
+    craft.member(m, V(0, .3, 2.75), k+Z*.08, .15, .17, WOOD, "beam0", arris=.012, col=.84)
+    for x in (-.13, .13):          # iron ties from the post's head
+        craft.rope(m, [top+V(x, 0, -.08), nose+V(x*.9, .25, .12)], .022, IRON, "bar", sides=5, tail=False, col=(1., .72, .54))
+    for t in (.12, .56, .93):
+        craft.hoop(m, foot+(nose-foot)*t, nose-foot, .27, .33, .09, IRON, "strap", col=(1., .74, .56))
+    craft.hoop(m, top-Z*.12, Z, .35, .35, .10, IRON, "strap", col=(1., .74, .56))
+    c = nose+V(0, -.10, -.02)
+    craft.turned(m, c-V(.06, 0, 0), (1, 0, 0), [(0, .25), (.02, .26), (.045, .20), (.075, .20), (.10, .26), (.12, .25)], IRON, "plate", sides=14, col=(1., .80, .64))
+    craft.pin(m, c-V(.16, 0, 0), c+V(.16, 0, 0), .03, IRON, "bar")
+    craft.turned(m, (-.55, .72, .95), (1, 0, 0), [(0, .10), (1.1, .10)], WOOD, "beam1", sides=10)
+    for s_ in (-1, 1):          # the windlass's cranks
+        craft.rope(m, [V(s_*.56, .72, .95), V(s_*.60, .98, 1.22), V(s_*.84, .98, 1.22)], .022, IRON, "bar", sides=5, tail=False)
+    for i in range(8):
+        craft.rope(m, [V(-.2+.055*i, .72+.13*math.sin(a), .95+.13*math.cos(a)) for a in np.linspace(0, 6.28, 9)], .026, REED, sides=4, tail=False)
+    d = c+V(0, -.24, -4.15)
+    craft.rope(m, [V(.05, .62, 1.05), V(0, .30, 1.3), foot*.5+nose*.5+Z*.20, c+V(0, .10, .24), c+V(0, -.18, .16), c+V(0, -.24, 0), d], .026, REED, sides=5, tail=False)
+    craft.rope(m, [d+V(0, .02+.09*math.sin(a), -.09+.09*math.cos(a)) for a in np.linspace(.4, 5.2, 9)], .022, IRON, "bar", sides=5, tail=False)
+    z = d[2]-1.25          # the pallet: three bearers, seven boards, a crate, a bale and a jar on it, four ropes to the hook
+    for y in (-.5, 0, .5):
+        craft.member(m, V(-.62, d[1]+y, z), V(.62, d[1]+y, z), .09, .10, WOOD, "beam1", col=.75)
+    for i in range(7):
+        x = -.54+.18*i
+        craft.member(m, V(x, d[1]-.62, z+.07), V(x, d[1]+.62, z+.07), .165, .035, WOOD, works.BOARDS[i % 4], arris=.004, col=.80+.05*(i % 4), seed=i)
+    m.add(wares.crate("roots", WOOD, GOODS, .62, .46, .42), (-.24, d[1]-.30, z+.09))
+    m.add(hang.bale(.72, .46, .40, 9), (.02, d[1]+.28, z+.09))
+    m.add(wares.jar(GOODS, "ware0", .46, .16, seed=4), (.38, d[1]-.34, z+.09))
+    for x in (-.6, .6):
+        for y in (-.56, .56):
+            craft.rope(m, [V(x, d[1]+y, z-.02), V(x*.75, d[1]+y*.75, z+.62), d-Z*.17], .018, REED, sides=4, tail=False)
+    for q, e in (((0, .35, 1.5), (.36, .36, 3.0)), ((0, .5, .9), (1.4, .6, .5))):
+        m.solid(q, e)
     return m
 
 

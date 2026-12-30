@@ -12,17 +12,18 @@
   "ARGSrdDRoseHouseFrets": "dressing, part of the building: a painted band of stepped frets 4, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseHooks": "dressing, part of the building: what is not for sale yet 5, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseNiche": "dressing, part of the building: a niche off a villa's wall 6, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseStatue": "dressing, part of the building: a small ancestor with barnacles 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseUrn": "dressing, part of the building: a garden urn off a drowned terrace, its lip broken 7, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 8, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 9, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it, and jars out of a villa 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 15, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 16, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 17, tied, sewn or pegged where it is"
+  "ARGSrdDRoseHouseTrunk": "dressing, part of the building: a strapped chest she cannot open, and two jars that came with it 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 18, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -37,7 +38,7 @@
    "why": "what the water gave back",
    "pose": [
     -0.551,
-    2.397,
+    2.409,
     0.0,
     0.0
    ],
@@ -54,7 +55,7 @@
    },
    "why": "ledgers: who lost what, and where it lay",
    "pose": [
-    -1.783,
+    -1.759,
     1.232,
     0.0,
     1.571
@@ -66,16 +67,16 @@
    "piece": "armour stand",
    "role": "dressing",
    "put": {
-    "against": "w",
-    "in": "zone:A",
-    "along": 0.1
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.25
    },
    "why": "a centurion's, less one plate",
    "pose": [
-    -1.767,
-    -1.817,
-    0.0,
-    1.571
+    -0.836,
+    2.284,
+    2.6,
+    0.0
    ],
    "form": "SolsthDungeonPack.esp:165CD5"
   },
@@ -125,17 +126,17 @@
    "piece": "painting",
    "role": "dressing",
    "put": {
-    "hung": "e",
-    "in": "zone:A",
-    "along": 0.16,
-    "height": 1.55
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.3,
+    "height": 1.75
    },
    "why": "somebody's grandmother: nobody has asked for her",
    "pose": [
-    1.861,
-    2.018,
-    1.212,
-    4.712
+    -1.939,
+    0.112,
+    4.013,
+    1.571
    ],
    "form": "Wyrmstooth.esp:5A6C6E"
   },
@@ -170,7 +171,7 @@
    "user": "the antiquary",
    "must": true,
    "pose": [
-    -1.203,
+    -1.179,
     0.442,
     2.6,
     0.0
@@ -231,7 +232,7 @@
    "why": "silvered in Gideon",
    "pose": [
     0.778,
-    2.489,
+    2.461,
     3.86,
     0.0
    ],
@@ -289,7 +290,7 @@
    "why": "over the desk and the bed",
    "pose": [
     -0.451,
-    -0.9,
+    -0.69,
     4.55,
     0.0
    ],

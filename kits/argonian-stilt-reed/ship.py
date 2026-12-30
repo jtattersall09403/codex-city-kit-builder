@@ -285,17 +285,36 @@ def mast(high=11., r=.20, lean=0., yard=None, foot=-.6, who=SOUL, seed=0, name=T
 
 
 def slip(l=7.2, w=4.2, rise=1.2, seed=0, who=SOUL):
-    """A slip of worn logs climbing along x: sleepers across, greased rails of split log on them, hollowed where the keels ran."""
+    """A slip climbing along x: two heavy beams bedded on logs, planks pegged across them with a hand's gap, one gone and one split here and there, greased runners in the middle, and stakes that keep it from walking."""
     m = Mesh()
     R = chance(("slip", seed))
-    H = lambda x: rise*x/l
-    n = round(l/.62)
+    k_ = rise/l
+    H = lambda x: k_*x
+    way = unit(V(1, 0, k_))
+    for i in range(max(3, round(l/1.5))):          # the logs it lies on
+        x = .35+(l-.7)*i/(max(3, round(l/1.5))-1)
+        craft.turned(m, V(x, -w/2-.30, H(x)-.30), V(0, 1, R.uniform(-.01, .01)), [(0, .13), (.05, .16), (w+.55, .15), (w+.60, .12)], WOOD, "beam0", sides=9, col=R.uniform(.62, .85))
+    for s in (-1, 1):
+        craft.member(m, V(-.25, s*(w/2-.16), H(-.25)-.06), V(l+.25, s*(w/2-.16), H(l+.25)-.06), .26, .26, WOOD, "beam0", arris=.025, col=.92, seed=s+3)
+    n = round(l/.36)
+    gone = {R.randrange(1, n-1) for _ in range(max(1, n//9))}
     for i in range(n):
         x = (i+.5)*l/n
-        a, b = -w/2-R.uniform(-.1, .3), w/2+R.uniform(-.1, .3)
-        craft.turned(m, V(x, a, H(x)-.02), V(0, 1, R.uniform(-.01, .01)), [(0, .15), (.1, .16), ((b-a)*.5, .13), (b-a-.1, .16), (b-a, .15)], WOOD, "beam0", sides=9, col=R.uniform(.70, 1.0))
-    for y in (-w*.24, w*.24):
-        craft.member(m, V(0, y, H(0)+.17), V(l, y, H(l)+.17), .24, .14, who.wood, "beam1", arris=.03, col=.55, seed=int(y))
+        if i in gone:
+            continue
+        a, b = -w/2-R.uniform(-.04, .10), w/2+R.uniform(-.04, .10)
+        if R.random() < .12:
+            b = R.uniform(.1, .3)*w
+        q = V(x+R.uniform(-.02, .02), 0, H(x)+.085)
+        craft.member(m, q+V(0, a, 0), q+V(R.uniform(-.03, .03), b, 0), .24, .055, WOOD, works.BOARDS[i % 4], arris=.008, up=(-k_, 0, 1), col=np.array([1., .97, .90])*R.uniform(.66, 1.02), seed=i)
+        for s in (-1, 1):
+            if a < s*(w/2-.16) < b:
+                craft.pin(m, q+V(0, s*(w/2-.16), .02), q+V(0, s*(w/2-.16), .040), .020, IRON, "bar", heads=(False, True))
+    for y in (-w*.20, w*.20):
+        craft.member(m, V(.1, y, H(.1)+.165), V(l-.1, y, H(l-.1)+.165), .15, .10, who.wood, "beam1", arris=.02, col=.62, seed=int(y*9))
+    for x in np.linspace(.6, l-.5, max(2, round(l/2.4))):
+        for s in (-1, 1):
+            works.pole(m, V(x, s*(w/2+.12), H(x)-.9), V(x, s*(w/2+.10), H(x)+R.uniform(.18, .42)), .065, WOOD, seed=int(x*7)+s, sides=7, col=.8)
     m.hull([V(x, y, H(x)+z) for x in (0, l) for y in (-w/2, w/2) for z in (-.3, .11)])
     return m
 

@@ -578,16 +578,16 @@ def netting(m, f, w, d, cell=.07, r=.0045, col=(.62, .56, .44), out=1., seed=0, 
                 craft.rope(m, q, r, REED, sides=3, tail=False, col=np.asarray(col)*R.uniform(.72, 1.))
 
 
-def netheap(w=1.0, d=.75, h=.34, seed=0, cell=.082, corks=7, col=(.60, .54, .42), r=.0055):
+def netheap(w=1.0, d=.75, h=.34, seed=0, cell=.082, corks=7, col=(.60, .54, .42), r=.0055, folds=9., rough=.055):
     """A wet net where it was dropped: folds over folds, the last of them a net one sees through, its head-rope wound over it with the corks on."""
     m = Mesh()
     R = chance(("netheap", seed))
     flat = h < .3*w**.5*.8          # thrown down, not heaped: many small folds that run out and lie on each other
-    f = heap_of(w, d, h, seed, 19., .050) if flat else heap_of(w, d, h, seed)
+    f = heap_of(w, d, h, seed, 19., .050) if flat else heap_of(w, d, h, seed, folds, rough)
     na = 53 if flat else 29
-    if flat:          # nothing beneath but more of the net: the boards are seen through it
-        for k, (q, t, c) in enumerate(((.30, .06, .62),)):
-            netting(m, lambda x, y: (f(x*1.06+t, y*1.06-t)[0]*q+.004, f(x*(1.12-.1*k)+t, y*(1.12-.1*k)-t)[1]), w*1.3, d*1.3, cell*(.96+.05*k), r, np.asarray(col)*c, .985, seed+k+3)
+    # nothing beneath but more of the net: a low one is seen through to the boards, a high one down to a dark heart
+    for k, (q, t, c) in enumerate(((.30, .06, .62),) if flat else ((.62, .05*w, .55),)):
+        netting(m, lambda x, y: (f(x*1.06+t, y*1.06-t)[0]*q+.004, f(x*1.12+t, y*1.12-t)[1]), w*1.3, d*1.3, cell*(.96 if flat else 1.7), r, np.asarray(col)*c, .985, seed+k+3)
     A, T = np.linspace(0, math.tau, na), np.linspace(.02, .95 if flat else 1.25, 10)          # the folds beneath, dark and wet, out to where the heap ends
     G, C = np.zeros((10, na, 3)), np.zeros((10, na, 3))
     for i, a in enumerate(A):
@@ -598,8 +598,8 @@ def netheap(w=1.0, d=.75, h=.34, seed=0, cell=.082, corks=7, col=(.60, .54, .42)
                 t -= .02
                 x, y = t*w/2*math.cos(a), t*d/2*math.sin(a)
                 z, e = f(x, y)
-            G[j, i] = V(x, y, z-.016 if j < 9 else -.005)
-            C[j, i] = np.asarray(col)*((.10 if flat else .22)+(.26 if flat else .42)*min(1, z/max(h, .01))+.10*(i % 2))
+            G[j, i] = V(x*.80, y*.80, z*.62-.012 if j < 9 else -.005)
+            C[j, i] = np.asarray(col)*(.10+.16*min(1, z/max(h, .01))+.05*(i % 2))
     u = np.stack([np.broadcast_to(A[None]*w/8, (10, na)), np.asarray(SOFT.v("sail", np.broadcast_to(np.linspace(0, 1, 10)[:, None], (10, na))))], -1)
     if not flat:
         m.grid(SOFT.mat, G, u, C, True)
@@ -811,4 +811,25 @@ def furled(l=6., r=.17, seed=0, ties=9, col=(.46, .40, .30)):
     for k in range(5):
         x = R.uniform(-l*.4, l*.4)
         craft.rope(m, [V(x, 0, -r), V(x+.04, .02, -r-R.uniform(.2, .4)), V(x+.02, .05, -r-R.uniform(.5, .9))], .012, REED, sides=3, tail=False)
+    return m
+
+
+def proproots(n=9, r=1.3, high=1.3, seed=0, col=(.72, .62, .50)):
+    """The stilt roots of a mangrove that was cut: a stub on its arches, each root leaving it higher up or lower, forking once, and going into the mud at z = 0."""
+    m = Mesh()
+    R = chance(("props", seed))
+    c = np.asarray(col)
+    craft.turned(m, (0, 0, high*.62), V(.10, .06, 1), [(0, .06), (.12, .12), (high*.35, .13), (high*.50, .11), (high*.52, .04)], WOOD, "beam0", 9, c)
+    for k in range(n):
+        a = k*math.tau/n+R.uniform(-.25, .25)
+        e = V(math.cos(a), math.sin(a), 0)
+        L, z = r*R.uniform(.62, 1.1), high*R.uniform(.62, .98)
+        side = V(-e[1], e[0], 0)*R.uniform(-.22, .22)*L
+        P = [e*.05+Z*z, e*L*.36+side*.3+Z*(z*.94+.05), e*L*.70+side*.8+Z*z*.58, e*L*.93+side+Z*z*.12, e*L+side-Z*.18]
+        t = R.uniform(.035, .058)
+        craft.rope(m, P, t, WOOD, "beam0", sides=6, tail=False, col=c*R.uniform(.75, 1.05))
+        f = P[1]*.4+P[2]*.6          # its fork
+        g = e*L*.62-side*1.6-V(-e[1], e[0], 0)*L*.25*(1 if k % 2 else -1)
+        craft.rope(m, [f, (f+g)/2+Z*.04, V(g[0], g[1], -.15)], t*.68, WOOD, "beam0", sides=5, tail=False, col=c*R.uniform(.70, 1.))
+    m.solid((0, 0, high*.45), (r*.8, r*.8, high*.9))
     return m

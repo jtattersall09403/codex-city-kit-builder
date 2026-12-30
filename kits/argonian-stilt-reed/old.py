@@ -264,7 +264,7 @@ def buttress(m, x, y, low, high, w=.88, d=.45, ring=False, seed=0):
                 mason.stone(m, (x+s*(w+.18)/4, y-.32, z), ((w+.18)/2-.012, .66, .34), 0, 0, STONE, c, seed*9+k*3+s, .02)
     z0, z1 = .57, high
     m.box(BRICK, (x, y-d/2+.02, z0), (w-.03, d, z1-z0), col=.88)
-    n = max(2, round((z1-z0)/.80))
+    n = max(2, round((z1-z0)/.46))
     for k in range(n):          # a long stone and a short one by turns, let into each corner
         z = z0+(z1-z0)*(k+R.uniform(.3, .6))/n
         for s in (-1, 1):
@@ -302,7 +302,7 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
     for t in shapely.get_parts(shapely.constrained_delaunay_triangles(shapely.segmentize(g, .85))):
         c = np.array(shapely.orient_polygons(t).exterior.coords)[:3]
         P = f.at(c[:, 0], c[:, 1])
-        m.tris(BRICK, P, f.uv(c[:, 0], c[:, 1], BRICK), _weather(P, .1, high-.3), None)
+        m.tris(BRICK, P, f.uv(c[:, 0], c[:, 1], BRICK)*1.4, _weather(P, .1, high-.3), None)          # courses of the size of the piers' own
     for o in ops:
         under = o is lo
         for (a, b), (c, d) in zip(o, o[1:]):          # the arch's thickness
