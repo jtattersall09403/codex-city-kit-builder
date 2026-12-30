@@ -84,3 +84,7 @@ The owner's budget is nearly used, and the other Claude lanes are wrapping up. Y
 2. **Push the export now**, before the next cure, and again at the end: `python tools/export.py push show-xanmeer`. The owner's review page is made from it.
 3. Then `docs/identities/xanmeer/handover.md` written whole (it says now that the lane is done, which is not so): a table of every scene and room with first and last scores, how to build, draw and read, what is left by scene and square with the cure you would try and what failed. Shared code sent, lessons, register rows and `spent.json` true.
 4. Last comment starting `Handed over at <time>`, or `Finished: nothing owed` if everything passes. Then stop.
+
+## Hand over now (20:58 UTC): the 21:30 of the last order is withdrawn
+
+The spend came in higher than recorded. No more cures or readings, by you or by any helper of yours: stop your helpers. Push what stands, the export if it is older than the last build, then the handover page, register rows, `spent.json`, and the last comment `Handed over at <time>`, by 21:10 UTC.
