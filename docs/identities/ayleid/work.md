@@ -192,3 +192,11 @@ Spent stones cannot use the live crystal's emissive sheet. Took the cold colour 
 The bank now grows from thirty ties on either side instead of twenty-four. Shorter forks follow the lower edges of the tiers. All 187 branch paths per bank met their parent or masonry in the contact check. The two banks cost 39,608 and 39,848 triangles.
 
 KeystoneHall passed the independent reading at 95 overall and 95.25 across the twelve squares. Keep this hall. The exterior reached 90 overall and 90.17 across its twelve squares. The roots in C4, bare joints in C1 and the lack of runoff at B3 need work. The 176-model trial with 18 distant versions, 13 sheets and 453 solids passed. The heaviest view included 414,242 triangles. All 3,641 outdoor and 1,845 hall samples passed with the familiar warning on two missed rays.
+
+### Theatre · runoff and the seat bank
+
+The first litter trial showed straight edges from using a drift without a wall. Switched the open floor to wisps and scatter. Paired three shared painters with this stone's sediment, moss and dry reed colours. Split the apron runs where the profile steps back, so the lower mark lies on the wall and the streak above on the projecting band. Changed the small folded leaves around the quill to four sections after a conservative count with explicit backs gave 4,948 triangles. The exporter itself sets a two-sided flag on foliage, so it counts fewer triangles. Added a stock test counting the reverse faces as well.
+
+The earlier visible step test could catch a low runner at the edge of the metre-wide stage path. Turned the fingers back into the step and tested the whole strip again. Added two variations of the arch with split rolls. The four small breaks run across the profile and have a dark bed between their shoulders. They change only the face of the moulding.
+
+All 37 tests passed. The trial has 178 models, 18 distant versions, 16 sheets and 455 solids. Peak view is 394,986 built plus 13,273 furniture, 45 joined draws, 13 sheets and three lights. All 3,660 outdoor and 1,845 hall samples passed with the sky warning. At each end of the theatre 48 tread ties, six runners, 17 hanging roots and 17 on the wing wall touched the parent and stone. One fine branch just grazes it. The far pier still hides a turn of the root.

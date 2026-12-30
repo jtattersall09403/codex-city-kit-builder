@@ -95,7 +95,7 @@ def lancet(m,w,h,y,at=0.,r=.095,mat=WHITE):
         bead(m,p,r*k,mat,tone=col,n=7)
 
 
-def screen(w=3.,high=6.35,door=False,stone=WHITE):
+def screen(w=3.,high=6.35,door=False,stone=WHITE,seed=0):
     """Ribbed niche or open threshold. Sill is flush in the open variation."""
     m=Mesh()
     r=w*.362
@@ -137,7 +137,28 @@ def screen(w=3.,high=6.35,door=False,stone=WHITE):
     channel=np.clip(1.33-tone,0,1)
     wet=np.clip(.83*np.exp(-z/.48)+channel*(.39+.16*np.sin(8*x+1.2*z))+
                 (.47+.23*np.sin(17*x)+.15*np.cos(39*x))*np.clip((z/h-.46)*2,0,1),0,1)
-    m.grid(stone,P,uv,tone[None,:,None]*(1.-wet[...,None]*[.79,.56,.87]),back=True)
+    # Chip the two projecting rolls where water has opened a seam.
+    # Insert the rim and bed into the profile so the damage reads in silhouette.
+    g=bays.rng(f"arch-chip{seed}")
+    tint=tone[None,:,None]*(1.-wet[...,None]*[.79,.56,.87])
+    cut=set(g.choice(np.arange(5,len(P)-6),size=4,replace=False))
+    strips=[]
+    for j in range(len(P)):
+        strips.append((P[j],uv[j],tint[j]))
+        if j not in cut:
+            continue
+        line=g.uniform(.32,.68)+g.uniform(-.115,.115,(len(d),1))
+        scar=g.uniform(.2,1.,(len(d),1))
+        scar[[0,1,2,3,4,17,18]]=0
+        for edge,shade in ((-1.,.7),(0.,.11),(1.,1.17)):
+            t=line+edge*(.012+scar*.074)
+            def sample(A):
+                return A[j]+t*(A[j+1]-A[j])
+            chip=sample(P)
+            if not edge:
+                chip[:,1]-=scar[:,0]*.038
+            strips.append((chip,sample(uv),sample(tint)*(1.+scar*(shade-1.))))
+    m.grid(stone,*map(np.stack,zip(*strips)),back=True)
     if door:
         # Recessed carved archivolt returning down both jambs.
         back=P[:,0].copy()
@@ -231,7 +252,7 @@ def feather(height=3.72,width=.49,seed=4):
         for j in range(4):
             a=(j+.5)*pi/4
             out=np.array([q*math.sin(a),math.cos(a),0.])
-            folio(m,out*.38,out*.23+(0,0,g.uniform(.34,.92)),out,.134,.079,.041,WHITE,.65,n=5)
+            folio(m,out*.38,out*.23+(0,0,g.uniform(.34,.92)),out,.134,.079,.041,WHITE,.65,n=4)
     m.lathe(FLOOD,(0,0,0),[(.54,0),(.49,.074),(.45,.11),(.405,.112)],32,.63)
     from roots_ay import _wash
     cover=bays.m_cover(m)
@@ -243,7 +264,18 @@ def feather(height=3.72,width=.49,seed=4):
         for P,_,C,_ in m.parts[mat]:
             x,y,z=P.transpose(2,0,1)
             tide=np.clip(1.14-z*1.53+.41*np.sin(21*x+.84*z)+.21*np.sin(y*38+2*z),0.,1.)
-            C*=1.-tide[...,None]*[.92,.69,.97]
+            C*=1.-tide[...,None]*[.86,.77,.91]
+    # Fine growth in the central split and between the folded basal leaves.
+    from stock import LOCKS
+    from lite import cover as growth
+    for side in (-1,1):
+        stems=[point(t,u,q,side) for t,u,q in
+               ((.138,.055,1),(.106,.18,-1),(.162,.047,-1),(.08,.36,1))]
+        growth.moss(m,stems,LOCKS,seed=seed+side,long=(.19,.28),wide=(.062,.155))
+        hair=[point(t+.016*side,u,q,side)+(0.,.012*side,0.)
+              for t,u,q in ((.211,.08,-1),(.247,.06,-1),(.275,.035,-1),
+                            (.18,.18,1),(.208,.22,1))]
+        growth.moss(m,hair,LOCKS,seed=seed+11+side,long=(.12,.31),wide=(.048,.12))
     m.solid((-.08,0,height*.43),(.55,.43,height*.86))
     m.solid((0,0,.08),(.93,.72,.16))
     return m
@@ -264,6 +296,12 @@ def hanging(seed=0,w=3.,drop=2.4):
         p[0,1]=-.16
         bays.root(m,p,g.uniform(.012,.026),.92,5)
         climber._trail(m,green,p[1:],g.uniform(.13,.26),np.array([-1.,0.,0.]),1.,i%2)
+    from lite import cover
+    from stock import LOCKS
+    # Grey moss hangs in loose tails under the cornice.
+    ledge=g.uniform(-.73,.73)
+    cover.moss(m,[(ledge+g.normal(0,.22),g.uniform(.168,.255),-.009) for _ in range(5)],
+               LOCKS,seed=seed+19,long=(.26,drop*.54),wide=(.14,.41))
     return m
 
 
@@ -928,6 +966,30 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
             foot=np.array([sign*w/2,d*(y+g.uniform(-.05,.05)),.005])
             _wash(cover,g,foot,np.array([0.,1.,0.]),np.array([-sign,0.,0.]),
                   g.uniform(.37,.72),g.uniform(.11,.31))
+    from stock import LOCKS, WASH, SHED
+    from lite import cover as growth
+    from sheets import stains,strewn
+    cells=stains.cells()
+    # Copper-green runs from the chipped crown down through the small arches.
+    for i,a in enumerate(mouths):
+        rad=g.uniform(.099,.26)
+        u,v,U,V=cells['run-red' if i%2 else 'run-blue']
+        length=g.uniform(.23,.56)
+        # Follow the bevel and continue the same run under the overhang.
+        eps=.0012+i*.00031
+        face=d+.057
+        def ribbon(y,z,bottom,t,b):
+            m.quad(WASH,(a-rad,y,z),(a+rad,y,z),(a+rad,y,bottom),
+                   (a-rad,y,bottom),[(u,t),(U,t),(U,b),(u,b)],g.uniform(.67,1.25))
+        ribbon(face+eps,h-.019,h-.105,V,V-.28*(V-v))
+        ribbon(d+.002+eps,h-.124,h-length,V-.28*(V-v),v)
+        u,v,U,V=cells[g.choice(['moss','moss-2','dry'])]
+        m.quad(WASH,(a-rad,d-.46,h+eps),(a+rad,d-.46,h+eps),
+               (a+rad,d+.032,h+eps),(a-rad,d+.032,h+eps),
+               [(u,v),(U,v),(U,V),(u,V)],g.uniform(.73,1.4))
+    growth.moss(m,[(a,d+.061,h+.001) for a in mouths],LOCKS,seed=seed+31,
+                long=(.082,.43),wide=(.108,.26),col=.83)
+    strewn.lay(m,SHED,[(a,d-.19,h) for a in mouths],size=.38,z=.004,seed=seed+4)
     m.solid((0,(d-.22)/2,h/2-.047),(w,d+.29,h+.094))
     return m
 
@@ -1189,4 +1251,21 @@ def throat(w=2.58,h=4.24,seed=7):
                 r=g.uniform(.022,.108)*(.62 if j else 1.)
                 _chips(m,g,(q*g.uniform(.85,1.23),y+g.uniform(-.24,.24),-.02),
                        (r,r*.61,r*.72),n=5)
+    from stock import LOCKS, SHED, WASH
+    from lite import cover as growth
+    from sheets import stains, strewn
+    for q in (-1,1):
+        y=g.uniform(-.2,.27)
+        growth.moss(m,[(q*1.16,.095,.24+g.uniform(0,.67)) for _ in range(7)],
+                    LOCKS,seed+q,long=(.17,.38),wide=(.09,.23))
+        strewn.lay(m,SHED,[(q*g.uniform(.94,1.23),y+g.uniform(-.42,.51),-.02)
+                            for _ in range(8)],size=.56,z=.005,seed=seed+q)
+        for k in range(10):
+            u,v,U,V=stains.cells()[g.choice(['moss','moss-2','dry'])]
+            x=q*g.uniform(.75,1.06)
+            y=g.uniform(-.68,.74)
+            r=g.uniform(.074,.29)
+            z=-.016+.0006*k
+            m.quad(WASH,(x-r,y-r,z),(x+r,y-r,z),(x+r,y+r,z),(x-r,y+r,z),
+                   [(u,v),(U,v),(U,V),(u,V)],.81)
     return m

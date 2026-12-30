@@ -18,7 +18,7 @@ HOURS = dict(morning=dict(sun=(35, 42), sky=1.55), day=dict(sun=(48, 215), sky=1
 class Look(Stage):
     def __init__(self, hour="day", inside=False, ambient=(.030, .034, .038)):
         h = HOURS[hour]
-        super().__init__(SKINS, cutout=(stock.LEAF, stock.COVER, stock.FIBRE), maps=stock.HERE/"draft"/"maps", sun=h["sun"], sky=h["sky"], both=("water", "land", stock.CLOTH))
+        super().__init__(SKINS, cutout=(stock.LEAF, stock.COVER, stock.FIBRE, stock.SHED, stock.LOCKS, stock.WASH), maps=stock.HERE/"draft"/"maps", sun=h["sun"], sky=h["sky"], both=("water", "land", stock.CLOTH))
         self.hour, self.inside = hour, inside
         sun = self.b.data.lights["sun"]
         if hour == "night":

@@ -23,7 +23,7 @@ from lite import plants, fire
 from lite.mesh import Mesh
 from lite.show import CUBES, stand_apart
 
-CUT = {stock.LEAF, stock.COVER, stock.FIBRE}
+CUT = {stock.LEAF, stock.COVER, stock.FIBRE, stock.SHED, stock.LOCKS, stock.WASH}
 BOTH = CUT | {"land", "water", stock.CLOTH, "preview-leaf", "preview-trunk"}
 SKINS = {**view_ay.SKINS, "preview-leaf": (1, (.055,.10,.022), 10,.5),
          "preview-trunk": (1, (.10,.07,.045), 10,.5)}

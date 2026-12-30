@@ -35,7 +35,8 @@ def outside():
         x = -13.5+3*i
         k = "way" if abs(x-WAY) < .1 else "grate"
         vine = (3, 2, 0, 1, 0, 2, 4, 1, 0, 3)[i]
-        P.put(f"AyStagePanel{k.title()}",lambda:bloom.screen(door=k=="way"),x,-8.4,Z)
+        panel="Way" if k=="way" else ("Grate","Grate1","Grate2")[i%3]
+        P.put(f"AyStagePanel{panel}",lambda:bloom.screen(door=k=="way",seed=i%3),x,-8.4,Z)
         if k!="way":
             P.put(f"AyScaleApron{i%3}",lambda:bloom.apron(seed=i%3),x,-8.4,Z)
             P.put("AyBranchGrille",bloom.tree,x,-8.4,Z)

@@ -470,6 +470,7 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
+            c *= np.array([1.19,1.,.82])
             # Rust and green wash descend from the break, with a dark tide line
             # below the moulding. Keep the polished high points bright.
             runnel = np.array([1.,.63,.17,.16,1.,.41,.14,.39,1.])*scars.uniform(.5,1.)
@@ -765,33 +766,38 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=FLOOD, metal=BRONZE, separate=
         from lite import cliff
         _fissures(m, stone, r, g)
         cover = bays.m_cover(m)
-        # Root each tuft against a seam. Scatter smaller offsets near larger gatherings.
-        for i in range(34):
-            a = g.uniform(0, math.tau)
-            d = g.uniform(1., 1.23) if i < 10 else r*g.uniform(.85, .97)
-            for j in range(4):
-                angle = a+g.uniform(-.16, .16)/d
-                X = np.array([math.cos(angle), math.sin(angle), 0.])
-                Y = np.array([-X[1], X[0], 0.])
-                edge = max(.93, d+g.uniform(-.12, .10))*X+(0, 0, g.uniform(.009, .016))
-                w = g.uniform(.042, .19)*Y
-                long = g.uniform(.065, .31)
-                top = edge+long*X+g.uniform(-.84, .84)*w
-                top[2] += g.uniform(.04, .154) if j == 0 else .007
-                cliff.card(cover, top-w, top+w, edge-top, ("fern2", "moss", "weed", "fern")[j],
-                           col=g.uniform(.68, 1.16), N=(0, 0, 1))
-        # Flood sediment caught in the script, feathering across the metal
-        # bead and onto the lower margin of the last row of lobes.
-        for i in range(18):
-            a = math.tau*(i+g.random())/18
-            x = np.array([math.cos(a),math.sin(a),0.])
-            y = np.array([-x[1],x[0],0.])
-            for k in range(4):
-                centre = x*r*g.uniform(.932,.99)+y*g.uniform(-.32,.32)+(0.,0.,.006+.001*k)
-                w = y*g.uniform(.09,.35)
-                spill = -x*r*g.uniform(.023,.098)+y*g.uniform(-.16,.16)
-                cliff.card(cover,centre-w,centre+w,spill,'moss',N=(0.,0.,1.),
-                           col=g.uniform(.52,1.18)*np.array([1.12,.92,.63]))
+        from sheets import stains, strewn
+        from stock import WASH, SHED
+        cells=stains.cells()
+        # Splash runs out across the concentric cuts in broken channels.
+        # The leeward arc beneath the benches holds most of the debris.
+        pockets=[]
+        for i in range(43):
+            a=g.uniform(0,math.tau) if i<22 else g.uniform(0,math.pi)
+            d=g.uniform(.46,1.17) if i<12 else r*g.uniform(.913,.992)
+            X=np.array([math.cos(a),math.sin(a),0.])
+            Y=np.array([-X[1],X[0],0.])
+            width=g.uniform(.12,.44) if i>=12 else g.uniform(.075,.24)
+            for j in range(3):
+                dr=g.uniform(.18,.62) if i>=12 else g.uniform(.09,.25)
+                centre=d*X+Y*g.uniform(-width,width)-X*g.uniform(0,dr*.32)
+                centre[2]=.005+j*.0017+g.uniform(-.0005,.0005)
+                u,v,w,h=cells[g.choice(['moss','moss-2','dry','slick'])]
+                side=Y*g.uniform(.42,.98)*width
+                fall=dr*(X+g.uniform(-.42,.42)*Y)*.52
+                quad=[centre-side-fall,centre-side+fall,centre+side+fall,centre+side-fall]
+                m.quad(WASH,*quad,[(u,v),(u,h),(w,h),(w,v)],g.uniform(.56,1.37))
+                if j==0:
+                    pockets.append(centre)
+                    if g.random()<.56:
+                        # A curled edge just clears the film along the inlay.
+                        top=centre+X*.105+(0,0,g.uniform(.03,.09))
+                        cliff.card(cover,top-.33*side,top+.33*side,centre-top,'moss',
+                                   bow=.014,col=1.29,N=(0,0,1))
+        strewn.lay(m,SHED,pockets,size=.46,z=.005,seed=14,
+                   kinds=('wisp','scatter','wisp'),col=(1.16,1.09,.85))
+        strewn.lay(m,SHED,pockets[13::2],size=.67,z=.008,seed=114,
+                   kinds=('wisp',),col=(1.36,1.26,.94))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)
     return m

@@ -25,13 +25,16 @@ FOLIAGE = leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226),
 FLOOD = "AyFlood"
 BARK = "AyBark"
 QUARTZ = "AyQuartz"
-OWN = (QUARTZ, BARK, FLOOD, ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
-mesh.TILE.update({QUARTZ: 1., BARK: 2.4, FLOOD: 4., ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
+SHED, LOCKS, WASH = "AyShed", "AyLocks", "AyWash"
+OWN = (SHED, LOCKS, WASH, QUARTZ, BARK, FLOOD, ORT, WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
+mesh.TILE.update({SHED: 1., LOCKS: 2., WASH: 2., QUARTZ: 1., BARK: 2.4, FLOOD: 4., ORT: 3.2, WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
 _f = "Ayleid\\"
 LOOKS = {QUARTZ: dict(gloss=225, spec=1., env=("Ore_Steel_e", 1.53)), BARK: dict(gloss=75, spec=.67, solid="wood"), FLOOD: dict(gloss=140, spec=.93), ORT: dict(gloss=46, spec=.61), WHITE: dict(gloss=45, spec=.45), PAVE: dict(gloss=102, spec=.76), TRIM: dict(gloss=50, spec=.5), WELK: dict(gloss=200, spec=1., glow=1.6), METAL: dict(gloss=160, spec=1., solid="metal", env=("Bronze_e", 1.)),
          DARK: dict(gloss=70, spec=.5), WORN: dict(gloss=110, spec=.8), FOX: dict(gloss=60, spec=.5, glow=.8, solid="wood"), SILT: dict(gloss=60, spec=.35, solid="dirt"), COVER: dict(gloss=12, spec=.1, cutout=True, two=True, solid="dirt"), BOOK: dict(gloss=18, spec=.15, solid="cloth"),
          LEAF: dict(gloss=15, spec=.1, cutout=True, two=True, solid="cloth"), BRICK: dict(gloss=30, spec=.3), PLASTER: dict(gloss=20, spec=.2), TILE: dict(gloss=35, spec=.35), WOOD: dict(gloss=30, spec=.3, solid="wood"),
          PANE: dict(gloss=150, spec=.9, glow=1., solid="wood"), FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), CLOTH: dict(gloss=14, spec=.12, two=True, solid="cloth")}
+for _key in (SHED, LOCKS, WASH):
+    LOOKS[_key] = dict(gloss=10, spec=.1, cutout=True, two=True, solid="dirt")
 for _k, _v in LOOKS.items():
     _v["sheet"] = _f+_k
 W = craft.Stock(WOOD, wood.rows(), 2.)

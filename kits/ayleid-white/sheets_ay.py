@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from stock import HERE, FOLIAGE
-from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, root, wood
+from sheets import moss, stains, strewn, cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, root, wood
 
 OUT = HERE/"draft"/"maps"
 WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134, 128), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.006, deep=.009,
@@ -286,6 +286,12 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
+    AyShed=lambda: _alpha(strewn.strewn(strewn.Strewn(
+        straw=((146,97,58),(132,92,51),(97,66,38),(75,56,33),(184,133,84)),
+        dust=(64,51,33),seed=63))),
+    AyLocks=lambda: _alpha(moss.moss(seed=59,low=(43,53,27),high=(145,154,73),dry=(109,88,56))),
+    AyWash=lambda: _alpha(stains.stains(colours={'run-red':(68,73,39),'run-blue':(61,73,36),
+                                                  'moss':(86,91,40),'moss-2':(73,84,49)})),
     AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),
     AyFlood=lambda: plain(floodstone()),

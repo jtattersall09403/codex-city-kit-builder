@@ -416,3 +416,22 @@ def test_seat_roots_carry_their_own_weight(kit,seed,hand,height):
         assert np.all(hull>=lo-.001) and np.all(hull<=hi+.001)
     # Collision follows the descent from the crown to the lowest tread.
     assert np.ptp(np.concatenate(part.hulls)[:,2]) > 8*.42
+
+
+def test_theatre_wet_edges(kit):
+    stock, works = kit
+    import bloom_ay as bloom
+
+    for key in (stock.WASH, stock.SHED, stock.LOCKS):
+        assert stock.LOOKS[key]["cutout"] and stock.LOOKS[key]["two"]
+    for part, limit, expected in (
+        (bloom.feather(), 4932, {stock.LOCKS}),
+        (bloom.throat(), 6000, {stock.WASH, stock.SHED, stock.LOCKS}),
+        (bloom.apron(), 6000, {stock.WASH, stock.SHED, stock.LOCKS}),
+        (works.disc(n=84, separate=True), 6000, {stock.WASH, stock.SHED}),
+    ):
+        faces = part.merged()
+        assert expected <= faces.keys()
+        assert len(faces) <= 9
+        assert sum(len(rows[0]) * (2 if stock.LOOKS[k].get("two") else 1)
+                   for k, rows in faces.items()) <= limit

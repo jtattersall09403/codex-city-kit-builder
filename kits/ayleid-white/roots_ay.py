@@ -101,117 +101,107 @@ def _wash(cover, g, foot, side, d, length, height):
 
 
 def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
-    """Grow from each separate joint. Omit the lost blocks and their missing treads."""
+    """Root each tuft in the surviving stones, down to the cuts of each spall."""
+    from lite import cover
+    from sheets import stains, strewn
+    from stock import SHED, WASH, LOCKS
+
     g = bays.rng(f"tide-{seed}")
-    curl = bays.rng(f"curl-{seed}")
-    grit = bays.rng(f"grit-{seed}")
     up = np.array([0.,0.,1.])
-    cover = bays.m_cover(m)
-    # Lay the shed leaves on the actual sloping treads. Keep the leaf
-    # folded down its midrib and let one edge disappear into the grit.
-    beds = np.concatenate([p for p,*_ in m.parts[FLOOD]])
-    side1,side2 = beds[:,1]-beds[:,0],beds[:,2]-beds[:,0]
-    normal = np.cross(side1,side2)
-    beds = beds[normal[:,2]>.003]
-    for i in range(rows):
-        r, z = r0+i*deep, i*rise
-        lips = m.seat_lips[i]
+    bed = bays.m_cover(m)
+    cells = stains.cells()
+    look = climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF)
+
+    def trace(mat, patch, box, offset, tint):
+        # Match the stone grid's diagonal, even when the slab has twisted.
+        u,v,s,t = box
+        if g.random()<.5:
+            u,s = s,u
+        a,b = patch.shape[:2]
+        uv = np.stack(np.meshgrid(np.linspace(u,s,b),np.linspace(v,t,a)),axis=-1)
+        m.grid(mat,patch+offset,uv,tint,back=True)
+
+    for lips in m.seat_lips:
         for stone in lips:
-            # Work out from the actual nose of the chipped moulding. Several
-            # overlapping, skewed patches turn across the chamfer and hang down.
-            j = g.choice([1,4,4,4,7])
-            if m.seat_aisle and abs(stone[3,j,1]) < m.seat_aisle+.54:
-                j = 4
-            nose = stone[3,j]
+            nose = stone[3,4]
             d = unit(nose-up*nose[2])
             side = np.cross(up,d)
-            clearance = abs(nose[1])-m.seat_aisle if m.seat_aisle else 1.
-            tone = g.uniform(.81,1.52)
-            width = min(.23,(clearance-.09)*.5,np.linalg.norm(stone[3,-1]-stone[3,0])*.31)
-            for k in range(int(g.integers(1,4))):
-                shift = side*g.uniform(-.84,.84)*width
-                w = side*width*g.uniform(.29,1.)+up*g.uniform(-.026,.026)
-                lip = shift+stone[4,j]+.016*up
-                crest = shift+stone[5,j]+d*g.uniform(.04,.19)
-                jaw = shift+nose-.029*d-.034*up
-                cliff.card(cover,crest-w,crest+w,jaw-crest,'moss',col=tone,
-                           bow=-g.uniform(.026,.058),N=unit(up-d))
-                drop = g.uniform(.063,.33)
-                lock(cover,lip-w,lip+w,jaw-lip+side*g.uniform(-.061,.061)-drop*up,
-                           'beard' if k else 'moss',col=tone*.86,
-                           bow=-.036,N=unit(-d+.36*up))
-            # Keep thin chips inside the top triangles, including on a sunk joint.
-            # Barycentric coordinates follow the actual cuts of the tread grid.
-            j = grit.choice([0,7])
-            a,b,c = stone[5,j],stone[5,j+1],stone[6,j+1]
-            if not m.seat_aisle or min(abs(a[1]),abs(b[1]))>m.seat_aisle+.025:
-                for h in range(3):
-                    t = .04+.21*h
-                    p = a+(b-a)*grit.uniform(.01,.19)+(c-a)*t
-                    q = p+(c-a)*grit.uniform(.062,.19)
-                    tip = p+(b-a)*grit.uniform(.12,.21)+(c-a)*.032
-                    tone_chip = np.array([.93,.86,.75])*grit.uniform(.24,.91)
-                    bays.toward(m,PAVE,[p+.002*up,q+.004*up,tip+.012*up],p+up,tone_chip)
-            # Silt collects against the riser and spills unevenly onto the bed.
-            for k in range(4):
-                foot = (r+.036)*d+(0.,0.,z-.021 if i else .021)+side*g.uniform(-width,width)
-                w = side*g.uniform(.045,min(.18,clearance-width-.06))+up*g.uniform(-.021,.022)
-                top = foot+up*g.uniform(.073,.22)-.022*d
-                lock(cover,top-w,top+w,foot-top,'moss',col=tone,N=-d)
-                spread = g.uniform(.059,.24)
-                joint = 1 if abs(stone[4,1,1])>abs(stone[4,-2,1]) else -2
-                if k<2 and (not m.seat_aisle or abs(stone[4,joint,1])>m.seat_aisle+.23):
-                    # Tuck moss over the broken arris and down the joint.
-                    start = stone[5,joint]+.025*up+side*curl.uniform(-.066,.066)
-                    end = stone[3,joint]-.046*d-up*spread
-                    cliff.card(cover,start-w,start+w,end-start,'moss',col=tone*1.36,
-                               N=unit(up-d))
-                else:
-                    cliff.card(cover,foot-w,foot+w,-d*spread+.009*up,'moss',col=tone*.9,N=up)
-        if not lips:
-            continue
-        # Copper-coloured shed leaves collect beside spalls and in back eddies.
-        scar = lips[g.integers(len(lips))][5,4]
-        sector = math.atan2(scar[1],scar[0])
-        row=beds[abs(beds[:,:,2].mean(1)-z-rise)<.058]
-        if not len(row):
-            continue
-        for k in range(int(g.integers(10, 18))):
-            a = sector+g.uniform(-.031,.031)
-            target=direction(a)*(r+deep*(g.uniform(.084,.27) if k%2 else g.uniform(.71,.96)))
-            delta=row.mean(1)[:,:2]-target[:2]
-            triangle=row[np.argmin(np.sum(delta*delta,axis=1))]
-            at=g.dirichlet([2.,2.,2.])@triangle
-            u,v=triangle[1:]-triangle[0]
-            n=unit(np.cross(u,v))
-            turn=g.uniform(0,math.tau)
-            half=unit(np.cross(n,direction(turn)))*g.uniform(.05,.118)
-            across=np.cross(n,half)*g.uniform(.32,.51)
-            colour=np.array([.51,.216,.049])*g.uniform(.58,1.53)
-            lift=g.uniform(.011,.028)
-            if m.seat_aisle and abs(at[1]) < m.seat_aisle+.12:
-                continue
-            if k%3:
-                # A dry curled tip, one bruised edge and an off-centre midrib.
-                half *= curl.uniform(.61,1.)
-                across *= curl.uniform(.45,.84)
-                colour *= curl.uniform(.53,1.27,3)
-                tail=at-half+n*.004
-                tip=at+half+n*lift+across*curl.uniform(-.53,.51)
-                mid=at+n*.004+half*curl.uniform(-.26,.18)
-                for sign in [1.,-1.]:
-                    edge=at+sign*across*curl.uniform(.66,1.12)
-                    blade=[tail,edge-.43*half+n*lift*curl.uniform(.06,.68),
-                           edge+.31*half+n*lift*curl.uniform(.11,1.21),tip]
-                    for a,b in zip(blade,blade[1:]):
-                        bays.toward(m,PAVE,[mid,a,b],mid+n,colour*curl.uniform(.62,1.3))
-            else:
-                # Small shards and stems caught amongst the leaves.
-                for sign in [1.,-1.]:
-                    p=at+sign*.48*across+n*.003
-                    tint=[.54,.45,.33] if k%2 else colour*.54
-                    bays.toward(m,PAVE,[p-.23*half,p+.09*half+.26*across+n*.006,
-                                       p+.19*half],p+n,tint)
+            joint = 1 if not m.seat_aisle or abs(stone[4,1,1])>abs(stone[4,7,1]) else 7
+            spanwise = slice(0,2) if joint==1 else slice(7,9)
+            # A wet seam over the moulding. The lichen spills out onto the
+            # flat at its crown, with fine rivulets under the projecting bead.
+            tint = g.uniform(.68,1.29)
+            trace(WASH,stone[2:6,spanwise],cells[g.choice(['moss','moss-2'])],
+                  .004*(up-d),tint)
+            trace(WASH,stone[:2,3:6],cells[g.choice(['run-red','run-blue'])],-.005*d,tint*2.1)
+            start = stone[4,joint]+.016*up
+            end = stone[3,joint]-.035*d-up*g.uniform(.084,.29)
+            w = side*g.uniform(.048,.117)
+            lock(bed,start-w,start+w,end-start,'moss',col=tint*1.46,
+                 bow=-.053,N=unit(up-d))
+            cover.moss(m,[stone[3,joint]-.012*d],LOCKS,seed=int(g.integers(100000)),
+                       long=(.13,.38),wide=(.084,.24),col=tint)
+            crest = stone[5,joint]+.013*up
+            cliff.card(bed,crest-w,crest+w,start-crest,'moss',col=tint*1.42,N=up)
+            crest = stone[6,joint]+.009*up
+            toe = stone[4,joint]+.012*up
+            cliff.card(bed,crest-w*.46,crest+w*.46,toe-crest,'moss',col=tint*1.27,N=up)
+            if g.random()<.49:
+                cover.moss(m,[nose-.011*d],LOCKS,seed=int(g.integers(100000)),
+                           long=(.067,.21),wide=(.063,.22),col=.88*tint)
+
+            # Drifted leaves over a foundation of dark reed ends. Rotate
+            # each fallen spray on the actual plane that caught its stem.
+            for j in (2,5):
+                if m.seat_aisle and np.min(abs(stone[6,j:j+2,1]))<m.seat_aisle+.11:
+                    continue
+                gutter = stone[6:,j:j+2]
+                depth = g.uniform(.68,1.26)
+                cx,cy = strewn.CELL[g.choice(['drift','wisp','scatter'])]
+                trace(SHED,gutter,(cx/2+.006,.994-cy/2,cx/2+.494,.506-cy/2),.005*up,depth)
+                for k in range(3):
+                    if g.random()<(.16 if k<2 else .28):
+                        continue
+                    a,b,c = stone[6,j],stone[6,j+1],stone[7 if k<2 else 5,j+(k<2)]
+                    p = g.dirichlet([2.,2.,3.])@np.stack([a,b,c])
+                    n = unit(np.cross(c-a,b-a))
+                    if n[2]<0:
+                        n = -n
+                    p += (.008+k*.003)*n
+                    along = unit(np.cross(n,direction(g.uniform(0,math.tau))))
+                    length = min(.31,np.linalg.norm(b-a)*.47)*g.uniform(.59,1.)
+                    if k==2:
+                        # One curled, torn blade above the dense mat, with a
+                        # raised midrib and a bruised, rolled-under margin.
+                        h = along*min(length,.11)
+                        w = np.cross(n,h)*g.uniform(.29,.46)
+                        p -= n*.011
+                        a = p-h+n*.012
+                        b = p+h+w*.32+n*g.uniform(.013,.029)
+                        mid = p+n*.012
+                        copper = np.array([.48,.19,.064])*g.uniform(.57,1.4)
+                        for sign in (-1,1):
+                            edge = p+sign*w
+                            ring = [a,edge-h*.36+n*.003,edge+h*.26+n*.007,b]
+                            for x,y in zip(ring,ring[1:]):
+                                bays.toward(m,PAVE,[mid,x,y],mid+n,copper*g.uniform(.49,1.16))
+                    else:
+                        w = np.cross(n,along)*length*g.uniform(.36,.61)
+                        h = along*length
+                        curl = n*g.uniform(.006,.029)
+                        P = np.array([[p-h-w+curl,p-h+w],[p-w,p+w],[p+h-w,p+h+w+curl]])
+                        copper = np.array([1.56,.52,.32])*g.uniform(.66,1.42)
+                        trace(LEAF,P,climber._cell(look,'mat'),0.,copper)
+                if g.random()<.20:
+                    p = .73*gutter[1,1]+.27*gutter[0,0]
+                    for leaf_id in range(4):
+                        a = leaf_id*2.4+g.uniform(-.4,.4)
+                        length = g.uniform(.16,.32)
+                        w = direction(a+math.pi/2)*length*.38
+                        stem = length*(direction(a)*.55+up*g.uniform(.33,1.12))
+                        tip = p+stem
+                        cliff.card(bed,tip-w,tip+w,-stem,('fern','fern2')[leaf_id%2],
+                                   col=g.uniform(1.19,1.68),bow=length*.27,N=up)
     return m
 
 
@@ -247,12 +237,27 @@ def _bark(cover, path, radii, sides, phase, tone, *, root=False):
     """
     m = cover.m
     path=_heartwood(path)
+    # On a small side root the shoulder starts within the parent. Carry
+    # a tapered collar out of that junction so the cap stays buried.
+    if root and len(path)<21 and max(radii)<.12:
+        radii=radii.copy()
+        radii[:2]*=[.34,.81]
+        path=_ease(path.copy())
     steps = np.gradient(path,axis=0)
     tangent = unit(steps)
     guide = np.eye(3)[np.argmin(abs(tangent[0]))]
     frames = []
+    previous=tangent[0]
     for axis in tangent:
-        guide = unit(guide-axis*(axis@guide))
+        if not root:
+            guide = unit(guide-axis*(axis@guide))
+            frames.append(guide)
+            continue
+        # Rotation-minimising transport. Projecting the old frame onto
+        # the new plane alone makes grain snap round a tight crook.
+        bisector=unit(previous+axis)
+        guide=unit(guide-2*(bisector@guide)*bisector)
+        previous=axis
         frames.append(guide)
     across = np.asarray(frames)
     out = np.cross(tangent,across)
@@ -285,7 +290,11 @@ def _bark(cover, path, radii, sides, phase, tone, *, root=False):
         # the whole circumference of the trunk on each makes it streak.
         width = min(1., max(.12, 3.7*max(radii)))
         v = phase + (v-phase)*width
-        u = phase + (u-phase)*.83
+        # Let the grain run closer together as the tip narrows, and
+        # keep it lengthwise through the outer arc of a turn.
+        scale=np.sqrt(np.asarray(radii)[:,None]/max(radii))
+        v=phase+(v-phase-width*.5)*(.32+.68*scale)
+        u=phase+.46*s+.008*np.sin(a*2+s*.8)
     uv = np.stack((u,v),axis=2)
     shade = tone*np.clip(grain,.55,1.13)**1.21*(.79+.093*np.cos(2*a+s*2))
     lichen = np.clip(.92*np.sin(2*a+1.84*s)+g.normal(0.,.74,a.shape)-.67,0.,1.)
@@ -293,7 +302,23 @@ def _bark(cover, path, radii, sides, phase, tone, *, root=False):
     if root:
         c *= [1.06,.87,.79]
     c[:,-1]=c[:,0]
-    m.grid(BARK,P,uv,c,True)
+    # Keep the endpoints and most curved rings. Spend fewer stations
+    # on the nearly straight runs of the smaller offshoots.
+    rings=list(range(len(path)))
+    if root and len(path)>6:
+        keep=1.
+        if max(radii)<.12:
+            keep=.69 if sides==5 else .59
+        elif sides<9 and len(path)>25:
+            keep=.81
+        while len(rings)>max(5,round(keep*len(path))):
+            delta=np.diff(path[rings],axis=0)
+            distance=np.linalg.norm(delta,axis=1)
+            fraction=distance[:-1]/(distance[1:]+distance[:-1])
+            chord=P[rings[2:]]-P[rings[:-2]]
+            error=P[rings[1:-1]]-P[rings[:-2]]-fraction[:,None,None]*chord
+            rings.pop(1+int(np.argmin(np.max(np.linalg.norm(error,axis=2),axis=1))))
+    m.grid(BARK,P[rings],uv[rings],c[rings],True)
     for j in (0,-1):
         ring = P[j,:-1]
         uv = np.stack([.31+.052*np.cos(a[j,:-1]), .5+.052*np.sin(a[j,:-1])],axis=1)
@@ -532,9 +557,9 @@ def skirt(seed=0, hand=1, height=5.85):
         _ivy(m,green,path[17]-(0.,hand*r[17]*.87,0.),np.array([0.,-hand,0.]),.41,.69)
         # Fork into the next joint lower down, starting within the parent's core.
         j = 14+i
-        base = path[j]
+        base = _heartwood(path)[j]
         dx = g.choice([-1.,1.])*.43
-        arm = _curve([base,base+(dx,-.11*hand,-.16),
+        arm = _curve([base,path[j+1]+(dx*.23,-.047*hand,-.014),base+(dx,-.086*hand,-.41),
                       [base[0]+dx*1.6,-1.97*hand,-2.82],
                       [base[0]+dx*1.5,-2.07*hand,-3.357],
                       [base[0]+dx*1.16,-2.49*hand,-3.52]],15)
@@ -552,6 +577,8 @@ def skirt(seed=0, hand=1, height=5.85):
 
 def fall(seed=0,hand=1):
     """Roots clasp the wing coping and run down its wall, flattening at the paving."""
+    from lite.cover import moss
+    from stock import LOCKS
     g = bays.rng(f'wing-{seed}')
     m = Mesh()
     cover = bays.m_cover(m)
@@ -570,15 +597,25 @@ def fall(seed=0,hand=1):
                        [-reach*.74,hand*(y+bias+side*.37),-.014],[-reach,hand*(y+bias+.3*side),-.13]],39)
         t = np.linspace(0,1,len(path))
         path[:,1]+=hand*.124*np.sin(t*26+phase)*np.sin(math.pi*t)
-        path[:,0]+=.11*np.sin(t*18-phase)*np.sin(math.pi*t)
+        # Wall face at +.20, coping projects to -.20. Return under
+        # its lip and press the narrowing root back against the face.
+        cling=np.interp(path[:,2],[.27,.95,3.31,4.33],[0.,1.,1.,0.])
+        path[:,0]+=cling*(.41-.59*girth)
+        path[:,0]+=.078*np.sin(t*18-phase)*np.sin(math.pi*t)
+        # Roll over the engaged shafts. Otherwise a slim root plunges
+        # into a column halfway down and looks sawn off at the flutes.
+        gap=np.minimum(abs(hand*path[:,1]+2.4),abs(hand*path[:,1]+5.4))
+        projection=.33*np.exp(-(gap/.35)**2)
+        path[:,0]-=cling*np.maximum(0.,path[:,0]-(.095-.47*girth-projection))
         _root(cover,path,girth*(1-.97*t)**.81,9 if i in (0,4) else 6,phase,g.uniform(.73,1.07))
         # Each last fork grips a different paving seam before it disappears.
-        shoulder = path[25+i%4]
+        shoulder = _heartwood(path)[23+i%4]
         y += bias
         split = hand*.58*math.cos(phase)
         foot = _curve([shoulder, shoulder+(-.11,split*.67,-.14),
-                       [-.88,hand*y+split,-.001],
-                       [-1.2,hand*y+split*1.27,-.019],
+                       [-.47,hand*y+split,.146],
+                       [-.86,hand*y+split*1.27,.011],
+                       [-1.29,hand*y+split*1.16,-.023],
                        [-1.53,hand*y+split*1.1,-.115]],13)
         _root(cover,foot,np.linspace(.061,.005,len(foot)),5,phase,.92)
         for j in (7,16,27):
@@ -587,6 +624,19 @@ def fall(seed=0,hand=1):
         for j in ivy.choice(np.arange(5,26),2,replace=False):
             at=path[j]-(girth*(1-t[j])*.87,0.,0.)
             _ivy(m,ivy,at,np.array([-1.,0.,0.]),ivy.uniform(.29,.64),ivy.uniform(.64,1.38))
+        # Moss trails from the overhanging crook and the tapering
+        # feeder forks fan out along the narrow face of the coping.
+        moss(m,path[5:10:3]-(.79*girth,0.,0.),LOCKS,seed*17+i,
+             long=(.51,1.37),wide=(.23,.49),col=.83)
+        if i in (0,2,4):
+            base=_heartwood(path)[10]
+            dy=hand*(1 if i%2 else -1)
+            feeder=_curve([base,path[12]+[-.04,.14*dy,.02],
+                           [-.085,path[12,1]+.41*dy,2.81],
+                           [.071,path[12,1]+.72*dy,2.19],
+                           [.117,path[12,1]+.64*dy,1.79],
+                           [.78,path[12,1]+.75*dy,1.43]],16)
+            _root(cover,feeder,np.linspace(.081,.005,16),5,phase+.12,.79)
         # Preserve the measured routing of the next limb.
         g.uniform(size=10)
     return m
@@ -596,6 +646,8 @@ def ties(seed=0, deep=.8, rise=.42, rows=8, hand=1, height=5.85):
     """Each fine strand leaves a measured station on the runner and rejoins stone."""
     m = Mesh()
     cover = bays.m_cover(m)
+    from lite.cover import moss
+    from stock import LOCKS
     g = bays.rng(f'ties{seed}')
     for i in range(6):
         parent = _heartwood(_runner(seed,i,deep,rise,rows,1.42,hand,height))
@@ -608,13 +660,28 @@ def ties(seed=0, deep=.8, rise=.42, rows=8, hand=1, height=5.85):
             # Give each fork a different reach, and turn down into the joint.
             reach = tip-base
             lip = base+reach*g.uniform(.36,.72)+[0.,cross*.73,g.uniform(.08,.34)]
-            toe = tip+[.04,cross*.91,-.27]
-            p = _curve([base,base+reach*.24+[0.,cross*.27,.14],lip,
-                        tip+[.15,cross,.06],toe,toe+[.035,-.06*hand,-.63]],18)
+            # At each landing, snake sideways over the lip before
+            # turning back into the riser. Keep the toe above the seat
+            # until the radius has dwindled to a hair.
+            y=hand*max(-1.03,hand*(tip[1]+cross))
+            radial=math.hypot(13.51+tip[0],1.61+hand*y)
+            row=int(np.clip((radial-7.5)/deep,0,rows-1))
+            z=(row+1-rows)*rise
+            x=math.sqrt((7.5+row*deep+.27)**2-(1.61+hand*y)**2)-13.51
+            toe=np.array([x,y,z+.021])
+            p = _curve([base,parent[k+2]+[0.,cross*.19,.085],lip,
+                        toe+[.23,-.14*cross,.17],toe,
+                        toe+[-.082,.45*cross,-.023],
+                        toe+[.024,.53*cross,-.38]],18)
             t = np.linspace(0.,1.,len(p))
             p[:,1]+=.074*np.sin(14*t+i)*np.sin(math.pi*t)
             p[1:-1]+=.27*(p[2:]+p[:-2]-2*p[1:-1])
+            # The lowest fingers stay inboard of the stepped cheek.
+            p[:,1]=hand*np.maximum(-1.38,hand*p[:,1])
             _root(cover,_ease(p),g.uniform(.052,.113)*(1.-t*.946),5,i+j,.93)
+            if j in (1,2):
+                moss(m,p[6:10:2],LOCKS,seed*31+5*i+j,
+                     long=(.19,.46),wide=(.19,.26),col=.67)
             if j == (i+1)%3:
                 # Split low, as a seam opens between neighbouring treads.
                 # Bury the little fork beside the same anchored toe.
@@ -623,6 +690,15 @@ def ties(seed=0, deep=.8, rise=.42, rows=8, hand=1, height=5.85):
                               p[10]+[.12,-cross*.59,-.15],
                               p[13]+[-.08,-cross*.54,-.1],p[-1]],11)
                 _root(cover,_ease(arm),np.linspace(.048,.005,11),4,i+.33,.98)
+            if j!=3:
+                # A pair of toes visibly diverges above the tread. The
+                # smaller one hugs the bed nearly level before dipping.
+                d=hand*max(-.58,min(.58,-hand*cross))
+                centre=toe+[.09,d*.62,.009]
+                finger=_curve([p[8],p[10]+[.064,d*.24,-.02],centre,
+                               centre+[.08,d*.42,-.029],
+                               centre+[.125,d*.57,-.31]],12)
+                _root(cover,_ease(finger),np.linspace(.036,.005,12),5,i+2*j+.42,.78)
     return m
 
 
