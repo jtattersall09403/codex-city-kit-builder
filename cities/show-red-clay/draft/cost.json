@@ -221,7 +221,7 @@
 "kind": "ware"
 },
 "ARGRcBuriedStreet": {
-"triangles": 72931,
+"triangles": 81181,
 "sheets": [
 "RedClay\\RcBrick",
 "RedClay\\RcDay",
@@ -238,13 +238,13 @@
 "middle": [
 228.1,
 550.7,
-166.1
+164.2
 ],
-"radius": 1275.9,
+"radius": 1276.2,
 "kind": "hall"
 },
 "ARGRcBurrow": {
-"triangles": 57264,
+"triangles": 57432,
 "sheets": [
 "RedClay\\RcDay",
 "RedClay\\RcGlaze",
@@ -257,11 +257,11 @@
 "RedClay\\RcWood"
 ],
 "middle": [
-427.1,
+418.7,
 396.8,
 -30.6
 ],
-"radius": 1184.0,
+"radius": 1189.1,
 "kind": "hall"
 },
 "ARGRcBurrowA": {
@@ -427,7 +427,7 @@
 "radius": 98.4
 },
 "ARGRcDyeShop": {
-"triangles": 30003,
+"triangles": 29799,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcCloth",
@@ -1476,9 +1476,10 @@
 "big": true
 },
 "ARGRcWallRoom": {
-"triangles": 36103,
+"triangles": 38254,
 "sheets": [
 "RedClay\\RcBand",
+"RedClay\\RcCloth",
 "RedClay\\RcDay",
 "RedClay\\RcMarks",
 "RedClay\\RcRed",

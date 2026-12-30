@@ -18,7 +18,7 @@ pieces = s.finish(24000)                                         # models no wid
 | A house | `houses.round_house`, `dome`, `front`, `tower`, `mud_mouth(eye=)` | radius, height, door, windows, band, how deep and ragged the reed hangs (`shag`, `over`) |
 | Openings | `houses.opening`, `window(tall=)`, `leaf` | plank or reed door; a round window, or a tall one with a blind; `houses.rim` is the fat coil round any opening you cut yourself |
 | Fire | `kilns.kiln`, `climbing_kiln`, `oven`, `hearth`, `chimney`, `mouth` | size, lit or cold |
-| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `rail`, `sunk_jar`, `totem`, `root` | colour, length, how full, seed |
+| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `rail`, `pegs`, `bedding`, `shutter`, `lath`, `sunk_jar`, `totem`, `root` | colour, length, how full, seed |
 | A room | `rooms.chamber`, `gallery`, `home`, `way_out` | any radius, height, line and slope |
 | In its wall | `rooms.bed`, `niche`, `bench`, `window`, `tall_window`, `smoke_hole`, `egg_pit`, `wheel`, `apart` for a thing with a finer skin of its own, `dry_pole` with `bunch` and `yard.skein` | an angle, a height |
 | Its roof | `rooms.thatch_inside`, `props`, `ribs` | reed on poles, a mine's props, bent reed under mud |
@@ -45,6 +45,10 @@ A front inside a wider way needs its own chart, `clay.Along([...], reach, first=
 | Marzai | a climbing kiln of twelve humps, fronts leaning on its flanks | a caterpillar |
 | Badal | three towers with cloth, a round house at each foot | three fingers |
 | Armanias | eight glazed towers of eight heights, no roofs | a nest of bottles |
+
+## What a player takes
+
+Small pots, bowls and hung bunches are never cast into a shelf or a pole. `takes.lay` and `takes.pot` say where each stands, `takes.stand` brings a shelf's own along with it, and the record writes a row for each with its `item` from `items.json`. Everything else loose is a held thing in a `goods` row.
 
 ## Whose it is
 

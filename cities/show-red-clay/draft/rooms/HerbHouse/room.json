@@ -575,6 +575,81 @@
   },
   {
    "id": "red-clay/HerbHouse/take-0",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.016,
+    -2.36,
+    1.454
+   ],
+   "yaw": -5.5354,
+   "scale": 0.72,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-1",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.318,
+    -1.912,
+    1.454
+   ],
+   "yaw": -2.5027,
+   "scale": 0.889,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-2",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.253,
+    3.741,
+    1.454
+   ],
+   "yaw": -5.4673,
+   "scale": 0.892,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-3",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.521,
+    3.704,
+    1.454
+   ],
+   "yaw": -6.2699,
+   "scale": 0.955,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-4",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.788,
+    3.666,
+    1.454
+   ],
+   "yaw": -6.1204,
+   "scale": 0.77,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-5",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -589,7 +664,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-1",
+   "id": "red-clay/HerbHouse/take-6",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -604,7 +679,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/HerbHouse/take-2",
+   "id": "red-clay/HerbHouse/take-7",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -619,7 +694,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-3",
+   "id": "red-clay/HerbHouse/take-8",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -634,7 +709,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/HerbHouse/take-4",
+   "id": "red-clay/HerbHouse/take-9",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -649,7 +724,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-5",
+   "id": "red-clay/HerbHouse/take-10",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -664,7 +739,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/HerbHouse/take-6",
+   "id": "red-clay/HerbHouse/take-11",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -679,7 +754,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/HerbHouse/take-7",
+   "id": "red-clay/HerbHouse/take-12",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -694,7 +769,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/HerbHouse/take-8",
+   "id": "red-clay/HerbHouse/take-13",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -709,7 +784,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-9",
+   "id": "red-clay/HerbHouse/take-14",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -724,7 +799,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/HerbHouse/take-10",
+   "id": "red-clay/HerbHouse/take-15",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -739,7 +814,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-11",
+   "id": "red-clay/HerbHouse/take-16",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -754,7 +829,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-12",
+   "id": "red-clay/HerbHouse/take-17",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -769,7 +844,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/HerbHouse/take-13",
+   "id": "red-clay/HerbHouse/take-18",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -784,7 +859,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/HerbHouse/take-14",
+   "id": "red-clay/HerbHouse/take-19",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -799,7 +874,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-15",
+   "id": "red-clay/HerbHouse/take-20",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -814,7 +889,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-16",
+   "id": "red-clay/HerbHouse/take-21",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -829,7 +904,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-17",
+   "id": "red-clay/HerbHouse/take-22",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -844,7 +919,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-18",
+   "id": "red-clay/HerbHouse/take-23",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -859,7 +934,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-19",
+   "id": "red-clay/HerbHouse/take-24",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -874,7 +949,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-20",
+   "id": "red-clay/HerbHouse/take-25",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -889,7 +964,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-21",
+   "id": "red-clay/HerbHouse/take-26",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -904,7 +979,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-22",
+   "id": "red-clay/HerbHouse/take-27",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -919,7 +994,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-23",
+   "id": "red-clay/HerbHouse/take-28",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -934,7 +1009,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-24",
+   "id": "red-clay/HerbHouse/take-29",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -949,7 +1024,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-25",
+   "id": "red-clay/HerbHouse/take-30",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -964,7 +1039,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-26",
+   "id": "red-clay/HerbHouse/take-31",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -979,7 +1054,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/HerbHouse/take-27",
+   "id": "red-clay/HerbHouse/take-32",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -994,7 +1069,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/HerbHouse/take-28",
+   "id": "red-clay/HerbHouse/take-33",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -1009,7 +1084,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/HerbHouse/take-29",
+   "id": "red-clay/HerbHouse/take-34",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -1024,7 +1099,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-30",
+   "id": "red-clay/HerbHouse/take-35",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -1039,7 +1114,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-31",
+   "id": "red-clay/HerbHouse/take-36",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1054,7 +1129,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-32",
+   "id": "red-clay/HerbHouse/take-37",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -1069,7 +1144,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/HerbHouse/take-33",
+   "id": "red-clay/HerbHouse/take-38",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -1084,7 +1159,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-34",
+   "id": "red-clay/HerbHouse/take-39",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1099,7 +1174,7 @@
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/HerbHouse/take-35",
+   "id": "red-clay/HerbHouse/take-40",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -1114,7 +1189,7 @@
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/HerbHouse/take-36",
+   "id": "red-clay/HerbHouse/take-41",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -1129,7 +1204,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/HerbHouse/take-37",
+   "id": "red-clay/HerbHouse/take-42",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,

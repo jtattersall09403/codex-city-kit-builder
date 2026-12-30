@@ -145,8 +145,7 @@ def skein(m, at, row, long=.62, seed=0, w=.15):
 
 def bedding(m, at, turn=0., l=1.05, w=.5, seed=0):
     """A place made up for a guest on a bench of clay: a reed mat over its edge, a stuffed cushion, two lengths of cloth folded. Part of the bench. l: along it."""
-    b, g = Mesh(), np.random.default_rng(seed); X, Y = np.linspace(-l/2, l/2, 9), np.array([-w/2-.10, -w/2-.03, -w/2+.03, 0, w/2]); Z = np.array([-.13, -.02, .022, .026, .022]); v0, v1 = FIBRE.rows['mat'] if 'mat' in FIBRE.rows else list(FIBRE.rows.values())[0]
-    P = np.array([[(x+g.normal()*.004, y, z+.006*math.sin(x*9+y*5)) for x in X] for y, z in zip(Y, Z)]); UV = np.stack(np.broadcast_arrays((X/2)[None], (1-v0-(v1-v0)*np.linspace(.04, .96, 5))[:, None]), -1); b.grid(FIBRE.mat, P, UV, .85, True)
+    b = Mesh(); cover.mat_over(b, [(-l/2, w/2, .03), (l/2, w/2, .03), (l/2, -w/2-.02, .03), (-l/2, -w/2-.02, .03)], FIBRE, fringe=.12, thick=.024, seed=seed)
     r0, r1 = DYES.rows['brown']; A, B = np.linspace(0, math.tau, 13), np.linspace(-math.pi/2, math.pi/2, 8); q = lambda t: np.sign(t)*np.abs(t)**.62; P = np.stack(np.broadcast_arrays(.21*(q(np.cos(B))[:, None]*q(np.cos(A))[None]), .15*(q(np.cos(B))[:, None]*q(np.sin(A))[None]), .062*np.sin(B)[:, None]), -1)+[-l/2+.27, .02, .085]; UV = np.stack(np.broadcast_arrays((A/math.tau*.9)[None], (1-r0-(r1-r0)*(.42+.16*np.linspace(0, 1, 8)))[:, None]), -1); b.grid(DYES.mat, P, UV, 1.1, True)
     for i, row in enumerate(('red', 'brown', 'yellow')[:2+seed % 2]): craft.member(b, (l/2-.44+.01*i, .03, .055+.058*i), (l/2-.08-.015*i, .03+.01*i, .055+.058*i), .28-.02*i, .054, DYES, row, col=.95, seed=seed+i, arris=.012)
     m.add(b, at, turn)

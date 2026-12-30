@@ -40,8 +40,8 @@
 | 30 | Drying rack with long wet cloth | 4 | arx bad mar arm | made: `yard.drying_rack`; cloth from `wares.cloth` | P |
 | 31 | Rack or shelf of drying pots | 5 | arm mar aro khi arx | made: `yard.pot_rack` | P |
 | 32 | Window and balcony | 5 | ino khi gaw aro sto | made: `houses.window`, `yard.balcony` | W P |
-| 33 | Covered street | 3 | gaw ino jul | made: `rooms.gallery(street=)` | W |
-| 34 | Broken edge that shows its coats | 6 | cfm jox dau arm khi ino | made: `earth.Broken`, a setting of every piece | M W |
+| 33 | Covered street | 3 | gaw ino jul | made: `rooms.gallery` with `rooms.street_front` | W |
+| 34 | Broken edge that shows its coats | 6 | cfm jox dau arm khi ino | made: `earth.broken` | M W |
 | 35 | Heap or beach of shards | 3 | aro mar jox | made: `yard.shards` | P |
 | 36 | Wide wet mud mouth | 2 | red cfm | made: `houses.mud_mouth` | M |
 | 37 | Wall marked by fingers or spades | 2 | red cfm | made: the sheet `RcMud` | M |
@@ -61,7 +61,7 @@
 
 Fifty parts, 49 of them shown: **98 in 100**. Clay cliffs, slumps and banks are the rock kit's (`rocks-red-clay`), in the game already.
 
-**Left for the place**, asked for once: the clay ship and boats (Khiar), the glass trench, spears and jaws (Noota Nara), the eggshells (Yalugo), the drumhead of hide (Redclay Watch), the netch domes (Crooked Causeway), the headframe (Vicrium), the great face (Clay-Face Mere, from `houses.dome` and `earth.Broken`), the carved door heads (Daubed Hall), the diving jar and the blue ware (Arorha), the painted crowd (Tenmal), the turtle (Turtle Gate).
+**Left for the place**, asked for once: the clay ship and boats (Khiar), the glass trench, spears and jaws (Noota Nara), the eggshells (Yalugo), the drumhead of hide (Redclay Watch), the netch domes (Crooked Causeway), the headframe (Vicrium), the great face (Clay-Face Mere, from `houses.dome` and `earth.broken`), the carved door heads (Daubed Hall), the diving jar and the blue ware (Arorha), the painted crowd (Tenmal), the turtle (Turtle Gate).
 
 ## 2. The rooms
 
@@ -73,7 +73,7 @@ Fifty parts, 49 of them shown: **98 in 100**. Clay cliffs, slumps and banks are 
 | Kiln chamber | the stokers, at work | mar arx aro khi | `rooms.chamber` in a row up a slope |
 | Diggings, flues, fire-tunnels | diggers once; now worms, robbers | mar khi smo vic bad cfm | `rooms.gallery` and `rooms.chamber` |
 | Egg pit and root pool | the tree-minder | arx aro | `rooms.egg_pit` |
-| Buried street | nobody | gaw, and Inoja's under-floor | `rooms.gallery(street=)` |
+| Buried street | nobody | gaw, and Inoja's under-floor | `rooms.gallery` with `rooms.street_front` |
 | Burrow | a Paatru family | red cfm | `rooms.chamber` in a line, each lower and wetter |
 | Square stone hall | Dunmer of the border | sto ten jul | `border.hall` |
 

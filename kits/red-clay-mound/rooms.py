@@ -117,7 +117,7 @@ def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, bo
     if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .9+2*deep, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .7), trim, 1., e)
     if trim: from houses import rim; rim(s.m, p-o*.035, a+math.pi, w+.06, h+.03, .05, SLIP if trim == SLIP else trim, seed=int(abs(a*9)) % 90, foot=True)
     s.m.solid((*(p+o*(deep/2-.02))[:2], z-.08), (w+.02, deep+.02, .16), yaw)
-    if board: b = Mesh(); cover.boards(b, (-w/2-.03, -deep+.04), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
+    if board: b = Mesh(); cover.boards(b, (-w/2-.03, .02), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); import takes; g = np.random.default_rng(int(abs(a)*31)+int(z*7)); [takes.pot(s.m, p+np.r_[_out(a+math.pi/2)[:2], 0]*w*x+o*(deep*.5-.03)+[0, 0, h*.5+.004], r, r*q, False, int(g.integers(99))) for x, r, q in zip((-.27, 0, .27), g.uniform(.085, .115, 3), g.choice([1., 1.7, 2.4], 3)) if g.random() < .85]; s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
     if id: s.hold(id, 'top', p+o*(deep/2-.06), a+math.pi/2, (w-.10, deep-.12, .02), z)
     return p
 

@@ -315,22 +315,6 @@
   },
   {
    "role": "floor",
-   "id": "rug-spot-2",
-   "position": [
-    4.3,
-    -1.15,
-    0.0,
-    -0.33
-   ],
-   "extent": [
-    2.02,
-    1.061,
-    0.014
-   ],
-   "built": false
-  },
-  {
-   "role": "floor",
    "id": "rug-spot",
    "position": [
     0.0,
@@ -691,7 +675,7 @@
   }
  ],
  "cost": {
-  "triangles": 38124,
+  "triangles": 38273,
   "draws": 11,
   "solids": 594
  }
