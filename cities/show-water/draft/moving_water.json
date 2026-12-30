@@ -24,7 +24,7 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 0.0,
-177.37,
+158.3,
 73.5
 ],
 "turn": 0.0,
@@ -39,14 +39,62 @@
 "base": "FXSplashSmallParticlesLong",
 "id": "Skyrim.esm:02BCA7",
 "at": [
-0.0,
-173.87,
-79.8
+-294.67,
+137.31,
+78.09
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 2.591,
-"why": "spray at its foot",
+"scale": 0.729,
+"why": "spray along its foot",
+"spot": "great",
+"level": 73.5
+},
+{
+"piece": "fxsplashsmallparticleslong",
+"base": "FXSplashSmallParticlesLong",
+"id": "Skyrim.esm:02BCA7",
+"at": [
+-98.22,
+154.81,
+78.09
+],
+"turn": 220.0,
+"lean": 0.0,
+"scale": 0.729,
+"why": "spray along its foot",
+"spot": "great",
+"level": 73.5
+},
+{
+"piece": "fxsplashsmallparticleslong",
+"base": "FXSplashSmallParticlesLong",
+"id": "Skyrim.esm:02BCA7",
+"at": [
+98.22,
+173.71,
+78.09
+],
+"turn": 300.0,
+"lean": 0.0,
+"scale": 0.729,
+"why": "spray along its foot",
+"spot": "great",
+"level": 73.5
+},
+{
+"piece": "fxsplashsmallparticleslong",
+"base": "FXSplashSmallParticlesLong",
+"id": "Skyrim.esm:02BCA7",
+"at": [
+294.67,
+147.81,
+78.09
+],
+"turn": 110.0,
+"lean": 0.0,
+"scale": 0.729,
+"why": "spray along its foot",
 "spot": "great",
 "level": 73.5
 },
@@ -56,7 +104,7 @@
 "id": "Skyrim.esm:01AC95",
 "at": [
 0.0,
-49.26,
+30.19,
 65.1
 ],
 "turn": 0.0,
@@ -14095,7 +14143,7 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 -840.0,
--89.64,
+-84.92,
 114.1
 ],
 "turn": 0.0,
@@ -14111,13 +14159,13 @@
 "id": "Skyrim.esm:02BCA7",
 "at": [
 -840.0,
--93.14,
+-88.42,
 118.13
 ],
 "turn": 0.0,
 "lean": 0.0,
 "scale": 0.64,
-"why": "spray at its foot",
+"why": "spray along its foot",
 "spot": "step",
 "level": 114.1
 },
@@ -18814,7 +18862,7 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 -840.0,
--1201.55,
+-1200.19,
 0.0
 ],
 "turn": 0.0,
@@ -18830,13 +18878,13 @@
 "id": "Skyrim.esm:02BCA5",
 "at": [
 -840.0,
--1205.05,
-3.42
+-1203.69,
+3.86
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.544,
-"why": "spray at its foot",
+"scale": 0.612,
+"why": "spray along its foot",
 "spot": "last",
 "level": 0.0
 },
@@ -18851,26 +18899,10 @@
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.921,
+"scale": 0.85,
 "why": "a leak",
 "spot": "gutter",
-"level": 91.0
-},
-{
-"piece": "fxfloorsplash_small",
-"base": "FXFloorSplash_Small",
-"id": "Skyrim.esm:018F7D",
-"at": [
--654.5,
--100.89,
-91.7
-],
-"turn": 0.0,
-"lean": 0.0,
-"scale": 1.23,
-"why": "it breaks on the floor",
-"spot": "gutter",
-"level": 91.0
+"level": 111.3
 },
 {
 "piece": "fxdripssplash01",
@@ -18878,15 +18910,15 @@
 "id": "Skyrim.esm:02C68B",
 "at": [
 -654.5,
--100.89,
-94.0
+-96.21,
+114.3
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.5,
-"why": "rings in the puddle it has made",
+"scale": 0.55,
+"why": "rings where it lands",
 "spot": "gutter",
-"level": 91.0
+"level": 111.3
 },
 {
 "piece": null,
@@ -21374,7 +21406,7 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 770.0,
--89.64,
+-84.92,
 114.1
 ],
 "turn": 0.0,
@@ -21390,13 +21422,13 @@
 "id": "Skyrim.esm:02BCA7",
 "at": [
 770.0,
--93.14,
+-88.42,
 118.13
 ],
 "turn": 0.0,
 "lean": 0.0,
 "scale": 0.64,
-"why": "spray at its foot",
+"why": "spray along its foot",
 "spot": "peat",
 "level": 114.1
 },
@@ -26094,7 +26126,7 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 770.0,
--1200.38,
+-1198.99,
 0.0
 ],
 "turn": 0.0,
@@ -26110,13 +26142,13 @@
 "id": "Skyrim.esm:02BCA5",
 "at": [
 770.0,
--1203.88,
-3.35
+-1202.49,
+3.76
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.531,
-"why": "spray at its foot",
+"scale": 0.597,
+"why": "spray along its foot",
 "spot": "peat last",
 "level": 0.0
 },
