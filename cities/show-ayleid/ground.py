@@ -43,7 +43,7 @@ def sculptor(x, y, h):
     h = h+(4.62-h)*(1-ease(12, 31+4*np.sin(a*3), r))
     s = np.hypot(x-24, y+17)                                 # the silted forecourt
     h = np.where(s < 14, np.maximum(h*.45, 1.6*(1-ease(6, 14, s))+.35), h)
-    return np.where(r < 6.4, .12, h)
+    return np.where(r < 8.1, .12, h)
 
 
 def bath(x, y, h):
@@ -59,9 +59,10 @@ def library(x, y, h):
 
 def gemin(x, y, h):
     r = np.hypot(x*.8, y)
-    h = h+(1.5+1.4*np.sin(x*.12+1)*np.sin(y*.10)-h)*(1-ease(14, 38, r))
-    c = np.hypot(x/1.7, (y+1.)/5.2)                           # the cleft
-    return np.where(c < 1, np.minimum(h, 1.1-2.9*np.clip((4.2-y)/8.5, 0, 1)), h)
+    h = h+(3.7+.7*np.sin(x*.12+1)*np.sin(y*.10)-h)*(1-ease(13, 38, r))
+    fall = 3.55-3.5*np.clip((5.6-y)/9.6, 0, 1)                # the cleft: down to the mouth, dry above the water
+    c = np.maximum(np.abs(x)/2.9, np.abs(y+.6)/6.2)
+    return np.where(c < 1, np.minimum(h, fall), h)
 
 
 def arches(x, y, h):

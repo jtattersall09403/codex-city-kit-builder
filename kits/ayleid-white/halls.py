@@ -31,7 +31,7 @@ class Place:
 
     def __init__(self, name):
         self.name, self.refs, self.lights, self.fires, self.plants, self.water, self.spots, self.big = name, [], [], [], [], [], [], set()
-        self.things, self.loose, self.furn, self.zones, self.doors, self.free = [], [], [], [], [], []
+        self.things, self.loose, self.furn, self.zones, self.doors, self.free, self.bays, self.ways = [], [], [], [], [], [], [], []
 
     def put(self, key, make, x, y, z=0., turn=0.):
         """make: a function that gives the piece, called once however often the piece stands."""
@@ -44,10 +44,10 @@ class Place:
     def light(self, at, colour=(.80, .93, 1.), watts=60., radius=6., why="welkynd", shadow=False, beam=None, id=None):
         self.lights.append(dict(id=id or f"{why.split()[0]}-{len(self.lights)}", at=[round(float(v), 3) for v in at], colour=list(colour), watts=watts, radius=radius, shadow=shadow, fixture=why, **({"beam": beam} if beam else {})))
 
-    def thing(self, id, key, make, x, y, z=0., turn=0., role="table", top=None, size=(1., 1., 1.), why="", tried="", holds=None, sit=None):
+    def thing(self, id, key, make, x, y, z=0., turn=0., role="table", top=None, size=(1., 1., 1.), why="", tried="", owner="free", lock=0):
         """A piece of furniture the kit makes: set down, and told to the room's record. top: (wide, deep, height) of what goods can lie on. size: its outline and height."""
         self.put(key, make, x, y, z, turn)
-        self.things.append(dict(id=id, key=key, at=[x, y, z], turn=turn, role=role, top=top, size=list(size), why=why, tried=tried, holds=holds, sit=sit))
+        self.things.append(dict(id=id, key=key, at=[x, y, z], turn=turn, role=role, top=top, size=list(size), why=why, tried=tried, owner=owner, lock=lock))
         return self
 
     def goods(self, on, items, why, kind="household", amount="some", owner="free", **k):
@@ -188,6 +188,7 @@ class Halls(Place):
                     else:
                         n = int(g.integers(3)) if k in ("plain", "broken", "raw", "begun") else 0
                         self.put(f"AyWall{k.title()}{n}", lambda k=k, n=n: bays.wall(k, n), ex, ey, z, t)
+                    self.bays.append((ex, ey, z, t, k if isinstance(k, str) else k[0]))
                     self.top(z+H, top, ex, ey, t, k)
                     continue
                 pair = frozenset((key, o))
@@ -198,6 +199,7 @@ class Halls(Place):
                 lo, hi = (key, o) if c["z"] <= e["z"] else (o, key)
                 up = max(top, e["z"]+e["high"])
                 if kind:
+                    self.ways.append((ex, ey))
                     zz = max(c["z"], e["z"])
                     side = s if own == key else OTHER[s]     # the finished face and its half metre of stone: the stone stands in the bay named second
                     self.put(f"AyWall{kind.title()}", lambda k=kind: bays.wall(k), ex, ey, zz, TURN[side])

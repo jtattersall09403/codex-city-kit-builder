@@ -3,6 +3,7 @@ import math
 
 import ground
 import bays
+import sets
 import works_ay as W
 from halls import Halls, Place, ring_room
 
@@ -18,7 +19,7 @@ def outside():
         P.put("AySpiralStep", W.spiral_step, W.SIDES_OF[12]*math.cos(a), W.SIDES_OF[12]*math.sin(a), DEEP+i*.75, a+math.pi/2)
     for i in range(24):
         P.put("AyWalkRim", lambda: W.walk(5.55, 8.7, post=False), 0, 0, DEEP+4.52, i*math.pi/12)
-    P.put("AyTuskTall", lambda: W.tusk_arch(3., 9.2, .78, .95), 9.2, 5.3, 4.6, math.pi/2+.52)
+    P.put("AyTuskTall", lambda: W.tusk_arch(3., 9.2, .78, .95), 10.2, 5.6, 4.6, .55)
     P.put("AyLeaf", W.leaf, 0, -W.SIDES_OF[12]-.25, DEEP+.02, 0)
     g = bays.rng("sculptor")
     for i in range(16):                                      # the stakes lean in, their faces to the arch
@@ -39,7 +40,7 @@ def outside():
     P.put("AyRubble7", lambda: W.rubble(1.4, 12, 7), -2.2, 2.8, DEEP)
     for i in range(5):
         a = (.7, 1.9, 3.0, 4.2, 5.6)[i]
-        P.put(f"AyDrape{i % 3}", lambda i=i: W.drape(5, i % 3, (1., 3.), 1.1), 5.62*math.cos(a), 5.62*math.sin(a), DEEP+4.53, a-math.pi/2)
+        P.put(f"AyDrape{i % 3}", lambda i=i: W.drape(5, i % 3, (1., 3.), 1.1), 5.62*math.cos(a), 5.62*math.sin(a), DEEP+4.44, a-math.pi/2)
     for i in range(18):
         a, r = g.uniform(0, math.tau), g.uniform(17, 40)
         x, y = r*math.cos(a), r*math.sin(a)
@@ -58,7 +59,7 @@ def inside():
     S.put("AyShaftHead", shaft_head, 0, 0, 9.)
     S.put("AyLanding", landing, 0, -W.SIDES_OF[12], 4.5)
     S.put("AyRubble7", lambda: W.rubble(1.4, 12, 7), -1.8, 1.4), S.put("AyClusterB", lambda: W.cluster(2, 1.2), 2.4, 1.6), S.light((2.4, 1.6, .9), watts=120, why="crystal grown at the shaft's foot")
-    S.light((0, 0, 15.), (.80, .92, 1.), 5200, 18, "the day in the shaft", True, .72, id="shaft-day"), S.light((0, 0, 3.), (.8, .9, 1.), 260, 9, "the day thrown back by white stone")
+    S.light((0, 0, 15.), (.80, .92, 1.), 1500, 18, "the day in the shaft", True, .72, id="shaft-day"), S.light((0, 0, 3.), (.8, .9, 1.), 110, 9, "the day thrown back by white stone")
     S.put("AyLeaf", W.leaf, 0, -W.SIDES_OF[12]-.25, 4.52)
     AX = (6., 1.5-W.SIDES_OF[12], 0.)
     h.room(0, 3, 5, 5, high=9., name="court")
@@ -80,8 +81,8 @@ def inside():
     h.finish()
     h.add(S, AX)
     h.doors.append(dict(slot="ayleid/sculptor/in", base="AyLeaf", at=[6, 1.5-2*W.SIDES_OF[12]-.25, 4.5], turn=0., to="outside", says="up the shaft"))
-    h.light((6, 15, 11.4), (.80, .92, 1.), 5200, 16, "day that falls down the shaft", True, .55, id="day")
-    h.light((6, 15, 1.2), (.80, .90, 1.), 160, 9, "the day thrown up by the wet floor")
+    h.light((6, 15, 11.4), (.80, .92, 1.), 7000, 16, "day that falls down the shaft", True, .55, id="day")
+    h.light((6, 15, 3.2), (.80, .90, 1.), 600, 12, "the day thrown up by the wet floor")
     for j in range(3, 8):                                     # the rows of the dead, faces to the court
         for x, t in ((-5.1, -math.pi/2), (17.1, math.pi/2)):
             if (j, x > 0) == (5, True):
@@ -104,6 +105,7 @@ def inside():
     for i, (x, y, t) in enumerate(((-2.0, 7.75, 0), (12.4, 25.0-1.9, 0), (24.6, 10.9, 0))):
         h.thing(f"seat-{i}", "AyBench", W.bench, x, y if i != 1 else 7.9, 0 if i < 2 else -1.5, t, role="seat", size=(1.6, .46, .44), why="where the lord's guests sat to look", tried="held benches are timber")
     h.goods({"against": "s", "in": "zone:tomb", "along": .75}, ["Skyrim.esm:034CD6", "Skyrim.esm:05ACE3"], "rods they have pulled up, rolled in linen", "stores", "some", "the relic-hunters", wide=1.4)
+    sets.dress(h, "court", "shrine", .8), sets.dress(h, "workroom", "work", .9), sets.dress(h, "tomb", "tomb", .85), sets.dress(h, "east gallery", "camp", .9, most=2), sets.dress(h, "west gallery", "tomb", .9, most=1)
     h.free += [dict(id="court-floor", at="zone:court", why="the floor under the light is empty so that each of them is seen")]
     return h
 
@@ -145,4 +147,4 @@ def rods_down():
 VIEWS = dict(outside={"over the stakes": ((19, -6, 5.9), (0, 3, 6.0), 22), "the pillar heads": ((33, -26, 3.4), (20, -10, 3.2), 24), "into the well": ((-5.4, 6.6, 6.5), (1.6, -3.4, 1.2), 18), "at the foot": ((.6, 4.2, DEEP+1.65), (0, -5.4, DEEP+2.0), 16), "from the marsh": ((-32, 24, 3.6), (4, 0, 6.6), 28)},
              inside={"down the shaft": ((4.6, -8.6, 7.4), (6, 0.5, 1.2), 14), "into the court": ((6, 6.2, 1.65), (5.6, 16, 2.2), 15), "along the gallery": ((-2.6, 8.0, 1.65), (-4.6, 22, 1.3), 17), "the workroom": ((8.6, 27., 1.7), (4, 34, 1.1), 15), "the tomb": ((23.2, 13.4, .3), (30, 16.6, -.8), 15)})
 HOUR = "day"
-EXPOSURE = dict(outside=.1, inside=1.3)
+EXPOSURE = dict(outside=.1, inside=1.7)

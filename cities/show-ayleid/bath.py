@@ -3,6 +3,7 @@ import math
 
 import ground
 import bays
+import sets
 import works_ay as W
 from halls import Halls, Place
 
@@ -122,6 +123,7 @@ def inside():
     h.thing("sluice-seat", "AyBench", W.bench, 15.4, 37.1, -3., math.pi, role="seat", size=(1.6, .46, .44), why="the gate-keeper's seat", tried="held benches are timber")
     h.goods({"against": "n", "in": "zone:sluice ledge", "along": .5}, ["Skyrim.esm:05ACE3", "Skyrim.esm:0319E3"], "what the floods brought and left", "stores", "some", wide=1.4)
     h.goods({"against": "n", "in": "zone:warm hall ledge", "along": .36}, ["Skyrim.esm:034CD6", "ArgonianLakeHouse.esl:00000B"], "washed up along the ledge", "stores", "few", wide=1.2)
+    sets.dress(h, "robing gallery", "bath", .8), sets.dress(h, "warm hall ledge", "bath", .8), sets.dress(h, "sluice ledge", "bath", .9)
     h.free += [dict(id="g", at="zone:robing gallery", why="a swimmer hauls out here and needs the floor"), dict(id="w", at="zone:warm hall ledge", why="the way along the ledge")]
     return h
 

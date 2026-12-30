@@ -169,7 +169,7 @@ def tusk_arch(w=3., t=5.2, thick=.62, deep=.72, standing=(1., 1.), seed=0, crown
     return m
 
 
-def causeway(w=5.2, t=4.6, road=3.4, state=1., seed=0, tops=True):
+def causeway(w=5.2, t=4.6, road=3.4, state=1., seed=0, earthed=True):
     """One arch of a road carried over the marsh, centre to centre w+1.1: two piers, the bone between, a parapet broken by trees, and a road of earth on it. Along x."""
     m, g = Mesh(), rng(f"cause{seed}")
     L, d, top = (w+1.1)/2, road/2+.35, t+.95
@@ -200,7 +200,10 @@ def causeway(w=5.2, t=4.6, road=3.4, state=1., seed=0, tops=True):
         m.quad(WHITE, (q*L, -d*q, -1.2), (q*L, d*q, -1.2), (q*L, d*q, top), (q*L, -d*q, top), None, .8)
         m.solid((q*(w/4+L/2), 0, (top-1.2)/2), (L-w/2, 2*d, top+1.2))
     m.solid((0, 0, (t+top)/2+.1), (2*L, 2*d, top-t+.2))
-    earth(m, -L, -d+.14, L, d-.14, top, .28, g)
+    if earthed:
+        earth(m, -L, -d+.14, L, d-.14, top, .28, g)
+    else:
+        m.quad(PAVE, (-L, -d, top), (L, -d, top), (L, d, top), (-L, d, top), None, .9)
     return m
 
 
@@ -921,7 +924,7 @@ def rock(size, seed=0, tris=900, rough=.16, hole=None, voxel=None, mat=DARK, wor
     green = np.clip((N[:, 2]-.35)*1.6, 0, 1)[:, None]*.55
     col = (1-green)*1.25+green*np.array((.55, .95, .42))*1.1
     m = Mesh()
-    m._put(mat, P, uv, np.clip(col*.8, 0, 1)[T], np.where((np.einsum("ijk,ik->ij", N[T], u) > .5)[..., None], N[T], u[:, None]))
+    m._put(mat, P, uv, np.clip(col*.6, 0, 1)[T], np.where((np.einsum("ijk,ik->ij", N[T], u) > .5)[..., None], N[T], u[:, None]))
     for h in ([V] if not hole else []):
         m.hull(h[np.linspace(0, len(h)-1, min(len(h), 60)).astype(int)])
     if hole:
@@ -1020,7 +1023,7 @@ def foxfire(seed=0, s=1.):
         a, r = g.uniform(0, math.tau), .55*s*math.sqrt(g.uniform(0, 1))
         h, q = g.uniform(.05, .22)*s, g.uniform(.03, .085)*s
         c = np.array((r*math.cos(a), r*math.sin(a), -.02))
-        m.lathe("AyWelk", c, [(q*.25, 0), (q*.2, h*.8), (q, h*.82), (q*.75, h+q*.35), (.004, h+q*.5)], 7, np.array((.55, .7, .9, 1., 1.)))
+        m.lathe("AyFox", c, [(q*.25, 0), (q*.2, h*.8), (q, h*.82), (q*.75, h+q*.35), (.004, h+q*.5)], 7, np.array((.55, .7, .9, 1., 1.)))
     return m
 
 

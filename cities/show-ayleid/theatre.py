@@ -3,6 +3,7 @@ import math
 
 import ground
 import bays
+import sets
 import works_ay as W
 from halls import Halls, Place
 
@@ -144,6 +145,7 @@ def inside():
         h.put(f"AyRubble{s}", lambda s=s: W.rubble(1.3, 11, s), x, y, -6. if y < 32 else -7.5)
     h.doors.append(dict(slot="ayleid/theatre/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the stage"))
     h.put("AyLeaf", W.leaf, 0, -1.75, .02, 0.)
+    sets.dress(h, "guard", "arms", .75), sets.dress(h, "keystones", "shrine", .9), sets.dress(h, "tomb", "tomb", .8), sets.dress(h, "landing", "camp", .9, most=1)
     h.free += [dict(id="nave", at="zone:keystones", why="the way between the keystones is left as they left it"), dict(id="muster", at="zone:guard", why="the knights stood here in ranks")]
     return h
 

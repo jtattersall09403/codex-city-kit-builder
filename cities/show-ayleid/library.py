@@ -5,6 +5,7 @@ import numpy as np
 
 import ground
 import bays
+import sets
 import works_ay as W
 from halls import Halls, Place
 
@@ -14,7 +15,7 @@ G = .95                                                     # the island's top
 def heap(x, y):
     """How high the books lie: to the break in the dome behind, running out to the reeds in front."""
     r = math.hypot(x, y)
-    back = 5.0*min(1., max(0., (9.2-r)/1.4)) if y > 0 else 0.
+    back = 5.0*min(1., max(0., (8.25-r)/.5)) if y > 0 else 0.
     front = 5.2*math.exp(-(max(0., -y+1.)/7.4)**2.1)*math.exp(-(x/(6.2+.55*max(0., -y)))**4)
     h = max(back if r < 8. else 0., front if y <= 0 else front*(r < 8.))
     path = math.exp(-((x-1.6*math.sin(y*.45))/.75)**2)*(y < 1)            # trodden up the slope
@@ -146,6 +147,7 @@ def inside():
     h.thing("block", "AyMasonBlock", mason_block, 11.4, 10.6, 0, .3, top=(1.1, .7, .8), size=(1.3, .85, .8), why="the block they are working: the drafted edge is half done", tried="held half-carved block is wood")
     h.goods("block", ["Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:034CDD"], "a chisel, and the dust of the one who held it", "tools", "few")
     h.light((14.4, 12, 2.6), (.9, .95, 1.), 160, 7, "a crystal the masons work by"), h.put("AyClusterB", lambda: W.cluster(2, 1.2), 14.6, 12.6)
+    sets.dress(h, "finished hall", "books", .8), sets.dress(h, "last hall", "shrine", .9), sets.dress(h, "half-cut hall", "work", .6)
     h.free += [dict(id="nave", at="zone:finished hall", why="the way to the throne"), dict(id="cut", at="zone:half-cut hall", why="room for the masons to swing")]
     return h
 
@@ -175,7 +177,7 @@ def mason_block():
     return m
 
 
-VIEWS = dict(outside={"the hillside of books": ((-13, -25, 2.7), (.5, -1, 5.0), 26), "up the path": ((1.4, -15.6, 2.9), (0, 3, 6.6), 18), "the shelves that stand": ((-2.4, -1.6, G+6.7), (2.6, 6.4, G+5.9), 15), "the tunnel mouth": ((12.4, -14.6, 2.6), (6.4, -6.6, 2.4), 24), "from behind": ((16, 21, 3.4), (-1, 0, 6), 26)},
+VIEWS = dict(outside={"the hillside of books": ((-13, -25, 2.7), (.5, -1, 5.0), 26), "up the path": ((1.4, -15.6, 2.9), (0, 3, 6.6), 18), "the shelves that stand": ((-2.4, -1.6, G+6.7), (2.6, 6.4, G+5.9), 15), "the tunnel mouth": ((3.6, -14.6, 2.6), (7.6, -7.2, 2.5), 24), "from behind": ((16, 21, 3.4), (-1, 0, 6), 26)},
              inside={"through the books": ((.2, -23.2, 6.6), (2.4, -15, 4.6), 15), "the old reading room": ((-6.6, -11.2, 4.85), (-11, -8.4, 4.2), 13), "the finished hall": ((.8, 4.9, 1.65), (-.6, 18, 1.7), 15), "the half-cut hall": ((7.9, 13.6, 1.7), (15.6, 11, 1.4), 14), "before the throne": ((-1.6, 23.2, 1.65), (.4, 34, 1.7), 17)})
 HOUR = "dawn"
-EXPOSURE = dict(outside=.5, inside=1.4)
+EXPOSURE = dict(outside=.5, inside=1.7)

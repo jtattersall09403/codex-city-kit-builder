@@ -120,7 +120,7 @@ class Hollow:
 
     def keep(self, Q):
         """Where the rock stays rough: 1 out of reach, less where hands and feet have been."""
-        return np.ones(len(Q))
+        return np.clip((Q[:, 2]-self.level(Q)-.35)/1.1, 0, 1) if self.hand else np.ones(len(Q))
 
     def bounds(self):
         P = [s[1] for s in self.shapes if s[0] == "way"]+[np.array([s[1]-(*s[2], 0), s[1]+(*s[2], s[3])]) for s in self.shapes if s[0] == "vault"]

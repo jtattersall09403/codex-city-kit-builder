@@ -110,6 +110,13 @@ def crystal(n=512, seed=9):
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.35+.65*t)[..., None]*.95).clip(0, 1).astype("f4")
 
 
+def fungus(n=256, seed=19):
+    """Pale caps with a cold green light of their own, a tenth of a crystal's."""
+    a, b = field.noise(seed, 2, 9, 1.4, shape=(n, n)), field.noise(seed+1, 8, 60, 1., shape=(n, n))
+    c = field.mix(np.array((.16, .26, .20), "f4"), np.array((.44, .60, .48), "f4"), np.clip(.5+.2*a+.12*b, 0, 1))
+    return c.astype("f4"), (.002*b).astype("f4"), np.full((n, n), .5, "f4"), 1., None, (c*np.array((.35, .62, .48), "f4")*(.8+.25*a)[..., None]).clip(0, 1).astype("f4")
+
+
 def worn(n=1024, seed=71):
     """Dark limestone rubbed by hands for a thousand years: no crack left open, soft beds and pale fossils under a shine."""
     N = field.noise
@@ -200,7 +207,7 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 ALL = dict(
     AyWhite=lambda: whitened(masonry.stone(WALL)),
     AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.010, chips=.6, seed=43)), .46, .66),
-    AyTrim=carved, AyWelk=crystal, AyBook=books, land=land,
+    AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,
     AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
     AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),
     AyWorn=worn,
