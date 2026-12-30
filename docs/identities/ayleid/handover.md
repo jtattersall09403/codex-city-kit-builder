@@ -1,6 +1,6 @@
 # Ayleid kit · PR 26 · work in progress
 
-Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `5ff48d3c1`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
+Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `b6accabf8`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
 ## Independent readings
 
@@ -8,7 +8,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 90 | 90.58 | Short. C4 root forks still look cut, C1 dark litter and bright triangles, B4 exposed pillar supports, B3 spotless cap. Next fit a stepped base at the passage and continue the runoff round the lip. |
+| [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | sculptor | — | — | Unread. Smooth fluted horns and leaves at their feet. |
 | SculptorsCourt | — | — | Unread. Flower columns, hanging growth, rods and occupied niches. |
@@ -21,7 +21,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Finish the theatre before advancing to the sculptor. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+The theatre pair passed. Begin the sculptor and its court next. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
@@ -46,7 +46,7 @@ The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxi
 
 ## Results and failures
 
-All 37 stock tests and the isolated theatre export passed. The trial produced 178 models, 18 distant versions, 16 sheets and 455 solids. The heaviest view had 408,259 triangles, 45 joined draws, 13 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.78 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,660 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners.
+All 39 stock tests and the isolated theatre export passed. The trial produced 183 models, 16 distant versions, 16 sheets and 462 solids. The heaviest view had 411,464 triangles, 46 joined draws, 14 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,705 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners. The export later counted palm fronds as stone. Giving the pure leaf cards the shared leaf shape name left all the solid wood and earth in the walk. The two ferns at the door are now 46 cm plant rows.
 
 ## Still owed
 
