@@ -345,6 +345,70 @@
    "built": false
   },
   {
+   "id": "knot-spot-0",
+   "role": "store",
+   "position": [
+    -7.958,
+    27.787,
+    -3.6,
+    -0.3792
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "knot-spot-1",
+   "role": "store",
+   "position": [
+    -9.072,
+    28.416,
+    -3.6,
+    -0.6492
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "knot-spot-2",
+   "role": "store",
+   "position": [
+    -10.22,
+    29.67,
+    -3.6,
+    -1.0092
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "knot-spot-3",
+   "role": "store",
+   "position": [
+    -6.149,
+    36.95,
+    -3.6,
+    3.1308
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
    "id": "coil-spot",
    "role": "store",
    "position": [
@@ -422,24 +486,6 @@
     30.0,
     -1.7
    ],
-   "radius": 9.0,
-   "colour": [
-    1.0,
-    0.62,
-    0.24
-   ],
-   "strength": 1.15,
-   "shadow": false,
-   "why": "light in the sap itself"
-  },
-  {
-   "id": "sap-1",
-   "kind": "glow",
-   "at": [
-    -8.8,
-    35.9,
-    -1.9
-   ],
    "radius": 7.0,
    "colour": [
     1.0,
@@ -451,6 +497,24 @@
    "why": "light in the sap itself"
   },
   {
+   "id": "sap-1",
+   "kind": "glow",
+   "at": [
+    -8.8,
+    35.9,
+    -1.9
+   ],
+   "radius": 5.0,
+   "colour": [
+    1.0,
+    0.62,
+    0.24
+   ],
+   "strength": 0.6,
+   "shadow": false,
+   "why": "light in the sap itself"
+  },
+  {
    "id": "sap-2",
    "kind": "glow",
    "at": [
@@ -458,13 +522,13 @@
     35.2,
     -1.0
    ],
-   "radius": 7.5,
+   "radius": 5.0,
    "colour": [
     1.0,
     0.62,
     0.24
    ],
-   "strength": 0.75,
+   "strength": 0.45,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -476,13 +540,13 @@
     33.4,
     -1.2
    ],
-   "radius": 7.5,
+   "radius": 5.5,
    "colour": [
     1.0,
     0.62,
     0.24
    ],
-   "strength": 0.7,
+   "strength": 0.4,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -494,13 +558,13 @@
     32.0,
     2.0
    ],
-   "radius": 7.0,
+   "radius": 6.0,
    "colour": [
     1.0,
     0.62,
     0.24
    ],
-   "strength": 1.0,
+   "strength": 0.55,
    "shadow": false,
    "why": "light in the sap itself"
   },

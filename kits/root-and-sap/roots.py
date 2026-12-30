@@ -147,8 +147,8 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
     P = np.vstack([(x[0]-dive*.5, y[0], -dive), np.stack([x, y, z-r], 1), (x[-1]+dive*.5, y[-1], -dive)])
     C, w_ = great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=9, sides=22, n=30)
     if grown:
-        hang.hair(M, C, w_, 46, 1.5, seed, state, floor=.2)
-        hang.green(M, C, w_, 90, seed+1, 1.0, side=1.2, bare=.85)
+        hang.hair(M, C, w_, 70, 1.8, seed, state, floor=.2)
+        hang.green(M, C, w_, 190, seed+1, 1.05, side=1.3, bare=.75)
     if twin:          # a second root beside the first, crossing it at the crown
         Q = P+np.stack([0*P[:, 0], np.interp(P[:, 0], [-span/2, 0, span/2], [1.25, -.5, -1.35])*r, -.35*r-.25*r*np.cos(P[:, 0]*.5)], 1)
         great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=12, solid=False)
@@ -295,7 +295,7 @@ def disc(r=3.6, seed=1, state=rk.DEAD, n=40, hole=None):
     for i in range(round(24*k_)):
         b = i*2*math.pi/round(24*k_)+g.uniform(-.12, .12)
         e, s = np.array([0, math.cos(b), math.sin(b)]), np.array([0, -math.sin(b), math.cos(b)])
-        R0, L, w = r*g.uniform(.055, .105), ring(b)*g.uniform(1.05, 1.42), g.uniform(-.6, .6)
+        R0, L, w = r*g.uniform(.055, .105), ring(b)*(g.uniform(1.30, 2.05) if e[2] > -.2 else g.uniform(1.05, 1.42)), g.uniform(-.6, .6)
         if L*e[2] < -r*1.0:
             L = r*1.0/abs(e[2])
         x = g.uniform(-.30, .22)*r

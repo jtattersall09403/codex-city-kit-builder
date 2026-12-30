@@ -283,7 +283,7 @@
       },
       "goods": "tools",
       "items": [
-       "@bow:7"
+       "@bow:11"
       ],
       "why": "feathers, a blade and resin among the shavings",
       "amount": "full",
@@ -326,9 +326,10 @@
       },
       "goods": "for sale",
       "items": [
-       "@hunter:7",
-       "@sap:4",
-       "@small:2"
+       "@ware:7",
+       "@hunter:8",
+       "@sap:5",
+       "@small:4"
       ],
       "why": "hides, feathers and amber, priced by a knot in a cord",
       "amount": "full",
@@ -474,7 +475,12 @@
      "resin",
      "leather strips",
      "hawk feathers",
-     "charcoal"
+     "charcoal",
+     "saw",
+     "board",
+     "firewood",
+     "crock",
+     "horn"
     ],
     "kitchen": [
      "bowl",
@@ -564,6 +570,18 @@
      "pen",
      "ink",
      "certificate"
+    ],
+    "ware": [
+     "basket",
+     "crock",
+     "glazed pot",
+     "glazed bowl",
+     "pot",
+     "bowl",
+     "drum",
+     "turtle shell",
+     "leather",
+     "jaguar pelt"
     ]
    }
   }

@@ -93,6 +93,9 @@ def outside():
     G = lambda x, y: float(g(x, y))
     for i, (x, y, h, dye) in enumerate(((5.4, 9.3, 1.35, "green"), (5.9, 9.8, 1.2, "straw"), (4.9, 9.9, 1.25, "straw"), (12.6, 3.1, 1.2, "green"), (12.9, 2.5, 1.05, "straw"))):
         hang.sheaf(M, (x, y, G(x, y)), h, .22, dye, i)
+    U_ = mesh.Mesh()
+    hang.undergrowth(U_, g, ((-6.6, -4.6, 2.6, 36), (-7.6, -11.6, 2.4, 30), (-11.5, -11., 2.6, 30), (-7.4, 1.6, 2.6, 34), (5.6, -4.4, 2.4, 34), (6.4, -13., 2.4, 26), (5.2, 1.6, 2.2, 26), (11., 12.5, 3., 26), (18.5, 4.6, 2.6, 26), (-10.5, 7., 2.6, 26), (8.8, .2, 1.8, 14)), 43, keep=lambda x, y: math.hypot(x+9.6, y+7.4) > 3.3 and math.hypot(x-7.8, y-3.6) > 1.6)
+    P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper by the water", U_)
     P.put("Stooks", 0, 0, 0, 0, "stooks of cut sedge", M)
     M = mesh.Mesh()
     hang.zigzag(M, (4.7, 6.1), (6.5, 8.3), G(5.6, 7.2)+.25, G(5.6, 7.2)+1.95, step=.095, n=5, seed=3)

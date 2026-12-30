@@ -118,7 +118,7 @@
   "at": [
    1419.9,
    582.9,
-   720.8
+   657.8
   ],
   "width": 0.12,
   "light": true,
@@ -127,7 +127,7 @@
   "light_at": [
    1419.9,
    582.9,
-   691.4
+   628.4
   ]
  },
  {
@@ -137,6 +137,62 @@
    694.4,
    484.7,
    681.6
+  ],
+  "width": 0.12,
+  "light": false,
+  "shadow": false,
+  "fixture": "ARGRcnLamp",
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
+ },
+ {
+  "id": "crown-village-far3",
+  "kind": "lantern",
+  "at": [
+   -508.5,
+   420.9,
+   731.7
+  ],
+  "width": 0.12,
+  "light": false,
+  "shadow": false,
+  "fixture": "ARGRcnLamp",
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
+ },
+ {
+  "id": "crown-village-far4",
+  "kind": "lantern",
+  "at": [
+   -670.6,
+   92.9,
+   731.6
+  ],
+  "width": 0.12,
+  "light": false,
+  "shadow": false,
+  "fixture": "ARGRcnLamp",
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
+ },
+ {
+  "id": "crown-village-far5",
+  "kind": "lantern",
+  "at": [
+   796.3,
+   -42.5,
+   758.0
+  ],
+  "width": 0.12,
+  "light": false,
+  "shadow": false,
+  "fixture": "ARGRcnLamp",
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
+ },
+ {
+  "id": "crown-village-far6",
+  "kind": "lantern",
+  "at": [
+   1407.3,
+   104.0,
+   796.4
   ],
   "width": 0.12,
   "light": false,

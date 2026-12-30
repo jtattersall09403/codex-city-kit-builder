@@ -220,6 +220,38 @@
     1.2
    ],
    "built": false
+  },
+  {
+   "id": "mat-spot-0",
+   "role": "store",
+   "position": [
+    2.75,
+    -0.55,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    1.1,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "mat-spot-1",
+   "role": "store",
+   "position": [
+    -2.45,
+    -1.55,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.1,
+    1.1,
+    1.2
+   ],
+   "built": false
   }
  ],
  "fires": [

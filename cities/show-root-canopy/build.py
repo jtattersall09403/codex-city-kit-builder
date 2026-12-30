@@ -227,8 +227,8 @@ def green(name, d, w):
     K = np.array(keep)
     out = []
     kinds = dict(fern=(.46, .78, 1.0), leafy=(.66, 1.1, .9), shrub=(.9, 1.6, 1.4), palm=(1.4, 2.5, 1.8))
-    for i in range(2600):
-        if len(out) >= 90:
+    for i in range(7000):
+        if len(out) >= 190:
             break
         x, y = g.uniform(-27, 27, 2)
         z = float(f(np.array(x), np.array(y)))
@@ -237,7 +237,7 @@ def green(name, d, w):
         kind = ("fern", "fern", "leafy", "fern", "shrub", "leafy", "palm")[int(g.integers(7))]
         lo, hi, wide = kinds[kind]
         gap = np.hypot(K[:, 0]-x, K[:, 1]-y)-K[:, 2]
-        if gap.min() < wide*.45 or (gap.min() > 2.2 and g.random() < .72) or any(math.hypot(x-q[0], y-q[1]) < (wide+q[2])*.42 for q in [(p["_"][0], p["_"][1], p["_"][2]) for p in out]):
+        if gap.min() < wide*.45 or (gap.min() > 2.2 and g.random() < .55) or any(math.hypot(x-q[0], y-q[1]) < (wide+q[2])*.42 for q in [(p["_"][0], p["_"][1], p["_"][2]) for p in out]):
             continue
         s = max(abs(float(f(np.array(x+e), np.array(y+h)))-z) for e, h in ((.4, 0), (-.4, 0), (0, .4), (0, -.4)))
         if s > .35:

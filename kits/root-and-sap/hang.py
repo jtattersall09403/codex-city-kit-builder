@@ -2,10 +2,12 @@
 
     charms(M, a, b, n)      a string from a to b with shells, teeth and seed pods let down from it;   mobile(M, at, n, long)  the same from one hook
     hammock(M, a, b)        netted cord slung between two points;     netbag(M, at)  gourds in a net
-    hanks(M, a, b, n)       dyed sedge hung in a row to dry;          sheaf(M, at, h)  a stook of it on the ground
+    hanks(M, a, b, n)       dyed sedge and herbs hung in a row to dry (bunch: one of herbs);          sheaf(M, at, h)  a stook of it on the ground
     shavings(M, at, r)      curls from a bow-maker's knife;           litter(M, at, r)  loose straw and leaf on a floor
     zigzag(M, a, b, z0, z1) a mat of split sedge in the Wardens' zigzag;   rolled(M, a, b, r)  a mat rolled up
     trap(M, a, b)           a long eel trap of withies;               hat(M, at, out)  a woven hat hung flat on a wall
+    pegs(M, a, b, n)        a rail along a wall with coils, reed and withies on its pegs;   billets(M, at, along)  split wood stacked to season
+    undergrowth(M, ground, spots)  moss, fern and creeper over bare mud
     creepers(M, face, n)    living roots that feel their way down a wall
     hair(M, P, n)  green(M, P, r, n)      rootlets under a great root, and what grows along the top of one
 Tried first: the held `wind chimes`, `resin strings`, `net basket` and `broad-leaved herb bunch`. They stand beside these; none of them is a string of shells, a
@@ -129,11 +131,30 @@ def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
         rk.wand(M, [p+o*.8+(0, 0, k*long*.60), p+o*1.05+(0, 0, k*long*.86), p+o*g.uniform(1.2, 1.7)+(0, 0, k*long*g.uniform(.96, 1.12))], [.013, .011, .003], row="reed", sides=3, col=col*g.uniform(.75, 1.2))
 
 
+def bunch(M, p, long=.5, g=None, kind=None, col=None):
+    """Leaves and fronds tied by their stalks and hung head down to dry."""
+    g = g or rk.rng(1)
+    p, up = np.asarray(p, float), np.array([0, 0, 1.])
+    kind = kind or ("fern", "ivy")[int(g.integers(2))]
+    col = np.array(col if col is not None else ((.42, .46, .30), (.62, .50, .30), (.34, .38, .27))[int(g.integers(3))])
+    for i in range(5):
+        a = i*1.257+g.uniform(-.3, .3)
+        d = np.array([math.cos(a), math.sin(a), 0])
+        rk.wand(M, [p+(0, 0, .03), p+d*.012-up*long*.3], .006, row="cane", sides=3, col=.6)
+        v = -up*long*g.uniform(.75, .95)+d*long*.20
+        rk.card(M, p-up*long*.16, np.cross(d, up)*long*.40, v, kind, col*g.uniform(.6, 1.05), out=unit(d+up*.3), both=True)
+    rk.wand(M, [p-up*long*.13, p-up*long*.20], .022, row="rope", sides=6, col=.7)
+
+
 def hanks(M, a, b, n=9, long=.55, seed=1, dyes=("green", "straw", "straw", "green", "brown", "black", "red")):
     g = rk.rng(seed)
     a, b = np.asarray(a, float), np.asarray(b, float)
     for i in range(n):
-        hank(M, a+(b-a)*(i+.5)/n+(0, 0, -.02), long*g.uniform(.8, 1.1), g.uniform(.045, .065), DYE[dyes[int(g.integers(len(dyes)))]], g)
+        q = a+(b-a)*(i+.5)/n+(0, 0, -.02)
+        if i % 5 in (1, 3):          # herbs dry between the weft
+            bunch(M, q, long*g.uniform(.9, 1.2), g)
+        else:
+            hank(M, q, long*g.uniform(.8, 1.1), g.uniform(.045, .065), DYE[dyes[int(g.integers(len(dyes)))]], g)
 
 
 def sheaf(M, at, h=1.15, r=.20, dye="straw", seed=1):
@@ -151,7 +172,7 @@ def sheaf(M, at, h=1.15, r=.20, dye="straw", seed=1):
     M.hull(np.array([[p[0]+r*.8*math.cos(t), p[1]+r*.8*math.sin(t), p[2]+z] for t in np.arange(6)*math.pi/3 for z in (0, h*.8)]))
 
 
-def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.25, 1.12, .88)):
+def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(2.5, 2.2, 1.65)):
     """Long pale curls that lie where they fell, heaped in the middle."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
@@ -306,3 +327,72 @@ def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "t
             d = s*(1 if b > 0 else -1)
             q = p+d*r[k]*.12
             rk.card(M, q-(0, 0, S*1.1), f*S*.6, (0, 0, S*1.1), "trails", c, out=unit(d+(0, 0, .3)), both=True)
+
+
+def pegs(M, a, b, n=6, seed=1, long=.45, dyes=("green", "straw", "brown", "red", "black")):
+    """A peeled pole with pegs along a wall between two points of its face, and on the pegs cane rings, bundles of reed and coils of cord."""
+    g = rk.rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit((b-a)*(1, 1, 0))
+    o = np.array([-f[1], f[0], 0])          # it looks to the left of the way from a to b
+    rk.wand(M, [a-f*.08, (a+b)/2+(0, 0, .012), b+f*.08], .026, row="cane", sides=6, col=.62)
+    for i in range(n):
+        p = a+(b-a)*(i+.5)/n
+        rk.wand(M, [p, p+o*.06+(0, 0, .004), p+o*.13+(0, 0, .035)], [.014, .012, .009], row="cane", sides=5, col=.8)
+        p = p+o*.085
+        k = (i+int(g.integers(2))) % 3
+        if k == 0:
+            bunch(M, p, long*g.uniform(.9, 1.2), g) if i % 2 else hank(M, p, long*g.uniform(.8, 1.15), g.uniform(.045, .06), DYE[dyes[int(g.integers(len(dyes)))]], g)
+        elif k == 1:          # a coil of cord
+            r, t = g.uniform(.09, .14), np.linspace(0, 2*math.pi, 10)
+            for j in range(3):
+                q = r*(1+.05*j)
+                rk.wand(M, p-(0, 0, q*1.25)+f*(q*np.sin(t))[:, None]+np.array([0, 0, 1.])*(q*1.25*np.cos(t))[:, None]+o*(.012*j-.02), .011, row="rope", sides=3, col=np.array(DYE[("straw", "brown")[i % 2]])*g.uniform(.7, 1.))
+        else:          # split withies, bound twice
+            for j in range(7):
+                e = f*.035*math.cos(j*2.4)*math.sqrt(j/7)*1.6+o*.03*math.sin(j*2.4)*math.sqrt(j/7)
+                rk.wand(M, [p+e+(0, 0, .02), p+e*1.1-(0, 0, long*1.5*g.uniform(.85, 1.1))], .009, row="cane", sides=4, col=np.array(DYE["straw"])*g.uniform(.6, 1.05))
+            for z in (.10, long*1.1):
+                rk.wand(M, [p-(0, 0, z), p-(0, 0, z+.04)], .062, row="rope", sides=7, col=.6)
+
+
+def billets(M, at, along, n=(5, 4, 3), long=.7, r=.075, seed=1, col=(1.05, .95, .75)):
+    """Split wood stacked to season: each row lies in the hollows of the one under it."""
+    g = rk.rng(seed)
+    at, f = np.asarray(at, float), unit(np.asarray(along, float)*(1, 1, 0))
+    s = np.array([-f[1], f[0], 0])
+    for j, m in enumerate(n):
+        for i in range(m):
+            c = at+s*((i-(m-1)/2)*r*2.05)+(0, 0, r*.92+j*r*1.72)
+            l, R, w = long*g.uniform(.88, 1.08)/2, r*g.uniform(.86, 1.02), f*g.uniform(-.04, .04)
+            tube(M, [c-f*l+w, c+w, c+f*l+w], [R, R*1.03, R*.96], 7, HEART, np.array(col)*g.uniform(.65, 1.05), tip=False)
+            for e in (-1, 1):
+                t = np.arange(7)*2*math.pi/7*e
+                M.poly(HEART, c+w+f*e*l*.998+s*(R*np.cos(t))[:, None]+np.array([0, 0, 1.])*(R*np.sin(t))[:, None] if np.cross(s, (0, 0, 1.)) @ f > 0 else (c+w+f*e*l*.998+s*(R*np.cos(t))[:, None]+np.array([0, 0, 1.])*(R*np.sin(t))[:, None])[::-1], None, 1.2)
+    w = max(n)*r
+    M.hull(np.array([at+f*x*long/2+s*y*w+(0, 0, z) for x in (-1, 1) for y in (-1, 1) for z in (0, len(n)*r*1.75)]))
+
+
+def undergrowth(M, ground, spots, seed=1, tint=(.80, .95, .66), size=1., keep=None):
+    """Moss, fern and creeper over bare mud. ground(x, y) -> height; spots: (x, y, how wide the patch is, how many plants); keep(x, y): False where feet go."""
+    g = rk.rng(seed)
+    up = np.array([0, 0, 1.])
+    for x, y, r, n in spots:
+        for i in range(n):
+            a, q = g.uniform(0, 6.28), r*math.sqrt(g.random())
+            u, v = x+q*math.cos(a), y+q*math.sin(a)
+            z = float(ground(u, v))
+            if z < .06 or keep and not keep(u, v):
+                continue
+            e = .2
+            o = unit(np.array([float(ground(u-e, v))-float(ground(u+e, v)), float(ground(u, v-e))-float(ground(u, v+e)), 2*e]))
+            p, S, c, h = np.array([u, v, z]), size*g.uniform(.5, 1.05), np.array(tint)*g.uniform(.55, 1.05), g.uniform(0, 6.28)
+            f = unit(np.cross(o, np.array([math.cos(h), math.sin(h), 0])))
+            if i % 5 < 3:          # moss that lies on the mud, its edge let into it
+                s = np.cross(o, f)
+                rk.card(M, p+o*.035-f*S*.55, s*S*1.1, f*S*1.1+o*.012, "mat", c, out=o)
+            else:
+                for k in range(4):
+                    t = h+k*1.57+g.uniform(-.3, .3)
+                    d = np.array([math.cos(t), math.sin(t), 0])
+                    rk.card(M, p-up*.05, np.cross(d, up)*S*.6, d*S*.62+up*S*.55, "fern" if i % 5 == 3 else "ivy", c, out=unit(up+d*.4), both=True)

@@ -220,8 +220,8 @@ def bed(M, spots, seed=1, size=1., every=9):
             a, q = g.uniform(0, 6.28), w*math.sqrt(g.random())*.85
             cx, cy = x+q*math.cos(a), y+q*math.sin(a)
             R = size*g.uniform(.10, .19)
-            for i in range(int(g.integers(4, 8))):
+            for i in range(int(g.integers(4, 7))):
                 b, d = i*2.4+g.uniform(-.4, .4), R*1.05*math.sqrt(i)
                 r = R*(1. if i == 0 else g.uniform(.30, .72))
                 h = r*g.uniform(1.6, 2.9)*(1.15 if i == 0 else 1.)
-                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.25*d*math.cos(b), .25*d*math.sin(b)), 9 if i == 0 else 7, i+j*7)
+                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.25*d*math.cos(b), .25*d*math.sin(b)), 7 if i == 0 else 5, i+j*7)

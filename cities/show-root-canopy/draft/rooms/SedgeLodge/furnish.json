@@ -18,6 +18,8 @@
   {"id": "nest-a", "piece": "deep basket", "role": "store", "put": {"fills": "nest-a-spot"}, "user": "the weaver", "why": "the biggest of a nest of five", "pose": [2.3, 2.42, -0.006, 6.2832], "form": "ware:DeepBasket"},
   {"id": "nest-b", "piece": "wide basket", "role": "store", "put": {"fills": "nest-b-spot"}, "user": "the weaver", "why": "the next in it", "pose": [2.86, 2.44, 0.0, 6.2832], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "urn", "piece": "woven urn", "role": "store", "put": {"fills": "urn-spot"}, "user": "the weaver", "why": "sedge seed, for the banks that are bare", "pose": [-2.35, 2.2, 0.0, 6.2832], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"},
-  {"id": "mat-loom", "piece": "rush rug", "role": "dressing", "put": {"fills": "mat-loom-spot"}, "why": "where the finished end of the weaving is laid", "pose": [-2.35, 0.15, 0.0, 1.5708], "form": "ware:RushRug"}
+  {"id": "mat-loom", "piece": "rush rug", "role": "dressing", "put": {"fills": "mat-loom-spot"}, "why": "where the finished end of the weaving is laid", "pose": [-2.35, 0.15, 0.0, 1.5708], "form": "ware:RushRug"},
+  {"id": "mat-0", "piece": "rush rug", "role": "dressing", "put": {"fills": "mat-spot-0"}, "why": "by the captain's bed", "pose": [2.75, -0.55, -0.005, 1.5708], "form": "ware:RushRug"},
+  {"id": "mat-1", "piece": "rush rug", "role": "dressing", "put": {"fills": "mat-spot-1"}, "why": "for a buyer to sit on", "pose": [-2.45, -1.55, 0.0, 3.1416], "form": "ware:RushRug"}
  ],
  "left_free": [{"id": "mat-floor", "at": "zone:A", "why": "people sit on the mat, in the stripes of light"}]}

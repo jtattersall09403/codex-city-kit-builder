@@ -107,15 +107,19 @@ def outside():
         P.put("LampArm", x, y, z, [2.6, .5, -2.4, -1.9, .7][i], "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         q = [2.6, .5, -2.4, -1.9, .7][i]
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
-    lit = 0
-    for E, at in ((LIMBS[0], (-7.5, 14.)), (LIMBS[1], (20., 9.)), (LIMBS[1], (9.5, 9.5))):          # lights hung out on the limbs, each on a cord from the end of a bough
-        p = min((q for q in E if 10 < q[2] < 15), key=lambda q: math.hypot(q[0]-at[0], q[1]-at[1]))
-        z = p[2]-3.1
+    lit, used = 0, []
+    for E, at in ((LIMBS[0], (-7.5, 14.)), (LIMBS[1], (20., 9.)), (LIMBS[1], (9.5, 9.5)), (LIMBS[0], (-4.5, 6.)), (LIMBS[0], (-17., 4.)), (LIMBS[1], (12., -2.)), (LIMBS[1], (21., 0.))):          # lights hung out on the limbs, each on a cord from the end of a bough
+        p = min((q for q in E if 10 < q[2] < 15 and all(np.linalg.norm(q-u) > 2. for u in used)), key=lambda q: math.hypot(q[0]-at[0], q[1]-at[1]))
+        z = p[2]-3.1-.9*(lit % 3 == 1)
+        used.append(p)
         P.put("BasketLamp", p[0], p[1], z, lit*1.3, "a basket hung out with a light in it", basket_lamp() if lit == 0 else None)
         P.fire(f"far{lit}", "lantern", (float(p[0]), float(p[1]), float(z)), .12)
         lit += 1
     # the forest that closes it in
     far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)))
+    M = mesh.Mesh()
+    hang.undergrowth(M, g, ((-4.5, -4.5, 3.5, 34), (4.8, -4.6, 3., 30), (-12.5, 5.2, 4.2, 40), (15, .5, 4., 40), (-4.4, -13.6, 2.6, 26), (8.6, -9.0, 2.6, 24), (0, 6, 5, 30)), 41, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.2) > .8)
+    P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the islets", M)
     P.put("Skins", 9.8, -14.6, None, 2.2, "skins of the hunters' catch drying on a line", skins(3.4))
     P.start = (1.2, -15.6, .55, 340)
     return P

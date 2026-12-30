@@ -42,9 +42,10 @@ class Dress:
             m = re.fullmatch(r"@([\w -]+?)(?::(\d+))?", q)
             if m:
                 pool = s.loose[m[1]]
-                fresh = [p for p in pool if p not in s.used] or pool
-                k = min(int(m[2] or 1), len(fresh))
-                take = [fresh[i] for i in sorted(s.g.choice(len(fresh), k, replace=False))]
+                fresh, k = [p for p in pool if p not in s.used], min(int(m[2] or 1), len(pool))
+                take = [fresh[i] for i in sorted(s.g.choice(len(fresh), min(k, len(fresh)), replace=False))] if fresh else []
+                rest = [p for p in pool if p not in take]          # a second bench of the same trade is as full as the first
+                take += [rest[i] for i in sorted(s.g.choice(len(rest), k-len(take), replace=False))]
                 s.used.update(take)
                 out += [i for t in take for i in ids(t)[:1]]
             else:

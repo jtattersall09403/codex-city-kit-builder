@@ -192,6 +192,20 @@
       "must": true
      },
      {
+      "id": "steeping",
+      "role": "goods",
+      "put": {
+       "on": "still"
+      },
+      "goods": "tools",
+      "items": [
+       "@still:7"
+      ],
+      "why": "caps steeping, each jar a day further on than the last",
+      "amount": "some",
+      "owner": "$who"
+     },
+     {
       "id": "herbs",
       "piece": "narrow herb drying frame",
       "role": "store",
@@ -352,6 +366,16 @@
      "bucket",
      "lantern",
      "turtle shell"
+    ],
+    "still": [
+     "beaker",
+     "bottle",
+     "crock",
+     "mortar",
+     "ewer",
+     "glazed pot",
+     "bowl",
+     "jungle bloatspore ing"
     ]
    }
   }

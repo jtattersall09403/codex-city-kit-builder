@@ -114,6 +114,9 @@ def outside():
         rk.tube(M, [(x, y-.55, G(x, y-.55)-.02), (x+.03, y-.18, G(x, y)+1.2), (x-.02+.05*math.sin(i), y+.12, G(x, y)+2.3+.12*(i % 4))], [.024, .028, .018], 5, rk.HEART, np.array([1.2, 1.05, .8])*(.7+.07*(i % 5)), tip=True)
     hang.litter(M, (-4., -6.2, G(-4., -6.2)+.02), 2.6, 50, 5)
     hang.hanks(M, (-6.0, -4.95, G(-6., -5.)+2.35), (-3.2, -4.7, G(-6., -5.)+2.35), 7, .5, 6, ("brown", "straw", "red"))
+    U_ = mesh.Mesh()
+    hang.undergrowth(U_, g, ((6.4, -4.2, 2.6, 34), (-9.6, -2.4, 2.8, 34), (4.6, -8.6, 2.8, 30), (-10.6, -9.6, 3., 30), (-1.2, -9.4, 2.6, 24), (12.4, -4.6, 2.4, 28), (-6., -2.6, 1.8, 16), (15.6, -7.8, 2.4, 20)), 45, keep=lambda x, y: abs(x) > 1.3 or y < -7.8)
+    P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper round the trunk", U_)
     P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):

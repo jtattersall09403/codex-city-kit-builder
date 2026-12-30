@@ -173,8 +173,8 @@
   "obnd": [
    -395,
    -444,
-   335,
-   378,
+   334,
+   382,
    -178,
    400
   ]
@@ -275,6 +275,18 @@
    1784
   ]
  },
+ "ARGRcnVilUndergrowth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnVilUndergrowth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1180,
+   -1115,
+   -17,
+   1280,
+   657,
+   93
+  ]
+ },
  "ARGRcnVilSkins": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilSkins.nif",
   "sig": "STAT",
@@ -369,6 +381,18 @@
    1174,
    1050,
    488
+  ]
+ },
+ "ARGRcnRooUndergrowth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnRooUndergrowth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1142,
+   -589,
+   -5,
+   1073,
+   989,
+   418
   ]
  },
  "ARGRcnRooSapSkins": {
@@ -700,10 +724,10 @@
   "sig": "STAT",
   "obnd": [
    -654,
-   -147,
-   -193,
+   -150,
+   -197,
    657,
-   163,
+   167,
    416
   ]
  },
@@ -923,6 +947,18 @@
    137
   ]
  },
+ "ARGRcnEggUndergrowth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggUndergrowth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1002,
+   -1072,
+   -33,
+   1505,
+   1108,
+   161
+  ]
+ },
  "ARGRcnEggStooks": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggStooks.nif",
   "sig": "STAT",
@@ -1115,16 +1151,28 @@
    614
   ]
  },
+ "ARGRcnCapUndergrowth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnCapUndergrowth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -926,
+   -901,
+   -17,
+   859,
+   581,
+   98
+  ]
+ },
  "ARGRcnCapGlowbedsTwo": {
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbedsTwo.nif",
   "sig": "STAT",
   "obnd": [
-   -620,
-   -669,
+   -582,
+   -711,
    32,
-   347,
-   702,
-   126
+   365,
+   703,
+   120
   ]
  },
  "ARGRcnCapThreads": {
@@ -1143,11 +1191,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbeds.nif",
   "sig": "STAT",
   "obnd": [
-   -185,
-   -413,
-   24,
-   929,
-   306,
+   -175,
+   -406,
+   23,
+   927,
+   273,
    393
   ]
  },
@@ -1263,7 +1311,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnGillHall.nif",
   "sig": "STAT",
   "obnd": [
-   -368,
+   -385,
    -446,
    -30,
    376,
@@ -1299,12 +1347,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHallCaps.nif",
   "sig": "STAT",
   "obnd": [
-   -333,
+   -354,
    -348,
    -3,
-   367,
-   344,
-   61
+   373,
+   369,
+   63
   ]
  },
  "ARGRcnFalLongTrunk": {
@@ -1324,11 +1372,11 @@
   "sig": "STAT",
   "obnd": [
    -132,
-   -378,
+   -384,
    -387,
    278,
-   354,
-   300
+   478,
+   401
   ]
  },
  "ARGRcnFalLowDeck": {
@@ -1425,6 +1473,18 @@
    145,
    113,
    200
+  ]
+ },
+ "ARGRcnFalUndergrowth": {
+  "model": "Argonia\\RootCanopy\\ARGRcnFalUndergrowth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -922,
+   -737,
+   0,
+   1022,
+   48,
+   158
   ]
  },
  "ARGRcnFalYardLitter": {
