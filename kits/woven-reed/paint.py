@@ -1,0 +1,170 @@
+"""Paint, for a people who paints: planes of colour over pale hide, a razor raft, a screen, a wall of lit hide with figures. Colours are the people's own."""
+import math
+
+import numpy as np
+
+from lite import cover, craft, works
+from lite.mesh import Mesh
+
+unit, TAU = craft.unit, math.tau
+Z = np.array([0, 0, 1.])
+
+
+def V(*q): return np.array(q, float)
+
+
+def _face(m, P, S, out, poly, col, off, seed):
+    """One plane of paint: a polygon in (u, t) cut into small enough pieces to follow the surface."""
+    from shapely import Polygon, box, get_parts, constrained_delaunay_triangles
+    g = np.random.default_rng(seed)
+    q = Polygon(poly).buffer(0)
+    if q.is_empty:
+        return
+    f0 = g.random()
+    x0, y0, x1, y1 = q.bounds
+    for a in np.arange(math.floor(x0*8)/8, x1, 1/8):
+        for b in np.arange(math.floor(y0*8)/8, y1, 1/8):
+            for c in get_parts(q & box(a, b, a+1/8, b+1/8)):
+                if c.geom_type != "Polygon" or c.area < 2e-5:
+                    continue
+                for t in constrained_delaunay_triangles(c).geoms:
+                    uv = np.array(t.exterior.coords)[:3]
+                    X = np.array([np.asarray(S(u, v), float)+np.asarray(out(u, v))*off for u, v in uv])
+                    N = np.array([out(u, v) for u, v in uv])
+                    if np.cross(X[1]-X[0], X[2]-X[0]) @ N[0] < 0:
+                        X, N, uv = X[::-1], N[::-1], uv[::-1]
+                    w = np.array([(f0+u*1.7, P.skin.v("hide", .08+.84*abs((v*1.3) % 2-1))) for u, v in uv])
+                    m.tris(P.skin.mat, X, w, np.asarray(col)*np.array([.86+.16*math.sin(7*u+5*v+seed) for u, v in uv])[:, None], N)
+
+
+def _pattern(name, n, g):
+    """Polygons in the unit square with a colour's number each: flat planes that meet edge to edge."""
+    out = []
+    if name == "sails":                                     # tall triangles that lean against each other
+        for i in range(n):
+            a, b = i/n, (i+1)/n
+            k = a+(b-a)*(.25 if i % 2 else .75)
+            out += [([(a, 0), (b, 0), (k, .62)], i), ([(a, 0), (k, .62), (a, 1)], i+2), ([(b, 0), (b, 1), (k, .62)], i+4), ([(a, 1), (k, .62), (b, 1)], i+5)]
+    elif name == "steps":
+        R = 5
+        for j in range(R):
+            for i in range(n):
+                a, b = (i+.5*(j % 2))/n, (i+1+.5*(j % 2))/n
+                for d in (0, -1):
+                    q = [(np.clip(x+d, 0, 1), y) for x, y in ((a, j/R), (b, j/R), (b, (j+1)/R), (a, (j+1)/R))]
+                    if q[1][0]-q[0][0] > .01:
+                        out.append((q, i+2*j+(j*j) % 3))
+    elif name == "shards":
+        from scipy.spatial import Voronoi
+        from shapely import Polygon, box
+        P = np.array([((i+g.uniform(.15, .85))/n, (j+g.uniform(.15, .85))/4) for i in range(n) for j in range(4)])
+        Q = np.concatenate([P]+[P*s+o for s, o in (((-1, 1), (0, 0)), ((-1, 1), (2, 0)), ((1, -1), (0, 0)), ((1, -1), (0, 2)))])
+        W = Voronoi(Q)
+        for i in range(len(P)):
+            q = Polygon(W.vertices[W.regions[W.point_region[i]]]) & box(0, 0, 1, 1)
+            out.append((list(q.exterior.coords)[:-1], i*3+int(g.integers(2))))
+    return out
+
+
+def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0):
+    """A skin of painted hide: a dark ground, and over it planes of the people's colours that leave a dark line between them."""
+    from shapely import Polygon
+    g = np.random.default_rng(seed+3)
+    pattern = pattern or ("sails", "steps", "shards")[seed % 3]
+    cover.skin(m, S, P.skin, "hide", out, wide=.8, high=1.1, col=P.paints[-1], seed=seed)
+    C = P.paints[:-1]
+    for i, (poly, k) in enumerate(_pattern(pattern, max(3, bays), g)):
+        q = Polygon(poly).buffer(-.008, join_style="mitre")
+        if not q.is_empty and q.geom_type == "Polygon":
+            _face(m, P, S, out, np.array(q.exterior.coords)[:-1], np.asarray(C[(k+seed) % len(C)])*g.uniform(.86, 1.05), off+.010, seed*31+i)
+
+
+def sunburst(m, S, out, P, off=.0, seed=0):
+    """A door's paint: wedges out of one point by the latch."""
+    o = lambda u, t: V(*out)
+    cover.skin(m, S, P.skin, "hide", out, wide=.4, high=.6, col=P.paints[-1], off=off)
+    c = (.5, .30)
+    edge = [(0, 0), (.5, 0), (1, 0), (1, .33), (1, .66), (1, .97), (.5, .97), (0, .97), (0, .66), (0, .33)]
+    for i, (a, b) in enumerate(zip(edge, edge[1:]+edge[:1])):
+        k = [np.asarray(q)+(np.mean([c, a, b], 0)-q)*.10 for q in (c, a, b)]
+        _face(m, P, S, o, k, P.paints[(i*2+seed) % (len(P.paints)-1)], off+.006, seed+i)
+
+
+def blade(P, l=3.4, w=.86, seed=0, worn=.2):
+    """A razor raft: one rider's flat board, drawn to a point at the bow and notched at the stern, painted in colours that are his alone. It lies along +x, its
+    deck at z = .09, and floats. Stood on its stern it is a wall's plank. Fixed: it is part of the hall it leans on."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    x = lambda t: l*(t-.5)
+    half = lambda t: w/2*(1-max(0, (t-.42)/.58)**2.1)**.8*(.80+.20*min(1, t/.3))
+    T = np.linspace(0, .985, 13)
+    edge = np.array([(x(t), half(t)) for t in T]+[(l/2, 0.)]+[(x(t), -half(t)) for t in T[::-1]]+[(x(.09), 0)])
+    lift = lambda q: .05*((q-x(.5))/(l/2))**2+(.16*((q-x(.72))/(l*.28))**2 if q > x(.72) else 0)
+    top = np.array([V(a, b, .09+lift(a)) for a, b in edge])
+    low = np.array([V(a*.985, b*.94, .0+lift(a)) for a, b in edge])
+    v = P.wood.v
+    m.poly(P.wood.mat, low[::-1], [(p[0]/2, v("board1", .1+.8*(p[1]/w+.5))) for p in low[::-1]], .5)
+    m.poly(P.wood.mat, top, [(p[0]/2, v("board2", .1+.8*(p[1]/w+.5))) for p in top], .55)
+    for i in range(len(edge)):
+        j = (i+1) % len(edge)
+        m.quad(P.wood.mat, low[i], low[j], top[j], top[i], [(top[i][0]/2, v("edge", .2)), (top[j][0]/2+.02, v("edge", .2)), (top[j][0]/2+.02, v("edge", .8)), (top[i][0]/2, v("edge", .8))], .62)
+    C = P.paints[:-1]
+    k0, n = int(g.integers(len(C))), int(g.integers(4, 7))
+    cut = np.r_[.0, np.sort(g.uniform(.14, .86, n-1)), 1.]
+    cut = .5*cut+.5*np.linspace(0, 1, n+1)
+    slant = g.uniform(-.22, .22)
+    from shapely import Polygon, get_parts
+    shape = Polygon([(a, b) for a, b in edge]).buffer(-.03)
+    style = seed % 3
+    for i in range(n):
+        a, b = x(cut[i])+.012, x(cut[i+1])-.012
+        s = slant*l*.3 if style < 2 else .3*w*(1 if i % 2 else -1)
+        bands = [[(a-s, -w), (b-s, -w), (b+s, w), (a+s, w)]] if style != 1 else [[(a-s, -w), (b-s, -w), (b, 0), (a, 0)], [(a, .015), (b, .015), (b-s, w), (a-s, w)]]
+        for j, q in enumerate(bands):
+            for r in get_parts(shape & Polygon(q).buffer(0)):
+                if r.geom_type == "Polygon" and r.area > .002:
+                    c = np.array(r.exterior.coords)[:-1]
+                    X = [V(p[0], p[1], .094+lift(p[0])) for p in (c if r.exterior.is_ccw else c[::-1])]
+                    m.poly(P.skin.mat, X, [(p[0]*.7+i*.13, P.skin.v("hide", .1+.8*(p[1]/w+.5))) for p in X], np.asarray(C[(k0+i*2+j*3) % len(C)])*g.uniform(.80, 1.05))
+    for t in (.16, .52):                                    # what his feet and his line hold to
+        craft.rope(m, [V(x(t), -half(t)*.99, .06), V(x(t), -half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.99, .06)], .013, P.fibre, sides=5, col=.9)
+    m.solid((0, 0, .05), (l*.9, w*.9, .10))
+    return m
+
+
+def panel(P, w=2., h=1.8, seed=0, pattern=None, feet=True):
+    """A painted screen: hide laced into a frame of poles, planes of colour on both faces. It stands along x on two feet, or hangs."""
+    m = Mesh()
+    r = .034
+    for x in (-w/2, w/2):
+        works.pole(m, (x, 0, 0 if feet else .1), (x, 0, h+.12), r, P.wood, seed=seed)
+    for z in (.16, h):
+        works.pole(m, (-w/2-.10, 0, z), (w/2+.10, 0, z), r*.9, P.wood, seed=seed+2)
+        for x in (-w/2, w/2):
+            craft.turns(m, (x, 0, z), Z, .10, .10, 3, .010, P.fibre)
+    S = lambda u, t: V(-w/2+.07+(w-.14)*u, .015*math.sin(3*u+2*t), .23+(h-.30)*t)
+    for y in (-1, 1):
+        planes(m, S, lambda u, t, y=y: V(0, y, 0), P, seed=seed+(y > 0), bays=max(3, round(w/.55)), pattern=pattern, off=.012)
+    g = np.random.default_rng(seed)
+    for i in range(round(w/.22)):
+        x = -w/2+.12+(w-.24)*(i+.5)/round(w/.22)
+        for a, b in ((h, h-.09), (.16, .25)):
+            craft.rope(m, [V(x-.03, -.02, a), V(x+g.uniform(-.02, .03), -.024, b)], .006, P.fibre, sides=3, tail=False)
+    if feet:
+        for x in (-w/2, w/2):
+            works.pole(m, (x, -.30, .03), (x, .30, .03), .036, P.wood, sides=6, seed=seed+5)
+    m.solid((0, 0, h/2), (w, .10, h))
+    return m
+
+
+def lit_wall(m, S, out, P, bays, seed=0, order=(5, 0, 5, 1, 5, 2, 5, 3, 5, 4), t0=0., t1=1.):
+    """Panels of oiled hide with the lamp behind them, or before them: one figure to every other bay. The sheet is sheets/hide.py panels. For a wall's two faces
+    call it twice with the same order, the second with `out` turned."""
+    for i in range(bays):
+        k = order[(i+seed) % len(order)]
+        x0, y0 = (k % 3)/3, 1-(k//3)/2
+        n, h = 4, 6
+        P_ = np.array([[np.asarray(S((i+u)/bays, t0+(t1-t0)*t), float)+np.asarray(out((i+u)/bays, t))*-.05*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
+        N = np.asarray(out((i+.5)/bays, .5), float)
+        f = np.cross(P_[0, 1]-P_[0, 0], P_[1, 0]-P_[0, 0]) @ N < 0
+        UV = np.array([[(x0+(.012+.976*u)/3, y0-(1-t)*.494-.003) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, h+1)])
+        m.grid(P.lit, P_, UV, np.array([[.80+.2*math.sin(math.pi*u) for u in np.linspace(0, 1, n+1)] for _ in range(h+1)]), True, flip=bool(f))

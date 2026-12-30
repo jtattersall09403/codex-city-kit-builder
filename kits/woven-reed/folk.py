@@ -1,0 +1,66 @@
+"""Who builds: a people's set over the shared parts. A people is its stocks, its tones over them, its colours and its habits.
+
+    from folk import three_waters
+    P = three_waters(fibre=..., wood=..., skin=..., ...)        # the stocks are the caller's own sheets (docs/solved-materials.md)
+
+Tones are vertex colours over the sheet: `new` is this year's reed, `old` last year's, `rot` what has begun to go. `P.age(k)` runs 0 new to 1 rotten.
+"""
+from dataclasses import dataclass
+
+import numpy as np
+
+
+def srgb(*c):
+    """A colour by its everyday numbers, as the light the sheets are multiplied by."""
+    c = np.asarray(c, float)/255
+    return np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
+
+
+@dataclass
+class Folk:
+    name: str
+    fibre: object
+    wood: object
+    skin: object                                # hide, bone, horn and shell on one sheet (sheets/hide.py)
+    lit: str                                    # hide panels that glow (sheets/hide.py panels)
+    earth: str
+    turf: str
+    metal: object
+    pane: str
+    glass: object
+    cloth: object
+    goods: object
+    roots: str
+    new: tuple = (1., 1., 1.)
+    old: tuple = (.60, .66, .78)
+    rot: tuple = (.30, .32, .34)
+    paints: tuple = ()                          # what they paint with, as tones over pale hide; none for a people who do not paint
+    finial: str = "tuft"                        # how a round roof ends: tuft, quill, bone, cap
+    rib: str = "reed"                           # what holds the skin up: reed (bundles), pole, bone
+    door: str = "mat"                           # mat, hide or painted
+
+    def age(self, k):
+        k = float(np.clip(k, 0, 1))*2
+        a, b, t = (self.new, self.old, k) if k <= 1 else (self.old, self.rot, k-1)
+        return np.asarray(a)*(1-t)+np.asarray(b)*t
+
+
+def three_waters(**k):
+    """Straw gold when new, grey when old; bundled reed for every frame; a tuft tied at the top of a roof."""
+    return Folk("three-waters", **k)
+
+
+def agaceph(**k):
+    """Every colour, in flat planes with a dark line between them; thin timber; a quill at the top."""
+    return Folk("agaceph", **k, new=(.92, .90, .86), old=(.62, .64, .70), finial="quill", rib="pole", door="painted",
+                paints=tuple(map(tuple, (srgb(196, 62, 44), srgb(46, 128, 132), srgb(232, 172, 62), srgb(110, 66, 128), srgb(52, 74, 122), srgb(228, 214, 184), srgb(44, 38, 40)))))
+
+
+def tumnatu(**k):
+    """The colour of the reeds and bones round it: nothing new, nothing bright."""
+    return Folk("tumnatu", **k, new=(.70, .74, .72), old=(.48, .52, .52), rot=(.26, .28, .26), finial="bone", rib="bone", door="hide")
+
+
+def lantern_keepers(**k):
+    """The pilots' people of the Topal waters: bent cane, amber hide, salvaged brass."""
+    return Folk("lantern-keepers", **k, new=(.92, .90, .84), old=(.60, .62, .66), finial="cap", rib="pole", door="hide")
