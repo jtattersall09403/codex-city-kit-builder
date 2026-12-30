@@ -44,10 +44,15 @@ def roots(seed=0, n=7, drop=2.2, spread=1.1, thick=.10):
     def grow(p, v, r, L, depth):
         k = max(4, int(L/.16)); P = [np.array(p, float)]; v = np.array(v, float)
         for i in range(k): v = v+g.normal(0, .20, 3)+[0, 0, -.16]; v /= np.linalg.norm(v); P.append(P[-1]+v*L/k)
-        limb(m, P, [r, r*.72, r*.40, r*.10], 8 if r > .05 else 6 if r > .03 else 4 if r > .014 else 3, g.uniform(.62, .95)*np.array([1., .96, .88]), 1., r > .05); r > .02 and rootlets(m, P[k//3:], 3, g, (.15, .5), .005)
+        limb(m, P, [r, r*.72, r*.40, r*.10], 8 if r > .05 else 6 if r > .03 else 4 if r > .014 else 3, g.uniform(.46, .74)*np.array([1., .95, .86]), 1., r > .05); r > .02 and rootlets(m, P[k//3:], 3, g, (.15, .5), .005)
         if depth:
             for j in range(int(g.integers(1, 4))): i = int(g.integers(k//4, k)); a = g.uniform(0, 6.3); grow(P[i], v*.4+[.8*math.cos(a), .8*math.sin(a), -.2], r*.45*(1-.4*i/k), L*g.uniform(.35, .7), depth-1)
     for i in range(n): a = math.tau*i/n+g.uniform(-.3, .3); q = g.uniform(.2, 1.)*spread; grow((.22*math.cos(a), .22*math.sin(a), .25), (q*math.cos(a), q*math.sin(a), -.35), thick*g.uniform(.45, 1.1), drop*g.uniform(.45, 1.05), 2)
+    from drift import revolve, stone                                     # the soil and the mat of root it broke the vault with
+    revolve(m, [(0, 0, z) for z in (.55, .30, .08, -.10, -.24, -.33)], np.array([.62, .60, .50, .36, .20, .03])*(.7+.35*spread), 14, 'iwearth', (.80, .70, .56), seed, .20)
+    for i in range(26): a = g.uniform(0, 6.3); q = g.uniform(.15, .62)*(.7+.35*spread); z = -.30+.75*(q/(.62*(.7+.35*spread)))**2; b = a+g.uniform(-1.2, 1.2); limb(m, [(q*math.cos(a), q*math.sin(a), z+.02), (q*.8*math.cos((a+b)/2), q*.8*math.sin((a+b)/2), z-.10), (q*.9*math.cos(b), q*.9*math.sin(b), z+.0)], [.022, .026, .014], 5, g.uniform(.45, .8))
+    for i in range(16): a = g.uniform(0, 6.3); q = g.uniform(.45, .75)*(.7+.35*spread); stone(m, (q*math.cos(a), q*math.sin(a), g.uniform(.02, .16)), g.uniform(.06, .16, 3), seed*17+i, 'iwbrick' if i % 3 else 'iwdress', g.uniform(.5, .9), .2)
+    rootlets(m, [(q*math.cos(a), q*math.sin(a), -.1) for a, q in zip(g.uniform(0, 6.3, 20), g.uniform(.1, .5, 20))], 22, g, (.2, .8), .005)
     return m
 
 
@@ -307,8 +312,8 @@ def creeper(T, foot, out, wide=3., high=4., seed=0):
     else: climber.spill(m, face, .1, wide-.1, CREEP, drop=-high*.8, holes=holes, over=over, seed=seed)
     g = np.random.default_rng([abs(int(seed)), 67]); C = leaf.cells(LEAF); K = [k for k in ('ivy', 'bush') if k in C] or list(C)[:1]; o = np.asarray(out, float); o = o/np.linalg.norm(o); t = np.array([-o[1], o[0], 0]); rows = m.parts.get('iwleaf', []); Q = np.concatenate([np.asarray(q[0]).reshape(-1, 3) for q in rows]) if rows else np.zeros((0, 3))
     for i in range(int(min(len(Q)//2, 150*wide*abs(high)/8))):            # small sprays bent out from the wall, dark at the stalk, so the green has a depth of its own
-        p = Q[int(g.integers(len(Q)))]+o*g.uniform(.0, .05); h = g.uniform(.16, .36); w = h*g.uniform(.35, .5); a = g.uniform(-.6, .6); d = t*math.cos(a)+o*math.sin(a)*.5; e1 = o*h*g.uniform(.25, .45)+[0, 0, h*g.uniform(-.1, .15)]+t*g.normal(0, .03); e2 = e1+o*h*g.uniform(-.05, .12)-np.array([0, 0, h*g.uniform(.45, .75)]); u0, v0, u1, v1 = C[K[int(g.integers(len(K)))]]; vm = (v0+v1)/2; k = g.uniform(.65, 1.12)*np.array([.95, 1., .8]); n_ = unit3(o*.8+[0, 0, .6])
-        m.quad('iwleaf', p-d*w, p+d*w, p+d*w+e1, p-d*w+e1, [(u0, 1-v1), (u1, 1-v1), (u1, 1-vm), (u0, 1-vm)], np.array([k*.5, k*.5, k*.9, k*.9]), [n_]*4); m.quad('iwleaf', p-d*w+e1, p+d*w+e1, p+d*w*.8+e2, p-d*w*.8+e2, [(u0, 1-vm), (u1, 1-vm), (u1, 1-v0), (u0, 1-v0)], np.array([k*.9, k*.9, k*1.1, k*1.1]), [n_]*4)
+        p = Q[int(g.integers(len(Q)))]+o*g.uniform(.0, .05); h = g.uniform(.16, .36); w = h*g.uniform(.35, .5); a = g.uniform(-.6, .6); d = t*math.cos(a)+o*math.sin(a)*.5; e1 = o*h*g.uniform(.25, .45)+[0, 0, h*g.uniform(-.1, .15)]+t*g.normal(0, .03); e2 = e1+o*h*g.uniform(-.05, .12)-np.array([0, 0, h*g.uniform(.45, .75)]); u0, v0, u1, v1 = C[K[int(g.integers(len(K)))]]; vm = (v0+v1)/2; k = g.uniform(.80, 1.12)*np.array([.95, 1., .8]); n_ = unit3(o*.5+[0, 0, .85])
+        m.quad('iwleaf', p-d*w, p+d*w, p+d*w+e1, p-d*w+e1, [(u0, 1-v1), (u1, 1-v1), (u1, 1-vm), (u0, 1-vm)], np.array([k*.78, k*.78, k, k]), [n_]*4); m.quad('iwleaf', p-d*w+e1, p+d*w+e1, p+d*w*.8+e2, p-d*w*.8+e2, [(u0, 1-vm), (u1, 1-vm), (u1, 1-v0), (u0, 1-v0)], np.array([k*.9, k*.9, k*1.1, k*1.1]), [n_]*4)
     return m
 
 

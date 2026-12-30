@@ -7,13 +7,13 @@
   "sunken-watchtower-2.jpg"
  ],
  "renders_sha": [
-  "98ca45219435dae8e86d2f8b46d5979d3d2b79979b861fec745e415c235a4748",
-  "35b5c34f4627ed54db6323b52aa82029e860abd6634931c73fbadb76500e6932",
-  "3fd5cbd29584f4869d7273f9b0692dbed4d914943e177ea5c5ae18219b6e2104"
+  "75365f39c61b36160ad67dcfa94393889fd4560b4001973ec2947356b56b1286",
+  "0e482b7ddfbb204f5c1438f8d83bb3420879425cd15ed16143532e9352b1ed95",
+  "145bd7ab520defc81c55157bb0fc468c434218dad7bf03cf90ea3ea853e182a5"
  ],
  "whole": {
-  "says": "Study is richer in the crown (timber floor in the breach, brick string courses), cracked and slipped masonry, rubble at the foot, moss, the broken walls and timber-gabled gatehouse, and a plank jetty with gapped boards. Ours has strong coursed stone and growth but cleaner, plainer drum faces and a thin flat walkway.",
-  "score": 76
+  "says": "Ours has richer, sharper stonework and brick banding; the study is richer in ruin and form: ragged crown, cracked overhanging tiers, rubble fall, stepped broken wall stubs, gabled slate ranges. Ours ivy and leaves read as flat cards and the crown top edges are smooth.",
+  "score": 75
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "tall pine with hanging moss",
    "ours": null,
    "render": 1,
-   "there": "Nothing matched.",
-   "says": "Not counted: free-standing trees.",
+   "there": "none",
+   "says": "Free-standing pine, the game's own; not counted.",
    "score": null
   },
   {
@@ -32,34 +32,34 @@
     2.9,
     1.6,
     6.0,
-    3.6
+    3.7
    ],
    "render": 1,
-   "there": "Broken drum crown with two stub walls, canvas awning on posts, ferns on a ledge.",
-   "says": "Study richer: exposed timber floor and boards in the breach, slit windows, red brick band, mossed ledge, ragged broken stones. Ours crown is smooth-edged with an empty gap, no timbers or slits.",
-   "score": 62
+   "there": "broken crown with brick band, awning on open rafters, ivy",
+   "says": "Study richer: ragged stepped breach, plank floor inside it, slit windows. Ours awning sits on bare rafters with sky through, breach edges smoother.",
+   "score": 73
   },
   {
    "square": "A3",
    "shows": "tower crown edge with slit and string course; sky and far pines",
    "ours": [
-    4.9,
-    1.6,
-    5.9,
-    3.8
+    2.3,
+    0.0,
+    4.3,
+    2.5
    ],
-   "render": 1,
-   "there": "Tapered broken turret of coursed stone with leaf clumps.",
-   "says": "Study richer in a slit and string course on a true round edge; ours is a plain tapering cone with cut-off top and flat leaf cards.",
-   "score": 70
+   "render": 3,
+   "there": "far side of drum with brick band, slit, ivy",
+   "says": "Masonry as good; study crown ends in broken stepped stones and a corbelled band, ours in a smooth slanted faceted edge with flat ivy cards.",
+   "score": 65
   },
   {
    "square": "A4",
    "shows": "near pine with moss",
    "ours": null,
    "render": 1,
-   "there": "Nothing matched.",
-   "says": "Not counted: free-standing trees.",
+   "there": "none",
+   "says": "Free-standing pine, the game's own; not counted.",
    "score": null
   },
   {
@@ -72,9 +72,9 @@
     7.2
    ],
    "render": 3,
-   "there": "Lower drum with coursed stone, projecting cornice, a slit and hanging ivy.",
-   "says": "Study has a brick band and more moss; ours is otherwise as deep and worn.",
-   "score": 90
+   "there": "lower drum with ledge coping, slit, hanging ivy",
+   "says": "Ashlar and coping about as rich; the ivy is a flat clump and the brick band under the ledge is missing.",
+   "score": 83
   },
   {
    "square": "B2",
@@ -86,22 +86,22 @@
     7.2
    ],
    "render": 2,
-   "there": "Leaning middle drum with plank door, one slit, cornice ledge, lantern post, timber landing and ramp.",
-   "says": "Study richer: cracked and slipped masonry under the overhang, rubble fall, three slits, brick band, grassed ledge. Ours wall face is one unbroken ashlar skin.",
-   "score": 74
+   "there": "middle drum with plank door, slit, mossed ledge, stair platform and lantern",
+   "says": "Door and stone as good; study richer in form: overhanging ledge, cracked slipped blocks, rubble fall. Ours wall is nearly whole.",
+   "score": 72
   },
   {
    "square": "B3",
    "shows": "broken stepped wall stubs, ladder, crates, lantern, gatehouse bay with timbered slate gable and brick arch with portcullis",
    "ours": [
     4.9,
-    4.2,
-    7.8,
+    2.0,
+    8.2,
     7.6
    ],
    "render": 3,
-   "there": "Gate bay with buttresses, brick bands, voussoir arch, broken portcullis stub and door.",
-   "says": "Study richer: ragged stepped wall stubs, timbered slate gable, ladder, full grid portcullis. Ours has no broken wall silhouette and only a few portcullis bars.",
+   "there": "buttressed gate bay with brick band, arch, part portcullis, broken roof",
+   "says": "Stone richer in depth; study richer in ruin: stepped broken wall stubs, timbered gable. Ours portcullis is thin, stops half way with a stray pale cross piece.",
    "score": 70
   },
   {
@@ -114,17 +114,17 @@
     7.6
    ],
    "render": 3,
-   "there": "Gate range with broken slate roof showing rafters, buttresses, corbels, brick bands and a brick arch.",
-   "says": "Near equal in depth and material; study has a gabled roof with barge timbers and single torn slates, and a row of blind brick arches. Ours roof is a flat hipped sheet.",
-   "score": 88
+   "there": "gate ranges with buttresses, brick bands, brick arch, holed roof",
+   "says": "Walls as rich; roof poorer: flat printed slates and a tidy rectangular hole over a regular grid, against single slipped slates and snapped rafters.",
+   "score": 76
   },
   {
    "square": "C1",
    "shows": "campfire ring, log, reeds on the shore",
    "ours": null,
    "render": 1,
-   "there": "Nothing matched.",
-   "says": "Not counted: campfire, log and reeds are the game's own things and ground plants.",
+   "there": "none",
+   "says": "Campfire, log and reeds are the game's own things; not counted.",
    "score": null
   },
   {
@@ -137,33 +137,33 @@
     9.2
    ],
    "render": 1,
-   "there": "Long flat plank walkway on thin posts with rope rail, grass shore, drum foot.",
-   "says": "Study richer: separate uneven gapped boards, stout capped posts, rubble at the tower foot. Ours deck reads as one smooth strip and the foot has almost no rubble.",
-   "score": 60
+   "there": "plank walk on posts with rope rail along the tower foot",
+   "says": "Study boards are uneven and gapped on stout posts with rubble at the foot; ours planks regular, posts thin, no rubble fall.",
+   "score": 74
   },
   {
    "square": "C3",
    "shows": "jetty on posts with rope rail and a clinker rowing boat (boat loose, not counted)",
    "ours": [
-    4.9,
-    6.2,
-    7.6,
-    7.7
+    3.8,
+    6.0,
+    7.4,
+    7.8
    ],
    "render": 3,
-   "there": "Walkway with rope rail on thin posts along the gate wall.",
-   "says": "Study richer in thick posts, lashed rope, gapped boards; ours is thin and uniform. Boat is loose and not counted.",
-   "score": 70
+   "there": "plank walk with posts and rope rail before the gatehouse",
+   "says": "Sound jetty; study has stouter posts, lashings and more uneven boards.",
+   "score": 82
   },
   {
    "square": "C4",
    "shows": "reeds, duckweed, water",
    "ours": null,
    "render": 1,
-   "there": "Nothing matched.",
-   "says": "Not counted: reeds, duckweed and water.",
+   "there": "none",
+   "says": "Reeds and water only; not counted.",
    "score": null
   }
  ],
- "whole_sha": "f9130c2911793b44049a05619f9af8f8ea05db060df38999915f23921569bb2d"
+ "whole_sha": "ef32ccae0200a8d1549b8b1d800627bc8fb24e323f09e670d0058518776ba94a"
 }

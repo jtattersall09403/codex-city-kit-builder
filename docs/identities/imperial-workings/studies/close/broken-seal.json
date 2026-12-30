@@ -6,55 +6,55 @@
   "burnt-gold-mine-7.jpg"
  ],
  "renders_sha": [
-  "f9b31545eb118e9ad1cd29819e7654540add80728421e45e9c0dc7cf832b4721",
-  "cea856a1c07fa3c8b095751d95ff45314ef5cc865f40a93951adaeee0817511d"
+  "44b0076ef229f6793b1df7a1cf5681bb131bba069d13db6a8e7d5ca102f42a1c",
+  "25de66db36712e79ff9df7e01b0d1501ed3a46736526160765b5d3f23253b87b"
  ],
  "whole": {
-  "says": "The breach, arches, hung seals, lantern, pillar and cavern are there. The study is far richer: deep dressed stone with shadowed joints, broken brick with a mortar core, flagstones, rope, a cavern with fall, ferns and hanging roots. Ours is flat, evenly patterned brick, thin jointed arch strips, big pale stick roots over the left wall, and a sparse smooth cavern.",
-  "score": 63
+  "says": "same view, breach, arches, pillar, chains and cavern all present; study richer in masonry depth, the cavern's fullness and wet stone; ours masonry is thin and busy, the cavern bare",
+  "score": 66
  },
  "squares": [
   {
    "square": "A1",
    "shows": "stone vault ribs, rock, timber bracket, lantern",
    "ours": [
-    1.5,
+    1.4,
     0,
     4,
-    4.2
+    5.4
    ],
    "render": 1,
-   "there": "stone ribs on brick, lantern bracket",
-   "says": "study richer: timber bracket frame, rock, thick voussoirs. Ours has no timber work and no rock; ribs are flat with mottled texture",
-   "score": 52
+   "there": "two barked posts with a lintel and lantern on bracket, arch ribs, brick",
+   "says": "study richer: deep bevelled voussoirs, rough rock infill, a braced bracket frame; ours ribs are flat thin bands and the frame has no braces",
+   "score": 70
   },
   {
    "square": "A2",
    "shows": "stone arch, broken brick edge, chains with seals",
    "ours": [
-    2.8,
+    2.9,
     1.6,
-    4.8,
-    5.2
+    4.9,
+    5.3
    ],
    "render": 1,
-   "there": "thin stone arch, stepped brick edge, two chains with ringed discs",
-   "says": "study richer: deep voussoirs, broken brick with mortar, a swag chain, stamped seals. Ours seals are blank discs and the arch is a flat strip with notched ends",
-   "score": 70
+   "there": "stone arch band, broken brick edge, two chains with seals",
+   "says": "chains good; study arch is heavy separate blocks with depth and the seals carry reliefs; ours arch is a thin flat segmented slab, seals plain tan discs with a ring, brick edge a regular stair",
+   "score": 62
   },
   {
    "square": "A3",
    "shows": "brick wall over the breach, chains, seal, roots",
    "ours": [
-    5.2,
+    5,
     1.6,
     7,
-    5.2
+    5.3
    ],
    "render": 1,
-   "there": "stone arch strip, stepped brick edge, one chained disc",
-   "says": "study richer: thick arch, ragged brick edge, roots behind. Ours arch segments overlap with jutting corners and the brick steps are square",
-   "score": 68
+   "there": "brick wall over the breach, arch band, one chain and seal",
+   "says": "study richer: ragged broken bricks with mortar, hanging roots, relief seal; ours steps are regular, seal is a blank disc, arch facets have gaps",
+   "score": 62
   },
   {
    "square": "A4",
@@ -62,40 +62,40 @@
    "ours": [
     6.6,
     0,
-    8.8,
+    8.9,
     4.2
    ],
    "render": 1,
-   "there": "springing ribs on a narrow pilaster with thin capital slabs, brick",
-   "says": "study richer: a massive moulded capital and dressed blocks against rock. Ours capital is two thin plates and the ribs are faceted with visible overlaps",
-   "score": 70
+   "there": "pillar capital and springing ribs against brick",
+   "says": "study capital is deep moulded blocks and rock beside; ours capital is two thin plates, ribs flat with a blotchy stretched stone and ragged joins",
+   "score": 60
   },
   {
    "square": "B1",
    "shows": "timber frame, rock, brick, stone pillar, lantern",
    "ours": [
-    0.6,
-    3.4,
+    1.3,
     3.2,
-    8.2
+    3.8,
+    8.8
    ],
    "render": 1,
-   "there": "pale stick roots, brick, lantern, thin stone pilaster",
-   "says": "study richer: heavy timber frame, boulders, big block pillar. Ours has no timber frame or rock; the roots are straight flat blades and the pilaster is thin with misaligned blocks",
-   "score": 35
+   "there": "two pale barked posts, lantern, brick, stone footing",
+   "says": "study richer: timber frame with rails, mossy boulder infill and a solid ashlar pillar; ours two plain trunks against brick with no rock or pillar face",
+   "score": 60
   },
   {
    "square": "B2",
    "shows": "broken brick edge with mortar core, pillar, ferns, fungus",
    "ours": [
-    3,
+    3.2,
     3.4,
-    4.4,
-    8.4
+    5,
+    8.6
    ],
    "render": 1,
-   "there": "stepped brick breach edge with a chained disc, cap fungus beyond",
-   "says": "study richer: mortar core, cracked render, proud bricks, fern and fungus. Ours edge is a regular staircase of flat faces",
+   "there": "broken brick edge, hanging seal, mushrooms and water beyond",
+   "says": "study richer: exposed mortar core, chipped bricks projecting, pillar, ferns and shelf fungus; ours edge is a thin even stair with little thickness",
    "score": 58
   },
   {
@@ -105,54 +105,54 @@
     0,
     0,
     10,
-    8.5
+    9
    ],
    "render": 2,
-   "there": "cavern with a rooted trunk, four stone columns, smooth toadstools, floor",
-   "says": "study richer: waterfall, depth, ferns, stalagmites, hanging roots, gilled mushrooms. Ours toadstools are plain untextured pale shells, the floor is bare of growth and the room ends in a flat wall (water not counted)",
-   "score": 55
+   "there": "cavern with rock columns, central rooted trunk, pale mushrooms, cone stalagmites",
+   "says": "study far richer (water itself not counted): dense ferns, hanging roots, carved rock, layered banks; ours mushrooms are smooth untextured caps, stalagmites are plain cones, ferns flat dark clumps and the room is bare and box-like",
+   "score": 50
   },
   {
    "square": "B4",
    "shows": "stone pillar with rope lashing, brick, rock",
    "ours": [
-    6.8,
-    4,
+    6.6,
+    3.6,
     8.8,
-    8.2
+    8.4
    ],
    "render": 1,
-   "there": "thin stone pilaster with a band of flat striped bars, brick",
-   "says": "study richer: square block pillar lashed with real rope, rock. Ours lashing is stacked flat slats that do not wrap or knot; blocks are thin and offset",
-   "score": 45
+   "there": "stone pillar with rope lashing between brick",
+   "says": "study pillar is broad, bevelled and weathered with a knotted rope; ours is a narrow pillar of mismatched small blocks, rope as flat even rings with no knot",
+   "score": 62
   },
   {
    "square": "C1",
    "shows": "timber post foot, stones, earth and flagstones, toolbox",
    "ours": [
-    0,
+    0.4,
     7,
-    3,
+    3.4,
     10
    ],
    "render": 1,
-   "there": "stone plinth course, brick wall, root tips, mud floor",
-   "says": "study richer: post foot, stones, flagstones, joints. Ours plinth is one long smeared slab and there is no post or rubble stone (toolbox not counted)",
-   "score": 40
+   "there": "post feet on a plank, smooth stone ledge, fallen bricks, dry roots",
+   "says": "study richer: flagstones, loose stones and earth; ours ledge and floor are smooth stretched slabs; toolbox stand-in not counted",
+   "score": 55
   },
   {
    "square": "C2",
    "shows": "fallen bricks, barrel, trowel, wet flagstones",
    "ours": [
-    2.2,
-    7.2,
-    5,
+    2.4,
+    7,
+    5.4,
     10
    ],
    "render": 1,
-   "there": "fallen bricks on mud beside the stepped wall",
-   "says": "study richer: solid worn bricks with chipped edges on flagstones. Ours bricks carry a wall pattern with mortar lines on each, several are thin wedges, and there is no paving",
-   "score": 52
+   "there": "heap of fallen bricks, stub wall, coiled rope",
+   "says": "bricks plentiful and solid; study bricks have chipped edges and mortar on flagstones; ours are blurry blotched blocks, some floating; barrel is a loose thing",
+   "score": 75
   },
   {
    "square": "C3",
@@ -160,28 +160,28 @@
    "ours": [
     5,
     7.2,
-    7.4,
+    7.6,
     10
    ],
    "render": 1,
-   "there": "fallen bricks, stub wall, a short rope end, one brick stuck on the pillar",
-   "says": "study richer: flagstones, solid bricks, broken stub with core. Ours has a brick hanging in mid-air on the pillar face and wall-textured brick shards (helmet and bones left out on purpose)",
-   "score": 48
+   "there": "fallen bricks, brick stub wall, stone pier, rope coil",
+   "says": "wall and fall comparable; study sharper bricks, mortar, wet flags and a trailing rope; ours blotched texture, one brick hanging in air at the pier",
+   "score": 72
   },
   {
    "square": "C4",
    "shows": "coiled rope on pillar base, rubble stones, rock",
    "ours": [
-    7,
-    6.2,
-    9,
+    6.8,
+    6.4,
+    9.4,
     10
    ],
    "render": 1,
-   "there": "offset stone blocks and brick edge, no rope coil, little rubble",
-   "says": "study richer: stepped base, rope coil, rubble stones, rock. Ours base is jumbled misaligned blocks with gaps and no coil or rubble",
-   "score": 38
+   "there": "stone pier foot of odd slabs beside brick and rock",
+   "says": "study richer: a clean two-step base, hanging rope coil, rubble stones; ours base is overlapping mismatched blocks with seams and no rubble",
+   "score": 50
   }
  ],
- "whole_sha": "9601f384b0694a7d1a417335ee213f53bbf0aeedb7514955340bc6b84d0c1d9d"
+ "whole_sha": "d29ab587de1a529eccfe30b60f08dcc2f19fecc8f66f323d470c7e91bcbb35cd"
 }

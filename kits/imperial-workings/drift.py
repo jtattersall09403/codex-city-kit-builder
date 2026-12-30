@@ -121,12 +121,17 @@ def cart(seed=0, wreck=False, fill=None):
 
 
 def stone(m, c, size, seed, mat='iwstone', col=1., jag=.12, flat=False):
-    """A broken lump, no two alike: the hull of points thrown over a rounded block, so that it has large faces and small ones. A brick is only chipped."""
+    """A broken block, no two alike: its corners knocked off unevenly, its faces a little out of square, one corner gone altogether. Small ones are plainer."""
     from scipy.spatial import ConvexHull
-    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; n = 9 if max(size) < .2 else 13 if max(size) < .3 else 19; D = g.normal(size=(n, 3)); D = D/np.linalg.norm(D, axis=1)[:, None]; k = g.uniform(3., 7.); D = D/(np.abs(D)**k).sum(1)[:, None]**(1/k); V = D*s*g.uniform(1-2.2*jag, 1.05, (n, 1)); a, b, e = g.uniform(0, 6.3), g.uniform(-.5, .5)*(not flat), g.uniform(-.5, .5)*(not flat)
+    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; small = max(size) < .13; V = []; lost = int(g.integers(8)); j = min(jag, .16)
+    for i, q in enumerate(np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float)):
+        k = q*(1+g.uniform(-j, j, 3)*.8); b = g.uniform(.14, .34)*(2.0 if i == lost else 1.)
+        if small: V.append(k*(1-b*.6)); continue
+        for a in range(3): e = k.copy(); e[a] *= 1-b*g.uniform(1.1, 1.9); V.append(e*(1-.10*b))
+    V = np.array(V)*s; a, b, e = g.uniform(0, 6.3), g.uniform(-.45, .45)*(not flat), g.uniform(-.45, .45)*(not flat)
     Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]]); Ry = np.array([[math.cos(e), 0, math.sin(e)], [0, 1, 0], [-math.sin(e), 0, math.cos(e)]]); V = V @ (Rz @ Rx @ Ry).T+c; H_ = ConvexHull(V); T = V[H_.simplices]; N = H_.equations[:, :3]; back = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*N).sum(1) < 0; T[back] = T[back][:, ::-1]
-    ax = np.argmax(np.abs(N), 1); o = np.array([(1, 2), (0, 2), (0, 1)])[ax]; U = np.take_along_axis(T, np.repeat(o[:, None], 3, 1), 2)/BAY+g.uniform(0, 1, 2); q = np.round(N @ g.normal(size=3)*3)/3; m.tris(mat, T, U, (np.asarray(col, float)*np.ones(3))[None, None]*(.96+.13*q)[:, None, None]*np.ones((len(T), 3, 1)))
-    return V
+    ax = np.argmax(np.abs(N), 1); o = np.array([(1, 2), (0, 2), (0, 1)])[ax]; U = np.take_along_axis(T, np.repeat(o[:, None], 3, 1), 2)/BAY+g.uniform(0, 1, 2); near = np.zeros((len(V), 3)); np.add.at(near, H_.simplices.ravel(), np.repeat(N, 3, 0)); near /= np.maximum(np.linalg.norm(near, axis=1), 1e-9)[:, None]; idx = np.where(back[:, None], H_.simplices[:, ::-1], H_.simplices); S = N[:, None]*.72+near[idx]*.28; S /= np.linalg.norm(S, axis=-1)[..., None]          # its arrises are soft, its faces flat
+    m.tris(mat, T, U, (np.asarray(col, float)*np.ones(3))[None, None]*np.ones((len(T), 3, 1))*(.97+.07*N[:, 2])[:, None, None], S); return V
 
 
 def heap(m, at, half, n, seed, mat='iwstone', col=1., big=.34, mats=None, core=True):
@@ -152,7 +157,7 @@ def vein(seed=0, long=3.6, wide=.30, rich=1., rock=None):
     return m
 
 
-def revolve(m, P, R, sides=14, mat='iwrock', col=1., seed=0, lump=.10, flat=1.):
+def revolve(m, P, R, sides=14, mat='iwrock', col=1., seed=0, lump=.13, flat=1.):
     """A round thing of rock about a line of points P with a reach R at each, uneven as dripstone is."""
     P = np.asarray(P, float); g = np.random.default_rng([abs(int(seed)), 61]); ph = g.uniform(0, 6.3, 5); A = np.linspace(0, math.tau, sides+1); z = P[:, 2]; G = np.array([[p+[r*k*math.cos(a), r*k*math.sin(a)*flat, 0] for a in A for k in [1+lump*(math.sin(3*a+ph[0]+.5*p[2])+.7*math.sin(5*a+ph[1])+.6*math.sin(8*a+ph[2]))]] for p, r in zip(P, R)]); rr = max(.3, float(np.median(R))); U = np.stack(np.broadcast_arrays(A[None]/math.tau*max(1, round(math.tau*rr/BAY*1.5)), z[:, None]/BAY if mat != 'iwcloth' else linen(z)[:, None]), -1); m.grid(mat, G, U, np.asarray(col, float)*np.ones(3), True); return m
 
@@ -179,7 +184,7 @@ def toadstool(high=1.3, seed=0, n=3):
     m = Mesh(); g = rnd(seed, 63)
     for i in range(n):
         h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 12, 'iwcloth', (.88, .98, .86), i, .05)
-        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); G, K = G[:, ::-1], np.broadcast_to(K, G.shape)[:, ::-1]; m.grid('iwcloth', G, np.stack((G[..., 0]*.3, linen(G[..., 1])), -1), K, True); gills(m, c, R, g)
+        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([.62, .74, .90, 1.05, 1.2, 1.3, 1.35, .9])[:, None, None]*np.array([.80, 1.0, .84])*(1+.10*np.sin(A*7+i)+.08*np.sin(A*17+2*i))[None, :, None]; G, K = G[:, ::-1], np.broadcast_to(K, G.shape)[:, ::-1]; m.grid('iwcloth', G, np.stack((G[..., 0]*.3, linen(G[..., 1])), -1), K, True); gills(m, c, R, g)
     return m
 
 

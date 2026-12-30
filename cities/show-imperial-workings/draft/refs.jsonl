@@ -599,7 +599,7 @@
 {"id": "iw/db959ad8184320", "key": "ARGWrkBlocksN4Se1", "section": "hill works", "pos": [41188.0, 252.0, -3.3], "turn": 4.8832, "scale": 1.0}
 {"id": "iw/fe0d547210078f", "key": "ARGWrkBlocksN5Se2", "section": "hill works", "pos": [42238.0, -742.0, -4.3], "turn": 4.3832, "scale": 1.0}
 {"id": "iw/46c2d2d7cf67fb", "key": "ARGWrkBlocksN5Se0", "section": "hill works", "pos": [41258.0, -714.0, 1.4], "turn": 5.4832, "scale": 1.0}
-{"id": "iw/6f22cc8e7b6829", "key": "ARGWrkCraneHi6p0Re4p2Se1", "section": "hill works", "pos": [42938.0, -224.0, -1.0], "turn": 1.25, "scale": 1.0}
+{"id": "iw/6f22cc8e7b6829", "key": "ARGWrkCraneHi6p0Re4p2Se1", "section": "hill works", "pos": [42938.0, -224.0, -1.0], "turn": 0.55, "scale": 1.0}
 {"id": "iw/bdc486b1a18b9e", "key": "ARGWrkCraneHi5p4Se2", "section": "hill works", "pos": [41076.0, -280.0, -0.5], "turn": 5.0832, "scale": 1.0}
 {"id": "iw/c3afaa1063afac", "key": "ARGWrkCartFiRockSe0", "section": "hill works", "pos": [41314.0, -392.0, 2.7], "turn": 5.1832, "scale": 1.0}
 {"id": "iw/ee7c9c21a7d427", "key": "ARGWrkHillHalfCut", "section": "hill works", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
@@ -641,128 +641,127 @@
 {"id": "iw/0d8c7fa8dcee27", "key": "ARGWrkPitGreen1", "section": "hill green", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "iw/cec3578236bc78", "key": "ARGWrkPitGreen2", "section": "hill green", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
 {"id": "iw/8aa59e71853662", "key": "ARGWrkPitGreen3", "section": "hill green", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "iw/35c5db43deecf4", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [40917.1, -928.2, 247.8], "turn": 4.7124, "scale": 1.0}
-{"id": "iw/f5c111efd8265e", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [40942.3, -537.6, 236.3], "turn": 4.7124, "scale": 1.0}
-{"id": "iw/fb19c68684e1fb", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [40925.5, -147.0, 241.9], "turn": 4.7124, "scale": 1.0}
-{"id": "iw/3539f1a2e71e1d", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [40883.5, 243.6, 226.2], "turn": 4.7124, "scale": 1.0}
-{"id": "iw/1f377f946de7d3", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [40925.5, 634.2, 217.0], "turn": 4.7124, "scale": 1.0}
-{"id": "iw/a0f1ff6bf71fc4", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [41136.2, -1126.3, 240.9], "turn": 3.1416, "scale": 1.0}
-{"id": "iw/08753ba2fd99b2", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [41526.8, -1101.1, 231.1], "turn": 3.1416, "scale": 1.0}
-{"id": "iw/b79a4647f3898c", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [42308.0, -1143.1, 239.9], "turn": 3.1416, "scale": 1.0}
-{"id": "iw/ae194edc55eda8", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [42698.6, -1109.5, 222.7], "turn": 3.1416, "scale": 1.0}
-{"id": "iw/84b3cb7ff2e594", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43089.2, -1101.1, 236.0], "turn": 3.1416, "scale": 1.0}
-{"id": "iw/e02c867edae393", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [43474.2, -936.6, 245.7], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/4d140946989686", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [43507.8, -546.0, 228.4], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/cc477097e2777e", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43482.6, -155.4, 244.3], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/7ade8419167853", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [43440.6, 235.2, 218.8], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/aee8b018be52b3", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [43482.6, 625.8, 227.9], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/1cb821d2869a5e", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43524.6, 1016.4, 222.7], "turn": 1.5708, "scale": 1.0}
-{"id": "iw/51dec028d76d94", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [41141.8, 1348.2, 253.0], "turn": 0.0, "scale": 1.0}
-{"id": "iw/9ffdfef7933075", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [41532.4, 1373.4, 229.9], "turn": 0.0, "scale": 1.0}
-{"id": "iw/2b894653fb7186", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [41923.0, 1348.2, 226.4], "turn": 0.0, "scale": 1.0}
-{"id": "iw/dc4e681c203045", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [42313.6, 1331.4, 221.9], "turn": 0.0, "scale": 1.0}
-{"id": "iw/00fd1bd5de91df", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [42704.2, 1365.0, 224.1], "turn": 0.0, "scale": 1.0}
-{"id": "iw/7ccca5a5153a6e", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43094.8, 1373.4, 254.6], "turn": 0.0, "scale": 1.0}
-{"id": "iw/47b874b576d616", "key": "ARGWrkPitYard", "section": "hill ground", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
-{"id": "iw/4818ffe9e65ede", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43299.7, -1190.0, 365.0], "turn": 3.2866, "scale": 0.7259921275370101}
-{"id": "iw/2fb81a036166ee", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41880.8, 1428.0, 371.1], "turn": 0.0497, "scale": 0.5804621160812736}
-{"id": "iw/6a086869d7a2fe", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, -44.2, 385.2], "turn": 4.9193, "scale": 0.5400008369928955}
-{"id": "iw/ccf4c493981cbb", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [40859.0, -642.9, 388.9], "turn": 4.4613, "scale": 0.5980444658504792}
-{"id": "iw/8d4264b8127abb", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42356.3, -1190.0, 388.2], "turn": 3.0582, "scale": 0.6764003094710658}
-{"id": "iw/89f4b683cd0f38", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [41307.5, 1428.0, 391.3], "turn": 0.1029, "scale": 0.5496172231287844}
-{"id": "iw/f39b2960ae19e1", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [40859.0, -668.7, 390.5], "turn": 4.7967, "scale": 0.5876587485302135}
-{"id": "iw/f2a324d12eb3d0", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [43554.0, 26.4, 376.1], "turn": 1.4849, "scale": 0.5280709948946805}
-{"id": "iw/252b2a8ebce3f4", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, -358.5, 374.6], "turn": 5.0355, "scale": 0.5780439701337285}
-{"id": "iw/c70c42384a0e0e", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42661.2, -1190.0, 367.0], "turn": 2.848, "scale": 0.46814247838083595}
-{"id": "iw/801aaa71a5d541", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42663.8, 1428.0, 368.2], "turn": 5.8922, "scale": 0.49157198825440157}
-{"id": "iw/3668769b04f8fa", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [42145.4, -1190.0, 371.9], "turn": 2.9438, "scale": 0.5588608324381416}
-{"id": "iw/534d2163cdf2b9", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [41607.3, -1190.0, 377.4], "turn": 3.1823, "scale": 0.6284909027654799}
-{"id": "iw/5961a894a04ad0", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [43554.0, 626.0, 381.4], "turn": 1.7773, "scale": 0.670671668624901}
-{"id": "iw/25226e9e140944", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, 233.2, 374.1], "turn": 4.7452, "scale": 0.4971989775509401}
-{"id": "iw/4441f1b79911d3", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [41104.4, -1190.0, 384.4], "turn": 3.2437, "scale": 0.5913228886447629}
-{"id": "iw/a1d8263cc85e79", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41116.3, -1190.0, 384.5], "turn": 2.969, "scale": 0.5616267624951864}
-{"id": "iw/ad5fa855f4f078", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43071.4, -1190.0, 382.4], "turn": 3.0607, "scale": 0.6805356737792928}
-{"id": "iw/94dea324817249", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43554.0, -535.5, 373.5], "turn": 1.8501, "scale": 0.5144513026000972}
-{"id": "iw/6fe8294dd037c1", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41354.7, -1190.0, 367.8], "turn": 3.1594, "scale": 0.7885790439498055}
-{"id": "iw/48b3af2ba89417", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43554.0, -310.0, 386.8], "turn": 1.7256, "scale": 0.7237397901757479}
-{"id": "iw/4be6997e7b477b", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42412.4, 1428.0, 374.6], "turn": 0.1947, "scale": 0.6072917532714387}
-{"id": "iw/deccde2294fe05", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [40859.0, -138.2, 381.8], "turn": 4.4001, "scale": 0.5209377752064815}
-{"id": "iw/35242ffbb7696b", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [42454.7, -1190.0, 385.2], "turn": 2.783, "scale": 0.670294379359316}
-{"id": "iw/922451a6597edf", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42504.9, -1190.0, 380.7], "turn": 3.3059, "scale": 0.4846663843651644}
-{"id": "iw/33ae18928abd9b", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42060.6, 1428.0, 351.2], "turn": 5.9418, "scale": 0.5157365265528823}
-{"id": "iw/d08041d52032b4", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, 31.2, 385.6], "turn": 4.5418, "scale": 0.7963922035157391}
-{"id": "iw/f2df320e1177c8", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43554.0, -830.9, 378.2], "turn": 1.5239, "scale": 0.5851717482978854}
-{"id": "iw/0f200af4c01ca3", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [40859.0, 670.2, 364.0], "turn": 4.5409, "scale": 0.7329751250768027}
-{"id": "iw/105e75e8d04af7", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43554.0, 610.4, 380.9], "turn": 1.4215, "scale": 0.5388422834278292}
-{"id": "iw/df3e286512b491", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40600.0, -560.0, 371.0], "turn": 6.1024, "scale": 1.147}
-{"id": "iw/c10c027a59c4b7", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [40565.0, 210.0, 379.0], "turn": 5.8395, "scale": 1.3}
-{"id": "iw/6fa4fe921f2539", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40670.0, 910.0, 373.1], "turn": 3.9585, "scale": 1.157}
-{"id": "iw/d9a849c7b0edbd", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [41440.0, 1715.0, 396.7], "turn": 4.5487, "scale": 1.176}
-{"id": "iw/b10f17a62e7a4b", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [42210.0, 1785.0, 357.5], "turn": 3.0552, "scale": 1.18}
-{"id": "iw/578b5e129fdb67", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42910.0, 1750.0, 397.0], "turn": 0.1034, "scale": 1.123}
-{"id": "iw/25d7f496a11b31", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [43890.0, 840.0, 387.4], "turn": 4.0576, "scale": 1.092}
-{"id": "iw/bf9cc659802400", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [43925.0, 0.0, 378.4], "turn": 1.2293, "scale": 0.976}
-{"id": "iw/8d9d5d644b3b54", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [43855.0, -770.0, 363.4], "turn": 4.5372, "scale": 1.085}
-{"id": "iw/e12a1b9fc3e741", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [42980.0, -1540.0, 346.2], "turn": 3.5745, "scale": 1.285}
-{"id": "iw/397924918cd59e", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [41090.0, -1610.0, 343.2], "turn": 0.6042, "scale": 0.961}
-{"id": "iw/0208525327ba03", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40327.0, -4452.0, 395.7], "turn": 5.0183, "scale": 0.882}
-{"id": "iw/4ece4166718eda", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39585.0, -1169.0, 365.2], "turn": 1.8898, "scale": 1.29}
-{"id": "iw/87950072d752e9", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [41328.0, -3367.0, 387.1], "turn": 5.2763, "scale": 0.875}
-{"id": "iw/4c176eb921b600", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [37058.0, 1365.0, 371.3], "turn": 5.9388, "scale": 1.189}
-{"id": "iw/0fb378498fa585", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [42945.0, -4725.0, 387.1], "turn": 2.5795, "scale": 1.261}
-{"id": "iw/76080030652912", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [37254.0, -1715.0, 352.3], "turn": 5.1954, "scale": 0.908}
-{"id": "iw/88e14b4bfcf3cc", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [46893.0, 567.0, 354.2], "turn": 3.3455, "scale": 1.258}
-{"id": "iw/4bda0b1822d803", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [39669.0, 1932.0, 383.3], "turn": 5.8931, "scale": 0.958}
-{"id": "iw/20de05f5b15196", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [37065.0, -1085.0, 371.6], "turn": 6.1134, "scale": 1.285}
-{"id": "iw/1aef4841617ef8", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39578.0, 4340.0, 390.3], "turn": 6.17, "scale": 0.91}
-{"id": "iw/94e22b4e333256", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [37002.0, 1043.0, 382.3], "turn": 3.1762, "scale": 1.206}
-{"id": "iw/98014be4355768", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42420.0, -4655.0, 380.3], "turn": 4.6569, "scale": 1.014}
-{"id": "iw/a547423482c58c", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39312.0, 3185.0, 365.3], "turn": 4.1369, "scale": 1.306}
-{"id": "iw/764f7488d781d9", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42042.0, 4718.0, 384.1], "turn": 6.0311, "scale": 1.215}
-{"id": "iw/30ba0a838cc429", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [41762.0, 4389.0, 364.8], "turn": 4.7391, "scale": 1.055}
-{"id": "iw/5b0aa737871acb", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44744.0, 1407.0, 381.2], "turn": 2.1159, "scale": 1.121}
-{"id": "iw/66b0b557822bd2", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [40243.0, 2170.0, 356.2], "turn": 0.4399, "scale": 1.231}
-{"id": "iw/b5dd41d181c1f7", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [41811.0, 2905.0, 383.8], "turn": 3.4915, "scale": 0.934}
-{"id": "iw/ce5125e5e264b1", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45318.0, 847.0, 373.0], "turn": 1.5, "scale": 1.284}
-{"id": "iw/603b09369529bb", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [38409.0, 728.0, 403.5], "turn": 6.2739, "scale": 0.943}
-{"id": "iw/78667d20adfc38", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [43960.0, -1435.0, 390.9], "turn": 4.0327, "scale": 0.981}
-{"id": "iw/b25703d85eb623", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [39550.0, -2422.0, 387.7], "turn": 5.2768, "scale": 1.164}
-{"id": "iw/3e2856bca577eb", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [46585.0, 756.0, 375.1], "turn": 2.434, "scale": 0.903}
-{"id": "iw/f3ff27e2fb15e6", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [37478.0, 2415.0, 365.1], "turn": 2.785, "scale": 0.92}
-{"id": "iw/12700a65226eac", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [38878.0, -1372.0, 374.0], "turn": 2.2294, "scale": 1.018}
-{"id": "iw/88c1cc2e6be5fd", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44226.0, -2898.0, 362.1], "turn": 3.793, "scale": 1.014}
-{"id": "iw/6726d4a30b0ad7", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [45444.0, -3605.0, 379.0], "turn": 5.7404, "scale": 0.921}
-{"id": "iw/b7f303f90d4d9b", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39242.0, 3591.0, 372.9], "turn": 1.8716, "scale": 1.29}
-{"id": "iw/fc94e159c33f55", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [44016.0, -4767.0, 355.9], "turn": 1.9779, "scale": 1.243}
-{"id": "iw/f70d097bf56ebd", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39193.0, 770.0, 359.7], "turn": 1.2314, "scale": 0.89}
-{"id": "iw/5f90cea366028a", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [41818.0, 3549.0, 362.5], "turn": 1.4926, "scale": 1.242}
-{"id": "iw/635b93dc0ebd31", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [46004.0, 1932.0, 348.8], "turn": 5.4144, "scale": 0.983}
-{"id": "iw/99e3bdd06665a5", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45570.0, 1330.0, 382.0], "turn": 4.4825, "scale": 1.099}
-{"id": "iw/c6d4a6ed182df7", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45619.0, -49.0, 363.9], "turn": 2.361, "scale": 0.979}
-{"id": "iw/0303e4d6479491", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42896.0, 3528.0, 381.1], "turn": 4.4536, "scale": 1.21}
-{"id": "iw/dacbdec38ced2d", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38899.0, 854.0, 372.4], "turn": 2.0411, "scale": 1.125}
-{"id": "iw/2fbf00e2f05dbf", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [38878.0, -3717.0, 362.6], "turn": 0.1131, "scale": 0.987}
-{"id": "iw/95c66897a2f2fb", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [45766.0, 574.0, 384.6], "turn": 6.1024, "scale": 1.123}
-{"id": "iw/be3df0214861de", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [39144.0, -2569.0, 386.1], "turn": 1.3452, "scale": 1.24}
-{"id": "iw/681e1a517e5043", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [40446.0, -2478.0, 356.0], "turn": 4.4008, "scale": 1.219}
-{"id": "iw/dd553bc57d3046", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [46746.0, -2051.0, 371.6], "turn": 1.5592, "scale": 1.025}
-{"id": "iw/7455cb1062a72b", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [43981.0, -3654.0, 385.6], "turn": 1.9336, "scale": 1.276}
-{"id": "iw/583f4815e16fb5", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44597.0, -2926.0, 367.8], "turn": 1.3507, "scale": 1.128}
-{"id": "iw/81fe1491f42054", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [41181.0, 3997.0, 409.0], "turn": 2.7863, "scale": 0.896}
-{"id": "iw/c299564f7d00d8", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39060.0, 84.0, 375.6], "turn": 1.2233, "scale": 1.196}
-{"id": "iw/13baf7ae945738", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39886.0, -4025.0, 386.4], "turn": 0.7663, "scale": 0.917}
-{"id": "iw/5cd122bc826647", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38689.0, -1855.0, 378.0], "turn": 2.3814, "scale": 0.909}
-{"id": "iw/6e4f16d4d7dfb3", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [41279.0, -4522.0, 357.7], "turn": 5.4151, "scale": 1.264}
-{"id": "iw/658efba018d51c", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44926.0, 357.0, 359.2], "turn": 2.9552, "scale": 1.06}
-{"id": "iw/64d75f32ca5135", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44933.0, -3269.0, 383.8], "turn": 0.8519, "scale": 1.106}
-{"id": "iw/26cad4212d5a46", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [43141.0, -4431.0, 351.8], "turn": 5.8575, "scale": 0.872}
-{"id": "iw/a4538a020be989", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39207.0, -1869.0, 356.6], "turn": 0.0403, "scale": 0.887}
-{"id": "iw/09e79b69a17f29", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38311.0, -3367.0, 377.0], "turn": 3.6464, "scale": 0.923}
-{"id": "iw/6f06ac9cb86c28", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39109.0, -2919.0, 399.3], "turn": 4.469, "scale": 1.119}
-{"id": "iw/6d3872904cb41a", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [46340.0, 462.0, 388.9], "turn": 1.4559, "scale": 1.271}
-{"id": "iw/e01b0f8741ae2d", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45122.0, -2968.0, 392.5], "turn": 0.1676, "scale": 1.211}
-{"id": "iw/ab590578ef8fe7", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [38619.0, -420.0, 367.9], "turn": 4.0005, "scale": 0.941}
-{"id": "iw/9b8161709ab61c", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45255.0, -126.0, 383.2], "turn": 4.9006, "scale": 0.892}
-{"id": "iw/39dbbf7a7c7b76", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [42756.0, -3822.0, 359.9], "turn": 2.4407, "scale": 1.212}
-{"id": "iw/0a207103886f5d", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [40082.0, -861.0, 357.6], "turn": 0.7716, "scale": 1.078}
-{"id": "iw/bbd4ed17ea065e", "key": "ARGWrkHillPuddles", "section": "hill ground", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "iw/35c5db43deecf4", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [40908.7, -967.4, 244.6], "turn": 4.7124, "scale": 1.0}
+{"id": "iw/f5c111efd8265e", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [40959.1, -586.6, 236.8], "turn": 4.7124, "scale": 1.0}
+{"id": "iw/fb19c68684e1fb", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [40933.9, -205.8, 239.4], "turn": 4.7124, "scale": 1.0}
+{"id": "iw/3539f1a2e71e1d", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [40875.1, 175.0, 233.3], "turn": 4.7124, "scale": 1.0}
+{"id": "iw/1f377f946de7d3", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [40925.5, 555.8, 211.7], "turn": 4.7124, "scale": 1.0}
+{"id": "iw/a0f1ff6bf71fc4", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [41053.6, -1143.1, 239.9], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/08753ba2fd99b2", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [41434.4, -1117.9, 223.0], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/b79a4647f3898c", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [42172.2, -1126.3, 228.4], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/ae194edc55eda8", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [42553.0, -1151.5, 227.7], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/84b3cb7ff2e594", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [42933.8, -1101.1, 243.0], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/e02c867edae393", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [43314.6, -1092.7, 225.1], "turn": 3.1416, "scale": 1.0}
+{"id": "iw/4d140946989686", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [43524.6, -700.0, 228.0], "turn": 1.5708, "scale": 1.0}
+{"id": "iw/cc477097e2777e", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43482.6, -252.0, 241.9], "turn": 1.5708, "scale": 1.0}
+{"id": "iw/7ade8419167853", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [43432.2, 196.0, 223.0], "turn": 1.5708, "scale": 1.0}
+{"id": "iw/aee8b018be52b3", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [43482.6, 644.0, 229.0], "turn": 1.5708, "scale": 1.0}
+{"id": "iw/1cb821d2869a5e", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [43507.8, 1092.0, 221.2], "turn": 1.5708, "scale": 1.0}
+{"id": "iw/51dec028d76d94", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [41279.0, 1356.6, 249.7], "turn": 0.0, "scale": 1.0}
+{"id": "iw/9ffdfef7933075", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [41727.0, 1398.6, 238.2], "turn": 0.0, "scale": 1.0}
+{"id": "iw/2b894653fb7186", "key": "ARGWrkWallrootsHi2p2N2Se0Wi2p2", "section": "hill green", "pos": [42175.0, 1348.2, 208.9], "turn": 0.0, "scale": 1.0}
+{"id": "iw/dc4e681c203045", "key": "ARGWrkWallrootsHi2p2N2Se1Wi2p2", "section": "hill green", "pos": [42623.0, 1339.8, 227.8], "turn": 0.0, "scale": 1.0}
+{"id": "iw/00fd1bd5de91df", "key": "ARGWrkWallrootsHi2p2N2Se2Wi2p2", "section": "hill green", "pos": [43071.0, 1365.0, 253.5], "turn": 0.0, "scale": 1.0}
+{"id": "iw/7ccca5a5153a6e", "key": "ARGWrkPitYard", "section": "hill ground", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}
+{"id": "iw/47b874b576d616", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43299.7, -1190.0, 365.0], "turn": 3.2866, "scale": 0.7259921275370101}
+{"id": "iw/4818ffe9e65ede", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41880.8, 1428.0, 371.1], "turn": 0.0497, "scale": 0.5804621160812736}
+{"id": "iw/2fb81a036166ee", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, -44.2, 385.2], "turn": 4.9193, "scale": 0.5400008369928955}
+{"id": "iw/6a086869d7a2fe", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [40859.0, -642.9, 388.9], "turn": 4.4613, "scale": 0.5980444658504792}
+{"id": "iw/ccf4c493981cbb", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42356.3, -1190.0, 388.2], "turn": 3.0582, "scale": 0.6764003094710658}
+{"id": "iw/8d4264b8127abb", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [41307.5, 1428.0, 391.3], "turn": 0.1029, "scale": 0.5496172231287844}
+{"id": "iw/89f4b683cd0f38", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [40859.0, -668.7, 390.5], "turn": 4.7967, "scale": 0.5876587485302135}
+{"id": "iw/f39b2960ae19e1", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [43554.0, 26.4, 376.1], "turn": 1.4849, "scale": 0.5280709948946805}
+{"id": "iw/f2a324d12eb3d0", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, -358.5, 374.6], "turn": 5.0355, "scale": 0.5780439701337285}
+{"id": "iw/252b2a8ebce3f4", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42661.2, -1190.0, 367.0], "turn": 2.848, "scale": 0.46814247838083595}
+{"id": "iw/c70c42384a0e0e", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42663.8, 1428.0, 368.2], "turn": 5.8922, "scale": 0.49157198825440157}
+{"id": "iw/801aaa71a5d541", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [42145.4, -1190.0, 371.9], "turn": 2.9438, "scale": 0.5588608324381416}
+{"id": "iw/3668769b04f8fa", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [41607.3, -1190.0, 377.4], "turn": 3.1823, "scale": 0.6284909027654799}
+{"id": "iw/534d2163cdf2b9", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [43554.0, 626.0, 381.4], "turn": 1.7773, "scale": 0.670671668624901}
+{"id": "iw/5961a894a04ad0", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, 233.2, 374.1], "turn": 4.7452, "scale": 0.4971989775509401}
+{"id": "iw/25226e9e140944", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [41104.4, -1190.0, 384.4], "turn": 3.2437, "scale": 0.5913228886447629}
+{"id": "iw/4441f1b79911d3", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41116.3, -1190.0, 384.5], "turn": 2.969, "scale": 0.5616267624951864}
+{"id": "iw/a1d8263cc85e79", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43071.4, -1190.0, 382.4], "turn": 3.0607, "scale": 0.6805356737792928}
+{"id": "iw/ad5fa855f4f078", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43554.0, -535.5, 373.5], "turn": 1.8501, "scale": 0.5144513026000972}
+{"id": "iw/94dea324817249", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [41354.7, -1190.0, 367.8], "turn": 3.1594, "scale": 0.7885790439498055}
+{"id": "iw/6fe8294dd037c1", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43554.0, -310.0, 386.8], "turn": 1.7256, "scale": 0.7237397901757479}
+{"id": "iw/48b3af2ba89417", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42412.4, 1428.0, 374.6], "turn": 0.1947, "scale": 0.6072917532714387}
+{"id": "iw/4be6997e7b477b", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [40859.0, -138.2, 381.8], "turn": 4.4001, "scale": 0.5209377752064815}
+{"id": "iw/deccde2294fe05", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [42454.7, -1190.0, 385.2], "turn": 2.783, "scale": 0.670294379359316}
+{"id": "iw/35242ffbb7696b", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [42504.9, -1190.0, 380.7], "turn": 3.3059, "scale": 0.4846663843651644}
+{"id": "iw/922451a6597edf", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [42060.6, 1428.0, 351.2], "turn": 5.9418, "scale": 0.5157365265528823}
+{"id": "iw/33ae18928abd9b", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [40859.0, 31.2, 385.6], "turn": 4.5418, "scale": 0.7963922035157391}
+{"id": "iw/d08041d52032b4", "key": "ARGWrkReedsSe0", "section": "hill green", "pos": [43554.0, -830.9, 378.2], "turn": 1.5239, "scale": 0.5851717482978854}
+{"id": "iw/f2df320e1177c8", "key": "ARGWrkReedsSe1", "section": "hill green", "pos": [40859.0, 670.2, 364.0], "turn": 4.5409, "scale": 0.7329751250768027}
+{"id": "iw/0f200af4c01ca3", "key": "ARGWrkReedsSe2", "section": "hill green", "pos": [43554.0, 610.4, 380.9], "turn": 1.4215, "scale": 0.5388422834278292}
+{"id": "iw/105e75e8d04af7", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40600.0, -560.0, 371.0], "turn": 6.1024, "scale": 1.147}
+{"id": "iw/df3e286512b491", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [40565.0, 210.0, 379.0], "turn": 5.8395, "scale": 1.3}
+{"id": "iw/c10c027a59c4b7", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40670.0, 910.0, 373.1], "turn": 3.9585, "scale": 1.157}
+{"id": "iw/6fa4fe921f2539", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [41440.0, 1715.0, 396.7], "turn": 4.5487, "scale": 1.176}
+{"id": "iw/d9a849c7b0edbd", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [42210.0, 1785.0, 357.5], "turn": 3.0552, "scale": 1.18}
+{"id": "iw/b10f17a62e7a4b", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42910.0, 1750.0, 397.0], "turn": 0.1034, "scale": 1.123}
+{"id": "iw/578b5e129fdb67", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [43890.0, 840.0, 387.4], "turn": 4.0576, "scale": 1.092}
+{"id": "iw/25d7f496a11b31", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [43925.0, 0.0, 378.4], "turn": 1.2293, "scale": 0.976}
+{"id": "iw/bf9cc659802400", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [43855.0, -770.0, 363.4], "turn": 4.5372, "scale": 1.085}
+{"id": "iw/8d9d5d644b3b54", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [42980.0, -1540.0, 346.2], "turn": 3.5745, "scale": 1.285}
+{"id": "iw/e12a1b9fc3e741", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [41090.0, -1610.0, 343.2], "turn": 0.6042, "scale": 0.961}
+{"id": "iw/397924918cd59e", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [40327.0, -4452.0, 395.7], "turn": 5.0183, "scale": 0.882}
+{"id": "iw/0208525327ba03", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39585.0, -1169.0, 365.2], "turn": 1.8898, "scale": 1.29}
+{"id": "iw/4ece4166718eda", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [41328.0, -3367.0, 387.1], "turn": 5.2763, "scale": 0.875}
+{"id": "iw/87950072d752e9", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [37058.0, 1365.0, 371.3], "turn": 5.9388, "scale": 1.189}
+{"id": "iw/4c176eb921b600", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [42945.0, -4725.0, 387.1], "turn": 2.5795, "scale": 1.261}
+{"id": "iw/0fb378498fa585", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [37254.0, -1715.0, 352.3], "turn": 5.1954, "scale": 0.908}
+{"id": "iw/76080030652912", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [46893.0, 567.0, 354.2], "turn": 3.3455, "scale": 1.258}
+{"id": "iw/88e14b4bfcf3cc", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [39669.0, 1932.0, 383.3], "turn": 5.8931, "scale": 0.958}
+{"id": "iw/4bda0b1822d803", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [37065.0, -1085.0, 371.6], "turn": 6.1134, "scale": 1.285}
+{"id": "iw/20de05f5b15196", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39578.0, 4340.0, 390.3], "turn": 6.17, "scale": 0.91}
+{"id": "iw/1aef4841617ef8", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [37002.0, 1043.0, 382.3], "turn": 3.1762, "scale": 1.206}
+{"id": "iw/94e22b4e333256", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42420.0, -4655.0, 380.3], "turn": 4.6569, "scale": 1.014}
+{"id": "iw/98014be4355768", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39312.0, 3185.0, 365.3], "turn": 4.1369, "scale": 1.306}
+{"id": "iw/a547423482c58c", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42042.0, 4718.0, 384.1], "turn": 6.0311, "scale": 1.215}
+{"id": "iw/764f7488d781d9", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [41762.0, 4389.0, 364.8], "turn": 4.7391, "scale": 1.055}
+{"id": "iw/30ba0a838cc429", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44744.0, 1407.0, 381.2], "turn": 2.1159, "scale": 1.121}
+{"id": "iw/5b0aa737871acb", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [40243.0, 2170.0, 356.2], "turn": 0.4399, "scale": 1.231}
+{"id": "iw/66b0b557822bd2", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [41811.0, 2905.0, 383.8], "turn": 3.4915, "scale": 0.934}
+{"id": "iw/b5dd41d181c1f7", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45318.0, 847.0, 373.0], "turn": 1.5, "scale": 1.284}
+{"id": "iw/ce5125e5e264b1", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [38409.0, 728.0, 403.5], "turn": 6.2739, "scale": 0.943}
+{"id": "iw/603b09369529bb", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [43960.0, -1435.0, 390.9], "turn": 4.0327, "scale": 0.981}
+{"id": "iw/78667d20adfc38", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [39550.0, -2422.0, 387.7], "turn": 5.2768, "scale": 1.164}
+{"id": "iw/b25703d85eb623", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [46585.0, 756.0, 375.1], "turn": 2.434, "scale": 0.903}
+{"id": "iw/3e2856bca577eb", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [37478.0, 2415.0, 365.1], "turn": 2.785, "scale": 0.92}
+{"id": "iw/f3ff27e2fb15e6", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [38878.0, -1372.0, 374.0], "turn": 2.2294, "scale": 1.018}
+{"id": "iw/12700a65226eac", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44226.0, -2898.0, 362.1], "turn": 3.793, "scale": 1.014}
+{"id": "iw/88c1cc2e6be5fd", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [45444.0, -3605.0, 379.0], "turn": 5.7404, "scale": 0.921}
+{"id": "iw/6726d4a30b0ad7", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39242.0, 3591.0, 372.9], "turn": 1.8716, "scale": 1.29}
+{"id": "iw/b7f303f90d4d9b", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [44016.0, -4767.0, 355.9], "turn": 1.9779, "scale": 1.243}
+{"id": "iw/fc94e159c33f55", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39193.0, 770.0, 359.7], "turn": 1.2314, "scale": 0.89}
+{"id": "iw/f70d097bf56ebd", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [41818.0, 3549.0, 362.5], "turn": 1.4926, "scale": 1.242}
+{"id": "iw/5f90cea366028a", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [46004.0, 1932.0, 348.8], "turn": 5.4144, "scale": 0.983}
+{"id": "iw/635b93dc0ebd31", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45570.0, 1330.0, 382.0], "turn": 4.4825, "scale": 1.099}
+{"id": "iw/99e3bdd06665a5", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45619.0, -49.0, 363.9], "turn": 2.361, "scale": 0.979}
+{"id": "iw/c6d4a6ed182df7", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [42896.0, 3528.0, 381.1], "turn": 4.4536, "scale": 1.21}
+{"id": "iw/0303e4d6479491", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38899.0, 854.0, 372.4], "turn": 2.0411, "scale": 1.125}
+{"id": "iw/dacbdec38ced2d", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [38878.0, -3717.0, 362.6], "turn": 0.1131, "scale": 0.987}
+{"id": "iw/2fbf00e2f05dbf", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [45766.0, 574.0, 384.6], "turn": 6.1024, "scale": 1.123}
+{"id": "iw/95c66897a2f2fb", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [39144.0, -2569.0, 386.1], "turn": 1.3452, "scale": 1.24}
+{"id": "iw/be3df0214861de", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [40446.0, -2478.0, 356.0], "turn": 4.4008, "scale": 1.219}
+{"id": "iw/681e1a517e5043", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [46746.0, -2051.0, 371.6], "turn": 1.5592, "scale": 1.025}
+{"id": "iw/dd553bc57d3046", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [43981.0, -3654.0, 385.6], "turn": 1.9336, "scale": 1.276}
+{"id": "iw/7455cb1062a72b", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44597.0, -2926.0, 367.8], "turn": 1.3507, "scale": 1.128}
+{"id": "iw/583f4815e16fb5", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [41181.0, 3997.0, 409.0], "turn": 2.7863, "scale": 0.896}
+{"id": "iw/81fe1491f42054", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [39060.0, 84.0, 375.6], "turn": 1.2233, "scale": 1.196}
+{"id": "iw/c299564f7d00d8", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39886.0, -4025.0, 386.4], "turn": 0.7663, "scale": 0.917}
+{"id": "iw/13baf7ae945738", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38689.0, -1855.0, 378.0], "turn": 2.3814, "scale": 0.909}
+{"id": "iw/5cd122bc826647", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [41279.0, -4522.0, 357.7], "turn": 5.4151, "scale": 1.264}
+{"id": "iw/6e4f16d4d7dfb3", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44926.0, 357.0, 359.2], "turn": 2.9552, "scale": 1.06}
+{"id": "iw/658efba018d51c", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [44933.0, -3269.0, 383.8], "turn": 0.8519, "scale": 1.106}
+{"id": "iw/64d75f32ca5135", "key": "ARGWrkShowTreeH15p0KiCypressSe0", "section": "hill show: the game stands its own tree here", "pos": [43141.0, -4431.0, 351.8], "turn": 5.8575, "scale": 0.872}
+{"id": "iw/26cad4212d5a46", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [39207.0, -1869.0, 356.6], "turn": 0.0403, "scale": 0.887}
+{"id": "iw/a4538a020be989", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [38311.0, -3367.0, 377.0], "turn": 3.6464, "scale": 0.923}
+{"id": "iw/09e79b69a17f29", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [39109.0, -2919.0, 399.3], "turn": 4.469, "scale": 1.119}
+{"id": "iw/6f06ac9cb86c28", "key": "ARGWrkShowTreeH15p0KiCypressSe2", "section": "hill show: the game stands its own tree here", "pos": [46340.0, 462.0, 388.9], "turn": 1.4559, "scale": 1.271}
+{"id": "iw/6d3872904cb41a", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45122.0, -2968.0, 392.5], "turn": 0.1676, "scale": 1.211}
+{"id": "iw/e01b0f8741ae2d", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [38619.0, -420.0, 367.9], "turn": 4.0005, "scale": 0.941}
+{"id": "iw/ab590578ef8fe7", "key": "ARGWrkShowTreeH12p0KiBroadSe1", "section": "hill show: the game stands its own tree here", "pos": [45255.0, -126.0, 383.2], "turn": 4.9006, "scale": 0.892}
+{"id": "iw/9b8161709ab61c", "key": "ARGWrkShowTreeH12p0KiBroadSe0", "section": "hill show: the game stands its own tree here", "pos": [42756.0, -3822.0, 359.9], "turn": 2.4407, "scale": 1.212}
+{"id": "iw/39dbbf7a7c7b76", "key": "ARGWrkShowTreeH15p0KiCypressSe1", "section": "hill show: the game stands its own tree here", "pos": [40082.0, -861.0, 357.6], "turn": 0.7716, "scale": 1.078}
+{"id": "iw/0a207103886f5d", "key": "ARGWrkHillPuddles", "section": "hill ground", "pos": [42000.0, 0.0, 0.0], "turn": 0.0, "scale": 1.0}

@@ -51,7 +51,7 @@ def column(m, z0, z1, p, seed=0, wear=.3, col=1.):
         else:
             e = g.uniform(.36, .64)*q; x = -q/2+e/2
             for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w-.006, q, h-.012), arris=.042, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.84, 1.10), jag=.007)
-        m.box('iwstone', (0, 0, z-.03), (p-.055, p-.055, .036), 0, .42, skip='tb') if i else None; z += h; i += 1
+        m.box('iwstone', (0, 0, z-.03), (p-.055, p-.055, .036), 0, .55, skip='tb') if i else None; z += h; i += 1
     return m
 
 
@@ -109,7 +109,7 @@ def lip(m, h, y, deep, mat='iwbrick', col=.62, seed=0):
         L = math.dist(a, b)
         if L < 1e-4: continue
         Q = np.array([(a[0], y, a[1]), (b[0], y, b[1]), (b[0], y+deep, b[1]), (a[0], y+deep, a[1])]); U_ = [(0, 0), (L/BAY, 0), (L/BAY, deep/BAY), (0, deep/BAY)]; n = np.cross(Q[1]-Q[0], Q[2]-Q[0]); mid = (np.asarray(a)+b)/2; f = n @ [c[0]-mid[0], 0, c[1]-mid[1]] < 0; m.quad(mat, *(Q[::-1] if f else Q), U_[::-1] if f else U_, col*g.uniform(.8, 1.15))
-        if g.random() < .34: d = (c-mid)/max(np.linalg.norm(c-mid), 1e-6)*g.uniform(.0, .07); brick(m, (mid[0]+d[0], y+g.uniform(.05, max(.06, deep-.06)), mid[1]+d[1]-.035), (.22, .105, .07), g.uniform(-.3, .3), g.uniform(.75, 1.1))
+        if g.random() < .62: d = (c-mid)/max(np.linalg.norm(c-mid), 1e-6)*g.uniform(.0, .07); brick(m, (mid[0]+d[0], y+g.uniform(.05, max(.06, deep-.06)), mid[1]+d[1]-.035), (.22 if g.random() < .5 else .12, .105, .07), g.uniform(-.4, .4), g.uniform(.65, 1.1))
 
 
 def hole(seed, r, at=(0, 0), n=15, rag=.35):

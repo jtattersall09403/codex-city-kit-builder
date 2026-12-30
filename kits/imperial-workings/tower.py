@@ -117,8 +117,8 @@ def arch(m, a, w, h, ra, rb, col=.95):
             z = 0.
             for j in range(4): hh = s/4; b = .25 if j % 2 == 0 else .17; block(m, P(q*(w+b/2), r-.02*f, z), (b, .22+.02*(j % 2), hh-.006), yaw=a-math.pi/2+math.asin(q*(w+b/2)/r), seed=int(9*q+j+r), arris=.022, skip='b', col=col*g.uniform(.86, 1.08)); z += hh
         for v0, v1 in zip(T, T[1:]):
-            k = g.uniform(.72, 1.12)*col; o = .27+g.uniform(-.03, .05); y = r+f*(.09+g.uniform(0, .045)); e = .011; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
-            facing(m, 'iwdress', [R(v0, w, r+.03*f), R(v0, w+o-.02, r+.05*f), R(v1, w+o-.02, r+.05*f), R(v1, w, r+.05*f)], d*f, None, .26)          # mortar
+            k = g.uniform(.72, 1.12)*col; o = .27+g.uniform(-.03, .05); y = r+f*(.09+g.uniform(0, .045)); e = .006; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
+            facing(m, 'iwdress', [R(v0, w, r+.06*f), R(v0, w+o-.02, r+.06*f), R(v1, w+o-.02, r+.06*f), R(v1, w, r+.06*f)], d*f, None, .42)          # mortar
             facing(m, 'iwdress', [B_, C, R(v1-e, w+o, r-.05*f), R(v0+e, w+o, r-.05*f)], up, None, k*.9); facing(m, 'iwdress', [A, D, R(v1-e, w, r-.12*f), R(v0+e, w, r-.12*f)], -up, None, k*.75)
     for v0, v1 in zip(T, T[1:]): mid = (v0+v1)/2; facing(m, 'iwdress', [P(w*math.cos(v0), ra, s+w*math.sin(v0)), P(w*math.cos(v1), ra, s+w*math.sin(v1)), P(w*math.cos(v1), rb, s+w*math.sin(v1)), P(w*math.cos(v0), rb, s+w*math.sin(v0))], -(t*math.cos(mid)+np.array([0, 0, math.sin(mid)])), None, .62)
 

@@ -5,54 +5,54 @@
   "sunken-watchtower-8.jpg"
  ],
  "renders_sha": [
-  "c38749dd3420e258ce5f3e7a89f4f522b489d37821c2bda52c297da05758dcb0"
+  "0c6fcea9dcb2237bb67be30ad6e93b4e609b106757ea8e63d0b917389aa6d24f"
  ],
  "whole": {
-  "says": "Both are deep, full vaults. Study is richer in the dressed stone: every block and voussoir reads with deep joints, stepped capitals and plinths, and there is an arched iron-strapped door. Ours stone is a mottled smear with faint joints; the floor, drain and roots are close to equal.",
-  "score": 78
+  "says": "The study is richer. Ours vaults, flags and drain are well made, but the stone is a mottled skin with hair-thin joints, there is no arched plank door, roots are thin straight sticks and little breaks into the brick.",
+  "score": 76
  },
  "squares": [
   {
    "square": "A1",
    "shows": "brick barrel vault, voussoir arch ring, root mass in the lunette",
    "ours": [
-    1.6,
-    0.0,
-    4.4,
-    2.8
+    2.6,
+    0.4,
+    6.2,
+    3.6
    ],
    "render": 1,
-   "there": "Brick groined vault, a smooth stone arch band, lantern.",
-   "says": "Brick near equal; study ring has separate thick voussoirs with deep joints and a root mass in the lunette. Ours arch band reads as one mottled strip.",
-   "score": 72
+   "there": "brick vault, stone arch ring, trunk and broken brick in the lunette",
+   "says": "Brick vault as good; ring shallower with faint joints, lunette has straight needle sticks in place of a tangled root mass.",
+   "score": 74
   },
   {
    "square": "A2",
    "shows": "groined brick vault with creased ridges meeting dressed arch rings",
    "ours": [
-    2.6,
+    1.8,
     0.0,
-    6.2,
-    2.6
+    4.6,
+    3.0
    ],
    "render": 1,
-   "there": "Brick vault over a stone arch with broken brick hole and root trunk beyond.",
-   "says": "Study richer: two creased groin ridges and stepped dressed rings. Ours has flatter vault and one smooth ring.",
-   "score": 74
+   "there": "brick groined vault with creased ridges meeting arch rings, lantern",
+   "says": "Groins and brick about as rich; arch stones smoother and less deep.",
+   "score": 88
   },
   {
    "square": "A3",
    "shows": "springing of two arches over a pier: big voussoirs and brick spandrel",
    "ours": [
-    5.9,
+    5.7,
     0.0,
     8.2,
-    3.2
+    3.4
    ],
    "render": 1,
-   "there": "Stacked flat blocks over the pier, mottled stone with yellow blotches, brick at sides.",
-   "says": "Study much richer: individually shaped voussoirs of two arches springing with deep joints. Ours is a flat stack with hairline seams and slivers at edges.",
-   "score": 60
+   "there": "springing of the arches above the right pier with brick spandrel",
+   "says": "Study stones are deep separate blocks with strong joints; ours flat slabs under one blotched texture, thin see-through slivers at the edges.",
+   "score": 70
   },
   {
    "square": "A4",
@@ -64,37 +64,37 @@
     2.6
    ],
    "render": 1,
-   "there": "Stone arch band, brick vault, root poles through the roof, rope and cloth.",
-   "says": "Close in depth; study arch stones are jointed, ours is smeared and its edge thin. Root ball replaced by roots, as full.",
-   "score": 76
+   "there": "arch in shadow over an iron grille with rope and hung cloth, sticks behind",
+   "says": "Arch and grille add depth but the stone is a flat skin and there is no hanging root ball.",
+   "score": 74
   },
   {
    "square": "B1",
    "shows": "arched plank door in dressed stone surround with strap iron, roots through brick, stone string course, lamp",
    "ours": [
-    0.0,
-    2.6,
-    2.4,
-    7.1
+    7.6,
+    1.6,
+    10,
+    8.7
    ],
    "render": 1,
-   "there": "Pier with lantern, brick wall with stone string course, thin roots, post.",
-   "says": "Study richer: arched plank door with strap iron in a dressed stone surround, thick root mass. Ours has no door and its roots are thin flat strands.",
-   "score": 58
+   "there": "iron barred gate with hung cloth; no arched plank door",
+   "says": "Far poorer: study has a plank door with strap iron in a dressed surround under breaking roots; ours thin bars with no stone surround.",
+   "score": 45
   },
   {
    "square": "B2",
    "shows": "pier with capital, plinth and flaring arch springers, lamp, roots, wheel behind",
    "ours": [
-    0.0,
-    2.4,
-    3.5,
-    7.6
+    0.6,
+    2.2,
+    3.6,
+    8.0
    ],
    "render": 1,
-   "there": "Square pier with moulded capital, lantern, roots, brick wall.",
-   "says": "Study richer: flaring springer stones above the capital, crisp blocks, wheel behind. Ours arches land on the capital with no springers and the joints are faint.",
-   "score": 76
+   "there": "pier with capital, plinth and springers, lamp, roots on brick",
+   "says": "Close: form and lamp as good; joints weaker and the roots thin even sticks that barely branch or grip.",
+   "score": 84
   },
   {
    "square": "B3",
@@ -106,23 +106,23 @@
     7.6
    ],
    "render": 1,
-   "there": "Thick pier, two-slab capital, mottled blocks.",
-   "says": "Study richer: chamfered two-step capital and bold coursed blocks. Ours faces are blotched with one odd vertical split and soft joints.",
-   "score": 64
+   "there": "square pier with two-step capital",
+   "says": "Capital as deep; shaft stones are mottled slabs with little bevel, and no pale root ropes hang by it.",
+   "score": 71
   },
   {
    "square": "B4",
    "shows": "rear pier with capital, brick wall, hanging roots (goods not counted)",
    "ours": [
-    7.6,
-    2.4,
-    10.0,
-    7.2
+    3.1,
+    2.6,
+    5.0,
+    6.8
    ],
    "render": 1,
-   "there": "Brick wall broken open, many thin roots, string course, cloth, stool.",
-   "says": "Study richer: rear pier with capital; ours shows no built pier here, the roots are thin and straw-like and the brick hole has square-cut edges.",
-   "score": 68
+   "there": "rear wall with niche, stall rails, string course and pier",
+   "says": "Depth and masonry nearly as good; no hanging roots on the brick.",
+   "score": 83
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10.0
    ],
    "render": 1,
-   "there": "Flag floor, drain with stone kerb, straw, pier foot.",
-   "says": "Near equal: flags, joints and kerb as deep; study has more straw and wet wear.",
-   "score": 92
+   "there": "flags, kerbed drain, pier plinth, a few straws, billets",
+   "says": "Flags and drain as rich; straw is scattered black needles, no heaped litter.",
+   "score": 88
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Flags, kerbed drain, pier plinth, big roots in a dirt patch.",
-   "says": "Near equal; study root has moss and the plinth crisper mouldings; ours dirt patch is a flat decal-like disc.",
-   "score": 86
+   "there": "flags, kerbed drain, pier plinth, great root in an earth patch",
+   "says": "As rich but for the plinth's softer moulding and the flat earth disc with a hard edge round the root.",
+   "score": 85
   },
   {
    "square": "C3",
@@ -162,24 +162,24 @@
     9.8
    ],
    "render": 1,
-   "there": "Pier base with chamfered plinth, blotched stone.",
-   "says": "Study richer: two-step moulded plinth of separate big blocks. Ours is one smeared skin with faint joints and a zigzag texture stretch.",
-   "score": 62
+   "there": "pier plinth with chamfered mouldings",
+   "says": "Study has two crisp moulded steps of separate blocks; ours one blurred mottled mass with faint joints.",
+   "score": 68
   },
   {
    "square": "C4",
    "shows": "flag floor under goods, cart and crates (loose goods not counted)",
    "ours": [
-    7.4,
+    3.8,
+    7.6,
     6.6,
-    10.0,
-    9.2
+    10
    ],
    "render": 1,
-   "there": "Flag floor, flat dirt patch, loose bricks, barrels.",
-   "says": "Flags near equal; dirt patch has hard straight edges. Barrels and goods not counted.",
-   "score": 84
+   "there": "flag floor with earth patch and litter",
+   "says": "Flags as good; a hard-edged square earth patch sits on the flags by the kerb and straw reads as black needles.",
+   "score": 83
   }
  ],
- "whole_sha": "8dad6b1e83666b28f5e96a8d3f36af51730329198d5461107e2060e12faaabb7"
+ "whole_sha": "85136e29f28192156dd2dd11188d4b691f26a01079a056442c91a1d6c4a12422"
 }

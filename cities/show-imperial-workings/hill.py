@@ -40,7 +40,8 @@ def barracks():
 
 def street():
     d = Space('CutStreet', 'The street of front doors', 'hall', 'nobody', 'silver spoons under a hearthstone; boots that do not burn, by the last bed; what is behind the walled door'); H = 3.9; y1 = 1.88
-    d.put(cut.chamber, (0, 0, 0), bays=(6, 1), high=H, wall=.22, ways=(('n', 0), ('n', 2), ('n', 4), ('s', 1), ('s', 3), ('s', 5), ('w', 0), ('e', 0)), benches=((-8.6, 1.42, -6.0, 1.95), (3.3, -1.95, 5.2, -1.44), (-1.0, 1.44, .8, 1.95)), niches=(('n', -4.5, 1.2, .5, .7), ('n', 8.6, 1.25, .5, .7), ('s', -2.6, 1.3, .55, .75), ('s', -10.2, 1.25, .5, .7), ('s', 9.4, 1.3, .55, .75), ('s', 6.0, .0, 1.32, 2.18), ('s', -.4, .0, 1.32, 2.18), ('n', -6.9, .0, 1.32, 2.18), ('n', 3.9, .0, 1.32, 2.18)), seed=5, cell=.13, tris=27000, smoke=2.55, gutter=True)
+    d.put(cut.chamber, (0, 0, 0), bays=(6, 1), high=H, wall=.22, ways=(('n', 0), ('n', 2), ('n', 4), ('s', 1), ('s', 3), ('s', 5), ('w', 0), ('e', 0)), benches=((-8.6, 1.42, -6.0, 1.95), (3.3, -1.95, 5.2, -1.44), (-1.0, 1.44, .8, 1.95)), niches=(('n', -4.5, 1.2, .5, .7), ('n', 8.6, 1.25, .5, .7), ('s', -2.6, 1.3, .55, .75), ('s', -10.2, 1.25, .5, .7), ('s', 9.4, 1.3, .55, .75), ('s', 6.0, .0, 1.32, 2.18), ('s', -.4, .0, 1.32, 2.18), ('n', -6.9, .0, 1.32, 2.18), ('n', 3.9, .0, 1.32, 2.18)), seed=5, cell=.13, tris=27000, smoke=2.15, gutter=True)
+    [d.put(cut.chips, (x, .25*(-1)**k, .0), 1.57*k, seed=k % 3, long=2.6, deep=1.1, n=110, big=.05, mat='iwtrod', section='fallen') for k, x in enumerate((-10.6, -7.4, -4.2, -1.0, 2.2, 5.4, 8.6, 10.6))]
     cut.flints(d.pieces_(d.refs[0]['key']), 2.42, 3)
     # the doors that people brought with them
     way = lambda s, i: (-6*BAY/2+BAY/2+i*BAY, y1 if s == 'n' else -y1)
@@ -49,9 +50,9 @@ def street():
         if st in ('hung', 'open'): o = 0. if st == 'hung' else 1.75; d.put(cut.leaf, (x-.49*(1 if s == 'n' else -1), y+.02*sg, .04), a+o, seed=k, section='fronts', name='HouseDoor')
         if st == 'jammed': d.put(drift.fall, (x+.5, y+.35, 0), .4, seed=3, half=(.95, .6, .7), n=26, mats=('iwchalk', 'iwchalk', 'iwrock'), section='fallen')
     [d.put(cut.chips, (x, sg*1.84, 0.), 0. if sg > 0 else math.pi, seed=k % 3, long=2.6, n=60, section='fallen') for k, (x, sg) in enumerate(((-11.0, -1), (-8.0, 1), (-3.6, 1), (-1.2, -1), (1.9, 1), (3.6, -1), (6.6, 1), (8.2, -1), (10.9, 1), (-5.6, -1)))]; [d.put(drift.fall, (x, y, -.04), x, seed=40+k, half=(.75, .5, .35), n=20, mats=('iwchalk',), section='fallen') for k, (x, y) in enumerate(((-4.9, 1.35), (9.3, 1.25)))]
-    for k, (x, sg, st) in enumerate(((6.0, -1, 'hung'), (-.4, -1, 'hung'), (-6.9, 1, 'jammed'), (3.9, 1, 'hung'))): a = 0. if sg > 0 else math.pi; d.put(cut.front, (x, sg*(y1-.02), 0), a, seed=k+8, state=st, section='fronts'); st == 'hung' and d.put(cut.leaf, (x-.49*sg, sg*(y1+.10), .04), a, seed=k+3, section='fronts', name='HouseDoor')          # doors that nobody has got open: the rock behind them is whole
+    for k, (x, sg, st) in enumerate(((6.0, -1, 'hung'), (-.4, -1, 'hung'), (-6.9, 1, 'jammed'), (3.9, 1, 'hung'))): a = 0. if sg > 0 else math.pi; d.put(cut.front, (x, sg*(y1+.08), 0), a, seed=k+8, state=st, section='fronts'); st == 'hung' and d.put(cut.leaf, (x-.49*sg, sg*(y1+.20), .04), a, seed=k+3, section='fronts', name='HouseDoor')          # doors that nobody has got open: the rock behind them is whole
     for k, (x, sg) in enumerate(((4.6, -1), (7.7, 1), (-4.2, -1), (.9, 1))): d.put(dress.casement, (x, sg*1.84, 0), 0. if sg > 0 else math.pi, seed=k, wide=.62, high=.62, foot=1.25, lit=False, section='fronts')
-    d.put(dress.roots, (6.2, -.4, 3.9), 2.2, seed=1, drop=1.9, n=6, spread=.9, section='marsh')
+    None
     e = X(3)-.24; d.put(cut.front, (e, 0, 0), -N2, seed=7, state='walled', section='fronts'); d.put(cut.passage, (X(3)+BAY/2, 0, 0), -N2, kind='end', seed=0)
     # the two houses that still open
     d.put(cut.chamber, (0, BAY, 0), bays=(2, 1), high=2.55, ways=(('s', 0),), bunks=(('n', 1.6, 1),), niches=(('n', -.6, .95, .8, .9), ('w', .2, 1.1, .6, .7)), benches=((-3.5, 1.0, -1.6, 1.55),), hearth=('e', .1), seed=8, tris=6500, smoke=2.0, name='HouseA'); d.put(cut.chamber, (0, -BAY, 0), bays=(2, 1), high=2.5, ways=(('n', 1),), bunks=(('s', -1.8, 2),), niches=(('s', .6, 1.0, .8, .8), ('e', -.2, 1.1, .6, .7)), benches=((-3.5, .9, -1.2, 1.5),), hearth=('w', -.2), seed=9, tris=6500, smoke=1.95, name='HouseB')
@@ -62,7 +63,7 @@ def street():
         for i in range(13): a = i*math.tau/13; craft.rope(m, [(11.2-.2*k, 0, 1.7), (11.35-.3*k, 1.8*math.cos(a), 1.85+1.75*math.sin(a))], .004, F, sides=3, col=1.5)
         for r in (.25, .5, .75, .95): craft.rope(m, [(11.2-.2*k+.1*r, 1.5*r*math.cos(i*math.tau/13), 1.72+1.55*r*math.sin(i*math.tau/13)) for i in range(14)], .003, F, sides=3, col=1.5)
     for y in (-.9, -.2, .5, 1.1): dress.cloth(m, (11.05, y, 3.2), (11.15, y+.5, 3.1), 1.5+.5*abs(y), 'linen', int(y*9)+20, col=.95, ragged=.4)
-    d.own('StreetLines', m, section='mending'); d.put(dress.roots, (2.4, .3, 3.95), .5, seed=0, drop=2.2, n=6, spread=.9, section='marsh'); d.put(dress.roots, (-7.0, -.4, 3.9), 1.5, seed=1, drop=1.9, n=6, spread=.8, section='marsh')
+    d.own('StreetLines', m, section='mending'); d.put(dress.roots, (3.4, .5, 3.95), .5, seed=0, drop=1.3, n=4, spread=.5, thick=.05, section='marsh'); d.put(dress.roots, (-7.0, -.4, 3.9), 1.5, seed=1, drop=1.3, n=4, spread=.5, thick=.05, section='marsh')
     S = d.stand; O = 'nobody'
     for id, pc, x, y, t, r, w, it in (('handcart', 'handcart on its legs', 4.4, 1.5, 0., 'store', 'it carried somebody\'s whole house down here', None), ('jars', 'stack of jars', -8.6, -1.6, math.pi, 'store', 'sealed, and older than anybody living', None), ('urn', 'tall jar', 3.1, 1.5, 0., 'store', 'rain, once', None), ('basket', 'deep basket', 1.35, 1.55, 0., 'store', 'left where it was put down', None), ('basket2', 'wide basket', -11.9, 1.5, 0., 'store', 'empty', None), ('crates', 'stack of crates', -3.9, -1.58, math.pi, 'store', 'a scout\'s, and he has not come back', None), ('barrel', 'store barrel', .75, -1.45, math.pi, 'store', 'staves and dust', None), ('bench', 'short street bench', 8.2, -1.55, math.pi, 'seat', 'outside a front door, as in any street', None), ('jar2', 'wide jar', 10.4, 1.5, 0., 'store', 'its lid is still tied on', None),
                                     ('a-table', 'small table', -.5, 4.6, math.pi, 'table', 'the cloth is still on it', ['bowl', 'candle', 'bread', 'ewer']), ('a-chair', 'chair with no seat', -2.9, 4.2, 1.2, 'store', 'the seat has gone to the rats', None), ('b-table', 'small table', .55, -4.5, 0., 'table', 'laid for three', ['bowl', 'bowl', 'candle', 'cloak']), ('b-shelf', 'narrow low book shelves', 2.6, -5.35, math.pi, 'store', 'a shelf that somebody kept for a child', ['book:The Pig Children', 'candle', 'bowl']), ('b-crib', 'cradle', -1.5, -4.2, 0., 'store', 'it is empty', None)): S(id, pc, (x, y, 0.), t, r, w, items=it, **({'user': O} if r in ('table', 'seat') else {}))
@@ -72,7 +73,7 @@ def street():
     d.goods('boots', {'against': 'n', 'in': 'zone:B', 'along': .55}, ['boot#3', 'boot', 'candle'], 'a legionary\'s boots, black with smoke and not burnt', 'free', 'household', 'few', wide=.8)
     for id, at, yaw in (('w', (-7.3, -1.86, 2.3), math.pi), ('mid', (-3.2, 1.86, 2.3), 0.), ('e', (5.2, 1.86, 2.3), 0.), ('s3', (3.2, -1.86, 2.3), math.pi), ('n0', (-9.4, 1.86, 2.3), 0.), ('house-a', (1.5, BAY-1.85, 1.9), math.pi), ('house-b', (1.0, -BAY-1.53, 1.9), math.pi), ('last', (9.4, -1.86, 2.3), math.pi)): d.lamp(id, at, yaw)
     d.lamp('hung', (-.6, 0, 3.9), 0, hang='rope'); d.fire('h-a', 'hearth', (3.6, BAY+.1, .24), .7); d.fire('h-b', 'hearth', (-3.6, -BAY-.2, .24), .7)
-    d.glow((-X(3)-1.2, 0, 3.6), (.80, .90, 1.), 8., watts=210.); d.glow((-X(3)+1.0, 0, 3.0), (.80, .90, 1.), 7., watts=70.); d.glow((2.4, .2, 3.6), (.72, .86, .82), 6., watts=32.); d.glow((-7.0, -.4, 3.5), (.72, .86, .82), 5., watts=20.); d.ambient = (.10, .09, .072)
+    d.glow((-X(3)-1.2, 0, 3.6), (.80, .90, 1.), 8., watts=210.); d.glow((-X(3)+1.0, 0, 3.0), (.80, .90, 1.), 7., watts=70.); d.glow((-7.0, -.4, 3.5), (.72, .86, .82), 5., watts=20.); d.ambient = (.10, .09, .072)
     d.zone('A', (-12.3, -1.85, 0), (12.3, 1.85, H), 'the lane', 'w'); H_ = dict(held=held, owner=O); sets.lay(d, 'A', 'yard', 3, 1.7, walls='ns', **H_); d.zone('B', (-3.4, BAY-1.5, 0), (3.4, BAY+1.5, 2.5), 'the last open house', 's'); d.zone('C', (-3.4, -BAY-1.5, 0), (3.4, -BAY+1.5, 2.5), 'the third house', 'n'); sets.lay(d, 'B', 'yard', 4, .5, walls='nw', **H_); sets.lay(d, 'C', 'cell', 5, .8, walls='se', **H_); [d.free.append(dict(id=f'street-{z}{s}', at=f'zone:{z}', wall=s, why='doors, niches and benches are cut in the rock itself')) for z in 'ABC' for s in 'nesw']
     return d
 
@@ -97,7 +98,7 @@ def outside():
     d.put(vault.leaf_wood, (gx-.59, gy-.05, gz+.03), 0, w=1.18, h=2.12, head=.45, name='DoorOakLow', section='door', id='hill-yard/fort-gate'); d.door('fort-gate', (gx, gy-.12, gz), 180, 'CutBarracks', 'ARGWrkDoorOakLow')
     # the quarry: what is cut, what is half cut, and what carries it
     for k, (x, y, a, n) in enumerate(((9.6, -12.6, .9, 5), (12.6, -7.0, .2, 5), (10.6, -5.2, 1.1, 4), (5.8, -9.4, .4, 5), (-6.6, -9.6, 1.3, 4), (11.6, 7.0, .5, 5), (10.9, -8.6, .3, 5), (-11.6, 3.6, 1.4, 4), (3.4, -10.6, 1.9, 5), (-10.6, -10.2, .8, 5))): d.put(cut.blocks, (x, y, Z(x, y)-.02), a, seed=k % 3, n=n, section='works')
-    d.put(cut.crane, (13.4, -3.2, Z(13.4, -3.2)-.05), -1.25, seed=1, section='works', high=6.0, reach=4.2); d.put(cut.crane, (-13.2, -4.0, Z(-13.2, -4.0)-.05), 1.2, seed=2, high=5.4, section='works'); d.put(drift.cart, (-9.8, -5.6, Z(-9.8, -5.6)), 1.1, fill='rock', seed=0, section='works')
+    d.put(cut.crane, (13.4, -3.2, Z(13.4, -3.2)-.05), -.55, seed=1, section='works', high=6.0, reach=4.2); d.put(cut.crane, (-13.2, -4.0, Z(-13.2, -4.0)-.05), 1.2, seed=2, high=5.4, section='works'); d.put(drift.cart, (-9.8, -5.6, Z(-9.8, -5.6)), 1.1, fill='rock', seed=0, section='works')
     m = Mesh(); g = np.random.default_rng(5)                                               # blocks still fast to the bench they are being cut from, and rows of wedge holes
     for i, (x0, y0, n, ax) in enumerate(((-9., 12.4, 7, 0), (15.3, -9., 6, 1), (16.2, 6.4, 4, 1), (6.8, 12.6, 4, 0))):
         for j in range(n):
@@ -119,7 +120,7 @@ def outside():
     S = d.shell(); [d.own(f'FortGreen{i}', dress.creeper(S, p, o, w_, h, seed=i+50), section='green') for i, (p, o, w_, h) in enumerate((((-6.4, -6.2, 0), (-.7, -.7, 0), 3., 5.), ((5.4, -6.3, 0), (0, -1, 0), 2.6, 4.2), ((7.2, -3.2, .0), (1, 0, 0), 2.6, 5.), ((-7.6, 2.6, 0), (-1, 0, 0), 3., 5.4), ((2.2, -6.2, 6.4), (0, -1, 0), 3.2, -2.6), ((-5.2, -6.2, 6.4), (0, -1, 0), 2.4, -2.)))]
     for i, (p, o, w_, h) in enumerate((((-15.2, 2.0, 5.3), (1, 0, 0), 5., -3.6), ((-15.2, -9.0, 5.3), (1, 0, 0), 4., -3.0), ((4.0, -15.7, 5.3), (0, 1, 0), 5., -3.4), ((-9.0, -15.7, 5.3), (0, 1, 0), 4., -3.2))): d.own(f'HillSpill{i}', dress.creeper(S, p, o, w_, h, seed=i+30), section='green')
     # the lip of the pit: turf and fern that lean over it, and the roots the quarry cut through
-    lip = [((-15.05, y), (1, 0, 0), N2) for y in np.arange(-14.5, 12.5, .62)]+[((x, -15.55), (0, 1, 0), math.pi) for x in np.arange(-14.2, 20.5, .62)]+[((21.0, y), (-1, 0, 0), -N2) for y in np.arange(-14, 18.5, .62)]+[((x, 19.2), (0, -1, 0), 0.) for x in np.arange(-13.5, 20, .62)]
+    lip = [((-15.05, y), (1, 0, 0), N2) for y in np.arange(-14.5, 12.5, .34)]+[((x, -15.55), (0, 1, 0), math.pi) for x in np.arange(-14.2, 20.5, .34)]+[((21.0, y), (-1, 0, 0), -N2) for y in np.arange(-14, 18.5, .40)]+[((x, 19.2), (0, -1, 0), 0.) for x in np.arange(-13.5, 20, .40)]
     def edge(p, o):                                                    # where the ground goes down, walking inward from the turf
         for k in np.arange(-1.6, 1.8, .12):
             q = (p[0]+o[0]*k, p[1]+o[1]*k)
@@ -127,7 +128,7 @@ def outside():
         return (*p, Z(*p))
     L_ = [(edge(p, o), o, a) for p, o, a in lip if not (abs(p[0]-GX) < 2.6 and p[1] < 0)]
     for k in range(4): q = [v for v in L_ if v[1] == L_[0][1]] if k == 0 else [v for v in L_ if v[1] == [(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0)][k]]; q and d.own(f'PitGreen{k}', dress.ledgegreen([v[0] for v in q], [v[1] for v in q], k+3, (.35, 1.05)), section='green')
-    for k, (e, o, a) in enumerate(L_[2::9]): d.put(dress.wallroots, (e[0]+o[0]*.10, e[1]+o[1]*.10, e[2]-2.1), a, seed=k % 3, wide=2.2, high=2.2, n=2, section='green')
+    for k, (e, o, a) in enumerate(L_[2::16]): d.put(dress.wallroots, (e[0]+o[0]*.10, e[1]+o[1]*.10, e[2]-2.1), a, seed=k % 3, wide=2.2, high=2.2, n=2, section='green')
     d.own('PitYard', land.yard(lambda x, y: shape(x, y)+.03, (-14.4, -14.8), (13.8, 12.6), 5, ruts=((-9.6, -5.4, 9.5, -9.6), (10.4, 3.6, 12.2, -12), (-11, -13, -11.5, 6)), col=(.78, .70, .58), wet=.7), section='ground')
     g = np.random.default_rng(8)
     for i in range(30):                                                                     # turf and fern hanging over the lip

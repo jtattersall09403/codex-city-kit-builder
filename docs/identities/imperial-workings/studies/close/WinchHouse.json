@@ -5,11 +5,11 @@
   "burnt-gold-mine-8.jpg"
  ],
  "renders_sha": [
-  "7b534aa8bfd4d73127b98df0d68ba703c780654738e50c3c49327a28cfbc404f"
+  "169f4a71340b16cb76fd93a2252de23fe92ed87b09a30187acecf44c386ab023"
  ],
  "whole": {
-  "says": "A full timber room with the same rafters, window, stove, lantern, shelves and winch, the carpentry about as good. The study is richer in the hoist (pulley wheels), the wall racks and shelves (rail, net, hung tools) and in the made detail of the stove and winch; ours walls have long plain stretches.",
-  "score": 85
+  "says": "same hut: roof framing, plank walls, window, stove, winch, shelves; framing and floor as rich; study richer in the wall fittings, tool rails, pulley wheel and net",
+  "score": 87
  },
  "squares": [
   {
@@ -22,22 +22,22 @@
     4
    ],
    "render": 1,
-   "there": "plank wall with wall plate, tie beam and rafters",
-   "says": "equal: boards, joints and grain as rich",
-   "score": 95
+   "there": "plank wall with rails, rafters and tie beam",
+   "says": "as rich; study has slightly stronger tone variation between boards",
+   "score": 94
   },
   {
    "square": "A2",
    "shows": "rafters, roof boards, lantern rope and pulley block, stove pipe",
    "ours": [
     3,
-    1,
+    1.4,
     5.2,
-    4
+    4.6
    ],
    "render": 1,
-   "there": "rafters, roof boards, stove pipe, lantern cord and block",
-   "says": "study a little richer by the sacking hung on the wall and the knotted cord",
+   "there": "rafters, roof boards, lantern on rope and block, stove pipe",
+   "says": "as rich in framing; study pulley block chunkier with a knot, pipe duller with more age, a hung sack cloth on the wall",
    "score": 90
   },
   {
@@ -47,12 +47,12 @@
     4.8,
     1.8,
     7,
-    4
+    4.4
    ],
    "render": 1,
-   "there": "wall plate, braces, roof boards, shelf",
-   "says": "about equal; study post runs through with a jointed cleat",
-   "score": 93
+   "there": "braces, wall plate, roof boards, shelf brackets, coiled ropes",
+   "says": "framing comparable; study full-height post joint and hanging chains are a little richer",
+   "score": 90
   },
   {
    "square": "A4",
@@ -60,12 +60,12 @@
    "ours": [
     6.6,
     0,
-    8.4,
+    8.8,
     3
    ],
    "render": 1,
-   "there": "two ropes running up into a rafter, rafters and braces",
-   "says": "study richer by the iron pulley wheels. Ours ropes end in the beam with no pulley, so the hoist does not read as worked",
+   "there": "two hoist ropes running up behind a rafter, braces, boards",
+   "says": "study richer: a grooved iron pulley wheel carries the rope; ours has no wheel, the ropes just end at the beam",
    "score": 65
   },
   {
@@ -73,13 +73,13 @@
    "shows": "leaded window with sill, coiled ropes on a peg rail",
    "ours": [
     2.2,
-    3.5,
+    3.7,
     3.4,
-    5.2
+    5.3
    ],
    "render": 1,
    "there": "leaded window with frame and sill",
-   "says": "window as well made; study richer by the deeper sill and peg rail of coils beside it",
+   "says": "window as rich but blown pale by the light; study sill is deeper and the peg rail of coiled ropes sits beside it",
    "score": 88
   },
   {
@@ -87,28 +87,28 @@
    "shows": "lantern, iron stove with pipe, firewood, hanging coats",
    "ours": [
     3.8,
-    3.5,
-    5,
-    6
+    3.4,
+    5.6,
+    6.2
    ],
    "render": 1,
-   "there": "lantern, round iron stove with pipe, split logs",
-   "says": "study richer: stove door, hinges and banding, sacking, coat rail. Ours stove is a smooth striped drum and a loose slab stands across its front (loose things not counted)",
-   "score": 74
+   "there": "lantern, iron stove with pipe, firewood, chair",
+   "says": "study richer: stove with door, hinges, rim and pots, coats and a sack; ours stove is a smooth banded drum with no door visible, wall by it bare",
+   "score": 75
   },
   {
    "square": "B3",
    "shows": "tool rack with picks and shovel, shelf, hats, rope on post",
    "ours": [
-    6.4,
+    6.2,
     3.6,
     8,
-    6
+    6.2
    ],
    "render": 1,
-   "there": "tool rail with a spade, mallet and coiled ropes under a shelf",
-   "says": "study richer: two full rails with many hung tools and a jointed post. Ours rails are mostly empty (hats left out on purpose)",
-   "score": 72
+   "there": "peg rail with coiled ropes, shovel and one mallet, shelf",
+   "says": "study richer: two rails full of picks and tools, a stout post; ours rail is sparse and thin",
+   "score": 70
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     5.8
    ],
    "render": 1,
-   "there": "two thin shelves on small pegs, plank wall",
-   "says": "study richer: shelves on shaped brackets, rail, net. Ours brackets are small blocks that look detached from the shelves and there is no rail or net",
-   "score": 65
+   "there": "two bare shelves on brackets with candles and a jar",
+   "says": "study richer: fuller shelves, a draped net, a wire coil and the hoist rail; ours is mostly bare wall",
+   "score": 60
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9
    ],
    "render": 1,
-   "there": "plank floor with rug and straw lines",
-   "says": "floor nearly as rich; straw shows as thin black wires (furniture not counted)",
-   "score": 90
+   "there": "plank floor, rug, bed legs, straw strands",
+   "says": "floor judged: boards good with gaps and grain; straw reads as thin black wires lying on the floor; rug is a flat pale strip",
+   "score": 80
   },
   {
    "square": "C2",
@@ -148,33 +148,33 @@
     9.4
    ],
    "render": 1,
-   "there": "plank floor, rug edge, straw lines",
-   "says": "floor nearly as rich; straw reads as scratches or wires and the rug is a flat stiff slab (furniture not counted)",
-   "score": 86
+   "there": "plank floor, rug, table legs, straw strands",
+   "says": "boards comparable; study has warmer wear; ours straw strands read as scratches or wires",
+   "score": 82
   },
   {
    "square": "C3",
    "shows": "table of loose goods: furniture and loose things, stand-ins",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: table of loose goods, stand-ins",
+   "there": "nothing paired",
+   "says": "not counted: table of furniture and loose goods, stand-ins",
    "score": null
   },
   {
    "square": "C4",
    "shows": "rope winch drum with plank flanges and rail",
    "ours": [
-    4.8,
-    5.6,
+    4.4,
+    5.4,
     8.4,
-    9.4
+    9.6
    ],
    "render": 1,
-   "there": "rope winch drum on a trestle with end flanges and a crank",
-   "says": "rope and flanges good; study richer by a full thick-laid rope and cracked end grain. Ours drum is half bare and the crank end is separate blocks that do not join",
-   "score": 78
+   "there": "rope winch drum on an A-frame with round flanges",
+   "says": "well made and rich; study rope is thicker and fills the drum, flange more weathered",
+   "score": 90
   }
  ],
- "whole_sha": "4810b9f5caeae2c5a0e2cf52f6fb5cf22ebf001d5f14f8c069da887081479a8a"
+ "whole_sha": "bea1b177ddd5ea45bf723ec08f83f866e95da6be108d89ae3401786bdf28c044"
 }

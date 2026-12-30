@@ -26,10 +26,10 @@ def tone(foot=.5, pale=1.0, soot=(), smoke=None):
 
 
 def level(m):
-    """What lies level in cut chalk, floor or roof, goes over to the sheet that has no beds in it. Call it once the skin is made."""
+    """What is walked on in cut chalk goes over to the sheet that has no beds in it. Call it once the skin is made."""
     out = []
     for P, U, C, N in m.parts.pop('iwchalk', []):
-        n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); k = np.abs(n[:, 2]) > .72*np.maximum(np.linalg.norm(n, axis=1), 1e-12)
+        n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); k = n[:, 2] > .72*np.maximum(np.linalg.norm(n, axis=1), 1e-12)
         for q, mat in ((k, 'iwtrod'), (~k, 'iwchalk')): q.any() and out.append((mat, (P[q], U[q], C[q], N[q])))
     [m.parts.setdefault(mat, []).append(r) for mat, r in out]; return m
 
@@ -59,7 +59,7 @@ def chamber(bays=(2, 2), high=3.0, ways=(('s', 0),), bunks=(), benches=(), niche
         for x0, y0, x1, y1 in benches: v = hollow.less(v, boxd(P, (x0, y0, -.6), (x1, y1, .45), .05))
         for x0, y0, x1, y1 in tables: v = hollow.less(v, boxd(P, (x0, y0, -.6), (x1, y1, .78), .05), ); v = hollow.any_of(v, boxd(P, (x0-.02, y0-.02, .12), (x0+.12, y1+.02, .62), .04)) if x1-x0 > 9 else v
         for x, y, r in pillars: v = hollow.less(v, np.linalg.norm(P[..., :2]-[x, y], axis=-1)-(r+.35*np.clip((np.abs(P[..., 2]-high*.45)-high*.28)/(high*.3), 0, 1)**2), soft=.25)
-        if gutter: v = np.minimum(v, np.maximum(np.hypot(P[..., 1]-.12*np.sin(P[..., 0]*.7), P[..., 2]-.05)-.17, np.abs(P[..., 0])-w))
+        if gutter: v = np.minimum(v, np.maximum(np.hypot(P[..., 1]-.12*np.sin(P[..., 0]*.7), P[..., 2]-.10)-.25, np.abs(P[..., 0])-w))
         return v+.007*np.sin((P[..., 0]*.8+P[..., 1]*.8+P[..., 2]*1.3)*19.)*(P[..., 2] > .12)          # the slanting ribs a pick leaves
     hollow.skin(m, mat, space, lo, hi, cell, .075, .85, seed+3, .22, .5, tris=tris, tint=tone(pale=pale, smoke=smoke, soot=() if not hearth else ((*wallpt(hearth[0], hearth[1]), 1.75, 2.5),)), sharp=.72); level(m)
     m.solid((0, 0, -.2), (W_, D, .4)); m.solid((0, 0, high+.3), (W_, D, .5))
@@ -77,7 +77,7 @@ def chamber(bays=(2, 2), high=3.0, ways=(('s', 0),), bunks=(), benches=(), niche
     return m
 
 
-def flints(m, z=2.45, seed=0, step=.17, sheet='iwrock', slope=.05):
+def flints(m, z=2.45, seed=0, step=.17, sheet='iwdress', slope=.05):
     """The band of flints that runs through chalk: dark knobs with a pale rind, half out of the wall, in ones and in runs, at about the height z. Call it once the walls stand: it asks them where they are."""
     from embreex.rtcore_scene import EmbreeScene
     from embreex.mesh_construction import TriangleMesh
@@ -90,8 +90,8 @@ def flints(m, z=2.45, seed=0, step=.17, sheet='iwrock', slope=.05):
                 for k in range(int(g.integers(1, 4))):
                     h = z+slope*a+.05*math.sin(a*1.7)+g.normal(0, .035); o = np.zeros(3); o[ax] = a+g.uniform(-.08, .08); o[1-ax] = (lo[1-ax]+hi[1-ax])/2; o[2] = h; d = np.zeros(3); d[1-ax] = f; r = float(E.run(o[None].astype('f4'), d[None].astype('f4'), query='DISTANCE')[0])
                     if r > 30: continue
-                    p = o+d*(r+.012); s = g.uniform(.06, .17); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.45, .8), .05); n += 1
-                    if n % 3 == 0: stone(m, p-d*.004+[0, 0, s*.3], (s*.9, s*.9, s*.7), seed*311+n+7, 'iwchalk', 1.05, .2)
+                    s = g.uniform(.05, .12); q = [s*1.5, s*1.5, s]; q[1-ax] = s*1.1; p = o+d*(r+s*.30); stone(m, p, q, seed*311+n, sheet, np.array([.36, .34, .33])*g.uniform(.7, 1.5), .10); n += 1
+                    if n % 2 == 0: q = [s*1.75, s*1.75, s*1.2]; q[1-ax] = s*.55; stone(m, o+d*(r+s*.36)+[0, 0, .01], q, seed*311+n+7, 'iwtrod', 1.0, .12)          # the pale rind it sits in
     return m
 
 
@@ -126,7 +126,7 @@ def front(seed=0, state='hung', mat='iwstone'):
     """A house door in a rock-cut way: an odd frame of old timber with a sill and a light over it, its face at y = 0 toward the south. state: hung (the leaf is a piece of its own), jammed (boards of a leaf, askew), walled (stone)."""
     m = Mesh(); g = rnd(seed, 33); c = np.array([(1., .95, .9), (.72, .80, .78), (1.05, .82, .66), (.7, .66, .62), (.86, .92, .74), (1.1, 1.02, .9)][seed % 6]); w = .52
     for s in (-1, 1): craft.member(m, (s*(w+.08), .10, -.02), (s*(w+.08-.02*(seed % 3)), .10, 2.08), .17, .20, W, f'beam{seed % 2}', seed=seed+s, col=c); m.solid((s*(w+.12), .1, 1.1), (.26, .24, 2.2))
-    craft.member(m, (-w-.24, .10, 2.12), (w+.24, .10, 2.12+.02*(seed % 3-1)), .20, .18, W, 'beam0', seed=seed, col=c); block(m, (0, .05, -.04), (2*w+.3, .42, .12), arris=.03, seed=seed, skip='')
+    craft.member(m, (-w-.24, .10, 2.12), (w+.24, .10, 2.12+.02*(seed % 3-1)), .20, .18, W, 'beam0', seed=seed, col=c); block(m, (0, -.02, -.05), (2*w+.46, .62, .13), 'iwtrod', .055, .02*(seed % 3-1), .92, '', .03, seed)
     if state == 'jammed':
         for i in range(4): x = -w+.13+i*.26; craft.member(m, (x+.05, .06+.02*i, .03), (x-.04, .16-.02*i, 2.02-.12*(i % 2)), .245, .04, W, f'board{i}', seed=i+seed, col=c*.85, up=(0, 1, 0))
         m.solid((0, .1, 1.05), (2*w, .12, 2.1)); [craft.member(m, (-w, .03, z), (w, .02, z+.05), .12, .035, W, 'board2', seed=int(z*9), col=c*.8, up=(0, 1, 0)) for z in (.42, 1.62)]
@@ -170,7 +170,7 @@ def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), to
         v = hollow.any_of(a, b, c, soft=.28)
         # the bridge: a wall of rock with a hole worn and cut through it
         br = np.maximum(np.abs(X-gx)-(1.75+.22*np.clip(gz-Z, 0, 9)*.8), np.maximum(Z-gz, np.maximum(-d-L-Y, Y+d-2.2))); hole = hollow.ball(P, (gx, -d-L*.52, .6), (4., L*.36, gz-1.45)); v = hollow.any_of(v, np.maximum(br, -hole), soft=.35)
-        v = np.maximum(v, -hollow.way(P, [(gx, -d-1.6, gz), (gx, -d+3.6, gz)], .92, 2.45, .5))
+        v = np.maximum(v, -hollow.way(P, [(gx, -d-1.6, gz), (gx, -d+3.6, gz)], 1.18, 2.75, .5))
         for x, y, z, side in (): h = np.array([.17, 1.6, .52]) if side in 'ns' else np.array([1.6, .17, .52]); q = np.abs(P-[x, y, z])-h; v = np.maximum(v, -(np.linalg.norm(np.maximum(q, 0), axis=-1)+np.minimum(q.max(-1), 0)))
         rib = .034*np.sin((X*.75+Y*.75)*6.+Z*7.+1.2*np.sin(Z*.9))*np.clip(Z, 0, 1)+.15*(np.abs(((Z/1.35+.06*np.sin(X*.8)+.06*np.sin(Y*.7)) % 1)-.5) > .455); return v+rib
     lo, hi = (-w-3.2, -d-L-.1, -.9), (w+3.4, d+2.4, max(kt, tt)+.8)

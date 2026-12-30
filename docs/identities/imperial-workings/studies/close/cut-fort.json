@@ -7,12 +7,12 @@
   "cut-fort-3.jpg"
  ],
  "renders_sha": [
-  "8d0c01854481725ea53a4d329121f8a3c9de1044ebd6d80ccacf61fb7d4922cb",
-  "82bd9ff83d2cd765a61feff00bf92bb5b553d832312a7d05ae402063d68d87a3",
-  "ceef07edaa45be7afbb33ef65dfc0876247adf20c26155d9d688bcec282e15bf"
+  "95040af5d2b8ccb562779b31bb6dd923b39d2b02d5cc2965a118e8c9b1120314",
+  "84adf017f12ddc88713a0fbab251e38215431b1c1248b2ae0c81c45a8e8f5e4d",
+  "0460011fc7628faafefb7759ee9086d5071cec28a496e52a188786b7b265ee1a"
  ],
  "whole": {
-  "says": "Study richer: rounded, fluted, stained rock with full parapets, stair, and a dense working floor; ours has good rock relief but one busy grey texture, loose cube merlons, a dim bare floor and flat card plants.",
+  "says": "Study richer. Ours has as much or more rock texture on keep and turrets, but the front door is half buried in rock, the ivy is sheets of black squares, the merlons are separate boxes, the palisade and awning are flat sheets, the crane is bare beams and the pit rim is a bare straight-edged slab with little growth.",
   "score": 65
  },
  "squares": [
@@ -21,8 +21,8 @@
    "shows": "free-standing tree with hanging moss, haze, sky",
    "ours": null,
    "render": 1,
-   "there": "nothing; free-standing tree",
-   "says": "free-standing tree and sky, not counted",
+   "there": "none",
+   "says": "free-standing tree and haze, not counted",
    "score": null
   },
   {
@@ -35,30 +35,30 @@
     5
    ],
    "render": 2,
-   "there": "keep top with two framed slits, flags, reed fence, lantern, door",
-   "says": "ours has good rock and slit frames; merlons are a few separate cubes with a loose pebble, fence a flat striped panel",
-   "score": 72
+   "there": "keep face with two framed slits, flags, plank palisade, box merlons, lantern",
+   "says": "Keep face is as rich as the study's in rock. Merlons are square blocks against weathered rounded ones; palisade is a flat striped sheet against woven wattle and a braced rail; no moss or staining.",
+   "score": 80
   },
   {
    "square": "A3",
    "shows": "keep top with slits, timber canopy, wattle fence, round turret with merlons",
    "ours": [
-    5.5,
-    1.5,
-    9,
-    5
+    4.2,
+    0.8,
+    8.2,
+    4.5
    ],
-   "render": 2,
-   "there": "turret with merlons, timber canopy frame, reed fences",
-   "says": "study richer: rounded turret and woven wattle; ours has stacked loose blocks, floating stones, bare frame, flat fence panels",
-   "score": 60
+   "render": 1,
+   "there": "keep with slits, post-and-cloth awning, palisade, round turret with merlons",
+   "says": "Rock form and depth good. Awning is one flat sheet and the palisade flat; a box of masonry hangs off the turret's left side over open sky; merlons blocky and clean.",
+   "score": 78
   },
   {
    "square": "A4",
    "shows": "free-standing tree with moss; sliver of turret",
    "ours": null,
    "render": 1,
-   "there": "nothing; free-standing tree",
+   "there": "none",
    "says": "free-standing tree, not counted",
    "score": null
   },
@@ -66,114 +66,114 @@
    "square": "B1",
    "shows": "cut quarry face with hanging roots, turf rim with ferns and grass, bridge end",
    "ours": [
-    6.8,
-    3.1,
-    10,
-    5.9
+    0,
+    3.3,
+    3.2,
+    6.6
    ],
    "render": 1,
-   "there": "stepped quarry face with hanging roots, turf rim, wall top",
-   "says": "quarry benches are good; rim lip is a thin hard edge with stick-like roots and little turf or growth",
-   "score": 70
+   "there": "quarry wall, bridge parapet, leaf clumps on rim, lantern post",
+   "says": "Parapet and arch are built well. Rim is leaf cards with square patches; no hanging roots, no turf lip, far less growth. The laid look of the quarry wall is left out on purpose.",
+   "score": 55
   },
   {
    "square": "B2",
    "shows": "arched plank door in deep rock surround, lantern, natural-rock bridge arch, fluted walls",
    "ours": [
-    5,
     3,
-    8.8,
-    8.8
+    3.2,
+    6.2,
+    6.8
    ],
-   "render": 1,
-   "there": "bridge with rock arch, wall, lantern, ivy",
-   "says": "study richer: deep door surround and fluted walls; arch underside in ours is jagged black shards and the wall behind is broken into small blocks",
-   "score": 62
+   "render": 2,
+   "there": "door, lantern, bridge deck with parapets, merlons above",
+   "says": "Study far richer: a deep arched surround and fluted walls. Our door is cut off by rock over its upper left half, reads as a broken L shape; surround is shallow loose blocks; wall beside it has no vertical forms.",
+   "score": 50
   },
   {
    "square": "B3",
    "shows": "flank wall with rock stair to an arched door, slits, broken mossy parapet, blocks",
    "ours": [
-    6.4,
-    1.3,
-    9.7,
-    9.5
+    5.9,
+    3.3,
+    8.5,
+    8.3
    ],
-   "render": 3,
-   "there": "flank wall with one slit and a vine sheet",
-   "says": "study far richer: stair, arched door, row of slits, broken mossy parapet; ours has none of the stair or door, vine is a flat card strip",
-   "score": 45
+   "render": 1,
+   "there": "outside stair against flank wall, a framed slit, ivy, merlons",
+   "says": "Stair has steps and depth but climbs to no door; one slit where the study has a row and an arched door; parapet is unbroken clean boxes, no moss; ivy is flat dark squares.",
+   "score": 60
   },
   {
    "square": "B4",
    "shows": "timber crane with pulleys and slung block, stepped quarry blocks, rooted rim",
    "ours": [
-    0,
-    3.6,
-    3.6,
-    10
+    6.4,
+    3.8,
+    9.8,
+    9.8
    ],
    "render": 1,
-   "there": "crane with slung block over pit floor, cart, lantern",
-   "says": "study richer in timber joints, pulleys, wheel and stepped blocks; ours is plain beams with a repeating chequer grain",
-   "score": 60
+   "there": "timber crane with braced post and jib, rope to a drum, quarry ledges behind",
+   "says": "Study richer: pulleys, windlass, slung block. Ours is square bars with stretched grid-like texture, no pulley or load, jib end laid against the wall; no rooted rim.",
+   "score": 52
   },
   {
    "square": "C1",
    "shows": "rim of the pit: dense ferns and grass over an earth lip with hanging roots",
    "ours": [
-    5.3,
-    6,
-    9,
+    0,
+    5,
+    3.4,
     10
    ],
    "render": 1,
-   "there": "plant cards at the rim before the bridge arch",
-   "says": "study has a deep earth lip with roots and layered ferns; ours ferns are black sawtooth cards on a flat slab edge",
-   "score": 45
+   "there": "rock slab rim with a few shrubs and leaf sprays",
+   "says": "Study is deep fern, grass, earth lip and roots. Ours is a flat bare slab with a ruled straight edge and a few flat leaf cards.",
+   "score": 30
   },
   {
    "square": "C2",
    "shows": "pit floor with mud and puddles, cut block ledges, block stacks, rim turf",
    "ours": [
     2.5,
-    7.5,
-    7,
+    6.4,
+    5.2,
     10
    ],
    "render": 1,
-   "there": "tower foot, cart, two blocks, rubble, dirt floor",
-   "says": "study richer: puddles, ruts, block ledges and stacks; ours floor is one speckled dirt with few blocks",
-   "score": 45
+   "there": "two stacks of cut blocks, small table with candle, rock foot with ivy",
+   "says": "Blocks have edges and grain as good as the study's; stacks are uniform brick rows with no sledge or timbers; ivy above is square patches.",
+   "score": 80
   },
   {
    "square": "C3",
    "shows": "pit floor with puddles and rubble at the foot of the keep, cart, block ledges",
    "ours": [
-    2.6,
-    7,
-    5.4,
+    4.8,
+    7.2,
+    8.2,
     10
    ],
    "render": 1,
-   "there": "tower foot, cart, two blocks, dirt floor",
-   "says": "tower base is good; floor lacks puddles, rubble at the foot and ledges",
-   "score": 50
+   "there": "cut block ledges, rubble scatter, turret foot",
+   "says": "Blocks and rubble rich; no mud ruts or heap at the wall foot; cart absent (loose thing, not counted).",
+   "score": 82
   },
   {
    "square": "C4",
    "shows": "stepped cut blocks, crane foot, earth rim with roots and ferns",
    "ours": [
-    0.4,
-    6,
-    3.2,
+    7,
+    6.6,
+    10,
     10
    ],
    "render": 1,
-   "there": "crane foot, a few far blocks, dirt floor",
-   "says": "study richer: crisp stepped cut blocks and rooted rim; ours blocks are small, few and lost on a flat floor",
-   "score": 42
+   "there": "crane foot, lantern post, rubble, a slab stood on end, flat rim",
+   "says": "Study has squared ledges, rooted earth lip and ferns. Ours has a bare straight-edged slab for the rim, no roots or ferns, a lone slab leaning with no support.",
+   "score": 35
   }
  ],
- "whole_sha": "9d748fc45141fb30032ad1325f2d5a9f9ba06ef023c5a5635081609d868bb773"
+ "whole_sha": "a18c40eb643567ec45d57b4661e87b79611a8226964ef68e1e61b60b420b4b40"
 }
