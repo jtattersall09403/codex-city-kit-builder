@@ -226,28 +226,28 @@ def hide(n=2048):
     """Netch hide, scraped thin and sewn: amber where the light comes through, dark at the seams and in the veins. It carries its own light, as a lantern's paper does."""
     k = lambda s, *a, **q: n_(s, *a, shape=(n, n), **q)
     x, y = np.arange(n)[None]/n, np.arange(n)[:, None]/n
-    w = k(71, 2, 9, 1.4)
+    w = k(71, 6, 45, 1.06)
     v = np.abs(k(72, 3, 26, 1.1))                           # veins lie where a slow noise crosses zero
     v2 = np.abs(k(73, 8, 60, 1.0))
     vein = np.exp(-(v/.055)**2)*.8+np.exp(-(v2/.05)**2)*.35
     # Change the stagger on the seam itself. Wrap indices at the tile edge
     # so the next piece of leather starts at a stitch, even at a corner.
-    course = y*3+.12*np.sin(x*math.tau)+.02*w
+    course = y*3+.24*np.sin(x*math.tau)+.073*np.sin(x*6*math.tau)+.021*w
     patch = np.floor(course+.5) % 3
-    panel = x*2+patch*.37+.03*w
+    panel = x*2+patch*.37+.071*np.cos(4*math.tau*y)+.018*w
     sx = np.abs((panel % 1)-.5)/2
     sy = np.abs((course % 1)-.5)/3
     seam = np.maximum(np.exp(-(sx/.006)**2), np.exp(-(sy/.006)**2))
     # The heavy diagonal saddle stitches change direction at the
     # junction of two hides. Dark pin holes at either end of each loop.
     def loops(across,along):
-        spacing=(along*53+across*12+.054*w+.5)%1-.5
+        spacing=(along*49+across*16+.13*w+.5)%1-.5
         return np.exp(-(across/.017)**6-(spacing/.128)**2)+.65*np.exp(
             -((np.abs(across)-.013)/.004)**2-(spacing/.21)**2)
     st=np.maximum(loops(((panel%1)-.5)/2,y),loops(((course%1)-.5)/3,x))
     grain=k(312,27,390,.65)
     tone = (np.sin(patch*7+(np.floor(panel+.5) % 2)*3)*.5)
-    thin = np.clip(.56+.18*w+.19*tone+.068*grain-.42*vein-.66*seam-.43*st, .03, 1)
+    thin = np.clip(.59+.09*w+.18*tone+.053*grain-.32*vein-.57*seam-.41*st, .03, 1)
     C = field.mix(f4(.115, .052, .022)*np.ones((n, n, 3), "f4"), f4(.46, .26, .115), thin)
     h = .004*seam+.0025*st+.002*vein+.0012*k(74, 40, 300, .5)+.004*w
     g = f4(1., .36, .075)*(thin**1.5)[..., None]*.73

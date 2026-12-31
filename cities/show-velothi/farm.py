@@ -105,8 +105,8 @@ def fields(pad):
             y=-29.46+2.91*j
             if pad.distance(LineString([(x,y),(x,y+2.91)]))<.56:
                 continue
-            for k in range(6):
-                plant("rice",x+rng.uniform(-.042,.042),y+k*.47,rng.uniform(.54,.86))
+            for k in range(8):
+                plant("rice",x+rng.uniform(-.042,.042),y+k*.35,rng.uniform(.81,1.06))
     for side in (-1,1):
         for y in np.arange(-28.,13.,1.38):
             x=-6+side*rng.uniform(2.35,2.78)

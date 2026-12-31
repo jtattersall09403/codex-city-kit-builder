@@ -45,7 +45,7 @@ def verge(seed, count=4, pitch=.91):
             for j in range(5):
                 root=np.array([x-pitch*.49,rng.uniform(-.136,.036),height-.05])
                 _leaf(m,rng,root,rng.uniform(-1.9,1.9),rng.uniform(.21,.44),
-                      rng.uniform(.48,1.91),False)
+                      rng.uniform(.48,1.91),j%2==0)
     return _basalt(m,seed)
 
 
@@ -71,7 +71,7 @@ def hood(width=2.56,reach=1.49,seed=61):
     fold=np.sin(28*u+3*v)+.46*np.sin(59*u-6*v)
     x=u*(.91+(w-.91)*v)
     y=.041-(reach+.134)*v-.048*fold*(t>1)
-    z=2.93-.407*v-.18*np.sin(math.pi*v)*(1-u*u)
+    z=2.93-.407*v-.29*np.sin(math.pi*v)*(1-u*u)
     z+=.049*fold*np.sin(math.pi*v)**.6-.064*(1-u*u)*np.sin(3*u+v)**2
     z-=np.maximum(t-1,0)*(1.21+.44*np.cos(13*u)+rng.random(u.shape)*.63)
     p=np.stack([x,y,z],2)
@@ -80,6 +80,12 @@ def hood(width=2.56,reach=1.49,seed=61):
     m.grid(CLOTH,p,uv,tint,back=True,flip=True)
     for edge in (p[:,0],p[:,-1],p[-1]):
         tube(m,ROPE.mat,edge,.016,5,(1.21,.92,.61))
+    for j in range(1,40):
+        t=np.linspace(0,1,6)
+        fall=rng.uniform(.041,.143)
+        line=p[-1,j]+np.stack([-.042*t+.013*np.sin(6*t),
+                                .031*np.sin(4*t),-fall*t],1)
+        tube(m,ROPE.mat,line,.009-.006*t,4,(1.26,.83,.48))
     for j in (0,1,-2,-1):
         q=p[-3,j]
         tube(m,ROPE.mat,[q,q+[0,-.017,-.093],(np.sign(q[0])*w,-reach,2.38)],.014,5)
@@ -120,6 +126,38 @@ def threshold():
     return m
 
 
+def _split(m,a,b,y,rng):
+    """Two weathered halves of one flag, following the same jagged fault."""
+    from vs_stock import FLOOR
+    u=np.linspace(0.,1.,8)
+    line=np.c_[a+(b-a)*(.32+.38*u+rng.uniform(-.097,.097,8)),y+.874*(u-.5)]
+    from vs_scarp import _shale
+    for k in (1,2,4,6):
+        _shale(m,rng,np.r_[line[k],.043],rng.uniform(.028,.066))
+    for side,x in ((-1,a+.016),(1,b-.016)):
+        lip=line+[side*.012,0]
+        rim=np.vstack([[x,y-.437],lip,[x,y+.437]])
+        if side>0:
+            rim=rim[::-1]
+        centre=rim.mean(0)
+        p=np.broadcast_to(rim,(4,*rim.shape)).copy()
+        loss=rng.uniform(.01,.064,(len(rim),1))
+        p+=(centre-rim)*loss*np.array([0.,.1,.76,1.49])[:,None,None]
+        h=rng.uniform(.055,.094)
+        rise=h+(rim[:,1]-y)*rng.uniform(-.051,.049)
+        z=rise-loss.T*np.array([0.,1.26,.53,.07])[:,None]
+        z[0]=-.081
+        q=np.dstack([p,z])
+        closed=np.r_[0:len(rim),0]
+        path=q[:,closed]
+        dist=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(rim[closed],axis=0),axis=1))]
+        uv=np.stack(np.broadcast_arrays(dist/4,path[...,2]),2)
+        shade=np.ones_like(path)*np.array([.38,.57,1.24,.94])[:,None,None]
+        m.grid(FLOOR,path,uv,shade,False)
+        m.poly(FLOOR,q[-1],p[-1]/2,rng.uniform(.78,1.15))
+        m.hull(np.vstack([q[0],q[-1]]))
+
+
 def flags(seed):
     """Replacement stones laid on the worn bed, leaf shoots rooted in open joints."""
     from vs_scarp import _shale
@@ -129,9 +167,12 @@ def flags(seed):
         cuts=[-1.395,rng.uniform(-.81,-.24),rng.uniform(.24,.81),1.395]
         for j,(a,b) in enumerate(zip(cuts,cuts[1:])):
             y=(i+.5)*2.72/3
-            vs_wall._spalled(m,((a+b)/2,y,rng.uniform(-.139,-.103)),(b-a-.028,.891,.173),
-                             rng.uniform(-.012,.012),rng.uniform(-.052,.044),
-                             rng.uniform(.69,1.24),seed*11+3*i+j)
+            if (j+i+seed)%3==1:
+                _split(m,a,b,y,rng)
+            else:
+                vs_wall._spalled(m,((a+b)/2,y,rng.uniform(-.151,-.085)),(b-a-.028,.891,.173),
+                                 rng.uniform(-.012,.012),rng.uniform(-.052,.044),
+                                 rng.uniform(.69,1.24),seed*11+3*i+j)
             for k in range(5):
                 base=np.array([a,y+rng.uniform(-.42,.42),.019])
                 _shale(m,rng,base,rng.uniform(.023,.062))

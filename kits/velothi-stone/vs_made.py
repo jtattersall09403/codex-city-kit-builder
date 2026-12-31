@@ -721,10 +721,15 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
             eye = .56*ring[0,j]+.44*ring[1,j]
             tangent = unit(anchors[j]-centre)
             side = np.cross(normal,tangent)
-            loop = [eye+.018*normal+.029*(math.cos(b)*side+math.sin(b)*tangent)
+            loop = [eye+.018*normal+(.042 if wet else .029)*(math.cos(b)*side+math.sin(b)*tangent)
                     for b in np.linspace(0.,math.tau,9)]
-            tube(m,ASH,loop,.009,5,(.36,.13,.04))
-            tube(m,FIBRE_,[anchors[j],eye+.037*normal,eye-.037*normal,anchors[j]],.011,5)
+            tube(m,ASH,loop,.015 if wet else .009,5,(.36,.13,.04))
+            tube(m,FIBRE_,[anchors[j],eye+.037*normal,eye-.037*normal,anchors[j]],.018 if wet else .011,5)
+            if wet:
+                end=anchors[j]
+                path=[end,end+.031*normal+.038*side,eye+.053*normal+.022*side,
+                      eye-.048*normal+.013*side,end-.037*normal,end]
+                tube(m,FIBRE_,path,.012,5,(1.27,.87,.48))
     m.solid((0.,-.50,.35),(w+.30,.075,.075))
     m.solid((0, -.2, h/2), (w, .5, h))
     return m

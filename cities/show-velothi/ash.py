@@ -226,7 +226,7 @@ def street():
     for i,(low,high) in enumerate(((1.1,3.62),(3.94,6.85),(7.16,10.19))):
         r.put(f"LeeAsh{i}",lambda i=i,lo=low,hi=high:bank.alluvium(i+4,lo,hi))
     for i,(y,h) in enumerate(((9.75,2.06),(10.14,2.29),(10.75,2.31),(11.26,2.08))):
-        r.put(f"BreachVine{i}",lambda i=i:G.seam(.61,.47+i*.096,781+i),-4.17,y,P/2,h)
+        r.put(f"BreachWallClimber{i}",lambda i=i:G.seam(.61,.47+i*.096,781+i),-4.17,y,P/2,h)
     for y in range(3,25,3):
         r.put("BankKeystone",bank.vault_key,0,y)
     r.put("BankRoot",R.breach,-4.04,10.5,0,.58)

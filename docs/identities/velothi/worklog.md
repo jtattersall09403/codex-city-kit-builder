@@ -487,3 +487,9 @@ I set the flooded field level explicitly. The automatic water cutoff missed the 
 The previous push passed export import but the register check flagged 410 tall rice records and misidentified the sorting hurdle as live reeds. I corrected the heights, replaced the modelled seedlings and ditch clumps with plant rows and named the woven hurdle for its use. The register is clean. The standalone plant checker also flags four older wall climbers on AshWalk, hanging at 2.06 to 2.31 m. I will clarify their wall placement in the keys. I added raised welts tied down to the exact exterior stations. Crooked Causeway is 93 whole and 94.27 detail after ten views. Next address repeated patches, angular hems and weather on the stone.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 16:06 UTC
+
+The standalone plant check now reports zero faults in all 13 spaces after identifying the Ash Walk wall attachments as wall climbers. Split flags now have matching fracture edges, chips and separate collision. I added hood fringes, doubled the wet skin ties, varied the hide grain and filled the nearest beds with measured rice tufts. Eight street views inspected. Farm exterior 91 whole and 93.5 detail. Raised seams crossing painted joins and shallow roof joints remain. The measured stool, basket and rice have plain stand-ins. Keep the placements. Next take the four interiors in the same scene, starting with the barn so its roof joints can inform the outside too, then return to the street.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
