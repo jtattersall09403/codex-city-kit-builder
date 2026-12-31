@@ -2,218 +2,216 @@
  "leave": "Carry the steps straight to the walkway.",
  "study_sha": "8b774c70c3899b09033e288f2200ceee5a99a30b0a9e4f0d02a0d8ef1e0adc18",
  "renders": [
-  "from-the-sedges.jpg",
-  "the-south-approach.jpg",
+  "over-the-wet-stair.jpg",
+  "the-western-shore.jpg",
+  "through-the-columns.jpg",
   "over-the-basin.jpg",
   "the-wood-on-arches.jpg",
-  "a-carved-rake.jpg",
-  "the-inner-return.jpg",
-  "beside-the-stairs.jpg",
+  "the-leaf-stair.jpg",
+  "on-the-inner-step.jpg",
+  "the-rising-ribs.jpg",
+  "a-gift-of-silver.jpg",
   "trunk-over-water.jpg",
   "the-wet-ribs.jpg",
   "the-magic-stone.jpg",
-  "at-the-altar.jpg",
   "the-leaning-bud.jpg",
   "beneath-the-blades.jpg",
   "drowned-flutes.jpg",
-  "the-rim-path.jpg",
   "the-hooded-stair.jpg",
-  "under-the-hood.jpg",
   "under-a-rib.jpg"
  ],
  "renders_sha": [
-  "759705061656b1f4f9254d3c58f0ff84a638751bf6c50c8410b29ddfebb4cab8",
-  "8c970ffc942b15e1cc5334539a8f7f950a511237c7677e527085ddd17c375c52",
-  "0c2e6637b677c6cc9413ce49ec7ba3e2a8f55972f85739c0c132fdfc79ac457e",
-  "5507570b00d94280930e9d99fce79b3db06ad03a002f9700e4fb9577035b9f8e",
-  "eddf334ab02928d600cd3bc2e15922c54a3aeb45b35975712af5bf1f8267b04e",
-  "92afab813021bb1d1fc1c4df6f09d6d8537e1bde12ba86d50e24039429076a72",
-  "ad3bacba3fc6cb4d3af23043df9e8cf26ca2339d65a46a22aa1359120ef07bfe",
+  "aaf2a7961fc257d6de7d567d289e85bee17cb5ad8556104ee2883194ad177fea",
+  "d1176960c8bb2ed42d6485817efca32be6dd0af07091f5931be099ab3e40b58d",
+  "2505388ecaf542cb6774a9158532625b0956a4dfae75bc6fa20b27578928a39d",
+  "299c473d46fb67a5c270c51a7a269a51b6cc90c54f48c9effff4e9ded53ae405",
+  "93c145b71bb72dddccacf4d99fb20097f9f64f6bddc9366f7e45653f7c3aa66e",
+  "79a06e6aab44063cdd5b972fac693d3eadccc0f20580cf59c82091450150dd65",
+  "03fb744a34393ed85d8c2a385eb9b3c430243fecce744168fccd3ef9cf5c1349",
+  "e0bf1a599233ed0b870f854999979ac02174df0ddccb612ee3690fa40f28aa1e",
+  "237b7b2f3346797585f8eaa86f5ece1021d26397c147f7b97be3995f8192373c",
   "bfc474cd09b4375c2bb71974116c71a0cc594036d39735fc6af1ed3f59cbf7f7",
   "3197526cafa148aedc39bef1369a0befd4d20f34fb1e52006cad8d4ce86398bb",
   "8c3a2506257ad9b1c35de795ae8248100d4afb0cae251bea7fc743f9cbaf148e",
-  "40b06797ae29689c954a47fda038d0aba311e889f26757a4f72a21b8afef30d0",
   "4199b40545f85ea26a849be867c5690a55e0aa20fe4c3ff8cd1e16ad5a2b3f13",
   "cb5f754a12388d6b9cfde3206f2f689640e8ad2032d9b7a5b89ea44bced1ff1e",
   "80249ad85a371fb93f642865ab237ae0a46e187fa50a6ad80328041c562fc9c2",
-  "0ed240d667969eafcaaa4f63770ad7fcfcb2051d7a2d4b8b190a375d55e98d9e",
   "e3afb17affa070aec780a4e31f98bef4f942aa3acf3218dac2c36459721849ef",
-  "f360030e755998605e034c178ed29e20c63eceeb2402f0d6af135547fa056ca1",
   "a3bf0017e284fbf3735dd5f81e5d5315f31f1f4da0c36750b34c32172b0cef6a"
  ],
  "whole": {
-  "score": 92,
-  "says": "Strong silhouettes and depth in the pool, stair and layered rim. The arcade barely reads behind the hood from the approach. Sparse growth at the altar and exposed stair margins and less continuous relief along the parapets make these areas feel thinner."
+  "says": "The basin, leaning shafts and hood are fully modeled. From the stair the broad uncarved paving, repeated blunt capitals and scattered growth leave the rim and skyline less finely worked than the study.",
+  "score": 92
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Blue faceted cluster cradled by pointed petals.",
+   "shows": "Cluster of luminous faceted crystals cupped in curved stone petals",
    "ours": [
-    3,
-    0,
+    4.7,
+    1.7,
     7,
-    6
+    4.8
    ],
-   "render": 10,
-   "there": "Tall blue shards held by dark overlapping blades.",
-   "says": "Comparable cut edges, glints and layered sockets with extra surface grain.",
+   "render": 9,
+   "there": "Frosted spires in a reflective two-tier metal flower.",
+   "says": "Crisp seams, textured facets and fine turned lips give the cluster equal depth.",
    "score": 100
   },
   {
    "square": "A2",
-   "shows": "Fluted shaft splitting into pierced nested petals with turned tips.",
+   "shows": "Tall fluted pillar with nested petals and recessed pointed tracery at its crown",
    "ours": [
-    3.4,
-    0.5,
+    3.3,
+    0.4,
     7,
-    10
+    9.5
    ],
-   "render": 12,
-   "there": "Nested stone blades with raised keels above a collar.",
-   "says": "Strong layered depth and wear. The study has finer branching recesses where flutes meet the petals.",
-   "score": 94
+   "render": 13,
+   "there": "Tall ridged blades over a smooth neck ring.",
+   "says": "Strong overlap and mottling, but the broad faces lack the smaller cut-through branches within the bud.",
+   "score": 89
   },
   {
    "square": "A3",
-   "shows": "Trees rooted into the arcade coping with hanging fine strands.",
+   "shows": "Angled bud capital with flared curled tips and pierced ribs flowing into flutes",
    "ours": [
-    1,
+    3,
     0,
-    7,
+    7.6,
     10
    ],
-   "render": 8,
-   "there": "Paired trunks with long divided roots dropping across the ribs.",
-   "says": "Convincing root depth, though the crowns and root fans repeat and lack the thick interwoven bed at the coping.",
-   "score": 91
+   "render": 14,
+   "there": "Flared outer leaves with a second row of narrow spikes.",
+   "says": "The inner leaves cast deep shadows. The short angular bends and abrupt ring leave the transition to the shaft comparatively plain.",
+   "score": 90
   },
   {
    "square": "A4",
-   "shows": "High pointed spans, branching ribs and root-veiled piers.",
+   "shows": "Pointed arcade with layered masonry, branching ribs, draped roots and vines",
    "ours": [
-    2.8,
-    2.7,
-    9.8,
-    9.9
+    0,
+    1,
+    7.6,
+    9.8
    ],
-   "render": 4,
-   "there": "Deep block soffits and tapering ribs with strands hanging from the crown.",
-   "says": "Comparable depth and richer block joints offset lighter growth.",
+   "render": 11,
+   "there": "Deep arch rings, block soffit, long raised ribs, descending roots and vines.",
+   "says": "Equally rich masonry and root depth, with slightly thinner planting along the crest.",
    "score": 98
   },
   {
    "square": "B1",
-   "shows": "Curving courses meeting the stepped, carved crystal plinth.",
+   "shows": "Curved path of jointed carved blocks with loose leafy growth over its edges",
    "ours": [
-    2,
     3.6,
-    6.5,
-    9.8
+    6,
+    7.6,
+    7.6
    ],
-   "render": 11,
-   "there": "Wet segmented paving and tiered plinth with nested carved arches and a glyph band.",
-   "says": "Rich relief and material variation, though less planting at the joints.",
-   "score": 96
+   "render": 3,
+   "there": "Rectangular paving slabs with stained joints and hanging fern clumps.",
+   "says": "The stones have good wear but little of the fine surface relief, irregular edge breaks or low growth spreading across joints.",
+   "score": 86
   },
   {
    "square": "B2",
-   "shows": "Long incised shaft with green shoots winding out of the water.",
+   "shows": "Pillar foot with carved blades, cracks and wet growth around its flutes",
    "ours": [
-    2.5,
-    1,
-    7.7,
-    8.8
+    2.8,
+    2,
+    7.3,
+    9
    ],
-   "render": 14,
-   "there": "Pointed raised flutes interleaved with wet roots and leaves.",
-   "says": "Comparable depth, green staining and irregular growth around the foot.",
+   "render": 15,
+   "there": "Pointed stone scales, trailing roots and fern shoots between stained flutes.",
+   "says": "Full layered base and deep shadows equal the study, with a slightly shorter reach of staining up the shaft.",
    "score": 97
   },
   {
    "square": "B3",
-   "shows": "Sheared pillar with jagged crown and leafy waterline.",
+   "shows": "Snapped fluted shaft with uneven splinters and a leafy waterline",
    "ours": [
-    1.8,
-    3.9,
-    3.1,
-    6.5
+    3.4,
+    2.4,
+    4.6,
+    4.7
    ],
-   "render": 15,
-   "there": "Craggy fractured top above a mossy, leaf-clad base.",
-   "says": "The broken planes, veining and projecting leaves carry comparable detail.",
-   "score": 96
+   "render": 6,
+   "there": "Jagged break through deep flutes with damp streaks and shoots.",
+   "says": "The varied heights and rough fracture faces give as much detail as the smaller splinters.",
+   "score": 98
   },
   {
    "square": "B4",
-   "shows": "Pointed canopy with leaf relief over slender arched openings and stair.",
+   "shows": "Vaulted entry hood with overlapping ribs, slender openwork supports and shaded steps",
    "ours": [
-    3.3,
-    0.7,
-    6.4,
-    5.7
+    1.7,
+    0,
+    8.3,
+    9.8
    ],
-   "render": 15,
-   "there": "Vault with rolled edges, fluted columns, recessed side arch and hanging vines.",
-   "says": "Rich capitals and doorway offset simpler roofing and a broad bare flank.",
-   "score": 95
+   "render": 16,
+   "there": "Fluted columns under a dark vault, carved capitals, inscription and pointed gate with creepers.",
+   "says": "Deeply worked supports and metalwork match the richness of the ribbed openings.",
+   "score": 99
   },
   {
    "square": "C1",
-   "shows": "Inner stair parapet with inset arches, stained coping and flowers.",
+   "shows": "Stair parapet with branching relief and a worn cap beside flowers",
    "ours": [
-    1.1,
-    0,
-    6.9,
-    8.5
+    2.2,
+    0.1,
+    8.3,
+    9.5
    ],
-   "render": 6,
-   "there": "Veined coping and wall with rib fragments visible between treads.",
-   "says": "Study has a full band of inset relief. Here most ribs disappear into the steps and the exposed face is largely plain.",
-   "score": 77
+   "render": 7,
+   "there": "Raised angular stone branches and hanging leaves beside wet treads.",
+   "says": "Convincing wear and depth, though blunt rib ends interrupt the slender branching pattern.",
+   "score": 93
   },
   {
    "square": "C2",
-   "shows": "Lapped scales under the coping with vines spilling over stained masonry.",
+   "shows": "Broad worn stair treads with uneven joints, mineral patches and weeds",
    "ours": [
-    0.6,
-    6,
-    4,
-    7.8
+    2.6,
+    4.4,
+    7,
+    9.3
    ],
-   "render": 3,
-   "there": "Two overlapping ranks of projecting scales under jointed paving with trailing ferns.",
-   "says": "Comparable relief, weathering and spill of vegetation.",
+   "render": 6,
+   "there": "Steps with softened noses, displaced seams, dark patches and wet sheen.",
+   "says": "The edges and variation in stone wear carry similar detail, with less growth at the joints.",
    "score": 97
   },
   {
    "square": "C3",
-   "shows": "Broad worn steps with branching cracks and patched joints.",
+   "shows": "Scalloped courses below a carved coping with dark algae at the waterline",
    "ours": [
-    1.4,
-    4,
-    6.2,
-    8.5
+    1.5,
+    5.9,
+    5.7,
+    7.9
    ],
-   "render": 7,
-   "there": "Rounded chipped nosings, dark joints and wet patches across block treads.",
-   "says": "Comparable wear and stronger edge depth.",
-   "score": 99
+   "render": 4,
+   "there": "Two tiers of rounded overlapping disks beneath slab paving and hanging ferns.",
+   "says": "Real shadow between courses, but plain disk faces and broad paving lack the fine incised veins and branching stonework.",
+   "score": 88
   },
   {
    "square": "C4",
-   "shows": "Raking cap above raised branching lancets with recessed panels.",
+   "shows": "Parapet with layered pointed blind arches and dappling beneath an uneven coping",
    "ours": [
-    0.7,
-    0.5,
-    7,
-    10
+    0,
+    0,
+    9.5,
+    9.7
    ],
-   "render": 5,
-   "there": "Thick angular forked ribs staggered below a rounded cap, vines crossing the joints.",
-   "says": "Study has continuous finer branching. Isolated blunt tips stop short of the coping and leave conspicuous gaps.",
-   "score": 85
+   "render": 8,
+   "there": "Heavy angular relief over a veined wall with fern sprigs under the cap.",
+   "says": "The main limbs stand out well but merge into chunky joints, losing fine returns and slender recessed outlines.",
+   "score": 91
   }
  ],
- "whole_sha": "df0e21fcf20e652a428cf51d240c8ff6e5b8b1e4d703be075574dbdf5e930988"
+ "whole_sha": "fc1499bd7d83cf1db5e3a8ac3cdcf1aeebf1c956bf5b2dcb770a7c49ef148ef2"
 }
