@@ -242,7 +242,19 @@ def _split_cap(m,g,h,seed):
             # Only one fluted shoulder survives on the low half of the block.
             Z-=z*(.123*(s>0)+.056*np.cos(8*x+3*Y)+.072*(1-u)**4)
             X+=.059*z*np.sin(7*Y)
-        p=np.stack([X,Y,Z],3)+g.uniform(-.006,.006,(*z.shape,3))
+        # Three dipping fracture planes intersect at the crest. Keep
+        # horizontal shelves where a broad tool mark survives the split.
+        chips=bays.rng(f"fracture {seed} {s}")
+        a=chips.uniform(-.31,.35,3)
+        b=chips.uniform(-.36,.32,3)
+        datum=h-.033-.064*s
+        limit=np.minimum.reduce([datum+.035*k+a[k]*X+b[k]*Y for k in range(3)])
+        limit=np.maximum(limit,h*.52)
+        spall=np.maximum(0,Z-limit)
+        Z-=spall
+        X-=s*spall*.49
+        Y*=1.-spall*.65
+        p=np.stack([X,Y,Z],3)+g.uniform(-.004,.004,(*z.shape,3))
         # A fault leaves the open seam and forks towards the top and side.
         # Sink the edge into the cheek so a dark cut has its own broken lip.
         side = 0 if s<0 else -1
@@ -250,6 +262,7 @@ def _split_cap(m,g,h,seed):
         fork = [(9,4),(10,5),(10,6),(11,7),(12,7),(13,8)]
         moss=np.clip(.62-2.95*u+.19*np.sin(8*z+3*y)+.29*wear+.64*(1-z)**4,0,1)
         shade=(.56+.44*z+.36*flute/.055-.34*wear-.19*(1-u)**12)
+        shade*=1.-.35*np.clip(spall*11,0,1)
         tone=shade[...,None]*[1.16,1.06,.87]*(1-moss[...,None]*[.63,.51,.83])
         _rift(p[:,side],tone[:,side],(0,s,0),crack,.042)
         _rift(p[:,side],tone[:,side],(0,s,0),fork,.025)
@@ -259,7 +272,9 @@ def _split_cap(m,g,h,seed):
             q=p.take(index,axis)
             inside=axis==2 and index==0
             c=tone.take(index,axis)*(.41 if inside else 1.)
-            m.grid(WHITE,q,q[...,uv]/4,c,smooth=axis==1,back=back^(s<0))
+            if axis==1 and index==side:
+                c*=1-np.clip(.18+.24*np.cos(29*q[...,0:1]+17*q[...,2:3])-.65*q[...,2:3],0,.41)*[.83,.54,.97]
+            m.grid(FLOOD if axis==0 or inside else WHITE,q,q[...,uv]/4,c,smooth=False,back=back^(s<0))
         # A broken double string and the remains of the arcade carved
         # between the lips. Follow the profile on both faces of the block.
         for j,sign in ((0,-1),(-1,1)):
@@ -487,7 +502,11 @@ def scale_fragment(seed=0):
     cut=np.exp(-gap**2*.91)*t**1.6
     if seed%2:
         h-=t**2*(.15+.29*u+.071*np.cos(7*u))
-    h-=t**14*(g.uniform(.004,.063,x.shape)+.116*cut)
+    # A long fresh cleavage crossed by two chips, with the rolled
+    # arris intact at one end. Keep the fracture coherent between samples.
+    spall=np.interp(u,[-1,-.74,-.58,-.32,-.23,-.19,.12,.28,.4,.53,.69,.8,1],
+                    [.041,.029,.053,.064,.131,.086,.067,.113,.049,.028,.021,.077,.055])
+    h-=t**7*(spall+g.uniform(.001,.012,x.shape)+.106*cut)
     face=np.stack([x,y-.105*cut,h],2)
     back=face.copy()
     back[:,:,1]=depth-.212+.04*u*u+.067*cut-.056*np.exp(-((abs(u)-.63)/.106)**2)
@@ -516,8 +535,9 @@ def scale_fragment(seed=0):
         _seam_moss(m,g,p[:7,24:],(0,1 if s else -1,0))
         bloom.bead(m,p[np.arange(6,16),split[6:]],.002,WHITE,(0,1,0),.43,np.linspace(.13,1.32,10),4)
     crown=np.linspace(face[-1],back[-1],7)
-    crown[1:-1,:,2]+=g.uniform(-.036,.016,(5,len(u)))
-    m.grid(WHITE,crown,(crown[...,:2]+.46*crown[...,2:])/4,tone[-1:,:,:].repeat(7,0),False,back=True)
+    crown[1:-1,:,2]+=g.uniform(-.009,.006,(5,len(u)))
+    crown[1:-1,:,2]-=np.minimum.outer([.025,.046,.043,.023,.005],spall)*.7
+    m.grid(FLOOD,crown,(crown[...,:2]+.46*crown[...,2:])/4,tone[-1:,:,:].repeat(7,0)*.73,False,back=True)
     _seam_moss(m,g,crown[:,15:22],(0,0,1))
     for j in (0,-1):
         p=np.stack([face[:,j],back[:,j]])
@@ -781,4 +801,20 @@ def jamb_creepers(seed=33):
                     continue
                 roots._ivy(m,g,p[j],np.array([0.,1.,0.]),g.uniform(.076,.22),min(z[j],g.uniform(.23,.64)))
             roots._wash(bays.m_cover(m),g,p[-1],np.array([1.,0.,0.]),np.array([0.,-1.,0.]),.32,.25)
+    return m
+
+
+def grit(seed):
+    """Fine shell and marble splinters in the lee of the fallen block."""
+    from processional_ay import _chips
+    m=Mesh()
+    g=bays.rng(f"dust {seed}")
+    for i in range(8):
+        angle=g.uniform(0,math.tau)
+        centre=roots.direction(angle)*g.uniform(.38,.74)
+        for j in range(24):
+            p=centre+g.normal(0,.12,3)*[1.,1.,0.]
+            p[2]=.001
+            r=g.uniform(.004,.026) if j else g.uniform(.039,.075)
+            _chips(m,g,p,(r,r*g.uniform(.27,.84),r*g.uniform(.16,.65)),g.uniform(.43,1.02),n=4)
     return m

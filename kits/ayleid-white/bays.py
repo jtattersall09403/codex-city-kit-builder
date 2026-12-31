@@ -201,14 +201,14 @@ def pier_up(arc="half", h=UP):
     return m
 
 
-def wall(kind="plain", seed=0):
+def wall(kind="plain", seed=0, *, segments=9):
     """One bay of wall: plain, arch (blind), niche, grate, broken, door, wide. door and wide are open and finished on both faces."""
     m, g = Mesh(), rng(f"{kind}{seed}")
     f = face()
     s = B/2
     if kind in ("door", "wide"):
         w, t = (1.62, 2.95) if kind == "door" else (2.42, 3.55)
-        o = bone(w, t, s=s)
+        o = bone(w, t, n=segments, s=s)
         for y, back in ((0., False), (-T, True)):
             q = f if not back else Face((-B/2, y, 0), (B/2, y, 0), (-B/2, y, H), (B/2, y, H))
             parts.panel(m, q, WHITE, [o], tint=tone)

@@ -197,6 +197,8 @@ def inside():
     h.wall((1, 10), "w", "niche"), h.wall((3, 10), "e", "niche"), h.wall((2, 11), "n", "arch"), h.wall((9, 6), "n", "niche"), h.wall((10, 5), "e", "arch"), h.wall((0, 7), "n", "broken"), h.wall((4, 3), "s", "plain")
     for c, s in (((2, 1), "e"), ((-2, 3), "s"), ((-2, 7), "n"), ((6, 3), "s"), ((6, 7), "n"), ((1, 11), "n"), ((3, 11), "n"), ((3, 9), "s"), ((8, 6), "n"), ((10, 4), "s"), ((0, 3), "s"), ((4, 7), "n")):
         h.lamp(c, s)
+    h.put("AyWelkWall",W.lamp_wall,7.5,24.,2.10,math.pi/2)
+    h.light((6.82,24.,2.41),(.39,.78,1.),92.,3.71,"lamp above the silver count",id="count")
     h.finish()
     h.add(S, AX)
     for i in range(10):
@@ -229,6 +231,10 @@ def inside():
     h.light((6, 15, 3.2), (.73,.89,1.), 285, 8., "the day thrown up by the wet floor")
     for x in (3.55,8.45):
         h.light((x,11.78,2.36),(1.,.94,.78),66,3.85,"day reflected from the near lip of the wet inlay")
+    h.PIECES["AyWorkshopReveal"]=C.lined_arch()
+    for i,(key,x,y,z,t) in enumerate(h.refs):
+        if key=="AyWallDoor" and x==6 and y in (22.5,25.5):
+            h.refs[i]=("AyWorkshopReveal",x,y,z,t)
     h.put("AyCuspJamb", well.jamb, 6.,22.5,0.,math.pi)
     h.put("AyCuspJamb", well.jamb, 6.,25.5,0.,math.pi)
     h.put("AyDarkLintel", well.jamb_creepers,6.,22.44,0.,math.pi)
@@ -273,6 +279,7 @@ def inside():
                         tried="The held pedestal has no pin holes or ankle bands.")
     for q in (-1,1):
         x=6+q*2.34
+        h.put(f"AyShellGrit{int(q>0)}",lambda:well.grit(int(q>0)),x,10.21-.57*(q>0),0.,q*.46+math.pi)
         h.put(f"AySpall{int(q>0)}",lambda:well.scale_fragment(int(q>0)),x,10.21-.57*(q>0),0.,q*.46+math.pi)
         h.put(f"AyShiver{int(q>0)}",lambda:well.shiver(int(q>0)),x-.48*q,10.07-.57*(q>0),0.,q*.96)
     h.put("AyBrokenShaft",carve.stump,.05,21.)
@@ -306,6 +313,10 @@ def inside():
         h.thing(label, key, make, x, y, z, angle, role=role, top=top, size=size, why=why, tried=tried)
         return label
 
+    catch=place("plinth",6.97,24.19,"The keeper counted the silver here before allowing it into the workshop.",math.pi/2)
+    h.goods(catch,[sets.CHISEL,sets.GARNET],"A cutter and a rough eye set aside for the next figure.","tools","few")
+    h.put("AyShellGrit1",lambda:well.grit(1),5.03,24.14,0.,.6)
+    h.put("AyShiver1",lambda:well.shiver(1),5.03,24.14,0.,.6)
     for x in (-3.14, 15.14):
         for y,t in ((8.15,0),(21.83,math.pi)):
             place("seat",x,y,"The master's visitors sat facing down the row.",t)
@@ -405,6 +416,7 @@ CLOSE = dict(outside={
     "loose-collar": ((6.81,10.99,.7),(8.08,10.69,.126),41),
     "crushed-marble": ((5.69,11.09,1.19),(3.85,10.13,.32),31),
     "spalled-edge": ((6.33,11.81,1.17),(8.04,9.62,.34),33),
+    "over-the-threshold": ((5.93,21.92,1.56),(6.06,31.39,1.29),24),
     "the-workshop-arch": ((5.28,17.91,1.54),(5.52,22.5,2.03),19),
     "petal-capital": ((4.05,11.57,3.94),(.69,10.57,5.22),28),
     "in-the-niche": ((-5.48,13.73,1.7),(-7.48,12.,1.64),29),

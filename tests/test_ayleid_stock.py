@@ -635,3 +635,16 @@ def test_wet_court_runoff_and_branches(kit):
             r=np.linalg.norm(xyz[...,:2],axis=-1)
             assert r.min()>1.64 and r.max()<3.57
             assert .0018 < xyz[...,2].min() < xyz[...,2].max() < .0022
+
+
+def test_workshop_carving_and_grit(kit):
+    import court_ay
+    import well_ay
+    import bays
+    inner=court_ay.lined_arch()
+    assert inner.count<4932
+    base=bays.wall('door')
+    assert len(inner.boxes)==len(base.boxes)==3
+    for k in range(2):
+        part=well_ay.grit(k)
+        assert part.count<4000 and part.bounds()[1][2]<.12

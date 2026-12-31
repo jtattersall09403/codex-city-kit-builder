@@ -75,7 +75,8 @@ def _silver(m, center, profile, n=12, band=None):
     tone = c[:,None,None]*np.broadcast_to([1.,.64,.53],p.shape)
     # The flat of the burnisher catches a narrow line on both sides.
     # Leave a dark edge immediately beside it in the turned metal.
-    face=.5+.5*np.cos(4*t+.46)
+    phase=.46+.63*center[0]+.25*center[2]
+    face=.5+.5*np.cos(4*t+phase)
     # A wide polished face, a narrow facet and a strip left dark in the channel.
     cut=np.interp(t/math.tau,np.arange(13)/12,
                   [.26,.46,1.,.19,.92,.61,.24,.52,.99,.17,.96,.56,.26])
@@ -94,7 +95,7 @@ def _silver(m, center, profile, n=12, band=None):
                 else:
                     m.grid(QUARTZ,p[:,sl]+center,uv[:,sl],tone[:,sl],smooth=False)
         else:
-            m.grid(QUARTZ,p+center,uv,tone,smooth=False)
+            m.grid(QUARTZ,p+center,uv,tone,smooth=True)
         return
     # Abrasion brightens the two rolls but leaves the inset strap dark.
     for part in (slice(None,band+1),slice(band+1,None)):
@@ -120,7 +121,7 @@ def _chain(m, start, end):
     start, end = np.asarray(start), np.asarray(end)
     axis = unit(end-start)
     side = unit(np.cross(axis,[0,0,1]))
-    a = np.linspace(0,math.tau,9)
+    a = np.linspace(0,math.tau,7)
     step = np.linalg.norm(end-start)/12
     for i,c in enumerate(np.linspace(start,end,13)):
         q = side if i%2 else np.cross(axis,side)
@@ -150,7 +151,11 @@ def mount(height=.72, reach=1.72, state="standing"):
         for z in (reach*.52,reach-.24):
             _silver(pins,(x,-.06,z),[(.022,-.046,.38),(.048,-.027,.74),(.052,-.02,1),
                     (.048,.018,.39),(.047,.021,.89),(.05,.026,.98),(.022,.036,.97)],band=2)
-        _cuff(pins,(x,.029,.14),.071,14)
+        _cuff(pins,(x,.029,.14),.071,20)
+        # Two rolled knuckles and the darker pivot on the outer cheek.
+        post=(x+math.copysign(.087,x),.029,.14)
+        _silver(pins,post,[(.012,-.039,.56),(.019,-.034,.84),(.018,-.004,.58),
+                         (.014,0,.29),(.019,.004,.85),(.018,.034,.67),(.012,.039,1.)],8)
         # The eye for the ankle pin is riveted through the rolled front lip.
         _silver(pins,(x,.113,.14),[(.009,-.049,.33),(.017,-.04,.97),
                  (.012,-.032,.73),(.012,.032,.78),(.018,.041,1.),(.011,.047,.91),(0,.048,.51)],8)
@@ -502,3 +507,35 @@ def sprig(index):
     for i in range(2):
         m.add(tracery(),yaw=(2*index+i)*math.pi/4)
     return _bed_lotus(m)
+
+
+def lined_arch():
+    """A smooth bone arch with the marks of the silver workshop in its reveal."""
+    m=bays.wall('door',segments=24)
+    p=bays.bone(1.62,2.95,n=24)
+    p=np.vstack((p[1:],p[0]))
+    length=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+    normal=unit(np.gradient(p,axis=0)[:,::-1]*[-1,1])
+    # The curved inner arris is burnished by the loads passing through.
+    section=np.array([(.07,-.009,.44),(.066,.022,.73),(.043,.036,.95),
+                      (.029,.034,.88),(.022,.012,.54),(-.006,.008,.43),
+                      (-.026,.022,.82),(-.047,.026,.98),(-.053,.008,.64),
+                      (-.066,.004,.33),(-.078,.017,.59),(-.093,.017,.78),
+                      (-.107,.004,.38),(-.123,.002,.32),(-.136,.009,.66)])
+    for far in (False,True):
+        y,d,shade=section.T
+        if far:
+            y=-bays.T-y
+        xz=p[None]+d[:,None,None]*normal
+        P=np.stack([xz[...,0],np.broadcast_to(y[:,None],xz.shape[:2]),xz[...,1]],2)
+        hue=(.48+.52*np.clip(P[...,2],0,1))*shade[:,None]
+        run=np.r_[0,np.cumsum(np.hypot(np.diff(y),np.diff(d)))]
+        # Moving along the arch at the right foot goes up. Reversing
+        # depth at the far end also reverses the winding.
+        m.grid(WHITE,P,np.stack(np.meshgrid(length/4,run/4),2),hue,back=not far)
+    for i in range(0,len(length)-1,2):
+        pairs=p[i:i+3]+normal[i:i+3]*.005
+        P=np.stack([np.column_stack((pairs[:,0],np.full(3,v),pairs[:,1])) for v in (-.136,-.364)])
+        uv=np.stack(np.meshgrid(length[i:i+3]/4,bays.band("knots")),2)
+        m.grid(TRIM,P,uv,.70,back=True)
+    return m
