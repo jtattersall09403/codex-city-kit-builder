@@ -43,6 +43,10 @@ def _canopy(m, r, h, wall, n, inside, R):
             shade*=smoke*wear*(.86+.14*math.sin(5*i+.17)**2)
         else:
             # A patch near a spar receives less transmitted light.
+            # Each hide has its own grain direction. Reverse the cut
+            # at alternate ribs and vary the length of the cured patch.
+            uv[...,0]*=(-1)**i*(.94+.22*math.cos(i+r))
+            uv[...,1]*=.97+.28*math.sin(3*i+r)
             stain=.88+.12*np.sin(15*u+i)*np.cos(9*t[:,None]+i)
             shade=shade[...,None]*stain[...,None]*[.94,.63,.38]
         m.grid(HIDE, bay[start:], uv[start:], shade[start:], back=inside)

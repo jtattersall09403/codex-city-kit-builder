@@ -191,6 +191,8 @@ def scenes():
             V += [dict(name=n, room=r.name, eye=r3(v[0]), look=r3(v[1]), lens=v[2]) for n, v in r.views.items()]
         i = s.info
         out.append(dict(id=s.id, title=i["title"], peoples=i["peoples"], review=i["review"], line=i["line"], centre=r3(c), radius=i["radius"], rooms=[r.name for r in mine], start=r3((i["start"][0]+c[0], i["start"][1]+c[1], i["start"][2]))+[i["start"][3]], hour=s.hour, props="dun", names={r.name: r.title for r in mine}, views=V, stands_for=i["stands_for"], covers=i["covers"]))
+        if "water" in i:
+            out[-1]["water"]=i["water"]
     return dict(kit="velothi", scenes=out)
 
 

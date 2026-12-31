@@ -2,28 +2,32 @@
  "leave": "Close the barn so that the family can lock it.",
  "study_sha": "46cee705af1bbce0aa1a28402abae3bd25c475ede75227728fcd8bbc399b97ec",
  "renders": [
-  "yard147netch-farm-1.jpg",
-  "yard147netch-farm-2.jpg",
-  "yard147netch-farm-3.jpg",
-  "yard147netch-farm-4.jpg",
-  "yard147netch-farm-5.jpg",
-  "yard147netch-farm-6.jpg",
-  "yard147netch-farm-7.jpg",
-  "yard147netch-farm-8.jpg"
+  "yard150netch-farm-1.jpg",
+  "yard150netch-farm-2.jpg",
+  "yard150netch-farm-3.jpg",
+  "yard150netch-farm-4.jpg",
+  "yard150netch-farm-5.jpg",
+  "yard150netch-farm-6.jpg",
+  "yard150netch-farm-7.jpg",
+  "yard150netch-farm-8.jpg",
+  "back150netch-farm-1.jpg",
+  "back150netch-farm-2.jpg"
  ],
  "renders_sha": [
-  "d8864d5a657169a5a3eaf02c5b139ed9dd197b94a9c23720dd10888d764bf28e",
-  "ae439cdf06ef6467d698f6c35362201523dc25cf04e13ee63e690fb961217d25",
-  "7ec41f9202255b468e6cf7ff33f94fca8f72c32eb6d17ebe5304c5f401c54dd0",
-  "83c86320b8dee362211a64b338f9e53dd5f54de2f2862d7a72addd8322820307",
-  "8dc1b40f67a539e81b5cdefae40b79b0f229c980b2ff5e6b4542d083ebd90996",
-  "d1131b93449289acf598da00a0bdfb7f05c63fbdd0dd611ebede1b40ad3c6286",
-  "9487e2bfd06b936fe5639f4d1ed26b48b429c86173a5d95ac9e80cb818276a86",
-  "0f8cca8e921cb3a708e3a5ab37c489b38ee1da23936af3ad83de094bc9fed91c"
+  "4e536275f2066fc5c36c49107a6c823a01591f215440bcac5bc1600fdc3579f0",
+  "b0094fe8e2c2d693c07a25c6da43610495845694a4e5592d20782c00c1dfc559",
+  "8fb0114dcf8833e0cfa74439988a96a657d9e225523ebba7a3c7b6ed44c458a4",
+  "193adc7a81ca852573690a79af581c0278e9d5afecc0e758b1ec2e8378f92741",
+  "2190be77c3c831753ab18cf69592609214929bf70c06b86d1359d6199bd6ad8c",
+  "b2cb4dcdda242f0231b182546ed36ea86b432d35ebd1259ee4b1f204faa00a71",
+  "c78d16ddbd9aff9f2dcef8db0836f0d180028cdc361a5a75952fb88c17f79760",
+  "5d8684c8265d04f963509b54cbbcba3ac579089322b127de54c687309c73a479",
+  "b8f98e4b5b578052b1481c1a9715084f547948e7dcfed857b6cf5d1b6401e319",
+  "7c16650800285a63d743821c050d3fce1cd364e9461fa683482d581f106717f6"
  ],
  "whole": {
-  "score": 86,
-  "says": "The study shows cultivated rows between houses and a clear secondary route to the barn. Here the beds read as undivided grass, the same dark hide stains repeat and paving edges lack fine wear. The drying yard is well stocked."
+  "score": 84,
+  "says": "The study gives the road a cultivated field on either side. In ours the grass between buildings reads as open ground, the same stains recur on all three roofs and the barn presents a blind wall to the yard."
  },
  "squares": [
   {
@@ -36,9 +40,9 @@
     9.8
    ],
    "render": 4,
-   "there": "Stained hide with meandering horizontal seams and wrapped ribs.",
-   "says": "More elaborate bindings here, but stitches look printed in identical short strokes and the same dark blotch repeats across panels.",
-   "score": 88
+   "there": "Bound poles over spotted skin with close rows of dark stitches.",
+   "says": "The study has individually angled raised loops and changes of hide thickness at seams. Ours has a soft printed line and the same stain across several panels.",
+   "score": 82
   },
   {
    "square": "A2",
@@ -46,27 +50,27 @@
    "ours": [
     3.8,
     1.3,
-    6.4,
-    5.7
+    6.6,
+    7.1
    ],
    "render": 3,
-   "there": "Open bent metal flue with banded neck, spots of verdigris and thick lip.",
-   "says": "The study has a smoother rim, ours has equally worked metal and a deeper assembly at the foot.",
-   "score": 96
+   "there": "Hammered bent metal flue with oxidation, bands and heavy raised foot.",
+   "says": "The mottling and rib sockets give the collar at least as much surface and depth as the study.",
+   "score": 98
   },
   {
    "square": "A3",
    "shows": "Far roof crest with bent open pipe and stepped mounting collar.",
    "ours": [
-    2,
-    1,
-    8,
-    6
+    0.3,
+    0.4,
+    3.4,
+    3
    ],
-   "render": 3,
-   "there": "Ringed vent hub connecting radial lashed ribs.",
-   "says": "Our layered collar and visible rib connections give at least as much depth and detail.",
-   "score": 100
+   "render": 5,
+   "there": "Open banded pipe above a crown of lashed spars.",
+   "says": "The bound ribs converging beneath the flared mouth match the study in detail.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -78,9 +82,9 @@
     9
    ],
    "render": 8,
-   "there": "Stepped roof, buttresses, courses of irregular stone, patterned arch, locking grille and caged lamp.",
-   "says": "Carved surround and metalwork balance the finer roof joints in the study. Closed barn as intended.",
-   "score": 96
+   "there": "Barn with projecting cornice, corner piers, caged lamp and carved door.",
+   "says": "The study has deeper broken slab ends and inset side windows. Ours has long straight eaves and a blank flank. The locked door is intentional.",
+   "score": 89
   },
   {
    "square": "B1",
@@ -92,9 +96,9 @@
     9.6
    ],
    "render": 2,
-   "there": "Corded uprights, fan trim over stone, caged lamp and recessed door with ring pull.",
-   "says": "Fine worked bands and hardware carry comparable intricacy. The study has greater wear and growth on the base.",
-   "score": 95
+   "there": "Rope bindings, scalloped stone edging, recessed studded door and caged lamp.",
+   "says": "The engraved arch and raised web of fittings match the richness of the study entrance.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -106,23 +110,23 @@
     9.9
    ],
    "render": 2,
-   "there": "Tied canopy with short folded ends on braced posts above stepped approach.",
-   "says": "The study has more natural hanging cloth and a more lived-in landing with pottery. Our braces and ropes are detailed.",
-   "score": 92
+   "there": "Braced posts, tucked canopy edge, narrow steps and bare landing.",
+   "says": "The study has finer dangling ties, more persuasive cloth sag and a fuller landing. The folds here break into angular tabs.",
+   "score": 90
   },
   {
    "square": "B3",
    "shows": "Ribbed hide house with layered entry, steps, lit contents and stone base in courses of rice.",
    "ours": [
-    5.1,
-    3.5,
-    8.4,
-    6.9
+    4.8,
+    3.1,
+    8.2,
+    7.1
    ],
    "render": 1,
-   "there": "Bound ribs and sewn panels over dark continuous masonry with side porch and grass.",
-   "says": "Study has much greater differentiation between panels, a more articulated footing and distinct planted ranks around it.",
-   "score": 84
+   "there": "Ribbed house on stepped blocks with sparse grass and a few leaves along its foot.",
+   "says": "The study carries dense planted rows right up to the building. The bare strip here and repeating dark spots on the roof leave much less variation across the house and bed.",
+   "score": 78
   },
   {
    "square": "B4",
@@ -134,9 +138,9 @@
     8.3
    ],
    "render": 5,
-   "there": "Two stretched skins, guy lines, wooden hooped vats and storage vessels.",
-   "says": "Study shows more skin thickness, tension folds and material variation. Vats here have thin even rims and uniformly streaked grain.",
-   "score": 85
+   "there": "Two stretched hides with radiating creases beside a hooped tub.",
+   "says": "The tub has convincing fittings. The skins converge to central points like fans and have sharp sawtooth margins. The study has weight hanging from each tie, curled edges and varied worn surfaces.",
+   "score": 83
   },
   {
    "square": "C1",
@@ -148,9 +152,9 @@
     9.1
    ],
    "render": 6,
-   "there": "Low bevelled kerb among broad leaves and a mass of fine stalks.",
-   "says": "The study gives stones pitted edges and distinguishes the crop clumps. The bed here reads as grass against smooth bevels.",
-   "score": 82
+   "there": "Angular kerb with broad leaves intersecting the joints and straight blades beyond.",
+   "says": "The study separates the planted clumps and shows wear at the boundary. Here leaves cut through blocks in flat wedges and the edge has little local wear.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -162,9 +166,9 @@
     10
    ],
    "render": 6,
-   "there": "Staggered thick flags with deep open joints and sprouting leaves.",
-   "says": "Good changes in level, but dark lines printed across slab faces conflict with actual joints. Study has finer chips and lichen.",
-   "score": 86
+   "there": "Offset slabs with deep open joints and bright leaf tips.",
+   "says": "The study has more chips around individual edges and patches of growth following cracks. Our slab faces carry even grain to the edges.",
+   "score": 91
   },
   {
    "square": "C3",
@@ -176,9 +180,9 @@
     6.4
    ],
    "render": 6,
-   "there": "Raised kerb against staggered slabs with leaf tips in cracks.",
-   "says": "Study has better rounded wear and small growth along block joints. Here leaves intersect the stone and grass lacks distinct planted rows.",
-   "score": 83
+   "there": "Separated kerbstones above a narrow gutter alongside flags.",
+   "says": "The study has softened irregular edges and encrusted lower corners. Ours have sharp planar breaks and little buildup at the foot.",
+   "score": 90
   },
   {
    "square": "C4",
@@ -190,10 +194,10 @@
     9.3
    ],
    "render": 7,
-   "there": "Lidded hamper with bound rim beside three-legged stool.",
-   "says": "Study shows wicker strands standing proud, varied gaps and braced legs. Here the weave reads as a grid across a smooth body.",
-   "score": 87
+   "there": "Tapered woven hamper with fitted lid and slim three-legged stool.",
+   "says": "The study has deeper overlapping strands, a raised handle and worn seat with leg bracing. The weave here sits flat and the stool legs are thin and bare.",
+   "score": 84
   }
  ],
- "whole_sha": "a1d18851c0ce0df57fa153f235b51f90afbd5b581177ebdc05c52241383cc84f"
+ "whole_sha": "1effef180771c9d5486a03c788f2db7d875073c6a95d176759650f683dbe2949"
 }

@@ -8,6 +8,21 @@ import vs_wall
 from vs_overgrowth import _leaf
 
 
+def _basalt(m,seed):
+    # Old causeway blocks have one weathered face each. Keep the
+    # mineral line along the wet edge instead of crossing the lid.
+    from vs_stock import BRINE,FLOOR
+    rng=np.random.default_rng(seed)
+    for p,uv,c,n in m.parts.pop(FLOOR):
+        x,y,z=p.transpose(2,0,1)
+        top=np.abs(n[...,2])>.61
+        u=np.where(top,x*.61,2.44*uv[...,0])+rng.random()
+        v=np.where(top,.67+.61*(y-y.mean()),.56+.61*z)
+        tone=np.clip(.72+z*4.,.47,1.23)+.087*np.cos(27*x-13*y)
+        m.tris(BRINE,p,np.stack([u,v],2),c*tone[...,None]*[.87,.92,1.14],n)
+    return m
+
+
 def verge(seed, count=4, pitch=.91):
     """Short run of independently settled kerbstones. Water lies at local -Y."""
     m=Mesh()
@@ -15,16 +30,23 @@ def verge(seed, count=4, pitch=.91):
     for i in range(count):
         x=(i+.5)*pitch
         width=rng.uniform(.27,.346)
-        height=rng.uniform(.066,.171)
+        height=rng.uniform(.132,.218)
         vs_wall._spalled(m,(x,0,height-.53),(pitch-.034,width,.53),
                          rng.uniform(-.029,.029),rng.uniform(-.14,.14),
                          rng.uniform(.65,1.13),seed*7+i)
-        if rng.random()<.56:
+        # Salt moss creeps over the kerb only at the open joint.
+        from vs_scarp import _moss
+        if rng.random()<.71:
+            _moss(m,rng,np.array([x-.39,-width*.48,height-.046]),
+                  np.array([0.,-1.,0.]),.43,.29)
+            _moss(m,rng,np.array([x+.36,width*.49,height-.027]),
+                  np.array([0.,1.,0.]),.38,.183)
+        if rng.random()<.76:
             for j in range(5):
-                root=np.array([x-pitch*.49,rng.uniform(-.136,.036),.016])
-                _leaf(m,rng,root,rng.uniform(-1.9,1.9),rng.uniform(.13,.28),
+                root=np.array([x-pitch*.49,rng.uniform(-.136,.036),height-.05])
+                _leaf(m,rng,root,rng.uniform(-1.9,1.9),rng.uniform(.21,.44),
                       rng.uniform(.48,1.91),False)
-    return m
+    return _basalt(m,seed)
 
 
 def taro(seed):
@@ -132,4 +154,74 @@ def flags(seed):
                 if k<2 and rng.random()<.54:
                     _leaf(m,rng,base,rng.uniform(-3.,3.),rng.uniform(.086,.182),
                           rng.uniform(.52,1.29),False)
+    return _basalt(m,seed)
+
+
+def plinth_bay(width,seed):
+    """Projecting foot course below one straight bay. Flare at the wet bed."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(2):
+        for j in range(2):
+            x=(j-.5)*width*.5
+            vs_wall._spalled(m,(x,.018,-.14+i*.436),(width*.5-.013,.46-.15*i,.429),
+                             0.,0.,rng.uniform(.72,1.18),seed*4+i*2+j)
+    for i in range(9):
+        x=rng.uniform(-.28,.28)
+        _leaf(m,rng,np.array([x,-.139,.291]),rng.uniform(-1.2,1.2),
+              rng.uniform(.11,.31),rng.uniform(-.44,.64),False)
+    return m
+
+
+def hoop(r,h):
+    """Worn rim and riveted outer band following the fourteen staves."""
+    m=Mesh()
+    a=np.linspace(0,math.tau,15)
+    d=np.c_[np.cos(a),np.sin(a),0*a]
+    for height,radius,thick in ((h*.91,r*1.105,.028),(h,r*1.072,.037)):
+        tube(m,METAL,d*radius+Z*height,thick,8,(1.43,1.09,.81))
+    for u,v in zip(d,d[1:]):
+        n=unit(u+v)
+        c=(u+v)*r*.552+Z*h*.91
+        craft.turned(m,c,n,[(0,.026),(.038,.026),(.044,.018)],BRZ,"plate",7)
+    return m
+
+
+def hurdle(w=1.62,h=.59,seed=423):
+    """Woven reed windbreak fixed across the exposed side of the sorting board."""
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    posts=np.linspace(-w/2,w/2,11)
+    for x in posts:
+        tube(m,DARK.mat,[(x,0,-.32),(x,0,h+rng.uniform(.01,.15))],
+             [.034,.024],6,rng.uniform(.76,1.24),cap=True)
+    for j in range(13):
+        t=np.linspace(0.,1.,41)
+        q=np.stack([w*(t-.5),(-1)**j*.037*np.cos(10*math.pi*t),
+                    h*(j+.65)/13+.016*np.sin(6*t+.24*j)],1)
+        tube(m,ROPE.mat,q,.022,4,np.array([1.24,.82,.39])*rng.uniform(.67,1.32))
+    for x in posts[::5]:
+        craft.bind(m,[x,0,h-.026],Z,.053,4,ROPE,rope=.011,sides=6)
+    return m
+
+
+def seedlings(length=2.91,seed=70):
+    """A row of young rice blades. The mature crop uses the field's plant records."""
+    from vs_stock import LEAF
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(7):
+        c=np.array([rng.uniform(-.033,.033),i*length/7,-.26])
+        for j in range(7):
+            t=np.linspace(0.,1.,6)[:,None]
+            a=j*math.tau/7+rng.uniform(-.39,.39)
+            out=np.array([math.sin(a),math.cos(a),0.])
+            height=rng.uniform(1.06,1.57)
+            axis=c+out*(.046+t**2*rng.uniform(.14,.36))+Z*height*(t-.23*t**5)
+            half=.044*(1.-.95*t**3)*np.cross(Z,out)
+            q=np.stack([axis-half,axis+half],1)
+            uv=np.stack(np.broadcast_arrays(.026+.202*t,[.113,.137]),2)
+            tint=np.broadcast_to((.56+t[:,None])*
+                  [rng.uniform(.71,1.23),1.11,.42],q.shape)
+            m.grid(LEAF,q,uv,tint,back=True)
     return m

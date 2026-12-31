@@ -5903,6 +5903,42 @@
    19
   ]
  },
+ "ARGVsFarmHouseFoot1": {
+  "model": "Argonia\\Velothi\\ARGVsFarmHouseFoot1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -78,
+   -26,
+   -10,
+   78,
+   18,
+   52
+  ]
+ },
+ "ARGVsFarmHouseFoot2": {
+  "model": "Argonia\\Velothi\\ARGVsFarmHouseFoot2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -78,
+   -32,
+   -10,
+   78,
+   18,
+   52
+  ]
+ },
+ "ARGVsFarmHouseFoot0": {
+  "model": "Argonia\\Velothi\\ARGVsFarmHouseFoot0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -78,
+   -29,
+   -10,
+   78,
+   18,
+   52
+  ]
+ },
  "ARGVsFarmHouseLacing": {
   "model": "Argonia\\Velothi\\ARGVsFarmHouseLacing.nif",
   "sig": "STAT",
@@ -5951,6 +5987,42 @@
    468
   ]
  },
+ "ARGVsCuringHouseFoot1": {
+  "model": "Argonia\\Velothi\\ARGVsCuringHouseFoot1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -26,
+   -10,
+   67,
+   18,
+   52
+  ]
+ },
+ "ARGVsCuringHouseFoot2": {
+  "model": "Argonia\\Velothi\\ARGVsCuringHouseFoot2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -32,
+   -10,
+   67,
+   18,
+   52
+  ]
+ },
+ "ARGVsCuringHouseFoot0": {
+  "model": "Argonia\\Velothi\\ARGVsCuringHouseFoot0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -29,
+   -10,
+   67,
+   18,
+   52
+  ]
+ },
  "ARGVsCuringHouseLacing": {
   "model": "Argonia\\Velothi\\ARGVsCuringHouseLacing.nif",
   "sig": "STAT",
@@ -5985,6 +6057,42 @@
    314,
    307,
    440
+  ]
+ },
+ "ARGVsCalfShedFoot1": {
+  "model": "Argonia\\Velothi\\ARGVsCalfShedFoot1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -84,
+   -26,
+   -10,
+   84,
+   18,
+   52
+  ]
+ },
+ "ARGVsCalfShedFoot2": {
+  "model": "Argonia\\Velothi\\ARGVsCalfShedFoot2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -84,
+   -32,
+   -10,
+   84,
+   18,
+   52
+  ]
+ },
+ "ARGVsCalfShedFoot0": {
+  "model": "Argonia\\Velothi\\ARGVsCalfShedFoot0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -84,
+   -29,
+   -10,
+   84,
+   18,
+   52
   ]
  },
  "ARGVsCalfShedLacing": {
@@ -6051,12 +6159,12 @@
   "model": "Argonia\\Velothi\\ARGVsWetKerb2.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
-   -29,
-   -33,
-   254,
-   13,
-   21
+   -23,
+   -34,
+   -26,
+   262,
+   23,
+   40
   ]
  },
  "ARGVsDitchLeaf6": {
@@ -6087,12 +6195,12 @@
   "model": "Argonia\\Velothi\\ARGVsWetKerb3.nif",
   "sig": "STAT",
   "obnd": [
-   -16,
-   -18,
-   -34,
-   254,
-   16,
-   28
+   -25,
+   -35,
+   -30,
+   262,
+   21,
+   44
   ]
  },
  "ARGVsDitchLeaf1": {
@@ -6124,11 +6232,11 @@
   "sig": "STAT",
   "obnd": [
    1,
-   -15,
-   -34,
-   254,
-   13,
-   12
+   -31,
+   -28,
+   262,
+   22,
+   41
   ]
  },
  "ARGVsDitchLeaf4": {
@@ -6159,12 +6267,12 @@
   "model": "Argonia\\Velothi\\ARGVsWetKerb5.nif",
   "sig": "STAT",
   "obnd": [
-   1,
-   -15,
+   -12,
    -31,
-   254,
-   14,
-   14
+   -29,
+   262,
+   20,
+   37
   ]
  },
  "ARGVsDitchLeaf0": {
@@ -6183,12 +6291,12 @@
   "model": "Argonia\\Velothi\\ARGVsWetKerb0.nif",
   "sig": "STAT",
   "obnd": [
-   -15,
+   -21,
+   -35,
    -26,
-   -32,
    254,
-   16,
-   21
+   22,
+   34
   ]
  },
  "ARGVsDitchLeaf3": {
@@ -6207,12 +6315,12 @@
   "model": "Argonia\\Velothi\\ARGVsWetKerb1.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
-   -19,
-   -30,
+   -11,
+   -31,
+   -26,
    254,
-   17,
-   17
+   21,
+   38
   ]
  },
  "ARGVsTrackSlabs0": {
@@ -6251,6 +6359,78 @@
    9
   ]
  },
+ "ARGVsRiceStart0": {
+  "model": "Argonia\\Velothi\\ARGVsRiceStart0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -21,
+   -19,
+   27,
+   198,
+   65
+  ]
+ },
+ "ARGVsRiceStart1": {
+  "model": "Argonia\\Velothi\\ARGVsRiceStart1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -17,
+   -19,
+   26,
+   195,
+   67
+  ]
+ },
+ "ARGVsRiceStart2": {
+  "model": "Argonia\\Velothi\\ARGVsRiceStart2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -23,
+   -19,
+   29,
+   197,
+   67
+  ]
+ },
+ "ARGVsRiceStart3": {
+  "model": "Argonia\\Velothi\\ARGVsRiceStart3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -21,
+   -19,
+   29,
+   193,
+   67
+  ]
+ },
+ "ARGVsRiceStart4": {
+  "model": "Argonia\\Velothi\\ARGVsRiceStart4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -27,
+   -19,
+   29,
+   195,
+   67
+  ]
+ },
+ "ARGVsReedScreen": {
+  "model": "Argonia\\Velothi\\ARGVsReedScreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -6,
+   -23,
+   62,
+   6,
+   52
+  ]
+ },
  "ARGVsDryHide": {
   "model": "Argonia\\Velothi\\ARGVsDryHide.nif",
   "sig": "STAT",
@@ -6261,6 +6441,54 @@
    96,
    47,
    163
+  ]
+ },
+ "ARGVsVatHandles0": {
+  "model": "Argonia\\Velothi\\ARGVsVatHandles0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -41,
+   15,
+   65,
+   41,
+   53
+  ]
+ },
+ "ARGVsCooperBand0": {
+  "model": "Argonia\\Velothi\\ARGVsCooperBand0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -57,
+   57,
+   57,
+   57,
+   69
+  ]
+ },
+ "ARGVsVatHandles1": {
+  "model": "Argonia\\Velothi\\ARGVsVatHandles1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -35,
+   7,
+   57,
+   35,
+   45
+  ]
+ },
+ "ARGVsCooperBand1": {
+  "model": "Argonia\\Velothi\\ARGVsCooperBand1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -48,
+   47,
+   48,
+   48,
+   58
   ]
  },
  "ARGVsJelly": {

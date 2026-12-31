@@ -475,3 +475,9 @@ Ash Street reached 96 whole and 96.1 detail across eleven pictures. The roots ap
 Crooked Causeway rose from 63 whole and 64.08 detail to 86 and 89.5 after two exterior passes. The first sack blocked access to a barrel. I moved it beside the rush basket and checked all ten placements. The flue fittings initially exceeded the dome triangle limit. I separated the collars so each can be used again. I added pitched hoods, stitched hoops, pin holes in the hide, independently settled flags and broad leaves. I inspected all eight views and kept the measured stool and baskets as owned references. Next improve the rice beds, kerb joints, plinth and wet hides. All four Ash Street browser walks passed.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 15:33 UTC
+
+I set the flooded field level explicitly. The automatic water cutoff missed the low bank. The explorer reads the mature rice records as grass, so I gave the nearest seed beds their own blades. I added wet skins, hoops and lifting ropes, weathered projecting stones, ditch moss and a fixed reed screen behind the sorting board. The first attempt at single-stone paving stretched the grain, so I set the scale from the face dimensions. Ten views inspected. The new reading of 84 and 88.1 is below the previous one. Keep the water and workshop dressing, but tackle the repeated hide grain, flat seams, stiff pelts and contact between leaves and stone. The baskets and stool remain measured placements. Do not model an owned asset to fix a preview.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

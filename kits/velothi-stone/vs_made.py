@@ -647,7 +647,7 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False, ga
     return m
 
 
-def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False):
+def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
     """A frame of bent poles with netch hides laced in it to dry. Raw skins still have their thick backing."""
     m, R = Mesh(), rand(f"hrack{seed}")
     for x in (-w/2, w/2):
@@ -693,6 +693,15 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False):
         ring = np.array([on_rail(q) for q in (r, r*.78, r*.45)])
         uv = ring[...,::2]*.75
         fold = .033*np.cos(count*(a-phase))+.025*np.sin(3*a)
+        if wet:
+            # The washing rack carries the heavy raw skins. The pinched
+            # folds are deepest one hand in from each stretched lace.
+            fold+=.041*np.cos(count*(a-phase)+.28)+.067*np.sin((3+i)*a+phase)
+            ring[1,:,1]+=.063*np.cos(a*5.11+phase)
+            ring[2,:,1]+=.046*np.sin(a*3.47+phase)
+            ring[1,:,2]-=.071*np.cos(a)**2
+            ring[2,:,2]-=.11
+            centre[2]-=.11
         ring += np.stack([fold, fold*.7+.025, fold*.22+.04])[...,None]*normal
         front, back = (ring+s*.018*normal for s in (1,-1))
         tint = np.array([1.,rng.uniform(.43,.72),rng.uniform(.14,.34)])
