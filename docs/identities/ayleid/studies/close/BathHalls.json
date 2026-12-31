@@ -2,8 +2,8 @@
  "leave": "The ring belongs to the warm hall and the coffer in the sluice room.",
  "study_sha": "c9f27ad65638723a1b2dab9791f938afed78f6cf0905487b69059db5165d9a32",
  "renders": [
-  "across-the-ledge.jpg",
   "over-the-third-step.jpg",
+  "across-the-ledge.jpg",
   "the-wheel.jpg",
   "the-pool-order.jpg",
   "look-down-the-arch.jpg",
@@ -24,200 +24,200 @@
   "from-the-gallery.jpg"
  ],
  "renders_sha": [
-  "9acb96ce8ca8459de83ceae34c7a4cedcfa397bd3c8034455f6d7c08e83ad209",
-  "745a03426b9c1542c44f45f4599f463db856d2278033d645d050b23ca44ea4ee",
-  "1cf808d2479526ba2f14b4bc72d54fb9729586123a465fc3994e023fec7e963c",
-  "7a40288ac623f89a085a80e792c7146ba0140419824f988ed4313371d66457ff",
-  "6a91f2b04827a7a4cc09ff138179118cccc5e048239781eca4e499941e23621f",
-  "8ad6a6a3bc5741fca28d787be5afe4be5e02a49d79d0e7a7722c61e4cb2da47f",
-  "178d1291e78ae53fa862ca266240f38942dacfd6017c8d4b80424682e7cfc885",
-  "c4fdc7636f86f303b7348598bb8327c6c804e7693dae8e5d127deae1af26c102",
-  "c78547fb633f6df6ea82f305a7efebcba858b49ac6db0b4197b5f1e217463283",
-  "8d98d74ab4a16daf4418fa5be64e62bd2106ec3f67725da5be84ee19f7120c79",
-  "b371721118b24ee79f832b68143e00f9ff726ce29deee319869f21b92a8c8948",
-  "9f34ce909a026db57053bf778f6686c1f75c800725bd2177276a71bbb3eed9d8",
-  "fd2e0fce38912a17c887152809cadd5d6e19b37e92a23326dcaaebe1fe312074",
-  "69184b04145b4ab495b69fd4004b9e0e6afa1c3fc17a0fe25db3fe96744640ec",
-  "1e1f751cacdc42657091f5ec259b2d1728f8059fc32ece633a6f96e52e2f9337",
-  "33487ff4807c847e6ab5c390d005b438df4756bf3076b4758f890873b04d1b30",
-  "b1046d86089aff10839c69d71317f802306849d960c6119bb300d7873f87a5b3",
-  "ae2c48f996931ed52bf501c2084f725cdca4cb8310afba55019ba651c5195bbc",
-  "5fb2be4af9f183a7713985eaf39ac3e42131422efd703107145c0ee48a7b264d",
-  "a4739239275dcd52f0b47d21b6d7ee85918e82e488caa95fe0c1bec480c5ade6"
+  "8dd7bc1dacbaf62778827194965a01734ae2ee53d95c96386145e074c01ae320",
+  "0b7d94d209c7d606ec176a7083c06b305db77b12efda502165807092b1e3776c",
+  "d612c5e2158cfc378a046f3ad9c6edc6a895c76161dc0dd262d777b7b98c306e",
+  "99b49ba9f87cbb1c4a024dc6f9c36e7a90d715417cf56ef3aacd7e0813d06326",
+  "578dad3d5c81cd06d0edadbe040743118bdb37abcdf6dfc9909b59ad727fd729",
+  "f16df3cd6dfbe4cc88b12b38044802393414f31150b7983dcd6fd6e813313041",
+  "9bcb85c1d619d774c3f08cabfc2cdf01898eb59f429d1a8d74aacdd1434d302b",
+  "288e14e8b80f91c4c767465c1ce9fec1b0b4fb12e655d07556846d9f1084ec40",
+  "eb871fb93036970f2429f355e24e88a8726e17acb657bde246b9ec418a243efa",
+  "36d9f42efb2f7001cd9fbff2b93f2f528c02b593e6ddc00fedd5a9b06d28e822",
+  "1b6f1f789256805419c07fbef2350e845595c408c0853531566b402151c9be6e",
+  "969c325d72229718f9d10d83869f07377d6a87dba5832e95f21941fd42afbb6c",
+  "3702c1087387f4a31108bce9d62c95648ac2cb9b72ec830fdd74d4d6dd282628",
+  "04ff4243b5321ce9d9a80a34bc59cda2510245f954b82f3a11aee0f02798f679",
+  "1c1026734232c418105bb880741f0fb53e0d569f97951dc8f19f47f790766da0",
+  "312a7281a06a91a472af69c7000c174416b838c961805977a0d79847169eca49",
+  "b4c8ae0a6ef96aade72771314f5f19d415f661028e46d59bc3c71f8ac6536046",
+  "e59a8a87aafae2b0233c4deeb01ed8b163d27974a6649a1ab3ce7eaa72483482",
+  "25803610fce1727ae949754733c9188e03dcfd8057d5f55876387b287d85e585",
+  "a8be88a2cb30288e5708446a4226b43deba55eaef11fd43ba25eeb9cce45f731"
  ],
  "whole": {
-  "score": 89,
-  "says": "The vault, passage and flooded stairs have convincing depth. The study carries damp stains and shell growth across the platform and up each pier. Here the growth concentrates at the central pier while the outer collars, wall bands and long ledge remain smooth and bare."
+  "score": 87,
+  "says": "The roof, submerged passage and stair have convincing depth. At room scale, the bare strips along the ledge and wall, glossy shaft bands and isolated clumps of oversized shells make the history of damp less continuous than in the study."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Fluted pier with rounded ridges, chips and stained channels.",
-   "ours": [
-    2.5,
-    0,
-    4.5,
-    9
-   ],
-   "render": 20,
-   "there": "Broad flutes with speckled faces and a stained foot.",
-   "says": "The study has deeper chips and irregular mineral tracks crossing the ribs. The upper shaft here stays evenly grey.",
-   "score": 88
-  },
-  {
-   "square": "A2",
-   "shows": "Branching skylight lattice in a recessed frame draped in vine strands.",
+   "shows": "Hanging stems and pointed leaves rooted in pierced roof tracery, over the ledge.",
    "ours": [
     1,
-    0,
-    7,
-    10
+    3,
+    4.4,
+    9.9
    ],
    "render": 3,
-   "there": "Pierced radial grille with a braided rim and trailing fern fronds.",
-   "says": "The engraved border and layered growth match the detail of the branching study.",
-   "score": 97
-  },
-  {
-   "square": "A3",
-   "shows": "Deeply framed ceiling coffers with raised floral carving and stained beams.",
-   "ours": [
-    0,
-    0,
-    3.2,
-    3.5
-   ],
-   "render": 4,
-   "there": "Recessed rosette with a second frame and carved corner leaves.",
-   "says": "The relief is deep but smooth beam faces lack the study's mottled seams.",
-   "score": 92
-  },
-  {
-   "square": "A4",
-   "shows": "Flared capital with curled leaves, buds and a narrow neck ring.",
-   "ours": [
-    1.5,
-    0,
-    9.5,
-    9
-   ],
-   "render": 8,
-   "there": "Paired scrolls over spear leaves with dark undercuts.",
-   "says": "The curls have depth but the stems kink sharply and the leaves between them lack the study's sculpted folds.",
+   "there": "Forked woody roots carry fern sprays and long thin tendrils through the grille.",
+   "says": "Strong branching, though the bare straight ends lack the study’s chains of curling leaves.",
    "score": 89
   },
   {
-   "square": "B1",
-   "shows": "Pointed passage with nested mouldings, spreading leaf tracery and receding bays.",
+   "square": "A2",
+   "shows": "Branching skylight grille with a recessed rim and trailing greenery.",
    "ours": [
     3,
+    1,
+    7,
+    8
+   ],
+   "render": 3,
+   "there": "A sunburst of bronze petals inside a patterned stone ring, with rooted trails.",
+   "says": "The engraved border and layered radial bars give comparable depth and intricacy.",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Stepped coffer beams framing deep relief flowers in recessed panels.",
+   "ours": [
+    6,
     0,
-    6.8,
+    9.8,
+    4
+   ],
+   "render": 4,
+   "there": "Recessed flowers framed by leaves and stepped dark rails.",
+   "says": "The relief is full, though the broad beam faces lose the fine mineral mottling across the study.",
+   "score": 93
+  },
+  {
+   "square": "A4",
+   "shows": "Tall flutes fanning into layers of broad recurved petals with small buds beneath.",
+   "ours": [
+    1.6,
+    0,
+    9.6,
+    10
+   ],
+   "render": 8,
+   "there": "Pairs of raised stone spirals fan out over deep triangular hollows.",
+   "says": "Convincing undercuts and wear, but hard bends and thin strips lack the sculpted thickness of overlapping leaves.",
+   "score": 90
+  },
+  {
+   "square": "B1",
+   "shows": "Submerged pointed arch with carved leaves, nested trims and receding vaults.",
+   "ours": [
+    3,
+    1.2,
+    6.6,
     8
    ],
    "render": 6,
-   "there": "Nested arch ribs with stained stone and vines beneath two swept blades.",
-   "says": "The receding bays are rich. The two broad blades have little of the fine carving around the study's arch point.",
-   "score": 91
+   "there": "Successive pointed stone ribs with hanging vines and crossed blades at the crown.",
+   "says": "Good tunnel depth. The flat intersecting blades obscure the apex and lack the carved secondary veins in the study.",
+   "score": 84
   },
   {
    "square": "B2",
-   "shows": "Three rounded silver pots with rolled rims, chased leaves and hammered glints.",
+   "shows": "Three graduated silver jars with rolled lips, lustre and chased petals.",
    "ours": [
-    1.7,
-    1.7,
-    9.5,
-    9
+    1.8,
+    1.8,
+    9.6,
+    9.4
    ],
    "render": 11,
-   "there": "Floral engraving, gold wire ribs and stepped lips on all three jars.",
-   "says": "Repeated streaks and equally scaled motifs give less surface variation than the study's hammered metal and patchy tarnish.",
+   "there": "Graded jars with leaf engraving, raised gold wires and concentric lips.",
+   "says": "Fine surface lines and rim depth, but the same dark finish and pattern repeat with little variation in metal polish or relief.",
    "score": 90
   },
   {
    "square": "B3",
-   "shows": "Stone seat with scroll arms, pierced tracery and worn feet.",
+   "shows": "Stone seat with scrolled arms, carved branching back and pierced sides.",
    "ours": [
+    1.4,
     1.5,
-    1.5,
-    8,
+    7.7,
     10
    ],
    "render": 10,
-   "there": "Open leaf back, worn spiral arms, carved front edge and leaf feet.",
-   "says": "Layered ribs, cutouts and weathered scrolls give equally rich carving.",
-   "score": 96
+   "there": "Scrolled armrests flank an openwork back with a central pendant and matching feet.",
+   "says": "Deep openwork, but the blank pendant, slab ends and chunky arm joints are less finely articulated than the carved seat.",
+   "score": 86
   },
   {
    "square": "B4",
-   "shows": "Faceted blue crystal in petalled stone cup on carved stem.",
+   "shows": "Blue faceted light in an overlapping petal bowl on a collared foot.",
    "ours": [
-    3.4,
-    0.7,
+    3.3,
+    0.5,
     7,
-    9.2
+    9
    ],
    "render": 13,
-   "there": "Bright crystal cluster in a spiky cup with a second skirt of leaves.",
-   "says": "Crystal inclusions are intricate. Thin flat petals, open gaps around the foot and a smooth plinth lose the study's rounded relief.",
-   "score": 84
+   "there": "Faceted icy crystal in a double tier of ribbed metal petals.",
+   "says": "Layered metalwork matches the study in depth. The opaque speckled core has less internal contrast.",
+   "score": 93
   },
   {
    "square": "C1",
-   "shows": "Pier foot with wet rounded lip, packed shells and growth creeping into cracks.",
+   "shows": "Column foot and broken wet blocks with thick moss, shells and branching growth.",
    "ours": [
-    1.5,
-    2.5,
+    1,
+    2.3,
     8,
-    10
+    9.9
    ],
    "render": 17,
-   "there": "Wet green roll with projecting shell tubes and delicate fern sprays.",
-   "says": "The study has packed shells of many sizes in pitted stone. Widely spaced polygonal tubes here leave large slick facets bare.",
-   "score": 82
+   "there": "An angular pier foot amid pale tubular shells, ferns and algae.",
+   "says": "Large polygonal tubes mask the foot. The study resolves many finer encrustations, rounded wet lips and moss in stone joints.",
+   "score": 79
   },
   {
    "square": "C2",
-   "shows": "Upper submerged steps with broken edges, slab seams and algae.",
+   "shows": "Broad submerged stone stairs with soft chipped edges, stains and refracted highlights.",
    "ours": [
-    3.7,
-    2.1,
-    7.3,
-    6.1
+    1.7,
+    2,
+    7,
+    7.2
    ],
-   "render": 15,
-   "there": "Rounded step noses covered in dark streaks and worn patches.",
-   "says": "Broken highlights and deep staining match the study's edge wear.",
-   "score": 95
+   "render": 14,
+   "there": "Stained steps with dark faces, projecting lips and a tiled landing.",
+   "says": "Varied staining, but straight sharp lips carry stretched streaks where the study has small rounded losses and pitting.",
+   "score": 85
   },
   {
    "square": "C3",
-   "shows": "Deeper flight with worn corners and dark joints between slabs.",
+   "shows": "Deep stair run with transverse slab joints and darkened submerged risers.",
    "ours": [
-    1.8,
-    5,
-    8.5,
+    0.2,
+    5.2,
+    6.8,
     10
    ],
-   "render": 14,
-   "there": "Jointed slabs with chipped edges and dark lumps on the risers.",
-   "says": "Repeated blocky clusters stand out against otherwise convincing irregular seams and wear.",
-   "score": 91
+   "render": 15,
+   "there": "Jointed stone treads with dark clustered growth underneath.",
+   "says": "Distinct joints and relief, though repeating blocky clusters and streaks across the nosings read less naturally than the worn stone.",
+   "score": 87
   },
   {
    "square": "C4",
-   "shows": "Crust of tiny irregular shells at the foot of the platform.",
+   "shows": "Shell-covered band across the ledge and pier base just above the pool reflections.",
    "ours": [
-    0,
-    5,
+    3.5,
     4,
-    9
+    9.6,
+    8.7
    ],
    "render": 16,
-   "there": "Angular mouldings, trailing plants and hollow shells along the ledge.",
-   "says": "The study has a continuous band of fine deposits. Here sparse oversized tubes leave conspicuous gaps on clean-cut stone.",
-   "score": 80
+   "there": "Shell clusters and fern sprays line a carved edge at the water.",
+   "says": "The ledge is full but the large pale tubes crowd out the fine layered crust and gradual tide staining of the study.",
+   "score": 83
   }
  ],
- "whole_sha": "5bbdcc4e6c4aa23f07fcc703c86b19de3319f3e8f0730cc8e60f26378df78269"
+ "whole_sha": "afdd5d733034f04f932eca67011638daa95b5ee1fecc3fd9106bc5cb1a834257"
 }

@@ -303,8 +303,8 @@
     3.1416
    ],
    "extent": [
-    0.6063,
-    0.6063,
+    0.6339,
+    0.6339,
     0.88
    ],
    "built": true
@@ -1295,6 +1295,17 @@
   },
   {
    "id": "ayleid/BathHalls/6",
+   "mesh": "ARGAyLimpetFrieze1",
+   "type": "STAT",
+   "position": [
+    -420.0,
+    735.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/7",
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
@@ -1305,19 +1316,8 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/7",
-   "mesh": "ARGAyTideBase",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    735.0,
-    -525.0
-   ],
-   "yaw": 1.2
-  },
-  {
    "id": "ayleid/BathHalls/8",
-   "mesh": "ARGAyBathCurls",
+   "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
     -315.0,
@@ -1328,6 +1328,17 @@
   },
   {
    "id": "ayleid/BathHalls/9",
+   "mesh": "ARGAyBathCurls",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    735.0,
+    -525.0
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/10",
    "mesh": "ARGAyCrust2",
    "type": "STAT",
    "position": [
@@ -1338,7 +1349,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/10",
+   "id": "ayleid/BathHalls/11",
    "mesh": "ARGAyFossilBand2",
    "type": "STAT",
    "position": [
@@ -1349,7 +1360,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/11",
+   "id": "ayleid/BathHalls/12",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    735.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/13",
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
@@ -1360,7 +1382,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/12",
+   "id": "ayleid/BathHalls/14",
    "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
@@ -1371,7 +1393,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/13",
+   "id": "ayleid/BathHalls/15",
    "mesh": "ARGAyBathCurls",
    "type": "STAT",
    "position": [
@@ -1382,7 +1404,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/14",
+   "id": "ayleid/BathHalls/16",
    "mesh": "ARGAyCrust1",
    "type": "STAT",
    "position": [
@@ -1393,7 +1415,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/15",
+   "id": "ayleid/BathHalls/17",
    "mesh": "ARGAyFossilBand1",
    "type": "STAT",
    "position": [
@@ -1404,7 +1426,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/16",
+   "id": "ayleid/BathHalls/18",
+   "mesh": "ARGAyLimpetFrieze1",
+   "type": "STAT",
+   "position": [
+    210.0,
+    735.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/19",
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
@@ -1415,7 +1448,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/17",
+   "id": "ayleid/BathHalls/20",
    "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
@@ -1426,7 +1459,7 @@
    "yaw": -0.6
   },
   {
-   "id": "ayleid/BathHalls/18",
+   "id": "ayleid/BathHalls/21",
    "mesh": "ARGAyBathCurls",
    "type": "STAT",
    "position": [
@@ -1437,7 +1470,7 @@
    "yaw": -0.6
   },
   {
-   "id": "ayleid/BathHalls/19",
+   "id": "ayleid/BathHalls/22",
    "mesh": "ARGAyCrust2",
    "type": "STAT",
    "position": [
@@ -1448,7 +1481,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/20",
+   "id": "ayleid/BathHalls/23",
    "mesh": "ARGAyFossilBand2",
    "type": "STAT",
    "position": [
@@ -1459,7 +1492,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/21",
+   "id": "ayleid/BathHalls/24",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    420.0,
+    735.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/25",
    "mesh": "ARGAyLightWheel",
    "type": "STAT",
    "position": [
@@ -1470,7 +1514,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/22",
+   "id": "ayleid/BathHalls/26",
    "mesh": "ARGAyWellTrails",
    "type": "STAT",
    "position": [
@@ -1481,7 +1525,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/23",
+   "id": "ayleid/BathHalls/27",
    "mesh": "ARGAyBathFlight",
    "type": "STAT",
    "position": [
@@ -1492,7 +1536,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/24",
+   "id": "ayleid/BathHalls/28",
    "mesh": "ARGAyBathLanding",
    "type": "STAT",
    "position": [
@@ -1503,7 +1547,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/25",
+   "id": "ayleid/BathHalls/29",
    "mesh": "ARGAyPoolFoundation",
    "type": "STAT",
    "position": [
@@ -1514,7 +1558,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/26",
+   "id": "ayleid/BathHalls/30",
    "mesh": "ARGAyCrust1",
    "type": "STAT",
    "position": [
@@ -1525,7 +1569,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/27",
+   "id": "ayleid/BathHalls/31",
    "mesh": "ARGAyFossilBand1",
    "type": "STAT",
    "position": [
@@ -1536,57 +1580,13 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/28",
-   "mesh": "ARGAyLedgeLily",
+   "id": "ayleid/BathHalls/32",
+   "mesh": "ARGAyLimpetFrieze1",
    "type": "STAT",
    "position": [
-    -315.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/29",
-   "mesh": "ARGAyTideBase",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": 1.2
-  },
-  {
-   "id": "ayleid/BathHalls/30",
-   "mesh": "ARGAyBathCurls",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": 1.2
-  },
-  {
-   "id": "ayleid/BathHalls/31",
-   "mesh": "ARGAyCrust2",
-   "type": "STAT",
-   "position": [
-    -210.0,
+    -420.0,
     2415.0,
     -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/32",
-   "mesh": "ARGAyFossilBand2",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    2415.0,
-    -234.5
    ],
    "yaw": -3.14159
   },
@@ -1595,7 +1595,7 @@
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
-    -105.0,
+    -315.0,
     2415.0,
     -525.0
    ],
@@ -1606,6 +1606,72 @@
    "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
+    -315.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/35",
+   "mesh": "ARGAyBathCurls",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/36",
+   "mesh": "ARGAyCrust2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/37",
+   "mesh": "ARGAyFossilBand2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/38",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/39",
+   "mesh": "ARGAyLedgeLily",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/40",
+   "mesh": "ARGAyTideBase",
+   "type": "STAT",
+   "position": [
     -105.0,
     2415.0,
     -525.0
@@ -1613,7 +1679,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/35",
+   "id": "ayleid/BathHalls/41",
    "mesh": "ARGAyBathCurls",
    "type": "STAT",
    "position": [
@@ -1624,7 +1690,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/36",
+   "id": "ayleid/BathHalls/42",
    "mesh": "ARGAyCrust1",
    "type": "STAT",
    "position": [
@@ -1635,7 +1701,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/37",
+   "id": "ayleid/BathHalls/43",
    "mesh": "ARGAyFossilBand1",
    "type": "STAT",
    "position": [
@@ -1646,7 +1712,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/38",
+   "id": "ayleid/BathHalls/44",
+   "mesh": "ARGAyLimpetFrieze1",
+   "type": "STAT",
+   "position": [
+    210.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/45",
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
@@ -1657,7 +1734,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/39",
+   "id": "ayleid/BathHalls/46",
    "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
@@ -1668,7 +1745,7 @@
    "yaw": -0.6
   },
   {
-   "id": "ayleid/BathHalls/40",
+   "id": "ayleid/BathHalls/47",
    "mesh": "ARGAyBathCurls",
    "type": "STAT",
    "position": [
@@ -1679,7 +1756,7 @@
    "yaw": -0.6
   },
   {
-   "id": "ayleid/BathHalls/41",
+   "id": "ayleid/BathHalls/48",
    "mesh": "ARGAyCrust2",
    "type": "STAT",
    "position": [
@@ -1690,7 +1767,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/42",
+   "id": "ayleid/BathHalls/49",
    "mesh": "ARGAyFossilBand2",
    "type": "STAT",
    "position": [
@@ -1701,7 +1778,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/43",
+   "id": "ayleid/BathHalls/50",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    420.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/51",
    "mesh": "ARGAyWarmCanopy",
    "type": "STAT",
    "position": [
@@ -1712,7 +1800,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/44",
+   "id": "ayleid/BathHalls/52",
    "mesh": "ARGAyLightWheel",
    "type": "STAT",
    "position": [
@@ -1723,7 +1811,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/45",
+   "id": "ayleid/BathHalls/53",
    "mesh": "ARGAyWellTrails",
    "type": "STAT",
    "position": [
@@ -1734,99 +1822,11 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/46",
+   "id": "ayleid/BathHalls/54",
    "mesh": "ARGAyBathFlight",
    "type": "STAT",
    "position": [
     1260.0,
-    2415.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/47",
-   "mesh": "ARGAyBathLanding",
-   "type": "STAT",
-   "position": [
-    1260.0,
-    2415.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/48",
-   "mesh": "ARGAyPoolFoundation",
-   "type": "STAT",
-   "position": [
-    1260.0,
-    2415.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/49",
-   "mesh": "ARGAyCrust2",
-   "type": "STAT",
-   "position": [
-    1050.0,
-    2415.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/50",
-   "mesh": "ARGAyFossilBand2",
-   "type": "STAT",
-   "position": [
-    1050.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/51",
-   "mesh": "ARGAyLedgeLily",
-   "type": "STAT",
-   "position": [
-    1155.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/52",
-   "mesh": "ARGAyTideBase",
-   "type": "STAT",
-   "position": [
-    1155.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/53",
-   "mesh": "ARGAyBathCurls",
-   "type": "STAT",
-   "position": [
-    1155.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/54",
-   "mesh": "ARGAyCrust1",
-   "type": "STAT",
-   "position": [
-    1470.0,
     2415.0,
     -210.0
    ],
@@ -1834,6 +1834,105 @@
   },
   {
    "id": "ayleid/BathHalls/55",
+   "mesh": "ARGAyBathLanding",
+   "type": "STAT",
+   "position": [
+    1260.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/56",
+   "mesh": "ARGAyPoolFoundation",
+   "type": "STAT",
+   "position": [
+    1260.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/57",
+   "mesh": "ARGAyCrust2",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/58",
+   "mesh": "ARGAyFossilBand2",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/59",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/60",
+   "mesh": "ARGAyLedgeLily",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/61",
+   "mesh": "ARGAyTideBase",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/62",
+   "mesh": "ARGAyBathCurls",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/63",
+   "mesh": "ARGAyCrust1",
+   "type": "STAT",
+   "position": [
+    1470.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/64",
    "mesh": "ARGAyFossilBand1",
    "type": "STAT",
    "position": [
@@ -1844,7 +1943,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/56",
+   "id": "ayleid/BathHalls/65",
+   "mesh": "ARGAyLimpetFrieze1",
+   "type": "STAT",
+   "position": [
+    1470.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/66",
    "mesh": "ARGAyWetPanel",
    "type": "STAT",
    "position": [
@@ -1855,7 +1965,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/57",
+   "id": "ayleid/BathHalls/67",
    "mesh": "ARGAyLightWheel",
    "type": "STAT",
    "position": [
@@ -1866,7 +1976,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/58",
+   "id": "ayleid/BathHalls/68",
    "mesh": "ARGAyWellTrails",
    "type": "STAT",
    "position": [
@@ -1877,7 +1987,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/59",
+   "id": "ayleid/BathHalls/69",
    "mesh": "ARGAyBathFlight",
    "type": "STAT",
    "position": [
@@ -1888,7 +1998,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/60",
+   "id": "ayleid/BathHalls/70",
    "mesh": "ARGAyBathLanding",
    "type": "STAT",
    "position": [
@@ -1899,7 +2009,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/61",
+   "id": "ayleid/BathHalls/71",
    "mesh": "ARGAyPoolFoundation",
    "type": "STAT",
    "position": [
@@ -1910,7 +2020,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/62",
+   "id": "ayleid/BathHalls/72",
    "mesh": "ARGAyCrust2",
    "type": "STAT",
    "position": [
@@ -1921,7 +2031,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/63",
+   "id": "ayleid/BathHalls/73",
    "mesh": "ARGAyFossilBand2",
    "type": "STAT",
    "position": [
@@ -1932,7 +2042,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/64",
+   "id": "ayleid/BathHalls/74",
+   "mesh": "ARGAyLimpetFrieze2",
+   "type": "STAT",
+   "position": [
+    2100.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/75",
    "mesh": "ARGAyLedgeLily",
    "type": "STAT",
    "position": [
@@ -1943,7 +2064,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/65",
+   "id": "ayleid/BathHalls/76",
    "mesh": "ARGAyTideBase",
    "type": "STAT",
    "position": [
@@ -1954,7 +2075,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/66",
+   "id": "ayleid/BathHalls/77",
    "mesh": "ARGAyBathCurls",
    "type": "STAT",
    "position": [
@@ -1965,7 +2086,7 @@
    "yaw": 0.6
   },
   {
-   "id": "ayleid/BathHalls/67",
+   "id": "ayleid/BathHalls/78",
    "mesh": "ARGAyCrust1",
    "type": "STAT",
    "position": [
@@ -1976,7 +2097,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/68",
+   "id": "ayleid/BathHalls/79",
    "mesh": "ARGAyFossilBand1",
    "type": "STAT",
    "position": [
@@ -1987,7 +2108,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/69",
+   "id": "ayleid/BathHalls/80",
+   "mesh": "ARGAyLimpetFrieze1",
+   "type": "STAT",
+   "position": [
+    2520.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/81",
    "mesh": "ARGAyWetPanel",
    "type": "STAT",
    "position": [
@@ -1998,7 +2130,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/70",
+   "id": "ayleid/BathHalls/82",
    "mesh": "ARGAyLightWheel",
    "type": "STAT",
    "position": [
@@ -2009,7 +2141,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/71",
+   "id": "ayleid/BathHalls/83",
    "mesh": "ARGAyWellTrails",
    "type": "STAT",
    "position": [
@@ -2020,7 +2152,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/72",
+   "id": "ayleid/BathHalls/84",
    "mesh": "ARGAyBathMouth",
    "type": "STAT",
    "position": [
@@ -2031,7 +2163,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/73",
+   "id": "ayleid/BathHalls/85",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2042,7 +2174,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/74",
+   "id": "ayleid/BathHalls/86",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2053,7 +2185,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/75",
+   "id": "ayleid/BathHalls/87",
    "mesh": "ARGAyBathMouth",
    "type": "STAT",
    "position": [
@@ -2064,7 +2196,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/76",
+   "id": "ayleid/BathHalls/88",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2075,7 +2207,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/77",
+   "id": "ayleid/BathHalls/89",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2086,7 +2218,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/78",
+   "id": "ayleid/BathHalls/90",
    "mesh": "ARGAyBathMouth",
    "type": "STAT",
    "position": [
@@ -2097,7 +2229,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/79",
+   "id": "ayleid/BathHalls/91",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2108,7 +2240,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/80",
+   "id": "ayleid/BathHalls/92",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2119,7 +2251,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/81",
+   "id": "ayleid/BathHalls/93",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2130,7 +2262,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/82",
+   "id": "ayleid/BathHalls/94",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2141,7 +2273,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/83",
+   "id": "ayleid/BathHalls/95",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2152,7 +2284,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/84",
+   "id": "ayleid/BathHalls/96",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -2163,7 +2295,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/85",
+   "id": "ayleid/BathHalls/97",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2174,7 +2306,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/86",
+   "id": "ayleid/BathHalls/98",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2185,7 +2317,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/87",
+   "id": "ayleid/BathHalls/99",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2196,7 +2328,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/88",
+   "id": "ayleid/BathHalls/100",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2207,7 +2339,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/89",
+   "id": "ayleid/BathHalls/101",
    "mesh": "ARGAyTarnish65_WallPlain0",
    "type": "STAT",
    "position": [
@@ -2218,7 +2350,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/90",
+   "id": "ayleid/BathHalls/102",
    "mesh": "ARGAyTarnish65_WallPlain2",
    "type": "STAT",
    "position": [
@@ -2229,144 +2361,12 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/91",
-   "mesh": "ARGAyFloorSlab2",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    840.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/92",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    840.0,
-    105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/93",
-   "mesh": "ARGAyTarnish515_WallArch0",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    840.0,
-    -525.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/94",
-   "mesh": "ARGAyTarnish65_StripMid",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    840.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/95",
-   "mesh": "ARGAyTarnish-85_StripMid",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    840.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/96",
-   "mesh": "ARGAyTarnish-235_StripTop",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    840.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/97",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    1050.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/98",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    1050.0,
-    105.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BathHalls/99",
-   "mesh": "ARGAyTarnish515_WallPlain0",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1050.0,
-    -525.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/100",
-   "mesh": "ARGAyTarnish65_StripMid",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1050.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/101",
-   "mesh": "ARGAyTarnish-85_StripMid",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1050.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/102",
-   "mesh": "ARGAyTarnish-235_StripTop",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1050.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
    "id": "ayleid/BathHalls/103",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
     -420.0,
-    1260.0,
+    840.0,
     -525.0
    ],
    "yaw": -0.0
@@ -2377,13 +2377,145 @@
    "type": "STAT",
    "position": [
     -420.0,
+    840.0,
+    105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/105",
+   "mesh": "ARGAyTarnish515_WallArch0",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    840.0,
+    -525.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/106",
+   "mesh": "ARGAyTarnish65_StripMid",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    840.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/107",
+   "mesh": "ARGAyTarnish-85_StripMid",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    840.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/108",
+   "mesh": "ARGAyTarnish-235_StripTop",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    840.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/109",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    -420.0,
+    1050.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/110",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    -420.0,
+    1050.0,
+    105.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/111",
+   "mesh": "ARGAyTarnish515_WallPlain0",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1050.0,
+    -525.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/112",
+   "mesh": "ARGAyTarnish65_StripMid",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1050.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/113",
+   "mesh": "ARGAyTarnish-85_StripMid",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1050.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/114",
+   "mesh": "ARGAyTarnish-235_StripTop",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1050.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/115",
+   "mesh": "ARGAyFloorSlab2",
+   "type": "STAT",
+   "position": [
+    -420.0,
+    1260.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/116",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    -420.0,
     1260.0,
     105.0
    ],
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/105",
+   "id": "ayleid/BathHalls/117",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -2394,7 +2526,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/106",
+   "id": "ayleid/BathHalls/118",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2405,7 +2537,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/107",
+   "id": "ayleid/BathHalls/119",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2416,7 +2548,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/108",
+   "id": "ayleid/BathHalls/120",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2427,7 +2559,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/109",
+   "id": "ayleid/BathHalls/121",
    "mesh": "ARGAyTarnish515_WallPlain1",
    "type": "STAT",
    "position": [
@@ -2438,7 +2570,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/110",
+   "id": "ayleid/BathHalls/122",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2449,7 +2581,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/111",
+   "id": "ayleid/BathHalls/123",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2460,7 +2592,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/112",
+   "id": "ayleid/BathHalls/124",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2471,7 +2603,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/113",
+   "id": "ayleid/BathHalls/125",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -2482,7 +2614,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/114",
+   "id": "ayleid/BathHalls/126",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2493,7 +2625,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/115",
+   "id": "ayleid/BathHalls/127",
    "mesh": "ARGAyTarnish515_WallPlain1",
    "type": "STAT",
    "position": [
@@ -2504,7 +2636,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/116",
+   "id": "ayleid/BathHalls/128",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2515,7 +2647,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/117",
+   "id": "ayleid/BathHalls/129",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2526,7 +2658,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/118",
+   "id": "ayleid/BathHalls/130",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2537,7 +2669,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/119",
+   "id": "ayleid/BathHalls/131",
    "mesh": "ARGAyTarnish515_WallPlain2",
    "type": "STAT",
    "position": [
@@ -2548,7 +2680,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/120",
+   "id": "ayleid/BathHalls/132",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2559,7 +2691,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/121",
+   "id": "ayleid/BathHalls/133",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2570,7 +2702,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/122",
+   "id": "ayleid/BathHalls/134",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2581,7 +2713,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/123",
+   "id": "ayleid/BathHalls/135",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -2592,7 +2724,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/124",
+   "id": "ayleid/BathHalls/136",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2603,7 +2735,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/125",
+   "id": "ayleid/BathHalls/137",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -2614,7 +2746,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/126",
+   "id": "ayleid/BathHalls/138",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2625,7 +2757,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/127",
+   "id": "ayleid/BathHalls/139",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2636,7 +2768,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/128",
+   "id": "ayleid/BathHalls/140",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2647,7 +2779,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/129",
+   "id": "ayleid/BathHalls/141",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -2658,7 +2790,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/130",
+   "id": "ayleid/BathHalls/142",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2669,7 +2801,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/131",
+   "id": "ayleid/BathHalls/143",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2680,7 +2812,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/132",
+   "id": "ayleid/BathHalls/144",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2691,7 +2823,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/133",
+   "id": "ayleid/BathHalls/145",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2702,7 +2834,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/134",
+   "id": "ayleid/BathHalls/146",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -2713,7 +2845,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/135",
+   "id": "ayleid/BathHalls/147",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2724,7 +2856,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/136",
+   "id": "ayleid/BathHalls/148",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2735,7 +2867,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/137",
+   "id": "ayleid/BathHalls/149",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2746,7 +2878,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/138",
+   "id": "ayleid/BathHalls/150",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -2757,7 +2889,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/139",
+   "id": "ayleid/BathHalls/151",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2768,7 +2900,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/140",
+   "id": "ayleid/BathHalls/152",
    "mesh": "ARGAyTarnish65_WallPlain0",
    "type": "STAT",
    "position": [
@@ -2779,7 +2911,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/141",
+   "id": "ayleid/BathHalls/153",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -2790,7 +2922,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/142",
+   "id": "ayleid/BathHalls/154",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -2801,7 +2933,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/143",
+   "id": "ayleid/BathHalls/155",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2812,7 +2944,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/144",
+   "id": "ayleid/BathHalls/156",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2823,7 +2955,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/145",
+   "id": "ayleid/BathHalls/157",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2834,7 +2966,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/146",
+   "id": "ayleid/BathHalls/158",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -2845,7 +2977,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/147",
+   "id": "ayleid/BathHalls/159",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -2856,7 +2988,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/148",
+   "id": "ayleid/BathHalls/160",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -2867,7 +2999,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/149",
+   "id": "ayleid/BathHalls/161",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2878,7 +3010,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/150",
+   "id": "ayleid/BathHalls/162",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -2889,7 +3021,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/151",
+   "id": "ayleid/BathHalls/163",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2900,7 +3032,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/152",
+   "id": "ayleid/BathHalls/164",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -2911,7 +3043,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/153",
+   "id": "ayleid/BathHalls/165",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2922,7 +3054,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/154",
+   "id": "ayleid/BathHalls/166",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -2933,7 +3065,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/155",
+   "id": "ayleid/BathHalls/167",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -2944,7 +3076,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/156",
+   "id": "ayleid/BathHalls/168",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -2955,7 +3087,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/157",
+   "id": "ayleid/BathHalls/169",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -2966,7 +3098,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/158",
+   "id": "ayleid/BathHalls/170",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -2977,7 +3109,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/159",
+   "id": "ayleid/BathHalls/171",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -2988,7 +3120,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/160",
+   "id": "ayleid/BathHalls/172",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -2999,7 +3131,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/161",
+   "id": "ayleid/BathHalls/173",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -3010,7 +3142,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/162",
+   "id": "ayleid/BathHalls/174",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -3021,7 +3153,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/163",
+   "id": "ayleid/BathHalls/175",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -3032,7 +3164,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/164",
+   "id": "ayleid/BathHalls/176",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3043,7 +3175,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/165",
+   "id": "ayleid/BathHalls/177",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3054,7 +3186,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/166",
+   "id": "ayleid/BathHalls/178",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3065,7 +3197,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/167",
+   "id": "ayleid/BathHalls/179",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3076,7 +3208,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/168",
+   "id": "ayleid/BathHalls/180",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3087,7 +3219,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/169",
+   "id": "ayleid/BathHalls/181",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3098,7 +3230,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/170",
+   "id": "ayleid/BathHalls/182",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3109,7 +3241,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/171",
+   "id": "ayleid/BathHalls/183",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3120,7 +3252,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/172",
+   "id": "ayleid/BathHalls/184",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3131,7 +3263,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/173",
+   "id": "ayleid/BathHalls/185",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -3142,7 +3274,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/174",
+   "id": "ayleid/BathHalls/186",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3153,7 +3285,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/175",
+   "id": "ayleid/BathHalls/187",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3164,7 +3296,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/176",
+   "id": "ayleid/BathHalls/188",
    "mesh": "ARGAyWallPlain0",
    "type": "STAT",
    "position": [
@@ -3175,7 +3307,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/177",
+   "id": "ayleid/BathHalls/189",
    "mesh": "ARGAyWallDoor0",
    "type": "STAT",
    "position": [
@@ -3186,7 +3318,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/178",
+   "id": "ayleid/BathHalls/190",
    "mesh": "ARGAyWallPlain1",
    "type": "STAT",
    "position": [
@@ -3197,7 +3329,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/179",
+   "id": "ayleid/BathHalls/191",
    "mesh": "ARGAyStair",
    "type": "STAT",
    "position": [
@@ -3208,7 +3340,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/180",
+   "id": "ayleid/BathHalls/192",
    "mesh": "ARGAyCeilPlain0",
    "type": "STAT",
    "position": [
@@ -3219,7 +3351,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/181",
+   "id": "ayleid/BathHalls/193",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3230,7 +3362,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/182",
+   "id": "ayleid/BathHalls/194",
    "mesh": "ARGAyWallPlain2",
    "type": "STAT",
    "position": [
@@ -3241,7 +3373,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/183",
+   "id": "ayleid/BathHalls/195",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3252,7 +3384,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/184",
+   "id": "ayleid/BathHalls/196",
    "mesh": "ARGAyWallPlain0",
    "type": "STAT",
    "position": [
@@ -3263,7 +3395,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/185",
+   "id": "ayleid/BathHalls/197",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3274,7 +3406,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/186",
+   "id": "ayleid/BathHalls/198",
    "mesh": "ARGAyStair",
    "type": "STAT",
    "position": [
@@ -3285,7 +3417,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/187",
+   "id": "ayleid/BathHalls/199",
    "mesh": "ARGAyCeilPlain0",
    "type": "STAT",
    "position": [
@@ -3296,7 +3428,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/188",
+   "id": "ayleid/BathHalls/200",
    "mesh": "ARGAyTarnish65_WallDoor",
    "type": "STAT",
    "position": [
@@ -3307,7 +3439,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/189",
+   "id": "ayleid/BathHalls/201",
    "mesh": "ARGAyStripTopTwo",
    "type": "STAT",
    "position": [
@@ -3318,7 +3450,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/190",
+   "id": "ayleid/BathHalls/202",
    "mesh": "ARGAyWallPlain2",
    "type": "STAT",
    "position": [
@@ -3329,7 +3461,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/191",
+   "id": "ayleid/BathHalls/203",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3340,7 +3472,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/192",
+   "id": "ayleid/BathHalls/204",
    "mesh": "ARGAyWallPlain2",
    "type": "STAT",
    "position": [
@@ -3351,7 +3483,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/193",
+   "id": "ayleid/BathHalls/205",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3362,7 +3494,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/194",
+   "id": "ayleid/BathHalls/206",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3373,7 +3505,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/195",
+   "id": "ayleid/BathHalls/207",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3384,7 +3516,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/196",
+   "id": "ayleid/BathHalls/208",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3395,7 +3527,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/197",
+   "id": "ayleid/BathHalls/209",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3406,7 +3538,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/198",
+   "id": "ayleid/BathHalls/210",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3417,7 +3549,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/199",
+   "id": "ayleid/BathHalls/211",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3428,7 +3560,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/200",
+   "id": "ayleid/BathHalls/212",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3439,7 +3571,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/201",
+   "id": "ayleid/BathHalls/213",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3450,7 +3582,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/202",
+   "id": "ayleid/BathHalls/214",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3461,7 +3593,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/203",
+   "id": "ayleid/BathHalls/215",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3472,7 +3604,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/204",
+   "id": "ayleid/BathHalls/216",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3483,7 +3615,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/205",
+   "id": "ayleid/BathHalls/217",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -3494,7 +3626,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/206",
+   "id": "ayleid/BathHalls/218",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -3505,7 +3637,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/207",
+   "id": "ayleid/BathHalls/219",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3516,7 +3648,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/208",
+   "id": "ayleid/BathHalls/220",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3527,7 +3659,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/209",
+   "id": "ayleid/BathHalls/221",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -3538,7 +3670,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/210",
+   "id": "ayleid/BathHalls/222",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -3549,7 +3681,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/211",
+   "id": "ayleid/BathHalls/223",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -3560,7 +3692,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/212",
+   "id": "ayleid/BathHalls/224",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -3571,7 +3703,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/213",
+   "id": "ayleid/BathHalls/225",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -3582,7 +3714,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/214",
+   "id": "ayleid/BathHalls/226",
    "mesh": "ARGAyTarnish665_WallBroken0",
    "type": "STAT",
    "position": [
@@ -3593,7 +3725,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/215",
+   "id": "ayleid/BathHalls/227",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -3604,7 +3736,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/216",
+   "id": "ayleid/BathHalls/228",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -3615,7 +3747,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/217",
+   "id": "ayleid/BathHalls/229",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3626,7 +3758,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/218",
+   "id": "ayleid/BathHalls/230",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3637,7 +3769,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/219",
+   "id": "ayleid/BathHalls/231",
    "mesh": "ARGAyTarnish515_WallWide",
    "type": "STAT",
    "position": [
@@ -3648,7 +3780,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/220",
+   "id": "ayleid/BathHalls/232",
    "mesh": "ARGAyTarnish65_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -3659,7 +3791,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/221",
+   "id": "ayleid/BathHalls/233",
    "mesh": "ARGAyTarnish-85_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -3670,7 +3802,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/222",
+   "id": "ayleid/BathHalls/234",
    "mesh": "ARGAyTarnish-235_StripTopTwo",
    "type": "STAT",
    "position": [
@@ -3681,7 +3813,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/223",
+   "id": "ayleid/BathHalls/235",
    "mesh": "ARGAyTarnish665_WallPlain2",
    "type": "STAT",
    "position": [
@@ -3692,7 +3824,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/224",
+   "id": "ayleid/BathHalls/236",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -3703,7 +3835,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/225",
+   "id": "ayleid/BathHalls/237",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3714,7 +3846,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/226",
+   "id": "ayleid/BathHalls/238",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3725,7 +3857,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/227",
+   "id": "ayleid/BathHalls/239",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3736,7 +3868,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/228",
+   "id": "ayleid/BathHalls/240",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3747,7 +3879,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/229",
+   "id": "ayleid/BathHalls/241",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3758,7 +3890,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/230",
+   "id": "ayleid/BathHalls/242",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3769,7 +3901,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/231",
+   "id": "ayleid/BathHalls/243",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3780,7 +3912,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/232",
+   "id": "ayleid/BathHalls/244",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3791,7 +3923,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/233",
+   "id": "ayleid/BathHalls/245",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3802,7 +3934,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/234",
+   "id": "ayleid/BathHalls/246",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3813,7 +3945,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/235",
+   "id": "ayleid/BathHalls/247",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3824,7 +3956,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/236",
+   "id": "ayleid/BathHalls/248",
    "mesh": "ARGAyTarnish65_WallPlain0",
    "type": "STAT",
    "position": [
@@ -3835,7 +3967,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/237",
+   "id": "ayleid/BathHalls/249",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3846,7 +3978,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/238",
+   "id": "ayleid/BathHalls/250",
    "mesh": "ARGAyCeilBroken0",
    "type": "STAT",
    "position": [
@@ -3857,7 +3989,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/239",
+   "id": "ayleid/BathHalls/251",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3868,7 +4000,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/240",
+   "id": "ayleid/BathHalls/252",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3879,7 +4011,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/241",
+   "id": "ayleid/BathHalls/253",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -3890,7 +4022,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/242",
+   "id": "ayleid/BathHalls/254",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -3901,7 +4033,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/243",
+   "id": "ayleid/BathHalls/255",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3912,7 +4044,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/244",
+   "id": "ayleid/BathHalls/256",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3923,7 +4055,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/245",
+   "id": "ayleid/BathHalls/257",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3934,7 +4066,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/246",
+   "id": "ayleid/BathHalls/258",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3945,144 +4077,12 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/247",
+   "id": "ayleid/BathHalls/259",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
     210.0,
     1260.0,
-    -525.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BathHalls/248",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1260.0,
-    105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/249",
-   "mesh": "ARGAyTarnish515_WallArch0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1365.0,
-    -525.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/250",
-   "mesh": "ARGAyTarnish65_StripMid",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1365.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/251",
-   "mesh": "ARGAyTarnish-85_StripMid",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1365.0,
-    -105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/252",
-   "mesh": "ARGAyTarnish-235_StripTop",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/253",
-   "mesh": "ARGAyFloorSlab1",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1890.0,
-    -525.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BathHalls/254",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1890.0,
-    105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/255",
-   "mesh": "ARGAyTarnish515_WallArch0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1785.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/256",
-   "mesh": "ARGAyTarnish65_StripMid",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1785.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/257",
-   "mesh": "ARGAyTarnish-85_StripMid",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1785.0,
-    -105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/258",
-   "mesh": "ARGAyTarnish-235_StripTop",
-   "type": "STAT",
-   "position": [
-    210.0,
-    1785.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/259",
-   "mesh": "ARGAyFloorSlab1",
-   "type": "STAT",
-   "position": [
-    210.0,
-    2100.0,
     -525.0
    ],
    "yaw": -4.71239
@@ -4093,13 +4093,145 @@
    "type": "STAT",
    "position": [
     210.0,
+    1260.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/261",
+   "mesh": "ARGAyTarnish515_WallArch0",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1365.0,
+    -525.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/262",
+   "mesh": "ARGAyTarnish65_StripMid",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1365.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/263",
+   "mesh": "ARGAyTarnish-85_StripMid",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1365.0,
+    -105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/264",
+   "mesh": "ARGAyTarnish-235_StripTop",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/265",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1890.0,
+    -525.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/266",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1890.0,
+    105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/267",
+   "mesh": "ARGAyTarnish515_WallArch0",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1785.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/268",
+   "mesh": "ARGAyTarnish65_StripMid",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1785.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/269",
+   "mesh": "ARGAyTarnish-85_StripMid",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1785.0,
+    -105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/270",
+   "mesh": "ARGAyTarnish-235_StripTop",
+   "type": "STAT",
+   "position": [
+    210.0,
+    1785.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/271",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    210.0,
+    2100.0,
+    -525.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/272",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    210.0,
     2100.0,
     105.0
    ],
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/261",
+   "id": "ayleid/BathHalls/273",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4110,7 +4242,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/262",
+   "id": "ayleid/BathHalls/274",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4121,7 +4253,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/263",
+   "id": "ayleid/BathHalls/275",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4132,7 +4264,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/264",
+   "id": "ayleid/BathHalls/276",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4143,7 +4275,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/265",
+   "id": "ayleid/BathHalls/277",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4154,7 +4286,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/266",
+   "id": "ayleid/BathHalls/278",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4165,7 +4297,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/267",
+   "id": "ayleid/BathHalls/279",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -4176,7 +4308,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/268",
+   "id": "ayleid/BathHalls/280",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4187,7 +4319,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/269",
+   "id": "ayleid/BathHalls/281",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4198,7 +4330,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/270",
+   "id": "ayleid/BathHalls/282",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4209,7 +4341,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/271",
+   "id": "ayleid/BathHalls/283",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4220,7 +4352,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/272",
+   "id": "ayleid/BathHalls/284",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4231,7 +4363,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/273",
+   "id": "ayleid/BathHalls/285",
    "mesh": "ARGAyTarnish65_WallPlain2",
    "type": "STAT",
    "position": [
@@ -4242,7 +4374,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/274",
+   "id": "ayleid/BathHalls/286",
    "mesh": "ARGAyTarnish65_WallPlain2",
    "type": "STAT",
    "position": [
@@ -4253,7 +4385,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/275",
+   "id": "ayleid/BathHalls/287",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4264,7 +4396,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/276",
+   "id": "ayleid/BathHalls/288",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4275,7 +4407,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/277",
+   "id": "ayleid/BathHalls/289",
    "mesh": "ARGAyTarnish515_WallPlain1",
    "type": "STAT",
    "position": [
@@ -4286,7 +4418,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/278",
+   "id": "ayleid/BathHalls/290",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4297,7 +4429,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/279",
+   "id": "ayleid/BathHalls/291",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4308,7 +4440,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/280",
+   "id": "ayleid/BathHalls/292",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4319,7 +4451,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/281",
+   "id": "ayleid/BathHalls/293",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4330,7 +4462,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/282",
+   "id": "ayleid/BathHalls/294",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4341,7 +4473,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/283",
+   "id": "ayleid/BathHalls/295",
    "mesh": "ARGAyTarnish515_WallNiche0",
    "type": "STAT",
    "position": [
@@ -4352,7 +4484,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/284",
+   "id": "ayleid/BathHalls/296",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4363,7 +4495,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/285",
+   "id": "ayleid/BathHalls/297",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4374,7 +4506,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/286",
+   "id": "ayleid/BathHalls/298",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4385,7 +4517,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/287",
+   "id": "ayleid/BathHalls/299",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4396,7 +4528,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/288",
+   "id": "ayleid/BathHalls/300",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4407,7 +4539,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/289",
+   "id": "ayleid/BathHalls/301",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -4418,7 +4550,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/290",
+   "id": "ayleid/BathHalls/302",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4429,7 +4561,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/291",
+   "id": "ayleid/BathHalls/303",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4440,7 +4572,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/292",
+   "id": "ayleid/BathHalls/304",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4451,7 +4583,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/293",
+   "id": "ayleid/BathHalls/305",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -4462,7 +4594,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/294",
+   "id": "ayleid/BathHalls/306",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4473,7 +4605,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/295",
+   "id": "ayleid/BathHalls/307",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4484,7 +4616,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/296",
+   "id": "ayleid/BathHalls/308",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4495,7 +4627,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/297",
+   "id": "ayleid/BathHalls/309",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4506,7 +4638,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/298",
+   "id": "ayleid/BathHalls/310",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4517,7 +4649,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/299",
+   "id": "ayleid/BathHalls/311",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -4528,7 +4660,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/300",
+   "id": "ayleid/BathHalls/312",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4539,7 +4671,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/301",
+   "id": "ayleid/BathHalls/313",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4550,7 +4682,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/302",
+   "id": "ayleid/BathHalls/314",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4561,7 +4693,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/303",
+   "id": "ayleid/BathHalls/315",
    "mesh": "ARGAyTarnish515_WallNiche0",
    "type": "STAT",
    "position": [
@@ -4572,7 +4704,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/304",
+   "id": "ayleid/BathHalls/316",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4583,7 +4715,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/305",
+   "id": "ayleid/BathHalls/317",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4594,7 +4726,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/306",
+   "id": "ayleid/BathHalls/318",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4605,7 +4737,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/307",
+   "id": "ayleid/BathHalls/319",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4616,7 +4748,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/308",
+   "id": "ayleid/BathHalls/320",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4627,7 +4759,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/309",
+   "id": "ayleid/BathHalls/321",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4638,7 +4770,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/310",
+   "id": "ayleid/BathHalls/322",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4649,7 +4781,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/311",
+   "id": "ayleid/BathHalls/323",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4660,7 +4792,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/312",
+   "id": "ayleid/BathHalls/324",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4671,7 +4803,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/313",
+   "id": "ayleid/BathHalls/325",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4682,7 +4814,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/314",
+   "id": "ayleid/BathHalls/326",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4693,7 +4825,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/315",
+   "id": "ayleid/BathHalls/327",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4704,7 +4836,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/316",
+   "id": "ayleid/BathHalls/328",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -4715,7 +4847,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/317",
+   "id": "ayleid/BathHalls/329",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -4726,7 +4858,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/318",
+   "id": "ayleid/BathHalls/330",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -4737,7 +4869,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/319",
+   "id": "ayleid/BathHalls/331",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -4748,7 +4880,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/320",
+   "id": "ayleid/BathHalls/332",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -4759,7 +4891,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/321",
+   "id": "ayleid/BathHalls/333",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4770,7 +4902,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/322",
+   "id": "ayleid/BathHalls/334",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4781,7 +4913,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/323",
+   "id": "ayleid/BathHalls/335",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -4792,7 +4924,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/324",
+   "id": "ayleid/BathHalls/336",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -4803,7 +4935,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/325",
+   "id": "ayleid/BathHalls/337",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4814,7 +4946,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/326",
+   "id": "ayleid/BathHalls/338",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4825,7 +4957,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/327",
+   "id": "ayleid/BathHalls/339",
    "mesh": "ARGAyTarnish665_WallPlain2",
    "type": "STAT",
    "position": [
@@ -4836,7 +4968,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/328",
+   "id": "ayleid/BathHalls/340",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -4847,7 +4979,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/329",
+   "id": "ayleid/BathHalls/341",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -4858,7 +4990,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/330",
+   "id": "ayleid/BathHalls/342",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -4869,7 +5001,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/331",
+   "id": "ayleid/BathHalls/343",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -4880,7 +5012,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/332",
+   "id": "ayleid/BathHalls/344",
    "mesh": "ARGAyTarnish665_WallPlain1",
    "type": "STAT",
    "position": [
@@ -4891,7 +5023,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/333",
+   "id": "ayleid/BathHalls/345",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -4902,7 +5034,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/334",
+   "id": "ayleid/BathHalls/346",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -4913,7 +5045,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/335",
+   "id": "ayleid/BathHalls/347",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4924,7 +5056,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/336",
+   "id": "ayleid/BathHalls/348",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4935,7 +5067,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/337",
+   "id": "ayleid/BathHalls/349",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -4946,7 +5078,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/338",
+   "id": "ayleid/BathHalls/350",
    "mesh": "ARGAyTarnish515_WallWide",
    "type": "STAT",
    "position": [
@@ -4957,7 +5089,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/339",
+   "id": "ayleid/BathHalls/351",
    "mesh": "ARGAyTarnish65_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -4968,7 +5100,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/340",
+   "id": "ayleid/BathHalls/352",
    "mesh": "ARGAyTarnish-85_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -4979,7 +5111,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/341",
+   "id": "ayleid/BathHalls/353",
    "mesh": "ARGAyTarnish-235_StripTopTwo",
    "type": "STAT",
    "position": [
@@ -4990,7 +5122,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/342",
+   "id": "ayleid/BathHalls/354",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -5001,7 +5133,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/343",
+   "id": "ayleid/BathHalls/355",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -5012,7 +5144,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/344",
+   "id": "ayleid/BathHalls/356",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5023,7 +5155,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/345",
+   "id": "ayleid/BathHalls/357",
    "mesh": "ARGAyTarnish515_WallBroken2",
    "type": "STAT",
    "position": [
@@ -5034,7 +5166,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/346",
+   "id": "ayleid/BathHalls/358",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5045,7 +5177,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/347",
+   "id": "ayleid/BathHalls/359",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5056,7 +5188,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/348",
+   "id": "ayleid/BathHalls/360",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5067,7 +5199,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/349",
+   "id": "ayleid/BathHalls/361",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -5078,7 +5210,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/350",
+   "id": "ayleid/BathHalls/362",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5089,7 +5221,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/351",
+   "id": "ayleid/BathHalls/363",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5100,7 +5232,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/352",
+   "id": "ayleid/BathHalls/364",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5111,7 +5243,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/353",
+   "id": "ayleid/BathHalls/365",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -5122,7 +5254,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/354",
+   "id": "ayleid/BathHalls/366",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5133,7 +5265,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/355",
+   "id": "ayleid/BathHalls/367",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -5144,7 +5276,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/356",
+   "id": "ayleid/BathHalls/368",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5155,7 +5287,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/357",
+   "id": "ayleid/BathHalls/369",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5166,7 +5298,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/358",
+   "id": "ayleid/BathHalls/370",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5177,7 +5309,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/359",
+   "id": "ayleid/BathHalls/371",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5188,7 +5320,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/360",
+   "id": "ayleid/BathHalls/372",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -5199,7 +5331,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/361",
+   "id": "ayleid/BathHalls/373",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5210,7 +5342,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/362",
+   "id": "ayleid/BathHalls/374",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5221,7 +5353,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/363",
+   "id": "ayleid/BathHalls/375",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5232,7 +5364,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/364",
+   "id": "ayleid/BathHalls/376",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -5243,7 +5375,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/365",
+   "id": "ayleid/BathHalls/377",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5254,7 +5386,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/366",
+   "id": "ayleid/BathHalls/378",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -5265,7 +5397,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/367",
+   "id": "ayleid/BathHalls/379",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -5276,7 +5408,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/368",
+   "id": "ayleid/BathHalls/380",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -5287,7 +5419,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/369",
+   "id": "ayleid/BathHalls/381",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5298,7 +5430,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/370",
+   "id": "ayleid/BathHalls/382",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -5309,7 +5441,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/371",
+   "id": "ayleid/BathHalls/383",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5320,7 +5452,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/372",
+   "id": "ayleid/BathHalls/384",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5331,7 +5463,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/373",
+   "id": "ayleid/BathHalls/385",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5342,7 +5474,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/374",
+   "id": "ayleid/BathHalls/386",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -5353,7 +5485,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/375",
+   "id": "ayleid/BathHalls/387",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -5364,7 +5496,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/376",
+   "id": "ayleid/BathHalls/388",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5375,7 +5507,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/377",
+   "id": "ayleid/BathHalls/389",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5386,7 +5518,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/378",
+   "id": "ayleid/BathHalls/390",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5397,7 +5529,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/379",
+   "id": "ayleid/BathHalls/391",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5408,7 +5540,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/380",
+   "id": "ayleid/BathHalls/392",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -5419,7 +5551,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/381",
+   "id": "ayleid/BathHalls/393",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5430,7 +5562,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/382",
+   "id": "ayleid/BathHalls/394",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -5441,7 +5573,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/383",
+   "id": "ayleid/BathHalls/395",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -5452,7 +5584,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/384",
+   "id": "ayleid/BathHalls/396",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5463,7 +5595,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/385",
+   "id": "ayleid/BathHalls/397",
    "mesh": "ARGAyTarnish515_WallPlain2",
    "type": "STAT",
    "position": [
@@ -5474,7 +5606,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/386",
+   "id": "ayleid/BathHalls/398",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5485,7 +5617,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/387",
+   "id": "ayleid/BathHalls/399",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5496,7 +5628,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/388",
+   "id": "ayleid/BathHalls/400",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5507,7 +5639,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/389",
+   "id": "ayleid/BathHalls/401",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -5518,7 +5650,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/390",
+   "id": "ayleid/BathHalls/402",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5529,7 +5661,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/391",
+   "id": "ayleid/BathHalls/403",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5540,7 +5672,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/392",
+   "id": "ayleid/BathHalls/404",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5551,7 +5683,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/393",
+   "id": "ayleid/BathHalls/405",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -5562,7 +5694,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/394",
+   "id": "ayleid/BathHalls/406",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5573,7 +5705,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/395",
+   "id": "ayleid/BathHalls/407",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5584,7 +5716,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/396",
+   "id": "ayleid/BathHalls/408",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5595,7 +5727,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/397",
+   "id": "ayleid/BathHalls/409",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5606,7 +5738,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/398",
+   "id": "ayleid/BathHalls/410",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -5617,7 +5749,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/399",
+   "id": "ayleid/BathHalls/411",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5628,7 +5760,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/400",
+   "id": "ayleid/BathHalls/412",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5639,7 +5771,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/401",
+   "id": "ayleid/BathHalls/413",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5650,7 +5782,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/402",
+   "id": "ayleid/BathHalls/414",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -5661,7 +5793,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/403",
+   "id": "ayleid/BathHalls/415",
    "mesh": "ARGAyTarnish515_WallPlain2",
    "type": "STAT",
    "position": [
@@ -5672,7 +5804,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/404",
+   "id": "ayleid/BathHalls/416",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5683,7 +5815,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/405",
+   "id": "ayleid/BathHalls/417",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -5694,7 +5826,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/406",
+   "id": "ayleid/BathHalls/418",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -5705,7 +5837,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/407",
+   "id": "ayleid/BathHalls/419",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -5716,7 +5848,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/408",
+   "id": "ayleid/BathHalls/420",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5727,7 +5859,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/409",
+   "id": "ayleid/BathHalls/421",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -5738,7 +5870,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/410",
+   "id": "ayleid/BathHalls/422",
    "mesh": "ARGAyTarnish65_WallPlain0",
    "type": "STAT",
    "position": [
@@ -5749,7 +5881,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/411",
+   "id": "ayleid/BathHalls/423",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -5760,7 +5892,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/412",
+   "id": "ayleid/BathHalls/424",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5771,7 +5903,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/413",
+   "id": "ayleid/BathHalls/425",
    "mesh": "ARGAyTarnish665_WallNiche0",
    "type": "STAT",
    "position": [
@@ -5782,7 +5914,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/414",
+   "id": "ayleid/BathHalls/426",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -5793,7 +5925,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/415",
+   "id": "ayleid/BathHalls/427",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -5804,7 +5936,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/416",
+   "id": "ayleid/BathHalls/428",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -5815,7 +5947,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/417",
+   "id": "ayleid/BathHalls/429",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -5826,7 +5958,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/418",
+   "id": "ayleid/BathHalls/430",
    "mesh": "ARGAyTarnish665_WallPlain0",
    "type": "STAT",
    "position": [
@@ -5837,7 +5969,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/419",
+   "id": "ayleid/BathHalls/431",
    "mesh": "ARGAyTarnish215_StripMid",
    "type": "STAT",
    "position": [
@@ -5848,7 +5980,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/420",
+   "id": "ayleid/BathHalls/432",
    "mesh": "ARGAyTarnish65_StripTop",
    "type": "STAT",
    "position": [
@@ -5859,7 +5991,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/421",
+   "id": "ayleid/BathHalls/433",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -5870,7 +6002,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/422",
+   "id": "ayleid/BathHalls/434",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5881,7 +6013,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/423",
+   "id": "ayleid/BathHalls/435",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -5892,7 +6024,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/424",
+   "id": "ayleid/BathHalls/436",
    "mesh": "ARGAyTarnish515_WallWide",
    "type": "STAT",
    "position": [
@@ -5903,7 +6035,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/425",
+   "id": "ayleid/BathHalls/437",
    "mesh": "ARGAyTarnish65_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -5914,7 +6046,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/426",
+   "id": "ayleid/BathHalls/438",
    "mesh": "ARGAyTarnish-85_StripMidTwo",
    "type": "STAT",
    "position": [
@@ -5925,7 +6057,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/427",
+   "id": "ayleid/BathHalls/439",
    "mesh": "ARGAyTarnish-235_StripTopTwo",
    "type": "STAT",
    "position": [
@@ -5936,7 +6068,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/428",
+   "id": "ayleid/BathHalls/440",
    "mesh": "ARGAyTarnish665_WallArch0",
    "type": "STAT",
    "position": [
@@ -5947,7 +6079,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/429",
+   "id": "ayleid/BathHalls/441",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -5958,7 +6090,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/430",
+   "id": "ayleid/BathHalls/442",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -5969,7 +6101,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/431",
+   "id": "ayleid/BathHalls/443",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -5980,7 +6112,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/432",
+   "id": "ayleid/BathHalls/444",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -5991,7 +6123,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/433",
+   "id": "ayleid/BathHalls/445",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6002,7 +6134,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/434",
+   "id": "ayleid/BathHalls/446",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6013,7 +6145,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/435",
+   "id": "ayleid/BathHalls/447",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -6024,7 +6156,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/436",
+   "id": "ayleid/BathHalls/448",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6035,7 +6167,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/437",
+   "id": "ayleid/BathHalls/449",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6046,7 +6178,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/438",
+   "id": "ayleid/BathHalls/450",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6057,7 +6189,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/439",
+   "id": "ayleid/BathHalls/451",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -6068,7 +6200,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/440",
+   "id": "ayleid/BathHalls/452",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6079,7 +6211,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/441",
+   "id": "ayleid/BathHalls/453",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -6090,7 +6222,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/442",
+   "id": "ayleid/BathHalls/454",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6101,7 +6233,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/443",
+   "id": "ayleid/BathHalls/455",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6112,7 +6244,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/444",
+   "id": "ayleid/BathHalls/456",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6123,7 +6255,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/445",
+   "id": "ayleid/BathHalls/457",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6134,7 +6266,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/446",
+   "id": "ayleid/BathHalls/458",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -6145,7 +6277,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/447",
+   "id": "ayleid/BathHalls/459",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6156,7 +6288,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/448",
+   "id": "ayleid/BathHalls/460",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6167,7 +6299,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/449",
+   "id": "ayleid/BathHalls/461",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6178,7 +6310,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/450",
+   "id": "ayleid/BathHalls/462",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -6189,7 +6321,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/451",
+   "id": "ayleid/BathHalls/463",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6200,7 +6332,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/452",
+   "id": "ayleid/BathHalls/464",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -6211,7 +6343,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/453",
+   "id": "ayleid/BathHalls/465",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -6222,7 +6354,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/454",
+   "id": "ayleid/BathHalls/466",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -6233,7 +6365,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/455",
+   "id": "ayleid/BathHalls/467",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6244,7 +6376,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/456",
+   "id": "ayleid/BathHalls/468",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -6255,7 +6387,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/457",
+   "id": "ayleid/BathHalls/469",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6266,7 +6398,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/458",
+   "id": "ayleid/BathHalls/470",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6277,7 +6409,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/459",
+   "id": "ayleid/BathHalls/471",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6288,7 +6420,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/460",
+   "id": "ayleid/BathHalls/472",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -6299,7 +6431,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/461",
+   "id": "ayleid/BathHalls/473",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -6310,7 +6442,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/462",
+   "id": "ayleid/BathHalls/474",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6321,7 +6453,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/463",
+   "id": "ayleid/BathHalls/475",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6332,7 +6464,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/464",
+   "id": "ayleid/BathHalls/476",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6343,7 +6475,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/465",
+   "id": "ayleid/BathHalls/477",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6354,7 +6486,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/466",
+   "id": "ayleid/BathHalls/478",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -6365,7 +6497,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/467",
+   "id": "ayleid/BathHalls/479",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6376,7 +6508,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/468",
+   "id": "ayleid/BathHalls/480",
    "mesh": "ARGAyTarnish65_WallPlain0",
    "type": "STAT",
    "position": [
@@ -6387,7 +6519,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/469",
+   "id": "ayleid/BathHalls/481",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -6398,7 +6530,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/470",
+   "id": "ayleid/BathHalls/482",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6409,7 +6541,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/471",
+   "id": "ayleid/BathHalls/483",
    "mesh": "ARGAyTarnish515_WallPlain0",
    "type": "STAT",
    "position": [
@@ -6420,7 +6552,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/472",
+   "id": "ayleid/BathHalls/484",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6431,7 +6563,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/473",
+   "id": "ayleid/BathHalls/485",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6442,7 +6574,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/474",
+   "id": "ayleid/BathHalls/486",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6453,7 +6585,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/475",
+   "id": "ayleid/BathHalls/487",
    "mesh": "ARGAyTarnish515_WallArch0",
    "type": "STAT",
    "position": [
@@ -6464,7 +6596,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/476",
+   "id": "ayleid/BathHalls/488",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6475,7 +6607,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/477",
+   "id": "ayleid/BathHalls/489",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6486,7 +6618,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/478",
+   "id": "ayleid/BathHalls/490",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6497,7 +6629,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/479",
+   "id": "ayleid/BathHalls/491",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -6508,7 +6640,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/480",
+   "id": "ayleid/BathHalls/492",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6519,7 +6651,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/481",
+   "id": "ayleid/BathHalls/493",
    "mesh": "ARGAySluiceBay",
    "type": "STAT",
    "position": [
@@ -6530,7 +6662,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/482",
+   "id": "ayleid/BathHalls/494",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6541,7 +6673,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/483",
+   "id": "ayleid/BathHalls/495",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6552,7 +6684,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/484",
+   "id": "ayleid/BathHalls/496",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6563,7 +6695,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/485",
+   "id": "ayleid/BathHalls/497",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -6574,7 +6706,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/486",
+   "id": "ayleid/BathHalls/498",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6585,7 +6717,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/487",
+   "id": "ayleid/BathHalls/499",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6596,7 +6728,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/488",
+   "id": "ayleid/BathHalls/500",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6607,7 +6739,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/489",
+   "id": "ayleid/BathHalls/501",
    "mesh": "ARGAyLedge",
    "type": "STAT",
    "position": [
@@ -6618,7 +6750,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/490",
+   "id": "ayleid/BathHalls/502",
    "mesh": "ARGAyTarnish515_WallNiche0",
    "type": "STAT",
    "position": [
@@ -6629,7 +6761,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/491",
+   "id": "ayleid/BathHalls/503",
    "mesh": "ARGAyTarnish65_StripMid",
    "type": "STAT",
    "position": [
@@ -6640,7 +6772,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/492",
+   "id": "ayleid/BathHalls/504",
    "mesh": "ARGAyTarnish-85_StripMid",
    "type": "STAT",
    "position": [
@@ -6651,7 +6783,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/493",
+   "id": "ayleid/BathHalls/505",
    "mesh": "ARGAyTarnish-235_StripTop",
    "type": "STAT",
    "position": [
@@ -6662,7 +6794,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/494",
+   "id": "ayleid/BathHalls/506",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -6673,7 +6805,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/495",
+   "id": "ayleid/BathHalls/507",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -6684,7 +6816,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/496",
+   "id": "ayleid/BathHalls/508",
    "mesh": "ARGAyTarnish65_LilyWall",
    "type": "STAT",
    "position": [
@@ -6695,7 +6827,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/497",
+   "id": "ayleid/BathHalls/509",
    "mesh": "ARGAyTarnish65_WallPlain1",
    "type": "STAT",
    "position": [
@@ -6706,7 +6838,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/498",
+   "id": "ayleid/BathHalls/510",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -6717,224 +6849,92 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/499",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    735.0,
-    -525.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/500",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    735.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/501",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    735.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/502",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    735.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/503",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    945.0,
-    -525.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/504",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    945.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/505",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    945.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/506",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    945.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/507",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1155.0,
-    -525.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/508",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1155.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/509",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1155.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/510",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    -525.0,
-    1155.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
    "id": "ayleid/BathHalls/511",
-   "mesh": "ARGAyTarnish515_PierIn",
+   "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1365.0,
+    735.0,
     -525.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/512",
-   "mesh": "ARGAyTarnish65_PierUpIn",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1365.0,
+    735.0,
     -210.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/513",
-   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1365.0,
+    735.0,
     -105.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/514",
-   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1365.0,
+    735.0,
     0.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/515",
-   "mesh": "ARGAyTarnish515_PierIn",
+   "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1785.0,
+    945.0,
     -525.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/516",
-   "mesh": "ARGAyTarnish65_PierUpIn",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1785.0,
+    945.0,
     -210.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/517",
-   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1785.0,
+    945.0,
     -105.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/518",
-   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
     -525.0,
-    1785.0,
+    945.0,
     0.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/519",
@@ -6942,7 +6942,7 @@
    "type": "STAT",
    "position": [
     -525.0,
-    1995.0,
+    1155.0,
     -525.0
    ],
    "yaw": 1.5708
@@ -6953,7 +6953,7 @@
    "type": "STAT",
    "position": [
     -525.0,
-    1995.0,
+    1155.0,
     -210.0
    ],
    "yaw": 1.5708
@@ -6964,7 +6964,7 @@
    "type": "STAT",
    "position": [
     -525.0,
-    1995.0,
+    1155.0,
     -105.0
    ],
    "yaw": 1.5708
@@ -6975,57 +6975,189 @@
    "type": "STAT",
    "position": [
     -525.0,
-    1995.0,
+    1155.0,
     0.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/523",
-   "mesh": "ARGAyTarnish515_PierHalf",
+   "mesh": "ARGAyTarnish515_PierIn",
    "type": "STAT",
    "position": [
     -525.0,
-    2205.0,
+    1365.0,
     -525.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/524",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "mesh": "ARGAyTarnish65_PierUpIn",
    "type": "STAT",
    "position": [
     -525.0,
-    2205.0,
+    1365.0,
     -210.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/525",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "mesh": "ARGAyTarnish-85_PierUpIn",
    "type": "STAT",
    "position": [
     -525.0,
-    2205.0,
+    1365.0,
     -105.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/526",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "mesh": "ARGAyTarnish-235_PierUpIn",
    "type": "STAT",
    "position": [
     -525.0,
-    2205.0,
+    1365.0,
     0.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/527",
+   "mesh": "ARGAyTarnish515_PierIn",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1785.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/528",
+   "mesh": "ARGAyTarnish65_PierUpIn",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1785.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/529",
+   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1785.0,
+    -105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/530",
+   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1785.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/531",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1995.0,
+    -525.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/532",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1995.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/533",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1995.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/534",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1995.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/535",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2205.0,
+    -525.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/536",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2205.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/537",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2205.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/538",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2205.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/539",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -7036,7 +7168,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/528",
+   "id": "ayleid/BathHalls/540",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7047,7 +7179,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/529",
+   "id": "ayleid/BathHalls/541",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7058,7 +7190,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/530",
+   "id": "ayleid/BathHalls/542",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7069,7 +7201,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/531",
+   "id": "ayleid/BathHalls/543",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -7080,7 +7212,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/532",
+   "id": "ayleid/BathHalls/544",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7091,7 +7223,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/533",
+   "id": "ayleid/BathHalls/545",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -7102,7 +7234,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/534",
+   "id": "ayleid/BathHalls/546",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7113,7 +7245,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/535",
+   "id": "ayleid/BathHalls/547",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7124,7 +7256,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/536",
+   "id": "ayleid/BathHalls/548",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7135,7 +7267,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/537",
+   "id": "ayleid/BathHalls/549",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -7146,7 +7278,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/538",
+   "id": "ayleid/BathHalls/550",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7157,7 +7289,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/539",
+   "id": "ayleid/BathHalls/551",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7168,7 +7300,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/540",
+   "id": "ayleid/BathHalls/552",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7179,7 +7311,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/541",
+   "id": "ayleid/BathHalls/553",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7190,7 +7322,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/542",
+   "id": "ayleid/BathHalls/554",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
@@ -7201,172 +7333,172 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/543",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    105.0,
-    -105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/544",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    105.0,
-    210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/545",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    315.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/546",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    315.0,
-    105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/547",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    315.0,
-    210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/548",
-   "mesh": "ARGAyTarnish65_PierOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    525.0,
-    -210.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/549",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    525.0,
-    105.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/550",
-   "mesh": "ARGAyTarnish665_PierOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    -630.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/551",
-   "mesh": "ARGAyTarnish215_PierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    -315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/552",
-   "mesh": "ARGAyTarnish65_PierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/553",
-   "mesh": "ARGAyTarnish-85_PierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    -105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/554",
-   "mesh": "ARGAyTarnish-235_PierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BathHalls/555",
-   "mesh": "ARGAyTarnish665_PierHalf",
+   "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
     -105.0,
-    1575.0,
-    -630.0
+    105.0,
+    -105.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/556",
-   "mesh": "ARGAyTarnish215_PierUpHalf",
+   "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
     -105.0,
-    1575.0,
-    -315.0
+    105.0,
+    210.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/557",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
     -105.0,
-    1575.0,
+    315.0,
     -210.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/558",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    315.0,
+    105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/559",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    315.0,
+    210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/560",
+   "mesh": "ARGAyTarnish65_PierOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    525.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/561",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    525.0,
+    105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/562",
+   "mesh": "ARGAyTarnish665_PierOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    -630.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/563",
+   "mesh": "ARGAyTarnish215_PierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    -315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/564",
+   "mesh": "ARGAyTarnish65_PierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/565",
+   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    -105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/566",
+   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/567",
+   "mesh": "ARGAyTarnish665_PierHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1575.0,
+    -630.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/568",
+   "mesh": "ARGAyTarnish215_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1575.0,
+    -315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/569",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1575.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/570",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -7377,7 +7509,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/559",
+   "id": "ayleid/BathHalls/571",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7388,7 +7520,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/560",
+   "id": "ayleid/BathHalls/572",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7399,7 +7531,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/561",
+   "id": "ayleid/BathHalls/573",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7410,7 +7542,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/562",
+   "id": "ayleid/BathHalls/574",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7421,7 +7553,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/563",
+   "id": "ayleid/BathHalls/575",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7432,7 +7564,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/564",
+   "id": "ayleid/BathHalls/576",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
@@ -7443,7 +7575,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/565",
+   "id": "ayleid/BathHalls/577",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -7454,7 +7586,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/566",
+   "id": "ayleid/BathHalls/578",
    "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
@@ -7465,7 +7597,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/567",
+   "id": "ayleid/BathHalls/579",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -7476,7 +7608,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/568",
+   "id": "ayleid/BathHalls/580",
    "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
@@ -7487,7 +7619,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/569",
+   "id": "ayleid/BathHalls/581",
    "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
@@ -7498,7 +7630,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/570",
+   "id": "ayleid/BathHalls/582",
    "mesh": "ARGAyTarnish65_PierOut",
    "type": "STAT",
    "position": [
@@ -7509,7 +7641,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/571",
+   "id": "ayleid/BathHalls/583",
    "mesh": "ARGAyPierUpOut",
    "type": "STAT",
    "position": [
@@ -7520,7 +7652,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/572",
+   "id": "ayleid/BathHalls/584",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -7531,7 +7663,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/573",
+   "id": "ayleid/BathHalls/585",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7542,7 +7674,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/574",
+   "id": "ayleid/BathHalls/586",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7553,7 +7685,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/575",
+   "id": "ayleid/BathHalls/587",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7564,7 +7696,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/576",
+   "id": "ayleid/BathHalls/588",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7575,7 +7707,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/577",
+   "id": "ayleid/BathHalls/589",
    "mesh": "ARGAyTarnish665_PierHalf",
    "type": "STAT",
    "position": [
@@ -7586,7 +7718,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/578",
+   "id": "ayleid/BathHalls/590",
    "mesh": "ARGAyTarnish215_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7597,7 +7729,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/579",
+   "id": "ayleid/BathHalls/591",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7608,7 +7740,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/580",
+   "id": "ayleid/BathHalls/592",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -7619,7 +7751,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/581",
+   "id": "ayleid/BathHalls/593",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7630,7 +7762,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/582",
+   "id": "ayleid/BathHalls/594",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7641,7 +7773,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/583",
+   "id": "ayleid/BathHalls/595",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7652,7 +7784,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/584",
+   "id": "ayleid/BathHalls/596",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -7663,7 +7795,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/585",
+   "id": "ayleid/BathHalls/597",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7674,7 +7806,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/586",
+   "id": "ayleid/BathHalls/598",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7685,7 +7817,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/587",
+   "id": "ayleid/BathHalls/599",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -7696,7 +7828,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/588",
+   "id": "ayleid/BathHalls/600",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7707,7 +7839,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/589",
+   "id": "ayleid/BathHalls/601",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7718,7 +7850,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/590",
+   "id": "ayleid/BathHalls/602",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7729,7 +7861,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/591",
+   "id": "ayleid/BathHalls/603",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -7740,7 +7872,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/592",
+   "id": "ayleid/BathHalls/604",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7751,7 +7883,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/593",
+   "id": "ayleid/BathHalls/605",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7762,7 +7894,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/594",
+   "id": "ayleid/BathHalls/606",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -7773,7 +7905,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/595",
+   "id": "ayleid/BathHalls/607",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -7784,7 +7916,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/596",
+   "id": "ayleid/BathHalls/608",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -7795,194 +7927,194 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/597",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    735.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/598",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    735.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/599",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    735.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/600",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    735.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/601",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    945.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/602",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    945.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/603",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    945.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/604",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    945.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/605",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    1155.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/606",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    1155.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/607",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    1155.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/608",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    525.0,
-    1155.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
    "id": "ayleid/BathHalls/609",
-   "mesh": "ARGAyTarnish515_PierIn",
+   "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
     525.0,
-    1365.0,
+    735.0,
     -525.0
    ],
-   "yaw": -3.14159
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/610",
-   "mesh": "ARGAyTarnish65_PierUpIn",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
     525.0,
-    1365.0,
+    735.0,
     -210.0
    ],
-   "yaw": -3.14159
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/611",
-   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
     525.0,
-    1365.0,
+    735.0,
     -105.0
    ],
-   "yaw": -3.14159
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/612",
-   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
     525.0,
-    1365.0,
+    735.0,
     0.0
    ],
-   "yaw": -3.14159
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/613",
-   "mesh": "ARGAyTarnish515_PierIn",
+   "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
     525.0,
-    1785.0,
+    945.0,
     -525.0
    ],
    "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/614",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    945.0,
+    -210.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/615",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    945.0,
+    -105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/616",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    945.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/617",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/618",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    -210.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/619",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    -105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/620",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/621",
+   "mesh": "ARGAyTarnish515_PierIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1365.0,
+    -525.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/622",
+   "mesh": "ARGAyTarnish65_PierUpIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1365.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/623",
+   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1365.0,
+    -105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/624",
+   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/625",
+   "mesh": "ARGAyTarnish515_PierIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1785.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/626",
    "mesh": "ARGAyTarnish65_PierUpIn",
    "type": "STAT",
    "position": [
@@ -7993,7 +8125,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/615",
+   "id": "ayleid/BathHalls/627",
    "mesh": "ARGAyTarnish-85_PierUpIn",
    "type": "STAT",
    "position": [
@@ -8004,7 +8136,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/616",
+   "id": "ayleid/BathHalls/628",
    "mesh": "ARGAyTarnish-235_PierUpIn",
    "type": "STAT",
    "position": [
@@ -8015,7 +8147,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/617",
+   "id": "ayleid/BathHalls/629",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -8026,7 +8158,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/618",
+   "id": "ayleid/BathHalls/630",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8037,7 +8169,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/619",
+   "id": "ayleid/BathHalls/631",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8048,7 +8180,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/620",
+   "id": "ayleid/BathHalls/632",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8059,7 +8191,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/621",
+   "id": "ayleid/BathHalls/633",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8070,7 +8202,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/622",
+   "id": "ayleid/BathHalls/634",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -8081,7 +8213,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/623",
+   "id": "ayleid/BathHalls/635",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8092,7 +8224,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/624",
+   "id": "ayleid/BathHalls/636",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8103,7 +8235,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/625",
+   "id": "ayleid/BathHalls/637",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8114,7 +8246,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/626",
+   "id": "ayleid/BathHalls/638",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8125,7 +8257,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/627",
+   "id": "ayleid/BathHalls/639",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -8136,7 +8268,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/628",
+   "id": "ayleid/BathHalls/640",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8147,7 +8279,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/629",
+   "id": "ayleid/BathHalls/641",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8158,7 +8290,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/630",
+   "id": "ayleid/BathHalls/642",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8169,7 +8301,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/631",
+   "id": "ayleid/BathHalls/643",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -8180,176 +8312,44 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/632",
-   "mesh": "ARGAyTarnish665_PierHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    1995.0,
-    -630.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/633",
-   "mesh": "ARGAyTarnish215_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    1995.0,
-    -315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/634",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    1995.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/635",
-   "mesh": "ARGAyTarnish665_PierHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    2205.0,
-    -630.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/636",
-   "mesh": "ARGAyTarnish215_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    2205.0,
-    -315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/637",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    735.0,
-    2205.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/638",
-   "mesh": "ARGAyTarnish515_PierIn",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1785.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/639",
-   "mesh": "ARGAyTarnish65_PierUpIn",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1785.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/640",
-   "mesh": "ARGAyTarnish-85_PierUpIn",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1785.0,
-    -105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/641",
-   "mesh": "ARGAyTarnish-235_PierUpIn",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1785.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/642",
-   "mesh": "ARGAyTarnish665_PierOut",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1995.0,
-    -630.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/643",
-   "mesh": "ARGAyTarnish215_PierUpOut",
-   "type": "STAT",
-   "position": [
-    945.0,
-    1995.0,
-    -315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
    "id": "ayleid/BathHalls/644",
-   "mesh": "ARGAyTarnish65_PierUpOut",
+   "mesh": "ARGAyTarnish665_PierHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     1995.0,
-    -210.0
+    -630.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/645",
-   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "mesh": "ARGAyTarnish215_PierUpHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     1995.0,
-    -105.0
+    -315.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/646",
-   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     1995.0,
-    0.0
+    -210.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/647",
-   "mesh": "ARGAyTarnish665_PierOut",
+   "mesh": "ARGAyTarnish665_PierHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     2205.0,
     -630.0
    ],
@@ -8357,10 +8357,10 @@
   },
   {
    "id": "ayleid/BathHalls/648",
-   "mesh": "ARGAyTarnish215_PierUpOut",
+   "mesh": "ARGAyTarnish215_PierUpHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     2205.0,
     -315.0
    ],
@@ -8368,10 +8368,10 @@
   },
   {
    "id": "ayleid/BathHalls/649",
-   "mesh": "ARGAyTarnish65_PierUpOut",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
-    945.0,
+    735.0,
     2205.0,
     -210.0
    ],
@@ -8379,138 +8379,270 @@
   },
   {
    "id": "ayleid/BathHalls/650",
-   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "mesh": "ARGAyTarnish515_PierIn",
    "type": "STAT",
    "position": [
     945.0,
-    2205.0,
-    -105.0
+    1785.0,
+    -525.0
    ],
-   "yaw": -3.14159
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/651",
-   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "mesh": "ARGAyTarnish65_PierUpIn",
    "type": "STAT",
    "position": [
     945.0,
-    2205.0,
-    0.0
+    1785.0,
+    -210.0
    ],
-   "yaw": -3.14159
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/652",
-   "mesh": "ARGAyTarnish515_PierHalf",
+   "mesh": "ARGAyTarnish-85_PierUpIn",
    "type": "STAT",
    "position": [
     945.0,
-    2415.0,
-    -525.0
+    1785.0,
+    -105.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/653",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "mesh": "ARGAyTarnish-235_PierUpIn",
    "type": "STAT",
    "position": [
     945.0,
-    2415.0,
-    -210.0
+    1785.0,
+    0.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/654",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
     945.0,
-    2415.0,
-    -105.0
+    1995.0,
+    -630.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/655",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
     945.0,
-    2415.0,
-    0.0
+    1995.0,
+    -315.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/656",
-   "mesh": "ARGAyTarnish65_PierIn",
+   "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
     945.0,
-    2625.0,
+    1995.0,
     -210.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/657",
-   "mesh": "ARGAyTarnish515_PierHalf",
+   "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
-    1155.0,
-    1785.0,
-    -525.0
+    945.0,
+    1995.0,
+    -105.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/658",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
-    1155.0,
-    1785.0,
-    -210.0
+    945.0,
+    1995.0,
+    0.0
    ],
-   "yaw": -0.0
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BathHalls/659",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
-    1155.0,
-    1785.0,
-    -105.0
+    945.0,
+    2205.0,
+    -630.0
    ],
-   "yaw": -0.0
+   "yaw": -3.14159
   },
   {
    "id": "ayleid/BathHalls/660",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
-    1155.0,
-    1785.0,
-    0.0
+    945.0,
+    2205.0,
+    -315.0
    ],
-   "yaw": -0.0
+   "yaw": -3.14159
   },
   {
    "id": "ayleid/BathHalls/661",
-   "mesh": "ARGAyTarnish65_PierHalf",
+   "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
-    1155.0,
-    2625.0,
+    945.0,
+    2205.0,
     -210.0
    ],
    "yaw": -3.14159
   },
   {
    "id": "ayleid/BathHalls/662",
+   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2205.0,
+    -105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/663",
+   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2205.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/664",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/665",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/666",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2415.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/667",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/668",
+   "mesh": "ARGAyTarnish65_PierIn",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2625.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/669",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    1785.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/670",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    1785.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/671",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    1785.0,
+    -105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/672",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    1785.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/673",
+   "mesh": "ARGAyTarnish65_PierHalf",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2625.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/674",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -8521,7 +8653,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/663",
+   "id": "ayleid/BathHalls/675",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8532,7 +8664,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/664",
+   "id": "ayleid/BathHalls/676",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8543,7 +8675,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/665",
+   "id": "ayleid/BathHalls/677",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8554,7 +8686,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/666",
+   "id": "ayleid/BathHalls/678",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -8565,7 +8697,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/667",
+   "id": "ayleid/BathHalls/679",
    "mesh": "ARGAyTarnish515_PierIn",
    "type": "STAT",
    "position": [
@@ -8576,7 +8708,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/668",
+   "id": "ayleid/BathHalls/680",
    "mesh": "ARGAyTarnish65_PierUpIn",
    "type": "STAT",
    "position": [
@@ -8587,7 +8719,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/669",
+   "id": "ayleid/BathHalls/681",
    "mesh": "ARGAyTarnish-85_PierUpIn",
    "type": "STAT",
    "position": [
@@ -8598,7 +8730,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/670",
+   "id": "ayleid/BathHalls/682",
    "mesh": "ARGAyTarnish-235_PierUpIn",
    "type": "STAT",
    "position": [
@@ -8609,7 +8741,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/671",
+   "id": "ayleid/BathHalls/683",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -8620,7 +8752,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/672",
+   "id": "ayleid/BathHalls/684",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8631,7 +8763,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/673",
+   "id": "ayleid/BathHalls/685",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8642,7 +8774,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/674",
+   "id": "ayleid/BathHalls/686",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8653,7 +8785,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/675",
+   "id": "ayleid/BathHalls/687",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8664,7 +8796,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/676",
+   "id": "ayleid/BathHalls/688",
    "mesh": "ARGAyTarnish665_PierOut",
    "type": "STAT",
    "position": [
@@ -8675,7 +8807,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/677",
+   "id": "ayleid/BathHalls/689",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8686,7 +8818,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/678",
+   "id": "ayleid/BathHalls/690",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8697,7 +8829,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/679",
+   "id": "ayleid/BathHalls/691",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8708,7 +8840,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/680",
+   "id": "ayleid/BathHalls/692",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8719,7 +8851,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/681",
+   "id": "ayleid/BathHalls/693",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -8730,7 +8862,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/682",
+   "id": "ayleid/BathHalls/694",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8741,7 +8873,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/683",
+   "id": "ayleid/BathHalls/695",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8752,7 +8884,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/684",
+   "id": "ayleid/BathHalls/696",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -8763,7 +8895,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/685",
+   "id": "ayleid/BathHalls/697",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -8774,176 +8906,44 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/686",
-   "mesh": "ARGAyTarnish665_PierHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    1995.0,
-    -630.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/687",
-   "mesh": "ARGAyTarnish215_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    1995.0,
-    -315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/688",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    1995.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/689",
-   "mesh": "ARGAyTarnish665_PierHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    2205.0,
-    -630.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/690",
-   "mesh": "ARGAyTarnish215_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    2205.0,
-    -315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/691",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    1785.0,
-    2205.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/692",
-   "mesh": "ARGAyTarnish515_PierIn",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1785.0,
-    -525.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/693",
-   "mesh": "ARGAyTarnish65_PierUpIn",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1785.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/694",
-   "mesh": "ARGAyTarnish-85_PierUpIn",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1785.0,
-    -105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/695",
-   "mesh": "ARGAyTarnish-235_PierUpIn",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1785.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/696",
-   "mesh": "ARGAyTarnish665_PierOut",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1995.0,
-    -630.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/697",
-   "mesh": "ARGAyTarnish215_PierUpOut",
-   "type": "STAT",
-   "position": [
-    1995.0,
-    1995.0,
-    -315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
    "id": "ayleid/BathHalls/698",
-   "mesh": "ARGAyTarnish65_PierUpOut",
+   "mesh": "ARGAyTarnish665_PierHalf",
    "type": "STAT",
    "position": [
+    1785.0,
     1995.0,
-    1995.0,
-    -210.0
+    -630.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/699",
-   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "mesh": "ARGAyTarnish215_PierUpHalf",
    "type": "STAT",
    "position": [
+    1785.0,
     1995.0,
-    1995.0,
-    -105.0
+    -315.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/700",
-   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
+    1785.0,
     1995.0,
-    1995.0,
-    0.0
+    -210.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/701",
-   "mesh": "ARGAyTarnish665_PierOut",
+   "mesh": "ARGAyTarnish665_PierHalf",
    "type": "STAT",
    "position": [
-    1995.0,
+    1785.0,
     2205.0,
     -630.0
    ],
@@ -8951,6 +8951,138 @@
   },
   {
    "id": "ayleid/BathHalls/702",
+   "mesh": "ARGAyTarnish215_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    1785.0,
+    2205.0,
+    -315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/703",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    1785.0,
+    2205.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/704",
+   "mesh": "ARGAyTarnish515_PierIn",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1785.0,
+    -525.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/705",
+   "mesh": "ARGAyTarnish65_PierUpIn",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1785.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/706",
+   "mesh": "ARGAyTarnish-85_PierUpIn",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1785.0,
+    -105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/707",
+   "mesh": "ARGAyTarnish-235_PierUpIn",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1785.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/708",
+   "mesh": "ARGAyTarnish665_PierOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    -630.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/709",
+   "mesh": "ARGAyTarnish215_PierUpOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    -315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/710",
+   "mesh": "ARGAyTarnish65_PierUpOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    -210.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/711",
+   "mesh": "ARGAyTarnish-85_PierUpOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    -105.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/712",
+   "mesh": "ARGAyTarnish-235_PierUpOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/713",
+   "mesh": "ARGAyTarnish665_PierOut",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    2205.0,
+    -630.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/714",
    "mesh": "ARGAyTarnish215_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8961,7 +9093,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/703",
+   "id": "ayleid/BathHalls/715",
    "mesh": "ARGAyTarnish65_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8972,7 +9104,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/704",
+   "id": "ayleid/BathHalls/716",
    "mesh": "ARGAyTarnish-85_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8983,7 +9115,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/705",
+   "id": "ayleid/BathHalls/717",
    "mesh": "ARGAyTarnish-235_PierUpOut",
    "type": "STAT",
    "position": [
@@ -8994,7 +9126,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/706",
+   "id": "ayleid/BathHalls/718",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -9005,7 +9137,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/707",
+   "id": "ayleid/BathHalls/719",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9016,7 +9148,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/708",
+   "id": "ayleid/BathHalls/720",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9027,7 +9159,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/709",
+   "id": "ayleid/BathHalls/721",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9038,7 +9170,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/710",
+   "id": "ayleid/BathHalls/722",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -9049,7 +9181,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BathHalls/711",
+   "id": "ayleid/BathHalls/723",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -9060,7 +9192,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/712",
+   "id": "ayleid/BathHalls/724",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9071,7 +9203,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/713",
+   "id": "ayleid/BathHalls/725",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9082,7 +9214,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/714",
+   "id": "ayleid/BathHalls/726",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9093,7 +9225,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/715",
+   "id": "ayleid/BathHalls/727",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -9104,7 +9236,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/716",
+   "id": "ayleid/BathHalls/728",
    "mesh": "ARGAyTarnish515_PierHalf",
    "type": "STAT",
    "position": [
@@ -9115,7 +9247,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/717",
+   "id": "ayleid/BathHalls/729",
    "mesh": "ARGAyTarnish65_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9126,7 +9258,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/718",
+   "id": "ayleid/BathHalls/730",
    "mesh": "ARGAyTarnish-85_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9137,7 +9269,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/719",
+   "id": "ayleid/BathHalls/731",
    "mesh": "ARGAyTarnish-235_PierUpHalf",
    "type": "STAT",
    "position": [
@@ -9148,7 +9280,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/720",
+   "id": "ayleid/BathHalls/732",
    "mesh": "ARGAyTarnish65_PierHalf",
    "type": "STAT",
    "position": [
@@ -9159,7 +9291,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/721",
+   "id": "ayleid/BathHalls/733",
    "mesh": "ARGAyTarnish515_PierIn",
    "type": "STAT",
    "position": [
@@ -9170,7 +9302,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/722",
+   "id": "ayleid/BathHalls/734",
    "mesh": "ARGAyTarnish65_PierUpIn",
    "type": "STAT",
    "position": [
@@ -9181,7 +9313,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/723",
+   "id": "ayleid/BathHalls/735",
    "mesh": "ARGAyTarnish-85_PierUpIn",
    "type": "STAT",
    "position": [
@@ -9192,7 +9324,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/724",
+   "id": "ayleid/BathHalls/736",
    "mesh": "ARGAyTarnish-235_PierUpIn",
    "type": "STAT",
    "position": [
@@ -9203,139 +9335,139 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/725",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    1995.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/726",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    1995.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/727",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    1995.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/728",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    1995.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/729",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2205.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/730",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2205.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/731",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2205.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/732",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2205.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/733",
-   "mesh": "ARGAyTarnish515_PierHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2415.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/734",
-   "mesh": "ARGAyTarnish65_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2415.0,
-    -210.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/735",
-   "mesh": "ARGAyTarnish-85_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2415.0,
-    -105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/736",
-   "mesh": "ARGAyTarnish-235_PierUpHalf",
-   "type": "STAT",
-   "position": [
-    2625.0,
-    2415.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
    "id": "ayleid/BathHalls/737",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    1995.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/738",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    1995.0,
+    -210.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/739",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    1995.0,
+    -105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/740",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    1995.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/741",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2205.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/742",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2205.0,
+    -210.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/743",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2205.0,
+    -105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/744",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2205.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/745",
+   "mesh": "ARGAyTarnish515_PierHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2415.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/746",
+   "mesh": "ARGAyTarnish65_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2415.0,
+    -210.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/747",
+   "mesh": "ARGAyTarnish-85_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2415.0,
+    -105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/748",
+   "mesh": "ARGAyTarnish-235_PierUpHalf",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/749",
    "mesh": "ARGAyTarnish65_PierIn",
    "type": "STAT",
    "position": [
@@ -9346,221 +9478,89 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/738",
-   "mesh": "ARGAyDiveFrame",
-   "type": "STAT",
-   "position": [
-    0.0,
-    1365.0,
-    -525.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/739",
-   "mesh": "ARGAySecondOrder",
-   "type": "STAT",
-   "position": [
-    0.0,
-    1365.0,
-    -525.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/740",
-   "mesh": "ARGAyDiveFrame",
-   "type": "STAT",
-   "position": [
-    525.0,
-    2100.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/741",
-   "mesh": "ARGAySecondOrder",
-   "type": "STAT",
-   "position": [
-    525.0,
-    2100.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/742",
-   "mesh": "ARGAyDiveFrame",
-   "type": "STAT",
-   "position": [
-    1575.0,
-    2100.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/743",
-   "mesh": "ARGAySecondOrder",
-   "type": "STAT",
-   "position": [
-    1575.0,
-    2100.0,
-    -525.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/744",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    2100.0,
-    105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/745",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    2310.0,
-    105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/746",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -420.0,
-    2520.0,
-    105.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BathHalls/747",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    2100.0,
-    105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/748",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    2310.0,
-    105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/749",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    2520.0,
-    105.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BathHalls/750",
-   "mesh": "ARGAyCofferRose",
+   "mesh": "ARGAyDiveFrame",
    "type": "STAT",
    "position": [
     0.0,
-    2100.0,
-    105.0
+    1365.0,
+    -525.0
    ],
-   "yaw": -0.0
+   "yaw": -3.14159
   },
   {
    "id": "ayleid/BathHalls/751",
-   "mesh": "ARGAyCofferRose",
+   "mesh": "ARGAySecondOrder",
    "type": "STAT",
    "position": [
     0.0,
-    2310.0,
-    105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/752",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2520.0,
-    105.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/753",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    210.0,
-    2100.0,
-    105.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BathHalls/754",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    210.0,
-    2520.0,
-    105.0
+    1365.0,
+    -525.0
    ],
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/755",
-   "mesh": "ARGAyCofferRose",
+   "id": "ayleid/BathHalls/752",
+   "mesh": "ARGAyDiveFrame",
    "type": "STAT",
    "position": [
-    420.0,
+    525.0,
     2100.0,
-    105.0
+    -525.0
    ],
-   "yaw": -4.71239
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/753",
+   "mesh": "ARGAySecondOrder",
+   "type": "STAT",
+   "position": [
+    525.0,
+    2100.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/754",
+   "mesh": "ARGAyDiveFrame",
+   "type": "STAT",
+   "position": [
+    1575.0,
+    2100.0,
+    -525.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/755",
+   "mesh": "ARGAySecondOrder",
+   "type": "STAT",
+   "position": [
+    1575.0,
+    2100.0,
+    -525.0
+   ],
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BathHalls/756",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    420.0,
-    2310.0,
+    -420.0,
+    2100.0,
     105.0
    ],
-   "yaw": -1.5708
+   "yaw": -3.14159
   },
   {
    "id": "ayleid/BathHalls/757",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    420.0,
-    2520.0,
+    -420.0,
+    2310.0,
     105.0
    ],
    "yaw": -1.5708
@@ -9570,63 +9570,63 @@
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    1050.0,
-    2100.0,
-    105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/759",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    1050.0,
-    2310.0,
-    105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/760",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    1050.0,
+    -420.0,
     2520.0,
     105.0
    ],
    "yaw": -4.71239
   },
   {
+   "id": "ayleid/BathHalls/759",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    2100.0,
+    105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/760",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    2310.0,
+    105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
    "id": "ayleid/BathHalls/761",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    1260.0,
-    2310.0,
-    105.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BathHalls/762",
-   "mesh": "ARGAyCofferRose",
-   "type": "STAT",
-   "position": [
-    1260.0,
+    -210.0,
     2520.0,
     105.0
    ],
    "yaw": -3.14159
   },
   {
+   "id": "ayleid/BathHalls/762",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2100.0,
+    105.0
+   ],
+   "yaw": -0.0
+  },
+  {
    "id": "ayleid/BathHalls/763",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    1470.0,
-    2100.0,
+    0.0,
+    2310.0,
     105.0
    ],
    "yaw": -0.0
@@ -9636,19 +9636,19 @@
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    1470.0,
-    2310.0,
+    0.0,
+    2520.0,
     105.0
    ],
-   "yaw": -1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BathHalls/765",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
-    1470.0,
-    2520.0,
+    210.0,
+    2100.0,
     105.0
    ],
    "yaw": -4.71239
@@ -9658,6 +9658,138 @@
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
+    210.0,
+    2520.0,
+    105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/767",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    420.0,
+    2100.0,
+    105.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/768",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    420.0,
+    2310.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/769",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    420.0,
+    2520.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/770",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2100.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/771",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2310.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/772",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1050.0,
+    2520.0,
+    105.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/773",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1260.0,
+    2310.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/774",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1260.0,
+    2520.0,
+    105.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/775",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1470.0,
+    2100.0,
+    105.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/776",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1470.0,
+    2310.0,
+    105.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/777",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
+    1470.0,
+    2520.0,
+    105.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BathHalls/778",
+   "mesh": "ARGAyCofferRose",
+   "type": "STAT",
+   "position": [
     2100.0,
     2100.0,
     105.0
@@ -9665,7 +9797,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/767",
+   "id": "ayleid/BathHalls/779",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9676,7 +9808,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/768",
+   "id": "ayleid/BathHalls/780",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9687,7 +9819,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/769",
+   "id": "ayleid/BathHalls/781",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9698,7 +9830,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BathHalls/770",
+   "id": "ayleid/BathHalls/782",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9709,7 +9841,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/771",
+   "id": "ayleid/BathHalls/783",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9720,7 +9852,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/772",
+   "id": "ayleid/BathHalls/784",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9731,7 +9863,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/773",
+   "id": "ayleid/BathHalls/785",
    "mesh": "ARGAyCofferRose",
    "type": "STAT",
    "position": [
@@ -9742,7 +9874,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/774",
+   "id": "ayleid/BathHalls/786",
    "mesh": "ARGAyPlungeSign",
    "type": "STAT",
    "position": [
@@ -9753,7 +9885,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/775",
+   "id": "ayleid/BathHalls/787",
    "mesh": "ARGAyPlungeSign",
    "type": "STAT",
    "position": [
@@ -9764,7 +9896,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/776",
+   "id": "ayleid/BathHalls/788",
    "mesh": "ARGAyPlungeSign",
    "type": "STAT",
    "position": [
@@ -9775,150 +9907,348 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/777",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    735.0,
-    -234.5
-   ],
-   "yaw": 1.2
-  },
-  {
-   "id": "ayleid/BathHalls/778",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    735.0,
-    -234.5
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/779",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    315.0,
-    735.0,
-    -234.5
-   ],
-   "yaw": -0.6
-  },
-  {
-   "id": "ayleid/BathHalls/780",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": 1.2
-  },
-  {
-   "id": "ayleid/BathHalls/781",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/782",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    315.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": -0.6
-  },
-  {
-   "id": "ayleid/BathHalls/783",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    1155.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/784",
-   "mesh": "ARGAyTideColony",
-   "type": "STAT",
-   "position": [
-    2205.0,
-    2415.0,
-    -234.5
-   ],
-   "yaw": 0.6
-  },
-  {
-   "id": "ayleid/BathHalls/785",
-   "mesh": "ARGAyGalleryCrown",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    525.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/786",
-   "mesh": "ARGAyGalleryVolutes",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    525.0,
-    -210.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BathHalls/787",
-   "mesh": "ARGAyGalleryCrown",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2625.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BathHalls/788",
-   "mesh": "ARGAyGalleryVolutes",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2625.0,
-    -210.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BathHalls/789",
-   "mesh": "ARGAyGalleryCrown",
+   "mesh": "ARGAyTideColony",
    "type": "STAT",
    "position": [
-    -105.0,
-    2625.0,
-    -210.0
+    -315.0,
+    735.0,
+    -234.5
    ],
-   "yaw": -3.14159
+   "yaw": 1.2
   },
   {
    "id": "ayleid/BathHalls/790",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/791",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/792",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/793",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    315.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": -0.6
+  },
+  {
+   "id": "ayleid/BathHalls/794",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    315.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": -0.6
+  },
+  {
+   "id": "ayleid/BathHalls/795",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/796",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 1.2
+  },
+  {
+   "id": "ayleid/BathHalls/797",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/798",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/799",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -0.6
+  },
+  {
+   "id": "ayleid/BathHalls/800",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -0.6
+  },
+  {
+   "id": "ayleid/BathHalls/801",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/802",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/803",
+   "mesh": "ARGAyTideColony",
+   "type": "STAT",
+   "position": [
+    2205.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/804",
+   "mesh": "ARGAyBathReef",
+   "type": "STAT",
+   "position": [
+    2205.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 0.6
+  },
+  {
+   "id": "ayleid/BathHalls/805",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/806",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    945.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/807",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1155.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/808",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/809",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/810",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -525.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/811",
+   "mesh": "ARGAyGalleryCrown",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    525.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/812",
+   "mesh": "ARGAyGalleryVolutes",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    525.0,
+    -210.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/813",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1365.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/814",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/815",
+   "mesh": "ARGAyGalleryCrown",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2625.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/816",
+   "mesh": "ARGAyGalleryVolutes",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2625.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/817",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/818",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/819",
+   "mesh": "ARGAyGalleryCrown",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    2625.0,
+    -210.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/820",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -9929,7 +10259,29 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/791",
+   "id": "ayleid/BathHalls/821",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    105.0,
+    1365.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/822",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    105.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/823",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -9940,7 +10292,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/792",
+   "id": "ayleid/BathHalls/824",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -9951,7 +10303,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/793",
+   "id": "ayleid/BathHalls/825",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -9962,7 +10314,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/794",
+   "id": "ayleid/BathHalls/826",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -9973,7 +10325,29 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/795",
+   "id": "ayleid/BathHalls/827",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1365.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/828",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/829",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -9984,7 +10358,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/796",
+   "id": "ayleid/BathHalls/830",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -9995,7 +10369,117 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/797",
+   "id": "ayleid/BathHalls/831",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    735.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/832",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    945.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/833",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/834",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/835",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/836",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    525.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/837",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    945.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/838",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/839",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    945.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/840",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    1155.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/841",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -10006,7 +10490,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/798",
+   "id": "ayleid/BathHalls/842",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -10017,7 +10501,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/799",
+   "id": "ayleid/BathHalls/843",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    1365.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/844",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -10028,7 +10523,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/800",
+   "id": "ayleid/BathHalls/845",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -10039,7 +10534,84 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/801",
+   "id": "ayleid/BathHalls/846",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    1575.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/847",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    1575.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/848",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    1575.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/849",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/850",
+   "mesh": "ARGAySpringColony",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BathHalls/851",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    1995.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/852",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    2205.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/853",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -10050,7 +10622,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/802",
+   "id": "ayleid/BathHalls/854",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -10061,7 +10633,18 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/803",
+   "id": "ayleid/BathHalls/855",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    2415.0,
+    1785.0,
+    -234.5
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BathHalls/856",
    "mesh": "ARGAyGalleryCrown",
    "type": "STAT",
    "position": [
@@ -10072,7 +10655,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/804",
+   "id": "ayleid/BathHalls/857",
    "mesh": "ARGAyGalleryVolutes",
    "type": "STAT",
    "position": [
@@ -10083,7 +10666,40 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/805",
+   "id": "ayleid/BathHalls/858",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    1995.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/859",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2205.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/860",
+   "mesh": "ARGAySideColony",
+   "type": "STAT",
+   "position": [
+    2625.0,
+    2415.0,
+    -234.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BathHalls/861",
    "mesh": "ARGAyLeaf",
    "type": "DOOR",
    "position": [
@@ -10094,7 +10710,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/806",
+   "id": "ayleid/BathHalls/862",
    "mesh": "ARGAyPoolCrystal0",
    "type": "STAT",
    "position": [
@@ -10105,7 +10721,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/807",
+   "id": "ayleid/BathHalls/863",
    "mesh": "ARGAyPoolCrystal1",
    "type": "STAT",
    "position": [
@@ -10116,7 +10732,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/808",
+   "id": "ayleid/BathHalls/864",
    "mesh": "ARGAyPoolCrystal2",
    "type": "STAT",
    "position": [
@@ -10127,7 +10743,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/809",
+   "id": "ayleid/BathHalls/865",
    "mesh": "ARGAyPoolCrystal0",
    "type": "STAT",
    "position": [
@@ -10138,7 +10754,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/810",
+   "id": "ayleid/BathHalls/866",
    "mesh": "ARGAyPoolCrystal1",
    "type": "STAT",
    "position": [
@@ -10149,7 +10765,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/811",
+   "id": "ayleid/BathHalls/867",
    "mesh": "ARGAyPoolCrystal2",
    "type": "STAT",
    "position": [
@@ -10160,7 +10776,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/812",
+   "id": "ayleid/BathHalls/868",
    "mesh": "ARGAyPoolCrystal0",
    "type": "STAT",
    "position": [
@@ -10171,7 +10787,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/813",
+   "id": "ayleid/BathHalls/869",
    "mesh": "ARGAyPoolCrystal1",
    "type": "STAT",
    "position": [
@@ -10182,7 +10798,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/814",
+   "id": "ayleid/BathHalls/870",
    "mesh": "ARGAyPoolCrystal2",
    "type": "STAT",
    "position": [
@@ -10193,7 +10809,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/815",
+   "id": "ayleid/BathHalls/871",
    "mesh": "ARGAyPoolCrystal0",
    "type": "STAT",
    "position": [
@@ -10204,7 +10820,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/816",
+   "id": "ayleid/BathHalls/872",
    "mesh": "ARGAyPoolCrystal1",
    "type": "STAT",
    "position": [
@@ -10215,7 +10831,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/817",
+   "id": "ayleid/BathHalls/873",
    "mesh": "ARGAyBathPier0",
    "type": "STAT",
    "position": [
@@ -10226,7 +10842,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/818",
+   "id": "ayleid/BathHalls/874",
    "mesh": "ARGAyBathPier1",
    "type": "STAT",
    "position": [
@@ -10237,7 +10853,7 @@
    "yaw": -1.0
   },
   {
-   "id": "ayleid/BathHalls/819",
+   "id": "ayleid/BathHalls/875",
    "mesh": "ARGAyBathPier2",
    "type": "STAT",
    "position": [
@@ -10248,7 +10864,7 @@
    "yaw": -2.0
   },
   {
-   "id": "ayleid/BathHalls/820",
+   "id": "ayleid/BathHalls/876",
    "mesh": "ARGAyBathPier3",
    "type": "STAT",
    "position": [
@@ -10259,7 +10875,7 @@
    "yaw": -3.0
   },
   {
-   "id": "ayleid/BathHalls/821",
+   "id": "ayleid/BathHalls/877",
    "mesh": "ARGAyBathPier4",
    "type": "STAT",
    "position": [
@@ -10270,7 +10886,7 @@
    "yaw": -4.0
   },
   {
-   "id": "ayleid/BathHalls/822",
+   "id": "ayleid/BathHalls/878",
    "mesh": "ARGAyBathPier5",
    "type": "STAT",
    "position": [
@@ -10281,7 +10897,7 @@
    "yaw": -5.0
   },
   {
-   "id": "ayleid/BathHalls/823",
+   "id": "ayleid/BathHalls/879",
    "mesh": "ARGAyBathFall0",
    "type": "STAT",
    "position": [
@@ -10292,7 +10908,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/824",
+   "id": "ayleid/BathHalls/880",
    "mesh": "ARGAyBathFall1",
    "type": "STAT",
    "position": [
@@ -10303,7 +10919,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/825",
+   "id": "ayleid/BathHalls/881",
    "mesh": "ARGAyBathFall2",
    "type": "STAT",
    "position": [
@@ -10314,7 +10930,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/826",
+   "id": "ayleid/BathHalls/882",
    "mesh": "ARGAyBathFall3",
    "type": "STAT",
    "position": [
@@ -10325,7 +10941,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/827",
+   "id": "ayleid/BathHalls/883",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -10336,7 +10952,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/828",
+   "id": "ayleid/BathHalls/884",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -10347,7 +10963,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/829",
+   "id": "ayleid/BathHalls/885",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -10358,7 +10974,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BathHalls/830",
+   "id": "ayleid/BathHalls/886",
    "mesh": "ARGAyTable2",
    "type": "STAT",
    "position": [
@@ -10369,7 +10985,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/831",
+   "id": "ayleid/BathHalls/887",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -10380,7 +10996,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/832",
+   "id": "ayleid/BathHalls/888",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -10391,7 +11007,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/833",
+   "id": "ayleid/BathHalls/889",
    "mesh": "ARGAyBathPeg",
    "type": "STAT",
    "position": [
@@ -10402,7 +11018,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/834",
+   "id": "ayleid/BathHalls/890",
    "mesh": "ARGAyBathPeg",
    "type": "STAT",
    "position": [
@@ -10413,7 +11029,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/835",
+   "id": "ayleid/BathHalls/891",
    "mesh": "ARGAyBathPeg",
    "type": "STAT",
    "position": [
@@ -10424,7 +11040,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BathHalls/836",
+   "id": "ayleid/BathHalls/892",
    "mesh": "ARGAyTable2",
    "type": "STAT",
    "position": [
@@ -10435,7 +11051,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/837",
+   "id": "ayleid/BathHalls/893",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -10446,7 +11062,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/838",
+   "id": "ayleid/BathHalls/894",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -10457,7 +11073,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/839",
+   "id": "ayleid/BathHalls/895",
    "mesh": "ARGAyBathSeat",
    "type": "STAT",
    "position": [
@@ -10468,7 +11084,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/840",
+   "id": "ayleid/BathHalls/896",
    "mesh": "ARGAyRingHook",
    "type": "STAT",
    "position": [
@@ -10479,7 +11095,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/841",
+   "id": "ayleid/BathHalls/897",
    "mesh": "ARGAyWelkyndCup",
    "type": "STAT",
    "position": [
@@ -10490,7 +11106,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/842",
+   "id": "ayleid/BathHalls/898",
    "mesh": "ARGAyBathOil0",
    "type": "STAT",
    "position": [
@@ -10501,7 +11117,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/843",
+   "id": "ayleid/BathHalls/899",
    "mesh": "ARGAyBathOil1",
    "type": "STAT",
    "position": [
@@ -10512,7 +11128,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/844",
+   "id": "ayleid/BathHalls/900",
    "mesh": "ARGAyBathOil2",
    "type": "STAT",
    "position": [
@@ -10523,7 +11139,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/845",
+   "id": "ayleid/BathHalls/901",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -10534,7 +11150,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/846",
+   "id": "ayleid/BathHalls/902",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -10545,7 +11161,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/847",
+   "id": "ayleid/BathHalls/903",
    "mesh": "ARGAyBowlStand",
    "type": "STAT",
    "position": [
@@ -10556,7 +11172,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/848",
+   "id": "ayleid/BathHalls/904",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -10567,7 +11183,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/849",
+   "id": "ayleid/BathHalls/905",
    "mesh": "ARGAyUrnBroken",
    "type": "STAT",
    "position": [
@@ -10578,7 +11194,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/850",
+   "id": "ayleid/BathHalls/906",
    "mesh": "ARGAyCoffer",
    "type": "STAT",
    "position": [
@@ -10589,7 +11205,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/851",
+   "id": "ayleid/BathHalls/907",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -10600,7 +11216,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/852",
+   "id": "ayleid/BathHalls/908",
    "mesh": "ARGAyTable2",
    "type": "STAT",
    "position": [
@@ -10611,7 +11227,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/853",
+   "id": "ayleid/BathHalls/909",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -10622,7 +11238,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BathHalls/854",
+   "id": "ayleid/BathHalls/910",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [

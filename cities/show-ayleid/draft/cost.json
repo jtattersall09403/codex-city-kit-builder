@@ -999,7 +999,7 @@
   "radius": 121.7
  },
  "ARGAyBathFlight": {
-  "triangles": 288,
+  "triangles": 290,
   "sheets": [
    "Ayleid\\AyPave",
    "Ayleid\\AyWhite"
@@ -1194,6 +1194,20 @@
    315.0
   ],
   "radius": 324.1
+ },
+ "ARGAyBathReef": {
+  "triangles": 4549,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   2.1,
+   0.5,
+   11.9
+  ],
+  "radius": 56.7
  },
  "ARGAyBathSeat": {
   "triangles": 4842,
@@ -1442,7 +1456,7 @@
   "radius": 215.8
  },
  "ARGAyBowlStand": {
-  "triangles": 245,
+  "triangles": 243,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -2075,7 +2089,7 @@
   "kind": "furniture"
  },
  "ARGAyCofferRose": {
-  "triangles": 2665,
+  "triangles": 2664,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyWhite"
@@ -5972,7 +5986,7 @@
   "radius": 117.5
  },
  "ARGAyLedgeLily": {
-  "triangles": 4654,
+  "triangles": 4652,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -6101,7 +6115,7 @@
   "radius": 208.5
  },
  "ARGAyLightWheel": {
-  "triangles": 4769,
+  "triangles": 4772,
   "sheets": [
    "Ayleid\\AyLeaf",
    "Ayleid\\AyMetal",
@@ -6115,6 +6129,34 @@
    14.9
   ],
   "radius": 209.7
+ },
+ "ARGAyLimpetFrieze1": {
+  "triangles": 4576,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   1.0,
+   7.9,
+   -9.0
+  ],
+  "radius": 108.9
+ },
+ "ARGAyLimpetFrieze2": {
+  "triangles": 4576,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   -0.6,
+   6.3,
+   -7.9
+  ],
+  "radius": 108.4
  },
  "ARGAyLintel": {
   "triangles": 40,
@@ -8885,6 +8927,20 @@
   ],
   "radius": 138.2
  },
+ "ARGAySideColony": {
+  "triangles": 4288,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   4.0,
+   22.8,
+   10.6
+  ],
+  "radius": 68.4
+ },
  "ARGAySideFan": {
   "triangles": 5113,
   "sheets": [
@@ -9292,6 +9348,20 @@
    48.4
   ],
   "radius": 102.7
+ },
+ "ARGAySpringColony": {
+  "triangles": 4281,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   2.8,
+   0.8,
+   14.7
+  ],
+  "radius": 60.0
  },
  "ARGAySpringFlower": {
   "triangles": 3724,
@@ -9972,7 +10042,7 @@
   "radius": 117.4
  },
  "ARGAyTarnish515_PierHalf": {
-  "triangles": 440,
+  "triangles": 434,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -9996,7 +10066,7 @@
   "radius": 160.2
  },
  "ARGAyTarnish515_WallArch0": {
-  "triangles": 533,
+  "triangles": 534,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10079,7 +10149,7 @@
   "radius": 189.5
  },
  "ARGAyTarnish515_WallWide": {
-  "triangles": 682,
+  "triangles": 676,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10093,7 +10163,7 @@
   "radius": 192.4
  },
  "ARGAyTarnish65_LilyWall": {
-  "triangles": 2467,
+  "triangles": 2471,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10131,7 +10201,7 @@
   "radius": 160.2
  },
  "ARGAyTarnish65_PierOut": {
-  "triangles": 574,
+  "triangles": 573,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -10220,7 +10290,7 @@
   "radius": 117.7
  },
  "ARGAyTarnish65_WallDoor": {
-  "triangles": 700,
+  "triangles": 699,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10273,7 +10343,7 @@
   "radius": 189.5
  },
  "ARGAyTarnish665_PierHalf": {
-  "triangles": 437,
+  "triangles": 438,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -10285,7 +10355,7 @@
   "radius": 164.2
  },
  "ARGAyTarnish665_PierOut": {
-  "triangles": 583,
+  "triangles": 582,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -11098,7 +11168,7 @@
   "radius": 36.6
  },
  "ARGAyWelkyndCup": {
-  "triangles": 3796,
+  "triangles": 4684,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWelk",
@@ -11109,7 +11179,7 @@
    0.0,
    30.8
   ],
-  "radius": 43.0,
+  "radius": 44.0,
   "kind": "furniture"
  },
  "ARGAyWellClimber0": {
@@ -11218,7 +11288,7 @@
   "radius": 393.0
  },
  "ARGAyWellTrails": {
-  "triangles": 2560,
+  "triangles": 2562,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyLeaf"

@@ -459,3 +459,7 @@ Verified all 991 files from 75b940b8d at 5731a9793. Fit smaller limpet colonies 
 ### 16:41 UTC · corrected shell strip name
 
 The export stopped on the name AyReedLine. The shared plant checker interprets that word as a stand of reeds growing from a bed. This piece is 112 small shells per bay with trailing cover hanging over the masonry, fixed to the stone above the water. It has no planted reeds. Renamed the builder and its references to limpet frieze, retaining the separate plant rows for all soil-rooted plants. Restarted the full export with the same checks.
+
+### 16:49 UTC · ninth reading and corrected build
+
+Inspected all twenty views and six sheets. Ninth reading 87 overall and 87.92 in detail. The large clusters now obscure the pier foot. Make them smaller and carry fine oyster sockets across the mineral skin itself. The folded crystal cup reached 93. The corrected export passes all plant, geometry and reference checks, including the seven door pairs and 18,309 walked points. The new total is 872 models, 68 distant versions and 56 maps.
