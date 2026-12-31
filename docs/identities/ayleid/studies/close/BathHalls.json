@@ -1,0 +1,203 @@
+{
+ "leave": "The ring belongs to the warm hall and the coffer in the sluice room.",
+ "study_sha": "c9f27ad65638723a1b2dab9791f938afed78f6cf0905487b69059db5165d9a32",
+ "renders": [
+  "across-the-warm-hall.jpg",
+  "on-the-warm-ledge.jpg",
+  "from-the-flight.jpg",
+  "the-pool-order.jpg",
+  "the-three-oils.jpg",
+  "oil-and-silver.jpg",
+  "the-silver-eye.jpg",
+  "the-cold-bath.jpg",
+  "the-sluice.jpg",
+  "from-the-gallery.jpg"
+ ],
+ "renders_sha": [
+  "6b43f119ca3bb167ac6ed0860b83acf0823ceb0c2ae3605f5c17b8c7bff9c532",
+  "f0010cf7057be024ff403b139d419ad6f9c0099aed7b5ec1b8f7e821a55383d6",
+  "779281348f718af01eb73b1d67d8667a75937cb9197a9bb0e3fd0402f6d7fcd2",
+  "1846a963ece79d6b27636f080b23d673d2bfe4d8fd7f58d5baeb4fbfd4e6921b",
+  "42e8c897af6916e111c7595f89bf54cf7e6e444f02854b1d28f922df62bf1998",
+  "4c3b7805ac2fdc94f474a7ae2be68346a9f915f78b783138721a8a9448da4b7f",
+  "b73261957782e7ae9dc9cce9e97a0ddb2ead2da85d604b56aeb4cf050c742c1d",
+  "b907d5613137d7590d45d0486ddffaa2956a98fe3519a198fe9ecd3e971ca95c",
+  "6922c3fd9a8066a8657fce07ff753da5abaff780115c6755e6f342f83ed75263",
+  "1396227d102f0c6e4b69f55d51b37efc89f3e565929c3495c0840c379897835c"
+ ],
+ "whole": {
+  "score": 71,
+  "says": "Strong pool reflections and roof grille tie the hall together. The study has greater depth through the portal and richer carving and age from the ceiling to the waterline. Repeated clean wall bays and isolated growth leave large areas bare."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Fluted stone shaft with chipped ribs, ochre stains and hanging leaves.",
+   "ours": [
+    4,
+    0,
+    7,
+    7
+   ],
+   "render": 5,
+   "there": "Tall folded flutes, fine grain and a faint green wash.",
+   "says": "Study has more chips, mineral streaks and growth gathered along individual ribs.",
+   "score": 75
+  },
+  {
+   "square": "A2",
+   "shows": "Openwork roof light with branching ribs, recessed curb and long leafy strands.",
+   "ours": [
+    3,
+    1,
+    6.5,
+    5
+   ],
+   "render": 4,
+   "there": "Deep circular drum with a raised open metal flower and thin trailing vines.",
+   "says": "Metalwork has convincing depth. The study has denser growth rooted in crevices and more varied rib profiles.",
+   "score": 86
+  },
+  {
+   "square": "A3",
+   "shows": "Stepped coffers with raised flowers and stained crossing beams.",
+   "ours": [
+    6,
+    0,
+    10,
+    4
+   ],
+   "render": 4,
+   "there": "Nested rectangular recesses and a fine braided edge.",
+   "says": "Plain centers lack the relief and mottled wear of the study.",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "Flaring double whorl of folded leaves crowning a fluted column beside the ring.",
+   "ours": [
+    3.8,
+    4,
+    5.7,
+    7
+   ],
+   "render": 4,
+   "there": "Long flared blades rise from a rounded collar.",
+   "says": "Distinct ribs and overhangs, though the study has more overlapping layers and curled edges.",
+   "score": 81
+  },
+  {
+   "square": "B1",
+   "shows": "Flooded pointed portal with several orders of leafy tracery and a deep passage.",
+   "ours": [
+    8,
+    3.5,
+    10,
+    7
+   ],
+   "render": 8,
+   "there": "Low pointed opening with an interlace band and a blunt inner edge.",
+   "says": "Single thin border lacks the nested stone reveals, carved spandrels and deep receding passage.",
+   "score": 56
+  },
+  {
+   "square": "B2",
+   "shows": "Three graduated jars with flared lips, patinated bodies and overlapping chased leaves.",
+   "ours": [
+    1,
+    1,
+    10,
+    10
+   ],
+   "render": 6,
+   "there": "Rolled rims, copper bands and projecting angular leaves around smooth gray bellies.",
+   "says": "Large unbroken surfaces and disconnected leaf tips lack the hammered variation and layered chasing.",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "Carved seat with pierced sides, curling arms, floral crest and stained feet.",
+   "ours": [
+    4,
+    4.3,
+    6,
+    8
+   ],
+   "render": 2,
+   "there": "Crested bench with arched panels, braid on square arms and narrow legs.",
+   "says": "Surface patterns carry most of the detail. The study cuts through the sides and models the arm returns, feet and crest.",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "Faceted luminous shard cradled by a scalloped stone flower on a turned foot.",
+   "ours": [
+    3.6,
+    6.2,
+    5.3,
+    9.6
+   ],
+   "render": 2,
+   "there": "Two bright split crystals in a polygonal bowl on a stepped foot.",
+   "says": "Facets read clearly but the bowl lacks carved petals and the blown highlights hide internal depth.",
+   "score": 72
+  },
+  {
+   "square": "C1",
+   "shows": "Encrusted column foot and mossy projecting ledge blocks.",
+   "ours": [
+    4,
+    7,
+    7,
+    10
+   ],
+   "render": 5,
+   "there": "Green shaft meets water directly beside pointed coping and angular rubble.",
+   "says": "Missing base moldings and sparse isolated growth leave the tide line much less developed.",
+   "score": 58
+  },
+  {
+   "square": "C2",
+   "shows": "Shallow submerged stone steps with worn lips and mottled risers.",
+   "ours": [
+    0,
+    7,
+    4,
+    10
+   ],
+   "render": 3,
+   "there": "Mottled block risers cross the waterline, with several distinct seams.",
+   "says": "Strong surface variation but more uniform edges and less wear on the submerged noses.",
+   "score": 83
+  },
+  {
+   "square": "C3",
+   "shows": "Underwater continuation of the stair with individual joints and pitted treads.",
+   "ours": [
+    2,
+    7.4,
+    4,
+    9.7
+   ],
+   "render": 1,
+   "there": "Rectangular lower treads end over a dark open drop.",
+   "says": "The study carries joints, staining and worn corners across a continuous landing. Here the lowest slab appears suspended.",
+   "score": 63
+  },
+  {
+   "square": "C4",
+   "shows": "Rippling reflections of the columns and blue light.",
+   "ours": [
+    6,
+    8,
+    9,
+    10
+   ],
+   "render": 1,
+   "there": "Reflected stone and pillars distorted in ripples.",
+   "says": "Water and reflections only.",
+   "score": null
+  }
+ ],
+ "whole_sha": "f0aab787c5fbc99d47cca0a81a4d9d14568834a2a9a49e2e91c13668692bc9f4"
+}

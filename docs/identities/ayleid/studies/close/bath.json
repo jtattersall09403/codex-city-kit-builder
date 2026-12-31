@@ -1,0 +1,205 @@
+{
+ "leave": "Carry the steps straight to the walkway.",
+ "study_sha": "8b774c70c3899b09033e288f2200ceee5a99a30b0a9e4f0d02a0d8ef1e0adc18",
+ "renders": [
+  "through-the-reeds.jpg",
+  "over-the-basin.jpg",
+  "the-wood-on-arches.jpg",
+  "beside-the-stairs.jpg",
+  "the-leaning-bud.jpg",
+  "the-wet-ribs.jpg",
+  "the-rim-path.jpg",
+  "under-the-hood.jpg",
+  "at-the-altar.jpg",
+  "the-magic-stone.jpg",
+  "the-silted-gate.jpg"
+ ],
+ "renders_sha": [
+  "a33cb387d530b6a373fd90869e3e86c65c2624dafd34b117a5941307afd7965f",
+  "9bca14b7833c82fe4e241bc29922e64d767f930e4434587d04152629b04ceaea",
+  "1fd22834e5fef8aa3188525d9886f17e8b7e2d94ead6a90604d2661d1d8c36c0",
+  "0ac5c292fda993e9ade0bdca179ff66913d4a95480ba5768ada0c2e61f46a9ab",
+  "6812d44df5ecbb4990413ddc2c3206ff011447017b409aa08c9b1fe6fcf1ef4f",
+  "3c05fe53b8bac189b1724d57571cc2e9e04ac30060aecc6887cd8c3b7f89f2de",
+  "15cfb5d1e70b85518b2e0570d211ed943aa21786a1e556cbe872c57d84baa7a5",
+  "8e9682f1f93ccb884c9fb1cd041620fbd067dd7c338d9a29a07212a28fc53b0c",
+  "90416c4264df68705b6a476aea2f286a02606abf1198bd015e6045273ee8da53",
+  "e9804a3e95d33e9a942b9c65ace4e83e486a2e3278874c5f8ecc8ba847f652dd",
+  "780772d854fd3efdbdf878e40e94f5a669fbbb7d1882e71c9249d66f9ff54d29"
+ ],
+ "whole": {
+  "score": 74,
+  "says": "The scalloped wall, leaning crowns and worn approach read clearly. The study carries intricate branching cuts from the stair cheeks to the wet pillar feet and has mature roots splitting the arcade. Ours repeats broad plain flutes and isolated tufts, with a conspicuous blank arcade end."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "A blue crystal with distinct triangular facets and two satellites rising from a curled flower cup.",
+   "ours": [
+    3,
+    0,
+    7,
+    6
+   ],
+   "render": 10,
+   "there": "Bright cluster of pitted shards in angular dark petals with bright seams.",
+   "says": "The study separates the crystal planes much better. White glare obscures the central facets and the thin petals have visible gaps at the bends.",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "Leaning shaft flutes branch into deeply hollowed leaves curling over the inner bud.",
+   "ours": [
+    3,
+    0.5,
+    7.5,
+    9
+   ],
+   "render": 5,
+   "there": "Layered spear leaves with a central ridge, flared outer tips and twin collars.",
+   "says": "The study has deeper undercuts and branching open ribs. Flat intersections interrupt the curves between our leaves.",
+   "score": 79
+  },
+  {
+   "square": "A3",
+   "shows": "Receding arcade with thick branching roots from trees growing over and down its crown.",
+   "ours": [
+    0,
+    0,
+    6,
+    7
+   ],
+   "render": 6,
+   "there": "Leaf mats spill over the moulding and isolated roots drop down the arch.",
+   "says": "The study has a dense branching root mass growing into the crown. Our straight strands start abruptly at the ledge, with no woody growth above.",
+   "score": 62
+  },
+  {
+   "square": "A4",
+   "shows": "Tall pointed bays with jointed arch stones, branching relief on the piers and curtains of roots.",
+   "ours": [
+    2,
+    2.5,
+    9.3,
+    9
+   ],
+   "render": 3,
+   "there": "Deep bays with forked mouldings, stained feet and sparse hanging roots.",
+   "says": "The study has articulated masonry joints and finer splits in the ribs. Our broad inner arch faces have uniform mottling and little edge wear.",
+   "score": 76
+  },
+  {
+   "square": "B1",
+   "shows": "A winding walk of irregular slabs leading to the altar with growth between joints and carving on the paving.",
+   "ours": [
+    1.7,
+    5,
+    7.5,
+    10
+   ],
+   "render": 9,
+   "there": "Wet chipped paving flanked by ferns beside a carved altar terrace.",
+   "says": "The gloss and wear are rich. The study has more relief across the slabs and more growth breaking the joints.",
+   "score": 86
+  },
+  {
+   "square": "B2",
+   "shows": "Flutes branch at the foot of a leaning pillar into pointed leaf relief laced with wet growth.",
+   "ours": [
+    7.3,
+    5.5,
+    9.7,
+    9.5
+   ],
+   "render": 9,
+   "there": "Broad flat flutes with green staining and a few hanging sprigs.",
+   "says": "The study has multiple layers of narrow branching relief and growth gripping the foot. Ours has little depth at the waterline.",
+   "score": 54
+  },
+  {
+   "square": "B3",
+   "shows": "Jagged splintered stump with carved branching ribs overgrown at the foot.",
+   "ours": [
+    1.5,
+    3.7,
+    3.2,
+    6
+   ],
+   "render": 7,
+   "there": "Pointed fractured core over a stained fluted stump with a few strands.",
+   "says": "The study has finer splinters, raised tracery down the sides and a much fuller ring of growth.",
+   "score": 69
+  },
+  {
+   "square": "B4",
+   "shows": "Covered stair with layered leaf roof, forked openwork supports, shadowed entrance and worn steps.",
+   "ours": [
+    3,
+    0.5,
+    6.5,
+    5.5
+   ],
+   "render": 7,
+   "there": "Ribbed canopy over fluted columns, inscription band and a recessed gate.",
+   "says": "The capitals and lettering are strong. The study has finer intertwined supports and roof relief, with more wear along exposed edges.",
+   "score": 87
+  },
+  {
+   "square": "C1",
+   "shows": "Low stair wall with worn slab cap, nested pointed ribs, plants emerging from tread joints.",
+   "ours": [
+    0,
+    2.6,
+    3.2,
+    7.2
+   ],
+   "render": 4,
+   "there": "Bevelled sloping rail, plain inner face, fern at the top.",
+   "says": "The study has deep branching carving and plants rooted along the stair joint. Our inner face is almost bare.",
+   "score": 59
+  },
+  {
+   "square": "C2",
+   "shows": "Broad stone steps with fractured edges, dark mossy fissures and flowers at the margins.",
+   "ours": [
+    0.6,
+    4,
+    5.6,
+    9
+   ],
+   "render": 4,
+   "there": "Chipped staggered blocks with wet rounded noses and dark patches.",
+   "says": "The stone wear is convincing. The study has more varied fractures and growth wedged into the margins.",
+   "score": 89
+  },
+  {
+   "square": "C3",
+   "shows": "Stone treads, polished high spots broken by branching fissures across the nosings.",
+   "ours": [
+    2,
+    4,
+    5.2,
+    8.3
+   ],
+   "render": 4,
+   "there": "Rounded broken edges with pitting, deep joints and patches of surface loss.",
+   "says": "The study has longer fissures. Our varied edge erosion and deep slab joints give comparable detail.",
+   "score": 95
+  },
+  {
+   "square": "C4",
+   "shows": "Stair parapet with deep forked tracery below a chipped cap and flowering vines through steps.",
+   "ours": [
+    6.9,
+    6,
+    8.6,
+    8.6
+   ],
+   "render": 1,
+   "there": "Single raised arcs under a sloping cap with a fern above.",
+   "says": "The study has secondary branching ribs that cast deep shadows and growth breaking through the foot. Our arcs are shallow and uniform.",
+   "score": 65
+  }
+ ],
+ "whole_sha": "aaae2b0d0892720b4b09daa842f5dc609c826c4aa6e939f969d50ebfeb87b146"
+}

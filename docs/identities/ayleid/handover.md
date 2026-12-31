@@ -10,7 +10,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 The last published joint build produced 778 models, 65 distant versions and 54 texture maps from 26 sheets. The worst view used 409,803 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,832 built triangles and 5,042 for furnishings. All 743 exterior and 2,794 interior placements match the model set. All seven door pairs, 9,989 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 57 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. The new arcade and fourth coping still need a recorded view and independent reading.
+The 57 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. The new bank and arcade pictures have findings to cure before handover.
 
 All fourteen browser door directions passed individually on the first published version. The concurrent picture pass timed out. The serial browser drew all 60 views and found one dark frame in Gemin. The revised falling water camera passed a separate browser check. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp as required by the place record. Aransel now opens from the marsh to frame both arch tips.
 
@@ -24,8 +24,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
-| bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
-| BathHalls | — | — | Unread. Measured ring on the warm ledge. Roof grille, carved panels, bench and banded ledge. |
+| bath | 74 | 74.25 | First reading. Rework the column feet, stair cheeks and roots. |
+| BathHalls | 71 | 70.64 | First reading. Enrich the arch reveals, tide line, stair landing and furniture. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
