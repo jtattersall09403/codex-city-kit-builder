@@ -3202,12 +3202,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyLitter0.nif",
   "obnd": [
-   -77,
-   -822,
+   -110,
+   -995,
    -1,
    249,
-   -80,
-   350
+   -126,
+   345
   ]
  },
  "ARGAyLitter1": {
@@ -3216,9 +3216,9 @@
   "model": "Argonia\\Ayleid\\ARGAyLitter1.nif",
   "obnd": [
    -242,
-   -977,
-   30,
-   77,
+   -1062,
+   9,
+   111,
    -84,
    351
   ]
@@ -3228,10 +3228,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyLitter2.nif",
   "obnd": [
-   -73,
-   -927,
+   -162,
+   -1061,
    0,
-   238,
+   237,
    -97,
    350
   ]
@@ -3242,9 +3242,9 @@
   "model": "Argonia\\Ayleid\\ARGAyLitter3.nif",
   "obnd": [
    -258,
-   -949,
-   36,
-   78,
+   -1041,
+   12,
+   120,
    -151,
    341
   ]
@@ -3839,12 +3839,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb0.nif",
   "obnd": [
-   531,
-   6,
+   532,
+   3,
    470,
    620,
-   84,
-   725
+   92,
+   727
   ]
  },
  "ARGAyRaisedWeb1": {
@@ -3853,11 +3853,11 @@
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb1.nif",
   "obnd": [
    421,
-   2,
+   8,
    470,
    620,
    84,
-   864
+   865
   ]
  },
  "ARGAyRaisedWeb15": {
@@ -3865,7 +3865,7 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb15.nif",
   "obnd": [
-   420,
+   419,
    8,
    470,
    620,
@@ -3878,12 +3878,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb16.nif",
   "obnd": [
-   423,
-   -1,
+   421,
+   8,
    470,
    620,
-   84,
-   865
+   87,
+   862
   ]
  },
  "ARGAyRaisedWeb17": {
@@ -3892,11 +3892,11 @@
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb17.nif",
   "obnd": [
    482,
-   6,
+   7,
    470,
    621,
    84,
-   797
+   795
   ]
  },
  "ARGAyRaisedWeb18": {
@@ -3904,12 +3904,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb18.nif",
   "obnd": [
-   569,
-   3,
+   567,
+   6,
    470,
    620,
-   84,
-   641
+   94,
+   648
   ]
  },
  "ARGAyRaisedWeb19": {
@@ -3917,12 +3917,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb19.nif",
   "obnd": [
-   589,
+   590,
    12,
    470,
    620,
-   86,
-   564
+   84,
+   565
   ]
  },
  "ARGAyRaisedWeb2": {
@@ -3930,12 +3930,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb2.nif",
   "obnd": [
-   420,
-   -1,
+   423,
+   8,
    470,
    620,
    84,
-   864
+   859
   ]
  },
  "ARGAyRaisedWeb3": {
@@ -3943,12 +3943,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb3.nif",
   "obnd": [
-   421,
-   2,
+   422,
+   -6,
    470,
    620,
    84,
-   862
+   865
   ]
  },
  "ARGAyRaisedWeb4": {
@@ -3956,12 +3956,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRaisedWeb4.nif",
   "obnd": [
-   421,
-   8,
+   422,
+   4,
    470,
    620,
    84,
-   865
+   864
   ]
  },
  "ARGAyReadingGallery": {
@@ -5620,12 +5620,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyTornLip0.nif",
   "obnd": [
-   147,
+   142,
    -186,
    531,
    572,
    -26,
-   965
+   968
   ]
  },
  "ARGAyTornLip4": {

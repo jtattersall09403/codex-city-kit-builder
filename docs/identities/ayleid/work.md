@@ -683,3 +683,7 @@ Deepened the wall behind the packs. The damp field faces the room and its turns 
 ### 22:33 UTC · the lower path
 
 Read both sets of pairs. The rim now gets 96 and the broken niche gets 98. Whole and mean scores are 93 and 94.375 outside, 95 and 94.90909 inside. Leave the latter short. Work the three weak areas seen from the toe of the path, then the thickness and edge of the rolls. Trial mud fans take their height from the same triangles as the walking surface. The first trial adds too many parallel ridges. Break those up.
+
+### 22:40 UTC · archive refresh
+
+All 1,037 models, 94 far versions, 62 maps and seven door pairs match. The new archive accounts for 1,677 of 8,208 interior walk points. There are 10,043 outdoor walk points, all clear. Shared work, water, loose stock, furnishing and surface checks passed. Only the six visual rows remain open. The original source and export pins above remain usable until download verification.
