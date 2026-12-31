@@ -493,3 +493,9 @@ The previous push passed export import but the register check flagged 410 tall r
 The standalone plant check now reports zero faults in all 13 spaces after identifying the Ash Walk wall attachments as wall climbers. Split flags now have matching fracture edges, chips and separate collision. I added hood fringes, doubled the wet skin ties, varied the hide grain and filled the nearest beds with measured rice tufts. Eight street views inspected. Farm exterior 91 whole and 93.5 detail. Raised seams crossing painted joins and shallow roof joints remain. The measured stool, basket and rice have plain stand-ins. Keep the placements. Next take the four interiors in the same scene, starting with the barn so its roof joints can inform the outside too, then return to the street.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 16:26 UTC
+
+The locked StoneBarn rose from 67 and 61.17 to 92 and 92.4. I kept its ten measured wall fittings, four light sources and bare threshing floor. I added vent jambs, damp courses, end piers, shoes and pegs, deepened the roof joints and fitted the lantern cap and finial. I inspected eight views after each change. The first new floor still repeats its edges and the route across the threshold needs a more continuous trace. The walk found no faults in 173 points.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

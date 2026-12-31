@@ -15,6 +15,25 @@ def barn(s):
              dict(who=family, before="the last harvest", use="store", open="locked", lock="key", gives=[]),
              ambient=(.31,.30,.26))
     r.put("BarnRoom", F.barn_room, big=True)
+    from vs_crook import threshold
+    r.put("BarnStep",threshold,0,-3.64,P)
+    r.put("BarnWear",lambda:F.worn_floor(17),big=True)
+    r.put("LanternShoe",F.bolt_trim,3.56,-2.13,-P/2,2.63)
+    r.put("BarnTiles",F.ceiling)
+    for i in range(4):
+        a=-i*P/2
+        x,y=3.58*math.sin(a),-3.58*math.cos(a)
+        r.put(f"BarnDado{i}",lambda i=i:F.barn_dado(door=i==0,seed=372+i),x,y,a+P)
+        r.put(f"BarnShoe{i}",lambda i=i:F.barn_pier(23+i),
+              x*.954+3.415*math.cos(a),y*.954+3.415*math.sin(a))
+        if i:
+            for j in (-1,0,1):
+                r.put(f"BarnLight{j+1}",lambda j=j:F.vent(227+j),
+                      x+2.4*j*math.cos(a),y+2.4*j*math.sin(a),a+P,3.55)
+    for y in (-3.42,-1.2888,1.2888,3.42):
+        j=round(y*10)
+        r.put(f"TieChecks{j+40}",lambda j=j:F.seasoning(65+j),0,y,0,3.11)
+        r.put("TieShoes",F.tie_shoes,0,y,0,3.11)
     r.door("velothi/barn/in",0,-3.74,0,P,"back to the bend", "velothi/barn")
     r.zone("A",(-3.58,-3.58,0),(3.58,3.58,5.7))
     r.no_loose = "Crooked Causeway calls for a bare, lockable barn. The threshing floor has been swept and the last crop carried out."

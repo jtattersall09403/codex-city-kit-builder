@@ -7079,6 +7079,246 @@
    408
   ]
  },
+ "ARGVsBarnStep": {
+  "model": "Argonia\\Velothi\\ARGVsBarnStep.nif",
+  "sig": "STAT",
+  "obnd": [
+   -75,
+   -73,
+   -9,
+   75,
+   0,
+   10
+  ]
+ },
+ "ARGVsBarnWear": {
+  "model": "Argonia\\Velothi\\ARGVsBarnWear.nif",
+  "sig": "STAT",
+  "obnd": [
+   -248,
+   -248,
+   -5,
+   248,
+   248,
+   6
+  ]
+ },
+ "ARGVsLanternShoe": {
+  "model": "Argonia\\Velothi\\ARGVsLanternShoe.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   -63,
+   -65,
+   9,
+   -2,
+   -12
+  ]
+ },
+ "ARGVsBarnTiles": {
+  "model": "Argonia\\Velothi\\ARGVsBarnTiles.nif",
+  "sig": "STAT",
+  "obnd": [
+   -250,
+   -249,
+   280,
+   250,
+   249,
+   408
+  ]
+ },
+ "ARGVsBarnDado0": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDado0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   -11,
+   -3,
+   251,
+   3,
+   59
+  ]
+ },
+ "ARGVsBarnShoe0": {
+  "model": "Argonia\\Velothi\\ARGVsBarnShoe0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   187
+  ]
+ },
+ "ARGVsBarnDado1": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDado1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   -11,
+   -3,
+   251,
+   3,
+   59
+  ]
+ },
+ "ARGVsBarnShoe1": {
+  "model": "Argonia\\Velothi\\ARGVsBarnShoe1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   187
+  ]
+ },
+ "ARGVsBarnLight0": {
+  "model": "Argonia\\Velothi\\ARGVsBarnLight0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -17,
+   -43,
+   37,
+   17,
+   42
+  ]
+ },
+ "ARGVsBarnLight1": {
+  "model": "Argonia\\Velothi\\ARGVsBarnLight1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -17,
+   -43,
+   37,
+   17,
+   42
+  ]
+ },
+ "ARGVsBarnLight2": {
+  "model": "Argonia\\Velothi\\ARGVsBarnLight2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -17,
+   -43,
+   37,
+   17,
+   42
+  ]
+ },
+ "ARGVsBarnDado2": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDado2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   -11,
+   -3,
+   251,
+   3,
+   59
+  ]
+ },
+ "ARGVsBarnShoe2": {
+  "model": "Argonia\\Velothi\\ARGVsBarnShoe2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   187
+  ]
+ },
+ "ARGVsBarnDado3": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDado3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   -11,
+   -3,
+   251,
+   3,
+   59
+  ]
+ },
+ "ARGVsBarnShoe3": {
+  "model": "Argonia\\Velothi\\ARGVsBarnShoe3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   187
+  ]
+ },
+ "ARGVsTieChecks6": {
+  "model": "Argonia\\Velothi\\ARGVsTieChecks6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -216,
+   -10,
+   -8,
+   213,
+   10,
+   9
+  ]
+ },
+ "ARGVsTieShoes": {
+  "model": "Argonia\\Velothi\\ARGVsTieShoes.nif",
+  "sig": "STAT",
+  "obnd": [
+   -241,
+   -12,
+   -52,
+   241,
+   12,
+   12
+  ]
+ },
+ "ARGVsTieChecks27": {
+  "model": "Argonia\\Velothi\\ARGVsTieChecks27.nif",
+  "sig": "STAT",
+  "obnd": [
+   -208,
+   -10,
+   -8,
+   211,
+   10,
+   8
+  ]
+ },
+ "ARGVsTieChecks53": {
+  "model": "Argonia\\Velothi\\ARGVsTieChecks53.nif",
+  "sig": "STAT",
+  "obnd": [
+   -232,
+   -10,
+   -8,
+   224,
+   10,
+   8
+  ]
+ },
+ "ARGVsTieChecks74": {
+  "model": "Argonia\\Velothi\\ARGVsTieChecks74.nif",
+  "sig": "STAT",
+  "obnd": [
+   -232,
+   -10,
+   -6,
+   202,
+   10,
+   9
+  ]
+ },
  "ARGVsSilkWall00": {
   "model": "Argonia\\Velothi\\ARGVsSilkWall00.nif",
   "sig": "STAT",

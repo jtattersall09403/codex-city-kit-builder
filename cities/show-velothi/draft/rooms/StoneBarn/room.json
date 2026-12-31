@@ -252,6 +252,412 @@
    "section": "velothi/StoneBarn"
   },
   {
+   "id": "velothi/9c9e990e9d71cfa9",
+   "mesh": "ARGVsBarnStep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.64,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c41971beee7d79a8",
+   "mesh": "ARGVsBarnWear",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9141c0b476cf0a60",
+   "mesh": "ARGVsLanternShoe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.56,
+    -2.13,
+    2.63
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/b7aa8836bc903045",
+   "mesh": "ARGVsBarnTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/15b0e06e08ad4294",
+   "mesh": "ARGVsBarnDado0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.58,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9adbc735030abbc6",
+   "mesh": "ARGVsBarnShoe0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.415,
+    -3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c38444d5c7d386fe",
+   "mesh": "ARGVsBarnDado1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/36e17970f0882f06",
+   "mesh": "ARGVsBarnShoe1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.415,
+    -3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/30494b5ae5279f53",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    2.4,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/f3985850290aa340",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -0.0,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/334f49f4334fcd17",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.58,
+    -2.4,
+    3.55
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/a1456a50cedc94d7",
+   "mesh": "ARGVsBarnDado2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.58,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/91fd98f337579688",
+   "mesh": "ARGVsBarnShoe2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.415,
+    3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/0ae37ff0ab898ec4",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/bc6d3c43558de319",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/1e4f63c3e39e5704",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.4,
+    3.58,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/aae461ec0078b0c0",
+   "mesh": "ARGVsBarnDado3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/7f2ea5d096c52ec0",
+   "mesh": "ARGVsBarnShoe3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.415,
+    3.415,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/66e25b68b5e15836",
+   "mesh": "ARGVsBarnLight0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    -2.4,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/758983782b7a41dc",
+   "mesh": "ARGVsBarnLight1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    0.0,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/ec5c3835c13d139e",
+   "mesh": "ARGVsBarnLight2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.58,
+    2.4,
+    3.55
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/682bb65f3f96e7f7",
+   "mesh": "ARGVsTieChecks6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/37cf5e56b278d10f",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/05892f3d412a741d",
+   "mesh": "ARGVsTieChecks27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/0157aad1ab8934b5",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/5aa8018b83617943",
+   "mesh": "ARGVsTieChecks53",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/f0ef966bfaf12c53",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c8d7281b2e2b9851",
+   "mesh": "ARGVsTieChecks74",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/9107957f30096899",
+   "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
    "id": "velothi/51de1e022106f128",
    "mesh": "ARGVsLeaf",
    "type": "DOOR",

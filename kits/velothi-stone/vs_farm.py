@@ -258,3 +258,167 @@ def chaff(seed=9):
         m.quad(ROPE.mat,p-d-w,p+d-w,p+d+w,p-d+w,
                [(0,0),(.2,0),(.2,.025),(0,.025)],(rng.uniform(.84,1.38),.86,.55))
     return m
+
+
+def barn_dado(length=7.16,door=False,seed=55):
+    """High water mark on two courses of dressed stone with a projecting drip."""
+    from vs_stock import BRINE, TRIM, row
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for lo,hi in ([(-length/2,-.985),(.985,length/2)] if door else [(-length/2,length/2)]):
+        for k,(bottom,top,depth) in enumerate(((-.031,.34,.112),(.34,.73,.085),(.731,.837,.145))):
+            joints=np.linspace(lo,hi,round((hi-lo)/.96)+1)
+            joints[1:-1]+=rng.uniform(-.167,.167,len(joints)-2)
+            for a,b in zip(joints,joints[1:]):
+                u=np.linspace(0,1,17)
+                x=a+.005+(b-a-.01)*u
+                y=np.array([.04,-depth+.032,-depth,-depth,-depth+.023,.03])[:,None]
+                z=np.array([bottom,bottom+.005,bottom+.029,top-.028,top-.005,top])[:,None]
+                wear=rng.uniform(.001,.021,len(x))+.026*np.cos(21*x)**16
+                y=y+wear*np.array([0.,.51,.48,.83,.66,0])[:,None]
+                z=z+wear*np.array([0.,.1,.26,-.23,-.12,0])[:,None]
+                q=np.stack(np.broadcast_arrays(x,y,z),2)
+                if k==2:
+                    uv=np.stack(np.broadcast_arrays(x/2,row("plain",np.linspace(.95,.05,6)[:,None])),2)
+                    m.grid(TRIM,q,uv,[.73,.68,.57])
+                else:
+                    uv=np.stack(np.broadcast_arrays(.52*x,.25+(z-.27)*.68),2)
+                    wet=np.clip(z+.53+.14*np.sin(9*x+seed)+.11*np.cos(37*x),.36,1.43)
+                    m.grid(BRINE,q,uv,wet[...,None]*[.91,.98,1.14])
+                for edge in (q[:,0],q[:,-1]):
+                    m.poly(WALL,edge,None,.53)
+    return m
+
+
+def barn_pier(seed):
+    """Bonded corner blocks, broad capital and an iron shoe under the post."""
+    from vs_crook import _basalt
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    for j in range(8):
+        w=(.58,.53,.49,.51,.47,.48,.54,.64)[j]
+        W._spalled(m,(0.,0.,j*.319-.014),(w,w,.333),rng.uniform(-.022,.022),0,
+                   rng.uniform(.81,1.18),seed*9+j)
+    _basalt(m,seed)
+    for z in (.18,2.39,2.62):
+        width=.235 if z>2.6 else .57
+        craft.hoop(m,(0,0,z),(0,0,1),width,width,.084,BRZ,"strap")
+    return m
+
+
+def vent(seed):
+    """Splayed stone jambs with a projecting sill below the hide vent."""
+    from vs_crook import _basalt
+    m=Mesh()
+    for j,(z,width,depth) in enumerate(((-.61,1.04,.46),(-.494,.93,.33),(.463,.97,.34))):
+        W._spalled(m,(0,0,z),(width,depth,.119),0.,0.,.94,seed+j)
+    for side in (-1,1):
+        for j in range(3):
+            W._spalled(m,(side*.381,.008,-.43+.296*j),(.161,.245,.295),0,0,1.,seed+5+j+side)
+    return _basalt(m,seed)
+
+
+def tie_shoes(span=7.16,seed=8):
+    """Straps round a tie, cheek plates on both feet of its braces."""
+    m=Mesh()
+    for x in (-span/2+.35,0.,span/2-.35):
+        for d in (-.067,.067):
+            craft.hoop(m,(x+d,0.,0.),(1,0,0),.249,.306,.026,BRZ,"bar")
+        for y in (-.134,.134):
+            for dz in (-.068,.068):
+                craft.turned(m,(x,y,dz),(0,np.sign(y),0),[(0,.033),(.029,.034),(.037,.022)],
+                             BRZ,"plate",8,1.31)
+    for s in (-1,1):
+        x=s*(span/2-.16)
+        for k in (.16,.63):
+            p=np.array([x-s*k,0,k-.78])
+            craft.hoop(m,p,(-s,0,1),.182,.196,.096,BRZ,"strap")
+            craft.pin(m,p-[0,.112,0],p+[0,.112,0],.025,BRZ,"plate")
+        for y in (-.102,.102):
+            craft.member(m,(x,y,-.59),(x-s*.59,y,0),.035,.041,DARK,"board2",arris=.006)
+    return m
+
+
+def ceiling(a=3.58,b=3.58,h=4.2,rise=1.5,seed=9):
+    """Laid underside of the hipped slab roof. The supporting ties are separate."""
+    from vs_stock import BRINE
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    tip=b-.85*a
+    for s in (-1,1):
+        for j in range(6):
+            for k in range(8):
+                u,v=np.meshgrid(np.array([k+.016,k+.984])/8,np.array([j+.021,j+.979])/6)
+                x=s*a*(1-v)
+                y=(u*2-1)*(b*(1-v)+tip*v)
+                z=h+rise*v-rng.uniform(.093,.184)+rng.uniform(-.021,.023,x.shape)
+                p=np.stack([x,y,z],2)
+                uv=np.stack([.56*y,.51+.55*(x-x.mean())],2)+[rng.random(),0.]
+                m.grid(BRINE,p,uv,rng.uniform(.83,1.37),back=True)
+                q=p.reshape(4,3)[[0,1,3,2]]
+                for i in range(4):
+                    p0,p1=q[i-1],q[i]
+                    m.quad(WALL,p0,p1,p1+[0,0,.218],p0+[0,0,.218],None,.59)
+    return m
+
+
+def worn_floor(seed):
+    """Two wheel tracks, shallower and wider where carts stop to unload."""
+    from vs_stock import BRINE,noise2
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(6):
+        for j in range(6):
+            x,y=np.meshgrid(np.linspace(-.583,.583,18),np.linspace(-.583,.583,18))
+            rim=np.minimum(.583-abs(x),.583-abs(y))
+            x+=(i-2.5)*1.18
+            y+=(j-2.5)*1.18
+            d=abs(x-.095*np.sin(y+.7))-.72
+            track=np.exp(-(d/(.132+.081*np.sin(.41*y+.91)))**2)
+            grit=noise2(x*18,y*18,33)
+            worn=noise2(3*x,3*y,42)
+            z=rng.uniform(.046,.069)+.006*grit+.012*worn-.026*track
+            z-=np.exp(-rim*29)*(.062+.027*grit)
+            q=np.stack([x,y,z],2)
+            uv=np.stack([x*.47+rng.random(),.64+(y-y.mean())*.47],2)
+            colour=(.93+.23*worn-.28*track+.08*grit-.41*np.exp(-rim*27))
+            m.grid(BRINE,q,uv,colour[...,None]*[.96,.91,.79],True)
+    return m
+
+
+def bolt_trim():
+    """Swaged collars, drop finial and a second scroll behind the lantern hook."""
+    from vs_stock import Z,tube
+    m=Mesh()
+    for h,r in ((-.803,.093),(-.393,.102)):
+        craft.turned(m,(0,-.76,h),Z,[(-.019,r),(.004,r+.026),(.028,r+.017),
+                     (.045,r*.74)],BRZ,"plate",16,1.29)
+    craft.turned(m,(0,-.76,-.81),-Z,[(0,.05),(.036,.071),(.08,.034),(.11,.009)],
+                 BRZ,"bar",12)
+    for side in (-1,1):
+        t=np.linspace(0,math.tau*1.36,26)
+        r=np.linspace(.019,.148,len(t))
+        p=np.c_[t*0+side*.032,-.158+r*np.cos(t),-.324+r*np.sin(t)]
+        tube(m,METAL,np.vstack([p,[0,-.216,-.506]]),.016,6,1.39)
+    return m
+
+
+def seasoning(seed):
+    """Wandering checks in both faces of a tie, with small oak pins at the braces."""
+    from vs_stock import tube
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for side in (-1,1):
+        for j in range(19):
+            t=np.linspace(0.,1.,11)
+            x=rng.uniform(-3.34,2.19)+t*rng.uniform(.24,1.06)
+            z=rng.uniform(-.091,.092)+.009*np.sin(t*6+j)+rng.uniform(-.004,.004,len(t))
+            p=np.c_[x,t*0+side*.105,z]
+            tube(m,DARK.mat,p,.002+.006*np.sin(math.pi*t),4,.21)
+            if j%3==0:
+                root=p[4]
+                tube(m,DARK.mat,[root,root+[.071,0,.016],root+[.148,0,.023]],[.005,.004,.001],4,.31)
+        for x in (-2.84,-2.71,-.19,.19,2.71,2.84):
+            craft.turned(m,(x,side*.093,0),(0,side,0),[(0,.036),(.042,.034),(.049,.026)],
+                         WOOD,"end",8,.79)
+    return m
