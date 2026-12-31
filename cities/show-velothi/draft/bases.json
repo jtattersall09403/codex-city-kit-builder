@@ -3903,11 +3903,11 @@
   "model": "Argonia\\Velothi\\ARGVsAshCinders.nif",
   "sig": "STAT",
   "obnd": [
-   -49,
-   -52,
-   17,
-   108,
-   62,
+   -46,
+   -50,
+   18,
+   107,
+   58,
    451
   ]
  },
@@ -4027,8 +4027,20 @@
    -25,
    -47,
    47,
-   38,
+   37,
    31
+  ]
+ },
+ "ARGVsDrumRain01": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain01.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -39,
+   -106,
+   57,
+   12,
+   42
   ]
  },
  "ARGVsMoundMoss1": {
@@ -4048,7 +4060,7 @@
   "sig": "STAT",
   "obnd": [
    -63,
-   -29,
+   -28,
    -71,
    55,
    42,
@@ -4089,6 +4101,126 @@
    64,
    38,
    37
+  ]
+ },
+ "ARGVsDrumRain011": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain011.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -38,
+   -48,
+   56,
+   12,
+   42
+  ]
+ },
+ "ARGVsDrumRain13": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain13.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -37,
+   -55,
+   44,
+   12,
+   39
+  ]
+ },
+ "ARGVsDrumRain18": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain18.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -38,
+   -92,
+   52,
+   12,
+   38
+  ]
+ },
+ "ARGVsDrumRain20": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain20.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -41,
+   -108,
+   46,
+   12,
+   36
+  ]
+ },
+ "ARGVsDrumRain25": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain25.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -37,
+   -100,
+   46,
+   12,
+   45
+  ]
+ },
+ "ARGVsDrumRain32": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain32.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -37,
+   -49,
+   54,
+   12,
+   37
+  ]
+ },
+ "ARGVsDrumRain37": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain37.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -45,
+   -66,
+   58,
+   12,
+   46
+  ]
+ },
+ "ARGVsDrumRain312": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain312.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -34,
+   -100,
+   43,
+   12,
+   38
+  ]
+ },
+ "ARGVsDrumRain44": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain44.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -38,
+   -110,
+   43,
+   12,
+   40
+  ]
+ },
+ "ARGVsDrumRain49": {
+  "model": "Argonia\\Velothi\\ARGVsDrumRain49.nif",
+  "sig": "STAT",
+  "obnd": [
+   -41,
+   -35,
+   -92,
+   40,
+   12,
+   48
   ]
  },
  "ARGVsAshPost0": {
@@ -4149,6 +4281,18 @@
    143,
    63,
    327
+  ]
+ },
+ "ARGVsShipFlags": {
+  "model": "Argonia\\Velothi\\ARGVsShipFlags.nif",
+  "sig": "STAT",
+  "obnd": [
+   -83,
+   -74,
+   -10,
+   83,
+   5,
+   6
   ]
  },
  "ARGVsShipScree": {
@@ -4420,8 +4564,8 @@
   "sig": "STAT",
   "obnd": [
    315,
-   -158,
-   11,
+   -190,
+   17,
    480,
    27,
    160
@@ -4432,8 +4576,8 @@
   "sig": "STAT",
   "obnd": [
    300,
-   -131,
-   24,
+   -128,
+   23,
    499,
    1,
    246
@@ -4564,8 +4708,8 @@
   "sig": "STAT",
   "obnd": [
    6,
-   -143,
-   11,
+   -176,
+   17,
    182,
    28,
    161
@@ -4576,8 +4720,8 @@
   "sig": "STAT",
   "obnd": [
    8,
-   -152,
-   24,
+   -154,
+   23,
    183,
    9,
    214

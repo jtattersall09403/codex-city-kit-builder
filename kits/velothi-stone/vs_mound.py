@@ -134,7 +134,7 @@ def spill(h, *, grains=False):
             for i in range(19):
                 face=top[i%2]
                 weights=rng.dirichlet(1+13*(face[:,0]>face[:,0].mean()))
-                r=rng.uniform(.084,.194) if i<5 else rng.uniform(.018,.066)
+                r=rng.uniform(.042,.124) if i<5 else rng.uniform(.018,.066)
                 flake(face,weights,r,rng.uniform(.28,.56),i<5)
         # Short branching trains, each with a larger shale chip at its foot.
         for i in range(142):
@@ -150,7 +150,7 @@ def spill(h, *, grains=False):
                 # face only the fine grains embedded in the bank remain.
                 n=unit(np.cross(face[1]-face[0],face[2]-face[0]))
                 r=rng.uniform(.069,.117) if j==0 else rng.uniform(.012,.052)
-                r*=.46+.85*max(0.,n[2])
+                r*=.28+.74*max(0.,n[2])
                 flake(face,rng.dirichlet([2,2,2]),r,rng.uniform(.082,.31),j==0)
         return grit
     tone=.261+.042*np.sin(7*v+3*u)-.16*v**2+.049*np.sin(45*u+7*v)-1.08*cut+.063*shelf
@@ -247,6 +247,19 @@ def apron(level):
         sole=course(.93,np.minimum(-.014+0*top,top-h))
         rim=course(1.,top-h*rng.uniform(.21,.39,len(a)))
         cap=course(rng.uniform(.57,.94,(len(a),1)),top)
+        # Wet ash clings to the broken ends, high against the uphill
+        # face. Carry the lower margin right into the bank beneath it.
+        if w>.25:
+            lip=np.vstack([rim,rim[0]])
+            t=np.linspace(0,1,7)[:,None,None]
+            toe=[x,y]+(lip[:,:2]-[x,y])*1.44
+            ground=np.maximum(0.,level(*toe.T))-.041
+            p=(1-t)*lip+t*np.column_stack([toe,ground])
+            p[:,:,:2]+=(lip[:,:2]-[x,y])*(.16*np.sin(math.pi*t)-.092)
+            p[:,:,2]+=(1-t[:,:,0])*(.031+.024*np.cos(np.arange(9)*math.pi/2))
+            p[:,:,2]-=.062*np.sin(math.pi*t[:,:,0])
+            col=np.broadcast_to((.21+.18*t)*[.91,.87,.85],p.shape)
+            m.grid(ASH,p,p[...,:2]*1.22,col,flip=True)
         tone=rng.uniform(.77,1.16)
         for lower,upper,c in ((sole,rim,.87),(rim,cap,1.14)):
             for j in range(len(a)):

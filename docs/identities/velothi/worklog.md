@@ -463,3 +463,9 @@ Ash Street reached 94 whole and 94.6 detail after I lowered the rubble, banked p
 I split the sill into three family groups with room for a bowl and cup, corrected both item records and checked the 16 placements in close-up. A first attempt put the root models and sill over their individual limits. Reducing cross sections on thin branches and limiting the young leaves brought all three below 6,000 triangles. The overall reading stayed at 94, detail 94.25. The root ends against the flags and the undersides of the broken blocks still look unsupported. Next check their exact anchor points and the actual paving heights. All eleven pictures inspected.
 
 9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.
+
+### 31 December 2026 at 14:39 UTC
+
+Ash Street reached 96 whole and 96.1 detail across eleven pictures. The roots appeared to pierce the fallen stones, so I sampled the actual rubble faces under each bend, turned the tips into the flags and banked the powder up to the broken ends. Then I varied the hanging growth and set chipped flags in three short courses at the ship door. I kept the shared Leaf unchanged to preserve the other reviewed doorways. The bronze wear and crown forks remain the weaker details. Next is the netch farm.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

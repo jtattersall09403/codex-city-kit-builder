@@ -51,6 +51,10 @@ def east():
             a+=.038*math.sin(j*8+i)
             if abs(a)<.12 or j in (2,3) and min(abs(abs(a)-q) for q in (.39,1.09))<.13:
                 continue
+            if (i+3*j)%5==1:
+                s.put(f"DrumRain{j}{i}",lambda j=j,i=i:growth.cascade(
+                      .94+.26*math.cos(i),1.04+.45*math.sin(j+i),711+j*13+i),
+                      *radial(r0+.017),a+P/2,h+.036)
             v=(i+3*j)%6
             s.put("MoundMoss"+str(v),lambda v=v:growth.locks(1.13+.105*v,.42+.112*v,87+v),
                   *radial(r0-.065),a+P/2,h)
@@ -59,6 +63,7 @@ def east():
         s.put("AshTrail"+str(i),lambda i=i:D.trail(73+i),7.59,-3.83 if side<0 else 1.9,
               .048 if side<0 else -.073,z)
     s.put("ShipGate",lambda:B.front(3.56,4.05,mark="ship"),7.55,-2.15,P/2,z)
+    s.put("ShipFlags",vs_scarp.worn_step,7.55,-2.15,P/2,z)
     s.put("ShipScree",vs_scarp.threshold,7.55,-2.15,P/2,z)
     s.put("ShipShoulder",W.shoulder,7.58,-2.15,P/2,z+3.08)
     s.put("Crossing",D.crossing,7.754,-2.15,P/2,z+3.03)

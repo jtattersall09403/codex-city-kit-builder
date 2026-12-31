@@ -146,6 +146,16 @@ def locks(w,drop,seed):
                       full=.74,flower=.027 if seed%5==0 else 0.,size=.89,deep=.87,fine=False)
     face=Face((-w/2,0.,-1.3),(w/2,0.,-1.3),(-w/2,0.,0.),(w/2,0.,0.))
     climber.spill(m,face,.01,w-.01,look,drop=drop,over=.049,seed=seed)
+    # Pull the mat into fans against the sloping ledge. Use world
+    # positions within the clump so adjoining triangles stay sewn.
+    for parts in m.parts.values():
+        for p,_,c,_ in parts:
+            x=p[...,0]
+            fall=np.maximum(-p[...,2],0.)
+            ripple=np.sin(6*x+seed)+.54*np.cos(13*x-2*seed)
+            p[...,2]-=.34*fall*ripple
+            p[...,1]-=.089*fall*np.sin(7*x+seed)
+            c*=np.clip(.92+.24*ripple,.51,1.26)[...,None]
     # Let one runner fall clear of each bank of leaves.
     rng=np.random.default_rng(seed)
     t=np.linspace(0.,1.,12)

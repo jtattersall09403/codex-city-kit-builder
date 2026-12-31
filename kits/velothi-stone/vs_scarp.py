@@ -199,6 +199,29 @@ def tangle(seed, reverse=False, roots=False):
             _leaf(m,rng,skin[j,2],sign*rng.uniform(.38,1.41),
                   rng.uniform(.085,.22),rng.uniform(.18,1.22),False)
 
+    # Keep the root above the pile until its last bend. Sample the
+    # outlines of the same tilted stone lids that carry the lichen.
+    rubble = pile.merged()[FLOOR][0]
+    A,B,C=rubble.transpose(1,0,2)
+    e,f=B-A,C-A
+    det=e[:,0]*f[:,1]-e[:,1]*f[:,0]
+    ids=det>1e-6
+    e,f,det,A=e[ids],f[ids],det[ids],A[ids]
+    def grip(line):
+        for i,p in enumerate(line):
+            d=p-A
+            u=(d[:,0]*f[:,1]-d[:,1]*f[:,0])/det
+            v=(d[:,1]*e[:,0]-d[:,0]*e[:,1])/det
+            mask=(u>=0)&(v>=0)&(u+v<=1)
+            surface=(A[:,2]+e[:,2]*u+f[:,2]*v)[mask].max(initial=.38)
+            if i==len(line)-1:
+                p[2]=.252
+            elif i==len(line)-2:
+                p[2]=surface+.009
+            else:
+                p[2]=max(p[2],surface+.013)
+        return line
+
     bark=Mesh()
     # Twigs curl along the top surface of each fractured slab. Follow
     # the triangle fans so that a tilted stone carries its own litter.
@@ -224,6 +247,8 @@ def tangle(seed, reverse=False, roots=False):
                        point(.46*x+.54*foot,y*.71,1.067-.27*j),point(foot+.23*j,y,.749-.14*j),
                        point(foot+.19-.49*j,y-.31,.451),point(foot-.21+.57*j,y-.52,.333)])
         path=_round_bends(path)
+        path[7:]+=front*.38
+        grip(path[5:])
         from vs_root import _limb
         _limb(bark,rng,np.c_[path,[.109,.114,.099,.083,.108,.079,.092,.067,.028,.006]],9,4)
         for k in range(4):
@@ -241,6 +266,7 @@ def tangle(seed, reverse=False, roots=False):
             a[-2]+=.16*math.cos(k*5)*front+.22*math.sin(k*5)*end
             a[2:6,0]+=rng.uniform(-.068,.061,4)
             a=_round_bends(a)
+            grip(a[3:])
             _limb(bark,rng,np.c_[a,[.031,.037,.045,.031,.021,.018,.011,.003]],6,3)
             # The low toes carry trapped flecks of bark and rotting
             # leaves just above the exposed seam.
@@ -278,10 +304,13 @@ def tangle(seed, reverse=False, roots=False):
             root[-2:,2]=[.392,.202]
             # The last turn follows the wet flags before going under.
             root[2]+=.11*math.sin(7*i+j)*front
-            for sign in (-1,1):
+            root[1:]+=front*.19
+            grip(root)
+            for hand in (-1,1):
                 t=np.linspace(0.,1.,6)[:,None]
-                twig=(1-t)*root[2]+t*root[4]+.16*sign*np.sin(t*4.5)*end
+                twig=(1-t)*root[2]+t*root[4]+.16*hand*np.sin(t*4.5)*end
                 twig+=.043*np.sin(t*11)*front+.055*np.sin(t*6)*Z
+                grip(twig)
                 _limb(bark,toes,np.c_[twig,.014-.012*t],4,1)
             _limb(bark,toes,np.c_[root,[.046,.038,.026,.012,.003]],5,3)
 
@@ -306,6 +335,11 @@ def tangle(seed, reverse=False, roots=False):
 
     # Faded leaf skeletons crease and curl among chips of the old steps.
     pockets = _foot_moss(m,rng,pile,end,front)
+    for i,(corner,out,along) in enumerate(pockets):
+        for j in range(3):
+            base=corner+along*rng.uniform(-.11,.11)+.009*out
+            _leaf(m,rng,base,math.atan2(out[0],-out[1])+rng.uniform(-1.,1.),
+                  rng.uniform(.089,.224),rng.uniform(.44,1.35),False)
     for i in range(24):
         corner,out,along=pockets[i%len(pockets)]
         base=corner+out*rng.uniform(.035,.18)+along*rng.uniform(-.14,.14)
@@ -367,4 +401,24 @@ def threshold():
             p=np.stack([centre+width*(cross-.36*Z),centre,centre-width*(cross+.29*Z)],1)
             uv=np.stack(np.broadcast_arrays(.011+.228*u,[.977,.875,.773]),2)
             m.grid(LEAF,p,uv,rng.uniform(.67,1.41)*np.array([1.45,.51,.22]))
+    return m
+
+
+def worn_step(seed=913):
+    """The old sill cracked into short flags where the processions turn."""
+    from vs_wall import _spalled
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j,edges in enumerate(([-1.13,-.41,.23,1.09],[-1.19,-.78,.11,.77,1.19],
+                              [-1.04,-.23,.47,1.08])):
+        for k,(a,b) in enumerate(zip(edges,edges[1:])):
+            y=-.115-j*.372
+            lift=.033+.029*abs(a+b)/2+.007*math.sin(2*k+j)
+            _spalled(m,((a+b)/2,y,lift-.16),(b-a-.013,.361,.16),
+                     .013*math.sin(a+j),.052*math.sin(k+3*j),
+                     rng.uniform(.71,1.09),seed+5*j+k)
+            if k:
+                for i in range(7):
+                    _shale(m,rng,np.array([a,y+rng.uniform(-.16,.16),.014]),
+                           rng.uniform(.013,.059))
     return m
