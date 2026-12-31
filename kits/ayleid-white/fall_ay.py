@@ -129,9 +129,15 @@ def _slab(m,g,at,size,along,normal,carved):
     foot = at+flat*g.uniform(.85,1.06,(8,1))-.65*thick*normal
     edge = at+flat*g.uniform(.91,1.04,(8,1))+thick*normal*g.uniform(.25,.52,(8,1))
     lip = at+flat*g.uniform(.77,.89,(8,1))+.59*thick*normal
-    tint = g.uniform(.79,1.04)
+    # Sink short breaks along the old arris. Keep the contact points below.
+    crack=(.5+.5*np.sin(13.13*lip[:,0]+8.32*lip[:,1]))**4
+    lip-=normal*(.149*thick*crack)[:,None]
+    tint = g.uniform(.56,.87)
     m.poly(WHITE,foot[::-1],col=tint*.43)
-    m.poly(WHITE,lip,col=tint)
+    crown=lip.mean(0)+.026*normal
+    for j in range(8):
+        k=(j+1)%8
+        m.poly(WHITE,[lip[j],lip[k],crown],col=tint*(1.-.45*crack[j]))
     for j in range(8):
         k = (j+1)%8
         m.quad(WHITE,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.28,.39,.85,.94]))
@@ -187,6 +193,13 @@ def _drift(grid,x0,y0,seed):
             turn = g.uniform(0.,math.tau)
             along = unit(np.cross([math.sin(turn),math.cos(turn),0.],normal))
             _slab(m,g,(u,v,h+size*g.uniform(-.084,.087)),size,along,normal,i==0 and j%2==0)
+    # Darken the marble at its actual burial height, with damp along cracks.
+    for p,uv,c,n in m.parts.get(WHITE,[]):
+        pts=p.reshape(-1,3)
+        height=np.array([L.height_at(grid,x,y) for x,y,_ in pts])
+        u,v,z=pts.T
+        tone=np.clip(1.15-3.4*(z-height)+.19*np.sin(11*u-19*v),0.,1.)
+        c*=1.-tone.reshape(p.shape[:2]+(1,))*[.81,.71,.88]
     return m
 
 

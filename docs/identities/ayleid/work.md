@@ -513,3 +513,11 @@ The fourth exterior reading was 81 and 82.625. The third interior reading was 62
 ### 18:22 UTC · all six rebuilt
 
 All seven door pairs, 10,082 exterior and 8,212 indoor walk points, plants, emitters and costs passed. There are 953 original models and 81 far versions. All 863 exterior and 2,996 interior placements resolve. The third cold reading of the aisle no longer found an intersection. The unsupported end of the shelf and the book tooling remain basic. Fourth reading of the stacks after looking at the new close and all six paired sheets 69 and 57.75. Three banks of rubble are outside the old coverage cone. Take a view from further back in the water.
+
+### 18:32 UTC · across the island
+
+Verified the 1,094 files of d0bb4c6c7 and sent the lead the pin. Confirmed 24 pack files for six scenes, six rooms, 60 cameras and 14 door directions. The library walk passed both. The original packer still complains about the visitor’s lamp in Gemin. Generic titles draw as books. A wider view across the shallows covers the three pieces the first walk missed. Inspected the four new views. The bank has continuous lighting normals and tile coordinates over the path, soil round the foot of each block and split stone on the crown. Both versions of the path pass. The shore reader still finds the moss repetitive and the path foot square. Leave the hanging cover and path edge as work for the next pass. The bright plain fans are preview plants.
+
+### 18:35 UTC · fifth reading of the island
+
+Reviewed the six pairs against the study. The island slipped to 74 overall and 74.38 across eight relevant squares. The fine gallery relief and the gate read well, but the hoop lacks weight, the break is angular and the wall needs joints and branching roots. Keep this reading because it covers the current build. Publish the wider walk and preserve the next pass for Gandranen before tackling Gemin.

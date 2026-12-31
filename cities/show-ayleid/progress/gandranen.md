@@ -4,7 +4,7 @@
 
 The path climbs between pieces of the south half of the dome. Three loose books lie on broken shelf ends in the rubble. The door on the right goes down into the stacks.
 
-![Stone and earth between the island shore and the two galleries](gandranen-bank.jpg)
+![Stone and earth between the island shore and the two galleries](gandranen-island.jpg)
 
 ## The reading floor
 

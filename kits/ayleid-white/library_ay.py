@@ -69,7 +69,7 @@ def _tread(m, q, tone, g):
 
     # Expose the soil core at the scarp. Each triangle has a separate
     # tangent plane here, so earth on the steeper face keeps its scale.
-    if np.ptp(q[:,2]) > .50 and (signed.min()>.673 or signed.max()<-.673):
+    if np.ptp(q[:,2]) > .50 and (signed.min()>1.43 or signed.max()<-1.43):
         for ids in ([0,1,2],[0,2,3]):
             p = q[ids]
             u = p[1]-p[0]
@@ -122,6 +122,16 @@ def slope(high, step=.625):
             floor = q.copy()
             floor[:,2] = -.31
             m.hull(np.vstack([q,floor]))
+    # The steep cut has its own texture planes. Share lighting normals
+    # across the path and into the soil, keeping the collision facets intact.
+    dx,dy=np.gradient(grid[...,2],step)
+    normals=unit(np.stack([-dx,-dy,np.ones_like(dx)],2).reshape(-1,3)).reshape(grid.shape)
+    for p,uv,c,n in m.parts[SILT]:
+        i,j=np.rint((p[...,:2]-grid[0,0,:2])/step).astype(int).transpose(2,0,1)
+        n[:]=normals[i,j]
+        x,y=p[...,0],p[...,1]
+        damp=.49+.23*np.sin(3*x+y)+.28*np.sin(5*y-x)
+        c*=1.-damp[...,None]*[.24,.16,.29]
     return m,grid
 
 

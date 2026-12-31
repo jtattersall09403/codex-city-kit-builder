@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**18:14 UTC.** Source `3e647635bb913efd8aafb6c355ec839179c45369` and export `0e4d31924effed967a987be14de04b055afbd5b0` matched 1,046 hashes. The dome and binding revision passed the joint build. The corrected bank passed the second cold reading. Both routes now pass after narrowing the cut away from the threshold. The archive reader found a shelf cutting through books. The third cold reading after the fix was basic for the unsupported broken end and repeated gold tooling. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex`.
+**18:32 UTC.** Source `c1cf29b45e7b73f0e999862b55deab1cfded62b5` and export `d0bb4c6c71e34dfab676a5ec0d8dea0646d625ae` matched all 1,094 hashes. The shore shading change is rebuilding. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex`.
 
 The last published joint build produced 953 models, 81 distant versions and 60 texture maps from 29 sheets. The worst view used 413,361 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,829 built triangles and 5,042 for furnishings. All 863 exterior and 2,996 interior placements match the model set. All seven door pairs, 10,082 outdoor and 8,212 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -16,7 +16,7 @@ All fourteen browser door directions passed individually on the first published 
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre and Aransel pairs and the exterior of Vanua Nen pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs pass.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -26,7 +26,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 81 | 82.63 | Fourth reading. Cold walk passed. Work on fractures, damp at the path edge and root growth across the dome. |
+| [library](studies/close/library.json) | 74 | 74.38 | Fifth reading. Thicken and break the ring, cut joints in the walls and branch the roots over the bank. |
 | [BookTunnels](studies/close/BookTunnels.json) | 69 | 57.75 | Fourth reading. The descent, damaged books and tablets need more wear. The cold reader called the shelf end and binding variety basic. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
