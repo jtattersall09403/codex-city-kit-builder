@@ -14,7 +14,7 @@ The 69 stock tests, routes, furnishings, water, pickup, material and shared work
 
 The clean build and full test suite passed. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
-**19:18 UTC checkpoint.** The new Gandranen arch, pier, gate, fallen ribs and four descending flights have passed the local routes. The exterior has its sixth reading. The stacks await a new reading. Keep the verified export pin while the new set is built.
+**19:31 UTC checkpoint.** The new Gandranen arch, pier, gate, fallen ribs and four descending flights have passed the local routes. The exterior has its sixth reading and the stacks their fifth. Later edits to the roots, shingle, shelf clearance and scroll cost await a fresh comparison and export. The last export stopped at the freestanding furniture limit. The correction and 1.24 m shelf setback are rebuilding. Keep the verified export pin while the new set is built.
 
 ## Independent readings
 
@@ -29,7 +29,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 82 | 82.13 | Sixth reading. Continue the roots over the bands, break the clean stone ends and bed the chips in soil. |
-| [BookTunnels](studies/close/BookTunnels.json) | 69 | 57.75 | Fourth reading. The descent, damaged books and tablets need more wear. The cold reader called the shelf end and binding variety basic. |
+| [BookTunnels](studies/close/BookTunnels.json) | 80 | 79.70 | Fifth reading. Wear on signatures and shelf ends, clay relief and broken bindings. Recheck the entrance after shortening both presses. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |

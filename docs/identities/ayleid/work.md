@@ -541,3 +541,15 @@ Inspected the first five previews. The straight end of the gallery and the squar
 Opened all six paired sheets. The arch and cheeks lift the exterior to 82 overall and 82.13 across the eight counted squares. The shelves reached 96. Next look at the roots against the shell from the side. The paired crop shows a clean band cutting across a dark root. Break up and sink the grit at the path foot. Keep the wet shoulder.
 
 The book boards, ties, open rolls and incised tablets have changed. All 202 shelf collision boxes match the previous edition. The biggest installed press uses 5,704 triangles and the other batches use at most 5,600 before closing visible backs. The tests for shelf contact include a laid book, a leaning volume and an upright book, both ways round. All 76 stock tests and the revised indoor route passed. Rebuilding all scenes together so the explorer stays usable as a unit.
+
+### 19:29 UTC · the first two presses
+
+The cold reads passed the shore and the descent. The shelf stubs need torn ends and the fan leaves are preview plants. Looked at the six sheets of the fifth stacks review. It reached 80 and 79.70. A red volume on the right in the pages view crossed the entrance. Traced the image rays and found the arch in front of part of the cover. The arch projects 648 mm from a centre 500 mm down the bay. Set the first two presses back 1.17 m in addition to the joint allowance. Checked the old camera, a new sight along the post and the whole aisle. The pillar now stands clear and all shelves bear on the press.
+
+The combined export stopped at the furniture limit. The two freestanding vellum presses were 5,704 and 5,382 triangles. Twelve sides instead of sixteen on their rolls brings them to 4,504 and 4,262 without changing the inventory. Test the four freestanding presses separately from the built-in ones. The verified page pin still works.
+
+The close side views showed that the outer roots died in the stone. Routed them over the projecting bands and into the cracks in the upper rim. The new relief follows the chords between standing ribs. The broken arch has spalls and plants in the exposed joints. Tested five path pieces of graded shingle against the height field and looked at the revised path before adopting them. The maximum piece used 4,890 triangles. The repeated square chips are gone from this path.
+
+### 19:31 UTC · clearance at the foot
+
+The first setback cleared the contents but the flared upright still crossed the arch's maximum reach by 8.7 mm. Stopped the intermediate record before export. Added another 70 mm to the setback. Both assembled presses, including all shelf stock, now clear the arch envelope by at least 55 mm. The old reading-floor test incorrectly applied its cylindrical limit to the top of the curved dome. Applied it throughout the standing zone up to 7.8 m and included all six root meshes. The lowest radial clearance there is 8.21 m. The three targeted tests passed. Rebuilding with 1.24 m of setback.

@@ -715,7 +715,7 @@ def verge(grid,seed=21):
         x=trail(y)+.18*math.sin(2.7*y)+(-1)**j*min(1.42,g.exponential(.48))
         z=height_at(grid,x,y)
         r=g.uniform(.018,.078)
-        bays.block(m,(x,y,z-.34*r),g,r,WHITE if j%3==0 else SILT,g.uniform(.63,.85))
+        shingle(m,grid,g,x,y,r,WHITE if j%3==0 else SILT,g.uniform(.49,.78))
     return m
 
 
@@ -768,24 +768,52 @@ def web_edge(i):
     return m
 
 
+def shingle(m, grid, g, x, y, size, mat, tone):
+    """Water-sorted flakes follow the actual pitch of each bank triangle.
+    A dark contact rim rises from below grade to each broken flake.
+    """
+    n=int(g.integers(5,8))
+    heading=g.uniform(0.,math.tau)
+    angles=heading+(np.arange(n)+g.uniform(-.27,.27,n))*math.tau/n
+    points=np.column_stack((np.cos(angles),np.sin(angles)))*g.uniform(.63,1.12,(n,1))
+    points[:,1]*=g.uniform(.38,.82)
+    u=math.cos(heading)
+    v=math.sin(heading)
+    flat=points@np.array([[u,v],[-v,u]])*size*.61
+    h=height_at(grid,x,y)
+    # Make one hard edge high, the other little more than a sliver above the soil.
+    crest=size*g.uniform(.22,.54)
+    rings=[]
+    for scale,lift in ((1.28,-.056),(1.06,.045),(.74,.78)):
+        xy=flat*scale+[x,y]
+        bed=np.array([height_at(grid,*p) for p in xy])
+        z=bed+crest*lift
+        if scale<1.:
+            z+=crest*(.35*points[:,0]+g.uniform(-.16,.16,n))
+        rings.append(np.column_stack((xy,z)))
+    top=np.array([x,y,h+crest*1.06])
+    damp=tone*np.array([.39,.352,.26])
+    for i in range(n):
+        j=(i+1)%n
+        a,b,c=rings
+        m.quad(SILT,a[i],a[j],b[j],b[i],col=damp)
+        m.quad(mat,b[i],b[j],c[j],c[i],col=tone*np.array([.37,.37,.74,.84]))
+        m.poly(mat,[c[i],c[j],top],col=tone*g.uniform(.72,1.01))
+
+
 def margin(grid,seed):
-    """Graded grit, stone flakes and moss in the seam alongside the track."""
-    import roots_ay as roots
+    """Pockets of grit, stone flakes and damp clay in the seam beside the track."""
     from stock import FLOOD
     m=Mesh()
     g=bays.rng(f"verge {seed}")
-    for j in range(29):
-        if j%5==0:
-            centre=g.uniform(-15.36,-1.57)
-            reach=g.uniform(.58,1.54)
-        y=centre+g.uniform(-.51,.51)
-        x=trail(y)+(-1)**seed*(reach+g.uniform(-.38,.38))
-        at=np.array([x,y,height_at(grid,x,y)])
-        r=min(.19*abs(x-trail(y)),g.uniform(.055,.214))
-        bays.block(m,at-[0,0,r*.39],g,r,FLOOD,g.uniform(.49,.89))
-        for k in range(2):
-            u,v=at[:2]+g.uniform(-.27,.27,2)
-            bays.block(m,(u,v,height_at(grid,u,v)-.013),g,g.uniform(.031,.064),SILT,.66)
+    for j in range(10):
+        centre=g.uniform(-15.25,-1.55)
+        reach=g.uniform(.66,1.64)
+        for k in range(16):
+            y=centre+g.uniform(-.61,.61)
+            x=trail(y)+(-1)**seed*(reach+g.uniform(-.47,.47))
+            r=min(.17*abs(x-trail(y)),g.uniform(.133,.295) if k<4 else g.uniform(.017,.11))
+            shingle(m,grid,g,x,y,r,FLOOD if k%3 else SILT,g.uniform(.39,.85))
     return m
 
 
@@ -871,7 +899,7 @@ def split_pier(hand, seed=29):
     return m
 
 
-def shell_roots(hand, seed=71):
+def shell_roots(hand, seed=71, *, index=0):
     """Forks follow joints and swell as they pass over the projecting stone bands."""
     import roots_ay as roots
     m=Mesh()
@@ -884,32 +912,41 @@ def shell_roots(hand, seed=71):
         span=math.cos(.5*step)/math.cos((a%1-.5)*step)
         h=max(0,z-6.65)
         rad=8.7*math.sqrt(max(0.,1-(h/7.743)**2))*span
-        rise=max(math.exp(-((z-b)/.23)**2) for b in (2.45,6.51))
+        rise=max(math.exp(-((z-b)/.32)**4) for b in (2.45,6.51))
+        seam=math.exp(-(math.sin(math.pi*a)*3.)**2)
         d=roots.direction(angle)
         d[0]*=hand
-        return d*(rad+.045+.10*rise+.66*r)+[0,0,z]
-    for i in range(3):
-        a=.54+1.27*i
-        end=7.74+i*.87
-        t=np.linspace(0.,1.,31)
-        u=a+.33*np.sin(7*t+i+hand)+.077*np.sin(23*t+hand)
-        z=end-(end-.14)*t
-        radii=(.088+.066*np.sin(t*5+.53)**2)*(1-t**4)+.016
-        trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
-        trunk[0]*=[.97,.97,1]
-        roots._root(cover,trunk,radii,8,a,.76)
-        for j,k in enumerate((3,7,11,18,22)):
-            f=np.linspace(0.,1.,11)
-            side=(-1)**(i+j)
-            v=np.maximum(.015,u[k]+side*f*g.uniform(.51,1.01)+.073*np.sin(10*f))
-            heights=z[k]-f*g.uniform(.95,2.1)+.16*np.sin(7*f)
-            r=.071*(1-.96*f)
-            branch=np.stack([point(x,h,w) for x,h,w in zip(v,heights,r)])
-            branch[0]=trunk[k]
-            roots._root(cover,branch,r,6,a+j,.89)
-            out=unit(trunk[k]*[1,1,0])
-            for q in (1,4,6):
-                roots._ivy(m,g,branch[q],out,g.uniform(.21,.43),g.uniform(.24,.92))
+        return d*(rad+.094+.119*rise+.082*seam+.62*r)+[0,0,z]
+    i=index
+    # Run the wood over the exposed lip and root the back in the web.
+    a=.42+1.16*i
+    row=HEM[i if hand==1 else -1-i]
+    end=6.65+7.743*math.sin(row*step)
+    t=np.linspace(0.,1.,49)
+    u=a+(.44*np.sin(7*t+i+hand)+.083*np.sin(23*t+hand))*np.minimum(1.,5*t)
+    z=end-(end+.19)*t
+    radii=(.097+.041*np.sin(t*5+.53)**2)*(1-t**4)+.018
+    trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
+    d=roots.direction(a*step)
+    d[0]*=hand
+    crest=trunk[0]
+    n=d*math.cos(row*step)+[0,0,math.sin(row*step)]
+    curl=np.array([crest-f*n+[0,0,h] for f,h in ((.42,-.16),(.41,.04),(.28,.18),(.12,.15))])
+    spine=np.vstack((curl,trunk))
+    roots._root(cover,spine,np.r_[[.11,.14,.15,.16],radii],8,a,1.31)
+    roots._rosette(cover,g,curl[2],.65)
+    for j,k in enumerate((1,8,14,21,28,34,40)):
+        f=np.linspace(0.,1.,14)
+        side=(-1)**(i+j)
+        v=np.maximum(.038,u[k]+side*f*g.uniform(.43,1.13)+.077*np.sin(10*f))
+        heights=z[k]-f*g.uniform(1.17,2.45)+.096*np.sin(8*f)
+        r=.078*(1-.94*f)
+        branch=np.stack([point(x,h,w) for x,h,w in zip(v,heights,r)])
+        branch[0]=trunk[k]
+        roots._root(cover,branch,r,6,a+j,1.27)
+        out=unit(trunk[k]*[1,1,0])
+        for q in (1,4,6):
+            roots._ivy(m,g,branch[q]+.039*out,out,g.uniform(.23,.47),g.uniform(.26,.94))
     return m
 
 
@@ -1030,4 +1067,80 @@ def archive_steps(length, drop, seed, radius=1.4):
                 size=g.uniform(.019,.052)
                 at=(s*g.uniform(.77,.91),y+g.uniform(.046,.17),z-size*.23)
                 bays.block(m,at,g,size,FLOOD,g.uniform(.48,.72))
+    return m
+
+
+def carved_web(index, height=6.65):
+    """Curling sprays between the standing ribs. The three incisions meet under a bud."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    g=bays.rng(f"raised shell {index}")
+    m=Mesh()
+    step=math.pi/20
+    last=min(HEM[index],5)
+    for j in range(last):
+        def point(u,v,depth):
+            a=u*step
+            phi=(j+v)*step
+            # Follow the underlying stone panels, which have straight chords.
+            skin=math.cos(.5*step)**2/(math.cos((u-.5)*step)*math.cos((v-.5)*step))
+            return roots.direction(a)*(8.7*skin+depth)*math.cos(phi)+[0,0,height+(7.743*skin+depth)*math.sin(phi)]
+        outward=unit(point(.5,.5,.1)-point(.5,.5,0.))
+        origin=point(.5,.085,.014)
+        for sign in (-1,1):
+            for slot in range(2):
+                v=.41+.31*slot
+                tip=point(.5+sign*(.31-.12*slot),v,.053)
+                bloom.folio(m,origin,tip,outward,.122,.13,.065,FLOOD,g.uniform(.77,.91),6)
+            # A second cut sits within the first pointed frame.
+            t=np.linspace(0.,1.,10)
+            arc=np.stack([point(.5+sign*.354*math.sin(math.pi*q**.89),.08+.79*q,.034) for q in t])
+            bloom.bead(m,arc,.032,FLOOD,outward,.74,n=5)
+        bloom.folio(m,origin,point(.5,.867,.038),outward,.105,.183,.056,n=7)
+        if j==last-1:
+            for k in range(4):
+                u=g.uniform(.15,.85)
+                position=point(u,.93,.026)
+                roots._ivy(m,g,position,unit(position*[1,1,0]),g.uniform(.22,.38),g.uniform(.38,.92))
+    return m
+
+
+def fractured_lip(hand,seed=103):
+    """Chipped stone beneath the torn crown. Vary gaps along the sloping seam."""
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"split lip {hand} {seed}")
+    cover=bays.m_cover(m)
+    for j in range(8):
+        t=(j+g.uniform(.18,.67))*.109+.024
+        a=hand*(.268-.152*t)
+        phi=.19+1.34*t
+        d=roots.direction(a)
+        side=roots.direction(a+math.pi/2)*hand
+        n=math.cos(phi)*d+[0,0,math.sin(phi)]
+        along=unit(np.cross(n,side))*hand
+        axis=d*7.99*math.cos(phi)+[0,0,6.65+7.06*math.sin(phi)]
+        p=axis+.205*side+.204*n
+        # An irregular cross fracture exposes the thickness beside the roll.
+        span=g.uniform(.18,.41)
+        angle=np.arange(9)*math.tau/9
+        q=np.outer(np.cos(angle),along)*span+np.outer(np.sin(angle),n)*.174
+        inner=p+q-.139*side
+        edge=p+q*g.uniform(.59,1.21,(len(q),1))+side*g.uniform(.041,.153,(len(q),1))
+        jag(m,FLOOD,edge,side,g,.123,.68)
+        for k in range(len(q)):
+            b=(k+1)%len(q)
+            bays.toward(m,FLOOD,[inner[k],inner[b],edge[b],edge[k]],p+2*q[k],g.uniform(.46,.86))
+        if j%3==1:
+            continue
+        # Narrow woody runners lodge along the projecting spalls.
+        line=roots._curve([p-side*.186+n*.23,p+side*.12+n*.15,
+                           p+.216*side,p+.193*side-n*.146,
+                           p+.128*side-n*.214-[0,0,.36],p+.21*side-n*.18-[0,0,g.uniform(.65,1.39)]],23)
+        roots._root(cover,line,np.linspace(.048,.004,23),6,j,1.16)
+        for k in (2,4,6,9,13):
+            roots._ivy(m,g,line[k],side,g.uniform(.17,.42),g.uniform(.29,.89))
+        roots._rosette(cover,g,p+.09*side+n*.16,.43)
     return m

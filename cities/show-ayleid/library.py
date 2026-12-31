@@ -52,13 +52,16 @@ def outside():
         end="East" if hand==1 else "West"
         P.put("AySplitPier"+end,lambda hand=hand:L.split_pier(hand),0,0,G)
         P.put("AyShellBreak"+end,lambda hand=hand:L.exposed_end(hand),0,0,G)
-        P.put("AyCleftRoots"+end,lambda hand=hand:L.shell_roots(hand),0,0,G)
+        for k in range(3):
+            P.put(f"AyCleftRoots{end}{k}",lambda hand=hand,k=k:L.shell_roots(hand,index=k),0,0,G)
     deck,grid = L.slope(heap)
     P.put("AyDomeBank",lambda: deck,0,0,G)
     import fall_ay
     fall_ay.scatter(P,grid)
     for j in range(20):
         P.put(f"AyGore{j}",lambda j=j:L.web_edge(j),0.,0.,G,j*math.pi/20)
+        if j<5 or j>=15:
+            P.put(f"AyRaisedWeb{j}",lambda j=j:L.carved_web(j),0.,0.,G,j*math.pi/20)
     for j in range(4):
         P.put(f"AyLitter{j}",lambda j=j:L.margin(grid,j),0.,0.,G)
     P.shelf_tops = []
@@ -92,6 +95,7 @@ def outside():
         P.put("AyLibraryVaultRib",L.vault_rib,0,0,G,a)
         if i in (0,4):
             P.put(f"AyTornArch{i}",lambda i=i:L.torn_arch(-1 if i==0 else 1),0,0,G,a)
+            P.put(f"AyTornLip{i}",lambda i=i:L.fractured_lip(-1 if i==0 else 1),0,0,G,a)
         if i in (0,1,4):
             P.put(f"AyPressClimber{i}",lambda i=i:L.shadow(i),x,y,bottom,yaw)
         P.put("AyUpperPress",lambda: W.cabinet(2.93,2.48,.52,5),x,y,bottom+3.15,yaw)
@@ -128,7 +132,7 @@ def outside():
                                   (12.2,1.5,3.3,2.2),(-10.4,5.2,1.4,3.),(11.4,7.4,0.,.1))):
         P.put(f"AyLibraryColumn{i}",lambda h=h,i=i: W.column(5.6,.36,h,i,.5 if i==0 else 0),
               x,y,soil(x,y)-.11,t)
-    for i,a in enumerate((.054,.86,1.98,3.01)):
+    for i,a in ((1,.86),(2,1.98)):
         P.put(f"AyLibraryRoot{i}",lambda i=i: W.drape(5,i,(2.6,6.5),.85),
               8.66*math.cos(a),8.66*math.sin(a),G+6.64,a+math.pi/2)
     P.put("AyDrums3",lambda: W.drums(3,.33),10.2,-13.5,soil(10.2,-13.5)-.08,-.5)
@@ -207,7 +211,8 @@ def inside():
         (-8.1,1.4,3.2,1.4,"clay",0,(.56,.91),(),{}),
         (-4.9,0.,2.9,0.,"clay",0,(.96,.4),(),{}))
     for i,(y,z,d,dz,layer,branch,full,lost,clear) in enumerate(strata):
-        for word,part in A.members(d,dz,layer,i,branch,fullness=full,failed=lost,clear=clear).items():
+        for word,part in A.members(d,dz,layer,i,branch,fullness=full,failed=lost,clear=clear,
+                                   setback=1.24 if i==0 else 0.).items():
             if dz and word=="Flight":
                 part=L.archive_steps(d,dz,i)
             h.put(f"AyArchive{i}{word}",lambda part=part:part,0,y,z)
@@ -274,7 +279,7 @@ def inside():
             why="a seat for scholars",tried="timber seats rot in the ruins")
     for i,(x,y,t) in enumerate(((8.39,-6.84,pi),(10.72,-12.2,0.))):
         h.thing(("lost-press","buried-side")[i],f"AyVellumPress{i}",
-                lambda i=i:A.press(1.8,"rolls",15+i,.58 if i else .53),x,y,1.4,t,role="store",size=(1.8,.46,2.03),
+                lambda i=i:A.press(1.8,"rolls",15+i,.58 if i else .53,portable=True),x,y,1.4,t,role="store",size=(1.8,.46,2.03),
                 why="scroll niches in the brothers' refuge",tried="no held press fits this stone library")
     for i,(x,y,z,t) in enumerate(((-1.,-24.49,6.9,-pi/2),(1.,-19.88,6.02,pi/2),
                                   (-1.,-14.,4.6,-pi/2),(-1.,-9.5,3.35,-pi/2),(1.,-4.9,1.91,pi/2),
@@ -395,3 +400,10 @@ CLOSE["outside"].update({
 })
 CLOSE["outside"]["both-banks"]=((.23,-23.25,2.17),(.1,-4.61,5.36),19)
 CLOSE["inside"]["down-the-treads"]=((-.57,-22.21,5.86),(.21,-20.94,4.68),24,-.95)
+CLOSE["outside"].update({
+    "over-the-buttress": ((-15.32,2.74,4.68),(-7.98,3.04,6.44),19),
+    "broken-rind": ((-11.52,7.27,9.74),(-6.51,3.88,9.35),27),
+    "above-the-breach": ((-6.75,-5.36,14.57),(-3.96,.94,13.21),32),
+    "silt-and-shingle": ((-.56,-12.17,3.5),(1.12,-10.19,2.84),26),
+})
+CLOSE["inside"]["inside-the-jamb"]=((.11,-25.99,6.23),(1.13,-25.74,6.12),23,-1.03)

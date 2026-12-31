@@ -143,13 +143,13 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper):
            np.repeat(np.asarray(tones)[:,None,:],6,1))
 
 
-def _roll(m,g,x,z,r,depth):
+def _roll(m,g,x,z,r,depth,sides=16):
     """An open spiral of parchment with a lifted flap and a leather tie."""
     phase=g.uniform(0.,math.tau)
     out=g.uniform(.66,.91)*depth
-    a=np.linspace(0.,math.tau,17)+phase
+    a=np.linspace(0.,math.tau,sides+1)+phase
     cs,sn=np.cos(a),np.sin(a)
-    torn=g.uniform(-.003,.003,len(a))
+    torn=g.uniform(-.003,.003,17)[:len(a)]
     torn[-1]=torn[0]
     edge=out+torn+.008*np.sin(2*a)+.004*np.cos(3*a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
@@ -166,7 +166,7 @@ def _roll(m,g,x,z,r,depth):
     m.poly(WHITE,P[-1,-2::-1],col=.046)
     # A turn and a half in relief. The outer lip unfurls for a short distance,
     # then tucks under the tie. Vary the opening angle with the seam.
-    ids=np.arange(25)%16
+    ids=np.arange(sides*3//2+1)%sides
     t=np.linspace(.006,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
     q[:,1]+=.0021+.0012*np.cos(a[ids])
@@ -239,7 +239,7 @@ def _tablet(m,g,x,z,w,depth):
             blade(X,Z,w*np.array([.009,.047,.061,.002]),[.005,.014,.01,.002])
 
 
-def _stock(m,g,layer,left,right,z,depth,full):
+def _stock(m,g,layer,left,right,z,depth,full,sides=16):
     x = left
     if layer=="rolls":
         # Rows sit in the hollows of those below, never over an empty slot.
@@ -252,7 +252,7 @@ def _stock(m,g,layer,left,right,z,depth,full):
         for j in range(count):
             r=g.uniform(.065,.091)
             centre=np.array([x+(j+.5)*step,z+r])
-            _roll(m,g,*centre,r,depth)
+            _roll(m,g,*centre,r,depth,sides)
             if j and g.random()<.82:
                 top=g.uniform(.071,.09)
                 delta=centre-prev
@@ -260,7 +260,7 @@ def _stock(m,g,layer,left,right,z,depth,full):
                 along=((old+top)**2-(r+top)**2+dist**2)/(2*dist)
                 lift=math.sqrt((old+top)**2-along**2)
                 seat=prev+(delta*along+np.array([-delta[1],delta[0]])*lift)/dist
-                _roll(m,g,*seat,top,depth)
+                _roll(m,g,*seat,top,depth,sides)
             prev,old=centre,r
         return
     while x < right-.085:
@@ -291,7 +291,7 @@ def _stock(m,g,layer,left,right,z,depth,full):
             x+=span+.004
 
 
-def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
+def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *, portable=False):
     """A stack with its back against the wall. Leave one whole course dry
     for titled books, or lose the middle shelves into a drift of bindings.
     """
@@ -309,7 +309,7 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
         slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
              .96,True,bays.band("knots" if i in (0,rows) else "mould"))
         if i!=rows and i!=clear and not (broken and i==0):
-            _stock(m,g,layer,.124-b,b-.124,z,depth,full)
+            _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 16)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))
     if broken:
         # Small damp mats trapped under the fallen boards. The outer
@@ -467,11 +467,13 @@ def _curve(m,length,bend):
 
 
 def members(length=2.8,drop=0.,layer="books",seed=0,fork=0,radius=1.4,bend=0.,
-            fullness=(.94,.67),failed=(),clear=None):
+            fullness=(.94,.67),failed=(),clear=None, *, setback=0.):
     """Straight, forked or turning. +1 opens right. Left then right fullness.
     On turns, the next origin is R*(cos(bend)-1), R*sin(bend), -drop,
     with yaw bend and R = length / bend. Use straight landings for pickups.
     """
+    if setback and (drop or bend or setback<0 or length-setback<.86):
+        raise ValueError("shelf setback needs a level bay with room for a press")
     if fork and (bend or drop):
         raise ValueError("a branch needs a level landing")
     if bend and (abs(length/bend)<radius*2 or clear):
@@ -485,10 +487,10 @@ def members(length=2.8,drop=0.,layer="books",seed=0,fork=0,radius=1.4,bend=0.,
         for j in range(n):
             # Each short press hangs from the upper tread, so it neither
             # disappears into the stairs nor projects above the vault.
-            y = (j+.5)*length/n
+            y = (j+.5)*length/n+setback*.5
             z = -drop*j/n
             trays = 3 if drop else 4
-            bank=press(length/n-.115,layer,seed*11+s+3*j,f,s in failed,
+            bank=press(length/n-.115-setback,layer,seed*11+s+3*j,f,s in failed,
                        clear.get(s) if clear else None,rows=trays)
             piece=Mesh().add(bank,(s*radius,y,z),s*math.pi/2)
             if drop:

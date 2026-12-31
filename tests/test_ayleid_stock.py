@@ -817,7 +817,9 @@ def test_gallery_seats_its_upper_shelves_and_leaves_a_clear_course(kit):
 @pytest.mark.parametrize("hand", [-1, 1])
 def test_broken_arch_and_rooted_piers_clear_the_reading_floor(kit, hand):
     import library_ay as library
-    for make in (library.torn_arch, library.split_pier, library.shell_roots):
+    from functools import partial
+    roots = [partial(library.shell_roots,index=i) for i in range(3)]
+    for make in (library.torn_arch, library.split_pier, *roots):
         piece = make(hand)
         assert 0 < piece.count <= 6000
         p = np.concatenate([q[0] for q in piece.merged().values()])
@@ -826,8 +828,11 @@ def test_broken_arch_and_rooted_piers_clear_the_reading_floor(kit, hand):
         if make is library.torn_arch:
             assert p[..., 2].min() > 7.8
         else:
-            assert (p[..., 0]*hand > 6.6).all()
-            assert np.linalg.norm(p[..., :2], axis=-1).min() > 7.6
+            # Above the gallery the crown curves in to meet the web.
+            # Check the full standing height at the reading floor instead.
+            low = p[p[..., 2] < 7.8]
+            assert (low[:, 0]*hand > 6.6).all()
+            assert np.linalg.norm(low[:, :2], axis=-1).min() > 7.6
 
 
 @pytest.mark.parametrize("seed,length,drop",[(2,2.1,.9),(4,3.1,1.35),(5,3.1,1.35),(7,3.2,1.4)])
@@ -857,3 +862,24 @@ def test_gandranen_dressed_bindings_rest_on_their_board(kit):
             height = .31*np.cos(lean)+.078*np.sin(lean)
             assert np.isclose(p[...,2].max(),.19+height)
             assert np.max(np.abs(p[...,1])) <= .135
+
+
+def test_archive_doorway_clears_press_and_all_its_contents(kit):
+    import aisles_ay as aisle
+    _, works = kit
+    arch = works.tusk_arch(1.7,2.9,.42,.9,drop=False)
+    reach = .5+max(p[...,1].max() for p,*_ in arch.merged().values())
+    pieces = aisle.members(2.5,fullness=(.96,.94),setback=1.24)
+    for name,part in pieces.items():
+        if 'Sheets' in name or 'Press' in name:
+            assert min(p[...,1].min() for p,*_ in part.merged().values()) > reach+.055
+            assert part.count <= 5600
+
+
+@pytest.mark.parametrize("i",[0,1])
+def test_archive_freestanding_furniture_stays_under_furniture_cap(kit,i):
+    import aisles_ay as aisle
+    press = aisle.press(1.8,"rolls",15+i,.58 if i else .53,portable=True)
+    for part in (press,aisle.cabinet(1.86,31+i)):
+        assert 0 < part.count <= 4932
+        assert len(part.boxes)==1
