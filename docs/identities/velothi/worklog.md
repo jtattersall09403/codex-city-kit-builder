@@ -517,3 +517,9 @@ CuringHouse reached 82 whole and 83.25 detail after two rounds. I added the rack
 CuringHouse reached 90 and 90.25 after I gave the hanging leather a slack centre, followed the pull of the upper ties and joined the salt deposits at the wet line. CalfShed reached 90 and 90.5. I fitted the round windows with stone rims and shelves and seated the rib ends in bronze sockets. Straw initially broke through the manger. I separated the feed at each end from the shared salt reserve in the middle. The smaller reserve carries four loose placements across the two troughs rather than eight, with all bundles accessible. Eight views inspected per room. The foot of the stairs and the salt on the staves still look too clean.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 18:02 UTC
+
+FarmHouse rose from 86 whole to 93. The new spark screen, bedside round lights and warp ends make the work and sleeping places easier to read. Added shrine and sewing goods. The first cross pin caught the support ray at 1.284 m. Removed it and checked that the measured cooking station stands on the grate at 0.590 m. Two courses of broken stone now enclose the stove foot. Folded the overlapping hide around the seams in the farmhouse and curing house. The reviewer still wants deeper folds and fuller kitchen and weaving stores. Next, stone brine tanks at the washing place.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

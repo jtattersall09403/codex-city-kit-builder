@@ -180,10 +180,13 @@ def hook():
         loop=np.c_[.051*np.cos(a),0*a,z+.073*np.sin(a)]
         tube(m,METAL,(loop[:,[1,0,2]] if side else loop)+[.082,.047,0],.013,7,1.16)
     arc=np.linspace(0,math.pi,33)
-    bail=np.c_[.274*np.cos(arc),0*arc,1.097+.143*np.sin(arc)]
+    bail=np.c_[.274*np.cos(arc),0*arc,1.097+.164*np.sin(arc)]
     bail[:,1]=.053*np.sin(arc)
-    tube(m,METAL,bail,.016,7,1.17)
-    tube(m,METAL,bail*[1,-1,1],.016,7,1.17)
+    tube(m,METAL,bail,.022,8,1.47)
+    tube(m,METAL,bail*[1,-1,1],.022,8,1.47)
+    for j in (12,20):
+        craft.turned(m,bail[j]+[0,.024,0],(0,-1,0),
+                     [(0,.023),(.148,.023),(.158,.033)],BRZ,"strap",8)
     # The pot stands on a wrought grate above the fuel. Keep the
     # lifting chain behind the centre of that bearing surface.
     for y in (-.181,0.,.181):
@@ -231,8 +234,16 @@ def hem(r,h,wall,level,n=14):
     radial=np.stack([np.sin(t),np.cos(t),t*0],1)
     k=np.maximum(.36,r/math.cos(angle)*math.cos(u)**.8)
     # Sit the roll against the inside of the slightly slack hide.
-    line=radial*(k-.053-.089*math.sin(2*u)*np.cos(t*n/2))[:,None]
-    line[:,2]=wall+h*math.sin(u)-.034-.057*np.cos(t*n/2)
+    line=radial*(k-.065-.116*math.sin(2*u)*np.cos(t*n/2))[:,None]
+    line[:,2]=wall+h*math.sin(u)-.036-.018*np.cos(t*n/2)
+    # Turn the thick, puckered overlap back into both skins. Carry
+    # the return past the fullest possible sag, including the rib ends.
+    v=np.linspace(-1,1,7)[:,None]
+    fold=.014*np.cos(20*n*t)[None,:]*(1-v*v)
+    lip=line[None]+(.147*v*v+fold)[...,None]*radial[None]+(.035+.116*v)[...,None]*Z
+    uv=np.stack(np.broadcast_arrays((t/angle+1)*.41,DYES.v("hide",.42+.15*v)),2)
+    m.grid(CLOTH,lip,uv,(.77+fold*8)[...,None]*[1.19,.94,.72],flip=True)
+    m.grid(CLOTH,lip+.002*radial[None],uv,.76)
     tube(m,ROPE.mat,line,.021,6,(.72,.53,.34))
     tube(m,ROPE.mat,line+Z*.061,.011,5,(1.06,.86,.61))
     for j,p in enumerate(line[1::2]):
@@ -240,7 +251,7 @@ def hem(r,h,wall,level,n=14):
         across=np.cross(f,Z)
         for side in (-1,1):
             t=np.linspace(-1,1,6)[:,None]
-            path=p+(.032+.079*t)*Z+(.022*t*side)*across+(.11*t*t-.034)*f
+            path=p+(.032+.079*t)*Z+(.022*t*side)*across+(.155*t*t-.034)*f
             tube(m,ROPE.mat,path,.007,4,(1.38,.93,.53) if j%5 else (.81,.47,.38))
     return m
 
@@ -434,4 +445,51 @@ def draw_edge(length,depth,height):
         for j in range(1,24,3):
             a,b=p[1,j],p[2,j+1]
             tube(m,ROPE.mat,[a,(a+b)*.5-[0,.015,0],b],.004,4,1.21)
+    return m
+
+
+def smoke_ring():
+    """Two hoops hold the spark net at the throat of the farmhouse."""
+    m=Mesh()
+    a=np.linspace(0,math.tau,49)
+    for z,r in ((-.209,.495),(-.164,.531),(-.131,.538),(-.202,.369)):
+        tube(m,METAL,np.c_[r*np.cos(a),r*np.sin(a),a*0+z],.023,6,(1.31,.91,.62))
+    for i in range(14):
+        t=math.pi/2+(2*i+1)*math.pi/14
+        n=np.array([math.cos(t),math.sin(t),0])
+        c=.516*n-.161*Z
+        craft.member(m,c-.144*n,c+.138*n+.064*Z,.139,.074,BRZ,"strap",arris=.011)
+        craft.turned(m,c,-Z,[(0,.043),(.062,.049),(.086,.021)],BRZ,"plate",10)
+    for j in range(-6,7):
+        x=.052*j
+        d=math.sqrt(.381**2-x*x)
+        for sign in (-1,1):
+            line=np.array([[x,-d,-.168],[x,0,-.186],[x,d,-.168]])
+            tube(m,METAL,line if sign>0 else line[:,[1,0,2]],.006,4,.53)
+    return m
+
+
+def hung_spools():
+    """A row of strong dyed warp ends fixed to the loom's upper tension beam."""
+    m=Mesh()
+    for j in range(6):
+        x=.258*(j-2.5)
+        for k in range(6):
+            t=np.linspace(0,1,23)
+            z=1.916-t*(.43+.082*np.sin(3*j)+.007*k)
+            p=np.c_[x+.016*k+.018*np.sin(11*t+j),-.22-.059*np.sin(math.pi*t),z]
+            tube(m,ROPE.mat,p,.009,4,[(1.44,.44,.22),(.83,.56,.19),(.65,.87,.69)][j%3])
+    return m
+
+
+def stove_foot():
+    """Two courses of broken paving, staggered under the lip of the fire pan."""
+    from vs_wall import _spalled
+    m=Mesh()
+    for j,(r,z) in enumerate(((.617,.001),(.586,.212))):
+        for i in range(14):
+            a=math.tau*(i+j*.5)/14
+            p=r*np.array([math.cos(a),math.sin(a),0.])+Z*z
+            _spalled(m,p,(2*r*math.tan(math.pi/14),.228,.218),a+math.pi/2,0.,
+                     np.array([.79,.69,.58])*(.94+.11*math.sin(i*4+j)),582+i+j*14)
     return m

@@ -36,8 +36,18 @@ def home(s):
                   gives=[dict(kind="station", what="cook over the farmhouse hearth", new=False, at=["pot"])]),
              [FARMER, WIFE, MOTHER], ambient=(.34, .29, .24), haze=.008)
     _skin(r, "home", 4.6, 4.3)
+    import vs_farm as F
+    r.put("HearthRing",V.smoke_ring,0,0,0,5.4)
+    r.put("WarpTails",V.hung_spools,4.12,-.52,-Q)
+    # Behind the bedside stands, in the gaps between the testers.
+    for j in (-1,1):
+        a=j*P/7
+        x,y=.4*math.sin(a),-.4*math.cos(a)
+        r.put("CalfLight",F.calf_light,x,y,a)
+        r.put("CalfSill",F.calf_sill,x,y,a)
     r.put("RiceHearth", lambda: M.bowl(.72, .59))
     r.put("RiceBand",V.rice_band)
+    r.put("HearthBlocks",V.stove_foot)
     r.put("PotHook",V.hook)
     r.put("BlackClinker",V.clinker)
     r.put("CookFrame",V.tripod)
@@ -79,14 +89,14 @@ def home(s):
     r.goods("pantry-top", "kitchen", "salt, crockery and the last of the flatbread",
             "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", amount="full")
     r.stand("sew", "work table", 2.5, -1.57, Q, "table", "fitting armoured collars to the leather", user=WIFE)
-    r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew")
+    r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew",amount="full")
     r.thing("sew-seat", "woven chair", "seat", "the weaver’s place", WIFE, at="sew", side="front")
     r.put("TensionComb",V.warp,4.12,-.52,-Q)
     r.put("WarpingFrame",V.warping_rack,4.12,-.52,-Q)
     r.stand("loom", "loom", 3.68, -.52, Q, why="weaving the cloth between the plates", user=WIFE)
     r.stand("shrine", "dunmer short shelf", 3.75, 1.16, Q+.33, why="the family’s little altar")
     r.goods("garnet", "offerings", "a garnet, flowers and a daily bowl for the first Vandrel",
-            "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine")
+            "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine",amount="full")
     for key, piece, x, y, why in (
             ("kindling", "short firewood", 3.76, -1.84, "dry wood for the rice pot"),
             ("catch", "deep basket", -2.99, -2.88, "this morning’s catch"),

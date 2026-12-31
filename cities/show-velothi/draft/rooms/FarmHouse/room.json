@@ -1342,6 +1342,90 @@
    "section": "velothi/FarmHouse"
   },
   {
+   "id": "velothi/90b9e6eb776a9ead",
+   "mesh": "ARGVsHearthRing",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    5.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4d4f7499d8953607",
+   "mesh": "ARGVsWarpTails",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.12,
+    -0.52,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/4a3b1929393e521c",
+   "mesh": "ARGVsCalfLight",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e8dccc992dc2e206",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/6ba448d1628763a4",
+   "mesh": "ARGVsCalfLight",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/b43d225387a41f9d",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.174,
+    -0.36,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
    "id": "velothi/90f4a199ec57b677",
    "mesh": "ARGVsRiceHearth",
    "type": "STAT",
@@ -1358,6 +1442,20 @@
   {
    "id": "velothi/10892ce9fbd23c91",
    "mesh": "ARGVsRiceBand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/0035d2582a8876dd",
+   "mesh": "ARGVsHearthBlocks",
    "type": "STAT",
    "slot": null,
    "position": [

@@ -6495,36 +6495,84 @@
   "model": "Argonia\\Velothi\\ARGVsVandrelHem1.nif",
   "sig": "STAT",
   "obnd": [
-   -73,
-   312,
+   -74,
+   311,
    119,
-   73,
-   326,
-   135
+   74,
+   330,
+   138
   ]
  },
  "ARGVsVandrelHem3": {
   "model": "Argonia\\Velothi\\ARGVsVandrelHem3.nif",
   "sig": "STAT",
   "obnd": [
-   -65,
-   281,
-   217,
-   65,
-   291,
-   233
+   -67,
+   280,
+   218,
+   67,
+   294,
+   236
   ]
  },
  "ARGVsVandrelHem6": {
   "model": "Argonia\\Velothi\\ARGVsVandrelHem6.nif",
   "sig": "STAT",
   "obnd": [
-   -43,
-   178,
-   327,
-   43,
-   188,
-   344
+   -44,
+   175,
+   328,
+   44,
+   191,
+   346
+  ]
+ },
+ "ARGVsHearthRing": {
+  "model": "Argonia\\Velothi\\ARGVsHearthRing.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
+   -47,
+   -18,
+   47,
+   47,
+   -4
+  ]
+ },
+ "ARGVsWarpTails": {
+  "model": "Argonia\\Velothi\\ARGVsWarpTails.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -21,
+   97,
+   53,
+   -14,
+   135
+  ]
+ },
+ "ARGVsCalfLight": {
+  "model": "Argonia\\Velothi\\ARGVsCalfLight.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   318,
+   74,
+   52,
+   354,
+   181
+  ]
+ },
+ "ARGVsCalfSill": {
+  "model": "Argonia\\Velothi\\ARGVsCalfSill.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   307,
+   59,
+   66,
+   356,
+   196
   ]
  },
  "ARGVsRiceHearth": {
@@ -6549,6 +6597,18 @@
    50,
    50,
    39
+  ]
+ },
+ "ARGVsHearthBlocks": {
+  "model": "Argonia\\Velothi\\ARGVsHearthBlocks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -52,
+   0,
+   52,
+   52,
+   31
   ]
  },
  "ARGVsPotHook": {
@@ -6747,36 +6807,36 @@
   "model": "Argonia\\Velothi\\ARGVsBrineHem1.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   267,
+   -64,
+   266,
    114,
-   62,
-   280,
-   130
+   64,
+   284,
+   133
   ]
  },
  "ARGVsBrineHem3": {
   "model": "Argonia\\Velothi\\ARGVsBrineHem3.nif",
   "sig": "STAT",
   "obnd": [
-   -56,
-   240,
-   203,
-   56,
-   250,
-   219
+   -58,
+   238,
+   204,
+   58,
+   253,
+   222
   ]
  },
  "ARGVsBrineHem6": {
   "model": "Argonia\\Velothi\\ARGVsBrineHem6.nif",
   "sig": "STAT",
   "obnd": [
-   -37,
-   151,
+   -38,
+   148,
    303,
-   37,
-   161,
-   319
+   38,
+   165,
+   322
   ]
  },
  "ARGVsBrineFrame0": {
@@ -6999,36 +7059,36 @@
   "model": "Argonia\\Velothi\\ARGVsCalfHem1.nif",
   "sig": "STAT",
   "obnd": [
-   -79,
-   340,
-   134,
-   79,
-   355,
-   151
+   -81,
+   339,
+   135,
+   81,
+   358,
+   153
   ]
  },
  "ARGVsCalfHem3": {
   "model": "Argonia\\Velothi\\ARGVsCalfHem3.nif",
   "sig": "STAT",
   "obnd": [
-   -71,
-   306,
-   248,
-   71,
-   317,
-   265
+   -73,
+   305,
+   249,
+   73,
+   319,
+   268
   ]
  },
  "ARGVsCalfHem6": {
   "model": "Argonia\\Velothi\\ARGVsCalfHem6.nif",
   "sig": "STAT",
   "obnd": [
-   -46,
-   194,
+   -48,
+   192,
    377,
-   46,
-   204,
-   393
+   48,
+   207,
+   396
   ]
  },
  "ARGVsCalfCrown": {
@@ -7041,30 +7101,6 @@
    52,
    52,
    -2
-  ]
- },
- "ARGVsCalfSill": {
-  "model": "Argonia\\Velothi\\ARGVsCalfSill.nif",
-  "sig": "STAT",
-  "obnd": [
-   -66,
-   307,
-   59,
-   66,
-   356,
-   196
-  ]
- },
- "ARGVsCalfLight": {
-  "model": "Argonia\\Velothi\\ARGVsCalfLight.nif",
-  "sig": "STAT",
-  "obnd": [
-   -52,
-   318,
-   74,
-   52,
-   354,
-   181
   ]
  },
  "ARGVsCalfLoft": {

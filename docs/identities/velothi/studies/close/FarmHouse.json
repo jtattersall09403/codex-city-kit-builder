@@ -2,28 +2,28 @@
  "leave": "Keep three sleeping places here. The fourth belongs over the calves. Leave out the open windows in the hide. Beds, table, rug, chairs and loose utensils are held stand-ins. Compare the seating, use of space and objects present, leave out the proxies’ surface finish.",
  "study_sha": "d888eb3e27102b879e68edf0fe32da420e0979bd423b052a8a65f765c01ae806",
  "renders": [
-  "FarmHouse-pass118-1.jpg",
-  "FarmHouse-pass118-2.jpg",
-  "FarmHouse-pass118-3.jpg",
-  "FarmHouse-pass118-4.jpg",
-  "FarmHouse-pass118-5.jpg",
-  "FarmHouse-pass118-6.jpg",
-  "FarmHouse-pass118-7.jpg",
-  "FarmHouse-pass118-8.jpg"
+  "yard165netch-farm-1.jpg",
+  "yard165netch-farm-2.jpg",
+  "yard165netch-farm-3.jpg",
+  "yard165netch-farm-4.jpg",
+  "yard165netch-farm-5.jpg",
+  "yard165netch-farm-6.jpg",
+  "yard165netch-farm-7.jpg",
+  "yard165netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "215cdbd51e64db8cb7597fb48ab8d87bc452adf03abbeb515a4d811597e3d2de",
-  "d0d8575eff51c7a383628336102ed2c15b622837d8fd72bb7e4937458d99eed4",
-  "a0eb9cae605beb4047dc4544c20e32a9258c28948406e6b311caff80d31d675e",
-  "9e970cc30a0f6eed91bf4a73db7b325c4758ff021b896140048f83ef2b1a0975",
-  "5c8c2f3c1566f68e0985507d50b4d78245a6951d260005259334418e3361f4d1",
-  "700b5b106221538b15c46c246af5cd4e8441b62c289d4b442db8749e1a07dd61",
-  "4da75fc98aa51e853d1e264b3ea317e1bf451a68a8f058e05cccffdeb26016c7",
-  "cd7b741358217517f5645592f9b3da1964fd20c2a3a52e78c6c1f1a1d4711d8c"
+  "7468a9278b90fdc20bb144ef68b150eba3cc86e9c22409b2e1b1de715fa39d12",
+  "2005c2d7112db8d5d882357badb352bd0b4d5078ce723cb94f6b766a3ad2dcf4",
+  "7a3b235a054f2728b23b4efce633e9708de2dc92066c15a2dcb12c1cfae55a0b",
+  "5080815af6d2f76e39c33350b84ff52d5f46d0f3d217d56919105f47fadadf66",
+  "02157e4d00e092b896d7cf183e05d2fa36305e1cf29448a5c314063dacc812f1",
+  "17859487fda1f3f85e492690de1df817c51c6b3a88833cbc5afcbd2ffd1ab159",
+  "31d18e3dd6bfb5b4f57d9abb30419cc7ae3320e17e0dc4d9ab622408ef7af02f",
+  "eca92c5c8a0452f64380d75f0156d482a9ace8c79c53c722b116db357351568a"
  ],
  "whole": {
-  "score": 86,
-  "says": "The study has more varied hide grain and visibly tensioned edges across the dome. The cooking suspension is clearer and the meal and weaving stations have more supplies within reach."
+  "score": 93,
+  "says": "The canopies, worked circular frames and paired lanterns give the sleeping wall ample depth. The large hide fields repeat the same branching marks with little change in tension or grain between seams. Storage and work supplies leave more of the side walls unused than in the study."
  },
  "squares": [
   {
@@ -35,24 +35,24 @@
     2,
     2.6
    ],
-   "render": 6,
-   "there": "Faceted lantern, cutout frame, linked chain and pointed cap",
-   "says": "Comparable craftsmanship in the layered cage and patterned panes.",
+   "render": 5,
+   "there": "Linked chain and pointed caps enclosing scalloped red panes in a diagonal cage.",
+   "says": "The cage has as much fine subdivision and depth as the study, with slightly less wear at the cap.",
    "score": 97
   },
   {
    "square": "A2",
    "shows": "Curved roof frame with bundled ties and grainy hide stitched at the edges",
    "ours": [
+    3,
     0,
-    0,
-    5.5,
-    7
+    10,
+    6
    ],
-   "render": 7,
-   "there": "Wrapped timber ribs across smooth mottled panels with dark branching seams",
-   "says": "The study shows fibrous hide, puckering at stitches and individual raised loops. Large outline blotches and blurry seam marks replace much of that detail.",
-   "score": 78
+   "render": 8,
+   "there": "Cord wrapped spars meet a fringed cross band under branching dark marks.",
+   "says": "The lashings have depth but the hide repeats a smooth veined pattern where the study has drawn folds and changing fibre grain from panel to panel.",
+   "score": 87
   },
   {
    "square": "A3",
@@ -63,24 +63,24 @@
     9,
     7
    ],
-   "render": 7,
-   "there": "Chain on a bound hoop with rows of tabs and strapped radial ribs",
-   "says": "The ties and links are distinct, but the hoop lacks the depth and worked face of the study and the tabs hang clear of the seams.",
-   "score": 88
+   "render": 6,
+   "there": "A deep studded collar and lattice with bound radial spars.",
+   "says": "The raised bosses, stepped lip and individual bindings match the richness of the roof junction.",
+   "score": 98
   },
   {
    "square": "A4",
    "shows": "Outer hide panel pulled between two ribs, raised loops around a folded lower edge",
    "ours": [
-    6.7,
-    1,
-    9.9,
-    5.6
+    0,
+    0,
+    3.8,
+    4.4
    ],
    "render": 2,
-   "there": "Laced horizontal cord spanning ribs in front of several skin panels",
-   "says": "The cord crosses the panel faces away from their joins. The study shows loops pulling folded edges together, with varied thickness and strain.",
-   "score": 80
+   "there": "Paired ropes with individual straps crossing the lower hide above a stepped sill.",
+   "says": "The binding has ample relief. The hide lacks the puckers under the ties and folded return along the base.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -91,10 +91,10 @@
     7.5,
     7
    ],
-   "render": 3,
-   "there": "Several bowls, mugs, pitcher and bread with chairs and stools",
-   "says": "The study has fuller bowls and a stocked shelf and hanging implements immediately behind the table.",
-   "score": 89
+   "render": 2,
+   "there": "Jug, cups, bowls and bread on a table with seating against the low wall.",
+   "says": "The meal is well laid out. The adjoining wall lacks the study’s stocked recess and hanging storage. Only placement and contents counted for held objects.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -105,9 +105,9 @@
     7.7,
     10
    ],
-   "render": 5,
-   "there": "Canopy with fringe and folded curtains above the bed, bottle tables on either side",
-   "says": "The draped alcove adds depth and the bedside supplies use the gaps equally well.",
+   "render": 4,
+   "there": "Fringed canopy over a bed flanked by furnished stands between deep circular surrounds.",
+   "says": "The draped canopy and worked socketed posts enrich an equally full bedside arrangement. Bed and vessel finishes excluded.",
    "score": 100
   },
   {
@@ -119,10 +119,10 @@
     8,
     10
    ],
-   "render": 4,
-   "there": "Pot with central ring at its lip, chain and tripod above a barred brazier",
-   "says": "The bail is nearly invisible edge on, so the chain appears to end inside the pot. The study has clearer suspension, rounded worn edges and raised trim around the hearth.",
-   "score": 77
+   "render": 3,
+   "there": "Suspended cauldron above a grate within a tripod.",
+   "says": "Cooking station is a held stand-in and excluded.",
+   "score": null
   },
   {
    "square": "B4",
@@ -133,10 +133,10 @@
     7.5,
     7.3
    ],
-   "render": 6,
-   "there": "Tall loom with multiple coloured spools, warp threads, flat fabric and partly empty shelves",
-   "says": "The study shows loose fibre, tools and folded work on several levels. The cloth here is stiff and the lower shelves nearly bare.",
-   "score": 84
+   "render": 5,
+   "there": "Loom with spools, warp and fabric over a workbench beside mostly open shelves.",
+   "says": "The loom carries fine threads and bobbins but the shelves and bench have fewer signs of work in progress such as fibre, folded stock and tools.",
+   "score": 89
   },
   {
    "square": "C1",
@@ -147,9 +147,9 @@
     8,
     10
    ],
-   "render": 3,
-   "there": "Stools and chairs around a braced table",
-   "says": "Similar use of the dining space, with extra seats tucked under the edge.",
+   "render": 2,
+   "there": "Seats on adjacent sides of the dining board with clear knee space.",
+   "says": "Seating and circulation are comparably complete. Less layering at the table edge without a runner. Proxy finish excluded.",
    "score": 96
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Chair beside carpet with open paving to the hearth",
-   "says": "Equally clear space to move past the chair.",
-   "score": 100
+   "there": "Seat between the table and the edge of the carpet, facing the hearth.",
+   "says": "Comparable access to the fire and clear space for the seat. Only placement counted.",
+   "score": 99
   },
   {
    "square": "C3",
@@ -175,25 +175,25 @@
     8,
     9
    ],
-   "render": 8,
-   "there": "Two adjacent rugs with raised borders across the entrance",
-   "says": "The two coverings mark out the approach equally well.",
+   "render": 7,
+   "there": "A long carpet meets a smaller patterned mat on the approach to the door.",
+   "says": "Both layers occupy the entry and define the walk equally well. Rug finish excluded.",
    "score": 100
   },
   {
    "square": "C4",
    "shows": "Woven lidded storage tucked beside the worktable",
    "ours": [
-    1.9,
-    5.4,
-    4,
-    7.7
+    0,
+    1,
+    3,
+    5.7
    ],
-   "render": 2,
-   "there": "Broad lidded hamper, smaller basket and two levels of jars",
-   "says": "Comparable density, though the study shows more irregular reed thickness and a projecting braided band below the lid.",
-   "score": 92
+   "render": 7,
+   "there": "Two lidded hampers with a group of jars by the work area.",
+   "says": "The grouping uses the corner as fully as the storage under the study bench. Only contents and placement counted.",
+   "score": 99
   }
  ],
- "whole_sha": "2aca179945e2935fc00e8b988abeaf72fa0322f0f5f13c3e147eddcdcc7671e4"
+ "whole_sha": "0d26fb35ba113a4d7636e0fc81b1c09655aeae383f232f6fdca446a2787ae2d9"
 }
