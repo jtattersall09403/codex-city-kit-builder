@@ -5365,6 +5365,8 @@
           "always": [
             [
               "fruit-goods",
+              "salt-goods",
+              "cup-goods",
               "cakes-goods",
               "harvest-goods",
               "vase"
@@ -5410,33 +5412,57 @@
           "owner": "the family",
           "amount": "full",
           "items": [
-            "Skyrim.esm:0B9BCC",
-            "Skyrim.esm:064B2E",
-            "Journey to Baan Malur.esp:19D459",
-            "Skyrim.esm:02F44C",
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:0319E3",
-            "Skyrim.esm:064B2E",
-            "King of the Murkmire.esp:0B7A9B",
-            "Journey to Baan Malur.esp:19D459",
-            "Skyrim.esm:02F44C",
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
-            "Journey to Baan Malur.esp:0A9185",
             "Skyrim.esm:064B2E",
             "Journey to Baan Malur.esp:19D459",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:02F44C",
-            "King of the Murkmire.esp:0B7A9B",
-            "Skyrim.esm:064B2E",
-            "Journey to Baan Malur.esp:19D459",
-            "Skyrim.esm:064B2E"
+            "Skyrim.esm:02F44C"
           ],
-          "why": "fruit on the brow of the ledge",
+          "why": "the boatman's first fruit",
           "on": "fruit",
           "extent": [
-            2.16,
+            0.68,
+            0.56,
+            0.12
+          ],
+          "head": 0.65
+        },
+        "salt-goods": {
+          "id": "salt-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "salt and a shell for the crossing",
+          "on": "salt",
+          "extent": [
+            0.68,
+            0.56,
+            0.12
+          ],
+          "head": 0.65
+        },
+        "cup-goods": {
+          "id": "cup-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E"
+          ],
+          "why": "a drink and fruit for the child",
+          "on": "cup",
+          "extent": [
+            0.68,
             0.56,
             0.12
           ],
@@ -5451,11 +5477,8 @@
           "items": [
             "Journey to Baan Malur.esp:19D459",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
-            "Journey to Baan Malur.esp:19D459",
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:02F44C"
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:064B2E"
           ],
           "why": "a share set apart beside the lamp",
           "on": "cakes",
@@ -5475,9 +5498,8 @@
           "items": [
             "Skyrim.esm:064B2E",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:064B2E",
             "Journey to Baan Malur.esp:19D459",
-            "Skyrim.esm:064B2E"
+            "Skyrim.esm:02F44C"
           ],
           "why": "a share set apart beside the lamp",
           "on": "harvest",

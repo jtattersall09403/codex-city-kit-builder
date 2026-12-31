@@ -225,7 +225,7 @@ def tangle(seed, reverse=False, roots=False):
                        point(foot+.19-.49*j,y-.31,.451),point(foot-.21+.57*j,y-.52,.333)])
         path=_round_bends(path)
         from vs_root import _limb
-        _limb(bark,rng,np.c_[path,[.109,.114,.099,.083,.108,.079,.092,.067,.028,.006]],10,5)
+        _limb(bark,rng,np.c_[path,[.109,.114,.099,.083,.108,.079,.092,.067,.028,.006]],9,4)
         for k in range(4):
             a=path[2:10].copy()
             t=np.linspace(0,1,len(a))[:,None]
@@ -236,12 +236,12 @@ def tangle(seed, reverse=False, roots=False):
             # the surviving arris and vanish below the walking surface.
             a[-3]+=(.06+.09*j)*front+(k-1.5)*.05*end
             a[-2]+=.09*math.sin(k*4.)*end+(.054+.029*k)*front
-            a[-1,2]=.31
+            a[-1,2]=.17
             a[-1]+=(k-1.5)*.21*end
             a[-2]+=.16*math.cos(k*5)*front+.22*math.sin(k*5)*end
             a[2:6,0]+=rng.uniform(-.068,.061,4)
             a=_round_bends(a)
-            _limb(bark,rng,np.c_[a,[.031,.037,.045,.031,.021,.018,.011,.003]],6,4)
+            _limb(bark,rng,np.c_[a,[.031,.037,.045,.031,.021,.018,.011,.003]],6,3)
             # The low toes carry trapped flecks of bark and rotting
             # leaves just above the exposed seam.
             deposits=np.random.default_rng(seed+61*j+k)
@@ -275,7 +275,14 @@ def tangle(seed, reverse=False, roots=False):
                            start+.23*front+.58*lateral*end-.195*Z,
                            start+.315*front+lateral*end,
                            start+.44*front+1.22*lateral*end])
-            root[-2:,2]=[.418,.324]
+            root[-2:,2]=[.392,.202]
+            # The last turn follows the wet flags before going under.
+            root[2]+=.11*math.sin(7*i+j)*front
+            for sign in (-1,1):
+                t=np.linspace(0.,1.,6)[:,None]
+                twig=(1-t)*root[2]+t*root[4]+.16*sign*np.sin(t*4.5)*end
+                twig+=.043*np.sin(t*11)*front+.055*np.sin(t*6)*Z
+                _limb(bark,toes,np.c_[twig,.014-.012*t],4,1)
             _limb(bark,toes,np.c_[root,[.046,.038,.026,.012,.003]],5,3)
 
     if roots:

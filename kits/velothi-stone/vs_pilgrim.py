@@ -143,6 +143,11 @@ def sill():
     # the face near the fire bare between the worn stones.
     for x,w,drop in ((-1.18,.82,.62),(-.88,.43,.24),(.46,.31,.21),(1.21,.56,.4)):
         m.add(green.fringe(w,drop,int(100+25*x)),(x,-.664,.729))
+    for i,x in enumerate((-.96,-.71,-.33,.16,.41,1.29)):
+        base=np.array([x,-.678,.729])
+        green._runner(m,base,.17*math.sin(i),.156,.21+.054*(i%5),rng)
+        for j in range(3):
+            green._leaf(m,base,rng.uniform(-1.37,1.37),rng.uniform(.086,.29),.25,rng)
     for x in (-1.37,-1.18,-1.06,-.87,-.44,.46,1.12):
         green._runner(m,np.array([x,-.65,.707]),rng.uniform(-.18,.19),
                       rng.uniform(.098,.19),rng.uniform(.23,.69),rng)

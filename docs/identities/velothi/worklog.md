@@ -457,3 +457,9 @@ High Doors reached 95 whole and 95.25 detail. I kept the six extra camp containe
 Ash Street reached 94 whole and 94.6 detail after I lowered the rubble, banked powder against the fallen blocks and ran feeders down the split. I inspected eight street views and three votive close-ups. Adding eight entries to the family's goods list left the preview at 16 placements because the existing shelf was already full. The next pass will divide the front ledge by household and use smaller groups of measured items. Fine grit, the abrupt ends of the moss and the root tips are still short. High Doors also passed all four browser walks.
 
 9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.
+
+### 31 December 2026 at 14:16 UTC
+
+I split the sill into three family groups with room for a bowl and cup, corrected both item records and checked the 16 placements in close-up. A first attempt put the root models and sill over their individual limits. Reducing cross sections on thin branches and limiting the young leaves brought all three below 6,000 triangles. The overall reading stayed at 94, detail 94.25. The root ends against the flags and the undersides of the broken blocks still look unsupported. Next check their exact anchor points and the actual paving heights. All eleven pictures inspected.
+
+9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.

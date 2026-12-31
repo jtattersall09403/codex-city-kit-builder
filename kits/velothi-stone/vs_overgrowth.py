@@ -146,4 +146,12 @@ def locks(w,drop,seed):
                       full=.74,flower=.027 if seed%5==0 else 0.,size=.89,deep=.87,fine=False)
     face=Face((-w/2,0.,-1.3),(w/2,0.,-1.3),(-w/2,0.,0.),(w/2,0.,0.))
     climber.spill(m,face,.01,w-.01,look,drop=drop,over=.049,seed=seed)
+    # Let one runner fall clear of each bank of leaves.
+    rng=np.random.default_rng(seed)
+    t=np.linspace(0.,1.,12)
+    line=np.stack([w*.22*np.sin(seed+3*t),.096-.31*np.sin(2*t)-.07*np.sin(7*t),
+                   -.035-drop*t*rng.uniform(1.18,1.74)],1)
+    strand.wand(m,line,[.024,.012,.004],ROPE,"bark",5,(.83,.74,.51))
+    for j in (3,4,6,7,9,10):
+        _leaf(m,rng,line[j],(-1)**j*.94,rng.uniform(.12,.32),rng.uniform(-.13,.71),False)
     return m

@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 13:55 UTC
+## Current sitting, 31 December 2026 at 14:16 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 807 files of the earlier 6d5edeb6 snapshot at export b8aa24fc. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 807 files of the earlier f17a45da snapshot at export 66f276b1. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -13,7 +13,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
-| ash-street | 94 | 94.58 | 12 | short | C3 · Ash stretches into smooth steep facets with abrupt stone intersections. The study has finer crumbled transitions, fractured edges and a more gradual spread of grit. |
+| ash-street | 94 | 94.25 | 12 | short | C1 · Thin roots appear to pierce intact stone faces and end above the paving. Study seats roots behind chipped edges, with fine growth filling the gaps. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 13:55 UTC
+## Checkpoint on 31 December 2026 at 14:16 UTC
 
-Ash Street reached 94 whole and 94.6 detail after I lowered the rubble, banked powder against the fallen blocks and ran feeders down the split. I inspected eight street views and three votive close-ups. Adding eight entries to the family's goods list left the preview at 16 placements because the existing shelf was already full. The next pass will divide the front ledge by household and use smaller groups of measured items. Fine grit, the abrupt ends of the moss and the root tips are still short. High Doors also passed all four browser walks.
+I split the sill into three family groups with room for a bowl and cup, corrected both item records and checked the 16 placements in close-up. A first attempt put the root models and sill over their individual limits. Reducing cross sections on thin branches and limiting the young leaves brought all three below 6,000 triangles. The overall reading stayed at 94, detail 94.25. The root ends against the flags and the undersides of the broken blocks still look unsupported. Next check their exact anchor points and the actual paving heights. All eleven pictures inspected.
 
 9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.
 
-There are 655 models, 114 far models and 38 textures. The heaviest block contains 372,441 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,441 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 655 models, 114 far models and 38 textures. The heaviest block contains 372,378 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,378 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

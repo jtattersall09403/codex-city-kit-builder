@@ -149,11 +149,18 @@ def east():
 def gifts():
     y=Yard(s,"Mound","The family offering","the family from Archon","fresh fruit and the old lamp above the ash",
            (7.64,-4.,13.6,3.25),(13.4,-2.15,0,z),"the way up to the ancestor door",kind="temple",z=z,ground=False)
-    y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"glazed bowl|apple|baked ash yam|nightshade|bowl|beaker|apple|shell|baked ash yam|nightshade|apple|apple|apple|ash salts|apple|baked ash yam|apple|nightshade|shell|apple|baked ash yam|apple","offerings","fruit on the brow of the ledge","the family","full")
+    # Each household lays its own share. Keep a finger-width between
+    # neighbouring vessels and a clear strip behind for the brazier.
+    for name,offset,items,why in (
+            ("fruit",-.77,"apple|baked ash yam|apple|nightshade","the boatman's first fruit"),
+            ("salt",0.,"bowl|ash salts|shell|nightshade","salt and a shell for the crossing"),
+            ("cup",.77,"beaker|apple|nightshade|apple","a drink and fruit for the child")):
+        y.top(name,7.856,1.67+offset,z+.82,-P/2,(.68,.56,.65),items,
+              "offerings",why,"the family","full")
     # Two family groups leave their shares on either side of the
     # brazier. Keep its full .43 m radius free at the height of the pan.
-    for name,side,items in (("cakes",-1,"baked ash yam|apple|apple|baked ash yam|apple|apple|nightshade"),
-                            ("harvest",1,"apple|apple|apple|baked ash yam|apple")):
+    for name,side,items in (("cakes",-1,"baked ash yam|apple|shell|apple"),
+                            ("harvest",1,"apple|apple|baked ash yam|nightshade")):
         y.top(name,7.14,1.67+.813*side,z+.82,-P/2,(.61,.685,.37),items,
               "offerings","a share set apart beside the lamp","the family","full")
     for i,k,x,v,why in [("oil","tall jar",8.52,2.72,"oil for the lamps"),("vase","dunmer urn",9.25,2.72,"the old flowers"),("alms","ashlander basket",10.18,2.72,"a basket of petals"),("seat","stool",11.36,2.56,"the old woman rests before going home"),("case","dunmer box",10.5,-3.51,"a dry box for the tapers"),("bag","tied sack",11.45,-3.54,"ash yams")]:

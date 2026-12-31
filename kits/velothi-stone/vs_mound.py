@@ -175,7 +175,7 @@ def talus(level, seed=43):
     # Powder collects in long, flat fans. The first stones block
     # the wash, leaving handfuls of fine charcoal at their feet.
     # Give each fragment a buried perimeter and one uneven ridge.
-    for count,sides,base,reach in ((154,8,.061,3.3),(260,6,.022,4.6),(423,4,.008,4.91)):
+    for count,sides,base,reach in ((251,8,.057,3.8),(740,6,.032,5.2),(963,4,.016,5.51)):
         theta=rng.uniform(-1.12,1.32,count)
         distance=rng.uniform(.42,reach,count)
         x=7.72+distance*np.cos(theta)
@@ -191,7 +191,7 @@ def talus(level, seed=43):
         Y=y[:,None]+a*sn+b*cs
         # The walkable stone is the second bed wherever ash peters out.
         bed=np.maximum(.0,level(X,Y)+.012)
-        z=bed-rng.uniform(.003,.014,u.shape)
+        z=bed-rng.uniform(.002,.008,u.shape)
         skirt=np.stack([X,Y,z],2)
         h=np.maximum(.0,level(x,y)+.012)+r[:,0]*rng.uniform(.12,.58,count)
         high=np.broadcast_to(np.c_[x,y,h][:,None,:],skirt.shape)
@@ -202,8 +202,8 @@ def talus(level, seed=43):
         m.tris(ASH,tri,tri[...,:2]*1.2,colour)
     # Tangled slips of dry leaf gather against larger fragments and
     # along the outer edge of the wet paving, beyond the powdered rock.
-    for i in range(100):
-        x=rng.uniform(8.54,14.55)
+    for i in range(172):
+        x=rng.uniform(7.98,14.55)
         y=rng.choice([-.96,1.26,-2.96,1.95])+rng.normal(0,.19)
         y=min(y,2.92-.42*max(0,x-13))
         heading=rng.normal(.27,1.2)
@@ -261,17 +261,28 @@ def apron(level):
     for x,y,w,d,h,angle,tilt in pieces:
         # Low hummocks of ash bank against each rock, with buried
         # skirts following the same wash as the ground below.
-        snow=np.random.default_rng(round(x*100))
-        a,t=np.meshgrid(np.linspace(0,math.tau,35),np.linspace(0,1,10))
+        powder=np.random.default_rng(round(x*100))
+        a,t=np.meshgrid(np.linspace(0,math.tau,49),np.linspace(0,1,15))
         r=.19+t*(.62+.14*np.cos(5*a+x)+.078*np.sin(9*a))
         X=x+w*r*np.cos(a)*math.cos(angle)-d*r*np.sin(a)*math.sin(angle)
         Y=y+w*r*np.cos(a)*math.sin(angle)+d*r*np.sin(a)*math.cos(angle)
         Z=np.maximum(0.,level(X,Y)+.012)
-        Z+=h*(.43*(1-t)**1.52+.058*np.sin(6*a+3*t)*(1-t))-.027*t**3
-        Z+=snow.uniform(-.015,.016,Z.shape)
+        Z+=h*(.24*(1-t)**1.38+.058*np.sin(6*a+3*t)*(1-t))-.027*t**3
+        Z+=powder.uniform(-.011,.017,Z.shape)
         Z[:,-1]=Z[:,0]
         q=np.stack([X,Y,Z],2)
         m.grid(ASH,q,q[...,:2]*1.31,(.43-.21*t)[...,None]*[.94,.91,.84],flip=True)
+        # Dust breaks into little clumps trapped in the folds. Seat each
+        # in a visible triangle of the actual skirt around this stone.
+        faces=m.parts[ASH][-1][0]
+        f=faces[powder.choice(len(faces),204,replace=False)]
+        c=f.mean(1)[:,None,:]
+        a=np.arange(5)*math.tau/5+powder.uniform(0,6,(len(f),1))
+        r=powder.uniform(.006,.039,(len(f),1))*powder.uniform(.66,1.19,a.shape)
+        skirt=c+np.stack([r*np.cos(a),r*np.sin(a),-.49*r],2)
+        tip=np.broadcast_to(c+[0,0,1]*r[:,:1,None]*.37,skirt.shape)
+        tri=np.stack([skirt,np.roll(skirt,-1,1),tip],2)
+        m.tris(ASH,tri,tri[...,:2]*2,np.broadcast_to(powder.uniform(.087,.54,(len(f),1,1,1)),tri.shape))
         fragment(x,y,w,d,h,angle,tilt)
         for _ in range(14):
             a=rng.uniform(0,math.tau)
