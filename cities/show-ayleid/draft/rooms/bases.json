@@ -1176,10 +1176,10 @@
   "obnd": [
    -105,
    -9,
-   1,
+   0,
    107,
-   16,
-   139
+   31,
+   241
   ]
  },
  "ARGAyDeposit0Flight": {
@@ -3028,6 +3028,58 @@
    40
   ]
  },
+ "ARGAyInlaidSprig0": {
+  "edid": "ARGAyInlaidSprig0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyInlaidSprig0.nif",
+  "obnd": [
+   46,
+   -71,
+   0,
+   249,
+   177,
+   1
+  ]
+ },
+ "ARGAyInlaidSprig1": {
+  "edid": "ARGAyInlaidSprig1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyInlaidSprig1.nif",
+  "obnd": [
+   -177,
+   46,
+   0,
+   71,
+   249,
+   1
+  ]
+ },
+ "ARGAyInlaidSprig2": {
+  "edid": "ARGAyInlaidSprig2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyInlaidSprig2.nif",
+  "obnd": [
+   -249,
+   -177,
+   0,
+   -46,
+   71,
+   1
+  ]
+ },
+ "ARGAyInlaidSprig3": {
+  "edid": "ARGAyInlaidSprig3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyInlaidSprig3.nif",
+  "obnd": [
+   -71,
+   -249,
+   0,
+   177,
+   -46,
+   1
+  ]
+ },
  "ARGAyLanding": {
   "edid": "ARGAyLanding",
   "sig": "STAT",
@@ -4066,6 +4118,19 @@
    19,
    170,
    441
+  ]
+ },
+ "ARGAyRainSeams": {
+  "edid": "ARGAyRainSeams",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainSeams.nif",
+  "obnd": [
+   -278,
+   -279,
+   20,
+   278,
+   278,
+   108
   ]
  },
  "ARGAyReadingFloor": {
