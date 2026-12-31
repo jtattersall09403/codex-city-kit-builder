@@ -34,7 +34,10 @@ def _base(h, state):
         P = np.stack([x,y,Z],2)
         shade = np.array([.31,.82,1,.66,1,.68,.69,.94,.57,.99,.66,.94,1.])
         tone = (shade[:,None]*(1-.48*wear))[...,None]*[1,.92,.75]
-        uv = np.stack([x,Z],2)/4+g.random(2)
+        # The moulding projects further than it rises. Wrap grain over
+        # each sloping shoulder at the same scale as the vertical dado.
+        run=np.vstack([np.zeros(len(t)),np.cumsum(np.hypot(np.diff(y,axis=0),np.diff(Z,axis=0)),axis=0)])
+        uv = np.stack([x,run],2)/4+g.random(2)
         for j in range(len(z)-1):
             if j==5:
                 continue
@@ -195,7 +198,7 @@ def oculus(radius=4., side=9., throat=1.7):
     # Draw the damp front in the limestone itself. Adjacent courses share
     # streaks, with narrow dark beds downwind of the projecting folios.
     tracks=.41+.26*np.sin(13*a)+.15*np.sin(29*a)+.17*np.cos(7*a)
-    age=np.clip((tracks[None,:]-.15)*(.78+.29*np.cos(3*z[:,None]+a)),0,1)
+    age=np.clip((tracks[None,:]-.15)*(1.07+.28*np.cos(3*z[:,None]+a)),0,1)
     C*=1-age[...,None]*[.58,.47,.71]
     soffit = np.stack([P[0],np.column_stack([square,np.zeros(len(a))])])
     m.grid(FLOOD,soffit,soffit[...,:2]/4,.66)
@@ -216,6 +219,34 @@ def oculus(radius=4., side=9., throat=1.7):
     vault = np.stack([edge,sky])
     m.grid(WELK,vault,vault[...,:2]*.0015+[.342,.322],.95,back=True)
     m.poly(WELK,sky[-2::-1],sky[-2::-1,:2]*.0015+[.342,.322],.95)
+    return m
+
+
+def archivolt(radius=4., height=1.7):
+    """Two courses of voussoirs, a recessed bed and an undercut water table."""
+    m=Mesh()
+    g=bays.rng("court crown")
+    for top in (False,True):
+        offsets=[(.075,.01),(.18,.055),(.177,.089),(.212,.099),(.215,.139),
+                 (.182,.151),(.16,.201),(.163,.217),(.088,.226)]
+        # Leave daylight through the open throat. The lower band projects
+        # beyond the writing at the spring of the well.
+        dyes=np.array([.29,.66,.31,.68,.93,.57,.81,1.,.49])
+        for i in range(24):
+            a=(np.linspace(.012,.988,5)+i+.5*top)*math.tau/24
+            depth,h=np.array(offsets).T
+            loss=g.random((len(h),len(a)))**4
+            edge=g.uniform(.001,.013)
+            r=radius-depth[:,None]-(.0 if top else .29)+loss*.026
+            z=h[:,None]+(height-.246 if top else .195)-loss*.014-edge
+            P=np.stack([r*np.cos(a),r*np.sin(a),z],2)
+            run=np.r_[0,np.cumsum(np.hypot(np.diff(depth),np.diff(h)))]
+            uv=np.stack(np.meshgrid(a*radius/4,run/4),2)+g.random(2)
+            drip=.49+.22*np.sin(13*a)+.29*np.sin(32*a)
+            c=(dyes[:,None]*(1-.65*loss)*g.uniform(.77,1.06))[...,None]*(1-drip[:,None]*[.54,.45,.70])
+            m.grid(WHITE,P,uv,c,back=True)
+            for j in (0,-1):
+                m.poly(WHITE,P[::-1,j] if j else P[:,j],col=.32)
     return m
 
 
@@ -265,7 +296,7 @@ def _bed_lotus(mesh):
                 cuts = [-1.5,-1.155,-.39,.39,1.155,1.5]
                 if row%2:
                     cuts = [-1.5,-1.155,-.75,0,.75,1.155,1.5]
-                flags.extend(sh.box(x+a+.01,v+.01,x+b-.01,v+.74)
+                flags.extend(sh.box(x+a+.005,v+.005,x+b-.005,v+.745)
                              for a,b in zip(cuts,cuts[1:]))
     tree = sh.STRtree(flags)
     out = Mesh()
@@ -349,6 +380,27 @@ def order():
             stain=np.exp(-z*1.54)+.75*runs**2*np.exp(-abs(z-4.6)*.76)
             c*=1.-np.clip(stain,0.,1.)[...,None]*[.58,.47,.69]
     return m
+
+def sheaf():
+    """Narrow leaves under the great petals. Each starts inside the neck ring."""
+    m=Mesh()
+    for j in range(14):
+        a=math.tau*(j+.5)/14
+        u=np.array([math.cos(a),math.sin(a),0])
+        v=np.array([-u[1],u[0],0])
+        t=np.linspace(0.,1.,12)
+        length=.79 if j%2 else .66
+        r=.371+.139*t+.074*t**3+.043*np.sin(t*math.pi)-.123*t**7
+        centre=r[:,None]*u+(4.063+length*t[:,None])*[0,0,1]
+        x=np.array([-1,-.88,-.73,-.38,0,.38,.73,.88,1])
+        relief=np.array([-.052,.009,.015,.002,.043,.002,.015,.009,-.052])
+        span=.034+.089*np.sin(t*math.pi*.74)-.088*t**5
+        P=centre[:,None]+span[:,None,None]*(x[:,None]*v+relief[:,None]*u*7.)
+        col=np.array([.36,.94,1.03,.55,.87,.55,1.03,.94,.36])
+        uv=np.stack(np.meshgrid(x*.03+j*.19,t*.21),2)
+        m.grid(WHITE,P,uv,col[None,:]*(.61+.36*t[:,None]),True)
+    return m
+
 
 def polished(seed):
     """The same bearings as the choir flags, with a rain-slick middle course."""

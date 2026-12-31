@@ -602,3 +602,21 @@ def test_silver_bed_and_fallen_carving(kit):
         assert well_ay.scale_fragment(i).count < 6000
     for i in range(8):
         assert well_ay.drip_edge(i, 1.38, 1.61).count < 6000
+
+
+def test_court_voussoirs_and_collar(kit):
+    import court_ay
+    import well_ay
+    for radius,height in [(4.,1.7),(3.6,1.45)]:
+        m=court_ay.archivolt(radius,height)
+        assert m.count < 5000
+        for xyz,*_ in m.merged().values():
+            r=np.linalg.norm(xyz[...,:2],axis=-1)
+            assert r.min() > radius-.53 and r.max() < radius
+            assert xyz[...,2].min() > 0 and xyz[...,2].max() < height
+    m=court_ay.sheaf()
+    lo,hi=m.bounds()
+    assert lo[2]<4.07 and hi[2]>4.47 and m.count<3000
+    for k in range(4):
+        m=well_ay.lace(k)
+        assert m.count<5000 and m.bounds()[0][2]>-5.25

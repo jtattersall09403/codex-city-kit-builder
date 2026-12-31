@@ -185,6 +185,7 @@ def inside():
         for j in (4,5,6):
             h.set(i, j, ceil="none", slab="none" if (i,j)==(2,5) else "slab")
     h.put("AyCourtOculus", C.oculus, 6,15,6)
+    h.put("AyWellMould",C.archivolt,6,15,6)
     h.put("AyCatchDrain", C.throat, 6,15)
     for q in range(4):
         h.put(f"AyLotusInlay{q}", lambda q=q: C.inlay(quarter=q), 6,15)
@@ -201,6 +202,9 @@ def inside():
         k = i%4
         h.put(f"AyRainLeaf{k}",lambda: well.drip_edge(k,(1.61,.57,.39,1.27)[k],(1.91,.94,.66,1.61)[k]),
               6+3.78*math.cos(a),15+3.78*math.sin(a),6.19,a+math.pi/2)
+        if i not in (1,6):
+            h.put(f"AyFringeWell{k}",lambda: well.lace(k),
+                  6+3.89*math.cos(a+.314),15+3.89*math.sin(a+.314),7.65,a+.314+math.pi/2)
         if i not in (2,6,9):
             h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
                   6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
@@ -231,6 +235,7 @@ def inside():
             x = 6+q*5.35
             for t in (-math.pi/2,math.pi/2):
                 h.put("AyPetalReturn",lambda: carve.lotus(1.32),x,y,-.47,t)
+            h.put("AyCourtSheaf",C.sheaf,6+q*5.35,y,0.)
             h.put("AyCourtColumn", C.order, 6+q*5.35, y, 0.)
         x = 6+q*1.88
         h.thing(f"lamp-{q}", "AySpireLight", well.torch, x, 21.49, 0, role="light",
@@ -281,8 +286,8 @@ def inside():
     # Preview the unique pickup at its goods position. The reference and
     # the first item in the bench row describe one and the same knife.
     import knife_ay
-    h.put("AySculptorsKnife", knife_ay.knife, 5.51, 32.13, .90, -1.13)
-    h.light((5.57,32.16,1.01),(.32,.76,1.),1.2,.43,"the stone in the Sculptor's Knife",id="knife")
+    h.put("AySculptorsKnife", knife_ay.knife, 5.46, 31.86, .90, -1.43)
+    h.light((5.525,31.87,1.01),(.32,.76,1.),1.2,.43,"the stone in the Sculptor's Knife",id="knife")
     h.goods("bench", ["ayleid-white:sculptors-knife", "Skyrim.esm:05ACE3", "Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:063B45", "Skyrim.esm:034CDD"], "the Sculptor's Knife beside silver, his chisel, a garnet eye and bone meal", "tools", "some")
     for i, (x, t) in enumerate(((3.08, 0), (8.91, 0))):
         h.thing(f"press-{i}", "AyCabinet", W.cabinet, x, 34.10, 0, math.pi, role="store", top=(1.48, .4, .595), size=(1.8, .55, 2.1), why="silver rods by length, chisels, garnets for eyes", tried="held shelves are timber")
@@ -402,8 +407,10 @@ CLOSE = dict(outside={
     "petal-capital": ((4.05,11.57,3.94),(.69,10.57,5.22),28),
     "in-the-niche": ((-5.48,13.73,1.7),(-7.48,12.,1.64),29),
     "stone-lock": ((28.62,17.6,-.24),(30.45,18.6,-1.04),34),
-    "on-the-bench": ((5.63,31.62,1.51),(5.62,32.18,.93),30),
+    "on-the-bench": ((5.63,31.30,1.51),(5.62,31.86,.93),30),
     "at-the-vice": ((4.51,30.27,1.56),(6.,32.2,.95),25),
+    "above-the-collar": ((3.24,12.61,3.78),(.69,10.51,4.66),40),
+    "at-the-rim": ((4.12,16.72,3.87),(6.34,11.24,6.62),37),
     "under-the-ring": ((5.9,12.,1.6),(6,15,6.58),16),
     "the-fallen": ((7.14,13.28,1.39),(9.2,11.,.42),31),
     "silver-work": ((3.36,14.14,1.51),(2.19,12.84,1.32),23),

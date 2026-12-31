@@ -736,3 +736,27 @@ def plinth_ring(seed=4):
     tint*=np.array([.45,.72,1.19,1.27,.32,.39,.81,1.33,1.18,.54])[:,None,None]
     _pitted(m,WHITE,p,uv,tint,g,210,.021,True)
     return m
+
+
+def lace(seed):
+    """Fine vines root in the upper joints and pour down the face of the well."""
+    m=Mesh()
+    g=bays.rng(f"rain threads {seed}")
+    for j in range(13):
+        x=g.uniform(-1.26,1.26)
+        u=np.array([-x/3.89,math.sqrt(1-(x/3.89)**2),0])
+        base=np.array([x,3.89*(1-u[1]),0])
+        drop=g.uniform(.53,3.64)*(.84,.63,1.,1.29)[seed]
+        t=np.linspace(0.,1.,17)
+        arc=.13*np.sin(t*9+j)+.21*t*g.normal()
+        path=base+u*(.04+.43*np.sin(t[:,None]*2.04)+.17*t[:,None]**.4)
+        path[:,0]+=arc
+        path[:,2]-=drop*t
+        path[0]=base-.11*u
+        bays.root(m,path,g.uniform(.006,.017),.80,4)
+        for i in range(2,16,2):
+            if g.random()<.75:
+                roots._ivy(m,g,path[i],u,g.uniform(.072,.183),g.uniform(.15,.52))
+        if j%2:
+            roots._canopy(bays.m_cover(m),g,path[2],g.uniform(.31,.58))
+    return m
