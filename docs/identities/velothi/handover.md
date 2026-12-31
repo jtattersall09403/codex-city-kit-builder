@@ -1,15 +1,15 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 11:16 UTC
+## Current sitting, 31 December 2026 at 11:28 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 775 files of the earlier 3eccde1b snapshot at export d43aab5e. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 775 files of the earlier e99e25ee snapshot at export 4c69e9ad. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
 | high-doors | 87 | 89.17 | 12 | short | C1 · Only the growth on masonry counts. The study has thick foliage breaking several joints and long tendrils over stained stone. Most joints here stay bare. |
 | HighHome | 96 | 95.75 | 12 | equal | Keep the approved build. |
 | HarnessHall | 95 | 95.42 | 12 | equal | Keep the approved build. |
-| sea-tombs | 68 | 73.27 | 11 | short | B4 · The strip obscures the stone joints. The study layers flecked salt, green staining and orange colonies over visible wet masonry. |
+| sea-tombs | 85 | 88.45 | 11 | short | C4 · Study has softened broken silhouettes, fine speckling and dense moss. Our oversized angular growths and zigzag sit apart from the squared stone, some visibly floating. |
 | FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 11:16 UTC
+## Checkpoint on 31 December 2026 at 11:28 UTC
 
-Resumed at the owner's request with a new 31% allowance reading at 11:07 UTC. Use the old hourly rate only as a rough planning guide. The previous 3eccde1b review ran through 28 doors with no faults and all 40 pictures were inspected. FirstTomb rose from 94 / 93.58 to 95 / 95.25. A continuous shallow surface folded around the footing replaces upright salt flaps. Granules follow the receding wet edge. Seven views checked. The reader still found parallel streaks below the stairs, repeated moss and a pebbly basin foot. Keep this pass. Next is the exterior of the same sea tombs, as all three rooms now pass.
+Sea Tombs exterior rose from 68 / 73.27 to 85 / 88.5 across eight explorer views. Varied the blind arches with guarded glass, cut salt in smaller patches and lashed a split-reed receiving creel to the net. The reader found angular growths apparently loose from the pier ends, a salt stripe on the arch, and uniform paving. Resolve those next. The whole scene reaches 186,677 triangles. Checkpoint frequently for the owner's explorer. All 17 furnished spaces have been checked, including five yards. The reusable sets use 86 distinct items from the held and measured catalogues. The bare barn deliberately has wall fittings but no loose goods.
 
 7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
 
-There are 631 models, 110 far models and 34 textures. Dralas reaches 246,515 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,515 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 632 models, 110 far models and 34 textures. Dralas reaches 246,518 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,518 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

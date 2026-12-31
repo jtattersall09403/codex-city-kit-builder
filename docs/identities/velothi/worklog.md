@@ -409,3 +409,9 @@ At 01:30 UTC source 5c780b69 and export 34e9ceac verified 775 files by hash, inc
 Resumed at the owner's request with a new 31% allowance reading at 11:07 UTC. Use the old hourly rate only as a rough planning guide. The previous 3eccde1b review ran through 28 doors with no faults and all 40 pictures were inspected. FirstTomb rose from 94 / 93.58 to 95 / 95.25. A continuous shallow surface folded around the footing replaces upright salt flaps. Granules follow the receding wet edge. Seven views checked. The reader still found parallel streaks below the stairs, repeated moss and a pebbly basin foot. Keep this pass. Next is the exterior of the same sea tombs, as all three rooms now pass.
 
 7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+
+### 31 December 2026 at 11:28 UTC
+
+Sea Tombs exterior rose from 68 / 73.27 to 85 / 88.5 across eight explorer views. Varied the blind arches with guarded glass, cut salt in smaller patches and lashed a split-reed receiving creel to the net. The reader found angular growths apparently loose from the pier ends, a salt stripe on the arch, and uniform paving. Resolve those next. The whole scene reaches 186,677 triangles. Checkpoint frequently for the owner's explorer. All 17 furnished spaces have been checked, including five yards. The reusable sets use 86 distinct items from the held and measured catalogues. The bare barn deliberately has wall fittings but no loose goods.
+
+7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.

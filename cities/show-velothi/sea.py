@@ -23,6 +23,7 @@ def landing():
         for j,v in enumerate((-38.4,-31.05,-26.72)):
             s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(5.33+.54*j),v,.46*j+side*.34,-.057*j)
     s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
+    s.put("FowlingCreel",F.fowling_creel,2.44,-20.14,0,z+.036)
     s.put("ShoreHawser",F.hawser,3.51,-19.43,P/2,z+.036)
     s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
     for i in range(6):
@@ -65,9 +66,9 @@ def catchers():
 
 def towers():
     for i,(y,width,rows,room) in enumerate([
-        (-3.,8.8,["PPPP","AAAA","DAAA","WAAA"],"FirstTomb"),
-        (14.5,9.6,["PPPP","AAAA","SSAA","AASA","DWAA","WAAA"],"SecondTomb"),
-        (32.,10.4,["PPPP","AAAA","AAAW","AASS","AASW","WSAS","DAAA"],"BarredHall")]):
+        (-3.,8.8,["PPPP","PPPA","DASP","WWAW"],"FirstTomb"),
+        (14.5,9.6,["PPPP","PAPP","SSAS","APSP","DWAA","WWAW"],"SecondTomb"),
+        (32.,10.4,["PPPP","PAAP","AAAW","PASP","AASW","WSAS","DWAW"],"BarredHall")]):
         count=len(rows)
         for k in range(4):
             s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,seed=i),

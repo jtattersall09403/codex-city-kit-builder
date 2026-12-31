@@ -1852,11 +1852,11 @@
   "sig": "STAT",
   "obnd": [
    -64,
-   -62,
+   -63,
    -65,
-   29,
+   30,
    48,
-   115
+   116
   ]
  },
  "ARGVsWashPier1": {
@@ -1868,7 +1868,7 @@
    -65,
    56,
    69,
-   115
+   117
   ]
  },
  "ARGVsWashPier2": {
@@ -1892,7 +1892,7 @@
    -65,
    60,
    59,
-   115
+   116
   ]
  },
  "ARGVsWashPier4": {
@@ -1967,6 +1967,18 @@
    119
   ]
  },
+ "ARGVsFowlingCreel": {
+  "model": "Argonia\\Velothi\\ARGVsFowlingCreel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -30,
+   0,
+   61,
+   30,
+   65
+  ]
+ },
  "ARGVsShoreHawser": {
   "model": "Argonia\\Velothi\\ARGVsShoreHawser.nif",
   "sig": "STAT",
@@ -1996,7 +2008,7 @@
   "sig": "STAT",
   "obnd": [
    -160,
-   -43,
+   -44,
    0,
    160,
    44,
@@ -2007,11 +2019,11 @@
   "model": "Argonia\\Velothi\\ARGVsTideArc.nif",
   "sig": "STAT",
   "obnd": [
-   0,
-   -142,
+   -1,
+   -144,
    -108,
    336,
-   142,
+   144,
    0
   ]
  },
@@ -2135,40 +2147,40 @@
    280
   ]
  },
- "ARGVsSalt0Storey84AAAAs10": {
-  "model": "Argonia\\Velothi\\ARGVsSalt0Storey84AAAAs10.nif",
+ "ARGVsSalt0Storey84PPPAs10": {
+  "model": "Argonia\\Velothi\\ARGVsSalt0Storey84PPPAs10.nif",
   "sig": "STAT",
   "obnd": [
    -307,
-   -307,
+   -294,
    0,
-   307,
-   307,
+   294,
+   294,
    282
   ]
  },
- "ARGVsSalt0Storey80DAAAr10": {
-  "model": "Argonia\\Velothi\\ARGVsSalt0Storey80DAAAr10.nif",
+ "ARGVsSalt0Storey80DASPr10": {
+  "model": "Argonia\\Velothi\\ARGVsSalt0Storey80DASPr10.nif",
   "sig": "STAT",
   "obnd": [
-   -293,
+   -282,
    -290,
-   0,
+   -1,
    293,
    293,
    280
   ]
  },
- "ARGVsSalt0Storey76WAAAw10": {
-  "model": "Argonia\\Velothi\\ARGVsSalt0Storey76WAAAw10.nif",
+ "ARGVsSalt0Storey76WWAWw10": {
+  "model": "Argonia\\Velothi\\ARGVsSalt0Storey76WWAWw10.nif",
   "sig": "STAT",
   "obnd": [
-   -279,
+   -277,
    -277,
    -1,
+   277,
    279,
-   279,
-   282
+   280
   ]
  },
  "ARGVsSalt0Head72Shellsn10": {
@@ -2180,7 +2192,7 @@
    -1,
    261,
    261,
-   66
+   68
   ]
  },
  "ARGVsSalt0Claw88n4h327": {
@@ -2267,47 +2279,47 @@
    280
   ]
  },
- "ARGVsSalt1Storey92AAAAs11": {
-  "model": "Argonia\\Velothi\\ARGVsSalt1Storey92AAAAs11.nif",
+ "ARGVsSalt1Storey92PAPPs11": {
+  "model": "Argonia\\Velothi\\ARGVsSalt1Storey92PAPPs11.nif",
   "sig": "STAT",
   "obnd": [
-   -335,
-   -335,
+   -322,
+   -322,
    0,
    335,
-   335,
+   322,
    282
   ]
  },
- "ARGVsSalt1Storey88SSAAr11": {
-  "model": "Argonia\\Velothi\\ARGVsSalt1Storey88SSAAr11.nif",
+ "ARGVsSalt1Storey88SSASr11": {
+  "model": "Argonia\\Velothi\\ARGVsSalt1Storey88SSASr11.nif",
   "sig": "STAT",
   "obnd": [
+   -322,
    -321,
-   -321,
-   0,
-   321,
-   321,
-   282
-  ]
- },
- "ARGVsSalt1Storey84AASAs11": {
-  "model": "Argonia\\Velothi\\ARGVsSalt1Storey84AASAs11.nif",
-  "sig": "STAT",
-  "obnd": [
-   -307,
-   -307,
    -1,
+   321,
+   321,
+   282
+  ]
+ },
+ "ARGVsSalt1Storey84APSPs11": {
+  "model": "Argonia\\Velothi\\ARGVsSalt1Storey84APSPs11.nif",
+  "sig": "STAT",
+  "obnd": [
+   -295,
+   -308,
+   -1,
+   295,
    307,
-   307,
-   280
+   282
   ]
  },
  "ARGVsSalt1Storey80DWAAr11": {
   "model": "Argonia\\Velothi\\ARGVsSalt1Storey80DWAAr11.nif",
   "sig": "STAT",
   "obnd": [
-   -293,
+   -294,
    -290,
    0,
    291,
@@ -2315,14 +2327,14 @@
    282
   ]
  },
- "ARGVsSalt1Storey76WAAAw11": {
-  "model": "Argonia\\Velothi\\ARGVsSalt1Storey76WAAAw11.nif",
+ "ARGVsSalt1Storey76WWAWw11": {
+  "model": "Argonia\\Velothi\\ARGVsSalt1Storey76WWAWw11.nif",
   "sig": "STAT",
   "obnd": [
-   -279,
    -277,
-   0,
-   279,
+   -277,
+   -1,
+   277,
    279,
    282
   ]
@@ -2387,12 +2399,12 @@
    280
   ]
  },
- "ARGVsSalt2Storey100AAAAs12": {
-  "model": "Argonia\\Velothi\\ARGVsSalt2Storey100AAAAs12.nif",
+ "ARGVsSalt2Storey100PAAPs12": {
+  "model": "Argonia\\Velothi\\ARGVsSalt2Storey100PAAPs12.nif",
   "sig": "STAT",
   "obnd": [
-   -363,
-   -363,
+   -350,
+   -350,
    0,
    363,
    363,
@@ -2411,12 +2423,12 @@
    282
   ]
  },
- "ARGVsSalt2Storey92AASSs12": {
-  "model": "Argonia\\Velothi\\ARGVsSalt2Storey92AASSs12.nif",
+ "ARGVsSalt2Storey92PASPs12": {
+  "model": "Argonia\\Velothi\\ARGVsSalt2Storey92PASPs12.nif",
   "sig": "STAT",
   "obnd": [
-   -335,
-   -335,
+   -323,
+   -324,
    -1,
    335,
    335,
@@ -2447,14 +2459,14 @@
    282
   ]
  },
- "ARGVsSalt2Storey80DAAAw12": {
-  "model": "Argonia\\Velothi\\ARGVsSalt2Storey80DAAAw12.nif",
+ "ARGVsSalt2Storey80DWAWw12": {
+  "model": "Argonia\\Velothi\\ARGVsSalt2Storey80DWAWw12.nif",
   "sig": "STAT",
   "obnd": [
-   -293,
+   -291,
    -290,
    -1,
-   293,
+   291,
    293,
    280
   ]

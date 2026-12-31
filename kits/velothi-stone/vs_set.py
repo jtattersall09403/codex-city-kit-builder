@@ -87,11 +87,30 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     """Replace the wetted strip in place. No second skin over the masonry.
     Let the crust thin at its two broken edges, especially on carved ribs.
     """
+    # Split the coarsest triangles near the water. Otherwise a whole
+    # storey shares two samples of the waterline, making the salt ruler straight.
+    for _ in range(3):
+        cross = np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+        lo = p[...,2].min(1)+z
+        hi = p[...,2].max(1)+z
+        large = (lo < .89) & (hi > .08) & (np.linalg.norm(cross,axis=1) > .48)
+        if not large.any():
+            break
+        def refine(q):
+            a,b,c0 = np.moveaxis(q[large],1,0)
+            ab,bc,ca = (a+b)*.5,(b+c0)*.5,(c0+a)*.5
+            return np.concatenate([q[~large],np.stack([a,ab,ca],1),np.stack([ab,b,bc],1),
+                                   np.stack([ca,bc,c0],1),np.stack([ab,bc,ca],1)])
+        p,uv,c,n = map(refine,(p,uv,c,n))
+        n = unit(n)
     x, y, h = np.moveaxis(p, -1, 0)
     level = h+z+.085*np.sin(7*x+5*y+phase)+.06*np.cos(13*y-11*x)
     cross = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
     normal = unit(cross)
     cut = (level.min(1) < .565) & (level.max(1) > .365) & (abs(normal[:, 2]) < .76)
+    # Rain shadows leave patches of the joint visible all the way down.
+    pools = np.sin(3.7*x+phase)*np.cos(4.1*y-phase)+.42*np.cos(7*x-9*y)
+    cut &= pools.mean(axis=1)>-.37
     if mat == TRIM:  # leave the narrow carved arrises visible through the salt
         cut &= np.linalg.norm(cross, axis=1) > .095
     if (~cut).any():
@@ -141,7 +160,7 @@ def _colonies(m, p, z, rng):
     area = np.linalg.norm(cross, axis=1)*.5
     height = p[..., 2].mean(axis=1)+z
     weight = area*(unit(cross)[:, 2] > -.25)*(height > .08)*np.clip(5/height.clip(.1), .12, 1)
-    count = min(34, round(weight.sum()/2.5))
+    count = min(47, round(weight.sum()/1.48))
     if not count:
         return
     hosts = rng.choice(len(p), count, p=weight/weight.sum())
@@ -154,7 +173,7 @@ def _colonies(m, p, z, rng):
     axes = np.stack((u, v), axis=1)
     # Work in the triangle's tangent plane with the colony as origin.
     corners = (a-centre) @ axes.transpose(0, 2, 1)
-    radius = rng.uniform(.075, .205, (count, 1, 1))
+    radius = rng.uniform(.082, .29, (count, 1, 1))
     for size in (1., .67, .46, .28, .20):
         offset = rng.normal(0, 1-size, (count, 1, 2))*radius*1.9
         angles = np.arange(7)*np.pi*2/7+rng.uniform(0, 1, (count, 1))
@@ -173,7 +192,7 @@ def _colonies(m, p, z, rng):
             continue
         q[:, 0] += normal*(.012+.012*size)
         q[:, 1:] -= normal[:, None]*.002
-        col = np.where(q[:, :1, 2]+z < .84, [1., .96, .86], [1., .29, .026])
+        col = np.where(q[:, :1, 2]+z < .84, [1., .96, .86], [1.48, .53, .044])
         colour = col[:, None]*rng.uniform(.55, 1., (count, 8, 1))
         colour[:, 0] = col
         fan = np.array([(0, k, k % 7+1) for k in range(1, 8)])
