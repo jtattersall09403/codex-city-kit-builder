@@ -586,3 +586,19 @@ def test_ward_windings_and_stair_impost(kit):
     assert np.isclose(pier.bounds()[1][2],4.5)
     for xyz,*_ in pier.merged().values():
         assert np.all(xyz[...,1][xyz[...,2]>3.2]<.41)
+
+
+def test_silver_bed_and_fallen_carving(kit):
+    import court_ay
+    import well_ay
+    for i in range(3):
+        bed = court_ay.sill(i)
+        lo, hi = bed.bounds()
+        assert np.isclose(hi[2], .135) and lo[2] <= 0
+        assert 1.84 < hi[0] - lo[0] <= 1.85
+        assert len(bed.boxes) == 1
+        assert well_ay.shiver(i).count < 6000
+    for i in range(2):
+        assert well_ay.scale_fragment(i).count < 6000
+    for i in range(8):
+        assert well_ay.drip_edge(i, 1.38, 1.61).count < 6000

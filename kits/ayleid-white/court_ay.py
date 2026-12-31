@@ -192,6 +192,11 @@ def oculus(radius=4., side=9., throat=1.7):
     Z = z[:,None]-.032*nick
     P = np.concatenate([R[...,None]*xy,Z[...,None]],2)
     C = lum[:,None,None]*(1-wet[None,:,None]*[.56,.49,.66])*(1-.49*nick[...,None])*[1,.91,.72]
+    # Draw the damp front in the limestone itself. Adjacent courses share
+    # streaks, with narrow dark beds downwind of the projecting folios.
+    tracks=.41+.26*np.sin(13*a)+.15*np.sin(29*a)+.17*np.cos(7*a)
+    age=np.clip((tracks[None,:]-.15)*(.78+.29*np.cos(3*z[:,None]+a)),0,1)
+    C*=1-age[...,None]*[.58,.47,.71]
     soffit = np.stack([P[0],np.column_stack([square,np.zeros(len(a))])])
     m.grid(FLOOD,soffit,soffit[...,:2]/4,.66)
     run = np.r_[0,np.cumsum(np.hypot(np.diff(r),np.diff(z)))]
@@ -199,20 +204,11 @@ def oculus(radius=4., side=9., throat=1.7):
         row = {2:"knots",8:"script",11:"mould"}.get(i)
         v = bays.band(row) if row else run[i:i+2]/4
         uv = np.stack(np.meshgrid(a*radius/4,v),2)
-        m.grid(TRIM if row else FLOOD,P[i:i+2],uv,C[i:i+2],back=True)
+        m.grid(TRIM if row else WHITE,P[i:i+2],uv,C[i:i+2],back=True)
     for i in range(0,96,4):
         direction = np.r_[xy[i],0]
         B.folio(m,direction*(radius+.34),direction*(radius-.15)-(0,0,.362),
                 (0,0,-1),g.uniform(.21,.31),.17,mat=WHITE,tone=.78-.28*wet[i],n=5,shallow=True)
-        # Trace the actual triangles of the wettest stones, including the
-        # splay above the frieze. Separate the stain just enough to clear them.
-        for j,k,kind in [(13,14,"run-dark"),(8,12,"moss") if i%8 else (4,8,"moss-2")]:
-            if wet[i:i+4].mean()<g.uniform(.11,.72):
-                continue
-            u,v,U,V = stains.cells()[kind]
-            panel = P[j:k+1,i:i+5]-.005*direction
-            uv = np.stack(np.meshgrid(np.linspace(u,U,5),np.linspace(v,V,k-j+1)),2)
-            m.grid(WASH,panel,uv,.9,back=True)
     # A separate interior has no sky. Let the wall end at the coping and
     # light the space beyond with a single cloudy patch of the daylight stone.
     edge = P[-1]
@@ -358,4 +354,31 @@ def polished(seed):
     """The same bearings as the choir flags, with a rain-slick middle course."""
     m=W.choir_paving(seed)
     m.parts[RAIN]=m.parts.pop(FLOOD)+m.parts.pop(W.PAVE)
+    return m
+
+
+def sill(seed, length=1.85, height=.135):
+    """The continuous marble bed which keeps the silver sockets above runoff."""
+    from processional_ay import _pitted
+    from stock import slab
+    m=Mesh()
+    g=bays.rng(f"raised rank {seed}")
+    a=length*.5
+    slab(m,WHITE,-a+.002,-.542,a-.002,.542,-.015,height,.015,.74)
+    m.solid((0,0,height/2),(length-.004,1.11,height))
+    # A dark throat under the projecting thumb mould. Half the exposed
+    # thickness turns out towards the drain before returning to the bed.
+    y,z=np.array([(.53,-.008),(.565,.012),(.56,.031),(.544,.045),
+                  (.557,.067),(.576,.079),(.579,.102),(.57,.119),(.525,height)]).T
+    for sign in (-1,1):
+        t=np.linspace(-a+.004,a-.004,21)
+        loss=g.random((len(z),len(t)))**6
+        loss[[0,-1]]=0
+        X=np.broadcast_to(t*sign,loss.shape)
+        P=np.stack([X,sign*(y[:,None]-.021*loss),z[:,None]-.012*loss],2)
+        tone=np.array([.28,.58,.64,.27,.32,.79,.95,.71,.82])[:,None]
+        c=(tone*(1-.51*loss))[...,None]*[1.,.93,.76]
+        _pitted(m,FLOOD,P[:,::-1],P[:,::-1,::2]/4,c[:,::-1],g,22,.009,True)
+        for end in (0,-1):
+            m.poly(WHITE,P[:,end] if end else P[::-1,end],col=.58)
     return m

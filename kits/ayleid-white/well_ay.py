@@ -248,7 +248,7 @@ def _split_cap(m,g,h,seed):
         side = 0 if s<0 else -1
         crack = [(11,1),(10,2),(10,3),(9,4),(8,4),(7,5),(6,6),(5,6),(4,7)]
         fork = [(9,4),(10,5),(10,6),(11,7),(12,7),(13,8)]
-        moss=np.clip(.96-3.9*u+.24*np.sin(12*z+6*y)+.35*wear+.58*(1-z)**5,0,1)
+        moss=np.clip(.62-2.95*u+.19*np.sin(8*z+3*y)+.29*wear+.64*(1-z)**4,0,1)
         shade=(.56+.44*z+.36*flute/.055-.34*wear-.19*(1-u)**12)
         tone=shade[...,None]*[1.16,1.06,.87]*(1-moss[...,None]*[.63,.51,.83])
         _rift(p[:,side],tone[:,side],(0,s,0),crack,.042)
@@ -260,6 +260,25 @@ def _split_cap(m,g,h,seed):
             inside=axis==2 and index==0
             c=tone.take(index,axis)*(.41 if inside else 1.)
             m.grid(WHITE,q,q[...,uv]/4,c,smooth=axis==1,back=back^(s<0))
+        # A broken double string and the remains of the arcade carved
+        # between the lips. Follow the profile on both faces of the block.
+        for j,sign in ((0,-1),(-1,1)):
+            outward=np.array([0.,sign,0.])
+            cheek=p[:,j]
+            for level in (3,9):
+                rim=cheek[level,1:]+.004*outward
+                relief=bays.band("knots" if level==3 else "mould")
+                q=np.stack([cheek[level-1,1:],rim+.013*outward,cheek[level+1,1:]])
+                uv=np.stack(np.meshgrid(np.linspace(.04,.29,len(rim)),np.linspace(*relief,3)),2)
+                m.grid(TRIM,q,uv,np.broadcast_to(np.array([.36,.96,.48])[:,None,None]*[1.,.92,.74],q.shape),back=s==sign)
+            for col in (1,6):
+                # A pointed lancet dies into the lower moulding. Sample
+                # between the flutes so that the arc follows the cheek.
+                from scipy.ndimage import map_coordinates
+                t=np.linspace(-1,1,11)
+                path=[8.-4.2*abs(t),col+2+2*np.sin(t*math.pi*.5)]
+                line=np.stack([map_coordinates(v,path,order=1) for v in cheek.transpose(2,0,1)],1)
+                bloom.bead(m,line,.013,WHITE,outward,.87,.56+.52*(1-t*t),4)
         _seam_moss(m,g,p[1:11,-1,:4],(0,1,0))
         _seam_moss(m,g,p[-1,5:,:4],(0,0,1))
         _seam_moss(m,g,p[:8,8:,-1],(s,0,0))
@@ -279,12 +298,12 @@ def shiver(seed=0):
         f=roots.direction(a)
         roots._wash(bays.m_cover(m),g,np.array([0.,0.,.011])+f*(.316 if i%2 else .39),
                     roots.direction(a+math.pi/2),-f,.48,h*.68)
-    for i in range(48):
+    for i in range(51):
         a=g.uniform(0,math.tau)
         r=g.uniform(.91,1.16)
         at=roots.direction(a)*[.49*r,.4*r,0]
-        d=g.uniform(.079,.171) if i<9 else g.uniform(.014,.059)
-        _chips(m,g,at,(d,.68*d,d*g.uniform(.39,1.26)),g.uniform(.66,1.06),n=5,rolled=i<9)
+        d=g.uniform(.043,.112) if i<7 else g.uniform(.006,.049)
+        _chips(m,g,at,(d,.68*d,d*g.uniform(.39,1.26)),g.uniform(.66,1.06),n=5,rolled=False)
     return m
 
 
@@ -480,6 +499,13 @@ def scale_fragment(seed=0):
         _rift(panel,tone,(0,sign,0),[(8,22),(9,23),(10,24),(10,25),(11,26),(12,26),
                                   (13,27),(14,28),(15,28)],.033)
         _rift(panel,tone,(0,sign,0),[(8,14),(8,13),(7,12),(6,11),(6,10),(5,9),(5,8)],.025)
+        # A paired lily rises from the moulding beside the fracture.
+        for start in (1,17):
+            for wing in (-1,1):
+                cols=start+7+wing*np.array([0,2,4,5,5,4,3,2,1,0])
+                vine=panel[np.arange(3,13),cols]
+                bloom.bead(m,vine,.019,WHITE,(0,sign,0),.8,
+                           [.43,.79,.96,.92,.7,.64,.85,1.,.71,.21],4)
         # Surviving arrises at each side of the carving, broken at the tip.
         for col in (5,26):
             bloom.bead(m,panel[2:14,col],.014,TRIM,(0,sign,0),.71,
@@ -498,10 +524,10 @@ def scale_fragment(seed=0):
         m.grid(WHITE,p,p[...,1:]/4,.76,back=j==0)
     for j in (2,23):
         roots._ivy(m,g,face[-1,j],np.array([0.,1.,0.]),.153,g.uniform(.21,.32))
-    for i in range(44):
+    for i in range(37):
         x=g.uniform(-.74,.74)
         y=g.uniform(.205,.479)
-        r=g.uniform(.026,.173) if i<18 else g.uniform(.012,.052)
+        r=g.uniform(.026,.105) if i<18 else g.uniform(.012,.052)
         _chips(m,g,np.array([x,y,0]),(r,r*.72,r*.81),.81,n=5,rolled=i<4)
     for _ in range(32):
         x,y=g.uniform(-.58,.58),g.uniform(.15,.64)
@@ -535,6 +561,22 @@ def drip_edge(seed,span,drop):
             bays.root(m,twig,.006,.95,4)
             roots._ivy(m,g,twig[-1],v,g.uniform(.066,.161),g.uniform(.11,.45))
         roots._canopy(bays.m_cover(m),g,path[2],g.uniform(.24,.57))
+    # The joints between the heavy roots carry finer, free-hanging runners
+    # round the ring. They are rooted in the actual inner edge of the rim.
+    for i in range(7):
+        f=np.linspace(0,1,14)
+        if (i+seed*3)%9 in (2,3):
+            continue
+        x=(i-3)*.326+g.uniform(-.143,.143)
+        start=3.78-math.sqrt(3.78**2-x*x)
+        arc=x+.047*np.sin(12*f+i)+g.uniform(-.19,.19)*f
+        reach=g.uniform(.53,2.21)*(.55,1.37,.83,1.05)[seed%4]
+        vine=np.stack([arc,start+.084+.114*np.sin(3*f)+.072*f,
+                       .043-reach*f],1)
+        vine[0,1]=start-.083
+        bays.root(m,vine,.009,.93,4)
+        for j in (3,7,11):
+            roots._ivy(m,g,vine[j],v,.094,g.uniform(.19,.44))
     return m
 
 

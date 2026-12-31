@@ -252,8 +252,14 @@ def inside():
                     state = "fallen"
                 if (q,j,rank) in ((-1,4,"court"),(1,5,"gallery")):
                     state = "empty"
+                # A length of the bed has fallen out with the east mount.
+                # Leave both crossings open and the loose chain on the flags.
+                bed = rank=="court" and state!="fallen"
+                if bed:
+                    k=(j+q)%3
+                    h.put(f"AySilverBed{k}",lambda:C.sill(k),6+q*offset,y,0,q*math.pi/2)
                 h.thing(f"{side}-{rank}-{j}", "AyMount"+state.title(), lambda: C.mount(state=state),
-                        6+q*offset, y, 0, q*math.pi/2, role="dressing", size=(.9,.9,2.44),
+                        6+q*offset, y, .135 if bed else 0, q*math.pi/2, role="dressing", size=(.9,.9,2.44),
                         why={"standing":"Silver pins for a posed captive, supplied at the place.",
                              "empty":"The hunters have prised both rods from the sockets.",
                              "fallen":"The unbolted block fell forward with its irons still in it."}[state],

@@ -301,3 +301,11 @@ The outer arch now reads 95 and 95.70. Raised the course below the petals, expos
 The full build passed with 9,986 exterior and 8,290 interior walk points. All 51 stock tests passed. Loose items, materials, furnishings, 20 water rows, shared work, costs, emissions, plant rows, all door pairings and model references passed. Both methods of checking the last delivery agreed. Use the same manifest checkout and a fresh take for the final export.
 
 At 01:24 UTC the court reading fell to 88 and 86.58. The easiest loss to spot is the loose stone, which needs recognisable carving across a break. The dark strips and sudden colour changes remain at the lip. Leave the finding visible to the owner. The fresh pier references were absent in the sight lists after the model name changed. Recomputed the two affected lists with handover.saw at the original eyes and targets. Both include both piers. Preserved the first and second findings. No big piece or room lacks coverage now.
+
+### 31 December, 11:13 UTC · Resume after the review cutoff
+
+The owner reports 31 percent still available. The earlier projection based on elapsed time was low, so resume the brief on the current branch. The lead records that the first private review page includes Ayleid. Continue to pin review intake to the verified manifest until the next joint release. Fetched the orders and read the lead comments. No new directives. Merged the owner's review page note.
+
+The black parallel bars in the open roof were the run-dark atlas cell enlarged over the frieze. Removing that pass and shading runoff in the stone cleared the bars in the test render. Added split lancets, two courses and finer chips to the loose capitals. The socket blocks now have a continuous raised bed in the main court except where one fell and where people cross. The new regression test exposed that the dressed slab helper only makes visible stone. Added a bearing box to the bed and kept the fallen chain on the original floor.
+
+11:20 UTC. The owner requests frequent recoverable pushes. Save the modelling changes, regression and two new previews now. Keep the previous draft together until all six plans and their proof finish, then publish them as one verified set. The refresh script takes its source from the export so interim pushes cannot mix revisions on the review page.
