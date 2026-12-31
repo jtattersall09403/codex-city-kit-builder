@@ -4,6 +4,7 @@ import math
 from place import Room
 import vs_farm as F
 import vs_hide as H
+import vs_home as V
 
 P = math.pi
 family = "the Vandrels"
@@ -43,8 +44,15 @@ def calf(s):
     r = Room("CalfShed", "The calf shed", s, "works", family, "Saveri sleeps above the young netch",
              dict(who="Saveri", before="the farmer and his wife", use="works", open="always", lock="none",
                   gives=[dict(kind="bed",what="the bed over the pen",new=False,at=["bed"])]),["Saveri"],
-             ambient=(.34,.29,.23))
+             ambient=(.43,.39,.32))
     r.put("CalfShell",lambda:H.hide_room(5.,5.,1.2),big=True)
+    for j in range(14):
+        r.put("CalfSinew",lambda:V.seams(5.,5.,1.2),0.,0.,-P-P/14+j*P/7)
+        if j:
+            for k in (1,3,6):
+                r.put("CalfHem"+str(k),lambda k=k:V.hem(5.,5.,1.2,k),0.,0.,-P+j*P/7)
+    for j in range(-2,3):
+        r.put("CalfLight",F.calf_light,0.,0.,j*P/7)
     r.put("CalfLoft",F.loft)
     r.put("CalfPen",F.calf_pen,3.31,-1.86)
     r.put("CalfFold",lambda:F.calf_pen(1.92),-2.57,.43)
@@ -54,6 +62,7 @@ def calf(s):
     r.zone("A",(-5.,-6.,0),(5.,5.,6.2))
     r.zone("loft",(-2.92,-.24,F.LEVEL),(2.08,2.86,5.1))
     for name,x,y in [("lick",1.89,-1.21),("lick-west",-1.16,1.37)]:
+        r.put("Chaff"+name,lambda i=int(x):F.chaff(17+i),x,y)
         r.top(name,x,y,.268,0,(.38,1.36,.44),"salt|salt|salt|salt","stores","salt for the calves",family,"full")
     r.free("feed","the way from the door to the feed gates")
     r.stand("bed","dunmer bed",-.33,.84,P/2,"bed","Saveri keeps watch by night",z=F.LEVEL,head="right",must=True,user="Saveri")
@@ -66,8 +75,8 @@ def calf(s):
         ("ashlander basket",1.61,-3.52),("tall jar",.86,-3.99),("small crate",3.32,-2.43)]):
         r.stand(f"grain-{i}",piece,x,y,.39*i,why="a day's feed and the baskets to carry it")
     r.day("morning",-1.53,-2.6,4.7,reach=6.1,strength=2.4,colour=(1.,.79,.54))
-    r.day("gate",-3.48,-2.,2.17,reach=4.15,strength=1.56,colour=(1.,.74,.48))
+    r.day("north",.42,4.28,1.85,reach=5.5,strength=3.3,colour=(1.,.90,.68))
     r.lamp("watch","cage",0,0,6.13,drop=1.53)
     r.lamp("pens","cage",1.64,-.14,2.23,drop=.75)
-    r.views={"the night watch":((.56,-5.14,1.67),(-.12,.95,2.12),17)}
+    r.views={"the night watch":((.12,-5.29,1.48),(.14,.95,1.87),16)}
     return r

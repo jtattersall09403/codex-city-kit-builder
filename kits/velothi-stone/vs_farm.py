@@ -126,6 +126,15 @@ def loft(seed=1):
                 for u in (-.021,.021) for v in (-.15,.15)])
     m.hull([(lo+width-.03+dx,y,h+dz) for dx in (-.031,.031)
             for y,h in ((p[1]-.02,z/26+.76),(front+.02,z+z/26+.76)) for dz in (-.04,.04)])
+    # Rawhide wraps grip the pitched rail where hands pull up the flight.
+    for i in (0,3,6,9,12):
+        c = (lo+width-.03,p[1]-.02+i*.25,z/26+.76+i*z/13)
+        craft.lashing(m,c,slope,.068,.081,5,.011,ROPE)
+    for i in range(13):
+        y = p[1]+i*.25
+        for x in (lo+.115,lo+width-.115):
+            h = (i+1)*z/13
+            craft.pin(m,(x,y+.069,h-.018),(x,y+.069,h+.003),.016,BRZ,"bar")
     # Broad boards bear on cross members, with knee braces under the landing.
     corners = [(lo,front),(hi,front),(hi,back),(lo,back)]
     cover.boards_over(m,Polygon(corners),(1,0),z,WOOD,.215,.08,.97,(0,0),seed=seed)
@@ -138,6 +147,9 @@ def loft(seed=1):
             _beam(m,(x,y,-.1),(x,y,z+.9),.18,.18)
             m.solid((x,y,(z+.9)/2),(.18,.18,z+.9))
             _beam(m,(x,y,z-.8),(x+side*.64,y,z-.19),.135,.14)
+            for off in (.18,.27):
+                craft.turned(m,(x,y,off),(0,0,1),[(-.029,.119),(.0,.139),(.029,.12)],
+                             BRZ,"strap",12,1.3,cap=False)
             for off in (-.36,.71):
                 craft.lashing(m,(x,y,z+off),(0,0,1),.18,.18,3,.018,ROPE)
     for start,end in [((lo+.1,front+.1),(lo+.1,back-.1)),
@@ -178,6 +190,8 @@ def calf_pen(length=3.8, width=1.92):
     for j,x in enumerate(np.linspace(-half+.15,half-.15,9)):
         craft.member(m,(x,0,.14),(x,0,.98+.035*math.cos(x*6)),(width-.12)/9-.006,.058,
                      WOOD,f"board{j%4}",up=(0,1,0),arris=.007)
+    for x in (-half,half):
+        craft.lashing(m,(x,0,1.035),(0,0,1),.118,.118,4,.018,ROPE)
     for z in (.29,.82):
         craft.member(m,(-half,-.05,z),(half-.09,-.05,z),.047,.09,BRZ,"strap",arris=.005)
         for x in (-.73,-.30,.30,.73):
@@ -197,5 +211,50 @@ def manger():
         craft.member(m,(x,-.78,.35),(x,.78,.35),.06,.265,DARK,"beam1")
     for y in (-.74,.74):
         craft.member(m,(-.21,y,.365),(.21,y,.365),.06,.22,WOOD,"board0")
+    for x in (-.24,.24):
+        for y in (-.68,.68):
+            craft.lashing(m,(x,y,.352),(0,1,0),.065,.27,4,.012,ROPE)
+        craft.pin(m,(x,-.78,.34),(x,-.805,.34),.021,BRZ,"bar")
     m.solid((0,0,.235),(.54,1.56,.47))
+    return m
+
+
+def calf_light():
+    """Thin stretched gut over the round light, held between two pegged hoops."""
+    m = Mesh()
+    c = np.array([0.,4.66,1.85])
+    normal = np.array([0.,-1.,0.])
+    craft.turned(m,c,normal,[(-.033,.696),(.008,.696)],BRZ,"plate",32,.6)
+    a = np.linspace(0.,math.tau,33)
+    edge = np.stack([np.cos(a),a*0,np.sin(a)],1)
+    m.poly(HIDE,c+.013*normal+edge[:-1]*.64,None,(2.3,2.11,1.72))
+    craft.turned(m,c,normal,[(-.385,.716),(.022,.735),(.068,.702),(.078,.654),
+                 (.043,.601),(.01,.59),(-.385,.615)],DARK,"beam1",32,1.33,cap=False)
+    craft.turned(m,c,normal,[(.064,.71),(.081,.697),(.081,.673),(.067,.663)],
+                 BRZ,"strap",32,1.4,cap=False)
+    for u in edge[:-1:2]:
+        p = c+.687*u
+        craft.pin(m,p+normal*.074,p+normal*.102,.018,BRZ,"bar")
+    for side in (-1,1):
+        _beam(m,(side*.5,4.66,1.13),(side*.5,5.02,1.13),.14,.125)
+        _beam(m,(side*.5,4.74,1.12),(side*.5,4.74,1.47),.115,.18)
+    return m
+
+
+def chaff(seed=9):
+    """Broken stalks collect along the sides of the trough, a few in the aisle."""
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    for i in range(155):
+        side = (-1)**i
+        x = side*(.26+min(1.32,rng.exponential(.31)))
+        y = rng.uniform(-.91,.91)
+        a = rng.uniform(0,math.tau)
+        u = np.array([math.cos(a),math.sin(a),0])
+        v = np.cross([0,0,1],u)
+        p = np.array([x,y,.0025+rng.uniform(0,.005)])
+        w = rng.uniform(.003,.012)*v
+        d = rng.uniform(.031,.134)*u
+        m.quad(ROPE.mat,p-d-w,p+d-w,p+d+w,p-d+w,
+               [(0,0),(.2,0),(.2,.025),(0,.025)],(rng.uniform(.84,1.38),.86,.55))
     return m

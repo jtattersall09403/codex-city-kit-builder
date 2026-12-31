@@ -395,3 +395,9 @@ FarmHouse rose from 51 / 49.58 to 86 / 90.1. Added the bed hoods, warp rack and 
 CuringHouse rose from 68 / 58.75 to 73 / 73.25. The dome now has stitched seams and the vats have separate stave edges, riveted iron, hauling ropes and lime traces. Seven views checked. The reader still finds thin bench edges, too little weave and too few ties. CalfShed is the last room affected by the revised roof shading, so check that next. The previous farmhouse export verified all 758 files.
 
 6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+
+### 31 December 2026 at 01:27 UTC
+
+CalfShed rose from 61 / 58 to 80 / 82.1. Eight views checked. Bound the roof, gate, troughs and stair, pegged the treads, bedded five round lights over the back wall and scattered broken stalks at the salt licks. Combined daylight to stay within four contacts and moved a camera out of the bed. The stretched panels still show hide seams and need deeper sills. Rib sockets at the crown are the next weakness. Shared sacks left intact. The previous curing house export verified all 768 files. The owner asked to stop for this sitting near the allowance limit and deliver every scene for review even where short. Reserved the remaining time for import and browser verification. See PR 28 for the matched hashes and results. No short study is signed off.
+
+6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.

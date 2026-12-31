@@ -1733,7 +1733,7 @@
   "obnd": [
    -13,
    -12,
-   -174,
+   -173,
    13,
    12,
    2
@@ -6011,15 +6011,75 @@
    437
   ]
  },
+ "ARGVsCalfSinew": {
+  "model": "Argonia\\Velothi\\ARGVsCalfSinew.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   89,
+   85,
+   9,
+   362,
+   423
+  ]
+ },
+ "ARGVsCalfHem1": {
+  "model": "Argonia\\Velothi\\ARGVsCalfHem1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -79,
+   340,
+   134,
+   79,
+   355,
+   151
+  ]
+ },
+ "ARGVsCalfHem3": {
+  "model": "Argonia\\Velothi\\ARGVsCalfHem3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   306,
+   248,
+   71,
+   317,
+   265
+  ]
+ },
+ "ARGVsCalfHem6": {
+  "model": "Argonia\\Velothi\\ARGVsCalfHem6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   194,
+   377,
+   46,
+   204,
+   393
+  ]
+ },
+ "ARGVsCalfLight": {
+  "model": "Argonia\\Velothi\\ARGVsCalfLight.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   318,
+   74,
+   52,
+   354,
+   181
+  ]
+ },
  "ARGVsCalfLoft": {
   "model": "Argonia\\Velothi\\ARGVsCalfLoft.nif",
   "sig": "STAT",
   "obnd": [
-   -207,
+   -208,
    -252,
    -7,
-   148,
-   202,
+   149,
+   203,
    240
   ]
  },
@@ -6052,11 +6112,35 @@
   "sig": "STAT",
   "obnd": [
    -23,
-   -55,
+   -58,
    0,
    23,
    55,
-   34
+   36
+  ]
+ },
+ "ARGVsChafflick": {
+  "model": "Argonia\\Velothi\\ARGVsChafflick.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -70,
+   0,
+   117,
+   71,
+   1
+  ]
+ },
+ "ARGVsChafflick-west": {
+  "model": "Argonia\\Velothi\\ARGVsChafflick-west.nif",
+  "sig": "STAT",
+  "obnd": [
+   -117,
+   -69,
+   0,
+   112,
+   68,
+   1
   ]
  },
  "ARGVsLampCage8": {
