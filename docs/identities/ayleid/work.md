@@ -643,3 +643,11 @@ The twelfth outer reading fell to 86 and 88.50, with the vault above the gallery
 ### 21:28 UTC · fitted haunch build
 
 The joint export passed cost, plants, emitters and 18,246 installed walk points. The manifest matches 1,020 models, 94 far versions and 62 maps. No missing references. All seven door pairs matched. The handover report has six open visual comparisons.
+
+### 21:35 UTC · returned haunch build and new archive entrance
+
+Sent the lead 5f2591c3f and 2d12258b3. All 1,176 files verified on download. The packer wrote 24 files with 60 cameras and flagged the hand lamp room. Both library directions passed in Chromium.
+
+The next draft keeps the ribs proud of the roof even over the upper bookcases. The branches reach back to the ribs at their feet and to the crown at their heads. The mouldings of the burial door follow the shape of the stone opening. Added a test against intrusions into the throat below 1.96 m. Split curled leaves around finer stalks and carried the moss out across the boards in small irregular lobes. The new close views include both arch faces and the vault. All 94 stock tests passed.
+
+The outdoor track and the 110.7 m descent both passed, as did all 24 groups of goods. Minimum interior headroom remains 2.09 m drawn and 2.18 m solid.

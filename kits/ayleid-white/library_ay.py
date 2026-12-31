@@ -705,14 +705,29 @@ def vault_rib():
         arc=.19+1.34*t
         normal=np.stack([np.cos(a),np.sin(a),t*0],1)
         rib=normal*(7.99*np.cos(arc))[:,None]+(6.65+7.06*np.sin(arc))[:,None]*[0,0,1]
-        bloom.bead(m,rib,.114,WHITE,(0,1,0),n=9)
-        bloom.bead(m,rib-.092*normal-[0,0,.066],.043,WHITE,(0,1,0),n=7)
-        for j in range(10,24,3):
-            p=rib[j]
-            v=np.array([-math.sin(a[j]),math.cos(a[j]),0.])
+        # Use the normal to the dome even near the zenith. A horizontal
+        # inset would die within the cut stone on the upper courses.
+        outward=normal*np.cos(arc[:,None])
+        outward[:,2]=np.sin(arc)
+        across=np.stack([-np.sin(a),np.cos(a),t*0],1)
+        bloom.bead(m,rib,.189,WHITE,(0,1,0),.86,n=9)
+        bloom.bead(m,rib-.176*outward,.094,WHITE,(0,1,0),1.06,n=7)
+        bloom.bead(m,rib-.26*outward,.038,BRONZE.mat,(0,1,0),1.44,n=5)
+        for j in range(9,23,3):
+            p=rib[j]-.18*outward[j]
+            v=across[j]
             for sign in (-1,1):
-                tip=rib[j+2]+sign*.24*v
-                bloom.folio(m,p,tip,-normal[j]-[0,0,1],.091,.13,.04)
+                tip=rib[j+2]+sign*.32*v
+                bloom.folio(m,p,tip,-outward[j],.118,.181,.082)
+        # Fork each spring towards the centre of the bay. Both arms
+        # return to the same boss below the keystone.
+        u=np.linspace(.34,1.24,14)
+        az=side*.251*np.cos(np.linspace(0.,math.pi/2,len(u)))
+        d=np.stack([np.cos(az),np.sin(az),u*0],1)
+        line=d*(7.945*np.cos(u))[:,None]+(6.65+6.96*np.sin(u))[:,None]*[0,0,1]
+        line[-1,2]+=.19
+        bloom.bead(m,line,.107,WHITE,(0,1,0),.72,n=7)
+        bloom.bead(m,line-[.058,0,.076],.035,BRONZE.mat,(0,1,0),1.28,n=5)
     return m
 
 
@@ -1331,11 +1346,11 @@ def _splinters(m,rim,i,j,side):
             p,q,r,s=rim
             return (p*(1-u)+q*u)*(1-v)+(s*(1-u)+r*u)*v+direction*w
         depth=g.uniform(.18,.61)
-        reach=g.uniform(.062,.21)
+        reach=g.uniform(.087,.39) if (i+j+k)%3 else g.uniform(.068,.142)
         heel=np.stack([at(u,v,-.16) for u,v in
                        ((left,.067),(right,.067),(right,depth),(left,depth))])
         tip=np.stack([at(u,v,w*reach) for u,v,w in
-                      ((left+.028,-.027,.68),(right-.016,.008,1.),
+                      ((left+.028,-.112,.68),(right-.016,-.043,1.),
                        (right-.059,depth,.7),(left+.013,.68*depth,.22))])
         mid=(heel+tip).mean(0)*.5
         for a,b in zip(range(4),(1,2,3,0)):

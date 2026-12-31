@@ -955,3 +955,13 @@ def test_arch_cheek_and_root_contact_keep_a_finite_surface(kit,hand):
         for p,uv,c,n in part.merged().values():
             assert all(np.isfinite(a).all() for a in (p,uv,c,n))
             assert np.min(c) >= 0.
+
+
+def test_court_reveal_preserves_the_tomb_passage(kit):
+    import aisles_ay as aisle
+    m=aisle.court_reveal()
+    assert 0 < m.count < 5300
+    for p,uv,c,n in m.merged().values():
+        assert all(np.isfinite(a).all() for a in (p,uv,c,n))
+        q=p.reshape(-1,3)
+        assert np.all(abs(q[q[:,2]<1.96,0])>.54)

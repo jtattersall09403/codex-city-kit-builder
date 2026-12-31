@@ -542,19 +542,26 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
                 lean=wet.uniform(-1.,1.)
                 length=wet.uniform(.053,.14)
                 def axis(v):
-                    return p+length*np.array([v*lean,.61*v,v*(1.74-1.42*v)])
+                    return p+length*np.array([v*lean+.072*math.sin(4*v),.65*v,v*(1.82-1.52*v)])
+                stalk=np.stack([axis(t) for t in np.linspace(0.,1.,10)])
+                roots._root(cover,stalk,np.linspace(.0029,.0007,10),4,lean,1.29)
                 for i in range(8):
                     f=i/8
                     hand=(-1)**i
                     centre=axis(f)
-                    peak=axis(f+.19)
-                    lobe=length*math.sin(.56+2.29*f)*np.array([.32*hand,.06,.11])
-                    tip=peak+lobe
-                    mid=(centre+tip)*.5+[0.,.007,0.]
-                    border=[centre,centre+.66*lobe,tip,peak]
-                    tone=np.array([.19,.25,.064])*wet.uniform(.56,1.29)
-                    for j in range(4):
-                        bays.toward(m,WHITE,[border[j-1],border[j],mid],mid+[0.,1.,.5],tone*(1.-j*.12))
+                    lengthwise=axis(f+.18)-centre
+                    lobe=length*math.sin(.56+2.29*f)*np.array([.32*hand,.04,.11])
+                    tip=centre+lengthwise+lobe
+                    curl=np.array([0.,.004,.004])
+                    mid=(centre+tip)*.5+curl
+                    blade=.38*lengthwise-.13*lobe
+                    border=[centre,centre+.2*(tip-centre)-blade*.61,mid-blade-curl,
+                            centre+.78*(tip-centre)-blade*.53,tip,
+                            centre+.79*(tip-centre)+blade*.36,mid+blade*.89-curl,
+                            centre+.17*(tip-centre)+blade*.62]
+                    tone=np.array([.23,.32,.077])*wet.uniform(.56,1.29)
+                    for j in range(8):
+                        bays.toward(m,WHITE,[border[j-1],border[j],mid],mid+[0.,1.,.5],tone*(1.-j*.057))
         for j in range(17):
             pos=[wet.uniform(.19-b,b-.19),wet.uniform(.47,.73),.003]
             roots._fallen(m,wet,np.array(pos),np.array([0.,0.,1.]),wet.uniform(.043,.123))
@@ -587,6 +594,23 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
                 v=np.array([-math.sin(turn),math.cos(turn),0.])
                 position=np.array([x,y,base])
                 sign=wet.choice([-1.,1.])
+                fuzz=bays.rng(f"lichen {x} {base}")
+                for i in range(8):
+                    anchor=position+sign*fuzz.uniform(.013,.104)*u+fuzz.uniform(.011,.098)*v
+                    # Splinter the advancing edge into folded lobes.
+                    anchor[2]+=.002
+                    radius=fuzz.uniform(.009,.027)
+                    for j in range(4):
+                        theta=fuzz.uniform(0,math.tau)
+                        axis=u*math.cos(theta)+v*math.sin(theta)
+                        cross=u*math.sin(theta)-v*math.cos(theta)
+                        mid=anchor+radius*.56*axis+[0.,0.,fuzz.uniform(.002,.009)]
+                        tip=anchor+radius*axis+[0.,0.,fuzz.uniform(.002,.012)]
+                        colour=np.array([.27,.311,.062])*fuzz.uniform(.36,1.27)
+                        for side in (-1,1):
+                            edge=anchor+radius*(.49*axis+.28*side*cross)
+                            bays.toward(m,WHITE,[anchor,mid,edge],mid+[0.,0.,1.],colour*.54)
+                            bays.toward(m,WHITE,[tip,edge,mid],mid+[0.,0.,1.],colour)
                 for k in range(4):
                     w=wet.uniform(.018,.053)
                     tuck=position+sign*wet.uniform(.036,.101)*u+.114*v+[0.,0.,.003]
@@ -804,4 +828,42 @@ def reed_panel():
                 at=p[n]
                 B.folio(m,at,at+[.31*hand,.012,.041],(0,1,0),.07,.048,.022,WHITE,n=6)
             B.folio(m,p[10],tip+[0,0,.15],(0,1,0),.084,.037,.026,BRONZE.mat,n=6)
+    return m
+
+
+def court_reveal():
+    """Paired bronze reeds set along the stone throat of the burial court."""
+    import bloom_ay as bloom
+    m=Mesh()
+    eye=np.array([0.,1.,0.])
+    edge=bays.bone(1.62,2.95)[1:11]
+    for s in (-1,1):
+        for width,deep,reach in ((.032,.066,.055),(.018,.083,.11),(.039,.07,.157)):
+            path=np.stack([s*(edge[:,0]+reach),np.full(len(edge),deep),edge[:,1]],1)
+            path[-1,0]=0.
+            path[-1,2]+=reach
+            bloom.bead(m,path,width,BRONZE.mat if width<.02 else WHITE,
+                       (0,1,0),.81 if width>.02 else 1.84,n=7)
+        x=s*.94
+        for z,w,y,h in ((.0,.32,.177,.128),(.122,.28,.147,.134),(.25,.292,.162,.055)):
+            slab(m,TRIM,x-w/2,-.072,x+w/2,y,z,z+h,.014,.76,True,bays.band("mould"))
+        # Trace the existing inlay. Finish each of its clipped ends with a
+        # collar and fork a pair of short leaf tips out from behind it.
+        for x,z in ((.96,1.87),(.77,2.49),(.5,2.86)):
+            at=np.array([s*(x+.24),.10,z+.23])
+            tip=np.array([s*(x+.34),.0,z+.55])
+            stem=tip-at
+            for hand in (-1,1):
+                p=at+.036*eye
+                q=tip+.053*eye+[s*.125*hand,0.,-.044*hand]
+                bloom.folio(m,p,q,eye,.058,.059,.045,BRONZE.mat,1.88,n=7)
+            bloom.bead(m,[at-.35*stem,at,tip],.042,BRONZE.mat,eye,1.47,
+                       taper=np.array([.63,1.19,.47]),n=7)
+        # Press a palmette between the rails above the base moulding.
+        for j in range(5):
+            z=.31+.29*j
+            x=s*(np.interp(z,edge[:,1],edge[:,0])+.111)
+            for h in (-1,1):
+                bloom.folio(m,[x,.078,z],[x+.061*h,.089,z+.294],eye,
+                            .039,.044,.029,WHITE,.93,n=6)
     return m
