@@ -54,6 +54,11 @@ def chamber(w, sides, seed, loft=False):
                          BRZ,"plate",9)
             for z in (.11,.168,.656,.785,.93):
                 craft.turned(m,p+Z*z,Z,[(-.017,.053),(0,.081),(.016,.059)],BRZ,"strap",10,1.42,cap=False)
+            if sides=="dupu":
+                for radius,alt in ((.06,.71),(.071,.94)):
+                    t=np.linspace(0,math.tau,23)
+                    q=p+np.c_[np.cos(t)*radius,np.sin(t)*radius,alt+.023*np.sin(3*t)]
+                    tube(m,METAL,q,.008,5,(.76,.92,.81))
             posts.append(p)
         if j>1:
             t = np.linspace(-.103,.103,8)
@@ -126,14 +131,15 @@ def _orrery(m, x, z, r):
     craft.member(m,c,c+[0,.27,0],.043,.04,BRZ,"bar",arris=0.)
 
 
-def tier(seed=1, navigator=False, memorials=None):
+def tier(seed=1, navigator=False, memorials=None, washed=False):
     """Local origin at the opening, +y into the stone, -y into the chamber."""
     m,R = Mesh(),rand(("shelf",seed))
     for i,z in enumerate((.28,1.46)):
         craft.member(m,(-1.114,-.049,z-.085),(1.114,-.049,z-.085),.187,.17,
                      made.STONE,"names" if i else "rib",arris=.021,seed=seed)
         line = np.c_[np.linspace(-1.09,1.09,47),np.full(47,-.143),np.full(47,z-.072)]
-        _efflorescence(m,line,FRONT,R,.216,True)
+        if not washed:
+            _efflorescence(m,line,FRONT,R,.216,True)
     for s in (-1,1):
         for j in range(3):
             x = s*(1.026+j*.014)
@@ -188,14 +194,21 @@ def basin(r=1.02,h=.44,seed=24):
         if i%2==0:
             off=f*((r+.03)*d)+Z*.247
             craft.member(m,off-u*.35,off+u*.35,.131,.201,BRZ,"plate",arris=.014)
-            origin=off+.068*f
+            origin=off+.074*f
             for z in (-.081,.083):
                 craft.member(m,origin-u*.325+z*Z,origin+u*.325+z*Z,.021,.019,BRZ,"strap",arris=.004,col=1.51)
             for s in (-1,1):
-                _wave(m,origin,origin+s*.324*u,.076,.011)
+                _wave(m,origin,origin+s*.324*u,.076,.016)
             for angle in np.linspace(-.78,.78,5):
                 v=Z*math.cos(angle)+u*math.sin(angle)
                 tube(m,METAL,[origin-.066*Z,origin+.082*v],.012,5,1.26)
+        # Wet chips pointing into the basin, interrupted by narrow
+        # bronze cramps tying adjacent sections of the rim together.
+        for j in (-1,1):
+            v=u*j*.31
+            craft.member(m,f*.728+v+Z*h,f*1.019+v+Z*h,.036,.019,BRZ,"strap",arris=.003)
+            for rr in (.781,.963):
+                craft.turned(m,rr*f+v+Z*h,Z,[(0,.016),(.016,.013),(.021,.009)],BRZ,"plate",7)
     # Broad flaky chips, bedded in the slope on at least one side.
     # Blunt tops lean towards the centre. No repeated cone tip.
     for _ in range(308):
@@ -513,4 +526,195 @@ def sailcloth():
         b=a+[.012*math.sin(11*j),-.009,-rng.uniform(.022,.082)]
         tube(m,ROPE.mat,[a,(a+b)*.5+[.005,-.011,0],b],[.004,.003,.0015],4,
              col=(1.24,.69,.49) if j%4 else (1.51,1.37,.81))
+    return m
+
+
+def tidemark(seed,width,depth):
+    """Tidal salt rooted in the paving joint. Local -y faces the room."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    # Small colonies grow into one another. Break the joint at
+    # random intervals instead of stretching a strip end to end.
+    from vs_tide import bloom
+    for i in range(8):
+        x=rng.uniform(-.47,.47)*width
+        width_i=rng.uniform(.046,.135)
+        reach=depth*rng.uniform(.23,.72)
+        for j in range(16):
+            r=rng.uniform(.006,.036)
+            y=rng.beta(.86,2.1)*reach
+            c=np.array([x+rng.normal(0,width_i*.46),-y,0])
+            a=np.linspace(0,math.tau,7)+j
+            edge=np.stack([np.cos(a),np.sin(a),0*a],1)*r
+            tip=(.33+.77*max(0,1-y/.047))*r*Z
+            shape=c+np.stack([edge-.009*Z,edge*.66+.72*tip,edge*.13+tip])
+            m.grid(ASH,shape,shape[...,:2]*2.6,rng.uniform(.34,.91),False)
+        path=np.c_[np.linspace(x-width_i*.5,x+width_i*.5,5),np.zeros(5),np.linspace(.013,.046,5)]
+        bloom(m,path,FRONT,seed*100+i,.015)
+    m.parts[ASH]=[(p,uv,c*[.72,.78,.67],n) for p,uv,c,n in m.parts[ASH]]
+    return m
+
+
+def salts_on_wall(seed=91):
+    """The tide drops first from the sheltered stair wall, leaving short rills."""
+    m=Mesh()
+    R=rand(("wet staircase",seed))
+    for x,z,width in ((-.62,3.46,1.17),(1.38,3.32,.93),(-1.54,2.64,.61),
+                      (.31,1.39,1.15),(.94,.53,.91),(-.96,.81,.87)):
+        for d in range(2):
+            y=-.028-.008*d
+            _efflorescence(m,[(x-width/2,y,z),(x+width/2,y,z)],FRONT,R,.72-.27*d,True)
+        for j in range(7):
+            r=R.uniform(-.5,.5)*width
+            t=np.linspace(0.,1.,15)
+            run=np.c_[x+r+.018*np.sin(15*t+j),-.028-.018*np.sin(t*math.pi),z-R.uniform(.13,.75)*t]
+            run[[0,-1],1]=.011
+            tube(m,ASH,run,.004+.016*(1-t)**2,5,(.42,.51,.33))
+    return m
+
+
+def residue(seed=88):
+    """Little pieces of spent incense in the hollows between plates of ash."""
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    for i in range(605):
+        t=rng.uniform(0,math.tau)
+        r=.653*math.sqrt(rng.random())
+        height=np.interp(r*math.cos((t+math.pi/8)%(math.pi/4)-math.pi/8)/math.cos(math.pi/8),
+                         [.01,.306,.6324,.74],[.46,.41,.31,.24])
+        c=np.array([r*math.cos(t),r*math.sin(t),height])
+        a=np.linspace(0,math.tau,5)+i
+        q=rng.uniform(.005,.019)
+        base=c+np.stack([q*np.cos(a),q*.75*np.sin(a),a*0-.009],1)
+        p=np.stack([base,c+.23*(base-c)+q*Z])
+        m.grid(ASH,p,p[...,:2]*2,rng.uniform(.19,.77),False)
+    return m
+
+
+def stair_salt(seed=135):
+    # The raking face joins (x,z) -2.25,0 to 2.10,3.9. Its lower
+    # edge rises from -.65,0 to 2.10,2.65. Clip marks to this stone.
+    from vs_tide import bloom, _seep
+    m=Mesh()
+    rng=rand(seed)
+    for j in range(8):
+        x=-1.35+j*.416
+        z=.895*(x+2.25)-.34
+        low=max(.031,(x+.65)*.964+.07)
+        length=min(rng.uniform(.16,.43),z-low-.11)
+        a=np.linspace(x-rng.uniform(.063,.16),x+rng.uniform(.058,.21),18)
+        top=np.c_[a,np.full_like(a,1.858),z+.89*(a-x)]
+        _seep(m,top,top-Z*length*1.81,FRONT,rng)
+        bloom(m,top[::4],FRONT,seed+j,.027)
+    m.parts[ASH]=[(p,uv,c*[.45,.49,.38],n) for p,uv,c,n in m.parts[ASH]]
+    # Follow three joints beyond the underside of the string.
+    for i in (1,3,6):
+        x=-1.35+i*.416
+        z=.895*(x+2.25)-.34
+        low=max(.031,(x+.65)*.964+.07)
+        t=np.linspace(0,1,22)
+        for j in (0,1,2):
+            line=np.c_[x+.036*j+.013*np.sin(17*t+i),1.853+.009*np.cos(t*math.tau),z+(low-z)*t]
+            line[[0,-1],1]=1.88
+            tube(m,ASH,line,.006+.004*np.cos(25*t+i),4,(.55,.64,.47))
+    for x,z in ((-1.11,.81),(.16,1.84),(1.58,3.12)):
+        m.add(green.fringe(.42,.38,seed+int(20*x)),(x,1.836,z))
+    return m
+
+
+def kin(seed,hand):
+    """Small cast plaques under the upper board, on the back wall of the alcove."""
+    m=Mesh()
+    rng=rand(("family",seed))
+    for i in range(3):
+        x=hand*(.191+i*.344)
+        h=rng.uniform(.097,.146)
+        c=np.array([x,.958,.86+.17*math.cos(i*3)])
+        craft.turned(m,c+[0,.111,0],FRONT,[(0,h*.88),(.104,h),(.13,h*.9),(.14,h*.79)],BRZ,"plate",12)
+        g=Mesh()
+        _star(g,0*Z,h*.79)
+        m.add(g,c+[0,-.031,0],scale=(1,.38,1))
+    return m
+
+
+def rock_joint(seed, upper):
+    """Pinched crusts rooted in the mortar below each offering shelf."""
+    from vs_tide import bloom, _seep
+    m=Mesh()
+    rng=rand(("wet mortar",seed,upper))
+    z=1.46 if upper else .28
+    for i in range(8):
+        x=rng.uniform(-1.01,1.01)
+        w=rng.uniform(.047,.179)
+        y=-.143
+        t=np.linspace(-1.,1.,21)
+        h=z-.052+rng.uniform(-.017,.014)
+        p=np.c_[x+t*w,y+.001*np.sin(8*t),h+.018*np.sin(4*t+i)]
+        _seep(m,p,p-Z*rng.uniform(.11,.32),FRONT,rng)
+        bloom(m,p[::4],FRONT,seed*10+i,.016)
+        if not upper and i%3:
+            m.add(green.fringe(w*1.52,rng.uniform(.084,.213),seed+2*i),(x,y-.007,h-.024),
+                  tint=(.65,.73,.52))
+    m.parts[ASH]=[(p,uv,c*[.66,.76,.59],n) for p,uv,c,n in m.parts[ASH]]
+    return m
+
+
+def keeper():
+    """Cast sea fans linking the lower socket to the bronze cage."""
+    m=Mesh()
+    rng=rand("first keeper")
+    for i in range(8):
+        a=i*math.pi/4
+        axis=np.array([math.cos(a),math.sin(a),0.])
+        def path(turn,z):
+            # Elliptical rails narrow towards the seat of the urn.
+            t=(z-.087)/.495
+            rx=.361+.121*t+.108*np.sin(np.pi*t)
+            ry=.36+.047*t+.098*np.sin(np.pi*t)
+            return np.c_[rx*np.cos(a+turn),ry*np.sin(a+turn),z]
+        t=np.linspace(0.,1.,13)
+        line=path(0*t,.087+.495*t)
+        tube(m,METAL,line,.017,5,(.87,1.01,.89))
+        for s in (-1.,1.):
+            line=path(s*.212*np.sin(math.pi*t),.087+.495*t)
+            tube(m,METAL,line,.013,5,(.66,.96,.85))
+            arm=path(s*.358*t,.42+.162*t*t)
+            tube(m,METAL,arm,.011,5,(1.24,1.11,.91))
+        c=path(np.zeros(1),np.array([.42]))[0]
+        craft.turned(m,c-.022*axis,axis,[(0,.043),(.026,.053),(.039,.039),(.044,.024)],BRZ,"plate",10,
+                     col=(.93,rng.uniform(.76,1.18),.77))
+    return m
+
+
+def brine_fingers(seed):
+    """The wet joint under the sill fans across the flags as the water recedes."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    # The lip is at y=-.143. Keep the ends buried in the joint and
+    # turn each run across the foot onto the paving.
+    for i in range(14):
+        x=rng.uniform(-1.03,1.03)
+        b=rng.uniform(.024,.079)
+        depth=rng.uniform(.11,.33)
+        u,t=np.meshgrid(np.linspace(-1,1,7),np.linspace(0,1,20))
+        v=np.maximum(0,t-.41)/.59
+        water=np.sin(t*math.pi)**.5
+        width=b*(.89+.23*np.cos(t*22+i)+.51*v)*water
+        turn=rng.uniform(-.23,.23)
+        xx=x+u*width+.012*np.sin(18*t+i)+turn*v
+        y=-.132-.013*np.minimum(1,t*17)-depth*v
+        z=.005+.211*np.maximum(0.,1-t/.41)
+        y-=.013*(1-u*u)*water
+        z+=.008*(1-u*u)*water-.023*v**7
+        z-=.041*u*u*v+.004*np.sin(26*t)*v
+        y+=.021*u*u*(1-v)
+        p=np.stack((xx,y,z),2)
+        col=(.26+.28*rng.random(t.shape)+.19*(1-abs(u)))[...,None]*[.68,.74,.53]
+        m.grid(ASH,p,np.stack((xx,t*.7),2),col,flip=True)
+        edge=p[:,2+i%3].copy()
+        edge[:,1]-=.004
+        edge[:,2]+=.003
+        edge[0,1]=-.11
+        edge[-1,2]=-.008
+        tube(m,ASH,edge,rng.uniform(.002,.007)*(.37+water[:,0]),4,(.67,.72,.56))
     return m

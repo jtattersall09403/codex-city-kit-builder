@@ -114,7 +114,7 @@ def offerings(r, key, x, y, z, angle, sign=1):
     edge=x-side*.48
     sea_chart=r.name=="SecondTomb"
     seed=sum(map(ord,key))
-    r.put("Lords"+key.title(),lambda:I.tier(seed,sea_chart),edge,y,-angle,z)
+    r.put("Lords"+key.title(),lambda:I.tier(seed,sea_chart,washed=not sea_chart and not z),edge,y,-angle,z)
     if sea_chart:
         lamp="ChartLamp"
         xx,yy=edge+.706*side,y+.565*side
@@ -122,6 +122,14 @@ def offerings(r, key, x, y, z, angle, sign=1):
         live=key=="son"
         r.fire("pilot-"+key,"lantern",(xx,yy,z+2.151),None,lamp,light=live,
                colour=(1.,.38,.21),**({"light_at":[edge-.72*side,y+.19*side,z+1.29]} if live else {"why":"the high window lights the loft" if z else "the paired lamp lights the ledge"}))
+    if r.name=="FirstTomb" and z==0:
+        # A lower register for the smaller names. Depth keeps the
+        # fixed memorial clear of gifts on the first .80 m of board.
+        r.put("FirstNames"+key.title(),lambda seed=seed,hand=side*sign:I.kin(seed,hand),edge,y,-angle)
+        for j in range(2):
+            r.put("RockJoint"+key.title()+str(j),lambda j=j:I.rock_joint(seed,j),edge,y,-angle)
+        r.put("Brine"+key.title(),lambda:I.brine_fingers(seed),edge,y,-angle)
+        r.put("RockKeeper",I.keeper,x,y+sign*.47,angle,z+.28)
     r.put("FamilyCage",lambda:I.urn_mount(True),x,y+sign*.47,angle,z+.28)
     r.stand(key+"-urn","woven urn",x,y+sign*.47,angle,why="the ashes of a member of the household",z=z+.28)
     r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade|apple|gem ruby","household",
@@ -149,15 +157,31 @@ def first():
     r.door("velothi/sea-0/in",-1.5,-3.48,0,P,"the island","velothi/sea-0")
     r.door("velothi/roof-0/in",3.48,-1.5,4,-P/2,"up to the arch","velothi/roof-0")
     r.put("FirstAsh",I.basin,.25,-.34)
+    r.put("StairSeep",I.stair_salt)
+    r.put("DrainedWall",I.salts_on_wall,0,3.)
+    r.put("BurntIncense",I.residue,.25,-.34)
+    for i in range(8):
+        a=i*P/4
+        r.put("TideFoot"+str(i),lambda i=i:I.tidemark(144+i,.866,.183),
+              .25+1.049*math.sin(a),-.34-1.049*math.cos(a),a)
+    for side in (-1,1):
+        for j in range(4):
+            u=side*2.974
+            y=-2.22+1.47*j
+            r.put("RockSalt"+str(j),lambda j=j:I.tidemark(52+j,1.47,.236),u,y,-side*P/2)
+        for j,(x,z) in enumerate(((-1.55,2.65),(-.48,3.51),(.87,1.61))):
+            r.put("StairMoss"+str(j),lambda j=j:I.green.seam(.71,.32+j*.15,119+j),
+                  x+side*.16,2.91,0,z)
     r.put("LowName",lambda:M.tablet(.85,1.24),.25,.82)
     from vs_tide import pendant
     r.put("IslandRuby",lambda:pendant(1.87,.191),.25,-.34,0,3.92)
-    r.fire("ruby","lantern",(.25,-.34,2.05),None,"IslandRuby",light_at=(.25,-.34,1.74),colour=(1.,.31,.21))
+    r.fire("ruby","lantern",(.25,-.34,2.05),None,"IslandRuby",light_at=(.25,-.63,1.77),colour=(1.,.46,.27))
     r.lamp("loft","star",.65,.1,7.9,drop=1.5,light=False,why="the high glass fills the loft with daylight")
-    r.ambient=(.212,.265,.31)
+    r.ambient=(.32,.355,.39)
     for side in (-1,1):
         r.lamp("gallery"+str(side),"bracket",side*3.006,-.013,2.93,side*(-P/2),
                colour=(1.,.647,.398))
+        r.fires[-1]["light_at"]=[side*2.18,-.52,1.92]
     r.day("island",-1.5,-2.84,6)
     for key,x,y,u,v in [("guard",-3.48,1.5,0,-1),("sailor",3.48,1.5,0,1),("wife",-3.48,-1.5,0,1),("kin",3.48,-1.5,0,-1),("tutor",-3.48,-1.5,4,1),("pilot",-3.48,1.5,4,-1)]:
         offerings(r,key,x,y,u,-P/2 if x<0 else P/2,v)

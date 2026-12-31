@@ -373,3 +373,9 @@ AshWalk's first reading after moving the goods onto pegged frames gave 89 / 92.9
 SecondTomb passed at 95 / 95.75. Raising the three oarsmen on steps brings the side altar into the light. The seat has a frayed, stitched hanging and the ship casts shadows across the crests. Remaining weak spots include the angular folds, even grain on the urns and hard corners of the seat. Turning the loft rug across the two chart chests cleared the pilot lamp check. Next, work on FirstTomb. The automatic staging command succeeded from a fresh import of e1bf5cd3, including all 40 pictures, 28 door checks and 17 readings.
 
 6 of 17 pass. All 119 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+
+### 31 December 2026 at 00:27 UTC
+
+FirstTomb rose from 81 / 80 to 94 / 93.6. A previous version reached 95 / 93.92. Neither cleared both marks. The first attempts left sheets of salt hanging off the sill. The clusters, bronze urn supports, plated basin and moss improved the room, but repeated trails under the shelves still read as folded roots. Concentrate deposits in broken mortar and reduce grain stretch on the coping. The rail and ash now read more clearly from the doorway. Keep the navigator's room and the flooded hall intact.
+
+6 of 17 pass. All 119 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
