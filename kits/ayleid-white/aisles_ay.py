@@ -221,12 +221,12 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
 def _roll(m,g,x,z,r,depth,sides=16):
     """An open spiral of parchment with a lifted flap and a leather tie."""
     phase=g.uniform(0.,math.tau)
-    out=g.uniform(.66,.91)*depth
+    out=g.uniform(.64,.94)*depth
     a=np.linspace(0.,math.tau,sides+1)+phase
     cs,sn=np.cos(a),np.sin(a)
     torn=np.interp(np.linspace(0.,16.,len(a)),np.arange(17),g.uniform(-.003,.003,17))
     torn[-1]=torn[0]
-    edge=out+torn*1.25+.009*np.sin(2*a)+.004*np.cos(3*a)
+    edge=out+torn*1.74+.008*np.sin(2*a)+.006*np.cos(3*a)+.009*np.sin(phase+a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
     bore=r*g.uniform(.395,.653)*(1.+.085*sn-.043*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
@@ -245,42 +245,65 @@ def _roll(m,g,x,z,r,depth,sides=16):
     cut=np.stack([np.stack([u+.008*t,.028+.19*t],1) for u in (.295,.446)])
     m.grid(CODEX,P[1:3],cut,tones[1:3]*[1.81,2.18,2.54],smooth=True,back=True)
     m.poly(WHITE,P[-1,-2::-1],col=.046)
-    # A turn and a half in relief. The outer lip unfurls for a short distance,
-    # then tucks under the tie. Vary the opening angle with the seam.
+    # The spiralling rim buckles and turns back over itself. Sink the
+    # inner edge through the cut face so there is no gap at the crease.
     ids=np.arange((sides*2 if sides>16 else sides*3//2)+1)%sides
-    t=np.linspace(.006,.992,len(ids))[:,None]
+    t=np.linspace(.014,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
-    q[:,1]+=.0031+.002*np.cos(a[ids])
-    v=.00089*np.stack([cs[ids],0*ids,sn[ids]],1)
-    fold=np.stack([q-v,q+v])
+    v=np.stack([cs[ids],0*ids,sn[ids]],1)
+    f=t[:,0]*math.pi
+    height=.004+.002*np.sin(12*f+phase)+.012*np.sin(f)**2*np.sin(4*f+phase)**4
+    lip=q+(.001+.16*height[:,None])*v
+    lip[:,1]+=height
+    root=q-.002*v-[0.,.003,0.]
     uv=np.stack(np.broadcast_arrays(np.arange(len(ids))*.007,[[0],[.002]]),2)
-    m.grid(WHITE,fold,uv,col=.22)
+    m.grid(WHITE,[root,lip],uv,col=col*1.36,smooth=True)
     if sides>16:
-        # Lift one whisker of parchment from the outer winding and
-        # carry it along the exposed inner wall toward the empty centre.
+        # The last turn comes loose at the mouth. Pitch one edge outward
+        # while the other disappears into the dark centre of the scroll.
         ids=np.arange(sides//2+1)
         t=np.linspace(0.,1.,len(ids))
         curl=P[2,ids].copy()
-        curl[:,1]+=.016*np.sin(math.pi*t)
-        curl[:,0]-=.009*t*cs[ids]
-        curl[:,2]-=.009*t*sn[ids]
+        curl[:,1]+=.028*np.sin(math.pi*t)+.004*np.sin(5*math.pi*t)
+        curl[:,0]-=.016*t*cs[ids]
+        curl[:,2]-=.016*t*sn[ids]
         heel=P[2,ids].copy()
-        heel[:,1]-=.043
+        heel[:,1]-=.036
         heel[:,0]-=.007*cs[ids]
         heel[:,2]-=.007*sn[ids]
-        m.grid(WHITE,[heel,curl],UV[:2,:len(ids)],col=col*1.26)
-    flap=P[1,:4].copy()
-    flap[:,1]+=[-.001,.007,.014,.023]
-    flap[:,[0,2]]+=np.array([0,.001,.004,.009])[:,None]*np.stack([cs[:4],sn[:4]],1)
-    base=P[1,:4].copy()
-    base[:,1]-=.058
-    m.grid(WHITE,[base,flap],UV[:2,:4],col=col,back=True)
-    m.grid(WHITE,[base,flap],UV[:2,:4],col=.44*col)
+        m.grid(WHITE,[heel,curl],UV[:2,:len(ids)],col=col*1.61,smooth=True)
+    # A torn corner of the outer sheet hangs over the cut face. One
+    # edge stays under the strap, the other curls up from the roll.
+    knots=7 if sides>16 else 4
+    ids=np.arange(knots)
+    t=np.linspace(0.,1.,knots)
+    reach=.029+.019*math.sin(7*phase)
+    flap=P[1,ids].copy()
+    torn=np.sin(math.pi*t)**.65
+    flap[:,1]+=reach*torn+.006*np.sin(t*16)
+    flap[:,[0,2]]+=np.outer(torn,[.009,.012])*np.stack([cs[ids],sn[ids]],1)
+    base=P[1,ids].copy()
+    base[:,1]-=.072
+    bow=(base+flap)*.5
+    bow[:,[0,2]]+=.003*torn[:,None]*np.stack([cs[ids],sn[ids]],1)
+    paper=np.stack([base,bow,flap]) if sides>16 else np.stack([base,flap])
+    for back,k in ((True,1.45),(False,.81)):
+        m.grid(WHITE,paper,UV[:len(paper),:knots],col=k*col,back=back,smooth=True)
     if g.random()<.63:
         # Visible portion of a flat binding strip on the upper shoulder.
         t=np.linspace(-.35,math.pi+.35,10)
         belt=np.stack([x+(r+.002)*np.cos(t),out-.063+.009*np.sin(t),z+(r+.002)*np.sin(t)],1)
         m.grid(WHITE,[belt,belt+[0,.016,0]],UV[:2,:10],col=(.34,.143,.055),back=True)
+        if sides>16 and phase>4.93:
+            # The folded witness tab is held beneath the binding.
+            t=np.linspace(0.,1.,9)
+            path=belt[3]+np.stack([.026*np.sin(2*t),.121*t,
+                                   .012*np.sin(4*t)-.052*t**3],1)
+            tab=np.stack([path-.009*np.array([1.,0.,0.]),path+.009*np.array([1.,0.,0.])])
+            tab[0,-1,2]+=.012
+            for back in (True,False):
+                m.grid(WHITE,tab,UV[:2,:9],col=np.array([.84,.54,.29]),back=back)
+
 
 
 def _tablet(m,g,x,z,w,depth):
@@ -458,8 +481,42 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
         z = .19+.45*i
         if broken and i in (1,2):
             continue
-        slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
-             .96,True,bays.band("knots" if i in (0,rows) else "mould"))
+        if detailed and i<2:
+            # A smooth seat for books, with scallops worn out of the
+            # projecting lip. The centre of each usable board stays flat.
+            thick=.19 if not i else .072
+            u=np.linspace(.117-b,b-.117,13 if width>1.7 else 8)
+            side=bays.rng(f"rub {i} {seed}")
+            bite=.001+.014*side.random(len(u))**4
+            bite[[0,-1]]=.003
+            prof=np.stack([np.stack([u,depth-dist+0*u,z-drop+0*u],1)
+                           for dist,drop in ((.01,.0),(.0,bite),(.0,thick-.009),(.009,thick))])
+            prof[1,:,1]-=.48*bite
+            prof[0,:,1]-=.59*bite
+            y0,y1=bays.band("knots" if i in (0,rows) else "mould")
+            v=np.array([y1,y1-.009,y0+.009,y0])
+            rub=side.uniform(.67,.99,len(u))-.31*bite/.015
+            for j in range(3):
+                for k in range(len(u)-1):
+                    q=prof[[j,j+1,j+1,j],[k,k,k+1,k+1]]
+                    uv=np.stack([q[:,0]/4.,v[[j,j+1,j+1,j]]],1)
+                    m.quad(TRIM,*q[::-1],uv[::-1],col=rub[[k+1,k+1,k,k]])
+            for k in range(len(u)-1):
+                a,c=prof[0,k:k+2]
+                m.quad(WHITE,[u[k],.01,z],[u[k+1],.01,z],c,a,col=.83)
+                a,c=prof[-1,k:k+2]
+                m.quad(WHITE,a,c,[u[k+1],.01,z-thick],[u[k],.01,z-thick],col=.57)
+            for k in (0,-1):
+                x=u[k]
+                eye=[2*x,0,z]
+                for j in range(3):
+                    a,c=prof[j:j+2,k]
+                    bays.toward(m,WHITE,[a,c,[x,.01,c[2]],[x,.01,a[2]]],eye,.72)
+            m.quad(WHITE,[u[0],.01,z-thick],[u[-1],.01,z-thick],
+                   [u[-1],.01,z],[u[0],.01,z],col=.53)
+        else:
+            slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
+                 .96,True,bays.band("knots" if i in (0,rows) else "mould"))
         if i!=rows and i!=clear and not (broken and i==0):
             _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 28,detailed)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))

@@ -99,6 +99,7 @@ def outside():
         P.put("AyLibraryVaultRib",L.vault_rib,0,0,G,a)
         if i in (0,4):
             P.put(f"AyTornArch{i}",lambda i=i:L.torn_arch(-1 if i==0 else 1),0,0,G,a)
+            P.put(f"AyKeyHaunch{i}",lambda i=i:L.haunch(-1 if i==0 else 1),x,y,bottom+3.15,yaw)
             P.put(f"AyIndexKey{i}",lambda i=i:L.pendant(-1 if i==0 else 1),x,y,bottom+3.15,yaw)
             P.put(f"AyTornLip{i}",lambda i=i:L.fractured_lip(-1 if i==0 else 1),0,0,G,a)
         if i in (0,1,4):

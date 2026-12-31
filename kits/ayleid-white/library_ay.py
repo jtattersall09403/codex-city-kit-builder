@@ -963,6 +963,40 @@ def split_pier(hand, seed=29):
     return m
 
 
+def _root_path(hand,i):
+    step=math.pi/20
+    # Run the wood over the exposed lip and root the back in the web.
+    a=.42+1.16*i
+    row=HEM[i if hand==1 else -1-i]
+    end=6.65+7.743*math.sin(row*step)
+    t=np.linspace(0.,1.,49)
+    u=a+((.31+.077*i)*np.sin((6+2*i)*t+i+hand)+.113*np.sin(23*t+hand+i))*np.minimum(1.,5*t)
+    u=np.maximum(.045,u)
+    z=end-(end+.19)*t
+    radii=((.103,.055,.082)[i]+.049*np.sin(t*5+.53+i)**2)*(1-t**3)+.013
+    return a,row,t,u,z,radii
+
+
+def _root_stain(m,index):
+    """Stain the relief under the three actual leaders. Drainage follows gravity."""
+    hand=1 if index<10 else -1
+    step=math.pi/20
+    paths=[_root_path(hand,i)[3:] for i in range(3)]
+    def weather(p,n):
+        x,y,z=p.T
+        course=index+np.arctan2(y,x)/step
+        if hand<0:
+            course=20.-course
+        wet=np.zeros(len(x))
+        for u,level,r in paths:
+            offset=course-np.interp(z,level[::-1],u[::-1])
+            band=.14+np.interp(z,level[::-1],r[::-1])
+            wet=np.maximum(wet,np.exp(-(offset/band)**2))
+        salts=.12*np.sin(27*z+16*y)+.21*np.sin(43*y-5*x+z)
+        return 1.-(wet*(.69+salts))[:,None]*[.89,.72,.93]
+    m.shade(weather)
+
+
 def shell_roots(hand, seed=71, *, index=0):
     """Forks follow joints and swell as they pass over the projecting stone bands."""
     import roots_ay as roots
@@ -982,15 +1016,7 @@ def shell_roots(hand, seed=71, *, index=0):
         d[0]*=hand
         return d*(rad+.094+.119*rise+.082*seam+.62*r)+[0,0,z]
     i=index
-    # Run the wood over the exposed lip and root the back in the web.
-    a=.42+1.16*i
-    row=HEM[i if hand==1 else -1-i]
-    end=6.65+7.743*math.sin(row*step)
-    t=np.linspace(0.,1.,49)
-    u=a+((.31+.077*i)*np.sin((6+2*i)*t+i+hand)+.113*np.sin(23*t+hand+i))*np.minimum(1.,5*t)
-    u=np.maximum(.045,u)
-    z=end-(end+.19)*t
-    radii=((.103,.055,.082)[i]+.049*np.sin(t*5+.53+i)**2)*(1-t**3)+.013
+    a,row,t,u,z,radii=_root_path(hand,i)
     trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
     d=roots.direction(a*step)
     d[0]*=hand
@@ -1025,6 +1051,16 @@ def shell_roots(hand, seed=71, *, index=0):
         out=unit(trunk[k]*[1,1,0])
         for q in (1,4,6):
             roots._ivy(m,g,branch[q]+.039*out,out,g.uniform(.23,.47),g.uniform(.26,.94))
+        if j in (1,3,5):
+            # Fine lateral roots seek another crack below this fork.
+            for direction in (-1,1):
+                w=np.linspace(0.,1.,9)
+                uu=np.maximum(.028,v[8]+direction*(.28*w+.051*np.sin(7*w)))
+                zz=heights[8]-.84*w+.087*np.sin(w*7+direction)
+                rr=.022*(1.-.91*w)
+                finger=np.stack([point(x,h,r) for x,h,r in zip(uu,zz,rr)])
+                finger[0]=branch[8]
+                roots._root(cover,finger,rr,5,a+j+direction,.87)
     return m
 
 
@@ -1165,22 +1201,32 @@ def carved_web(index, height=6.65):
             skin=math.cos(.5*step)**2/(math.cos((u-.5)*step)*math.cos((v-.5)*step))
             return roots.direction(a)*(8.7*skin+depth)*math.cos(phi)+[0,0,height+(7.743*skin+depth)*math.sin(phi)]
         outward=unit(point(.5,.5,.1)-point(.5,.5,0.))
-        origin=point(.5,.085,.014)
+        # The stone carvers paired open and closed buds. Interrupt the
+        # spray at old fractures, leaving one or two shorter stubs.
+        pattern=(index*3+j)%5
+        skew=.043*math.sin(index+j*4)
+        origin=point(.5+skew,.085,.014)
         for sign in (-1,1):
             for slot in range(2):
-                v=.41+.31*slot
-                tip=point(.5+sign*(.31-.12*slot),v,.053)
+                clipped=pattern==0 and sign<0 and slot==1
+                v=(.29 if clipped else .41+.31*slot)+.043*math.sin(sign*index+j)
+                tip=point(.5+sign*(.31-.12*slot)+skew,v,.053)
                 bloom.folio(m,origin,tip,outward,.122,.13,.065,FLOOD,g.uniform(.77,.91),6)
             # A second cut sits within the first pointed frame.
-            t=np.linspace(0.,1.,10)
+            t=np.linspace(0.,.65 if pattern==2 and sign>0 else 1.,10)
             arc=np.stack([point(.5+sign*.354*math.sin(math.pi*q**.89),.08+.79*q,.034) for q in t])
             bloom.bead(m,arc,.032,FLOOD,outward,.74,n=5)
-        bloom.folio(m,origin,point(.5,.867,.038),outward,.105,.183,.056,n=7)
+        if pattern in (1,4):
+            for sign in (-1,1):
+                bloom.folio(m,origin,point(.5+sign*.071,.798,.039),outward,.083,.164,.042,n=7)
+        else:
+            bloom.folio(m,origin,point(.5,.867,.038),outward,.105,.183,.056,n=7)
         if j==last-1:
             for k in range(4):
                 u=g.uniform(.15,.85)
                 position=point(u,.93,.026)
                 roots._ivy(m,g,position,unit(position*[1,1,0]),g.uniform(.22,.38),g.uniform(.38,.92))
+    _root_stain(m,index)
     return m
 
 
@@ -1357,4 +1403,56 @@ def pendant(hand):
     roots._root(bays.m_cover(m),p,.032*(1-.94*t),6,hand,.67)
     for k in (1,5,8,14):
         roots._ivy(m,g,p[k],np.array([0.,1.,0.]),g.uniform(.14,.28),g.uniform(.21,.62))
+    return m
+
+
+def haunch(hand):
+    """The sloping cheek of the outermost press, fitted to the torn rib."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"haunch {hand}")
+    def bands(t):
+        # The surviving roll and the bare edge of the dome diverge.
+        u=.29+.65*t
+        foot=np.array([hand*1.55*math.cos(math.pi*u*.5),.43+.85*u*u,2.35+1.86*u**.78])
+        q=.427+.279*t
+        angle=.268-.152*q
+        phi=.19+1.34*q
+        radial=7.99*math.cos(phi)
+        head=np.array([hand*radial*math.sin(angle),5.86-radial*math.cos(angle),
+                       7.06*math.sin(phi)-1.5])
+        return foot,head
+    side=np.array([float(hand),0.,0.])
+    for j in range(7):
+        lo,hi=(j+.013)/7,(j+.987)/7
+        p,q=bands(lo)
+        a,b=bands(hi)
+        w=g.uniform(.133,.22)
+        rim=np.stack([p,a,b,q])
+        top=rim+w*side
+        top[2:]+=side*g.uniform(-.08,.04,(2,1))
+        back=rim-.13*side
+        bays.toward(m,FLOOD,back,back.mean(0)-side,.51)
+        if j in (0,4,5):
+            jag(m,FLOOD,top,side,g,.095,.67)
+        else:
+            bays.toward(m,FLOOD,top,top.mean(0)+side,g.uniform(.72,.94))
+        for i in range(4):
+            k=(i+1)%4
+            eye=rim[i]+rim[k]-rim.mean(0)
+            bays.toward(m,FLOOD,[top[i],top[k],back[k],back[i]],eye,.44)
+        if j%2:
+            bloom.folio(m,top[0],top[2],side,.079,.071,.02,n=7)
+    a,b=np.stack([bands(t) for t in np.linspace(0.,1.,18)]).transpose(1,0,2)
+    for r in (.18,.87):
+        line=a*(1.-r)+b*r+.155*side
+        bloom.bead(m,line,.052,WHITE,side,.77,n=7)
+    at=a[10]*.44+b[10]*.56
+    path=roots._curve([at,at+.24*side,at+.26*side+[0.,-.32,-.21],
+                       a[9]+.16*side,a[7]+.17*side,a[4]+.15*side,a[1]],27)
+    roots._root(bays.m_cover(m),path,np.linspace(.053,.005,27),6,hand,1.06)
+    for k in (4,8,14):
+        roots._ivy(m,g,path[k],side,g.uniform(.13,.33),g.uniform(.31,.81))
     return m

@@ -627,3 +627,11 @@ Held the 18 outdoor and 17 indoor views against both studies. The library now sc
 ### 21:03 UTC · both libraries in the shared build
 
 18,248 installed walk points, emitters, plantings and costs passed. All 1,011 models, 94 far versions and 62 maps match the references. The largest exterior view stayed at 408,239 triangles. Only the six visual rows remain on the handover report. The separate lamp warning is expected on refresh.
+
+### 21:11 UTC · verified build and the fitted haunch
+
+Notified the lead of 30ab237e6 and 317d1cdae after downloading and checking all 1,167 files. The 24 Explorer files include all 60 cameras. The sole packer complaint is the lamp in Gemin. Both library door directions passed. The knife notice means there is no duplicate loose stand-in. The installed room has the one made mesh with its matching item reference.
+
+The new fitted cheek closes the last section above the key. A first short cheek left a gap in the sky view. The longer version follows the actual roll and rib even where they diverge. The stains share the paths of the three forked roots on each end. Reduced the number of binding tags after a trial made the scrolls look barred. Vary the leaf on the leather, lift thin curls from the rolls, scallop the two lower boards and leave the upper surfaces intact. The extra edges on all the higher boards cost triangles with little visible improvement. 91 existing tests and two new tests passed. At the conservative rate, about 6.9 of the 17 points would have gone since 19:08.
+
+Both local routes and all 24 goods groups passed again with the reduced shelf detail.

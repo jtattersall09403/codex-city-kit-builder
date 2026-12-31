@@ -86,7 +86,9 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         ring = np.concatenate([ring,ring[:,:1]],axis=1)
         v = np.linspace(*bays.band("mould"),ring.shape[1])
         uv = np.stack(np.broadcast_arrays(t[span,None]/4,v),2)
-        m.grid(TRIM,ring,uv,.97,smooth=False,back=True)
+        salt=np.exp(-((np.arange(len(ring))[:,None]-len(ring)//3)/.84)**2)
+        tint=.89-.41*salt+.079*np.sin(ring[...,0]*34+ring[...,2]*27)
+        m.grid(TRIM,ring,uv,tint,smooth=False,back=True)
         for i,k in ((0,start),(-1,stop-1)):
             jag(m,WHITE,ring[i,:-1],np.cross(up[k],front[k])*(1 if i else -1),g,.049,.72)
     # A fan of leaves at the junction with a hoop. On some fragments
@@ -97,7 +99,7 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         for j in (-2,-1,0,1,2):
             k = i+j
             tip = centre[k]+front[k]*.286+(.31-.142*abs(j))*depth*up[k]
-            bloom.folio(m,base,tip,front[i],depth*.083,.097,.049,n=6,shallow=True)
+            bloom.folio(m,base,tip,front[i],depth*.083,.116,.067,n=7)
     for i in range(2,count-3,2):
         if seed%2==0 and abs(i+1-count//2)<3:
             continue
@@ -105,7 +107,7 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         root = centre[i]+out*.268
         for sign in (-1,1):
             tip = centre[i+2]+front[i+2]*.285+sign*depth*.307*up[i+2]
-            bloom.folio(m,root,tip,out,depth*.088,.056,.011,n=5,shallow=True)
+            bloom.folio(m,root,tip,out,depth*.088,.089,.044,n=6)
     cover = bays.m_cover(m)
     for i in (1+seed%2,count//2-1,count-5):
         # Spread each patch across one face. Crossing the narrow bevel
@@ -329,7 +331,7 @@ def _abutment(grid,y,sign):
         for i in range(15):
             u,v = x+g.uniform(-.29,.15),y+g.uniform(-.49,-.31)
             z = L.height_at(grid,u,v)
-            bays.block(m,(u,v,z-.025),g,g.uniform(.075,.21),col=g.uniform(.52,.85))
+            L.shingle(m,grid,g,u,v,g.uniform(.075,.21),FLOOD,g.uniform(.46,.77))
         return m
     # Slabs stacked under the projecting downhill corner.
     for i in range(38):
@@ -343,7 +345,7 @@ def _abutment(grid,y,sign):
         z = L.height_at(grid,u,v)
         at = np.array([u,v,z])
         if i>=12:
-            bays.block(m,at-[0.,0.,size*.14],g,size*.78,col=g.uniform(.68,.9))
+            L.shingle(m,grid,g,u,v,size,FLOOD,g.uniform(.47,.86))
             continue
         normal = unit([g.uniform(-.6,.6),g.uniform(-.9,.14),1.])
         along = unit(np.cross(normal,front))

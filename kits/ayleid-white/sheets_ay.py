@@ -382,14 +382,24 @@ def bindings(n=2048):
     loss=field.ease(.68*fold+.43*grain+.36*score+.24*damp,1.15,2.21)
     leather*=np.clip(1.-.17*grain+.09*score,.43,1.32)[...,None]
     leather=field.mix(leather,[.31,.138,.052],loss*.65)
-    foil=np.clip(ink*(.97+.11*fold-.23*score-.53*loss),0.,1.)
+    # A blind-tooled frame survives where the surface gold flakes away.
+    # The cracks wander across tooling and ground alike, widening near
+    # the hinge. Concentrate dry rub on the shoulders and the spine ends.
+    craze=line(fold+.22*grain,.109)*field.ease(score+.58*damp,-.22,1.01)
+    rub=field.ease(.65*fold+.39*damp+.25*grain+.17*score+1.6*line(rim-.045,.072),.65,1.98)
+    leather=field.mix(leather,[.43,.219,.079],rub*.72)
+    leather*=1.-.61*craze[...,None]
+    ink+=.51*line(abs(x0)-.374,.004)*line(np.sin(20*np.pi*v),.81)
+    foil=np.clip(ink*(1.08+.11*fold-.12*score-.83*loss-.62*rub-.71*craze),0.,1.)
     c=field.mix(leather,gilt,foil)
-    h=.00036*fold+.00019*grain+.0019*ink-.001*line(rim,.049)
+    h=.00036*fold+.00019*grain+.0016*ink-.001*line(rim,.049)-.00083*craze-.00094*rub
     # Close, irregular parallel leaves, dark at the glued corners and offsets.
     stripes=np.sin(2*np.pi*(u*(34+row*3)+.106*fold+.24*np.sin(6*v)))
     hair=np.sin(2*np.pi*(u*(88+row*7)+.053*grain+.14*np.sin(4*v)))
-    threads=.21*stripes+.13*hair-.19*line(stripes+.83,.15)
-    paper=(.83+threads-.08*damp+.048*grain-.16*line(rim,.11))[...,None]*[.61,.433,.236]
+    torn=line(np.sin(np.pi*(u*26+.067*fold+.035*score+.584*v)),.23)
+    foxing=field.ease(fold+.67*grain+.41*score,1.42,2.43)
+    threads=.15*stripes+.088*hair-.14*line(stripes+.83,.15)-.131*torn-.34*foxing
+    paper=(.88+threads-.093*damp+.053*grain-.23*line(rim,.11))[...,None]*[.61,.433,.236]
     pages=(panel==1)&(abs(x0)<.404)
     c=np.where(pages[...,None],paper,c)
     h=np.where(pages,-.003+.0017*threads,h-.00049*loss)

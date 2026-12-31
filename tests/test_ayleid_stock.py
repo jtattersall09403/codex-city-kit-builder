@@ -944,3 +944,14 @@ def test_library_key_reaches_torn_rib_and_intact_shell(kit,hand):
                            (8.39*np.cos(.91),-hand*.328,6.65+7.431*np.sin(.91))):
         point=[radius*np.sin(angle),5.86-radius*np.cos(angle),z-8.15]
         assert np.linalg.norm(p-point,axis=1).min()<.29
+
+
+@pytest.mark.parametrize("hand",[-1,1])
+def test_arch_cheek_and_root_contact_keep_a_finite_surface(kit,hand):
+    import library_ay as library
+    for part in (library.haunch(hand),library.shell_roots(hand,index=2),
+                 library.carved_web(1 if hand==1 else 18)):
+        assert 0 < part.count <= 5600
+        for p,uv,c,n in part.merged().values():
+            assert all(np.isfinite(a).all() for a in (p,uv,c,n))
+            assert np.min(c) >= 0.
