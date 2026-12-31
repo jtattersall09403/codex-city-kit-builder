@@ -474,10 +474,10 @@
   "obnd": [
    3,
    -21,
-   9,
+   8,
+   71,
    68,
-   66,
-   62
+   60
   ]
  },
  "ARGAyCalyx01": {
@@ -485,12 +485,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCalyx01.nif",
   "obnd": [
-   -65,
+   -67,
    4,
    7,
    22,
-   68,
-   63
+   71,
+   58
   ]
  },
  "ARGAyCalyx02": {
@@ -498,12 +498,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCalyx02.nif",
   "obnd": [
-   -68,
-   -65,
-   5,
+   -71,
+   -67,
+   7,
    -5,
    23,
-   63
+   61
   ]
  },
  "ARGAyCalyx03": {
@@ -512,11 +512,11 @@
   "model": "Argonia\\Ayleid\\ARGAyCalyx03.nif",
   "obnd": [
    -22,
-   -68,
+   -72,
    5,
-   66,
+   68,
    -3,
-   62
+   61
   ]
  },
  "ARGAyCalyx10": {
@@ -527,9 +527,9 @@
    -14,
    -4,
    7,
-   62,
+   63,
    64,
-   96
+   99
   ]
  },
  "ARGAyCalyx11": {
@@ -539,10 +539,10 @@
   "obnd": [
    -63,
    -12,
-   7,
+   6,
    6,
    63,
-   93
+   96
   ]
  },
  "ARGAyCalyx12": {
@@ -551,7 +551,7 @@
   "model": "Argonia\\Ayleid\\ARGAyCalyx12.nif",
   "obnd": [
    -63,
-   -63,
+   -64,
    6,
    13,
    7,
@@ -565,10 +565,10 @@
   "obnd": [
    -5,
    -63,
-   9,
+   10,
    63,
    14,
-   96
+   97
   ]
  },
  "ARGAyCanopy0": {
@@ -1985,7 +1985,7 @@
    150,
    218,
    50,
-   378
+   379
   ]
  },
  "ARGAyHornRBedWash": {
@@ -1993,10 +1993,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHornRBedWash.nif",
   "obnd": [
-   149,
+   156,
    -51,
    133,
-   235,
+   236,
    52,
    381
   ]
@@ -2150,11 +2150,11 @@
   "model": "Argonia\\Ayleid\\ARGAyHornRRimMoss.nif",
   "obnd": [
    18,
-   -42,
-   508,
-   168,
-   37,
-   662
+   -35,
+   503,
+   173,
+   44,
+   667
   ]
  },
  "ARGAyHornRRimWash": {
@@ -2163,11 +2163,11 @@
   "model": "Argonia\\Ayleid\\ARGAyHornRRimWash.nif",
   "obnd": [
    19,
-   -42,
-   492,
-   177,
-   35,
-   663
+   -34,
+   499,
+   181,
+   42,
+   662
   ]
  },
  "ARGAyHouseLamp": {
@@ -4310,7 +4310,7 @@
    -10,
    -14,
    -38,
-   19,
+   25,
    35,
    151
   ]
@@ -4333,10 +4333,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyWard3.nif",
   "obnd": [
-   -18,
+   -19,
    -18,
    -38,
-   10,
+   13,
    57,
    170
   ]
@@ -4346,10 +4346,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyWard4.nif",
   "obnd": [
-   -9,
+   -13,
    -17,
    -38,
-   15,
+   19,
    37,
    116
   ]

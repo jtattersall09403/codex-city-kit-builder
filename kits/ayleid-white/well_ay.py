@@ -210,10 +210,12 @@ def _seam_moss(m, g, patch, out):
     m.grid(WASH,patch+.0015*np.asarray(out),uv,1.86)
 
 
-def _rift(m,face,normal,steps,depth):
-    """A tapering dark break follows adjacent grid points on the actual fracture."""
-    trace = np.array([face[row,col] for row,col in steps])
-    bloom.bead(m,trace,depth,DARK,normal,.14,np.linspace(1.,.12,len(trace)),4)
+def _rift(face,tone,normal,steps,depth):
+    """Cut a tapering channel in the actual grid, darkening its sheltered side."""
+    for i,(row,col) in enumerate(steps):
+        k = (1.-.85*i/len(steps))*(.68+.32*math.sin(i*7.41)**2)
+        face[row,col] -= np.asarray(normal)*depth*k
+        tone[row,col] *= 1.-.57*k
 
 
 def _split_cap(m,g,h,seed):
@@ -246,14 +248,11 @@ def _split_cap(m,g,h,seed):
         side = 0 if s<0 else -1
         crack = [(11,1),(10,2),(10,3),(9,4),(8,4),(7,5),(6,6),(5,6),(4,7)]
         fork = [(9,4),(10,5),(10,6),(11,7),(12,7),(13,8)]
-        for row,col in set(crack+fork):
-            p[row,side,col,1]-=s*(.009+.001*row)
-            wear[row,side,col]=1.
-        _rift(m,p[:,side],(0,s,0),crack,.008)
-        _rift(m,p[:,side],(0,s,0),fork,.005)
         moss=np.clip(.96-3.9*u+.24*np.sin(12*z+6*y)+.35*wear+.58*(1-z)**5,0,1)
         shade=(.56+.44*z+.36*flute/.055-.34*wear-.19*(1-u)**12)
         tone=shade[...,None]*[1.16,1.06,.87]*(1-moss[...,None]*[.63,.51,.83])
+        _rift(p[:,side],tone[:,side],(0,s,0),crack,.042)
+        _rift(p[:,side],tone[:,side],(0,s,0),fork,.025)
         for axis,index,back,uv in [(1,-1,True,[0,2]),(1,0,False,[0,2]),
                                   (2,-1,False,[1,2]),(2,0,True,[1,2]),
                                   (0,-1,False,[0,1])]:
@@ -468,21 +467,21 @@ def scale_fragment(seed=0):
     back[:,:,1]=depth-.212+.04*u*u+.067*cut-.056*np.exp(-((abs(u)-.63)/.106)**2)
     stain=np.clip(.81-1.9*t+.73*cut+.32*np.cos(14*u+4*t)+g.uniform(-.26,.23,x.shape),0,1)
     tone=(g.uniform(.81,1.09,x.shape)-.53*cut)[...,None]*(1-stain[...,None]*[.76,.63,.89])
-    for p,s in ((face,True),(back,False)):
-        m.grid(WHITE,p,p[...,[0,2]]/4,tone,back=s)
-        _seam_moss(m,g,p[8:,13:21],(0,1 if s else -1,0))
-        _seam_moss(m,g,p[:7,24:],(0,1 if s else -1,0))
-        bloom.bead(m,p[np.arange(6,16),split[6:]],.006,DARK,(0,1,0),.27,np.linspace(.13,1.32,10),4)
     for panel,sign in ((face,1),(back,-1)):
-        _rift(m,panel,(0,sign,0),[(11,17),(10,18),(9,19),(9,20),(8,21),(8,22),
-                                  (7,23),(6,24),(5,25),(4,25),(3,26)],.008)
-        _rift(m,panel,(0,sign,0),[(8,22),(9,23),(10,24),(10,25),(11,26),(12,26),
-                                  (13,27),(14,28),(15,28)],.006)
-        _rift(m,panel,(0,sign,0),[(8,14),(8,13),(7,12),(6,11),(6,10),(5,9),(5,8)],.004)
+        _rift(panel,tone,(0,sign,0),[(11,17),(10,18),(9,19),(9,20),(8,21),(8,22),
+                                  (7,23),(6,24),(5,25),(4,25),(3,26)],.045)
+        _rift(panel,tone,(0,sign,0),[(8,22),(9,23),(10,24),(10,25),(11,26),(12,26),
+                                  (13,27),(14,28),(15,28)],.033)
+        _rift(panel,tone,(0,sign,0),[(8,14),(8,13),(7,12),(6,11),(6,10),(5,9),(5,8)],.025)
         # Surviving arrises at each side of the carving, broken at the tip.
         for col in (5,26):
             bloom.bead(m,panel[2:14,col],.014,TRIM,(0,sign,0),.71,
                        np.array([.6,.9,1,.91,.62,.34,.81,1,1,.77,.3,.09]),5)
+    for p,s in ((face,True),(back,False)):
+        m.grid(WHITE,p,p[...,[0,2]]/4,tone,back=s)
+        _seam_moss(m,g,p[8:,13:21],(0,1 if s else -1,0))
+        _seam_moss(m,g,p[:7,24:],(0,1 if s else -1,0))
+        bloom.bead(m,p[np.arange(6,16),split[6:]],.002,WHITE,(0,1,0),.43,np.linspace(.13,1.32,10),4)
     crown=np.linspace(face[-1],back[-1],7)
     crown[1:-1,:,2]+=g.uniform(-.036,.016,(5,len(u)))
     m.grid(WHITE,crown,(crown[...,:2]+.46*crown[...,2:])/4,tone[-1:,:,:].repeat(7,0),False,back=True)
@@ -502,6 +501,43 @@ def scale_fragment(seed=0):
         r=g.uniform(.004,.027)
         _chips(m,g,np.array([x,y,0]),(r,r*.78,r*.61),g.uniform(.36,1.),n=4)
     m.solid((0.,.017,.21),(.86,.37,.42))
+    return m
+
+
+def drip_edge(seed,span,drop):
+    """A thin root mat joins the coping and trails in unequal tassels."""
+    m=bloom.hanging(seed,span,drop)
+    g=bays.rng('well-lace-'+str(seed))
+    for i in range(7):
+        x=g.uniform(-span*.44,span*.44)
+        pos=np.array([x,.148,-.032])
+        v=np.array([0.,1.,0.])
+        reach=g.uniform(.19,1.61)
+        roots._ivy(m,g,pos,v,.15,reach)
+        t=np.linspace(0.,1.,11)
+        path=np.stack([x+.049*np.sin(6*t+i),.076+.193*np.sin(2.27*t),.014-t*reach],1)
+        bays.root(m,path,.008,.74,4)
+    return m
+
+
+def foothold(seed):
+    """Roots follow the column foot before turning into the nearest bed joint."""
+    m=bloom.tendril(6.,seed)
+    g=bays.rng('foot-lock-'+str(seed))
+    for i in range(5):
+        a=g.uniform(.39,2.79)
+        f=roots.direction(a)
+        side=roots.direction(a+math.pi/2)
+        t=np.linspace(0,1,12)[:,None]
+        path=(f*(.27+g.uniform(.63,1.07)*t)+side*.104*np.sin(t*10+i)
+              +np.array([0.,0.,1.])*(.83*(1-t)**5+.018-.04*t**8))
+        bays.root(m,path,g.uniform(.016,.034),.65,5)
+        for j in range(3,10):
+            c=path[j]
+            v=side*g.uniform(.037,.18)
+            roots.lock(bays.m_cover(m),c-v,c+v,f*.17,'moss',N=(0,0,1))
+            if j<6:
+                roots._ivy(m,g,c,f,.115,max(.041,c[2]-.016))
     return m
 
 
@@ -553,14 +589,14 @@ def calyx(tier, quarter, seed=4):
         t=np.linspace(0,1,17)[:,None]
         # Pointed throughout the upper third. The outer tablet curls
         # inwards and meets the stem behind the rear set of leaves.
-        scale=(1.19 if tier else .692)*g.uniform(.92,1.04)
+        scale=(1.23 if tier else .661)*g.uniform(.92,1.04)
         w=.366*(.74+.31*np.sin(t*math.pi)-.736*t**2.43)
         u=np.array([0,.047,.098,.176,.34,.55,.71,.79,.84,.89,.95,.989,1.])
         u=np.r_[-u[:0:-1],u]
         depth=np.array([.036,.033,.014,.003,-.014,-.023,-.019,-.007,.018,.039,.044,.022,-.11])
         depth=np.r_[depth[:0:-1],depth]
         z=.176+t*scale
-        mid=.878+.055*np.sin(math.pi*t)-.093*tier-.031*t-.073*t**13
+        mid=.878+.055*np.sin(math.pi*t)-.12*tier-.019*t-.062*t**13+.061*(1-tier)*t**4
         edge=.012*g.normal(size=(len(t),len(u)))
         damage=np.clip((abs(u)-.78)*5,0.,1.)*(g.random(edge.shape)**7)
         # A recessed vein with a raised, chipped rim. Creep inward for a
@@ -568,7 +604,7 @@ def calyx(tier, quarter, seed=4):
         lip=np.exp(-((abs(u)-.93)/.078)**2)
         bite=g.uniform(.29,.86)
         loss=np.exp(-((t-bite)/.093)**2-((u-g.choice([-1.,1.])*.92)/.22)**2)
-        r=mid+(depth*1.31+.018*lip)*np.minimum(1.,w/.145)+.36*edge-.044*damage-.066*loss
+        r=mid+(depth*1.63+.029*lip)*np.minimum(1.,w/.145)+.36*edge-.044*damage-.066*loss
         r[:,[0,-1]]=.625
         r[-1]=np.linspace(.615,.707,r.shape[1])
         off=w*u+.037*t*np.sin(4*t+a)
@@ -582,7 +618,7 @@ def calyx(tier, quarter, seed=4):
         seam=np.exp(-((abs(u)-.69)/.119)**2)
         # Damp follows the hollow and pools behind each break.
         age=np.clip(age*.74+seam*(.46-.27*t)+.58*loss+.19*damage,0,1)
-        tone=(.84+4.56*depth-.47*damage-.32*t**13)[...,None]*[1.14,1.,.76]
+        tone=(.88+5.71*depth-.49*damage-.39*t**13-.17*tier*(1-t))[...,None]*[1.14,1.,.76]
         tone*=1-age[...,None]*[.82,.65,.9]
         # Split the rim in the actual stone, tapering to a hairline.
         if g.random()<.68:

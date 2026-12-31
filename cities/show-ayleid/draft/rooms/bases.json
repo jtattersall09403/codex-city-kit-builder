@@ -992,8 +992,8 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCourtTendril0.nif",
   "obnd": [
-   -41,
-   10,
+   -82,
+   5,
    -10,
    78,
    131,
@@ -1005,7 +1005,7 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCourtTendril1.nif",
   "obnd": [
-   -33,
+   -74,
    4,
    -21,
    103,
@@ -1031,7 +1031,7 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCourtTendril3.nif",
   "obnd": [
-   -35,
+   -69,
    2,
    -18,
    117,
@@ -2487,11 +2487,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf0.nif",
   "obnd": [
-   -81,
+   -62,
    -48,
-   -58,
-   81,
-   56,
+   -44,
+   65,
+   54,
    42
   ]
  },
@@ -2500,12 +2500,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf1.nif",
   "obnd": [
-   -70,
-   -49,
-   -79,
-   79,
-   49,
-   46
+   -57,
+   -50,
+   -86,
+   47,
+   51,
+   41
   ]
  },
  "ARGAyHighLeaf2": {
@@ -2513,10 +2513,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf2.nif",
   "obnd": [
-   -72,
+   -76,
    -49,
-   -91,
-   79,
+   -55,
+   75,
    50,
    42
   ]
@@ -2526,12 +2526,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf3.nif",
   "obnd": [
-   -86,
-   -51,
-   -88,
-   84,
-   53,
-   44
+   -67,
+   -46,
+   -108,
+   67,
+   51,
+   42
   ]
  },
  "ARGAyHomeDeck0": {
@@ -3891,10 +3891,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf0.nif",
   "obnd": [
-   -82,
+   -88,
    -48,
-   -128,
-   79,
+   -112,
+   73,
    51,
    42
   ]
@@ -3904,12 +3904,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf1.nif",
   "obnd": [
-   -45,
+   -52,
    -50,
-   -84,
-   42,
-   52,
-   38
+   -114,
+   35,
+   51,
+   33
   ]
  },
  "ARGAyRainLeaf2": {
@@ -3918,11 +3918,11 @@
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf2.nif",
   "obnd": [
    -66,
-   -49,
-   -62,
-   52,
-   50,
-   39
+   -43,
+   -113,
+   44,
+   51,
+   31
   ]
  },
  "ARGAyRainLeaf3": {
@@ -3930,12 +3930,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf3.nif",
   "obnd": [
-   -64,
+   -70,
    -46,
-   -140,
-   70,
-   45,
-   42
+   -121,
+   64,
+   56,
+   41
   ]
  },
  "ARGAyRainRoot0": {

@@ -46,6 +46,9 @@ def write():
         views.sort(key=lambda v: v["name"] in extra.get(name, ()))
         if name == "theatre":
             views.sort(key=lambda v: v["name"] != "from the top row")
+        if name == "sculptor":
+            # The wide browser crop cuts both tips off the nearer approach.
+            views.sort(key=lambda v: v["name"] != "from the marsh")
         a, b, z, yaw = start
         if z is None:
             z = max(.05, float(ground.ground(x+a, y+b)))

@@ -283,3 +283,9 @@ Lowered the two projecting imposts under the last treads. Kept the walking surfa
 The new court has dark stone between the silver edges, fewer hanging leaves on the lower ring, a deeper return, branching fractures and small chips near the surviving ribs. 51 tests passed. Both recorded walks, tops and goods passed. Checking the full build.
 
 At 00:41 UTC the new pier brought the count to 737 models. The six-scene build passed all 18,275 walk points and every reference matched. The seventh reading found the dark fractures too stark. Keep the opened ring and darker stone but reduce the drawn line, turn the cheek of the stone itself at each fissure and vary the hanging strands. The arch house, library and bath passed their ten browser views each.
+
+### 00:59 UTC · Released bindings and weathering
+
+The 00:43 intake pair passed a fresh download and the automatic refresh script separately. Each checked all 853 file hashes. All 60 views of the first review set have been inspected. The arch tips were clipped in the opening wide view, so the marsh approach now leads the set. The other nine remain.
+
+Unwound three plies from the hanging knots, cut the boss away from the timber and varied the moisture on the stone beds. New exterior reading 94 and 94.70. The loose strands are legible now. Emphasise the petal returns and eye rims next. Moved the fractures into the actual surface and brought small roots down the column bases. Test suite, furnishings, routes, emissions, costs, plants, 18,273 walk probes and reference checks passed. The revised interior is awaiting a reading.

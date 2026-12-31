@@ -259,7 +259,9 @@ def _watcher(m, neck, axis, s, seed):
         rake=(.14,-.19,.0,.21)[seed%4]
         return ring(w*ca*(1-pinch*abs(sa))+s*rake*h*sa,h*sa,d)
     def circle(r,d):
-        return ring(r*ca*(1.,.85,.67,.94)[seed%4],r*sa*(1.,1.18,1.47,.88)[seed%4],d)
+        wear = .004*np.cos(5*a+.57*seed)**3
+        return ring((r+wear)*ca*(1.,.85,.67,.94)[seed%4],
+                    (r+wear)*sa*(1.,1.18,1.47,.88)[seed%4],d+.32*wear)
 
     def cut(lo,hi,tone,metal=False):
         grid = np.stack([lo,hi])
@@ -273,9 +275,9 @@ def _watcher(m, neck, axis, s, seed):
            lid(.097,h-.006,.019),lid(.088,h-.025,.016),
            lid(.079,h-.044,.005),lid(.070,h-.063,.014),
            circle(.059+.008*teeth,.009),circle(.055,.019),
-           circle(.047,.016),circle(.041,.021),circle(.029,.025),
+           circle(.047,.016),circle(.041,.029),circle(.029,.04),
            circle(.021,.023),circle(.018,.012)]
-    for j,tone in enumerate([.29,1.5,1.18,.52,1.2,.76,1.4,.32,.91,1.37,.87,.26]):
+    for j,tone in enumerate([.2,1.7,1.29,.21,1.32,.69,1.6,.19,1.14,1.56,1.23,.12]):
         cut(rim[j],rim[j+1],tone,j in ((8,9,10),(2,3),(),(5,10))[seed%4])
     m.poly(W.mat,rim[-1][-2::-1],col=.11)
     for j in range(1,24):
@@ -354,7 +356,7 @@ def ward(h=2., carved=True, seed=0):
 
     # One continuous winding. The last turn crosses the ones below it.
     turns = (4,2,5,3,2)[seed%5]
-    straw = np.array([1.51,1.18,.81])*(1.,.47,.68,1.09,.57)[seed%5]
+    straw = np.array([1.51,1.18,.81])*(1.17,.84,.97,1.26,.72)[seed%5]
     winding = []
     corners = [(.069,.11),(-.07,.11),(-.109,.068),(-.11,-.068),
                (-.067,-.11),(.067,-.11),(.11,-.068),(.11,.069)]
@@ -369,10 +371,24 @@ def ward(h=2., carved=True, seed=0):
                neck+(-s*.036,s*.151,.009),end+(0.,s*.006,-.043),
                neck+(s*.119,s*.08,-.036),neck+(s*.113,-s*.066,.032),
                neck+(s*.121,s*.035,.055),end+(.021*s,0.,.021),end]
-        drop = g.uniform(.24,.55)
-        for f in (.1,.27,.51,.76,1.):
-            tie.append(end+(s*.023+.012*math.sin(7*f),s*.028+.016*math.cos(f*9),-drop*f))
-        craft.rope(m,tie,.014,F,col=straw*1.13)
+        # The free end leaves the knot sideways, then falls under its
+        # own weight. Unlay three tapered plies along the final handspan.
+        drop = g.uniform(.26,.58)
+        lead = g.uniform(-.09,.1)
+        def fall(f):
+            return end+(s*.058*(1-math.exp(-9*f))+lead*f*f,
+                        s*(.03*math.sin(4*f)+.048*f),-drop*f)
+        tie.extend(fall(f) for f in (.055,.15,.32,.5,.63))
+        craft.rope(m,tie,.016,F,col=straw*1.12)
+        for strand in range(3):
+            tail=[]
+            for f in np.linspace(0.,1.,8):
+                a=math.tau*(strand/3+.86*f)
+                r=.008+.028*f**4
+                tail.append(fall(.61+.39*f)+(r*math.cos(a),r*math.sin(a),-.019*strand*f))
+            craft.rope(m,tail,.008,F,sides=3,col=straw*(1.31-.19*strand),tail=False)
+            if strand==1:
+                tie.extend(tail)
         # A hitch and a shorter, unlaid end beside the long tail.
         hitch = [end+(s*x,s*y,z) for x,y,z in
                  [(-.022,-.032,-.05),(-.019,.012,-.024),(-.012,.014,.017),
@@ -381,10 +397,10 @@ def ward(h=2., carved=True, seed=0):
                   (-.018,.043,-.107),(-.029,.038,-.152)]]
         craft.rope(m,hitch,.011,F,sides=5,col=straw*1.22)
         for tail in (tie,hitch):
-            for i in range(6):
-                a = i*math.tau/6
-                length = g.uniform(.052,.136)
-                spray = [tail[-1]+(r*math.cos(a+f),r*math.sin(a+f),-f*length)
+            for i in range(5):
+                a = i*math.tau/5
+                length = g.uniform(.038,.159)
+                spray = [tail[-1]+(r*math.cos(a+2*f),r*math.sin(a+2*f),-f*length)
                          for r,f in [(.007,-.14),(.011,.21),(.024,.57),(g.uniform(.019,.05),1.)]]
                 craft.rope(m,spray,g.uniform(.002,.0048),F,sides=3,
                            col=straw*g.uniform(.8,1.42),tail=False)

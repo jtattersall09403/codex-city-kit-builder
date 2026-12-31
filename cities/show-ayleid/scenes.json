@@ -223,6 +223,20 @@
       "water": 0.0,
       "views": [
         {
+          "name": "from the marsh",
+          "eye": [
+            208.0,
+            21.0,
+            6.6
+          ],
+          "look": [
+            220.0,
+            6.0,
+            8.7
+          ],
+          "lens": 23
+        },
+        {
           "name": "over the stakes",
           "eye": [
             214.26,
@@ -277,20 +291,6 @@
             2.2
           ],
           "lens": 16
-        },
-        {
-          "name": "from the marsh",
-          "eye": [
-            208.0,
-            21.0,
-            6.6
-          ],
-          "look": [
-            220.0,
-            6.0,
-            8.7
-          ],
-          "lens": 23
         },
         {
           "name": "down the shaft",

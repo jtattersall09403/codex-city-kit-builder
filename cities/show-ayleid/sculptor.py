@@ -199,15 +199,15 @@ def inside():
     for i in range(10):
         a = i*math.tau/10
         k = i%4
-        h.put(f"AyRainLeaf{k}",lambda: bloom.hanging(k,(1.8,.76,1.07,1.42)[k],(2.56,1.26,.81,1.86)[k]),
+        h.put(f"AyRainLeaf{k}",lambda: well.drip_edge(k,(1.61,.57,.39,1.27)[k],(1.91,.94,.66,1.61)[k]),
               6+3.78*math.cos(a),15+3.78*math.sin(a),6.19,a+math.pi/2)
         if i not in (2,6,9):
             h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
                   6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
-        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,1.83,1.18),
+        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,(1.38,.91,1.71,1.34)[k],(.84,1.28,.72,1.44)[k]),
               6+3.89*math.cos(a),15+3.89*math.sin(a),7.63,a+math.pi/2)
     for i,(x,y) in enumerate([(x,y) for x in (.65,11.35) for y in (10.5,19.5)]):
-        h.put(f"AyCourtTendril{i}",lambda: bloom.tendril(6.,i),x,y,0,math.copysign(math.pi/2,x-6))
+        h.put(f"AyCourtTendril{i}",lambda: well.foothold(i),x,y,0,math.copysign(math.pi/2,x-6))
     for i,(key,x,y,z,t) in enumerate(h.refs):
         if key.startswith("AyFloor") and 0<=x<=12 and 9<=y<=21:
             k=i%4
@@ -380,6 +380,9 @@ CLOSE = dict(outside={
     "cut-in-stone": ((-2.15,13.93,5.58),(-3.96,11.32,5.31),30),
     "the-turn": ((-2.6,3.8,6.35),(3.8,1.55,2.47),22),
     "the-bonds": ((-3.11,17.91,6.01),(-5.,15.52,6.19),40),
+    "untwisted-end": ((-4.63,17.42,6.12),(-5.41,18.53,6.11),48,.53),
+    "eye-of-the-ward": ((-4.91,17.74,6.69),(-5.34,18.46,6.66),43,.36),
+    "under-the-petals": ((-2.92,12.79,5.12),(-3.84,11.62,5.43),36,.29),
     "at-the-seat": ((-.84,1.34,1.56),(-2.7,-.66,.82),28),
 },inside={
     "water-jars": ((5.45,-3.22,1.62),(8.14,-6.71,1.89),23),

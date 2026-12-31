@@ -73,11 +73,11 @@ def _surface(sign, seed, span, height):
     # Capillarity at the joints. Narrow, long green runs below the outer
     # high points drain into the moulding, with different courses per shaft.
     wet = weather**2*outer*(.24+.5*noise())
-    for joint in joints:
+    for number,joint in enumerate(joints):
         for j in (*g.integers(2,41,4),*g.integers(len(u)-40,len(u)-2,4)):
             h = np.arange(len(v))[:,None]-joint
             d = np.abs(np.arange(len(u))-j+.7*np.sin(.65*h))
-            wet += np.exp(-d/g.uniform(.6,3)-abs(h)/np.where(h>0,1.6,g.uniform(2,9)))
+            wet += (.23 if (number+sign)%3==0 else 1.)*np.exp(-d/g.uniform(.6,3)-abs(h)/np.where(h>0,1.6,g.uniform(2,9)))
     wet = np.clip(wet*(.48+.94*noise()),0,1)
     col = tone[...,None]*[1.,.87,.68]*(1-wet[...,None]*[.79,.69,.88])
     # The bedding planes follow the assembled courses. Fractures are wider
@@ -90,6 +90,8 @@ def _surface(sign, seed, span, height):
         q[where,:,2] += offset+np.array([-.022,0.,.022])[:,None]*spall
         q[where] -= radial[where]*(.033*spall)[...,None]
         stain = np.clip(.17+.47*spall+.34*g.random(spall.shape),0,.87)
+        if (k+sign)%3 == 0:
+            stain *= .36
         col[where] *= 1.-stain[...,None]*[.77,.62,.89]
     q[:,-1],col[:,-1] = q[:,0],col[:,0]
     run = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(q[8],axis=0),axis=1))]
@@ -220,6 +222,10 @@ def _life(q,joints,seed,sign):
                       for _ in range(1 if g.random()<.45 else 2)]
 
         for i,j in groups:
+            # Leave dry shoulders between the damp beds. Stains gather on
+            # the lee side of the two horns at different heights.
+            if not upper and (i+sign)%3==0 and j*sign>0:
+                continue
             trace(i+1,j,g.integers(3,7),g.integers(2,5),g.choice(["moss","moss-2"]))
             if not upper or g.random()<.46:
                 rows = g.integers(3,13)

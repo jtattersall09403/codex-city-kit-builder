@@ -7,8 +7,11 @@
   "from-the-marsh.jpg",
   "ward-face.jpg",
   "the-bonds.jpg",
+  "untwisted-end.jpg",
+  "eye-of-the-ward.jpg",
   "heel-in-the-reeds.jpg",
   "cut-in-stone.jpg",
+  "under-the-petals.jpg",
   "at-the-shoulder.jpg",
   "across-the-break.jpg",
   "beneath-the-arch.jpg",
@@ -20,26 +23,29 @@
   "the-pillar-heads.jpg"
  ],
  "renders_sha": [
-  "57a80d97d4996af0aee7de0328c5d835c6c042aa61335383c7c00f4659c69f61",
-  "81153fec27be7a40642c0e1e0a5020e75ecc57450ee0abb9f867040f6e1a0a1b",
-  "b065fd24a82a685e7c488c0dd1c9ae5338ebfb382851c123c8be742fa14b0988",
-  "e0656e7ae99d4c29cbd588144833bd8e9ec7fb53533fa04e63a42075afcd9180",
-  "48675b92940da66aa21859caa6e5316b981f02e268c8ef58c86679055ea139fb",
-  "146122b28933b00ba722334085841a5b11dce9f45de1c05d51b23381c1582105",
-  "6115e12c52bbba775f9b20b5324b94082ec311fa8dadd5fd48aea241847f2ed3",
-  "8eb02d9c7bdb7ed8d7224eccfaa1659a7bde67d833346076429693af46b23fc8",
-  "447195d6b4d15eb08c03528481076e830ca5e453ba5df9da035a847ded8cec9a",
-  "b59b9a901e04057e8ff6e38eb17bafa63ba4315fb6ce131f1cbf907008374517",
-  "9245ab50b1052bec2a0c3a67cac871f3f436f91f779036020b38bdc8005f0582",
-  "27446cf795637701d7683edf747c3a4496a86d3e9d6ce24eb3b1958ad3d3d0d9",
-  "9fa0a6e0e11959c78b42ea1a0ab91b41414d10c5c71659d72857997c9437d5eb",
+  "8ae101966b00735918cb916f51a0fea89176f9f74f9a5792f52d3c67acbe6d01",
+  "54147f566f96136ce17e48dfdfca9f232c10368db2845818598f4b34d7c24307",
+  "d92652864bd51e9f04a4c802774b31f3301c6d30711f1a6130ccc645801f5afc",
+  "db9a71a1823489b7874f9e664781902434c88833464966d6708b512df3de4032",
+  "7a888e55862dfcb45670ab732eff4151b175e3ef4756e0b25835dba1790514de",
+  "e32d2abfb2e0bc9be0c04c52c53d3a31ef06f3f9e8f0d2acee8996e67c454235",
+  "f756d95d5b850cd3cf2a2f919bd7cb825a5b31b7901b17eca9d6b2a55a5453e5",
+  "fdf1eb4c67cdd46b8e0ccdfb65f68f48eccf47413e81d6731c6a8de0f4185474",
+  "1027bb149e4be88be1fbf5566d76e89387ae579311dc18ae1e2cff2ebfa10aa5",
+  "e9d2b7f1d3bdfcd7530d66a9305da31bfe55854a997b44a7cc379cb76e1f9999",
+  "8f6d23ca1a8d1794cd9c199d0311d7a0b06a931df6a230c8a8b77730334399d7",
+  "38d965e6006ff438964f460db8e6e917342cfb29c0ca3984fcf2a8deb5c808eb",
+  "c21e4e5b59e488625a9bf06772bd7997053b1f301fdec13848984966c2800ca2",
+  "45886aa3031491ea8df49472e49b9d9bd2ed1468febd9a6899b0d0f2e807327e",
+  "4d13ec14e3de300ef0eb29be2d6dc8a2bb8b2d2ac99ac3c09cb5722e8db65858",
+  "9fd009f7e728fb7ac9a41f16c9e32483656d604726d03f6e88461f6585524db2",
   "8c5baa48606e1f0ddc09295115b1a3f8858d3dfbc5fb7fcd7f820a9f7af190cb",
   "5a67bfeb31d1247361abbe36c19ffa414567d49334eea186c885cd1a4c8d16ae",
-  "18fb3bfa6306ea90af713194715b8c548632096755b4b49586a93bae352dc802"
+  "3ae8a41dcc66153e9a44f3035adfb11aed82b32832693993a00811ed948e216e"
  ],
  "whole": {
-  "score": 91,
-  "says": "The arch has convincing depth and the well exceeds the study in carved detail. The petal tiers merge at viewing distance, the repeated moss bands emphasize regular courses, and many stakes lose the carving and loose fibers visible in the study."
+  "score": 94,
+  "says": "The carved arch, broken ends, bindings and layered well rim carry ample depth. From the approach the stake eyes disappear into the wood and the petal edges merge at the feet. The study keeps these details legible across the mound."
  },
  "squares": [
   {
@@ -47,8 +53,8 @@
    "shows": "Clouds above trees",
    "ours": null,
    "render": 1,
-   "there": "No built detail",
-   "says": "Only sky and distant tree.",
+   "there": "Open sky",
+   "says": "Only clouds and distant trees.",
    "score": null
   },
   {
@@ -60,10 +66,10 @@
     5,
     10
    ],
-   "render": 9,
-   "there": "Split stone prongs with torn ridges, deep channels and tufts",
-   "says": "Deep fractures and layered growth match the richness of the finer surface erosion in the study.",
-   "score": 95
+   "render": 12,
+   "there": "Forked tips above broken flutes with moss hanging down the outer edge.",
+   "says": "Deep undercuts and trailing growth make up for less fine pitting across the face.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -74,46 +80,46 @@
     10,
     10
    ],
-   "render": 9,
-   "there": "Right prong with stepped losses and moss across ridges",
-   "says": "Study has more fine chips between the large breaks. Long streaks and triangular pits repeat in ours.",
-   "score": 93
+   "render": 12,
+   "there": "Stepped broken ribs with small pits and clumps rooted across the crest.",
+   "says": "Strong relief at the fractures and varied moss match the study closely.",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "Overcast sky",
    "ours": null,
    "render": 1,
-   "there": "No built detail",
-   "says": "Only overcast sky in the study square.",
+   "there": "Open sky",
+   "says": "Only sky and distant canopy.",
    "score": null
   },
   {
    "square": "B1",
    "shows": "Left stake with a raised eye and incised scales above rope",
    "ours": [
-    0.6,
-    5.2,
-    1.8,
-    7.2
+    5.8,
+    1,
+    7.8,
+    5.9
    ],
-   "render": 3,
-   "there": "Eye inset in a bordered oval, with deeply notched sides",
-   "says": "Strong side relief, but the eye ring reads flat and unworn beside the sculpted eyelids of the study.",
-   "score": 92
+   "render": 4,
+   "there": "Segmented rim, recessed eye, crosscut edges and braided wraps.",
+   "says": "Deep cuts and separate rim pieces give the head as much relief as the scales.",
+   "score": 97
   },
   {
    "square": "B2",
    "shows": "Left shaft with slender inner flutes and moss trailing from joints",
    "ours": [
-    3,
-    3.6,
-    4.3,
-    8
+    2,
+    0,
+    7.4,
+    10
    ],
-   "render": 2,
-   "there": "Fluted blocks with chips and drooping moss at the seams",
-   "says": "Growth has more depth here and the channel edges show convincing wear.",
+   "render": 11,
+   "there": "Double return with pitted stone and growth spilling down from the bed joint.",
+   "says": "The stepped molding and raised growth give equal depth, with slightly softer weathering.",
    "score": 96
   },
   {
@@ -126,51 +132,51 @@
     8
    ],
    "render": 2,
-   "there": "Stepped shaft with small pits, stained seams and hanging growth",
-   "says": "Deep grooves and irregular runoff balance finer pores in the study.",
+   "there": "Fluted shaft with trailing green strands at three dark seams.",
+   "says": "Groove depth and irregular hanging growth balance the more uniform stone between joints.",
    "score": 95
   },
   {
    "square": "B4",
    "shows": "Right stakes with eye relief in a carved leaf frame",
    "ours": [
-    5.8,
-    1,
-    7.8,
-    5.7
+    2,
+    0,
+    7.7,
+    10
    ],
-   "render": 4,
-   "there": "Recessed pupil, segmented raised ring and cut side scales",
-   "says": "The side carving, grain and concentric recesses give comparable depth.",
-   "score": 95
+   "render": 7,
+   "there": "Pale faceted eye in broad dark leaf grooves between serrated edges.",
+   "says": "The side cuts have depth but the large smooth field between outline and eye lacks the fine incisions and worn edges of the study.",
+   "score": 92
   },
   {
    "square": "C1",
    "shows": "Left split timber, rough binding and long frayed tails",
    "ours": [
-    3.6,
-    6,
-    5.7,
+    2.7,
+    0,
+    6.7,
     10
    ],
-   "render": 5,
-   "there": "Stacked chevron wraps with a knot and flat dangling strips",
-   "says": "Study has finer stray fibers and deeper, sharper splits. The repeating braid stays equally thick through the knot.",
-   "score": 87
+   "render": 6,
+   "there": "Loose twists split into strands at the knot above a long timber check.",
+   "says": "The rope has excellent separation. Soft horizontal smears in the grain leave the wood less fibrous than the study.",
+   "score": 94
   },
   {
    "square": "C2",
    "shows": "Left foot with overlapping pointed petals and moss in the seams",
    "ours": [
     1.5,
-    1,
+    0,
     8.6,
     10
    ],
-   "render": 7,
-   "there": "Two ranks of pointed leaves with moss on a narrow rim",
-   "says": "The study separates each rank with a bright lip and dark undercut. Ours merge where the upper petals meet the lower.",
-   "score": 90
+   "render": 8,
+   "there": "Broad overlapping leaves with deep valleys, pitting and scattered dark growth.",
+   "says": "The study carries a narrow worn bevel continuously around each leaf. Here the lip fades into the next face halfway down.",
+   "score": 93
   },
   {
    "square": "C3",
@@ -181,10 +187,10 @@
     8,
     10
    ],
-   "render": 6,
-   "there": "Tall projecting central petal and smaller flanking lobes",
-   "says": "The lower row loses its tips against the upper petals. Study has more broken bevels and dirt in the recesses.",
-   "score": 89
+   "render": 9,
+   "there": "Two petal tiers above a shallow rim with dark islands of moss.",
+   "says": "The front leaf merges with the plinth and the moss ends abruptly in patches. The study separates the worn ring and leaf edges with fine green seams.",
+   "score": 91
   },
   {
    "square": "C4",
@@ -196,10 +202,10 @@
     10
    ],
    "render": 4,
-   "there": "Long parallel rope tails on deeply checked timber",
-   "says": "Study has loose curling strands, varied tension and frayed ends. The uniform braid looks stiff against the split wood.",
-   "score": 86
+   "there": "Checked timber with crossed braid and dangling ends splitting into fibers.",
+   "says": "Deep grain breaks and the separate loose strands equal the study in relief and detail.",
+   "score": 97
   }
  ],
- "whole_sha": "8e6b32e9e7417c2e93282af3995628d82443c4c984a0a4207e3ddab90605953d"
+ "whole_sha": "f107320c26ebf30807d79095cf5c752932a69b34251b128978836afdc44f9a6b"
 }
