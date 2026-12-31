@@ -23,7 +23,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 91 | 93.83 | Eleventh reading. A3 mineral staining and jamb growth, C2 branching floor inlay and wet surface detail. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 92 | 93.17 | Twelfth reading. Rework fracture planes and grit at C1 and C4, the workshop entrance at B3 and the cuff hinges at B1. Keep the revised inlay, flutes and roots. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
