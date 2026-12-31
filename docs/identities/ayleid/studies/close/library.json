@@ -4,205 +4,188 @@
  "renders": [
   "along-the-wall.jpg",
   "the-earthen-path.jpg",
-  "the-broken-dome.jpg",
-  "from-the-water.jpg",
   "the-hem.jpg",
-  "ribs-of-the-shell.jpg",
   "the-western-shoulder.jpg",
   "where-the-rib-fell.jpg",
   "the-banks.jpg",
   "along-the-worn-edge.jpg",
-  "eastern-shore.jpg",
   "the-galleries.jpg",
-  "through-the-gap.jpg",
   "upper-press.jpg",
   "across-the-press.jpg",
-  "the-branches.jpg",
+  "in-the-drift.jpg",
   "the-rib.jpg",
-  "island.jpg",
   "at-the-arch.jpg",
   "old-silver.jpg"
  ],
  "renders_sha": [
-  "8da51d240df2db6d4574a974eba75d9d6043c463a0b2bb72d9d03862fb3965fe",
-  "a22fc92a9f75883662a9f83a5f510fccad74e035ee1b211656940bd5b114644c",
-  "e3829afd74ddd8f7067691bf6bd520279412dce053a8c0ea900eea67c676c42d",
-  "c601a0bd177a0f47dc32eb8aea8f3747747648bb540dd009933a8c6fc3074326",
-  "8178b72b89c947c90a93b916924de68ab23a35905f3a0ebb461f7b091d53e0b6",
-  "70c823700762722b9565e9c4f7681da3dfedc224537ed9ce08463cb344d770eb",
-  "0c30cba527b2d835b18b12dc7f15d2742e47e33b8c10156b82901905994132db",
+  "9f49c66d5a95fa9a77e1e59f5497c5b772a0c39304f1c824c7c535308473141e",
+  "199d8b5d3e1ccfd59c56adae5048f15b8044ccc49b352058c6c5e86e0db5c956",
+  "f02502e34bb9e5e822dc5e272aa953f24aa568538a565650869c0aac545caa9b",
+  "de94db756ddbd461bc6f68f13881c9770c2a04b68d75ca7244a0df04616f684b",
   "0779ad75546e9bfb9811e56597775e4ddd6ce315d8f3265bed69c82a305489a6",
   "0c7c27e6523bf410f203f3cc83bda574097c8d489b958abb4e1ff595ae78a315",
   "c73c63ac8a8deab6f02063160b95cca12ab7217572683f311f9bbb0b03e39170",
-  "1a4b9988af89ab54236cd24c23891d6d095556e3aaebf4d9276f7b423fa37171",
-  "14bc7e995bb4bf89ca2ff713906712527cf6361e27aa7273e93e8966193f663a",
-  "8e375146fd1b49b9013ab78dedeec3afd2423ebae1e3de6508bf04a16151f2ce",
-  "545d8273823c1e1bb192fa9a0ef7ef7abc50a4ac30abeddab68b39381bcf4a59",
-  "fc586018ba0a479f46703942162a92dfa62ea0242239673a23f459fd247b0eb7",
-  "d5164067737842ee89c1131c9a5efa7687a818d920681497c5c8c47ba21d193b",
+  "91023f959f690b9114fee8a3fb0e063237561025c6ae9797e6c7639810f4aeb1",
+  "fe41b9ceafb41e3ddd677aad264d2c454287e6976e47952f6166901dc3b633b0",
+  "6645736953e9303667f958abb174f1cd4f1ec85457c6df7191ddfefdea57016b",
+  "1f04618abd2391e0b0289ba3940e5e05769a0be11f903d4810c59c1f8cdff677",
   "cf4a73a860873d879dc3091b0ed994547ede0ad84f36f3f507528f33d9edbedd",
-  "23f471e56c960285b56cf3c1da7d4714b658382e930dfbdc22cb4e143525f46c",
   "7e8688c0be032858f637f17f2cc302dd19a6d27520812f936d075b5036ba9d0a",
   "cd30492301404583565f77c97f396cd6555644fa9ce897b7c8d7362ba3b1d3a5"
  ],
  "whole": {
-  "score": 84,
-  "says": "The galleries hold up at distance. The smooth dome breaks and pale angular rubble lack the layers of wear and growth that connect the ruin to the wet bank in the study."
+  "score": 78,
+  "says": "The gallery has convincing depth and intricate joinery. Bright, evenly faceted rubble dominates the approach. The path cuts sharply across a bare bank and the shell lacks the layered fractures and rooted growth visible in the study."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Tree canopy draped in moss against the sky.",
+   "shows": "Moss trailing from a tree across open sky.",
    "ours": null,
    "render": 1,
-   "there": "Open sky.",
-   "says": "Free tree and sky are outside the build.",
+   "there": "No built counterpart.",
+   "says": "Free tree and sky excluded.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "Broken dome edge exposes layered vault ribs, narrow branching tracery and fractured tips.",
+   "shows": "Fractured projecting vault edge over open pointed bays with delicate forked tracery.",
    "ours": [
     4,
-    0,
-    10,
+    1,
+    8,
     8
    ],
-   "render": 5,
-   "there": "Fluted shafts and gold fillets frame a fan under an exposed curved strip with leaf tips.",
-   "says": "Fine profiles survive, but the ribs end in clean cuts and the exposed strip lacks the fractured depth of the study.",
-   "score": 85
+   "render": 3,
+   "there": "A fluted post and stone fan beneath truncated gilt arches and a thin outer rib.",
+   "says": "The study exposes successive ragged layers of the vault. The smooth rib and square ends here give little sense of broken thickness.",
+   "score": 78
   },
   {
    "square": "A3",
-   "shows": "Floral relief fills recessed bays between ribs over the shelves. Climbers trail from the ragged crown.",
+   "shows": "Curved vault panels with ribs and relief flowers above the bookcases.",
    "ours": [
-    2,
+    1,
     0,
-    8,
-    4.7
+    6,
+    4
    ],
-   "render": 13,
-   "there": "Hanging vines cross fluted stone above gilt arches and raised fans.",
-   "says": "Comparable depth in the leaves and vegetation, but the upper vault has less relief between the ribs.",
-   "score": 93
+   "render": 8,
+   "there": "Gilded pointed panels and raised fans above fluted capitals.",
+   "says": "Rich relief and patina, though the panels have less vaulted depth and fewer branching ribs than the study.",
+   "score": 91
   },
   {
    "square": "A4",
-   "shows": "Exterior dome panels with seams, raised petals and twisting roots crossing the weathered ribs.",
+   "shows": "Surviving shell with raised ribs, courses, carved petals and winding roots.",
    "ours": [
     2,
     2,
-    5,
+    6,
     9
    ],
-   "render": 7,
-   "there": "Long stone strips frame broad mottled panels with a small trailing plant at a break.",
-   "says": "The exterior is much plainer. It lacks the layered surface of jointed blocks, raised carving and roots crossing the ribs.",
-   "score": 68
+   "render": 4,
+   "there": "A broad mottled shell with a bare outer arc and ivy in a break.",
+   "says": "The study has much richer surface relief, joint lines, branching roots and staining that follows the masonry.",
+   "score": 67
   },
   {
    "square": "B1",
-   "shows": "Pointed fragment with incised leaves on the slope below a jutting rib.",
+   "shows": "A carved stone fragment emerges at the outside edge of the slope.",
    "ours": [
-    3,
     5,
-    6,
-    10
+    4,
+    7,
+    7
    ],
-   "render": 4,
-   "there": "Relief fragment at the waterline beside a half buried moulding and mossy blocks.",
-   "says": "The raised leaves have depth but the broad planar edges have less chipping and the carving less fine incision.",
-   "score": 86
+   "render": 6,
+   "there": "A square moulded block with recessed ornament embedded beside the bank.",
+   "says": "Clean, level mouldings and unbroken faces show less damage and ground staining than the exposed fragment in the study.",
+   "score": 76
   },
   {
    "square": "B2",
-   "shows": "Fallen curved ribs with recessed mouldings, chipped ends, foliate carving and greenery in the crevices.",
+   "shows": "Broken curved ribs with worn carved faces and deep gaps between pieces.",
    "ours": [
     0,
     4,
     8,
     10
    ],
-   "render": 17,
-   "there": "A long pale moulding passes under a forked root beside carved blocks and moss.",
-   "says": "The study has stronger undercuts, chipped joints and fissures. The fork has sharp bends and the moss ends abruptly.",
-   "score": 80
+   "render": 12,
+   "there": "Long moulded stone amid angular pale rubble with a forked root and moss.",
+   "says": "The study has deeper undercuts, splintered ends and carving carried around a broken curve. Here straight trim, flat fracture planes and sharply bounded moss flatten the pile.",
+   "score": 65
   },
   {
    "square": "B3",
-   "shows": "Two tiers of bookcases curve back past narrow carved posts, with light catching individual bindings.",
+   "shows": "Curved gallery of filled shelves with slim columns and a decorated railing.",
    "ours": [
     0,
     0,
-    9,
-    9
+    10,
+    10
    ],
-   "render": 12,
-   "there": "Two levels of varied bindings between fluted piers behind pierced leaf railings.",
-   "says": "The carved supports, openwork, trailing growth and varied spines equal the study in depth and finish.",
-   "score": 100
+   "render": 9,
+   "there": "Leaf tracery with gold edging, fluted posts and several tiers of individually bound books.",
+   "says": "The gallery equals the study in depth and adds fine binding marks and pierced railing detail.",
+   "score": 98
   },
   {
    "square": "B4",
-   "shows": "Recessed pointed doorway, gilt detail, wall relief and roots reaching across the head.",
+   "shows": "Pointed recessed entrance with metal bands, carved wall and growth trailing down.",
    "ours": [
-    2.5,
+    2,
     0,
-    7.8,
+    8,
     10
    ],
-   "render": 19,
-   "there": "Layered gilt mouldings and fluted columns frame a timber door under hanging foliage.",
-   "says": "The engraved bands, grain, fittings and deep reveal carry comparable fine detail. The foliage is more confined to the crown.",
-   "score": 96
+   "render": 13,
+   "there": "A timber door beneath metal fillets, carved capitals and trailing foliage.",
+   "says": "The study has deeper layered reveals, more varied metalwork and rooted growth crossing the wall. The stepped door top leaves abrupt corners inside the arch.",
+   "score": 83
   },
   {
    "square": "C1",
-   "shows": "Reeds against water with scattered books behind.",
+   "shows": "Reeds in open water beside the excluded books.",
    "ours": null,
    "render": 1,
-   "there": "Reeds elsewhere by the water.",
-   "says": "Free reeds and water are outside the build. The owner removed the book piles.",
+   "there": "No built counterpart.",
+   "says": "Free reeds, water and removed books excluded.",
    "score": null
   },
   {
    "square": "C2",
-   "shows": "Wet books and loose pages among reeds in the shallows.",
+   "shows": "Loose books in water and free reeds.",
    "ours": null,
    "render": 1,
-   "there": "No book pile.",
-   "says": "The owner removed the waterlogged piles. Only reeds and water remain to compare.",
+   "there": "No built counterpart.",
+   "says": "The owner removed books from the water. Reeds and water are excluded.",
    "score": null
   },
   {
    "square": "C3",
-   "shows": "Footpath enters the water with churned, pebbled margins and a low tufted bank.",
+   "shows": "Packed dirt track meeting a muddy bank with small debris and encroaching growth.",
    "ours": [
     0,
-    3,
-    7,
+    2,
+    6,
     10
    ],
-   "render": 9,
-   "there": "Cracked brown earth meets green ground at a sharp line with small clusters of rectangular chips.",
-   "says": "The path has fine cracks but the study has a much richer transition through churned mud, embedded grit and damp margins.",
-   "score": 73
+   "render": 6,
+   "there": "Cracked brown path with scattered chunks and an angular transition into green mud.",
+   "says": "The study shows a ragged damp margin with embedded litter and growth. The polygonal edge here cuts through the bank with little change in relief or moisture.",
+   "score": 60
   },
   {
    "square": "C4",
-   "shows": "A narrow stone sill at the head of a marshy channel behind the ferns.",
-   "ours": [
-    6,
-    3.7,
-    9,
-    6
-   ],
-   "render": 9,
-   "there": "Stone paving at the threshold with a fern and nearby reeds.",
-   "says": "On enlargement the supposed sill is indistinct among loose books and free plants. There is no clear built detail to score here.",
+   "shows": "Free ferns, flower stalks and grass beside water.",
+   "ours": null,
+   "render": 1,
+   "there": "No built counterpart.",
+   "says": "Free vegetation beside water excluded.",
    "score": null
   }
  ],
- "whole_sha": "5582b52e895f5e8d76225804e326427d76ff3e09cf9a733075c04e80a78d43fb"
+ "whole_sha": "8ae0644a926f3a2f985fc0c2eb5bb7317efa6546f3760eaf904a923659070c0b"
 }

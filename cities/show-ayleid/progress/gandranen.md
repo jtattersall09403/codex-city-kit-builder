@@ -4,7 +4,7 @@
 
 The path climbs between pieces of the south half of the dome. Three loose books lie on broken shelf ends in the rubble. The door on the right goes down into the stacks.
 
-![Stone and earth between the island shore and the two galleries](gandranen-path.jpg)
+![Stone and earth between the island shore and the two galleries](gandranen-bank.jpg)
 
 ## The reading floor
 
@@ -16,7 +16,7 @@ Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brie
 
 Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
 
-![The first aisle of leather bindings and its broken press](gandranen-aisle.jpg)
+![The first aisle of leather bindings and its broken press](gandranen-vault.jpg)
 
 Take the left fork to the reading stand. The only item on it is *Spell Tome: Waterbreathing*. The preview uses a generic book shape for this single item.
 

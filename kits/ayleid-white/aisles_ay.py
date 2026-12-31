@@ -52,10 +52,10 @@ def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=F
     if g.random()<.52:
         for z in (.128,.85):
             for k in (2,3):
-                a,b=p[k:k+2]+T[1]*sign*.0022
+                a,b=p[k:k+2]+T[1]*sign*.0014
                 t=T[2]*h
                 faces.append([a+t*z,b+t*z,b+t*(z+.025),a+t*(z+.025)])
-                maps.append(((.336,.07),(.365,.07),(.365,.09),(.336,.09)))
+                maps.append(((.336,.07),(.365,.07),(.365,.077),(.336,.077)))
                 tones.append((1.,.71,.31))
     ix = [0,1,2,0,2,3]
     m.tris(CODEX,np.asarray(faces)[:,ix],np.asarray(maps)[:,ix],np.repeat(np.asarray(tones)[:,None,:],6,1))
@@ -142,19 +142,19 @@ def _stock(m,g,layer,left,right,z,depth,full):
                 break
             _tablet(m,g,x+w/2,z,w,depth)
             x+=w+.014
-        elif g.random()<.17 and x+.34<right:
+        elif g.random()<.17 and x+.36<right:
             for j in range(g.integers(2,5)):
-                volume(m,g,(x+.02,g.uniform(.19,.28),z+.08*j),.08,.237,g.uniform(.265,.308),
-                       math.pi/2,g.uniform(-.13,.13),g.random()<.45)
-            x+=.35
+                volume(m,g,(x+.023,g.uniform(.19,.28),z+.08*j),.08,.237,g.uniform(.265,.308),
+                       math.pi/2,g.uniform(-.047,.047),g.random()<.45)
+            x+=.36
         else:
             thick,h = g.uniform(.063,.112),g.uniform(.247,.371)
             tilt = g.uniform(.16,.62) if g.random()<.18 else g.uniform(-.032,.035)
-            span = thick+abs(math.sin(tilt))*h
+            span = thick+abs(math.sin(tilt))*h+.017
             if x+span>right:
                 break
             volume(m,g,(x+thick/2,g.uniform(.20,.29),z),thick,g.uniform(.19,.255),h,
-                   tilt,g.uniform(-.055,.055),g.random()<.29)
+                   tilt,g.uniform(-.028,.028),g.random()<.29)
             x+=span+.004
 
 
@@ -173,7 +173,7 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
         z = .19+.45*i
         if broken and i in (1,2):
             continue
-        slab(m,TRIM,-b,.01,b,depth,z-(.19 if i==0 else .072),z,.009,
+        slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
              .96,True,bays.band("knots" if i in (0,rows) else "mould"))
         if i!=rows and i!=clear and not (broken and i==0):
             _stock(m,g,layer,.124-b,b-.124,z,depth,full)
@@ -260,7 +260,7 @@ def flight(length,drop,radius,seed):
         y,z = pitch*i,-drop*(i+1)/n
         x = g.uniform(-.4,.4)
         for lo,hi in ((-radius,x),(x,radius)):
-            slab(m,PAVE,lo,y,hi,y+pitch,z-.26,z,.012,g.uniform(.74,.94))
+            slab(m,WHITE,lo,y,hi,y+pitch,z-.26,z,.017,g.uniform(.57,.78))
         m.solid((0,y+pitch/2,z-.13),(2*radius,pitch,.26))
         if not drop:
             for s in (-1,1):

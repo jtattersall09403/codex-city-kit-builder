@@ -17,11 +17,22 @@ from stock import BOOK, BRONZE, PAVE, SILT, TRIM, WHITE, W as OAK, jag, slab, sw
 def book_door():
     """A door made by somebody since: boards off a shelf, hung in the bone of the old one."""
     m = Mesh()
-    o = bays.bone(1.66, 2.86, 9)
-    for i in range(6):
-        x = -.70+i*.28
-        z = float(np.interp(abs(x)+.12, o[1:11][::-1, 0], o[1:11][::-1, 1]))
-        craft.member(m, (x, 0, .03), (x, 0, z), .27, .05, OAK, f"board{i % 4}", up=(0, 1, 0), col=.75+.06*(i % 3), arris=.004)
+    o = bays.bone(1.85, 3.18, 32)[1:34][::-1]
+    for i in range(8):
+        x = (i-3.5)*.23
+        # Plane the shoulders after the planks are fitted. Each board follows
+        # the actual edge of the opening, retaining its two vertical arrises.
+        board=Mesh()
+        craft.member(board,(x,0,.0),(x,0,3.18),.228,.064,OAK,f"board{i%4}",
+                     up=(0,1,0),col=.78+.06*(i%3),arris=.004)
+        for rows in board.parts.values():
+            for points,uv,_,_ in rows:
+                z=np.interp(abs(points[...,0]),o[:,0],o[:,1])
+                points[...,2]*=z/3.18
+        m.add(board)
+    for side in (-1,1):
+        p=np.stack([o[:,0]*side,o[:,0]*0+.041,o[:,1]],1)
+        W._rib(m,p,(0,1,0),.075,.039)
     for z in (.5, 1.6):
         for y in (-.045, .045):
             craft.member(m, (-.74+.1*(z > 1), y, z), (.74-.1*(z > 1), y, z), .16, .035, OAK, "board1", up=(0, 0, 1), arris=.003)
@@ -68,36 +79,11 @@ def _tread(m, q, tone, g):
             m.poly(SILT,p,(p-p[0]) @ np.column_stack((u,v))/2.,tone*.74)
         return
 
-    if signed.min()>.673 or signed.max()<-.673 or q[:,1].min()>=0.:
-        m.quad(SILT,*q,project(q),tone*np.array([.69,.84,.52]))
-        return
-
-    def clip(poly, side, offset):
-        result = []
-        for i,a in enumerate(poly):
-            b = poly[i-1]
-            u,v = a[3]*side-offset,b[3]*side-offset
-            if (u<0.) != (v<0.):
-                result.append(a+(b-a)*u/(u-v))
-            if u<0.:
-                result.append(a)
-        return result
-
-    for ids in ([0,1,2],[0,2,3]):
-        points = np.column_stack([q[ids], signed[ids]])
-        left = clip(points,1.,-.673)
-        right = clip(points,-1.,-.673)
-        path = clip(clip(points,1.,.673),-1.,.673)
-        for part,worn in ((path,True),(left,False),(right,False)):
-            if len(part)<3:
-                continue
-            p = np.asarray(part)[:,:3]
-            for j in range(2,len(p)):
-                tri = p[[0,j-1,j]]
-                if worn:
-                    m.tris(SILT,tri,project(tri),(.63,.49,.34))
-                else:
-                    m.tris(SILT,tri,project(tri),tone*np.array([.69,.84,.52]))
+    # A worn gradient across the path, continuous through triangle edges.
+    t=np.clip((abs(signed)-.24)/1.03,0.,1.)
+    t=(t*t*(3.-2.*t))[:,None]
+    c=(1.-t)*[.54,.412,.29]+t*tone*[.73,.79,.58]
+    m.quad(SILT,*q,project(q),c)
 
 
 def slope(high, step=.625):
@@ -409,6 +395,11 @@ def throat():
         slab(m,WHITE,x,-2.15,y,.095,-.42,4.54,.055,.84)
         m.solid(((x+y)/2,-1.,2.05),(.51,2.25,4.96))
         bays.spun(m,(sign*1.45,.10,-.14),bays.shaft(4.61,.205),10)
+        for j in range(6):
+            lo,hi=sorted([sign*1.91,sign*(1.98+.033*(j%2))])
+            z=.742*j
+            slab(m,WHITE,lo,-2.09,hi,.092,z,z+.741,.024,.69+.09*(j%3))
+        slab(m,TRIM,x-.067,-2.17,y+.067,.14,4.18,4.42,.032,row=bays.band("script"))
     slab(m,WHITE,-1.5,-2.19,1.5,-.36,3.1,4.49,.086,.89,under=True)
     slab(m,WHITE,-1.52,-2.5,1.52,-1.95,-.44,3.18,.04,.83)
     m.solid((0.,-2.2,1.38),(3.,.5,3.6))
