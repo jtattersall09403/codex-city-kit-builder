@@ -24,185 +24,180 @@
   "under-the-vault.jpg"
  ],
  "renders_sha": [
-  "6eaeda6a49002e7b0965dedffd25a7c5ac74d84afca1d98547b0ada5981503f1",
-  "de14b34f16080f39a55e3cfbd9870b83b7b145c01a4baf43629a72646a270af2",
-  "c045cfca98b90ca5fd1da02b79f118385e6e7f5e29f601430439680f29a912be",
-  "c38d5c5ec83a8f46d335526a681ee80b8dbb74521c825444c7ec37d630025e8d",
-  "d9476182e89086c547ead13b3746c4d5ecee85fd481d3921b3339af1ed67d0b8",
-  "2c7eb3c95525fb5486dfa94502d554f718508d1439f9c298ea82ea821f1402c3",
-  "5429da6abae32548eb6bfb45568e6f30305c5801112747fc8002415071659deb",
-  "175fece64fcaefde3d840d8f7e364253b1cb5a2345942dd31e977e98ca2d9ff8",
-  "38a062f49003d69766d3d4262e03d76f808d21d313454e247d7e5e8fd2cdf91a",
-  "a337ed6d35ba3f93719ade699e6a408d14fa46a421f0972560732dd7cd7dfb26",
-  "3c507d88e75b65a662a865dc51b725ab6c0d2536b223aae2f54159787cc8c18b",
-  "47cac1d7b20838dde4502520775987e40d0865411bf882ae902127bdd3d64572",
-  "1077db0fbff6092138b95b1598828b5a287de5e314191032c56decdf95be9066",
-  "4726aef619176a016ec34bec3d32c985949d74022a114436ab5dcf35a52c9a74",
-  "c35bf4088c55223bc0a6200eb05c8abd7dffd55a989988d8d20ecc2d845387b5",
-  "9fe4e96b390258da5ca775d16ef27978164ee26ea33aa7c8dd903c86429abb95",
-  "0e73ba4b3898b072759541bcbf33393dc04bade6aaa96a218bb222fe43323673",
-  "a8d6ee9521032537ab3453efd7f457155bee95bfd3668a2c89daf6190a516a74",
-  "82fe0cb353b007125fdcc0cdafd96da4c1a1ed255d771d8fb4649a933965e237",
-  "01597efb71fef5432830004e0c4431323520af5a5f85f67c36c8a32f5699e811"
+  "163b1016ebf9a3a3358e2a914d81adc994712233065daeddeb9039c62a60604e",
+  "2cc4f2d21ef1da8f3bef94825fcf3f458f9112df75f659d27970eb4b57131018",
+  "a7c158686b8b2d3a3379100dcb9e09eb6639b0a3ca514dceffb1ba0f9c013400",
+  "63ead979cbaebb1838a923c5a26ca698101351cebf3c48f7ca9089b57b5711fb",
+  "d01ea9800caf41662ed6fc5266df064d89a347cd3da5b2cbbff3465740e84486",
+  "ea1869a4fecaa09f894b8447f6a8c872a3d90bba662311e38e57a2e657ed622d",
+  "1dcf4edc9be38f5cc4dc239a2bfe72568373b26ee112f277f603a59cbf672c45",
+  "22b1e3c8beeeb85f5195e67ddf1b853cbea75edbe9d82f41dc9390299128f3f6",
+  "9963cf8690cf73672fc2ad38d6adde6423353847b9d244ead2ee60b5a2bd96db",
+  "e974449f65b8644a4328cd2ec556c386015ba8bb259a11e007d5757e077b8ed9",
+  "f63c55a1a4bfbb56d0be2f2c9432a1a4ee017f8c352636aa09ab7cd8d27eaea4",
+  "0281a9bbbaf8e3bf4c8221a928249f0161368357ed0339f7abea86c27f936fa9",
+  "ee0baa43e967bacc6d104819cc9077293b18533c75b09b47fafefacfdb7d9aa0",
+  "98adca49c20fb0c04e94db9edddefc86cdf8cce1e38c51767176e4fad8584db6",
+  "3d0b816b2ece2cf5b5dd732a67e065bb957630a8f8bd0baa4ab6e9523a9baf43",
+  "d4ea4160bec970a601ce210fb6020496ffdc6b07456668648bb7fb1a5155d89b",
+  "e4d533e76b166b3508e24e9b73433be95a7f31867907fb19610c0a54fe949010",
+  "a3518dc316554cbce5dc735c7896b811e3c2e8f9ab5a31ed621bc8669f6c6bbf",
+  "e3bad3e93541d2b278a658c92634a53990b9082e9e1c766cb3cd72f413904424",
+  "7ee29854bf38d181d55febcf389aedaf47ddcf86f6820c7bb478f4f5ec1b7ae6"
  ],
  "whole": {
   "score": 93,
-  "says": "The cut dome, hanging growth, two occupied gallery levels and spill of carved blocks give a strong layered ruin. The slope has a distinct walkable line. The approach loses some richness where the bank ends abruptly in a flat apron and the entry stands on a clean rectangular pad beside it. Free plants, lighting and the removed books are excluded."
+  "says": "The torn dome frames a fully articulated gallery. The winding path and recessed entry read separately, and broken ribs carry the structure down the bank. The bank loses fine relief toward the foot, where broad facets and abrupt ground transitions become conspicuous. The portal reads flatter than the richly layered shell above. Discounted free plants, lighting, water and the removed book piles."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Tree canopy and hanging moss in open sky",
+   "shows": "Tree canopy and hanging moss against the sky.",
    "ours": null,
    "render": 1,
-   "there": "Open sky",
-   "says": "Free tree and sky excluded.",
+   "there": "No built subject.",
+   "says": "Free trees and sky are excluded.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "Fractured rising edge of dome with split courses and delicate pierced arches on shafts",
+   "shows": "Splintered rising shell edge above pierced arch tracery and slender shafts.",
    "ours": [
     2,
-    0.6,
+    1,
     9,
-    9.8
+    10
    ],
    "render": 4,
-   "there": "Split stone bands with plants in the gaps, fluted shaft and open fan under a lined arch.",
-   "says": "Comparable depth and carving. Extra plant detail offsets the straighter inner arris.",
-   "score": 96
+   "there": "Fluted upright, split fan and gold-edged ribs under chipped courses with growth in the clefts.",
+   "says": "The study has finer interlacing, ours equally convincing depth in the exposed beds and more growth at the breaks.",
+   "score": 97
   },
   {
    "square": "A3",
-   "shows": "Vault webs spring from carved capitals with layered petal relief over the stacks",
+   "shows": "Ribs spreading into petal reliefs above clustered capitals and deep book bays.",
    "ours": [
     1,
     0,
     9,
-    8
+    9
    ],
    "render": 19,
-   "there": "Gold edged pointed bays with radial mouldings, fan reliefs, carved capitals and trailing growth.",
-   "says": "The petals have less definition against the web, but the multiple orders and growth add comparable depth.",
-   "score": 96
+   "there": "Gilt ribs, hanging stems, fan reliefs, capitals and rows of individually patterned spines.",
+   "says": "The study cuts deeper petal outlines. The layered rib network, rooted growth and crowded bays match its richness.",
+   "score": 97
   },
   {
    "square": "A4",
-   "shows": "Outer dome with panel joints, raised flower and roots winding across mouldings",
+   "shows": "Root-bound domed skin with carved flowers, joint lines and projecting belt.",
    "ours": [
-    2.7,
+    2,
     0,
-    7.7,
-    6
+    10,
+    10
    ],
-   "render": 12,
-   "there": "Panel relief, raised bands and branching dark roots across cracked open shell.",
-   "says": "Good bark and layering. The blunt squared courses at the breach and angular root forks look less eroded and supple.",
-   "score": 94
+   "render": 13,
+   "there": "Repeated leaf panels separated by raised bands, with bark, small offshoots and trailing leaves.",
+   "says": "Good bark and carved depth, though the repeated panels and pale continuous strips show less differential wear than the cracked joints and root channels in the study.",
+   "score": 93
   },
   {
    "square": "B1",
-   "shows": "Point of carved pale masonry emerging through the lower bank",
+   "shows": "Detached incised wedge and slivers of masonry breaking through the low bank.",
    "ours": [
-    0,
-    5.3,
-    6.8,
+    1,
+    5,
+    8,
     10
    ],
    "render": 10,
-   "there": "Pale moulded rib and split stone with a root crossing the carving.",
-   "says": "The growth has convincing depth, but long sharp pale bevels and a flat white cut face lack the broken edge and staining of the fragment.",
-   "score": 91
+   "there": "A moulded slab under branching wood with moss crossing the grooves and a scatter of chips.",
+   "says": "Strong layering and convincing bark. Moss stretches into long straight streaks across the right face and the little fractures on the left read as a row of angular lumps. The study has clearer cut edges and finer wear.",
+   "score": 89
   },
   {
    "square": "B2",
-   "shows": "Fallen arc with foliage relief and deep shadow under the broken end amid debris",
+   "shows": "Fallen carved arc half buried in a ragged upper slope with more broken courses behind.",
    "ours": [
-    1.8,
+    2,
     0,
-    8.2,
-    5.2
+    8,
+    5
    ],
    "render": 17,
-   "there": "Leaf relief arc pitched among other curved pieces, chips and mossy blocks.",
-   "says": "Deep layered breakage with a good range of sizes and comparable leaf carving.",
-   "score": 96
+   "there": "Several levels of broken rib, a deeply cut leaf frieze and a tightly packed bed of rubble.",
+   "says": "Comparable carving and mass. Broad flat faces on the surrounding stones have fewer small breaks where pieces meet than the study masonry.",
+   "score": 94
   },
   {
    "square": "B3",
-   "shows": "Curving book galleries with many spines, slim columns and a low rail at the path head",
+   "shows": "Curved gallery with crowded shelves behind columns and a moulded edge over the track.",
    "ours": [
-    0.5,
-    0.3,
-    9,
-    9
+    0,
+    0,
+    10,
+    10
    ],
    "render": 8,
-   "there": "Tooled bindings at varying angles behind an openwork rail, carved capitals, inscriptions and trailing stems.",
-   "says": "At least as rich in surface detail and depth across the gallery.",
+   "there": "Pierced curved rail in front of fluted supports, hanging vines and densely stocked bays.",
+   "says": "The rail, varied leaning books, decorated bindings and overlapping growth give at least the depth and detail of the study.",
    "score": 99
   },
   {
    "square": "B4",
-   "shows": "Recessed pointed entrance with inset ornament, worn wall and roots over the head",
+   "shows": "Nested pointed doorway with metal trim and growth spilling down the cut stone surround.",
    "ours": [
     2,
     0,
-    7.9,
+    8,
     10
    ],
    "render": 11,
-   "there": "Recessed plank door, ring and diamond strapwork, gold lined orders, fluted piers and dense hanging vines.",
-   "says": "Plenty of framing detail. The smooth pale inner arch lacks the weathering of the study and the thin door straps have little relief.",
+   "there": "Layered gilt arch with a carved crown, fluted jambs, trailing leaves and a wood door with diamond fittings.",
+   "says": "The surround is richly worked. The long unbroken inner bevel and thin, flat straps give the central opening less depth and local wear than the study metalwork.",
    "score": 93
   },
   {
    "square": "C1",
-   "shows": "Reeds and water before the discarded books",
+   "shows": "Foreground rushes and scattered books in water.",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Free reeds, water and removed book piles excluded.",
+   "there": "No counted structure.",
+   "says": "Free reeds and water are excluded and the owner removed the book piles.",
    "score": null
   },
   {
    "square": "C2",
-   "shows": "Loose volumes in the reeds and shallows",
+   "shows": "Wet volumes at the reed line and their reflections.",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Books in water and reeds explicitly removed.",
+   "there": "No counted structure.",
+   "says": "The owner removed the piles in the water.",
    "score": null
   },
   {
    "square": "C3",
-   "shows": "Path toe with uneven muddy margins meeting wet ground",
+   "shows": "Worn earth track widening into damp ground between cluttered margins.",
    "ours": [
-    3.4,
-    6.1,
-    6.4,
-    8.2
+    3,
+    6,
+    7,
+    10
    ],
-   "render": 1,
-   "there": "Darkening path foot with flanking stones, sticks and chips.",
-   "says": "Varied rubble up the slope but the lowest stretch flattens into a smooth colour blend with little of the irregular silt edge or churned surface.",
-   "score": 90
+   "render": 3,
+   "there": "Mottled track with scattered pebbles, half-buried wood and muddy strips running across its foot.",
+   "says": "The centre has good colour variation. The brown strips end in hard angular boundaries and the scattered stones stand proud of smooth earth. The study has finer churned ridges and embedded grit at the damp edge.",
+   "score": 87
   },
   {
    "square": "C4",
-   "shows": "Free ferns and flowers at water edge below a glimpse of the doorway sill",
-   "ours": [
-    7,
-    7.6,
-    9.9,
-    9.45
-   ],
-   "render": 2,
-   "there": "A tiled sill below the wood door.",
-   "says": "Only a glimpse of ground behind free plants in the study, too little visible masonry to judge the sill. Free plants excluded.",
+   "shows": "Fern bed and flowers beside the pool.",
+   "ours": null,
+   "render": 1,
+   "there": "No built subject.",
+   "says": "Free flowers, ferns and water are excluded.",
    "score": null
   }
  ],
- "whole_sha": "e5c2aa54f4c12f848d9e575750bbaf1af8014071042335258e2b934ccec96060"
+ "whole_sha": "3b5afb00d9d61b656bb12a2a931efcbd2ceafb983235028fa76f8f877f7c09ec"
 }

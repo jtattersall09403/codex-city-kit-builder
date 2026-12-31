@@ -12,7 +12,7 @@ The latest joint build produced 1037 models, 94 distant versions and 62 texture 
 
 The 100 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed on the previous review version. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
+The clean build and full test suite passed on the previous review version. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the five study rows below. Resume at Gandranen.
 
 **21:58 UTC draft.** The next iteration embeds the stone leaves, wears the tablet rims and grows small caps through the damp bindings. Both routes and all 24 groups of goods passed. The scores below describe the verified export.
 
@@ -28,14 +28,14 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 93 | 94.38 | Fifteenth reading. Rim 96. Churn the path toe (90), break up the blank face of the fallen masonry (91) and work on the door straps (93). |
-| [BookTunnels](studies/close/BookTunnels.json) | 95 | 94.91 | Fourteenth reading. Recess 98. Scroll edges 89, stamps and paging 91–94. One point short across eleven counted squares. |
+| [library](studies/close/library.json) | 93 | 93.63 | Sixteenth reading. Smooth the mud lips (87) and tighten the moss on the broken rib (89). |
+| [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.75 | Passed. Fifteenth reading. The vault form alone counted at A3. Free items remain separate. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue with Gandranen. Preserve the six passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with Gandranen. Preserve the seven passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 

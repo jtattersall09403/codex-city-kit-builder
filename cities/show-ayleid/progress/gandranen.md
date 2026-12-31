@@ -8,6 +8,10 @@ The path climbs between pieces of the south half of the dome. Three loose books 
 
 ![Roots spilling over the west end of the carved dome](gandranen-buttress.jpg)
 
+![The lower turn on the track](gandranen-path.jpg)
+
+![Bronze shoes on planks salvaged for the library door](gandranen-arch.jpg)
+
 ## The reading floor
 
 Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brief History of the Empire* is on the reading table. Two narrow bands of stone carry the upper gallery past the break in the shell.
@@ -27,6 +31,8 @@ Amber light falls on the first flight. The open board in the second bay holds *L
 ![Worn stone noses and bronze guiding lines down the first flight](gandranen-treads.jpg)
 
 ![New growth across the broken shelf](gandranen-growth.jpg)
+
+![Paper, leather and the shelf moulding at arm’s length](gandranen-pages.jpg)
 
 Take the left fork to the reading stand. The only item on it is *Spell Tome: Waterbreathing*. The preview uses a generic book shape for this single item.
 
