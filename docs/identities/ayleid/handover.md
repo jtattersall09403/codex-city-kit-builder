@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `e1801a2d000a0a52c0f686f3eb19b9ed9fb02437` and export `80ae41fae3f5e4277d30e977fc83dbc02b48a5f0`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**23:20 UTC verification.** Source `8e16e2fa9b50ce6b2cabdd83e74ffb5c3fc643f2` and export `f4283bf9645dfff2fbd22d9e8d8d4ab2ac47e4dc` matched all 1,225 hashes. This 293 MB build repacked all 24 files, six scenes, six rooms and 60 cameras. The new close readings supersede those attached to this pin. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
+**23:23 UTC verified review delivery.** Source `bc117535f52984947ad3dcb13ecae04e0d4567c9` and export `fc69c239cda2eed2bd20c5c86bc455f64e2af5b4` matched all 1,225 hashes on download. Verified the pin separately with the refresh script. The 293 MB export has exactly the same Data tree, draft and scene list as f4283bf96, which repacked all 24 files and passed both library door walks. The updated pin supplies the final readings and pictures. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
 
 The latest joint build produced 1,069 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,237 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 895 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,044 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -93,4 +93,4 @@ git fetch origin kits/id-ayleid:refs/remotes/origin/kits/id-ayleid
 git show origin/kits/id-ayleid:cities/show-ayleid/refresh.sh | bash
 ```
 
-To pin the first review version even after the next export, use `bash -s -- 5b9d40aef` at the end of the pipe. For packs without browser capture, use `PACK_ONLY=1 bash`. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.
+To pin the 31 December review version, use `bash -s -- fc69c239cda2eed2bd20c5c86bc455f64e2af5b4` at the end of the pipe. For packs without browser capture, use `PACK_ONLY=1 bash`. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.

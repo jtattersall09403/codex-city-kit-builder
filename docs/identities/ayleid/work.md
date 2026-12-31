@@ -707,3 +707,9 @@ Clean checkout of 20857d745 passed the one-place build and project tests. The jo
 ### 23:21 UTC · readings at the specified width
 
 Reviewed all 24 comparisons at 2,560 pixels. Two different readers found more repetition and sharp breaks than the preceding readers had. Both scores changed on the same geometry. The exterior is 92 and 92.5, the stacks 91 and 91.91. Keep the full-width verdicts. Replace the progress views and republish the same verified geometry so that the refresh script fetches the right evidence. The 293 MB build at 8e16e2fa9 and f4283bf96 matched all 1,225 files, 24 packs and 60 cameras. The one pack warning is the hand lamp.
+
+### 23:23 UTC · review handover
+
+Source bc117535f and export fc69c239c retrieve the full-width comparisons and match all 1,225 hashes. Compared both export Data trees and both source drafts and scene lists. They are identical to the build whose 24 packs and two library doors passed. The only pack warning is the hand lamp. The handover check lists six visual rows. Rechecked the lead comments and orders, with no further change. Resume on the dome skin and worn bindings at Gandranen. Do not replace the old study or model a ceiling of books.
+
+The user requested a stop close to the allowance limit. At 255 minutes after the last 17 point reading, the faster reported rate of 31 points per 551 minutes implies roughly 14.35 used and 2.65 remaining. There is no live meter. Another complete change, reading, export and verification cycle could exhaust that margin, so hand over the verified set now. The public review artifact remains the lead's to publish.
