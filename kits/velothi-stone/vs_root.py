@@ -250,6 +250,16 @@ def fork(seed=17):
     m=Mesh()
     rng=np.random.default_rng(seed)
     _limb(m,rng,_JAMB,10,4,exposed=True)
+    # Fine feeders double back into open joints. Their narrow ends
+    # disappear behind the lip of the broken drum.
+    for i in range(2,12):
+        for side in (-1,1):
+            t=np.linspace(0.,1.,10)
+            x,y,z,r=_JAMB[i]
+            X=x+.14*np.sin(t*4.9)-.54*t**4
+            Y=y+side*(t*rng.uniform(.36,.79)+.064*np.sin(8*t))
+            Z=z-t*rng.uniform(.28,.83)+.11*np.sin(7*t)
+            _limb(m,rng,np.stack([X,Y,Z,r*.29*(1-.87*t)],1),5,2)
     # Short runners peel off at successive knuckles and seek the inside
     # arris. Let the parent show through between them.
     for start,end,side in ((2,5,1),(4,7,-1),(7,10,1),(10,13,-1)):

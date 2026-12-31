@@ -3868,10 +3868,10 @@
   "sig": "STAT",
   "obnd": [
    372,
-   -6,
+   -22,
    -261,
    572,
-   64,
+   110,
    337
   ]
  },
@@ -3903,22 +3903,22 @@
   "model": "Argonia\\Velothi\\ARGVsAshCinders.nif",
   "sig": "STAT",
   "obnd": [
-   -56,
-   -45,
-   22,
-   109,
-   53,
-   448
+   -49,
+   -52,
+   17,
+   108,
+   62,
+   451
   ]
  },
  "ARGVsAshThroat": {
   "model": "Argonia\\Velothi\\ARGVsAshThroat.nif",
   "sig": "STAT",
   "obnd": [
-   -154,
+   -169,
    -80,
    -12,
-   130,
+   128,
    61,
    476
   ]
@@ -4287,24 +4287,24 @@
   "model": "Argonia\\Velothi\\ARGVsFallenApron.nif",
   "sig": "STAT",
   "obnd": [
-   543,
+   525,
    -104,
-   -7,
+   -11,
    864,
    125,
-   89
+   82
   ]
  },
  "ARGVsSpentAsh": {
   "model": "Argonia\\Velothi\\ARGVsSpentAsh.nif",
   "sig": "STAT",
   "obnd": [
-   546,
-   -78,
+   547,
+   -85,
    0,
-   764,
-   85,
-   89
+   773,
+   89,
+   82
   ]
  },
  "ARGVsPowder": {

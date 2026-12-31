@@ -451,3 +451,9 @@ High Doors rose from 87 / 89.17 to 93 / 94.3. Checked eight views. Bleached loos
 High Doors reached 95 whole and 95.25 detail. I kept the six extra camp containers for the packers, moving one basket and using a smaller measured one after the first trials caught a wall and uneven ground. All 19 camp placements pass. The first new soil sheet left abrupt banks. I followed the surface length through the ruts and mapped the broken crust by face. A first pass on curved threads cost 441,155 triangles in view because internal edges took fibres too. I removed paired edges, attached fibres to surviving cloth faces and rounded the strapped roll. The busiest street view now uses 365,046 triangles. The sheen and straight tears of the silk remain the weakest detail. All eight views inspected. Next is Ash Street.
 
 9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.
+
+### 31 December 2026 at 13:55 UTC
+
+Ash Street reached 94 whole and 94.6 detail after I lowered the rubble, banked powder against the fallen blocks and ran feeders down the split. I inspected eight street views and three votive close-ups. Adding eight entries to the family's goods list left the preview at 16 placements because the existing shelf was already full. The next pass will divide the front ledge by household and use smaller groups of measured items. Fine grit, the abrupt ends of the moss and the root tips are still short. High Doors also passed all four browser walks.
+
+9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.

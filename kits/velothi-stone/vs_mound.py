@@ -102,7 +102,10 @@ def spill(h, *, grains=False):
     for height in beds[2:-1]:
         lip=u*h-height-.04+.11*np.sin(4*v+height*6)+.07*v
         shelf+=np.exp(-(lip/np.where(lip>0,.166,.059))**2)
-    x+=.109*shelf
+    # Expose ledges between separate pockets of powder, with a
+    # slumped face below each pocket instead of a continuous curtain.
+    x+=.173*shelf-.245*(1-np.exp(-8*u))*(1.1+.58*np.sin(27*u+4*v))
+    x-=.105*np.sin(9*v+8*u)**4
     z=u*h-.085+.068*np.sin(10*y+16*u)+rng.uniform(-.017,.017,x.shape)
     bed=np.stack([x,y,z],2)
     if grains:
@@ -128,13 +131,13 @@ def spill(h, *, grains=False):
                 grit.tris(ASH,tri,tri@np.stack([along,np.cross(n,along)],1),shade)
         for top in tops[:-2]:
             # Powder catches on the projecting ends of both courses.
-            for i in range(7):
+            for i in range(19):
                 face=top[i%2]
-                weights=rng.dirichlet(1+6*(face[:,0]>face[:,0].mean()))
-                r=rng.uniform(.072,.174) if i<2 else rng.uniform(.018,.066)
-                flake(face,weights,r,rng.uniform(.17,.37),i<2)
+                weights=rng.dirichlet(1+13*(face[:,0]>face[:,0].mean()))
+                r=rng.uniform(.084,.194) if i<5 else rng.uniform(.018,.066)
+                flake(face,weights,r,rng.uniform(.28,.56),i<5)
         # Short branching trains, each with a larger shale chip at its foot.
-        for i in range(92):
+        for i in range(142):
             start=rng.integers(4,89)
             seam=rng.choice([-.49,-.32,-.11,.07,.29,.42]) + rng.uniform(-.09,.09)
             for j in range(7):
@@ -147,14 +150,14 @@ def spill(h, *, grains=False):
                 # face only the fine grains embedded in the bank remain.
                 n=unit(np.cross(face[1]-face[0],face[2]-face[0]))
                 r=rng.uniform(.069,.117) if j==0 else rng.uniform(.012,.052)
-                r*=.21+.91*max(0.,n[2])
+                r*=.46+.85*max(0.,n[2])
                 flake(face,rng.dirichlet([2,2,2]),r,rng.uniform(.082,.31),j==0)
         return grit
     tone=.261+.042*np.sin(7*v+3*u)-.16*v**2+.049*np.sin(45*u+7*v)-1.08*cut+.063*shelf
     c=(tone+rng.uniform(-.105,.113,tone.shape)).clip(.078,.48)[...,None]*[.87,.91,1.]
     # Powder fills the sharp corners of the runnels. Keep its shading
     # continuous across them and let the individual flakes catch light.
-    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c*.74,smooth=True)
+    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c*.89,smooth=True)
     # Cinders cut through the slope at the margins of the rills.
     for i in range(49):
         a=R.randrange(7,90)
@@ -238,12 +241,12 @@ def apron(level):
         cs,sn=math.cos(angle),math.sin(angle)
         shift=np.array([[cs,sn],[-sn,cs]])
         base=max(-.012,level(x,y))+.012
-        top=base+.52*h+tilt*a[:,1]+h*rng.uniform(-.06,.06,len(a))
+        top=base+.40*h+tilt*a[:,1]+h*rng.uniform(-.06,.06,len(a))
         def course(size,z):
             return np.c_[(a*size)@shift+[x,y],z]
         sole=course(.93,np.minimum(-.014+0*top,top-h))
-        rim=course(1.,top-h*rng.uniform(.18,.36,len(a)))
-        cap=course(rng.uniform(.77,.95,(len(a),1)),top)
+        rim=course(1.,top-h*rng.uniform(.21,.39,len(a)))
+        cap=course(rng.uniform(.57,.94,(len(a),1)),top)
         tone=rng.uniform(.77,1.16)
         for lower,upper,c in ((sole,rim,.87),(rim,cap,1.14)):
             for j in range(len(a)):
@@ -256,6 +259,19 @@ def apron(level):
         (9.53,-.87,.57,.42,.32,-.75,-.35),(10.02,.31,.42,.33,.29,.26,.32),
         (10.28,-.28,.36,.39,.19,.36,.29),(10.67,.82,.26,.19,.15,.81,.19)]
     for x,y,w,d,h,angle,tilt in pieces:
+        # Low hummocks of ash bank against each rock, with buried
+        # skirts following the same wash as the ground below.
+        snow=np.random.default_rng(round(x*100))
+        a,t=np.meshgrid(np.linspace(0,math.tau,35),np.linspace(0,1,10))
+        r=.19+t*(.62+.14*np.cos(5*a+x)+.078*np.sin(9*a))
+        X=x+w*r*np.cos(a)*math.cos(angle)-d*r*np.sin(a)*math.sin(angle)
+        Y=y+w*r*np.cos(a)*math.sin(angle)+d*r*np.sin(a)*math.cos(angle)
+        Z=np.maximum(0.,level(X,Y)+.012)
+        Z+=h*(.43*(1-t)**1.52+.058*np.sin(6*a+3*t)*(1-t))-.027*t**3
+        Z+=snow.uniform(-.015,.016,Z.shape)
+        Z[:,-1]=Z[:,0]
+        q=np.stack([X,Y,Z],2)
+        m.grid(ASH,q,q[...,:2]*1.31,(.43-.21*t)[...,None]*[.94,.91,.84],flip=True)
         fragment(x,y,w,d,h,angle,tilt)
         for _ in range(14):
             a=rng.uniform(0,math.tau)
@@ -557,7 +573,7 @@ def dust(level):
             top=point+(r-point)*.63+n*rng.uniform(.002,.009,(8,1))
             p=np.stack([r-.006*n,top],1)
             p=np.concatenate([p,p[:1]])
-            col=rng.uniform(.14,.31)
+            col=rng.uniform(.29,.48)
             m.grid(ASH,p,p[...,:2]*1.5,col,back=True)
             m.poly(ASH,top,top[:,:2]*1.5,col*1.34)
     # Millet-sized grains and small clods lodge in the crushed edges.
@@ -566,7 +582,7 @@ def dust(level):
     slabs=np.concatenate([p for p,*_ in rock.parts[FLOOR]+rock.parts[BRINE] if len(p)==6])
     ab,ac=(slabs[:,1:]-slabs[:,:1]).transpose(1,0,2)
     area=np.maximum(0,np.cross(ab,ac)[:,2])
-    for i in rng.choice(len(slabs),290,p=area/area.sum()):
+    for i in rng.choice(len(slabs),790,p=area/area.sum()):
         p=rng.dirichlet([.8,1.,1.])@slabs[i]
         n=unit(np.cross(ab[i],ac[i]))
         axis=unit(ab[i])
@@ -575,7 +591,7 @@ def dust(level):
         rim=p+r*(np.outer(np.sin(t),axis)+np.outer(np.cos(t),np.cross(n,axis)))-.004*n
         tip=np.broadcast_to(p+n*r*rng.uniform(.15,.46),rim.shape)
         tri=np.stack([np.roll(rim,-1,axis=0),rim,tip],1)
-        m.tris(ASH,tri,tri[...,:2]*1.7,rng.uniform(.09,.35))
+        m.tris(ASH,tri,tri[...,:2]*1.7,rng.uniform(.19,.52))
     return m
 
 

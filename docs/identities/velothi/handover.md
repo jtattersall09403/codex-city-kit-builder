@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 13:43 UTC
+## Current sitting, 31 December 2026 at 13:55 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 805 files of the earlier 5f96f2ec snapshot at export e1563356. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 807 files of the earlier 6d5edeb6 snapshot at export b8aa24fc. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -13,7 +13,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
-| ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
+| ash-street | 94 | 94.58 | 12 | short | C3 · Ash stretches into smooth steep facets with abrupt stone intersections. The study has finer crumbled transitions, fractured edges and a more gradual spread of grit. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
@@ -108,9 +108,9 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 13:43 UTC
+## Checkpoint on 31 December 2026 at 13:55 UTC
 
-High Doors reached 95 whole and 95.25 detail. I kept the six extra camp containers for the packers, moving one basket and using a smaller measured one after the first trials caught a wall and uneven ground. All 19 camp placements pass. The first new soil sheet left abrupt banks. I followed the surface length through the ruts and mapped the broken crust by face. A first pass on curved threads cost 441,155 triangles in view because internal edges took fibres too. I removed paired edges, attached fibres to surviving cloth faces and rounded the strapped roll. The busiest street view now uses 365,046 triangles. The sheen and straight tears of the silk remain the weakest detail. All eight views inspected. Next is Ash Street.
+Ash Street reached 94 whole and 94.6 detail after I lowered the rubble, banked powder against the fallen blocks and ran feeders down the split. I inspected eight street views and three votive close-ups. Adding eight entries to the family's goods list left the preview at 16 placements because the existing shelf was already full. The next pass will divide the front ledge by household and use smaller groups of measured items. Fine grit, the abrupt ends of the moss and the root tips are still short. High Doors also passed all four browser walks.
 
 9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.
 

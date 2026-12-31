@@ -149,10 +149,10 @@ def east():
 def gifts():
     y=Yard(s,"Mound","The family offering","the family from Archon","fresh fruit and the old lamp above the ash",
            (7.64,-4.,13.6,3.25),(13.4,-2.15,0,z),"the way up to the ancestor door",kind="temple",z=z,ground=False)
-    y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"glazed bowl|apple|baked ash yam|nightshade|bowl|beaker|apple|shell|baked ash yam|nightshade|apple|apple|apple|ash salts|apple|baked ash yam","offerings","fruit on the brow of the ledge","the family","full")
+    y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"glazed bowl|apple|baked ash yam|nightshade|bowl|beaker|apple|shell|baked ash yam|nightshade|apple|apple|apple|ash salts|apple|baked ash yam|apple|nightshade|shell|apple|baked ash yam|apple","offerings","fruit on the brow of the ledge","the family","full")
     # Two family groups leave their shares on either side of the
     # brazier. Keep its full .43 m radius free at the height of the pan.
-    for name,side,items in (("cakes",-1,"baked ash yam|apple|apple|baked ash yam|apple"),
+    for name,side,items in (("cakes",-1,"baked ash yam|apple|apple|baked ash yam|apple|apple|nightshade"),
                             ("harvest",1,"apple|apple|apple|baked ash yam|apple")):
         y.top(name,7.14,1.67+.813*side,z+.82,-P/2,(.61,.685,.37),items,
               "offerings","a share set apart beside the lamp","the family","full")
