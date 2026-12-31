@@ -8,6 +8,12 @@ The western altar stands left of the flooded ring. The ward stakes mark the stai
 
 ![Stair and altar on the rim](vanua-stair.jpg)
 
+## The leaning columns
+
+Five or six pointed arches open between the shaft and the outer petals. A smaller whorl rises through the centre.
+
+![The spring of a stone blossom](vanua-bud.jpg)
+
 ## From the pool
 
 Swim towards the daylight. The submerged flight reaches the ledge to the left of the crystal cup.
@@ -22,9 +28,9 @@ The stone arms turn back around a pierced opening. The raised leaves behind the 
 
 ## The oil store
 
-The largest vessel stands in the corner. The smaller two sit closer to the water. Carved stone petals wrap the silver bowls.
+The largest vessel stands in the corner. The smaller two sit closer to the water. Each vessel is hammered into ten lobes. Fine bronze wires follow the ridges, lip and foot.
 
-![Three oil vessels and the carved lilies behind them](vanua-oil-and-silver.jpg)
+![Three silver oil vessels beside the pool](vanua-oil-and-silver.jpg)
 
 ## The Bather’s Ring
 

@@ -403,3 +403,7 @@ Verified all 939 files in export c2ab1761a against 07779ec53 on a fresh take. Le
 Replaced the overlapping vessel plates with a continuous hammered body and wire in the ridges. The bronze sheet alone looked like wood on the trial, so used the kit's reflective silver-grey surface with bronze wire. Gave the luminous flower a carved stem and added a second cusp inside the waterline scales. The high canopy leaves the wall clear below. Use local copies of the stone modules where the flood reaches them to preserve the finish in other halls. Three jar footprint tests and one check on the stain join the stock tests. All nine basin tests passed.
 
 Rebuilt the crown around open lancets. Tried a view from the stair and one over the rim. Spread the trees along the parapet, took fine roots down into the water and added mats between the creepers. The trial outside used 397,650 triangles before export. Rebuilding all six places to check the exported version.
+
+### 14:55 UTC · review page
+
+The 65 stock tests, two furnishing solves and both route checks passed at 0ee8f2140. Replaced the progress pictures from the dressed runs so the bronze wire, ring and new capitals can be inspected independently of the export. The previous manifest remains the verified version while the joint build runs. The time estimate since the owner's last allowance update is about 12.8 percentage points at the earlier rate. It is an estimate from elapsed time only.
