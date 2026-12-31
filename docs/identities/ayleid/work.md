@@ -411,3 +411,9 @@ The 65 stock tests, two furnishing solves and both route checks passed at 0ee8f2
 ### 15:00 UTC · the basin passes
 
 Inspected all eighteen views and six comparison sheets. The seventh reading reaches 95 overall and 95.83 for the twelve squares. The new open branches scored 96. The weakest square is B1 at 90 for intact paving joints and limited growth across them. Keep this version. The rim view looks across the whole ring and the new projections do not obstruct the stair.
+
+### 15:04 UTC · joint build with the passed basin
+
+Inspected all seventeen indoor pictures and six sheets. The fourth BathHalls reading is 86 with mean 87.67. The ring sits correctly but the short square hook and missing fibres scored 54. The old root drape falls down negative local Y, into the wall on this fitting. Build a curved hook on a bronze plate, keep the eye datum and bring the fibres out into the room. The jar body now holds together but the ribs stop short and the tarnish needs variation. The flooded passage should draw the eye further in at the turn.
+
+The joint export includes 851 models, 68 distant versions and 54 maps. All 18,309 walk checks and seven door pairs passed. Recomputed both Vanua sight lists with the original cameras against the current reference IDs. Verified that the lookup and placement sets agree.
