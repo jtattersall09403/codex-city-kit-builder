@@ -28,8 +28,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 91 | 92.75 | Fourteenth reading. Carving 94 and vault 97. Deepen the break at the rim (88) and roughen the lower track (90). |
-| [BookTunnels](studies/close/BookTunnels.json) | 93 | 92.27 | Thirteenth reading. Improve the side recess (83), roll rims (88) and page edges (89). |
+| [library](studies/close/library.json) | 93 | 94.38 | Fifteenth reading. Rim 96. Churn the path toe (90), break up the blank face of the fallen masonry (91) and work on the door straps (93). |
+| [BookTunnels](studies/close/BookTunnels.json) | 95 | 94.91 | Fourteenth reading. Recess 98. Scroll edges 89, stamps and paging 91–94. One point short across eleven counted squares. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
