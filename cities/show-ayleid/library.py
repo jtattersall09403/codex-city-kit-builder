@@ -269,6 +269,7 @@ def inside():
         h.goods(f"case-{i}",["Skyrim.esm:"+key for key in items],why,"papers","some")
 
     h.put("AyReedRelief",A.reed_panel,-10.9,-21.5,4.1)
+    h.put("AySplitBrow",A.drowned_brow,12.4,-8.,1.4,pi/2)
     h.put("AyReedRelief",A.reed_panel,12.4,-11.,1.4,pi/2)
     h.thing("reading-stand","AyReaderStand",A.lectern,-10.46,-20.02,4.1,-.39,
             top=(.56,.47,1.04),size=(.82,.625,1.04),why="the last dry place for a reader beside the bench",

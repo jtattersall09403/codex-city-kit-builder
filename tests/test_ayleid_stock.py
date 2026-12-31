@@ -994,3 +994,24 @@ def test_tablet_base_sits_flat_below_rough_edge(kit):
         assert all(np.isfinite(a).all() for a in (p,uv,c,n))
         assert p[...,2].min()==pytest.approx(.64)
         assert np.max(abs(p[...,0]))<=.123
+
+
+def test_broken_brow_stays_above_the_three_packs(kit):
+    import aisles_ay as aisle
+    m=aisle.drowned_brow()
+    p=np.concatenate([p.reshape(-1,3) for p,*_ in m.merged().values()])
+    assert abs(p[:,0]).max()<1.5
+    assert p[:,2].min()>1.25
+    assert p[:,2].max()<3.6
+    # Low, trailing tips cannot reach more than half a metre into the room.
+    assert p[p[:,2]<1.85,1].max()<.5
+    assert 0<m.count<5400
+
+
+def test_archive_niche_inset_faces_reader(kit):
+    import aisles_ay as aisle
+    from stock import FLOOD
+    p=aisle.wall().merged()[FLOOD][0]
+    normal=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+    assert np.all(normal[:,1]>0.)
+    assert 0<p[...,1].min()<p[...,1].max()<.02

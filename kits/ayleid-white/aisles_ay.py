@@ -185,6 +185,29 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
                 uv=[(.36,.22),(.371,.35),(.38,.72)]
                 panel(a,1,paper*wear.uniform(.91,1.24),uv)
                 panel(a[::-1],1,paper*.85,uv[::-1])
+        # On flat stacks the head and tail are visible as well. Separate
+        # leaves there too, with one corner dog-eared under the next.
+        if abs(axes[0,2])>.9:
+            for i in range(1,steps,2):
+                x,cut,lo,hi,_=sections[i]
+                for sign in (-1,1):
+                    lip_z=hi if sign>0 else lo
+                    length=wear.uniform(.047,.133)
+                    start=cut+wear.uniform(.008,.046)
+                    rise=wear.uniform(.002,.007)
+                    for j in range(4):
+                        u=.024+.952*j/4
+                        v=.024+.952*(j+1)/4
+                        def edge(t,free):
+                            y=start+t*length
+                            if not free:
+                                return [x,y,lip_z-sign*.016]
+                            curl=.002*math.sin(t*math.pi)
+                            return [x+curl*sign,y,lip_z+sign*(rise+curl-.016*t**4)]
+                        face=[edge(u,False),edge(v,False),edge(v,True),edge(u,True)]
+                        uv=[(.371,u),(.371,v),(.378,v),(.378,u)]
+                        panel(face,1,paper*1.07,uv)
+                        panel(face[::-1],1,paper*.68,uv[::-1])
     arc=np.array([[w,d,0],[w*.65,d+.011,0],[0,d+.015,0],[-w*.65,d+.011,0],[-w,d,0]])
     panel([arc[4],arc[0],arc[0]+[0,0,h],arc[4]+[0,0,h]],0,hue*.54,rim)
     for z,order in ((0,[4,3,2,1,0]),(h,[0,1,2,3,4])):
@@ -226,13 +249,13 @@ def _roll(m,g,x,z,r,depth,sides=16):
     cs,sn=np.cos(a),np.sin(a)
     torn=np.interp(np.linspace(0.,16.,len(a)),np.arange(17),g.uniform(-.003,.003,17))
     torn[-1]=torn[0]
-    edge=out+torn*1.74+.008*np.sin(2*a)+.006*np.cos(3*a)+.009*np.sin(phase+a)
+    edge=out+torn*1.74+.005*np.sin(2*a)+.004*np.cos(3*a)+.009*np.sin(phase+a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
-    bore=r*g.uniform(.395,.653)*(1.+.085*sn-.043*np.cos(3*a))
+    bore=r*g.uniform(.537,.706)*(1.+.085*sn-.043*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
     # inwards and the exposed cut end towards the reader.
     radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
-    y=np.array([np.full_like(a,.04),edge,edge-.007,edge-.147])
+    y=np.array([np.full_like(a,.04),edge,edge-.003,edge-.147])
     P=np.stack((x+radius*cs,y,z+radius*sn),2)
     UV=np.stack(np.broadcast_arrays(a*r/4,np.array([0.,.09,.1,.13])[:,None]),2)
     tones=np.array([.36,1.,.79,.067])[:,None,None]*col
@@ -247,12 +270,12 @@ def _roll(m,g,x,z,r,depth,sides=16):
     m.poly(WHITE,P[-1,-2::-1],col=.046)
     # The spiralling rim buckles and turns back over itself. Sink the
     # inner edge through the cut face so there is no gap at the crease.
-    ids=np.arange((sides*2 if sides>16 else sides*3//2)+1)%sides
+    ids=np.arange((sides*3 if sides>16 else sides*3//2)+1)%sides
     t=np.linspace(.014,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
     v=np.stack([cs[ids],0*ids,sn[ids]],1)
     f=t[:,0]*math.pi
-    height=.004+.002*np.sin(12*f+phase)+.012*np.sin(f)**2*np.sin(4*f+phase)**4
+    height=.003+.001*np.sin(12*f+phase)+.009*np.sin(f)**2*np.sin(4*f+phase)**4
     lip=q+(.001+.16*height[:,None])*v
     lip[:,1]+=height
     root=q-.002*v-[0.,.003,0.]
@@ -714,6 +737,40 @@ def wall(width=3.,high=3.6,seed=0):
     bays.run(m,bays.PLINTH,0,width,0,bays.band("mould"))
     bays.run(m,[(0.,0),(.04,.03),(.04,.37),(.14,.42),(.18,.56)],
              0,width,high-.56,bays.band("script"))
+    if width==3.:
+        from stock import FLOOD
+        # Bed the metal tree in a darker inset. Its arched head follows the
+        # same springing as the roll above it. Joints die under that roll.
+        arc=B.outline(.94,1.31,2.,.014,n=14)
+        fraction=np.linspace(0.,1.,9)[:,None]
+        X=np.broadcast_to(arc[None,:,0],(len(fraction),len(arc)))
+        Z=.19+fraction*(arc[None,:,2]-.19)
+        web=np.stack([width*.5+X,.012+.004*np.sin(7*X+Z),Z],2)
+        tone=(.61+.08*np.sin(11*X+Z)+.06*np.cos(4*Z-X*3))
+        tone[[0,-1]]*=.58
+        tone[:,[0,-1]]*=.46
+        m.grid(FLOOD,web,web[:,:,[0,2]]/4,tone)
+        # Waterleaf capitals with a line of bronze running up the jambs.
+        for s in (-1.,1.):
+            centre=np.array([1.5+s*1.333,.067,1.68])
+            for j in range(-2,3):
+                p=centre+[.061*j,.043-.016*abs(j),0]
+                B.bead(m,[p-[0,0,1.56],p,p+[.012*j,.035,.26]],.039,WHITE,n=8)
+                B.folio(m,p,p+[.026*j,.038,.34-.025*abs(j)],(0,1,0),
+                        .05,.074,.048,WHITE,n=6)
+            p=centre+[0,.086,0]
+            B.bead(m,[p-[0,0,1.52],p,p+[0,.04,.255]],.017,BRONZE.mat)
+            for j in (-1,1):
+                path=B.outline(.92,1.31,2.,.103)
+                path=path[:10] if s>0 else path[9:]
+                path[:,0]=1.5+path[:,0]*(1+j*.056)
+                path[:,2]+=j*.068*(path[:,2]-2)
+                B.bead(m,path,.029,BRONZE.mat,n=6)
+        for i in range(0,len(arc)-1,2):
+            a,b=arc[i],arc[i+2]
+            u=(a+b)*.5
+            tip=1.5+u[0]*.85,.076,1.95+(u[2]-2)*.85
+            B.folio(m,u+[1.5,.042,0],tip,(0,1,0),.063,.054,.004,WHITE,n=5)
     # Carve a flowering branch into the arch above the furniture.
     for i in range(-3,4):
         a = i*.37
@@ -869,6 +926,46 @@ def bracket():
     """Join the projecting crystal cups to the wall between the niches."""
     m = Mesh()
     slab(m,TRIM,-.077,-.414,.077,.042,-.122,.111,.016,under=True,row=bays.band("knots"))
+    return m
+
+
+def drowned_brow():
+    """The end of a root enters above the middle sack through a split in the arch."""
+    import bloom_ay as B
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng("pack arch")
+    cover=bays.m_cover(m)
+    # The blocks turn with the intrados and break into shorter splinters
+    # under the heaviest root. Keep the whole projection above the player.
+    path=B.outline(.925,1.225,1.975,.115,n=22)
+    for i in range(0,len(path)-1,2):
+        u=path[i:i+3]
+        line=u.copy()
+        line[:,0]*=.99
+        line[:,1]=.089+g.uniform(.01,.066)
+        if i in (26,28,30):
+            line[:,1]=.032
+        B.bead(m,line,.121,FLOOD,tone=g.uniform(.53,.94),n=9,depth=1.38)
+        for j in range(2):
+            at=(line[j]+line[j+1])*.5
+            at[1]+=.097
+            bays.block(m,at,g,g.uniform(.092,.18),FLOOD,g.uniform(.62,1.))
+    def strand(points,radius,steps):
+        line=roots._curve(np.array(points),steps)
+        roots._root(cover,line,np.linspace(radius,.008,steps),8,g.uniform(-2.,2.),1.08)
+        return line
+    root=strand([(-.58,-.025,3.21),(-.69,.226,3.025),(-.72,.358,2.83),
+                 (-.89,.394,2.69),(-1.04,.355,2.42),(-1.21,.3,2.29),
+                 (-1.27,.24,2.03),(-1.14,.107,1.82),(-1.19,-.012,1.39)],.093,37)
+    vine=strand([root[9],(-.623,.33,2.54),(-.535,.173,2.39),
+                 (-.427,.074,2.09),(-.459,-.018,1.85)],.052,21)
+    strand([root[16],(-.96,.307,2.19),(-1.02,.103,1.88),(-.84,.013,1.59)],.043,18)
+    for stem,indices in ((root,(7,10,13,16,18,22,26)),(vine,(5,9,13))):
+        for k in indices:
+            at=stem[k]+[0.,.034,0.]
+            roots._ivy(m,g,at,np.array([0.,1.,0.]),g.uniform(.145,.274),g.uniform(.23,.66))
     return m
 
 

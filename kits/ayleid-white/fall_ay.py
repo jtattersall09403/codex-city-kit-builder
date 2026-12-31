@@ -83,12 +83,35 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         for k in (len(ring)//3, len(ring)*3//4):
             bite=(.61+.36*math.sin(k+seed))*proud
             ring[k,2:9] -= bite*out[start+k]
+        if j in (0,2):
+            # A fissure runs across the raised face. Its two cheeks are
+            # parts of the same stone, joined at the recessed bed.
+            crack=bays.rng(f"rib cleft {seed}")
+            k=min(len(ring)-3,max(2,len(ring)//2+seed%3-1+(2 if j==0 else 0)))
+            tangent=np.cross(up[start+k],front[start+k])
+            lengthwise=crack.uniform(-.049,.049,(len(section),1))
+            notch=np.maximum(0.,np.array(section)[:,1,None]+.47)
+            bed=ring[k]-notch*out[start+k]*proud*.94
+            left=ring[k]+lengthwise*tangent-.077*tangent
+            right=ring[k]+lengthwise*tangent+.071*tangent
+            left-=crack.uniform(.004,.34*proud,notch.shape)*notch*out[start+k]
+            right-=crack.uniform(.008,.25*proud,notch.shape)*notch*out[start+k]
+            for a,b in ((left,bed),(bed,right)):
+                border=np.array([a,b])
+                uv=np.stack(np.broadcast_arrays(np.linspace(0.,.091,len(a)),[[0.],[.06]]),2)
+                tone=[.79,.39] if a is left else [.39,.83]
+                m.grid(RAIN,border,uv,np.repeat(tone,len(a)).reshape(2,-1),smooth=False,back=True)
+            # Cut out the old span so the fracture is open to the light.
+            ring[k]=left
+            ring=np.insert(ring,k+1,right,axis=0)
         ring = np.concatenate([ring,ring[:,:1]],axis=1)
         v = np.linspace(*bays.band("mould"),ring.shape[1])
-        uv = np.stack(np.broadcast_arrays(t[span,None]/4,v),2)
+        uv = np.stack(np.broadcast_arrays(np.linspace(t[start],t[stop-1],len(ring))[:,None]/4,v),2)
         salt=np.exp(-((np.arange(len(ring))[:,None]-len(ring)//3)/.84)**2)
         tint=.89-.41*salt+.079*np.sin(ring[...,0]*34+ring[...,2]*27)
-        m.grid(TRIM,ring,uv,tint,smooth=False,back=True)
+        spans=(slice(None,k+1),slice(k+1,None)) if j in (0,2) else (slice(None),)
+        for part in spans:
+            m.grid(TRIM,ring[part],uv[part],tint[part],smooth=False,back=True)
         for i,k in ((0,start),(-1,stop-1)):
             jag(m,WHITE,ring[i,:-1],np.cross(up[k],front[k])*(1 if i else -1),g,.049,.72)
     # A fan of leaves at the junction with a hoop. On some fragments

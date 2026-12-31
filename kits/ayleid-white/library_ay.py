@@ -856,7 +856,7 @@ def margin(grid,seed):
     from stock import FLOOD
     m=Mesh()
     g=bays.rng(f"verge {seed}")
-    for j in range(10):
+    for j in range(9):
         centre=g.uniform(-15.25,-1.55)
         reach=g.uniform(.66,1.64)
         for k in range(16):
@@ -864,6 +864,14 @@ def margin(grid,seed):
             x=trail(y)+(-1)**seed*(reach+g.uniform(-.47,.47))
             r=min(.17*abs(x-trail(y)),g.uniform(.133,.295) if k<4 else g.uniform(.017,.11))
             shingle(m,grid,g,x,y,r,FLOOD if k%3 else SILT,g.uniform(.39,.85))
+    # Small, partly buried fans wash out across the middle of the track.
+    for j in range(5):
+        base=-15.46+2.76*j+g.uniform(-.31,1.24)
+        shift=g.uniform(-.7,.7)
+        for k in range(6):
+            y=base+.073*k+g.uniform(-.12,.12)
+            x=trail(y)+shift+(-1)**seed*(.093*k+g.uniform(-.091,.091))
+            shingle(m,grid,g,x,y,g.uniform(.024,.086),FLOOD if k%2 else SILT,g.uniform(.45,.78))
     return m
 
 
@@ -1223,14 +1231,24 @@ def carved_web(index, height=6.65):
         origin=point(.5+skew,.085,.014)
         for sign in (-1,1):
             for slot in range(2):
-                clipped=pattern==0 and sign<0 and slot==1
+                clipped=(pattern==0 and sign<0 and slot==1) or (pattern==3 and sign>0)
+                if pattern==3 and slot==1 and sign>0:
+                    continue
                 v=(.29 if clipped else .41+.31*slot)+.043*math.sin(sign*index+j)
                 tip=point(.5+sign*(.31-.12*slot)+skew,v,.053)
                 bloom.folio(m,origin,tip,outward,.122,.13,.065,FLOOD,g.uniform(.77,.91),6)
             # A second cut sits within the first pointed frame.
-            t=np.linspace(0.,.65 if pattern==2 and sign>0 else 1.,10)
+            extent={(2,1):.65,(3,1):.34,(0,-1):.57}.get((pattern,sign),1.)
+            t=np.linspace(0.,extent,10)
             arc=np.stack([point(.5+sign*.354*math.sin(math.pi*q**.89),.08+.79*q,.034) for q in t])
             bloom.bead(m,arc,.032,FLOOD,outward,.74,n=5)
+        if pattern in (0,2,3):
+            # Flecks of stone on the scar where the short branch broke.
+            hand=-1 if pattern==0 else 1
+            for k in range(2):
+                q={0:.57,2:.65,3:.34}[pattern]+g.uniform(-.074,.087)
+                position=point(.5+hand*.354*math.sin(math.pi*q**.89),.08+.79*q,.005)
+                bays.block(m,position,g,g.uniform(.047,.129),FLOOD,g.uniform(.42,.83))
         if pattern in (1,4):
             for sign in (-1,1):
                 bloom.folio(m,origin,point(.5+sign*.071,.798,.039),outward,.083,.164,.042,n=7)
@@ -1272,6 +1290,24 @@ def fractured_lip(hand,seed=103):
         for k in range(len(q)):
             b=(k+1)%len(q)
             bays.toward(m,FLOOD,[inner[k],inner[b],edge[b],edge[k]],p+2*q[k],g.uniform(.46,.86))
+        # Thin beds shear independently. Keep the root of each layer set
+        # inside the stone and let only its outer break overhang the gap.
+        chip=bays.rng(f"torn beds {hand} {j}")
+        for level in (-.12,.018,.136):
+            centre=p+n*level+along*chip.uniform(-.075,.075)
+            drift=chip.uniform(-.3,.3)
+            half=chip.uniform(.66,1.47)*span
+            reach=chip.uniform(.20,.41)
+            angles=np.arange(8)*math.tau/8
+            offsets=half*np.cos(angles)
+            shape=np.outer(offsets,along)+np.outer(.043*np.sin(angles)+drift*offsets,n)
+            root=centre+shape-.13*side
+            rim=centre+shape*chip.uniform(.58,1.06,(8,1))+side*chip.uniform(.54*reach,reach,(8,1))
+            for k in range(8):
+                b=(k+1)%8
+                bays.toward(m,FLOOD,[root[k],root[b],rim[b],rim[k]],centre+shape[k]*3,
+                            chip.uniform(.36,.88))
+            jag(m,FLOOD,rim,side,chip,.071,.57)
         if j%3==1:
             continue
         # Narrow woody runners lodge along the projecting spalls.

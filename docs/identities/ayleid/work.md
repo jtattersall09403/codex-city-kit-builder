@@ -673,3 +673,9 @@ Viewed all twelve pairs for each space. The exterior rose to 91 and 92.75, the i
 ### 22:15 UTC · joint export
 
 The 1,029 bases cover 894 outdoor and 3,041 indoor placements. Checked all seven door pairs and 18,247 walk points. The full handover command reports the two unfinished Gandranen studies and the four later studies only. Publish now so the Explorer can take the current set while the niche and broken stone are being worked on.
+
+### 22:25 UTC · the pack wall and track
+
+Published 650b02a5d with 08c4816e6 on PR 26. Matched 1,185 hashes. The 24 files repacked and the two library door walks passed. As before, the packer flags Gemin's hand lamp.
+
+Deepened the wall behind the packs. The damp field faces the room and its turns follow the existing mouldings. Added a broken arch at the dampest bay and brought a root through it. The lowest tip clears the floor by 1.38 m. Kept the sacks and loose finds where they were. Opened up the parchment cores and lifted individual page edges in the flat stacks. Split the roll on the fallen stone, exposed three beds at the dome breach and washed gravel across the path. Cut the trial chip count from five to two per damaged spray to keep the stone layers. All 99 tests and 24 goods groups passed. Checked the 57 m and 110.7 m paths against drawn stone and solids. The faster 31 point estimate after 197 minutes leaves about 5.9 points. Keep the next export and checks inside that margin.
