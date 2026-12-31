@@ -1399,6 +1399,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/379021067a47a781",
+   "mesh": "ARGVsWindowLoad",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/f8e8c134526fc53c",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1415,6 +1429,20 @@
   {
    "id": "velothi/8709a6c5e8635e79",
    "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/2d068b6e296c6c6e",
+   "mesh": "ARGVsWindowLoad",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1455,6 +1483,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/3db7e79e15af22c2",
+   "mesh": "ARGVsWindowLoad",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/c23f3672951345cb",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1483,6 +1525,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/66c3cf5c8c006742",
+   "mesh": "ARGVsWindowLoad",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/8b015eb1aa1c2418",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1499,6 +1555,20 @@
   {
    "id": "velothi/649667fb1f101642",
    "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/5b2f54fd215b4dac",
+   "mesh": "ARGVsWindowLoad",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1555,6 +1625,20 @@
   {
    "id": "velothi/0afa044252aaf492",
    "mesh": "ARGVsLandingWear",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/79174493bd6bcf8f",
+   "mesh": "ARGVsStairRepairs",
    "type": "STAT",
    "slot": null,
    "position": [

@@ -20,7 +20,7 @@ def barn(s):
     r.put("BarnLip",F.barn_lip,0,-3.59)
     r.put("BarnWear",lambda:F.worn_floor(17),big=True)
     r.put("LanternShoe",F.bolt_trim,3.56,-2.13,-P/2,2.63)
-    r.put("BarnTiles",F.ceiling)
+    r.put("BarnTiles",F.ceiling,big=True)
     for i in range(4):
         a=-i*P/2
         x,y=3.58*math.sin(a),-3.58*math.cos(a)
@@ -34,6 +34,8 @@ def barn(s):
     for y in (-3.42,-1.2888,1.2888,3.42):
         j=round(y*10)
         r.put(f"TieChecks{j+40}",lambda j=j:F.seasoning(65+j),0,y,0,3.11)
+        peak=4.2+1.5*min(1,(3.58-abs(y))/(.85*3.58))-.09
+        r.put("KingPost"+str(abs(j)),lambda peak=peak:F.brace_saddle(peak),0,y,0,3.11)
         r.put("TieShoes",F.tie_shoes,0,y,0,3.11)
         r.put("BraceSeats",F.corbels,0,y,0,3.11)
     r.door("velothi/barn/in",0,-3.74,0,P,"back to the bend", "velothi/barn")
@@ -77,10 +79,12 @@ def calf(s):
     r.put("CalfCrown",F.crown_socket,0,0,0,6.2)
     for j in range(-2,3):
         r.put("CalfSill",F.calf_sill,0.,0.,j*P/7)
+        r.put("WindowLoad",F.hood_stones,0.,0.,j*P/7)
         r.put("CalfLight",F.calf_light,0.,0.,j*P/7)
     r.put("CalfLoft",F.loft)
     r.put("LandingWhips",F.rail_ends,big=True)
     r.put("LandingWear",F.tread_guards,big=True)
+    r.put("StairRepairs",F.stringer_repairs,big=True)
     r.put("WatchRail",F.watch_rail,big=True)
     r.lamp("bed-light","cage",-1.28,2.19,4.16,drop=.81,colour=(1.,.45,.21))
     r.lamp("west-pen","cage",-2.82,1.51,2.12,drop=.69,light=False,why="the north light falls across the west pen")

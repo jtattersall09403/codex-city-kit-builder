@@ -339,36 +339,77 @@ def tie_shoes(span=7.16,seed=8):
     return m
 
 
+def brace_saddle(peak,width=3.58):
+    """Tusk-tenoned seats on either side of the central king post."""
+    m=Mesh()
+    for s in (-1,1):
+        start=np.array([0.,0.,.24])
+        end=np.array([s*width*.43,0.,4.2+(peak-4.2)*.57-.1-3.11])
+        brace=end-start
+        for y in (-.074,.074):
+            craft.member(m,(0,y,.14),(s*.64,y,.14),.109,.167,DARK,"beam1",arris=.017)
+            craft.member(m,(s*.086,y,.12),(s*.086,y,.59),.126,.121,WOOD,"beam1",arris=.016)
+            craft.member(m,(s*.165,y,.205),start+.31*brace+[0,y,0],
+                         .107,.127,WOOD,"beam0",arris=.011)
+            slope=np.array([s*.29,0.,(4.10-peak)*.29/width])
+            q=end+[0,y,.014]
+            craft.member(m,q-slope,q+slope,.121,.161,DARK,"beam1",arris=.015)
+            craft.member(m,q-.236*brace,q,.103,.127,WOOD,"beam1",arris=.014)
+        for p in (start+brace*.19,end-.124*brace):
+            craft.hoop(m,p,brace,.312,.173,.06,BRZ,"strap")
+            craft.pin(m,p-[0,.19,0],p+[0,.19,0],.026,BRZ,"plate")
+        for dx in (.16,.47):
+            craft.pin(m,(s*dx,-.168,.14),(s*dx,.168,.14),.026,BRZ,"bar")
+    return m
+
+
 def ceiling(a=3.58,b=3.58,h=4.2,rise=1.5,seed=9):
-    """Laid underside of the hipped slab roof. The supporting ties are separate."""
-    from vs_stock import BRINE
+    """Four pitches of staggered stone, with a chipped return into every joint."""
+    from vs_stock import BRINE,Z
     m=Mesh()
     rng=np.random.default_rng(seed)
     tip=b-.85*a
-    for s in (-1,1):
+    for face in range(4):
+        s=(-1)**face
         for j in range(6):
-            for k in range(8):
-                u,v=np.meshgrid(np.array([k+.027,k+.973])/8,np.array([j+.033,j+.967])/6)
-                x=s*a*(1-v)
-                y=(u*2-1)*(b*(1-v)+tip*v)
-                z=h+rise*v-rng.uniform(.093,.184)+rng.uniform(-.021,.023,x.shape)
-                p=np.stack([x,y,z],2)
-                uv=np.stack([.56*y,.51+.55*(x-x.mean())],2)+[rng.random(),0.]
-                # Weathered, blunt arrises face the rafters.
-                inset=p.mean((0,1))+.86*(p-p.mean((0,1)))-[0,0,.046]
-                m.grid(BRINE,inset,uv,rng.uniform(.83,1.37),back=True)
-                rim=inset.reshape(4,3)[[0,1,3,2]]
-                q=p.reshape(4,3)[[0,1,3,2]]
-                for i in range(4):
-                    p0,p1=q[i-1],q[i]
-                    m.quad(WALL,rim[i-1],rim[i],p1,p0,None,.83)
-                    m.quad(WALL,p0,p1,p1+[0,0,.218],p0+[0,0,.218],None,.59)
+            count=max(1,round((1-(j+.5)/6)*8)+(1 if face<2 else 0))
+            cuts=np.linspace(0,1,count+1)
+            cuts[1:-1]+=rng.uniform(-.16,.16,count-1)/count
+            for k in range(count):
+                # Each ring runs clockwise when seen from above.
+                lo,hi=cuts[k]+.008/count,cuts[k+1]-.008/count
+                top,bottom=(j+.983)/6,(j+.014)/6
+                edges=np.array([[lo,bottom],[hi,bottom],[hi,top],[lo,top]])
+                t=np.linspace(0,1,5,endpoint=False)[:,None,None]
+                u,v=((1-t)*edges+t*np.roll(edges,-1,axis=0)).transpose(2,1,0).reshape(2,-1)
+                if face<2:
+                    x=s*a*(1-v)
+                    y=(u*2-1)*(b*(1-v)+tip*v)
+                else:
+                    x=(u*2-1)*a*(1-v)
+                    y=s*(b*(1-v)+tip*v)
+                z=h+rise*v-rng.uniform(.084,.184)+rng.uniform(-.012,.012,len(v))
+                p=np.stack([x,y,z],1)
+                if np.cross(p[5]-p[0],p[10]-p[0])[2]>0:
+                    p=p[::-1]
+                loss=rng.uniform(.026,.117,len(p))
+                loss[rng.integers(len(p))]=.22
+                inset=(p.mean(0)-p)*loss[:,None]
+                rim=np.array([p+inset-Z*.036,p+inset*.31-Z*.022,p,p+Z*.213])
+                loop=np.r_[0:len(p),0]
+                uv=np.stack(np.broadcast_arrays(np.arange(len(loop))*.05,
+                           np.array([.78,.73,.68,.44])[:,None]),2)
+                m.grid(BRINE,rim[:,loop],uv,np.repeat(np.array([1.28,.96,.71,.47])[:,None],len(loop),1),flip=True)
+                lid=rim[0]
+                centre=lid.mean(0)-Z*.006
+                tris=np.stack([lid,np.roll(lid,-1,0),np.broadcast_to(centre,lid.shape)],1)
+                m.tris(BRINE,tris,tris[...,:2]*.48+rng.random(2),rng.uniform(.79,1.31))
     return m
 
 
 def worn_floor(seed):
     """Two wheel tracks, shallower and wider where carts stop to unload."""
-    from vs_stock import BRINE,noise2
+    from vs_stock import noise2
     m=Mesh()
     rng=np.random.default_rng(seed)
     from vs_scarp import _shale
@@ -379,7 +420,7 @@ def worn_floor(seed):
         cuts[1:-1]+=rng.uniform(-.32,.32,5)
         for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
             # Concentrate samples in the short bevel around the worn centre.
-            t=.5+.5*np.sin(np.linspace(-math.pi/2,math.pi/2,19))
+            t=.5+.5*np.sin(np.linspace(-math.pi/2,math.pi/2,22))
             x,y=np.meshgrid(a+.006+t*(b-a-.012),south+.006+t*(north-south-.012))
             x+=.024*np.sin(y*4.2+j)+.006*np.sin(y*19)
             y+=.019*np.sin(3*x)+.014*np.sin(x*6.3)
@@ -392,19 +433,28 @@ def worn_floor(seed):
             grit=noise2(x*18,y*18,33)
             worn=noise2(3*x,3*y,42)
             fracture=np.exp(-((dx+dy)/rng.uniform(.087,.22))**2)
-            z=rng.uniform(.057,.078)+.006*grit+.012*worn-.033*track
-            z-=np.exp(-rim*34)*(.069+.033*grit)+fracture*(.061+.037*worn)
-            # Fractures run inward from a single edge and feather out.
+            # Fractures run inward from a single edge. Keep the middle
+            # of each flag level and constrain the bevel to a few cm.
             crack=dx+.18*dy+.057*grit-.17
             split=np.exp(-(crack/.032)**2)*np.clip(.92-2.1*dy,0,1)
-            z+=.009*lip-.042*split
+            pits=np.clip((-grit-.31)*2.6,0.,1.)*(1-track)*rng.uniform(.16,1.15)
+            chip=np.clip(1-rim/(.032+.014*worn),0.,1.)
+            z=rng.uniform(.042,.065)-chip*(.061+.032*grit)-fracture*.041
+            z+=.0015*grit+.002*worn-.012*track-.024*split-.013*pits
             q=np.stack([x,y,z],2)
-            tex=x if i%2 else y
-            u=y if i%2 else x
-            uv=np.stack([u*.48+rng.random(),rng.uniform(.62,.72)+
-                         (tex-tex.mean())*.61/max(1.27,np.ptp(tex))],2)
-            colour=np.clip(.63+.18*worn-.45*track+.24*lip-.32*split+.058*grit-.44*np.exp(-rim*29),.08,1.4)
-            m.grid(BRINE,q,uv,colour[...,None]*[.79,.84,.87],True)
+            # Sample bare basalt in metres. The sloping salt band stays
+            # below the exposed face. Vary direction between adjacent flags.
+            from vs_stock import BRINE
+            u,v=(x,y) if (i+j)%2 else (y,-x)
+            scale=min(.49,.58/max(np.ptp(u),np.ptp(v)))
+            uv=np.stack([u*scale+rng.random(),.58+(v-v.mean())*scale],2)
+            colour=np.clip(.95+.21*worn-.29*track+.13*lip-.43*split+.083*grit-.52*chip-.26*pits,.13,1.41)
+            m.grid(BRINE,q,uv,colour[...,None]*[.69,.68,.73],False)
+            for row in range(2,17,3):
+                for col in np.flatnonzero(lip[row]>.62):
+                    origin=q[row,col].copy()
+                    origin[2]-=.006
+                    _shale(m,rng,origin,rng.uniform(.014,.031))
             for k in range(7):
                 origin=q[rng.integers(1,4),rng.integers(1,5)].copy()
                 origin[2]=.007
@@ -453,10 +503,10 @@ def seasoning(seed):
 def barn_lip():
     from vs_stock import BRINE
     m=Mesh()
-    x,y=np.meshgrid(np.linspace(-.83,.83,81),np.linspace(-.12,.083,13))
+    x,y=np.meshgrid(np.linspace(-.83,.83,81),np.linspace(-.12,.225,17))
     d=abs(x+.031)-.535
     wear=np.exp(-(d/.102)**2)
-    z=.068-.034*wear-.087*((y+.019)/.101)**6+.007*np.sin(31*x)
+    z=.102-.042*wear-.094*((y-.052)/.173)**6+.008*np.sin(31*x)+.004*np.cos(57*x+y*9)
     p=np.stack([x,y,z],2)
     col=(.78-.5*wear)[...,None]*[.79,.84,.87]
     m.grid(BRINE,p,p[...,:2]*.51+[0,.72],col,True)
@@ -731,4 +781,57 @@ def watch_rail():
         for j,c in enumerate(p[-1,::2]):
             tube(m,ROPE.mat,[c,c-.035*Z,c-.061*Z+[.006,.009,.017*math.sin(j)]],
                  [.007,.006,.003],4,(1.3,.92,.56))
+    return m
+
+
+def stringer_repairs(seed=48):
+    """Split string held by copper dogs. Bind only the rubbed handholds between posts."""
+    from vs_stock import ASH,tube,unit
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    delta=np.array([0.,3.25,LEVEL])
+    x=np.array([1.,0.,0.])
+    u=unit(delta)
+    v=np.cross(x,u)
+    origin=np.array([-1.646,-3.49,.45*LEVEL/13])
+    # A stepped check along the lower part of the grain, held closed
+    # by the straps. The surface of the string lies .021 beyond its axis.
+    for j in range(8):
+        t=np.linspace(.024+j*.103,.143+j*.103,17)
+        offset=rng.uniform(-.097,.091)+rng.uniform(-.007,.007,len(t))
+        p=origin+.023*x+t[:,None]*delta+offset[:,None]*v
+        tube(m,ASH,p,.001+.005*np.sin(math.pi*np.linspace(0,1,len(t))),4,(.12,.064,.035))
+    for j in (1,3,7,11):
+        c=origin+(j+.19)*delta/13
+        craft.member(m,c+.026*x-.139*v,c+.026*x+.139*v,.062,.018,BRZ,"strap",up=x,arris=.004)
+        for side in (-1,1):
+            p=c+side*.109*v
+            craft.turned(m,p,x,[(0,.023),(.039,.026),(.046,.017),(.056,.008)],BRZ,"plate",7)
+    for j in (1,4,7,10):
+        c=np.array([-1.67,-3.51,LEVEL/26+.76])+np.array([0,3.29,LEVEL])*(j+.45)/13
+        for k in range(3):
+            phi=np.linspace(0,math.tau*6,61)+k*math.tau/3
+            q=c+np.linspace(-.154,.154,len(phi))[:,None]*u+.046*(np.sin(phi)[:,None]*v+np.cos(phi)[:,None]*x)
+            tube(m,ASH,q,.009,5,(.81,.49,.21) if k!=1 else (.44,.22,.12))
+        for side in (-1,1):
+            craft.turned(m,c+side*.15*u,u,[(-.013,.048),(-.009,.062),(.012,.059),(.019,.043)],
+                         BRZ,"plate",10)
+    return m
+
+
+def hood_stones(seed=73):
+    """A second arch takes the shoulder load above the round calf-shed windows."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(11):
+        a=(i+.5)*math.pi/11
+        centre=np.array([.951*math.cos(a),4.696,1.85+.951*math.sin(a)])
+        # Lay a chipped block on its end, tangent to the ring.
+        part=Mesh()
+        W._spalled(part,(0,0,-.109),(.257,.392,.212),.0,rng.uniform(-.041,.041),
+                   rng.uniform(.76,1.12),seed*7+i)
+        rot=np.array([[math.sin(a),0,-math.cos(a)],[0,1.,0],[math.cos(a),0,math.sin(a)]])
+        for sheet,rows in part.parts.items():
+            for p,uv,c,n in rows:
+                m.tris(sheet,centre+p@rot,uv,c,n@rot)
     return m

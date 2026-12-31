@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 20:47 UTC
+## Current sitting, 31 December 2026 at 21:33 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 935 files of the earlier cdd03362 snapshot at export 53651f5e. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 943 files of the earlier 95d7a6ff snapshot at export 83d76af3. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -18,8 +18,8 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | netch-farm | 91 | 94.08 | 12 | short | A1 · The study has more relief and variation at the joins. Our seams repeat a straight fringe and the hide between them looks taut and fuzzy with little evidence of folds or repairs. |
 | FarmHouse | 95 | 96.25 | 12 | equal | Keep the approved build. |
-| CalfShed | 93 | 93.64 | 11 | short | C1 · The study has split, rounded and chipped tread edges. Here the grain is strong but the noses are straight and square. |
-| StoneBarn | 91 | 92.33 | 12 | short | A2 · Thin planar slab ends and sharp straight joints lack the chipped thickness and uneven bedding visible overhead in the study. |
+| CalfShed | 92 | 92.73 | 11 | short | A4 · The study shows varying seam tension, loose stitch ends and a more deeply weathered shoe. The hide here repeats the same fringe along its lower edge. |
+| StoneBarn | 96 | 96.42 | 12 | equal | Keep the approved build. |
 | CuringHouse | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | silk-courts | 58 | 58.27 | 11 | short | B1 · The awning nearly disappears against the wall. It lacks the study’s legible folds, lashed supports and weight at the corners. |
 | FeedingPit | 70 | 67.83 | 12 | short | A2 · Opaque streaks overwhelm the silk. The study resolves individual strands across gaps and rounded links all the way to the crown. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 20:47 UTC
+## Checkpoint on 31 December 2026 at 21:33 UTC
 
-CalfShed reached 93 whole after readings of 87 and 89. Wore down stair nosings, capped the landing posts, added brace plates and gate hinges and thinned the hay. Stored a sack and carrying basket under the stairs. A wide table blocked the chest so I placed a smaller Saxhleel stand where Saveri can use it. The loft has a meal, chest, spare linen and drying rail. The lamp over the stand replaces one daylight source, keeping four lights at most. On interruption the complete build survived but the picture capture had to restart from the packed farm. All eight captures were inspected. The latest reader wants more tread and rail wear and deeper window masonry. Keep the salt trough centres free for goods.
+StoneBarn passed at 96 whole and 96.4 in the squares. Both sides of each central diagonal have a seat, all four roof pitches have chipped returns and the threshing threshold continues the wheel beds. A material change along triangle edges gave a sawtooth line. The pale stone trial looked padded and the next printed joints cut through the paving. Kept the flatter cuts and mapped bare basalt in metres so the only seams are the built ones. CalfShed scored 92 after braided grips, metal repairs on the string and a second window arch. Follow up on uneven wear and the grain in the hide, then check the exterior again. Only those two and both Silk Courts readings remain below the bar.
 
-12 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 5 short readings block handover.
+13 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 4 short readings block handover.
 
-There are 774 models, 131 far models and 38 textures. The heaviest block contains 384,167 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 384,167 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 778 models, 131 far models and 38 textures. The heaviest block contains 384,174 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 384,174 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

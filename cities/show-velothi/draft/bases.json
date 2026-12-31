@@ -7391,6 +7391,18 @@
    -2
   ]
  },
+ "ARGVsWindowLoad": {
+  "model": "Argonia\\Velothi\\ARGVsWindowLoad.nif",
+  "sig": "STAT",
+  "obnd": [
+   -75,
+   314,
+   128,
+   75,
+   343,
+   204
+  ]
+ },
  "ARGVsCalfLoft": {
   "model": "Argonia\\Velothi\\ARGVsCalfLoft.nif",
   "sig": "STAT",
@@ -7425,6 +7437,18 @@
    -118,
    -34,
    168
+  ]
+ },
+ "ARGVsStairRepairs": {
+  "model": "Argonia\\Velothi\\ARGVsStairRepairs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -122,
+   -238,
+   8,
+   -111,
+   -40,
+   205
   ]
  },
  "ARGVsWatchRail": {
@@ -7637,10 +7661,10 @@
   "obnd": [
    -59,
    -9,
-   -5,
+   -3,
    59,
-   6,
-   6
+   16,
+   8
   ]
  },
  "ARGVsBarnWear": {
@@ -7649,10 +7673,10 @@
   "obnd": [
    -252,
    -252,
-   -9,
+   -7,
    251,
    251,
-   7
+   6
   ]
  },
  "ARGVsLanternShoe": {
@@ -7671,12 +7695,12 @@
   "model": "Argonia\\Velothi\\ARGVsBarnTiles.nif",
   "sig": "STAT",
   "obnd": [
-   -250,
-   -248,
+   -251,
+   -251,
    278,
-   250,
-   248,
-   408
+   251,
+   251,
+   407
   ]
  },
  "ARGVsBarnDado0": {
@@ -7823,6 +7847,18 @@
    9
   ]
  },
+ "ARGVsKingPost34": {
+  "model": "Argonia\\Velothi\\ARGVsKingPost34.nif",
+  "sig": "STAT",
+  "obnd": [
+   -129,
+   -15,
+   3,
+   129,
+   15,
+   76
+  ]
+ },
  "ARGVsTieShoes": {
   "model": "Argonia\\Velothi\\ARGVsTieShoes.nif",
   "sig": "STAT",
@@ -7857,6 +7893,18 @@
    211,
    10,
    8
+  ]
+ },
+ "ARGVsKingPost13": {
+  "model": "Argonia\\Velothi\\ARGVsKingPost13.nif",
+  "sig": "STAT",
+  "obnd": [
+   -130,
+   -15,
+   3,
+   130,
+   15,
+   124
   ]
  },
  "ARGVsTieChecks53": {

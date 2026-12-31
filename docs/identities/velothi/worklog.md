@@ -559,3 +559,9 @@ The curing room passed at 95 whole and 95.5 in the squares. Gave the staves diff
 CalfShed reached 93 whole after readings of 87 and 89. Wore down stair nosings, capped the landing posts, added brace plates and gate hinges and thinned the hay. Stored a sack and carrying basket under the stairs. A wide table blocked the chest so I placed a smaller Saxhleel stand where Saveri can use it. The loft has a meal, chest, spare linen and drying rail. The lamp over the stand replaces one daylight source, keeping four lights at most. On interruption the complete build survived but the picture capture had to restart from the packed farm. All eight captures were inspected. The latest reader wants more tread and rail wear and deeper window masonry. Keep the salt trough centres free for goods.
 
 12 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 5 short readings block handover.
+
+### 31 December 2026 at 21:33 UTC
+
+StoneBarn passed at 96 whole and 96.4 in the squares. Both sides of each central diagonal have a seat, all four roof pitches have chipped returns and the threshing threshold continues the wheel beds. A material change along triangle edges gave a sawtooth line. The pale stone trial looked padded and the next printed joints cut through the paving. Kept the flatter cuts and mapped bare basalt in metres so the only seams are the built ones. CalfShed scored 92 after braided grips, metal repairs on the string and a second window arch. Follow up on uneven wear and the grain in the hide, then check the exterior again. Only those two and both Silk Courts readings remain below the bar.
+
+13 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 4 short readings block handover.
