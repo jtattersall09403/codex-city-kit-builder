@@ -6,19 +6,19 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `e1801a2d000a0a52c0f686f3eb19b9ed9fb02437` and export `80ae41fae3f5e4277d30e977fc83dbc02b48a5f0`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**22:44 UTC verification.** Source `fafd81425d80499a674300d0ac7ab538eff941d5` and export `84438866817ed4c14d9a8f95e9ab3b4c116b18be` matched all 1,193 hashes. This 286 MB build includes the split brow over the packs. The preceding 08c4816e6 build repacked 24 files for six scenes, six rooms and 60 cameras. Both library door directions passed. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
+**23:20 UTC verification.** Source `8e16e2fa9b50ce6b2cabdd83e74ffb5c3fc643f2` and export `f4283bf9645dfff2fbd22d9e8d8d4ab2ac47e4dc` matched all 1,225 hashes. This 293 MB build repacked all 24 files, six scenes, six rooms and 60 cameras. The new close readings supersede those attached to this pin. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
 
-The latest joint build produced 1069 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,237 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 895 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,044 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1,069 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,237 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 895 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,044 outdoor and 8,208 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 100 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed on the current geometry at 20857d745. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the four study rows below. Resume at Gemin.
+The clean build and full test suite passed on the current geometry at 20857d745. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
-**23:16 UTC draft.** All six scenes and six rooms passed the joint export and walk checks. The comparison at 2,352 pixels passed both Gandranen spaces. The lead requested 2,560 pixels, so a further reading is in progress. Keep the preceding verified pin until download verification.
+**Review status.** The earlier 2,352 px tests of the current geometry passed both Gandranen spaces. The lead requested 2,560 px. New readers assessed the renders at that width, marking both short. Use the current readings below. The change is in the comparison and reader, with the same models and placements.
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel, Vanua Nen and Gandranen pairs pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs pass.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -28,14 +28,14 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 95 | 96.125 | Passed. Seventeenth reading. The two remaining weak details are the long roof break and blunt leaf tips at 94 each. |
-| [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.75 | Passed. Fifteenth reading. The vault form alone counted at A3. Free items remain separate. |
+| [library](studies/close/library.json) | 92 | 92.50 | Short. Vary panels across the dome, join the thin root forks into the trunk (A4, 86) and taper the moss on broken ribs (B2, 89). Break up the rectangular apron. |
+| [BookTunnels](studies/close/BookTunnels.json) | 91 | 91.91 | Short. Vary spine stamps (A1, 86), soften stiff corners (A4, 88), tear individual pages (A2, 89) and interrupt the smooth shelf lips. Keep the recess and the three levels. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue with Gemin. Preserve the eight passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with Gandranen. Preserve the six passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 

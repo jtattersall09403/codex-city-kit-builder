@@ -703,3 +703,7 @@ The sixteenth reading exposed proud grit and stretched moss. Lowered the stones,
 ### 23:16 UTC · joint delivery
 
 Clean checkout of 20857d745 passed the one-place build and project tests. The joint export covered 10,044 exterior and 8,208 interior walk points. All references, seven door pairs and costs passed. Reread the 14 lead messages and orders. Found the latest camera set was 2,352 px wide and started a replacement comparison at the requested 2,560 before taking the final readings. At 248 minutes after the last reading the estimate leaves 3.05 points. Publish and verify this geometry now.
+
+### 23:21 UTC · readings at the specified width
+
+Reviewed all 24 comparisons at 2,560 pixels. Two different readers found more repetition and sharp breaks than the preceding readers had. Both scores changed on the same geometry. The exterior is 92 and 92.5, the stacks 91 and 91.91. Keep the full-width verdicts. Replace the progress views and republish the same verified geometry so that the refresh script fetches the right evidence. The 293 MB build at 8e16e2fa9 and f4283bf96 matched all 1,225 files, 24 packs and 60 cameras. The one pack warning is the hand lamp.
