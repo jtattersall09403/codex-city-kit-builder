@@ -41,6 +41,10 @@ def _canopy(m, r, h, wall, n, inside, R):
             smoke=.77-.23*np.sin(t[:,None])**4
             wear=.91+.064*np.sin(11*u+i)*np.cos(7*t[:,None]+.33*i)
             shade*=smoke*wear*(.86+.14*math.sin(5*i+.17)**2)
+        else:
+            # A patch near a spar receives less transmitted light.
+            stain=.88+.12*np.sin(15*u+i)*np.cos(9*t[:,None]+i)
+            shade=shade[...,None]*stain[...,None]*[.94,.63,.38]
         m.grid(HIDE, bay[start:], uv[start:], shade[start:], back=inside)
 
     # Take the spars, lashings and spreaders from the actual hide stations.
@@ -139,7 +143,21 @@ def _house(r, h, wall, seed, n, inside):
 
 def hide_dome(r=4., h=4.4, wall=.9, seed=0):
     """Stone foot, sewn netch hide and bent smoke horn. The door faces -y."""
-    return _house(r, h, wall, seed, 14, False)
+    return _house(r,h,wall,seed,14,False)
+
+
+def flue_collar():
+    """Bolted base with rolled bands. Set at the crown of the smoke hole."""
+    m=Mesh()
+    z=0.
+    for i in range(14):
+        a=i*math.tau/14
+        p=np.array([.53*math.cos(a),.53*math.sin(a),z-.055])
+        craft.turned(m,p,T.Z_,[(0,.054),(.133,.051),(.151,.027)],BRZ,"strap",7)
+    for level,radius in ((-.04,.56),(.08,.51),(.23,.39)):
+        t=np.linspace(0,math.tau,35)
+        tube(m,METAL,np.c_[radius*np.cos(t),radius*np.sin(t),t*0+z+level],.029,6,1.51)
+    return m
 
 
 def hide_room(r=3.6, h=3.9, wall=1.0, seed=0, n=14):

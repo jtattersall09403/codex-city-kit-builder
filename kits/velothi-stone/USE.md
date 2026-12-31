@@ -91,3 +91,9 @@ The view group comes from `cities/show-velothi/review.json`. Omit both optional 
 * For a broken spring at the east end, set `split=True` in that bay and add `vs_tide.broken_spring(w,seed)` at its origin. The fluted support on the far joint belongs to the **next** bay. Set `broken_pier=True` there. The second bay may itself be split. The causeway tomb uses two adjacent breaks followed by one sound vault with a damaged pier.
 * Use `vs_pilgrim.sill()` inside the 3.5 m offering recess. Plant `garland()` and `lip()` at the same origin. Keep the top plane at .82 m and the two side heaps at least .5 m from the centre of the fire pan. The fruit, cakes and drinking vessels belong to the visitors group in Mound.
 * The apron of the ash slope has three loose layers. Give `vs_mound.apron`, `talus` and `dust` the same height function in metres and the same origin. Lay the drift itself 12 mm higher. Keep the lower ends of the stones below the paving and the nearer walk clear.
+
+### Rain hoods and flooded paths
+
+* For a Thornmarsh house set `vs_hide.flue_collar()` on the axis of the bent horn at wall plus rise. Use one `vs_crook.stitches(radius, rise, wall)` per spar. Its axis runs toward positive Y. The first turn is −π−π/14 and successive turns add π/7. A leather worker's camp can use the same lacing on a shelter of the same curvature.
+* Set `vs_crook.hood(width, reach, seed)` at the outer face of the door, on the ground, with its poles toward negative Y. Allow a further 21 cm for the splay. `threshold()` takes the same origin. Keep the working passage between the braces clear.
+* The hook at Crooked Causeway and the paved banks at Kornakim can use `verge(seed, count, pitch)`. Run its X axis along the bank at paving height, with the water on the negative Y side. Bed `taro(seed)` at the water line. Run `flags(seed)` along positive Y on a 2.79 m wide road bed in 2.72 m lengths.

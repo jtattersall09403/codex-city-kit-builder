@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 14:39 UTC
+## Current sitting, 31 December 2026 at 15:01 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 807 files of the earlier 5d88bc2a snapshot at export 2ecf4cd7. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 819 files of the earlier b58ab765 snapshot at export 0d6c9e25. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -16,7 +16,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | ash-street | 96 | 96.08 | 12 | equal | Keep the approved build. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
-| netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
+| netch-farm | 86 | 89.50 | 12 | short | C1 · The study gives stones pitted edges and distinguishes the crop clumps. The bed here reads as grass against smooth bevels. |
 | FarmHouse | 86 | 90.08 | 12 | short | B3 · The bail is nearly invisible edge on, so the chain appears to end inside the pot. The study has clearer suspension, rounded worn edges and raised trim around the hearth. |
 | CalfShed | 80 | 82.08 | 12 | short | B3 · Study opening has much deeper rims and a worn sill integrated into irregular courses. The unbroken seam across the disc makes the ring look applied. |
 | StoneBarn | 67 | 61.17 | 12 | short | C1 · Cannot see the plank construction, hardware or edge. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 14:39 UTC
+## Checkpoint on 31 December 2026 at 15:01 UTC
 
-Ash Street reached 96 whole and 96.1 detail across eleven pictures. The roots appeared to pierce the fallen stones, so I sampled the actual rubble faces under each bend, turned the tips into the flags and banked the powder up to the broken ends. Then I varied the hanging growth and set chipped flags in three short courses at the ship door. I kept the shared Leaf unchanged to preserve the other reviewed doorways. The bronze wear and crown forks remain the weaker details. Next is the netch farm.
+Crooked Causeway rose from 63 whole and 64.08 detail to 86 and 89.5 after two exterior passes. The first sack blocked access to a barrel. I moved it beside the rush basket and checked all ten placements. The flue fittings initially exceeded the dome triangle limit. I separated the collars so each can be used again. I added pitched hoods, stitched hoops, pin holes in the hide, independently settled flags and broad leaves. I inspected all eight views and kept the measured stool and baskets as owned references. Next improve the rice beds, kerb joints, plinth and wet hides. All four Ash Street browser walks passed.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
 
-There are 667 models, 114 far models and 38 textures. The heaviest block contains 372,474 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,474 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 692 models, 114 far models and 38 textures. The heaviest block contains 372,431 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,431 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

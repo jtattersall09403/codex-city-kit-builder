@@ -153,7 +153,7 @@ SPACES = {
         "ditch": group("Give the picker a stool beside the ditch. Leave the dropped hide on the bank within reach.",
                        ["picking bench skins"], ["water"], (0, 1)),
         "sorting": group("Keep the blade on the sorting board with the binding. Separate the bark from the fresh jelly.",
-                         ["table knife", "barrel"], ["basket", "salt"], (1, 2)),
+                         ["table knife", "barrel"], ["basket rush", "salt tray skinsack"], (1, 2)),
     }),
     "FarmHouse": ("rooms", {"weave": "russet", "hide": "honey gold", "enamel": "garnet", "wood": "dark brown"}, {
         "hearth": group("Set the iron pot over its own low cooking fire under the smoke vent. Leave room for the cook.",

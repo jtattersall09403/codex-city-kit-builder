@@ -222,7 +222,7 @@ def shell(n=1024):
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(.28+.10*ring, .05, .6).astype("f4"), 2., "wood", .9), 2., None, None)
 
 
-def hide(n=1024):
+def hide(n=2048):
     """Netch hide, scraped thin and sewn: amber where the light comes through, dark at the seams and in the veins. It carries its own light, as a lantern's paper does."""
     k = lambda s, *a, **q: n_(s, *a, shape=(n, n), **q)
     x, y = np.arange(n)[None]/n, np.arange(n)[:, None]/n
@@ -238,12 +238,19 @@ def hide(n=1024):
     sx = np.abs((panel % 1)-.5)/2
     sy = np.abs((course % 1)-.5)/3
     seam = np.maximum(np.exp(-(sx/.006)**2), np.exp(-(sy/.006)**2))
-    st = np.maximum(np.exp(-(sx/.016)**2)*(np.sin(y*math.tau*70) > .3), np.exp(-(sy/.016)**2)*(np.sin(x*math.tau*70) > .3))
+    # The heavy diagonal saddle stitches change direction at the
+    # junction of two hides. Dark pin holes at either end of each loop.
+    def loops(across,along):
+        spacing=(along*53+across*12+.054*w+.5)%1-.5
+        return np.exp(-(across/.017)**6-(spacing/.128)**2)+.65*np.exp(
+            -((np.abs(across)-.013)/.004)**2-(spacing/.21)**2)
+    st=np.maximum(loops(((panel%1)-.5)/2,y),loops(((course%1)-.5)/3,x))
+    grain=k(312,27,390,.65)
     tone = (np.sin(patch*7+(np.floor(panel+.5) % 2)*3)*.5)
-    thin = np.clip(.62+.16*w+.10*tone-.42*vein-.75*seam-.25*st, .03, 1)
+    thin = np.clip(.56+.18*w+.19*tone+.068*grain-.42*vein-.66*seam-.43*st, .03, 1)
     C = field.mix(f4(.115, .052, .022)*np.ones((n, n, 3), "f4"), f4(.46, .26, .115), thin)
     h = .004*seam+.0025*st+.002*vein+.0012*k(74, 40, 300, .5)+.004*w
-    g = f4(1., .52, .17)*(thin**1.5)[..., None]*.9
+    g = f4(1., .36, .075)*(thin**1.5)[..., None]*.73
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), np.full((n, n), .22, "f4"), 3., "plaster", .8), 3., None, g.astype("f4"))
 
 

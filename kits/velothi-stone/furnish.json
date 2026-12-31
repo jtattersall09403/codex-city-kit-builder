@@ -6977,10 +6977,13 @@
           ],
           "optional": [
             [
-              "basket"
+              "basket",
+              "rush"
             ],
             [
-              "salt"
+              "salt",
+              "tray",
+              "skinsack"
             ]
           ],
           "take": [
@@ -7039,6 +7042,57 @@
             0.578,
             0.574,
             1.04
+          ]
+        },
+        "rush": {
+          "id": "rush",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "rushes for the vat lids",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "skinsack": {
+          "id": "skinsack",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "the calf skins kept dry",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "tray": {
+          "id": "tray",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "rubbing stones",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
           ]
         },
         "salt": {

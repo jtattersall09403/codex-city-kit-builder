@@ -469,3 +469,9 @@ I split the sill into three family groups with room for a bowl and cup, correcte
 Ash Street reached 96 whole and 96.1 detail across eleven pictures. The roots appeared to pierce the fallen stones, so I sampled the actual rubble faces under each bend, turned the tips into the flags and banked the powder up to the broken ends. Then I varied the hanging growth and set chipped flags in three short courses at the ship door. I kept the shared Leaf unchanged to preserve the other reviewed doorways. The bronze wear and crown forks remain the weaker details. Next is the netch farm.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 15:01 UTC
+
+Crooked Causeway rose from 63 whole and 64.08 detail to 86 and 89.5 after two exterior passes. The first sack blocked access to a barrel. I moved it beside the rush basket and checked all ten placements. The flue fittings initially exceeded the dome triangle limit. I separated the collars so each can be used again. I added pitched hoods, stitched hoops, pin holes in the hide, independently settled flags and broad leaves. I inspected all eight views and kept the measured stool and baskets as owned references. Next improve the rice beds, kerb joints, plinth and wet hides. All four Ash Street browser walks passed.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

@@ -9,6 +9,7 @@ from land import CENTRE
 from place import Site, Yard, M, spin
 import vs_wall as W
 import vs_hide as D
+import vs_crook as C
 from farm_home import home, cure
 from farm_work import calf, barn
 
@@ -36,6 +37,13 @@ def hook():
             # Stop the slabs just inside the fourteen straight wall faces.
             t = a-P/2-P/14+np.arange(14)*2*P/14
             foundations.append(Polygon(np.c_[np.cos(t),np.sin(t)]*((r-.04)/math.cos(P/14))+[x,y]))
+            s.put("FlueCollar",D.flue_collar,x,y,a,z+wall+h)
+            for j in range(14):
+                s.put(name+"Lacing",lambda r=r,h=h,wall=wall:C.stitches(r,h,wall),
+                      x,y,a-P-P/14+j*P/7,z)
+            u,v,_=spin(a)@[0,-r-1.1,0]+[x,y,z]
+            s.put("HouseFlags",C.threshold,u,v,a,z)
+            s.put(name+"Hood",lambda r=r:C.hood(2.52,1.32+.27*(r-4),int(r*35)),u,v,a,z)
             s.skins[name+"Cover"] = (r,h,wall)
             s.put(name+"Cover",lambda r=r,h=h,wall=wall:D.hide_dome(r,h,wall),x,y,a,z)
         else:
@@ -51,6 +59,23 @@ def hook():
     assert pad.geom_type=="Polygon" and not pad.interiors
     road = pad.difference(unary_union(foundations))
     s.put("Crook",lambda:W.paving(road,z,thick=1.15,seed=72,gone=0.,cell=1.83),big=True)
+    # Straight portions of the old hook. Leave breaks for the three
+    # landings and for the washing place, where the bank is open.
+    for side,runs in ((-1,[(-34.9,5),(-11.71,4),(8.1,1)]),
+                      (1,[(-34.9,3),(-15.69,2),(-2.69,4)])):
+        for start,count in runs:
+            for j in range(count):
+                yy=start+j*3.64
+                v=(j+int(start))%6
+                s.put("WetKerb"+str(v),lambda v=v:C.verge(57+v),
+                      -6+side*1.57,yy+(3.64 if side<0 else 0),side*P/2,z)
+                for k in range(2):
+                    q=(j*3+k+int(start))%8
+                    s.put("DitchLeaf"+str(q),lambda q=q:C.taro(81+q),
+                          -6+side*(1.82+.22*k),yy+.73+1.68*k,side*P/2,0.)
+    s.put("WetKerb0",lambda:C.verge(57),-4.91,-21.89,0,z)
+    for j in range(7):
+        s.put("TrackSlabs"+str(j%3),lambda j=j:C.flags(321+j%3),-6,-28.8+j*2.72,0.,z)
     return pad
 
 
@@ -90,6 +115,9 @@ def bank():
         ("picking","ashlander basket",-3.66,-21.31,.4,"saltrice from the ditch"),
         ("bench","stool",-2.62,-21.27,.3,"the farmer’s mother sits to work"),
         ("water","tall jar",1.34,-19.62,1.57,"ditch water"),
+        ("rush","ashlander basket",-2.93,-18.91,.34,"rushes for the vat lids"),
+        ("skinsack","tied sack",-1.94,-18.53,.37,"the calf skins kept dry"),
+        ("tray","small crate",-3.74,-17.49,.26,"rubbing stones"),
         ("salt","tied sack",-3.83,-16.51,.32,"coarse salt"),
         ("barrel","store barrel",1.17,-21.29,1.57,"the first of the spring jelly"),
         ("basket","woven urn",-.01,-18.77,0.,"shredded bark")]:

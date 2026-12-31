@@ -88,6 +88,54 @@
    "built": false
   },
   {
+   "id": "rush.spot",
+   "role": "store",
+   "position": [
+    -1.685,
+    -0.01,
+    0.0,
+    0.34
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "skinsack.spot",
+   "role": "store",
+   "position": [
+    -0.695,
+    0.37,
+    0.0,
+    0.37
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "tray.spot",
+   "role": "store",
+   "position": [
+    -2.495,
+    1.41,
+    0.0,
+    0.26
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
    "id": "salt.spot",
    "role": "store",
    "position": [
