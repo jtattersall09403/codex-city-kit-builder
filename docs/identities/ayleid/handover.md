@@ -14,6 +14,8 @@ The 69 stock tests, routes, furnishings, water, pickup, material and shared work
 
 The clean build and full test suite passed. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
+**19:14 UTC checkpoint.** The new Gandranen arch, pier, gate, fallen ribs and four descending flights have passed the local routes. The scores below refer to the preceding published version until fresh comparisons are saved. Keep the verified export pin while the new set is built.
+
 ## Independent readings
 
 Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs pass.

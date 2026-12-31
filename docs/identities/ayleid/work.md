@@ -529,3 +529,9 @@ The shore build at 1aff37efd produced export 83a5c9c1f. All 1,094 downloaded fil
 Three browser walks encountered the active build lock and the first retry lacked loopback access. All three passed with the local server enabled after the build. The bath and theatre passed on the first run. Repacked the published source and checked 24 files, 60 cameras and 14 door directions. The library walk passed both directions on the new pack. The one packer fault is the documented hand lamp in Gemin. Sent the lead the exact pin and refresh command.
 
 The owner requested delivery before the allowance runs out. At the earlier reported rate of 31 weekly points over 9 h 11 min, another 7 h 46 min would use about 26 of the last reported 31 points. This is an estimate. Leave a margin for variation and stop here with all six pairs accessible.
+
+### 19:14 UTC · resumed at the owner's 17% reading
+
+Pulled both branches, checked the lead messages, orders and uptake. Resumed at the two short Gandranen readings. The exposed roll was the last full rib, protruding beyond the torn shell. Kept its thin carved underside and keyed the interrupted courses into it with a broken cap. Cut the pier into carved courses on the actual chord, forked roots around the bands, dressed the cut ends and ran ivy down the entrance cheeks. Rounded the bent roots on the fallen ribs and changed the moss to keep each patch on one face. The wet path now gathers chips in pockets.
+
+Inspected the first five previews. The straight end of the gallery and the square cut beside it needed the additional return. The first test run passed 71 stock tests. The 57 m exterior route and nine goods groups passed. Added rounded, worn profiles with bronze guides to the four descending flights. Six focused stock tests passed. The solid boxes match the old treads exactly. The 110.7 m indoor route and 15 goods groups passed. The new shells await review and export. Retain the verified pin while working.

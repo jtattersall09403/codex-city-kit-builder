@@ -48,6 +48,11 @@ def heap(x, y):
 def outside():
     P = Place("Library")
     P.put("AyHalfDome",L.shell,0,0,G)
+    for hand in (-1,1):
+        end="East" if hand==1 else "West"
+        P.put("AySplitPier"+end,lambda hand=hand:L.split_pier(hand),0,0,G)
+        P.put("AyShellBreak"+end,lambda hand=hand:L.exposed_end(hand),0,0,G)
+        P.put("AyCleftRoots"+end,lambda hand=hand:L.shell_roots(hand),0,0,G)
     deck,grid = L.slope(heap)
     P.put("AyDomeBank",lambda: deck,0,0,G)
     import fall_ay
@@ -85,6 +90,8 @@ def outside():
         x,y=5.86*dx,5.86*dy
         P.put("AyLibraryCanopy",L.canopy,x,y,bottom+3.15,yaw)
         P.put("AyLibraryVaultRib",L.vault_rib,0,0,G,a)
+        if i in (0,4):
+            P.put(f"AyTornArch{i}",lambda i=i:L.torn_arch(-1 if i==0 else 1),0,0,G,a)
         if i in (0,1,4):
             P.put(f"AyPressClimber{i}",lambda i=i:L.shadow(i),x,y,bottom,yaw)
         P.put("AyUpperPress",lambda: W.cabinet(2.93,2.48,.52,5),x,y,bottom+3.15,yaw)
@@ -104,6 +111,9 @@ def outside():
     turn = math.pi-.55
     P.put("AyPaperGate",L.throat,7.1,-8.,G,turn)
     P.put("AyIndexCrown",L.door_crown,7.1,-8.,G,turn)
+    for hand in (-1,1):
+        end="Left" if hand==1 else "Right"
+        P.put("AyIndexJamb"+end,lambda hand=hand:L.gate_jamb(hand),7.1,-8.,G,turn)
     import bloom_ay as bloom
     P.put("AyIndexRoots",lambda: bloom.hanging(7,3.64,1.97),7.1,-8.,G+4.69,turn)
     P.put("AyIndexGravel",lambda: L.verge(grid),0.,0.,G)
@@ -198,6 +208,8 @@ def inside():
         (-4.9,0.,2.9,0.,"clay",0,(.96,.4),(),{}))
     for i,(y,z,d,dz,layer,branch,full,lost,clear) in enumerate(strata):
         for word,part in A.members(d,dz,layer,i,branch,fullness=full,failed=lost,clear=clear).items():
+            if dz and word=="Flight":
+                part=L.archive_steps(d,dz,i)
             h.put(f"AyArchive{i}{word}",lambda part=part:part,0,y,z)
     titles("ruins",1.4,-23.25,5.,pi/2,2,2.385,["01AD09","01ADB4","01B22F"],
            "Last King of the Ayleids, Treatise on Ayleidic Cities and Antecedants of Dwemer Law")
@@ -382,3 +394,4 @@ CLOSE["outside"].update({
     "eastern-shore": ((-2.27,-20.99,1.71),(.87,-9.,4.21),22),
 })
 CLOSE["outside"]["both-banks"]=((.23,-23.25,2.17),(.1,-4.61,5.36),19)
+CLOSE["inside"]["down-the-treads"]=((-.57,-22.21,5.86),(.21,-20.94,4.68),24,-.95)

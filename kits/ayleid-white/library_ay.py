@@ -82,7 +82,10 @@ def _tread(m, q, tone, g):
     # A worn gradient across the path, continuous through triangle edges.
     t=np.clip((abs(signed)-.24)/1.03,0.,1.)
     t=(t*t*(3.-2.*t))[:,None]
-    c=(1.-t)*[.54,.412,.29]+t*tone*[.73,.79,.58]
+    x,y,z=q.T
+    blot=.064*np.sin(x*7.+y*2.)+.09*np.cos(5*y-x)+.044*np.sin(x*3.1-y*3.8)
+    damp=np.clip(.36-z*.26+blot+.29*np.sin(3.7*y+x)**6,0.,.63)
+    c=((1.-t)*[.54,.412,.29]+t*tone*[.73,.79,.58])*(1.-damp[:,None]*[.62,.48,.51])
     m.quad(SILT,*q,project(q),c)
 
 
@@ -709,7 +712,7 @@ def verge(grid,seed=21):
     m=Mesh()
     for j in range(94):
         y=g.uniform(-15.23,-.64)
-        x=trail(y)+(-1)**j*(.46+g.exponential(.21))
+        x=trail(y)+.18*math.sin(2.7*y)+(-1)**j*min(1.42,g.exponential(.48))
         z=height_at(grid,x,y)
         r=g.uniform(.018,.078)
         bays.block(m,(x,y,z-.34*r),g,r,WHITE if j%3==0 else SILT,g.uniform(.63,.85))
@@ -772,12 +775,259 @@ def margin(grid,seed):
     m=Mesh()
     g=bays.rng(f"verge {seed}")
     for j in range(29):
-        y=g.uniform(-15.9,-1.03)
-        x=trail(y)+(-1)**seed*g.uniform(.72,1.49)
+        if j%5==0:
+            centre=g.uniform(-15.36,-1.57)
+            reach=g.uniform(.58,1.54)
+        y=centre+g.uniform(-.51,.51)
+        x=trail(y)+(-1)**seed*(reach+g.uniform(-.38,.38))
         at=np.array([x,y,height_at(grid,x,y)])
-        r=g.uniform(.055,.214)
+        r=min(.19*abs(x-trail(y)),g.uniform(.055,.214))
         bays.block(m,at-[0,0,r*.39],g,r,FLOOD,g.uniform(.49,.89))
         for k in range(2):
             u,v=at[:2]+g.uniform(-.27,.27,2)
             bays.block(m,(u,v,height_at(grid,u,v)-.013),g,g.uniform(.031,.064),SILT,.66)
+    return m
+
+
+def torn_arch(hand, seed=74):
+    """Remaining voussoirs on the two exposed vault ribs. Hand faces the breach."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    g=bays.rng(f"torn arch {seed} {hand}")
+    m=Mesh()
+
+    def frame(t):
+        a=hand*(.268-.152*t)
+        phi=.19+1.34*t
+        radial=roots.direction(a)
+        side=roots.direction(a+math.pi/2)*hand
+        n=math.cos(phi)*radial+[0.,0.,math.sin(phi)]
+        axis=radial*7.99*math.cos(phi)+[0.,0.,6.65+7.06*math.sin(phi)]
+        return axis,side,n
+
+    # The narrow foliate roll survives underneath. A broken outer layer
+    # keys into the neighbouring web where the web still stands.
+    cuts=np.linspace(0.,1.,13)
+    cuts[1:-1]+=g.uniform(-.019,.019,11)
+    scars={3,4,9} if hand==1 else {2,6,7,10}
+    for j,(lo,hi) in enumerate(zip(cuts,cuts[1:])):
+        damaged=j in scars
+        height=g.uniform(.24,.39) if damaged else g.uniform(.55,.72)
+        width=g.uniform(.45,.61)
+        p,v,n=map(np.stack,zip(*(frame(t) for t in np.linspace(lo+.0009,hi-.0009,5))))
+        path=p+n*(height*.5+.032)
+        craft.bent(m,path,height,width,W.RIB,"rib",up=v[0],arris=.046,
+                   taper=g.uniform(.69,.96) if damaged else .99,col=g.uniform(.69,.92))
+        bloom.bead(m,p+.12*n+width*.49*v,.068,FLOOD,v[0],.84,n=7)
+        if damaged:
+            for k in (0,2,3):
+                at=p[k]+height*.78*n[k]+g.uniform(-.11,.11)*v[k]
+                bays.block(m,at,g,g.uniform(.17,.34),FLOOD,g.uniform(.55,.87))
+            continue
+        back=p+n*(height-.055)-.11*v
+        craft.bent(m,back,.25,width+.32,W.RIB,"rib",up=v[0],arris=.026,col=.84)
+        bloom.bead(m,back+.5*(width+.32)*v,.047,WHITE,v[0],.94,n=6)
+        for s in (-1,1):
+            bloom.folio(m,p[0]+.17*n[0]+.49*width*v[0],
+                        p[4]+(.34+s*.115)*n[4]+.48*width*v[4],v[2],.088,.07,.022,n=6)
+    return m
+
+
+def split_pier(hand, seed=29):
+    """Dressed end of the vertical shell, with roots bearing on the carved shoulder."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"split pier {seed} {hand}")
+    # -Y faces the lost half. The chord, rather than the ideal circle,
+    # carries the facing so the middle of a course cannot float.
+    step=math.pi/20
+    def at(u,z,relief):
+        k=min(18,max(0,int(u)))
+        a,b=roots.direction(step*k),roots.direction(step*(k+1))
+        pos=(a+(u-k)*(b-a))*(8.7+relief)
+        pos[0]*=hand
+        pos[2]=z
+        return pos
+    for i in range(4):
+        up=unit(at(i+.5,0,0))
+        cuts=[.07,1.17,2.38,3.69,4.98,6.42]
+        for j,(z0,z1) in enumerate(zip(cuts,cuts[1:])):
+            zs=np.linspace(z0+.012,z1-.012,3)
+            path=[at(i+.5,z,.006) for z in zs]
+            craft.bent(m,path,1.35,.116,W.RIB,"rib",up=up,arris=.019,col=g.uniform(.68,.91))
+            if j<2:
+                continue
+            bottom,tip=at(i+.5,z0+.06,.064),at(i+.5,z1-.06,.064)
+            for sign in (-1,1):
+                t=np.linspace(0.,1.,9)
+                roll=[at(i+.5+.38*sign*math.sin(math.pi*q**1.28),z0+.07+(z1-z0-.14)*q,.07) for q in t]
+                bloom.bead(m,roll,.053,FLOOD,up,.87,n=5)
+                if j==4:
+                    bloom.folio(m,bottom,roll[6],up,.143,.15,.06,n=5)
+            bloom.folio(m,bottom,tip,up,.135,.10,.033,n=5)
+    return m
+
+
+def shell_roots(hand, seed=71):
+    """Forks follow joints and swell as they pass over the projecting stone bands."""
+    import roots_ay as roots
+    m=Mesh()
+    cover=bays.m_cover(m)
+    g=bays.rng(f"split root {seed} {hand}")
+    step=math.pi/20
+    def point(a,z,r):
+        # Offset the wood from the chord of the nearest gore.
+        angle=a*step
+        span=math.cos(.5*step)/math.cos((a%1-.5)*step)
+        h=max(0,z-6.65)
+        rad=8.7*math.sqrt(max(0.,1-(h/7.743)**2))*span
+        rise=max(math.exp(-((z-b)/.23)**2) for b in (2.45,6.51))
+        d=roots.direction(angle)
+        d[0]*=hand
+        return d*(rad+.045+.10*rise+.66*r)+[0,0,z]
+    for i in range(3):
+        a=.54+1.27*i
+        end=7.74+i*.87
+        t=np.linspace(0.,1.,31)
+        u=a+.33*np.sin(7*t+i+hand)+.077*np.sin(23*t+hand)
+        z=end-(end-.14)*t
+        radii=(.088+.066*np.sin(t*5+.53)**2)*(1-t**4)+.016
+        trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
+        trunk[0]*=[.97,.97,1]
+        roots._root(cover,trunk,radii,8,a,.76)
+        for j,k in enumerate((3,7,11,18,22)):
+            f=np.linspace(0.,1.,11)
+            side=(-1)**(i+j)
+            v=np.maximum(.015,u[k]+side*f*g.uniform(.51,1.01)+.073*np.sin(10*f))
+            heights=z[k]-f*g.uniform(.95,2.1)+.16*np.sin(7*f)
+            r=.071*(1-.96*f)
+            branch=np.stack([point(x,h,w) for x,h,w in zip(v,heights,r)])
+            branch[0]=trunk[k]
+            roots._root(cover,branch,r,6,a+j,.89)
+            out=unit(trunk[k]*[1,1,0])
+            for q in (1,4,6):
+                roots._ivy(m,g,branch[q],out,g.uniform(.21,.43),g.uniform(.24,.92))
+    return m
+
+
+def gate_jamb(hand, seed=57):
+    """The narrow stone cheek outside each fluted jamb, damp under the overhang."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"gate cheek {hand} {seed}")
+    out=np.array([0.,1.,0.])
+    for j in range(6):
+        z=.742*j
+        a,b=sorted((hand*1.61,hand*g.uniform(1.97,2.04)))
+        slab(m,FLOOD,a,.036,b,.164,z,z+.729,.029,g.uniform(.69,.91))
+        base=np.array([hand*1.79,.16,z+.055])
+        for sign in (-1,1):
+            tip=base+[hand*.099*sign,0.,.59]
+            bloom.folio(m,base,tip,out,.072,.078,.019,FLOOD,.91,n=6)
+    for j in range(3):
+        t=np.linspace(0.,1.,27)
+        x=1.81+.091*j+.103*np.sin(7*t+hand+j)+.042*np.cos(17*t+j)
+        z=4.58-(3.95-.79*j+.34*hand)*t
+        p=np.stack([hand*x,.216+.048*np.cos(9*t+j),z],1)
+        p[0,1]=.069
+        roots._root(bays.m_cover(m),p,.056*(1-t*.94),6,j,.75)
+        for k in (2,5,8,14,18,21):
+            roots._ivy(m,g,p[k],out,g.uniform(.18,.43),g.uniform(.2,.69))
+    return m
+
+
+def exposed_end(hand, seed=1):
+    """Broken outer arris and pierced balcony end at the split in the dome."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"shell end {hand} {seed}")
+    out=np.array([0.,-1.,0.])
+    cover=bays.m_cover(m)
+    # Shell side facing the shore. Pull the dressing forward of the last meridian.
+    for j in range(8):
+        z=.83*j
+        x0,x1=sorted((hand*8.14,hand*8.74))
+        slab(m,FLOOD,x0,-.146,x1,.045,z,z+.818,.038,.77+.13*g.random())
+        for sign in (-1,1):
+            a=np.array([8.43*hand,-.146,z+.055])
+            b=a+[sign*.17,-.012,.52+g.uniform(-.09,.04)]
+            bloom.folio(m,a,b,out,.097,.099,.038,n=6)
+    # The southern edge of the first and last gallery is at pi/2 - 1.5.
+    d=roots.direction(math.pi/2-1.5)
+    d[0]*=hand
+    face=np.array([d[1]*hand,-abs(d[0]),0.])
+    for z in (7.83,8.066):
+        craft.bent(m,[4.22*d+[0,0,z],7.37*d+[0,0,z]],.085,.105,W.RIB,"rib",up=face,arris=.012)
+    for j in range(9):
+        start=d*(4.35+.33*j)+face*.018+[0,0,7.87]
+        bloom.folio(m,start,start+d*.26+[0,0,.14],face,.072,.065,.023,n=5)
+        if j in (0,1,2,6,8):
+            roots._ivy(m,g,start+[0,0,.21],face,g.uniform(.32,.55),g.uniform(.49,1.14))
+    # Trail across the damaged stone, following the vaulted edge down to its spring.
+    for i in range(3):
+        t=np.linspace(0.,1.,29)
+        p=np.stack([hand*(8.44+.14*np.sin(7*t+i)+.07*np.cos(21*t+i)),
+                    -.21+.083*np.sin(12*t+2*i),
+                    6.75-(2.1+1.58*i)*t],1)
+        p[0,1]=.1
+        roots._root(cover,p,.075*(1-.94*t),6,i,.84)
+        for k in range(1,22,3):
+            roots._ivy(m,g,p[k],out,g.uniform(.23,.59),g.uniform(.4,.91))
+    return m
+
+
+def archive_steps(length, drop, seed, radius=1.4):
+    """Worn limestone above the same solid steps as the archive press runs.
+    The treads descend along +Y. Low, raised bronze eyes mark the two margins.
+    """
+    from stock import FLOOD
+    import bloom_ay as bloom
+    n=round(drop/.15)
+    pitch=length/n
+    m=Mesh()
+    g=bays.rng(f"archive treads {seed}")
+    profile=np.array([(0.,0.),(pitch-.065,0.),(pitch-.022,-.002),
+                      (pitch+.001,-.009),(pitch+.012,-.024),(pitch+.014,-.043),
+                      (pitch+.006,-.061),(pitch,-.064),(pitch,-.24)])
+    v=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(profile,axis=0),axis=1))]/4.
+    for i in range(n):
+        y=i*pitch
+        z=-drop*(i+1)/n
+        m.solid((0.,y+pitch*.5,z-.13),(2*radius,pitch,.26))
+        split=g.uniform(-.38,.38)
+        for lo,hi in ((-radius,split),(split,radius)):
+            x=np.linspace(lo,hi,10)
+            X=np.broadcast_to(x,(len(profile),len(x)))
+            p=np.stack([X,y+profile[:,0,None]+X*0,z+profile[:,1,None]+X*0],2)
+            wear=g.uniform(.002,.014,len(x))*np.exp(-x*x*3)
+            wear[[0,-1]]=.009
+            p[1:6,:,2]-=wear[None,:]*np.array([.27,.62,.84,.66,.35])[:,None]
+            p[2:7,:,1]-=g.uniform(.002,.017,(5,len(x)))*np.sin(np.linspace(0.,math.pi,5))[:,None]
+            chip=g.integers(2,8)
+            p[2:6,chip,1]-=g.uniform(.016,.037)
+            p[2:6,chip,2]-=.012
+            tone=np.outer([.59,.78,.86,.95,.86,.6,.44,.35,.42],g.uniform(.85,1.,len(x)))
+            tone[:,[0,-1]]*=.53
+            tone[2:6,chip]*=.53
+            uv=np.stack(np.meshgrid(x/4.+i*.3,v+.23*i),2)
+            m.grid(FLOOD,p,uv,tone)
+            for k in (0,-1):
+                side=p[:,k]
+                # Drop to the body beneath the rolled lip.
+                m.poly(WHITE,np.vstack([side,[x[k],y,z-.24]])[::1 if k==0 else -1],col=.46)
+        for s in (-1,1):
+            t=np.linspace(0.,math.pi,8)
+            path=np.stack([s*(.63+.073*np.sin(t)),y+(pitch-.056)*t/math.pi,z-.007+t*0],1)
+            bloom.bead(m,path,.014,BRONZE.mat,normal=(0,0,1))
+            if g.random()<.72:
+                size=g.uniform(.019,.052)
+                at=(s*g.uniform(.77,.91),y+g.uniform(.046,.17),z-size*.23)
+                bays.block(m,at,g,size,FLOOD,g.uniform(.48,.72))
     return m

@@ -7,7 +7,6 @@ import bays
 import bloom_ay as bloom
 import library_ay as L
 import roots_ay as roots
-from lite import cliff
 from lite.mesh import Mesh
 from stock import TRIM, WHITE, jag, unit
 from well_ay import _seam_moss
@@ -87,8 +86,14 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             tip = centre[i+2]+front[i+2]*.285+sign*depth*.307*up[i+2]
             bloom.folio(m,root,tip,out,depth*.088,.056,.011,n=5,shallow=True)
     cover = bays.m_cover(m)
-    for i in (1,count//2-1,count-5):
-        _seam_moss(m,g,web[i:i+4,2:5],front[i]+up[i])
+    for i in (1+seed%2,count//2-1,count-5):
+        # Spread each patch across one face. Crossing the narrow bevel
+        # with the same UV spacing squeezes the moss to a bright stripe.
+        start=g.uniform(.07,.51)
+        f=np.linspace(start,.98,5)[None,:,None]
+        edge=web[i:i+3,2:4]
+        patch=edge[:,:1]*(1-f)+edge[:,1:]*f
+        _seam_moss(m,g,patch,front[i])
         a,b = web[i,4],web[i+1,4]
         roots.lock(cover,a,b,front[i]*.17-up[i]*g.uniform(.32,.68),
                    'beard',bow=.04,N=front[i])
@@ -100,9 +105,12 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                          for u,x,z in ((.04,-.32,.21),(.08,-.34,.44),(.16,-.22,.53),
                                        (.11,.03,.54),(.04,.23,.52),(-.07,.32,.39),
                                        (-.21,.36,.15),(-.44,.34,.0),(-.66,.26,-.04))])
-        cliff.tube(cover,path,np.linspace(.066,.021,len(path)),6,.79,cap=True)
-        bays.root(m,[path[5],path[6]+(.12,.0,.04),web[i+1,2]+front[i]*.056,
-                     web[i+1,1]],.035,.84)
+        branch=roots._curve([path[5],path[6]+(.12,.0,.04),web[i+1,2]+front[i]*.056,
+                             web[i+1,1]],14)
+        roots._root(cover,roots._curve(path,31),np.linspace(.068,.011,31),8,roll,.82)
+        roots._root(cover,branch,np.linspace(.038,.006,14),6,pitch,.91)
+        for k in (1,3,6):
+            roots._ivy(m,g,path[k],front[i],g.uniform(.11,.25),g.uniform(.16,.39))
 
     def damp(p,n):
         # Water gathers at the underside of the arch and rises in streaks.

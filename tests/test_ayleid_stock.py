@@ -812,3 +812,33 @@ def test_gallery_seats_its_upper_shelves_and_leaves_a_clear_course(kit):
         assert books.count<6000
     for part in (library.canopy(),deck,library.vault_rib(),library.bracket(),library.shadow(1)):
         assert 0<part.count<6000
+
+
+@pytest.mark.parametrize("hand", [-1, 1])
+def test_broken_arch_and_rooted_piers_clear_the_reading_floor(kit, hand):
+    import library_ay as library
+    for make in (library.torn_arch, library.split_pier, library.shell_roots):
+        piece = make(hand)
+        assert 0 < piece.count <= 6000
+        p = np.concatenate([q[0] for q in piece.merged().values()])
+        faces = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
+        assert (np.linalg.norm(faces, axis=1) > 1e-8).all()
+        if make is library.torn_arch:
+            assert p[..., 2].min() > 7.8
+        else:
+            assert (p[..., 0]*hand > 6.6).all()
+            assert np.linalg.norm(p[..., :2], axis=-1).min() > 7.6
+
+
+@pytest.mark.parametrize("seed,length,drop",[(2,2.1,.9),(4,3.1,1.35),(5,3.1,1.35),(7,3.2,1.4)])
+def test_archive_steps_retain_the_aisle_bearings(kit,seed,length,drop):
+    import library_ay as library
+    import aisles_ay as aisles
+    worn = library.archive_steps(length,drop,seed)
+    original = aisles.flight(length,drop,1.4,seed)
+    assert np.allclose(original.boxes,worn.boxes)
+    assert 0 < worn.count < 6000
+    p = np.concatenate([q[0] for q in worn.merged().values()])
+    assert np.isfinite(p).all()
+    assert p[...,2].max() < -.10
+    assert p[...,1].max() <= length+.015
