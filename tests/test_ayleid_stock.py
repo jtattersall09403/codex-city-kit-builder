@@ -648,3 +648,18 @@ def test_workshop_carving_and_grit(kit):
     for k in range(2):
         part=well_ay.grit(k)
         assert part.count<4000 and part.bounds()[1][2]<.12
+
+
+def test_undercut_clear_of_shaft(kit):
+    import court_ay
+    import well_ay
+    for r in (3.6,4.):
+        m=court_ay.undercut(r)
+        assert 0<m.count<4932
+        for xyz,*_ in m.merged().values():
+            assert np.linalg.norm(xyz[...,:2],axis=-1).min()>r-.24
+            assert -.34<xyz[...,2].min()<xyz[...,2].max()<0
+    for i in (0,1,3,4,5,7,8):
+        crown=well_ay.crown(i)
+        assert crown.count<4932
+        assert crown.bounds()[0][2]<0<crown.bounds()[1][2]

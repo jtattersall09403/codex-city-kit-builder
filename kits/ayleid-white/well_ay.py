@@ -327,14 +327,14 @@ def crown(seed):
     m=Mesh()
     g=bays.rng(f"rain-branch-{seed}")
     for i in range(2):
-        t=np.linspace(0.,1.,18)
-        lean=g.uniform(.23,1.37)
-        x=g.uniform(-.81,.81)+t*g.uniform(-1.11,1.16)+.16*np.sin(6*t+seed)
-        y=.04+.22*np.sin(t*4+i)+lean*t**2
-        z=-.19+t*g.uniform(1.55,2.85)+.16*np.sin(t*7.5)
+        t=np.linspace(0.,1.,28)
+        lean=g.uniform(.48,1.47)
+        x=g.uniform(-.81,.81)+t*g.uniform(-1.11,1.16)+.13*np.sin(6*t+seed)
+        y=.04+.12*np.sin(t*4+i)+lean*t**1.52
+        z=-.19+t*g.uniform(1.41,2.35)-(.18+.28*i)*t**4+.11*np.sin(t*7.5)
         p=np.column_stack([x,y,z])
         bays.root(m,p,g.uniform(.055,.092),.84,7)
-        for j in (4,9,14,17):
+        for j in (5,10,14,21,26):
             u=np.linspace(0,1,8)
             side=(-1)**(i+j)
             tip=p[j]+np.column_stack([u*(side*g.uniform(.31,.84)),
@@ -343,6 +343,7 @@ def crown(seed):
             bays.root(m,tip,.024,.78,5)
             roots._canopy(bays.m_cover(m),g,tip[-1],g.uniform(.56,1.06))
             roots._canopy(bays.m_cover(m),g,p[j],g.uniform(.31,.65))
+            roots._ivy(m,g,tip[-1],np.array([0.,1.,0.]),g.uniform(.18,.35),g.uniform(.39,1.29))
         roots._ivy(m,g,p[3],np.array([0.,1.,0.]),.265,g.uniform(.68,1.53))
     return m
 
@@ -773,6 +774,7 @@ def lace(seed):
         path[:,0]+=arc
         path[:,2]-=drop*t
         path[0]=base-.11*u
+        path[1]=(path[0]+path[2])*.5+[0.,0.,.11]
         bays.root(m,path,g.uniform(.006,.017),.80,4)
         for i in range(2,16,2):
             if g.random()<.75:
@@ -817,4 +819,34 @@ def grit(seed):
             p[2]=.001
             r=g.uniform(.004,.026) if j else g.uniform(.039,.075)
             _chips(m,g,p,(r,r*g.uniform(.27,.84),r*g.uniform(.16,.65)),g.uniform(.43,1.02),n=4)
+    return m
+
+
+def damp_skirt(seed):
+    """Roots cling to the splay at the foot and then run flat into the flag joints."""
+    m=Mesh()
+    g=bays.rng(f"wet collar {seed}")
+    cover=bays.m_cover(m)
+    for i in range(7):
+        a=g.uniform(.21,math.pi-.21)
+        v=roots.direction(a)
+        side=roots.direction(a+math.pi/2)
+        length=g.uniform(.56,1.44)
+        t=np.linspace(0,1,19)
+        angle=a+.21*np.sin(t*4+i)+.08*np.cos(t*11)
+        z=length*(1-t)**1.54
+        r=np.interp(z,[0,.24,.45,.65,1.08,1.44],[.665,.625,.525,.472,.414,.398])
+        r*=1+.051*np.cos(angle*12)
+        r+=.43*t**9
+        p=np.stack([np.cos(angle)*r,np.sin(angle)*r,z+.009],1)
+        p[0,:2]*=.82
+        p[-1,2]=-.012
+        bays.root(m,p,g.uniform(.009,.026),.79,5)
+        for j in (4,7,9,10,12,13,14,16):
+            w=side*g.uniform(.051,.169)
+            roots.lock(cover,p[j]-w,p[j]+w,p[j+2]-p[j]+v*.022,'moss',
+                       N=unit(v+[0,0,t[j]]),bow=.037,col=g.uniform(.81,1.11))
+        roots._wash(cover,g,p[16],side,-v,.31,.14)
+        if i%2:
+            roots._ivy(m,g,p[11],v,.177,.21)
     return m

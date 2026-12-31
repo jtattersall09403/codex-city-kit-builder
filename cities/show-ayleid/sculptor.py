@@ -186,6 +186,7 @@ def inside():
             h.set(i, j, ceil="none", slab="none" if (i,j)==(2,5) else "slab")
     h.put("AyCourtOculus", C.oculus, 6,15,6)
     h.put("AyRainSeams",lambda:C.oculus(runoff=True),6,15,6)
+    h.put("AyDripRoll",C.undercut,6,15,6)
     h.put("AyWellMould",C.archivolt,6,15,6)
     h.put("AyCatchDrain", C.throat, 6,15)
     for q in range(4):
@@ -210,7 +211,7 @@ def inside():
             h.put(f"AyFringeWell{k}",lambda: well.lace(k),
                   6+3.89*math.cos(a+.314),15+3.89*math.sin(a+.314),7.65,a+.314+math.pi/2)
         if i not in (2,6,9):
-            h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
+            h.put(f"AyCrownLeaf{i}",lambda:well.crown(i),
                   6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
         h.put(f"AyHighLeaf{k}",lambda: well.drip_edge(k+4,(1.38,.91,1.71,1.34)[k],(.84,1.28,.72,1.44)[k]),
               6+3.89*math.cos(a),15+3.89*math.sin(a),7.63,a+math.pi/2)
@@ -244,6 +245,8 @@ def inside():
             for t in (-math.pi/2,math.pi/2):
                 h.put("AyPetalReturn",lambda: carve.lotus(1.32),x,y,-.47,t)
             h.put("AyCourtSheaf",C.sheaf,6+q*5.35,y,0.)
+            k=(int(y)+q+2)%5
+            h.put(f"AySpreadingRoot{k}",lambda:well.damp_skirt(k),x,y,0.,q*math.pi/2)
             h.put("AyCourtColumn", C.order, 6+q*5.35, y, 0.)
         x = 6+q*1.88
         h.thing(f"lamp-{q}", "AySpireLight", well.torch, x, 21.49, 0, role="light",
@@ -416,6 +419,8 @@ CLOSE = dict(outside={
     "loose-collar": ((6.81,10.99,.7),(8.08,10.69,.126),41),
     "crushed-marble": ((5.69,11.09,1.19),(3.85,10.13,.32),31),
     "spalled-edge": ((6.33,11.81,1.17),(8.04,9.62,.34),33),
+    "counting-stand": ((5.61,23.21,1.55),(6.96,24.19,.88),38),
+    "silver-and-tools": ((6.,30.86,2.24),(6.,32.18,.89),22),
     "over-the-threshold": ((5.93,21.92,1.56),(6.06,31.39,1.29),24),
     "the-workshop-arch": ((5.28,17.91,1.54),(5.52,22.5,2.03),19),
     "petal-capital": ((4.05,11.57,3.94),(.69,10.57,5.22),28),

@@ -73,29 +73,15 @@ def _silver(m, center, profile, n=12, band=None):
     uv = np.stack(np.broadcast_arrays(.724+.02*z[:,None]+.06*r[:,None],
                                       -.044+.088*t/math.tau),2)
     tone = c[:,None,None]*np.broadcast_to([1.,.64,.53],p.shape)
-    # The flat of the burnisher catches a narrow line on both sides.
-    # Leave a dark edge immediately beside it in the turned metal.
-    phase=.46+.63*center[0]+.25*center[2]
-    face=.5+.5*np.cos(4*t+phase)
-    # A wide polished face, a narrow facet and a strip left dark in the channel.
-    cut=np.interp(t/math.tau,np.arange(13)/12,
-                  [.26,.46,1.,.19,.92,.61,.24,.52,.99,.17,.96,.56,.26])
-    tone*=cut[None,:,None]**2*2.56
-    tone*=np.clip(.78+5.1*(c-.75),.22,1.48)[:,None,None]
-    tone*= (.68+.73*face+.69*face**8)[None,:,None]
+    # Rotate wear about the axis as the metal was turned. Let the
+    # environment make the sharp glints. The broad values are tarnish.
+    phase=.46+3.13*center[0]+.52*center[2]
+    flat=.5+.5*np.cos(3*t+phase+z[:,None]*.63)
+    speck=.5+.5*np.sin(7*t[None,:]+9*z[:,None]+phase)
+    tone*= (.09+.43*flat+.13*speck+.71*flat**7)[...,None]
+    tone*=np.clip(.76+4.7*(c-.77),.15,1.45)[:,None,None]
     if band is None:
-        # Each hammer flat has its own reflection at the turn.
-        # Alternate polished and blackened flutes on the long rods. A matte
-        # recess between flats breaks up the reflected limestone on both sides.
-        if np.ptp(z) > .6:
-            for i in range(n):
-                sl = slice(i,i+2)
-                if i%3 == 0:
-                    m.grid(DARK,p[:,sl]+center,uv[:,sl],(.16,.21,.26),smooth=False)
-                else:
-                    m.grid(QUARTZ,p[:,sl]+center,uv[:,sl],tone[:,sl],smooth=False)
-        else:
-            m.grid(QUARTZ,p+center,uv,tone,smooth=True)
+        m.grid(QUARTZ,p+center,uv,tone,smooth=True)
         return
     # Abrasion brightens the two rolls but leaves the inset strap dark.
     for part in (slice(None,band+1),slice(band+1,None)):
@@ -122,10 +108,10 @@ def _chain(m, start, end):
     axis = unit(end-start)
     side = unit(np.cross(axis,[0,0,1]))
     a = np.linspace(0,math.tau,7)
-    step = np.linalg.norm(end-start)/12
-    for i,c in enumerate(np.linspace(start,end,13)):
+    step = np.linalg.norm(end-start)/8
+    for i,c in enumerate(np.linspace(start,end,9)):
         q = side if i%2 else np.cross(axis,side)
-        path = c+step*(.74*np.cos(a[:,None])*axis+.43*np.sin(a[:,None])*q)
+        path = c+step*(.74*np.cos(a[:,None])*axis+.38*np.sin(a[:,None])*q)
         sweep(m,SILVER.mat,path,[(-.005,0),(0,-.005),(.005,0),(0,.005)],
               up=np.cross(axis,q),row=SILVER.v("bar",[.02,.98]),smooth=True)
 
@@ -141,13 +127,13 @@ def mount(height=.72, reach=1.72, state="standing"):
     pins = Mesh()
     for x in (-.135,.135):
         _silver(pins,(x,-.06,0),[(.092,-.045 if fallen else -.008,.35),(.092,.013,.98),(.087,.017,.32),(.08,.019,.93),(.078,.029,.96),
-                (.069,.058,.29),(.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)])
+                (.069,.058,.29),(.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)],n=18)
         if state=="empty":
             pins.poly(DARK,[(x+.03*math.cos(a),-.06+.03*math.sin(a),.01)
                             for a in np.arange(12)*math.tau/12],col=.21)
             continue
         _silver(pins,(x,-.06,0),[(.027,.06,.58),(.027,.093,1),(.022,.106,.98),
-                (.022,.15,.7),(.022,reach*.52,.91),(.022,reach-.29,.76),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)])
+                (.022,.15,.7),(.022,reach*.52,.91),(.022,reach-.29,.76),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)],n=14)
         for z in (reach*.52,reach-.24):
             _silver(pins,(x,-.06,z),[(.022,-.046,.38),(.048,-.027,.74),(.052,-.02,1),
                     (.048,.018,.39),(.047,.021,.89),(.05,.026,.98),(.022,.036,.97)],band=2)
@@ -238,8 +224,8 @@ def _runoff(P,xy,g):
         if i%4 and g.random()>.42:
             continue
         joint=i%4==0
-        width=.037 if joint else g.uniform(.026,.153)
-        x=.013 if joint else g.uniform(.16,.75)
+        width=.047 if joint else g.uniform(.085,.24)
+        x=.013 if joint else g.uniform(.16,.59)
         f=np.array([0.,.09,.38,.72,1.])[None]
         t=np.array([0.,.09,.21,.38,.49,.67,.74,.86,1.])[:,None]
         u=x+width*f*(.62+.37*t)
@@ -538,4 +524,23 @@ def lined_arch():
         P=np.stack([np.column_stack((pairs[:,0],np.full(3,v),pairs[:,1])) for v in (-.136,-.364)])
         uv=np.stack(np.meshgrid(length[i:i+3]/4,bays.band("knots")),2)
         m.grid(TRIM,P,uv,.70,back=True)
+    return m
+
+
+def undercut(radius=4.):
+    """Fluted drip under the spring. Three round mouldings die into the conge."""
+    m=Mesh()
+    a=np.linspace(0.,math.tau,193)
+    r,z,tone=np.array([(.024,-.012,.48),(.033,-.076,.57),(.007,-.108,.32),
+                 (-.018,-.116,.38),(-.027,-.177,.73),(-.057,-.213,1.),
+                 (-.092,-.235,.82),(-.14,-.234,.39),(-.14,-.275,.74),
+                 (-.164,-.302,.88),(-.187,-.314,.64),(-.22,-.31,.31)]).T
+    v=.5+.5*np.cos(48*a)
+    edge=np.exp(-np.square((z+.181)/.063))
+    damp=np.clip(.31+.24*np.cos(7*a)+.28*np.sin(17*a)+.16*np.sin(34*a),0,1)
+    radial=radius+r[:,None]+.022*v*edge[:,None]
+    P=np.stack([radial*np.cos(a),radial*np.sin(a),z[:,None]-.006*damp],2)
+    c=tone[:,None,None]*(1-damp[:,None]*[.78,.68,.91])*(.71+.29*v[:,None])
+    uv=np.stack(np.meshgrid(a*radius/4,np.r_[0,np.cumsum(np.hypot(np.diff(r),np.diff(z)))]/4),2)
+    m.grid(FLOOD,P,uv,c,back=True)
     return m
