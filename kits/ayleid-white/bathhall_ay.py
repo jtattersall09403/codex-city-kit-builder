@@ -6,7 +6,7 @@ import bays
 import works_ay as W
 from lite import craft, parts
 from lite.mesh import Face, Mesh
-from stock import BRONZE, SILVER, SILT, TRIM, WHITE, PAVE, WELK, slab, sweep, unit
+from stock import TUFA, FLOOD, BRONZE, SILVER, SILT, TRIM, WHITE, PAVE, WELK, slab, sweep, unit
 
 def sluice_bay(opening=.1, rise=3.2):
     """The displaced door hangs at the high water mark. Silt has packed its sill."""
@@ -35,12 +35,38 @@ def throat(width=2.46, height=5.74):
     return m
 
 
+def _salt(m, height, seed=0, everywhere=False):
+    """Set the scale in real metres. Carry the salt across the turned edges."""
+    for mat,parts in list(m.parts.items()):
+        if mat not in (WHITE,FLOOD,TRIM,PAVE,SILT):
+            continue
+        rest=[]
+        for p,uv,c,n in parts:
+            use=np.ones(len(p),bool) if everywhere else (p[...,2].mean(axis=1)<height)
+            if not use.all():
+                rest.append((p[~use],uv[~use],c[~use],n[~use]))
+            if not use.any():
+                continue
+            q=p[use]
+            # Project each triangle on its widest plane to keep sockets circular.
+            axes=np.argmax(abs(np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])),axis=1)
+            face=np.arange(len(q))[:,None]
+            uv=np.stack([q[face,np.arange(3),(axes[:,None]+k)%3] for k in (1,2)],2)
+            uv+=np.array([.312*seed,.709*seed])
+            m.tris(TUFA,q,uv,np.clip(.26+.83*c[use],0.,1.),n[use])
+        if rest:
+            m.parts[mat]=rest
+        else:
+            del m.parts[mat]
+    return m
+
+
 def flight(width=2.4, n=8, rise=.15, depth=.25):
     """A projecting stone flight on a deep ashlar foundation."""
     m = Mesh()
     for i in range(n):
         top = -(i+1)*rise
-        slab(m, PAVE, -width/2, i*depth, width/2, (i+1)*depth, top-rise, top, .012, .82)
+        slab(m, TUFA, -width/2, i*depth, width/2, (i+1)*depth, top-rise, top, .012, .82)
         slab(m, WHITE, -width/2, i*depth, width/2, (i+1)*depth, -4.5, top-rise, .008, .56)
         m.solid((0, (i+.5)*depth, (top-4.5)/2), (width, depth, top+4.5))
     return m
@@ -80,7 +106,7 @@ def scallops(seed=0, span=3., water=-.35):
         m.grid(WHITE,shell,uv,np.broadcast_to(np.array([.33,.55,.68,.23])[:,None],shell.shape[:2]),back=True)
     for _ in range(17):
         bays.block(m, (g.uniform(-span/2, span/2), .132, water+g.uniform(.03, .11)), g, g.uniform(.03, .086), SILT, .9)
-    return m
+    return _salt(m,-.04,seed)
 
 
 def grille(seed=0, broken=True):
@@ -233,6 +259,10 @@ def rest(w=1.6):
         x=np.linspace(-.433*w,.433*w,35)
         p=np.stack([x,x*0+.232,.384+turn*.014*np.sin(10*math.pi*x/w)],1)
         bloom.bead(m,p,.011,FLOOD,tone=.82,n=5)
+    for side in (-1,1):
+        q=[(0.,-.183,.53),(.027*side,-.149,.68),(.069*side,-.142,.79),
+           (.051*side,-.142,.933),(0.,-.174,1.038)]
+        bloom.bead(m,q,.012,FLOOD,n=4)
     m.solid((0,-.235,.68),(w,.1,.51))
     return m
 
@@ -393,7 +423,7 @@ def water_base(seed=0, radius=.28, level=4.15):
         for j in range(2):
             z=g.uniform(-.062,.36)
             p=d*radius*(1.69-z)+[0,0,level+z]+g.uniform(-.081,.081,3)
-            bays.block(m,p,g,g.uniform(.014,.049),FLOOD,g.uniform(.54,.89))
+            bays.block(m,p,g,g.uniform(.011,.027),FLOOD,g.uniform(.54,.89))
         roots._ivy(m,g,at,d,.27,g.uniform(.22,.75))
         if i%2:
             roots._canopy(bays.m_cover(m),g,at,.23)
@@ -407,11 +437,11 @@ def water_base(seed=0, radius=.28, level=4.15):
         a=np.linspace(0,math.tau,6+j%4)
         a[1:-1]+=g.uniform(-.14,.14,len(a)-2)
         edge=np.cos(a)[:,None]*v+np.sin(a)[:,None]*[0.,0.,1.]
-        w=g.uniform(.011,.029)
+        w=g.uniform(.008,.019)
         P=c+np.array([-.018,.022,.029,.017])[:,None,None]*d+w*np.array([1.,.78,.46,.31])[:,None,None]*edge
         uv=np.stack(np.meshgrid(a*.016,[0.,.012,.019,.024]),2)
         m.grid(WHITE,P,uv,np.broadcast_to(np.array([.26,.59,.75,.31])[:,None],P.shape[:2]))
-    return m
+    return _salt(m,level+.364,seed)
 
 
 def dive_frame():
@@ -451,9 +481,14 @@ def dive_frame():
             stem=np.stack([x,.081+.017*np.sin(math.pi*t),z],1)
             bloom.bead(m,stem,.025,WHITE,n=5)
         for j in range(4):
-            u=side*(.3+.293*j)
-            bloom.folio(m,(side*.014,.08,5.91),(u,.075,6.42+.177*j),
-                        (0,1,0),.105,.09,.053,WHITE,.88,8)
+            u=side*(.085+.235*j)
+            start=np.array([side*.021,.073,5.88+.066*j])
+            tip=np.array([u,.077,6.65-.105*j])
+            bloom.folio(m,start,tip,(0,1,0),.063,.071,.023,WHITE,.88,9)
+            s=np.linspace(0.,1.,9)
+            line=start+s[:,None]*(tip-start)
+            line[:,1]+=.102*np.sin(math.pi*s)+.023*s**4
+            bloom.bead(m,line,.014,FLOOD,n=4)
     return m
 
 
@@ -477,7 +512,7 @@ def stair_lip(width=2.4,n=8,depth=.25,rise=.15):
         p[:,seam,2]-=g.uniform(.008,.022)
         c[:,seam]*=.43
         m.grid(FLOOD,p,np.stack(np.meshgrid(x/4+g.uniform(0.,1.),np.linspace(.06,.12,len(dy))+i*.18),2),c)
-    return m
+    return _salt(m,0.)
 
 
 def landing(width=2.4):
@@ -491,11 +526,16 @@ def landing(width=2.4):
         h=-1.35-.15*j
         joints=[-width/2,-.45+.17*(j%2),.46-.19*(j%2),width/2]
         for a,b in zip(joints,joints[1:]):
-            slab(m,FLOOD,a,y,b,y+dy,-4.5,h-g.uniform(.0,.016),.028,g.uniform(.52,.78))
-            for k in range(3):
-                bays.block(m,(a+g.uniform(.08,.39),y+dy,h-.128),g,.064,SILT,.67)
+            slab(m,TUFA,a,y,b,y+dy,-4.5,h-g.uniform(.0,.016),.028,g.uniform(.52,.78))
+            t=np.linspace(0.,1.,14)
+            x=a+(b-a)*t
+            drift=g.uniform(-.012,.012,(5,len(t)))
+            p=np.stack([x+0*drift,y+dy+drift+np.array([-.07,.01,.035,.019,-.047])[:,None],
+                        h+.013*np.sin(8*t+j)+drift-np.array([.041,.043,.072,.104,.113])[:,None]],2)
+            m.grid(FLOOD,p,np.stack(np.meshgrid(x+.37*j,np.linspace(.09,.013,5)+.213*j),2),
+                   (.76+drift*9.)[...,None]*[.69,.84,.61])
         m.solid((0,y+dy/2,(h-4.5)/2),(width,dy,4.5+h))
-    return m
+    return _salt(m,0.)
 
 
 def coffer_rose(seed=0):
@@ -727,6 +767,8 @@ def mineral_line(place, level):
                     bloom.bead(m,p,.029,FLOOD,d,.86,.64+.36*np.sin(math.pi*t),n=5)
             flood_grain(m)
             m.shade(skin)
+            if rise>0.:
+                _salt(m,rise+.182)
             place.PIECES[name]=m
         place.refs[j]=(name,x,y,z,a)
 
@@ -820,7 +862,7 @@ def tidal_colony(seed=0):
         roots._ivy(m,g,at,d,.165,g.uniform(.13,.51))
         for k in range(7):
             o=at+g.normal(0,.035)*v+[0.,0.,g.normal(0,.031)]
-            w=g.uniform(.009,.026)
+            w=g.uniform(.008,.019)
             arc=np.linspace(0.,math.tau,9)
             a0=g.uniform(.45,1.14)
             ring=(np.cos(arc)[:,None]*v+a0*np.sin(arc)[:,None]*[0,0,1.])
@@ -831,7 +873,7 @@ def tidal_colony(seed=0):
             uv=np.stack(np.meshgrid(arc*.014,[.02,.039,.045,.061]),2)
             tint=np.broadcast_to([.37,.82,.99,.17],(len(arc),4)).T*g.uniform(.58,.93)
             m.grid(FLOOD if k%4==0 else WHITE,q,uv,tint)
-    return m
+    return _salt(m,1.,seed)
 
 
 def folded_scrolls():
@@ -894,7 +936,7 @@ def crust_band(seed=0,span=3.):
             Q[...,1]+=np.array([-.037,.009,.024,.013])[:,None]
             uv=np.stack(np.meshgrid(a*.011,[.02,.038,.054,.062]),2)
             m.grid(WHITE,Q,uv,np.broadcast_to([.35,.61,.82,.26],(7,4)).T*g.uniform(.62,.94),back=True)
-    return m
+    return _salt(m,1.,seed)
 
 
 def _limpets(m,centres,axes,radii,g):
@@ -935,13 +977,13 @@ def reef(seed=0,r=.28):
         # Bed the underside behind the stone, letting the upper seam break into shelves.
         q=np.array([-.079,.029,.043,.032,-.096])[:,None,None]*d
         p=path+q+np.array([-.059,-.039,.001,.036,.052])[:,None,None]*[0,0,1.]
-        p+=g.uniform(-.019,.019,p.shape)
+        p+=g.uniform(-.008,.008,p.shape)
         tone=np.broadcast_to([.23,.44,.66,.72,.31],(13,5)).T
         m.grid(FLOOD,p,np.stack(np.meshgrid(t*.09,np.arange(5)*.026),2),tone[...,None]*[.69,.78,.44])
-        _limpets(m,p[2,1:-1],d[1:-1],g.uniform(.012,.033,11),g)
+        _limpets(m,p[2,1:-1],d[1:-1],g.uniform(.009,.018,11),g)
         if i%2==0:
             roots._canopy(bays.m_cover(m),g,p[3,6],.158)
-    return m
+    return _salt(m,.29,seed)
 
 
 def limpet_frieze(seed=0,span=3.):
@@ -976,16 +1018,16 @@ def spring_crust(corner=False):
     for j in range(2):
         d=np.stack([np.cos(a),np.sin(a),a*0],1)
         z=.082+.24*j+.073*np.sin(9*a)+.058*np.cos(5*a+j)
-        y=.303 if corner else .557
+        y=.303 if corner else (.42 if j==0 else .508)
         p=d*y+z[:,None]*[0.,0.,1.]
         p=p+np.array([-.109,.033,.072,.038,-.097])[:,None,None]*d
         p+=np.array([-.145,-.099,.012,.084,.114])[:,None,None]*[0.,0.,1.]
-        p+=g.uniform(-.031,.031,p.shape)
+        p+=g.uniform(-.014,.014,p.shape)
         tone=np.broadcast_to([.25,.48,.73,.62,.33],(43,5)).T
         m.grid(FLOOD,p,np.stack(np.meshgrid(a*.096,np.arange(5)*.04),2),tone[...,None]*[.52,.71,.34])
-        _limpets(m,p[2],d,g.uniform(.011,.041,len(d)),g)
+        _limpets(m,p[2],d,g.uniform(.009,.024,len(d)),g)
         for k in range(3,42,4):
             roots._ivy(m,g,p[3,k],d[k],.177,g.uniform(.17,.48))
             if k%3==0:
                 roots._canopy(bays.m_cover(m),g,p[3,k],.21)
-    return m
+    return _salt(m,.411)

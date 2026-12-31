@@ -206,6 +206,57 @@ def crystal(n=512, seed=9):
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.23+.77*t)[..., None]*crystal[...,None]**1.47*[.34,.64,.88]).clip(0, 1).astype("f4")
 
 
+def tufa(n=1024):
+    """A metre of porous limestone under alternating wet and dry seasons.
+
+    Old oyster sockets sit below the cracked surface. Small live colonies
+    occupy damp hollows and leave rings in the softer mineral deposits.
+    """
+    g=np.random.default_rng(214)
+    def noise(seed,a,b):
+        return field.noise(seed,a,b,1.,shape=(n,n))
+    bank=noise(104,2,13)
+    weather=noise(105,5,54)
+    flake=noise(106,14,131)
+    grit=noise(107,45,407)
+    damp=field.ease(.61*bank+.32*weather+.18*flake,-.73,1.21)
+    skin=field.mix(np.array([.52,.465,.377],'f4'),np.array([.042,.066,.031],'f4'),damp)
+    holes=np.clip((-grit-1.17)*.88,0,1)
+    seams=np.exp(-((weather+.22*flake+.042*grit)*28)**2)
+    grain=np.clip(.84+.15*grit+.091*flake-.4*holes-.33*seams,.19,1.24)
+    height=.0018*weather+.00091*flake+.00029*grit-.0011*holes-.00072*seams
+    shine=.19+.19*damp+.035*grit
+    rims=np.zeros_like(height)
+    bed=np.zeros_like(height)
+    dome=np.zeros_like(height)
+    # Wrapped footprints keep colonies continuous across both edges of the tile.
+    for _ in range(266):
+        x,y=g.integers(0,n,2)
+        wet=damp[y,x]
+        if wet<.29 and g.random()>.22:
+            continue
+        for j in range(g.integers(4,20)):
+            u,v=g.normal([x,y],n*.018).astype(int)
+            w=int(g.uniform(.003,.017)*n)+2
+            a=g.uniform(-np.pi,np.pi)
+            ca,sa=np.cos(a),np.sin(a)
+            yy,xx=np.mgrid[-w:w+1,-w:w+1]/w
+            X,Y=xx*ca-yy*sa,(xx*sa+yy*ca)*g.uniform(1.,1.75)
+            theta=np.arctan2(Y,X)
+            r=np.hypot(X,Y)*(1+.081*np.sin(5*theta+a)+.037*np.sin(13*theta))
+            zone=np.ix_(np.arange(v-w,v+w+1)%n,np.arange(u-w,u+w+1)%n)
+            lip=np.exp(-((r-.561)*7)**2)
+            body=np.clip((.88-r)*3.7,0.,1.)
+            relief=body*(.21+.063*np.cos(theta*17))+.63*lip
+            rims[zone]=np.maximum(rims[zone],lip)
+            bed[zone]=np.maximum(bed[zone],body)
+            dome[zone]=np.maximum(dome[zone],relief*w/n*.61)
+    stone=skin*grain[...,None]
+    shell=np.array([.58,.49,.34],'f4')*(.19+.83*rims+.083*grit)[...,None]
+    c=field.mix(stone,shell,bed)
+    return c.clip(.006,.92).astype('f4'),(height+dome).astype('f4'),(shine+.17*rims).clip(0,1).astype('f4'),1.
+
+
 def chased_silver(n=512):
     """A pair of folded lilies per turn of the sheet, with a rubbed shoulder and tarnished foot."""
     y,x=np.mgrid[:n,:n].astype('f4')/n
@@ -366,6 +417,7 @@ ALL = dict(
     AyWash=lambda: _alpha(stains.stains(colours={'run-red':(68,73,39),'run-blue':(61,73,36),
                                                   'moss':(86,91,40),'moss-2':(73,84,49),
                                                   'slick':(85,89,54),'dry':(125,114,87)})),
+    AyTufa=lambda: plain(tufa()),
     AyChased=lambda: plain(chased_silver()),
     AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),

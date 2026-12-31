@@ -765,3 +765,14 @@ def test_bath_upper_and_lower_orders(kit):
         for arrays in mesh.merged().values():
             assert all(np.isfinite(a).all() for a in arrays)
     assert bath.gallery_crown().bounds()[1][2] <= 4.5
+
+
+def test_bath_salt_uses_true_scale_on_risers(kit):
+    import bathhall_ay as bath
+    stock, _ = kit
+    for part in (bath.stair_lip(), bath.landing(), bath.water_base(), bath.reef()):
+        p, uv, _, _ = part.merged()[stock.TUFA]
+        a = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=1)
+        u, v = uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0]
+        area = np.abs(u[:, 0]*v[:, 1]-u[:, 1]*v[:, 0])
+        assert (area >= .30*a).all()
