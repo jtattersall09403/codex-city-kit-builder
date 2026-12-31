@@ -38,9 +38,11 @@ def outside():
                (-3.4,-8.2,0.,1.95,.18),(-8.2,-3.4,0.,-1.72,1.24),(0.,1.2,3.55,.9,2.3),
                (2.6,-8.8,3.86,-.85,2.9),(-5.1,.42,4.64,1.2,.29)]
     for i,(x,y,h,lean,yaw) in enumerate(columns):
-        P.put(f"AyBathColumn{i}", lambda h=h, i=i, lean=lean: B.lily((7.45,7.,6.73,8.04,7.,6.4,8.32,6.41,7.,7.,7.)[i],.36,h,lean,3.,i),
+        height=(7.45,7.,6.73,8.04,7.,6.4,8.32,6.41,7.,7.,7.)[i]
+        P.put(f"AyBathCollar{i}", lambda: B.water_collar(height,lean,h,i), x,y,-1.7,yaw)
+        P.put(f"AyBathColumn{i}", lambda: B.lily(height,.36,h,lean,3.,i),
               x,y,-1.7,yaw)
-    P.put("AyDrums3b", lambda: W.drums(3, .42, 6), 14.4, 6.6, .5, 1.1), P.put("AyDrums2", lambda: W.drums(2, .42, 8), -9.4, -15.2, .5, .4)
+    P.put("AyBathDrums3", lambda: B.fallen(3, .42, 6), 14.4, 6.6, .5, 1.1), P.put("AyBathDrums2", lambda: B.fallen(2, .42, 8), -9.4, -15.2, .5, .4)
     P.put("AySluice", W.sluice, 0, 15.2, Y0-.4, math.pi)
     B.porch(P,18.6*q,-18.6*q,.55,math.pi/4)
     P.put("AyHoodFlight", lambda: B.flight(2.4,.95),13.45*q,-13.45*q,.55,math.pi/4)
@@ -111,11 +113,16 @@ def outside():
         cx = 30+6.3*i
         key = f"AyBathCauseway{i}"
         P.put(key,lambda i=i: B.drowned_arch(seed=i),cx,6.,.35)
+        P.put(f"AyWetParapet{i}",lambda:B.parapet(i),cx,6.,.35)
+        P.put(f"AyArcadeLining{i}",lambda:B.intrados(i),cx,6.,.35)
+        if i!=1:
+            side=i-1
+            P.put(f"AyBankEnd{i}",lambda:B.end_wall(i),cx+3.15*side,6.,.35,-side*math.pi/2)
         for side in (-1,1):
             k = (i+(side>0))%3
             P.put(f"AyFloodRoll{k}",lambda:B.arcade_face(k),cx,6+side*2.05,.35,0 if side>0 else math.pi)
             P.put(f"AyBankRoots{k}",lambda k=k: B.tangle(k),
-                  cx,6+side*2.11,5.94,0 if side<0 else math.pi)
+                  cx,6+side*2.11,5.94,math.pi if side<0 else 0)
         # The actual vertices of the earthen tread set the root collars.
         turf = np.unique(P.PIECES[key].merged()[COVER][0].reshape(-1,3),axis=0)
         for j,(u,v,kind,h,w) in enumerate(((-2.3,-.3,"tree",11.,7.),(0.,.9,"tallpalm",14.,8.),
@@ -177,12 +184,14 @@ def inside():
         h.room(i-n//2, row, n, 1, -3., 4.5, name=name)
         water(x-n*1.5, y-4.5, x+n*1.5, y+4.5, name.split()[0]+" pool")
         h.put("AyBathFlight", B.flight, x, lip, -3., angle)
+        h.put("AyBathLanding", B.stair_lip,x,lip,-3.,angle)
         for k in range(-n//2+1, n//2+1):
             if k:
                 h.wall((i+k, row), side, ("AyLilyWall", B.lily_wall) if abs(k)==1 or (j==10 and k==2) else "plain")
                 h.put(f"AyCrust{k%3}", lambda v=k%3:B.scallops(v), x+3*k, lip, -3., angle)
             if k and k<n//2:
                 h.put("AyLedgeLily", B.ledge_lily, x+3*k+1.5, lip, -7.5)
+                h.put("AyTideBase", B.water_base, x+3*k+1.5,lip,-7.5, k*.6)
         if j==10:
             h.wall((i, row), "n", "plain")
         gx = i+(j==10 and i==0)
@@ -215,6 +224,9 @@ def inside():
     h.lamp((7, 12), "e", along=.58, watts=60.)
     h.lamp((12, 12), "e", along=-.71, watts=54.)
     h.finish()
+    for key,x,y,z,a in list(h.refs):
+        if key=="AyBathMouth":
+            h.put("AyDiveFrame", B.dive_frame,x,y,z,a)
     h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))
@@ -315,4 +327,25 @@ CLOSE["inside"].update({
     "along-the-bench": ((6.75,32.9,-2.75),(2.81,36.35,-1.84),19),
     "the-ledge-at-water": ((5.85,29.74,-2.94),(2.36,35.25,-1.26),15,-1.21),
     "oil-and-silver": ((6.18,33.71,-2.45),(5.53,35.96,-2.36),30),
+})
+CLOSE["outside"].update({
+    "drowned-flutes": ((-4.82,-10.35,2.24),(-2.66,-8.02,1.72),37),
+    "under-a-rib": ((33.31,-2.,1.27),(35.71,6.1,3.53),24),
+    "over-the-spring": ((-20.12,-12.31,4.82),(1.64,-2.21,2.83),18),
+    "from-the-dry-stair": ((-10.48,-16.32,3.23),(.7,-2.89,2.63),15),
+    "the-broken-pier": ((22.,1.31,2.31),(29.,6.,3.41),22),
+})
+CLOSE["outside"].update({
+    "springing-stone": ((3.51,-15.17,1.48),(1.61,-14.51,1.22),31),
+    "the-stair-joint": ((-.77,-14.52,1.64),(-1.67,-14.14,1.01),31),
+    "the-hooded-stair": ((6.41,-8.23,3.66),(12.14,-11.76,2.61),20),
+    "beneath-the-blades": ((-4.61,-11.18,5.23),(-1.63,-7.96,6.41),45),
+    "trunk-over-water": ((31.,-1.17,2.65),(33.64,4.,5.97),24),
+})
+CLOSE["inside"].update({
+    "the-arched-dive": ((2.98,31.78,-2.91),(7.49,30.,-2.06),23),
+    "the-cold-current": ((4.82,29.7,-3.04),(7.61,30.,-2.83),25),
+    "below-the-steps": ((1.55,30.32,-3.52),(-.21,33.92,-4.29),21),
+    "at-the-tide": ((2.83,32.96,-2.92),(4.5,34.5,-3.03),33),
+    "to-the-oils": ((1.33,31.95,-2.73),(4.76,35.83,-1.73),21),
 })

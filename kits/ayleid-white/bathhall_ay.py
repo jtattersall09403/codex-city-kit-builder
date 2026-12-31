@@ -6,7 +6,7 @@ import bays
 import works_ay as W
 from lite import craft, parts
 from lite.mesh import Face, Mesh
-from stock import BRONZE, SILVER, SILT, TRIM, WHITE, PAVE, WELK, slab, sweep
+from stock import BRONZE, SILVER, SILT, TRIM, WHITE, PAVE, WELK, slab, sweep, unit
 
 def sluice_bay(opening=.1, rise=3.2):
     """The displaced door hangs at the high water mark. Silt has packed its sill."""
@@ -72,7 +72,7 @@ def grille(seed=0, broken=True):
     def polar(a,r,z):
         return (r*math.cos(a),r*math.sin(a),z)
     def circle(r,z):
-        return [polar(a,r,z) for a in np.linspace(0,math.tau,49)]
+        return [polar(a,r,z) for a in np.linspace(0,math.tau,37)]
     m.poly(WHITE,[(-1.5,1.5,0),(1.5,1.5,0),(1.5,-1.5,0),(-1.5,-1.5,0)],
            None,.85,[circle(1.42,0)[:-1]])
     # Follow the underside inwards then turn up into the well.
@@ -80,10 +80,10 @@ def grille(seed=0, broken=True):
                          (1.31,-.09,1.25,-.035,"mould"),(1.25,-.035,1.25,.13,"flutes"),
                          (1.25,.13,1.32,.22,"mould"),(1.32,.22,1.32,.46,"wells")]:
         P=np.array([circle(r,z),circle(s,h)])
-        uv=np.stack(np.meshgrid(np.linspace(0,5,49),bays.band(key)),2)
-        m.grid(TRIM,P,uv,.81,True)
+        uv=np.stack(np.meshgrid(np.linspace(0,5,37),bays.band(key)),2)
+        m.grid(TRIM,P,uv,.81,True,back=True)
     m.grid(WHITE,np.array([circle(1.32,.46),circle(1.47,2.32)]),
-           np.stack(np.meshgrid(np.linspace(0,2,49),[0,.46]),2),.82,True)
+           np.stack(np.meshgrid(np.linspace(0,2,37),[0,.46]),2),.82,True,back=True)
     m.poly(WELK,circle(1.48,2.31)[-2::-1],None,.64)
     for r,d in ((1.21,.085),(.92,.036),(.215,.072),(.136,.031)):
         craft.bent(m,circle(r,-.048),d,.063,BRONZE,"bar",arris=.005)
@@ -199,4 +199,96 @@ def lily_wall():
         spine=[(side*x,-.184,z) for x,z in ((.22,.53),(.13,.77),(.046,1.),(.0,1.84))]
         sweep(m,TRIM,spine,[(-.055,0),(-.03,.055),(0,.07),(.03,.055),(.055,0)][::-1],
               up=(0,1,0),row=bays.band("flutes"),scale=[1.,.91,.75,.08])
+    return m
+
+
+def water_base(seed=0, radius=.28, level=4.15):
+    """A submerged foot at the old parapet level, now thick with calcified shells."""
+    from stock import FLOOD
+    import roots_ay as roots
+    import bloom_ay as bloom
+    g=bays.rng(f"mineral {seed}")
+    m=Mesh()
+    a=np.linspace(0,math.tau,41)
+    h,r,l=np.array([(-.59,1.06,.39),(-.46,1.28,.52),(-.39,1.72,.48),(-.34,1.85,.83),
+                    (-.29,1.84,.72),(-.25,1.62,.47),(-.21,1.61,.36),(-.19,1.73,.7),
+                    (-.08,1.74,.91),(.02,1.67,.74),(.05,1.42,.34),(.14,1.41,.61),
+                    (.18,1.57,.65),(.21,1.63,.84),(.245,1.61,.71),(.29,1.31,.57),
+                    (.32,1.22,.42),(.39,1.32,.88),(.417,1.26,.75),(.43,.96,.67)]).T
+    scars=g.random((len(h),len(a)))**5
+    scars[:,-1]=scars[:,0]
+    R=r[:,None]*radius-.033*scars
+    H=h[:,None]+level-.028*scars
+    p=np.stack([R*np.cos(a),R*np.sin(a),H],2)
+    tide=np.clip(.72+.18*np.cos(a*7)-1.28*(H-level)+.24*scars,0,1)
+    color=l[:,None,None]*(1-tide[...,None]*[.73,.52,.86])*(1-.47*scars[...,None])
+    m.grid(FLOOD,p,np.stack([a*.125+.0*H,H/4],2),color)
+    for i in range(12):
+        d=roots.direction(math.tau*i/12)
+        at=radius*1.31*d+[0,0,level+.32]
+        bloom.folio(m,at,at-.117*d+[0,0,g.uniform(.21,.86)],d,.071,.049,.037,FLOOD,.75)
+        for j in range(2):
+            z=g.uniform(-.062,.36)
+            p=d*radius*(1.69-z)+[0,0,level+z]+g.uniform(-.081,.081,3)
+            bays.block(m,p,g,g.uniform(.021,.085),FLOOD,g.uniform(.54,.89))
+        roots._ivy(m,g,at,d,.27,g.uniform(.22,.75))
+        if i%2:
+            roots._canopy(bays.m_cover(m),g,at,.23)
+    return m
+
+
+def dive_frame():
+    """Fold the arch around the throat with three carved returns and a keystone."""
+    import bloom_ay as bloom
+    from stock import FLOOD
+    m=Mesh()
+    outline=bays.bone(2.46,5.74,n=21,h=0.)
+    p=np.vstack((outline[1:],outline[0]))
+    N=unit(np.gradient(p,axis=0)[:,::-1]*[1,-1])
+    run=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+    D,Y,C=np.array([(-.015,-.43,.36),(-.033,-.39,.72),(-.028,-.21,.9),
+                    (-.057,-.18,.72),(-.056,-.1,.39),(-.071,-.07,.62),
+                    (-.082,.09,.91),(-.053,.17,.95),(-.018,.158,.82),(.008,.12,.41),
+                    (.044,.106,.53),(.057,.148,.86),(.09,.151,1.),(.123,.121,.42),
+                    (.14,.118,.55),(.169,.172,.94),(.182,.177,.82),(.199,.137,.47),
+                    (.232,.11,.72),(.25,.021,.73)]).T
+    xz=p+D[:,None,None]*N
+    xz[...,0]=np.clip(xz[...,0],-1.498,1.498)
+    P=np.stack([xz[...,0],Y[:,None]+0*xz[...,0],xz[...,1]],2)
+    line=np.r_[0.,np.cumsum(np.hypot(np.diff(D),np.diff(Y)))]
+    hue=C[:,None,None]*(1.-np.clip(4.86-P[...,2],0,1)[...,None]*[.64,.46,.72])
+    m.grid(FLOOD,P,np.stack(np.meshgrid(run/4,line/4),2),hue)
+    for side in (-1,1):
+        for j in range(5):
+            x=1.39-.174*j
+            bloom.folio(m,(side*1.43,.039,4.31),(side*x,.044,5.92-.062*j),
+                        (0,1,0),.084,.11,.053,WHITE,.88,9)
+    return m
+
+
+def stair_lip(width=2.4,n=8,depth=.25,rise=.15):
+    """Worn nosings and a broad submerged shelf at the last riser."""
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng("marble flight")
+    for i in range(n):
+        y=(i+1)*depth
+        z=-(i+1)*rise
+        x=np.linspace(-width/2,width/2,23)
+        dy,dz,shade=np.array([(-.106,.007,.74),(-.015,.009,.89),(.026,-.008,.78),
+                              (.04,-.036,.85),(.031,-.058,.57),(.019,-.072,.48),
+                              (.031,-.093,.71),(-.002,-.112,.57)]).T
+        chips=g.uniform(0,1,(len(dy),len(x)))**4
+        p=np.stack([x+0*chips,y+dy[:,None]-.026*chips,
+                    z+dz[:,None]-.016*chips],2)
+        c=shade[:,None,None]*(1-.48*chips[...,None])*[.67,.85,.64]
+        m.grid(FLOOD,p,np.stack(np.meshgrid(x/4,np.linspace(.06,.12,len(dy))),2),c)
+    y=n*depth
+    top=-n*rise-.225
+    for i in range(3):
+        x=i*width/3-width/2
+        slab(m,FLOOD,x,y-.15,x+width/3,y+.052,-4.5,top,.026,.57)
+        for j in range(6):
+            bays.block(m,(x+g.random()*width/3,y-.012,top-.075),g,.067,SILT,.7)
+    m.solid((0,y-.049,(top-4.5)/2),(width,.202,4.5+top))
     return m

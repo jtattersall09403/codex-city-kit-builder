@@ -28,24 +28,31 @@ def flower(height=1.02, radius=.53, point=1.25, petals=10, seed=5):
     m = W.altar(h=height, glow=False)
     bays.spun(m, (0,0,height), [(.72*radius,0,"mould"), (.58*radius,.11,"wells"),
                               (.78*radius,.24,"mould"), (.33*radius,.25,"plain")], 16)
+    import bloom_ay as bloom
+    from stock import WELK, WHITE, FLOOD
     g = bays.rng(f"flower{seed}")
     for i in range(petals):
         a = math.tau*i/petals
         d = np.array((math.cos(a), math.sin(a), 0.))
         t = np.array((-d[1], d[0], 0.))
         extent = g.uniform(.48,.72) if i%2 else g.uniform(.31,.44)
-        grid = []
-        for z,r,w,rib in ((0,.53,.45,.07),(.42,.84,1.,.17),(.72,1.,.67,.13),(1.,1.09,.035,.01)):
-            line = np.array([r,r+rib,r])[:,None]*d
-            line += np.array([-.98,0,.98])[:,None]*math.pi/petals*w*t
-            grid.append((0,0,height+.04+z*extent)+line*radius)
-        p = np.array(grid)
-        uv = np.stack([(p@t)*.6+i*.24, .014+(p[...,2]-height)*.13],axis=-1)
-        m.grid(TRIM,p,uv, np.broadcast_to([.63,1.,.76],(4,3)))
-        m.grid(TRIM,p[:,::-1],uv[:,::-1],.69)
+        # Roll both margins around a recessed central petal, closing its underside.
+        u=np.linspace(0.,1.,11)
+        run=radius*(.51+.54*u+.18*np.sin(math.pi*u))
+        rib=np.array([-.46,.32,.59,.12,-.13,.62,-.13,.12,.59,.32,-.46,-.73,-.46])
+        span=np.array([-1.,-1.,-.85,-.74,-.47,0,.47,.74,.85,1.,1.,0.,-1.])
+        centre=run[:,None]*d+(height+.021+extent*u)[:,None]*[0,0,1]
+        width=radius*math.pi/petals*(.48+.72*np.sin(math.pi*u))*(1.-.96*u**4)
+        P=centre[:,None]+width[:,None,None]*(span[:,None]*t+rib[:,None]*d*.54)
+        uv=np.stack(np.meshgrid(span*.037+i*.17,u*.22),2)
+        m.grid(FLOOD,P,uv,(.63+.34*u)[:,None]*(.71+.42*rib),True)
+        bloom.bead(m,P[:,5],.018,WHITE,d,.92,.97-.82*u**3,n=5)
         if i%2:
             W.crystal(m, d*radius*.43+(0,0,height+.2), point*g.uniform(.43,.66),radius*.16,
                       d[:2]*.30,seed=i)
     W.crystal(m,(0,0,height+.21),point,radius*.39,(.04,-.06),seed=seed)
+    # The facets facing away from the inner light are translucent blue.
+    for j,(_,_,colour,_) in enumerate(m.parts[WELK]):
+        colour*=np.array([.31,.68,1.])*(.085,.43,.17,.055,.54,.25)[j%6]
     m.solid((0,0,height+.29),(.72,.72,.58))
     return m

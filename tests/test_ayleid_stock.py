@@ -686,3 +686,20 @@ def test_basin_scales_hood_and_swept_columns(kit):
         m=b.flight(w,rise)
         assert np.isclose(m.bounds()[1][2],rise,atol=.004)
         assert len(m.boxes)==6
+
+
+def test_bath_relief_and_hanging_eye(kit):
+    import bath_ay as outer
+    import bathhall_ay as inner
+    from lite.cost import LIMITS
+    for m in (inner.grille(), inner.stair_lip(), inner.water_base(), inner.dive_frame(),
+              outer.intrados(1), outer.tangle(2), outer.parapet(0), outer.fallen(3),
+              outer.water_collar(7.45,1.6,0,0), outer.water_collar(7.,.9,3.55,8)):
+        assert 0 < m.count < LIMITS["model"]["triangles"]
+        for xyz,uv,col,normals in m.merged().values():
+            assert all(np.isfinite(a).all() for a in (xyz,uv,col,normals))
+    m=inner.hook(projection=inner.EYE_PROJECTION)
+    v=m.merged()[inner.SILVER.mat][0].reshape(-1,3)
+    # The bottom edge of the eye must enter the top of the measured ring.
+    rim=np.array([0.,inner.EYE_PROJECTION,-.16])
+    assert np.min(np.linalg.norm(v-rim,axis=1))<.006

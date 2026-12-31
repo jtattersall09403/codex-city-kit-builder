@@ -66,7 +66,8 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
         p=np.stack([x,y,h],2)
         vals=np.array([.51,.89,.91,.69,.81,.66,.93,1.,.53])
         c=vals[:,None,None]*(1-.56*damage[...,None])*g.uniform(.78,1.13)*[1,.96,.83]
-        m.grid(FLOOD,p,p[...,:2]/4+g.random(2),c,back=True)
+        run=np.r_[0.,np.cumsum(np.hypot(np.diff(radial),np.diff(z)))]
+        m.grid(FLOOD,p,np.stack(np.meshgrid(a*R/4,run/4),2)+g.random(2),c,back=True)
         for j in (0,-1):
             m.poly(WORN,p[:,j] if j else p[::-1,j],col=.46)
     # Ribs gather at a rounded point, and each lip turns back into the body.
@@ -190,6 +191,9 @@ def porch(P, x, y, z, turn, key="AyLeaf"):
         Q.put("AyWallArch0", lambda: bays.wall("arch"), a,b,0,t)
     for a,b,t in ((1,1,0),(-1,1,math.pi/2),(-1,-1,math.pi),(1,-1,-math.pi/2)):
         Q.put("AyPierOut", lambda: bays.pier("out"), a*(s-.25), b*(s-.25), 0,t)
+    import well_ay
+    Q.put("AySpringJamb", well_ay.jamb, 0,s,0)
+    Q.put("AySpringIvy", well_ay.jamb_creepers, 0,s,0)
     Q.put("AyPorchRoof", porch_roof, 0,0,bays.H)
     for side in (-1,1):
         Q.put(f"AyBathHood{int(side>0)}",lambda:hood_return(side),0,0,bays.H)
@@ -221,8 +225,9 @@ def porch_roof(span=4.7, length=5.9, rise=1.49):
     m.solid((0,-.12,-.045),(span,4.3,.25))
     for sign in (-1,1):
         x=sign*(span/2-.37)
-        slab(m,TRIM,x-.37,1.99,x+.37,length-2.27,-.17,.08,.024,row=bays.band("mould"),under=True)
+        slab(m,TRIM,x-.37,1.99,x+.37,length-2.27,-.17,.18,.024,row=bays.band("mould"),under=True)
         m.solid((x,(length-.28)/2,-.045),(.74,length-4.26,.25))
+        slab(m,TRIM,x-.19,-2.27,x+.29,length-2.27,-.074,.155,.023,row=bays.band("knots"))
         u=np.linspace(0.,1.,11)
         x=sign*span*.5*np.sin(u*math.pi/2)
         h=rise*np.cos(u*math.pi/2)**1.52*(1-.43*u)
@@ -296,16 +301,32 @@ def drowned_arch(seed=0, sink=2.05):
 
 
 def tangle(seed=0):
-    """A reach of root descending from the earthen crown towards the marsh."""
-    from lite import climber
-    from lite.mesh import Face
-    from stock import FOLIAGE, LEAF, leaf
-    m = W.drape(4,seed+3,(1.3,5.7),2.83)
-    look = climber.Look(cells=leaf.cells(FOLIAGE),leaf=LEAF,stem=TRIM,
-                        full=.67,flower=.11,size=1.45)
-    face = Face((-3.15,0,-5.8),(3.15,0,-5.8),(-3.15,0,0),(3.15,0,0))
-    start = (.14,2.3,1.05)[seed%3]
-    climber.spill(m,face,start,start+3.68,look,drop=3.9,over=.24,seed=10+seed)
+    """A mangrove grows from the broken parapet. Each root forks on its way down."""
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"arcade tree {seed}")
+    at=np.array([(-2.,2.14,-1.6)[seed%3],-.41,-.05])
+    u=np.linspace(0.,1.,16)
+    h=2.71+seed*.63
+    trunk=at+np.stack([.43*np.sin(u*4+seed)*u,.16*u+.23*np.sin(3*u),h*u],1)
+    roots._bark(bays.m_cover(m),trunk,.28*(1.-.89*u),10,2.,.83)
+    for j in (3,6,9,12,14):
+        a=2.4*j
+        d=roots.direction(a)
+        p=trunk[j]+d*(u*g.uniform(.55,1.45))[:,None]+np.stack([u*0,.09*np.sin(u*3),1.06*u**1.63],1)
+        roots._bark(bays.m_cover(m),p,.093*(1.-.96*u),6,a,.82)
+        for k in (9,13,15):
+            roots._canopy(bays.m_cover(m),g,p[k],g.uniform(.69,1.12))
+    for i in range(7):
+        d=g.uniform(-1.,1.)
+        path=at+np.stack([d*u+.13*np.sin(6*u+i),.61*np.minimum(1.,u*3.8)+.093*np.sin(14*u+i),
+                          -g.uniform(1.37,5.85)*u**2.23+.11*np.sin(u*5)],1)
+        roots._root(bays.m_cover(m),path,.16*(1.-.987*u**.69),7,i,.86)
+        for j in (5,9,12):
+            q=path[j]+np.stack([.32*u*np.cos(4*u+i+j),.11*u,-u*g.uniform(.25,1.5)],1)
+            roots._root(bays.m_cover(m),q,.047*(1.-.964*u),4,i,.76)
+            if j==5:
+                roots._ivy(m,g,path[j],np.array([0.,1.,0]),.42,g.uniform(1.,3.))
     return m
 
 
@@ -348,7 +369,22 @@ def stair_wall(side,width=3.,rise=1.):
             Y=-length+(i+.5)*length/3-.304*np.cos(f)
             Z=(rise*(1+Y/length)+.009)-.34*(1-np.sin(f)**.77)
             P=np.column_stack([np.full(17,x+sign*.143),Y,Z])
-            bloom.bead(m,P,.044,WHITE,(sign,0,0),.83,n=7)
+            bloom.bead(m,P,.052,WHITE,(sign,0,0),.83,n=7)
+            for k in (1,-1):
+                # Two lancets split from the spring point and follow the rake.
+                d=np.array([sign,0.,0.])
+                A=P[8]+[0,0,-.265]+.016*d
+                B=P[8+k*6]+.014*d
+                bloom.folio(m,A,B,d,.065,.064,.049,FLOOD,.97,7)
+                bloom.bead(m,P[::2]+d*.023-[0,0,.072 if k==1 else -.086],
+                           .019,WHITE,d,.86,n=4)
+            if i in (0,2):
+                at=P[3]+[.052*sign,0,.07]
+                roots._ivy(m,g,at,d,.21,.31)
+        for i in (4,24):
+            at=np.array([x+sign*.151,y[i],z[i]-.015])
+            roots._canopy(bays.m_cover(m),g,at,.18)
+            roots._ivy(m,g,at,np.array([sign,0.,0.]),.14,.31)
     P=np.stack([np.column_stack((x+np.full(len(y),d),y,z-h)) for d,h in
                 [(-.202,.054),(-.18,.012),(-.11,0),(.11,0),(.18,.012),(.202,.054)]])
     m.grid(WHITE,P,P[...,:2]/4,.94,back=True)
@@ -363,13 +399,28 @@ def stair_wall(side,width=3.,rise=1.):
 
 def threshold(width=3.75):
     """Staggered flags set into the soil below the lowest step."""
-    m = Mesh()
-    for i in range(3):
-        y = -.91*(i+1)
-        for j in range(3):
-            x = width*(j/3-.5)
-            slab(m,WHITE,x,y,x+width/3,y+.91,-.28,.09-.025*i,.017,.82)
-        m.solid((0.,y+.455,-.095-.0125*i),(width,.91,.37-.025*i))
+    from stock import FLOOD, PAVE
+    import roots_ay as roots
+    m,g=Mesh(),bays.rng("fallen landing")
+    for i in range(4):
+        y=-.71*(i+1)
+        x0=width/2-.28
+        seams=[-x0]+[u+.18*(-1)**i+g.uniform(-.1,.1) for u in (-.73,.03,.83)]+[x0]
+        for a,b in zip(seams,seams[1:]):
+            top=.086-.025*i-g.uniform(0,.017)
+            slab(m,FLOOD,a,y,b,y+.71,-1.41,top,g.uniform(.019,.042),g.uniform(.58,.91))
+        for sign in (-1,1):
+            x=sign*(x0+.151)
+            slab(m,FLOOD,x-.15,y,x+.15,y+.71,-1.47,.11-.032*i,.034,.71)
+            at=np.array([x+.125*sign,y+.27,.069-.029*i])
+            if i!=3 or sign<0:
+                roots._canopy(bays.m_cover(m),g,at,g.uniform(.16,.46))
+            if i>=2 and sign>0:
+                continue
+            for k in range(int(g.integers(2,6))):
+                bays.block(m,at+[sign*g.uniform(.06,.32),g.uniform(-.24,.24),-.13],
+                           g,g.uniform(.055,.16),FLOOD,.76)
+        m.solid((0.,y+.355,-.62-.0125*i),(width,.71,1.39-.025*i))
     return m
 
 
@@ -404,7 +455,7 @@ def arcade_face(seed=0):
     for j in range(8):
         a=g.uniform(-3.1,3.1)
         at=np.array([a,.127,5.51])
-        roots._canopy(bays.m_cover(m),g,at,g.uniform(.39,.88))
+        roots._canopy(bays.m_cover(m),g,at,g.uniform(.29,.54))
         roots._ivy(m,g,at,np.array([0,1.,0]),g.uniform(.17,.42),g.uniform(.32,2.3))
     return m
 
@@ -430,3 +481,150 @@ def rim_mat(seed=0):
         roots._ivy(m,g,p[7],u,.28,g.uniform(.36,1.21))
         roots._canopy(bays.m_cover(m),g,p[4],g.uniform(.26,.54))
     return m
+
+
+def water_collar(height, lean, broken, seed, waterline=3., r=.36):
+    """The outer leaves spring from just under the water, splitting into paired ribs."""
+    import roots_ay as roots
+    import bloom_ay as bloom
+    from stock import FLOOD
+    g=bays.rng(f"splash {seed}")
+    m=Mesh()
+    wet=waterline
+    for i in range(9):
+        a=math.tau*i/9
+        d=roots.direction(a)
+        v=roots.direction(a+math.pi/2)
+        span=(broken or height)-wet
+        high=min(span-.26,g.uniform(.65,1.57))
+        t=np.linspace(0.,1.,8)
+        p=(r*(.98-.11*t+.17*np.sin(math.pi*t)))[:,None]*d
+        p[:,2]=wet-.19+(high+.19)*t
+        tone=.32+.63*t
+        bloom.bead(m,p,.061,FLOOD,d,tone,1.-.84*t**2,n=6)
+        for side in (-1,1):
+            v0=p[1]
+            end=p[5]+side*v*.117-d*.034
+            bloom.folio(m,v0,end,d,.059,.052,.028,WHITE,g.uniform(.61,.89),6)
+        at=p[2]+d*.037
+        roots._canopy(bays.m_cover(m),g,at,g.uniform(.21,.39))
+        roots._ivy(m,g,at,d,.26,.41)
+        for j in range(3):
+            ray=at+v*g.uniform(-.085,.085)
+            path=ray+d*(.31*t+.046*np.sin(8*t))[:,None]
+            path[:,2]-=(ray[2]-wet+.073)*t**1.4
+            roots._root(bays.m_cover(m),path,.019*(1.-.88*t),4,a+j,.71)
+    for rows in m.parts.values():
+        for p,_,_,n in rows:
+            p[...,0]+=lean*p[...,2]/height
+            n[...,2]-=lean*n[...,0]/height
+            n[:]=unit(n)
+    return m
+
+
+def intrados(seed):
+    """Wedge-shaped blocks bedded against the actual nineteen-point opening."""
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"voussoir {seed}")
+    o=bays.bone(5.2,5.8,h=-1.2)
+    line=np.vstack((o[1:],o[0]))
+    p=[]
+    for a,b in zip(line,line[1:]):
+        p.extend(np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/.6),endpoint=False))
+    p=np.array([*p,line[-1]])
+    N=unit(np.gradient(p,axis=0)[:,::-1]*[-1,1])
+    for i in range(len(p)-1):
+        for j in range(4):
+            t=np.array([0.,.045,.94,1.])
+            a=p[i]+t[:,None]*(p[i+1]-p[i])
+            b=N[i]+t[:,None]*(N[i+1]-N[i])
+            y=np.array([-2.024,-2.,-1.048,-1.016])+j*1.013
+            h=g.uniform(.068,.105)+.035*(j in (0,3))
+            loss=g.uniform(.0,.021,(4,4))
+            q=a+b*(.039+h*np.outer([.36,1.,1.,.39],[.26,1.,1.,.23])-loss)[...,None]
+            P=np.stack([q[...,0],y[:,None]+0*q[...,0],q[...,1]],2)
+            damp=np.clip(.48-.72*P[...,2]+.16*np.sin(P[...,1]*7+i),0,1)
+            c=np.outer([.45,.98,.92,.48],[.61,.93,.96,.52])*g.uniform(.71,1.)
+            m.grid(FLOOD,P,np.stack([P[...,1]/4,.17*i+.15*t+0*P[...,1]],2),
+                   c[...,None]*(1.-damp[...,None]*[.73,.57,.82]))
+    return m
+
+
+def end_wall(seed):
+    """Stone courses and two reinforcing ribs at a severed end of the road."""
+    from stock import FLOOD
+    import roots_ay as roots
+    import bloom_ay as bloom
+    m=Mesh()
+    g=bays.rng(f"abutment {seed}")
+    for i in range(11):
+        z=-.83+i*.58
+        seams=[-2.05]+[x+.49*(i%2)+g.uniform(-.15,.15) for x in (-1.3,-.29,.82)]+[2.05]
+        for a,b in zip(seams,seams[1:]):
+            slab(m,FLOOD,a,-.1,b,g.uniform(.083,.154),z,z+.58,g.uniform(.022,.053),g.uniform(.63,.92))
+    for side in (-1,1):
+        for i in range(3):
+            u=np.linspace(0.,1.,12)
+            x=side*(1.41+.12*i-(.47*i+.21)*u**4)
+            p=np.stack([x,.16+.14*u**5,5.51*u-.14],1)
+            bloom.bead(m,p,.087,WHITE,n=7)
+        at=np.array([1.21*side,.18,5.49])
+        roots._canopy(bays.m_cover(m),g,at,.67)
+        roots._ivy(m,g,at,np.array([0,1.,0]),.53,3.24)
+    m.shade(lambda p,n: np.interp(p[:,2],[-.5,.12,1.31],[.32,.66,1.])[:,None])
+    return m
+
+
+def fallen(n=2,r=.42,seed=8):
+    """A pair of shattered sections showing the flutes in cross-section."""
+    from stock import FLOOD, jag
+    import roots_ay as roots
+    m,g=Mesh(),bays.rng(f"drums{seed}")
+    x=0.
+    for i in range(n):
+        length=g.uniform(.6,1.15)
+        a,y=g.uniform(-.35,.35),g.uniform(-.25,.25)
+        axis=roots.direction(a)
+        side=roots.direction(a+math.pi/2)
+        at=np.array([x+length/2,y,r*.67])
+        t=np.linspace(0.,math.tau,61)
+        u=np.array([-.5,-.45,-.39,-.16,.14,.34,.45,.5])[:,None]
+        v=side*np.cos(t)[:,None]+np.sin(t)[:,None]*np.array([0.,0.,1.])
+        loss=g.uniform(0,1,(len(u),len(t)))**5
+        loss[:,-1]=loss[:,0]
+        wear=(2*u)**10
+        rad=r*(.88+.14*(.5+.5*np.cos(12*t))**1.5)-loss*(.017+.079*wear)
+        run=u*length+wear*(.063*np.cos(5*t+i)-.035*loss)
+        P=at+run[...,None]*axis+rad[...,None]*v
+        tone=(.41+.49*np.clip(P[...,2]*2.,0.,1.))*(1.-.48*loss)
+        m.grid(FLOOD,P,np.stack([np.broadcast_to(t,rad.shape)*r/4,run/4],2),tone,True)
+        jag(m,WHITE,P[-1,:-1],axis,g,.16)
+        jag(m,WHITE,P[0,:-1][::-1],-axis,g,.13)
+        m.solid(at,(length,r*1.7,r*1.8),a)
+        roots._canopy(bays.m_cover(m),g,at+side*.29,.47)
+        roots._ivy(m,g,at+[0,0,r-.03],side,.36,.61)
+        x+=length+g.uniform(.15,.6)
+    return m
+
+
+def parapet(seed):
+    """Broken courses fit the tops and lengths of the surviving parapet blocks."""
+    from stock import FLOOD
+    import roots_ay as roots
+    rolls=Mesh()
+    g=bays.rng(f"stone parapet {seed}")
+    for x,y,z,w,d,h,_ in W.causeway(seed=seed).boxes:
+        if z<=5.55:
+            continue
+        top=z+h*.5
+        slab(rolls,TRIM,x-w/2,y-.18,x+w/2,y+.18,top-.09,top+.024,.025,.86,row=bays.band('knots'))
+        slab(rolls,FLOOD,x-w/2,y-.206,x+w/2,y+.206,top+.018,top+.109,.028,.92)
+        sign=math.copysign(1.,y)
+        for i in (0,1):
+            a=x+(-1)**i*(w*.5-.095)
+            u=np.array([a,y+.149*sign,top-.093])
+            for j in range(3):
+                bays.block(rolls,u+[g.uniform(-.09,.087),0,-.084*j],g,.061,FLOOD,.74)
+            roots._ivy(rolls,g,u,np.array([0.,sign,0.]),.18,g.uniform(.34,.81))
+    return rolls

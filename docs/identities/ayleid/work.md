@@ -357,3 +357,9 @@ Published 7b2d34191 as a2579925f and verified the return by all 897 hashes. Sent
 ### 13:19 UTC · Vanua Nen, first readings
 
 Exterior 74 overall and 74.25 across twelve squares. Interior 71 and 70.64 across eleven. Inspected both sets of six comparison sheets. The independent walk-up reader also found a bare landing and fallen column, plain end wall, hanging leaves, bare soffits and blunt roots. Preserve these findings until reviewed again. Cutting wedge stones and wet seams into the arcade, carrying the roots into living trunks and tying stone leaves and water plants into the shaft flutes. The indoor work needs nested reveals above the dive, a worn landing, relief on the seat, jars and ceiling and more depth at the waterline. Keep the low crystal and loose ring on their measured marks.
+
+### 13:26 UTC · a swimmer’s clearance
+
+Second spring reading 81 overall and 85.67 on the squares. The new collars, voussoirs, wet root forks, stair carving, fallen flutes and the crystal's folded leaves helped. The second walk-up reading still found a roof slit, repeated edge plants and pale cuts under the arches. Raised the roof bed, varied the margin, used distance along the turned edge for the top course UVs and brought the soffit blocks forward of their backing. Recheck these in the new pictures.
+
+The first indoor export refused 6,330 triangles on the grille after backs were closed. Turned the well lining inward and used 36 sides. The submerged arch now has nested returns and the column foot has a tide band. Rubble beside the new flags raised a step to .34 m and the first deep shelf blocked the swim. Removed those rocks and recessed the landing into the existing stair. The route now passes unchanged on both drawn and collision geometry. The verified fallback remains 7b2d34191 and a2579925f until the next export passes.
