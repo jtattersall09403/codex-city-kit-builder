@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 19:56 UTC
+## Current sitting, 31 December 2026 at 20:06 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 929 files of the earlier 4cdc205a snapshot at export 107b3e76. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 933 files of the earlier d549496a snapshot at export cd988dd7. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -17,7 +17,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | netch-farm | 91 | 94.08 | 12 | short | A1 · The study has more relief and variation at the joins. Our seams repeat a straight fringe and the hide between them looks taut and fuzzy with little evidence of folds or repairs. |
-| FarmHouse | 93 | 95.00 | 12 | short | B1 · The study has a fuller pantry with hanging gear and stacks of vessels. Most of our serving bowls are empty. |
+| FarmHouse | 95 | 96.25 | 12 | equal | Keep the approved build. |
 | CalfShed | 90 | 91.45 | 11 | short | A1 · The study has more loaded corners, irregular post ends and frayed ties. |
 | StoneBarn | 91 | 92.33 | 12 | short | A2 · Thin planar slab ends and sharp straight joints lack the chipped thickness and uneven bedding visible overhead in the study. |
 | CuringHouse | 90 | 90.25 | 12 | short | C2 · The study has granular deposits gathered on ledges and speckled up the boards. Ours resemble roots on repetitive blurred grain. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 19:56 UTC
+## Checkpoint on 31 December 2026 at 20:06 UTC
 
-The lacing looked severed at the stitches. The cloth sheet had cutouts, so I changed the binding and saddle stitches to opaque grain and checked the new folds in the same close view. The barn gained a projecting drip course above the vents. At breakfast I fitted a cup rack, a narrow shelf and loose seasoning. The new cloth rack overlapped the oil jar by 7 cm so I moved the jar and checked the 31 furnishings and 41 loose placements. The reader questioned a chair direction. The measured +Y front at 1.5708 faces west from the east edge and the north chair faces south at 3.1416, both toward the table. Keep the measured orientations. Next address the stretched hides and the sparse lower shelves. CalfShed and CuringHouse still have their earlier readings.
+FarmHouse passed at 95 whole and 96.25 in the squares. The pantry now puts spare tableware on the lower board. Dye, cutting edge and leather thongs sit below the shrine shelf. The fittings use the measured boards so the sets can be placed again. The loose preview rose from 41 to 49. Drew small puckers into the room skins while keeping every porch edge matched. The reader still sees some stretched grain at ties. Leave the passed farmhouse intact. Revisit the curing bench and salt lines next, then the calf shed and barn. The yard and both Silk Courts studies remain below the bar.
 
-10 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+11 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 6 short readings block handover.
 
-There are 764 models, 131 far models and 38 textures. The heaviest block contains 384,204 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 384,204 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 764 models, 131 far models and 38 textures. The heaviest block contains 384,155 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 384,155 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

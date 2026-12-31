@@ -541,3 +541,9 @@ The owner reported 17% remaining at 19:08 UTC and asked me to continue. I kept t
 The lacing looked severed at the stitches. The cloth sheet had cutouts, so I changed the binding and saddle stitches to opaque grain and checked the new folds in the same close view. The barn gained a projecting drip course above the vents. At breakfast I fitted a cup rack, a narrow shelf and loose seasoning. The new cloth rack overlapped the oil jar by 7 cm so I moved the jar and checked the 31 furnishings and 41 loose placements. The reader questioned a chair direction. The measured +Y front at 1.5708 faces west from the east edge and the north chair faces south at 3.1416, both toward the table. Keep the measured orientations. Next address the stretched hides and the sparse lower shelves. CalfShed and CuringHouse still have their earlier readings.
 
 10 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 20:06 UTC
+
+FarmHouse passed at 95 whole and 96.25 in the squares. The pantry now puts spare tableware on the lower board. Dye, cutting edge and leather thongs sit below the shrine shelf. The fittings use the measured boards so the sets can be placed again. The loose preview rose from 41 to 49. Drew small puckers into the room skins while keeping every porch edge matched. The reader still sees some stretched grain at ties. Leave the passed farmhouse intact. Revisit the curing bench and salt lines next, then the calf shed and barn. The yard and both Silk Courts studies remain below the bar.
+
+11 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 6 short readings block handover.

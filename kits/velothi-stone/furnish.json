@@ -7236,6 +7236,7 @@
             [
               "pantry",
               "pantry-top",
+              "tableware",
               "cups",
               "salt-board",
               "season"
@@ -7319,7 +7320,8 @@
           "always": [
             [
               "shrine",
-              "garnet"
+              "garnet",
+              "dyework"
             ]
           ],
           "optional": [
@@ -7706,7 +7708,27 @@
             "Skyrim.esm:0319E5"
           ],
           "why": "salt, crockery and the last of the flatbread",
-          "on": "pantry"
+          "on": "pantry",
+          "board": 1
+        },
+        "tableware": {
+          "id": "tableware",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0B9BCC",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0B9BD2",
+            "_ResourcePack.esl:000118",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "spare bowls and cups for another sitting",
+          "on": "pantry",
+          "board": 0
         },
         "sew": {
           "id": "sew",
@@ -7803,7 +7825,26 @@
             "Skyrim.esm:077E1E"
           ],
           "why": "a garnet, flowers and a daily bowl for the first Vandrel",
-          "on": "shrine"
+          "on": "shrine",
+          "board": 1
+        },
+        "dyework": {
+          "id": "dyework",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "King of the Murkmire.esp:080CB0",
+            "Skyrim.esm:0800E4",
+            "Dragonborn.esm:01CD7C",
+            "Dwarfsphere.esp:501865",
+            "Skyrim.esm:0AEBF7",
+            "Dwarfsphere.esp:501865"
+          ],
+          "why": "resins, hide thongs and a spare cutting edge stored below the votives",
+          "on": "shrine",
+          "board": 0
         },
         "kindling": {
           "id": "kindling",

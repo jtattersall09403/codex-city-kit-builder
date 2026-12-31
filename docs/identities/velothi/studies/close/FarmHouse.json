@@ -2,28 +2,28 @@
  "leave": "Keep three sleeping places here. The fourth belongs over the calves. Leave out the open windows in the hide. Beds, table, rug, chairs and loose utensils are held stand-ins. Compare the seating, use of space and objects present, leave out the proxies’ surface finish.",
  "study_sha": "d888eb3e27102b879e68edf0fe32da420e0979bd423b052a8a65f765c01ae806",
  "renders": [
-  "yard171netch-farm-1.jpg",
-  "yard171netch-farm-2.jpg",
-  "yard171netch-farm-3.jpg",
-  "yard171netch-farm-4.jpg",
-  "yard171netch-farm-5.jpg",
-  "yard171netch-farm-6.jpg",
-  "yard171netch-farm-7.jpg",
-  "yard171netch-farm-8.jpg"
+  "yard172netch-farm-1.jpg",
+  "yard172netch-farm-2.jpg",
+  "yard172netch-farm-3.jpg",
+  "yard172netch-farm-4.jpg",
+  "yard172netch-farm-5.jpg",
+  "yard172netch-farm-6.jpg",
+  "yard172netch-farm-7.jpg",
+  "yard172netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "54be1d7119b6c194944396a6194c3820936a4945514442bb44c13b9d9fe92194",
-  "3d699038c99fb940b50f7488599c3338960eff3dfdd16de1714c3ecff129b3d5",
-  "53d5b87daccfadfedb8568a31195edf6219e4cab8f648e413c44f070ab30b01d",
-  "6e35f24be83b265483a2ffc8bd5d8813f30559f13043c15f3dc2c3a745885379",
-  "6546bb2a54b7105152ae6da6df16aae1ef83f4f63fdc2e5d7592896885e43ede",
-  "cf5da5049caa5e33b84964f6375c47d87ec592fc356b16d37a6ee4677c3366fa",
-  "c5e72d2f3a682c819008d91113cbb8e2be4925f1869da147c610bb561289c19d",
-  "d5bac5ecfacefdb13d4de8767a4d296324eb0641af8ce79fe9332a4f99313fa9"
+  "d6f0e498a0b3b17f9b4a68c6f0b1d2eb69cbabf8002f78f8f9d4e1c4f81f4327",
+  "28e92fffa2def6ee63ce66e16e1654f5b23615a33fb93abcd3be22f872bff666",
+  "d9ac950ee7d6576856031a499c1818d9d3129624c7cab0caefb8dbcc02a0c080",
+  "bad9e8cbbbd512eca86cb7a4d050ca4ff9c12a8a95c133630fe440d85d6b361b",
+  "a4abcd89d5d020df95a284e0f9a9df42234d743fb5d91e3d297b70be9bfe6d91",
+  "9d14c1c84c9059c9707b89ac97694f40b8dd4caeed865093a2f4af7786606705",
+  "72591cbda672830c5a1f4671b7797ae849b9215c043b487fa6a7a73938594e60",
+  "5aa33f44d5e6edada7406be9f4774717a91ab951e987caf906b25fc7bb6a0f60"
  ],
  "whole": {
-  "score": 93,
-  "says": "The study has finer grain and more varied tension across the broad hide panels. Its dining shelves and weaving corner look more used. The render has equally elaborate bed alcoves and roof joinery."
+  "score": 95,
+  "says": "The three curtained beds, ringed lights, suspended cooking gear and stocked work areas give the room comparable depth and use. The large hide fields lose some grain and tension at their seams, and the shelves beside the tables have fewer supplies."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     2.6
    ],
    "render": 5,
-   "there": "Open links and pointed caps on a faceted pendant with crossed metal ribs and scalloped panes.",
-   "says": "Cage tracery matches the detail of the curved glass fittings.",
-   "score": 98
+   "there": "Linked hanger and pointed metal caps around patterned red panes.",
+   "says": "The angular framing and inset tracery give the pendant comparable detail.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     6
    ],
    "render": 8,
-   "there": "Laced ribs and a bound hoop with tabs between streaked panels.",
-   "says": "The bindings are elaborate but the study has crisper hide fibres and small folds pulling at individual ties.",
-   "score": 89
+   "there": "Bound rib crossings, stitched strips and a deep fringed seam over streaked hide.",
+   "says": "The bindings stand out well. The study has finer grain and more local puckering where ties pull on the hide. Here the grain stretches in long parallel streaks.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     7
    ],
    "render": 6,
-   "there": "Grated circular boss with stepped rings, individual sockets and wrapped rafters.",
-   "says": "The raised sockets and grating carry comparable depth despite stretched grain near the crown.",
-   "score": 96
+   "there": "Gridded crown in a thick layered ring, radiating ribs with diagonal lashings.",
+   "says": "The recessed grid, socket ends and lacing supply comparable depth at the crown.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     4.4
    ],
    "render": 2,
-   "there": "Twisted cord and repeated loops on the hoop, mottled hide below.",
-   "says": "The study shows more uneven pulls along the bottom edge where ours has a regular line of marks.",
-   "score": 94
+   "there": "Broad patched edge with individual ties crossing the strip, a bound horizontal rail and a ragged hem.",
+   "says": "Dense bindings enrich the rail. The study shows more distinct rolls and tension between ties across the panel itself.",
+   "score": 92
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 2,
-   "there": "Jug, bowls, bread, cups and chairs, with one bowl on the shelf behind.",
-   "says": "The study has a fuller pantry with hanging gear and stacks of vessels. Most of our serving bowls are empty.",
-   "score": 87
+   "there": "Set table with cups, serving bowls, food, seats and a small wall shelf.",
+   "says": "The table is comparably busy. The storage behind it has less in reach than the stocked recess with hanging gear. Held finishes excluded.",
+   "score": 94
   },
   {
    "square": "B2",
@@ -106,8 +106,8 @@
     10
    ],
    "render": 4,
-   "there": "Fringed bed canopy between two stands with drinkware under deep stone sills.",
-   "says": "The shaped canopy, draped fringe and turned fittings add depth around the sleeping place.",
+   "there": "Fringed patterned canopy between deep stone rings, with vessels on either side of the bed.",
+   "says": "Ample bedside provisions and the layered textile canopy fully match the sleeping area in use and depth. Bed finish excluded.",
    "score": 100
   },
   {
@@ -120,9 +120,9 @@
     10
    ],
    "render": 3,
-   "there": "Chained cauldron above a studded grate with collared tripod feet and individual coals.",
-   "says": "The grate and rim fittings rival the worked border. The tripod has simpler edges.",
-   "score": 96
+   "there": "Chain and bail above a mottled pot, collared tripod feet and studded grate with individual coals.",
+   "says": "The grate adds considerable depth. The exposed pot and straight legs have less edge shaping and worked relief than the rolled lip, raised scroll band and swept supports.",
+   "score": 94
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     7.3
    ],
    "render": 5,
-   "there": "Spools feed separate threads onto a loom beside a cloth rack and near-empty shelves.",
-   "says": "The loom has finer working parts, but the study has more supplies and tools within reach.",
-   "score": 93
+   "there": "Individual warp threads and wound yarn over partly woven cloth with a rack and supplies beside it.",
+   "says": "The loom mechanism and yarn storage compensate for the sparser shelves. Loose tool finish excluded.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 2,
-   "there": "Chairs and stools surrounding the table with a stack of fuel behind.",
-   "says": "Comparable use of floor space and seating capacity.",
-   "score": 97
+   "there": "Seats around a laden table with room for knees beneath.",
+   "says": "The seating and use of the table match, allowing for the missing runner. Furniture finish excluded.",
+   "score": 98
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Chair at the carpet corner with its back against the table and seat facing the hearth.",
-   "says": "The study leaves the seat usable for dining. Here the diner faces away from the table and the seat narrows the passage.",
-   "score": 90
+   "there": "Chair set back from the table at the carpet edge with space toward the hearth.",
+   "says": "Equally usable sitting space and access to the fire. Chair and carpet finish excluded.",
+   "score": 100
   },
   {
    "square": "C3",
@@ -176,8 +176,8 @@
     9
    ],
    "render": 7,
-   "there": "Two aligned floor coverings with bound edges at the entrance.",
-   "says": "Equally complete treatment of the walk from the door to the fire.",
+   "there": "Two adjoining floor coverings along the path from the door.",
+   "says": "The entry and central route have comparable coverage. Rug finish excluded.",
    "score": 100
   },
   {
@@ -190,10 +190,10 @@
     5.7
    ],
    "render": 7,
-   "there": "Two lidded hampers and a tier of storage jars by the work area.",
-   "says": "The grouping uses the wall space as fully as the study.",
-   "score": 100
+   "there": "Two sizes of lidded woven storage beside a cluster of jars.",
+   "says": "The storage group is equally full. Lid edges are distinct though the weave has less relief. Jar finish excluded.",
+   "score": 96
   }
  ],
- "whole_sha": "15a8730ca25f6613d34f864556d17a5228a917243204a6f99b4bc574c0225b6e"
+ "whole_sha": "4f8af7a3741dd94e86b84254ae8415c49a80fe0f2414782ded084038044414f1"
 }

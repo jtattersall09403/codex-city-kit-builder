@@ -93,7 +93,9 @@ def home(s):
     r.goods("season","kitchen","the stocks used every morning","salt|bowl|beaker|salt",on="salt-board",amount="full")
     r.stand("pantry", "dunmer short shelf", -3.91, .44, -Q, why="bowls on the low shelf for family meals")
     r.goods("pantry-top", "kitchen", "salt, crockery and the last of the flatbread",
-            "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", amount="full")
+            "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", board=1, amount="full")
+    r.goods("tableware", "kitchen", "spare bowls and cups for another sitting",
+            "bowl|glazed bowl|beaker|glazed pot|crock|beaker|bowl",on="pantry",board=0,amount="full")
     r.stand("sew", "work table", 2.5, -1.57, Q, "table", "fitting armoured collars to the leather", user=WIFE)
     r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew",amount="full")
     r.thing("sew-seat", "woven chair", "seat", "the weaver’s place", WIFE, at="sew", side="front")
@@ -102,7 +104,9 @@ def home(s):
     r.stand("loom", "loom", 3.68, -.52, Q, why="weaving the cloth between the plates", user=WIFE)
     r.stand("shrine", "dunmer short shelf", 3.75, 1.16, Q+.33, why="the family’s little altar")
     r.goods("garnet", "offerings", "a garnet, flowers and a daily bowl for the first Vandrel",
-            "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine",amount="full")
+            "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine",board=1,amount="full")
+    r.goods("dyework","tools","resins, hide thongs and a spare cutting edge stored below the votives",
+            "resin|leather strips|netch leather|dye|blade|dye",on="shrine",board=0,amount="full")
     for key, piece, x, y, why in (
             ("kindling", "short firewood", -3.81, -1.44, "dry wood for the rice pot"),
             ("catch", "deep basket", -2.99, -2.88, "this morning’s catch"),

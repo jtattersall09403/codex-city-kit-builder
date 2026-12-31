@@ -53,6 +53,29 @@ def joins(r,h,wall,course,inside=False,seed=0,n=14):
     return m
 
 
+def _puckers(m,skin,uv,shade,seed):
+    """Tension ridges drawn in from alternating sides, leaving bay edges intact."""
+    rng=np.random.default_rng(seed)
+    def corners(a):
+        return np.stack((a[:-1,:-1],a[1:,:-1],a[1:,1:],a[:-1,1:]),2)
+    p=corners(skin)
+    tex=corners(uv)
+    c=corners(shade[...,None])
+    axis=unit(np.cross(p[:,:,1]-p[:,:,0],p[:,:,3]-p[:,:,0]))
+    low=rng.uniform(.08,.26,p.shape[:2])
+    v=np.where(rng.random(low.shape)>.5,low,1-low)
+    u=rng.uniform(.17,.82,low.shape)
+    w=np.stack([(1-u)*(1-v),(1-u)*v,u*v,u*(1-v)],2)[...,None]
+    def centre(a):
+        return np.sum(a*w,axis=2)
+    def fan(a,q):
+        return np.stack([a,np.roll(a,-1,axis=2),np.broadcast_to(q[:,:,None],a.shape)],3)
+    peak=centre(p)+rng.uniform(.018,.047,u.shape)[...,None]*axis
+    tint=centre(c)*rng.uniform(.69,.94,(*u.shape,1))
+    col=fan(c,tint)*[1.,.93,.83]
+    m.tris(HIDE,fan(p,peak),fan(tex,centre(tex)),col)
+
+
 def _canopy(m, r, h, wall, n, inside, R):
     """Six cuts between ribs. The first bay ends at the porch head."""
     sign = -1 if inside else 1
@@ -101,7 +124,10 @@ def _canopy(m, r, h, wall, n, inside, R):
             uv=np.stack(np.broadcast_arrays(across,(row+(1-v if reverse else v))/3),-1)
             skin=bay[lo:hi+1]
             tone=.84+.14*math.sin(i*11+j*4+r*3)
-            m.grid(HIDE,skin,uv,shade[lo:hi+1]*tone,back=inside)
+            if inside and j<3:
+                _puckers(m,skin,uv,shade[lo:hi+1]*tone,71*i+13*j)
+            else:
+                m.grid(HIDE,skin,uv,shade[lo:hi+1]*tone,back=inside)
 
     # Take the spars, lashings and spreaders from the actual hide stations.
     for i in range(0, 6*n, 6):
