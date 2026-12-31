@@ -439,3 +439,7 @@ All 857 original models, 68 distant versions and 56 maps agree with the manifest
 ### 15:54 UTC · columns of the warm gallery
 
 Verified all 981 files of 3f95090d1 against 40d6e3d12. The second trial of the seven gallery leaves turns each tip under the forward roll. Carried veins over the folds and mineral streaks down the shaft. Varied the oil vessel profiles and patina without changing the ledge footprints. Clustered smaller shell growth in the hollows of the lower courses. All 66 stock tests and both route checks passed. The new test checks the two orders, flood marker, upper carving and cap height.
+
+### 16:06 UTC · seventh hall reading
+
+Inspected twenty views and six comparison sheets. The capitals rose to 78, silvers to 93, seat to 95. Whole 89, square mean 89.67. The curled ends still close into flat shapes from below and the tide crust is too sparse along the outer ledges. Continue there. Full export has 859 models, 68 distant versions and 56 maps. All placement, door, walk and material checks agree with the draft.

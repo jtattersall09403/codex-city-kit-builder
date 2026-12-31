@@ -433,11 +433,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathOil0.nif",
   "obnd": [
-   -34,
-   -33,
+   -35,
+   -35,
    0,
-   34,
-   33,
+   35,
+   35,
    69
   ]
  },
@@ -459,11 +459,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathOil2.nif",
   "obnd": [
-   -19,
-   -19,
+   -18,
+   -18,
    0,
    19,
-   19,
+   18,
    39
   ]
  },
@@ -2116,6 +2116,19 @@
    81,
    60,
    22
+  ]
+ },
+ "ARGAyGalleryCrown": {
+  "edid": "ARGAyGalleryCrown",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGalleryCrown.nif",
+  "obnd": [
+   -63,
+   -1,
+   107,
+   63,
+   65,
+   314
   ]
  },
  "ARGAyGateLily": {
@@ -5506,9 +5519,22 @@
    -37,
    -38,
    247,
-   42,
-   39,
+   41,
+   38,
    372
+  ]
+ },
+ "ARGAyTideColony": {
+  "edid": "ARGAyTideColony",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTideColony.nif",
+  "obnd": [
+   -35,
+   -38,
+   -28,
+   43,
+   39,
+   34
   ]
  },
  "ARGAyTomb": {

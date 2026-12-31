@@ -20,6 +20,14 @@ From the submerged stair the bronze wheel is overhead. On the right, the pale po
 
 ![The bronze wheel reflected in the warm bath](vanua-the-ledge-at-water.jpg)
 
+## Above and below the ledge
+
+The seven leaves turn back under the ceiling. Below them, shells follow the high-water mark and gather in the joints.
+
+![Curled leaves over the warm gallery](vanua-crown.jpg)
+
+![Shell colonies on a flooded column base](vanua-tide.jpg)
+
 ## The warm seat
 
 The stone arms turn back around a pierced opening. The raised leaves behind the backrest belong to the wall.
