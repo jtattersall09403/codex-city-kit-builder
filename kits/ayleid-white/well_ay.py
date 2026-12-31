@@ -627,7 +627,19 @@ def calyx(tier, quarter, seed=4):
             cut=np.exp(-((line-t)/.043)**2)*np.clip(x0+.21,0.,1.)
             p-=.027*cut[...,None]*f
             tone*=1-.68*cut[...,None]
+        # Finish the arris with a double quirk. The outer bead rolls
+        # into the socket, leaving a dark wedge between successive leaves.
+        notch=np.exp(-((abs(u)-.79)/.042)**2)
+        bright=np.exp(-((abs(u)-.89)/.057)**2)
+        tone*=(1.-.58*notch+.32*bright)[...,None]
+        tone*=1-.48*np.exp(-((t-.08)/.066)**2)[...,None]
+        p+=(.019*bright-.022*notch)[...,None]*f*np.sin(math.pi*t)[...,None]
         _pitted(m,WHITE,p,uv,tone,g,66,.015,True)
+        for j in (3,21):
+            # A narrow roll follows the edge down to the heel. Vary its
+            # thickness across the same spalls as the larger cut.
+            taper=(.77+.21*np.cos(11*t[:,0]+a))*(1.-.86*loss[:,j])
+            bloom.bead(m,p[:-1,j],.013,WHITE,f,.92,taper[:-1],5)
         cover=bays.m_cover(m)
         for j in (6,18):
             for _ in range(g.integers(2,6)):
@@ -639,10 +651,10 @@ def calyx(tier, quarter, seed=4):
         # of the arris. Leave worn stone visible between the roots.
         for j in (4,9,15,20):
             for _ in range(g.integers(1,5)):
-                c=p[int(g.integers(1,7)),j]+.007*f
-                w=side*g.uniform(.018,.068)
+                c=p[int(g.integers(1,7)),j]+.004*f
+                w=side*g.uniform(.014,.047)
                 roots.lock(cover,c-w,c+w,f*.018-(0,0,g.uniform(.036,.093)),
-                           'moss',bow=.011,N=f,col=g.uniform(1.1,1.74))
+                           'moss',bow=.009,N=f,col=g.uniform(.77,1.22))
     return m
 
 

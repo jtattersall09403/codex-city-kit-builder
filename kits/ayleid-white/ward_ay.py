@@ -278,7 +278,18 @@ def _watcher(m, neck, axis, s, seed):
            circle(.047,.016),circle(.041,.029),circle(.029,.04),
            circle(.021,.023),circle(.018,.012)]
     for j,tone in enumerate([.2,1.7,1.29,.21,1.32,.69,1.6,.19,1.14,1.56,1.23,.12]):
-        cut(rim[j],rim[j+1],tone,j in ((8,9,10),(2,3),(),(5,10))[seed%4])
+        cut(rim[j],rim[j+1],tone,j in ((1,8,9,10),(2,3,9),(4,7,8),(2,5,10))[seed%4])
+    # Short radial knife cuts continue out of the silver seat. Let each
+    # terminate at a different depth in the wood below the lid.
+    for j in range(seed%2,24,2):
+        tooth=[]
+        for row,w in zip((7,6,5,4),(.04,.21,.11,.018)):
+            here=rim[row][j]
+            q=here+np.array([0,s*.002,0])
+            tooth.append([q+w*(rim[row][(j+d)%24]-here) for d in (-1,1)])
+        tooth=np.array(tooth)
+        uv=np.stack([tooth[...,2]/W.metres,W.v("edge",.5+3*(tooth[...,0]-neck[0]))],-1)
+        m.grid(W.mat,tooth,uv,.13 if j%4<2 else 1.62,back=True)
     m.poly(W.mat,rim[-1][-2::-1],col=.11)
     for j in range(1,24):
         if j in (6,12,18):

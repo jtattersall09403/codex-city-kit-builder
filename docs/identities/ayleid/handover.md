@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 Review source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` is on `kits/id-ayleid`. The matching `export/show-ayleid` commit is `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Downloaded all 853 files separately and verified their hashes. [Earlier refresh instructions to the lead](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26#issuecomment-8238520376). At the source commit run `python tools/export.py take show-ayleid 37c8561d4` in a fresh checkout or use the refresh script below.
 
-The joint build produced 737 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,843 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,592 built triangles and 13,287 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The joint build produced 737 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,839 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 413,795 built triangles and 5,042 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,981 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The new build includes the rain court paving, silver edge and broken stone, plus a clearer first view of the theatre. The 50 stock tests and both furnishing and route checks passed. All fourteen browser door directions passed individually on the first published version. The concurrent picture pass timed out. The serial pass found one dark view in Gemin. The revised falling water camera passed a separate browser check. The shared packer still writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp as required by the place record. Keep the 00:43 pair until the next verification. The first review version at 28acb2849 and 5b9d40aef is still available.
 
@@ -20,8 +20,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 |---|---:|---:|---|
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
-| [sculptor](studies/close/sculptor.json) | 94 | 94.70 | The new windings pass close inspection. Emphasise the petals at the plinth and the rims of the eyes from the approach. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 91 | 89.83 | Seventh reading. Tone down dark lines along fractures and vary the growth on the rim and plinths. |
+| [sculptor](studies/close/sculptor.json) | 95 | 94.80 | The whole passes. Separate the lower petal tips from the bed and bring out the wood grain. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 92 | 92.33 | Eighth reading. Branch the foliage above the rim. Stain the stone below each run. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
