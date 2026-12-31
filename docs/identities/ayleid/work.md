@@ -655,3 +655,7 @@ The outdoor track and the 110.7 m descent both passed, as did all 24 groups of g
 ### 21:48 UTC · upper vault and lower clay
 
 The outer reader gave the vault 92 after the new relief, while the overall reading reached 88 and 89.13. The gap below the carving on a fallen panel is too large. Embed the edges and keep only the ridge free. The twelfth stacks reading was 84 and 84. The reader chose the tablet surfaces for two comparisons and flagged both their edge and the relief. No obvious broken placement. Trial a split lip and small stylus marks above and below the field. The unused visual comparisons stay open.
+
+### 21:53 UTC · court and upper ribs installed
+
+The joint exporter accepted all 1,021 models, 94 far versions, 62 maps and seven door pairs. Costs, emitters, planting, the outdoor walk and all six indoor walks passed. The six open comparisons remain the only handover findings.

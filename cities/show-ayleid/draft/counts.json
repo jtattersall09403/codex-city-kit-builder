@@ -1,5 +1,5 @@
 {
- "bases": 1020,
+ "bases": 1021,
  "far_models": 94,
  "sheets": 30,
  "dds_bytes": 168829992,
@@ -12,7 +12,7 @@
  "placements": 894,
  "doors": 7,
  "rooms": 6,
- "room_placements": 3032,
+ "room_placements": 3033,
  "lights": 11,
  "plants": 2912,
  "land": {
@@ -59,7 +59,7 @@
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456519,
+   "shell": 456545,
    "furniture": 66770,
    "references": 717
   },
@@ -69,12 +69,12 @@
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646518,
+   "shell": 646538,
    "furniture": 222810,
    "references": 657
   },
   "bath/outside": {
-   "shell": 394830,
+   "shell": 394838,
    "furniture": 4188,
    "references": 148
   },
@@ -84,14 +84,14 @@
    "references": 911
   },
   "library/outside": {
-   "shell": 383709,
+   "shell": 389449,
    "furniture": 6109,
    "references": 159
   },
   "library/inside": {
-   "shell": 486273,
+   "shell": 495269,
    "furniture": 44765,
-   "references": 458
+   "references": 459
   },
   "gemin/outside": {
    "shell": 54889,
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56316,
+   "shell": 56320,
    "furniture": 4230,
    "references": 124
   }

@@ -173,11 +173,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArchive1LSheets0p0.nif",
   "obnd": [
-   -93,
+   -95,
    21,
    0,
    -41,
-   162,
+   163,
    133
   ]
  },
@@ -186,12 +186,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArchive1LSheets0p1.nif",
   "obnd": [
-   -92,
+   -93,
    18,
    0,
-   -42,
-   88,
-   34
+   -41,
+   137,
+   37
   ]
  },
  "ARGAyArchive1LWall": {
@@ -1242,9 +1242,9 @@
    -94,
    35,
    0,
-   -42,
-   162,
-   132
+   -44,
+   163,
+   133
   ]
  },
  "ARGAyArmBooks1LSheets0p1": {
@@ -1252,12 +1252,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArmBooks1LSheets0p1.nif",
   "obnd": [
-   -92,
+   -93,
    18,
    0,
    -41,
-   89,
-   33
+   137,
+   36
   ]
  },
  "ARGAyArmBooks1LWall": {
@@ -2376,6 +2376,19 @@
    325,
    325,
    539
+  ]
+ },
+ "ARGAyCourtReveal": {
+  "edid": "ARGAyCourtReveal",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtReveal.nif",
+  "obnd": [
+   -100,
+   -6,
+   -1,
+   100,
+   13,
+   242
   ]
  },
  "ARGAyCourtSheaf": {
