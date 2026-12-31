@@ -538,17 +538,17 @@ def bedding(seed):
         a=rng.uniform(-1.12,1.12)
         u=np.array([math.sin(a),math.cos(a),0])
         v=np.array([math.cos(a),-math.sin(a),0])
-        t=np.linspace(-1.,1.,7)[:,None]
+        t=np.linspace(-1.,1.,11)[:,None]
         if inside:
             p=[x,y,.268]+u*t*rng.uniform(.051,.141)
             p[:,0]=np.clip(p[:,0],-.18,.18)
             p[:,1]=side*np.clip(side*p[:,1],.339,.679)
-            p[:,2]+=rng.uniform(.127,.326)*(1-t[:,0]**2)
+            p[:,2]+=rng.uniform(.11,.254)*(1-t[:,0]**2)
             p+=v*.013*np.sin(t*5)
         else:
             p=[x,y,.003]+u*t*rng.uniform(.046,.186)+v*t*t*rng.uniform(-.044,.044)
             p[:,2]+=rng.uniform(.019,.093)*(1-t[:,0]**2)-.004
-        width=rng.uniform(.004,.014)*v
+        width=rng.uniform(.002,.006)*v
         q=np.stack([p-width,p+width],1)
         uv=np.stack(np.broadcast_arrays([.1,.146],.52+.32*t),2)
         m.grid(ROPE.mat,q,uv,np.array([1.53,1.09,.47])*rng.uniform(.63,1.38),back=True)
@@ -575,4 +575,160 @@ def rail_ends():
         for x in (-2.77,-1.79):
             craft.member(m,(x-.071,y,z-.023),(x+.071,y,z-.023),.041,.049,
                          BRZ,"strap",arris=.005)
+    return m
+
+
+def tread_guards(seed=433):
+    """Split oak nosings worn through in the middle of the run."""
+    from vs_stock import Z,tube
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(13):
+        c=np.array([-2.28,-3.49+i*.25,(i+1)*LEVEL/13])
+        x=np.linspace(-.592,.592,39)
+        wear=np.exp(-((x-rng.uniform(-.14,.14))/.238)**2)
+        lip=.035-.023*wear+rng.uniform(-.005,.005,len(x))
+        for j in rng.integers(1,38,4):
+            lip[j]*=.55
+        y,z=np.array([[.018,-.06],[-.74,-.06],[-1.,-.049],[-1.,-.019],[-.64,-.004],[.47,-.003]]).T
+        p=c+np.stack(np.broadcast_arrays(x,lip*y[:,None]-.015,z[:,None]-.009*wear),2)
+        uv=np.stack(np.broadcast_arrays(x*.68,WOOD.v("board"+str(i%4),np.linspace(.16,.77,6)[:,None])),2)
+        tone=(.74+.39*wear+rng.uniform(-.08,.08,p.shape[:2]))[...,None]*[1.,.89,.71]
+        m.grid(WOOD.mat,p,uv,tone)
+        # Exposed end-grain splits along the length of each tread.
+        for j in range(4):
+            k=rng.integers(1,30)
+            sliver=p[2,k:k+7]+Z*rng.uniform(.004,.018)-[0,.001,0]
+            tube(m,DARK.mat,sliver,np.linspace(.004,.001,len(sliver)),3,.38)
+    return m
+
+
+def newel_ends(seed=872):
+    """Square shoulders below split caps and lashings on the four posts."""
+    from vs_stock import Z,tube
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for x in (-2.82,1.98):
+        for y in (-.14,2.76):
+            c=np.array([x,y,LEVEL+.9])
+            craft.turned(m,c,Z,[(-.088,.131),(-.057,.142),(-.036,.127),
+                         (.01,.123),(.043,.096),(.055,.069)],DARK,"beam1",8)
+            craft.turned(m,c,Z,[(-.061,.141),(-.041,.143),(-.032,.122)],BRZ,"strap",9)
+            for i in range(8):
+                a=i*math.pi/4
+                u=np.array([math.cos(a),math.sin(a),0])
+                tube(m,DARK.mat,[c+.048*Z+.071*u,c+.04*Z+.09*u,
+                                 c+rng.uniform(.048,.102)*Z+.094*u],[.014,.012,.002],4,.67)
+            for j in range(7):
+                t=np.linspace(0,1,11)
+                p=c+np.c_[rng.uniform(-.07,.07)+.041*np.sin(5*t+j),
+                          -.105-.061*np.sin(4*t),-.165-t*rng.uniform(.08,.32)]
+                tube(m,ROPE.mat,p,.007-.005*t,4,(1.49,.97,.59))
+    return m
+
+
+def fodder(seed):
+    """Split rim guards with a fringe of hay trapped under the two end bindings."""
+    from vs_stock import Z,tube,ASH
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for side in (-1,1):
+        x=.238*side
+        for i in range(5):
+            y=-.777+.31*i
+            craft.member(m,(x,y,.486),(x,y+.306,.486+rng.uniform(-.01,.012)),
+                         .074,.046,WOOD,"beam1",arris=.01,seed=i)
+        for y in (-.66,.66):
+            craft.bind(m,(x,y,.48),(0.,1.,0.),.047,3,ROPE,rope=.009,sides=7)
+        # Only the end pockets hold chaff. Keep the measured salt area clear.
+        for j in range(142):
+            a=rng.uniform(-.19,.19)
+            start=np.array([a,side*rng.uniform(.43,.69),.258])
+            t=np.linspace(0,1,7)
+            end=np.array([rng.uniform(-.214,.214),side*rng.uniform(.34,.73),rng.uniform(.31,.461)])
+            path=start+(end-start)*t[:,None]+np.sin(math.pi*t[:,None])*rng.uniform(.021,.156)*Z
+            tube(m,ASH,path,.004-.003*t,3,np.array([1.31,.83,.31])*rng.uniform(.59,1.27))
+    return m
+
+
+def calf_lock(seed=74):
+    """Two strap hinges, a pegged drop latch and the ends of the gate lashings."""
+    from vs_stock import Z,tube,ASH
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    for z in (.29,.82):
+        for x in (-.95,.95):
+            c=np.array([x,-.083,z])
+            craft.turned(m,c,Z,[(-.118,.023),(-.102,.038),(-.085,.028),(.077,.029),
+                         (.084,.045),(.131,.043),(.147,.012)],BRZ,"plate",9)
+            for dz in (-.058,.0,.053):
+                craft.turned(m,c+dz*Z,Z,[(-.024,.037),(-.018,.042),(.016,.041),(.023,.037)],
+                             BRZ,"strap",9)
+                dx=-np.sign(x)*(.21 if dz==0 else .047)
+                craft.member(m,c+dz*Z,c+dz*Z+[dx,0,0],.035,.047,BRZ,"plate",arris=.004)
+        for x in (-.79,-.61,.61,.79):
+            craft.turned(m,(x,-.064,z),(0,-1,0),[(0,.037),(.021,.036),(.025,.024),
+                         (.031,.026),(.047,.011)],BRZ,"plate",7)
+    craft.member(m,(.68,-.104,.76),(.89,-.104,.93),.045,.058,DARK,"beam0",arris=.009)
+    for side in (-1,1):
+        for k in range(3):
+            t=np.linspace(0.,1.,13)
+            a=rng.uniform(-.07,.07)
+            centre=np.array([side*.959+a,-.078,1.014])
+            strand=centre+np.c_[.026*np.sin(8*t+k),-.073*np.sin(3*t),-t*rng.uniform(.121,.36)]
+            tube(m,ASH,strand,.014-.006*t,5,(.97,.67,.34))
+            for j in range(5):
+                w=strand[-1]+np.c_[t*rng.uniform(-.042,.042),.012*np.sin(j+6*t),-t*rng.uniform(.04,.11)]
+                tube(m,ASH,w,.004-.003*t,3,(1.13,.77,.39))
+    return m
+
+
+def landing_joints():
+    """A shoe on each knee brace and two bolted cheeks retain the upper beam."""
+    from vs_stock import Z
+    m=Mesh()
+    for x,side in ((-2.82,1),(1.98,-1)):
+        for y in (-.14,2.76):
+            base=np.array([x,y,LEVEL-.8])
+            axis=np.array([side*.64,0.,.61])
+            for f in (.18,.8):
+                c=base+axis*f
+                craft.bind(m,c,axis,.102,4,ROPE,rope=.016,sides=7)
+            for t in (-1,1):
+                p=base+[0,t*.102,0]
+                craft.member(m,p,p+Z*.79,.047,.149,BRZ,"strap",arris=.009,up=(0,1,0))
+                craft.member(m,p+.59*Z,p+[side*.46,0,.59],.05,.103,BRZ,"strap",arris=.008)
+                for dx,z in ((0,.043),(0,.246),(0,.594),(.22,.59),(.41,.59)):
+                    craft.turned(m,p+[side*dx,0,z],(0,t,0),
+                                 [(0,.037),(.035,.039),(.042,.023),(.056,.018)],BRZ,"plate",8)
+    return m
+
+
+def watch_rail():
+    """Split uprights clamped to the back rail. The lantern clears the drying cloth."""
+    from vs_stock import Z,tube,CLOTH,DYES
+    m=Mesh()
+    for x in (-1.99,.91):
+        _beam(m,(x,2.72,LEVEL),(x,2.72,4.36),.087,.079)
+        for z in (LEVEL+.41,LEVEL+.77,4.23):
+            craft.bind(m,(x,2.72,z),Z,.067,4,ROPE,rope=.013,sides=7)
+    _beam(m,(-2.09,2.72,4.24),(1.01,2.72,4.24),.077,.075)
+    _beam(m,(-1.28,2.79,4.24),(-1.28,2.12,4.24),.063,.064)
+    craft.turned(m,(-1.28,2.19,4.16),Z,[(0,.038),(.046,.051),(.122,.028)],BRZ,"plate",9)
+    for i,(x,w,d) in enumerate(((-.51,.73,.91),(.31,.64,.64))):
+        u=np.linspace(-1,1,39)
+        v=np.r_[np.linspace(-1,-.07,11),np.linspace(-.06,.06,9),np.linspace(.07,1,17)]
+        U,V=np.meshgrid(u,v)
+        gather=np.sin(19*U+V*1.63+i)+.31*np.cos(27*U-3*V)
+        X=x+w*.5*U+.029*V*V*np.sin(7*V+i)
+        Y=2.72-.078*np.tanh(36*V)-V*V*(.053*gather+.037)*np.sign(V)
+        H=4.315-np.maximum(abs(V)-.048,0)*np.where(V>0,d,.4)+.032*abs(V)*gather
+        p=np.stack([X,Y,H],2)
+        uv=np.stack([.33+.19*U,DYES.v(("red","ash")[i],.49+.41*V)],2)
+        col=(.83+.14*gather-.12*V)[...,None]*[1.12,.84,.61]
+        m.grid(CLOTH,p,uv,col)
+        tube(m,ROPE.mat,p[-1],.009,4,(1.38,.78,.36))
+        for j,c in enumerate(p[-1,::2]):
+            tube(m,ROPE.mat,[c,c-.035*Z,c-.061*Z+[.006,.009,.017*math.sin(j)]],
+                 [.007,.006,.003],4,(1.3,.92,.56))
     return m

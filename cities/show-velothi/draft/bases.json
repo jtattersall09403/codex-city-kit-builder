@@ -7415,6 +7415,66 @@
    219
   ]
  },
+ "ARGVsLandingWear": {
+  "model": "Argonia\\Velothi\\ARGVsLandingWear.nif",
+  "sig": "STAT",
+  "obnd": [
+   -202,
+   -249,
+   8,
+   -118,
+   -34,
+   168
+  ]
+ },
+ "ARGVsWatchRail": {
+  "model": "Argonia\\Velothi\\ARGVsWatchRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -147,
+   148,
+   168,
+   71,
+   204,
+   306
+  ]
+ },
+ "ARGVsLampCage8": {
+  "model": "Argonia\\Velothi\\ARGVsLampCage8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -12,
+   -70,
+   13,
+   12,
+   2
+  ]
+ },
+ "ARGVsLampCage7": {
+  "model": "Argonia\\Velothi\\ARGVsLampCage7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -12,
+   -61,
+   13,
+   12,
+   1
+  ]
+ },
+ "ARGVsLandingSplices": {
+  "model": "Argonia\\Velothi\\ARGVsLandingSplices.nif",
+  "sig": "STAT",
+  "obnd": [
+   -208,
+   -22,
+   197,
+   149,
+   204,
+   239
+  ]
+ },
  "ARGVsStairLitter": {
   "model": "Argonia\\Velothi\\ARGVsStairLitter.nif",
   "sig": "STAT",
@@ -7425,6 +7485,30 @@
    114,
    69,
    1
+  ]
+ },
+ "ARGVsLoftStraps": {
+  "model": "Argonia\\Velothi\\ARGVsLoftStraps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -201,
+   -23,
+   110,
+   142,
+   206,
+   168
+  ]
+ },
+ "ARGVsFoldLatch": {
+  "model": "Argonia\\Velothi\\ARGVsFoldLatch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -12,
+   12,
+   75,
+   -2,
+   72
   ]
  },
  "ARGVsCalfPen": {
@@ -7471,8 +7555,20 @@
    -76,
    -1,
    74,
-   74,
-   42
+   73,
+   37
+  ]
+ },
+ "ARGVsFodderlick": {
+  "model": "Argonia\\Velothi\\ARGVsFodderlick.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -55,
+   17,
+   22,
+   54,
+   39
   ]
  },
  "ARGVsChafflick": {
@@ -7496,7 +7592,19 @@
    -1,
    89,
    75,
-   42
+   37
+  ]
+ },
+ "ARGVsFodderlick-west": {
+  "model": "Argonia\\Velothi\\ARGVsFodderlick-west.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -55,
+   17,
+   22,
+   54,
+   39
   ]
  },
  "ARGVsChafflick-west": {
@@ -7509,18 +7617,6 @@
    112,
    68,
    1
-  ]
- },
- "ARGVsLampCage8": {
-  "model": "Argonia\\Velothi\\ARGVsLampCage8.nif",
-  "sig": "STAT",
-  "obnd": [
-   -13,
-   -12,
-   -65,
-   13,
-   12,
-   2
   ]
  },
  "ARGVsBarnRoom": {

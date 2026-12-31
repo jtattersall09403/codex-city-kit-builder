@@ -8356,12 +8356,15 @@
           "always": [
             [
               "bed",
-              "chest"
+              "chest",
+              "night",
+              "late"
             ]
           ],
           "optional": [
             [
-              "basket"
+              "basket",
+              "linen"
             ]
           ],
           "take": [
@@ -8374,7 +8377,9 @@
           "always": [
             [
               "grain-2",
-              "grain-3"
+              "grain-3",
+              "spare",
+              "carry"
             ]
           ],
           "optional": [
@@ -8519,6 +8524,89 @@
             0.345,
             0.161
           ]
+        },
+        "spare": {
+          "id": "spare",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a refill for the morning under the stair",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "carry": {
+          "id": "carry",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "carry the grain out to the calves",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "linen": {
+          "id": "linen",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a folded change for the night watch",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "night": {
+          "id": "night",
+          "piece": "saxhleel small table",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "a bedside drink for the night watch",
+          "size": [
+            0.534,
+            0.534,
+            0.505
+          ],
+          "extent": [
+            0.594,
+            0.594,
+            0.505
+          ]
+        },
+        "late": {
+          "id": "late",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:005C43",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0B9BD2"
+          ],
+          "why": "tea and the last of the flatbread",
+          "on": "night"
         },
         "grain-0": {
           "id": "grain-0",

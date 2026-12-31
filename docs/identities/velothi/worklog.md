@@ -553,3 +553,9 @@ FarmHouse passed at 95 whole and 96.25 in the squares. The pantry now puts spare
 The curing room passed at 95 whole and 95.5 in the squares. Gave the staves different cuts, exchanged the root-like drips for grains concentrated on the boards and hoops, and braced the scraping edge with a splayed bound trestle and loops of folded leather. Flasks and salt each use a specified board, keeping a measured gap above the flasks. This limits the preview to 21 loose placements. The reader still finds some salt ends abrupt and some grain repetitive. Leave the passed brine room and farmhouse intact. CalfShed is next, followed by the stone barn and the outer causeway. Silk Courts is still owed.
 
 12 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 5 short readings block handover.
+
+### 31 December 2026 at 20:47 UTC
+
+CalfShed reached 93 whole after readings of 87 and 89. Wore down stair nosings, capped the landing posts, added brace plates and gate hinges and thinned the hay. Stored a sack and carrying basket under the stairs. A wide table blocked the chest so I placed a smaller Saxhleel stand where Saveri can use it. The loft has a meal, chest, spare linen and drying rail. The lamp over the stand replaces one daylight source, keeping four lights at most. On interruption the complete build survived but the picture capture had to restart from the packed farm. All eight captures were inspected. The latest reader wants more tread and rail wear and deeper window masonry. Keep the salt trough centres free for goods.
+
+12 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 5 short readings block handover.

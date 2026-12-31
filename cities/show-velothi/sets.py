@@ -178,9 +178,9 @@ SPACES = {
     }),
     "CalfShed": ("rooms", {"wood": "oiled brown", "glass": "ruby", "rope": "flax gold"}, {
         "watch": group("Keep the bed and clothes above the pen with a clear route to the stair.",
-                       ["bed chest"], ["basket"], (0, 1)),
+                       ["bed chest night late"], ["basket linen"], (0, 1)),
         "stores": group("Tuck grain sacks against the far wall with an empty carrying basket beside each supply.",
-                        ["grain-2 grain-3"], ["grain-1", "grain-4", "grain-5 grain-6"], (1, 3)),
+                        ["grain-2 grain-3 spare carry"], ["grain-1", "grain-4", "grain-5 grain-6"], (1, 3)),
         "feed": group("Put a day’s feed close to each gate and leave the approach to the troughs clear.",
                       ["grain-0 grain-8 grain-9", "lick-goods lick-west-goods"], ["grain-7", "grain-10", "grain-11"], (1, 3)),
     }),

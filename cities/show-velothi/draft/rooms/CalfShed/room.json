@@ -215,6 +215,70 @@
    "built": false
   },
   {
+   "id": "spare.spot",
+   "role": "store",
+   "position": [
+    -2.56,
+    -0.72,
+    0.0,
+    0.38
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "carry.spot",
+   "role": "store",
+   "position": [
+    -2.05,
+    -1.38,
+    0.0,
+    0.28
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "linen.spot",
+   "role": "store",
+   "position": [
+    -2.06,
+    2.14,
+    2.4,
+    -0.12
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "night.spot",
+   "role": "store",
+   "position": [
+    -1.29,
+    2.24,
+    2.4,
+    -1.5708
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
    "id": "grain-0.spot",
    "role": "store",
    "position": [
@@ -413,6 +477,43 @@
  "plants": [],
  "fires": [
   {
+   "id": "bed-light",
+   "kind": "lantern",
+   "at": [
+    -1.28,
+    2.19,
+    3.53
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage8",
+   "colour": [
+    1.0,
+    0.45,
+    0.21
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "west-pen",
+   "kind": "lantern",
+   "at": [
+    -2.82,
+    1.51,
+    1.61
+   ],
+   "light": false,
+   "fixture": "ARGVsLampCage7",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "why": "the north light falls across the west pen",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
    "id": "watch",
    "kind": "lantern",
    "at": [
@@ -450,23 +551,6 @@
   }
  ],
  "lights": [
-  {
-   "id": "morning",
-   "kind": "daylight",
-   "at": [
-    -1.53,
-    -2.6,
-    4.7
-   ],
-   "reach": 6.1,
-   "strength": 2.4,
-   "colour": [
-    1.0,
-    0.79,
-    0.54
-   ],
-   "shadow": false
-  },
   {
    "id": "north",
    "kind": "daylight",
@@ -1469,6 +1553,76 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/0afa044252aaf492",
+   "mesh": "ARGVsLandingWear",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/a0037a8ceb18a068",
+   "mesh": "ARGVsWatchRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/2390725c4fde18e6",
+   "mesh": "ARGVsLampCage8",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.28,
+    2.19,
+    4.16
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/e271525285775f5f",
+   "mesh": "ARGVsLampCage7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.82,
+    1.51,
+    2.12
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/db988fefaa81551f",
+   "mesh": "ARGVsLandingSplices",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/0cfe6c3bda7cae62",
    "mesh": "ARGVsStairLitter",
    "type": "STAT",
@@ -1476,6 +1630,48 @@
    "position": [
     -1.39,
     -3.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/4f1bbf094b7a77fa",
+   "mesh": "ARGVsLoftStraps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/56a8c15b1001f23c",
+   "mesh": "ARGVsFoldLatch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.31,
+    -1.86,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/4c1cdb8c8fe3bdc8",
+   "mesh": "ARGVsFoldLatch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.57,
+    0.43,
     0.0
    ],
    "yaw": 0.0,
@@ -1567,6 +1763,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/c91a34f0a3929d49",
+   "mesh": "ARGVsFodderlick",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.89,
+    -1.21,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/65b3316a4981809b",
    "mesh": "ARGVsChafflick",
    "type": "STAT",
@@ -1583,6 +1793,20 @@
   {
    "id": "velothi/cc3823449a7c48de",
    "mesh": "ARGVsRushMatlick-west",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.16,
+    1.37,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/ce1f49b2c4b7a450",
+   "mesh": "ARGVsFodderlick-west",
    "type": "STAT",
    "slot": null,
    "position": [
