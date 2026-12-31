@@ -226,9 +226,9 @@ def _roll(m,g,x,z,r,depth,sides=16):
     cs,sn=np.cos(a),np.sin(a)
     torn=np.interp(np.linspace(0.,16.,len(a)),np.arange(17),g.uniform(-.003,.003,17))
     torn[-1]=torn[0]
-    edge=out+torn*1.7+.009*np.sin(2*a)+.004*np.cos(3*a)
+    edge=out+torn*1.25+.009*np.sin(2*a)+.004*np.cos(3*a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
-    bore=r*g.uniform(.24,.53)*(1.+.085*sn-.043*np.cos(3*a))
+    bore=r*g.uniform(.395,.653)*(1.+.085*sn-.043*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
     # inwards and the exposed cut end towards the reader.
     radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
@@ -247,11 +247,11 @@ def _roll(m,g,x,z,r,depth,sides=16):
     m.poly(WHITE,P[-1,-2::-1],col=.046)
     # A turn and a half in relief. The outer lip unfurls for a short distance,
     # then tucks under the tie. Vary the opening angle with the seam.
-    ids=np.arange(sides*3//2+1)%sides
+    ids=np.arange((sides*2 if sides>16 else sides*3//2)+1)%sides
     t=np.linspace(.006,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
     q[:,1]+=.0031+.002*np.cos(a[ids])
-    v=.00179*np.stack([cs[ids],0*ids,sn[ids]],1)
+    v=.00089*np.stack([cs[ids],0*ids,sn[ids]],1)
     fold=np.stack([q-v,q+v])
     uv=np.stack(np.broadcast_arrays(np.arange(len(ids))*.007,[[0],[.002]]),2)
     m.grid(WHITE,fold,uv,col=.22)
@@ -461,7 +461,7 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
         slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
              .96,True,bays.band("knots" if i in (0,rows) else "mould"))
         if i!=rows and i!=clear and not (broken and i==0):
-            _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 20,detailed)
+            _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 28,detailed)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))
     if broken:
         # Small damp mats trapped under the fallen boards. The outer
@@ -504,6 +504,13 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
         # Split shelf stone gripped at one end, split across the centre above the spill.
         for s in (-1,1):
             _broken_board(m,b,s,seed)
+        # Dark patches run along the stone joint between the books,
+        # then return on the step. Keep the old stack sequence intact.
+        side=np.array([1.,0.,0.])
+        forward=np.array([0.,1.,0.])
+        for k in range(6):
+            x=wet.uniform(.36-b,b-.36)
+            roots._wash(cover,wet,np.array([x,depth-.015,.002]),side,-forward,.49,.164)
         for x in np.arange(.303-b,b-.268,.343):
             start = g.uniform(.207,.241)
             for j in range(2):
@@ -515,6 +522,21 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
                     foot=(x-.141*math.cos(turn),y-.141*math.sin(turn),base)
                     volume(m,g,foot,thick,.222,.282,math.pi/2,turn,g.random()<.42,close=True,detailed=detailed)
                     base+=thick
+                if wet.random()<.34:
+                    continue
+                # Pin the mat over the far corner of the top book and
+                # drape its tips down the face of that exact binding.
+                u=np.array([math.cos(turn),math.sin(turn),0.])
+                v=np.array([-math.sin(turn),math.cos(turn),0.])
+                position=np.array([x,y,base])
+                sign=wet.choice([-1.,1.])
+                for k in range(4):
+                    w=wet.uniform(.018,.053)
+                    tuck=position+sign*wet.uniform(.036,.101)*u+.114*v+[0.,0.,.003]
+                    roots.lock(cover,tuck-w*u,tuck+w*u,-v*wet.uniform(.051,.139),
+                               'moss',N=(0.,0.,1.),bow=.003,col=wet.uniform(.76,1.46))
+                    roots.lock(cover,tuck-w*u,tuck+w*u,v*.009-[0.,0.,wet.uniform(.041,.115)],
+                               'beard',N=v,bow=.008,col=wet.uniform(.76,1.46))
         m.solid((0,.52,.13),(width-.18,.49,.26))
     return m
 

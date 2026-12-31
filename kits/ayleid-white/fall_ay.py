@@ -36,7 +36,17 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
     for i in (0,-1):
         tangent = np.cross(up[i],front[i])
         web[i] += tangent*g.uniform(-.14,.14,(len(profile),1))
-        jag(m,WHITE,web[i],tangent*(1 if i else -1),g,.19,.68)
+        # A second broken rim inside the coarse face. Erode the mortar
+        # right back to the core, exposing pale slivers on the other side.
+        n=tangent*(1 if i else -1)
+        c=web[i].mean(0)
+        chip=bays.rng(f"rib {seed} spall {i}")
+        edge=c+(web[i]-c)*chip.uniform(.63,.94,(8,1))+n*chip.uniform(-.158,.074,(8,1))
+        for a in range(8):
+            b=(a+1)%8
+            shade=chip.uniform(.38,.84)
+            bays.toward(m,RAIN,[web[i,a],web[i,b],edge[b],edge[a]],c+n,shade)
+        jag(m,WHITE,edge,n,g,.28,.49)
     for j in range(len(profile)):
         a,b = j,(j+1)%len(profile)
         face = web[:,[a,b]]
@@ -64,9 +74,14 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                    (0.,1.),(.42,.84),(.58,.50),(.75,.56),(1.,.39),(1.,-.73)]
         ring = np.array([path+u*wide*across+v*proud*out for u,v in section]).transpose(1,0,2)[span]
         ring += g.uniform(-.008,.008,ring.shape)
+        # The break runs obliquely through the moulding.
+        for end in (0,-1):
+            k=start if not end else stop-1
+            tangent=np.cross(up[k],front[k])
+            ring[end]+=tangent*(.093*np.sin(3.47*np.arange(len(section))+seed+j))[:,None]
         # Collapse part of the lip towards the core at one or two seams.
         for k in (len(ring)//3, len(ring)*3//4):
-            bite=(.33+.21*math.sin(k+seed))*proud
+            bite=(.61+.36*math.sin(k+seed))*proud
             ring[k,2:9] -= bite*out[start+k]
         ring = np.concatenate([ring,ring[:,:1]],axis=1)
         v = np.linspace(*bays.band("mould"),ring.shape[1])
@@ -155,12 +170,12 @@ def _slab(m,g,at,size,along,normal,carved):
     outline = np.array([(-.5+a,-.5),(.5-b,-.5),(.5,-.5+b),(.5,.5-c),
                         (.5-c,.5),(-.5+d,.5),(-.5,.5-d),(-.5,-.5+a)])
     flat = outline[:,:1]*span+outline[:,1:]*width
-    foot = at+flat*g.uniform(.85,1.06,(8,1))-.65*thick*normal
+    foot = at+flat*g.uniform(.85,1.06,(8,1))-.86*thick*normal
     edge = at+flat*g.uniform(.91,1.04,(8,1))+thick*normal*g.uniform(.25,.52,(8,1))
     lip = at+flat*g.uniform(.77,.89,(8,1))+.59*thick*normal
     # Sink short breaks along the old arris. Keep the contact points below.
     crack=(.5+.5*np.sin(13.13*lip[:,0]+8.32*lip[:,1]))**4
-    lip-=normal*(.149*thick*crack)[:,None]
+    lip-=normal*(.245*thick*crack)[:,None]
     tint = g.uniform(.56,.87)
     m.poly(FLOOD,foot[::-1],col=tint*.38)
     crown=lip.mean(0)+.026*normal
@@ -172,7 +187,7 @@ def _slab(m,g,at,size,along,normal,carved):
     groove=int(abs(at[0]*3+at[1]*5))%8
     heart=crown+(lip-crown)*.54
     for j in (groove,(groove+3)%8):
-        heart[j]-=normal*.11*thick
+        heart[j]-=normal*.19*thick
     for j in range(8):
         k=(j+1)%8
         tone=tint*(1.-.58*crack[j])
@@ -229,7 +244,7 @@ def _drift(grid,x0,y0,seed):
             if h < .05 or not _clear(u,v,.79*size):
                 continue
             if i>=4:
-                bays.block(m,(u,v,h-size*.17),g,size*.71,col=g.uniform(.54,.91))
+                L.shingle(m,grid,g,u,v,size*.89,RAIN if j%2 else FLOOD,g.uniform(.46,.84))
                 continue
             delta = .34*size
             grade = np.array([(L.height_at(grid,u+a,v+b)-L.height_at(grid,u-a,v-b))/(2*delta)
@@ -355,7 +370,7 @@ def _verge(grid):
                 _slab(m,g,at,size,unit(np.cross(normal,(0.,1.,0.))),normal,False)
                 roots._canopy(cover,g,at+size*.19*normal,size*.65)
             else:
-                bays.block(m,at-[0.,0.,size*.14],g,size*.84,col=g.uniform(.59,.91))
+                L.shingle(m,grid,g,u,v,size,FLOOD,g.uniform(.45,.84))
     return m
 
 

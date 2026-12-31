@@ -455,6 +455,30 @@ def return_wall(seed=17):
             p[:,0] += g.uniform(-.13,.13,len(path))
             p[-1] = foot+(0.,-.08,.16)
             bays.root(m,list(p)+[foot+(s,-.38,-.54),foot+(.5*s,-.84,-1.21)],.12, .95)
+    # Erosion breaks the two hard outlines of the descending wall.
+    # Short pendulous roots follow joints in the shell on the uphill side.
+    import roots_ay as roots
+    from stock import FLOOD
+    cover=bays.m_cover(m)
+    for j,(a,b) in enumerate(zip(rings,rings[1:])):
+        for i in (2,3):
+            out=np.array([1. if i==2 else -1.,0.,0.])
+            for k in range(2):
+                u=(k+g.uniform(.05,.86))/2
+                foot=a[i]*(1-u)+b[i]*u
+                at=foot-.052*out+[0.,0.,g.uniform(-.18,.02)]
+                bays.block(m,at,g,g.uniform(.11,.33),FLOOD,g.uniform(.41,.79))
+            if i==2 and j%2:
+                continue
+            at=a[i]*.61+b[i]*.39
+            t=np.linspace(0.,1.,19)
+            line=at+np.outer(.17+.083*np.sin(3.9*t),out)
+            line[:,1]+=.17*np.sin(5.1*t+j)
+            line[:,2]-=g.uniform(1.22,2.79)*t**1.54
+            line[0]=at-.085*out
+            roots._root(cover,line,.067*(1.-.94*t),6,j,.89)
+            for k in (2,5,9):
+                roots._ivy(m,g,line[k],out,g.uniform(.22,.51),g.uniform(.42,1.18))
     return m
 
 
@@ -1295,6 +1319,37 @@ def pendant(hand):
             out=np.array([.38*s,1.,-.21])
             bloom.folio(m,[0.,1.59,3.71],[s*(.075+.094*i),1.442-.083*i,4.32-.11*i],
                         out,.065,.107,.029,FLOOD,.81,n=7)
+    # The key is carried back to the *standing* strip of shell. At the ends
+    # the web above the crown is gone. The tie lands one gore farther in.
+    # A second, short spur supports the edge of the torn meridian.
+    for side in (-hand,hand):
+        t=np.linspace(0.,1.,12)
+        if side==-hand:
+            # Use the middle of a complete course two gores in.
+            angle=.328
+            phi=.91
+            radius=8.39*math.cos(phi)
+            rise=6.65+7.431*math.sin(phi)
+        else:
+            # Meet the centreline of the exposed arch at this station.
+            station=.395
+            angle=.268-.152*station
+            phi=.19+1.34*station
+            radius=7.99*math.cos(phi)
+            rise=6.65+7.06*math.sin(phi)
+        target=np.array([side*radius*math.sin(angle),5.86-radius*math.cos(angle),rise-8.15])
+        limb=(1-t[:,None])*beam[0]+t[:,None]*target
+        limb[:,2]+=.124*np.sin(math.pi*t)
+        craft.bent(m,limb,.29,.39,W.RIB,"rib",up=(1,0,0),arris=.037,taper=1.21,col=.69)
+        for k in (-1,1):
+            rib=limb+[.183*k,0.,0.]
+            bloom.bead(m,rib,.062,FLOOD,(0,0,1),.82,n=7)
+            bloom.bead(m,rib+[0.,0.,-.049],.024,BRONZE.mat,(0,0,1),.81,n=5)
+        for j in (1,4,7):
+            for k in (-1,1):
+                foot=limb[j]-[0.,0.,.13]
+                tip=limb[j+3]+[k*.15,0.,-.126]
+                bloom.folio(m,foot,tip,(0,0,-1),.067,.065,.014,n=6)
     # A creeper grows out through the underside of the cracked key.
     t=np.linspace(0.,1.,26)
     p=np.stack([hand*(.186*np.sin(4*t)+.081*np.sin(9*t)),1.236+.43*np.sin(t*2.56),

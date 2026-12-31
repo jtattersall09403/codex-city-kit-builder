@@ -886,7 +886,7 @@ def test_archive_freestanding_furniture_stays_under_furniture_cap(kit,i):
         assert len(part.boxes)==1
 
 
-@pytest.mark.parametrize("sides", [12,20])
+@pytest.mark.parametrize("sides", [12,20,28])
 def test_cut_scroll_uses_only_the_paper_strip(kit,sides):
     import aisles_ay as aisle
     m = aisle.Mesh()
@@ -922,7 +922,7 @@ def test_bank_runoff_sits_on_slope_and_leaves_centre(kit, hand):
     assert min(hand*(x-library.trail(y)) for x,y,z in points)>.04
 
 
-@pytest.mark.parametrize("sides", [12,20])
+@pytest.mark.parametrize("sides", [12,20,28])
 def test_scroll_shows_laminated_paper_around_open_core(kit, sides):
     import aisles_ay as aisle
     for seed in range(10):
@@ -930,5 +930,17 @@ def test_scroll_shows_laminated_paper_around_open_core(kit, sides):
         aisle._roll(m,np.random.default_rng(seed),0.,.082,.082,.46,sides)
         x,y,z=m.merged()[aisle.CODEX][0].reshape(-1,3).T
         radius=np.hypot(x,z-.082)/.082
-        assert .19 < radius.min() < .56
+        assert .33 < radius.min() < .66
         assert radius.max()==pytest.approx(1.)
+
+
+@pytest.mark.parametrize("hand", [-1,1])
+def test_library_key_reaches_torn_rib_and_intact_shell(kit,hand):
+    import library_ay as library
+    m=library.pendant(hand)
+    assert 0 < m.count <= 5200
+    p=np.concatenate([p.reshape(-1,3) for p,*_ in m.merged().values()])
+    for radius,angle,z in ((7.99*np.cos(.7193),hand*(.268-.152*.395),6.65+7.06*np.sin(.7193)),
+                           (8.39*np.cos(.91),-hand*.328,6.65+7.431*np.sin(.91))):
+        point=[radius*np.sin(angle),5.86-radius*np.cos(angle),z-8.15]
+        assert np.linalg.norm(p-point,axis=1).min()<.29

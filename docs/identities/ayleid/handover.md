@@ -10,11 +10,13 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 The latest joint build produced 997 models, 91 distant versions and 62 texture maps from 30 sheets. The worst view used 408,239 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,830 built triangles and 5,042 for furnishings. All 887 exterior and 3,016 interior placements match the model set. All seven door pairs, 10,059 outdoor and 8,213 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 87 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+The 91 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
 The clean build and full test suite passed on the previous review version. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
 **20:40 UTC draft.** The next working copy adds the carved arch key, wet path edges, tighter scrolls and variations in the bindings. Both readings below cover this draft. The previous verified export passed both library door directions and repacked 24 files, with only the known lamp complaint. Both local routes and the 24 groups of goods passed. Use the pinned download above while these changes are under review.
+
+**20:47 UTC draft.** The comparison rows below predate new arch braces, shoulder roots, smaller bank fragments, winding edges and moss at the broken shelf. The latest local checks passed. Rebuild and rerun close views for this geometry before updating the verified pin.
 
 ## Independent readings
 

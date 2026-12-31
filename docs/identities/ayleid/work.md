@@ -613,3 +613,9 @@ The tenth exterior reading came in at 89 and 89.22. The lower path rose from 78 
 ### 20:43 UTC · ninth stacks reading
 
 Both directions through the library door passed against the staged 09aee2d46 export. The next stacks draft scored 91 overall and 91.18 across eleven squares. The weakest part remains the wet growth on the broken board. The spiral is easier to see but the rims are still thick and faceted. No placement fault was reported.
+
+### 20:47 UTC · bedding the key
+
+The raised lip above the arch still looked unsupported from below. Calculated the surviving ends of the key from the vault radius, the exposed arch station and the intact strip of shell two gores in. Both carved ties now meet that stone. Replaced the remaining small squared fragments with flakes laid at the ground height of each corner. Added a second crumbling rim to the severed ribs and root growth to the exposed return above the entrance.
+
+Compared the scroll profiles and kept 28 divisions on the built shelves for the closer view of the rolled edge. Portable presses stay at 12 divisions to fit their own limit. The two mats at each joint follow the heading and actual top of the last book. Raw exterior 382,390 triangles, stacks 500,744 in the trial cut. All 91 stock tests and both local routes passed, with no item group faults. Use the next joint cost report for the installed meshes.
