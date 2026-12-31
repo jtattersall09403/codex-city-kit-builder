@@ -760,3 +760,25 @@ def lace(seed):
         if j%2:
             roots._canopy(bays.m_cover(m),g,path[2],g.uniform(.31,.58))
     return m
+
+
+def jamb_creepers(seed=33):
+    """Climb the return between two pointed leaves, with side shoots in the joints."""
+    m=bloom.jamb_growth(seed=seed)
+    g=bays.rng(f"court arch roots {seed}")
+    for sign in (-1,1):
+        for i in range(4):
+            t=np.linspace(0.,1.,24)
+            h=(3.17,2.44,2.95,1.85)[i]+.23*sign
+            z=h*(1-t)+.024
+            x=sign*(1.018+.081*i+.053*np.cos(t*14+i)-.43*np.maximum(0,z-2.47))
+            y=.178+.048*np.sin(10*t+sign*i)+.088*t**6
+            y[0]=.06
+            p=np.stack([x,y,z],1)
+            bays.root(m,p,.014+.003*i,.79,5)
+            for j in (3,5,9,12,16,21):
+                if g.random()<.24:
+                    continue
+                roots._ivy(m,g,p[j],np.array([0.,1.,0.]),g.uniform(.076,.22),min(z[j],g.uniform(.23,.64)))
+            roots._wash(bays.m_cover(m),g,p[-1],np.array([1.,0.,0.]),np.array([0.,-1.,0.]),.32,.25)
+    return m

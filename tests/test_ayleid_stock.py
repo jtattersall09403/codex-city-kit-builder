@@ -620,3 +620,18 @@ def test_court_voussoirs_and_collar(kit):
     for k in range(4):
         m=well_ay.lace(k)
         assert m.count<5000 and m.bounds()[0][2]>-5.25
+
+
+def test_wet_court_runoff_and_branches(kit):
+    import court_ay
+    for m in [court_ay.oculus(),court_ay.oculus(runoff=True)]:
+        assert 0 < m.count < 6000
+        for xyz,*_ in m.merged().values():
+            assert np.isfinite(xyz).all()
+    for i in range(4):
+        branch=court_ay.sprig(i)
+        assert 0<branch.count<2400
+        for xyz,*_ in branch.merged().values():
+            r=np.linalg.norm(xyz[...,:2],axis=-1)
+            assert r.min()>1.64 and r.max()<3.57
+            assert .0018 < xyz[...,2].min() < xyz[...,2].max() < .0022

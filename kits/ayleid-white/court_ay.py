@@ -172,7 +172,7 @@ def mount(height=.72, reach=1.72, state="standing"):
     return m
 
 
-def oculus(radius=4., side=9., throat=1.7):
+def oculus(radius=4., side=9., throat=1.7, *, runoff=False):
     """A pierced square ceiling with a rolled drip, a carved frieze and a splayed well."""
     m = Mesh()
     g = bays.rng("court rain")
@@ -199,7 +199,10 @@ def oculus(radius=4., side=9., throat=1.7):
     # streaks, with narrow dark beds downwind of the projecting folios.
     tracks=.41+.26*np.sin(13*a)+.15*np.sin(29*a)+.17*np.cos(7*a)
     age=np.clip((tracks[None,:]-.15)*(1.07+.28*np.cos(3*z[:,None]+a)),0,1)
-    C*=1-age[...,None]*[.58,.47,.71]
+    C*=1-age[...,None]*[.83,.75,.93]
+    C[13:15]*=1.-np.clip(tracks[None,:,None],0.,1.)*[.51,.48,.67]
+    if runoff:
+        return _runoff(P,xy,g)
     soffit = np.stack([P[0],np.column_stack([square,np.zeros(len(a))])])
     m.grid(FLOOD,soffit,soffit[...,:2]/4,.66)
     run = np.r_[0,np.cumsum(np.hypot(np.diff(r),np.diff(z)))]
@@ -219,6 +222,31 @@ def oculus(radius=4., side=9., throat=1.7):
     vault = np.stack([edge,sky])
     m.grid(WELK,vault,vault[...,:2]*.0015+[.342,.322],.95,back=True)
     m.poly(WELK,sky[-2::-1],sky[-2::-1,:2]*.0015+[.342,.322],.95)
+    return m
+
+
+def _runoff(P,xy,g):
+    m=Mesh()
+    # Dark hairline returns along the bed of the high course. Interpolate
+    # across the actual flat facets so the narrow runnels cannot float.
+    for i in range(96):
+        if i%4 and g.random()>.42:
+            continue
+        joint=i%4==0
+        width=.037 if joint else g.uniform(.026,.153)
+        x=.013 if joint else g.uniform(.16,.75)
+        f=np.array([0.,.09,.38,.72,1.])[None]
+        t=np.array([0.,.09,.21,.38,.49,.67,.74,.86,1.])[:,None]
+        u=x+width*f*(.62+.37*t)
+        if not joint:
+            u+=.034*np.sin(t*10+i)+.076*(1-t)
+        v=t if joint else 1-(1-t)*g.uniform(.50,.99)
+        q=P[13:15,i,None,:]+u[...,None][:,None]*(P[13:15,i+1,None,:]-P[13:15,i,None,:])
+        stone=q[:,0]+v[...,None]*(q[:,1]-q[:,0])
+        stone[:,:,:2]-=.003*xy[i]
+        tone=np.array([.61,.28,.17,.38,.59]) if joint else np.array([.57,.36,.28,.42,.62])
+        colour=(tone*(1-.59*v)*g.uniform(.81,1.27))[...,None]*[.79,.73,.44]
+        m.grid(FLOOD,stone,np.stack([u*.25,stone[...,2]],2)/4+g.random(2),colour,back=True)
     return m
 
 
@@ -243,6 +271,8 @@ def archivolt(radius=4., height=1.7):
             run=np.r_[0,np.cumsum(np.hypot(np.diff(depth),np.diff(h)))]
             uv=np.stack(np.meshgrid(a*radius/4,run/4),2)+g.random(2)
             drip=.49+.22*np.sin(13*a)+.29*np.sin(32*a)
+            drip[0]=.98
+            drip[-1]=.93
             c=(dyes[:,None]*(1-.65*loss)*g.uniform(.77,1.06))[...,None]*(1-drip[:,None]*[.54,.45,.70])
             m.grid(WHITE,P,uv,c,back=True)
             for j in (0,-1):
@@ -434,3 +464,41 @@ def sill(seed, length=1.85, height=.135):
         for end in (0,-1):
             m.poly(WHITE,P[:,end] if end else P[::-1,end],col=.58)
     return m
+
+
+def tracery(outer=3.55):
+    """Two tendrils climb out of one floor petal and meet the ring.
+    The metal is interrupted at the joints in precisely the way the petals are.
+    Repeat this eighth of the design about the sump.
+    """
+    m=Mesh()
+    t=np.linspace(0.,1.,38)
+    for side in (-1,1):
+        # The loop crosses one shoulder, leaving the other in the parent lead.
+        start=1.68
+        r=start+(outer-start)*t
+        phi=.88*math.pi/8*np.sin((r-.59)/(outer-.59)*math.pi)
+        a=side*(phi+.19*np.sin(t*math.pi)*np.cos(2.72*t))
+        xy=np.stack([r*np.cos(a),r*np.sin(a)],1)
+        normal=unit(np.gradient(xy,axis=0)[:,::-1]*[1,-1])
+        width=.009+.028*np.sin(math.pi*t)**.74
+        profile=np.array([-1.,-.69,0.,.69,1.])[:,None]
+        xy=xy+normal*(profile*width)[...,None]
+        z=np.full((*xy.shape[:2],1),.00204+side*.00011)
+        P=np.concatenate([xy,z],axis=2)
+        for j,k in ((0,1),(1,3),(3,4)):
+            Q=P[j:k+1]
+            if j==1:
+                m.grid(WORN,Q,Q[...,:2]/3.2,.22,back=True)
+            else:
+                uv=np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
+                m.grid(SILVER.mat,Q,uv,.86,back=True)
+    return m
+
+
+def sprig(index):
+    # The floor joints are rectilinear. Rotate the design before clipping.
+    m=Mesh()
+    for i in range(2):
+        m.add(tracery(),yaw=(2*index+i)*math.pi/4)
+    return _bed_lotus(m)

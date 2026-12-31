@@ -88,10 +88,20 @@ def rainstone():
     wet=field.ease(shine+field.noise(644,2,53,1.19)*.17,.047,.36)
     # Calcium has filled most pits in this course. The surviving dark
     # specks follow the depressions without breaking up the reflected arch.
-    c=c*.39+np.array([.31,.268,.214],"f4")
-    c=c*(1.-.35*wet[...,None])
-    h=h*(1.-.989*wet)*.45+.000058*field.noise(646,3,58,1.28)
-    return c,h,.72+.28*wet,metres
+    body=field.noise(647,2,34,1.44)
+    fissure=field.noise(648,5,141,1.63)
+    grit=field.noise(649,47,733,1.17)
+    fault=np.abs(body+.16*fissure+.013*grit)
+    crack=np.exp(-fault*116)*field.ease(fissure,-1.26,.87)
+    vein=np.exp(-np.abs(fissure+.34*body)*61)*np.exp(-fault*2.9)
+    fault_line=np.maximum(crack,.75*vein)
+    pool=field.ease(body-.21*fissure+.58*wet,-.38,.25)
+    c=c*.51+np.array([.222,.194,.164],"f4")
+    c*=1.-(.19*wet+.36*pool)[...,None]
+    c*=1.-(.78*fault_line+.13*np.exp(-fault*14))[...,None]
+    h=h*(1.-.989*np.maximum(pool,wet))*.38+.000054*field.noise(646,3,58,1.28)
+    h-=fault_line*.0017
+    return c,h,.55+.21*wet+.24*pool-.35*fault_line,metres
 
 
 def carved(n=2048, seed=44):

@@ -6,9 +6,9 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**11:41 UTC.** The rebuilt draft clears the knife on the workbench. Its nearest loose prop in the explorer is 10.75 cm away. The new crown, petal returns and inlay are awaiting review. Use the manifest to pair versions. To roll back pin export `5516ca406` with source `f130cf921` (856 hashes, both court door walks passed, bowl overlaps blade).
+**11:52 UTC.** Verified source `da29a588c` and export `ee16489c9` with all 862 hashes. The packing check found 24 files, 60 cameras and 14 door directions. Both Aransel browser walks passed. The knife clears the nearest prop by 10.75 cm. See the explorer picture in the preview above. The next source checkpoint adds branching silver, new rainstone, joint staining and longer roots on the jambs. Repaint AyRain before rebuilding.
 
-The joint build produced 746 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,851 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 413,850 built triangles and 5,042 for furnishings. All 719 exterior and 2,774 interior placements match the model set. All seven door pairs, 9,986 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The last published joint build produced 746 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,840 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 719 exterior and 2,774 interior placements match the model set. All seven door pairs, 9,986 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 53 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. All big pieces now have a view.
 
@@ -23,7 +23,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 88 | 91.08 | Tenth reading. Deepen the cornice, vary the trailing vines, feather the petal bases into the collar and narrow the joints through the inlay. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 91 | 93.83 | Eleventh reading. A3 mineral staining and jamb growth, C2 branching floor inlay and wet surface detail. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |

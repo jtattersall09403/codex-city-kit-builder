@@ -185,10 +185,12 @@ def inside():
         for j in (4,5,6):
             h.set(i, j, ceil="none", slab="none" if (i,j)==(2,5) else "slab")
     h.put("AyCourtOculus", C.oculus, 6,15,6)
+    h.put("AyRainSeams",lambda:C.oculus(runoff=True),6,15,6)
     h.put("AyWellMould",C.archivolt,6,15,6)
     h.put("AyCatchDrain", C.throat, 6,15)
     for q in range(4):
         h.put(f"AyLotusInlay{q}", lambda q=q: C.inlay(quarter=q), 6,15)
+        h.put(f"AyInlaidSprig{q}", lambda q=q: C.sprig(q), 6,15)
     h.wall((2, 1), "s", None)
     for j in range(3, 8):
         h.wall((-2, j), "w", "arch"), h.wall((6, j), "e", "arch") if j != 5 else None
@@ -229,7 +231,7 @@ def inside():
         h.light((x,11.78,2.36),(1.,.94,.78),66,3.85,"day reflected from the near lip of the wet inlay")
     h.put("AyCuspJamb", well.jamb, 6.,22.5,0.,math.pi)
     h.put("AyCuspJamb", well.jamb, 6.,25.5,0.,math.pi)
-    h.put("AyDarkLintel", bloom.jamb_growth,6.,22.44,0.,math.pi)
+    h.put("AyDarkLintel", well.jamb_creepers,6.,22.44,0.,math.pi)
     for q in (-1,1):
         for y in (10.5,13.5,16.5,19.5):
             x = 6+q*5.35

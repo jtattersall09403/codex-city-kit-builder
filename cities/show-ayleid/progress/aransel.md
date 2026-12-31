@@ -20,4 +20,10 @@ One stone has tipped. Its collar lies beside the two bent pins, still attached b
 
 ![A broken mount with the collar lying on the flags](aransel-the-fallen.jpg)
 
+## The workbench in the explorer
+
+The Sculptor’s Knife sits at the working edge. The explorer draws eight generic props from the measurements and goods list for the silver, chisel, garnet and bone meal. The two dark handled tools stand in for chisels. The knife with the pale blade is the kit’s own model. This view comes from the [verified draft](https://github.com/jtattersall09403/codex-city-kit-builder/commit/da29a588c).
+
+![The workbench with the silver knife clear of the bowl and tools](aransel-workbench.jpg)
+
 [Read the current scores and outstanding work](../../../docs/identities/ayleid/handover.md).
