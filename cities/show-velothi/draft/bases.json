@@ -6855,11 +6855,11 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustFull.nif",
   "sig": "STAT",
   "obnd": [
-   -73,
-   -89,
+   -75,
+   -86,
    -2,
-   85,
-   87,
+   80,
+   86,
    47
   ]
  },
@@ -6915,7 +6915,7 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustHalf.nif",
   "sig": "STAT",
   "obnd": [
-   -78,
+   -79,
    -76,
    -2,
    79,
@@ -7031,6 +7031,30 @@
    393
   ]
  },
+ "ARGVsCalfCrown": {
+  "model": "Argonia\\Velothi\\ARGVsCalfCrown.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -52,
+   -17,
+   52,
+   52,
+   -2
+  ]
+ },
+ "ARGVsCalfSill": {
+  "model": "Argonia\\Velothi\\ARGVsCalfSill.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   307,
+   59,
+   66,
+   356,
+   196
+  ]
+ },
  "ARGVsCalfLight": {
   "model": "Argonia\\Velothi\\ARGVsCalfLight.nif",
   "sig": "STAT",
@@ -7053,6 +7077,30 @@
    149,
    203,
    240
+  ]
+ },
+ "ARGVsLandingWhips": {
+  "model": "Argonia\\Velothi\\ARGVsLandingWhips.nif",
+  "sig": "STAT",
+  "obnd": [
+   -207,
+   -246,
+   9,
+   147,
+   -12,
+   219
+  ]
+ },
+ "ARGVsStairLitter": {
+  "model": "Argonia\\Velothi\\ARGVsStairLitter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -116,
+   -70,
+   0,
+   114,
+   69,
+   1
   ]
  },
  "ARGVsCalfPen": {
@@ -7091,6 +7139,18 @@
    36
   ]
  },
+ "ARGVsRushMatlick": {
+  "model": "Argonia\\Velothi\\ARGVsRushMatlick.nif",
+  "sig": "STAT",
+  "obnd": [
+   -90,
+   -76,
+   -1,
+   74,
+   74,
+   42
+  ]
+ },
  "ARGVsChafflick": {
   "model": "Argonia\\Velothi\\ARGVsChafflick.nif",
   "sig": "STAT",
@@ -7101,6 +7161,18 @@
    117,
    71,
    1
+  ]
+ },
+ "ARGVsRushMatlick-west": {
+  "model": "Argonia\\Velothi\\ARGVsRushMatlick-west.nif",
+  "sig": "STAT",
+  "obnd": [
+   -84,
+   -76,
+   -1,
+   89,
+   75,
+   42
   ]
  },
  "ARGVsChafflick-west": {

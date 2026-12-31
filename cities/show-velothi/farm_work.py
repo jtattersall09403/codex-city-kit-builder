@@ -72,9 +72,13 @@ def calf(s):
         if j:
             for k in (1,3,6):
                 r.put("CalfHem"+str(k),lambda k=k:V.hem(5.,5.,1.2,k),0.,0.,-P+j*P/7)
+    r.put("CalfCrown",F.crown_socket,0,0,0,6.2)
     for j in range(-2,3):
+        r.put("CalfSill",F.calf_sill,0.,0.,j*P/7)
         r.put("CalfLight",F.calf_light,0.,0.,j*P/7)
     r.put("CalfLoft",F.loft)
+    r.put("LandingWhips",F.rail_ends,big=True)
+    r.put("StairLitter",lambda:F.chaff(51),-1.39,-3.04)
     r.put("CalfPen",F.calf_pen,3.31,-1.86)
     r.put("CalfFold",lambda:F.calf_pen(1.92),-2.57,.43)
     r.put("CalfTrough",F.manger,1.89,-1.21)
@@ -83,8 +87,9 @@ def calf(s):
     r.zone("A",(-5.,-6.,0),(5.,5.,6.2))
     r.zone("loft",(-2.92,-.24,F.LEVEL),(2.08,2.86,5.1))
     for name,x,y in [("lick",1.89,-1.21),("lick-west",-1.16,1.37)]:
+        r.put("RushMat"+name,lambda i=int(x):F.bedding(17+i),x,y,big=True)
         r.put("Chaff"+name,lambda i=int(x):F.chaff(17+i),x,y)
-        r.top(name,x,y,.268,0,(.38,1.36,.44),"salt|salt|salt|salt","stores","salt for the calves",family,"full")
+        r.top(name,x,y,.268,0,(.38,.61,.44),"salt|salt|salt|salt","stores","salt for the calves",family,"full")
     r.free("feed","the way from the door to the feed gates")
     r.stand("bed","dunmer bed",-.33,.84,P/2,"bed","Saveri keeps watch by night",z=F.LEVEL,head="right",must=True,user="Saveri")
     r.stand("chest","dunmer box",1.42,2.16,P/2,why="the clothes he keeps up out of reach",z=F.LEVEL)

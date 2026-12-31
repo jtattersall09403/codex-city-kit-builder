@@ -511,3 +511,9 @@ Three barn passes. I staggered the joints and fractured flag corners. The earlie
 CuringHouse reached 82 whole and 83.25 detail after two rounds. I added the rack light, brought the vats up to individual stave ends, built salt at the wet foot and increased loose placements from 25 to 27 with no blocked bundles. A scraping jaw seats beneath the measured top and leaves the surface clear. I inspected both racks inside and the shared one outside. The wet hides still pull towards a central point and the salt needs a continuous lower edge. The stool, pail, baskets and table are measured placements, not assets copied into this repository.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 17:43 UTC
+
+CuringHouse reached 90 and 90.25 after I gave the hanging leather a slack centre, followed the pull of the upper ties and joined the salt deposits at the wet line. CalfShed reached 90 and 90.5. I fitted the round windows with stone rims and shelves and seated the rib ends in bronze sockets. Straw initially broke through the manger. I separated the feed at each end from the shared salt reserve in the middle. The smaller reserve carries four loose placements across the two troughs rather than eight, with all bundles accessible. Eight views inspected per room. The foot of the stairs and the salt on the staves still look too clean.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

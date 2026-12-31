@@ -2,42 +2,42 @@
  "leave": "Leave enough headroom above the loft for a grown man and light the stable through hide. The sack, rolled bedding and loose tools are held stand-ins. Compare where they are placed, leave out the proxy materials.",
  "study_sha": "fd9ecdfe533175e46575eb8c2a8726df26ab2118103daac89330827079a3b091",
  "renders": [
-  "CalfShed-pass122-1.jpg",
-  "CalfShed-pass122-2.jpg",
-  "CalfShed-pass122-3.jpg",
-  "CalfShed-pass122-4.jpg",
-  "CalfShed-pass122-5.jpg",
-  "CalfShed-pass122-6.jpg",
-  "CalfShed-pass122-7.jpg",
-  "CalfShed-pass122-8.jpg"
+  "yard163netch-farm-1.jpg",
+  "yard163netch-farm-2.jpg",
+  "yard163netch-farm-3.jpg",
+  "yard163netch-farm-4.jpg",
+  "yard163netch-farm-5.jpg",
+  "yard163netch-farm-6.jpg",
+  "yard163netch-farm-7.jpg",
+  "yard163netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "8e097d1eafa7b77f54ee292930e9928b179c01e61a9e424709bb11fe37fa091d",
-  "38a7acd0463c3a1e483ad8d150e1e4be4ed7dc4545499b218af3f2b17e4105bb",
-  "46a1037970760525fe1d72914c5b2c34dcc9ee0e456050318c0191815c5806ea",
-  "a5f0c70ef968c120aea90e54d2a57c5a76746ec6703780f2855b7b8bfd891184",
-  "c05b2d93a7353ffad88cb246eb68beca94b770a001427b833a2affe3590da764",
-  "9bebcb405bb303deaa1c7f6369c069611e6c7d9c392e466e2ce241b46d987ca6",
-  "bb8845ec53c4bb5ab8f4d7eba5515ee44067b64aa2032bb17df981083d667fbb",
-  "9d490250b257b18fede5c4fc7ec79cd1b3a12c1de2c553f83178a3d6a96956f5"
+  "9684561a4f91427bf6c8348bf4b66ea28f6dd570dd02003bd265b076678c16db",
+  "e004b823a6aee03d40b4bef9c9a4ba9c831e162e4760ec47bdcc08587ea9d64c",
+  "8ddfce0432f2c6d258a6dee285bb6804f45c72f1f88d312ffbae5c2e84b36983",
+  "d01c07cdc96691ee46ac813419b1dd35ddb3ab171ed9331bb6179ba5a545db8e",
+  "db646c618927e911183e83074a043263c5fb40216da9bde6cdd9cd14f44b60e0",
+  "aaf5be2c1587df5b9183e3ede613241a5c90c6f6660829fbb30484e1171b010f",
+  "288eccf180606a2c1ee6d80bd7f031d3b5122a9c7f4a9d72f6c9c0384b8a574c",
+  "7ba725766590fa3d032ba76c283f2332ec0b2a7cb5961e2c3396a40cf5b57269"
  ],
  "whole": {
-  "score": 80,
-  "says": "The study is richer in the roof's changing hide grain, substantial window surrounds, worn timber edges and litter gathered along the pens. The regular seams and repeated dark knots in the hide dominate the shed."
+  "score": 90,
+  "says": "Ribbed canopy, lamps and deep stone rings carry the room. The study has more wear and irregular relief along the long runs of timber, more varied knots and more stores tucked onto the landing and beneath the steps."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Upper stair posts and rails tied with fraying cords below the rib ends, a wicker hamper on the landing.",
    "ours": [
-    5,
-    3,
-    8,
-    8
+    1.9,
+    1,
+    4.2,
+    5
    ],
-   "render": 2,
-   "there": "Capped landing posts beside the loft with a bound rail.",
-   "says": "Study has more layered joints, loose fibres, scarred post ends and supplies tucked into the landing.",
+   "render": 1,
+   "there": "Straight balusters and a bound post meet an unoccupied landing.",
+   "says": "The study has more loaded corners, irregular post ends and frayed ties.",
    "score": 84
   },
   {
@@ -50,79 +50,79 @@
     4.5
    ],
    "render": 1,
-   "there": "Stitched roof panels over a rail and draped bedding with a hanging cage lamp.",
-   "says": "Study has varied hide thickness and folds around the seams. The painted lines here repeat across smooth panels.",
-   "score": 81
+   "there": "Laced hide, a faceted caged lamp and thin rails above the bed.",
+   "says": "The lamp and canopy hold up. The study gives the rails more relief and wear at the joints. Bedding placement works.",
+   "score": 91
   },
   {
    "square": "A3",
    "shows": "Roof spokes in a studded crown, tied to concentric courses of irregular stitched hide.",
    "ours": [
-    3,
+    2,
     0,
     8,
-    6
+    8
    ],
-   "render": 7,
-   "there": "Ring meeting the radial ribs above the lamp chain.",
-   "says": "Study crown has deeper concentric lips, rivets and fitted rib sockets. Here the ribs butt into one plain ring.",
-   "score": 72
+   "render": 6,
+   "there": "Layered central ring and lamp chain with diagonally wrapped ribs and branching seams.",
+   "says": "The wrapped spokes and chain match the depth of the studded assembly.",
+   "score": 97
   },
   {
    "square": "A4",
    "shows": "Outer roof with thick arch feet in metal shoes, looped hide seams and loose tie ends.",
    "ours": [
-    5.3,
+    6.9,
     0,
-    9.4,
-    5
+    9.5,
+    9
    ],
-   "render": 5,
-   "there": "Bound arch with a metal shoe and looped horizontal seam.",
-   "says": "Study hide bunches along the hem and the metal mounting grips the stone. Here the hem is rigid and the shoe is a flat block.",
-   "score": 78
+   "render": 8,
+   "there": "Crossed cords climb a rib from a metal socket through a thick rope collar.",
+   "says": "The study has more trailing ends and abrasion at the socket.",
+   "score": 94
   },
   {
    "square": "B1",
    "shows": "Stairs with irregular tread noses and thick rope bindings at handrail joints.",
    "ours": [
-    0.5,
-    3.8,
-    3.3,
-    7.7
+    3.7,
+    0,
+    8,
+    7
    ],
-   "render": 1,
-   "there": "Open treads, balusters and rope wraps along a wood rail.",
-   "says": "Study shows more wear and rounding on the tread lips and less uniform wraps.",
+   "render": 7,
+   "there": "Wood grain runs up the stringer and fine spindles under a bound rail.",
+   "says": "The study shows more variation in tread edges and worn rope turns.",
    "score": 89
   },
   {
    "square": "B2",
    "shows": "Pen under braced deck with interlocking bent rails, lashed uprights and metal gate straps.",
    "ours": [
-    0.4,
+    0,
     1,
-    6.3,
-    8.7
+    6.5,
+    9.9
    ],
-   "render": 5,
-   "there": "Bent pen bows, rails with braided bindings and strapped plank gate.",
-   "says": "Study has more varied joint ties and raised gate fittings. Straps here lie flush across a straight plank face.",
-   "score": 87
+   "render": 4,
+   "there": "Bent hoops over rails, braided wraps and individual boards with studded straps.",
+   "says": "The gate is well furnished. Identical wraps and smooth rails lack the study’s irregular joints and abrasion.",
+   "score": 92
   },
   {
    "square": "B3",
    "shows": "Deep round opening in the rear wall, concentric stepped reveals and offset masonry.",
    "ours": [
-    0.1,
-    1.8,
-    3.5,
-    7.6
+    3.4,
+    1.7,
+    6.8,
+    8.8
    ],
-   "render": 4,
-   "there": "Round ring on short supports above a stone base with stitched hide continuing across its centre.",
-   "says": "Study opening has much deeper rims and a worn sill integrated into irregular courses. The unbroken seam across the disc makes the ring look applied.",
-   "score": 68
+   "render": 3,
+   "there": "Rough wedge stones seat concentric metal mouldings above a block base.",
+   "says": "Chipped radial edges and layered mouldings match the study in depth and detail.",
+   "score": 98
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Pierced lamp cage beside round frames and bent pen bows.",
-   "says": "Study metalwork shows more raised collars and patina and the frames have greater depth.",
-   "score": 88
+   "there": "A faceted lamp with openwork cage hangs beside a brace between deep window rings.",
+   "says": "The cage and layered surrounds have comparable depth and complexity.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -147,10 +147,10 @@
     5.4,
     10
    ],
-   "render": 8,
-   "there": "Bottom tread and capped newel with a cord at the rail.",
-   "says": "Study has more contact wear on step edges and layered stores and litter beneath the flight.",
-   "score": 84
+   "render": 7,
+   "there": "Clean straight plank noses and a capped newel with open space behind.",
+   "says": "The study has rounded splintering edges and more storage nestled beneath the flight.",
+   "score": 85
   },
   {
    "square": "C2",
@@ -161,39 +161,39 @@
     7.6,
     9.5
    ],
-   "render": 3,
-   "there": "Raised plank trough with bound ends and sparse straight straw lengths.",
-   "says": "Study trough has weathered corners, more varied edges and a dense tangle of fodder inside and below.",
-   "score": 79
+   "render": 2,
+   "there": "Grained boards with bound corners on squared feet, loose grain heads below.",
+   "says": "The study has split rims and a more continuous bed of loose fodder.",
+   "score": 90
   },
   {
    "square": "C3",
-   "shows": "Aisle surface with churned ridges, scattered straw and little pools of reflected colour.",
+   "shows": "Loose straw bordering the churned earth aisle at the pen feet.",
    "ours": [
-    2.9,
-    7.6,
+    1.5,
+    5,
     6.6,
     10
    ],
-   "render": 1,
-   "there": "Pitted flagstones with recessed joints and a few wisps at the edge.",
-   "says": "Study shows much more variation in relief and accumulated debris along the traffic path.",
-   "score": 82
+   "render": 2,
+   "there": "Scattered stalks beside the trough.",
+   "says": "Mostly bare ground and puddles in the study, excluded.",
+   "score": null
   },
   {
    "square": "C4",
-   "shows": "Feed stores by pen with a cinched, creased sack against coarse grain basket weave.",
+   "shows": "Feed trough beside the gate and stores, rough split end boards and loose stalks above the lip.",
    "ours": [
-    0,
-    5.6,
-    4.4,
-    10
+    4,
+    2,
+    7.7,
+    7.9
    ],
-   "render": 4,
-   "there": "Sack and hamper under the deck on opposite sides of a post.",
-   "says": "Study packs feed stores more closely against the manger and into the straw. Proxy surfaces excluded.",
-   "score": 93
+   "render": 2,
+   "there": "Pegged end board with rope and distinct heaps of grain near stored supplies.",
+   "says": "The study has deeper checking on the boards, worn corners and finer tangled hay across the trough.",
+   "score": 89
   }
  ],
- "whole_sha": "11456e5582636ee19c4c6046202ffd03dc4d33e06aa2969a1b43b179dd03355c"
+ "whole_sha": "55e13fb8e4f4f71da6d85d2748c5fe8b796b8c5d19aa3ab056e9c4418584efb7"
 }

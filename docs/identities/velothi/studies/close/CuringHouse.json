@@ -2,28 +2,28 @@
  "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
  "study_sha": "eac1c9efacefd8c5e4b17f9c8bb1c2cb45bcbc7f279379d2275b9adc993008b7",
  "renders": [
-  "yard160netch-farm-1.jpg",
-  "yard160netch-farm-2.jpg",
-  "yard160netch-farm-3.jpg",
-  "yard160netch-farm-4.jpg",
-  "yard160netch-farm-5.jpg",
-  "yard160netch-farm-6.jpg",
-  "yard160netch-farm-7.jpg",
-  "yard160netch-farm-8.jpg"
+  "yard161netch-farm-1.jpg",
+  "yard161netch-farm-2.jpg",
+  "yard161netch-farm-3.jpg",
+  "yard161netch-farm-4.jpg",
+  "yard161netch-farm-5.jpg",
+  "yard161netch-farm-6.jpg",
+  "yard161netch-farm-7.jpg",
+  "yard161netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "d0589fbbe31dcfdd5c4a8278d0953049b64d16527afe320df424b040db70317f",
-  "f5b52c8895f3f848de5d9f84a96c9e7b0118488e5079150d3a13b0319bfeff34",
-  "ed5d92369e98bc98863777aa18276e3b5e106665a7f46c9c827f3fccd4125003",
-  "2c4607dca71e6e9d0d67b59c4f6f832bd4107ac003812f5f623ddbfe1b0bddaf",
-  "f026f2f7c285951ab70ee2dbe6303237d7eda86ad1c7c5bbef67233bd09328fd",
-  "63fdb2ca94896c7c52b600061f395f8a6ea107fac027fc13ed405ab4e1265bd5",
-  "8791405cb33875b6c5df999cbe9ac300a2a8dc09a66e937b773c7156186cd243",
-  "25aaa5ee867c0d46dae6cfee23d42c8395b4e81390f81f4a1fc08d48fe5ef6c7"
+  "4e064465836146516f23b6cdf37145d3c4ec2c16deb9e7ad2b60640f362b5d0f",
+  "b94411c5b705b206d9de69907b2ac744dabbc4f7d6d5d08e91c63dd1ff27981b",
+  "c484c35bab5b50e425e7faa16c3616cf89bb3550bb9fb253794cabe1ce7dcf66",
+  "09d3e04dd56d4c1db87d3f23e0ffab0893aed4582b7225ad896fdfa513b5339c",
+  "a4bcad9ad7e6154a38be02f33a580fcddf8b82563a5b5c74dd38f8a66fba32d8",
+  "ec6abf017c3c2022af82696303cf9d15fb2eb32e65255ad9a49eac360c56e9dd",
+  "3549be7c245f9d8b247a1c8bcf927c510d2003116cb6ee3cf9eb254dad7ec07c",
+  "97c6f12978df4f33a22757fe04ac19e7f78db4b6097c352d2d56dcabf3ec48c4"
  ],
  "whole": {
-  "score": 82,
-  "says": "The room has well defined working areas, deep vats and finely bound roof ribs. Repeated angular hide folds, a thin work surface and sparse local wear on the fittings leave the study richer."
+  "score": 90,
+  "says": "The roof and hanging lights carry the room as well as the study. The repeated vat grain, coarse deposits, thin bench edges and bare straight legs give the working area less depth and wear."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     6
    ],
    "render": 1,
-   "there": "A pierced lantern hangs off a long thin crooked iron arm by a rope-bound rib.",
-   "says": "The study has a much more substantial and weathered mounting plate and a shaped hook.",
-   "score": 87
+   "there": "A caged red lamp hangs from a curved arm between bound timbers.",
+   "says": "The finer cage and tight wraps balance a simpler bracket mounting.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Several cord-bound ribs cross a ring edged in regular loops.",
-   "says": "Fine binding relief but the study varies seam tension and the skin grain between panels more.",
-   "score": 91
+   "there": "Cord winds down the ribs past rows of projecting stitches.",
+   "says": "Binding and rail joints have comparable relief, though stitch spacing is more even.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     9
    ],
    "render": 7,
-   "there": "A pierced cage and chain hang from the crossing between strapped hoops.",
-   "says": "The layered lamp frame and binding relief match the detail of the study.",
-   "score": 96
+   "there": "A pierced geometric cage hangs on links between layered stitched rails.",
+   "says": "The lamp has richer tracery and the roof joints are comparably worked.",
+   "score": 100
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     5.5
    ],
    "render": 1,
-   "there": "A lashed upright intersects two ranks of stitches on a mottled skin.",
-   "says": "The study gives more depth to pulled edges and individual punctures. The branching lines here read as cracks.",
-   "score": 88
+   "there": "An arched rib crosses two laced hoops against veined skin.",
+   "says": "Dense overlapping wraps carry the edge detail on the closed skin.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     4
    ],
    "render": 2,
-   "there": "Separate lengths of rounded wood cap the inner vat boards.",
-   "says": "Distinct rim segments but less broken wear and more uniform inner wood grain than the study.",
-   "score": 92
+   "there": "A stepped lip of individual caps above streaked inner boards.",
+   "says": "The rim has good depth but repeats sharp corners where the study varies chips and abrasion.",
+   "score": 93
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     10
    ],
    "render": 4,
-   "there": "Large sharp lobes of russet hide radiate from the centre to a few ring ties.",
-   "says": "The study has much finer local puckering at numerous small ties, worn edges and varied skin markings.",
-   "score": 72
+   "there": "Thick ties pull at reinforced round holes along a creased hide.",
+   "says": "The hide has convincing folds but fewer fine tension points and little change in edge thickness.",
+   "score": 94
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     9
    ],
    "render": 8,
-   "there": "A laced hide has a star of flat triangular folds on a timber frame.",
-   "says": "Good anchoring rings. The single central pinch and sawtooth cuts lack the varied fine tension folds and surface grain of the study.",
-   "score": 74
+   "there": "Braided pairs of cords stretch a ridged hide between grained uprights.",
+   "says": "The reinforced eyes and central fold nearly balance the finer repeated knots of the study.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -134,23 +134,23 @@
     9
    ],
    "render": 5,
-   "there": "The plank worktop has a thin worn front board over a metal strapped rail.",
-   "says": "The study bench has heavier rounded edges, deep local scoring and deposits at the working edge. Loose goods excluded.",
-   "score": 77
+   "there": "Split planks over a thin straight apron with bolted clamps and hanging strips.",
+   "says": "The study shows much deeper edge wear, rounded corners and residue in the work surface.",
+   "score": 85
   },
   {
    "square": "C1",
    "shows": "A knotted rope crosses distinct stave ends, riveted corroded bands and salt deposits.",
    "ours": [
-    4,
-    6,
-    9,
+    2.5,
+    6.8,
+    4.6,
     10
    ],
-   "render": 2,
-   "there": "A ring and rope hang from a studded band under segmented vat caps.",
-   "says": "The study has distinct rope strands in relief, pitted metal and more variation in wear between boards.",
-   "score": 84
+   "render": 1,
+   "there": "Twin rope loops on rings project from a riveted band.",
+   "says": "Strong hardware, but the cord reads as regular stripes and the boards lack localized wear near the rings.",
+   "score": 89
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 3,
-   "there": "Angular deposits connect to the lower band by narrow white trails.",
-   "says": "Deposits resemble heaps with stalks. The study shows fine grains clustering along the band and spreading into the stave joints.",
-   "score": 73
+   "there": "A continuous pale bank rises into angular tendrils over the metal.",
+   "says": "The study has granular deposits gathered on ledges and speckled up the boards. Ours resemble roots on repetitive blurred grain.",
+   "score": 76
   },
   {
    "square": "C3",
@@ -176,24 +176,24 @@
     9
    ],
    "render": 6,
-   "there": "A narrow vertical bench leg meets a rail behind riveted brackets.",
-   "says": "The study shows more depth in the bracing and binding and more wear at the foot.",
-   "score": 79
+   "there": "Straight narrow post below a bolted fixture.",
+   "says": "The upper fitting is detailed but the foot lacks wear and the joint lacks the depth of the splayed brace and binding.",
+   "score": 80
   },
   {
    "square": "C4",
-   "shows": "Wicker basket piled with curling leather strips draped over its lip under the table.",
+   "shows": "Strips spill over a woven basket under the bench, next to heavy cord wraps around a thick leg.",
    "ours": [
-    7.7,
-    6.2,
+    3,
+    3,
     10,
-    8.2
+    10
    ],
    "render": 6,
-   "there": "A basket has a curved woven lid and a twisted rim.",
-   "says": "The study has stronger individual strand relief and irregular compression at the lip. Loose contents excluded.",
-   "score": 86
+   "there": "A woven lid and short hanging strips beside the unbound bench support.",
+   "says": "The study has layered looping strips, varied ends and worked joinery. The short strips here repeat a stiff bend.",
+   "score": 83
   }
  ],
- "whole_sha": "5e800e1820caf71685c18607891c769960737bdbb878693f06e361ce21708d49"
+ "whole_sha": "f7dd51a0d485ef2e277d83155387ff6482d8bdf46614eed785d2b46b6700f49f"
 }

@@ -342,18 +342,24 @@ def crystals(r,h,seed):
     """A granular tide around the vat. Windrows form against the stave ends."""
     m=Mesh()
     rng=np.random.default_rng(seed)
+    # A continuous chalk ring bonds the separate granular deposits.
+    angle,t=np.meshgrid(np.linspace(0,math.tau,181),np.linspace(0,1,7))
+    radius=r*(.942+.137*t)+.024*np.sin(14*angle+.7)+.013*np.cos(39*angle)
+    z=.056-.081*t**2+.019*np.cos(20*angle)*np.sin(math.pi*t)
+    p=np.stack([radius*np.cos(angle),radius*np.sin(angle),z],2)
+    m.grid(ASH,p,p[...,:2]*2.,[.82,.76,.64],flip=True)
     for j in range(14):
         a=(j+.5)*math.tau/14
         n=np.array([math.cos(a),math.sin(a),0])
         along=np.cross(Z,n)
         x=r*math.cos(math.pi/14)
         u,t=np.meshgrid(np.linspace(-1,1,15),np.linspace(0,1,8))
-        width=rng.uniform(.089,.161)
-        rise=rng.uniform(.039,.139)
+        width=r*math.sin(math.pi/14)+.017
+        rise=rng.uniform(.027,.075)
         radius=rng.uniform(.103,.247)
-        spread=(1-u*u)**.58
+        spread=.54+.46*(1-u*u)**.58
         z=rise*(1-t)**1.65*spread+rng.uniform(-.008,.016,t.shape)-.013*t**6
-        p=(x-.013+t*radius*spread)[...,None]*n+u[...,None]*width*along+z[...,None]*Z
+        p=(x-.038+t*radius*spread)[...,None]*n+u[...,None]*width*along+z[...,None]*Z
         tone=rng.uniform(.62,1.24,t.shape)[...,None]*[.94,.89,.78]
         m.grid(ASH,p,p[...,:2]*1.5,tone,flip=True)
         for k in range(2):

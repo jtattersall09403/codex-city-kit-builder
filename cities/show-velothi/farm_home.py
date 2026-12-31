@@ -113,8 +113,8 @@ def cure(s):
     r.lamp("rack-light","bracket",-3.81,.86,1.96,Q,colour=(1.,.54,.23))
     # Splay the feet into three bays, with the shorter middle frame between batches.
     for i, (a, w, h) in enumerate(((.91, 1.55, 2.46), (0., 1.25, 1.83), (-.87, 1.5, 2.35))):
-        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i, empty=(i==1), wet=(i!=1)),
-              -2.91*math.sin(a), 2.91*math.cos(a), a)
+        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i, empty=(i==1), wet=(i!=1), curing=(i!=1)),
+              -2.91*math.sin(a), 2.91*math.cos(a), a, big=i!=1)
     r.put("BrineFull", lambda: M.vat(.78, .89, .93), -1.48, -1.92)
     r.put("BrineHalf", lambda: M.vat(.74, .98, .73), -1.53, -.04)
     for tag,rad,high,x,y,seed in (("Full",.78,.89,-1.48,-1.92,71),("Half",.74,.98,-1.53,-.04,56)):

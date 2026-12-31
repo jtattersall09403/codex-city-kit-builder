@@ -227,7 +227,7 @@ def calf_light():
     craft.turned(m,c,normal,[(-.033,.696),(.008,.696)],BRZ,"plate",32,.6)
     a = np.linspace(0.,math.tau,33)
     edge = np.stack([np.cos(a),a*0,np.sin(a)],1)
-    m.poly(HIDE,c+.013*normal+edge[:-1]*.64,None,(2.3,2.11,1.72))
+    m.poly(HIDE,c+.013*normal+edge[:-1]*.64,[.29,.42]+edge[:-1,::2]*.058,(2.3,2.11,1.72))
     craft.turned(m,c,normal,[(-.385,.716),(.022,.735),(.068,.702),(.078,.654),
                  (.043,.601),(.01,.59),(-.385,.615)],DARK,"beam1",32,1.33,cap=False)
     craft.turned(m,c,normal,[(.064,.71),(.081,.697),(.081,.673),(.067,.663)],
@@ -478,4 +478,101 @@ def corbels(span=7.16):
             c=np.array([x-sign*a,0,b])
             craft.hoop(m,c,(1,0,0) if b>-.3 else (-sign,0,1),.314,.197,.052,BRZ,"strap")
             craft.pin(m,c-[0,.182,0],c+[0,.182,0],.028,BRZ,"plate")
+    return m
+
+
+def calf_sill(seed=43):
+    """Independent wedge stones and a bearing shelf around the pegged round light."""
+    from vs_stock import BRINE,Z,tube
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    c=np.array([0.,4.66,1.85])
+    for i in range(18):
+        a=np.linspace(i+.019,i+.981,6)*math.tau/18
+        out=np.stack([np.cos(a),a*0,np.sin(a)],1)
+        r=np.array([.713,.718,.749,.881,.925,.931])[:,None]+rng.uniform(-.014,.014,(6,6))
+        depth=np.array([.21,-.034,-.081,-.069,-.027,.35])[:,None]+rng.uniform(-.017,.017,r.shape)
+        p=c+r[...,None]*out+depth[...,None]*[0,1,0]
+        uv=np.stack([.63*p[...,0],.62+.48*(p[...,2]-p[...,2].mean())],2)
+        m.grid(BRINE,p,uv,rng.uniform(.76,1.44),back=True)
+        for edge in (p[:,0],p[:,-1]):
+            m.poly(WALL,edge,None,.51)
+    for x in (-.36,.36):
+        W._spalled(m,(x,4.739,.846),(.712,.68,.203),0,0,1.17,seed+round(10*x))
+    for r in (.608,.65):
+        a=np.linspace(0,math.tau,46)
+        tube(m,METAL,c+np.stack([r*np.cos(a),a*0-.068,r*np.sin(a)],1),.019,6,1.45)
+    return m
+
+
+def crown_socket():
+    """A double rolled collar and a pinned shoe at the end of every spar."""
+    from vs_stock import Z,tube
+    m=Mesh()
+    for r,z in ((.524,-.168),(.553,-.106),(.424,-.211),(.374,-.204)):
+        t=np.linspace(0,math.tau,49)
+        tube(m,METAL,np.c_[r*np.cos(t),r*np.sin(t),t*0+z],.024,6,(1.31,1.04,.69))
+    for j in range(14):
+        a=math.pi/2+(2*j+1)*math.pi/14
+        n=np.array([math.cos(a),math.sin(a),0])
+        p=.61*n-.101*Z
+        craft.member(m,p-.116*n,p+.132*n,.146,.126,BRZ,"strap",arris=.014)
+        craft.turned(m,p,-Z,[(0,.046),(.086,.044),(.099,.026)],BRZ,"plate",9,1.36)
+    return m
+
+
+def bedding(seed):
+    """Broken rushes tangled round the runners, leaving the salt within reach."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(630):
+        side=(-1)**i
+        x=side*(.27+rng.exponential(.139))
+        y=rng.uniform(-.93,.93)
+        inside=i<360
+        if inside:
+            # Pile fodder at both ends of the trough. Keep the middle
+            # clear for the salt. A stalk can turn over only above the lip.
+            x=rng.uniform(-.131,.131)
+            y=side*rng.uniform(.409,.654)
+        a=rng.uniform(-1.12,1.12)
+        u=np.array([math.sin(a),math.cos(a),0])
+        v=np.array([math.cos(a),-math.sin(a),0])
+        t=np.linspace(-1.,1.,7)[:,None]
+        if inside:
+            p=[x,y,.268]+u*t*rng.uniform(.051,.141)
+            p[:,0]=np.clip(p[:,0],-.18,.18)
+            p[:,1]=side*np.clip(side*p[:,1],.339,.679)
+            p[:,2]+=rng.uniform(.127,.326)*(1-t[:,0]**2)
+            p+=v*.013*np.sin(t*5)
+        else:
+            p=[x,y,.003]+u*t*rng.uniform(.046,.186)+v*t*t*rng.uniform(-.044,.044)
+            p[:,2]+=rng.uniform(.019,.093)*(1-t[:,0]**2)-.004
+        width=rng.uniform(.004,.014)*v
+        q=np.stack([p-width,p+width],1)
+        uv=np.stack(np.broadcast_arrays([.1,.146],.52+.32*t),2)
+        m.grid(ROPE.mat,q,uv,np.array([1.53,1.09,.47])*rng.uniform(.63,1.38),back=True)
+    return m
+
+
+def rail_ends():
+    """Loose whipping ends below the front rail. Copper protects the tread corners."""
+    from vs_stock import Z,tube
+    m=Mesh()
+    rng=np.random.default_rng(66)
+    for x in (-2.82,1.98):
+        for h in (2.04,3.11):
+            t=np.linspace(0.,1.,17)
+            for s in (-1,1):
+                p=np.c_[x+.063*s+.031*np.sin(t*5),-.24-.049*np.sin(4*t),h-.21*t]
+                tube(m,ROPE.mat,p,.016-.009*t,5,(1.26,.87,.52))
+                for k in range(4):
+                    tip=p[-1]+np.c_[t*rng.uniform(-.05,.05),.02*np.sin(t*6+k),-t*rng.uniform(.03,.12)]
+                    tube(m,ROPE.mat,tip,.004-.003*t,3)
+    for i in range(13):
+        y=-3.49+i*.25
+        z=(i+1)*LEVEL/13
+        for x in (-2.77,-1.79):
+            craft.member(m,(x-.071,y,z-.023),(x+.071,y,z-.023),.041,.049,
+                         BRZ,"strap",arris=.005)
     return m

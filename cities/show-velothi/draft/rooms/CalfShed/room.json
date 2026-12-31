@@ -143,7 +143,7 @@
    ],
    "extent": [
     0.38,
-    1.36,
+    0.61,
     0.12
    ],
    "head": 0.44,
@@ -160,7 +160,7 @@
    ],
    "extent": [
     0.38,
-    1.36,
+    0.61,
     0.12
    ],
    "head": 0.44,
@@ -1245,6 +1245,34 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/1e8f52a5a51b47ca",
+   "mesh": "ARGVsCalfCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    6.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/4063166424cf8e49",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/f8e8c134526fc53c",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1255,6 +1283,20 @@
     0.0
    ],
    "yaw": -0.8976,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/8709a6c5e8635e79",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.4488,
    "scale": 1.0,
    "section": "velothi/CalfShed"
   },
@@ -1273,6 +1315,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/e22e784d98b5987e",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/c23f3672951345cb",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1287,6 +1343,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/8613d6537612af8a",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/8b015eb1aa1c2418",
    "mesh": "ARGVsCalfLight",
    "type": "STAT",
@@ -1297,6 +1367,20 @@
     0.0
    ],
    "yaw": 0.4488,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/649667fb1f101642",
+   "mesh": "ARGVsCalfSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.8976,
    "scale": 1.0,
    "section": "velothi/CalfShed"
   },
@@ -1322,6 +1406,34 @@
    "position": [
     0.0,
     0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/f38cc166a395a16d",
+   "mesh": "ARGVsLandingWhips",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/0cfe6c3bda7cae62",
+   "mesh": "ARGVsStairLitter",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.39,
+    -3.04,
     0.0
    ],
    "yaw": 0.0,
@@ -1399,6 +1511,20 @@
    "section": "velothi/CalfShed"
   },
   {
+   "id": "velothi/dc7d1b2d8c6bc174",
+   "mesh": "ARGVsRushMatlick",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.89,
+    -1.21,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/65b3316a4981809b",
    "mesh": "ARGVsChafflick",
    "type": "STAT",
@@ -1406,6 +1532,20 @@
    "position": [
     1.89,
     -1.21,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/cc3823449a7c48de",
+   "mesh": "ARGVsRushMatlick-west",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.16,
+    1.37,
     0.0
    ],
    "yaw": 0.0,

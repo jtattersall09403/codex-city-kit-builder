@@ -647,7 +647,7 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False, ga
     return m
 
 
-def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
+def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=False):
     """A frame of bent poles with netch hides laced in it to dry. Raw skins still have their thick backing."""
     m, R = Mesh(), rand(f"hrack{seed}")
     for x in (-w/2, w/2):
@@ -691,6 +691,9 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
         centre = np.array([c,-.25,.35+(h-.35)*.5])
         normal = unit(np.array([0.,.35-h,.5]))
         scales=(1.,.89,.78,.65,.51,.36,.21,.086) if wet else (1.,.78,.45)
+        if curing:
+            scales=np.linspace(1.,.042,21)
+            r=.55*r+.225*np.roll(r,1)+.225*np.roll(r,-1)
         ring = np.array([on_rail(q*r) for q in scales])
         uv = ring[...,::2]*.75
         fold = .033*np.cos(count*(a-phase))+.025*np.sin(3*a)
@@ -705,6 +708,15 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
             centre[2]-=.153
             pleat=np.sin(5*a+phase+3*u)+.29*np.cos(13*a-3*u)
             curve=(.04*(1-u)+fold*u**3+.103*pleat*u*(1-u))
+            if curing:
+                # Gravity carries folds down from the upper thongs. A broad
+                # slack belly between the pinches keeps the centre smooth.
+                x=ring[...,0]-c
+                z=ring[...,2]-centre[2]
+                wave=np.sin(x*24+2*np.cos(4*z+phase))+.32*np.cos(49*x-7*z)
+                curve=.086*(1-u*u)+fold*u**6+.063*wave*(1-u**3)
+                ring[...,0]+=.049*(1-u)*np.cos(z*5+phase)
+                centre[0]+=.049*np.cos(phase)
             ring+=curve[...,None]*normal
         else:
             ring += np.stack([fold, fold*.7+.025, fold*.22+.04])[...,None]*normal
@@ -712,9 +724,14 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
         tint = np.array([1.,rng.uniform(.43,.72),rng.uniform(.14,.34)])
         idx = np.arange(n+1)%n
         for face, s, colour in ((front,1,tint),(back,-1,tint*.8)):
-            m.grid(ASH,face[:,idx],uv[:,idx],colour*np.interp(scales,[.45,.78,1],[1.,.92,.54])[:,None,None]*np.ones_like(face[:,idx]),back=s<0)
+            colours=colour*np.interp(scales,[.45,.78,1],[1.,.92,.54])[:,None,None]*np.ones_like(face)
+            if curing:
+                from vs_stock import noise2
+                speck=noise2(x*11,z*9,seed)+.42*noise2(x*29,z*34,seed+1)
+                colours*=np.clip(.94+.44*speck,.39,1.37)[...,None]
+            m.grid(ASH,face[:,idx],uv[:,idx],colours[:,idx],True,back=s<0)
             p = face[-1,idx[::s]]
-            mid = np.broadcast_to(centre+(.04+s*.018)*normal,p[:-1].shape)
+            mid = np.broadcast_to(face[-1].mean(0) if curing else centre+(.04+s*.018)*normal,p[:-1].shape)
             tri = np.stack([mid,p[:-1],p[1:]],1)
             m.tris(ASH,tri,tri[...,::2]*.75,colour)
         rim = np.stack([back[0,idx],front[0,idx]])
