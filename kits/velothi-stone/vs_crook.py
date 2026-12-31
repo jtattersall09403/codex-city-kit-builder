@@ -245,13 +245,43 @@ def welts(r,h,wall,index):
         t=rng.uniform(.17,.75)+.102*np.sin(1.13*np.arange(7)+j)
         p=a+(b-a)*t[:,None]
         out=unit(np.cross(np.gradient(p,axis=0),b-a))
-        tube(m,DARK.mat,p+.009*out,.019,5,(1.34,.85,.41))
+        # A doubled lap with compressed edges casts a shadow on the
+        # panel beneath. Carry each end into its bound rib.
+        along=unit(b-a)
+        v=np.linspace(-1,1,5)[:,None,None]
+        lip=p+.067*v*along+(.028-.057*v*v)*out
+        uv=np.stack(np.broadcast_arrays(np.linspace(.1,.82,7),DYES.v("hide",.52+.11*v[...,0])),2)
+        m.grid(CLOTH,lip,uv,(1.19,.86,.61))
+        tube(m,DARK.mat,p+.027*out,.019,5,(1.34,.85,.41))
         for i in range(6):
             n=out[i]
             along=unit(b[i]-a[i])
             for s in (.21,.69):
                 c=(1-s)*p[i]+s*p[i+1]
                 d=.062*along+.011*unit(p[i+1]-p[i])
-                tube(m,ROPE.mat,[c-d-.018*n,c-.38*d+.042*n,c+.38*d+.042*n,c+d-.018*n],
+                tube(m,ROPE.mat,[c-d-.018*n,c-.38*d+.058*n,c+.38*d+.058*n,c+d-.018*n],
                      .009,3,(1.42,1.08,.71))
     return m
+
+
+def cistern(r,h,seed):
+    """Salvaged stone tanks with replaceable stave linings and a bronze rim."""
+    from vs_scarp import _moss
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    # Keep the two mouth rings clear of the dipping rope and let the
+    # lining stand proud of the chipped coping. Bed the foot in paving.
+    for j in range(3):
+        z=-.04+j*(h-.082)/3
+        rise=(h-.082)/3
+        mid=r*(1+.1*(z+.5*rise)/h)+.007
+        for i in range(12):
+            a=math.tau*(i+.5*j)/12
+            n=np.array([math.cos(a),math.sin(a),0.])
+            p=mid*n+Z*z
+            width=2*mid*math.tan(math.pi/12)
+            vs_wall._spalled(m,p,(width-.009,.158,rise-.002),a+math.pi/2,
+                             rng.uniform(-.035,.035),rng.uniform(.73,1.12),seed+i+j*12)
+            if j==0 and i%3==0:
+                _moss(m,rng,p+.078*n+.088*Z,n,.26,.15)
+    return _basalt(m,seed)

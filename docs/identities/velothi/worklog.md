@@ -523,3 +523,9 @@ CuringHouse reached 90 and 90.25 after I gave the hanging leather a slack centre
 FarmHouse rose from 86 whole to 93. The new spark screen, bedside round lights and warp ends make the work and sleeping places easier to read. Added shrine and sewing goods. The first cross pin caught the support ray at 1.284 m. Removed it and checked that the measured cooking station stands on the grate at 0.590 m. Two courses of broken stone now enclose the stove foot. Folded the overlapping hide around the seams in the farmhouse and curing house. The reviewer still wants deeper folds and fuller kitchen and weaving stores. Next, stone brine tanks at the washing place.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 18:13 UTC
+
+The washing place now has two stone tanks with replaceable timber linings. Three staggered courses, mineral staining and moss tie them to the old causeway. Removed the carrying loops because the tanks are fixed. Gave the barn vents deep sills and jambs, and folded the exterior hide under the ties. The yard rose to 92 whole. The next pass should separate the planted rows more clearly, ease the broad leaf out of the kerb and vary the laps between the major roof seams. Rice is represented by grass in the explorer. At the owner’s allowance stop, take this as a complete review copy of all five assemblies. Seven readings remain below the art bar. Resume with the farm before Silk Courts.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

@@ -10,7 +10,6 @@ from place import Site, Yard, M, spin
 import vs_wall as W
 import vs_hide as D
 import vs_crook as C
-import vs_home as fittings
 from farm_home import home, cure
 from farm_work import calf, barn
 
@@ -130,7 +129,7 @@ def bank():
     s.put("SortingHurdle",C.hurdle,-.78,-21.88,0.,z)
     s.put("DryHide",lambda:M.hide_rack(2.42,2.19,2,28,wet=True),.97,-17.74,P/2+.08,z,big=True)
     for i,(x,y,r,h) in enumerate(((-.78,-16.86,.71,.94),(-2.43,-16.76,.59,.78))):
-        s.put(f"VatHandles{i}",lambda r=r,h=h:fittings.vat_ropes(r,h),x,y,0,z)
+        s.put(f"StoneTank{i}",lambda r=r,h=h,i=i:C.cistern(r,h,813+i*40),x,y,0,z)
         s.put(f"CooperBand{i}",lambda r=r,h=h:C.hoop(r,h),x,y,0,z)
     s.put("Jelly",lambda:M.vat(.71,.94,.83),-.78,-16.86,0,z)
     s.put("Brine",lambda:M.vat(.59,.78,.55),-2.43,-16.76,0,z)

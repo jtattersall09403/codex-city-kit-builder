@@ -257,6 +257,15 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
                 hs.append(o)
                 parts.opening(m, f, o, .4, TRIM, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.7, inner=.3)
                 m.parts[METAL][-1] = tuple(v*.08 if k == 2 else v for k, v in enumerate(m.parts[METAL][-1]))
+                # A deep sill sheds water clear of the air slot. Keep
+                # the top below the continuous cornice on the return.
+                for level,depth,width in ((h-.653,.29,.766),(h+.145,.19,.657)):
+                    craft.member(m,f.at(s-width/2,level,.041),f.at(s+width/2,level,.041),
+                                 depth,.104,STONE,"a",arris=.018)
+                for side in (-1,1):
+                    u=s+.225*side
+                    craft.member(m,f.at(u,h-.605,.022),f.at(u,h+.105,.022),
+                                 .119,.158,STONE,"a",arris=.014)
         faced(m, f, WALL, None, hs, (1., 2.), tint=damp(0., 1.7), turn=i*.3)
         for s in ([.45, f.L-.45] if i in (0, 2) else np.linspace(.45, f.L-.45, 4)):      # straight buttresses, level heads
             _barn_buttress(m, f, s, h*.78, R)
