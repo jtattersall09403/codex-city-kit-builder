@@ -13,7 +13,7 @@ PLANS = {
                  ["ayleid-ruin-m15-m69","tribal-camp-m7-m80","joxhi"], [1,2,3,4,5,6,7,8,10,11,15,17,18,19,22], (-1.2,18,None,180), "barsaebic"),
     "bath": ("The flooded baths", "BathHalls", "Hold Q to dive between halls. Surface by the ledges and look for the bather’s ring.",
              ["ayleid-ruin-m8-m65","ayleid-ruin-m18-m71","stormhold"], [1,2,3,4,5,6,7,9,15,16,17,19,22], (3.4,-19.5,None,350), "barsaebic"),
-    "library": ("The broken dome", "BookTunnels", "Books spill into the marsh above a passage to the Fenlord’s tomb.",
+    "library": ("The broken dome", "BookTunnels", "Climb over the fallen dome to the reading floor. The stacks below lead to the Fenlord’s tomb.",
                 ["gandranen","orestheia","kothringi-ruin-m23-m76"], [1,2,3,4,5,6,7,8,15,17,20,21,23], (-.8,-16.35,None,6), "barsaebic"),
     "gemin": ("The listening vaults", "VaultsOfGemin", "Your light catches a worn ridge. Follow it down. Hold Q to dive between landings.",
               ["gemin"], [24,25,26], (0,13.2,.14,180), "orma"),

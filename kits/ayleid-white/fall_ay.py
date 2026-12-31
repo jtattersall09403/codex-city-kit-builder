@@ -1,0 +1,324 @@
+"""The south web of Gandranen, fallen among the reeds. Metres, +Z up."""
+import math
+
+import numpy as np
+
+import bays
+import bloom_ay as bloom
+import library_ay as L
+import roots_ay as roots
+from lite import cliff
+from lite.mesh import Mesh
+from stock import TRIM, WHITE, jag, unit
+from well_ay import _seam_moss
+
+
+def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
+    """Piece of a meridian, convex edge up. Pitch tips one break into
+    the earth and roll turns the carved face skyward. Both in radians.
+    """
+    m, g = Mesh(), bays.rng(f"rib-fall-{seed}")
+    count = max(11,round(length*4)+1)
+    t = np.linspace(-.5,.5,count)*length
+    angle = pitch-t/radius
+    centre = radius*np.column_stack((math.sin(pitch)-np.sin(angle), t*0.,
+                                     np.cos(angle)-math.cos(pitch)))
+    radial = np.column_stack((-np.sin(angle), t*0., np.cos(angle)))
+    front = math.sin(roll)*radial-(0.,math.cos(roll),0.)
+    up = math.cos(roll)*radial+(0.,math.sin(roll),0.)
+    # The arrises of the web are independently spalled. The band between
+    # the two beads is left broad enough for the folded leaves to survive.
+    profile = np.array([(-.25,-.5),(.20,-.5),(.30,-.39),(.30,.39),(.23,.5),
+                        (-.26,.5),(-.34,.41),(-.34,-.40)])
+    profile[:,1] *= depth
+    wear = g.random((count,len(profile),1))**5
+    web = centre[:,None]+(profile[:,0,None]*front[:,None]+profile[:,1,None]*up[:,None])*(1.-.21*wear)
+    # Stagger the torn ends across the thickness of the web.
+    for i in (0,-1):
+        tangent = np.cross(up[i],front[i])
+        web[i] += tangent*g.uniform(-.14,.14,(len(profile),1))
+        jag(m,WHITE,web[i],tangent*(1 if i else -1),g,.19,.68)
+    for j in range(len(profile)):
+        a,b = j,(j+1)%len(profile)
+        face = web[:,[a,b]]
+        uv = np.stack(np.broadcast_arrays(t[:,None], [0.,math.dist(profile[a],profile[b])]),2)/4
+        m.grid(WHITE,face,uv,.98-.39*wear[:,[a,b],0],back=True)
+    for i in range(0,count-1,3):
+        m.hull(web[i:i+4].reshape(-1,3))
+
+    # Two narrow fillets on the face and a surviving raised outer rib.
+    # The lower moulding has lost its footing at one end.
+    for j,(offset,level,wide,proud) in enumerate(((.28,.37,.055,.071),
+                                                  (.28,-.38,.06,.05),(0.,.5,.17,.17))):
+        start = 1+int(g.integers(3))*(j==1)
+        stop = count-1
+        if j==2 and seed%3==0:
+            stop -= count//3
+        elif j==0 and seed%3==1:
+            start += count//3
+        span = slice(start,stop)
+        out,across = (front,up) if j!=2 else (up,-front)
+        path = centre+offset*front+level*depth*up
+        section = [(-1,-.73),(-1,.39),(-.75,.56),(-.58,.50),(-.42,.84),
+                   (0.,1.),(.42,.84),(.58,.50),(.75,.56),(1.,.39),(1.,-.73)]
+        ring = np.array([path+u*wide*across+v*proud*out for u,v in section]).transpose(1,0,2)[span]
+        ring += g.uniform(-.008,.008,ring.shape)
+        ring = np.concatenate([ring,ring[:,:1]],axis=1)
+        v = np.linspace(*bays.band("mould"),ring.shape[1])
+        uv = np.stack(np.broadcast_arrays(t[span,None]/4,v),2)
+        m.grid(TRIM,ring,uv,.97,smooth=False,back=True)
+        for i,k in ((0,start),(-1,stop-1)):
+            jag(m,WHITE,ring[i,:-1],np.cross(up[k],front[k])*(1 if i else -1),g,.049,.72)
+    # A fan of leaves at the junction with a hoop. On some fragments
+    # only the vine from one junction towards the next survives.
+    if seed%2==0:
+        i = count//2
+        base = centre[i]+front[i]*.26-.27*depth*up[i]
+        for j in (-2,-1,0,1,2):
+            k = i+j
+            tip = centre[k]+front[k]*.286+(.31-.142*abs(j))*depth*up[k]
+            bloom.folio(m,base,tip,front[i],depth*.083,.097,.049,n=6,shallow=True)
+    for i in range(2,count-3,2):
+        if seed%2==0 and abs(i+1-count//2)<3:
+            continue
+        out = front[i]
+        root = centre[i]+out*.268
+        for sign in (-1,1):
+            tip = centre[i+2]+front[i+2]*.285+sign*depth*.307*up[i+2]
+            bloom.folio(m,root,tip,out,depth*.088,.056,.011,n=5,shallow=True)
+    cover = bays.m_cover(m)
+    for i in (1,count//2-1,count-5):
+        _seam_moss(m,g,web[i:i+4,2:5],front[i]+up[i])
+        a,b = web[i,4],web[i+1,4]
+        roots.lock(cover,a,b,front[i]*.17-up[i]*g.uniform(.32,.68),
+                   'beard',bow=.04,N=front[i])
+        roots._rosette(cover,g,(a+b)*.5,g.uniform(.14,.31))
+    if seed%3!=2:
+        # A root crossing the stone where the crest has broken away.
+        i = count-4 if seed%3==0 else 3
+        path = np.array([centre[i]+x*front[i]+z*depth*up[i]+u*np.cross(up[i],front[i])
+                         for u,x,z in ((.04,-.32,.21),(.08,-.34,.44),(.16,-.22,.53),
+                                       (.11,.03,.54),(.04,.23,.52),(-.07,.32,.39),
+                                       (-.21,.36,.15),(-.44,.34,.0),(-.66,.26,-.04))])
+        cliff.tube(cover,path,np.linspace(.066,.021,len(path)),6,.79,cap=True)
+        bays.root(m,[path[5],path[6]+(.12,.0,.04),web[i+1,2]+front[i]*.056,
+                     web[i+1,1]],.035,.84)
+
+    def damp(p,n):
+        # Water gathers at the underside of the arch and rises in streaks.
+        x,y,z = p.T
+        line = z*math.cos(pitch)-x*math.sin(pitch)+(x*x+z*z)/(2*radius)
+        rise = .083*np.sin(9*x+seed)+.046*np.cos(17*y+x)
+        return 1.-np.clip((rise-line)*2.,0.,1.)[:,None]*(.65,.53,.74)
+    m.shade(damp)
+    return m
+
+
+def _slab(m,g,at,size,along,normal,carved):
+    """A piece of the web between two ribs. Its corners break at different
+    depths under the rounded lip. Keep the foot in the soil, even on a bank.
+    """
+    across = np.cross(normal,along)
+    span = size*along
+    width = size*g.uniform(.51,.89)*across
+    thick = size*g.uniform(.35,.59)
+    a,b,c,d = g.uniform(.04,.37,4)
+    outline = np.array([(-.5+a,-.5),(.5-b,-.5),(.5,-.5+b),(.5,.5-c),
+                        (.5-c,.5),(-.5+d,.5),(-.5,.5-d),(-.5,-.5+a)])
+    flat = outline[:,:1]*span+outline[:,1:]*width
+    foot = at+flat*g.uniform(.85,1.06,(8,1))-.65*thick*normal
+    edge = at+flat*g.uniform(.91,1.04,(8,1))+thick*normal*g.uniform(.25,.52,(8,1))
+    lip = at+flat*g.uniform(.77,.89,(8,1))+.59*thick*normal
+    tint = g.uniform(.79,1.04)
+    m.poly(WHITE,foot[::-1],col=tint*.43)
+    m.poly(WHITE,lip,col=tint)
+    for j in range(8):
+        k = (j+1)%8
+        m.quad(WHITE,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.28,.39,.85,.94]))
+        m.quad(WHITE,edge[j],edge[k],lip[k],lip[j],col=tint*g.uniform(.72,1.12))
+    if size>.84:
+        m.hull(np.vstack((foot,lip)))
+    if carved:
+        base = at-.29*span+.53*thick*normal
+        for x,y in ((.31,0.),(.14,-.29),(.14,.29)):
+            bloom.folio(m,base,at+x*span+y*width+.56*thick*normal,normal,
+                        size*.063,size*.073,.008,n=5,shallow=True)
+    if size>.52 and g.random()<.73:
+        i = g.integers(4)*2
+        _seam_moss(m,g,np.stack([foot,edge,lip])[:,[i,i+1]],normal+unit(flat[i]+flat[i+1]))
+        roots._rosette(bays.m_cover(m),g,(lip[i]+lip[i+1])/2,size*.29)
+
+
+def _clear(x,y,r):
+    # Winding path and the branch from its foot to the tunnel door.
+    if abs(x-L.trail(y)) < .95+1.24*r or y+r>-.53:
+        return False
+    side,out = L.passage(x,y)
+    if abs(side)<2.13+r and out> -2.24-r:
+        return False
+    if -16.-r<y<-13.+r and abs(x-(3.+2.135*(y+14.)))<2.4*(r+1.):
+        return False
+    # Three wet books with their own bearings, one beside each bend.
+    return all(math.hypot(x-L.trail(v)-s*1.36,y-v)>r+.54
+               for v,s in [(-13.,1),(-9.,-1),(-4.,1)])
+
+
+def _drift(grid,x0,y0,seed):
+    """Broad fragments grouped on the high side of each slide, splinters
+    spread further down. Centres and slopes come from the actual facets.
+    """
+    m,g = Mesh(),bays.rng(f"slide-stone-{seed}")
+    for j in range(6):
+        x,y = (x0,y0)+g.uniform(-1.33,1.33,2)
+        for i in range(8):
+            u,v = (x,y)+g.uniform((-.86,-1.31),(.86,.41))
+            size = g.uniform(.64,1.47) if i<2 else g.uniform(.11,.62)
+            h = L.height_at(grid,u,v)
+            if h < .05 or not _clear(u,v,.79*size):
+                continue
+            if i>=4:
+                bays.block(m,(u,v,h-size*.17),g,size*.71,col=g.uniform(.54,.91))
+                continue
+            delta = .34*size
+            grade = np.array([(L.height_at(grid,u+a,v+b)-L.height_at(grid,u-a,v-b))/(2*delta)
+                              for a,b in ((delta,0.),(0.,delta))])
+            lean = grade/max(1.,np.linalg.norm(grade)) + g.uniform(-.56,.56,2)
+            normal = unit([-lean[0],-lean[1],1.])
+            turn = g.uniform(0.,math.tau)
+            along = unit(np.cross([math.sin(turn),math.cos(turn),0.],normal))
+            _slab(m,g,(u,v,h+size*g.uniform(-.084,.087)),size,along,normal,i==0 and j%2==0)
+    return m
+
+
+def _bank(grid,index):
+    """The tunnel cut exposes the edges of the fallen courses. Step along
+    it in doorway coordinates and bed each stone in its own facet.
+    """
+    m,g = Mesh(),bays.rng(f"bank-stone-{index}")
+    cover = bays.m_cover(m)
+    east = np.array([math.cos(.55),-math.sin(.55),0.])
+    downhill = np.array([-math.sin(.55),-math.cos(.55),0.])
+    for i in range(34):
+        out = .38+index*1.46+g.uniform(-.21,1.53)
+        side = g.uniform(-2.78,-1.63)
+        x,y,_ = (7.1,-8.,0.)+out*downhill+side*east
+        height = L.height_at(grid,x,y)
+        # The two paths converge sharply near the toe.
+        free = min((x-L.trail(y)-.91)/1.23,-side-1.02,out+.09)
+        size = min(g.uniform(.48,1.14) if i<15 else g.uniform(.16,.61),free*1.39)
+        if size<.12 or height<.055:
+            continue
+        at = np.array([x,y,height])
+        normal = unit(east+g.uniform(-.32,.46)*downhill+[0.,0.,g.uniform(.16,.93)])
+        length = unit(np.cross(normal,(0.,0.,1.)))
+        angle = g.uniform(-.89,.89)
+        along = length*math.cos(angle)+np.cross(length,normal)*math.sin(angle)
+        _slab(m,g,at,size,along,normal,i%7==0)
+        if size>.41 and i%2:
+            joint = at+size*.16*normal
+            roots._canopy(cover,g,joint,size*.62)
+            roots._ivy(m,g,joint,east,size*.61,size*g.uniform(.57,1.16))
+            roots.lock(cover,joint-size*.18*length,joint+size*.18*length,
+                       size*(.29*east+[0.,0.,-.65]),'beard',bow=.07,N=east)
+    return m
+
+
+def _abutment(grid,y,sign):
+    """Rubble bank against the exposed square shelf end. Keep the stone
+    bearing clear for a loose book and the near side free for its reader.
+    """
+    m,g = Mesh(),bays.rng(f"abutment-{y}")
+    cover = bays.m_cover(m)
+    x = L.trail(y)+1.36*sign
+    h = L.height_at(grid,x,y)
+    front = np.array([0.,-1.,0.])
+    outer = np.array([float(sign),0.,0.])
+    for side,across,w,d in ((front,outer,.36,.29),(outer,front,.29,.36)):
+        base = (x,y,h-.15)+d*side
+        roots._wash(cover,g,base,across,-side,w*2,.45)
+        for a in (-.81,-.23,.64):
+            at = base+across*a*w+side*.012+[0.,0.,g.uniform(.19,.31)]
+            roots._ivy(m,g,at,side,.19,.32)
+        if y!=-13.:
+            roots._canopy(cover,g,base+across*w*.71+side*.085+[0.,0.,.10],.29)
+    if y==-13.:
+        # The lowest plinth is right on the fork. Chock its overhang with
+        # upright splinters and keep the trailing plants on the uphill end.
+        for i,(dx,dy,size) in enumerate(((-.16,-.34,.48),(.07,-.34,.38),
+                                        (.37,.09,.49),(.41,.28,.39),(.23,.54,.56))):
+            u,v = x+dx,y+dy
+            at = np.array((u,v,L.height_at(grid,u,v)))
+            normal = unit([g.uniform(-.35,.35),-1.,.37] if i<2 else [1.,-.31,.48])
+            along = unit(np.cross(normal,[1.,.45,.0]))
+            _slab(m,g,at,size,along,normal,False)
+            roots._rosette(cover,g,at+size*.15*normal,size*.46)
+        for i in range(15):
+            u,v = x+g.uniform(-.29,.15),y+g.uniform(-.49,-.31)
+            z = L.height_at(grid,u,v)
+            bays.block(m,(u,v,z-.025),g,g.uniform(.075,.21),col=g.uniform(.52,.85))
+        return m
+    # Slabs stacked under the projecting downhill corner.
+    for i in range(38):
+        a = g.uniform(-.09,1.64)
+        t = g.uniform(.52,1.55)
+        u,v,_ = (x,y,0.)+t*(math.cos(a)*outer+math.sin(a)*front)
+        size = min(g.uniform(.26,.78) if i<12 else g.uniform(.11,.47),
+                   (abs(u-L.trail(v))-.94), (t-.42)*1.65)
+        if size<.09:
+            continue
+        z = L.height_at(grid,u,v)
+        at = np.array([u,v,z])
+        if i>=12:
+            bays.block(m,at-[0.,0.,size*.14],g,size*.78,col=g.uniform(.68,.9))
+            continue
+        normal = unit([g.uniform(-.6,.6),g.uniform(-.9,.14),1.])
+        along = unit(np.cross(normal,front))
+        _slab(m,g,at,size,along,normal,False)
+        roots._rosette(cover,g,at+normal*size*.19,size*.53)
+    return m
+
+
+def _verge(grid):
+    """Loose chips and young ferns just above the west edge of the tread."""
+    m,g = Mesh(),bays.rng("verge-chips")
+    cover = bays.m_cover(m)
+    for y in (-14.7,-13.1,-12.3,-10.7,-9.75,-8.28,-6.34,-4.45,-2.66):
+        for i in range(8):
+            v = y+g.uniform(-.64,.64)
+            size = g.uniform(.39,.71) if i<2 else g.uniform(.08,.32)
+            u = L.trail(v)-g.uniform(1.04,1.71)-size
+            if not _clear(u,v,.73*size):
+                continue
+            h = L.height_at(grid,u,v)
+            at = np.array([u,v,h])
+            if i<2:
+                normal = unit([g.uniform(-.21,.24),g.uniform(-.76,-.1),1.])
+                _slab(m,g,at,size,unit(np.cross(normal,(0.,1.,0.))),normal,False)
+                roots._canopy(cover,g,at+size*.19*normal,size*.65)
+            else:
+                bays.block(m,at-[0.,0.,size*.14],g,size*.84,col=g.uniform(.59,.91))
+    return m
+
+
+def scatter(P,grid,ground=.95):
+    """Gandranen's fallen shell, measured from the island datum."""
+    for i,(x,y,length,turn,pitch,roll,depth,lift) in enumerate((
+            (-5.98,-3.14,4.64,.21,.40,.26,.89,.44),
+            (-7.44,-7.63,4.84,.78,.54,.16,.98,.51),
+            (-3.43,-9.78,4.72,-.22,-.18,.63,.84,.22),
+            (-4.11,-13.69,3.63,.64,.39,.33,.69,.32),
+            (3.48,-2.54,4.55,-.61,-.36,.27,.93,.44),
+            (2.53,-5.86,3.11,-.29,-.43,.68,.79,.32),
+            (9.86,-10.49,3.6,1.17,.41,.51,.93,.35))):
+        P.put(f"AyTornRib{i}",lambda i=i,length=length,depth=depth,pitch=pitch,roll=roll:
+              rib(length,depth,pitch,roll,seed=i),x,y,ground+L.height_at(grid,x,y)+lift,turn)
+    banks = [(-6.,-2.),(-4.,-4.9),(-8.,-5.4),(-6.,-8.),(-2.8,-7.8),
+             (-8.4,-10.9),(-4.,-11.4),(-1.5,-11.7),(-6.8,-13.4),(-3.6,-13.9),
+             (2.1,-2.5),(5.7,-2.9),(2.65,-5.9),(2.8,-7.4),(10.4,-10.4),(9.5,-13.4)]
+    for i,(x,y) in enumerate(banks):
+        P.put(f"AyShellBed{i}",lambda x=x,y=y,i=i:_drift(grid,x,y,i),0.,0.,ground)
+    for i in range(4):
+        P.put(f"AyCutBed{i}",lambda i=i:_bank(grid,i),0.,0.,ground)
+    for i,(y,s) in enumerate([(-13.,1),(-9.,-1),(-4.,1)]):
+        P.put(f"AyLostFoot{i}",lambda y=y,s=s:_abutment(grid,y,s),0.,0.,ground)
+    P.put("AySlideVerge",lambda:_verge(grid),0.,0.,ground)

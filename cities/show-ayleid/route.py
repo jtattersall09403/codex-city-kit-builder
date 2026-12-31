@@ -275,7 +275,7 @@ def library(w, outside):
             return x, y, max(float(ground.ground(x+x0, y+y0)), G+heap(x, y))
 
         track = [surface(trail(y), y) for y in np.arange(-16., .1, .5)]
-        w.path("trodden books", track)
+        w.path("trodden path", track)
         w.path("tunnel door", [track[0], surface(3, -14), surface(5.45, -10.7), surface(6.58, -8.85)])
         shelf = [surface(5.86*math.cos(a), 5.86*math.sin(a)) for a in np.linspace(.35, 2.8, 25)]
         w.path("reading table", [track[-1], surface(-1.25, 1.3), surface(-1.25, 4.9), shelf[12]])
@@ -378,14 +378,16 @@ def arches(w, outside):
     w.path("sleeping loft", [(6.44, -1.84, 5.55), (3.65, -1.84, 5.55), (3.65, 0, 5.55), (-6.3, 0, 5.55)])
 
 
-def fit(place):
+def fit(place, rows=None):
     """Check the furniture tops against the made mesh and the held dimensions.
 
     A good individual fit still leaves arrangement and pose to the intake.
     """
     import record
     folder = ground.KIT.parent/"core"/"furnish"
-    measures = {}
+    # Same fallback as Explorer props.measure for titles without their own bounds.
+    measures = {json.loads(line)["id"]: (.26, .32, .06)
+                for line in (folder/"books.jsonl").read_text().splitlines()}
     for line in (folder/"measures.jsonl").read_text().splitlines():
         item = json.loads(line)
         if item["kind"] in ("weapon", "armour", "book", "loose", "ingredient", "food or potion"):
@@ -408,8 +410,21 @@ def fit(place):
             if np.any(abs(local)>[w/2,d/2]) or abs(z+vertices[:,2].min()-host["at"][2]-height)>.001:
                 raise ValueError(f"{key} misses its bearing on {host['id']}")
     tops, bad = {}, []
-    for shelf in getattr(place, "shelf_tops", []):
-        tops[shelf["id"]] = (np.array(shelf["extent"][:2]),None)
+    if getattr(place, "shelf_tops", []):
+        # For built-in boards, test the complete turned surface against the placed
+        # triangles. The side aisles turn twice before the shelf reaches the room.
+        scene = walked._scene(np.concatenate([r["drawn"] for r in (rows or surfaces(place))]))
+        for shelf in place.shelf_tops:
+            width,depth,height=shelf["extent"]
+            x,y,z,a=shelf["position"]
+            c,s=math.cos(a),math.sin(a)
+            points=np.array([(x+u*c-v*s,y+u*s+v*c,z+height+.1)
+                             for u in np.linspace(.005-width/2,width/2-.005,23)
+                             for v in np.linspace(.005-depth/2,depth/2-.005,7)])
+            drop,_=walked._drop(scene,points,.18)
+            if not np.all(np.abs(drop-.1)<.025):
+                bad.append(f"{shelf['id']}: check bearing on the shelf or stock above it")
+            tops[shelf["id"]]=(np.array([width,depth]),None)
     for t in place.things:
         if t["role"] == "container" and not 0 <= t["lock"] <= 5:
             bad.append(f"{t['id']}: lock is outside 0 to 5")
@@ -452,7 +467,7 @@ def main(scene):
         place = module.outside() if outside else module.inside()
         rows = surfaces(place, scene if outside else None)
         print(place.name)
-        count += fit(place)
+        count += fit(place,rows)
         for kind in ("drawn", "solid"):
             walk = Walk(rows, kind, place.water)
             for d in place.doors:

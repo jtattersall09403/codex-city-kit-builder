@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -776,3 +776,28 @@ def test_bath_salt_uses_true_scale_on_risers(kit):
         u, v = uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0]
         area = np.abs(u[:, 0]*v[:, 1]-u[:, 1]*v[:, 0])
         assert (area >= .30*a).all()
+
+
+def test_reading_slope_is_soil_and_stone(kit):
+    import library_ay as library
+    bank,_=library.slope(lambda x,y: max(0., min(5., (y+14.)*.4)))
+    assert set(bank.parts)=={library.SILT,library.PAVE}
+    assert bank.hulls and bank.boxes
+
+
+def test_gallery_seats_its_upper_shelves_and_leaves_a_clear_course(kit):
+    import library_ay as library
+    deck=library.gallery()
+    assert len(deck.hulls)==6
+    for hull in deck.hulls:
+        assert abs(hull[:,2].max()-3.15)<.001
+        assert abs(hull[:,2].min()-2.78)<.001
+    for seed in (0,1,3,4):
+        books=library.codices(3.28,2.78,5,seed,(2,))
+        p=np.concatenate([q[0].reshape(-1,3) for q in books.merged().values()])
+        h=.16+2*(2.78-.36)/5
+        assert not np.any((p[:,2]>h-.001)&(p[:,2]<h+.43))
+        assert max(abs(p[:,0]))<=1.51
+        assert books.count<6000
+    for part in (library.canopy(),deck,library.vault_rib(),library.bracket(),library.shadow(1)):
+        assert 0<part.count<6000

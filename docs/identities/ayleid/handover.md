@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**17:16 UTC.** Vanua Nen passed on both sides. Use the refresh script for the latest verified pair. Paint both new sheets before rebuilding an older checkout with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa`.
+**17:25 UTC.** The verified review pair is source `7fe9652a3db020525df2b009966085aab9613a18` and export `9183f7702fa0c829f93d9d2396fc3483912a140b`. All 998 hashes matched. New Gandranen source work is being tested. Use the refresh script for the last complete set. Paint both new sheets before rebuilding an older checkout with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa`.
 
 The last published joint build produced 872 models, 68 distant versions and 58 texture maps from 28 sheets. The worst view used 409,791 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,831 built triangles and 5,042 for furnishings. All 777 exterior and 2,960 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -26,8 +26,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
-| BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
+| library | — | — | Unread. Fallen stone and earth on the bank, three wet volumes, two galleries with twelve loose books under the dome. Check the east cut and balcony edge. |
+| BookTunnels | — | — | Unread. Three descending stone-vaulted levels of books, scrolls and tablets. Check bearing, exposure and furniture on the joint build. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |

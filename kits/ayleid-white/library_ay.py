@@ -1,6 +1,6 @@
 """Architecture for a library torn by the mass of its own books.
 
-The pressed mass and the bindings protruding from it are fixed scenery.
+Ruin masonry, earth and waterlogged shelf stock are fixed scenery.
 A reader's loose books belong to the place record. Metres, +Z up.
 """
 import math
@@ -51,8 +51,7 @@ def passage(x,y):
 
 def _tread(m, q, tone, g):
     """Cut the path through the actual slope triangles, leaving their grade intact."""
-    # Fallen rows follow local slides, not a single bookshelf extending
-    # across the hill. Keep the denser impression dark under exposed leather.
+    # Rooted soil darkens on the sheltered faces of the rubble.
     angle = g.uniform(-1.38,1.38)
     c,s = math.cos(angle),math.sin(angle)
     orient = np.array([[c,s],[-s,c]])*g.uniform(.51,.85)
@@ -66,7 +65,7 @@ def _tread(m, q, tone, g):
         return (points-q[0]) @ np.column_stack((u,v)) @ orient+origin
 
     # Expose the soil core at the scarp. Each triangle has a separate
-    # tangent plane here, and the books on it are individual bindings.
+    # tangent plane here, so earth on the steeper face keeps its scale.
     if np.ptp(q[:,2]) > .50:
         for ids in ([0,1,2],[0,2,3]):
             p = q[ids]
@@ -79,7 +78,7 @@ def _tread(m, q, tone, g):
 
     signed = np.array([x-trail(y)+.116*math.sin(4.9*y)+.048*math.cos(8.*x-y) for x,y,_ in q])
     if signed.min()>.673 or signed.max()<-.673 or q[:,1].min()>=0.:
-        m.quad(BOOK,*q,project(q),tone)
+        m.quad(SILT,*q,project(q),tone*np.array([.69,.84,.52]))
         return
 
     def clip(poly, side, offset):
@@ -98,16 +97,16 @@ def _tread(m, q, tone, g):
         left = clip(points,1.,-.673)
         right = clip(points,-1.,-.673)
         path = clip(clip(points,1.,.673),-1.,.673)
-        for part,mat in ((path,SILT),(left,BOOK),(right,BOOK)):
+        for part,worn in ((path,True),(left,False),(right,False)):
             if len(part)<3:
                 continue
             p = np.asarray(part)[:,:3]
             for j in range(2,len(p)):
                 tri = p[[0,j-1,j]]
-                if mat==SILT:
+                if worn:
                     m.tris(SILT,tri,tri[:,:2]/4,(.77,.55,.37))
                 else:
-                    m.tris(BOOK,tri,project(tri),tone)
+                    m.tris(SILT,tri,project(tri),tone*np.array([.69,.84,.52]))
 
 
 def slope(high, step=.625):
@@ -411,7 +410,7 @@ def throat():
     slab(m,TRIM,-1.79,-.8,1.79,.1,4.44,4.73,.082,row=bays.band("script"),under=True)
     slab(m,PAVE,-1.34,-.67,1.34,1.38,-.28,.018,.036)
     m.solid((0.,.355,-.13),(2.68,2.05,.296))
-    # Deep haunches keep the stone gateway tied back into the pressed books.
+    # Deep haunches keep the stone gateway tied back into the fallen dome.
     for sign in (-1,1):
         x,y = sorted((sign*1.45,sign*1.96))
         slab(m,WHITE,x,-2.15,y,.095,-.42,4.54,.055,.84)
@@ -517,4 +516,207 @@ def shelf_end():
     m = Mesh()
     slab(m,TRIM,-.36,-.29,.36,.29,0.,.56,.023,row=bays.band("script"))
     m.solid((0,0,.28),(.72,.58,.56))
+    return m
+
+
+def gallery(span=.60):
+    """An annular stone gallery. The bookcases sit on the back of the slab."""
+    import bloom_ay as bloom
+    m=Mesh()
+    a=np.linspace(-span/2,span/2,25)
+    normal=np.stack([np.sin(a),np.cos(a),a*0],1)
+    def arc(r,z):
+        return normal*r+[0,0,z]
+    # The front cornice rolls out over an undercut channel.
+    r,z=np.array([(7.37,2.78),(4.28,2.78),(4.26,2.82),(4.16,2.85),
+                       (4.14,2.91),(4.21,2.94),(4.23,2.97),(4.19,3.05),
+                       (4.16,3.06),(4.13,3.11),(4.17,3.15),(7.37,3.15),(7.37,2.78)]).T
+    tone=[.52,.68,.79,.94,.81,.49,.68,.86,.5,.98,.79,.73,.58]
+    runs=np.r_[0.,np.cumsum(np.hypot(np.diff(r),np.diff(z)))]
+    P=np.stack([arc(rad,h) for rad,h in zip(r,z)])
+    m.grid(WHITE,P,np.stack(np.meshgrid(4.2*a/4,runs/4),2),np.broadcast_to(np.array(tone)[:,None],P.shape[:2]),smooth=False)
+    for i in range(0,24,4):
+        m.hull(P[[0,1,10,11]][:,[i,i+4]].reshape(-1,3))
+    for j in (0,-1):
+        m.poly(WHITE,P[:-1,j][::1 if j==0 else -1],col=.72)
+    for rad,h,w in ((4.25,3.215,.074),(4.25,3.92,.077),(4.24,3.82,.032)):
+        bloom.bead(m,arc(rad,h),w,WHITE,(0,0,1),n=8)
+    # The pierced stone parapet has five repeating buds and a raised bronze vein.
+    for theta in np.linspace(-span*.4,span*.4,5):
+        d=np.array([math.sin(theta),math.cos(theta),0.])
+        v=np.array([d[1],-d[0],0.])
+        for side in (-1,1):
+            t=np.linspace(0.,1.,12)
+            q=4.25*d+side*(.246*np.sin(math.pi*t)**1.6)[:,None]*v
+            q[:,2]=3.2+.71*t
+            bloom.bead(m,q,.037,WHITE,-d,n=6)
+            bloom.bead(m,q-.036*d,.011,BRONZE.mat,-d,n=4)
+        bloom.folio(m,4.25*d+[0,0,3.24],4.25*d+[0,0,3.74],-d,.089,.054,.04)
+    return m
+
+
+def bracket():
+    """Paired ribs carry the balcony edge back to the piers beside each press."""
+    import bloom_ay as bloom
+    m=Mesh()
+    for s in (-1,1):
+        t=np.linspace(0.,1.,17)
+        p=np.stack([s*(1.93-.71*t),.02+2.38*t**1.47,1.58+1.27*(2*t-t*t)],1)
+        for off,r in ((-.114,.07),(.0,.123),(.114,.07)):
+            bloom.bead(m,p+[off,0,0],r,WHITE,(0,0,1),n=8)
+        bays.spun(m,(s*1.93,.02,0.),bays.shaft(2.78,.16),12)
+        m.solid((s*1.93,.02,1.39),(.30,.30,2.78))
+        for j in range(5):
+            v=np.array([math.cos(j*math.pi/4),math.sin(j*math.pi/4),0.])
+            base=np.array([s*1.93,.02,1.84])+.14*v
+            bloom.folio(m,base,base+[0,0,.84]+.15*v,v,.089,.054,.084)
+    return m
+
+
+def codices(w,h,n,seed,clear=(),rows=None):
+    """Broken runs of volumes, with page edges showing where a book has turned."""
+    from aisles_ay import volume
+    m=Mesh()
+    g=bays.rng(f"burnished leather {seed}")
+    pitch=(h-.36)/n
+    for j in range(n):
+        if j in clear or (rows is not None and j not in rows):
+            continue
+        z=.16+pitch*j
+        x=.17-w/2
+        while x<w/2-.34:
+            thick=g.uniform(.057,.118)
+            tilt=g.uniform(-.10,.10)
+            if g.random()<.104:
+                x+=g.uniform(.05,.24)
+                tilt=-g.uniform(.17,.48)
+            if x+thick>w/2-.18:
+                break
+            volume(m,g,(x+thick/2,g.uniform(.266,.335),z),thick,g.uniform(.204,.274),
+                   g.uniform(.247,pitch-.071),lean=tilt,yaw=g.uniform(-.064,.064),pages=g.random()<.073)
+            x+=thick+.008
+    return m
+
+
+def drift(seed=0):
+    """Collapsed piles under the shelves, turning from upright to lying open-side out."""
+    from aisles_ay import volume
+    m=Mesh()
+    g=bays.rng(f"drift {seed}")
+    for x in np.arange(-1.23,1.25,.34):
+        if abs(x)<.3:
+            continue
+        y=g.uniform(.7,.764)
+        z=0.
+        for j in range(g.integers(2,8)):
+            thick=g.uniform(.044,.084)
+            volume(m,g,(x-.1425,y,z),thick,.216,.285,lean=math.pi/2,yaw=g.uniform(-.45,.45),pages=j%3==0)
+            z+=thick
+    return m
+
+
+def canopy():
+    """Spring a pointed traceried arch from the two stiles and into the curved shell."""
+    import bloom_ay as bloom
+    m=Mesh()
+    for hand in (-1,1):
+        x=hand*1.51
+        bays.spun(m,(x,.45,0),bays.shaft(2.39,.11),12)
+        t=np.linspace(0.,1.,15)
+        for j,(w,r) in enumerate(((1.55,.122),(1.405,.059),(1.3,.038))):
+            p=np.stack([hand*w*np.cos(t*math.pi/2),.43+.85*t*t+.083*j,2.35+(1.86-.18*j)*t**.78],1)
+            bloom.bead(m,p,r,WHITE,(0,1,0),n=7)
+            bloom.bead(m,p+[0,r,0],.019,BRONZE.mat,(0,1,0),n=4)
+        # The raised fan is bedded in the stone sill, including the two outer bays
+        # where the broken shell opens directly to the sky.
+        slab(m,TRIM,min(.0,hand*1.45),.36,max(.0,hand*1.45),.698,2.34,2.51,.023,
+             row=bays.band("script"),under=True)
+        for j in range(4):
+            foot=np.array([.016*hand,.61,2.49])
+            tip=np.array([hand*(.11+j*.255),1.05-.13*j,3.81-.201*j])
+            bloom.folio(m,foot,tip,(0,1,0),.121,.125,.05,WHITE,n=7)
+            bloom.bead(m,foot+(tip-foot)*t[:,None]+(.21*np.sin(math.pi*t)+.034*t)[:,None]*[0,1,0],.018,WHITE,n=4)
+        for j in range(4):
+            d=np.array([math.cos(math.pi*j/3),math.sin(math.pi*j/3),0.])
+            base=np.array([x,.45,1.71])+.124*d
+            bloom.folio(m,base,base+.14*d+[0,0,.63],d,.074,.083,.08)
+    return m
+
+
+def shadow(seed):
+    """Rooted mats on the upper sills and loose tails under the parapet."""
+    import roots_ay as roots
+    g=bays.rng(f"fern lintel {seed}")
+    m=Mesh()
+    for j in range(5):
+        x=g.uniform(-1.38,1.38)
+        at=np.array([x,.494,5.64])
+        roots._rosette(bays.m_cover(m),g,at,g.uniform(.31,.77))
+        for k in range(3):
+            roots._ivy(m,g,at+[.117*(k-1),.08,-.055],np.array([0.,1.,0.]),
+                       g.uniform(.18,.47),g.uniform(.34,1.56))
+    for j in range(9):
+        x=g.uniform(-1.17,1.17)
+        y=5.86-math.sqrt(4.19**2-x*x)
+        at=np.array([x,y,3.1])
+        roots._ivy(m,g,at,np.array([-x,5.86-y,0.])/4.19,g.uniform(.18,.37),g.uniform(.51,1.5))
+    return m
+
+
+def vault_rib():
+    """Forking inner ribs run onto the coffers behind the second gallery."""
+    import bloom_ay as bloom
+    m=Mesh()
+    t=np.linspace(0.,1.,27)
+    for side in (-1,1):
+        a=(.268-.152*t)*side
+        arc=.19+1.34*t
+        normal=np.stack([np.cos(a),np.sin(a),t*0],1)
+        rib=normal*(7.99*np.cos(arc))[:,None]+(6.65+7.06*np.sin(arc))[:,None]*[0,0,1]
+        bloom.bead(m,rib,.114,WHITE,(0,1,0),n=9)
+        bloom.bead(m,rib-.092*normal-[0,0,.066],.043,WHITE,(0,1,0),n=7)
+        for j in range(10,24,3):
+            p=rib[j]
+            v=np.array([-math.sin(a[j]),math.cos(a[j]),0.])
+            for sign in (-1,1):
+                tip=rib[j+2]+sign*.24*v
+                bloom.folio(m,p,tip,-normal[j]-[0,0,1],.091,.13,.04)
+    return m
+
+
+def door_crown():
+    """Three stone returns on the broken shoulder enclose a bronze palmette."""
+    import bloom_ay as bloom
+    from stock import FLOOD
+    m=Mesh()
+    for hand in (-1,1):
+        t=np.linspace(0.,1.,16)
+        for j in range(3):
+            x=(1.32-.089*j)*hand*(1-t**2.75)**.68
+            p=np.stack([x,.173+.055*j+.093*np.sin(math.pi*t),.32+(3.95-.231*j)*t],1)
+            bloom.bead(m,p,.097 if not j else .05,FLOOD,(0,1,0),n=5)
+            bloom.bead(m,p+[0,.081 if not j else .045,0],.02,BRONZE.mat,n=4)
+        for j in range(5):
+            base=np.array([hand*(.06+.079*j),.252,3.29-.073*j])
+            tip=np.array([hand*(.078+.18*j),.263,4.1-.117*j])
+            bloom.folio(m,base,tip,(0,1,0),.101,.095,.028,WHITE,.87,8)
+        for a in np.linspace(-1.16,1.16,5):
+            d=np.array([math.sin(a),math.cos(a),0.])
+            p=np.array([hand*1.45,.1,.44])+d*(.185+.061*t)[:,None]+(3.27*t)[:,None]*[0,0,1]
+            bloom.bead(m,p,.033,FLOOD,d,n=4)
+            base=p[-1]
+            bloom.folio(m,base,base+d*.16+[0,0,.67],d,.066,.089,.065,n=5)
+    return m
+
+
+def verge(grid,seed=21):
+    """A margin of small pebbles detaching from the worn earth."""
+    g=bays.rng(f"pebbles {seed}")
+    m=Mesh()
+    for j in range(94):
+        y=g.uniform(-15.23,-.64)
+        x=trail(y)+(-1)**j*(.46+g.exponential(.21))
+        z=height_at(grid,x,y)
+        r=g.uniform(.018,.078)
+        bays.block(m,(x,y,z-.34*r),g,r,WHITE if j%3==0 else SILT,g.uniform(.63,.85))
     return m

@@ -471,3 +471,11 @@ Verified the 996 files of 1ddfe41f9 at 3c40c69a0. Gave the submerged work a one-
 ### 17:16 UTC · Vanua Nen passed
 
 Looked at twenty views and the six paired sheets. The tenth independent reading gave 95 overall, 95.55 across eleven scored squares. The oil jars repeat a leaf and some roots show bare ends. The fine crust at the pier foot now reads at 99. A separate trial toned down the pale bands behind the immersed steps but also changed the warm light. Keep the version the reader saw. All 18,309 probes and the seven door pairs passed, along with checks of surfaces, furnishings, pickups, water and shared work. Six spaces now pass. Take Gandranen next under the changed orders.
+
+### 17:25 UTC · Gandranen, the two galleries
+
+The Vanua export came back with 998 matching hashes at 9183f7702 from 7fe9652a3. Sent the pin and refresh command to the lead. Pulled again, reread the fourteen lead messages and the changed place record, checked orders and ran uptake. Keep the two studies for their workmanship. Disregard the hill and vault of books as ordered.
+
+The path climbs an earth bank built on the old collision grid. Fallen masonry follows those triangles and the surviving lower shelves follow the curve of the path around the reading desk. The balcony has five joined segments at 0.60 radians. On the first test the stems stopped short of the balcony, so I carried the stone further into its soffit. The side approach lacked stone and plants at the door. Added the broken rib ends, pebbles and a second carved hood with hanging roots.
+
+Three loose wet books outside, twelve volumes in the reading area and twenty titles in the stacks, with a second copy of the history in the tomb. The catalogue calls 01ACB9 Brief History of the Empire, v1. Put Twin Secrets on the teaching shelf and keep the history on the table. For books without measured bounds use the Explorer fallback of 260 × 320 × 60 mm after looking for measured or held dimensions. The title IDs stay intact. Added tests for the shelf course and deck, and sample 161 places across each built-in top to catch a wrong turn or a book already occupying it. The three levels below keep their stone vaults and descending route. Waterbreathing stands alone. Joint build and readings still due.

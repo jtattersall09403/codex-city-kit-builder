@@ -178,7 +178,7 @@ def reading(prefix="", zone="reading floor", light=(.80,.93,1.)):
     P.thing(prefix+"dry-board", "AyTomePress", lambda: W.bookcase(seed=9, clear=(2,)),
             0., 7., z, math.pi, role="store", top=(1.46, .4, 1.096), size=(1.9, .57, 2.7),
             why="the three volumes the damp cannot reach", tried="the held stone press lacks the carved crown")
-    P.goods(prefix+"dry-board", ["Skyrim.esm:109112", BOOK, "Skyrim.esm:0FF7D1"], "Transmute, an enchanting primer and Clairvoyance", "papers", "some")
+    P.goods(prefix+"dry-board", ["Skyrim.esm:109112", "Skyrim.esm:02F839", "Skyrim.esm:0FF7D1"], "Transmute Mineral Ore, Twin Secrets and Clairvoyance", "papers", "some")
     for word, x, y, turn, why in (
         ("table", .65, 3.45, .18, "a dry surface in reach of the last crystal"),
         ("seat", .84, 2.35, math.pi+.18, "a reader can look down the hill for the boat"),

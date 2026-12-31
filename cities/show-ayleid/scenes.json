@@ -590,7 +590,7 @@
         "barsaebic"
       ],
       "review": true,
-      "line": "Books spill into the marsh above a passage to the Fenlord’s tomb.",
+      "line": "Climb over the fallen dome to the reading floor. The stacks below lead to the Fenlord’s tomb.",
       "centre": [
         0.0,
         220.0
@@ -609,7 +609,7 @@
       "water": 0.0,
       "views": [
         {
-          "name": "the hillside of books",
+          "name": "the broken dome",
           "eye": [
             2.05,
             201.25,
@@ -667,16 +667,16 @@
         {
           "name": "through the books",
           "eye": [
-            -0.34,
-            -12.84,
-            3.88
+            0.11,
+            -25.61,
+            6.6
           ],
           "look": [
-            0.21,
-            -3.85,
-            1.34
+            -0.16,
+            -18.4,
+            5.99
           ],
-          "lens": 17,
+          "lens": 14,
           "room": "BookTunnels"
         },
         {

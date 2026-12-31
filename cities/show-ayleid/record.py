@@ -14,9 +14,9 @@ sys.path.append(str(ground.HERE.parents[1]/"kits"/"core"))
 from furnish import check  # noqa: E402
 
 ROOMS = dict(theatre="KeystoneHall", sculptor="SculptorsCourt", bath="BathHalls", library="BookTunnels", gemin="VaultsOfGemin", arches="ArchHouse")
-SPACES = dict(gemin=("WardenBank", "warden", "ring", "The ruin-warden visits the bank at the foot of the cleft."), bath=("WestSpring","spring","ring","The flower altar and its offerings on the west rim."), sculptor=("ShaftFoot", "foot", "ring", "Rain jars and a bench for the carriers of silver."), theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "ring", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "works", "the family cooks, eats and dries its washing here"))
+SPACES = dict(gemin=("WardenBank", "warden", "ring", "The ruin-warden visits the bank at the foot of the cleft."), bath=("WestSpring","spring","ring","The flower altar and its offerings on the west rim."), sculptor=("ShaftFoot", "foot", "ring", "Rain jars and a bench for the carriers of silver."), theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "ring", "scholars read here, under the half dome"), arches=("ArchYard", "yard", "works", "the family cooks, eats and dries its washing here"))
 KIND = dict(theatre="temple", sculptor="works", bath="temple", library="temple", gemin="temple", arches="home")
-GIVES = dict(theatre="a power from the last keystone; the lord's chest; the Enchanter's table", sculptor="the Sculptor's Knife; silver rods; the lord's chest", bath="the Bather's Ring on its hook; the bath-mistress's chest", library="three teaching volumes on dry-board for Alteration, Enchanting and Illusion, an Adept Alteration tome at the tunnel wall, the brothers' packs and the Fenlord's chest",
+GIVES = dict(theatre="a power from the last keystone; the lord's chest; the Enchanter's table", sculptor="the Sculptor's Knife; silver rods; the lord's chest", bath="the Bather's Ring on its hook; the bath-mistress's chest", library="three teaching volumes on dry-board for Alteration, Enchanting and Illusion, an Adept Alteration tome on the reading stand, the brothers' packs and the Fenlord's chest",
              gemin="the Orma Shoes, the scholars’ tablets and the Conclave’s chest", arches="two beds to let, elven things for sale, beer")
 
 
@@ -209,7 +209,7 @@ def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     if any(t["key"] == "AyBowlStand" for t in P.things):
         body["fixed"] = dict(ARGAyBowlStand="The basin, stem and foot form one piece of carved stone.")
     if name == "BookTunnels":
-        body.setdefault("fixed", {})["ARGAyBookDoor"] = "Salvaged shelf boards hang from hinges in the arch at the mouth of the slide."
+        body.setdefault("fixed", {})["ARGAyBookDoor"] = "Salvaged shelf boards hang from hinges in the arch at the foot of the fallen dome."
     if scene == "bath" and name == "BathHalls":
         body.setdefault("fixed", {})["ARGAyWelkyndCup"] = "The fluted stone foot is mortared to the warm ledge beneath the ring hook."
     write(d/"furnish.json", body)
