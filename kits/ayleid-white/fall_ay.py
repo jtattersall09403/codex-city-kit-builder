@@ -8,7 +8,7 @@ import bloom_ay as bloom
 import library_ay as L
 import roots_ay as roots
 from lite.mesh import Mesh
-from stock import TRIM, WHITE, jag, unit
+from stock import TRIM, WHITE, FLOOD, RAIN, jag, unit
 from well_ay import _seam_moss
 
 
@@ -41,7 +41,9 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         a,b = j,(j+1)%len(profile)
         face = web[:,[a,b]]
         uv = np.stack(np.broadcast_arrays(t[:,None], [0.,math.dist(profile[a],profile[b])]),2)/4
-        m.grid(WHITE,face,uv,.98-.39*wear[:,[a,b],0],back=True)
+        # Water enters from the two broken ends and from the lowest arris.
+        age=np.minimum(1.,np.abs(2*t/length)**4)
+        m.grid(FLOOD,face,uv,.91-.43*wear[:,[a,b],0]-.46*age[:,None],back=True)
     for i in range(0,count-1,3):
         m.hull(web[i:i+4].reshape(-1,3))
 
@@ -62,6 +64,10 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                    (0.,1.),(.42,.84),(.58,.50),(.75,.56),(1.,.39),(1.,-.73)]
         ring = np.array([path+u*wide*across+v*proud*out for u,v in section]).transpose(1,0,2)[span]
         ring += g.uniform(-.008,.008,ring.shape)
+        # Collapse part of the lip towards the core at one or two seams.
+        for k in (len(ring)//3, len(ring)*3//4):
+            bite=(.33+.21*math.sin(k+seed))*proud
+            ring[k,2:9] -= bite*out[start+k]
         ring = np.concatenate([ring,ring[:,:1]],axis=1)
         v = np.linspace(*bays.band("mould"),ring.shape[1])
         uv = np.stack(np.broadcast_arrays(t[span,None]/4,v),2)
@@ -156,15 +162,32 @@ def _slab(m,g,at,size,along,normal,carved):
     crack=(.5+.5*np.sin(13.13*lip[:,0]+8.32*lip[:,1]))**4
     lip-=normal*(.149*thick*crack)[:,None]
     tint = g.uniform(.56,.87)
-    m.poly(WHITE,foot[::-1],col=tint*.43)
+    m.poly(FLOOD,foot[::-1],col=tint*.38)
     crown=lip.mean(0)+.026*normal
+    # A broken stone keeps its old surface on a single plane. Project the
+    # pieces of that plane together so mineral runs cross the fractures.
+    axes=np.column_stack([along,across])
+    rind=FLOOD if size>.35 and abs(normal[2])>.35 else RAIN
+    offset=np.asarray(at)[:2]/3.1
+    groove=int(abs(at[0]*3+at[1]*5))%8
+    heart=crown+(lip-crown)*.54
+    for j in (groove,(groove+3)%8):
+        heart[j]-=normal*.11*thick
     for j in range(8):
         k=(j+1)%8
-        m.poly(WHITE,[lip[j],lip[k],crown],col=tint*(1.-.45*crack[j]))
+        tone=tint*(1.-.58*crack[j])
+        if size<.48:
+            q=np.stack([lip[j],lip[k],crown])
+            m.tris(rind,q,q@axes/4.+offset,tone)
+        else:
+            q=np.stack([lip[j],lip[k],heart[k],heart[j]])
+            m.quad(rind,*q,q@axes/4.+offset,tone*np.array([.57,.7,.94,.8]))
+            q=np.stack([heart[j],heart[k],crown])
+            m.tris(rind,q,q@axes/4.+offset,tone)
     for j in range(8):
         k = (j+1)%8
-        m.quad(WHITE,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.28,.39,.85,.94]))
-        m.quad(WHITE,edge[j],edge[k],lip[k],lip[j],col=tint*g.uniform(.72,1.12))
+        m.quad(FLOOD,foot[j],foot[k],edge[k],edge[j],col=tint*np.array([.19,.23,.67,.86]))
+        m.quad(FLOOD,edge[j],edge[k],lip[k],lip[j],col=tint*g.uniform(.63,1.02))
     if size>.84:
         m.hull(np.vstack((foot,lip)))
     if carved:
@@ -217,7 +240,7 @@ def _drift(grid,x0,y0,seed):
             along = unit(np.cross([math.sin(turn),math.cos(turn),0.],normal))
             _slab(m,g,(u,v,h+size*g.uniform(-.084,.087)),size,along,normal,i==0 and j%2==0)
     # Darken the marble at its actual burial height, with damp along cracks.
-    for p,uv,c,n in m.parts.get(WHITE,[]):
+    for p,uv,c,n in (row for mat in (WHITE,FLOOD,RAIN) for row in m.parts.get(mat,())):
         pts=p.reshape(-1,3)
         height=np.array([L.height_at(grid,x,y) for x,y,_ in pts])
         u,v,z=pts.T

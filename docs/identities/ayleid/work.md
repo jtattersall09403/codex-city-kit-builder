@@ -585,3 +585,9 @@ The stacks rose to 87 and 84.67, including all twelve squares. No clear placemen
 ### 20:09 UTC · track and binding build
 
 All 18,293 walk probes passed again after the stair supports changed. The new sheet takes the map count to 62. The original models number 992 and the distant versions 91. The manifest and all seven door pairs passed. The progress page now shows the path, revised aisle, new scrolls and impressed clay.
+
+### 20:16 UTC · verified track and the next close pass
+
+Published 07a16812a as 57221bbe7, downloaded it and checked all 1,145 hashes. Sent the lead the pin. The refresh wrote 24 packs with matching rooms and cameras, and the browser went through both library doors. The one packer complaint is the portable lamp in Gemin.
+
+The new broken stone faces follow the old planes so veins and wet stains run through the cuts. Applied the interrupted top course and the divided roots after inspecting the five trial views. The track now runs across the local tangent on steep banks. Across all actual faces the smallest texture to physical area ratio rose from 0.124 to 0.635 and all triangles have positive area. The exterior uses 373,888 drawn triangles before the exporter closes backs. Book spines have sharper foiling on a 2048 sheet, separate lifted signatures, bore curls and raised paper tips. Removed the pinched mats in favour of stems and turned leaves. Tests include flat and tilted board contacts, both scroll profiles and the winding grade. All 83 passed and the two local routes and placement checks passed.

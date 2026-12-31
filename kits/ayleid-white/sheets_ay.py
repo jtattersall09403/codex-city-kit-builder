@@ -338,7 +338,7 @@ def worn(n=1024, seed=71):
     return C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(.55+.12*cloud-.1*fine, .2, .9).astype("f4"), 3.2, None, None
 
 
-def bindings(n=1024):
+def bindings(n=2048):
     """Four columns of hand-bound books. Spine, cut paper, front and rear boards."""
     y,x=np.mgrid[:n,:n].astype("f4")/n
     row=(4*y).astype(int)
@@ -375,15 +375,24 @@ def bindings(n=1024):
     spine+=np.choose(row,[flower,reed,stars,eyes])
     stamp=np.where(panel==3,stamp*.48+line(np.hypot(x0,y0)-.284,.009)+.41*stars,stamp)
     ink=np.where(panel==0,spine,stamp+edge)
-    foil=np.clip(ink*(.76+.26*fold-.31*grain),0.,1.)
+    bead=line(abs(x0)-.34,.005)*line(np.sin(37*np.pi*v),.61)
+    dent=line(np.abs(y0)-.318,.007)*line(np.sin(22*np.pi*u),.44)
+    ink+=.83*bead+.65*dent
+    score=noise(96,103,876)
+    loss=field.ease(.68*fold+.43*grain+.36*score+.24*damp,1.15,2.21)
+    leather*=np.clip(1.-.17*grain+.09*score,.43,1.32)[...,None]
+    leather=field.mix(leather,[.31,.138,.052],loss*.65)
+    foil=np.clip(ink*(.97+.11*fold-.23*score-.53*loss),0.,1.)
     c=field.mix(leather,gilt,foil)
     h=.00036*fold+.00019*grain+.0019*ink-.001*line(rim,.049)
     # Close, irregular parallel leaves, dark at the glued corners and offsets.
     stripes=np.sin(2*np.pi*(u*(34+row*3)+.106*fold+.24*np.sin(6*v)))
-    paper=(.82+.13*stripes-.11*damp+.084*grain-.16*line(rim,.11))[...,None]*[.58,.419,.223]
+    hair=np.sin(2*np.pi*(u*(88+row*7)+.053*grain+.14*np.sin(4*v)))
+    threads=.21*stripes+.13*hair-.19*line(stripes+.83,.15)
+    paper=(.83+threads-.08*damp+.048*grain-.16*line(rim,.11))[...,None]*[.61,.433,.236]
     pages=(panel==1)&(abs(x0)<.404)
     c=np.where(pages[...,None],paper,c)
-    h=np.where(pages,-.003+.00032*stripes,h)
+    h=np.where(pages,-.003+.0017*threads,h-.00049*loss)
     gloss=np.where(pages,.09,.28+.49*foil)
     return c.clip(0,1).astype("f4"),h.astype("f4"),gloss.astype("f4"),1.21
 

@@ -162,6 +162,21 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
 
     # The endcaps enclose a convex back. Two raised sewing supports follow
     # its arc, wearing through on the crown before the shoulders.
+    if detailed and (axes[1,1] < 0 or abs(axes[0,2])>.9):
+        # A few thin leaves lift free from the signatures. Interpolate
+        # the neighbouring section depths so their roots stay buried.
+        for j in range(7):
+            k=wear.integers(0,steps)
+            x,cut,lo,hi,_=sections[k]
+            x1,cut1,*_=sections[k+1]
+            x=.5*(x+x1)
+            z=wear.uniform(.09,.73)*h
+            size=wear.uniform(.066,.18)*h
+            dy=wear.uniform(.002,.006)
+            a=np.array([[x,cut+.008,z],[x+.001,min(cut,cut1)-dy,z+.011],
+                        [x-.0007,min(cut,cut1)-.003,z+size],[x,cut+.009,z+size]])
+            panel(a,1,paper*wear.uniform(.71,1.25),[(.43,.16),(.47,.16),(.47,.71),(.43,.71)])
+            panel(a[::-1],1,paper*.52,[(.43,.16),(.47,.16),(.47,.71),(.43,.71)])
     arc=np.array([[w,d,0],[w*.65,d+.011,0],[0,d+.015,0],[-w*.65,d+.011,0],[-w,d,0]])
     panel([arc[4],arc[0],arc[0]+[0,0,h],arc[4]+[0,0,h]],0,hue*.54,rim)
     for z,order in ((0,[4,3,2,1,0]),(h,[0,1,2,3,4])):
@@ -200,7 +215,7 @@ def _roll(m,g,x,z,r,depth,sides=16):
     torn[-1]=torn[0]
     edge=out+torn+.008*np.sin(2*a)+.004*np.cos(3*a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
-    bore=r*g.uniform(.49,.76)*(1.+.095*sn-.043*np.cos(3*a))
+    bore=r*g.uniform(.66,.84)*(1.+.085*sn-.043*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
     # inwards and the exposed cut end towards the reader.
     radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
@@ -222,11 +237,25 @@ def _roll(m,g,x,z,r,depth,sides=16):
     ids=np.arange(sides*3//2+1)%sides
     t=np.linspace(.006,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
-    q[:,1]+=.0021+.0012*np.cos(a[ids])
+    q[:,1]+=.0031+.002*np.cos(a[ids])
     v=.00125*np.stack([cs[ids],0*ids,sn[ids]],1)
     fold=np.stack([q-v,q+v])
     uv=np.stack(np.broadcast_arrays(np.arange(len(ids))*.007,[[0],[.002]]),2)
     m.grid(WHITE,fold,uv,col=.22)
+    if sides>16:
+        # Lift one whisker of parchment from the outer winding and
+        # carry it along the exposed inner wall toward the empty centre.
+        ids=np.arange(sides//2+1)
+        t=np.linspace(0.,1.,len(ids))
+        curl=P[2,ids].copy()
+        curl[:,1]+=.016*np.sin(math.pi*t)
+        curl[:,0]-=.014*t*cs[ids]
+        curl[:,2]-=.014*t*sn[ids]
+        heel=P[2,ids].copy()
+        heel[:,1]-=.043
+        heel[:,0]-=.007*cs[ids]
+        heel[:,2]-=.007*sn[ids]
+        m.grid(WHITE,[heel,curl],UV[:2,:len(ids)],col=col*1.26)
     flap=P[1,:4].copy()
     flap[:,1]+=[-.001,.007,.014,.023]
     flap[:,[0,2]]+=np.array([0,.001,.004,.009])[:,None]*np.stack([cs[:4],sn[:4]],1)
@@ -431,10 +460,18 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
             at=np.array([g.uniform(.2-b,b-.2),depth+.006,.191])
             side=np.array([g.uniform(.048,.135),0,0])
             curl=g.uniform(.045,.15)
-            roots.lock(cover,at-side,at+side,(0,-.143,0),"moss",N=(0,0,1))
-            roots.lock(cover,at-side,at+side,(0,.012,-curl),"moss",bow=-.012,N=(0,1,0))
-            if wet.random()<.62:
-                roots._ivy(m,wet,at,np.array([0.,1.,0.]),.096,.14)
+            # The root is pinned between the board and its seat. A few
+            # stems double back into damp channels on the face.
+            t=np.linspace(0.,1.,13)
+            line=at+np.stack([side[0]*np.sin(4*t),-.079+.097*np.sin(2.28*t),
+                              .003+.006*np.sin(5*t)-curl*t**3],1)
+            roots._root(cover,line,.009*(1-.88*t),5,side[0]*47.,1.31)
+            for k in (4,7,10):
+                pt=line[k]
+                roots._ivy(m,wet,pt,np.array([0.,1.,0.]),wet.uniform(.066,.12),.067)
+                for hand in (-1,1):
+                    n=np.array([hand*.25,.54,.8])
+                    roots._fallen(m,wet,pt,n,wet.uniform(.036,.071))
         for j in range(17):
             pos=[wet.uniform(.19-b,b-.19),wet.uniform(.47,.73),.003]
             roots._fallen(m,wet,np.array(pos),np.array([0.,0.,1.]),wet.uniform(.043,.123))

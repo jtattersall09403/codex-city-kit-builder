@@ -66,11 +66,19 @@ def _tread(m, q, tone, g):
     # Give the track a continuous grain. Only re-project the steep cut beyond it.
     def project(points):
         # Follow the packed strip around the bends of the walk.
-        return np.stack([.5+signed/4.,points[:,1]/4.],axis=1)
+        x,y=points[:,:2].T
+        side=x-1.6*np.sin(.45*y)
+        slope=.72*np.cos(.45*y)
+        # The transverse projection follows the unit normal of the path.
+        # Ease its correction to zero beyond the verge to avoid folds.
+        reach=np.exp(-.24*side**2)
+        u=side/np.sqrt(1.+slope*slope*reach)+.041*np.sin(2.43*y+.52*x)
+        v=1.17*y+.071*np.sin(.9*y)+.68*slope*side*reach
+        return np.stack([.5+u/4.,v/4.],axis=1)
 
     # Expose the soil core at the scarp. Each triangle has a separate
     # tangent plane here, so earth on the steeper face keeps its scale.
-    if np.ptp(q[:,2]) > .50 and (signed.min()>1.43 or signed.max()<-1.43):
+    if np.ptp(q[:,2]) > .64 or (np.ptp(q[:,2]) > .50 and (signed.min()>1.43 or signed.max()<-1.43)):
         for ids in ([0,1,2],[0,2,3]):
             p = q[ids]
             u = p[1]-p[0]
@@ -860,6 +868,35 @@ def torn_arch(hand, seed=74):
         for s in (-1,1):
             bloom.folio(m,p[0]+.17*n[0]+.49*width*v[0],
                         p[4]+(.34+s*.115)*n[4]+.48*width*v[4],v[2],.088,.07,.022,n=6)
+    # Vary the fracture across the section. Keep the inner bead intact
+    # and pull the two exposed arrises away from the weak joint.
+    for mat,parts in list(m.parts.items()):
+        rows=[]
+        for p,uv,c,normal in parts:
+            x,y,z=p.reshape(-1,3).T
+            radius=np.hypot(x,y)
+            phi=np.arctan2((z-6.65)/7.06,radius/7.99)
+            t=(phi-.19)/1.34
+            a=hand*(.268-.152*t)
+            rad=np.stack([np.cos(a),np.sin(a),0*t],1)
+            out=rad*np.cos(phi[:,None])
+            out[:,2]=np.sin(phi)
+            tangent=-rad*np.sin(phi[:,None])
+            tangent[:,2]=np.cos(phi)
+            height=np.hypot(radius, z-6.65)-np.hypot(7.99*np.cos(phi),7.06*np.sin(phi))
+            edge=np.clip((height-.11)*1.92,0.,1.)
+            delta=t[:,None]-cuts[None,:]
+            j=np.abs(delta).argmin(1)
+            seam=t-cuts[j]
+            grain=.52*np.sin(18*x+4*y-14*z)+.35*np.sin(7*x+8*z)+.24*np.sin(35*z+11*y)
+            crack=np.exp(-(seam/.009)**2)
+            gouge=edge*crack*np.clip(.65+.38*grain,.21,1.)
+            p=p.reshape(-1,3)+out*(.034*edge*grain-.103*gouge)[:,None]
+            p+=tangent*(edge*crack*(.093*grain+.02*np.sign(seam)))[:,None]
+            col=c.reshape(-1,3)
+            col*=1.-(.38*gouge+.13*edge*np.maximum(0.,grain))[:,None]*[1.,.88,1.]
+            rows.append((p.reshape(-1,3,3),uv,c,normal))
+        m.parts[mat]=rows
     return m
 
 
@@ -924,9 +961,10 @@ def shell_roots(hand, seed=71, *, index=0):
     row=HEM[i if hand==1 else -1-i]
     end=6.65+7.743*math.sin(row*step)
     t=np.linspace(0.,1.,49)
-    u=a+(.44*np.sin(7*t+i+hand)+.083*np.sin(23*t+hand))*np.minimum(1.,5*t)
+    u=a+((.31+.077*i)*np.sin((6+2*i)*t+i+hand)+.113*np.sin(23*t+hand+i))*np.minimum(1.,5*t)
+    u=np.maximum(.045,u)
     z=end-(end+.19)*t
-    radii=(.097+.041*np.sin(t*5+.53)**2)*(1-t**4)+.018
+    radii=((.103,.055,.082)[i]+.049*np.sin(t*5+.53+i)**2)*(1-t**3)+.013
     trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
     d=roots.direction(a*step)
     d[0]*=hand
@@ -935,7 +973,16 @@ def shell_roots(hand, seed=71, *, index=0):
     curl=np.array([crest-f*n+[0,0,h] for f,h in ((.42,-.16),(.41,.04),(.28,.18),(.12,.15))])
     spine=np.vstack((curl,trunk))
     roots._root(cover,spine,np.r_[[.11,.14,.15,.16],radii],8,a,1.31)
-    roots._rosette(cover,g,curl[2],.65)
+    roots._rosette(cover,g,curl[2],.32+.17*i)
+    for handoff in (0,1):
+        # Young roots cling to either side of the parent, then seek a
+        # mortar joint on their own. Each thins into the paving.
+        v=u+(.139+.123*np.sin(10*t+i))*(-1)**handoff*np.minimum(1.,4*t)
+        v=np.maximum(.03,v)
+        r=(.061-.017*handoff)*(1.-.94*t)
+        runner=np.stack([point(x,h,w) for x,h,w in zip(v,z,r)])
+        runner[0]=trunk[1]
+        roots._root(cover,runner,r,6,1.7*i+handoff,1.52)
     for j,k in enumerate((1,8,14,21,28,34,40)):
         f=np.linspace(0.,1.,14)
         side=(-1)**(i+j)
@@ -945,6 +992,10 @@ def shell_roots(hand, seed=71, *, index=0):
         branch=np.stack([point(x,h,w) for x,h,w in zip(v,heights,r)])
         branch[0]=trunk[k]
         roots._root(cover,branch,r,6,a+j,1.27)
+        twig=np.stack([point(x,h,w) for x,h,w in zip(
+            np.maximum(.015,v[6]-side*.51*f),heights[6]-.94*f,.037*(1-.95*f))])
+        twig[0]=branch[6]
+        roots._root(cover,twig,.037*(1-.95*f),5,j+hand,1.18)
         out=unit(trunk[k]*[1,1,0])
         for q in (1,4,6):
             roots._ivy(m,g,branch[q]+.039*out,out,g.uniform(.23,.47),g.uniform(.26,.94))

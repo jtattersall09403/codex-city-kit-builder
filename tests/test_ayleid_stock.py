@@ -895,3 +895,14 @@ def test_cut_scroll_uses_only_the_paper_strip(kit,sides):
     assert len(p)==2*sides
     assert .275 < uv[...,0].min() < uv[...,0].max() < .475
     assert (p[...,1] > .24).all()
+
+
+def test_bank_keeps_a_continuous_grain_on_the_winding_walk(kit):
+    import library_ay as library
+    mesh,_=library.slope(lambda x,y: np.clip(.32*(y+16)-.9*max(0,abs(x)-2.1),0,5))
+    p,uv,*_ = mesh.merged()[library.TRACK]
+    a,b=(uv[:,1:]-uv[:,:1]).transpose(1,0,2)
+    area = (a[:,0]*b[:,1]-a[:,1]*b[:,0])*16
+    physical = np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
+    assert np.all(area>.42*physical)
+    assert np.all(area<1.55*physical)
