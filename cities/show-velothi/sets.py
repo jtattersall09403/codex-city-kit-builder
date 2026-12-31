@@ -170,7 +170,7 @@ SPACES = {
     }),
     "CuringHouse": ("rooms", {"hide": "amber", "jelly": "violet blue", "metal": "dark bronze", "salt": "chalk white"}, {
         "brine": group("Keep dry salt on the shelf above the vats. Leave a pail by the frames for dosing the brine.",
-                       ["salt pickling", "brine pail"], ["lime", "bark"], (1, 2)),
+                       ["salt pickling flasks", "brine pail"], ["lime", "bark"], (1, 2)),
         "scraping": group("Spread the hide at the edge of the table. Keep a second pail at the blade end for rinsing.",
                           ["scrape knife rinse"], ["offcuts", "straps", "wax", "sand"], (2, 4)),
         "medicine": group("Keep samples and bottles together on the small table, apart from the scraps and rinse water.",

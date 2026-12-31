@@ -547,3 +547,9 @@ The lacing looked severed at the stitches. The cloth sheet had cutouts, so I cha
 FarmHouse passed at 95 whole and 96.25 in the squares. The pantry now puts spare tableware on the lower board. Dye, cutting edge and leather thongs sit below the shrine shelf. The fittings use the measured boards so the sets can be placed again. The loose preview rose from 41 to 49. Drew small puckers into the room skins while keeping every porch edge matched. The reader still sees some stretched grain at ties. Leave the passed farmhouse intact. Revisit the curing bench and salt lines next, then the calf shed and barn. The yard and both Silk Courts studies remain below the bar.
 
 11 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 6 short readings block handover.
+
+### 31 December 2026 at 20:17 UTC
+
+The curing room passed at 95 whole and 95.5 in the squares. Gave the staves different cuts, exchanged the root-like drips for grains concentrated on the boards and hoops, and braced the scraping edge with a splayed bound trestle and loops of folded leather. Flasks and salt each use a specified board, keeping a measured gap above the flasks. This limits the preview to 21 loose placements. The reader still finds some salt ends abrupt and some grain repetitive. Leave the passed brine room and farmhouse intact. CalfShed is next, followed by the stone barn and the outer causeway. Silk Courts is still owed.
+
+12 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 5 short readings block handover.

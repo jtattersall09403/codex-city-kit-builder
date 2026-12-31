@@ -332,13 +332,6 @@ def spill(r,h,seed):
         if rng.random()>.27:
             line=p+np.linspace(-.139,.139,5)[:,None]*u+Z*.044
             bloom(m,line,n,seed*14+i,.027)
-        for k in range(3):
-            t=np.linspace(0,1,9)[:,None]
-            height=rng.uniform(.11,.56)
-            v=rng.uniform(-.14,.14)
-            path=p+(.011+.1*r*height*t/h)*n+height*t*Z+(v+.008*np.cos(13*t))*u
-            path[-1]-=.019*n
-            tube(m,ASH,path,.003+.009*(1-t[:,0])**2,4,(.73,.73,.58))
         radius=rng.uniform(.032,.18)
         a=np.linspace(0,math.tau,19)
         edge=np.c_[np.cos(a),np.sin(a),a*0]*radius*rng.uniform(.45,1.13,(19,1))
@@ -373,20 +366,23 @@ def crystals(r,h,seed):
         p=(x-.038+t*radius*spread)[...,None]*n+u[...,None]*width*along+z[...,None]*Z
         tone=rng.uniform(.62,1.24,t.shape)[...,None]*[.94,.89,.78]
         m.grid(ASH,p,p[...,:2]*1.5,tone,flip=True)
-        for k in range(2):
-            # The salt also gathers in two thin lines round the metalwork.
-            level=(.16,.72*h)[k]
-            v=np.linspace(-.167,.167,18)
-            crust=n*(x*(1+.1*level/h)+.026)+v[:,None]*along+Z*level
-            crust+=rng.uniform(-.006,.006,crust.shape)
-            # A drip travels down one stave, branching as it dries.
-            for start in (3,7,13):
-                base=crust[start]
-                t=np.linspace(0.,1.,11)[:,None]
-                path=base-t*Z*rng.uniform(.075,.163)+along*.013*np.sin(8*t)
-                path-=.023*n*t
-                tube(m,ASH,path,.012-.009*t[:,0],4,(1.17,1.08,.97))
-            tube(m,ASH,crust,rng.uniform(.004,.014,len(v)),4,(.71,.68,.51))
+        # Small masses project from the actual sloping plank face.
+        # Catch grains around the foot and the lower and upper hoops.
+        for level in (.072,.16,.72*h):
+            count=56
+            v=rng.uniform(-width*.94,width*.94,(count,1))
+            z=level+rng.normal(.012,.031,(count,1))
+            radius=x*(1+.1*z/h)
+            cover=np.where(abs(z-.16)<.031,.019,np.where(abs(z-.72*h)<.032,.022,.001))
+            foot=(radius+cover)*n+z*Z+v*along
+            size=rng.uniform(.002,.014,(count,1))
+            theta=np.arange(4)*math.pi/2+rng.uniform(0.,1.7,(count,1))
+            chips=(np.cos(theta)[...,None]*along+np.sin(theta)[...,None]*Z)
+            base=foot[:,None]+size[...,None]*chips-.003*n
+            tip=np.broadcast_to((foot+n*size)[:,None],base.shape)
+            tri=np.stack([base,np.roll(base,-1,1),tip],2)
+            tone=rng.uniform(.73,1.43,(count,1,1,1))*[.99,.96,.79]
+            m.tris(ASH,tri,tri[...,:2]*3.,np.broadcast_to(tone,tri.shape))
         a=rng.uniform(-width,width,(61,1))
         b=rng.exponential(.074,(61,1))
         p=n*(x+.023+b)+a*along
@@ -492,4 +488,54 @@ def stove_foot():
             p=r*np.array([math.cos(a),math.sin(a),0.])+Z*z
             _spalled(m,p,(2*r*math.tan(math.pi/14),.228,.218),a+math.pi/2,0.,
                      np.array([.79,.69,.58])*(.94+.11*math.sin(i*4+j)),582+i+j*14)
+    return m
+
+
+def scraping_legs(width,depth,height):
+    """A splayed bolt-on trestle takes the pull at the jaw. Keep clear of the worktop."""
+    m=Mesh()
+    for side in (-1,1):
+        x=side*width*.342
+        for end in (-1,1):
+            p=np.array([x*1.09,end*depth*.449,.006])
+            q=np.array([x,end*depth*.31,height-.05])
+            axis=unit(q-p)
+            craft.turned(m,p,axis,[(0,.069),(.033,.081),(.105,.074),(.154,.056),
+                         (.21,.054),(height-.18,.046),(height-.106,.077),(height-.036,.073)],
+                         DARK,"beam1",10)
+            for t in (.063,height-.17):
+                craft.turned(m,p+t*axis,axis,[(-.019,.074),(-.013,.081),(.016,.083),(.022,.071)],
+                             BRZ,"strap",10)
+            a=p+.29*axis
+            b=np.array([x*.5,end*depth*.347,height-.096])
+            craft.member(m,a,b,.075,.066,WOOD,"beam0",arris=.011)
+            craft.bind(m,a,axis,.067,4,ROPE,rope=.012,sides=8)
+            craft.turned(m,a+[0,-.074,0],(0.,1.,0.),[(0,.023),(.018,.036),(.026,.029),(.146,.02)],BRZ,"plate",9)
+        craft.member(m,(x*1.067,-depth*.387,.198),(x*1.067,depth*.387,.198),
+                     .092,.076,WOOD,"beam1",arris=.013)
+    craft.member(m,(-width*.38,0,.202),(width*.38,0,.202),.093,.081,DARK,"beam0",arris=.015)
+    return m
+
+
+def thongs(length,depth,height):
+    """Lengths of lacing fastened around the scraping rail, with uneven folded ends."""
+    m=Mesh()
+    rng=np.random.default_rng(471)
+    for j in range(9):
+        side=(-1)**j
+        x=side*(length*.225+.044*(j//2))
+        t=np.linspace(0,1,25)
+        bow=rng.uniform(.23,.54)*np.sin(math.pi*t)**.81
+        spread=.017+.009*np.sin(3*t+j)
+        v=np.linspace(-1.,1.,5)[:,None]
+        angle=.49+j*.51+1.73*np.sin(math.pi*t)
+        X=x+.063*np.sin(t*6+j)+spread*v*np.cos(angle)
+        Y=-depth*.5-.024-.145*np.sin(math.pi*t)+spread*v*np.sin(angle)
+        H=height-.058-bow-.026*v*v-.029*t
+        p=np.stack(np.broadcast_arrays(X,Y,H),2)
+        uv=np.stack(np.broadcast_arrays(t*.59,.53+v*.035),2)
+        tint=np.array([.81,.42,.19])*rng.uniform(.61,1.19)
+        m.grid(ASH,p,uv,tint,back=True)
+        m.grid(ASH,p+Z*.002,uv,tint*.73)
+        tube(m,ASH,p[0],.004,4,tint*.64)
     return m

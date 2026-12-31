@@ -7143,12 +7143,12 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustFull.nif",
   "sig": "STAT",
   "obnd": [
-   -75,
-   -86,
+   -76,
+   -76,
    -2,
-   80,
-   86,
-   47
+   82,
+   74,
+   53
   ]
  },
  "ARGVsVatBandsFull": {
@@ -7179,12 +7179,12 @@
   "model": "Argonia\\Velothi\\ARGVsVatLimeFull.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   -64,
+   -65,
+   -67,
    -1,
-   67,
+   68,
    65,
-   40
+   7
   ]
  },
  "ARGVsVatRimHalf": {
@@ -7203,12 +7203,12 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustHalf.nif",
   "sig": "STAT",
   "obnd": [
-   -79,
-   -76,
+   -82,
+   -87,
    -2,
-   79,
-   75,
-   51
+   81,
+   77,
+   59
   ]
  },
  "ARGVsVatBandsHalf": {
@@ -7239,12 +7239,36 @@
   "model": "Argonia\\Velothi\\ARGVsVatLimeHalf.nif",
   "sig": "STAT",
   "obnd": [
-   -64,
    -61,
+   -64,
    -1,
-   65,
-   63,
-   39
+   58,
+   67,
+   7
+  ]
+ },
+ "ARGVsScrapingFeet": {
+  "model": "Argonia\\Velothi\\ARGVsScrapingFeet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -57,
+   -1,
+   68,
+   57,
+   61
+  ]
+ },
+ "ARGVsJawThongs": {
+  "model": "Argonia\\Velothi\\ARGVsJawThongs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -71,
+   23,
+   55,
+   -56,
+   61
   ]
  },
  "ARGVsScrapingJaw": {

@@ -145,8 +145,11 @@ def cure(s):
         r.put("VatLime"+tag,lambda rad=rad,high=high,seed=seed:V.spill(rad,high,seed),x,y)
     r.stand("salt", "low crockery shelf", -3.57, -.65, -Q, why="dry salt above the wet floor")
     r.goods("pickling", "stores", "a fresh bowl of coarse salt by the ladle", "salt|salt|bowl|ladle|glazed pot|bottle",
-            on="salt", amount="full")
+            on="salt", board=3, amount="full")
+    r.goods("flasks","stores","clean flasks for the measured cure","bottle|bottle|beaker|bottle",on="salt",board=1,amount="full")
     r.stand("scrape", "dunmer short table", 2.04, -1.12, Q, "table", "an edge to soften the skins against")
+    r.put("ScrapingFeet",lambda:V.scraping_legs(*TABLE["dunmer short table"]["size"]),2.04,-1.12,-Q)
+    r.put("JawThongs",lambda:V.thongs(*TABLE["dunmer short table"]["size"]),2.04,-1.12,-Q)
     r.put("ScrapingJaw",lambda:V.draw_edge(*TABLE["dunmer short table"]["size"]),2.04,-1.12,-Q)
     r.goods("knife", "tools", "a broad knife for scraping and a cured netch hide ready to cut",
             "netch leather|Skyrim.esm:104B40|leather strips|salt|blade|resin", on="scrape", amount="full")

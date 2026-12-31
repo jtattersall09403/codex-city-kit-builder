@@ -770,7 +770,14 @@ def vat(r=.72, h=.92, full=.8):
         v = [WOOD.v("board0", t) if hasattr(WOOD, "v") else t for t in (.05, .95)]
         uv = np.stack(np.broadcast_arrays(np.array([z0, z1])[:, None]/2, np.array([v[i % 2] for i in range(n+1)])[None]), -1)
         if out > 0:
-            m.grid(WOOD.mat, G, uv, .8, False)
+            # Each stave is sawn from a different length of plank.
+            for i in range(n):
+                board=G[:,i:i+2]
+                offset=(i*.371+r*.57)%1
+                v=np.array([WOOD.v(f"board{i%4}",k) for k in (.09,.91)])
+                cut=np.stack(np.broadcast_arrays(offset+board[...,2]*.61,v),2)
+                tone=.71+.14*math.cos(17*i+h)
+                m.grid(WOOD.mat,board,cut,tone,False)
         else:
             # A continuous soaked band follows the inside of each stave.
             front = .66+.06*np.sin(3*A+full*9)+.07*np.cos(5*A)

@@ -8018,7 +8018,8 @@
           "always": [
             [
               "salt",
-              "pickling"
+              "pickling",
+              "flasks"
             ],
             [
               "brine",
@@ -8114,7 +8115,24 @@
             "Skyrim.esm:0F2012"
           ],
           "why": "a fresh bowl of coarse salt by the ladle",
-          "on": "salt"
+          "on": "salt",
+          "board": 3
+        },
+        "flasks": {
+          "id": "flasks",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0F2012",
+            "Skyrim.esm:0F2012",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0F2012"
+          ],
+          "why": "clean flasks for the measured cure",
+          "on": "salt",
+          "board": 1
         },
         "scrape": {
           "id": "scrape",
