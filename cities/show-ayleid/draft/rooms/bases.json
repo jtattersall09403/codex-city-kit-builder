@@ -4055,6 +4055,19 @@
    105
   ]
  },
+ "ARGAyPlungeSign": {
+  "edid": "ARGAyPlungeSign",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyPlungeSign.nif",
+  "obnd": [
+   -64,
+   -3,
+   6,
+   64,
+   15,
+   88
+  ]
+ },
  "ARGAyPoolCrystal0": {
   "edid": "ARGAyPoolCrystal0",
   "sig": "STAT",
@@ -4307,12 +4320,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRingHook.nif",
   "obnd": [
-   -34,
-   -10,
-   -69,
-   7,
-   16,
-   7
+   -9,
+   -2,
+   -60,
+   26,
+   11,
+   8
   ]
  },
  "ARGAyRodDrawers": {

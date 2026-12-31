@@ -1,5 +1,5 @@
 {
- "bases": 851,
+ "bases": 852,
  "far_models": 68,
  "sheets": 26,
  "dds_bytes": 149430152,
@@ -12,7 +12,7 @@
  "placements": 777,
  "doors": 7,
  "rooms": 6,
- "room_placements": 2861,
+ "room_placements": 2864,
  "lights": 11,
  "plants": 2854,
  "land": {
@@ -79,9 +79,9 @@
    "references": 148
   },
   "bath/inside": {
-   "shell": 385280,
-   "furniture": 36868,
-   "references": 812
+   "shell": 427686,
+   "furniture": 37605,
+   "references": 815
   },
   "library/outside": {
    "shell": 57523,
