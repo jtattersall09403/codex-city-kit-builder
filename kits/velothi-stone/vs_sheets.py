@@ -311,5 +311,42 @@ def brine(n=1024):
     return c.clip(.003,1.).astype('f4'),h.astype('f4'),shine.astype('f4'),2.,None,None
 
 
-OWN = dict(VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
+def littoral(n=1024):
+    """Three metres of tide-scoured basalt. Salt blooms at v=.24 and
+    ochre lichen takes hold in the dry channels above the green tide."""
+    base, height, gloss, _, _ = wild.river_stone(n)
+    y,x = np.indices((n,n),dtype='f4')/n
+    z = 3*(.76-y)
+    def noise(seed,scale,stretch=1.):
+        return n_(seed,scale,min(448,scale*9),1.18,stretch,shape=(n,n))
+    pits = noise(831,108)
+    grain = noise(832,41)
+    fissure = noise(833,16,5.4)
+    run = noise(834,6,3.1)
+    broad = noise(835,3)
+    flecks = noise(836,18)
+    dirt = .057*broad+.023*flecks+.012*grain+.006*pits
+    high = z-.41+dirt-.066*run
+    chalk = field.ease(.21-abs(high)+.11*fissure+.052*grain+.03*pits,0.,.145)
+    chalk *= field.ease(grain*.38+run*.7+1.02,-.28,1.)
+    bloom = field.ease(.75*run+.71*fissure+.32*grain+.2*pits,.56,1.92)
+    bloom *= field.ease(1.4-z+dirt,.1,.94)*field.ease(z,.06,.4)
+    salt = np.maximum(chalk,bloom)
+    algae = field.ease(.56-z+1.3*dirt+.04*grain,.01,.33)
+    growth = .72*broad+.56*flecks+.49*grain+.26*pits
+    orange = field.ease(growth,.98,1.57)*field.ease(z+dirt,.44,.87)
+    # Thin pale margins, darker centres and new spots inside the rosettes.
+    rim = 4*orange*(1-orange)
+    stone = base*f4(.51,.53,.58)
+    stone = field.mix(stone,f4(.049,.104,.026),algae*.88)
+    stone = field.mix(stone,f4(.62,.57,.43),salt**1.31)
+    stone = field.mix(stone,f4(.51,.177,.021),orange)
+    stone = field.mix(stone,f4(.81,.46,.107),rim*.7)
+    stone *= np.clip(1+.19*pits+.12*grain,.39,1.56)[...,None]
+    relief = height*.19+.00036*pits+.0029*salt+.0017*orange+.001*rim
+    shine = gloss*.68+.12*algae-.17*salt-.21*orange
+    return stone.clip(.004,1.).astype('f4'),relief.astype('f4'),shine.clip(.03,.53).astype('f4'),3.,None,None
+
+
+OWN = dict(VsLittoral=littoral, VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
            VsLeaf=leaf, VsBrine=brine, VsIvy=lambda: leaves.leaf(IVY))

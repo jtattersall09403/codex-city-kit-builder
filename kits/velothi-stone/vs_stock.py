@@ -31,7 +31,10 @@ LOOKS = {WALL: dict(sheet=_v+WALL, gloss=45, spec=.45), FLOOR: dict(sheet=_v+FLO
          FIBRE: dict(sheet=_v+FIBRE, gloss=16, spec=.2, cutout=True, solid="wood"), ASH: dict(sheet=_v+ASH, gloss=12, spec=.08), SILK: dict(sheet=_v+SILK, gloss=30, spec=.3, cutout=True, two=True, solid="wood"),
          SHELL: dict(sheet=_v+SHELL, gloss=60, spec=.5, two=True, solid="wood"), HIDE: dict(sheet=_v+HIDE, gloss=30, spec=.3, glow=.9, solid="wood"), LAMP: dict(sheet=_v+LAMP, gloss=120, spec=.8, glow=1.4)}
 LEAF, BRINE, IVY = "VsLeaf", "VsBrine", "VsIvy"
-OWN += (LEAF, BRINE, IVY)
+LITTORAL = "VsLittoral"
+OWN += (LEAF, BRINE, IVY, LITTORAL)
+mesh.TILE[LITTORAL] = 3.
+LOOKS[LITTORAL] = dict(sheet=LITTORAL, gloss=44, spec=.42)
 mesh.TILE.update({LEAF: 1.8, BRINE: 2., IVY: 2.})
 LOOKS[LEAF] = dict(sheet=LEAF, gloss=36, spec=.31, two=True, solid="wood")
 LOOKS[BRINE] = dict(sheet=BRINE, gloss=52, spec=.47)

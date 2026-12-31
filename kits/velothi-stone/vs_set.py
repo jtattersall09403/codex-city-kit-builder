@@ -151,7 +151,7 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     x, y, h = np.moveaxis(p, -1, 0)
     grit = .21*np.sin(17*x-11*y+phase)+.16*np.cos(23*y+13*x+h*7)
     core = 1-abs(q[..., -1]-.465)/.1
-    chalk = np.clip(.53+.5*core+grit, .18, 1.)
+    chalk = np.clip(.32+.37*core+grit, .12, .86)
     m.tris(ASH, p, uv, chalk[..., None]*[1., .97, .88], unit(q[..., 8:11]))
 
 
@@ -175,7 +175,7 @@ def _colonies(m, p, z, rng):
     axes = np.stack((u, v), axis=1)
     # Work in the triangle's tangent plane with the colony as origin.
     corners = (a-centre) @ axes.transpose(0, 2, 1)
-    radius = rng.uniform(.047, .141, (count, 1, 1))
+    radius = rng.uniform(.031, .087, (count, 1, 1))
     for size in (1., .67, .46, .28, .20):
         offset = rng.normal(0, 1-size, (count, 1, 2))*radius*1.9
         angles = np.arange(7)*np.pi*2/7+rng.uniform(0, 1, (count, 1))

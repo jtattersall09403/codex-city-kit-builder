@@ -71,6 +71,7 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 
 * Run `vs_scarp.tangle(103)` and its return `tangle(104, True)` on the same origins as the two banks. Add a second call with `roots=True` at each origin for the twisting bark. The roots bend over the stones from `vs_wall.fall(.9,9,10+i,spalled=True)` on the two low steps. A change of seed on the stones also needs a change to the surface sampled by the moss. `vs_scarp.ivy(178)` climbs each step and `vs_overgrowth.locks(w,drop,seed)` turns over a single straight edge. Both take their cells from the shared climber sheet. Seat `vs_scarp.threshold()` at the centre of the ship door, right on the paving.
 * Set `vs_mound.spill(h, grains=True)` at exactly the origin and height of `spill(h)`. Moving one alone will leave its cinders hanging. For the high break, set `vs_root.crown_break()` with the crown and wedges.
+* On `VsLittoral` use three metres per repeat and put the still water at v = .24. Run u around the stone and increase v with height. Above 2.2 m switch to the dry face.
 * On `VsLeaf` each blade runs horizontally through one cell of a four by four grid. Keep the coordinates .04 of a cell in from each end to leave room for the small maps. `VsBrine` has its high tide at V .25. Follow the water level with that line and let the rest wrap over the coping. The two metre sheet also fits the ends of a shelf in the flood zone.
 
 ### Drawing a room

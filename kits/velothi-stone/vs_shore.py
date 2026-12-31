@@ -1,7 +1,7 @@
 """Bala Karag. Scoured tower footings and the fishermen's broken approach."""
 import math
 import numpy as np
-from vs_stock import PLANK, BRZ, craft, Mesh, WALL, FLOOR, TRIM, ROPE, block, rand, tube, curve
+from vs_stock import PLANK, BRZ, craft, Mesh, WALL, FLOOR, TRIM, LITTORAL, ROPE, block, rand, tube, curve
 
 
 def batter(w, level, seed):
@@ -40,6 +40,9 @@ def causeway(seed=81):
             for j in range(R.randrange(1,4)):
                 block(m,(x,y+.086*j,.136+.26*j),(.61,.69,.27),R,
                       yaw=R.uniform(-.17,.16),tilt=0)
+        if i%3:
+            from vs_rider import _joint_moss
+            _joint_moss(m,np.array([x,y-.56,.12]),.55,.18,seed+i)
         for j in range(6):
             size=R.uniform(.05,.21)
             block(m,(x+R.uniform(-.46,.46),y+R.uniform(-.48,.48),-.014),
@@ -117,13 +120,15 @@ def _flag(m, x, y, width, length, level, rng, rise=.072):
     # Start below the substrate, shoulder broken, top polished by feet.
     p = np.stack([np.c_[corners,zero-rise], np.c_[corners,zero-.041-nick],
                   np.c_[rim,zero-.003-nick*.56], np.c_[rim*.71,nick*.27]])
+    p[2,:,2] *= rng.uniform(.31,1.21)
+    p[-1,:,:2] = rim*rng.uniform(.79,.92)
     p += [x,y,level]
     u = np.r_[0., np.cumsum(np.linalg.norm(np.diff(corners,axis=0),axis=1))]
     v = np.stack([zero,zero+rise-.041,zero+rise+cut[:,0],zero+rise+.18])
     tint = rng.uniform(.73,1.16)
     m.grid(BRINE,p,np.stack([np.broadcast_to(u,v.shape),v],2)*.51,
            np.broadcast_to(np.array([.29,.54,1.11,.95])[:,None,None],p.shape)*tint)
-    m.poly(BRINE,p[-1,:-1],p[-1,:-1,:2]/2.,tint*.95)
+    m.poly(BRINE,p[-1,:-1],p[-1,:-1,:2]/rng.uniform(2.4,4.1),tint*.95)
 
 
 def flags(seed):
@@ -177,16 +182,15 @@ def wrack(seed=61):
                       np.c_[xy*(r-nick)[:,None],high+slope-.007]])
         p[...,:2] += drift
         u = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[1],axis=0),axis=1))]
-        uv = np.stack([np.broadcast_to(u,p.shape[:2]),p[...,2]+j*.52],2)/2.
         tone = np.array([.48,.85,1.,.78])[:,None,None]
-        tint = [[.38,.56,.36],[.5,.81,.41],[1.,1.11,.91],[.88,.78,.65]][j]
-        m.grid(BRINE,p,uv,tone*tint*np.ones_like(p))
+        tide_uv = np.stack([np.broadcast_to(u,p.shape[:2]),p[...,2]+.72],2)/3.
+        m.grid(LITTORAL,p,tide_uv,tone*rng.uniform(.82,1.16)*np.ones_like(p))
         m.poly(BRINE,p[-1,:-1],None,.86)
         m.solid((*drift,(high+base)/2),(1.81*radius,1.81*radius,high-base))
         if j < 1:
             continue
         # Root each colony in a triangle of the actual battered face.
-        for k in range(24):
+        for k in range(0,24,2):
             a,b,c = p[1,k],p[1,k+1],p[2,k+1]
             u0 = unit(b-a)
             normal = unit(np.cross(u0,c-a))
@@ -269,11 +273,12 @@ def sea_courses(w,seed):
             p = np.stack([np.c_[x,y+out+.10,foot],np.c_[x,y+.042,foot],
                           np.c_[x,y,foot+chip],np.c_[x,y+.012,head-chip],
                           np.c_[x,y+chip,head],np.c_[x,y+out+.11,head]])
-            u = p[...,0]/2.
+            u = p[...,0]/3.+seed*.17
             v = np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=2),0)
-            uv = np.stack([u,np.vstack([np.zeros_like(x),v])/2.+.3*j],2)
+            v = np.vstack([np.zeros_like(x),v])
+            uv = np.stack([u,.24+(p[2,:,2]+v-v[2])/3.],2)
             stain = np.array([[.28,.48,.26],[.61,.78,.52],[.82,.73,.59]])[j]
-            m.grid(BRINE,p,uv,stain*rng.uniform(.73,1.17,(6,len(t),1)))
+            m.grid(LITTORAL,p,uv,rng.uniform(.71,1.07,(6,len(t),1))*np.ones_like(p))
             for end in (0,-1):
                 face = p[:,end]
                 m.poly(BRINE,face[::-1] if end==-1 else face,None,stain*.62)
@@ -283,9 +288,9 @@ def sea_courses(w,seed):
                 a = np.linspace(0,1,22)
                 xs = np.interp(a,t,x)
                 ys = np.interp(a,t,y)
-                h = mid+.052*np.sin(a*6+seed+k)+rng.uniform(-.018,.019,len(a))
+                h = mid+.083*np.sin(k*4+seed)+.052*np.sin(a*6+seed+k)+rng.uniform(-.018,.019,len(a))
                 live = np.clip(.52+.61*np.cos(a*12+seed*j+k)+rng.uniform(-.32,.32,len(a)),0,1)
-                ys += .046*(1-live)
+                ys += .071*(1-live)
                 ys[[0,-1]] += .065
                 lip = np.stack([np.c_[xs,ys+.037,h-.14],
                                 np.c_[xs,ys-.012,h-.061],
@@ -296,7 +301,7 @@ def sea_courses(w,seed):
                 for q in np.where(live>.55)[0][::2]:
                     root = lip[2,q]
                     angle = np.linspace(0,math.tau,7)
-                    r = rng.uniform(.009,.034)
+                    r = rng.uniform(.006,.019)
                     spot = root+[rng.uniform(-.022,.022),0,rng.uniform(-.062,.038)]
                     ring = np.c_[np.cos(angle),angle*0,np.sin(angle)]*r
                     shape = spot+np.stack([ring+[0,.031,0],.63*ring-[0,.008,0],.21*ring-[0,.013,0]])
@@ -406,16 +411,21 @@ def returns(w,level,seed):
                 p = origin+axis*along[...,None]+z[...,None]*Z+h[...,None]*n
                 damp = np.clip(.85-(z+step)*.8+.21*np.sin(11*along+seed),0,1)
                 tint = (1.-damp[...,None]*[.38,.21,.34])*rng.uniform(.59,1.08)
-                m.grid(BRINE,p,np.stack([along,z],2)*.66,tint,flip=not hand)
+                if j<2:
+                    v0 = .24+(z+step)/3. if j==0 else .24+(.75+v*1.36)/3.
+                    uv = np.stack([along/3.+seed*.17,v0],2)
+                    m.grid(LITTORAL,p,uv,tint,flip=not hand)
+                else:
+                    m.grid(BRINE,p,np.stack([along,z],2)*.66,tint,flip=not hand)
                 if j:
                     continue
                 # Each dark tuft is rooted in a joint, never a hovering plane.
-                for k in (2,5,9):
+                for k in rng.choice([2,4,6,9],rng.integers(1,4),replace=False):
                     _moss(m,rng,p[6,k],n,rng.uniform(.19,.47),rng.uniform(.17,.38))
                 for k in range(6):
                     centre = p[rng.integers(4,8),rng.integers(1,12)]
                     angle = np.linspace(0,math.tau,8)
-                    r = rng.uniform(.025,.109)*rng.uniform(.51,1.13,(8,1))
+                    r = rng.uniform(.01,.041)*rng.uniform(.51,1.13,(8,1))
                     r[-1] = r[0]
                     disk = r*(np.cos(angle[:,None])*np.cross(Z,n)+np.sin(angle[:,None])*Z)
                     crust = centre+np.stack([disk-.077*n,.61*disk+.013*n,.12*disk+.024*n])

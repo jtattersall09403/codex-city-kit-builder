@@ -427,3 +427,9 @@ Sea Tombs rose from 85 / 88.45 to 92 / 94.4. Replaced the submerged blind arches
 Sea Tombs remains 92 / 94.36. Eight views inspected. Separate stones spring under the two narrow spans and meet a stepped landing. The tide returns round the projecting foot. Trials with flatter stones, heavy green streaks and an eastern approach scored 91, 90 and 88 overall. Restored the clearer approach. The reader wants less regular growth on the buttresses, more broken paving and worn gate stones. The prior handover counted High Doors first instead of selecting the maximum. The actual peak at 58ee91c7 was 292,438 triangles at the sea, inside the limits. This checkpoint measures the maximum across all scenes. The next pass needs to vary repeated pieces without spending much more geometry.
 
 7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+
+### 31 December 2026 at 12:43 UTC
+
+Sea Tombs rose to 93 overall and 95.5 on detail. Eight views checked. The new VsLittoral sheet uses wild.river_stone with salt, algae and ochre mapped to water height. Its first export stopped because the material register lacked the library painter. Added the entry, reran the build and checked the results. The creel and worn flags remain. The bank still reads as similarly cut stones, the wear stops at some returns and the gate needs more broken corners. Work on the landing silhouette and the gate before moving on.
+
+7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
