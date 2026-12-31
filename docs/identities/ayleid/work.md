@@ -407,3 +407,7 @@ Rebuilt the crown around open lancets. Tried a view from the stair and one over 
 ### 14:55 UTC · review page
 
 The 65 stock tests, two furnishing solves and both route checks passed at 0ee8f2140. Replaced the progress pictures from the dressed runs so the bronze wire, ring and new capitals can be inspected independently of the export. The previous manifest remains the verified version while the joint build runs. The time estimate since the owner's last allowance update is about 12.8 percentage points at the earlier rate. It is an estimate from elapsed time only.
+
+### 15:00 UTC · the basin passes
+
+Inspected all eighteen views and six comparison sheets. The seventh reading reaches 95 overall and 95.83 for the twelve squares. The new open branches scored 96. The weakest square is B1 at 90 for intact paving joints and limited growth across them. Keep this version. The rim view looks across the whole ring and the new projections do not obstruct the stair.

@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**14:55 UTC.** Verified source `07779ec53` and export `c2ab1761a` include the arcade lining and extended swim route. Source `0ee8f2140` and the progress pictures show changes to the metalwork, open tracery on the columns and stains at flood height. All 65 stock tests and both route checks passed. The sixth exterior reading (90 and 92.83) concerns a trial of longer branching stems that was rejected. See [the fifth reading for the exported bath](https://github.com/jtattersall09403/codex-city-kit-builder/blob/f32f01e6b/docs/identities/ayleid/studies/close/bath.json). Use the refresh script for the published build. Run the quick renderer with `DRESSED=1` to include measured props.
+**14:55 UTC.** Verified source `07779ec53` and export `c2ab1761a` include the arcade lining and extended swim route. Source `0ee8f2140` and the progress pictures show changes to the metalwork, open tracery on the columns and stains at flood height. All 65 stock tests and both route checks passed. Use the refresh script for the published build. Run the quick renderer with `DRESSED=1` to include measured props.
 
 The last published joint build produced 817 models, 68 distant versions and 54 texture maps from 26 sheets. The worst view used 409,812 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,851 built triangles and 5,042 for furnishings. All 777 exterior and 2,860 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -16,7 +16,7 @@ All fourteen browser door directions passed individually on the first published 
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre and Aransel pairs pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre and Aransel pairs and the exterior of Vanua Nen pass.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
-| [bath](studies/close/bath.json) | 92 | 94.25 | Fifth reading. Branch the necks into the blades and run roots along the arcade. |
+| [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 82 | 86.45 | Third reading. The applied metalwork cuts across the oil jars. Rework the vessel wall, cup stem, arch and moisture line. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
@@ -33,7 +33,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue with the baths. Preserve the four passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with BathHalls. Preserve the five passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
