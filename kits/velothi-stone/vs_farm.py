@@ -348,16 +348,20 @@ def ceiling(a=3.58,b=3.58,h=4.2,rise=1.5,seed=9):
     for s in (-1,1):
         for j in range(6):
             for k in range(8):
-                u,v=np.meshgrid(np.array([k+.016,k+.984])/8,np.array([j+.021,j+.979])/6)
+                u,v=np.meshgrid(np.array([k+.027,k+.973])/8,np.array([j+.033,j+.967])/6)
                 x=s*a*(1-v)
                 y=(u*2-1)*(b*(1-v)+tip*v)
                 z=h+rise*v-rng.uniform(.093,.184)+rng.uniform(-.021,.023,x.shape)
                 p=np.stack([x,y,z],2)
                 uv=np.stack([.56*y,.51+.55*(x-x.mean())],2)+[rng.random(),0.]
-                m.grid(BRINE,p,uv,rng.uniform(.83,1.37),back=True)
+                # Weathered, blunt arrises face the rafters.
+                inset=p.mean((0,1))+.86*(p-p.mean((0,1)))-[0,0,.046]
+                m.grid(BRINE,inset,uv,rng.uniform(.83,1.37),back=True)
+                rim=inset.reshape(4,3)[[0,1,3,2]]
                 q=p.reshape(4,3)[[0,1,3,2]]
                 for i in range(4):
                     p0,p1=q[i-1],q[i]
+                    m.quad(WALL,rim[i-1],rim[i],p1,p0,None,.83)
                     m.quad(WALL,p0,p1,p1+[0,0,.218],p0+[0,0,.218],None,.59)
     return m
 
@@ -367,22 +371,44 @@ def worn_floor(seed):
     from vs_stock import BRINE,noise2
     m=Mesh()
     rng=np.random.default_rng(seed)
-    for i in range(6):
-        for j in range(6):
-            x,y=np.meshgrid(np.linspace(-.583,.583,18),np.linspace(-.583,.583,18))
-            rim=np.minimum(.583-abs(x),.583-abs(y))
-            x+=(i-2.5)*1.18
-            y+=(j-2.5)*1.18
-            d=abs(x-.095*np.sin(y+.7))-.72
-            track=np.exp(-(d/(.132+.081*np.sin(.41*y+.91)))**2)
+    from vs_scarp import _shale
+    edges=np.linspace(-3.55,3.55,7)
+    edges[1:-1]+=rng.uniform(-.171,.171,5)
+    for j,(south,north) in enumerate(zip(edges,edges[1:])):
+        cuts=np.linspace(-3.55,3.55,7)
+        cuts[1:-1]+=rng.uniform(-.32,.32,5)
+        for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
+            # Concentrate samples in the short bevel around the worn centre.
+            t=.5+.5*np.sin(np.linspace(-math.pi/2,math.pi/2,19))
+            x,y=np.meshgrid(a+.006+t*(b-a-.012),south+.006+t*(north-south-.012))
+            x+=.024*np.sin(y*4.2+j)+.006*np.sin(y*19)
+            y+=.019*np.sin(3*x)+.014*np.sin(x*6.3)
+            dx=np.minimum(x-x[:,:1],x[:,-1:]-x)
+            dy=np.minimum(y-y[:1],y[-1:]-y)
+            rim=np.minimum(dx,dy)
+            d=abs(x-.125*np.sin(y+.7))-.535
+            track=np.exp(-(d/(.128+.047*np.sin(.41*y+.91)))**2)
+            lip=np.exp(-((abs(d)-.158)/.059)**2)
             grit=noise2(x*18,y*18,33)
             worn=noise2(3*x,3*y,42)
-            z=rng.uniform(.046,.069)+.006*grit+.012*worn-.026*track
-            z-=np.exp(-rim*29)*(.062+.027*grit)
+            fracture=np.exp(-((dx+dy)/rng.uniform(.087,.22))**2)
+            z=rng.uniform(.057,.078)+.006*grit+.012*worn-.033*track
+            z-=np.exp(-rim*34)*(.069+.033*grit)+fracture*(.061+.037*worn)
+            # Fractures run inward from a single edge and feather out.
+            crack=dx+.18*dy+.057*grit-.17
+            split=np.exp(-(crack/.032)**2)*np.clip(.92-2.1*dy,0,1)
+            z+=.009*lip-.042*split
             q=np.stack([x,y,z],2)
-            uv=np.stack([x*.47+rng.random(),.64+(y-y.mean())*.47],2)
-            colour=(.93+.23*worn-.28*track+.08*grit-.41*np.exp(-rim*27))
-            m.grid(BRINE,q,uv,colour[...,None]*[.96,.91,.79],True)
+            tex=x if i%2 else y
+            u=y if i%2 else x
+            uv=np.stack([u*.48+rng.random(),rng.uniform(.62,.72)+
+                         (tex-tex.mean())*.61/max(1.27,np.ptp(tex))],2)
+            colour=np.clip(.63+.18*worn-.45*track+.24*lip-.32*split+.058*grit-.44*np.exp(-rim*29),.08,1.4)
+            m.grid(BRINE,q,uv,colour[...,None]*[.79,.84,.87],True)
+            for k in range(7):
+                origin=q[rng.integers(1,4),rng.integers(1,5)].copy()
+                origin[2]=.007
+                _shale(m,rng,origin,rng.uniform(.019,.051))
     return m
 
 
@@ -421,4 +447,35 @@ def seasoning(seed):
         for x in (-2.84,-2.71,-.19,.19,2.71,2.84):
             craft.turned(m,(x,side*.093,0),(0,side,0),[(0,.036),(.042,.034),(.049,.026)],
                          WOOD,"end",8,.79)
+    return m
+
+
+def barn_lip():
+    from vs_stock import BRINE
+    m=Mesh()
+    x,y=np.meshgrid(np.linspace(-.83,.83,81),np.linspace(-.12,.083,13))
+    d=abs(x+.031)-.535
+    wear=np.exp(-(d/.102)**2)
+    z=.068-.034*wear-.087*((y+.019)/.101)**6+.007*np.sin(31*x)
+    p=np.stack([x,y,z],2)
+    col=(.78-.5*wear)[...,None]*[.79,.84,.87]
+    m.grid(BRINE,p,p[...,:2]*.51+[0,.72],col,True)
+    return m
+
+
+def corbels(span=7.16):
+    """Shouldered oak seats carry the outer end of each diagonal under the tie."""
+    m=Mesh()
+    for sign in (-1,1):
+        x=sign*(span*.5-.16)
+        for y in (-.078,.078):
+            craft.member(m,(x-sign*.08,y,-.119),(x-sign*1.09,y,-.119),
+                         .131,.143,DARK,"beam1",arris=.017)
+            craft.member(m,(x,y,-.953),(x,y,-.195),.139,.195,WOOD,"beam0",arris=.019)
+            craft.member(m,(x-sign*.071,y,-.689),(x-sign*.692,y,-.082),
+                         .098,.168,WOOD,"beam0",arris=.013)
+        for a,b in ((.126,-.126),(.21,-.57),(.626,-.146),(.974,-.12)):
+            c=np.array([x-sign*a,0,b])
+            craft.hoop(m,c,(1,0,0) if b>-.3 else (-sign,0,1),.314,.197,.052,BRZ,"strap")
+            craft.pin(m,c-[0,.182,0],c+[0,.182,0],.028,BRZ,"plate")
     return m

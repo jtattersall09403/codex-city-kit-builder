@@ -7079,28 +7079,28 @@
    408
   ]
  },
- "ARGVsBarnStep": {
-  "model": "Argonia\\Velothi\\ARGVsBarnStep.nif",
+ "ARGVsBarnLip": {
+  "model": "Argonia\\Velothi\\ARGVsBarnLip.nif",
   "sig": "STAT",
   "obnd": [
-   -75,
-   -73,
+   -59,
    -9,
-   75,
-   0,
-   10
+   -5,
+   59,
+   6,
+   6
   ]
  },
  "ARGVsBarnWear": {
   "model": "Argonia\\Velothi\\ARGVsBarnWear.nif",
   "sig": "STAT",
   "obnd": [
-   -248,
-   -248,
-   -5,
-   248,
-   248,
-   6
+   -252,
+   -252,
+   -9,
+   251,
+   251,
+   7
   ]
  },
  "ARGVsLanternShoe": {
@@ -7120,10 +7120,10 @@
   "sig": "STAT",
   "obnd": [
    -250,
-   -249,
-   280,
+   -248,
+   278,
    250,
-   249,
+   248,
    408
   ]
  },
@@ -7281,6 +7281,18 @@
    241,
    12,
    12
+  ]
+ },
+ "ARGVsBraceSeats": {
+  "model": "Argonia\\Velothi\\ARGVsBraceSeats.nif",
+  "sig": "STAT",
+  "obnd": [
+   -247,
+   -15,
+   -67,
+   247,
+   15,
+   0
   ]
  },
  "ARGVsTieChecks27": {

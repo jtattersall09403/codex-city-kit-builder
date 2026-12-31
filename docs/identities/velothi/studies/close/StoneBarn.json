@@ -2,28 +2,28 @@
  "leave": "The windows must match the cuts in the outside. Keep the bare space under lock.",
  "study_sha": "d8df3e762273e7e0176064e199e6d641a70a7a6049f931a257dfc5b07b7c6d48",
  "renders": [
-  "yard155netch-farm-1.jpg",
-  "yard155netch-farm-2.jpg",
-  "yard155netch-farm-3.jpg",
-  "yard155netch-farm-4.jpg",
-  "yard155netch-farm-5.jpg",
-  "yard155netch-farm-6.jpg",
-  "yard155netch-farm-7.jpg",
-  "yard155netch-farm-8.jpg"
+  "yard158netch-farm-1.jpg",
+  "yard158netch-farm-2.jpg",
+  "yard158netch-farm-3.jpg",
+  "yard158netch-farm-4.jpg",
+  "yard158netch-farm-5.jpg",
+  "yard158netch-farm-6.jpg",
+  "yard158netch-farm-7.jpg",
+  "yard158netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "a6120bb409a19e17fd2952a7afe0b7e2fd514c1b25ae5fd1f9b5402713b21aea",
-  "e64cbb9889b1b0a79d8576c7598425eb057d914a5be55f4b9a54fe2796730ddd",
-  "dc0668c87155ad80516e8fa41909f08afc159b693f9eec88bcacc7f3f9610464",
-  "94b8dabaf96bad8f6ce7edfb27ed2357c442b26f66536767d81990eb5ed95ed9",
-  "780ed5e2880d087621d60682c7ef8eab9ee6a58c9a331b6d6e23317c8326292e",
-  "a79248532f8bc02f8efee87dfb3339616bbf4a1df0a594485cd6eccc12fbb7ee",
-  "0888ed609c6727ef3f022e0237f04433c50933dc4a4b83c547aefecc017ec641",
-  "6de4655d917c424a62307843193fa18e9d864d6bc5779ae8fb5bb4a6610fad2e"
+  "192079bf34642d6b63789e2d2deffdeb3b3ab9617bc6d9e40e245797690cbf2e",
+  "3d7fa09b377373ae8d2889bd7e194f4bc5c93fa223e495c0f86e0b753a96a0f3",
+  "82e8b59c0a11cdb35bd5e5fd33feb7e425b91cac8f7aa0e1c4954765c6923768",
+  "7d7ebc94c8c0dd444d188e1115e7a414f06f977614352c7191aa93a9ed347616",
+  "e4f307ec8ccb2e89efafde532893290789e45d6c166a5b2e1a2c36dc70523978",
+  "132b1f7cab63b62209d33872a6263815977c8e2a95cebf61211ff3a2567b98dc",
+  "7c7dc1a116e51d15b94b5b5edb777bd34c4d9edee347a0ecd82448e2fede749b",
+  "d40a78bf2407a2b2f5f47e8164cba38ce393deba9d4856503082f2be031dd900"
  ],
  "whole": {
-  "score": 92,
-  "says": "The jointed trusses, dressed window linings, banded piers and equipment give the barn depth. The large paving fields away from the sill have less local wear and relief, and roof slab edges are quite straight and sharp."
+  "score": 91,
+  "says": "The wall openings, fittings and piers have convincing depth. The roof still reads as regular thin plates, the timber corners are sharp throughout and the cart ruts have the same granular finish as the surrounding floor."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     4.6
    ],
    "render": 1,
-   "there": "Pinned knee with narrow diagonal strap, split beam and plate at post.",
-   "says": "Joint has comparable depth and more fasteners, though the post edges are clean.",
-   "score": 96
+   "there": "Pegged and double-strapped knee beneath a split tie.",
+   "says": "The exposed end of the diagonal bears against very little of the tie. The study has a broader seat and worn edges.",
+   "score": 91
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     6.3
    ],
    "render": 2,
-   "there": "Deeply grained beam and projecting peg below thin square roof edges.",
-   "says": "The study has individually rounded and battered slab lips and more erosion along the timber. The straight dark seams here sometimes run past one another.",
-   "score": 85
+   "there": "Grid of speckled roof slabs over a pegged beam.",
+   "says": "Thin planar slab ends and sharp straight joints lack the chipped thickness and uneven bedding visible overhead in the study.",
+   "score": 86
   },
   {
    "square": "A3",
@@ -64,8 +64,8 @@
     7
    ],
    "render": 3,
-   "there": "Folded plate, bolts and paired pegs on a checked timber below a second rafter.",
-   "says": "Fastening and grain are rich, with less variation on the leading edge of the beam and slab corners.",
+   "there": "Metal wrap below the upright, projecting pegs and long checks in the beam.",
+   "says": "The splits and fittings are detailed. The study also has crushed corners and abrasion along the bottom edge.",
    "score": 93
   },
   {
@@ -78,23 +78,23 @@
     4.6
    ],
    "render": 1,
-   "there": "Tie held by a plate above a double-braced corner with brass caps.",
-   "says": "More built-up hardware balances the cleaner edges.",
-   "score": 96
+   "there": "Strapped knee below an upright cut off flush at the rafter.",
+   "says": "Only a corner of the diagonal meets the tie and the upper joint has little visible bearing compared with the study.",
+   "score": 89
   },
   {
    "square": "B1",
    "shows": "Left entrance pier, projecting cap, stacked rough blocks and continuous raised course.",
    "ours": [
-    3.4,
-    0,
-    5.6,
-    6.7
+    5.9,
+    3.7,
+    7.8,
+    10
    ],
-   "render": 7,
-   "there": "Faceted stack with uneven projecting bands, discoloration and a metal shoe.",
-   "says": "Stone courses and weathering have at least equal relief and variety.",
-   "score": 100
+   "render": 6,
+   "there": "Stacked stone pier with a rough cap and stepped collar.",
+   "says": "The individual broken profiles and local discoloration equal the study.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     10
    ],
    "render": 5,
-   "there": "Vent with stone-lined deep returns and a projecting sill and lintel.",
-   "says": "Well separated pieces and richly worn faces match the depth of the study.",
-   "score": 99
+   "there": "Vent with deep block returns and a projecting sill.",
+   "says": "The recess and separate worn sill courses give as much depth as the study.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     9.6
    ],
    "render": 4,
-   "there": "Sill projecting over deeply jointed masonry, pier with a broken shoulder and bracket above.",
-   "says": "Block contours and irregular facets add as much character as the study wall staining.",
-   "score": 97
+   "there": "Vent sill above irregular courses and a capped corner pier.",
+   "says": "The chipped pier and stained joints give comparable relief and wear.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -134,8 +134,8 @@
     8.9
    ],
    "render": 6,
-   "there": "Caged pendant with lobed ribs, pointed cap, curled bracket and finial.",
-   "says": "The detailed suspension and shaped cage balance the simpler pane surfaces.",
+   "there": "Faceted lantern under a peaked hood on a scrolled support.",
+   "says": "Cage divisions and bracket curves carry comparable detail.",
    "score": 96
   },
   {
@@ -148,52 +148,52 @@
     8.9
    ],
    "render": 8,
-   "there": "Radial riveted straps, large boss, dark plank field and stepped jamb.",
-   "says": "More intricate metalwork and layered frame compensate for less distinct plank wear.",
-   "score": 97
+   "there": "Painted leaf with radial straps, rivets and a raised frame.",
+   "says": "The metal pattern is intricate but individual board edges and wear at the foot are less legible than in the study.",
+   "score": 92
   },
   {
    "square": "C2",
    "shows": "Left paving with worn wet surfaces, broken seams and raised sill.",
    "ours": [
-    2,
-    8,
-    5,
+    0,
+    4,
+    5.7,
     10
    ],
-   "render": 8,
-   "there": "Broken paving by the sill ending abruptly against mottled slabs.",
-   "says": "Individual stones have depth but wear ends in a sharp patch and adjacent flags lack distinct surface polish.",
+   "render": 7,
+   "there": "Ruts cut across deeply separated floor slabs.",
+   "says": "The wheel hollows retain the coarse grain of the margins. The study shows smooth worn patches edged with small chips.",
    "score": 87
   },
   {
    "square": "C3",
    "shows": "Right paving, pitted flags with glints in the hollows and chipped front edge.",
    "ours": [
-    4.7,
-    7.4,
-    8,
+    4.5,
+    3.7,
+    10,
     10
    ],
-   "render": 1,
-   "there": "Large round-edged flags with long grooves and repeated patches of grain.",
-   "says": "The study has chipped corners, varied joints and patches of polished wear along the cart route. These flags have very similar rough surfaces and regular troughs throughout.",
-   "score": 74
+   "render": 7,
+   "there": "Rounded paving stones with mottled faces and broad gaps.",
+   "says": "The repeated convex profiles and similar grain across faces lack the varied flat wear and broken rims of the study.",
+   "score": 89
   },
   {
    "square": "C4",
    "shows": "Right entrance paving meeting mottled foot of wall with weathered threshold.",
    "ours": [
-    4,
-    4,
-    9,
+    5.5,
+    5.3,
+    9.4,
     10
    ],
-   "render": 7,
-   "there": "Rounded paving meets a stained two-course base with dark deposits along its foot.",
-   "says": "Good buildup on the wall, but fewer fractured joints and little change of paving texture approaching the wall.",
-   "score": 89
+   "render": 8,
+   "there": "Flags abutting a stained stepped base beside the door.",
+   "says": "The staining holds up but the entrance lacks a distinct battered lip across the sill.",
+   "score": 94
   }
  ],
- "whole_sha": "dbacfe7cff016489a89d3386b1c3c50bf599f8f71358023ab27fdff26b08ff58"
+ "whole_sha": "f5f30cc1c0fa7633524028f33fd70a84aa1c0c33012407894667b53b29018f9a"
 }

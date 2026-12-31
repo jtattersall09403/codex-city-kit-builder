@@ -15,8 +15,9 @@ def barn(s):
              dict(who=family, before="the last harvest", use="store", open="locked", lock="key", gives=[]),
              ambient=(.31,.30,.26))
     r.put("BarnRoom", F.barn_room, big=True)
-    from vs_crook import threshold
-    r.put("BarnStep",threshold,0,-3.64,P)
+    # The worn floor carries both wheel beds to the doors. A narrow
+    # rebated lip continues them beneath the moving leaf.
+    r.put("BarnLip",F.barn_lip,0,-3.59)
     r.put("BarnWear",lambda:F.worn_floor(17),big=True)
     r.put("LanternShoe",F.bolt_trim,3.56,-2.13,-P/2,2.63)
     r.put("BarnTiles",F.ceiling)
@@ -34,6 +35,7 @@ def barn(s):
         j=round(y*10)
         r.put(f"TieChecks{j+40}",lambda j=j:F.seasoning(65+j),0,y,0,3.11)
         r.put("TieShoes",F.tie_shoes,0,y,0,3.11)
+        r.put("BraceSeats",F.corbels,0,y,0,3.11)
     r.door("velothi/barn/in",0,-3.74,0,P,"back to the bend", "velothi/barn")
     r.zone("A",(-3.58,-3.58,0),(3.58,3.58,5.7))
     r.no_loose = "Crooked Causeway calls for a bare, lockable barn. The threshing floor has been swept and the last crop carried out."

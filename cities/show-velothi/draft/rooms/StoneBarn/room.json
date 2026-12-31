@@ -252,16 +252,16 @@
    "section": "velothi/StoneBarn"
   },
   {
-   "id": "velothi/9c9e990e9d71cfa9",
-   "mesh": "ARGVsBarnStep",
+   "id": "velothi/82c3bc056d0704eb",
+   "mesh": "ARGVsBarnLip",
    "type": "STAT",
    "slot": null,
    "position": [
     0.0,
-    -3.64,
+    -3.59,
     0.0
    ],
-   "yaw": 3.14159,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/StoneBarn"
   },
@@ -574,6 +574,20 @@
    "section": "velothi/StoneBarn"
   },
   {
+   "id": "velothi/5901db326a401736",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
    "id": "velothi/05892f3d412a741d",
    "mesh": "ARGVsTieChecks27",
    "type": "STAT",
@@ -590,6 +604,20 @@
   {
    "id": "velothi/0157aad1ab8934b5",
    "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/bf2936630a48c7cf",
+   "mesh": "ARGVsBraceSeats",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -630,6 +658,20 @@
    "section": "velothi/StoneBarn"
   },
   {
+   "id": "velothi/642601003e70231e",
+   "mesh": "ARGVsBraceSeats",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.289,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
    "id": "velothi/c8d7281b2e2b9851",
    "mesh": "ARGVsTieChecks74",
    "type": "STAT",
@@ -646,6 +688,20 @@
   {
    "id": "velothi/9107957f30096899",
    "mesh": "ARGVsTieShoes",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.42,
+    3.11
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/StoneBarn"
+  },
+  {
+   "id": "velothi/c703ffde9faa4756",
+   "mesh": "ARGVsBraceSeats",
    "type": "STAT",
    "slot": null,
    "position": [

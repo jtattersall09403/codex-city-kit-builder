@@ -499,3 +499,9 @@ The standalone plant check now reports zero faults in all 13 spaces after identi
 The locked StoneBarn rose from 67 and 61.17 to 92 and 92.4. I kept its ten measured wall fittings, four light sources and bare threshing floor. I added vent jambs, damp courses, end piers, shoes and pegs, deepened the roof joints and fitted the lantern cap and finial. I inspected eight views after each change. The first new floor still repeats its edges and the route across the threshold needs a more continuous trace. The walk found no faults in 173 points.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 16:54 UTC
+
+Three barn passes. I staggered the joints and fractured flag corners. The earlier threshold broke the wheel tracks so I dropped it to a worn lip and carried the two marks into the doorway. I seated both braces under the tie on paired oak cheeks and gave the ceiling slabs a broken bevel. Eight views inspected each time. The latest reading remains short at 91 and 92.3 for roof edges and rough cart tracks. The floor remains bare with ten measured fittings off the floor. Check the curing house next in this same farm, where the rack and the brine still need their own close views.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
