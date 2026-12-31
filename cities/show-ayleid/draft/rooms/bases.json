@@ -83,7 +83,7 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive0LPress0.nif",
   "obnd": [
    -98,
-   -3,
+   84,
    0,
    -59,
    178,
@@ -109,7 +109,7 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive0RPress0.nif",
   "obnd": [
    59,
-   -3,
+   84,
    0,
    98,
    178,
@@ -163,9 +163,22 @@
    -98,
    -3,
    0,
-   -42,
+   -41,
    178,
    143
+  ]
+ },
+ "ARGAyArchive1LSheets0p0": {
+  "edid": "ARGAyArchive1LSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArchive1LSheets0p0.nif",
+  "obnd": [
+   -92,
+   18,
+   0,
+   -42,
+   41,
+   28
   ]
  },
  "ARGAyArchive1LWall": {
@@ -226,11 +239,11 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive2Flight.nif",
   "obnd": [
    -98,
-   0,
-   -82,
+   -1,
+   -80,
    98,
-   147,
-   -10
+   148,
+   -7
   ]
  },
  "ARGAyArchive2LPress0": {
@@ -350,6 +363,19 @@
    143
   ]
  },
+ "ARGAyArchive3RSheets0p0": {
+  "edid": "ARGAyArchive3RSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArchive3RSheets0p0.nif",
+  "obnd": [
+   69,
+   145,
+   107,
+   89,
+   170,
+   132
+  ]
+ },
  "ARGAyArchive3RWall": {
   "edid": "ARGAyArchive3RWall",
   "sig": "STAT",
@@ -382,11 +408,11 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive4Flight.nif",
   "obnd": [
    -98,
-   0,
-   -113,
+   -1,
+   -112,
    98,
-   217,
-   -10
+   218,
+   -7
   ]
  },
  "ARGAyArchive4LPress0": {
@@ -413,6 +439,19 @@
    -59,
    220,
    64
+  ]
+ },
+ "ARGAyArchive4LSheets1p0": {
+  "edid": "ARGAyArchive4LSheets1p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArchive4LSheets1p0.nif",
+  "obnd": [
+   -96,
+   124,
+   29,
+   -71,
+   156,
+   49
   ]
  },
  "ARGAyArchive4LWall": {
@@ -486,11 +525,11 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive5Flight.nif",
   "obnd": [
    -98,
-   0,
-   -113,
+   -1,
+   -112,
    98,
-   217,
-   -10
+   218,
+   -7
   ]
  },
  "ARGAyArchive5LPress0": {
@@ -610,30 +649,30 @@
    143
   ]
  },
- "ARGAyArchive6LSheets0p123": {
-  "edid": "ARGAyArchive6LSheets0p123",
+ "ARGAyArchive6LSheets0p0": {
+  "edid": "ARGAyArchive6LSheets0p0",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyArchive6LSheets0p123.nif",
+  "model": "Argonia\\Ayleid\\ARGAyArchive6LSheets0p0.nif",
   "obnd": [
    -96,
-   13,
-   13,
-   -63,
-   183,
-   69
+   21,
+   44,
+   -66,
+   174,
+   98
   ]
  },
- "ARGAyArchive6LSheets0p246": {
-  "edid": "ARGAyArchive6LSheets0p246",
+ "ARGAyArchive6LSheets0p1": {
+  "edid": "ARGAyArchive6LSheets0p1",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyArchive6LSheets0p246.nif",
+  "model": "Argonia\\Ayleid\\ARGAyArchive6LSheets0p1.nif",
   "obnd": [
    -96,
    14,
-   44,
-   -63,
-   183,
-   132
+   76,
+   -67,
+   182,
+   131
   ]
  },
  "ARGAyArchive6LWall": {
@@ -668,11 +707,11 @@
   "model": "Argonia\\Ayleid\\ARGAyArchive7Flight.nif",
   "obnd": [
    -98,
-   0,
-   -117,
+   -1,
+   -115,
    98,
-   224,
-   -10
+   225,
+   -8
   ]
  },
  "ARGAyArchive7LPress0": {
@@ -792,6 +831,19 @@
    143
   ]
  },
+ "ARGAyArchive8LSheets0p0": {
+  "edid": "ARGAyArchive8LSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArchive8LSheets0p0.nif",
+  "obnd": [
+   -88,
+   14,
+   107,
+   -69,
+   151,
+   133
+  ]
+ },
  "ARGAyArchive8LWall": {
   "edid": "ARGAyArchive8LWall",
   "sig": "STAT",
@@ -909,6 +961,19 @@
    143
   ]
  },
+ "ARGAyArmBooks0LSheets0p0": {
+  "edid": "ARGAyArmBooks0LSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmBooks0LSheets0p0.nif",
+  "obnd": [
+   -93,
+   20,
+   107,
+   -69,
+   121,
+   133
+  ]
+ },
  "ARGAyArmBooks0LWall": {
   "edid": "ARGAyArmBooks0LWall",
   "sig": "STAT",
@@ -933,6 +998,19 @@
    98,
    178,
    143
+  ]
+ },
+ "ARGAyArmBooks0RSheets0p0": {
+  "edid": "ARGAyArmBooks0RSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmBooks0RSheets0p0.nif",
+  "obnd": [
+   69,
+   145,
+   107,
+   88,
+   154,
+   132
   ]
  },
  "ARGAyArmBooks0RWall": {
@@ -982,9 +1060,22 @@
    -98,
    -3,
    0,
-   -41,
+   -42,
    178,
    143
+  ]
+ },
+ "ARGAyArmBooks1LSheets0p0": {
+  "edid": "ARGAyArmBooks1LSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmBooks1LSheets0p0.nif",
+  "obnd": [
+   -92,
+   18,
+   0,
+   -41,
+   65,
+   33
   ]
  },
  "ARGAyArmBooks1LWall": {
@@ -1065,17 +1156,30 @@
    143
   ]
  },
- "ARGAyArmRolls0LSheets0p123": {
-  "edid": "ARGAyArmRolls0LSheets0p123",
+ "ARGAyArmRolls0LSheets0p0": {
+  "edid": "ARGAyArmRolls0LSheets0p0",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyArmRolls0LSheets0p123.nif",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls0LSheets0p0.nif",
   "obnd": [
    -96,
-   15,
-   13,
-   -63,
-   162,
-   100
+   14,
+   53,
+   -67,
+   160,
+   129
+  ]
+ },
+ "ARGAyArmRolls0LSheets0p1": {
+  "edid": "ARGAyArmRolls0LSheets0p1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls0LSheets0p1.nif",
+  "obnd": [
+   -96,
+   18,
+   107,
+   -67,
+   103,
+   128
   ]
  },
  "ARGAyArmRolls0LWall": {
@@ -1104,17 +1208,30 @@
    143
   ]
  },
- "ARGAyArmRolls0RSheets0p123": {
-  "edid": "ARGAyArmRolls0RSheets0p123",
+ "ARGAyArmRolls0RSheets0p0": {
+  "edid": "ARGAyArmRolls0RSheets0p0",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyArmRolls0RSheets0p123.nif",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls0RSheets0p0.nif",
   "obnd": [
-   63,
-   16,
+   66,
    13,
+   44,
    96,
-   159,
-   100
+   155,
+   129
+  ]
+ },
+ "ARGAyArmRolls0RSheets0p1": {
+  "edid": "ARGAyArmRolls0RSheets0p1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls0RSheets0p1.nif",
+  "obnd": [
+   67,
+   60,
+   107,
+   96,
+   156,
+   129
   ]
  },
  "ARGAyArmRolls0RWall": {
@@ -1169,17 +1286,30 @@
    143
   ]
  },
- "ARGAyArmRolls1LSheets0p123": {
-  "edid": "ARGAyArmRolls1LSheets0p123",
+ "ARGAyArmRolls1LSheets0p0": {
+  "edid": "ARGAyArmRolls1LSheets0p0",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyArmRolls1LSheets0p123.nif",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls1LSheets0p0.nif",
   "obnd": [
    -96,
    16,
-   13,
-   -63,
-   157,
-   100
+   44,
+   -67,
+   160,
+   129
+  ]
+ },
+ "ARGAyArmRolls1LSheets0p1": {
+  "edid": "ARGAyArmRolls1LSheets0p1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls1LSheets0p1.nif",
+  "obnd": [
+   -96,
+   17,
+   107,
+   -66,
+   101,
+   130
   ]
  },
  "ARGAyArmRolls1LWall": {
@@ -1206,6 +1336,19 @@
    98,
    178,
    143
+  ]
+ },
+ "ARGAyArmRolls1RSheets0p0": {
+  "edid": "ARGAyArmRolls1RSheets0p0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArmRolls1RSheets0p0.nif",
+  "obnd": [
+   66,
+   68,
+   107,
+   96,
+   158,
+   130
   ]
  },
  "ARGAyArmRolls1RWall": {

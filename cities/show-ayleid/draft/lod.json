@@ -79,6 +79,36 @@
   "far": 32,
   "shapes": 1
  },
+ "ARGAyCleftRootsEast0": {
+  "full": 1704,
+  "far": 228,
+  "shapes": 1
+ },
+ "ARGAyCleftRootsEast1": {
+  "full": 1705,
+  "far": 227,
+  "shapes": 1
+ },
+ "ARGAyCleftRootsEast2": {
+  "full": 1704,
+  "far": 228,
+  "shapes": 1
+ },
+ "ARGAyCleftRootsWest0": {
+  "full": 1704,
+  "far": 228,
+  "shapes": 1
+ },
+ "ARGAyCleftRootsWest1": {
+  "full": 1704,
+  "far": 228,
+  "shapes": 1
+ },
+ "ARGAyCleftRootsWest2": {
+  "full": 1706,
+  "far": 228,
+  "shapes": 1
+ },
  "ARGAyCreekWay": {
   "full": 954,
   "far": 126,
@@ -175,12 +205,12 @@
   "shapes": 1
  },
  "ARGAyGore11": {
-  "full": 1768,
+  "full": 1769,
   "far": 236,
   "shapes": 1
  },
  "ARGAyGore12": {
-  "full": 3227,
+  "full": 3226,
   "far": 412,
   "shapes": 1
  },
@@ -190,23 +220,23 @@
   "shapes": 1
  },
  "ARGAyGore14": {
-  "full": 2859,
+  "full": 2858,
   "far": 359,
   "shapes": 1
  },
  "ARGAyGore15": {
-  "full": 3882,
-  "far": 500,
+  "full": 3885,
+  "far": 501,
   "shapes": 1
  },
  "ARGAyGore3": {
-  "full": 4187,
+  "full": 4186,
   "far": 536,
   "shapes": 1
  },
  "ARGAyGore4": {
-  "full": 3043,
-  "far": 385,
+  "full": 3042,
+  "far": 384,
   "shapes": 1
  },
  "ARGAyGore5": {
@@ -240,33 +270,33 @@
   "shapes": 1
  },
  "ARGAyIndexGravel": {
-  "full": 5640,
-  "far": 756,
+  "full": 2805,
+  "far": 375,
   "shapes": 1
  },
  "ARGAyLibraryVaultRib": {
-  "full": 3616,
-  "far": 484,
+  "full": 3605,
+  "far": 483,
   "shapes": 1
  },
  "ARGAyLitter0": {
-  "full": 5220,
-  "far": 700,
+  "full": 4835,
+  "far": 647,
   "shapes": 1
  },
  "ARGAyLitter1": {
-  "full": 5220,
-  "far": 700,
+  "full": 4825,
+  "far": 647,
   "shapes": 1
  },
  "ARGAyLitter2": {
-  "full": 5220,
-  "far": 700,
+  "full": 4815,
+  "far": 645,
   "shapes": 1
  },
  "ARGAyLitter3": {
-  "full": 5220,
-  "far": 700,
+  "full": 4890,
+  "far": 656,
   "shapes": 1
  },
  "ARGAyLoft": {
@@ -359,6 +389,16 @@
   "far": 517,
   "shapes": 1
  },
+ "ARGAyShellBreakEast": {
+  "full": 3078,
+  "far": 412,
+  "shapes": 1
+ },
+ "ARGAyShellBreakWest": {
+  "full": 3078,
+  "far": 410,
+  "shapes": 1
+ },
  "ARGAySilt": {
   "full": 1566,
   "far": 209,
@@ -382,6 +422,16 @@
  "ARGAyStage": {
   "full": 4572,
   "far": 613,
+  "shapes": 1
+ },
+ "ARGAyTornArch0": {
+  "full": 4609,
+  "far": 618,
+  "shapes": 1
+ },
+ "ARGAyTornArch4": {
+  "full": 4719,
+  "far": 633,
   "shapes": 1
  },
  "ARGAyTusk0": {

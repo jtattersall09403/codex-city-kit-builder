@@ -1300,7 +1300,7 @@
   },
   {
    "id": "ayleid/BookTunnels/9",
-   "mesh": "ARGAyArchive1LPress0",
+   "mesh": "ARGAyArchive1LSheets0p0",
    "type": "STAT",
    "position": [
     0.0,
@@ -1311,7 +1311,7 @@
   },
   {
    "id": "ayleid/BookTunnels/10",
-   "mesh": "ARGAyArchive1RWall",
+   "mesh": "ARGAyArchive1LPress0",
    "type": "STAT",
    "position": [
     0.0,
@@ -1322,7 +1322,7 @@
   },
   {
    "id": "ayleid/BookTunnels/11",
-   "mesh": "ARGAyArchive1RPress0",
+   "mesh": "ARGAyArchive1RWall",
    "type": "STAT",
    "position": [
     0.0,
@@ -1333,6 +1333,17 @@
   },
   {
    "id": "ayleid/BookTunnels/12",
+   "mesh": "ARGAyArchive1RPress0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -1715.0,
+    350.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/13",
    "mesh": "ARGAyArchive2Flight",
    "type": "STAT",
    "position": [
@@ -1343,7 +1354,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/13",
+   "id": "ayleid/BookTunnels/14",
    "mesh": "ARGAyArchive2Fan",
    "type": "STAT",
    "position": [
@@ -1354,7 +1365,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/14",
+   "id": "ayleid/BookTunnels/15",
    "mesh": "ARGAyArchive2LWall",
    "type": "STAT",
    "position": [
@@ -1365,7 +1376,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/15",
+   "id": "ayleid/BookTunnels/16",
    "mesh": "ARGAyArchive2LPress0",
    "type": "STAT",
    "position": [
@@ -1376,7 +1387,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/16",
+   "id": "ayleid/BookTunnels/17",
    "mesh": "ARGAyArchive2LPress1",
    "type": "STAT",
    "position": [
@@ -1387,7 +1398,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/17",
+   "id": "ayleid/BookTunnels/18",
    "mesh": "ARGAyArchive2RWall",
    "type": "STAT",
    "position": [
@@ -1398,7 +1409,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/18",
+   "id": "ayleid/BookTunnels/19",
    "mesh": "ARGAyArchive2RPress0",
    "type": "STAT",
    "position": [
@@ -1409,7 +1420,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/19",
+   "id": "ayleid/BookTunnels/20",
    "mesh": "ARGAyArchive2RPress1",
    "type": "STAT",
    "position": [
@@ -1420,7 +1431,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/20",
+   "id": "ayleid/BookTunnels/21",
    "mesh": "ARGAyArchive3Flight",
    "type": "STAT",
    "position": [
@@ -1431,7 +1442,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/21",
+   "id": "ayleid/BookTunnels/22",
    "mesh": "ARGAyArchive3Fan",
    "type": "STAT",
    "position": [
@@ -1442,7 +1453,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/22",
+   "id": "ayleid/BookTunnels/23",
    "mesh": "ARGAyArchive3RWall",
    "type": "STAT",
    "position": [
@@ -1453,7 +1464,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/23",
+   "id": "ayleid/BookTunnels/24",
+   "mesh": "ARGAyArchive3RSheets0p0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -1393.0,
+    287.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/25",
    "mesh": "ARGAyArchive3RPress0",
    "type": "STAT",
    "position": [
@@ -1464,7 +1486,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/24",
+   "id": "ayleid/BookTunnels/26",
    "mesh": "ARGAyArchive4Flight",
    "type": "STAT",
    "position": [
@@ -1475,7 +1497,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/25",
+   "id": "ayleid/BookTunnels/27",
    "mesh": "ARGAyArchive4Fan",
    "type": "STAT",
    "position": [
@@ -1486,7 +1508,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/26",
+   "id": "ayleid/BookTunnels/28",
    "mesh": "ARGAyArchive4LWall",
    "type": "STAT",
    "position": [
@@ -1497,7 +1519,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/27",
+   "id": "ayleid/BookTunnels/29",
    "mesh": "ARGAyArchive4LPress0",
    "type": "STAT",
    "position": [
@@ -1508,30 +1530,8 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/28",
-   "mesh": "ARGAyArchive4LPress1",
-   "type": "STAT",
-   "position": [
-    0.0,
-    -1197.0,
-    287.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/29",
-   "mesh": "ARGAyArchive4RWall",
-   "type": "STAT",
-   "position": [
-    0.0,
-    -1197.0,
-    287.0
-   ],
-   "yaw": -0.0
-  },
-  {
    "id": "ayleid/BookTunnels/30",
-   "mesh": "ARGAyArchive4RPress0",
+   "mesh": "ARGAyArchive4LSheets1p0",
    "type": "STAT",
    "position": [
     0.0,
@@ -1542,7 +1542,7 @@
   },
   {
    "id": "ayleid/BookTunnels/31",
-   "mesh": "ARGAyArchive4RPress1",
+   "mesh": "ARGAyArchive4LPress1",
    "type": "STAT",
    "position": [
     0.0,
@@ -1553,6 +1553,39 @@
   },
   {
    "id": "ayleid/BookTunnels/32",
+   "mesh": "ARGAyArchive4RWall",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -1197.0,
+    287.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/33",
+   "mesh": "ARGAyArchive4RPress0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -1197.0,
+    287.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/34",
+   "mesh": "ARGAyArchive4RPress1",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -1197.0,
+    287.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/35",
    "mesh": "ARGAyArchive5Flight",
    "type": "STAT",
    "position": [
@@ -1563,7 +1596,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/33",
+   "id": "ayleid/BookTunnels/36",
    "mesh": "ARGAyArchive5Fan",
    "type": "STAT",
    "position": [
@@ -1574,7 +1607,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/34",
+   "id": "ayleid/BookTunnels/37",
    "mesh": "ARGAyArchive5LWall",
    "type": "STAT",
    "position": [
@@ -1585,7 +1618,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/35",
+   "id": "ayleid/BookTunnels/38",
    "mesh": "ARGAyArchive5LPress0",
    "type": "STAT",
    "position": [
@@ -1596,7 +1629,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/36",
+   "id": "ayleid/BookTunnels/39",
    "mesh": "ARGAyArchive5LPress1",
    "type": "STAT",
    "position": [
@@ -1607,7 +1640,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/37",
+   "id": "ayleid/BookTunnels/40",
    "mesh": "ARGAyArchive5RWall",
    "type": "STAT",
    "position": [
@@ -1618,7 +1651,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/38",
+   "id": "ayleid/BookTunnels/41",
    "mesh": "ARGAyArchive5RPress0",
    "type": "STAT",
    "position": [
@@ -1629,7 +1662,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/39",
+   "id": "ayleid/BookTunnels/42",
    "mesh": "ARGAyArchive5RPress1",
    "type": "STAT",
    "position": [
@@ -1640,7 +1673,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/40",
+   "id": "ayleid/BookTunnels/43",
    "mesh": "ARGAyArchive6Flight",
    "type": "STAT",
    "position": [
@@ -1651,7 +1684,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/41",
+   "id": "ayleid/BookTunnels/44",
    "mesh": "ARGAyArchive6Fan",
    "type": "STAT",
    "position": [
@@ -1662,7 +1695,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/42",
+   "id": "ayleid/BookTunnels/45",
    "mesh": "ARGAyArchive6LWall",
    "type": "STAT",
    "position": [
@@ -1673,8 +1706,8 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/43",
-   "mesh": "ARGAyArchive6LSheets0p123",
+   "id": "ayleid/BookTunnels/46",
+   "mesh": "ARGAyArchive6LSheets0p0",
    "type": "STAT",
    "position": [
     0.0,
@@ -1684,8 +1717,8 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/44",
-   "mesh": "ARGAyArchive6LSheets0p246",
+   "id": "ayleid/BookTunnels/47",
+   "mesh": "ARGAyArchive6LSheets0p1",
    "type": "STAT",
    "position": [
     0.0,
@@ -1695,7 +1728,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/45",
+   "id": "ayleid/BookTunnels/48",
    "mesh": "ARGAyArchive6LPress0",
    "type": "STAT",
    "position": [
@@ -1706,7 +1739,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/46",
+   "id": "ayleid/BookTunnels/49",
    "mesh": "ARGAyArchive7Flight",
    "type": "STAT",
    "position": [
@@ -1717,7 +1750,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/47",
+   "id": "ayleid/BookTunnels/50",
    "mesh": "ARGAyArchive7Fan",
    "type": "STAT",
    "position": [
@@ -1728,7 +1761,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/48",
+   "id": "ayleid/BookTunnels/51",
    "mesh": "ARGAyArchive7LWall",
    "type": "STAT",
    "position": [
@@ -1739,7 +1772,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/49",
+   "id": "ayleid/BookTunnels/52",
    "mesh": "ARGAyArchive7LPress0",
    "type": "STAT",
    "position": [
@@ -1750,7 +1783,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/50",
+   "id": "ayleid/BookTunnels/53",
    "mesh": "ARGAyArchive7LPress1",
    "type": "STAT",
    "position": [
@@ -1761,7 +1794,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/51",
+   "id": "ayleid/BookTunnels/54",
    "mesh": "ARGAyArchive7RWall",
    "type": "STAT",
    "position": [
@@ -1772,7 +1805,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/52",
+   "id": "ayleid/BookTunnels/55",
    "mesh": "ARGAyArchive7RPress0",
    "type": "STAT",
    "position": [
@@ -1783,7 +1816,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/53",
+   "id": "ayleid/BookTunnels/56",
    "mesh": "ARGAyArchive7RPress1",
    "type": "STAT",
    "position": [
@@ -1794,7 +1827,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/54",
+   "id": "ayleid/BookTunnels/57",
    "mesh": "ARGAyArchive8Flight",
    "type": "STAT",
    "position": [
@@ -1805,7 +1838,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/55",
+   "id": "ayleid/BookTunnels/58",
    "mesh": "ARGAyArchive8Fan",
    "type": "STAT",
    "position": [
@@ -1816,7 +1849,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/56",
+   "id": "ayleid/BookTunnels/59",
    "mesh": "ARGAyArchive8LWall",
    "type": "STAT",
    "position": [
@@ -1827,7 +1860,18 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/57",
+   "id": "ayleid/BookTunnels/60",
+   "mesh": "ARGAyArchive8LSheets0p0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -343.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/61",
    "mesh": "ARGAyArchive8LPress0",
    "type": "STAT",
    "position": [
@@ -1838,7 +1882,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/58",
+   "id": "ayleid/BookTunnels/62",
    "mesh": "ARGAyArchive8RWall",
    "type": "STAT",
    "position": [
@@ -1849,7 +1893,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/59",
+   "id": "ayleid/BookTunnels/63",
    "mesh": "ARGAyArchive8RPress0",
    "type": "STAT",
    "position": [
@@ -1860,7 +1904,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/60",
+   "id": "ayleid/BookTunnels/64",
    "mesh": "ARGAyTombSill",
    "type": "STAT",
    "position": [
@@ -1871,7 +1915,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/61",
+   "id": "ayleid/BookTunnels/65",
    "mesh": "ARGAyGateLily",
    "type": "STAT",
    "position": [
@@ -1882,7 +1926,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/62",
+   "id": "ayleid/BookTunnels/66",
    "mesh": "ARGAyArchiveEntry",
    "type": "STAT",
    "position": [
@@ -1893,7 +1937,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/63",
+   "id": "ayleid/BookTunnels/67",
    "mesh": "ARGAyBookDoor",
    "type": "DOOR",
    "position": [
@@ -1904,7 +1948,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/64",
+   "id": "ayleid/BookTunnels/68",
    "mesh": "ARGAyTuskDoor",
    "type": "STAT",
    "position": [
@@ -1915,7 +1959,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/65",
+   "id": "ayleid/BookTunnels/69",
    "mesh": "ARGAyReadingFloor",
    "type": "STAT",
    "position": [
@@ -1926,51 +1970,51 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/66",
-   "mesh": "ARGAyReaderCoffer",
-   "type": "STAT",
-   "position": [
-    -763.0,
-    -1400.0,
-    538.3
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/67",
-   "mesh": "ARGAyReaderCoffer",
-   "type": "STAT",
-   "position": [
-    -763.0,
-    -1190.0,
-    538.3
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/68",
-   "mesh": "ARGAyReaderCoffer",
-   "type": "STAT",
-   "position": [
-    -553.0,
-    -1400.0,
-    538.3
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/69",
-   "mesh": "ARGAyReaderCoffer",
-   "type": "STAT",
-   "position": [
-    -553.0,
-    -1190.0,
-    538.3
-   ],
-   "yaw": -1.5708
-  },
-  {
    "id": "ayleid/BookTunnels/70",
+   "mesh": "ARGAyReaderCoffer",
+   "type": "STAT",
+   "position": [
+    -763.0,
+    -1400.0,
+    538.3
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/71",
+   "mesh": "ARGAyReaderCoffer",
+   "type": "STAT",
+   "position": [
+    -763.0,
+    -1190.0,
+    538.3
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/72",
+   "mesh": "ARGAyReaderCoffer",
+   "type": "STAT",
+   "position": [
+    -553.0,
+    -1400.0,
+    538.3
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/73",
+   "mesh": "ARGAyReaderCoffer",
+   "type": "STAT",
+   "position": [
+    -553.0,
+    -1190.0,
+    538.3
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/74",
    "mesh": "ARGAyArmBooks0Flight",
    "type": "STAT",
    "position": [
@@ -1981,7 +2025,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/71",
+   "id": "ayleid/BookTunnels/75",
    "mesh": "ARGAyArmBooks0Fan",
    "type": "STAT",
    "position": [
@@ -1992,7 +2036,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/72",
+   "id": "ayleid/BookTunnels/76",
    "mesh": "ARGAyArmBooks0LWall",
    "type": "STAT",
    "position": [
@@ -2003,7 +2047,18 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/73",
+   "id": "ayleid/BookTunnels/77",
+   "mesh": "ARGAyArmBooks0LSheets0p0",
+   "type": "STAT",
+   "position": [
+    -98.0,
+    -1295.0,
+    287.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/78",
    "mesh": "ARGAyArmBooks0LPress0",
    "type": "STAT",
    "position": [
@@ -2014,7 +2069,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/74",
+   "id": "ayleid/BookTunnels/79",
    "mesh": "ARGAyArmBooks0RWall",
    "type": "STAT",
    "position": [
@@ -2025,7 +2080,18 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/75",
+   "id": "ayleid/BookTunnels/80",
+   "mesh": "ARGAyArmBooks0RSheets0p0",
+   "type": "STAT",
+   "position": [
+    -98.0,
+    -1295.0,
+    287.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/81",
    "mesh": "ARGAyArmBooks0RPress0",
    "type": "STAT",
    "position": [
@@ -2036,7 +2102,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/76",
+   "id": "ayleid/BookTunnels/82",
    "mesh": "ARGAyArmBooks1Flight",
    "type": "STAT",
    "position": [
@@ -2047,7 +2113,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/77",
+   "id": "ayleid/BookTunnels/83",
    "mesh": "ARGAyArmBooks1Fan",
    "type": "STAT",
    "position": [
@@ -2058,7 +2124,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/78",
+   "id": "ayleid/BookTunnels/84",
    "mesh": "ARGAyArmBooks1LWall",
    "type": "STAT",
    "position": [
@@ -2069,7 +2135,18 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/79",
+   "id": "ayleid/BookTunnels/85",
+   "mesh": "ARGAyArmBooks1LSheets0p0",
+   "type": "STAT",
+   "position": [
+    -273.0,
+    -1295.0,
+    287.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/86",
    "mesh": "ARGAyArmBooks1LPress0",
    "type": "STAT",
    "position": [
@@ -2080,7 +2157,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/80",
+   "id": "ayleid/BookTunnels/87",
    "mesh": "ARGAyArmBooks1RWall",
    "type": "STAT",
    "position": [
@@ -2091,7 +2168,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/81",
+   "id": "ayleid/BookTunnels/88",
    "mesh": "ARGAyArmBooks1RPress0",
    "type": "STAT",
    "position": [
@@ -2102,7 +2179,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/82",
+   "id": "ayleid/BookTunnels/89",
    "mesh": "ARGAyReadingLintel",
    "type": "STAT",
    "position": [
@@ -2113,7 +2190,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/83",
+   "id": "ayleid/BookTunnels/90",
    "mesh": "ARGAyReadingLintel",
    "type": "STAT",
    "position": [
@@ -2124,7 +2201,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/84",
+   "id": "ayleid/BookTunnels/91",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2135,7 +2212,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/85",
+   "id": "ayleid/BookTunnels/92",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2146,7 +2223,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/86",
+   "id": "ayleid/BookTunnels/93",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2157,7 +2234,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/87",
+   "id": "ayleid/BookTunnels/94",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2168,7 +2245,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/88",
+   "id": "ayleid/BookTunnels/95",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2179,7 +2256,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/89",
+   "id": "ayleid/BookTunnels/96",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2190,7 +2267,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/90",
+   "id": "ayleid/BookTunnels/97",
    "mesh": "ARGAyArchiveReturn",
    "type": "STAT",
    "position": [
@@ -2201,7 +2278,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/91",
+   "id": "ayleid/BookTunnels/98",
    "mesh": "ARGAyArchiveReturn",
    "type": "STAT",
    "position": [
@@ -2212,7 +2289,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/92",
+   "id": "ayleid/BookTunnels/99",
    "mesh": "ARGAyReadingFloor",
    "type": "STAT",
    "position": [
@@ -2223,7 +2300,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/93",
+   "id": "ayleid/BookTunnels/100",
    "mesh": "ARGAyReaderCoffer",
    "type": "STAT",
    "position": [
@@ -2234,7 +2311,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/94",
+   "id": "ayleid/BookTunnels/101",
    "mesh": "ARGAyReaderCoffer",
    "type": "STAT",
    "position": [
@@ -2245,7 +2322,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/95",
+   "id": "ayleid/BookTunnels/102",
    "mesh": "ARGAyReaderCoffer",
    "type": "STAT",
    "position": [
@@ -2256,7 +2333,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/96",
+   "id": "ayleid/BookTunnels/103",
    "mesh": "ARGAyReaderCoffer",
    "type": "STAT",
    "position": [
@@ -2267,7 +2344,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/97",
+   "id": "ayleid/BookTunnels/104",
    "mesh": "ARGAyArmRolls0Flight",
    "type": "STAT",
    "position": [
@@ -2278,7 +2355,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/98",
+   "id": "ayleid/BookTunnels/105",
    "mesh": "ARGAyArmRolls0Fan",
    "type": "STAT",
    "position": [
@@ -2289,7 +2366,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/99",
+   "id": "ayleid/BookTunnels/106",
    "mesh": "ARGAyArmRolls0LWall",
    "type": "STAT",
    "position": [
@@ -2300,8 +2377,8 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/100",
-   "mesh": "ARGAyArmRolls0LSheets0p123",
+   "id": "ayleid/BookTunnels/107",
+   "mesh": "ARGAyArmRolls0LSheets0p0",
    "type": "STAT",
    "position": [
     98.0,
@@ -2311,7 +2388,18 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/101",
+   "id": "ayleid/BookTunnels/108",
+   "mesh": "ARGAyArmRolls0LSheets0p1",
+   "type": "STAT",
+   "position": [
+    98.0,
+    -665.0,
+    98.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/109",
    "mesh": "ARGAyArmRolls0LPress0",
    "type": "STAT",
    "position": [
@@ -2322,7 +2410,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/102",
+   "id": "ayleid/BookTunnels/110",
    "mesh": "ARGAyArmRolls0RWall",
    "type": "STAT",
    "position": [
@@ -2333,8 +2421,8 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/103",
-   "mesh": "ARGAyArmRolls0RSheets0p123",
+   "id": "ayleid/BookTunnels/111",
+   "mesh": "ARGAyArmRolls0RSheets0p0",
    "type": "STAT",
    "position": [
     98.0,
@@ -2344,7 +2432,18 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/104",
+   "id": "ayleid/BookTunnels/112",
+   "mesh": "ARGAyArmRolls0RSheets0p1",
+   "type": "STAT",
+   "position": [
+    98.0,
+    -665.0,
+    98.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/113",
    "mesh": "ARGAyArmRolls0RPress0",
    "type": "STAT",
    "position": [
@@ -2355,7 +2454,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/105",
+   "id": "ayleid/BookTunnels/114",
    "mesh": "ARGAyArmRolls1Flight",
    "type": "STAT",
    "position": [
@@ -2366,7 +2465,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/106",
+   "id": "ayleid/BookTunnels/115",
    "mesh": "ARGAyArmRolls1Fan",
    "type": "STAT",
    "position": [
@@ -2377,7 +2476,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/107",
+   "id": "ayleid/BookTunnels/116",
    "mesh": "ARGAyArmRolls1LWall",
    "type": "STAT",
    "position": [
@@ -2388,8 +2487,8 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/108",
-   "mesh": "ARGAyArmRolls1LSheets0p123",
+   "id": "ayleid/BookTunnels/117",
+   "mesh": "ARGAyArmRolls1LSheets0p0",
    "type": "STAT",
    "position": [
     273.0,
@@ -2399,7 +2498,18 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/109",
+   "id": "ayleid/BookTunnels/118",
+   "mesh": "ARGAyArmRolls1LSheets0p1",
+   "type": "STAT",
+   "position": [
+    273.0,
+    -665.0,
+    98.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/119",
    "mesh": "ARGAyArmRolls1LPress0",
    "type": "STAT",
    "position": [
@@ -2410,7 +2520,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/110",
+   "id": "ayleid/BookTunnels/120",
    "mesh": "ARGAyArmRolls1RWall",
    "type": "STAT",
    "position": [
@@ -2421,7 +2531,18 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/111",
+   "id": "ayleid/BookTunnels/121",
+   "mesh": "ARGAyArmRolls1RSheets0p0",
+   "type": "STAT",
+   "position": [
+    273.0,
+    -665.0,
+    98.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/122",
    "mesh": "ARGAyArmRolls1RPress0",
    "type": "STAT",
    "position": [
@@ -2432,7 +2553,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/112",
+   "id": "ayleid/BookTunnels/123",
    "mesh": "ARGAyReadingLintel",
    "type": "STAT",
    "position": [
@@ -2443,7 +2564,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/113",
+   "id": "ayleid/BookTunnels/124",
    "mesh": "ARGAyReadingLintel",
    "type": "STAT",
    "position": [
@@ -2454,7 +2575,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/114",
+   "id": "ayleid/BookTunnels/125",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2465,7 +2586,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/115",
+   "id": "ayleid/BookTunnels/126",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2476,7 +2597,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/116",
+   "id": "ayleid/BookTunnels/127",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2487,7 +2608,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/117",
+   "id": "ayleid/BookTunnels/128",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2498,7 +2619,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/118",
+   "id": "ayleid/BookTunnels/129",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2509,7 +2630,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/119",
+   "id": "ayleid/BookTunnels/130",
    "mesh": "ARGAyArchiveNiche",
    "type": "STAT",
    "position": [
@@ -2520,7 +2641,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/120",
+   "id": "ayleid/BookTunnels/131",
    "mesh": "ARGAyArchiveReturn",
    "type": "STAT",
    "position": [
@@ -2531,7 +2652,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/121",
+   "id": "ayleid/BookTunnels/132",
    "mesh": "ARGAyArchiveReturn",
    "type": "STAT",
    "position": [
@@ -2542,7 +2663,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/122",
+   "id": "ayleid/BookTunnels/133",
    "mesh": "ARGAyReaderPress0",
    "type": "STAT",
    "position": [
@@ -2553,7 +2674,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/123",
+   "id": "ayleid/BookTunnels/134",
    "mesh": "ARGAyReaderPress1",
    "type": "STAT",
    "position": [
@@ -2564,7 +2685,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/124",
+   "id": "ayleid/BookTunnels/135",
    "mesh": "ARGAyReedRelief",
    "type": "STAT",
    "position": [
@@ -2575,7 +2696,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/125",
+   "id": "ayleid/BookTunnels/136",
    "mesh": "ARGAyReedRelief",
    "type": "STAT",
    "position": [
@@ -2586,7 +2707,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/126",
+   "id": "ayleid/BookTunnels/137",
    "mesh": "ARGAyReaderStand",
    "type": "STAT",
    "position": [
@@ -2597,7 +2718,7 @@
    "yaw": 0.39
   },
   {
-   "id": "ayleid/BookTunnels/127",
+   "id": "ayleid/BookTunnels/138",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -2608,7 +2729,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/128",
+   "id": "ayleid/BookTunnels/139",
    "mesh": "ARGAyVellumPress0",
    "type": "STAT",
    "position": [
@@ -2619,7 +2740,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/129",
+   "id": "ayleid/BookTunnels/140",
    "mesh": "ARGAyVellumPress1",
    "type": "STAT",
    "position": [
@@ -2630,7 +2751,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/130",
+   "id": "ayleid/BookTunnels/141",
    "mesh": "ARGAyShelfBracket",
    "type": "STAT",
    "position": [
@@ -2641,7 +2762,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/131",
+   "id": "ayleid/BookTunnels/142",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2652,7 +2773,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/132",
+   "id": "ayleid/BookTunnels/143",
    "mesh": "ARGAyShelfBracket",
    "type": "STAT",
    "position": [
@@ -2663,7 +2784,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/133",
+   "id": "ayleid/BookTunnels/144",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2674,7 +2795,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/134",
+   "id": "ayleid/BookTunnels/145",
    "mesh": "ARGAyShelfBracket",
    "type": "STAT",
    "position": [
@@ -2685,7 +2806,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/135",
+   "id": "ayleid/BookTunnels/146",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2696,7 +2817,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/136",
+   "id": "ayleid/BookTunnels/147",
    "mesh": "ARGAyShelfBracket",
    "type": "STAT",
    "position": [
@@ -2707,7 +2828,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/137",
+   "id": "ayleid/BookTunnels/148",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2718,7 +2839,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/138",
+   "id": "ayleid/BookTunnels/149",
    "mesh": "ARGAyShelfBracket",
    "type": "STAT",
    "position": [
@@ -2729,7 +2850,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/139",
+   "id": "ayleid/BookTunnels/150",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2740,7 +2861,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/140",
+   "id": "ayleid/BookTunnels/151",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2751,7 +2872,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/141",
+   "id": "ayleid/BookTunnels/152",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2762,7 +2883,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/142",
+   "id": "ayleid/BookTunnels/153",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2773,7 +2894,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/143",
+   "id": "ayleid/BookTunnels/154",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2784,7 +2905,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/144",
+   "id": "ayleid/BookTunnels/155",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2795,7 +2916,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/145",
+   "id": "ayleid/BookTunnels/156",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2806,7 +2927,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/146",
+   "id": "ayleid/BookTunnels/157",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2817,7 +2938,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/147",
+   "id": "ayleid/BookTunnels/158",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2828,7 +2949,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/148",
+   "id": "ayleid/BookTunnels/159",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2839,7 +2960,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/149",
+   "id": "ayleid/BookTunnels/160",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2850,7 +2971,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/150",
+   "id": "ayleid/BookTunnels/161",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2861,7 +2982,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/151",
+   "id": "ayleid/BookTunnels/162",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2872,7 +2993,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/152",
+   "id": "ayleid/BookTunnels/163",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2883,7 +3004,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/153",
+   "id": "ayleid/BookTunnels/164",
    "mesh": "ARGAyWelkWall",
    "type": "STAT",
    "position": [
@@ -2894,7 +3015,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/154",
+   "id": "ayleid/BookTunnels/165",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -2905,7 +3026,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/155",
+   "id": "ayleid/BookTunnels/166",
    "mesh": "ARGAyCeilBroken0",
    "type": "STAT",
    "position": [
@@ -2916,7 +3037,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/156",
+   "id": "ayleid/BookTunnels/167",
    "mesh": "ARGAyWallPlain2",
    "type": "STAT",
    "position": [
@@ -2927,7 +3048,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/157",
+   "id": "ayleid/BookTunnels/168",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -2938,7 +3059,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/158",
+   "id": "ayleid/BookTunnels/169",
    "mesh": "ARGAyWallPlain0",
    "type": "STAT",
    "position": [
@@ -2949,7 +3070,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/159",
+   "id": "ayleid/BookTunnels/170",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -2960,7 +3081,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/160",
+   "id": "ayleid/BookTunnels/171",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -2971,7 +3092,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/161",
+   "id": "ayleid/BookTunnels/172",
    "mesh": "ARGAyCeilBroken1",
    "type": "STAT",
    "position": [
@@ -2982,7 +3103,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/162",
+   "id": "ayleid/BookTunnels/173",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -2993,7 +3114,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/163",
+   "id": "ayleid/BookTunnels/174",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3004,7 +3125,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/164",
+   "id": "ayleid/BookTunnels/175",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3015,150 +3136,150 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/165",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    840.0,
-    420.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BookTunnels/166",
-   "mesh": "ARGAyWallArch0",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    840.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/167",
-   "mesh": "ARGAyStripTop",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    840.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/168",
-   "mesh": "ARGAyFloorSlab2",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1050.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/169",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1050.0,
-    420.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/170",
-   "mesh": "ARGAyWallNiche0",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1050.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/171",
-   "mesh": "ARGAyStripTop",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1050.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/172",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1260.0,
-    0.0
-   ],
-   "yaw": -4.71239
-  },
-  {
-   "id": "ayleid/BookTunnels/173",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1260.0,
-    420.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/174",
-   "mesh": "ARGAyWallPlain2",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/175",
-   "mesh": "ARGAyStripTop",
-   "type": "STAT",
-   "position": [
-    -210.0,
-    1365.0,
-    315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BookTunnels/176",
-   "mesh": "ARGAyWallArch0",
+   "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
-    -315.0,
-    1260.0,
-    0.0
+    -210.0,
+    840.0,
+    420.0
    ],
-   "yaw": 1.5708
+   "yaw": -4.71239
   },
   {
    "id": "ayleid/BookTunnels/177",
-   "mesh": "ARGAyStripTop",
+   "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
     -315.0,
-    1260.0,
-    315.0
+    840.0,
+    0.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BookTunnels/178",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    840.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/179",
+   "mesh": "ARGAyFloorSlab2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1050.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/180",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1050.0,
+    420.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/181",
+   "mesh": "ARGAyWallNiche0",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1050.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/182",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1050.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/183",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1260.0,
+    0.0
+   ],
+   "yaw": -4.71239
+  },
+  {
+   "id": "ayleid/BookTunnels/184",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1260.0,
+    420.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/185",
+   "mesh": "ARGAyWallPlain2",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/186",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    -210.0,
+    1365.0,
+    315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/187",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1260.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/188",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1260.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/189",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3169,7 +3290,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/179",
+   "id": "ayleid/BookTunnels/190",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3180,7 +3301,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/180",
+   "id": "ayleid/BookTunnels/191",
    "mesh": "ARGAyWallPlain1",
    "type": "STAT",
    "position": [
@@ -3191,7 +3312,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/181",
+   "id": "ayleid/BookTunnels/192",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3202,7 +3323,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/182",
+   "id": "ayleid/BookTunnels/193",
    "mesh": "ARGAyWallPlain1",
    "type": "STAT",
    "position": [
@@ -3213,7 +3334,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/183",
+   "id": "ayleid/BookTunnels/194",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3224,7 +3345,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/184",
+   "id": "ayleid/BookTunnels/195",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3235,7 +3356,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/185",
+   "id": "ayleid/BookTunnels/196",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3246,7 +3367,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/186",
+   "id": "ayleid/BookTunnels/197",
    "mesh": "ARGAyWallPlain2",
    "type": "STAT",
    "position": [
@@ -3257,7 +3378,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/187",
+   "id": "ayleid/BookTunnels/198",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3268,7 +3389,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/188",
+   "id": "ayleid/BookTunnels/199",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3279,7 +3400,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/189",
+   "id": "ayleid/BookTunnels/200",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3290,7 +3411,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/190",
+   "id": "ayleid/BookTunnels/201",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -3301,7 +3422,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/191",
+   "id": "ayleid/BookTunnels/202",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3312,7 +3433,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/192",
+   "id": "ayleid/BookTunnels/203",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3323,7 +3444,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/193",
+   "id": "ayleid/BookTunnels/204",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3334,7 +3455,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/194",
+   "id": "ayleid/BookTunnels/205",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -3345,7 +3466,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/195",
+   "id": "ayleid/BookTunnels/206",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3356,7 +3477,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/196",
+   "id": "ayleid/BookTunnels/207",
    "mesh": "ARGAyWallPlain1",
    "type": "STAT",
    "position": [
@@ -3367,7 +3488,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/197",
+   "id": "ayleid/BookTunnels/208",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3378,7 +3499,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/198",
+   "id": "ayleid/BookTunnels/209",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3389,7 +3510,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/199",
+   "id": "ayleid/BookTunnels/210",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3400,7 +3521,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/200",
+   "id": "ayleid/BookTunnels/211",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -3411,7 +3532,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/201",
+   "id": "ayleid/BookTunnels/212",
    "mesh": "ARGAyWallDoor0",
    "type": "STAT",
    "position": [
@@ -3422,7 +3543,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/202",
+   "id": "ayleid/BookTunnels/213",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -3433,7 +3554,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/203",
+   "id": "ayleid/BookTunnels/214",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3444,7 +3565,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/204",
+   "id": "ayleid/BookTunnels/215",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3455,7 +3576,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/205",
+   "id": "ayleid/BookTunnels/216",
    "mesh": "ARGAyWallWide",
    "type": "STAT",
    "position": [
@@ -3466,7 +3587,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/206",
+   "id": "ayleid/BookTunnels/217",
    "mesh": "ARGAyStripTopTwo",
    "type": "STAT",
    "position": [
@@ -3477,7 +3598,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/207",
+   "id": "ayleid/BookTunnels/218",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -3488,7 +3609,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/208",
+   "id": "ayleid/BookTunnels/219",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -3499,7 +3620,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/209",
+   "id": "ayleid/BookTunnels/220",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3510,7 +3631,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/210",
+   "id": "ayleid/BookTunnels/221",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3521,7 +3642,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/211",
+   "id": "ayleid/BookTunnels/222",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3532,7 +3653,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/212",
+   "id": "ayleid/BookTunnels/223",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3543,7 +3664,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/213",
+   "id": "ayleid/BookTunnels/224",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3554,7 +3675,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/214",
+   "id": "ayleid/BookTunnels/225",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3565,7 +3686,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/215",
+   "id": "ayleid/BookTunnels/226",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3576,7 +3697,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/216",
+   "id": "ayleid/BookTunnels/227",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3587,7 +3708,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/217",
+   "id": "ayleid/BookTunnels/228",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3598,7 +3719,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/218",
+   "id": "ayleid/BookTunnels/229",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3609,7 +3730,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/219",
+   "id": "ayleid/BookTunnels/230",
    "mesh": "ARGAyWallDoor",
    "type": "STAT",
    "position": [
@@ -3620,7 +3741,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/220",
+   "id": "ayleid/BookTunnels/231",
    "mesh": "ARGAyStripTopTwo",
    "type": "STAT",
    "position": [
@@ -3631,7 +3752,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/221",
+   "id": "ayleid/BookTunnels/232",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3642,7 +3763,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/222",
+   "id": "ayleid/BookTunnels/233",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3653,7 +3774,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/223",
+   "id": "ayleid/BookTunnels/234",
    "mesh": "ARGAyWallDoor",
    "type": "STAT",
    "position": [
@@ -3664,7 +3785,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/224",
+   "id": "ayleid/BookTunnels/235",
    "mesh": "ARGAyStripTopTwo",
    "type": "STAT",
    "position": [
@@ -3675,7 +3796,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/225",
+   "id": "ayleid/BookTunnels/236",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -3686,7 +3807,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/226",
+   "id": "ayleid/BookTunnels/237",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -3697,7 +3818,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/227",
+   "id": "ayleid/BookTunnels/238",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3708,7 +3829,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/228",
+   "id": "ayleid/BookTunnels/239",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3719,139 +3840,139 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/229",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    1890.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/230",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    1890.0,
-    420.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/231",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2100.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/232",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2100.0,
-    420.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/233",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2310.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/234",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2310.0,
-    420.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/235",
-   "mesh": "ARGAyWallArch0",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2415.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/236",
-   "mesh": "ARGAyStripTop",
-   "type": "STAT",
-   "position": [
-    0.0,
-    2415.0,
-    315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/237",
-   "mesh": "ARGAyFloorSlab0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    420.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/238",
-   "mesh": "ARGAyCeilCoffer0",
-   "type": "STAT",
-   "position": [
-    210.0,
-    420.0,
-    420.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/239",
-   "mesh": "ARGAyWallArch0",
-   "type": "STAT",
-   "position": [
-    315.0,
-    420.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
    "id": "ayleid/BookTunnels/240",
-   "mesh": "ARGAyStripTop",
+   "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
-    315.0,
-    420.0,
-    315.0
+    0.0,
+    1890.0,
+    0.0
    ],
    "yaw": -1.5708
   },
   {
    "id": "ayleid/BookTunnels/241",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    1890.0,
+    420.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/242",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2100.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/243",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2100.0,
+    420.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/244",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2310.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/245",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2310.0,
+    420.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/246",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/247",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    0.0,
+    2415.0,
+    315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/248",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    210.0,
+    420.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/249",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    210.0,
+    420.0,
+    420.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/250",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    315.0,
+    420.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/251",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    315.0,
+    420.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/252",
    "mesh": "ARGAyWallPlain0",
    "type": "STAT",
    "position": [
@@ -3862,7 +3983,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/242",
+   "id": "ayleid/BookTunnels/253",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3873,7 +3994,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/243",
+   "id": "ayleid/BookTunnels/254",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -3884,7 +4005,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/244",
+   "id": "ayleid/BookTunnels/255",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3895,7 +4016,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/245",
+   "id": "ayleid/BookTunnels/256",
    "mesh": "ARGAyWallGrate0",
    "type": "STAT",
    "position": [
@@ -3906,7 +4027,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/246",
+   "id": "ayleid/BookTunnels/257",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -3917,7 +4038,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/247",
+   "id": "ayleid/BookTunnels/258",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -3928,7 +4049,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/248",
+   "id": "ayleid/BookTunnels/259",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3939,7 +4060,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/249",
+   "id": "ayleid/BookTunnels/260",
    "mesh": "ARGAyWallDoor",
    "type": "STAT",
    "position": [
@@ -3950,7 +4071,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/250",
+   "id": "ayleid/BookTunnels/261",
    "mesh": "ARGAyStripTopTwo",
    "type": "STAT",
    "position": [
@@ -3961,7 +4082,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/251",
+   "id": "ayleid/BookTunnels/262",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -3972,7 +4093,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/252",
+   "id": "ayleid/BookTunnels/263",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -3983,7 +4104,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/253",
+   "id": "ayleid/BookTunnels/264",
    "mesh": "ARGAyWallGrate0",
    "type": "STAT",
    "position": [
@@ -3994,7 +4115,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/254",
+   "id": "ayleid/BookTunnels/265",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4005,7 +4126,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/255",
+   "id": "ayleid/BookTunnels/266",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4016,7 +4137,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/256",
+   "id": "ayleid/BookTunnels/267",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4027,7 +4148,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/257",
+   "id": "ayleid/BookTunnels/268",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4038,7 +4159,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/258",
+   "id": "ayleid/BookTunnels/269",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4049,7 +4170,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/259",
+   "id": "ayleid/BookTunnels/270",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4060,7 +4181,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/260",
+   "id": "ayleid/BookTunnels/271",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4071,7 +4192,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/261",
+   "id": "ayleid/BookTunnels/272",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4082,7 +4203,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/262",
+   "id": "ayleid/BookTunnels/273",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4093,7 +4214,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/263",
+   "id": "ayleid/BookTunnels/274",
    "mesh": "ARGAyWallPlain1",
    "type": "STAT",
    "position": [
@@ -4104,7 +4225,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/264",
+   "id": "ayleid/BookTunnels/275",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4115,7 +4236,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/265",
+   "id": "ayleid/BookTunnels/276",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4126,7 +4247,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/266",
+   "id": "ayleid/BookTunnels/277",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4137,7 +4258,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/267",
+   "id": "ayleid/BookTunnels/278",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4148,7 +4269,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/268",
+   "id": "ayleid/BookTunnels/279",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4159,7 +4280,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/269",
+   "id": "ayleid/BookTunnels/280",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4170,7 +4291,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/270",
+   "id": "ayleid/BookTunnels/281",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4181,7 +4302,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/271",
+   "id": "ayleid/BookTunnels/282",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4192,7 +4313,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/272",
+   "id": "ayleid/BookTunnels/283",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4203,7 +4324,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/273",
+   "id": "ayleid/BookTunnels/284",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -4214,7 +4335,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/274",
+   "id": "ayleid/BookTunnels/285",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4225,7 +4346,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/275",
+   "id": "ayleid/BookTunnels/286",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4236,7 +4357,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/276",
+   "id": "ayleid/BookTunnels/287",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4247,7 +4368,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/277",
+   "id": "ayleid/BookTunnels/288",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4258,7 +4379,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/278",
+   "id": "ayleid/BookTunnels/289",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4269,7 +4390,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/279",
+   "id": "ayleid/BookTunnels/290",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4280,7 +4401,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/280",
+   "id": "ayleid/BookTunnels/291",
    "mesh": "ARGAyStripTop",
    "type": "STAT",
    "position": [
@@ -4291,7 +4412,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/281",
+   "id": "ayleid/BookTunnels/292",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4302,7 +4423,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/282",
+   "id": "ayleid/BookTunnels/293",
    "mesh": "ARGAyCeilCoffer0",
    "type": "STAT",
    "position": [
@@ -4313,7 +4434,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/283",
+   "id": "ayleid/BookTunnels/294",
    "mesh": "ARGAyWallNiche0",
    "type": "STAT",
    "position": [
@@ -4324,7 +4445,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/284",
+   "id": "ayleid/BookTunnels/295",
    "mesh": "ARGAyWallArch0",
    "type": "STAT",
    "position": [
@@ -4335,7 +4456,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/285",
+   "id": "ayleid/BookTunnels/296",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4346,7 +4467,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/286",
+   "id": "ayleid/BookTunnels/297",
    "mesh": "ARGAyCeilPlain0",
    "type": "STAT",
    "position": [
@@ -4357,7 +4478,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/287",
+   "id": "ayleid/BookTunnels/298",
    "mesh": "ARGAyWallBegun2",
    "type": "STAT",
    "position": [
@@ -4368,7 +4489,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/288",
+   "id": "ayleid/BookTunnels/299",
    "mesh": "ARGAyWallBegun2",
    "type": "STAT",
    "position": [
@@ -4379,7 +4500,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/289",
+   "id": "ayleid/BookTunnels/300",
    "mesh": "ARGAyFloorSlab0",
    "type": "STAT",
    "position": [
@@ -4390,7 +4511,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/290",
+   "id": "ayleid/BookTunnels/301",
    "mesh": "ARGAyCeilPlain0",
    "type": "STAT",
    "position": [
@@ -4401,7 +4522,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/291",
+   "id": "ayleid/BookTunnels/302",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4412,7 +4533,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/292",
+   "id": "ayleid/BookTunnels/303",
    "mesh": "ARGAyCeilPlain0",
    "type": "STAT",
    "position": [
@@ -4423,7 +4544,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/293",
+   "id": "ayleid/BookTunnels/304",
    "mesh": "ARGAyWallBegun2",
    "type": "STAT",
    "position": [
@@ -4434,7 +4555,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/294",
+   "id": "ayleid/BookTunnels/305",
    "mesh": "ARGAyWallBegun0",
    "type": "STAT",
    "position": [
@@ -4445,7 +4566,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/295",
+   "id": "ayleid/BookTunnels/306",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4456,7 +4577,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/296",
+   "id": "ayleid/BookTunnels/307",
    "mesh": "ARGAyCeilRaw2",
    "type": "STAT",
    "position": [
@@ -4467,7 +4588,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/297",
+   "id": "ayleid/BookTunnels/308",
    "mesh": "ARGAyWallBegun2",
    "type": "STAT",
    "position": [
@@ -4478,7 +4599,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/298",
+   "id": "ayleid/BookTunnels/309",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4489,7 +4610,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/299",
+   "id": "ayleid/BookTunnels/310",
    "mesh": "ARGAyCeilRaw2",
    "type": "STAT",
    "position": [
@@ -4500,7 +4621,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/300",
+   "id": "ayleid/BookTunnels/311",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4511,7 +4632,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/301",
+   "id": "ayleid/BookTunnels/312",
    "mesh": "ARGAyCeilRaw1",
    "type": "STAT",
    "position": [
@@ -4522,7 +4643,7 @@
    "yaw": -4.71239
   },
   {
-   "id": "ayleid/BookTunnels/302",
+   "id": "ayleid/BookTunnels/313",
    "mesh": "ARGAyWallRaw0",
    "type": "STAT",
    "position": [
@@ -4533,7 +4654,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/303",
+   "id": "ayleid/BookTunnels/314",
    "mesh": "ARGAyFloorSlab2",
    "type": "STAT",
    "position": [
@@ -4544,7 +4665,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/304",
+   "id": "ayleid/BookTunnels/315",
    "mesh": "ARGAyCeilRaw2",
    "type": "STAT",
    "position": [
@@ -4555,7 +4676,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/305",
+   "id": "ayleid/BookTunnels/316",
    "mesh": "ARGAyWallRaw1",
    "type": "STAT",
    "position": [
@@ -4566,7 +4687,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/306",
+   "id": "ayleid/BookTunnels/317",
    "mesh": "ARGAyWallRaw1",
    "type": "STAT",
    "position": [
@@ -4577,7 +4698,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/307",
+   "id": "ayleid/BookTunnels/318",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4588,7 +4709,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/308",
+   "id": "ayleid/BookTunnels/319",
    "mesh": "ARGAyCeilRaw1",
    "type": "STAT",
    "position": [
@@ -4599,7 +4720,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/309",
+   "id": "ayleid/BookTunnels/320",
    "mesh": "ARGAyWallRaw1",
    "type": "STAT",
    "position": [
@@ -4610,7 +4731,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/310",
+   "id": "ayleid/BookTunnels/321",
    "mesh": "ARGAyFloorSlab1",
    "type": "STAT",
    "position": [
@@ -4621,7 +4742,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/311",
+   "id": "ayleid/BookTunnels/322",
    "mesh": "ARGAyCeilRaw2",
    "type": "STAT",
    "position": [
@@ -4632,7 +4753,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/312",
+   "id": "ayleid/BookTunnels/323",
    "mesh": "ARGAyWallRaw1",
    "type": "STAT",
    "position": [
@@ -4643,7 +4764,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/313",
+   "id": "ayleid/BookTunnels/324",
    "mesh": "ARGAyWallRaw0",
    "type": "STAT",
    "position": [
@@ -4654,172 +4775,172 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/314",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    315.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/315",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    315.0,
-    315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/316",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    525.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/317",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    525.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/318",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    735.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/319",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    735.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/320",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    945.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/321",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    945.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/322",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1155.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/323",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1155.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/324",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
    "id": "ayleid/BookTunnels/325",
-   "mesh": "ARGAyPierUpIn",
+   "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
     -315.0,
-    1365.0,
-    315.0
+    315.0,
+    0.0
    ],
-   "yaw": 1.5708
+   "yaw": -0.0
   },
   {
    "id": "ayleid/BookTunnels/326",
-   "mesh": "ARGAyPierIn",
+   "mesh": "ARGAyPierUpIn",
    "type": "STAT",
    "position": [
     -315.0,
-    1575.0,
-    0.0
+    315.0,
+    315.0
    ],
    "yaw": -0.0
   },
   {
    "id": "ayleid/BookTunnels/327",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1575.0,
-    315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/328",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
     -315.0,
-    1785.0,
+    525.0,
     0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/328",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    525.0,
+    315.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BookTunnels/329",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    735.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/330",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    735.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/331",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    945.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/332",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    945.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/333",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1155.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/334",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1155.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/335",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/336",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1365.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/337",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1575.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/338",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1575.0,
+    315.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/339",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    1785.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/340",
    "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
@@ -4830,150 +4951,150 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/330",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1995.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/331",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    1995.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/332",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2205.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/333",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2205.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/334",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2415.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/335",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    -315.0,
-    2415.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/336",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    -105.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/337",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    105.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/338",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    315.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/339",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    315.0,
-    315.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/340",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BookTunnels/341",
-   "mesh": "ARGAyPierUpOut",
+   "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
-    -105.0,
-    1365.0,
-    315.0
+    -315.0,
+    1995.0,
+    0.0
    ],
-   "yaw": -3.14159
+   "yaw": 1.5708
   },
   {
    "id": "ayleid/BookTunnels/342",
-   "mesh": "ARGAyPierOut",
+   "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
-    -105.0,
-    1575.0,
-    0.0
+    -315.0,
+    1995.0,
+    315.0
    ],
    "yaw": 1.5708
   },
   {
    "id": "ayleid/BookTunnels/343",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2205.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/344",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2205.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/345",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/346",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    -315.0,
+    2415.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/347",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    -105.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/348",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    105.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/349",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    315.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/350",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    315.0,
+    315.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/351",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/352",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1365.0,
+    315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/353",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    -105.0,
+    1575.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/354",
    "mesh": "ARGAyPierUpOut",
    "type": "STAT",
    "position": [
@@ -4984,156 +5105,35 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/344",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    2415.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/345",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    -105.0,
-    2415.0,
-    315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/346",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    105.0,
-    -105.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/347",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    105.0,
-    105.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/348",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    315.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/349",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    315.0,
-    315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/350",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/351",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    1365.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/352",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    1575.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/353",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    105.0,
-    1575.0,
-    315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/354",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    105.0,
-    2415.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
    "id": "ayleid/BookTunnels/355",
-   "mesh": "ARGAyPierUpHalf",
+   "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
-    105.0,
+    -105.0,
     2415.0,
-    315.0
+    0.0
    ],
    "yaw": -3.14159
   },
   {
    "id": "ayleid/BookTunnels/356",
-   "mesh": "ARGAyPierIn",
+   "mesh": "ARGAyPierUpHalf",
    "type": "STAT",
    "position": [
-    315.0,
-    315.0,
-    0.0
+    -105.0,
+    2415.0,
+    315.0
    ],
-   "yaw": -1.5708
+   "yaw": -3.14159
   },
   {
    "id": "ayleid/BookTunnels/357",
-   "mesh": "ARGAyPierUpIn",
+   "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
-    315.0,
-    315.0,
-    315.0
+    105.0,
+    -105.0,
+    0.0
    ],
    "yaw": -1.5708
   },
@@ -5142,58 +5142,179 @@
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
-    315.0,
-    525.0,
+    105.0,
+    105.0,
     0.0
    ],
    "yaw": -1.5708
   },
   {
    "id": "ayleid/BookTunnels/359",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    525.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/360",
    "mesh": "ARGAyPierOut",
    "type": "STAT",
    "position": [
+    105.0,
     315.0,
-    735.0,
     0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/360",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    105.0,
+    315.0,
+    315.0
    ],
    "yaw": -0.0
   },
   {
    "id": "ayleid/BookTunnels/361",
-   "mesh": "ARGAyPierUpOut",
-   "type": "STAT",
-   "position": [
-    315.0,
-    735.0,
-    315.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/362",
    "mesh": "ARGAyPierOut",
    "type": "STAT",
    "position": [
-    315.0,
-    945.0,
+    105.0,
+    1365.0,
     0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/362",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    105.0,
+    1365.0,
+    315.0
    ],
    "yaw": -1.5708
   },
   {
    "id": "ayleid/BookTunnels/363",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    105.0,
+    1575.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/364",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    105.0,
+    1575.0,
+    315.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/365",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    105.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/366",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    105.0,
+    2415.0,
+    315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/367",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    315.0,
+    315.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/368",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    315.0,
+    315.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/369",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    525.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/370",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    525.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/371",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    315.0,
+    735.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/372",
+   "mesh": "ARGAyPierUpOut",
+   "type": "STAT",
+   "position": [
+    315.0,
+    735.0,
+    315.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/373",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    315.0,
+    945.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/374",
    "mesh": "ARGAyPierUpOut",
    "type": "STAT",
    "position": [
@@ -5204,219 +5325,219 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/364",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1155.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/365",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1155.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/366",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1365.0,
-    0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/367",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1365.0,
-    315.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/368",
-   "mesh": "ARGAyPierIn",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1575.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/369",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1575.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/370",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1785.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/371",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1785.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/372",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1995.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/373",
-   "mesh": "ARGAyPierUpHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    1995.0,
-    315.0
-   ],
-   "yaw": -1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/374",
-   "mesh": "ARGAyPierHalf",
-   "type": "STAT",
-   "position": [
-    315.0,
-    2205.0,
-    0.0
-   ],
-   "yaw": -1.5708
-  },
-  {
    "id": "ayleid/BookTunnels/375",
-   "mesh": "ARGAyPierUpHalf",
+   "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
     315.0,
-    2205.0,
-    315.0
+    1155.0,
+    0.0
    ],
    "yaw": -1.5708
   },
   {
    "id": "ayleid/BookTunnels/376",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1155.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/377",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
     315.0,
-    2415.0,
+    1365.0,
     0.0
-   ],
-   "yaw": -3.14159
-  },
-  {
-   "id": "ayleid/BookTunnels/377",
-   "mesh": "ARGAyPierUpIn",
-   "type": "STAT",
-   "position": [
-    315.0,
-    2415.0,
-    315.0
    ],
    "yaw": -3.14159
   },
   {
    "id": "ayleid/BookTunnels/378",
-   "mesh": "ARGAyPierIn",
+   "mesh": "ARGAyPierUpIn",
    "type": "STAT",
    "position": [
-    525.0,
-    525.0,
-    0.0
-   ],
-   "yaw": -0.0
-  },
-  {
-   "id": "ayleid/BookTunnels/379",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    525.0,
-    735.0,
-    0.0
-   ],
-   "yaw": 1.5708
-  },
-  {
-   "id": "ayleid/BookTunnels/380",
-   "mesh": "ARGAyPierOut",
-   "type": "STAT",
-   "position": [
-    525.0,
-    945.0,
-    0.0
+    315.0,
+    1365.0,
+    315.0
    ],
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/381",
+   "id": "ayleid/BookTunnels/379",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
-    525.0,
-    1155.0,
+    315.0,
+    1575.0,
     0.0
    ],
-   "yaw": 1.5708
+   "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/382",
+   "id": "ayleid/BookTunnels/380",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1575.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/381",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
-    735.0,
-    525.0,
+    315.0,
+    1785.0,
     0.0
    ],
-   "yaw": -0.0
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/382",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1785.0,
+    315.0
+   ],
+   "yaw": -1.5708
   },
   {
    "id": "ayleid/BookTunnels/383",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
+    315.0,
+    1995.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/384",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    1995.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/385",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2205.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/386",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2205.0,
+    315.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/387",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2415.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/388",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    315.0,
+    2415.0,
+    315.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/389",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    525.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/390",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    525.0,
+    735.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/391",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    525.0,
+    945.0,
+    0.0
+   ],
+   "yaw": -3.14159
+  },
+  {
+   "id": "ayleid/BookTunnels/392",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    525.0,
+    1155.0,
+    0.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/BookTunnels/393",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    735.0,
+    525.0,
+    0.0
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "ayleid/BookTunnels/394",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
     735.0,
     1155.0,
     0.0
@@ -5424,7 +5545,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/384",
+   "id": "ayleid/BookTunnels/395",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -5435,7 +5556,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/385",
+   "id": "ayleid/BookTunnels/396",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -5446,7 +5567,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/386",
+   "id": "ayleid/BookTunnels/397",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
@@ -5457,7 +5578,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/387",
+   "id": "ayleid/BookTunnels/398",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -5468,7 +5589,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/388",
+   "id": "ayleid/BookTunnels/399",
    "mesh": "ARGAyPierHalf",
    "type": "STAT",
    "position": [
@@ -5479,7 +5600,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/389",
+   "id": "ayleid/BookTunnels/400",
    "mesh": "ARGAyPierIn",
    "type": "STAT",
    "position": [
@@ -5490,7 +5611,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/390",
+   "id": "ayleid/BookTunnels/401",
    "mesh": "ARGAyThrone",
    "type": "STAT",
    "position": [
@@ -5501,7 +5622,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/391",
+   "id": "ayleid/BookTunnels/402",
    "mesh": "ARGAyCoffer",
    "type": "STAT",
    "position": [
@@ -5512,7 +5633,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/392",
+   "id": "ayleid/BookTunnels/403",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5523,7 +5644,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/393",
+   "id": "ayleid/BookTunnels/404",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5534,7 +5655,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/394",
+   "id": "ayleid/BookTunnels/405",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5545,7 +5666,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/395",
+   "id": "ayleid/BookTunnels/406",
    "mesh": "ARGAyTomb",
    "type": "STAT",
    "position": [
@@ -5556,7 +5677,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/396",
+   "id": "ayleid/BookTunnels/407",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5567,7 +5688,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/397",
+   "id": "ayleid/BookTunnels/408",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5578,7 +5699,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/398",
+   "id": "ayleid/BookTunnels/409",
    "mesh": "ARGAyColumnHall6",
    "type": "STAT",
    "position": [
@@ -5589,7 +5710,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/399",
+   "id": "ayleid/BookTunnels/410",
    "mesh": "ARGAyTomb",
    "type": "STAT",
    "position": [
@@ -5600,7 +5721,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/400",
+   "id": "ayleid/BookTunnels/411",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -5611,7 +5732,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/401",
+   "id": "ayleid/BookTunnels/412",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -5622,7 +5743,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/402",
+   "id": "ayleid/BookTunnels/413",
    "mesh": "ARGAyRubble12",
    "type": "STAT",
    "position": [
@@ -5633,7 +5754,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/403",
+   "id": "ayleid/BookTunnels/414",
    "mesh": "ARGAyRubble13",
    "type": "STAT",
    "position": [
@@ -5644,7 +5765,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/404",
+   "id": "ayleid/BookTunnels/415",
    "mesh": "ARGAyMasonBlock",
    "type": "STAT",
    "position": [
@@ -5655,7 +5776,7 @@
    "yaw": -0.3
   },
   {
-   "id": "ayleid/BookTunnels/405",
+   "id": "ayleid/BookTunnels/416",
    "mesh": "ARGAyClusterB",
    "type": "STAT",
    "position": [
@@ -5666,7 +5787,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/406",
+   "id": "ayleid/BookTunnels/417",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -5677,7 +5798,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/407",
+   "id": "ayleid/BookTunnels/418",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -5688,7 +5809,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/408",
+   "id": "ayleid/BookTunnels/419",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -5699,7 +5820,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/409",
+   "id": "ayleid/BookTunnels/420",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -5710,7 +5831,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/410",
+   "id": "ayleid/BookTunnels/421",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -5721,7 +5842,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/411",
+   "id": "ayleid/BookTunnels/422",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -5732,7 +5853,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/412",
+   "id": "ayleid/BookTunnels/423",
    "mesh": "ARGAyPressFallen",
    "type": "STAT",
    "position": [
@@ -5743,7 +5864,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/413",
+   "id": "ayleid/BookTunnels/424",
    "mesh": "ARGAyBench",
    "type": "STAT",
    "position": [
@@ -5754,7 +5875,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/414",
+   "id": "ayleid/BookTunnels/425",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [
@@ -5765,7 +5886,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/415",
+   "id": "ayleid/BookTunnels/426",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -5776,7 +5897,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/416",
+   "id": "ayleid/BookTunnels/427",
    "mesh": "ARGAyBearer",
    "type": "STAT",
    "position": [
@@ -5787,7 +5908,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/417",
+   "id": "ayleid/BookTunnels/428",
    "mesh": "ARGAyUrn",
    "type": "STAT",
    "position": [
@@ -5798,7 +5919,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ayleid/BookTunnels/418",
+   "id": "ayleid/BookTunnels/429",
    "mesh": "ARGAyPlinthPlain",
    "type": "STAT",
    "position": [
@@ -5809,7 +5930,7 @@
    "yaw": -0.0
   },
   {
-   "id": "ayleid/BookTunnels/419",
+   "id": "ayleid/BookTunnels/430",
    "mesh": "ARGAyBowlStand",
    "type": "STAT",
    "position": [
@@ -5820,7 +5941,7 @@
    "yaw": -3.14159
   },
   {
-   "id": "ayleid/BookTunnels/420",
+   "id": "ayleid/BookTunnels/431",
    "mesh": "ARGAyWelkStand",
    "type": "STAT",
    "position": [
@@ -5831,7 +5952,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "ayleid/BookTunnels/421",
+   "id": "ayleid/BookTunnels/432",
    "mesh": "ARGAyCabinet",
    "type": "STAT",
    "position": [

@@ -559,3 +559,7 @@ The first setback cleared the contents but the flared upright still crossed the 
 Reviewed both sets of paired sheets and the shelf end from inside the jamb. All 79 stock tests and both routes passed. The island reached 88 overall and 88.13 across eight squares. The entrance and galleries now hold up. The stacks reached 84 and 80.09 across eleven. Preserve the corrected jamb, rework the growth under the spill and round the scrolls. The raised wall shelves look unsupported in one view. Check their physical support and carrying slab.
 
 Tried the common soil painter on a four metre repeat, in a separate preview while the full build runs. The unaltered version is too rough over the whole path. Smoothing the centre of the texture and following the centreline of the footpath in UV gave a trodden band through two green margins. Use it for this path alone next time so ceiling and yard silt stay unchanged.
+
+### 19:47 UTC · all six exported
+
+The corrected joint build passed all 18,293 sampled points and seven door pairs. The 887 exterior and 3,007 interior placements match 988 models. Verified the 91 far versions and 60 maps against the manifest. Recomputed coverage from the same island camera after the new reference IDs. No uncovered pieces or rooms.
