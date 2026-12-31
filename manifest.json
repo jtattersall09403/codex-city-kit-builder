@@ -1,5 +1,5 @@
 {
- "made_at": "32d31f87ff632a704e461914d62d978709ef7b67",
+ "made_at": "f130cf921dfa432fcc47d58971045f4693bbebfb",
  "files": {
   "LOD/meshes/Argonia/Ayleid/ARGAyBathCauseway0_lod_0.nif": {
    "bytes": 7245,
@@ -514,8 +514,8 @@
    "sha256": "15647c34d333b0e6c76adee6b23b88791efbce6888cd0fd22281ae613d3c513f"
   },
   "meshes/Argonia/Ayleid/ARGAyBearer.nif": {
-   "bytes": 17017,
-   "sha256": "37a795a88775760470fe850635f0ac275293fab01274bd09f565b5afa311cd5f"
+   "bytes": 17087,
+   "sha256": "dec19a0b59b64093bbca6bef1ce068d3e2a6fd2dc4d2d8fbbaaab207ef7855a2"
   },
   "meshes/Argonia/Ayleid/ARGAyBearerVeil.nif": {
    "bytes": 35807,
@@ -574,8 +574,8 @@
    "sha256": "ca70cc299d613c4bedbf3d33962bd39601a4a167faddd578393c9eaba744e2e2"
   },
   "meshes/Argonia/Ayleid/ARGAyBowlStand.nif": {
-   "bytes": 10011,
-   "sha256": "ef5bb6e871444d7895e1a997ee8503027027a8afe48cedaddf56d474c4fc223d"
+   "bytes": 10151,
+   "sha256": "b38d8f60726b02c8e10f07dfc9f7572e67e9d39a8c368772a6113842e5d90d21"
   },
   "meshes/Argonia/Ayleid/ARGAyBranchGrille.nif": {
    "bytes": 105818,
@@ -667,7 +667,7 @@
   },
   "meshes/Argonia/Ayleid/ARGAyCarvedSurround.nif": {
    "bytes": 43377,
-   "sha256": "87b3efbaa2df11eb3549ef2cbc42bb5fccf9ff47fad81748daaaa202ff78d5d0"
+   "sha256": "88d663ccdd51c60417efa808d35ef1889b7607ecdae5f7d1adbb3ce0e153d258"
   },
   "meshes/Argonia/Ayleid/ARGAyCarvedTomb.nif": {
    "bytes": 125588,
@@ -675,7 +675,7 @@
   },
   "meshes/Argonia/Ayleid/ARGAyCatchDrain.nif": {
    "bytes": 148514,
-   "sha256": "a102db3bc8acfcd5a68c1a800503b6f6cdf25336f18039e0ec943dbcee795d2c"
+   "sha256": "c0127b6dfd8ae68893de7d2b4e95babc598bded3861d1b07bb1ff55bfb9679da"
   },
   "meshes/Argonia/Ayleid/ARGAyCaveMouth.nif": {
    "bytes": 107424,
@@ -834,24 +834,24 @@
    "sha256": "40e405abe4d37ac577b6a188ab9e23127cdeffe77d3465dfa07d3e48842e0cd6"
   },
   "meshes/Argonia/Ayleid/ARGAyCourtOculus.nif": {
-   "bytes": 197476,
-   "sha256": "f9c9d0140c2c7de4171a716a1c5cfa9fb18e359ebc3f5a1258331f31873c10ea"
+   "bytes": 182738,
+   "sha256": "c90ce71494943f2222b781807244f5580a0f680db2b6318a7a449d25b31b198a"
   },
   "meshes/Argonia/Ayleid/ARGAyCourtTendril0.nif": {
    "bytes": 83876,
-   "sha256": "aa3e53614471af0d171d16874b8c5e925d3cfeb214476ada6ab50ed9c1951ffc"
+   "sha256": "8c427188e7a4f6b0df2aabb14fa2c9e38103dde5fc3963fe912c35ca83fd46ed"
   },
   "meshes/Argonia/Ayleid/ARGAyCourtTendril1.nif": {
    "bytes": 83876,
-   "sha256": "ad94630160993d0d1d0c13bf27c08a3a9ee0b4f340ab34428a7084f39355261b"
+   "sha256": "78a5f99fe76d9c2b8a9db1dd439d26998476582865c4e90666fe2c8af036e160"
   },
   "meshes/Argonia/Ayleid/ARGAyCourtTendril2.nif": {
    "bytes": 83876,
-   "sha256": "f7f40a3573da5fa0f449b22bbfa3f8a6029f07942b546fff724bf1c7b4591cc9"
+   "sha256": "3bace00f414ae0476b1ac3e778603350f613d2513f92493cd70cb096d6920087"
   },
   "meshes/Argonia/Ayleid/ARGAyCourtTendril3.nif": {
    "bytes": 83876,
-   "sha256": "3037f8232e44af5c372c863795917bba8dae024ef36c8f1dcc3c3395dd17f71a"
+   "sha256": "13eda823e91348624de07739ea46c35ab632abedb70e54223955714fe9463bdc"
   },
   "meshes/Argonia/Ayleid/ARGAyCreekJetty.nif": {
    "bytes": 68433,
@@ -902,8 +902,8 @@
    "sha256": "46b8c5e56dc27ca5e31a12bddd1dd5035903ea2fa97128a7ffe6d4e18a60786a"
   },
   "meshes/Argonia/Ayleid/ARGAyCutFloor63.nif": {
-   "bytes": 31021,
-   "sha256": "737f17c2c436cf8c1264ac50c2b7ba480de6d039de43a94a0e42e2d87098263b"
+   "bytes": 30919,
+   "sha256": "439d982feaed8e30031fa5c4d69e3c33d9cb97811f3049c09632b17e2fec1664"
   },
   "meshes/Argonia/Ayleid/ARGAyCutFloor64.nif": {
    "bytes": 30919,
@@ -911,7 +911,7 @@
   },
   "meshes/Argonia/Ayleid/ARGAyDarkLintel.nif": {
    "bytes": 16027,
-   "sha256": "9b355d30ce4bf86795149993b4f6ab8ad1addd18cd74a73d8f91dbea2854c0d5"
+   "sha256": "c14b269fa606ed85831f0653c40d09e0707759d47098a767a8a8393f44d07f19"
   },
   "meshes/Argonia/Ayleid/ARGAyDeposit0Flight.nif": {
    "bytes": 8088,
@@ -1542,20 +1542,20 @@
    "sha256": "86d98ae16b277f020c055e1c3eef0c1cf4bd14b9586bc21340ec67ca4e075143"
   },
   "meshes/Argonia/Ayleid/ARGAyHighLeaf0.nif": {
-   "bytes": 59352,
-   "sha256": "e5012250fd36564c9c0fbe9e83d04244823d751197e1cf548945e930484c4bfd"
+   "bytes": 85368,
+   "sha256": "7f77537a5d6b502bf79f8136a6d96ee5e6869df14e4df060853f70d63d35f720"
   },
   "meshes/Argonia/Ayleid/ARGAyHighLeaf1.nif": {
-   "bytes": 71012,
-   "sha256": "2167459e4af1787780acea315816530ba5f3337c8e616e1bb8cfb65807ca5f34"
+   "bytes": 92692,
+   "sha256": "7beab47e33c28fcd39a53b90a6bf4bfde30d3a3ec0154cad893950921e1dcae0"
   },
   "meshes/Argonia/Ayleid/ARGAyHighLeaf2.nif": {
-   "bytes": 47692,
-   "sha256": "549cd00e8a5a957eba75ec1cfdcd452feb68a30aff43197576023ec61391a4b7"
+   "bytes": 69372,
+   "sha256": "c48a621a8fb99dd798b927e50536e4cd48ed50e5e3fd2f4b8e2cf6ef5ab308bd"
   },
   "meshes/Argonia/Ayleid/ARGAyHighLeaf3.nif": {
-   "bytes": 59352,
-   "sha256": "ef8db012bcd61eaba4002915eca5fa164853d69e5ddefd8e7c6045aa079a26b0"
+   "bytes": 85368,
+   "sha256": "0863a465594cb72f498564fbca391d6c028b168f55c1dae004d2622213a16b9c"
   },
   "meshes/Argonia/Ayleid/ARGAyHighStacks0.nif": {
    "bytes": 158279,
@@ -1939,19 +1939,19 @@
   },
   "meshes/Argonia/Ayleid/ARGAyLotusInlay0.nif": {
    "bytes": 168807,
-   "sha256": "7f77a57a9a61c349839f8b7da25e93090e094023def4578246f11f1f787e91e3"
+   "sha256": "e6e95f98d5761069083ea77f78e02a2bafa8d1c03e5e647dda418d9ced549771"
   },
   "meshes/Argonia/Ayleid/ARGAyLotusInlay1.nif": {
    "bytes": 124921,
-   "sha256": "5de06aa368dad9507ca3b98852faa8a6598a168b11e3f7ff1d5b98976785fbbc"
+   "sha256": "a52be9580bdf277a66e87904b78540804d69abf2607360908600f7c38c34c182"
   },
   "meshes/Argonia/Ayleid/ARGAyLotusInlay2.nif": {
    "bytes": 126853,
-   "sha256": "2222b063b42dde092122c38c6d3bbeac9721a2b53331394989ee600267d07e51"
+   "sha256": "d64616ae0411bf0e576522f6a9e531ae66e8230e5122063b113b034d5598ba13"
   },
   "meshes/Argonia/Ayleid/ARGAyLotusInlay3.nif": {
    "bytes": 125053,
-   "sha256": "7dfd9eb308eab7f005b75ef9f2b9167688771ca01ba67bdb77f8c67407d5f263"
+   "sha256": "aef2051edb28fc7cc344f6db154ad26f50d263e24208f0866d870b3cb4b4b5c3"
   },
   "meshes/Argonia/Ayleid/ARGAyLotusPier.nif": {
    "bytes": 128262,
@@ -1967,11 +1967,11 @@
   },
   "meshes/Argonia/Ayleid/ARGAyMountFallen.nif": {
    "bytes": 199797,
-   "sha256": "f3697cdf26763501aeb97b895c116e00a56c2b027da881606881a8249f303ba2"
+   "sha256": "4aae67d64ce6a6c1a96fa1d2d55ab1d2dc0c6d944b7279387797981c52858caf"
   },
   "meshes/Argonia/Ayleid/ARGAyMountStanding.nif": {
-   "bytes": 178011,
-   "sha256": "43c5d72ab11b60ea120eec670333e31277e408aa06a6e6c2c34a201c01dd9434"
+   "bytes": 178215,
+   "sha256": "06660b02facef5cd9fe1491f5247c7a9b2002167e13bb5e296c79eed95f16a46"
   },
   "meshes/Argonia/Ayleid/ARGAyNarthexArch.nif": {
    "bytes": 157897,
@@ -2207,15 +2207,15 @@
   },
   "meshes/Argonia/Ayleid/ARGAyPierHalf.nif": {
    "bytes": 14000,
-   "sha256": "9b440f57428cf37793e0828ecc7fe12a8eb9fe285bb2d08d1eef1f656884a6c1"
+   "sha256": "f58512108bda37efd614e235aa2e260f4fff7178fda50d4954876a498b56237d"
   },
   "meshes/Argonia/Ayleid/ARGAyPierIn.nif": {
    "bytes": 7240,
    "sha256": "7033976b68ce98371aa81cbeb0ff9a817879c20619af2f0f49e24773deb93f19"
   },
   "meshes/Argonia/Ayleid/ARGAyPierOut.nif": {
-   "bytes": 19843,
-   "sha256": "275703598209953453a5bb3c1d1b41a185b65c341d1ea71e630922b5e05f1533"
+   "bytes": 20047,
+   "sha256": "9ab81b08cde4fe705c7955ec154a17885c8e182992dff210f3e213fbfa4efc2b"
   },
   "meshes/Argonia/Ayleid/ARGAyPierUpHalf.nif": {
    "bytes": 2417,
@@ -2314,20 +2314,20 @@
    "sha256": "52bb793e2dca8770625d26bb388090465e654dda3d2a9481957a7630fdfb2a5f"
   },
   "meshes/Argonia/Ayleid/ARGAyRainLeaf0.nif": {
-   "bytes": 47692,
-   "sha256": "35f041298c2907ab3f1e6ee9c1f5614c6f65da4cdab597e873bbb9dc20645d2b"
+   "bytes": 69372,
+   "sha256": "cc7d8a494d606202a62d762e5ffee7fe532c33ccaf776fd68a7c8622e31297d9"
   },
   "meshes/Argonia/Ayleid/ARGAyRainLeaf1.nif": {
-   "bytes": 59352,
-   "sha256": "696fc974b95ca75ffccd7e9cc7d6ff9b33e1fac8ae140f741fda4193dad2402f"
+   "bytes": 85368,
+   "sha256": "6a0c836afaec3734908c497783ce3df8e9d5c253a594f40fcefd570545f57fc5"
   },
   "meshes/Argonia/Ayleid/ARGAyRainLeaf2.nif": {
-   "bytes": 71012,
-   "sha256": "788bad59ee94e0455b4f921e4d4b290a7dbb00908d6cb622b6602285b02d9882"
+   "bytes": 92692,
+   "sha256": "908eb59b0e7edd2e9991ff47fb1d53f1c69eabd4c0308f27780bd5084e64154f"
   },
   "meshes/Argonia/Ayleid/ARGAyRainLeaf3.nif": {
-   "bytes": 47692,
-   "sha256": "8a1c81eef13485ace7918b9e2b81f43c2260bd90d120a5d6b6e42e48fa162e29"
+   "bytes": 69372,
+   "sha256": "6d33fe2fb1b838ba686aa4fc5498b8b69e502132177ed483a6757330e9a71137"
   },
   "meshes/Argonia/Ayleid/ARGAyRainRoot0.nif": {
    "bytes": 30900,
@@ -2658,16 +2658,16 @@
    "sha256": "8cad79666b05b71f3b7b262cbe6c56dd287785c4628f0a3c86b702a117c939a2"
   },
   "meshes/Argonia/Ayleid/ARGAyShiver0.nif": {
-   "bytes": 356448,
-   "sha256": "5b6cfdbd14004338c9a16113cf13831a4ae70e6a65613d32cfd25ac90c210be9"
+   "bytes": 377030,
+   "sha256": "d2213a5d756b3ae17683df3852f846529bcedb9f56bcb6e826567ac457e00d17"
   },
   "meshes/Argonia/Ayleid/ARGAyShiver1.nif": {
-   "bytes": 357332,
-   "sha256": "173566d707f88f967a86a224d1ebce6e7fa1118f12b31a274fc8c1705ca42e31"
+   "bytes": 376998,
+   "sha256": "4ceaf7e7815de9f62e4e8d792ebf83f3ea2c43da3fc15792cd7ab30e6e261469"
   },
   "meshes/Argonia/Ayleid/ARGAyShiver2.nif": {
-   "bytes": 356016,
-   "sha256": "0d791615400dfb25743d5d2ec3855dd6261e3aca96682615cc775a23da131f3f"
+   "bytes": 376374,
+   "sha256": "07eea298b5251be39cfa2191289f36ba4028b41ecf0528f1cafaa612c9e82b8d"
   },
   "meshes/Argonia/Ayleid/ARGAyShopInlay.nif": {
    "bytes": 143395,
@@ -2700,6 +2700,18 @@
   "meshes/Argonia/Ayleid/ARGAySiltPocket1.nif": {
    "bytes": 102358,
    "sha256": "21fc5e594acaaa591ee2318d4e44753fa3f6e7f6393086e68e0c3542de41af61"
+  },
+  "meshes/Argonia/Ayleid/ARGAySilverBed0.nif": {
+   "bytes": 42976,
+   "sha256": "c067abf7082c802bde51f0e49d748054f494268a39215540e75dc66e6f89c53b"
+  },
+  "meshes/Argonia/Ayleid/ARGAySilverBed1.nif": {
+   "bytes": 42816,
+   "sha256": "0f15c41f8aaf39f2a451ebde0dcf54896f9ce2f46d628275e4030f345e724358"
+  },
+  "meshes/Argonia/Ayleid/ARGAySilverBed2.nif": {
+   "bytes": 42912,
+   "sha256": "3eb29e468bcd4bca8b5a1848d0a5bdcfaaa9eaa3fca3df8f0d826ffcd9b81cf6"
   },
   "meshes/Argonia/Ayleid/ARGAySlateCandle.nif": {
    "bytes": 2750,
@@ -2738,12 +2750,12 @@
    "sha256": "2d9aac4ba61fae1a04d4983d9fdfae4d824f889d9934bf0809c229ddfbd98f5a"
   },
   "meshes/Argonia/Ayleid/ARGAySpall0.nif": {
-   "bytes": 275528,
-   "sha256": "4e300f790d69eb34ab82ea4edf7909b17e69c468f3e2e407f31bc65eadc22dc6"
+   "bytes": 276204,
+   "sha256": "5be315ebe12afadb81f2ad6862a79af9875d9cb0b2c3136585c3a295fbeaa4eb"
   },
   "meshes/Argonia/Ayleid/ARGAySpall1.nif": {
-   "bytes": 276112,
-   "sha256": "82bccddeb71237c487f90450d3d9114d806bc681e839bee21798e4decc7a99e4"
+   "bytes": 276788,
+   "sha256": "79187b9270ef691375856858401613a8f1e819b55c3cbb6f83d15d398067ed81"
   },
   "meshes/Argonia/Ayleid/ARGAySpiralCourt.nif": {
    "bytes": 117801,
@@ -2842,8 +2854,8 @@
    "sha256": "c737645255148f7b2034634a2723876eab819e15664916f24b1c8ad026dd2b7e"
   },
   "meshes/Argonia/Ayleid/ARGAyStripTopTwo.nif": {
-   "bytes": 3538,
-   "sha256": "e6e9e5812c7cd7a0a14d75b1893b301f23f5d277da2f504831e55a0fd2dfd9a7"
+   "bytes": 3500,
+   "sha256": "fa5bd9db6dfa6e7084e3fa7ea76188a0bd6eece5cae74229308993f004605268"
   },
   "meshes/Argonia/Ayleid/ARGAyStrippedStand.nif": {
    "bytes": 7547,
@@ -2978,8 +2990,8 @@
    "sha256": "45fb9856122134125717517cc0f4c148a1c3166f034b0f3d70151e06650182d0"
   },
   "meshes/Argonia/Ayleid/ARGAyWallArch0.nif": {
-   "bytes": 23500,
-   "sha256": "b45a8fd32cc64ca8166217ba41ae2381f8a57ae0fd93d1b2074155b1cb2165b4"
+   "bytes": 23596,
+   "sha256": "c32bc82b57b863ab223854caa5fd77a66fdbd9d96a54185f0a823740e475b1c7"
   },
   "meshes/Argonia/Ayleid/ARGAyWallBegun0.nif": {
    "bytes": 11667,
@@ -3002,8 +3014,8 @@
    "sha256": "db19a36d8d96c9832891f26fa4fad5a8c317e63fd3784de06dc5604086155501"
   },
   "meshes/Argonia/Ayleid/ARGAyWallDoor.nif": {
-   "bytes": 23533,
-   "sha256": "b1942205ca2ca431df8140a88da16444e6cf01f338c3772f3bd6ab97e3f2dab0"
+   "bytes": 23629,
+   "sha256": "eec5a4fda81f01df6302df310deab3518e948f8ed6e0bf7ab59c15a14e66f26a"
   },
   "meshes/Argonia/Ayleid/ARGAyWallDoor0.nif": {
    "bytes": 19812,
@@ -3042,8 +3054,8 @@
    "sha256": "f0177c23055190caea2283fd1d02c99d71bdccd68104d82ae92f9a2b631b525e"
   },
   "meshes/Argonia/Ayleid/ARGAyWallWide.nif": {
-   "bytes": 28307,
-   "sha256": "c70c93348f8da3109d1fa8469fe9975e89fa48be6711ed2ddbdd905797684ce9"
+   "bytes": 28187,
+   "sha256": "33d149fe0d70db62cd5d9368703bacddcf1e51d40eef6b6135c62695c1d19493"
   },
   "meshes/Argonia/Ayleid/ARGAyWard0.nif": {
    "bytes": 211345,
@@ -3118,16 +3130,16 @@
    "sha256": "ad4fd58297e72f744322820999635196cde2b32950c8ee838d786a36178be513"
   },
   "meshes/Argonia/Ayleid/ARGAyWetCourt1.nif": {
-   "bytes": 30553,
-   "sha256": "96dd7f26788a0f627d5b899011ad870fd1c86abb2a78225d26c06867370dc41d"
+   "bytes": 30757,
+   "sha256": "3a7976e8a3ba0e3d73d2a31213866799bbf6c22b202b3d4798bcfa101532b5d1"
   },
   "meshes/Argonia/Ayleid/ARGAyWetCourt2.nif": {
    "bytes": 30553,
    "sha256": "b938b8ce5f2ee43a16027c0dfcdf523d0c07b6a1fd13110c766c05b46c61c156"
   },
   "meshes/Argonia/Ayleid/ARGAyWetCourt3.nif": {
-   "bytes": 30553,
-   "sha256": "968af15b836999d7e21ae41c0ea914c64d03af79904fb6a9e9d9030ce194d38d"
+   "bytes": 30757,
+   "sha256": "321c5c0d53a215a800580b8d4399b95980aeca21a257f65eb5d7ac564e38bfb0"
   },
   "meshes/Argonia/Ayleid/ARGAyWetRubble1.nif": {
    "bytes": 67045,
