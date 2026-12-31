@@ -70,16 +70,19 @@ def _roll(m,g,x,z,r,depth):
     a = np.linspace(0.,math.tau,10)+g.uniform(0.,math.tau)
     cs,sn = np.cos(a),np.sin(a)
     out = g.uniform(.78,1.06)*depth
-    torn = g.uniform(-.007,.007,len(a))
+    torn = g.uniform(-.004,.004,len(a))
     torn[-1]=torn[0]
     edge = out+torn
     # The last folded turn stops a little inside the bore.
-    rings = np.array([1.,1.,.56,.46])[:,None]*r
+    # The inside turn is eccentric. Ease the sheet inside the lip at the seam.
+    bore=.53+.098*np.sin(a)+.033*np.cos(2*a)
+    rings = np.stack([np.ones_like(a),np.ones_like(a),bore,bore*.79])*r
     y = np.array([np.full_like(a,.04),edge,edge-.008,edge-.09])
     P = np.stack((x+rings*cs,y,z+rings*sn),2)
     UV = np.stack(np.broadcast_arrays(a*r/4, np.array([0.,.09,.1,.13])[:,None]),2)
     col = np.array([1.,g.uniform(.66,.88),g.uniform(.34,.55)])*g.uniform(.52,1.)
-    tones = np.array([.43,1.,.77,.094])[:,None,None]*col
+    tones = np.array([.36,1.,.68,.094])[:,None,None]*col
+    tones = tones*(.87+.13*np.cos(a*3))[None,:,None]
     m.grid(WHITE,P,UV,np.broadcast_to(tones,P.shape),smooth=True,back=True)
     m.poly(WHITE,P[-1,-2::-1],col=.045)
 
@@ -350,4 +353,24 @@ def bracket():
     """Join the projecting crystal cups to the wall between the niches."""
     m = Mesh()
     slab(m,TRIM,-.077,-.414,.077,.042,-.122,.111,.016,under=True,row=bays.band("knots"))
+    return m
+
+
+def reed_panel():
+    """A bronze reed with branches in pairs, chased into the end niche of the library."""
+    import bloom_ay as B
+    m=Mesh()
+    t=np.linspace(0.,1.,15)
+    for hand in (-1,1):
+        path=np.stack([hand*(.046+.27*(1.-t)**5),.045+.009*t,.36+1.98*t],1)
+        B.bead(m,path,.043,BRONZE.mat,n=6)
+        for j in range(4):
+            base=np.array([.04*hand,.044,.53+.32*j])
+            tip=np.array([(1.08-.049*j*j)*hand,.049,1.44+.293*j])
+            p=base+np.stack([(tip[0]-base[0])*np.sin(t*math.pi/2)**1.6,.02*t,(tip[2]-base[2])*t],1)
+            B.bead(m,p,.029,BRONZE.mat,n=6,taper=1.-.66*t)
+            for n in (6,9):
+                at=p[n]
+                B.folio(m,at,at+[.31*hand,.012,.041],(0,1,0),.07,.048,.022,WHITE,n=6)
+            B.folio(m,p[10],tip+[0,0,.15],(0,1,0),.084,.037,.026,BRONZE.mat,n=6)
     return m

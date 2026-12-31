@@ -16,6 +16,12 @@ G = .95                                                     # the island's top
 
 def reading(P, G):
     P.add(sets.reading(), at=(0, 0, G+5.))
+    for word,x,y,turn,why in (
+            ("chest",-2.85,1.48,-.12,"Stormhold scholars keep their dry wrappings beside the path"),
+            ("urn",2.87,3.1,1.79,"a lidded jar keeps the salvaged rolls away from the wet stone")):
+        key,make,_,role,top,size,tried=sets.PIECES[word]
+        P.thing("salvage-"+word,key,make,x,y,G+5.,turn,role=role,top=top,
+                size=size,why=why,tried=tried)
 
 
 def heap(x, y):
@@ -234,6 +240,8 @@ def inside():
                 why="a press uncovered by scholars, the second board still dry",tried="held shelves are timber")
         h.goods(f"case-{i}",["Skyrim.esm:"+key for key in items],why,"papers","some")
 
+    h.put("AyScriptReed",A.reed_panel,-10.9,-21.5,4.1)
+    h.put("AyScriptReed",A.reed_panel,12.4,-11.,1.4,pi/2)
     h.thing("reading-stand","AyReaderStand",A.lectern,-10.46,-20.02,4.1,-.39,
             top=(.56,.47,1.04),size=(.82,.625,1.04),why="the last dry place for a reader beside the bench",
             tried="held lecterns have a sloping surface")
@@ -260,7 +268,7 @@ def inside():
         if i<5:
             h.put("AyShelfBracket",A.bracket,x,y,z,t)
         h.put("AyWelkWall",W.lamp_wall,x,y,z,t)
-        h.light((x-.54*math.sin(t),y+.54*math.cos(t),z+.27),(.62,.86,1.),59,5.2,"welkynd at the spring of the archive vault")
+        h.light((x-.54*math.sin(t),y+.54*math.cos(t),z+.27),(.64,.82,1.) if i>=3 else (1.,.66,.37),42,5.2,"welkynd at the spring of the archive vault")
     h.light((0,-26.28,7.15),(1.,.86,.69),105,6.5,"day coming through the slatted door",True)
     h.room(0, 0, 1, 2, name="tomb door").room(-1, 2, 3, 5, high=6., name="finished hall")
     h.hall(0, 7, 1, 1).room(-1, 8, 3, 4, high=6., name="last hall")
@@ -349,4 +357,14 @@ CLOSE["outside"].update({
     "along-the-wall": ((5.14,-16.97,2.49),(-.23,-.46,6.42),18),
     "old-silver": ((6.12,-9.97,2.57),(7.13,-8.27,3.92),24),
     "across-the-press": ((-.87,2.3,10.18),(3.05,4.51,10.27),21),
+})
+CLOSE["inside"].update({
+    "gilts": ((.22,-23.14,6.39),(1.12,-22.61,6.44),26,-1.02),
+    "pages": ((.32,-24.77,6.23),(1.36,-25.44,5.87),29,-1.08),
+    "fallen": ((.19,-23.94,5.89),(-1.15,-23.31,5.31),24,-.97),
+    "the-three-levels": ((-.12,-21.79,6.53),(.39,-15.57,4.14),20,-1.08),
+    "roll-ends": ((-.24,-15.98,5.04),(-1.15,-16.24,4.77),28,-1.16),
+    "on-clay": ((.26,-4.02,1.14),(1.1,-3.5,1.12),28,-.92),
+    "the-king": ((-.67,-6.08,2.13),(.15,.07,1.72),19,-.88),
+    "vault-ribs": ((.29,-18.86,5.62),(-.19,-15.6,7.42),18,-1.17),
 })

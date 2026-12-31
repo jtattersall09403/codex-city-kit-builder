@@ -51,22 +51,14 @@ def passage(x,y):
 
 def _tread(m, q, tone, g):
     """Cut the path through the actual slope triangles, leaving their grade intact."""
-    # Rooted soil darkens on the sheltered faces of the rubble.
-    angle = g.uniform(-1.38,1.38)
-    c,s = math.cos(angle),math.sin(angle)
-    orient = np.array([[c,s],[-s,c]])*g.uniform(.51,.85)
-    origin = g.uniform(.0,1.,2)
+    signed = np.array([x-trail(y)+.116*math.sin(4.9*y)+.048*math.cos(8.*x-y) for x,y,_ in q])
+    # Give the track a continuous grain. Only re-project the steep cut beyond it.
     def project(points):
-        # Use metres along the facet, including the steep side of the cut.
-        u = q[1]-q[0]
-        u /= np.linalg.norm(u)
-        v = np.cross(np.cross(u,q[3]-q[0]),u)
-        v /= np.linalg.norm(v)
-        return (points-q[0]) @ np.column_stack((u,v)) @ orient+origin
+        return points[:,:2]/2.
 
     # Expose the soil core at the scarp. Each triangle has a separate
     # tangent plane here, so earth on the steeper face keeps its scale.
-    if np.ptp(q[:,2]) > .50:
+    if np.ptp(q[:,2]) > .50 and (signed.min()>.673 or signed.max()<-.673):
         for ids in ([0,1,2],[0,2,3]):
             p = q[ids]
             u = p[1]-p[0]
@@ -76,7 +68,6 @@ def _tread(m, q, tone, g):
             m.poly(SILT,p,(p-p[0]) @ np.column_stack((u,v))/2.,tone*.74)
         return
 
-    signed = np.array([x-trail(y)+.116*math.sin(4.9*y)+.048*math.cos(8.*x-y) for x,y,_ in q])
     if signed.min()>.673 or signed.max()<-.673 or q[:,1].min()>=0.:
         m.quad(SILT,*q,project(q),tone*np.array([.69,.84,.52]))
         return
@@ -104,7 +95,7 @@ def _tread(m, q, tone, g):
             for j in range(2,len(p)):
                 tri = p[[0,j-1,j]]
                 if worn:
-                    m.tris(SILT,tri,tri[:,:2]/4,(.77,.55,.37))
+                    m.tris(SILT,tri,project(tri),(.63,.49,.34))
                 else:
                     m.tris(SILT,tri,project(tri),tone*np.array([.69,.84,.52]))
 
@@ -128,7 +119,7 @@ def slope(high, step=.625):
             if q[:,2].min() > 4.999:
                 m.quad(PAVE,*q,q[:,:2]/4,.76)
             else:
-                tone = g.uniform(.56,.85)*np.interp(h,[.0,1.,3.],[.49,.76,.82])
+                tone = g.uniform(.67,.72)*np.interp(h,[.0,1.,3.],[.49,.76,.82])
                 _tread(m,q,tone,g)
             # Full resolution under the path, its shoulders and the entrance.
             close = (wear<2.2 and yc<.75) or (abs(xc-6.)<2.5 and yc< -6.)
@@ -659,7 +650,7 @@ def shadow(seed):
         x=g.uniform(-1.17,1.17)
         y=5.86-math.sqrt(4.19**2-x*x)
         at=np.array([x,y,3.1])
-        roots._ivy(m,g,at,np.array([-x,5.86-y,0.])/4.19,g.uniform(.18,.37),g.uniform(.51,1.5))
+        roots._ivy(m,g,at,np.array([-x,5.86-y,0.])/4.19,g.uniform(.18,.37),g.uniform(.51,.96 if seed==0 else 1.5))
     return m
 
 
