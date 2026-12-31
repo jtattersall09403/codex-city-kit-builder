@@ -29,43 +29,47 @@
   "the-workroom.jpg",
   "at-the-vice.jpg",
   "on-the-bench.jpg",
+  "silver-and-tools.jpg",
+  "counting-stand.jpg",
   "the-tomb.jpg",
   "stone-lock.jpg"
  ],
  "renders_sha": [
-  "f0516fbcb3b0ec080607105e0f0a1579b229232a9bb361fdb8238365f75c222a",
-  "d87575a98be21f75892fcb100594d648f27d79c81e2ae0056cf2e2bc68321436",
-  "cfef6a84b750d425b0de207e0aa8cb8b9bd5340dbad741a86a44b1f06253b909",
-  "eb7e062a7a1b5b50eed0cc0d2fed745965d15c061505fd97e522fc45032399ce",
-  "a9ae7971f8bf093852e5980e098300ad974e19be2fc1faa6ed78561462a82e8e",
-  "929b1b2e748919f54ef3fc74fc024eda5d8c1a23b11b7b459d808bc1464064a6",
-  "f66bd389eebb98e8ee3a23e997f8634ad53a95011eeca4c2f26f4ba36f260545",
-  "67411cb2f42d52a0863ff8381e2f4119adc50db90b5631dde1ca7225e080e1f5",
+  "649b8abc936aebf9964f595b24e183dedb6b223899166ffbea3be196050f9d08",
+  "83f24741068e61cce7edd76e568b3d54d81480488a9367b59dc6516b2c5c6c61",
+  "3a01cbaf682c1c49f8997891c06d51ae813a5f46bea89ea1e85a04b8a4b32fa3",
+  "ecfd4c1f56a13765dc28dabd480d47a1b31329a92c9498d28086de7aac4145aa",
+  "2cf9252e0104b8c245ac982c3fada387c682111a099cb4ec62c43af2f32eb6e9",
+  "ed4bfd2da11fd2599c82124a7fd57a0accdf530a24100e1e167ef410ae2f3021",
+  "9d6e6473f9366c42d08bc45b383856f0dc8edf6ce7ed27ee90d95916afd7ca4a",
+  "68b302c9763a3f360cde57a82fc228007a47918451b37dba34281b436e9d5aba",
   "c84fa04c9127eb20be2e5f0c0abcc2df9a6ac002b7ce19d089bbd46248e205f1",
-  "4b59be5ae6db1e3cd5a9139e6ec00d7f86184144ddc6671540e54d45669616fa",
-  "24edcead82f29eeba3388000866118ebd6263a6e3dda4e56231f99bb3d9c0f2d",
-  "64869184f35d326d3a8be0c2f1994495c44fb52e5284dc2cad471678c399e715",
-  "0569785c9c5addd93970dbc47ec10b0d4f0d6d7fed611feb8a7766639c1aa638",
-  "1f353b1af392502f3bab0bfefd1638bd81a83da51d530442449f4f2e85398ea7",
-  "cfad53f4cafe80020dc16f87bd60ec8c4b58f3588872b7467ce14f67c191114d",
-  "f4f7fcbcf5024d64282f4a817ead214a503664efb8fa61d6896219cb9d280684",
-  "0eb8a47d0a56bd2f8033f591287992f182c2563b37b575c7b88523719a3d6c32",
-  "9dd5e38618d4212b70948b9bf1f14b736b7662511ab34b702eb42bcad1f80fc9",
-  "260a1888376b41d6df7894bafafa332996d7e3e910ebba4c0cb4312b1c520ade",
-  "ba4c3374cc3db50fdcd8f0a40996d42b123ba11e1691bf54534c91adb34b8b4f",
-  "a37901722026889376234b02ea633fa1657c3979f4a795ffdb9a034f36f52646",
+  "10862f3fcccd8b6ee55e440ce4328973e57cf193e2dfb49b0f60cc682d0c99d3",
+  "3d2be77bb426e5fabb3e5f0a4600d3c9ea4e546ba2c30b3be9338043cb044bd6",
+  "5a805fd7f70f0257fcbcf5d96972ba6aa42b7255dea52be01f6e04c381263507",
+  "78c0c963debf127e43e8e193e49b398ddc04a5aa613af7e5817871f3914e0fe2",
+  "fc4b5c5f601aaf37871e589938a8675a5b6312a4e68dfd690be097cb698dd7bf",
+  "6cafb92a5b32233a53b7373e07a13a088320f9c954a4f45c92cbacd294d9f67f",
+  "fcc969417fd9f938785659a41912d108b0af9d9a3c70ab9f84e8cabd58cb2cf9",
+  "c979bbe1fac813be76c0b2faca1038097988b76d3a47c3449e64d0ce7ad2d75b",
+  "7a637b163f21cc143f26363c449333eb3579a0995435de6bfc2900ea9c7a059c",
+  "0a21a515fc9d7a3320eb26f0f894d4b5bd5d02d2e8befa571bcd036c66d60c0f",
+  "a2b62afb03abab5a211b1da50a3148ac1788004e6042046f07113d3b60496f5f",
+  "2ee832dfe1ec917b59962d3bbd4f8b7c1593f636f487559bf7b105ec2563fd3f",
   "f05422f2bc51de0d5eef532b2bc3cfcee9382d093f30ac3f26bba688abca759c",
   "3eaa98ae741488cb77e1acd36c2319f29f01db251f1843461c2ba07c4d39f125",
   "1f25ef462f33b5b5a0866ec9bf9ee969ceff03d4ff67611e6dad9df23a73ca66",
-  "5ce92bf3e4a048fd84614567fba4b21870b0e947ad74f8df06a6b4518e688769",
-  "02fe004cb84ba1f15794df9c9523de94179e444598f4695add9bf8a332131db3",
-  "4f71fd2f54cdf730e297bc898512a21794d747d0338cda302058e4e8a1e261cf",
+  "e58f153bda2226513c24bf357da418ce905f8717f0d8e544c8a440bd5a02ea24",
+  "fe3e3244433c5c6346be5693fd64ee4de7cf0c6a8016d485990543722f22cef8",
+  "476f259874d0dcbc66a87470b6efed78425fd1b09338aee0a615cab2b9c6cb30",
+  "6c6b4c6a5277f6239386f919ba8dab2766bca0c9cc9d6a5ab3e011c6e9234c88",
+  "0b78f197a401191c34cc20a0fa38c695ac42032ed0c37ac5459a8e3bf9606133",
   "18a157aaf11070331ae3c6acd934adf18d3748092c9a4100f4cf239fa96ead2c",
   "b06a1275b156e8c17e6122f7ad7a1d9d356d00327242cbb77b334c5556048b0b"
  ],
  "whole": {
-  "score": 91,
-  "says": "Deep flower capitals, paired restraints and a wet patterned path give the court comparable density. Angular foliage at the rim and the abrupt green patches on the column feet leave the damp decay less convincing. The foreground metal has broad flat highlights and the bench beyond the arch reads as almost bare."
+  "score": 96,
+  "says": "The deep ring of capitals, rows of worked stands, broken stone and reflective inlaid pavement carry the eye through several arches to the bench. The study has finer metal glints and a more continuously damp edge around the opening. Ours adds carved wall courses and much deeper blooms."
  },
  "squares": [
   {
@@ -78,9 +82,9 @@
     10
    ],
    "render": 5,
-   "there": "Two orders of cupped blades with raised edges and curling tips above twin rolls.",
-   "says": "Deep overlaps, veins and fine cracks match the study, with more layers in the carving.",
-   "score": 97
+   "there": "Two raised rolls below two tiers of veined stone blades, each with a projecting rim and a recurved tip.",
+   "says": "Ours has deeper separations and fine surface fissures. The study rolls the lower leaves together more smoothly.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -92,9 +96,9 @@
     10
    ],
    "render": 2,
-   "there": "Dark stems fork over the moulding and carry many small green tufts over a carved inscription.",
-   "says": "The lettering adds detail. Repeated fan-shaped tufts and straight angular forks give much less variation in leaf shape and drape than the study.",
-   "score": 88
+   "there": "Inscribed fascia and paired mouldings under a thick fringe of stems with clustered leaves descending past the soffit.",
+   "says": "Ours adds lettering and several depths of growth. The study has clearer individual leaf edges and streaks beneath the coping.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -106,9 +110,9 @@
     9
    ],
    "render": 2,
-   "there": "A segmented double roll and incised band beneath a broad stone face, crossed by hanging roots.",
-   "says": "The profile visibly steps at block joints and black wedges interrupt the underside. The study carries grime and damp streaks down the face in much finer trails.",
-   "score": 86
+   "there": "The outer lip turns over pale jointed panels, green-stained rolls, lettering and a recessed patterned underside crossed by fine stems.",
+   "says": "The study has richer dark runoff at the joints. Ours has more relief and an equally layered overhang.",
+   "score": 95
   },
   {
    "square": "A4",
@@ -120,9 +124,9 @@
     4
    ],
    "render": 1,
-   "there": "Three fluted columns with rolled collars and tall overlapping carved blades.",
-   "says": "Deep folds, distinct inner blades and pitted faces match the richness of the study despite some sharp facets on the tips.",
-   "score": 95
+   "there": "Successive fluted shafts with double bands and deep, edged petal crowns under a coffered ceiling.",
+   "says": "The study has finer incisions at the roots. Ours gives the blades more depth and individually worn ridges.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -134,9 +138,9 @@
     10
    ],
    "render": 13,
-   "there": "Studded cuffs and paired uprights with slide rings on battered plinths with deep leaf relief.",
-   "says": "Stonework is more deeply cut here. The squat sockets and hinges have broad polygonal planes and lack the fine metal edges and tiny connecting links visible in the study.",
-   "score": 92
+   "there": "Paired shafts with dark slide rings and hinged cuffs on flared feet, above deeply undercut leaf stands.",
+   "says": "Our stone has deeper relief and broken edges. The rods and feet read as dull grey with broad flat facets and the hinge and link edges lose the fine highlights of the study.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -148,8 +152,8 @@
     10
    ],
    "render": 9,
-   "there": "Faceted luminous stone in a double row of pierced gold blades with two pale neck rings.",
-   "says": "Rich changes of reflection, nested blades and sharply cut openings give at least as much detail as the study.",
+   "there": "Pale blue crystal with a textured refracting face in an openwork gold bud above two pale rings.",
+   "says": "Ours adds pierced petals and contrasting polished and mottled faces. The study gives the tips a finer taper.",
    "score": 98
   },
   {
@@ -162,9 +166,9 @@
     10
    ],
    "render": 7,
-   "there": "Nested arched openings with pendants, hanging branches, twin lamps and a view of a bench and gilded panel.",
-   "says": "The overlapping portals add depth, but the twigs stop abruptly on the jambs and the bench lacks the working clutter and stone offcuts visible through the study arch.",
-   "score": 93
+   "there": "Successive pointed reveals with a crest and pendant, hanging plants, twin lamps and a bench through the passage.",
+   "says": "The study shows more wear down the jambs. Ours develops the depth with several independently moulded openings and carved dado panels.",
+   "score": 97
   },
   {
    "square": "B4",
@@ -176,9 +180,9 @@
     9.6
    ],
    "render": 10,
-   "there": "A sideways leaf-carved plinth with paired flared mounts, cuffs, pointed shafts and a loose chained ring.",
-   "says": "The weathered plinth and hardware are complete. The sockets have large flat facets and the shafts carry rigid dark and light stripes without the graduated shine of the study.",
-   "score": 90
+   "there": "Sideways plinth with a raised leaf, rough broken margins, turned feet, paired rods, stops and a loose tethered cuff.",
+   "says": "The study gives metal sharper reflections. Ours has richer mechanical detail and visibly pitted stone around the sockets.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -190,8 +194,8 @@
     10
    ],
    "render": 16,
-   "there": "Deep split through carved leaves and a braided border, with moss inside and chips at its foot.",
-   "says": "The fracture breaks several layers of relief and is packed with smaller debris. Comparable detail despite a few stretched planes.",
+   "there": "A deep split interrupts raised leaf ribs and a braided band, with greenery in the cleft and chips scattered below.",
+   "says": "Ours has a richer fracture through the carving and a wider range of chip sizes. Some broken faces look softer than the study.",
    "score": 96
   },
   {
@@ -204,8 +208,8 @@
     10
    ],
    "render": 19,
-   "there": "Fine pale outlines around crossing dark ribbons in reflective jointed slabs.",
-   "says": "Several scales of interlace, surface grain and broken reflections give comparable richness.",
+   "there": "Dark textured ribbons loop through one another on jointed slabs with ragged patches of reflected architecture.",
+   "says": "Our extra layer of knotwork and broken reflections give comparable richness. The study has more little abrasions along the borders.",
    "score": 96
   },
   {
@@ -218,8 +222,8 @@
     10
    ],
    "render": 18,
-   "there": "Studded circular lip and recessed grate surrounded by wet inlay and scattered leaves.",
-   "says": "The hardware adds depth and variety to an equally detailed pavement.",
+   "there": "Edged rays meet a rolled stone ring, studs and recessed bars, with leaves scattered across the wet flags.",
+   "says": "Ours develops the drain in depth and detail. The study has finer wet leaf veins and stronger local reflections.",
    "score": 97
   },
   {
@@ -232,10 +236,10 @@
     8.6
    ],
    "render": 17,
-   "there": "Several fractured carved sections with tufts of moss, fine chips and a deep central break.",
-   "says": "More carved detail here, but smeared bands across the broken faces and flat sprays of moss lose the fine fracture grain and streaked growth in the study.",
-   "score": 92
+   "there": "Split relief blocks with sheared ends, dark crevices, tufts of moss and angular splinters.",
+   "says": "The study has sharper granular fracture edges. Ours carries detailed mouldings across several breaks and growth deep into the cracks.",
+   "score": 95
   }
  ],
- "whole_sha": "1b51d162b8b001b93f2a3f4977e135e808615547c85ced4efb264727e1c64a55"
+ "whole_sha": "f99908344c6fbdda82828483e94de61be1e8ee4e1cd651f1a8e35a3b3cef7956"
 }

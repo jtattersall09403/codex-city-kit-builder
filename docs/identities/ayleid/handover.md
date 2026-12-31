@@ -6,9 +6,9 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**12:42 UTC.** Updated the full draft with the root skirts, fluted drip and revised crowns. The previous verified pair is source `64184b177` and export `7c1bedc21` with 870 hashes. Run the quick renderer with `DRESSED=1` after building to include measured props. The progress page shows its workbench alongside the explorer's.
+**12:49 UTC.** Aransel passed. The verified six-scene source `c4e670322` and export `e8e3867b7` have all 880 hashes. The scores in this checkout include the subsequent reading. Run the quick renderer with `DRESSED=1` after building to include measured props. The progress page shows its bench alongside the explorer's.
 
-The joint build produced 764 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,836 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,838 built triangles and 5,042 for furnishings. All 719 exterior and 2,794 interior placements match the model set. All seven door pairs, 9,986 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The last published joint build produced 764 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,836 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,838 built triangles and 5,042 for furnishings. All 719 exterior and 2,794 interior placements match the model set. All seven door pairs, 9,986 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 56 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. All big pieces now have a view.
 
@@ -16,14 +16,14 @@ All fourteen browser door directions passed individually on the first published 
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre pair and the Aransel exterior pass.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre and Aransel pairs pass.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 91 | 93.33 | Thirteenth reading. The workshop and paving hold more detail. Improve damp staining on the crown, the hanging fringe and the hinges. Bring the explorer props into the bench comparisons. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
@@ -33,7 +33,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue the court first. Keep the passed exterior. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with the baths. Preserve the four passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
