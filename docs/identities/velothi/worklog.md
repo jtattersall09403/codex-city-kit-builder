@@ -403,3 +403,9 @@ CalfShed rose from 61 / 58 to 80 / 82.1. Eight views checked. Bound the roof, ga
 6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
 
 At 01:30 UTC source 5c780b69 and export 34e9ceac verified 775 files by hash, including 741 near and far models. During the clean review run two packers shared temporary prop textures. Sea Tombs read an incomplete PNG in props.sheets. Keep the all-scenes check for centres and pack each scene separately in stage_review.sh to avoid concurrent writes. No asset or score changed. See PR 28 for the new pair and clean rerun.
+
+### 31 December 2026 at 11:16 UTC
+
+Resumed at the owner's request with a new 31% allowance reading at 11:07 UTC. Use the old hourly rate only as a rough planning guide. The previous 3eccde1b review ran through 28 doors with no faults and all 40 pictures were inspected. FirstTomb rose from 94 / 93.58 to 95 / 95.25. A continuous shallow surface folded around the footing replaces upright salt flaps. Granules follow the receding wet edge. Seven views checked. The reader still found parallel streaks below the stairs, repeated moss and a pebbly basin foot. Keep this pass. Next is the exterior of the same sea tombs, as all three rooms now pass.
+
+7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.

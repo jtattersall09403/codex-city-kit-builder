@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 01:27 UTC
+## Current sitting, 31 December 2026 at 11:16 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 768 files of the earlier bdb19663 snapshot at export 66ba918d. Main is merged through ff6e8294. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 775 files of the earlier 3eccde1b snapshot at export d43aab5e. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -10,7 +10,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | HighHome | 96 | 95.75 | 12 | equal | Keep the approved build. |
 | HarnessHall | 95 | 95.42 | 12 | equal | Keep the approved build. |
 | sea-tombs | 68 | 73.27 | 11 | short | B4 · The strip obscures the stone joints. The study layers flecked salt, green staining and orange colonies over visible wet masonry. |
-| FirstTomb | 94 | 93.58 | 12 | short | C4 · The study's broken salt trails merge into moss at the joints. The same broad folded root shapes recur in a row with sharp gaps against clean paving. |
+| FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
 | ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 01:27 UTC
+## Checkpoint on 31 December 2026 at 11:16 UTC
 
-CalfShed rose from 61 / 58 to 80 / 82.1. Eight views checked. Bound the roof, gate, troughs and stair, pegged the treads, bedded five round lights over the back wall and scattered broken stalks at the salt licks. Combined daylight to stay within four contacts and moved a camera out of the bed. The stretched panels still show hide seams and need deeper sills. Rib sockets at the crown are the next weakness. Shared sacks left intact. The previous curing house export verified all 768 files. The owner asked to stop for this sitting near the allowance limit and deliver every scene for review even where short. Reserved the remaining time for import and browser verification. See PR 28 for the matched hashes and results. No short study is signed off.
+Resumed at the owner's request with a new 31% allowance reading at 11:07 UTC. Use the old hourly rate only as a rough planning guide. The previous 3eccde1b review ran through 28 doors with no faults and all 40 pictures were inspected. FirstTomb rose from 94 / 93.58 to 95 / 95.25. A continuous shallow surface folded around the footing replaces upright salt flaps. Granules follow the receding wet edge. Seven views checked. The reader still found parallel streaks below the stairs, repeated moss and a pebbly basin foot. Keep this pass. Next is the exterior of the same sea tombs, as all three rooms now pass.
 
-6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
 
-There are 631 models, 110 far models and 34 textures. Dralas reaches 246,550 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,550 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 631 models, 110 far models and 34 textures. Dralas reaches 246,515 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,515 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

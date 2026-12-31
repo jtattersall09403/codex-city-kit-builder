@@ -687,34 +687,45 @@ def keeper():
 
 
 def brine_fingers(seed):
-    """The wet joint under the sill fans across the flags as the water recedes."""
-    m=Mesh()
-    rng=np.random.default_rng(seed)
-    # The lip is at y=-.143. Keep the ends buried in the joint and
-    # turn each run across the foot onto the paving.
-    for i in range(14):
-        x=rng.uniform(-1.03,1.03)
-        b=rng.uniform(.024,.079)
-        depth=rng.uniform(.11,.33)
-        u,t=np.meshgrid(np.linspace(-1,1,7),np.linspace(0,1,20))
-        v=np.maximum(0,t-.41)/.59
-        water=np.sin(t*math.pi)**.5
-        width=b*(.89+.23*np.cos(t*22+i)+.51*v)*water
-        turn=rng.uniform(-.23,.23)
-        xx=x+u*width+.012*np.sin(18*t+i)+turn*v
-        y=-.132-.013*np.minimum(1,t*17)-depth*v
-        z=.005+.211*np.maximum(0.,1-t/.41)
-        y-=.013*(1-u*u)*water
-        z+=.008*(1-u*u)*water-.023*v**7
-        z-=.041*u*u*v+.004*np.sin(26*t)*v
-        y+=.021*u*u*(1-v)
-        p=np.stack((xx,y,z),2)
-        col=(.26+.28*rng.random(t.shape)+.19*(1-abs(u)))[...,None]*[.68,.74,.53]
-        m.grid(ASH,p,np.stack((xx,t*.7),2),col,flip=True)
-        edge=p[:,2+i%3].copy()
-        edge[:,1]-=.004
-        edge[:,2]+=.003
-        edge[0,1]=-.11
-        edge[-1,2]=-.008
-        tube(m,ASH,edge,rng.uniform(.002,.007)*(.37+water[:,0]),4,(.67,.72,.56))
+    """Moisture wicks into the masonry and recedes in shallow fans on the floor."""
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    # The sill overhangs a recessed bed of small, damp footing stones.
+    cuts = np.r_[-1.107, np.sort(rng.uniform(-.91,.91,4)), 1.107]
+    for i,(left,right) in enumerate(zip(cuts,cuts[1:])):
+        if right-left < .032:
+            continue
+        craft.member(m,(left,.005,.044),(right,.005,.044),.245,.155,
+                     made.STONE,"rib",arris=.009,seed=seed+i,col=.74)
+    # Unroll the two surfaces at their intersection. Positive distance
+    # runs along the paving. Each fan has its own width and tide line.
+    x,d = np.meshgrid(np.linspace(-1.105,1.105,121),
+                      np.r_[np.linspace(-.16,0,10),np.linspace(.009,.42,23)])
+    wet = np.zeros_like(x)
+    for j in range(13):
+        cx = rng.uniform(-1.12,1.12)
+        spread = rng.uniform(.024,.147)+np.maximum(0,d)*rng.uniform(.07,.54)
+        peak = rng.uniform(.086,.37)
+        shift = rng.uniform(-.29,.29)*d+.013*np.sin(d*39+j)
+        wet += np.exp(-((x-cx-shift)/spread)**2-(d/peak)**2)*rng.uniform(.52,1.48)
+    grain = rng.random(x.shape)
+    wet = np.minimum(wet,1.21)*np.clip((.42-d)*12,0,1)
+    wet *= np.clip((1.105-abs(x))*20,0,1)
+    crust = wet*(.46+.63*grain+.15*np.sin(64*x+48*d))-.31
+    crust[0] = -.5
+    # Keep the sides buried. A flat cross section prevents hanging sheets.
+    relief = np.clip(crust,-.55,1.)*.016
+    y = -.117-np.maximum(d,0)-relief*np.clip(1-d*75,0,1)
+    z = np.maximum(-d,0)+relief*np.clip(1+d*75,0,1)
+    p = np.stack((x,y,z),2)
+    colour = (.28+.36*grain+.21*wet)[...,None]*[.86,.9,.69]
+    m.grid(ASH,p,np.stack((x,d),2)*1.56,colour,flip=True)
+    # Fine salt granules accumulate where surface water last evaporated.
+    for j,k in np.argwhere((crust>.035)&(crust<.61)&(d>.01)&(grain>.61)):
+        a = np.arange(6)*math.tau/5
+        r = rng.uniform(.004,.018)
+        c = p[j,k]
+        edge = np.c_[np.cos(a),np.sin(a),a*0]*r
+        shell = c+np.stack([edge-.012*Z,.72*edge+.18*r*Z,.24*edge+.57*r*Z])
+        m.grid(ASH,shell,shell[...,:2]*2.3,rng.uniform(.51,1.04),False)
     return m
