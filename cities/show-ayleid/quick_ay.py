@@ -1,5 +1,6 @@
 """CPU review views only. python cities/show-ayleid/quick_ay.py theatre outside [from-the-stage ...]
 QUICK_OUT=/tmp/quick, SIZE=2560x1568, THREADS=2, AO=2, CLEAN=1 to omit planning trees as in look.py.
+DRESSED=1 adds the explorer room props. Run record.py and export_ay.py first.
 Requires g++, libembree4.so.4 and the workshop's Python environment.
 """
 import ctypes as ct
@@ -55,10 +56,49 @@ def ptr(a):
     return ct.c_void_p(a.ctypes.data) if a is not None else None
 
 
-def maps(key, inside, hour, arrays, lib):
+def room_preview(scene):
+    """Use the explorer layout for the measured loose goods in a built room.
+    Stand-ins are temporary draw calls, never written to the export.
+    """
+    import sys
+    here=Path(__file__).resolve().parent
+    sys.path.insert(0,str(here.parents[1]/"viewer"/"explorer"))
+    import pack
+    city=pack.City("show-ayleid")
+    record=next(row for row in pack.load(here/"scenes.json")["scenes"] if row["id"]==scene)
+    shop=pack.props.Shop(record.get("props") or pack.guess(city,record))
+    out=Mesh()
+    for name in record["rooms"]:
+        folder=city.draft/"rooms"/name
+        room=pack.load(folder/"room.json")
+        space=pack.Space(name)
+        count=pack.furnish(city,shop,space,folder,room,np.eye(4),lambda p:p)
+        if city.wrong:
+            raise ValueError(city.wrong)
+        print(name,count,"loose stand-ins",flush=True)
+        for key,shapes,M in space.parts:
+            if key not in shop.made:
+                continue
+            for shape in shapes:
+                idx=shape["I"]
+                uv=shape["UV"][idx].copy()
+                uv[...,1]=1-uv[...,1]
+                normal=shape["N"]@np.linalg.inv(M[:3,:3])
+                normal/=np.maximum(1e-8,np.linalg.norm(normal,axis=1,keepdims=True))
+                out.tris("preview-goods",pack.move(M,shape["P"])[idx],uv,shape["C"][idx],normal[idx])
+    paint=pack.props.paint
+    paint.OUT.mkdir(exist_ok=True,parents=True)
+    paint.one(shop.make)
+    SKINS["preview-goods"]=(1,(.5,.5,.5),35.,.3)
+    return out,paint.OUT/paint.MAKES[shop.make]
+
+
+def maps(key, inside, hour, arrays, lib, goods=None):
     _, rgb, gloss, spec, *mirror_slot = SKINS[key]
     def sheet(suffix):
         file = stock.HERE/"draft"/"maps"/f"{key}{suffix}.png"
+        if key=="preview-goods":
+            file=goods.with_name(goods.name+suffix+".png")
         if not file.exists():
             return None
         im = Image.open(file).convert("RGBA")
@@ -100,14 +140,14 @@ def geometry(P, extra):
                 yield {k:(v, np.zeros(v.shape[:2]+(2,)), np.ones_like(v), np.zeros_like(v))}, (0,0,0), 0.
 
 
-def assemble(lib, P, extra, inside, hour, arrays):
+def assemble(lib, P, extra, inside, hour, arrays, goods=None):
     ids = {}
     for merged, xyz, yaw in geometry(P, extra):
         c,s = math.cos(yaw), math.sin(yaw)
         R = np.array([[c,s,0],[-s,c,0],[0,0,1]], "f4")
         for key,(p,uv,col,n) in merged.items():
             if key not in ids:
-                ids[key] = maps(key, inside, hour, arrays, lib)
+                ids[key] = maps(key, inside, hour, arrays, lib, goods)
             data = np.empty((*p.shape[:2],11), "f4")
             data[...,:3] = p@R+xyz
             data[...,3:6] = n@R
@@ -200,7 +240,11 @@ def main(scene,side="outside",*want):
         if os.getenv("CLEAN"):
             P.plants = [p for p in P.plants if p["kind"] not in {"banana","tree","slim","tallpalm"}]
     arrays = []
-    assemble(lib,P,{} if inside else look.land(scene,P),inside,hour,arrays)
+    extra={} if inside else look.land(scene,P)
+    goods=None
+    if inside and os.getenv("DRESSED")=="1":
+        extra["props"],goods=room_preview(scene)
+    assemble(lib,P,extra,inside,hour,arrays,goods)
     print("assembled",round(time.monotonic()-start,1),"s",flush=True)
     pixels = np.empty((h,w,3),"u1")
     for slug in want or views:
