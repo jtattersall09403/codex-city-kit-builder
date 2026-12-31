@@ -240,6 +240,10 @@ def inside():
         if key=="AyBathMouth":
             h.put("AyDiveFrame", B.dive_frame,x,y,z,a)
             h.put("AySecondOrder",B.inner_portal,x,y,z,a)
+    for x,y,a in ((0.,22.44,pi),(10.44,30.,pi/2),(25.44,30.,pi/2)):
+        h.put("AyPlungeSign",B.plunge_marker,x,y,-3.64,a)
+        h.light((x-.34*math.sin(a),y+.34*math.cos(a),-3.05),
+                (.17,.68,.85),9,3.7,"a blue point over the submerged lintel")
     h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))
@@ -410,4 +414,13 @@ CLOSE["inside"].update({
 CLOSE["outside"].update({
     "beside-the-ring": ((-1.14,-16.94,3.17),(-.29,-1.87,2.72),14),
     "the-brim": ((-5.06,-15.3,3.36),(2.3,-1.8,2.74),14),
+})
+CLOSE["inside"].update({
+    "the-silver-eye": ((.41,36.43,-1.44),(.825,37.42,-1.8),31),
+    "the-pin": ((1.42,36.49,-1.47),(.823,37.41,-1.65),44),
+})
+CLOSE["inside"].update({
+    "high-on-the-eye": ((.66,36.07,-1.12),(.88,37.49,-1.78),32),
+    "by-the-last-step": ((5.65,29.28,-2.98),(.86,35.12,-1.33),14,-1.13),
+    "look-down-the-arch": ((4.97,29.81,-3.05),(8.42,30.,-2.61),21),
 })

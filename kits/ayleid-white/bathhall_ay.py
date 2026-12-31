@@ -148,20 +148,21 @@ def oil_jar(scale=1.):
     p=np.stack([R*np.cos(a),R*np.sin(a),Z],2)
     patina=.72+.12*np.sin(4*a+Z*7+scale)+.15*wear
     patina*=1.-.53*belly*(1.-lobe)
-    tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]
+    rust=np.clip(.19+.35*np.sin(9*a+Z*18)+.23*wear+.51*np.exp(-8*Z),0,1)
+    tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]*(1-rust[...,None]*[.34,.64,.83])
     run=np.r_[0,np.cumsum(np.hypot(np.diff(z),np.diff(r)))]
     from stock import QUARTZ
-    m.grid(QUARTZ,p*scale,np.stack(np.meshgrid(a/math.tau,run*.83),2),tone*[1.37,1.05,.82])
+    m.grid(QUARTZ,p*scale,np.stack(np.meshgrid(a/math.tau,run*.83),2),tone*[1.65,1.01,.74])
     # A finely twisted bronze wire is crimped around the lip and foot.
     for rad,h,d in ((.247,.733,.009),(.242,.079,.009)):
         loop=np.stack([rad*np.cos(a),rad*np.sin(a),h+.007*np.sin(20*a)],1)
-        bloom.bead(m,loop*scale,d*scale,BRONZE.mat,tone=.83,n=4,normal=(0,0,1))
+        bloom.bead(m,loop*scale,d*scale,BRONZE.mat,tone=.83,n=3,normal=(0,0,1))
     # Inlaid lappets follow the ridges point for point, even on the smallest pot.
     for j in range(10):
-        path=p[4:12,j*6].copy()
-        path[:,:2]*=1.008
+        path=p[2:15,j*6].copy()
+        path[:,:2]*=1.004
         u=(math.cos(a[j*6]),math.sin(a[j*6]),0.)
-        bloom.bead(m,path*scale,.006*scale,BRONZE.mat,u,.86,n=5)
+        bloom.bead(m,path*scale,.006*scale,BRONZE.mat,u,.86,n=4)
     m.solid((0,0,.4*scale),(.64*scale,.64*scale,.8*scale))
     return m
 
@@ -205,6 +206,11 @@ def rest(w=1.6):
         slab(m,TRIM,foot-.126,-.21,foot+.126,.21,0.,.074,.017,.81,row=bays.band('mould'))
         m.solid((x,0,.559),(.13,.4,.26))
     bloom.folio(m,(0,-.225,.408),(0,-.228,1.11),(0,1,0),.136,.041,.012,WHITE,.92,12)
+    # A small running braid is picked out on the front lip between the arm returns.
+    for turn in (-1.,1.):
+        x=np.linspace(-.433*w,.433*w,35)
+        p=np.stack([x,x*0+.232,.384+turn*.014*np.sin(10*math.pi*x/w)],1)
+        bloom.bead(m,p,.011,FLOOD,tone=.82,n=5)
     m.solid((0,-.235,.68),(w,.1,.51))
     return m
 
@@ -239,6 +245,43 @@ EYE_RADIUS = .045
 def hook(eye=True, seed=1, projection=.34):
     """Wall fitting includes the bronze loop. Adjustable projection, 6 mm section for the 40 × 40 × 10 mm ring (Skyrim.esm 0877AB). The loose ring is recorded separately."""
     m = Mesh()
+    if eye:
+        import bloom_ay as bloom
+        from stock import BARK
+        # A turned hook grows from a six-lobed backplate. The wire eye
+        # crosses the loose ring at right angles, through the hole.
+        pr=projection
+        curve=[(0,-.018,.0),(0,.046,.018),(0,.069,.022),(0,pr,.014),
+               (0,pr+.021,-.013),(0,pr+.018,-.053),(0,pr,-.072),
+               (0,pr-.017,-.061),(0,pr-.015,-.041)]
+        craft.bent(m,curve,.033,.032,BRONZE,"worn",up=(1,0,0),arris=.011,taper=.48)
+        a=np.linspace(0.,math.tau,37)
+        r=.093+.018*np.cos(6*a)
+        b=np.stack([r*np.cos(a),a*0+.016,r*np.sin(a)],1)
+        bloom.bead(m,b,.012,BRONZE.mat,tone=.89,n=6)
+        for ang in a[:-1:6]:
+            d=np.array([math.cos(ang),0.,math.sin(ang)])
+            bloom.folio(m,(0.,.017,0.),.112*d+[0.,.013,0.],(0,1,0),.034,.018,.004,BRONZE.mat,.92,6)
+        # Secondary peg follows a low arc back to the wall. Keep the tassels
+        # in front of the stone from the turn over the pin to the frayed ends.
+        t=np.linspace(0.,1.,17)
+        rail=np.stack([+.32*t,.025+.073*t,.033*np.sin(2*math.pi*t)],1)
+        craft.bent(m,rail,.027,.024,BRONZE,"bar",arris=.008)
+        craft.bent(m,[(+.32,-.024,0),(+.32,.098,0),(+.32,.121,.019),(+.32,.13,.054)],
+                   .031,.032,BRONZE,"bar",arris=.008)
+        g=bays.rng(f"bathing cords {seed}")
+        for j in range(13):
+            length=g.uniform(.44,.95)
+            phase=g.uniform(0,math.tau)
+            u=np.linspace(0.,1.,13)
+            x=+.307+.024*math.sin(phase)+.02*np.sin(10*u+phase)+.023*u*np.sin(17*u+j)
+            y=.101+.019*np.cos(phase+8*u)+.01*np.sin(19*u+j)
+            p=np.stack([x,y,.018-length*u],1)
+            p[0]=(+.32+.012*math.sin(j),.076+.021*math.cos(j),.009)
+            bloom.bead(m,p,g.uniform(.005,.012),BARK,(0,1,0),g.uniform(.56,.93),1.-.94*u**4,n=5)
+        craft.bent(m,[(0.,pr+EYE_RADIUS*math.cos(a),-EYE_DROP+EYE_RADIUS*math.sin(a))
+                      for a in np.linspace(0,math.tau,25)],.006,.006,SILVER,"bar",up=(1,0,0),arris=.002)
+        return m
     craft.bent(m, [(0, -.03, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     craft.bent(m, [(.084*math.cos(a), .02, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
     if not eye:
@@ -248,12 +291,6 @@ def hook(eye=True, seed=1, projection=.34):
             p[...,1]*=projection/.34
             normals[...,1]*=.34/projection
             normals/=np.maximum(1e-9,np.linalg.norm(normals,axis=-1,keepdims=True))
-    if eye:
-        m.add(W.drape(8, seed, (.47, 1.01), .052), (-.32, .09, .01))
-        craft.bent(m, [(0, .047, 0), (-.32, .047, 0), (-.32, .134, .036)], .036, .036, BRONZE, "bar", arris=.004)
-        # Keep the wire round and turn it through the hanging ring.
-        craft.bent(m, [(0., projection+EYE_RADIUS*math.cos(a), -EYE_DROP+EYE_RADIUS*math.sin(a))
-                       for a in np.linspace(0, math.tau, 25)], .006, .006, SILVER, "bar", up=(1, 0, 0), arris=.002)
     return m
 
 
@@ -308,6 +345,19 @@ def water_base(seed=0, radius=.28, level=4.15):
         roots._ivy(m,g,at,d,.27,g.uniform(.22,.75))
         if i%2:
             roots._canopy(bays.m_cover(m),g,at,.23)
+    # Pitted rings of limpet shells harden around the splash line.
+    for j in range(32):
+        theta=g.uniform(0,math.tau)
+        d=roots.direction(theta)
+        v=roots.direction(theta+math.pi/2)
+        z=g.uniform(.14,.242)
+        c=d*radius*1.557+[0,0,level+z]
+        a=np.linspace(0,math.tau,7)
+        edge=np.cos(a)[:,None]*v+np.sin(a)[:,None]*[0.,0.,1.]
+        w=g.uniform(.02,.061)
+        P=c+np.array([-.018,.022,.029,.017])[:,None,None]*d+w*np.array([1.,.78,.46,.31])[:,None,None]*edge
+        uv=np.stack(np.meshgrid(a*.016,[0.,.012,.019,.024]),2)
+        m.grid(WHITE,P,uv,np.broadcast_to(np.array([.41,.76,.96,.24])[:,None],P.shape[:2]))
     return m
 
 
@@ -566,6 +616,42 @@ def mineral_line(place, level):
                 lichen=(.43+.53*thread)*(.48+.52*bloom)*np.clip(1.4-.29*t,0,1)
                 return ((1.-wet[:,None]*[.47,.39,.56])*(1.-lichen[:,None]*[.43,.29,.52])
                         +salt[:,None]*[.28,.23,.16])
+            if key.startswith("AyPierUp"):
+                # Deep flutes against the smooth band of the upper drum.
+                import bloom_ay as bloom
+                from stock import FLOOD
+                low,high,n=(0.,math.pi,7) if key.endswith("Half") else (
+                    (0.,math.pi/2,4) if key.endswith("In") else (-math.pi/2,math.pi,9))
+                for angle in np.linspace(low,high,n+1)[1:-1]:
+                    d=np.array([math.cos(angle),math.sin(angle),0.])
+                    t=np.linspace(0.,1.,6)
+                    p=(.292+.019*np.sin(math.pi*t))[:,None]*d+(.078+1.253*t)[:,None]*[0,0,1]
+                    bloom.bead(m,p,.029,FLOOD,d,.86,.64+.36*np.sin(math.pi*t),n=5)
             m.shade(skin)
             place.PIECES[name]=m
         place.refs[j]=(name,x,y,z,a)
+
+
+def plunge_marker(width=1.54):
+    """Inlaid arrows of light on the lintel over the flooded connecting passage."""
+    import bloom_ay as bloom
+    from stock import FLOOD
+    m=Mesh()
+    t=np.linspace(0.,1.,14)
+    for side in (-1,1):
+        for i in range(4):
+            x=side*width*.5*t*(1.-.107*i)
+            z=.12+.154*i+(.822-.067*i)*np.sin(t*1.47)
+            p=np.stack([x,.048+.04*np.sin(t*math.pi),z],1)
+            bloom.bead(m,p,.062 if not i else .046,FLOOD,n=7)
+            bloom.bead(m,p+[0,.053,.012],.016,WHITE,n=5)
+        for i in range(4):
+            x=side*width*(.23+.066*i)
+            bloom.folio(m,(x,.02,.09),(x+side*.21,.055,.55+.111*i),
+                        (0,1,0),.088,.071,.042,WHITE,.87,8)
+    # Set the head into the lintel with its point just above the surface.
+    W.crystal(m,(0.,.051,0.),.53,.114,(0,.18))
+    for p,_,_,n in m.parts[WELK]:
+        p[:]=p*[-1.,1.,-1.]+[0.,0.,1.041]
+        n[:]*=[-1.,1.,-1.]
+    return m

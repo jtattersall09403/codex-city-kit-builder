@@ -34,6 +34,6 @@ The largest vessel stands in the corner. The smaller two sit closer to the water
 
 ## The Bather’s Ring
 
-The small dark loop below the silver eye marks a single loose silver garnet ring. Its measured size is 40 × 40 × 10 mm. The ring has a separate item record so the player can take it and leave the fitting in place. The healing effect still needs to be assigned in the game plugin.
+The small dark loop below the silver eye, beside the hanging fibres, marks a single loose silver garnet ring. Its measured size is 40 × 40 × 10 mm. The ring has a separate item record so the player can take it and leave the fitting in place. The healing effect still needs to be assigned in the game plugin.
 
 ![Silver eye and the measured ring stand-in hanging below it](vanua-the-silver-eye.jpg)
