@@ -1113,7 +1113,7 @@
    41,
    -17,
    622,
-   220,
+   233,
    876
   ]
  },
@@ -1152,7 +1152,7 @@
    61,
    -33,
    -523,
-   233,
+   239,
    667
   ]
  },
@@ -3015,6 +3015,32 @@
    139
   ]
  },
+ "ARGAyKeyHaunch0": {
+  "edid": "ARGAyKeyHaunch0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyKeyHaunch0.nif",
+  "obnd": [
+   -109,
+   14,
+   214,
+   -1,
+   178,
+   344
+  ]
+ },
+ "ARGAyKeyHaunch4": {
+  "edid": "ARGAyKeyHaunch4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyKeyHaunch4.nif",
+  "obnd": [
+   1,
+   14,
+   214,
+   112,
+   178,
+   344
+  ]
+ },
  "ARGAyLeaf": {
   "edid": "ARGAyLeaf",
   "sig": "DOOR",
@@ -3320,7 +3346,7 @@
   "model": "Argonia\\Ayleid\\ARGAyLostFoot1.nif",
   "obnd": [
    -123,
-   -747,
+   -753,
    96,
    24,
    -605,
@@ -3335,7 +3361,7 @@
    -48,
    -380,
    256,
-   91,
+   95,
    -253,
    322
   ]
@@ -3868,7 +3894,7 @@
    482,
    6,
    470,
-   620,
+   621,
    84,
    797
   ]

@@ -1,5 +1,5 @@
 {
- "bases": 1011,
+ "bases": 1020,
  "far_models": 94,
  "sheets": 30,
  "dds_bytes": 168829992,
@@ -9,10 +9,10 @@
   0
  ],
  "units_per_metre": 70.0,
- "placements": 892,
+ "placements": 894,
  "doors": 7,
  "rooms": 6,
- "room_placements": 3025,
+ "room_placements": 3032,
  "lights": 11,
  "plants": 2912,
  "land": {
@@ -21,11 +21,11 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 408239,
+  "triangles": 408237,
   "draws": 46,
   "loose": 662,
   "sheets": 14,
-  "built": 394952,
+  "built": 394950,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
@@ -38,11 +38,11 @@
   "way": 60
  },
  "square": {
-  "triangles": 418870,
+  "triangles": 418868,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413828,
+  "built": 413826,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,27 +54,27 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403559,
+   "shell": 403557,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456541,
+   "shell": 456519,
    "furniture": 66770,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413828,
+   "shell": 413826,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646568,
+   "shell": 646518,
    "furniture": 222810,
    "references": 657
   },
   "bath/outside": {
-   "shell": 394832,
+   "shell": 394830,
    "furniture": 4188,
    "references": 148
   },
@@ -84,14 +84,14 @@
    "references": 911
   },
   "library/outside": {
-   "shell": 376719,
+   "shell": 383709,
    "furniture": 6109,
-   "references": 157
+   "references": 159
   },
   "library/inside": {
-   "shell": 460170,
+   "shell": 486273,
    "furniture": 44765,
-   "references": 451
+   "references": 458
   },
   "gemin/outside": {
    "shell": 54889,
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56324,
+   "shell": 56316,
    "furniture": 4230,
    "references": 124
   }
