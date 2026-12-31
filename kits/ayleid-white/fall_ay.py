@@ -131,11 +131,11 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             # Above the reed bed, lichen stays in the broken grooves on
             # both lips. Use the dressed surface itself as the support.
             moss=bays.rng(f"wet arris {j}")
-            for a,b in ((k-3,k+1),(k+1,min(k+5,len(ring)))):
-                _seam_moss(m,moss,ring[a:b,9:0:-1],out[start+a])
+            for a,b in ((k-1,k+1),(k+1,k+3)):
+                _seam_moss(m,moss,ring[a:b,10::-1],out[start+a])
                 tint[a:b,1:10]*=.75
             for i in (k,k+1):
-                for q in (2,5,8):
+                for q in (2,8):
                     n=out[start+i]
                     a=moss.uniform(.0,math.pi)+np.arange(6)*math.tau/6
                     u=across[start+i]

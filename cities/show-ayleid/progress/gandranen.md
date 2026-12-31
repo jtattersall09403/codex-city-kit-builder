@@ -10,6 +10,8 @@ The path climbs between pieces of the south half of the dome. Three loose books 
 
 ![The lower turn on the track](gandranen-path.jpg)
 
+![The snapped rib under a root at the bottom of the slope](gandranen-fallen.jpg)
+
 ![Bronze shoes on planks salvaged for the library door](gandranen-arch.jpg)
 
 ## The reading floor

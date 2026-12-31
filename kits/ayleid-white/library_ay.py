@@ -849,7 +849,7 @@ def shingle(m, grid, g, x, y, size, mat, tone):
     flat=points@np.array([[u,v],[-v,u]])*size*.61
     h=height_at(grid,x,y)
     # Make one hard edge high, the other little more than a sliver above the soil.
-    crest=size*g.uniform(.22,.54)
+    crest=size*g.uniform(.22,.54)*(.57 if y< -12 and abs(x-trail(y))<1.65 else 1.)
     rings=[]
     for scale,lift in ((1.28,-.056),(1.06,.045),(.74,.78)):
         xy=flat*scale+[x,y]
@@ -1347,31 +1347,30 @@ def outwash(grid):
         return np.array([x,y,height_at(grid,x,y)+z])
     # Water carries the fines in thin crescents across the walking line.
     # Keep the high edge against the slope and the toe below the ground.
-    for j in range(24):
+    for j in range(17):
         y0=g.uniform(-16.46,-12.21)
         x0=trail(y0)+g.uniform(-1.32,1.32)
-        length=g.uniform(.13,.46)
-        width=g.uniform(.054,.191)
+        length=g.uniform(.15,.51)
+        width=g.uniform(.12,.235)
         angle=g.uniform(-1.28,1.28)+.34*math.cos(.45*y0)
         sin,cos=math.sin(angle),math.cos(angle)
-        crest=g.uniform(.019,.061)
-        colour=g.uniform(.48,.85)*np.array([.68,.51,.33])
-        last=None
-        for t in np.linspace(-1.,1.,9):
-            bend=width*(t*t+.09*math.cos(12*t)+g.uniform(-.23,.23))
+        crest=g.uniform(.017,.04)
+        surface=[]
+        for t in np.linspace(-1.,1.,13):
+            bend=width*(.62*t*t+.04*math.cos(12*t)+g.uniform(-.07,.07))
             ring=[]
-            high=crest*(1-t*t)**.71*g.uniform(.64,1.13)
-            for u,v in ((-1.,-.18),(-.42,.32),(.16,.85),(.43,1.),(.54,.41),(1.,-.44)):
+            high=crest*(1-t*t)**.78*g.uniform(.84,1.07)
+            for u,v in ((-1.,-.27),(-.61,.23),(-.29,.69),(.06,.94),(.28,1.),(.61,.5),(1.,-.35)):
                 a=length*t
                 b=bend+u*width
-                ring.append(point(x0+a*cos-b*sin,y0+b*cos+a*sin,high*v-.009))
-            if last:
-                for i,factor in enumerate((.54,.73,1.,.61,.39)):
-                    m.quad(SILT,last[i],ring[i],ring[i+1],last[i+1],col=colour*factor)
-            last=ring
-        for k in range(1):
-            shingle(m,grid,g,x0+g.uniform(-.13,.14),y0-width,g.uniform(.018,.085),
-                    FLOOD if j%4==0 else SILT,g.uniform(.27,.72))
+                ring.append(point(x0+a*cos-b*sin,y0+b*cos+a*sin,high*v-.008))
+            surface.append(ring)
+        surface=np.stack(surface).transpose(1,0,2)
+        colour=np.array([.26,.33,.4,.46,.44,.35,.25])[:,None]
+        tone=colour*g.uniform(.8,1.04,surface.shape[:2])
+        m.grid(SILT,surface,surface[:,:,:2]/4,tone[...,None]*[.63,.56,.43])
+        shingle(m,grid,g,x0+g.uniform(-.13,.14),y0-width,g.uniform(.018,.056),
+                FLOOD if j%4==0 else SILT,g.uniform(.26,.47))
     return m
 
 
