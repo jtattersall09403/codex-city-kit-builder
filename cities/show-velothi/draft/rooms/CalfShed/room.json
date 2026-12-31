@@ -489,6 +489,48 @@
  "held": [],
  "refs": [
   {
+   "id": "velothi/8068c79cc9d9c119",
+   "mesh": "ARGVsCalfInsideSeam0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/8e167a32ea59d962",
+   "mesh": "ARGVsCalfInsideSeam1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
+   "id": "velothi/e5d27d7a8718aae2",
+   "mesh": "ARGVsCalfInsideSeam2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CalfShed"
+  },
+  {
    "id": "velothi/e0c1e9d2b37cedb6",
    "mesh": "ARGVsCalfShell",
    "type": "STAT",

@@ -230,26 +230,30 @@ def hide(n=2048):
     v = np.abs(k(72, 3, 26, 1.1))                           # veins lie where a slow noise crosses zero
     v2 = np.abs(k(73, 8, 60, 1.0))
     vein = np.exp(-(v/.055)**2)*.8+np.exp(-(v2/.05)**2)*.35
-    # Change the stagger on the seam itself. Wrap indices at the tile edge
-    # so the next piece of leather starts at a stitch, even at a corner.
-    course = y*3+.24*np.sin(x*math.tau)+.073*np.sin(x*6*math.tau)+.021*w
-    patch = np.floor(course+.5) % 3
-    panel = x*2+patch*.37+.071*np.cos(4*math.tau*y)+.018*w
-    sx = np.abs((panel % 1)-.5)/2
-    sy = np.abs((course % 1)-.5)/3
-    seam = np.maximum(np.exp(-(sx/.006)**2), np.exp(-(sy/.006)**2))
-    # The heavy diagonal saddle stitches change direction at the
-    # junction of two hides. Dark pin holes at either end of each loop.
-    def loops(across,along):
-        spacing=(along*49+across*16+.13*w+.5)%1-.5
-        return np.exp(-(across/.017)**6-(spacing/.128)**2)+.65*np.exp(
-            -((np.abs(across)-.013)/.004)**2-(spacing/.21)**2)
-    st=np.maximum(loops(((panel%1)-.5)/2,y),loops(((course%1)-.5)/3,x))
+    # Two widths and three courses. The long edges sit on the actual
+    # dome laps. Only the cut between two adjacent scraps wanders.
+    dy=(3*y+.5)%1-.5
+    row=np.floor(3*y)
+    cut=.016*np.sin(math.tau*3*y)+.009*np.sin(math.tau*8*y)+.004*w
+    dx=(2*x+cut+.5)%1-.5
+    hem=np.exp(-(dy/.059)**2)
+    welt=np.exp(-(dx/.048)**2)
+    seam=np.maximum(hem,welt)
+    # Opposing laces over a rolled edge, dark holes and puckering
+    # alternating with a narrow, polished ridge in the scraped hide.
+    def lace(d,t):
+        q=(t+.5)%1-.5
+        knot=np.exp(-((np.abs(d)-.054)/.014)**2-(q/.185)**2)
+        thread=np.exp(-(d/.062)**8-(((t+4*d+.5)%1-.5)/.119)**2)
+        pinch=np.cos(q*math.tau)*np.exp(-np.abs(d)*13)
+        return .38*knot+.27*thread+.085*pinch
+    st=lace(dx,39*y+.072*w)+lace(dy,58*x+.063*w)
+    fold=np.exp(-((np.abs(dx)-.035)/.024)**2)+np.exp(-((np.abs(dy)-.05)/.034)**2)
     grain=k(312,27,390,.65)
-    tone = (np.sin(patch*7+(np.floor(panel+.5) % 2)*3)*.5)
-    thin = np.clip(.59+.09*w+.18*tone+.053*grain-.32*vein-.57*seam-.41*st, .03, 1)
+    tone=np.sin(row*8+(np.floor(2*x+cut)%2)*3)
+    thin=np.clip(.56+.105*w+.142*tone+.067*grain-.17*vein-.28*seam-.064*fold-.67*st,.024,1)
     C = field.mix(f4(.115, .052, .022)*np.ones((n, n, 3), "f4"), f4(.46, .26, .115), thin)
-    h = .004*seam+.0025*st+.002*vein+.0012*k(74, 40, 300, .5)+.004*w
+    h = .009*fold+.006*st+.001*vein+.0012*k(74, 40, 300, .5)+.004*w
     g = f4(1., .36, .075)*(thin**1.5)[..., None]*.73
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), np.full((n, n), .22, "f4"), 3., "plaster", .8), 3., None, g.astype("f4"))
 

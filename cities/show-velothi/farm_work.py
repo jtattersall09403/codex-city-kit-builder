@@ -66,6 +66,8 @@ def calf(s):
              dict(who="Saveri", before="the farmer and his wife", use="works", open="always", lock="none",
                   gives=[dict(kind="bed",what="the bed over the pen",new=False,at=["bed"])]),["Saveri"],
              ambient=(.43,.39,.32))
+    for k in range(3):
+        r.put("CalfInsideSeam"+str(k),lambda k=k:H.joins(5.,5.,1.2,k,True))
     r.put("CalfShell",lambda:H.hide_room(5.,5.,1.2),big=True)
     for j in range(14):
         r.put("CalfSinew",lambda:V.seams(5.,5.,1.2),0.,0.,-P-P/14+j*P/7)

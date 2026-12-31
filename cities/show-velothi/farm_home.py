@@ -13,6 +13,8 @@ FARMER, WIFE, MOTHER = "the Dunmer farmer", "his Argonian wife", "the farmer’s
 
 def _skin(r, slot, radius, height):
     r.put(r.name+"Skin", lambda: H.hide_room(radius, height, 1.1), big=True)
+    for k in range(3):
+        r.put(r.name+"InsideSeam"+str(k),lambda k=k:H.joins(radius,height,1.1,k,True))
     if slot in ("home","cure"):
         for j in range(14):
             r.put(("HomeSinew" if slot=="home" else "BrineSinew"),lambda:V.seams(radius,height),0.,0.,-P-P/14+j*P/7)

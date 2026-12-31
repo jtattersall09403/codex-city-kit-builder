@@ -630,3 +630,20 @@ def test_causeway_wear_stays_close_to_the_supporting_slab():
         assert .02 < stone[...,2].max() < .06
         assert abs(stone[...,0]).max() < 1.9
         assert 0 <= stone[...,1].min() < stone[...,1].max() <= 4.8
+
+
+@pytest.mark.parametrize("inside", [True, False])
+def test_netch_hide_lacing_fits_three_detachable_courses(inside):
+    import vs_hide
+    from lite.cost import LIMITS
+    radius, rise, wall = 4.85, 4.5, 1.1
+    for course, (lo, hi) in enumerate(((0, 1), (1, 3), (3, 6))):
+        seam = vs_hide.joins(radius, rise, wall, course, inside)
+        assert 0 < seam.count <= LIMITS["model"]["triangles"]
+        assert not seam.hulls
+        stitches = seam.merged()[stock.FIBRE][0]
+        bottom, top = wall + rise*np.sin(np.array([lo, hi])*np.pi/18)
+        assert bottom-.1 < stitches[..., 2].min() < bottom+.19
+        assert top-.19 < stitches[..., 2].max() < top+.1
+        if hi <= 3:
+            assert not ((abs(stitches[..., 0]) < .75) & (stitches[..., 1] < 0)).any()

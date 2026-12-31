@@ -34,18 +34,20 @@ def verge(seed, count=4, pitch=.91):
         vs_wall._spalled(m,(x,0,height-.53),(pitch-.034,width,.53),
                          rng.uniform(-.029,.029),rng.uniform(-.14,.14),
                          rng.uniform(.65,1.13),seed*7+i)
-        # Salt moss creeps over the kerb only at the open joint.
-        from vs_scarp import _moss
-        if rng.random()<.71:
-            _moss(m,rng,np.array([x-.39,-width*.48,height-.046]),
-                  np.array([0.,-1.,0.]),.43,.29)
-            _moss(m,rng,np.array([x+.36,width*.49,height-.027]),
-                  np.array([0.,1.,0.]),.38,.183)
+        # Strands of water weed are trapped in the open bed between
+        # stones. Anchor each strand separately within the joint.
+        if rng.random()<.75:
+            for k in range(rng.integers(4,9)):
+                a=np.array([x-pitch*.5,rng.uniform(-.13,.12),height-.101])
+                b=a+[rng.uniform(-.018,.018),-.024,rng.uniform(.073,.156)]
+                c=b+[rng.uniform(-.063,.077),-.084,rng.uniform(-.034,.023)]
+                tube(m,ROPE.mat,[a,b,c,c+[.035,-.051,-.087]],
+                     [.013,.017,.014,.004],4,(.41,.58,.18))
         if rng.random()<.76:
-            for j in range(5):
-                root=np.array([x-pitch*.49,rng.uniform(-.136,.036),height-.05])
-                _leaf(m,rng,root,rng.uniform(-1.9,1.9),rng.uniform(.21,.44),
-                      rng.uniform(.48,1.91),j%2==0)
+            for j in range(rng.integers(3,6)):
+                root=np.array([x-pitch*.5,-width*.46,height-.025])
+                _leaf(m,rng,root,rng.uniform(-1.19,1.19),rng.uniform(.15,.38),
+                      rng.uniform(.65,1.53),j%2==0)
     return _basalt(m,seed)
 
 
@@ -71,9 +73,9 @@ def hood(width=2.56,reach=1.49,seed=61):
     fold=np.sin(28*u+3*v)+.46*np.sin(59*u-6*v)
     x=u*(.91+(w-.91)*v)
     y=.041-(reach+.134)*v-.048*fold*(t>1)
-    z=2.93-.407*v-.29*np.sin(math.pi*v)*(1-u*u)
+    z=2.93-.407*v-.405*np.sin(math.pi*v)*(1-u*u)
     z+=.049*fold*np.sin(math.pi*v)**.6-.064*(1-u*u)*np.sin(3*u+v)**2
-    z-=np.maximum(t-1,0)*(1.21+.44*np.cos(13*u)+rng.random(u.shape)*.63)
+    z-=np.maximum(t-1,0)*(1.54+.61*np.cos(13*u)+rng.random(u.shape)*.63)
     p=np.stack([x,y,z],2)
     uv=np.stack([.129+.114*u,DYES.v("hide",.11+.68*t)],2)
     tint=(.86+.18*fold-.21*t)[...,None]*[1.11,.72,.51]
@@ -236,14 +238,12 @@ def welts(r,h,wall,index):
     from vs_stock import rand
     G=_canopy(Mesh(),r,h,wall,14,False,rand(("netch",r,h,0)))
     m=Mesh()
-    rng=np.random.default_rng(index+int(r*50))
     for j in range(14):
-        k=(1,3,5)[index]
+        k=(1,3,6)[index]
         if j==0 and k<3:
             continue
         a,b=G[k:k+2,6*j:6*j+7]
-        t=rng.uniform(.17,.75)+.102*np.sin(1.13*np.arange(7)+j)
-        p=a+(b-a)*t[:,None]
+        p=a
         out=unit(np.cross(np.gradient(p,axis=0),b-a))
         # A doubled lap with compressed edges casts a shadow on the
         # panel beneath. Carry each end into its bound rib.
@@ -285,3 +285,17 @@ def cistern(r,h,seed):
             if j==0 and i%3==0:
                 _moss(m,rng,p+.078*n+.088*Z,n,.26,.15)
     return _basalt(m,seed)
+
+
+def paddy_mark(seed):
+    """A split cane at the head of a transplanted row with a dyed flood mark."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    tip=np.array([rng.uniform(-.091,.091),.027,rng.uniform(1.31,1.53)])
+    craft.member(m,-.25*Z,tip,.058,.042,WOOD,"board0",arris=.005)
+    for t in (.62,.72,.94):
+        tube(m,ROPE.mat,[tip*t,tip*t+.042*Z],.039,7,(1.49,.42,.25))
+    for j in (-1,1):
+        a=tip+.016*j*Z
+        tube(m,ROPE.mat,[a-.08*Z,a,a+[j*.056,0,.103]],[.017,.016,.004],5)
+    return m

@@ -586,6 +586,48 @@
    "section": "velothi/FarmHouse"
   },
   {
+   "id": "velothi/11e7fc044ffa0ae0",
+   "mesh": "ARGVsFarmHouseInsideSeam0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/f910ff9c9fb7470a",
+   "mesh": "ARGVsFarmHouseInsideSeam1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
+   "id": "velothi/e6ae098d58fb8a91",
+   "mesh": "ARGVsFarmHouseInsideSeam2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FarmHouse"
+  },
+  {
    "id": "velothi/f257edbdf3cef3b9",
    "mesh": "ARGVsHomeSinew",
    "type": "STAT",

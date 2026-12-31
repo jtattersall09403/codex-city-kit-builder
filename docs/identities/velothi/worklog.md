@@ -529,3 +529,9 @@ FarmHouse rose from 86 whole to 93. The new spark screen, bedside round lights a
 The washing place now has two stone tanks with replaceable timber linings. Three staggered courses, mineral staining and moss tie them to the old causeway. Removed the carrying loops because the tanks are fixed. Gave the barn vents deep sills and jambs, and folded the exterior hide under the ties. The yard rose to 92 whole. The next pass should separate the planted rows more clearly, ease the broad leaf out of the kerb and vary the laps between the major roof seams. Rice is represented by grass in the explorer. At the owner’s allowance stop, take this as a complete review copy of all five assemblies. Seven readings remain below the art bar. Resume with the farm before Silk Courts.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 19:37 UTC
+
+The owner reported 17% remaining at 19:08 UTC and asked me to continue. I kept the conservative estimate from the first sitting. The netch hides now have six cuts aligned to the folded courses. A first attempt at vertical returns broke the small shell triangle limit. Split the lacing into optional sections for the inside and outside and added two regression tests. Changed the wedge-like moss to strands of weed in the kerb joints and planted denser but more widely separated rows with flood marks on split canes. Three full exterior readings came back 91, 91 and 90. The latest reader still finds broken edges on the seam strips and indistinct rows. Repaint VsHide on older checkouts. The three interior readings are from before the new hide and will be refreshed in turn.
+
+10 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

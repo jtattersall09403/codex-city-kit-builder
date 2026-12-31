@@ -2,28 +2,28 @@
  "leave": "Close the barn so that the family can lock it.",
  "study_sha": "46cee705af1bbce0aa1a28402abae3bd25c475ede75227728fcd8bbc399b97ec",
  "renders": [
-  "yard166netch-farm-1.jpg",
-  "yard166netch-farm-2.jpg",
-  "yard166netch-farm-3.jpg",
-  "yard166netch-farm-4.jpg",
-  "yard166netch-farm-5.jpg",
-  "yard166netch-farm-6.jpg",
-  "yard166netch-farm-7.jpg",
-  "yard166netch-farm-8.jpg"
+  "yard169netch-farm-1.jpg",
+  "yard169netch-farm-2.jpg",
+  "yard169netch-farm-3.jpg",
+  "yard169netch-farm-4.jpg",
+  "yard169netch-farm-5.jpg",
+  "yard169netch-farm-6.jpg",
+  "yard169netch-farm-7.jpg",
+  "yard169netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "4ffb47e6f36828401fe554a53d73f737b924f766d0c80851e4132363b83eed8f",
-  "e5be81beb95c1b88ccf3b7d9f173b46ca0991b475dea88f694a0435dfcbeb73d",
-  "2cabcb083d3caf0a2a87f0f17335c6d5a842502c5db483bc41590db5677b97d8",
-  "4b2af4fbddf0483228b91f08bff2d215c986c38056fb9456b58f1b5ba174ad61",
-  "713d4ed217014be1ef5692ab3b65c6cdfc4528d098a1ce029f1055bda415ded4",
-  "fcde84885598da6e555cd04aef9a58cde7226ec7987292796d743f1bcb64acf4",
-  "b12916d27ddd73348803cf8dde580c92d77cd971f9e667c8f2bf13ad016319cd",
-  "5c38811a82344ab2594f597c35034b8f426c37b4d4109127a54442aa9ad71616"
+  "73f0062ef05759a0d9cbe514de63f4ac1dc903618408fb14951790eb78f95733",
+  "0a725c4fd250e0576649a9e94ba02e3c7d2cb7a79c7ba5640ff17d7269def78b",
+  "fa10b2a80aa2ba5ecb1efc1579bc327f67e3a3d1eeae70b4d45b0d4def589a34",
+  "63e24c4a7f8e79761329ce57d53f4830046a2f33c4df28a76fa7a6022fd38062",
+  "aa5383b0d28c380cad4906a06a2ac8d03f4c1c6970bf769248bd831c0f84650c",
+  "c02c5f6f33ab1eace4f44b9e51a7b804f6452db2e62e1a4babbef13ec8c00d3f",
+  "f65855830f169bdaa18bc1fd9e3e388ab5550f3ba73712a31fdb55cdfc71e369",
+  "27d75f554ca543ba53a9a5ab5b24fdb4e800426f3b438565b051b190ac138390"
  ],
  "whole": {
-  "score": 92,
-  "says": "The study reads as cultivated rows right to the doorsteps. Here the beds merge into fine grass, and the same unbroken hide tone runs across every dome. The stone road, drying station and porch fittings carry comparable detail."
+  "score": 90,
+  "says": "The study has better hide surfaces and more distinct cultivated rows. Repeated repairs, evenly spaced seams and the broad plain barn wall dominate ours despite convincing broken paving and a well equipped washing place."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     9.8
    ],
    "render": 4,
-   "there": "Bound ribs, mottled membrane and projecting horizontal seams.",
-   "says": "The study has distinct overlapping panels and loops around each patch. Here the jagged patch boundaries look like flat veins between the raised seams.",
-   "score": 87
+   "there": "Bound ribs with stacked collars, angular loops, interrupted repair strips and a fuzzy mottled skin.",
+   "says": "The study has much finer hide grain and tension around stitches. Our vertical strips disappear in patches and several stitches seem detached.",
+   "score": 81
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     7.1
    ],
    "render": 3,
-   "there": "Bent banded pipe seated in a flared socket at the rib junction.",
-   "says": "Comparable wear and depth, with individual rib seats and flecks of corrosion.",
-   "score": 97
+   "there": "Banded elbow with pitted metal, touches of verdigris and a double collar joining the ribs.",
+   "says": "Our textured metal and rib sockets match the study for wear and depth.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 5,
-   "there": "Open ringed vent above the corded crest.",
-   "says": "The built lip and wrapped crest hold at least as much detail.",
-   "score": 99
+   "there": "Open rolled lip on a bent flue above converging tied poles.",
+   "says": "The crest has comparable depth and more intricate bindings.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     9
    ],
    "render": 8,
-   "there": "Stepped gable, deep corner piers, webbed metal door and caged lantern.",
-   "says": "Pier relief, cornice and fine door fittings balance the study’s deeper openings. The closed barn is intentional.",
-   "score": 95
+   "there": "Stepped slab roof over a moulded cornice, corner piers and an ornate framed barn door with a caged lamp.",
+   "says": "Our door is richly worked. Across the rest of the wall the study has deeper openings and more distinct individual roof stones. The barn closure is intentional.",
+   "score": 91
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     9.6
    ],
    "render": 2,
-   "there": "Carved arch, metal door lattice and caged lamp beside bound ribs and a stepped base.",
-   "says": "The door ironwork and cut border carry comparable detail to the study’s metal bands and recessed entry.",
-   "score": 97
+   "there": "Deep stepped footing with patterned edging, web tracery, heavy straps and a faceted lantern.",
+   "says": "Door hardware, rib ties and worked borders give comparable detail.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     9.9
    ],
    "render": 2,
-   "there": "Lashed braced poles, sagging cloth and split stone treads.",
-   "says": "The folded, tied edge and individual worn treads match the study’s construction detail.",
-   "score": 96
+   "there": "Bound and braced canopy with drooping edges, knotted cords and three broken stone treads.",
+   "says": "The study has more natural cloth edges but ours has comparably detailed joints and steps.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     7.1
    ],
    "render": 1,
-   "there": "Vented ribbed dome on a stepped ring with a projecting entrance beside the crop.",
-   "says": "The study varies panel thickness and surface from patch to patch. The built dome repeats one smooth membrane across the bays.",
-   "score": 91
+   "there": "Dome with a projecting porch and rows of identical patch strips above stepped masonry and thin planting.",
+   "says": "The study has greater panel variation across the dome and the planted beds read as distinct cultivated rows. Ours merge into a strip of grass.",
+   "score": 85
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 5,
-   "there": "Laced skins with puckered centres, timber frame and lined stone tank.",
-   "says": "The stretch ties, folds and separate hoops give depth comparable to the study’s worn vat and suspended hides.",
-   "score": 98
+   "there": "Two stretched and creased skins with multiple ties on a grainy frame beside a lined, double banded tank.",
+   "says": "The tank lining and deep folds match the study for detail.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -148,8 +148,8 @@
     9.1
    ],
    "render": 6,
-   "there": "Chipped kerb stones with broad leaves caught across the gap.",
-   "says": "The study has more convincing growth at the edge. A broad flat leaf cuts through the block here.",
+   "there": "Chipped kerb blocks crossed by thick angular green stems.",
+   "says": "The study has finer wear at the corners and more convincing growth. Ours has blunt jointed stems ending abruptly on the stone.",
    "score": 92
   },
   {
@@ -162,8 +162,8 @@
     10
    ],
    "render": 6,
-   "there": "Offset chipped flags with through cracks and growth in the joints.",
-   "says": "Comparable depth and variation in the broken profiles, with slightly sharper fracture edges.",
+   "there": "Uneven slabs with fractures running through them, pitted edges and growth in the gaps.",
+   "says": "Ours has comparable depth and more developed breaks through the stones.",
    "score": 96
   },
   {
@@ -176,9 +176,9 @@
     7.3
    ],
    "render": 6,
-   "there": "Uneven raised stones bordering split slabs and planted bed.",
-   "says": "The varying widths and worn corners match the study’s kerb relief.",
-   "score": 95
+   "there": "A raised course of long chipped blocks with stems crossing the joints.",
+   "says": "The study shows more gradual edge erosion and moss running along the joints. Our wear is more uniform across each block.",
+   "score": 94
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     9.3
    ],
    "render": 7,
-   "there": "Covered basket and timber stool on the stone platform.",
-   "says": "Basket and stool are game stand-ins, excluded.",
+   "there": "Lidded basket and stool together on the washing platform.",
+   "says": "Excluded as game stand-ins for the basket and stool.",
    "score": null
   }
  ],
- "whole_sha": "949642a8f533d1281cd2f047f05b6149a27e6dd4598c0a71a81674f44948e2fc"
+ "whole_sha": "8326731c9b5baa05db6ffcd9ec26e2f67349171dd46234fa8872b8b6c7403b9b"
 }

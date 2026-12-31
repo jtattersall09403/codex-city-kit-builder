@@ -38,6 +38,8 @@ def hook():
             t = a-P/2-P/14+np.arange(14)*2*P/14
             foundations.append(Polygon(np.c_[np.cos(t),np.sin(t)]*((r-.04)/math.cos(P/14))+[x,y]))
             for k in range(3):
+                s.put(name+"OuterSeam"+str(k),lambda r=r,h=h,wall=wall,k=k:D.joins(r,h,wall,k),
+                      x,y,a,z)
                 s.put(name+"Welt"+str(k),lambda r=r,h=h,wall=wall,k=k:C.welts(r,h,wall,k),
                       x,y,a,z)
             s.put("FlueCollar",D.flue_collar,x,y,a,z+wall+h)
@@ -99,16 +101,17 @@ def fields(pad):
                 plant("rice",u,v,rng.uniform(.78,1.09))
     # The nearest beds have just been transplanted. Leave open water
     # between their short rows and the taller crop farther out.
-    for x in (-12.7,-11.71,-10.72,-9.73,-8.74,-3.21,-2.11,-1.01,.09):
+    for x in (-12.7,-10.82,-8.94,-3.19,-1.31,.57):
         for j in range(4):
             y=-29.46+2.91*j
             if pad.distance(LineString([(x,y),(x,y+2.91)]))<.56:
                 continue
-            for k in range(8):
-                plant("rice",x+rng.uniform(-.042,.042),y+k*.35,rng.uniform(.81,1.06))
+            s.put("BedStake"+str(j%2),lambda j=j:C.paddy_mark(47+j%2),x,y-.08,0.,s.g(x,y))
+            for k in range(10):
+                plant("rice",x+rng.uniform(-.042,.042),y+k*.285,rng.uniform(.97,1.1))
     for side in (-1,1):
         for y in np.arange(-28.,13.,1.38):
-            x=-6+side*rng.uniform(2.35,2.78)
+            x=-6+side*rng.uniform(2.89,3.14)
             if pad.distance(Point(x,y))>.74:
                 plant("leafy",x,y,rng.uniform(.75,1.17))
     for j in range(185):

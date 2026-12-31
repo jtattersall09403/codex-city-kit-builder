@@ -11,6 +11,45 @@ import vs_tower as T
 STONE = craft.Stock(TRIM, dict(a=CUT["plain"], end=CUT["plain"]), 2., "stone")
 
 
+def _join(m,bay,split,inside,seed):
+    """A rolled vertical return. Saddle stitches draw both edges into the same rib."""
+    rng=np.random.default_rng(seed)
+    for a,b in zip(bay,bay[1:]):
+        d=b[split]-a[split]
+        along=unit(d)
+        across=unit(a[split+1]-a[split-1])
+        normal=unit(np.cross(across,along))*(-1 if inside else 1)
+        t=np.linspace(0.,1.,7)
+        crease=np.sin(math.pi*t)
+        waviness=rng.uniform(-.029,.029)*crease+.007*np.sin(4*math.pi*t)
+        line=a[split]+t[:,None]*d+waviness[:,None]*across
+        # Seat both edges in the hide and wrinkle the raised middle.
+        x=np.linspace(-1,1,5)[:,None,None]
+        relief=.043+.006*np.sin(6*math.pi*t)
+        lap=line+.082*x*across+((1-x*x)*relief[:,None]-.009)*normal
+        uv=np.stack(np.broadcast_arrays(t*.32,DYES.v("hide",.45+x[...,0]*.08)),2)
+        m.grid(CLOTH,lap,uv,(1.1,.76,.49),flip=not inside)
+        for j in range(1,7,2):
+            s=across*.092+along*.026*(-1)**(j//2)
+            c=line[j]
+            tube(m,ROPE.mat,[c-s-.02*normal,c-.36*s+.059*normal,
+                             c+.36*s+.059*normal,c+s-.02*normal],
+                 .013,4,(1.46,1.07,.62) if j!=5 else (.85,.55,.36))
+
+
+def joins(r,h,wall,course,inside=False,seed=0,n=14):
+    """Optional lacing for one whole course on either side of the hide."""
+    G=_canopy(Mesh(),r,h,wall,n,inside,rand(("netch",r,h,seed)))
+    m=Mesh()
+    lo,hi=((0,1),(1,3),(3,6))[course]
+    for i in range(n):
+        if i==0 and lo<3:
+            continue
+        skin=G[lo:hi+1,6*i:6*i+7]
+        _join(m,skin,2+(i+course)%3,inside,412+i*5+course)
+    return m
+
+
 def _canopy(m, r, h, wall, n, inside, R):
     """Six cuts between ribs. The first bay ends at the porch head."""
     sign = -1 if inside else 1
@@ -29,11 +68,10 @@ def _canopy(m, r, h, wall, n, inside, R):
         bay -= sag[..., None]*radial[6*i:6*i+7]
         bay[0] = np.linspace(bay[0, 0], bay[0, -1], 7)
         start = 3 if i == 0 else 0
-        # Cut each sewn panel in metres, narrowing its pattern at the crown.
-        run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bay[:, 0], axis=0), axis=1))]
-        width = np.linalg.norm(bay[:, 0]-bay[:, -1], axis=1)
-        uv = np.stack(np.broadcast_arrays(width[:, None]*(u-.5), run[:, None]), -1)/3
-        uv += [R.random(), R.random()]
+        # Courses meet the folded laps at the hoop stations. Take a
+        # different pair of skins and reverse the grain in alternate bays.
+        first=int(R.random()*3)
+        reverse=R.random()<.5
         shade = (.96+.10*np.sin(2*t)-.15*np.cos(t))[:, None]*(1-.24*np.abs(2*u-1)**3)
         if inside:
             # Smoke collects under the crown. Faint differences between
@@ -42,14 +80,25 @@ def _canopy(m, r, h, wall, n, inside, R):
             wear=.91+.064*np.sin(11*u+i)*np.cos(7*t[:,None]+.33*i)
             shade*=smoke*wear*(.86+.14*math.sin(5*i+.17)**2)
         else:
-            # A patch near a spar receives less transmitted light.
-            # Each hide has its own grain direction. Reverse the cut
-            # at alternate ribs and vary the length of the cured patch.
-            uv[...,0]*=(-1)**i*(.94+.22*math.cos(i+r))
-            uv[...,1]*=.97+.28*math.sin(3*i+r)
             stain=.88+.12*np.sin(15*u+i)*np.cos(9*t[:,None]+i)
             shade=shade[...,None]*stain[...,None]*[.94,.63,.38]
-        m.grid(HIDE, bay[start:], uv[start:], shade[start:], back=inside)
+        for j,(lo,hi) in enumerate(((0,1),(1,3),(3,6),(6,9))):
+            if lo<start:
+                continue
+            v=np.linspace(0,1,hi-lo+1)[:,None]
+            # Move the vertical join by a sixth of a bay in alternate
+            # courses. Both long edges remain exactly under the ribs.
+            split=(2+(i+j)%3)/6
+            across=np.interp(u,[0.,split,1.],[0.,.5,1.])
+            if j==3:
+                across=u*.5
+            if (i+j)%2:
+                across=1-across
+            row=(first+j)%3
+            uv=np.stack(np.broadcast_arrays(across,(row+(1-v if reverse else v))/3),-1)
+            skin=bay[lo:hi+1]
+            tone=.84+.14*math.sin(i*11+j*4+r*3)
+            m.grid(HIDE,skin,uv,shade[lo:hi+1]*tone,back=inside)
 
     # Take the spars, lashings and spreaders from the actual hide stations.
     for i in range(0, 6*n, 6):

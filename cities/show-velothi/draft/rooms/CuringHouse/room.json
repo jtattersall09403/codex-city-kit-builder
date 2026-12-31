@@ -405,6 +405,48 @@
    "section": "velothi/CuringHouse"
   },
   {
+   "id": "velothi/f146a707ec52ecff",
+   "mesh": "ARGVsCuringHouseInsideSeam0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/01750071ec6819ae",
+   "mesh": "ARGVsCuringHouseInsideSeam1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/21790f8d152f8a4f",
+   "mesh": "ARGVsCuringHouseInsideSeam2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
    "id": "velothi/17513529bf647b3d",
    "mesh": "ARGVsBrineSinew",
    "type": "STAT",
