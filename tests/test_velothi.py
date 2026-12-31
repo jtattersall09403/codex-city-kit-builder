@@ -590,3 +590,13 @@ def test_chipped_well_keeps_grain_on_every_face():
         area = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=1)
         mapped = np.abs(np.linalg.det(uv[:, 1:]-uv[:, :1]))
         assert np.all(mapped >= .144*area)
+
+
+def test_farmhouse_pot_stands_on_grate_below_chain():
+    """An overhead link used to catch the placement ray, lifting the pot off the fire."""
+    import json
+    kitchen = ROOT / "cities/show-velothi/draft/rooms/FarmHouse"
+    pieces = json.loads((kitchen / "furnish.json").read_text())["things"]
+    pot = next(p for p in pieces if p["id"] == "pot")
+    np.testing.assert_allclose(pot["pose"][:3], [0., 0., .59], atol=.002)
+    assert pot["put"]["on"] == "light-hearth"

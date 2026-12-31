@@ -1,0 +1,262 @@
+"""The Vandrels' dry room. Fittings are part of the house, loose goods remain independent."""
+import math
+import numpy as np
+from vs_stock import (Mesh, Z, ASH, CLOTH, DYES, ROPE, METAL, BRZ, DARK, WOOD, craft,
+                      tube, unit)
+
+
+def seams(r,h,wall=1.1,n=14):
+    """One bent hoop bound to the skin, in local +y. Strap ends turn onto the spar."""
+    m=Mesh()
+    a=np.linspace(0,math.pi/2,10)
+    spar=np.stack((a*0,np.maximum(.36,r/math.cos(math.pi/n)*np.cos(a)**.8)-.043*np.cos(a),
+                   wall+(h-.043)*np.sin(a)),1)
+    for j in range(8):
+        p,q=spar[j:j+2]
+        along=unit(q-p)
+        out=np.cross(along,[1.,0.,0.])
+        radius=.108-.042*j/9
+        t=np.linspace(.04,.96,13)[:,None]
+        # Diagonal sinew stitches are caught beneath the longitudinal welt.
+        for side in (-1,1):
+            path=p+t*(q-p)+[side*.064,0,0]-out*radius*.78
+            tube(m,ROPE.mat,path,.009,4,(1.38,.96,.57))
+        for k,u in enumerate(np.linspace(.12,.88,5)):
+            c=p+u*(q-p)
+            direction=(-1)**k
+            path=[c+[s*.094,0,0]+along*(s*.037*direction)-out*radius*(1.025-.57*s*s)
+                  for s in (-1,-.55,0,.55,1)]
+            tube(m,ROPE.mat,path,.011,4,(1.51,1.15,.79))
+        if j in (1,3,6):
+            for shift in (-.09,.09):
+                craft.turned(m,p+shift*along,along,[(-.017,radius),(.0,radius+.023),(.018,radius)],
+                             BRZ,"strap",12,1.3,cap=False)
+    return m
+
+
+def tester(seed,wide=1.15,high=1.97):
+    """A low hood above the head of a bed, carried on two pegs and a bent ash bow."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for side in (-1,1):
+        x=side*wide*.5
+        craft.turned(m,(x,.95,0),Z,[(0,.079),(.18,.081),(.21,.051),(.82,.047),
+                     (.89,.065),(.92,.052),(high,.055),(high+.13,.031)],DARK,"beam0",9)
+        for level in (.16,.84,high-.084):
+            craft.turned(m,(x,.95,level),Z,[(0,.075),(.016,.081),(.048,.078),(.068,.061)],
+                         BRZ,"strap",10,1.27)
+        craft.member(m,(x,.95,high-.32),(x,.46,high-.041),.05,.045,WOOD,"beam0",arris=.005)
+        craft.member(m,(x,1.012,high),(x,.25,high),.071,.077,DARK,"beam0",arris=.011)
+    u=np.linspace(-1,1,33)
+    for y in (.283,.947):
+        tube(m,WOOD.mat,np.c_[u*wide/2,u*0+y,high+.146*(1-u*u)],.039,7,.75)
+    u,v=np.meshgrid(u,np.linspace(0,1,19))
+    x=u*wide*.5
+    y=.953-.67*v
+    z=high+.146*(1-u*u)+.026-.076*np.sin(v*math.pi)+.012*np.cos(31*u+v)
+    uv=np.stack([.483+.45*u,DYES.v("red",.06+.44*v)],2)
+    tint=(.63+.08*np.sin(u*17+v*4)+.05*rng.random(u.shape))[...,None]*[1.,.76,.71]
+    p=np.stack((x,y,z),2)
+    m.grid(CLOTH,p,uv,tint)
+    m.grid(CLOTH,p+.004*Z,uv,tint,flip=True)
+    u,v=np.meshgrid(u[0],np.linspace(0,1,13))
+    fold=np.sin(31*u+1.14*np.sin(v*5+3*u))
+    y=.266-.031*v*(1+fold)
+    z=high+.146*(1-u*u)+.026-v*(.18+.05*np.sin(11*u+seed)+.029*fold)
+    curtain=np.stack([u*wide*.5,y,z],2)
+    uv=np.stack([.201+.19*u,DYES.v("red",.32+.19*v)],2)
+    m.grid(CLOTH,curtain,uv,(.77+.2*fold-.19*v)[...,None]*[1.,.84,.75],flip=True)
+    tube(m,METAL,curtain[-1],.006,4,1.1)
+    for i,a in enumerate(curtain[-1]):
+        b=a+[.019*math.sin(i),-.012,-rng.uniform(.038,.111)]
+        tube(m,ROPE.mat,[a,(a+b)*.5+[.004,-.01,0],b],[.006,.005,.002],4,(1.51,.96,.51))
+    return m
+
+
+def rim(width,depth):
+    """Braided rushes pinned around a replaceable centre mat."""
+    m=Mesh()
+    for side in (-1,1):
+        for w,d,turn in ((width,depth,0),(depth,width,1)):
+            t=np.linspace(-.5,.5,49)
+            s=t*(w+.003)
+            for i in range(3):
+                phase=t*math.tau*10+i*math.tau/3
+                v=side*(d/2+.031+.014*np.cos(phase))
+                p=np.c_[s,v,.017+.008*np.sin(phase)]
+                if turn:
+                    p=p[:,[1,0,2]]
+                tube(m,ROPE.mat,p,.011,4,[(1.42,.92,.49),(.76,.36,.23),(1.25,.74,.48)][i])
+            for k in range(0,49,8):
+                a=p[k]
+                craft.turned(m,a-Z*.019,Z,[(0,.011),(.029,.017),(.033,.008)],BRZ,"plate",5)
+    return m
+
+
+def tripod():
+    """Three ash-dark iron legs braced against the stone bowl. Leave the cooking station open."""
+    m=Mesh()
+    for i in range(3):
+        angle=math.tau*i/3+math.pi*.5
+        n=np.array([math.cos(angle),math.sin(angle),0])
+        c=n*.698+Z*.52
+        tip=n*.037+Z*1.76
+        axis=unit(tip-c)
+        craft.turned(m,c,axis,[(0,.048),(.132,.049),(.173,.032),(1.27,.024),(1.48,.046),(1.54,.018)],
+                     BRZ,"bar",10,.62)
+        for length in (.086,.17,1.25,1.39):
+            craft.turned(m,c+length*axis,axis,[(0,.047),(.014,.057),(.036,.051)],BRZ,"plate",10,1.28)
+    craft.turned(m,Z*1.73,Z,[(0,.065),(.056,.096),(.105,.095),(.143,.038)],BRZ,"plate",11)
+    craft.chain(m,[(.052,.047,1.75),(.082,.047,1.345)],BRZ,"bar",link=.088,bar=.009)
+    return m
+
+
+def clinker(seed=72):
+    """Coal chips embedded in the hearth lining around the live centre."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(126):
+        a=rng.uniform(0,math.tau)
+        c=rng.uniform(.286,.495)*np.array([math.cos(a),math.sin(a),0])+Z*.426
+        b=np.linspace(0,math.tau,7)+a
+        extent=rng.uniform(.024,.079)
+        ring=extent*np.stack([np.cos(b),.77*np.sin(b),b*0],1)
+        volume=np.stack([ring-.011*Z,ring*.9+Z*.51*extent,ring*.21+Z*extent])+c
+        m.grid(ASH,volume,volume[...,:2]*3.,rng.uniform(.09,.49),False)
+    return m
+
+
+def backcloth(seed):
+    """A gathered head cloth keeps condensation off the pillow."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    u,v=np.meshgrid(np.linspace(-.5,.5,48),np.linspace(0,1,28))
+    crease=np.sin(35*u+.71*np.cos(v*6+seed))+ .39*np.cos(69*u+4*v)
+    x=1.09*u+.021*v*np.sin(28*u+seed)
+    y=.959+.059*v-.044*crease
+    z=1.971+.132*(1-4*u*u)-v*(1.01+.13*(1-4*u*u)+.054*np.sin(u*12+seed))
+    p=np.stack((x,y,z),2)
+    uv=np.stack((u+.5,DYES.v("red",.04+.496*v)),2)
+    tint=(.56+.116*crease+.07*rng.random(v.shape))[...,None]*[1.,.76,.92]
+    m.grid(CLOTH,p,uv,tint,flip=True)
+    for edge in (p[:,-1],p[:,0],p[-1]):
+        tube(m,ROPE.mat,edge,.009,5,(1.48,.91,.52))
+    for i in range(0,48,4):
+        x,y,z=p[0,i]
+        tube(m,ROPE.mat,[p[1,i],[x,y-.03,z+.057],[x,1.012,z+.055],[x,1.018,z-.063],p[1,i]],.009,5,1.34)
+    for a in p[-1]:
+        tube(m,ROPE.mat,[a,a+[0,-.009,-.031],a+[.011,0,-rng.uniform(.042,.093)]],.004,4,1.27)
+    return m
+
+
+def warping_rack(w=1.72):
+    """Rolls of dyed warp rest on a separate frame above the working loom."""
+    m=Mesh()
+    for s in (-1,1):
+        x=s*.5*w
+        craft.turned(m,(x,0,0),Z,[(0,.081),(.16,.081),(.19,.052),(1.91,.046),
+                     (2.08,.071),(2.38,.056),(2.44,.078),(2.52,.029)],DARK,"beam0",9)
+        for z in (1.06,2.19,2.35):
+            craft.turned(m,(x,0,z),Z,[(0,.081),(.022,.09),(.048,.08)],BRZ,"plate",10)
+    axis=np.array([1.,0,0])
+    craft.turned(m,(-w*.5-.17,0,2.29),axis,[(0,.027),(.05,.048),(w+.26,.049),(w+.32,.029)],WOOD,"board0",12)
+    for i in range(7):
+        x=-.669+i*.222
+        c=np.array([x,0,2.29])
+        craft.turned(m,c,axis,[(-.103,.116),(-.092,.129),(-.086,.069),(.086,.069),
+                     (.094,.129),(.103,.116)],BRZ,"plate",12,.93)
+        t=np.linspace(0,math.tau*7,69)
+        p=c+np.stack([np.linspace(-.076,.076,len(t)),.089*np.cos(t),.089*np.sin(t)],1)
+        tube(m,ROPE.mat,p,.011,4,[(1.36,.65,.42),(1.31,1.06,.67),(.56,.92,.87)][i%3])
+    return m
+
+
+def hook():
+    """S-hook suspended above the measured cooking station."""
+    m=Mesh()
+    # Two closed links in different planes share a turned pin.
+    a=np.linspace(0,math.tau,25)
+    for z,side in ((1.357,False),(1.275,True)):
+        loop=np.c_[.051*np.cos(a),0*a,z+.073*np.sin(a)]
+        tube(m,METAL,(loop[:,[1,0,2]] if side else loop)+[.082,.047,0],.013,7,1.16)
+    arc=np.linspace(0,math.pi,33)
+    bail=np.c_[.274*np.cos(arc),0*arc,1.097+.143*np.sin(arc)]
+    bail[:,1]=.053*np.sin(arc)
+    tube(m,METAL,bail,.016,7,1.17)
+    tube(m,METAL,bail*[1,-1,1],.016,7,1.17)
+    # The pot stands on a wrought grate above the fuel. Keep the
+    # lifting chain behind the centre of that bearing surface.
+    for y in (-.181,0.,.181):
+        craft.member(m,(-.717,y,.568),(.717,y,.568),.039,.044,BRZ,"bar",arris=.005)
+    for x in (-.205,.205):
+        craft.member(m,(x,-.66,.567),(x,.66,.567),.043,.041,BRZ,"bar",arris=.006)
+    for side in (-1,1):
+        craft.turned(m,[side*.173,0,1.095],[side,0,0],
+                     [(0,.037),(.104,.041),(.122,.052),(.137,.034)],BRZ,"plate",10)
+    # Rolled lip of the fire pan and short pitched stitches of bronze.
+    t=np.linspace(0,math.tau,49)
+    for r,z in ((.692,.577),(.736,.563)):
+        tube(m,METAL,np.c_[r*np.cos(t),r*np.sin(t),0*t+z],.016,6,1.41)
+    for i in range(36):
+        a=math.tau*i/36
+        n=np.array([math.cos(a),math.sin(a),0.])
+        craft.turned(m,n*.69+Z*.567,Z,[(0,.019),(.032,.023),(.039,.013)],BRZ,"plate",6,1.17)
+    return m
+
+
+def rice_band():
+    """Low relief in bronze between the two rings of the fire pan."""
+    m=Mesh()
+    for i in range(12):
+        t=np.linspace(0,1,16)
+        a=(t+i)*math.pi/6
+        for side in (-1,1):
+            wave=np.sin(t*math.pi)*side
+            r=.655+.056*wave
+            p=np.stack([r*np.cos(a),r*np.sin(a),.489+.052*wave],1)
+            tube(m,METAL,p,.012,5,1.29)
+        a=(i+.5)*math.pi/6
+        radial=np.array([math.cos(a),math.sin(a),0])
+        craft.turned(m,radial*.606+.487*Z,radial,
+                     [(0,.034),(.072,.033),(.087,.024),(.095,.01)],BRZ,"plate",9,1.28)
+    return m
+
+
+def hem(r,h,wall,level,n=14):
+    """Rolled overlap pulled to the hoops. Local +y, centred on the panel."""
+    m=Mesh()
+    angle=math.pi/n
+    u=math.pi*level/18
+    t=np.linspace(-angle,angle,41)
+    radial=np.stack([np.sin(t),np.cos(t),t*0],1)
+    k=np.maximum(.36,r/math.cos(angle)*math.cos(u)**.8)
+    # Sit the roll against the inside of the slightly slack hide.
+    line=radial*(k-.053-.089*math.sin(2*u)*np.cos(t*n/2))[:,None]
+    line[:,2]=wall+h*math.sin(u)-.034-.057*np.cos(t*n/2)
+    tube(m,ROPE.mat,line,.021,6,(.72,.53,.34))
+    tube(m,ROPE.mat,line+Z*.061,.011,5,(1.06,.86,.61))
+    for j,p in enumerate(line[1::2]):
+        f=radial[1+2*j]
+        across=np.cross(f,Z)
+        for side in (-1,1):
+            t=np.linspace(-1,1,6)[:,None]
+            path=p+(.032+.079*t)*Z+(.022*t*side)*across+(.11*t*t-.034)*f
+            tube(m,ROPE.mat,path,.007,4,(1.38,.93,.53) if j%5 else (.81,.47,.38))
+    return m
+
+
+def warp():
+    """Tension cords leaving the seven supply reels behind the loom."""
+    m=Mesh()
+    for i in range(7):
+        x=-.669+i*.222
+        for j in range(5):
+            t=np.linspace(0.,1.,11)
+            x0=x+.025*(j-2)
+            path=np.c_[x0*(1-.13*t),-.091-.127*t-.033*np.sin(t*math.pi),2.298-.384*t]
+            tube(m,ROPE.mat,path,.004,4,[(1.54,.68,.42),(1.25,1.04,.66),(.59,.97,.87)][i%3])
+    # Pin the lower ends into a comb mortised into both posts.
+    craft.member(m,(-.86,-.22,1.915),(.86,-.22,1.915),.058,.057,DARK,"beam0",arris=.007)
+    for side in (-1,1):
+        craft.member(m,(side*.86,0,1.915),(side*.86,-.22,1.915),.065,.059,WOOD,"beam0",arris=.008)
+    return m

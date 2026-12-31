@@ -5567,6 +5567,54 @@
    381
   ]
  },
+ "ARGVsHomeSinew": {
+  "model": "Argonia\\Velothi\\ARGVsHomeSinew.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   82,
+   78,
+   9,
+   334,
+   368
+  ]
+ },
+ "ARGVsVandrelHem1": {
+  "model": "Argonia\\Velothi\\ARGVsVandrelHem1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   312,
+   119,
+   73,
+   326,
+   135
+  ]
+ },
+ "ARGVsVandrelHem3": {
+  "model": "Argonia\\Velothi\\ARGVsVandrelHem3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   281,
+   217,
+   65,
+   291,
+   233
+  ]
+ },
+ "ARGVsVandrelHem6": {
+  "model": "Argonia\\Velothi\\ARGVsVandrelHem6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   178,
+   327,
+   43,
+   188,
+   344
+  ]
+ },
  "ARGVsRiceHearth": {
   "model": "Argonia\\Velothi\\ARGVsRiceHearth.nif",
   "sig": "STAT",
@@ -5579,6 +5627,54 @@
    57
   ]
  },
+ "ARGVsRiceBand": {
+  "model": "Argonia\\Velothi\\ARGVsRiceBand.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -50,
+   29,
+   50,
+   50,
+   39
+  ]
+ },
+ "ARGVsPotHook": {
+  "model": "Argonia\\Velothi\\ARGVsPotHook.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -53,
+   38,
+   53,
+   53,
+   102
+  ]
+ },
+ "ARGVsBlackClinker": {
+  "model": "Argonia\\Velothi\\ARGVsBlackClinker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -34,
+   29,
+   38,
+   38,
+   36
+  ]
+ },
+ "ARGVsCookFrame": {
+  "model": "Argonia\\Velothi\\ARGVsCookFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -28,
+   34,
+   46,
+   52,
+   133
+  ]
+ },
  "ARGVsLampCage24": {
   "model": "Argonia\\Velothi\\ARGVsLampCage24.nif",
   "sig": "STAT",
@@ -5589,6 +5685,126 @@
    13,
    12,
    2
+  ]
+ },
+ "ARGVsBedClothFarmer": {
+  "model": "Argonia\\Velothi\\ARGVsBedClothFarmer.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   61,
+   57,
+   39,
+   76,
+   152
+  ]
+ },
+ "ARGVsBedHoodFarmer": {
+  "model": "Argonia\\Velothi\\ARGVsBedHoodFarmer.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   12,
+   0,
+   46,
+   73,
+   152
+  ]
+ },
+ "ARGVsBedClothWife": {
+  "model": "Argonia\\Velothi\\ARGVsBedClothWife.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   62,
+   56,
+   39,
+   76,
+   152
+  ]
+ },
+ "ARGVsBedHoodWife": {
+  "model": "Argonia\\Velothi\\ARGVsBedHoodWife.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   12,
+   0,
+   46,
+   73,
+   152
+  ]
+ },
+ "ARGVsBedClothMother": {
+  "model": "Argonia\\Velothi\\ARGVsBedClothMother.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   61,
+   57,
+   39,
+   76,
+   152
+  ]
+ },
+ "ARGVsBedHoodMother": {
+  "model": "Argonia\\Velothi\\ARGVsBedHoodMother.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   12,
+   0,
+   46,
+   73,
+   152
+  ]
+ },
+ "ARGVsRushEdging": {
+  "model": "Argonia\\Velothi\\ARGVsRushEdging.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -40,
+   -1,
+   74,
+   40,
+   3
+  ]
+ },
+ "ARGVsMadderEdging": {
+  "model": "Argonia\\Velothi\\ARGVsMadderEdging.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -53,
+   -1,
+   77,
+   53,
+   3
+  ]
+ },
+ "ARGVsTensionComb": {
+  "model": "Argonia\\Velothi\\ARGVsTensionComb.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -18,
+   131,
+   63,
+   0,
+   162
+  ]
+ },
+ "ARGVsWarpingFrame": {
+  "model": "Argonia\\Velothi\\ARGVsWarpingFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -10,
+   0,
+   71,
+   10,
+   177
   ]
  },
  "ARGVsCuringHouseSkin": {

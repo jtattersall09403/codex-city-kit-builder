@@ -35,6 +35,12 @@ def _canopy(m, r, h, wall, n, inside, R):
         uv = np.stack(np.broadcast_arrays(width[:, None]*(u-.5), run[:, None]), -1)/3
         uv += [R.random(), R.random()]
         shade = (.96+.10*np.sin(2*t)-.15*np.cos(t))[:, None]*(1-.24*np.abs(2*u-1)**3)
+        if inside:
+            # Smoke collects under the crown. Faint differences between
+            # cured pieces survive the light passing through the skin.
+            smoke=.77-.23*np.sin(t[:,None])**4
+            wear=.91+.064*np.sin(11*u+i)*np.cos(7*t[:,None]+.33*i)
+            shade*=smoke*wear*(.86+.14*math.sin(5*i+.17)**2)
         m.grid(HIDE, bay[start:], uv[start:], shade[start:], back=inside)
 
     # Take the spars, lashings and spreaders from the actual hide stations.

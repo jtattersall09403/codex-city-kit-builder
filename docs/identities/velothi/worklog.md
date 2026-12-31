@@ -379,3 +379,13 @@ SecondTomb passed at 95 / 95.75. Raising the three oarsmen on steps brings the s
 FirstTomb rose from 81 / 80 to 94 / 93.6. A previous version reached 95 / 93.92. Neither cleared both marks. The first attempts left sheets of salt hanging off the sill. The clusters, bronze urn supports, plated basin and moss improved the room, but repeated trails under the shelves still read as folded roots. Concentrate deposits in broken mortar and reduce grain stretch on the coping. The rail and ash now read more clearly from the doorway. Keep the navigator's room and the flooded hall intact.
 
 6 of 17 pass. All 119 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+
+### 31 December, 00:38 UTC
+
+The follow-up on FirstTomb changed the rim surface and deposits. It fell to 93 / 91.75. Restored the published 94 / 93.6 build and its reading. The remaining time is better spent in the much lower farm rooms. Rebuild all five before the next export.
+
+### 31 December 2026 at 01:02 UTC
+
+FarmHouse rose from 51 / 49.58 to 86 / 90.1. Added the bed hoods, warp rack and tension comb, a stitched hide lining, pegged rush edging, a fire pan, lifting frame and grate. A link over the fire caught the furnishing ray, putting the pot at 1.559 m. A symmetric bail and grate now put it at the intended 0.59 m. The new regression test checks the actual exported furnishing pose. The weakest details are the hearth suspension and the relationship of the hide stitches to the seams. The shared smoke shading also affects the two other hide interiors. Their previous scores precede that material change. Revisit the curing room and calf shed next.
+
+6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.

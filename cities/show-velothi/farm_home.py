@@ -3,6 +3,7 @@ import math
 
 from place import M, Room
 import vs_hide as H
+import vs_home as V
 
 P = math.pi
 Q = P/2
@@ -12,6 +13,12 @@ FARMER, WIFE, MOTHER = "the Dunmer farmer", "his Argonian wife", "the farmer’s
 
 def _skin(r, slot, radius, height):
     r.put(r.name+"Skin", lambda: H.hide_room(radius, height, 1.1), big=True)
+    if slot=="home":
+        for j in range(14):
+            r.put("HomeSinew",lambda:V.seams(radius,height),0.,0.,-P-P/14+j*P/7)
+            if j:
+                for k in (1,3,6):
+                    r.put("VandrelHem"+str(k),lambda k=k:V.hem(radius,height,1.1,k),0.,0.,-P+j*P/7)
     r.zone("A", (-radius, -radius-1.4, 0.), (radius, radius, height+1.1))
     r.door("velothi/"+slot+"/in", 0., -radius-1.16, 0., P, "back to the flooded fields", "velothi/"+slot)
     if slot == "home":
@@ -30,7 +37,11 @@ def home(s):
              [FARMER, WIFE, MOTHER], ambient=(.34, .29, .24), haze=.008)
     _skin(r, "home", 4.6, 4.3)
     r.put("RiceHearth", lambda: M.bowl(.72, .59))
-    r.fire("coals", "cook", (0., 0., .45), .88, "RiceHearth")
+    r.put("RiceBand",V.rice_band)
+    r.put("PotHook",V.hook)
+    r.put("BlackClinker",V.clinker)
+    r.put("CookFrame",V.tripod)
+    r.fire("coals", "cook", (0., 0., .45), .61, "RiceHearth",colour=(1.,.54,.22))
     r.res.append(dict(id="light-hearth", role="light", position=[0., 0., 0., P], extent=[1.46, 1.46, .59], built=True))
     r.thing("pot", "iron cooking pot", "station", "a pot of saltrice for the family", WIFE, on="light-hearth")
     # A link at the sixth joint of each bent hoop takes the weight of the cage.
@@ -41,6 +52,10 @@ def home(s):
                1.1+(4.3-.043)*math.sin(u), drop=2.4, colour=(1., .49, .26))
 
     for key, who, turn in (("farmer", FARMER, .83), ("wife", WIFE, 0.), ("mother", MOTHER, -.83)):
+        r.put("BedCloth"+key.title(),lambda key=key:V.backcloth(len(key)+23),
+              -3.31*math.sin(turn),3.31*math.cos(turn),turn)
+        r.put("BedHood"+key.title(),lambda key=key:V.tester(len(key)+11),
+              -3.31*math.sin(turn),3.31*math.cos(turn),turn)
         r.stand(key, "narrow bed", -3.31*math.sin(turn), 3.31*math.cos(turn), turn,
                 "bed", "the dry end of the dome, away from the wet boots", must=True, user=who)
     for side, key, things in ((-1, "drink", "beaker|bottle"), (1, "remedy", "mortar|herb|bottle")):
@@ -50,6 +65,9 @@ def home(s):
     r.stand("red", "woven rug", .30, -1.92, Q, "dressing", "the red rug saved from the first house")
     r.stand("rush", "rush rug", 0., -3.28, 0., "dressing", "take the mud off boots at the door")
 
+    r.put("RushEdging",lambda:V.rim(1.97,1.011),-.06,1.61)
+    r.put("RushEdging",None,0.,-3.28)
+    r.put("MadderEdging",lambda:V.rim(2.062,1.379),.30,-1.92)
     r.stand("meal", "dunmer square table", -2.16, -1.53, 0., "table", "the four eat here before work")
     for key, side, who, piece in (("her", "front", WIFE, "dunmer chair"), ("his", "right", FARMER, "stool"),
                                   ("old", "left", MOTHER, "dunmer chair"), ("loft", "back", "Saveri", "stool")):
@@ -63,6 +81,8 @@ def home(s):
     r.stand("sew", "work table", 2.5, -1.57, Q, "table", "fitting armoured collars to the leather", user=WIFE)
     r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew")
     r.thing("sew-seat", "woven chair", "seat", "the weaver’s place", WIFE, at="sew", side="front")
+    r.put("TensionComb",V.warp,4.12,-.52,-Q)
+    r.put("WarpingFrame",V.warping_rack,4.12,-.52,-Q)
     r.stand("loom", "loom", 3.68, -.52, Q, why="weaving the cloth between the plates", user=WIFE)
     r.stand("shrine", "dunmer short shelf", 3.75, 1.16, Q+.33, why="the family’s little altar")
     r.goods("garnet", "offerings", "a garnet, flowers and a daily bowl for the first Vandrel",
@@ -79,7 +99,7 @@ def home(s):
             ("seed", "small wide basket", -1.6, -3.76, "seed for the lower field")):
         r.stand(key, piece, x, y, math.atan2(x, -y), why=why)
     r.free("way", "bring water from the fields past the pot to the beds on either side")
-    r.views = {"breakfast": ((1.07, -3.95, 1.72), (-.07, 2.2, 1.36), 15)}
+    r.views = {"breakfast": ((.36, -4.24, 1.49), (-.16, 1.83, 1.33), 15)}
 
 
 def cure(s):
