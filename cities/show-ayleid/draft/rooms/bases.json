@@ -4367,6 +4367,32 @@
    112
   ]
  },
+ "ARGAyShellGrit0": {
+  "edid": "ARGAyShellGrit0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShellGrit0.nif",
+  "obnd": [
+   -50,
+   -66,
+   -2,
+   52,
+   67,
+   4
+  ]
+ },
+ "ARGAyShellGrit1": {
+  "edid": "ARGAyShellGrit1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShellGrit1.nif",
+  "obnd": [
+   -61,
+   -62,
+   -2,
+   46,
+   66,
+   4
+  ]
+ },
  "ARGAyShiver0": {
   "edid": "ARGAyShiver0",
   "sig": "STAT",
@@ -4377,7 +4403,7 @@
    -5,
    43,
    34,
-   50
+   46
   ]
  },
  "ARGAyShiver1": {
@@ -4390,7 +4416,7 @@
    -4,
    44,
    36,
-   52
+   43
   ]
  },
  "ARGAyShiver2": {
@@ -4403,7 +4429,7 @@
    -4,
    43,
    37,
-   35
+   32
   ]
  },
  "ARGAyShopInlay": {
@@ -4533,7 +4559,7 @@
    -4,
    52,
    47,
-   62
+   61
   ]
  },
  "ARGAySpall1": {
@@ -4546,7 +4572,7 @@
    -4,
    53,
    44,
-   54
+   52
   ]
  },
  "ARGAySpiralCourt": {
@@ -5119,6 +5145,19 @@
    62,
    3,
    227
+  ]
+ },
+ "ARGAyWorkshopReveal": {
+  "edid": "ARGAyWorkshopReveal",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWorkshopReveal.nif",
+  "obnd": [
+   -105,
+   -52,
+   -1,
+   105,
+   17,
+   315
   ]
  }
 }

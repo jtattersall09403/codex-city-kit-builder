@@ -1,9 +1,9 @@
 {
- "bases": 751,
+ "bases": 754,
  "far_models": 62,
  "sheets": 26,
  "dds_bytes": 149430152,
- "solids": 2995,
+ "solids": 2998,
  "anchor": [
   0,
   0
@@ -12,7 +12,7 @@
  "placements": 719,
  "doors": 7,
  "rooms": 6,
- "room_placements": 2779,
+ "room_placements": 2785,
  "lights": 11,
  "plants": 2854,
  "land": {
@@ -21,11 +21,11 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 412839,
+  "triangles": 412841,
   "draws": 46,
   "loose": 675,
   "sheets": 14,
-  "built": 399552,
+  "built": 399554,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
@@ -38,11 +38,11 @@
   "way": 150
  },
  "square": {
-  "triangles": 418869,
+  "triangles": 418889,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413827,
+  "built": 413847,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,33 +54,33 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403588,
+   "shell": 403590,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456796,
-   "furniture": 66770,
+   "shell": 456830,
+   "furniture": 66772,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413827,
+   "shell": 413847,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 602796,
-   "furniture": 206355,
-   "references": 642
+   "shell": 624103,
+   "furniture": 215351,
+   "references": 648
   },
   "bath/outside": {
-   "shell": 92787,
+   "shell": 92773,
    "furniture": 1099,
    "references": 90
   },
   "bath/inside": {
-   "shell": 116457,
-   "furniture": 19545,
+   "shell": 116523,
+   "furniture": 19546,
    "references": 745
   },
   "library/outside": {
@@ -89,8 +89,8 @@
    "references": 42
   },
   "library/inside": {
-   "shell": 171011,
-   "furniture": 29467,
+   "shell": 171021,
+   "furniture": 29468,
    "references": 386
   },
   "gemin/outside": {
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56365,
+   "shell": 56385,
    "furniture": 4230,
    "references": 124
   }
