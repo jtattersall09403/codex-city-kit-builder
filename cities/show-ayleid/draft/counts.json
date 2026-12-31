@@ -1,18 +1,18 @@
 {
- "bases": 778,
- "far_models": 65,
+ "bases": 803,
+ "far_models": 68,
  "sheets": 26,
  "dds_bytes": 149430152,
- "solids": 3014,
+ "solids": 3017,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 743,
+ "placements": 764,
  "doors": 7,
  "rooms": 6,
- "room_placements": 2794,
+ "room_placements": 2809,
  "lights": 11,
  "plants": 2854,
  "land": {
@@ -21,11 +21,11 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 409803,
+  "triangles": 409808,
   "draws": 44,
   "loose": 656,
   "sheets": 14,
-  "built": 396516,
+  "built": 396521,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
@@ -38,11 +38,11 @@
   "way": 180
  },
  "square": {
-  "triangles": 418874,
+  "triangles": 418890,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413832,
+  "built": 413848,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,34 +54,34 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403572,
+   "shell": 403577,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456711,
-   "furniture": 66769,
+   "shell": 456729,
+   "furniture": 66771,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413832,
+   "shell": 413848,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646785,
-   "furniture": 222810,
+   "shell": 646825,
+   "furniture": 222819,
    "references": 657
   },
   "bath/outside": {
-   "shell": 256775,
-   "furniture": 1108,
-   "references": 114
+   "shell": 363687,
+   "furniture": 4188,
+   "references": 135
   },
   "bath/inside": {
-   "shell": 116407,
-   "furniture": 19546,
-   "references": 745
+   "shell": 231307,
+   "furniture": 24275,
+   "references": 760
   },
   "library/outside": {
    "shell": 57523,
@@ -89,8 +89,8 @@
    "references": 42
   },
   "library/inside": {
-   "shell": 170921,
-   "furniture": 29465,
+   "shell": 170925,
+   "furniture": 29466,
    "references": 386
   },
   "gemin/outside": {
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56353,
+   "shell": 56363,
    "furniture": 4230,
    "references": 124
   }

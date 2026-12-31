@@ -389,6 +389,19 @@
    -10
   ]
  },
+ "ARGAyBathLanding": {
+  "edid": "ARGAyBathLanding",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBathLanding.nif",
+  "obnd": [
+   -86,
+   8,
+   -315,
+   84,
+   144,
+   -9
+  ]
+ },
  "ARGAyBathMouth": {
   "edid": "ARGAyBathMouth",
   "sig": "STAT",
@@ -1793,6 +1806,19 @@
    254
   ]
  },
+ "ARGAyDiveFrame": {
+  "edid": "ARGAyDiveFrame",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyDiveFrame.nif",
+  "obnd": [
+   -105,
+   -31,
+   -1,
+   105,
+   14,
+   420
+  ]
+ },
  "ARGAyDripRoll": {
   "edid": "ARGAyDripRoll",
   "sig": "STAT",
@@ -3189,12 +3215,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyLedgeLily.nif",
   "obnd": [
-   -44,
-   -44,
+   -47,
+   -47,
    0,
-   44,
-   44,
-   630
+   47,
+   47,
+   638
   ]
  },
  "ARGAyLightWheel": {
@@ -3204,10 +3230,23 @@
   "obnd": [
    -105,
    -105,
-   -156,
+   -133,
+   107,
    105,
+   163
+  ]
+ },
+ "ARGAyLilyWall": {
+  "edid": "ARGAyLilyWall",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLilyWall.nif",
+  "obnd": [
+   -105,
+   -14,
+   0,
    105,
-   182
+   17,
+   315
   ]
  },
  "ARGAyLotusCrown": {
@@ -4242,11 +4281,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRingHook.nif",
   "obnd": [
-   -12,
-   -1,
-   -68,
-   13,
-   11,
+   -34,
+   -10,
+   -69,
+   7,
+   16,
    7
   ]
  },
@@ -4898,6 +4937,19 @@
    67,
    60,
    208
+  ]
+ },
+ "ARGAyTideBase": {
+  "edid": "ARGAyTideBase",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTideBase.nif",
+  "obnd": [
+   -37,
+   -38,
+   247,
+   42,
+   39,
+   372
   ]
  },
  "ARGAyTomb": {
