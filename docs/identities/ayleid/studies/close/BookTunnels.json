@@ -1,0 +1,217 @@
+{
+ "leave": "The owner removed the ceiling and walls of books and scrolls. See Gandranen in orders.md and places.md. Stone vaults and ribs cover three successive levels of book, scroll and tablet shelves. Leave out impossible book masonry. The tomb follows the tablets.",
+ "study_sha": "4aa465113e0145daf928e2a77891b0b7e0ae0517e10f321797481ebd7ef7e344",
+ "renders": [
+  "through-the-books.jpg",
+  "the-three-levels.jpg",
+  "the-fallen-press.jpg",
+  "vellum-rolls.jpg",
+  "the-tablet-aisle.jpg",
+  "the-reading-stand.jpg",
+  "the-packs.jpg",
+  "gilts.jpg",
+  "pages.jpg",
+  "fallen.jpg",
+  "roll-ends.jpg",
+  "on-clay.jpg",
+  "the-king.jpg",
+  "vault-ribs.jpg",
+  "the-finished-hall.jpg",
+  "the-half-cut-hall.jpg",
+  "before-the-throne.jpg"
+ ],
+ "renders_sha": [
+  "b1b2f7ff13c2d90b62f1365dd8e916721f1e6b299c7d53b47d91fd3f78550032",
+  "7472b0ca71df01485b825802429b034e1a72ecf8e16e80c95e003a8071d033db",
+  "379e0472a57be335019d06c12f8b04366e6cc351b69ca6e9d8640bceb55ff318",
+  "0e1585e0e74266618f85e2b2f9914d8107665b6ed1bbd96ec065214ee757001b",
+  "52bd7ec8b34f372052bad63328596c1f2cfc75b796c0ebb313b48349367ce201",
+  "3226775b461dd6072301b0bb5c881da65f30945bad407b0cb0f3eb226e92c15c",
+  "ed067bafc65bcade0d018eb3cfcd1e4c21bcb712ced19737d4bd4f880fdb7b3d",
+  "a2880e05c95bf11032b07e63c1504b5bcc51e8cadc83a5c3412195dcd2454a83",
+  "7f39243dbb469561574a1779f4a655b50247c4501b243d6e29d52d5b6ddee5b8",
+  "5f6003ab53aa059c9cfd59ffd9feebf4cbb2eedcdeb0dd09711d4034021a2f5d",
+  "0afba888757a261eab9897433706b128d6af5757c8ccbd196b673b2cf1a1decf",
+  "b554eff1f06cd8c9bef60d7f5b16a674a0c8315c64b832d7280fa0d0b4003c56",
+  "b8ccfd1fc92f56f2085e2ba1a3bff0bc765f10448cafb60eb0fcf93ced2ec761",
+  "d3622ce4f27d56e199c0ce75019f2261b070264327a9a7534def1ecff60ca303",
+  "e88435d929e5b249291ccd291569203fc73d1853c23d17e1bc0078cd1e0b8cf1",
+  "d056c05c26dff165144081b6d47de32f56e67437614c6f6388ff922950bbc262",
+  "9e5d989a5972ea14033ad6b26d46c814620b5306da72509f22178d45972067ca"
+ ],
+ "whole": {
+  "says": "Layered stone fans and carved shelf ends frame a strong descent. Long empty shelf runs and uniform geometric books leave the near field sparse. The study has finer wear, overlapping contents and damp growth from foreground to threshold.",
+  "score": 62
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Rounded leather spines with gilt twigs, raised bands and abraded turns.",
+   "ours": [
+    3,
+    0,
+    7,
+    4
+   ],
+   "render": 9,
+   "there": "Green bindings with gold stripes and a sharp longitudinal ridge.",
+   "says": "Study has fine tooling, rounded raised joints and granular wear. Ours has two plain strips on flat facets.",
+   "score": 37
+  },
+  {
+   "square": "A2",
+   "shows": "Uneven page ends nestled between scuffed coloured bindings.",
+   "ours": [
+    0,
+    5,
+    4,
+    10
+   ],
+   "render": 9,
+   "there": "Squared ochre ends with regular grid texture.",
+   "says": "Study has separate buckled sheets and overhanging covers. Ours reads as a single fabric block.",
+   "score": 29
+  },
+  {
+   "square": "A3",
+   "shows": "Books and scrolls forming a continuous vault, laid radially.",
+   "ours": [
+    1,
+    0,
+    9,
+    8
+   ],
+   "render": 14,
+   "there": "Ribs fan across mottled stone.",
+   "says": "Owner removed the overhead book masonry.",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "Books forming the right vault haunch with exposed quires.",
+   "ours": [
+    5,
+    0,
+    10,
+    7
+   ],
+   "render": 14,
+   "there": "Ribs gathered at a stone springing.",
+   "says": "Owner removed the overhead book masonry.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Projecting blue volume with battered gilded corners among russet books.",
+   "ours": [
+    4,
+    4,
+    9,
+    9
+   ],
+   "render": 9,
+   "there": "A tilted banded book amongst straight standing books.",
+   "says": "Tilt helps but the study has deep cover lips, fine stamping and rubbed corners absent here.",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "Side recess sheltering buckled packs, with hanging leaves on its rough rim.",
+   "ours": [
+    2,
+    1,
+    8,
+    7
+   ],
+   "render": 7,
+   "there": "Carved wall niches behind three identical tied sacks.",
+   "says": "The shell carving adds depth. Study packs have separate pockets, straps, camping rolls and more convincing weight and grouping.",
+   "score": 54
+  },
+  {
+   "square": "B3",
+   "shows": "A pointed stone portal with a luminous jewel and branching bronze tracery.",
+   "ours": [
+    3,
+    0,
+    7,
+    9
+   ],
+   "render": 13,
+   "there": "A jewel suspended from a pointed gold-edged arch over a dark passage.",
+   "says": "Effective layered silhouette and depth. Study has much finer metal branching, framed jambs and articulated stone feet.",
+   "score": 76
+  },
+  {
+   "square": "B4",
+   "shows": "Tiered scrolls with concentric turned lips, loose ends and straps.",
+   "ours": [
+    3,
+    0,
+    9,
+    7
+   ],
+   "render": 11,
+   "there": "Mottled thick polygonal tubes with black holes.",
+   "says": "Study shows fine spiral layers and curling cut ends. Here the lip reads as solid pipe wall.",
+   "score": 34
+  },
+  {
+   "square": "C1",
+   "shows": "Damp leather volumes with moss-filled seams and tiny mushrooms.",
+   "ours": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "render": 10,
+   "there": "Tumbled dark books below a snapped shelf.",
+   "says": "The fall has depth but individual books remain pristine blocks. Study shows age through split corners and growth rooted between volumes.",
+   "score": 31
+  },
+  {
+   "square": "C2",
+   "shows": "Worn step ends at the landing, leaf debris collected in the corner.",
+   "ours": [
+    3,
+    6,
+    7,
+    10
+   ],
+   "render": 4,
+   "there": "Jointed stone treads meeting a paved landing between carved rails.",
+   "says": "Study has more irregular rims and debris caught at the edges. Our joints and mottling carry the centre.",
+   "score": 74
+  },
+  {
+   "square": "C3",
+   "shows": "Staggered wet stone treads with rounded battered noses and deep joints.",
+   "ours": [
+    3,
+    6,
+    7,
+    10
+   ],
+   "render": 5,
+   "there": "Staggered joints with glints across textured stone.",
+   "says": "Strong surface response but the study noses are individually worn and visibly rounded. Our straight edges flatten the descent.",
+   "score": 81
+  },
+  {
+   "square": "C4",
+   "shows": "Clay slabs bearing raised stems and leaves, worn margins, growth in joints.",
+   "ours": [
+    2,
+    1,
+    5,
+    6
+   ],
+   "render": 12,
+   "there": "A straight block of clay with three angular leaf pairs.",
+   "says": "Study has a continuous stem, modeled veins, border, chipped shoulders and crevice growth. Our mark and silhouette are sparse.",
+   "score": 43
+  }
+ ],
+ "whole_sha": "0ccdd9696473df388bf6aa03472c5f363cb7dfb8bb74719a9e5a274cd95b6924"
+}

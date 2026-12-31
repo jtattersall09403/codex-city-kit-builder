@@ -1,48 +1,48 @@
 {
- "bases": 872,
- "far_models": 68,
+ "bases": 924,
+ "far_models": 64,
  "sheets": 28,
  "dds_bytes": 152052184,
- "solids": 3087,
+ "solids": 3227,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 777,
+ "placements": 839,
  "doors": 7,
  "rooms": 6,
- "room_placements": 2960,
+ "room_placements": 2991,
  "lights": 11,
- "plants": 2854,
+ "plants": 2912,
  "land": {
   "steepest_step": 432.0,
   "samples": 36083,
   "source": "show ground"
  },
  "view": {
-  "triangles": 409791,
-  "draws": 44,
-  "loose": 656,
+  "triangles": 413359,
+  "draws": 46,
+  "loose": 677,
   "sheets": 14,
-  "built": 396504,
+  "built": 400072,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
-  "placed": 234,
+  "placed": 242,
   "eye": [
-   313.0,
-   1169.0,
-   1061.0
+   -1417.0,
+   229.0,
+   750.0
   ],
-  "way": 180
+  "way": 120
  },
  "square": {
-  "triangles": 418873,
+  "triangles": 418868,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413831,
+  "built": 413826,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,44 +54,44 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403560,
+   "shell": 403557,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456556,
-   "furniture": 66770,
+   "shell": 456506,
+   "furniture": 66773,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413831,
+   "shell": 413826,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646579,
-   "furniture": 222810,
+   "shell": 646519,
+   "furniture": 222816,
    "references": 657
   },
   "bath/outside": {
-   "shell": 394834,
+   "shell": 394826,
    "furniture": 4188,
    "references": 148
   },
   "bath/inside": {
-   "shell": 961988,
+   "shell": 961987,
    "furniture": 38920,
    "references": 911
   },
   "library/outside": {
-   "shell": 57523,
-   "furniture": 1755,
-   "references": 42
+   "shell": 216957,
+   "furniture": 6109,
+   "references": 104
   },
   "library/inside": {
-   "shell": 170777,
-   "furniture": 29465,
-   "references": 386
+   "shell": 211618,
+   "furniture": 34723,
+   "references": 417
   },
   "gemin/outside": {
    "shell": 54889,
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56327,
+   "shell": 56315,
    "furniture": 4230,
    "references": 124
   }

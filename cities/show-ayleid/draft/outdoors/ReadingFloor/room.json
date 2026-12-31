@@ -10,7 +10,7 @@
   "by": "the kit ayleid-white",
   "holder": ""
  },
- "gives": "three teaching volumes on dry-board for Alteration, Enchanting and Illusion, an Adept Alteration tome at the tunnel wall, the brothers' packs and the Fenlord's chest",
+ "gives": "three teaching volumes on dry-board for Alteration, Enchanting and Illusion, an Adept Alteration tome on the reading stand, the brothers' packs and the Fenlord's chest",
  "arrival": [
   -1.25,
   0.6,
@@ -48,6 +48,74 @@
   }
  ],
  "reserves": [
+  {
+   "id": "teaching-shelf-0",
+   "role": "top",
+   "position": [
+    6.533593992630257,
+    2.5401278588814815,
+    5.95,
+    1.9415926535897932
+   ],
+   "extent": [
+    2.87,
+    0.4,
+    1.128
+   ],
+   "top": 1.128,
+   "built": true
+  },
+  {
+   "id": "teaching-shelf-1",
+   "role": "top",
+   "position": [
+    3.958143738499198,
+    5.785602660516845,
+    5.95,
+    2.541592653589793
+   ],
+   "extent": [
+    2.87,
+    0.4,
+    1.128
+   ],
+   "top": 1.128,
+   "built": true
+  },
+  {
+   "id": "teaching-shelf-3",
+   "role": "top",
+   "position": [
+    -3.958143738499198,
+    5.785602660516845,
+    5.95,
+    3.741592653589793
+   ],
+   "extent": [
+    2.87,
+    0.4,
+    1.128
+   ],
+   "top": 1.128,
+   "built": true
+  },
+  {
+   "id": "teaching-shelf-4",
+   "role": "top",
+   "position": [
+    -6.533593992630257,
+    2.5401278588814806,
+    5.95,
+    4.341592653589793
+   ],
+   "extent": [
+    2.87,
+    0.4,
+    1.128
+   ],
+   "top": 1.128,
+   "built": true
+  },
   {
    "id": "shelf-slide-0",
    "role": "top",
@@ -160,6 +228,38 @@
     0.52,
     0.4945,
     1.8
+   ],
+   "built": true
+  },
+  {
+   "id": "salvage-chest-foot",
+   "role": "chest",
+   "position": [
+    -2.85,
+    1.48,
+    5.95,
+    -0.12
+   ],
+   "extent": [
+    1.25,
+    0.72,
+    0.71
+   ],
+   "built": true
+  },
+  {
+   "id": "salvage-urn-foot",
+   "role": "store",
+   "position": [
+    2.87,
+    3.1,
+    5.95,
+    1.79
+   ],
+   "extent": [
+    0.7716,
+    0.7716,
+    1.0
    ],
    "built": true
   }

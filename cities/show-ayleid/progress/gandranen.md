@@ -1,0 +1,35 @@
+# Gandranen
+
+## Over the fallen half
+
+The path climbs between pieces of the south half of the dome. Three loose books lie on broken shelf ends in the rubble. The door on the right goes down into the stacks.
+
+![Stone and earth between the island shore and the two galleries](gandranen-path.jpg)
+
+## The reading floor
+
+Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brief History of the Empire* is on the reading table. Two narrow bands of stone carry the upper gallery past the break in the shell.
+
+![Broken dome, presses and reading table](gandranen-gallery.jpg)
+
+## From the door to the tomb
+
+Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
+
+![The first aisle of leather bindings and its broken press](gandranen-aisle.jpg)
+
+Take the left fork to the reading stand. The only item on it is *Spell Tome: Waterbreathing*. The preview uses a generic book shape for this single item.
+
+![A single numbered placement between the two crystals on a stone reading stand](gandranen-stand.jpg)
+
+Vellum rolls fill the middle aisle. The three abandoned packs are off to the right.
+
+![Looking down the second flight between the rolls](gandranen-rolls.jpg)
+
+The final flight passes clay tablets. Beyond the bronze and crystal arch the shelves end and the tomb begins.
+
+![Stone vault over the tablet shelves](gandranen-tablets.jpg)
+
+## Placement notes
+
+The [reading floor](../draft/outdoors/ReadingFloor/furnish.json) and [stacks](../draft/rooms/BookTunnels/furnish.json) contain 36 loose books by catalogue ID, 35 distinct titles. The history on the reading table appears again in the tomb. Eleven titles have individual size records. The other 24 use Explorer’s default 260 × 320 × 60 mm book for fit checks. The shelf stock behind the loose volumes is original fixed geometry. These are kit renders. The game import has not been tested.
