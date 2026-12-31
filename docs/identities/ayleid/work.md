@@ -619,3 +619,7 @@ Both directions through the library door passed against the staged 09aee2d46 exp
 The raised lip above the arch still looked unsupported from below. Calculated the surviving ends of the key from the vault radius, the exposed arch station and the intact strip of shell two gores in. Both carved ties now meet that stone. Replaced the remaining small squared fragments with flakes laid at the ground height of each corner. Added a second crumbling rim to the severed ribs and root growth to the exposed return above the entrance.
 
 Compared the scroll profiles and kept 28 divisions on the built shelves for the closer view of the rolled edge. Portable presses stay at 12 divisions to fit their own limit. The two mats at each joint follow the heading and actual top of the last book. Raw exterior 382,390 triangles, stacks 500,744 in the trial cut. All 91 stock tests and both local routes passed, with no item group faults. Use the next joint cost report for the installed meshes.
+
+### 20:58 UTC · latest independent readings
+
+Held the 18 outdoor and 17 indoor views against both studies. The library now scores 90 and 90.63, BookTunnels 92 and 92.18. The wet joint has recovered from 77 to 90. The upper rolls still read as thick bands. Try a lip with independently buckled turns. Outside, the narrow visible gap between the outer arch and the roof calls for a fitted stone haunch. The weathering should follow the location of the branch above each carved panel.

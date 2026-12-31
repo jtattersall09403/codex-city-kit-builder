@@ -16,7 +16,7 @@ The clean build and full test suite passed on the previous review version. All 1
 
 **20:40 UTC draft.** The next working copy adds the carved arch key, wet path edges, tighter scrolls and variations in the bindings. Both readings below cover this draft. The previous verified export passed both library door directions and repacked 24 files, with only the known lamp complaint. Both local routes and the 24 groups of goods passed. Use the pinned download above while these changes are under review.
 
-**20:47 UTC draft.** The comparison rows below predate new arch braces, shoulder roots, smaller bank fragments, winding edges and moss at the broken shelf. The latest local checks passed. Rebuild and rerun close views for this geometry before updating the verified pin.
+**20:47 UTC draft.** The comparison rows below include new arch braces, shoulder roots, smaller bank fragments, winding edges and moss at the broken shelf. The latest local checks passed. The full build is under way. The readings were updated at 20:58 UTC.
 
 ## Independent readings
 
@@ -30,8 +30,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 89 | 89.22 | Tenth reading. Vault and approach 95. Improve the small block ends on the bank, the rim above the gilded arches and chips on the fallen ribs. |
-| [BookTunnels](studies/close/BookTunnels.json) | 91 | 91.18 | Ninth reading. Improve growth along the damp shelf joint (77), scroll rims (83), cut paper and foil (90). |
+| [library](studies/close/library.json) | 90 | 90.63 | Eleventh reading. Vary the dome relief, branch tips and staining at the forks. Deepen broken ribs and fit the upper haunch. |
+| [BookTunnels](studies/close/BookTunnels.json) | 92 | 92.18 | Tenth reading. Shelf growth 90. Stagger the parchment at the scroll ends (84), weather the bindings (89) and vary the exposed page edges (90). |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
