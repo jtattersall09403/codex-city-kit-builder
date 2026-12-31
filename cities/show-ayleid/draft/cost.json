@@ -2331,7 +2331,7 @@
   "radius": 152.4
  },
  "ARGAyBalconySpring": {
-  "triangles": 3128,
+  "triangles": 3126,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -3323,7 +3323,7 @@
   "radius": 110.0
  },
  "ARGAyBookDoor": {
-  "triangles": 2778,
+  "triangles": 2776,
   "sheets": [
    "Ayleid\\AyMetal",
    "Ayleid\\AyWood"
@@ -3449,7 +3449,7 @@
   "radius": 95.6
  },
  "ARGAyBrokenShoulder": {
-  "triangles": 3677,
+  "triangles": 3676,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -3991,17 +3991,17 @@
   "radius": 555.7
  },
  "ARGAyClayToe": {
-  "triangles": 2635,
+  "triangles": 2933,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AySilt"
   ],
   "middle": [
-   11.4,
-   -993.8,
-   37.3
+   7.6,
+   -974.6,
+   39.0
   ],
-  "radius": 237.8
+  "radius": 229.9
  },
  "ARGAyClayWest": {
   "triangles": 4287,
@@ -4018,7 +4018,7 @@
   "radius": 554.5
  },
  "ARGAyCleftRootsEast0": {
-  "triangles": 3458,
+  "triangles": 3460,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -4032,7 +4032,7 @@
   "radius": 399.0
  },
  "ARGAyCleftRootsEast1": {
-  "triangles": 3458,
+  "triangles": 3456,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -4046,7 +4046,7 @@
   "radius": 471.2
  },
  "ARGAyCleftRootsEast2": {
-  "triangles": 3457,
+  "triangles": 3458,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -4060,7 +4060,7 @@
   "radius": 511.3
  },
  "ARGAyCleftRootsWest0": {
-  "triangles": 3457,
+  "triangles": 3456,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -4074,7 +4074,7 @@
   "radius": 319.9
  },
  "ARGAyCleftRootsWest1": {
-  "triangles": 3457,
+  "triangles": 3456,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -4088,7 +4088,7 @@
   "radius": 364.1
  },
  "ARGAyCleftRootsWest2": {
-  "triangles": 3456,
+  "triangles": 3457,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6153,7 +6153,7 @@
   "radius": 77.0
  },
  "ARGAyGore0": {
-  "triangles": 2365,
+  "triangles": 2366,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6168,7 +6168,7 @@
   "radius": 160.3
  },
  "ARGAyGore1": {
-  "triangles": 2974,
+  "triangles": 2973,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6222,7 +6222,7 @@
   "radius": 396.2
  },
  "ARGAyGore13": {
-  "triangles": 3043,
+  "triangles": 3042,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6237,7 +6237,7 @@
   "radius": 358.6
  },
  "ARGAyGore14": {
-  "triangles": 2859,
+  "triangles": 2858,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6252,7 +6252,7 @@
   "radius": 321.3
  },
  "ARGAyGore15": {
-  "triangles": 3883,
+  "triangles": 3882,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6297,7 +6297,7 @@
   "radius": 198.5
  },
  "ARGAyGore18": {
-  "triangles": 2060,
+  "triangles": 2061,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6312,7 +6312,7 @@
   "radius": 134.9
  },
  "ARGAyGore19": {
-  "triangles": 1758,
+  "triangles": 1759,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6327,7 +6327,7 @@
   "radius": 145.9
  },
  "ARGAyGore2": {
-  "triangles": 3274,
+  "triangles": 3276,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -6357,7 +6357,7 @@
   "radius": 397.1
  },
  "ARGAyGore4": {
-  "triangles": 3044,
+  "triangles": 3043,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -7499,7 +7499,7 @@
   "radius": 565.9
  },
  "ARGAyIndexJambLeft": {
-  "triangles": 1927,
+  "triangles": 1926,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyFlood",
@@ -7544,7 +7544,7 @@
   "radius": 148.6
  },
  "ARGAyIndexKey4": {
-  "triangles": 3847,
+  "triangles": 3846,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyFlood",
@@ -7689,7 +7689,7 @@
   "radius": 126.2
  },
  "ARGAyKeyHaunch0": {
-  "triangles": 1119,
+  "triangles": 1121,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyFlood",
@@ -7800,7 +7800,7 @@
   "radius": 320.7
  },
  "ARGAyLibraryCanopy": {
-  "triangles": 4767,
+  "triangles": 4765,
   "sheets": [
    "Ayleid\\AyMetal",
    "Ayleid\\AyPave",
@@ -7815,7 +7815,7 @@
   "radius": 204.3
  },
  "ARGAyLibraryColumn0": {
-  "triangles": 252,
+  "triangles": 253,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWhite"
@@ -7904,7 +7904,7 @@
   "radius": 217.5
  },
  "ARGAyLibraryVaultRib": {
-  "triangles": 4760,
+  "triangles": 4755,
   "sheets": [
    "Ayleid\\AyMetal",
    "Ayleid\\AyWhite"
@@ -7995,7 +7995,7 @@
   "middle": [
    -65.5,
    -573.3,
-   180.1
+   180.2
   ],
   "radius": 546.3
  },
@@ -8967,7 +8967,7 @@
   "kind": "furniture"
  },
  "ARGAyPaperGate": {
-  "triangles": 1658,
+  "triangles": 1659,
   "sheets": [
    "Ayleid\\AyPave",
    "Ayleid\\AyTrim",
@@ -9622,7 +9622,7 @@
   "radius": 395.6
  },
  "ARGAyRaisedWeb0": {
-  "triangles": 2188,
+  "triangles": 2189,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9636,7 +9636,7 @@
   "radius": 142.4
  },
  "ARGAyRaisedWeb1": {
-  "triangles": 3519,
+  "triangles": 3517,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9664,7 +9664,7 @@
   "radius": 223.2
  },
  "ARGAyRaisedWeb16": {
-  "triangles": 3525,
+  "triangles": 3520,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9678,7 +9678,7 @@
   "radius": 222.9
  },
  "ARGAyRaisedWeb17": {
-  "triangles": 2800,
+  "triangles": 2802,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9692,7 +9692,7 @@
   "radius": 180.0
  },
  "ARGAyRaisedWeb18": {
-  "triangles": 1472,
+  "triangles": 1475,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9720,7 +9720,7 @@
   "radius": 60.8
  },
  "ARGAyRaisedWeb2": {
-  "triangles": 3521,
+  "triangles": 3518,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -9748,7 +9748,7 @@
   "radius": 224.9
  },
  "ARGAyRaisedWeb4": {
-  "triangles": 3519,
+  "triangles": 3517,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyLeaf",
@@ -11114,7 +11114,7 @@
   "radius": 161.9
  },
  "ARGAyShellBed14": {
-  "triangles": 2590,
+  "triangles": 2591,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyFlood",
@@ -11707,7 +11707,7 @@
   "radius": 119.3
  },
  "ARGAySplitPierEast": {
-  "triangles": 4087,
+  "triangles": 4092,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -11721,7 +11721,7 @@
   "radius": 292.9
  },
  "ARGAySplitPierWest": {
-  "triangles": 4095,
+  "triangles": 4088,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -13021,7 +13021,7 @@
   "kind": "furniture"
  },
  "ARGAyTornArch0": {
-  "triangles": 4601,
+  "triangles": 4608,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -13049,7 +13049,7 @@
   "radius": 376.0
  },
  "ARGAyTornCourses": {
-  "triangles": 2301,
+  "triangles": 2300,
   "sheets": [
    "Ayleid\\AyFlood"
   ],
@@ -13061,7 +13061,7 @@
   "radius": 678.3
  },
  "ARGAyTornLip0": {
-  "triangles": 2671,
+  "triangles": 2670,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -13149,7 +13149,7 @@
   "radius": 197.6
  },
  "ARGAyTornRib3": {
-  "triangles": 4194,
+  "triangles": 3961,
   "sheets": [
    "Ayleid\\AyBark",
    "Ayleid\\AyCover",
@@ -13189,7 +13189,7 @@
   "radius": 194.0
  },
  "ARGAyTornRib5": {
-  "triangles": 2711,
+  "triangles": 2710,
   "sheets": [
    "Ayleid\\AyCover",
    "Ayleid\\AyFlood",
