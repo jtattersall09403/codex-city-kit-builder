@@ -22,10 +22,12 @@ git archive HEAD tools/explore.py viewer/explorer kits/core cities/dressing | ta
 env -u GIT_ALTERNATE_OBJECT_DIRECTORIES python tools/export.py take "$city" "$source" "$stage/cities/$city/draft/Data"
 cd "$stage"
 # A shared software renderer can time out with two cities open at
-# once. Pack together, then run a single browser at a time.
-python tools/explore.py "$city" --all
+# once. The packers also write to the same temporary prop sheets.
+# Check all centres together, then pack and draw one scene at a time.
+python tools/explore.py "$city" --all --drawn
 scenes=$(python -c 'import json; print(*(x["id"] for x in json.load(open("cities/show-velothi/scenes.json"))["scenes"]))')
 for scene in $scenes; do
+    python tools/explore.py "$city" --scenes "$scene"
     python tools/explore.py "$city" --scenes "$scene" --drawn --walk
     python tools/explore.py "$city" --scenes "$scene" --drawn --pictures
 done
