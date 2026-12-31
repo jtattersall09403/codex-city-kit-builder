@@ -4,7 +4,9 @@
 
 The path climbs between pieces of the south half of the dome. Three loose books lie on broken shelf ends in the rubble. The door on the right goes down into the stacks.
 
-![Stone and earth between the island shore and the two galleries](gandranen-break.jpg)
+![Stone and earth between the island shore and the two galleries](gandranen-rooted.jpg)
+
+![Roots spilling over the west end of the carved dome](gandranen-buttress.jpg)
 
 ## The reading floor
 
@@ -17,6 +19,8 @@ Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brie
 Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
 
 ![The first aisle of leather bindings and its broken press](gandranen-descent.jpg)
+
+![The first loaded press clears the flared foot of the entrance](gandranen-jamb.jpg)
 
 ![Worn stone noses and bronze guiding lines down the first flight](gandranen-treads.jpg)
 
