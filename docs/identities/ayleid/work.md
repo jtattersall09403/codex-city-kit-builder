@@ -451,3 +451,7 @@ Verified f0b1c9524 against 2329635ae, all 983 hashes. Threaded a pair of volutes
 ### 16:24 UTC · eighth reading of the halls
 
 Twenty views and six sheets inspected. The high scrolls rose to 89 but the tide line is still too coarse. Whole 89 and mean 89.58. Looking at the waterline close up, the larger shells are visible individually with clean stone between them. Add smaller accretions over the tops of the mouldings and take the water damage up the piers at the sides of the dive. Joint output 867 models, 68 distant versions, 56 maps. The walks, door pairs and source sets agree.
+
+### 16:31 UTC · encrusted springs
+
+Verified all 991 files from 75b940b8d at 5731a9793. Fit smaller limpet colonies to the springing of the swim arches and carried deposits over each cusp and along the side piers. Gave the crystal cup a double whorl of folded petals with a vein on every keel. Both swims and the dry routes pass, including the narrowed opening under the arch. All 66 tests passed.

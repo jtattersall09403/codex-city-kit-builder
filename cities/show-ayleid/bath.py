@@ -194,6 +194,7 @@ def inside():
                 h.wall((i+k, row), side, ("AyLilyWall", B.lily_wall) if abs(k)==1 or (j==10 and k==2) else "plain")
                 h.put(f"AyCrust{k%3}", lambda v=k%3:B.scallops(v), x+3*k, lip, -3., angle)
                 h.put(f"AyFossilBand{k%3}",lambda v=k%3:B.crust_band(v),x+3*k,lip,LEVEL,angle)
+                h.put(f"AyReedLine{k%3}",lambda v=k%3:B.reed_line(v),x+3*k,lip,-3.,angle)
             if k and k<n//2:
                 h.put("AyLedgeLily", B.ledge_lily, x+3*k+1.5, lip, -7.5)
                 h.put("AyTideBase", B.water_base, x+3*k+1.5,lip,-7.5, k*.6)
@@ -246,11 +247,16 @@ def inside():
         h.light((x-.34*math.sin(a),y+.34*math.cos(a),-3.05),
                 (.17,.68,.85),9,3.7,"a blue point over the submerged lintel")
     for key,x,y,z,a in list(h.refs):
+        if key=="AyPierUpOut" and z==-4.5:
+            h.put("AySpringColony",lambda:B.spring_crust(True),x,y,LEVEL,a)
+        if key=="AyPierHalf" and z==-7.5:
+            h.put("AySideColony",B.spring_crust,x,y,LEVEL,a)
         if key=="AyPierHalf" and z==-3. and y>7.:
             h.put("AyGalleryCrown", B.gallery_crown, x,y,z,a)
             h.put("AyGalleryVolutes",B.folded_scrolls,x,y,z,a)
         if key=="AyTideBase":
             h.put("AyTideColony",B.tidal_colony,x,y,LEVEL,a)
+            h.put("AyBathReef",B.reef,x,y,LEVEL,a)
     h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))

@@ -248,18 +248,31 @@ def cup(live=True):
     for i in range(12):
         a=math.tau*i/12
         d=np.array((math.cos(a),math.sin(a),0.))
-        bloom.folio(m,d*.082+[0,0,.244],d*.244+[0,0,.503+.034*(i%2)],d,.071,.071,.058,WHITE,.98)
-        bloom.folio(m,d*.174+[0,0,.054],d*.081+[0,0,.198],d,.038,.033,.018,WHITE,.91,6)
+        # Chase a trough inside each outer petal and a sharp return along both edges.
+        t=np.linspace(0.,1.,10)
+        r=.098+.173*t+.067*np.sin(math.pi*t)+.026*t**6
+        h=.259+(.31+.076*(i%2))*t-.042*t**6
         v=np.array([-d[1],d[0],0.])
-        t=np.linspace(0.,1.,8)
-        P=(.089+.161*t+.071*np.sin(math.pi*t))[:,None]*d+(.25+.268*t)[:,None]*[0.,0.,1.]
-        bloom.bead(m,P,.013,TRIM,v,.81,.34+.76*np.sin(math.pi*t),n=5)
+        p=r[:,None]*d+h[:,None]*[0.,0.,1.]
+        w=.003+.079*np.sin(math.pi*t**1.12)**.76
+        u=np.array([-1.,-.81,-.62,0.,.62,.81,1.,0.,-1.])
+        b=np.array([0.,.23,-.08,.42,-.08,.23,0.,-.39,0.])
+        q=p[:,None]+w[:,None,None]*(u[:,None]*v+b[:,None]*d)
+        uv=np.stack(np.meshgrid(u*.035+.21,t*.132),2)
+        m.grid(WHITE,q,uv,(.54+.42*t[:,None])*(.78+.83*b))
+        if not i%2:
+            ray=math.cos(a+.26)*np.array([1.,0,0])+math.sin(a+.26)*np.array([0.,1.,0])
+            bloom.folio(m,ray*.095+[0,0,.28],ray*.163+[0,0,.512],ray,.057,.049,.027,TRIM,.72,6)
+        bloom.folio(m,d*.174+[0,0,.054],d*.081+[0,0,.198],d,.038,.033,.018,WHITE,.91,5)
+        v=np.array([-d[1],d[0],0.])
+        P=q[:,3]
+        bloom.bead(m,P,.011,WHITE,v,.91,.34+.76*np.sin(math.pi*t),n=4)
     m.shade(lambda p,n: (1.-np.clip(.46-1.49*p[:,2]+.11*np.cos(40*p[:,1]),0.,.48)[:,None]*[.96,.79,1.]))
     if live:
         W.crystal(m, (0, 0, .31), .57, .135, (.39, .06))
         W.crystal(m, (-.09, .06, .32), .31, .075, (-.25, .2))
     for j,(_,_,c,_) in enumerate(m.parts.get(WELK,())):
-        c*=np.array([.19,.68,1.])*(.06,.34,.03,.19,.47,.12)[j%6]
+        c*=np.array([.14,.52,1.])*(.046,.31,.025,.15,.44,.09)[j%6]
     m.solid((0, 0, .17), (.36, .36, .34))
     return m
 
@@ -881,4 +894,98 @@ def crust_band(seed=0,span=3.):
             Q[...,1]+=np.array([-.037,.009,.024,.013])[:,None]
             uv=np.stack(np.meshgrid(a*.011,[.02,.038,.054,.062]),2)
             m.grid(WHITE,Q,uv,np.broadcast_to([.35,.61,.82,.26],(7,4)).T*g.uniform(.62,.94),back=True)
+    return m
+
+
+def _limpets(m,centres,axes,radii,g):
+    """Packed colonies of small ribbed cones. The centres sink into stone."""
+    from stock import FLOOD
+    # Six shallow ribs, with perturbed lip and dark open centre.
+    up=np.array([0.,0.,1.])
+    for o,d,r in zip(centres,axes,radii):
+        tangent=unit(np.cross(d,up))
+        vertical=unit(np.cross(d,tangent))
+        a=np.linspace(0,math.tau,7)
+        a[1:-1]+=g.uniform(-.31,.31,5)
+        oval=g.uniform(.63,1.03)
+        ring=np.cos(a)[:,None]*tangent+oval*np.sin(a)[:,None]*vertical
+        spread=np.array([1.32,1.,.48,.23])[:,None,None]
+        rise=np.array([-.91,.37,.82,.42])[:,None,None]
+        P=o+r*(ring*spread+rise*d)
+        P[2:]+=r*g.uniform(-.34,.34)*tangent
+        uv=np.stack(np.meshgrid(a*.011,[.02,.039,.055,.061]),2)+g.uniform(0.,1.,2)
+        tone=np.broadcast_to(np.array([.21,.54,.96,.13])[:,None],(4,7))*g.uniform(.57,.95)
+        m.grid(FLOOD if g.random()<.35 else WHITE,P,uv,tone)
+
+
+def reef(seed=0,r=.28):
+    """Broken ridges left by successive high waters on the rounded pedestal."""
+    from stock import FLOOD
+    import roots_ay as roots
+    g=bays.rng(f"reefs {seed}")
+    m=Mesh()
+    for i in range(9):
+        t=np.linspace(-1.,1.,13)
+        centre=i*math.tau/9
+        a=centre+t*g.uniform(.24,.51)
+        d=np.stack([np.cos(a),np.sin(a),t*0],1)
+        z=(.164,.225,.08)[i%3]+.038*np.sin(4*t+i)+.012*g.normal(size=len(t))
+        rad=r*np.interp(z,[0.,.052,.14,.18,.25,.3],[1.66,1.41,1.41,1.57,1.61,1.31])
+        path=d*(rad+.013)[:,None]+z[:,None]*[0,0,1]
+        # Bed the underside behind the stone, letting the upper seam break into shelves.
+        q=np.array([-.079,.029,.043,.032,-.096])[:,None,None]*d
+        p=path+q+np.array([-.059,-.039,.001,.036,.052])[:,None,None]*[0,0,1.]
+        p+=g.uniform(-.019,.019,p.shape)
+        tone=np.broadcast_to([.23,.44,.66,.72,.31],(13,5)).T
+        m.grid(FLOOD,p,np.stack(np.meshgrid(t*.09,np.arange(5)*.026),2),tone[...,None]*[.69,.78,.44])
+        _limpets(m,p[2,1:-1],d[1:-1],g.uniform(.012,.033,11),g)
+        if i%2==0:
+            roots._canopy(bays.m_cover(m),g,p[3,6],.158)
+    return m
+
+
+def reed_line(seed=0,span=3.):
+    """Small mats enter from the front rim of a dressed ledge and the scallop joints."""
+    import roots_ay as roots
+    from stock import FLOOD
+    g=bays.rng(f"shelf {seed}")
+    m=Mesh()
+    for j in range(8):
+        x=span*((j+.5)/8-.5)
+        p=np.array([x,.09,-.059])
+        for side in (-1,1):
+            t=np.linspace(0.,1.,7)
+            q=p+[0,.054,0]+np.stack([side*(.034+.151*t**.78),.012*np.cos(4*t),-.011-.207*t],1)
+            q+=g.uniform(-.009,.009,q.shape)
+            _limpets(m,q,np.tile([0.,1.,0.],(7,1)),g.uniform(.009,.026,7),g)
+            if g.random()<.62:
+                roots._ivy(m,g,q[0],np.array([0.,1.,0.]),g.uniform(.075,.163),g.uniform(.112,.33))
+        for k in range(2):
+            u=p+[g.uniform(-.14,.14),-.018,.046]
+            roots._canopy(bays.m_cover(m),g,u,g.uniform(.052,.17))
+    return m
+
+
+def spring_crust(corner=False):
+    """Clinging shells at the spring of the swim arches and the neighbouring wall piers."""
+    from stock import FLOOD
+    import roots_ay as roots
+    g=bays.rng("swim spring "+str(corner))
+    m=Mesh()
+    a=np.linspace(-math.pi/2 if corner else 0.,math.pi,43)
+    for j in range(2):
+        d=np.stack([np.cos(a),np.sin(a),a*0],1)
+        z=.082+.24*j+.073*np.sin(9*a)+.058*np.cos(5*a+j)
+        y=.303 if corner else .557
+        p=d*y+z[:,None]*[0.,0.,1.]
+        p=p+np.array([-.109,.033,.072,.038,-.097])[:,None,None]*d
+        p+=np.array([-.145,-.099,.012,.084,.114])[:,None,None]*[0.,0.,1.]
+        p+=g.uniform(-.031,.031,p.shape)
+        tone=np.broadcast_to([.25,.48,.73,.62,.33],(43,5)).T
+        m.grid(FLOOD,p,np.stack(np.meshgrid(a*.096,np.arange(5)*.04),2),tone[...,None]*[.52,.71,.34])
+        _limpets(m,p[2],d,g.uniform(.011,.041,len(d)),g)
+        for k in range(3,42,4):
+            roots._ivy(m,g,p[3,k],d[k],.177,g.uniform(.17,.48))
+            if k%3==0:
+                roots._canopy(bays.m_cover(m),g,p[3,k],.21)
     return m
