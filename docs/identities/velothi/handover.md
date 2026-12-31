@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 16:54 UTC
+## Current sitting, 31 December 2026 at 17:16 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 886 files of the earlier 47edfda0 snapshot at export 993334d5. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 887 files of the earlier e94526a0 snapshot at export 875c0a32. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -20,7 +20,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FarmHouse | 86 | 90.08 | 12 | short | B3 · The bail is nearly invisible edge on, so the chain appears to end inside the pot. The study has clearer suspension, rounded worn edges and raised trim around the hearth. |
 | CalfShed | 80 | 82.08 | 12 | short | B3 · Study opening has much deeper rims and a worn sill integrated into irregular courses. The unbroken seam across the disc makes the ring look applied. |
 | StoneBarn | 91 | 92.33 | 12 | short | A2 · Thin planar slab ends and sharp straight joints lack the chipped thickness and uneven bedding visible overhead in the study. |
-| CuringHouse | 73 | 73.25 | 12 | short | C4 · Study weave has deeper ridges, with curled strips spilling across the rim and bindings around the leg. |
+| CuringHouse | 82 | 83.25 | 12 | short | B2 · The study has much finer local puckering at numerous small ties, worn edges and varied skin markings. |
 | silk-courts | 58 | 58.27 | 11 | short | B1 · The awning nearly disappears against the wall. It lacks the study’s legible folds, lashed supports and weight at the corners. |
 | FeedingPit | 70 | 67.83 | 12 | short | A2 · Opaque streaks overwhelm the silk. The study resolves individual strands across gaps and rounded links all the way to the crown. |
 
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 16:54 UTC
+## Checkpoint on 31 December 2026 at 17:16 UTC
 
-Three barn passes. I staggered the joints and fractured flag corners. The earlier threshold broke the wheel tracks so I dropped it to a worn lip and carried the two marks into the doorway. I seated both braces under the tie on paired oak cheeks and gave the ceiling slabs a broken bevel. Eight views inspected each time. The latest reading remains short at 91 and 92.3 for roof edges and rough cart tracks. The floor remains bare with ten measured fittings off the floor. Check the curing house next in this same farm, where the rack and the brine still need their own close views.
+CuringHouse reached 82 whole and 83.25 detail after two rounds. I added the rack light, brought the vats up to individual stave ends, built salt at the wet foot and increased loose placements from 25 to 27 with no blocked bundles. A scraping jaw seats beneath the measured top and leaves the surface clear. I inspected both racks inside and the shared one outside. The wet hides still pull towards a central point and the salt needs a continuous lower edge. The stool, pail, baskets and table are measured placements, not assets copied into this repository.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
 
-There are 728 models, 121 far models and 38 textures. The heaviest block contains 372,474 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,474 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 733 models, 121 far models and 38 textures. The heaviest block contains 372,433 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,433 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

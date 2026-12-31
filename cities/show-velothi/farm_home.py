@@ -1,7 +1,7 @@
 """Two skins beside the causeway. The Vandrels eat together before the morning round."""
 import math
 
-from place import M, Room
+from place import M, Room, TABLE
 import vs_hide as H
 import vs_home as V
 
@@ -110,13 +110,16 @@ def cure(s):
              ambient=(.38, .341, .286), haze=.013)
     _skin(r, "cure", 3.95, 3.9)
     r.lamp("vat-light", "cage", 0., .43, 4.85, drop=2.3, colour=(1., .59, .31))
+    r.lamp("rack-light","bracket",-3.81,.86,1.96,Q,colour=(1.,.54,.23))
     # Splay the feet into three bays, with the shorter middle frame between batches.
     for i, (a, w, h) in enumerate(((.91, 1.55, 2.46), (0., 1.25, 1.83), (-.87, 1.5, 2.35))):
-        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i, empty=(i==1)),
+        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i, empty=(i==1), wet=(i!=1)),
               -2.91*math.sin(a), 2.91*math.cos(a), a)
     r.put("BrineFull", lambda: M.vat(.78, .89, .93), -1.48, -1.92)
     r.put("BrineHalf", lambda: M.vat(.74, .98, .73), -1.53, -.04)
     for tag,rad,high,x,y,seed in (("Full",.78,.89,-1.48,-1.92,71),("Half",.74,.98,-1.53,-.04,56)):
+        r.put("VatRim"+tag,lambda rad=rad,high=high,seed=seed:V.stave_tops(rad,high,seed),x,y)
+        r.put("VatCrust"+tag,lambda rad=rad,high=high,seed=seed:V.crystals(rad,high,seed),x,y,big=True)
         r.put("VatBands"+tag,lambda rad=rad,high=high:V.hoops(rad,high),x,y)
         r.put("VatLifting"+tag,lambda rad=rad,high=high:V.vat_ropes(rad,high),x,y)
         r.put("VatLime"+tag,lambda rad=rad,high=high,seed=seed:V.spill(rad,high,seed),x,y)
@@ -124,11 +127,12 @@ def cure(s):
     r.goods("pickling", "stores", "a fresh bowl of coarse salt by the ladle", "salt|salt|bowl|ladle|glazed pot|bottle",
             on="salt", amount="full")
     r.stand("scrape", "dunmer short table", 2.04, -1.12, Q, "table", "an edge to soften the skins against")
+    r.put("ScrapingJaw",lambda:V.draw_edge(*TABLE["dunmer short table"]["size"]),2.04,-1.12,-Q)
     r.goods("knife", "tools", "a broad knife for scraping and a cured netch hide ready to cut",
-            "netch leather|Skyrim.esm:104B40|leather strips|salt|blade|resin", on="scrape", amount="some")
+            "netch leather|Skyrim.esm:104B40|leather strips|salt|blade|resin", on="scrape", amount="full")
     r.stand("cure", "small table", 1.27, .80, Q, "table", "the mother’s mixing table", user=MOTHER)
     r.goods("samples", "stores", "a dose of netch jelly and bottles for carrying it out to the fields",
-            "netch jelly|netch jelly|bottle|mortar|salt", on="cure", amount="some")
+            "netch jelly|netch jelly|bottle|mortar|salt", on="cure", amount="full")
     for key, piece, x, y, why in (
             ("brine", "dunmer urn", -.89, 1.72, "the day’s brine in a sealed jar"),
             ("bark", "wide jar", .62, 1.83, "bark liquor to darken the leather"),

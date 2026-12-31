@@ -336,3 +336,96 @@ def spill(r,h,seed):
         patch=np.stack([c+.01*edge,c+.71*edge+.002*Z,c+edge-.004*Z])
         m.grid(ASH,patch,patch[...,:2]*1.9,(.52,.53,.43),False,flip=True)
     return m
+
+
+def crystals(r,h,seed):
+    """A granular tide around the vat. Windrows form against the stave ends."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(14):
+        a=(j+.5)*math.tau/14
+        n=np.array([math.cos(a),math.sin(a),0])
+        along=np.cross(Z,n)
+        x=r*math.cos(math.pi/14)
+        u,t=np.meshgrid(np.linspace(-1,1,15),np.linspace(0,1,8))
+        width=rng.uniform(.089,.161)
+        rise=rng.uniform(.039,.139)
+        radius=rng.uniform(.103,.247)
+        spread=(1-u*u)**.58
+        z=rise*(1-t)**1.65*spread+rng.uniform(-.008,.016,t.shape)-.013*t**6
+        p=(x-.013+t*radius*spread)[...,None]*n+u[...,None]*width*along+z[...,None]*Z
+        tone=rng.uniform(.62,1.24,t.shape)[...,None]*[.94,.89,.78]
+        m.grid(ASH,p,p[...,:2]*1.5,tone,flip=True)
+        for k in range(2):
+            # The salt also gathers in two thin lines round the metalwork.
+            level=(.16,.72*h)[k]
+            v=np.linspace(-.167,.167,18)
+            crust=n*(x*(1+.1*level/h)+.026)+v[:,None]*along+Z*level
+            crust+=rng.uniform(-.006,.006,crust.shape)
+            # A drip travels down one stave, branching as it dries.
+            for start in (3,7,13):
+                base=crust[start]
+                t=np.linspace(0.,1.,11)[:,None]
+                path=base-t*Z*rng.uniform(.075,.163)+along*.013*np.sin(8*t)
+                path-=.023*n*t
+                tube(m,ASH,path,.012-.009*t[:,0],4,(1.17,1.08,.97))
+            tube(m,ASH,crust,rng.uniform(.004,.014,len(v)),4,(.71,.68,.51))
+        a=rng.uniform(-width,width,(61,1))
+        b=rng.exponential(.074,(61,1))
+        p=n*(x+.023+b)+a*along
+        theta=np.arange(5)*math.tau/5+rng.uniform(0.,1.,a.shape)
+        s=rng.uniform(.005,.021,a.shape)
+        base=p[:,None]+s[...,None]*np.stack([np.cos(theta),np.sin(theta),theta*0-.17],2)
+        tip=np.broadcast_to((p+Z*s)[:,None],base.shape)
+        tri=np.stack([base,np.roll(base,-1,1),tip],2)
+        m.tris(ASH,tri,tri[...,:2]*1.8,np.broadcast_to(rng.uniform(.57,1.38,(len(p),1,1,1)),tri.shape))
+    return m
+
+
+def stave_tops(r,h,seed):
+    """Individual lip pieces with a swollen outside corner and a dark soaked inner rim."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(14):
+        a=j*math.tau/14
+        n=np.array([math.cos(a),math.sin(a),0])
+        b=a+math.tau/14
+        d=np.array([math.cos(b),math.sin(b),0])
+        p=r*1.064*n+h*Z
+        q=r*1.064*d+h*Z
+        for k in range(3):
+            t=k/3
+            off=rng.uniform(.021,.051)
+            craft.member(m,p+(t+.005)*(q-p)+off*Z,p+(t+.329)*(q-p)+off*Z,
+                         .081,.069,WOOD,"board2",arris=.012,seed=j+k,col=rng.uniform(.67,1.16))
+            c=p+t*(q-p)
+            tube(m,DARK.mat,[c-.01*Z,c+.021*Z,c+.032*Z+.022*unit(d+n)],.006,4,.38)
+    return m
+
+
+def draw_edge(length,depth,height):
+    """Removable workshop fitting bolted below the lip. The top stays clear for goods."""
+    m=Mesh()
+    y=-depth*.5
+    w=length*.435
+    z=height-.072
+    craft.member(m,(-w,y,z),(w,y,z),.083,.112,DARK,"beam1",arris=.015)
+    for side in (-1,1):
+        for x in (side*w*.46,side*w*.94):
+            craft.member(m,(x,y-.033,z+.037),(x,y-.033,z-.174),.081,.069,BRZ,"strap",arris=.009)
+            craft.member(m,(x,y-.033,z-.147),(x,y+.126,z-.147),.066,.054,BRZ,"plate",arris=.007)
+            for dh in (-.108,.008):
+                craft.turned(m,(x,y-.05,z+dh),(0,-1,0),[(0,.028),(.034,.023),(.049,.012)],BRZ,"plate",8)
+        # The abrasion guard is stitched to the rail and buckled at both ends.
+        u,t=np.meshgrid(np.linspace(-1,1,26),np.linspace(0,1,13))
+        x=w*side*.64+.139*u
+        v=y-.064-.037*t*np.sin(11*u+4*t)+.112*t**4
+        h=z+.039-.226*t-.049*t*np.cos(5*u+1)
+        p=np.stack([x,v,h],2)
+        uv=np.stack([.125+.078*u,DYES.v("hide",.06+.81*t)],2)
+        m.grid(CLOTH,p,uv,[1.17,.64,.46],back=True)
+        tube(m,ROPE.mat,p[-1],.008,4,.69)
+        for j in range(1,24,3):
+            a,b=p[1,j],p[2,j+1]
+            tube(m,ROPE.mat,[a,(a+b)*.5-[0,.015,0],b],.004,4,1.21)
+    return m

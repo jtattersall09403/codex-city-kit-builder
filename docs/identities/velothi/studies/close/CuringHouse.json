@@ -2,41 +2,43 @@
  "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
  "study_sha": "eac1c9efacefd8c5e4b17f9c8bb1c2cb45bcbc7f279379d2275b9adc993008b7",
  "renders": [
-  "CuringHouse-pass119-1.jpg",
-  "CuringHouse-pass119-2.jpg",
-  "CuringHouse-pass119-3.jpg",
-  "CuringHouse-pass119-4.jpg",
-  "CuringHouse-pass119-5.jpg",
-  "CuringHouse-pass119-6.jpg",
-  "CuringHouse-pass119-7.jpg"
+  "yard160netch-farm-1.jpg",
+  "yard160netch-farm-2.jpg",
+  "yard160netch-farm-3.jpg",
+  "yard160netch-farm-4.jpg",
+  "yard160netch-farm-5.jpg",
+  "yard160netch-farm-6.jpg",
+  "yard160netch-farm-7.jpg",
+  "yard160netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "3735195a5a531ed20d73a44a67f1b8e85fab49adbbc98a2e56ccb093da03de8e",
-  "8bf5643798dcef9e2fa34aad0f96aada46f6ec69a972fc5aacdaa62d2031463e",
-  "c3d3a90ffde8178910fbb77246ae3d2fd522eb570bb270ce2d2b873dbf6e1637",
-  "477cb9c0d1080cecd190c4bea687444dd2524a155802da1e4f5c1a48ae4ad81a",
-  "87a43b514d5650e2d34ec0fd26402891c0b27680a4359a23ca5938855728fbfb",
-  "1aa16ed140260b31f6fbfd0718da244d1a85c0eaf7f418965d06527cd5b39898",
-  "8d7556153858a42444755f86ead922afa7ba3b72ad926526c77f580383eec36e"
+  "d0589fbbe31dcfdd5c4a8278d0953049b64d16527afe320df424b040db70317f",
+  "f5b52c8895f3f848de5d9f84a96c9e7b0118488e5079150d3a13b0319bfeff34",
+  "ed5d92369e98bc98863777aa18276e3b5e106665a7f46c9c827f3fccd4125003",
+  "2c4607dca71e6e9d0d67b59c4f6f832bd4107ac003812f5f623ddbfe1b0bddaf",
+  "f026f2f7c285951ab70ee2dbe6303237d7eda86ad1c7c5bbef67233bd09328fd",
+  "63fdb2ca94896c7c52b600061f395f8a6ea107fac027fc13ed405ab4e1265bd5",
+  "8791405cb33875b6c5df999cbe9ac300a2a8dc09a66e937b773c7156186cd243",
+  "25aaa5ee867c0d46dae6cfee23d42c8395b4e81390f81f4a1fc08d48fe5ef6c7"
  ],
  "whole": {
-  "score": 73,
-  "says": "The study is richer in the thickness and wear of the workbench and vats, the tension and grain of the stretched skins, and the accumulation of scraps and salt around the work areas. Closed walls, liquid and loose item stand-ins excluded."
+  "score": 82,
+  "says": "The room has well defined working areas, deep vats and finely bound roof ribs. Repeated angular hide folds, a thin work surface and sparse local wear on the fittings leave the study richer."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Dark grain follows the sweep of a broad side rib. A bronze bracket and caged lamp stand out from its face beside stitched hide.",
    "ours": [
-    0,
-    0,
-    2.4,
-    5.4
+    1,
+    2,
+    3,
+    6
    ],
    "render": 1,
-   "there": "A curved bound rib crosses two hoops against stitched panels.",
-   "says": "Study has more convincing timber grain following the curve and finer metalwork projecting from the rib.",
-   "score": 81
+   "there": "A pierced lantern hangs off a long thin crooked iron arm by a rope-bound rib.",
+   "says": "The study has a much more substantial and weathered mounting plate and a shaped hook.",
+   "score": 87
   },
   {
    "square": "A2",
@@ -48,27 +50,27 @@
     3.4
    ],
    "render": 1,
-   "there": "Cross bindings wrap the ribs at two levels. Seams mark pale panels.",
-   "says": "Study stitches lift individually above worn panels. Here the panel seams merge into flat dark lines.",
-   "score": 85
+   "there": "Several cord-bound ribs cross a ring edged in regular loops.",
+   "says": "Fine binding relief but the study varies seam tension and the skin grain between panels more.",
+   "score": 91
   },
   {
    "square": "A3",
    "shows": "Roof bays show mottled hide, raised lacing and a bound ring above the red lamp.",
    "ours": [
-    4.6,
+    1,
     0,
-    7.6,
-    3.5
+    8,
+    9
    ],
-   "render": 1,
-   "there": "A chain and pierced red lantern hang against the bound roof grid.",
-   "says": "Study has more irregular hide grain and seam relief between ribs.",
-   "score": 89
+   "render": 7,
+   "there": "A pierced cage and chain hang from the crossing between strapped hoops.",
+   "says": "The layered lamp frame and binding relief match the detail of the study.",
+   "score": 96
   },
   {
    "square": "A4",
-   "shows": "The right rib carries a patinated mounting plate and hooked lantern over leather panels with looping seams.",
+   "shows": "A bent side rib frames a finely sewn hide panel with a thick rim at its opening. Closed hide specified for ours.",
    "ours": [
     7.7,
     0,
@@ -76,9 +78,9 @@
     5.5
    ],
    "render": 1,
-   "there": "A spiral binding runs up the right rib, crossing tied rails.",
-   "says": "Study has deeper bracket work and more distinct hide edges. Grain here cuts across the rib.",
-   "score": 80
+   "there": "A lashed upright intersects two ranks of stitches on a mottled skin.",
+   "says": "The study gives more depth to pulled edges and individual punctures. The branching lines here read as cracks.",
+   "score": 88
   },
   {
    "square": "B1",
@@ -87,12 +89,12 @@
     1.8,
     0,
     9,
-    5
+    4
    ],
-   "render": 4,
-   "there": "Broad straight cuts divide a continuous level vat rim.",
-   "says": "Study staves end individually with softened corners, uneven heights and darkened inside edges.",
-   "score": 72
+   "render": 2,
+   "there": "Separate lengths of rounded wood cap the inner vat boards.",
+   "says": "Distinct rim segments but less broken wear and more uniform inner wood grain than the study.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -103,24 +105,24 @@
     7.6,
     10
    ],
-   "render": 5,
-   "there": "Sharp triangular notches surround a rippled skin held by sparse eyelets.",
-   "says": "Study shows much finer mottling and curved tension between dense ties. Here the cuts are straight even at the anchors.",
-   "score": 65
+   "render": 4,
+   "there": "Large sharp lobes of russet hide radiate from the centre to a few ring ties.",
+   "says": "The study has much finer local puckering at numerous small ties, worn edges and varied skin markings.",
+   "score": 72
   },
   {
    "square": "B3",
    "shows": "Skins with thin speckled edges stretch on tied poles above rope-netted storage jars.",
    "ours": [
+    2,
     0,
-    1,
-    6.6,
-    10
+    8,
+    9
    ],
-   "render": 7,
-   "there": "A few ties hold one hide beside slack loops on the central rack.",
-   "says": "Study rack has more developed side and bottom lashings, edge curl and tension folds.",
-   "score": 67
+   "render": 8,
+   "there": "A laced hide has a star of flat triangular folds on a timber frame.",
+   "says": "Good anchoring rings. The single central pinch and sawtooth cuts lack the varied fine tension folds and surface grain of the study.",
+   "score": 74
   },
   {
    "square": "B4",
@@ -128,70 +130,70 @@
    "ours": [
     1,
     3,
-    8.7,
+    9,
     9
    ],
-   "render": 6,
-   "there": "Thin squared planks with blue wear along the edge hold single flat skins.",
-   "says": "Study bench has greater edge thickness and rounded wear, with material stacked and draped across the edge.",
-   "score": 62
+   "render": 5,
+   "there": "The plank worktop has a thin worn front board over a metal strapped rail.",
+   "says": "The study bench has heavier rounded edges, deep local scoring and deposits at the working edge. Loose goods excluded.",
+   "score": 77
   },
   {
    "square": "C1",
    "shows": "A knotted rope crosses distinct stave ends, riveted corroded bands and salt deposits.",
    "ours": [
-    6.7,
-    2,
-    9.9,
-    7.5
+    4,
+    6,
+    9,
+    10
    ],
-   "render": 3,
-   "there": "A chevron rope hangs between metal rings on broad banded staves.",
-   "says": "Study has twisted strands, knots, finer corrosion and crust caught on band edges.",
-   "score": 71
+   "render": 2,
+   "there": "A ring and rope hang from a studded band under segmented vat caps.",
+   "says": "The study has distinct rope strands in relief, pitted metal and more variation in wear between boards.",
+   "score": 84
   },
   {
    "square": "C2",
-   "shows": "The floor along the vats has irregular pools, granular mud and salt spilled along the edges.",
+   "shows": "Salt blooms irregularly up the staves and over the band, with crumbs accumulating at the foot.",
    "ours": [
-    6.8,
+    0,
+    2,
     6,
-    10,
     10
    ],
    "render": 3,
-   "there": "Angular patches sit flat where the vat meets pitted paving.",
-   "says": "Study salt accumulates in uneven granular piles and trails up individual staves.",
-   "score": 66
+   "there": "Angular deposits connect to the lower band by narrow white trails.",
+   "says": "Deposits resemble heaps with stalks. The study shows fine grains clustering along the band and spreading into the stave joints.",
+   "score": 73
   },
   {
    "square": "C3",
-   "shows": "The work floor shows rough patches, small pits and splashes under the bench.",
+   "shows": "A splayed bench leg lashed below a brace, beside a small crusted pail with a raised band.",
    "ours": [
-    5.4,
-    7,
-    7.8,
-    10
+    0,
+    3,
+    3,
+    9
    ],
-   "render": 1,
-   "there": "Pitted flags with dark joints continue beneath bench feet.",
-   "says": "Study has more varied abrasion and localized spatter at floor contacts.",
-   "score": 84
+   "render": 6,
+   "there": "A narrow vertical bench leg meets a rail behind riveted brackets.",
+   "says": "The study shows more depth in the bracing and binding and more wear at the foot.",
+   "score": 79
   },
   {
    "square": "C4",
    "shows": "Wicker basket piled with curling leather strips draped over its lip under the table.",
    "ours": [
-    2.6,
-    6,
-    3.9,
+    7.7,
+    6.2,
+    10,
     8.2
    ],
-   "render": 2,
-   "there": "A tightly patterned basket sits behind a bare bench leg.",
-   "says": "Study weave has deeper ridges, with curled strips spilling across the rim and bindings around the leg.",
-   "score": 57
+   "render": 6,
+   "there": "A basket has a curved woven lid and a twisted rim.",
+   "says": "The study has stronger individual strand relief and irregular compression at the lip. Loose contents excluded.",
+   "score": 86
   }
  ],
- "whole_sha": "3acd5af9ca74ff72f2c312e6378e3cb013346bbb3d212883b19a5f176d5a0a06"
+ "whole_sha": "5e800e1820caf71685c18607891c769960737bdbb878693f06e361ce21708d49"
 }

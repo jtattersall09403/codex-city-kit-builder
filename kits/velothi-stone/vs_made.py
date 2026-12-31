@@ -690,7 +690,8 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
             return np.stack([c+dx*q, -.5*(1-t), .35+(h-.35)*t], -1)
         centre = np.array([c,-.25,.35+(h-.35)*.5])
         normal = unit(np.array([0.,.35-h,.5]))
-        ring = np.array([on_rail(q) for q in (r, r*.78, r*.45)])
+        scales=(1.,.89,.78,.65,.51,.36,.21,.086) if wet else (1.,.78,.45)
+        ring = np.array([on_rail(q*r) for q in scales])
         uv = ring[...,::2]*.75
         fold = .033*np.cos(count*(a-phase))+.025*np.sin(3*a)
         if wet:
@@ -699,15 +700,19 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False):
             fold+=.041*np.cos(count*(a-phase)+.28)+.067*np.sin((3+i)*a+phase)
             ring[1,:,1]+=.063*np.cos(a*5.11+phase)
             ring[2,:,1]+=.046*np.sin(a*3.47+phase)
-            ring[1,:,2]-=.071*np.cos(a)**2
-            ring[2,:,2]-=.11
-            centre[2]-=.11
-        ring += np.stack([fold, fold*.7+.025, fold*.22+.04])[...,None]*normal
+            u=np.asarray(scales)[:,None]
+            ring[...,2]-=.153*(1-u*u)*(.96+.29*u*np.cos(2*a))
+            centre[2]-=.153
+            pleat=np.sin(5*a+phase+3*u)+.29*np.cos(13*a-3*u)
+            curve=(.04*(1-u)+fold*u**3+.103*pleat*u*(1-u))
+            ring+=curve[...,None]*normal
+        else:
+            ring += np.stack([fold, fold*.7+.025, fold*.22+.04])[...,None]*normal
         front, back = (ring+s*.018*normal for s in (1,-1))
         tint = np.array([1.,rng.uniform(.43,.72),rng.uniform(.14,.34)])
         idx = np.arange(n+1)%n
         for face, s, colour in ((front,1,tint),(back,-1,tint*.8)):
-            m.grid(ASH,face[:,idx],uv[:,idx],colour*np.array([.54,.92,1.])[:,None,None]*np.ones_like(face[:,idx]),back=s<0)
+            m.grid(ASH,face[:,idx],uv[:,idx],colour*np.interp(scales,[.45,.78,1],[1.,.92,.54])[:,None,None]*np.ones_like(face[:,idx]),back=s<0)
             p = face[-1,idx[::s]]
             mid = np.broadcast_to(centre+(.04+s*.018)*normal,p[:-1].shape)
             tri = np.stack([mid,p[:-1],p[1:]],1)

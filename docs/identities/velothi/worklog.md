@@ -505,3 +505,9 @@ The locked StoneBarn rose from 67 and 61.17 to 92 and 92.4. I kept its ten measu
 Three barn passes. I staggered the joints and fractured flag corners. The earlier threshold broke the wheel tracks so I dropped it to a worn lip and carried the two marks into the doorway. I seated both braces under the tie on paired oak cheeks and gave the ceiling slabs a broken bevel. Eight views inspected each time. The latest reading remains short at 91 and 92.3 for roof edges and rough cart tracks. The floor remains bare with ten measured fittings off the floor. Check the curing house next in this same farm, where the rack and the brine still need their own close views.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 17:16 UTC
+
+CuringHouse reached 82 whole and 83.25 detail after two rounds. I added the rack light, brought the vats up to individual stave ends, built salt at the wet foot and increased loose placements from 25 to 27 with no blocked bundles. A scraping jaw seats beneath the measured top and leaves the surface clear. I inspected both racks inside and the shared one outside. The wet hides still pull towards a central point and the salt needs a continuous lower edge. The stool, pail, baskets and table are measured placements, not assets copied into this repository.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.

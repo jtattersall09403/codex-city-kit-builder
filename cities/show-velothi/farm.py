@@ -128,7 +128,7 @@ def fields(pad):
 
 def bank():
     s.put("SortingHurdle",C.hurdle,-.78,-21.88,0.,z)
-    s.put("DryHide",lambda:M.hide_rack(2.42,2.19,2,28,wet=True),.97,-17.74,P/2+.08,z)
+    s.put("DryHide",lambda:M.hide_rack(2.42,2.19,2,28,wet=True),.97,-17.74,P/2+.08,z,big=True)
     for i,(x,y,r,h) in enumerate(((-.78,-16.86,.71,.94),(-2.43,-16.76,.59,.78))):
         s.put(f"VatHandles{i}",lambda r=r,h=h:fittings.vat_ropes(r,h),x,y,0,z)
         s.put(f"CooperBand{i}",lambda r=r,h=h:C.hoop(r,h),x,y,0,z)

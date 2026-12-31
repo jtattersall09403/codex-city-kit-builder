@@ -298,6 +298,24 @@
    ],
    "reach": 3.7,
    "strength": 1.0
+  },
+  {
+   "id": "rack-light",
+   "kind": "lantern",
+   "at": [
+    -3.05,
+    0.86,
+    1.36
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.54,
+    0.23
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   }
  ],
  "lights": [
@@ -1157,6 +1175,20 @@
    "section": "velothi/CuringHouse"
   },
   {
+   "id": "velothi/284ddbce1c3a0d8a",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.81,
+    0.86,
+    1.96
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
    "id": "velothi/f1326420d3516193",
    "mesh": "ARGVsBrineFrame0",
    "type": "STAT",
@@ -1227,6 +1259,34 @@
    "section": "velothi/CuringHouse"
   },
   {
+   "id": "velothi/b279c886ef078818",
+   "mesh": "ARGVsVatRimFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/24300756e3bb70a2",
+   "mesh": "ARGVsVatCrustFull",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.48,
+    -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
    "id": "velothi/9102ce9ac6f396cc",
    "mesh": "ARGVsVatBandsFull",
    "type": "STAT",
@@ -1262,6 +1322,34 @@
    "position": [
     -1.48,
     -1.92,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/1515cb112f3241db",
+   "mesh": "ARGVsVatRimHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/855a3e1535bd10b0",
+   "mesh": "ARGVsVatCrustHalf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.53,
+    -0.04,
     0.0
    ],
    "yaw": 0.0,
@@ -1307,6 +1395,20 @@
     0.0
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/CuringHouse"
+  },
+  {
+   "id": "velothi/482c84a774638916",
+   "mesh": "ARGVsScrapingJaw",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.04,
+    -1.12,
+    0.0
+   ],
+   "yaw": -1.5708,
    "scale": 1.0,
    "section": "velothi/CuringHouse"
   }
