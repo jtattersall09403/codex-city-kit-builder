@@ -575,3 +575,9 @@ Twenty-four pack files, six scenes, six rooms and 60 cameras verified. Both dire
 ### 19:55 UTC · scroll and ground trials
 
 Tried a 22-sided barrel with a two-turn, raised paper edge all the way around. Most of the extra surfaces were hidden. A 20-sided barrel with the page edge mapped across its annulus retains the deep bore at much lower cost. The movable cases use 12 sides. The standing books have broken corners and raised sections of paper. Four different stamps replace the repeated eye. The board ends split at different distances and have rough exposed cross sections. Integrated the new mud and routed the root over the surviving rib. The texture, 79 stock tests and both routes passed. Keep e1801a2d0 as the public source pin during this comparison.
+
+### 20:05 UTC · eighth island and seventh stacks readings
+
+Inspected both sets of paired sheets. The path rose to 88, the whole island fell to 87 and the square mean to 86.25. Worn ends, contact with the damp soil, abrupt ridges in the stone and the burial of the smaller spalls are the next work. Tested a graded wet face and an interrupted lip on the torn arch in a separate copy. The plan and contact surfaces stay the same. Longer strands divide above each band.
+
+The stacks rose to 87 and 84.67, including all twelve squares. No clear placement fault now. The web of the fan, the stair and the tablet shelf hold up well. The shelf growth bunches to a point at the edge. Use a hanging plant with a real stalk. Give the stamped foil and page leaves more resolution and replace the tube-like rolled edge with torn, separated layers.
