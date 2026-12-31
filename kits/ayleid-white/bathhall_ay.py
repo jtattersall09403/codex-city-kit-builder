@@ -67,6 +67,17 @@ def scallops(seed=0, span=3., water=-.35):
         z = h+g.uniform(-d*.52, d*.42, len(a))
         G = np.stack([np.stack((a, a*0+y, z+v), 1) for y, v in ((.055, d*.25), (.116, d*.15), (.143, -d*.38), (.08, -d))])
         m.grid(SILT, G, np.stack((G[..., 0]/2, G[..., 2]*1.8), -1), .69, True)
+    # Freshly exposed shell beds follow the return into the arch.
+    for j in range(28):
+        a=np.linspace(0.,math.tau,6+j%3)
+        x=g.uniform(-span/2+.045,span/2-.045)
+        z=water+g.uniform(.014,.156)
+        orbit=np.stack([np.cos(a),a*0,.81*np.sin(a)],1)
+        w=g.uniform(.016,.054)
+        shell=orbit*w*np.array([1.,.89,.42,.31])[:,None,None]+np.array([x,.117,z])
+        shell[...,1]+=np.array([-.041,.036,.057,.028])[:,None]
+        uv=np.stack(np.meshgrid(a*.014,[.01,.025,.035,.042]),2)
+        m.grid(WHITE,shell,uv,np.broadcast_to(np.array([.34,.66,.88,.24])[:,None],shell.shape[:2]),back=True)
     for _ in range(17):
         bays.block(m, (g.uniform(-span/2, span/2), .132, water+g.uniform(.03, .11)), g, g.uniform(.03, .086), SILT, .9)
     return m
@@ -150,9 +161,8 @@ def oil_jar(scale=1.):
     patina*=1.-.53*belly*(1.-lobe)
     rust=np.clip(.19+.35*np.sin(9*a+Z*18)+.23*wear+.51*np.exp(-8*Z),0,1)
     tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]*(1-rust[...,None]*[.34,.64,.83])
-    run=np.r_[0,np.cumsum(np.hypot(np.diff(z),np.diff(r)))]
-    from stock import QUARTZ
-    m.grid(QUARTZ,p*scale,np.stack(np.meshgrid(a/math.tau,run*.83),2),tone*[1.65,1.01,.74])
+    from stock import CHASED
+    m.grid(CHASED,p*scale,np.stack(np.meshgrid(5*a/math.tau,np.clip(z/.8,.003,.997)),2),tone*[2.35,1.64,1.26])
     # A finely twisted bronze wire is crimped around the lip and foot.
     for rad,h,d in ((.247,.733,.009),(.242,.079,.009)):
         loop=np.stack([rad*np.cos(a),rad*np.sin(a),h+.007*np.sin(20*a)],1)
@@ -279,13 +289,25 @@ def hook(eye=True, seed=1, projection=.34):
             p=np.stack([x,y,.018-length*u],1)
             p[0]=(+.32+.012*math.sin(j),.076+.021*math.cos(j),.009)
             bloom.bead(m,p,g.uniform(.005,.012),BARK,(0,1,0),g.uniform(.56,.93),1.-.94*u**4,n=5)
+        # Scrolled finial over the loops and a silver binding on the shank.
+        t=np.linspace(0,1,16)
+        q=np.stack([.32+.037*np.sin(t*5.4),.13-.029*t,.054+.042*(1.-np.cos(5.4*t))],1)
+        bloom.bead(m,q,.018,BRONZE.mat,tone=.76,taper=1.-.79*t,n=7)
+        for k in (3,7,11,14):
+            a=np.linspace(0.,math.tau,12)
+            p=rail[k]+.018*np.stack([0*a,np.sin(a),np.cos(a)],1)
+            craft.bent(m,p,.005,.005,SILVER,"bar",up=(1,0,0),arris=.001)
         craft.bent(m,[(0.,pr+EYE_RADIUS*math.cos(a),-EYE_DROP+EYE_RADIUS*math.sin(a))
                       for a in np.linspace(0,math.tau,25)],.006,.006,SILVER,"bar",up=(1,0,0),arris=.002)
+        # Tarnish settles at the wall and under the hand-worn upper edge.
+        for p,_,c,n in m.parts[BRONZE.mat]:
+            oxide=np.clip(.65-.32*n[...,2]-.33*np.sin(92*p[...,0]+53*p[...,2])
+                          -.18*np.sin(164*p[...,1])+1.6*(.04-p[...,1]),0.,1.)
+            c*=1.-oxide[...,None]*[.62,.43,.55]
         return m
     craft.bent(m, [(0, -.03, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     craft.bent(m, [(.084*math.cos(a), .02, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
-    if not eye:
-        m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
+    m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
     for rows in m.parts.values():
         for p,_,_,normals in rows:
             p[...,1]*=projection/.34
@@ -346,13 +368,14 @@ def water_base(seed=0, radius=.28, level=4.15):
         if i%2:
             roots._canopy(bays.m_cover(m),g,at,.23)
     # Pitted rings of limpet shells harden around the splash line.
-    for j in range(32):
+    for j in range(30):
         theta=g.uniform(0,math.tau)
         d=roots.direction(theta)
         v=roots.direction(theta+math.pi/2)
         z=g.uniform(.14,.242)
         c=d*radius*1.557+[0,0,level+z]
-        a=np.linspace(0,math.tau,7)
+        a=np.linspace(0,math.tau,6+j%4)
+        a[1:-1]+=g.uniform(-.14,.14,len(a)-2)
         edge=np.cos(a)[:,None]*v+np.sin(a)[:,None]*[0.,0.,1.]
         w=g.uniform(.02,.061)
         P=c+np.array([-.018,.022,.029,.017])[:,None,None]*d+w*np.array([1.,.78,.46,.31])[:,None,None]*edge
@@ -592,13 +615,43 @@ def warm_canopy(span=2.72, spring=2.15):
     return m
 
 
+def flood_grain(m):
+    """Give tall blank stone faces enough samples to carry interrupted mineral streaks."""
+    from stock import FLOOD
+    for mat in (WHITE,TRIM):
+        for j,(tri,uv,c,n) in enumerate(list(m.parts.get(mat,()))):
+            if not len(tri):
+                continue
+            tall=np.ptp(tri[...,2],axis=1)>.78
+            if not tall.any():
+                continue
+            m.parts[mat][j]=tuple(a[~tall] for a in (tri,uv,c,n))
+            data=[a[tall] for a in (tri,uv,c,n)]
+            # Bisect the long dimension first to preserve the chisel marks on a slender flute.
+            for _ in range(3):
+                order=np.linalg.norm(data[0]-np.roll(data[0],-1,axis=1),axis=2).argmax(1)
+                ix=(order[:,None]+np.arange(3))%3
+                for k,q in enumerate(data):
+                    a,b,c=q[np.arange(len(q))[:,None],ix].transpose(1,0,2)
+                    mid=(a+b)*.5
+                    data[k]=np.concatenate([np.stack([a,mid,c],1),np.stack([mid,b,c],1)])
+            if mat==WHITE:
+                p=data[0]
+                data[1]=np.stack([p[...,0]+p[...,1],p[...,2]],2)/4
+            m.tris(FLOOD if mat==WHITE else mat,*data[:3],unit(data[3]))
+        if mat in m.parts:
+            m.parts[mat]=[row for row in m.parts[mat] if len(row[0])]
+            if not m.parts[mat]:
+                del m.parts[mat]
+
+
 def mineral_line(place, level):
     """Carry the same flood height over adjoining shafts, wall panels and returns.
     Leave the shared dry modules intact for the other halls.
     """
     from copy import deepcopy
     for j,(key,x,y,z,a) in enumerate(place.refs):
-        if z>level+.5 or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
+        if z>level+2. or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
             continue
         rise=level-z
         name=f"AyTarnish{round(100*rise)+100}_{key[2:]}"
@@ -613,8 +666,8 @@ def mineral_line(place, level):
                 t=h-rise-.24*bloom-.43*thread**3
                 wet=np.clip(1.-.61*t,0.,1.)*(.79+.21*thread)
                 salt=np.exp(-14*(t-.37)**2)
-                lichen=(.43+.53*thread)*(.48+.52*bloom)*np.clip(1.4-.29*t,0,1)
-                return ((1.-wet[:,None]*[.47,.39,.56])*(1.-lichen[:,None]*[.43,.29,.52])
+                lichen=(.18+.78*thread)*(.29+.71*bloom)*np.clip(1.42-.19*t,.21,1)
+                return ((1.-wet[:,None]*[.47,.39,.56])*(1.-lichen[:,None]*[.79,.56,.84])
                         +salt[:,None]*[.28,.23,.16])
             if key.startswith("AyPierUp"):
                 # Deep flutes against the smooth band of the upper drum.
@@ -627,6 +680,7 @@ def mineral_line(place, level):
                     t=np.linspace(0.,1.,6)
                     p=(.292+.019*np.sin(math.pi*t))[:,None]*d+(.078+1.253*t)[:,None]*[0,0,1]
                     bloom.bead(m,p,.029,FLOOD,d,.86,.64+.36*np.sin(math.pi*t),n=5)
+            flood_grain(m)
             m.shade(skin)
             place.PIECES[name]=m
         place.refs[j]=(name,x,y,z,a)

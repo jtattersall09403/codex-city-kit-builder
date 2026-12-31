@@ -206,6 +206,44 @@ def crystal(n=512, seed=9):
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.23+.77*t)[..., None]*crystal[...,None]**1.47*[.34,.64,.88]).clip(0, 1).astype("f4")
 
 
+def chased_silver(n=512):
+    """A pair of folded lilies per turn of the sheet, with a rubbed shoulder and tarnished foot."""
+    y,x=np.mgrid[:n,:n].astype('f4')/n
+    z=1-y
+    phase=x*4*np.pi
+    noise=lambda seed,lo,hi: field.noise(seed,lo,hi,1.,shape=(n,n))
+    hammer=noise(68,22,91)
+    pit=noise(70,82,225)
+    scale=noise(74,2,11)
+    # Engraver's cuts. Two incised channels run on either side of a rounded wire.
+    def tool(distance):
+        q=np.abs(distance)
+        return np.exp(-(q/.007)**2)-.69*np.exp(-((q-.012)/.0037)**2)
+    band=tool(z-.25-.038*np.cos(phase*2))
+    band+=tool(z-.699-.049*np.cos(phase*2))
+    for h in (.106,.18,.797,.87,.965):
+        band+=tool(z-h)
+    t=np.clip((z-.279)/.394,0,1)
+    u=((x*2)%1-.5)*.5
+    spread=.184*np.maximum(0.,np.sin(np.pi*t))**.68
+    lobe=np.zeros_like(x)
+    for w in (.98,.74,.26):
+        lobe+=tool(np.abs(u)-w*spread)
+    lobe*=np.maximum(0.,np.sin(np.pi*t))**.47
+    scroll=tool(z-.14-.019*np.sin(phase*6))+tool(z-.833-.019*np.sin(phase*6))
+    mask=np.maximum(0.,np.sin(np.pi*t))
+    bosses=np.hypot(u*1.4,z-.47)
+    relief=.0019*band+.0021*lobe+.0014*scroll+.0015*tool(bosses-.037)
+    relief+=.0043*np.exp(-((u/.14)**2))*mask
+    tarnish=np.clip(.32+.095*scale+.052*hammer+.018*pit-.24*band-.29*lobe+.47*np.exp(-8*z),0,1)
+    rubbed=np.clip(1.-tarnish,0,1)
+    C=field.mix(np.array((.042,.052,.043),'f4'),np.array((.68,.66,.56),'f4'),rubbed**1.6)
+    C+=np.maximum(0.,scroll)[...,None]*[.21,.104,.022]
+    C*=np.clip(.96+.026*pit+.042*hammer,.54,1.28)[...,None]
+    height=relief+.00013*hammer+.000041*pit-.0014*tarnish
+    return C.clip(.008,.98).astype('f4'),height.astype('f4'),(.06+.73*rubbed**2).astype('f4'),.81
+
+
 def quartz():
     """A spent stone keeps the reflective planes, with no luminous core."""
     colour,h,shine,unit,_,cloud=crystal(seed=29)
@@ -328,6 +366,7 @@ ALL = dict(
     AyWash=lambda: _alpha(stains.stains(colours={'run-red':(68,73,39),'run-blue':(61,73,36),
                                                   'moss':(86,91,40),'moss-2':(73,84,49),
                                                   'slick':(85,89,54),'dry':(125,114,87)})),
+    AyChased=lambda: plain(chased_silver()),
     AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),
     AyRain=lambda: plain(rainstone()),

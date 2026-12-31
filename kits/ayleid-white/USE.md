@@ -109,3 +109,9 @@ Set `court_ay.archivolt(radius, height)` at the same ceiling origin as the oculu
 The socket bed `court_ay.sill(seed, length=1.85, height=.135)` runs along X. Put the standing mount on it at the bed height. Where the mount has tipped, omit its bed and use the floor as the datum for the collar and chain. The same stone can lift a votive stand above wet paving.
 
 For dark streaks over the high course call `oculus(runoff=True)` with the same radius, side and throat as the opening itself. Fit the two models at the same origin. The streaks interpolate the coping facets. For branching silver use four `court_ay.sprig(i)` at the drain centre. They take the same unturned orientation and indices as the wet inlay quarters. The optional extra layer suits an important chamber such as a lord's court. Leave it off a small cistern.
+
+### Vanua Nen fittings
+
+`bathhall_ay.oil_jar(scale)` is 0.8 m high before scaling. The new `AyChased` sheet maps two lilies to each pair of lobes. Repeat it five times around a ten-lobed vessel, keeping V at the fraction of the height above the foot. Paint it with `python kits/ayleid-white/sheets_ay.py AyChased`. Keep the bronze wire on the same meridians as the flower edges.
+
+Use `hook(projection=EYE_PROJECTION)` for the ring on the north wall. Its local +Y faces into the room. The eye, backing flower, bent peg and hanging cords are fixed. Supply the loose ring separately at the measured eye position. `plunge_marker()` goes on the lintel above a dive, pointing down. Apply `mineral_line(place, level)` to the bath layout once after placing the walls. It shades copies so that reusing the original marble shafts elsewhere keeps them dry.

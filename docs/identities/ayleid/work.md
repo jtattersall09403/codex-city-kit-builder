@@ -427,3 +427,7 @@ The column hid the first trial of the secondary peg, so brought it to the other 
 ### 15:26 UTC · revised passage delivery
 
 The fifth reading of BathHalls reached 88 and 88.42. Inspected eighteen views and all six sheets. The blue markers stand out when looking straight down the submerged arch. They are still hard to find across the warm pool. Next work on the silver chasing, bronze fitting, stains and waterline deposits. Built 852 models plus 68 distant versions and 54 maps. The full joint walk, doors, furnishings and references passed.
+
+### 15:35 UTC · chased silver
+
+Verified 974 files from 47b477eb9 at b6769e212. The previous plate and crystal finishes gave no detail inside the ten lobes. Cut a paired lily pattern and oxidised scrolls on a small sheet for those vessels. Reduced pit contrast after viewing the first trial. Wound silver wire around the hook and curled the end over the cords. The first trial of wall stains made dark rectangles. Removed the overlays and split long faces along their longest edges for extra colour samples. Carried the stains to the upper band and grew varied shells along the waterline mouldings. The 65 stock tests, furnishings and routes passed. The third step offers a better view of the dive and wheel together.
