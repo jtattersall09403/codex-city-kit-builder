@@ -623,3 +623,7 @@ Compared the scroll profiles and kept 28 divisions on the built shelves for the 
 ### 20:58 UTC · latest independent readings
 
 Held the 18 outdoor and 17 indoor views against both studies. The library now scores 90 and 90.63, BookTunnels 92 and 92.18. The wet joint has recovered from 77 to 90. The upper rolls still read as thick bands. Try a lip with independently buckled turns. Outside, the narrow visible gap between the outer arch and the roof calls for a fitted stone haunch. The weathering should follow the location of the branch above each carved panel.
+
+### 21:03 UTC · both libraries in the shared build
+
+18,248 installed walk points, emitters, plantings and costs passed. All 1,011 models, 94 far versions and 62 maps match the references. The largest exterior view stayed at 408,239 triangles. Only the six visual rows remain on the handover report. The separate lamp warning is expected on refresh.

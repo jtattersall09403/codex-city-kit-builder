@@ -8,7 +8,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **20:36 UTC verification.** Source `828c2a566ef45c3720c7f2a02e69ccdc4eb3ac3a` and export `09aee2d462289a81ff50d6d2bfbcfcc9aa10ab16` matched all 1,150 hashes on download. This 273 MB build adds broken mineral bands, layered roots and a 2048 sheet for the bindings, paper edges and gold. Use the pinned export to review this complete set while newer drafts are being built. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
 
-The latest joint build produced 997 models, 91 distant versions and 62 texture maps from 30 sheets. The worst view used 408,239 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,830 built triangles and 5,042 for furnishings. All 887 exterior and 3,016 interior placements match the model set. All seven door pairs, 10,059 outdoor and 8,213 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1011 models, 94 distant versions and 62 texture maps from 30 sheets. The worst view used 408,239 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,828 built triangles and 5,042 for furnishings. All 892 exterior and 3,025 interior placements match the model set. All seven door pairs, 10,035 outdoor and 8,213 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 91 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -16,7 +16,7 @@ The clean build and full test suite passed on the previous review version. All 1
 
 **20:40 UTC draft.** The next working copy adds the carved arch key, wet path edges, tighter scrolls and variations in the bindings. Both readings below cover this draft. The previous verified export passed both library door directions and repacked 24 files, with only the known lamp complaint. Both local routes and the 24 groups of goods passed. Use the pinned download above while these changes are under review.
 
-**20:47 UTC draft.** The comparison rows below include new arch braces, shoulder roots, smaller bank fragments, winding edges and moss at the broken shelf. The latest local checks passed. The full build is under way. The readings were updated at 20:58 UTC.
+**20:47 UTC draft.** The comparison rows below include new arch braces, shoulder roots, smaller bank fragments, winding edges and moss at the broken shelf. The latest local checks passed. Joint build and walk checks passed at 21:03 UTC. Six visual rows remain open.
 
 ## Independent readings
 

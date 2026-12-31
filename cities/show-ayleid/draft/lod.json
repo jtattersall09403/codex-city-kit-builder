@@ -60,8 +60,8 @@
   "shapes": 1
  },
  "ARGAyBrokenShoulder": {
-  "full": 634,
-  "far": 84,
+  "full": 3676,
+  "far": 492,
   "shapes": 1
  },
  "ARGAyChased1": {
@@ -79,6 +79,16 @@
   "far": 32,
   "shapes": 1
  },
+ "ARGAyClayEast": {
+  "full": 4257,
+  "far": 570,
+  "shapes": 1
+ },
+ "ARGAyClayWest": {
+  "full": 4287,
+  "far": 575,
+  "shapes": 1
+ },
  "ARGAyCleftRootsEast0": {
   "full": 3096,
   "far": 383,
@@ -90,8 +100,8 @@
   "shapes": 1
  },
  "ARGAyCleftRootsEast2": {
-  "full": 3098,
-  "far": 302,
+  "full": 3099,
+  "far": 305,
   "shapes": 1
  },
  "ARGAyCleftRootsWest0": {
@@ -106,7 +116,7 @@
  },
  "ARGAyCleftRootsWest2": {
   "full": 3098,
-  "far": 252,
+  "far": 251,
   "shapes": 1
  },
  "ARGAyCreekWay": {
@@ -205,8 +215,8 @@
   "shapes": 1
  },
  "ARGAyGore11": {
-  "full": 1770,
-  "far": 235,
+  "full": 1769,
+  "far": 236,
   "shapes": 1
  },
  "ARGAyGore12": {
@@ -215,32 +225,32 @@
   "shapes": 1
  },
  "ARGAyGore13": {
-  "full": 3042,
-  "far": 382,
+  "full": 3044,
+  "far": 383,
   "shapes": 1
  },
  "ARGAyGore14": {
-  "full": 2859,
-  "far": 360,
+  "full": 2858,
+  "far": 359,
   "shapes": 1
  },
  "ARGAyGore15": {
-  "full": 3882,
+  "full": 3883,
   "far": 500,
   "shapes": 1
  },
  "ARGAyGore3": {
-  "full": 4186,
-  "far": 536,
+  "full": 4188,
+  "far": 535,
   "shapes": 1
  },
  "ARGAyGore4": {
-  "full": 3043,
-  "far": 385,
+  "full": 3042,
+  "far": 384,
   "shapes": 1
  },
  "ARGAyGore5": {
-  "full": 1769,
+  "full": 1768,
   "far": 236,
   "shapes": 1
  },
@@ -275,8 +285,8 @@
   "shapes": 1
  },
  "ARGAyLibraryVaultRib": {
-  "full": 3603,
-  "far": 483,
+  "full": 3605,
+  "far": 484,
   "shapes": 1
  },
  "ARGAyLitter0": {
@@ -415,8 +425,8 @@
   "shapes": 1
  },
  "ARGAySlideVerge": {
-  "full": 4586,
-  "far": 614,
+  "full": 3071,
+  "far": 411,
   "shapes": 1
  },
  "ARGAyStage": {
@@ -425,13 +435,18 @@
   "shapes": 1
  },
  "ARGAyTornArch0": {
-  "full": 4608,
-  "far": 618,
+  "full": 4609,
+  "far": 617,
   "shapes": 1
  },
  "ARGAyTornArch4": {
-  "full": 4718,
-  "far": 633,
+  "full": 4713,
+  "far": 631,
+  "shapes": 1
+ },
+ "ARGAyTornCourses": {
+  "full": 2301,
+  "far": 307,
   "shapes": 1
  },
  "ARGAyTusk0": {
