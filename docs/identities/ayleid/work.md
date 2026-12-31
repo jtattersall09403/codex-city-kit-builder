@@ -669,3 +669,7 @@ The new broken leaf edges sink beneath the damaged stone. Measured the normals a
 ### 22:13 UTC · paired readings
 
 Viewed all twelve pairs for each space. The exterior rose to 91 and 92.75, the interior to 93 and 92.27. Updated the review page with the gallery vault, fallen shelf and burial arch. The marks by both stair margins follow the bronze guides in archive_steps. Keep them. The sacks stand clear but the wall behind is thinly worked. Try more depth to that stone first, keeping the measured placements. The long clean chipped edge on the fallen rib needs a more individual break.
+
+### 22:15 UTC · joint export
+
+The 1,029 bases cover 894 outdoor and 3,041 indoor placements. Checked all seven door pairs and 18,247 walk points. The full handover command reports the two unfinished Gandranen studies and the four later studies only. Publish now so the Explorer can take the current set while the niche and broken stone are being worked on.
