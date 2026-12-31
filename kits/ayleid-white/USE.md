@@ -97,3 +97,9 @@ Set `court_ay.order()` in a 6 m court. Use `inlay(quarter=q)` for q from 0 throu
 The [Sculptor's Knife](items.json) lies on its zero with the grip over the origin, the point toward +Y. Allow 117 mm behind the grip and 473 mm ahead of it. Its bench goods entry and the room reference with the same item id place a single pickup. Bind the preview reference to the weapon when importing it. The game supplies its combat data from the base and the soul trap effect on kill.
 
 For rain coming through an opening paint `AyRain` and use `court_ay.polished(seed)` on the same 3 m centres as the choir flags. Use `court_ay.throat` at the drain in place of the central tile. It carries the grating and fallen leaves at the lip. The surface of the flags is zero throughout.
+
+### A wet court and a warded light well
+
+For the Aransel floor set the drain at the centre of the 3 m bay. Use `court_ay.throat()` there and `court_ay.polished(seed)` for the adjacent bays. Place all four `court_ay.inlay(quarter=i)` pieces at the drain origin, without turning them. The cuts follow the alternating joints of the surrounding flags. Turning a single quarter puts the silver over an open joint. The dry inlay can stand on its own in a smaller room.
+
+At the head of the five-tread flight use `well_ay.stair_pier()` for the two half piers under the landing. Its collar stays below the string. The six-tread indoor flight keeps its own profile. For the protective circle call `ward_ay.ward(height, carved, seed)` with seeds 0 through 4. The last is the plain post. Sink the lower timber into the sampled soil and face the carving towards the approach. See `cities/show-ayleid/sculptor.py` for bearings and the measured clear route.

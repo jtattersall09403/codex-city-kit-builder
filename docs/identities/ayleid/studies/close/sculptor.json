@@ -23,29 +23,29 @@
   "the-pillar-heads.jpg"
  ],
  "renders_sha": [
-  "6dfb5db01defb0c78f219567071a7da758eff51fe8ce69e38ea0d3770fd1e6e4",
-  "7d981b5fd87a20459c624a726245d5fbd742b788b12a0fc59eadf421c3a051ad",
-  "49f58dbbe9d612f5c9410f10132975a615f4a6ae6d26f4af334007a91323b7ca",
-  "37f749bd487545ed3d9e3c2685ffe02149791d3570135487ef36a44369b0ddf2",
-  "faed60d61d693d7fd8d8c7bc1c4df5f210994d4f295640d9029118624159062e",
-  "03f673218920ee3ddec08d5afa5d30416d48014b932fcff1ef4ade3174969c04",
-  "4db73dd781e1029ebd4543184ad52c433666a252e5ab160d2e6e9ea5c5bdd68b",
-  "0bcd125ebfd817eed1eb3133fc53a91092ee49e2c7c3e6ded3043064e90802eb",
-  "1d3c364aa93d4b7d2b3ddc7ceddb6d2f9e6cde2e6ea968c603f231f942ef3950",
-  "9030bb5ab31fc607ac6c78a92e9ecf808d18c4eba861ab65eca4d36f92674738",
-  "633b45fef34b3ad87e9716dbd14f7572b612887bbb0351949cb158b0d9d31a6a",
-  "cc53b66d0feda010740b6d23acf61842021f059d12456a9040f9ac1fc60f8946",
-  "2e4ef099b9e848c1b3c73f73e22cadaf9ebbd60b433768b6d66d162a78476a1c",
-  "a6c639bb273b84210049a45a9052ee15461e4c28b0111ed5648b96e1eb70feb6",
-  "3f1ec85b4e76cf5f0b59e881dec61550c735986c16cf8f3138d2c97b356e1126",
-  "d741d3203ee891c60d674c1e7f13d27885d329ad0b3ef7fb66025e4bdefbf657",
+  "600c3ce23007062e0cc876659c3177060f7a69a99acf4fa658a98aeb4a389164",
+  "39ba41735c7373818079f47aa0e63a2ac138a590f871903e44c7c573396cf0f0",
+  "a662782c3a0b0f032a6df46324be7f0e87fe9c30c25db0b6b4726f95ddee2701",
+  "832229f3c3202d7e7588a2f8a5f2328b4cf0e1ecb58e992f083280e86ba81150",
+  "d45c192033b30905430b5821a5966e5f72d8d7e13d48b4e1c34521f9cf2fa201",
+  "4fd0d3ba1cd6be58909e54425987fc16657eece17488f89ba9fabf8a8fe73b01",
+  "9ecc84d1bfadd2453417c6f3fec028b4b07f8fc2ef9b39c922cbe5c2d591b292",
+  "a577b4b9cc8cb34464d246794225acf055e45fa95404f24cdccef87cd408b206",
+  "702674eb7d70715cb48159f03bbff39067ed50457259e1818aea785b8836d211",
+  "ddfe9e1695f57bda1cb65d6710d1ffbbe80c4704e36ad425690e8fd97fbe5e19",
+  "e92821e168c053d7438e8dc80bad3c96421415e08fccb300db820e3e9023bfe4",
+  "0311536b545e0aea24ea9a24a15d0002dabfa3c16f4729cafa036dcc08c49b11",
+  "102932e3ed16cb9cfef810cc429ac6fc7da53ae245185b6d0fed5cacabc1ff47",
+  "ef51a2963a089aee45968d5cf266c5343ed7bf16c1b09f456abc66771e2e6986",
+  "775126d1eeb27c3026e45ce913c36be31d5a5d05ca4b007767747dda3269be2c",
+  "fbff0f7d4e55d7e4cb9bc7722a6fbaeb3c115b93ada826e6952e1d66496215fd",
   "8c5baa48606e1f0ddc09295115b1a3f8858d3dfbc5fb7fcd7f820a9f7af190cb",
   "5a67bfeb31d1247361abbe36c19ffa414567d49334eea186c885cd1a4c8d16ae",
-  "c4add9f1b29c0332ac0a6d15fa22512839e5bbf498afe1382e833b6cea8db2bb"
+  "463d50320198b32d24d8e5bbcd774d0108bdcc334f1bb324b8856739d0f3f586"
  ],
  "whole": {
   "score": 95,
-  "says": "The split crown, trailing joints, distinct pale stake eyes and carved well rim hold their detail from the approach. The lowest petals still blend together at the base."
+  "says": "The split ribs and leafy feet frame a detailed sunken court. Deep joints, trailing growth and individually bound stakes carry across the view. The broad stone faces show less fine erosion than the study."
  },
  "squares": [
   {
@@ -54,7 +54,7 @@
    "ours": null,
    "render": 1,
    "there": "Open sky",
-   "says": "Only sky and distant trees.",
+   "says": "Sky and distant trees only.",
    "score": null
   },
   {
@@ -67,9 +67,9 @@
     10
    ],
    "render": 12,
-   "there": "Forked stone tip with flaking ledges and trailing green tufts",
-   "says": "Deeply split ribs and layered broken faces balance the finer surface pits in the study.",
-   "score": 96
+   "there": "Forked tip with deep spalls through the ribs and moss on the outer break",
+   "says": "Ours has deep fracture relief. The study carries finer chips across the pale, relatively smooth outer rib.",
+   "score": 94
   },
   {
    "square": "A3",
@@ -81,9 +81,9 @@
     10
    ],
    "render": 12,
-   "there": "Right tip with jagged tiers, dark pits and plants along the crest",
-   "says": "Growth threads through multiple ledges and the grooves break at different heights, as rich as the study.",
-   "score": 97
+   "there": "Jagged crown with several moss clusters above pitted channels",
+   "says": "Ours has deeper breaks and layered growth. The study has finer surface grain.",
+   "score": 95
   },
   {
    "square": "A4",
@@ -91,7 +91,7 @@
    "ours": null,
    "render": 1,
    "there": "Open sky",
-   "says": "Only clouds and distant foliage.",
+   "says": "Only sky, with no built detail.",
    "score": null
   },
   {
@@ -104,9 +104,9 @@
     5.9
    ],
    "render": 4,
-   "there": "Raised segmented oval around a recessed pupil with deeply cut side scales",
-   "says": "Side cuts cast distinct shadows and the carved rim has more relief than the study.",
-   "score": 96
+   "there": "Raised pupil ring, segmented border and stepped side cuts above lashing",
+   "says": "The carved sides and grain add as much relief as the scale cuts in the study.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -118,9 +118,9 @@
     10
    ],
    "render": 11,
-   "there": "Stepped shoulder with a recessed joint and trailing moss",
-   "says": "The shoulder has deep returns, small gouges and finer hanging growth than the study.",
-   "score": 97
+   "there": "Recessed shoulder, dark pits and hanging moss from a bed joint",
+   "says": "Deeply cut returns and strands at the seam balance finer weathering in the study.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -132,8 +132,8 @@
     8
    ],
    "render": 2,
-   "there": "Fluted stone courses with three irregular green seams",
-   "says": "Ribs stay distinct across the joins and trailing growth varies in length. The study has finer pitting.",
+   "there": "Fluted shaft with three dark seams and trailing growth",
+   "says": "The modeled leaves and streaking give more depth at joints, with slightly less edge wear.",
    "score": 96
   },
   {
@@ -146,9 +146,9 @@
     10
    ],
    "render": 7,
-   "there": "Pale segmented leaf border and raised eye over dark grain",
-   "says": "The wood between the eye and rim has blurry vertical grain. The study carries fine carved cuts across this face.",
-   "score": 92
+   "there": "Irregular inset eye surrounded by stepped rings and carved side ridges",
+   "says": "The relief has several depths and distinct materials. The study has finer engraving across the face.",
+   "score": 95
   },
   {
    "square": "C1",
@@ -160,9 +160,9 @@
     10
    ],
    "render": 6,
-   "there": "Crossed braided wraps with split ends over a dark checked shaft",
-   "says": "Horizontal streaks blur the timber grain beneath the knot. The study keeps long fine splinters visible beside the rope.",
-   "score": 93
+   "there": "Crossed braids and separate loose fibers over checked timber",
+   "says": "Ours resolves individual frays and deep longitudinal grooves. The twist is more regular.",
+   "score": 98
   },
   {
    "square": "C2",
@@ -174,8 +174,8 @@
     10
    ],
    "render": 8,
-   "there": "Tall ribbed leaves with projecting rims and dark moss at the foot",
-   "says": "The raised edges converge into a single smooth stem at the front. The study keeps the overlapping lower leaves distinct.",
+   "there": "Raised petal rims and folded stone tips over a chipped base",
+   "says": "The folds have strong relief. Small isolated tufts leave the junctions cleaner than the study’s moss-filled creases.",
    "score": 94
   },
   {
@@ -188,9 +188,9 @@
     10
    ],
    "render": 9,
-   "there": "Recessed lower petal with a broken lip and isolated tufts on the plinth",
-   "says": "The lower petal runs into the plinth. Isolated moss spots leave the joint unclear where the study has a continuous worn ledge with green in its seam.",
-   "score": 91
+   "there": "Double rim below overlapping beveled petals with pitted surfaces",
+   "says": "Ours has deeper undercuts and a broken lip, balancing the richer staining in the study.",
+   "score": 95
   },
   {
    "square": "C4",
@@ -202,10 +202,10 @@
     10
    ],
    "render": 4,
-   "there": "Crossed wraps with two long loose ends, short fibers and a split shaft",
-   "says": "The deep split and distinct lengths of unraveling braid match the fine detail of the study.",
-   "score": 96
+   "there": "Split wood with a crossed binding and two unraveling tails",
+   "says": "The braid, loose fibers and recessed grain are particularly clear. The study has more irregular splits.",
+   "score": 97
   }
  ],
- "whole_sha": "d0d73d2dcc7a063bd84154f97288bd866b270cad3b2eb3eda085d08fb82665f2"
+ "whole_sha": "d70d4cc058731dd8bd9a28b431650680dc584e94e345e2f5839ca10e3a9184d5"
 }

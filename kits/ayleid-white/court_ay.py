@@ -344,6 +344,14 @@ def order():
          (.436,-.046),(.415,-.034),(.406,-.028),(.406,.027),(.44,.037),
          (.446,.052),(.438,.078),(.397,.09),(.354,.09)],n=48,
          col=[.33,.69,1.,.95,.46,.69,.84,.73,1.,.99,.68,.44])
+    # Capillary rise at the foot and narrower runnels from the petal collar.
+    for mat in (WHITE,TRIM):
+        for xyz,uv,c,_ in m.parts.get(mat,()):
+            angle=np.arctan2(xyz[...,1],xyz[...,0])
+            z=xyz[...,2]
+            runs=.5+.27*np.cos(11*angle+.24*z)+.23*np.cos(6*angle-.76*z)
+            stain=np.exp(-z*1.54)+.75*runs**2*np.exp(-abs(z-4.6)*.76)
+            c*=1.-np.clip(stain,0.,1.)[...,None]*[.58,.47,.69]
     return m
 
 def polished(seed):

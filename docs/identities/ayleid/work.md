@@ -293,3 +293,11 @@ Unwound three plies from the hanging knots, cut the boss away from the timber an
 ### 01:09 UTC · Petal edges and silver seats
 
 The new bead on both leaves and radial nicks around the eyes raised the approach to 95 and 94.80. The mean is still short. A separate reading on the court gave 92 and 92.33. The new grooves help. The broken roots above the cornice need branches. The joint build passed all 18,271 sampled positions and 51 stock tests. At the busiest group of squares the new Aransel ends take 413,795 building triangles and 5,042 furnishing triangles. Keep any further exterior work within that allowance.
+
+### 01:22 UTC · Aransel release checks
+
+The outer arch now reads 95 and 95.70. Raised the course below the petals, exposed the shadow line, turned the wood grain down each sawn face independently and kept the knots. The stair and bank findings stay in seen.json. The new interior plants fork before they trail. The bore has separate root and leaf shapes with different lengths, and the feet darken where water collects. The three progress views are fresh renders of the original models.
+
+The full build passed with 9,986 exterior and 8,290 interior walk points. All 51 stock tests passed. Loose items, materials, furnishings, 20 water rows, shared work, costs, emissions, plant rows, all door pairings and model references passed. Both methods of checking the last delivery agreed. Use the same manifest checkout and a fresh take for the final export.
+
+At 01:24 UTC the court reading fell to 88 and 86.58. The easiest loss to spot is the loose stone, which needs recognisable carving across a break. The dark strips and sudden colour changes remain at the lip. Leave the finding visible to the owner. The fresh pier references were absent in the sight lists after the model name changed. Recomputed the two affected lists with handover.saw at the original eyes and targets. Both include both piers. Preserved the first and second findings. No big piece or room lacks coverage now.

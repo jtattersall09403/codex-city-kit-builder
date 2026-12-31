@@ -292,17 +292,24 @@ def crown(seed):
     """A broken limb rooted in the stone lip, with epiphytes catching the light."""
     m=Mesh()
     g=bays.rng(f"rain-branch-{seed}")
-    for i in range(3):
-        t=np.linspace(0,1,18)
-        lean=g.uniform(.09,.94)
-        x=g.uniform(-.95,.95)+t*g.uniform(-.54,.54)
-        y=.12+.18*np.sin(t*4+i)+lean*t**3
-        z=-.32+t*g.uniform(1.66,3.6)
+    for i in range(2):
+        t=np.linspace(0.,1.,18)
+        lean=g.uniform(.23,1.37)
+        x=g.uniform(-.81,.81)+t*g.uniform(-1.11,1.16)+.16*np.sin(6*t+seed)
+        y=.04+.22*np.sin(t*4+i)+lean*t**2
+        z=-.19+t*g.uniform(1.55,2.85)+.16*np.sin(t*7.5)
         p=np.column_stack([x,y,z])
-        bays.root(m,p,g.uniform(.076,.117),.87,7)
-        for j in (2,6,12,16):
-            roots._canopy(bays.m_cover(m),g,p[j],g.uniform(.46,1.18))
-        roots._ivy(m,g,p[3],np.array([0.,1.,0.]),.461,g.uniform(1.,2.36))
+        bays.root(m,p,g.uniform(.055,.092),.84,7)
+        for j in (4,9,14,17):
+            u=np.linspace(0,1,8)
+            side=(-1)**(i+j)
+            tip=p[j]+np.column_stack([u*(side*g.uniform(.31,.84)),
+                                     .12*np.sin(math.pi*u)+u*g.uniform(-.38,.51),
+                                     u*g.uniform(.1,.86)+.06*np.sin(6*u)])
+            bays.root(m,tip,.024,.78,5)
+            roots._canopy(bays.m_cover(m),g,tip[-1],g.uniform(.56,1.06))
+            roots._canopy(bays.m_cover(m),g,p[j],g.uniform(.31,.65))
+        roots._ivy(m,g,p[3],np.array([0.,1.,0.]),.265,g.uniform(.68,1.53))
     return m
 
 
@@ -506,17 +513,28 @@ def scale_fragment(seed=0):
 
 def drip_edge(seed,span,drop):
     """A thin root mat joins the coping and trails in unequal tassels."""
-    m=bloom.hanging(seed,span,drop)
+    m=Mesh()
     g=bays.rng('well-lace-'+str(seed))
-    for i in range(7):
-        x=g.uniform(-span*.44,span*.44)
-        pos=np.array([x,.148,-.032])
-        v=np.array([0.,1.,0.])
-        reach=g.uniform(.19,1.61)
-        roots._ivy(m,g,pos,v,.15,reach)
-        t=np.linspace(0.,1.,11)
-        path=np.stack([x+.049*np.sin(6*t+i),.076+.193*np.sin(2.27*t),.014-t*reach],1)
-        bays.root(m,path,.008,.74,4)
+    v=np.array([0.,1.,0.])
+    for i in range(4+seed%3):
+        x=g.uniform(-span*.43,span*.43)
+        reach=drop*g.uniform(.46,1.29)
+        sway=g.uniform(-.31,.31)
+        t=np.linspace(0.,1.,18)
+        u=.037*np.cos(16*t+i)+.059*np.sin(t*8+seed)
+        path=np.stack([x+sway*t+u,.112+.18*np.sin(2.27*t)+.07*t*t,
+                       .052-t*reach],1)
+        path[0,1]=-.107
+        bays.root(m,path,g.uniform(.011,.021),.89,5)
+        for j in (2,6,11,15):
+            side=(-1)**(i+j)
+            f=np.linspace(0,1,6)
+            d=g.uniform(.083,.242)
+            twig=path[j]+np.stack([side*d*np.sin(f*1.9),.062*f,
+                                    d*(.19*np.sin(f*4)-f*f)],1)
+            bays.root(m,twig,.006,.95,4)
+            roots._ivy(m,g,twig[-1],v,g.uniform(.066,.161),g.uniform(.11,.45))
+        roots._canopy(bays.m_cover(m),g,path[2],g.uniform(.24,.57))
     return m
 
 
@@ -595,8 +613,8 @@ def calyx(tier, quarter, seed=4):
         u=np.r_[-u[:0:-1],u]
         depth=np.array([.036,.033,.014,.003,-.014,-.023,-.019,-.007,.018,.039,.044,.022,-.11])
         depth=np.r_[depth[:0:-1],depth]
-        z=.176+t*scale
-        mid=.878+.055*np.sin(math.pi*t)-.12*tier-.019*t-.062*t**13+.061*(1-tier)*t**4
+        z=.216+t*(scale-.04)
+        mid=.842+.095*np.sin(math.pi*t)-.12*tier-.019*t-.062*t**13+.061*(1-tier)*t**4
         edge=.012*g.normal(size=(len(t),len(u)))
         damage=np.clip((abs(u)-.78)*5,0.,1.)*(g.random(edge.shape)**7)
         # A recessed vein with a raised, chipped rim. Creep inward for a
@@ -664,8 +682,8 @@ def plinth_ring(seed=4):
     m=Mesh()
     g=bays.rng(f"low-bed-{seed}")
     a=np.linspace(0,math.tau,113)[None,:]
-    r,z=np.array([(.92,-.47),(.946,.06),(.964,.098),(.953,.123),(.891,.137),
-                  (.892,.15),(.947,.162),(.94,.191),(.893,.215),(.775,.223)]).T
+    r,z=np.array([(.92,-.47),(.98,.06),(1.034,.098),(1.028,.123),(.921,.137),
+                  (.923,.15),(1.016,.162),(1.019,.191),(.989,.215),(.69,.229)]).T
     erode=.044*g.random((len(r),a.size))**5
     erode[:,-1]=erode[:,0]
     R=r[:,None]-erode
@@ -673,5 +691,6 @@ def plinth_ring(seed=4):
     uv=np.stack(np.broadcast_arrays(a*.24,z[:,None]/4),2)
     tide=np.clip(1.24-5.6*z[:,None]+.17*np.cos(a*12)+.25*np.cos(a*23)+erode*7,.14,1.)
     tint=(1-tide[...,None]*[.81,.74,.91])*[1.,.91,.75]
+    tint*=np.array([.45,.72,1.19,1.27,.32,.39,.81,1.33,1.18,.54])[:,None,None]
     _pitted(m,WHITE,p,uv,tint,g,210,.021,True)
     return m

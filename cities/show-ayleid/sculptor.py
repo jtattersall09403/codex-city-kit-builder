@@ -204,7 +204,7 @@ def inside():
         if i not in (2,6,9):
             h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
                   6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
-        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,(1.38,.91,1.71,1.34)[k],(.84,1.28,.72,1.44)[k]),
+        h.put(f"AyHighLeaf{k}",lambda: well.drip_edge(k+4,(1.38,.91,1.71,1.34)[k],(.84,1.28,.72,1.44)[k]),
               6+3.89*math.cos(a),15+3.89*math.sin(a),7.63,a+math.pi/2)
     for i,(x,y) in enumerate([(x,y) for x in (.65,11.35) for y in (10.5,19.5)]):
         h.put(f"AyCourtTendril{i}",lambda: well.foothold(i),x,y,0,math.copysign(math.pi/2,x-6))

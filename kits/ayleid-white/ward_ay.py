@@ -325,9 +325,13 @@ def ward(h=2., carved=True, seed=0):
                 tones.append(c)
         p.append(points+[points[0]])
         light.append(tones+[tones[0]])
-    uv = np.stack(np.broadcast_arrays(rows[:,None]/W.metres,
-                        W.v("beam0",np.linspace(.01,.99,21))),-1)
-    m.grid(W.mat,p,uv,np.array(light)[...,None]*(.97,.88,.77),False)
+    # Each of the four sawn faces has its own straight grain. Do not
+    # interpolate the last corner back across the other three quarters.
+    for j in range(0,20,5):
+        band=np.stack(np.broadcast_arrays(rows[:,None]/W.metres+j*.13,
+                        W.v("beam0",[.05,.27,.4,.56,.81,.96])),-1)
+        m.grid(W.mat,np.asarray(p)[:,j:j+6],band,
+               np.array(light)[:,j:j+6,None]*(.97,.88,.77),False)
     rows = [(-.06,.094,.087),(.067,.108,.091),(.16,.139,.093),(.31,.158,.093),
             (.43,.137,.092),(.52,.093,.077),(.584,.037,.035),(.61,.008,.008)]
     path = np.array([neck+z*axis+(0.,z*z*.24,0.) for z,_,_ in rows])
