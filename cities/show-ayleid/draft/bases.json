@@ -3739,7 +3739,7 @@
    -1,
    -39,
    106,
-   128,
+   132,
    56
   ]
  },
@@ -3845,6 +3845,19 @@
    105,
    24,
    451
+  ]
+ },
+ "ARGAyStairPier": {
+  "edid": "ARGAyStairPier",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairPier.nif",
+  "obnd": [
+   -30,
+   0,
+   0,
+   30,
+   30,
+   315
   ]
  },
  "ARGAySteps1": {

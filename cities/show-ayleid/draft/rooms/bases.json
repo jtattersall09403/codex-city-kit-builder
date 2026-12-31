@@ -2487,11 +2487,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf0.nif",
   "obnd": [
-   -106,
-   -51,
-   -87,
-   117,
-   53,
+   -81,
+   -48,
+   -58,
+   81,
+   56,
    42
   ]
  },
@@ -2500,12 +2500,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf1.nif",
   "obnd": [
-   -121,
-   -51,
-   -108,
-   112,
-   53,
-   40
+   -70,
+   -49,
+   -79,
+   79,
+   49,
+   46
   ]
  },
  "ARGAyHighLeaf2": {
@@ -2513,12 +2513,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf2.nif",
   "obnd": [
-   -113,
+   -72,
    -49,
-   -124,
-   118,
-   55,
-   41
+   -91,
+   79,
+   50,
+   42
   ]
  },
  "ARGAyHighLeaf3": {
@@ -2526,12 +2526,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf3.nif",
   "obnd": [
-   -114,
-   -47,
-   -120,
-   119,
-   51,
-   43
+   -86,
+   -51,
+   -88,
+   84,
+   53,
+   44
   ]
  },
  "ARGAyHomeDeck0": {
@@ -3891,12 +3891,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf0.nif",
   "obnd": [
-   -92,
-   -51,
-   -137,
-   111,
+   -82,
+   -48,
+   -128,
+   79,
    51,
-   41
+   42
   ]
  },
  "ARGAyRainLeaf1": {
@@ -3904,12 +3904,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf1.nif",
   "obnd": [
-   -101,
-   -51,
-   -123,
-   106,
-   53,
-   40
+   -45,
+   -50,
+   -84,
+   42,
+   52,
+   38
   ]
  },
  "ARGAyRainLeaf2": {
@@ -3917,12 +3917,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf2.nif",
   "obnd": [
-   -95,
+   -66,
    -49,
-   -100,
-   112,
-   55,
-   41
+   -62,
+   52,
+   50,
+   39
   ]
  },
  "ARGAyRainLeaf3": {
@@ -3930,11 +3930,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf3.nif",
   "obnd": [
-   -98,
-   -47,
-   -183,
-   112,
-   51,
+   -64,
+   -46,
+   -140,
+   70,
+   45,
    42
   ]
  },
@@ -4363,7 +4363,7 @@
    -23,
    -7,
    56,
-   40,
+   46,
    62
   ]
  },
@@ -4376,7 +4376,7 @@
    -23,
    -7,
    53,
-   37,
+   46,
    54
   ]
  },
