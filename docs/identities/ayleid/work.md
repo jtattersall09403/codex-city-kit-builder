@@ -505,3 +505,7 @@ Verified all 1,046 files at 0e4d31924 and sent the lead the pin. Integrated the 
 ### 18:11 UTC · a second walk at the entrance
 
 Third outside reading 78 and 77.25 after the binding change. Read all six paired sheets. The combined build of 953 models and 81 far versions passed all seven pairs and 18,045 walk points. The cold reader found daylight over square boards, stone poking up at the door, bare sides of the gatehouse, square path edges, books cutting into each other and two sets of floor joints. The six replacement views now show the eased soil margin, side courses, a deeper cut and the planks planed to the arch. Shortened the shelves to end inside the uprights, left room beside each lean and used continuous stone on each floor flag. Reran all 69 tests. Awaiting the revised export and readings. The 17:55 verified set is still usable.
+
+### 18:14 UTC · the broken press
+
+The fourth exterior reading was 81 and 82.625. The third interior reading was 62 and 51.50. Inspected both sets of comparisons. Second cold walk passed the approach and found a remaining overlap between an inclined beam and the uppermost books. Set the split halves on the next course of stone, and centre each pile on either the shelf or the floor. Rechecked the close and the aisle. The wider cut for the door had pulled the bank into the foot of the path, so taper it back outside the opening. Stopped the obsolete build before export. The corrected 57 m and 110.7 m walks, 42 furnishings and 24 groups of goods all pass.

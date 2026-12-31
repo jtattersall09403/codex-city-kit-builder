@@ -41,7 +41,7 @@ def heap(x, y):
     side, out = L.passage(x,y)
     # The channel is a little wider than the doorway so that even the
     # corners of the adjacent facets stay below the entrance threshold.
-    cut = ease((abs(side)-1.57)/1.32)
+    cut = ease((abs(side)-1.39-.18*(1.-ease(out-1.)))/1.32)
     return level*fade*(1.-ease((out+1.66)/.94)*(1.-cut))
 
 

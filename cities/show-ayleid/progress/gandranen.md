@@ -16,7 +16,7 @@ Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brie
 
 Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
 
-![The first aisle of leather bindings and its broken press](gandranen-vault.jpg)
+![The first aisle of leather bindings and its broken press](gandranen-stacks.jpg)
 
 Take the left fork to the reading stand. The only item on it is *Spell Tome: Waterbreathing*. The preview uses a generic book shape for this single item.
 

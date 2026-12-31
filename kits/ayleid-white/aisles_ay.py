@@ -179,17 +179,18 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
             _stock(m,g,layer,.124-b,b-.124,z,depth,full)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))
     if broken:
-        # Split shelf stone gripped at one end, resting in the spill at the other.
+        # Split shelf stone gripped at one end, split across the centre above the spill.
         for s in (-1,1):
             x = s*(b-.07)
-            m.beam(TRIM,(x,.24,.63),(x*.31,.31,.32),.405,.068,uvrow=bays.band("mould"),ends=True)
-        for x in np.arange(.21-b,b-.18,.325):
-            start = g.uniform(.195,.28)
+            m.beam(TRIM,(x,.24,1.077),(x*.31,.246,.841),.405,.068,uvrow=bays.band("mould"),ends=True)
+        for x in np.arange(.303-b,b-.268,.343):
+            start = g.uniform(.207,.241)
             for j in range(2):
-                y = start+j*.325
+                y = start+j*.42
                 for k in range(g.integers(2,8-j*3)):
-                    volume(m,g,(x-.14,y,.077*k+(.19 if not j else 0)),.077,.222,.282,
-                           math.pi/2,g.uniform(-.6,.6),g.random()<.42)
+                    turn=g.uniform(-.19,.19)
+                    foot=(x-.141*math.cos(turn),y-.141*math.sin(turn),.077*k+(.19 if not j else 0))
+                    volume(m,g,foot,.077,.222,.282,math.pi/2,turn,g.random()<.42)
         m.solid((0,.52,.13),(width-.18,.49,.26))
     return m
 
