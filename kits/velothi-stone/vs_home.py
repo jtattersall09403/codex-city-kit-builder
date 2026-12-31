@@ -225,7 +225,7 @@ def rice_band():
     return m
 
 
-def hem(r,h,wall,level,n=14):
+def hem(r,h,wall,level,n=14,*,gather=None):
     """Rolled overlap pulled to the hoops. Local +y, centred on the panel."""
     m=Mesh()
     angle=math.pi/n
@@ -236,11 +236,22 @@ def hem(r,h,wall,level,n=14):
     # Sit the roll against the inside of the slightly slack hide.
     line=radial*(k-.065-.116*math.sin(2*u)*np.cos(t*n/2))[:,None]
     line[:,2]=wall+h*math.sin(u)-.036-.018*np.cos(t*n/2)
+    if gather is not None:
+        rng=np.random.default_rng(gather+13*level)
+        droop=(.5+.5*np.cos(t*n))*rng.uniform(.034,.092)
+        line[:,2]-=droop*(1+.44*np.sin(41*t+gather))
+        line-=radial*droop[:,None]*.46
     # Turn the thick, puckered overlap back into both skins. Carry
     # the return past the fullest possible sag, including the rib ends.
     v=np.linspace(-1,1,7)[:,None]
     fold=.014*np.cos(20*n*t)[None,:]*(1-v*v)
     lip=line[None]+(.147*v*v+fold)[...,None]*radial[None]+(.035+.116*v)[...,None]*Z
+    if gather is not None:
+        lip+=radial[None]*(.103*v*v)[...,None]
+        for j in rng.choice(np.arange(3,37,2),4,replace=False):
+            a=np.linspace(0.,1.,12)
+            tail=line[j]+np.c_[.019*np.sin(8*a),-.071*np.sin(4*a),-a*rng.uniform(.128,.326)]
+            tube(m,ASH,tail,.009-.006*a,4,(1.23,.82,.42))
     uv=np.stack(np.broadcast_arrays((t/angle+1)*.41,DYES.v("hide",.42+.15*v)),2)
     m.grid(CLOTH,lip,uv,(.77+fold*8)[...,None]*[1.19,.94,.72],flip=True)
     m.grid(CLOTH,lip+.002*radial[None],uv,.76)

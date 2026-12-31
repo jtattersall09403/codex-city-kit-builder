@@ -75,12 +75,20 @@ def calf(s):
         r.put("CalfSinew",lambda:V.seams(5.,5.,1.2),0.,0.,-P-P/14+j*P/7)
         if j:
             for k in (1,3,6):
-                r.put("CalfHem"+str(k),lambda k=k:V.hem(5.,5.,1.2,k),0.,0.,-P+j*P/7)
+                r.put(f"CalfHem{k}Fold{j%3}",lambda k=k,j=j:V.hem(5.,5.,1.2,k,gather=j%3),0.,0.,-P+j*P/7)
     r.put("CalfCrown",F.crown_socket,0,0,0,6.2)
     for j in range(-2,3):
         r.put("CalfSill",F.calf_sill,0.,0.,j*P/7)
         r.put("WindowLoad",F.hood_stones,0.,0.,j*P/7)
         r.put("CalfLight",F.calf_light,0.,0.,j*P/7)
+    for j in range(-3,3):
+        r.put("WatchPier"+str(j%3),lambda j=j:F.window_pier(92+j%3),0.,0.,(j+.5)*P/7)
+    for j in range(-5,6):
+        a=j*P/7
+        r.put("CalfSkirt"+str(j%3),lambda j=j:F.sill_skirt(43+j%3),0.,0.,a)
+        r.put("WatchDado"+str(j%3),lambda j=j:F.barn_dado(2.26,seed=67+j%3),
+              -4.94*math.sin(a),4.94*math.cos(a),a)
+    r.put("WatchThrow",F.watch_throw)
     r.put("CalfLoft",F.loft)
     r.put("LandingWhips",F.rail_ends,big=True)
     r.put("LandingWear",F.tread_guards,big=True)

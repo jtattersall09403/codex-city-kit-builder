@@ -565,3 +565,9 @@ CalfShed reached 93 whole after readings of 87 and 89. Wore down stair nosings, 
 StoneBarn passed at 96 whole and 96.4 in the squares. Both sides of each central diagonal have a seat, all four roof pitches have chipped returns and the threshing threshold continues the wheel beds. A material change along triangle edges gave a sawtooth line. The pale stone trial looked padded and the next printed joints cut through the paving. Kept the flatter cuts and mapped bare basalt in metres so the only seams are the built ones. CalfShed scored 92 after braided grips, metal repairs on the string and a second window arch. Follow up on uneven wear and the grain in the hide, then check the exterior again. Only those two and both Silk Courts readings remain below the bar.
 
 13 of 17 pass. All 124 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 4 short readings block handover.
+
+### 31 December 2026 at 22:01 UTC
+
+CalfShed passed at 95 whole and 95.8 in the squares. Linked the window arches to a low stone base and short piers. Curved the head gates more closely, folded a guard cloth over the loft rail and gathered the lower hem into uneven scallops. A broad binding gave sharp fins and the replacement first missed the foot of each brace. The new coil follows the square section and a test checks both ends of all four braces. The reader still sees some hem cutting into the trim and regular stair edges. All four farm rooms pass. What remains is the farm exterior and both Silk Courts studies.
+
+14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.

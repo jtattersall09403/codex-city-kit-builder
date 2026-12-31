@@ -176,7 +176,7 @@ def calf_pen(length=3.8, width=1.92):
         for x in (-half, half):
             _beam(m,(x,y,-.04),(x,y,1.08),.109,.109)
             craft.lashing(m,(x,y,.89),(0,0,1),.116,.116,2,.016,ROPE)
-        arch = [(half*math.cos(t),y,1.+.55*math.sin(t)) for t in np.linspace(0,math.pi,11)]
+        arch = [(half*math.cos(t),y,1.+.55*math.sin(t)) for t in np.linspace(0,math.pi,19)]
         craft.bent(m,arch,.08,.078,DARK,"beam0",up=(1,0,0),arris=.009)
     for x in (-half,half):
         for z in (.27,.6,.96):
@@ -567,7 +567,7 @@ def crown_socket():
         n=np.array([math.cos(a),math.sin(a),0])
         p=.61*n-.101*Z
         craft.member(m,p-.116*n,p+.132*n,.146,.126,BRZ,"strap",arris=.014)
-        craft.turned(m,p,-Z,[(0,.046),(.086,.044),(.099,.026)],BRZ,"plate",9,1.36)
+        craft.turned(m,p,-Z,[(0,.059),(.107,.072),(.125,.084),(.159,.062),(.184,.037),(.194,.011)],BRZ,"plate",9,1.36)
     return m
 
 
@@ -637,11 +637,11 @@ def tread_guards(seed=433):
         c=np.array([-2.28,-3.49+i*.25,(i+1)*LEVEL/13])
         x=np.linspace(-.592,.592,39)
         wear=np.exp(-((x-rng.uniform(-.14,.14))/.238)**2)
-        lip=.035-.023*wear+rng.uniform(-.005,.005,len(x))
+        lip=.05-.037*wear+rng.uniform(-.005,.005,len(x))
         for j in rng.integers(1,38,4):
             lip[j]*=.55
         y,z=np.array([[.018,-.06],[-.74,-.06],[-1.,-.049],[-1.,-.019],[-.64,-.004],[.47,-.003]]).T
-        p=c+np.stack(np.broadcast_arrays(x,lip*y[:,None]-.015,z[:,None]-.009*wear),2)
+        p=c+np.stack(np.broadcast_arrays(x,lip*y[:,None]-.015,z[:,None]-.018*wear),2)
         uv=np.stack(np.broadcast_arrays(x*.68,WOOD.v("board"+str(i%4),np.linspace(.16,.77,6)[:,None])),2)
         tone=(.74+.39*wear+rng.uniform(-.08,.08,p.shape[:2]))[...,None]*[1.,.89,.71]
         m.grid(WOOD.mat,p,uv,tone)
@@ -741,9 +741,24 @@ def landing_joints():
         for y in (-.14,2.76):
             base=np.array([x,y,LEVEL-.8])
             axis=np.array([side*.64,0.,.61])
-            for f in (.18,.8):
+            for f in (.235,.754):
                 c=base+axis*f
-                craft.bind(m,c,axis,.102,4,ROPE,rope=.016,sides=7)
+                # Lay the cord directly against the square, easing each corner.
+                from vs_stock import ASH,tube,unit
+                u=unit(axis)
+                yaxis=np.array([0.,1.,0.])
+                v=np.cross(u,yaxis)
+                theta=np.linspace(0.,8*math.pi,81)
+                a,b=np.cos(theta),np.sin(theta)
+                radius=.083/(a**8+b**8)**.125
+                path=c+np.linspace(-.059,.059,len(a))[:,None]*u+radius[:,None]*(a[:,None]*yaxis+b[:,None]*v)
+                path[0]-=.024*yaxis
+                path[-1]-=.022*yaxis
+                tube(m,ASH,path,.016,7,(.85,.59,.29))
+                for k in range(3):
+                    t=np.linspace(0,1,9)
+                    end=path[10]+np.c_[.018*np.sin(k+t*5),-.019*np.sin(2*t+k),-.084*t]
+                    tube(m,ASH,end,.004-.003*t,3,(1.14,.83,.37))
             for t in (-1,1):
                 p=base+[0,t*.102,0]
                 craft.member(m,p,p+Z*.79,.047,.149,BRZ,"strap",arris=.009,up=(0,1,0))
@@ -834,4 +849,73 @@ def hood_stones(seed=73):
         for sheet,rows in part.parts.items():
             for p,uv,c,n in rows:
                 m.tris(sheet,centre+p@rot,uv,c,n@rot)
+    return m
+
+
+def window_pier(seed):
+    """Splayed supports from the window seat to the first hide hoop."""
+    from vs_stock import Z,tube
+    from vs_crook import _basalt
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(8):
+        w=(.45,.385,.33,.277,.232,.257,.319,.374)[j]
+        W._spalled(m,(0.,4.879,j*.314-.019),(w,.529,.321),
+                   rng.uniform(-.052,.052),0.,rng.uniform(.86,1.18),seed*9+j)
+    _basalt(m,seed)
+    for z in (.23,2.32,2.41):
+        craft.hoop(m,(0,4.879,z),Z,.396,.55,.042,BRZ,"strap")
+    # Copper shoe reaches up behind the spar.
+    craft.member(m,(0,4.89,2.46),(0,4.81,2.804),.18,.211,DARK,"beam0",arris=.024)
+    for z in (2.53,2.64):
+        craft.turned(m,(0,4.77,z),(0,-1,0),[(-.061,.046),(.046,.032),(.066,.016)],BRZ,"plate",8)
+    # Ends left when the sinew is renewed.
+    for j in range(4):
+        t=np.linspace(0,1,13)
+        x=rng.uniform(-.096,.096)
+        p=np.c_[x+.026*np.sin(8*t+j),4.627-.061*np.sin(3*t),2.41-t*rng.uniform(.24,.57)]
+        tube(m,ROPE.mat,p,.014-.01*t,5,(1.22,.87,.48))
+    return m
+
+
+def watch_throw():
+    """Striped guard cloth folded over the front rail to protect its edge."""
+    from vs_stock import CLOTH,DYES,tube
+    m=Mesh()
+    u,v=np.meshgrid(np.linspace(-1,1,45),np.linspace(-1,1,39))
+    wave=np.sin(14*u+1.4*v)+.36*np.cos(25*u-4*v)
+    p=np.stack([.342+.584*u+.037*v*wave,-.14-.072*np.tanh(v*16)-.044*wave*v*v,
+                LEVEL+.835-.641*abs(v)+.041*np.sin(u*9)*v*v+.038*wave*v],2)
+    uv=np.stack([.5+.41*u,DYES.v("dark",.51+.445*v)],2)
+    m.grid(CLOTH,p,uv,(1.21+.27*wave)[...,None]*[1.4,1.14,.73])
+    tube(m,ROPE.mat,p[-1],.012,5,(1.36,.91,.57))
+    for j,c in enumerate(p[-1]):
+        tube(m,ROPE.mat,[c,c+[0,-.012,-.04],c+[.014,-.022,-.092+.031*math.cos(j)]],
+             [.008,.007,.002],4,(1.31,.96,.63))
+    return m
+
+
+def sill_skirt(seed):
+    """Gathered protective hem below each skin at the stone bearing."""
+    from vs_stock import ASH,Z,tube
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    u,v=np.meshgrid(np.linspace(-1,1,57),np.linspace(0,1,12))
+    scallop=np.abs(np.sin(math.pi*(u+1)*2))**.72
+    ripple=np.sin(36*u+3*v)*.023+.017*np.sin(19*u-3*v)
+    x=u*1.114
+    y=4.983-.093*np.sin(math.pi*v)+ripple+.064*v**5
+    z=1.385-v*(.246+.131*scallop+.052*np.sin(9*u+seed)+ripple)
+    p=np.stack([x,y,z],2)
+    uv=np.stack([u*.61,v*.131],2)
+    tint=(.82+3*ripple-.36*v)[...,None]*[.86,.51,.26]
+    m.grid(ASH,p,uv,tint,flip=True)
+    tube(m,ASH,p[-1],.015,5,(.79,.53,.33))
+    for j in (1,14,28,42,55):
+        c=p[-1,j]
+        for side in (-1,1):
+            t=np.linspace(0,1,11)
+            q=c+np.c_[side*.027*np.sin(7*t+j),-.125*np.sin(2*t),-t*rng.uniform(.101,.256)]
+            tube(m,ASH,q,.013-.009*t,5,(1.36,.94,.51))
+        craft.turned(m,c+[0,.04,0],(0,-1,0),[(0,.037),(.057,.04),(.078,.017)],BRZ,"plate",8)
     return m

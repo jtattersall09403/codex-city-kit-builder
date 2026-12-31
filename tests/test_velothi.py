@@ -649,3 +649,15 @@ def test_netch_hide_lacing_fits_three_detachable_courses(inside):
         assert top-.19 < stitches[..., 2].max() < top+.1
         if hi <= 3:
             assert not ((abs(stitches[..., 0]) < .75) & (stitches[..., 1] < 0)).any()
+
+
+def test_loft_rope_at_both_ends_of_each_brace():
+    import vs_farm
+    xyz = vs_farm.landing_joints().merged()[stock.ASH][0].reshape(-1, 3)
+    for x, side in ((-2.82, 1), (1.98, -1)):
+        for y in (-.14, 2.76):
+            foot = np.array([x, y, vs_farm.LEVEL-.8])
+            axis = np.array([side*.64, 0., .61])
+            for fraction in (.235, .754):
+                distances = np.linalg.norm(xyz-foot-fraction*axis, axis=1)
+                assert np.count_nonzero(distances < .15) > 1500
