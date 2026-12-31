@@ -47,7 +47,9 @@ def heap(x, y):
 
 def outside():
     P = Place("Library")
-    P.put("AyHalfDome",L.shell,0,0,G)
+    spalls=L.Mesh()
+    P.put("AyHalfDome",lambda:L.shell(spalls=spalls),0,0,G)
+    P.put("AyTornCourses",lambda:spalls,0,0,G)
     for hand in (-1,1):
         end="East" if hand==1 else "West"
         P.put("AySplitPier"+end,lambda hand=hand:L.split_pier(hand),0,0,G)
@@ -58,6 +60,8 @@ def outside():
     P.put("AyDomeBank",lambda: deck,0,0,G)
     import fall_ay
     fall_ay.scatter(P,grid)
+    for side,hand in (("West",-1),("East",1)):
+        P.put("AyClay"+side,lambda hand=hand:L.washout(grid,hand),0.,0.,G)
     for j in range(20):
         P.put(f"AyGore{j}",lambda j=j:L.web_edge(j),0.,0.,G,j*math.pi/20)
         if j<5 or j>=15:
@@ -95,6 +99,7 @@ def outside():
         P.put("AyLibraryVaultRib",L.vault_rib,0,0,G,a)
         if i in (0,4):
             P.put(f"AyTornArch{i}",lambda i=i:L.torn_arch(-1 if i==0 else 1),0,0,G,a)
+            P.put(f"AyIndexKey{i}",lambda i=i:L.pendant(-1 if i==0 else 1),x,y,bottom+3.15,yaw)
             P.put(f"AyTornLip{i}",lambda i=i:L.fractured_lip(-1 if i==0 else 1),0,0,G,a)
         if i in (0,1,4):
             P.put(f"AyPressClimber{i}",lambda i=i:L.shadow(i),x,y,bottom,yaw)

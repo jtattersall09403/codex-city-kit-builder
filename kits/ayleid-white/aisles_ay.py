@@ -109,7 +109,7 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
     for i,x in enumerate(np.linspace(-inset,inset,steps+1)):
         cut=-d+g.uniform(.003,.012)
         tail,head=g.uniform(.003,.009,2)
-        shade=g.uniform(.76,1.14,3) if i else None
+        shade=g.uniform(.88,1.09,3) if i else None
         sections.append((x,cut,tail,h-head,shade))
     lip=min(q[1] for q in sections)
     # Keep the longest leaf and both board contacts. Turn back the torn
@@ -172,22 +172,35 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
             x=.5*(x+x1)
             z=wear.uniform(.09,.73)*h
             size=wear.uniform(.066,.18)*h
-            dy=wear.uniform(.002,.006)
-            a=np.array([[x,cut+.008,z],[x+.001,min(cut,cut1)-dy,z+.011],
-                        [x-.0007,min(cut,cut1)-.003,z+size],[x,cut+.009,z+size]])
-            panel(a,1,paper*wear.uniform(.71,1.25),[(.43,.16),(.47,.16),(.47,.71),(.43,.71)])
-            panel(a[::-1],1,paper*.52,[(.43,.16),(.47,.16),(.47,.71),(.43,.71)])
+            # Set a frayed triangle into the fold. Only the fine outer
+            # rim lifts into the light, tapering towards its broken corner.
+            y=min(cut,cut1)
+            side=(-1)**j
+            root=np.array([x,y+.013,z])
+            end=root+[0.,0.,size]
+            tip=np.array([x+.0008*side,y-wear.uniform(.002,.007),
+                          z+size*wear.uniform(.23,.85)])
+            bend=(tip+end)*.5+[.00048*side,-.003,.001]
+            for a in ([root,tip,bend],[root,bend,end]):
+                uv=[(.36,.22),(.371,.35),(.38,.72)]
+                panel(a,1,paper*wear.uniform(.91,1.24),uv)
+                panel(a[::-1],1,paper*.85,uv[::-1])
     arc=np.array([[w,d,0],[w*.65,d+.011,0],[0,d+.015,0],[-w*.65,d+.011,0],[-w,d,0]])
     panel([arc[4],arc[0],arc[0]+[0,0,h],arc[4]+[0,0,h]],0,hue*.54,rim)
     for z,order in ((0,[4,3,2,1,0]),(h,[0,1,2,3,4])):
         cap=arc[order]+[0,0,z]
         panel(cap[:4],0,hue,rim)
         panel(cap[[0,3,4]],0,hue,rim[:3])
+    # Reuse the small front-board stamp on narrow backs. Offset the bands
+    # independently of the sewing so no two editions align down the run.
+    stamp=wear.choice([0,0,0,2,3])
+    bottom,top=wear.uniform(.019,.114),wear.uniform(.873,.982)
+    tint=hue*wear.uniform(.74,1.19)
     for j in range(4):
         a,b=arc[j:j+2]
         lo=.022+.239*j
         hi=lo+.239
-        panel([a,b,b+[0,0,h],a+[0,0,h]],0,hue,[(lo,.022),(hi,.022),(hi,.978),(lo,.978)])
+        panel([a,b,b+[0,0,h],a+[0,0,h]],stamp,tint,[(lo,bottom),(hi,bottom),(hi,top),(lo,top)])
     for z in g.choice([.13,.32,.69,.86],size=2 if w>.035 else 1,replace=False):
         # Leather sewing bands retain different amounts of leaf.
         width=wear.uniform(.003,.006)
@@ -213,9 +226,9 @@ def _roll(m,g,x,z,r,depth,sides=16):
     cs,sn=np.cos(a),np.sin(a)
     torn=np.interp(np.linspace(0.,16.,len(a)),np.arange(17),g.uniform(-.003,.003,17))
     torn[-1]=torn[0]
-    edge=out+torn+.008*np.sin(2*a)+.004*np.cos(3*a)
+    edge=out+torn*1.7+.009*np.sin(2*a)+.004*np.cos(3*a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
-    bore=r*g.uniform(.66,.84)*(1.+.085*sn-.043*np.cos(3*a))
+    bore=r*g.uniform(.24,.53)*(1.+.085*sn-.043*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
     # inwards and the exposed cut end towards the reader.
     radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
@@ -230,7 +243,7 @@ def _roll(m,g,x,z,r,depth,sides=16):
     m.grid(WHITE,P[2:],UV[2:],tones[2:],smooth=True,back=True)
     t=np.linspace(0.,1.,sides+1)
     cut=np.stack([np.stack([u+.008*t,.028+.19*t],1) for u in (.295,.446)])
-    m.grid(CODEX,P[1:3],cut,tones[1:3]*[1.51,1.78,2.09],smooth=True,back=True)
+    m.grid(CODEX,P[1:3],cut,tones[1:3]*[1.81,2.18,2.54],smooth=True,back=True)
     m.poly(WHITE,P[-1,-2::-1],col=.046)
     # A turn and a half in relief. The outer lip unfurls for a short distance,
     # then tucks under the tie. Vary the opening angle with the seam.
@@ -238,7 +251,7 @@ def _roll(m,g,x,z,r,depth,sides=16):
     t=np.linspace(.006,.992,len(ids))[:,None]
     q=P[1,ids]*(1-t)+P[2,ids]*t
     q[:,1]+=.0031+.002*np.cos(a[ids])
-    v=.00125*np.stack([cs[ids],0*ids,sn[ids]],1)
+    v=.00179*np.stack([cs[ids],0*ids,sn[ids]],1)
     fold=np.stack([q-v,q+v])
     uv=np.stack(np.broadcast_arrays(np.arange(len(ids))*.007,[[0],[.002]]),2)
     m.grid(WHITE,fold,uv,col=.22)
@@ -249,8 +262,8 @@ def _roll(m,g,x,z,r,depth,sides=16):
         t=np.linspace(0.,1.,len(ids))
         curl=P[2,ids].copy()
         curl[:,1]+=.016*np.sin(math.pi*t)
-        curl[:,0]-=.014*t*cs[ids]
-        curl[:,2]-=.014*t*sn[ids]
+        curl[:,0]-=.009*t*cs[ids]
+        curl[:,2]-=.009*t*sn[ids]
         heel=P[2,ids].copy()
         heel[:,1]-=.043
         heel[:,0]-=.007*cs[ids]
@@ -466,12 +479,25 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
             line=at+np.stack([side[0]*np.sin(4*t),-.079+.097*np.sin(2.28*t),
                               .003+.006*np.sin(5*t)-curl*t**3],1)
             roots._root(cover,line,.009*(1-.88*t),5,side[0]*47.,1.31)
-            for k in (4,7,10):
-                pt=line[k]
-                roots._ivy(m,wet,pt,np.array([0.,1.,0.]),wet.uniform(.066,.12),.067)
-                for hand in (-1,1):
-                    n=np.array([hand*.25,.54,.8])
-                    roots._fallen(m,wet,pt,n,wet.uniform(.036,.071))
+            # Alternate pale, curled leaf tips on a jointed stalk.
+            for k in (3,8):
+                p=line[k]
+                lean=wet.uniform(-1.,1.)
+                length=wet.uniform(.053,.14)
+                def axis(v):
+                    return p+length*np.array([v*lean,.61*v,v*(1.74-1.42*v)])
+                for i in range(8):
+                    f=i/8
+                    hand=(-1)**i
+                    centre=axis(f)
+                    peak=axis(f+.19)
+                    lobe=length*math.sin(.56+2.29*f)*np.array([.32*hand,.06,.11])
+                    tip=peak+lobe
+                    mid=(centre+tip)*.5+[0.,.007,0.]
+                    border=[centre,centre+.66*lobe,tip,peak]
+                    tone=np.array([.19,.25,.064])*wet.uniform(.56,1.29)
+                    for j in range(4):
+                        bays.toward(m,WHITE,[border[j-1],border[j],mid],mid+[0.,1.,.5],tone*(1.-j*.12))
         for j in range(17):
             pos=[wet.uniform(.19-b,b-.19),wet.uniform(.47,.73),.003]
             roots._fallen(m,wet,np.array(pos),np.array([0.,0.,1.]),wet.uniform(.043,.123))

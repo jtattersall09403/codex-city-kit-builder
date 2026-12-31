@@ -73,7 +73,7 @@ def _tread(m, q, tone, g):
         # Ease its correction to zero beyond the verge to avoid folds.
         reach=np.exp(-.24*side**2)
         u=side/np.sqrt(1.+slope*slope*reach)+.041*np.sin(2.43*y+.52*x)
-        v=1.17*y+.071*np.sin(.9*y)+.68*slope*side*reach
+        v=1.06*y+.186*np.sin(1.3*y)+.68*slope*side*reach
         return np.stack([.5+u/4.,v/4.],axis=1)
 
     # Expose the soil core at the scarp. Each triangle has a separate
@@ -93,7 +93,7 @@ def _tread(m, q, tone, g):
     t=(t*t*(3.-2.*t))[:,None]
     x,y,z=q.T
     blot=.064*np.sin(x*7.+y*2.)+.09*np.cos(5*y-x)+.044*np.sin(x*3.1-y*3.8)
-    damp=np.clip(.36-z*.26+blot+.29*np.sin(3.7*y+x)**6,0.,.63)
+    damp=np.clip(.36-z*.26+blot+.17*np.sin(2.3*y+x)**6,0.,.63)
     c=((1.-t)*[.54,.412,.29]+t*tone*[.73,.79,.58])*(1.-damp[:,None]*[.62,.48,.51])
     m.quad(TRACK,*q,project(q),c)
 
@@ -142,7 +142,7 @@ def slope(high, step=.625):
         i,j=np.rint((p[...,:2]-grid[0,0,:2])/step).astype(int).transpose(2,0,1)
         n[:]=normals[i,j]
         x,y=p[...,0],p[...,1]
-        damp=.49+.23*np.sin(3*x+y)+.28*np.sin(5*y-x)
+        damp=.46+.34*np.sin(2*x+.5*y)+.16*np.sin(3.2*y-x)
         c*=1.-damp[...,None]*[.24,.16,.29]
     return m,grid
 
@@ -300,7 +300,7 @@ def _fringe(m, rim, g):
 
 HEM=(3,5,6,9,8,10,10,9,10,10,10,10,9,8,7,8,5,4,2,1)
 
-def shell(radius=8.7, foot=6.65, courses=10, seed=53):
+def shell(radius=8.7, foot=6.65, courses=10, seed=53, *, spalls=None):
     """North half of a dome, torn through the west ribs. Both faces
     and every exposed fracture share their actual collision vertices.
     """
@@ -342,6 +342,8 @@ def shell(radius=8.7, foot=6.65, courses=10, seed=53):
                     m.quad(WHITE,*rim,col=.74)
                 else:
                     jag(m,WHITE,rim,unit(np.cross(rim[1]-rim[0],rim[2]-rim[1])),g,.27,.79)
+                    if spalls is not None:
+                        _splinters(spalls,rim,i,j,a)
                     if j+1==end and i%5!=2:
                         _fringe(m,rim,g)
     for i,a in enumerate(angles):
@@ -1195,4 +1197,109 @@ def fractured_lip(hand,seed=103):
         for k in (2,4,6,9,13):
             roots._ivy(m,g,line[k],side,g.uniform(.17,.42),g.uniform(.29,.89))
         roots._rosette(cover,g,p+.09*side+n*.16,.43)
+    return m
+
+
+def washout(grid,hand):
+    """Runoff cuts under the clay. Roots bind shelves of silt on either bank."""
+    from stock import FLOOD
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"wash {hand}")
+    def point(x,y,z):
+        return np.array([x,y,height_at(grid,x,y)+z])
+    for j in range(16):
+        y0=-15.8+j*.89+g.uniform(-.32,.27)
+        reach=g.uniform(.61,1.47)
+        length=g.uniform(.47,1.06)
+        width=g.uniform(.053,.174)
+        high=g.uniform(.042,.103)*min(1.,reach)
+        phase=g.uniform(-3.,3.)
+        last=None
+        stem=[]
+        for k in range(10):
+            t=k/9.
+            y=y0+t*length
+            edge=reach+.087*math.sin(y*4.1+phase)+g.uniform(-.026,.026)
+            x=trail(y)+hand*edge
+            a=math.sin(math.pi*t)**.45
+            w=width*(.18+a)*g.uniform(.72,1.13)
+            h=high*a*g.uniform(.5,1.2)
+            ring=[point(x+hand*w*u,y,h*v-.011) for u,v in
+                  ((-.15,-.41),(.05,.25),(.0,.75),(.33,1.),(1.17,-1.2))]
+            stem.append(point(x-hand*.024,y,h*.65))
+            if hand<0:
+                ring.reverse()
+            if last:
+                for i in range(4):
+                    tone=(.34,.44,.51,.38)[i if hand>0 else 3-i]
+                    m.quad(SILT,last[i],last[i+1],ring[i+1],ring[i],
+                           col=tone*g.uniform(.68,1.2)*np.array([.82,.67,.39]))
+            last=ring
+            if k%2:
+                shingle(m,grid,g,x-hand*g.uniform(.04,.27),y,g.uniform(.029,.126),
+                        FLOOD if k==3 else SILT,g.uniform(.21,.64))
+        if j%3:
+            stem=np.stack(stem)
+            stem[[0,-1],2]-=.032
+            roots._root(bays.m_cover(m),stem,np.linspace(.038,.007,len(stem)),6,phase,.68)
+    return m
+
+
+def _splinters(m,rim,i,j,side):
+    """Fragments of the outer skin that project over the weathered core."""
+    from stock import FLOOD
+    g=bays.rng(f"course {i} {j} {side}")
+    direction=unit(np.cross(rim[1]-rim[0],rim[2]-rim[1]))
+    for k in range(4):
+        # One root sunk into the last course and a single long chipped face.
+        left=k*.25
+        right=left+g.uniform(.16,.267)
+        if g.random()<.23:
+            continue
+        def at(u,v,w):
+            p,q,r,s=rim
+            return (p*(1-u)+q*u)*(1-v)+(s*(1-u)+r*u)*v+direction*w
+        depth=g.uniform(.18,.61)
+        reach=g.uniform(.062,.21)
+        heel=np.stack([at(u,v,-.16) for u,v in
+                       ((left,.067),(right,.067),(right,depth),(left,depth))])
+        tip=np.stack([at(u,v,w*reach) for u,v,w in
+                      ((left+.028,-.027,.68),(right-.016,.008,1.),
+                       (right-.059,depth,.7),(left+.013,.68*depth,.22))])
+        mid=(heel+tip).mean(0)*.5
+        for a,b in zip(range(4),(1,2,3,0)):
+            bays.toward(m,FLOOD,[heel[a],heel[b],tip[b],tip[a]],(heel[a]+heel[b]+tip[a]+tip[b])*.5-mid,g.uniform(.38,.7))
+        jag(m,FLOOD,tip,direction,g,.09,g.uniform(.5,.96))
+
+
+def pendant(hand):
+    """Hold all three archivolts in one stone at the torn ends of the gallery."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"pendent {hand}")
+    # The rolls arrive at y 1.28, 1.36 and 1.45. Bed a narrow key across them.
+    y=np.array([1.27,1.35,1.45,1.51])
+    z=np.array([4.28,4.1,3.87,3.72])
+    beam=np.stack([y*0,y,z],1)
+    craft.bent(m,beam,.33,.41,W.RIB,"rib",up=(1,0,0),arris=.04,taper=.39,col=.78)
+    for s in (-1,1):
+        for i in range(3):
+            u=np.linspace(0.,.19+.113*i,9)
+            t=2/np.pi*np.arccos(u/(1.55-.125*i))
+            p=np.stack((u*s,.43+.85*t*t+.083*i,2.35+(1.86-.18*i)*t**.78),1)
+            bloom.bead(m,p+[0,.089-.035*i,.026],.038,FLOOD,(0,1,0),.76,n=6)
+        for i in range(3):
+            out=np.array([.38*s,1.,-.21])
+            bloom.folio(m,[0.,1.59,3.71],[s*(.075+.094*i),1.442-.083*i,4.32-.11*i],
+                        out,.065,.107,.029,FLOOD,.81,n=7)
+    # A creeper grows out through the underside of the cracked key.
+    t=np.linspace(0.,1.,26)
+    p=np.stack([hand*(.186*np.sin(4*t)+.081*np.sin(9*t)),1.236+.43*np.sin(t*2.56),
+                4.31-(.91+.25*hand)*t+.03*np.sin(t*14)],1)
+    roots._root(bays.m_cover(m),p,.032*(1-.94*t),6,hand,.67)
+    for k in (1,5,8,14):
+        roots._ivy(m,g,p[k],np.array([0.,1.,0.]),g.uniform(.14,.28),g.uniform(.21,.62))
     return m

@@ -599,3 +599,13 @@ Recorded the independent 86 and 85.38 outside and 88 and 87.83 inside. Updated t
 ### 20:34 UTC · build after the ninth and eighth readings
 
 The six outdoor scenes and six rooms passed cost, emitters, plants and all 18,272 walking samples. All seven door pairs and model references matched, including the five additional batches at the bookcases. Checks of furnishings, loose groups, materials, water and shared changes passed. The handover test still names six visual rows. Corrected the exterior mean to two places using the eight counted values (85.375).
+
+### 20:36 UTC · verified build and next drafts
+
+Downloaded all 1,150 files for 828c2a566 from 09aee2d46 and checked the hashes, then sent both pins to the lead. The refresh script also verified the staged set. At the owner's last reading there were 17 points left. Using the higher historical rate of 31 points over 551 minutes, the 88 minutes since that reading would have used about five points. This is a planning estimate only.
+
+The close trial showed a straight high ridge on steep ground. Reduced its width and crest, and washed out the repeating dark marks on the centre of the path. Added narrow broken lips keyed into the shell courses and a carved key where the thin gilt arches meet. Trialled a second cut to the exposed paper after the first showed dark rectangular patches. The scrolls now show thick laminations and a narrow open core. The gilders use the board punches on some spines, and the plants on the damaged shelf carry tiny alternating lobes.
+
+### 20:40 UTC · arch key and path edges
+
+The tenth exterior reading came in at 89 and 89.22. The lower path rose from 78 to 87. Keep the earth and try water-worn flakes in the remaining pockets of bright square stones. The painted route passes 57.0 m outside and 110.7 m inside, with minimum overhead clearances of 2.19 and 2.09 m. The collision route passes too. All 87 stock tests and 24 groups of loose goods passed. The review build repacked 24 files with 60 cameras, flagging only the portable lamp room.

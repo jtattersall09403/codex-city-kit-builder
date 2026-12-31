@@ -214,11 +214,11 @@ def track():
     u=(np.arange(h.shape[1],dtype='f4')+.5)/h.shape[1]-.5
     verge=field.ease(abs(u)*metres+.081*grain,.27,1.02)
     bed=np.stack([field.blur(p,3) for p in c.transpose(2,0,1)],2)
-    c=bed+(c-bed)*(.46+.43*verge)[...,None]
+    c=.54*bed+.46*field.blur(bed.mean(2),27)[...,None]+(c-bed)*(.46+.43*verge)[...,None]
     c*=1.-verge[...,None]*[.21,.044,.27]
     c*=.96+.04*grain[...,None]
     broad=field.blur(h,5)
-    h=.6*broad+(h-broad)*(.14+.42*verge)
+    h=.24*broad+(h-broad)*(.17+.47*verge)
     s=np.clip(s+.16*(1.-verge),.08,.51)
     return c.clip(.005,.94),h,s,metres
 

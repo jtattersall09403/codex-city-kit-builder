@@ -906,3 +906,29 @@ def test_bank_keeps_a_continuous_grain_on_the_winding_walk(kit):
     physical = np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
     assert np.all(area>.42*physical)
     assert np.all(area<1.55*physical)
+
+
+@pytest.mark.parametrize("hand", [-1,1])
+def test_bank_runoff_sits_on_slope_and_leaves_centre(kit, hand):
+    import library_ay as library
+    _,grid=library.slope(lambda x,y: np.clip(.30*(y+16.75),0.,5.))
+    mesh=library.washout(grid,hand)
+    assert 0 < mesh.count < 5200
+    assert not mesh.boxes and not mesh.hulls
+    faces=mesh.merged()[library.SILT][0]
+    points=faces.reshape(-1,3)
+    depth=np.array([z-library.height_at(grid,x,y) for x,y,z in points])
+    assert -.19 < depth.min() < 0. < depth.max() < .155
+    assert min(hand*(x-library.trail(y)) for x,y,z in points)>.04
+
+
+@pytest.mark.parametrize("sides", [12,20])
+def test_scroll_shows_laminated_paper_around_open_core(kit, sides):
+    import aisles_ay as aisle
+    for seed in range(10):
+        m=aisle.Mesh()
+        aisle._roll(m,np.random.default_rng(seed),0.,.082,.082,.46,sides)
+        x,y,z=m.merged()[aisle.CODEX][0].reshape(-1,3).T
+        radius=np.hypot(x,z-.082)/.082
+        assert .19 < radius.min() < .56
+        assert radius.max()==pytest.approx(1.)
