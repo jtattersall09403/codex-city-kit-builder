@@ -635,3 +635,7 @@ Notified the lead of 30ab237e6 and 317d1cdae after downloading and checking all 
 The new fitted cheek closes the last section above the key. A first short cheek left a gap in the sky view. The longer version follows the actual roll and rib even where they diverge. The stains share the paths of the three forked roots on each end. Reduced the number of binding tags after a trial made the scrolls look barred. Vary the leaf on the leather, lift thin curls from the rolls, scallop the two lower boards and leave the upper surfaces intact. The extra edges on all the higher boards cost triangles with little visible improvement. 91 existing tests and two new tests passed. At the conservative rate, about 6.9 of the 17 points would have gone since 19:08.
 
 Both local routes and all 24 goods groups passed again with the reduced shelf detail.
+
+### 21:24 UTC · appearance at aisle distance
+
+The twelfth outer reading fell to 86 and 88.50, with the vault above the gallery behind the study at 80. The channel above the gilded arch is filled but the ridges fade out overhead. Set their depth normal to the dome throughout. BookTunnels reached 93 and 91.92. Scroll ends rose to 93. The reader saw no loose placement fault. The bare stone of the burial threshold and the cut ends of its branches came in at 83. Fit the new fillets to the actual opening profile and leave its clearance intact.
