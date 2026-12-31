@@ -4,15 +4,15 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 **Review handover, 31 December.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). [Visit Gandranen](../../../cities/show-ayleid/progress/gandranen.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
 
-The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
+The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `c1cf29b45e7b73f0e999862b55deab1cfded62b5` and export `d0bb4c6c71e34dfab676a5ec0d8dea0646d625ae`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**18:32 UTC.** Source `c1cf29b45e7b73f0e999862b55deab1cfded62b5` and export `d0bb4c6c71e34dfab676a5ec0d8dea0646d625ae` matched all 1,094 hashes. The shore shading change is rebuilding. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex`.
+**18:43 UTC verification.** Source `1aff37efdc8bfe8ad3e6d5fcbb38ee6c813b2724` and export `83a5c9c1fdb55ad44c15228df1913e859e23af2f` matched all 1,094 hashes on download. The 244 MB export includes the updated shore. Use that source for the build, even if the lane has a later documentation commit. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex`.
 
 The last published joint build produced 953 models, 81 distant versions and 60 texture maps from 29 sheets. The worst view used 413,361 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,829 built triangles and 5,042 for furnishings. All 863 exterior and 2,996 interior placements match the model set. All seven door pairs, 10,084 outdoor and 8,212 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 69 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-All fourteen browser door directions passed individually on the first published version. The concurrent picture pass timed out. The serial browser drew all 60 views and found one dark frame in Gemin. The revised falling water camera passed a separate browser check. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp as required by the place record. Aransel now opens from the marsh to frame both arch tips.
+The clean build and full test suite passed. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
 ## Independent readings
 
@@ -56,7 +56,7 @@ python quick_ay.py theatre inside among-the-keystones ascending-the-stair below-
 
 The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxies for the architecture comparison. Use `python look.py theatre outside` and `python look.py theatre inside` for the regular views. Substitute another scene name and its own cameras for a different pair. At the root use `python tools/closeup.py --help` and the fresh-reader procedure in [studies](../../studies.md). Give the reader every relevant full render and the corresponding study. Open all six pairs, keep the tool's result in [studies.json](studies/studies.json) and use the same comparison folder for the next reading.
 
-## Results and failures
+## Earlier isolated builds and failures
 
 All 39 stock tests and the isolated theatre export passed. The trial produced 183 models, 16 distant versions, 16 sheets and 462 solids. The heaviest view had 411,464 triangles, 46 joined draws, 14 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,705 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners. The export later counted palm fronds as stone. Giving the pure leaf cards the shared leaf shape name left all the solid wood and earth in the walk. The two ferns at the door are now 46 cm plant rows.
 
@@ -64,7 +64,9 @@ The Aransel revision passed 50 stock tests, both furnishing checks (89 pieces in
 
 ## Still owed
 
-The older review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Choose at least 24 actual books by title for Gandranen, including the specified spell and skill books. Replace generic volumes in the yard and house. Keep game files, their geometry and pictures private. Held goods, bodies, interactions, swimming and final lighting need intake checks.
+The older review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Gandranen has 36 loose copies of 35 chosen titles. Eleven have individual measurements. Verify the other 24 against the owned assets because the viewer uses a generic book size. Review the yard and house volumes when reaching ArchHouse. Keep game files, their geometry and pictures private.
+
+When building the game plugin, resolve placed IDs against the owned assets. The silver garnet ring (`Skyrim.esm:0877AB`) hangs on the eye in BathHalls. The plugin still needs to give the Bather’s Ring its faster healing effect. Check that the knife can be picked up once, and test equipment, bodies, interactions, swimming and lighting in game. The browser walks cannot confirm these.
 
 After all six pairs pass, run from `cities/show-ayleid`:
 

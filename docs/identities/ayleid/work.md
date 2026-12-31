@@ -521,3 +521,11 @@ Verified the 1,094 files of d0bb4c6c7 and sent the lead the pin. Confirmed 24 pa
 ### 18:35 UTC · fifth reading of the island
 
 Reviewed the six pairs against the study. The island slipped to 74 overall and 74.38 across eight relevant squares. The fine gallery relief and the gate read well, but the hoop lacks weight, the break is angular and the wall needs joints and branching roots. Keep this reading because it covers the current build. Publish the wider walk and preserve the next pass for Gandranen before tackling Gemin.
+
+### 18:53 UTC · review handover
+
+The shore build at 1aff37efd produced export 83a5c9c1f. All 1,094 downloaded files matched by hash. All 18,296 route points passed. The clean checkout passed its build and full suite. The loose item, furnishing, water, material and shared checks passed. The handover check lists only the six outstanding study rows. The theatre, sculptor and bath pairs have passed both 95 thresholds. Resume at the broken hoop and the stacks.
+
+Three browser walks encountered the active build lock and the first retry lacked loopback access. All three passed with the local server enabled after the build. The bath and theatre passed on the first run. Repacked the published source and checked 24 files, 60 cameras and 14 door directions. The library walk passed both directions on the new pack. The one packer fault is the documented hand lamp in Gemin. Sent the lead the exact pin and refresh command.
+
+The owner requested delivery before the allowance runs out. At the earlier reported rate of 31 weekly points over 9 h 11 min, another 7 h 46 min would use about 26 of the last reported 31 points. This is an estimate. Leave a margin for variation and stop here with all six pairs accessible.
