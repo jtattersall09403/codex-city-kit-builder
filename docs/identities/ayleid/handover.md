@@ -6,9 +6,9 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**16:14 UTC.** Verified source `2329635ae` and export `f0b1c9524` cover 983 files. The next source checkpoint adds volutes, tide shelves and worn stair joints. The 66 tests, furnishings and routes pass. After pulling into an older checkout paint the additional sheet with `python kits/ayleid-white/sheets_ay.py AyChased`. Use the refresh script to take the published source and export together.
+**16:24 UTC.** Verified source `2329635ae` and export `f0b1c9524` cover 983 files. The new joint draft adds volutes, tide shelves and worn stair joints. The 66 tests, furnishings and routes pass. After pulling into an older checkout paint the additional sheet with `python kits/ayleid-white/sheets_ay.py AyChased`. Use the refresh script to take the published source and export together.
 
-The last published joint build produced 859 models, 68 distant versions and 56 texture maps from 27 sheets. The worst view used 409,791 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,831 built triangles and 5,042 for furnishings. All 777 exterior and 2,882 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The last published joint build produced 867 models, 68 distant versions and 56 texture maps from 27 sheets. The worst view used 409,791 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,831 built triangles and 5,042 for furnishings. All 777 exterior and 2,904 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 66 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -25,7 +25,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
-| [BathHalls](studies/close/BathHalls.json) | 89 | 89.67 | Seventh reading. The rolled lips are too angular from below. Carry the damp growth along the surrounding shafts, ceiling and ledge. |
+| [BathHalls](studies/close/BathHalls.json) | 89 | 89.58 | Eighth reading. The new volutes reach 89. The lowest scores are still on the crust at the waterline. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |

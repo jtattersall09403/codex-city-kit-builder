@@ -1038,16 +1038,16 @@
   "radius": 131.6
  },
  "ARGAyBathLanding": {
-  "triangles": 2465,
+  "triangles": 2464,
   "sheets": [
    "Ayleid\\AyFlood"
   ],
   "middle": [
    0.0,
    75.6,
-   -51.2
+   -51.6
   ],
-  "radius": 115.2
+  "radius": 115.3
  },
  "ARGAyBathMouth": {
   "triangles": 246,
@@ -1442,7 +1442,7 @@
   "radius": 215.8
  },
  "ARGAyBowlStand": {
-  "triangles": 243,
+  "triangles": 245,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -2075,7 +2075,7 @@
   "kind": "furniture"
  },
  "ARGAyCofferRose": {
-  "triangles": 2662,
+  "triangles": 2665,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyWhite"
@@ -3604,6 +3604,34 @@
   ],
   "radius": 148.5
  },
+ "ARGAyFossilBand1": {
+  "triangles": 5164,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   -1.4,
+   10.9,
+   5.0
+  ],
+  "radius": 108.2
+ },
+ "ARGAyFossilBand2": {
+  "triangles": 5164,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyLeaf",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   0.1,
+   9.9,
+   3.8
+  ],
+  "radius": 108.8
+ },
  "ARGAyFringeWell0": {
   "triangles": 3008,
   "sheets": [
@@ -3719,6 +3747,19 @@
    210.7
   ],
   "radius": 124.7
+ },
+ "ARGAyGalleryVolutes": {
+  "triangles": 5656,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   -0.0,
+   35.4,
+   273.4
+  ],
+  "radius": 77.1
  },
  "ARGAyGateLily": {
   "triangles": 382,
@@ -6060,7 +6101,7 @@
   "radius": 208.5
  },
  "ARGAyLightWheel": {
-  "triangles": 4773,
+  "triangles": 4769,
   "sheets": [
    "Ayleid\\AyLeaf",
    "Ayleid\\AyMetal",
@@ -9762,6 +9803,72 @@
   ],
   "radius": 251.4
  },
+ "ARGAyTarnish-235_PierUpHalf": {
+  "triangles": 440,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyTrim"
+  ],
+  "middle": [
+   0.0,
+   14.3,
+   52.5
+  ],
+  "radius": 61.9
+ },
+ "ARGAyTarnish-235_PierUpIn": {
+  "triangles": 230,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyTrim"
+  ],
+  "middle": [
+   14.7,
+   14.7,
+   52.5
+  ],
+  "radius": 56.5
+ },
+ "ARGAyTarnish-235_PierUpOut": {
+  "triangles": 580,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyTrim"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   52.5
+  ],
+  "radius": 67.0
+ },
+ "ARGAyTarnish-235_StripTop": {
+  "triangles": 26,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyTrim"
+  ],
+  "middle": [
+   0.0,
+   8.4,
+   52.5
+  ],
+  "radius": 117.7
+ },
+ "ARGAyTarnish-235_StripTopTwo": {
+  "triangles": 54,
+  "sheets": [
+   "Ayleid\\AyFlood",
+   "Ayleid\\AyTrim",
+   "Ayleid\\AyWhite"
+  ],
+  "middle": [
+   0.0,
+   -17.5,
+   52.5
+  ],
+  "radius": 122.3
+ },
  "ARGAyTarnish-85_PierUpHalf": {
   "triangles": 440,
   "sheets": [
@@ -9814,7 +9921,7 @@
   "radius": 117.4
  },
  "ARGAyTarnish-85_StripMidTwo": {
-  "triangles": 34,
+  "triangles": 35,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyWhite"
@@ -9972,7 +10079,7 @@
   "radius": 189.5
  },
  "ARGAyTarnish515_WallWide": {
-  "triangles": 683,
+  "triangles": 682,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -9986,7 +10093,7 @@
   "radius": 192.4
  },
  "ARGAyTarnish65_LilyWall": {
-  "triangles": 2466,
+  "triangles": 2467,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10087,7 +10194,7 @@
   "radius": 117.4
  },
  "ARGAyTarnish65_StripMidTwo": {
-  "triangles": 34,
+  "triangles": 35,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyWhite"
@@ -10113,7 +10220,7 @@
   "radius": 117.7
  },
  "ARGAyTarnish65_WallDoor": {
-  "triangles": 696,
+  "triangles": 700,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10178,7 +10285,7 @@
   "radius": 164.2
  },
  "ARGAyTarnish665_PierOut": {
-  "triangles": 580,
+  "triangles": 583,
   "sheets": [
    "Ayleid\\AyTrim"
   ],
@@ -10190,7 +10297,7 @@
   "radius": 168.1
  },
  "ARGAyTarnish665_WallArch0": {
-  "triangles": 540,
+  "triangles": 541,
   "sheets": [
    "Ayleid\\AyFlood",
    "Ayleid\\AyTrim",
@@ -10323,11 +10430,11 @@
    "Ayleid\\AyWhite"
   ],
   "middle": [
-   4.1,
-   1.0,
+   2.4,
+   -1.9,
    2.8
   ],
-  "radius": 62.0
+  "radius": 61.6
  },
  "ARGAyTiledPorch": {
   "triangles": 3671,
@@ -10991,7 +11098,7 @@
   "radius": 36.6
  },
  "ARGAyWelkyndCup": {
-  "triangles": 2956,
+  "triangles": 3796,
   "sheets": [
    "Ayleid\\AyTrim",
    "Ayleid\\AyWelk",

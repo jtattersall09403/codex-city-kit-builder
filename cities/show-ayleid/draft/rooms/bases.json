@@ -409,7 +409,7 @@
   "obnd": [
    -84,
    8,
-   -93,
+   -94,
    84,
    143,
    -9
@@ -2066,6 +2066,32 @@
    3
   ]
  },
+ "ARGAyFossilBand1": {
+  "edid": "ARGAyFossilBand1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFossilBand1.nif",
+  "obnd": [
+   -108,
+   0,
+   -13,
+   105,
+   22,
+   23
+  ]
+ },
+ "ARGAyFossilBand2": {
+  "edid": "ARGAyFossilBand2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFossilBand2.nif",
+  "obnd": [
+   -108,
+   0,
+   -12,
+   108,
+   19,
+   20
+  ]
+ },
  "ARGAyFringeWell0": {
   "edid": "ARGAyFringeWell0",
   "sig": "STAT",
@@ -2129,6 +2155,19 @@
    63,
    65,
    314
+  ]
+ },
+ "ARGAyGalleryVolutes": {
+  "edid": "ARGAyGalleryVolutes",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyGalleryVolutes.nif",
+  "obnd": [
+   -67,
+   3,
+   249,
+   67,
+   67,
+   298
   ]
  },
  "ARGAyGateLily": {
@@ -4991,6 +5030,71 @@
    13
   ]
  },
+ "ARGAyTarnish-235_PierUpHalf": {
+  "edid": "ARGAyTarnish-235_PierUpHalf",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-235_PierUpHalf.nif",
+  "obnd": [
+   -30,
+   0,
+   0,
+   30,
+   29,
+   105
+  ]
+ },
+ "ARGAyTarnish-235_PierUpIn": {
+  "edid": "ARGAyTarnish-235_PierUpIn",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-235_PierUpIn.nif",
+  "obnd": [
+   0,
+   0,
+   0,
+   30,
+   30,
+   105
+  ]
+ },
+ "ARGAyTarnish-235_PierUpOut": {
+  "edid": "ARGAyTarnish-235_PierUpOut",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-235_PierUpOut.nif",
+  "obnd": [
+   -30,
+   -30,
+   0,
+   30,
+   30,
+   105
+  ]
+ },
+ "ARGAyTarnish-235_StripTop": {
+  "edid": "ARGAyTarnish-235_StripTop",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-235_StripTop.nif",
+  "obnd": [
+   -105,
+   0,
+   0,
+   105,
+   17,
+   105
+  ]
+ },
+ "ARGAyTarnish-235_StripTopTwo": {
+  "edid": "ARGAyTarnish-235_StripTopTwo",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-235_StripTopTwo.nif",
+  "obnd": [
+   -105,
+   -52,
+   0,
+   105,
+   17,
+   105
+  ]
+ },
  "ARGAyTarnish-85_PierUpHalf": {
   "edid": "ARGAyTarnish-85_PierUpHalf",
   "sig": "STAT",
@@ -5530,10 +5634,10 @@
   "model": "Argonia\\Ayleid\\ARGAyTideColony.nif",
   "obnd": [
    -35,
-   -38,
+   -42,
    -28,
-   43,
    39,
+   38,
    34
   ]
  },
