@@ -173,6 +173,14 @@ def bridge(L, rise, sag, seed, w=1.4):
             craft.turns(m,p,Z,.092,.092,3,.014,ROPE)
             craft.turns(m,(x,y+side*.126,z-.117),(0,1,0),.14,.18,3,.018,ROPE)
             if prev is not None:
+                # A bight of the hauling rope hangs to dry on the upper rail.
+                if (i+side+seed)%2:
+                    loop = np.linspace(0,math.tau,20)
+                    fall = R.uniform(.34,.92)
+                    t = np.c_[x+.13*np.cos(loop),y+side*(.112+.036*np.sin(3*loop)),
+                              z+.56-fall*(1-np.sin(loop))*.5]
+                    craft.rope(m,t,.021,ROPE,sides=6,tail=False)
+                    craft.rope(m,[p,t[5],t[4]],.022,ROPE,sides=5,tail=False)
                 craft.rope(m,craft.sag(prev,p,R.uniform(.09,.17),7),.024,ROPE,sides=5,tail=False)
             if (seed+i+side)%3:
                 a = np.array([x,y+side*.125,z-.19])
@@ -257,7 +265,9 @@ def cradle():
     from vs_stock import CLOTH, DYES, tube
     a,t = np.meshgrid(np.linspace(0,math.tau,25),np.linspace(-.54,.54,19))
     b = np.exp(-((abs(t)-.30)/.049)**2)
-    radius = .198-.018*b+.005*np.sin(5*a+13*t)+.005*np.sin(27*t)
+    radius = .202-.026*b+.007*np.sin(5*a+13*t)+.009*np.sin(27*t)
+    radius += .014*np.sin(9*a+4*t)*np.clip((abs(t)-.36)*6,0,1)
+    t += np.sign(t)*.019*np.cos(7*a+2*t)*np.clip((abs(t)-.41)*8,0,1)
     x,z = 1.36,.78
     p = np.stack((x+radius*np.cos(a),t,z+radius*np.sin(a)),2)
     uv = np.stack((.125+.084*t,DYES.v("hide",.28+.064*a)),2)
@@ -281,6 +291,13 @@ def cradle():
         for h in (.716,.843):
             craft.member(m,(1.557,.3*s-.076,h),(1.557,.3*s+.076,h),.026,.025,BRZ,"plate",arris=.004)
         craft.member(m,(1.569,.3*s,.724),(1.569,.3*s,.799),.013,.016,BRZ,"bar",arris=0.)
+    # A folded lip and two courses of saddle stitching under the straps.
+    for i in (-1,0):
+        tube(m,DARK.mat,p[i],.009,5,.77)
+    for k in (5,6):
+        tube(m,ROPE.mat,p[:,k],.006,4,(1.27,.97,.61))
+    for a,b in zip(p[::2,5],p[::2,6]):
+        tube(m,ROPE.mat,[a,a+[.004,.01,.011],b+[.004,.02,.007],b],.004,4,1.21)
     m.solid((x,0,z),(.34,1.06,.35))
     return m
 
@@ -444,6 +461,22 @@ def pennon(w=.76,h=6.8,seed=1):
         wear=np.isin(ids,edge_ids)
         c[faces]*=np.where(wear[...,None],np.array([.79,1.36,1.53]),1.)
         m.parts.setdefault(CLOTH,[]).append((xyz[keep],st[keep],c[keep],n[keep]))
+        # Fibres can only start on surviving triangles. Each attached
+        # filament turns with the wind and tapers into a single thread.
+        from vs_stock import tube
+        rng_edge = np.random.default_rng(seed*31+j)
+        kept = set(faces[keep[faces]])
+        for (a,b),index in edges.items():
+            if index not in kept or rng_edge.random()>.28:
+                continue
+            root = xyz[index,np.flatnonzero(ids[index]==a)[0]]
+            if root[2]>-.14*h:
+                continue
+            fall = rng_edge.uniform(.034,.253)
+            lean = wind*rng_edge.uniform(-.048,.123)
+            curve = np.array([root,root+[lean*.37,-.034,-fall*.41],
+                              root+[lean,-.047,-fall]])
+            tube(m,ROPE.mat,curve,[.006,.004,.0017],3,(1.23,.36,.29))
         for i in range(1,hi-lo,2):
             a = p[-1,i]
             if not np.any(np.all(xyz[keep]==a,axis=2)):
@@ -483,4 +516,46 @@ def broken_coping(w=4.8, seed=18):
                   (x+.09,-r-.17,h+.08,.058),(x+.22,-r-.137,h-.24,.035),
                   (x+.36,-r-.105,h-.39,.026),(x+.42,-r+.13,h-.55,.008)]
             root._limb(m,rng,line,6,3)
+    return m
+
+
+def rain_joint(seed,drop):
+    """A joint below an overflowing spout, local -y facing the street."""
+    import vs_green as green
+    from vs_scarp import _moss, _tangle
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    front = np.array([0.,-1.,0.])
+    _moss(m,rng,np.array([0.,.011,-.065]),front,1.67,.71)
+    for j in range(3):
+        at = np.array([-.51+.5*j,.018,.009])
+        _tangle(m,rng,at,front,drop*rng.uniform(.53,1.25),rng.uniform(.68,1.26))
+        m.add(green.fringe(.69,drop*rng.uniform(.29,.81),seed+j*71),at)
+    # Glossy new shoots emerge just above the wet line.
+    for j in range(16):
+        root = np.array([rng.uniform(-.79,.79),.047,-.042])
+        green._leaf(m,root,rng.uniform(-1.29,1.29),rng.uniform(.31,.91),.23,rng)
+    return m
+
+
+def tread_wash(seed):
+    """Collapsed ridges of mud in front of the flight and on the two wheel tracks."""
+    from vs_stock import ASH
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    for j in range(45):
+        y = rng.uniform(-16.56,-7.08)
+        centre = 1.74+.64*math.sin((y+14)*.23)+.052*math.sin(y*1.63)
+        x = centre+(-1)**j*rng.uniform(.87,1.27)
+        if j%4==0:
+            x,y = rng.uniform(-1.48,1.48),rng.uniform(-8.87,-7.34)
+        u,v = np.meshgrid(np.linspace(-1.,1.,9),np.linspace(-1.,1.,14))
+        width = rng.uniform(.067,.27)
+        length = rng.uniform(.18,.73)
+        a = x+width*u+.07*np.sin(3*v+j)+.052*v
+        b = y+length*v
+        h = rng.uniform(.044,.109)*(1-u*u)*(1-v*v)
+        h += rng.uniform(-.009,.02,u.shape)-.017*(u**4+v**4)
+        p = np.stack([a,b,h],2)
+        m.grid(ASH,p,p[...,:2]*1.38,rng.uniform(.47,1.52,(*u.shape,1))*[.32,.208,.122])
     return m

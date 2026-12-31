@@ -73,6 +73,10 @@ def towers():
                     s.put(f"TowerLock{j}{v}{k}",
                           lambda seed=seed,drop=drop:G.fringe(1.36,drop,seed),
                           x+offset*math.cos(a),y+offset*math.sin(a),a,Z0+h-.012)
+    for i,(x,y,a,drop) in enumerate(((-9.01,-11.73,0,2.41),(-12.42,-11.73,0,2.86),
+                                    (-7.47,-10.11,P2,2.32),(8.58,-7.13,0,2.67),
+                                    (13.48,-7.13,0,2.91),(7.07,-5.19,-P2,2.51))):
+        s.put(f"RainJoint{i}",lambda i=i,drop=drop:R.rain_joint(372+i,drop),x,y,a,Z0+3.946)
     s.put("Chimney30", lambda: T.chimney(3.2, .9), -12.6, 5.6, 0., Z0+20.)
 
 
@@ -81,13 +85,14 @@ def street():
     for north in (False, True):
         s.put("StreetPaving"+("North" if north else ""), lambda n=north: V.section(paving, 11., far=n), 0, 0)
     dz = lambda x, y: .05*(abs(x)/6.)**2+.16*S.np.exp(-((abs(x)-6.6)/.7)**2)*(1+.5*S.np.sin(y*.7))+.09*S.noise2(x, y, 4)-.05
-    silt = lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), col=(.52, .44, .34), cell=.75, solid=False)
+    silt = lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), col=(.52, .44, .34), cell=.36, solid=False)
     for north in (False, True):
         s.put("StreetSilt"+("North" if north else ""), lambda n=north: V.section(silt, 11., far=n), 0, 0, 0, Z0+.06)
     # Two courses of the old road bend past the packers' fire.
     s.put("Approach", lambda: W.paving([(-5.2, -30), (.1, -30), (4.2, -21.), (4.2, -17.02),
                                         (-1.8, -17.02), (-1.8, -21.)],
                                        Z0+.045, seed=23, gone=0., kerb=True, col=.75, cell=1.5), 0, 0)
+    s.put("TreadWash",lambda:R.tread_wash(377),0,0,0,Z0+.06)
     s.put("Ruts", R.ruts, 0., 0., 0., Z0+.06)
     # the block where riders got down, and the long stair up to it
     s.put("GreatBlock", R.landing, 0, 3, 0, Z0)

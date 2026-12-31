@@ -743,6 +743,78 @@
    5
   ]
  },
+ "ARGVsRainJoint0": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -31,
+   -178,
+   70,
+   26,
+   8
+  ]
+ },
+ "ARGVsRainJoint1": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -59,
+   -31,
+   -249,
+   64,
+   26,
+   14
+  ]
+ },
+ "ARGVsRainJoint2": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -72,
+   -28,
+   -174,
+   78,
+   26,
+   9
+  ]
+ },
+ "ARGVsRainJoint3": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -86,
+   -26,
+   -214,
+   69,
+   26,
+   10
+  ]
+ },
+ "ARGVsRainJoint4": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -65,
+   -29,
+   -227,
+   62,
+   26,
+   12
+  ]
+ },
+ "ARGVsRainJoint5": {
+  "model": "Argonia\\Velothi\\ARGVsRainJoint5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -37,
+   -221,
+   75,
+   26,
+   14
+  ]
+ },
  "ARGVsChimney30": {
   "model": "Argonia\\Velothi\\ARGVsChimney30.nif",
   "sig": "STAT",
@@ -785,10 +857,10 @@
   "obnd": [
    -455,
    -1183,
-   -9,
-   455,
-   760,
-   7
+   -7,
+   453,
+   783,
+   10
   ]
  },
  "ARGVsStreetSiltNorth": {
@@ -796,11 +868,11 @@
   "sig": "STAT",
   "obnd": [
    -455,
-   759,
-   -9,
-   455,
-   1600,
-   7
+   757,
+   -7,
+   453,
+   1603,
+   10
   ]
  },
  "ARGVsApproach": {
@@ -813,6 +885,18 @@
    314,
    -1171,
    106
+  ]
+ },
+ "ARGVsTreadWash": {
+  "model": "Argonia\\Velothi\\ARGVsTreadWash.nif",
+  "sig": "STAT",
+  "obnd": [
+   -118,
+   -1188,
+   -4,
+   271,
+   -489,
+   9
   ]
  },
  "ARGVsRuts": {
@@ -929,7 +1013,7 @@
   "obnd": [
    -18,
    -64,
-   -53,
+   -56,
    646,
    64,
    166
@@ -953,7 +1037,7 @@
   "obnd": [
    -18,
    -64,
-   -54,
+   -48,
    594,
    64,
    168
@@ -1362,7 +1446,7 @@
    -96,
    -50,
    -2,
-   111,
+   112,
    50,
    185
   ]

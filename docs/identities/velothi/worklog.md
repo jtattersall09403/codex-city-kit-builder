@@ -439,3 +439,9 @@ Sea Tombs rose to 93 overall and 95.5 on detail. Eight views checked. The new Vs
 Bala Karag now passes as a complete scene. Sea Tombs scored 95 / 96.8 from eight views and all three rooms pass. The gate now carries the broken outer stones and roots. The causeway has raised chipped kerbs and the landing opens between clumps of rock and palms. The reader still sees regular kerbs, some uniform wear and a plain bridge spring. Ten browser door walks passed. A palm crossed the extra side view so a ninth inspection looks from the approach. The registry caught 20 free plant heights outside their species ranges. Resized the landing plants and regenerated plants.json. The registry passed. The score is for the built scene before this adjustment. Free vegetation is excluded by the lead. Keep this build. Next return to High Doors. Its two rooms already pass.
 
 8 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 9 short readings block handover.
+
+### 31 December 2026 at 13:12 UTC
+
+High Doors rose from 87 / 89.17 to 93 / 94.3. Checked eight views. Bleached loose yarn and knots on the high pennons, falling roots and shoots on the returns, bights of rope beside the hired planks and stitches on the rolled hide. The local trial needed the current VsLeaf material. Repacked with the complete sheets. The smooth wheel cuts and abrupt mud edges remain the weakest square, followed by the thin packers' baggage. Rebuild those next. The preceding 61684b00 source and 3bfe8f8f export verified 797 files, eight new pictures and all ten island doors after the plant correction.
+
+8 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 9 short readings block handover.
