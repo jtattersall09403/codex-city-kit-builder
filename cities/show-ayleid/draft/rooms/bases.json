@@ -1057,12 +1057,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCrownLeaf0.nif",
   "obnd": [
-   -131,
-   -52,
-   -65,
-   193,
-   113,
-   225
+   -119,
+   -53,
+   -59,
+   115,
+   138,
+   182
   ]
  },
  "ARGAyCrownLeaf1": {
@@ -1070,12 +1070,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCrownLeaf1.nif",
   "obnd": [
-   -20,
-   -47,
-   -44,
-   166,
-   120,
-   247
+   -40,
+   -25,
+   -85,
+   173,
+   112,
+   178
   ]
  },
  "ARGAyCrownLeaf3": {
@@ -1083,12 +1083,64 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCrownLeaf3.nif",
   "obnd": [
-   -95,
-   -47,
-   -54,
-   114,
+   -114,
+   -41,
+   -65,
+   143,
+   138,
+   251
+  ]
+ },
+ "ARGAyCrownLeaf4": {
+  "edid": "ARGAyCrownLeaf4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf4.nif",
+  "obnd": [
+   -147,
+   -30,
+   -77,
+   169,
+   121,
+   215
+  ]
+ },
+ "ARGAyCrownLeaf5": {
+  "edid": "ARGAyCrownLeaf5",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf5.nif",
+  "obnd": [
+   -45,
+   -48,
+   -102,
+   136,
+   157,
+   226
+  ]
+ },
+ "ARGAyCrownLeaf7": {
+  "edid": "ARGAyCrownLeaf7",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf7.nif",
+  "obnd": [
+   -157,
+   -39,
+   -92,
+   170,
+   122,
+   186
+  ]
+ },
+ "ARGAyCrownLeaf8": {
+  "edid": "ARGAyCrownLeaf8",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf8.nif",
+  "obnd": [
+   -134,
+   -66,
+   -76,
+   121,
    127,
-   268
+   175
   ]
  },
  "ARGAyCrush1": {
@@ -1739,6 +1791,19 @@
    101,
    203,
    254
+  ]
+ },
+ "ARGAyDripRoll": {
+  "edid": "ARGAyDripRoll",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyDripRoll.nif",
+  "obnd": [
+   -283,
+   -283,
+   -23,
+   283,
+   283,
+   0
   ]
  },
  "ARGAyDrumScatter": {
@@ -4126,7 +4191,7 @@
   "model": "Argonia\\Ayleid\\ARGAyRainSeams.nif",
   "obnd": [
    -278,
-   -279,
+   -280,
    20,
    278,
    278,
@@ -4599,6 +4664,71 @@
    21,
    21,
    199
+  ]
+ },
+ "ARGAySpreadingRoot0": {
+  "edid": "ARGAySpreadingRoot0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpreadingRoot0.nif",
+  "obnd": [
+   -77,
+   -2,
+   -4,
+   70,
+   83,
+   95
+  ]
+ },
+ "ARGAySpreadingRoot1": {
+  "edid": "ARGAySpreadingRoot1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpreadingRoot1.nif",
+  "obnd": [
+   -77,
+   -5,
+   -3,
+   77,
+   78,
+   95
+  ]
+ },
+ "ARGAySpreadingRoot2": {
+  "edid": "ARGAySpreadingRoot2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpreadingRoot2.nif",
+  "obnd": [
+   -80,
+   0,
+   -2,
+   75,
+   76,
+   92
+  ]
+ },
+ "ARGAySpreadingRoot3": {
+  "edid": "ARGAySpreadingRoot3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpreadingRoot3.nif",
+  "obnd": [
+   -64,
+   -4,
+   -2,
+   81,
+   84,
+   99
+  ]
+ },
+ "ARGAySpreadingRoot4": {
+  "edid": "ARGAySpreadingRoot4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpreadingRoot4.nif",
+  "obnd": [
+   -84,
+   -2,
+   -5,
+   71,
+   84,
+   102
   ]
  },
  "ARGAyStair": {

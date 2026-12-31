@@ -1,6 +1,6 @@
 # Aransel · the court below the reeds
 
-Work in progress on [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26). These are renders of the original kit. These quick views omit the large marsh plants, posed dead and held goods. The explorer places stand-ins for the furnishings and loose goods from the room records. The sky and lighting are previews.
+Work in progress on [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26). These are renders of the original kit. The quick views omit the large marsh plants and posed dead. The indoor views include the explorer's stand-ins for held furniture and loose goods. The sky and lighting are previews.
 
 ## The ward
 
@@ -19,6 +19,12 @@ The open ring drains through the eight-petalled floor. Silver pins mark the two 
 One stone has tipped. Its collar lies beside the two bent pins, still attached by the short chain.
 
 ![A broken mount with the collar lying on the flags](aransel-the-fallen.jpg)
+
+## The workbench in the kit renderer
+
+The study camera now shows the measured props in their explorer positions. The wider view below shows the same eight stand-ins as the explorer capture.
+
+![The measured goods alongside the Sculptor's Knife](aransel-silver.jpg)
 
 ## The workbench in the explorer
 
