@@ -130,29 +130,75 @@ def oil_jar(scale=1.):
     bays.spun(m, (0, 0, 0), [(r*scale, z*scale, k) for r, z, k in ((.22, 0, "plain"), (.24, .055, "mould"), (.23, .09, "plain"), (.35, .24, "wells"), (.362, .34, "wells"))], 20)
     for i in range(10):
         a = math.tau*i/10
-        p = [np.array((r*math.cos(a), r*math.sin(a), z))*scale for r, z in ((.23, .08), (.36, .23), (.382, .34), (.37, .46), (.346, .55))]
+        p = [np.array((r*math.cos(a), r*math.sin(a), z))*scale for r, z in ((.23, .08), (.36, .23), (.382, .34), (.37, .46), (.31, .55))]
         sweep(m, TRIM, p, np.array([(.092, 0), (.04, .026), (0, .045), (-.04, .026), (-.092, 0)])*scale, up=(math.cos(a), math.sin(a), 0), row=bays.band('plain'), scale=[.35, .92, 1, .6, .04])
+    import bloom_ay as bloom
+    for i in range(10):
+        a=math.tau*(i+.5)/10
+        d=np.array([math.cos(a),math.sin(a),0.])
+        path=np.array([d*r+[0,0,z] for r,z in ((.34,.32),(.365,.39),(.35,.48),(.33,.54),(.284,.62),(.228,.675))])
+        bloom.bead(m,path*scale,.012*scale,WHITE,d,.81,[1.,1.,.87,.81,.92,.73],n=6)
+        bloom.folio(m,path[1]*scale,path[-1]*scale,d,.037*scale,.049*scale,.01,WHITE,.78,5)
     m.solid((0, 0, .4*scale), (.64*scale, .64*scale, .8*scale))
     return m
 
 
 def rest(w=1.6):
-    m = W.bench(w)
-    slab(m, TRIM, -w/2, -.30, w/2, -.20, .39, .86, .03, row=bays.band('wells'))
-    for side in (-1, 1):
-        x = side*(w/2-.07)
-        slab(m, TRIM, x-.07, -.2, x+.07, .2, .42, .68, .024, row=bays.band('knots'))
-        sweep(m, TRIM, [(side*r*w, -.25, h) for r, h in ((.47, .65), (.49, .88), (.34, .93), (.16, 1.06), (0, 1.08))], [(-.045, -.066), (.045, -.066), (.066, .066), (-.066, .066)], up=(0, 1, 0), row=bays.band("mould"))
-    m.solid((0, -.25, .64), (w, .1, .46))
+    """A pierced stone seat with a folded crest and returning arms."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    m=W.bench(w)
+    for side in (-1,1):
+        x=side*(w/2-.073)
+        d=np.array([side,0.,0.])
+        # The loop springs out of the seat and returns around an opening.
+        P=[(x,y,h) for y,h in ((-.19,.43),(-.23,.62),(-.22,.82),(-.16,.87),
+                               (-.095,.73),(.055,.69),(.168,.64),(.195,.55),
+                               (.17,.49),(.12,.475),(.07,.52),(.094,.57))]
+        bloom.bead(m,P,.064,FLOOD,d,.92,n=10,depth=1.16)
+        for sign in (-1,1):
+            bloom.bead(m,np.array(P)+sign*d*.071,.017,WHITE,d,.89,n=6)
+        for k in (0,1,2):
+            bloom.folio(m,(x,-.195,.458),(x,-.11+.108*k,.678-k*.021),
+                        (0,1,0),.048,.036,.01,WHITE,.91)
+        arch=np.array([(side*r*w,-.239,h) for r,h in
+                       ((.458,.45),(.46,.86),(.42,.922),(.34,.933),(.23,.909),
+                        (.15,.954),(.072,1.054),(0.,1.096))])
+        bloom.bead(m,arch,.053,FLOOD,n=9)
+        bloom.bead(m,arch+[0.,.043,-.052],.031,WHITE,n=7)
+        # Fan ribs meet at the lower rail with daylight between them.
+        for k in range(4):
+            u=np.linspace(0.,1.,8)
+            a=side*w*(.093+.089*k)
+            x0=side*w*(.211+.061*k)
+            z=.43+u*(.588-.097*math.sin(k*.94))
+            p=np.stack([x0+(a-x0)*u**1.64,-.239+.036*np.sin(u*math.pi),z],1)
+            bloom.bead(m,p,.037,WHITE,n=6)
+            bloom.folio(m,p[1],p[-2],(0,1,0),.059,.032,.035,FLOOD,.97)
+        foot=side*w*.34
+        for sign in (-1,1):
+            bloom.folio(m,(foot,.166,.015),(foot+.073*sign,.198,.369),
+                        (0,1,0),.074,.031,.026,FLOOD,.91)
+        slab(m,TRIM,foot-.126,-.21,foot+.126,.21,0.,.074,.017,.81,row=bays.band('mould'))
+        m.solid((x,0,.559),(.13,.4,.26))
+    bloom.folio(m,(0,-.225,.408),(0,-.228,1.11),(0,1,0),.136,.041,.012,WHITE,.92,12)
+    m.solid((0,-.235,.68),(w,.1,.51))
     return m
 
 
 def cup(live=True):
     m = Mesh()
     bays.spun(m, (0, 0, 0), [(.21, 0, 'plain'), (.2, .07, 'mould'), (.114, .11, 'plain'), (.12, .18, 'flutes'), (.23, .245, 'wells'), (.27, .345, 'wells'), (.23, .34, 'plain'), (.08, .23, 'plain')], 16)
+    import bloom_ay as bloom
+    for i in range(12):
+        a=math.tau*i/12
+        d=np.array((math.cos(a),math.sin(a),0.))
+        bloom.folio(m,d*.107+[0,0,.092],d*.244+[0,0,.436+.034*(i%2)],d,.071,.071,.058,WHITE,.98)
     if live:
         W.crystal(m, (0, 0, .24), .64, .135, (.39, .06))
         W.crystal(m, (-.09, .06, .25), .33, .075, (-.25, .2))
+    for j,(_,_,c,_) in enumerate(m.parts.get(WELK,())):
+        c*=np.array([.19,.68,1.])*(.14,.39,.07,.29,.55,.18)[j%6]
     m.solid((0, 0, .17), (.36, .36, .34))
     return m
 
@@ -291,4 +337,54 @@ def stair_lip(width=2.4,n=8,depth=.25,rise=.15):
         for j in range(6):
             bays.block(m,(x+g.random()*width/3,y-.012,top-.075),g,.067,SILT,.7)
     m.solid((0,y-.049,(top-4.5)/2),(width,.202,4.5+top))
+    return m
+
+
+def coffer_rose(seed=0):
+    """A raised central flower surrounded by four pairs of folded leaves."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    m=Mesh()
+    g=bays.rng(f"bath rose {seed}")
+    for i in range(8):
+        a=i*math.pi/4
+        u=np.array([math.cos(a),math.sin(a),0])
+        d=np.array([0,0,-1.])
+        at=np.array([0.,0.,.421])
+        bloom.folio(m,at+u*.045,at+u*.443,d,.112,.082,.067,WHITE,.84)
+        for sign in (-1,1):
+            v=np.cross(u,d)*sign
+            b=u*.48-d*.28
+            tip=u*.805+v*.246-d*.29
+            bloom.folio(m,b,tip,d,.071,.059,.065,FLOOD,.72,5)
+    for i in range(4):
+        u=np.array([math.cos(i*math.pi/2),math.sin(i*math.pi/2),0])
+        v=np.cross(u,[0.,0.,1.])
+        for r,z in ((1.2,.012),(.84,.147),(.469,.294)):
+            p=np.linspace(-r,r,7)
+            P=r*u+p[:,None]*v+np.array([0.,0.,z])
+            P[:,2]-=g.random(len(p))*.016
+            bloom.bead(m,P,.047,FLOOD,(0,0,-1),g.uniform(.64,.93),n=6)
+    return m
+
+
+def well_growth(seed=0):
+    """Trails led from the sunlit drum to several breaks in the wheel."""
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"water trails {seed}")
+    for j in (0,1,2,6,7,8,11,12):
+        a=math.tau*j/13
+        d=roots.direction(a)
+        v=roots.direction(a+math.pi/2)
+        for k in range(2):
+            span=g.uniform(1.2,3.37)
+            t=np.linspace(0.,1.,14)
+            p=(1.31-.36*np.sin(1.76*t)-.16*k*t)[:,None]*d+v*(.13*np.sin(8*t+j))[:,None]
+            p[:,2]=.42-span*t
+            roots._root(bays.m_cover(m),p,.041*(1.-.95*t),5,a,.72)
+            for idx in (3,6,9):
+                roots._ivy(m,g,p[idx],-d,g.uniform(.14,.29),g.uniform(.42,.86))
+            if not k:
+                roots._canopy(bays.m_cover(m),g,p[4],.39)
     return m

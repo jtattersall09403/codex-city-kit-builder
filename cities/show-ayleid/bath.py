@@ -32,6 +32,7 @@ def outside():
     P.put("AyBathThreshold",B.threshold,0.,-15.37,Y0)
     P.put("AyBathWetSteps", lambda: W.steps(2.6,1.5,.25,.1875,False),0,-11.94,0.,math.pi)
     west_altar(P)
+    P.put("AySpringMoss",B.offerings_bank,-15.12,0,Y0,-math.pi/2)
     g = bays.rng("bath")
     columns = [(-7.,5.,0.,1.6,.38),(-3.4,8.2,4.9,.8,.75),(1.8,8.6,0.,1.18,1.54),
                (6.4,5.4,0.,-2.13,.43),(8.4,-1.6,4.,.72,.96),(5.,-6.2,0.,-2.46,.1),
@@ -49,6 +50,7 @@ def outside():
     for side in (-1,1):
         for i,(x,y,a) in enumerate(((0.,-13.45,0.),(13.45*q,13.45*q,math.pi*.75),(13.45*q,-13.45*q,math.pi/4))):
             w,h=(2.4,.95) if i==2 else (3.,1.)
+            P.put(f"AyStairScreen{int(i==2)}{int(side>0)}",lambda:B.stair_screen(side,w,h),x,y,1.5-h,a)
             P.put(f"AyBathCheek{int(i==2)}{int(side>0)}",lambda:B.stair_wall(side,w,h),x,y,1.5-h,a)
     P.doors.append(dict(slot="ayleid/bath",base="AyLeaf",at=[16.9*q,-16.9*q,.55],
                         turn=math.pi/4,to="BathHalls",says="down to the bath halls"))
@@ -120,6 +122,7 @@ def outside():
             P.put(f"AyBankEnd{i}",lambda:B.end_wall(i),cx+3.15*side,6.,.35,-side*math.pi/2)
         for side in (-1,1):
             k = (i+(side>0))%3
+            P.put(f"AySpandrel{k}",lambda:B.splays(k),cx,6+side*2.05,.35,0 if side>0 else math.pi)
             P.put(f"AyFloodRoll{k}",lambda:B.arcade_face(k),cx,6+side*2.05,.35,0 if side>0 else math.pi)
             P.put(f"AyBankRoots{k}",lambda k=k: B.tangle(k),
                   cx,6+side*2.11,5.94,math.pi if side<0 else 0)
@@ -198,6 +201,7 @@ def inside():
         gy = j+int(name.startswith("warm"))
         h.set(gx, gy, ceil="none")
         h.put("AyLightWheel", B.grille, gx*3, gy*3, 1.5, angle)
+        h.put("AyWellTrails", B.well_growth, gx*3,gy*3,1.5,angle)
         tint = (1., .95, .54) if name.startswith("warm") else (.67, 1., .82)
         h.light((gx*3-.13, gy*3+.25, 3.36), tint, 2260, 10.6, "day through bronze leaves", True, 1.2)
         if name.startswith("warm"):
@@ -225,6 +229,8 @@ def inside():
     h.lamp((12, 12), "e", along=-.71, watts=54.)
     h.finish()
     for key,x,y,z,a in list(h.refs):
+        if key.startswith("AyCeilCoffer") and z>1.4 and y>=30:
+            h.put("AyCofferRose", B.coffer_rose,x,y,z,a)
         if key=="AyBathMouth":
             h.put("AyDiveFrame", B.dive_frame,x,y,z,a)
     h.bearing(*[(i, j) for i, j, f in h.cells])
@@ -267,8 +273,8 @@ def inside():
     h.goods({"hung":"n","in":"zone:warm hall ledge","along":.56667,"height":1.67},
             ["Skyrim.esm:0877AB"],"The Bather’s Ring on its silver eye above the warm ledge. A single silver garnet ring to receive faster healing in the game plugin.",
             "clothes","few",wide=.32)
-    h.thing("night-light", "AyWelkyndCup", B.cup, .91, 36.34, -3., pi, role="light", size=(.54, .54, .88), why="a low crystal picks out the Bather's Ring", tried="held standing lamps are tall iron")
-    h.light((.75, 36.02, -2.35), (.29, .73, 1.), 60, 4.25, "welkynd in a flower cup")
+    h.thing("night-light", "AyWelkyndCup", B.cup, .977, 36.34, -3., pi, role="light", size=(.61, .61, .88), why="a low crystal picks out the Bather's Ring", tried="held standing lamps are tall iron")
+    h.light((.62, 35.98, -2.18), (.22, .66, 1.), 17, 3.75, "welkynd in a flower cup")
     for k, (x, y, s) in enumerate(((6.48, 35.5, 1.23), (5.66, 35.19, .92), (5., 35.63, .69))):
         h.thing("oil-"+str(k), "AyBathOil"+str(k), lambda s=s:B.oil_jar(s), x, y, -3., pi, role="dressing", size=(.86*s, .86*s, .8*s),
                 why = "three graduated vessels for scenting the hot pool", tried="held clay urns lack silver lips")
@@ -348,4 +354,43 @@ CLOSE["inside"].update({
     "below-the-steps": ((1.55,30.32,-3.52),(-.21,33.92,-4.29),21),
     "at-the-tide": ((2.83,32.96,-2.92),(4.5,34.5,-3.03),33),
     "to-the-oils": ((1.33,31.95,-2.73),(4.76,35.83,-1.73),21),
+})
+CLOSE["inside"].update({
+    "at-the-seat": ((2.14,35.23,-2.34),(2.97,36.81,-2.36),29),
+    "the-blue-flower": ((.03,34.88,-2.18),(.93,36.35,-2.58),32),
+    "over-the-ledge": ((1.18,32.53,-2.45),(3.22,34.04,1.34),23),
+    "the-wheel": ((4.66,31.68,-2.42),(3.23,33.24,1.46),24),
+    "carved-and-drowned": ((5.4,31.4,-2.83),(2.8,36.,-1.39),17),
+})
+CLOSE["outside"].update({
+    "the-south-approach": ((-.72,-22.18,4.68),(1.62,-1.31,2.84),16),
+    "from-the-sedges": ((-3.32,-20.31,4.03),(.75,-.79,2.78),15),
+    "the-three-arches": ((-15.09,-13.64,4.16),(.09,-2.11,2.96),14),
+    "the-spring-bank": ((-14.26,-16.22,4.2),(-.38,-1.66,2.76),14),
+    "a-carved-rake": ((-3.1,-15.1,1.35),(-1.66,-14.24,1.26),33),
+    "the-inner-return": ((.35,-15.1,1.6),(1.67,-14.3,1.18),31),
+})
+CLOSE["inside"].update({
+    "the-bathers-seat": ((1.37,34.98,-1.93),(2.81,36.91,-2.37),31),
+    "a-hall-of-water": ((.33,29.39,-2.89),(3.81,33.72,-1.38),15,-1.25),
+    "the-immersion": ((1.21,30.07,-2.91),(3.9,34.1,-1.52),14,-1.1),
+    "the-deep-well": ((-1.41,30.57,-2.93),(3.66,34.67,-1.28),16,-1.22),
+    "the-dark-passage": ((5.48,30.46,-3.12),(7.42,29.93,-2.57),19),
+    "the-wall-lilies": ((2.44,35.1,-1.6),(3.44,37.4,-.76),22),
+    "the-foot-of-the-flight": ((.08,30.3,-3.97),(.34,33.3,-4.12),21),
+})
+CLOSE["outside"].update({
+    "over-the-wet-stair": ((-6.62,-19.71,4.54),(-1.06,-1.72,2.41),14),
+    "from-the-broken-reed": ((-9.24,-16.31,4.29),(-2.32,-2.17,2.53),13),
+    "the-leaf-stair": ((-2.56,-17.63,1.95),(.34,-14.33,1.37),23),
+    "on-the-inner-step": ((.35,-15.12,1.71),(1.62,-14.17,1.42),29),
+    "the-rising-ribs": ((-3.33,-14.61,1.31),(-1.65,-14.32,1.46),31),
+    "a-gift-of-silver": ((-11.58,-4.59,2.54),(-15.74,-1.14,2.33),24),
+    "the-arch-through-stone": ((-14.91,-12.1,3.87),(-1.9,-1.54,2.39),13),
+})
+CLOSE["outside"].update({
+    "the-western-shore": ((-19.88,-14.11,5.37),(-4.23,-1.16,2.47),17),
+    "side-of-the-spring": ((-16.24,-13.76,4.52),(-4.07,-.45,2.74),14),
+    "through-the-columns": ((-21.8,-9.6,4.31),(-3.6,.55,2.98),18),
+    "from-the-old-path": ((-12.4,-16.63,4.07),(-3.46,-2.43,2.4),13),
 })

@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**13:39 UTC.** New joint draft includes the carved grille, silver oil vessels, ring and stepped bases. Source `7b2d34191` and export `a2579925f` remain the previous verified pair with 897 files. Use the refresh script for the latest pair. Run the quick renderer with `DRESSED=1` after building to include measured props.
+**13:47 UTC.** Source `4ffdc7535` and export `406b81736` passed all 925 hashes. This includes the first revision of the carved grille, silver oil vessels, ring and stepped bases. The pierced seat, coffer flowers, new root fans and raised stair walls are in progress. Run the quick renderer with `DRESSED=1` after building to include measured props.
 
 The last published joint build produced 803 models, 68 distant versions and 54 texture maps from 26 sheets. The worst view used 409,808 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,848 built triangles and 5,042 for furnishings. All 764 exterior and 2,809 interior placements match the model set. All seven door pairs, 9,987 outdoor and 8,311 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
-| bath | 81 | 85.67 | Second reading. Join the trunks, deepen the stair panels and capitals and show the altar. |
+| bath | 92 | 93.75 | Third reading. Bring out the inner stair panels and show the altar with the arcade. |
 | BathHalls | 71 | 70.64 | First reading. Enrich the arch reveals, tide line, stair landing and furniture. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |

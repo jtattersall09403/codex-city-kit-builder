@@ -367,3 +367,7 @@ The first indoor export refused 6,330 triangles on the grille after backs were c
 ### 13:39 UTC · export after the grille correction
 
 All 58 tests, both bath routes, 18,298 exported walk probes, seven door pairs, furnishings, loose items, materials, water and shared work passed. All 3,573 placements resolve. Recomputed the bank and arcade visibility lists from the same eyes for the new bases. Preserve the reader’s two findings pending the next pictures. The sight and study checks remain open. Send this version to the lead for review while work continues on the branches, bench and ceiling.
+
+### 13:47 UTC · the parapets
+
+Verified 925 files from export 406b81736 matched source 4ffdc7535 and sent both to the lead. Third independent exterior reading 92 overall, 93.75 across the squares. Brought the tree roots over the parapet from the actual trunk, fanned the arcade and carried new bracts up the columns. Saved triangles on the repeated coping. The first view cost was 404,362 built triangles against 404,000. The next trial was 382,954 before export. Raised both runs of stair leaves so the treads no longer cover the relief. Added a pierced bench back, folded arm loops and lamp petals, coffer flowers and trails from the well. The lamp petals reached into the route. Set the cup directly below the ring, moved its light and checked the routes again. Kept the new altar moss clear of the jar after the furnishing proof found a raised foot. Both dedicated tests and all 28 settings passed.

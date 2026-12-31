@@ -45,7 +45,7 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
              (R+.014,.148,.38),(R+.11,.107,.76),(R+.128,.071,.41),
              (R+.169,.048,.34),(R+.19,-.04,.43),(R+.19,-.97,.27)]
     radius,z,tone=np.array(section).T
-    a=np.linspace(-span/2,span/2,37)
+    a=np.linspace(-span/2,span/2,21)
     groove=g.random((len(z),len(a)))**6
     groove[:,[0,-1]]=0
     rad=radius[:,None]-.012*groove
@@ -55,7 +55,7 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
     arc=np.r_[0,np.cumsum(np.hypot(np.diff(radius),np.diff(z)))]
     m.grid(FLOOD,P,np.stack(np.meshgrid(a*R/4,arc/4),2),tint,back=True)
     for i in range(5):
-        a=np.linspace(span*(i/5-.5)+.00022,span*((i+1)/5-.5)-.00022,7)
+        a=np.linspace(span*(i/5-.5)+.00022,span*((i+1)/5-.5)-.00022,5)
         radial=np.array([r-.071,r-.075,r-.05,r+.116,r+wide*.49,R-.14,R+.064,R+.082,R+.078])
         z=np.array([.92,.978,1.,1.,1.,1.,1.,.98,.924])
         damage=g.random((len(z),len(a)))**5
@@ -76,7 +76,7 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
             a=span*((i+.25+.5*row)/6-.5)
             u=np.array([math.cos(a),math.sin(a),0])
             v=np.array([-u[1],u[0],0])
-            t=np.linspace(-1,1,13)
+            t=np.linspace(-1,1,11)
             b=np.array([0.,.016,.032,.056,.082,.22,.31])[:,None]
             x=t*.301
             rise=.211*(1.-np.sqrt(1.-.993*t*t))
@@ -150,7 +150,7 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
             angle=math.tau*(i+.5)/12
             u=np.array([math.cos(angle),math.sin(angle),0.])
             v=np.array([-u[1],u[0],0.])
-            t=np.linspace(0,1,9)
+            t=np.linspace(0,1,7)
             reach=g.uniform(1.52,1.86) if i%2 else g.uniform(1.92,2.24)
             spine=r*(.81+1.32*t+.77*t**5-(1.95 if not i%2 else .45)*t**3)
             z=height-1.12+reach*t-(.21 if i%2 else 0)*t**9
@@ -165,7 +165,18 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
             m.poly(WHITE,p[-1,:-1],col=.72)
         m.lathe(TRIM,(0,0,height-1.13),[(r*s,h) for s,h in
                 [(.83,-.12),(1.08,-.081),(1.08,-.04),(.96,-.015),(1.12,.023),(1.14,.064),(.85,.103)]],
-                36,[.39,.67,.99,.45,.74,1.,.62])
+                24,[.39,.67,.99,.45,.74,1.,.62])
+    if not broken and lean:
+        # Narrow bracts knit each alternating course to the narrower neck.
+        import bloom_ay as bloom
+        for i in range(12):
+            u=roots.direction(math.tau*i/12)
+            v=np.cross(u,[0.,0.,1.])
+            b=u*(r*.876)+[0.,0.,height-1.33]
+            end=u*(r*1.48)+[0.,0.,height-.34]
+            bloom.folio(m,b,end,u,r*.24,r*.18,.077,FLOOD,.91,5)
+            line=np.array([b-u*.013,b+u*.071+[0,0,.41],end+u*.037])
+            bloom.bead(m,line,.018,WHITE,u,.91,n=4)
     for j in range(9):
         a=math.tau*(j+g.random())/9
         d=roots.direction(a)
@@ -319,8 +330,12 @@ def tangle(seed=0):
             roots._canopy(bays.m_cover(m),g,p[k],g.uniform(.69,1.12))
     for i in range(7):
         d=g.uniform(-1.,1.)
-        path=at+np.stack([d*u+.13*np.sin(6*u+i),.61*np.minimum(1.,u*3.8)+.093*np.sin(14*u+i),
-                          -g.uniform(1.37,5.85)*u**2.23+.11*np.sin(u*5)],1)
+        # Sweep out from the trunk above the highest parapet. Keep every
+        # junction above its coping and carry the same skin over the ledge.
+        start=trunk[6+i%2]
+        path=start+np.stack([d*u+.13*np.sin(6*u+i)*u,
+                          (.32-start[1])*np.minimum(1.,u*3.5)+.074*np.sin(14*u+i)*u,
+                          -start[2]*np.minimum(1.,u*2.1)**2-g.uniform(1.37,5.85)*u**2.53+.11*np.sin(u*5)],1)
         roots._root(bays.m_cover(m),path,.16*(1.-.987*u**.69),7,i,.86)
         for j in (5,9,12):
             q=path[j]+np.stack([.32*u*np.cos(4*u+i+j),.11*u,-u*g.uniform(.25,1.5)],1)
@@ -347,10 +362,10 @@ def stair_wall(side,width=3.,rise=1.):
     length=round(rise/.166)*.32
     x=side*(width/2+.181)
     y=np.linspace(-length-.05,.06,27)
-    z=rise*(1+y/length)+.399
+    z=rise*(1+y/length)+.873
     # Solid returns below the rake, following the step pitch.
     for i in range(6):
-        h=rise*(i+.5)/6+.39
+        h=rise*(i+.5)/6+.86
         m.solid((x,-length+(i+.5)*length/6,h/2),(.36,length/6,h))
     for sign in (-1,1):
         r,h=np.array([[.182,-.026],[.211,-.042],[.22,-.072],[.202,-.095],
@@ -365,21 +380,21 @@ def stair_wall(side,width=3.,rise=1.):
         uv=p[...,1:]/4
         m.grid(FLOOD,p,uv,c,back=sign>0)
         for i in range(3):
-            f=np.linspace(0,math.pi,17)
+            f=np.linspace(0,math.pi,13)
             Y=-length+(i+.5)*length/3-.304*np.cos(f)
-            Z=(rise*(1+Y/length)+.009)-.34*(1-np.sin(f)**.77)
-            P=np.column_stack([np.full(17,x+sign*.143),Y,Z])
-            bloom.bead(m,P,.052,WHITE,(sign,0,0),.83,n=7)
+            Z=(rise*(1+Y/length)+.501)-.32*(1-np.sin(f)**.77)
+            P=np.column_stack([np.full(13,x+sign*.143),Y,Z])
+            bloom.bead(m,P,.052,WHITE,(sign,0,0),.83,n=6)
             for k in (1,-1):
                 # Two lancets split from the spring point and follow the rake.
                 d=np.array([sign,0.,0.])
-                A=P[8]+[0,0,-.265]+.016*d
-                B=P[8+k*6]+.014*d
+                A=P[6]+[0,0,-.265]+.016*d
+                B=P[6+k*4]+.014*d
                 bloom.folio(m,A,B,d,.065,.064,.049,FLOOD,.97,7)
                 bloom.bead(m,P[::2]+d*.023-[0,0,.072 if k==1 else -.086],
                            .019,WHITE,d,.86,n=4)
             if i in (0,2):
-                at=P[3]+[.052*sign,0,.07]
+                at=P[2]+[.052*sign,0,.07]
                 roots._ivy(m,g,at,d,.21,.31)
         for i in (4,24):
             at=np.array([x+sign*.151,y[i],z[i]-.015])
@@ -391,7 +406,7 @@ def stair_wall(side,width=3.,rise=1.):
     for j in (0,-1):
         p=[(x+dx,y[j],Z) for dx,Z in ((-.175,-.28),(.175,-.28),(.175,z[j]),(-.175,z[j]))]
         m.poly(FLOOD,p if j==0 else p[::-1],col=.69)
-    at=np.array([x,-.19,rise+.31])
+    at=np.array([x,-.19,rise+.71])
     roots._canopy(bays.m_cover(m),g,at,.41)
     roots._ivy(m,g,at,np.array([side,0.,0.]),.33,.88)
     return m
@@ -527,7 +542,7 @@ def intrados(seed):
     from stock import FLOOD
     m=Mesh()
     g=bays.rng(f"voussoir {seed}")
-    o=bays.bone(5.2,5.8,h=-1.2)
+    o=bays.bone(5.2,5.8,n=18,h=-1.2)
     line=np.vstack((o[1:],o[0]))
     p=[]
     for a,b in zip(line,line[1:]):
@@ -539,10 +554,10 @@ def intrados(seed):
             t=np.array([0.,.045,.94,1.])
             a=p[i]+t[:,None]*(p[i+1]-p[i])
             b=N[i]+t[:,None]*(N[i+1]-N[i])
-            y=np.array([-2.024,-2.,-1.048,-1.016])+j*1.013
+            y=np.array([-2.12,-2.096,-1.085,-1.06])+j*1.06
             h=g.uniform(.068,.105)+.035*(j in (0,3))
             loss=g.uniform(.0,.021,(4,4))
-            q=a+b*(.039+h*np.outer([.36,1.,1.,.39],[.26,1.,1.,.23])-loss)[...,None]
+            q=a+b*(.071+h*np.outer([.36,1.,1.,.39],[.26,1.,1.,.23])-loss)[...,None]
             P=np.stack([q[...,0],y[:,None]+0*q[...,0],q[...,1]],2)
             damp=np.clip(.48-.72*P[...,2]+.16*np.sin(P[...,1]*7+i),0,1)
             c=np.outer([.45,.98,.92,.48],[.61,.93,.96,.52])*g.uniform(.71,1.)
@@ -628,3 +643,84 @@ def parapet(seed):
                 bays.block(rolls,u+[g.uniform(-.09,.087),0,-.084*j],g,.061,FLOOD,.74)
             roots._ivy(rolls,g,u,np.array([0.,sign,0.]),.18,g.uniform(.34,.81))
     return rolls
+
+
+def splays(seed):
+    """Fan ribs and small weathered joints on the spandrels of an arch."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"ribs {seed}")
+    for side in (-1,1):
+        for j in range(7):
+            x=side*(.14+.441*j)
+            at=np.array([x,.046,5.528])
+            roots._canopy(bays.m_cover(m),g,at,g.uniform(.38,1.11))
+            roots._ivy(m,g,at,np.array([0.,1.,0]),.43,g.uniform(.37,2.1))
+        for i in range(5):
+            a=side*(.49+i*.48)
+            t=np.linspace(0.,1.,11)
+            u=1.-t
+            x=side*2.935*u**1.2+a*(1-u**1.2)
+            h=3.01+2.11*(1.-u**(3.7-.38*i))
+            y=.087+.087*np.sin(math.pi*t)
+            p=np.stack([x,y,h],1)
+            bloom.bead(m,p,.061,FLOOD,n=6,taper=.83+.24*t)
+            bloom.folio(m,p[-6],(a,.153,5.13),(0,1,0),.087,.06,.045,WHITE,.97)
+        for i in range(7):
+            x=side*(.29+i*.43)
+            at=np.array([x,.052,5.31])
+            if g.random()<.79:
+                roots._ivy(m,g,at,np.array([0.,1.,0]),.27,g.uniform(.48,2.03))
+            if not i%2:
+                roots._canopy(bays.m_cover(m),g,at+[0,.04,.14],.58)
+    return m
+
+
+def stair_screen(side,width=3.,rise=1.):
+    """A second order of folded leaves divides the inclined panels."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    length=round(rise/.166)*.32
+    x=side*(width/2+.181)
+    g=bays.rng(f"trefoil {side}")
+    for sign in (-1,1):
+        d=np.array([sign,0.,0.])
+        for i in range(3):
+            y=-length+(i+.5)*length/3
+            z=rise*(1+y/length)+.49
+            for k in (-1,1):
+                t=np.linspace(0.,1.,9)
+                v=y+k*(.308-.303*t**2.22)
+                h=rise*(1+v/length)+.034+.571*t
+                p=np.stack([x+sign*(.151+.039*np.sin(t*math.pi)),v,h],1)
+                bloom.bead(m,p,.042,FLOOD,d,.91,n=6)
+                q=np.stack([p[:,0]-.032*sign,p[:,1],p[:,2]+.067],1)
+                bloom.bead(m,q,.022,WHITE,d,.86,n=5)
+                # Join the paired leaves at the head beneath the roll.
+                bloom.folio(m,p[-4],(x+sign*.149,y+k*.142,z+.197),d,
+                            .038,.063,.012,FLOOD,.88,5)
+                bloom.folio(m,p[2],(x+sign*.18,y+.086*k,z+.106),d,.069,.048,.026,WHITE,.96)
+                bloom.folio(m,p[0],(x+sign*.201,y+k*.214,z-.091+.108*k),d,.058,.052,.027,WHITE,.83)
+            at=np.array([x+sign*.171,y+.31,z+.355])
+            if (i+side*sign)%3:
+                roots._canopy(bays.m_cover(m),g,at,.227)
+                roots._ivy(m,g,at,d,.192,.49)
+    return m
+
+
+def offerings_bank():
+    """Moss at the two ends of the spring apron leaves the kneeling place free."""
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng("altar margin")
+    for side in (-1,1):
+        d=np.array([side,0.,0.])
+        for j in range(13):
+            at=np.array([side*g.uniform(2.965,3.004),g.uniform(-.41,1.86),.988])
+            roots._canopy(bays.m_cover(m),g,at,g.uniform(.18,.42))
+            roots._ivy(m,g,at,d,.38,g.uniform(.4,1.43))
+    return m
