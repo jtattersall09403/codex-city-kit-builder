@@ -431,3 +431,7 @@ The fifth reading of BathHalls reached 88 and 88.42. Inspected eighteen views an
 ### 15:35 UTC · chased silver
 
 Verified 974 files from 47b477eb9 at b6769e212. The previous plate and crystal finishes gave no detail inside the ten lobes. Cut a paired lily pattern and oxidised scrolls on a small sheet for those vessels. Reduced pit contrast after viewing the first trial. Wound silver wire around the hook and curled the end over the cords. The first trial of wall stains made dark rectangles. Removed the overlays and split long faces along their longest edges for extra colour samples. Carried the stains to the upper band and grew varied shells along the waterline mouldings. The 65 stock tests, furnishings and routes passed. The third step offers a better view of the dive and wheel together.
+
+### 15:46 UTC · deposited shells and silver delivery
+
+All 857 original models, 68 distant versions and 56 maps agree with the manifest. The silver sheet brings the texture set to 149,954,736 bytes. Both doors of the bath, full walk, water, furniture, pickup, material and shared checks pass. The handover still lists the seven studies owed. Refreshed the progress views. Inspected all nineteen pictures and six sheets. The sixth indoor reading is 84 with mean 86.58. The silver rose to 84. The new angle exposes a plain wall capital, scored 65, and the angular shells cost another square. The column plates need a carved order of their own. Use smaller groups of shells where the deposits sit in hollows.

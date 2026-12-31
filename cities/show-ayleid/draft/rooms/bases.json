@@ -4325,7 +4325,7 @@
    -60,
    26,
    11,
-   8
+   11
   ]
  },
  "ARGAyRodDrawers": {
@@ -4976,6 +4976,71 @@
    10,
    1,
    13
+  ]
+ },
+ "ARGAyTarnish-85_PierUpHalf": {
+  "edid": "ARGAyTarnish-85_PierUpHalf",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-85_PierUpHalf.nif",
+  "obnd": [
+   -30,
+   0,
+   0,
+   30,
+   29,
+   105
+  ]
+ },
+ "ARGAyTarnish-85_PierUpIn": {
+  "edid": "ARGAyTarnish-85_PierUpIn",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-85_PierUpIn.nif",
+  "obnd": [
+   0,
+   0,
+   0,
+   30,
+   30,
+   105
+  ]
+ },
+ "ARGAyTarnish-85_PierUpOut": {
+  "edid": "ARGAyTarnish-85_PierUpOut",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-85_PierUpOut.nif",
+  "obnd": [
+   -30,
+   -30,
+   0,
+   30,
+   30,
+   105
+  ]
+ },
+ "ARGAyTarnish-85_StripMid": {
+  "edid": "ARGAyTarnish-85_StripMid",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-85_StripMid.nif",
+  "obnd": [
+   -105,
+   0,
+   0,
+   105,
+   0,
+   105
+  ]
+ },
+ "ARGAyTarnish-85_StripMidTwo": {
+  "edid": "ARGAyTarnish-85_StripMidTwo",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyTarnish-85_StripMidTwo.nif",
+  "obnd": [
+   -105,
+   -36,
+   0,
+   105,
+   0,
+   105
   ]
  },
  "ARGAyTarnish215_PierUpHalf": {

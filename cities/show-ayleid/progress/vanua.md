@@ -16,7 +16,7 @@ Five or six pointed arches open between the shaft and the outer petals. A smalle
 
 ## From the pool
 
-Swim towards the daylight. The submerged flight reaches the ledge to the left of the crystal cup.
+From the submerged stair the bronze wheel is overhead. On the right, the pale point above the water marks where to dive for the cold bath.
 
 ![The bronze wheel reflected in the warm bath](vanua-the-ledge-at-water.jpg)
 
@@ -28,7 +28,7 @@ The stone arms turn back around a pierced opening. The raised leaves behind the 
 
 ## The oil store
 
-The largest vessel stands in the corner. The smaller two sit closer to the water. Each vessel is hammered into ten lobes. Fine bronze wires follow the ridges, lip and foot.
+The largest vessel stands in the corner. The smaller two sit closer to the water. Each vessel is hammered into ten lobes. A chased lily fills the space between each pair of bronze wires. The raised edges catch the light above the tarnished foot.
 
 ![Three silver oil vessels beside the pool](vanua-oil-and-silver.jpg)
 
