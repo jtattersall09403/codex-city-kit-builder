@@ -2175,12 +2175,12 @@
   "model": "Argonia\\Velothi\\ARGVsFooting.nif",
   "sig": "STAT",
   "obnd": [
-   0,
+   -5,
    -12,
    0,
-   518,
-   68,
-   249
+   523,
+   69,
+   262
   ]
  },
  "ARGVsSeaStub": {
@@ -2241,6 +2241,18 @@
    89,
    192,
    332
+  ]
+ },
+ "ARGVsScouredToe0": {
+  "model": "Argonia\\Velothi\\ARGVsScouredToe0.nif",
+  "sig": "STAT",
+  "obnd": [
+   69,
+   -465,
+   -33,
+   312,
+   -270,
+   175
   ]
  },
  "ARGVsRevetment0": {
@@ -2380,11 +2392,23 @@
   "sig": "STAT",
   "obnd": [
    0,
-   -77,
+   -108,
    -380,
-   711,
-   77,
-   0
+   735,
+   108,
+   1
+  ]
+ },
+ "ARGVsScouredToe1": {
+  "model": "Argonia\\Velothi\\ARGVsScouredToe1.nif",
+  "sig": "STAT",
+  "obnd": [
+   91,
+   -493,
+   -33,
+   339,
+   -292,
+   306
   ]
  },
  "ARGVsRevetment1": {
@@ -2512,11 +2536,23 @@
   "sig": "STAT",
   "obnd": [
    0,
-   -77,
+   -108,
    -380,
-   711,
-   77,
-   0
+   735,
+   108,
+   1
+  ]
+ },
+ "ARGVsScouredToe2": {
+  "model": "Argonia\\Velothi\\ARGVsScouredToe2.nif",
+  "sig": "STAT",
+  "obnd": [
+   112,
+   -520,
+   -33,
+   367,
+   -313,
+   438
   ]
  },
  "ARGVsRevetment2": {

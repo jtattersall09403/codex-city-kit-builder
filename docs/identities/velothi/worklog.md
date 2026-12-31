@@ -421,3 +421,9 @@ Sea Tombs exterior rose from 68 / 73.27 to 85 / 88.5 across eight explorer views
 Sea Tombs rose from 85 / 88.45 to 92 / 94.4. Replaced the submerged blind arches with battered basalt above the water, banked the landing, split the causeway into worn flags and bedded the lichen in the pier remnants. The first rocks looked like a palisade. Dropping a few courses and changing the outward slope restored the beach. The first ochre band read as beads. Smaller colonies with uneven spacing look better. The reader still sees a stripe and separated flecks at the waterline, clean steps on the ruin and too many straight joint lines. All eight explorer views inspected. Added tests for stone returns, salt height and the clearance above the causeway collision slab.
 
 7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+
+### 31 December 2026 at 12:30 UTC
+
+Sea Tombs remains 92 / 94.36. Eight views inspected. Separate stones spring under the two narrow spans and meet a stepped landing. The tide returns round the projecting foot. Trials with flatter stones, heavy green streaks and an eastern approach scored 91, 90 and 88 overall. Restored the clearer approach. The reader wants less regular growth on the buttresses, more broken paving and worn gate stones. The prior handover counted High Doors first instead of selecting the maximum. The actual peak at 58ee91c7 was 292,438 triangles at the sea, inside the limits. This checkpoint measures the maximum across all scenes. The next pass needs to vary repeated pieces without spending much more geometry.
+
+7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.

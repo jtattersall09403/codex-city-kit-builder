@@ -2,193 +2,193 @@
  "leave": "The level walk must meet the next door without a hump. Keep the broken stone stacked at the top.",
  "study_sha": "f695273f1c687cab3d276715272592a866ac05acd010efcd2b2ac0c91f276cc9",
  "renders": [
-  "surf129sea-tombs-1.jpg",
-  "surf129sea-tombs-2.jpg",
-  "surf129sea-tombs-3.jpg",
-  "surf129sea-tombs-4.jpg",
-  "surf129sea-tombs-5.jpg",
-  "surf129sea-tombs-6.jpg",
-  "surf129sea-tombs-7.jpg",
-  "surf129sea-tombs-8.jpg"
+  "surf134sea-tombs-1.jpg",
+  "surf134sea-tombs-2.jpg",
+  "surf134sea-tombs-3.jpg",
+  "surf134sea-tombs-4.jpg",
+  "surf134sea-tombs-5.jpg",
+  "surf134sea-tombs-6.jpg",
+  "surf134sea-tombs-7.jpg",
+  "surf134sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "ed22aa953ca72e579fdb721ac417742895eec007a19a02ff27e1edf6c3e42c44",
-  "2d7f758f2c550818461baef50fe6b0fd3d107c139d2fcd569d896a36285e1641",
-  "c56ff57484b2d7e8dcab0a502525e2eae8561eb788b8285871e785115bf771e1",
-  "cd3f8adba6655f5941c9e2391b6994ce622d68fdca51a36b83dd2c4dd785dc85",
-  "de69a70c4fa9d215f2f5abda17594667911ab87e32e1b6bec475935532fe07a1",
-  "a3f08d1c6d6ebaf4de2539ba76dbcf5b5cbc4273ed1f66a41e50f4ea3f745edf",
-  "15f2eab78f62921632a7206d05a12045f328d32c0b697f30d7ad6f246bb0bb1b",
-  "16288fe84a99182b178aa5c6fa97b492db6549011bf9a3e0e385b445469361f5"
+  "2e821967e10b7050440017397df6a5609920219d15664794569acd96486baad8",
+  "6ae554392a31af73b669b75e822254ffa43c3f7b8f5acceb36ae2d6f6e9e4fff",
+  "a96baed5328c32e363069df21b87099c48b7612de2993037dec2555b6667150c",
+  "f924f80007c27324c3d35599fd5629a9cb4c2f0d104c35059b12ad45a7a674cb",
+  "77d242b75aa3902db845cfb2b81161a3d79ca500c30e84dad369a38b662af579",
+  "85b9469af6bdd6346012d5906d2a2989f936996ea4cca54ec87b87e251ad8ac2",
+  "f5e47d3cc517c3e8f059ac943408baab6e41d6cd7eefaa689024612d16d7f19d",
+  "7ef5de4c7a241e7172e6495b1bd4b6018940da09f096321b344495cbbec293fc"
  ],
  "whole": {
   "score": 92,
-  "says": "Strong stepped silhouettes, carved crowns and recessed windows. At distance the repeated masonry and isolated flecks flatten the lower towers. The study carries clustered erosion and growth from the ruined shore right around the tower feet."
+  "says": "The stepped towers and arched openings hold up. Across all three bases the same small specks, pale panels and thin green rim make the masonry look much less sea-worn than the study. The exposed landing has broad bare faces."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Twisted foreground branches with furrowed bark, glossy leaves and long moss curtains.",
+   "shows": "Free tree with hanging moss",
    "ours": null,
    "render": 1,
-   "there": "No corresponding tree.",
-   "says": "Free-standing tree beyond the masonry is excluded.",
+   "there": "No tree",
+   "says": "Free standing tree excluded.",
    "score": null
   },
   {
    "square": "A2",
-   "shows": "Far tower’s paired hooked tips under hanging moss.",
+   "shows": "Curved tips of the paired stone horns below the tree",
    "ours": [
-    4,
-    0,
-    6.3,
-    2.3
+    3.9,
+    0.4,
+    6.4,
+    2.4
    ],
    "render": 3,
-   "there": "Ribbed horn tips curving over the parapet.",
-   "says": "Strong taper and worked edges match the detail in the hooks.",
+   "there": "Fluted stone horns with a slender curved taper",
+   "says": "Comparable sweep and finer ridged edges.",
    "score": 99
   },
   {
    "square": "A3",
-   "shows": "Middle crown of loose stepped blocks between high hooks over red slits and a barred opening.",
+   "shows": "Middle tower horns framing a broken crown and barred window",
    "ours": [
     3.5,
-    1.5,
-    5.1,
-    3.8
+    1.65,
+    5,
+    3.96
    ],
    "render": 1,
-   "there": "Fluted horns flank a raised shrine with shell merlons and spire.",
-   "says": "The extra recessed stage and sculpted parapet give ours greater depth.",
+   "there": "Horned parapet with fan carvings, recessed arches and a finial",
+   "says": "The layered carved crown gives more relief and detail.",
    "score": 100
   },
   {
    "square": "A4",
-   "shows": "Tall hooks around broken courses above a pointed grille, recessed green door with boss and paired slits.",
+   "shows": "Tall tower has tapered horns, stacked stone crown and deep pointed barred opening",
    "ours": [
-    1.9,
-    1.4,
-    3.5,
-    4.7
+    1.95,
+    1.55,
+    3.48,
+    4.08
    ],
    "render": 1,
-   "there": "Stepped broken parapet over recessed red windows, corner ribs and framed side door.",
-   "says": "Multiple depths of recess and fine belting compensate for less varied breaks at the top.",
+   "there": "Stacked parapet, ribbed corner horns, inset windows and worked door",
+   "says": "Comparable relief across openings and door, though top blocks show less breakage.",
    "score": 96
   },
   {
    "square": "B1",
-   "shows": "Low lintelled ruin with lichen on tumbled blocks and a ribbed bronze fire bowl.",
+   "shows": "Broken gate of lichen covered blocks behind a ribbed brazier",
    "ours": [
     0.7,
-    3,
+    2.5,
     5.3,
-    6.9
+    6.8
    ],
    "render": 3,
-   "there": "Deep carved arch in a stepped ruin with the fire bowl behind.",
-   "says": "Fine carving inside, but the broken ends descend in clean steps with almost no spalling or lichen on the exposed faces.",
-   "score": 90
+   "there": "Stepped gate wall with a deep engraved arch and brazier beyond",
+   "says": "The arch is richer but broad flush courses around it lack the broken edges and crusts of the ruined gate.",
+   "score": 91
   },
   {
    "square": "B2",
-   "shows": "Small tower flares at water, inset door and brazier on a projecting landing beside slender bridge.",
+   "shows": "Smaller tower narrowing above salt marked plinth with deep red opening",
    "ours": [
-    4.6,
-    2.9,
+    5.28,
+    2.8,
     7.3,
-    7.3
+    7.15
    ],
    "render": 1,
-   "there": "Small horned tower with arched bridge, large grille and projecting stepped feet.",
-   "says": "Strong arch and layered silhouette. Wide lower face repeats the same courses with little variation in wear.",
-   "score": 94
+   "there": "Short tower with side steps, grilled oval and projecting pale foot",
+   "says": "The carved crown is rich but long uniform courses under the window have isolated flecks instead of weathering across joints.",
+   "score": 91
   },
   {
    "square": "B3",
-   "shows": "Middle landing, red slits and angled feet under the spring of a thin arched walk.",
+   "shows": "Middle tower shoulder with projecting ledge carrying a narrow stone bridge and door",
    "ours": [
-    3.4,
-    3,
-    5.7,
-    7.3
+    2.83,
+    2.85,
+    5.22,
+    6.96
    ],
    "render": 1,
-   "there": "Recessed landing and door over a stone arch with massive stepped supports and deep window surrounds.",
-   "says": "The reveals, projecting ribs and layered arch spring match the richness despite lighter weathering.",
-   "score": 95
+   "there": "Two arch springs, pierced door, paired niches and a stepped pier",
+   "says": "Good depth at the landings. The lower pier repeats identical pale blocks with less wear across the courses.",
+   "score": 94
   },
   {
    "square": "B4",
-   "shows": "Tall tower lower buttresses with orange colonies over green and crusts of white salt.",
+   "shows": "Lower wall and projecting buttress with ragged bands of lichen and salt",
    "ours": [
-    0,
-    0,
-    10,
-    8
+    0.4,
+    0.7,
+    9.9,
+    8.2
    ],
    "render": 7,
-   "there": "Shell frieze over green courses with individual pale deposits and isolated angular orange spots.",
-   "says": "The white tide marks form a regular row and become a straight stripe on the buttress. The study has broken crusts, streaks and spreading colonies crossing the joints.",
-   "score": 83
+   "there": "Fan border over salt-flecked blocks, orange patches and green tufts",
+   "says": "White lumps fall in a regular row, green growth repeats at each foot and orange patches have polygon edges. The study has irregular interlocking crusts trailing down the joints.",
+   "score": 84
   },
   {
    "square": "C1",
-   "shows": "Weathered box, ribbed trap and ropes among reeds on low masonry by the fire.",
+   "shows": "Fishing gear on the landing including wicker trap and plank box",
    "ours": [
-    4.3,
+    4.4,
     4,
-    7.7,
+    7.8,
     10
    ],
    "render": 5,
-   "there": "Open ribbed trap with looped bindings, nested rims and patterned cane.",
-   "says": "The layered weave and clear variation in strand thickness give the trap at least the same workmanship.",
+   "there": "Open wicker trap with bound hoops and woven bands beside rope",
+   "says": "The weave and binding give the fishing gear at least as much depth and detail.",
    "score": 99
   },
   {
    "square": "C2",
-   "shows": "Hanging net, coiled rope and reeds in gaps beside moss-covered quay stones.",
+   "shows": "Fishing net and coil of thick rope at the edge of the landing",
    "ours": [
     1.8,
-    1.3,
-    7.2,
-    8.3
+    1.4,
+    7,
+    7.4
    ],
    "render": 5,
-   "there": "Sagging knotted net with floats, bound posts and coil.",
-   "says": "Twist, knots and overlapping folds carry the comparison despite the smooth posts.",
-   "score": 97
+   "there": "Sagging knotted net with floats, lashed posts and coiled rope",
+   "says": "The twist, knots and individual floats are richer here.",
+   "score": 100
   },
   {
    "square": "C3",
-   "shows": "Approach of worn irregular slabs with open seams, puddles and staggered curb blocks.",
+   "shows": "Causeway of uneven broken slabs with worn corners and interrupted kerbs",
    "ours": [
-    0,
-    3,
-    7,
-    10
+    0.2,
+    3.2,
+    6.9,
+    9.9
    ],
    "render": 8,
-   "there": "Granular slabs with bevelled edges and intermittent stacked curb stones.",
-   "says": "Repeated straight slab joints and thin square curb caps lack the broken edges and encrusted crevices in the study.",
-   "score": 90
+   "there": "Raised rectangular paving with dark thin kerbs and scattered leaves",
+   "says": "Slabs repeat the same convex profile and grain. The study has fractured corners, varied joint widths and substantial chipped kerbs with growth down their sides.",
+   "score": 88
   },
   {
    "square": "C4",
-   "shows": "Isolated salt-flecked stumps and broken orange-crusted curb along submerged edge.",
+   "shows": "Remnant stone piers with blunt broken tops and tide growth",
    "ours": [
-    3.3,
-    2,
-    7.2,
-    7.8
+    3.4,
+    2.1,
+    6.6,
+    7.9
    ],
    "render": 6,
-   "there": "Detached, chipped two-course pier with coarse grain, shell deposits and orange growth.",
-   "says": "The offset masses and fine mottling compare well, though the green strip ends sharply.",
-   "score": 95
+   "there": "Broken stacked pier with pitted cap, lichen and white accretions",
+   "says": "Comparable chips and surface variation though the green skirt ends abruptly.",
+   "score": 96
   }
  ],
- "whole_sha": "2d77bf21c7b18be885515fdee9b76db0e3c01f4db2e91e9c8805e8d1cdc7e41f"
+ "whole_sha": "12906f1cb3ac164a7569bb9e4f67e571064ca71ace85810f49bf58d61e0e8db5"
 }

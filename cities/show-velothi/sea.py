@@ -42,7 +42,7 @@ def landing():
             s.put("TideArc", V.tide(lambda: T.span(4.8,3.87,.36,1.18,walk=False),z-.24), 0,-45+(i-1)*4.8,P/2,z-.24)
     s.put("GateQuoin",lambda:W.pier(1.02,1.2,3.52,seed=4),-6.41,-20.26,0,z-.04)
     s.put("SeaRock", lambda: W.paving([(-7,-21),(4,-21),(5,-14),(2,-10),(1.6,-7),(-1.6,-7),(-2,-10),(-7,-12)], z+.036, thick=.75, gone=0, seed=76), 0, 0)
-    s.put("Footing", lambda: W.run(7.4,3.6,"broken",gate=(4,2.2,2.8),seed=24,whole=.28),-6.6,-20.6,0,z)
+    s.put("Footing", lambda: W.run(7.4,3.6,"broken",gate=(4,2.2,2.8),seed=24,whole=.28,coping=True),-6.6,-20.6,0,z)
     s.put("SeaStub", lambda: W.run(8,4,"stub",seed=15),-6.7,-20.6,P/2,z)
     s.put("SeaBack", lambda: W.run(5.2,3.6,"broken",seed=27,whole=.21),-6.7,-12.6,0,z)
     s.put("LowShore", lambda: B.low(seed=8,open_=True),2.65,-15.6,-.23,z)
@@ -80,6 +80,8 @@ def towers():
         (14.5,9.6,["PPPP","PPPP","SSAS","APSP","DWAA","WWAW"],"SecondTomb"),
         (32.,10.4,["PPPP","PPPP","AAAW","PASP","AASW","WSAS","DWAW"],"BarredHall")]):
         for k in range(4):
+            s.put("ScouredToe"+str(i),lambda width=width,i=i:F.returns(width,i+1,71+i),
+                  0,y,k*P/2,0)
             s.put("Revetment"+str(i),lambda width=width,i=i:F.sea_courses(width-.64,41+i),
                   0,y,k*P/2,0)
             s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,seed=i),
@@ -98,7 +100,7 @@ def towers():
             s.put("SeaHood",lambda:T.storey(3.6,"AADA","web"),0,y-.92,0,level+8)
             s.put("SeaCap",lambda:T.head(3.2,"dome"),0,y-.92,0,level+12)
             s.door(f"velothi/roof-{i}",room,0,y+.88-.34,level+8,P,says="down into the tower",out=1.55)
-            s.put(f"SeaSpan{i}",lambda i=i:T.span(10.15,2.02,seed=i),0,y+3.5,P/2,level+8)
+            s.put(f"SeaSpan{i}",lambda i=i:F.sea_arch(10.15,i),0,y+3.5,P/2,level+8)
 
 
 s.info=dict(title="The sea tombs",peoples=["velothi"],review=True,radius=59,start=(0,-43,1.63,0),

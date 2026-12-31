@@ -334,3 +334,91 @@ def bank(seed):
             green._leaf(m,ring[-1,7]+[0,0,-.03],rng.uniform(-1.57,1.57),
                         rng.uniform(.47,1.06),.17,rng)
     return m
+
+
+def sea_arch(length,seed):
+    """The raised procession crosses on the backs of separate arch stones."""
+    import vs_tower as tower
+    from vs_stock import BRINE, Z
+    m = tower.span(length,2.02,seed=seed)
+    rng = np.random.default_rng(seed+943)
+    # Keep the springing line of the load bearing mesh, inset the joints
+    # and carry the keystone all the way up to the deck.
+    x = np.linspace(0,length,round(length/.7)+1)
+    h = -.42-5*(1-np.sqrt(np.maximum(0,1-abs(x*2/length-1)**2.3)))
+    for sign in (-1,1):
+        for i in range(1,len(x)-2):
+            a,b = x[i:i+2]
+            high = -.055 if i!=len(x)//2-1 else -.012
+            lo = np.interp([a+.009,b-.009],x,h)+.075
+            y = sign*1.139
+            front = np.array([[a+.009,y,lo[0]],[b-.009,y,lo[1]],
+                              [b-.018,y,high],[a+.018,y,high]])
+            if sign>0:
+                front = front[::-1]
+            centre = front.mean(0)
+            bevel = centre+(front-centre)*rng.uniform(.85,.94)
+            bevel[:,1] += sign*rng.uniform(.022,.063)
+            back = front-[0.,sign*.15,0.]
+            loop = np.stack([back,front,bevel])[:,[0,1,2,3,0]]
+            u = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(loop[1],axis=0),axis=1))]
+            uv = np.stack(np.broadcast_arrays(u[None,:],np.array([0,.15,.21])[:,None]),2)
+            m.grid(BRINE,loop,uv*.5,rng.uniform(.54,.92))
+            m.poly(BRINE,bevel,bevel[:,[0,2]]*.5,rng.uniform(.61,1.09))
+            if i%3==1:
+                craft.turned(m,centre+.071*Z*np.sign(high-centre[2]),(0,sign,0),
+                             [(.017,.122),(.081,.108),(.089,.082),(.11,.047)],
+                             BRZ,"plate",10,1.16)
+        for j in range(3):
+            block(m,(length-.45,sign*1.25,-.44-.36*j),
+                  (1.58-j*.29,.57,.37),rand(seed+32+j),mat=BRINE)
+    return m
+
+
+def returns(w,level,seed):
+    """Mottled sloping toes over the square backing of the tower's corner."""
+    from vs_stock import BRINE, ASH, Z
+    from vs_scarp import _moss
+    rng = np.random.default_rng(seed)
+    m = Mesh()
+    half = w*.5-.32
+    # Each face of the buttress is three metres across. Its outboard
+    # end is wrapped back to the adjoining face at right angles.
+    for j in range(level+1):
+        step = 1.88*j
+        near = half-.05*step
+        depth = near+.4+.89*(2.15-1.84*j/(level*2+2))
+        for hand in range(2):
+            origin = np.array([near+.13,-depth,step])
+            axis = np.array([-1.,0.,0.]) if not hand else np.array([0.,1.,0.])
+            n = np.array([0.,-1.,0.]) if not hand else np.array([1.,0.,0.])
+            size = 3.12 if not hand else min(2.51,depth-near+.12)
+            for i in range(3):
+                length = size/3.
+                u,v = np.meshgrid(np.linspace(0.,1.,13),np.linspace(0,1,9))
+                along = (i+u)*length
+                z = -.46+v*1.12 if not j else -1.13+1.74*v
+                # An inset foot, chipped edges and a lip left by the tool.
+                h = .16-.15*v+.066*np.sin(12*v)+rng.uniform(-.026,.028,u.shape)
+                h -= .121*((2*u-1)**8+(2*v-1)**10)
+                h[:,[0,-1]] -= .127
+                h[[0,-1]] -= .14
+                p = origin+axis*along[...,None]+z[...,None]*Z+h[...,None]*n
+                damp = np.clip(.85-(z+step)*.8+.21*np.sin(11*along+seed),0,1)
+                tint = (1.-damp[...,None]*[.38,.21,.34])*rng.uniform(.59,1.08)
+                m.grid(BRINE,p,np.stack([along,z],2)*.66,tint,flip=not hand)
+                if j:
+                    continue
+                # Each dark tuft is rooted in a joint, never a hovering plane.
+                for k in (2,5,9):
+                    _moss(m,rng,p[6,k],n,rng.uniform(.19,.47),rng.uniform(.17,.38))
+                for k in range(6):
+                    centre = p[rng.integers(4,8),rng.integers(1,12)]
+                    angle = np.linspace(0,math.tau,8)
+                    r = rng.uniform(.025,.109)*rng.uniform(.51,1.13,(8,1))
+                    r[-1] = r[0]
+                    disk = r*(np.cos(angle[:,None])*np.cross(Z,n)+np.sin(angle[:,None])*Z)
+                    crust = centre+np.stack([disk-.077*n,.61*disk+.013*n,.12*disk+.024*n])
+                    m.grid(ASH,crust,np.stack([crust@axis,crust[...,2]],2),
+                           rng.uniform(.61,1.12)*np.array([.96,.98,.78]),False)
+    return m
