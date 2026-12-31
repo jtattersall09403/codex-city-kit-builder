@@ -30,23 +30,23 @@
   "stone-lock.jpg"
  ],
  "renders_sha": [
-  "02e0301a7e147cb6b8acd71ced9d8d8f34c3d30311f591a10790bf9a364b9507",
-  "75be947076b8117a7a1be344d4707582bee8ed16259387cba193080e38769f0d",
+  "c94f3e8e59e506b9f13bf13abc2c3a14943093aa8dc7352156c73d1d7558d9bf",
+  "ed5c6a0486ed0ecd751afa152297e485a48339b61662645725363878a66931fb",
   "8b70dc6fa92f968f6a10b13cafa2f2984a00138d50ecded1db8730a1469b7833",
   "eded125cd6de65e4057b847cedb7cf601493b4a332c3a242c65a3e12b263e292",
   "5a5b72894e8d6ea5a5bcc5f872ef62e1990407dfe8536c1c3782864f541e753a",
   "c84fa04c9127eb20be2e5f0c0abcc2df9a6ac002b7ce19d089bbd46248e205f1",
-  "f68d4e4a69e077b5cfa058699b829b360a733cff4e0b8cc2f1d887e992dbfdf2",
-  "402076f7d9c949a622e3de3682424ea230ec27a0768e4aa8470a61c6ca6121dd",
-  "b0a9968fee4c6fb54de811bb8cd17935967c577a02412c6ed43ebed6a24a4ff4",
-  "1d1f8d21bfe9364226fd2b298af0b09c2afaff00fc788c23389a155eb51d3551",
-  "580e794d59a84b18981cad45be7ae2e084bb938c8fdf9f35743bc95238f46080",
-  "bb6dec895f8e0fa2df492eb86b4e5119108dad46b5922f9a208faaf64cf618f8",
-  "d459d578f6fb1c55db1aee19413b41e6b383439a0d2fdd5dfd0bcef162a49382",
-  "9a19e2d87c6eff438117cf6e7e5a54c4d086b2d7cff54bcf215c9a4785738079",
-  "b9ac91b329361aebab47ae3fc6c58921a650d11a4d0b9025f201fdd2a593acf4",
-  "09ef58fbc7e02b62a3e2aecd67b94b4fba95eb833a8acc8d89a83a2a5f273fcc",
-  "2ab3e3bcc69e7d44f38f003fea27cfd6278d919435085c76a95b5efed8f345bd",
+  "08ebec1ffc85e5a3d7e3ae901b268287f806908cc0410542b9979659f011e2fa",
+  "c4c39a664be0d01b7fa757c08ec5cc85087766ed7001e781f62d88b044422223",
+  "1b72f8c7fb95283888103d5d4c296ff74a8b92db7d19682fda1b77a6b37d1867",
+  "1fe30b94b55681e40ceff9251d3980e39b4c5916859d674f41d20edeb4f232e0",
+  "7c4fcbca87dc7e2cc16354aa42234fa48c4cb2436671953c6ef6572bb68e8073",
+  "279b144f1102006af68e5c2fc4df5d76518fd16f344868626cfe07ccb727ba80",
+  "8a6c6122a7c7a72ddbc1bd99d17c379dfb1647bd5932d86e95e6087925c572ac",
+  "43296698dae1646939624bb545198d805119f2b587d025c1c78afeef7e81f825",
+  "4803ce50d57b90716ff9411ce3bb5e62fe35be1805cd7a1642c6fd6a4269eda9",
+  "8a9fd475d6e1a4368deaf8651dc5beda1f5f98624ea439601432a946c90ddf80",
+  "fb498939429275969dddcdb459ca01e936b49c58d97c95aaac87cee157c3b7de",
   "7a13b6d6a8925c2ca7ece6b931f63862660a19cb3667f73badf0ad61aede53ef",
   "f05422f2bc51de0d5eef532b2bc3cfcee9382d093f30ac3f26bba688abca759c",
   "3eaa98ae741488cb77e1acd36c2319f29f01db251f1843461c2ba07c4d39f125",
@@ -58,8 +58,8 @@
   "b06a1275b156e8c17e6122f7ad7a1d9d356d00327242cbb77b334c5556048b0b"
  ],
  "whole": {
-  "score": 94,
-  "says": "The planted opening, layered capitals and distant workshop read clearly. The rods and collars fade into the stonework, and the foreground inlay looks raised above the wet paving."
+  "score": 91,
+  "says": "Rich capitals, portal and gallery recesses frame the court. From the entrance the display rods merge into the recesses, the floor tracery fades across the grid and the dark planted ring hides the cut cornice. These three large rhythms read more clearly in the study."
  },
  "squares": [
   {
@@ -72,9 +72,9 @@
     10
    ],
    "render": 3,
-   "there": "Overlapping petals with narrow rolled edges, weathered faces and moss above a double collar.",
-   "says": "High relief, dark gaps between tiers and fine stone veins give the petals comparable depth.",
-   "score": 97
+   "there": "Veined stone petals in staggered tiers above two rolls.",
+   "says": "The raised edges and deep shadows between blades match the fine layered carving.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -86,9 +86,9 @@
     8.7
    ],
    "render": 4,
-   "there": "Thick hanging stems and fine foliage spill over a stepped rim and faceted underside.",
-   "says": "The layered growth and carved underside hold as much detail, though the foliage shadows the rim.",
-   "score": 96
+   "there": "Ferns and long strands spill over a block ring onto the coffers.",
+   "says": "Full growth, though the near-continuous fringe obscures the succession of cut stone lips and their wear.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -100,9 +100,9 @@
     9.8
    ],
    "render": 4,
-   "there": "Two tiers of foliage and stray tendrils cross a stained curved band above recessed ceiling panels.",
-   "says": "The exposed joints are clearer in the study. The extra relief below and distinct layers of growth balance this.",
-   "score": 95
+   "there": "Two dense bands of growth with pale blocks between and trailing roots.",
+   "says": "The study exposes a deeper stepped underside with streaks crossing the courses. Here the underside meets the ceiling abruptly.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -114,22 +114,22 @@
     4
    ],
    "render": 1,
-   "there": "Successive capitals have deeply cupped leaves with upturned ends above twin rings.",
-   "says": "The curl and separation of the petals read particularly well across the row.",
-   "score": 98
+   "there": "Successive fluted shafts carry curled, deeply separated leaves and pointed inner blades.",
+   "says": "The scooped faces and uneven tips give depth comparable to the incised roots.",
+   "score": 96
   },
   {
    "square": "B1",
    "shows": "Paired bright uprights with sliding rings and linked cuffs on stepped sockets carved with raised pointed ribs.",
    "ours": [
+    0.7,
     0,
-    0,
-    5,
+    6.8,
     10
    ],
    "render": 10,
-   "there": "Paired rods, stops and hinged cuffs stand above deeply carved pointed leaves.",
-   "says": "The rods and cuff rims look uniformly pale grey. The study separates highlights from dark metal recesses even at a distance.",
+   "there": "Paired rods, chunky sliders and pinned cuffs stand on deeply carved leaf blocks.",
+   "says": "The relief is rich. The cuff hinges and feet show broad flat facets and lack the fine articulated links of the study.",
    "score": 91
   },
   {
@@ -142,23 +142,23 @@
     10
    ],
    "render": 6,
-   "there": "A translucent faceted point sits inside pierced gold blades above a twin collar.",
-   "says": "The layered open blades and varied reflections match the fine branching in the study. The crystal has a bright core and distinct outer facets.",
-   "score": 95
+   "there": "Open gold blades encircle a textured crystal above a double collar.",
+   "says": "The pierced prongs and cut faces give comparable depth and surface variation.",
+   "score": 96
   },
   {
    "square": "B3",
    "shows": "Pointed passage edged in layered ribs, flanked by crystal lamps and opening onto a cluttered workbench.",
    "ours": [
-    3.5,
+    2.4,
     0,
-    7.1,
-    9.7
+    8.9,
+    10
    ],
    "render": 5,
-   "there": "Nested arch with a pendant point and climbing plants frames a deep passage to a bench and gilt screen.",
-   "says": "The repeated arches and carved screen give the distant workroom comparable depth and detail.",
-   "score": 96
+   "there": "Nested pointed arch, fluted jambs, vines, two lamps and a view through to the bench.",
+   "says": "Carved frieze and successive inner arches give the threshold as much depth and fine work as the study.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -170,8 +170,8 @@
     9.6
    ],
    "render": 7,
-   "there": "The fallen block exposes leaf relief, paired sockets, cuffs, rod stops and a loose chain.",
-   "says": "The stone edges are coarser, but the fittings and chain add substantial modeled depth.",
+   "there": "A fallen relief block carries projecting ferrules, rods, sliders and a chained cuff.",
+   "says": "The weathered projecting trim and detailed fittings carry as much relief and wear as the original.",
    "score": 95
   },
   {
@@ -184,9 +184,9 @@
     10
    ],
    "render": 13,
-   "there": "A deep mossy break crosses a ribbed block surrounded by angular fragments.",
-   "says": "The large pale chips have flat triangular faces and sharp clean edges that stand out against the weathered block.",
-   "score": 92
+   "there": "Two fluted fragments with a moss-filled cleft and sharply faceted white chips.",
+   "says": "The study preserves a crisp carved rib across fractured planes. Here the break cuts soft ridges and the chips look like clean polyhedra with little grit.",
+   "score": 82
   },
   {
    "square": "C2",
@@ -198,9 +198,9 @@
     10
    ],
    "render": 16,
-   "there": "Bordered dark strips curve across reflective slabs towards the grate.",
-   "says": "Reflections are legible, but the near borders stand above the slab joints and the coarse speckling obscures the finer edging.",
-   "score": 93
+   "there": "Pale double-edged bands curve across reflective flagstones toward the grate.",
+   "says": "The study carries intricate interlacing through the joints with speckled, worn borders. Here straight dark seams interrupt smooth parallel strips.",
+   "score": 88
   },
   {
    "square": "C3",
@@ -212,9 +212,9 @@
     8
    ],
    "render": 15,
-   "there": "Studded inner lip, dark shaft and bronze bars with scattered leaves around the outer rim.",
-   "says": "The grate and recessed fasteners add depth and the leaf scatter varies in size and colour.",
-   "score": 98
+   "there": "Studded recessed ring with bars, converging lines and scattered leaves.",
+   "says": "The pitted lip and fasteners add fine relief and the bars reveal convincing depth.",
+   "score": 97
   },
   {
    "square": "C4",
@@ -226,10 +226,10 @@
     8
    ],
    "render": 14,
-   "there": "Split slabs expose a chipped ridge, dark inner faces and moss caught in the cleft.",
-   "says": "The varied break depths and growth wedged between the halves match the study despite a few sharp chips.",
-   "score": 95
+   "there": "A broken fluted mass with a dark split, moss and angular chips.",
+   "says": "The study has branching hairline fractures and chipped arrises. Here broad faces are smooth and the moss follows a uniformly jagged seam.",
+   "score": 85
   }
  ],
- "whole_sha": "d3163a7a2a2a72b8325134bdbbba6ef5ecdb394398c1813cf5477e0689463028"
+ "whole_sha": "e2e2ffa881c9df8d8948058ebdc39e344ad509360cf023c4fe0a24f06c75f4c1"
 }

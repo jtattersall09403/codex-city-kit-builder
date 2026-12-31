@@ -10,7 +10,7 @@ The joint build produced 736 models, 62 distant versions and 54 texture maps fro
 
 The new build includes the rain court paving, silver edge and broken stone, plus a clearer first view of the theatre. The 50 stock tests and both furnishing and route checks passed. All fourteen browser door directions passed individually on the first published version. The concurrent picture pass timed out. The serial pass found one dark view in Gemin. The revised falling water camera passed a separate browser check. The shared packer still writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp as required by the place record. Keep the 23:51 pair until the next verification. The first review version at 28acb2849 and 5b9d40aef is still available.
 
-Since that export the court has recessed silver flutes, chip bevels and a lotus cut at each slab. 50 stock tests, both furnishing checks and routes pass. Joint export passed. The reading is in progress. Three more pictures cover the missing large pieces. The theatre picture passed. The Aransel stair needs finished ends at the two projecting capitals. Vary the ward cuts and wraps. The broad leaves in the foreground are planning plants. The earlier score for the exterior is separate from these findings.
+Since that export the court has recessed silver flutes, chip bevels and a lotus cut at each slab. 50 stock tests, both furnishing checks and routes pass. Joint export passed. The sixth reading is below. Three more pictures cover the missing large pieces. The theatre picture passed. The Aransel stair needs finished ends at the two projecting capitals. Vary the ward cuts and wraps. The broad leaves in the foreground are planning plants. The earlier score for the exterior is separate from these findings.
 
 ## Independent readings
 
@@ -21,7 +21,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.50 | Passed. Keep the broader fracture planes and approach. C1 at 91 for rope tails. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 94 | 95.08 | Fifth reading. Set the inlay into the flags, break the sharp chip edges and pull the silver clear of the stone. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 91 | 92.08 | Sixth reading. The new joints fit but the tracery fades. Branch cracks into the fallen relief and open the planted cornice. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
