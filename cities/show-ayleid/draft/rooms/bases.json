@@ -324,6 +324,19 @@
    254
   ]
  },
+ "ARGAyBathCurls": {
+  "edid": "ARGAyBathCurls",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBathCurls.nif",
+  "obnd": [
+   -51,
+   -51,
+   426,
+   51,
+   51,
+   551
+  ]
+ },
  "ARGAyBathFall0": {
   "edid": "ARGAyBathFall0",
   "sig": "STAT",
@@ -394,11 +407,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathLanding.nif",
   "obnd": [
-   -86,
+   -84,
    8,
-   -315,
+   -93,
    84,
-   144,
+   143,
    -9
   ]
  },
@@ -420,12 +433,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathOil0.nif",
   "obnd": [
-   -37,
    -35,
-   0,
-   37,
+   -35,
+   -1,
    35,
-   69
+   35,
+   70
   ]
  },
  "ARGAyBathOil1": {
@@ -433,11 +446,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathOil1.nif",
   "obnd": [
-   -28,
    -27,
-   0,
-   28,
+   -26,
+   -1,
    27,
+   26,
    52
   ]
  },
@@ -446,10 +459,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathOil2.nif",
   "obnd": [
-   -21,
    -20,
-   0,
-   21,
+   -20,
+   -1,
+   20,
    20,
    39
   ]
@@ -4094,6 +4107,19 @@
    39
   ]
  },
+ "ARGAyPoolFoundation": {
+  "edid": "ARGAyPoolFoundation",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyPoolFoundation.nif",
+  "obnd": [
+   -84,
+   140,
+   -315,
+   84,
+   272,
+   -94
+  ]
+ },
  "ARGAyPressFallen": {
   "edid": "ARGAyPressFallen",
   "sig": "STAT",
@@ -4469,6 +4495,19 @@
    5,
    34,
    4
+  ]
+ },
+ "ARGAySecondOrder": {
+  "edid": "ARGAySecondOrder",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySecondOrder.nif",
+  "obnd": [
+   -108,
+   -124,
+   -1,
+   106,
+   17,
+   423
   ]
  },
  "ARGAyShaftHead": {
@@ -5301,6 +5340,19 @@
    105,
    105,
    0
+  ]
+ },
+ "ARGAyWetPanel": {
+  "edid": "ARGAyWetPanel",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWetPanel.nif",
+  "obnd": [
+   -110,
+   -4,
+   35,
+   106,
+   13,
+   276
   ]
  },
  "ARGAyWitnessEast": {

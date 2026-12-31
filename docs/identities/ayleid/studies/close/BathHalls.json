@@ -5,211 +5,213 @@
   "across-the-warm-hall.jpg",
   "from-the-flight.jpg",
   "the-wheel.jpg",
-  "over-the-ledge.jpg",
-  "the-wall-lilies.jpg",
+  "the-pool-order.jpg",
+  "the-arched-dive.jpg",
+  "the-dark-passage.jpg",
+  "the-silver-eye.jpg",
   "the-bathers-seat.jpg",
+  "worked-silver.jpg",
   "oil-and-silver.jpg",
   "the-blue-flower.jpg",
-  "the-silver-eye.jpg",
-  "the-dark-passage.jpg",
-  "the-foot-of-the-flight.jpg",
+  "the-sunk-shelf.jpg",
+  "from-underwater.jpg",
   "at-the-tide.jpg",
-  "the-immersion.jpg",
   "the-cold-bath.jpg",
   "the-sluice.jpg",
   "from-the-gallery.jpg"
  ],
  "renders_sha": [
-  "d7f8e8b8599b6f6a80fc42a721f226cdb69c091ca282106dc01a13cdbeac6312",
-  "b3b2c63a8e1b1c5c0be4c7730f1b75885b7378c10aa822345cb58d8430b2ac50",
-  "96921c8bf450da6bd0f259dc17c326213d475936b69b847d8c4912735324f1ca",
-  "37cf64e937ac5d48771cdcf761b442b78436028e2f70890f5b9049031c212d30",
-  "779ad35ceea00f63a316ce8e836bfeadce45d71d30555f7e3ac0d3b73c2aa5b2",
-  "aee2656808a5da202ad8a0b37d91433e3ee0abcb1df4548004a7d0d36559cfbd",
-  "6b44baf31f9f6521667f22114de9af63e36aaaf60509432fd8a456ab02542248",
-  "fabf35587a540704b341cc15c27b009c12075a0f2d79f590a22166f87e8ca45b",
-  "7aad49dfc4a4aed8bda4c7e47db82ec23ae9cae1e2a0c2b56b6e54f34461d3ca",
-  "e9bd065fce0890186efd69303c82e5eddf67767d777907ce4fc497a4881b0a15",
-  "83b0b767943f4ea9ac44456eb93da93a1516d7db3ffcc507b50a7b081ee0579b",
-  "b02898a9ad2c74557d6bf97de06e16595de56f3ae8e4af7a6d27e0de1d372492",
-  "d6493a8db24ff583abab1bb2ba4aabc7efb6bf2fd3430d97b78f11787999614e",
-  "72f5e1f9dee3f321843f0835d69c02d1487b86e73c9e774000c5116833bf7349",
-  "95deb90a3507d3762d39037803a614e4b6814b427b6c801f423cf8bb9f12d178",
-  "478a4d902af3341ee0515e166195014338bb021a22af920fb6af35a6da4e9666"
+  "48dbb3546567c59d33aadfb340821ede7df9355ba7e43c95ae84b3ea57e4d28f",
+  "7d164e90b83ebd13aa0b4203bafd9c0e456a5cd7763705b5cf576391dfa6fbe9",
+  "3d1e6e9198da29bca7ad1867575e18fc0b3692844baaa0960f4f8340a49e5636",
+  "5df6a050ada6f915760d2f76c2952d1671112937b46496534edf957c7cd7ba05",
+  "d5c049d68f3ffd5c08c5608c288199b21e772a78fe757de48d167df72b9475c8",
+  "4f90d548f6380888cc3bb436b45162b6cf5534499153d97680aa9d89c2602eaf",
+  "f3c7838cdeb78ec73dfc28ea96415c197c0ff0d07f39faa5492c9112c6a84b1c",
+  "39930cec722f59e8c3b1222350d5d870268aadfbbdc64e703f02ba25cec695c6",
+  "6afb67b2e013068048c0d8417a76c27aee0bedf344fdf00fc9f9b913119d71d1",
+  "f3d237b0eace7b2bbb15a4d848b6e3b9ebccafb3edc2e069c5a1a2a60903e8ae",
+  "7e5e9696a6d25bf6ab715c56c5692b99de0ce4dbdf1d2e9807bb11d88cf52ae4",
+  "c3d870f09c55abafcbed129ce203606c5df388ac33a03edbaaf655670a1c9463",
+  "937f409182e61ee53d9f4a4321b10da5add582e1a07f14e57d35f25f167f2029",
+  "6c6d77d7daa251d41ea14943bde00fce8d174cdcb1a5b5ae61c3dd5ddfb05610",
+  "66a98058ac750debc3230e37ed339d1751404486b973631dca52a228152cffdf",
+  "34b9577b064a8921e44e7fb2e23e41554e7e9e4d1644598bb6dc9bb02c4f93f3",
+  "78c2a4770aff2fcce7da178dbba4fda55a76091e1684e4dc74cae6c074c1d62e"
  ],
  "whole": {
-  "score": 82,
-  "says": "Large pale wall panels and repeated clean moldings leave the hall sparse between carved bays. The study carries staining and relief continuously down to the tide line and opens into a deeper passage."
+  "says": "The skylight, coffer relief and stair give the hall depth. Large clean wall panels and stripy columns contrast sharply with the aged central shaft. The study carries wear across adjoining surfaces and has finer, more continuous carving along the waterline. The metalwork breaks up even at room distance.",
+  "score": 82
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Tall fluted shaft with stained grooves, broken seams and pitting",
+   "shows": "Deep flutes in a weathered shaft behind thin curling trails from the skylight.",
    "ours": [
-    2.7,
-    0,
-    4.6,
-    9
+    3.8,
+    2.8,
+    5.6,
+    8.6
    ],
-   "render": 16,
-   "there": "Weathered flutes with a double collar and staining at the foot.",
-   "says": "The study has chipped ridges and mineral deposits crossing individual grooves. Here the staining is diffuse.",
-   "score": 83
+   "render": 4,
+   "there": "Fluted free column under a veil of trailing vines.",
+   "says": "Study has more granular staining down the individual grooves. Ours has strong relief and convincing growth at the neck.",
+   "score": 90
   },
   {
    "square": "A2",
-   "shows": "Open branching roof lattice and trails of leaves around the rim",
+   "shows": "Interlaced roof grille in a recessed stone frame hung with leafy runners.",
    "ours": [
     1,
-    1,
+    0,
     7,
     10
    ],
    "render": 3,
-   "there": "Nested wheel with engraved surround and leafy ropes spilling through.",
-   "says": "The grille has comparable depth. The study has finer side shoots and growth following the rim.",
-   "score": 93
+   "there": "Spoked flower grille with patterned border, inset central disc and hanging foliage.",
+   "says": "Comparable depth and detail. The engraved rim and layered hub reward looking up.",
+   "score": 98
   },
   {
    "square": "A3",
-   "shows": "Deep stone coffers with flower bosses and multiple worn rebates",
+   "shows": "Stepped ceiling coffers with flower relief and leaves in each corner.",
    "ours": [
-    1,
-    3,
-    4.5,
-    8.6
+    6,
+    0,
+    10,
+    4.2
    ],
    "render": 4,
-   "there": "Inset flower surrounded by leaf reliefs and stepped chipped edges.",
-   "says": "The recessed frame and secondary leaves give comparable depth and surface detail.",
+   "there": "Inset dark floral panels with raised corner sprigs and multiple stepped borders.",
+   "says": "Equal carving density, slightly plainer broad beam faces here.",
    "score": 96
   },
   {
    "square": "A4",
-   "shows": "Capital of two ranks of cupped leaves over flutes",
+   "shows": "Column head of long curling petals above a second tier of buds and fine neck ring.",
    "ours": [
-    7,
-    3.8,
+    6.7,
+    4.2,
     10,
     10
    ],
    "render": 3,
-   "there": "Tall cluster of pointed stone petals above two rings.",
-   "says": "The study layers smaller curled leaves over broad fluted ones. Here most blades follow the same straight profile.",
-   "score": 81
+   "there": "Pointed leaf crown with tall folded blades over paired rings.",
+   "says": "Study separates the two tiers with turned tips, rounded buds and vein channels. Here the congested blades merge into dark slivers.",
+   "score": 80
   },
   {
    "square": "B1",
-   "shows": "Deeply recessed flooded doorway with leaf tracery, successive arches and shadowed soffits",
+   "shows": "Flooded pointed passage with leaf scrolls cut into the outer archivolt and multiple receding reveals.",
    "ours": [
     1,
-    1,
-    7.7,
-    9.4
+    0,
+    8,
+    9
    ],
-   "render": 10,
-   "there": "Stained pointed opening framed by several rounded ribs looking straight into a room.",
-   "says": "The study has a deep vaulted throat and carved branching relief above the arch. Here bare wedges flank the ribs.",
-   "score": 73
+   "render": 6,
+   "there": "Several moulded arch ribs with trailing weeds and a broad blank wall visible through them.",
+   "says": "Richly stained stone but the study carries relief around and over the crown. Here detached looking spikes flank plain bands and a flat panel cuts off the reveal.",
+   "score": 74
   },
   {
    "square": "B2",
-   "shows": "Three bright jars with hammered surfaces, chased leaf skirts and rolled lips",
+   "shows": "Three polished jars with raised petal filigree, narrow rolled rims and mottled patina.",
    "ours": [
-    1.5,
+    1.4,
     1,
     10,
     10
    ],
-   "render": 7,
-   "there": "Smooth pale jars with brown collars and large metal leaf plates.",
-   "says": "The uniform gray bodies lack hammered variation. Flat pointed plates stand clear of the curved bellies and lack fine chasing.",
-   "score": 61
+   "render": 10,
+   "there": "Silver jar bodies under separate dark, spear-shaped plates with stacked lip rings.",
+   "says": "Study has finely worked borders and dappled metal. Ours has broad grey patches, jagged gaps and plates that appear to cut through the skin.",
+   "score": 62
   },
   {
    "square": "B3",
-   "shows": "Stone seat with pierced sides, curved arms and relief on crest and feet",
+   "shows": "Stone seat with curling arms, pierced sides, carved leaf back and short feet.",
    "ours": [
-    1.8,
-    2,
-    7.6,
+    1.5,
+    1.5,
+    7.9,
     10
-   ],
-   "render": 6,
-   "there": "Open back with curved spindles, scrolling arms and leaf plates on the feet.",
-   "says": "The openwork is substantial. The study carries finer tracery across the sides and crest where ours has broad blank plates.",
-   "score": 87
-  },
-  {
-   "square": "B4",
-   "shows": "Glowing split blue crystal in a fluted flower cup with turned foot",
-   "ours": [
-    3.5,
-    0.7,
-    7,
-    9
    ],
    "render": 8,
-   "there": "Two icy points in a textured petal cup on a plain disk.",
-   "says": "The study has a carved stem, layered petal rims and more depth inside the crystal. The bright faces here lose facet boundaries.",
-   "score": 84
-  },
-  {
-   "square": "C1",
-   "shows": "Pitted plinth with rounded moldings, shell clusters and algae on the wet edges",
-   "ours": [
-    3.3,
-    2,
-    7.3,
-    10
-   ],
-   "render": 12,
-   "there": "Stacked wet moldings with growth between blades and clusters at the water.",
-   "says": "The base has strong wet variation. The study builds denser shell colonies and more irregular deposits across the edges.",
+   "there": "Scrolled bench with leaf crest, openwork back, fluted feet and curled arms.",
+   "says": "Good depth and weathering. Study has more finish on the seat edge and clearer incised detail in the central leaf.",
    "score": 89
   },
   {
-   "square": "C2",
-   "shows": "Submerged stair treads with worn rounded fronts, growth and dancing light",
+   "square": "B4",
+   "shows": "Crystal in a carved open flower with curling petals and a moulded pedestal.",
    "ours": [
-    1.8,
-    2.6,
+    3.4,
+    0.6,
     7,
-    6.1
+    9
    ],
    "render": 11,
-   "there": "Green stair noses with mottled wear and rippling highlights.",
-   "says": "The study breaks up the tread edges with more individual chips and joints.",
-   "score": 91
+   "there": "Faceted crystal cluster in pointed petals over a plain pale foot.",
+   "says": "Strong internal crystal texture. Study has raised petal veins, rolled edges and a carved stem joining bowl and base. Here the underside looks unsupported.",
+   "score": 81
+  },
+  {
+   "square": "C1",
+   "shows": "Stepped column foot packed with shells, moss and chipped wet stone.",
+   "ours": [
+    2.8,
+    2,
+    7.2,
+    9.5
+   ],
+   "render": 14,
+   "there": "Layered mouldings, algae, fern tufts and broken blocks at the tide line.",
+   "says": "Strong growth in joints. Study has finer shell clusters and more gradual pitting on the exposed edges.",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "Shallow submerged treads with broken corners and green stains along risers.",
+   "ours": [
+    1.9,
+    0.8,
+    7.2,
+    5.7
+   ],
+   "render": 12,
+   "there": "Green-stained projecting step lips above dark risers and jointed landing.",
+   "says": "Comparable broken surfaces, stains and depth on individual courses.",
+   "score": 96
   },
   {
    "square": "C3",
-   "shows": "Lower end of submerged flight with jointed slabs and dark worn risers",
+   "shows": "Deep flight with individual paving seams and rough, darkened nosings.",
    "ours": [
-    0.7,
-    4,
-    7.6,
-    8
-   ],
-   "render": 11,
-   "there": "Last green tread over a glossy ribbed band and tall square block.",
-   "says": "The abrupt drop and shiny strip interrupt the masonry. The study continues in jointed, worn slabs beneath the water.",
-   "score": 66
-  },
-  {
-   "square": "C4",
-   "shows": "Rippling water with reflected shafts and blue light",
-   "ours": [
-    1,
-    7.4,
-    7,
+    0,
+    5,
+    6.4,
     10
    ],
    "render": 13,
-   "there": "Blue reflections and rippling shafts.",
-   "says": "Only water and reflected light are counted out here.",
+   "there": "Stone treads with slab joints, abraded faces and small raised ornaments on risers.",
+   "says": "At least as much cut detail and varied surface wear as the study.",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "Reflections over dark water with a thin sliver of the coping.",
+   "ours": [
+    6,
+    7,
+    9.8,
+    10
+   ],
+   "render": 1,
+   "there": "Ripples and reflections beneath the rim.",
+   "says": "Water and reflections dominate. No separate substantial built subject to score.",
    "score": null
   }
  ],
- "whole_sha": "b77c3232f79deaa05879a7040447b423f101b8c6dd72291976a744e2449ab489"
+ "whole_sha": "beb6ca62450baab5542a9197d471221b3ae9e6108f55def0f9e0b00865de9625"
 }

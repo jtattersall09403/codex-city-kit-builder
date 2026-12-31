@@ -1,9 +1,9 @@
 {
- "bases": 813,
+ "bases": 817,
  "far_models": 68,
  "sheets": 26,
  "dds_bytes": 149430152,
- "solids": 3019,
+ "solids": 3023,
  "anchor": [
   0,
   0
@@ -12,7 +12,7 @@
  "placements": 777,
  "doors": 7,
  "rooms": 6,
- "room_placements": 2843,
+ "room_placements": 2860,
  "lights": 11,
  "plants": 2854,
  "land": {
@@ -21,11 +21,11 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 409799,
+  "triangles": 409812,
   "draws": 44,
   "loose": 656,
   "sheets": 14,
-  "built": 396512,
+  "built": 396525,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
@@ -38,11 +38,11 @@
   "way": 180
  },
  "square": {
-  "triangles": 418875,
+  "triangles": 418893,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413833,
+  "built": 413851,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,34 +54,34 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403568,
+   "shell": 403581,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456606,
-   "furniture": 66773,
+   "shell": 456771,
+   "furniture": 66769,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413833,
+   "shell": 413851,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646656,
-   "furniture": 222828,
+   "shell": 646882,
+   "furniture": 222810,
    "references": 657
   },
   "bath/outside": {
-   "shell": 389364,
+   "shell": 395055,
    "furniture": 4188,
    "references": 148
   },
   "bath/inside": {
-   "shell": 315584,
-   "furniture": 33054,
-   "references": 794
+   "shell": 367270,
+   "furniture": 33186,
+   "references": 811
   },
   "library/outside": {
    "shell": 57523,
@@ -89,8 +89,8 @@
    "references": 42
   },
   "library/inside": {
-   "shell": 170848,
-   "furniture": 29467,
+   "shell": 170958,
+   "furniture": 29465,
    "references": 386
   },
   "gemin/outside": {
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56328,
+   "shell": 56373,
    "furniture": 4230,
    "references": 124
   }

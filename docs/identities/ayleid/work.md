@@ -389,3 +389,9 @@ Rechecked 935 files from export 685e59db6 against source 7bb0a10ea. Kept the ban
 The new arcade passed the walk-up reading. The reader saw light hairlines. Checked all three meshes down to a micrometre. Every interior edge of the exposed wedges meets one neighbour, including changes of stone. The backing lies inside them. Added a test for each variant. Retain the lighter highlights along the bevels.
 
 Inspected the six sheets. The paving is much closer. The whole remains 92 and the mean rose to 94.25. The cut at the crown scored 86. Try carrying the shaft flutes past the neck in pairs and looping them back beneath the blades. The other weak areas are the sparse growth beneath the arch, the isolated root bundles and the stair relief. In a separate trial the warm hall accepts a high arched panel above the ring and all 25 furnishing checks pass. The latest measured dressing records include 22 item references across eight groups in BathHalls. The ring itself has a solved position. Faster healing is a requested plugin effect and remains outside the kit.
+
+### 14:36 UTC · third bath delivery
+
+All six scenes together have 817 bases, 68 distant models and 54 maps. Checked 18,309 walk points, 3,637 placements, seven door pairs and the costs of exported meshes. The third indoor reading stayed at 82 with mean 86.45. The applied leaves on the jars break across the belly. Build the next pattern directly into the wall. The submerged steps and skylight passed. Inspected all six sheets for the hall and six for the next outdoor trial.
+
+The separate sixth outdoor trial reached 90 and 92.83, down from 92 and 94.25. Its branching stems and tapered hearts still read as repeating spikes, and spreading roots along the cornice did little for the gaps in the trees. Keep the fifth exterior in the joint build. Preserve the experimental verdict in the history. Next try rolled rims on the petals and vary the number, inclination and spread of the whorls.
