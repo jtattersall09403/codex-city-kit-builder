@@ -94,7 +94,7 @@ def outside():
     stake(2.56,-14.93,0,.32)
     for i in range(225):
         a,r = g.uniform(0,math.tau),g.uniform(14.1,22.)
-        kind,h,w = (("fern",.52,.96),("leafy",1.13,1.25),("leafy",.78,.92))[i%3]
+        kind,h,w = (("fern",.52,.96),("fern",.87,1.25),("fern",.63,.88))[i%3]
         plant(f"sedge-{i}",kind,r*math.cos(a),r*math.sin(a),h,w)
     for i in range(575):
         a,r = g.uniform(0,math.tau),g.uniform(25.,58.)
@@ -188,6 +188,7 @@ def inside():
         water(x-n*1.5, y-4.5, x+n*1.5, y+4.5, name.split()[0]+" pool")
         h.put("AyBathFlight", B.flight, x, lip, -3., angle)
         h.put("AyBathLanding", B.stair_lip,x,lip,-3.,angle)
+        h.put("AyPoolFoundation",B.landing,x,lip,-3.,angle)
         for k in range(-n//2+1, n//2+1):
             if k:
                 h.wall((i+k, row), side, ("AyLilyWall", B.lily_wall) if abs(k)==1 or (j==10 and k==2) else "plain")
@@ -195,8 +196,11 @@ def inside():
             if k and k<n//2:
                 h.put("AyLedgeLily", B.ledge_lily, x+3*k+1.5, lip, -7.5)
                 h.put("AyTideBase", B.water_base, x+3*k+1.5,lip,-7.5, k*.6)
+                h.put("AyBathCurls",B.capital_collar,x+3*k+1.5,lip,-7.5,k*.6)
         if j==10:
             h.wall((i, row), "n", "plain")
+            if i:
+                h.put("AyWetPanel",B.wet_panel,x,37.5,-3.,pi)
         gx = i+(j==10 and i==0)
         gy = j+int(name.startswith("warm"))
         h.set(gx, gy, ceil="none")
@@ -233,6 +237,7 @@ def inside():
             h.put("AyCofferRose", B.coffer_rose,x,y,z,a)
         if key=="AyBathMouth":
             h.put("AyDiveFrame", B.dive_frame,x,y,z,a)
+            h.put("AySecondOrder",B.inner_portal,x,y,z,a)
     h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))
@@ -393,4 +398,9 @@ CLOSE["outside"].update({
     "side-of-the-spring": ((-16.24,-13.76,4.52),(-4.07,-.45,2.74),14),
     "through-the-columns": ((-21.8,-9.6,4.31),(-3.6,.55,2.98),18),
     "from-the-old-path": ((-12.4,-16.63,4.07),(-3.46,-2.43,2.4),13),
+})
+CLOSE["inside"].update({
+    "the-sunk-shelf": ((-.934,29.31,-3.81),(.27,32.43,-4.52),24),
+    "from-underwater": ((1.84,29.68,-3.68),(.17,32.81,-4.18),23),
+    "worked-silver": ((4.31,34.82,-2.31),(5.92,35.61,-2.61),30),
 })

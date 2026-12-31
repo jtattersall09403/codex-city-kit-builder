@@ -68,6 +68,12 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
         c=vals[:,None,None]*(1-.56*damage[...,None])*g.uniform(.78,1.13)*[1,.96,.83]
         run=np.r_[0.,np.cumsum(np.hypot(np.diff(radial),np.diff(z)))]
         m.grid(FLOOD,p,np.stack(np.meshgrid(a*R/4,run/4),2)+g.random(2),c,back=True)
+        # A double cut on the inner and outer kerbs follows the paving joints.
+        for j,k in ((2,3),(5,6)):
+            band=p[[j,k]].copy()
+            band[...,2]=1.002
+            uv=np.stack(np.meshgrid((a-a[0])*5,bays.band("knots")),2)
+            m.grid(TRIM,band,uv,.78,back=True)
         for j in (0,-1):
             m.poly(WORN,p[:,j] if j else p[::-1,j],col=.46)
     # Ribs gather at a rounded point, and each lip turns back into the body.
@@ -76,7 +82,7 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
             a=span*((i+.25+.5*row)/6-.5)
             u=np.array([math.cos(a),math.sin(a),0])
             v=np.array([-u[1],u[0],0])
-            t=np.linspace(-1,1,11)
+            t=np.array([-1.,-.85,-.56,-.31,0.,.31,.56,.85,1.])
             b=np.array([0.,.016,.032,.056,.082,.22,.31])[:,None]
             x=t*.301
             rise=.211*(1.-np.sqrt(1.-.993*t*t))
@@ -88,6 +94,17 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
             band=np.array([.31,.64,1.09,.88,.59,.77,.39])[:,None]
             c=(band*(.97-.29*t*t)*(1-11*edge)*g.uniform(.78,1.1))[...,None]*[1.,.91,.76]
             m.grid(WHITE,p,np.stack([p@v,p[...,2]],2)/4+g.random(2),c)
+            # Paired ridges run from the point of the shell into its shoulder.
+            for side in (-1,1):
+                a=p[2,4]+.01*u
+                q=p[4,4+side]+.015*u
+                end=p[5,4+2*side]
+                pts=np.array([a,q,end])
+                crest=pts+.028*u
+                w=np.array([.001,.021,.004])[:,None]
+                Q=np.stack([pts-w*v,crest,pts+w*v],1)
+                m.grid(FLOOD,Q,np.stack(np.meshgrid([.2,.22,.24],[.6,.64,.67]),2),
+                       np.broadcast_to([.48,.96,.59],(3,3)),back=True)
     if weed:
         for x,sign in ((R+.085,1.),(r-.084,-1.)):
             for j in range(2):
@@ -115,7 +132,7 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
     if broken:
         z=np.r_[np.linspace(0,top-.24,10),top-.16,top-.095,top-.046,top]
     else:
-        z=np.r_[np.linspace(0,height-1.48,10),height-np.array([1.23,1.09,.87,.75,.48,.22,.02])]
+        z=np.r_[np.linspace(0,height-1.48,6 if lean else 10),height-np.array([1.23,1.09,.87,.75,.48,.22,.02])]
     t=z/top
     flutes=(.5+.5*np.cos(a*12))**1.76
     f=np.interp(z/height,[0,.21,.58,.83,.93,1.],[1.28,1.04,.97,.90,1.,1.72])
@@ -151,18 +168,29 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
             u=np.array([math.cos(angle),math.sin(angle),0.])
             v=np.array([-u[1],u[0],0.])
             t=np.linspace(0,1,7)
-            reach=g.uniform(1.52,1.86) if i%2 else g.uniform(1.92,2.24)
+            if lean:
+                reach=g.uniform(1.31,1.95) if i%2 else g.uniform(1.77,2.31)
+            else:
+                reach=g.uniform(1.52,1.86) if i%2 else g.uniform(1.92,2.24)
             spine=r*(.81+1.32*t+.77*t**5-(1.95 if not i%2 else .45)*t**3)
             z=height-1.12+reach*t-(.21 if i%2 else 0)*t**9
             x,d=np.array([[-1,-.14],[-.98,.06],[-.85,.09],[-.71,.01],[-.31,-.08],
                           [0,.08],[.31,-.08],[.71,.01],[.85,.09],[.98,.06],[1,-.14],[0,-.26],[-1,-.14]]).T
             width=r*(.072+.57*np.sin(math.pi*t)**.78)
-            base=spine[:,None]*u+z[:,None]*[0,0,1]
+            curl=(g.uniform(-.087,.087) if lean else 0.)*t**2
+            base=spine[:,None]*u+z[:,None]*[0,0,1]+curl[:,None]*v
             p=base[:,None]+width[:,None,None]*(x[:,None]*v+1.72*d[:,None]*u)
             color=np.interp(d,[-.26,-.08,.01,.08],[.4,.63,.76,1.05])
             uv=np.stack(np.meshgrid(x*.055+.073*i,z/4),2)
             m.grid(WHITE,p,uv,(.56+.48*t[:,None])*color,True)
             m.poly(WHITE,p[-1,:-1],col=.72)
+            if lean:
+                for sign in (-1,1):
+                    ridge=np.array([p[k,j]+.009*u for k,j in
+                                   ((0,5),(2,5),(3,5+sign),(4,5+2*sign),(5,5+3*sign))])
+                    Q=np.stack([ridge-.016*v,ridge+.024*u,ridge+.016*v],1)
+                    m.grid(FLOOD,Q,np.stack(np.meshgrid([.2,.22,.24],np.linspace(.11,.47,len(Q))),2),
+                           np.broadcast_to([.38,.92,.59],Q.shape[:2]))
         m.lathe(TRIM,(0,0,height-1.13),[(r*s,h) for s,h in
                 [(.83,-.12),(1.08,-.081),(1.08,-.04),(.96,-.015),(1.12,.023),(1.14,.064),(.85,.103)]],
                 24,[.39,.67,.99,.45,.74,1.,.62])
@@ -318,13 +346,13 @@ def tangle(seed=0):
     g=bays.rng(f"arcade tree {seed}")
     at=np.array([(-2.,2.14,-1.6)[seed%3],-.41,-.05])
     u=np.linspace(0.,1.,16)
-    h=2.71+seed*.63
-    trunk=at+np.stack([.43*np.sin(u*4+seed)*u,.16*u+.23*np.sin(3*u),h*u],1)
+    h=(2.4,3.13,4.52)[seed%3]
+    trunk=at+np.stack([(.4*np.sin(u*4+seed)+(.93,-.38,-.78)[seed%3])*u,.36*u+.23*np.sin((3+seed)*u),h*u],1)
     roots._bark(bays.m_cover(m),trunk,.28*(1.-.89*u),10,2.,.83)
     for j in (3,6,9,12,14):
-        a=2.4*j
+        a=2.4*j+1.39*seed
         d=roots.direction(a)
-        p=trunk[j]+d*(u*g.uniform(.55,1.45))[:,None]+np.stack([u*0,.09*np.sin(u*3),1.06*u**1.63],1)
+        p=trunk[j]+d*(u*g.uniform(.55,1.45))[:,None]+np.stack([u*0,.09*np.sin(u*3),(1.11+.41*math.sin(a))*u**1.63],1)
         roots._bark(bays.m_cover(m),p,.093*(1.-.96*u),6,a,.82)
         for k in (9,13,15):
             roots._canopy(bays.m_cover(m),g,p[k],g.uniform(.69,1.12))
@@ -413,28 +441,42 @@ def stair_wall(side,width=3.,rise=1.):
 
 
 def threshold(width=3.75):
-    """Staggered flags set into the soil below the lowest step."""
+    """Broken flags over a projecting bed. Plants start between the kerbstones."""
     from stock import FLOOD, PAVE
     import roots_ay as roots
     m,g=Mesh(),bays.rng("fallen landing")
     for i in range(4):
         y=-.71*(i+1)
         x0=width/2-.28
+        z=.086-.025*i
+        slab(m,FLOOD,-x0-.396,y-.074,x0+.396,y+.738,-1.34,z-.112,.049,.54)
+        slab(m,WHITE,-x0-.345,y-.03,x0+.345,y+.712,z-.135,z-.071,.016,.62)
         seams=[-x0]+[u+.18*(-1)**i+g.uniform(-.1,.1) for u in (-.73,.03,.83)]+[x0]
-        for a,b in zip(seams,seams[1:]):
-            top=.086-.025*i-g.uniform(0,.017)
-            slab(m,FLOOD,a,y,b,y+.71,-1.41,top,g.uniform(.019,.042),g.uniform(.58,.91))
+        for j,(a,b) in enumerate(zip(seams,seams[1:])):
+            top=z-g.uniform(0,.015)
+            slab(m,WHITE,a,y,b,y+.71,-.213,top,g.uniform(.018,.034),g.uniform(.67,.97))
+            # Vary the run of the veins from flag to flag, at the real pitch.
+            angle=g.uniform(-1.2,1.2)
+            c,s=math.cos(angle),math.sin(angle)
+            p,uv,_,_=m.parts[WHITE][-1]
+            uv[:]=p[...,:2]@np.array([[c,-s],[s,c]])/1.41+g.random(2)
+            # The deepest silt follows the chipped bed between courses.
+            y1=y+g.uniform(.01,.045)
+            for k in range(2):
+                u=g.uniform(a+.064,b-.064)
+                bays.block(m,(u,y1,top-.031),g,g.uniform(.034,.06),FLOOD,.39)
         for sign in (-1,1):
             x=sign*(x0+.151)
-            slab(m,FLOOD,x-.15,y,x+.15,y+.71,-1.47,.11-.032*i,.034,.71)
-            at=np.array([x+.125*sign,y+.27,.069-.029*i])
-            if i!=3 or sign<0:
-                roots._canopy(bays.m_cover(m),g,at,g.uniform(.16,.46))
+            slab(m,WHITE,x-.15,y,x+.15,y+.71,-.32,z+.019,.034,.82)
             if i>=2 and sign>0:
                 continue
-            for k in range(int(g.integers(2,6))):
-                bays.block(m,at+[sign*g.uniform(.06,.32),g.uniform(-.24,.24),-.13],
-                           g,g.uniform(.055,.16),FLOOD,.76)
+            at=np.array([x+.16*sign,y,z-.024])
+            if (i,sign) in ((0,1),(1,-1),(3,-1)):
+                roots._canopy(bays.m_cover(m),g,at,g.uniform(.37,.56))
+                roots._ivy(m,g,at,np.array([sign,0.,0.]),.19,.31)
+            for k in range(int(g.integers(3,7))):
+                bays.block(m,at+[sign*g.uniform(.07,.31),g.uniform(-.17,.39),-.185],
+                           g,g.uniform(.049,.13),FLOOD,.61)
         m.solid((0.,y+.355,-.62-.0125*i),(width,.71,1.39-.025*i))
     return m
 
@@ -549,19 +591,38 @@ def intrados(seed):
         p.extend(np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/.6),endpoint=False))
     p=np.array([*p,line[-1]])
     N=unit(np.gradient(p,axis=0)[:,::-1]*[-1,1])
+    # An uninterrupted dark stone bed lies behind the dressed face. Both
+    # long edges continue beneath the rolled mouldings on the two banks.
+    xz=p+.051*N
+    bed=np.stack([np.column_stack([xz[:,0],np.full(len(p),y),xz[:,1]]) for y in (-2.176,2.176)])
+    uv=np.stack(np.meshgrid(np.linspace(0.,3.2,len(p)),[0,1.]),2)
+    m.grid(WHITE,bed,uv,.46)
+    m.grid(WHITE,bed,uv,.39,back=True)
     for i in range(len(p)-1):
         for j in range(4):
-            t=np.array([0.,.045,.94,1.])
+            t=np.array([0.,.081,.92,1.])
             a=p[i]+t[:,None]*(p[i+1]-p[i])
             b=N[i]+t[:,None]*(N[i+1]-N[i])
-            y=np.array([-2.12,-2.096,-1.085,-1.06])+j*1.06
+            y=np.array([-2.104,-2.034,-1.122,-1.052])+j*1.052
             h=g.uniform(.068,.105)+.035*(j in (0,3))
             loss=g.uniform(.0,.021,(4,4))
-            q=a+b*(.071+h*np.outer([.36,1.,1.,.39],[.26,1.,1.,.23])-loss)[...,None]
+            # Both edges of each joint share the same witness line, including
+            # the return into the archivolt at the outside of the well.
+            depth=np.full((4,4),.096)
+            depth[1:3,1:3]+=.175*h-.32*loss[1:3,1:3]
+            if j==0:
+                depth[0]=.084
+            if j==3:
+                depth[-1]=.084
+            q=a+b*depth[...,None]
             P=np.stack([q[...,0],y[:,None]+0*q[...,0],q[...,1]],2)
             damp=np.clip(.48-.72*P[...,2]+.16*np.sin(P[...,1]*7+i),0,1)
             c=np.outer([.45,.98,.92,.48],[.61,.93,.96,.52])*g.uniform(.71,1.)
-            m.grid(FLOOD,P,np.stack([P[...,1]/4,.17*i+.15*t+0*P[...,1]],2),
+            uv=np.stack([P[...,1]/2.2,.17*i+.18*t+0*P[...,1]],2)
+            angle=g.uniform(-.89,.89)
+            ca,sa=math.cos(angle),math.sin(angle)
+            uv=uv@np.array([[ca,sa],[-sa,ca]])+g.random(2)
+            m.grid(WHITE if g.random()<.54 else FLOOD,P,uv,
                    c[...,None]*(1.-damp[...,None]*[.73,.57,.82]))
     return m
 
@@ -598,8 +659,8 @@ def fallen(n=2,r=.42,seed=8):
     m,g=Mesh(),bays.rng(f"drums{seed}")
     x=0.
     for i in range(n):
-        length=g.uniform(.6,1.15)
-        a,y=g.uniform(-.35,.35),g.uniform(-.25,.25)
+        length=(1.29,.66,.85)[i%3]
+        a,y=(.49,-.68,.15)[i%3],g.uniform(-.25,.25)
         axis=roots.direction(a)
         side=roots.direction(a+math.pi/2)
         at=np.array([x+length/2,y,r*.67])
@@ -610,15 +671,17 @@ def fallen(n=2,r=.42,seed=8):
         loss[:,-1]=loss[:,0]
         wear=(2*u)**10
         rad=r*(.88+.14*(.5+.5*np.cos(12*t))**1.5)-loss*(.017+.079*wear)
-        run=u*length+wear*(.063*np.cos(5*t+i)-.035*loss)
+        run=u*length+wear*((.041+.062*(i%2))*np.cos((5+i)*t+i)-.055*loss)
         P=at+run[...,None]*axis+rad[...,None]*v
         tone=(.41+.49*np.clip(P[...,2]*2.,0.,1.))*(1.-.48*loss)
         m.grid(FLOOD,P,np.stack([np.broadcast_to(t,rad.shape)*r/4,run/4],2),tone,True)
         jag(m,WHITE,P[-1,:-1],axis,g,.16)
         jag(m,WHITE,P[0,:-1][::-1],-axis,g,.13)
         m.solid(at,(length,r*1.7,r*1.8),a)
-        roots._canopy(bays.m_cover(m),g,at+side*.29,.47)
-        roots._ivy(m,g,at+[0,0,r-.03],side,.36,.61)
+        if i%2:
+            roots._canopy(bays.m_cover(m),g,at+side*.29,.58)
+        else:
+            roots._ivy(m,g,at+[0,0,r-.03],side,.36,.61)
         x+=length+g.uniform(.15,.6)
     return m
 
@@ -652,6 +715,20 @@ def splays(seed):
     from stock import FLOOD
     m=Mesh()
     g=bays.rng(f"ribs {seed}")
+    # Separate blocks bear on the face of the older continuous cornice.
+    for j in range(6):
+        a=-3.15+1.05*j
+        z=5.37+g.uniform(-.03,.014)
+        slab(m,FLOOD,a,-.018,a+1.045,g.uniform(.183,.226),5.12,z,.042,g.uniform(.56,.86))
+        slab(m,TRIM,a,.039,a+1.045,.245,z-.031,z+.093,.022,.88,row=bays.band("mould"))
+        roots._ivy(m,g,np.array([a+.068,.193,z+.067]),np.array([0.,1.,0.]),.26,g.uniform(.41,1.64))
+    for j in range(2):
+        a=-3.15
+        while a<3.14:
+            b=min(3.15,a+g.uniform(.76,1.28))
+            z=4.914+.284*j
+            slab(m,FLOOD,a,-.035,b,g.uniform(.054,.098),z,z+.281,.019,g.uniform(.56,.89))
+            a=b
     for side in (-1,1):
         for j in range(7):
             x=side*(.14+.441*j)

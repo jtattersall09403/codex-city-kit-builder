@@ -41,7 +41,7 @@ def flight(width=2.4, n=8, rise=.15, depth=.25):
     for i in range(n):
         top = -(i+1)*rise
         slab(m, PAVE, -width/2, i*depth, width/2, (i+1)*depth, top-rise, top, .012, .82)
-        slab(m, TRIM, -width/2, i*depth, width/2, (i+1)*depth, -4.5, top-rise, .008, .64, row=bays.band('flutes'))
+        slab(m, WHITE, -width/2, i*depth, width/2, (i+1)*depth, -4.5, top-rise, .008, .56)
         m.solid((0, (i+.5)*depth, (top-4.5)/2), (width, depth, top+4.5))
     return m
 
@@ -115,31 +115,48 @@ def ledge_lily():
 
 
 def oil_jar(scale=1.):
-    """Wide silvered bowls nested in carved marble petals, all one fitted vessel."""
-    m = Mesh()
-    import court_ay
-    # Hammered silver swells behind the petals, with a rolled lip.
-    prof = [(.18,0,.5),(.255,.06,.62),(.33,.23,.78),(.355,.29,.88),
-            (.36,.39,.93),(.349,.48,.86),(.325,.55,.81),(.287,.61,.84),
-            (.237,.662,.91),(.19,.69,.73),(.19,.717,.58),(.232,.728,.91),
-            (.243,.745,1.),(.23,.758,.78),(.253,.78,.94),(.25,.8,1.),
-            (.205,.8,.8),(.19,.765,.66),(.17,.69,.45),(.24,.62,.41),
-            (.29,.48,.48),(.25,.25,.38),(.001,.12,.32)]
-    court_ay._silver(m,(0,0,0),[(r*scale,z*scale,c) for r,z,c in prof],36)
-    court_ay._cuff(m,(0,0,.696*scale),.208*scale,32)
-    bays.spun(m, (0, 0, 0), [(r*scale, z*scale, k) for r, z, k in ((.22, 0, "plain"), (.24, .055, "mould"), (.23, .09, "plain"), (.35, .24, "wells"), (.362, .34, "wells"))], 20)
-    for i in range(10):
-        a = math.tau*i/10
-        p = [np.array((r*math.cos(a), r*math.sin(a), z))*scale for r, z in ((.23, .08), (.36, .23), (.382, .34), (.37, .46), (.31, .55))]
-        sweep(m, TRIM, p, np.array([(.092, 0), (.04, .026), (0, .045), (-.04, .026), (-.092, 0)])*scale, up=(math.cos(a), math.sin(a), 0), row=bays.band('plain'), scale=[.35, .92, 1, .6, .04])
+    """Chased silver with repoussé leaves. Relief follows the changing belly radius."""
+    from stock import QUARTZ, FLOOD
     import bloom_ay as bloom
-    for i in range(10):
-        a=math.tau*(i+.5)/10
-        d=np.array([math.cos(a),math.sin(a),0.])
-        path=np.array([d*r+[0,0,z] for r,z in ((.34,.32),(.365,.39),(.35,.48),(.33,.54),(.284,.62),(.228,.675))])
-        bloom.bead(m,path*scale,.012*scale,WHITE,d,.81,[1.,1.,.87,.81,.92,.73],n=6)
-        bloom.folio(m,path[1]*scale,path[-1]*scale,d,.037*scale,.049*scale,.01,WHITE,.78,5)
-    m.solid((0, 0, .4*scale), (.64*scale, .64*scale, .8*scale))
+    m=Mesh()
+    profile=np.array([(.192,.0,.35),(.236,.052,.77),(.247,.08,.61),(.213,.103,.43),
+                      (.259,.153,.51),(.323,.236,.67),(.353,.301,.94),(.366,.378,.85),
+                      (.36,.471,.88),(.334,.536,.78),(.29,.603,.9),(.227,.666,.81),
+                      (.204,.684,.57),(.202,.71,.31),(.246,.72,.78),(.25,.74,.97),
+                      (.236,.754,.58),(.254,.777,.83),(.252,.8,.96),(.212,.8,.67),
+                      (.184,.693,.38),(.252,.61,.25),(.299,.51,.28),(.295,.29,.23),(.10,.09,.18),(.001,.08,.1)])
+    r,z,c=profile.T
+    a=np.linspace(0,math.tau,31)
+    g=bays.rng(f"oil {scale}")
+    wear=g.uniform(-1,1,(len(r),len(a)))
+    wear[:,-1]=wear[:,0]
+    chase=np.sin(10*a+z[:,None]*3.3)
+    R=r[:,None]+.005*wear+.009*chase*np.sin(4.1*z[:,None])
+    Z=z[:,None]+.004*wear
+    p=np.stack([R*np.cos(a),R*np.sin(a),Z],2)
+    phase=2.6*scale+3*a+.86*Z
+    patina=.28+.58*(.5+.5*np.sin(phase))**2+.19*wear
+    tone=c[:,None,None]*patina[...,None]*[.9,.67,.53]
+    uv=np.stack([.721+.031*Z+.013*wear,.036*chase+.007*wear],2)
+    m.grid(QUARTZ,p*scale,uv,tone,True)
+    # Tuck both edges beneath the vessel skin. Each leaf divides around a ridge.
+    for j in range(10):
+        t=np.linspace(0,1,8)
+        h=.087+.521*t
+        theta=math.tau*j/10+.097*np.sin(t*math.pi)
+        span=np.array([-1.,-.91,-.56,0.,.56,.91,1.])
+        A=theta[:,None]+span*(.087+.211*np.sin(t*math.pi))[:,None]*(1-t**5)[:,None]
+        radius=np.interp(h,z[:19],r[:19])
+        relief=np.array([-.019,.014,.004,.033,.004,.014,-.019])
+        q=radius[:,None]+relief-.033*(2*t[:,None]-1)**6
+        H=np.broadcast_to(h[:,None],A.shape)
+        P=np.stack([q*np.cos(A),q*np.sin(A),H],2)*scale
+        m.grid(FLOOD,P,np.stack([A*.08,H*.36],2),np.broadcast_to([.28,.64,.49,.85,.57,.69,.24],A.shape))
+        bloom.bead(m,P[:,3],.009*scale,WHITE,(math.cos(theta[3]),math.sin(theta[3]),0),.83,n=5)
+    for rad,h,d in ((.207,.697,.014),(.245,.736,.012),(.25,.782,.013)):
+        p=np.stack([rad*np.cos(a),rad*np.sin(a),h+.003*np.sin(20*a)],1)
+        bloom.bead(m,p*scale,d*scale,WHITE,tone=.78,n=5,normal=(0,0,1))
+    m.solid((0,0,.4*scale),(.64*scale,.64*scale,.8*scale))
     return m
 
 
@@ -329,14 +346,24 @@ def stair_lip(width=2.4,n=8,depth=.25,rise=.15):
                     z+dz[:,None]-.016*chips],2)
         c=shade[:,None,None]*(1-.48*chips[...,None])*[.67,.85,.64]
         m.grid(FLOOD,p,np.stack(np.meshgrid(x/4,np.linspace(.06,.12,len(dy))),2),c)
-    y=n*depth
-    top=-n*rise-.225
-    for i in range(3):
-        x=i*width/3-width/2
-        slab(m,FLOOD,x,y-.15,x+width/3,y+.052,-4.5,top,.026,.57)
-        for j in range(6):
-            bays.block(m,(x+g.random()*width/3,y-.012,top-.075),g,.067,SILT,.7)
-    m.solid((0,y-.049,(top-4.5)/2),(width,.202,4.5+top))
+    return m
+
+
+def landing(width=2.4):
+    """Three paving blocks and four declining steps on a submerged foundation."""
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng("pool landing")
+    for j in range(5):
+        y=2.+max(0,j-1)*.255+(.79 if j else 0.)
+        dy=.255 if j else .79
+        h=-1.35-.15*j
+        joints=[-width/2,-.45+.17*(j%2),.46-.19*(j%2),width/2]
+        for a,b in zip(joints,joints[1:]):
+            slab(m,FLOOD,a,y,b,y+dy,-4.5,h-g.uniform(.0,.016),.028,g.uniform(.52,.78))
+            for k in range(3):
+                bays.block(m,(a+g.uniform(.08,.39),y+dy,h-.128),g,.064,SILT,.67)
+        m.solid((0,y+dy/2,(h-4.5)/2),(width,dy,4.5+h))
     return m
 
 
@@ -387,4 +414,87 @@ def well_growth(seed=0):
                 roots._ivy(m,g,p[idx],-d,g.uniform(.14,.29),g.uniform(.42,.86))
             if not k:
                 roots._canopy(bays.m_cover(m),g,p[4],.39)
+    return m
+
+
+def inner_portal():
+    """A receding order within the arch, damp at each successive spring."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng("inner throat")
+    for j in range(2):
+        a=bays.bone(2.32-.17*j,5.475-.12*j,n=19,h=0.)
+        p=np.vstack((a[1:],a[0]))
+        P=np.column_stack([p[:,0],np.full(len(p),-.69-.96*j),p[:,1]])
+        t=np.clip((p[:,1]-4.03)*2,.27,.82)
+        bloom.bead(m,P,.121,FLOOD,tone=t,n=9)
+        bloom.bead(m,P+[0,.105,.0],.052,WHITE,tone=t,n=6)
+        for side in (-1,1):
+            # Above the swimmer, return the rib into the passage ceiling.
+            for k in (0,1):
+                a=side*(1.03+.111*k)
+                Q=np.array([[a,-.71-.96*j,4.37],[a*.81,-.72-.96*j,4.78],
+                            [a*.51,-.62-.96*j,5.12],[a*.29,-.4-.96*j,5.73],
+                            [a*.26,-.38-.96*j,6.03]])
+                bloom.bead(m,Q,.062,WHITE,n=6)
+    for side in (-1,1):
+        for k in range(6):
+            b=np.array([side*(1.407-.091*k),.134,5.73-.093*k])
+            roots._ivy(m,g,b,np.array([0.,1.,0.]),.18,g.uniform(.41,1.98))
+    return m
+
+
+def capital_collar(seed=1):
+    """A short curled order below the slab and the vine in its neck."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"upper leaf {seed}")
+    for i in range(12):
+        a=i*math.tau/12
+        d=roots.direction(a)
+        v=roots.direction(a+math.pi/2)
+        t=np.linspace(0.,1.,11)
+        r=.267+.29*t**2+.12*t**5
+        z=7.081+.98*t-.31*t**8
+        P=r[:,None]*d+z[:,None]*[0,0,1]
+        side=.108*np.sin(t*2.68)**.64+.008
+        W=np.array([-1,-.88,-.63,0,.63,.88,1.])
+        h=np.array([0.,.49,-.11,.54,-.11,.49,0.])
+        Q=P[:,None]+side[:,None,None]*(W[:,None]*v+h[:,None]*d)
+        uv=np.stack(np.meshgrid(.043*W+.13*i,t*.27),2)
+        color=np.broadcast_to([.54,.86,.65,.93,.65,.86,.54],Q.shape[:2])
+        m.grid(FLOOD,Q,uv,color)
+        m.grid(FLOOD,Q,uv,color*.55,back=True)
+        bloom.bead(m,Q[:,3],.017,WHITE,d,.79,n=4)
+        if i%3==0:
+            roots._ivy(m,g,P[6],d,.29,g.uniform(.58,1.72))
+    return m
+
+
+def wet_panel(seed=0):
+    """A blind reredos above the changing line, with a central lily and wet drips."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"wall water {seed}")
+    for side in (-1,1):
+        for i in range(3):
+            t=np.linspace(0.,1.,15)
+            x=side*(.784-.071*i)*(1.-t**3)**.7
+            z=.51+(3.38-.22*i)*t
+            P=np.stack([x,.037+.036*t,z],1)
+            bloom.bead(m,P,.054 if i==0 else .032,FLOOD,n=6)
+        for i in range(4):
+            p=(side*(.15+.09*i),.036,2.22-.16*i)
+            q=(side*(.061+.242*i),.052,3.36-.27*i)
+            bloom.folio(m,p,q,(0,1,0),.114,.058,.032,WHITE,.87,9)
+        for i in range(4):
+            x=side*(1.243+.043*i)
+            at=np.array([x,.082,g.uniform(2.1,3.14)])
+            roots._ivy(m,g,at,np.array([0.,1.,0.]),.221,g.uniform(.52,.91))
     return m

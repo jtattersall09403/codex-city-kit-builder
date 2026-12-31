@@ -379,3 +379,7 @@ The stair now shows the ribs on both faces. Selected a camera that keeps the alt
 ### 14:03 UTC · second bath delivery
 
 Exported 813 models, 68 distant versions and 54 maps for all six scenes. Checked 18,283 walk points, all 3,620 placements and all seven door pairs. Refreshed the progress page using the furnished views that match this revision. The next pass on the undersides and flagstones is separate so the lead can keep taking complete builds.
+
+### 14:13 UTC · beneath the arcade and past the flooded stair
+
+Rechecked 935 files from export 685e59db6 against source 7bb0a10ea. Kept the bank view that passed. The arcade crop showed light behind the arch lining, so seated the wedges against a continuous bed. Broke up the pale paving grain, varied bud heights and cut deeper veins along the coping. Added facets to the silver jars and water staining in the cold room and sluice. Kept the warm wall clear because a new panel displaced the ring from its hook. Report a missing pose by name if that happens again. All 28 furnishings in this plan passed. Extended the landing and moved the dive beyond its edge. Both checks clear the 70.2 m swim and 56.8 m walk.

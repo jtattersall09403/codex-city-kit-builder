@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**14:03 UTC.** The joint draft includes the pierced seat, coffer flowers, new root fans and raised stair walls. Source `4ffdc7535` and export `406b81736` are the previous verified pair. Use the refresh script below for the latest published export. Run the quick renderer with `DRESSED=1` after building to include measured props.
+**14:13 UTC.** Source `7bb0a10ea` and export `685e59db6` are verified together. The next source checkpoint repairs the arcade soffits, silverwork and swim route. Use the refresh script below for the latest published export. Run the quick renderer with `DRESSED=1` after building to include measured props.
 
 The last published joint build produced 813 models, 68 distant versions and 54 texture maps from 26 sheets. The worst view used 409,799 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,833 built triangles and 5,042 for furnishings. All 777 exterior and 2,843 interior placements match the model set. All seven door pairs, 9,972 outdoor and 8,311 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 

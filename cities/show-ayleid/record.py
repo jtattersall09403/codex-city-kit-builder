@@ -246,6 +246,10 @@ def main(want, plans=False):
                 _, x, y, z, a = hook
                 eye = (x-B.EYE_PROJECTION*math.sin(a), y+B.EYE_PROJECTION*math.cos(a),
                        z-B.EYE_DROP-B.EYE_RADIUS)
+                if not ring.get("pose"):
+                    print("No resolved hanging position for the Bather's Ring")
+                    faults += 1
+                    continue
                 u, v, h, b = ring["pose"]
                 top = (u-.02*math.sin(b), v+.02*math.cos(b), h+.02)
                 if math.dist(top, eye) > .006 or ring["wide"] != .32:
