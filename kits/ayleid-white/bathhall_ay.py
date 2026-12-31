@@ -250,11 +250,16 @@ def cup(live=True):
         d=np.array((math.cos(a),math.sin(a),0.))
         bloom.folio(m,d*.082+[0,0,.244],d*.244+[0,0,.503+.034*(i%2)],d,.071,.071,.058,WHITE,.98)
         bloom.folio(m,d*.174+[0,0,.054],d*.081+[0,0,.198],d,.038,.033,.018,WHITE,.91,6)
+        v=np.array([-d[1],d[0],0.])
+        t=np.linspace(0.,1.,8)
+        P=(.089+.161*t+.071*np.sin(math.pi*t))[:,None]*d+(.25+.268*t)[:,None]*[0.,0.,1.]
+        bloom.bead(m,P,.013,TRIM,v,.81,.34+.76*np.sin(math.pi*t),n=5)
+    m.shade(lambda p,n: (1.-np.clip(.46-1.49*p[:,2]+.11*np.cos(40*p[:,1]),0.,.48)[:,None]*[.96,.79,1.]))
     if live:
         W.crystal(m, (0, 0, .31), .57, .135, (.39, .06))
         W.crystal(m, (-.09, .06, .32), .31, .075, (-.25, .2))
     for j,(_,_,c,_) in enumerate(m.parts.get(WELK,())):
-        c*=np.array([.19,.68,1.])*(.14,.39,.07,.29,.55,.18)[j%6]
+        c*=np.array([.19,.68,1.])*(.06,.34,.03,.19,.47,.12)[j%6]
     m.solid((0, 0, .17), (.36, .36, .34))
     return m
 
@@ -455,7 +460,10 @@ def stair_lip(width=2.4,n=8,depth=.25,rise=.15):
         p=np.stack([x+0*chips,y+dy[:,None]-.026*chips,
                     z+dz[:,None]-.016*chips],2)
         c=shade[:,None,None]*(1-.48*chips[...,None])*[.67,.85,.64]
-        m.grid(FLOOD,p,np.stack(np.meshgrid(x/4,np.linspace(.06,.12,len(dy))),2),c)
+        seam=np.argmin(np.abs(x-g.uniform(-.64,.64)))
+        p[:,seam,2]-=g.uniform(.008,.022)
+        c[:,seam]*=.43
+        m.grid(FLOOD,p,np.stack(np.meshgrid(x/4+g.uniform(0.,1.),np.linspace(.06,.12,len(dy))+i*.18),2),c)
     return m
 
 
@@ -502,6 +510,11 @@ def coffer_rose(seed=0):
             P=r*u+p[:,None]*v+np.array([0.,0.,z])
             P[:,2]-=g.random(len(p))*.016
             bloom.bead(m,P,.047,FLOOD,(0,0,-1),g.uniform(.64,.93),n=6)
+    def soil(p,n):
+        x,y,z=p.T
+        f=np.clip(.16+.22*np.cos(11*x+2*y)+.17*np.sin(13*y+3*x)+.27*z,0.,.67)
+        return 1.-f[:,None]*[.68,.53,.74]
+    m.shade(soil)
     return m
 
 
@@ -670,7 +683,7 @@ def mineral_line(place, level):
     """
     from copy import deepcopy
     for j,(key,x,y,z,a) in enumerate(place.refs):
-        if z>level+2. or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
+        if z>level+(3.5 if key.startswith(("AyPierUp","AyStripTop")) else 2.) or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
             continue
         rise=level-z
         name=f"AyTarnish{round(100*rise)+100}_{key[2:]}"
@@ -785,7 +798,7 @@ def tidal_colony(seed=0):
     m=Mesh()
     g=bays.rng(f"tide colony {seed}")
     for j in range(14):
-        a=g.uniform(0.,math.tau)
+        a=(j+g.uniform(.19,.87))*math.tau/14
         d=roots.direction(a)
         v=roots.direction(a+math.pi/2)
         h=g.uniform(.031,.298)
@@ -805,4 +818,67 @@ def tidal_colony(seed=0):
             uv=np.stack(np.meshgrid(arc*.014,[.02,.039,.045,.061]),2)
             tint=np.broadcast_to([.37,.82,.99,.17],(len(arc),4)).T*g.uniform(.58,.93)
             m.grid(FLOOD if k%4==0 else WHITE,q,uv,tint)
+    return m
+
+
+def folded_scrolls():
+    """Pairs of inward turning volutes return through the gallery crown."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    import roots_ay as roots
+    m=Mesh()
+    for i in range(7):
+        a=(i+.5)*math.pi/7
+        d=roots.direction(a)
+        v=roots.direction(a+math.pi/2)
+        for sign in (-1,1):
+            t=np.linspace(0.,1.,19)
+            spiral=np.maximum(0.,(t-.29)/.71)
+            h=spiral*math.tau*1.04
+            radius=.128-.099*spiral
+            x=.65+.219*np.minimum(t/.29,1.)+.056*spiral
+            y=sign*(.062+radius*.53*np.sin(h))*(.37+.63*np.minimum(t/.29,1.))
+            z=3.68+.422*np.minimum(t/.29,1.)-radius*np.cos(h)
+            p=d*x[:,None]+v*y[:,None]+z[:,None]*[0.,0.,1.]
+            # Enter from the outer rib and follow the roll back towards the neck.
+            p[:6]=np.linspace(d*.391+[0,0,3.57],p[5],6)
+            bloom.bead(m,p,.022,FLOOD,d,.94,.56+.63*np.sin(t*math.pi),n=7)
+            bloom.bead(m,p[5:]+.021*d,.009,WHITE,d,.81,n=4)
+        if i<6:
+            ray=roots.direction(a+math.pi/14)
+            bloom.folio(m,.41*ray+[0,0,3.61],.61*ray+[0,0,4.25],ray,
+                        .082,.148,.074,FLOOD,.84,8)
+    return m
+
+
+def crust_band(seed=0,span=3.):
+    """A broken tide shelf on the front of the raised platform."""
+    from stock import FLOOD
+    import roots_ay as roots
+    g=bays.rng(f"old tide {seed}")
+    m=Mesh()
+    t=np.linspace(-span/2,span/2,89)
+    bed=.06+.039*np.cos(t*11+seed)+.032*np.sin(t*21+seed)
+    erosion=g.uniform(-.023,.028,(6,len(t)))
+    y=np.array([.034,.129,.166,.187,.151,.071])[:,None]+erosion
+    h=np.array([-.103,-.034,.006,.043,.071,.112])[:,None]+bed+erosion
+    p=np.stack([t+0*y,y,h],2)
+    uv=np.stack([t/2+0*y,h*.56],2)
+    tone=np.array([.34,.42,.49,.71,.58,.33])[:,None]+erosion*3
+    m.grid(FLOOD,p,uv,tone[...,None]*[.53,.62,.44],back=True)
+    for j in range(21):
+        x=g.uniform(-span/2+.055,span/2-.055)
+        o=np.array([x,.16,np.interp(x,t,bed)+.047])
+        roots._ivy(m,g,o,np.array([0.,1.,0.]),g.uniform(.061,.181),g.uniform(.067,.231))
+        if j%3==0:
+            roots._canopy(bays.m_cover(m),g,o,.147)
+        for k in range(5):
+            a=np.linspace(0.,math.tau,7)
+            s=g.uniform(.009,.035)
+            c=o+[g.uniform(-.047,.047),.009,g.uniform(-.035,.032)]
+            orbit=np.stack([np.cos(a),a*0,np.sin(a)*g.uniform(.71,1.24)],1)
+            Q=c+s*orbit*np.array([.89,1.,.54,.31])[:,None,None]
+            Q[...,1]+=np.array([-.037,.009,.024,.013])[:,None]
+            uv=np.stack(np.meshgrid(a*.011,[.02,.038,.054,.062]),2)
+            m.grid(WHITE,Q,uv,np.broadcast_to([.35,.61,.82,.26],(7,4)).T*g.uniform(.62,.94),back=True)
     return m
