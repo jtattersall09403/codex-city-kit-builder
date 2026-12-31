@@ -45,7 +45,7 @@ def coping(r=12., wide=1.5, seed=0, weed=False):
              (R+.014,.148,.38),(R+.11,.107,.76),(R+.128,.071,.41),
              (R+.169,.048,.34),(R+.19,-.04,.43),(R+.19,-.97,.27)]
     radius,z,tone=np.array(section).T
-    a=np.linspace(-span/2,span/2,21)
+    a=np.linspace(-span/2,span/2,13)
     groove=g.random((len(z),len(a)))**6
     groove[:,[0,-1]]=0
     rad=radius[:,None]-.012*groove
@@ -136,11 +136,18 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
     t=z/top
     flutes=(.5+.5*np.cos(a*12))**1.76
     f=np.interp(z/height,[0,.21,.58,.83,.93,1.],[1.28,1.04,.97,.90,1.,1.72])
+    if not broken:
+        # Let the heart of the flower close inside the splayed petals.
+        # A level drum here would cut a straight line through their keels.
+        f[-6:]=[.9,.811,.736,.741,.811,.38]
     rad=r*f[:,None]*(.926+.128*flutes)
     loss=g.random(rad.shape)**8
     loss[:,0]=loss[:,-1]
     rad-=.018*loss
     h=np.broadcast_to(z[:,None],rad.shape).copy()
+    if not broken:
+        h[-1]+=r*.65
+        h[-2]+=.085*np.cos(a*6)
     if broken:
         fault=.19*np.cos(a+seed)+.09*np.sin(3*a+seed)+.054*np.cos(7*a)+.043*loss[-1]
         h+=np.exp((z[:,None]-top)*2.5)*fault
@@ -162,49 +169,47 @@ def lily(height=7.4,r=.40,broken=0.,lean=1.,waterline=3.,seed=0):
         m.poly(FLOOD,end[:-1],col=.5)
     else:
         m.poly(FLOOD,P[-1,:-1],col=.62)
-        # Each blade has a rolled margin and two scooped faces about its keel.
-        for i in range(12):
-            angle=math.tau*(i+.5)/12
-            u=np.array([math.cos(angle),math.sin(angle),0.])
-            v=np.array([-u[1],u[0],0.])
-            t=np.linspace(0,1,7)
-            if lean:
-                reach=g.uniform(1.31,1.95) if i%2 else g.uniform(1.77,2.31)
-            else:
-                reach=g.uniform(1.52,1.86) if i%2 else g.uniform(1.92,2.24)
-            spine=r*(.81+1.32*t+.77*t**5-(1.95 if not i%2 else .45)*t**3)
-            z=height-1.12+reach*t-(.21 if i%2 else 0)*t**9
-            x,d=np.array([[-1,-.14],[-.98,.06],[-.85,.09],[-.71,.01],[-.31,-.08],
-                          [0,.08],[.31,-.08],[.71,.01],[.85,.09],[.98,.06],[1,-.14],[0,-.26],[-1,-.14]]).T
-            width=r*(.072+.57*np.sin(math.pi*t)**.78)
-            curl=(g.uniform(-.087,.087) if lean else 0.)*t**2
-            base=spine[:,None]*u+z[:,None]*[0,0,1]+curl[:,None]*v
-            p=base[:,None]+width[:,None,None]*(x[:,None]*v+1.72*d[:,None]*u)
-            color=np.interp(d,[-.26,-.08,.01,.08],[.4,.63,.76,1.05])
-            uv=np.stack(np.meshgrid(x*.055+.073*i,z/4),2)
-            m.grid(WHITE,p,uv,(.56+.48*t[:,None])*color,True)
-            m.poly(WHITE,p[-1,:-1],col=.72)
-            if lean:
-                for sign in (-1,1):
-                    ridge=np.array([p[k,j]+.009*u for k,j in
-                                   ((0,5),(2,5),(3,5+sign),(4,5+2*sign),(5,5+3*sign))])
-                    Q=np.stack([ridge-.016*v,ridge+.024*u,ridge+.016*v],1)
-                    m.grid(FLOOD,Q,np.stack(np.meshgrid([.2,.22,.24],np.linspace(.11,.47,len(Q))),2),
-                           np.broadcast_to([.38,.92,.59],Q.shape[:2]))
-        m.lathe(TRIM,(0,0,height-1.13),[(r*s,h) for s,h in
-                [(.83,-.12),(1.08,-.081),(1.08,-.04),(.96,-.015),(1.12,.023),(1.14,.064),(.85,.103)]],
-                24,[.39,.67,.99,.45,.74,1.,.62])
-    if not broken and lean:
-        # Narrow bracts knit each alternating course to the narrower neck.
+        # Hollow tracery. The flutes separate around a lancet beneath each leaf.
+        # The lip bends outward over its own shadow before returning to the tip.
         import bloom_ay as bloom
-        for i in range(12):
-            u=roots.direction(math.tau*i/12)
-            v=np.cross(u,[0.,0.,1.])
-            b=u*(r*.876)+[0.,0.,height-1.33]
-            end=u*(r*1.48)+[0.,0.,height-.34]
-            bloom.folio(m,b,end,u,r*.24,r*.18,.077,FLOOD,.91,5)
-            line=np.array([b-u*.013,b+u*.071+[0,0,.41],end+u*.037])
-            bloom.bead(m,line,.018,WHITE,u,.91,n=4)
+        petals=5+seed%2
+        for i in range(petals):
+            angle=math.tau*i/petals
+            u=roots.direction(angle)
+            v=roots.direction(angle+math.pi/2)
+            h=g.uniform(.44,.84)
+            opening=g.uniform(1.54,1.94)
+            for sign in (-1.,1.):
+                t=np.linspace(0.,1.,8)
+                theta=angle+sign*math.pi/petals*(1.-t**3)**.79
+                rad=r*(.92+.17*t+.58*t**2)
+                z=height-1.92+1.94*t
+                path=np.stack([rad*np.cos(theta),rad*np.sin(theta),z],1)
+                bloom.bead(m,path,.067,WHITE,u,.71+.27*t,.41+.59*np.sin(t*2.37),n=5)
+                # A second order returns across the opening at half height.
+                s=np.linspace(0.,1.,6)
+                a=angle+sign*math.pi/petals*(1.-s**2)*.92
+                rho=r*(1.08+.24*s+.22*s**2)
+                line=np.stack([rho*np.cos(a),rho*np.sin(a),height-.99+.78*s],1)
+                bloom.bead(m,line,.03,FLOOD,u,.92,n=4)
+            t=np.linspace(0.,1.,7)
+            curve=t*t*(3.-2.*t)
+            radius=r*(.887+(opening-.887)*curve+.31*t**8)
+            high=height-.56+(.71+h)*t-.24*t**6
+            path=radius[:,None]*u+high[:,None]*[0,0,1]+g.uniform(-.114,.114)*t[:,None]**2*v
+            width=r*(.022+.75*np.sin(math.pi*t)**.81)
+            x,d=np.array([[-1,-.12],[-.98,.14],[-.76,.18],[-.68,-.06],[-.33,-.19],
+                          [0,.14],[.33,-.19],[.68,-.06],[.76,.18],[.98,.14],[1,-.12],[0,-.48],[-1,-.12]]).T
+            leaf=path[:,None]+width[:,None,None]*(x[:,None]*v+d[:,None]*u)
+            colour=np.interp(d,[-.48,-.19,.0,.18],[.35,.5,.74,1.])
+            m.grid(WHITE,leaf,np.stack(np.meshgrid(x*.067+i*.16,high/4),2),(.72+.28*t[:,None])*colour)
+            m.poly(WHITE,leaf[-1,:-1],col=.79)
+            for k in (5,):
+                bloom.bead(m,leaf[:,k],.02,FLOOD,u,.96,.16+np.sin(t*math.pi),n=4)
+            # The inner whorl appears through the raised lips of the outer one.
+            axis=roots.direction(angle+math.pi/petals)
+            bloom.folio(m,r*.58*axis+[0,0,height-.21],r*1.04*axis+[0,0,height+h],
+                        axis,r*.51,.074,.084,WHITE,.97,6,shallow=True)
     for j in range(9):
         a=math.tau*(j+g.random())/9
         d=roots.direction(a)
@@ -352,10 +357,10 @@ def tangle(seed=0):
     for j in (3,6,9,12,14):
         a=2.4*j+1.39*seed
         d=roots.direction(a)
-        p=trunk[j]+d*(u*g.uniform(.55,1.45))[:,None]+np.stack([u*0,.09*np.sin(u*3),(1.11+.41*math.sin(a))*u**1.63],1)
+        p=trunk[j]+d*(u*g.uniform(1.12,2.41))[:,None]+np.stack([u*0,.09*np.sin(u*3),(1.11+.41*math.sin(a))*u**1.63],1)
         roots._bark(bays.m_cover(m),p,.093*(1.-.96*u),6,a,.82)
         for k in (9,13,15):
-            roots._canopy(bays.m_cover(m),g,p[k],g.uniform(.69,1.12))
+            roots._canopy(bays.m_cover(m),g,p[k],g.uniform(1.13,2.31))
     for i in range(7):
         d=g.uniform(-1.,1.)
         # Sweep out from the trunk above the highest parapet. Keep every
@@ -370,6 +375,17 @@ def tangle(seed=0):
             roots._root(bays.m_cover(m),q,.047*(1.-.964*u),4,i,.76)
             if j==5:
                 roots._ivy(m,g,path[j],np.array([0.,1.,0]),.42,g.uniform(1.,3.))
+    # A second generation threads between parapet joints instead of dropping straight down.
+    for j in range(3):
+        start=trunk[5+j%2]
+        end=(-1 if start[0]>0 else 1)*(1.19+.86*j)
+        x=start[0]+(end-start[0])*u
+        y=start[1]+(.31-start[1])*np.minimum(1.,u*3.)+.063*u*np.sin(14*u+j)
+        z=start[2]-(start[2]+.37)*np.minimum(1.,u*2.2)**2-.28*np.sin(u*9+j)*u-u**5*(.45+j*.68)
+        path=np.stack([x,y,z],1)
+        roots._root(bays.m_cover(m),path,.106*(1.-.968*u),5,j,.72)
+        for k in (7,11,14):
+            roots._ivy(m,g,path[k],np.array([0.,1.,0.]),.38,g.uniform(.41,1.51))
     return m
 
 
@@ -514,6 +530,17 @@ def arcade_face(seed=0):
         at=np.array([a,.127,5.51])
         roots._canopy(bays.m_cover(m),g,at,g.uniform(.29,.54))
         roots._ivy(m,g,at,np.array([0,1.,0]),g.uniform(.17,.42),g.uniform(.32,2.3))
+    # Thread the surviving joints with small roots, staining the pier into the water.
+    for side in (-1,1):
+        for j in range(5):
+            t=np.linspace(0.,1.,8)
+            x=side*(2.81+.162*np.sin(5*t+j)+.12*np.sin(14*t+j))
+            y=.123+.092*np.sin(7*t+side*j)
+            z=-.48+g.uniform(.89,2.63)*t
+            path=np.stack([x,y,z],1)
+            roots._root(bays.m_cover(m),path,.067*(1.-.93*t),4,j,.68)
+            for k in (1,3,5):
+                roots._ivy(m,g,path[k],np.array([0.,1.,0.]),.28,g.uniform(.33,.64))
     return m
 
 
@@ -522,8 +549,8 @@ def rim_mat(seed=0):
     import roots_ay as roots
     m=Mesh()
     g=bays.rng(f"rim creeper {seed}")
-    for j in range(6):
-        a=g.uniform(-.09,.09)
+    for j in range((3,5,7,8,5)[seed%5]):
+        a=g.uniform(-.126,.126)
         angle=np.linspace(a,a+g.uniform(-.03,.03),12)
         r=np.array([13.17,13.26,13.35,13.41,13.46,13.54,13.59,13.66,13.71,13.73,13.72,13.74])
         z=np.array([.98,1.,1.013,1.019,1.02,1.016,.988,.91,.85,.62,.39,.21])
@@ -536,7 +563,15 @@ def rim_mat(seed=0):
             roots.lock(bays.m_cover(m),p[k]-w,p[k]+w,p[k+2]-p[k],"moss",
                        N=unit(u+[0,0,float(k<5)]),bow=.038)
         roots._ivy(m,g,p[7],u,.28,g.uniform(.36,1.21))
-        roots._canopy(bays.m_cover(m),g,p[4],g.uniform(.26,.54))
+        roots._canopy(bays.m_cover(m),g,p[4],g.uniform(.18,.37+.09*seed))
+    # Small mats trail between clumps at the outer edge of the walking surface.
+    for j in range(17):
+        a=g.uniform(-.132,.131)
+        u=roots.direction(a)
+        p=u*g.uniform(13.32,13.55)+[0.,0.,.996]
+        roots._canopy(bays.m_cover(m),g,p,g.uniform(.21,.46))
+        if j%3==0:
+            roots._ivy(m,g,p,u,.32,g.uniform(.32,.73))
     return m
 
 
@@ -705,6 +740,10 @@ def parapet(seed):
             for j in range(3):
                 bays.block(rolls,u+[g.uniform(-.09,.087),0,-.084*j],g,.061,FLOOD,.74)
             roots._ivy(rolls,g,u,np.array([0.,sign,0.]),.18,g.uniform(.34,.81))
+        for offset in np.linspace(-.45,.45,max(2,round(w/.28))):
+            foot=np.array([x+offset*w,y+.099*sign,top+.07])
+            roots._canopy(bays.m_cover(rolls),g,foot,g.uniform(.34,.62))
+            roots._ivy(rolls,g,foot,np.array([0.,sign,0.]),.36,g.uniform(.46,1.77))
     return rolls
 
 
@@ -770,17 +809,17 @@ def stair_screen(side,width=3.,rise=1.):
             y=-length+(i+.5)*length/3
             z=rise*(1+y/length)+.49
             for k in (-1,1):
-                t=np.linspace(0.,1.,9)
-                v=y+k*(.308-.303*t**2.22)
+                t=np.linspace(0.,1.,7)
+                v=y+k*(.309-.308*t**2.63)
                 h=rise*(1+v/length)+.034+.571*t
-                p=np.stack([x+sign*(.151+.039*np.sin(t*math.pi)),v,h],1)
+                p=np.stack([x+sign*(.195+.044*np.sin(t*math.pi)),v,h],1)
                 bloom.bead(m,p,.042,FLOOD,d,.91,n=6)
                 q=np.stack([p[:,0]-.032*sign,p[:,1],p[:,2]+.067],1)
                 bloom.bead(m,q,.022,WHITE,d,.86,n=5)
                 # Join the paired leaves at the head beneath the roll.
                 bloom.folio(m,p[-4],(x+sign*.149,y+k*.142,z+.197),d,
                             .038,.063,.012,FLOOD,.88,5)
-                bloom.folio(m,p[2],(x+sign*.18,y+.086*k,z+.106),d,.069,.048,.026,WHITE,.96)
+                bloom.folio(m,p[2],(x+sign*.19,y+.086*k,z+.106),d,.046,.041,.026,WHITE,.96)
                 bloom.folio(m,p[0],(x+sign*.201,y+k*.214,z-.091+.108*k),d,.058,.052,.027,WHITE,.83)
             at=np.array([x+sign*.171,y+.31,z+.355])
             if (i+side*sign)%3:

@@ -201,6 +201,8 @@ def inside():
             h.wall((i, row), "n", "plain")
             if i:
                 h.put("AyWetPanel",B.wet_panel,x,37.5,-3.,pi)
+            else:
+                h.put("AyWarmCanopy",B.warm_canopy,x,37.5,-3.,pi)
         gx = i+(j==10 and i==0)
         gy = j+int(name.startswith("warm"))
         h.set(gx, gy, ceil="none")
@@ -297,6 +299,7 @@ def inside():
         h.free.append(dict(id=zone.split()[0], at="zone:"+zone, why="a swimmer hauls out here and needs the floor along the rim"))
     for side in ("w", "e"):
         h.free.append(dict(id="landing-"+side, at="zone:stair head", wall=side, why="the door opens onto the landing and the first descending step must remain in view"))
+    B.mineral_line(h,LEVEL)
     return reach_ay.fit(h)
 
 
@@ -337,7 +340,7 @@ CLOSE["inside"].update({
     "from-the-shallows": ((6.17,31.56,-2.96),(2.54,35.19,-1.14),14,-1.38),
     "along-the-bench": ((6.75,32.9,-2.75),(2.81,36.35,-1.84),19),
     "the-ledge-at-water": ((5.85,29.74,-2.94),(2.36,35.25,-1.26),15,-1.21),
-    "oil-and-silver": ((6.18,33.71,-2.45),(5.53,35.96,-2.36),30),
+    "oil-and-silver": ((5.72,32.98,-2.26),(5.69,35.5,-2.52),29),
 })
 CLOSE["outside"].update({
     "drowned-flutes": ((-4.82,-10.35,2.24),(-2.66,-8.02,1.72),37),
@@ -403,4 +406,8 @@ CLOSE["inside"].update({
     "the-sunk-shelf": ((-.934,29.31,-3.81),(.27,32.43,-4.52),24),
     "from-underwater": ((1.84,29.68,-3.68),(.17,32.81,-4.18),23),
     "worked-silver": ((4.31,34.82,-2.31),(5.92,35.61,-2.61),30),
+})
+CLOSE["outside"].update({
+    "beside-the-ring": ((-1.14,-16.94,3.17),(-.29,-1.87,2.72),14),
+    "the-brim": ((-5.06,-15.3,3.36),(2.3,-1.8,2.74),14),
 })

@@ -395,3 +395,11 @@ Inspected the six sheets. The paving is much closer. The whole remains 92 and th
 All six scenes together have 817 bases, 68 distant models and 54 maps. Checked 18,309 walk points, 3,637 placements, seven door pairs and the costs of exported meshes. The third indoor reading stayed at 82 with mean 86.45. The applied leaves on the jars break across the belly. Build the next pattern directly into the wall. The submerged steps and skylight passed. Inspected all six sheets for the hall and six for the next outdoor trial.
 
 The separate sixth outdoor trial reached 90 and 92.83, down from 92 and 94.25. Its branching stems and tapered hearts still read as repeating spikes, and spreading roots along the cornice did little for the gaps in the trees. Keep the fifth exterior in the joint build. Preserve the experimental verdict in the history. Next try rolled rims on the petals and vary the number, inclination and spread of the whorls.
+
+### 14:41 UTC · the hollow capital and seamless vessels
+
+Verified all 939 files in export c2ab1761a against 07779ec53 on a fresh take. Left the command on PR 26. The joint handover check found only the short or unread studies.
+
+Replaced the overlapping vessel plates with a continuous hammered body and wire in the ridges. The bronze sheet alone looked like wood on the trial, so used the kit's reflective silver-grey surface with bronze wire. Gave the luminous flower a carved stem and added a second cusp inside the waterline scales. The high canopy leaves the wall clear below. Use local copies of the stone modules where the flood reaches them to preserve the finish in other halls. Three jar footprint tests and one check on the stain join the stock tests. All nine basin tests passed.
+
+Rebuilt the crown around open lancets. Tried a view from the stair and one over the rim. Spread the trees along the parapet, took fine roots down into the water and added mats between the creepers. The trial outside used 397,650 triangles before export. Rebuilding all six places to check the exported version.

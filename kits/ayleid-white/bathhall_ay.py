@@ -55,6 +55,13 @@ def scallops(seed=0, span=3., water=-.35):
         for sign in (-1, 1):
             path = [(centre+sign*x*span/n, .093, z) for x, z in ((.49, water-.06), (.44, -.23), (.29, -.15), (0, -.074))]
             sweep(m, TRIM, path, [(.028, 0), (.021, .018), (0, .043), (-.018, .017), (-.027, 0)], up=(0, 1, 0), row=bays.band("mould"))
+        for sign in (-1,1):
+            # Round the inner cusp over a second narrow bead.
+            t=np.linspace(0.,1.,8)
+            x=centre+sign*span/n*.433*(1.-t**2.1)**.72
+            z=water-.077+.301*t
+            p=np.stack([x,.121+.01*np.sin(math.pi*t),z],1)
+            sweep(m,WHITE,p,[(.015,0),(.012,.017),(0,.021),(-.012,.017),(-.015,0)],up=(0,1,0))
     for h, d in ((water+.07, .095), (water+.17, .045)):
         a = np.linspace(-span/2, span/2, 53)
         z = h+g.uniform(-d*.52, d*.42, len(a))
@@ -116,7 +123,6 @@ def ledge_lily():
 
 def oil_jar(scale=1.):
     """Chased silver with repoussé leaves. Relief follows the changing belly radius."""
-    from stock import QUARTZ, FLOOD
     import bloom_ay as bloom
     m=Mesh()
     profile=np.array([(.192,.0,.35),(.236,.052,.77),(.247,.08,.61),(.213,.103,.43),
@@ -126,36 +132,36 @@ def oil_jar(scale=1.):
                       (.236,.754,.58),(.254,.777,.83),(.252,.8,.96),(.212,.8,.67),
                       (.184,.693,.38),(.252,.61,.25),(.299,.51,.28),(.295,.29,.23),(.10,.09,.18),(.001,.08,.1)])
     r,z,c=profile.T
-    a=np.linspace(0,math.tau,31)
+    # Repoussé is part of the wall. Hammer the petals into one continuous
+    # sheet, keeping the neck, turned lip and inside on the same meridian.
+    a=np.linspace(0,math.tau,61)
     g=bays.rng(f"oil {scale}")
     wear=g.uniform(-1,1,(len(r),len(a)))
     wear[:,-1]=wear[:,0]
-    chase=np.sin(10*a+z[:,None]*3.3)
-    R=r[:,None]+.005*wear+.009*chase*np.sin(4.1*z[:,None])
-    Z=z[:,None]+.004*wear
+    height=z[:,None]
+    belly=np.maximum(0.,np.sin((height-.105)*math.pi/.57))
+    belly[13:]=0.
+    phase=10*a+1.07*np.sin(height*6.7)
+    lobe=(.5+.5*np.cos(phase))**1.42
+    R=r[:,None]+.0017*wear+belly*(.027*lobe-.006)
+    Z=height+.0018*wear*belly
     p=np.stack([R*np.cos(a),R*np.sin(a),Z],2)
-    phase=2.6*scale+3*a+.86*Z
-    patina=.28+.58*(.5+.5*np.sin(phase))**2+.19*wear
-    tone=c[:,None,None]*patina[...,None]*[.9,.67,.53]
-    uv=np.stack([.721+.031*Z+.013*wear,.036*chase+.007*wear],2)
-    m.grid(QUARTZ,p*scale,uv,tone,True)
-    # Tuck both edges beneath the vessel skin. Each leaf divides around a ridge.
+    patina=.72+.12*np.sin(4*a+Z*7+scale)+.15*wear
+    patina*=1.-.53*belly*(1.-lobe)
+    tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]
+    run=np.r_[0,np.cumsum(np.hypot(np.diff(z),np.diff(r)))]
+    from stock import QUARTZ
+    m.grid(QUARTZ,p*scale,np.stack(np.meshgrid(a/math.tau,run*.83),2),tone*[1.37,1.05,.82])
+    # A finely twisted bronze wire is crimped around the lip and foot.
+    for rad,h,d in ((.247,.733,.009),(.242,.079,.009)):
+        loop=np.stack([rad*np.cos(a),rad*np.sin(a),h+.007*np.sin(20*a)],1)
+        bloom.bead(m,loop*scale,d*scale,BRONZE.mat,tone=.83,n=4,normal=(0,0,1))
+    # Inlaid lappets follow the ridges point for point, even on the smallest pot.
     for j in range(10):
-        t=np.linspace(0,1,8)
-        h=.087+.521*t
-        theta=math.tau*j/10+.097*np.sin(t*math.pi)
-        span=np.array([-1.,-.91,-.56,0.,.56,.91,1.])
-        A=theta[:,None]+span*(.087+.211*np.sin(t*math.pi))[:,None]*(1-t**5)[:,None]
-        radius=np.interp(h,z[:19],r[:19])
-        relief=np.array([-.019,.014,.004,.033,.004,.014,-.019])
-        q=radius[:,None]+relief-.033*(2*t[:,None]-1)**6
-        H=np.broadcast_to(h[:,None],A.shape)
-        P=np.stack([q*np.cos(A),q*np.sin(A),H],2)*scale
-        m.grid(FLOOD,P,np.stack([A*.08,H*.36],2),np.broadcast_to([.28,.64,.49,.85,.57,.69,.24],A.shape))
-        bloom.bead(m,P[:,3],.009*scale,WHITE,(math.cos(theta[3]),math.sin(theta[3]),0),.83,n=5)
-    for rad,h,d in ((.207,.697,.014),(.245,.736,.012),(.25,.782,.013)):
-        p=np.stack([rad*np.cos(a),rad*np.sin(a),h+.003*np.sin(20*a)],1)
-        bloom.bead(m,p*scale,d*scale,WHITE,tone=.78,n=5,normal=(0,0,1))
+        path=p[4:12,j*6].copy()
+        path[:,:2]*=1.008
+        u=(math.cos(a[j*6]),math.sin(a[j*6]),0.)
+        bloom.bead(m,path*scale,.006*scale,BRONZE.mat,u,.86,n=5)
     m.solid((0,0,.4*scale),(.64*scale,.64*scale,.8*scale))
     return m
 
@@ -205,15 +211,20 @@ def rest(w=1.6):
 
 def cup(live=True):
     m = Mesh()
-    bays.spun(m, (0, 0, 0), [(.21, 0, 'plain'), (.2, .07, 'mould'), (.114, .11, 'plain'), (.12, .18, 'flutes'), (.23, .245, 'wells'), (.27, .345, 'wells'), (.23, .34, 'plain'), (.08, .23, 'plain')], 16)
+    bays.spun(m,(0,0,0),[(.226,0,'plain'),(.226,.037,'mould'),(.206,.053,'plain'),
+                         (.183,.065,'wells'),(.121,.079,'mould'),(.087,.115,'plain'),
+                         (.08,.21,'flutes'),(.109,.225,'mould'),(.091,.249,'plain'),
+                         (.114,.28,'mould'),(.207,.33,'wells'),(.266,.395,'wells'),
+                         (.259,.416,'mould'),(.221,.399,'plain'),(.08,.31,'plain')],28)
     import bloom_ay as bloom
     for i in range(12):
         a=math.tau*i/12
         d=np.array((math.cos(a),math.sin(a),0.))
-        bloom.folio(m,d*.107+[0,0,.092],d*.244+[0,0,.436+.034*(i%2)],d,.071,.071,.058,WHITE,.98)
+        bloom.folio(m,d*.082+[0,0,.244],d*.244+[0,0,.503+.034*(i%2)],d,.071,.071,.058,WHITE,.98)
+        bloom.folio(m,d*.174+[0,0,.054],d*.081+[0,0,.198],d,.038,.033,.018,WHITE,.91,6)
     if live:
-        W.crystal(m, (0, 0, .24), .64, .135, (.39, .06))
-        W.crystal(m, (-.09, .06, .25), .33, .075, (-.25, .2))
+        W.crystal(m, (0, 0, .31), .57, .135, (.39, .06))
+        W.crystal(m, (-.09, .06, .32), .31, .075, (-.25, .2))
     for j,(_,_,c,_) in enumerate(m.parts.get(WELK,())):
         c*=np.array([.19,.68,1.])*(.14,.39,.07,.29,.55,.18)[j%6]
     m.solid((0, 0, .17), (.36, .36, .34))
@@ -321,11 +332,18 @@ def dive_frame():
     line=np.r_[0.,np.cumsum(np.hypot(np.diff(D),np.diff(Y)))]
     hue=C[:,None,None]*(1.-np.clip(4.86-P[...,2],0,1)[...,None]*[.64,.46,.72])
     m.grid(FLOOD,P,np.stack(np.meshgrid(run/4,line/4),2),hue)
+    # Carry the point of the submerged doorway up into the wall above it.
     for side in (-1,1):
-        for j in range(5):
-            x=1.39-.174*j
-            bloom.folio(m,(side*1.43,.039,4.31),(side*x,.044,5.92-.062*j),
-                        (0,1,0),.084,.11,.053,WHITE,.88,9)
+        for j in range(3):
+            t=np.linspace(0.,1.,14)
+            x=side*(1.445-.106*j)*(1.-t**2.4)**.72
+            z=4.51+(2.16-.235*j)*t
+            p=np.stack([x,.042+.038*t,z],1)
+            bloom.bead(m,p,.078 if not j else .041,FLOOD,tone=.67+.33*t,n=7)
+        for j in range(4):
+            u=side*(.3+.293*j)
+            bloom.folio(m,(side*.014,.08,5.91),(u,.075,6.42+.177*j),
+                        (0,1,0),.105,.09,.053,WHITE,.88,8)
     return m
 
 
@@ -458,17 +476,17 @@ def capital_collar(seed=1):
         d=roots.direction(a)
         v=roots.direction(a+math.pi/2)
         t=np.linspace(0.,1.,11)
-        r=.267+.29*t**2+.12*t**5
+        r=.235+.224*t**2+.177*t**6
         z=7.081+.98*t-.31*t**8
         P=r[:,None]*d+z[:,None]*[0,0,1]
-        side=.108*np.sin(t*2.68)**.64+.008
+        side=.123*np.sin(t*2.76)**.64+.011
         W=np.array([-1,-.88,-.63,0,.63,.88,1.])
         h=np.array([0.,.49,-.11,.54,-.11,.49,0.])
         Q=P[:,None]+side[:,None,None]*(W[:,None]*v+h[:,None]*d)
         uv=np.stack(np.meshgrid(.043*W+.13*i,t*.27),2)
-        color=np.broadcast_to([.54,.86,.65,.93,.65,.86,.54],Q.shape[:2])
-        m.grid(FLOOD,Q,uv,color)
-        m.grid(FLOOD,Q,uv,color*.55,back=True)
+        color=np.broadcast_to([.62,.95,.86,1.,.86,.95,.62],Q.shape[:2])
+        m.grid(WHITE,Q,uv,color)
+        m.grid(WHITE,Q,uv,color*.91,back=True)
         bloom.bead(m,Q[:,3],.017,WHITE,d,.79,n=4)
         if i%3==0:
             roots._ivy(m,g,P[6],d,.29,g.uniform(.58,1.72))
@@ -498,3 +516,56 @@ def wet_panel(seed=0):
             at=np.array([x,.082,g.uniform(2.1,3.14)])
             roots._ivy(m,g,at,np.array([0.,1.,0.]),.221,g.uniform(.52,.91))
     return m
+
+
+def warm_canopy(span=2.72, spring=2.15):
+    """A shallow pointed arch above the ring. Leave clear wall around the bronze pin."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    g=bays.rng("warm water stain")
+    m=Mesh()
+    for side in (-1.,1.):
+        for i in range(3):
+            t=np.linspace(0.,1.,19)
+            x=side*(span*.5-.084*i)*(1.-t**2.75)**.78
+            z=spring+(1.84-.152*i)*t
+            p=np.stack([x,.043+.027*t,z],1)
+            bloom.bead(m,p,(.071,.029,.048)[i],FLOOD,n=7)
+        for i in range(5):
+            p=(0.,.039,2.31+.13*i)
+            q=(side*(.96-.215*i),.073,2.50+.224*i)
+            bloom.folio(m,p,q,(0,1,0),.144,.078,.041,WHITE,.89,10)
+        for i in range(4):
+            at=np.array([side*(1.23+.051*i),.078,2.82-.11*i])
+            roots._ivy(m,g,at,np.array([0.,1.,0.]),.152,g.uniform(.35,.57))
+    return m
+
+
+def mineral_line(place, level):
+    """Carry the same flood height over adjoining shafts, wall panels and returns.
+    Leave the shared dry modules intact for the other halls.
+    """
+    from copy import deepcopy
+    for j,(key,x,y,z,a) in enumerate(place.refs):
+        if z>level+.5 or y<7 or not key.startswith(("AyPier","AyWall","AyStrip","AyLilyWall")):
+            continue
+        rise=level-z
+        name=f"AyTarnish{round(100*rise)+100}_{key[2:]}"
+        if name not in place.PIECES:
+            m=deepcopy(place.PIECES[key])
+
+            def skin(p,n):
+                u,v,h=p.T
+                # Damp travels further up vertical grooves than across the projecting arrises.
+                thread=.5+.5*np.sin(19*u+13*v+.34*np.sin(h*3))
+                bloom=.5+.5*np.sin(4*u-6*v+2*h)
+                t=h-rise-.24*bloom-.43*thread**3
+                wet=np.clip(1.-.61*t,0.,1.)*(.79+.21*thread)
+                salt=np.exp(-14*(t-.37)**2)
+                lichen=(.43+.53*thread)*(.48+.52*bloom)*np.clip(1.4-.29*t,0,1)
+                return ((1.-wet[:,None]*[.47,.39,.56])*(1.-lichen[:,None]*[.43,.29,.52])
+                        +salt[:,None]*[.28,.23,.16])
+            m.shade(skin)
+            place.PIECES[name]=m
+        place.refs[j]=(name,x,y,z,a)

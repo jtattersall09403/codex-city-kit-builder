@@ -726,3 +726,29 @@ def test_bath_arcade_has_no_open_joints(kit, seed):
             assert (abs(a[1]) == 2.104 and a[1] == b[1]) or max(a[2], b[2]) < -1.
         else:
             assert count == 2
+
+
+def test_bath_tarnish_is_local_and_follows_the_water(kit):
+    import bathhall_ay as bath
+    from types import SimpleNamespace
+    from lite.mesh import Mesh
+    wall = Mesh()
+    wall.quad("stone", (0,0,0), (1,0,0), (1,0,4), (0,0,4))
+    hall = SimpleNamespace(PIECES={"AyWallPlain": wall},
+                           refs=[("AyWallPlain", 0, 30, z, 0) for z in (-3., 0.)])
+    bath.mineral_line(hall, -3.35)
+    wet, dry = [row[0] for row in hall.refs]
+    assert wet != dry and dry == "AyWallPlain"
+    assert np.allclose(wall.merged()["stone"][2], 1.)
+    p, _, tint, _ = hall.PIECES[wet].merged()["stone"]
+    assert tint[p[..., 2] == 0].mean() < tint[p[..., 2] == 4].mean()
+
+
+@pytest.mark.parametrize("scale", [.69, .92, 1.23])
+def test_bath_oil_vessels_fit_their_measured_shelf(kit, scale):
+    import bathhall_ay as bath
+    jar = bath.oil_jar(scale)
+    lo, hi = jar.bounds()
+    assert abs(lo[2]) < .001 and abs(hi[2] - .8*scale) < .001
+    assert max(hi[:2] - lo[:2]) <= .86*scale
+    assert jar.count < 4932
