@@ -665,3 +665,7 @@ The joint exporter accepted all 1,021 models, 94 far versions, 62 maps and seven
 Reported 90dc02fa8 and 3c5f6f752 on PR 26. All 1,177 files matched their hashes and all 24 Explorer files repacked. Only the known hand lamp warning remained. Walked the library door both ways.
 
 The new broken leaf edges sink beneath the damaged stone. Measured the normals after the first trial went dark, reversed the faces and ran the texture down each edge by its actual cut length. Checked the new close view under the same light. Both test slopes now point outward. Added rough thumb edges and little impressions around the clay. The book growth ends in small caps on a lower carpet of leaves. 97 stock tests, the two routes and all 24 goods groups passed. At 170 minutes since the last owner reading the 31 points per 551 minutes estimate leaves about 7.4 points.
+
+### 22:13 UTC · paired readings
+
+Viewed all twelve pairs for each space. The exterior rose to 91 and 92.75, the interior to 93 and 92.27. Updated the review page with the gallery vault, fallen shelf and burial arch. The marks by both stair margins follow the bronze guides in archive_steps. Keep them. The sacks stand clear but the wall behind is thinly worked. Try more depth to that stone first, keeping the measured placements. The long clean chipped edge on the fallen rib needs a more individual break.

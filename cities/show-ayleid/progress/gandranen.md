@@ -14,6 +14,8 @@ Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brie
 
 ![Broken dome, presses and reading table](gandranen-gallery.jpg)
 
+![The vault above the upper gallery](gandranen-ribs.jpg)
+
 ## From the door to the tomb
 
 Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
@@ -23,6 +25,8 @@ Amber light falls on the first flight. The open board in the second bay holds *L
 ![The first loaded press clears the flared foot of the entrance](gandranen-jamb.jpg)
 
 ![Worn stone noses and bronze guiding lines down the first flight](gandranen-treads.jpg)
+
+![New growth across the broken shelf](gandranen-growth.jpg)
 
 Take the left fork to the reading stand. The only item on it is *Spell Tome: Waterbreathing*. The preview uses a generic book shape for this single item.
 
@@ -41,6 +45,8 @@ The final flight passes clay tablets. Beyond the bronze and crystal arch the she
 ![Stone vault over the tablet shelves](gandranen-tablets.jpg)
 
 ![Reed, star and crescent impressions in the clay](gandranen-fired.jpg)
+
+![The last shelves and the bronze arch into the tomb](gandranen-king.jpg)
 
 ## Placement notes
 
