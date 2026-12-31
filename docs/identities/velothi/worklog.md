@@ -415,3 +415,9 @@ Resumed at the owner's request with a new 31% allowance reading at 11:07 UTC. Us
 Sea Tombs exterior rose from 68 / 73.27 to 85 / 88.5 across eight explorer views. Varied the blind arches with guarded glass, cut salt in smaller patches and lashed a split-reed receiving creel to the net. The reader found angular growths apparently loose from the pier ends, a salt stripe on the arch, and uniform paving. Resolve those next. The whole scene reaches 186,677 triangles. Checkpoint frequently for the owner's explorer. All 17 furnished spaces have been checked, including five yards. The reusable sets use 86 distinct items from the held and measured catalogues. The bare barn deliberately has wall fittings but no loose goods.
 
 7 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+
+### 31 December 2026 at 11:50 UTC
+
+Sea Tombs rose from 85 / 88.45 to 92 / 94.4. Replaced the submerged blind arches with battered basalt above the water, banked the landing, split the causeway into worn flags and bedded the lichen in the pier remnants. The first rocks looked like a palisade. Dropping a few courses and changing the outward slope restored the beach. The first ochre band read as beads. Smaller colonies with uneven spacing look better. The reader still sees a stripe and separated flecks at the waterline, clean steps on the ruin and too many straight joint lines. All eight explorer views inspected. Added tests for stone returns, salt height and the clearance above the causeway collision slab.
+
+7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.

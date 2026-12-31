@@ -22,10 +22,20 @@ def landing():
                   side*(3.26+.7*math.cos(j*3.7)), -41+j*4.65,.46*j,0)
         for j,v in enumerate((-38.4,-31.05,-26.72)):
             s.put(f"DetachedPier{j}",lambda j=j:F.wrack(81+j),side*(5.33+.54*j),v,.46*j+side*.34,-.057*j)
+    # Outcrops pin the landing. The causeway and the foot of the tower stay open.
+    for j in range(22):
+        angle = math.tau*j/22
+        if abs(math.cos(angle)) < .24 or j in (3,9,15,20):
+            continue
+        distance = 9.15+.61*math.sin(7*angle+.31)
+        x,y = 1.25*distance*math.cos(angle),-15+distance*math.sin(angle)
+        s.on("BankTeeth"+str(j%5),lambda j=j:F.bank(72+j%5),x,y,angle+P/2+.28*math.sin(8*angle),down=.11+.17*math.sin(j*1.84))
     s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
     s.put("FowlingCreel",F.fowling_creel,2.44,-20.14,0,z+.036)
     s.put("ShoreHawser",F.hawser,3.51,-19.43,P/2,z+.036)
     s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
+    for i in range(5):
+        s.put("WetFlags"+str(i),lambda i=i:F.flags(471+i),0,-45+i*4.8,0,z)
     for i in range(6):
         s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74), 0,-45+i*4.8,0,z-5.74)
         if i:
@@ -66,11 +76,12 @@ def catchers():
 
 def towers():
     for i,(y,width,rows,room) in enumerate([
-        (-3.,8.8,["PPPP","PPPA","DASP","WWAW"],"FirstTomb"),
-        (14.5,9.6,["PPPP","PAPP","SSAS","APSP","DWAA","WWAW"],"SecondTomb"),
-        (32.,10.4,["PPPP","PAAP","AAAW","PASP","AASW","WSAS","DWAW"],"BarredHall")]):
-        count=len(rows)
+        (-3.,8.8,["PPPP","PPPP","DASP","WWAW"],"FirstTomb"),
+        (14.5,9.6,["PPPP","PPPP","SSAS","APSP","DWAA","WWAW"],"SecondTomb"),
+        (32.,10.4,["PPPP","PPPP","AAAW","PASP","AASW","WSAS","DWAW"],"BarredHall")]):
         for k in range(4):
+            s.put("Revetment"+str(i),lambda width=width,i=i:F.sea_courses(width-.64,41+i),
+                  0,y,k*P/2,0)
             s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,seed=i),
                   0,y,k*P/2,0)
         top="open" if i==2 else "shells"

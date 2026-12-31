@@ -110,7 +110,9 @@ def _salt(m, mat, p, uv, c, n, z, phase):
     cut = (level.min(1) < .565) & (level.max(1) > .365) & (abs(normal[:, 2]) < .76)
     # Rain shadows leave patches of the joint visible all the way down.
     pools = np.sin(3.7*x+phase)*np.cos(4.1*y-phase)+.42*np.cos(7*x-9*y)
-    cut &= pools.mean(axis=1)>-.37
+    cut &= pools.mean(axis=1)>.07
+    # Salt in a reveal darkens the stone instead of bleaching the whole arch.
+    cut &= abs(normal[:,2])<.28
     if mat == TRIM:  # leave the narrow carved arrises visible through the salt
         cut &= np.linalg.norm(cross, axis=1) > .095
     if (~cut).any():
@@ -173,7 +175,7 @@ def _colonies(m, p, z, rng):
     axes = np.stack((u, v), axis=1)
     # Work in the triangle's tangent plane with the colony as origin.
     corners = (a-centre) @ axes.transpose(0, 2, 1)
-    radius = rng.uniform(.082, .29, (count, 1, 1))
+    radius = rng.uniform(.047, .141, (count, 1, 1))
     for size in (1., .67, .46, .28, .20):
         offset = rng.normal(0, 1-size, (count, 1, 2))*radius*1.9
         angles = np.arange(7)*np.pi*2/7+rng.uniform(0, 1, (count, 1))
@@ -192,7 +194,7 @@ def _colonies(m, p, z, rng):
             continue
         q[:, 0] += normal*(.012+.012*size)
         q[:, 1:] -= normal[:, None]*.002
-        col = np.where(q[:, :1, 2]+z < .84, [1., .96, .86], [1.48, .53, .044])
+        col = np.where(q[:, :1, 2]+z < .84, [1., .96, .86], [1.21, .47, .084])
         colour = col[:, None]*rng.uniform(.55, 1., (count, 8, 1))
         colour[:, 0] = col
         fan = np.array([(0, k, k % 7+1) for k in range(1, 8)])

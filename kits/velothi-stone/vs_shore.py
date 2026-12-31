@@ -100,36 +100,111 @@ def hawser():
     return m
 
 
-def wrack(seed=61):
-    """Pale clumps fixed to the pier stones, orange above the tide mark."""
-    from vs_tide import bloom, crust
-    from vs_stock import ASH
-    rng=np.random.default_rng(seed)
-    m=Mesh()
-    # A detached end of the outer row of quay piers. Its crawl of weed
-    # follows each joint around the corner, submerged at one shoulder.
+def _flag(m, x, y, width, length, level, rng, rise=.072):
+    """One flood-rounded stone. Chips take a bite out of both arrises."""
+    from vs_stock import BRINE
+    t = np.linspace(0,math.tau,25)
+    corners = np.stack([np.cos(t),np.sin(t)],1)
+    corners /= np.max(abs(corners),axis=1)[:,None]
+    corners *= [width/2,length/2]
+    cut = rng.uniform(.014,.052,(len(t),1))
+    cut[rng.integers(0,24)] += rng.uniform(.052,.123)
+    cut[-1] = cut[0]
+    rim = corners-cut*np.sign(np.round(corners,4))
+    nick = rng.uniform(.0,.019,len(t))
+    nick[-1] = nick[0]
+    zero = np.zeros_like(t)
+    # Start below the substrate, shoulder broken, top polished by feet.
+    p = np.stack([np.c_[corners,zero-rise], np.c_[corners,zero-.041-nick],
+                  np.c_[rim,zero-.003-nick*.56], np.c_[rim*.71,nick*.27]])
+    p += [x,y,level]
+    u = np.r_[0., np.cumsum(np.linalg.norm(np.diff(corners,axis=0),axis=1))]
+    v = np.stack([zero,zero+rise-.041,zero+rise+cut[:,0],zero+rise+.18])
+    tint = rng.uniform(.73,1.16)
+    m.grid(BRINE,p,np.stack([np.broadcast_to(u,v.shape),v],2)*.51,
+           np.broadcast_to(np.array([.29,.54,1.11,.95])[:,None,None],p.shape)*tint)
+    m.poly(BRINE,p[-1,:-1],p[-1,:-1,:2]/2.,tint*.95)
+
+
+def flags(seed):
+    """One five-bay length of causeway. The underlying pavement carries collision."""
+    import vs_green as green
+    m = Mesh()
+    rng = np.random.default_rng(seed)
     for j in range(5):
-        base=-1.1+j*.41
-        block(m,(0.,0.,base),(.92,.92,.416),rand(seed+j),mat=WALL,tilt=0.)
-    for j in range(4):
-        a=math.pi/2*j
-        n=np.array([math.cos(a),math.sin(a),0])
-        t=np.cross([0.,0.,1.],n)
-        u=np.linspace(-.438,.438,31)
-        z=.29+.084*np.sin(7*u+j)+.052*np.sin(21*u+seed)+rng.uniform(-.035,.035,len(u))
-        line=.46*n+u[:,None]*t+z[:,None]*[0.,0.,1.]
-        crust(m,line,n,rand(seed+23+j),.26,True)
-        bloom(m,line[::5],n,seed+j,.083)
-        for k in rng.choice(len(u),6,replace=False):
-            root=line[k]+[0.,0.,.36]
-            angle=np.linspace(0.,math.tau,10)
-            edge=(np.sin(angle)[:,None]*[0.,0.,1.]+np.cos(angle)[:,None]*t)
-            radius=rng.uniform(.018,.072)*rng.uniform(.75,1.25,(10,1))
-            radius[-1]=radius[0]
-            p=np.stack([root+radius*edge-n*.024,root+radius*edge*.81+n*.021,
-                        root+radius*edge*.16+n*.027])
-            m.grid(ASH,p,np.stack([p@t,p[...,2]],2),
-                   np.broadcast_to(np.array([[.52,.29,.09],[1.32,.78,.17],[.87,.41,.08]])[:,None,:],p.shape))
+        y = .48+.96*j
+        cuts = [-1.87, rng.uniform(-.97,-.18), rng.uniform(.26,1.14), 1.87]
+        for a,b in zip(cuts,cuts[1:]):
+            _flag(m,(a+b)/2,y,b-a-.018,.944,rng.uniform(.026,.052),rng)
+        for x in cuts[1:3]:
+            if rng.random() < .42:
+                continue
+            for k in range(5):
+                root = np.array([x,y+.09*k,.014])
+                green._leaf(m,root,rng.uniform(0,math.tau),rng.uniform(.116,.34),.14,rng)
+    for side in (-1,1):
+        for j in range(9):
+            y = rng.uniform(.12,4.68)
+            x = side*rng.uniform(1.47,1.68)
+            for i in range(4):
+                green._leaf(m,np.array([x,y,.032]),rng.uniform(0,math.tau),rng.uniform(.21,.49),.13,rng)
+    return m
+
+
+def wrack(seed=61):
+    """The remains of the outer pier line. Buckled, scoured by high water."""
+    from vs_stock import BRINE, ASH, unit
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    t = np.linspace(0,math.tau,25)
+    xy = np.stack([np.cos(t),np.sin(t)],1)
+    xy /= np.max(abs(xy),axis=1)[:,None]**.79
+    # The two upper stones have split along the bedding plane.
+    top = rng.uniform(.69,1.04)
+    edges = [-1.1,-.29,.125,.49,top]
+    for j,(base,high) in enumerate(zip(edges,edges[1:])):
+        drift = np.array([.022*j,-.009*j])
+        radius = .50-.022*j
+        r = radius+rng.uniform(-.034,.021,len(t))
+        r[-1] = r[0]
+        nick = rng.uniform(.012,.063,len(t))
+        nick[rng.integers(0,24)] += .083
+        nick[-1] = nick[0]
+        slope = (.096 if j==3 else .009)*np.sin(t+seed)
+        p = np.stack([np.c_[xy*(r-.037)[:,None],base-.014+.012*np.cos(t)],
+                      np.c_[xy*r[:,None],base+.031+nick*.48],
+                      np.c_[xy*r[:,None],high-nick-.049+slope],
+                      np.c_[xy*(r-nick)[:,None],high+slope-.007]])
+        p[...,:2] += drift
+        u = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[1],axis=0),axis=1))]
+        uv = np.stack([np.broadcast_to(u,p.shape[:2]),p[...,2]+j*.52],2)/2.
+        tone = np.array([.48,.85,1.,.78])[:,None,None]
+        tint = [[.38,.56,.36],[.5,.81,.41],[1.,1.11,.91],[.88,.78,.65]][j]
+        m.grid(BRINE,p,uv,tone*tint*np.ones_like(p))
+        m.poly(BRINE,p[-1,:-1],None,.86)
+        m.solid((*drift,(high+base)/2),(1.81*radius,1.81*radius,high-base))
+        if j < 1:
+            continue
+        # Root each colony in a triangle of the actual battered face.
+        for k in range(24):
+            a,b,c = p[1,k],p[1,k+1],p[2,k+1]
+            u0 = unit(b-a)
+            normal = unit(np.cross(u0,c-a))
+            v0 = np.cross(normal,u0)
+            if rng.random() < (.26 if j==2 else .58):
+                continue
+            for i in range(rng.integers(2,6)):
+                centre = a+rng.uniform(.11,.73)*(b-a)+rng.uniform(.06,.86)*(c-b)
+                radius0 = rng.uniform(.009,.042)
+                ang = t[::3]
+                disk = np.cos(ang[:,None])*u0+np.sin(ang[:,None])*v0
+                spread = rng.uniform(.52,1.24,(len(ang),1))*radius0
+                spread[-1] = spread[0]
+                edge = disk*spread
+                sh = centre+np.stack([edge-.017*normal,edge*.62+.008*normal,
+                                      edge*.11+.017*normal])
+                colour = [[.31,.48,.14],[.81,.87,.64],[1.16,.48,.076]][j-1]
+                m.grid(ASH,sh,np.stack([sh@u0,sh@v0],2),np.array(colour)*rng.uniform(.5,1.21))
     return m
 
 
@@ -164,4 +239,98 @@ def fowling_creel():
                                (.74,y,.87),(.79,.0,.86)],5),.019,5,.93)
     craft.lashing(m,(.70,0,.84),(0.,0.,1.),.33,.285,3,.019,ROPE)
     m.solid((0,0,.39),(.72,.68,.78))
+    return m
+
+
+def sea_courses(w,seed):
+    """Three courses of battered basalt under a tower, keyed into the foot.
+    Origin at the centre of the waterline, with this face towards -y."""
+    from vs_stock import ASH, BRINE
+    import vs_green as green
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    for j in range(3):
+        mid = j*.46-.085
+        offset = .083+.035*(2-j)
+        cuts = np.linspace(-w*.5,w*.5,8+j%2)
+        cuts[1:-1] += rng.uniform(-.32,.32,len(cuts)-2)
+        for k,(left,right) in enumerate(zip(cuts,cuts[1:])):
+            out = offset+rng.uniform(.0,.113)
+            depth = w/2-mid*.05+out
+            # A broken arris at each end. Map the exposed face by distance.
+            t = np.linspace(0,1,11)
+            x = left+.01+(right-left-.02)*t
+            chip = rng.uniform(.013,.041,len(t))
+            chip[[0,-1]] += .062
+            chip[rng.integers(1,10)] += rng.uniform(.03,.094)
+            foot = mid-.218+.018*np.cos(t*7+seed)
+            head = mid+.23-.21*chip
+            y = -depth+.036*t+.017*np.sin(t*9+k)
+            p = np.stack([np.c_[x,y+out+.10,foot],np.c_[x,y+.042,foot],
+                          np.c_[x,y,foot+chip],np.c_[x,y+.012,head-chip],
+                          np.c_[x,y+chip,head],np.c_[x,y+out+.11,head]])
+            u = p[...,0]/2.
+            v = np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=2),0)
+            uv = np.stack([u,np.vstack([np.zeros_like(x),v])/2.+.3*j],2)
+            stain = np.array([[.28,.48,.26],[.61,.78,.52],[.82,.73,.59]])[j]
+            m.grid(BRINE,p,uv,stain*rng.uniform(.73,1.17,(6,len(t),1)))
+            for end in (0,-1):
+                face = p[:,end]
+                m.poly(BRINE,face[::-1] if end==-1 else face,None,stain*.62)
+            if j==1:
+                # A chalk tide tracing with a living dark edge. Deliberate
+                # gaps at each joint, and no projection onto the arch above.
+                a = np.linspace(0,1,22)
+                xs = np.interp(a,t,x)
+                ys = np.interp(a,t,y)
+                h = mid+.052*np.sin(a*6+seed+k)+rng.uniform(-.018,.019,len(a))
+                live = np.clip(.52+.61*np.cos(a*12+seed*j+k)+rng.uniform(-.32,.32,len(a)),0,1)
+                ys += .046*(1-live)
+                ys[[0,-1]] += .065
+                lip = np.stack([np.c_[xs,ys+.037,h-.14],
+                                np.c_[xs,ys-.012,h-.061],
+                                np.c_[xs,ys-.019,h],
+                                np.c_[xs,ys+.048,h+.07]])
+                colour = np.array([[.23,.41,.16],[.38,.53,.27],[.98,1.,.78],[.74,.69,.53]])
+                m.grid(ASH,lip,lip[...,[0,2]]*.64,colour[:,None,:]*rng.uniform(.46,1.21,(4,len(a),1)))
+                for q in np.where(live>.55)[0][::2]:
+                    root = lip[2,q]
+                    angle = np.linspace(0,math.tau,7)
+                    r = rng.uniform(.009,.034)
+                    spot = root+[rng.uniform(-.022,.022),0,rng.uniform(-.062,.038)]
+                    ring = np.c_[np.cos(angle),angle*0,np.sin(angle)]*r
+                    shape = spot+np.stack([ring+[0,.031,0],.63*ring-[0,.008,0],.21*ring-[0,.013,0]])
+                    m.grid(ASH,shape,shape[...,[0,2]],rng.uniform(.53,.93),False)
+            if j==2 and k%3==seed%3:
+                for point in p[4,3:8]:
+                    green._leaf(m,point,rng.uniform(-.8,.8),rng.uniform(.27,.68),.13,rng)
+    return m
+
+
+def bank(seed):
+    """Split shelves in the line of the old quarry, roots in the clefts."""
+    import vs_green as green
+    from vs_stock import BRINE
+    m = Mesh()
+    rng = rand(("quarry",seed))
+    for i in range(3):
+        x = -.96+.88*i
+        h = rng.uniform(.17,.82)
+        a = np.linspace(0,math.tau,12)
+        radial = np.c_[np.cos(a),np.sin(a),a*0]*[.83,1.12,0]
+        radial *= np.array([rng.uniform(.69,1.21) for _ in a])[:,None]
+        radial[-1] = radial[0]
+        centre = [x,rng.uniform(-.52,.04),0.]
+        ring = np.stack([radial*1.39-[0.,.67,2.2],radial*1.14-[0.,.32,.33],
+                         radial*.87+[0.,.061,h-.14],radial*.58+[.14,.19,h]])
+        ring[...,2] += .21*radial[:,0]
+        ring += centre
+        u = np.r_[0,np.cumsum(np.linalg.norm(np.diff(radial,axis=0),axis=1))]
+        m.grid(BRINE,ring,np.stack([np.broadcast_to(u,ring.shape[:2]),ring[...,2]],2)/2.,
+               np.broadcast_to(np.array([.28,.52,.71,.84])[:,None,None],ring.shape),False)
+        m.poly(BRINE,ring[-1,:-1],None,.83)
+        m.hull(ring[:,:-1].reshape(-1,3))
+        for j in range(7):
+            green._leaf(m,ring[-1,7]+[0,0,-.03],rng.uniform(-1.57,1.57),
+                        rng.uniform(.47,1.06),.17,rng)
     return m

@@ -600,3 +600,33 @@ def test_farmhouse_pot_stands_on_grate_below_chain():
     pot = next(p for p in pieces if p["id"] == "pot")
     np.testing.assert_allclose(pot["pose"][:3], [0., 0., .59], atol=.002)
     assert pot["put"]["on"] == "light-hearth"
+
+
+def test_sea_courses_keep_their_returns_and_a_broken_tide_line():
+    import vs_shore
+    for i in range(3):
+        width = 8.16+.8*i
+        m = vs_shore.sea_courses(width,41+i).merged()
+        p = m[stock.BRINE][0]
+        cross = np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+        for side in (-1,1):
+            end = np.isclose(p[...,0],side*(width/2-.01)).all(axis=1)
+            assert end.any()
+            assert (side*cross[end,0] > 0).all()
+        salt = m[stock.ASH][0]
+        assert salt[...,2].min() > 0
+        assert salt[...,2].max() < .61
+        for p,uv,_,_ in m.values():
+            assert np.isfinite(p).all()
+            assert (abs(np.linalg.det(uv[:,1:]-uv[:,:1]))>1e-10).all()
+
+
+def test_causeway_wear_stays_close_to_the_supporting_slab():
+    import vs_shore
+    for i in range(5):
+        flags = vs_shore.flags(471+i)
+        stone = flags.merged()[stock.BRINE][0]
+        assert -.05 < stone[...,2].min() < 0
+        assert .02 < stone[...,2].max() < .06
+        assert abs(stone[...,0]).max() < 1.9
+        assert 0 <= stone[...,1].min() < stone[...,1].max() <= 4.8
