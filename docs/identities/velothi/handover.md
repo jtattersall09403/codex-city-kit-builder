@@ -1,15 +1,15 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 12:43 UTC
+## Current sitting, 31 December 2026 at 12:56 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 795 files of the earlier 18c9ac1e snapshot at export 7f826785. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 797 files of the earlier 9a04ec5f snapshot at export cf868643. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
 | high-doors | 87 | 89.17 | 12 | short | C1 · Only the growth on masonry counts. The study has thick foliage breaking several joints and long tendrils over stained stone. Most joints here stay bare. |
 | HighHome | 96 | 95.75 | 12 | equal | Keep the approved build. |
 | HarnessHall | 95 | 95.42 | 12 | equal | Keep the approved build. |
-| sea-tombs | 93 | 95.55 | 11 | short | C3 · The study has more worn broken corners, taller eroded kerbs and growth trailing over the edges. Here repeated straight seams and thin flat caps stay conspicuously clean. |
+| sea-tombs | 95 | 96.82 | 11 | equal | Keep the approved build. |
 | FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
 | SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 12:43 UTC
+## Checkpoint on 31 December 2026 at 12:56 UTC
 
-Sea Tombs rose to 93 overall and 95.5 on detail. Eight views checked. The new VsLittoral sheet uses wild.river_stone with salt, algae and ochre mapped to water height. Its first export stopped because the material register lacked the library painter. Added the entry, reran the build and checked the results. The creel and worn flags remain. The bank still reads as similarly cut stones, the wear stops at some returns and the gate needs more broken corners. Work on the landing silhouette and the gate before moving on.
+Bala Karag now passes as a complete scene. Sea Tombs scored 95 / 96.8 from eight views and all three rooms pass. The gate now carries the broken outer stones and roots. The causeway has raised chipped kerbs and the landing opens between clumps of rock and palms. The reader still sees regular kerbs, some uniform wear and a plain bridge spring. Ten browser door walks passed. A palm crossed the extra side view so a ninth inspection looks from the approach. The registry caught 20 free plant heights outside their species ranges. Resized the landing plants and regenerated plants.json. The registry passed. The score is for the built scene before this adjustment. Free vegetation is excluded by the lead. Keep this build. Next return to High Doors. Its two rooms already pass.
 
-7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+8 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 9 short readings block handover.
 
-There are 648 models, 113 far models and 36 textures. The heaviest block contains 362,214 triangles, 26 joined draws, 11 sheets and 4 lights across 25 squares. The heaviest scene view has 362,214 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 648 models, 113 far models and 36 textures. The heaviest block contains 372,426 triangles, 27 joined draws, 12 sheets and 4 lights across 25 squares. The heaviest scene view has 372,426 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

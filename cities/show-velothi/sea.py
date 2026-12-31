@@ -25,11 +25,11 @@ def landing():
     # Outcrops pin the landing. The causeway and the foot of the tower stay open.
     for j in range(22):
         angle = math.tau*j/22
-        if abs(math.cos(angle)) < .24 or j in (3,9,15,20):
+        if abs(math.cos(angle)) < .24 or j in (2,3,9,13,15,19,20):
             continue
         distance = 9.15+.61*math.sin(7*angle+.31)
         x,y = 1.25*distance*math.cos(angle),-15+distance*math.sin(angle)
-        s.on("BankTeeth"+str(j%5),lambda j=j:F.bank(72+j%5),x,y,angle+P/2+.28*math.sin(8*angle),down=.11+.17*math.sin(j*1.84))
+        s.on("BankTeeth"+str(j%5),lambda j=j:F.bank(72+j%5),x,y,angle+P/2+.41*math.sin(8*angle),down=.24+.38*math.sin(j*1.84))
     s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
     s.put("FowlingCreel",F.fowling_creel,2.44,-20.14,0,z+.036)
     s.put("ShoreHawser",F.hawser,3.51,-19.43,P/2,z+.036)
@@ -42,7 +42,7 @@ def landing():
             s.put("TideArc", V.tide(lambda: T.span(4.8,3.87,.36,1.18,walk=False),z-.24), 0,-45+(i-1)*4.8,P/2,z-.24)
     s.put("GateQuoin",lambda:W.pier(1.02,1.2,3.52,seed=4),-6.41,-20.26,0,z-.04)
     s.put("SeaRock", lambda: W.paving([(-7,-21),(4,-21),(5,-14),(2,-10),(1.6,-7),(-1.6,-7),(-2,-10),(-7,-12)], z+.036, thick=.75, gone=0, seed=76), 0, 0)
-    s.put("Footing", lambda: W.run(7.4,3.6,"broken",gate=(4,2.2,2.8),seed=24,whole=.28,coping=True),-6.6,-20.6,0,z)
+    s.put("Footing", F.catcher_gate,-6.6,-20.6,0,z)
     s.put("SeaStub", lambda: W.run(8,4,"stub",seed=15),-6.7,-20.6,P/2,z)
     s.put("SeaBack", lambda: W.run(5.2,3.6,"broken",seed=27,whole=.21),-6.7,-12.6,0,z)
     s.put("LowShore", lambda: B.low(seed=8,open_=True),2.65,-15.6,-.23,z)
@@ -56,6 +56,18 @@ def landing():
         x,y=rng.choice([-1,1])*rng.uniform(3,24),rng.uniform(-55,-44)
         kind,lo,hi=[("fern",.46,1.18),("tree",8,13),("banana",5,8),("flowering",1,2.4)][j%4]
         s.plants.append(dict(id=f"sea-{j}",kind=kind,at=[70*(s.c[0]+x),70*y,70*s.g(x,y)],turn=rng.uniform(-3,3),tall=rng.uniform(lo,hi)))
+
+    # The walled yard and the approach are trampled. Outside them the
+    # quay shelves and the lee of the gallows still hold a fringe of scrub.
+    for i,(x,y) in enumerate([(-8.3,-16.4),(-8.62,-14.1),(-6.1,-10.9),
+                              (-4.5,-10.7),(7.5,-16.6),(6.2,-18.3),
+                              (6.9,-12.8),(4.5,-10.3),(-6.3,-21.25),(-4.2,-21.5)]):
+        for j in range(6):
+            xx,yy = x+rng.uniform(-.59,.59),y+rng.uniform(-.54,.54)
+            kind = ("palm" if i in (0,2,6) else "flowering") if not j else ("leafy" if j==1 else "fern")
+            high = rng.uniform(2.05,2.6) if kind=="palm" else rng.uniform(.67,1.29)
+            s.plants.append(dict(id=f"landing-{i}-{j}",kind=kind,at=[70*(s.c[0]+xx),70*yy,70*s.g(xx,yy)],
+                                 turn=rng.uniform(-3,3),tall=high))
 
 
 def catchers():

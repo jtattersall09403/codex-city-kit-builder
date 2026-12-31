@@ -1844,7 +1844,7 @@
    -28,
    49,
    1607,
-   47
+   54
   ]
  },
  "ARGVsWashPier0": {
@@ -1952,67 +1952,67 @@
    -28,
    43,
    1607,
-   66
+   67
   ]
  },
  "ARGVsBankTeeth0": {
   "model": "Argonia\\Velothi\\ARGVsBankTeeth0.nif",
   "sig": "STAT",
   "obnd": [
-   -160,
-   -175,
-   -168,
-   139,
-   70,
-   43
+   -184,
+   -203,
+   -185,
+   121,
+   104,
+   87
   ]
  },
  "ARGVsBankTeeth1": {
   "model": "Argonia\\Velothi\\ARGVsBankTeeth1.nif",
   "sig": "STAT",
   "obnd": [
-   -151,
-   -200,
-   -168,
-   131,
-   80,
-   54
-  ]
- },
- "ARGVsBankTeeth2": {
-  "model": "Argonia\\Velothi\\ARGVsBankTeeth2.nif",
-  "sig": "STAT",
-  "obnd": [
-   -127,
-   -187,
-   -168,
-   148,
-   77,
-   62
+   -143,
+   -197,
+   -188,
+   162,
+   123,
+   57
   ]
  },
  "ARGVsBankTeeth4": {
   "model": "Argonia\\Velothi\\ARGVsBankTeeth4.nif",
   "sig": "STAT",
   "obnd": [
-   -161,
-   -179,
-   -169,
-   139,
-   69,
-   66
+   -177,
+   -272,
+   -195,
+   144,
+   83,
+   89
+  ]
+ },
+ "ARGVsBankTeeth2": {
+  "model": "Argonia\\Velothi\\ARGVsBankTeeth2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -150,
+   -241,
+   -192,
+   127,
+   89,
+   90
   ]
  },
  "ARGVsBankTeeth3": {
   "model": "Argonia\\Velothi\\ARGVsBankTeeth3.nif",
   "sig": "STAT",
   "obnd": [
-   -143,
-   -182,
-   -168,
-   132,
-   64,
-   53
+   -176,
+   -203,
+   -192,
+   152,
+   76,
+   82
   ]
  },
  "ARGVsShoreNet": {
@@ -2067,10 +2067,10 @@
   "model": "Argonia\\Velothi\\ARGVsWetFlags0.nif",
   "sig": "STAT",
   "obnd": [
-   -131,
-   -1,
-   -16,
-   132,
+   -134,
+   0,
+   -20,
+   131,
    336,
    8
   ]
@@ -2079,10 +2079,10 @@
   "model": "Argonia\\Velothi\\ARGVsWetFlags1.nif",
   "sig": "STAT",
   "obnd": [
-   -134,
-   -5,
-   -18,
-   137,
+   -135,
+   -2,
+   -19,
+   131,
    336,
    9
   ]
@@ -2091,35 +2091,35 @@
   "model": "Argonia\\Velothi\\ARGVsWetFlags2.nif",
   "sig": "STAT",
   "obnd": [
-   -131,
-   -2,
-   -17,
-   134,
-   336,
-   9
+   -137,
+   0,
+   -19,
+   139,
+   337,
+   8
   ]
  },
  "ARGVsWetFlags3": {
   "model": "Argonia\\Velothi\\ARGVsWetFlags3.nif",
   "sig": "STAT",
   "obnd": [
-   -134,
+   -131,
    0,
-   -17,
-   131,
-   337,
-   9
+   -19,
+   133,
+   336,
+   10
   ]
  },
  "ARGVsWetFlags4": {
   "model": "Argonia\\Velothi\\ARGVsWetFlags4.nif",
   "sig": "STAT",
   "obnd": [
-   -131,
-   0,
-   -17,
-   137,
-   340,
+   -135,
+   -2,
+   -19,
+   134,
+   337,
    8
   ]
  },
@@ -2176,11 +2176,11 @@
   "sig": "STAT",
   "obnd": [
    -5,
-   -12,
-   0,
+   -27,
+   -1,
    523,
    69,
-   262
+   268
   ]
  },
  "ARGVsSeaStub": {

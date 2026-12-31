@@ -433,3 +433,9 @@ Sea Tombs remains 92 / 94.36. Eight views inspected. Separate stones spring unde
 Sea Tombs rose to 93 overall and 95.5 on detail. Eight views checked. The new VsLittoral sheet uses wild.river_stone with salt, algae and ochre mapped to water height. Its first export stopped because the material register lacked the library painter. Added the entry, reran the build and checked the results. The creel and worn flags remain. The bank still reads as similarly cut stones, the wear stops at some returns and the gate needs more broken corners. Work on the landing silhouette and the gate before moving on.
 
 7 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 10 short readings block handover.
+
+### 31 December 2026 at 12:56 UTC
+
+Bala Karag now passes as a complete scene. Sea Tombs scored 95 / 96.8 from eight views and all three rooms pass. The gate now carries the broken outer stones and roots. The causeway has raised chipped kerbs and the landing opens between clumps of rock and palms. The reader still sees regular kerbs, some uniform wear and a plain bridge spring. Ten browser door walks passed. A palm crossed the extra side view so a ninth inspection looks from the approach. The registry caught 20 free plant heights outside their species ranges. Resized the landing plants and regenerated plants.json. The registry passed. The score is for the built scene before this adjustment. Free vegetation is excluded by the lead. Keep this build. Next return to High Doors. Its two rooms already pass.
+
+8 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 9 short readings block handover.

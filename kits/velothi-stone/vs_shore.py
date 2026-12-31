@@ -34,15 +34,21 @@ def causeway(seed=81):
         if R.random()<.21:
             continue
         x=R.uniform(-.053,.135)
-        block(m,(x,y,-.38),(.71,1.19,R.uniform(.44,.64)),R,mat=WALL,
+        crown = R.uniform(.11,.26)
+        block(m,(x,y,-.38),(.71,1.19,crown+.32),R,mat=WALL,
               yaw=R.uniform(-.11,.11),tilt=0)
+        _flag(m,x,y,.741,1.208,crown,np.random.default_rng(seed+i),rise=.124)
+        m.solid((x,y,crown-.04),(.68,1.14,.08))
         if i%4==0:
             for j in range(R.randrange(1,4)):
-                block(m,(x,y+.086*j,.136+.26*j),(.61,.69,.27),R,
+                block(m,(x,y+.086*j,crown-.013+.26*j),(.61,.69,.27),R,
                       yaw=R.uniform(-.17,.16),tilt=0)
         if i%3:
             from vs_rider import _joint_moss
-            _joint_moss(m,np.array([x,y-.56,.12]),.55,.18,seed+i)
+            _joint_moss(m,np.array([x,y-.56,crown]),.63,.21,seed+i)
+            if i%2:
+                import vs_green as green
+                m.add(green.fringe(.49,.42,seed+i),(x,y-.56,crown-.03))
         for j in range(6):
             size=R.uniform(.05,.21)
             block(m,(x+R.uniform(-.46,.46),y+R.uniform(-.48,.48),-.014),
@@ -110,7 +116,11 @@ def _flag(m, x, y, width, length, level, rng, rise=.072):
     corners = np.stack([np.cos(t),np.sin(t)],1)
     corners /= np.max(abs(corners),axis=1)[:,None]
     corners *= [width/2,length/2]
-    cut = rng.uniform(.014,.052,(len(t),1))
+    # Knock out different corners along the trailing edge. Keep the
+    # underside and the visible surface on the same staggered outline.
+    corners *= rng.uniform(.944,1.,(len(t),1))
+    corners[-1] = corners[0]
+    cut = rng.uniform(.012,.043,(len(t),1))
     cut[rng.integers(0,24)] += rng.uniform(.052,.123)
     cut[-1] = cut[0]
     rim = corners-cut*np.sign(np.round(corners,4))
@@ -121,7 +131,8 @@ def _flag(m, x, y, width, length, level, rng, rise=.072):
     p = np.stack([np.c_[corners,zero-rise], np.c_[corners,zero-.041-nick],
                   np.c_[rim,zero-.003-nick*.56], np.c_[rim*.71,nick*.27]])
     p[2,:,2] *= rng.uniform(.31,1.21)
-    p[-1,:,:2] = rim*rng.uniform(.79,.92)
+    p[-1,:,:2] = rim*rng.uniform(.81,.96)
+    p[-1,:,2] *= .14
     p += [x,y,level]
     u = np.r_[0., np.cumsum(np.linalg.norm(np.diff(corners,axis=0),axis=1))]
     v = np.stack([zero,zero+rise-.041,zero+rise+cut[:,0],zero+rise+.18])
@@ -322,13 +333,13 @@ def bank(seed):
         x = -.96+.88*i
         h = rng.uniform(.17,.82)
         a = np.linspace(0,math.tau,12)
-        radial = np.c_[np.cos(a),np.sin(a),a*0]*[.83,1.12,0]
+        radial = np.c_[np.cos(a),np.sin(a),a*0]*[rng.uniform(.61,1.23),rng.uniform(.91,1.72),0]
         radial *= np.array([rng.uniform(.69,1.21) for _ in a])[:,None]
         radial[-1] = radial[0]
         centre = [x,rng.uniform(-.52,.04),0.]
         ring = np.stack([radial*1.39-[0.,.67,2.2],radial*1.14-[0.,.32,.33],
                          radial*.87+[0.,.061,h-.14],radial*.58+[.14,.19,h]])
-        ring[...,2] += .21*radial[:,0]
+        ring[...,2] += rng.uniform(-.41,.38)*radial[:,0]+.29*radial[:,1]
         ring += centre
         u = np.r_[0,np.cumsum(np.linalg.norm(np.diff(radial,axis=0),axis=1))]
         m.grid(BRINE,ring,np.stack([np.broadcast_to(u,ring.shape[:2]),ring[...,2]],2)/2.,
@@ -431,4 +442,32 @@ def returns(w,level,seed):
                     crust = centre+np.stack([disk-.077*n,.61*disk+.013*n,.12*disk+.024*n])
                     m.grid(ASH,crust,np.stack([crust@axis,crust[...,2]],2),
                            rng.uniform(.61,1.12)*np.array([.96,.98,.78]),False)
+    return m
+
+
+def catcher_gate():
+    """Torn reveal of the old net house, with the springer left in its wall."""
+    import vs_green as green
+    import vs_wall as wall
+    from vs_scarp import _tangle, _moss
+    from vs_stock import BRINE
+    m = wall.run(7.4,3.6,"broken",gate=(4,2.2,2.8),seed=24,whole=.28,coping=True)
+    rng = np.random.default_rng(211)
+    out = np.array([0.,-1.,0.])
+    for i,(x,h) in enumerate(((1.02,3.42),(2.27,3.42),(3.37,3.55),(5.15,3.55),(6.45,1.86))):
+        start = np.array([x,-.031,h+.17])
+        if i in (0,1,4):
+            block(m,(x,.36,h+.14),(.63,.81,.26),rand(i),mat=BRINE,yaw=.13*i)
+        _moss(m,rng,start,out,.62,.37)
+        _tangle(m,rng,start,out,rng.uniform(.69,1.42),.93)
+        m.add(green.fringe(.57,.51,12+i),start)
+    for x,high in ((.85,3.42),(2.29,3.42),(5.78,2.41),(6.67,1.42)):
+        for j in range(int(high/.42)):
+            z = j*.42
+            w = rng.uniform(.42,.84)
+            c = np.array([x,.018*z-.082,z+.32])
+            block(m,(x,.018*z+.072,z), (w,.34,.42),rand(j+68),
+                  mat=BRINE,yaw=rng.uniform(-.064,.064),solid=False)
+            if j%3==1:
+                _moss(m,rng,c,out,w*.84,.23)
     return m

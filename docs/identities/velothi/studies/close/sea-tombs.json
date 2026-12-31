@@ -2,28 +2,28 @@
  "leave": "The level walk must meet the next door without a hump. Keep the broken stone stacked at the top.",
  "study_sha": "f695273f1c687cab3d276715272592a866ac05acd010efcd2b2ac0c91f276cc9",
  "renders": [
-  "surf135sea-tombs-1.jpg",
-  "surf135sea-tombs-2.jpg",
-  "surf135sea-tombs-3.jpg",
-  "surf135sea-tombs-4.jpg",
-  "surf135sea-tombs-5.jpg",
-  "surf135sea-tombs-6.jpg",
-  "surf135sea-tombs-7.jpg",
-  "surf135sea-tombs-8.jpg"
+  "surf136sea-tombs-1.jpg",
+  "surf136sea-tombs-2.jpg",
+  "surf136sea-tombs-3.jpg",
+  "surf136sea-tombs-4.jpg",
+  "surf136sea-tombs-5.jpg",
+  "surf136sea-tombs-6.jpg",
+  "surf136sea-tombs-7.jpg",
+  "surf136sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "2cfb4df6ce1ea177eb45baf93b9700887cc8f675cd3e617c35225fb35b1f2861",
-  "ff9cb668f6cf9476ccacdab5ed91fcc39732630a5fe9fa3ec791ac0687fbeaa5",
-  "4aea90344cbad542fe879284ed5e151a3203e180ce48d1ae0d5704bfac565729",
-  "5004f113370e2665742a13b457aef96cebbdb21387fc504c609c781ef8f7308d",
-  "e543b79eef7d407e214aeb8b9f2458a89854f4e399d42c3e30f3990e49f7918e",
-  "d8a3815584b3621208096d254811218dc3061e329465dcdfe1f2ee3e9e0d6106",
-  "2aad658e111e13e50a2307604fe0318b69da86aa6f161d1f01502a675f5429c0",
-  "c2979527ac6f3fe1dbb893a9027ed340fa3337a742f22c0cffe4e4073bd59c9e"
+  "1fffba2cd5da31e3d1056d102db67eb8f147f52535b734b6c9a0e0ed999ff396",
+  "ebe2e2256502d7bce80af0108e2b5005961ca9c4c6d7813f65329f2fb2e7566b",
+  "e32657316fe3879e44352d24a3542e3d6249b02dacf5c425c34653710ae654d3",
+  "6e48591ac25e354b16f9f39c4eecefbb77aba5a95754fd97fcc5af7d9e4fd02a",
+  "faa67c2058437f823b0eb1243379b0bb9bdabab597558c75cabd5f6efff1b731",
+  "94b6546babd3cb1468467bb2e42fe291bb23649cc3485113f6c0b523b5b7fcc9",
+  "cb694fe5bc88f0a342b5c88bb33d5892a997e02c8d9f6c8a37286d30018a049c",
+  "a28815792dbc262774fb74555bd6df11321f11ab9dfa8f1c94306c332412659e"
  ],
  "whole": {
-  "score": 93,
-  "says": "The study carries tide wear up the walls and across the approach. Here the weathering ends along straight course boundaries, and the landing has a broad bare bank between nearly identical cut rocks. The towers and fishing gear have comparable detail."
+  "score": 95,
+  "says": "The three stepped silhouettes, carved parapets, inset windows and bridges at two heights carry comparable architectural detail. The study has more irregular weathering across the tower faces. The landing and approach are visible in the closer views."
  },
  "squares": [
   {
@@ -31,8 +31,8 @@
    "shows": "Free tree with hanging moss",
    "ours": null,
    "render": 1,
-   "there": "No built subject.",
-   "says": "Free tree and sky are outside the comparison.",
+   "there": "No built element",
+   "says": "Free tree excluded.",
    "score": null
   },
   {
@@ -45,9 +45,9 @@
     2.4
    ],
    "render": 3,
-   "there": "Fluted horns bending inward over the parapet.",
-   "says": "Comparable taper and surface detail, though the tips end more abruptly.",
-   "score": 97
+   "there": "Curved ribbed horn tips",
+   "says": "Equally distinct taper with extra grooves along the curve.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -59,8 +59,8 @@
     3.96
    ],
    "render": 1,
-   "there": "Carved scallops, a raised finial and deep arched panel between horns.",
-   "says": "The raised crown has richer carving and equally strong depth.",
+   "there": "Horns flank a raised arcaded crown above red gridded glass",
+   "says": "The raised stage, carved fans and interrupted parapet give ours greater depth.",
    "score": 100
   },
   {
@@ -73,8 +73,8 @@
     4.08
    ],
    "render": 1,
-   "there": "Stepped stone crest above recessed windows, lamp and raised door.",
-   "says": "The study has more broken edges at the crest. The varied reveals and mouldings offer comparable relief.",
+   "there": "Stair-stepped parapet, fluted corners and recessed grilles beside the door",
+   "says": "The coping breaks less irregularly but the projecting sills, nested recesses and worked door bring comparable detail.",
    "score": 95
   },
   {
@@ -87,9 +87,9 @@
     6.8
    ],
    "render": 3,
-   "there": "Thick incised arch and stepped wall with a brazier beyond.",
-   "says": "The arch has finer ornament here. The study has more chipped corners and patches of growth breaking across the joints on the gate piers.",
-   "score": 92
+   "there": "Broken wall with trailing shoots, engraved arch and brazier inside",
+   "says": "Ours has a deeper carved reveal and roots crossing the courses, though moss tufts repeat.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -101,9 +101,9 @@
     7.15
    ],
    "render": 1,
-   "there": "Stepped flanks, red grille, broad lower wall and mottled foot.",
-   "says": "The study has more depth and surface variation below the window. Here the courses run uninterrupted across much of the lower wall.",
-   "score": 93
+   "there": "Short tower with raised crown, one red opening and broad stepped braces",
+   "says": "The lower face below the opening is a broad stretch of uniform courses. The study carries more joint wear and patches of growth up the shoulder.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -115,9 +115,9 @@
     6.96
    ],
    "render": 1,
-   "there": "Arched bridge springing from a stepped shoulder near the lamp and door.",
-   "says": "The shoulder has comparable depth and richer repeated niches. The study has more weathering across the ledge.",
-   "score": 96
+   "there": "Arched walk on projecting blocks below a metal door and wall lamp",
+   "says": "The study has more stone articulation at the bridge spring and a better defined lip around the landing.",
+   "score": 94
   },
   {
    "square": "B4",
@@ -129,9 +129,9 @@
     8.2
    ],
    "render": 7,
-   "there": "Carved frieze over white, green and orange courses at the buttress.",
-   "says": "The study carries broken stain trails across the masonry. Here each colour stops along one course and the streaks stretch sideways around the projecting foot.",
-   "score": 91
+   "there": "Fan frieze above bulging, salt-streaked blocks",
+   "says": "Carved relief and streaking are comparable. The salt ends more abruptly at course boundaries.",
+   "score": 96
   },
   {
    "square": "C1",
@@ -143,9 +143,9 @@
     10
    ],
    "render": 5,
-   "there": "Open wicker trap with doubled rim, tied loops and strips woven around ribs.",
-   "says": "The interrupted weave and bindings give the trap more detail than in the study.",
-   "score": 100
+   "there": "Open wicker trap with a doubled rim, loops and tied ribs",
+   "says": "The intertwined lashings and heavy bound rim give the fishing gear greater depth.",
+   "score": 99
   },
   {
    "square": "C2",
@@ -157,9 +157,9 @@
     7.4
    ],
    "render": 5,
-   "there": "Sagging net with rope bindings, floats and coil.",
-   "says": "Comparable drape and richer float and strand detail.",
-   "score": 99
+   "there": "Sagging mesh with floats, post lashings and rope coil",
+   "says": "Ours adds individual floats, twisted bindings and visible tension changes across the mesh.",
+   "score": 100
   },
   {
    "square": "C3",
@@ -171,9 +171,9 @@
     9.9
    ],
    "render": 8,
-   "there": "Uneven rough slabs with wide joints and thin capped edging.",
-   "says": "The study has more worn broken corners, taller eroded kerbs and growth trailing over the edges. Here repeated straight seams and thin flat caps stay conspicuously clean.",
-   "score": 88
+   "there": "Pitted paving with chipped corners, staggered edges and moss in joints",
+   "says": "The study varies broken kerb height and edge wear more. The same coarse grain covers nearly every walking surface here.",
+   "score": 93
   },
   {
    "square": "C4",
@@ -185,10 +185,10 @@
     7.9
    ],
    "render": 6,
-   "there": "Offset remnant blocks with worn tops, tide streaks and lichen.",
-   "says": "The split outline, layers of salt and irregular growth are at least as rich as the study.",
+   "there": "Offset pier blocks with split corners and orange, white and green deposits",
+   "says": "Broken profiles, individual stains and tide growth are at least as rich.",
    "score": 100
   }
  ],
- "whole_sha": "e46e904eafa1ed36b459b2c1eff022b6182b1a41159144ec30df73653a8c155e"
+ "whole_sha": "579e6e5264ec22750943928f7df2726ab9b0dd46211684856d26b1698e1a677d"
 }
