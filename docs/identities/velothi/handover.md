@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 22:01 UTC
+## Current sitting, 31 December 2026 at 22:13 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 947 files of the earlier f4a00389 snapshot at export 41301b50. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 963 files of the earlier 1036b306 snapshot at export 89fa3dd3. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -16,7 +16,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | ash-street | 96 | 96.08 | 12 | equal | Keep the approved build. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
-| netch-farm | 91 | 94.08 | 12 | short | A1 · The study has more relief and variation at the joins. Our seams repeat a straight fringe and the hide between them looks taut and fuzzy with little evidence of folds or repairs. |
+| netch-farm | 90 | 94.33 | 12 | short | A1 · The study has more tactile hide and stitches that visibly pull seams together. Here the grain streaks near the bands and converges to a point on the repair. |
 | FarmHouse | 95 | 96.25 | 12 | equal | Keep the approved build. |
 | CalfShed | 95 | 95.82 | 11 | equal | Keep the approved build. |
 | StoneBarn | 96 | 96.42 | 12 | equal | Keep the approved build. |
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 22:01 UTC
+## Checkpoint on 31 December 2026 at 22:13 UTC
 
-CalfShed passed at 95 whole and 95.8 in the squares. Linked the window arches to a low stone base and short piers. Curved the head gates more closely, folded a guard cloth over the loft rail and gathered the lower hem into uneven scallops. A broad binding gave sharp fins and the replacement first missed the foot of each brace. The new coil follows the square section and a test checks both ends of all four braces. The reader still sees some hem cutting into the trim and regular stair edges. All four farm rooms pass. What remains is the farm exterior and both Silk Courts studies.
+Owner allowance handover for review. I estimated remaining time from the reported 17% at 19:08 UTC and the more conservative earlier rate. Kept time for an isolated Explorer refresh and clean import. All five exteriors and twelve rooms are built, with 271 standing or hanging pieces and 711 loose placements in the preview. All four farm rooms passed this sitting. The exterior now has stitched repairs at the bent ribs, drawn-in laps and separate hills of saltrice. All 13 planting spaces passed. The yard reading fell to 90 whole and 94.3 in detail. The grass substitute obscures the planting, the surface looks flat from the road and the repair edges need varied tension. Begin there next. Silk Courts and FeedingPit still have their earlier low readings. No full art sign-off. The lead can refresh all five from the latest verified pair on PR 28.
 
 14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
 
-There are 794 models, 131 far models and 38 textures. The heaviest block contains 384,195 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 384,195 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 797 models, 134 far models and 38 textures. The heaviest block contains 393,148 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 393,148 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

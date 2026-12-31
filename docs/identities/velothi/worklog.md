@@ -571,3 +571,9 @@ StoneBarn passed at 96 whole and 96.4 in the squares. Both sides of each central
 CalfShed passed at 95 whole and 95.8 in the squares. Linked the window arches to a low stone base and short piers. Curved the head gates more closely, folded a guard cloth over the loft rail and gathered the lower hem into uneven scallops. A broad binding gave sharp fins and the replacement first missed the foot of each brace. The new coil follows the square section and a test checks both ends of all four braces. The reader still sees some hem cutting into the trim and regular stair edges. All four farm rooms pass. What remains is the farm exterior and both Silk Courts studies.
 
 14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
+
+### 31 December 2026 at 22:13 UTC
+
+Owner allowance handover for review. I estimated remaining time from the reported 17% at 19:08 UTC and the more conservative earlier rate. Kept time for an isolated Explorer refresh and clean import. All five exteriors and twelve rooms are built, with 271 standing or hanging pieces and 711 loose placements in the preview. All four farm rooms passed this sitting. The exterior now has stitched repairs at the bent ribs, drawn-in laps and separate hills of saltrice. All 13 planting spaces passed. The yard reading fell to 90 whole and 94.3 in detail. The grass substitute obscures the planting, the surface looks flat from the road and the repair edges need varied tension. Begin there next. Silk Courts and FeedingPit still have their earlier low readings. No full art sign-off. The lead can refresh all five from the latest verified pair on PR 28.
+
+14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.

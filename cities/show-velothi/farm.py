@@ -42,6 +42,7 @@ def hook():
                       x,y,a,z)
                 s.put(name+"Welt"+str(k),lambda r=r,h=h,wall=wall,k=k:C.welts(r,h,wall,k),
                       x,y,a,z)
+            s.put(name+"Mends",lambda r=r,h=h,wall=wall:C.renewals(r,h,wall,round(13*r)),x,y,a,z)
             s.put("FlueCollar",D.flue_collar,x,y,a,z+wall+h)
             for j in range(1,14):
                 b=a+j*P/7
@@ -111,8 +112,11 @@ def fields(pad):
             if pad.distance(LineString([(x,y),(x,y+2.91)]))<.56:
                 continue
             s.put("BedStake"+str(j%2),lambda j=j:C.paddy_mark(47+j%2),x,y-.08,0.,s.g(x,y))
-            for k in range(10):
-                plant("rice",x+rng.uniform(-.042,.042),y+k*.285,rng.uniform(.97,1.1))
+            # Three distinct hills of transplanted seedlings between
+            # markers. Preserve an open channel alongside every row.
+            for k in range(3):
+                for dx,dy in ((-.105,0.),(.091,-.103),(.017,.16)):
+                    plant("rice",x+dx,y+.32+k*.96+dy,rng.uniform(.87,1.1))
     for side in (-1,1):
         for y in np.arange(-28.,13.,1.38):
             x=-6+side*rng.uniform(2.89,3.14)

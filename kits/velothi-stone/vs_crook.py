@@ -243,7 +243,8 @@ def welts(r,h,wall,index):
         if j==0 and k<3:
             continue
         a,b=G[k:k+2,6*j:6*j+7]
-        p=a
+        pull=np.sin(np.linspace(0.,math.pi,7))*(.026+.018*math.sin(17*j+r))
+        p=a-pull[:,None]*unit(b-a)
         out=unit(np.cross(np.gradient(p,axis=0),b-a))
         # A doubled lap with compressed edges casts a shadow on the
         # panel beneath. Carry each end into its bound rib.
@@ -311,3 +312,43 @@ def granary_course(seed=81):
                          rng.uniform(-.013,.013),rng.uniform(-.038,.038),
                          rng.uniform(.83,1.09),seed*41+j)
     return _basalt(m,seed)
+
+
+def renewals(r,h,wall,seed):
+    """Small mends set between the hip and shoulder of each weathered dome."""
+    from vs_hide import _canopy
+    from vs_stock import rand
+    G=_canopy(Mesh(),r,h,wall,14,False,rand(("netch",r,h,0)))
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(1,14):
+        if j%4==seed%4:
+            continue
+        k=rng.choice((0,1,1,2,3))
+        i=j*6+rng.choice((0,4))
+        # Interpolate over two widths, following the centre crease.
+        a,b=G[k:k+2,i:i+3]
+        n=unit(np.cross(a[2]-a[0],b[1]-a[1]))
+        t=np.linspace(0,math.tau,17)
+        rad=rng.uniform(.71,1.,len(t))
+        rad[-1]=rad[0]
+        u=1+rad*np.cos(t)*.94
+        v=.5+rad*np.sin(t)*rng.uniform(.25,.47)
+        col=np.minimum(1,u.astype(int))
+        f=(u-col)[:,None]
+        edge=(1-v[:,None])*(a[col]*(1-f)+a[col+1]*f)+v[:,None]*(b[col]*(1-f)+b[col+1]*f)
+        centre=(a[1]+b[1])*.5
+        ring=np.stack([centre+.03*(edge-centre)+.042*n,
+                       centre+.72*(edge-centre)+.038*n,
+                       edge+.022*n,centre+1.045*(edge-centre)-.028*n])
+        ring[1]+=rng.uniform(-.012,.012,(len(t),1))*n
+        ring[:,-1]=ring[:,0]
+        uv=np.stack([u,v],1)*.33
+        tint=np.array([1.,.56,.24])*rng.uniform(.66,1.12)
+        m.grid(ASH,ring,np.broadcast_to(uv,(4,len(t),2)),tint,flip=True)
+        m.poly(ASH,ring[0,:-1],None,tint)
+        for p in edge[:-1:2]:
+            d=unit(p-centre)*.053
+            tube(m,ASH,[p-d,p-d*.68+n*.047,p+d*.69+n*.041,p+d-n*.026],
+                 .009,4,(1.24,.95,.61))
+    return m

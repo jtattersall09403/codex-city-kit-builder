@@ -5909,9 +5909,9 @@
   "obnd": [
    -349,
    -339,
-   126,
+   123,
    349,
-   346,
+   347,
    137
   ]
  },
@@ -5933,7 +5933,7 @@
   "obnd": [
    -315,
    -312,
-   229,
+   226,
    315,
    309,
    239
@@ -5957,10 +5957,22 @@
   "obnd": [
    -204,
    -201,
-   345,
+   344,
    204,
    199,
    355
+  ]
+ },
+ "ARGVsFarmHouseMends": {
+  "model": "Argonia\\Velothi\\ARGVsFarmHouseMends.nif",
+  "sig": "STAT",
+  "obnd": [
+   -344,
+   -299,
+   84,
+   324,
+   299,
+   277
   ]
  },
  "ARGVsFlueCollar": {
@@ -6077,7 +6089,7 @@
   "obnd": [
    -303,
    -294,
-   121,
+   118,
    303,
    301,
    132
@@ -6101,9 +6113,9 @@
   "obnd": [
    -273,
    -269,
-   215,
+   212,
    274,
-   269,
+   270,
    225
   ]
  },
@@ -6125,10 +6137,22 @@
   "obnd": [
    -177,
    -173,
-   321,
+   320,
    177,
-   173,
+   174,
    331
+  ]
+ },
+ "ARGVsCuringHouseMends": {
+  "model": "Argonia\\Velothi\\ARGVsCuringHouseMends.nif",
+  "sig": "STAT",
+  "obnd": [
+   -298,
+   -276,
+   77,
+   299,
+   294,
+   263
   ]
  },
  "ARGVsCuringHouseFoot1": {
@@ -6221,7 +6245,7 @@
   "obnd": [
    -377,
    -367,
-   142,
+   139,
    377,
    375,
    152
@@ -6245,10 +6269,10 @@
   "obnd": [
    -340,
    -335,
-   260,
+   258,
    341,
    335,
-   271
+   270
   ]
  },
  "ARGVsCalfShedOuterSeam2": {
@@ -6268,11 +6292,23 @@
   "sig": "STAT",
   "obnd": [
    -220,
-   -215,
-   395,
-   220,
+   -216,
+   394,
+   221,
    215,
    405
+  ]
+ },
+ "ARGVsCalfShedMends": {
+  "model": "Argonia\\Velothi\\ARGVsCalfShedMends.nif",
+  "sig": "STAT",
+  "obnd": [
+   -337,
+   -361,
+   84,
+   334,
+   372,
+   312
   ]
  },
  "ARGVsCalfShedFoot1": {
