@@ -651,3 +651,7 @@ Sent the lead 5f2591c3f and 2d12258b3. All 1,176 files verified on download. The
 The next draft keeps the ribs proud of the roof even over the upper bookcases. The branches reach back to the ribs at their feet and to the crown at their heads. The mouldings of the burial door follow the shape of the stone opening. Added a test against intrusions into the throat below 1.96 m. Split curled leaves around finer stalks and carried the moss out across the boards in small irregular lobes. The new close views include both arch faces and the vault. All 94 stock tests passed.
 
 The outdoor track and the 110.7 m descent both passed, as did all 24 groups of goods. Minimum interior headroom remains 2.09 m drawn and 2.18 m solid.
+
+### 21:48 UTC · upper vault and lower clay
+
+The outer reader gave the vault 92 after the new relief, while the overall reading reached 88 and 89.13. The gap below the carving on a fallen panel is too large. Embed the edges and keep only the ridge free. The twelfth stacks reading was 84 and 84. The reader chose the tablet surfaces for two comparisons and flagged both their edge and the relief. No obvious broken placement. Trial a split lip and small stylus marks above and below the field. The unused visual comparisons stay open.

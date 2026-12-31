@@ -18,200 +18,197 @@
   "gilts.jpg",
   "the-king.jpg",
   "inside-the-jamb.jpg",
-  "the-wet-joint.jpg"
+  "the-wet-joint.jpg",
+  "threshold-reeds.jpg"
  ],
  "renders_sha": [
-  "e63a20bc6151adb10420c5711e8e13bf3e0966f1225df4429f589787f348cd19",
-  "58539ebbf51f0ee4045869212ffe7426392ac3a599785cf5bdcd4e2079a59e1c",
-  "421657979bce34ed1b9f691dbe116acba07526d7602887148afb0c2c9ab95c0f",
-  "80d2311544a0b69563c2ecaea76696f88d7e815e73cdf8d2f9359d88b8ec9d2e",
-  "827053c63994c5991969e2b63cbc04acfdd44eaa776241ad6f50906d65817a5b",
-  "51f3405917fc4589409b5297f4726158010d127a9f2373fd58994cd249e092a7",
-  "54283224c8921a6f27ac6a68a2bb91e904c20ad51e550b17a1ca051fe1d30965",
-  "6f9eb95c7d90a4a0925d1df8b05c0b65846c0e22de82e2e10bc131b845cae6f0",
-  "c22e1674d38084947f96a9fcb94e902ab0e435e7e6c12a9625252e338ac3e725",
-  "5d9355ae4e78db4ef4ea1c624cf2ee03059e7f0b7e1dc5a3057d532ae34315a0",
-  "acdfa3e46b484e9478d9c38e7c38702011b26d33fe88c1fe23e628963757edc9",
-  "deefd12bf81cc36d5d08dcff24343e4b535f50588debd21a9183a4c39f522814",
-  "aef9c65eeafb824f21eab9d732760880de77242c7793e8f8d197e750158ccd37",
-  "7a3c3d1717083df6b6e5d5b32af960abe39435f875f9eea2f8db0ded9c062996",
-  "4447d1cb5278f96183b23e6300481300080f44b99723d42d10bcfbe55d4ee773",
-  "feee748a4b90c98fb8db58bef037b4c1d5617aba029a5538693d537c33eb074d",
-  "41e8e657f18c36a09dd27478125dedd95b41dee2e639235982a0d934c5456fb1"
+  "e82dd167509f916b11496139f8f1d5a755b84874a42cdcb863fef3eeff9e867d",
+  "99761348a9a5f73d668e03f0ecdbca5df97ed96f7e02c179a31c544dfbc4c132",
+  "3f16a5cfd48c7e05b5c12032372e8c5a20bccb370239aabbd355054e924bc6a7",
+  "bf7b6fc55d5cbf9ed427bce80fdecffe6d73086561416b127077b2b324bd715f",
+  "a6c1fa8a7154d2562809f52196e5daec61e7ed90b8e18f97c5cc83d1dade9c0a",
+  "595258b80a63682db24f1cbdd4dfcba38155d094e27b99d6ad33078e997cf1b6",
+  "95670298c3fc89dbdd46fa5de8e55274fb92a63e0e5924869c5a53f56f9350a7",
+  "f716be97cbee042307c319e6551e073097d4bb7217780ddc5ab900d9c47a8b4f",
+  "29993b970f87ad2c7e2665be557d5ca18a27f2053130192920578c631f6d2946",
+  "b4531c53b38ec09028f9ef8778a0e4c4f3127200d2261fa1ca44f21228a0fd89",
+  "d5cfd0b74d12e3d0fdfcf0a57b15e958d0b2d8828354db96b2591f53b397e015",
+  "39859d5f0304c181a745953a59df35334b107f93bf6450ba116f0bb7ef026af2",
+  "a6a9b67f8a39a3a7206197bf519448fbd8da1eb87610231ff24490c2b601de08",
+  "1dc7e8c391776b3e58cfd2ab6acdfa3a6b91222bf23e4cc7f32052bcd95c2e4b",
+  "5d78e7560ab20cc8ddbe0b8e1fa7bd554d1b450b4b5debd7f093a4f5fee0674b",
+  "3314ed1e3f336f075eb919b6036068bc5ef79634c6881a83e718fa3662e59a32",
+  "7ca0341ddd2614862bd59b925e2b1fc4db7d6dc1d6c13d7eb5a10f5748842a19",
+  "ec8b641292794724a1ac6e9319ed903e4c054d04210a67cb3f5f3b283974bab8"
  ],
  "whole": {
-  "score": 93,
-  "says": "The long sightline through the three levels, fanning ribs, fluted shelf ends and collapse on the left give ours real depth. The study carries finer wear across more of the near surfaces. Our bindings cluster in small groups separated by broad plain shelf backs and the distant arch has little edge detail. Stone construction is intentional. Light and game props excluded."
+  "score": 84,
+  "says": "The ribbed bays, carved supports, broken shelving and successive landings give the descent strong depth. The study carries more fine surface changes across the full view. Broad shelf faces and the landing stay clean even next to the break, and the book edges repeat. Judged the library furnishings on their own terms, excluding book masonry, game stand-ins and lighting."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Gilt foliage and raised bands over scuffed leather beside ragged leaves.",
+   "shows": "Close leather bindings with worn gilded sprigs, raised bands and ragged page ends.",
    "ours": [
-    2.3,
     0,
-    6.9,
+    0,
+    7,
     3.5
    ],
    "render": 7,
-   "there": "Rounded leather backs, proud straps, fine gilt outlines and lined paper blocks.",
-   "says": "Good depth in the bindings. The study has finer goldwork and more irregular splits at cover corners.",
-   "score": 92
+   "there": "Scored page blocks with angular losses beside three curved gilt bindings.",
+   "says": "The binding scratches read well. The study has much finer gilt work and leather curling away from individual leaves.",
+   "score": 83
   },
   {
    "square": "A2",
-   "shows": "Bank of stacked books alternating fore edges and decorated spines in different states of wear.",
+   "shows": "Dense staggered books, alternating scuffed spines and split page blocks.",
    "ours": [
-    0,
-    1.8,
-    3.6,
-    5.3
+    2,
+    3,
+    8.6,
+    6.4
    ],
-   "render": 16,
-   "there": "Standing and stacked books, splayed page corners, spots and several gilded emblems.",
-   "says": "Varied attitudes give ours depth. The repeated triangular scars and parallel page lines are less convincing than the individual fraying in the study.",
+   "render": 4,
+   "there": "Offset piles of patterned bindings with battered pages and plants threading through.",
+   "says": "Comparable fullness and overlap. The study separates individual torn sheets more clearly and varies the spine edges.",
    "score": 91
   },
   {
    "square": "A3",
-   "shows": "Repeated arch courses turning overhead, with deep joints and richly varied faces.",
-   "ours": [
-    1,
-    0,
-    8.7,
-    6.7
-   ],
-   "render": 10,
-   "there": "Veined stone fans into deeply separated pointed ribs that turn into each other.",
-   "says": "The changing section and relief of the stone fan carry the arch as richly. Book masonry excluded.",
-   "score": 97
+   "shows": "Books and rolls acting as the actual curved roof.",
+   "ours": null,
+   "render": 1,
+   "there": "Stone ribs replace the book roof.",
+   "says": "The owner expressly removed book masonry.",
+   "score": null
   },
   {
    "square": "A4",
-   "shows": "High right stack with projecting spines and recessed page ends.",
+   "shows": "Upper right stack of worn bindings and projecting, uneven leaves.",
    "ours": [
-    3.2,
-    0,
-    6.4,
-    3.9
-   ],
-   "render": 14,
-   "there": "Offset pile with a reversed volume, stained pages and raised bands over gilt work.",
-   "says": "The stack has convincing offsets and depth. Edge damage is less varied, particularly along the straight cover lips.",
-   "score": 94
-  },
-  {
-   "square": "B1",
-   "shows": "A blue volume projects, with gilt bands and battered corners, against other bindings.",
-   "ours": [
-    2.8,
-    5.2,
-    6.8,
+    2,
+    5,
+    6.7,
     10
    ],
    "render": 7,
-   "there": "Blue book projects below a dog-eared stack with rubbed corners and gold framing.",
-   "says": "Richly differentiated covers and page blocks. Study has finer torn edges and sharper small gilt strokes.",
-   "score": 94
+   "there": "Two upright gilt spines and a pile with chipped, stepped page ends.",
+   "says": "The study breaks the silhouette into thinner, buckled leaves. Here the chips cut through thick regular groups.",
+   "score": 86
+  },
+  {
+   "square": "B1",
+   "shows": "A projecting gilt blue book above worn volumes, its corners rubbed through.",
+   "ours": [
+    0,
+    6.3,
+    3.6,
+    10
+   ],
+   "render": 16,
+   "there": "Projecting teal volume, inset gold bands and worn covers beneath uneven page blocks.",
+   "says": "The study has more finely abraded corners and a sharper transition between flexible leather and paper.",
+   "score": 85
   },
   {
    "square": "B2",
-   "shows": "Arched stone recess with tendrils and stored packs under the arch.",
+   "shows": "Rough arched recess around the packs with crumbling edges and hanging growth.",
    "ours": [
-    2,
-    0,
-    8,
-    7
+    5.2,
+    1.3,
+    7.5,
+    6.6
    ],
    "render": 6,
-   "there": "Paired arches and shell heads over stored sacks, with a runic frieze and branching gold relief.",
-   "says": "The relief, mouldings and individual signs give the recess comparable detail. Sacks are game stand-ins and excluded.",
-   "score": 96
+   "there": "A shallow fan-headed recess with raised branches and individual metal leaves behind the packs.",
+   "says": "The fan and branch relief add depth but the arch rim lacks the study’s broken surface and fine trailing growth. Excluded the pack proxies.",
+   "score": 82
   },
   {
    "square": "B3",
-   "shows": "Pointed portal at the foot of the stairs, framed in pale stone with gold branches and a cut stone.",
+   "shows": "Left bank of varied relief tablets below the rolls, with recessed joints.",
    "ours": [
-    3.5,
+    0,
     1,
-    6.6,
-    9
+    5.2,
+    5.6
    ],
-   "render": 15,
-   "there": "Deep pointed passage with a jewel and angular gold branches at its crown.",
-   "says": "The study works both jambs with layered bases, mouldings and delicate raised leaves. Ours has broad bare jamb faces and abruptly cut branch tips.",
-   "score": 83
+   "render": 9,
+   "there": "Separate framed clay pieces bearing a star, crescent and leafy stem.",
+   "says": "Strong motif variety. The study adds many small impressions, irregularly knocked edges and deeper pitting.",
+   "score": 79
   },
   {
    "square": "B4",
-   "shows": "Stacked scrolls with rolled lips, loose ends and differing diameters.",
+   "shows": "Bound rolls with deep curled ends and fraying rims at the right of the arch.",
    "ours": [
     1,
     1,
-    9.3,
+    8.9,
     6.6
    ],
    "render": 8,
-   "there": "Rows of hollow rolls with coiled rims, folded tails and stained wraps.",
-   "says": "Strong depth and convincing curls. The rims have a thick faceted profile compared with the thin distressed layers in the study.",
-   "score": 93
+   "there": "Nested scrolls with distinct winding lines, hollow cores, loose tails and varied diameters.",
+   "says": "Convincing depth and layering. The study has finer splits, thinner curls and more varied wear around the mouths.",
+   "score": 90
   },
   {
    "square": "C1",
-   "shows": "Growth creeping over decayed bindings and between page ends, with little caps.",
+   "shows": "Moss and tiny fungi growing in the seam of damaged leather volumes.",
    "ours": [
     0,
-    0,
+    5,
     6.5,
     10
    ],
    "render": 17,
-   "there": "Dark tufts on worn covers and a leafy runner across the shelf lip.",
-   "says": "Study growth feathers into binding seams and has varied height. Here the moss ends in a hard oval and the vine has angular flat leaf tips.",
-   "score": 84
+   "there": "A dark tuft on a scuffed cover with trailing stems behind the pile.",
+   "says": "The tuft has angular leaves in a compact patch. The study shows tiny changes in growth from grit through moss to individual caps along the seam.",
+   "score": 76
   },
   {
    "square": "C2",
-   "shows": "Stair edge meeting landing with worn paving, debris and broken joints.",
+   "shows": "Stair edge against a cracked landing with leaf litter and worn joints.",
    "ours": [
     0,
-    3.8,
-    4.9,
-    9.9
+    2.5,
+    6,
+    7.5
    ],
    "render": 3,
-   "there": "Stained treads with small chips and a gold line crossing onto the landing.",
-   "says": "Ours has good local pitting. The study carries uneven joints and accumulated fragments farther onto the landing.",
-   "score": 90
+   "there": "Inlaid landing meeting stained and chipped treads.",
+   "says": "The curved trim is delicate but the landing joints lack the study’s broken lips, embedded grit and accumulated debris.",
+   "score": 81
   },
   {
    "square": "C3",
-   "shows": "Flight of wet stone steps, with uneven polished noses and staggered joints.",
+   "shows": "Wet, rounded stone treads with nicks and staggered seams.",
    "ours": [
-    2.5,
-    4.3,
-    9.8,
+    1,
+    5,
+    9,
     10
    ],
    "render": 3,
-   "there": "Dark wet patches, green stains, cracks and broken gold courses down the stairs.",
-   "says": "Comparable surface richness. More extensive erosion on ours offsets straighter tread edges.",
-   "score": 96
+   "there": "Pitted wet stone, patches of growth, cracked edges and inset lines across the steps.",
+   "says": "Comparable surface wear and depth in the pits. The study has more distinctly rounded individual noses and irregular cross joints.",
+   "score": 94
   },
   {
    "square": "C4",
-   "shows": "Framed clay tablets with deeply worked leaves, bruised corners and pitted surfaces.",
+   "shows": "Tall clay tablets with branching relief, battered corners and growth between.",
    "ours": [
-    1.7,
+    4.8,
     0,
-    7.6,
-    5.9
+    10,
+    6
    ],
    "render": 9,
-   "there": "Thick bevelled slabs with projecting folded leaves, inset frames and a crescent.",
-   "says": "Relief is deep and varied. The study has finer stems, pitting and individual corner losses.",
-   "score": 93
+   "there": "Raised faceted branches on framed upright and squat clay slabs.",
+   "says": "Substantial relief, but repeated wedge leaves, straight border cuts and smooth corners carry less detail than the study’s tapered veins, edge chips and weathered recesses.",
+   "score": 77
   }
  ],
- "whole_sha": "3d63a795617668d70743d43d0d971565410e40b2cf0658c9aac6a432a9ee7272"
+ "whole_sha": "c3be14ad07ef37713d6c4bc82bd6290f3b58872015c6bace48cf7d4468343559"
 }
