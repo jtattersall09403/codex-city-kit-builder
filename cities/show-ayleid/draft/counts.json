@@ -1,15 +1,15 @@
 {
- "bases": 764,
- "far_models": 62,
+ "bases": 778,
+ "far_models": 65,
  "sheets": 26,
  "dds_bytes": 149430152,
- "solids": 2998,
+ "solids": 3014,
  "anchor": [
   0,
   0
  ],
  "units_per_metre": 70.0,
- "placements": 719,
+ "placements": 743,
  "doors": 7,
  "rooms": 6,
  "room_placements": 2794,
@@ -21,28 +21,28 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 412836,
-  "draws": 46,
-  "loose": 675,
+  "triangles": 409803,
+  "draws": 44,
+  "loose": 656,
   "sheets": 14,
-  "built": 399549,
+  "built": 396516,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
-  "placed": 242,
+  "placed": 234,
   "eye": [
-   -741.0,
-   966.0,
-   746.0
+   313.0,
+   1169.0,
+   1061.0
   ],
-  "way": 150
+  "way": 180
  },
  "square": {
-  "triangles": 418880,
+  "triangles": 418874,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413838,
+  "built": 413832,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,32 +54,32 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403585,
+   "shell": 403572,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456792,
+   "shell": 456711,
    "furniture": 66769,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413838,
+   "shell": 413832,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646872,
+   "shell": 646785,
    "furniture": 222810,
    "references": 657
   },
   "bath/outside": {
-   "shell": 92772,
-   "furniture": 1099,
-   "references": 90
+   "shell": 256775,
+   "furniture": 1108,
+   "references": 114
   },
   "bath/inside": {
-   "shell": 116460,
+   "shell": 116407,
    "furniture": 19546,
    "references": 745
   },
@@ -89,7 +89,7 @@
    "references": 42
   },
   "library/inside": {
-   "shell": 170990,
+   "shell": 170921,
    "furniture": 29465,
    "references": 386
   },
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56369,
+   "shell": 56353,
    "furniture": 4230,
    "references": 124
   }
