@@ -152,7 +152,7 @@ def _fault(m,ring,g,axis=2,sign=1,rough=.024):
     m.tris(WHITE,tri,tri[...,[u,v]]/4,tone)
 
 
-def _chips(m,g,at,extent,tone=.85,n=7):
+def _chips(m,g,at,extent,tone=.85,n=7,*,rolled=False):
     """Fractured chips tilted into their bed, some with a surviving broad face."""
     from scipy.spatial import ConvexHull
     a,b,h=extent
@@ -181,7 +181,7 @@ def _chips(m,g,at,extent,tone=.85,n=7):
     idx=(axis[:,None]+[1,2])%3
     uv=np.take_along_axis(faces+at,idx[:,None,:],axis=2)/4
     # Fractured edges keep their planes, with a short bevel on larger pieces.
-    if a>.16 and n>5 and sum(len(row[0]) for row in m.parts.get(WHITE,[]))<2200:
+    if rolled or a>.16 and n>5 and sum(len(row[0]) for row in m.parts.get(WHITE,[]))<2200:
         centre=faces.mean(axis=1,keepdims=True)
         # Roll the normals across each arris. A raised rim on *every*
         # triangle outlines even the diagonals of a single planar facet.

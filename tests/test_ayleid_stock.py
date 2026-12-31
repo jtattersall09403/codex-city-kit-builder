@@ -569,7 +569,7 @@ def test_wet_court_quarters(kit):
     import court_ay
     for i in range(4):
         m=court_ay.inlay(quarter=i)
-        assert m.count<5000 and m.bounds()[1][2]<.02
+        assert m.count<5000 and m.bounds()[1][2]<.002
         for xyz,*_ in m.merged().values():
             assert np.linalg.norm(xyz[...,:2],axis=-1).min()>.52
     assert court_ay.order().count<5500

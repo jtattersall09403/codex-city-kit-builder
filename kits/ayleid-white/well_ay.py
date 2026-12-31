@@ -233,7 +233,7 @@ def shiver(seed=0):
         r=g.uniform(.91,1.16)
         at=roots.direction(a)*[.49*r,.4*r,0]
         d=g.uniform(.079,.171) if i<9 else g.uniform(.014,.059)
-        _chips(m,g,at,(d,.68*d,d*g.uniform(.39,1.26)),g.uniform(.66,1.06),n=5)
+        _chips(m,g,at,(d,.68*d,d*g.uniform(.39,1.26)),g.uniform(.66,1.06),n=5,rolled=i<9)
     return m
 
 

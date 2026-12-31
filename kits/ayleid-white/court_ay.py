@@ -81,13 +81,28 @@ def _silver(m, center, profile, n=12, band=None):
     tone*= (.68+.73*face+.69*face**8)[None,:,None]
     if band is None:
         # Each hammer flat has its own reflection at the turn.
-        m.grid(QUARTZ,p+center,uv,tone,smooth=False)
+        # Alternate polished and blackened flutes on the long rods. A matte
+        # recess between flats breaks up the reflected limestone on both sides.
+        if np.ptp(z) > .6:
+            for i in range(n):
+                sl = slice(i,i+2)
+                if i%3 == 0:
+                    m.grid(DARK,p[:,sl]+center,uv[:,sl],(.16,.21,.26),smooth=False)
+                else:
+                    m.grid(QUARTZ,p[:,sl]+center,uv[:,sl],tone[:,sl],smooth=False)
+        else:
+            m.grid(QUARTZ,p+center,uv,tone,smooth=False)
         return
     # Abrasion brightens the two rolls but leaves the inset strap dark.
     for part in (slice(None,band+1),slice(band+1,None)):
-        m.grid(QUARTZ,p[part]+center,uv[part],tone[part])
+        for j in np.arange(len(r))[part][:-1]:
+            sl = slice(j,j+2)
+            if min(c[sl]) < .68:
+                m.grid(DARK,p[sl]+center,uv[sl],(.12,.18,.23))
+            else:
+                m.grid(QUARTZ,p[sl]+center,uv[sl],tone[sl])
     strap = np.stack(np.meshgrid(t*r[band],SILVER.v("bar",[.02,.98])),2)
-    m.grid(SILVER.mat,p[band:band+2]+center,strap,(.75,.85,1.))
+    m.grid(SILVER.mat,p[band:band+2]+center,strap,(.29,.36,.43))
 
 
 def _cuff(m, center, radius, n):
@@ -241,12 +256,45 @@ def throat(radius=.46, span=3.):
     return m
 
 
+def _bed_lotus(mesh):
+    """Cut each ribbon along the actual flag shoulders, leaving the sump whole."""
+    import shapely as sh
+    flags = [sh.box(-1.49,-1.49,1.49,1.49)]
+    for x in (-3,0,3):
+        for y in (-3,0,3):
+            if x == y == 0:
+                continue
+            for row in range(4):
+                v = y-1.5+row*.75
+                cuts = [-1.5,-1.155,-.39,.39,1.155,1.5]
+                if row%2:
+                    cuts = [-1.5,-1.155,-.75,0,.75,1.155,1.5]
+                flags.extend(sh.box(x+a+.01,v+.01,x+b-.01,v+.74)
+                             for a,b in zip(cuts,cuts[1:]))
+    tree = sh.STRtree(flags)
+    out = Mesh()
+    for mat,(xyz,uv,col,_) in mesh.merged().items():
+        planes = sh.polygons(xyz[...,:2])
+        source, tile = tree.query(planes, predicate="intersects")
+        clipped = sh.intersection(planes[source],tree.geometries[tile])
+        tris, index = sh.get_parts(sh.constrained_delaunay_triangles(clipped),return_index=True)
+        xy = sh.get_coordinates(sh.orient_polygons(tris)).reshape(-1,4,2)[:,:3]
+        which = source[index]
+        # Carry the chase marks and changes of colour across new cut points.
+        corners = xyz[which,:,:2]
+        weights = np.linalg.solve(np.swapaxes(corners[:,1:]-corners[:,:1],1,2),
+                                  np.swapaxes(xy-corners[:,:1],1,2)).transpose(0,2,1)
+        blend = np.concatenate([1-weights.sum(axis=2,keepdims=True),weights],axis=2)
+        out.tris(mat,blend@xyz[which],blend@uv[which],blend@col[which])
+    return out
+
+
 def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
     """Dark stone leaf outlines with narrow, burnished edging set into the flags."""
     m = Mesh()
     wet = quarter is not None
     g = bays.rng(f"court-joints-{quarter}")
-    t = np.linspace(0.,1.,49 if wet else 24)
+    t = np.linspace(0.,1.,37 if wet else 24)
     r = inner+(outer-inner)*t
     indices = np.arange(petals) if not wet else np.arange(2)+2*quarter
     for a in indices*math.tau/petals:
@@ -261,29 +309,27 @@ def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
             P = np.concatenate([xy+normal*(s*w)[...,None],np.broadcast_to(z,(len(s),len(t)))[...,None]],2)
             tone=.53
             if wet:
-                # Dark joints between lengths of leaded stone. The two arrises
-                # wear back at each joint and sink just below the surface.
-                wear=g.random(P.shape[:2])**7
-                # Wherever the line crosses the bed between flags, nick the
-                # leading edge of the silver as well as the stone.
-                flags=np.floor((xy+.001)/.75)
-                joints=np.flatnonzero(np.any(np.diff(flags,axis=0),axis=1))+1
-                wear[:,joints]=.86+.14*wear[:,joints]
-                P[:,:,2]*=.61
-                P[:,:,2]-=.006*wear
-                P[:,:,:2]-=normal*.008*(wear*s)[...,None]
-                tone=(.36-.31*wear)*(.9+.13*np.cos(14*r+a))
+                # The metal and dark stone lie in one plane just clear of the
+                # ground. Interrupt the edge only where the stone has spalled.
+                wear=g.random(P.shape[:2])**11
+                P[:,:,2]=.0014+.00035*sign-.0005*wear
+                P[:,:,:2]-=normal*.003*(wear*s)[...,None]
+                tone=(.36-.19*wear)*(.9+.13*np.cos(14*r+a))
             for j,k in ((0,1),(1,2),(2,4),(4,5),(5,6)):
                 Q = P[j:k+1]
                 if j in (1,4):
                     uv = np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
                     m.grid(SILVER.mat,Q,uv,1.-.8*wear[j:k+1] if wet else .62,back=True)
                 else:
-                    m.grid(RAIN if wet and j!=2 else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
+                    m.grid(RAIN if wet else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
     if wet and quarter:
-        return m
+        return _bed_lotus(m)
     m.lathe(WORN,(0,0,0),[(outer+.062,0),(outer+.05,.005),(outer-.03,.005),
                            (outer-.04,0)],n=128,col=[.43,.68,.64,.43])
+    if wet:
+        for pos,*_ in m.parts[WORN]:
+            pos[...,2] = .00065
+        return _bed_lotus(m)
     return m
 
 
