@@ -20,6 +20,9 @@ def outside():
     for i in range(24):
         k = i%3+1 if i in (1,4,5,8,11,14,15,17,19,22) else 0
         P.put(f"AyRimScale{k}", lambda k=k: B.coping(seed=k, weed=k>0), 0, 0, Y0, i*math.pi/12)
+        if i in (1,4,5,8,11,14,15,17,19,22):
+            v=i%5
+            P.put(f"AyRimCress{v}",lambda:B.rim_mat(v),0,0,Y0,i*math.pi/12)
     n = 48
     P.water.append(dict(outline=[(12.3*math.cos(a), 12.3*math.sin(a)) for a in [i*math.tau/n for i in range(n)]], at=[0, 0, Y0+.80], what="the basin, brim-full"))
     # Stairs are inset into the lip, including the last wet step.
@@ -35,12 +38,16 @@ def outside():
                (-3.4,-8.2,0.,1.95,.18),(-8.2,-3.4,0.,-1.72,1.24),(0.,1.2,3.55,.9,2.3),
                (2.6,-8.8,3.86,-.85,2.9),(-5.1,.42,4.64,1.2,.29)]
     for i,(x,y,h,lean,yaw) in enumerate(columns):
-        P.put(f"AyBathColumn{i}", lambda h=h, i=i, lean=lean: B.lily(7.45,.36,h,lean,3.,i),
+        P.put(f"AyBathColumn{i}", lambda h=h, i=i, lean=lean: B.lily((7.45,7.,6.73,8.04,7.,6.4,8.32,6.41,7.,7.,7.)[i],.36,h,lean,3.,i),
               x,y,-1.7,yaw)
     P.put("AyDrums3b", lambda: W.drums(3, .42, 6), 14.4, 6.6, .5, 1.1), P.put("AyDrums2", lambda: W.drums(2, .42, 8), -9.4, -15.2, .5, .4)
     P.put("AySluice", W.sluice, 0, 15.2, Y0-.4, math.pi)
     B.porch(P,18.6*q,-18.6*q,.55,math.pi/4)
     P.put("AyHoodFlight", lambda: B.flight(2.4,.95),13.45*q,-13.45*q,.55,math.pi/4)
+    for side in (-1,1):
+        for i,(x,y,a) in enumerate(((0.,-13.45,0.),(13.45*q,13.45*q,math.pi*.75),(13.45*q,-13.45*q,math.pi/4))):
+            w,h=(2.4,.95) if i==2 else (3.,1.)
+            P.put(f"AyBathCheek{int(i==2)}{int(side>0)}",lambda:B.stair_wall(side,w,h),x,y,1.5-h,a)
     P.doors.append(dict(slot="ayleid/bath",base="AyLeaf",at=[16.9*q,-16.9*q,.55],
                         turn=math.pi/4,to="BathHalls",says="down to the bath halls"))
 
@@ -106,6 +113,7 @@ def outside():
         P.put(key,lambda i=i: B.drowned_arch(seed=i),cx,6.,.35)
         for side in (-1,1):
             k = (i+(side>0))%3
+            P.put(f"AyFloodRoll{k}",lambda:B.arcade_face(k),cx,6+side*2.05,.35,0 if side>0 else math.pi)
             P.put(f"AyBankRoots{k}",lambda k=k: B.tangle(k),
                   cx,6+side*2.11,5.94,0 if side<0 else math.pi)
         # The actual vertices of the earthen tread set the root collars.
@@ -243,7 +251,10 @@ def inside():
     place("warm-press", "press", -3., 37.34, "the perfumer's shelf of shells, oil cups and wax", (sets.BEAKER, shell, wax))
     place("heat", "lamp", -4.43, 36.91, "a crystal over the slab")
     h.thing("ring-seat", "AyBathSeat", B.rest, 2.84, 36.93, -3., pi, role="seat", size=(1.6, .53, 1.08), why="sit below the hook while the oils dry", tried="held benches are timber")
-    h.put("AyRingHook", B.hook, 1., 37.49, -1.5, pi)
+    h.put("AyRingHook", lambda:B.hook(projection=B.EYE_PROJECTION), .977, 37.49, -1.5, pi)
+    h.goods({"hung":"n","in":"zone:warm hall ledge","along":.56667,"height":1.67},
+            ["Skyrim.esm:0877AB"],"The Bather’s Ring on its silver eye above the warm ledge. A single silver garnet ring to receive faster healing in the game plugin.",
+            "clothes","few",wide=.32)
     h.thing("night-light", "AyWelkyndCup", B.cup, .91, 36.34, -3., pi, role="light", size=(.54, .54, .88), why="a low crystal picks out the Bather's Ring", tried="held standing lamps are tall iron")
     h.light((.75, 36.02, -2.35), (.29, .73, 1.), 60, 4.25, "welkynd in a flower cup")
     for k, (x, y, s) in enumerate(((6.48, 35.5, 1.23), (5.66, 35.19, .92), (5., 35.63, .69))):
@@ -266,7 +277,7 @@ def inside():
     return reach_ay.fit(h)
 
 
-VIEWS = dict(outside={"over the basin": ((2.35, -18.4, 3.6), (-1.1, 0, 2.05), 18), "at the altar": ((-8.1, -9.85, 3.15), (-14.2, .6, 2.6), 26), "under the hood": ((6.8,-10.43,3.15),(12.7,-12.5,2.5),16), "the wood on arches": ((33, -7, 1.85), (36, 6, 5.), 19), "the silted gate": ((-7.5, 22.5, 2.2), (1.5, 14.5, 2.2), 26)},
+VIEWS = dict(outside={"over the basin": ((-10.3,-19.8,4.44),(1.64,-3.46,2.33),17), "at the altar": ((-8.1, -9.85, 3.15), (-14.2, .6, 2.6), 26), "under the hood": ((6.8,-10.43,3.15),(12.7,-12.5,2.5),16), "the wood on arches": ((33, -7, 1.85), (36, 6, 5.), 19), "the silted gate": ((-7.5, 22.5, 2.2), (1.5, 14.5, 2.2), 26)},
              inside={"from the gallery": ((-3.25, 9.28, -1.35), (2.4, 10.97, -2.39), 15),
                      "across the warm hall": ((.12, 28.28, -2.98), (3.94, 33.51, -1.68), 17, -1.55),
                      "on the warm ledge": ((-1.22, 34.97, -1.42), (2.74, 36.98, -1.99), 19, -1.25),
@@ -274,3 +285,20 @@ VIEWS = dict(outside={"over the basin": ((2.35, -18.4, 3.6), (-1.1, 0, 2.05), 18
                      "the sluice": ((30.64, 29.92, -2.74), (34., 35.5, -1.83), 17)})
 HOUR = "dusk"
 EXPOSURE = dict(outside=.4, inside=1.35)
+
+CLOSE = dict(outside={
+    "the-high-bank": ((-10.3,-19.8,4.44),(1.64,-3.46,2.33),17),
+    "the-wet-ribs": ((28.43,-2.79,2.68),(31.42,4.,4.17),25),
+    "through-the-reeds": ((-8.12,-16.96,3.62),(1.3,-2.9,2.49),15),
+    "the-well-house": ((6.26,-6.51,4.87),(12.21,-12.33,3.82),27),
+    "carved-waterline": ((3.93,-14.41,2.01),(3.51,-12.91,1.27),37),
+    "over-the-scales": ((4.52,-15.12,1.87),(4.1,-12.74,1.32),35),
+    "a-drowned-knee": ((-6.76,-10.,2.04),(-2.67,-8.22,1.79),37),
+    "the-leaning-bud": ((-6.,-10.9,4.79),(-1.67,-7.92,6.34),41),
+    "the-split-column": ((4.5,-11.3,3.71),(2.99,-8.95,2.01),34),
+    "from-the-bank": ((-5.55,-21.87,4.66),(1.75,-2.66,2.35),17),
+    "a-shell-over-stone": ((6.2,-9.,3.87),(13.1,-12.8,3.07),23),
+    "beside-the-stairs": ((2.55,-17.22,1.77),(.52,-13.75,1.24),25),
+    "the-rim-path": ((-5.26,-11.38,2.85),(4.82,-12.36,1.52),23),
+    "the-magic-stone": ((-12.71,.51,3.),(-15.8,.05,2.75),30),
+})

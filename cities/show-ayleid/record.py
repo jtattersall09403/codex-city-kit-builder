@@ -85,7 +85,10 @@ def word(t):
     # Some benches are reserved exclusively for sitting. Other benches have
     # different lengths of clear bearing. Their table entries must not collide.
     top = " ".join(f"{v:g}" for v in t["top"]) if t["top"] else ""
-    return f"ayleid {t['key']} {top}".rstrip()
+    # An attached lock or tool changes the measured footprint of the
+    # assembly. A plain chest must keep its own entry in the shared table.
+    assembly="+".join([t["key"],*t.get("fittings",())])
+    return f"ayleid {assembly} {top}".rstrip()
 
 
 def register(P, name):
@@ -96,6 +99,10 @@ def register(P, name):
     # Pickups are checked against the bearing separately in route.py.
     items={r["model"] for r in json.loads((ground.KIT/"items.json").read_text())}
     shell.refs = [r for r in P.refs if "ARG"+r[0] not in items]
+    # The ring and its hook occupy the same hanging position. Resolve
+    # the goods against the supporting wall, then test the hook at its eye.
+    if name=="BathHalls":
+        shell.refs=[r for r in shell.refs if r[0]!="AyRingHook"]
     for t in P.things:
         for key in (t["key"], *t.get("fittings", ())):
             # Require the exact shared datum. Only the check's shell is
@@ -230,6 +237,20 @@ def main(want, plans=False):
             folder = ground.HERE.parents[1]/"work"/"scratch"/"ayleid-plans"
             folder.mkdir(parents=True, exist_ok=True)
             faults += check.main([str(d)]+(["--plan",str(folder/(name+".png"))] if plans else []))
+            if name == "BathHalls":
+                import bathhall_ay as B
+                # Explorer hangs a single object 20 mm forward of the pose.
+                things = json.loads((d/"furnish.json").read_text())["things"]
+                ring, = [t for t in things if "Skyrim.esm:0877AB" in t.get("items", [])]
+                hook, = [r for r in P.refs if r[0] == "AyRingHook"]
+                _, x, y, z, a = hook
+                eye = (x-B.EYE_PROJECTION*math.sin(a), y+B.EYE_PROJECTION*math.cos(a),
+                       z-B.EYE_DROP-B.EYE_RADIUS)
+                u, v, h, b = ring["pose"]
+                top = (u-.02*math.sin(b), v+.02*math.cos(b), h+.02)
+                if math.dist(top, eye) > .006 or ring["wide"] != .32:
+                    print("Bather's Ring misses the eye", top, eye)
+                    faults += 1
     return int(bool(faults))
 
 

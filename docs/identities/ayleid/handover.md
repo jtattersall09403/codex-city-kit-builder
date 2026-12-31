@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**12:49 UTC.** Aransel passed. The verified six-scene source `c4e670322` and export `e8e3867b7` have all 880 hashes. The scores in this checkout include the subsequent reading. Run the quick renderer with `DRESSED=1` after building to include measured props. The progress page shows its bench alongside the explorer's.
+**13:01 UTC.** Aransel passed. Source `67b3b784f` and export `8462ae07c` verified all 880 files. The new spring and ring are in progress. Run the quick renderer with `DRESSED=1` after building to include measured props.
 
 The last published joint build produced 764 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,836 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,838 built triangles and 5,042 for furnishings. All 719 exterior and 2,794 interior placements match the model set. All seven door pairs, 9,986 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -25,7 +25,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
-| BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
+| BathHalls | — | — | Unread. Measured ring on the warm ledge. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |

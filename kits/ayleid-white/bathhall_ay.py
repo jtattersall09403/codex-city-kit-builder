@@ -121,12 +121,24 @@ def cup(live=True):
     return m
 
 
-def hook(eye=True, seed=1):
-    """Wall fitting includes the bronze loop. Fixed eye at 340 mm projection, 6 mm section for the 40 × 40 × 10 mm ring (Skyrim.esm 0877AB). Intake adds the reward."""
+EYE_PROJECTION = .097
+EYE_DROP = .117
+EYE_RADIUS = .045
+
+
+def hook(eye=True, seed=1, projection=.34):
+    """Wall fitting includes the bronze loop. Adjustable projection, 6 mm section for the 40 × 40 × 10 mm ring (Skyrim.esm 0877AB). The loose ring is recorded separately."""
     m = Mesh()
     craft.bent(m, [(0, -.03, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     craft.bent(m, [(.084*math.cos(a), .02, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
-    if eye:
-        craft.bent(m, [(.045*math.cos(a), .34, -.117+.045*math.sin(a)) for a in np.linspace(0, math.tau, 23)], .006, .006, SILVER, "bar", up=(0, 1, 0), arris=.002)
     m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
+    for rows in m.parts.values():
+        for p,_,_,normals in rows:
+            p[...,1]*=projection/.34
+            normals[...,1]*=.34/projection
+            normals/=np.maximum(1e-9,np.linalg.norm(normals,axis=-1,keepdims=True))
+    if eye:
+        # Keep the wire round and turn it through the hanging ring.
+        craft.bent(m, [(0., projection+EYE_RADIUS*math.cos(a), -EYE_DROP+EYE_RADIUS*math.sin(a))
+                       for a in np.linspace(0, math.tau, 25)], .006, .006, SILVER, "bar", up=(1, 0, 0), arris=.002)
     return m

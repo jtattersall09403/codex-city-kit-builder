@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -663,3 +663,26 @@ def test_undercut_clear_of_shaft(kit):
         crown=well_ay.crown(i)
         assert crown.count<4932
         assert crown.bounds()[0][2]<0<crown.bounds()[1][2]
+
+
+def test_basin_scales_hood_and_swept_columns(kit):
+    import bath_ay as b
+    for i in range(4):
+        m=b.coping(seed=i,weed=i>0)
+        assert m.count<4932 and len(m.boxes)==1
+        assert m.bounds()[0][2]<-2.5
+        assert b.rim_mat(i).count<4932
+    for h,r,break_at,lean in [(7.45,.36,0,1.6),(6.3,.31,4.9,-1.4)]:
+        m=b.lily(h,r,break_at,lean)
+        assert m.count<4932 and len(m.hulls)==1
+        assert abs(m.bounds()[1][2]-(break_at or h)) < 1.35
+        assert m.bounds()[0][2]<=0
+    for m in [b.porch_roof(),b.hood_return(1),b.stair_wall(-1),b.arcade_face()]:
+        assert 0<m.count<4932
+        for xyz,*_ in m.merged().values():
+            assert np.isfinite(xyz).all()
+    assert b.porch_roof().bounds()[1][2]>1.5
+    for w,rise in [(2.4,.95),(3.,1.)]:
+        m=b.flight(w,rise)
+        assert np.isclose(m.bounds()[1][2],rise,atol=.004)
+        assert len(m.boxes)==6
