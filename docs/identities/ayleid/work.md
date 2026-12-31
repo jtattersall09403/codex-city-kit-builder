@@ -375,3 +375,7 @@ Verified 925 files from export 406b81736 matched source 4ffdc7535 and sent both 
 ### 13:57 UTC · recheck from the wet stair
 
 The stair now shows the ribs on both faces. Selected a camera that keeps the altar, arcade and stair together. Fourth reading outdoors 92 and 93.83. Second indoors 82 and 82.18. Inspected all twelve comparison sheets. The next work is the rim and branching buds outside, the silver vessels, flooded landing and receding mouth inside. The walk-up reader still saw the grey slab streaks and light under the arch. A trial joining adjacent wedge corners and turning each flag onto its own grain resolves both in the latest crops. Keep these findings with the earlier version until reviewed again.
+
+### 14:03 UTC · second bath delivery
+
+Exported 813 models, 68 distant versions and 54 maps for all six scenes. Checked 18,283 walk points, all 3,620 placements and all seven door pairs. Refreshed the progress page using the furnished views that match this revision. The next pass on the undersides and flagstones is separate so the lead can keep taking complete builds.

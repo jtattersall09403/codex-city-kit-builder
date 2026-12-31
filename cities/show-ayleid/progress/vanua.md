@@ -2,11 +2,23 @@
 
 These are work-in-progress renders of the kit for [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26). The indoor renderer includes Explorer’s measured stand-ins for loose items. All three oil jars, the crystal cup, the seat and the bronze fitting are original kit models.
 
+## The approach
+
+The western altar stands left of the flooded ring. The ward stakes mark the stair. At the far right, the small vaulted porch covers the door down to the baths.
+
+![Stair and altar on the rim](vanua-stair.jpg)
+
 ## From the pool
 
 Swim towards the daylight. The submerged flight reaches the ledge to the left of the crystal cup.
 
 ![The bronze wheel reflected in the warm bath](vanua-the-ledge-at-water.jpg)
+
+## The warm seat
+
+The stone arms turn back around a pierced opening. The raised leaves behind the backrest belong to the wall.
+
+![The seat beside the ring](vanua-seat.jpg)
 
 ## The oil store
 

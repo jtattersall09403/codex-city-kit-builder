@@ -17,12 +17,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArcadeLining0.nif",
   "obnd": [
-   -180,
-   -142,
+   -178,
+   -149,
    -85,
-   180,
-   142,
-   321
+   178,
+   149,
+   318
   ]
  },
  "ARGAyArcadeLining1": {
@@ -30,12 +30,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArcadeLining1.nif",
   "obnd": [
-   -180,
-   -142,
+   -178,
+   -149,
    -85,
-   181,
-   142,
-   321
+   178,
+   149,
+   318
   ]
  },
  "ARGAyArcadeLining2": {
@@ -43,12 +43,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyArcadeLining2.nif",
   "obnd": [
-   -181,
-   -142,
+   -178,
+   -149,
    -85,
-   180,
-   142,
-   321
+   178,
+   149,
+   318
   ]
  },
  "ARGAyBankChips0": {
@@ -136,7 +136,7 @@
   "obnd": [
    -230,
    -103,
-   -398,
+   -394,
    -34,
    135,
    295
@@ -149,7 +149,7 @@
   "obnd": [
    54,
    -86,
-   -414,
+   -411,
    291,
    118,
    346
@@ -162,7 +162,7 @@
   "obnd": [
    -187,
    -73,
-   -415,
+   -411,
    18,
    128,
    411
@@ -213,11 +213,11 @@
   "model": "Argonia\\Ayleid\\ARGAyBathCheek00.nif",
   "obnd": [
    -138,
-   -141,
-   -28,
+   -142,
+   -20,
    -93,
    9,
-   119
+   147
   ]
  },
  "ARGAyBathCheek01": {
@@ -226,11 +226,11 @@
   "model": "Argonia\\Ayleid\\ARGAyBathCheek01.nif",
   "obnd": [
    97,
-   -142,
-   -28,
+   -143,
+   -20,
    149,
    9,
-   123
+   151
   ]
  },
  "ARGAyBathCheek10": {
@@ -239,11 +239,11 @@
   "model": "Argonia\\Ayleid\\ARGAyBathCheek10.nif",
   "obnd": [
    -117,
-   -141,
-   -28,
+   -142,
+   -20,
    -72,
    9,
-   116
+   144
   ]
  },
  "ARGAyBathCheek11": {
@@ -252,11 +252,11 @@
   "model": "Argonia\\Ayleid\\ARGAyBathCheek11.nif",
   "obnd": [
    76,
-   -142,
-   -28,
+   -143,
+   -20,
    128,
    9,
-   119
+   147
   ]
  },
  "ARGAyBathCollar0": {
@@ -3306,12 +3306,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRimScale1.nif",
   "obnd": [
-   824,
+   826,
    -136,
    -183,
-   973,
+   971,
    136,
-   94
+   93
   ]
  },
  "ARGAyRimScale2": {
@@ -3319,12 +3319,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRimScale2.nif",
   "obnd": [
-   826,
+   823,
    -136,
    -183,
    974,
    136,
-   95
+   96
   ]
  },
  "ARGAyRimScale3": {
@@ -3335,9 +3335,9 @@
    823,
    -136,
    -183,
-   978,
+   974,
    136,
-   99
+   100
   ]
  },
  "ARGAyRingingStones": {
@@ -4120,6 +4120,45 @@
    208
   ]
  },
+ "ARGAySpandrel0": {
+  "edid": "ARGAySpandrel0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpandrel0.nif",
+  "obnd": [
+   -218,
+   -59,
+   209,
+   272,
+   76,
+   470
+  ]
+ },
+ "ARGAySpandrel1": {
+  "edid": "ARGAySpandrel1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpandrel1.nif",
+  "obnd": [
+   -220,
+   -64,
+   209,
+   252,
+   60,
+   461
+  ]
+ },
+ "ARGAySpandrel2": {
+  "edid": "ARGAySpandrel2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpandrel2.nif",
+  "obnd": [
+   -217,
+   -63,
+   209,
+   258,
+   62,
+   459
+  ]
+ },
  "ARGAySpiralStepWide": {
   "edid": "ARGAySpiralStepWide",
   "sig": "STAT",
@@ -4170,6 +4209,19 @@
    101,
    19,
    308
+  ]
+ },
+ "ARGAySpringMoss": {
+  "edid": "ARGAySpringMoss",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpringMoss.nif",
+  "obnd": [
+   -218,
+   -39,
+   -25,
+   242,
+   146,
+   98
   ]
  },
  "ARGAyStage": {
@@ -4274,6 +4326,58 @@
    30,
    30,
    315
+  ]
+ },
+ "ARGAyStairScreen00": {
+  "edid": "ARGAyStairScreen00",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairScreen00.nif",
+  "obnd": [
+   -137,
+   -137,
+   2,
+   -89,
+   11,
+   130
+  ]
+ },
+ "ARGAyStairScreen01": {
+  "edid": "ARGAyStairScreen01",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairScreen01.nif",
+  "obnd": [
+   99,
+   -137,
+   2,
+   147,
+   13,
+   132
+  ]
+ },
+ "ARGAyStairScreen10": {
+  "edid": "ARGAyStairScreen10",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairScreen10.nif",
+  "obnd": [
+   -116,
+   -137,
+   2,
+   -68,
+   11,
+   127
+  ]
+ },
+ "ARGAyStairScreen11": {
+  "edid": "ARGAyStairScreen11",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairScreen11.nif",
+  "obnd": [
+   78,
+   -137,
+   2,
+   126,
+   13,
+   130
   ]
  },
  "ARGAySteps1": {

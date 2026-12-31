@@ -550,11 +550,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathSeat.nif",
   "obnd": [
-   -59,
-   -23,
+   -57,
+   -21,
    0,
-   59,
-   17,
+   57,
+   19,
    81
   ]
  },
@@ -881,6 +881,19 @@
    44,
    26,
    50
+  ]
+ },
+ "ARGAyCofferRose": {
+  "edid": "ARGAyCofferRose",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCofferRose.nif",
+  "obnd": [
+   -88,
+   -88,
+   -4,
+   88,
+   88,
+   30
   ]
  },
  "ARGAyColumnHall0": {
@@ -5191,11 +5204,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyWelkyndCup.nif",
   "obnd": [
-   -19,
-   -19,
+   -22,
+   -22,
    0,
-   20,
-   19,
+   22,
+   22,
    62
   ]
  },
@@ -5210,6 +5223,19 @@
    276,
    275,
    118
+  ]
+ },
+ "ARGAyWellTrails": {
+  "edid": "ARGAyWellTrails",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWellTrails.nif",
+  "obnd": [
+   -93,
+   -83,
+   -200,
+   102,
+   86,
+   31
   ]
  },
  "ARGAyWestInlay": {
