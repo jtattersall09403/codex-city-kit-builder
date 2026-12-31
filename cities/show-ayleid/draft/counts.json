@@ -1,8 +1,8 @@
 {
- "bases": 992,
+ "bases": 997,
  "far_models": 91,
  "sheets": 30,
- "dds_bytes": 162538536,
+ "dds_bytes": 168829992,
  "solids": 3212,
  "anchor": [
   0,
@@ -12,7 +12,7 @@
  "placements": 887,
  "doors": 7,
  "rooms": 6,
- "room_placements": 3011,
+ "room_placements": 3016,
  "lights": 11,
  "plants": 2912,
  "land": {
@@ -21,11 +21,11 @@
   "source": "show ground"
  },
  "view": {
-  "triangles": 408237,
+  "triangles": 408239,
   "draws": 46,
   "loose": 662,
   "sheets": 14,
-  "built": 394950,
+  "built": 394952,
   "ware": 13287,
   "plant": 0,
   "lights": 3,
@@ -38,11 +38,11 @@
   "way": 60
  },
  "square": {
-  "triangles": 418870,
+  "triangles": 418872,
   "draws": 31,
   "loose": 476,
   "sheets": 14,
-  "built": 413828,
+  "built": 413830,
   "ware": 5042,
   "plant": 0,
   "lights": 2,
@@ -54,44 +54,44 @@
  },
  "sections": {
   "theatre/outside": {
-   "shell": 403557,
+   "shell": 403559,
    "furniture": 13287,
    "references": 263
   },
   "theatre/inside": {
-   "shell": 456563,
-   "furniture": 66776,
+   "shell": 456566,
+   "furniture": 66774,
    "references": 717
   },
   "sculptor/outside": {
-   "shell": 413828,
+   "shell": 413830,
    "furniture": 5042,
    "references": 207
   },
   "sculptor/inside": {
-   "shell": 646575,
-   "furniture": 222837,
+   "shell": 646586,
+   "furniture": 222828,
    "references": 657
   },
   "bath/outside": {
-   "shell": 394838,
+   "shell": 394837,
    "furniture": 4188,
    "references": 148
   },
   "bath/inside": {
    "shell": 961987,
-   "furniture": 38923,
+   "furniture": 38922,
    "references": 911
   },
   "library/outside": {
-   "shell": 355079,
-   "furniture": 6109,
+   "shell": 368190,
+   "furniture": 6110,
    "references": 152
   },
   "library/inside": {
-   "shell": 380088,
-   "furniture": 44768,
-   "references": 437
+   "shell": 400535,
+   "furniture": 44767,
+   "references": 442
   },
   "gemin/outside": {
    "shell": 54889,
@@ -109,7 +109,7 @@
    "references": 72
   },
   "arches/inside": {
-   "shell": 56327,
+   "shell": 56329,
    "furniture": 4230,
    "references": 124
   }

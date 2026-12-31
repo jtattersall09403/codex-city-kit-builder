@@ -594,4 +594,8 @@ The new broken stone faces follow the old planes so veins and wet stains run thr
 
 ### 20:25 UTC · reading the approach and the stacks
 
-Recorded the independent 86 and 85.40 outside and 88 and 87.83 inside. Updated the progress pictures. The archive reader saw no placement faults and gave the clay and steps 95 apiece. All 36 pieces in the stacks and six on the reading floor passed the standing and hanging checks. Testing narrow shelves of eroding earth, exposed roots and tighter winding on the scrolls in a separate working copy so the running export has stable inputs.
+Recorded the independent 86 and 85.38 outside and 88 and 87.83 inside. Updated the progress pictures. The archive reader saw no placement faults and gave the clay and steps 95 apiece. All 36 pieces in the stacks and six on the reading floor passed the standing and hanging checks. Testing narrow shelves of eroding earth, exposed roots and tighter winding on the scrolls in a separate working copy so the running export has stable inputs.
+
+### 20:34 UTC · build after the ninth and eighth readings
+
+The six outdoor scenes and six rooms passed cost, emitters, plants and all 18,272 walking samples. All seven door pairs and model references matched, including the five additional batches at the bookcases. Checks of furnishings, loose groups, materials, water and shared changes passed. The handover test still names six visual rows. Corrected the exterior mean to two places using the eight counted values (85.375).

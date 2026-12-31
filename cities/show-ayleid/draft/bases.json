@@ -1070,12 +1070,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsEast0.nif",
   "obnd": [
-   495,
+   515,
    -20,
    -39,
-   636,
-   155,
-   753
+   638,
+   139,
+   734
   ]
  },
  "ARGAyCleftRootsEast1": {
@@ -1083,12 +1083,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsEast1.nif",
   "obnd": [
-   375,
+   384,
    41,
    -17,
-   627,
-   218,
-   885
+   622,
+   220,
+   876
   ]
  },
  "ARGAyCleftRootsEast2": {
@@ -1096,12 +1096,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsEast2.nif",
   "obnd": [
-   285,
-   120,
+   284,
+   119,
    -14,
    596,
-   361,
-   938
+   326,
+   939
   ]
  },
  "ARGAyCleftRootsWest0": {
@@ -1109,12 +1109,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsWest0.nif",
   "obnd": [
-   -636,
-   -19,
-   -37,
-   -552,
-   135,
-   596
+   -637,
+   -15,
+   -46,
+   -572,
+   117,
+   578
   ]
  },
  "ARGAyCleftRootsWest1": {
@@ -1122,12 +1122,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsWest1.nif",
   "obnd": [
-   -630,
-   55,
-   -23,
-   -514,
-   250,
-   675
+   -632,
+   61,
+   -33,
+   -523,
+   233,
+   667
   ]
  },
  "ARGAyCleftRootsWest2": {
@@ -1135,11 +1135,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCleftRootsWest2.nif",
   "obnd": [
-   -603,
-   126,
+   -606,
+   111,
    -14,
-   -404,
-   326,
+   -403,
+   339,
    821
   ]
  },
@@ -5504,11 +5504,11 @@
   "model": "Argonia\\Ayleid\\ARGAyTornArch0.nif",
   "obnd": [
    20,
-   -181,
+   -179,
    557,
-   591,
+   588,
    37,
-   1014
+   1015
   ]
  },
  "ARGAyTornArch4": {
@@ -5519,9 +5519,9 @@
    21,
    -35,
    556,
-   591,
-   184,
-   1004
+   587,
+   183,
+   1003
   ]
  },
  "ARGAyTornLip0": {

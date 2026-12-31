@@ -8,13 +8,13 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **20:15 UTC verification.** Source `07a16812a71d2cb814062049725defd31591ff1c` and export `57221bbe7d8e091d982d9199dddcafdc47ae7f51` matched all 1,145 hashes on download. This 265 MB build adds the trodden path, revised fallen rib contacts, scrolls, new supports and binding tools. It repacked all 24 files for six scenes, six rooms and 60 cameras. The library door passed both directions. Use this source even if the latest lane commit is newer. From an older checkout paint the new sheets with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa AyCodex AyTrack`.
 
-The latest joint build produced 992 models, 91 distant versions and 62 texture maps from 30 sheets. The worst view used 408,237 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,828 built triangles and 5,042 for furnishings. All 887 exterior and 3,011 interior placements match the model set. All seven door pairs, 10,080 outdoor and 8,213 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 997 models, 91 distant versions and 62 texture maps from 30 sheets. The worst view used 408,239 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,830 built triangles and 5,042 for furnishings. All 887 exterior and 3,016 interior placements match the model set. All seven door pairs, 10,059 outdoor and 8,213 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The 79 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
+The 83 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
 The clean build and full test suite passed on the previous review version. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
-**20:16 UTC checkpoint.** The next trial adds broken mineral bands, layered roots, better texture scale on steep soil, a sharper page and foil sheet and a lighter rolled lip. All 83 stock tests, both local routes and all 24 loose groups passed. The two latest readings below cover this checkpoint. Export verification is underway.
+**20:16 UTC checkpoint.** The next trial adds broken mineral bands, layered roots, better texture scale on steep soil, a sharper page and foil sheet and a lighter rolled lip. All 83 stock tests, both local routes and all 24 loose groups passed. The two latest readings below cover this checkpoint. Joint checks passed at 20:34 UTC. The preceding verified download remains available until the new pin is published.
 
 ## Independent readings
 
@@ -28,7 +28,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 86 | 85.40 | Ninth reading. C3 at 78 for stains and flat mud, A2 at 80 for the angular break. Gallery 94. |
+| [library](studies/close/library.json) | 86 | 85.38 | Ninth reading. C3 at 78 for stains and flat mud, A2 at 80 for the angular break. Gallery 94. |
 | [BookTunnels](studies/close/BookTunnels.json) | 88 | 87.83 | Eighth reading. Improve the growth at the broken shelf (79), paper damage (81) and gilding (83). Treads and tablets 95. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
