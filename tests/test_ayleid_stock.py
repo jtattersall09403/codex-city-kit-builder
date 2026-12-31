@@ -703,3 +703,26 @@ def test_bath_relief_and_hanging_eye(kit):
     # The bottom edge of the eye must enter the top of the measured ring.
     rim=np.array([0.,inner.EYE_PROJECTION,-.16])
     assert np.min(np.linalg.norm(v-rim,axis=1))<.006
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_bath_arcade_has_no_open_joints(kit, seed):
+    """Each interior edge of the exposed blocks meets its neighbour across material seams."""
+    from collections import Counter
+    import bath_ay as bath
+    lining = bath.intrados(seed)
+    edges = Counter()
+    for parts in lining.parts.values():
+        for triangles, *_ in parts:
+            # The continuous backing sheet extends beyond both ends of the facing.
+            if np.max(np.abs(triangles[..., 1])) > 2.11:
+                continue
+            for a, b, c in np.round(triangles, 6):
+                for u, v in ((a, b), (b, c), (c, a)):
+                    edges[tuple(sorted((tuple(u), tuple(v))))] += 1
+    assert edges
+    for (a, b), count in edges.items():
+        if count == 1:
+            assert (abs(a[1]) == 2.104 and a[1] == b[1]) or max(a[2], b[2]) < -1.
+        else:
+            assert count == 2

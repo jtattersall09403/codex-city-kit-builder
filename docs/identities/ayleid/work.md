@@ -383,3 +383,9 @@ Exported 813 models, 68 distant versions and 54 maps for all six scenes. Checked
 ### 14:13 UTC · beneath the arcade and past the flooded stair
 
 Rechecked 935 files from export 685e59db6 against source 7bb0a10ea. Kept the bank view that passed. The arcade crop showed light behind the arch lining, so seated the wedges against a continuous bed. Broke up the pale paving grain, varied bud heights and cut deeper veins along the coping. Added facets to the silver jars and water staining in the cold room and sluice. Kept the warm wall clear because a new panel displaced the ring from its hook. Report a missing pose by name if that happens again. All 28 furnishings in this plan passed. Extended the landing and moved the dive beyond its edge. Both checks clear the 70.2 m swim and 56.8 m walk.
+
+### 14:23 UTC · fifth basin reading
+
+The new arcade passed the walk-up reading. The reader saw light hairlines. Checked all three meshes down to a micrometre. Every interior edge of the exposed wedges meets one neighbour, including changes of stone. The backing lies inside them. Added a test for each variant. Retain the lighter highlights along the bevels.
+
+Inspected the six sheets. The paving is much closer. The whole remains 92 and the mean rose to 94.25. The cut at the crown scored 86. Try carrying the shaft flutes past the neck in pairs and looping them back beneath the blades. The other weak areas are the sparse growth beneath the arch, the isolated root bundles and the stair relief. In a separate trial the warm hall accepts a high arched panel above the ring and all 25 furnishing checks pass. The latest measured dressing records include 22 item references across eight groups in BathHalls. The ring itself has a solved position. Faster healing is a requested plugin effect and remains outside the kit.

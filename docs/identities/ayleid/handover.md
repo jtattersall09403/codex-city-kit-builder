@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
-| bath | 92 | 93.83 | Fourth reading. Paving and the buds need finer relief. |
+| [bath](studies/close/bath.json) | 92 | 94.25 | Fifth reading. Branch the necks into the blades and run roots along the arcade. |
 | BathHalls | 82 | 82.18 | Second reading. Rework the oil vessels, landing, passage and wall wear. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
