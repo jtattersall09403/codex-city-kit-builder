@@ -8,11 +8,12 @@ import numpy as np
 import bays
 import works_ay as W
 from deposits_ay import SPRING
+from lite import cliff
 from lite.mesh import Mesh
 from stock import CODEX, BRONZE, PAVE, TRIM, WHITE, slab, sweep
 
 
-def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=False):
+def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=False, *, close=False):
     """One damaged binding, foot centred on at. Tilt towards +X before yaw.
     A quarter turn lays it flat, projecting from at out to +height in X.
     One row of AyCodex supplies the boards, joints and fore-edge.
@@ -24,14 +25,20 @@ def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=F
     # Rotate the bound edge to the back on reversed books. Both orientations
     # share the same bearing at any angle between upright and flat.
     T = np.array([[u*c, v*c, -s], [-v, u, 0], [u*s, v*s, c]])
-    a = np.array([[-w,-d,0], [w,-d,0], [w,d,0], [0,d+.012,0], [-w,d,0]])
-    p = np.vstack((a, a+[0,0,h]))*[sign,sign,1] @ T + at
-    p[:,2] += abs(w*s)
     row=g.integers(4)
     cover=2+g.integers(2)
     hue=np.array(((1.,.84,.62),(.49,.8,.93),(1.,.5,.34),(.55,.84,.56),
                   (.74,.59,.62),(1.,.92,.81))[g.integers(6)])*g.uniform(.87,1.19)
     paper=np.array((1.,.92,.74))*g.uniform(.82,1.23)
+    if close:
+        # Spend the extra edges only where the reader can reach the boards.
+        axes=T*np.array([sign,sign,1])[:,None]
+        _binding(m,g,np.array(at)+[0,0,abs(w*s)],
+                 axes,w,d,h,row,cover,hue,paper)
+        return m
+    a = np.array([[-w,-d,0], [w,-d,0], [w,d,0], [0,d+.012,0], [-w,d,0]])
+    p = np.vstack((a, a+[0,0,h]))*[sign,sign,1] @ T + at
+    p[:,2] += abs(w*s)
     faces,maps,tones=[],[],[]
     def panel(ids,col,tint,left=.022,right=.978):
         faces.append(p[list(ids)])
@@ -62,62 +69,174 @@ def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=F
     return m
 
 
+def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper):
+    """Clipped leather boards round sewn signatures. All coordinates before tilt."""
+    faces,maps,tones=[],[],[]
+    def panel(points,col,tint,uv):
+        faces.append(points)
+        maps.append((np.asarray(uv)+[col,row])/4)
+        tones.append(tint)
+
+    inset=w-g.uniform(.004,.007)
+    rim=[(.02,.025),(.98,.025),(.98,.06),(.02,.06)]
+    for hand in (-1,1):
+        # Each corner is worn back separately. A narrow inner lip casts
+        # shadow over the glued ends. The spine closes the rear edge.
+        a,b=g.uniform(.003,.019,2)
+        outline=np.array([[-d+a,0],[d,0],[d,h],[-d+b,h],[-d,h-b],[-d,a]])
+        if hand<0:
+            outline=outline[::-1]
+        outer=np.column_stack((np.full(6,w*hand),outline))
+        inner=outer.copy()
+        inner[:,0]=inset*hand
+        uv=.022+.956*(outline+[d,0])/[2*d,h]
+        for ids in ([0,1,2,3],[0,3,4,5]):
+            panel(outer[ids],cover,hue,uv[ids])
+            panel(inner[ids][::-1],cover,hue*.53,uv[ids][::-1])
+        for j in range(6):
+            if outline[j,0]==outline[j-1,0]==d:
+                continue
+            panel([inner[j-1],inner[j],outer[j],outer[j-1]],cover,hue*g.uniform(.64,1.34),rim)
+
+    # Folded sections extend unevenly past one another at the cut edge.
+    steps=5 if w>.04 else 4
+    prev=None
+    for i,x in enumerate(np.linspace(-inset,inset,steps+1)):
+        cut=-d+g.uniform(.003,.012)
+        tail,head=g.uniform(.003,.009,2)
+        edge=[[x,d,tail],[x,cut,tail],[x,cut+.002,h-head],[x,d,h-head]]
+        u=.115+.77*i/steps
+        if i in (0,steps):
+            # A broken board can expose the page corner beneath it.
+            panel(edge if i==0 else edge[::-1],1,paper*.76,rim)
+        if prev:
+            for j in range(3):
+                panel([prev[j],edge[j],edge[j+1],prev[j+1]],1,
+                      paper*g.uniform(.76,1.14),[(last,.034),(u,.034),(u,.96),(last,.96)])
+        prev,last=edge,u
+
+    # The endcaps enclose a convex back. Two raised sewing supports follow
+    # its arc, wearing through on the crown before the shoulders.
+    arc=np.array([[w,d,0],[w*.65,d+.011,0],[0,d+.015,0],[-w*.65,d+.011,0],[-w,d,0]])
+    panel([arc[4],arc[0],arc[0]+[0,0,h],arc[4]+[0,0,h]],0,hue*.54,rim)
+    for z,order in ((0,[4,3,2,1,0]),(h,[0,1,2,3,4])):
+        cap=arc[order]+[0,0,z]
+        panel(cap[:4],0,hue,rim)
+        panel(cap[[0,3,4,4]],0,hue,rim)
+    for j in range(4):
+        a,b=arc[j:j+2]
+        lo=.022+.239*j
+        hi=lo+.239
+        panel([a,b,b+[0,0,h],a+[0,0,h]],0,hue,[(lo,.022),(hi,.022),(hi,.978),(lo,.978)])
+    for z in g.choice([.13,.32,.69,.86],size=2 if w>.035 else 1,replace=False):
+        ridge=arc.copy()
+        ridge[:,1]+=[0,.003,.004,.003,0]
+        ridge[:,2]=z*h
+        for j in range(4):
+            a,b=arc[j:j+2]+[0,0,z*h]
+            c,e=ridge[j:j+2]
+            panel([a-[0,0,.005],b-[0,0,.005],e,c],0,hue*.71,rim)
+            panel([c,e,b+[0,0,.005],a+[0,0,.005]],1,(1.25,.89,.39),
+                  [(.38,.4),(.62,.4),(.62,.43),(.38,.43)])
+    ix=[0,1,2,0,2,3]
+    m.tris(CODEX,np.asarray(faces)[:,ix]@axes+foot,np.asarray(maps)[:,ix],
+           np.repeat(np.asarray(tones)[:,None,:],6,1))
+
+
 def _roll(m,g,x,z,r,depth):
-    """A wound sheet seen end on. Its ragged lip curls into a dark bore."""
-    a = np.linspace(0.,math.tau,15)+g.uniform(0.,math.tau)
-    cs,sn = np.cos(a),np.sin(a)
-    out = g.uniform(.78,1.06)*depth
-    torn = g.uniform(-.004,.004,len(a))
+    """An open spiral of parchment with a lifted flap and a leather tie."""
+    phase=g.uniform(0.,math.tau)
+    out=g.uniform(.66,.91)*depth
+    a=np.linspace(0.,math.tau,17)+phase
+    cs,sn=np.cos(a),np.sin(a)
+    torn=g.uniform(-.003,.003,len(a))
     torn[-1]=torn[0]
-    edge = out+torn
-    # The last folded turn stops a little inside the bore.
-    # The inside turn is eccentric. Ease the sheet inside the lip at the seam.
-    bore=.53+.098*np.sin(a)+.033*np.cos(2*a)
-    rings = np.stack([np.ones_like(a),np.ones_like(a),bore,bore*.79])*r
-    y = np.array([np.full_like(a,.04),edge,edge-.008,edge-.09])
-    P = np.stack((x+rings*cs,y,z+rings*sn),2)
-    UV = np.stack(np.broadcast_arrays(a*r/4, np.array([0.,.09,.1,.13])[:,None]),2)
-    col = np.array([1.,g.uniform(.66,.88),g.uniform(.34,.55)])*g.uniform(.52,1.)
-    tones = np.array([.36,1.,.68,.094])[:,None,None]*col
-    tones = tones*(.87+.13*np.cos(a*3))[None,:,None]
-    m.grid(WHITE,P,UV,np.broadcast_to(tones,P.shape),smooth=True,back=True)
-    m.poly(WHITE,P[-1,-2::-1],col=.045)
-    # Trace the exposed turn of the sheet across the lip. The last turn
-    # disappears under the first instead of closing in a concentric ring.
-    t=np.linspace(.05,.97,len(a))
-    q=P[1]+(P[2]-P[1])*t[:,None]
-    q[:,1]+=.0029
-    v=.0027*np.stack([cs,0*cs,sn],1)
+    edge=out+torn+.008*np.sin(2*a)+.004*np.cos(3*a)
+    col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
+    bore=r*g.uniform(.37,.63)*(1.+.095*sn-.043*np.cos(3*a))
+    # Keep a deep, dark bore. Face the rolled surface outwards, the bore
+    # inwards and the exposed cut end towards the reader.
+    radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
+    y=np.array([np.full_like(a,.04),edge,edge-.007,edge-.147])
+    P=np.stack((x+radius*cs,y,z+radius*sn),2)
+    UV=np.stack(np.broadcast_arrays(a*r/4,np.array([0.,.09,.1,.13])[:,None]),2)
+    tones=np.array([.36,1.,.79,.067])[:,None,None]*col
+    tones=tones*(.88+.12*np.cos(a*3))[None,:,None]
+    m.grid(WHITE,P,UV,tones,smooth=True,back=True)
+    m.poly(WHITE,P[-1,-2::-1],col=.046)
+    # A turn and a half in relief. The outer lip unfurls for a short distance,
+    # then tucks under the tie. Vary the opening angle with the seam.
+    ids=np.arange(25)%16
+    t=np.linspace(.006,.992,len(ids))[:,None]
+    q=P[1,ids]*(1-t)+P[2,ids]*t
+    q[:,1]+=.0021+.0012*np.cos(a[ids])
+    v=.00125*np.stack([cs[ids],0*ids,sn[ids]],1)
     fold=np.stack([q-v,q+v])
-    m.grid(WHITE,fold,UV[1:3],col=.084,back=True)
+    uv=np.stack(np.broadcast_arrays(np.arange(len(ids))*.007,[[0],[.002]]),2)
+    m.grid(WHITE,fold,uv,col=.105)
+    flap=P[1,:4].copy()
+    flap[:,1]+=[-.001,.007,.014,.023]
+    flap[:,[0,2]]+=np.array([0,.001,.004,.009])[:,None]*np.stack([cs[:4],sn[:4]],1)
+    base=P[1,:4].copy()
+    base[:,1]-=.058
+    m.grid(WHITE,[base,flap],UV[:2,:4],col=col,back=True)
+    m.grid(WHITE,[base,flap],UV[:2,:4],col=.44*col)
+    if g.random()<.63:
+        # Visible portion of a flat binding strip on the upper shoulder.
+        t=np.linspace(-.35,math.pi+.35,10)
+        belt=np.stack([x+(r+.002)*np.cos(t),out-.063+.009*np.sin(t),z+(r+.002)*np.sin(t)],1)
+        m.grid(WHITE,[belt,belt+[0,.016,0]],UV[:2,:10],col=(.34,.143,.055),back=True)
 
 
 def _tablet(m,g,x,z,w,depth):
     """Thumb-smoothed clay, impressed with a branching reed."""
-    h = g.uniform(.26,.37)
-    y = g.uniform(.59,.86)*depth
-    c = np.array([.95,.39,.18])*g.uniform(.56,1.)
-    corners = np.array([[1,0],[-1,0],[-1,1],[1,1]])
-    P = []
-    for d,s in ((-.14,.94),(-.026,1.),(0.,.86)):
-        P.append([(x+i*w*s/2,y+d,z+h*(.5+(j-.5)*s)) for i,j in corners])
-    for k in range(2):
-        for i in range(4):
-            a,b = i-1,i
-            m.quad(WHITE,P[k][a],P[k][b],P[k+1][b],P[k+1][a],col=c*(.72+.2*k))
-    m.quad(WHITE,*P[2],col=c)
-    # Seal and short columns of impressions vary with the tablet.
-    marks=g.integers(2,5)
-    slope=g.uniform(-.16,.16)
-    for i in range(marks):
-        for s in (-1,1):
-            if i and g.random()<.21:
-                continue
-            v = z+h*(.14+.57*i/marks)+slope*w*s*.18
-            bays.toward(m,WHITE,[(x,y+.002,v),(x+s*w*.29,y+.002,v+h*.20),
-                               (x+s*w*.09,y+.018,v+h*.13)],(x,2,z+h),c*1.25)
-            bays.toward(m,WHITE,[(x,y+.002,v),(x+s*w*.29,y+.002,v+h*.20),
-                               (x+s*w*.115,y+.002,v+h*.04)],(x,2,z+h),c*.39)
+    h=g.uniform(.26,.37)
+    y=g.uniform(.59,.86)*depth
+    c=np.array([.95,g.uniform(.31,.55),.21])*g.uniform(.56,1.)
+    # Eight corners share the same outline through the chamfer and
+    # the narrow sunken border. The bottom flats bear on the shelf.
+    a,b,d,e=g.uniform(.035,.118,4)
+    outline=np.array([[.5-a,0],[-.5+b,0],[-.5,b],[-.5,1-d],
+                      [-.5+d,1],[.5-e,1],[.5,1-e],[.5,a],[.5-a,0]])
+    relief=[(-.14,.94,.54),(-.026,1.,.79),(-.009,.96,1.14),
+            (0.,.86,1.),(-.009,.819,.41),(-.004,.77,.96)]
+    rings=[]
+    for off,size,_ in relief:
+        rings.append(np.column_stack([x+w*size*outline[:,0],np.full(9,y+off),
+                                      z+h*((0 if off==-.14 else .5*(1-size))+size*outline[:,1])]))
+    pos=np.asarray(rings)
+    uv=np.stack(np.broadcast_arrays(np.arange(9)*.037,np.array([0,.03,.035,.04,.043,.046])[:,None]),2)
+    shades=np.array([t for _,_,t in relief])[:,None,None]*c
+    m.grid(WHITE,pos,uv,np.broadcast_to(shades,pos.shape),smooth=False)
+    m.poly(WHITE,pos[-1,:-1],col=c)
+    m.poly(WHITE,pos[0,-1:0:-1],col=.55*c)
+
+    # Join the leaves to a curving midrib. Both halves of each leaf meet
+    # along a single ridge, with their margins embedded in the clay.
+    def blade(X,Z,width,rise):
+        path=np.column_stack([X,np.full(len(X),y-.0043),Z])
+        v=np.gradient(path,axis=0)
+        across=np.stack([-v[:,2],v[:,1],v[:,0]],1)/np.linalg.norm(v,axis=1)[:,None]
+        delta=across*np.array(width)[:,None]
+        centre=path.copy()
+        centre[:,1]+=rise
+        P=np.stack([path+delta,centre,path-delta])
+        shade=np.broadcast_to(np.array([.48,1.28,.73])[:,None,None]*c,P.shape)
+        m.grid(WHITE,P,P[:,:,[0,2]]/4,col=shade,smooth=False)
+
+    n=g.integers(2,5)
+    bend=g.uniform(-.069,.069)
+    def stem(t):
+        return x+w*bend*np.sin(t*math.tau)
+    t=np.linspace(.155,.844,2*n+1)
+    blade(stem(t),z+h*t,np.linspace(.009,.002,len(t)),.009)
+    for j in range(n):
+        for hand in (-1,1):
+            u=t[j*2]+(.024 if hand==1 else 0)
+            tip=x+hand*w*g.uniform(.247,.314)
+            X=stem(u)+(tip-stem(u))*np.array([0.,.4,.76,1.])
+            Z=z+h*(u+g.uniform(.151,.199)*np.array([0.,.22,.53,1.]))
+            blade(X,Z,w*np.array([.009,.047,.061,.002]),[.005,.014,.01,.002])
 
 
 def _stock(m,g,layer,left,right,z,depth,full):
@@ -128,10 +247,21 @@ def _stock(m,g,layer,left,right,z,depth,full):
         n = int((right-left)/step)
         count = min(n,round(n*full*g.uniform(.85,1.25)))
         x += g.uniform(0.,right-left-count*step)
+        # Rest each upper roll on the actual pair below. A little play
+        # between the rolls lets the scribe file thinner sheets alongside.
         for j in range(count):
-            _roll(m,g,x+(j+.5)*step,z+.09,.091,depth)
+            r=g.uniform(.065,.091)
+            centre=np.array([x+(j+.5)*step,z+r])
+            _roll(m,g,*centre,r,depth)
             if j and g.random()<.82:
-                _roll(m,g,x+j*step,z+.244,.09,depth)
+                top=g.uniform(.071,.09)
+                delta=centre-prev
+                dist=np.linalg.norm(delta)
+                along=((old+top)**2-(r+top)**2+dist**2)/(2*dist)
+                lift=math.sqrt((old+top)**2-along**2)
+                seat=prev+(delta*along+np.array([-delta[1],delta[0]])*lift)/dist
+                _roll(m,g,*seat,top,depth)
+            prev,old=centre,r
         return
     while x < right-.085:
         if g.random()>full:
@@ -143,18 +273,21 @@ def _stock(m,g,layer,left,right,z,depth,full):
             _tablet(m,g,x+w/2,z,w,depth)
             x+=w+.014
         elif g.random()<.17 and x+.36<right:
-            for j in range(g.integers(2,5)):
-                volume(m,g,(x+.023,g.uniform(.19,.28),z+.08*j),.08,.237,g.uniform(.265,.308),
-                       math.pi/2,g.uniform(-.047,.047),g.random()<.45)
+            base=z
+            for _ in range(g.integers(2,5)):
+                thick=g.uniform(.058,.093)
+                volume(m,g,(x+.023,g.uniform(.19,.28),base),thick,.237,g.uniform(.265,.308),
+                       math.pi/2,g.uniform(-.047,.047),g.random()<.45,close=True)
+                base+=thick
             x+=.36
         else:
-            thick,h = g.uniform(.063,.112),g.uniform(.247,.371)
+            thick,h = g.uniform(.063,.112),g.uniform(.247,.359)
             tilt = g.uniform(.16,.62) if g.random()<.18 else g.uniform(-.032,.035)
             span = thick+abs(math.sin(tilt))*h+.017
             if x+span>right:
                 break
             volume(m,g,(x+thick/2,g.uniform(.20,.29),z),thick,g.uniform(.19,.255),h,
-                   tilt,g.uniform(-.028,.028),g.random()<.29)
+                   tilt,g.uniform(-.028,.028),g.random()<.29,close=True)
             x+=span+.004
 
 
@@ -179,6 +312,15 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
             _stock(m,g,layer,.124-b,b-.124,z,depth,full)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))
     if broken:
+        # Small damp mats trapped under the fallen boards. The outer
+        # strands wrap over the sill, within the footprint of the drift.
+        cover=bays.m_cover(m)
+        for _ in range(9):
+            at=np.array([g.uniform(.2-b,b-.2),depth+.006,.191])
+            side=np.array([g.uniform(.048,.135),0,0])
+            cliff.card(cover,at-side,at+side,(0,-.143,0),"moss",N=(0,0,1))
+            cliff.card(cover,at-side,at+side,(0,.012,-g.uniform(.045,.15)),
+                       "moss",bow=-.012,N=(0,1,0))
         # Split shelf stone gripped at one end, split across the centre above the spill.
         for s in (-1,1):
             x = s*(b-.07)
@@ -187,10 +329,13 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4):
             start = g.uniform(.207,.241)
             for j in range(2):
                 y = start+j*.42
-                for k in range(g.integers(2,8-j*3)):
+                base=.19 if not j else 0.
+                for _ in range(g.integers(2,8-j*3)):
+                    thick=g.uniform(.049,.092)
                     turn=g.uniform(-.19,.19)
-                    foot=(x-.141*math.cos(turn),y-.141*math.sin(turn),.077*k+(.19 if not j else 0))
-                    volume(m,g,foot,.077,.222,.282,math.pi/2,turn,g.random()<.42)
+                    foot=(x-.141*math.cos(turn),y-.141*math.sin(turn),base)
+                    volume(m,g,foot,thick,.222,.282,math.pi/2,turn,g.random()<.42,close=True)
+                    base+=thick
         m.solid((0,.52,.13),(width-.18,.49,.26))
     return m
 
@@ -351,19 +496,19 @@ def members(length=2.8,drop=0.,layer="books",seed=0,fork=0,radius=1.4,bend=0.,
                 lo,hi=sorted([s*radius,s*(radius-.398)])
                 slab(piece,TRIM,lo,a,hi,b,z-drop/n-.1,z+.015,.008,row=bays.band("flutes"))
                 piece.solid(((lo+hi)/2,y,z-drop/(2*n)),(hi-lo,b-a,drop/n+.04))
-            if piece.count>5500:
-                # Keep the stone and collision together, partition the rolled
-                # paper into batches with the same local origin.
-                for mat,parts in list(piece.parts.items()):
-                    if mat!=WHITE:
-                        continue
-                    batch=Mesh()
-                    for i,part in enumerate(parts):
-                        if batch.count+len(part[0])>5100:
-                            pieces[f"{key}Sheets{j}p{i}"]=batch
+            if piece.count>5600:
+                # Fill the frame first, keeping its collision in place. Share
+                # a single batch counter across all materials on this press.
+                groups={mat:piece.parts.pop(mat) for mat in (WHITE,CODEX) if mat in piece.parts}
+                batch=piece
+                serial=0
+                for mat,parts in groups.items():
+                    for part in parts:
+                        if batch.count+len(part[0])>5600:
                             batch=Mesh()
+                            pieces[f"{key}Sheets{j}p{serial}"]=batch
+                            serial+=1
                         batch.parts.setdefault(mat,[]).append(part)
-                    piece.parts[mat]=batch.parts.get(mat,[])
             pieces[key+"Press"+str(j)]=piece
     return {key:_curve(m,length,bend) for key,m in pieces.items()} if bend else pieces
 

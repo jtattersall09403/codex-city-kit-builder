@@ -842,3 +842,18 @@ def test_archive_steps_retain_the_aisle_bearings(kit,seed,length,drop):
     assert np.isfinite(p).all()
     assert p[...,2].max() < -.10
     assert p[...,1].max() <= length+.015
+
+
+def test_gandranen_dressed_bindings_rest_on_their_board(kit):
+    import aisles_ay as aisle
+    for lean in (0., .26, np.pi/2):
+        for pages in (True,False):
+            m = aisle.Mesh()
+            aisle.volume(m,np.random.default_rng(7),[0.,0.,.19],
+                         lean=lean,pages=pages,close=True)
+            p,uv,_,_ = m.merged()[aisle.CODEX]
+            assert np.isfinite(uv).all()
+            assert np.isclose(p[...,2].min(),.19)
+            height = .31*np.cos(lean)+.078*np.sin(lean)
+            assert np.isclose(p[...,2].max(),.19+height)
+            assert np.max(np.abs(p[...,1])) <= .135
