@@ -445,3 +445,9 @@ Bala Karag now passes as a complete scene. Sea Tombs scored 95 / 96.8 from eight
 High Doors rose from 87 / 89.17 to 93 / 94.3. Checked eight views. Bleached loose yarn and knots on the high pennons, falling roots and shoots on the returns, bights of rope beside the hired planks and stitches on the rolled hide. The local trial needed the current VsLeaf material. Repacked with the complete sheets. The smooth wheel cuts and abrupt mud edges remain the weakest square, followed by the thin packers' baggage. Rebuild those next. The preceding 61684b00 source and 3bfe8f8f export verified 797 files, eight new pictures and all ten island doors after the plant correction.
 
 8 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 9 short readings block handover.
+
+### 31 December 2026 at 13:43 UTC
+
+High Doors reached 95 whole and 95.25 detail. I kept the six extra camp containers for the packers, moving one basket and using a smaller measured one after the first trials caught a wall and uneven ground. All 19 camp placements pass. The first new soil sheet left abrupt banks. I followed the surface length through the ruts and mapped the broken crust by face. A first pass on curved threads cost 441,155 triangles in view because internal edges took fibres too. I removed paired edges, attached fibres to surviving cloth faces and rounded the strapped roll. The busiest street view now uses 365,046 triangles. The sheen and straight tears of the silk remain the weakest detail. All eight views inspected. Next is Ash Street.
+
+9 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 8 short readings block handover.

@@ -79,7 +79,7 @@ SPACES = {
         "watch": group("Turn the borrowed bench to the fire. Keep the wages in sight of the players.",
                        ["table table-top seat chest"], ["stool", "tarp"], (0, 2)),
         "cart": group("Set nailed cases along the cart edge. Leave an open box beside the ties.",
-                      ["crates"], ["crate-b crate-d", "crate-c"], (1, 2)),
+                      ["crates"], ["crate-b crate-d", "crate-c", "cases lamp-oil twine", "cloth brass pegs"], (2, 4)),
         "water": group("Keep water close to the fire and the drink at the far end of the row.",
                        [], ["urn", "barrel"], (1, 2)),
         "stores": group("Raise meal and salt off the mud on the dry lip of the street.",

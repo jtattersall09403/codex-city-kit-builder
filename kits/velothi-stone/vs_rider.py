@@ -263,9 +263,9 @@ def cradle():
     # Lash a roll of hide to the transverse foot rail. Two straps go
     # all the way round it and back through the rail. The seam is uppermost.
     from vs_stock import CLOTH, DYES, tube
-    a,t = np.meshgrid(np.linspace(0,math.tau,25),np.linspace(-.54,.54,19))
+    a,t = np.meshgrid(np.linspace(0,math.tau,49),np.linspace(-.54,.54,37))
     b = np.exp(-((abs(t)-.30)/.049)**2)
-    radius = .202-.026*b+.007*np.sin(5*a+13*t)+.009*np.sin(27*t)
+    radius = .202-.032*b+.003*np.cos(17*a+26*t)+.007*np.sin(5*a+13*t)+.009*np.sin(27*t)
     radius += .014*np.sin(9*a+4*t)*np.clip((abs(t)-.36)*6,0,1)
     t += np.sign(t)*.019*np.cos(7*a+2*t)*np.clip((abs(t)-.41)*8,0,1)
     x,z = 1.36,.78
@@ -291,12 +291,19 @@ def cradle():
         for h in (.716,.843):
             craft.member(m,(1.557,.3*s-.076,h),(1.557,.3*s+.076,h),.026,.025,BRZ,"plate",arris=.004)
         craft.member(m,(1.569,.3*s,.724),(1.569,.3*s,.799),.013,.016,BRZ,"bar",arris=0.)
+        # The surplus tongue folds over the buckle and hangs clear of the roll.
+        t = np.linspace(0,1,14)
+        tail = np.stack([1.548+.067*np.sin(t*2.8)+.032*t,
+                         s*(.30+.032*t*t),.849-.26*t**1.6],1)
+        craft.bent(m,tail,.016,.065,DARK,"board2",up=(0,1,0),arris=.003)
+        for off in (-.026,.026):
+            tube(m,ROPE.mat,tail+[.009,off,0],.0026,4,(1.34,.83,.44))
     # A folded lip and two courses of saddle stitching under the straps.
     for i in (-1,0):
         tube(m,DARK.mat,p[i],.009,5,.77)
-    for k in (5,6):
+    for k in (10,12):
         tube(m,ROPE.mat,p[:,k],.006,4,(1.27,.97,.61))
-    for a,b in zip(p[::2,5],p[::2,6]):
+    for a,b in zip(p[::3,10],p[::3,12]):
         tube(m,ROPE.mat,[a,a+[.004,.01,.011],b+[.004,.02,.007],b],.004,4,1.21)
     m.solid((x,0,z),(.34,1.06,.35))
     return m
@@ -317,13 +324,13 @@ def lightwell():
 
 def ruts():
     """Two iron rims pushed the silt aside. Mud dries first on the torn lips."""
-    from vs_stock import ASH, noise2
+    from vs_stock import TRACK, noise2
 
     m = Mesh()
     rng = np.random.default_rng(811)
     # Run the fine rows along the compressed shoulders of the two tracks.
     # The axle width stays fixed as the cart turns towards the stairs.
-    y = np.linspace(-20., -6., 115)[:, None]
+    y = np.linspace(-20., -6., 177)[:, None]
     centre = 1.74+.64*np.sin((y+14)*.23)+.052*np.sin(y*1.63)
     offsets = np.array([.19,.38,.53,.62,.69,.735,.78,.82,.87,.919,.97,1.03,1.12,1.24])
     rows = []
@@ -344,41 +351,54 @@ def ruts():
     wheel = np.exp(-(d/(.103+.039*wash))**2)
     ridge = np.exp(-((abs(d)-.162-.046*fine)/.112)**2)
     slip = np.exp(-((d-.33-.071*np.sin(2*y))/.084)**2)*np.clip(.34-wash,0,1)
-    h = .031+.091*broad+.066*wash+.037*fine
+    h = .024+.091*broad+.066*wash+.037*fine
+    # A chipped wheel leaves a short compression every turn. Churn
+    # the raised rims independently of the two packed wheel beds.
+    tread = np.cos(y*23.+d*7.+fine*1.8)
+    h += .014*tread*wheel+.038*ridge*rng.uniform(-1.,1.,wheel.shape)
     h += (.066+.075*fine)*ridge-.056*slip-(.078+.022*np.cos(1.2*y))*wheel
     rim = np.minimum.reduce([x+.7,4.3-x,y+20.,-6.-y])
-    edge = .34*rim-.137+.13*wash+.076*fine
+    edge = .19*rim-.125+.12*wash+.082*fine
     z = np.clip(np.minimum.reduce([h,edge,.35*rim-.05]),-.095,.114)
     p = np.stack([x,y,z],2)
     dry = np.clip(.51+.65*broad+.41*fine+.42*ridge-.85*wheel-.36*slip,0,1)
-    colour = [.069,.041,.023]+dry[...,None]*[.33,.241,.168]
-    m.grid(ASH,p,p[...,:2]/2.5,colour)
+    colour = [.39,.33,.26]+dry[...,None]*[.75,.74,.71]
+    # Follow the actual bank length through the deep cuts. Average
+    # neighbouring rows so the grain stays continuous across the track.
+    width = np.linalg.norm(np.diff(p,axis=1),axis=2)
+    width = (width+2*np.roll(width,1,0)+2*np.roll(width,-1,0))/5
+    along = np.cumsum(np.column_stack([x[:,0],width]),axis=1)
+    m.grid(TRACK,p,np.stack((along,y),2)/3.,colour)
 
     # Small clusters of broken crust on the shoulders. Sink the skirt of
     # each flake into the actual triangle below, even on the steep banks.
-    q = m.parts[ASH][0][0]
+    q = m.parts[TRACK][0][0]
     mid = q.mean(1)
     dist = abs(mid[:,0]-1.74-.64*np.sin((mid[:,1]+14)*.23)-.052*np.sin(mid[:,1]*1.63))-.82
     wet = np.abs(dist)
     weight = (.15+np.exp(-((wet-.19)/.125)**2))*(mid[:,2]>.008)*(wet>.072)
     weight *= .05+np.clip(noise2(6*mid[:,0],3*mid[:,1],21)+.14,0,1)
-    n = 260
+    n = 778
     chosen = rng.choice(len(q),n,replace=False,p=weight/weight.sum())
     c = mid[chosen,None,:]
     a = rng.uniform(0.,math.tau,(n,1))+np.arange(5)*math.tau/5
-    r = rng.uniform(.015,.067,(n,1))*rng.uniform(.68,1.24,(n,5))
+    r = rng.uniform(.011,.066,(n,1))*rng.uniform(.68,1.24,(n,5))
     xy = c[:,:,:2]+np.stack([r*np.cos(a),r*np.sin(a)*.8],2)
     base = np.dstack([xy,np.broadcast_to(c[:,:,2]-.048,r.shape)])
     top = np.dstack([xy,.013+c[:,:,2]+rng.uniform(-.009,.011,r.shape)])
-    top = .74*top+.26*c
-    peak = np.broadcast_to(c+[0,0,.024],top.shape)
+    top = .61*top+.39*c
+    peak = np.broadcast_to(c+rng.uniform([-.006,-.006,.014],[.006,.006,.036],c.shape),top.shape)
     right = np.roll(top,-1,1)
     faces = np.stack([np.stack([base,np.roll(base,-1,1),right],2),
                       np.stack([base,right,top],2),np.stack([top,right,peak],2)],2)
-    tint = rng.uniform(.43,1.28,(n,1,1,1,1))*[.45,.30,.18]
+    tint = rng.uniform(.49,1.03,(n,1,1,1,1))*[1.12,.94,.86]
     tint = tint*np.array([.58,.79,1.14])[None,None,:,None,None]
     tri = faces.reshape(-1,3,3)
-    m.tris(ASH,tri,tri[...,:2]/2.5,np.broadcast_to(tint,faces.shape).reshape(tri.shape))
+    # Project on the flake itself so a steep broken side retains its grain.
+    u = unit(tri[:,1]-tri[:,0])
+    normal = unit(np.cross(u,tri[:,2]-tri[:,0]))
+    uv = tri@np.stack((u,np.cross(normal,u)),axis=2)*.48
+    m.tris(TRACK,tri,uv,np.broadcast_to(tint,faces.shape).reshape(tri.shape))
     return m
 
 
@@ -443,7 +463,7 @@ def pennon(w=.76,h=6.8,seed=1):
         edges,neighbours = {},[[] for _ in faces]
         for index,(u0,u1,u2) in enumerate(ids):
             for a,b in ((u0,u1),(u1,u2),(u2,u0)):
-                other = edges.get((b,a))
+                other = edges.pop((b,a),None)
                 if other is None:
                     edges[a,b] = index
                 else:
@@ -465,18 +485,18 @@ def pennon(w=.76,h=6.8,seed=1):
         # filament turns with the wind and tapers into a single thread.
         from vs_stock import tube
         rng_edge = np.random.default_rng(seed*31+j)
-        kept = set(faces[keep[faces]])
+        kept = set(np.flatnonzero(keep[faces]))
         for (a,b),index in edges.items():
-            if index not in kept or rng_edge.random()>.28:
+            if index not in kept or rng_edge.random()>.52:
                 continue
-            root = xyz[index,np.flatnonzero(ids[index]==a)[0]]
+            root = xyz[faces[index],np.flatnonzero(ids[index]==a)[0]]
             if root[2]>-.14*h:
                 continue
-            fall = rng_edge.uniform(.034,.253)
-            lean = wind*rng_edge.uniform(-.048,.123)
-            curve = np.array([root,root+[lean*.37,-.034,-fall*.41],
-                              root+[lean,-.047,-fall]])
-            tube(m,ROPE.mat,curve,[.006,.004,.0017],3,(1.23,.36,.29))
+            fall = rng_edge.uniform(.028,.196)
+            t = np.linspace(0.,1.,6)
+            curl = rng_edge.uniform(-.18,.18)*np.sin(5*t)
+            curve = root+fall*np.stack([wind*(.25*t*t+curl),-.22*t+curl*.64,-t],1)
+            tube(m,ROPE.mat,curve,.0047-.0038*t,3,(1.19,.43,.34))
         for i in range(1,hi-lo,2):
             a = p[-1,i]
             if not np.any(np.all(xyz[keep]==a,axis=2)):
@@ -540,7 +560,7 @@ def rain_joint(seed,drop):
 
 def tread_wash(seed):
     """Collapsed ridges of mud in front of the flight and on the two wheel tracks."""
-    from vs_stock import ASH
+    from vs_stock import TRACK
     m = Mesh()
     rng = np.random.default_rng(seed)
     for j in range(45):
@@ -557,5 +577,5 @@ def tread_wash(seed):
         h = rng.uniform(.044,.109)*(1-u*u)*(1-v*v)
         h += rng.uniform(-.009,.02,u.shape)-.017*(u**4+v**4)
         p = np.stack([a,b,h],2)
-        m.grid(ASH,p,p[...,:2]*1.38,rng.uniform(.47,1.52,(*u.shape,1))*[.32,.208,.122])
+        m.grid(TRACK,p,p[...,:2]/4.,rng.uniform(.47,1.52,(*u.shape,1))*[1.05,.95,.86])
     return m

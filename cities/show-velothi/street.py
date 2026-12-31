@@ -85,7 +85,7 @@ def street():
     for north in (False, True):
         s.put("StreetPaving"+("North" if north else ""), lambda n=north: V.section(paving, 11., far=n), 0, 0)
     dz = lambda x, y: .05*(abs(x)/6.)**2+.16*S.np.exp(-((abs(x)-6.6)/.7)**2)*(1+.5*S.np.sin(y*.7))+.09*S.noise2(x, y, 4)-.05
-    silt = lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), col=(.52, .44, .34), cell=.36, solid=False)
+    silt = lambda: H.drift([(-6.5, -16.9), (6.5, -16.9), (6.5, 22.9), (-6.5, 22.9)], lambda x, y: S.np.minimum(dz(x, y), .6*S.np.minimum(6.5-abs(x), S.np.minimum(y+16.9, 22.9-y))-.1), mat=S.TRACK, col=(.86, .84, .79), cell=.27, solid=False)
     for north in (False, True):
         s.put("StreetSilt"+("North" if north else ""), lambda n=north: V.section(silt, 11., far=n), 0, 0, 0, Z0+.06)
     # Two courses of the old road bend past the packers' fire.
@@ -209,6 +209,16 @@ def camp():
     y.stand("casks", "stack of small casks", -.2, -7.6, math.pi, why="sujamma", z=Z0+.08)
     y.stand("barrel", "store barrel", -.45, -12.7, -P2, why="water from the marsh, with a cloth over it", z=Z0+.08)
     y.stand("crate-c", "crate", -.6, -15.4, .2, why="for the next cart", z=Z0+.08)
+    # Keep the cart track open to the east. Each bag and box retains
+    # its measured footprint and can be taken independently of the rack.
+    for key,piece,x,v,angle,why in [
+        ("cloth","tied sack",-1.34,-15.61,-.6,"the cloth wrapped round the owner's colours"),
+        ("brass","small lidded basket",-1.43,-14.97,.33,"brass fittings kept out of the mud"),
+        ("pegs","small wide basket",-1.81,-14.26,-.43,"pegs taken from the old yoke"),
+        ("cases","stack of crates",-5.79,-15.78,.07,"cases ready for the cart"),
+        ("lamp-oil","tied sack",-5.92,-14.93,.35,"oil flasks packed in rushes"),
+        ("twine","small wide basket",-5.04,-13.98,-.04,"cord for the harness")]:
+        y.stand(key,piece,x,v,angle,why=why,z=Z0+.06)
     y.goods("table-top", "household", "a cup, a bottle of greef and coin on the table: somebody was winning", "beaker|greef|baked ash yam|coin", on="table", amount="few")
 
 

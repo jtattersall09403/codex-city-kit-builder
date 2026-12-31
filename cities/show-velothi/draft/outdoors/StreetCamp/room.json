@@ -267,6 +267,102 @@
     0.316
    ],
    "built": false
+  },
+  {
+   "id": "cloth.spot",
+   "role": "store",
+   "position": [
+    0.36,
+    -4.11,
+    0.0,
+    -0.6
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "brass.spot",
+   "role": "store",
+   "position": [
+    0.27,
+    -3.47,
+    0.0,
+    0.33
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "pegs.spot",
+   "role": "store",
+   "position": [
+    -0.11,
+    -2.76,
+    0.0,
+    -0.43
+   ],
+   "extent": [
+    0.362,
+    0.345,
+    0.161
+   ],
+   "built": false
+  },
+  {
+   "id": "cases.spot",
+   "role": "store",
+   "position": [
+    -4.09,
+    -4.28,
+    0.0,
+    0.07
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "lamp-oil.spot",
+   "role": "store",
+   "position": [
+    -4.22,
+    -3.43,
+    0.0,
+    0.35
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "twine.spot",
+   "role": "store",
+   "position": [
+    -3.34,
+    -2.48,
+    0.0,
+    -0.04
+   ],
+   "extent": [
+    0.362,
+    0.345,
+    0.161
+   ],
+   "built": false
   }
  ],
  "zones": [

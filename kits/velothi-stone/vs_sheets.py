@@ -14,7 +14,7 @@ from scipy.ndimage import distance_transform_edt
 CORE = Path(__file__).resolve().parents[1]/"core"
 if str(CORE) not in sys.path:
     sys.path.insert(0, str(CORE))
-from sheets import leaf as leaves, wild, cloth, fibre, field, glass, masonry, metal, wood  # noqa: E402
+from sheets import leaf as leaves, wild, soil, cloth, fibre, field, glass, masonry, metal, wood  # noqa: E402
 
 n_ = field.noise
 f4 = lambda *c: np.array(c, "f4")
@@ -348,5 +348,6 @@ def littoral(n=1024):
     return stone.clip(.004,1.).astype('f4'),relief.astype('f4'),shine.clip(.03,.53).astype('f4'),3.,None,None
 
 
-OWN = dict(VsLittoral=littoral, VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
+OWN = dict(VsTrack=lambda: soil.trodden(base=(98,76,59),dark=(46,34,22),pale=(163,128,91)),
+           VsLittoral=littoral, VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
            VsLeaf=leaf, VsBrine=brine, VsIvy=lambda: leaves.leaf(IVY))
