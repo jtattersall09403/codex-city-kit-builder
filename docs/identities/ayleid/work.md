@@ -485,3 +485,9 @@ Three loose wet books outside, twelve volumes in the reading area and twenty tit
 The expanded shelf plan failed fullness outside. Added the scholars’ coffer and the jar for rolls. Turned the coffer clear of the access reserve. Trimmed the trailing fern that crossed the east approach at head height and kept the worn track continuous over steep faces. Inside, carried the reed motif into the niches at the reading stand and the packs. The upper lamps give amber light on leather, the lower ones cool light on clay. Each vellum lip curls into an eccentric bore.
 
 All 69 stock tests passed before the last lighting and fern changes. The latest placement checks pass all 36 pieces inside, six outside and 24 goods groups. The 57 m path and 110.7 m descent pass both drawn and solid walks. Minimum visible headroom 2.19 and 2.09 m respectively. Both sets of close views are being drawn. A preliminary export started before the added coffer, so rebuild from the latest source for delivery.
+
+### 17:39 UTC · the south bank
+
+First outside reading 52 overall and 38.60 across ten squares. Looked at all fifteen views and six comparisons. The earlier study note omitted the owner's decision to remove the book slope. Three zeros referred to omitted books. Left those scores intact and corrected the notes for both readings to quote the intent of the place. The weak dome edge and approach are real. Work further on the fractures, ribs, trailing roots and path.
+
+The export check read the model names as plants. The carved bronze reed is a relief in the wall, and the ceiling mats are hanging climbers made using the shared climber code. Named both accordingly. Rooted plants stay in the rows. Rebuilding. At the previous rate the six hours and 32 minutes since the last reported balance would use about 22 percentage points, leaving nine. This estimate is based on elapsed time alone.

@@ -84,10 +84,11 @@
   "picture": "library.jpg",
   "price": 0,
   "take": "Stepped piles part around a worn track to the ribbed shell. Green grows through the outer edge.",
-  "leave": "Keep space near the entrance for the walker.",
-  "against": "cities/show-ayleid/progress/pairs/library.jpg",
-  "verdict": "equal",
-  "says": "A path climbs between pressed courses to the shelves under a split ribbed shell. A soil cut beside the door exposes separate buried spines without stretching. Moss clings to the broken haunches. Guards retain the ruined rows and the open board and three shelf ends carry loose reading matter."
+  "leave": "The owner removed the hill of books, including piles in the reeds or water. See Gandranen in orders.md and places.md. Only three wet books lie on the slope, as loose game items. Compare the stone ribs, broken masonry, bank, footpath, galleries, surviving dome and growth. Keep space at the door.",
+  "against": "docs/identities/ayleid/studies/close/library.jpg",
+  "verdict": "short",
+  "says": "C1 at 0: Study has overlapping bindings down to the water. C2 at 0: Missing open leaves, worn edges and embossed covers. C3 at 0: Missing the transition from dry stacks into sodden, buckled pages. B2 at 27: Study has carved fractures and hundreds of individually edged, overlapping volumes missing around the rib. A4 at 32: Study has substantial curved panelwork, relief, wear in seams and roots binding the shell. B1 at 35: Study bank is much denser, with engraved fragments, folded covers and many scales of debris. B3 at 52: Study has much finer transitions, erosion and debris encroaching on the margins. the whole at 52: Detailed gallery and framed entrance above a sparse approach. Study carries dense debris from shelves to water, with broken and rooted masonry continuing around the dome. A2 at 78: Strong openwork. Study has thicker broken layers, splintered edges and more branching depth. B4 at 79: Carved piers are rich. Study has deeper nested reveals, finer metalwork and more growth worked into joints. A3 at 83: Gallery adds fine carving, but vault lacks projecting ribs sweeping down to capitals and deep weathering.",
+  "close": "close/library.json"
  },
  {
   "of": [
@@ -96,7 +97,7 @@
   "picture": "tunnels.jpg",
   "price": 0,
   "take": "Courses of bound books with proud spines, then coils of scroll and red clay at the foot of the descent.",
-  "leave": "Let the path turn to branches and hide the tomb on the first turn.",
+  "leave": "The owner removed the ceiling and walls of books and scrolls. See Gandranen in orders.md and places.md. Stone vaults and ribs cover three successive levels of book, scroll and tablet shelves. Leave out impossible book masonry. The tomb follows the tablets.",
   "against": "cities/show-ayleid/progress/pairs/tunnels.jpg",
   "verdict": "equal",
   "says": "The tunnel turns through separate swollen spines, parchment curls and tablets. The nearer scroll lips project beyond a common recess. The floor changes to fitted flags beneath the tomb arch. A broken press and the brothers’ packs occupy the side passages."

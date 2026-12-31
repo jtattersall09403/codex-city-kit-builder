@@ -82,7 +82,7 @@ def outside():
         P.put("AyLibraryCanopy",L.canopy,x,y,bottom+3.15,yaw)
         P.put("AyLibraryVaultRib",L.vault_rib,0,0,G,a)
         if i in (0,1,4):
-            P.put(f"AyPressFern{i}",lambda i=i:L.shadow(i),x,y,bottom,yaw)
+            P.put(f"AyPressClimber{i}",lambda i=i:L.shadow(i),x,y,bottom,yaw)
         P.put("AyUpperPress",lambda: W.cabinet(2.93,2.48,.52,5),x,y,bottom+3.15,yaw)
         P.put(f"AyUpperCodices{i}",lambda i=i:L.codices(2.93,2.48,5,i+5),x,y,bottom+3.15,yaw)
     # Just three books survived on the fallen masonry.
@@ -240,8 +240,8 @@ def inside():
                 why="a press uncovered by scholars, the second board still dry",tried="held shelves are timber")
         h.goods(f"case-{i}",["Skyrim.esm:"+key for key in items],why,"papers","some")
 
-    h.put("AyScriptReed",A.reed_panel,-10.9,-21.5,4.1)
-    h.put("AyScriptReed",A.reed_panel,12.4,-11.,1.4,pi/2)
+    h.put("AyReedRelief",A.reed_panel,-10.9,-21.5,4.1)
+    h.put("AyReedRelief",A.reed_panel,12.4,-11.,1.4,pi/2)
     h.thing("reading-stand","AyReaderStand",A.lectern,-10.46,-20.02,4.1,-.39,
             top=(.56,.47,1.04),size=(.82,.625,1.04),why="the last dry place for a reader beside the bench",
             tried="held lecterns have a sloping surface")
