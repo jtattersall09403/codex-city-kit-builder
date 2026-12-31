@@ -179,9 +179,9 @@ def oculus(radius=4., side=9., throat=1.7):
     # From the soffit to the open lip. Wear at each arris follows the same
     # rain tracks up the bore, leaving the more sheltered runs nearly whole.
     section = [(0,0,.7),(-.11,-.055,.47),(-.14,-.19,.74),(-.061,-.255,.4),
-               (-.088,-.35,.77),(-.197,-.39,.82),(-.259,-.329,1),(-.264,-.268,.69),
-               (-.197,-.241,.42),(-.194,.114,.81),(-.295,.155,.61),(-.305,.222,1),
-               (-.259,.267,.82),(-.152,.298,.56),(-.038,throat-.166,.91),
+               (-.088,-.35,.77),(-.197,-.39,.82),(-.259,-.329,1),(-.334,-.268,.69),
+               (-.197,-.241,.42),(-.194,.114,.81),(-.295,.155,.61),(-.364,.222,1),
+               (-.294,.267,.82),(-.152,.298,.56),(-.038,throat-.166,.91),
                (-.119,throat-.089,.67),(-.13,throat-.028,.94),(-.104,throat,1)]
     r,z,lum = np.array(section).T
     wet = np.clip(.4+.27*np.cos(a*7)+.31*np.sin(a*3)+g.normal(0,.27,len(a)),0,1)
@@ -314,20 +314,21 @@ def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
                 wear=g.random(P.shape[:2])**11
                 P[:,:,2]=.0014+.00035*sign-.0005*wear
                 P[:,:,:2]-=normal*.003*(wear*s)[...,None]
-                tone=(.36-.19*wear)*(.9+.13*np.cos(14*r+a))
+                tone=(.22-.17*wear)*(.9+.13*np.cos(14*r+a))
             for j,k in ((0,1),(1,2),(2,4),(4,5),(5,6)):
                 Q = P[j:k+1]
                 if j in (1,4):
                     uv = np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
                     m.grid(SILVER.mat,Q,uv,1.-.8*wear[j:k+1] if wet else .62,back=True)
                 else:
-                    m.grid(RAIN if wet else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
+                    m.grid(RAIN if wet and j!=2 else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
     if wet and quarter:
         return _bed_lotus(m)
+    ring_start = len(m.parts.get(WORN, ()))
     m.lathe(WORN,(0,0,0),[(outer+.062,0),(outer+.05,.005),(outer-.03,.005),
                            (outer-.04,0)],n=128,col=[.43,.68,.64,.43])
     if wet:
-        for pos,*_ in m.parts[WORN]:
+        for pos,*_ in m.parts[WORN][ring_start:]:
             pos[...,2] = .00065
         return _bed_lotus(m)
     return m

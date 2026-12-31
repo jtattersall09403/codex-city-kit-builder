@@ -275,3 +275,9 @@ Recorded three clean eye views to cover revised placements. The fresh reader fou
 At 00:13 UTC the six-scene build passed cost, emissions, plants, all 18,273 walk probes and the manifest comparison. The new seams give an extra walk probe in the court. Peak 412,866 triangles with 46 joined draws. The first joint export with the silver flutes still has 736 models and 62 distant versions.
 
 At 00:16 UTC the sixth reading gave 91 overall and 92.08 across the court. The floor is better fitted at the cost of contrast across the room. Keep the cut joints but darken the stone centre. Open gaps in the planting to see the ring again. Branch the two large fractures across the surviving stone and its ribs.
+
+### 00:27 UTC · Aransel from the stairs
+
+Lowered the two projecting imposts under the last treads. Kept the walking surfaces and solid bearings. New course ends have a rolled top, tapered returns and a shadow at the joint. The stair now passed a second eye. Varying wraps exposed a fixed index on the loose fibres. Tie one fray to each turn and test all five wards and the upper pier clearance. The broad blades and grass are preview stand-ins. Recorded this in seen.json after the reader found no remaining fault with the wood. The separate close reading fell to 91 and 91.80 after these changes. The thinner wraps look stiff. The lower stone petals need more shadow against the tier above.
+
+The new court has dark stone between the silver edges, fewer hanging leaves on the lower ring, a deeper return, branching fractures and small chips near the surviving ribs. 51 tests passed. Both recorded walks, tops and goods passed. Checking the full build.

@@ -14,6 +14,18 @@ AP = W.SIDES_OF[12]
 HALF = math.pi / 12
 
 
+def stair_pier():
+    """A shallow impost where the last flight returns across two half piers."""
+    m = Mesh()
+    profile = bays.shaft(head=False)[:-1]
+    profile.extend([(.311,3.21,"flutes"),(.361,3.27,"mould"),(.354,3.31,"mould"),
+                    (.389,3.37,"knots"),(.392,3.43,"mould"),(.319,3.46,"plain"),
+                    (.318,4.49,"plain"),(.309,4.50,"mould")])
+    bays.spun(m,(0,0,0),profile,12,0,math.pi)
+    m.solid((0,0,2.25),(.62,.62,4.5))
+    return m
+
+
 def spiral(n=5, seed=0, width=1.65):
     """Keep the walking hull of a wedge, roll the leading edge over a helical string."""
     m = W.spiral_step(n*.15, n, width)
@@ -22,12 +34,36 @@ def spiral(n=5, seed=0, width=1.65):
     def pt(a, radius, z):
         return np.array((radius*math.sin(a), AP-radius*math.cos(a), z))
 
+    if n==5:
+        # The circular fascia hides the old square-ended risers. Give each
+        # block its own bed joint, sloped shoulder and worn overhanging nose.
+        for xyz,_,colour,_ in m.parts[WHITE]:
+            colour *= .56
+        for xyz,_,colour,_ in m.parts[TRIM]:
+            colour *= .49
     angles = np.linspace(-HALF, HALF, n+1)
     for i, (a,b) in enumerate(zip(angles, angles[1:])):
         z = (i+1)*.15
         p = np.linspace(pt(a,r,z-.04), pt(a,AP/math.cos(a),z-.04), 13)
         p[1:-1,2] -= g.uniform(0,.014,len(p)-2)
         bloom.bead(m,p,.039,FLOOD,(0,0,1),.83,depth=1.27)
+        if n==5:
+            # A continuous stone string under the ends. Roll the nose back to
+            # meet the tread at the walking level and taper into the next bed.
+            course = [(r+.015,-.36),(r-.032,-.345),(r-.058,-.29),
+                      (r-.058,-.123),(r-.079,-.11),(r-.089,-.095),
+                      (r-.083,-.084),(r-.066,-.077),(r-.082,-.059),
+                      (r-.098,-.045),(r-.093,-.023),(r-.066,-.007),(r+.009,-.003)]
+            run=np.linspace(a+.0006,b-.0006,8)
+            wear=.005*np.sin(np.arange(8)*1.05+2*i)
+            for j,((ra,ha),(rb,hb)) in enumerate(zip(course,course[1:])):
+                line=np.array([[pt(t,rad+w,z+h+.45*w) for t,w in zip(run,wear)]
+                               for rad,h in ((ra,ha),(rb,hb))])
+                uv=np.stack(np.broadcast_arrays((run*r)[None,:],line[...,2]),axis=2)/4
+                tone=(.23,.44,.6,.35,.84,.48,.28,.53,.73,.82,.68,.59)[j]
+                m.grid(FLOOD if j>6 else WHITE,line,uv,tone,back=True)
+            for t in (run[0],run[-1]):
+                m.poly(TRIM,[pt(t,rad,z+h) for rad,h in course],col=.33)
         for j in range(4):
             p = pt(g.uniform(a,b), r+g.uniform(.05,.29), z+.003)
             roots._fallen(m,g,p,np.array([0,0,1]),g.uniform(.036,.097))
@@ -174,6 +210,12 @@ def _seam_moss(m, g, patch, out):
     m.grid(WASH,patch+.0015*np.asarray(out),uv,1.86)
 
 
+def _rift(m,face,normal,steps,depth):
+    """A tapering dark break follows adjacent grid points on the actual fracture."""
+    trace = np.array([face[row,col] for row,col in steps])
+    bloom.bead(m,trace,depth,DARK,normal,.14,np.linspace(1.,.12,len(trace)),4)
+
+
 def _split_cap(m,g,h,seed):
     """Two halves of one fluted cap, sheared through a common ragged section."""
     z,y,u=np.meshgrid(np.linspace(0,1,14),np.linspace(-1,1,13),
@@ -199,8 +241,18 @@ def _split_cap(m,g,h,seed):
             Z-=z*(.123*(s>0)+.056*np.cos(8*x+3*Y)+.072*(1-u)**4)
             X+=.059*z*np.sin(7*Y)
         p=np.stack([X,Y,Z],3)+g.uniform(-.006,.006,(*z.shape,3))
+        # A fault leaves the open seam and forks towards the top and side.
+        # Sink the edge into the cheek so a dark cut has its own broken lip.
+        side = 0 if s<0 else -1
+        crack = [(11,1),(10,2),(10,3),(9,4),(8,4),(7,5),(6,6),(5,6),(4,7)]
+        fork = [(9,4),(10,5),(10,6),(11,7),(12,7),(13,8)]
+        for row,col in set(crack+fork):
+            p[row,side,col,1]-=s*(.009+.001*row)
+            wear[row,side,col]=1.
+        _rift(m,p[:,side],(0,s,0),crack,.008)
+        _rift(m,p[:,side],(0,s,0),fork,.005)
         moss=np.clip(.96-3.9*u+.24*np.sin(12*z+6*y)+.35*wear+.58*(1-z)**5,0,1)
-        shade=(.63+.38*z+.24*flute/.055-.24*wear-.19*(1-u)**12)
+        shade=(.56+.44*z+.36*flute/.055-.34*wear-.19*(1-u)**12)
         tone=shade[...,None]*[1.16,1.06,.87]*(1-moss[...,None]*[.63,.51,.83])
         for axis,index,back,uv in [(1,-1,True,[0,2]),(1,0,False,[0,2]),
                                   (2,-1,False,[1,2]),(2,0,True,[1,2]),
@@ -421,6 +473,16 @@ def scale_fragment(seed=0):
         _seam_moss(m,g,p[8:,13:21],(0,1 if s else -1,0))
         _seam_moss(m,g,p[:7,24:],(0,1 if s else -1,0))
         bloom.bead(m,p[np.arange(6,16),split[6:]],.006,DARK,(0,1,0),.27,np.linspace(.13,1.32,10),4)
+    for panel,sign in ((face,1),(back,-1)):
+        _rift(m,panel,(0,sign,0),[(11,17),(10,18),(9,19),(9,20),(8,21),(8,22),
+                                  (7,23),(6,24),(5,25),(4,25),(3,26)],.008)
+        _rift(m,panel,(0,sign,0),[(8,22),(9,23),(10,24),(10,25),(11,26),(12,26),
+                                  (13,27),(14,28),(15,28)],.006)
+        _rift(m,panel,(0,sign,0),[(8,14),(8,13),(7,12),(6,11),(6,10),(5,9),(5,8)],.004)
+        # Surviving arrises at each side of the carving, broken at the tip.
+        for col in (5,26):
+            bloom.bead(m,panel[2:14,col],.014,TRIM,(0,sign,0),.71,
+                       np.array([.6,.9,1,.91,.62,.34,.81,1,1,.77,.3,.09]),5)
     crown=np.linspace(face[-1],back[-1],7)
     crown[1:-1,:,2]+=g.uniform(-.036,.016,(5,len(u)))
     m.grid(WHITE,crown,(crown[...,:2]+.46*crown[...,2:])/4,tone[-1:,:,:].repeat(7,0),False,back=True)
@@ -434,7 +496,11 @@ def scale_fragment(seed=0):
         x=g.uniform(-.74,.74)
         y=g.uniform(.205,.479)
         r=g.uniform(.026,.173) if i<18 else g.uniform(.012,.052)
-        _chips(m,g,np.array([x,y,0]),(r,r*.72,r*.81),.81,n=5)
+        _chips(m,g,np.array([x,y,0]),(r,r*.72,r*.81),.81,n=5,rolled=i<4)
+    for _ in range(32):
+        x,y=g.uniform(-.58,.58),g.uniform(.15,.64)
+        r=g.uniform(.004,.027)
+        _chips(m,g,np.array([x,y,0]),(r,r*.78,r*.61),g.uniform(.36,1.),n=4)
     m.solid((0.,.017,.21),(.86,.37,.42))
     return m
 

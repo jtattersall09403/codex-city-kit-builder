@@ -19,6 +19,11 @@ def outside():
     import ward_ay as ward
     P = Place("Sculptor")
     P.add(ring_room("Shaft", 12, 1, {(0, 9): "door"}, ("arch", "plain", "grate", "plain", "niche"), domed=None, mark=True, z=DEEP))
+    # The two capitals at the head of the flight turn under the string.
+    for i,(key,x,y,z,t) in enumerate(P.refs):
+        if key=="AyPierHalf" and y>W.SIDES_OF[12]*.94:
+            P.PIECES.setdefault("AyStairPier",well.stair_pier())
+            P.refs[i]=("AyStairPier",x,y,z,t)
     P.zones.clear()
     for i in range(6):
         a = (i+10)*math.pi/6
@@ -194,12 +199,12 @@ def inside():
     for i in range(10):
         a = i*math.tau/10
         k = i%4
-        h.put(f"AyRainLeaf{k}",lambda: bloom.hanging(k,2.54,(2.71,1.83,1.29,2.43)[k]),
+        h.put(f"AyRainLeaf{k}",lambda: bloom.hanging(k,(1.8,.76,1.07,1.42)[k],(2.56,1.26,.81,1.86)[k]),
               6+3.78*math.cos(a),15+3.78*math.sin(a),6.19,a+math.pi/2)
         if i not in (2,6,9):
             h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
                   6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
-        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,2.72,1.6),
+        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,1.83,1.18),
               6+3.89*math.cos(a),15+3.89*math.sin(a),7.63,a+math.pi/2)
     for i,(x,y) in enumerate([(x,y) for x in (.65,11.35) for y in (10.5,19.5)]):
         h.put(f"AyCourtTendril{i}",lambda: bloom.tendril(6.,i),x,y,0,math.copysign(math.pi/2,x-6))

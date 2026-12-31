@@ -573,3 +573,16 @@ def test_wet_court_quarters(kit):
         for xyz,*_ in m.merged().values():
             assert np.linalg.norm(xyz[...,:2],axis=-1).min()>.52
     assert court_ay.order().count<5500
+
+
+def test_ward_windings_and_stair_impost(kit):
+    import ward_ay
+    import well_ay
+    for k,h in enumerate((2.32,2.15,1.83,2.42,1.65)):
+        m=ward_ay.ward(h,k!=4,k)
+        assert 0<m.count<5000
+        assert m.bounds()[1][2]>=h-.01
+    pier=well_ay.stair_pier()
+    assert np.isclose(pier.bounds()[1][2],4.5)
+    for xyz,*_ in pier.merged().values():
+        assert np.all(xyz[...,1][xyz[...,2]>3.2]<.41)

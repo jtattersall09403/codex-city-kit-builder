@@ -255,9 +255,11 @@ def _watcher(m, neck, axis, s, seed):
 
     # The eye points up the grain, its ends hooked off to either side.
     def lid(w,h,d):
-        return ring(w*ca*(1-.38*abs(sa))+s*.14*h*sa,h*sa,d)
+        pinch=(.38,.09,.61,.28)[seed%4]
+        rake=(.14,-.19,.0,.21)[seed%4]
+        return ring(w*ca*(1-pinch*abs(sa))+s*rake*h*sa,h*sa,d)
     def circle(r,d):
-        return ring(r*ca,r*sa,d)
+        return ring(r*ca*(1.,.85,.67,.94)[seed%4],r*sa*(1.,1.18,1.47,.88)[seed%4],d)
 
     def cut(lo,hi,tone,metal=False):
         grid = np.stack([lo,hi])
@@ -274,7 +276,7 @@ def _watcher(m, neck, axis, s, seed):
            circle(.047,.016),circle(.041,.021),circle(.029,.025),
            circle(.021,.023),circle(.018,.012)]
     for j,tone in enumerate([.29,1.5,1.18,.52,1.2,.76,1.4,.32,.91,1.37,.87,.26]):
-        cut(rim[j],rim[j+1],tone,j in (8,9,10))
+        cut(rim[j],rim[j+1],tone,j in ((8,9,10),(2,3),(),(5,10))[seed%4])
     m.poly(W.mat,rim[-1][-2::-1],col=.11)
     for j in range(1,24):
         if j in (6,12,18):
@@ -302,7 +304,7 @@ def ward(h=2., carved=True, seed=0):
             d = np.array([math.cos(math.pi*i/2),math.sin(math.pi*i/2),0.])
             t = np.array([-d[1],d[0],0.])
             r = .102-.012*z/h
-            split = .033*math.sin(z*3+i+seed)
+            split = (.012+.007*(seed%5))*math.sin(z*(1.9+.6*seed)+i+seed)
             w = g.uniform(.002,.016)
             for u,v,c in [(-.068,0.,.91),(split-w,.003,1.),(split,-2*w,.14),
                           (split+w,.001,.86),(.068,0.,1.04)]:
@@ -351,8 +353,8 @@ def ward(h=2., carved=True, seed=0):
                 m.grid(W.mat,grid,uv,tone[...,None]*(1.,.91,.72),False)
 
     # One continuous winding. The last turn crosses the ones below it.
-    turns = 4+seed%2
-    straw = np.array([1.51,1.18,.81])
+    turns = (4,2,5,3,2)[seed%5]
+    straw = np.array([1.51,1.18,.81])*(1.,.47,.68,1.09,.57)[seed%5]
     winding = []
     corners = [(.069,.11),(-.07,.11),(-.109,.068),(-.11,-.068),
                (-.067,-.11),(.067,-.11),(.11,-.068),(.11,.069)]
@@ -386,8 +388,8 @@ def ward(h=2., carved=True, seed=0):
                          for r,f in [(.007,-.14),(.011,.21),(.024,.57),(g.uniform(.019,.05),1.)]]
                 craft.rope(m,spray,g.uniform(.002,.0048),F,sides=3,
                            col=straw*g.uniform(.8,1.42),tail=False)
-        for i in range(5):
-            q = winding[i*5+(3 if s>0 else 7)]
+        for i in range(turns):
+            q = winding[i*8+(3 if s>0 else 7)]
             out = unit(q-neck)
             loose = [q,q+.029*out+(.019,0.,-.011),q+.032*out+(.031,0.,-.037),
                      q+.022*out+(.023,0.,-g.uniform(.053,.095))]
