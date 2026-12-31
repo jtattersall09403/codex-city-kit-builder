@@ -290,13 +290,15 @@ def _fringe(m, rim, g):
         cliff.card(cover,p-1.24*w,p+1.24*w,(0.,-.33,-.35),"moss",N=(0.,-.8,.6))
 
 
+HEM=(3,5,6,9,8,10,10,9,10,10,10,10,9,8,7,8,5,4,2,1)
+
 def shell(radius=8.7, foot=6.65, courses=10, seed=53):
     """North half of a dome, torn through the west ribs. Both faces
     and every exposed fracture share their actual collision vertices.
     """
     m,g = Mesh(),bays.rng(f"hem{seed}")
     # Number of complete courses retained above the upright wall.
-    hem = (3,5,6,9,8,10,10,9,10,10,10,10,9,8,7,8,5,4,2,1)
+    hem = HEM
     limit = [max(1,round(v*courses/10))+1 for v in hem]
     angles = np.linspace(0.,math.pi,len(hem)+1)
     phi = np.r_[0.,np.linspace(0.,math.pi/2,courses+1)]
@@ -710,4 +712,71 @@ def verge(grid,seed=21):
         z=height_at(grid,x,y)
         r=g.uniform(.018,.078)
         bays.block(m,(x,y,z-.34*r),g,r,WHITE if j%3==0 else SILT,g.uniform(.63,.85))
+    return m
+
+
+def web_edge(i):
+    """Carve both sides of one torn gore. The ribs die inside the broken courses."""
+    import bloom_ay as bloom
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"dome hem {i}")
+    span=math.pi/20
+    limit=HEM[i]*math.pi/20
+    def shell_at(u,t,depth):
+        return roots.direction(u)*(8.7-depth)*math.cos(t)+[0,0,6.65+(7.743-depth)*math.sin(t)]
+    # Tie the outer voussoirs together. The inner moulding ends just short of
+    # the moulding in the adjacent bay, exposing a thin dark bed at each joint.
+    for j in range(1,HEM[i]+1):
+        phi=j*span
+        p=np.stack([shell_at(u,phi,.004) for u in np.linspace(.0,span,7)])
+        if phi<1.49:
+            bloom.bead(m,p,.047,FLOOD,(0,0,1),.63,n=6)
+        if i in (0,1,2,3,15,16,17,18,19) and j<HEM[i]:
+            t=np.linspace(0.,1.,7)
+            for hand in (-1,1):
+                q=np.stack([shell_at(.5*span+hand*span*.4*math.sin(math.pi*v),
+                                     phi+.144*v,-.009) for v in t])
+                bloom.bead(m,q,.029,FLOOD,(0,1,0),.82,n=5)
+    angles=np.linspace(0.,limit,HEM[i]*2+1)
+    for depth in (-.042,.604):
+        for u in (.021,span-.021):
+            p=np.stack([shell_at(u,v,depth) for v in angles])
+            bloom.bead(m,p,.087,FLOOD,roots.direction(u+math.pi/2),.83,n=7)
+    if limit<1.5:
+        for j in range(11):
+            u=g.uniform(0,span)
+            pos=shell_at(u,limit,g.uniform(.083,.492))
+            bays.block(m,pos,g,g.uniform(.072,.19),FLOOD,g.uniform(.47,.97))
+        side=roots.direction(span*.5-math.pi/2)
+        for j in range(5):
+            u=g.uniform(.01,.14)
+            at=shell_at(u,limit,.47)
+            d=-roots.direction(u)
+            end=g.uniform(1.02,2.89)
+            t=np.linspace(0.,1.,13)
+            p=at+t[:,None]*[0.,0.,-end]+d*(.293*np.sin(t*2.7))[:,None]+side*(.19*np.sin(t*6+j))[:,None]
+            roots._root(bays.m_cover(m),p,.056*(1-t*.94),6,u,.81)
+            for k in (0,4,7,10):
+                roots._ivy(m,g,p[k],d,g.uniform(.17,.4),g.uniform(.41,.93))
+            roots._rosette(bays.m_cover(m),g,at,.56)
+    return m
+
+
+def margin(grid,seed):
+    """Graded grit, stone flakes and moss in the seam alongside the track."""
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"verge {seed}")
+    for j in range(29):
+        y=g.uniform(-15.9,-1.03)
+        x=trail(y)+(-1)**seed*g.uniform(.72,1.49)
+        at=np.array([x,y,height_at(grid,x,y)])
+        r=g.uniform(.055,.214)
+        bays.block(m,at-[0,0,r*.39],g,r,FLOOD,g.uniform(.49,.89))
+        for k in range(2):
+            u,v=at[:2]+g.uniform(-.27,.27,2)
+            bays.block(m,(u,v,height_at(grid,u,v)-.013),g,g.uniform(.031,.064),SILT,.66)
     return m

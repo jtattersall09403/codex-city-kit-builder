@@ -123,126 +123,6 @@
     "fixed": "Seven intersecting growths root through the paving at each patch. Their living tips light the floor."
   },
   {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "leaf at foot",
-    "item": "Skyrim.esm:108160",
-    "goods": "shelf-slide-0-goods-0"
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "volume on left return",
-    "item": "Skyrim.esm:01ACB9",
-    "goods": "shelf-slide-1-goods-1"
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "upper right volume",
-    "item": "Skyrim.esm:0FF7D1",
-    "goods": "shelf-slide-2-goods-2"
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "exposed spines on the hillside",
-    "fixed": "Half-buried courses of waterlogged bindings make up the bank itself. Separate finds rest on projecting shelf ends."
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "book rows in the high presses",
-    "fixed": "Bronze guards hold the swollen mass across each ruined board."
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:109112",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:01ACB9",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-hillside-of-books.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:0FF7D1",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "white lamp crystals",
-    "fixed": "The tips are set into the fixed light fitting on its carved stone stand."
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "book rows in the high presses",
-    "fixed": "Bronze guards hold the swollen mass across each ruined board."
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:109112",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:01ACB9",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "dry shelf volumes",
-    "item": "Skyrim.esm:0FF7D1",
-    "goods": "dry-board-goods-0"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "pile below the shelves",
-    "fixed": "This is the upper edge of the compacted bank below the reading floor."
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "loose reading material",
-    "item": "Skyrim.esm:01ACB9",
-    "goods": "reading-table-goods-1"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "loose reading material",
-    "item": "Skyrim.esm:033761",
-    "goods": "reading-table-goods-1"
-  },
-  {
-    "picture": "library-the-shelves-that-stand.jpg",
-    "where": "library",
-    "thing": "loose reading material",
-    "item": "Skyrim.esm:04C3C6",
-    "goods": "reading-table-goods-1"
-  },
-  {
-    "picture": "library-through-the-books.jpg",
-    "where": "BookTunnels",
-    "thing": "bindings overhead and along both sides",
-    "fixed": "The ends of compressed courses form the two walls and the arch itself."
-  },
-  {
     "picture": "sculptor-into-the-court.jpg",
     "where": "SculptorsCourt",
     "thing": "gold centre of flower",
@@ -310,5 +190,349 @@
     "where": "theatre",
     "thing": "white crystal outcrops",
     "fixed": "Seven intersecting growths root through the paving at each patch. Their living tips light the floor."
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Breathing Water",
+    "item": "Skyrim.esm:01B236",
+    "goods": "teaching-shelf-0-goods-0"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Spell Tome: Oakflesh",
+    "item": "Skyrim.esm:09E2A8",
+    "goods": "teaching-shelf-0-goods-0"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "The Black Arts On Trial",
+    "item": "Skyrim.esm:01B011",
+    "goods": "teaching-shelf-1-goods-1"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Spell Tome: Muffle",
+    "item": "Skyrim.esm:0A270F",
+    "goods": "teaching-shelf-1-goods-1"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Catalogue of Armor Enchantments",
+    "item": "Skyrim.esm:02F83B",
+    "goods": "teaching-shelf-3-goods-2"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Reality & Other Falsehoods",
+    "item": "Skyrim.esm:01AFCC",
+    "goods": "teaching-shelf-3-goods-2"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "The Lunar Lorkhan",
+    "item": "Skyrim.esm:01AFCD",
+    "goods": "teaching-shelf-4-goods-3"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Spell Tome: Stoneflesh",
+    "item": "Skyrim.esm:0A26E3",
+    "goods": "teaching-shelf-4-goods-3"
+  },
+  {
+    "picture": "gandranen-path.jpg",
+    "where": "library",
+    "thing": "The Wolf Queen, v8",
+    "item": "Skyrim.esm:01ACFD",
+    "goods": "shelf-slide-0-goods-4"
+  },
+  {
+    "picture": "gandranen-path.jpg",
+    "where": "library",
+    "thing": "The Locked Room",
+    "item": "Skyrim.esm:01B019",
+    "goods": "shelf-slide-1-goods-5"
+  },
+  {
+    "picture": "gandranen-path.jpg",
+    "where": "library",
+    "thing": "16 Accords of Madness, v. IX",
+    "item": "Skyrim.esm:01AFB3",
+    "goods": "shelf-slide-2-goods-6"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Spell Tome: Transmute Mineral Ore",
+    "item": "Skyrim.esm:109112",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Twin Secrets",
+    "item": "Skyrim.esm:02F839",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Spell Tome: Clairvoyance",
+    "item": "Skyrim.esm:0FF7D1",
+    "goods": "dry-board-goods-0"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "Brief History of the Empire, v1",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "roll of paper",
+    "item": "Skyrim.esm:033761",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "inkwell",
+    "item": "Skyrim.esm:04C3C6",
+    "goods": "reading-table-goods-1"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Last King of the Ayleids",
+    "item": "Skyrim.esm:01AD09",
+    "goods": "shelf-ruins-goods-0"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Treatise on Ayleidic Cities",
+    "item": "Skyrim.esm:01ADB4",
+    "goods": "shelf-ruins-goods-0"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Antecedants of Dwemer Law",
+    "item": "Skyrim.esm:01B22F",
+    "goods": "shelf-ruins-goods-0"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Argonian Account, Book 1",
+    "item": "Skyrim.esm:01AFD7",
+    "goods": "shelf-marsh-goods-1"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Argonian Account, Book 2",
+    "item": "Skyrim.esm:01ACE7",
+    "goods": "shelf-marsh-goods-1"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Argonian Account, Book 3",
+    "item": "Skyrim.esm:01AFFC",
+    "goods": "shelf-marsh-goods-1"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Argonian Account, Book 4",
+    "item": "Skyrim.esm:01ACE8",
+    "goods": "shelf-marsh-goods-1"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Ancestors and the Dunmer",
+    "item": "Skyrim.esm:01B22D",
+    "goods": "shelf-travels-goods-2"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Ahzirr Traajijazeri",
+    "item": "Skyrim.esm:01AFF3",
+    "goods": "shelf-travels-goods-2"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "A Dance in Fire, v1",
+    "item": "Skyrim.esm:01AFC0",
+    "goods": "shelf-travels-goods-2"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Olaf and the Dragon",
+    "item": "Skyrim.esm:0EB090",
+    "goods": "shelf-sky-goods-3"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Atlas of Dragons",
+    "item": "Skyrim.esm:0FF227",
+    "goods": "shelf-sky-goods-3"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "The Wispmother",
+    "item": "Skyrim.esm:083B3B",
+    "goods": "shelf-sky-goods-3"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "The Third Era Timeline",
+    "item": "Skyrim.esm:0ED04F",
+    "goods": "case-0-goods-4"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "2920, Evening Star, v12",
+    "item": "Skyrim.esm:01ACE4",
+    "goods": "case-0-goods-4"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Mythic Dawn Commentaries 4",
+    "item": "Skyrim.esm:086EFB",
+    "goods": "case-0-goods-4"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "The Nightingales Vol. 2",
+    "item": "Skyrim.esm:0F68AD",
+    "goods": "case-1-goods-5"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "The Dreamstride",
+    "item": "Skyrim.esm:09DE3D",
+    "goods": "case-1-goods-5"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "The Rear Guard",
+    "item": "Skyrim.esm:01B000",
+    "goods": "case-1-goods-5"
+  },
+  {
+    "picture": "gandranen-stand.jpg",
+    "where": "BookTunnels",
+    "thing": "Spell Tome: Waterbreathing",
+    "item": "Skyrim.esm:0A26E6",
+    "goods": "reading-stand-goods-6"
+  },
+  {
+    "picture": "gandranen-packs.jpg",
+    "where": "BookTunnels",
+    "thing": "scroll of bane of the undead",
+    "item": "Skyrim.esm:0218F2",
+    "goods": "floor-goods-7"
+  },
+  {
+    "picture": "gandranen-packs.jpg",
+    "where": "BookTunnels",
+    "thing": "gold ingot",
+    "item": "Skyrim.esm:05AD9E",
+    "goods": "floor-goods-7"
+  },
+  {
+    "picture": "gandranen-packs.jpg",
+    "where": "BookTunnels",
+    "thing": "lesser soul gem",
+    "item": "Skyrim.esm:02E4E5",
+    "goods": "floor-goods-7"
+  },
+  {
+    "picture": "gandranen-packs.jpg",
+    "where": "BookTunnels",
+    "thing": "petty soul gem",
+    "item": "Skyrim.esm:02E4E3",
+    "goods": "floor-goods-7"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "roll of paper",
+    "item": "Skyrim.esm:033761",
+    "goods": "finished-hall-bench-1-goods-10"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "Brief History of the Empire, v1",
+    "item": "Skyrim.esm:01ACB9",
+    "goods": "finished-hall-press-2-goods-11"
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "the few that were shelved by hand",
+    "item": "Skyrim.esm:0B9BE0",
+    "goods": "finished-hall-press-2-goods-11"
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "waterlogged rows above the open shelf",
+    "fixed": "The loose teaching copies are on the open course. The ruined bindings stuck to the shelves and each other are part of the press."
+  },
+  {
+    "picture": "gandranen-gallery.jpg",
+    "where": "library",
+    "thing": "the lidded urn and coffer",
+    "fixed": "The 70 cm stone jar and full-size stone chest are furnishings."
+  },
+  {
+    "picture": "gandranen-stand.jpg",
+    "where": "BookTunnels",
+    "thing": "crystal tips",
+    "fixed": "The two crystals are set into the reading stand and light the book."
+  },
+  {
+    "picture": "gandranen-packs.jpg",
+    "where": "BookTunnels",
+    "thing": "three tied sacks",
+    "fixed": "These are held storage containers. The scroll, metal and gems beside them are loose."
+  },
+  {
+    "picture": "gandranen-aisle.jpg",
+    "where": "BookTunnels",
+    "thing": "damaged books in the fallen press",
+    "fixed": "Mould and broken shelf stone bind the mass together. Individual salvageable books have their own item rows."
+  },
+  {
+    "picture": "gandranen-tablets.jpg",
+    "where": "BookTunnels",
+    "thing": "tablet course",
+    "fixed": "The surviving clay reliefs are built into the archive. The eroded ends are sunk in the masonry."
   }
 ]

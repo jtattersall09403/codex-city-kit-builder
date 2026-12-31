@@ -265,6 +265,9 @@ def test_takeable_reading_stock_is_reachable_and_fits(kit):
     measured = {q['id']: np.subtract(q['hi'], q['lo'])
                 for q in map(json.loads, (core/'measures.jsonl').read_text().splitlines())}
     measured.update({k: v['size'] for k,v in json.loads((core/'held.json').read_text())['things'].items()})
+    titles = {r['id'] for r in map(json.loads, (core/'books.jsonl').read_text().splitlines())}
+    for item in titles:
+        measured.setdefault(item, (.26, .32, .06))  # Explorer's fallback for unmeasured editions
     shelves = {r['id']: r for r in json.loads((floor/'room.json').read_text())['reserves']
                if r['id'].startswith('shelf-slide-')}
     items = {r['put']['on']: r for r in json.loads((floor/'furnish.json').read_text())['things']
@@ -276,6 +279,14 @@ def test_takeable_reading_stock_is_reachable_and_fits(kit):
         item, = row['items']
         assert any(r.get('item') == item and r.get('goods') == row['id'] for r in audit)
         assert np.all(np.sort(measured[item][:2]) <= np.sort(top['extent'][:2]))
+    below = json.loads((show/'draft/rooms/BookTunnels/furnish.json').read_text())['things']
+    copies = [(row['id'], item) for row in [*items.values(), *below]
+              for item in row.get('items', ()) if item in titles]
+    assert len({item for _,item in copies}) >= 24
+    audited = {(r.get('goods'),r.get('item')) for r in audit}
+    assert set(copies) <= audited
+    desk, = [r for r in below if r.get('put',{}).get('on')=='reading-stand']
+    assert desk['items']==['Skyrim.esm:0A26E6']
     # A hand must reach the dry board past the guards above and below it.
     stock, works = kit
     m = works.bookcase(seed=9, clear=(2,))

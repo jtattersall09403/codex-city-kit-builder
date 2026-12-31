@@ -52,6 +52,10 @@ def outside():
     P.put("AyDomeBank",lambda: deck,0,0,G)
     import fall_ay
     fall_ay.scatter(P,grid)
+    for j in range(20):
+        P.put(f"AyGore{j}",lambda j=j:L.web_edge(j),0.,0.,G,j*math.pi/20)
+    for j in range(4):
+        P.put(f"AyLitter{j}",lambda j=j:L.margin(grid,j),0.,0.,G)
     P.shelf_tops = []
     lessons = [
         ("01B236","09E2A8","Breathing Water and Oakflesh"),
@@ -258,7 +262,7 @@ def inside():
             why="a seat for scholars",tried="timber seats rot in the ruins")
     for i,(x,y,t) in enumerate(((8.39,-6.84,pi),(10.72,-12.2,0.))):
         h.thing(("lost-press","buried-side")[i],f"AyVellumPress{i}",
-                lambda i=i:A.press(1.8,"rolls",15+i,.94 if i else .53),x,y,1.4,t,role="store",size=(1.8,.46,2.03),
+                lambda i=i:A.press(1.8,"rolls",15+i,.58 if i else .53),x,y,1.4,t,role="store",size=(1.8,.46,2.03),
                 why="scroll niches in the brothers' refuge",tried="no held press fits this stone library")
     for i,(x,y,z,t) in enumerate(((-1.,-24.49,6.9,-pi/2),(1.,-19.88,6.02,pi/2),
                                   (-1.,-14.,4.6,-pi/2),(-1.,-9.5,3.35,-pi/2),(1.,-4.9,1.91,pi/2),
@@ -367,4 +371,13 @@ CLOSE["inside"].update({
     "on-clay": ((.26,-4.02,1.14),(1.1,-3.5,1.12),28,-.92),
     "the-king": ((-.67,-6.08,2.13),(.15,.07,1.72),19,-.88),
     "vault-ribs": ((.29,-18.86,5.62),(-.19,-15.6,7.42),18,-1.17),
+})
+CLOSE["outside"].update({
+    "the-hem": ((-5.6,-4.3,8.29),(-6.23,1.2,11.9),29),
+    "ribs-of-the-shell": ((10.23,-1.69,7.07),(7.21,1.59,10.21),25),
+    "the-western-shoulder": ((-12.,-4.27,6.83),(-6.92,.2,9.7),24),
+    "where-the-rib-fell": ((-4.67,-13.1,2.41),(-3.74,-9.31,3.3),23),
+    "the-banks": ((-.02,-16.53,1.86),(1.62,-12.47,1.41),26),
+    "along-the-worn-edge": ((.46,-14.94,2.19),(-2.,-11.68,2.02),28),
+    "eastern-shore": ((-2.27,-20.99,1.71),(.87,-9.,4.21),22),
 })

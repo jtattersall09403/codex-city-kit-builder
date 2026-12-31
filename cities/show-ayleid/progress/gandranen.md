@@ -24,6 +24,8 @@ Take the left fork to the reading stand. The only item on it is *Spell Tome: Wat
 
 Vellum rolls fill the middle aisle. The three abandoned packs are off to the right.
 
+![The three sacks and loose finds in the side aisle](gandranen-packs.jpg)
+
 ![Looking down the second flight between the rolls](gandranen-rolls.jpg)
 
 The final flight passes clay tablets. Beyond the bronze and crystal arch the shelves end and the tomb begins.

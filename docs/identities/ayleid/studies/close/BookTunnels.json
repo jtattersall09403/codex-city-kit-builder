@@ -21,197 +21,192 @@
   "before-the-throne.jpg"
  ],
  "renders_sha": [
-  "b1b2f7ff13c2d90b62f1365dd8e916721f1e6b299c7d53b47d91fd3f78550032",
-  "7472b0ca71df01485b825802429b034e1a72ecf8e16e80c95e003a8071d033db",
-  "379e0472a57be335019d06c12f8b04366e6cc351b69ca6e9d8640bceb55ff318",
-  "0e1585e0e74266618f85e2b2f9914d8107665b6ed1bbd96ec065214ee757001b",
-  "52bd7ec8b34f372052bad63328596c1f2cfc75b796c0ebb313b48349367ce201",
-  "3226775b461dd6072301b0bb5c881da65f30945bad407b0cb0f3eb226e92c15c",
-  "ed067bafc65bcade0d018eb3cfcd1e4c21bcb712ced19737d4bd4f880fdb7b3d",
-  "a2880e05c95bf11032b07e63c1504b5bcc51e8cadc83a5c3412195dcd2454a83",
-  "7f39243dbb469561574a1779f4a655b50247c4501b243d6e29d52d5b6ddee5b8",
-  "5f6003ab53aa059c9cfd59ffd9feebf4cbb2eedcdeb0dd09711d4034021a2f5d",
-  "0afba888757a261eab9897433706b128d6af5757c8ccbd196b673b2cf1a1decf",
-  "b554eff1f06cd8c9bef60d7f5b16a674a0c8315c64b832d7280fa0d0b4003c56",
-  "b8ccfd1fc92f56f2085e2ba1a3bff0bc765f10448cafb60eb0fcf93ced2ec761",
-  "d3622ce4f27d56e199c0ce75019f2261b070264327a9a7534def1ecff60ca303",
+  "ec6d36cdaaf7f13c819611b50108c299bba3186d518a81d8cccd8f2497ac4d5e",
+  "c2eb9cb8548619383fc242662939f7d741fdb8f781b601bed53d6bdfe7d56cce",
+  "274381f281e5a324011070b0ce5616c10897d14f8319d51ac3c5af68221038aa",
+  "3d2c0e1b45528b8bf8981297ee2f45194e406dc24f6b97cc4a0966557575188a",
+  "c6f0be1e3376d5ed1867625d7e690d1965782d0fcb4f47e48622122738671f95",
+  "8028c2eac09de1474207d35725fa08ea0e2719e37dd96c1e5d6acb984c0b214f",
+  "bd95bd00e41af19497e040b8aed376b3b638a57e8e9e8d83d7d9178db484898a",
+  "442c419fe34decc44a032eb84779700cd4763349f367fb59f339b5dcaf0e1363",
+  "6f094ed623fa96e867bb86ad87631cbbd44a82802e0beb4ce5179121e97c3c06",
+  "72eee7857c7da2e69d80908767d3bcebc425089bd74f7f28b9a74984dba70e02",
+  "84ff4d74fef2308534de5b4b6821491d7d3a38df4522242c5f4716427329e5e3",
+  "d0020d0b334dcd15ae73bb26b616d57e22b08264581ce51a39285eaafd8d25ef",
+  "61bada1aabc37889d096fddbfdf87cd4dceb7f9a26a7e77fe45a65b3c1d1e49c",
+  "57a865c6972a4ab270c58096c4cdd8c6ec6ecc3ca9df357ea4a83ce53aa12351",
   "e88435d929e5b249291ccd291569203fc73d1853c23d17e1bc0078cd1e0b8cf1",
   "d056c05c26dff165144081b6d47de32f56e67437614c6f6388ff922950bbc262",
   "9e5d989a5972ea14033ad6b26d46c814620b5306da72509f22178d45972067ca"
  ],
  "whole": {
-  "says": "Layered stone fans and carved shelf ends frame a strong descent. Long empty shelf runs and uniform geometric books leave the near field sparse. The study has finer wear, overlapping contents and damp growth from foreground to threshold.",
-  "score": 62
+  "score": 72,
+  "says": "The ribs, fluted shelf supports and successive landings give the descent depth. Bare stretches of shelf, identical gilt marks, sharp clean edges and little accumulated wear thin out the foreground. The distant threshold loses definition against the repeated arches."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Rounded leather spines with gilt twigs, raised bands and abraded turns.",
+   "shows": "Rounded leather bindings with fine gilt branches, raised bands and abraded corners.",
    "ours": [
-    3,
     0,
-    7,
-    4
+    0,
+    4,
+    3
    ],
    "render": 9,
-   "there": "Green bindings with gold stripes and a sharp longitudinal ridge.",
-   "says": "Study has fine tooling, rounded raised joints and granular wear. Ours has two plain strips on flat facets.",
-   "score": 37
+   "there": "Purple spine with angular shoulders, gold bands and central ring.",
+   "says": "Gilt lines blur across the facets. The study has raised cords, fine tooling and wear concentrated at the folds.",
+   "score": 58
   },
   {
    "square": "A2",
-   "shows": "Uneven page ends nestled between scuffed coloured bindings.",
+   "shows": "Page blocks with torn, curling leaves and uneven cover overhangs.",
    "ours": [
-    0,
-    5,
     4,
-    10
+    1,
+    8,
+    5
    ],
-   "render": 9,
-   "there": "Squared ochre ends with regular grid texture.",
-   "says": "Study has separate buckled sheets and overhanging covers. Ours reads as a single fabric block.",
-   "score": 29
+   "render": 10,
+   "there": "Stacks of overlapping books with flush ochre page ends.",
+   "says": "The paper reads as solid blocks. The study separates individual leaves and breaks the silhouette at the corners.",
+   "score": 49
   },
   {
    "square": "A3",
-   "shows": "Books and scrolls forming a continuous vault, laid radially.",
-   "ours": [
-    1,
-    0,
-    9,
-    8
-   ],
+   "shows": "Vault built of books curving into rolls.",
+   "ours": null,
    "render": 14,
-   "there": "Ribs fan across mottled stone.",
-   "says": "Owner removed the overhead book masonry.",
+   "there": "Stone ribs replace the books.",
+   "says": "The owner expressly excluded book masonry overhead.",
    "score": null
   },
   {
    "square": "A4",
-   "shows": "Books forming the right vault haunch with exposed quires.",
+   "shows": "Mixed colours and sizes of bindings with exposed page ends next to the vault.",
    "ours": [
     5,
-    0,
-    10,
-    7
-   ],
-   "render": 14,
-   "there": "Ribs gathered at a stone springing.",
-   "says": "Owner removed the overhead book masonry.",
-   "score": null
-  },
-  {
-   "square": "B1",
-   "shows": "Projecting blue volume with battered gilded corners among russet books.",
-   "ours": [
-    4,
     4,
     9,
     9
    ],
    "render": 9,
-   "there": "A tilted banded book amongst straight standing books.",
-   "says": "Tilt helps but the study has deep cover lips, fine stamping and rubbed corners absent here.",
-   "score": 40
+   "there": "Leaning and upright green and purple books with gilt framing.",
+   "says": "Convincing overlap, but a repeated medallion and straight page edges give less individual character than the study.",
+   "score": 69
   },
   {
-   "square": "B2",
-   "shows": "Side recess sheltering buckled packs, with hanging leaves on its rough rim.",
-   "ours": [
-    2,
-    1,
-    8,
-    7
-   ],
-   "render": 7,
-   "there": "Carved wall niches behind three identical tied sacks.",
-   "says": "The shell carving adds depth. Study packs have separate pockets, straps, camping rolls and more convincing weight and grouping.",
-   "score": 54
-  },
-  {
-   "square": "B3",
-   "shows": "A pointed stone portal with a luminous jewel and branching bronze tracery.",
-   "ours": [
-    3,
-    0,
-    7,
-    9
-   ],
-   "render": 13,
-   "there": "A jewel suspended from a pointed gold-edged arch over a dark passage.",
-   "says": "Effective layered silhouette and depth. Study has much finer metal branching, framed jambs and articulated stone feet.",
-   "score": 76
-  },
-  {
-   "square": "B4",
-   "shows": "Tiered scrolls with concentric turned lips, loose ends and straps.",
-   "ours": [
-    3,
-    0,
-    9,
-    7
-   ],
-   "render": 11,
-   "there": "Mottled thick polygonal tubes with black holes.",
-   "says": "Study shows fine spiral layers and curling cut ends. Here the lip reads as solid pipe wall.",
-   "score": 34
-  },
-  {
-   "square": "C1",
-   "shows": "Damp leather volumes with moss-filled seams and tiny mushrooms.",
+   "square": "B1",
+   "shows": "Blue volume projecting from the stack, battered corners, broken gilding and frayed paper.",
    "ours": [
     1,
+    6,
     4,
-    7,
     10
    ],
    "render": 10,
-   "there": "Tumbled dark books below a snapped shelf.",
-   "says": "The fall has depth but individual books remain pristine blocks. Study shows age through split corners and growth rooted between volumes.",
-   "score": 31
+   "there": "A projecting purple volume with a gilt flower on the board.",
+   "says": "The decorated cover ends flush at clean corners. The study gives the board thickness, a torn lip and fraying at the hinge.",
+   "score": 61
+  },
+  {
+   "square": "B2",
+   "shows": "Arched pack recess with trailing leaves and three buckled packs under rolled bedding.",
+   "ours": [
+    2,
+    2,
+    7,
+    7
+   ],
+   "render": 7,
+   "there": "A shallow blind arch with a fan at its crown and three sack proxies at the base.",
+   "says": "Counting the built recess only. Carved trim has depth but the flat back, clean base and empty reveals lack the layered, weathered threshold of the study.",
+   "score": 63
+  },
+  {
+   "square": "B3",
+   "shows": "Staggered rows of tied scrolls with ends pointing along the aisle.",
+   "ours": [
+    0,
+    4,
+    3,
+    9
+   ],
+   "render": 4,
+   "there": "Rows of loose hollow rolls at different depths.",
+   "says": "The shelves have good overlap but the scrolls lack visible ties, tails and variation in tightness.",
+   "score": 60
+  },
+  {
+   "square": "B4",
+   "shows": "Projecting parchment ends with curled inner leaves and loose flaps.",
+   "ours": [
+    5,
+    3,
+    10,
+    8
+   ],
+   "render": 11,
+   "there": "Broad polygonal rims with a single dark seam and hollow centres.",
+   "says": "The ends read as thick pipes. The study shows thin nested turns, uneven tears and projecting outer leaves.",
+   "score": 44
+  },
+  {
+   "square": "C1",
+   "shows": "Decaying bindings with moss and small mushrooms between scuffed edges.",
+   "ours": [
+    6,
+    4,
+    10,
+    8
+   ],
+   "render": 10,
+   "there": "Fallen books under a broken shelf with speckling across their covers.",
+   "says": "The books lack local decay. The study builds up moss, fungus and lifted leather in the damp joints.",
+   "score": 41
   },
   {
    "square": "C2",
-   "shows": "Worn step ends at the landing, leaf debris collected in the corner.",
+   "shows": "Worn landing edge with leaf litter where the side passage meets the descent.",
    "ours": [
-    3,
+    2,
     6,
-    7,
+    6,
     10
    ],
-   "render": 4,
-   "there": "Jointed stone treads meeting a paved landing between carved rails.",
-   "says": "Study has more irregular rims and debris caught at the edges. Our joints and mottling carry the centre.",
-   "score": 74
+   "render": 2,
+   "there": "Jointed landing slabs with reflective patches and gold lines.",
+   "says": "Good stone grain but straight, bare margins lack the battered step shoulder and debris trapped along the edge.",
+   "score": 76
   },
   {
    "square": "C3",
-   "shows": "Staggered wet stone treads with rounded battered noses and deep joints.",
+   "shows": "Descending steps of jointed stone with rounded lips, nicks and pools of reflected light.",
    "ours": [
-    3,
+    4,
     6,
     7,
     10
    ],
    "render": 5,
-   "there": "Staggered joints with glints across textured stone.",
-   "says": "Strong surface response but the study noses are individually worn and visibly rounded. Our straight edges flatten the descent.",
-   "score": 81
+   "there": "Jointed steps with pitted highlights and staggered seams.",
+   "says": "The wet surface works. Straight leading edges lack the rounded wear and isolated chips that separate each tread in the study.",
+   "score": 83
   },
   {
    "square": "C4",
-   "shows": "Clay slabs bearing raised stems and leaves, worn margins, growth in joints.",
+   "shows": "Thick clay tablets with chipped corners, inset borders and branching leaf relief.",
    "ours": [
-    2,
-    1,
-    5,
+    6,
+    0,
+    10,
     6
    ],
    "render": 12,
-   "there": "A straight block of clay with three angular leaf pairs.",
-   "says": "Study has a continuous stem, modeled veins, border, chipped shoulders and crevice growth. Our mark and silhouette are sparse.",
-   "score": 43
+   "there": "Bevelled clay block with a few angular leaf cuts.",
+   "says": "The study has branching relief, recessed framing and crumbling edges. The sparse cuts and broad planar bevel leave the block looking unfinished.",
+   "score": 51
   }
  ],
- "whole_sha": "0ccdd9696473df388bf6aa03472c5f363cb7dfb8bb74719a9e5a274cd95b6924"
+ "whole_sha": "5d7d1e211522b58961b8e58bbb5452d65a37678600a1722d7f8d72206aa448c7"
 }

@@ -321,6 +321,45 @@ def worn(n=1024, seed=71):
     return C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(.55+.12*cloud-.1*fine, .2, .9).astype("f4"), 3.2, None, None
 
 
+def bindings(n=1024):
+    """Four columns of hand-bound books. Spine, cut paper, front and rear boards."""
+    y,x=np.mgrid[:n,:n].astype("f4")/n
+    row=(4*y).astype(int)
+    panel=(4*x).astype(int)
+    u,v=x*4%1,y*4%1
+    noise=lambda seed,lo,hi: field.noise(seed,lo,hi,.9,shape=(n,n))
+    grain=noise(173,83,407)
+    damp=noise(179,5,31)
+    fold=noise(193,16,103)
+    def line(z,width):
+        return np.exp(-(z/width)**2)
+    rim=np.minimum(np.minimum(u,1-u),np.minimum(v,1-v))
+    edge=line(rim-.078,.008)+.61*line(rim-.117,.004)
+    gilt=np.array([.76,.45,.134])
+    leather=np.array([[.187,.038,.019],[.035,.107,.099],[.107,.047,.019],[.07,.037,.086]])[row]
+    wear=np.clip(.73*grain+.44*fold+.51*damp+.98*line(rim,.14),0.,1.)
+    leather=leather*(1+.34*fold+.24*grain)[...,None]+wear[...,None]*[.127,.066,.024]
+    x0,y0=u-.5,v-.5
+    a=np.arctan2(y0,x0)
+    stamp=line(np.hypot(x0,y0)-.164-.046*np.cos((4+row*2)*a),.009)
+    stamp+=line(abs(x0)+abs(y0)-.314,.006)
+    cords=line(np.sin((v-.135)*np.pi*(row+2)/.73),.104)
+    spine=line(abs(x0)-.388,.018)+cords+.8*line(abs(y0)-.326,.008)
+    spine+=line(np.hypot(x0*.46,y0)-.098-.021*np.cos(4*a),.011)
+    ink=np.where(panel==0,spine,stamp+edge)
+    foil=np.clip(ink*(.76+.26*fold-.31*grain),0.,1.)
+    c=field.mix(leather,gilt,foil)
+    h=.00036*fold+.00019*grain+.0019*ink-.001*line(rim,.049)
+    # Close, irregular parallel leaves, dark at the glued corners and offsets.
+    stripes=np.sin(2*np.pi*(u*(34+row*3)+.106*fold+.24*np.sin(6*v)))
+    paper=(.82+.13*stripes-.11*damp+.084*grain-.16*line(rim,.11))[...,None]*[.58,.419,.223]
+    pages=(panel==1)&(abs(x0)<.404)
+    c=np.where(pages[...,None],paper,c)
+    h=np.where(pages,-.003+.00032*stripes,h)
+    gloss=np.where(pages,.09,.28+.49*foil)
+    return c.clip(0,1).astype("f4"),h.astype("f4"),gloss.astype("f4"),1.21
+
+
 def books(n=2048, seed=61):
     """A wall of pressed books seen end on: spines and page edges in courses that sag and swell, damp at the joints. 2 m across."""
     g = np.random.default_rng(seed)
@@ -417,6 +456,7 @@ ALL = dict(
     AyWash=lambda: _alpha(stains.stains(colours={'run-red':(68,73,39),'run-blue':(61,73,36),
                                                   'moss':(86,91,40),'moss-2':(73,84,49),
                                                   'slick':(85,89,54),'dry':(125,114,87)})),
+    AyCodex=lambda: plain(bindings()),
     AyTufa=lambda: plain(tufa()),
     AyChased=lambda: plain(chased_silver()),
     AyQuartz=lambda: plain(quartz()),

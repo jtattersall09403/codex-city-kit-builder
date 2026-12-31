@@ -7,15 +7,15 @@ import numpy as np
 
 import bays
 import works_ay as W
-from deposits_ay import CORDS, PAGES, SPRING
+from deposits_ay import SPRING
 from lite.mesh import Mesh
-from stock import BOOK, BRONZE, PAVE, TRIM, WHITE, slab, sweep
+from stock import CODEX, BRONZE, PAVE, TRIM, WHITE, slab, sweep
 
 
 def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=False):
     """One damaged binding, foot centred on at. Tilt towards +X before yaw.
     A quarter turn lays it flat, projecting from at out to +height in X.
-    Each texture island is one binding from the upper row of AyBook.
+    One row of AyCodex supplies the boards, joints and fore-edge.
     """
     w, d, h = thick/2, depth/2, height
     c, s = math.cos(lean), math.sin(lean)
@@ -27,47 +27,44 @@ def volume(m, g, at, thick=.078, depth=.23, height=.31, lean=0., yaw=0., pages=F
     a = np.array([[-w,-d,0], [w,-d,0], [w,d,0], [0,d+.012,0], [-w,d,0]])
     p = np.vstack((a, a+[0,0,h]))*[sign,sign,1] @ T + at
     p[:,2] += abs(w*s)
-    spine = CORDS[g.integers(len(CORDS))]
-    leaf = PAGES[g.integers(len(PAGES))]
-    hue = np.array(((1.,.84,.62),(.49,.8,.93),(1.,.5,.34),(.55,.84,.56),
-                    (.74,.59,.62),(1.,.92,.81))[g.integers(6)]) * g.uniform(.73,1.)
-    paper = np.array((1.,.92,.74))*g.uniform(.62,1.)
-    faces, maps, tones = [], [], []
-
-    def panel(ids, island, tint, low=.97, high=.998):
-        i,j = island
+    row=g.integers(4)
+    cover=2+g.integers(2)
+    hue=np.array(((1.,.84,.62),(.49,.8,.93),(1.,.5,.34),(.55,.84,.56),
+                  (.74,.59,.62),(1.,.92,.81))[g.integers(6)])*g.uniform(.87,1.19)
+    paper=np.array((1.,.92,.74))*g.uniform(.82,1.23)
+    faces,maps,tones=[],[],[]
+    def panel(ids,col,tint,left=.022,right=.978):
         faces.append(p[list(ids)])
-        maps.append(((i,low),(i,high),(j,high),(j,low)))
+        maps.append([((col+u)/4,(row+v)/4) for u,v in
+                     ((left,.022),(right,.022),(right,.978),(left,.978))])
         tones.append(tint)
-
-    l,r = spine
-    mid = (l+r)/2
-    panel((2,3,8,7),(l,mid),hue)
-    panel((3,4,9,8),(mid,r),hue)
-    panel((0,1,6,5),leaf,paper)
-    panel((5,6,7,9),leaf,paper)
-    panel((4,2,1,0),leaf,.68*paper)
-    panel((7,8,9,9),spine,hue)
-    panel((4,3,2,2),spine,.69*hue)
+    panel((2,3,8,7),0,hue,.022,.5)
+    panel((3,4,9,8),0,hue,.5,.978)
+    panel((0,1,6,5),1,paper)
+    panel((5,6,7,9),1,paper)
+    panel((4,2,1,0),1,.68*paper)
+    panel((7,8,9,9),0,hue)
+    panel((4,3,2,2),0,.69*hue)
     for i,j in ((1,2),(4,0)):
-        panel((i,j,j+5,i+5),(mid-.017,mid+.017),hue,.974,.994)
-    # Gilt bands stand just proud of the two halves of the rounded back.
+        panel((i,j,j+5,i+5),cover,hue)
+    # Shallow raised cords. The small return keeps the ridge from looking
+    # painted on, especially where the spine is turned into the aisle.
     if g.random()<.52:
-        for z in (.14,.86):
+        for z in (.128,.85):
             for k in (2,3):
-                a,b = p[k:k+2]+T[1]*sign*.0014
-                t = T[2]*h
-                faces.append([a+t*z,b+t*z,b+t*(z+.047),a+t*(z+.047)])
-                maps.append(((.016,.98),(.067,.98),(.067,.99),(.016,.99)))
-                tones.append((1.,.64,.24))
+                a,b=p[k:k+2]+T[1]*sign*.0022
+                t=T[2]*h
+                faces.append([a+t*z,b+t*z,b+t*(z+.025),a+t*(z+.025)])
+                maps.append(((.336,.07),(.365,.07),(.365,.09),(.336,.09)))
+                tones.append((1.,.71,.31))
     ix = [0,1,2,0,2,3]
-    m.tris(BOOK,np.asarray(faces)[:,ix],np.asarray(maps)[:,ix],np.repeat(np.asarray(tones)[:,None,:],6,1))
+    m.tris(CODEX,np.asarray(faces)[:,ix],np.asarray(maps)[:,ix],np.repeat(np.asarray(tones)[:,None,:],6,1))
     return m
 
 
 def _roll(m,g,x,z,r,depth):
     """A wound sheet seen end on. Its ragged lip curls into a dark bore."""
-    a = np.linspace(0.,math.tau,10)+g.uniform(0.,math.tau)
+    a = np.linspace(0.,math.tau,15)+g.uniform(0.,math.tau)
     cs,sn = np.cos(a),np.sin(a)
     out = g.uniform(.78,1.06)*depth
     torn = g.uniform(-.004,.004,len(a))
@@ -85,6 +82,14 @@ def _roll(m,g,x,z,r,depth):
     tones = tones*(.87+.13*np.cos(a*3))[None,:,None]
     m.grid(WHITE,P,UV,np.broadcast_to(tones,P.shape),smooth=True,back=True)
     m.poly(WHITE,P[-1,-2::-1],col=.045)
+    # Trace the exposed turn of the sheet across the lip. The last turn
+    # disappears under the first instead of closing in a concentric ring.
+    t=np.linspace(.05,.97,len(a))
+    q=P[1]+(P[2]-P[1])*t[:,None]
+    q[:,1]+=.0029
+    v=.0027*np.stack([cs,0*cs,sn],1)
+    fold=np.stack([q-v,q+v])
+    m.grid(WHITE,fold,UV[1:3],col=.084,back=True)
 
 
 def _tablet(m,g,x,z,w,depth):
@@ -101,9 +106,14 @@ def _tablet(m,g,x,z,w,depth):
             a,b = i-1,i
             m.quad(WHITE,P[k][a],P[k][b],P[k+1][b],P[k+1][a],col=c*(.72+.2*k))
     m.quad(WHITE,*P[2],col=c)
-    for i in range(3):
+    # Seal and short columns of impressions vary with the tablet.
+    marks=g.integers(2,5)
+    slope=g.uniform(-.16,.16)
+    for i in range(marks):
         for s in (-1,1):
-            v = z+h*(.2+.2*i)
+            if i and g.random()<.21:
+                continue
+            v = z+h*(.14+.57*i/marks)+slope*w*s*.18
             bays.toward(m,WHITE,[(x,y+.002,v),(x+s*w*.29,y+.002,v+h*.20),
                                (x+s*w*.09,y+.018,v+h*.13)],(x,2,z+h),c*1.25)
             bays.toward(m,WHITE,[(x,y+.002,v),(x+s*w*.29,y+.002,v+h*.20),
@@ -340,6 +350,19 @@ def members(length=2.8,drop=0.,layer="books",seed=0,fork=0,radius=1.4,bend=0.,
                 lo,hi=sorted([s*radius,s*(radius-.398)])
                 slab(piece,TRIM,lo,a,hi,b,z-drop/n-.1,z+.015,.008,row=bays.band("flutes"))
                 piece.solid(((lo+hi)/2,y,z-drop/(2*n)),(hi-lo,b-a,drop/n+.04))
+            if piece.count>5500:
+                # Keep the stone and collision together, partition the rolled
+                # paper into batches with the same local origin.
+                for mat,parts in list(piece.parts.items()):
+                    if mat!=WHITE:
+                        continue
+                    batch=Mesh()
+                    for i,part in enumerate(parts):
+                        if batch.count+len(part[0])>5100:
+                            pieces[f"{key}Sheets{j}p{i}"]=batch
+                            batch=Mesh()
+                        batch.parts.setdefault(mat,[]).append(part)
+                    piece.parts[mat]=batch.parts.get(mat,[])
             pieces[key+"Press"+str(j)]=piece
     return {key:_curve(m,length,bend) for key,m in pieces.items()} if bend else pieces
 
