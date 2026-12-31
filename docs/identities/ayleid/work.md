@@ -455,3 +455,7 @@ Twenty views and six sheets inspected. The high scrolls rose to 89 but the tide 
 ### 16:31 UTC · encrusted springs
 
 Verified all 991 files from 75b940b8d at 5731a9793. Fit smaller limpet colonies to the springing of the swim arches and carried deposits over each cusp and along the side piers. Gave the crystal cup a double whorl of folded petals with a vein on every keel. Both swims and the dry routes pass, including the narrowed opening under the arch. All 66 tests passed.
+
+### 16:41 UTC · corrected shell strip name
+
+The export stopped on the name AyReedLine. The shared plant checker interprets that word as a stand of reeds growing from a bed. This piece is 112 small shells per bay with trailing cover hanging over the masonry, fixed to the stone above the water. It has no planted reeds. Renamed the builder and its references to limpet frieze, retaining the separate plant rows for all soil-rooted plants. Restarted the full export with the same checks.

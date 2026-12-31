@@ -759,7 +759,7 @@ def test_bath_upper_and_lower_orders(kit):
     from lite.cost import LIMITS
     for mesh in (bath.gallery_crown(), bath.tidal_colony(), bath.plunge_marker(),
                  bath.folded_scrolls(), bath.crust_band(), bath.cup(),
-                 bath.reef(), bath.reed_line(), bath.spring_crust(), bath.spring_crust(True),
+                 bath.reef(), bath.limpet_frieze(), bath.spring_crust(), bath.spring_crust(True),
                  bath.ledge_lily(), bath.scallops(), bath.warm_canopy()):
         assert 0 < mesh.count < LIMITS["model"]["triangles"]
         for arrays in mesh.merged().values():

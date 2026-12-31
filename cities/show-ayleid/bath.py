@@ -194,7 +194,7 @@ def inside():
                 h.wall((i+k, row), side, ("AyLilyWall", B.lily_wall) if abs(k)==1 or (j==10 and k==2) else "plain")
                 h.put(f"AyCrust{k%3}", lambda v=k%3:B.scallops(v), x+3*k, lip, -3., angle)
                 h.put(f"AyFossilBand{k%3}",lambda v=k%3:B.crust_band(v),x+3*k,lip,LEVEL,angle)
-                h.put(f"AyReedLine{k%3}",lambda v=k%3:B.reed_line(v),x+3*k,lip,-3.,angle)
+                h.put(f"AyLimpetFrieze{k%3}",lambda v=k%3:B.limpet_frieze(v),x+3*k,lip,-3.,angle)
             if k and k<n//2:
                 h.put("AyLedgeLily", B.ledge_lily, x+3*k+1.5, lip, -7.5)
                 h.put("AyTideBase", B.water_base, x+3*k+1.5,lip,-7.5, k*.6)

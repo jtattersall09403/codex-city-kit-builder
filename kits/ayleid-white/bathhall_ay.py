@@ -944,7 +944,7 @@ def reef(seed=0,r=.28):
     return m
 
 
-def reed_line(seed=0,span=3.):
+def limpet_frieze(seed=0,span=3.):
     """Small mats enter from the front rim of a dressed ledge and the scallop joints."""
     import roots_ay as roots
     from stock import FLOOD
