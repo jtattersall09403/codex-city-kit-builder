@@ -14,7 +14,7 @@ The 79 stock tests, routes, furnishings, water, pickup, material and shared work
 
 The clean build and full test suite passed on the previous review version. All 14 browser door directions passed across serial walks. The final refresh verified 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check still reports the six study rows below. Resume at Gandranen.
 
-**20:16 UTC checkpoint.** The next trial adds broken mineral bands, layered roots, better texture scale on steep soil, a sharper page and foil sheet and a lighter rolled lip. All 83 stock tests, both local routes and all 24 loose groups passed. The two latest readings are from the preceding published build.
+**20:16 UTC checkpoint.** The next trial adds broken mineral bands, layered roots, better texture scale on steep soil, a sharper page and foil sheet and a lighter rolled lip. All 83 stock tests, both local routes and all 24 loose groups passed. The two latest readings below cover this checkpoint. Export verification is underway.
 
 ## Independent readings
 
@@ -28,8 +28,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
-| [library](studies/close/library.json) | 87 | 86.25 | Eighth reading. Focus on angular rubble, the deep fractures and branching roots over the seam. |
-| [BookTunnels](studies/close/BookTunnels.json) | 87 | 84.67 | Seventh reading. Improve the growth on the sill, flaking paper edges and thin layered scroll lips. |
+| [library](studies/close/library.json) | 86 | 85.40 | Ninth reading. C3 at 78 for stains and flat mud, A2 at 80 for the angular break. Gallery 94. |
+| [BookTunnels](studies/close/BookTunnels.json) | 88 | 87.83 | Eighth reading. Improve the growth at the broken shelf (79), paper damage (81) and gilding (83). Treads and tablets 95. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
 | VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
