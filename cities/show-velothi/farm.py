@@ -38,6 +38,9 @@ def hook():
             # Stop the slabs just inside the fourteen straight wall faces.
             t = a-P/2-P/14+np.arange(14)*2*P/14
             foundations.append(Polygon(np.c_[np.cos(t),np.sin(t)]*((r-.04)/math.cos(P/14))+[x,y]))
+            for k in range(3):
+                s.put(name+"Welt"+str(k),lambda r=r,h=h,wall=wall,k=k:C.welts(r,h,wall,k),
+                      x,y,a,z)
             s.put("FlueCollar",D.flue_collar,x,y,a,z+wall+h)
             for j in range(1,14):
                 b=a+j*P/7
@@ -75,10 +78,6 @@ def hook():
                 v=(j+int(start))%6
                 s.put("WetKerb"+str(v),lambda v=v:C.verge(57+v),
                       -6+side*1.57,yy+(3.64 if side<0 else 0),side*P/2,z)
-                for k in range(2):
-                    q=(j*3+k+int(start))%8
-                    s.put("DitchLeaf"+str(q),lambda q=q:C.taro(81+q),
-                          -6+side*(2.23+.28*k),yy+.73+1.68*k,side*P/2,0.)
     s.put("WetKerb0",lambda:C.verge(57),-4.91,-21.89,0,z)
     for j in range(7):
         s.put("TrackSlabs"+str(j%3),lambda j=j:C.flags(321+j%3),-6,-28.8+j*2.72,0.,z)
@@ -98,16 +97,21 @@ def fields(pad):
             if -30<v< -19 and -13.42<u<.88:
                 continue
             if pad.distance(Point(u,v))>.87:
-                plant("rice",u,v,rng.uniform(.87,1.31))
+                plant("rice",u,v,rng.uniform(.78,1.09))
     # The nearest beds have just been transplanted. Leave open water
     # between their short rows and the taller crop farther out.
-    for i,x in enumerate((-12.7,-11.71,-10.72,-9.73,-8.74,-3.21,-2.11,-1.01,.09)):
+    for x in (-12.7,-11.71,-10.72,-9.73,-8.74,-3.21,-2.11,-1.01,.09):
         for j in range(4):
             y=-29.46+2.91*j
             if pad.distance(LineString([(x,y),(x,y+2.91)]))<.56:
                 continue
-            v=(i+j)%5
-            s.put(f"RiceStart{v}",lambda v=v:C.seedlings(seed=719+v),x,y,0,0)
+            for k in range(6):
+                plant("rice",x+rng.uniform(-.042,.042),y+k*.47,rng.uniform(.54,.86))
+    for side in (-1,1):
+        for y in np.arange(-28.,13.,1.38):
+            x=-6+side*rng.uniform(2.35,2.78)
+            if pad.distance(Point(x,y))>.74:
+                plant("leafy",x,y,rng.uniform(.75,1.17))
     for j in range(185):
         a=rng.uniform(0,2*P)
         d=rng.uniform(27,36)
@@ -123,7 +127,7 @@ def fields(pad):
 
 
 def bank():
-    s.put("ReedScreen",C.hurdle,-.78,-21.88,0.,z)
+    s.put("SortingHurdle",C.hurdle,-.78,-21.88,0.,z)
     s.put("DryHide",lambda:M.hide_rack(2.42,2.19,2,28,wet=True),.97,-17.74,P/2+.08,z)
     for i,(x,y,r,h) in enumerate(((-.78,-16.86,.71,.94),(-2.43,-16.76,.59,.78))):
         s.put(f"VatHandles{i}",lambda r=r,h=h:fittings.vat_ropes(r,h),x,y,0,z)

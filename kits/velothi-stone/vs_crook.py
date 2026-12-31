@@ -49,22 +49,6 @@ def verge(seed, count=4, pitch=.91):
     return _basalt(m,seed)
 
 
-def taro(seed):
-    """A spreading clump rooted in the ditch. The leaf blades droop over the water."""
-    m=Mesh()
-    rng=np.random.default_rng(seed)
-    for j in range(12):
-        a=j*2.4+rng.uniform(-.4,.4)
-        d=np.array([math.sin(a),-math.cos(a),0])
-        t=np.linspace(0.,1.,7)[:,None]
-        rise=rng.uniform(.69,1.35)
-        reach=rng.uniform(.23,.62)
-        stem=d*(.08+reach*t**1.6)+Z*(rise*t-.24*t**3-.16)
-        tube(m,ROPE.mat,stem,.021-.009*t[:,0],5,(.43,.67,.21))
-        _leaf(m,rng,stem[-1],a,rng.uniform(.38,.73),rng.uniform(.11,1.07))
-    return m
-
-
 def hood(width=2.56,reach=1.49,seed=61):
     """An oiled cloth tied high over a porch and pitched between two raking poles."""
     m=Mesh()
@@ -205,23 +189,28 @@ def hurdle(w=1.62,h=.59,seed=423):
     return m
 
 
-def seedlings(length=2.91,seed=70):
-    """A row of young rice blades. The mature crop uses the field's plant records."""
-    from vs_stock import LEAF
+def welts(r,h,wall,index):
+    """An overlapping join following the actual bent skin, caught down with sinew."""
+    from vs_hide import _canopy
+    from vs_stock import rand
+    G=_canopy(Mesh(),r,h,wall,14,False,rand(("netch",r,h,0)))
     m=Mesh()
-    rng=np.random.default_rng(seed)
-    for i in range(7):
-        c=np.array([rng.uniform(-.033,.033),i*length/7,-.26])
-        for j in range(7):
-            t=np.linspace(0.,1.,6)[:,None]
-            a=j*math.tau/7+rng.uniform(-.39,.39)
-            out=np.array([math.sin(a),math.cos(a),0.])
-            height=rng.uniform(1.06,1.57)
-            axis=c+out*(.046+t**2*rng.uniform(.14,.36))+Z*height*(t-.23*t**5)
-            half=.044*(1.-.95*t**3)*np.cross(Z,out)
-            q=np.stack([axis-half,axis+half],1)
-            uv=np.stack(np.broadcast_arrays(.026+.202*t,[.113,.137]),2)
-            tint=np.broadcast_to((.56+t[:,None])*
-                  [rng.uniform(.71,1.23),1.11,.42],q.shape)
-            m.grid(LEAF,q,uv,tint,back=True)
+    rng=np.random.default_rng(index+int(r*50))
+    for j in range(14):
+        k=(1,3,5)[index]
+        if j==0 and k<3:
+            continue
+        a,b=G[k:k+2,6*j:6*j+7]
+        t=rng.uniform(.17,.75)+.102*np.sin(1.13*np.arange(7)+j)
+        p=a+(b-a)*t[:,None]
+        out=unit(np.cross(np.gradient(p,axis=0),b-a))
+        tube(m,DARK.mat,p+.009*out,.019,5,(1.34,.85,.41))
+        for i in range(6):
+            n=out[i]
+            along=unit(b[i]-a[i])
+            for s in (.21,.69):
+                c=(1-s)*p[i]+s*p[i+1]
+                d=.062*along+.011*unit(p[i+1]-p[i])
+                tube(m,ROPE.mat,[c-d-.018*n,c-.38*d+.042*n,c+.38*d+.042*n,c+d-.018*n],
+                     .009,3,(1.42,1.08,.71))
     return m

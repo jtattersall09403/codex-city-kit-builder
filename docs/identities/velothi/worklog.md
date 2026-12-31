@@ -481,3 +481,9 @@ Crooked Causeway rose from 63 whole and 64.08 detail to 86 and 89.5 after two ex
 I set the flooded field level explicitly. The automatic water cutoff missed the low bank. The explorer reads the mature rice records as grass, so I gave the nearest seed beds their own blades. I added wet skins, hoops and lifting ropes, weathered projecting stones, ditch moss and a fixed reed screen behind the sorting board. The first attempt at single-stone paving stretched the grain, so I set the scale from the face dimensions. Ten views inspected. The new reading of 84 and 88.1 is below the previous one. Keep the water and workshop dressing, but tackle the repeated hide grain, flat seams, stiff pelts and contact between leaves and stone. The baskets and stool remain measured placements. Do not model an owned asset to fix a preview.
 
 10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
+
+### 31 December 2026 at 15:46 UTC
+
+The previous push passed export import but the register check flagged 410 tall rice records and misidentified the sorting hurdle as live reeds. I corrected the heights, replaced the modelled seedlings and ditch clumps with plant rows and named the woven hurdle for its use. The register is clean. The standalone plant checker also flags four older wall climbers on AshWalk, hanging at 2.06 to 2.31 m. I will clarify their wall placement in the keys. I added raised welts tied down to the exact exterior stations. Crooked Causeway is 93 whole and 94.27 detail after ten views. Next address repeated patches, angular hems and weather on the stone.
+
+10 of 17 pass. All 122 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 7 short readings block handover.
