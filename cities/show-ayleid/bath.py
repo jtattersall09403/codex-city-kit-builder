@@ -179,10 +179,10 @@ def inside():
         h.put("AyBathFlight", B.flight, x, lip, -3., angle)
         for k in range(-n//2+1, n//2+1):
             if k:
-                h.wall((i+k, row), side, "arch" if abs(k)==1 else "plain")
+                h.wall((i+k, row), side, ("AyLilyWall", B.lily_wall) if abs(k)==1 or (j==10 and k==2) else "plain")
                 h.put(f"AyCrust{k%3}", lambda v=k%3:B.scallops(v), x+3*k, lip, -3., angle)
             if k and k<n//2:
-                h.put("AyLedgeLily", lambda:W.column(9., .28), 3.72 if name.startswith("warm") and k==1 else x+3*k+1.5, lip, -7.5)
+                h.put("AyLedgeLily", B.ledge_lily, x+3*k+1.5, lip, -7.5)
         if j==10:
             h.wall((i, row), "n", "plain")
         gx = i+(j==10 and i==0)
@@ -190,9 +190,9 @@ def inside():
         h.set(gx, gy, ceil="none")
         h.put("AyLightWheel", B.grille, gx*3, gy*3, 1.5, angle)
         tint = (1., .95, .54) if name.startswith("warm") else (.67, 1., .82)
-        h.light((gx*3-.13, gy*3+.25, 3.36), tint, 3600, 10.6, "day through bronze leaves", True, 1.2)
+        h.light((gx*3-.13, gy*3+.25, 3.36), tint, 2260, 10.6, "day through bronze leaves", True, 1.2)
         if name.startswith("warm"):
-            h.light((3., 33.38, 1.22), (.89, 1., .5), 458, 6.7, "day reflected from the broken well")
+            h.light((3., 33.38, 1.22), (.89, 1., .5), 286, 6.7, "day reflected from the broken well")
     # Each high opening tapers into a three metre dive under the next ceiling.
     h.hall(0, 7, 1, 1, -9., 7.5).hall(0, 8, 1, 1, -9.)
     h.set(0, 8, ceil="coffer")
@@ -279,7 +279,7 @@ def inside():
 
 VIEWS = dict(outside={"over the basin": ((-10.3,-19.8,4.44),(1.64,-3.46,2.33),17), "at the altar": ((-8.1, -9.85, 3.15), (-14.2, .6, 2.6), 26), "under the hood": ((6.8,-10.43,3.15),(12.7,-12.5,2.5),16), "the wood on arches": ((33, -7, 1.85), (36, 6, 5.), 19), "the silted gate": ((-7.5, 22.5, 2.2), (1.5, 14.5, 2.2), 26)},
              inside={"from the gallery": ((-3.25, 9.28, -1.35), (2.4, 10.97, -2.39), 15),
-                     "across the warm hall": ((.12, 28.28, -2.98), (3.94, 33.51, -1.68), 17, -1.55),
+                     "across the warm hall": ((5.85,29.74,-2.94),(2.36,35.25,-1.26),15,-1.21),
                      "on the warm ledge": ((-1.22, 34.97, -1.42), (2.74, 36.98, -1.99), 19, -1.25),
                      "the cold bath": ((14.83, 27.29, -2.59), (18.45, 34., -2.16), 16),
                      "the sluice": ((30.64, 29.92, -2.74), (34., 35.5, -1.83), 17)})
@@ -301,4 +301,18 @@ CLOSE = dict(outside={
     "beside-the-stairs": ((2.55,-17.22,1.77),(.52,-13.75,1.24),25),
     "the-rim-path": ((-5.26,-11.38,2.85),(4.82,-12.36,1.52),23),
     "the-magic-stone": ((-12.71,.51,3.),(-15.8,.05,2.75),30),
+})
+CLOSE["inside"]={
+    "under-the-wheel": ((1.85,30.7,-2.84),(3.42,35.5,-1.07),14,-1.31),
+    "from-the-flight": ((-1.03,31.07,-2.94),(3.36,35.15,-1.3),14,-1.24),
+    "the-three-oils": ((2.4,32.3,-2.57),(5.21,35.7,-1.83),22),
+    "the-silver-eye": ((1.24,36.44,-1.51),(.98,37.43,-1.62),49),
+    "the-pool-order": ((-.81,30.18,-2.48),(3.6,33.4,.08),17),
+    "from-the-east": ((6.62,30.55,-2.78),(2.51,35.46,-1.36),15,-1.2),
+}
+CLOSE["inside"].update({
+    "from-the-shallows": ((6.17,31.56,-2.96),(2.54,35.19,-1.14),14,-1.38),
+    "along-the-bench": ((6.75,32.9,-2.75),(2.81,36.35,-1.84),19),
+    "the-ledge-at-water": ((5.85,29.74,-2.94),(2.36,35.25,-1.26),15,-1.21),
+    "oil-and-silver": ((6.18,33.71,-2.45),(5.53,35.96,-2.36),30),
 })

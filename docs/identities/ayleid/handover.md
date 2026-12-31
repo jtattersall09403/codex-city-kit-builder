@@ -2,11 +2,11 @@
 
 Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-**Review handover, 31 December.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
+**Review handover, 31 December.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md) and [Vanua Nen](../../../cities/show-ayleid/progress/vanua.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where independent scores are short. The register stays in work.
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**13:01 UTC.** Aransel passed. Source `67b3b784f` and export `8462ae07c` verified all 880 files. The new spring and ring are in progress. Run the quick renderer with `DRESSED=1` after building to include measured props.
+**13:12 UTC.** Source `7b2d34191` and export `a2579925f` verified all 897 files. This includes the new spring and loose ring. The grille, carved lilies and silver oil vessels are in the next revision. Run the quick renderer with `DRESSED=1` after building to include measured props.
 
 The last published joint build produced 778 models, 65 distant versions and 54 texture maps from 26 sheets. The worst view used 409,803 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,832 built triangles and 5,042 for furnishings. All 743 exterior and 2,794 interior placements match the model set. All seven door pairs, 9,989 outdoor and 8,291 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 

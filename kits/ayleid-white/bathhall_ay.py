@@ -66,31 +66,67 @@ def scallops(seed=0, span=3., water=-.35):
 
 
 def grille(seed=0, broken=True):
-    """A broken wheel of bronze in a well, with a sunlit cap and trailing roots."""
-    m = bays.ceiling("open", seed)
-    for i in range(10):
-        a = i*math.tau/10
-        for sign in (-1, 1):
-            P = []
-            for r, b in ((.12, 0), (.32, .15), (.68, .31), (1., .25), (1.44, 0)):
-                t = a+sign*b
-                P.append((r*math.cos(t), r*math.sin(t), .03))
-            if broken and i in (3, 4, 5):
-                P = [(*P[2][:2], -.32), *P[3:]]
-            craft.bent(m, P, .052, .067, BRONZE, "bar", arris=.006)
-    m.add(W.drape(8, seed, (.65, 2.45), .74), (0, -.96, .08))
-    m.poly(WELK, [(1.4*math.cos(a), 1.4*math.sin(a), 2.25) for a in np.linspace(0, -math.tau, 17)[:-1]], None, .6)
+    """Eight bronze lilies within a stepped marble throat, daylight beyond."""
+    import roots_ay as roots
+    m, g = Mesh(), bays.rng(f"wheel {seed}")
+    def polar(a,r,z):
+        return (r*math.cos(a),r*math.sin(a),z)
+    def circle(r,z):
+        return [polar(a,r,z) for a in np.linspace(0,math.tau,49)]
+    m.poly(WHITE,[(-1.5,1.5,0),(1.5,1.5,0),(1.5,-1.5,0),(-1.5,-1.5,0)],
+           None,.85,[circle(1.42,0)[:-1]])
+    # Follow the underside inwards then turn up into the well.
+    for r,z,s,h,key in [(1.47,0,1.43,-.09,"mould"),(1.43,-.09,1.31,-.09,"knots"),
+                         (1.31,-.09,1.25,-.035,"mould"),(1.25,-.035,1.25,.13,"flutes"),
+                         (1.25,.13,1.32,.22,"mould"),(1.32,.22,1.32,.46,"wells")]:
+        P=np.array([circle(r,z),circle(s,h)])
+        uv=np.stack(np.meshgrid(np.linspace(0,5,49),bays.band(key)),2)
+        m.grid(TRIM,P,uv,.81,True)
+    m.grid(WHITE,np.array([circle(1.32,.46),circle(1.47,2.32)]),
+           np.stack(np.meshgrid(np.linspace(0,2,49),[0,.46]),2),.82,True)
+    m.poly(WELK,circle(1.48,2.31)[-2::-1],None,.64)
+    for r,d in ((1.21,.085),(.92,.036),(.215,.072),(.136,.031)):
+        craft.bent(m,circle(r,-.048),d,.063,BRONZE,"bar",arris=.005)
+    for i in range(8):
+        a=math.tau*i/8
+        for sign in (-1,1):
+            P=[polar(a+sign*t,r,-.044) for r,t in
+               ((.21,0),(.41,.23),(.62,.287),(.78,.249),(.91,.156),(1.21,0))]
+            if broken and i==3:
+                P=[(*P[2][:2],-.29),(*P[3][:2],-.12),*P[4:]]
+            craft.bent(m,P,.046,.056,BRONZE,"bar",arris=.005)
+        craft.bent(m,[polar(a,r,z) for r,z in ((1.31,-.04),(1.,-.07),(.78,-.12),(.63,-.15))],
+                   .056,.06,BRONZE,"bar",arris=.006,taper=.32)
+    for i in (1,2,3,8,9,13,17):
+        a=math.tau*i/18
+        d=roots.direction(a)
+        at=1.27*d+[0,0,.09]
+        roots._canopy(bays.m_cover(m),g,at,.33)
+        roots._ivy(m,g,at,-d,.26,g.uniform(.56,2.06))
+    return m
+
+
+def ledge_lily():
+    """The pool order meets a square abacus below the coffers."""
+    import bath_ay
+    m=bath_ay.lily(8.02,.28,lean=0.,waterline=4.15,seed=31)
+    slab(m,TRIM,-.61,-.61,.61,.61,8.79,9.,.034,row=bays.band("knots"))
     return m
 
 
 def oil_jar(scale=1.):
     """Wide silvered bowls nested in carved marble petals, all one fitted vessel."""
     m = Mesh()
-    prof = [(.18, 0), (.255, .06), (.355, .29), (.36, .49), (.29, .65), (.22, .72), (.25, .75), (.25, .8), (.21, .8), (.19, .69), (.24, .62), (.29, .48), (.25, .25), (.001, .12)]
-    m.lathe(SILVER.mat, (0, 0, 0), [(r*scale, z*scale) for r, z in prof], 20, 1.)
-    # The silver plate occupies a single row. Preserve the warm edge at its lip.
-    for _, uv, _, _ in m.parts[SILVER.mat]:
-        uv[..., 1] = SILVER.v('plate', uv[..., 1]/uv[..., 1].max())
+    import court_ay
+    # Hammered silver swells behind the petals, with a rolled lip.
+    prof = [(.18,0,.5),(.255,.06,.62),(.33,.23,.78),(.355,.29,.88),
+            (.36,.39,.93),(.349,.48,.86),(.325,.55,.81),(.287,.61,.84),
+            (.237,.662,.91),(.19,.69,.73),(.19,.717,.58),(.232,.728,.91),
+            (.243,.745,1.),(.23,.758,.78),(.253,.78,.94),(.25,.8,1.),
+            (.205,.8,.8),(.19,.765,.66),(.17,.69,.45),(.24,.62,.41),
+            (.29,.48,.48),(.25,.25,.38),(.001,.12,.32)]
+    court_ay._silver(m,(0,0,0),[(r*scale,z*scale,c) for r,z,c in prof],36)
+    court_ay._cuff(m,(0,0,.696*scale),.208*scale,32)
     bays.spun(m, (0, 0, 0), [(r*scale, z*scale, k) for r, z, k in ((.22, 0, "plain"), (.24, .055, "mould"), (.23, .09, "plain"), (.35, .24, "wells"), (.362, .34, "wells"))], 20)
     for i in range(10):
         a = math.tau*i/10
@@ -131,14 +167,36 @@ def hook(eye=True, seed=1, projection=.34):
     m = Mesh()
     craft.bent(m, [(0, -.03, 0), (0, .185, 0), (0, .30, -.076), (0, .397, -.066), (0, .435, .02)], .046, .044, BRONZE, "bar", up=(1, 0, 0), arris=.006)
     craft.bent(m, [(.084*math.cos(a), .02, .084*math.sin(a)) for a in np.linspace(0, math.tau, 15)], .028, .028, BRONZE, "bar", up=(0, 1, 0), arris=.004)
-    m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
+    if not eye:
+        m.add(W.drape(8, seed, (.47, 1.01), .052), (0, .235, .02))
     for rows in m.parts.values():
         for p,_,_,normals in rows:
             p[...,1]*=projection/.34
             normals[...,1]*=.34/projection
             normals/=np.maximum(1e-9,np.linalg.norm(normals,axis=-1,keepdims=True))
     if eye:
+        m.add(W.drape(8, seed, (.47, 1.01), .052), (-.32, .09, .01))
+        craft.bent(m, [(0, .047, 0), (-.32, .047, 0), (-.32, .134, .036)], .036, .036, BRONZE, "bar", arris=.004)
         # Keep the wire round and turn it through the hanging ring.
         craft.bent(m, [(0., projection+EYE_RADIUS*math.cos(a), -EYE_DROP+EYE_RADIUS*math.sin(a))
                        for a in np.linspace(0, math.tau, 25)], .006, .006, SILVER, "bar", up=(1, 0, 0), arris=.002)
+    return m
+
+
+def lily_wall():
+    """A recessed stem flanked by two folded leaves beneath the blind arch."""
+    m=bays.wall("arch")
+    for side in (-1,1):
+        for x,z,w,h in ((.0,1.,.24,1.61),(.075,1.1,.56,.94),(.09,.84,.66,.63)):
+            t=np.linspace(0,1,17)
+            run=x+w*np.sin(t*math.pi)*.63
+            if x:
+                run+=w*t*.82
+            P=np.stack([side*run,np.full_like(t,-.186),z+t*h],1)
+            sweep(m,TRIM,P,[(-.092,0),(-.067,.025),(-.056,.042),
+                            (-.043,.011),(0,.079),(.043,.011),(.056,.042),(.067,.025),(.092,0)][::-1],
+                  up=(0,1,0),row=bays.band("mould"),scale=.12+.88*np.sin(t*math.pi)**.65)
+        spine=[(side*x,-.184,z) for x,z in ((.22,.53),(.13,.77),(.046,1.),(.0,1.84))]
+        sweep(m,TRIM,spine,[(-.055,0),(-.03,.055),(0,.07),(.03,.055),(.055,0)][::-1],
+              up=(0,1,0),row=bays.band("flutes"),scale=[1.,.91,.75,.08])
     return m

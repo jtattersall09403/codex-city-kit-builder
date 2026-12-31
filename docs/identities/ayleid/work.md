@@ -349,3 +349,7 @@ The hook was empty. Added a single measured 0877AB silver garnet ring to the loo
 ### 13:09 UTC · joint bath checkpoint
 
 57 stock tests and all 18,280 walk points passed. All 3,537 placements match the 778 models. Loose items, furnishings, surfaces, shared work and the 20 water rows passed. The handover check still asks for the new three arcade faces and fourth coping in a reviewed picture, plus eight study readings. Publish the usable six-scene checkpoint now at the owner's request while refining the interior.
+
+### 13:12 UTC · light through the wheel
+
+Published 7b2d34191 as a2579925f and verified the return by all 897 hashes. Sent both IDs to PR 26. The ledge view showed the pickup buried in a rag. Hung the rag from the other end of a short rail and kept the eye directly over the ring. The new work uses a pierced bronze grille in a stepped well, trailing leaves, a double lily order under square abaci and carved lilies in the recessed panels. The first panel had its moulding turned inside out. Reversed its section. Used the Aransel silver finish on three rolled oil vessels because the first pass looked like brown timber. Kept their original places. All 57 stock tests, both routes and 28 furnishing placements passed again. Saved views on the Vanua Nen progress page. The exterior readings are underway.
