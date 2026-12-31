@@ -68,6 +68,7 @@ def outside():
             P.put(f"AyRaisedWeb{j}",lambda j=j:L.carved_web(j),0.,0.,G,j*math.pi/20)
     for j in range(4):
         P.put(f"AyLitter{j}",lambda j=j:L.margin(grid,j),0.,0.,G)
+    P.put("AyClayToe",lambda:L.outwash(grid),0.,0.,G)
     P.shelf_tops = []
     lessons = [
         ("01B236","09E2A8","Breathing Water and Oakflesh"),

@@ -687,3 +687,7 @@ Read both sets of pairs. The rim now gets 96 and the broken niche gets 98. Whole
 ### 22:40 UTC · archive refresh
 
 All 1,037 models, 94 far versions, 62 maps and seven door pairs match. The new archive accounts for 1,677 of 8,208 interior walk points. There are 10,043 outdoor walk points, all clear. Shared work, water, loose stock, furnishing and surface checks passed. Only the six visual rows remain open. The original source and export pins above remain usable until download verification.
+
+### 22:44 UTC · rolled ends and new fittings
+
+Posted fafd81425 and 844388668 on PR 26 after all 1,193 hashes matched. Fitted the new door rails with folded leaf shoes and pinned the ends. A camera ray hit AyTornRib3 where the stone still seemed flat. Carved the damp roll, grew lichen around both broken lips and replaced the squared chips with irregular six-sided flakes. Reduced the mud fan count and kept the more broken outline. The new stock test checks actual height over sloping triangles. Changed fixed rolls to forty sides with a second curling sheet in the bore. The portable press still uses twelve. Narrowed the bronze floor eyes and brought the worn stone onto the flat landings. The 100 tests, 24 goods groups and both routes pass. At 216 minutes on the faster estimate about 4.85 points remain. Allow time to finish the joint build, fresh readings and full verification.

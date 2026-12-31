@@ -1015,3 +1015,16 @@ def test_archive_niche_inset_faces_reader(kit):
     normal=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
     assert np.all(normal[:,1]>0.)
     assert 0<p[...,1].min()<p[...,1].max()<.02
+
+
+def test_path_toe_follows_the_actual_bank(kit):
+    import library_ay as library
+    # Both crossfall and a change of grade, with the mesh's actual diagonal.
+    _,grid=library.slope(lambda x,y: np.clip(.19*(y+17)+.071*x+.19*np.sin(y+x),0,5))
+    toe=library.outwash(grid)
+    assert 0<toe.count<4200
+    p=np.concatenate([p.reshape(-1,3) for p,*_ in toe.merged().values()])
+    unique=np.unique(p,axis=0)
+    height=[z-library.height_at(grid,x,y) for x,y,z in unique]
+    assert -.04<min(height)<0<max(height)<.075
+    assert not toe.boxes

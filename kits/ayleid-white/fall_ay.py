@@ -109,9 +109,47 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         uv = np.stack(np.broadcast_arrays(np.linspace(t[start],t[stop-1],len(ring))[:,None]/4,v),2)
         salt=np.exp(-((np.arange(len(ring))[:,None]-len(ring)//3)/.84)**2)
         tint=.89-.41*salt+.079*np.sin(ring[...,0]*34+ring[...,2]*27)
+        if j==2:
+            # Rough limestone shows through the lost top dressing. Follow
+            # the profile length so that the grain turns with each bevel.
+            profile_length=np.linalg.norm(np.diff(ring,axis=1),axis=2)
+            uv[:,1:,1]=np.cumsum(profile_length,axis=1)/4
+            uv[:,0,1]=0.
+            tint*=.75+.11*np.cos(15*ring[...,1]+8*ring[...,0])
+            if seed in (2,3,5):
+                # Shallow rows of carved buds on the outer bead. The
+                # broken tips on either side die into the exposed bed.
+                for row in range(1,len(ring)-1):
+                    if row in (k-1,k,k+1) or row%4==0:
+                        continue
+                    n=out[min(stop-1,start+row)]
+                    for sign in (-1,1):
+                        a=ring[row,5]-n*.024
+                        b=ring[row+1,5+2*sign]-n*.006
+                        bloom.folio(m,a,b,n,.04,.043,.009,FLOOD,.77,n=5,shallow=True)
+        if seed==3 and j in (0,2):
+            # Above the reed bed, lichen stays in the broken grooves on
+            # both lips. Use the dressed surface itself as the support.
+            moss=bays.rng(f"wet arris {j}")
+            for a,b in ((k-3,k+1),(k+1,min(k+5,len(ring)))):
+                _seam_moss(m,moss,ring[a:b,9:0:-1],out[start+a])
+                tint[a:b,1:10]*=.75
+            for i in (k,k+1):
+                for q in (2,5,8):
+                    n=out[start+i]
+                    a=moss.uniform(.0,math.pi)+np.arange(6)*math.tau/6
+                    u=across[start+i]
+                    v=np.cross(n,u)
+                    base=ring[i,q]-.016*n
+                    flat=np.outer(np.cos(a),u)+np.outer(np.sin(a),v)
+                    bed=base+flat*moss.uniform(.015,.044,(6,1))
+                    chip=base+n*.031+flat*moss.uniform(.007,.029,(6,1))
+                    for h in range(6):
+                        m.quad(FLOOD,bed[h-1],bed[h],chip[h],chip[h-1],col=.48)
+                    jag(m,RAIN,chip,n,moss,.017,.71)
         spans=(slice(None,k+1),slice(k+1,None)) if j in (0,2) else (slice(None),)
         for part in spans:
-            m.grid(TRIM,ring[part],uv[part],tint[part],smooth=False,back=True)
+            m.grid(FLOOD if j==2 else TRIM,ring[part],uv[part],tint[part],smooth=False,back=True)
         for i,k in ((0,start),(-1,stop-1)):
             jag(m,WHITE,ring[i,:-1],np.cross(up[k],front[k])*(1 if i else -1),g,.049,.72)
     # A fan of leaves at the junction with a hoop. On some fragments

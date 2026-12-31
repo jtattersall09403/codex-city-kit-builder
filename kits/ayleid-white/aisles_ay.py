@@ -216,9 +216,11 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
         panel(cap[[0,3,4]],0,hue,rim[:3])
     # Reuse the small front-board stamp on narrow backs. Offset the bands
     # independently of the sewing so no two editions align down the run.
-    stamp=wear.choice([0,0,0,2,3])
-    bottom,top=wear.uniform(.019,.114),wear.uniform(.873,.982)
+    stamp=wear.choice([0,0,2,2,3])
+    bottom,top=wear.uniform(.019,.233),wear.uniform(.769,.982)
     tint=hue*wear.uniform(.74,1.19)
+    if wear.random()<.39:
+        top,bottom=bottom,top
     for j in range(4):
         a,b=arc[j:j+2]
         lo=.022+.239*j
@@ -251,7 +253,7 @@ def _roll(m,g,x,z,r,depth,sides=16):
     torn[-1]=torn[0]
     edge=out+torn*1.74+.005*np.sin(2*a)+.004*np.cos(3*a)+.009*np.sin(phase+a)
     col=np.array([1.,g.uniform(.66,.9),g.uniform(.36,.61)])*g.uniform(.59,1.14)
-    bore=r*g.uniform(.537,.706)*(1.+.085*sn-.043*np.cos(3*a))
+    bore=r*g.uniform(.602,.729)*(1.+.074*sn-.039*np.cos(3*a))
     # Keep a deep, dark bore. Face the rolled surface outwards, the bore
     # inwards and the exposed cut end towards the reader.
     radius=np.stack([np.full_like(a,r),np.full_like(a,r),bore,bore*.8])
@@ -295,6 +297,27 @@ def _roll(m,g,x,z,r,depth,sides=16):
         heel[:,0]-=.007*cs[ids]
         heel[:,2]-=.007*sn[ids]
         m.grid(WHITE,[heel,curl],UV[:2,:len(ids)],col=col*1.61,smooth=True)
+        if phase>1.3:
+            # Draw a second free sheet inside the bore. A long tapered edge
+            # unwinds, exposing its dark reverse where the corner folds back.
+            count=sides*3//4
+            ids=(np.arange(count)+int(phase*7))%sides
+            t=np.linspace(0.,1.,count)
+            outward=np.stack([cs[ids],0*t,sn[ids]],1)
+            lift=np.sin(math.pi*t)**.56
+            rip=np.sin(21*t+phase)*np.sin(13*t+phase)**6
+            corner=np.exp(-((t-.74)/.135)**2)
+            A=P[2,ids]
+            def leaf(offset,reach):
+                return A-outward*offset[:,None]+np.outer(reach,[0.,1.,0.])
+            toe=leaf(.006*lift-.002,-.04+0*t)
+            fold=leaf(lift*.012,-.018+.016*lift)
+            lip=leaf((.023*lift+.009*corner)*r/.082,
+                     lift*(.014+.004*rip+.018*corner)-.002)
+            paper=np.stack([toe,fold,lip])
+            uv=np.stack(np.broadcast_arrays(.092*t,[[0.],[.008],[.016]]),2)
+            for back,bleach in ((False,.77),(True,1.56)):
+                m.grid(WHITE,paper,uv,col=bleach*col,back=back,smooth=True)
     # A torn corner of the outer sheet hangs over the cut face. One
     # edge stays under the strap, the other curls up from the roll.
     knots=7 if sides>16 else 4
@@ -601,7 +624,7 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
             slab(m,TRIM,.117-b,.01,b-.117,depth,z-(.19 if i==0 else .072),z,.009,
                  .96,True,bays.band("knots" if i in (0,rows) else "mould"))
         if i!=rows and i!=clear and not (broken and i==0):
-            _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 28,detailed)
+            _stock(m,g,layer,.124-b,b-.124,z,depth,full,12 if portable else 40,detailed)
     m.solid((0,depth/2,.1+.225*rows),(width,depth,.2+.45*rows))
     if broken:
         # Small damp mats trapped under the fallen boards. The outer
@@ -806,7 +829,9 @@ def flight(length,drop,radius,seed):
         y,z = pitch*i,-drop*(i+1)/n
         x = g.uniform(-.4,.4)
         for lo,hi in ((-radius,x),(x,radius)):
-            slab(m,WHITE,lo,y,hi,y+pitch,z-.26,z,.017,g.uniform(.57,.78))
+            from stock import FLOOD
+            material=FLOOD if not drop else WHITE
+            slab(m,material,lo,y,hi,y+pitch,z-.26,z,.017,g.uniform(.74,.96))
         m.solid((0,y+pitch/2,z-.13),(2*radius,pitch,.26))
         if not drop:
             for s in (-1,1):
@@ -814,6 +839,19 @@ def flight(length,drop,radius,seed):
                 path = np.column_stack((s*(.63+.073*np.sin(a)),y+pitch*a/math.pi,z+0*a-.007))
                 import bloom_ay as B
                 B.bead(m,path,.014,BRONZE.mat,normal=(0,0,1))
+                # The return of each inlaid eye is worn through in places.
+                # Its tip runs under the surviving guide at both joints.
+                a=np.linspace(0.,math.pi,13)
+                lobe=np.sin(a)
+                worn=bays.rng(f"flag wear {s} {seed} {i}")
+                dip=worn.uniform(.0,.011,len(a))*(lobe**2)
+                path=np.column_stack((s*(.63-.085*lobe),y+pitch*a/math.pi,z-.007-dip))
+                B.bead(m,path,.012,BRONZE.mat,normal=(0,0,1),n=5)
+                if (seed+i)%4:
+                    for hand in (-1,1):
+                        b=np.array([s*.63,y+pitch*.22,z-.005])
+                        tip=b+[.032*hand,pitch*.4,0.]
+                        B.folio(m,b,tip,(0,0,1),.015,.008,.0,BRONZE.mat,.83,5)
     return m
 
 
@@ -839,7 +877,8 @@ def cheek(length,drop,side,radius):
     m = Mesh()
     x = side*radius
     for z,h,t in ((-.28,2.4,.64),(2.12,1.16,.93)):
-        bays.toward(m,WHITE,[(x,0,z),(x,length,z-drop),(x,length,z+h-drop),(x,0,z+h)],(0,0,0),t)
+        from stock import FLOOD
+        bays.toward(m,FLOOD if z<0 else WHITE,[(x,0,z),(x,length,z-drop),(x,length,z+h-drop),(x,0,z+h)],(0,0,0),t)
     # Moulded impost under the web. The wall above is visible between ribs.
     path = [(x,0,2.08),(x,length,2.08-drop)]
     sweep(m,TRIM,path,[(-.13,-.068),(.065,-.068),(.086,.055),(-.13,.055)],

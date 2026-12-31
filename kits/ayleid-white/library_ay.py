@@ -37,15 +37,32 @@ def book_door():
         for y in (-.045, .045):
             craft.member(m, (-.74+.1*(z > 1), y, z), (.74-.1*(z > 1), y, z), .16, .035, OAK, "board1", up=(0, 0, 1), arris=.003)
     for sign in (-1,1):
+        # The ironwood rails were salvaged. Bronze shoes pin the fresh
+        # cuts to the planks and turn into paired, rolled leaf terminals.
+        import bloom_ay as bloom
+        out=np.array([0.,sign,0.])
+        for level,span in ((.5,.74),(1.6,.64)):
+            for hand in (-1,1):
+                x=(span-.07)*hand
+                base=np.array([x,sign*.065,level])
+                for k in (-1,1):
+                    tip=base+[-hand*.177,-.023*sign,k*.223]
+                    bloom.folio(m,base,tip,out,.049,.024,.014,BRONZE.mat,.89,6)
+                end=base-[.42*hand,0,0]
+                craft.member(m,base,end,.051,.016,BRONZE,"worn",up=(0,0,1),arris=.005)
+                for f in (.012,.92):
+                    stud=base+f*(end-base)
+                    craft.member(m,stud-.017*out,stud+.021*out,.037,.037,BRONZE,"bar",
+                                 up=(0,0,1),arris=.008)
         # A bronze leaf nailed to each face of the new boards.
         a = np.linspace(0.,math.tau,13)
         eye = np.column_stack((.44+.082*np.sin(a), sign*(.118+.046*np.cos(a)), 1.13+.115*np.cos(a)))
         craft.bent(m,eye,.027,.026,BRONZE,"worn",up=(0.,1.,0.),arris=0.)
         craft.member(m,(.44,0.,1.245),(.44,.18*sign,1.245),.053,.052,BRONZE,"bar",arris=.007)
         for side in (-1,1):
-            path = [(x*side,sign*.023,z) for x,z in
+            path = [(x*side,sign*.037,z) for x,z in
                     ((.12,.53),(.32,.89),(.57,1.29),(.5,1.67),(.19,2.29),(.056,2.5))]
-            W._rib(m,path,(0.,sign,0.),.059,.041)
+            W._rib(m,path,(0.,sign,0.),.082,.055)
     m.solid((0, 0, 1.4), (1.5, .12, 2.8))
     return m
 
@@ -1318,6 +1335,43 @@ def fractured_lip(hand,seed=103):
         for k in (2,4,6,9,13):
             roots._ivy(m,g,line[k],side,g.uniform(.17,.42),g.uniform(.29,.89))
         roots._rosette(cover,g,p+.09*side+n*.16,.43)
+    return m
+
+
+def outwash(grid):
+    """Shallow scallops of displaced mud where the track levels at the reed bed."""
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng("lower trail fans")
+    def point(x,y,z):
+        return np.array([x,y,height_at(grid,x,y)+z])
+    # Water carries the fines in thin crescents across the walking line.
+    # Keep the high edge against the slope and the toe below the ground.
+    for j in range(24):
+        y0=g.uniform(-16.46,-12.21)
+        x0=trail(y0)+g.uniform(-1.32,1.32)
+        length=g.uniform(.13,.46)
+        width=g.uniform(.054,.191)
+        angle=g.uniform(-1.28,1.28)+.34*math.cos(.45*y0)
+        sin,cos=math.sin(angle),math.cos(angle)
+        crest=g.uniform(.019,.061)
+        colour=g.uniform(.48,.85)*np.array([.68,.51,.33])
+        last=None
+        for t in np.linspace(-1.,1.,9):
+            bend=width*(t*t+.09*math.cos(12*t)+g.uniform(-.23,.23))
+            ring=[]
+            high=crest*(1-t*t)**.71*g.uniform(.64,1.13)
+            for u,v in ((-1.,-.18),(-.42,.32),(.16,.85),(.43,1.),(.54,.41),(1.,-.44)):
+                a=length*t
+                b=bend+u*width
+                ring.append(point(x0+a*cos-b*sin,y0+b*cos+a*sin,high*v-.009))
+            if last:
+                for i,factor in enumerate((.54,.73,1.,.61,.39)):
+                    m.quad(SILT,last[i],ring[i],ring[i+1],last[i+1],col=colour*factor)
+            last=ring
+        for k in range(1):
+            shingle(m,grid,g,x0+g.uniform(-.13,.14),y0-width,g.uniform(.018,.085),
+                    FLOOD if j%4==0 else SILT,g.uniform(.27,.72))
     return m
 
 
