@@ -99,25 +99,40 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                    'beard',bow=.04,N=front[i])
         roots._rosette(cover,g,(a+b)*.5,g.uniform(.14,.31))
     if seed%3!=2:
-        # A root crossing the stone where the crest has broken away.
+        # Where the raised fillet survives, the climber must cross its
+        # full 170 mm relief before diving back onto the recessed web.
         i = count-4 if seed%3==0 else 3
-        path = np.array([centre[i]+x*front[i]+z*depth*up[i]+u*np.cross(up[i],front[i])
-                         for u,x,z in ((.04,-.32,.21),(.08,-.34,.44),(.16,-.22,.53),
-                                       (.11,.03,.54),(.04,.23,.52),(-.07,.32,.39),
-                                       (-.21,.36,.15),(-.44,.34,.0),(-.66,.26,-.04))])
-        branch=roots._curve([path[5],path[6]+(.12,.0,.04),web[i+1,2]+front[i]*.056,
-                             web[i+1,1]],14)
-        roots._root(cover,roots._curve(path,31),np.linspace(.068,.011,31),8,roll,.82)
-        roots._root(cover,branch,np.linspace(.038,.006,14),6,pitch,.91)
-        for k in (1,3,6):
-            roots._ivy(m,g,path[k],front[i],g.uniform(.11,.25),g.uniform(.16,.39))
+        proud=.0 if seed%3==0 else .17
+        def local(u,x,z):
+            return centre[i]+x*front[i]+z*up[i]+u*np.cross(up[i],front[i])
+        path=np.stack([local(u,x,z*depth+.038+f*proud) for u,x,z,f in (
+            (.04,-.36,.18,0.),(.08,-.376,.399,0.),(.147,-.275,.501,.16),
+            (.133,-.165,.506,.82),(.096,-.04,.51,1.),(.03,.074,.51,1.),
+            (-.037,.172,.512,.77),(-.092,.259,.506,.22),(-.159,.341,.374,.0),
+            (-.263,.382,.17,0.),(-.474,.373,.01,0.),(-.651,.249,-.12,0.))])
+        branch=roots._curve([path[8],local(.014,.377,.227*depth),web[i+1,2]+front[i]*.056,
+                             web[i+1,1]],16)
+        roots._root(cover,roots._curve(path,43),np.linspace(.076,.009,43),8,roll,1.21)
+        roots._root(cover,branch,np.linspace(.044,.006,16),6,pitch,1.12)
+        for k in (1,4,7,9):
+            roots._ivy(m,g,path[k],front[i],g.uniform(.12,.29),g.uniform(.16,.48))
+    # Fern litter collects in the channel beneath the raised lip.
+    for j in range(4):
+        i=g.integers(1,count-2)
+        roots._wash(cover,g,web[i,4],unit(web[i+1,4]-web[i,4]),-front[i],.27,.124)
+        for k in range(4):
+            a=g.uniform(.04,.91)
+            at=web[i,4]*(1.-a)+a*web[i+1,4]+up[i]*.009
+            roots._fallen(m,g,at,up[i],g.uniform(.041,.134))
 
     def damp(p,n):
         # Water gathers at the underside of the arch and rises in streaks.
         x,y,z = p.T
         line = z*math.cos(pitch)-x*math.sin(pitch)+(x*x+z*z)/(2*radius)
         rise = .083*np.sin(9*x+seed)+.046*np.cos(17*y+x)
-        return 1.-np.clip((rise-line)*2.,0.,1.)[:,None]*(.65,.53,.74)
+        run=.19*np.sin(6.2*x+seed)+.16*np.sin(11*z+16*x+seed)+.06*np.cos(38*x+7*y)
+        stain=np.clip(.16+run+.53*(.08-line),0.,.72)
+        return (1.-np.clip((rise-line)*2.,0.,1.)[:,None]*(.65,.53,.74))*(1.-stain[:,None]*[.91,.74,.88])
     m.shade(damp)
     return m
 

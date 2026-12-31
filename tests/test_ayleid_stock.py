@@ -248,12 +248,12 @@ def test_twisted_bank_uses_metric_soil_on_both_faces(kit):
     q = np.array([[6.,-8.,0.], [6.625,-8.,.25], [6.625,-7.375,2.], [6.,-7.375,.8]])
     library._tread(m, q, .7, np.random.default_rng(0))
     assert library.BOOK not in m.parts
-    faces = m.parts[library.SILT]
+    faces = m.parts[library.TRACK]
     assert len(faces) == 2
     for p, uv, *_ in faces:
         def lengths(points):
             return np.linalg.norm(points-np.roll(points,1,axis=1),axis=-1)
-        np.testing.assert_allclose(lengths(p),2*lengths(uv),atol=1e-6)
+        np.testing.assert_allclose(lengths(p),4*lengths(uv),atol=1e-6)
 
 
 def test_takeable_reading_stock_is_reachable_and_fits(kit):
@@ -792,7 +792,7 @@ def test_bath_salt_uses_true_scale_on_risers(kit):
 def test_reading_slope_is_soil_and_stone(kit):
     import library_ay as library
     bank,_=library.slope(lambda x,y: max(0., min(5., (y+14.)*.4)))
-    assert set(bank.parts)=={library.SILT,library.PAVE}
+    assert set(bank.parts)=={library.TRACK,library.PAVE}
     assert bank.hulls and bank.boxes
 
 
@@ -849,13 +849,14 @@ def test_archive_steps_retain_the_aisle_bearings(kit,seed,length,drop):
     assert p[...,1].max() <= length+.015
 
 
-def test_gandranen_dressed_bindings_rest_on_their_board(kit):
+@pytest.mark.parametrize("detailed",[False,True])
+def test_gandranen_dressed_bindings_rest_on_their_board(kit,detailed):
     import aisles_ay as aisle
     for lean in (0., .26, np.pi/2):
         for pages in (True,False):
             m = aisle.Mesh()
             aisle.volume(m,np.random.default_rng(7),[0.,0.,.19],
-                         lean=lean,pages=pages,close=True)
+                         lean=lean,pages=pages,close=True,detailed=detailed)
             p,uv,_,_ = m.merged()[aisle.CODEX]
             assert np.isfinite(uv).all()
             assert np.isclose(p[...,2].min(),.19)
@@ -883,3 +884,14 @@ def test_archive_freestanding_furniture_stays_under_furniture_cap(kit,i):
     for part in (press,aisle.cabinet(1.86,31+i)):
         assert 0 < part.count <= 4932
         assert len(part.boxes)==1
+
+
+@pytest.mark.parametrize("sides", [12,20])
+def test_cut_scroll_uses_only_the_paper_strip(kit,sides):
+    import aisles_ay as aisle
+    m = aisle.Mesh()
+    aisle._roll(m,np.random.default_rng(16),0.,.082,.082,.46,sides)
+    p,uv,_,_ = m.merged()[aisle.CODEX]
+    assert len(p)==2*sides
+    assert .275 < uv[...,0].min() < uv[...,0].max() < .475
+    assert (p[...,1] > .24).all()

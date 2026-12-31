@@ -11,7 +11,7 @@ import bays
 import works_ay as W
 from lite import cliff, craft
 from lite.mesh import Mesh
-from stock import BOOK, BRONZE, PAVE, SILT, TRIM, WHITE, W as OAK, jag, slab, sweep, unit
+from stock import TRACK, BOOK, BRONZE, PAVE, SILT, TRIM, WHITE, W as OAK, jag, slab, sweep, unit
 
 
 def book_door():
@@ -65,7 +65,8 @@ def _tread(m, q, tone, g):
     signed = np.array([x-trail(y)+.116*math.sin(4.9*y)+.048*math.cos(8.*x-y) for x,y,_ in q])
     # Give the track a continuous grain. Only re-project the steep cut beyond it.
     def project(points):
-        return points[:,:2]/2.
+        # Follow the packed strip around the bends of the walk.
+        return np.stack([.5+signed/4.,points[:,1]/4.],axis=1)
 
     # Expose the soil core at the scarp. Each triangle has a separate
     # tangent plane here, so earth on the steeper face keeps its scale.
@@ -76,7 +77,7 @@ def _tread(m, q, tone, g):
             u /= np.linalg.norm(u)
             v = np.cross(np.cross(u,p[2]-p[0]),u)
             v /= np.linalg.norm(v)
-            m.poly(SILT,p,(p-p[0]) @ np.column_stack((u,v))/2.,tone*.74)
+            m.poly(TRACK,p,(p-p[0]) @ np.column_stack((u,v))/4.,tone*.74)
         return
 
     # A worn gradient across the path, continuous through triangle edges.
@@ -86,7 +87,7 @@ def _tread(m, q, tone, g):
     blot=.064*np.sin(x*7.+y*2.)+.09*np.cos(5*y-x)+.044*np.sin(x*3.1-y*3.8)
     damp=np.clip(.36-z*.26+blot+.29*np.sin(3.7*y+x)**6,0.,.63)
     c=((1.-t)*[.54,.412,.29]+t*tone*[.73,.79,.58])*(1.-damp[:,None]*[.62,.48,.51])
-    m.quad(SILT,*q,project(q),c)
+    m.quad(TRACK,*q,project(q),c)
 
 
 def slope(high, step=.625):
@@ -129,7 +130,7 @@ def slope(high, step=.625):
     # across the path and into the soil, keeping the collision facets intact.
     dx,dy=np.gradient(grid[...,2],step)
     normals=unit(np.stack([-dx,-dy,np.ones_like(dx)],2).reshape(-1,3)).reshape(grid.shape)
-    for p,uv,c,n in m.parts[SILT]:
+    for p,uv,c,n in m.parts[TRACK]:
         i,j=np.rint((p[...,:2]-grid[0,0,:2])/step).astype(int).transpose(2,0,1)
         n[:]=normals[i,j]
         x,y=p[...,0],p[...,1]

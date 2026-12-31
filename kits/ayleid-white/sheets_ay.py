@@ -206,6 +206,23 @@ def crystal(n=512, seed=9):
     return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.23+.77*t)[..., None]*crystal[...,None]**1.47*[.34,.64,.88]).clip(0, 1).astype("f4")
 
 
+def track():
+    """The reeds are taking the sides back. A one-metre walk is packed smoother."""
+    from sheets import soil
+    c,h,s,metres,_=soil.trodden(base=(144,137,131),dark=(78,74,68),pale=(177,171,161),seed=214)
+    grain=field.noise(73,2,16,1.4,shape=h.shape)
+    u=(np.arange(h.shape[1],dtype='f4')+.5)/h.shape[1]-.5
+    verge=field.ease(abs(u)*metres+.081*grain,.27,1.02)
+    bed=np.stack([field.blur(p,3) for p in c.transpose(2,0,1)],2)
+    c=bed+(c-bed)*(.46+.43*verge)[...,None]
+    c*=1.-verge[...,None]*[.21,.044,.27]
+    c*=.96+.04*grain[...,None]
+    broad=field.blur(h,5)
+    h=.6*broad+(h-broad)*(.14+.42*verge)
+    s=np.clip(s+.16*(1.-verge),.08,.51)
+    return c.clip(.005,.94),h,s,metres
+
+
 def tufa(n=1024):
     """A metre of porous limestone under alternating wet and dry seasons.
 
@@ -345,7 +362,18 @@ def bindings(n=1024):
     stamp+=line(abs(x0)+abs(y0)-.314,.006)
     cords=line(np.sin((v-.135)*np.pi*(row+2)/.73),.104)
     spine=line(abs(x0)-.388,.018)+cords+.8*line(abs(y0)-.326,.008)
-    spine+=line(np.hypot(x0*.46,y0)-.098-.021*np.cos(4*a),.011)
+    # Bands of hammered gold, split lilies, starbursts and the sealed eye.
+    # Each run of books uses the same tools on the shoulders but distinct
+    # strikes on the joints. Wear breaks through to the brown skin.
+    flower=line(np.hypot(x0*.46,y0)-.098-.021*np.cos(4*a),.011)
+    reed=line(x0,.027)*field.ease(.26-abs(y0),0.,.024)
+    for k in (-1,0,1):
+        yl=y0+.091*k
+        reed+=line(yl-.32*abs(x0),.009)*field.ease(.24-abs(x0),0.,.045)
+    stars=line(abs(x0)*.42+abs(y0)-.133,.009)+line(np.hypot(.43*x0,y0)-.046,.009)
+    eyes=line(np.hypot(.27*x0,y0)-.064,.01)+line(abs(y0)-.093+.29*abs(x0),.009)*field.ease(.28-abs(x0),.0,.04)
+    spine+=np.choose(row,[flower,reed,stars,eyes])
+    stamp=np.where(panel==3,stamp*.48+line(np.hypot(x0,y0)-.284,.009)+.41*stars,stamp)
     ink=np.where(panel==0,spine,stamp+edge)
     foil=np.clip(ink*(.76+.26*fold-.31*grain),0.,1.)
     c=field.mix(leather,gilt,foil)
@@ -457,6 +485,7 @@ ALL = dict(
                                                   'moss':(86,91,40),'moss-2':(73,84,49),
                                                   'slick':(85,89,54),'dry':(125,114,87)})),
     AyCodex=lambda: plain(bindings()),
+    AyTrack=lambda: plain(track()),
     AyTufa=lambda: plain(tufa()),
     AyChased=lambda: plain(chased_silver()),
     AyQuartz=lambda: plain(quartz()),

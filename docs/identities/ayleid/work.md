@@ -563,3 +563,15 @@ Tried the common soil painter on a four metre repeat, in a separate preview whil
 ### 19:47 UTC · all six exported
 
 The corrected joint build passed all 18,293 sampled points and seven door pairs. The 887 exterior and 3,007 interior placements match 988 models. Verified the 91 far versions and 60 maps against the manifest. Recomputed coverage from the same island camera after the new reference IDs. No uncovered pieces or rooms.
+
+### 19:49 UTC · verified on download
+
+Pulled source e1801a2d0 and downloaded export 80ae41fae into a separate Data directory. All 1,139 files matched the manifest. The only remaining handover findings are the two Gandranen readings and the four rooms and exteriors at Gemin and arches. Sent the lead the pin on PR 26. The previous source 1aff37efd and export 83a5c9c1f remain the fallback.
+
+### 19:53 UTC · Explorer check
+
+Twenty-four pack files, six scenes, six rooms and 60 cameras verified. Both directions through the stacks door passed in the browser. The visitor lamp in Gemin is the only packing warning. For the next pass a physical paper spiral in every roll took the room to 531,362 triangles. Mapping the existing signature strip into the cut face instead, with one raised spiral, brings it to 419,964 in the same trial. Keep the flared ring of actual paper, the open centre and the worn raised edge. The first shelf footing projects 80 mm further over the flute to support the uprights. Check the route.
+
+### 19:55 UTC · scroll and ground trials
+
+Tried a 22-sided barrel with a two-turn, raised paper edge all the way around. Most of the extra surfaces were hidden. A 20-sided barrel with the page edge mapped across its annulus retains the deep bore at much lower cost. The movable cases use 12 sides. The standing books have broken corners and raised sections of paper. Four different stamps replace the repeated eye. The board ends split at different distances and have rough exposed cross sections. Integrated the new mud and routed the root over the surviving rib. The texture, 79 stock tests and both routes passed. Keep e1801a2d0 as the public source pin during this comparison.
