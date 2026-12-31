@@ -1,6 +1,6 @@
 # Aransel · the court below the reeds
 
-Work in progress on [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26). These are renders of the original kit. The large marsh plants, posed dead and held goods are supplied at intake. The sky and lighting are previews.
+Work in progress on [PR 26](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26). These are renders of the original kit. These quick views omit the large marsh plants, posed dead and held goods. The explorer places stand-ins for the furnishings and loose goods from the room records. The sky and lighting are previews.
 
 ## The ward
 

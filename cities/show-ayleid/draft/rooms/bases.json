@@ -2487,10 +2487,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf0.nif",
   "obnd": [
-   -47,
+   -57,
    -13,
    -85,
-   65,
+   92,
    35,
    30
   ]
@@ -2500,9 +2500,9 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf1.nif",
   "obnd": [
-   -36,
+   -74,
    -25,
-   -134,
+   -197,
    49,
    49,
    31
@@ -2513,10 +2513,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf2.nif",
   "obnd": [
-   -70,
+   -72,
    -19,
-   -78,
-   63,
+   -115,
+   72,
    42,
    31
   ]
@@ -2526,10 +2526,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHighLeaf3.nif",
   "obnd": [
-   -47,
+   -57,
    -21,
-   -138,
-   69,
+   -150,
+   81,
    42,
    26
   ]
@@ -3891,10 +3891,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf0.nif",
   "obnd": [
-   -62,
+   -91,
    -22,
    -160,
-   15,
+   82,
    40,
    33
   ]
@@ -3904,10 +3904,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf1.nif",
   "obnd": [
-   -27,
+   -43,
    -14,
-   -116,
-   48,
+   -208,
+   71,
    35,
    31
   ]
@@ -3917,9 +3917,9 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf2.nif",
   "obnd": [
-   -38,
+   -79,
    -17,
-   -82,
+   -106,
    46,
    36,
    33
@@ -3930,10 +3930,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyRainLeaf3.nif",
   "obnd": [
-   -49,
+   -85,
    -19,
    -168,
-   29,
+   89,
    39,
    29
   ]
@@ -4242,9 +4242,9 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyShiver0.nif",
   "obnd": [
-   -44,
+   -40,
    -35,
-   -7,
+   -5,
    43,
    34,
    50
@@ -4255,10 +4255,10 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyShiver1.nif",
   "obnd": [
-   -50,
+   -44,
    -33,
-   -6,
-   48,
+   -4,
+   44,
    36,
    52
   ]
@@ -4268,9 +4268,9 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyShiver2.nif",
   "obnd": [
-   -43,
+   -42,
    -38,
-   -5,
+   -4,
    43,
    37,
    35
@@ -4328,6 +4328,45 @@
    98
   ]
  },
+ "ARGAySilverBed0": {
+  "edid": "ARGAySilverBed0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySilverBed0.nif",
+  "obnd": [
+   -65,
+   -41,
+   -2,
+   65,
+   41,
+   10
+  ]
+ },
+ "ARGAySilverBed1": {
+  "edid": "ARGAySilverBed1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySilverBed1.nif",
+  "obnd": [
+   -65,
+   -41,
+   -2,
+   65,
+   41,
+   10
+  ]
+ },
+ "ARGAySilverBed2": {
+  "edid": "ARGAySilverBed2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySilverBed2.nif",
+  "obnd": [
+   -65,
+   -41,
+   -2,
+   65,
+   41,
+   10
+  ]
+ },
  "ARGAySlateCandle": {
   "edid": "ARGAySlateCandle",
   "sig": "STAT",
@@ -4359,11 +4398,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAySpall0.nif",
   "obnd": [
-   -54,
+   -53,
    -23,
-   -7,
-   56,
-   46,
+   -4,
+   52,
+   47,
    62
   ]
  },
@@ -4372,11 +4411,11 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAySpall1.nif",
   "obnd": [
-   -49,
+   -48,
    -23,
-   -7,
+   -4,
    53,
-   46,
+   44,
    54
   ]
  },
