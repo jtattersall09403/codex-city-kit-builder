@@ -467,3 +467,7 @@ Inspected all twenty views and six sheets. Ninth reading 87 overall and 87.92 in
 ### 16:58 UTC · a metre of tufa
 
 Verified the 996 files of 1ddfe41f9 at 3c40c69a0. Gave the submerged work a one-metre repeat of pits, cracks and little oyster sockets in damp patches. Reduced the protruding shells and removed the square blocks below the landing. The new area check caught distortion along some of the curved faces. Projected those triangles onto the plane with the greatest area. The rerun passed all 67 tests and both route and furnishing checks. At the earlier reported rate the last five hours and fifty minutes would consume about 19.7 percentage points, leaving about 11.3. Allow time to test a clean build and repack all six scenes even if the studies remain short.
+
+### 17:16 UTC · Vanua Nen passed
+
+Looked at twenty views and the six paired sheets. The tenth independent reading gave 95 overall, 95.55 across eleven scored squares. The oil jars repeat a leaf and some roots show bare ends. The fine crust at the pier foot now reads at 99. A separate trial toned down the pale bands behind the immersed steps but also changed the warm light. Keep the version the reader saw. All 18,309 probes and the seven door pairs passed, along with checks of surfaces, furnishings, pickups, water and shared work. Six spaces now pass. Take Gandranen next under the changed orders.

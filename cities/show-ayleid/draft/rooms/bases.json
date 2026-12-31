@@ -563,12 +563,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyBathReef.nif",
   "obnd": [
+   -36,
    -37,
-   -39,
-   -3,
-   41,
-   40,
-   27
+   -2,
+   42,
+   39,
+   28
   ]
  },
  "ARGAyBathSeat": {
@@ -1854,8 +1854,8 @@
    -31,
    -1,
    107,
-   15,
-   487
+   14,
+   470
   ]
  },
  "ARGAyDripRoll": {
@@ -4207,7 +4207,7 @@
    140,
    -315,
    84,
-   272,
+   270,
    -94
   ]
  },
@@ -4723,12 +4723,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAySideColony.nif",
   "obnd": [
-   -48,
-   -5,
+   -44,
+   -6,
    -25,
-   56,
-   51,
-   46
+   52,
+   45,
+   47
   ]
  },
  "ARGAySideFan": {
@@ -4931,12 +4931,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAySpringColony.nif",
   "obnd": [
-   -33,
-   -33,
-   -21,
+   -31,
+   -34,
+   -20,
    38,
-   35,
-   50
+   34,
+   51
   ]
  },
  "ARGAyStair": {
@@ -5688,7 +5688,7 @@
    -37,
    -38,
    247,
-   41,
+   40,
    38,
    372
   ]

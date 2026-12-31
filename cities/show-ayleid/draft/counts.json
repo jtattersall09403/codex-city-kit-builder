@@ -1,8 +1,8 @@
 {
  "bases": 872,
  "far_models": 68,
- "sheets": 27,
- "dds_bytes": 149954736,
+ "sheets": 28,
+ "dds_bytes": 152052184,
  "solids": 3087,
  "anchor": [
   0,
@@ -60,7 +60,7 @@
   },
   "theatre/inside": {
    "shell": 456556,
-   "furniture": 66767,
+   "furniture": 66770,
    "references": 717
   },
   "sculptor/outside": {
@@ -70,7 +70,7 @@
   },
   "sculptor/inside": {
    "shell": 646579,
-   "furniture": 222801,
+   "furniture": 222810,
    "references": 657
   },
   "bath/outside": {
@@ -79,18 +79,18 @@
    "references": 148
   },
   "bath/inside": {
-   "shell": 964624,
-   "furniture": 38851,
+   "shell": 961988,
+   "furniture": 38920,
    "references": 911
   },
   "library/outside": {
    "shell": 57523,
-   "furniture": 1754,
+   "furniture": 1755,
    "references": 42
   },
   "library/inside": {
    "shell": 170777,
-   "furniture": 29464,
+   "furniture": 29465,
    "references": 386
   },
   "gemin/outside": {

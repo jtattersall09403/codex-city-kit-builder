@@ -6,9 +6,9 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `37c8561d461fd42f3b4bb3417408f2ee7cfd1133` and export `67d81ec5f51e8b5c57aaad525c70e97f735ea71b`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**16:58 UTC.** Verified source `3c40c69a0` and export `1ddfe41f9` match all 996 files. New source work adds the mineral sheet and reduces projecting shells. Paint the new sheets before rebuilding from an older checkout with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa`. The refresh script takes the latest complete build.
+**17:16 UTC.** Vanua Nen passed on both sides. Use the refresh script for the latest verified pair. Paint both new sheets before rebuilding an older checkout with `python kits/ayleid-white/sheets_ay.py AyChased AyTufa`.
 
-The last published joint build produced 872 models, 68 distant versions and 56 texture maps from 27 sheets. The worst view used 409,791 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,831 built triangles and 5,042 for furnishings. All 777 exterior and 2,960 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The last published joint build produced 872 models, 68 distant versions and 58 texture maps from 28 sheets. The worst view used 409,791 triangles, 44 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,831 built triangles and 5,042 for furnishings. All 777 exterior and 2,960 interior placements match the model set. All seven door pairs, 9,983 outdoor and 8,326 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 The 67 stock tests, routes, furnishings, water, pickup, material and shared work checks passed. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -25,7 +25,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 95 | 95.83 | Seventh reading. Passed. B1 at 90 for relatively intact paving and sparse growth between slabs. Keep the open petals and rooted arcade. |
-| [BathHalls](studies/close/BathHalls.json) | 87 | 87.92 | Ninth reading. Reduce projecting shells and use finer relief across the submerged surfaces. |
+| [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
 | BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
 | gemin | — | — | Unread. Leaning rock folds and moss. |
@@ -33,7 +33,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-Continue with BathHalls. Preserve the five passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+Continue with Gandranen. Preserve the six passed spaces. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
 
 ## Rebuild and draw
 
