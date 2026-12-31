@@ -1733,7 +1733,7 @@
   "obnd": [
    -13,
    -12,
-   -173,
+   -174,
    13,
    12,
    2
@@ -5819,6 +5819,54 @@
    353
   ]
  },
+ "ARGVsBrineSinew": {
+  "model": "Argonia\\Velothi\\ARGVsBrineSinew.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   70,
+   78,
+   9,
+   288,
+   341
+  ]
+ },
+ "ARGVsBrineHem1": {
+  "model": "Argonia\\Velothi\\ARGVsBrineHem1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   267,
+   114,
+   62,
+   280,
+   130
+  ]
+ },
+ "ARGVsBrineHem3": {
+  "model": "Argonia\\Velothi\\ARGVsBrineHem3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   240,
+   203,
+   56,
+   250,
+   219
+  ]
+ },
+ "ARGVsBrineHem6": {
+  "model": "Argonia\\Velothi\\ARGVsBrineHem6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   151,
+   303,
+   37,
+   161,
+   319
+  ]
+ },
  "ARGVsBrineFrame0": {
   "model": "Argonia\\Velothi\\ARGVsBrineFrame0.nif",
   "sig": "STAT",
@@ -5877,6 +5925,78 @@
    57,
    56,
    69
+  ]
+ },
+ "ARGVsVatBandsFull": {
+  "model": "Argonia\\Velothi\\ARGVsVatBandsFull.nif",
+  "sig": "STAT",
+  "obnd": [
+   -61,
+   -60,
+   -1,
+   61,
+   60,
+   64
+  ]
+ },
+ "ARGVsVatLiftingFull": {
+  "model": "Argonia\\Velothi\\ARGVsVatLiftingFull.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -44,
+   12,
+   70,
+   44,
+   51
+  ]
+ },
+ "ARGVsVatLimeFull": {
+  "model": "Argonia\\Velothi\\ARGVsVatLimeFull.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -64,
+   -1,
+   67,
+   65,
+   40
+  ]
+ },
+ "ARGVsVatBandsHalf": {
+  "model": "Argonia\\Velothi\\ARGVsVatBandsHalf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -57,
+   -1,
+   58,
+   57,
+   70
+  ]
+ },
+ "ARGVsVatLiftingHalf": {
+  "model": "Argonia\\Velothi\\ARGVsVatLiftingHalf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -42,
+   17,
+   67,
+   42,
+   55
+  ]
+ },
+ "ARGVsVatLimeHalf": {
+  "model": "Argonia\\Velothi\\ARGVsVatLimeHalf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -64,
+   -61,
+   -1,
+   65,
+   63,
+   39
   ]
  },
  "ARGVsCalfShell": {

@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 31 December 2026 at 01:02 UTC
+## Current sitting, 31 December 2026 at 01:14 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 740 files of the earlier 3fadf2ac snapshot at export 37b8d870. Main is merged through ff6e8294. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 758 files of the earlier f648d590 snapshot at export f7c7e5b3. Main is merged through ff6e8294. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -20,7 +20,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | FarmHouse | 86 | 90.08 | 12 | short | B3 · The bail is nearly invisible edge on, so the chain appears to end inside the pot. The study has clearer suspension, rounded worn edges and raised trim around the hearth. |
 | CalfShed | 61 | 58.00 | 12 | short | C4 · The study gives the sack gathered folds, a slumped base and rough cloth. Here the stiff sack and regular weave lose almost all surface relief. |
 | StoneBarn | 67 | 61.17 | 12 | short | C1 · Cannot see the plank construction, hardware or edge. |
-| CuringHouse | 68 | 58.75 | 12 | short | C4 · The woven basket and spill of curled leather strips are absent. |
+| CuringHouse | 73 | 73.25 | 12 | short | C4 · Study weave has deeper ridges, with curled strips spilling across the rim and bindings around the leg. |
 | silk-courts | 58 | 58.27 | 11 | short | B1 · The awning nearly disappears against the wall. It lacks the study’s legible folds, lashed supports and weight at the corners. |
 | FeedingPit | 70 | 67.83 | 12 | short | A2 · Opaque streaks overwhelm the silk. The study resolves individual strands across gaps and rounded links all the way to the crown. |
 
@@ -108,13 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 31 December 2026 at 01:02 UTC
+## Checkpoint on 31 December 2026 at 01:14 UTC
 
-FarmHouse rose from 51 / 49.58 to 86 / 90.1. Added the bed hoods, warp rack and tension comb, a stitched hide lining, pegged rush edging, a fire pan, lifting frame and grate. A link over the fire caught the furnishing ray, putting the pot at 1.559 m. A symmetric bail and grate now put it at the intended 0.59 m. The new regression test checks the actual exported furnishing pose. The weakest details are the hearth suspension and the relationship of the hide stitches to the seams. The shared smoke shading also affects the two other hide interiors. Their previous scores precede that material change. Revisit the curing room and calf shed next.
+CuringHouse rose from 68 / 58.75 to 73 / 73.25. The dome now has stitched seams and the vats have separate stave edges, riveted iron, hauling ropes and lime traces. Seven views checked. The reader still finds thin bench edges, too little weave and too few ties. CalfShed is the last room affected by the revised roof shading, so check that next. The previous farmhouse export verified all 758 files.
 
 6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
 
-There are 614 models, 110 far models and 34 textures. Dralas reaches 246,460 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,460 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 624 models, 110 far models and 34 textures. Dralas reaches 246,535 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,535 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

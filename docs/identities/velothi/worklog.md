@@ -389,3 +389,9 @@ The follow-up on FirstTomb changed the rim surface and deposits. It fell to 93 /
 FarmHouse rose from 51 / 49.58 to 86 / 90.1. Added the bed hoods, warp rack and tension comb, a stitched hide lining, pegged rush edging, a fire pan, lifting frame and grate. A link over the fire caught the furnishing ray, putting the pot at 1.559 m. A symmetric bail and grate now put it at the intended 0.59 m. The new regression test checks the actual exported furnishing pose. The weakest details are the hearth suspension and the relationship of the hide stitches to the seams. The shared smoke shading also affects the two other hide interiors. Their previous scores precede that material change. Revisit the curing room and calf shed next.
 
 6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+
+### 31 December 2026 at 01:14 UTC
+
+CuringHouse rose from 68 / 58.75 to 73 / 73.25. The dome now has stitched seams and the vats have separate stave edges, riveted iron, hauling ropes and lime traces. Seven views checked. The reader still finds thin bench edges, too little weave and too few ties. CalfShed is the last room affected by the revised roof shading, so check that next. The previous farmhouse export verified all 758 files.
+
+6 of 17 pass. All 120 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.

@@ -13,12 +13,12 @@ FARMER, WIFE, MOTHER = "the Dunmer farmer", "his Argonian wife", "the farmer’s
 
 def _skin(r, slot, radius, height):
     r.put(r.name+"Skin", lambda: H.hide_room(radius, height, 1.1), big=True)
-    if slot=="home":
+    if slot in ("home","cure"):
         for j in range(14):
-            r.put("HomeSinew",lambda:V.seams(radius,height),0.,0.,-P-P/14+j*P/7)
+            r.put(("HomeSinew" if slot=="home" else "BrineSinew"),lambda:V.seams(radius,height),0.,0.,-P-P/14+j*P/7)
             if j:
                 for k in (1,3,6):
-                    r.put("VandrelHem"+str(k),lambda k=k:V.hem(radius,height,1.1,k),0.,0.,-P+j*P/7)
+                    r.put(("VandrelHem" if slot=="home" else "BrineHem")+str(k),lambda k=k:V.hem(radius,height,1.1,k),0.,0.,-P+j*P/7)
     r.zone("A", (-radius, -radius-1.4, 0.), (radius, radius, height+1.1))
     r.door("velothi/"+slot+"/in", 0., -radius-1.16, 0., P, "back to the flooded fields", "velothi/"+slot)
     if slot == "home":
@@ -107,7 +107,7 @@ def cure(s):
              "Green hides come off the scraping table and go straight onto the drying frames.",
              dict(who=FAMILY, before="the rice fields", use="works", open="day", lock="none",
                   gives=[dict(kind="ingredient", what="netch jelly, both cure and poison", new=False, at=["samples"])]),
-             ambient=(.31, .27, .22), haze=.013)
+             ambient=(.38, .341, .286), haze=.013)
     _skin(r, "cure", 3.95, 3.9)
     r.lamp("vat-light", "cage", 0., .43, 4.85, drop=2.3, colour=(1., .59, .31))
     # Splay the feet into three bays, with the shorter middle frame between batches.
@@ -116,6 +116,10 @@ def cure(s):
               -2.91*math.sin(a), 2.91*math.cos(a), a)
     r.put("BrineFull", lambda: M.vat(.78, .89, .93), -1.48, -1.92)
     r.put("BrineHalf", lambda: M.vat(.74, .98, .73), -1.53, -.04)
+    for tag,rad,high,x,y,seed in (("Full",.78,.89,-1.48,-1.92,71),("Half",.74,.98,-1.53,-.04,56)):
+        r.put("VatBands"+tag,lambda rad=rad,high=high:V.hoops(rad,high),x,y)
+        r.put("VatLifting"+tag,lambda rad=rad,high=high:V.vat_ropes(rad,high),x,y)
+        r.put("VatLime"+tag,lambda rad=rad,high=high,seed=seed:V.spill(rad,high,seed),x,y)
     r.stand("salt", "low crockery shelf", -3.57, -.65, -Q, why="dry salt above the wet floor")
     r.goods("pickling", "stores", "a fresh bowl of coarse salt by the ladle", "salt|salt|bowl|ladle|glazed pot|bottle",
             on="salt", amount="full")

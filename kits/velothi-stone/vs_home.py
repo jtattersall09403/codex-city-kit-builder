@@ -260,3 +260,79 @@ def warp():
     for side in (-1,1):
         craft.member(m,(side*.86,0,1.915),(side*.86,-.22,1.915),.065,.059,WOOD,"beam0",arris=.008)
     return m
+
+
+def hoops(r,h):
+    """Wide chased copper bands on the fourteen flats of a jelly vat."""
+    m=Mesh()
+    for j in range(14):
+        a=j*math.tau/14
+        b=(j+1)*math.tau/14
+        p=np.array([math.cos(a),math.sin(a),0])
+        q=np.array([math.cos(b),math.sin(b),0])
+        n=unit(p+q)
+        x=r*1.06
+        craft.member(m,p*x+h*Z,q*x+h*Z,r*.089,.036,WOOD,"beam1",arris=.009,seed=j)
+        # Each stave meets the next in a dark, rounded bead.
+        tube(m,DARK.mat,[r*p,r*1.1*p+h*Z],.011,5,.51)
+        for z in (.16,.72*h):
+            s=r*(1+.1*z/h)+.008
+            start=s*p+z*Z
+            stop=s*q+z*Z
+            craft.member(m,start,stop,.033,.091,BRZ,"strap",arris=.009,seed=j)
+            for u in (.15,.85):
+                c=start+(stop-start)*u
+                craft.turned(m,c,n,[(0,.029),(.024,.026),(.032,.016)],BRZ,"plate",7,1.41)
+    return m
+
+
+def vat_ropes(r,h):
+    """Two doubled hauling loops through pinned bronze eyes in the top hoop."""
+    m=Mesh()
+    for k in (0,7):
+        ends=[]
+        for j in (k-2,k):
+            t=(j+.5)*math.tau/14
+            n=np.array([math.cos(t),math.sin(t),0])
+            c=r*1.072*math.cos(math.pi/14)*n+Z*h*.72
+            craft.turned(m,c,n,[(0,.061),(.055,.059),(.072,.036)],BRZ,"plate",10)
+            a=np.linspace(0,math.tau,18)
+            p=c+.094*n+.061*(np.cos(a)[:,None]*n+np.sin(a)[:,None]*Z)
+            tube(m,METAL,p,.014,6,1.24)
+            ends.append(c+.095*n-.04*Z)
+        for j in range(2):
+            t=np.linspace(0,1,22)[:,None]
+            sag=np.sin(t*math.pi)
+            path=ends[0]*(1-t)+ends[1]*t+sag*((.126+.033*j)*unit((ends[0]+ends[1])*[1,1,0])-(.33+.067*j)*Z)
+            craft.rope(m,path,.023,ROPE,sides=5,tail=False)
+    return m
+
+
+def spill(r,h,seed):
+    """Lime splashes along stave joints, then thinner streaks on the paving."""
+    from vs_tide import bloom
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(14):
+        a=(i+.5)*math.tau/14
+        n=np.array([math.cos(a),math.sin(a),0])
+        u=np.cross(Z,n)
+        p=r*math.cos(math.pi/14)*n
+        if rng.random()>.27:
+            line=p+np.linspace(-.139,.139,5)[:,None]*u+Z*.044
+            bloom(m,line,n,seed*14+i,.027)
+        for k in range(3):
+            t=np.linspace(0,1,9)[:,None]
+            height=rng.uniform(.11,.56)
+            v=rng.uniform(-.14,.14)
+            path=p+(.011+.1*r*height*t/h)*n+height*t*Z+(v+.008*np.cos(13*t))*u
+            path[-1]-=.019*n
+            tube(m,ASH,path,.003+.009*(1-t[:,0])**2,4,(.73,.73,.58))
+        radius=rng.uniform(.032,.18)
+        a=np.linspace(0,math.tau,19)
+        edge=np.c_[np.cos(a),np.sin(a),a*0]*radius*rng.uniform(.45,1.13,(19,1))
+        edge[-1]=edge[0]
+        c=p+n*.073+Z*.002
+        patch=np.stack([c+.01*edge,c+.71*edge+.002*Z,c+edge-.004*Z])
+        m.grid(ASH,patch,patch[...,:2]*1.9,(.52,.53,.43),False,flip=True)
+    return m
