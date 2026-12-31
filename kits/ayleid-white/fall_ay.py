@@ -208,10 +208,33 @@ def _slab(m,g,at,size,along,normal,carved):
     if size>.84:
         m.hull(np.vstack((foot,lip)))
     if carved:
-        base = at-.29*span+.53*thick*normal
-        for x,y in ((.31,0.),(.14,-.29),(.14,.29)):
-            bloom.folio(m,base,at+x*span+y*width+.56*thick*normal,normal,
-                        size*.063,size*.073,.008,n=5,shallow=True)
+        # Sink both margins all the way through the fractured rind.
+        # Expose the carved midrib where the old panel has worn away.
+        base=crown-.29*span
+        for i,(x,y) in enumerate(((.31,0.),(.14,-.29),(.14,.29))):
+            length=.57 if i==groove else 1.
+            t=np.linspace(0.,length,7)
+            f=t[:,None]
+            tangent=(x+.29)*span+y*width
+            side=unit(np.cross(tangent,normal))
+            axis=base+f*tangent+.025*size*np.sin(math.pi*f)*side
+            half=size*(.002+.063*np.sin(math.pi*f)**.76)
+            fade=np.sin(math.pi*f)
+            sunk=axis-normal*(.045+thick*.264)
+            ridge=axis+normal*size*(.055*fade+.013-.032*(2*f-1)**4)
+            rim=axis+normal*size*(.018*fade-.008)
+            rings=np.stack((sunk-side*half,rim-.84*side*half,
+                            ridge,rim+.84*side*half,sunk+side*half),1)
+            # Continue the grain down both shoulders. Projecting onto the
+            # slab here would flatten the UV of the steep cut to a sliver.
+            arc=np.linalg.norm(np.diff(rings,axis=1),axis=2)
+            cross=np.cumsum(np.pad(arc,((0,0),(1,0))),axis=1)
+            cross-=cross[:,2:3].copy()
+            uv=np.stack([np.broadcast_to(f*np.linalg.norm(tangent),cross.shape),cross],2)/4.+offset
+            tinting=np.broadcast_to([.29,.63,.98,.77,.28],(len(t),5))*tint
+            m.grid(FLOOD,rings,uv,tinting,smooth=False)
+            if length<1.:
+                jag(m,FLOOD,rings[-1],unit(tangent),bays.rng(f"bud {at[0]}"),.027,.51)
     if size>.52 and g.random()<.73:
         i = g.integers(4)*2
         _seam_moss(m,g,np.stack([foot,edge,lip])[:,[i,i+1]],normal+unit(flat[i]+flat[i+1]))

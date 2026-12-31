@@ -322,10 +322,26 @@ def _tablet(m,g,x,z,w,depth):
     for off,size,_ in relief:
         rings.append(np.column_stack([x+w*size*outline[:,0],np.full(9,y+off),
                                       z+h*((0 if off==-.14 else .5*(1-size))+size*outline[:,1])]))
+    # Split the long facets into individual bites along the rolled
+    # edge. Preserve the two bearing flats and the inscribed field.
+    chip=bays.rng(f"fired rim {x} {z} {w}")
     pos=np.asarray(rings)
     uv=np.stack(np.broadcast_arrays(np.arange(9)*.037,np.array([0,.03,.035,.04,.043,.046])[:,None]),2)
     shades=np.array([t for _,_,t in relief])[:,None,None]*c
-    m.grid(WHITE,pos,uv,np.broadcast_to(shades,pos.shape),smooth=False)
+    t=np.array([0.,.19,.48,.72])
+    def split(a):
+        rows=np.stack([a[:,:-1]*(1.-k)+a[:,1:]*k for k in t],axis=2)
+        return np.concatenate([rows.reshape((len(a),-1,a.shape[-1])),a[:,-1:]],1)
+    q=split(pos)
+    uv=split(uv)
+    scuff=chip.uniform(.0,1.,q.shape[:2])**4
+    scuff[:,-1]=scuff[:,0]
+    scuff[[0,-1]]=0.
+    q[:,:,1]-=.009*scuff
+    q[:,:,0]+=(x-q[:,:,0])*scuff*.067
+    q[:,:,2]+=(z+h*.5-q[:,:,2])*scuff*.043
+    shades=shades*(1.-scuff[:,:,None]*[.43,.58,.63])
+    m.grid(WHITE,q,uv,shades,smooth=False)
     m.poly(WHITE,pos[-1,:-1],col=c)
     m.poly(WHITE,pos[0,-1:0:-1],col=.55*c)
 
@@ -342,6 +358,16 @@ def _tablet(m,g,x,z,w,depth):
         shade=np.broadcast_to(np.array([.48,1.28,.73])[:,None,None]*c,P.shape)
         m.grid(WHITE,P,P[:,:,[0,2]]/4,col=shade,smooth=False)
 
+    # Running impressions made with the same split stylus run around
+    # the field, including places where the outer ridge has flaked.
+    for side in (-1,1):
+        for j in range(7):
+            if chip.random()<.18:
+                continue
+            cx=x+w*(j-3)*.091
+            cz=z+h*(.5+.32*side)
+            blade(np.array([cx-.008,cx,cx+.006]),
+                  np.array([cz,cz+.008*side,cz+.011*side]),[.0007,.004,.001],.004)
     n=g.integers(2,5)
     bend=g.uniform(-.069,.069)
     def stem(t):
@@ -383,6 +409,12 @@ def _tablet(m,g,x,z,w,depth):
                 X=stem(u)+(tip-stem(u))*np.array([0.,.4,.76,1.])
                 Z=z+h*(u+g.uniform(.151,.199)*np.array([0.,.22,.53,1.]))
                 blade(X,Z,w*np.array([.009,.047,.061,.002]),[.005,.014,.01,.002])
+                # Incise two side veins at the base of the pointed leaf.
+                for k in (1,2):
+                    side=hand*w*.081
+                    vein=np.array([X[k]-.033*w*hand,X[k],X[k]+side])
+                    levels=Z[k]+np.array([-.028,.059,.074])*h
+                    blade(vein,levels,[.00078,.0026,.00084],[.008,.006,.001])
     for hand in (-1,1):
         stroke([(hand*.32,.16),(hand*.305,.26),(hand*.33,.54),(hand*.318,.84)],.003,.004)
 
@@ -464,6 +496,34 @@ def _broken_board(m,half,side,seed):
     for j in range(8):
         pos=(rng.uniform(.06,half-.13)*side,rng.uniform(.151,.437),.185)
         bays.block(m,pos,rng,rng.uniform(.023,.086),WHITE,rng.uniform(.47,.82))
+
+
+def _pinheads(m,g,at):
+    """Fruit bodies and grains in the damp skin on top of one cover."""
+    for j in range(15):
+        pin=j<5
+        radius=g.uniform(.005,.012) if pin else g.uniform(.002,.006)
+        stem=g.uniform(.011,.028) if pin else .002
+        n=8 if pin else 5
+        a=np.linspace(0.,math.tau,n+1)
+        x,y=g.uniform(-.051,.051,2)
+        base=at+[x,y,-.001]
+        radial=np.stack((np.cos(a),np.sin(a),np.zeros_like(a)),1)
+        wobble=g.uniform(.84,1.21,len(a))
+        wobble[-1]=wobble[0]
+        radial*=wobble[:,None]
+        lean=g.uniform(-.29,.29,2)
+        direction=np.r_[lean,1.]
+        tone=g.uniform(.62,1.12)*np.array([.82,.52,.235] if pin else [.22,.25,.08])
+        rings=[(.21,0.,.47),(.14,stem,.84),(.97,stem-.001,.44),
+               (.81,stem+radius*.33,.91),(.34,stem+radius*.74,1.19)] if pin else [
+               (1.,0.,.24),(.63,radius*.91,.81)]
+        points=np.stack([base+r*radius*radial+z*direction for r,z,_ in rings])
+        uv=np.stack(np.broadcast_arrays(a[None,:]*radius/4,
+                    np.arange(len(rings))[:,None]*.003),2)
+        shades=np.array([c for _,_,c in rings])[:,None,None]*tone
+        m.grid(WHITE,points,uv,col=np.broadcast_to(shades,points.shape),smooth=True)
+        m.poly(WHITE,points[-1,:-1],col=tone)
 
 
 def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *, portable=False,detailed=False):
@@ -595,12 +655,13 @@ def press(width,layer,seed,full=.91,broken=False,clear=None,depth=.46,rows=4, *,
                 position=np.array([x,y,base])
                 sign=wet.choice([-1.,1.])
                 fuzz=bays.rng(f"lichen {x} {base}")
-                for i in range(8):
+                _pinheads(m,fuzz,position+sign*.057*u+.049*v)
+                for i in range(12):
                     anchor=position+sign*fuzz.uniform(.013,.104)*u+fuzz.uniform(.011,.098)*v
                     # Splinter the advancing edge into folded lobes.
                     anchor[2]+=.002
-                    radius=fuzz.uniform(.009,.027)
-                    for j in range(4):
+                    radius=fuzz.uniform(.004,.015)
+                    for j in range(3):
                         theta=fuzz.uniform(0,math.tau)
                         axis=u*math.cos(theta)+v*math.sin(theta)
                         cross=u*math.sin(theta)-v*math.cos(theta)

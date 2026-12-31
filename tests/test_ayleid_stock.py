@@ -965,3 +965,32 @@ def test_court_reveal_preserves_the_tomb_passage(kit):
         assert all(np.isfinite(a).all() for a in (p,uv,c,n))
         q=p.reshape(-1,3)
         assert np.all(abs(q[q[:,2]<1.96,0])>.54)
+
+
+@pytest.mark.parametrize("normal", [(0.,0.,1.),(.3,-.6,.74)])
+def test_fallen_leaf_relief_faces_out_and_has_two_buried_edges(kit,normal):
+    import fall_ay as fall
+    n=fall.unit(np.array(normal))
+    axis=fall.unit(np.cross(n,[0.,1.,0.]))
+    m=fall.Mesh()
+    fall._slab(m,fall.bays.rng("petal"),np.zeros(3),1.,axis,n,True)
+    leaves=[row for row in m.parts[fall.FLOOD] if len(row[0])==48]
+    assert len(leaves)==3
+    for p,uv,c,normals in leaves:
+        assert (normals[:,0]@n>0).all()
+        assert np.linalg.norm(np.diff(uv,axis=1),axis=2).min()>0.
+        profile=p.reshape(6,4,2,3,3)
+        # First triangle in each longitudinal cut starts at its left edge.
+        heights=profile[:,:,0,0]@n
+        assert np.all(heights[:,0]<heights[:,2]-.05)
+
+
+def test_tablet_base_sits_flat_below_rough_edge(kit):
+    import aisles_ay as aisle
+    for seed in range(14):
+        m=aisle.Mesh()
+        aisle._tablet(m,np.random.default_rng(seed),0.,.64,.245,.46)
+        p,uv,c,n=m.merged()[aisle.WHITE]
+        assert all(np.isfinite(a).all() for a in (p,uv,c,n))
+        assert p[...,2].min()==pytest.approx(.64)
+        assert np.max(abs(p[...,0]))<=.123

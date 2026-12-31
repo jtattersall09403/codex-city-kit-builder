@@ -659,3 +659,9 @@ The outer reader gave the vault 92 after the new relief, while the overall readi
 ### 21:53 UTC · court and upper ribs installed
 
 The joint exporter accepted all 1,021 models, 94 far versions, 62 maps and seven door pairs. Costs, emitters, planting, the outdoor walk and all six indoor walks passed. The six open comparisons remain the only handover findings.
+
+### 21:58 UTC · installed arch and the next cut
+
+Reported 90dc02fa8 and 3c5f6f752 on PR 26. All 1,177 files matched their hashes and all 24 Explorer files repacked. Only the known hand lamp warning remained. Walked the library door both ways.
+
+The new broken leaf edges sink beneath the damaged stone. Measured the normals after the first trial went dark, reversed the faces and ran the texture down each edge by its actual cut length. Checked the new close view under the same light. Both test slopes now point outward. Added rough thumb edges and little impressions around the clay. The book growth ends in small caps on a lower carpet of leaves. 97 stock tests, the two routes and all 24 goods groups passed. At 170 minutes since the last owner reading the 31 points per 551 minutes estimate leaves about 7.4 points.
