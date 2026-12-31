@@ -4,6 +4,7 @@
  "renders": [
   "through-the-books.jpg",
   "the-three-levels.jpg",
+  "fallen.jpg",
   "the-reading-stand.jpg",
   "the-packs.jpg",
   "pages.jpg",
@@ -15,8 +16,9 @@
   "before-the-throne.jpg"
  ],
  "renders_sha": [
-  "d4c84c87b9524701309d76a3bae5516c158c09db82ec9721fc85bfe211855688",
+  "4aad5e391ec27aa4f6ac9b289b1cf97ac1bed25fa5f0f0bdfcf5c9333e0bdb74",
   "0b04c61ece907ff2c112da97c2ae9cdc84176c45f5aafc25a387d9c21f8cead8",
+  "4028d9bd3b85467c4c51205f3a3be5cc6b578ba74f19c5d78b516f7148534b1c",
   "8028c2eac09de1474207d35725fa08ea0e2719e37dd96c1e5d6acb984c0b214f",
   "bd95bd00e41af19497e040b8aed376b3b638a57e8e9e8d83d7d9178db484898a",
   "5c86da7b34185f65b36ff571f17b0bb4f225b4ea11bc81a3a0969b31e336190c",
@@ -28,178 +30,178 @@
   "9e5d989a5972ea14033ad6b26d46c814620b5306da72509f22178d45972067ca"
  ],
  "whole": {
-  "score": 62,
-  "says": "Layered vaults, carved uprights, crystal brackets and a spill of books carry the descent. Large bare shelf backs, identical bright edges, a barely visible stair and a small dark opening weaken the density, wear and focal detail seen in the study. Judged the requested stone vault and shelves independently of the discarded book masonry."
+  "score": 69,
+  "says": "The ribbed vaults, carved uprights and crystal lamps give a strong procession down the aisle. Large stretches of empty shelving and repeated pristine profiles dilute the density and material variation of the study. The stair disappears into the paving. Book masonry excluded as directed."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Gilt sprigs and bands on bent cracked bindings, frayed leaf edges.",
+   "shows": "Gilt foliate bands on scarred rounded leather with torn corners and ragged paper.",
    "ours": [
     0,
     0,
-    3.9,
-    4.3
+    6.5,
+    4.1
    ],
-   "render": 5,
-   "there": "Mottled red and brown spines with broad gold lines and loops.",
-   "says": "Study has finer tooling, split corners and curled covers. Here the marks blur and the ends are square.",
-   "score": 53
+   "render": 6,
+   "there": "Mottled spines with straight gold bands and simple looping stamps.",
+   "says": "Study has finer tooling, clearer leather grain and rounded, peeling edges.",
+   "score": 58
   },
   {
    "square": "A2",
-   "shows": "Interleaved projecting page blocks and tooled leather, loose fibres and droplets.",
+   "shows": "Tightly interleaved bindings and rippling page ends in uneven stacks.",
    "ours": [
-    6.4,
     0,
-    9.8,
-    3.1
+    1.9,
+    5.6,
+    7.3
    ],
-   "render": 5,
-   "there": "Framed diamond covers flank pale even paper blocks.",
-   "says": "The study resolves separate leaves, creases and projecting covers. Here the paper reads as solid wood.",
-   "score": 45
-  },
-  {
-   "square": "A3",
-   "shows": "Vault crown of nested courses with deep offsets and broken edges. Compare approved stone vault.",
-   "ours": [
-    1,
-    0,
-    9,
-    6.8
-   ],
-   "render": 8,
-   "there": "Deep fan of pointed, mottled stone ribs with dark recesses.",
-   "says": "Strong depth. Long uninterrupted arrises, angular bends and few visible joints give less local variation than the study.",
-   "score": 80
-  },
-  {
-   "square": "A4",
-   "shows": "Bindings and rumpled leaf blocks crowded together at the curve.",
-   "ours": [
-    3.6,
-    0,
-    6.5,
-    3.6
-   ],
-   "render": 5,
-   "there": "Green and purple gilt volumes stacked askew, one spine overhangs the next.",
-   "says": "Study has a denser layering of softened edges. The bands here kink at sharp facets.",
+   "render": 3,
+   "there": "Three stacks with lined page blocks and repeated stamped spines.",
+   "says": "Study has more varied thickness, loose signatures and broken board tips.",
    "score": 55
   },
   {
-   "square": "B1",
-   "shows": "Projecting gilt blue volume among worn spines, scuffed corners and fine leaves.",
+   "square": "A3",
+   "shows": "The vault crown recedes in deep concentric courses of books and rolls.",
    "ours": [
-    3.1,
-    4.7,
-    7.6,
-    9.8
-   ],
-   "render": 5,
-   "there": "Leaning books in varied colours with outlined cover ornaments.",
-   "says": "Good variation in pose. The study has far finer tooling and more relief at the cover and page junction.",
-   "score": 57
-  },
-  {
-   "square": "B2",
-   "shows": "Recess with rough arch, hanging stems, clustered strapped packs and rolls.",
-   "ours": [
-    2.6,
-    1,
-    7.5,
-    7.2
-   ],
-   "render": 4,
-   "there": "Shell arches, script band, gold branches and three evenly spaced sacks.",
-   "says": "Strong wall relief. The recess has little depth or corner accumulation. The sacks appear to be game placeholders and are excluded.",
-   "score": 64
-  },
-  {
-   "square": "B3",
-   "shows": "Uneven field of incised clay tablets under the rolls, with borders and chipped corners.",
-   "ours": [
+    1.7,
     0,
-    1.8,
-    6.5,
-    10
+    8.4,
+    6.8
    ],
-   "render": 7,
-   "there": "Three isolated thick blocks showing small pairs of pointed cuts.",
-   "says": "Study has far fuller shelves worth of material, individual rims, edge damage and varied carved panels.",
-   "score": 31
+   "render": 9,
+   "there": "Deep stone ribs converge in fans beneath a mottled vault.",
+   "says": "Strong depth in ours. Faceted edges and continuous unjointed strips lose surface detail. Book masonry excluded.",
+   "score": 82
   },
   {
-   "square": "B4",
-   "shows": "Staggered parchment rolls with thin spirals, ties and ragged ends.",
+   "square": "A4",
+   "shows": "Deep ranks of upright and turned volumes with rounded banded spines and irregular folios.",
    "ours": [
-    2.5,
-    0,
-    10,
-    7.4
+    4,
+    3.8,
+    9.7,
+    9.4
    ],
    "render": 6,
-   "there": "Stack of hollow ochre cylinders with one thick curl visible at the ends.",
-   "says": "Study resolves several paper layers, thin uneven lips and bindings. Here polygonal mouths resemble pipes.",
-   "score": 54
+   "there": "Leaning and upright books with ruled spines and flat paper ends.",
+   "says": "Study has richer edge layering and binding relief. The lean adds welcome variety here.",
+   "score": 61
   },
   {
-   "square": "C1",
-   "shows": "Mossy lower bindings with fungi in seams and deeply ragged exposed paper.",
+   "square": "B1",
+   "shows": "A projecting blue volume with a branching gold stamp, battered board and loose page tips.",
    "ours": [
-    2.1,
-    6.6,
-    4.4,
-    10
+    4.5,
+    4.6,
+    9.9,
+    9.7
    ],
-   "render": 1,
-   "there": "Colourful spill of volumes across a low shelf and the floor.",
-   "says": "Convincing disorder, but repeated solid page blocks and clean seams lack the study’s fraying and growth.",
-   "score": 43
-  },
-  {
-   "square": "C2",
-   "shows": "Flags at the side landing meeting stairs, chipped edges and leaf litter.",
-   "ours": [
-    2.4,
-    5.6,
-    5.6,
-    8.5
-   ],
-   "render": 2,
-   "there": "Pale rectangular flags with curved gold inlay alongside the shelf base.",
-   "says": "The study has deeper joints, worn corners and debris caught along the edge. Here slab edges almost disappear.",
+   "render": 3,
+   "there": "Purple and orange books project past stacks, each with a similar framed cover.",
+   "says": "Study separates thin boards from the text block more clearly and carries wear across the corners.",
    "score": 59
   },
   {
-   "square": "C3",
-   "shows": "Descending stairs of staggered slabs, irregular rounded noses and glossy patches.",
+   "square": "B2",
+   "shows": "A rough arched recess with hanging growth shelters a cluster of packs.",
    "ours": [
-    3.7,
-    5.5,
+    1.2,
+    0.9,
+    7.7,
+    7.7
+   ],
+   "render": 5,
+   "there": "A broad alcove with shell heads, inscription band and a gold branching relief.",
+   "says": "Good carved detail above, shallower framing and an empty stretch of wall below. Game sack stand-ins excluded.",
+   "score": 78
+  },
+  {
+   "square": "B3",
+   "shows": "Parchment rolls of many widths with staggered hollow ends and curled lips.",
+   "ours": [
+    0,
+    0.6,
+    6,
+    6.8
+   ],
+   "render": 7,
+   "there": "Two courses of mottled hollow rolls with angular ends.",
+   "says": "Study shows thinner layers, more varied curl radii and deeper overlap.",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "Bound rolls projecting at different lengths with thin spirals and bent outer flaps.",
+   "ours": [
+    4,
+    0.7,
+    10,
+    7.6
+   ],
+   "render": 7,
+   "there": "Large hollow cylinders with a thick spiral rim and dark outer wrap.",
+   "says": "Study has fine loose flaps and distinct ties. Here the rims look solid and polygonal.",
+   "score": 47
+  },
+  {
+   "square": "C1",
+   "shows": "Low bindings with frayed corners and mushrooms sprouting from mossy seams.",
+   "ours": [
+    0.1,
     5.7,
-    6.1
+    4.7,
+    10
+   ],
+   "render": 3,
+   "there": "Straight foil frames and ruled page edges beside a carved shelf foot.",
+   "says": "Study has much more local decay, growth and irregular edge breakup.",
+   "score": 49
+  },
+  {
+   "square": "C2",
+   "shows": "Uneven stair shoulder meeting a cracked landing with litter in joints.",
+   "ours": [
+    3.2,
+    5.55,
+    5.3,
+    7.3
    ],
    "render": 2,
-   "there": "Shallow view down the flight with thin straight lines between the shelf bases.",
-   "says": "Study has legible joints, chipped noses and broken reflections. Treads merge into a flat strip here. Need a closer oblique view to verify.",
-   "score": 37
+   "there": "Veined slabs edged in curving gold beside the descent.",
+   "says": "Inlay adds detail but the joints and stair shoulder lack chips, trapped debris and wear.",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "Worn stair flight of split stones with softened noses and patches of damp polish.",
+   "ours": [
+    3.8,
+    5.65,
+    5.6,
+    6.15
+   ],
+   "render": 2,
+   "there": "Shallow bands of mottled stone barely separate in this steeply foreshortened view.",
+   "says": "Study resolves joints and rounded worn noses individually. A closer oblique view is needed to verify the treads.",
+   "score": 54
   },
   {
    "square": "C4",
-   "shows": "Large clay tablet with bevelled rim, deeply cut branch with stem and leaves, pitted face.",
+   "shows": "Worn clay tablets with recessed borders and deeply cut branching leaves.",
    "ours": [
     6.4,
     0,
-    10,
-    5.8
+    9.9,
+    5.9
    ],
-   "render": 7,
-   "there": "Pitted clay face with broad bevel and four separate diamond cuts.",
-   "says": "Study has a much finer rim, connected branching grooves and chipped edges. Here the outer outline stays blocky.",
+   "render": 8,
+   "there": "A squared clay slab with a broad bevel and four separate angular leaf marks.",
+   "says": "Study has much finer connected relief, a narrow incised frame, chipped corners and varied edges.",
    "score": 40
   }
  ],
- "whole_sha": "df05415c17c6d3581abfdfe39cdc5840eb02d0e4967a77198cb8639d166f3110"
+ "whole_sha": "3503669acda66b974a33596b0c80e7255780722dec0e1c9afc7b8c014e64dd30"
 }

@@ -509,3 +509,7 @@ Third outside reading 78 and 77.25 after the binding change. Read all six paired
 ### 18:14 UTC · the broken press
 
 The fourth exterior reading was 81 and 82.625. The third interior reading was 62 and 51.50. Inspected both sets of comparisons. Second cold walk passed the approach and found a remaining overlap between an inclined beam and the uppermost books. Set the split halves on the next course of stone, and centre each pile on either the shelf or the floor. Rechecked the close and the aisle. The wider cut for the door had pulled the bank into the foot of the path, so taper it back outside the opening. Stopped the obsolete build before export. The corrected 57 m and 110.7 m walks, 42 furnishings and 24 groups of goods all pass.
+
+### 18:22 UTC · all six rebuilt
+
+All seven door pairs, 10,082 exterior and 8,212 indoor walk points, plants, emitters and costs passed. There are 953 original models and 81 far versions. All 863 exterior and 2,996 interior placements resolve. The third cold reading of the aisle no longer found an intersection. The unsupported end of the shelf and the book tooling remain basic. Fourth reading of the stacks after looking at the new close and all six paired sheets 69 and 57.75. Three banks of rubble are outside the old coverage cone. Take a view from further back in the water.

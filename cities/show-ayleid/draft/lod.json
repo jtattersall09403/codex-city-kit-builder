@@ -85,8 +85,8 @@
   "shapes": 1
  },
  "ARGAyDomeBank": {
-  "full": 2998,
-  "far": 402,
+  "full": 2732,
+  "far": 365,
   "shapes": 1
  },
  "ARGAyFloodRoll0": {
@@ -169,6 +169,71 @@
   "far": 239,
   "shapes": 1
  },
+ "ARGAyGore10": {
+  "full": 1768,
+  "far": 236,
+  "shapes": 1
+ },
+ "ARGAyGore11": {
+  "full": 1768,
+  "far": 236,
+  "shapes": 1
+ },
+ "ARGAyGore12": {
+  "full": 3226,
+  "far": 412,
+  "shapes": 1
+ },
+ "ARGAyGore13": {
+  "full": 3043,
+  "far": 382,
+  "shapes": 1
+ },
+ "ARGAyGore14": {
+  "full": 2859,
+  "far": 360,
+  "shapes": 1
+ },
+ "ARGAyGore15": {
+  "full": 3882,
+  "far": 500,
+  "shapes": 1
+ },
+ "ARGAyGore3": {
+  "full": 4188,
+  "far": 536,
+  "shapes": 1
+ },
+ "ARGAyGore4": {
+  "full": 3042,
+  "far": 384,
+  "shapes": 1
+ },
+ "ARGAyGore5": {
+  "full": 1769,
+  "far": 236,
+  "shapes": 1
+ },
+ "ARGAyGore6": {
+  "full": 1768,
+  "far": 236,
+  "shapes": 1
+ },
+ "ARGAyGore7": {
+  "full": 3226,
+  "far": 410,
+  "shapes": 1
+ },
+ "ARGAyGore8": {
+  "full": 1768,
+  "far": 236,
+  "shapes": 1
+ },
+ "ARGAyGore9": {
+  "full": 1768,
+  "far": 236,
+  "shapes": 1
+ },
  "ARGAyHalfDome": {
   "full": 4660,
   "far": 624,
@@ -180,8 +245,28 @@
   "shapes": 1
  },
  "ARGAyLibraryVaultRib": {
-  "full": 3616,
+  "full": 3613,
   "far": 485,
+  "shapes": 1
+ },
+ "ARGAyLitter0": {
+  "full": 5220,
+  "far": 700,
+  "shapes": 1
+ },
+ "ARGAyLitter1": {
+  "full": 5220,
+  "far": 700,
+  "shapes": 1
+ },
+ "ARGAyLitter2": {
+  "full": 5220,
+  "far": 700,
+  "shapes": 1
+ },
+ "ARGAyLitter3": {
+  "full": 5220,
+  "far": 700,
   "shapes": 1
  },
  "ARGAyLoft": {
