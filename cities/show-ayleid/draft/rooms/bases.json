@@ -987,6 +987,19 @@
    539
   ]
  },
+ "ARGAyCourtSheaf": {
+  "edid": "ARGAyCourtSheaf",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtSheaf.nif",
+  "obnd": [
+   -38,
+   -39,
+   284,
+   38,
+   39,
+   340
+  ]
+ },
  "ARGAyCourtTendril0": {
   "edid": "ARGAyCourtTendril0",
   "sig": "STAT",
@@ -1934,6 +1947,58 @@
    105,
    105,
    3
+  ]
+ },
+ "ARGAyFringeWell0": {
+  "edid": "ARGAyFringeWell0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFringeWell0.nif",
+  "obnd": [
+   -112,
+   -16,
+   -201,
+   95,
+   64,
+   31
+  ]
+ },
+ "ARGAyFringeWell1": {
+  "edid": "ARGAyFringeWell1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFringeWell1.nif",
+  "obnd": [
+   -82,
+   -15,
+   -171,
+   96,
+   61,
+   21
+  ]
+ },
+ "ARGAyFringeWell2": {
+  "edid": "ARGAyFringeWell2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFringeWell2.nif",
+  "obnd": [
+   -83,
+   -15,
+   -220,
+   89,
+   59,
+   25
+  ]
+ },
+ "ARGAyFringeWell3": {
+  "edid": "ARGAyFringeWell3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFringeWell3.nif",
+  "obnd": [
+   -93,
+   -12,
+   -283,
+   81,
+   60,
+   22
   ]
  },
  "ARGAyGateLily": {
@@ -3072,7 +3137,7 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyLotusInlay2.nif",
   "obnd": [
-   -249,
+   -250,
    -181,
    0,
    -28,
@@ -3086,7 +3151,7 @@
   "model": "Argonia\\Ayleid\\ARGAyLotusInlay3.nif",
   "obnd": [
    -60,
-   -249,
+   -250,
    0,
    181,
    -28,
@@ -4859,6 +4924,19 @@
    20,
    19,
    62
+  ]
+ },
+ "ARGAyWellMould": {
+  "edid": "ARGAyWellMould",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWellMould.nif",
+  "obnd": [
+   -276,
+   -276,
+   12,
+   276,
+   275,
+   118
   ]
  },
  "ARGAyWestInlay": {
