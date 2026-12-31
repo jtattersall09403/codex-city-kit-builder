@@ -4,7 +4,7 @@
 
 The path climbs between pieces of the south half of the dome. Three loose books lie on broken shelf ends in the rubble. The door on the right goes down into the stacks.
 
-![Stone and earth between the island shore and the two galleries](gandranen-rooted.jpg)
+![Stone and earth between the island shore and the two galleries](gandranen-track.jpg)
 
 ![Roots spilling over the west end of the carved dome](gandranen-buttress.jpg)
 
@@ -18,7 +18,7 @@ Eleven teaching volumes sit on open boards in the lower gallery. A copy of *Brie
 
 Amber light falls on the first flight. The open board in the second bay holds *Last King of the Ayleids*, *Treatise on Ayleidic Cities* and *Antecedants of Dwemer Law*. The next landing holds all four volumes of *Argonian Account*.
 
-![The first aisle of leather bindings and its broken press](gandranen-descent.jpg)
+![The first aisle of leather bindings and its broken press](gandranen-reading.jpg)
 
 ![The first loaded press clears the flared foot of the entrance](gandranen-jamb.jpg)
 
@@ -34,9 +34,13 @@ Vellum rolls fill the middle aisle. The three abandoned packs are off to the rig
 
 ![Looking down the second flight between the rolls](gandranen-rolls.jpg)
 
+![Paper edges at the mouth of the rolls](gandranen-curls.jpg)
+
 The final flight passes clay tablets. Beyond the bronze and crystal arch the shelves end and the tomb begins.
 
 ![Stone vault over the tablet shelves](gandranen-tablets.jpg)
+
+![Reed, star and crescent impressions in the clay](gandranen-fired.jpg)
 
 ## Placement notes
 
