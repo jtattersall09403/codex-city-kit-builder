@@ -752,3 +752,14 @@ def test_bath_oil_vessels_fit_their_measured_shelf(kit, scale):
     assert abs(lo[2]) < .001 and abs(hi[2] - .8*scale) < .001
     assert max(hi[:2] - lo[:2]) <= .86*scale
     assert jar.count < 4932
+
+
+def test_bath_upper_and_lower_orders(kit):
+    import bathhall_ay as bath
+    from lite.cost import LIMITS
+    for mesh in (bath.gallery_crown(), bath.tidal_colony(), bath.plunge_marker(),
+                 bath.ledge_lily(), bath.scallops(), bath.warm_canopy()):
+        assert 0 < mesh.count < LIMITS["model"]["triangles"]
+        for arrays in mesh.merged().values():
+            assert all(np.isfinite(a).all() for a in arrays)
+    assert bath.gallery_crown().bounds()[1][2] <= 4.5

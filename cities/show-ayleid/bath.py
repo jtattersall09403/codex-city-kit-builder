@@ -244,6 +244,11 @@ def inside():
         h.put("AyPlungeSign",B.plunge_marker,x,y,-3.64,a)
         h.light((x-.34*math.sin(a),y+.34*math.cos(a),-3.05),
                 (.17,.68,.85),9,3.7,"a blue point over the submerged lintel")
+    for key,x,y,z,a in list(h.refs):
+        if key=="AyPierHalf" and z==-3. and y>7.:
+            h.put("AyGalleryCrown", B.gallery_crown, x,y,z,a)
+        if key=="AyTideBase":
+            h.put("AyTideColony",B.tidal_colony,x,y,LEVEL,a)
     h.bearing(*[(i, j) for i, j, f in h.cells])
     h.put("AyLeaf", W.leaf, 0, -1.75, .02)
     h.doors.append(dict(slot="ayleid/bath/in", base="AyLeaf", at=[0, -1.75, 0.], turn=0., to="outside", says="up to the basin"))
@@ -429,4 +434,14 @@ CLOSE["inside"].update({
     "over-the-third-step": ((-.82,29.67,-2.94),(4.33,33.4,-1.39),14,-1.21),
     "from-the-robing-arch": ((.18,26.24,-2.89),(3.79,33.86,-1.39),14,-1.19),
     "at-the-falling-light": ((3.71,32.13,-2.86),(2.98,36.,-1.61),14,-1.08),
+})
+CLOSE["inside"].update({
+    "above-the-pin": ((.27,34.91,-1.15),(1.51,37.25,.87),38),
+    "old-water": ((3.97,33.19,-2.97),(4.55,34.49,-3.1),32),
+    "along-the-ribs": ((3.59,35.22,-1.55),(1.31,37.51,-.11),26),
+})
+CLOSE["inside"].update({
+    "under-the-curl": ((2.79,35.06,-.17),(1.48,37.23,1.04),44),
+    "across-the-ledge": ((-.92,29.83,-2.92),(3.67,34.24,-1.33),15,-1.12),
+    "rolled-silver": ((5.87,33.31,-2.1),(5.76,35.61,-2.55),26),
 })

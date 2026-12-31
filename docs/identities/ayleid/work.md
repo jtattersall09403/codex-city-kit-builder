@@ -435,3 +435,7 @@ Verified 974 files from 47b477eb9 at b6769e212. The previous plate and crystal f
 ### 15:46 UTC · deposited shells and silver delivery
 
 All 857 original models, 68 distant versions and 56 maps agree with the manifest. The silver sheet brings the texture set to 149,954,736 bytes. Both doors of the bath, full walk, water, furniture, pickup, material and shared checks pass. The handover still lists the seven studies owed. Refreshed the progress views. Inspected all nineteen pictures and six sheets. The sixth indoor reading is 84 with mean 86.58. The silver rose to 84. The new angle exposes a plain wall capital, scored 65, and the angular shells cost another square. The column plates need a carved order of their own. Use smaller groups of shells where the deposits sit in hollows.
+
+### 15:54 UTC · columns of the warm gallery
+
+Verified all 981 files of 3f95090d1 against 40d6e3d12. The second trial of the seven gallery leaves turns each tip under the forward roll. Carried veins over the folds and mineral streaks down the shaft. Varied the oil vessel profiles and patina without changing the ledge footprints. Clustered smaller shell growth in the hollows of the lower courses. All 66 stock tests and both route checks passed. The new test checks the two orders, flood marker, upper carving and cap height.

@@ -28,7 +28,7 @@ The stone arms turn back around a pierced opening. The raised leaves behind the 
 
 ## The oil store
 
-The largest vessel stands in the corner. The smaller two sit closer to the water. Each vessel is hammered into ten lobes. A chased lily fills the space between each pair of bronze wires. The raised edges catch the light above the tarnished foot.
+The largest vessel stands in the corner. The smaller two sit closer to the water. Each vessel is hammered into ten lobes. A chased lily fills the space between each pair of ribs. The raised edges catch the light above the tarnished foot.
 
 ![Three silver oil vessels beside the pool](vanua-oil-and-silver.jpg)
 

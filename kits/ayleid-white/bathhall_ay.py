@@ -73,11 +73,11 @@ def scallops(seed=0, span=3., water=-.35):
         x=g.uniform(-span/2+.045,span/2-.045)
         z=water+g.uniform(.014,.156)
         orbit=np.stack([np.cos(a),a*0,.81*np.sin(a)],1)
-        w=g.uniform(.016,.054)
+        w=g.uniform(.012,.034)
         shell=orbit*w*np.array([1.,.89,.42,.31])[:,None,None]+np.array([x,.117,z])
         shell[...,1]+=np.array([-.041,.036,.057,.028])[:,None]
         uv=np.stack(np.meshgrid(a*.014,[.01,.025,.035,.042]),2)
-        m.grid(WHITE,shell,uv,np.broadcast_to(np.array([.34,.66,.88,.24])[:,None],shell.shape[:2]),back=True)
+        m.grid(WHITE,shell,uv,np.broadcast_to(np.array([.33,.55,.68,.23])[:,None],shell.shape[:2]),back=True)
     for _ in range(17):
         bays.block(m, (g.uniform(-span/2, span/2), .132, water+g.uniform(.03, .11)), g, g.uniform(.03, .086), SILT, .9)
     return m
@@ -128,6 +128,15 @@ def ledge_lily():
     """The pool order meets a square abacus below the coffers."""
     import bath_ay
     m=bath_ay.lily(8.02,.28,lean=0.,waterline=4.15,seed=31)
+    # Narrow stains remain in the flutes after each flood retreats.
+    def tide(p,n):
+        x,y,z=p.T
+        theta=np.arctan2(y,x)
+        deep=(.5-.5*np.cos(12*theta))**1.3
+        drift=.52+.28*np.sin(7*theta+1.4*z)+.19*np.sin(19*theta-2.1*z)
+        s=np.clip((6.8-z)*.47+.26*deep,0.,1.)*drift
+        return 1.-s[:,None]*[.59,.39,.67]
+    m.shade(tide)
     slab(m,TRIM,-.61,-.61,.61,.61,8.79,9.,.034,row=bays.band("knots"))
     return m
 
@@ -152,7 +161,10 @@ def oil_jar(scale=1.):
     height=z[:,None]
     belly=np.maximum(0.,np.sin((height-.105)*math.pi/.57))
     belly[13:]=0.
-    phase=10*a+1.07*np.sin(height*6.7)
+    # The wide scent jar is squat, the narrow one drawn out above the belly.
+    shape=np.clip((scale-.92)/.31,-1,1)
+    r=r*(1.+shape*belly[:,0]*.054)
+    phase=10*a+(1.07+.89*shape)*np.sin(height*6.7)
     lobe=(.5+.5*np.cos(phase))**1.42
     R=r[:,None]+.0017*wear+belly*(.027*lobe-.006)
     Z=height+.0018*wear*belly
@@ -162,13 +174,13 @@ def oil_jar(scale=1.):
     rust=np.clip(.19+.35*np.sin(9*a+Z*18)+.23*wear+.51*np.exp(-8*Z),0,1)
     tone=c[:,None,None]*patina[...,None]*[.54,.79,.94]*(1-rust[...,None]*[.34,.64,.83])
     from stock import CHASED
-    m.grid(CHASED,p*scale,np.stack(np.meshgrid(5*a/math.tau,np.clip(z/.8,.003,.997)),2),tone*[2.35,1.64,1.26])
+    m.grid(CHASED,p*scale,np.stack(np.meshgrid(5*a/math.tau,np.clip(z/.8,.003,.997)),2),tone*[2.35,1.64,1.26]*(1.33-.38*shape))
     # A finely twisted bronze wire is crimped around the lip and foot.
     for rad,h,d in ((.247,.733,.009),(.242,.079,.009)):
         loop=np.stack([rad*np.cos(a),rad*np.sin(a),h+.007*np.sin(20*a)],1)
         bloom.bead(m,loop*scale,d*scale,BRONZE.mat,tone=.83,n=3,normal=(0,0,1))
     # Inlaid lappets follow the ridges point for point, even on the smallest pot.
-    for j in range(10):
+    for j in range(0,10,2 if scale<.8 else 1):
         path=p[2:15,j*6].copy()
         path[:,:2]*=1.004
         u=(math.cos(a[j*6]),math.sin(a[j*6]),0.)
@@ -363,7 +375,7 @@ def water_base(seed=0, radius=.28, level=4.15):
         for j in range(2):
             z=g.uniform(-.062,.36)
             p=d*radius*(1.69-z)+[0,0,level+z]+g.uniform(-.081,.081,3)
-            bays.block(m,p,g,g.uniform(.021,.085),FLOOD,g.uniform(.54,.89))
+            bays.block(m,p,g,g.uniform(.014,.049),FLOOD,g.uniform(.54,.89))
         roots._ivy(m,g,at,d,.27,g.uniform(.22,.75))
         if i%2:
             roots._canopy(bays.m_cover(m),g,at,.23)
@@ -377,10 +389,10 @@ def water_base(seed=0, radius=.28, level=4.15):
         a=np.linspace(0,math.tau,6+j%4)
         a[1:-1]+=g.uniform(-.14,.14,len(a)-2)
         edge=np.cos(a)[:,None]*v+np.sin(a)[:,None]*[0.,0.,1.]
-        w=g.uniform(.02,.061)
+        w=g.uniform(.011,.029)
         P=c+np.array([-.018,.022,.029,.017])[:,None,None]*d+w*np.array([1.,.78,.46,.31])[:,None,None]*edge
         uv=np.stack(np.meshgrid(a*.016,[0.,.012,.019,.024]),2)
-        m.grid(WHITE,P,uv,np.broadcast_to(np.array([.41,.76,.96,.24])[:,None],P.shape[:2]))
+        m.grid(WHITE,P,uv,np.broadcast_to(np.array([.26,.59,.75,.31])[:,None],P.shape[:2]))
     return m
 
 
@@ -410,9 +422,16 @@ def dive_frame():
         for j in range(3):
             t=np.linspace(0.,1.,14)
             x=side*(1.445-.106*j)*(1.-t**2.4)**.72
-            z=4.51+(2.16-.235*j)*t
+            z=4.51+(2.07-.122*j)*t
             p=np.stack([x,.042+.038*t,z],1)
             bloom.bead(m,p,.078 if not j else .041,FLOOD,tone=.67+.33*t,n=7)
+        # Bend a second fine line over the hood, joined to the shoulders.
+        for k in range(2):
+            t=np.linspace(0.,1.,15)
+            x=side*(1.404-.11*k)*(1.-t**3)**.65
+            z=4.33+(.33+.24*k)*t+1.78*t**.6
+            stem=np.stack([x,.081+.017*np.sin(math.pi*t),z],1)
+            bloom.bead(m,stem,.025,WHITE,n=5)
         for j in range(4):
             u=side*(.3+.293*j)
             bloom.folio(m,(side*.014,.08,5.91),(u,.075,6.42+.177*j),
@@ -708,4 +727,82 @@ def plunge_marker(width=1.54):
     for p,_,_,n in m.parts[WELK]:
         p[:]=p*[-1.,1.,-1.]+[0.,0.,1.041]
         n[:]*=[-1.,1.,-1.]
+    return m
+
+
+def gallery_crown(seed=0):
+    """A half order on the ledge wall, in front of the old shallow cup."""
+    from stock import FLOOD
+    import bloom_ay as bloom
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"gallery leaf {seed}")
+    for i in range(7):
+        theta=(i+.5)*math.pi/7
+        d=roots.direction(theta)
+        v=roots.direction(theta+math.pi/2)
+        # The leading edge folds under itself just below the ceiling.
+        z=np.array([3.28,3.47,3.68,3.86,4.02,4.14,4.19,4.15,4.06,3.99,4.034])
+        z[4:]+=g.uniform(-.059,.041)
+        r=np.array([.312,.364,.403,.501,.635,.741,.81,.845,.836,.767,.723])
+        width=np.array([.01,.052,.093,.121,.137,.171,.179,.166,.126,.072,.013])
+        path=r[:,None]*d+z[:,None]*[0.,0.,1.]
+        normal=unit(np.cross(v,np.gradient(path,axis=0)))
+        u=np.array([-1.,-.84,-.61,-.37,0.,.37,.61,.84,1.,0.,-1.])
+        h=np.array([0.,.29,.014,-.08,.34,-.08,.014,.29,0.,-.44,0.])
+        p=path[:,None]+width[:,None,None]*(u[:,None]*v+normal[:,None]*h[:,None])
+        uv=np.stack(np.meshgrid(.067*u+.118*i,np.linspace(0.,.41,len(z))),2)
+        tone=(.71+.24*np.sin(np.linspace(0,math.pi,len(z))))[:,None]*(.78+.76*h)
+        m.grid(WHITE,p,uv,tone)
+        bloom.bead(m,p[:,4],.017,WHITE,v,.91,n=5)
+        for side in (-1,1):
+            for j in (2,3,4,5):
+                P=[p[j,4],p[j+1,4+side]+d*.021,p[j+2,4+side*3]]
+                bloom.bead(m,P,.011,WHITE,v,.87,n=4)
+        if i<6:
+            ray=roots.direction(theta+math.pi/14)
+            bloom.folio(m,.342*ray+[0.,0.,3.72],.63*ray+[0.,0.,4.48],ray,
+                        .133,.109,.014,WHITE,.89,8)
+        for side in (-1,1):
+            t=np.linspace(0.,1.,9)
+            q=.019*side*np.sin(t*math.pi)
+            stem=(.273+.087*t)[:,None]*d+q[:,None]*v+(1.54+2.14*t)[:,None]*[0.,0.,1.]
+            bloom.bead(m,stem,.021,FLOOD,d,.75+.15*t,n=5)
+    def aged(p,n):
+        x,y,z=p.T
+        ribs=np.cos(14*np.arctan2(y,x)+.34*np.sin(z*4.51))
+        fleck=np.sin(32*x+21*y+4*z)
+        soil=np.clip(.36+.27*ribs+.24*fleck-.19*n[:,2],0.,1.)
+        return 1.-soil[:,None]*[.47,.36,.53]
+    m.shade(aged)
+    return m
+
+
+def tidal_colony(seed=0):
+    """Fans of little shells wedge one another apart in the sheltered joints."""
+    import roots_ay as roots
+    from stock import FLOOD
+    m=Mesh()
+    g=bays.rng(f"tide colony {seed}")
+    for j in range(14):
+        a=g.uniform(0.,math.tau)
+        d=roots.direction(a)
+        v=roots.direction(a+math.pi/2)
+        h=g.uniform(.031,.298)
+        at=d*np.interp(h,[.031,.12,.21,.298],[.43,.386,.44,.353])+[0,0,h]
+        roots._canopy(bays.m_cover(m),g,at,.18)
+        roots._ivy(m,g,at,d,.165,g.uniform(.13,.51))
+        for k in range(7):
+            o=at+g.normal(0,.035)*v+[0.,0.,g.normal(0,.031)]
+            w=g.uniform(.009,.026)
+            arc=np.linspace(0.,math.tau,9)
+            a0=g.uniform(.45,1.14)
+            ring=(np.cos(arc)[:,None]*v+a0*np.sin(arc)[:,None]*[0,0,1.])
+            ring[1:-1]*=g.uniform(.79,1.14,(7,1))
+            q=o+w*(np.array([-.66,.66,1.19,.89])[:,None,None]*d+
+                   np.array([.8,1.,.55,.29])[:,None,None]*ring)
+            q[2:]+=g.uniform(-.014,.014)*v
+            uv=np.stack(np.meshgrid(arc*.014,[.02,.039,.045,.061]),2)
+            tint=np.broadcast_to([.37,.82,.99,.17],(len(arc),4)).T*g.uniform(.58,.93)
+            m.grid(FLOOD if k%4==0 else WHITE,q,uv,tint)
     return m
