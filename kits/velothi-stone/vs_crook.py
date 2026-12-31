@@ -2,7 +2,7 @@
 import math
 import numpy as np
 
-from vs_stock import (Mesh, Z, WOOD, BRZ, ROPE, DARK, METAL, CLOTH, DYES,
+from vs_stock import (ASH, Mesh, Z, WOOD, BRZ, ROPE, DARK, METAL, CLOTH, DYES,
                       craft, tube, unit)
 import vs_wall
 from vs_overgrowth import _leaf
@@ -250,8 +250,8 @@ def welts(r,h,wall,index):
         along=unit(b-a)
         v=np.linspace(-1,1,5)[:,None,None]
         lip=p+.067*v*along+(.028-.057*v*v)*out
-        uv=np.stack(np.broadcast_arrays(np.linspace(.1,.82,7),DYES.v("hide",.52+.11*v[...,0])),2)
-        m.grid(CLOTH,lip,uv,(1.19,.86,.61))
+        uv=np.stack(np.broadcast_arrays(np.linspace(.1,.82,7),.52+.11*v[...,0]),2)
+        m.grid(ASH,lip,uv,(.71,.36,.14))
         tube(m,DARK.mat,p+.027*out,.019,5,(1.34,.85,.41))
         for i in range(6):
             n=out[i]
@@ -299,3 +299,15 @@ def paddy_mark(seed):
         a=tip+.016*j*Z
         tube(m,ROPE.mat,[a-.08*Z,a,a+[j*.056,0,.103]],[.017,.016,.004],5)
     return m
+
+
+def granary_course(seed=81):
+    """Drip course under the barn eaves, leaving the vent slots open."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(11):
+        x=(j-5)*.714
+        vs_wall._spalled(m,(x,0,rng.uniform(-.013,.007)),(.708,.32,.238),
+                         rng.uniform(-.013,.013),rng.uniform(-.038,.038),
+                         rng.uniform(.83,1.09),seed*41+j)
+    return _basalt(m,seed)

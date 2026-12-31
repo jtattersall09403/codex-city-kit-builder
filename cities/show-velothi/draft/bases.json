@@ -5898,7 +5898,7 @@
    -339,
    -315,
    76,
-   339,
+   340,
    347,
    132
   ]
@@ -5919,11 +5919,11 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseOuterSeam1.nif",
   "sig": "STAT",
   "obnd": [
-   -341,
-   -323,
+   -342,
+   -324,
    131,
-   336,
-   344,
+   337,
+   345,
    236
   ]
  },
@@ -6066,8 +6066,8 @@
    -295,
    -273,
    76,
-   294,
-   301,
+   295,
+   302,
    127
   ]
  },
@@ -6087,11 +6087,11 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseOuterSeam1.nif",
   "sig": "STAT",
   "obnd": [
-   -297,
-   -279,
+   -298,
+   -280,
    126,
    293,
-   299,
+   300,
    222
   ]
  },
@@ -6207,11 +6207,11 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedOuterSeam0.nif",
   "sig": "STAT",
   "obnd": [
-   -366,
-   -339,
+   -367,
+   -340,
    83,
-   366,
-   375,
+   367,
+   376,
    148
   ]
  },
@@ -6231,12 +6231,12 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedOuterSeam1.nif",
   "sig": "STAT",
   "obnd": [
-   -369,
-   -348,
+   -370,
+   -349,
    147,
-   364,
-   372,
-   267
+   365,
+   373,
+   268
   ]
  },
  "ARGVsCalfShedWelt1": {
@@ -6357,6 +6357,30 @@
    317,
    319,
    414
+  ]
+ },
+ "ARGVsBarnDrip0": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDrip0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -275,
+   -12,
+   -1,
+   275,
+   12,
+   18
+  ]
+ },
+ "ARGVsBarnDrip1": {
+  "model": "Argonia\\Velothi\\ARGVsBarnDrip1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -275,
+   -12,
+   -1,
+   275,
+   12,
+   18
   ]
  },
  "ARGVsCrook": {
@@ -6615,10 +6639,10 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseInsideSeam0.nif",
   "sig": "STAT",
   "obnd": [
-   -320,
+   -321,
    -297,
    76,
-   319,
+   320,
    327,
    130
   ]
@@ -6631,7 +6655,7 @@
    -305,
    128,
    319,
-   325,
+   326,
    228
   ]
  },
@@ -6964,10 +6988,10 @@
   "sig": "STAT",
   "obnd": [
    -275,
-   -255,
+   -256,
    76,
    275,
-   280,
+   281,
    125
   ]
  },
@@ -7240,10 +7264,10 @@
   "sig": "STAT",
   "obnd": [
    -347,
-   -322,
+   -323,
    83,
-   347,
-   355,
+   348,
+   356,
    145
   ]
  },

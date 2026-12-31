@@ -5,7 +5,7 @@
     hide_room(r, h)      the inside of a hide dome
 """
 from vs_stock import *  # noqa: F401,F403
-from vs_stock import WALL, TRIM, FLOOR, METAL, HIDE, PLANK, BRZ, WOOD, DARK, ROPE, FIBRE, CUT, Face, Mesh, Polygon, block, box, craft, curve, damp, egg, faced, math, mesh, np, parts, rand, row, sh, strip, sweep, tube, unit
+from vs_stock import ASH, WALL, TRIM, FLOOR, METAL, HIDE, PLANK, BRZ, WOOD, DARK, ROPE, FIBRE, CUT, Face, Mesh, Polygon, block, box, craft, curve, damp, egg, faced, math, mesh, np, parts, rand, row, sh, strip, sweep, tube, unit
 import vs_tower as T
 
 STONE = craft.Stock(TRIM, dict(a=CUT["plain"], end=CUT["plain"]), 2., "stone")
@@ -25,16 +25,19 @@ def _join(m,bay,split,inside,seed):
         line=a[split]+t[:,None]*d+waviness[:,None]*across
         # Seat both edges in the hide and wrinkle the raised middle.
         x=np.linspace(-1,1,5)[:,None,None]
-        relief=.043+.006*np.sin(6*math.pi*t)
+        relief=.046+.009*np.sin(5*math.pi*t)
         lap=line+.082*x*across+((1-x*x)*relief[:,None]-.009)*normal
-        uv=np.stack(np.broadcast_arrays(t*.32,DYES.v("hide",.45+x[...,0]*.08)),2)
-        m.grid(CLOTH,lap,uv,(1.1,.76,.49),flip=not inside)
+        # The cut-out fringe of the cloth sheet leaves gaps across a
+        # narrow binding. Use opaque grain for the folded leather.
+        uv=np.stack(np.broadcast_arrays(t*.62,.4+x[...,0]*.065),2)
+        shade=np.array([.31,.61,.47,.76,.36])[:,None,None]*[.93,.46,.19]
+        m.grid(ASH,lap,uv,np.repeat(shade,len(t),axis=1),flip=not inside)
         for j in range(1,7,2):
             s=across*.092+along*.026*(-1)**(j//2)
             c=line[j]
-            tube(m,ROPE.mat,[c-s-.02*normal,c-.36*s+.059*normal,
-                             c+.36*s+.059*normal,c+s-.02*normal],
-                 .013,4,(1.46,1.07,.62) if j!=5 else (.85,.55,.36))
+            tube(m,ASH,[c-s-.029*normal,c-.36*s+.069*normal,
+                             c+.36*s+.069*normal,c+s-.029*normal],
+                 .014,4,(1.19,.88,.57) if j!=5 else (.63,.35,.17))
 
 
 def joins(r,h,wall,course,inside=False,seed=0,n=14):

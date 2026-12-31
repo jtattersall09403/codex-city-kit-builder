@@ -641,7 +641,9 @@ def test_netch_hide_lacing_fits_three_detachable_courses(inside):
         seam = vs_hide.joins(radius, rise, wall, course, inside)
         assert 0 < seam.count <= LIMITS["model"]["triangles"]
         assert not seam.hulls
-        stitches = seam.merged()[stock.FIBRE][0]
+        parts = seam.merged()
+        assert all(not stock.LOOKS[k].get("cutout") for k in parts)
+        stitches = parts[stock.ASH][0]
         bottom, top = wall + rise*np.sin(np.array([lo, hi])*np.pi/18)
         assert bottom-.1 < stitches[..., 2].min() < bottom+.19
         assert top-.19 < stitches[..., 2].max() < top+.1

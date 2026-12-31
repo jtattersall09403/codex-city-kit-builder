@@ -2,28 +2,28 @@
  "leave": "Close the barn so that the family can lock it.",
  "study_sha": "46cee705af1bbce0aa1a28402abae3bd25c475ede75227728fcd8bbc399b97ec",
  "renders": [
-  "yard169netch-farm-1.jpg",
-  "yard169netch-farm-2.jpg",
-  "yard169netch-farm-3.jpg",
-  "yard169netch-farm-4.jpg",
-  "yard169netch-farm-5.jpg",
-  "yard169netch-farm-6.jpg",
-  "yard169netch-farm-7.jpg",
-  "yard169netch-farm-8.jpg"
+  "yard170netch-farm-1.jpg",
+  "yard170netch-farm-2.jpg",
+  "yard170netch-farm-3.jpg",
+  "yard170netch-farm-4.jpg",
+  "yard170netch-farm-5.jpg",
+  "yard170netch-farm-6.jpg",
+  "yard170netch-farm-7.jpg",
+  "yard170netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "73f0062ef05759a0d9cbe514de63f4ac1dc903618408fb14951790eb78f95733",
-  "0a725c4fd250e0576649a9e94ba02e3c7d2cb7a79c7ba5640ff17d7269def78b",
-  "fa10b2a80aa2ba5ecb1efc1579bc327f67e3a3d1eeae70b4d45b0d4def589a34",
-  "63e24c4a7f8e79761329ce57d53f4830046a2f33c4df28a76fa7a6022fd38062",
-  "aa5383b0d28c380cad4906a06a2ac8d03f4c1c6970bf769248bd831c0f84650c",
-  "c02c5f6f33ab1eace4f44b9e51a7b804f6452db2e62e1a4babbef13ec8c00d3f",
-  "f65855830f169bdaa18bc1fd9e3e388ab5550f3ba73712a31fdb55cdfc71e369",
-  "27d75f554ca543ba53a9a5ab5b24fdb4e800426f3b438565b051b190ac138390"
+  "cb1f0bc01f78f6f4f679ce0653e3e2f7d048dfb752f9b43608ac24d77d88425d",
+  "93ffd9b305ab96fe0044751f14796a7a6ff5dce78833d9b7ed83f65665a7681c",
+  "5f262a00ef8549a70604ba204dfd28fe35b549e28751c68105de37ee0ce209d8",
+  "d3e6934370b2106f03d7dda2b553538fd6309ea97b7972a3f7f8008b7e175962",
+  "44a7469212fecc5fe69c4747f6afc256f7d51268e327a62c4402065a89a4d39f",
+  "e25eedec81ff80ba849a87bccb1137ebaa52edb833892236dd8e4d4362a2ace7",
+  "14fb2985cf180e5912b058e9b3a86facfa4959e27a0bfb4184cf864c087bc4a4",
+  "66752060433d8734518c6d6b4c499505cfea15ebd4373025121908918222e3ca"
  ],
  "whole": {
-  "score": 90,
-  "says": "The study has better hide surfaces and more distinct cultivated rows. Repeated repairs, evenly spaced seams and the broad plain barn wall dominate ours despite convincing broken paving and a well equipped washing place."
+  "score": 91,
+  "says": "The study has richer surface variation across the dominant hide domes and distinct rows of rice along the road. Our uniform bands of panels and meadow-like beds weaken the sense of a working farm despite the detailed curing yard and paving."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     9.8
    ],
    "render": 4,
-   "there": "Bound ribs with stacked collars, angular loops, interrupted repair strips and a fuzzy mottled skin.",
-   "says": "The study has much finer hide grain and tension around stitches. Our vertical strips disappear in patches and several stitches seem detached.",
-   "score": 81
+   "there": "Wrapped ribs, fine edge stitches and cloudy panels in horizontal courses.",
+   "says": "The study has more relief and variation at the joins. Our seams repeat a straight fringe and the hide between them looks taut and fuzzy with little evidence of folds or repairs.",
+   "score": 85
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     7.1
    ],
    "render": 3,
-   "there": "Banded elbow with pitted metal, touches of verdigris and a double collar joining the ribs.",
-   "says": "Our textured metal and rib sockets match the study for wear and depth.",
-   "score": 98
+   "there": "Segmented bent metal pipe with patina, bands and a wide socket receiving the ribs.",
+   "says": "The layered socket and bound rib ends match the study's detail and depth.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 5,
-   "there": "Open rolled lip on a bent flue above converging tied poles.",
-   "says": "The crest has comparable depth and more intricate bindings.",
-   "score": 98
+   "there": "Rolled pipe mouth above a convergence of rope-bound ribs.",
+   "says": "The far crest is as articulated as the study with a distinct rim and numerous ties.",
+   "score": 99
   },
   {
    "square": "A4",
@@ -78,9 +78,9 @@
     9
    ],
    "render": 8,
-   "there": "Stepped slab roof over a moulded cornice, corner piers and an ornate framed barn door with a caged lamp.",
-   "says": "Our door is richly worked. Across the rest of the wall the study has deeper openings and more distinct individual roof stones. The barn closure is intentional.",
-   "score": 91
+   "there": "Block barn with stepped cornice, ornate metal door, projecting piers and standing lamp.",
+   "says": "Our engraved arch and deep courses balance the study's richer capstone breaks. The barn is closed by design.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -92,8 +92,8 @@
     9.6
    ],
    "render": 2,
-   "there": "Deep stepped footing with patterned edging, web tracery, heavy straps and a faceted lantern.",
-   "says": "Door hardware, rib ties and worked borders give comparable detail.",
+   "there": "Carved arch, patterned threshold, layered plinth, wrapped ribs and caged lantern.",
+   "says": "The multiple materials, stepped stone and door relief match the study well. The lamp post is smoother.",
    "score": 96
   },
   {
@@ -106,9 +106,9 @@
     9.9
    ],
    "render": 2,
-   "there": "Bound and braced canopy with drooping edges, knotted cords and three broken stone treads.",
-   "says": "The study has more natural cloth edges but ours has comparably detailed joints and steps.",
-   "score": 95
+   "there": "Braced awning with a gathered torn edge and lashings over chipped stone steps.",
+   "says": "The cloth folds and detailed supports carry as much workmanship as the study's ties and weathered landing.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     7.1
    ],
    "render": 1,
-   "there": "Dome with a projecting porch and rows of identical patch strips above stepped masonry and thin planting.",
-   "says": "The study has greater panel variation across the dome and the planted beds read as distinct cultivated rows. Ours merge into a strip of grass.",
-   "score": 85
+   "there": "Banded dome with projecting porch and tiered base amid thin grassy stems.",
+   "says": "The study shows courses of splayed crops defining the beds and individually worked patches over the ribs. The rendered crops merge into grass and the panel grid repeats around the dome.",
+   "score": 86
   },
   {
    "square": "B4",
@@ -134,8 +134,8 @@
     9.8
    ],
    "render": 5,
-   "there": "Two stretched and creased skins with multiple ties on a grainy frame beside a lined, double banded tank.",
-   "says": "The tank lining and deep folds match the study for detail.",
+   "there": "Two hides stretched by cords between posts over a block tank with a separate liner.",
+   "says": "The splayed outlines and recessed tank construction rival the study, though the skins have less variety in folds.",
    "score": 96
   },
   {
@@ -148,9 +148,9 @@
     9.1
    ],
    "render": 6,
-   "there": "Chipped kerb blocks crossed by thick angular green stems.",
-   "says": "The study has finer wear at the corners and more convincing growth. Ours has blunt jointed stems ending abruptly on the stone.",
-   "score": 92
+   "there": "Mottled kerb with blunt angular stems across joints beside a mass of narrow blades.",
+   "says": "The study's crop clumps are individually defined along the kerb. Our growth has stiff bends and the bed reads as a continuous fringe.",
+   "score": 89
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 6,
-   "there": "Uneven slabs with fractures running through them, pitted edges and growth in the gaps.",
-   "says": "Ours has comparable depth and more developed breaks through the stones.",
-   "score": 96
+   "there": "Large split slabs with open joints, uneven heights and flecks of growth.",
+   "says": "The study shows finer chips, but our fractures penetrate deeply and give equal relief to the pavement.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -176,9 +176,9 @@
     7.3
    ],
    "render": 6,
-   "there": "A raised course of long chipped blocks with stems crossing the joints.",
-   "says": "The study shows more gradual edge erosion and moss running along the joints. Our wear is more uniform across each block.",
-   "score": 94
+   "there": "Uneven raised kerb stones against broken flagstones with roots crossing joints.",
+   "says": "The variation of level and relief in the kerb compare well. The study has more granular erosion at the corners.",
+   "score": 95
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     9.3
    ],
    "render": 7,
-   "there": "Lidded basket and stool together on the washing platform.",
-   "says": "Excluded as game stand-ins for the basket and stool.",
-   "score": null
+   "there": "Braced stool with splayed legs and bound seat beside a lidded hamper on stone paving.",
+   "says": "The joinery and worked seat edge match the study's stool. Loose goods excluded.",
+   "score": 95
   }
  ],
- "whole_sha": "8326731c9b5baa05db6ffcd9ec26e2f67349171dd46234fa8872b8b6c7403b9b"
+ "whole_sha": "9158f61ca92c8750318098c7d55d014a0633e1012a20842905ec7d40581ef3a4"
 }

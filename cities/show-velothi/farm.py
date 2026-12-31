@@ -59,6 +59,10 @@ def hook():
         else:
             foundations.append(box(x-3.84,y-3.84,x+3.84,y+3.84))
             s.put("SquareBarn",lambda:D.barn(8.,8.,4.2,1.5),x,y,a,z)
+            for j in range(4):
+                b=a+j*P/2
+                u,v,_=spin(b)@[0,-3.99,0]+[x,y,z]
+                s.put("BarnDrip"+str(j%2),lambda j=j:C.granary_course(71+j%2),u,v,b,z+3.97)
         front = r+(1.1 if wall else 0)
         u,v,_ = spin(a)@[0,-front+.16,0]+[x,y,z]
         s.door("velothi/"+slot,name,u,v,z,a,says={"home":"the Vandrels’ house","cure":"the brine room","calf":"up to the loft","barn":"the locked barn"}[slot])

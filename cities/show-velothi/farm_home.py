@@ -87,6 +87,10 @@ def home(s):
     r.goods("breakfast", "kitchen", "saltrice porridge and sliced yam for four with a jug of milk",
             "saltrice porridge|saltrice porridge|baked ash yam|milk|beaker|beaker|saltrice flatbread|glazed bowl",
             on="meal", amount="full")
+    r.thing("cups","cup rack","dressing","the breakfast cups stay above the porridge shelf",hung="w",along=.49,height=1.83,**{"in":"zone:A"})
+    r.stand("bolts","rack of cloth bolts",3.44,-1.83,Q-.53,why="dry cloth and binding behind the sewing bench")
+    r.thing("salt-board","narrow wall shelf","dressing","spices and dry salts behind the cook",hung="w",along=.49,height=1.27,**{"in":"zone:A"})
+    r.goods("season","kitchen","the stocks used every morning","salt|bowl|beaker|salt",on="salt-board",amount="full")
     r.stand("pantry", "dunmer short shelf", -3.91, .44, -Q, why="bowls on the low shelf for family meals")
     r.goods("pantry-top", "kitchen", "salt, crockery and the last of the flatbread",
             "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", amount="full")
@@ -100,13 +104,13 @@ def home(s):
     r.goods("garnet", "offerings", "a garnet, flowers and a daily bowl for the first Vandrel",
             "gem garnet flawless|mountain flower red|bowl|beaker|mountain flower purple", on="shrine",amount="full")
     for key, piece, x, y, why in (
-            ("kindling", "short firewood", 3.76, -1.84, "dry wood for the rice pot"),
+            ("kindling", "short firewood", -3.81, -1.44, "dry wood for the rice pot"),
             ("catch", "deep basket", -2.99, -2.88, "this morning’s catch"),
             ("eggs", "lidded basket", -2.63, -3.21, "eggs kept under a lid"),
             ("fibre", "wicker basket", 2.48, -2.95, "cut rushes to mend the mats"),
             ("wool", "deep basket", 1.73, -3.5, "thread for the loom"),
             ("dyes", "stack of jars", 1.69, -2.66, "red and yellow dyes"),
-            ("oil", "murk jar", 3.23, -2.3, "oil for the loom"),
+            ("oil", "murk jar", 2.97, -2.57, "oil for the loom"),
             ("wick", "small lidded basket", 2.86, 1.73, "wicks in a covered basket"),
             ("seed", "small wide basket", -1.6, -3.76, "seed for the lower field")):
         r.stand(key, piece, x, y, math.atan2(x, -y), why=why)

@@ -280,6 +280,22 @@
    "built": false
   },
   {
+   "id": "bolts.spot",
+   "role": "store",
+   "position": [
+    3.44,
+    -1.83,
+    0.0,
+    1.0408
+   ],
+   "extent": [
+    0.96,
+    0.498,
+    1.48
+   ],
+   "built": false
+  },
+  {
    "id": "pantry.spot",
    "role": "store",
    "position": [
@@ -347,10 +363,10 @@
    "id": "kindling.spot",
    "role": "store",
    "position": [
-    3.76,
-    -1.84,
+    -3.81,
+    -1.44,
     0.0,
-    1.1157
+    -1.2094
    ],
    "extent": [
     0.68,
@@ -443,10 +459,10 @@
    "id": "oil.spot",
    "role": "store",
    "position": [
-    3.23,
-    -2.3,
+    2.97,
+    -2.57,
     0.0,
-    0.952
+    0.8575
    ],
    "extent": [
     0.352,

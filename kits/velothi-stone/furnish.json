@@ -7235,7 +7235,10 @@
             ],
             [
               "pantry",
-              "pantry-top"
+              "pantry-top",
+              "cups",
+              "salt-board",
+              "season"
             ]
           ],
           "optional": [
@@ -7291,7 +7294,8 @@
             ],
             [
               "loom",
-              "wool"
+              "wool",
+              "bolts"
             ]
           ],
           "optional": [
@@ -7605,6 +7609,70 @@
           ],
           "why": "saltrice porridge and sliced yam for four with a jug of milk",
           "on": "meal"
+        },
+        "cups": {
+          "id": "cups",
+          "piece": "cup rack",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "the breakfast cups stay above the porridge shelf",
+          "size": [
+            0.78,
+            0.17,
+            0.44
+          ],
+          "wall": "hung",
+          "side": "w",
+          "height": 1.83,
+          "along": 0.49
+        },
+        "bolts": {
+          "id": "bolts",
+          "piece": "rack of cloth bolts",
+          "role": "store",
+          "user": "the Vandrels",
+          "why": "dry cloth and binding behind the sewing bench",
+          "size": [
+            0.9,
+            0.438,
+            1.48
+          ],
+          "extent": [
+            0.96,
+            0.498,
+            1.48
+          ]
+        },
+        "salt-board": {
+          "id": "salt-board",
+          "piece": "narrow wall shelf",
+          "role": "dressing",
+          "user": "the Vandrels",
+          "why": "spices and dry salts behind the cook",
+          "size": [
+            0.7,
+            0.23,
+            0.244
+          ],
+          "wall": "hung",
+          "side": "w",
+          "height": 1.27,
+          "along": 0.49
+        },
+        "season": {
+          "id": "season",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the Vandrels",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:074A19",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:074A19"
+          ],
+          "why": "the stocks used every morning",
+          "on": "salt-board"
         },
         "pantry": {
           "id": "pantry",
