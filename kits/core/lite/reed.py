@@ -66,7 +66,7 @@ def coat(m, surface, stock, course=.56, bundle=.40, thick=.15, col=1., seed=0, o
         N = max(1, round(wide/(bundle*(1 if fine else 1.7)))); cut = np.linspace(0, 1, N+1); cut[1:-1] += g.uniform(-.24, .24, N-1)/N
         q = 2 if fine else 1; U = np.r_[np.stack([cut[:-1], (cut[:-1]+cut[1:])/2], 1)[:, :q].ravel(), 1.]; n = len(U); crown = np.arange(n) % 2 == 1 if fine else np.ones(n, bool)
         C0 = tone(g, N+1, age, patch, moss, 1-c/K)*np.asarray(col, float); own = np.minimum(np.arange(n)//q, N-1)
-        x = U*wide; low = _wander(g, x, .055*rag, .9)+(g.uniform(-.05, .09, N+1)*rag)[own]+np.where(crown, .025, -.030)*rag; low = np.maximum(low, -.10)+(.02 if c else .05)
+        x = U*wide; low = _wander(g, x, .055*rag, .9)+(g.uniform(-.05, .09, N+1)*rag)[own]+np.where(crown, .025, -.030)*rag; slip = np.where(g.random(N+1) < .12*rag, g.uniform(.07, .16, N+1), 0)+np.where(g.random(N+1) < .07*rag, -.10, 0); low = np.maximum(low*(.55 if c % 2 else 1.1)+slip[own], -.15)+(.02 if c else .05)
         th = thick*(eave if c == 0 else 1.)*(g.uniform(.84, 1.20, N+1))[own]*np.where(crown, 1.12, .80 if fine else 1.); rows = [[] for _ in range(5)]; lit = [[] for _ in range(5)]
         for i, u in enumerate(U):
             nn = normal(min(max(u, .004), .996), (d0+d1)/2); fall = unit(S(u, d0)-S(u, min(1, d0+.03))); A, E = S(u, d0), S(u, d1); body = A+(E-A)*.42

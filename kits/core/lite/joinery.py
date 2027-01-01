@@ -47,7 +47,7 @@ def beam(m, a, b, w, h, stock, row, end='end', up=(0, 0, 1), col=1., seed=0, tap
     goes. About 30 triangles for each length of .7 m."""
     a, b = np.asarray(a, float), np.asarray(b, float); f, r, q = craft.frame(a, b, up); L = np.linalg.norm(b-a); g = craft._chance(seed, a+b*.31); k = max(2, min(7, round(L/.7)+1)); s = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.22, .22, k-1))/k), 1]; n = k+1
     S = min(w, h); bow = np.sin(math.pi*s)[:, None]*g.normal(0, 1, 2)*min(.0035*L, .07*S)*hewn; Wd, Hd = (d*(1+(taper-1)*s)*(1+g.normal(0, .022*hewn, n)*(s > 0)*(s < 1)) for d in (w, h)); C = a+(b-a)*s[:, None]+r*bow[:, :1]+q*bow[:, 1:]
-    e = (.05+.17*hewn*np.clip(g.beta(1.2, 2.2, (n, 4))+g.uniform(-.12, .30, 4), .0, 1))*S; e = np.minimum(e, .32*S); e[1:-1] = (e[1:-1]*2+e[:-2]+e[2:])/4
+    e = (.07+.24*min(hewn, 1.3)*np.clip(g.beta(1.2, 2., (n, 4))+g.uniform(-.10, .32, 4), .0, 1))*S; e = np.minimum(e, .36*S); e[1:-1] = (e[1:-1]*2+e[:-2]+e[2:])/4
     N = [-q, r, q, -r]; corner = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; way = [r, q, -r, -q]; P = np.zeros((n, 8, 3))          # two points a corner: where face i-1 stops and where face i starts
     for c, (x, y) in enumerate(corner):
         p = C+r*(x*Wd/2)[:, None]+q*(y*Hd/2)[:, None]; P[:, 2*c] = p-way[c-1]*e[:, c:c+1]; P[:, 2*c+1] = p+way[c]*e[:, c:c+1]
@@ -62,7 +62,7 @@ def beam(m, a, b, w, h, stock, row, end='end', up=(0, 0, 1), col=1., seed=0, tap
     for on, i, o in zip(ends, (0, -1), (-f, f)):
         if not on: continue
         R = P[i]; c = R.mean(0); uu = math.floor(g.random()/size)*size; wd, hd = Wd[i], Hd[i]; uv = np.array([(uu+size*(.5+.92*((p-C[i]) @ r)/max(wd, hd)), float(stock.v(end, .5+.92*((p-C[i]) @ q)/max(wd, hd)))) for p in [c, *R]])
-        for z in range(8): t = [0, 1+z, 1+(z+1) % 8]; X = np.array([c, *R])[t]; t = t if np.cross(X[1]-X[0], X[2]-X[0]) @ o > 0 else t[::-1]; m.tris(stock.mat, np.array([c, *R])[t], uv[t], tone*.88)
+        for z in range(8): t = [0, 1+z, 1+(z+1) % 8]; X = np.array([c, *R])[t]; t = t if np.cross(X[1]-X[0], X[2]-X[0]) @ o > 0 else t[::-1]; m.tris(stock.mat, np.array([c, *R])[t], uv[t], np.stack([tone*(1.22 if z_ == 0 else .86) for z_ in t]))
     return f, r, q
 
 

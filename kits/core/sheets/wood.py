@@ -206,7 +206,7 @@ def timber(look=Wood(), n=1024, metres=METRES, table=ROWS):
             elif look.tool == 'hewn':
                 f = Field(look.seed + 77 + a, n, metres); hh = m / ppm; y = v / hh * 4 + .22 * f(2, 3)[:m]; lane = np.floor(y).astype(int) % 4; cutn = r.integers(5, 9, 4)          # four passes, each with cuts of its own length
                 w = ((u[None] / metres * cutn[lane] + r.random(4)[lane] + .10 * f(3, 3)[:m] + .18 * (y % 1)) % 1); edge_ = y % 1; deepn = r.uniform(.4, 1.2, (4, 9))[lane, np.minimum(((u[None] / metres * cutn[lane] + r.random(4)[lane]) % cutn[lane]).astype(int), 8)]
-                g += (-1.5 * w ** 1.6 * deepn + .5 * np.abs(edge_ - .5)); q *= (1.04 - .13 * w ** 2 * deepn)[..., None]; stop = soft((w - .965) * 40) * (deepn > .95); g -= .7 * stop; q *= (1 - .34 * stop)[..., None]
+                g += (-1.5 * w ** 1.6 * deepn + .5 * np.abs(edge_ - .5)); q *= (1.04 - .13 * w ** 2 * deepn)[..., None]; stop = soft((w - .97) * 40) * (deepn > 1.14) * soft(f(6, 9)[:m] + .6); g -= .5 * stop; q *= (1 - .22 * stop)[..., None]
             elif look.tool == 'sawn':
                 f = Field(look.seed + 78 + a, n, metres)
                 g += .05 * np.sin((u[None] + .012 * f(2, 3)[:m]) * TAU * 90) * soft(f(4, 6)[:m] + .4)
