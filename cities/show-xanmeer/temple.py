@@ -156,6 +156,8 @@ def hall():
     LIP = [(.46, .455), (.10, .462), (.012, .452), (-.012, .40), (-.006, .31), (.05, .29), (.07, .16)]      # the coping of the pit, from its top over its lip
     for g in (-1, 1):
         x_ = g*(e-.58-.06)
+        for y_, width_, seed_ in ((3.5, 1.2, 4), (6.55, 1.7, 9)) if g < 0 else ((3.35, 1.3, 8), (5.35, 1.2, 14), (7.6, 1.7, 6)):
+            P.put(ruins.coping_roots, (g*e, y_*U, FL), -g*math.pi/2, spread=width_, seed=seed_)
         for k_, (y_, l_, mu, q) in enumerate(((2.1, 2.9, .05, 1), (3.9, 3.4, .30, 2), (5.9, 2.6, -.05, 3), (7.35, 2.9, .25, 4))): P.put(ruins.moss_skin, (x_, (y_*U if g < 0 else y_*U+l_), FL), -g*math.pi/2, way=LIP, L=l_, much=mu-.06*(g > 0), thick=.030, seed=q+10*(g > 0))
         for y_, l_, hi, q in ((2.3, 3.2, 1.5, 5), (4.6, 2.8, 1.2, 6), (6.9, 3.4, 1.6, 7)): P.put(ruins.moss_skin, (g*(e-.012), (y_*U if g < 0 else y_*U+l_), FL-.02), -g*math.pi/2, way=[(0, 0), (-.004, -hi/2), (0, -hi)], L=l_, much=.12, thick=.028, seed=q+10*(g > 0))
         for i in range(4): P.put(ruins.moss_skin, (g*(W2-.66)-.60, (2.7+1.86*i)*U-.64, FL+.30), 0., way=[(.16, .002), (.0, .002), (-.03, -.05), (-.02, -.29)], L=1.16, much=.15, thick=.04, seed=21+i+4*(g > 0)) if i < 2 else None

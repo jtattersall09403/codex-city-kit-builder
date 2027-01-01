@@ -217,3 +217,39 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
 
 
 PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit, ragged, fallen)}
+
+
+def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.89, .88, .73)):
+    """Roots in the seam behind a coping. Local y=0 is its back, -width its front.
+    Follow its nose and soffit back to the retaining wall. Positive x runs along it."""
+    m = Mesh()
+    rng = np.random.default_rng(seed)
+    bark = look.BARK
+    # A common crown splits before the lip. Keep the walk behind it clear.
+    edge = -width-.06
+    for i, fraction in enumerate((0., -.34, .23, -.16, .46, .10)):
+        r = (.125, .052, .074, .043, .035, .062)[i]
+        x = spread*fraction
+        end = rng.uniform(.55, 1.)*drop
+        bend = rng.uniform(-.18, .18)
+        knots = [(0, .018, -.09), (x*.05, .05, .10), (x*.12, .03, height-.12),
+                 (x*.20, .045, height+.026), (x*.32, -.08, height+r*.44),
+                 (x*.64, edge*.58, height+.014), (x, edge+.04, height+.035),
+                 (x+bend*.2, edge-.03, height-.02), (x+bend*.4, edge, .22),
+                 (x+bend*.52, edge+.035, .015), (x+bend*.6, edge+.08, -.05),
+                 (x+bend*.66, edge*.50, -.018), (x+bend*.76, -.05, -.035),
+                 (x+bend, -.015, -.21), (x+bend+.06, -.02, -end*.68),
+                 (x+bend*1.7, .045, -end)]
+        path = grown.smooth(np.array(knots), 2)
+        grown.root(m, path, r, .006, bark, col=colour, moss=.55, seed=seed*21+i, flare=.45)
+        # Hair roots run diagonally off the moist outer face, never out of bare air.
+        for j in range(3):
+            start = path[np.argmin(np.linalg.norm(path-np.array(knots[7+j]), axis=1))]
+            side = (-1)**(i+j)
+            reach = rng.uniform(.09, .29)*side
+            length = rng.uniform(.26, .95)*drop
+            tips = [start, start+(.05*side, -.02, -.09), start+(reach, .015, -.23),
+                    start+(reach*1.23, -.04, -length*.75), start+(reach*1.2, .004, -length)]
+            grown.root(m, grown.smooth(np.array(tips), 2), r*.26, .001, bark,
+                       col=np.array(colour)*.78, moss=.25, seed=seed+i*9+j)
+    return m

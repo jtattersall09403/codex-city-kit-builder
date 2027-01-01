@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All three inherited changes have fresh readings. WaterHall vault risers meet both soffits (kits/xanmeer-ruin/halls.py). Next, join growth over the coping in ruins.py and temple.py, then serpent coils, passage and fresh views. Seven passes.
+**In hand** — WaterHall vault and growth over coping in halls.py, ruins.py and temple.py are built as parts and await new pictures. Next, serpent tails and passage.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
