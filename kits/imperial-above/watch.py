@@ -292,7 +292,7 @@ def scaffold(w=3.0, d=2.4, high=4.6, seed=0, tent=True, penned=True):
     cover.boards(m, (-w/2-.25, -d/2-.25), (1, 0), (0, 1), w+.5, d+.5, high, W); m.solid((0, 0, high-.05), (w+.5, d+.5, .12))
     for i in range(4):
         a, b = C[i], C[(i+1) % 4]
-        if i != 3: [works.pole(m, (*a, high+z), (*b, high+z+.03), .038, W, col=.8, seed=i+20) for z in (.5, .98)]; craft.bind(m, (*a, high+.98), (0, 0, 1), .09, 3, F, .012)
+        if i != 3: [works.pole(m, (*a, high+z), (*b, high+z+.03), .038, W, col=.8, seed=i+20) for z in (.5, .98)]; [works.pole(m, (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, high-.02), (a[0]+(b[0]-a[0])*t+.02, a[1]+(b[1]-a[1])*t, high+1.06+.08*math.sin(t*29+i)), .019, W, col=.9, seed=int(t*40)+i) for t in np.linspace(.09, .91, 9 if i % 2 == 0 else 7)]; craft.bind(m, (*a, high+.98), (0, 0, 1), .09, 3, F, .012)
     m.add(works.ladder(high, W, F), (-w/2-.35, .0, 0), -math.pi/2)
     if tent:
         z = high+1.75; [works.pole(m, (x, 0, high), (x, 0, z), .04, W, seed=7) for x in (-w/2+.35, w/2-.2)]; works.pole(m, (-w/2+.1, 0, z), (w/2+.1, 0, z), .04, W, seed=8)

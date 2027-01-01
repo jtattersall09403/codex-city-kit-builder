@@ -49,7 +49,7 @@ SPREAD = np.array([(-1., -1.), (1., -1.), (1., 1.), (-1., 1.)])
 TONES = (((.80, .79, .74), .44), ((.66, .67, .65), .20), ((.90, .76, .56), .11), ((.74, .64, .51), .15), ((.96, .94, .88), .10))
 
 
-CLAY = (((.74, .37, .27), .36), ((.56, .27, .21), .24), ((.84, .47, .33), .16), ((.42, .23, .20), .14), ((.66, .42, .32), .10))
+CLAY = (((.72, .36, .26), .42), ((.58, .28, .21), .28), ((.80, .44, .31), .14), ((.46, .24, .20), .10), ((.66, .40, .30), .06))
 
 
 def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .046), tol=.05, skip=(), mat='iwstone', dark=.46, col=1., brick=False):
@@ -58,7 +58,7 @@ def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .0
     import shapely as sh
     if mat not in m.parts: return m
     g = rnd(seed, 161); shp, keep = [], []; tones = CLAY if brick else TONES
-    if brick: high, long, proud, mat, dark = (.076, .088), (.19, .27), (.004, .016), 'iwbrick', .70          # bricks: thin courses, their heads left to the joint; 250 triangles a square metre
+    if brick: high, long, proud, mat, dark = (.100, .108), (.26, .33), (.006, .014), 'iwbrick', .34          # bricks: even courses of whole ones, dark mortar round each, their heads left to the joint; 170 triangles a square metre
     for P, U, C_, N in m.parts[mat]:
         P = np.asarray(P, float); q = P.reshape(-1, 3, 3); s, z, d = to(q.reshape(-1, 3)); Q = np.stack((s, z, d), -1).reshape(-1, 3, 3); n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0]); ok = (np.abs(Q[..., 2]) < tol).all(1) & (np.abs(n[:, 2]) > .9*np.linalg.norm(n, axis=1)) & (np.ptp(Q[..., 0], axis=1) < 4.3); out = back(Q[:, :, 0].mean(1), Q[:, :, 1].mean(1), np.full(len(Q), .1))-back(Q[:, :, 0].mean(1), Q[:, :, 1].mean(1), np.zeros(len(Q))); w = np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); ok &= (w*out).sum(1) > 0; shp += [sh.Polygon(t[:, :2]) for t in Q[ok] if abs(np.cross(t[1, :2]-t[0, :2], t[2, :2]-t[0, :2])) > 1e-5]
         C_ = np.array(C_, float); c = C_.reshape(-1, 3, C_.shape[-1]) if C_.size == len(q)*3*C_.shape[-1] else None
@@ -68,7 +68,7 @@ def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .0
     m.parts[mat] = keep
     if not keep: del m.parts[mat]
     if not shp: return m
-    R_ = sh.unary_union([p.buffer(.004, join_style='bevel') for p in shp]).buffer(-.003, join_style='mitre'); sh.prepare(R_); x0, z0, x1, z1 = R_.bounds; cuts = sorted({z for a, b in skip for z in (a, b) if z0 < z < z1}); z = z0; faces, cols, uvs = [], [], []; cw = np.cumsum([w for _, w in tones]); st, least, j, k0, wob = (.022, .07, .0045, .009, .0028) if brick else (.05, .22, .007, .030, .009)
+    R_ = sh.unary_union([p.buffer(.004, join_style='bevel') for p in shp]).buffer(-.003, join_style='mitre'); sh.prepare(R_); x0, z0, x1, z1 = R_.bounds; cuts = sorted({z for a, b in skip for z in (a, b) if z0 < z < z1}); z = z0; faces, cols, uvs = [], [], []; cw = np.cumsum([w for _, w in tones]); st, least, j, k0, wob = (.022, .10, .0055, .010, .0024) if brick else (.05, .22, .007, .030, .009)
     while z < z1-.05:
         nx = next((c for c in cuts if c > z+1e-6), z1); h = g.uniform(*high); h = nx-z if nx-z-h < (.05 if brick else .17) else h; zz = z; z += h
         if any(a-1e-6 <= zz+h/2 <= b for a, b in skip): continue
@@ -78,7 +78,7 @@ def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .0
             if e-s < .06: continue
             while s < e-1e-6:
                 w = g.uniform(*long); w = e-s if e-s-w < least else w; p = g.uniform(*proud)+(.014 if brick and g.random() < .05 else 0); k = min(k0, .28*min(w, h)); q = np.array([[s+j, zz+j], [s+w-j, zz+j], [s+w-j, zz+h-j], [s+j, zz+h-j]]); i_ = q+np.array([[k, k], [-k, k], [-k, -k], [k, -k]])+g.uniform(-wob, wob, (4, 2)); dd = p+g.uniform(-wob, wob, 4)*.9
-                o = np.column_stack((q, np.full(4, -.004))); f = np.column_stack((i_, dd)); t = np.array(tones[int(np.searchsorted(cw, g.random()*cw[-1]))][0])*g.uniform(.80, 1.12)*col; u = g.uniform(0, 1, 2); uf, uo = i_/BAY+u, (q+SPREAD*(dd+.004)[:, None])/BAY+u          # the sheet runs on over each edge, as if it were folded
+                o = np.column_stack((q, np.full(4, -.004))); f = np.column_stack((i_, dd)); t = np.array(tones[int(np.searchsorted(cw, g.random()*cw[-1]))][0])*(g.uniform(.86, 1.08) if brick else g.uniform(.80, 1.12))*col; u = g.uniform(0, 1, 2); fine = .42 if brick else 1.; uf, uo = i_/BAY*fine+u, (q+SPREAD*(dd+.004)[:, None])/BAY*fine+u          # the sheet runs on over each edge, as if it were folded
                 for V, c, uv_ in (lambda q_: [q_[0], q_[1], q_[3]] if brick else q_)(((f, 1., uf), *(((o[a_], o[b_], f[b_], f[a_]), c, (uo[a_], uo[b_], uf[b_], uf[a_])) for a_, b_, c in ((0, 1, .66), (1, 2, .84), (2, 3, 1.10), (3, 0, .84))))): faces.append(np.array(V)); cols.append(t*c); uvs.append(np.array(uv_))
                 s += w
     if not faces: return m

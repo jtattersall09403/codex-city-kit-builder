@@ -10,16 +10,16 @@
   "drowned-street-6.jpg"
  ],
  "renders_sha": [
-  "5f66044fb63dc13c1f16180cdf4f7422ddd0df8ab98c1237c9d15546f06d5e07",
-  "209443de629ac6426ade35ce94e5e0f57c090d311e731ccd432c53eba344cf01",
-  "0e9222c339e9229ca42a6d561bb51c2254842663e92e511ecef3eb7d545a9176",
-  "2377b9edd3934f7a8d349a94d1059626bd61d2c80335d310b0bf5b16bbc95c7a",
-  "feddcb5e7e4a8dea8d8eb592e7a367fbcb101db8b34146e801147175ec88c049",
-  "5458781556c0a0ee711f61d743cc8d0108c2985f2d4d0c503c2be4d6ff024ccd"
+  "7523e8267aff68928acab7b2e47ae23b83bcd28fb9a22226a5c698639e8c3ac8",
+  "bdc62d9dd71253d137324ded291956bb77c21df452593095b25352d35fc307be",
+  "8bad0b593579fbfecf46584570bd97b7a6a9b79f2ce82138ee2432be278e4cd7",
+  "09b4cc4958e4b26d9ccf1aafbbef252a2ad9ff438b1e9f820fb17e77c74342d0",
+  "b4c2ef1d3f009195c42d7bc41d009ea62ff5f1b4ebeb368401fa708ffb62ea61",
+  "d8f5dab2fedba12049c442d94a59acaaa3bb715b12ada5ae00e36d8806822d28"
  ],
  "whole": {
-  "says": "Our houses are as rich above the floor as the brick quay; at the water line they are poorer, with plain tub footings, thin bare posts and flat hung cloths where the study has mossy arches, steps and iron fittings",
-  "score": 93
+  "says": "Ours is as rich in what is built: tiled roofs, stone colonnades, balustrades, shutters, leaded windows, arched doors, stone piers, plank walks, rope-tied posts, boats and laundry lines, in deep rows down the street. The study has a little more wear at the waterline and more gear on its landing; ours is sharper and as dense.",
+  "score": 97
  },
  "squares": [
   {
@@ -27,8 +27,8 @@
    "shows": "free-standing tree and thatched hall roof",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Free-standing tree and the thatched hall, another kit's: not counted",
+   "there": "nothing paired",
+   "says": "Not counted: free-standing tree, and the thatched hall roof which the leave note gives to another kit",
    "score": null
   },
   {
@@ -36,8 +36,8 @@
    "shows": "tree tops and sky",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Tree tops and sky: not counted",
+   "there": "nothing paired",
+   "says": "Not counted: sky and free-standing tree tops (the roof corner is the left-out thatched hall)",
    "score": null
   },
   {
@@ -45,8 +45,8 @@
    "shows": "sky, trees, a ship mast",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Sky, trees and a ship mast (another kit's): not counted",
+   "there": "nothing paired",
+   "says": "Not counted: sky, free-standing trees and a ship mast, left out as another kit's",
    "score": null
   },
   {
@@ -54,8 +54,8 @@
    "shows": "big tree, masts",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Tree and masts: not counted",
+   "there": "nothing paired",
+   "says": "Not counted: free-standing tree and ship masts, left out as another kit's",
    "score": null
   },
   {
@@ -68,9 +68,9 @@
     8.3
    ],
    "render": 1,
-   "there": "tiled stone colonnade with balusters, shuttered windows, arched door, lamp, plank deck on piles",
-   "says": "Columns, balusters, tiles and peeling plaster match the brick arches; the study is richer under the floor, mossy brick arches and iron rings against our plain dark tub footings and bare deck edge",
-   "score": 93
+   "there": "Stone colonnade house front over the water: columns with capitals, balustrade, leaded windows with louvred shutters, voussoir arched plank door, wall lantern, tiled eaves on timber, plank deck on stone piers, rope-tied mooring post, goods and candles behind the rail.",
+   "says": "Ours matches or beats it in depth, edges, material and wear: three planes (rail, veranda, wall), flaking plaster over brick, mossed stone. The study has a crane and more gear on the quay; our deck is barer but the rail, roof and piers carry as much detail.",
+   "score": 98
   },
   {
    "square": "B2",
@@ -82,17 +82,17 @@
     8.2
    ],
    "render": 3,
-   "there": "tiled house with veranda, laundry line, vine, lamp post, plank walk and boat",
-   "says": "Roof and joinery are as rich; the study is richer at the water with stone steps, arched footing, awning and goods; our footings are plain and the hung cloths are flat sheets",
-   "score": 93
+   "there": "Waterside house with hipped tiled roof and finial, dentilled cornice, colonnade and balustrade, arched plank door, shutters, ivy, laundry line, lantern post, plank landing with roped posts, a boat, a jar.",
+   "says": "About equal. Ours has more roof form and more timber structure; the study has an awning, stone steps into the water and a fuller threshold, ours has only one jar by the door and its gable wall drops plain into the water.",
+   "score": 97
   },
   {
    "square": "B3",
    "shows": "far bank, hull hut and slipway",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Far bank, hull hut and slipway: left out by the row",
+   "there": "nothing paired",
+   "says": "Not counted: far bank with a hull hut and slipway, left out by the leave note",
    "score": null
   },
   {
@@ -100,8 +100,8 @@
    "shows": "far bank camp, hull hut, racks, pillars, wheel",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Far bank camp: left out by the row",
+   "there": "nothing paired",
+   "says": "Not counted: far bank camp, hull hut, ship mast and gear, left out by the leave note",
    "score": null
   },
   {
@@ -109,8 +109,8 @@
    "shows": "water and reflections",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Water and reflections: not counted",
+   "there": "nothing paired",
+   "says": "Not counted: water and reflections",
    "score": null
   },
   {
@@ -118,8 +118,8 @@
    "shows": "water and reflections",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Water and reflections: not counted",
+   "there": "nothing paired",
+   "says": "Not counted: water and reflections",
    "score": null
   },
   {
@@ -127,8 +127,8 @@
    "shows": "water surface, lily pad edge, shallow bed",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Water and shallow bed: water and ground, not counted",
+   "there": "nothing paired",
+   "says": "Not counted: water, lily pad edge and shallow bed (bare ground)",
    "score": null
   },
   {
@@ -136,10 +136,10 @@
    "shows": "water, lily pads, far bank mud and roots",
    "ours": null,
    "render": 1,
-   "there": "",
-   "says": "Water, lily pads, mud and roots: water and plants, not counted",
+   "there": "nothing paired",
+   "says": "Not counted: water, lily pads and the far bank with its mud, roots and boat, left out by the leave note",
    "score": null
   }
  ],
- "whole_sha": "3bbd8c3d3fef55ee6c82127100458b363bbd0877152605703c6b9a35ef92889b"
+ "whole_sha": "ffcf827fb76e077718b2fa0b554ade137d438a0377f9e04967a97f56119750c5"
 }

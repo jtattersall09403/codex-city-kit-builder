@@ -183,15 +183,11 @@ def shipwheel(r=.46, seed=0):
 
 def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
     """A net slung from four hooks under a ceiling, its belly heavy with floats: z = 0 is the beams' underside."""
-    m = Mesh(); g = rnd(seed, 641); n, k = 13, 8; U, V = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, k)); Z_ = -.06-drop*(1-U**2)**.8*(1-.55*V**2)-.10*(1-U**2); P = np.stack((U*w/2*(1-.06*(1-V**2)), V*d/2*(1-.25*(1-U**2)), Z_+.03*np.sin(5*U+3*V+seed)), -1)
-    for i in range(-k+1, n):
-        for f in (1, -1):
-            c = [P[v, i+v if f > 0 else n-1-i-v] for v in range(k) if 0 <= i+v < n]
-            if len(c) > 1: craft.rope(m, c, .0075, F, sides=3, col=g.uniform(.8, 1.2), tail=False)
-    for v in (0, -1): craft.rope(m, list(P[v]), .012, F)
-    for u in (0, -1):
-        for v in (0, -1): craft.rope(m, [P[v, u], P[v, u]+[0, 0, .10]], .010, F, tail=False); rod(m, P[v, u]+[0, 0, .05], P[v, u]+[0, 0, .14], .010)
-    for _ in range(7): p = P[int(g.integers(2, k-2)), int(g.integers(3, n-3))]; craft.turned(m, p-[0, 0, .05], (g.uniform(-.3, .3), g.uniform(-.3, .3), 1), [(0, .02), (.03, .055), (.08, .055), (.11, .02)], W, 'edge', 7, g.uniform(.8, 1.2))
+    from lite import netting
+    m = Mesh(); g = rnd(seed, 641); H = [np.array([x*w/2, y*d/2+g.uniform(-.06, .06), -.05]) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; P = netting.hammock(m, *H, netting.stock('iwnet'), sag=drop*.55, rope=F, seed=seed, two=True, load=[(g.uniform(.3, .7), g.uniform(.3, .7), .10) for _ in range(3)])
+    for h in H: rod(m, h-[0, 0, .01], h+[0, 0, .12], .010); craft.bind(m, h, (0, 0, 1), .018, 3, F, .007)
+    a, b = P.shape[:2]
+    for _ in range(9): p = P[int(g.integers(a//4, 3*a//4+1)), int(g.integers(b//5, 4*b//5+1))]; craft.turned(m, p+[0, 0, .012], (g.uniform(-1, 1), g.uniform(-1, 1), .5), [(0, .02), (.02, .045), (.07, .045), (.09, .02)], W, 'edge', 7, g.uniform(.8, 1.2))
     return m
 
 
