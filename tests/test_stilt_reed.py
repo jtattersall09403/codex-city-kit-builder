@@ -166,3 +166,40 @@ def test_stair_to_flush_deck_has_no_missing_top_tread():
         assert np.all(starts[1:] <= ends[:-1]+1e-6)
         assert np.isclose(steps[-1, 2]+steps[-1, 5]/2, rise)
         assert np.max(np.diff(steps[:, 2])) <= .34
+
+
+def test_quick_writer_detects_collision_only_changes(tmp_path):
+    """Build once, reuse the file, shift a solid, then remove the file."""
+    import subprocess
+    code = """
+import sys
+from pathlib import Path
+import place as p
+from base import frame
+p.D = Path(sys.argv[1])
+(p.D/'maps').mkdir()
+p.rooms.ALL = p.yards.ALL = {}
+m = frame.stair(1.2, 1.4, nosing=True)
+p.gather = lambda: ({}, {}, {'Stair':m}, {'Stair':None}, {})
+p.records = lambda *args: []
+p.shaded = p.sheets = p.cost.before_export = lambda *args: None
+writes = []
+def write(rows, *args):
+    for row in rows:
+        f = row['path']
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.touch()
+        writes.append(f)
+    return rows
+p.nif.write = write
+p.main(['--quick'])
+p.main(['--quick'])
+assert len(writes) == 1
+m.boxes[0][0] += .2
+p.main(['--quick'])
+assert len(writes) == 2
+writes[-1].unlink()
+p.main(['--quick'])
+assert len(writes) == 3
+"""
+    subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=ROOT/"cities/show-stilt-reed", check=True)

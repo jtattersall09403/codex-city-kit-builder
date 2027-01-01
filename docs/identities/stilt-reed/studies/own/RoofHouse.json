@@ -4,26 +4,26 @@
   "RoofHouse-room-back.jpg"
  ],
  "renders_sha": [
-  "fd57f433ed9b293886229fb778351b2576659d50e194d263e7b68bdbe8a8f94d",
-  "5b8ca07cf6df27c691b4d099fcc5d050fa2da64b665c44ded6a1ef4aee85fc50"
+  "c6b8e3c4e41b36b4648a38e4d4396d057330d05c08fa3f834b444c8fb10efd6a",
+  "ea93651636b1eb14260de350a8e8b757eb8a4a9c1e507fabc343d62bda28c941"
  ],
  "levels": [
   {
    "render": 1,
    "score": 96,
-   "says": "The roof has loose ends and layered courses over substantial ties. Shells, sill plants, rigging, weighted coils and the fringed mat equal the study in detail. The stove brickwork lacks pitting and the woven wall is less weathered."
+   "says": "Loose straw, interwoven rope at joints, the dangling shell line, weighted ropes and rigged boat fill this end as well as the study. The stove has detailed working parts though cleaner brick, and the wicker has less local wear."
   },
   {
    "render": 2,
-   "score": 95,
-   "says": "Net knots, individual hanging provisions, the tool rack, cords and the projecting slats give the return walls as much depth as the study. The wall is very regular and the flue joint spoils the construction at one point."
+   "score": 97,
+   "says": "Tied frame and feathered thatch extend around the room. The loaded float net, drying line, segmented flue, blind pulls and hung tools give this face comparable depth. The weave varies less with wear along the chest wall."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Rope-bound dark rafters meeting a corner post over banded mats",
+   "shows": "Crossing roof timbers lashed under straw, wall binding wrapped around the corner post",
    "wrong": [],
    "small": []
   },
@@ -44,37 +44,41 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "Rope crossing a rafter, thatch, hanging greens and pottery",
+   "shows": "Loose straw ends above the rafter, two jars and hanging leaves",
    "wrong": [],
-   "small": []
+   "small": [
+    "Some straw near the right rafter blurs together."
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Looped blind cords and a pull above the sill, shell garland across the corner",
+   "shows": "A shell garland beyond the corner and a slatted blind with a weighted pull",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Striped throw falling over bed, three plants on a sill below a blind, shell string",
+   "shows": "Three plants in the open part of the window, hanging shells and the foot of the bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Chart with curled corner, weighted coils, bed head, model boat, plant and breakfast table",
+   "shows": "Chart over weighted lines, model boat and plant on sill, set table and stool",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Shelved jars, bracket, patterned wicker, dark kettle and iron flue against red brick",
+   "shows": "Kettle on a recessed ring, brick splashback and an iron collar at the pipe foot",
    "wrong": [],
-   "small": []
+   "small": [
+    "Brick faces are smoother than the iron and have very regular edges."
+   ]
   },
   {
    "render": 1,
@@ -86,7 +90,7 @@
   {
    "render": 1,
    "square": "C2",
-   "shows": "Bowl and egg near nest and bed foot, frayed mat edge across plank joints",
+   "shows": "Bowl beside bed and nest, fringe over gaps between timber floorboards",
    "wrong": [],
    "small": []
   },
@@ -100,19 +104,17 @@
   {
    "render": 1,
    "square": "C4",
-   "shows": "Glowing stove vents, ash and twigs on the hearth, shovel, tongs and brick surround",
+   "shows": "Two fire doors, open vents, shovel, tongs, split wood and charcoal crumbs on hearth",
    "wrong": [],
    "small": [
-    "The brick faces are uniformly smooth and clean beside the worn ironwork."
+    "End grain on the dark logs is hard to make out."
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Metal flue reaching thatch at a horizontal roof pole, knotted bag of floats hanging beside it",
-   "wrong": [
-    "The horizontal wooden pole passes straight through the metal stove pipe just below the thatch. Both ends disappear into the sides of the pipe."
-   ],
+   "shows": "Jointed flue turning up past the poles beside a net of floats",
+   "wrong": [],
    "small": []
   },
   {
@@ -139,7 +141,7 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "Shelf end and kettle, banded flue and a half drawn blind",
+   "shows": "Bands of bright wear at the pipe elbow above the kettle, blind with a pull weight beside it",
    "wrong": [],
    "small": []
   },
@@ -195,5 +197,5 @@
    ]
   }
  ],
- "enough": "Opposite angles cover the floor, roof and all four walls. The first shows the bed, nest, chart, windows and stove front. The reverse shows the door, tool rack, drying rod, flue junction, chest and the other faces of the furniture."
+ "enough": "opposite ends of the room"
 }

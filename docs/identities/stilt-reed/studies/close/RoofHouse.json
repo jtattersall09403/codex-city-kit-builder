@@ -7,183 +7,183 @@
   "RoofHouse-right.jpg"
  ],
  "renders_sha": [
-  "85aa917196d932cb228ea168b017478db2c1be01219a8f605305396a60acd28a",
-  "c5aeb2ffa883e0757225ddf4219f98101038e9f0a41272a1b4c624aeefe69ffd",
-  "8790770b87061e6992647dd4803ec3083a38ad378f145b1531623b791ee02cbe"
+  "c6b8e3c4e41b36b4648a38e4d4396d057330d05c08fa3f834b444c8fb10efd6a",
+  "f8315c7b698a314d10e114e4f4408ab464880d619c43040aa041f3886a8d841d",
+  "8df1c2f75a8f1546877e3cb149682636b713000b68d034d22eaee17f13cb8229"
  ],
  "whole": {
-  "says": "Ours is nearly as full, with banded wicker, rope knots, mat and furnishings as rich or richer; it falls short in the thatch, which is flat and smooth beside the ragged deep reed of the study, and in the stove corner with its flat brick, plain logs and thin tools.",
-  "score": 92
+  "says": "The weighted lines, chart, model hull and hanging net give this room as much fine work as the study. The woven surfaces carry the same density of pattern, with extra detail at the mat fringe and blind pulls. Some thatch near the right edge and the brick faces have less surface detail.",
+  "score": 96
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "Roof corner: straw thatch, dark hip rafter and purlins with rope lashings, corner post with rope wrap, woven wall with patterned band",
+   "shows": "Corner pole with rope binding, dark timber lattice and tied reed courses",
    "ours": [
-    0.4,
     0,
-    3.4,
-    3.4
+    0,
+    2.5,
+    3
    ],
    "render": 1,
-   "there": "the same roof corner, post and wall",
-   "says": "The study is richer in the thatch: bundles of separate reeds with depth, shadow between courses and stray strands and cords across them. Our thatch is a flat streaked sheet. Our lashings are fuller and our wall has the band as well.",
-   "score": 89
+   "there": "Bound upright under crossed roof timbers, loose strands in the eaves",
+   "says": "The study shows more separate lengths of thin cord. The thick twisted lashings in ours read better, and the grain in the straw is a little softer.",
+   "score": 96
   },
   {
    "square": "A2",
-   "shows": "Thatch panels between lashed poles and rafters, wall plate, woven wall, window head; the lantern is a stand-in",
+   "shows": "Cords over roof poles and straw, a worn bit of mat above a window",
    "ours": [
-    3,
+    2.5,
     0,
-    6,
-    4.2
+    5,
+    3.5
    ],
    "render": 1,
-   "there": "thatch, lashed poles, window head and shelf",
-   "says": "The study is richer: reed thatch with relief and loose cords and straws on it, and a worn patch on the wicker. Our thatch panels are flat with a painted straw grain; lashings and poles are equal.",
-   "score": 86
+   "there": "Layered straw edges, tied joints and broken strands in a hole above the patterned band",
+   "says": "The study has finer ties between poles. Our broken weave and layers of projecting straw have excellent depth. Lamp excluded.",
+   "score": 98
   },
   {
    "square": "A3",
-   "shows": "Hip of the roof with many lashed rafters and purlins, corner post, chart and pots on a shelf below",
+   "shows": "Two planes of thatch meeting above the chart with thin ties and radiating rafters",
    "ours": [
-    4.4,
+    4.9,
     0,
-    7.4,
-    4.2
+    7.1,
+    3.3
    ],
    "render": 1,
-   "there": "the roof hip, corner post, chart and shelf",
-   "says": "The study is richer in the roof surface: each panel is ragged reed with depth, cords and knots strung over it. Ours has as many members and good rope knots but the thatch between them is smooth, flat and plain.",
-   "score": 88
+   "there": "Two pitches with overlapped courses of straw and cord wrapped around each joint",
+   "says": "Comparable density of reeds and richer knots in ours, though the loose lines between poles are harder to pick out.",
+   "score": 97
   },
   {
    "square": "A4",
-   "shows": "Deep ragged thatch with loose reeds, lashed rafters, heavy wall plate and stud, woven wall",
+   "shows": "Split straw ends over a lashed crossbar and the upper wicker wall",
    "ours": [
-    7.6,
+    7.4,
     0,
     10,
-    3.4
+    3
    ],
    "render": 1,
-   "there": "thatch, lashed rafter, wall plate and wall",
-   "says": "The study is much richer: thick shaggy thatch with single broken reeds standing out. Ours is flat sheets of streaks with hard straight patch edges; timbers, knots and wall are as good, and the hanging herbs add a little.",
-   "score": 83
-  },
-  {
-   "square": "B1",
-   "shows": "Wall corner: woven wicker with red patterned bands, leaning post, open chest with folded cloth",
-   "ours": [
-    1,
-    0.5,
-    3.8,
-    8
-   ],
-   "render": 2,
-   "there": "the wall corner, post, shells and basket",
-   "says": "Equal: our weave, bands and post are as crisp and as varied, with a shell string and a lined basket added; the chest is a stand-in.",
-   "score": 96
-  },
-  {
-   "square": "B2",
-   "shows": "Window with slat blind and three potted plants, bed with striped draped blanket, banded wicker wall",
-   "ours": [
-    3.8,
-    1.5,
-    9,
-    8.5
-   ],
-   "render": 2,
-   "there": "the window with plants and the bed",
-   "says": "Equal: our window joinery, corded blind, plants, draped blanket with hem and patterned headboard are as full; the study only has softer folds in the cloth.",
-   "score": 97
-  },
-  {
-   "square": "B3",
-   "shows": "Shelf of pots, plank headboard and pillow, chart with torn curled edges, peg rail with rope coils and sinkers, laid table",
-   "ours": [
-    1.5,
-    0.8,
-    6.8,
-    7.8
-   ],
-   "render": 3,
-   "there": "bed head, shelf, chart, rope rail and table",
-   "says": "The study is a little richer: the chart has a thick curled leather edge and drawn detail, the peg rail carries fat rope coils with weights. Our chart is a flat sheet and the ropes are thin dark strands that read weakly.",
-   "score": 91
-  },
-  {
-   "square": "B4",
-   "shows": "Window with blind, model boat, table with mugs, plates and tools, brick stove top and riveted pipe",
-   "ours": [
-    4.5,
-    1.2,
-    10,
-    7
-   ],
-   "render": 3,
-   "there": "window, model boat, table, stove and pipe",
-   "says": "The study is richer in the model boat (painted hull, gunwale, mast) and in the small tools on the table. Our boat is a small plain brown shape and the brick behind the stove is flat; blind, shelf and pipe are as good.",
+   "there": "Crossing pole with heavy binding, split fringe above it and woven wall below",
+   "says": "The study has sharper individual stems and thin ties against them. In ours the straw just above the right end of the pole merges into broad blurry streaks, despite the ragged edge and fine binding.",
    "score": 90
   },
   {
-   "square": "C1",
-   "shows": "Reed egg basket with moss and shell string, clay bowl with hatchling egg, chest of cloth, chair back",
+   "square": "B1",
+   "shows": "Three patterned bands crossing the corner and a worn area at the base",
    "ours": [
-    0,
-    6,
-    5,
-    10
+    0.8,
+    1,
+    3.8,
+    6
    ],
    "render": 2,
-   "there": "basket, bowl, bench, sill and floor",
-   "says": "Equal: our coiled basket, moss and hanging shells, sill, floor boards and wicker are as detailed; bowl and egg are stand-ins.",
-   "score": 96
+   "there": "Banded corner with scalloped shells along a sagging line",
+   "says": "Ours has slightly cleaner weave but an extra layer of fine cord and shells in front of the pattern.",
+   "score": 99
+  },
+  {
+   "square": "B2",
+   "shows": "Three plants on a framed sill under corded slats above the bed",
+   "ours": [
+    3.7,
+    1.5,
+    7,
+    5.5
+   ],
+   "render": 2,
+   "there": "Three leafy plants, weighted pull and slats tied in several places",
+   "says": "Our blind has richer bindings and rolled ends. The study has more irregular pots and slightly finer leaf clusters.",
+   "score": 99
+  },
+  {
+   "square": "B3",
+   "shows": "Weathered chart with curled backing, rail with hanging coils and weights, jar shelf",
+   "ours": [
+    1.9,
+    1,
+    5,
+    5.7
+   ],
+   "render": 3,
+   "there": "Pinned curling chart with a grid, compass marks and darkened edges over thick loops and weights",
+   "says": "Ours matches the aged edge with curled corners and stains, and the coastlines and rope twist are even more legible.",
+   "score": 100
+  },
+  {
+   "square": "B4",
+   "shows": "Slatted blind over a miniature boat and plant, tools below and banded wall beside",
+   "ours": [
+    4.3,
+    1.7,
+    8,
+    5.3
+   ],
+   "render": 3,
+   "there": "Painted boat with mast, spars and stays against a slatted blind beside a plant",
+   "says": "The model hull has layered paint and the lines of rigging add depth beyond the study. Equally detailed slats and cord.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "Handled woven nest with shell string, straw inside and bowl beside it",
+   "ours": [
+    1.6,
+    5.7,
+    4.5,
+    9
+   ],
+   "render": 2,
+   "there": "Thick braid at the rim and handles, loose straw and hanging shells",
+   "says": "The study has finer bedding with softer transitions between strands. Our fill looks clumpier, though shell cords and the braided rim are very clear.",
+   "score": 95
   },
   {
    "square": "C2",
-   "shows": "Bed leg, hanging blanket in folds, egg bowl, woven patterned floor mat on worn boards",
+   "shows": "Diamond patterned mat meeting grained floor planks under the bed cover",
    "ours": [
     2.8,
-    5.2,
-    5.8,
-    9.5
+    6.9,
+    5.4,
+    10
    ],
    "render": 1,
-   "there": "bed, blanket, bowl and mat",
-   "says": "Equal: mat, boards, bed post and the hem of the blanket are as rich as the study.",
-   "score": 97
+   "there": "Bound edge with uneven fringe lying on streaked boards",
+   "says": "Ours has equally clear interwoven diamonds, additional detail in the binding and fringe, and distinct seams between boards.",
+   "score": 100
   },
   {
    "square": "C3",
-   "shows": "Woven diamond floor mat, three-legged stool, table foot, boards",
+   "shows": "Wide expanse of woven diamonds across the boards under a stool",
    "ours": [
-    2.8,
-    6,
-    6.8,
+    4.6,
+    5.8,
+    7,
     10
    ],
-   "render": 3,
-   "there": "mat, stool and table foot",
-   "says": "Equal: the mat has a bound edge and the boards, stool and table foot are as detailed.",
+   "render": 1,
+   "there": "Repeated diamonds and tiny crosses running to a rope border under stool legs",
+   "says": "Closely matched in density and relief. Study strips have slightly more uneven colour, ours a finer edge.",
    "score": 99
   },
   {
    "square": "C4",
-   "shows": "Brick stove with iron doors and hob, iron kettle, shovel and tongs, split firewood, kindling",
+   "shows": "Brick stove with two iron doors, kettle, tools, chopped logs and twigs",
    "ours": [
-    6,
+    6.4,
     4.5,
     10,
     10
    ],
    "render": 3,
-   "there": "stove, kettle, tools, logs and kindling",
-   "says": "The study is clearly richer: rough chipped bricks in thick mortar, split logs with pale faces, a shovel and tongs that read in the round, loose bent kindling. Ours has flat smooth brick slabs, dull blocky logs, thin flat tools and a kindling pile that looks like a little square lattice; only the iron doors match.",
-   "score": 79
+   "there": "Vented firebox, ash door, kettle, shovel and tongs, split logs and loose kindling",
+   "says": "Ours has richer door hardware, vents and scattered coals. The brick faces and pale joints lack the chipped edges and gritty mortar of the study, and the log ends are darker and less distinct.",
+   "score": 90
   }
  ],
- "whole_sha": "b64b61f19dda32bbe0fefc805ba88964ecb8694c895e11027bc6d4b259df91b3"
+ "whole_sha": "095d25de752ea6e17ed3fded1ee674741406cf7d7a6bf08420cd455569f97bc1"
 }

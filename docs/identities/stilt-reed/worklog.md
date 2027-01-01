@@ -73,3 +73,4 @@ Final four yard checks clear. main_check passed the isolated build, then failed 
 RoseHouse passed at 97 / 96.8. All three angles passed. Slightly crisp paint and chest wear remain minor. Export follows the ongoing access rebuild.
 bone-post passed at 97 / 97.0. All five angles passed. Minor walkway wear and charm cord detail noted. Export follows RoseHouse.
 I removed the previous cache read in the signature edit. The complete build caught the missing local. Restored it and restarted after shading, before any export.
+RoofHouse passed at 96 / 96.9. Both angles pass. Minor straw and firebrick detail remains. Added a passing regression for quick model reuse, collision-only changes and missing output.
