@@ -174,3 +174,15 @@ def test_on_a_wall_that_curves_the_stakes_stay_behind_the_withies_that_pass_befo
     cover.osiers(m, lambda x, z, o: np.stack(np.broadcast_arrays((R(z)-o)*np.cos(x), (R(z)-o)*np.sin(x), z), -1), a, 0, 2., S, lambda x: -np.stack([np.cos(x), np.sin(x), 0*x], 1), stakes=(F, .6))
     near = lambda T: (R(T[..., 2])-np.hypot(T[..., 0], T[..., 1])).max(); E = tris(m, 'f'); mid = E.mean(1)          # the middle of each face, where a chord stands out
     assert (R(mid[:, 2])-np.hypot(mid[:, 0], mid[:, 1])).max() < .013 < near(tris(m, 'Osier'))-.006
+
+
+def test_trodden_mud_stands_in_clods_and_still_ends_at_the_boards():
+    from lite import cover
+    from sheets import mire
+    m, _ = made(cover.mire, (0, 0, 0), 2., 1.4, mire.stock('m'), 0., 3, n=20, clods=.018); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); P = T.reshape(-1, 3); far = np.hypot(P[:, 0], P[:, 1]/.7)
+    assert (N[:, 2] > 0).all() and .024 < P[:, 2].max() < .045 and abs(P[far > 1][:, 2]-.004).max() < .001 and len(T) == 800
+
+
+def test_a_ragged_rim_of_mud_ends_before_its_sheet_does():
+    from sheets import mire
+    a, b = mire.mire(256)[4], mire.mire(256, ragged=.9)[4]; y, x = (np.mgrid[0:256, 0:256]+.5)/128-1; r = np.hypot(x, y); rim = (r > .8) & (r < .9); assert b[rim].mean() < .4*a[rim].mean() and b[r < .5].mean() > .6

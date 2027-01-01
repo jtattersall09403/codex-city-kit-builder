@@ -219,13 +219,13 @@ def fur(m, face, S, size=(1.2, 1.1), col=(.50, .36, .25), rim=(.98, .90, .76), s
     lim = np.interp
     def brim(s, t):          # a point of the outline between its cuts: where it is, the way out of the skin there, and the skin's own way
         k = s*n; q = int(k) % n; f_ = k-int(k); i0 = min(8, int(lim(t, T, np.arange(9)))); o = lim(t, T, np.arange(9))-i0; base = (P[i0, q]*(1-f_)+P[i0, q+1]*f_)*(1-o)+(P[min(8, i0+1), q]*(1-f_)+P[min(8, i0+1), q+1]*f_)*o; out_ = (G[8, q]-G[6, q])*(1-f_)+(G[8, q+1]-G[6, q+1])*f_; return base, unit(out_), unit(N[i0, q]*(1-f_)+N[i0, q+1]*f_), np.array([tint(min(1, t))[q]])
-    rows_ = ((.99, long*.86, 1.), (.955, long*.66, .8)); ring_ = np.linspace(0, TAU, 4)          # locks with a body: thick where they grow, drawn to a point, curling over the edge. A cut-out fringe reads as a saw
-    for j, (t, reach, full) in enumerate(rows_):
-        s = 0.; per = arc[-1]*t
-        while s < 1:
-            big = g.random() < .4; wide = g.uniform(.070, .125)*full if big else g.uniform(.030, .060)*full; q0, o_, u_, k_ = brim(s % 1, t); side = unit(np.cross(u_, o_)); l_ = reach*(g.uniform(.75, 1.15) if big else g.uniform(.40, .80)); lean = g.normal(0, .30); curl = g.uniform(.45, 1.0); tone = g.uniform(.84, 1.14); v0_ = g.uniform(.05, .6); vs = np.asarray(S.v('coat', np.linspace(v0_, v0_+min(.38, l_*.9/S.tall('coat')), 4))); ru = g.random(); A_ = []
-            for h, w, d in ((-.40, .85, .8), (.15, 1., 1.), (.66, .80, .62), (1., .20, .10)): c = q0+o_*l_*h+side*lean*l_*max(h, 0)**1.4+u_*((lift*.25 if j == 0 else -.006)+.012*full*(1-max(h, 0))-curl*l_*max(h, 0)**2*.55); A_.append([c+side*wide*.5*w*math.cos(a)+u_*min(wide*.26, .018)*d*(1. if j == 0 else .6)*math.sin(a) for a in ring_])
-            A_ = np.array(A_); f_ = bool(np.cross(A_[1, 1]-A_[1, 0], A_[2, 0]-A_[1, 0]) @ (A_[1, 0]-A_[1].mean(0)) < 0); m.grid(S.mat, A_, np.stack(np.broadcast_arrays(ru+ring_[None]/TAU*wide*2.2/S.metres, vs[:, None]), -1), (np.array([.72, .98, 1.08, 1.14])[:, None, None]*tone*k_[None, 0]*np.ones((4, 4, 1))).clip(0, 1.2), True, flip=f_); s += wide*(.80 if j == 0 else 1.25)/per
+    s, per, k = 0., arc[-1], 0          # many narrow tufts, each a folded blade that curls over the edge by its own amount: broad ones read as leaves, a cut-out fringe alone as a saw
+    while s < 1:
+        t = (.985, .955)[k % 2]; wide = g.uniform(.016, .038); q0, o_, u_, k_ = brim(s % 1, t); side = unit(np.cross(u_, o_)); l_ = long*g.uniform(.34, .84)*(1.25 if g.random() < .15 else 1.); lean, curl, tone = g.normal(0, .34), g.uniform(.35, 1.1), g.uniform(.80, 1.14); v0_, ru = g.uniform(.05, .6), g.random(); A_ = []
+        for h, w in ((-.30, .8), (.35, 1.), (1., .10)): c = q0+o_*l_*h+side*lean*l_*max(h, 0)**1.5+u_*(.004+.008*(1-max(h, 0))-curl*l_*max(h, 0)**2*.55); A_.append([c-side*wide*.5*w, c+u_*wide*.30*w, c+side*wide*.5*w])
+        A_ = np.array(A_); f_ = bool(np.cross(A_[1, 1]-A_[1, 0], A_[2, 0]-A_[1, 0]) @ u_ < 0); vs = np.asarray(S.v('coat', np.linspace(v0_, v0_+min(.38, l_*.9/S.tall('coat')), 3)))
+        m.grid(S.mat, A_, np.stack(np.broadcast_arrays(ru+np.array([0, .5, 1.])*wide*1.5/S.metres, vs[:, None]), -1), (np.array([.74, 1., 1.12])[:, None, None]*tone*k_[None, 0]*np.ones((3, 3, 1))).clip(0, 1.2), True, flip=f_); s += wide*.58/per; k += 1
+
 
 def seam(m, line, out, cord, every=.048, wide=.054, r=.0056, lip=.010, col=(1., .74, .52), dark=.16, row='rope', lip_row='bark', seed=0):
     """Two skins sewn edge to edge along a line: the lip where they meet, drawn in at each stitch, and short stitches over it that slant as the hand that made them. line: points on the skin;
