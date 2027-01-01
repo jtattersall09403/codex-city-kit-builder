@@ -457,12 +457,15 @@ class Ways:
             if not dry.all():                                                # what lies deep under water is swum: the flight begins where one stands
                 if dry.sum() < 60 or np.ptp(P[dry][:, 2]) < .6: continue
                 f['spots'] = f['spots'][dry]; P = P[dry]; z = P[:, 2]; f['low'] = f['spots'][z < z.min()+.24]; f['high'] = f['spots'][z > z.max()-.24]; f['foot'] = B.P[f['low']].mean(0); f['swum'] = True; lo, hi = z.min(), hi
-            if not re.search('stair|step|flight|ramp', row['name'], re.I):      # blocks heaped like steps, an oven or a tiered plinth, lead up to no floor
+            if not re.search('stair|step|flight|ramp', row['name'], re.I) and not self.door_by(f['head'], 1.3):      # blocks heaped like steps, an oven or a tiered plinth, lead up to no floor
                 b = B.P; k = (np.abs(b[:, 2]-hi) < .25) & (np.hypot(*(b[:, :2]-f['head'][:2]).T) < 1.3); k[f['spots']] = False
                 if k.sum()*GRID**2 < .6: continue
             touch = lambda k: thin.query(B.P[k]*1., distance_upper_bound=.55)[0].min() < .55
             low, high = touch(f['low']), touch(f['high'])
-            if not (low or high): continue                                    # the back of a vault, a cornice: nobody comes near it
+            if not (low or high):                                            # a run of ledges, the back of a vault: no stair, unless its maker calls it one or a door stands at its end
+                if (re.search('stair|steps|flight', row['name'], re.I) or self.door_by(f['head'], 1.3) or self.door_by(f['foot'], 1.3)) and f['steps'] >= 4:
+                    self.say('flight cut off', f['foot'], f"a flight of {row['name']}, {f['steps']} steps from {spot(f['foot'])} to {spot(f['head'])}: nobody gets to either end of it", 'join its foot to the floor below and its head to the floor above, or take it away', hi-lo)
+                continue
             # the body, no farther than a pace from the flight
             at = cKDTree(P*[1, 1, .5]); near = np.flatnonzero((W.P[:, 2] > lo-.35) & (W.P[:, 2] < hi+.35)); near = near[np.isfinite(at.query(W.P[near]*[1, 1, .5], distance_upper_bound=.7)[0])] if len(near) else near; on = np.zeros(len(W.c), bool); on[near] = True; part = W.parts(on[W.a] & on[W.b])
             foot, head = near[W.z[near] < lo+.28], near[W.z[near] > hi-.28]; both = np.intersect1d(part[foot], part[head]); f.update(name=row['name'], passes=len(both) > 0, lo=lo, hi=hi); self.flights.append(f); what = f"a flight of {row['name']}, {f['steps']} steps from {spot(f['foot'])} to {spot(f['head'])}"
@@ -794,7 +797,7 @@ def meant(folder):
     return (read(Path(folder)/'layout.json', {}) or {}).get('meant', [])
 
 
-MEANT = ('leads nowhere', 'flight ends', 'no way', 'ladder ends')
+MEANT = ('leads nowhere', 'flight ends', 'flight cut off', 'no way', 'ladder ends')
 
 
 def faults(folder, only=None, again=False):
