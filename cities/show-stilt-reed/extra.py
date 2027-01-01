@@ -448,7 +448,7 @@ def harbour(s, g):
     s.put("Y_Pipe2", flue(4.32, 1.16, 2.22, 4.05, .12, 1), harbour_.HULLAT, HT, "a second pipe, from the bow end")
     s.put("Y_Furled", lambda: fittings.furled(5.4, .20, 3), (12.4+.10*8.2*math.cos(.5)+.2*math.sin(.5), 1.6+.10*8.2*math.sin(.5)-.2*math.cos(.5), g(12.4, 1.6)+8.13), .5, "a seine rolled up on the yard")
     for i, (x, y, a) in enumerate(((11.2, 1.7, .4), (16.0, -2.4, 1.9), (13.6, -6.6, 3.0))):
-        s.put("Y_NetHeap", lambda: galley.seine(2.0, 1.5, .66, 4), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
+        s.put("Y_NetHeap", lambda: galley.seine(2.0, 1.5, .66, 4, strands=18), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
     s.put("Y_CasesE", lambda: fittings.cases([(0, 0, 0, .1, (1.1, .7, .6)), (1.2, .1, 0, -.2, (.9, .65, .55)), (.5, .05, .62, .05, (.9, .6, .5)), (-1.0, .3, 0, .6, (.8, .6, .5))], 3), (17.2, 1.8, g(17.2, 1.8)-.02), .35, "cases off the last lighter")
     s.put("Y_Slip2", lambda: shore.rungs(7.4, 2.1, 1.85, 3), (6.9, -3.7, -.52), .40, "the slip up to the house: beams, planks and stakes")
     for i in (2, 3, 4, 5):          # what the water leaves: on the quay's front, on the stairs, on the piles that stand in it

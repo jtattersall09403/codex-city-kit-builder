@@ -2,7 +2,7 @@
 
 All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. Check the guard in CraneHouse before handover.
 
-In hand, The register and studies agree on 24 of 25. The two lofts, guard and new bark sheet are built. Both passing exports use this geometry. Next send the ReedHouse and PearlHouse snapshots, verify the remaining guard and exterior.
+In hand, The exporter held the snapshot at 489484 built triangles. The new trunk keeps the dressed seat and uses 2156 triangles. Recalculation exposed 500 excess ware triangles at the quay, now projected at 124780 after the seine change. Both trunk tests pass. Next build again and run actual cost checks before sending both owed snapshots. Verify the guard and lake views.
 
 ## For the lead
 

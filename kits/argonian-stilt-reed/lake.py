@@ -17,7 +17,12 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
     down = state == "fallen"
     # Irregular flutes widen into buttresses at the water. Borer galleries
     # depress the surface itself, keeping the shadow and the rim together.
-    a, t = np.meshgrid(np.linspace(0, math.tau, 49), np.linspace(0, 1, 33))
+    sides = 32
+    # Concentrate rings around the wet flare and the binding instead of
+    # splitting the buried part at the same interval as the visible bark.
+    levels = np.unique(np.clip(np.r_[foot,-.53,-.18,.14,.47,.87,1.3,
+                    np.linspace(1.78,top-.87,5),top-.64,top-.17,top],foot,top))
+    a,t = np.meshgrid(np.linspace(0,math.tau,sides+1),(levels-foot)/(top-foot))
     z = foot+(top-foot)*t
     b = a+.052*np.sin(z*1.3+seed)
     ridge = np.cos(7*b+seed)*.075 + np.sin(13*b)*.04 + np.sin(21*b+.3*z)*.032
@@ -26,8 +31,8 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
     bore = np.zeros_like(t)
     if state != "sound":
         for _ in range(25):
-            u,v = g.integers(0,48),g.integers(10,24)
-            bore = np.maximum(bore,np.exp(-65*(1-np.cos(a-u*math.tau/48))-((t*32-v)/.71)**2))
+            u,v = g.integers(0,sides),g.integers(10,24)
+            bore = np.maximum(bore,np.exp(-65*(1-np.cos(a-u*math.tau/sides))-((t*32-v)/.71)**2))
         radius *= 1-.39*bore
     if not down:
         # The bark is dressed to a round seat where the binding fits.
@@ -46,7 +51,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
         for p,q in zip(P[j],P[j,1:]):
             m.tris(WOOD.mat,[hub,p,q] if j else [hub,q,p],
                    [[0,WOOD.v("end",.5)],[.18,WOOD.v("end",.15)],[.18,WOOD.v("end",.85)]],.69)
-    m.hull(P[[0,-1],:-1:6].reshape(-1,3)*( (1.,.94,.94) if down else (.94,.94,1.)))
+    m.hull(P[[0,-1],:-1:4].reshape(-1,3)*( (1.,.94,.94) if down else (.94,.94,1.)))
     if not down:
         for i in range(7):
             theta = (i*math.tau-seed)/7+g.uniform(-.1,.1)
@@ -56,14 +61,14 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
             path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
             grown.root(m,path,r*g.uniform(.28,.46),.055,BARK,row="bark",
-                       moss=.95,col=(.72,.85,.56),seed=seed+i)
+                       moss=.95,sides=6,col=(.72,.85,.56),seed=seed+i)
             if i%2==0:
                 fork=[path[2]*.83,path[3],path[4]+np.cross(Z,u)*.17,
                       path[5]+np.cross(Z,u)*.36,path[6]+np.cross(Z,u)*.48]
-                grown.root(m,fork,r*.19,.028,BARK,row="bark",moss=.9,seed=i+31,sides=6)
+                grown.root(m,fork,r*.19,.028,BARK,row="bark",moss=.9,seed=i+31,sides=4)
         # The five-sided distant wrap cuts inside a half-metre post.
         with weave.seen(True):
-            weave.lash(m,(0,0,top-.39),Z,r*.93,n=4,rope=.027,per=24,sides=4,across=1)
+            weave.lash(m,(0,0,top-.39),Z,r*.93,n=4,rope=.028,per=20,sides=3,across=0)
     return m
 
 

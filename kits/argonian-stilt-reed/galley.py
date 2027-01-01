@@ -145,7 +145,7 @@ def slung(a, b, deep=1.9, sag=.75, seed=0, cell=.29, twine=.0085, col=(.80, .70,
     return m
 
 
-def seine(w=2., d=1.5, h=.62, seed=0, col=(.84, .74, .58)):
+def seine(w=2., d=1.5, h=.62, seed=0, col=(.84, .74, .58), strands=20):
     """A wet net where it was let go: a body of its own folds, its meshes lying over them in real twine, the cork line wound on top and trailing off. 2,200 triangles."""
     m = Mesh()
     g = np.random.default_rng([122, abs(int(seed))])
@@ -161,7 +161,7 @@ def seine(w=2., d=1.5, h=.62, seed=0, col=(.84, .74, .58)):
     deep = np.array([[.30+.9*max(0, G[i, j, 2]-h*(1-q**1.7))/h for j in range(25)] for i, q in enumerate(Q)])
     m.grid("SrSeine", G, np.stack([G[..., 0]*1.4+.2, G[..., 1]*1.4+G[..., 2]], -1), np.clip(deep, .2, .8)[..., None]*col*.55, True, flip=_up(G))
     m.grid(REED.mat, G-Z*.012, np.stack([np.broadcast_to(A[None]/math.tau*3, G.shape[:2]), np.asarray(REED.v("bark", np.broadcast_to((Q*.8+.1)[:, None], G.shape[:2])))], -1), np.clip(deep, .2, .8)[..., None]*col*.34, True, flip=_up(G))
-    n, K = 20, 5
+    n, K = strands, 5
     for s in (1, -1):
         for j in range(n):
             craft.rope(m, [at((j+s*i*.5)*math.tau/n, .10+.90*i/K, .010+.004*g.random()) for i in range(K+1)], .0075, REED, sides=3, tail=False, col=col*g.uniform(.66, 1.08))
