@@ -299,6 +299,8 @@ def cage(w=1.15, h=1.7, drop=2.5, open_=True, *, forged=False):
         if open_ and i in (0, 1):
             continue
         P = [(0, 0, z1), (w*.30*math.cos(a), w*.30*math.sin(a), z1-.10), (w/2*math.cos(a), w/2*math.sin(a), z1-.45), (w/2*math.cos(a), w/2*math.sin(a), z0)]
+        if forged:  # The curved ribs are forged into the collar assembly.
+            P=P[-2:]
         for p, q in zip(P, P[1:]):
             craft.member(m, p, q, .044, .044, FE, "bar", arris=0., up=(math.cos(a), math.sin(a), .1))
     for z in (z1-.46, z0+h*.42, z0+.03):

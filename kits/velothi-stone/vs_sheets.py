@@ -23,7 +23,7 @@ WALL = masonry.Stone(base=(50, 47, 51), pale=(104, 98, 96), joint=(33, 31, 30), 
 FLOOR = masonry.Stone(base=(60, 56, 58), pale=(112, 104, 98), joint=(57, 53, 49), others=(((50, 49, 55), .25),), grain="dark_rock", high=(.55, .85), long=(.60, 1.35), split=.15, gap=.006, deep=.004, rough=.0018, pits=.75, flush=.61, chips=.67, worn=.61, tool="peck", tooled=0., vary=.6, stain=.5, shine=.22, seed=12)
 CLOTHS = cloth.Cloth(cells=dict(red=((122, 26, 24), (176, 132, 70), "tongue:rich"), dark=((58, 30, 34), (134, 92, 54), "dagged:band"), ash=((132, 122, 112), (92, 36, 32), "fringe:step"), hide=((150, 104, 62), (96, 60, 36), "hide")), fade=.4, dirt=.5, folds=.7, seed=5)
 FIBRE = fibre.Fibre(straw=(150, 130, 98), cane=(128, 104, 74), rope=(140, 120, 90), dark=(48, 38, 30), dye=(112, 34, 30), age=.4, weave="lozenge", seed=6)
-PLANK = wood.Wood(base=(98, 84, 72), grey=.65, wear=.5, checks=.8, tool="adze", seed=7)
+PLANK = wood.Wood(base=(98, 84, 72), grey=.65, wear=.5, checks=.8, tool="hewn", seed=7)
 PANEL = wood.Wood(base=(70, 40, 30), grey=.05, smoke=.35, wear=.4, checks=.5, tool="planed", seed=8)
 BRONZE = metal.of(metal.BRONZE, base=(74, 58, 40), bright=(170, 138, 90), skin=(40, 33, 26), green=.62, greencolour=(74, 116, 100), pits=.35, seed=4)
 IRON = metal.of(metal.IRON, rust=.4, seed=4)

@@ -1,746 +1,765 @@
 {
  "renders": [
-  "yard204silk-courts-1.jpg",
-  "yard204silk-courts-2.jpg",
-  "yard204silk-courts-3.jpg",
-  "yard204silk-courts-4.jpg",
-  "yard204silk-courts-5.jpg",
-  "yard204silk-courts-6.jpg",
-  "yard204silk-courts-7.jpg",
-  "yard204silk-courts-8.jpg"
+  "yard208silk-courts-1.jpg",
+  "yard208silk-courts-2.jpg",
+  "yard208silk-courts-3.jpg",
+  "yard208silk-courts-4.jpg",
+  "yard208silk-courts-5.jpg",
+  "yard208silk-courts-6.jpg",
+  "yard208silk-courts-7.jpg",
+  "yard208silk-courts-8.jpg"
  ],
  "renders_sha": [
-  "0ddfc4411454e1f7606ca6f2835abdb37868ea1006e2f8e1205ea041138c4ab0",
-  "af8d2af65603bf804fef03492ba4d777a35dc20cbfde98cf9ae3deff70f28f49",
-  "2e5ad06f0243583142e80af313fcea9aa0c0725b61efbbd0ab65ed2eb7183f15",
-  "7fb4bcffdcf85bb0236003aa2cff1c3ef5f404c0c2e3c6474ed576f984e28e9e",
-  "454b2a4154c3784ab4da7e4f42c7b9d9fbb830b00c7694c22f4aaf83530b8df0",
-  "3a51e2ffab703dfd00eea62605d21b0306b21ce1409baf1b215b48efa501c11b",
-  "051d35f57c05c8e02de806013633a9a8af58a007a097c89a8b37b86e14e65615",
-  "39c6c146708c4889ccaebd821224dda1033e08b0b5772173d3f10760c662d8ce"
+  "69af8741185420346074cd911186764df6b34188dfb666197d1e14398cd51760",
+  "8cb67e536202da5f4575716268bc0bd08b61194799f6864e92563f72c8e7357d",
+  "34502e7fd9ec9d9d0259397f36d2b35efcfeebcae71abcda879a2e3291978663",
+  "3c44a914089797db02af67893835e4a3ecbcb1f9fe562010a9c893ccfd71cb59",
+  "4b0b255df172d8e295c82f90083d2acb3df84e0768bf67dbe36666630d1e03c9",
+  "19cddaf3eb7147a20fe02945da9222fcede977b3881591df90d7acfe0537d99a",
+  "6f7cd588b8f270c9c21699f8924612794f73c64eaae8f029e8d89e3746143c4e",
+  "d9770518b479b29b4b84d1a4b4dac7bd70c9e0990d5b857189ae18525d3c74e4"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 85,
+   "says": "The overlapping patterns and broken trim on the near ramp lose the clearly separated, worn blocks in the study. The cage has a working door but simpler joints."
+  },
+  {
+   "render": 2,
+   "score": 86,
+   "says": "The hoist has layered braces and bolts. The silk lacks the study’s fine crossing sheets and the drum ends and chain links are angular."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Engraved arch rims, deep recesses, articulated spider reliefs, bracket rings and pierced lamp cases carry comparable detail despite less chipped stone."
+  },
+  {
+   "render": 4,
+   "score": 91,
+   "says": "The fine arches and cage hardware carry the view. The crown bends in sharp segments and the ramp rings have simpler sockets than the study."
+  },
+  {
+   "render": 5,
+   "score": 83,
+   "says": "Individual strands are thick and kinked. The study gathers fine threads into torn gauzy sheets with irregular edges and overlapping folds."
+  },
+  {
+   "render": 6,
+   "score": 88,
+   "says": "The supports step back in large flat blocks. Their caps and the long soffit lack the worn corners and deep broken seams of the study."
+  },
+  {
+   "render": 7,
+   "score": 91,
+   "says": "The altar has layered relief and the fire bowls have substantial supports. The ring mounts and straight repeated grooves along the ramp lack the study’s local wear."
+  },
+  {
+   "render": 8,
+   "score": 84,
+   "says": "The near metal strip has a cutout end. Long smooth mouldings and uniform ring mounts lack the chipped edges and weathered sockets of the study."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Lamp in oval niche beside grey stonework",
+   "shows": "Blockwork and edge of lamp niche",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Cups on sill behind chain and toothed wheel",
+   "shows": "Chain, pulley and spider plaque",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Web plaque between lit niches",
+   "shows": "Web medallion between two recessed lights",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Red-lit winch over spider plaque",
+   "shows": "Hoist drum above brass spider",
    "wrong": [],
-   "small": []
+   "small": [
+    "The drum axle has a blunt polygonal end."
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Masonry beneath shelf rings",
+   "shows": "Rings under niche ledges",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Barred cage hanging beside rim",
+   "shows": "Suspended cage against curved masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Chain above ringed inner wall",
+   "shows": "Ramp lip behind lower chain",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Narrow sloping ledge under shelf",
+   "shows": "Ramp paving and bronze strip",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Bronze strip over web border",
-   "wrong": [],
-   "small": [
-    "Strip ends abruptly beyond lip without fastening"
-   ]
+   "shows": "Strap over patterned ramp cap",
+   "wrong": [
+    "Large stretched curls on the ramp cap stop abruptly against a blurry black band."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Web trim above jars and fire",
-   "wrong": [],
-   "small": [
-    "Tile joint cuts through motif"
-   ]
+   "shows": "Ramp cap over jars and brazier",
+   "wrong": [
+    "A diagonal cut crosses the pattern and the bright edge steps sideways at each join."
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Open cage above bed and rug beside table",
+   "shows": "Open cage door above altar and bedding",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Two courses of metal rings and curved ledge",
+   "shows": "Rings along inner curve",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Silk crossing beam against ceiling",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A2",
-   "shows": "Web strands above timber",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "Iron hanger under stone ribs",
-   "wrong": [],
-   "small": [
-    "No bolt visible at top of long upright"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "Beam beneath dark ribbed roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "Timber underside over web",
-   "wrong": [],
-   "small": [
-    "Regular pale saw marks repeat"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "Braced pulley over silk",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B3",
-   "shows": "Uprights beside pulley",
+   "shows": "Loose web over beam",
    "wrong": [
-    "Two angled braces stick up into empty air with blunt cut ends."
+    "Thick stiff threads end in angular hooks in front of the beam."
    ],
    "small": []
   },
   {
    "render": 2,
+   "square": "A2",
+   "shows": "Ceiling threads and bolted beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Stone ribs above wood",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Vault and beam end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Web beneath timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Braced wheel against web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Metal truss bolted to timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "B4",
-   "shows": "Beam above decorated frieze",
+   "shows": "Carved frieze behind beam",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "White web hub casting shadow",
+   "shows": "Swag of web above arch",
    "wrong": [],
-   "small": [
-    "Tiny white spikes hang below hub"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Chain falling from pulley",
+   "shows": "Chain dropping from wheel",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Crank drum and metal arms",
+   "shows": "Chain and wooden drum",
    "wrong": [],
    "small": [
-    "Chain edges look pointed at joins"
+    "The grain runs straight across the drum end."
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Shadow on stones over arch",
+   "shows": "Shadow across masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Spotted masonry over plaque",
+   "shows": "Mortared courses above plaque",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Shadows above left of arch",
+   "shows": "Lamp arch and gold flecks",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Web border and shadowed stone",
+   "shows": "Stonework over niche",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Dark rays on right wall",
+   "shows": "Crossed shadows above plaque",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Metal spider over white web",
+   "shows": "Spider on raised web",
    "wrong": [],
-   "small": [
-    "Rod legs end squarely"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Left jamb beside glowing pendant",
+   "shows": "Engraved arch and hanging lamp",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Right arch with linked webs",
+   "shows": "Caged lamp beside second arch edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Matching spider on polygonal plaque",
+   "shows": "Metal spider on roundel",
    "wrong": [],
    "small": [
-    "Backing web looks blurred beside metalwork"
+    "The two spider bodies catch light in large flat facets."
    ]
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Brown and blue stones below plaque",
+   "shows": "Wall below plaque",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Left shelf support with ring",
+   "shows": "Ring under left sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Wood bowl on bracketed ledge",
+   "shows": "Bowl and right sill bracket",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Dark shadow below right plaque",
+   "shows": "Curved wall courses",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Orange lantern in webbed arch",
+   "shows": "Web relief beside lit recess",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Spider plaque beside cage chain",
+   "shows": "Spider between arches",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Spider between two niches",
+   "shows": "Second roundel by chain",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Pale bundles and dark pot below lamp",
+   "shows": "Chain before lamp and shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Bowl and metal ring on shelf",
+   "shows": "Bowl and ledge ring",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Arched bars against stone",
+   "shows": "Curved bars of cage",
    "wrong": [],
-   "small": []
+   "small": [
+    "Sharp bends interrupt the cage crown."
+   ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Cage hoop before slanted rim",
+   "shows": "Cage against ramp edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Second chain meeting domed cage",
+   "shows": "Lower cage and chain",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Stone path against curved wall",
+   "shows": "Wall meeting paved walk",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Cage floor over counter and cups",
+   "shows": "Cage above altar cups",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Bedroll beside pale sack and red rug",
+   "shows": "Cage base above bed and rug",
    "wrong": [],
-   "small": [
-    "Cover looks uniformly taut"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Open cage door above fire and jars",
+   "shows": "Open cage door over flame",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Strands over stone ribs",
+   "shows": "Threads against ceiling ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Bright ceiling beneath web",
+   "shows": "Converging strands over stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Crossing threads above timber",
+   "shows": "Web crossing ceiling joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Ribs in red light",
+   "shows": "Red-lit ribs",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Bracket bolted to timber",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B2",
-   "shows": "Upper web hub over beam",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B3",
-   "shows": "Strands across beam face",
-   "wrong": [],
-   "small": [
-    "Pale underside has repetitive hatch pattern"
-   ]
-  },
-  {
-   "render": 5,
-   "square": "B4",
-   "shows": "Pulley mount in shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C1",
-   "shows": "Left chain beside timber drum",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C2",
-   "shows": "Crank handle beside white silk",
+   "shows": "Web trailing onto beam and wheel",
    "wrong": [
-    "Paired diagonal iron struts terminate in midair just above crank."
+    "The loose strands kink like bent wire over the timber."
    ],
    "small": []
   },
   {
    "render": 5,
-   "square": "C3",
-   "shows": "Lower web crossing stone courses",
+   "square": "B2",
+   "shows": "Radial web over braces",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
-   "square": "C4",
-   "shows": "Chain at right drum",
+   "square": "B3",
+   "shows": "Timber and web ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Truss against ribbed vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Chain under pulley",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Spool beside drooping web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Looped silk above frieze",
    "wrong": [
-    "Last link sinks straight into bare wood with its cut tip exposed and no winding visible."
+    "Identical sharp zigzags hang in rows under the web."
    ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Chain return and braces",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Bars in front of spider",
+   "shows": "Inside cage bars",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Two rings below arch",
+   "shows": "Ramp rings and arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Pale projecting end on stepped corbel",
+   "shows": "Corbel cap beneath ramp",
    "wrong": [],
-   "small": [
-    "Smooth grey cap stands apart from dark rough stone"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Underside of gallery in deep shadow",
+   "shows": "Shadowed underside",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Cage floor near gallery rings",
+   "shows": "Cage floor frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Soffit between stepped corbels",
+   "shows": "Corbels and ramp soffit",
    "wrong": [],
-   "small": []
+   "small": [
+    "The smooth pale caps stand out from the rough support blocks."
+   ]
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Corbel meeting wall in shadow",
+   "shows": "Steps on supports",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Lower face of bracket",
+   "shows": "Support meets wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Stacked bracket against lit wall",
+   "shows": "Projecting bracket",
    "wrong": [],
-   "small": [
-    "Texture smears down side faces"
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Bottom steps of next corbel",
+   "shows": "Foot of corbel",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Lit wall with vertical shadow",
+   "shows": "Lit wall joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Shaded stone courses below ledge",
+   "shows": "Curved masonry in shade",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Sloped moulding in front of masonry",
+   "shows": "Upper wall and fluted lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Lamp shelf above ringed ramp",
+   "shows": "Ring fittings on incline",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Rings over stepped supports",
+   "shows": "Paired rings above supports",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Bracket at wall under path",
+   "shows": "Stepped stone bracket",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Fire beside two brown vessels",
+   "shows": "Jars beside fire bowl",
    "wrong": [],
-   "small": [
-    "Flame washes out to solid white"
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Webbed counter and dishes between fires",
+   "shows": "Web-panel altar and offerings",
    "wrong": [],
    "small": [
-    "Back panel repeats the same large web three times"
+    "The repeated webs meet in straight vertical seams."
    ]
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Chest and cot beneath bare wall",
-   "wrong": [
-    "Bedcover and pillow look like rigid stacked pads with no folds or sag."
-   ],
+   "shows": "Chest and pallet",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Tied bag beside brazier",
+   "shows": "Brazier by sack",
    "wrong": [],
-   "small": [
-    "Bag has a stiff flared neck and no gathers below tie"
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Banded vessel and foot of brazier",
+   "shows": "Pot and brazier foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Floor in front of dais",
+   "shows": "Paving below altar step",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Diamond patterned rug under cot",
-   "wrong": [
-    "Rug looks like a flat rectangular board with perfectly straight cut edges and no hem."
-   ],
+   "shows": "Rug at bed foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Basket and sack by fire stand",
+   "shows": "Sack and basket on paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Webbed ramp edge against wall",
+   "shows": "Walk beside outer wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Straps over moulding above ring",
+   "shows": "Strap on coping over ring",
    "wrong": [],
-   "small": [
-    "Strap ends stand proud of walking surface"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Two rows of rings above corbel",
+   "shows": "Inclined stone fascia",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "Ring and dark stepped support",
+   "shows": "Rings over support",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B1",
-   "shows": "Near strip above rim",
-   "wrong": [],
-   "small": [
-    "Square end stands up like a loose tab"
-   ]
+   "shows": "Cut end of metal strip",
+   "wrong": [
+    "The strap ends in an open paper-thin notch where it crosses the moulding."
+   ],
+   "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Ramp face over counter and flame",
+   "shows": "Brazier beyond arching ramp",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Two cups and bowl between fires",
+   "shows": "Offering table and chest",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Pillow and covers along wall",
-   "wrong": [],
-   "small": [
-    "Pillow edges come to hard points"
-   ]
-  },
-  {
-   "render": 8,
-   "square": "C1",
-   "shows": "Large ring under close trim",
+   "shows": "Bed against wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
+   "square": "C1",
+   "shows": "Close ring and stone lip",
+   "wrong": [],
+   "small": [
+    "The metal hoop has visible facets along the inside."
+   ]
+  },
+  {
+   "render": 8,
    "square": "C2",
-   "shows": "Cinch cord inside small vessel",
+   "shows": "Three vessels beneath ramp",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Wide neck with rope inside",
+   "shows": "Jar and altar base",
    "wrong": [],
-   "small": [
-    "Rim is very thin and polygonal"
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Cot rail over rug",
-   "wrong": [
-    "Rug bridges uneven flagstones as a stiff straight sheet."
-   ],
+   "shows": "Rug beside pallet",
+   "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "The descent and mouth frame all walls, both beam ends and the return, with close views of the recess, cage, underside of the stair, working table and sleeping floor."
 }

@@ -47,9 +47,9 @@ GLOW = {LAMP: 2.6, HIDE: .9}
 
 BRZ = craft.Stock(METAL, metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)
 FE = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", whole=metal.EDGED)
-WOOD = craft.Stock(PLANK, wood.rows(), 2.)
-DARK = craft.Stock(PANEL, wood.rows(), 2.)
-ROPE = fibre.stock(FIBRE)
+WOOD = craft.Stock(PLANK, wood.rows(), wood.METRES, hewn=1.)
+DARK = craft.Stock(PANEL, wood.rows(), wood.METRES, hewn=.6)
+ROPE = fibre.stock(FIBRE, coat=False)  # Cordage and foliage, no thatched roofs.
 DYES = wares.dyes(vs_sheets.CLOTHS, CLOTH)
 CUT = vs_sheets.trim_rows()                                 # {band: (v0, v1)} from the sheet's top
 TALL = vs_sheets.TRIM
@@ -136,7 +136,7 @@ def faced(m, f, mat, g=None, holes=(), cuts=(), d=0., tint=None, flip=False, tur
                 m.poly(mat, rings[0], uv, col, rings[1:])
 
 
-def sweep(m, mat, path, wide, deep, out, col=1., band="rib", chamfer=.28, cap=True):
+def sweep(m, mat, path, wide, deep, out, col=1., band="rib", chamfer=.28, cap=True, fracture=0.):
     """A stone rib along a line. out[i]: the way its face looks at each point; wide across, deep from its back to its face. The carved hollows run along its face, plain stone down its sides."""
     P, O = np.asarray(path, float), unit(np.broadcast_to(np.asarray(out, float), np.shape(path)))
     n = len(P)
@@ -149,6 +149,10 @@ def sweep(m, mat, path, wide, deep, out, col=1., band="rib", chamfer=.28, cap=Tr
     c = chamfer
     sec = [(-.5, 0.), (-.5, 1-c), (-.5+c*.6, 1.), (.5-c*.6, 1.), (.5, 1-c), (.5, 0.)]
     G = np.array([[p+x*(a*w)+o*(b*q) for a, b in sec] for p, x, o, w, q in zip(P, X, O, W, D)])
+    if fracture:
+        # Split across the grain of the moulding. The six ends shear by
+        # different amounts, then converge on a chipped stone core.
+        G[-1] += T[-1]*np.array([.25,-.32,.18,.37,-.48,-.1])[:,None]*fracture
     C = np.asarray(col, float)
     C = np.broadcast_to(C[:, None], (n, 6)) if C.ndim == 1 and len(C) == n else np.broadcast_to(C, (n, 6)) if C.ndim == 0 else C
     k = [row(band, .02), row(band, .98)]
@@ -158,7 +162,12 @@ def sweep(m, mat, path, wide, deep, out, col=1., band="rib", chamfer=.28, cap=Tr
         m.grid(mat, G[:, [a, b]], uv, (C[:, [a, b]]*t)[..., None]*np.ones(3), False)
     if cap:
         for i, s in ((0, 1), (-1, -1)):
-            m.poly(mat, G[i][::-s], None, C[i][::-s]*.9)
+            if i == -1 and fracture:
+                centre=G[-1].mean(0)+T[-1]*fracture*.31
+                for j in range(6):
+                    m.poly(mat,[G[-1,j],G[-1,(j+1)%6],centre],None,.61+.09*(j%4))
+            else:
+                m.poly(mat, G[i][::-s], None, C[i][::-s]*.9)
     return G
 
 

@@ -211,6 +211,8 @@ def green():
         (5.85,-29.49,7.09,0,.96,2.1),(8.32,-29.51,5.38,0,.74,2.1),
         (3.52,-23.52,4.58,-P/2,.55,2.4),(-8.53,-21.56,5.76,P,.83,2.),
         (0,-5.65,9.48,P,3.,3.6),(-1.36,.46,5.04,P,1.01,1.73)]):
+        if i == 0:  # Keep the lamp recess open.
+            continue
         s.put(f"SilkMoss{i}",lambda i=i,w=w,d=d:G.fringe(w,d,i),x,y,a,h)
     rng=np.random.default_rng(314)
     s.plants=[]

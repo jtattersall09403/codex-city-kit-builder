@@ -255,7 +255,7 @@ def ribs(L=9., w=6., h=5.2, n=5, roof=None, seed=0, down=()):
             d = np.gradient(P, axis=0)
             O = unit(np.stack([s*d[:, 2], 0*d[:, 0], -s*d[:, 0]], 1))
             q = np.linspace(0, 1, len(P))
-            rib=sweep(m, TRIM, P-O*.2, .60*(1.2-.65*q), .62*(1.15-.6*q), O, .75+.3*q)
+            rib=sweep(m, TRIM, P-O*.2, .60*(1.2-.65*q), .62*(1.15-.6*q), O, .75+.3*q, fracture=.43 if k in down else 0.)
             # Both faces of the bare arches are exposed. Close the
             # underside along the two original spring lines.
             arc=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
@@ -322,7 +322,7 @@ def niche(w=3.25, h=4., ledge=.82, depth=1.12):
     faced(m,f,WALL,holes=[o],cuts=(.45,1.2),tint=damp(0,1.5))
     parts.opening(m,f,o,depth,WALL,back=False,col=.8,inner=.62)
     m.poly(WALL,f.at(o[:,0],o[:,1],-depth),None,.62)
-    T.surround(m,f,o,.27,.14,"scallop",notch=False)
+    T.surround(m,f,o,.27,.14,"plain",notch=True)
     for side in (-1,1):
         m.solid((side*(w/2-.2),.45,h/2),(.4,1.,h))
         X=side*w/2

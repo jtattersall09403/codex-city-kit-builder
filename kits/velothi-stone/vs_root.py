@@ -4,7 +4,7 @@ Coordinates in metres. The host supplies the collision at each hole.
 import numpy as np
 
 from vs_stock import DARK, Mesh, curve
-from lite import cliff
+from lite import cliff, grown
 from sheets.cliff import COVER, ROWS
 
 
@@ -52,6 +52,11 @@ def crown(r=7., h=6., crack=0., seed=1):
     # enter different joints along the split, clear of the neighbouring door.
     def root(nodes, sides=7, steps=3):
         A = np.array(nodes)*[r/7, r/7, h/6, min(r/7, h/6)]
+        # The finer toes taper continuously from their attachment.
+        if A[0, 3] >= A[:, 3].max():
+            grown.root(m, curve(A[:, :3], steps), A[0, 3], A[-1, 3], DARK,
+                       row="beam0", moss=.35, sides=sides, seed=rng.integers(10000))
+            return
         _limb(m, rng, A, sides, steps, exposed=True)
 
     root([(.72,.86,5.12,.07), (1.,.58,5.55,.25), (1.58,.28,6.09,.24),

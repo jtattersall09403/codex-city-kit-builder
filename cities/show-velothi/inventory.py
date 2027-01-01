@@ -17,6 +17,7 @@ def check():
     expected.update("LOD/meshes/" + row["lod"].replace("\\", "/") for row in far)
     # Strip assignments describe UV ranges within existing sheets.
     sheets.pop("strips", None)
+    sheets.pop("plain", None)  # Declared exceptions are notes, never textures.
     for name in sheets:
         maps = [".dds", "_n.dds"]
         if name in ("VsLamp", "VsHide"):

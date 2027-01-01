@@ -4,7 +4,7 @@ import numpy as np
 
 import vs_made as made
 import vs_tower as tower
-from vs_stock import (Mesh, WALL, FLOOR, TRIM, METAL, LAMP, BRZ, FE, WOOD, Z,
+from vs_stock import (Mesh, WALL, FLOOR, TRIM, METAL, LAMP, BRZ, FE, WOOD, DARK, Z,
                       Face, damp, egg, craft, faced, parts, rand, row, strip, tube, unit)
 
 STEP = math.tau/16
@@ -21,10 +21,14 @@ def sill(i, depth):
 
 def _ring(m, c, normal, r=.133):
     t = np.cross(normal, Z)
-    craft.turned(m, c+Z*r-normal*.065, normal,
-                 [(0, .115), (.045, .118), (.075, .065), (.12, .048)], BRZ, "plate", 8)
-    tube(m, METAL, [c+.035*normal+r*(t*math.cos(a)+Z*math.sin(a))
-                    for a in np.linspace(0, math.tau, 13)], .029, 5)
+    boss = c+Z*r
+    craft.turned(m, boss-normal*.078, normal,
+                 [(0, .126), (.076, .131), (.095, .105), (.107, .066), (.136, .053)], BRZ, "plate", 12)
+    for side in (-1, 1):
+        craft.turned(m, boss+side*.094*t, normal,
+                     [(0, .021), (.028, .023), (.042, .014)], FE, "bar", 6)
+    tube(m, METAL, [c+.061*normal+r*(t*math.cos(a)+Z*math.sin(a))
+                    for a in np.linspace(0, math.tau, 21)], .033, 7)
 
 
 class _Course(Face):
@@ -84,6 +88,7 @@ def _landing(m, a, b):
 def _ramp(m, r, depth, width, R):
     """The paving, soffit and parapet share radial joints and collision stations."""
     inner = r-width
+    chips = np.random.default_rng(6317)
     # Subdivide each facet in four, extending the outside into the wall.
     steps = np.linspace(-.5, 13.5, 57)
     height = depth*np.minimum(1., (13.5-steps)/13)
@@ -107,10 +112,20 @@ def _ramp(m, r, depth, width, R):
                 (-.055, .48, .008, .31, WALL), (.455, .63, -.058, .371, TRIM))):
             u = axis[j:j+2]
             foot = inner_edge[j:j+2]
-            arris = .026
+            arris = R.uniform(.015,.047) if k else .026
             sec = [(front, lo), (back, lo), (back, hi-arris), (back-arris, hi),
                    (front+arris, hi), (front, hi-arris)]
             G = np.stack([foot+u*x+Z*z for x, z in sec], 1)
+            if k:
+                # Let the mortar bed show in the recess between worn caps.
+                bed=G.mean(axis=1)
+                for a,b in ((0,1),(1,2),(2,3),(3,4),(4,5),(5,0)):
+                    stripbed=G[:,[a,b]]*.86+bed[:,None]*.14
+                    m.quad(WALL,stripbed[0,0],stripbed[1,0],stripbed[1,1],stripbed[0,1],None,.45)
+                G[:, 2:6] += (G[::-1, 2:6]-G[:, 2:6])*chips.uniform(.008,.022,(2,4,1))
+                G[:, 3:5] -= Z*chips.uniform(.002,.017,(2,2,1))
+                m.poly(material,G[0],None,.56)
+                m.poly(material,G[1,::-1],None,.56)
             for q in range(6):
                 nxt = (q+1)%6
                 v = math.dist(sec[q], sec[nxt])
@@ -119,7 +134,7 @@ def _ramp(m, r, depth, width, R):
                     # narrow arrises pick out the edge over the drop.
                     u0, u1 = j/5, (j+1)/5
                     if q == 3:
-                        v0, v1 = strip("web")
+                        v0, v1 = strip(("names","plain","web","plain")[j//5%4])
                     elif q in (1, 5):
                         v0, v1 = strip("rib")
                     else:
@@ -131,9 +146,9 @@ def _ramp(m, r, depth, width, R):
                         v1 += v/4
                 m.quad(material, G[0, q], G[1, q], G[1, nxt], G[0, nxt],
                        [(u0,v0),(u1,v0),(u1,v1),(u0,v1)], R.uniform(.79, 1.01))
-            if j == 0:
+            if j == 0 and not k:
                 m.poly(material, G[0], None, .72)
-            if j == len(floor)-2:
+            if j == len(floor)-2 and not k:
                 m.poly(material, G[1, ::-1], None, .72)
         if j % 5 == 2:
             # Fold a bronze cramp over the cap at each pair of tether rings.
@@ -155,6 +170,15 @@ def well(r=6.15, depth=6.6, width=2.25, seed=0):
     R = rand(("well", seed))
     corners = np.array([ray(i+.5)*r/math.cos(STEP/2) for i in range(16)])
     m = paving(corners[:, :2], seed=seed, kerb=False, gone=0, cell=1.6)
+    # A low, salt-eaten foot course. Shorter remnants survive at the
+    # bottom of the flight, leaving the entry and the last step clear.
+    import vs_wall
+    for i in range(2,13):
+        for side in (-1,1):
+            station=ray(i+side*.25)
+            h=R.uniform(.13,.32)
+            vs_wall._spalled(m,station*6.14+Z*(h*.5-.02), (1.19,.27,h),
+                             (i+side*.25)*STEP,0.,R.uniform(.49,.8),seed+i*3+side)
     crown = depth+3.85
     for i, a in enumerate(corners):
         b = corners[i-1]
@@ -200,10 +224,23 @@ def hoist(r, y, stations):
     m = Mesh()
     span = math.sqrt(r*r-y*y)+.29
     for dz, w, h in ((.61,.42,.34), (.84,.53,.18)):
-        craft.member(m, (-span,y,dz), (span,y,dz), w, h, WOOD, "beam0", arris=.032)
+        # A single dressed heart timber. Wrap the two bearing seats rather
+        # than leaving the fork tips bearing directly on the grain.
+        craft.member(m, (-span,y,dz), (span,y,dz), w, h, DARK,
+                     "beam0" if dz<.7 else "beam1", arris=.032, col=1.36)
     for x in stations:
         centre = np.array([x+.37,y,0.])
         axis = np.array([0.,1.,0.])
+        for dx in (-.52,.52,1.28):
+            seat=centre+[dx,0.,.643]
+            for sign in (-1,1):
+                d=axis*sign
+                edge=seat+.213*d
+                craft.member(m,edge-.21*Z,edge+.12*Z,.141,.043,BRZ,"strap",up=d,arris=.008)
+                for dz in (-.11,.055):
+                    craft.turned(m,edge+dz*Z,d,[(0,.027),(.031,.032),(.053,.02)],FE,"bar",8)
+            craft.member(m,seat-.21*Z-.232*axis,seat-.21*Z+.232*axis,.138,.041,
+                         BRZ,"plate",arris=.008)
         for side in (-1,1):
             p = centre+side*.23*axis
             craft.member(m, p-.085*Z, p+.87*Z, .19, .083, BRZ, "plate", up=axis, arris=.013)
@@ -261,6 +298,13 @@ def brackets(index):
                      .45,.27,made.STONE,"a",arris=.043,col=.86)
         craft.member(m,c*5.34+(h-1.)*Z,c*4.51+(h-.616)*Z,
                      .29,.187,made.STONE,"rib",arris=.034,col=.76)
+        # Carry a pair of dark drip moulds round the bearing end.
+        edge=np.cross(c,Z)
+        for side in (-1,1):
+            tip=c*4.23+(h-.64)*Z+edge*.195*side
+            craft.member(m,tip,tip+c*.65-.09*Z,.091,.145,made.STONE,"rib",arris=.024)
+            vs_wall._spalled(m,c*6.06+(h-1.32)*Z+side*.49*edge,
+                             (.49,.44,.53),j*STEP,.09*side,.57,185+j*5+side)
         for k in range(4):
             vs_wall._spalled(m,c*(5.74-.16*k)+(h-1.35+.195*k)*Z,
                              (.51+.082*k,.94+.31*k,.265),j*STEP,0.,.75+.09*k,88+j*7+k)
@@ -294,16 +338,21 @@ def gossamer(corners,sag,seed):
             rim.append((1-t)*p+t*q-.19*math.sin(t*math.pi)*Z)
     rim=np.array(rim)
     mid=rim.mean(axis=0)-Z*sag
-    q=np.linspace(.012,1.,12)[:,None,None]
-    grid=mid+(rim-mid)*q-Z*np.sin(math.pi*q)*rng.uniform(.07,.41,(1,len(rim),1))
+    q=np.linspace(.012,1.,16)[:,None,None]
+    grid=mid+(rim-mid)*q-Z*np.sin(math.pi*q)*rng.uniform(.16,.54,(1,len(rim),1))
     for line in grid.transpose(1,0,2):
         tube(m,made.ASH,line,rng.uniform(.0028,.0072),3,(1.65,1.61,1.49))
     for j,line in enumerate(grid):
         for p,v in zip(line,np.roll(line,-1,axis=0)):
             if j!=len(grid)-1 and rng.random()<.46:
                 continue
-            tube(m,made.ASH,[p,(p+v)*.5-Z*rng.uniform(.012,.076),v],
-                 .008 if j==len(grid)-1 else .0035,3,(1.49,1.46,1.38))
+            t=np.linspace(0,1,5)[:,None]
+            arc=p+(v-p)*t
+            belly=Z*np.sin(math.pi*t)*np.linalg.norm(p-v)
+            tube(m,made.ASH,arc-belly*rng.uniform(.08,.29),
+                 .006 if j==len(grid)-1 else .0035,3,(1.49,1.46,1.38))
+            if j>6 and rng.random()<.52:
+                tube(m,made.ASH,arc-belly*rng.uniform(.31,.49),.0028,3,(1.47,1.42,1.31))
     return m
 
 
@@ -352,8 +401,13 @@ def collars(drop,h,opened):
             craft.turned(m,p-.088*Z,Z,[(0,.041),(.024,.05),(.036,.041),
                          (.14,.041),(.152,.05),(.176,.041)],BRZ,"plate",7)
             craft.turned(m,p+.034*d,d,[(0,.025),(.031,.029),(.044,.016)],BRZ,"plate",7)
-        tube(m,METAL,[.12*d-drop*Z,.29*d-(drop+.077)*Z,
-                      .44*d-(drop+.21)*Z,.545*d-(drop+.44)*Z],.024,6)
+        t=np.linspace(0,math.pi/2,10)[:,None]
+        tube(m,METAL,.545*np.sin(t)*d-(drop+.45*(1-np.cos(t)))*Z,.03,7)
+    for dz in (h-.121,h+.012):
+        tube(m,METAL,[.548*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,41)],.028,6)
+    for i in range(20):
+        d=ray(i*.8)
+        craft.turned(m,.522*d-(drop+h-.06)*Z,d,[(0,.023),(.043,.031),(.065,.014)],BRZ,"plate",7)
     return m
 
 
@@ -364,13 +418,17 @@ def windlass():
     y=np.array([0.,1.,0.])
     t=np.linspace(math.pi,0.,12)
     path=[.37*(math.cos(a)*x+math.sin(a)*Z) for a in t]
-    path.extend([.37*x-.38*Z,.37*x-.84*Z])
+    # Pay the chain around the barrel to a steel dog on the far cheek.
+    centre=.609*x-.84*Z
+    path.append(.37*x-.38*Z)
+    for a in np.linspace(0,math.tau*1.25,36):
+        path.append(centre-.239*(math.cos(a)*x+math.sin(a)*Z)+.02*a*y)
     craft.chain(m,path,FE,"bar",link=.195,bar=.029)
-    centre=.548*x-.84*Z
+    craft.turned(m,path[-1]-.057*y,y,[(0,.042),(.027,.055),(.114,.043)],FE,"bar",9)
     for side in (-1,1):
         p=centre+side*.27*y
-        craft.member(m,p-.09*Z,p+1.65*Z,.09,.099,BRZ,"strap",arris=.008)
-        craft.member(m,p+.31*Z,p+.76*Z+.46*x,.08,.09,BRZ,"strap",arris=.008)
+        craft.member(m,p-.09*Z,p+1.65*Z-side*.083*y,.09,.099,BRZ,"strap",arris=.008)
+        craft.member(m,p+.31*Z,p+1.48*Z+.68*x-side*.12*y,.08,.09,BRZ,"strap",arris=.008)
     craft.turned(m,centre-.24*y,y,[(0,.236),(.043,.243),(.071,.185),(.401,.185),
                  (.443,.243),(.48,.236)],BRZ,"plate",16)
     craft.turned(m,centre-.43*y,y,[(0,.061),(.083,.069),(.77,.069),(.82,.096)],FE,"bar",10)

@@ -2,8 +2,8 @@
  "things": [
   {"id": "lick-goods", "role": "goods", "put": {"on": "lick"}, "goods": "stores", "owner": "the Vandrels", "amount": "full", "items": ["Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19"], "why": "salt for the calves"},
   {"id": "lick-west-goods", "role": "goods", "put": {"on": "lick-west"}, "goods": "stores", "owner": "the Vandrels", "amount": "full", "items": ["Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19", "Skyrim.esm:074A19"], "why": "salt for the calves"},
-  {"id": "bed", "piece": "dunmer bed", "role": "bed", "put": {"fills": "bed.spot", "head": "right"}, "user": "Saveri", "must": true, "why": "Saveri keeps watch by night", "pose": [-0.33, 0.84, 2.399, 4.7124], "form": "Dragonborn.esm:021749"},
-  {"id": "chest", "piece": "dunmer box", "role": "store", "put": {"fills": "chest.spot"}, "user": "the Vandrels", "why": "the clothes he keeps up out of reach", "pose": [1.42, 2.16, 2.4, 4.7124], "form": "Journey to Baan Malur.esp:318165"},
+  {"id": "bed", "piece": "dunmer bed", "role": "bed", "put": {"fills": "bed.spot", "head": "right"}, "user": "Saveri", "must": true, "why": "Saveri keeps watch by night", "pose": [-0.33, 0.84, 2.4, 4.7124], "form": "Dragonborn.esm:021749"},
+  {"id": "chest", "piece": "dunmer box", "role": "store", "put": {"fills": "chest.spot"}, "user": "the Vandrels", "why": "the clothes he keeps up out of reach", "pose": [1.42, 2.16, 2.395, 4.7124], "form": "Journey to Baan Malur.esp:318165"},
   {"id": "basket", "piece": "small wide basket", "role": "store", "put": {"fills": "basket.spot"}, "user": "the Vandrels", "why": "spare twine", "pose": [1.52, 0.54, 2.4, 3.1416], "form": "ArgoniaOwn.esp:0F70F7"},
   {"id": "spare", "piece": "tied sack", "role": "store", "put": {"fills": "spare.spot"}, "user": "the Vandrels", "why": "a refill for the morning under the stair", "pose": [-2.56, -0.72, 0.0, 3.5216], "form": "ware:TiedSack"},
   {"id": "carry", "piece": "ashlander basket", "role": "store", "put": {"fills": "carry.spot"}, "user": "the Vandrels", "why": "carry the grain out to the calves", "pose": [-2.05, -1.38, 0.0, 3.4216], "form": "CampNewZainab.esp:0002D0"},

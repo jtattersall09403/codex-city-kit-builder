@@ -72,7 +72,7 @@ def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True
         g = Face((L, thick, 0), (0, thick, 0), (L, thick-b, h), (0, thick-b, h))
         T.surround(m, g, egg(L-gate[0], 0, gate[1], gate[2]), .34, .16, "rib")
     if state == "whole" and cap and not coping and all(z == h for _,z in top):
-        T.shells(m, (0, b+.02), (L, b+.02), h, high=.8, each=1.05, thick=.30, seed=seed)
+        T.shells(m, (0, b+.17), (L, b+.17), h-.045, high=.845, each=1.05, thick=.30, seed=seed)
         P = [(0, b, h), (L, b, h), (L, thick, h), (0, thick, h)]
         m.quad(FLOOR, *P, None, .9)
     return m

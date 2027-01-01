@@ -128,7 +128,7 @@ def stitches(r,h,wall,seed=0):
         if j in (1,3,6):
             for shift in (-.093,.093):
                 craft.turned(m,p+shift*along,along,[(-.021,rad),(.0,rad+.026),(.019,rad)],
-                             BRZ,"strap",12,1.3,cap=False)
+                             BRZ,"strap",9,1.3,cap=False)
     return m
 
 

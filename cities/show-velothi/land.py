@@ -53,7 +53,10 @@ def farm(x, y):
 
 def silk(x, y):
     r = np.hypot(x, y)
-    return 1.3+.12*noise(x, y, 7)+1.2*ease((r-26)/14)*(.5+.5*noise(x, y, 8))
+    bank = 1.3+.12*noise(x, y, 7)+1.2*ease((r-26)/14)*(.5+.5*noise(x, y, 8))
+    # The old cut follows both kerbs to the last flag before the sand.
+    cut = (1-ease((np.abs(x)-2.15)/2))*ease((-y-25)/3)*(1-ease((-y-35.5)/3))
+    return bank*(1-cut)+1.33*cut
 
 
 def ground(x, y):

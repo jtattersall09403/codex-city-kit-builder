@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 11:53 UTC
+## Current sitting, 01 January 2027 at 12:31 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1031 files of the earlier 28315d02 snapshot at export 64cf85df. Main is merged through f16de46e. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1045 files of the earlier d1d0a438 snapshot at export 47e4c1ed. Main is merged through a5eff8d8. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -26,7 +26,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Blind inspection findings by space
 
-AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 6 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 21 (new pictures). Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 6 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 11 (new pictures). Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
 
 ### Continue here
 
@@ -59,7 +59,7 @@ The first complete assembly is High doors. The three comparisons in cities/show-
 From the repository root, activate the environment printed by tools/codex_setup.sh. The following rebuild the first scene on its own in a fresh copy.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide
+python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street
 python cities/show-velothi/thresholds.py street
@@ -83,7 +83,7 @@ The fifth assembly is Virtluush. Start on the reed path. Take the south gate, th
 Run these from the root after setup. For a single assembly pass its module name to rooms.py and thresholds.py. Keep the cumulative list for build.py to preserve the other models.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide
+python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine VsHide VsPlank VsPanel
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street sea ash farm silk
 python cities/show-velothi/thresholds.py street sea ash farm silk
@@ -112,13 +112,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 11:53 UTC
+## Checkpoint on 01 January 2027 at 12:31 UTC
 
-I recovered the earlier comparison views by hash and had fresh readers inspect all 17 spaces under the 1 January orders. In the courts I put stone behind the carved ribs, closed the cut canopy edges and lashed the cloth to its supports. In the pit I added a stone wheel and return chain, hinged wickets and sliding bolts so the cages can be used. The new views still show braces ending short of the beam, uncovered drum ends and repeated green shelves. These come next. The lead confirmed that a plain preview body is judged on placement, size and reach. Future readers receive each room’s list of measured pieces to distinguish appearance from a faulty pose.
+I adopted the shared hewn beams and the tapering roots on the smaller mangrove branches. The trough bedding is individual broken rushes around salt, so I kept the fodder and recorded that distinction in materials. The new timber exceeded the causeway budget by 1,337 triangles. I retained the stitches and cut the little bronze binding hoops from twelve sides to nine. The export inventory now distinguishes surface notes from sheets. In the courts I cut the bank clear of the paving, gave the mouldings a fractured end and took away the repeated moss ledges. In the pit I wound chain onto the drum, tied the stays into the timber and gave the two cages curved shoulders. The new per-view readings still find isolated leaves, a stretched pattern on the coping and angular silk. Next test the continuous root, worn plain stone and thinner web against these same angles.
 
-15 of 17 last study readings reached 95 on both measures. All 125 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. Repeat any comparison after correcting its findings.
+15 of 17 last study readings reached 95 on both measures. All 126 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. 2 of 16 views scored under the revised rule reached 95. Views without levels still require scoring. Repeat any comparison after correcting its findings.
 
-There are 870 models, 137 far models and 38 textures. The heaviest block contains 403,501 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,501 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 869 models, 137 far models and 38 textures. The heaviest block contains 402,266 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 402,266 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

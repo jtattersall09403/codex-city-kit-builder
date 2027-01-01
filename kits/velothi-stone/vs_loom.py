@@ -3,8 +3,7 @@ import math
 import numpy as np
 
 from vs_stock import ASH, TRIM, SILK, Z, ROPE, Mesh, craft, curve, sweep, tube, unit
-from vs_scarp import _moss
-from vs_overgrowth import _leaf, _cushion
+from vs_overgrowth import _leaf
 
 
 def veil(outline,sag,seed,heavy=False,burnt=False):
@@ -64,13 +63,16 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
     for i,j in np.argwhere(keep[:-1]!=keep[1:]):
         spin(p[i+1,j:j+2],.006)
     for k,line in enumerate((p[0],p[-1],p[:,0],p[:,-1])):
-        spin(line,.014 if k==0 else .009)
-    for j in range(2,n,3):
+        spin(line,.009 if k==0 else .0035)
+    for j in rng.choice(np.arange(2,n-1),6,replace=False):
         mask=keep[:,j-1]|keep[:,j]
         starts=np.flatnonzero(mask & ~np.r_[False,mask[:-1]])
         ends=np.flatnonzero(mask & ~np.r_[mask[1:],False])
         for low,high in zip(starts,ends):
-            spin(p[low:high+2,j],.005)
+            trace=p[low:high+2,j].copy()
+            t=np.linspace(0,1,len(trace))[:,None]
+            trace+=np.sin(math.pi*t)*(rng.uniform(-.049,.049)*unit(b-a)-.019*Z)
+            spin(trace,.003)
     for i in (0,-1):
         for j in (0,-1):
             root=p[i,j]
@@ -78,10 +80,10 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
             craft.bind(m,root,direction,.048,4,ROPE,rope=.012,sides=6)
     # Small skeins below the main hem pull between neighbouring knots.
     # Vary their lengths with the spacing and the load on each knot.
-    for j in rng.choice(np.arange(3,n-4),4,replace=False):
-        t=np.linspace(0,1,7)[:,None]
+    for j in rng.choice(np.arange(3,n-4),2,replace=False):
+        t=np.linspace(0,1,13)[:,None]
         width=rng.integers(1,5)
-        spin(p[-1,j]+t*(p[-1,j+width]-p[-1,j])-rng.uniform(.03,.126)*np.sin(math.pi*t)*Z,.004)
+        spin(p[-1,j]+t*(p[-1,j+width]-p[-1,j])-rng.uniform(.023,.071)*np.sin(math.pi*t)*Z,.0025)
     for index in (0,-1):
         # Twist three carrying threads into each end of the header.
         for offset in (2,4,6):
@@ -111,28 +113,28 @@ def rib_shell(index,side):
     # Carry one uninterrupted backing under the carved stones. Join
     # the springer and crown on the exact stations of the parent rib.
     front=path+(depth[:,None]-.29)*out
-    sweep(m,TRIM,front-.07*out,width+.047,.199,out,.69,band="plain")
+    loss=.47 if broken else 0.
+    wear=.012*np.sin(27*t+side*index)+rng.uniform(-.018,.013,len(path))
+    sweep(m,TRIM,front-.07*out,width+.047,.199,out,.69,band="plain",fracture=loss)
     for sign in (-1,1):
         side_axis=np.array([0.,sign,0.])
         face=path+side_axis*width[:,None]*.4+(depth[:,None]*.45-.2)*out
-        sweep(m,TRIM,face,.36,.135,side_axis,.79)
-    for j in range(0,len(path)-1,3):
-        sl=slice(j,j+4)
-        axis=front[sl].copy()
-        axis[0]+=.005*unit(tangent[j])
-        axis[-1]-=.005*unit(tangent[j+3])
-        sweep(m,TRIM,axis,width[sl]+rng.uniform(.034,.089,4),rng.uniform(.163,.22,4),out[sl],
-              rng.uniform(.69,1.09),band="scallop")
-        base=axis[0]+[0.,-width[j]*.5-.049,0.]
-        if j and rng.random()<.72:
-            _cushion(m,rng,base,rng.uniform(.17,.28))
-            _moss(m,rng,base,np.array([0.,-1.,0.]),.43,rng.uniform(.12,.47))
-            t=np.linspace(0.,1.,10)
-            trail=base+np.stack([.046*np.sin(5*t),-.14*np.sin(t*1.98),-.49*t],1)
-            tube(m,ASH,trail,.014-.009*t,5,(.32,.41,.08))
-            for k in (2,4,6,8):
-                _leaf(m,rng,trail[k],(-1)**(k//2)*rng.uniform(.72,1.32),
-                      rng.uniform(.081,.172),rng.uniform(-.57,.38),False)
+        sweep(m,TRIM,face,.36+wear,.135,side_axis,.79,fracture=loss*(1+.3*sign))
+    # Carve the unbroken outer arris in one run. Let a few creepers
+    # trail round the drip rather than rooting through the relief.
+    sweep(m,TRIM,front,width+.065+wear,.193+wear,out,.91+3*wear,band="scallop",fracture=loss*.65)
+    for j in range(4,len(path)-1,3):
+        if rng.random()>.51:
+            continue
+        base=front[j]+.091*out[j]-[0.,width[j]*.5,0.]
+        t=np.linspace(0.,1.,12)
+        fall=rng.uniform(.28,.86)
+        curl=rng.uniform(-.135,.135)
+        trail=base+np.stack([curl*np.sin(5*t),-.264*(1.-np.exp(-12*t)),-fall*t],1)
+        tube(m,ASH,trail,.021-.014*t,5,(.32,.41,.08))
+        for k in range(3,11,2):
+            _leaf(m,rng,trail[k],(-1)**(k//2)*rng.uniform(.72,1.32),
+                  rng.uniform(.081,.158),rng.uniform(-.57,.38),False)
     return m
 
 
