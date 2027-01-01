@@ -13,30 +13,12 @@
    },
    "why": "for the boats",
    "pose": [
-    0.271,
-    1.626,
+    0.274,
+    2.464,
     0.0,
     1.5708
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "casks",
-   "piece": "stack of small casks",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.72
-   },
-   "why": "lamp oil, the week's share",
-   "pose": [
-    5.004,
-    6.982,
-    0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70B5"
   },
   {
    "id": "chest-a",
@@ -88,7 +70,7 @@
    },
    "why": "torches",
    "pose": [
-    6.204,
+    6.287,
     0.262,
     0.0,
     3.1416
@@ -110,24 +92,6 @@
     6.749,
     -3.95,
     1.5708
-   ],
-   "form": "ware:ReedPallet"
-  },
-  {
-   "id": "bed-3",
-   "piece": "sleeping pallet",
-   "role": "bed",
-   "put": {
-    "against": "e",
-    "in": "zone:B",
-    "along": 0.1
-   },
-   "why": "one of the crew",
-   "pose": [
-    6.731,
-    5.004,
-    -3.95,
-    0.0
    ],
    "form": "ware:ReedPallet"
   },
@@ -160,13 +124,13 @@
    "put": {
     "against": "s",
     "in": "zone:B",
-    "along": 0.2
+    "along": 0.52
    },
    "why": "they eat and count here",
    "must": true,
    "pose": [
-    5.409,
-    0.575,
+    3.536,
+    0.607,
     -3.95,
     3.1416
    ],
@@ -182,8 +146,8 @@
    },
    "why": "one of the crew",
    "pose": [
-    6.429,
-    0.575,
+    4.556,
+    0.607,
     -3.95,
     1.5708
    ],
@@ -202,9 +166,9 @@
    },
    "why": "the crew's lamp",
    "pose": [
-    5.079,
-    0.575,
-    -1.813,
+    3.536,
+    0.607,
+    -1.605,
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
@@ -221,8 +185,8 @@
    },
    "why": "which boats have paid",
    "pose": [
-    2.126,
-    0.056,
+    2.048,
+    0.215,
     -2.589,
     3.1416
    ],
@@ -239,30 +203,12 @@
    },
    "why": "silk and paper, off a wreck",
    "pose": [
-    5.239,
-    0.321,
+    6.22,
+    0.319,
     -7.9,
     3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70C0"
-  },
-  {
-   "id": "sacks",
-   "piece": "sack",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:C",
-    "along": 0.25
-   },
-   "why": "saltrice",
-   "pose": [
-    6.79,
-    5.342,
-    -7.9,
-    4.7124
-   ],
-   "form": "Skyrim.esm:10E886"
   },
   {
    "id": "lamp-c",
@@ -349,7 +295,7 @@
    "why": "nets, for the look of it",
    "pose": [
     1.172,
-    0.13,
+    0.309,
     -2.515,
     3.1416
    ],
@@ -365,8 +311,8 @@
    },
    "why": "one of the crew",
    "pose": [
-    5.409,
-    1.257,
+    3.536,
+    1.289,
     -3.95,
     3.1416
    ],
@@ -389,24 +335,6 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "barrels-a",
-   "piece": "narrow barrel stand",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.4
-   },
-   "why": "brandy that is waiting for a boat",
-   "pose": [
-    2.996,
-    6.831,
-    0.0,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70A6"
   },
   {
    "id": "net-a",
@@ -438,10 +366,10 @@
    },
    "why": "sand, for fires",
    "pose": [
-    3.996,
-    6.981,
+    3.649,
+    6.968,
     0.0,
-    0.0
+    0.0336
    ],
    "form": "ware:TiedSack"
   },
@@ -495,47 +423,11 @@
    "why": "the shoals round the light, with the wrecks marked",
    "pose": [
     4.296,
-    7.278,
+    7.18,
     -2.589,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70F5"
-  },
-  {
-   "id": "sack-b",
-   "piece": "tied sack",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:B",
-    "along": 0.02
-   },
-   "why": "wool, for the next boat",
-   "pose": [
-    6.908,
-    0.338,
-    -3.95,
-    3.1416
-   ],
-   "form": "ware:TiedSack"
-  },
-  {
-   "id": "sack-w",
-   "piece": "sack",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:B",
-    "along": 0.55
-   },
-   "why": "saltrice",
-   "pose": [
-    6.785,
-    3.549,
-    -3.95,
-    4.7124
-   ],
-   "form": "Skyrim.esm:10E886"
   },
   {
    "id": "table-all",
@@ -829,7 +721,8 @@
  ],
  "table": "7f5db1dcb1d9",
  "fixed": {
-  "ARGXanHungTools9B8C": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+  "ARGXanHungTools9B8C": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools0DC8": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
  },
  "narrow": []
 }

@@ -35,24 +35,6 @@
    "form": "ware:RushRug"
   },
   {
-   "id": "jar",
-   "piece": "tall jar",
-   "role": "store",
-   "put": {
-    "at": "mat",
-    "side": "right",
-    "gap": 0.25
-   },
-   "why": "water, a dipper on its rim",
-   "pose": [
-    -15.827,
-    -0.2,
-    4.928,
-    0.0
-   ],
-   "form": "ware:OilJar"
-  },
-  {
    "id": "basket",
    "piece": "wide basket",
    "role": "store",
@@ -105,24 +87,6 @@
     0.0
    ],
    "form": "ware:DeepBasket"
-  },
-  {
-   "id": "jar-2",
-   "piece": "murk jar",
-   "role": "store",
-   "put": {
-    "at": "mat-2",
-    "side": "left",
-    "gap": 0.25
-   },
-   "why": "oil",
-   "pose": [
-    -12.586,
-    -0.2,
-    4.928,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0A3261"
   },
   {
    "id": "wood",

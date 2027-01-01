@@ -9,7 +9,7 @@ import numpy as np
 
 import xanlook as look
 from fittings import T, _band
-from lite import craft
+from lite import craft, hollow
 from lite.mesh import Mesh
 from stones import SLAB, block, hull, rot, weather
 
@@ -105,7 +105,7 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     m = Mesh(); R = random.Random(f'tripod{h}{load}{seed}'); top = np.array([0, 0, h])
     for i in range(3): a = i*math.tau/3+.5; p = np.array([math.cos(a)*spread, math.sin(a)*spread, 0]); u = (top-p)/np.linalg.norm(top-p); works.pole(m, p, top+u*.35, .065, look.WOOD, seed=i); m.hull(np.array([p+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]+[top+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]))
     craft.turns(m, top-(0, 0, .02), (0, 0, 1), .26, .26, 5, .022, look.REED, 'rope', up=(1, 0, 0)); end = top-(0, 0, drop)
-    [block(m, top-(g*.06, 0, .62), (.036, .16, .42), None, .015, '', 'XanWood', .85, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.18, .16, h*.62), (spread*.36, .33, h*.30), (spread*.50, .46, .10), (spread*.56, .58, .022), (spread*.44, .76, .020), (spread*.24, .74, .020), (spread*.18, .56, .022), (spread*.34, .46, .034)], .08), .016, look.REED)
+    [block(m, top-(g*.06, 0, .62), (.036, .16, .42), None, .015, '', 'XanWood', .85, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, list(hollow.curve([top-(0, -.08, .40), (spread*.18, .16, h*.62), (spread*.36, .33, h*.30), (spread*.50, .46, .10), (spread*.56, .58, .022), (spread*.44, .76, .020), (spread*.24, .74, .020), (spread*.18, .56, .022), (spread*.34, .46, .034)], .07)[0]), .016, look.REED)
     if load == 'face':
         A = rot(.3, .04); q = block(m, end-(0, 0, .95), (.95, .34, .72), A, .04, '', R=R, rough=.12); hull(m, q); v0, v1, tall = look.BAND['glyph']; f = lambda x, z_, y=-.178: end+(0, 0, -.95)+A @ np.array((x, y, z_)); m.quad('XanTrim', f(-.42, .40), f(.42, .40), f(.42, .62), f(-.42, .62), [(.2, v0), (.2+.84*tall/.22/4, v0), (.2+.84*tall/.22/4, v1), (.2, v1)], .95)
         for s in (-1, 1):

@@ -127,8 +127,8 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.93,
-    0.157,
+    0.57,
+    0.166,
     0.0,
     3.1416
    ],
@@ -353,7 +353,7 @@
    },
    "why": "nails and hinges",
    "pose": [
-    3.633,
+    3.723,
     0.229,
     0.0,
     3.1107
@@ -421,24 +421,6 @@
     "Skyrim.esm:0F2014",
     "Skyrim.esm:074A19"
    ]
-  },
-  {
-   "id": "lid",
-   "piece": "lidded basket",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.96
-   },
-   "why": "cloth scraps",
-   "pose": [
-    0.389,
-    0.267,
-    0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EADC"
   },
   {
    "id": "stool-m",

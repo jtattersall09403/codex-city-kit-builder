@@ -159,7 +159,7 @@
    },
    "why": "one more of the procession",
    "pose": [
-    -5.432,
+    -5.622,
     13.442,
     1.4,
     1.5708
@@ -353,28 +353,12 @@
    },
    "why": "stands where the procession set it down",
    "pose": [
-    -5.432,
+    -5.622,
     6.639,
-    1.397,
+    1.396,
     1.5708
    ],
    "form": "ArgonianLakeHouse.esl:000004"
-  },
-  {
-   "id": "ledge-urn-2",
-   "piece": "woven urn",
-   "role": "store",
-   "put": {
-    "fills": "bay-2"
-   },
-   "why": "the same, its lid gone",
-   "pose": [
-    -5.432,
-    10.04,
-    1.398,
-    1.5708
-   ],
-   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
   },
   {
    "id": "ledge-urn-3",
@@ -385,9 +369,9 @@
    },
    "why": "the same, still full of black seed",
    "pose": [
-    5.432,
+    5.622,
     6.639,
-    1.396,
+    1.395,
     4.7124
    ],
    "form": "ArgonianLakeHouse.esl:000004"
@@ -401,7 +385,7 @@
    },
    "why": "lamp oil for the bowls outside",
    "pose": [
-    5.432,
+    5.622,
     10.04,
     1.4,
     4.7124
@@ -417,7 +401,7 @@
    },
    "why": "the largest of the five, too heavy to steal",
    "pose": [
-    5.432,
+    5.622,
     13.442,
     1.4,
     4.7124
@@ -670,83 +654,6 @@
    ]
   },
   {
-   "id": "niche-16-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-16"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "a jade fish and a dish at the priest's head",
-   "items": [
-    "Skyrim.esm:05ADA1",
-    "ArgonianLakeHouse.esl:000009",
-    "King of the Murkmire.esp:0B7A9B"
-   ]
-  },
-  {
-   "id": "niche-17-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-17"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "his flute, a cup and feathers",
-   "items": [
-    "King of the Murkmire.esp:098ECC",
-    "ArgonianLakeHouse.esl:00000B",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F"
-   ]
-  },
-  {
-   "id": "niche-18-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-18"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "old silver in a bowl",
-   "items": [
-    "Skyrim.esm:05ACE3",
-    "ArgonianLakeHouse.esl:00000C"
-   ]
-  },
-  {
-   "id": "niche-19-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-19"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "a skull and two teeth",
-   "items": [
-    "Skyrim.esm:0319E4",
-    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D"
-   ]
-  },
-  {
-   "id": "niche-20-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-20"
-   },
-   "goods": "offerings",
-   "owner": "free",
-   "amount": "some",
-   "why": "gold, and resin to burn",
-   "items": [
-    "Skyrim.esm:05AD9E",
-    "King of the Murkmire.esp:080CB0"
-   ]
-  },
-  {
    "id": "t-row-1",
    "piece": "painted urn",
    "role": "store",
@@ -929,6 +836,93 @@
     "Skyrim.esm:03199A",
     "Skyrim.esm:0F2014",
     "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-16-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-16"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-17-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-17"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014"
+   ]
+  },
+  {
+   "id": "niche-18-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-18"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0"
+   ]
+  },
+  {
+   "id": "niche-19-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-19"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "niche-20-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-20"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "full",
+   "why": "what was shut in with the dead priests: jars, bowls and stubs of light",
+   "items": [
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0B9BE0"
    ]
   }
  ],

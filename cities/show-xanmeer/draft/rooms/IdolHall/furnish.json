@@ -77,24 +77,6 @@
    "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
   },
   {
-   "id": "urn-4",
-   "piece": "painted urn",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:B",
-    "along": 0.78
-   },
-   "why": "its fellow",
-   "pose": [
-    9.767,
-    14.089,
-    0.0,
-    0.0
-   ],
-   "form": "ArgonianLakeHouse.esl:000004"
-  },
-  {
    "id": "crate",
    "piece": "small crate",
    "role": "store",
@@ -142,7 +124,7 @@
    "why": "to lower the faces",
    "pose": [
     12.539,
-    2.058,
+    1.957,
     0.0,
     4.7124
    ],
@@ -306,7 +288,7 @@
    },
    "why": "a face is in it already",
    "pose": [
-    7.75,
+    7.78,
     0.269,
     0.0,
     3.1416
@@ -443,8 +425,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {
-  "ARGXanSaw007E": "it stands wedged in its cut in the stone, two men long"
- },
+ "fixed": {},
  "narrow": []
 }

@@ -279,3 +279,10 @@ gone('QuarryCave', 'herb-1', 'herb-2', 'hang-2')
 for n_, w_, *g_ in ((3, 'lamp oil and a wick', 'bottle:3', 'beaker:3', 'candle', 'beaker', 'dye'), (6, 'whose bed it is: a cup, a shell, a light', 'beaker:3', 'shell', 'candle', 'bottle:3'), (9, 'dye and lamp oil', 'dye', 'dye:2', 'beaker:3', 'bottle:3', 'dye:3', 'jeel sa'), (11, 'candles and string', 'candle', 'beaker:4', 'candle', 'bottle:3', 'mortar'), (2, 'a turtle of amber and a skull cup', 'amber bee', 'beaker:3', 'shell', 'candle'), (4, 'candles of resin', 'candle', 'bottle:3', 'resin:3', 'beaker'), (8, 'dye for silk', 'dye', 'dye:2', 'dye:3', 'dye:4', 'bottle:3', 'beaker:3')): full('LampRooms', f'niche-{n_}', 'the smugglers', w_, *g_, kind='stores')
 full('LampRooms', 'seat-1', 'the smugglers', 'a boot, a flute and a folded shirt', 'boot', 'saxhleel bone flute', 'clothes', 'beaker:3')
 add('QuarryCave', t('lid', 'lidded basket', 'store', {'against': 's', 'in': 'zone:A', 'along': .96}, 'cloth scraps'), t('stool-m', 'stool', 'seat', {'against': 'n', 'in': 'zone:A', 'along': .80}, 'pulled up to the bench when a tool is mended'))
+for i_, g_ in enumerate((('glazed pot', 'skull', 'bowl:2', 'shell', 'beaker:3'), ('crock:3', 'glazed bowl', 'candle', 'beaker:3', 'bottle:3'), ('pot:2', 'turtle shell', 'beaker:3', 'candle'), ('saxhleel metal pot', 'candle', 'shell', 'beaker:3'), ('glazed pot', 'bowl:2', 'bottle:3', 'candle'))): full('WaterHall', f'niche-{16+i_}', 'free', 'what was shut in with the dead priests: jars, bowls and stubs of light', *g_, kind='offerings')
+gone('QuarryCave', 'lid'); gone('IdolHall', 'urn-4'); gone('CookEdge', 'jar-2')
+gone('QuarryYard', 'cloaks')
+gone('CookEdge', 'jar'); gone('LampRooms', 'barrels-a'); next(r for r in ROOMS['WaterHall']['things'] if r['id'] == 'ledge-urn-2')['piece'] = 'tall jar'
+# nothing stands on the foot or the head of a stair, or inside it
+gone('LampRooms', 'bed-3', 'sack-w', 'sack-b', 'casks', 'sacks'); next(r for r in ROOMS['LampRooms']['things'] if r['id'] == 'table')['put']['along'] = .52
+gone('WaterHall', 'ledge-urn-2')

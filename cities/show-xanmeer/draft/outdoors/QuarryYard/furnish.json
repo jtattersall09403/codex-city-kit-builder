@@ -15,7 +15,7 @@
    "must": true,
    "pose": [
     0.311,
-    11.227,
+    11.232,
     -3.05,
     0.0
    ],
@@ -33,7 +33,7 @@
    "why": "for picks, and for anybody's blade",
    "pose": [
     10.096,
-    10.931,
+    10.881,
     -3.05,
     0.0
    ],
@@ -66,8 +66,8 @@
    },
    "why": "for the pot",
    "pose": [
-    5.584,
-    11.55,
+    6.724,
+    11.564,
     -3.05,
     0.0
    ],
@@ -120,31 +120,12 @@
    },
    "why": "cut tiles in straw",
    "pose": [
-    4.33,
-    11.409,
+    4.06,
+    11.328,
     -3.05,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70C0"
-  },
-  {
-   "id": "cloaks",
-   "piece": "cloak pegs",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.42,
-    "height": 1.75
-   },
-   "why": "work clothes",
-   "pose": [
-    4.381,
-    11.507,
-    -1.885,
-    0.0
-   ],
-   "form": "ware:CloakRail"
   },
   {
    "id": "board",
@@ -159,7 +140,7 @@
    "why": "picks and wedges for sale",
    "pose": [
     0.162,
-    11.605,
+    11.549,
     -1.558,
     0.0
    ],

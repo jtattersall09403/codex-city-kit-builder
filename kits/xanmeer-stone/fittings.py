@@ -205,6 +205,12 @@ def hung_tools(L=1.6, what=('pick', 'hammer', 'rope', 'maul', 'chisels', 'saw', 
     return m
 
 
+def lamp_hook(L=.36, seed=1):
+    """What a hanging lamp hangs from: a bronze plate and ring in the ceiling and a chain down to the lamp's own ring. The origin is the lamp's top; the ceiling is L above it."""
+    from lite import craft
+    m = Mesh(); R = random.Random(f'hook{L}{seed}'); block(m, (0, 0, L-.012), (.17, .17, .024), None, .006, '', 'XanMetal', .5, R); craft.chain(m, [(0, 0, L), (0, 0, -.03)], look.BRONZE, 'bar', .075, .009); return m
+
+
 def reed_mat(w=2., d=1.1, seed=1):
     """A mat of plaited reed on a stone floor, its rim rolled and its two short ends left loose: worn pale where people sit, a corner lifting. Its middle is the origin. Held rugs were tried first: they are wool and dyed, and the bare reed mat of these houses is not among them."""
     from lite import cover
@@ -220,11 +226,11 @@ def garments(L=1.5, what=(('red', .95), ('dun', .75), ('jade', .6)), seed=1):
     return m
 
 
-def drawn_curtain(L=1.9, drop=2.1, dye='dun', seed=1):
-    """A curtain on a pole that shuts a bed off from the room, half drawn: along x from the origin, its pole at z 0, its rings on it."""
+def drawn_curtain(L=1.9, drop=2.1, dye='dun', seed=1, up=0):
+    """A curtain on a pole that shuts a bed off from the room, half drawn: along x from the origin, its pole at z 0, its rings on it. up: how far over it the ceiling is that its two cords hang from."""
     from lite import drape
     m = Mesh(); D = dict(red=(.55, .20, .13), jade=(.20, .40, .32), dun=(.52, .44, .33), straw=(.78, .66, .44)); craft.member(m, (-.06, 0, 0), (L+.06, 0, 0), .045, .045, look.WOOD, 'beam0', seed=seed, col=.85); drape.curtain(m, (0, 0, -.03), (L, 0, -.03), drop, look.WEAVE, col=D[dye], open_=.45, seed=seed, rings=look.REED, band=D['straw'])
-    for x in (-.05, L+.05): block(m, (x, 0, -.06), (.07, .10, .22), None, .012, '', 'XanWood', .7, random.Random(seed))
+    for x in (-.05, L+.05): block(m, (x, 0, -.06), (.07, .10, .22), None, .012, '', 'XanWood', .7, random.Random(seed)); up and craft.rope(m, [(x, 0, .12), (x, 0, up)], .014, look.REED, tail=False)
     return m
 
 

@@ -20,8 +20,8 @@ def rubble(m, F, nx, ny, mat='XanRock', tone=.8, k=4.):
     S, T = np.meshgrid(np.linspace(0, 1, nx+1), np.linspace(0, 1, ny+1)); P = np.array([[F(s, t) for s, t in zip(a, b)] for a, b in zip(S, T)]); UV = np.stack([P[..., 0]/k+P[..., 1]*.13, P[..., 2]/k+P[..., 1]/k*.8], -1); m.grid(mat, P, UV, tone*(1+.16*noise(P, 2.4).reshape(P.shape[:2]))[..., None]*np.ones(3), smooth=False)
 
 
-def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
-    """A run of the same length and height that has fallen in: its ends still stand in courses, its core shows, its stones lie before it."""
+def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1., ledge=1.5):
+    """A run of the same length and height that has fallen in: its ends still stand in courses, its core shows, its stones lie before it, no further out than `ledge`."""
     m = Mesh(); R = random.Random(f'breach{L:.2f}{h}{seed}'); b = batter(h); rows, _ = profile(h, who); n = max(3, round(h/.44)); H = h/n; half = L*bite/2; mid = L/2+R.uniform(-.06, .06)*L
     edge = lambda s, z: half*(.42+.58*(z/h)**.8)+.18*math.sin(5*z+s*2+seed)
     face = lambda z: b+(.03-b)*min(z/(.52*h), 1)+(.10 if z > .55*h else 0)
@@ -35,7 +35,7 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
     import carved
     q = h/2.44; carved.laid(m, 'torn', q, (0, .02, 0), wide=L/7.3152/q, deep=1.)
     for i in range(int(11*spill*L/7)):                          # what came out of it
-        far = R.random()**1.3; s = R.uniform(.45, 1.15)*(1-.35*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.16*s, (.62-far*1.7)*h*.30) if y > -b else -.18*s
+        far = R.random()**1.3; s = R.uniform(.45, 1.15)*(1-.35*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = max(.9-far*(3.0*spill+.4*h)-(b if far > .3 else 0), -ledge+.2*s); z = -.17*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.30); hull(m, q)
     for s, e in ((0, mid-edge(-1, h)+.10), (mid+edge(1, h)-.10, L)):
         if e-s > .15: m.quad('XanFlag', (s, .25, h-.030), (e, .25, h-.030), (e, 2.05, h-.030), (s, 2.05, h-.030), None, .9)
@@ -58,7 +58,7 @@ def grit(w=3., d=2., n=70, seed=1):
 
 def fallen(size=.9, seed=1):
     """One block that fell: laid by `Place.heap`, each on what lies under it."""
-    m = Mesh(); R = random.Random(f'fallen{size}{seed}'); s = size*R.uniform(.75, 1.05); hull(m, block(m, (0, 0, -.16*s), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*R.uniform(.42, .70)), rot(0, R.uniform(-.28, .28), R.uniform(-.22, .22)), .045*s, '', R=R, rough=.34, tone=R.uniform(.78, 1.04))); return weather(m)
+    m = Mesh(); R = random.Random(f'fallen{size}{seed}'); s = size*R.uniform(.75, 1.05); hull(m, block(m, (0, 0, -.16*s), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*R.uniform(.42, .70)), rot(0, R.uniform(-.28, .28), R.uniform(-.22, .22)), .045*s, '', R=R, rough=.34, tone=R.uniform(.78, 1.04))); return weather(m, green=.16)
 
 
 def tumble(w=2.6, d=2., n=9, seed=1, big=.9):

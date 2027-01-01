@@ -28,15 +28,15 @@ def land(x, y):
 def outdoors():
     P = Place('DrownedTemple', water=0.)
     z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1)}, band=('keys', 'keys', 'keys', 'keys', 'keys'))
-    w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
+    HEAPS = []; w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
     n = 41; s = .2/.30
-    for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y-.30, 1.62), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
+    for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y+.42, 1.565), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
     P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
     for x_, y_, a_, L_ in ((-2.5*U, .55*U-1.5*U-.13, 0., 5*U), (2.5*U+.13, .55*U-1.5*U, math.pi/2, 3*U), (-2.5*U-.13, .55*U+1.5*U, -math.pi/2, 3*U)): P.put(outside.frieze, (x_, y_, z+2.36), a_, L=round(L_, 4), H=.50)
     fw = round(1.3*U, 4); P.put(outside.flight, (-3.5*U, .9*U, 0), -math.pi/2, w=fw, h=round(z, 4), cheeks=.55, state='worn', down=3.0, seed=3)       # the priests' own stair, on the west flank
-    for g in (-1, 1): y_ = .9*U+g*(.65*U+.27); x_ = -3.5*U-.30*(z-3.6)/.203; P.put(outside.newel, (x_, y_, 3.35), -math.pi/2, w=.80, h=.95, seed=5+g); P.put(carved.head, (x_+.28, y_, 4.24), -math.pi/2, L=1.35, seed=2)
+    for g in (-1, 1): y_ = .9*U+g*(.65*U+.27); x_ = -3.5*U-.30*(z-3.6)/.203; P.put(outside.newel, (x_, y_, 3.35), -math.pi/2, w=.80, h=.95, seed=5+g); P.put(carved.head, (x_+.55, y_, 4.205), -math.pi/2, L=1.35, seed=2)
     P.door('temple-top', (0, .55*U-1.5*U-.10, z), 0., 'into the hall under the temple')
-    for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): P.put(ruins.tumble, (x, y, zz), q*1.3, n=n_, seed=q, w=3.6, d=2.8, big=1.1)
+    for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): HEAPS.append((x, y, 3.6, 2.8, n_, 1.15, q))
     for t, x, L, q, side in ((2, 2.3, 2.2, 1, 0), (3, -8.6, 2.4, 2, 0), (3, 5.4, 2.4, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3), (1, 3.6, 2.6, 10, 0), (4, 3.4, 1.8, 12, 0), (3, 4.4, 3.2, 15, 1), (2, 2.2, 4.0, 16, 1), (4, 1.4, 3.0, 17, 1), (3, -7.6, 3.4, 18, 1)):
         w_, d_ = STEPS[t]; half = (d_ if side % 2 == 0 else w_)/2*U; a = side*math.pi/2; c, s_ = math.cos(a), math.sin(a); P.put(outside.wall_creeper, (c*x+s_*half, s_*x-c*half, .9-2*H+t*H), a, L=L, h=H, seed=q)
     # the priests' house on its own low step, roofless, and the way to it
@@ -51,6 +51,7 @@ def outdoors():
     gx, gy = X+10.4, Y+.55; gz = float(land(np.array(gx), np.array(gy))); P.put(ruins.portal, (gx, gy, gz-.10), math.pi/2+.22, w=2.1, h=3.1, lintel='glyph', teeth=3, seed=2)       # the old gate of the way to the bank
     for q, (dx, dy) in enumerate(((-1.6, -3.3), (-1.2, 3.9))): P.put(ruins.claw, (gx+dx, gy+dy, float(land(np.array(gx+dx), np.array(gy+dy)))-.15), math.pi/2+.22+(.35 if q else -.35)+math.pi, h=3.7, seed=1+q)
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
+    for x, y, w_, d_, n_, big, q in HEAPS: P.heap(x, y, w_, d_, n_, big, q)
     P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); jungle(P, land, (-46, -44), (56, 50), lambda x, y: min(max(abs(x-X), abs(y-Y))-6.4, max(abs(x)-19, abs(y)-17), 9 if not (X+4 < x < X+17 and abs(y-Y-1) < 2.6) else -1), wet=.25, tries=2800, seed=5, trees=.42, belt=2.)
     b = .9-2*H
     P.put(ruins.roots, (-6.2*U, -STEPS[2][1]/2*U, b+2*H), 0., h=H, wide=4.8, seed=2); P.plants.append(dict(id='temple-strangler', kind='tree', at=[round(-6.2*U, 2), round(-STEPS[2][1]/2*U+.7, 2), round(b+3*H-.1, 2)], tall=12.5, wide=8., fixture='joint', why='the tree that broke this corner: its roots are the kit\'s own'))
@@ -92,6 +93,9 @@ def hall():
         P.put(outside.kerb, (g*e+(0 if g < 0 else 0), 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.40, w=.60, seed=2+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.kerb, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.36, w=.50, seed=3)
         for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.3, seed=1+i % 2)
+    for g in (-1, 1):
+        for y_ in (2*U, 9*U):
+            for x_ in (U+.25, e-.02): P.put(outside.newel, (g*x_, y_+(-.02 if y_ > 3*U else .02), FL), 0., w=.56, h=.74, seed=3+(x_ > 3))      # posts where the kerb turns and where the stairs go down
     niche = lambda *x: tuple((round(v*U, 3), .85, 1.15, 1.55, .80) for v in x)
     P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
     P.wall((W2, 12*U), (W2, 8*U), FL, h, niches=niche(1.5, 3.4), seed=4); P.wall((W2, 8*U), (W2, 4*U), FL, h, niches=niche(1.45, 2.5), seed=5); P.wall((W2, 4*U), (W2, 0), FL, h, niches=niche(.4, 2.6), seed=6)
@@ -99,14 +103,14 @@ def hall():
     v = dict(span=round(8*U, 4), spring=0, rise=4.5, steps=6, gap=1.8)
     for y, n, o in ((0, 4, False), (4, 3, False), (7, 2, True), (9, 3, False)): P.put(halls.vault, (W2, y*U, FL+h), math.pi/2, L=round(n*U, 4), open_=o, seed=1+y, **v)
     P.put(halls.gable, (-W2, 12*U, FL+h), 0., **v); P.put(halls.gable, (W2, 0, FL+h), math.pi, **v)
-    P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
+    P.put(relics.sun_bay, (0, 12*U, FL+3.5), 0., r=1.75); P.put(relics.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(relics.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
     for x, y, s in ((-.86, 7.3*U, 1), (.40, 8.6*U, 2)): P.put(ruins.lianas, (x, y, FL+h+4.45), 0., L=.45, drop=2.4, n=3, seed=s)
     for g in (-1, 1):
         for y, s in ((2.3, 5), (3.2, 1), (4.7, 4), (6.4, 2), (7.3, 6), (8.0, 3)): P.put(ruins.curtain, (g*e, (y if g > 0 else y+1.1)*U, FL+.02), g*-math.pi/2, L=1.9, drop=.95, y=-.06, seed=s+(g > 0)*3)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.2, trunk=False, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.15, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, trunk=False, seed=7)
-    P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, trunk=False, seed=4)
-    for g, y, w_, q in ((1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 8.1, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.85, near=False, seed=q)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.2, trunk=False, over=.7, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.15, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, trunk=False, seed=7)
+    P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, trunk=False, over=.7, seed=4)
+    for g, y, w_, q in ((1, 3.35, 2.0, 8), (-1, 6.55, 2.2, 9), (1, 5.35, 1.6, 11), (-1, 7.25, 1.6, 12)): P.put(ruins.roots, (g*e, y*U, DEEP), g*math.pi/2, h=round(low, 4), wide=w_, trunk=False, foot=False, thick=.85, near=False, seed=q)
     for x_, y_, a_, L__, q in ((-.95, 9*U, -math.pi/2, 2*U, 1), (.95, 7*U, math.pi/2, 2*U, 2)): P.put(ruins.ragged, (x_, y_, FL+h+4.5), a_, L=round(L__, 3), seed=q)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
@@ -115,7 +119,7 @@ def hall():
     P.waters = [dict(kind='flooded', top=[0., 5.5*U, 0.], foot=[0., 5.5*U, DEEP], wide=round(5*U, 2), deep=-DEEP, why='the hall stands in the lake: one level, still and green, from wall to wall of the pit and through the low passage'), dict(kind='flooded', top=[CH[0]+5*U-POOL/2, CH[1]+.5*U, 0.], foot=[CH[0]+5*U-POOL/2, CH[1]+.5*U, DEEP], wide=round(U, 2), deep=-DEEP, why='the pool in the star chamber where the swum way comes up: the same level')]
     # the way under the water, and the chamber it comes up in
     X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(halls.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0)
-    pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.27, seed=4)
+    pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.235, seed=4)
     P.wall((x1, Y+U), (x1, Y), DEEP, low, band=None, plinth=False, doors=((round(.5*U, 3), 1.3, 1.95),), seed=9); 
     P.wall((x1, Y), (x1-POOL, Y), DEEP, low, band=None, plinth=False, seed=11); P.wall((x1-POOL, Y+U), (x1, Y+U), DEEP, low, band=None, plinth=False, seed=12)
     P.put(outside.paving, (X, Y, FL), 0., w=round(5*U-POOL, 4), d=pw, seed=2); P.put(outside.paving, (X, Y+U, FL), 0., w=S, d=round(4*U, 4), seed=6); P.put(outside.kerb, (x1-POOL, Y+U, FL), 0., L=round(POOL, 4), h=.22, w=.30, seed=5)
@@ -124,10 +128,10 @@ def hall():
     P.put(relics.slab_door, (-W2-.32, 10.5*U-.75, FL), math.pi/2, w=1.5, h=2.5, tag='door:star-slab')
     for x, y, a in ((X+1.3*U, Y+5*U-.62, 0.), (X+3.5*U, Y+5*U-.62, 0.)): P.put(relics.bier, (x, y, FL), a, as_=f'bier-{1 if x < X+2*U else 2}'); P.slab = dict(slot='star-slab', at=[-W2-.32, 10.5*U-.75, FL], yaw=math.pi/2)
     for x, y, s in ((-1.6, 2.6, 1), (1.2, 7.6, 2)): P.put(ruins.tumble, (x*U, y*U, DEEP), s*2., w=2.0, d=1.5, n=6, seed=s, big=.7)
-    for x, y, z, s in ((-W2-.25, 5.45*U, FL+1.05, .22), (W2+.25, 6.55*U, FL+1.05, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26)): P.put(relics.vakka, (x, y, z), 0., s=s, dry=True)
+    for x, y, z, s in ((-W2-.25, 5.45*U, FL+.85, .22), (W2+.25, 6.55*U, FL+.85, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26)): P.put(relics.vakka, (x, y, z), 0., s=s, dry=True)
     P.zone('S', (-W2, 0, FL), (W2, 2*U), 6.); P.zone('N', (-W2, 9*U, FL), (W2, 12*U), 6.); P.zone('W', (-W2, 2*U, FL), (-e, 9*U), 4.6); P.zone('E', (e, 2*U, FL), (W2, 9*U), 4.6); P.zone('Q', (-e, 2*U, DEEP), (e, 9*U), 8.); P.zone('T', (X, Y+U, FL), (x1, Y+5*U), 3.2)
     P.use('arrive', (0, 1.3*U, FL), (3., 1.6), 'way in'); P.use('swim', (0, 5.5*U, DEEP), (4., 3.), 'the flooded floor'); P.use('offer', (0, 10.4*U, FL), (2.6, 1.2), 'the altar'); P.use('stars', (c[0], c[1]-1.95, FL), (2., .9), 'the star table'); P.use('dead', (X+2.4*U, Y+4.2*U, FL), (2.4, .9), 'the priests who shut the room')
-    for i, (g, k) in enumerate(((-1, 0), (-1, 1), (-1, 2), (1, 0), (1, 1), (1, 2))): P.reserve(f'bay-{i+1}', (g*(e+.86), (3.63+1.86*k)*U, FL), -g*math.pi/2, role='urn', extent=[1.3, 1.3, 1.6])
+    for i, (g, k) in enumerate(((-1, 0), (-1, 1), (-1, 2), (1, 0), (1, 1), (1, 2))): P.reserve(f'bay-{i+1}', (g*(e+1.05), (3.63+1.86*k)*U, FL), -g*math.pi/2, role='urn', extent=[1.25, 1.25, 1.6])
     P.reserve('chest', (X+.62, Y+1.45*U, FL), math.pi/2, role='chest', extent=[1.5, .85, .9])
     P.spots = [dict(id='dreugh', kind='beast', at=[1.2*U, 7*U, DEEP], **{'for': 'a beast of the water, five metres of open floor under it'}), *[dict(id=f'remains-{i+1}', kind='remains', at=[x, y, FL+.62], turn=0., **{'for': 'a held Argonian skeleton, its head on the neck-stone at the west end'}) for i, (x, y) in enumerate(((X+1.3*U, Y+5*U-.62), (X+3.5*U, Y+5*U-.62)))]]
     P.info = dict(title='The hall under the temple', about='A stair runs down from the door into green water and comes up again before a bronze sun. Snakes of stone hold up a roof that closes in steps. One room is shut with a carved slab; a drowned doorway in the west ledge leads up into it.', kind='temple', holder='nobody', by='the Argonians before the Duskfall', who='nobody', dark='the ledges behind the snakes are dim; the stones in the niches and the slot in the roof light the ways',
@@ -136,5 +140,5 @@ def hall():
     P.lights = [dict(kind='well', at=[0, 8*U, FL+h+4.4], radius=14., strength=2.6, colour=day, shadow=True, fixture='the slot in the roof', watts=3000, size=.7), dict(kind='water', at=[0, 7.4*U, -1.0], radius=9., strength=2.4, colour=glow, shadow=False, fixture='daylight in the water', watts=200, size=.8), dict(kind='water', at=[e-.4, 4*U, -1.2], radius=6., strength=1.3, colour=glow, shadow=False, fixture='a glowing stone in a drowned niche', watts=60, size=.2),
                 dict(kind='vakka', at=[-W2+.95, 5.45*U, FL+1.5], radius=5., strength=1.2, colour=[1., .74, .36], shadow=False, fixture='a vakka stone in its niche', watts=45, size=.12), dict(kind='vakka', at=[W2-.95, 6.55*U, FL+1.5], radius=5., strength=1.2, colour=[1., .74, .36], shadow=False, fixture='a vakka stone in its niche', watts=45, size=.12),
                 dict(kind='vakka', at=[c[0], c[1], FL+1.15], radius=8., strength=1.3, colour=[1., .74, .36], shadow=True, fixture='the vakka stone on the star table', watts=150, size=.16), dict(kind='water', at=[x1-1.4, Y+.5*U, -.7], radius=5., strength=1.2, colour=glow, shadow=False, fixture='the pool', watts=40, size=.4)]
-    P.views = {'from the door': ((-.8, .9, FL+1.7), (.3, 9*U, 2.6), 17), 'from the west ledge': ((-W2+.8, 3.1*U, FL+1.7), (2.6, 10.5*U, 2.0), 17), 'down in the water': ((-1.2*U, 3.4*U, 2.2), (.4*U, 11*U, 2.5), 17), 'back to the door': ((1.5, 11.5*U, FL+1.7), (-.6, 1*U, 2.6), 17), 'the sealed door': ((-1.3*U, 11.3*U, FL+1.6), (-W2, 10.3*U, FL+1.3), 20), 'the star chamber': ((X+4.5*U, Y+4.5*U, FL+1.7), (X+1.6*U, Y+2.*U, FL+.7), 16), 'out of the pool': ((x1-3.0, Y+.5*U, FL+.5), (X+1.5*U, Y+3.4*U, FL+.9), 16), 'the way under the ledge': ((-e-.6, y0+.02, DEEP+1.15), (x1-1.5, y0-.02, DEEP+1.05), 18)}
+    P.views = {'from the door': ((-.8, .9, FL+1.7), (.3, 9*U, 2.6), 17), 'from the west ledge': ((-W2+.8, 3.1*U, FL+1.7), (2.6, 10.5*U, 2.0), 17), 'down in the water': ((-1.2*U, 3.4*U, 2.2), (.4*U, 11*U, 2.5), 17), 'back to the door': ((2.3, 10.5*U, FL+1.7), (-.6, 1*U, 2.6), 17), 'the sealed door': ((-1.3*U, 11.3*U, FL+1.6), (-W2, 10.3*U, FL+1.3), 20), 'the star chamber': ((X+4.5*U, Y+4.5*U, FL+1.7), (X+1.6*U, Y+2.*U, FL+.7), 16), 'out of the pool': ((x1-3.0, Y+.5*U, FL+.5), (X+1.5*U, Y+3.4*U, FL+.9), 16), 'the way under the ledge': ((-e-.6, y0+.02, DEEP+1.15), (x1-1.5, y0-.02, DEEP+1.05), 18)}
     return P

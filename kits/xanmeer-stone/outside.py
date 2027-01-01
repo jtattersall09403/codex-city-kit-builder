@@ -233,7 +233,7 @@ def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, .55); m.solid((L/2, 0, 0), (L, w, .24)); g_ = np.random.default_rng(seed+5)
     from lite.hearth import lump
     for i in range(int(L*7)): r_ = g_.uniform(.025, .075); lump(m, np.array((g_.uniform(.05, L-.05), g_.uniform(-w/2+.06, w/2-.06), .12+r_*.2)), (r_*1.3, r_, r_*.7), SLAB, None, g_, g_.uniform(.45, .9), 6)      # what the spring has carried down
-    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+c, .30), None, .05, 'd', R=R, rough=.08) for a, b, c, z in ((-.16, 1.6, .10, -.36), (-.42, 1.08, -.12, -.66))]      # two courses that step out and carry the spout
+    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+.28-.02*i, .275), None, .03, 'd', R=R, rough=.05) for i, (a, b, z) in enumerate(((.02, 1.56, -.33), (-.13, 1.26, -.60), (-.28, .96, -.87)))]      # three courses that step out of the wall and carry the spout
     return weather(m)
 
 
@@ -367,6 +367,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .5)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .74)
+        m.quad('XanRock', *[(*(a+d*x-nn*.05), zz) for x, zz in ((-.2, -.05), (Q+.2, -.05), (Q+.2, h), (-.2, h))], None, .40)      # what is behind the joints
         if wedges:
             x0 = R.uniform(.3, .5)*Q
             for w in range(6):
@@ -402,7 +403,7 @@ def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):
     for i, s in enumerate((-1, 1)): works.pole(m, (s*(L/2+.04), 0, -.12), (s*L/2, 0, high+.12), .042, look.WOOD, seed=seed+i); m.solid((s*L/2, 0, high/2), (.12, .12, high))
     sag = lambda x: high-.10*(1-(2*x/L)**2); craft.rope(m, [(x, 0, sag(x)) for x in np.linspace(-L/2, L/2, 9)], .012, look.REED, tail=False); x = -L/2+.18
     from lite import drape as drape_
-    T = dict(red=(.55, .19, .12), jade=(.19, .40, .32), straw=(.80, .68, .45), dun=(.54, .46, .34))
+    T = dict(red=(.92, .26, .15), jade=(.24, .68, .54), straw=(1.15, 1.0, .66), dun=(.80, .70, .52))
     for i, d in enumerate(dyes):
         w = (L-.5)/len(dyes)*g.uniform(.72, .90); drape_.over(m, (x, 0, sag(x)+.006), (x+w, 0, sag(x+w)+.006), g.uniform(.62, .95), look.WEAVE, col=T[d], seed=seed*7+i, uneven=.35, r=.018, stripes=[(.08, .13, T['straw']), (.17, .19, T['straw'])] if i % 2 == 0 else None); x += w+(L-.5)/len(dyes)*.12
     return m
