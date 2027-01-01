@@ -280,6 +280,10 @@ def gate():
     P.put(water.grille,(cx,cy+r-.14,-depth),w=1.24,h=1.86)
     P.put(engines.gauge,(cx,cy+r-.24,.05),h=3.88,marks=6)
     P.put(engines.chain_run,(cx+1.39,cy,4.36),length=3.95)
+    P.put(engines.port,(cx+1.39,cy+.05,.41),r=.18)
+    for s in (-1,1):
+        P.put(outside.pier,(cx+s*.92,cy+r-.16,0),w=.39,h=4.38,core=True)
+    P.put(ruins.lianas,(cx-1.09,cy+1.53,4.35),L=2.14,drop=1.43,seed=9,n=6)
     P.put(water.gutter,(cx-1.65,cy,4.39),L=4.6)
     P.put(engines.port,(cx,cy+r-.21,-2.27),r=.41)
     for s in (-1,1):
@@ -308,16 +312,28 @@ def gate():
               subject=pictures.SUBJECTS[j],ports=(j==1))
     # A swimmer can go below the gate even when the upper path is shut.
     P.put(apron,(0,13.94,.04),w=3.28,h=.89,d=.69)
-    P.put(halls.passage,(0,14.,-depth),L=5.,w=3.1,h=2.46,worn=True)
+    P.put(halls.passage,(0,14.,-depth),L=5.,w=3.1,h=2.46,worn=True,reveal=(2.37,.48))
+    for y in (13.95,16.5,18.98):
+        P.put(halls.architrave,(-1.62,y,-1.14),L=3.24,w=.46,h=.48)
+        for s in (-1,1):
+            P.put(outside.pier,(s*1.4,y,-depth),h=2.18,w=.42,core=True)
     P.chamber('Bell',4.26,6.,5.72,at=(-2.13,19),z=-depth,s=dict(doors=((2.13,2.62,2.45),)))
     P.put(outside.flight,(0,24.25,-depth),h=2.98,w=2.08,cheeks=.28,going=.27)
     P.put(wells.deck,(-2.11,24.25,-.27),w=4.22,d=.75)
     P.put(pictures.tablet,(0,24.77,-.22),w=2.67,h=2.43,subject='bird',invert=True)
+    for s in (-1,1):
+        P.put(outside.pier,(s*1.66,24.57,-depth),w=.45,h=5.71,core=True)
+        P.put(wells.ribbon,(s*2.05,21.01 if s<0 else 24.99,.64),-s*PI/2,L=3.98)
+        P.put(ruins.lianas,(s*1.24-.68,24.22,2.44),L=1.36,drop=1.55,seed=5+s,n=5)
+        P.put(engines.gauge,(s*1.69,24.26,-.28),h=1.85,marks=5)
+    P.put(halls.architrave,(-2.13,24.6,2.06),L=4.26,h=.42)
+    P.put(outside.frieze,(-1.39,24.63,-.48),L=2.78,H=.41)
     P.put(water.grille,(1.96,21.7,-depth),-PI/2,w=1.35,h=2.)
     # Height signs, gate, answer wheel and a choice of two weights.
     P.put(water.sluice,(0,12.82,-.58),w=3.18,h=3.55)
-    P.put(engines.bearing,(0,12.28,3.28),reach=1.65)
-    P.put(engines.wheel,(0,12.28,3.28),r=1.62)
+    P.put(halls.architrave,(-2.3,12.28,3.),L=4.6,w=.4,h=.59)
+    P.put(engines.bearing,(0,11.93,3.28),reach=.35)
+    P.put(engines.wheel,(0,11.93,3.28),r=1.62)
     P.put(pictures.tablet,(0,13.76,4.48),w=6.94,h=3.22,subject='serpent')
     for i,s in enumerate((-1,1)):
         P.put(outside.pier,(s*1.95,12.79,0),h=3.42,w=.75,core=True)
@@ -333,6 +349,13 @@ def gate():
             P.put(outside.pier,(s*6.17,y,0),w=.85,h=7.93,core=True)
         P.put(halls.architrave,(s*6.17,0,7.37),PI/2,L=14.,h=.66)
         P.put(outside.wall_creeper,(s*3.54-1.6,13.99,5.88),L=3.2,h=2.16,seed=14+s)
+        for z in (1.03,5.81):
+            P.put(wells.ribbon,(s*6.92,0 if s<0 else 14,z),-s*PI/2,L=14.)
+            P.put(wells.ribbon,(-6.95 if s<0 else 3.48,13.91,z),L=3.47)
+    P.put(halls.architrave,(-7.,.44,6.19),L=14.,h=.58)
+    P.put(wells.ribbon,(-6.97,2.18,2.99),L=13.94)
+    for j in range(6):
+        P.put(outside.pier,(-6.82+j*2.728,.38,3.31),h=2.89,w=.38,core=True)
     # The tipping trough can be reset from the dry control ledge.
     P.put(water.trough,(-5.84,5.32,1.34),PI/2,L=2.)
     for y in (4.14,6.5):

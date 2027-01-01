@@ -83,12 +83,21 @@ def cistern(r=7.8,h=4.,n=24,i=0,gap=0.,seed=1):
         H = (h-gap)/5
         z = gap+j*H
         b = r-(.14 if j==4 else 0)
+        # Continuous radial backing across the mitres and under the trim.
+        # A rectangular stone the width of the inner chord opens at the back.
+        block(m,(0,b+.37,z-.008),(2*width*(b+.65)+.04,.6,H+.016),
+              ch=.006,tone=.37)
         for k in range(2):
             x = (k-.5)*width*b
             block(m,(x,b+.31,z),(width*b-.009,.64,H-.004),
                   ch=.042,rough=.028,R=rng,tone=.78+.035*j)
         m.solid((0,b+.31,z+H/2),(2*width*b,.63,H))
     _band(m,'wave',-width*b+.04,width*b-.04,h-.65*H,H*.44,b-.02)
+    if not gap and h>3.5:
+        for j,c in enumerate(((.26,.65,.61),(.88,.32,.14))):
+            block(m,(0,r,.55+j*.14),(2*width*r,.127,.14),ch=.017,tone=c)
+        for z in (1.11,2.84):
+            block(m,(0,r,z),(width*2*r,.22,.15),ch=.018,tone=.72)
     return weather(m,damp=.55,green=.32)
 
 

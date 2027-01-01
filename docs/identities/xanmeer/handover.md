@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — New painter, quay stair, hinged bronze door and exposed axle shafts in reservoir.py and engines.py. Redraw outside and check GateRoom cistern and throat. Camp and quarry repairs remain.
+**In hand** — In reservoir.py and hydraulics.py closed the cistern, framed the air well and bridge, and moved the wheel onto a crossbeam. Next rework reliefs in pictures.py. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

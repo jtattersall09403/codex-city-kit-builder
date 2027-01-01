@@ -1,0 +1,532 @@
+{
+ "renders": [
+  "GateRoom-at-the-air-well.jpg",
+  "GateRoom-from-the-scales.jpg",
+  "GateRoom-the-cistern.jpg",
+  "GateRoom-the-measuring-gate.jpg",
+  "GateRoom-the-throat.jpg"
+ ],
+ "renders_sha": [
+  "227dce0ba77cdc9b6fd7b2491c1303d8a4fe85776d25f83c354c80eaa0464d13",
+  "a800b57ffbbe41aab864c5e732af67362a6ec3a57a36460c622ba37b483ce5a6",
+  "3d96a5a5ac7d4c22a2af5283f5201712d29ee80c8f946cd129ee8f4273e10c92",
+  "3397f5aceffbfb769d3dfbd00b345579693b5ee854fe7695dde505e8f0a4f1af",
+  "0971da5e01dd40b181d99c44f25cbe0f89459b695cb8355cc18b4bec2de050e9"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 72,
+   "says": "The chamber relies on one shallow, sharply outlined bird in a thin frame. The uninterrupted side walls and slab ceiling lack the layered masonry and worn relief of the study."
+  },
+  {
+   "render": 2,
+   "score": 87,
+   "says": "The equipment and two levels fill the room, but the repeated pictograms look freshly cut, the walkway motifs sit on top, and pillars screen the lower signs."
+  },
+  {
+   "render": 3,
+   "score": 69,
+   "says": "Open corners undermine the enclosure. Oversized aligned blocks and flat bands on the shaft give little depth around the gauge compared with the layered worn stone and metalwork."
+  },
+  {
+   "render": 4,
+   "score": 90,
+   "says": "The working assembly is full. The large serpent lacks the internal bands, detailed head, surrounding carving and broken paint of the study. Wheel spokes and gate straps are much plainer at the joints."
+  },
+  {
+   "render": 5,
+   "score": 81,
+   "says": "The corbels meet in exposed wedges. Broad flat stretches of wall and paving and the uniform stair lack the study’s relief, irregular joints and wear."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Pitted stone under a pale stepped band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Slab ceiling over frieze and panel",
+   "wrong": [
+    "The low box ceiling has a straight texture change across its broad flat surface."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Green ceiling above frame corner",
+   "wrong": [],
+   "small": [
+    "The frame nearly covers the stepped decoration."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right upper wall and band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Dark lower courses meeting water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Orange bars and pointed wing over a stone foot",
+   "wrong": [
+    "The bright emblem has knife-clean outlines and no breaks or erosion across the large plaque."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Bird head above second stone foot",
+   "wrong": [
+    "The slim frame and straight slab base leave the central device looking like a sign hung in an empty box."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Scuffed blocks on the right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Water with a sliver of left wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Open water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Water with tip of foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Water at base of right wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "High square pier against coursed wall",
+   "wrong": [],
+   "small": [
+    "Little bright triangular slivers beside the pier."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Second pier, beam ends and figure",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Bird, hand and foot above gallery",
+   "wrong": [
+    "The giant smooth fingers and toes look like separate bright cutouts with crisp edges on otherwise stained stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Ring by fish mouth and bowls at hinges",
+   "wrong": [],
+   "small": [
+    "The thin bowl supports disappear into the wall."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Flaming pedestal and lower signs",
+   "wrong": [
+    "The pier hides nearly the whole hand sign."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Bird and partly hidden figure over pots and table",
+   "wrong": [
+    "The figure is mostly concealed by the pier even looking across from the scales."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Ladder, stair, plank door and brazier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Coils on a bar over goods beside pier",
+   "wrong": [],
+   "small": [
+    "The weights are hard to distinguish against the tall jar."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Hand tile by brazier",
+   "wrong": [
+    "The thin finger strips sit proud of a walkway with no wear along the raised edges."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Fish and footprint bridge slabs",
+   "wrong": [],
+   "small": [
+    "A turquoise chevron hangs beyond the fish belly."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Glyph band on brazier and green paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Jar by floor stain and stone weight",
+   "wrong": [],
+   "small": [
+    "The dark patch folds sharply over the slab joint."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Banded copper shaft against blocks",
+   "wrong": [],
+   "small": [
+    "The wide flat facets show through the rings."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Hand on a graduated slab",
+   "wrong": [
+    "A strip of sky shows through the full left corner and widens at every course."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right wall by graduated slab",
+   "wrong": [
+    "The stones leave an open vertical slit on the right of the gauge as well."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Chain by upper wall",
+   "wrong": [],
+   "small": [
+    "The links look octagonal close up."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Metal shaft with repeated fine rings",
+   "wrong": [],
+   "small": [
+    "The bands have no visible thickness."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Lower gauge and left trim",
+   "wrong": [
+    "The open corner continues to the water, splitting the decorated curb."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Fish mark and hanging chain",
+   "wrong": [
+    "The right joint opens into a black gap at the base."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Large square courses",
+   "wrong": [],
+   "small": [
+    "The vertical joints stack in a rigid grid."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Shaft beside wave edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Water and bottom of shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Last chain link in front of wave band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Right curb under thick slabs",
+   "wrong": [],
+   "small": [
+    "The wave strip bridges the block joint without a seam."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Tall pier supporting inscribed beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Trailing growth above pulley and serpent tail",
+   "wrong": [],
+   "small": [
+    "The upper wheel stud appears just clear of the rim."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Serpent jaw, fangs and gold marks",
+   "wrong": [],
+   "small": [
+    "The broad red stripe has few chips or breaks."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Pulley, beam and upper gauge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Left hanging weight above side passage",
+   "wrong": [],
+   "small": [
+    "The lintel obscures part of the scale."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Wheel hub, left spokes and inscribed capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Right spokes in front of turquoise waves",
+   "wrong": [],
+   "small": [
+    "A thin vertical seam bisects the waves."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Chains and right gauge above weight",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Flame bowl on carved stand",
+   "wrong": [],
+   "small": [
+    "Fine bright line at bowl seat."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Serpent relief and edge of gate by bridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Riveted green gate and right carved post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Second flame bowl by low weight",
+   "wrong": [],
+   "small": [
+    "A hairline gap appears below the bowl."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Upper left wall with green lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Crossbeam above left corbel",
+   "wrong": [],
+   "small": [
+    "The corbel ends very abruptly in a triangular face."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Right corbel and ceiling edge",
+   "wrong": [
+    "The upper trim breaks into several overlapping wedges with a black opening behind."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Upper right masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Left wall at mouth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Glyph band under projecting courses, distant stair",
+   "wrong": [],
+   "small": [
+    "The band runs into the pier with a stray sliver beyond it."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Stairs and right-hand frieze",
+   "wrong": [
+    "The beam ends and frieze step past one another in a jumble of thin edges and square ends."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Right entry wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Green curb against blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Dark paving beyond threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Paving at right edge",
+   "wrong": [],
+   "small": [
+    "A pale slit shows between floor surfaces at the threshold."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Right curb below porous blocks",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The gate and return walk cover the wheel, weights, tipping stone, raised doors and bridge. Follow the channel into the throat and air well, then look across the tank."
+}
