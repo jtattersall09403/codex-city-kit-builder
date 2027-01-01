@@ -525,15 +525,15 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.66,
+     0.635,
      0.9
     ]
    },
-   "why": "next year's seed",
+   "why": "seed for the next planting",
    "pose": [
-    6.035,
+    5.807,
     5.267,
-    2.412,
+    2.183,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CB"
@@ -545,15 +545,15 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.72,
+     0.69,
      0.9
     ]
    },
    "why": "for the pot",
    "pose": [
-    6.584,
-    5.267,
-    2.551,
+    6.309,
+    5.266,
+    2.319,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CA"
@@ -565,15 +565,15 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.79,
+     0.745,
      0.9
     ]
    },
    "why": "for fevers",
    "pose": [
-    7.141,
+    6.813,
     5.267,
-    2.294,
+    2.197,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CC"
@@ -585,15 +585,15 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.25,
+     0.31,
      0.9
     ]
    },
-   "why": "the same",
+   "why": "next year\u2019s seed",
    "pose": [
-    2.286,
+    2.835,
     5.267,
-    2.425,
+    2.183,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CB"
@@ -605,18 +605,38 @@
    "put": {
     "over": "zone:A",
     "where": [
-     0.31,
+     0.365,
      0.9
     ]
    },
-   "why": "the same",
+   "why": "for the pot",
    "pose": [
-    2.835,
-    5.267,
-    2.569,
+    3.337,
+    5.266,
+    2.321,
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "dry-5",
+   "piece": "long-stemmed herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.415,
+     0.9
+    ]
+   },
+   "why": "for fevers",
+   "pose": [
+    3.796,
+    5.267,
+    2.198,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
   }
  ],
  "left_free": [

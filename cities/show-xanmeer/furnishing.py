@@ -353,5 +353,12 @@ full('QuarryCave', 'shelf-1-low1f', 'the quarry family', 'the small things of th
 next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'ropes-n2')['put']['along'] = .33
 full('QuarryCave', 'shelf-1-low1', 'the quarry family', 'bowls one in another, folded cloth, and the children\'s animals', 'bowl:3', 'ruins linen pile', 'glazed bowl', 'doll turtle', 'clothes', 'bowl:2', 'mortar', TITLES['The City of Stone'])
 full('QuarryCave', 'table', 'the quarry family', 'supper for three, half eaten', 'bowl:2', 'food bread a', 'candle', 'bowl:3', 'beaker', 'bread', 'cheese', 'glazed bowl', 'beaker:3', 'apple', 'ladle', 'potato', 'beaker:2')
-add('QuarryCave', *[over('zone:A', a, b, f'dry-{i}', p, w, 'dressing') for i, (a, b, p, w) in enumerate(((.66, .90, 'seed-head bunch', 'next year\'s seed'), (.72, .90, 'broad-leaved herb bunch', 'for the pot'), (.79, .90, 'long-stemmed herb bunch', 'for fevers'), (.25, .90, 'seed-head bunch', 'the same'), (.31, .90, 'broad-leaved herb bunch', 'the same')))])
+add('QuarryCave', *[over('zone:A', a, .90, f'dry-{i}', p, w, 'dressing')
+                     for i, (a, p, w) in enumerate((
+                         (.635, 'seed-head bunch', 'seed for the next planting'),
+                         (.69, 'broad-leaved herb bunch', 'for the pot'),
+                         (.745, 'long-stemmed herb bunch', 'for fevers'),
+                         (.310, 'seed-head bunch', 'next year’s seed'),
+                         (.365, 'broad-leaved herb bunch', 'for the pot'),
+                         (.415, 'long-stemmed herb bunch', 'for fevers')))])
 next(r for r in ROOMS['WaterHall']['things'] if r['id'] == 'ledge-urn-5')['piece'] = 'painted urn'

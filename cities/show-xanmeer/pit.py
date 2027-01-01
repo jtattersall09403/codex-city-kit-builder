@@ -118,7 +118,36 @@ def cave():
     """The family's cave: one long room cut in the rock of the second bench."""
     P = Place('QuarryCave'); P.lived = True; h = 2.9
     P.chamber('Cave', CW, CD, h, 'rock', at=(0, 0), seed=71, band=None, floor=False, roof='none', s=dict(doors=((round(CW/2, 3),),)), n=dict(niches=((1.7, 1.0, 1.0, .8, .4), (CW-1.7, 1.0, 1.0, .8, .4))), e=dict(niches=((round(CD-3.6, 3), 1.0, .55, .60, .3),)), wst=dict(niches=((3.6, 1.0, .55, .60, .3),)), beams=0); P.zone('A', (0, 0, 0), (CW, CD), h)
-    P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge'); P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth'); P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3); P.two_rows('shelf-1', (CW/2, CD-.22, 0), 0., 2.1, (.59, 1.05, 1.51), 1.15); [P.item(k_, (CW/2+x_, CD-.20, 1.51), a_) for k_, x_, a_ in (('figure', -.98, .2), ('headlet', -.72, -.3), ('lizard', .78, 1.2), ('turtle', 1.0, .5))]; P.put(fittings.joists, (0, 0, h-.005), 0., w=CW, d=CD, lines=(.75, CW/2-2.0, 4.1, 5.6, CW/2+2.5, 8.4), seed=3); P.put(outside.flags, (0, 0, 0), 0., w=CW, d=CD, size=1.30, seed=5); P.put(fittings.reed_mat, (4.55, 1.85, .004), math.pi/2, w=2.2, d=1.3, seed=10); P.put(fittings.stock, (6.55, 5.62, 0), 0., kind='sacks', n=2, seed=8); P.put(fittings.board, (7.05, 4.35, 0), math.pi/2, L=1.5, w=.62, h=.78, seed=3); P.reserve('mend', (7.05, 4.35, 0), math.pi/2, extent=[1.4, .56, .78]); P.put(fittings.drawn_curtain, (1.32, 1.55, 2.42), math.pi/2, L=1.5, drop=2.36, dye='red', seed=4, up=.47); P.put(fittings.garments, (.13, 2.15, 1.95), math.pi/2, L=.9, what=(('dun', .9),), seed=6); P.put(fittings.garments, (CW-.13, 1.55, 1.95), -math.pi/2, L=1.5, seed=7); P.put(fittings.garments, (2.2, .13, 1.95), math.pi, L=1.5, what=(('straw', .8), ('dun', .95), ('jade', .7)), seed=8); P.put(inside.rock_roof, (0, 0, h-.03), 0., w=CW, d=CD, soot_=((2.9, 4.6, .9), (CW/2, 1.2, .6), (6.9, 4.4, .7)), seed=3); P.put(fittings.stock, (.48, 5.36, 0), math.pi/2, kind='jars', n=2, seed=9); None; None; P.put(fittings.stock, (5.9, .40, 0), math.pi, kind='baskets', n=2, seed=3); P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h-.155, w=.7, panel=None); P.put(outside.pier, (CW/2+2.5, 3.0, 0), 0., h=h-.155, w=.7, panel=None)
+    P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge')
+    P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth')
+    P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth')
+    P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3)
+    P.two_rows('shelf-1', (CW/2, CD-.22, 0), 0., 1.44, (.59, 1.05, 1.51), 1.15)
+    [P.item(k_, (CW/2+x_, CD-.20, 1.51), a_) for k_, x_, a_ in (('figure', -.98, .2), ('headlet', -.72, -.3), ('lizard', .78, 1.2), ('turtle', 1.0, .5))]
+    P.put(fittings.joists, (0, 0, h-.005), 0., w=CW, d=CD, lines=(.75, CW/2-2.0, 4.1, 5.6, CW/2+2.5, 8.4), seed=3)
+    P.put(outside.flags, (0, 0, 0), 0., w=CW, d=CD, size=1.30, seed=5)
+    P.put(fittings.reed_mat, (4.55, 1.85, .004), math.pi/2, w=2.2, d=1.3, seed=10)
+    P.put(fittings.stock, (6.55, 5.62, 0), 0., kind='sacks', n=2, seed=8)
+    P.put(fittings.board, (7.05, 4.35, 0), math.pi/2, L=1.5, w=.62, h=.78, seed=3)
+    P.reserve('mend', (7.05, 4.35, 0), math.pi/2, extent=[1.4, .56, .78])
+    P.put(fittings.drawn_curtain, (1.32, 1.55, 2.42), math.pi/2, L=1.5, drop=2.36, dye='red', seed=4, up=.47)
+    P.put(fittings.garments, (.13, 2.15, 1.95), math.pi/2, L=.9, what=(('dun', .9),), seed=6)
+    P.put(fittings.garments, (CW-.13, 1.55, 1.95), -math.pi/2, L=1.5, seed=7)
+    P.put(fittings.garments, (2.2, .13, 1.95), math.pi, L=1.5, what=(('straw', .8), ('dun', .95), ('jade', .7)), seed=8)
+    P.put(inside.rock_roof, (0, 0, h-.03), 0., w=CW, d=CD, soot_=((2.9, 4.6, .9), (CW/2, 1.2, .6), (6.9, 4.4, .7)), seed=3)
+    P.put(fittings.stock, (.48, 5.36, 0), math.pi/2, kind='jars', n=2, seed=9)
+    P.put(fittings.stock, (5.9, .40, 0), math.pi, kind='baskets', n=2, seed=3)
+    P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h-.155, w=.7, panel=None)
+    P.put(outside.pier, (CW/2+2.5, 3.0, 0), 0., h=h-.155, w=.7, panel=None)
+    for j, z in enumerate((.59, 1.05)):
+        for side in (-1, 1):
+            P.put(fittings.shelf_stack, (CW/2+side*.91, CD-.24, z),
+                  kind='cloth' if side==(-1)**j else 'bowls', count=4-j, seed=6+j)
+    for a,b,seed in ((.75,CW/2-2.,1),(CW/2-2.,4.1,2),(5.6,CW/2+2.5,3),(CW/2+2.5,8.4,4)):
+        P.put(fittings.drying_rail, ((a+b)/2,CD*.90,2.74), L=round(b-a,4), seed=seed)
+        if seed in (1,4):
+            P.put(fittings.drying_line, ((a+b)/2, CD*.90, 2.683),
+                  L=round(b-a-.08,4), n=5, drop=.047, seed=seed)
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (3.15, 4.45, 0), (.9, .9), 'supper'); P.reserve('dine', (4.55, 4.45, 0), 0., role='seat', extent=[1.25, .85, .80]); P.use('enter', (CW/2, 2.5, 0), (2.0, 1.0), 'way in'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
     P.put(fittings.oil_lamp, (-.02, 3.6, 1.0), math.pi/2)
