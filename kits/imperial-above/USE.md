@@ -8,13 +8,18 @@ A wall is a mask with a thickness. You give its length, its height and what is o
 
 | File | Pieces |
 | --- | --- |
-| `stone.py` | `wall` with `hole`s (slit, window, casement, door, doorway, round arch of brick, gate of stone, niche); `tower`, square, whole, torn to its floors or a stump; `curtain` with its walk; `gatehouse` with passage, portcullis and a door from the wall walk; `range_` (barracks, shed, road-house); `covered`, a hipped roof in slate or round tile, whole or fallen; `leanto`, `stack`, `steps`, `rail`, `paving`, `milestone`, `shrine`; and indoors `room`, `beams`, `boarded`, `fireplace` |
-| `watch.py` | `cage` with its `cagegate`, `drumfoot` under it, `deckring` with a grate and a stair well, `ringpit` with `bench`, `pen`, `pengate` (shut, open, burst) and `roofbeams`; `roadchain`, `scaffold` |
-| `light.py` | `outerstair` round a tower, `roundroom` with a stair in its wall, `sealamp`, `sailhood`, `loft` of driftwood on a stump, `mole` |
+| `stone.py` | `wall` with `hole`s (slit, window, casement, door, doorway, round arch of brick, gate of stone, niche); `tower`, square, whole, torn to its floors or a stump; `curtain` with its walk; `gatehouse` with passage, portcullis and a door from the wall walk; `range_` (barracks, shed, road-house); `covered`, a hipped roof in slate or round tile, whole or fallen; `leanto`, `stack`, `steps`, `rail`, `paving`, `milestone`, `shrine`; `drain`, `hoarding`, `stepped` buttress; and indoors `room`, `beams` on `brace`s, `boarded`, `fireplace`, a cushioned `seat`, `dentils`, `skirting` |
+| `watch.py` | `cage` with its `cagegate`, `drumfoot` under it, `deckring` with a grate and a stair well, `ringpit` with `bench`, `pen`, `pengate` (shut, open, burst), a `parapet` round the sand, `pier`s and `roofbeams`; `roadchain`, `scaffold` |
+| `light.py` | `drum` with every stone set, whole or torn; `outerstair` round it, `roundroom` with a stair in its wall, `sealamp`, `sailhood`, `loft` of driftwood on a stump, `mole` |
 | `villa.py` | `villa` in three fronts (loggia, plain, bow), rose or lime, with look-out, shutters, fallen roof or torn wall; `balcony`, `column`, `cornice`, `shutter`; `pipes`; `downstair` and `wetroom` for a house with water in its lower floor |
-| `home.py` | `cot`, `bunkbed`, `seabed`, `mess` table, `gatewinch` |
+| `home.py` | `cot`, `bunkbed`, `seabed`, `mess` table, `gatewinch`; `washing`, `rug`, `banner`, `colours` (the Legion's boss and pikes), `panrail`, `hungnet`, `hungcage`, `shipwheel`, `pulley`; `boat` |
+| `growth.py` | `creeper` on a wall as built, living `roots`, `tufts` on a broken head, `tide` weed |
 | `looks.py` | the sheets; their colours are the settings at its head |
 | `furnish.json`, `sets.py` | the furnishing set: nine groups (garrison mess and sleep, captain, keeper's kitchen and sleep, salvage, salon, betting, forge), laid by `sets.lay(space, zone, group, seed)` |
+
+**Single stones and bricks.** `wall`, `room`, `drum` and `ringpit` lay real stones over the painted ones by themselves (`stone.faced`, `faced_round`): 40 triangles a square metre of stone, about 250 of brick. `real=False` leaves a wall painted, for what stands far off. The wall behind shows in the joints: when unseen faces are dropped, keep the sheets `iwstone`, `iwbrick` and `iwearth` whole, as the show's `build.py` does.
+
+**Water.** Set `stone.WET[0]` to its height before you make a scene's walls: they go green and dark to a hand over it. Set it back to `None` after.
 
 ## How they join
 

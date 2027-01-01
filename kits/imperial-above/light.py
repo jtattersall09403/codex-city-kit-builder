@@ -5,7 +5,7 @@ import tower as T
 from looks import BAY, B, F, I, W, WH, WV                                         # noqa: F401
 from lite import cover, craft, joinery, works
 from lite.mesh import Mesh
-from stone import WARM, hole, weathered                                             # noqa: F401
+from stone import WARM, hole, rod, weathered                                             # noqa: F401
 from vault import block, rnd
 P = T.polar; TAU = math.tau; OFF = lambda a, b: abs((a-b+math.pi) % TAU-math.pi)
 
@@ -44,7 +44,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
     for (a, k), h in zip(holes, ho):
         w, lo, hi = h[1:]; y = a+math.pi/2; d = P(a, 1, 0); t = np.array([-d[1], d[0], 0])
         T.reveal(m, a, w, lo, hi, r-.07, r+thick*(.35 if k == 'door' else .34 if k == 'niche' else .85), 'iwstone', 0. if k == 'door' else w*.25, .88, 'iwglass' if k in ('window', 'slit') else None)
-        if k == 'niche': rb = r+thick*.34; T.facing(m, 'iwbrick', [d*rb+t*q+[0, 0, z] for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], -d, [(q/BAY, z/BAY) for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], .8)
+        if k == 'niche': rb = r+thick*.34; T.facing(m, 'iwdress', [d*rb+t*q+[0, 0, z] for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], -d, [(q/BAY, z/BAY) for q, z in ((-w, lo), (w, lo), (w, hi), (-w, hi))], .8)
         if k == 'window': [m.beam('iwmetal', d*(r+.5)+t*q*w+[0, 0, lo], d*(r+.5)+t*q*w+[0, 0, hi], .03, .03, uvrow=(I.v('bar', 0), I.v('bar', 1))) for q in (-.5, 0, .5)]
         z = lo; j = 0
         while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r-.03)+t*q*(w+.10+.05*(j % 2))+[0, 0, z], (.22+.10*(j % 2), .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=g.uniform(.8, 1.08)*WARM) for q in (-1, 1)]; z += hh; j += 1
@@ -61,15 +61,17 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
     if stair:
         a0, a1 = stair; N = max(2, round((high+.3)/.21)); h = (high+.3)/N; da = (a1-a0)/N
         for i in range(N):
-            a, z = a0+da*i, h*(i+1); q = np.linspace(a, a+da*1.24, 3); q = np.sort(q); c = g.uniform(.82, 1.08)*WARM; G = np.array([[P(x, s, z-(.014 if k == 1 else 0)) for x in q] for k, s in enumerate((r-wide, r-wide*.5, r+.03))]); m.grid('iwdress', G, G[..., :2]/BAY+g.uniform(0, 1, 2), c, False, back=True); G = np.array([[P(x, r-wide, zz) for x in q] for zz in (z, z-h-.24)]); m.grid('iwdress', G, np.stack((np.broadcast_to(q*r/BAY, (2, 3)), [[0]*3, [-(h+.24)/BAY]*3]), -1)+g.uniform(0, 1, 2), c*.95, False); G = np.array([[P(x, s, z-h-.24) for x in q] for s in (r+.03, r-wide)]); m.grid('iwdress', G, G[..., :2]/BAY, c*.5, False, back=True)
+            a, z = a0+da*i, h*(i+1); q = np.linspace(a, a+da*1.24, 3); q = np.sort(q); c = g.uniform(.82, 1.08)*WARM; G = np.array([[P(x, s, z-(.014 if k == 1 else 0)) for x in q] for k, s in enumerate((r-wide, r-wide*.5, r+.03))]); m.grid('iwdress', G, G[..., :2]/BAY+g.uniform(0, 1, 2), c, False, back=True); G = np.array([[P(x, r-wide, zz) for x in q] for zz in (z, z-h-(.24 if i > 9 else .02))]); m.add(block(Mesh(), (0, 0, 0), (.085, wide-.03, .075), arris=.024, jag=.005, seed=i, skip='', col=1.08*c), P(a+(.012 if da > 0 else -.012), r-wide*.5, z-.066), a+math.pi/2+math.pi/2 if False else a+math.pi/2); m.grid('iwdress', G, np.stack((np.broadcast_to(q*r/BAY, (2, 3)), [[0]*3, [-(h+.24)/BAY]*3]), -1)+g.uniform(0, 1, 2), c*.95, False); G = np.array([[P(x, s, z-h-.24) for x in q] for s in (r+.03, r-wide)]); m.grid('iwdress', G, G[..., :2]/BAY, c*.5, False, back=True)
             for x, s in ((q[0], -1), (q[-1], 1)): T.facing(m, 'iwdress', [P(x, r-wide, z-h-.24), P(x, r+.03, z-h-.24), P(x, r+.03, z), P(x, r-wide, z)], np.array([-math.sin(x), math.cos(x), 0])*s, None, c*.8)
             m.hull([P(x, s, zz) for x in (q[0], q[-1]) for s in (r-wide, r+.03) for zz in (z-h-.24, z)]); i > 9 and i % 2 == 0 and craft.member(m, P(a+da*.5, r+.05, z-.98), P(a+da*.5, r-wide*.74, z-.50), .24, .26, T.STONE_BAR, 'one', 'one', arris=.03, col=.8)
         under = Mesh(); nu = min(10, N); rw = r-wide+.05                       # the lower flight stands on a wall of its own
         for i in range(nu):
-            a, b = a0+da*i, a0+da*(i+1); zt = h*(i+1)-.12; T.facing(under, 'iwstone', [P(a, rw, -.02), P(b, rw, -.02), P(b, rw, zt), P(a, rw, zt)], -P((a+b)/2, 1, 0))
-        e_ = a0+da*nu; zt = h*nu-.12; T.facing(under, 'iwstone', [P(e_, rw, -.02), P(e_, r, -.02), P(e_, r, zt), P(e_, rw, zt)], np.array([-math.sin(e_), math.cos(e_), 0])*np.sign(da), None, .8)
+            a, b = a0+da*i, a0+da*(i+1); zt = h*i-.02; T.facing(under, 'iwstone', [P(a, rw, -.02), P(b, rw, -.02), P(b, rw, zt), P(a, rw, zt)], -P((a+b)/2, 1, 0))
+        e_ = a0+da*nu; zt = h*(nu-1)-.02; T.facing(under, 'iwstone', [P(e_, rw, -.02), P(e_, r, -.02), P(e_, r, zt), P(e_, rw, zt)], np.array([-math.sin(e_), math.cos(e_), 0])*np.sign(da), None, .8)
         from stone import faced, faced_round; faced_round(under, rw, -1, seed+9, tol=.03); ca, sa = math.cos(e_), math.sin(e_); sg = np.sign(da); faced(under, lambda P_: (P_[:, 0]*ca+P_[:, 1]*sa, P_[:, 2], (-P_[:, 0]*sa+P_[:, 1]*ca)*sg), lambda s_, z_, d_: np.column_stack((np.asarray(s_)*ca-np.asarray(d_)*sg*sa, np.asarray(s_)*sa+np.asarray(d_)*sg*ca, z_)), seed+10, tol=.01); m.add(under)
-        tops = [(P(a0+da*(i+.5), r-wide+.06, h*(i+1))) for i in range(0, N-1, 3)]; [m.beam('iwmetal', p, p+[0, 0, .92], .028, .028, uvrow=(I.v('bar', 0), I.v('bar', 1))) for p in tops]; [craft.rope(m, craft.sag(p+[0, 0, .88], q+[0, 0, .88], .07, 4), .014, F) for p, q in zip(tops, tops[1:])]
+        tops = [P(a0+da*(i+.5), r-wide+.07, h*(i+1)) for i in range(0, N-1, 2)]
+        for p in tops: craft.turned(m, p, (0, 0, 1), [(0, .050), (.02, .046), (.035, .020), (.30, .015), (.33, .028), (.36, .030), (.39, .016), (.62, .015), (.65, .026), (.68, .016), (.86, .015), (.90, .022)], I, 'worn', 7)
+        for p, q in zip(tops, tops[1:]): craft.member(m, p+[0, 0, .92], q+[0, 0, .92], .075, .055, WH, 'beam1', seed=int(p[2]*9), col=.66); rod(m, p+[0, 0, .345], q+[0, 0, .345], .010); rod(m, p+[0, 0, .665], q+[0, 0, .665], .010)
     if well:                                                                 # a rail at the edge of the well
         a0, a1 = sorted(well); A_ = np.linspace(a0, a1, 7); pts = [P(a, r-wide-.10, 0) for a in A_]; [joinery.turn(m, p, (0, 0, 1), joinery.BALUSTERS['spindle'], WH, r=.045, h=.90, sides=8) for p in pts]; [craft.member(m, p+[0, 0, .93], q+[0, 0, .93], .09, .07, WH, 'beam1', seed=i, col=.8) for i, (p, q) in enumerate(zip(pts, pts[1:]))]; [m.solid((p+q)/2+[0, 0, .5], (.1, float(np.linalg.norm(q-p)), 1.), (a+b)/2) for p, q, a, b in zip(pts, pts[1:], A_, A_[1:])]
     if last:
@@ -101,13 +103,13 @@ def roundboards(m, r, ri, inside, seed=0):
         y += b
     for k, x in enumerate(np.arange(-r+.45, r, .82)):
         ys = np.arange(-r, r, .1); ok = [math.hypot(x, v) < (ri+.1 if inside and inside(math.atan2(v, x) % TAU) else r+.1) for v in ys]; seg = [v for v, o in zip(ys, ok) if o]
-        if seg: craft.member(m, (x, seg[0]-(.22 if abs(seg[0]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), (x, seg[-1]+(.22 if abs(seg[-1]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), .17, .22, W, f'beam{k % 2}', seed=k, col=.58)
+        if seg: craft.member(m, (x, seg[0]-(.22+min(.5, .14*abs(x)/max(.3, math.sqrt(max(.01, r*r-x*x)))) if abs(seg[0]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), (x, seg[-1]+(.22+min(.5, .14*abs(x)/max(.3, math.sqrt(max(.01, r*r-x*x)))) if abs(seg[-1]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), .17, .22, W, f'beam{k % 2}', seed=k, col=.58)
 
 
 def sealamp(r=.62, high=1.55, seed=0):
     """The great lamp: a bronze dish on three lion-footed legs, a cage of glass over it in eight leaves, a cowl with a turned cap. Its flame stands at `m.flame`."""
     m = Mesh(); n = 8
-    for i in range(3): a = TAU*i/3+.3; craft.bent(m, [P(a, r*.35, .62), P(a, r*.75, .48), P(a, r*.92, .20), P(a, r*1.12, .03)], .07, .05, B, 'bar'); craft.turned(m, P(a, r*1.14, 0), (0, 0, 1), [(0, .09), (.04, .095), (.08, .05)], B, 'plate', 8)
+    for i in range(3): a = TAU*i/3+.3; craft.bent(m, [P(a, r*.35, .62), P(a, r*.75, .48), P(a, r*.92, .20), P(a, r*1.12, .03)], .15, .11, B, 'bar', arris=.02, taper=.8); craft.turned(m, P(a, r*.95, .30), P(a, 1, .4), [(0, .09), (.03, .10), (.06, .06), (.075, .01)], B, 'plate', 10); craft.turned(m, P(a, r*1.14, 0), (0, 0, 1), [(0, .14), (.05, .15), (.10, .10), (.13, .05)], B, 'plate', 10)
     craft.turned(m, (0, 0, .46), (0, 0, 1), [(0, .05), (.03, .16), (.06, .12), (.14, .20), (.24, r*.82), (.32, r*1.04), (.36, r*1.08), (.385, r*1.0)], B, 'plate', 20); z0, z1 = .86, .86+high
     for i in range(n):
         a, b = TAU*i/n, TAU*(i+1)/n; p, q = P(a, r, z0), P(b, r, z0); e = [0, 0, high]; m.quad('iwglass', p, q, q+e, p+e, [(0, 0), (1, 0), (1, 1), (0, 1)], 1.); m.quad('iwglass', q, p, p+e, q+e, [(0, 0), (1, 0), (1, 1), (0, 1)], .8); m.beam('iwmetal', p-[0, 0, .03], p+e, .05, .05, uvrow=(B.v('bar', 0), B.v('bar', 1)))

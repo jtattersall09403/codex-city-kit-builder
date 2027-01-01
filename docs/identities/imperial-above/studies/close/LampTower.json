@@ -7,13 +7,13 @@
   "reef-light-8.jpg"
  ],
  "renders_sha": [
-  "5fd934a9e016dbf3c4fb9f5ad45e4625f01e64d6af8329eb225eb855bf087376",
-  "55ba5aeba063310c06a16c183abad3d91dcaf6c4faf1fe0b3f44cfa283bfcc5e",
-  "fb78a56d6d679f2f95577d5b010c5852590881ed20dd705f4e6aec5fc63323eb"
+  "43e5e8a30f4c631b194340dd10496cef2c73d05d08536a1c9cd727bc600e0cbf",
+  "d18a5f9758f6d89dca9bf0c9231bc07dfc85310e772fa33468da84ea8fbefd91",
+  "5da60b3a268de92075bcec50f871a724417754df4bc042a2801e9fc92bbc2730"
  ],
  "whole": {
-  "says": "Ours is a full round room with good masonry and net, but evenly lit walls show slatted brick, less massive stone, and wall hangings are sparse and flat",
-  "score": 75
+  "score": 80,
+  "says": "Study richer in deep stonework, the open stairwell and wall trophies; ours has good flags, fireplace, nets and roof, but long plain brick walls, flat cloths, a blocky stair."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     5.0
    ],
    "render": 1,
-   "there": "voussoir arch round a plank door in thin brick",
-   "says": "study has huge pitted mossy blocks about the arch; ours is a plain ring",
-   "score": 70
+   "there": "voussoir arch and quoined jambs round a plank door",
+   "says": "Study richer: huge pitted mossy stones with deep joints; our ring stones are thin, pale and smooth.",
+   "score": 79
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "plank ceiling, beams, line of cloths, net",
-   "says": "near equal; cloths are stiffer and flat",
-   "score": 86
+   "there": "beams and boards, hung cloths on a rope, large net, lantern",
+   "says": "Near in content; our cloths are stiff flat rectangles with no folds.",
+   "score": 83
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     5.8
    ],
    "render": 2,
-   "there": "stone window, arch, hanging cones of netting",
-   "says": "window good; the hanging nets read as stiff cones",
-   "score": 78
+   "there": "stone-framed window, second arch, hanging root and conical nets, beams",
+   "says": "Near in stonework; the cone-shaped hanging things read as lampshades and are cruder than net and fish.",
+   "score": 80
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.5
    ],
    "render": 3,
-   "there": "brick wall with moss tufts",
-   "says": "courses jut as thin ragged slats with broken edges; less solid than even bonded brick",
-   "score": 78
+   "there": "plain brick wall with moss tufts",
+   "says": "Study richer: rounded bricks with firm mortar; ours read as thin ragged slats with shifted rows.",
+   "score": 82
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "plank door in stone jambs",
-   "says": "good jambs, but no depth beyond, no rope or bucket",
-   "score": 70
+   "there": "plank door with iron straps in a stone surround",
+   "says": "Study richer in depth: open passage, well rope and bucket; our door and surround are sound but shallow.",
+   "score": 80
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.8
    ],
    "render": 2,
-   "there": "window, banner, barrels, stand-in table",
-   "says": "no roots or niche; wall less layered",
-   "score": 70
+   "there": "ship wheel, stone window, roots, table and barrels before brick",
+   "says": "Study fuller: candle niche, shield, thick roots; our root is one thin bare branch.",
+   "score": 81
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone fireplace with voussoir arch and crane",
-   "says": "well built; bare crane with no pot, sparse irons",
-   "score": 81
+   "there": "voussoir fireplace with mantel and chimney, grate, logs",
+   "says": "Study richer: pot on the crane, fire irons, bigger fire; ours has an empty crane and a plain bar grate.",
+   "score": 82
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.8
    ],
    "render": 2,
-   "there": "one flat banner on brick with broken wood scraps beside it",
-   "says": "study has torn banner, shield, sword, candle bracket and ivy",
-   "score": 55
+   "there": "one ship wheel and a small bracket on brick",
+   "says": "Study richer: banner, shield, sword, candle shelf, ivy; our wall holds one thin wheel and a broken-looking bracket.",
+   "score": 66
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.9
    ],
    "render": 2,
-   "there": "stone stair with rope rail",
-   "says": "stepped blocks jagged and ill-fitted at the ends; rope rail plain against wrought scrolls",
-   "score": 76
+   "there": "curved stair of stone blocks with post and rope rail",
+   "says": "Study richer: dressed treads and scrolled iron rail; ours is sawtooth blocks with no tread edge and thin sticks for posts.",
+   "score": 72
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 2,
-   "there": "stacked casks on flags",
-   "says": "near equal in surface and depth",
-   "score": 87
+   "there": "stacked barrels on large flags by the wall",
+   "says": "Crates and barrels are stand-ins; flags near the study.",
+   "score": 88
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.9
    ],
    "render": 1,
-   "there": "flat rug on flags",
-   "says": "flags good; rug a flat sheet against reed mat with relief and straw",
-   "score": 77
+   "there": "flat striped rug on flags before the hearth",
+   "says": "Flags near; study rush mat has relief and ends, ours rug is a flat printed sheet.",
+   "score": 81
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     6.4
    ],
    "render": 3,
-   "there": "round stone dado below brick",
-   "says": "no capping course; blocks smeared at edges",
-   "score": 79
+   "there": "curved dado of large blocks under brick, window sill",
+   "says": "Near: study dado has a projecting capping course; ours meets the brick flush and plain.",
+   "score": 83
   }
  ],
- "whole_sha": "c91005b41f2551c519d5c98da23680736e6503cd5bd53a3558bc6eed0ea1276e"
+ "whole_sha": "585e30655186aaea39439496ae0f6dab03634d77d3e7debeabb72c94bf78a263"
 }

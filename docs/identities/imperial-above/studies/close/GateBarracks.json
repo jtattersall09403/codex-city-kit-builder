@@ -6,27 +6,27 @@
   "flooded-fort-9.jpg"
  ],
  "renders_sha": [
-  "d3678536fc69e053e0c5f7baf1b1575814018533ada91998cb69b0b761183b61",
-  "65c18e26ee404005992f8061394484dd37f04890d2571c91073e23cc064a6bae"
+  "af1b7db6e74fb9b67ad747c4d90e4f938e0585ac4af874a51321006adee0c6dc",
+  "f26772fd42a13c5753ba576fd7f94e496b3e7d4f44afe8078cdf832e2128db05"
  ],
  "whole": {
-  "says": "Ours is a well-made timber-roofed hall, but one shallow box: the study has layered bays, piers and many hung and stacked goods",
-  "score": 73
+  "score": 83,
+  "says": "Study richer in masonry depth and in dressing on walls and overhead; ours has good stone, brick, flags and door, with a flat orange window pane, tiled beam grain and barer upper walls."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "near pier of large dressed blocks with deep dark joints, chamfered arris, brick and stone band beyond",
    "ours": [
-    0,
-    1.6,
-    1.8,
-    10
+    8.6,
+    2.8,
+    10,
+    8.8
    ],
-   "render": 1,
-   "there": "stone door surround and plank door",
-   "says": "good rough stone; shallower, with no great chamfered pier face",
-   "score": 76
+   "render": 2,
+   "there": "right-hand stone pier of dressed blocks over a stone ledge",
+   "says": "Study a little richer: a chamfered arris and clean deep joints; our pier is lumpy, its blocks unevenly stacked, half hidden by hung gear.",
+   "score": 83
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "timber beams, curved braces and boards",
-   "says": "less depth and incident than the study (vaults not counted): no roots or high window; beam grain repeats",
-   "score": 72
+   "there": "timber beams, boards, curved braces, brick and corbel course",
+   "says": "Study richer: ribbed brick vaults with roots and window; our beams show a repeating tiled grain.",
+   "score": 80
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     5.6
    ],
    "render": 1,
-   "there": "shelves, line of cloths, leaded arched window",
-   "says": "window is rich; the line is four identical rags, wall otherwise thin",
-   "score": 77
+   "there": "arched leaded window with voussoirs, corbel, two shelves of crocks, brick",
+   "says": "Study a little richer overhead and hung goods; our window pane is a flat even orange card.",
+   "score": 84
   },
   {
    "square": "A4",
@@ -66,23 +66,23 @@
     4.2
    ],
    "render": 1,
-   "there": "corbel stone and timber brace with lantern",
-   "says": "two plain blocks against a moulded capital, springers, moss and string course",
-   "score": 66
+   "there": "corbelled stone capital carrying a curved timber brace, lantern",
+   "says": "Near: both have a real springing; study has more stones meeting and moss.",
+   "score": 86
   },
   {
    "square": "B1",
    "shows": "massive ashlar pier close up with an iron-worn ring of stone, brick beyond",
    "ours": [
-    0,
+    8.9,
     1.5,
-    2.4,
-    6.5
+    10,
+    7
    ],
-   "render": 1,
-   "there": "stone door surround",
-   "says": "rough blocks read well; less massive, little staining at the joints",
-   "score": 76
+   "render": 2,
+   "there": "stone pier beside a window arch, lantern and rope",
+   "says": "Study richer: big crisp ashlar with joints and an iron ring stone; our blocks are irregular and blurred in the light.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "stone hearth and chimney breast with fire",
-   "says": "chimney is rich stone; cooking gear slight, no cauldron on its crane",
-   "score": 80
+   "there": "voussoir hearth under a stepped stone chimney, fire, bare crane",
+   "says": "Near: our chimney is a good large form; no pot hangs on the crane and the fire bed is thin beside the cauldron and fire ring.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "two shelves of pots and one barrel",
-   "says": "study has cask rack, hung coats, crowded shelves; our wall is half empty",
-   "score": 60
+   "there": "two bracket shelves of crocks, one barrel, sacks, stone dado",
+   "says": "Study richer in fullness: cask rack, hung coats, mixed vessels; ours repeats one jug and leaves the wall beside bare.",
+   "score": 78
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     8
    ],
    "render": 2,
-   "there": "window wall behind stand-in bunks (bunks not counted)",
-   "says": "window and dado as rich; brick without tallies or stain",
-   "score": 85
+   "there": "arched window wall and dado behind the bunks",
+   "says": "Bunk is a stand-in; wall near in make, study adds tallies and wear on the brick.",
+   "score": 86
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.4
    ],
    "render": 2,
-   "there": "stepped stone ledge at the wall foot",
-   "says": "overlapping rough slabs with gaps and smeared sides, no clean chamfered plinth",
-   "score": 68
+   "there": "stepped stone ledge and curb at the wall foot",
+   "says": "Study richer: one clean chamfered plinth; our courses have black gaps and jut unevenly.",
+   "score": 81
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "irregular flags with straw and moss",
-   "says": "close to equal; joints a little shallower",
-   "score": 87
+   "there": "irregular flags with straw, bench",
+   "says": "Near; study adds a wet patch and a plinth at the wall; our flags look smeared in places.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "flags under stand-in table",
-   "says": "flags good, surface smeared and paler, joints less crisp",
-   "score": 83
+   "there": "irregular flags under trestle and bench",
+   "says": "Near: study joints are crisper and the stones more worn; ours glossy and soft.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     9.2
    ],
    "render": 2,
-   "there": "flags and wall base by stand-in bunk",
-   "says": "floor near equal",
-   "score": 85
+   "there": "flags at the bunk foot",
+   "says": "Bunk is a stand-in; floor near the study in relief, slightly smoother.",
+   "score": 88
   }
  ],
- "whole_sha": "ff0ba63137704a4885ead862a81262347fd8b546912634234fe92de75debb852"
+ "whole_sha": "5a8673e65b62a0dcd47899aedfb75e1669e7a0e7f30c6eeec0093763c9efaaa8"
 }

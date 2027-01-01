@@ -7,42 +7,42 @@
   "drowned-street-9.jpg"
  ],
  "renders_sha": [
-  "d98886068ae22d07a32167e6eefbe9633483414b4834b2403bdee721643d9292",
-  "cb629fd88097bc120be6b6b7c98d5f3cbb4e8bed50de5b4f48ae5934ff531bca",
-  "0bd7b273329bf0efed20f49f640c6745d202c9febd66fd453f581455f06dc0fc"
+  "b226901b967b6fdd57d1256fd781acafde01aa75ad9ccb8819c2fb25999a3504",
+  "9fac4de6db8116b679b24f6d93eaed0919022e9944778ffd82befedb26a71104",
+  "56c4d8ea08e4493d97155d03817fa62892fee6072c00fbd6b2756605c93ed410"
  ],
  "whole": {
-  "says": "study warm, dense room; ours a pink-walled hall with fireplace, lattice windows, cornice",
-  "score": 85
+  "score": 92,
+  "says": "Study is a little richer in fullness and hung detail: shelves and ceiling laden with goods and iron hooks, braces on the posts. Ours is as rich in stonework, hearth and window frames, but upper floor is sparse and the ceiling boards are nearly black."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "plaster wall with painted frieze, stone arch head, timber post and curved braces",
    "ours": [
+    0.8,
     0,
-    0,
-    3.2,
-    4
+    4.6,
+    4.4
    ],
    "render": 3,
-   "there": "stone arch head, hanging lantern, bracket plate, frieze beyond",
-   "says": "Study's arch is clean with a timber post and curved braces. Ours has streaked smeared sides on the voussoirs, open slots between stones, a flat bracket plate and stray bars on the lantern.",
-   "score": 68
+   "there": "stone arch, hung lantern, frieze and hanging cloths",
+   "says": "Ours as rich in stone and ironwork; the arch's underside steps in square blocks instead of cut voussoirs, and its stone is washed pale and flat.",
+   "score": 93
   },
   {
    "square": "A2",
    "shows": "beamed plank ceiling with braces, iron hooks with hanging strings, lantern, cobweb",
    "ours": [
-    1.8,
     0,
-    6.6,
-    3
+    0,
+    5.6,
+    3.6
    ],
-   "render": 3,
-   "there": "lantern, cloths pegged on a rope line, little ceiling",
-   "says": "Study richer: beamed plank ceiling, braces, hooks with strings of shells, cobweb. Ours has flat cloths and almost no ceiling structure.",
-   "score": 75
+   "render": 1,
+   "there": "beamed ceiling over a dentil cornice and stone lintel",
+   "says": "Study richer in the ceiling itself: curved braces, pegs, iron hooks with strings, cobweb. Ours has plain straight beams on dark boards, though the cornice is rich.",
+   "score": 85
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     2.6
    ],
    "render": 1,
-   "there": "beamed plank ceiling over a stone dentil cornice",
-   "says": "Ceiling is sound, with a cornice; nothing hangs from it and it reads very dark and uniform; study has hooks, hung gear, stair head.",
-   "score": 84
+   "there": "beams, dark boards, a hung net and dentil cornice",
+   "says": "Study richer: board grain reads, iron hooks with hung things. Ours boards go nearly black with little grain or joint to see.",
+   "score": 85
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.4
    ],
    "render": 1,
-   "there": "beams, post on a stone corbel with iron strap, cornice, window head",
-   "says": "Comparably built; ours lacks the curved brace and the beam end swells oddly into the post.",
-   "score": 84
+   "there": "post on a stone corbel with iron band, beams, cornice, window head",
+   "says": "Ours as rich or richer: corbel, cornice, cracked plaster; lacks only the curved brace.",
+   "score": 98
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.8
    ],
    "render": 1,
-   "there": "stone fireplace with arched mouth and fire",
-   "says": "As rich in depth and courses; blocks a little uniform and box-like. Bust not counted.",
-   "score": 94
+   "there": "stone fireplace with arched mouth, corbelled breast and fire",
+   "says": "Ours richer in form and depth than the niche.",
+   "score": 100
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     10
    ],
    "render": 3,
-   "there": "side table with candles, peg rail with ropes and a net, frieze low on wall",
-   "says": "Study far fuller: counter, shelf unit of goods against frieze. Ours has no shelving or counter here and broad bare plaster.",
-   "score": 65
+   "there": "two bracket shelves with jars and a side table with candles",
+   "says": "Study much fuller: three shelves packed with goods against a patterned back, and a laden counter. Ours has two thin shelves with a few jars on a bare wall.",
+   "score": 75
   },
   {
    "square": "B3",
@@ -110,8 +110,8 @@
     5.9
    ],
    "render": 1,
-   "there": "lattice window in dressed stone surround",
-   "says": "As well made as the slatted window. Ladder stair left out.",
+   "there": "leaded window in a moulded stone surround over a rail",
+   "says": "Ours as rich in the frame; the panes are a flat even glow with no depth behind.",
    "score": 96
   },
   {
@@ -124,9 +124,9 @@
     6.4
    ],
    "render": 1,
-   "there": "post on a stone block, hung woven cloth, frieze, cracked plaster",
-   "says": "Study's frieze is crisp and post runs to the floor; ours post stub ends in a block overlapped by the cloth, frieze faded and cut.",
-   "score": 76
+   "there": "wall post on a stone corbel, painted frieze, hanging weave, cracked plaster",
+   "says": "Near equal; the hung weaving is a dead-flat sheet with no fold or edge thickness, and the post hangs as a short stub.",
+   "score": 91
   },
   {
    "square": "C1",
@@ -138,23 +138,23 @@
     5.4
    ],
    "render": 2,
-   "there": "stone sill, cracked plaster with exposed brick",
-   "says": "As rich or richer in wear and depth.",
-   "score": 98
+   "there": "stone window sill, cracked plaster with bare brick",
+   "says": "Ours as rich or richer in wear and relief.",
+   "score": 100
   },
   {
    "square": "C2",
    "shows": "carved cabinet side, patterned counter foot, rug on board floor",
    "ours": [
-    1.6,
-    6.6,
-    5.6,
-    10
+    0.2,
+    2.8,
+    4.6,
+    7.8
    ],
-   "render": 1,
-   "there": "board floor, hearth slab, striped rug (stand-ins for furniture)",
-   "says": "Floor and hearth well textured; rug plain stripes against a patterned one. Cabinet and counter not counted.",
-   "score": 94
+   "render": 2,
+   "there": "board floor, striped rug, turned newel post",
+   "says": "Study richer: carved panels in relief beside the floor. Ours newel and rail are smooth shapes with a straw-like stripe texture and no carving; boards are good.",
+   "score": 82
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 3,
-   "there": "board floor with striped rug, chair stand-in",
-   "says": "Floor comparable; boards read a little flat and dark.",
-   "score": 93
+   "there": "board floor and stone skirting with rug and chair",
+   "says": "Boards near equal; ours darker with less worn grain and edge relief than the study's.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "dark board floor, stone pier, jar stand-in",
-   "says": "Crate, amphora, chest are loose things; floor only, darker and flatter than study's with less wear.",
-   "score": 90
+   "there": "board floor, stone pier, one amphora on a stand",
+   "says": "Study much fuller: crate with straw, iron chest, stacked jars. Ours corner holds one jar and bare floor.",
+   "score": 76
   }
  ],
- "whole_sha": "2393a9e927ff0f0e75cb0b10d92632e0123abbcd8ee28b4b9e9e8e29896968ce"
+ "whole_sha": "07958d274b390c22b7d0f7dc468cf48737e4024cada4add5d55a6f8cfb200e4d"
 }

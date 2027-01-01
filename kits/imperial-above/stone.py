@@ -51,13 +51,13 @@ TONES = (((.80, .79, .74), .44), ((.66, .67, .65), .20), ((.90, .76, .56), .11),
 CLAY = (((.74, .37, .27), .36), ((.56, .27, .21), .24), ((.84, .47, .33), .16), ((.42, .23, .20), .14), ((.66, .42, .32), .10))
 
 
-def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .046), tol=.05, skip=(), mat='iwstone', dark=.40, col=1., brick=False):
+def faced(m, to, back, seed=0, high=(.24, .42), long=(.36, .98), proud=(.016, .046), tol=.05, skip=(), mat='iwstone', dark=.74, col=1., brick=False):
     """Real stones over every painted one: each course its own height, each stone its own length, shade and lean, its edges rubbed off, standing out of a deep joint. 10 triangles a stone, 40 a square metre.
     to(P) -> (s, z, d): along the wall, up, and out from its face; back(s, z, d) -> points. Only what is painted on that face is covered, so an opening, a torn crown and a band of brick stay as they are. skip: [(z0, z1)] left bare."""
     import shapely as sh
     if mat not in m.parts: return m
     g = rnd(seed, 161); shp, keep = [], []; tones = CLAY if brick else TONES
-    if brick: high, long, proud, mat, dark = (.076, .088), (.19, .27), (.004, .016), 'iwbrick', .46          # bricks: thin courses, their heads left to the joint; 250 triangles a square metre
+    if brick: high, long, proud, mat, dark = (.076, .088), (.19, .27), (.004, .016), 'iwbrick', .92          # bricks: thin courses, their heads left to the joint; 250 triangles a square metre
     for P, U, C_, N in m.parts[mat]:
         P = np.asarray(P, float); q = P.reshape(-1, 3, 3); s, z, d = to(q.reshape(-1, 3)); Q = np.stack((s, z, d), -1).reshape(-1, 3, 3); n = np.cross(Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0]); ok = (np.abs(Q[..., 2]) < tol).all(1) & (np.abs(n[:, 2]) > .9*np.linalg.norm(n, axis=1)) & (np.ptp(Q[..., 0], axis=1) < 4.3); out = back(Q[:, :, 0].mean(1), Q[:, :, 1].mean(1), np.full(len(Q), .1))-back(Q[:, :, 0].mean(1), Q[:, :, 1].mean(1), np.zeros(len(Q))); w = np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); ok &= (w*out).sum(1) > 0; shp += [sh.Polygon(t[:, :2]) for t in Q[ok] if abs(np.cross(t[1, :2]-t[0, :2], t[2, :2]-t[0, :2])) > 1e-5]
         C_ = np.array(C_, float); c = C_.reshape(-1, 3, C_.shape[-1]) if C_.size == len(q)*3*C_.shape[-1] else None
@@ -221,6 +221,15 @@ def seat(long=1.5, deep=.46, high=.45, seed=0, cushions=((.34, .12, .10), (.16, 
     return m
 
 
+def roundel(m, at, out, r, g):
+    """A carved disc let into a hood or a wall: a beaded rim, a ring of leaves, a boss. It stands a hand out of its stones."""
+    S_ = craft.Stock('iwdress', {'a': (0., .5)}, BAY, 'stone'); at, o = np.asarray(at, float), craft.unit(np.asarray(out, float)); t = craft.unit(np.cross((0, 0, 1.), o)); u = np.cross(o, t); craft.turned(m, at-o*.10, o, [(0, r*1.04), (.10, r*1.04), (.125, r*.98), (.115, r*.84), (.085, r*.80), (.090, r*.36), (.13, r*.30), (.155, r*.16), (.16, .004)], S_, 'a', 24, 1.02*WARM)
+    for i in range(18): v = math.tau*i/18; craft.turned(m, at+(t*math.cos(v)+u*math.sin(v))*r*.91+o*.010, o, [(0, .018), (.012, .016), (.020, .004)], S_, 'a', 6, .96*WARM)
+    for i in range(10):
+        v = math.tau*i/10; d = t*math.cos(v)+u*math.sin(v); e = np.cross(o, d); a_, b_, c_ = at+d*r*.34-o*.012, at+d*r*.78-o*.010, at+d*r*.58+o*.026
+        for s in (-1, 1): T.facing(m, 'iwdress', [a_, at+d*r*.58+e*s*r*.15-o*.012, b_, c_], o+e*s*.5, None, (1.05 if s > 0 else .88)*WARM)
+
+
 def seghead(m, x, z1, a, y=0., f=1, g=None, rise=.22, over=.30, n=9, mat='iwdress'):
     """A low arch of nine wedges over a door whose leaf is cut to it: its crown is at z1, and it covers the square corners of the hole behind."""
     g = g or rnd(3, 77); VV = np.linspace(0, math.pi, n+1); s = z1-rise
@@ -283,6 +292,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
     if dress:                                                               # both=False: nobody gets behind this wall, so its back is left plain
         for y, f, _ in faces if k != 'slit' and not thin else faces[:1]:
             yb = y-f*.05 if f > 0 else y+.05; d = .22; yy = y+(.05 if f > 0 else -.05); z = max(z0, FOOT); j = 0
+            [m.box('iwstone', (x+q*(a+.06), t/2 if thin else yy, z), (.10, (t if thin else d)+.02, top_-z), 0, .55, skip='tb') for q in (-1, 1)]
             while z < top_-.05:                                             # jambs, long and short
                 hh = min(g.uniform(.26, .42), top_-z); hh = top_-z if top_-z-hh < .16 else hh; b = (.30 if j % 2 else .19)*(1.25 if big else 1.); [block(m, (x+q*(a+b/2-.022), t/2 if thin else yy, z), (b, t+.13 if thin else d, hh-.006), arris=.026, jag=.005, seed=int(g.integers(99)), skip='' if k in ('window', 'casement', 'slit', 'niche') else 'b', col=g.uniform(.82, 1.10)*WARM) for q in (-1, 1)]; z += hh; j += 1
             if not h['round']:
@@ -298,6 +308,10 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
     if k == 'window' and h.get('bars', True):
         for i in range(1, 4): q = -a+w*i/4; rod(m, (x+q, .16, z0-.02), (x+q, .16, top_+(math.sqrt(max(a*a-q*q, 0))*(z1-top_)/a if h['round'] else 0)+.02), .019, I, 'bar', sides=5, heads=(False, False))
         for z in (z0+.36, z0+.80): m.beam('iwmetal', (x-a-.03, .16, z), (x+a+.03, .16, z), .045, .022, uvrow=(I.v('strap', 0), I.v('strap', 1)))
+    if k == 'window' and h.get('bars', True):
+        for i in range(1, 4):
+            for z in (z0+.36, z0+.80): q = -a+w*i/4; craft.turned(m, (x+q, .16, z-.035), (0, 0, 1), [(0, .022), (.012, .034), (.035, .040), (.058, .034), (.07, .022)], I, 'worn', 7)
+            craft.turned(m, (x-a+w*i/4, .16, z0-.005), (0, 0, 1), [(0, .040), (.03, .036), (.05, .022)], I, 'worn', 7)
     if h.get('glass', k in ('window', 'casement')):
         y = .34; P = [(x-a, y, z0), (x+a, y, z0), (x+a, y, z1), (x-a, y, z1)]; m.quad('iwglass', *P, [(0, 0), (1, 0), (1, 1), (0, 1)], h.get('lit', .55))
         if k == 'casement': [m.beam('iwwood', p_, q_, .065, .07, uvrow=(WH.v('beam1', .1), WH.v('beam1', .9)), col=.72) for p_, q_ in (*[((x+q, y-.02, z0), (x+q, y-.02, z1)) for q in (-a+.03, 0, a-.03)], *[((x-a, y-.02, z), (x+a, y-.02, z)) for z in (z0+.03, z0+h['h']*.62, z1-.03)])]
@@ -661,6 +675,14 @@ def fireplace(w=1.5, high=3.4, seed=0, hood='stone', kettle=True, id='hearth', g
         T.facing(m, 'iwdress', [(q*(a+.34), -o+.02, lin-.1), (q*(a+.34), 0, lin-.1), (q*(a+.34), 0, lin+.40), (q*(a+.34), -o+.02, lin+.40)], (q, 0, 0), None, .8)
     block(m, (0, -o/2-.10, lin+.38), (w+1.06, o+.30, .10), arris=.035, seed=7, skip=''); block(m, (0, -.62, -.06), (w+1.3, 1.2, .12), arris=.04, seed=8, skip='b', jag=.01, col=.9)
     soot = lambda z: np.array([.42, .38, .34])*(.75+.25*min(1, z)); m.quad('iwbrick', (-a, -.02, .0), (a, -.02, .0), (a, -.02, lin), (-a, -.02, lin), None, np.array([.34, .30, .28])); [T.facing(m, 'iwbrick', [(q*a, -o, 0), (q*a, 0, 0), (q*a, 0, lin), (q*a, -o, lin)], (-q, 0, 0), None, np.array([.44, .38, .34])) for q in (-1, 1)]
+    hoodmould(m, (0, sp), (a, rise), .30, -o, 1, g, n=19)
+    for i in range(max(7, round((w+1.0)/.20))): n_ = max(7, round((w+1.0)/.20)); block(m, ((i-(n_-1)/2)*(w+.96)/n_, -o-.115, lin+.285), (.095, .13, .095), arris=.014, seed=i % 5, skip='', col=.98*WARM)          # teeth under the shelf
+    roundel(m, (0, -o*.80-.03, lin+.48+(high-lin-.48)*.30), (0, -1, .12), min(.27, a*.36), g)
+    for i, (k_, L_) in enumerate((('poker', .92), ('shovel', .86), ('tongs', .88))):          # the irons, stood against the jamb
+        x = a+.42+.07*i; p0, p1 = np.array([x, -.34+.03*i, .012]), np.array([x+.02, -.05, L_]); rod(m, p0+(p1-p0)*(.16 if k_ == 'shovel' else 0), p1, .009); craft.turned(m, p1, p1-p0, [(0, .010), (.02, .022), (.05, .014), (.07, .004)], B, 'worn', 7)
+        if k_ == 'shovel': craft.member(m, p0, p0+(p1-p0)*.20, .12, .010, I, 'plate', arris=.002)
+        if k_ == 'tongs': rod(m, p0+[.035, 0, 0], p0+(p1-p0)*.72, .007)
+    if kettle: q_ = np.array([-.02, -.30, .58]); craft.turned(m, q_, (0, 0, 1), [(0, .05), (.012, .11), (.07, .165), (.15, .18), (.23, .158), (.25, .172), (.262, .168), (.25, .145), (.10, .15)], I, 'plate', 16, .62); [rod(m, q_+[s_*.165, 0, .235], q_+[0, 0, .44], .006) for s_ in (-1, 1)]; rod(m, q_+[0, 0, .43], q_+[0, 0, .60], .008)
     z0, z1 = lin+.48, high; mt = FINISH[hood]; K = np.linspace(0, 1, 6); wd = (a+.38)*(1-.50*K**.75); dp = (o+.02)*(1-.50*K**.8); zz = z0+(z1-z0)*K; k_ = 4. if mt in ('iwrose', 'iwlime') else BAY
     if mt in ('iwstone', 'iwbrick'):                                        # courses of stone drawing in to the ceiling
         nc = max(5, round((z1-z0-.16)/.30)); ze = np.linspace(z0+.10, z1-.05, nc+1)

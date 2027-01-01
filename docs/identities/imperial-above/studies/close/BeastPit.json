@@ -7,13 +7,13 @@
   "cage-watch-8.jpg"
  ],
  "renders_sha": [
-  "38016929be92127bcaf8716cbad2e4be700f2ac21d2118fa8bda3932e51bd452",
-  "48de92d525486e5762ee88d5ed0a54737ed2a3510ed7634c9c287360b67103e5",
-  "6488d1db7785658b897fe3510805a91493289ead0153c52dcda06c86e0054f7b"
+  "af8862ac11588ad1eabace68e662eb458a3c7cf1a0df7fdae3ad44571eada936",
+  "9b5c7b0ae8422f388b74df2f35b2488e1233f689b7de73c6928b2d6d70e0164e",
+  "fb872f3daae1f0d236fd7e04e1d7222badb0444222ea8c74e5974580a0a1ec1b"
  ],
  "whole": {
-  "says": "Ours is richly built: radial timber roof and grate, brick over stone, pilasters, barred cells, cages. The study has more depth in levels and deeper, more modelled features; our walls are shallow one-storey bays.",
-  "score": 91
+  "says": "Ours is full and well made: radial timber roof, grate, corbelled piers, brick vaulting, cages, cells. The study has more depth (tiers, deep niches, ring mounts, webs and growth); ours floor is broad and empty.",
+  "score": 93
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.5
    ],
    "render": 3,
-   "there": "Small arched niche with stone voussoir ring and candle in brick",
-   "says": "Study richer: deep round reveal, thick ring, lining, hung lamp and vessels, trailing plant; ours is a shallow flat-backed recess, bright and plain",
-   "score": 74
+   "there": "Small arched niche with voussoirs and candle",
+   "says": "Study richer: deep thick ring, moss, trailing plant; ours is shallow and small with clean stone.",
+   "score": 88
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     2
    ],
    "render": 1,
-   "there": "Chain, ring and cage boss under timber beams",
-   "says": "Chain near equal, links a little thin and smooth; the study adds webs and a niche behind",
-   "score": 82
+   "there": "Forged chain, ring and boss over a cage before timber beams",
+   "says": "About equal.",
+   "score": 96
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.2
    ],
    "render": 2,
-   "there": "Corbelled stone capital with timber braces and iron straps",
-   "says": "Carved mass as rich; study has a worked pulley wheel with bracket and pin and webs, a finer mechanism than anything here",
-   "score": 84
+   "there": "Stepped corbel capital with curved timber braces",
+   "says": "As rich in another form.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     5.2
    ],
    "render": 3,
-   "there": "Niche, hung cloth, ledge and corbelled pillar against brick",
-   "says": "Near equal variety; our niche is much smaller and shallower than the study's and the pillar stands for its buttress",
-   "score": 85
+   "there": "Niche, banner, corbelled pier, ledge and brick wall",
+   "says": "About equal.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 3,
-   "there": "Curved stone ledges with moss and an iron ring; stand-in things on the shelf",
-   "says": "Near equal courses and wear; moss is a flat green tint and not growth",
-   "score": 90
+   "there": "Stone bench courses with mossed slab and ring",
+   "says": "About equal in courses and wear.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     4.2
    ],
    "render": 2,
-   "there": "Hanging strap cage with rivets and domed ribs",
-   "says": "Equal build; some strap faces read as white tin patches",
-   "score": 91
+   "there": "Hanging strap cage with rivets and domed top",
+   "says": "Study richer: forged section; ours straps are flat with white smeared patches that read as a texture fault.",
+   "score": 85
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     4.2
    ],
    "render": 1,
-   "there": "Hanging cage on ring and chain under beams",
-   "says": "Equal build, same white patches on straps",
-   "score": 92
+   "there": "Hanging strap cage on ring and chain",
+   "says": "Nearly equal; the same white patches on the straps.",
+   "score": 90
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Curved low stone kerb with stumps round a sand floor",
-   "says": "Study richer: continuous coped parapet with ring mounts beside a flagged ramp; ours is an uneven low kerb",
-   "score": 78
+   "there": "Low coped kerb and stumpy piers round the floor",
+   "says": "Study richer: heavy curved parapet, ring mounts, paved ramp; ours kerb is low with no iron.",
+   "score": 80
   },
   {
    "square": "C1",
@@ -138,22 +138,22 @@
     7.2
    ],
    "render": 3,
-   "there": "Ashlar and brick bay wall with a corbelled pillar and stone stumps",
-   "says": "Good block work; study has taller curved depth, ledges, mossy growth and a deep arched recess",
-   "score": 86
+   "there": "Curved block wall, brick above, corbelled pier",
+   "says": "About equal in relief and courses.",
+   "score": 95
   },
   {
    "square": "C2",
    "shows": "Flagged sunken floor with a stone altar slab, lamps on stands and wall discs",
    "ours": [
-    3.4,
-    4.4,
+    2.4,
+    5.4,
     6.8,
-    6.8
+    9.2
    ],
-   "render": 3,
-   "there": "Stone ledges and bench with a ring; stand-in things",
-   "says": "Study richer: a dressed altar slab, carved wall disc and flagged sunk floor; ours is plain ledge with no carved focus",
+   "render": 1,
+   "there": "Timber post, chain and shackle on a stone plinth",
+   "says": "Study richer as a centrepiece: dressed altar, disc, flagged floor; ours is one plain post (sand not counted).",
    "score": 76
   },
   {
@@ -166,9 +166,9 @@
     7.2
    ],
    "render": 3,
-   "there": "Coping blocks with greenish tint and a small iron ring",
-   "says": "Study richer: massive grained blocks, real moss tufts and a large forged ring on a plate; ours has a tiny ring and painted moss, texture stretched",
-   "score": 80
+   "there": "Coping stones with moss tint and a small ring",
+   "says": "Study richer: massive blocks with deep joints and a heavy ring mount; ours ring is tiny and moss a flat olive wash.",
+   "score": 86
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.6
    ],
    "render": 2,
-   "there": "Broken flags and kerb blocks before a barred cell",
-   "says": "Study's flags are large, crisp and deeply jointed; ours smear and show black gaps",
-   "score": 83
+   "there": "Irregular flags with open joints before a cell",
+   "says": "Nearly equal; ours flags are less crisp, joints read as black gaps.",
+   "score": 90
   }
  ],
- "whole_sha": "cea2face75695500b6f83715ff797acd337b301e1a1fcbd9de139d77e4dc7c6f"
+ "whole_sha": "e6efc321cc6e2f2e4c62f981ce2affb1096422a4a64f6c19bc200df6bc745a70"
 }

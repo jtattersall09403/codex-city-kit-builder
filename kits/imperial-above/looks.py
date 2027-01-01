@@ -28,7 +28,7 @@ ROSE = plaster.Plaster(base=(180, 134, 114), under=(150, 126, 104), washes=(((19
 LIME = replace(ROSE, base=(206, 200, 182), washes=(((190, 180, 156), .22), ((214, 208, 194), .16)), beneath='stone', beneathcolour=(118, 114, 102), fallen=.08, seed=175)
 OAK = wood.Wood(base=(98, 76, 54), grey=.42, smoke=.08, wear=.6, checks=1., knots=6, tool='hewn', moss=.12, depth=1.1, seed=177)
 FIBRE = fibre.Fibre(straw=(150, 128, 82), cane=(138, 116, 72), rope=(134, 112, 80), dark=(44, 34, 22), age=.5, weave='plain', strand=.014, seed=178)
-IRON = metal.of(metal.IRON, rust=.38)
+IRON = metal.of(metal.IRON, rust=.24)
 BRONZE = metal.of(metal.BRONZE, base=(104, 86, 52), skin=(70, 62, 42), green=.95, greencolour=(104, 150, 132), gloss=.6)
 SLATE = roof.Roof(shape='slate', base=(72, 78, 82), others=(((92, 94, 92), .3), ((56, 58, 64), .3)), across=16, down=14, askew=.7, broken=.35, vary=.75, moss=.4, mosscolour=(66, 78, 34), seed=5)
 TILE = roof.Roof(shape='barrel', base=(134, 80, 60), others=(((106, 64, 50), .3), ((154, 108, 82), .22), ((98, 74, 60), .12)), across=18, down=12, askew=.6, broken=.3, vary=.75, moss=.45, mosscolour=(78, 86, 40), grime=.7, seed=6)
@@ -53,7 +53,7 @@ W = craft.Stock('iwwood', wood.rows(), wood.METRES, hewn=.8); WH = craft.Stock('
 F = fibre.stock('iwfibre', coat=True); I = craft.Stock('iwmetal', metal.rows(0), metal.METRES, 'metal', metal.EDGED); B = craft.Stock('iwmetal', metal.rows(1), metal.METRES, 'metal', metal.EDGED)
 DYES = wares.dyes(CLOTH, 'iwcloth'); GLASS = craft.Stock('iwglass', {'pane': (.0, 1.)}, 1., 'glass'); WV = weave.stock('iwweave'); E = embers.stock('iwember'); R = craft.Stock('iwbark', grown.ROWS, 2.4)
 LOOKS = dict(iwbark=dict(gloss=18, spec=.18, solid='wood'), iwdress=dict(gloss=30, spec=.35), iwcloth=dict(gloss=12, spec=.1, solid='wood', cutout=True, two=True), iwstone=dict(gloss=30, spec=.35), iwbrick=dict(gloss=26, spec=.3), iwflag=dict(gloss=55, spec=.55), iwearth=dict(gloss=60, spec=.5, solid='dirt'), iwsand=dict(gloss=14, spec=.1, solid='dirt'), iwrock=dict(gloss=45, spec=.5, solid='stone'), iwrose=dict(gloss=20, spec=.16), iwlime=dict(gloss=20, spec=.16),
-             iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**metal.LOOK, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwtile=dict(gloss=28, spec=.3), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True), iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.), iwweave=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True), iwember=dict(gloss=10, spec=.05, glow=1.6))
+             iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**{**metal.LOOK, 'gloss': 26, 'spec': .28}, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwtile=dict(gloss=28, spec=.3), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True), iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.), iwweave=dict(gloss=10, spec=.06, solid='wood', cutout=True, two=True), iwember=dict(gloss=10, spec=.05, glow=1.6))
 [v.setdefault('sheet', f'ImperialAbove\\{k}') for k, v in LOOKS.items()]
 CUT = ('iwcloth', 'iwfibre', 'iwleaf', 'iwmoss', 'iwweave')
 

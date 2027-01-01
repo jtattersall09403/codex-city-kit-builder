@@ -65,9 +65,12 @@ def balcony(w=2.8, d=1.05, seed=0, stone=True):
     m.solid((0, -d/2, -.1), (w, d, .22)); [m.solid(((a[0]+b[0])/2, (a[1]+b[1])/2, .48), (abs(a[0]-b[0])+.12, abs(a[1]-b[1])+.12, .96)) for a, b in zip(C, C[1:])]; return m
 
 
-def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, front='loggia', fallen=.0, cover='iwtile', door=None, rise=2.0, tower_=None, windows=2, roof=True, paint=(.44, .58, .54), balcony_=True, torn=None):
+STONE_R = craft.Stock('iwdress', {k: (0., .5) for k in W.rows}, BAY, 'stone')
+
+
+def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, front='loggia', fallen=.0, cover='iwtile', door=None, rise=2.0, tower_=None, windows=2, roof=True, paint=(.44, .58, .54), balcony_=True, torn=None, way=()):
     """One villa of two storeys, its front to the south. front: loggia (three arches on columns with a gallery over it), plain (a balcony), bow (a projecting middle). door: the side whose upper middle window is a door. tower_: 'nw', 'ne'...: a look-out a storey higher.
-    fallen: the share of its roof that is gone; torn: a side whose wall has come down to the floor."""
+    way: the bays of a loggia's rail that are left open, for a walk or a boat to come in by. fallen: the share of its roof that is gone; torn: a side whose wall has come down to the floor."""
     m = Mesh(); g = rnd(seed, 531); z1 = up+high; foot = -down; t = .62; SD = dict(s=((-w/2, -d/2), 0., w), e=((w/2, -d/2), math.pi/2, d), n=((w/2, d/2), math.pi, w), w=((-w/2, d/2), -math.pi/2, d)); C = []
     for k, (at, yaw, L) in SD.items():
         n = max(2, round(L/3.0)) if k in 'sn' else max(2, round(L/3.4)); X = [(i+.5)*L/n for i in range(n)]; H_ = []; mid = n//2
@@ -92,7 +95,7 @@ def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, fron
     if front == 'loggia':                                                   # a gallery on columns out of the water, before the whole front
         n = max(3, round(w/2.7)); dl = 2.3; y = -d/2-dl
         for i in range(n+1): x = -w/2+.25+(w-.5)*i/n; lower = column(down+up-.25, .24, seed+i); m.add(lower, (x, y, -down)); m.add(column(high-1.10, .165, seed+i+9), (x, y, up+.02)); m.boxes[-1:] = m.boxes[-1:]
-        for i in range(n): x0, x1 = -w/2+.25+(w-.5)*i/n, -w/2+.25+(w-.5)*(i+1)/n; joinery.balustrade(m, (x0+.18, y, up+.02), (x1-.18, y, up+.02), STONE, 'vase', high=.84, every=.25, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid(((x0+x1)/2, y, up+.45), (x1-x0, .2, .9)); block(m, ((x0+x1)/2, y, up-.26), (x1-x0-.01, .46, .27), arris=.04, seed=i, skip='', jag=.008); block(m, ((x0+x1)/2, y, z1-1.08), (x1-x0-.01, .36, .26), arris=.035, seed=i+2, skip='', jag=.008)
+        for i in range(n): x0, x1 = -w/2+.25+(w-.5)*i/n, -w/2+.25+(w-.5)*(i+1)/n; i in way or (joinery.balustrade(m, (x0+.18, y, up+.02), (x1-.18, y, up+.02), STONE, 'vase', high=.84, every=.25, r=.058, newel=.12, rail=.12, ends=(False, False)), m.solid(((x0+x1)/2, y, up+.45), (x1-x0, .2, .9))); block(m, ((x0+x1)/2, y, up-.26), (x1-x0-.01, .46, .27), arris=.04, seed=i, skip='', jag=.008); block(m, ((x0+x1)/2, y, z1-1.08), (x1-x0-.01, .36, .26), arris=.035, seed=i+2, skip='', jag=.008)
         for s in (-1, 1): joinery.balustrade(m, (s*(w/2-.25), y+.15, up+.02), (s*(w/2-.25), -d/2-.1, up+.02), STONE, 'vase', high=.84, every=.25, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid((s*(w/2-.25), y/2-d/4, up+.45), (.2, dl, .9)); block(m, (s*(w/2-.25), y/2-d/4, up-.26), (.42, dl-.2, .27), arris=.04, seed=7, skip='', jag=.008); block(m, (s*(w/2-.25), y/2-d/4, z1-1.08), (.34, dl-.1, .26), arris=.035, seed=8, skip='')
         S.flagged(m, [(-w/2, y-.1), (w/2, y-.1), (w/2, -d/2), (-w/2, -d/2)], up); T.facing(m, 'iwwood', [(-w/2, y-.1, up-.28), (w/2, y-.1, up-.28), (w/2, -d/2, up-.28), (-w/2, -d/2, up-.28)], (0, 0, -1), None, .45); m.solid((0, y/2-d/4, up-.14), (w, dl+.2, .28))
         lean_ = S.leanto(w+.2, dl+.25, z1-.34-.10, seed=seed, cover=cover, posts=2, rise=.55) if False else _pent(w+.5, dl+.55, z1-.24, .62, cover, seed); m.add(lean_, (0, -d/2, 0))
@@ -102,7 +105,8 @@ def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, fron
         cornice(m, (-bw/2, -d/2-bd), (bw/2, -d/2-bd), z1+.08, (0, -1), seed); ga = [(-bw/2-.3, -d/2-bd-.28, z1+.42), (bw/2+.3, -d/2-bd-.28, z1+.42), (0, -d/2-bd-.28, z1+1.5)]; m.tris('iw'+finish, [[(-bw/2, -d/2-bd+.02, z1+.4), (bw/2, -d/2-bd+.02, z1+.4), (0, -d/2-bd+.02, z1+1.4)]], [[(0, 0), (bw/4, 0), (bw/8, .25)]], .95)
         for s in (-1, 1):
             a, b = np.array([s*(bw/2+.34), -d/2-bd-.30, z1+.42]), np.array([0, -d/2-bd-.30, z1+1.52]); e = np.array([0, bd+2.2, 0]); Q = [a, b, b+e, a+e]; L = np.linalg.norm(b-a); T.facing(m, cover, Q, (s*.5, 0, 1), [(0, 0), (0, L/4), ((bd+2.2)/4, L/4), ((bd+2.2)/4, 0)]); T.facing(m, 'iwwood', [q-[0, 0, .07] for q in Q], (-s*.5, 0, -1), None, .4); nb = 5
-            for i in range(nb): p, q = a+(b-a)*i/nb, a+(b-a)*(i+1)/nb; block(m, (p+q)/2-[0, -.1, .12], (L/nb*.92, .30, .16), yaw=0, arris=.03, seed=i, skip='')
+            for i in range(nb): p, q = a+(b-a)*i/nb, a+(b-a)*(i+1)/nb; craft.member(m, p-[0, -.1, .06], q-[0, -.1, .06], .36, .15, STONE_R, 'beam0', arris=.03, seed=i, col=g.uniform(.84, 1.02)*WARM)          # the raking cornice follows the slope
+            i == nb-1 and s > 0 and block(m, b-[0, -.1, .10], (.46, .44, .34), arris=.04, seed=3, skip='', col=WARM)
     if roof:
         r = S.covered(w+.25, d+.25, rise, fallen, seed, cover); m.add(r, (0, 0, z1+.62))
         if fallen: [craft.member(m, (x, -d/2+.1, z1+.1), (x, d/2-.1, z1+.1), .20, .24, W, 'beam0', seed=i, col=.55) for i, x in enumerate(np.linspace(-w/2+.8, w/2-.8, 6))]; T.facing(m, 'iwearth', [(-w/2+.5, -d/2+.5, up+.02), (w/2-.5, -d/2+.5, up+.02), (w/2-.5, d/2-.5, up+.02), (-w/2+.5, d/2-.5, up+.02)], (0, 0, 1), None, .25)
@@ -152,12 +156,19 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
         A = np.linspace(0, math.tau, 15); [T.facing(p, 'iwearth', [(q*1.05*math.cos(a), q*1.05*math.sin(a), L-.02), (q*1.05*math.cos(b), q*1.05*math.sin(b), L-.02), (0, 0, L-.3)], (0, 0, 1), None, .08) for a, b in zip(A, A[1:])]
         zm = 3.4-foot*.0+1.2; w = q*.95                                     # its mouth: a cut with a lip over it, turned to the sea
         T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .06, .05, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .07, .06, B, 'bar', col=green(1))
+        for zc, kk in ((-foot+2.55, 0), (L*.62, 1), (L-1.05, 2)):            # three cast collars: a rope, a row of studs, a wreath of leaves
+            if zc > L-.7: continue
+            p.lathe('iwmetal', (0, 0, zc), [(q*1.0, -.16), (q*1.14, -.14), (q*1.17, -.10), (q*1.10, -.07), (q*1.10, .07), (q*1.17, .10), (q*1.14, .14), (q*1.0, .16)], 14, np.array([1.02, 1., .84])*g.uniform(.85, 1.1), vscale=8., wraps=2); ns = 10
+            for j_ in range(ns):
+                v = math.tau*j_/ns; d_ = np.array([math.cos(v), math.sin(v), 0]); c_ = d_*q*1.09+[0, 0, zc]
+                if kk != 2: craft.turned(p, c_, d_, [(0, .050), (.018, .044), (.034, .022), (.040, .004)], B, 'worn', 7, np.array([1.1, 1.05, .8]))
+                else: t_ = np.array([-d_[1], d_[0], 0]); T.facing(p, 'iwmetal', [c_-t_*.055+[0, 0, .10]+d_*.01, c_+d_*.045+[0, 0, -.02], c_+t_*.055+[0, 0, .10]+d_*.01, c_+[0, 0, .24]+d_*.03], d_, [(0, B.v('worn', .2)), (.1, B.v('worn', .5)), (.2, B.v('worn', .2)), (.1, B.v('worn', .9))], np.array([1.1, 1.1, .8]))
         p.solid((0, 0, L/2), (q*2, q*2, L)); p = T.tilt(p, 0, 7.5) if i == n-2 else p; m.add(p, (x-(.9 if i == n-2 else 0), y, foot))
-    for z in (2.4, 5.2): pts = [(x, .0+.02*math.cos(x), z+.25*math.cos(x/X[-1]*1.5)) for x in np.linspace(X[0]-1.2, X[-1]+1.2, 9)]; [craft.bent(m, [(a, b+s*.0, c) for a, b, c in pts], .10, .05, B, 'bar', col=np.array([.62, .74, .60])) for s in (0,)]
+    for z in (2.4, 5.2): pts = [(x, .0+.02*math.cos(x), z+.25*math.cos(x/X[-1]*1.5)) for x in np.linspace(X[0]-1.2, X[-1]+(1.2 if z < 3 else .24), 9)]; [craft.bent(m, [(a, b+s*.0, c) for a, b, c in pts], .10, .05, B, 'bar', col=np.array([.62, .74, .60])) for s in (0,)]
     for x0, x1, y0 in ((X[0]-.9, X[-1]+.9, 0),):                             # the head of the shrine's wall, just under the water
         k = round((x1-x0)/1.1); [block(m, (x0+(x1-x0)*(i+.5)/k, y0, -1.0), ((x1-x0)/k-.01, 2.1, 1.30), arris=.07, seed=i, jag=.02, skip='b', col=TIDE*g.uniform(.9, 1.3)) for i in range(k)]
         [block(m, (x0+(x1-x0)*(i+.5)/k, y0, .30), ((x1-x0)/k-.01, 1.84, .30), arris=.06, seed=i+30, jag=.02, skip='', col=g.uniform(.72, 1.0)) for i in range(k) if i not in (3, 8)]; m.solid((0, y0, -.35), (x1-x0, 2.1, 1.3))
-        for s, hh in ((-1, 7), (1, 4)):                                      # the piers of the shrine's front, one of them broken off; the bars run into them
+        for s, hh in ((-1, 9), (1, 4)):                                      # the piers of the shrine's front, one of them broken off; the bars run into them
             xp = s*(X[-1]+1.35); [block(m, (xp+g.uniform(-.015, .015), y0, -1.0+.62*j), (1.20, 1.5, .632), arris=.05, seed=j*2+s+5, jag=.02, skip='', col=TIDE*1.2 if j < 2 else g.uniform(.76, 1.04)) for j in range(hh+3)]; zt = -1.0+.62*(hh+3); m.solid((xp, y0, zt/2-.5), (1.2, 1.5, zt+1))
             if s < 0: block(m, (xp, y0, zt), (1.46, 1.76, .16), arris=.04, seed=2, skip=''); block(m, (xp, y0, zt+.16), (1.62, 1.92, .20), arris=.05, seed=3, skip=''); block(m, (xp, y0, zt+.36), (1.1, 1.4, .30), arris=.10, seed=4, skip='')
             else: block(m, (xp-.16, .1, zt), (.74, .9, .34), yaw=.12, arris=.08, seed=6, skip='', jag=.05)

@@ -9,15 +9,15 @@
   "reef-light-5.jpg"
  ],
  "renders_sha": [
-  "c76133d3863a7d4d9c917ef58d0c55a047a0afab71cb7a175a42e143a5ae3eaa",
-  "bc55ceaf23564773754c111e3a966a161365a76d98b57c3ff40d7e57698cc96d",
-  "c21c8d638d491838a4b9dd96d19deeb6831f0b78eda3347f496e9a821119f4ef",
-  "95eb52f506de8355249044660386b03b3e63fd7f931eb9fe381a498ae8457973",
-  "c0d482ceca691f8fa4282e010947de533fc3ef9a949ba20460a37cc782801608"
+  "02bcdc2ed134af5757fb0dc053fcc492f8e19cae5634d2a15c1bc0ca8eac94de",
+  "559d37a65ec98648a9c3093e14bb740c722324c37c0c5d375f51d24f1e6e4404",
+  "175e5c093e057fa1b698bba97840bca9244bd7e6914d2d5ad6f782076b6d304c",
+  "e45fdfe2a47c756425d18432a587be126f6e5713e7a074e6d59b23c7294e508b",
+  "0773fbaeaebafd379f1940cce3f5246fbd55d53167dfc05ee8652a88e2acaff0"
  ],
  "whole": {
-  "says": "study stepped ruin drum, gatehouse, plank jetty, boat; ours drum with outside stair, broken tower, brick house, stone jetty",
-  "score": 83
+  "score": 92,
+  "says": "Study richer in wear and growth on the masonry and in the broken, layered drum; ours as rich in stonework, spiral stair, boat and lanterns, but walls are clean and the reef base bare."
  },
  "squares": [
   {
@@ -26,7 +26,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Free-standing conifers: the game's own, not counted.",
+   "says": "free-standing trees: the game's own, not counted",
    "score": null
   },
   {
@@ -39,23 +39,23 @@
     4.9
    ],
    "render": 2,
-   "there": "broken tower with plank crib inside, flat plank roof, lantern jib",
-   "says": "Study's crown has a band, slits, fallen joists and cloth awning with rubble edge; ours break is stair-stepped and roof a flat sheet.",
-   "score": 82
+   "there": "broken tower with timber shed, lean-to roof, crane and lantern",
+   "says": "Near equal in timber; study richer in the break itself, with tumbled stones and moss. Ours broken edges are neat square steps of whole blocks.",
+   "score": 91
   },
   {
    "square": "A3",
    "shows": "the crown edge of the drum with a slit, distant conifers and sky",
    "ours": [
-    3,
-    1,
-    5.4,
-    4.6
+    2.4,
+    0,
+    5.6,
+    3.4
    ],
    "render": 5,
-   "there": "tower crown with coping and courses, dome behind",
-   "says": "As solid; no slit or band. Trees and sky not counted.",
-   "score": 93
+   "there": "drum crown of squared blocks under a patched dome",
+   "says": "Ours as rich or richer; the dome's patches are flat squares with no edge.",
+   "score": 98
   },
   {
    "square": "A4",
@@ -63,7 +63,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Free-standing conifer, not counted.",
+   "says": "free-standing tree and sky, not counted",
    "score": null
   },
   {
@@ -76,9 +76,9 @@
     9.4
    ],
    "render": 3,
-   "there": "drum wall with slit, lantern, brick band, ivy edge",
-   "says": "Wall as rich as the study's; cypresses not counted. The ivy has solid black discs.",
-   "score": 95
+   "there": "drum wall with slit, string band, lantern",
+   "says": "Ours as rich or richer in block relief; the trees are not counted.",
+   "score": 100
   },
   {
    "square": "B2",
@@ -90,9 +90,9 @@
     9.6
    ],
    "render": 3,
-   "there": "drum with cantilever stair, brick band, slits, ivy",
-   "says": "Stair adds depth, but no stepped ledges, cracks or rubble, no growth on ledges; ivy shows flat black discs; stair treads float apart.",
-   "score": 83
+   "there": "drum with spiral stair, string band, slits and a creeper",
+   "says": "Stair and blocks rich; study has cracked courses, moss, rubble and a planted ledge, ours courses are regular and unworn.",
+   "score": 92
   },
   {
    "square": "B3",
@@ -104,9 +104,9 @@
     7.8
    ],
    "render": 2,
-   "there": "broken tower with ladder, props and jib lantern",
-   "says": "Study has wall stubs, gatehouse with slate roof and portcullis, crates, rope posts; ours one tower with thin pole ladder and props.",
-   "score": 76
+   "there": "ruined tower with timber infill, ladder, props, lantern",
+   "says": "Study somewhat fuller: gatehouse with portcullis arch, wall stubs, crates and ropes. Ours one ruin on bare rock.",
+   "score": 91
   },
   {
    "square": "B4",
@@ -118,9 +118,9 @@
     9.8
    ],
    "render": 5,
-   "there": "brick house with arched leaded windows, quoins, holed roof with rafters",
-   "says": "Roof and windows rich; long walls are flat brick with no buttresses or arcading.",
-   "score": 89
+   "there": "brick range with arched windows, quoins, broken slate roof and rafters",
+   "says": "Ours as rich or richer in roof timbers and window stone.",
+   "score": 98
   },
   {
    "square": "C1",
@@ -128,7 +128,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Campfire, log, reeds: loose things and plants, not counted.",
+   "says": "campfire, log and reeds: game's own loose things and plants, not counted",
    "score": null
   },
   {
@@ -141,9 +141,9 @@
     10
    ],
    "render": 1,
-   "there": "stone-slab jetty with rope posts, stacked timber",
-   "says": "Study's jetty has separate planks, posts and depth; ours is one block with streaked stretched sides and a flat repeating top.",
-   "score": 74
+   "there": "stone slab causeway with mooring posts",
+   "says": "Study richer: separate planks with gaps, posts and rope. Ours slabs carry a smeared streaked texture and read as one crumpled sheet.",
+   "score": 88
   },
   {
    "square": "C3",
@@ -155,9 +155,9 @@
     10
    ],
    "render": 1,
-   "there": "clinker boat with thwarts and ribs moored by rope",
-   "says": "As detailed; cut by frame edge. Water not counted.",
-   "score": 93
+   "there": "clinker boat with thwarts and mooring rope",
+   "says": "Ours as rich or richer.",
+   "score": 100
   },
   {
    "square": "C4",
@@ -165,9 +165,9 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Reeds and water plants, not counted.",
+   "says": "reeds and duckweed on water, not counted",
    "score": null
   }
  ],
- "whole_sha": "fd5ca116f70c08696437673d5dd6d586d9de120b8d0106c1eab98043ae54dc98"
+ "whole_sha": "ca1188673510b8bf6ed1f19cc9a7091dd46a1b9687b1256d94295fe5e537e1f6"
 }

@@ -14,7 +14,7 @@ def shape(X, Y): return -3.35+.22*np.sin(X*.37)*np.sin(Y*.29+1)+.15*np.sin(X*.9+
 
 def outside():
     d = Space('drowned-street', 'The drowned street', 'works', 'the salvagers', 'heirlooms bought at the gallery rail; luminous shines in the water after dark; salvage for whoever can dive', outside=True); d.shape = shape; V = lambda *a, yaw=0., **k: d.put(villa.villa, (*a, 0), yaw, **k)
-    V(*A_['at'], w=A_['w'], d=A_['d'], up=UP, front='loggia', seed=1, door='s', tower_='nw'); V(2.6, 11.6, w=8.8, d=7.4, up=UP, front='plain', finish='lime', fallen=.34, cover='iwslate', seed=2, door='e', paint=(.50, .42, .30)); V(15.8, 10.6, w=10.2, d=8.2, up=UP, front='bow', seed=3, torn='e')
+    V(*A_['at'], w=A_['w'], d=A_['d'], up=UP, front='loggia', seed=1, door='s', way=(3,), tower_='nw'); V(2.6, 11.6, w=8.8, d=7.4, up=UP, front='plain', finish='lime', fallen=.34, cover='iwslate', seed=2, door='e', paint=(.50, .42, .30)); V(15.8, 10.6, w=10.2, d=8.2, up=UP, front='bow', seed=3, torn='e')
     V(7.6, -11.2, yaw=math.pi, w=10.6, d=8., up=UP, front='loggia', finish='lime', seed=4, door='n', paint=(.52, .30, .24)); V(-8.2, -12.0, yaw=math.pi, w=9.4, d=7.6, up=UP, front='plain', seed=5, roof=False, torn='s'); d.put(villa.pipes, (-29.5, .5, 0), Q, n=11, high=(5.0, 9.6))
     # the door into the salvagers' house, in the middle of its gallery
     ax, ay = A_['at']; x = ax-A_['w']/2+7.0; y = ay-A_['d']/2; d.put(vault.leaf_wood, (x-.59, y+.34, UP+.03), 0, w=1.18, h=2.12, head=.2, name='DoorVilla', section='door', id='drowned-street/villa'); d.door('villa', (x, y+.04, UP+.03), 180, 'VillaRooms', 'ARGIaDoorVilla')
@@ -61,7 +61,7 @@ def rooms():
     R_ = Mesh(); from lite import joinery; C = [(WELL[2]+.02, WELL[1]-.10), (WELL[0]-.1, WELL[1]-.10)]; joinery.balustrade(R_, (*C[0], 0), (*C[1], 0), WH, 'vase', high=.92, every=.20, r=.045, newel=.13, top='bud', col=np.array([.78, .74, .66])); R_.solid(((C[0][0]+C[1][0])/2, C[0][1], .46), (C[0][0]-C[1][0], .12, .92)); d.own('VillaRail', R_, section='fixed')
     f, row = stone.fireplace(1.35, hh-.42, 6); at = np.array([.02, 3.80, 0]); d.own('VillaHearth', f, at, Q); p = row['at']; d.fires.append(dict(row, at=[float(at[0]-p[1]), float(at[1]+p[0]), p[2]], light=True))
     xd = X(7.0); dx = w-xd; d.put(vault.leaf_wood, (dx+.59 if False else (7.0-.62)+.59, .10, .02), math.pi, w=1.18, h=2.12, head=.2, name='DoorVillaIn', section='door', id='VillaRooms/villa'); d.door('villa', (7.0-.62, .06, 0), 0, 'outside', 'ARGIaDoorVillaIn')
-    d.put(dress.shelf, (w-.02, 3.35, 0), -Q, wide=1.35, high=1.62, boards=2, seed=5, section='fixed')
+    d.put(home.shelf, (w-.02, 3.35, 0), -Q, wide=1.35, high=1.62, boards=2, seed=5, section='fixed')
     for b in range(2): d.reserve(f'alcove{b}', 'top', (w-.16, 3.35, 0), -Q, (1.25, .24, 1.62+.42*b)); d.goods(f'alcove{b}-on', {'on': f'alcove{b}'}, [['ewer', 'dish', 'glazed bowl', 'bottle', 'candle'], ['glazed pot', 'shell', 'bottle#2', 'skull', 'beaker']][b], ('an ewer and the good dishes', 'a shell, a bottle and a skull')[b], 'the salvagers', 'for sale', 'full')
     d.put(home.hungnet, (4.6, 2.5, hh-.33), .2, seed=4, w=2.3, d=1.2, section='mending'); d.put(home.shipwheel, (px-.02, 2.1, 1.95), -Q, r=.40, seed=2, section='fixed')
     for i, (p_, yaw_, c_) in enumerate((((2.2, .03, 2.45), math.pi, (.16, .30, .26)), ((5.05, .03, 2.45), math.pi, (.42, .12, .12)), ((px+.37, 4.05, 2.5), Q, (.44, .34, .18)))): d.put(home.banner, p_, yaw_, w=1.0, drop=1.35, seed=i+20, col=c_, section='mending')

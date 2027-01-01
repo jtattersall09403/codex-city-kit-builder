@@ -52,7 +52,7 @@ def seabed(seed=0, w=1.15, l=2.1, col=SEA, stripe=(.80, .72, .55)):
 def gatewinch(w=2.7, high=3.1, seed=0):
     """What lifts the portcullis, in the room over it: a slot in the floor with the grille's head in it, two posts and a beam with grooved wheels, chains down to the grille, and a drum between the posts with its handspikes."""
     m = Mesh(); v = (I.v('strap', 0), I.v('strap', 1))
-    for s in (-1, 1): x = s*(w/2+.22); craft.member(m, (x, 0, 0), (x, 0, high), .28, .30, W, 'beam0', seed=s+4, col=.70); block(m, (x, 0, -.02), (.50, .56, .20), arris=.04, seed=s+2, skip='b'); craft.hoop(m, (x, 0, 1.02), (0, 0, 1), .28, .30, .09, I, 'strap'); [joinery.bracket(m, (x-s*.14, 0, high-.02), (-s, 0, 0), W, .55, .60, thick=.16, kind='ogee', col=.66)]; m.solid((x, 0, high/2), (.3, .3, high))
+    for s in (-1, 1): x = s*(w/2+.22); craft.member(m, (x, 0, 0), (x, 0, high), .28, .30, W, 'beam0', seed=s+4, col=.70); block(m, (x, 0, -.02), (.50, .56, .20), arris=.04, seed=s+2, skip='b'); [collar(m, (x, 0, z_), .285, .305) for z_ in (.62, 1.55)]; [joinery.bracket(m, (x-s*.14, 0, high-.02), (-s, 0, 0), W, .55, .60, thick=.16, kind='ogee', col=.66)]; m.solid((x, 0, high/2), (.3, .3, high))
     craft.member(m, (-w/2-.5, 0, high+.14), (w/2+.5, 0, high+.14), .30, .32, W, 'beam1', seed=6, col=.68)
     block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
@@ -94,10 +94,12 @@ def washing(m, a, b, n=5, seed=0, sag=.22, long=(.5, .95), wide=(.45, .85), ends
 
 def rug(w=1.3, l=2.1, seed=0, col=(.46, .17, .12), stripes=((.05, .10, (.70, .58, .36)), (.13, .18, (.14, .20, .22)), (.21, .25, (.70, .58, .36)), (.28, .38, (.58, .30, .14)), (.41, .45, (.70, .58, .36)), (.48, .53, (.14, .20, .22)), (.72, .76, (.70, .58, .36)), (.80, .90, (.14, .20, .22)), (.95, 1.01, (.70, .58, .36)))):
     """A woven rug on a floor, its stripes at both ends, its warp knotted in a fringe, rucked here and there. Long in y; its middle is the origin."""
-    m = Mesh(); g = rnd(seed, 631); nx, ny = 11, 61; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(-l/2, l/2, ny)); Z_ = .016+.007*np.sin(3.1*Y+1.3*X+seed)+.006*np.sin(7*X+2*Y+seed*2); k = g.uniform(-.3, .3)*l; Z_ += .030*np.exp(-((Y-k-.25*X)/.07)**2)*np.clip(X/w+.5, 0, 1)
+    m = Mesh(); g = rnd(seed, 631); nx, ny = 23, 85; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(-l/2, l/2, ny)); Z_ = .024+.007*np.sin(3.1*Y+1.3*X+seed)+.006*np.sin(7*X+2*Y+seed*2); k = g.uniform(-.3, .3)*l; Z_ += .030*np.exp(-((Y-k-.25*X)/.07)**2)*np.clip(X/w+.5, 0, 1)
     P = np.stack((X+.012*np.sin(5*Y+seed), Y, Z_), -1); tint = np.broadcast_to(np.array(col), (ny, 3)).copy(); d = l/2-np.abs(Y[:, 0])
     for a, b, c in stripes: tint[(d >= a*l*.5) & (d <= b*l*.5)] = c
-    edge = np.where((np.arange(nx) < 1) | (np.arange(nx) > nx-2), .7, 1.)*(1-.14*np.exp(-(X[0]/(.3*w))**2)); v = np.abs(((X/w+.5)*2 % 2)-1); m.grid('iwweave', P, np.stack((Y/2., WV.v('wool', .05+.9*v)), -1), np.clip(tint[:, None]*edge[None, :, None], 0, 1.1), True)
+    tint = np.repeat(tint[:, None], nx, 1); bx = np.abs(((X/w+.5)*5 % 1)-.5)*2
+    for y0 in np.linspace(-l*.27, l*.27, 3): hit = (np.abs(Y-y0)/.13+bx < 1.02) & (np.abs(Y-y0) < .14); tint[hit] = np.array(stripes[0][2])*.96; hit = (np.abs(Y-y0)/.13+bx < .50); tint[hit] = np.array(stripes[1][2])          # lozenges woven across its field
+    edge = np.where((np.arange(nx) < 1) | (np.arange(nx) > nx-2), .7, 1.)*(1-.14*np.exp(-(X[0]/(.3*w))**2)); v = np.abs(((X/w+.5)*2 % 2)-1); m.grid('iwweave', P, np.stack((Y/.9, WV.v('wool', .05+.9*(np.abs(((X/w+.5)*6 % 2)-1)))), -1), np.clip(tint*edge[None, :, None], 0, 1.1), True)
     for s in (0, -1): drape._fray(m, P[s], np.array([0, -1. if s == 0 else 1., -.05]), WV, np.array([.74, .66, .48]), g, .11, out=np.array([0, 0, 1.]))
     for s in (0, -1): Q = P[:, s]; m.grid('iwweave', np.stack((Q, Q*[1, 1, 0])), np.stack((np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .1))), -1), np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .14))), -1))), .35, True)
     return m
@@ -185,3 +187,40 @@ def boat(l, b, d, *a, **k):
     """`works.boat` with its bottom boards laid, so that no water shows in it: a floor a hand over the keel."""
     from lite import cover, works
     m = works.boat(l, b, d, *a, **k); cover.boards(m, (-l*.34, -b*.30), (1, 0), (0, 1), l*.68, b*.60, .235, W, wide=.19, thick=.03, col=.62, over=.0); return m
+
+
+def shelf(wide=1.2, deep=.28, high=1.45, seed=0, boards=1):
+    """A wall shelf as a joiner makes it: thick boards with a rolled lip on sawn scroll brackets, a rail at the back. Its tops are at `high` and every .42 over it, where `dress.shelf` has them."""
+    m = Mesh(); g = rnd(seed, 691)
+    for b in range(boards):
+        z = high+.42*b; c = g.uniform(.78, .98); joinery.plank(m, (-wide/2, -deep/2-.01, z-.027), (wide/2, -deep/2-.01, z-.027), deep, .054, W, seed=seed+b, col=c); craft.member(m, (-wide/2-.012, -deep-.014, z-.030), (wide/2+.012, -deep-.014, z-.030), .030, .070, WH, 'beam1', seed=seed+b+3, col=c*.82, arris=.010); craft.member(m, (-wide/2, -.018, z-.115), (wide/2, -.018, z-.115), .034, .085, WH, 'beam0', seed=seed+b+5, col=c*.8); m.solid((0, -deep/2, z-.02), (wide, deep, .04))
+        for s in np.linspace(-1, 1, 2 if wide < 1.5 else 3): joinery.bracket(m, (s*(wide/2-.15), -.02, z-.054), (0, -1, 0), WH, deep*.90, .30, thick=.050, kind='scroll', col=c*.86)
+    return m
+
+
+def chartboard(w=1.25, h=.85, seed=0):
+    """A boarded panel in a moulded frame, screwed to the wall, with a keeper's charts pinned over one another on it, their corners curling, and red cord from wreck to wreck. Its zero is its middle."""
+    from tower import facing
+    m = Mesh(); g = rnd(seed, 697); n = 5
+    for i in range(n): z = -h/2+(i+.5)*h/n; craft.member(m, (-w/2, -.025, z), (w/2, -.025, z), .03, h/n-.004, W, f'board{i % 4}', seed=i, col=g.uniform(.5, .7))
+    for a, b in (((-w/2-.03, -h/2), (w/2+.03, -h/2)), ((-w/2-.03, h/2), (w/2+.03, h/2)), ((-w/2, -h/2), (-w/2, h/2)), ((w/2, -h/2), (w/2, h/2))): craft.member(m, (a[0], -.045, a[1]), (b[0], -.045, b[1]), .06, .07, WH, 'beam1', seed=int(a[0]*9), col=.72, up=(0, -1, 0))
+    P_ = []
+    for i, (x, z, ww, hh, t) in enumerate(((-.27, .05, .58, .46, .03), (.30, .13, .42, .34, -.06), (.24, -.22, .50, .30, .04), (-.38, -.27, .26, .22, -.1))):
+        ww, hh = ww*w/1.25, hh*h/.85; c = np.array([.86, .76, .56])*g.uniform(.82, 1.02); k = 7; U, V = np.meshgrid(np.linspace(-.5, .5, k), np.linspace(-.5, .5, k)); X = x*w/1.25+(U*ww*math.cos(t)-V*hh*math.sin(t)); Z = z*h/.85+(U*ww*math.sin(t)+V*hh*math.cos(t)); Y = -.048-.006*i-.045*np.clip(U-V-.62, 0, 1)**1.3*2-.006*np.sin(5*U+i); G = np.stack((X, Y, Z), -1); m.grid('iwlime', G, np.stack((U*ww/2, V*hh/2), -1), np.repeat((c*(1-.25*(np.maximum(np.abs(U), np.abs(V)) > .45))[..., None]), 1, -1), True)
+        on = lambda u, v, d=.003: np.array([x*w/1.25+u*ww*math.cos(t)-v*hh*math.sin(t), -.054-.006*i-d, z*h/.85+u*ww*math.sin(t)+v*hh*math.cos(t)]); q = [on(u, .18*math.sin(u*9+i)+.12*math.sin(u*23+i*2)) for u in np.linspace(-.42, .42, 15)]
+        for a, b in zip(q, q[1:]): d = craft.unit(np.cross(b-a, (0, 1, 0)))*.0035; facing(m, 'iwearth', [a-d, b-d, b+d, a+d], (0, -1, 0), None, .5)
+        for _ in range(7): p = on(g.uniform(-.4, .4), g.uniform(-.38, .38)); facing(m, 'iwearth', [p+[-.007, 0, 0], p+[0, 0, -.007], p+[.007, 0, 0], p+[0, 0, .007]], (0, -1, 0), None, np.array([2.2, .5, .4])*.6)
+        for u, v in ((-.45, .45), (.45, .45)): p = on(u, v); craft.turned(m, p, (0, -1, 0), [(0, .004), (.008, .011), (.014, .003)], B, 'worn', 6)
+        P_.append(on(g.uniform(-.3, .3), g.uniform(-.2, .2), .012))
+    for a, b in zip(P_, P_[1:]): craft.rope(m, [a, (a+b)/2+[0, -.01, -.02], b], .003, F, col=np.array([1.2, .35, .25]), tail=False)
+    return m
+
+
+def pot(m, at, s=1.15):
+    """An iron pot on its bail, hung from a crane's hook .55 over its foot."""
+    q = np.asarray(at, float); craft.turned(m, q, (0, 0, 1), [(h*s, r*s) for h, r in ((0, .05), (.012, .11), (.07, .165), (.15, .18), (.23, .158), (.25, .172), (.262, .168), (.25, .145), (.10, .15))], I, 'plate', 16, .62); [rod(m, q+[k*.165*s, 0, .235*s], q+[0, 0, .46*s], .007) for k in (-1, 1)]; rod(m, q+[0, 0, .45*s], q+[0, 0, .62], .009)
+
+
+def collar(m, at, w, d, tall=.09, t=.014):
+    """An iron band round a squared post: four flat bars that meet at its corners."""
+    x, y, z = at; [craft.member(m, (x-w/2-t, y+s*(d/2+t/2), z), (x+w/2+t, y+s*(d/2+t/2), z), t, tall, I, 'strap', arris=.002) for s in (-1, 1)]; [craft.member(m, (x+s*(w/2+t/2), y-d/2-t, z), (x+s*(w/2+t/2), y+d/2+t, z), t, tall, I, 'strap', arris=.002) for s in (-1, 1)]
