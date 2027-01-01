@@ -48,3 +48,13 @@ def test_a_rooms_rows_are_read_in_metres_or_in_the_games_units():
     b = dict(lo=[-5, -5, 0], hi=[5, 5, 4]); m = [[4, 4, 1], [-4, 2, 0]]
     assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in m])) == 1 and pack.unit(dict(bounds=b, refs=[dict(position=[v*70 for v in p]) for p in m])) == 70 and pack.unit(dict(bounds=b, refs=[dict(position=[0, 0, 0])])) == 1
     assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in ([0, 24, 0], [0, 12, 7])])) == 1        # pieces that reach well past the bounds, in metres
+
+
+def test_a_library_gives_its_model_and_what_it_lacks_is_a_plain_block(tmp_path, monkeypatch):
+    import json, library
+    box_ = library.block((.4, .6, .8))[0]; lo, hi = props.box([box_]); assert np.allclose(hi-lo, (.4, .6, .8)) and lo[2] == 0
+    a, b, c = (box_['P'][box_['I'][:, k]] for k in range(3)); assert ((np.cross(b-a, c-a)*box_['N'][box_['I'][:, 0]]).sum(1) > 0).all()
+    np.savez(tmp_path/'m.npz', **{f'{k}0': box_[k] for k in ('P', 'UV', 'N', 'C', 'I')}); (tmp_path/'index.json').write_text(json.dumps(dict(pieces={'crate': 'm'}, items={}, sheets={}, models={'m': dict(file='m.npz', lo=[-.2, -.3, 0], hi=[.2, .3, .8], shapes=[dict(sheet='held\\m')])})))
+    monkeypatch.setenv('EXPLORER_LIBRARY', str(tmp_path)); shop = props.Shop('imp'); k, M = shop.piece('crate'); assert k == 'held:m' and np.allclose(M, np.eye(4)) and shop.made[k][0]['sheet'] == 'held\\m'
+    k, _ = shop.piece('bench'); lo, hi = props.box(shop.made[k]); assert shop.made[k][0]['sheet'] == 'explorer\\plain' and np.allclose(hi-lo, shop.table['bench']['size'], atol=.02)
+    assert sum(shop.real.values()) == 1 and sum(shop.plain.values()) == 1

@@ -361,11 +361,11 @@ class Clay:
 
 
 def _crumble(m, parts, sheet, wide, rows):
-    """Along every edge where an upper coat meets a lower one, a strip of the upper runs out over the lower, cut ragged by its sheet."""
-    rank = {k: i for i, k in enumerate(rows)}; size = [len(T) for _, T, _ in parts]
+    """Along every edge where an upper coat meets a lower one, a strip of the upper runs out over the lower, cut ragged by its sheet. rows: where each lies in that sheet, the upper first; None for a coat that ends plainly, as a floor does in the dirt of its corner."""
+    rank = {k: i for i, k in enumerate(rows)}; bare = [k for k, v in rows.items() if v is None]; size = [len(T) for _, T, _ in parts]
     if not size: return
     P = np.concatenate([T for _, T, _ in parts]); C = np.concatenate([c for *_, c in parts]); w = np.repeat([rank.get(k, 99) for k, _, _ in parts], size); own = np.repeat([k for k, _, _ in parts], size)
-    ident = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].reshape(-1, 3); E = np.concatenate([ident[:, [i, (i+1) % 3]] for i in range(3)]); f, side = np.tile(np.arange(len(P)), 3), np.repeat(np.arange(3), len(P)); key = np.sort(E, 1); o = np.lexsort((key[:, 1], key[:, 0])); k0 = key[o]; same = np.flatnonzero((k0[1:] == k0[:-1]).all(1)); a, b = o[same], o[same+1]; up = w[f[a]] < w[f[b]]; a, b = np.where(up, a, b), np.where(up, b, a); hold = (own[f[a]] != own[f[b]]) & (w[f[a]] < 99) & (w[f[a]] != w[f[b]]) & (key[a, 0] != key[a, 1]); a, b = a[hold], b[hold]
+    ident = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].reshape(-1, 3); E = np.concatenate([ident[:, [i, (i+1) % 3]] for i in range(3)]); f, side = np.tile(np.arange(len(P)), 3), np.repeat(np.arange(3), len(P)); key = np.sort(E, 1); o = np.lexsort((key[:, 1], key[:, 0])); k0 = key[o]; same = np.flatnonzero((k0[1:] == k0[:-1]).all(1)); a, b = o[same], o[same+1]; up = w[f[a]] < w[f[b]]; a, b = np.where(up, a, b), np.where(up, b, a); hold = (own[f[a]] != own[f[b]]) & (w[f[a]] < 99) & (w[f[a]] != w[f[b]]) & ~np.isin(own[f[a]], bare) & ~np.isin(own[f[b]], bare) & (key[a, 0] != key[a, 1]); a, b = a[hold], b[hold]
     if not len(a): return
     fa, sa, fb = f[a], side[a], f[b]; p, q = P[fa, sa], P[fa, (sa+1) % 3]; n = np.cross(P[fb, 1]-P[fb, 0], P[fb, 2]-P[fb, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); e = q-p; long = np.linalg.norm(e, axis=1); e = e/np.maximum(long, 1e-9)[:, None]; d = np.cross(n, e); d *= np.sign((d*(P[fb].mean(1)-(p+q)/2)).sum(1))[:, None]; i, j = ident[fa, sa], ident[fa, (sa+1) % 3]; top = ident.max()+1; D, N, col, cnt = np.zeros((top, 3)), np.zeros((top, 3)), np.zeros((top, 3)), np.zeros(top)
     for v, c in ((i, C[fa, sa]), (j, C[fa, (sa+1) % 3])): np.add.at(D, v, d); np.add.at(N, v, n); np.add.at(col, v, c); np.add.at(cnt, v, 1)

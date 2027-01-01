@@ -33,12 +33,23 @@ SIZE = dict(sword=(.9, .16, .04), gloves=(.24, .26, .08), helmet=(.26, .3, .26),
 
 def model(shop, item, n):
     id_, k = item
+    if k and shop.library: id_, k = shop.find([k]), None if shop.find([k]) else k
     if k: key = shop.draw(k, n); return key, shop.fit(key, SIZE[k])
     return shop.loose(id_, n)
 
 
+def hang(shape, x):
+    """How a thing with its own model hangs at x along its rail: a flat one by its edge with its back to the wall, any other as it is modelled."""
+    import props
+    lo, hi = props.box(shape); T = np.eye(4); m = (lo+hi)/2
+    if np.argmin(hi-lo) == 2: R = np.array([[1., 0, 0], [0, 0, 1], [0, -1, 0]]); R = R if hi[1]-lo[1] >= hi[0]-lo[0] else R@np.array([[0., -1, 0], [1, 0, 0], [0, 0, 1]]); T[:3, :3] = R; T[:3, 3] = np.array([x, .02, 0.])-R@[m[0], m[1], lo[2]]
+    else: T[:3, 3] = (x-m[0], .02-lo[1], -m[2])
+    return T
+
+
 def one(shop, space, words, id_, M):
     """A single held thing said in words, or by its id, at a pose."""
+    id_ = id_ or shop.library and shop.find([w for w in re.findall('[a-z]+', str(words).lower().split(',')[0]) if w not in PEOPLE])
     if id_: key, f = shop.loose(id_)
     else:
         import props
@@ -85,7 +96,7 @@ def lay(shop, space, things, stood, reserves, M0, wrong, where):
             *p, a = r['pose']; c, s = math.cos(a), math.sin(a); M = M0@np.array([[c, -s, 0, p[0]], [s, c, 0, p[1]], [0, 0, 1, p[2]], [0, 0, 0, 1.]]); w = float(r.get('wide') or 1.)
             if 'hung' in put:                                                       # on pegs: each hangs by its middle, a hand's breadth off its neighbour
                 import props
-                for j, x in enumerate(np.arange(-w/2+.16, w/2-.1, .30)): k = shop.draw('hanging', j) if j % 2 else shop.draw('cloth', j); G, f = model(shop, items[j % len(items)], j); T = np.eye(4); T[:3, :3] = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; T[:3, 3] = (x, .02, 0.); (space.add(G, shop.made[G], M@T@f) if G else None); n += bool(G)
+                for j, x in enumerate(np.arange(-w/2+.16, w/2-.1, .30)): k = shop.draw('hanging', j) if j % 2 else shop.draw('cloth', j); G, f = model(shop, items[j % len(items)], j); T = np.eye(4); T[:3, :3] = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; T[:3, 3] = (x, .02, 0.); T = hang(shop.made[G], x) if G and shop.library else T; (space.add(G, shop.made[G], M@T@f) if G else None); n += bool(G)
                 continue
             tops = [(rect(-w/2, -.24, w/2, .26), 0., None)]
         else: wrong.append(f"{where}: goods `{r['id']}` are put {put}, which gives no place here: `on` must be the id of a piece or a reserve of this room"); continue
