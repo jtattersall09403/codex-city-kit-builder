@@ -8,7 +8,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **Verified for review on 1 January, 11:27 UTC.** Source `a6ca9e507710f4153dedb7c6921fae29fa499c95` and export `73c080bd929c6b5167682315469b641f4ed97096` matched all 1,360 hashes on download. The 317 MB build includes the fifth crossing and new banks. Subsequent repairs, the sixth crossing and dressed review views are in source only. The latest [Gemin pictures](../../../cities/show-ayleid/progress/gemin.md) show the crossing and the listening room. Nine of twelve spaces passed the study threshold.
 
-The last published joint build produced 1178 models, 120 distant versions and 62 texture maps from 30 sheets. The worst view used 412,388 triangles, 46 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,827 built triangles and 5,042 for furnishings. All 1,001 exterior and 3,080 interior placements match the model set. All seven door pairs, 10,184 outdoor and 8,199 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1235 models, 114 distant versions and 65 texture maps from 31 sheets. The worst view used 413,664 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 406,511 built triangles and 13,286 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,834 outdoor and 8,168 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -24,20 +24,20 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Four individual views need work on the root contacts, branch angles, litter and fronds. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. The root and litter changes passed. Break up the paired moss stains beneath the collars in the rear view. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
-| [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
+| [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
 | [bath](studies/close/bath.json) | 96 | 96.33 | Passed both inspections. The altar paving has quite regular joints, and the column roots still have angular bends. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
 | [BookTunnels](studies/close/BookTunnels.json) | 95 | 95.17 | Passed. Keep the new stamps and individual page splits. The weakest square shows rolled ends (92). |
-| [gemin](studies/close/gemin.json) | 93 | 91.82 | All 16 individual views passed. Break up the squared pads and parallel strips in A4, join woody ends in C4 and check frond clipping in B2 and B4. |
+| [gemin](studies/close/gemin.json) | 93 | 91.82 | The earlier 16 individual passes reopened on the shelf trial. Break up the squared pads and parallel strips in A4, join woody ends in C4 and check frond clipping in B2 and B4. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
 | arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
 | ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
 
-The Gemin banks, theatre and hall, courtyard, bath, vault and ArchHouse hearth have new source. The joint export is running. The first attempt stopped at the all-leaf west fern. Its far model now keeps each frond at one seventh the cost. The second attempt passed that stage, then stopped at the 6,343-triangle excavated tomb. Removed hidden carving under the hollow sides. This model now costs 4,426 before backs. All 202 stock tests passed. The 22 bath views include two names for the same wide view. Keep only one in the comparison. Use the verified pair above until the new one is confirmed. Rebuild all sheets for the new timber and embers. Check which views still need repairs below. The theatre kerb, the hall lamp sockets and the junction of the crossing and bank have changed. The sixth crossing passed 141 stock tests. The 11:30Z order calls for a separate inspection of every space. Track that in the second table below. The primary faults found there are the next work. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
+The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. On the next build check the four contact fixes, Gemin shelf, theatre roots, silver work, carved niche figures, rain roots and coffer. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
 ## Rebuild and draw
 
@@ -93,11 +93,12 @@ Each new reading replaces the previous result in the table above. Each space mus
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
+| [SculptorsCourt](studies/own/SculptorsCourt.json) | 19 / 26 | 76 | at the ankle, at the runnel, in the niche, silver work, stone lock, the fallen, water jars |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 16 / 16 | 95 | Clear |
-| [sculptor](studies/own/sculptor.json) | 18 / 19 | 91 | the pillar heads |
-| [theatre](studies/own/theatre.json) | 9 / 13 | 91 | from the stage, along the seats, at the crown, under the roots |
+| [gemin](studies/own/gemin.json) | 4 / 16 | 84 | at the cleft, two slabs on the marsh, the way out, under the slabs, the right shelf, root hairs, the crust, marks on the tread, the cords, tilted courses, leaning bed, below the bank |
+| [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
+| [theatre](studies/own/theatre.json) | 12 / 13 | 93 | from behind |
 
 ## Refreshing the owner's page
 

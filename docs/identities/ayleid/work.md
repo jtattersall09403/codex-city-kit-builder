@@ -889,3 +889,9 @@ The next build will take the contact repairs at the stage, cave, book tunnels an
 ### 13:36 UTC · Hall and western bank
 
 Keystone Hall returned 96 whole and 96 mean on the new close reading. Keep the detail of the witnesses and the vice. On the next pass check the fallen pier moss. The layout branch at eeef185e3 reports the same five physical faults on the previous pair and now excludes the backs of the Book Tunnels vault. Keep taking that checker from main. The final wash trial links the woody bars into one arched root with finer descending forks instead of ending every segment abruptly.
+
+### 13:47 UTC · Combined review build
+
+All twelve spaces passed the cost, light, plant and walk checks, with 9,834 exterior walk points and 8,168 inside. The shared walker still warns on subtraction of two infinite distances. Recomputed coverage for the existing reviewed sight lines as the pillar heads, stone banks and cress have new IDs. Every large piece is covered. The new handover layout gate is separate and the five physical repairs are staged for the next build. Keep the status in work.
+
+Aransel exterior passed all 19 views and returned 97 whole and 96.8 mean. Inside, 19 of 26 cleared. Rework the niche relief joints, eyes, ankles, shafts, coffer fastening and drip roots. On the latest trial the theatre roots and litter cleared, but the rear columns repeated one stain. The new west ledge and moss trial reopened Gemin at 4 of 16. It exposed land behind the low roots, along with hard edges at the cleft, fern pads and fins.

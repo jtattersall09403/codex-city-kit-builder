@@ -8,7 +8,6 @@
   "at-the-rim.jpg",
   "at-the-runnel.jpg",
   "at-the-vice.jpg",
-  "below-the-socket.jpg",
   "by-the-shards.jpg",
   "counting-stand.jpg",
   "crushed-marble.jpg",
@@ -16,9 +15,6 @@
   "down-the-shaft.jpg",
   "in-the-niche.jpg",
   "into-the-court.jpg",
-  "loose-collar.jpg",
-  "on-the-bench.jpg",
-  "over-the-threshold.jpg",
   "petal-capital.jpg",
   "silver-and-tools.jpg",
   "silver-work.jpg",
@@ -28,2703 +24,2386 @@
   "the-tomb.jpg",
   "the-workroom.jpg",
   "the-workshop-arch.jpg",
-  "under-the-ring.jpg",
   "water-jars.jpg",
   "wet-flags.jpg"
  ],
  "renders_sha": [
-  "3a01cbaf682c1c49f8997891c06d51ae813a5f46bea89ea1e85a04b8a4b32fa3",
-  "a2b62afb03abab5a211b1da50a3148ac1788004e6042046f07113d3b60496f5f",
-  "2ee832dfe1ec917b59962d3bbd4f8b7c1593f636f487559bf7b105ec2563fd3f",
-  "fc4b5c5f601aaf37871e589938a8675a5b6312a4e68dfd690be097cb698dd7bf",
-  "7a637b163f21cc143f26363c449333eb3579a0995435de6bfc2900ea9c7a059c",
-  "83f24741068e61cce7edd76e568b3d54d81480488a9367b59dc6516b2c5c6c61",
-  "1f25ef462f33b5b5a0866ec9bf9ee969ceff03d4ff67611e6dad9df23a73ca66",
-  "fe3e3244433c5c6346be5693fd64ee4de7cf0c6a8016d485990543722f22cef8",
-  "5a805fd7f70f0257fcbcf5d96972ba6aa42b7255dea52be01f6e04c381263507",
-  "ecfd4c1f56a13765dc28dabd480d47a1b31329a92c9498d28086de7aac4145aa",
-  "0b78f197a401191c34cc20a0fa38c695ac42032ed0c37ac5459a8e3bf9606133",
-  "fcc969417fd9f938785659a41912d108b0af9d9a3c70ab9f84e8cabd58cb2cf9",
-  "c84fa04c9127eb20be2e5f0c0abcc2df9a6ac002b7ce19d089bbd46248e205f1",
-  "f05422f2bc51de0d5eef532b2bc3cfcee9382d093f30ac3f26bba688abca759c",
-  "6cafb92a5b32233a53b7373e07a13a088320f9c954a4f45c92cbacd294d9f67f",
-  "649b8abc936aebf9964f595b24e183dedb6b223899166ffbea3be196050f9d08",
-  "3d2be77bb426e5fabb3e5f0a4600d3c9ea4e546ba2c30b3be9338043cb044bd6",
-  "476f259874d0dcbc66a87470b6efed78425fd1b09338aee0a615cab2b9c6cb30",
-  "68b302c9763a3f360cde57a82fc228007a47918451b37dba34281b436e9d5aba",
-  "2cf9252e0104b8c245ac982c3fada387c682111a099cb4ec62c43af2f32eb6e9",
-  "6c6b4c6a5277f6239386f919ba8dab2766bca0c9cc9d6a5ab3e011c6e9234c88",
-  "78c0c963debf127e43e8e193e49b398ddc04a5aa613af7e5817871f3914e0fe2",
-  "c979bbe1fac813be76c0b2faca1038097988b76d3a47c3449e64d0ce7ad2d75b",
-  "b06a1275b156e8c17e6122f7ad7a1d9d356d00327242cbb77b334c5556048b0b",
-  "10862f3fcccd8b6ee55e440ce4328973e57cf193e2dfb49b0f60cc682d0c99d3",
-  "18a157aaf11070331ae3c6acd934adf18d3748092c9a4100f4cf239fa96ead2c",
-  "e58f153bda2226513c24bf357da418ce905f8717f0d8e544c8a440bd5a02ea24",
-  "9d6e6473f9366c42d08bc45b383856f0dc8edf6ce7ed27ee90d95916afd7ca4a",
-  "ed4bfd2da11fd2599c82124a7fd57a0accdf530a24100e1e167ef410ae2f3021",
-  "3eaa98ae741488cb77e1acd36c2319f29f01db251f1843461c2ba07c4d39f125",
-  "0a21a515fc9d7a3320eb26f0f894d4b5bd5d02d2e8befa571bcd036c66d60c0f"
+  "7555284fffdf2996ba23129913aa50b6fd49e6891e77fa6325a65c4e06813528",
+  "97b8a8cac6757fe57416a643b2ab0e3080cd46ee1ca19dc6604d39a6bc0866ba",
+  "02f247cc062c9f71623c000586acbc18cfdf19b514d04e405049e5b8d53d72a5",
+  "8424ad9f1f15b91d9f7fb5fe89b8c8fed5d28ec1df1edb3722253118468b58e9",
+  "02d25f34f1b5acdcef601fd019c124940f0749d6fe3e2016a77d1c4b21a4ae75",
+  "1bc0a584de6fbfc65514b161d897b9c6debe7adacb1facb46f4b4f552b1ec21f",
+  "ee0e6d5e29f1a4315c541c9ea1821bd1fbdffffde54df7413461a99bd54ae32e",
+  "b864d7dd0f83ae2c4324d9fe94b6edb4e05eb0305c5d02709fffa7bf07f36be9",
+  "dac4f38fc9a4131f7f1f643b2c6a92826002386daf3f92b051a098b780e1920c",
+  "850723c183a15823e63778961422e06a0b6200a9a2ce9213b27de62c36472960",
+  "b1821a7dfab9ca044b9179196cdfbc61a4f7616c71fcffe557a9416d7e596432",
+  "e9af61b4c4ba1241ab33c8e469c7b0bf114d6d7cf51ba138f30dbb96ca1d64cb",
+  "46abe139af97f08c8b93e662b38dea19296c6eed5f8669e9b9aeebdea17c9946",
+  "a2c52e46f506354cc359f8615fad535211653624c0d34ccf51bf99b784936794",
+  "c5a20cc76c64e40cedbab3112131cb72843a13d23d46fb95a67dfc9720b76a60",
+  "b4d4a7b043a1db5672c884f8e00f1a9688f96ce78814e03b8f2fa9ab9573323e",
+  "f31596cb6cecbf72829a8c7da04aaa85a44b238e3b6b7b120ed1db3f5cf99b08",
+  "b42cce67d97db036f2acec582d87afab31a45744e50d2a51edb194d6dfbaf53a",
+  "1a0f160636888a7915706a899754e7e3aa756ca568a5c902784d09d177d65ede",
+  "e6c363c2131c539a3ed4eca38ea35462de2d412695dafcad7201febff2bb0476",
+  "f1f04b73778a40f03fe60436c2a47ac9529ba84627d597d779d787fcd557b0e5",
+  "67a8e3d8f47cd89c0a8c8ef9ff1e7c70053bebb5ef51dbefb2ac9610ce73bebd",
+  "25eafbdad135d3f81d6e7a20c09ff16b4bf7aac29f25f15fb5fb5bed688565a0",
+  "b32145eb782a06473299c13516f668366c5c766000db4dd0283e3a1301cf5100",
+  "52454f76c4392ab911695e7fdec8b3f4ba7d405c98a1630c157893a7f934a12b",
+  "1a8f083bc8d6283e1852ab10dfc60306eeac3e82210033aee5647434a5e2a354"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Veined petals have convincing thickness, overlap and aged edges against the patterned wall."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Crossed stone bands, detailed broken restraints and scattered rubble carry across the breadth of the court."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Repeated stations have individual fittings and varied objects between deeply cut niches, though metal is dull."
+  },
+  {
+   "render": 4,
+   "score": 82,
+   "says": "Smooth blank feet and pins lose the study's fine rim wear and steely reflections."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Riveted lip, recessed bars and individual curled leaves give depth to the drain surround."
+  },
+  {
+   "render": 6,
+   "score": 96,
+   "says": "Branches and interwoven hanging growth follow the masonry in several layers."
+  },
+  {
+   "render": 7,
+   "score": 88,
+   "says": "Broad straight ribs and stick arms stand out against the detailed niches and jars."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "Carved trim, separate drawer fittings and a well populated reachable surface carry the work area."
+  },
+  {
+   "render": 9,
+   "score": 98,
+   "says": "Fractured stone, varied vegetation and continuous floor ornament retain detail at several distances."
+  },
+  {
+   "render": 10,
+   "score": 95,
+   "says": "A spare surface but the stone facing, moulded top and joints remain distinct at hand height."
+  },
+  {
+   "render": 11,
+   "score": 98,
+   "says": "Complex broken profiles, chips in decreasing sizes and growth in the cracks."
+  },
+  {
+   "render": 12,
+   "score": 95,
+   "says": "Slender openwork has several depths and a definite grip around the crystal, with some plain metal."
+  },
+  {
+   "render": 13,
+   "score": 95,
+   "says": "Layered stair, broken stone and floor rosette read through the height, though hanging roots are stiff."
+  },
+  {
+   "render": 14,
+   "score": 76,
+   "says": "The close look exposes block eyes, straight rib bars, solid finger rods and a geometrically open pelvis."
+  },
+  {
+   "render": 15,
+   "score": 98,
+   "says": "Strong depth from individual carved pieces and foliage through to distant workshop fittings."
+  },
+  {
+   "render": 16,
+   "score": 98,
+   "says": "Thin folded tips, raised rims and overlapping petals against a worked ceiling."
+  },
+  {
+   "render": 17,
+   "score": 95,
+   "says": "Knife has a shaped blade, separate medallions and curved guard, with a simpler finish on its grip and vise jaws."
+  },
+  {
+   "render": 18,
+   "score": 92,
+   "says": "Strong worn stone, but the rows of clean uniform metal shafts lack the study's fine edge variation."
+  },
+  {
+   "render": 19,
+   "score": 96,
+   "says": "Scattered chips, broken decoration, patinated urn and separate chain links hold up close."
+  },
+  {
+   "render": 20,
+   "score": 91,
+   "says": "Leaf plates and ring are shaped, but the central catch and straps are blunt blocks with little joining detail."
+  },
+  {
+   "render": 21,
+   "score": 93,
+   "says": "Rich overturned pedestal and rubble, but the long smooth rods and socket feet dominate the view."
+  },
+  {
+   "render": 22,
+   "score": 96,
+   "says": "Recessed arches, rim carving, fractured lid, figures and lamp fittings give sustained detail."
+  },
+  {
+   "render": 23,
+   "score": 96,
+   "says": "Distinct cabinet contents, layered ceiling, patterned flags and a folded hanging fill several depths."
+  },
+  {
+   "render": 24,
+   "score": 97,
+   "says": "Deep arch trims, climbing stems and split metal lamp supports frame the doorway convincingly."
+  },
+  {
+   "render": 25,
+   "score": 90,
+   "says": "Matching jars have worked petals, but the suspended roots above them end like sawn poles."
+  },
+  {
+   "render": 26,
+   "score": 97,
+   "says": "Interlaced stone bands remain distinct through uneven seams, pitting and damp patches."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "ceiling cavity",
+   "shows": "roof breach and dangling root",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "flared stone rib",
+   "shows": "swept marble rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "veined stone ribs",
+   "shows": "chipped rib edges",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "braided cornice",
+   "shows": "braid at wall corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "fan frieze",
+   "shows": "thin roots over palmettes",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "black dangling strip",
-   "wrong": [
-    "The dark strand has rigid elbows and a square-cut end."
-   ],
+   "shows": "outer petal tips",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "nested petals",
+   "shows": "inner stone calyx",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "carved fan row",
+   "shows": "arched frieze",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "letter band",
+   "shows": "runic lintel",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "moss below ring",
+   "shows": "collar and hanging moss",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "stone collar",
+   "shows": "split ring and moss",
    "wrong": [],
    "small": [
-    "A tiny green spike sticks through the middle of the band."
+    "Tiny dark point breaks through collar face."
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "incised wall",
+   "shows": "runes in shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "pillar and side arch",
+   "shows": "left pier and arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "recess and vines",
+   "shows": "fluted wall pier",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "back wall and flutes",
+   "shows": "gateway and vines",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "right column",
+   "shows": "right crystal sconce",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "pedestal and leaf",
+   "shows": "mossy pier foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "fallen rod and chips",
+   "shows": "fallen metal frame",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "urn and rubble",
+   "shows": "paired jars and rubble",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "leaf and low plinth",
+   "shows": "right raised base",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "loop of inlay",
+   "shows": "looped stone inlay",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "grate and tiles",
+   "shows": "grille and deposits",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "drain and debris",
+   "shows": "grille and brown chips",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "inlaid floor",
+   "shows": "curled inlay",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "hook and flutes",
+   "shows": "niche hood and arm",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
-   "square": "A2",
-   "shows": "coffered roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A3",
-   "shows": "roof hole and roots",
-   "wrong": [
-    "The opening is a clean polygon with black sticks bent at sharp angles hanging from it."
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A4",
-   "shows": "bright arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B1",
-   "shows": "lamp and stand",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B2",
-   "shows": "row of stands",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "distant block",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "bright side hall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C1",
-   "shows": "paired sockets",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C2",
-   "shows": "plinth and flags",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C3",
-   "shows": "floor and table",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C4",
-   "shows": "black wedge on stand",
-   "wrong": [],
-   "small": [
-    "The dark object loses almost all surface detail."
-   ]
-  },
-  {
-   "render": 4,
-   "square": "A1",
-   "shows": "post by pillar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A2",
-   "shows": "smooth upright",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A3",
-   "shows": "rear upright",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A4",
-   "shows": "stone buttress",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B1",
-   "shows": "front hinge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B2",
-   "shows": "faceted strap",
-   "wrong": [],
-   "small": [
-    "Pale studs are very angular beside the fastener."
-   ]
-  },
-  {
-   "render": 4,
-   "square": "B3",
-   "shows": "second cuff",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B4",
-   "shows": "pin and water",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C1",
-   "shows": "metal foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C2",
-   "shows": "smooth base",
-   "wrong": [],
-   "small": [
-    "Triangular shading across the foot."
-   ]
-  },
-  {
-   "render": 4,
-   "square": "C3",
-   "shows": "rear foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C4",
-   "shows": "marble top",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A1",
-   "shows": "woven inlay",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A2",
-   "shows": "stained tiles",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A3",
-   "shows": "leaves and loop",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A4",
-   "shows": "wet paving",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B1",
-   "shows": "brown leaves",
-   "wrong": [],
-   "small": [
-    "Some leaf tips are straight folded triangles."
-   ]
-  },
-  {
-   "render": 5,
-   "square": "B2",
-   "shows": "rim and studs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B3",
-   "shows": "bars across hole",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B4",
-   "shows": "leaf litter",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C1",
-   "shows": "wet silver strip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C2",
-   "shows": "paired inlays",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C3",
-   "shows": "curled leaves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C4",
-   "shows": "brown leaf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A1",
-   "shows": "fronds and sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A2",
-   "shows": "forked trunk",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A3",
-   "shows": "tangled canopy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A4",
-   "shows": "trunk at rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B1",
-   "shows": "green stain",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B2",
-   "shows": "vines on stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B3",
-   "shows": "clustered vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B4",
-   "shows": "lettered ledge",
-   "wrong": [],
-   "small": [
-    "Black triangular patch below lettering."
-   ]
-  },
-  {
-   "render": 6,
-   "square": "C1",
-   "shows": "carved underside",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C2",
-   "shows": "hanging stems",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C3",
-   "shows": "fan molding",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C4",
-   "shows": "cornice corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "A1",
-   "shows": "dark arch side",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "A2",
-   "shows": "projecting canopy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "A3",
-   "shows": "coffer and ornament",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "A4",
-   "shows": "column crown",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B1",
-   "shows": "fluted column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B2",
-   "shows": "skeleton in recess",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B3",
-   "shows": "sconce and bones",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B4",
-   "shows": "metal stands",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C1",
-   "shows": "column band",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C2",
-   "shows": "legs at sill",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C3",
-   "shows": "jar and dish",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C4",
-   "shows": "posts on slabs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A1",
-   "shows": "gold branches",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A2",
-   "shows": "raised leaves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A3",
-   "shows": "shelf of boxes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A4",
-   "shows": "bare roots",
-   "wrong": [
-    "The black roots look like straight sticks with abrupt bends and blunt ends."
-   ],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B1",
-   "shows": "vise and gem",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B2",
-   "shows": "bowls and blade",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B3",
-   "shows": "chisels and pots",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B4",
-   "shows": "basin and stones",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C1",
-   "shows": "wood clamp",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C2",
-   "shows": "bench edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C3",
-   "shows": "decorated foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C4",
-   "shows": "floor loop",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A1",
-   "shows": "arch and lamp",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A2",
-   "shows": "standing skeleton",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A3",
-   "shows": "stone leaves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A4",
-   "shows": "fluted column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B1",
-   "shows": "wet reflection",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B2",
-   "shows": "left mount",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B3",
-   "shows": "right mount",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B4",
-   "shows": "distant bench",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C1",
-   "shows": "step and water",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C2",
-   "shows": "ring and post",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C3",
-   "shows": "angled shaft",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C4",
-   "shows": "right ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A1",
-   "shows": "flared capital",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A2",
-   "shows": "canopy above pillars",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A3",
-   "shows": "open skylight",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A4",
-   "shows": "petal crown",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B1",
-   "shows": "rubble by pillar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B2",
-   "shows": "distant doorway",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B3",
-   "shows": "lit niche and floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B4",
-   "shows": "fallen apparatus",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C1",
-   "shows": "broken block",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C2",
-   "shows": "wet flagstones",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C3",
-   "shows": "sky reflection",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C4",
-   "shows": "loose ring",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "A1",
-   "shows": "scored wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "A2",
-   "shows": "stone corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "A3",
-   "shows": "mottled wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "A4",
-   "shows": "upper molding",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "B1",
-   "shows": "wall and table edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "B2",
-   "shows": "tile and blade tip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "B3",
-   "shows": "green gem and knife",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "B4",
-   "shows": "ledge corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C1",
-   "shows": "floor joint",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C2",
-   "shows": "fan pattern",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C3",
-   "shows": "stand corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C4",
-   "shows": "lower molding",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A1",
-   "shows": "urn and broken block",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A2",
-   "shows": "mossy plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A3",
-   "shows": "curved marble",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A4",
-   "shows": "leaf carving",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B1",
-   "shows": "scattered stones",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B2",
-   "shows": "fractured face",
-   "wrong": [],
-   "small": [
-    "Top of break has several sharp folded facets."
-   ]
-  },
-  {
-   "render": 12,
-   "square": "B3",
-   "shows": "moss on white stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B4",
-   "shows": "plinth and curb",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C1",
-   "shows": "wet tile joint",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C2",
-   "shows": "carved braid",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C3",
-   "shows": "white chips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C4",
-   "shows": "cracked tile",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A1",
-   "shows": "letters and flutes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A2",
-   "shows": "pointed arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A3",
-   "shows": "crystal edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A4",
-   "shows": "split stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B1",
-   "shows": "opening in wall",
-   "wrong": [
-    "The breach has perfectly square stair steps along its outline."
-   ],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B2",
-   "shows": "gold prongs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B3",
-   "shows": "crystal and shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B4",
-   "shows": "fractured pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C1",
-   "shows": "dark roots",
-   "wrong": [
-    "The straight lengths and sharp corners look like bent rods."
-   ],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C2",
-   "shows": "gold and white rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C3",
-   "shows": "lamp shadow",
-   "wrong": [],
-   "small": [
-    "Small white points emerge through the gold."
-   ]
-  },
-  {
-   "render": 13,
-   "square": "C4",
-   "shows": "sprig in crack",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A1",
-   "shows": "braid and root",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A2",
-   "shows": "high niche",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A3",
-   "shows": "blind arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A4",
-   "shows": "trailing vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B1",
-   "shows": "wall over stairs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B2",
-   "shows": "stair and exit",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B3",
-   "shows": "ivy on columns",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B4",
-   "shows": "hanging root",
-   "wrong": [],
-   "small": [
-    "Abruptly squared lower tip."
-   ]
-  },
-  {
-   "render": 14,
-   "square": "C1",
-   "shows": "stair edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C2",
-   "shows": "urn and broken column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C3",
-   "shows": "sunburst paving",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C4",
-   "shows": "basin and root",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A1",
-   "shows": "second niche",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A2",
-   "shows": "animal skull",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A3",
-   "shows": "ear and stone arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A4",
-   "shows": "bright column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B1",
-   "shows": "standing bones",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B2",
-   "shows": "elbow and ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B3",
-   "shows": "crystals and hips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B4",
-   "shows": "illuminated stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C1",
-   "shows": "feet above ledge",
-   "wrong": [],
-   "small": [
-    "The rear toes appear slightly clear of the sill."
-   ]
-  },
-  {
-   "render": 15,
-   "square": "C2",
-   "shows": "leg at bowl",
-   "wrong": [
-    "A black gap separates the bones at the knee."
-   ],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C3",
-   "shows": "crystal bowl",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C4",
-   "shows": "column band",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A1",
-   "shows": "left capital",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A2",
-   "shows": "vines against sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A3",
-   "shows": "high opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A4",
-   "shows": "right capital",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B1",
-   "shows": "pillars and niche",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B2",
-   "shows": "lit left post",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B3",
-   "shows": "door and lamp",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B4",
-   "shows": "arch and supports",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C1",
-   "shows": "broken masonry",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C2",
-   "shows": "floor tracery",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C3",
-   "shows": "reflected sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C4",
-   "shows": "fallen rods",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A1",
-   "shows": "shaft and stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A2",
-   "shows": "rod and collar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A3",
-   "shows": "step and debris",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A4",
-   "shows": "carved fragment",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B1",
-   "shows": "collar and shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B2",
-   "shows": "chain attachment",
-   "wrong": [],
-   "small": [
-    "End link disappears directly into the band."
-   ]
-  },
-  {
-   "render": 17,
-   "square": "B3",
-   "shows": "chain and chips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B4",
-   "shows": "rubble and moss",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C1",
-   "shows": "point and shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C2",
-   "shows": "second point",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C3",
-   "shows": "loose cuff",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C4",
-   "shows": "ring shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A1",
-   "shows": "gem and bowl",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A2",
-   "shows": "bench seams",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A3",
-   "shows": "bronze bowl",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A4",
-   "shows": "metal ingot",
-   "wrong": [],
-   "small": [
-    "Very sharp clean corners."
-   ]
-  },
-  {
-   "render": 18,
-   "square": "B1",
-   "shows": "bowl and pommel",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B2",
-   "shows": "winged guard",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B3",
-   "shows": "silver blade",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B4",
-   "shows": "tile and tip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C1",
-   "shows": "braided trim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C2",
-   "shows": "gold strip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C3",
-   "shows": "bench molding",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C4",
-   "shows": "bench edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A1",
-   "shows": "stone ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A2",
-   "shows": "arch peak",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A3",
-   "shows": "arch molding",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A4",
-   "shows": "gold light edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B1",
-   "shows": "banded column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B2",
-   "shows": "bench through arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B3",
-   "shows": "gold screen",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B4",
-   "shows": "interlace strip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C1",
-   "shows": "rubble at jamb",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C2",
-   "shows": "floor and threshold",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C3",
-   "shows": "table corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C4",
-   "shows": "knife and gem",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A1",
-   "shows": "ornament and opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A2",
-   "shows": "petal tips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A3",
-   "shows": "stone at ceiling",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A4",
-   "shows": "coffer shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B1",
-   "shows": "ceiling hole",
-   "wrong": [
-    "The hole has dead straight edges and rigid black rods hanging out."
-   ],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B2",
-   "shows": "curled outer blade",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B3",
-   "shows": "veined petals",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B4",
-   "shows": "fan frieze",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C1",
-   "shows": "smaller column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C2",
-   "shows": "petal bases",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C3",
-   "shows": "ring and moss",
-   "wrong": [],
-   "small": [
-    "Green fleck peeks through the band."
-   ]
-  },
-  {
-   "render": 20,
-   "square": "C4",
-   "shows": "lettered wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A1",
-   "shows": "post and drawers",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A2",
-   "shows": "rear rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A3",
-   "shows": "gold balusters",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A4",
-   "shows": "post and pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B1",
-   "shows": "wooden jaw and gems",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B2",
-   "shows": "blade and bowl",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B3",
-   "shows": "ingots and knives",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B4",
-   "shows": "right wooden jaw",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C1",
-   "shows": "stones below table",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C2",
-   "shows": "left bench foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C3",
-   "shows": "right bench foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C4",
-   "shows": "floor under clamp",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A1",
-   "shows": "metal rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A2",
-   "shows": "sconce over breach",
-   "wrong": [
-    "The dark patch of exposed wall has a conspicuous staircase outline."
-   ],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A3",
-   "shows": "rod and arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A4",
-   "shows": "distant skeleton",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B1",
-   "shows": "pedestals and braid",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B2",
-   "shows": "roots behind plinth",
-   "wrong": [
-    "The roots look like rigid crossed sticks with blunt tips."
-   ],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B3",
-   "shows": "arch base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B4",
-   "shows": "pillar leaf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C1",
-   "shows": "curb and shards",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C2",
-   "shows": "worn pedestal",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C3",
-   "shows": "ankle rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C4",
-   "shows": "green pillar base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A1",
-   "shows": "plinth and wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A2",
-   "shows": "socket feet",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A3",
-   "shows": "urn neck",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A4",
-   "shows": "jamb by jar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B1",
-   "shows": "step and chips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B2",
-   "shows": "broken petal",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B3",
-   "shows": "carved blocks",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B4",
-   "shows": "arch foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C1",
-   "shows": "rods and chain",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C2",
-   "shows": "loose ring",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C3",
-   "shows": "moss and rubble",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C4",
-   "shows": "floor seams",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A1",
-   "shows": "stained wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A2",
-   "shows": "strap and column",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A3",
-   "shows": "lid corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A4",
-   "shows": "stone wall ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B1",
-   "shows": "chest edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B2",
-   "shows": "latch and lettering",
-   "wrong": [],
-   "small": [
-    "The symbols are stretched sideways along the lid."
-   ]
-  },
-  {
-   "render": 24,
-   "square": "B3",
-   "shows": "strap over lid",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B4",
-   "shows": "chest side",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C1",
-   "shows": "loose rubble",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C2",
-   "shows": "pull ring",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C3",
-   "shows": "petal trim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C4",
-   "shows": "gap by plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A1",
-   "shows": "pillar foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A2",
-   "shows": "fallen plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A3",
-   "shows": "upright stand",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A4",
-   "shows": "wall and jar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B1",
-   "shows": "moss at base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B2",
-   "shows": "socket pair",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B3",
-   "shows": "rods over flags",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B4",
-   "shows": "carved fragment",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C1",
-   "shows": "worn curb",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C2",
-   "shows": "wet slab",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C3",
-   "shows": "shaft shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C4",
-   "shows": "points and ring",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A1",
-   "shows": "column and recess",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A2",
-   "shows": "corner frieze",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A3",
-   "shows": "hanging lamp",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A4",
-   "shows": "gold sconce",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B1",
-   "shows": "statue and pot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B2",
-   "shows": "guardian and chest",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B3",
-   "shows": "tomb and statue",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B4",
-   "shows": "urn by guardian",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C1",
-   "shows": "stone tiles",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C2",
-   "shows": "inlay and chips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C3",
-   "shows": "broken lid",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C4",
-   "shows": "floor and plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 27,
-   "square": "A1",
-   "shows": "curtain fixing",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 27,
    "square": "A2",
    "shows": "coffered ceiling",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "A3",
-   "shows": "lamp canopy",
+   "shows": "hole with thin roots",
    "wrong": [],
-   "small": [
-    "Small white slivers in dark ceiling shadow."
-   ]
+   "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "A4",
-   "shows": "hanging leaves",
+   "shows": "revealed arch",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "B1",
-   "shows": "striped drape",
+   "shows": "bones and crystal light",
    "wrong": [],
-   "small": [
-    "Very regular angular folds through the full height."
-   ]
+   "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "B2",
-   "shows": "board and basin",
+   "shows": "row of metal frames",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "B3",
-   "shows": "bench and gold fan",
+   "shows": "end pedestal",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "B4",
-   "shows": "drawer cabinet",
+   "shows": "court through doorway",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "C1",
-   "shows": "dark tiles",
+   "shows": "scale feet and dish",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "C2",
-   "shows": "flower inlay",
+   "shows": "stone stand and paving",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "C3",
-   "shows": "table feet",
+   "shows": "paving by counter",
    "wrong": [],
    "small": []
   },
   {
-   "render": 27,
+   "render": 3,
    "square": "C4",
-   "shows": "rubble by wall",
+   "shows": "ingot on counter",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "A1",
-   "shows": "left crown",
+   "shows": "pier beside metal post",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "A2",
-   "shows": "column by arch",
+   "shows": "post and veined stone",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "A3",
-   "shows": "pointed crest",
+   "shows": "second upright",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "A4",
-   "shows": "letter frieze",
+   "shows": "arches beyond base",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "B1",
-   "shows": "blue recess",
+   "shows": "front socket edge",
    "wrong": [],
    "small": []
   },
   {
-   "render": 28,
+   "render": 4,
    "square": "B2",
-   "shows": "lamp and vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "B3",
-   "shows": "nested arches",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "B4",
-   "shows": "crystal holder",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "C1",
-   "shows": "empty basin",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "C2",
-   "shows": "gold lamp base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "C3",
-   "shows": "vine by jamb",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 28,
-   "square": "C4",
-   "shows": "basin and foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "A1",
-   "shows": "skylight edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "A2",
-   "shows": "green canopy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "A3",
-   "shows": "sky and fronds",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "A4",
-   "shows": "rough roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "B1",
-   "shows": "tendrils on rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "B2",
-   "shows": "forked branches",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "B3",
-   "shows": "leafy tips",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "B4",
-   "shows": "stone ring",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "C1",
-   "shows": "petals and vine",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "C2",
-   "shows": "hanging foliage",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "C3",
-   "shows": "coffers and rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 29,
-   "square": "C4",
-   "shows": "roots by capital",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 30,
-   "square": "A1",
-   "shows": "column capital",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 30,
-   "square": "A2",
-   "shows": "hanging strands",
+   "shows": "studs and side pin",
    "wrong": [
-    "Three dark strands end like square-cut cables at almost the same height."
+    "Side pin and head look like blank grey plastic against the mottled band."
    ],
    "small": []
   },
   {
-   "render": 30,
-   "square": "A3",
-   "shows": "root and inscription",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 30,
-   "square": "A4",
-   "shows": "upper ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 30,
-   "square": "B1",
-   "shows": "vine by column",
-   "wrong": [],
-   "small": [
-    "Blunt tip halfway up wall."
-   ]
-  },
-  {
-   "render": 30,
-   "square": "B2",
-   "shows": "blind arch",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 30,
+   "render": 4,
    "square": "B3",
-   "shows": "braid band",
+   "shows": "back socket band",
    "wrong": [],
    "small": []
   },
   {
-   "render": 30,
+   "render": 4,
    "square": "B4",
-   "shows": "fan inset",
+   "shows": "socket over glazed floor",
    "wrong": [],
    "small": []
   },
   {
-   "render": 30,
+   "render": 4,
    "square": "C1",
-   "shows": "root and base",
-   "wrong": [],
-   "small": [
-    "Small black triangle at the base."
-   ]
+   "shows": "left stepped foot",
+   "wrong": [
+    "Smooth grey ankle foot has no metal wear or surface detail."
+   ],
+   "small": []
   },
   {
-   "render": 30,
+   "render": 4,
    "square": "C2",
-   "shows": "basin and jar",
+   "shows": "left foot rim",
    "wrong": [],
    "small": []
   },
   {
-   "render": 30,
+   "render": 4,
    "square": "C3",
-   "shows": "second jar",
+   "shows": "right foot on slab",
    "wrong": [],
    "small": []
   },
   {
-   "render": 30,
+   "render": 4,
    "square": "C4",
-   "shows": "stained paving",
+   "shows": "marble slab corner",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "A1",
-   "shows": "gold lamp",
+   "shows": "crossed dark bands",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "A2",
-   "shows": "doorway and bench",
+   "shows": "leaves by rivets",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "A3",
-   "shows": "basin and posts",
+   "shows": "loop and grate edge",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "A4",
-   "shows": "plinth row",
+   "shows": "open paving joints",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "B1",
-   "shows": "reflected lamp",
+   "shows": "folded leaf pile",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "B2",
-   "shows": "wet threshold",
+   "shows": "left bars and rim",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "B3",
-   "shows": "drain grille",
+   "shows": "right bars and studs",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "B4",
-   "shows": "curb and tiles",
+   "shows": "brown leaf drift",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "C1",
-   "shows": "tile seam",
+   "shows": "wet floor and stripe",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "C2",
-   "shows": "inlay over joint",
+   "shows": "rim over inlay",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 5,
    "square": "C3",
-   "shows": "woven silver lines",
+   "shows": "gold and brown leaves",
+   "wrong": [],
+   "small": [
+    "Several light leaves show hard triangular folds."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "single wet leaf",
    "wrong": [],
    "small": []
   },
   {
-   "render": 31,
+   "render": 6,
+   "square": "A1",
+   "shows": "fronds over parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "forking branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "canopy at rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "branch at wall joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "vines over moulding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "tangled trailers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "leaf mass over rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "bent stem at runes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "capital and soffit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "vines before braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "green tips and arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
    "square": "C4",
-   "shows": "marbled flag",
+   "shows": "soffit and frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "flute and niche edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "arched projecting ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "cap and ceiling panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "pier and crossbar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "stone jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "upright horned skeleton",
+   "wrong": [
+    "Straight rod limbs and parallel squared ribs make the relief look like a stick model."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "second skeleton and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "paired light rods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "braided band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "feet at niche sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "cracked pots by toes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "rod sockets at slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "bronze palm branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "metal palm and braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "ring pull drawers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "exposed root wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "vise jaw and pink stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "meal bowls and knife",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "bars and two chisels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "dish by broken wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "vise handle and trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "carved bench skirt",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "fluted table foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "floor wave and shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "capital and frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "left vines at oculus",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "right vines and fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "high leaf capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "stand and shattered rock",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "left light and passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "right light and stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "tipped frame at gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "split block and chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "wet open paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "rods meeting floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "loose ring and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "pointed jamb carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "stained wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "trim over plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "wall course seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "jamb beside stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "blade tip over joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "handle and green stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "back stand corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "gate foot and tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "nested carved arcs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "mitred top corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "wall base band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "vessel and split block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "fluted base and stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "broken white shell",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "weathered plinth lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "pot reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "crushed carved block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "moss on petal relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "ledge and step",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "sprigs and wet tile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "braid on fragments",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "scattered stone flakes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "grout and chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "inscription and flute",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "crystal point and leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "crystal shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "ivy over broken stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "hole in wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "bright metal prongs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "amber prongs and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "creeping dark stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "roots and pier band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "fork base and collar",
+   "wrong": [],
+   "small": [
+    "Small white tabs show through metal leaves."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "inner ring and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "leaf sprays on stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "root over braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "high arched ornament",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "empty blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "fluted engaged pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "stair below cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "stair end at door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "ivy and wall recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "two hanging roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "stone stair teeth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "pot and snapped pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "gold rosette and crystals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "basin below roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "dim second skull",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "long muzzle below hood",
+   "wrong": [
+    "Dark blocks protrude over the muzzle like goggles."
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "horn beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "white pier edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "bones with hand raised",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "elbow and niche rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "ribs behind crystals",
+   "wrong": [
+    "Four straight fingers per hand, angular rib bars and a triangle of sticks for the pelvis remain obvious close up."
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "bright stone band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "urn below skeletal feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "bowl before shin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "lamp cup with relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "band around flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "left petal crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "sky and hanging strands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "oculus and fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "right petal crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "metal frames in arcade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "broken wall and lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "basin near lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "pier before skeleton",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "split stones on curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "inlaid loops and grate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "mirror wet tiles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "overturned stone stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "braid over breach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "flower against ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "high petals at beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "ceiling recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "root and wall motifs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "left curling petal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "outer paired tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "braided trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "small wall capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "lower petal ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "moss below collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "shadow over lettering",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "left finial and drawer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "pale rail and spindles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "gold balusters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "right finial at pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "vise and colored stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "silver dagger and bowl",
+   "wrong": [],
+   "small": [
+    "Silver grip is very uniform beside the worked guard."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "ingots and tools",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "wood jaw at end",
+   "wrong": [],
+   "small": [
+    "Vise jaw edge is unusually sharp."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "table edge over rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "dark inlaid paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "right table foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "trim and tile seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "ringed upright rods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "sconce against breach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "arch and metal ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "flute by niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "stands against braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "pier leaves by roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "passage and counter",
+   "wrong": [
+    "Blank smooth shafts have little metallic surface character against the chipped stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "carved leaf at base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "chips by kerb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "worn slab edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "foot and socket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "mossy pier joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "stand against pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "socket above leaf base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "urn with gold petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "urn beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "low step and rod",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "white fractured petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "fluted broken fragment",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "arch foot on tile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "fallen spike and chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "loose chained collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "moss and chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "wet tile seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "wall over chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "left metal strap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "right strap at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "upright wall stripes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "chest and skirting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "hasp and stone petals",
+   "wrong": [
+    "Boxy hasp and cuboid ring mount have no visible pin or opening joint."
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "strapped raised lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "gap beside chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "fallen small rocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "hanging ring and base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "corner brace and leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "tile gap by plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "arch jamb and greenery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "overturned slab rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "standing rods on stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "wall above broken rocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "foliage and wet path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "sideways plinth and cuffs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "rods across step",
+   "wrong": [
+    "Long clean grey poles look plastic alongside the weathered fittings."
+   ],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "moss on white shards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "stone pad border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "tiles at fallen slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "poles and shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "tips and chained ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "high capital and script",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "arches at corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "pendant crystal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "bronze wall lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "robed figure and urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "chest and broken lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "open stone coffin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "hooded figure holding light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "statue base on slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "rubble in circle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "lid over inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "stained tile by plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A1",
+   "shows": "drape at left pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A2",
+   "shows": "coffers and capitals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A3",
+   "shows": "pendant ceiling mount",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A4",
+   "shows": "vines through hole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B1",
+   "shows": "striped drape hem",
+   "wrong": [],
+   "small": [
+    "A few striped folds read as rigid pleats."
+   ]
+  },
+  {
+   "render": 23,
+   "square": "B2",
+   "shows": "plaque and cabinet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B3",
+   "shows": "bench below palm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B4",
+   "shows": "shelves with cups",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C1",
+   "shows": "bedding edge and floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C2",
+   "shows": "inlaid wet tile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C3",
+   "shows": "loop beneath table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C4",
+   "shows": "rock and wet flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A1",
+   "shows": "pier top and leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A2",
+   "shows": "fluted shaft at arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A3",
+   "shows": "apex and capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A4",
+   "shows": "script and inset arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B1",
+   "shows": "carved arch edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B2",
+   "shows": "left fork and creeper",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B3",
+   "shows": "nested portal and stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B4",
+   "shows": "right crystal prongs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C1",
+   "shows": "shallow stone basin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C2",
+   "shows": "lamp base and ivy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C3",
+   "shows": "wet threshold and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C4",
+   "shows": "paired lamp and bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A1",
+   "shows": "capital by inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A2",
+   "shows": "hanging root ends",
+   "wrong": [
+    "Thick dangling roots end in square cuts like hanging rods."
+   ],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A3",
+   "shows": "root and projecting beam",
+   "wrong": [
+    "Third hanging root has the same blunt cut."
+   ],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A4",
+   "shows": "braid over script",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B1",
+   "shows": "stem over wall braid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B2",
+   "shows": "plain arch recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B3",
+   "shows": "patterned wall strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B4",
+   "shows": "nested arch carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C1",
+   "shows": "ivy and pier base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C2",
+   "shows": "dish and left urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C3",
+   "shows": "second ornamented urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C4",
+   "shows": "gold stripe and damp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A1",
+   "shows": "lamp stem and vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A2",
+   "shows": "portal to workbench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A3",
+   "shows": "uprights beside dish",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "A4",
+   "shows": "stands by mossy pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B1",
+   "shows": "inlay and lamp foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B2",
+   "shows": "threshold reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B3",
+   "shows": "drain bars and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "B4",
+   "shows": "step above dark bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C1",
+   "shows": "wet slab joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C2",
+   "shows": "inlay meeting seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C3",
+   "shows": "braided floor motif",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 26,
+   "square": "C4",
+   "shows": "sweeping dark band",
    "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "Opposing approaches and a low floor pass cover the court between the two arcades. Detail views isolate the crown, roof opening, drain, broken stone, standing and fallen restraints, niche figures and lamps. Gallery, tomb, shaft and workshop views include their furnishings, with close passes at the lock, jars, counter, vise and tools."
 }

@@ -51,7 +51,7 @@
   ],
   "hi": [
    17.322,
-   34.7,
+   34.728,
    8.6
   ]
  },
@@ -332,14 +332,14 @@
    "id": "fenlord-foot",
    "role": "chest",
    "position": [
-    0.0,
-    33.7,
+    -0.0,
+    33.6957,
     0.0,
     3.1416
    ],
    "extent": [
-    1.25,
-    0.72,
+    1.2662,
+    0.7463,
     0.71
    ],
    "built": true
@@ -356,7 +356,7 @@
    "extent": [
     3.1,
     1.75,
-    1.33
+    1.364
    ],
    "built": true
   },
@@ -372,7 +372,7 @@
    "extent": [
     3.1,
     1.75,
-    1.33
+    1.364
    ],
    "built": true
   },
@@ -3720,7 +3720,7 @@
   },
   {
    "id": "ayleid/BookTunnels/229",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallNiche",
    "type": "STAT",
    "position": [
     105.0,
@@ -3742,7 +3742,7 @@
   },
   {
    "id": "ayleid/BookTunnels/231",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallArch",
    "type": "STAT",
    "position": [
     210.0,
@@ -3786,7 +3786,7 @@
   },
   {
    "id": "ayleid/BookTunnels/235",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallArch",
    "type": "STAT",
    "position": [
     210.0,
@@ -3797,7 +3797,7 @@
   },
   {
    "id": "ayleid/BookTunnels/236",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallArch",
    "type": "STAT",
    "position": [
     -210.0,
@@ -3808,7 +3808,7 @@
   },
   {
    "id": "ayleid/BookTunnels/237",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallArch",
    "type": "STAT",
    "position": [
     210.0,

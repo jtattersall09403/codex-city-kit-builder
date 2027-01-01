@@ -76,7 +76,7 @@
   "hi": [
    12.97,
    20.95,
-   10.4806
+   10.4888
   ]
  },
  "zones": [
@@ -214,7 +214,7 @@
    "extent": [
     1.7004,
     1.8319,
-    0.8019
+    0.8036
    ],
    "built": true
   },
@@ -255,14 +255,14 @@
    "role": "store",
    "position": [
     -6.3,
-    1.89,
+    1.8901,
     0.0,
     1.5708
    ],
    "extent": [
-    1.014,
+    1.0152,
     2.42,
-    0.8841
+    0.8867
    ],
    "built": true
   },
@@ -296,18 +296,19 @@
    "kind": "hearth",
    "at": [
     0.0,
-    2.065,
-    0.33
+    2.1,
+    0.38
    ],
    "width": 1.14,
    "light": true,
+   "fixture": "AyHomeHearth",
+   "own_logs": true,
    "light_at": [
     0.0,
     1.51,
     0.99
    ],
-   "shadow": true,
-   "fixture": "AyHomeHearth"
+   "shadow": true
   },
   {
    "kind": "lantern",
@@ -410,7 +411,7 @@
     7.05,
     0.35
    ],
-   "radius": 4.45,
+   "radius": 4.43,
    "strength": 0.73,
    "colour": [
     0.8,
@@ -428,7 +429,7 @@
     2.21,
     1.88
    ],
-   "radius": 1.51,
+   "radius": 1.49,
    "strength": 0.29,
    "colour": [
     0.32,
@@ -446,7 +447,7 @@
     2.15,
     1.67
    ],
-   "radius": 1.72,
+   "radius": 1.7,
    "strength": 0.29,
    "colour": [
     0.32,
@@ -895,7 +896,7 @@
   },
   {
    "id": "ayleid/ArchHouse/36",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallNiche",
    "type": "STAT",
    "position": [
     353.5,
@@ -906,7 +907,7 @@
   },
   {
    "id": "ayleid/ArchHouse/37",
-   "mesh": "ARGAyWelkWall",
+   "mesh": "ARGAyWelkWallArch",
    "type": "STAT",
    "position": [
     878.5,
