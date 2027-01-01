@@ -74,3 +74,4 @@
 - Each complete rebuild was reordering the same 110 distant models. Sorted the model keys and verified identical entries by name. Layout reports zero findings on the third revision.
 - The near view showed the same raised moss edge on separate stones after fitting it to each cap. Switched to continuous lichen in the stone vertex colours. Tests preserve bounds and finite attributes, with wear carried across the bevels.
 - The fourth WaterHall room record removes separate growth sheets on the coping. No furnishing faults.
+- Lichen now follows the bevels without a separate rim in the west view. The build went from 1092 near models to 1082. All 110 far models are unchanged.

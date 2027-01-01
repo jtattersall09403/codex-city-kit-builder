@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall room record clean with new lichen. Full build and three revised pool views next, then fresh review.
+**In hand** — WaterHall fourth build written. Check the three revised views, then closeup.py if clear.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
