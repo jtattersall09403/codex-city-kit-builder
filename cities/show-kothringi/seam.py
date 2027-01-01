@@ -397,13 +397,13 @@ def rockroom():
         p = np.concatenate([xy, z[..., None]], -1)
         e = (.16*wave(p, 1.7, 4)+.07*wave(p, .6, 5))*np.clip(np.minimum(s, L.length-s)/.6, 0, 1)*(1-.7*t)
         n = np.concatenate([(q-[0, dp*.45])/np.linalg.norm(q-[0, dp*.45], axis=-1, keepdims=True), 0*z[..., None]], -1)
-        return p+n*e[..., None]
+        return p+n*(e+np.asarray(d, float))[..., None]
     def shade(P_, s, v):
         lime = np.clip((1.75+.12*wave(P_, .9, 3)-P_[:, 2])/.12, 0, 1)[:, None]
         c = .62+.16*wave(P_, 1.5, 2)
         g = np.clip(wave(P_, 1.6, 9)*.9-.1, 0, 1)[:, None]*(1-lime)
         return np.stack([c]*3, 1)*(1-g*np.array([.55, .05, .28]))*(1-lime)+lime*np.array([1., .97, .90])*(.92+.06*wave(P_, .7, 1))[:, None]
-    skin(m, ROCK, box(0, 0, L.length, V-.02), lambda s, v, d=0.: f(s, v, np.asarray(d)+.13*np.clip((4.9-np.asarray(v, float))/.7, 0, 1)), .62, flip=True, tint=shade, level=.75, near=False)          # behind the carved rock, for the slits at its edges
+    skin(m, ROCK, box(0, 0, L.length, V-.02), lambda s, v, d=0.: f(s, v, np.asarray(d)+.20*np.clip((4.9-np.asarray(v, float))/.7, 0, 1)), .62, flip=True, tint=shade, level=.75, near=False)          # behind the carved rock, for the slits at its edges
     rockwall.over(m, f, 0, L.length, ROCK, (0., 2.1), 12, col=.9, tint=lambda P_, s, v: np.clip(shade(P_, s, v)*1.25, 0, 1), inset=.11)
     K_ = Polygon(P)
     skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
@@ -452,7 +452,6 @@ def founderdress():
     for i in range(6):
         T.wire(m, [(.55+.13*i, 3.50, 2.35), (.55+.13*i, 3.50, 2.16-.0*i)], .005, sides=3)
         T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .024, i+3, new=True)
-    DR.straw(m, (-.6, 2.4, .02), 1.4, .8, 60, 3)
     for i in range(7):                                       # and a row of small ones over the bench
         x, y, z = -2.55, .2+.24*i, 2.0-.06*(i % 3)
         T.wire(m, [(x, y, 2.42), (x, y, z)], .006, sides=3)

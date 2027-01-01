@@ -1059,15 +1059,11 @@ def leaf(w, h, kind="plank", seed=0):
     o = Polygon(arch(w/2, 0, w-.03, h-.02, 8))
     st = TIMBER if kind == "plank" else NEW
     n, gap = max(3, round(w/.24)), .004 if kind == "plank" else 0.
-    if kind != "plank":                                      # a mat of reed in bands, each woven on to the one below
-        b_ = max(1, round(h/.22))
-        for i in range(b_):
-            for p in sh.get_parts(o & rect(0, i*h/b_, w, (i+1)*h/b_)):
-                if p.geom_type != "Polygon" or p.area < .003: continue
-                V = np.array(sh.orient_polygons(p).exterior.coords)[:-1]; a, b = st.v("mat", .05), st.v("mat", .95); uv = [(x/st.metres+.37*i, a+(b-a)*np.clip(z*b_/h-i, 0, 1)) for x, z in V]; c = g.uniform(.80, 1.)
-                m.poly(st.mat, [(x, -.03, z) for x, z in V], uv, c); m.poly(st.mat, [(x, .03, z) for x, z in V][::-1], uv[::-1], c*.9)
-        V = np.array(o.exterior.coords)
-        craft.rope(m, [(x, 0, z) for x, z in V], .034, NEW, sides=5, tail=False)
+    if kind != "plank":                                      # a mat of reed in a hem of rope
+        from lite import cover
+        H_, r_ = h-.02, (w-.03)/2; Z = np.r_[H_-r_*(1-np.sin(np.linspace(.35, math.pi/2, 6)[::-1])), np.linspace(H_-r_, .01, 6)[1:]]          # row under row, each as wide as the arch is there
+        W = np.where(Z > H_-r_, np.sqrt(np.maximum(r_*r_-(Z-H_+r_)**2, .03)), r_); grid = np.stack([np.stack([w/2+q*W, np.full(len(Z), -.0), Z], -1) for q in np.linspace(-1, 1, 5)], 1)
+        cover.mat_over(m, grid, NEW, out=(0, -1, 0), fringe=.05, seed=seed)
         n = 0
     for i in range(n):
         q = o & rect(i*w/n+gap, 0, (i+1)*w/n-gap, h)

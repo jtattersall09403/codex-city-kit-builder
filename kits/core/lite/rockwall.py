@@ -42,13 +42,13 @@ def over(m, f, s0, s1, mat, rows=(0.,), seed=0, holes=(), keep=(), col=.74, tint
             ok = (N[..., 1].mean(1) > -.10) & (y.max(1) > -.20) & (q.min(1) > s0-.25) & (q.max(1) < s1+.25) & (v.max(1) > 0.)          # what looks into the room
             for h in holes: ok &= ~contains_xy(h, q, v).any(1)
             for a, b in keep: ok &= ~((q.max(1) > a) & (q.min(1) < b))
-            e = np.clip((np.abs(P[..., 0])-.95)/.45, 0, 1); h = np.clip((P[..., 2]-1.85)/.50, 0, 1); y = y-(y+.16)*np.maximum(e*e*(3-2*e), h*h*(3-2*h))          # it sinks into the wall at its ends and its head: an edge that ends in the air is paper
+            e = np.clip((np.abs(P[..., 0])-.95)/.45, 0, 1); h = np.clip((P[..., 2]-1.85)/.50, 0, 1); w = np.maximum(e*e*(3-2*e), h*h*(3-2*h)); y = y-(y+.16)*w          # it sinks into the wall at its ends and its head: an edge that ends in the air is paper
             if not ok.any(): continue
-            q, v, y, P, C, N = q[ok], np.maximum(v[ok], -.2), y[ok], P[ok], C[ok], N[ok]; e = .04
+            q, v, y, w, P, C, N = q[ok], np.maximum(v[ok], -.2), y[ok], w[ok][..., None], P[ok], C[ok], N[ok]; e = .04
             X = at(q, v, inset-.06-y); along, up, room = unit(at(q+e, v)-at(q-e, v)), unit(at(q, v+e)-at(q, v-e)), unit(at(q, v, -e)-at(q, v, e)); NX = unit(along*(N[..., 0]*turn)[..., None]+up*N[..., 2:]+room*N[..., 1:2])
             k = np.abs(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])).argmax(1)[:, None, None]; pick = lambda w: np.take_along_axis(P, np.array(w)[k].repeat(3, 1), 2)[..., 0]
             uv = np.stack([pick([1, 0, 0]), pick([2, 2, 1])], -1)/tile+[.37*n+.5*r, .21*n]          # from the side each triangle looks to, so nothing is drawn out
-            lum = C.mean(-1, keepdims=True); c = np.clip(.30+.70*lum/max(float(np.percentile(lum, 85)), 1e-6), .22, 1.)*np.broadcast_to(np.asarray(col, float), 3)*np.array([1., .96, .90])
+            lum = C.mean(-1, keepdims=True); c = np.clip(.38+.62*lum/max(float(np.percentile(lum, 80)), 1e-6), .34, 1.); c = (c*(1-w)+.84*w)*np.broadcast_to(np.asarray(col, float), 3)*np.array([1., .96, .90])
             if tint is not None: c = c*np.asarray(tint(X.reshape(-1, 3), q.ravel(), v.ravel()), float).reshape(*q.shape, -1)
             if np.median(np.einsum('ij,ij->i', np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]), NX.mean(1))) < 0: X, uv, c, NX = X[:, ::-1], uv[:, ::-1], c[:, ::-1], NX[:, ::-1]
             m.tris(mat, X, uv, np.clip(c, 0, 1), NX)
