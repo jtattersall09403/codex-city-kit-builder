@@ -294,7 +294,7 @@ def build():
     for y in (y0+.5*STEP, y0+1.5*STEP, y0+3.5*STEP):          # each length lies from one pair's points to the next's
         S.put("Ridge", 0, y, .8+H-.02, 0, "the ridge along the points")
     S.put("BladeTip", 3.6, y0+STEP*1.15, None, 1.0, "the broken half of a sword"); S.put("BladeTip", -8.6, y0+STEP*2.7, None, .5, "the broken half of a sword")
-    S.put("Rubble", 5.2, y0+STEP*.9, None, 1, "broken stone"); S.put("Rubble", -5.6, y0+STEP*3.1, None, 2, "broken stone")
+    piece("Blocks", lambda: (lambda m: (heap(m, (0, 0, 0), 1.5, .8, 13, np.random.default_rng(8), (.38, .95), bevel=.07), X.foot(m, [(-1.6, -.9), (0, -1.5), (1.6, -.9)], 3, big=.24), m)[2])(Mesh())); S.put("Blocks", 4.5, y0+STEP*.62, None, .4, "blocks of the broken sword"); S.put("Blocks", -6.2, y0+STEP*2.3, None, 2.1, "blocks of the broken sword"); S.put("Rubble", 5.2, y0+STEP*.9, None, 1, "broken stone"); S.put("Rubble", -5.6, y0+STEP*3.1, None, 2, "broken stone")
     S.put("KnightsFront", 0, BY, .85, 0, "the barracks' front"); S.put("KnightsRoof", 0, BY+.4, .85, 0, "the barracks")
     S.put("DoorOld", -.75, BY+.1, .88, 0, "the barracks' door", door="knights/barracks/out")
     S.put("Bar", 2.6, BY-1.0, 1.02, .35, "the bar that shut them in")

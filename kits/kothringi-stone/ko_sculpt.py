@@ -116,7 +116,7 @@ _dn = lambda z: .105+.78*np.exp(np.clip(z, None, 0)/.165)
 def guard(P):
     """The near half of a stone sword's guard, 2.5 across: an arm with cut ends, a leaf that runs up into the blade's spine, one that runs down into a bound grip. Its foot is the arm's lower edge less 1.1; the shaft runs through it."""
     X, y, z = np.abs(P[..., 0]), -P[..., 1], P[..., 2]-1.10
-    arm = np.maximum(np.maximum(np.abs(z-.015-.05*X*X)-(.085-.018*X), X-1.20-.25*(z-.01)), y-.545+.13*X)
+    arm = np.maximum(np.maximum(np.abs(z-.015-.05*X*X)-(.135-.030*X), X-.98-.20*(z-.01)), y-.560+.10*X)
     leaf = np.maximum(np.maximum(X-_up(z), np.maximum(-z, z-1.12))*.60, y-.475+.06*np.clip(z, 0, 1))
     low = np.maximum(np.maximum(X-_dn(z), np.maximum(z, -.66-z))*.60, y-.470)
     grip = np.maximum(cv.length(np.stack([X, (y-.31)*.95], -1))-.125-.010*np.sin(z*52), np.maximum(z+.45, -1.08-z))
@@ -133,7 +133,7 @@ def guarded(P, k):
     e1, e2 = _up(z)-X, _dn(z)-X; rim = np.where(z > .10, np.exp(-((e1-.035)/.022)**4), np.where(z < -.07, np.exp(-((e2-.035)/.022)**4), 0)); f += np.where(front, .024*rim, 0)
     f += np.where(front & (z > .10) & (e1 > .075), .040*SIGN[0](P)-.012, 0)
     r = np.hypot(X, z+.175); f += np.where(front, .012*np.exp(-((r-.105)/.016)**2)+.010*np.exp(-(r/.045)**4), 0)
-    f += np.where(front & (np.abs(z-.015-.05*X*X) < .07), .010*np.exp(-((np.abs(z-.015-.05*X*X)-.052)/.010)**2), 0)
+    f += np.where(front & (np.abs(z-.015-.05*X*X) < .115), .016*np.exp(-((np.abs(z-.015-.05*X*X)-.085)/.014)**2), 0)
     return f*(1-.45*np.clip(N1(P*1.4)+.2, 0, 1))+.0035*N2(P*.7)+.0012*N2(P)+.0008*N3(P)-.007*np.clip(N2(P*.45)-.7, 0, 1)
 
 
