@@ -126,3 +126,7 @@ def test_a_pelt_over_cushions_lies_on_their_real_shape():
         m = mesh.Mesh(); D.fur(m, face, pelt.stock('p'), (1., 1.1), seed=2); T = tris(m); o, u, v = T[:, 0], T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; det = u[:, 0]*v[:, 1]-u[:, 1]*v[:, 0]; ok = abs(det) > 1e-9; o, u, v, det = o[ok], u[ok], v[ok], det[ok]
         d = a[:, None, :2]-o[None, :, :2]; s, r = (d[..., 0]*v[:, 1]-d[..., 1]*v[:, 0])/det, (u[:, 0]*d[..., 1]-u[:, 1]*d[..., 0])/det; z = np.where((s >= 0) & (r >= 0) & (s+r <= 1), o[:, 2]+s*u[:, 2]+r*v[:, 2], -9).max(1); return (a[:, 2]-z)[z > -1]
     flat = D.lying((0, 0, .2), 0., .9); assert through(flat).max() > .03; got = through(D.resting(flat, c)); assert len(got) > 300 and got.max() < .004, got.max()
+
+
+def test_a_pelt_near_the_eye_ends_in_locks_with_a_body():
+    a, _ = made(D.fur, lambda x, y: np.array([x, y, .05]), pelt.stock('p'), (1.1, 1.1)); b, _ = made(D.fur, lambda x, y: np.array([x, y, .05]), pelt.stock('p'), (1.1, 1.1), near=True); T = tris(b); assert len(tris(a)) < 1900 < len(T) < 4500 and np.ptp(T[..., 0]) < 1.6 and T[..., 2].min() > -.06
