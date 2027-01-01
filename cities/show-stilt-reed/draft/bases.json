@@ -2465,7 +2465,7 @@
   "obnd": [
    966,
    -1323,
-   21,
+   16,
    1260,
    -1007,
    39
@@ -2477,7 +2477,7 @@
   "obnd": [
    966,
    -1008,
-   21,
+   8,
    1260,
    -692,
    45
@@ -2489,7 +2489,7 @@
   "obnd": [
    966,
    -693,
-   15,
+   13,
    1260,
    -377,
    42
@@ -2513,7 +2513,7 @@
   "obnd": [
    1260,
    -1323,
-   33,
+   30,
    1555,
    -1007,
    50
@@ -2525,7 +2525,7 @@
   "obnd": [
    1260,
    -1008,
-   33,
+   29,
    1555,
    -692,
    52
@@ -2537,46 +2537,58 @@
   "obnd": [
    1260,
    -693,
-   30,
-   1547,
+   21,
+   1555,
    -377,
-   47
+   46
   ]
  },
  "ARGSrdY_MireGrass0": {
   "model": "Argonia\\StiltReed\\ARGSrdY_MireGrass0.nif",
   "sig": "STAT",
   "obnd": [
-   887,
-   -1445,
-   13,
-   1535,
-   -679,
-   63
+   866,
+   -1437,
+   12,
+   1546,
+   -656,
+   69
   ]
  },
  "ARGSrdY_MireGrass1": {
   "model": "Argonia\\StiltReed\\ARGSrdY_MireGrass1.nif",
   "sig": "STAT",
   "obnd": [
-   884,
-   -1455,
+   872,
+   -1452,
    15,
-   1543,
-   -727,
-   62
+   1537,
+   -702,
+   69
   ]
  },
  "ARGSrdY_MireGrass2": {
   "model": "Argonia\\StiltReed\\ARGSrdY_MireGrass2.nif",
   "sig": "STAT",
   "obnd": [
-   880,
-   -1440,
+   852,
+   -1454,
+   10,
+   1527,
+   -668,
+   72
+  ]
+ },
+ "ARGSrdY_MireGrass3": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_MireGrass3.nif",
+  "sig": "STAT",
+  "obnd": [
+   869,
+   -1456,
    13,
-   1519,
-   -682,
-   62
+   1544,
+   -673,
+   73
   ]
  },
  "ARGSrdY_MireLitter": {
@@ -8433,6 +8445,30 @@
    57,
    33,
    2
+  ]
+ },
+ "ARGSrdDSkullRoomTrophyMask": {
+  "model": "Argonia\\StiltReed\\ARGSrdDSkullRoomTrophyMask.nif",
+  "sig": "STAT",
+  "obnd": [
+   -8,
+   -14,
+   -11,
+   8,
+   2,
+   54
+  ]
+ },
+ "ARGSrdDSkullRoomTrophyShield": {
+  "model": "Argonia\\StiltReed\\ARGSrdDSkullRoomTrophyShield.nif",
+  "sig": "STAT",
+  "obnd": [
+   -17,
+   -8,
+   -17,
+   17,
+   0,
+   56
   ]
  },
  "ARGSrdDSkullRoomMatC": {

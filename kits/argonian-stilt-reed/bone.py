@@ -594,7 +594,7 @@ def log(m, line, r, stock=WOOD, col=.8, seed=0, sides=16):
     k[:, -1] = k[:, 0]
     G = P[:, None]+(r*k)[..., None]*(np.cos(A)[None, :, None]*x[:, None]+np.sin(A)[None, :, None]*y[:, None])
     u = s/stock.metres+R.random()
-    v = stock.v("beam0", .04+.92*np.abs((np.arange(sides+1)/sides*2) % 2-1))
+    v = stock.v("board%d" % (seed % 2), .08+.84*np.abs((np.arange(sides+1)/sides*2) % 2-1))          # not a beam row: its drawn adze cuts meet in a V round a log and read as joints
     c = np.clip(np.asarray(col, float)*(.72+.26*np.sin(A)[None]+1.9*(k-1)), .08, 1)
     f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-P[0]) < 0
     m.grid(stock.mat, G, np.stack(np.broadcast_arrays(u[:, None], np.asarray(v)[None]), -1), c, True, flip=bool(f))
@@ -821,14 +821,14 @@ def cloak(l=1.25, w=.86, over=.30, row="blood", seed=0, col=(1., .80, .74), z=.0
         y = -w/2-.045*math.sin(t)
         zz = z+.03-.045*(1-math.cos(t))-max(0, q-.06)*(1+.30*math.sin(8*a+ph[5])+.22*math.sin(21*a+ph[1]))
         return V(x, y-.035*math.sin(15*a+ph[2])*min(1, q/.12), zz)
-    beasts.pelt(m, S, ((0, 0), (1, 0), (1, 1), (0, 1)), lambda p: V(0, -.3, 1), YARN, "wool", pins=(0, 4, 7, 3), sag=.0, pull=(.0, .09, .10, .08), fold=.026, thick=.010, cell=.038, col=np.array(col)*np.array([.60, .13, .10]), tone=lambda p: np.clip(.78+.22*np.sin(p[:, 0]*9+2*np.sin(p[:, 1]*7))*np.sin(p[:, 1]*11+p[:, 0]*4)-.35*np.clip(np.sin(p[:, 0]*5.1+1)*np.sin(p[:, 1]*6.3+p[:, 2]*5), 0, 1)**2, .2, 1)[:, None]*np.ones(3), seed=seed, back=.5, eyes=False, span=(.06, .94))
+    beasts.pelt(m, S, ((0, 0), (1, 0), (1, 1), (0, 1)), lambda p: V(0, -.3, 1), YARN, "wool", pins=(0, 4, 7, 3), sag=.0, pull=(.0, .09, .10, .08), fold=.026, thick=.010, cell=.038, col=np.array(col)*np.array([.42, .11, .10]), tone=lambda p: np.clip(.78+.22*np.sin(p[:, 0]*9+2*np.sin(p[:, 1]*7))*np.sin(p[:, 1]*11+p[:, 0]*4)-.35*np.clip(np.sin(p[:, 0]*5.1+1)*np.sin(p[:, 1]*6.3+p[:, 2]*5), 0, 1)**2, .2, 1)[:, None]*np.ones(3), seed=seed, back=.5, eyes=False, span=(.06, .94))
     return m
 
 
 def stool(r=.235, high=.44, seed=2, sides=32):
     """One joint of backbone stood on end to sit on: its dished end up, four stout wings, a hole right through it where the cord ran. sides: how finely it is made, 70 triangles each."""
     m = Mesh()
-    beasts.stool(m, r, high, sides*70, BEAST, "bone", seed, np.array([.56, .46, .35]))
+    beasts.stool(m, r, high, sides*70, BEAST, "bone", seed, np.array([.43, .36, .28]))
     m.solid((0, 0, high/2), (r*2, r*2, high))
     return m
 
@@ -909,11 +909,11 @@ def jawhung(m, p, L=.30, seed=0):
     old = leviathan.OLD
     for s in (-1, 1):
         P = [V(s*L*.36, .02, .02), V(s*L*.34, -.01, -L*.35), V(s*L*.22, -.05, -L*.75), V(s*.004, -.07, -L)]
-        beasts.bone(m, [p+q for q in P], [.024, .021, .018, .017], old, "tenth", 7, step=L*.2, knob=(1.5, None), seed=s+2, col=np.array([.95, .85, .68]))
+        beasts.bone(m, [p+q for q in P], [.024, .021, .018, .017], old, "tenth", 7, step=L*.2, knob=(1.5, None), seed=s+2, col=np.array([.66, .56, .42]))
         for i in range(6):
             t = .25+i*.13
             q = np.array([np.interp(t, [0, .35, .75, 1.], [e[k] for e in P]) for k in range(3)])
-            beasts.fang(m, p+q+V(-s*.006, -.014, 0), V(-s*.35, -1, .15), .05*(1.4 if i == 4 else 1), .011, old, "tenth", sides=5, rings=4, seed=i)
+            beasts.fang(m, p+q+V(-s*.006, -.014, 0), V(-s*.35, -1, .15), .07*(1.4 if i == 4 else 1), .011, old, "tenth", sides=5, rings=4, seed=i)
 
 
 def trophies(w=2.4, high=2.5, seed=0, who=NAGA, skulls=2, rich=None):

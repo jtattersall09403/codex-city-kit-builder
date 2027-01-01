@@ -126,7 +126,7 @@ def line(w=1.6, what="fish", n=8, seed=0, pole=True, sag=.0, who=None, s=1.):
     return m
 
 
-def pouch(r=.07, h=.19, seed=0, col=(.95, .86, .78)):
+def pouch(r=.07, h=.19, seed=0, col=(.84, .76, .68)):
     """A soft bag of tanned skin hung by its drawn neck at z = 0: gathered under its cord into a frill, heavy and slack at its foot, sewn down one side."""
     m = Mesh()
     R = chance(("pouch", seed))

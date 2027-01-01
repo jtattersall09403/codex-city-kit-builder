@@ -81,19 +81,23 @@ def spike(s, g):
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
     import mire          # the way from the jaw to the skull and the camp, trodden to mud
     whole = (9.6, -23.4, 22.2, -5.4)
+
+    def low(x, y):          # it lies lower where the planks from the jaw run over it
+        t = min(1, max(0, ((x-14.8)*7.6+(y+10.0)*2.35)/(7.6**2+2.35**2)))
+        return g(x, y)-.17*max(0, min(1, (1.25-math.hypot(x-14.8-7.6*t, y+10.0-2.35*t))/.4))
     ways = [[(13.6, -16.6), (16.0, -13.4), (18.4, -10.6), (21.0, -8.0)], [(12.4, -14.8), (15.2, -15.0), (18.2, -14.0), (20.8, -14.8)], [(17.0, -18.0), (17.4, -14.5), (18.8, -11.6), (19.6, -7.4)], [(13.4, -17.8), (15.4, -16.4), (17.6, -16.2)]]
     for i in range(3):
         for j in range(4):
             q = (9.6+4.2*i, -23.4+4.5*j, 13.8+4.2*i, -18.9+4.5*j)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(g, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
+            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.tile(low, *q, ways, 3, whole), (0, 0, 0), 0, f"mud trodden between the jaw and the skull {i} {j}")
     q = chance("tufts")
     spots = []
-    while len(spots) < 84:          # it keeps to where nobody walks
+    while len(spots) < 112:          # it keeps to where nobody walks
         x, y = q.uniform(12.5, 21.8), q.uniform(-20.6, -9.5)
         if min(math.hypot(x-(a[0]+(b[0]-a[0])*t), y-(a[1]+(b[1]-a[1])*t)) for w in ways for a, b in zip(w, w[1:]) for t in np.linspace(0, 1, 9)) > .42:
-            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.13, .30)) for _ in range(q.choice((1, 2, 3)))]
-    for i in range(3):
-        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::3], i), (0, 0, 0), 0, f"grass in the mud {i}")
+            spots += [(x+q.gauss(0, .16), y+q.gauss(0, .16), q.uniform(.18, .44)) for _ in range(q.choice((1, 2, 3)))]
+    for i in range(4):
+        s.put(f"Y_MireGrass{i}", lambda i=i: mire.tufts(g, spots[i::4], i), (0, 0, 0), 0, f"grass in the mud {i}")
     s.put("Y_MireLitter", lambda: mire.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
         s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)

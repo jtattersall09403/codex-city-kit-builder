@@ -542,7 +542,37 @@
    "what": "SkullRoom: a mat by the way in 3"
   },
   {
-   "id": "stilt-reed/746444eee876b64b",
+   "id": "stilt-reed/a687667f4174da06",
+   "mesh": "ARGSrdDSkullRoomTrophyMask",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    -0.34,
+    1.22
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: a face of green stone, taken from somebody's wall 4"
+  },
+  {
+   "id": "stilt-reed/d97dfd01d3a4ed00",
+   "mesh": "ARGSrdDSkullRoomTrophyShield",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    0.05,
+    1.3
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: a beaten people's shield 5"
+  },
+  {
+   "id": "stilt-reed/82161d2d6b151b7e",
    "mesh": "ARGSrdDSkullRoomMatC",
    "type": "STAT",
    "slot": null,
@@ -554,7 +584,7 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat under the table and the seat 4"
+   "what": "SkullRoom: a mat under the table and the seat 6"
   }
  ]
 }

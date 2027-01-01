@@ -58,7 +58,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
                   -.075*(math.sin(math.pi*u)**.7)*math.sin(math.pi*t)**.8+.007*math.cos(2*math.pi*u*n)*math.exp(-min(t, 1-t)*w/.09)+.006*math.sin(9*u+5*t+seed)*math.sin(math.pi*t)) for t in np.linspace(0, 1, ny)])
     G = np.array(G)
     c = np.asarray(col if col is not None else (1., 1., 1.) if woven else (.62, .50, .42), float)
-    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 1.7 if woven else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
+    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 1.7 if woven else 2.5 if row in ("croc", "scale") else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
 
     def lace(e0, e1, out):          # from the hem up over the rail, under it and back
         mid = (e0+e1)/2
@@ -71,7 +71,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
             y0, y1 = (V(s*(l/2-.085), (w-.10)*(t-.5), .462) for t in (k/4, (k+1)/4))
             lace(y0, y1, (s, 0, 0))
     if head:
-        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, (.86, .74, .62) if woven else (.66, .52, .42), "", seed=seed+3, stock=pelt.PELT, row="tan", fine=1.)
+        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, (.86, .74, .62) if woven else (.62, .52, .44), "", seed=seed+3, stock=pelt.PELT, row="tan", fine=1.)
     m.solid((0, 0, .24), (l, w, .48))
     return m
 
@@ -119,7 +119,7 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     G = np.array([[sq(a, k*hand(a, z))+Z*(z+(.008*math.sin(4*a+p_)+.005*math.sin(9*a) if z > .18 else 0)) for a in A] for k, z in prof])
     soot = np.array([.26, .36, .46, .54, .60, .58, .44, .30, .18, .10, .05])[:, None]*(1-.45*np.clip(np.sin(3*A+p_)+.5*np.sin(7*A+2*p_), 0, 1)[None]*np.array([.3, .5, .6, .7, .9, 1, 1, 1, .5, 0, 0])[:, None])
     run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
-    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip(soot[..., None]*np.array([1., .88, .78]), 0, 1), True)
+    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+.02, run_[:, None]/4+.455), -1), np.clip(soot[..., None]*np.array([.82, .76, .70]), 0, 1), True)
     k_ = max(9, round((w+d)*4.6))
     for i in range(k_):          # field stones set round the bed, black where the fire licks them
         a = i*2*math.pi/k_+R.uniform(-.12, .12)

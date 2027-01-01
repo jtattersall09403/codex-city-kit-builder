@@ -19,7 +19,7 @@ ROWS = dict(mud=(.002, .748), wet=(.752, .998))
 
 
 def paint(n=2048):
-    c, h, s, m, _ = soil.trodden(base=(74, 60, 46), dark=(40, 32, 25), pale=(96, 80, 60), seed=53)
+    c, h, s, m, _ = soil.trodden(base=(96, 81, 64), dark=(54, 45, 36), pale=(124, 107, 84), seed=53)
     c, h, s = np.array(c), np.array(h), np.array(s)
     k = c.shape[0]
     i = int(.75*k)
@@ -29,8 +29,8 @@ def paint(n=2048):
         c = (c*(1-.42*wet*np.array([.9, 1., 1.05]))).clip(0, 255).astype(np.uint8)
     film = f(2, 2, 40, 1.3)
     z = np.zeros((k, k), 'f4')+.0006*f(3, 4, 60, 1.)
-    w = np.broadcast_to(np.array([.016, .0155, .013], 'f4'), (k, k, 3))*(1+.35*film)[..., None]
-    w = mix(w, np.array([.060, .052, .036], 'f4'), .7*ease(f(4, 30, 260, .8)+.6*film, 1.1, 2.2))          # scum and chaff on it
+    w = np.broadcast_to(np.array([.050, .052, .050], 'f4'), (k, k, 3))*(1+.35*film)[..., None]
+    w = mix(w, np.array([.110, .100, .074], 'f4'), .7*ease(f(4, 30, 260, .8)+.6*film, 1.1, 2.2))          # scum and chaff on it
     c2, h2, s2, *_ = field.develop(w.clip(0, 1).astype('f4'), z.astype('f4'), np.full((k, k), .85, 'f4'), METRES, 'plaster', .3)
     c[i:], h[i:], s[i:] = c2[i:], h2[i:], s2[i:]
     return c, h, s, METRES, None
@@ -86,13 +86,12 @@ def _form(whole, trails, seed):
             press = np.maximum(press, np.where(near, np.exp(-r**4), 0))
             rim = np.maximum(rim, np.where(near, np.exp(-((r-1.35)/.28)**2), 0))
         z = z-.062*press+.024*rim*(1-press)
-        level = -.030
+        level = -.034
         out = np.minimum.reduce([(x-x0), (x1-x), (y-y0), (y1-y)])+.45*pick(M, x+40, y-13, 11)
         edge = np.clip(out/.9, 0, 1)
         edge = edge*edge*(3-2*edge)
         deep = np.where(edge > .7, level-z, -.1)
-        z = np.where(deep > 0, level+0*z, z)
-        return z*edge+.055*edge-.07*(1-edge), deep, press
+        return z*edge+.055*edge-.07*(1-edge), deep, press          # where deep is over 0 the water stands that much above it
     return at
 
 
@@ -119,24 +118,21 @@ def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
     T = np.concatenate([np.stack([np.stack([I, J], -1), np.stack([I+1, J], -1), np.stack([I+1, J+1], -1)], 1), np.stack([np.stack([I, J], -1), np.stack([I+1, J+1], -1), np.stack([I, J+1], -1)], 1)])
     low = P[T[..., 0], T[..., 1], 2].max(1) > base[T[..., 0], T[..., 1]].min(1)-.06          # nothing is laid where it is under the ground
     T = T[low]
-    wet = under[T[..., 0], T[..., 1]].all(1)
-    for on, row in ((~wet, "mud"), (wet, "wet")):
-        t = T[on]
-        if not len(t):
-            continue
-        a, b = t[..., 0], t[..., 1]
-        q = P[a, b]
-        if row == "mud":
-            y = q[..., 1]
-            k = np.floor(y.mean(1)/tall)[:, None]          # the row turns back on a line of its own, triangle by triangle
-            r = y/tall-k
-            r = np.where(k % 2 == 1, 1-r, r)
-            uv = np.stack([q[..., 0]/METRES, np.asarray(MUD.v("mud", np.clip(.01+.98*r, .002, .998)))], -1)
-            m.tris(MUD.mat, q, uv, np.clip(c[a, b], 0, 1), N[a, b])
-        else:
-            v = np.clip(.5+.45*np.sin(q[..., 1]*.9), .03, .97)
-            uv = np.stack([q[..., 0]/METRES, np.asarray(MUD.v("wet", v))], -1)
-            m.tris(MUD.mat, q, uv, np.ones(q.shape)*.9, np.broadcast_to(Z, q.shape).copy())
+    q = P[T[..., 0], T[..., 1]]
+    y = q[..., 1]
+    k = np.floor(y.mean(1)/tall)[:, None]          # the row turns back on a line of its own, triangle by triangle
+    r = y/tall-k
+    r = np.where(k % 2 == 1, 1-r, r)
+    m.tris(MUD.mat, q, np.stack([q[..., 0]/METRES, np.asarray(MUD.v("mud", np.clip(.01+.98*r, .002, .998)))], -1), np.clip(c[T[..., 0], T[..., 1]], 0, 1), N[T[..., 0], T[..., 1]])
+    w = T[(deep[T[..., 0], T[..., 1]] > -.004).any(1)]          # the water is a level sheet that the mud comes up through, so its edge is the mud's own line
+    if len(w):
+        q = (P+Z*np.where(deep > -.09, deep, 0)[..., None])[w[..., 0], w[..., 1]]
+        long = (ROWS["wet"][1]-ROWS["wet"][0])*METRES
+        y = q[..., 1]
+        k = np.floor(y.mean(1)/long)[:, None]
+        r = y/long-k
+        r = np.where(k % 2 == 1, 1-r, r)
+        m.tris(MUD.mat, q, np.stack([q[..., 0]/METRES, np.asarray(MUD.v("wet", np.clip(.02+.96*r, .004, .996)))], -1), np.ones(q.shape), np.broadcast_to(Z, q.shape).copy())
     return m
 
 
@@ -170,7 +166,7 @@ def litter(height, x0, y0, x1, y1, seed=0, stones=46, sticks=26, roots=3):
     return m
 
 
-def tufts(height, spots, seed=0, blades=26, col=(.40, .52, .22)):
+def tufts(height, spots, seed=0, blades=36, col=(.34, .50, .20)):
     """Low rank grass in clumps, each fanned from one foot, its blades bent over by their own weight. spots: (x, y, how high); 5 triangles a blade."""
     m = Mesh()
     R = chance(("tufts", seed))
@@ -178,7 +174,7 @@ def tufts(height, spots, seed=0, blades=26, col=(.40, .52, .22)):
         p = V(x, y, height(x, y)+.02)
         for k in range(blades):
             a, lean, L = R.uniform(0, 6.3), R.uniform(.10, .75), h*R.uniform(.55, 1.15)
-            d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*R.uniform(.004, .0085)
+            d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*R.uniform(.005, .011)
             o = p+d*R.uniform(0, .22*h)+s*R.uniform(-4, 4)
             b, c, e = o+d*lean*L*.30+Z*L*.55, o+d*lean*L*.68+Z*L*.88, o+d*lean*L*1.12+Z*L*R.uniform(.80, 1.)
             v = float(REED.v("bark", R.uniform(.2, .8)))

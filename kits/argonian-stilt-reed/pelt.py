@@ -26,7 +26,7 @@ def paint(n=1024):
     h = j-i
     hair, tuft, broad = N(1, 60, 500, .25, .12)[:h], N(2, 14, 110, .9, .22)[:h], N(3, 2, 12, 1.3)[:h]
     t = (np.arange(h)+.5)[:, None]/h
-    c = mix(np.broadcast_to(lin((150, 104, 62)), (h, n, 3)), lin((70, 46, 30)), ease(t+.10*broad+.06*tuft, .55, .98))
+    c = mix(np.broadcast_to(lin((142, 104, 70)), (h, n, 3)), lin((70, 46, 30)), ease(t+.10*broad+.06*tuft, .55, .98))
     c = mix(c, lin((196, 158, 112)), .8*ease(.30-t+.09*broad+.05*tuft, 0, .22))
     from scipy.spatial import cKDTree
     g = np.random.default_rng(9)
@@ -41,9 +41,9 @@ def paint(n=1024):
     halo = ease(d/R[e], 2.1, 1.2)*(1-spot)
     c = mix(c, c*.55, .55*halo)
     c = mix(c, lin((222, 200, 160)), .88*spot)
-    c = c*np.clip(1+.13*hair+.16*tuft, .35, 1.6)[..., None]
-    C[i:j], H[i:j], S[i:j] = c, .0016*hair+.0030*tuft+.002*broad, .10
-    for name, base, blood, seed in (("tan", (158, 112, 70), (82, 46, 30), 31), ("dark", (88, 66, 50), (42, 29, 23), 44)):
+    c = c*np.clip(1+.09*hair+.15*tuft, .35, 1.6)[..., None]
+    C[i:j], H[i:j], S[i:j] = c, .0004*hair+.0013*tuft+.002*broad, .10
+    for name, base, blood, seed in (("tan", (140, 104, 72), (82, 46, 30), 31), ("dark", (88, 66, 50), (42, 29, 23), 44)):
         i, j = (round(q*n) for q in ROWS[name])
         C[i:j], H[i:j], S[i:j] = beast.rawhide((j-i, n), px*.62, base=base, blood=blood, seed=seed)
     return field.develop(C.clip(0, 1).astype('f4'), np.nan_to_num(H).astype('f4'), S.clip(0, 1).astype('f4'), METRES, 'wood', .8)

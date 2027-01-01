@@ -125,7 +125,7 @@ def hut(id, h, slot, key, title, about, high):
     r.zone("A", (-2.05, -2.05, 0), (2.05, 2.05, 2.9))
     r.windows(h, light=(.80, .90, 1.), strength=.8)
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (0, .25, 0), 0, (.95, .85, .5), use="warm")
-    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "croc", col=(.52, .44, .36) if high else (.40, .36, .37)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
+    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "croc", col=(.52, .44, .36) if high else (.24, .22, .27)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
     if high:
         r.built("bed-2", "berth", "Sling"+n, None, (-1.75, .35, 0), math.pi/2, (2.1, .9, .5))
         r.built("watch-seat", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.0, -1.1, 0), 0, (.5, .5, .44))

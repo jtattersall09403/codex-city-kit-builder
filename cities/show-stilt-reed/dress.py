@@ -288,7 +288,7 @@ def HutLow(r):
     d("Spark", lambda: hang.sparkjar(.12, .25, 1), (.66, 1.72, 0), 0, "splinters of a struck bone in a jar: they hold the charge for years")
     d("Bench", lambda: hang.benchwork(.62, .60, 3), (-1.45, .24, .705), P2, "hides rolled and tied, her awls and her scraps")
     d("Bench2", lambda: hang.benchwork(.60, .58, 8), (-1.45, .86, .705), P2-.1, "more of the same: scales to be sewn and bones to sew with")
-    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (328, 1.2, .36, .30)), (.80, .72, .66))
+    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (328, 1.2, .36, .30)), (.60, .54, .48))
     r.glow("spark", (.66, 1.55, .42), (.45, .68, 1.), 1.7, .8, "struck bone in a jar")
 
 
@@ -307,7 +307,7 @@ def HutHigh(r):
         d(f"Shield{i}", lambda row=row, i=i: hang.shield(.33-.03*i, row, True, i, col=((.80, .52, .34), (1.4, 1.25, 1.1), (.8, .75, .6))[i]), at, t, "a face painted on hide, its hoop sewn to the wall")
     for i, (a, L) in enumerate(((3, .34), (177, .30))):          # a torn hide let down over the watch windows
         at, t = d.onwall(a, 1.72, .5, .04, .035)
-        d(f"Flap{i}", lambda i=i, L=L: hang.sheet(np.array([.60, .46, .34]), L, .70, i+20), at, t, "a torn hide let down over the window")
+        d(f"Flap{i}", lambda i=i, L=L: hang.sheet(np.array([.52, .44, .36]), L, .70, i+20), at, t, "a torn hide let down over the window")
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "herb", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
@@ -332,7 +332,7 @@ def HutHigh(r):
     d("Stake", stake, (.55, 1.0, 0), -.6, "a stake he is carving, and the shavings")
     d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.60, .46, .31)), (.12, -1.02, 0), .05, "a mat at the door")
     d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.60, .48, .33), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
-    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.95, .82, .66))
+    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.66, .58, .48))
     d("Eggs", lambda: gear.bowl(.17, .12, None, 3), (-1.02, -.86, 0), 0, "a bowl for what they take from the nests")
     d.lay("nest-eggs", (-1.02, -.86, .095), 0., .26, .26, "kitchen", ["bird egg", "hackwing egg", "bird egg#2"], "eggs out of the hedge", amount="full")
 
@@ -376,6 +376,8 @@ def SkullRoom(r):
     d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
+    d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.19, .29, "plain", "black", 5), tint=np.array([.42, .80, .56])), m.add(hang.cords(.62, 0), (0, -.02, .14))]]), (.90, -.34, 1.22), E, "a face of green stone, taken from somebody's wall")
+    d("TrophyShield", lambda: base.many([lambda m: [m.add(hang.shield(.21, "scraped", True, 4, col=(.44, .36, .30))), m.add(hang.cords(.60, 0), (0, -.03, .20))]]), (.90, .05, 1.30), E, "a beaten people's shield")
     d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")
 
 
