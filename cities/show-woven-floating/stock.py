@@ -61,7 +61,7 @@ PAINT = {
     BONE: lambda: (*beast.old_bone((2048, 2048), 1024, base=(206, 190, 152), cracks=34), 2., None),
     WEAVE: lambda: weave.weave(weave.Weave(stain=.5, seed=4)),
     PELT: lambda: pelt.pelt(),
-    EMBER: lambda: _lit(embers.embers()),
+    EMBER: embers.embers,
     VELLUM: lambda: vellum.vellum(vellum.Vellum(seed=4)),
     BOARDS: lambda: _five(wood.painted(gone=.38)),
     TIDE: lambda: tide.tide(),
