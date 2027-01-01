@@ -8,7 +8,7 @@ The latest matching source and export are in the [PR 26 handover](https://github
 
 **Verified for review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The pinned refresh exited successfully with 24 packs, six scenes, six rooms, 60 cameras and 14 door directions. The newer socket, passage, shaft, library, jar and hook changes are in source and need another build after review.
 
-The latest joint build produced 1236 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 413,743 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 406,639 built triangles and 13,285 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,819 outdoor and 8,191 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The latest joint build produced 1240 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 410,040 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,779 built triangles and 5,043 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,892 outdoor and 8,187 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
@@ -100,7 +100,7 @@ These are inspection records, including earlier results for spaces that have pas
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [arches](studies/own/arches.json) | 10 / 24 | 78 | above the chimney, along the loft eaves, at the door, at the loft landing, at the west shutters, at the yard fire, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, under the mat, up the flight |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 14 / 16 | 92 | the way out, under the slabs |
+| [gemin](studies/own/gemin.json) | 12 / 16 | 91 | at the cleft, the way out, the cords, leaning bed |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |

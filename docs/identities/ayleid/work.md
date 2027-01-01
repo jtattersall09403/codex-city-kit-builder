@@ -973,3 +973,7 @@ The house trial now seats 23 loose goods on the four shelves and eight on the so
 ### 17:14 UTC · Dated passes
 
 Merged the lead’s correction and stopped the repeat library inspection and Bath Halls render. Recorded the dates of the latest passing square readings for nine spaces. The two earlier house comparisons lack a square reading, so neither is marked passed. The remaining comparisons are Gemin and both sides of the occupied causeway. Resolve all movement and mounting findings even where a study has passed. For new parts name the other uses, expose the dimensions and let the example choose its own settings.
+
+### 17:29 UTC · Six spaces and their rooms
+
+The combined build has 1,240 bases, 116 distant versions, 65 maps and all seven door pairs. The model and texture manifest matches. All 9,892 exterior walk points and 8,187 interior points passed with the new socket, peg and gallery work. Reprojected the reading floor cameras, including the old hillside view from before its change of name. One bed of rubble had grown beyond the handover size. The additional player-height picture of the changed entrance passed the independent check. Its reader saw repeated leaves on the sill and a change of grain on the east bank. The trial after this build already reprojects the slope. The later occupied road, Gemin jamb and dry finish, repaired jar, torn crown and theatre verge follow this build.

@@ -313,14 +313,14 @@
    "id": "oil-0-foot",
    "role": "store",
    "position": [
-    6.4796,
-    35.4993,
+    6.4799,
+    35.4984,
     -3.0,
     3.1416
    ],
    "extent": [
-    0.997,
-    0.9809,
+    1.0238,
+    0.9974,
     0.984
    ],
    "built": true
@@ -329,14 +329,14 @@
    "id": "oil-1-foot",
    "role": "store",
    "position": [
-    5.6591,
-    35.1903,
+    5.6609,
+    35.1891,
     -3.0,
     3.1416
    ],
    "extent": [
-    0.7192,
-    0.6944,
+    0.6838,
+    0.6815,
     0.736
    ],
    "built": true
@@ -345,14 +345,14 @@
    "id": "oil-2-foot",
    "role": "store",
    "position": [
-    4.9969,
-    35.6296,
+    5.0064,
+    35.6313,
     -3.0,
     3.1416
    ],
    "extent": [
-    0.5186,
-    0.4991,
+    0.4968,
+    0.4984,
     0.552
    ],
    "built": true
@@ -10832,7 +10832,7 @@
   },
   {
    "id": "ayleid/BathHalls/873",
-   "mesh": "ARGAyBathPier0",
+   "mesh": "ARGAyTarnish515_BathPier0",
    "type": "STAT",
    "position": [
     -308.0,
@@ -10843,7 +10843,7 @@
   },
   {
    "id": "ayleid/BathHalls/874",
-   "mesh": "ARGAyBathPier1",
+   "mesh": "ARGAyTarnish515_BathPier1",
    "type": "STAT",
    "position": [
     266.0,
@@ -10854,7 +10854,7 @@
   },
   {
    "id": "ayleid/BathHalls/875",
-   "mesh": "ARGAyBathPier2",
+   "mesh": "ARGAyTarnish515_BathPier2",
    "type": "STAT",
    "position": [
     -304.5,
@@ -10865,7 +10865,7 @@
   },
   {
    "id": "ayleid/BathHalls/876",
-   "mesh": "ARGAyBathPier3",
+   "mesh": "ARGAyTarnish515_BathPier3",
    "type": "STAT",
    "position": [
     315.0,
@@ -10876,7 +10876,7 @@
   },
   {
    "id": "ayleid/BathHalls/877",
-   "mesh": "ARGAyBathPier4",
+   "mesh": "ARGAyTarnish515_BathPier4",
    "type": "STAT",
    "position": [
     1106.0,
@@ -10887,7 +10887,7 @@
   },
   {
    "id": "ayleid/BathHalls/878",
-   "mesh": "ARGAyBathPier5",
+   "mesh": "ARGAyTarnish515_BathPier5",
    "type": "STAT",
    "position": [
     2443.0,
