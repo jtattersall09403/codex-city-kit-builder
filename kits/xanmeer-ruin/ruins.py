@@ -378,12 +378,14 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
     return m
 
 
-def split_flags(w=4*U, d=3*U, seed=1, size=1.15):
+def split_flags(w=4*U, d=3*U, seed=1, size=1.15, chipped=False):
     """Landing flags with moss in the bed and fissures from the arrises.
     Each radial triangle fan in outside.flags is the top of one stone."""
     from outside import flags
     m = flags(w=w, d=d, size=size, seed=seed, worn=1.18, joint=.009,
               earth=(.21,.24,.103))
+    if chipped:
+        _quarry_wear(m,w,d)
     rng = np.random.default_rng(seed)
     for p, uv, colour, n in m.parts['XanTread']:
         if not np.allclose(n[...,2], 1.):
@@ -418,3 +420,19 @@ def split_flags(w=4*U, d=3*U, seed=1, size=1.15):
         face = np.stack([branch-offset,branch+offset],1)
         m.grid(SLAB,face,face[...,:2]/4,(.16,.15,.096))
     return m
+
+
+def _quarry_wear(m,w,d):
+    """Split flags at the working edge of a quarry. Both faces of a
+    joint wander together. Lose larger flakes where the corners meet."""
+    for rows in m.parts.values():
+        for p, uv, colour, n in rows:
+            q = p.reshape(-1,3)
+            x,y,z = q.T.copy()
+            edge = np.minimum.reduce([x,w-x,y,d-y])
+            mask = np.clip((edge-.03)/.18,0,1)
+            q[:,0] += mask*(.052*np.sin(y*5.4+x*3.6)+.021*np.sin(y*17-x*4))
+            q[:,1] += mask*(.061*np.sin(x*4.2-y*1.8)+.023*np.sin(x*19+y*9))
+            chips = np.clip(np.cos(x*13+y*5)+np.sin(y*21-x*5)-.65,0,1)
+            q[:,2] -= .013*chips*mask*np.clip((z+.02)/.02,0,1)
+            colour *= (1-.29*chips.reshape(p.shape[:2]+(1,)))

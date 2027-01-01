@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave now 94. Replace straight paving with chipped and split flags, add recessed stone surround and extra hanging stores. Draw closer to the niche.
+**In hand** — QuarryCave paving rebuilt in ruins.py and pit.py. Next frame the recesses and add a close view.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

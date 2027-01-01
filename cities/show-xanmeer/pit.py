@@ -125,7 +125,8 @@ def cave():
     P.two_rows('shelf-1', (CW/2, CD-.22, 0), 0., 1.44, (.59, 1.05, 1.51), 1.15)
     [P.item(k_, (CW/2+x_, CD-.20, 1.51), a_) for k_, x_, a_ in (('figure', -.98, .2), ('headlet', -.72, -.3), ('lizard', .78, 1.2), ('turtle', 1.0, .5))]
     P.put(fittings.joists, (0, 0, h-.005), 0., w=CW, d=CD, lines=(.75, CW/2-2.0, 4.1, 5.6, CW/2+2.5, 8.4), seed=3)
-    P.put(outside.flags, (0, 0, 0), 0., w=CW, d=CD, size=1.30, seed=5)
+    for i in (0,1):
+        P.put(ruins.split_flags, (CW*i/2,0,0), w=CW/2, d=CD, size=1.12, seed=5+3*i, chipped=True)
     P.put(fittings.reed_mat, (4.55, 1.85, .004), math.pi/2, w=2.2, d=1.3, seed=10)
     P.put(fittings.stock, (6.55, 5.62, 0), 0., kind='sacks', n=2, seed=8)
     P.put(fittings.board, (7.05, 4.35, 0), math.pi/2, L=1.5, w=.62, h=.78, seed=3)
