@@ -171,6 +171,11 @@ def well():
     # South landing at top and foot, north landing at half height.
     for z in (0.,2*H): landing(P,-8,0,z,16,5.)
     landing(P,-8,10.4,H,16,5.)
+    for j in range(4):
+        P.put(outside.flags,(-8+j*4,10.4,H+.024),w=4.,d=5.,seed=12+j,worn=1.3)
+    for x in (-3.19,1.73):
+        P.put(ruins.grit,(x,14.72,H+.029),n=31,w=1.46,d=.55)
+    P.put(ruins.moss_skin,(-2.96,10.43,H+.019),L=2.4,way=((.64,0),(.02,0),(0,-.43)),ragged=True)
     landing(P,-8,5.,-1.84,16.,10.4)
     P.wall((8,5),(-8,5),-1.84,1.85,band=None,plinth=False)
     for i in range(3):
@@ -198,7 +203,7 @@ def well():
         P.put(wells.ribbon,(-3.28 if y>6 else 3.28,y,z),0 if y>6 else PI,L=6.56)
     # The two stair flights do not share the same projection.
     for x,y,z,yaw in ((-6.,5.,0.,0.),(6.,10.4,H,PI)):
-        P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H)
+        P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H,seed=2 if x>0 else 7)
         for side in (-1,1):
             P.put(wells.rail,(x+side*1.32,y,z),PI/2+yaw,L=5.4,rise=H)
     # Close the two wedges. The lower flight is bedded on the pool floor.
@@ -261,7 +266,8 @@ def well():
     P.lights = [light((0,8,11.6),'the opening at the head of the well',3300,17),
                 light((0,8,4.5),'light returned from the pool',670,13),
                 light((0,6,1.5),'the flooded foot',210,9)]
-    P.views = {'from the upper rail':((1.75,4.63,9.01),(-1.69,10.67,3.92),15),
+    P.views = {'at the stairhead':((6.08,5.04,8.93),(-1.,12.31,5.09),16),
+               'from the upper rail':((1.75,4.63,9.01),(-1.69,10.67,3.92),15),
                'from the foot':((.7,4.26,1.65),(-1.,12.2,5.26),16),
                'from the middle landing':((-1.9,11.95,H+1.64),(.6,1.4,4.35),16)}
     return P

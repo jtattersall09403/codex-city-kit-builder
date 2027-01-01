@@ -186,3 +186,4 @@
 - The first tank reading found open mitres. A chord only meets its neighbour at one edge. Bed the whole corner behind it, return the corbels through the swim entrance and support the wheel in front of the moving gate.
 - Narrow strokes had only a bevel and were buried in the underlying field. Step each pigment forward by more than one bevel and use the extra depth for scales, feathers, leaf veins and side roots.
 - Rope looked like flat ledges around the square post. Replace it with a round grooved stone, wind one continuous line around the neck, bind the returned end at the stern and bed worn flags and moss underfoot.
+- Repeated narrow tools made the limbs look detached. Cut the canopy as a continuous taper with pointed, veined leaves. Individual flags and debris replace the repeated landing stains.

@@ -17,6 +17,54 @@ PIGMENT = dict(jade=(.12,.77,.68), ochre=(.97,.61,.24), rust=(.93,.25,.12),
 SUBJECTS = ('fish','foot','hand','bird','bearer','sprout')
 
 
+def sacred_tree():
+    """Tapering boughs cut as one silhouette. A recessed vein down each leaf."""
+    out = []
+    rng = random.Random(85)
+    def polygon(*pts):
+        out.append(('bone',0,pts))
+    def limb(points):
+        for (x,y,r),(u,v,t) in zip(points,points[1:]):
+            d = math.hypot(u-x,v-y)
+            a,b = (y-v)/d,(u-x)/d
+            polygon((x+a*r,y+b*r),(u+a*t,v+b*t),(u-a*t,v-b*t),(x-a*r,y-b*r))
+        for x,y,r in points[:-1]:
+            polygon(*[(x+r*math.cos(i*math.pi/4),y+r*math.sin(i*math.pi/4)) for i in range(8)])
+    def leaf(x,y,a,size):
+        def at(t,w):
+            return (x+size*(t*math.cos(a)-w*math.sin(a)),y+size*(t*math.sin(a)+w*math.cos(a))*.72)
+        polygon(at(-.1,0),at(.24,.32),at(.61,.31),at(1.,0),at(.6,-.34),at(.26,-.29))
+        out.append(('ochre',.81,(at(.06,0),at(.47,.035),at(.8,0))))
+    limb([(50,18,7),(49,28,4.1),(51,44,3.4),(49,57,2.93),(51,72,2.1),(49,85,1.4),(51,94,.74)])
+    for s in (-1,1):
+        # Each pair of roots advances by a different number of steps.
+        for j in range(5):
+            x = 50+s*(3+j*9)
+            z = 14+j*1.36+rng.uniform(-2,1)
+            limb([(50,22+j*1.26,2.4),(x-s*2,z,1.66),(x,z-5,1.34),
+                  (x+s*4,z-6,1.02),(x+s*4,4,.77),(x+s*6,2.4,.44)])
+            limb([(x,z-4,1),(x-s*3,z-6,.72),(x-s*3,5,.46)])
+        for j,(y,end) in enumerate(((28,41),(46,39),(61,40),(77,33))):
+            y += rng.uniform(-1.8,1.8)
+            v = y+rng.uniform(5.8,9.3)
+            x = 50+s*end
+            limb([(50,y,2.34),(50+s*11,v-1,2.02),(50+s*22,v+1,1.59),
+                  (x-s*5,v,.99),(x,v+4,.63)])
+            leaf(x,v+4,.65 if s>0 else 2.49,6)
+            for i in range(3):
+                t = 12+i*(end-17)/2
+                u = 50+s*t
+                for sign in (1,-1):
+                    dy = rng.uniform(3.2,6.)*sign
+                    X,Y = u+s*rng.uniform(-3,3),v+dy
+                    limb([(u,v,1.),(X,Y,.66)])
+                    angle = sign*math.pi/2+rng.uniform(-.23,.23)
+                    for a in (-.74,.74):
+                        leaf(X,Y,angle+a,rng.uniform(4.6,6.5))
+        leaf(50,92,math.pi/2+s*.68,6.)
+    return out
+
+
 def drawing(name):
     """The same language is used for small marks, large panels and doors."""
     paths = []
@@ -24,41 +72,7 @@ def drawing(name):
         paths.append((col,width,points))
     def oval(col,x,y,w,h):
         pen(col,0,*[(x+w*math.cos(t),y+h*math.sin(t)) for t in np.arange(16)*math.pi/8])
-    if name == 'tree':
-        pen('bone',0,(40,18),(46,32),(47,69),(50,94),(53,69),(54,32),(60,18))
-        for s in (-1,1):
-            for j in range(4):
-                x = 50+s*(12+j*8)
-                pen('bone',3.5,(50,28),(x,18),(x,10),(x+s*4,10),(x+s*4,4))
-            for j,y in enumerate((32,49,66,78)):
-                x = 50+s*(40-1.55*j*j)
-                pen('bone',4,(50,y),(50+s*10,y+7),(x-s*6,y+8),(x,y+15))
-                pen('bone',2,(x-s*8,y+8),(x-s*13,y+16))
-                for dx,dy in ((0,15),(-13,16),(-6,4)):
-                    u,v = x+s*dx,y+dy
-                    pen('bone',0,(u-s*2.5,v-2),(u+s*1.4,v-2.4),(u+s*4.1,v),
-                        (u+s*4.7,v+3.2),(u,v+2.6),(u-s*2.8,v+.6))
-                    pen('ochre',.98,(u-s*2.1,v-1.4),(u+s*2.9,v+1.9))
-                pen('bone',1.55,(x-s*16,y+8),(x-s*21,y+12),(x-s*20,y+15))
-                oval('bone',x-s*20,y+15,2.65,1.83)
-                pen('ochre',.98,(50+s*2,y-1),(50+s*11,y+6),(x-s*6,y+7))
-            for j in range(3):
-                x = 50+s*(12+j*8)
-                pen('ochre',1,(50,25),(x,17),(x,9),(x+s*4,9),(x+s*4,5))
-            for j in range(4):
-                x = 50+s*(12+j*8)
-                pen('bone',1.45,(x,15),(x-s*5,14),(x-s*6,10+j%2),(x-s*4,6-j%3))
-                pen('bone',1.44,(x,9),(x+s*3,7),(x+s*1,3))
-            for j,y in enumerate((32,49,66,78)):
-                x = 50+s*(40-1.55*j*j)
-                for k in range(3 if j<2 else 2):
-                    u = x-s*(4+k*8)
-                    v = y+8
-                    pen('bone',1.3,(u,v),(u+s*3,v-4),(u+s*2,v-7))
-                    pen('bone',0,(u+s*2,v-5),(u+s*6,v-7),(u+s*4,v-10),(u,v-9))
-                    pen('ochre',1,(u,v),(u+s*3,v-6),(u+s*4,v-8))
-                pen('rust',1.25,(50+s*3,y-1),(50+s*10,y+5),(x-s*7,y+6),(x,y+14))
-        pen('ochre',1.3,(48,23),(49,35),(50,77),(52,41),(52,27))
+    if name == 'tree': return sacred_tree()
     elif name == 'serpent':
         spine = [(7,27),(19,36),(19,56),(25,62),(48,62),(54,68),(54,80),(61,86),(81,86)]
         for c,w in (('bone',15),('rust',11),('jade',5)): pen(c,w,*spine)

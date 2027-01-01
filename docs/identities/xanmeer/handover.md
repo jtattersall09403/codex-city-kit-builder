@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Reservoir post, stone bed and stern lashing rebuilt in wells.py and reservoir.py. GateRoom pictures in hand. WellStair at 92, 96, 90 needs a different tree design. Camp and quarry repairs remain.
+**In hand** — A single connected tree now spans the four blocks. Added a view along the upper stair in reservoir.py. Review all three spaces and run the full walk and layout again. Camp and quarry repairs remain.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
