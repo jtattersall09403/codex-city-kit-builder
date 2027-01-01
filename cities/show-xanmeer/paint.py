@@ -14,7 +14,7 @@ import xanlook as look                                                         #
 from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, moss, stone, trim, wood      # noqa: E402
 
 OUT = ROOT/'work/xanmeer/maps'
-CLOTHS = cloth.Cloth(cells=dict(red=((150, 52, 38), (40, 92, 80), 'fringe:step'), jade=((46, 96, 82), (178, 140, 78), 'dagged:band'), straw=((176, 150, 102), (120, 58, 40), 'fringe:stripe'), dun=((124, 104, 76), (70, 60, 46), 'scallop:plain')), fade=.4, dirt=.5, folds=.5, seed=39)
+CLOTHS = look.DYES
 GREY = np.array([.30, .27, .205], 'f4')
 
 
@@ -35,6 +35,7 @@ def own(name):
     """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
     if name in look.STONE: return masonry.stone(look.STONE[name])
     if name == 'XanSlab': c, h, s, m = stone.slab(); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .28, 81)
+    if name == 'XanDry': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*np.array([1.06, 1.02, .96], 'f4'), h, s, m      # the same slab under a roof, where a fire is kept: no moss
     if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return mossed((bleach(c, 0., 1)*1.05, h, s, m), .50, 85)
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h, s, m

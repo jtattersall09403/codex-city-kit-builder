@@ -247,24 +247,6 @@
    "form": "ArgoniaOwn.esp:0F70C0"
   },
   {
-   "id": "crates-2",
-   "piece": "stack of crates",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:C",
-    "along": 0.78
-   },
-   "why": "the same",
-   "pose": [
-    1.886,
-    0.329,
-    -7.9,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70C0"
-  },
-  {
    "id": "sacks",
    "piece": "sack",
    "role": "store",
@@ -281,45 +263,6 @@
     4.7124
    ],
    "form": "Skyrim.esm:10E886"
-  },
-  {
-   "id": "sacks-2",
-   "piece": "tied sack",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:C",
-    "along": 0.38
-   },
-   "why": "more of it",
-   "pose": [
-    6.972,
-    4.47,
-    -7.9,
-    4.7124
-   ],
-   "form": "ware:TiedSack"
-  },
-  {
-   "id": "barrel",
-   "piece": "store barrel",
-   "role": "container",
-   "put": {
-    "against": "e",
-    "in": "zone:C",
-    "along": 0.7
-   },
-   "why": "dried fish",
-   "owner": "the smugglers",
-   "contents": "food",
-   "lock": 0,
-   "pose": [
-    6.853,
-    2.342,
-    -7.9,
-    4.7124
-   ],
-   "form": "ware:OakBarrelStore"
   },
   {
    "id": "lamp-c",
@@ -358,29 +301,6 @@
     4.7124
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "table-goods",
-   "role": "goods",
-   "put": {
-    "on": "table"
-   },
-   "goods": "household",
-   "owner": "the smugglers",
-   "amount": "full",
-   "why": "cups, a pie, coins and a knife",
-   "items": [
-    "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:000009",
-    "King of the Murkmire.esp:19DFC8",
-    "Skyrim.esm:01397E",
-    "Skyrim.esm:02C35A",
-    "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:03199A",
-    "Skyrim.esm:065C98",
-    "Skyrim.esm:0F2012",
-    "Skyrim.esm:0E7EF0"
-   ]
   },
   {
    "id": "bench-goods",
@@ -496,59 +416,6 @@
    "form": "ArgoniaOwn.esp:0F70D5"
   },
   {
-   "id": "mat-b",
-   "piece": "small rug",
-   "role": "dressing",
-   "put": {
-    "middle": "eat"
-   },
-   "why": "off somebody's ship",
-   "pose": [
-    5.415,
-    2.0,
-    -3.95,
-    0.0
-   ],
-   "form": "Skyrim.esm:0BF9D1"
-  },
-  {
-   "id": "bag-2",
-   "piece": "tied sack",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:B",
-    "along": 0.5
-   },
-   "why": "all one of them owns",
-   "pose": [
-    3.658,
-    0.341,
-    -3.95,
-    3.1416
-   ],
-   "form": "ware:TiedSack"
-  },
-  {
-   "id": "rack",
-   "piece": "saxhleel wall rack",
-   "role": "dressing",
-   "put": {
-    "hung": "e",
-    "in": "zone:B",
-    "along": 0.42,
-    "height": 1.7
-   },
-   "why": "curved blades, oiled",
-   "pose": [
-    7.068,
-    4.697,
-    -2.348,
-    4.7124
-   ],
-   "form": "King of the Murkmire.esp:0259F4"
-  },
-  {
    "id": "stool-2",
    "piece": "stool",
    "role": "seat",
@@ -564,24 +431,6 @@
     3.1416
    ],
    "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "crate-b",
-   "piece": "small crate",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:B",
-    "along": 0.42
-   },
-   "why": "bottles in straw",
-   "pose": [
-    4.19,
-    0.266,
-    -3.95,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70BF"
   },
   {
    "id": "peg-fish",
@@ -637,7 +486,7 @@
    },
    "why": "for the shaft",
    "pose": [
-    0.542,
+    0.544,
     0.27,
     -3.95,
     3.1416
@@ -700,24 +549,6 @@
    "form": "ware:TiedSack"
   },
   {
-   "id": "casks-c",
-   "piece": "wide barrel stand",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:C",
-    "along": 0.52
-   },
-   "why": "brandy from Morrowind",
-   "pose": [
-    3.538,
-    0.496,
-    -7.9,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70A7"
-  },
-  {
    "id": "rope-c2",
    "piece": "rope coils on a rail",
    "role": "dressing",
@@ -753,31 +584,6 @@
     4.7124
    ],
    "form": "ware:TiedSack"
-  },
-  {
-   "id": "crew-stores",
-   "role": "goods",
-   "put": {
-    "against": "s",
-    "in": "zone:B",
-    "along": 0.72
-   },
-   "goods": "stores",
-   "owner": "the smugglers",
-   "amount": "full",
-   "why": "a basket, a bucket and a pot off the last boat",
-   "items": [
-    "Skyrim.esm:012FE8",
-    "Skyrim.esm:012FDF",
-    "Skyrim.esm:0318FA"
-   ],
-   "wide": 1.2,
-   "pose": [
-    2.317,
-    0.362,
-    -3.95,
-    3.1416
-   ]
   },
   {
    "id": "map-2",
@@ -833,6 +639,59 @@
     4.7124
    ],
    "form": "Skyrim.esm:10E886"
+  },
+  {
+   "id": "table-all",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "cups, bread, a map weighted with coins, and tonight's bottle",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98",
+    "King of the Murkmire.esp:19DFC8",
+    "King of the Murkmire.esp:0F26BF",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:02C35A",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:0E7EF0",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:064B2E"
+   ]
+  },
+  {
+   "id": "niche-7-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-7"
+   },
+   "goods": "for sale",
+   "owner": "the smugglers",
+   "amount": "full",
+   "why": "temple bronzes that nobody has bought yet",
+   "items": [
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0A3267",
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E4"
+   ]
   }
  ],
  "left_free": [
@@ -919,11 +778,6 @@
    "why": "emptied and sold already"
   },
   {
-   "id": "n-7",
-   "at": "niche-7",
-   "why": "emptied and sold already"
-  },
-  {
    "id": "n-9",
    "at": "niche-9",
    "why": "emptied and sold already"
@@ -940,6 +794,8 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungTools9B8C": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

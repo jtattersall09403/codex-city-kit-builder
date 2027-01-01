@@ -13,8 +13,7 @@ far     True for a far cut (<model>_lod_0.nif): Skyrim's own far flags, no verte
 A shape over 65,535 corners is split. Corners shared by position, UV, normal and colour are written once.
 Every file is read back by the writer; one that differs from what was asked stops the run.
 """
-import math, os, struct, subprocess, sys, hashlib
-from concurrent.futures import ThreadPoolExecutor
+import math, multiprocessing, os, struct, subprocess, sys, hashlib
 from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
@@ -136,15 +135,30 @@ def near(parts, step=4.):
     return out
 
 
+_WORK = None
+
+
+def _run(i):
+    """One writer's share of the models that `_write` has laid ready."""
+    exe, folder, looks, parts = _WORK; part = parts[i]
+    try: R = [pack(q, folder, looks) for q in part]
+    except SystemExit as e: raise RuntimeError(str(e)) from e          # a worker that left by itself would never be waited for to an end
+    p = subprocess.run([str(exe)], input=struct.pack('<I', len(R))+b''.join(r[0] for r in R), capture_output=True)
+    if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
+    return {Path(q['path']).stem: r[1] for q, r in zip(part, R)}
+
+
 def _write(models, folder, looks, jobs):
     allowed(models, looks); exe = writer(); out = {}; twice = {}
     for q in models:
         if twice.setdefault(str(q['path']), q) is not q: raise SystemExit(f"two models are written to {q['path']}: give each its own name")
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
-    def run(part):
-        R = [pack(q, folder, looks) for q in part]; p = subprocess.run([str(exe)], input=struct.pack('<I', len(R))+b''.join(r[0] for r in R), capture_output=True)
-        if p.returncode: raise RuntimeError('model writer: '+p.stderr.decode().strip())
-        return {Path(q['path']).stem: r[1] for q, r in zip(part, R)}
-    with ThreadPoolExecutor(jobs) as ex:
-        for r in ex.map(run, [models[i::jobs] for i in range(min(jobs, len(models)))]): out.update(r)
+    global _WORK
+    _WORK = exe, folder, looks, [models[i::jobs] for i in range(min(jobs, len(models)))]
+    try:
+        if len(models) < 12 or not hasattr(os, 'fork'): got = map(_run, range(len(_WORK[3])))
+        else:                                                        # packing is Python's own work, so threads would take turns at it: each writer is a process, which has the models already
+            with multiprocessing.get_context('fork').Pool(len(_WORK[3])) as ex: got = ex.map(_run, range(len(_WORK[3])), 1)
+        for r in got: out.update(r)
+    finally: _WORK = None
     cost.note(models, out, looks); return out

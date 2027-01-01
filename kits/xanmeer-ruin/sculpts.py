@@ -254,10 +254,73 @@ def torn(L=7.3152, h=2.44, seed=1):
     return cv.Piece('torn', solid, (0, -1.35, 0), (L, 2.6, h), tris=6000, fine=fine, colour=colour, open_='foot', grid=.036)
 
 
+# ---- small things: what a carver sells, what an elder keeps, the masks set in a wall
+GREEN, SHELL, BLACK_, RED_ = (np.array(c, 'f4') for c in ((.068, .150, .098), (.50, .45, .34), (.018, .020, .022), (.34, .085, .045)))
+
+
+def polished(P, k, base, tone=1.):
+    """A hand's work in hard stone: dark in the cuts, bright where thumbs have rubbed."""
+    s = ease(k['shade'], .05, .9)*ease(k['fine']*260, -1.6, .8); return (base*(.20+1.05*s*(1+.16*MID(P*9)+.14*FINE(P*3)))[:, None]+.10*ease(k['edge'], .75, 1.3)[:, None]*tone)
+
+
+def figure():
+    """The seated god a hand high, in green stone: fewer and deeper cuts than the great one."""
+    g = God('bowl'); return cv.Piece('figure', g.solid, (-1.35, -1.50, 0), (1.35, 1.03, 4.02), tris=900, fine=lambda P, k: 1.7*g.fine(P, k), colour=lambda P, k: polished(P, dict(k, fine=k['fine']*.05), np.array([.16, .27, .18], 'f4')), cells=dict(hide=.17, snout=.13), grid=.03, open_='foot')
+
+
+def turtle():
+    def parts(P): X = fold(P); return dict(shell=np.maximum(egg(P, (0, .01, .055), (.118, .150, .088)), .030-P[..., 2]), skin=join(egg(P, (0, 0, .035), (.105, .14, .030)), egg(P, (0, -.185, .070), (.036, .050, .034)), rod(P, (0, -.11, .045), (0, -.17, .062), .030, .026), rod(X, (.07, -.085, .030), (.135, -.135, .018), .030, .024), rod(X, (.07, .095, .028), (.12, .145, .016), .027, .020), k=.02))
+    def solid(P): D = parts(P); return np.minimum(D['shell'], D['skin'])
+    def fine(P, k):
+        D = parts(P); sh = D['shell'] < D['skin']; k['sh'] = sh; c, i = k['plates']; d, _ = k['hide']; X = fold(P); e = length(X-np.array([.026, -.205, .082], 'f4')); ring = np.hypot(P[..., 0]/.118, (P[..., 1]-.01)/.150)
+        return np.where(sh, .0045*ease(c, 0, .22)+.0016*np.sin(c*26)*(c > .2)-.004*(1-ease(np.abs(ring-.86), 0, .03)), scaled(d, .003)*(e > .012)-.004*(1-ease(np.abs(e-.008), 0, .003)))
+    return cv.Piece('turtle', solid, (-.17, -.24, 0), (.17, .18, .15), tris=520, fine=fine, colour=lambda P, k: polished(P, k, np.array([.30, .25, .17], 'f4')), cells=dict(plates=(.062, (1, 1, .4)), hide=.014), grid=.0032, open_='foot')
+
+
+def lizard():
+    """A crocodile at rest, as long as a forearm, in pale stone."""
+    K = np.array([(.02, .30, .030), (-.03, .22, .034), (-.02, .12, .040), (.01, .02, .046), (.015, -.07, .046), (0, -.14, .042)], 'f4'); R = (.008, .018, .030, .046, .047, .034)
+    def body(P): X = P-np.array([.005, 0, 0], 'f4'); legs = [line(P, np.array([(g*.035+.005, y, .035), (g*.085, y+.02*q, .040), (g*.080, y-.035, .012)], 'f4'), (.020, .015, .013)) for g in (-1, 1) for y, q in ((-.075, -1), (.055, 1))]; return join(line(P*np.array([1, 1, 1.15], 'f4'), K, R), *legs, box(P, (0, -.215, .036), (.062, .17, .034), .016), egg(fold(P), (.020, -.165, .062), (.014, .020, .013)), egg(P, (0, -.292, .048), (.022, .014, .010)), k=.014)
+    def fine(P, k): c, _ = k['hide']; X = fold(P); m = np.abs(P[..., 2]-.036); ridge = np.abs(np.abs(P[..., 0]-.005)-.014); return scaled(c, .0032)-.004*(1-ease(m, .001, .003))*(P[..., 1] < -.14)+.0035*np.abs(np.sin(P[..., 1]*np.pi/.020))*(1-ease(ridge, .004, .007))*(P[..., 1] > -.12)*(k['n'][:, 2] > .3)-.004*(1-ease(length(X-np.array([.027, -.172, .070], 'f4')), .004, .006))
+    return cv.Piece('lizard', body, (-.13, -.33, 0), (.13, .33, .11), tris=760, fine=fine, colour=lambda P, k: polished(P, k, np.array([.36, .33, .26], 'f4')), cells=dict(hide=.017), grid=.0032, open_='foot')
+
+
+def headlet(): h = Head(); return cv.Piece('headlet', h.solid, (-.60, -1.10, -.05), (.60, .10, 1.10), tris=900, fine=lambda P, k: 1.8*h.fine(P, k), colour=lambda P, k: polished(P, dict(k, fine=k['fine']*.25), np.array([.30, .27, .21], 'f4')), cells=dict(hide=.07), grid=.014)
+
+
+class Mask:
+    """A face of green stone pieces bedded in a wall, with eyes of shell and black glass. kind: 'scale' a saxhleel with a crest, 'snake' round-eyed with fangs, 'old' a broad face with a stepped brow and ear spools. Its back is y 0, its middle the origin."""
+    def __init__(self, kind): self.kind = kind
+
+    def parts(self, P):
+        X = fold(P); D = {}; x = P[..., 0]
+        face = egg(P, (0, .02, 0), (.125, .085, .165)); flat = P[..., 1]
+        if self.kind == 'scale':
+            f = join(face, egg(P, (0, -.055, -.055), (.062, .070, .055)), egg(X, (.022, -.118, -.040), (.016, .014, .012)), line(X, np.array([(.018, -.075, .035), (.060, -.072, .058), (.105, -.030, .075)], 'f4'), (.013, .016, .010)), k=.022); D['more'] = np.min([line(X, np.array([(.030*i, -.030, .135-.012*i), (.046*i, -.010, .215-.022*i*i)], 'f4'), (.019, .006)) for i in range(4)], 0); eye = (.062, -.062, .022); D['eye'] = egg(X, eye, (.027, .016, .018)); mouth = (.0, -.118, -.082, .070, .006)
+        elif self.kind == 'snake':
+            f = join(face, egg(P, (0, -.045, -.030), (.080, .065, .070)), egg(X, (.020, -.100, .000), (.014, .014, .012)), k=.022); D['more'] = np.minimum(np.min([rod(X, (.036, -.095, -.085), (.034, -.090, -.160), .012, .003), rod(X, (.062, -.070, -.082), (.060, -.066, -.120), .009, .003)], 0), np.maximum(np.abs(np.hypot(X[..., 0]-.060, P[..., 2]-.050)-.040)-.008, np.abs(flat+.045)-.030)); eye = (.060, -.062, .050); D['eye'] = egg(X, eye, (.032, .018, .032)); mouth = (0, -.10, -.080, .085, .010)
+        else:
+            f = join(face, rod(P, (0, -.060, .060), (0, -.098, -.018), .012, .021), egg(X, (.017, -.088, -.020), (.014, .012, .010)), egg(P, (0, -.075, -.086), (.052, .018, .010)), egg(P, (0, -.073, -.108), (.044, .018, .011)), egg(X, (.072, -.045, -.030), (.030, .022, .030)), k=.016); D['more'] = np.min([box(P, (0, -.030, .125), (.20, .060, .030), .005), box(P, (0, -.024, .155), (.145, .050, .030), .005), box(P, (0, -.018, .185), (.085, .040, .030), .005), np.maximum(np.hypot(X[..., 0]-.158, P[..., 2]+.005)-.034, np.abs(flat+.012)-.022), np.maximum(np.hypot(X[..., 0]-.158, P[..., 2]+.095)-.016, np.abs(flat+.010)-.018), rod(X, (.158, -.016, -.03), (.158, -.014, -.09), .010)], 0); eye = (.052, -.070, .022); D['eye'] = egg(X, eye, (.030, .014, .014)); mouth = (0, -.085, -.097, .046, .004)
+        self.eye, self.mouth = np.array(eye, 'f4'), mouth; D['face'] = cut(f, egg(P, mouth[:3], (mouth[3], .030, mouth[4]+.006)), k=.006); return D
+
+    def solid(self, P): D = self.parts(P); return np.maximum(np.minimum(join(D['face'], D['more'], k=.006), D['eye']), P[..., 1]-.004)
+
+    def fine(self, P, k):
+        D = self.parts(P); w = np.stack([D[n] for n in ('face', 'more', 'eye')]).argmin(0); c, i = k['stone']; k['w'], k['c'], k['i'] = w, c, i; X = fold(P); r = length((X-self.eye)*np.array([1, .2, 1], 'f4')); k['r'] = r; k['mouth'] = egg(P, self.mouth[:3], (self.mouth[3], .035, self.mouth[4]+.007)) < .002
+        return np.where(w == 2, .001*(r < .010), .0024*ease(c, 0, .16)-.0012)
+
+    def colour(self, P, k):
+        g = np.random.default_rng(8).uniform(-1, 1, (4000, 2)).astype('f4')[k['i'] % 4000]; s = ease(k['shade'], .05, .9); c = GREEN*(1+.50*g[:, :1])*(1+np.array([.5, .05, -.25], 'f4')*g[:, 1:]*.8)*(.28+.95*s*(1+.18*FINE(P*4)))[:, None]; c = np.where((g[:, :1] > .78), c*.3+.45*np.array([.30, .42, .32], 'f4')*s[:, None], c); c = c*ease(k['c'], .0, .12)[:, None]+np.array([.060, .045, .032], 'f4')*(1-ease(k['c'], .0, .12))[:, None]
+        r = k['r']; e = np.where((r < (.016 if self.kind == 'snake' else .0105))[:, None], BLACK_, SHELL*(.35+.75*s)[:, None]); c = np.where((k['w'] == 2)[:, None], e, c); m = (k['w'] == 1)[:, None]; c = np.where(m & (self.kind == 'snake') & (P[..., 2:] < -.06), SHELL*(.4+.7*s)[:, None], c); return np.where(k['mouth'][:, None], RED_*(.25+.7*s)[:, None], c)
+
+
+def mask(kind): m = Mask(kind); return cv.Piece(f'mask_{kind}', m.solid, (-.20, -.17, -.19), (.20, .004, .23), tris=620, fine=m.fine, colour=m.colour, cells=dict(stone=.017), grid=.0036, open_='back')
+
+
 def quarter(p, x, y, w=.5, h=.5): p.cell = (x, y, w, h); return p
 
 
-SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., .5), quarter(grip(), 0, .5), quarter(hanging(), .5, .5)], gods=lambda: [god('bowl'), god('knees')], beasts=lambda: [head(), cobra(), head('half', True), sun()])
+SHEETS = dict(earth=lambda: [quarter(torn(), 0, 0, 1., .5), quarter(grip(), 0, .5), quarter(hanging(), .5, .5)], gods=lambda: [god('bowl'), god('knees')], small=lambda: [quarter(q, .25*(i % 4), .5*(i//4), .25, .5) for i, q in enumerate((figure(), turtle(), lizard(), headlet(), mask('scale'), mask('snake'), mask('old')))], beasts=lambda: [head(), cobra(), head('half', True), sun()])
 
 
 def main(want):

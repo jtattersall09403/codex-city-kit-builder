@@ -26,9 +26,9 @@
    "piece": "household chest",
    "role": "container",
    "put": {
-    "against": "e",
+    "against": "s",
     "in": "zone:A",
-    "along": 0.82
+    "along": 0.08
    },
    "why": "the takings and the better stock",
    "owner": "the carver",
@@ -36,68 +36,12 @@
    "lock": 2,
    "must": true,
    "pose": [
-    7.622,
-    1.226,
+    7.024,
+    0.421,
     0.0,
-    4.7124
+    3.1416
    ],
    "form": "ware:OakChestStore"
-  },
-  {
-   "id": "tools",
-   "piece": "mason's tool board",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.37,
-    "height": 1.65
-   },
-   "why": "every chisel has its peg",
-   "pose": [
-    3.094,
-    4.624,
-    1.342,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70EF"
-  },
-  {
-   "id": "rail",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
-   "put": {
-    "hung": "s",
-    "in": "zone:A",
-    "along": 0.18,
-    "height": 1.75
-   },
-   "why": "thinner line, for sale",
-   "pose": [
-    7.311,
-    0.161,
-    1.549,
-    3.1416
-   ],
-   "form": "ArgoniaOwn.esp:0F70DE"
-  },
-  {
-   "id": "basket",
-   "piece": "wide basket",
-   "role": "store",
-   "put": {
-    "against": "s",
-    "in": "zone:A",
-    "along": 0.06
-   },
-   "why": "chips of stone, kept for the paths",
-   "pose": [
-    7.275,
-    0.333,
-    0.0,
-    3.1416
-   ],
-   "form": "King of the Murkmire.esp:08EADD"
   },
   {
    "id": "lamp",
@@ -118,24 +62,6 @@
     0.0
    ],
    "form": "ArgonianLakeHouse.esl:000016"
-  },
-  {
-   "id": "stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.12
-   },
-   "why": "for a slow day",
-   "pose": [
-    7.682,
-    3.946,
-    0.0,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
   },
   {
    "id": "jar",
@@ -166,80 +92,10 @@
    "pose": [
     2.6,
     3.067,
-    0.039,
+    0.065,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
-  },
-  {
-   "id": "counter-goods",
-   "role": "goods",
-   "put": {
-    "on": "counter"
-   },
-   "goods": "for sale",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "beads of stone, a lamp and arrows laid out in rows",
-   "items": [
-    "Skyrim.esm:0318EC",
-    "Journey to Baan Malur.esp:04EF1F",
-    "Skyrim.esm:05ADA1",
-    "King of the Murkmire.esp:19DFC8",
-    "ArgonianLakeHouse.esl:00000C"
-   ]
-  },
-  {
-   "id": "shelf-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1"
-   },
-   "goods": "for sale",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "lamps, pots, rope and dried fish",
-   "items": [
-    "Skyrim.esm:0318EC",
-    "King of the Murkmire.esp:1AD5D1",
-    "ArgonianLakeHouse.esl:000009",
-    "ArgonianLakeHouse.esl:00000B",
-    "King of the Murkmire.esp:0FD88D",
-    "Skyrim.esm:0318FA"
-   ]
-  },
-  {
-   "id": "shelf-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "shelf-2"
-   },
-   "goods": "for sale",
-   "owner": "the carver",
-   "amount": "some",
-   "why": "small turtles and beasts cut in stone",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "King of the Murkmire.esp:19DFC9",
-    "King of the Murkmire.esp:0F7AE7",
-    "ArgonianLakeHouse.esl:00000C"
-   ]
-  },
-  {
-   "id": "niche-goods-1",
-   "role": "goods",
-   "put": {
-    "on": "niche-1"
-   },
-   "goods": "offerings",
-   "owner": "the carver",
-   "amount": "few",
-   "why": "the first thing he ever carved",
-   "items": [
-    "King of the Murkmire.esp:19DFC9",
-    "ArgonianLakeHouse.esl:000009",
-    "Skyrim.esm:0B9BE0"
-   ]
   },
   {
    "id": "niche-goods-2",
@@ -318,22 +174,6 @@
    "form": "Skyrim.esm:034D2D"
   },
   {
-   "id": "mat",
-   "piece": "woven rug",
-   "role": "dressing",
-   "put": {
-    "middle": "buy"
-   },
-   "why": "a reed mat, worn pale down the middle",
-   "pose": [
-    3.7,
-    2.0,
-    0.0,
-    0.0
-   ],
-   "form": "Journey to Baan Malur.esp:230F44"
-  },
-  {
    "id": "sign",
    "piece": "small hanging",
    "role": "dressing",
@@ -346,7 +186,7 @@
    "why": "the sign of his family, in red and jade",
    "pose": [
     4.743,
-    4.614,
+    4.442,
     1.2,
     0.0
    ],
@@ -371,24 +211,6 @@
    "form": "ArgoniaOwn.esp:0F70D7"
   },
   {
-   "id": "arrows",
-   "piece": "tall jar",
-   "role": "store",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.97
-   },
-   "why": "arrows, points down in sand",
-   "pose": [
-    7.662,
-    0.405,
-    0.0,
-    4.7124
-   ],
-   "form": "ware:OilJar"
-  },
-  {
    "id": "wide",
    "piece": "lidded basket",
    "role": "store",
@@ -405,86 +227,6 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:08EADC"
-  },
-  {
-   "id": "shelf-1-row-0",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low0"
-   },
-   "goods": "household",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "cups and bowls, small to large",
-   "items": [
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:03199A",
-    "Skyrim.esm:098620"
-   ]
-  },
-  {
-   "id": "shelf-1-row-1",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low1"
-   },
-   "goods": "household",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "small turtles and dolls cut in stone",
-   "items": [
-    "King of the Murkmire.esp:19DFC9",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "HearthFires.esm:00C1DE"
-   ]
-  },
-  {
-   "id": "shelf-1-row-2",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1"
-   },
-   "goods": "household",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "dried fish and bottles",
-   "items": [
-    "King of the Murkmire.esp:0FD88D",
-    "Skyrim.esm:0F2012",
-    "ArgonianLakeHouse.esl:00000B"
-   ]
-  },
-  {
-   "id": "shelf-2-row-0",
-   "role": "goods",
-   "put": {
-    "on": "shelf-2-low0"
-   },
-   "goods": "household",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "lumps of green stone and silver",
-   "items": [
-    "Skyrim.esm:05ADA1",
-    "Skyrim.esm:05ACE3",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
-   ]
-  },
-  {
-   "id": "shelf-2-row-1",
-   "role": "goods",
-   "put": {
-    "on": "shelf-2"
-   },
-   "goods": "household",
-   "owner": "the carver",
-   "amount": "full",
-   "why": "bowls and a cup",
-   "items": [
-    "Skyrim.esm:03199A",
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:098620"
-   ]
   },
   {
    "id": "b-hang-1",
@@ -547,25 +289,6 @@
    "form": "Skyrim.esm:034D2D"
   },
   {
-   "id": "ropes-2",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
-   "put": {
-    "hung": "w",
-    "in": "zone:A",
-    "along": 0.6,
-    "height": 1.7
-   },
-   "why": "sold by the arm",
-   "pose": [
-    0.102,
-    2.713,
-    1.499,
-    1.5708
-   ],
-   "form": "ArgoniaOwn.esp:0F70DE"
-  },
-  {
    "id": "basket-t",
    "piece": "deep basket",
    "role": "store",
@@ -602,38 +325,101 @@
    "form": "ArgoniaOwn.esp:0F70BF"
   },
   {
-   "id": "jar-w",
-   "piece": "wide jar",
-   "role": "store",
+   "id": "shelf-1-all",
+   "role": "goods",
    "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.35
+    "on": "shelf-1"
    },
-   "why": "lamp oil",
-   "pose": [
-    7.679,
-    2.966,
-    0.0,
-    4.7124
-   ],
-   "form": "ware:StoreJar"
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "jugs, lamps and oil for the road",
+   "items": [
+    "Skyrim.esm:0318EC",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0F2013",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:1C6F52",
+    "_ResourcePack.esl:00011A"
+   ]
   },
   {
-   "id": "mat-2",
-   "piece": "rush rug",
-   "role": "dressing",
+   "id": "shelf-1-low1-all",
+   "role": "goods",
    "put": {
-    "middle": "sell"
+    "on": "shelf-1-low1"
    },
-   "why": "he stands on it all day",
-   "pose": [
-    6.5,
-    2.55,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "dolls, turtles and green stone",
+   "items": [
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:05ADA1",
+    "King of the Murkmire.esp:0F7AE7",
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:0A3268",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0A3267",
+    "Skyrim.esm:05ACE3",
+    "Skyrim.esm:0319E3"
+   ]
+  },
+  {
+   "id": "shelf-1-low0-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "pots, wax and lamp oil by the cup",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2014",
+    "Journey to Baan Malur.esp:0A91A4",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BE0",
+    "Dwarfsphere.esp:501865",
+    "Dwarfsphere.esp:501866",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:0B9BDC"
+   ]
+  },
+  {
+   "id": "counter-all",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "the carver",
+   "amount": "full",
+   "why": "beads of stone, two lamps, chisels and what he was weighing",
+   "items": [
+    "Skyrim.esm:0318EC",
+    "Skyrim.esm:0318EC",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:05CAE1",
+    "Skyrim.esm:05ADA1",
+    "Skyrim.esm:03199A",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:063B43",
+    "King of the Murkmire.esp:0B7A9B",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:0F7AE7"
+   ]
   }
  ],
  "left_free": [
@@ -648,9 +434,33 @@
    "at": "zone:A",
    "wall": "s",
    "why": "the door and the window take it"
+  },
+  {
+   "id": "own-shelf-2",
+   "at": "shelf-2",
+   "why": "the heads, turtles and small gods he carves stand here, each one for sale"
+  },
+  {
+   "id": "own-shelf-2-low0",
+   "at": "shelf-2-low0",
+   "why": "the heads, turtles and small gods he carves stand here, each one for sale"
+  },
+  {
+   "id": "own-niche-1",
+   "at": "niche-1",
+   "why": "the heads, turtles and small gods he carves stand here, each one for sale"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "his heavier tools hang here in order"
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungToolsCCD8": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungTools85F0": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

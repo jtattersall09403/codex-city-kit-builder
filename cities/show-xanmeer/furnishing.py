@@ -9,6 +9,7 @@ def ids(*names):
     """The ids of held things by name, 'name' or 'name:2' for the second of that name."""
     out = []
     for n in names:
+        if '.es' in n: out.append(n); continue          # an id as it stands: a book
         n, _, k = n.partition(':'); got = [i for i, v in HELD.items() if v['name'] == n]
         if not got: raise KeyError(n)
         out.append(got[int(k or 1)-1 if len(got) >= int(k or 1) else 0])
@@ -194,3 +195,45 @@ books('ElderHouse', 'niche-1-goods', 'Songs of the Stone-Nest People'); books('E
 books('CarverShop', 'niche-goods-2', 'The Secret Stone Guardians'); books('SleepersHouse', 'niche-2-goods', 'The Seasons of Argonia')
 books('LampRooms', 'niche-1-goods', 'Yngol and the Sea-Ghosts'); books('LampRooms', 'table-goods', 'Pirate King of the Abecean')
 books('QuarryCave', 'niche-2-goods', 'The City of Stone')
+
+
+# as full as their studies: one row to a board, each long enough to fill it, and what our own pieces have taken the place of is gone
+def gone(room, *names): ROOMS[room]['things'] = [r for r in ROOMS[room]['things'] if r['id'] not in names]      # noqa: E302
+def full(room, on, owner, why, *items, kind='household', id=None):      # noqa: E302
+    """Everything that lies on `on`, in one row."""
+    ROOMS[room]['things'] = [r for r in ROOMS[room]['things'] if r.get('put', {}).get('on') != on]; lot(room, id or f'{on}-all', {'on': on}, kind, 'full', why, *items, owner=owner)
+
+
+TALL = ('bottle', 'bottle:3', 'ewer', 'jeel sa', 'food wine alto', 'bottle:2')
+full('SleepersHouse', 'shelf-1', 'the quarrymen', 'bottles, pots and jugs, the tall ones at the back', 'crock', 'crock:2', *TALL, 'tee lel', 'beaker:3', 'beaker:2', 'glazed pot')
+full('SleepersHouse', 'shelf-1-low1', 'the quarrymen', 'bowls and cups, one in another', 'pot', 'beaker:3', 'bowl:2', 'beaker:2', 'mortar', 'beaker', 'glazed bowl', 'beaker:3', 'candle', 'ladle', 'beaker:4')
+full('SleepersHouse', 'shelf-1-low0', 'the quarrymen', 'bread, cheese, roots and onions', 'bread', 'cheese', 'garlic', 'potato', 'apple', 'root', 'food bread a', 'garlic', 'food cabbage', 'salt', 'cheese:2', 'doll')
+full('SleepersHouse', 'table', 'the quarrymen', 'their supper: fish, flatbread, a pot of oil, three cups', 'eelfin meat cooked', 'bowl:2', 'beaker', 'bread', 'beaker:2', 'potato', 'garlic', 'bottle', 'iron dagger', 'beaker:3', 'saltrice noodles')
+gone('SleepersHouse', 'ropes-n')
+gone('CarverShop', 'arrows', 'tools', 'jar-w', 'stool', 'shelf-2-goods', 'shelf-2-row-0', 'shelf-2-row-1', 'ropes-2', 'rail', 'niche-goods-1', 'basket')
+ROOMS['CarverShop']['left_free'] += [dict(id=f'own-{i}', at=i, why='the heads, turtles and small gods he carves stand here, each one for sale') for i in ('shelf-2', 'shelf-2-low0', 'niche-1')]+[dict(id='wall-w', at='zone:A', wall='w', why='his heavier tools hang here in order')]
+full('CarverShop', 'shelf-1', 'the carver', 'jugs, lamps and oil for the road', 'lantern', *TALL, 'crock', 'beaker:3', 'tee lel', 'crock:3', kind='for sale')
+full('CarverShop', 'shelf-1-low1', 'the carver', 'dolls, turtles and green stone', 'doll turtle', 'ingot malachite', 'amber bee', 'shell', 'doll spriggan', 'obsidian', 'beaker:3', 'amber atronach doll', 'ingot silver', 'beaker:2', kind='for sale')
+full('CarverShop', 'shelf-1-low0', 'the carver', 'pots, wax and lamp oil by the cup', 'pot', 'beaker', 'bottle:3', 'mortar', 'beaker:2', 'glazed bowl', 'candle', 'dye', 'dye:2', 'beaker:3', 'saxhleel metal pot', 'beaker:4', kind='for sale')
+full('CarverShop', 'counter', 'the carver', 'beads of stone, two lamps, chisels and what he was weighing', 'lantern', 'lantern', 'chisel', 'hammer', 'ingot malachite', 'bowl:2', 'coin', 'gem emerald', 'shell', 'chisel', 'beaker:3', 'amber bee', kind='for sale')
+full('ElderHouse', 'niche-2', 'the elder', 'a candle, a shell and herbs before the old faces', 'shell', 'candle', 'serpent feathers', 'beaker', kind='offerings'); full('ElderHouse', 'niche-1', 'the elder', 'her book, a turtle shell, feathers and a light', TITLES['Songs of the Stone-Nest People'], 'turtle shell', 'serpent feathers', 'candle', 'doll turtle', kind='offerings')
+full('ElderHouse', 'offerings', 'the elder', 'the oldest things stand highest', 'skull', 'ingot malachite', 'obsidian', 'glazed pot', 'gem emerald', 'saxhleel metal pot', 'amber spriggan doll', 'beaker:3', kind='for sale')
+full('ElderHouse', 'offerings-low', 'the elder', 'shells, bronze and what people brought this year', 'shell', 'turtle young shell', 'dish', 'crock', 'beaker', 'shell', 'glazed bowl', 'candle', 'tusk', 'beaker:3', kind='for sale')
+full('ElderHouse', 'high', 'the elder', 'little jars of seed and dye, each with its stopper', 'ewer', 'dye', 'beaker:3', 'bottle:3', 'dye:2', 'jeel sa', 'mortar', 'dye:3', 'beaker:2', 'bottle', 'dye:4', 'beaker:4', 'pot:2')
+full('ElderHouse', 'low', 'the elder', 'herbs, a mortar and bowls: what she was preparing when somebody came', 'mortar', 'herb', 'bowl:2', 'serpent feathers', 'beaker', 'resin:2', 'beaker:3', 'mountain flower red', 'mountain flower purple', 'egg', 'nightshade', 'ladle', kind='kitchen')
+ROOMS['ElderHouse']['things'] += [rug('mat-f', 'rush rug', 'by-the-fire', 'where people sit to be heard', faces='e')]
+gone('QuarryCave', 'board', 'board-n', 'barrel', 'box', 'hang', 'low-goods-0', 'low-goods-1', 'peg-fish', 'ropes-n', 'basket-2')
+full('QuarryCave', 'shelf-1', 'the quarry family', 'pots and bottles, and a hammer for sale', 'crock', *TALL, 'crock:2', 'hammer', 'glazed pot', 'beaker:3', 'pot:2')
+full('QuarryCave', 'shelf-1-low1', 'the quarry family', 'their bowls and plates, and the children\'s animals', 'bowl:2', 'beaker:3', 'doll turtle', 'pot', 'beaker:2', 'glazed bowl', 'beaker', 'doll', 'beaker:4', 'mortar', 'beaker:3', TITLES['The City of Stone'])
+full('QuarryCave', 'shelf-1-low0', 'the quarry family', 'bread, roots, cheese and a cabbage', 'food cabbage', 'bread', 'potato', 'cheese', 'garlic', 'food bread a', 'root', 'apple', 'food gourd', 'butter', 'salt', 'bread')
+full('QuarryCave', 'table', 'the quarry family', 'supper for three, half eaten', 'bowl:2', 'beaker', 'food bread a', 'candle', 'bowl:2', 'beaker:2', 'cheese', 'potato', 'swamp leaf soup', 'beaker:3', 'apple', 'ladle', 'bottle')
+next(r for r in ROOMS['QuarryCave']['things'] if r['id'] == 'mat-eat').update(piece='rush rug'); pass
+ROOMS['QuarryCave']['things'] += [rug('mat-in', 'rush rug', 'enter', 'for wet feet'), t('chair-3', 'stool', 'seat', {'at': 'table', 'side': 'right'}, 'the brother\'s')]
+gone('LampRooms', 'casks-c', 'crew-stores', 'bag-2', 'crate-b', 'crates-2', 'sacks-2', 'barrel', 'rack')
+full('LampRooms', 'table', 'the smugglers', 'cups, bread, a map weighted with coins, and tonight\'s bottle', 'bottle', 'beaker', 'bread', 'coin', 'chart', 'bottle:3', 'beaker:2', 'iron dagger', 'candle', 'cheese', 'mead', 'beaker:3', 'coin', TITLES['Pirate King of the Abecean'], 'food wine alto', 'bowl:2', 'apple')
+full('LampRooms', 'niche-7', 'the smugglers', 'temple bronzes that nobody has bought yet', 'saxhleel metal pot', 'ewer', 'doll turtle', 'beaker:3', 'amber atronach doll', 'bottle:3', 'shell', 'glazed pot', 'beaker:3', 'skull', kind='for sale')
+ROOMS['LampRooms']['left_free'] = [r for r in ROOMS['LampRooms']['left_free'] if r.get('at') != 'niche-7']
+for r_, m_ in (('CarverShop', ('mat', 'mat-2')), ('SleepersHouse', ('mat', 'mat-2')), ('ElderHouse', ('mat', 'mat-f')), ('LampRooms', ('mat-b',)), ('QuarryCave', ('mat-eat', 'mat-in', 'chair-2', 'jar'))): gone(r_, *m_)          # our own reed mats lie there
+
+next(r for r in ROOMS['CarverShop']['things'] if r['id'] == 'stock')['put'] = {'against': 's', 'in': 'zone:A', 'along': .08}; next(r for r in ROOMS['ElderHouse']['things'] if r['id'] == 'feathers')['put']['along'] = .62
+gone('QuarryCave', 'rug')

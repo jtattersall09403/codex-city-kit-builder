@@ -142,7 +142,7 @@
    "pose": [
     6.55,
     1.631,
-    0.138,
+    0.046,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -282,41 +282,6 @@
    "form": "King of the Murkmire.esp:0157E5"
   },
   {
-   "id": "table-goods",
-   "role": "goods",
-   "put": {
-    "on": "table"
-   },
-   "goods": "household",
-   "owner": "the quarrymen",
-   "amount": "some",
-   "why": "fish, a bowl and a cup",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
-    "ArgonianLakeHouse.esl:00000C",
-    "ArgonianLakeHouse.esl:00000B"
-   ]
-  },
-  {
-   "id": "shelf-goods",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1"
-   },
-   "goods": "household",
-   "owner": "the quarrymen",
-   "amount": "full",
-   "why": "pots, roots and dried fish, and a doll nobody owns up to",
-   "items": [
-    "Skyrim.esm:0318FA",
-    "Skyrim.esm:01BCBC",
-    "King of the Murkmire.esp:0FD88D",
-    "ArgonianLakeHouse.esl:000009",
-    "ArgonianLakeHouse.esl:00000B",
-    "HearthFires.esm:00C1DE"
-   ]
-  },
-  {
    "id": "niche-1-goods",
    "role": "goods",
    "put": {
@@ -439,38 +404,6 @@
    "form": "Skyrim.esm:034D2D"
   },
   {
-   "id": "mat",
-   "piece": "woven rug",
-   "role": "dressing",
-   "put": {
-    "middle": "sit"
-   },
-   "why": "a reed mat, worn pale down the middle",
-   "pose": [
-    8.5,
-    2.0,
-    0.0,
-    0.0
-   ],
-   "form": "Journey to Baan Malur.esp:230F44"
-  },
-  {
-   "id": "mat-2",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "sleep"
-   },
-   "why": "where the brother puts his feet down",
-   "pose": [
-    4.3,
-    2.936,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
    "id": "water",
    "piece": "tall jar",
    "role": "store",
@@ -566,54 +499,6 @@
    "form": "ware:WallCloth"
   },
   {
-   "id": "shelf-1-row-0",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low0"
-   },
-   "goods": "household",
-   "owner": "the quarrymen",
-   "amount": "full",
-   "why": "bowls and gourds",
-   "items": [
-    "Skyrim.esm:03199A",
-    "Skyrim.esm:10D666",
-    "Skyrim.esm:098620"
-   ]
-  },
-  {
-   "id": "shelf-1-row-1",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1-low1"
-   },
-   "goods": "household",
-   "owner": "the quarrymen",
-   "amount": "full",
-   "why": "bread, cheese and onions",
-   "items": [
-    "Skyrim.esm:065C98",
-    "Skyrim.esm:064B31",
-    "Skyrim.esm:034D22"
-   ]
-  },
-  {
-   "id": "shelf-1-row-2",
-   "role": "goods",
-   "put": {
-    "on": "shelf-1"
-   },
-   "goods": "household",
-   "owner": "the quarrymen",
-   "amount": "full",
-   "why": "bottles and bowls",
-   "items": [
-    "Skyrim.esm:0F2012",
-    "Skyrim.esm:03199A",
-    "ArgonianLakeHouse.esl:00000B"
-   ]
-  },
-  {
    "id": "pegs-n",
    "piece": "flat basket",
    "role": "dressing",
@@ -631,25 +516,6 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:0157E5"
-  },
-  {
-   "id": "ropes-n",
-   "piece": "rope coils on a rail",
-   "role": "dressing",
-   "put": {
-    "hung": "n",
-    "in": "zone:A",
-    "along": 0.56,
-    "height": 1.75
-   },
-   "why": "line for the sledges",
-   "pose": [
-    6.086,
-    4.52,
-    1.549,
-    0.0
-   ],
-   "form": "ArgoniaOwn.esp:0F70DE"
   },
   {
    "id": "b-hang-1",
@@ -733,6 +599,104 @@
     3.1416
    ],
    "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "shelf-1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "bottles, pots and jugs, the tall ones at the back",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:0F7A99",
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:0F2013",
+    "King of the Murkmire.esp:1C6F52",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0B9BD2"
+   ]
+  },
+  {
+   "id": "shelf-1-low1-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low1"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "bowls and cups, one in another",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0319E3",
+    "Journey to Baan Malur.esp:0A91A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0319E5",
+    "Skyrim.esm:0B9BDC"
+   ]
+  },
+  {
+   "id": "shelf-1-low0-all",
+   "role": "goods",
+   "put": {
+    "on": "shelf-1-low0"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "bread, cheese, roots and onions",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:064B31",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:064B2E",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:065C97",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:064B3F",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:064B33",
+    "HearthFires.esm:00C1DE"
+   ]
+  },
+  {
+   "id": "table-all",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the quarrymen",
+   "amount": "full",
+   "why": "their supper: fish, flatbread, a pot of oil, three cups",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+    "Skyrim.esm:03199A",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:064B41",
+    "Skyrim.esm:034D22",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:098620",
+    "King of the Murkmire.esp:005C40"
+   ]
   }
  ],
  "left_free": [
@@ -750,6 +714,9 @@
   }
  ],
  "table": "7f5db1dcb1d9",
- "fixed": {},
+ "fixed": {
+  "ARGXanHungToolsDBCE": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards",
+  "ARGXanHungToolsD053": "the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards"
+ },
  "narrow": []
 }

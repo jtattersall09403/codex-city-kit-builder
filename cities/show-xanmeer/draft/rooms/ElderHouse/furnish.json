@@ -32,8 +32,8 @@
    "why": "for a traveller, or somebody who must not be seen",
    "must": true,
    "pose": [
-    8.812,
-    0.571,
+    8.102,
+    0.57,
     0.0,
     4.7124
    ],
@@ -107,7 +107,7 @@
    "pose": [
     5.6,
     2.081,
-    0.138,
+    0.046,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -119,12 +119,12 @@
    "put": {
     "hung": "n",
     "in": "zone:A",
-    "along": 0.52,
+    "along": 0.62,
     "height": 1.75
    },
    "why": "the sign of an elder",
    "pose": [
-    6.513,
+    6.891,
     4.536,
     1.316,
     0.0
@@ -319,34 +319,6 @@
    "form": "ware:SplitLogsShort"
   },
   {
-   "id": "offering-goods",
-   "role": "goods",
-   "put": {
-    "on": "offerings"
-   },
-   "goods": "for sale",
-   "owner": "the elder",
-   "amount": "full",
-   "why": "jade, bronze and one skull, the oldest on the highest step",
-   "items": [
-    "Skyrim.esm:05ADA1",
-    "ArgonianLakeHouse.esl:000009",
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:0319E4",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
-    "King of the Murkmire.esp:1AD5D1",
-    "Skyrim.esm:063B43",
-    "King of the Murkmire.esp:0B7A9B",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "Skyrim.esm:0B9BE0",
-    "HearthFires.esm:00C1DE",
-    "Skyrim.esm:0B9BD2",
-    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
-    "King of the Murkmire.esp:0B7A9B",
-    "_ResourcePack.esl:000118"
-   ]
-  },
-  {
    "id": "table-goods",
    "role": "goods",
    "put": {
@@ -359,50 +331,6 @@
    "items": [
     "ArgonianLakeHouse.esl:00000B",
     "King of the Murkmire.esp:9849C8"
-   ]
-  },
-  {
-   "id": "niche-1-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-1"
-   },
-   "goods": "offerings",
-   "owner": "the elder",
-   "amount": "some",
-   "why": "a turtle shell and two feathers",
-   "items": [
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
-    "Skyrim.esm:0B9BE0",
-    "King of the Murkmire.esp:19DFC9",
-    "King of the Murkmire.esp:0B7A9B",
-    "King of the Murkmire.esp:0F7AE8",
-    "King of the Murkmire.esp:0A3267",
-    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
-    "King of the Murkmire.esp:9849C7"
-   ]
-  },
-  {
-   "id": "niche-2-goods",
-   "role": "goods",
-   "put": {
-    "on": "niche-2"
-   },
-   "goods": "household",
-   "owner": "the elder",
-   "amount": "some",
-   "why": "bowls and herbs",
-   "items": [
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:034D2C",
-    "ArgonianLakeHouse.esl:000009",
-    "Skyrim.esm:0319E4",
-    "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:0B9BCC",
-    "King of the Murkmire.esp:0A3268",
-    "Journey to Baan Malur.esp:0A91A4"
    ]
   },
   {
@@ -464,22 +392,6 @@
     0.0
    ],
    "form": "ware:HungBasket"
-  },
-  {
-   "id": "mat",
-   "piece": "woven rug",
-   "role": "dressing",
-   "put": {
-    "middle": "kneel"
-   },
-   "why": "a reed mat, worn pale down the middle",
-   "pose": [
-    8.5,
-    2.6,
-    0.0,
-    0.0
-   ],
-   "form": "Journey to Baan Malur.esp:230F44"
   },
   {
    "id": "seat",
@@ -555,27 +467,6 @@
     0.0
    ],
    "form": "ware:HungBasket"
-  },
-  {
-   "id": "low-goods",
-   "role": "goods",
-   "put": {
-    "on": "low"
-   },
-   "goods": "kitchen",
-   "owner": "the elder",
-   "amount": "full",
-   "why": "herbs, a mortar and bowls: what she was preparing when somebody came",
-   "items": [
-    "Journey to Baan Malur.esp:0A91A4",
-    "Skyrim.esm:034D2C",
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:0318FA",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
-    "Skyrim.esm:034D2D",
-    "ArgonianLakeHouse.esl:00000B",
-    "King of the Murkmire.esp:080CB0"
-   ]
   },
   {
    "id": "pots",
@@ -680,6 +571,136 @@
     3.1416
    ],
    "form": "ware:DeepBasket"
+  },
+  {
+   "id": "niche-2-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-2"
+   },
+   "goods": "offerings",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "a candle, a shell and herbs before the old faces",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "ArgonianLakeHouse.esl:00000B"
+   ]
+  },
+  {
+   "id": "niche-1-all",
+   "role": "goods",
+   "put": {
+    "on": "niche-1"
+   },
+   "goods": "offerings",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "her book, a turtle shell, feathers and a light",
+   "items": [
+    "King of the Murkmire.esp:9849C7",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:19DFC9"
+   ]
+  },
+  {
+   "id": "offerings-all",
+   "role": "goods",
+   "put": {
+    "on": "offerings"
+   },
+   "goods": "for sale",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "the oldest things stand highest",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:05ADA1",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:063B43",
+    "King of the Murkmire.esp:1AD5D1",
+    "King of the Murkmire.esp:0F7AE8",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "offerings-low-all",
+   "role": "goods",
+   "put": {
+    "on": "offerings-low"
+   },
+   "goods": "for sale",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "shells, bronze and what people brought this year",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "ArgonianLakeHouse.esl:000009",
+    "_ResourcePack.esl:000118",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:03AD68",
+    "Skyrim.esm:098620"
+   ]
+  },
+  {
+   "id": "high-all",
+   "role": "goods",
+   "put": {
+    "on": "high"
+   },
+   "goods": "household",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "little jars of seed and dye, each with its stopper",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "Dwarfsphere.esp:501865",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2014",
+    "Dwarfsphere.esp:501866",
+    "King of the Murkmire.esp:0F7A99",
+    "Journey to Baan Malur.esp:0A91A4",
+    "Dwarfsphere.esp:50186A",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2012",
+    "Dwarfsphere.esp:50186B",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:0B9BD4"
+   ]
+  },
+  {
+   "id": "low-all",
+   "role": "goods",
+   "put": {
+    "on": "low"
+   },
+   "goods": "kitchen",
+   "owner": "the elder",
+   "amount": "full",
+   "why": "herbs, a mortar and bowls: what she was preparing when somebody came",
+   "items": [
+    "Journey to Baan Malur.esp:0A91A4",
+    "Skyrim.esm:034D2C",
+    "Skyrim.esm:03199A",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:0A3261",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:077E1D",
+    "Skyrim.esm:077E1E",
+    "Skyrim.esm:023D77",
+    "Skyrim.esm:02F44C",
+    "Skyrim.esm:0319E5"
+   ]
   }
  ],
  "left_free": [

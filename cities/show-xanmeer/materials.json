@@ -70,5 +70,14 @@
   "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
   "since": "2026-12-30",
   "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanSmall": {
+  "new": "the masks of green stone pieces and the carver's small figures, baked with their own shape by lite/carving.py",
+  "tried": "stone.slab and metal.pair laid over the same shapes: a mask had no joints between its pieces and no eyes",
+  "since": "2027-01-01",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanDry": {
+  "by": "stone.slab"
  }
 }

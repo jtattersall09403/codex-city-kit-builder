@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import multiprocessing as mp
-import shutil
 import sys
 
 import numpy as np
@@ -46,7 +45,7 @@ def record(P, name, o=None):
     if P.water is not None and o is None: r.update(water=P.water, water_says='one level water, the game\'s own')
     if o is not None: r['world'] = [round(v*G, 2) for v in (*o, 0.)]
     if o is None:
-        r['refs'] = [dict(id=rid(name, i, k), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{P.name}/{tag[5:]}' if tag.startswith('door:') else None, position=[round(float(v), 4) for v in at], yaw=round(a, 5), scale=1.0, section=f'show-xanmeer/{name}') for i, (k, at, a, _, tag) in enumerate(P.refs)]
+        r['refs'] = [dict(id=rid(name, i, k), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{P.name}/{tag[5:]}' if tag.startswith('door:') else None, position=[round(float(v), 4) for v in at], yaw=round(a, 5), scale=1.0, section=f'show-xanmeer/{name}', **(dict(item=tag[5:]) if tag.startswith('item:') else {})) for i, (k, at, a, _, tag) in enumerate(P.refs)]
         r['refs_say'] = 'metres from the room\'s own zero, turned counter-clockwise'; c = [MADE[k].count for k, *_ in P.refs]; r['cost'] = dict(triangles=sum(c), draws=sum(len(MADE[k].parts) for k, *_ in P.refs), placed=len(c), models=len(P.pieces), lights=len(P.lights)+len(P.fires))
     return r
 
@@ -55,8 +54,21 @@ def lay(P, name, folder, o=None):
     """Writes the record, the solids and the furnishing, and checks them. Returns the faults."""
     folder.mkdir(parents=True, exist_ok=True); r = record(P, name, o); F = furnish.ROOMS.get(name); C.write_solids(folder/'solids.json', P.solids()); np.save(folder/'shell.npy', P.triangles(('XanLeaf',)).astype('f4')); bad = []
     if F:
-        f = dict(room=name, **json.loads(json.dumps(F))); f['table'] = C.table()['digest']; f['fixed'] = {PRE+k: 'it stands wedged in its cut in the stone, two men long' for k, *_ in P.refs if k.startswith('Saw')}; got, room = C.check(r, f, C.read_solids(folder/'solids.json'), drawn=np.load(folder/'shell.npy')); bad = [f'{i}: {w}' for i, w in got]; (folder/'furnish.json').write_text(json.dumps(f, indent=1)+'\n'); r['faults'] = bad; P.furnished = room
+        f = dict(room=name, **json.loads(json.dumps(F))); f['table'] = C.table()['digest']; f['fixed'] = {PRE+k: 'it stands wedged in its cut in the stone, two men long' for k, *_ in P.refs if k.startswith('Saw')}; f['fixed'].update({PRE+k: 'the tools of the room hang in order, each tied to its own peg; what is for sale lies on the boards' for k, *_ in P.refs if k.startswith('HungTools')}); got, room = C.check(r, f, C.read_solids(folder/'solids.json'), drawn=np.load(folder/'shell.npy')); bad = [f'{i}: {w}' for i, w in got]; (folder/'furnish.json').write_text(json.dumps(f, indent=1)+'\n'); r['faults'] = bad; P.furnished = room
     (folder/'room.json').write_text(json.dumps(r, separators=(',', ':')).replace('},{', '},\n{')+'\n'); return bad
+
+
+def written(rows, kind):
+    """nif.write for the models that have changed since the last build; the files of the others stand, and what no scene uses any more goes. Returns the counts of all."""
+    f = ROOT/f'work/xanmeer/written-{kind}.json'; old = json.loads(f.read_text()) if f.exists() else {}; base = hashlib.sha1((ROOT/'kits/core/lite/nif.py').read_bytes()+(ROOT/'kits/core/lite/nif.cpp').read_bytes()+(ROOT/'kits/core/lite/shelved.py').read_bytes()+repr(look.LOOKS).encode()).hexdigest()
+    def print_(q):
+        h = hashlib.sha1((base+repr([(k, np.asarray(v).tolist()) for k in ('boxes', 'hulls') for v in (q.get(k) or ())])).encode())
+        for m, a in sorted(q['parts'].items()): h.update(m.encode()); [h.update(np.ascontiguousarray(v, 'f4').tobytes()) for v in a]
+        return h.hexdigest()
+    cost = D/'cost.json'; C = json.loads(cost.read_text()) if cost.exists() else {}; want = {q['path'].stem: (q, print_(q)) for q in rows}; todo = [q for k, (q, h) in want.items() if not q['path'].exists() or old.get(k, {}).get('print') != h or kind == 'near' and k not in C]; N = nif.write(todo, look.FOLDER, look.LOOKS) if todo else {}
+    for p in rows[0]['path'].parent.glob('*.nif'): p.stem in want or p.unlink()
+    if kind == 'near' and cost.exists(): C = json.loads(cost.read_text()); cost.write_text(json.dumps({k: v for k, v in C.items() if k in want}, indent=0)+'\n')
+    new = {k: dict(print=h, counts=N.get(k) or old[k]['counts']) for k, (_, h) in want.items()}; f.write_text(json.dumps(new)); print(f'{kind}: {len(todo)} of {len(rows)} models written'); return {k: v['counts'] for k, v in new.items()}
 
 
 def _one(name):
@@ -71,10 +83,10 @@ def main(argv):
         for name, bad in q.imap(_one, want, 1): n += len(bad); print(f'{name}: {len(bad)} faults', flush=True); [print('  ', b[:230]) for b in bad]
     if 'records' in argv or only: return n
     from see import shaded
-    P = {s: scenes.get(s)[0] for s in [*scenes.OUT, *scenes.ROOM]}; [shaded(q) for q in P.values()]; used = {k for q in P.values() for k in q.pieces}; mesh = D/'Data/meshes/Argonia/Xanmeer'; shutil.rmtree(D/'Data/meshes', ignore_errors=True); shutil.rmtree(D/'Data/LOD', ignore_errors=True); (D/'cost.json').unlink(missing_ok=True)
-    big = lambda k: MADE[k].said.startswith(('house', 'head', 'vault', 'idol', 'flight', 'crane', 'loggia', 'breach', 'serpent')); rows = [dict(path=mesh/f'{PRE}{k}.nif', parts=MADE[k].merged(), boxes=MADE[k].boxes, hulls=MADE[k].hulls, **(dict(big=True) if big(k) else {})) for k in sorted(used)]; N = nif.write(rows, look.FOLDER, look.LOOKS); B, L = {}, []
+    P = {s: scenes.get(s)[0] for s in [*scenes.OUT, *scenes.ROOM]}; [shaded(q) for q in P.values()]; used = {k for q in P.values() for k in q.pieces}; mesh = D/'Data/meshes/Argonia/Xanmeer'
+    big = lambda k: MADE[k].said.startswith(('house', 'head', 'vault', 'idol', 'flight', 'crane', 'loggia', 'breach', 'serpent')); rows = [dict(path=mesh/f'{PRE}{k}.nif', parts=MADE[k].merged(), boxes=MADE[k].boxes, hulls=MADE[k].hulls, **(dict(big=True) if big(k) else {})) for k in sorted(used)]; N = written(rows, 'near'); B, L = {}, []
     for k in sorted(used): lo, hi = MADE[k].bounds(); B[PRE+k] = dict(model=f'{look.FOLDER}\\{PRE}{k}.nif', sig='DOOR' if MADE[k].said.startswith(('leaf', 'slab_door')) else 'STAT', obnd=[*(math.floor(v*G) for v in lo), *(math.ceil(v*G) for v in hi)], piece=MADE[k].said.split('[')[0])
-    out = {k for s in scenes.OUT for k in P[s].pieces if np.ptp(MADE[k].bounds(), 0).max() > 7.31}; F = {k: far(MADE[k]) for k in out}; nif.write([dict(path=D/'Data/LOD/meshes/Argonia/Xanmeer'/f'{PRE}{k}_lod_0.nif', name=f'{PRE}{k}_lod_0', far=True, parts=m.merged()) for k, m in F.items()], look.FOLDER, look.LOOKS)
+    out = {k for s in scenes.OUT for k in P[s].pieces if np.ptp(MADE[k].bounds(), 0).max() > 7.31}; F = {k: far(MADE[k]) for k in out}; written([dict(path=D/'Data/LOD/meshes/Argonia/Xanmeer'/f'{PRE}{k}_lod_0.nif', name=f'{PRE}{k}_lod_0', far=True, parts=m.merged()) for k, m in F.items()], 'far')
     (D/'lod').mkdir(exist_ok=True); (D/'lod/lod.json').write_text(json.dumps([dict(model=B[PRE+k]['model'], lod=f'{look.FOLDER}\\{PRE}{k}_lod_0.nif', triangles=m.count) for k, m in F.items()], indent=1)+'\n'); (D/'bases.json').write_text(json.dumps(B, indent=1)+'\n')
     refs, doors, fires, lights, plants, spaces = [], [], [], [], [], []
     for s in scenes.OUT:

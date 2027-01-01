@@ -17,7 +17,7 @@ from lite.mesh import Mesh
 from stones import SLAB, block, hull, noise, rot, weather
 
 MADE = Path(__file__).resolve().parent/'made'
-SHEET = dict(god_bowl='gods', god_knees='gods', head='beasts', cobra='beasts', half='beasts', sun='beasts', torn='earth', grip='earth', hanging='earth')
+SHEET = dict(god_bowl='gods', god_knees='gods', head='beasts', cobra='beasts', half='beasts', sun='beasts', torn='earth', grip='earth', hanging='earth', **dict.fromkeys(('figure', 'turtle', 'lizard', 'headlet', 'mask_scale', 'mask_snake', 'mask_old'), 'small'))
 
 
 def box(P, c, s, r=.05, A=None):
@@ -74,6 +74,24 @@ def sculpt(f, lo, hi, cell, tris, mat=SLAB, rough=.004, open_=None, seed=1, crea
 def laid(m, name, k=1., at=(0, 0, 0), yaw=0., **kw):
     """A sculpt of sculpts.py, k times the size it was carved at."""
     sheet = SHEET[name]; sculpt_.place(m, MADE, sheet, name, 'Xan'+sheet.capitalize(), at, yaw, tall=k*sculpt_._figure(MADE, sheet, name)[0][..., 2].max(), solid=False, **kw); return m
+
+
+LITTLE = dict(figure=.30/4.02, turtle=1., lizard=1., headlet=.24)
+
+
+def little(kind='figure', k=1.):
+    """A carver's small work: a seated god a hand and a half high, a turtle, a lizard at rest, a snake's head. Each is an item a player takes (kits/xanmeer-ruin/items.json): it stands by itself, with `item` in its row."""
+    m = Mesh(); laid(m, kind, LITTLE[kind]*k); lo, hi = m.bounds(); m.solid(tuple((lo+hi)/2), tuple(hi-lo)); return m
+
+
+def faces(w=1.24, h=1.0, n=5, seed=1):
+    """The faces of the old ones, green stone bedded in the back of a niche or in a wall, each on its own dark plate of slab with four bronze pins. Its foot is z 0, its back y 0. They are set in mortar: nobody takes one."""
+    m = Mesh(); R = random.Random(f'faces{w}{n}{seed}'); K = ('old', 'scale', 'snake'); at = {1: [(0, .52, 1.25)], 3: [(-.33, .50, .95), (0, .58, 1.2), (.33, .50, .95)], 5: [(-.40, .28, .78), (-.40, .74, .84), (0, .54, 1.25), (.40, .28, .80), (.40, .74, .84)]}[n]
+    for i, (x, z, k) in enumerate(at):
+        x, z = x*w, z*h; k *= min(w/1.24, h)*.98; e = .24*k; block(m, (x, -.012, z-e), (1.84*e if K[(i+seed) % 3 if n > 1 else 0] == 'old' else 1.5*e, .05, 2*e), None, .012, 'k', 'XanRock', .50, R, .03); laid(m, 'mask_'+K[(i+seed) % 3 if n > 1 else 0], k, (x, -.034, z-.015*k))
+        for a in (-1, 1):
+            for b in (-1, 1): block(m, (x+a*.64*e, -.045, z+b*.86*e-.012), (.024, .03, .024), None, .006, '', 'XanMetal', .7, R)
+    return m
 
 
 def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
@@ -164,4 +182,4 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
     return weather(m, foot=min(0., (m.bounds()[0][2])), damp=1.2, green=.42)
 
 
-PIECES = {f.__name__: f for f in (head, serpent, idol, rearing)}
+PIECES = {f.__name__: f for f in (head, serpent, idol, rearing, little, faces)}

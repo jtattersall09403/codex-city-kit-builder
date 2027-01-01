@@ -38,15 +38,17 @@ def stamp(src):
     return hashlib.sha1(b''.join(q.read_bytes() for q in dict.fromkeys((src, *more)))).hexdigest()[:10]
 
 
-def piece(f, kw, wet=None, tide=.35):
+def piece(f, kw, wet=None, tide=.35, dry=False):
     """The piece and its key: one for each set of arguments, and one for each height the water stands at on it."""
-    s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
+    s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}{"dry" if dry else ""}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
     if k not in MADE:
         src = inspect.getsourcefile(f); src not in STAMP and STAMP.update({src: stamp(src)}); box = STORE/f'{k}-{STAMP[src]}.pkl'
         if box.exists(): m = pickle.loads(box.read_bytes())
         else:
             m = f(**kw)
             if wet is not None: drown(m, wet, tide)
+            if dry and 'XanSlab' in m.parts: m.parts['XanDry'] = m.parts.pop('XanSlab')
+            if dry: m.parts.pop('XanMoss', None)
             STORE.mkdir(parents=True, exist_ok=True); box.with_suffix(f'.{os.getpid()}').write_bytes(pickle.dumps(m)); box.with_suffix(f'.{os.getpid()}').replace(box)
         m.said = s; MADE[k] = m
     assert MADE[k].said == s, k
@@ -55,15 +57,24 @@ def piece(f, kw, wet=None, tide=.35):
 
 class Place:
     def __init__(self, name, water=None, sky=False):
-        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.moving, self.falling = [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.moving, self.falling = [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []; self.lived = False      # lived: a room with a fire kept in it, whose stone is dry
 
     def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
-        at = np.asarray(at, float); wet = None if self.water is None or dry or at[2] > self.water+.6 else self.water-at[2]; k, m = piece(f, kw, wet); self.refs.append((k, tuple(np.round(at, 4)), float(yaw), 1., tag or self.name))
+        at = np.asarray(at, float); wet = None if self.water is None or dry or at[2] > self.water+.6 else self.water-at[2]; k, m = piece(f, kw, wet, dry=getattr(self, 'lived', False)); self.refs.append((k, tuple(np.round(at, 4)), float(yaw), 1., tag or self.name))
         if getattr(m, 'fire', None) and fire:
             kind, p, w = m.fire; c, s = math.cos(yaw), math.sin(yaw); self.fires.append(dict(id=f'{self.name}-fire-{len(self.fires)+1}', kind=kind, at=[round(float(v), 3) for v in (at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1], at[2]+p[2])], width=round(w, 2), light=True, fixture=k)); self.reserves.append(dict(id=f'light-{len(self.fires)}', role='light', position=[*self.fires[-1]['at'], round((yaw+math.pi) % math.tau, 4)], extent=[round(w, 2), round(w, 2), .4], built=True))
         if as_: self.reserve(as_, at, yaw, m, role)
         return m
+
+    def item(self, kind, at, yaw=0., k=1.):
+        """One of the kit's own small things, standing where it is put: a player takes it (kits/xanmeer-ruin/items.json)."""
+        self.put(carved.little, at, yaw, kind=kind, k=k, tag=f'item:xanmeer-ruin:{kind}')
+
+    def stepped(self, id, at, yaw, w):
+        """An offering shelf of two steps, with a place for goods on each: the upper `id`, the lower `id`-low."""
+        self.put(relics.offering_shelf, at, yaw, w=w); c, s = math.cos(yaw), math.sin(yaw)
+        for n, y, z in ((id, -.18, .84), (id+'-low', -.54, .42)): self.reserve(n, (at[0]-s*y, at[1]+c*y, at[2]), yaw, extent=[w-.08, .33, z])
 
     def reserve(self, id, at, yaw, m=None, role='top', extent=None):
         """Something built that goods lie on, or a spot kept for one thing. Its front is its own -y."""
