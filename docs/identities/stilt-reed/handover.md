@@ -2,7 +2,7 @@
 
 All 25 study comparisons passed. Follow-up review gave the guard bedding 93 after changes. The cloth needs another draw. The 55 handover views are in review.
 
-In hand, Seven updated views cover the fine thatch, roof verge, log ends and patched stall. The new HutHigh plan has no faults. Its bedding still needs a fresh model build. Next review the changed squares and retry the guarded beds.
+In hand, The new vault picture shows continuous brick across the previous black gap. The harbour and ship views are in progress/views with cold findings retained. Next rebuild the complete show with adjusted bedding, then check the edited harbour views.
 
 ## For the lead
 
