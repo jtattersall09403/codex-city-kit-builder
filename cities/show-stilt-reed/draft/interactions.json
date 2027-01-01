@@ -1,5 +1,383 @@
 [
  {
+  "id": "lake/SaltHouse",
+  "slot": "lake/SaltHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/SaltHouse",
+  "pos": [
+   167272.0,
+   154525.0,
+   420.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   167272.0,
+   154525.0,
+   490.7
+  ],
+  "arrival": [
+   167272.0,
+   154445.2,
+   420.7
+  ],
+  "facing": -3.141593,
+  "what": "SaltHouse door",
+  "partner": "SaltHouse/1"
+ },
+ {
+  "id": "SaltHouse/1",
+  "slot": "SaltHouse/1",
+  "building": "SaltHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/SaltHouse",
+  "pos": [
+   -56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   -56.0,
+   -106.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/SaltHouse"
+ },
+ {
+  "id": "lake/InkHouse",
+  "slot": "lake/InkHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/InkHouse",
+  "pos": [
+   167720.0,
+   154525.0,
+   420.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   167720.0,
+   154525.0,
+   490.7
+  ],
+  "arrival": [
+   167720.0,
+   154445.2,
+   420.7
+  ],
+  "facing": -3.141593,
+  "what": "InkHouse door",
+  "partner": "InkHouse/1"
+ },
+ {
+  "id": "InkHouse/1",
+  "slot": "InkHouse/1",
+  "building": "InkHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/InkHouse",
+  "pos": [
+   56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   56.0,
+   -106.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/InkHouse"
+ },
+ {
+  "id": "lake/SailHouse",
+  "slot": "lake/SailHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/SailHouse",
+  "pos": [
+   167944.0,
+   154525.0,
+   420.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   167944.0,
+   154525.0,
+   490.7
+  ],
+  "arrival": [
+   167944.0,
+   154445.2,
+   420.7
+  ],
+  "facing": -3.141593,
+  "what": "SailHouse door",
+  "partner": "SailHouse/1"
+ },
+ {
+  "id": "SailHouse/1",
+  "slot": "SailHouse/1",
+  "building": "SailHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/SailHouse",
+  "pos": [
+   -56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   -56.0,
+   -106.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/SailHouse"
+ },
+ {
+  "id": "lake/ReedHouse",
+  "slot": "lake/ReedHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/ReedHouse",
+  "pos": [
+   168392.0,
+   154525.0,
+   420.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   168392.0,
+   154525.0,
+   490.7
+  ],
+  "arrival": [
+   168392.0,
+   154445.2,
+   420.7
+  ],
+  "facing": -3.141593,
+  "what": "ReedHouse door",
+  "partner": "ReedHouse/1"
+ },
+ {
+  "id": "ReedHouse/1",
+  "slot": "ReedHouse/1",
+  "building": "ReedHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/ReedHouse",
+  "pos": [
+   56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   56.0,
+   -106.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/ReedHouse"
+ },
+ {
+  "id": "lake/PearlHouse",
+  "slot": "lake/PearlHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/PearlHouse",
+  "pos": [
+   168616.0,
+   154525.0,
+   420.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   168616.0,
+   154525.0,
+   490.7
+  ],
+  "arrival": [
+   168616.0,
+   154445.2,
+   420.7
+  ],
+  "facing": -3.141593,
+  "what": "PearlHouse door",
+  "partner": "PearlHouse/1"
+ },
+ {
+  "id": "PearlHouse/1",
+  "slot": "PearlHouse/1",
+  "building": "PearlHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/PearlHouse",
+  "pos": [
+   -56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   -56.0,
+   -106.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/PearlHouse"
+ },
+ {
+  "id": "lake/CraneHouse",
+  "slot": "lake/CraneHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/CraneHouse",
+  "pos": [
+   168840.0,
+   153979.0,
+   420.7
+  ],
+  "turn": -3.141593,
+  "middle": [
+   168840.0,
+   153979.0,
+   490.7
+  ],
+  "arrival": [
+   168840.0,
+   154058.8,
+   420.7
+  ],
+  "facing": -6.283185,
+  "what": "CraneHouse door",
+  "partner": "CraneHouse/1"
+ },
+ {
+  "id": "CraneHouse/1",
+  "slot": "CraneHouse/1",
+  "building": "CraneHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/CraneHouse",
+  "pos": [
+   -0.0,
+   -147.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -0.0,
+   -147.0,
+   70.0
+  ],
+  "arrival": [
+   -0.0,
+   -84.0,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "lake/CraneHouse"
+ },
+ {
+  "id": "lake/AleHouse",
+  "slot": "lake/AleHouse",
+  "building": "lake",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "leads_to": "rooms/AleHouse",
+  "pos": [
+   167580.0,
+   153748.0,
+   231.7
+  ],
+  "turn": -1.570796,
+  "middle": [
+   167580.0,
+   153748.0,
+   301.7
+  ],
+  "arrival": [
+   167659.8,
+   153748.0,
+   231.7
+  ],
+  "facing": -4.712389,
+  "what": "AleHouse door",
+  "partner": "AleHouse/1"
+ },
+ {
+  "id": "AleHouse/1",
+  "slot": "AleHouse/1",
+  "building": "AleHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafLake",
+  "room": "rooms/AleHouse",
+  "pos": [
+   252.0,
+   -0.0,
+   0.0
+  ],
+  "turn": -1.570796,
+  "middle": [
+   252.0,
+   -0.0,
+   70.0
+  ],
+  "arrival": [
+   169.4,
+   -0.0,
+   0.0
+  ],
+  "facing": -1.570796,
+  "what": "out",
+  "partner": "lake/AleHouse"
+ },
+ {
   "id": "weir/house",
   "slot": "weir/house",
   "building": "weir",

@@ -5,7 +5,7 @@ import numpy as np
 import frame
 import weave
 from stock import COAST, DARK, WOOD, Mesh, V, Z, craft, works
-from lite import grown
+from lite import cover, grown
 
 
 def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
@@ -33,7 +33,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
         z += (t**14-(1-t)**14)*(.28*np.sin(11*a)+.13*np.cos(19*a))
     x,y = radius*np.cos(a),radius*np.sin(a)
     P = np.stack((z-foot,y,-x) if down else (x,y,z),-1)
-    row = DARK.v("board2",.5-.46*np.cos(4*a))
+    row = DARK.v("beam0",.5-.46*np.cos(4*a))
     uv = np.stack((z/DARK.metres,row),-1)
     col = (1+ridge*2)*(.95-.77*bore)*np.clip(.86+.22*z,.5,1.)
     m.grid(DARK.mat,P,uv,col[...,None]*(1-root[...,None]*np.array([.31,.04,.37])))
@@ -48,7 +48,7 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             theta = (i*math.tau-seed)/7
             u = V(math.cos(theta),math.sin(theta),0)
             path = [u*r*d+Z*h for d,h in ((.63,min(1.9,top*.9)),(1.12,1.05),(1.37,.62),(1.97,.13),(2.24,-.37),(2.6,foot))]
-            grown.root(m,path,r*.39,.055,DARK,row="board1",moss=.67,seed=seed+i)
+            grown.root(m,path,r*.39,.055,DARK,row="beam0",moss=.67,seed=seed+i)
         weave.lash(m,(0,0,top-.39),Z,r*.93,n=5,rope=.025,per=20)
     return m
 
@@ -109,6 +109,16 @@ def tiles(m,h,z,inside=False):
     def corners(t):
         return [V(a*(w-t),b*(d-t),tile_height(h,w-t,d-t)) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
     for k in range(4):
+        def surface(u,t):
+            points = corners(t)
+            return (1-u)*points[k]+u*points[(k+1)%4]-Z*.08
+
+        def normal(u,t):
+            along = surface(1,t)-surface(0,t)
+            n = np.cross(along,surface(u,t+.001)-surface(u,t))
+            return n/np.linalg.norm(n)
+
+        cover.sarking(m,surface,normal,WOOD,loops,seed=h.seed+k,col=.83)
         n = round((w if k%2==0 else d)*3)
         for i,(t,T) in enumerate(zip(loops,loops[1:])):
             a,b = corners(t)[k],corners(t)[(k+1)%4]
@@ -123,8 +133,6 @@ def tiles(m,h,z,inside=False):
                     uv = [(v[k%2]*(-1 if k>1 else 1)/3,u/3) for v,u in ((A,t),(B,t),(C,T),(D,T))]
                     m.quad(mat,A,B,C-Z*.026,D-Z*.026,uv,.87+.04*((j+i)%4))
                     m.quad(mat,A-low,B-low,B,A,col=.68)
-                m.quad(WOOD.mat,D-Z*.09,C-Z*.09,B-Z*.09,A-Z*.09,
-                       [(T/2,WOOD.v("board1",.05)),(T/2,WOOD.v("board1",.95)),(t/2,WOOD.v("board1",.95)),(t/2,WOOD.v("board1",.05))],.8)
             for f in (0,.25,.5,.75):
                 x,y = a+(b-a)*f,c+(e-c)*f
                 if not f and not inside:

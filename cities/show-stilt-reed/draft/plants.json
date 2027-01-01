@@ -1,5 +1,5405 @@
 [
  {
+  "kind": "tree",
+  "at": [
+   165789.0,
+   153834.1,
+   56.0
+  ],
+  "tall": 13.0,
+  "turn": 3.398726164483386,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8cce9355d8673d33"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168505.0,
+   155898.6,
+   47.2
+  ],
+  "tall": 13.0,
+  "turn": 2.897296759190989,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7e4a4b9c507f8acd"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165341.4,
+   153430.7,
+   125.9
+  ],
+  "tall": 10.09,
+  "turn": 5.242288018886256,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b1bdb94dd9b72be9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167208.6,
+   156723.3,
+   192.1
+  ],
+  "tall": 13.0,
+  "turn": 0.353616328914565,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2c4117f18fb07ca4"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165729.5,
+   154767.7,
+   83.3
+  ],
+  "tall": 0.8,
+  "turn": 4.058612794394745,
+  "why": "where nobody treads",
+  "id": "stilt-reed/98d050c3550a9c9a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168868.7,
+   155973.9,
+   51.2
+  ],
+  "tall": 13.0,
+  "turn": 5.3684986958371015,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/105e9d8c33d2654f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165745.5,
+   154576.9,
+   67.8
+  ],
+  "tall": 11.4,
+  "turn": 4.415450498502894,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2556b61e851690d8"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166074.2,
+   156149.5,
+   107.0
+  ],
+  "tall": 1.62,
+  "turn": 1.8724627107836593,
+  "why": "where nobody treads",
+  "id": "stilt-reed/98f568934becfd09"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169941.9,
+   154190.5,
+   -26.0
+  ],
+  "tall": 1.68,
+  "turn": 3.019805321290645,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f01458b864951942"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170382.7,
+   154148.7,
+   107.3
+  ],
+  "tall": 13.0,
+  "turn": 4.6287197108820965,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/95a54049723fec9f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170078.2,
+   156205.8,
+   120.4
+  ],
+  "tall": 0.71,
+  "turn": 3.4645894639609316,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8d9b379dd2a9ea7e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170421.2,
+   155417.1,
+   117.7
+  ],
+  "tall": 1.24,
+  "turn": 1.53951699639322,
+  "why": "where nobody treads",
+  "id": "stilt-reed/dda5f16f5084cbca"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165779.6,
+   153234.7,
+   75.3
+  ],
+  "tall": 13.0,
+  "turn": 4.726158172088961,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/61f406ce98406a13"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167575.5,
+   156557.2,
+   169.9
+  ],
+  "tall": 12.3,
+  "turn": 1.5756559336500404,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b03e018c9a97a270"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170205.5,
+   155498.5,
+   60.3
+  ],
+  "tall": 1.28,
+  "turn": 0.4795000006582446,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d1601ab4b33a04fa"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169890.3,
+   156227.4,
+   120.9
+  ],
+  "tall": 12.69,
+  "turn": 4.623500460479886,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8935de4f45021970"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166049.4,
+   154913.1,
+   -7.7
+  ],
+  "tall": 1.58,
+  "turn": 0.6734513942769798,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8bec99976e76803d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169898.5,
+   153203.1,
+   -13.8
+  ],
+  "tall": 1.58,
+  "turn": 5.027879866591919,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f7c1ffeffbbf8284"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170423.1,
+   156526.3,
+   148.8
+  ],
+  "tall": 0.7,
+  "turn": 2.248581834460445,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9ff5199ea18a5e3c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170506.1,
+   154510.9,
+   97.3
+  ],
+  "tall": 13.0,
+  "turn": 0.28500340600773016,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/56e9e1aff4cab6d0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167899.9,
+   156394.1,
+   130.9
+  ],
+  "tall": 1.3,
+  "turn": 1.885706551175038,
+  "why": "where nobody treads",
+  "id": "stilt-reed/03e45af22814ef29"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170715.9,
+   153815.1,
+   145.7
+  ],
+  "tall": 13.0,
+  "turn": 5.788415379847764,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/82f688c07f26e3b7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170404.9,
+   154606.6,
+   82.6
+  ],
+  "tall": 0.76,
+  "turn": 1.652374806989395,
+  "why": "where nobody treads",
+  "id": "stilt-reed/85c01cc14ef7bd9d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166108.5,
+   153999.9,
+   -19.6
+  ],
+  "tall": 1.62,
+  "turn": 0.3095214862152945,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1d315d1d549258f3"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170500.6,
+   155388.5,
+   130.5
+  ],
+  "tall": 11.34,
+  "turn": 4.354753941508051,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1cfcf1fb37342e75"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168660.0,
+   156267.3,
+   111.8
+  ],
+  "tall": 0.94,
+  "turn": 2.419137022429695,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b8154526c58c8ccc"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166004.6,
+   153814.7,
+   -15.2
+  ],
+  "tall": 2.18,
+  "turn": 4.601002339918035,
+  "why": "where nobody treads",
+  "id": "stilt-reed/90261820475b1eab"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170663.5,
+   156723.4,
+   206.1
+  ],
+  "tall": 0.85,
+  "turn": 3.6328241796872836,
+  "why": "where nobody treads",
+  "id": "stilt-reed/291a1cf3d0142838"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165619.4,
+   155072.2,
+   109.2
+  ],
+  "tall": 13.0,
+  "turn": 1.0160277515246,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b1a8271854908475"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170345.6,
+   153737.6,
+   84.8
+  ],
+  "tall": 1.21,
+  "turn": 0.6795161841982863,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ed5437391020350d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168360.9,
+   156546.1,
+   161.7
+  ],
+  "tall": 1.15,
+  "turn": 1.0411108438109942,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ffebb8b1f99da061"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170116.8,
+   153855.3,
+   32.5
+  ],
+  "tall": 13.0,
+  "turn": 6.244638056957136,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/da29122b129c1273"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170399.3,
+   153803.1,
+   104.0
+  ],
+  "tall": 0.79,
+  "turn": 5.047574179028416,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9f6cd9133f2c606a"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165392.6,
+   156728.5,
+   190.7
+  ],
+  "tall": 1.15,
+  "turn": 5.576261448660053,
+  "why": "where nobody treads",
+  "id": "stilt-reed/13659f793e8fc9e5"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165985.1,
+   156695.2,
+   168.2
+  ],
+  "tall": 1.51,
+  "turn": 0.42607391519013715,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ec2cf9fe675d1685"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165343.0,
+   155801.6,
+   149.2
+  ],
+  "tall": 13.0,
+  "turn": 0.2805603509951122,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1b67d16ec8bd8ac7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167211.0,
+   156019.0,
+   57.2
+  ],
+  "tall": 0.7,
+  "turn": 5.5458522113591115,
+  "why": "where nobody treads",
+  "id": "stilt-reed/974865ce47a2b3df"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170345.3,
+   155098.1,
+   74.1
+  ],
+  "tall": 13.0,
+  "turn": 1.0413126672417956,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/92f5ef0a8bd1c11d"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168600.3,
+   156442.5,
+   140.0
+  ],
+  "tall": 0.77,
+  "turn": 5.036433075770165,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1b5859210326ea5e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168556.4,
+   156612.5,
+   167.3
+  ],
+  "tall": 13.0,
+  "turn": 0.8856194078475257,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d30527dc3f14ace1"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166944.2,
+   156442.5,
+   137.8
+  ],
+  "tall": 13.0,
+  "turn": 5.444446089974495,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/57e7b6ec3cded7a1"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165920.5,
+   153746.6,
+   23.2
+  ],
+  "tall": 1.11,
+  "turn": 2.9924915780992736,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3f1cfb1a06512a18"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170259.1,
+   155209.9,
+   56.7
+  ],
+  "tall": 0.91,
+  "turn": 4.128970416628034,
+  "why": "where nobody treads",
+  "id": "stilt-reed/36bac747d7c2a52f"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168856.1,
+   155914.6,
+   40.6
+  ],
+  "tall": 0.68,
+  "turn": 3.963857067243383,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1d41e90a247a61cb"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166912.8,
+   156120.3,
+   104.7
+  ],
+  "tall": 1.2,
+  "turn": 3.85471305447948,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a9f165b10573ecee"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167801.6,
+   156282.6,
+   121.5
+  ],
+  "tall": 1.12,
+  "turn": 2.359064836711891,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9b9385ad0ed44392"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169965.2,
+   153499.3,
+   23.8
+  ],
+  "tall": 1.3,
+  "turn": 3.467182124811276,
+  "why": "where nobody treads",
+  "id": "stilt-reed/cf1b4b45749c7190"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167482.7,
+   156421.4,
+   149.7
+  ],
+  "tall": 1.3,
+  "turn": 0.220564337036305,
+  "why": "where nobody treads",
+  "id": "stilt-reed/76c1f74db1af9f15"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170592.2,
+   153570.2,
+   139.0
+  ],
+  "tall": 13.0,
+  "turn": 4.649955789225593,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/549d4ea20e663cbd"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166953.1,
+   156234.6,
+   116.6
+  ],
+  "tall": 12.44,
+  "turn": 5.401860832591728,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/696c480c5dce68a8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165989.1,
+   154761.6,
+   39.1
+  ],
+  "tall": 11.8,
+  "turn": 4.290360621727547,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/288220ab507826e2"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165272.6,
+   156561.1,
+   144.8
+  ],
+  "tall": 13.0,
+  "turn": 0.1892080848664636,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/9c019ee9d4b7aac4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165308.4,
+   155511.4,
+   151.5
+  ],
+  "tall": 13.0,
+  "turn": 2.181104786234195,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0e0fd846a7903f58"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165563.1,
+   154140.1,
+   102.8
+  ],
+  "tall": 12.76,
+  "turn": 1.8323472764132651,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0efb7ef6c8e63e37"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170713.4,
+   156551.8,
+   180.6
+  ],
+  "tall": 13.0,
+  "turn": 3.466933657622954,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2edef8eac5ecabc4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170638.9,
+   154691.5,
+   129.7
+  ],
+  "tall": 13.0,
+  "turn": 5.73096011298225,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ddd1c8e7b4033e6e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168203.1,
+   156314.3,
+   122.3
+  ],
+  "tall": 13.0,
+  "turn": 0.08420683262990807,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e9ff3cba8b2cf93f"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170273.7,
+   153989.4,
+   79.4
+  ],
+  "tall": 1.3,
+  "turn": 5.612425933759174,
+  "why": "where nobody treads",
+  "id": "stilt-reed/89ac761f337bb03d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165810.5,
+   154587.0,
+   65.8
+  ],
+  "tall": 13.0,
+  "turn": 1.224400015217323,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/97dbee68a2366496"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167753.9,
+   155716.1,
+   -2.4
+  ],
+  "tall": 1.44,
+  "turn": 2.381042730663258,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c5a8e3ad2a998e48"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170537.6,
+   155634.7,
+   121.3
+  ],
+  "tall": 13.0,
+  "turn": 4.175222443211979,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7a99b24e35e861e3"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166958.6,
+   156053.0,
+   90.7
+  ],
+  "tall": 13.0,
+  "turn": 4.850039676591063,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/47ca630a0bc19272"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167733.0,
+   156239.4,
+   119.5
+  ],
+  "tall": 13.0,
+  "turn": 0.3044324126526883,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/19a6f29f29ff4024"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168648.1,
+   156479.5,
+   146.0
+  ],
+  "tall": 11.16,
+  "turn": 5.79324334950942,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f7eac3c5631fbf5b"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165626.1,
+   155692.6,
+   79.6
+  ],
+  "tall": 0.81,
+  "turn": 4.112230410423901,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e7938cdaf02cbf02"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169742.0,
+   156093.4,
+   69.6
+  ],
+  "tall": 13.0,
+  "turn": 3.248115344258197,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4f0a46f5d135ca56"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166367.6,
+   155784.6,
+   15.1
+  ],
+  "tall": 1.72,
+  "turn": 4.702423535871609,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e2c3b96ca756e596"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166731.5,
+   155891.8,
+   37.4
+  ],
+  "tall": 0.74,
+  "turn": 1.518565583194694,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b713740360ab5e11"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165902.6,
+   156574.4,
+   167.3
+  ],
+  "tall": 13.0,
+  "turn": 3.1083334592506167,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7187b626259493a5"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169394.8,
+   155704.0,
+   -0.6
+  ],
+  "tall": 2.0,
+  "turn": 2.4039698169579142,
+  "why": "where nobody treads",
+  "id": "stilt-reed/26cb27aaacf96756"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169644.0,
+   156638.1,
+   185.5
+  ],
+  "tall": 13.0,
+  "turn": 4.380774249496305,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/cf59e61b9d333631"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167534.5,
+   156375.3,
+   143.0
+  ],
+  "tall": 1.07,
+  "turn": 1.019060955096399,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d5e67a70d76d9cff"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170562.9,
+   155072.8,
+   135.0
+  ],
+  "tall": 10.45,
+  "turn": 0.2504849290350287,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b138192438667583"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170588.8,
+   154976.6,
+   136.0
+  ],
+  "tall": 13.0,
+  "turn": 1.7894492800552675,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/878818d6ec1f8504"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166108.6,
+   156321.9,
+   118.9
+  ],
+  "tall": 1.3,
+  "turn": 2.267839988272726,
+  "why": "where nobody treads",
+  "id": "stilt-reed/17471eeef0851faa"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170246.6,
+   155344.7,
+   61.5
+  ],
+  "tall": 1.21,
+  "turn": 6.054527002901252,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0220c8b31c752e4f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167197.4,
+   156072.5,
+   66.2
+  ],
+  "tall": 13.0,
+  "turn": 2.2604629120152047,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/056ce933cca48309"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170316.0,
+   155682.7,
+   99.9
+  ],
+  "tall": 0.82,
+  "turn": 4.824432208954419,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0bfa405426462cad"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170382.6,
+   154937.8,
+   76.1
+  ],
+  "tall": 1.3,
+  "turn": 2.822252507635027,
+  "why": "where nobody treads",
+  "id": "stilt-reed/23f955cd0efadfb0"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166204.7,
+   154281.6,
+   -21.0
+  ],
+  "tall": 1.57,
+  "turn": 4.420791788249023,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d5eb1b88a18783bd"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170694.4,
+   155217.6,
+   153.7
+  ],
+  "tall": 13.0,
+  "turn": 3.5330521434611324,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2c271cc4ed44c9fc"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168116.8,
+   156301.0,
+   116.7
+  ],
+  "tall": 11.32,
+  "turn": 3.673339749939371,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b694e8a046ae0089"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168048.9,
+   156045.8,
+   66.9
+  ],
+  "tall": 1.3,
+  "turn": 1.6972268375050574,
+  "why": "where nobody treads",
+  "id": "stilt-reed/31cb7bf29edaf923"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170278.6,
+   154859.7,
+   58.7
+  ],
+  "tall": 11.96,
+  "turn": 4.018089916423517,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b4e165356fa64ea1"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170085.6,
+   155952.2,
+   69.8
+  ],
+  "tall": 11.52,
+  "turn": 5.226907087182074,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0cc2fec171ca3e9a"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166041.7,
+   155234.3,
+   -31.5
+  ],
+  "tall": 2.16,
+  "turn": 1.9522782554735143,
+  "why": "where nobody treads",
+  "id": "stilt-reed/60e6b5435783b020"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170055.0,
+   153818.9,
+   19.4
+  ],
+  "tall": 2.0,
+  "turn": 4.861453733518051,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e72d8bd011f9cc8c"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165323.3,
+   154526.7,
+   139.2
+  ],
+  "tall": 1.27,
+  "turn": 6.201969208308852,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8c31092b65a64324"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168626.0,
+   155747.1,
+   16.6
+  ],
+  "tall": 1.97,
+  "turn": 6.045102765559218,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e59abeb3c2afe4ed"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167188.2,
+   156313.6,
+   108.7
+  ],
+  "tall": 0.93,
+  "turn": 1.5312756968630836,
+  "why": "where nobody treads",
+  "id": "stilt-reed/729e6185ca730aba"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169828.8,
+   155039.9,
+   -16.7
+  ],
+  "tall": 2.04,
+  "turn": 1.6767160248673025,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8b2680a28f7b24fa"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170207.9,
+   154129.7,
+   68.8
+  ],
+  "tall": 0.9,
+  "turn": 1.8098872183721746,
+  "why": "where nobody treads",
+  "id": "stilt-reed/01373f0a370975e1"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165601.3,
+   153567.3,
+   107.8
+  ],
+  "tall": 13.0,
+  "turn": 5.264829456333162,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7519ebf4b8f6c74c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170362.3,
+   156269.1,
+   97.7
+  ],
+  "tall": 10.37,
+  "turn": 1.526012206316087,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2f7d50ff30a749e2"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168161.7,
+   155791.0,
+   -0.1
+  ],
+  "tall": 2.13,
+  "turn": 2.798643303589394,
+  "why": "where nobody treads",
+  "id": "stilt-reed/7b2dc33c009e7afa"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170378.8,
+   152969.9,
+   90.3
+  ],
+  "tall": 13.0,
+  "turn": 5.082368047057227,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6f531b037ddbb3d3"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169877.8,
+   154810.7,
+   -7.6
+  ],
+  "tall": 2.28,
+  "turn": 5.8802057296180275,
+  "why": "where nobody treads",
+  "id": "stilt-reed/fda1fa405d99fd69"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168486.2,
+   155770.1,
+   11.1
+  ],
+  "tall": 2.29,
+  "turn": 5.226660729153557,
+  "why": "where nobody treads",
+  "id": "stilt-reed/96f211b592ef5eb5"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165702.0,
+   154381.7,
+   59.6
+  ],
+  "tall": 0.78,
+  "turn": 5.664478734372652,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d7d79dbf15733e50"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168238.6,
+   156586.9,
+   170.0
+  ],
+  "tall": 1.3,
+  "turn": 0.19573857654002977,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3972db3b33e69fdd"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165859.1,
+   153918.2,
+   31.6
+  ],
+  "tall": 1.21,
+  "turn": 1.3297805416451995,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c98a9c5af7f1a12f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170510.5,
+   156552.7,
+   166.5
+  ],
+  "tall": 1.45,
+  "turn": 0.036086662213014924,
+  "why": "where nobody treads",
+  "id": "stilt-reed/07145ca52f36efea"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165545.2,
+   156319.5,
+   114.4
+  ],
+  "tall": 13.0,
+  "turn": 0.86250135338917,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0a932e203a78b7b5"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170317.2,
+   155064.2,
+   65.0
+  ],
+  "tall": 13.0,
+  "turn": 3.9773967689547916,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f81c5980b90193d9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165546.1,
+   155104.7,
+   117.3
+  ],
+  "tall": 13.0,
+  "turn": 6.17584176341607,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ee4ea58d834569c3"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169871.3,
+   154700.4,
+   -22.1
+  ],
+  "tall": 2.27,
+  "turn": 0.47187440768913436,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e4efa1b06db854a4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170473.2,
+   152989.8,
+   98.2
+  ],
+  "tall": 12.9,
+  "turn": 5.198539745417674,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d1044abddd2cd739"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167073.5,
+   155972.8,
+   67.9
+  ],
+  "tall": 12.87,
+  "turn": 5.860485273250134,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/bbab0b1dd66c9191"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167019.8,
+   156552.4,
+   146.5
+  ],
+  "tall": 1.03,
+  "turn": 5.907891256625161,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e866cc95142f987d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165904.8,
+   154093.5,
+   24.4
+  ],
+  "tall": 13.0,
+  "turn": 5.185303844791521,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/9ffa6c1e715e39eb"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166192.9,
+   154472.5,
+   -32.0
+  ],
+  "tall": 1.93,
+  "turn": 4.45910673638762,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ad26bbc533ed5e44"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169509.3,
+   155812.2,
+   33.1
+  ],
+  "tall": 13.0,
+  "turn": 4.669007803845362,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4d38b10812d7517e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166415.5,
+   156407.0,
+   131.5
+  ],
+  "tall": 13.0,
+  "turn": 0.0064181556324732015,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/41c797710b50269b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169027.7,
+   156657.7,
+   181.7
+  ],
+  "tall": 10.08,
+  "turn": 2.1009735706117634,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e0b4b4decc8bd60f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170467.5,
+   156508.9,
+   150.3
+  ],
+  "tall": 0.7,
+  "turn": 6.087569731570137,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1f730dc675bf84fa"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165501.2,
+   156290.0,
+   103.3
+  ],
+  "tall": 0.79,
+  "turn": 3.7539699012128342,
+  "why": "where nobody treads",
+  "id": "stilt-reed/36820efa3ac7d51b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166032.6,
+   156024.4,
+   90.5
+  ],
+  "tall": 13.0,
+  "turn": 1.112137320819587,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1511a0a06b564ab0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170214.5,
+   154394.1,
+   77.1
+  ],
+  "tall": 1.3,
+  "turn": 5.729217253493551,
+  "why": "where nobody treads",
+  "id": "stilt-reed/657e4d0a5fc31b41"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165353.6,
+   153668.3,
+   131.1
+  ],
+  "tall": 1.3,
+  "turn": 1.0272939163507615,
+  "why": "where nobody treads",
+  "id": "stilt-reed/539355deb963696b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165932.6,
+   153533.4,
+   33.9
+  ],
+  "tall": 13.0,
+  "turn": 0.37082170480214127,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1ef26b41e70ca604"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170696.0,
+   155739.3,
+   122.5
+  ],
+  "tall": 0.79,
+  "turn": 0.4403154524329381,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9be52721dad03021"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170258.2,
+   153066.2,
+   74.1
+  ],
+  "tall": 13.0,
+  "turn": 4.585883286476147,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0d23a9af8d9d5739"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169987.2,
+   156310.2,
+   138.2
+  ],
+  "tall": 13.0,
+  "turn": 4.481181938429237,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b6e6cc4c2687dd98"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169449.2,
+   156614.1,
+   163.0
+  ],
+  "tall": 13.0,
+  "turn": 5.84505397189225,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/cb2199bec6fcbc17"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168259.3,
+   156286.0,
+   119.2
+  ],
+  "tall": 13.0,
+  "turn": 5.057425117551001,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/c55c10022f8b666d"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167720.1,
+   156598.2,
+   166.0
+  ],
+  "tall": 0.93,
+  "turn": 3.485636528307957,
+  "why": "where nobody treads",
+  "id": "stilt-reed/949d23130b669b6d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165831.9,
+   152970.6,
+   56.0
+  ],
+  "tall": 13.0,
+  "turn": 0.22618853343321238,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/da306a58c99dd6fe"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170675.8,
+   153003.3,
+   130.8
+  ],
+  "tall": 1.3,
+  "turn": 5.5544802449114155,
+  "why": "where nobody treads",
+  "id": "stilt-reed/86ee709aab77ff58"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170387.8,
+   154395.8,
+   95.3
+  ],
+  "tall": 10.05,
+  "turn": 3.6530824281039247,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6047a8bcd3e6142e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165676.7,
+   155227.9,
+   98.7
+  ],
+  "tall": 11.01,
+  "turn": 1.122204237369749,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/dae0cc8b51dcdbb7"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165570.2,
+   154054.4,
+   106.4
+  ],
+  "tall": 13.0,
+  "turn": 1.983391075523083,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1be8aa897878acf9"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165725.4,
+   154483.2,
+   62.0
+  ],
+  "tall": 1.23,
+  "turn": 1.9907550975016661,
+  "why": "where nobody treads",
+  "id": "stilt-reed/005735b96590f703"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165485.5,
+   156662.0,
+   187.0
+  ],
+  "tall": 11.92,
+  "turn": 5.555780863955366,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f79d72b95626e189"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170129.8,
+   155557.7,
+   41.4
+  ],
+  "tall": 1.3,
+  "turn": 2.4444102637916996,
+  "why": "where nobody treads",
+  "id": "stilt-reed/bd00ba4aad6a2107"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165363.1,
+   155018.0,
+   120.8
+  ],
+  "tall": 0.93,
+  "turn": 3.9528546726934253,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e775200d963c9741"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170369.4,
+   155591.7,
+   109.7
+  ],
+  "tall": 1.3,
+  "turn": 2.344322058917813,
+  "why": "where nobody treads",
+  "id": "stilt-reed/94b3ed01ae6ec3f3"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165686.2,
+   156317.2,
+   131.9
+  ],
+  "tall": 1.25,
+  "turn": 2.4648338592810664,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d333015409985b6f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168016.2,
+   155614.5,
+   -34.2
+  ],
+  "tall": 1.49,
+  "turn": 5.396484771905211,
+  "why": "where nobody treads",
+  "id": "stilt-reed/dac04c364d9fd4cd"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166935.7,
+   156162.8,
+   109.2
+  ],
+  "tall": 1.32,
+  "turn": 2.8034598591805215,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b9ed4acb5fb12ab7"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168192.5,
+   156369.1,
+   131.7
+  ],
+  "tall": 1.18,
+  "turn": 3.820574988971196,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b9b3c2a33c2c271a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170361.7,
+   153967.7,
+   101.7
+  ],
+  "tall": 12.54,
+  "turn": 0.7847597787077778,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8e51b213ca49509d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166074.0,
+   153649.3,
+   -39.9
+  ],
+  "tall": 1.48,
+  "turn": 2.541326427888648,
+  "why": "where nobody treads",
+  "id": "stilt-reed/df5b0dee7c8d3caa"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166043.4,
+   154753.1,
+   19.0
+  ],
+  "tall": 1.69,
+  "turn": 0.6602765745825269,
+  "why": "where nobody treads",
+  "id": "stilt-reed/69c04414d2fd38e1"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166134.1,
+   153090.1,
+   -13.7
+  ],
+  "tall": 2.23,
+  "turn": 2.7936014011436168,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8dc9ae0304f45aec"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165599.1,
+   154918.9,
+   101.2
+  ],
+  "tall": 0.84,
+  "turn": 3.3717186850145726,
+  "why": "where nobody treads",
+  "id": "stilt-reed/fb194ef15b74ada4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167871.2,
+   156527.6,
+   151.1
+  ],
+  "tall": 13.0,
+  "turn": 3.7771700439202096,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a2dba08c9d679c86"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165873.2,
+   156333.9,
+   145.2
+  ],
+  "tall": 0.99,
+  "turn": 4.699481828226006,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c01da0e3e9c1a35e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165744.2,
+   153094.7,
+   69.9
+  ],
+  "tall": 13.0,
+  "turn": 5.245119408622829,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/61ce4677b175a383"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165877.4,
+   155572.4,
+   24.4
+  ],
+  "tall": 13.0,
+  "turn": 2.5154651271136794,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e8811c67a9d503e4"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165311.7,
+   156211.5,
+   131.4
+  ],
+  "tall": 0.73,
+  "turn": 6.257891252615627,
+  "why": "where nobody treads",
+  "id": "stilt-reed/5de58d61c8bbea4e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165949.1,
+   155805.2,
+   36.2
+  ],
+  "tall": 0.63,
+  "turn": 4.262062832582675,
+  "why": "where nobody treads",
+  "id": "stilt-reed/540842e32dd9a908"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167554.2,
+   156699.2,
+   189.2
+  ],
+  "tall": 0.66,
+  "turn": 5.30651294896217,
+  "why": "where nobody treads",
+  "id": "stilt-reed/609e27eb273eaf63"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169489.6,
+   155979.3,
+   59.7
+  ],
+  "tall": 13.0,
+  "turn": 4.62985563938551,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e62eb11320871a09"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167841.6,
+   155790.4,
+   32.1
+  ],
+  "tall": 10.41,
+  "turn": 4.2408379184896905,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/c0fc585234b29d36"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167759.3,
+   156649.9,
+   171.3
+  ],
+  "tall": 1.56,
+  "turn": 1.6071396085662695,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2dadb63ae4901e66"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165930.3,
+   154000.1,
+   12.8
+  ],
+  "tall": 1.48,
+  "turn": 5.6678178421646015,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3b72b63d6bf92e99"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166343.2,
+   155587.3,
+   -34.1
+  ],
+  "tall": 1.61,
+  "turn": 3.5983019894301274,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c58273c6c279f234"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168410.9,
+   156540.5,
+   159.4
+  ],
+  "tall": 1.3,
+  "turn": 4.358393025998449,
+  "why": "where nobody treads",
+  "id": "stilt-reed/dde8dfb2121aa39c"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167949.2,
+   156005.2,
+   67.1
+  ],
+  "tall": 0.57,
+  "turn": 0.6841105261103526,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8780ead6854fb1ca"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170125.0,
+   153119.9,
+   55.1
+  ],
+  "tall": 0.7,
+  "turn": 3.5225797647443375,
+  "why": "where nobody treads",
+  "id": "stilt-reed/fdec97beef531f68"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170242.8,
+   155280.2,
+   56.1
+  ],
+  "tall": 1.3,
+  "turn": 1.751386289074119,
+  "why": "where nobody treads",
+  "id": "stilt-reed/62e9f819faedec4b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165588.8,
+   154571.4,
+   80.2
+  ],
+  "tall": 13.0,
+  "turn": 1.3645849458428883,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/38cdf49044401734"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169673.8,
+   155686.5,
+   -20.3
+  ],
+  "tall": 1.66,
+  "turn": 5.215304165181014,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9c07b9bd17f56a66"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170143.9,
+   156633.1,
+   157.7
+  ],
+  "tall": 0.7,
+  "turn": 2.7209394607249324,
+  "why": "where nobody treads",
+  "id": "stilt-reed/be53824db076beae"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166231.9,
+   156142.1,
+   82.5
+  ],
+  "tall": 1.55,
+  "turn": 2.652484452156857,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c8f08bb3c64f6457"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168828.3,
+   156415.5,
+   140.3
+  ],
+  "tall": 13.0,
+  "turn": 5.137485421076257,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/89207431d0e978b5"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168791.2,
+   156096.6,
+   76.2
+  ],
+  "tall": 0.9,
+  "turn": 4.317870045344691,
+  "why": "where nobody treads",
+  "id": "stilt-reed/05be58a093839692"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167937.2,
+   156289.2,
+   114.2
+  ],
+  "tall": 12.35,
+  "turn": 5.614632145265467,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/85213556268ae87f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170466.6,
+   156717.4,
+   199.2
+  ],
+  "tall": 13.0,
+  "turn": 6.065866694886867,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/cbdc80d0d0f8c30c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170508.4,
+   155142.7,
+   125.9
+  ],
+  "tall": 13.0,
+  "turn": 5.118139684471181,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d09e58be43576a8e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170386.9,
+   153253.4,
+   80.0
+  ],
+  "tall": 0.87,
+  "turn": 4.013710800951525,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d2b651b09b411545"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169632.0,
+   155626.0,
+   -31.6
+  ],
+  "tall": 2.11,
+  "turn": 6.203855399726486,
+  "why": "where nobody treads",
+  "id": "stilt-reed/7accbbcbc9013e73"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165483.7,
+   153841.0,
+   127.9
+  ],
+  "tall": 1.2,
+  "turn": 6.062571203301371,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0e8076898ab5baec"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166012.4,
+   153999.5,
+   -6.7
+  ],
+  "tall": 2.27,
+  "turn": 6.036640245550484,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b6acae80eff14eeb"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167480.8,
+   155834.7,
+   8.3
+  ],
+  "tall": 2.21,
+  "turn": 1.1242648201650143,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9929bd36230bd659"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170323.4,
+   155268.3,
+   79.4
+  ],
+  "tall": 13.0,
+  "turn": 2.3076520796977817,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d056c6108c800efe"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167787.9,
+   156701.5,
+   178.4
+  ],
+  "tall": 1.19,
+  "turn": 3.2974888961195785,
+  "why": "where nobody treads",
+  "id": "stilt-reed/58e9d3a56f6873ec"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169941.1,
+   155933.6,
+   48.5
+  ],
+  "tall": 1.25,
+  "turn": 2.9792258677135086,
+  "why": "where nobody treads",
+  "id": "stilt-reed/13dbc033d8ad3760"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170391.9,
+   156048.8,
+   84.4
+  ],
+  "tall": 13.0,
+  "turn": 3.8939099463740323,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/de2a717ec0ef8b09"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169965.6,
+   155769.8,
+   -14.9
+  ],
+  "tall": 1.41,
+  "turn": 1.6181768892297421,
+  "why": "where nobody treads",
+  "id": "stilt-reed/125f095d35904897"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165749.2,
+   156603.4,
+   186.7
+  ],
+  "tall": 1.3,
+  "turn": 1.2220301603599573,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8d32ed1aa5f8503c"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170654.4,
+   154480.9,
+   121.5
+  ],
+  "tall": 1.23,
+  "turn": 5.477827738567577,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c5382e9b0a69600c"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170167.2,
+   153060.1,
+   62.6
+  ],
+  "tall": 1.07,
+  "turn": 3.5881833892253647,
+  "why": "where nobody treads",
+  "id": "stilt-reed/059636de83a9a1cf"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169075.2,
+   156421.5,
+   147.7
+  ],
+  "tall": 0.56,
+  "turn": 5.706808680886659,
+  "why": "where nobody treads",
+  "id": "stilt-reed/5bafc900bf9daf99"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169984.7,
+   156386.8,
+   148.5
+  ],
+  "tall": 13.0,
+  "turn": 0.721843785153182,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6bde862078505608"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166002.5,
+   154610.4,
+   42.7
+  ],
+  "tall": 1.3,
+  "turn": 1.380305238871238,
+  "why": "where nobody treads",
+  "id": "stilt-reed/4a9f7415fadc0925"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167443.1,
+   156573.6,
+   175.5
+  ],
+  "tall": 1.33,
+  "turn": 3.4484986280656407,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3a1f66cf76a2ba26"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167740.9,
+   156717.5,
+   181.4
+  ],
+  "tall": 10.63,
+  "turn": 4.096119805946685,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2595f0af4f5e4e20"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169789.1,
+   156158.1,
+   90.7
+  ],
+  "tall": 13.0,
+  "turn": 1.2607722698633441,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f822002abcee2c22"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165617.4,
+   155052.2,
+   108.5
+  ],
+  "tall": 0.79,
+  "turn": 3.329314313601687,
+  "why": "where nobody treads",
+  "id": "stilt-reed/16230d5032047cea"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165933.0,
+   154002.6,
+   12.1
+  ],
+  "tall": 1.86,
+  "turn": 2.667120294277803,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9d682b8eecbfd6da"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166071.8,
+   156130.8,
+   104.8
+  ],
+  "tall": 1.3,
+  "turn": 5.668955749899105,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c04235a938827fd8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166713.6,
+   155883.1,
+   32.4
+  ],
+  "tall": 13.0,
+  "turn": 2.0709554463619253,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/53df675cb535459b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170482.7,
+   153746.9,
+   122.5
+  ],
+  "tall": 12.76,
+  "turn": 2.119078006450069,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/de21e6f31320c02d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167364.8,
+   155744.2,
+   -24.6
+  ],
+  "tall": 2.26,
+  "turn": 6.00502134346673,
+  "why": "where nobody treads",
+  "id": "stilt-reed/05538728a14b4445"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170373.4,
+   154353.1,
+   97.2
+  ],
+  "tall": 10.92,
+  "turn": 3.122842555159366,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/39d9141313aa01e6"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166635.2,
+   156640.4,
+   190.0
+  ],
+  "tall": 13.0,
+  "turn": 2.9477450106956984,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/fc119544e4a375d1"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168479.8,
+   155823.6,
+   29.2
+  ],
+  "tall": 0.82,
+  "turn": 5.125704286742454,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d354baad590948ff"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165585.5,
+   153040.0,
+   84.8
+  ],
+  "tall": 0.56,
+  "turn": 5.098513165821776,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ed3592502db220a2"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166455.9,
+   155726.9,
+   -22.2
+  ],
+  "tall": 1.52,
+  "turn": 6.03126427881686,
+  "why": "where nobody treads",
+  "id": "stilt-reed/41a093e1654e7200"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170243.3,
+   153329.1,
+   60.2
+  ],
+  "tall": 12.37,
+  "turn": 0.6399420080911841,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/55874954a4d6103e"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165827.0,
+   154403.1,
+   50.4
+  ],
+  "tall": 1.53,
+  "turn": 1.0881735606284606,
+  "why": "where nobody treads",
+  "id": "stilt-reed/98bc6cc0923c81a2"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166193.3,
+   156419.8,
+   121.5
+  ],
+  "tall": 1.64,
+  "turn": 3.858048159913742,
+  "why": "where nobody treads",
+  "id": "stilt-reed/6d5c98962c5d8f4d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168579.2,
+   156436.2,
+   139.4
+  ],
+  "tall": 11.62,
+  "turn": 5.592624309121357,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f993e4941af0419a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168745.2,
+   155973.8,
+   56.3
+  ],
+  "tall": 13.0,
+  "turn": 5.477037378575534,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/5ae975a51a5d7947"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170552.0,
+   153936.1,
+   130.6
+  ],
+  "tall": 13.0,
+  "turn": 5.346819506920252,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1a7f311be895319f"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170111.4,
+   155410.6,
+   28.2
+  ],
+  "tall": 1.09,
+  "turn": 6.207408588519275,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c114178a9d576400"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170690.1,
+   155017.4,
+   158.3
+  ],
+  "tall": 1.3,
+  "turn": 3.973827652650256,
+  "why": "where nobody treads",
+  "id": "stilt-reed/de0fb9f132500b62"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167452.4,
+   155946.4,
+   39.0
+  ],
+  "tall": 1.19,
+  "turn": 5.467081964019977,
+  "why": "where nobody treads",
+  "id": "stilt-reed/12a007fd1f3d6511"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170217.6,
+   155617.5,
+   72.9
+  ],
+  "tall": 12.74,
+  "turn": 4.536136149712232,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0ca72236cd3ccbef"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170153.6,
+   153412.0,
+   47.7
+  ],
+  "tall": 13.0,
+  "turn": 3.326976241973549,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/24d0f6ae0dc7b262"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170314.9,
+   156157.0,
+   87.3
+  ],
+  "tall": 1.19,
+  "turn": 5.52244925416345,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9af87631a5e32f0c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168662.5,
+   156260.9,
+   110.6
+  ],
+  "tall": 13.0,
+  "turn": 1.5622644643066312,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f2b2dd0a326079e6"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170702.8,
+   154047.9,
+   131.0
+  ],
+  "tall": 10.92,
+  "turn": 4.382440775246832,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ddf6b5c8de7611a1"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169032.7,
+   156550.1,
+   167.2
+  ],
+  "tall": 1.3,
+  "turn": 5.226735304203212,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c2132d3eddcbedfd"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168825.9,
+   156679.7,
+   188.1
+  ],
+  "tall": 0.77,
+  "turn": 0.8971825597928292,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9e87223e7b14a491"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169899.9,
+   153602.8,
+   4.1
+  ],
+  "tall": 1.81,
+  "turn": 2.1868789333590217,
+  "why": "where nobody treads",
+  "id": "stilt-reed/03354057b81ea817"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167032.9,
+   156420.3,
+   128.0
+  ],
+  "tall": 11.65,
+  "turn": 3.806753895403044,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/97c9ca1892821142"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168543.4,
+   156156.5,
+   98.2
+  ],
+  "tall": 0.57,
+  "turn": 3.91095144799226,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d0b63bb7aa0eb34b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165525.1,
+   155733.4,
+   108.3
+  ],
+  "tall": 13.0,
+  "turn": 4.774280790487619,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/eb4779233c5510c9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168236.5,
+   156146.6,
+   89.7
+  ],
+  "tall": 13.0,
+  "turn": 4.097916334767784,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7a218191bed47462"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169873.7,
+   153549.1,
+   -4.3
+  ],
+  "tall": 1.92,
+  "turn": 6.220303120970489,
+  "why": "where nobody treads",
+  "id": "stilt-reed/860f726839657c31"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170557.7,
+   154726.8,
+   111.6
+  ],
+  "tall": 1.18,
+  "turn": 3.255894697499064,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d01d1e3f0999db70"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166244.6,
+   156328.7,
+   107.0
+  ],
+  "tall": 12.81,
+  "turn": 1.2811929497526668,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1324844946ab5134"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165303.0,
+   155104.7,
+   129.0
+  ],
+  "tall": 13.0,
+  "turn": 2.7920662878335096,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6c6e4027401bb0fb"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169605.3,
+   156233.0,
+   95.2
+  ],
+  "tall": 11.22,
+  "turn": 1.4598830507825111,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8581b21b5e4cef9c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170615.3,
+   156130.0,
+   116.8
+  ],
+  "tall": 13.0,
+  "turn": 3.0174330655283788,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/629c0e01ef02d55f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166820.5,
+   156432.7,
+   150.7
+  ],
+  "tall": 13.0,
+  "turn": 2.018087212579519,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/20f80df1f758179d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169195.2,
+   155977.6,
+   66.7
+  ],
+  "tall": 13.0,
+  "turn": 0.7019358190561084,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/59f3db5260877a90"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166085.9,
+   155827.2,
+   49.8
+  ],
+  "tall": 13.0,
+  "turn": 2.8982999045665347,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4313824bb5dd1ceb"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168857.3,
+   156382.4,
+   135.6
+  ],
+  "tall": 1.14,
+  "turn": 3.677697743689919,
+  "why": "where nobody treads",
+  "id": "stilt-reed/6ca97587dabd1779"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170683.7,
+   156575.0,
+   184.4
+  ],
+  "tall": 1.62,
+  "turn": 5.318262604378456,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1293483aaa1875f0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166065.7,
+   153046.0,
+   24.6
+  ],
+  "tall": 1.3,
+  "turn": 3.136786672556103,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2ea4daa8b3417c3a"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170701.1,
+   154188.8,
+   125.9
+  ],
+  "tall": 1.23,
+  "turn": 1.3895775550388165,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a185b61324fd8cfa"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165973.1,
+   156509.7,
+   152.4
+  ],
+  "tall": 10.83,
+  "turn": 0.24091318151394125,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/3f10be7699f9aeca"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168029.1,
+   155669.5,
+   -17.2
+  ],
+  "tall": 2.06,
+  "turn": 2.030245974445845,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b15c44295a510ccf"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166587.7,
+   156128.3,
+   83.7
+  ],
+  "tall": 0.84,
+  "turn": 2.4337584848262046,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8c2c339979a44a6c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167870.0,
+   155878.4,
+   50.1
+  ],
+  "tall": 13.0,
+  "turn": 5.824730516876234,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/73a213d2d529c839"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165449.7,
+   154770.7,
+   105.0
+  ],
+  "tall": 13.0,
+  "turn": 2.340469526856003,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8ceac1eea43df5ef"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165797.4,
+   153025.0,
+   61.8
+  ],
+  "tall": 1.31,
+  "turn": 5.793177811117804,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a7038ccf935dcee5"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170616.1,
+   155776.4,
+   114.1
+  ],
+  "tall": 0.98,
+  "turn": 1.9094343687526165,
+  "why": "where nobody treads",
+  "id": "stilt-reed/88fa5af6e37f9a06"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165833.5,
+   154294.7,
+   42.2
+  ],
+  "tall": 1.3,
+  "turn": 4.621807685617998,
+  "why": "where nobody treads",
+  "id": "stilt-reed/940db0fd1ddda459"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167008.2,
+   156085.5,
+   90.5
+  ],
+  "tall": 1.0,
+  "turn": 2.309748328975522,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0e37b165c1dd9fc7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168633.0,
+   156051.4,
+   75.7
+  ],
+  "tall": 1.09,
+  "turn": 2.78305086312764,
+  "why": "where nobody treads",
+  "id": "stilt-reed/95a5b6e76060ea16"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168319.2,
+   156237.9,
+   112.6
+  ],
+  "tall": 11.48,
+  "turn": 2.8242348466052394,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0e701cac75fd4674"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169265.6,
+   156396.2,
+   133.9
+  ],
+  "tall": 13.0,
+  "turn": 3.786491820360341,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/12a4007e2425761e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167244.2,
+   156073.7,
+   63.2
+  ],
+  "tall": 1.3,
+  "turn": 5.939868328443176,
+  "why": "where nobody treads",
+  "id": "stilt-reed/81cb8101fdbc9fde"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165628.4,
+   154930.1,
+   100.5
+  ],
+  "tall": 0.72,
+  "turn": 4.946757566635392,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3553a10c83e1479e"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165479.0,
+   153400.2,
+   109.2
+  ],
+  "tall": 0.8,
+  "turn": 5.089836091006514,
+  "why": "where nobody treads",
+  "id": "stilt-reed/fc6bf7a33c05c974"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165861.0,
+   154187.7,
+   33.7
+  ],
+  "tall": 0.8,
+  "turn": 6.087237862487663,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1ee97b7423d61394"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166111.5,
+   154874.8,
+   -39.7
+  ],
+  "tall": 2.12,
+  "turn": 5.080061842043048,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f70bd21f926ec75d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165813.1,
+   154572.2,
+   64.6
+  ],
+  "tall": 13.0,
+  "turn": 0.4965168420873104,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b6013ccfc3dfd747"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165861.8,
+   153652.9,
+   46.9
+  ],
+  "tall": 11.62,
+  "turn": 4.2024204424464395,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2f126516b793ea7f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169691.6,
+   155861.8,
+   23.4
+  ],
+  "tall": 13.0,
+  "turn": 0.7988911426527447,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d7665108709529c3"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166004.9,
+   155052.7,
+   -0.2
+  ],
+  "tall": 2.06,
+  "turn": 0.8345095108815306,
+  "why": "where nobody treads",
+  "id": "stilt-reed/218e46c23de09033"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170157.1,
+   155598.6,
+   52.9
+  ],
+  "tall": 1.33,
+  "turn": 0.5210027897637134,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2f7c3aee0acc9ef8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170677.3,
+   154070.4,
+   128.5
+  ],
+  "tall": 10.9,
+  "turn": 3.4099561603190836,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f97eca1733a6c084"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170080.9,
+   154318.4,
+   43.9
+  ],
+  "tall": 1.3,
+  "turn": 0.26500662113716617,
+  "why": "where nobody treads",
+  "id": "stilt-reed/17861b2fdd9de3b9"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166766.5,
+   156547.3,
+   167.8
+  ],
+  "tall": 1.3,
+  "turn": 4.964647038900828,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a40cf70fe96cec23"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165554.4,
+   155977.6,
+   83.7
+  ],
+  "tall": 0.66,
+  "turn": 6.104700645730452,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b729af75569d32a1"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166432.7,
+   156301.2,
+   109.4
+  ],
+  "tall": 13.0,
+  "turn": 6.099334586370109,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/537c3716e6f33170"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170057.0,
+   153154.9,
+   43.0
+  ],
+  "tall": 13.0,
+  "turn": 1.7206099143438056,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/aefca77652e90c0d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166070.2,
+   155480.6,
+   -18.3
+  ],
+  "tall": 1.57,
+  "turn": 1.9016160323816123,
+  "why": "where nobody treads",
+  "id": "stilt-reed/dcb3fd95cbbe436a"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166358.6,
+   156251.3,
+   92.1
+  ],
+  "tall": 1.11,
+  "turn": 5.976175084273988,
+  "why": "where nobody treads",
+  "id": "stilt-reed/6251c55673b72b61"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170649.6,
+   153927.6,
+   136.2
+  ],
+  "tall": 1.28,
+  "turn": 5.933679167669001,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d9a2c9bca788f85d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170304.5,
+   156274.1,
+   103.5
+  ],
+  "tall": 1.52,
+  "turn": 0.6546957727024538,
+  "why": "where nobody treads",
+  "id": "stilt-reed/60fe0c3485e86f82"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168594.6,
+   155839.6,
+   36.7
+  ],
+  "tall": 13.0,
+  "turn": 0.8841347823605132,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/c56508ce5a9c7d18"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165455.2,
+   154890.6,
+   107.9
+  ],
+  "tall": 11.37,
+  "turn": 0.4714145555886824,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a52d1a36bfb588e9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170343.7,
+   156188.4,
+   87.5
+  ],
+  "tall": 13.0,
+  "turn": 4.640085105136242,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a30adb082b26e720"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165648.4,
+   153892.0,
+   94.2
+  ],
+  "tall": 12.26,
+  "turn": 5.551089240127116,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/c1351fd46b620f1a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170197.6,
+   156654.0,
+   159.3
+  ],
+  "tall": 11.92,
+  "turn": 4.6443048034885335,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8ab34515e30a7964"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168595.4,
+   155857.8,
+   40.4
+  ],
+  "tall": 0.77,
+  "turn": 2.6422303981269706,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c920f421e68014e2"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168982.6,
+   156629.9,
+   179.9
+  ],
+  "tall": 1.3,
+  "turn": 2.1563184072807307,
+  "why": "where nobody treads",
+  "id": "stilt-reed/69dc37d614c3cdec"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165495.2,
+   154666.0,
+   96.5
+  ],
+  "tall": 13.0,
+  "turn": 2.1375171229208205,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/86e8ea0281b49c77"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169101.5,
+   155748.7,
+   -21.5
+  ],
+  "tall": 2.09,
+  "turn": 5.524433026883695,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c8823ad921cc92b6"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166104.4,
+   153426.6,
+   -39.4
+  ],
+  "tall": 2.25,
+  "turn": 1.6501620687633891,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e7a6726656e23b74"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167885.5,
+   156176.8,
+   98.9
+  ],
+  "tall": 11.96,
+  "turn": 1.8391264086406878,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0f597bd1a7e6ea08"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165329.0,
+   152967.2,
+   139.6
+  ],
+  "tall": 1.13,
+  "turn": 3.7000121429302015,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0f8fe58218e7e3f4"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169806.5,
+   155342.0,
+   -33.1
+  ],
+  "tall": 1.46,
+  "turn": 5.327062775443772,
+  "why": "where nobody treads",
+  "id": "stilt-reed/187a2428ca8946bd"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165966.5,
+   156597.3,
+   160.5
+  ],
+  "tall": 0.85,
+  "turn": 3.7425710234676037,
+  "why": "where nobody treads",
+  "id": "stilt-reed/864a075d79b5da27"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165279.5,
+   153086.6,
+   145.5
+  ],
+  "tall": 1.43,
+  "turn": 1.5406513280598657,
+  "why": "where nobody treads",
+  "id": "stilt-reed/79e223c4c17756a2"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167845.9,
+   156643.9,
+   169.3
+  ],
+  "tall": 13.0,
+  "turn": 0.261628273151855,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f2d6b732d4e84d00"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165605.8,
+   153339.4,
+   95.1
+  ],
+  "tall": 1.05,
+  "turn": 1.138961461227487,
+  "why": "where nobody treads",
+  "id": "stilt-reed/7c57e838ca697240"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170174.2,
+   156110.8,
+   100.0
+  ],
+  "tall": 13.0,
+  "turn": 0.6245767851983745,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b04698938267d199"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167991.8,
+   156703.2,
+   184.2
+  ],
+  "tall": 13.0,
+  "turn": 2.430682661565161,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6d66f26fa9eb8946"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165987.1,
+   155895.9,
+   58.7
+  ],
+  "tall": 13.0,
+  "turn": 4.429183511423721,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/433d77144f498f37"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165966.6,
+   153562.5,
+   21.3
+  ],
+  "tall": 1.83,
+  "turn": 2.5351298430680003,
+  "why": "where nobody treads",
+  "id": "stilt-reed/125fc3ea0c0ca77f"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170561.7,
+   154681.9,
+   110.2
+  ],
+  "tall": 13.0,
+  "turn": 0.8904077963865232,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7cd32d72abc123c9"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170666.8,
+   155680.2,
+   121.8
+  ],
+  "tall": 1.31,
+  "turn": 2.056741273972223,
+  "why": "where nobody treads",
+  "id": "stilt-reed/63b2dfd17f80250e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166637.3,
+   156615.1,
+   186.8
+  ],
+  "tall": 0.87,
+  "turn": 5.194064223943791,
+  "why": "where nobody treads",
+  "id": "stilt-reed/14ff69ba740ff678"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170439.7,
+   156139.9,
+   82.7
+  ],
+  "tall": 1.3,
+  "turn": 1.945397293103803,
+  "why": "where nobody treads",
+  "id": "stilt-reed/71bc289a8244f382"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170092.7,
+   153885.9,
+   27.6
+  ],
+  "tall": 1.35,
+  "turn": 3.7834218708822402,
+  "why": "where nobody treads",
+  "id": "stilt-reed/5be03c6246e480bd"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169709.0,
+   156192.5,
+   91.5
+  ],
+  "tall": 1.12,
+  "turn": 3.1635148617757554,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3a3c33515e061775"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165535.5,
+   154756.8,
+   93.5
+  ],
+  "tall": 13.0,
+  "turn": 1.268357299554557,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4fe797004dfbf851"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170230.1,
+   154191.7,
+   77.4
+  ],
+  "tall": 1.57,
+  "turn": 2.231697822888607,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a3174038f28d3e1c"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166700.2,
+   155891.2,
+   32.8
+  ],
+  "tall": 1.54,
+  "turn": 0.09514452628761758,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e8ffaf8159b4b266"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165854.7,
+   153382.7,
+   64.8
+  ],
+  "tall": 12.05,
+  "turn": 4.867464823986978,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/75f67cacc4a5fe98"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170692.3,
+   155988.9,
+   127.3
+  ],
+  "tall": 13.0,
+  "turn": 1.5067141289101773,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/3211878cfa9ce001"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165875.3,
+   154589.7,
+   61.8
+  ],
+  "tall": 1.45,
+  "turn": 1.0389264055500378,
+  "why": "where nobody treads",
+  "id": "stilt-reed/54eb3f1758201f72"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165965.6,
+   155976.4,
+   77.3
+  ],
+  "tall": 1.3,
+  "turn": 0.4946091618533291,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9c60433ed1d2c646"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169968.9,
+   154481.7,
+   8.0
+  ],
+  "tall": 2.04,
+  "turn": 0.7791591536740722,
+  "why": "where nobody treads",
+  "id": "stilt-reed/bd2a467cf7caa8be"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170537.0,
+   156306.7,
+   111.9
+  ],
+  "tall": 0.7,
+  "turn": 0.22371970358345494,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2441943724ff5cb4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165782.6,
+   156186.5,
+   112.4
+  ],
+  "tall": 13.0,
+  "turn": 1.9009461557083163,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4747a54c179737a4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167252.1,
+   155878.1,
+   33.5
+  ],
+  "tall": 13.0,
+  "turn": 5.791017605597504,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/3da2b1159fba2776"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168734.7,
+   156625.4,
+   174.8
+  ],
+  "tall": 1.34,
+  "turn": 3.6695021843097697,
+  "why": "where nobody treads",
+  "id": "stilt-reed/23837ad0e19cc016"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168073.9,
+   155785.6,
+   11.1
+  ],
+  "tall": 1.6,
+  "turn": 2.198100129139627,
+  "why": "where nobody treads",
+  "id": "stilt-reed/76e7c62f970617c3"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170325.4,
+   153469.5,
+   68.9
+  ],
+  "tall": 0.7,
+  "turn": 1.6894465009283994,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9b358f4a1649c0c2"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170207.6,
+   153403.0,
+   53.4
+  ],
+  "tall": 0.86,
+  "turn": 1.0155116151253563,
+  "why": "where nobody treads",
+  "id": "stilt-reed/97c4bd5501051d64"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170275.5,
+   153656.7,
+   62.3
+  ],
+  "tall": 1.29,
+  "turn": 4.653491940388184,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e834e40fea3f6b9d"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168164.0,
+   156547.0,
+   162.4
+  ],
+  "tall": 13.0,
+  "turn": 6.120706273364979,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a5e7bcef5d0f6f31"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165532.2,
+   154273.1,
+   102.8
+  ],
+  "tall": 13.0,
+  "turn": 2.311025026852667,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b773e0dd61a28bc0"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170618.5,
+   155552.9,
+   128.7
+  ],
+  "tall": 1.17,
+  "turn": 4.240364721679049,
+  "why": "where nobody treads",
+  "id": "stilt-reed/eb6e526fb57177c4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165338.0,
+   153819.9,
+   139.1
+  ],
+  "tall": 13.0,
+  "turn": 2.767452072709815,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7720f311dfb8acb9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169625.3,
+   155953.1,
+   42.9
+  ],
+  "tall": 13.0,
+  "turn": 4.805591512193838,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e5a85c4a07adff25"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169406.1,
+   155619.8,
+   -39.3
+  ],
+  "tall": 2.21,
+  "turn": 0.06774567508693012,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f045c76e9c420721"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170357.7,
+   154433.5,
+   90.9
+  ],
+  "tall": 13.0,
+  "turn": 3.02407872935559,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/20170f348bda29aa"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167467.1,
+   156192.4,
+   102.5
+  ],
+  "tall": 0.68,
+  "turn": 3.4706678531374657,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0d38351011a0a9dd"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165810.4,
+   153652.0,
+   62.6
+  ],
+  "tall": 0.95,
+  "turn": 5.4452097556567525,
+  "why": "where nobody treads",
+  "id": "stilt-reed/16b2e8178f755cba"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166122.5,
+   154822.9,
+   -39.3
+  ],
+  "tall": 1.84,
+  "turn": 2.0283648867553485,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9a4d84fda6d2ffc0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167244.8,
+   156585.7,
+   166.1
+  ],
+  "tall": 1.3,
+  "turn": 0.4380013618903477,
+  "why": "where nobody treads",
+  "id": "stilt-reed/981cdb0bdc7352a7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166130.4,
+   154577.0,
+   -9.0
+  ],
+  "tall": 1.88,
+  "turn": 5.906131428235107,
+  "why": "where nobody treads",
+  "id": "stilt-reed/6859cc0644c38f14"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170396.7,
+   153221.0,
+   81.9
+  ],
+  "tall": 1.06,
+  "turn": 6.191029665245091,
+  "why": "where nobody treads",
+  "id": "stilt-reed/03090336a235a70e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170354.8,
+   156179.6,
+   85.0
+  ],
+  "tall": 13.0,
+  "turn": 0.19219083354279293,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/43b0fd46d5d24424"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170482.5,
+   153810.2,
+   123.9
+  ],
+  "tall": 12.13,
+  "turn": 3.4768611053846548,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1d13ad344af05b91"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165763.8,
+   154578.1,
+   67.1
+  ],
+  "tall": 13.0,
+  "turn": 5.63546845551847,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/88ff3a07edbfb40e"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170087.1,
+   155439.5,
+   21.2
+  ],
+  "tall": 1.83,
+  "turn": 0.364668940111142,
+  "why": "where nobody treads",
+  "id": "stilt-reed/4d28035edb9f36d4"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170115.6,
+   153865.5,
+   32.4
+  ],
+  "tall": 1.02,
+  "turn": 6.114009693817239,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e49431c550f6c54b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170720.8,
+   155830.7,
+   126.7
+  ],
+  "tall": 13.0,
+  "turn": 0.32395458154709933,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e3f7cb11849d027e"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165468.1,
+   156427.5,
+   130.2
+  ],
+  "tall": 1.24,
+  "turn": 0.8645989677569976,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b39907b1696efa17"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165429.9,
+   156354.2,
+   112.4
+  ],
+  "tall": 13.0,
+  "turn": 0.8685672651924061,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8bc9cd2657626f9c"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169348.7,
+   156386.5,
+   126.8
+  ],
+  "tall": 1.3,
+  "turn": 3.711099192250904,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e6f88f7d81bc4edc"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166052.0,
+   153563.8,
+   -24.8
+  ],
+  "tall": 1.83,
+  "turn": 1.228729695878387,
+  "why": "where nobody treads",
+  "id": "stilt-reed/8a78e7e591ff40c7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166206.9,
+   155437.2,
+   -38.9
+  ],
+  "tall": 1.94,
+  "turn": 0.4246066803224665,
+  "why": "where nobody treads",
+  "id": "stilt-reed/be2045afd659cfcd"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166163.7,
+   155925.2,
+   66.6
+  ],
+  "tall": 1.28,
+  "turn": 0.303851890734029,
+  "why": "where nobody treads",
+  "id": "stilt-reed/264f80bd3c6fb4ea"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170715.1,
+   155684.6,
+   125.6
+  ],
+  "tall": 13.0,
+  "turn": 2.139514833649301,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8f3c4c88d7e8165c"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165277.0,
+   155146.9,
+   132.8
+  ],
+  "tall": 0.75,
+  "turn": 3.8281506893576256,
+  "why": "where nobody treads",
+  "id": "stilt-reed/00e537a14b66e7c1"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170018.7,
+   155249.8,
+   11.7
+  ],
+  "tall": 1.5,
+  "turn": 0.09688246154483063,
+  "why": "where nobody treads",
+  "id": "stilt-reed/80d81d0f872950ec"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167959.8,
+   156031.9,
+   70.5
+  ],
+  "tall": 0.7,
+  "turn": 3.9936377150109936,
+  "why": "where nobody treads",
+  "id": "stilt-reed/336b33af37f28bb9"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169655.3,
+   156030.3,
+   54.3
+  ],
+  "tall": 1.3,
+  "turn": 0.655735314386485,
+  "why": "where nobody treads",
+  "id": "stilt-reed/de5a436549699ec5"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165500.5,
+   154943.0,
+   107.7
+  ],
+  "tall": 1.3,
+  "turn": 1.7447360857928274,
+  "why": "where nobody treads",
+  "id": "stilt-reed/aa9e60f642afaf80"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165272.0,
+   153866.5,
+   145.4
+  ],
+  "tall": 1.3,
+  "turn": 4.357513988320713,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9c2004d8c12ad919"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169917.2,
+   154259.6,
+   -34.5
+  ],
+  "tall": 1.48,
+  "turn": 2.9822253207171467,
+  "why": "where nobody treads",
+  "id": "stilt-reed/86d55f2ffe7bb860"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165978.9,
+   154244.1,
+   29.6
+  ],
+  "tall": 1.0,
+  "turn": 6.257056563702431,
+  "why": "where nobody treads",
+  "id": "stilt-reed/39eea892c78dc1d1"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165712.9,
+   153229.4,
+   80.6
+  ],
+  "tall": 11.75,
+  "turn": 3.085934730671501,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/98ebba9ee172d9d5"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166046.9,
+   155106.2,
+   -28.6
+  ],
+  "tall": 1.85,
+  "turn": 4.507011291496395,
+  "why": "where nobody treads",
+  "id": "stilt-reed/77b00a154c8491d4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165905.2,
+   153635.5,
+   34.8
+  ],
+  "tall": 10.73,
+  "turn": 3.7366240862946256,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/bf46c9b3589d8173"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168011.3,
+   155909.3,
+   47.2
+  ],
+  "tall": 13.0,
+  "turn": 4.317977825512149,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/601b5e4a1bacdeaa"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169003.4,
+   156239.1,
+   115.8
+  ],
+  "tall": 12.11,
+  "turn": 2.2832205754770403,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/269f6dbe485a3edc"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166009.5,
+   154913.7,
+   16.8
+  ],
+  "tall": 1.7,
+  "turn": 1.1766512673090934,
+  "why": "where nobody treads",
+  "id": "stilt-reed/617668b099cad4e8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169022.3,
+   156477.5,
+   156.9
+  ],
+  "tall": 13.0,
+  "turn": 4.717303167780671,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/0d97c1e9a7b456c5"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166006.1,
+   155607.3,
+   7.0
+  ],
+  "tall": 2.21,
+  "turn": 3.2723980015290355,
+  "why": "where nobody treads",
+  "id": "stilt-reed/7847746cd400b638"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166478.9,
+   155864.1,
+   13.1
+  ],
+  "tall": 1.91,
+  "turn": 1.4463410913645918,
+  "why": "where nobody treads",
+  "id": "stilt-reed/4a211686e3ac90e0"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170541.7,
+   153485.8,
+   124.6
+  ],
+  "tall": 1.3,
+  "turn": 1.9326332664614723,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3303b508fc0f10d8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167590.6,
+   156092.7,
+   88.7
+  ],
+  "tall": 13.0,
+  "turn": 5.599292208582957,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/2528dd6ef5f84ba5"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168026.8,
+   155973.4,
+   56.3
+  ],
+  "tall": 0.92,
+  "turn": 0.9656068405470687,
+  "why": "where nobody treads",
+  "id": "stilt-reed/18d8ad3fea5ea254"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169840.2,
+   153413.5,
+   -25.7
+  ],
+  "tall": 1.59,
+  "turn": 0.15201763928371198,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b1ea917f77517f2b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170729.6,
+   154473.3,
+   138.6
+  ],
+  "tall": 12.07,
+  "turn": 1.8180502620483043,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e19192729ffef702"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168695.2,
+   156043.0,
+   70.9
+  ],
+  "tall": 1.07,
+  "turn": 3.8877624025700346,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c9593e5dee9a212f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166031.4,
+   153932.0,
+   -17.0
+  ],
+  "tall": 2.28,
+  "turn": 5.559438713122099,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9a65b683c88b5ba5"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166914.7,
+   156409.1,
+   137.9
+  ],
+  "tall": 0.75,
+  "turn": 4.8353420767881445,
+  "why": "where nobody treads",
+  "id": "stilt-reed/4217d8c89c31f1b4"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167216.6,
+   155739.7,
+   4.7
+  ],
+  "tall": 1.56,
+  "turn": 2.764001153989149,
+  "why": "where nobody treads",
+  "id": "stilt-reed/1d0a195c119e7b2b"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169690.0,
+   156095.1,
+   67.4
+  ],
+  "tall": 1.3,
+  "turn": 1.600643296770892,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d816f613543f71d5"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170496.9,
+   155192.1,
+   125.7
+  ],
+  "tall": 13.0,
+  "turn": 2.6238419836590814,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f609dc927ff277ae"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165470.0,
+   155893.0,
+   111.6
+  ],
+  "tall": 13.0,
+  "turn": 0.12458216831091114,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/7d41e0ada4f5b12b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167913.3,
+   155974.5,
+   64.8
+  ],
+  "tall": 0.72,
+  "turn": 1.4416788263892755,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9ad29bcc7b93edca"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167106.0,
+   155815.6,
+   42.1
+  ],
+  "tall": 1.15,
+  "turn": 4.766915069144789,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2b36070bb2926947"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169901.1,
+   154829.6,
+   5.6
+  ],
+  "tall": 1.99,
+  "turn": 4.625886802422281,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e9dd2765c811fadc"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168790.8,
+   156326.2,
+   122.5
+  ],
+  "tall": 0.87,
+  "turn": 1.0678112245049416,
+  "why": "where nobody treads",
+  "id": "stilt-reed/cb0a37cf9ad2479d"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168122.9,
+   156439.7,
+   141.7
+  ],
+  "tall": 0.96,
+  "turn": 5.946723818203559,
+  "why": "where nobody treads",
+  "id": "stilt-reed/62f70e1b23b18359"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168650.8,
+   156511.0,
+   151.3
+  ],
+  "tall": 13.0,
+  "turn": 5.3262362667882215,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/375422b9761c0f54"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170336.0,
+   156293.4,
+   103.3
+  ],
+  "tall": 13.0,
+  "turn": 0.13787411376068542,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/aa44b812cdd80c21"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168104.2,
+   156494.0,
+   150.8
+  ],
+  "tall": 13.0,
+  "turn": 2.848379912808581,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6c54ed7a54d23d4b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170704.1,
+   155707.6,
+   124.0
+  ],
+  "tall": 0.7,
+  "turn": 5.335784659712875,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f6d3d42f6e9a799b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166116.8,
+   154857.0,
+   -40.4
+  ],
+  "tall": 1.67,
+  "turn": 0.3316970812138667,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0c539f6a43194023"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170316.1,
+   154831.8,
+   64.0
+  ],
+  "tall": 11.59,
+  "turn": 0.1611325720663438,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/9e17e5256649004a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167823.8,
+   156161.7,
+   101.4
+  ],
+  "tall": 13.0,
+  "turn": 1.1454436450183767,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/47ac0c07579f8a6d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167963.2,
+   155669.6,
+   -10.3
+  ],
+  "tall": 1.98,
+  "turn": 2.020967318122744,
+  "why": "where nobody treads",
+  "id": "stilt-reed/115dbe1bf20e1541"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166542.0,
+   156054.2,
+   57.6
+  ],
+  "tall": 0.87,
+  "turn": 1.3532876840798846,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f6d48ace96955b86"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169517.8,
+   156098.2,
+   74.2
+  ],
+  "tall": 1.25,
+  "turn": 4.470579813434477,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ec57665f6d7a0a42"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165433.7,
+   154197.5,
+   130.5
+  ],
+  "tall": 12.08,
+  "turn": 1.9340926040371367,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f623a0825c7cf09f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   168687.7,
+   155887.2,
+   44.3
+  ],
+  "tall": 1.56,
+  "turn": 3.1538989221447764,
+  "why": "where nobody treads",
+  "id": "stilt-reed/ea898b77561d477f"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165942.2,
+   155448.1,
+   4.8
+  ],
+  "tall": 1.8,
+  "turn": 3.669349497842756,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b37869979fc2eb19"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166525.7,
+   155904.8,
+   22.5
+  ],
+  "tall": 13.0,
+  "turn": 4.914599691920705,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/b556f682c2630e34"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   166123.2,
+   155870.4,
+   59.7
+  ],
+  "tall": 10.57,
+  "turn": 5.2597690393786,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6488332b28faa9f9"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170227.6,
+   152950.2,
+   73.8
+  ],
+  "tall": 11.47,
+  "turn": 1.0081362421048468,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a7eb056f474f0132"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170301.8,
+   154176.1,
+   93.1
+  ],
+  "tall": 1.2,
+  "turn": 1.3995194982057608,
+  "why": "where nobody treads",
+  "id": "stilt-reed/bd99132bb85ecbcd"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170310.3,
+   156213.6,
+   94.8
+  ],
+  "tall": 0.75,
+  "turn": 0.21563499741492823,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2fdb9ae58de6ee1b"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169642.7,
+   155947.6,
+   40.7
+  ],
+  "tall": 13.0,
+  "turn": 3.1576441529424044,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/64a875293ddb35de"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167556.5,
+   155721.7,
+   -35.4
+  ],
+  "tall": 1.47,
+  "turn": 3.1799901864441087,
+  "why": "where nobody treads",
+  "id": "stilt-reed/90143c2f0e96729c"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169883.5,
+   156693.2,
+   190.6
+  ],
+  "tall": 0.83,
+  "turn": 4.388550756615209,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b7d06467e0389787"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169461.6,
+   156348.3,
+   116.6
+  ],
+  "tall": 0.8,
+  "turn": 5.195497898118666,
+  "why": "where nobody treads",
+  "id": "stilt-reed/5f1e2f1c3633d4e0"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170280.1,
+   153243.9,
+   67.6
+  ],
+  "tall": 13.0,
+  "turn": 5.009475932448438,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/9ec77b68cfcff221"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167078.1,
+   156537.6,
+   144.4
+  ],
+  "tall": 1.3,
+  "turn": 0.24089299788642488,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9de84a0fd5ac3788"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165475.9,
+   156072.5,
+   99.5
+  ],
+  "tall": 13.0,
+  "turn": 2.4185864767198044,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/3b83a1c19c060736"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165538.8,
+   156595.6,
+   178.1
+  ],
+  "tall": 10.26,
+  "turn": 1.2680970989440536,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/1f626c96d983d2a6"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167966.7,
+   155710.2,
+   3.9
+  ],
+  "tall": 1.66,
+  "turn": 2.229600342304218,
+  "why": "where nobody treads",
+  "id": "stilt-reed/956be56b4da85819"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168583.9,
+   155947.5,
+   58.3
+  ],
+  "tall": 13.0,
+  "turn": 4.011234940934831,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d123d112238a6b9a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168651.7,
+   156203.0,
+   100.8
+  ],
+  "tall": 11.94,
+  "turn": 2.6575467214593536,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/5ee4d46aeeb7050a"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165806.4,
+   153619.9,
+   65.9
+  ],
+  "tall": 13.0,
+  "turn": 5.981041416480611,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/5c41b14d2d52807d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167702.8,
+   156592.7,
+   166.3
+  ],
+  "tall": 1.31,
+  "turn": 3.332657489830842,
+  "why": "where nobody treads",
+  "id": "stilt-reed/903ebb62bffc64c8"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165511.1,
+   153766.9,
+   123.6
+  ],
+  "tall": 13.0,
+  "turn": 3.8297433048313385,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/51f93d7e2273b7e8"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166019.3,
+   153185.0,
+   32.0
+  ],
+  "tall": 1.08,
+  "turn": 5.332619593548198,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e128c8f4f90dd01a"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165806.9,
+   154006.6,
+   41.2
+  ],
+  "tall": 1.3,
+  "turn": 4.928016020563327,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c8292a45a738c5af"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167047.9,
+   155606.8,
+   -29.6
+  ],
+  "tall": 1.41,
+  "turn": 4.139511984997661,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0faf32b1e22f5b26"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167887.9,
+   156330.8,
+   122.7
+  ],
+  "tall": 13.0,
+  "turn": 3.944035050484415,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/989d94d2277992e4"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169488.3,
+   156722.5,
+   189.0
+  ],
+  "tall": 13.0,
+  "turn": 2.99822498784071,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/3e60bb8368c9a3eb"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170708.0,
+   154948.9,
+   160.4
+  ],
+  "tall": 0.95,
+  "turn": 5.49870679267552,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9d7a1970708720ab"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165833.6,
+   153377.0,
+   69.5
+  ],
+  "tall": 13.0,
+  "turn": 4.2758679065901,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/6967958935782ead"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170597.9,
+   154860.2,
+   130.7
+  ],
+  "tall": 1.27,
+  "turn": 3.062911802344925,
+  "why": "where nobody treads",
+  "id": "stilt-reed/5f773eb0a94ed642"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165518.6,
+   156313.5,
+   110.3
+  ],
+  "tall": 0.81,
+  "turn": 1.896897981772642,
+  "why": "where nobody treads",
+  "id": "stilt-reed/30d51fdd41ac54cc"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165646.8,
+   153223.4,
+   84.9
+  ],
+  "tall": 1.42,
+  "turn": 0.2821007978846493,
+  "why": "where nobody treads",
+  "id": "stilt-reed/a77030f0e318f2dc"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165381.6,
+   154106.2,
+   142.5
+  ],
+  "tall": 13.0,
+  "turn": 6.105661810096314,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/06e04c260a4c93c7"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167585.6,
+   156000.4,
+   64.9
+  ],
+  "tall": 13.0,
+  "turn": 3.607231102844464,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/e01330268e7bdd43"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170100.8,
+   153499.5,
+   38.5
+  ],
+  "tall": 13.0,
+  "turn": 6.122767744810455,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/23bb4c33404dc772"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170498.1,
+   156166.8,
+   91.6
+  ],
+  "tall": 13.0,
+  "turn": 5.0577017914821125,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ec8178f807eab880"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165778.7,
+   155438.9,
+   51.3
+  ],
+  "tall": 1.19,
+  "turn": 1.0292729401403031,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c359ed11512e1a7b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166026.7,
+   153882.0,
+   -19.8
+  ],
+  "tall": 1.98,
+  "turn": 3.873525770190144,
+  "why": "where nobody treads",
+  "id": "stilt-reed/86ee2e45922dfab7"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   168124.0,
+   156092.7,
+   74.0
+  ],
+  "tall": 1.19,
+  "turn": 4.077519068862876,
+  "why": "where nobody treads",
+  "id": "stilt-reed/f98c85cb97719472"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170122.0,
+   155657.6,
+   46.4
+  ],
+  "tall": 11.05,
+  "turn": 5.054193044353325,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/bcdcd9c793bd48ac"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   170423.3,
+   154143.5,
+   112.3
+  ],
+  "tall": 11.29,
+  "turn": 0.5244657757534167,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/898a5980ea58cf1e"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168208.0,
+   156371.1,
+   132.6
+  ],
+  "tall": 10.93,
+  "turn": 1.9083399649120993,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/16c52d252f3d5f15"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   169270.1,
+   156415.5,
+   135.9
+  ],
+  "tall": 13.0,
+  "turn": 0.46127143879547644,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ef0f26ef4d14bb31"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165362.6,
+   153178.4,
+   125.3
+  ],
+  "tall": 1.04,
+  "turn": 1.5937682154586768,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c48c40f0369cb655"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168814.0,
+   156405.6,
+   137.8
+  ],
+  "tall": 13.0,
+  "turn": 2.1107347532383627,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/239321f99523c788"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165388.5,
+   156313.6,
+   110.9
+  ],
+  "tall": 10.55,
+  "turn": 5.3103288467958265,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/86d4f99025abc040"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166083.3,
+   155893.1,
+   64.2
+  ],
+  "tall": 1.3,
+  "turn": 1.2290805879026563,
+  "why": "where nobody treads",
+  "id": "stilt-reed/091f1d7f0727e658"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165583.0,
+   156620.0,
+   187.8
+  ],
+  "tall": 13.0,
+  "turn": 5.9762274627264045,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/23db10717733933f"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165760.7,
+   153864.0,
+   62.4
+  ],
+  "tall": 1.3,
+  "turn": 4.069573901796781,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b6ab432f436ef20b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167185.5,
+   155807.2,
+   30.0
+  ],
+  "tall": 0.98,
+  "turn": 1.288228401687344,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d692c895fc705437"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167684.4,
+   156400.6,
+   143.5
+  ],
+  "tall": 10.81,
+  "turn": 1.7414780389836326,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/ce05b9794ad82575"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   166412.9,
+   156030.4,
+   48.5
+  ],
+  "tall": 1.01,
+  "turn": 0.5164372909160116,
+  "why": "where nobody treads",
+  "id": "stilt-reed/3108f18319688d9d"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   169718.2,
+   156558.1,
+   174.8
+  ],
+  "tall": 1.08,
+  "turn": 2.9581412861579746,
+  "why": "where nobody treads",
+  "id": "stilt-reed/e52ea0f1e30cdf1a"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165573.7,
+   154431.7,
+   83.3
+  ],
+  "tall": 0.89,
+  "turn": 4.888360099203801,
+  "why": "where nobody treads",
+  "id": "stilt-reed/9a2e63a1bcbdb29b"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166224.7,
+   154096.4,
+   -28.3
+  ],
+  "tall": 1.45,
+  "turn": 3.517246743663284,
+  "why": "where nobody treads",
+  "id": "stilt-reed/35a3a08633511aaa"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167456.7,
+   156596.3,
+   179.3
+  ],
+  "tall": 12.3,
+  "turn": 1.8013650078294263,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/a14eca67cb732e78"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   165597.1,
+   154049.3,
+   98.9
+  ],
+  "tall": 1.3,
+  "turn": 4.365174947001807,
+  "why": "where nobody treads",
+  "id": "stilt-reed/b738d4b4e0c7275a"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   167974.3,
+   155786.3,
+   28.2
+  ],
+  "tall": 1.25,
+  "turn": 4.40209996254586,
+  "why": "where nobody treads",
+  "id": "stilt-reed/2fd775485746fa26"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165297.0,
+   155759.6,
+   158.5
+  ],
+  "tall": 0.78,
+  "turn": 3.8163206257618523,
+  "why": "where nobody treads",
+  "id": "stilt-reed/aaef46a0d68dc02c"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168845.0,
+   156644.6,
+   182.6
+  ],
+  "tall": 13.0,
+  "turn": 0.2165441818528508,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/f23379a5fca45247"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166002.2,
+   154052.5,
+   0.9
+  ],
+  "tall": 1.75,
+  "turn": 2.5561292208614046,
+  "why": "where nobody treads",
+  "id": "stilt-reed/475262597a2a2873"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   170606.1,
+   153395.2,
+   135.0
+  ],
+  "tall": 0.82,
+  "turn": 2.4325929508586843,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c498fd19f57e0803"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   169661.8,
+   155844.2,
+   23.1
+  ],
+  "tall": 1.27,
+  "turn": 5.432474705693334,
+  "why": "where nobody treads",
+  "id": "stilt-reed/d7f00c0d46be24f7"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   166149.4,
+   156691.3,
+   166.7
+  ],
+  "tall": 1.01,
+  "turn": 4.729305317554159,
+  "why": "where nobody treads",
+  "id": "stilt-reed/c92a137904cd9601"
+ },
+ {
+  "kind": "leafy",
+  "at": [
+   165464.9,
+   154245.6,
+   120.9
+  ],
+  "tall": 0.75,
+  "turn": 1.6796070294609795,
+  "why": "where nobody treads",
+  "id": "stilt-reed/0809f9d01de7daa6"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   167141.2,
+   155926.2,
+   53.5
+  ],
+  "tall": 0.59,
+  "turn": 2.6504846227452474,
+  "why": "where nobody treads",
+  "id": "stilt-reed/06e12850a547d9dc"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167439.7,
+   156283.3,
+   119.4
+  ],
+  "tall": 13.0,
+  "turn": 5.0637448144755774,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/d12fef4ae0abdc54"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   168518.5,
+   155959.2,
+   60.5
+  ],
+  "tall": 13.0,
+  "turn": 4.64935271802259,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/8d217f428e8c6dfb"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   167091.1,
+   156396.7,
+   122.3
+  ],
+  "tall": 13.0,
+  "turn": 5.219763455586746,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/4af1f450d46e1705"
+ },
+ {
+  "kind": "fern",
+  "at": [
+   170619.0,
+   153410.6,
+   138.7
+  ],
+  "tall": 0.89,
+  "turn": 0.663437216229609,
+  "why": "where nobody treads",
+  "id": "stilt-reed/42fe20788542d119"
+ },
+ {
+  "kind": "tree",
+  "at": [
+   165490.3,
+   152994.1,
+   105.5
+  ],
+  "tall": 13.0,
+  "turn": 2.501885451284886,
+  "why": "swamp trees and wet ground round the place",
+  "id": "stilt-reed/64131760e5149b85"
+ },
+ {
   "kind": "reed",
   "at": [
    140581.0,
