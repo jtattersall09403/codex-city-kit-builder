@@ -29,9 +29,14 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
         m.lathe("KoMetal", (0, 0, .605), [(.0, .15), (.16, .155)], 14, .22 if cold else .36)
         A_ = np.linspace(0, math.pi, 8)
         craft.rope(m, [(.155*math.cos(t), 0, .81+.22*math.sin(t)) for t in A_], .010, T.WIRE, sides=4, tail=False)
-        for s in (-1, 1):
-            craft.member(m, (s*(r+.12), 0, -.05), (s*(r+.02), 0, 1.36), .05, .05, IRON, "bar", arris=.004)
-        craft.member(m, (-r-.16, 0, 1.36), (r+.16, 0, 1.36), .05, .05, IRON, "bar", arris=.004)
+        bar = lambda P, q: craft.rope(m, smooth(np.array(P, float), 2), q, IRON, "bar", sides=7, tail=True)
+        for s in (-1, 1):                                    # forged standards: each rises from a splayed foot and ends in an open hook that the bar lies in
+            bar([(s*(r+.14), 0, -.05), (s*(r+.13), 0, .5), (s*(r+.10), 0, 1.0), (s*(r+.06), 0, 1.33)], .019)
+            bar([(s*(r+.06), 0, 1.30), (s*(r+.06), -.035, 1.325), (s*(r+.06), -.040, 1.375), (s*(r+.06), -.022, 1.40)], .012)
+            for q in (-1, 1):
+                bar([(s*(r+.13), 0, .16), (s*(r+.135), q*.07, .07), (s*(r+.14), q*.15, .010)], .012)
+            craft.turned(m, (s*(r+.13), 0, .12), (0, 0, 1), [(0, .021), (.012, .030), (.045, .030), (.057, .021)], IRON, "bar", 8)
+        bar([(-r-.20, 0, 1.40), (-r-.16, 0, 1.355), (-r*.5, 0, 1.352), (r*.5, 0, 1.350), (r+.16, 0, 1.355), (r+.20, 0, 1.40)], .016)
         craft.chain(m, [(0, 0, 1.34), (0, 0, 1.02)], IRON, "bar", .08, .010)
     m.hull([(1.1*r*math.cos(a), 1.1*r*math.sin(a), z) for a in A[:-1:2] for z in (0, .22)])
     return m

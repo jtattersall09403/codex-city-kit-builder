@@ -1,2 +1,2 @@
 cd "$(git rev-parse --show-toplevel)"; bash cities/show-kothringi/bench/goall.sh hill,deep,pool,knights,seam > work/scratch/go6.log 2>&1
-O=$PWD/work/explore/show-kothringi; node cities/show-kothringi/bench/big.js $O hill,pool,seam pictures > work/scratch/big1.log 2>&1 & node cities/show-kothringi/bench/big.js $O deep,knights pictures > work/scratch/big2.log 2>&1 & wait; echo finished >> work/scratch/go6.log
+O=$PWD/work/explore/show-kothringi; node cities/show-kothringi/bench/big.js $O hill,seam pictures > work/scratch/big1.log 2>&1 & node cities/show-kothringi/bench/big.js $O pool pictures > work/scratch/big3.log 2>&1 & node cities/show-kothringi/bench/big.js $O deep,knights pictures > work/scratch/big2.log 2>&1 & wait; echo finished >> work/scratch/go6.log

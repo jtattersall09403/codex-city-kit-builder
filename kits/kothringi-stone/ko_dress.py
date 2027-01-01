@@ -11,7 +11,8 @@ from ko_paint import GREEN
 import ko_metal as T
 from lite import cover
 from lite import drape as cloth
-from sheets import hung, leaf
+from sheets import hung as drying
+from sheets import leaf
 
 D = math.pi/180
 CELL = leaf.cells(GREEN)
@@ -20,7 +21,7 @@ CELL = leaf.cells(GREEN)
 def bunch(m, at, L=.45, w=.26, seed=0, dry=.5):
     """A bunch of herbs hung head down by its stalks from `at`, tied with cord: leaves, flowers or seed heads of the drying sheet (sheets/hung.py)."""
     at = np.asarray(at, float)
-    hung.bunch(m, HUNG, at, L*1.15, seed, which=(0, 1, 3, 2)[seed % 4])
+    drying.bunch(m, HUNG, at, L*1.15, seed, which=(0, 1, 3, 2)[seed % 4])
     craft.bind(m, at-[0, 0, .06], (0, 0, 1), .024, 3, OLD, .007)
     craft.rope(m, [at+[0, 0, .07], at-[0, 0, .05]], .006, OLD, sides=3, tail=False)
 

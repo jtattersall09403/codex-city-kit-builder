@@ -7,7 +7,7 @@ import math
 
 import numpy as np
 import shapely as sh
-from shapely.geometry import Polygon
+from shapely.geometry import box, Polygon
 
 from ko_base import (BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
@@ -334,9 +334,26 @@ def corbel(r, z, rise, rings=10, side="both", eye=0., thick=.45, seed=0, door=No
         off = z0+seed*.7                                    # the picture runs on from ring to ring
         U = np.stack([np.stack([A/math.tau*max(1, round(math.tau*r/4.)), np.full(seg+1, (off+w)/k)], -1) for w in (0, L)])
         m.grid(mat, P, U, col, True, back=inn)
+    laid = mat == FIELD and side != "out"                     # its inside is laid stone in relief, in three rises with a dressed course between them; the plain rings lie behind it
+    if laid:
+        for i, (a, b) in enumerate(((0., .42), (.42, .78), (.78, 1.))):
+            T_ = np.linspace(a, b, 24)
+            Q_, Z_ = np.array([max(eye, R(t)) for t in T_]), z+rise*T_
+            V_ = np.r_[0, np.cumsum(np.hypot(np.diff(Q_), np.diff(Z_)))]
+            W_ = math.tau*(Q_[0]*.6+Q_[-1]*.4)
+            def f(s_, v_, Q_=Q_, Z_=Z_, V_=V_, W_=W_):
+                s_, v_ = np.broadcast_arrays(np.asarray(s_, float), np.asarray(v_, float))
+                an, q, h = s_/W_*math.tau, np.interp(v_, V_, Q_), np.interp(v_, V_, Z_)
+                return np.stack([q*np.cos(an), q*np.sin(an), h], -1)
+            n = max(1, round(W_/4.))
+            skin(m, mat, box(0, 0, W_, V_[-1]), f, .5, flip=True, tint=lambda P, s_, v_: (.95-.20*np.clip((P[:, 2]-z)/rise, 0, 1))*(1+.08*wave(P, 1.9, seed)), uv0=(seed*.7, i*1.3), grain=n*4./W_, near=True if z < 2. else "far", seed=seed)
+            if i and Q_[0] > eye+.2:
+                m.add(string(Q_[0]+.02, Z_[0], seed+i))
     for a, b in zip(E, E[1:]):
         ra, rb, za, zb = R(a), R(b), z+rise*a, z+rise*b
-        if side != "out":
+        if laid:
+            ringface(ra+.12, za, max(rb, eye)+.12, zb, True, .30)
+        elif side != "out":
             ringface(ra, za, max(rb, eye)+.05, zb, True, .95-.22*a)
             ringface(max(rb, eye)+.05, zb, max(rb, eye), zb, True, .60)
         if side != "in":
