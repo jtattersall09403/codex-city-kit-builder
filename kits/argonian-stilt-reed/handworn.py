@@ -13,7 +13,7 @@ import weave
 from stock import *  # noqa: F403
 from stock import GOODS, REED, WOOD, YARN, Mesh, V, Z, chance, cover, craft, math, mesh, np, unit, works
 from lite import drape, netting
-from sheets import embers, masonry, metal, net, strand, weathered, wild
+from sheets import embers, masonry, metal, net, strand, tide, weathered, wild
 
 # ------------------------------------------------------------------------------------------------- sheets
 OLD = masonry.Stone(base=(112, 65, 47), pale=(126, 82, 62), joint=(132, 119, 98), others=(((120, 71, 51), .24), ((100, 59, 45), .22), ((126, 82, 62), .10), ((84, 54, 45), .07)), grain="rock_01",
@@ -51,17 +51,20 @@ stock.PAINT.update({
     "SrRust": (lambda: metal.metal(metal.Metal(base=(52, 54, 58), bright=(108, 110, 112), skin=(35, 36, 39), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.27, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
     "SrNet": (net.fine, 1.),
     "SrSeine": (lambda: net.fine(1024, 9, thick=.0092, mesh=.07), 1.),          # the same net for what hangs far off: thin twine is gone from a small picture of it
+    "SrTide": (tide.tide, 2.),          # what grows where the water comes and goes, cut out: lite/tideline.py
     "SrFlake": (lambda: weathered.flaked(rim=1.), 2.),
     "SrCoals": (lambda: embers.embers(seed=8, heat=.56, ash=.35), 1.)})
+stock.LOOKS["SrTide"] = dict(gloss=45, spec=.35, cutout=True, two=True)
 stock.LOOKS["SrCoals"] = dict(gloss=10, spec=.05, glow=.9)
-stock.SIZE.update(SrCoal=2048, SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048)
+stock.SIZE.update(SrCoal=2048, SrSear=2048, SrHearth=2048, SrBlind=2048, SrQuay=2048, SrTide=2048)
 stock.LOOKS.update({"SrSear": dict(gloss=26, spec=.24, solid="wood"), "SrCoal": dict(gloss=20, spec=.14, solid="wood"), "SrRiver": dict(gloss=30, spec=.25), "SrQuay": dict(gloss=24, spec=.22), "SrBlind": dict(gloss=20, spec=.2, solid="wood"), "SrHearth": dict(gloss=22, spec=.16), "SrRust": dict(gloss=20, spec=.16), "SrNet": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrSeine": dict(gloss=12, spec=.12, solid="cloth", cutout=True, two=True), "SrFlake": dict(gloss=18, spec=.15, solid="wood", cutout=True)})
-stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrSeine": 1., "SrFlake": 2.})
+stock.mesh.TILE.update({"SrCoal": 2., "SrSear": 2., "SrHearth": 2., "SrBlind": 1., "SrQuay": 4., "SrRiver": 2., "SrRust": .5, "SrNet": 1., "SrSeine": 1., "SrFlake": 2., "SrTide": 2.})
 RUSTY = craft.Stock("SrRust", {k: (a+.004, b-.004) for k, (a, b) in metal.ROWS.items()}, metal.METRES, "iron", whole=metal.EDGED)
 
 
 SKINNED = stock.BEAST
 CORK = craft.Stock("SrClay", dict(all=(.25, .37)), 4., "stone")
+TIDE = tide.stock("SrTide")          # moss, shells and scum at the water line
 KNOT = netting.stock("SrSeine")          # what is let go and settles
 
 

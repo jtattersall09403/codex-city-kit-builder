@@ -4919,16 +4919,100 @@
    148
   ]
  },
- "ARGSrdY_Weed3": {
-  "model": "Argonia\\StiltReed\\ARGSrdY_Weed3.nif",
+ "ARGSrdY_Tide2": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Tide2.nif",
   "sig": "STAT",
   "obnd": [
-   32,
-   -8,
    -11,
-   303,
-   4,
-   19
+   -34,
+   -2,
+   97,
+   0,
+   33
+  ]
+ },
+ "ARGSrdY_Tide3": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Tide3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -36,
+   -2,
+   97,
+   0,
+   33
+  ]
+ },
+ "ARGSrdY_Tide4": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Tide4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -36,
+   -2,
+   97,
+   0,
+   33
+  ]
+ },
+ "ARGSrdY_Tide5": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_Tide5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -34,
+   -2,
+   0,
+   0,
+   33
+  ]
+ },
+ "ARGSrdY_TideStair": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_TideStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -97,
+   -2,
+   158,
+   67,
+   28
+  ]
+ },
+ "ARGSrdY_TideStairW": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_TideStairW.nif",
+  "sig": "STAT",
+  "obnd": [
+   120,
+   -127,
+   -2,
+   151,
+   126,
+   12
+  ]
+ },
+ "ARGSrdY_TideW": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_TideW.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -30,
+   -2,
+   350,
+   1,
+   33
+  ]
+ },
+ "ARGSrdY_TideLegs": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_TideLegs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2247,
+   -472,
+   -2,
+   -2032,
+   -288,
+   35
   ]
  },
  "ARGSrdY_Moor": {

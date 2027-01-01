@@ -47,3 +47,5 @@
 | Chain links of eight sides read as hexagons | `handworn.links`: straight sides, half-round ends, thin bar |
 | A line of washing across the room was seen edge-on | Turned across the eye at the room's first view, each piece hung from two pegs |
 | A shaft with the marsh's own water in it read as a pale plate | Peat-black water of its own just over the water line, split props afloat in it |
+| A quay set on separate legs and vaults read as a deck with dark holes under it | One solid front of stone to the harbour floor, low arches cut through it, the ring set in the wall, a worn coping run along it |
+| Weed made as strands at a wall's foot read as a green fringe on a clean wall | `tideline.wall` at the foot and over the feet of the arch rings; no proud stones within half a metre of the water, for they stand out of the film bare |

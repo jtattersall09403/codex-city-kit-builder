@@ -5,6 +5,7 @@ import hang
 import handworn
 import shore
 import mason
+from lite import tideline
 
 ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, wall="matband", seed=31)
 NB, BAYW, X0 = 5, 4.8, -26.
@@ -167,7 +168,7 @@ def quayfront(seed=0, w=4.8, deep=2.8, half=1.3, spring=-.34, rise=1.0, low=-3.)
         craft.member(m, V(w/2+s*(half+.17), -deep+.10, spring-.16), V(w/2+s*(half+.17), -deep+.10, spring+.02), .42, .40, old.STONE, "all", arris=.025, col=np.array([.60, .64, .50]), up=(0, 1, 0), seed=s+seed)
     for k in range(9):
         x = R.choice([R.uniform(.25, .75), R.uniform(w-.75, w-.25)]) if k % 3 else w/2+R.uniform(-.9, .9)
-        z = R.choice([.12, .38, .64]) if k % 3 else .88
+        z = R.choice([.56, .61, .66]) if k % 3 else .88
         l = R.uniform(.34, .56)
         craft.member(m, V(x-l/2, -deep+.07, z), V(x+l/2, -deep+.07, z), .22, .21, old.STONE, "all", arris=.03, col=np.array([.74, .76, .60])*R.uniform(.75, 1.1), seed=k+9*seed)
     x = 0.          # the coping, each stone its own length, its edge worn
@@ -213,6 +214,39 @@ def quaystair(w=1.9, low=-3.):
                 c = np.clip(old._weather(P, .22)*.62*np.array([.80, .84, .66]), 0, 1)
                 uv = [(p[0]/4+.1, p[2]/4) for p in P]
                 m.quad(WHITE, *(P if s < 0 else P[::-1]), uv if s < 0 else uv[::-1], c if s < 0 else c[::-1])
+    return m
+
+
+def tidequay(left=True, right=True, seed=0, half=1.3, spring=-.34, rise=1.0, w=4.8):
+    """What grows at the foot of the quay's front where two of its bays meet (x = 0, the face at y = 0): on the wall from arch to arch, and up the feet of the two rings. left, right: which bays there are."""
+    m = Mesh()
+    grow = dict(crust=handworn.TIDE, leaf=REED)
+    a = w/2-half-.10
+    tideline.wall(m, (-a*left, -.006, 0), (1, 0), (0, -1), a*(left+right), .42, seed=seed, shells=.7, **grow)
+    for s, on in ((-1, left), (1, right)):
+        if on:
+            ring = lambda q, z, s=s: V(s*(w/2-(half+.31-.31*q)*math.sqrt(max(0., 1-((z-spring)/(rise+.15))**2))), -.088, z)
+            tideline._rest(m, ring if s > 0 else lambda q, z, r=ring: r(1-q, z), lambda q: V(0, -1, 0), .31, .34, False, None, REED, None, seed+5+s, .9, 1., .5, 1., 1., None, None, None, handworn.TIDE)
+    return m
+
+
+def tidesteps(w=1.9, run=.36, at=1.8, side=-1, cheek=True):
+    """What grows on the last steps out of the water and, with cheek, on the wall under a stair that runs along x."""
+    m = Mesh()
+    grow = dict(crust=handworn.TIDE, leaf=REED)
+    tideline.wall(m, (at+.028, -w/2, 0), (0, 1), (1, 0), w, .15, seed=4, shells=.4, **grow)
+    if cheek:
+        y = side*(w/2+.004)
+        tideline.wall(m, (0, y, 0), (1, 0), (0, side), at-2*run, .36, seed=5, **grow)
+        tideline.wall(m, (at-2*run, y, 0), (1, 0), (0, side), 2*run-.02, .15, seed=6, **grow)
+    return m
+
+
+def tidelegs(meshes, spots, r=.34):
+    """What grows on piles that stand in the water, each as thick as it was built."""
+    m = Mesh()
+    for i, (x, y) in enumerate(spots):
+        tideline.pile(m, (x, y, 0), tideline.girth(meshes, (x, y)), .45, crust=handworn.TIDE, leaf=REED, seed=i+3)
     return m
 
 

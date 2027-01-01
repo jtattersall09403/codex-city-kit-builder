@@ -13062,6 +13062,110 @@
 ],
 "radius": 85.1
 },
+"ARGSrdY_Tide2": {
+"triangles": 686,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+43.0,
+-17.1,
+15.6
+],
+"radius": 58.7
+},
+"ARGSrdY_Tide3": {
+"triangles": 1385,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+0.0,
+-17.7,
+15.6
+],
+"radius": 99.7
+},
+"ARGSrdY_Tide4": {
+"triangles": 1372,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+0.0,
+-17.8,
+15.6
+],
+"radius": 99.7
+},
+"ARGSrdY_Tide5": {
+"triangles": 699,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+-48.3,
+-17.2,
+15.3
+],
+"radius": 53.9
+},
+"ARGSrdY_TideLegs": {
+"triangles": 1975,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+-2139.6,
+-380.2,
+16.7
+],
+"radius": 141.5
+},
+"ARGSrdY_TideStair": {
+"triangles": 1676,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+78.7,
+-15.0,
+12.9
+],
+"radius": 114.2
+},
+"ARGSrdY_TideStairW": {
+"triangles": 1619,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+135.6,
+-0.2,
+4.9
+],
+"radius": 127.2
+},
+"ARGSrdY_TideW": {
+"triangles": 2446,
+"sheets": [
+"SrReed",
+"SrTide"
+],
+"middle": [
+175.0,
+-14.8,
+15.4
+],
+"radius": 176.4
+},
 "ARGSrdY_TrapHung0": {
 "triangles": 1020,
 "sheets": [

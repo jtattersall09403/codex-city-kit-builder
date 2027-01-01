@@ -8,6 +8,7 @@ import handworn
 import shore
 import fittings
 import mason
+from lite import tideline
 
 
 def potplants(s, name, spots, z, seed=0):
@@ -282,9 +283,13 @@ def harbour(s, g):
         s.put("Y_NetHeap", lambda: handworn.seineheap(2.0, 1.5, .78, 4, .15), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
     s.put("Y_CasesE", lambda: fittings.cases([(0, 0, 0, .1, (1.1, .7, .6)), (1.2, .1, 0, -.2, (.9, .65, .55)), (.5, .05, .62, .05, (.9, .6, .5)), (-1.0, .3, 0, .6, (.8, .6, .5))], 3), (17.2, 1.8, g(17.2, 1.8)-.02), .35, "cases off the last lighter")
     s.put("Y_Slip2", lambda: shore.rungs(7.4, 2.1, 1.85, 3), (6.9, -3.7, -.52), .40, "the slip up to the house: beams, planks and stakes")
-    s.put("Y_Weed3", lambda: base.many([lambda m: mason.weed(m, (.5, -.02), (BAYW-.5, -.02), .22, 34, .34, 3)]), (X0+BAYW*2, -2.82, 0), 0, "weed at the tide's edge")
-    for i in (3, 4):
-        s.put("Y_Weed3", None, (X0+BAYW*i, -2.82, 0), 0, f"weed at the tide's edge {i}")
+    for i in (2, 3, 4, 5):          # what the water leaves: on the quay's front, on the stairs, on the piles that stand in it
+        s.put(f"Y_Tide{i}", lambda i=i: harbour_.tidequay(i > 2, i < 5, i), (X0+BAYW*i, -2.8, 0), 0, f"moss and shell at the quay's foot {i}")
+    s.put("Y_TideStair", harbour_.tidesteps, (X0+BAYW*5, -1.72, 0), 0, "moss and shell on the broad stair")
+    s.put("Y_TideStairW", lambda: harbour_.tidesteps(3.6, .34, 1.7, cheek=False), (X0+2.4, -4.2, 0), -math.pi/2, "moss and shell on the water stairs")
+    s.put("Y_TideW", lambda: base.many([lambda m: tideline.wall(m, (0, 0, 0), (1, 0), (0, -1), 5.0, .42, crust=handworn.TIDE, leaf=REED, seed=8)]), (X0+4.55, -4.206, 0), 0, "moss and shell at the west quay's foot")
+    legs = ((X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6))
+    s.put("Y_TideLegs", lambda: harbour_.tidelegs([(frame.piles(legs, -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0))], legs), (0, 0, 0), 0, "moss and shell on the legs of the quay's timber end")
 
     def moor():          # the slip boat's line to its post
         m = Mesh()
