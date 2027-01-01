@@ -195,7 +195,7 @@ def silk(n=1024):
     felt = field.ease(k(51, 2, 14, 1.2, stretch=.5)+.4*k(52, 14, 80, .8), -1.0, .6)
     y = np.arange(n)[:, None]/n
     thick = y < .5
-    a = np.where(thick, np.clip(.9*felt+T*.9, 0, 1), np.clip(.75*field.ease(k(53, 2, 12, 1.2, stretch=.5), .1, 1.5)+T, 0, 1))
+    a = np.where(thick, np.clip(.9*felt+T*.9, 0, 1), np.clip(.23*field.ease(k(53, 2, 12, 1.2, stretch=.5), .1, 1.5)+1.29*T, 0, 1))
     foot = np.where(thick, y/.5, (y-.5)/.5)
     rag = foot+.10*k(54, 3, 40, .9, stretch=9.)[n//2:n//2+1]
     a = np.where(rag > .90, a*np.clip((1.02-rag)/.12, 0, 1), a)

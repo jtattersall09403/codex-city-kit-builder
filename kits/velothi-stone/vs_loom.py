@@ -2,7 +2,8 @@
 import math
 import numpy as np
 
-from vs_stock import ASH, TRIM, SILK, Z, ROPE, Mesh, craft, curve, sweep, tube, unit
+from lite import grown
+from vs_stock import ASH, DARK, TRIM, SILK, Z, ROPE, Mesh, craft, curve, sweep, tube, unit
 from vs_overgrowth import _leaf
 
 
@@ -12,6 +13,8 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
     rng=np.random.default_rng(seed)
     a,b,c,d=np.array(outline,float)
     n=40
+    if burnt:
+        heavy=False
     u,v=np.meshgrid(np.linspace(0,1,n+1),np.linspace(0,1,17))
     x,y=u[...,None],v[...,None]
     top=a+x*(b-a)
@@ -123,18 +126,25 @@ def rib_shell(index,side):
     # Carve the unbroken outer arris in one run. Let a few creepers
     # trail round the drip rather than rooting through the relief.
     sweep(m,TRIM,front,width+.065+wear,.193+wear,out,.91+3*wear,band="scallop",fracture=loss*.65)
-    for j in range(4,len(path)-1,3):
-        if rng.random()>.51:
-            continue
-        base=front[j]+.091*out[j]-[0.,width[j]*.5,0.]
-        t=np.linspace(0.,1.,12)
-        fall=rng.uniform(.28,.86)
-        curl=rng.uniform(-.135,.135)
-        trail=base+np.stack([curl*np.sin(5*t),-.264*(1.-np.exp(-12*t)),-fall*t],1)
-        tube(m,ASH,trail,.021-.014*t,5,(.32,.41,.08))
-        for k in range(3,11,2):
-            _leaf(m,rng,trail[k],(-1)**(k//2)*rng.uniform(.72,1.32),
-                  rng.uniform(.081,.158),rng.uniform(-.57,.38),False)
+    # A root runs up from the silt in the wet seam between the outer
+    # moulding and the rib. Twigs emerge from this strand, never from ashlar.
+    if side<0 or index in (0,2):
+        base=path+(.45*depth[:,None]-.044)*out
+        base[:,1]-=.4*width+.143
+        base+=.045*np.sin(t[:,None]*17+index)*out
+        end=len(base)-1 if broken else rng.integers(12,20)
+        vine=curve(base[:end],3)
+        grown.root(m,vine,.089,.006,DARK,row="beam1",moss=.61,seed=321+index,flare=.35)
+        for j in range(6,len(vine)-3,5):
+            centre=vine[j]
+            length=rng.uniform(.16,.41)
+            u=np.linspace(0,1,7)[:,None]
+            branch=centre+length*u*(rng.choice((-1.,1.))*.59*out[j//3]
+                     -[0.,.44,.18])-length*.49*u*u*Z
+            grown.root(m,branch,.024,.004,DARK,row="beam0",moss=.41,seed=98+j)
+            for k in (1,2,4,6):
+                _leaf(m,rng,branch[k],(-1)**(k//2)*rng.uniform(.47,1.42),
+                      rng.uniform(.107,.231),rng.uniform(-.51,.47),False)
     return m
 
 

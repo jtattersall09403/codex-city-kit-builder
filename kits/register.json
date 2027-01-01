@@ -751,7 +751,7 @@
    ],
    "pieces": "869 models from adjustable towers, vaulted halls, domes, arches, stairs, burial fronts, working farms, broken courts and their fittings. 17 furnishing sets with 86 measured loose and held items.",
    "take": "Use kits/velothi-stone/USE.md for snap rules and examples. Start from a storey or a bay. Choose furnishings by space and seed with vs_furnish.furnish. The five assemblies in cities/show-velothi join each outer door to an interior. The review build is at export/show-velothi. Match the source commit to made_at in its manifest.",
-   "cost": "The heaviest block contains 402,266 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 402,266 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow."
+   "cost": "The heaviest block contains 400,922 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 400,922 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow."
   },
   {
    "id": "ayleid-white",

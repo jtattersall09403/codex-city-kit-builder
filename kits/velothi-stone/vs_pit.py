@@ -28,7 +28,7 @@ def _ring(m, c, normal, r=.133):
         craft.turned(m, boss+side*.094*t, normal,
                      [(0, .021), (.028, .023), (.042, .014)], FE, "bar", 6)
     tube(m, METAL, [c+.061*normal+r*(t*math.cos(a)+Z*math.sin(a))
-                    for a in np.linspace(0, math.tau, 21)], .033, 7)
+                    for a in np.linspace(0, math.tau, 29)], .033, 7)
 
 
 class _Course(Face):
@@ -109,7 +109,7 @@ def _ramp(m, r, depth, width, R):
         m.hull(np.vstack([ends, ends-.52*Z]))
         # A broad parapet of battered masonry with a narrower, worn cap.
         for k, (lo, hi, front, back, material) in enumerate((
-                (-.055, .48, .008, .31, WALL), (.455, .63, -.058, .371, TRIM))):
+                (-.055, .48, .008, .31, WALL), (.455, .63, -.058, .371, FLOOR))):
             u = axis[j:j+2]
             foot = inner_edge[j:j+2]
             arris = R.uniform(.015,.047) if k else .026
@@ -130,15 +130,11 @@ def _ramp(m, r, depth, width, R):
                 nxt = (q+1)%6
                 v = math.dist(sec[q], sec[nxt])
                 if k:
-                    # Each cap bears one complete carved web. The two
-                    # narrow arrises pick out the edge over the drop.
-                    u0, u1 = j/5, (j+1)/5
-                    if q == 3:
-                        v0, v1 = strip(("names","plain","web","plain")[j//5%4])
-                    elif q in (1, 5):
-                        v0, v1 = strip("rib")
-                    else:
-                        v0, v1 = row("plain", .1), row("plain", min(.94, .1+v/.32))
+                    # The worn coping is floor stone. Carry one metre scale
+                    # across all six faces, including the narrow bevels.
+                    u0,u1=steps[j:j+2]*STEP*inner/3.4
+                    seam=sum(math.dist(sec[i],sec[i+1]) for i in range(q))
+                    v0,v1=.14+seam/3.4,.14+(seam+v)/3.4
                 else:
                     u0, u1 = steps[j:j+2]*STEP*inner/4
                     v0, v1 = sec[q][1]/4, sec[nxt][1]/4
@@ -153,8 +149,14 @@ def _ramp(m, r, depth, width, R):
         if j % 5 == 2:
             # Fold a bronze cramp over the cap at each pair of tether rings.
             c, v = foot.mean(0), unit(u.sum(0))
-            craft.member(m, c-.07*v+.627*Z, c+.38*v+.627*Z, .082, .045,
+            craft.member(m, c-.123*v+.623*Z, c+.436*v+.623*Z, .133, .058,
                          BRZ, "plate", arris=.006)
+            for d,off in ((v,.4),(-v,-.096)):
+                shoe=c+off*v
+                craft.member(m,shoe+.647*Z,shoe+.389*Z,.134,.072,
+                             BRZ,"plate",up=d,arris=.007)
+                craft.turned(m,shoe+.533*Z-.123*d,d,[(0,.022),(.156,.026),
+                             (.161,.041),(.173,.04),(.181,.026)],FE,"bar",12)
         rail = np.vstack([foot, foot+.32*u])
         m.hull(np.vstack([rail, rail+.63*Z]))
         if j % 5 == 2:
@@ -303,6 +305,7 @@ def brackets(index):
         for side in (-1,1):
             tip=c*4.23+(h-.64)*Z+edge*.195*side
             craft.member(m,tip,tip+c*.65-.09*Z,.091,.145,made.STONE,"rib",arris=.024)
+            vs_wall._spalled(m,tip+.075*c-.11*Z,(.25,.61,.22),j*STEP,.01*side,.84,202+j+side)
             vs_wall._spalled(m,c*6.06+(h-1.32)*Z+side*.49*edge,
                              (.49,.44,.53),j*STEP,.09*side,.57,185+j*5+side)
         for k in range(4):
@@ -329,30 +332,17 @@ def well_lip(i):
 
 def gossamer(corners,sag,seed):
     """A free web across the well mouth. Each cross thread lands on a radial."""
-    m=Mesh()
+    # Thin dust caught on the upper part of the span. A fan of
+    # trailing threads follows gravity to the far side of the well.
     rng=np.random.default_rng(seed)
     a,b,c,d=np.asarray(corners,float)
-    rim=[]
-    for p,q in ((a,b),(b,c),(c,d),(d,a)):
-        for t in np.linspace(0,1,7,endpoint=False):
-            rim.append((1-t)*p+t*q-.19*math.sin(t*math.pi)*Z)
-    rim=np.array(rim)
-    mid=rim.mean(axis=0)-Z*sag
-    q=np.linspace(.012,1.,16)[:,None,None]
-    grid=mid+(rim-mid)*q-Z*np.sin(math.pi*q)*rng.uniform(.16,.54,(1,len(rim),1))
-    for line in grid.transpose(1,0,2):
-        tube(m,made.ASH,line,rng.uniform(.0028,.0072),3,(1.65,1.61,1.49))
-    for j,line in enumerate(grid):
-        for p,v in zip(line,np.roll(line,-1,axis=0)):
-            if j!=len(grid)-1 and rng.random()<.46:
-                continue
-            t=np.linspace(0,1,5)[:,None]
-            arc=p+(v-p)*t
-            belly=Z*np.sin(math.pi*t)*np.linalg.norm(p-v)
-            tube(m,made.ASH,arc-belly*rng.uniform(.08,.29),
-                 .006 if j==len(grid)-1 else .0035,3,(1.49,1.46,1.38))
-            if j>6 and rng.random()<.52:
-                tube(m,made.ASH,arc-belly*rng.uniform(.31,.49),.0028,3,(1.47,1.42,1.31))
+    m=made.silk([a,b,c,d],sag*.67,"thin",seed,26,burnt=True,cords=False)
+    t=np.linspace(0,1,25)[:,None]
+    for start,end in ((a,c),(b,d),(a,b),(c,d)):
+        for j in range(3):
+            belly=sag*rng.uniform(.52,1.31)
+            line=start+(end-start)*t-Z*belly*4*t*(1-t)
+            tube(m,made.ASH,line,.0047 if not j else .0025,3,(1.29,1.31,1.26))
     return m
 
 
@@ -401,7 +391,7 @@ def collars(drop,h,opened):
             craft.turned(m,p-.088*Z,Z,[(0,.041),(.024,.05),(.036,.041),
                          (.14,.041),(.152,.05),(.176,.041)],BRZ,"plate",7)
             craft.turned(m,p+.034*d,d,[(0,.025),(.031,.029),(.044,.016)],BRZ,"plate",7)
-        t=np.linspace(0,math.pi/2,10)[:,None]
+        t=np.linspace(0,math.pi/2,17)[:,None]
         tube(m,METAL,.545*np.sin(t)*d-(drop+.45*(1-np.cos(t)))*Z,.03,7)
     for dz in (h-.121,h+.012):
         tube(m,METAL,[.548*ray(i)-(drop+dz)*Z for i in np.linspace(0,16,41)],.028,6)
@@ -423,7 +413,7 @@ def windlass():
     path.append(.37*x-.38*Z)
     for a in np.linspace(0,math.tau*1.25,36):
         path.append(centre-.239*(math.cos(a)*x+math.sin(a)*Z)+.02*a*y)
-    craft.chain(m,path,FE,"bar",link=.195,bar=.029)
+    craft.chain(m,path,FE,"bar",link=.185,bar=.028)
     craft.turned(m,path[-1]-.057*y,y,[(0,.042),(.027,.055),(.114,.043)],FE,"bar",9)
     for side in (-1,1):
         p=centre+side*.27*y
