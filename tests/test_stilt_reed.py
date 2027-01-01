@@ -265,3 +265,17 @@ def test_shop_tie_beams_clear_the_stair_even_when_they_have_no_collision():
         for triangles,*_ in lake.lintels(h).merged().values():
             overlap = (triangles.max(axis=1)>low) & (triangles.min(axis=1)<high)
             assert not overlap.all(axis=1).any()
+
+
+def test_distant_post_binding_round_at_game_detail():
+    import lake
+    import weave
+    from stock import REED
+    with weave.seen(False):
+        tree = lake.trunk(top=5.45)
+        rail = lake.shop_stair()
+    cord = tree.merged()[REED.mat][0]
+    # A chord across the bark disappears from the water approach.
+    midpoints = cord.mean(axis=1)
+    assert np.linalg.norm(midpoints[:,:2],axis=1).min() > .52*.93-.012
+    assert rail.count < 6000

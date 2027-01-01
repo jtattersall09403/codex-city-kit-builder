@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, CraneHouse and InkHouse passed at 95. CraneHouse export d229f3db is sent. SailHouse scored 86 to 92. lake.py now includes the loft guard and midrail. The actual belay path is in finery.py. The chart, shelf and InkHouse chair have moved and placements pass. Next rebuild the revised rooms, redraw and verify while reading the exterior.
+In hand, lake-table scored 76 to 89. All six lake regression checks pass including a new check on outdoor rope clearance. The trunk uses 5394 triangles. Upper room and crane changes are still building separately. Next read the six new interiors and build the separate exterior changes now in lake.py, house.py, lakefront.py and frame.py.
 
 ## For the lead
 

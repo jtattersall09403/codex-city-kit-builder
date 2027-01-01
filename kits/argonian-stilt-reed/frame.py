@@ -205,7 +205,7 @@ def walk(l=4.8, w=1.8, who=RIVER, rails="", seed=0, worn=0., rise=0., sag=0.):
     return m
 
 
-def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0, nosing=False):
+def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0, nosing=False, wharf=False):
     """A stair along x from the deck at 0 up to a deck `rise` higher at x = run (as long as it is high). Treads let into two strings."""
     run = run or rise
     m = Mesh()
@@ -213,7 +213,15 @@ def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0, nosing=False
     n = max(3, round(rise/.24))
     for i in range(1, n):
         x, z = run*(i-.5)/n+.04, rise*i/n
-        craft.member(m, (x, -w/2-.04, z-.03), (x, w/2+.04, z-.03+R.uniform(-.006, .006)), run/n+.05, .078, who.wood, R.choice(works.BOARDS), arris=.014, col=R.uniform(.8, 1.1), seed=i)
+        if wharf:
+            left,right=-w/2-.04,w/2+.04
+            if i%2: left,right=right,left
+            craft.member(m,(x,left,z-.038),(x,right,z-.038),run/n+.05,.076,who.wood,
+                         "board"+str(i%2),arris=.008,col=R.uniform(.77,1.1),seed=i+seed)
+            for y in (-w/2+.06,w/2-.06):
+                works.pole(m,(x,y,z-.104),(x,y,z+.004),.018,who.wood,sides=6)
+        else:
+            craft.member(m, (x, -w/2-.04, z-.03), (x, w/2+.04, z-.03+R.uniform(-.006, .006)), run/n+.05, .078, who.wood, R.choice(works.BOARDS), arris=.014, col=R.uniform(.8, 1.1), seed=i)
         m.solid((x, 0, z-.07), (run/n+.05, w, .14))
     if nosing:          # The upper deck ends at x=run, without a projecting board.
         depth = run/n-.048

@@ -69,7 +69,7 @@ def build():
                     ("Mid",[(x,y) for x in (-5.8,-3.79) for y in (-3.36,-1.8,2.18)]+[(-1.43,.21),(-1.43,2.16)],TURN)]:
         put(k,lambda:frame.piles(pts,-3.,COAST,water=0.,r=.16,top=z-.21,brace=False),0,0,0)
     for k,y,z,run in (("FromBoat",-3.6,PIER,3.6),("ToStreet",2.4,TURN,2.4)):
-        put(k,lambda:frame.stair(2.7,run,1.82,COAST,nosing=True),-2.4,y,z,math.pi/2)
+        put(k,lambda:frame.stair(2.7,run,1.82,COAST,nosing=True,wharf=True),-2.4,y,z,math.pi/2)
     for k,h in HOUSES.items():
         x,y,z,a = AT[k]
         put(k,lambda:outside(h,floor=False),x,y,z+.01,a,kind="building")

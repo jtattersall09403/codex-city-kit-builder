@@ -54,9 +54,16 @@ def trunk(top=5.4, foot=-3., r=.52, state="sound", seed=0):
             splay = g.uniform(.78,1.26)
             knee = g.uniform(.64,1.24)
             sweep = np.cross(Z,u)*g.uniform(-.28,.28)
-            path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.63,min(1.9,top*.9)),(1.12,1.05),(1.37,.62),(1.97,.13),(2.24,-.37),(2.6,foot))]
-            grown.root(m,path,r*g.uniform(.28,.46),.055,DARK,row="beam0",moss=.67,seed=seed+i)
-        weave.lash(m,(0,0,top-.39),Z,r*.93,n=5,rope=.025,per=32)
+            path = [u*r*d*(splay if d>1.2 else 1)+sweep*max(0,d-1)+Z*(h*knee if 0<h<1.5 else h) for d,h in ((.22,min(2.24,top*.9)),(.72,1.45),(1.04,1.09),(1.37,.62),(1.73,.32),(1.97,.13),(2.24,-.37),(2.6,foot))]
+            grown.root(m,path,r*g.uniform(.28,.46),.055,DARK,row="beam"+str(i%2),
+                       moss=.95,col=(.72,.85,.56),seed=seed+i)
+            if i%2==0:
+                fork=[path[2]*.83,path[3],path[4]+np.cross(Z,u)*.17,
+                      path[5]+np.cross(Z,u)*.36,path[6]+np.cross(Z,u)*.48]
+                grown.root(m,fork,r*.19,.028,DARK,row="beam1",moss=.9,seed=i+31,sides=6)
+        # The five-sided distant wrap cuts inside a half-metre post.
+        with weave.seen(True):
+            weave.lash(m,(0,0,top-.39),Z,r*.93,n=4,rope=.027,per=24,sides=4,across=1)
     return m
 
 
@@ -97,7 +104,7 @@ def narrow(front, w=4.2, depth=5.4, seed=0):
     return House(COAST,square(w,depth),[Door(0,door),*wins],high=2.6,floors=2,
                  roof="tile",over=.18,pitch=(.88,1.04,.92,1.11,.96)[front],
                  wall="lime" if front in (1,2,4) else "plaster",seed=seed,
-                 continuous=True,drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
+                 recessed=True,continuous=True,drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
 
 
 def tile_height(h,x,y):
@@ -209,7 +216,7 @@ def crane_house(w=4.2, depth=4.2, seed=100, hatch=(-.78,-.18,.78,1.44)):
         raise ValueError("leave a working ledge and a clear entry")
     return House(COAST,square(w,depth),[Door(0,w/2),Win(1,depth/4.2),
                  Win(2,w/2,wide=1.6),Win(3,depth*2/4.2)], high=2.85,roof="striped",
-                 wall="plank",over=.42,hatch=hatch,seed=seed)
+                 wall="plank",recessed=True,over=.42,hatch=hatch,seed=seed)
 
 
 def taproom(w=7.2, depth=5.4, seed=102):
@@ -217,7 +224,7 @@ def taproom(w=7.2, depth=5.4, seed=102):
     from house import House, Door, Win, square
     return House(COAST,square(w,depth),[Door(1,depth/2),Win(0,w/4,wide=w*2.1/7.2,high=1.1),
                  Win(0,3*w/4,wide=w*2.1/7.2,high=1.1),Win(3,depth/2,wide=1.4),Win(2,w*1.6/7.2)],
-                 roof="tile",pitch=.58,high=2.75,over=.48,wall="plaster",seed=seed)
+                 roof="tile",pitch=.58,high=2.75,recessed=True,over=.48,wall="plaster",seed=seed)
 
 
 def bearer(length, seed=0):
@@ -374,3 +381,36 @@ def lifting_room_trim(w=4.2,d=4.2):
             x,y=np.array(a)*(1-t)+np.array(b)*t
             craft.member(m,(x,y,.03),(x,y,.73),.106,.135,WOOD,"beam1",seed=i)
     return m
+
+
+def reveal(m,p,u,n,w,t,serving,seed):
+    """Exterior window recess. A serving sill or paired transoms in front of a dark room."""
+    import hang
+    g=np.random.default_rng(seed)
+    at=lambda x,y,z:p+u*x-n*y+Z*z
+    for side in (-1,1):
+        for j in range(3):
+            a=side*(w/2+.016)
+            craft.member(m,at(a,.096+.19*j,0),at(a,.096+.19*j,t),.196,.043,
+                         DARK,"board1",up=u,seed=j,col=.53)
+    for z in (-.025,t+.022):
+        for j in range(3):
+            craft.member(m,at(-w/2,.088+.195*j,z),at(w/2,.088+.195*j,z),
+                         .202,.05,WOOD,"board0",seed=seed+j,col=.76)
+    if serving:
+        # Stacked bowls and glazed jugs on the serving ledge.
+        for i,k in enumerate(("jar","cup","stack","dish","gourd")):
+            x=(-.78,-.47,-.24,.51,.76)[i]
+            m.add(hang.pot(k,.088,seed+i),at(x,.17,.001))
+        for x in (-.35,.35):
+            craft.member(m,at(x,.42,0),at(x,.42,t),.045,.058,DARK,"beam0",seed=seed)
+    else:
+        for i in range(1,3 if w>1.1 else 2):
+            x=-w/2+i*w/(3 if w>1.1 else 2)
+            craft.member(m,at(x,.28,0),at(x,.28,t),.038,.049,WOOD,"beam1",seed=i)
+        for z in (.19*t,.77*t):
+            craft.member(m,at(-w/2,.255,z),at(w/2,.255,z),.05,.056,WOOD,"beam1",seed=seed)
+        for j in range(g.integers(2,6)):
+            z=t-.038-.069*j
+            craft.member(m,at(-w/2,.11,z),at(w/2,.11,z),.026,.07,WOOD,"board1",
+                         up=Z+n*.48,seed=seed+j,col=.83+.05*j)

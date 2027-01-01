@@ -81,6 +81,7 @@ class House:
     drawn: bool = False               # its blinds hang to the sill
     lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
+    recessed: bool = False            # open outer lights with a deep timber reveal
     continuous: bool = False         # lay plaster across the full storey, cutting out all openings together
 
     @property
@@ -292,7 +293,7 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
             v = V(u[1],-u[0],0)*sign*.07
             x,y = V(*p,z0-low)+v,V(*q,z0-low)+v
             f = mesh.Face(x,y,x+Z*(high+low),y+Z*(high+low))
-            f.u0 = ((h.seed+7*i+31*floor)*1.37)%4
+            f.u0 = ((h.seed+7*i+31*floor)*1.37)%4 + (0 if inside else (h.seed%5)*.81+floor*.66)
             cuts = holes if sign==1 else [[(L-j,k) for j,k in hole] for hole in holes]
             parts.walled(m,f,mat,cuts,tint=lambda P:np.ones((len(P),3))*wash,
                          lay=parts.Lay(f,mat,ground=floor==0,crest=floor==h.floors-1))
@@ -408,7 +409,11 @@ def frame_(m, h, p, u, o, inside):
         q = [p+u*x+Z*y for x, y in ((-w/2, 0), (w/2, 0), (w/2, t), (-w/2, t))]
         U = R.random()
         uv = [(U, 0), (U+w, 0), (U+w, t), (U, t)]
-        m.quad("SrGlass", *q, uv, PANE)
+        if h.recessed and not inside:
+            import lake
+            lake.reveal(m,p,u,n,w,t,o.edge==0 and w>2,h.seed+int(o.at*10))
+            q = [v-n*.57 for v in q]
+        m.quad("SrGlass", *q, uv, PANE if not h.recessed or inside else PANE*.17)
         if not inside:
             m.quad("SrGlass", *q[::-1], uv[::-1], PANE)
         else:          # seen from the room: the day, a hand behind, and before it a blind that is never quite down
