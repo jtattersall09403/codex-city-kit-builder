@@ -4,229 +4,201 @@
   "lantern-inn-6.jpg"
  ],
  "renders_sha": [
-  "c3dbbd73c989ec0e2a19cc2d6ef6cbfa7ea02dd71a81768fecc3ec19deba01da",
-  "14cebd79799b6e35bfb4e889b0ad949fb765ecfde6c0a2acd11a6cff25596c13"
+  "86f001154c3206e507ac9badd2c7fa9ccebc271c3ad61b4a79283a425f775d47",
+  "5fc23d25c33e16221d12a6dae28b4648910cc7ce8caf0c10ea2e2214b8de16e0"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 87,
-   "says": "the room is whole and well furnished; short in the hide wall, whose seams and figures are smeared where the study's stitches and shadows are sharp, in a shapeless hung lump, bare benches with no furs and shelves holding less"
+   "score": 86,
+   "says": "whole and well furnished room; short in a pale one-sheet wall with thorn-like seams where the study has two-tone stitched hide patches, shapeless hung lumps, benches without furs and barer shelves"
   },
   {
    "render": 2,
-   "score": 86,
-   "says": "short in the same smeared hide wall, a thin gappy stair, flat mats laid over one another and dark slab-like cloths by the near rail"
+   "score": 87,
+   "says": "well filled floor and gallery; short in the same thorn-like seams, a thin gappy stair, flat overlapped mats and dark slab cloths on the near rail"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "near post, hung herbs, gallery with folded cloth, a net and floats",
+   "shows": "near post, hung herbs and net under the gallery, rail",
    "wrong": [],
    "small": [
-    "the near post's grain is smeared in long streaks",
-    "herb fronds are flat cards"
+    "herb fronds are flat cards",
+    "post grain is long smeared streaks"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "thatch roof cone, hide wall, gallery rail with cloths",
+   "shows": "thatch cone, hide wall, rail with cloths",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": [
-    "the roof ribs are plain square battens"
+    "roof battens are plain"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "thatch roof, hide wall, rail with cloths",
+   "shows": "thatch cone, hide wall, rail with cloths",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "hide wall with a painted sail, wall poles and a stair rail",
+   "shows": "hide wall, curved wall posts, rail, painted sail",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
-   "small": [
-    "the wall poles are bare and end at the hide with no tie to it"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "near post, a large hanging hide bundle, gourds on a peg rail",
+   "shows": "near post with big hung vessels and bags, gallery end",
    "wrong": [
-    "a big faceted red-brown lump on a frame beside the post reads as no thing: a smooth polygon shell with a crumpled skin picture on it"
+    "the big things hung by the near post are dark faceted lumps with flat sides and no readable shape"
    ],
-   "small": [
-    "stand-in: hung gourds"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "gallery floor on poles, peg rails with gourds, rope coil and bag, lantern cage",
-   "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
-   ],
+   "shows": "gallery with cloths, rail of gourds, rope and bag, benches below, lamp cage",
+   "wrong": [],
    "small": [
-    "cloths hang as flat stiff sheets"
+    "gourds are identical faceted shapes"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "lantern hood and cage, peg rail, stair head, jars",
+   "shows": "lamp hood and cage, fire, gallery, gourds, jars",
    "wrong": [],
    "small": [
-    "the cage bars are thin bright rods with sharp bends",
-    "the hood is a plain smooth black cone"
+    "the cage's rods are thin bright strips with hard bends"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "the stair up to the gallery with rope rail, wall painting behind",
+   "shows": "open stair to the gallery with rope rail, painted boat on the wall",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": [
-    "treads are thin separate boards with square ends and open gaps",
-    "rail posts hang down past the stair"
+    "treads are thin flat boards with gaps and the rail posts run on below the stringer"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "post, benches with rolled mats and cloth, floor mats",
-   "wrong": [
-    "a wall post runs up through the middle of the bench's bedding"
-   ],
-   "small": [
-    "bench cloths are stiff flat slabs with torn-paper edges"
-   ]
+   "shows": "near post, jar, reed mat, bench with cloth",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor mats, low table and basket stools, the hearth's clay ring",
+   "shows": "woven floor mats, stools, table with a white roll, hearth",
    "wrong": [],
    "small": [
-    "the hearth ring is a smooth dark torus",
-    "overlapping mats lie as flat sheets"
+    "the white roll on a wire handle looks like a modern roller"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "the fire bowl, a pot with a ladle, low table, jars",
+   "shows": "hearth and fire, bucket, round table, jars, mats",
    "wrong": [],
-   "small": [
-    "the clay base under the bowl is smooth and near black",
-    "stand-in: pot and bread"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "a large patterned lidded basket, basket stools, a white jar",
+   "shows": "patterned lidded basket, stools, pale jar",
    "wrong": [],
    "small": [
-    "stand-in: lidded basket and jar"
+    "pale jar is smooth and faceted"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "cloth over the stair rail, painted hide wall",
+   "shows": "cloth over a rail, stair head, painted sail on the wall",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": [
-    "the red cloth is a flat folded card with straight edges"
+    "the cloth is a stiff slab"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "painted heron on the wall, stair rail, an iron rack of rings",
+   "shows": "painted heron and eel on the wall, stair rail, iron scrollwork",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": [
-    "the black rack of rings has no clear use"
+    "the black scrollwork panel looks like wrought iron, out of keeping"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "painted wall, gallery shelf with pots, hung herbs",
+   "shows": "painted eel and reeds, gallery shelf, hung goods",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "gallery with three large jars behind the rail",
+   "shows": "three jars on the gallery, rail, net",
    "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
+    "the wall's seams are dark jointed zigzag strips with spikes that read as thorn twigs or barbed wire laid over one pale sheet, not hides stitched edge to edge"
    ],
    "small": [
-    "the jars are smooth with banded colour",
-    "stand-in: jars"
+    "jars are smooth with visible facets"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "stair, wall poles, hung gourds and rope, a white jar",
-   "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
-   ],
-   "small": [
-    "the stair is a thin plank walk with open gaps and bare cleats"
-   ]
+   "shows": "stair underside, rope coil, gourd bottles, pale jar",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "stair, sacks, baskets, mats, lantern cage",
+   "shows": "sacks, stools, patterned basket, jars, lamp cage",
    "wrong": [],
-   "small": [
-    "the stair's foot is hidden behind the lantern and is not seen to reach the floor",
-    "stand-in: sacks and baskets"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "cage, floor mats, a low bench on bundle legs with jugs",
-   "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
-   ],
+   "shows": "fire, mats, log-legged bench with cups",
+   "wrong": [],
    "small": [
-    "the floor is bare of anything along the far wall"
+    "a loose strip lies across the mat like a crack"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "hung herbs and jars under the gallery, the bench",
-   "wrong": [
-    "the hide wall's seams, stitches and painted figures are blurred and smeared, as if a small picture were stretched over it"
-   ],
+   "shows": "hung herbs, cords, net and woven cloth on a post",
+   "wrong": [],
    "small": [
     "herbs are flat cards"
    ]
@@ -234,25 +206,25 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "near rail, hung cloth, gourds, mats",
+   "shows": "a dark striped cloth with fringe on the near rail",
    "wrong": [],
    "small": [
-    "the cloth in the foreground is a large near-black flat slab"
+    "the cloth is a flat dark slab filling the corner"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "near rail post, mats, hearth ring",
+   "shows": "rail posts over the mats",
    "wrong": [],
    "small": [
-    "the rail and post are plain dark square-cut sticks with a striped picture"
+    "rails are plain dark bars"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "mats, the low round table with a roll, near rail",
+   "shows": "layered round mats, small round lids, table with a white roll",
    "wrong": [],
    "small": [
     "mats overlap as flat sheets with hard edges"
@@ -261,12 +233,12 @@
   {
    "render": 2,
    "square": "C4",
-   "shows": "near rail, dark cloths and a bench edge",
+   "shows": "a dark cloth over the near rail",
    "wrong": [],
    "small": [
-    "a large dark slab fills the corner and reads as nothing"
+    "it reads as a black slab with almost no detail"
    ]
   }
  ],
- "enough": "from the door and from the gallery, the whole round room"
+ "enough": "these pictures show the whole of it"
 }

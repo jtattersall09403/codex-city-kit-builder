@@ -4,19 +4,19 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "645d9e6f39d69c82816ccd1f4942d48a597d6ab5d081cf811a6529c531ddb954",
-  "75b0bf87d3413e7288438722708fc991d613a7c16cb1703f280d88259fa7aa27"
+  "a1037d98e4eaa8055265ebbf05293d17ba43f4a0842d7fe4da9563a9a2e035de",
+  "225738f2d069882b0e956121ffcee8e2247554c4e3eac638a4556aace45e56bd"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "full and well made; short in the doorway, which is a hide on rods where the study has a boarded door, in the raft with no moss or wet weed at the waterline, and in hides and paint that are flat where the study's are taut, stitched and hung with pelts"
+   "score": 90,
+   "says": "full and well made, boarded door now there; short in cracked-looking seams against the study's fine stitching, no hung pelts or ship and seed-pod figures, and a dry clean pier and raft with no moss, weed or wet"
   },
   {
    "render": 2,
    "score": 86,
-   "says": "short in the blank dim vault hut, plain stick rails, a raft hovering clear of the water and a deck with little moss or wear"
+   "says": "short in a blank dim vault hut, plain stick rails, a raft that looks to hover and decks with little wear or growth"
   }
  ],
  "squares": [
@@ -30,17 +30,19 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "sky, lantern cap with ring finial, hide panels",
+   "shows": "sky, ring finial, dark cap and rim, top of the hide drum",
    "wrong": [],
-   "small": []
+   "small": [
+    "cap is smooth dark metal with little wear"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "ring finial, cap rim and hide panels",
+   "shows": "ring finial, cap rim with ties, hide panels between ribs",
    "wrong": [],
    "small": [
-    "cap is plain dark and smooth"
+    "cap is smooth dark metal"
    ]
   },
   {
@@ -62,75 +64,66 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "the lantern's left side, the straw hood on its crook, hide frame, jars, the arched door",
+   "shows": "hide drum with ribs, painted reed fan, hung straw bundle on a pole, arched door, hide frame",
    "wrong": [
-    "the doorway is a dim sheet of the wall's hide on three thin rods: no leaf, boards, handle or hinge, and it stops short of the arch with bright gaps at the side and top"
+    "the seams on the lit hide wall are thick black jagged lines with barbs that branch like cracks in dried mud, not stitched joins between hides"
    ],
    "small": [
-    "the straw hood is a flat fringe of cards on a bare pole",
-    "pale trim and hide joins repeat from panel to panel"
+    "straw bundle is a thin stiff cone"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "the lantern's right side, the lamp post with its lantern, the heron banner",
-   "wrong": [],
+   "shows": "hide drum with painted eel, lamp post with lantern, heron banner",
+   "wrong": [
+    "the seams on the lit hide wall are thick black jagged lines with barbs that branch like cracks in dried mud, not stitched joins between hides"
+   ],
    "small": [
-    "dark painted motifs and hide patches are flat, no seam relief",
-    "lamp post is a square bare stick"
+    "heron banner is a flat glowing card"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "tree island, reed clumps, a floating lamp",
+   "shows": "far tree island, reeds, lantern buoy",
    "wrong": [],
-   "small": [
-    "stand-in: trees and reeds"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "a reed boat with a woven mat, reed stand, raft edge",
+   "shows": "reed boat with woven deck, reeds, lily pads",
    "wrong": [],
    "small": [
-    "the reed boat's lashings are flat dark angular straps",
-    "the mat is a flat loud zigzag",
-    "boat has no mooring line"
+    "reeds are flat cards with thin vertical streaks under them on the water"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "landing boards, mooring post, three sacks, raft edge",
-   "wrong": [
-    "the raft shows its whole underside clear of the water, with no waterline, wet edge or growth: it looks to hover"
-   ],
+   "shows": "pier planks, three sacks, roped post, raft edge with pots",
+   "wrong": [],
    "small": [
-    "stand-in: sacks standing free at the middle of the walk"
+    "sacks are smooth bulbs standing on the walkway"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "rope-wound post, rowing boat, raft edge with jars and crate",
+   "shows": "roped post, pots and baskets on the raft, plank boat",
    "wrong": [],
    "small": [
-    "the rowing boat is not tied up",
-    "rope windings are identical stacked rings",
-    "a mirrored grain seam down the front post"
+    "post bark texture mirrors down its middle"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "boat's bow, two rope-wound posts, lily pads, a float lamp",
+   "shows": "boat stern, two roped mooring posts, lily pads, pier planks",
    "wrong": [],
    "small": [
-    "lily pads are flat cut discs",
-    "rope windings identical on every post"
+    "rope coils are identical stacked rings"
    ]
   },
   {
@@ -143,105 +136,96 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "sky, sun and the edge of the lantern cap",
+   "shows": "sky with sun and the cap's edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "ring finial and cap with hide panels below",
+   "shows": "ring finial, cap and top of the drum",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "sky, edge of the lantern cap, leaves",
+   "shows": "sky, cap edge, foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "a hide barrel-vault hut behind reeds and two posts",
-   "wrong": [
-    "the hide vault hut is a blank dim tube with no door or opening on this side, and reed blades grow through its foot"
-   ],
+   "shows": "a dim drum-shaped hide hut among reeds with a tree behind",
+   "wrong": [],
    "small": [
-    "stand-in: tree and reeds"
+    "the hut is a blank dark brown barrel with no door, window or work on it from here"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "crook post with straw hood and lantern, boarded landing, float lamp",
+   "shows": "lamp gantry with straw bundle and lantern, pole, posts, water",
    "wrong": [],
-   "small": [
-    "two lamp posts and a hood crowd one spot, their arms reading as one tangle"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "the lantern's wall, the arched door, a framed heron screen before the wall, jars",
+   "shows": "hide wall with eel and herons, a framed hide screen before it, arched door, pots",
    "wrong": [
-    "the doorway is a dim sheet of the wall's hide on three thin rods: no leaf, boards, handle or hinge, and it stops short of the arch with bright gaps at the side and top"
+    "the seams on the lit hide wall are thick black jagged lines with barbs that branch like cracks in dried mud, not stitched joins between hides"
    ],
    "small": [
-    "the screen stands flat against the wall and repeats the heron painted behind it"
+    "the screen is a flat lit card that merges with the wall behind"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "lantern's right edge, raft deck with three jars in iron rings, mooring line",
-   "wrong": [
-    "the raft shows its whole underside clear of the water, with no waterline, wet edge or growth: it looks to hover"
-   ],
+   "shows": "drum edge, pots on the raft, mooring rope, far trees",
+   "wrong": [],
    "small": [
-    "the mooring line runs off the frame to nothing seen"
+    "a bright point of light sits in the far tree's branches with no lamp seen"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "plank landing, a post with a slanting pole lashed to it, a fish trap",
+   "shows": "plank deck, roped post with a leaning timber, basket trap",
    "wrong": [],
    "small": [
-    "the lashing is a blocky black angular band",
-    "the slanting pole ends in air and serves no clear use"
+    "the leaning timber is a plain stick held by a thick rope collar"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "landing boards, mooring post, handrail, rowing boat, lily pads",
+   "shows": "pier, posts, moored boat, plain rail",
    "wrong": [],
    "small": [
-    "the rail and its thin posts are plain square sticks pegged with nothing at the joints"
+    "pale vertical bands show on the water under the posts"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "handrail over the water, raft edge",
-   "wrong": [
-    "the raft shows its whole underside clear of the water, with no waterline, wet edge or growth: it looks to hover"
-   ],
+   "shows": "rail and post before the raft's rim",
+   "wrong": [],
    "small": [
-    "the rail is a plain stick with no rope or wear at its joint"
+    "the rail is two plain square timbers"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "handrail and open water, raft edge",
+   "shows": "raft rim over open water, rail",
    "wrong": [
-    "the raft shows its whole underside clear of the water, with no waterline, wet edge or growth: it looks to hover"
+    "the raft's rim stands clear of the water with no waterline or contact, only a blurred shadow below, so the raft looks to hover"
    ],
    "small": []
   }
  ],
- "enough": "from the landing and from the ferry: the lantern, its raft, the landing and the boats"
+ "enough": "these pictures show the whole of it"
 }
