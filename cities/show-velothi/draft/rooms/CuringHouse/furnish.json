@@ -13,6 +13,6 @@
   {"id": "straps", "piece": "tied sack", "role": "store", "put": {"fills": "straps.spot"}, "user": "the Vandrels", "why": "sorted straps", "pose": [3.23, -1.17, 0.0, 4.3649], "form": "ware:TiedSack"},
   {"id": "sand", "piece": "wide jar", "role": "store", "put": {"fills": "sand.spot"}, "user": "the Vandrels", "why": "grit to hone the long blade", "pose": [3.19, -0.43, 0.0, 4.5784], "form": "ware:StoreJar"},
   {"id": "wax", "piece": "murk jar", "role": "store", "put": {"fills": "wax.spot"}, "user": "the Vandrels", "why": "wax to dress the cut edges", "pose": [3.09, 0.21, 0.0, 4.7803], "form": "King of the Murkmire.esp:0A3261"},
-  {"id": "lime", "piece": "tied sack", "role": "store", "put": {"fills": "lime.spot"}, "user": "the Vandrels", "why": "lime to scour the staves", "pose": [-3.12, 0.69, 0.0, 1.3532], "form": "ware:TiedSack"}
+  {"id": "lime", "piece": "tied sack", "role": "store", "put": {"fills": "lime.spot"}, "user": "the Vandrels", "why": "lime to scour the staves", "pose": [-2.69, 0.63, 0.0, 1.3407], "form": "ware:TiedSack"}
  ],
  "left_free": [{"id": "carry", "at": "zone:A", "why": "two hands on a wet skin between the vats and the frames"}]}

@@ -101,7 +101,7 @@ def calf(s):
     r.put("LoftStraps",F.landing_joints,big=True)
     r.put("FoldLatch",F.calf_lock,3.31,-1.86,big=True)
     r.put("FoldLatch",F.calf_lock,-2.57,.43,big=True)
-    r.put("CalfPen",F.calf_pen,3.31,-1.86)
+    r.put("CalfPen",lambda:F.calf_pen(3.28),3.31,-1.86)
     r.put("CalfFold",lambda:F.calf_pen(1.92),-2.57,.43)
     r.put("CalfTrough",F.manger,1.89,-1.21)
     r.put("CalfTrough",F.manger,-1.16,1.37)
@@ -129,7 +129,7 @@ def calf(s):
         ("ashlander basket",1.61,-3.52),("tall jar",.86,-3.99),("small crate",3.32,-2.43)]):
         r.stand(f"grain-{i}",piece,x,y,.39*i,why="a day's feed and the baskets to carry it")
     r.day("north",.42,4.28,1.85,reach=5.5,strength=3.3,colour=(1.,.90,.68))
-    r.lamp("watch","cage",0,0,6.13,drop=1.53)
+    r.lamp("watch","cage",0,0,5.96,drop=1.36)
     r.lamp("pens","cage",1.64,-.14,2.23,drop=.75)
     r.views={"the night watch":((.12,-5.29,1.48),(.14,.95,1.87),16)}
     return r

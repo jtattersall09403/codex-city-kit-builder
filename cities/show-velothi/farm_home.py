@@ -47,7 +47,7 @@ def home(s):
         x,y=.4*math.sin(a),-.4*math.cos(a)
         r.put("CalfLight",F.calf_light,x,y,a)
         r.put("CalfSill",F.calf_sill,x,y,a)
-    r.put("RiceHearth", lambda: M.bowl(.72, .59))
+    r.put("RiceHearth", lambda: M.bowl(.72, .59, rolled=True))
     r.put("RiceBand",V.rice_band)
     r.put("HearthBlocks",V.stove_foot)
     r.put("PotHook",V.hook)
@@ -69,7 +69,7 @@ def home(s):
         r.put("BedHood"+key.title(),lambda key=key:V.tester(len(key)+11),
               -3.31*math.sin(turn),3.31*math.cos(turn),turn)
         r.stand(key, "narrow bed", -3.31*math.sin(turn), 3.31*math.cos(turn), turn,
-                "bed", "the dry end of the dome, away from the wet boots", must=True, user=who)
+                "bed", "the dry end of the dome, away from the wet boots", must=True, user=who, head="left" if key=="wife" else None)
     for side, key, things in ((-1, "drink", "beaker|bottle"), (1, "remedy", "mortar|herb|bottle")):
         r.stand(key, "saxhleel small table", side*1.47, 3.72, P, "table", "a low table between beds")
         r.goods(key+"-top", "household", "within reach from either pillow", things, on=key)
@@ -96,7 +96,7 @@ def home(s):
             "bowl|salt|glazed pot|saltrice flatbread|crock|ladle", on="pantry", board=1, amount="full")
     r.goods("tableware", "kitchen", "spare bowls and cups for another sitting",
             "bowl|glazed bowl|beaker|glazed pot|crock|beaker|bowl",on="pantry",board=0,amount="full")
-    r.stand("sew", "work table", 2.5, -1.57, Q, "table", "fitting armoured collars to the leather", user=WIFE)
+    r.stand("sew", "work table", 2.24, -1.77, Q, "table", "fitting armoured collars to the leather", user=WIFE)
     r.goods("mending", "tools", "a leather patch and resin to mend a collar", "leather strips|resin|blade|leather|dye", on="sew",amount="full")
     r.thing("sew-seat", "woven chair", "seat", "the weaver’s place", WIFE, at="sew", side="front")
     r.put("TensionComb",V.warp,4.12,-.52,-Q)
@@ -113,7 +113,7 @@ def home(s):
             ("eggs", "lidded basket", -2.63, -3.21, "eggs kept under a lid"),
             ("fibre", "wicker basket", 2.48, -2.95, "cut rushes to mend the mats"),
             ("wool", "deep basket", 1.73, -3.5, "thread for the loom"),
-            ("dyes", "stack of jars", 1.69, -2.66, "red and yellow dyes"),
+            ("dyes", "stack of jars", 1.58, -2.89, "red and yellow dyes"),
             ("oil", "murk jar", 2.97, -2.57, "oil for the loom"),
             ("wick", "small lidded basket", 2.86, 1.73, "wicks in a covered basket"),
             ("seed", "small wide basket", -1.6, -3.76, "seed for the lower field")):
@@ -163,7 +163,7 @@ def cure(s):
             ("straps", "tied sack", 3.23, -1.17, "sorted straps"),
             ("sand", "wide jar", 3.19, -.43, "grit to hone the long blade"),
             ("wax", "murk jar", 3.09, .21, "wax to dress the cut edges"),
-            ("lime", "tied sack", -3.12, .69, "lime to scour the staves")):
+            ("lime", "tied sack", -2.69, .63, "lime to scour the staves")):
         r.stand(key, piece, x, y, math.atan2(x, -y), why=why)
     r.hold("pail", "Skyrim.esm:0747FB", -.17, 1.77, .0, .48, "to measure brine for each frame")
     r.hold("rinse", "Skyrim.esm:0747FE", 1.04, -2.66, .0, -.12, "wash the blade before cutting a fresh skin")

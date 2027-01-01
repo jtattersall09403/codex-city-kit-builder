@@ -83,10 +83,10 @@ def rim(width,depth):
             for i in range(3):
                 phase=t*math.tau*10+i*math.tau/3
                 v=side*(d/2+.031+.014*np.cos(phase))
-                p=np.c_[s,v,.017+.008*np.sin(phase)]
+                p=np.c_[s,v,.028+.006*np.sin(phase)]
                 if turn:
                     p=p[:,[1,0,2]]
-                tube(m,ROPE.mat,p,.011,4,[(1.42,.92,.49),(.76,.36,.23),(1.25,.74,.48)][i])
+                tube(m,ASH,p,.014,6,[(1.42,.92,.49),(.76,.36,.23),(1.25,.74,.48)][i])
             for k in range(0,49,8):
                 a=p[k]
                 craft.turned(m,a-Z*.019,Z,[(0,.011),(.029,.017),(.033,.008)],BRZ,"plate",5)
@@ -167,7 +167,7 @@ def warping_rack(w=1.72):
                      (.094,.129),(.103,.116)],BRZ,"plate",12,.93)
         t=np.linspace(0,math.tau*7,69)
         p=c+np.stack([np.linspace(-.076,.076,len(t)),.089*np.cos(t),.089*np.sin(t)],1)
-        tube(m,ROPE.mat,p,.011,4,[(1.36,.65,.42),(1.31,1.06,.67),(.56,.92,.87)][i%3])
+        tube(m,ASH,p,.014,6,[(1.36,.65,.42),(1.31,1.06,.67),(.56,.92,.87)][i%3])
     return m
 
 
@@ -255,15 +255,15 @@ def hem(r,h,wall,level,n=14,*,gather=None):
     uv=np.stack(np.broadcast_arrays((t/angle+1)*.41,DYES.v("hide",.42+.15*v)),2)
     m.grid(CLOTH,lip,uv,(.77+fold*8)[...,None]*[1.19,.94,.72],flip=True)
     m.grid(CLOTH,lip+.002*radial[None],uv,.76)
-    tube(m,ROPE.mat,line,.021,6,(.72,.53,.34))
-    tube(m,ROPE.mat,line+Z*.061,.011,5,(1.06,.86,.61))
+    tube(m,ASH,line,.021,6,(.72,.53,.34))
+    tube(m,ASH,line+Z*.061,.011,5,(1.06,.86,.61))
     for j,p in enumerate(line[1::2]):
         f=radial[1+2*j]
         across=np.cross(f,Z)
         for side in (-1,1):
             t=np.linspace(-1,1,6)[:,None]
             path=p+(.032+.079*t)*Z+(.022*t*side)*across+(.155*t*t-.034)*f
-            tube(m,ROPE.mat,path,.007,4,(1.38,.93,.53) if j%5 else (.81,.47,.38))
+            tube(m,ASH,path,.007,4,(1.38,.93,.53) if j%5 else (.81,.47,.38))
     return m
 
 
@@ -373,34 +373,42 @@ def crystals(r,h,seed):
         rise=rng.uniform(.027,.075)
         radius=rng.uniform(.103,.247)
         spread=.54+.46*(1-u*u)**.58
-        z=rise*(1-t)**1.65*spread+rng.uniform(-.008,.016,t.shape)-.013*t**6
-        p=(x-.038+t*radius*spread)[...,None]*n+u[...,None]*width*along+z[...,None]*Z
+        z=rise*(1-t)**1.65*spread+rng.uniform(-.008,.016,t.shape)-.013*t**6+.008*np.sin(u*29+11*t)
+        p=(x-.038+t*radius*spread*(1-.37*abs(u)**5))[...,None]*n+u[...,None]*width*along+(z-.1*abs(u)**9)[...,None]*Z
         tone=rng.uniform(.62,1.24,t.shape)[...,None]*[.94,.89,.78]
         m.grid(ASH,p,p[...,:2]*1.5,tone,flip=True)
         # Small masses project from the actual sloping plank face.
         # Catch grains around the foot and the lower and upper hoops.
         for level in (.072,.16,.72*h):
-            count=56
+            count=84
             v=rng.uniform(-width*.94,width*.94,(count,1))
-            z=level+rng.normal(.012,.031,(count,1))
+            # Crystallisation collects along the wet undersides of the
+            # bands and trails down the few joints where liquor escapes.
+            z=level+rng.normal(-.026,.028,(count,1))
+            if level==.072:
+                z[:36]=rng.uniform(.052,.34,(36,1))
+                v[:36]=width*.74*(-1)**j+rng.normal(0,.015,(36,1))
+                z[36:]=rng.uniform(.036,.091,(count-36,1))
             radius=x*(1+.1*z/h)
-            cover=np.where(abs(z-.16)<.031,.019,np.where(abs(z-.72*h)<.032,.022,.001))
+            cover=np.where(abs(z-.16)<.044,.024,np.where(abs(z-.72*h)<.044,.024,.001))
             foot=(radius+cover)*n+z*Z+v*along
-            size=rng.uniform(.002,.014,(count,1))
+            size=rng.uniform(.004,.019,(count,1))
             theta=np.arange(4)*math.pi/2+rng.uniform(0.,1.7,(count,1))
             chips=(np.cos(theta)[...,None]*along+np.sin(theta)[...,None]*Z)
-            base=foot[:,None]+size[...,None]*chips-.003*n
-            tip=np.broadcast_to((foot+n*size)[:,None],base.shape)
+            base=foot[:,None]+size[...,None]*chips-.011*n
+            tip=np.broadcast_to((foot+n*size*.83)[:,None],base.shape)
             tri=np.stack([base,np.roll(base,-1,1),tip],2)
-            tone=rng.uniform(.73,1.43,(count,1,1,1))*[.99,.96,.79]
+            tone=rng.uniform(.9,1.67,(count,1,1,1))*[.99,.96,.79]
             m.tris(ASH,tri,tri[...,:2]*3.,np.broadcast_to(tone,tri.shape))
         a=rng.uniform(-width,width,(61,1))
         b=rng.exponential(.074,(61,1))
         p=n*(x+.023+b)+a*along
         theta=np.arange(5)*math.tau/5+rng.uniform(0.,1.,a.shape)
-        s=rng.uniform(.005,.021,a.shape)
+        s=rng.uniform(.003,.016,a.shape)
         base=p[:,None]+s[...,None]*np.stack([np.cos(theta),np.sin(theta),theta*0-.17],2)
-        tip=np.broadcast_to((p+Z*s)[:,None],base.shape)
+        # The crushed grains lie at different angles on the flags.
+        top=p+s*(rng.uniform(.22,.89,a.shape)*Z+rng.uniform(-.69,.69,a.shape)*along)
+        tip=np.broadcast_to(top[:,None],base.shape)
         tri=np.stack([base,np.roll(base,-1,1),tip],2)
         m.tris(ASH,tri,tri[...,:2]*1.8,np.broadcast_to(rng.uniform(.57,1.38,(len(p),1,1,1)),tri.shape))
     return m
@@ -434,6 +442,15 @@ def draw_edge(length,depth,height):
     w=length*.435
     z=height-.072
     craft.member(m,(-w,y,z),(w,y,z),.083,.112,DARK,"beam1",arris=.015)
+    # The knife has scored the jaw in short, overlapping strokes.
+    rng=np.random.default_rng(43)
+    for j in range(57):
+        a=rng.normal(0.,w*.34)
+        if abs(a)>w-.064:
+            continue
+        t=np.linspace(-1,1,6)
+        v=np.c_[a+rng.uniform(-.044,.032)*t,y-.042+t*0,z+rng.uniform(-.014,.014)+t*.026]
+        tube(m,ASH,v,.001+.003*(1-t*t),3,(.91,.63,.36) if j%3 else (.21,.12,.06))
     for side in (-1,1):
         for x in (side*w*.46,side*w*.94):
             craft.member(m,(x,y-.033,z+.037),(x,y-.033,z-.174),.081,.069,BRZ,"strap",arris=.009)

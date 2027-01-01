@@ -164,8 +164,8 @@
   "take": "Set the vats at the left hand, an edge for scraping at the right. Set the skins upright and let the light through the lacing. Pack brine, pails and tools at two heights.",
   "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
   "against": "docs/identities/velothi/studies/close/CuringHouse.jpg",
-  "verdict": "equal",
-  "says": "The vault has extensive handwork at the ribs, and the tubs, stretched skins, tools and hung offcuts give the room much the same fullness. The study has finer wear at the working edges and more varied tension in its rack ties.",
+  "verdict": "short",
+  "says": "C2 at 82: The study has crystals gathering on the band and climbing unevenly up stained staves. The bank here reads as one smooth mass beneath clean boards with a few isolated flecks. B2 at 88: The study has much finer tension folds radiating from each tie and small variations of texture across the skin. Here the long edges between pulls are smooth. B3 at 89: The study gives each stretch a distinct contour and fine rippled margin. This repeats the other frame’s broad angular cuts and sparse ties. B4 at 91: The study shows more use along the working edge. Here the grain is worn but the leading corners are sharp and the surface lacks localized scraping and residue. C1 at 93: Strong hardware and rope relief. The study has finer fiber separation and more varied corrosion around the rivets. the whole at 93: The workshop reads clearly from the door. The study has finer tension and edge detail across the hide racks and more convincing traces of work across the vats and bench. The skins here repeat almost the same outline and broad folds, and the wear on the wood follows the grain more than the use of the piece.",
   "close": "close/CuringHouse.json"
  },
  {
@@ -177,8 +177,8 @@
   "take": "Turn the stair up the left side of the pen. Brace the bed from below, leave an open path for feed and a lamp by the pillow. Repeat the bent roof ribs in the pen gates.",
   "leave": "Leave enough headroom above the loft for a grown man and light the stable through hide. The sack, rolled bedding and loose tools are held stand-ins. Compare where they are placed, leave out the proxy materials.",
   "against": "docs/identities/velothi/studies/close/CalfShed.jpg",
-  "verdict": "equal",
-  "says": "The shed has comparably substantial layered window surrounds, stocked stalls, a rigged sleeping loft and detailed roof lacing. The stair and loft rails look thinner and more regular than the worn poles in the study.",
+  "verdict": "short",
+  "says": "A4 at 82: The study shows thickness, pull and creases at individual ties. Here the tabs have flat cut outlines and cords emerge below without clear attachments. C2 at 86: The long side and feet have almost untouched edges and little straw collects around the supports. The study has chipped sides and dense spill. C1 at 89: The tread grain is coarse and even, with little distinction between walked surfaces and sheltered edges compared with the worn noses in the study. C4 at 90: The visible boards between isolated clumps and stiff angular stalks give less depth of feed than the layered hay in the study. Loose proxies excluded. the whole at 90: The room has a full working layout and a well furnished loft. The broad hide panels repeat a stretched pattern, the eaves have blunt cut tabs and the pen rails and troughs show little abrasion or accumulated straw compared with the study. A3 at 91: The joint has depth but the hide grain streaks out from the hub and repeats across the wedges. The study has fine branching marks and folds. B2 at 92: The gate has depth and working hardware. The smooth rail edges and regular hoops lack the study’s rubbed patches and fine checks.",
   "close": "close/CalfShed.json"
  },
  {
@@ -191,7 +191,7 @@
   "leave": "The windows must match the cuts in the outside. Keep the bare space under lock.",
   "against": "docs/identities/velothi/studies/close/StoneBarn.jpg",
   "verdict": "equal",
-  "says": "Layered roof slabs, pegged trusses, deep window seats and a stained stone plinth give the empty span comparable depth and workmanship. The flags show distinct chips and grain, though wear varies less along the cart path.",
+  "says": "The layered ties, deep-jointed roof slabs, raised stone footings and individual flags give the open barn comparable substance. Wear varies less along the aisle and timber edges.",
   "close": "close/StoneBarn.json"
  },
  {

@@ -4348,7 +4348,7 @@
   "sig": "STAT",
   "obnd": [
    -132,
-   -72,
+   -69,
    0,
    132,
    100,
@@ -5895,11 +5895,11 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseOuterSeam0.nif",
   "sig": "STAT",
   "obnd": [
-   -345,
-   -317,
+   -343,
+   -314,
    76,
-   337,
-   345,
+   335,
+   344,
    134
   ]
  },
@@ -5907,11 +5907,11 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseWelt0.nif",
   "sig": "STAT",
   "obnd": [
-   -350,
-   -340,
-   118,
-   350,
-   349,
+   -348,
+   -339,
+   117,
+   348,
+   347,
    139
   ]
  },
@@ -5922,8 +5922,8 @@
    -342,
    -321,
    129,
-   335,
-   343,
+   334,
+   342,
    239
   ]
  },
@@ -5931,12 +5931,12 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseWelt1.nif",
   "sig": "STAT",
   "obnd": [
-   -317,
-   -317,
-   217,
-   317,
-   315,
-   244
+   -314,
+   -314,
+   216,
+   314,
+   311,
+   241
   ]
  },
  "ARGVsFarmHouseOuterSeam2": {
@@ -5945,7 +5945,7 @@
   "obnd": [
    -298,
    -313,
-   228,
+   230,
    309,
    303,
    356
@@ -5955,24 +5955,24 @@
   "model": "Argonia\\Velothi\\ARGVsFarmHouseWelt2.nif",
   "sig": "STAT",
   "obnd": [
-   -207,
-   -206,
-   335,
-   207,
+   -204,
+   -204,
+   333,
    205,
-   358
+   203,
+   357
   ]
  },
  "ARGVsFarmHouseMends": {
   "model": "Argonia\\Velothi\\ARGVsFarmHouseMends.nif",
   "sig": "STAT",
   "obnd": [
+   -288,
    -291,
-   -293,
    78,
-   350,
-   297,
-   282
+   349,
+   295,
+   280
   ]
  },
  "ARGVsFlueCollar": {
@@ -6028,11 +6028,11 @@
   "sig": "STAT",
   "obnd": [
    -10,
-   89,
-   79,
+   92,
+   81,
    10,
    360,
-   396
+   395
   ]
  },
  "ARGVsHouseFlags": {
@@ -6075,10 +6075,10 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseOuterSeam0.nif",
   "sig": "STAT",
   "obnd": [
-   -298,
-   -283,
+   -296,
+   -280,
    76,
-   293,
+   290,
    302,
    129
   ]
@@ -6087,11 +6087,11 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseWelt0.nif",
   "sig": "STAT",
   "obnd": [
-   -304,
-   -295,
-   113,
-   304,
-   304,
+   -302,
+   -294,
+   112,
+   302,
+   302,
    134
   ]
  },
@@ -6099,11 +6099,11 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseOuterSeam1.nif",
   "sig": "STAT",
   "obnd": [
-   -297,
+   -296,
    -280,
    125,
-   293,
-   300,
+   292,
+   299,
    226
   ]
  },
@@ -6111,12 +6111,12 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseWelt1.nif",
   "sig": "STAT",
   "obnd": [
-   -275,
-   -273,
-   203,
-   275,
-   273,
-   229
+   -272,
+   -270,
+   202,
+   272,
+   269,
+   228
   ]
  },
  "ARGVsCuringHouseOuterSeam2": {
@@ -6125,7 +6125,7 @@
   "obnd": [
    -263,
    -263,
-   213,
+   215,
    268,
    266,
    332
@@ -6135,24 +6135,24 @@
   "model": "Argonia\\Velothi\\ARGVsCuringHouseWelt2.nif",
   "sig": "STAT",
   "obnd": [
-   -180,
-   -179,
-   310,
-   180,
+   -177,
+   -177,
+   308,
    178,
-   334
+   176,
+   333
   ]
  },
  "ARGVsCuringHouseMends": {
   "model": "Argonia\\Velothi\\ARGVsCuringHouseMends.nif",
   "sig": "STAT",
   "obnd": [
-   -256,
-   -257,
+   -254,
+   -255,
    80,
-   281,
-   256,
-   258
+   279,
+   254,
+   256
   ]
  },
  "ARGVsCuringHouseFoot1": {
@@ -6196,8 +6196,8 @@
   "sig": "STAT",
   "obnd": [
    -10,
-   77,
-   78,
+   79,
+   80,
    10,
    314,
    368
@@ -6231,10 +6231,10 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedOuterSeam0.nif",
   "sig": "STAT",
   "obnd": [
-   -374,
-   -352,
+   -372,
+   -348,
    83,
-   374,
+   371,
    373,
    149
   ]
@@ -6243,12 +6243,12 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedWelt0.nif",
   "sig": "STAT",
   "obnd": [
-   -378,
-   -368,
-   133,
-   378,
+   -376,
+   -367,
+   132,
    376,
-   155
+   374,
+   154
   ]
  },
  "ARGVsCalfShedOuterSeam1": {
@@ -6256,7 +6256,7 @@
   "sig": "STAT",
   "obnd": [
    -366,
-   -349,
+   -348,
    145,
    371,
    373,
@@ -6267,12 +6267,12 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedWelt1.nif",
   "sig": "STAT",
   "obnd": [
-   -343,
    -340,
-   249,
-   343,
-   341,
-   275
+   -337,
+   248,
+   340,
+   338,
+   272
   ]
  },
  "ARGVsCalfShedOuterSeam2": {
@@ -6291,24 +6291,24 @@
   "model": "Argonia\\Velothi\\ARGVsCalfShedWelt2.nif",
   "sig": "STAT",
   "obnd": [
-   -223,
    -221,
-   384,
-   224,
+   -219,
+   382,
    221,
-   408
+   219,
+   407
   ]
  },
  "ARGVsCalfShedMends": {
   "model": "Argonia\\Velothi\\ARGVsCalfShedMends.nif",
   "sig": "STAT",
   "obnd": [
-   -378,
-   -362,
+   -377,
+   -360,
    85,
    377,
-   373,
-   315
+   372,
+   313
   ]
  },
  "ARGVsCalfShedFoot1": {
@@ -6352,11 +6352,11 @@
   "sig": "STAT",
   "obnd": [
    -10,
-   97,
-   87,
+   99,
+   89,
    10,
    389,
-   451
+   450
   ]
  },
  "ARGVsCalfShedHood": {
@@ -6436,23 +6436,23 @@
   "sig": "STAT",
   "obnd": [
    -4,
-   -55,
+   -51,
    -28,
    254,
    15,
-   47
+   39
   ]
  },
  "ARGVsWetKerb3": {
   "model": "Argonia\\Velothi\\ARGVsWetKerb3.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
-   -42,
+   -22,
+   -39,
    -30,
    254,
    12,
-   52
+   43
   ]
  },
  "ARGVsWetKerb4": {
@@ -6460,47 +6460,47 @@
   "sig": "STAT",
   "obnd": [
    1,
-   -53,
+   -49,
    -28,
    254,
    13,
-   43
+   34
   ]
  },
  "ARGVsWetKerb5": {
   "model": "Argonia\\Velothi\\ARGVsWetKerb5.nif",
   "sig": "STAT",
   "obnd": [
-   -29,
-   -47,
+   -26,
+   -44,
    -28,
    254,
    15,
-   41
+   34
   ]
  },
  "ARGVsWetKerb0": {
   "model": "Argonia\\Velothi\\ARGVsWetKerb0.nif",
   "sig": "STAT",
   "obnd": [
-   -30,
-   -45,
+   -27,
+   -42,
    -26,
    254,
    14,
-   56
+   47
   ]
  },
  "ARGVsWetKerb1": {
   "model": "Argonia\\Velothi\\ARGVsWetKerb1.nif",
   "sig": "STAT",
   "obnd": [
-   -27,
+   -24,
    -31,
    -27,
    254,
    14,
-   43
+   35
   ]
  },
  "ARGVsTrackSlabs0": {
@@ -6537,6 +6537,54 @@
    97,
    191,
    8
+  ]
+ },
+ "ARGVsTrackSlabs3": {
+  "model": "Argonia\\Velothi\\ARGVsTrackSlabs3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -102,
+   -2,
+   -11,
+   97,
+   191,
+   10
+  ]
+ },
+ "ARGVsTrackSlabs4": {
+  "model": "Argonia\\Velothi\\ARGVsTrackSlabs4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -110,
+   0,
+   -12,
+   97,
+   191,
+   10
+  ]
+ },
+ "ARGVsTrackSlabs5": {
+  "model": "Argonia\\Velothi\\ARGVsTrackSlabs5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   0,
+   -12,
+   97,
+   191,
+   8
+  ]
+ },
+ "ARGVsTrackSlabs6": {
+  "model": "Argonia\\Velothi\\ARGVsTrackSlabs6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -110,
+   -2,
+   -11,
+   97,
+   191,
+   10
   ]
  },
  "ARGVsBedStake0": {
@@ -6832,11 +6880,11 @@
   "sig": "STAT",
   "obnd": [
    -53,
-   -58,
+   -59,
    0,
    55,
    53,
-   57
+   60
   ]
  },
  "ARGVsRiceBand": {
@@ -6989,10 +7037,10 @@
   "obnd": [
    -74,
    -40,
-   -1,
+   0,
    74,
    40,
-   3
+   4
   ]
  },
  "ARGVsMadderEdging": {
@@ -7001,10 +7049,10 @@
   "obnd": [
    -77,
    -53,
-   -1,
+   0,
    77,
    53,
-   3
+   4
   ]
  },
  "ARGVsTensionComb": {
@@ -7203,12 +7251,12 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustFull.nif",
   "sig": "STAT",
   "obnd": [
-   -76,
-   -76,
-   -2,
-   82,
-   74,
-   53
+   -77,
+   -81,
+   -9,
+   95,
+   78,
+   50
   ]
  },
  "ARGVsVatBandsFull": {
@@ -7263,12 +7311,12 @@
   "model": "Argonia\\Velothi\\ARGVsVatCrustHalf.nif",
   "sig": "STAT",
   "obnd": [
-   -82,
-   -87,
-   -2,
-   81,
-   77,
-   59
+   -72,
+   -81,
+   -9,
+   84,
+   85,
+   55
   ]
  },
  "ARGVsVatBandsHalf": {
@@ -7540,7 +7588,7 @@
   "sig": "STAT",
   "obnd": [
    -21,
-   319,
+   307,
    -2,
    21,
    361,
@@ -7552,7 +7600,7 @@
   "sig": "STAT",
   "obnd": [
    -21,
-   319,
+   307,
    -2,
    21,
    361,
@@ -7564,7 +7612,7 @@
   "sig": "STAT",
   "obnd": [
    -21,
-   319,
+   307,
    -2,
    21,
    361,
@@ -7711,7 +7759,7 @@
    148,
    167,
    71,
-   204,
+   201,
    306
   ]
  },
@@ -7795,7 +7843,7 @@
    -6,
    -4,
    73,
-   272,
+   236,
    112
   ]
  },
@@ -7827,11 +7875,11 @@
   "model": "Argonia\\Velothi\\ARGVsRushMatlick.nif",
   "sig": "STAT",
   "obnd": [
-   -90,
-   -76,
+   -73,
+   -72,
    -1,
-   74,
-   73,
+   98,
+   76,
    37
   ]
  },
@@ -7855,7 +7903,7 @@
    -70,
    0,
    117,
-   71,
+   70,
    1
   ]
  },
@@ -7864,10 +7912,10 @@
   "sig": "STAT",
   "obnd": [
    -84,
-   -76,
+   -71,
    -1,
-   89,
-   75,
+   79,
+   71,
    37
   ]
  },
@@ -7887,11 +7935,11 @@
   "model": "Argonia\\Velothi\\ARGVsChafflick-west.nif",
   "sig": "STAT",
   "obnd": [
-   -117,
-   -69,
+   -116,
+   -68,
    0,
    112,
-   68,
+   67,
    1
   ]
  },
@@ -7904,7 +7952,7 @@
    -3,
    276,
    276,
-   408
+   399
   ]
  },
  "ARGVsBarnLip": {
@@ -7949,10 +7997,10 @@
   "obnd": [
    -251,
    -251,
-   278,
+   287,
    251,
    251,
-   407
+   413
   ]
  },
  "ARGVsBarnDado0": {

@@ -86,7 +86,7 @@ def hook():
                       -6+side*1.57,yy+(3.64 if side<0 else 0),side*P/2,z)
     s.put("WetKerb0",lambda:C.verge(57),-4.91,-21.89,0,z)
     for j in range(7):
-        s.put("TrackSlabs"+str(j%3),lambda j=j:C.flags(321+j%3),-6,-28.8+j*2.72,0.,z)
+        s.put("TrackSlabs"+str(j),lambda j=j:C.flags(321+j),-6,-28.8+j*2.72,0.,z)
     return pad
 
 

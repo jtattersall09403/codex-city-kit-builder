@@ -522,7 +522,7 @@
     4.78
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15",
+   "fixture": "ARGVsLampCage14",
    "colour": [
     1.0,
     0.53,
@@ -2323,14 +2323,14 @@
    "section": "velothi/CalfShed"
   },
   {
-   "id": "velothi/a0e29ea770e1da5a",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/9a60f70b6aac4224",
+   "mesh": "ARGVsLampCage14",
    "type": "STAT",
    "slot": null,
    "position": [
     0.0,
     0.0,
-    6.13
+    5.96
    ],
    "yaw": 0.0,
    "scale": 1.0,

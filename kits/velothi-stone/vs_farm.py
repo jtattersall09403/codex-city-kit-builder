@@ -62,11 +62,11 @@ def barn_room(w=8., d=8., h=4.2, rise=1.5, seed=1):
         m.box(WALL, (x,y,2.43), (.445,.445,.15))
         m.solid((x,y,1.29),(.4,.4,2.58))
         _beam(m,(x,y,2.56),(x,y,h),.23,.23,i)
-        _beam(m,(*p,h-.06),(*q,h-.06),.24,.18,i)
+        _beam(m,(*p,h-.124),(*q,h-.124),.24,.18,i)
     # Hips meet at the same short ridge as the roof outside.
     tip = b-.85*a
     ridge = np.array([(0,-tip,h+rise),(0,tip,h+rise)])
-    _beam(m,*ridge,.23,.23)
+    _beam(m,*(p-[0,0,.13] for p in ridge),.23,.23)
     for i,p in enumerate(corners):
         q = corners[(i+1)%4]
         e, f = (ridge[int(t[1]>0)] for t in (p,q))
@@ -74,7 +74,7 @@ def barn_room(w=8., d=8., h=4.2, rise=1.5, seed=1):
         if not np.array_equal(e,f):
             poly.append(e)
         m.poly(FLOOR, poly, None, .85)
-        _beam(m,(*p,h-.04),e-[0,0,.06],.19,.24,i)
+        _beam(m,(*p,h-.158),e-[0,0,.158],.19,.24,i)
     for j,y in enumerate((-b+.16, -b*.36, b*.36, b-.16)):
         z = h-1.09
         _beam(m,(-a-.03,y,z),(a+.03,y,z),.21,.27,j)
@@ -127,7 +127,7 @@ def loft(seed=1):
     m.hull([(lo+width-.03+dx,y,h+dz) for dx in (-.031,.031)
             for y,h in ((p[1]-.02,z/26+.76),(front+.02,z+z/26+.76)) for dz in (-.04,.04)])
     # Rawhide wraps grip the pitched rail where hands pull up the flight.
-    for i in (0,3,6,9,12):
+    for i in (3,6,9,12):
         c = (lo+width-.03,p[1]-.02+i*.25,z/26+.76+i*z/13)
         craft.lashing(m,c,slope,.068,.081,5,.011,ROPE)
     for i in range(13):
@@ -253,9 +253,9 @@ def chaff(seed=9):
         u = np.array([math.cos(a),math.sin(a),0])
         v = np.cross([0,0,1],u)
         p = np.array([x,y,.0025+rng.uniform(0,.005)])
-        w = rng.uniform(.003,.012)*v
+        w = rng.uniform(.002,.007)*v
         d = rng.uniform(.031,.134)*u
-        m.quad(ROPE.mat,p-d-w,p+d-w,p+d+w,p-d+w,
+        m.quad(WOOD.mat,p-d-w*.27,p+d-w,p+d+w*.57,p-d+w*.11,
                [(0,0),(.2,0),(.2,.025),(0,.025)],(rng.uniform(.84,1.38),.86,.55))
     return m
 
@@ -388,7 +388,7 @@ def ceiling(a=3.58,b=3.58,h=4.2,rise=1.5,seed=9):
                 else:
                     x=(u*2-1)*a*(1-v)
                     y=s*(b*(1-v)+tip*v)
-                z=h+rise*v-rng.uniform(.084,.184)+rng.uniform(-.012,.012,len(v))
+                z=h+rise*v-rng.uniform(.009,.058)+rng.uniform(-.012,.012,len(v))
                 p=np.stack([x,y,z],1)
                 if np.cross(p[5]-p[0],p[10]-p[0])[2]>0:
                     p=p[::-1]
@@ -562,6 +562,9 @@ def crown_socket():
     for r,z in ((.524,-.168),(.553,-.106),(.424,-.211),(.374,-.204)):
         t=np.linspace(0,math.tau,49)
         tube(m,METAL,np.c_[r*np.cos(t),r*np.sin(t),t*0+z],.024,6,(1.31,1.04,.69))
+    # The chain is pinned beneath a crossbar spanning the smoke hole.
+    craft.member(m,(-.514,0,-.188),(.514,0,-.188),.104,.092,BRZ,"strap",arris=.013)
+    craft.turned(m,-.161*Z,-Z,[(0,.082),(.06,.11),(.107,.085),(.129,.046)],BRZ,"plate",12)
     for j in range(14):
         a=math.pi/2+(2*j+1)*math.pi/14
         n=np.array([math.cos(a),math.sin(a),0])
@@ -597,11 +600,12 @@ def bedding(seed):
             p+=v*.013*np.sin(t*5)
         else:
             p=[x,y,.003]+u*t*rng.uniform(.046,.186)+v*t*t*rng.uniform(-.044,.044)
-            p[:,2]+=rng.uniform(.019,.093)*(1-t[:,0]**2)-.004
-        width=rng.uniform(.002,.006)*v
+            p[:,2]+=rng.uniform(.004,.036)*np.sin(math.pi*(t[:,0]+1)/2)**rng.uniform(.7,3.)-.002
+            p[:,2]+=rng.uniform(-.005,.005)*np.sin(6*t[:,0])
+        width=rng.uniform(.002,.006)*v*(1-.83*t*t)
         q=np.stack([p-width,p+width],1)
         uv=np.stack(np.broadcast_arrays([.1,.146],.52+.32*t),2)
-        m.grid(ROPE.mat,q,uv,np.array([1.53,1.09,.47])*rng.uniform(.63,1.38),back=True)
+        m.grid(DARK.mat,q,uv,np.array([2.24,1.93,1.07])*rng.uniform(.63,1.38),back=True)
     return m
 
 
@@ -786,10 +790,10 @@ def watch_rail():
         U,V=np.meshgrid(u,v)
         gather=np.sin(19*U+V*1.63+i)+.31*np.cos(27*U-3*V)
         X=x+w*.5*U+.029*V*V*np.sin(7*V+i)
-        Y=2.72-.078*np.tanh(36*V)-V*V*(.053*gather+.037)*np.sign(V)
-        H=4.315-np.maximum(abs(V)-.048,0)*np.where(V>0,d,.4)+.032*abs(V)*gather
+        Y=2.72-.062*np.tanh(36*V)-V*V*(.026*gather+.051)*np.sign(V)
+        H=4.302-np.maximum(abs(V)-.048,0)*np.where(V>0,d,.47)+.017*abs(V)*gather
         p=np.stack([X,Y,H],2)
-        uv=np.stack([.33+.19*U,DYES.v(("red","ash")[i],.49+.41*V)],2)
+        uv=np.stack([.33+.19*U,DYES.v(("red","ash")[i],(.30+.175*V) if i==0 else .53+.28*V)],2)
         col=(.83+.14*gather-.12*V)[...,None]*[1.12,.84,.61]
         m.grid(CLOTH,p,uv,col)
         tube(m,ROPE.mat,p[-1],.009,4,(1.38,.78,.36))
@@ -869,11 +873,14 @@ def window_pier(seed):
     craft.member(m,(0,4.89,2.46),(0,4.81,2.804),.18,.211,DARK,"beam0",arris=.024)
     for z in (2.53,2.64):
         craft.turned(m,(0,4.77,z),(0,-1,0),[(-.061,.046),(.046,.032),(.066,.016)],BRZ,"plate",8)
+    # A nail and a metal washer catch the ends in front of the blocks.
+    for z in (2.395,2.43):
+        craft.member(m,(-.148,4.55,z),(.148,4.55,z),.225,.041,BRZ,"strap",arris=.006)
     # Ends left when the sinew is renewed.
     for j in range(4):
         t=np.linspace(0,1,13)
         x=rng.uniform(-.096,.096)
-        p=np.c_[x+.026*np.sin(8*t+j),4.627-.061*np.sin(3*t),2.41-t*rng.uniform(.24,.57)]
+        p=np.c_[x+.026*np.sin(8*t+j),4.486-.079*np.sin(3*t),2.41-t*rng.uniform(.24,.57)]
         tube(m,ROPE.mat,p,.014-.01*t,5,(1.22,.87,.48))
     return m
 

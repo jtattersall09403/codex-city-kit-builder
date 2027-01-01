@@ -2,28 +2,28 @@
  "leave": "The windows must match the cuts in the outside. Keep the bare space under lock.",
  "study_sha": "d8df3e762273e7e0176064e199e6d641a70a7a6049f931a257dfc5b07b7c6d48",
  "renders": [
-  "yard181netch-farm-1.jpg",
-  "yard181netch-farm-2.jpg",
-  "yard181netch-farm-3.jpg",
-  "yard181netch-farm-4.jpg",
-  "yard181netch-farm-5.jpg",
-  "yard181netch-farm-6.jpg",
-  "yard181netch-farm-7.jpg",
-  "yard181netch-farm-8.jpg"
+  "yard254netch-farm-1.jpg",
+  "yard254netch-farm-2.jpg",
+  "yard254netch-farm-3.jpg",
+  "yard254netch-farm-4.jpg",
+  "yard254netch-farm-5.jpg",
+  "yard254netch-farm-6.jpg",
+  "yard254netch-farm-7.jpg",
+  "yard254netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "f36f241b99d0446dd2d154faf8475f749fb274c60fe81a8683f77d7ba10ce83d",
-  "d866dee1790114bc412f2aa05d4a92dee1cb3f9daff0e079c01794e165142d1c",
-  "acb4d064c405b8f42e91c9dfb71a294dd9cbced9b9b366789c67d50a9977fe16",
-  "244080144237cde8cd0975214e05cd540068764d96ab2d66a8ae1b88c188d139",
-  "b7dd30d21f33b759e8714b0a5b9b3fe3b06d638f4caf11517f1a8c1837df18c1",
-  "fef7c331db106b418e255725d579b50557d1e342bddb974465089319968e08b2",
-  "da7e9f869316ca3ca0bc087c87ee4c34803c4bc4aa1551614c4d5f6fe30d1ec5",
-  "ccf87516a36361fe5633f25b8d6c7f149a96668cc73140bc96ac4a778c0a9ad2"
+  "0e8ea93956d467b65d3bd3e105a60ffd5029544b921058fa046824a9a5be687b",
+  "00057a45571d62e58c4fb43fdc2d6d87c04f47a1068ca6e2407b7d94a6c0c8c3",
+  "4b29c93b47dd9eb0aaaccbc27395c44d573587895dc8f6f4419f343b47c42197",
+  "22a24f215ff5a82fc2b9ef30006bc22c5dd2c0e879737fb53c2af0a08060f104",
+  "cacc202b588b89770a4e091c5b7a3f1e0d3fee05c168499463b73451b904ef6f",
+  "6bbc5c9ec11544093f043ef79e3f46d1c16b92103819cc3cddc7712c52efc549",
+  "2b354e0ce7fcca11420fc08ee1b640e0fa1d10f589d3c6ce43de1faf4eae8f16",
+  "1364af34464a6be7f8e2c4a79409b6f8c28395aaeeb3d295780ca898ae7ffc5a"
  ],
  "whole": {
-  "score": 96,
-  "says": "Layered roof slabs, pegged trusses, deep window seats and a stained stone plinth give the empty span comparable depth and workmanship. The flags show distinct chips and grain, though wear varies less along the cart path."
+  "score": 95,
+  "says": "The layered ties, deep-jointed roof slabs, raised stone footings and individual flags give the open barn comparable substance. Wear varies less along the aisle and timber edges."
  },
  "squares": [
   {
@@ -36,8 +36,8 @@
     4.6
    ],
    "render": 1,
-   "there": "Bolted knee and clamped tie at left post under staggered slabs.",
-   "says": "Extra bands and layered brace ends balance the study’s more worn post.",
+   "there": "Post, plated knee and several pegged straps beneath deeply separated slabs.",
+   "says": "Extra layers of joinery and broken roof edges balance cleaner timber edges.",
    "score": 97
   },
   {
@@ -50,9 +50,9 @@
     6.3
    ],
    "render": 2,
-   "there": "Deep joints between soffit slabs above a bolted timber splice.",
-   "says": "Comparable grain and depth, with extra joinery and less splintering at the edges.",
-   "score": 97
+   "there": "Smooth long face of tie under a spliced brace with slotted peg and metal wrap.",
+   "says": "Study has more splintering, scoring and chipped grain along the length of the tie.",
+   "score": 92
   },
   {
    "square": "A3",
@@ -64,9 +64,9 @@
     7
    ],
    "render": 3,
-   "there": "Riveted wrap, paired wood cheeks and split grain across right tie.",
-   "says": "Fasteners, corrosion and checks hold up closely, with more layering in the joint.",
-   "score": 98
+   "there": "Split tie with pegged cheek, oxidized bracket and paired reinforcement at the king post.",
+   "says": "Peg ends, checking and overlapping members carry at least as much construction detail.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -78,8 +78,8 @@
     4.6
    ],
    "render": 1,
-   "there": "Right upright, brace and strapped joint below the roof return.",
-   "says": "The strap ends and pins are distinct, though the post arrises are cleaner.",
+   "there": "Paired brace boards, raised bolts and cracked tie end under a seated rafter.",
+   "says": "Comparable depth through the brace plates and fastening points.",
    "score": 96
   },
   {
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 8,
-   "there": "Door ring carried on riveted radial ironwork with a raised boss and moulded surround.",
-   "says": "The worked metal pattern and layered frame match the richness of the worn leaf.",
-   "score": 99
+   "there": "Banded pull, patinated boss, crossed straps and rivets inside moulded frame.",
+   "says": "Metalwork has enough layering and variation to balance the quieter board faces.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     10
    ],
    "render": 5,
-   "there": "Recessed opening with stone jambs, projecting sill and stain below.",
-   "says": "Strong relief and local runoff compare well with the study’s cut stone reveal.",
-   "score": 97
+   "there": "Stone-lined vent with inset throat, jointed jambs and layered projecting sill.",
+   "says": "The visible return and weathered sill edges give the opening ample relief.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -120,8 +120,8 @@
     9.6
    ],
    "render": 4,
-   "there": "Rear corner pier with offset blocks, band and stained wall beneath a deep sill.",
-   "says": "Pier joints have strong relief and varied growth. The adjoining wall has less relief.",
+   "there": "Stepped stone pier under brace beside inset window sill and uneven courses.",
+   "says": "The staggered cut faces and stained block edges give comparable depth at the corner.",
    "score": 96
   },
   {
@@ -134,9 +134,9 @@
     8.9
    ],
    "render": 6,
-   "there": "Caged hanging lamp on a curled bracket beside a banded pier.",
-   "says": "Worked bracket and shaped cage compare well, with simpler surface variation on the glass.",
-   "score": 96
+   "there": "Scrolled bracket, linked hanger, capped faceted lamp and tracery against masonry.",
+   "says": "Open scroll and intricate pane dividers give the fixture comparable workmanship.",
+   "score": 97
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     8.9
    ],
    "render": 8,
-   "there": "Lower door crossed by studded straps within a stepped surround.",
-   "says": "Study shows more distinct plank edges and abrasion at the foot of the leaf.",
-   "score": 94
+   "there": "Lower door web crosses smooth vertical boards beneath a stepped surround.",
+   "says": "Study shows deeper plank seams and rubbed corners at the foot. Ours loses the individual board edges behind the web.",
+   "score": 91
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 7,
-   "there": "Uneven flags with crumbling corners and coarse mineral grain.",
-   "says": "Joint depth and chipped profiles stand up well. Wear is less concentrated along the route.",
-   "score": 95
+   "there": "Uneven flags with raised rims, fine pits and debris at the joints.",
+   "says": "Study distinguishes worn travel surfaces from rough margins more clearly. Mottling covers the centre and edges alike here.",
+   "score": 94
   },
   {
    "square": "C3",
@@ -176,9 +176,9 @@
     10
    ],
    "render": 7,
-   "there": "Pitted right slabs with rounded lips and exposed bedding in the cracks.",
-   "says": "Comparable surface detail and edge relief, though the faces vary less in finish.",
-   "score": 95
+   "there": "Flags with bowed edges, scattered chips and wide joints.",
+   "says": "Study has more local wear across the slab faces. Ours repeat the same rounded crown and streaked edge through the aisle.",
+   "score": 93
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     10
    ],
    "render": 8,
-   "there": "Threshold flags against a stepped wall foot with mineral deposits and dark growth.",
-   "says": "Pitted edges and layered deposits carry detail through the wall and floor junction.",
+   "there": "Pitted flags against salt-marked stepped footing and banded pier base.",
+   "says": "Layered footing and discoloured masonry at the floor junction match the detail of the study.",
    "score": 97
   }
  ],
- "whole_sha": "8e7bb5e42fd2c601340eb3dda19c9290c676742af79aca5155a57f1cbf948732"
+ "whole_sha": "0b05b17a044d02be7e44597021743d6d5b4ea82c37d29c8a90e5f3426a6917f0"
 }

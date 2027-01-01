@@ -1,760 +1,757 @@
 {
  "renders": [
-  "yard184netch-farm-1.jpg",
-  "yard184netch-farm-2.jpg",
-  "yard184netch-farm-3.jpg",
-  "yard184netch-farm-4.jpg",
-  "yard184netch-farm-5.jpg",
-  "yard184netch-farm-6.jpg",
-  "yard184netch-farm-7.jpg",
-  "yard184netch-farm-8.jpg"
+  "yard260netch-farm-1.jpg",
+  "yard260netch-farm-2.jpg",
+  "yard260netch-farm-3.jpg",
+  "yard260netch-farm-4.jpg",
+  "yard260netch-farm-5.jpg",
+  "yard260netch-farm-6.jpg",
+  "yard260netch-farm-7.jpg",
+  "yard260netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "fda72283e6abfb30810c3dd49db925b7e47ee6d547a2e5098332d03352bb4577",
-  "0a9299d969444aff7b4de46493411bcfeb82fead739c65c3916937d0c9c72002",
-  "d8136c96ad851d3723b74b0d1229a9485cfbf3134e320ea2355076bf39b6400b",
-  "95431b6df42a99f7d574bfb7669a3f92554c0b3a8ff0a4ecac4cf38f73e0fcb8",
-  "4172f2afd089c2215b066d00088880cd202fc16b57d844e40706f404dc362dc4",
-  "9755a42e370047a8f2c482399ecbd5278403acabe81fc232e19b3351809d4cc7",
-  "04cd386021d57e9f589772f1cea76251ebffd587d3f96d4fdedd2deb86ab4736",
-  "f5d0b482e321d2768862106cc99344f99eefcdd2360333b4b51c42d8712043d9"
+  "2784a718bfee466e6393d7ab6a2b7660f801dcb4ae5ec19e9e08bf3d33262a2d",
+  "72463247f61f6a6189cd00323cf93156d988599d49fe23891e11243ef7c20c09",
+  "7a07d999a39502f897463fee5ad112f9345390aae7c80266f9b74098a36d040f",
+  "b98c3387db3b711fb97a0e394083da5597d5939fd4064875c12366a2ea89a8b0",
+  "1bd7fee93042472504892bfc5b7c38a9cf102775713c9592b4395c2f4f204432",
+  "a02a03860c0671c5ba8e5c745c880b219f6aaf2f2b39722f6ff8a19f13e9ae2a",
+  "16da684b302b457fd26aac664e3ebf9f889a12f8e7048c70cb1db37d1c0604c6",
+  "c47ceddcde292c629a774aef1b5e7d34144cc86c405a18451e5e99195fd1f710"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "The stair bindings, pegged loft braces, ringed stonework and stocked pens hold the detail, though the paving has less loose straw by the troughs."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Individual stalks, bound rims, worn straps and exposed foot joints balance the sparse spill on the paving."
+  },
+  {
+   "render": 3,
+   "score": 96,
+   "says": "Studded mouldings, varied stone faces, beam plates and wraps hold up beside the study’s stone and wood joints."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Stepped boards, latch, pin barrels and unravelling ties give the gate depth. The visible pen floor is unusually bare."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Linked lamp hanger, fretwork cage, fringes and sewn roof seams reward a close look. The cloth folds and railing have less variation than the study."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "The linked pendant, radial bosses and rows of stitches hold the detail despite softer mottling in the skin."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The strapped split timbers, capped post and changes of grip are substantial, though more regular than the study’s handrail."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "Layered wedges, studs and contrasting materials around the panes match the masonry detail. The sill faces are softer."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Dome ribs with bands and ragged cross seam",
+   "shows": "Curving roof ribs and laced lap",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Upper roof ring and red pendant over stair",
+   "shows": "A hanging red cage light between sewn roof ribs over the stair landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Loft rail and cloth below roof ribs",
+   "shows": "Rafter ties over striped throw",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Bent ribs and hanging seam ties",
+   "shows": "Frayed lap crossing bound rafters",
    "wrong": [],
-   "small": []
+   "small": [
+    "The dark edge marks repeat at even spacing along the skin."
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Open stair treads and rope handrail",
+   "shows": "Open treads and wrapped rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Stall and basket beneath stair landing",
+   "shows": "Loft joists and pen beyond stair",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Lantern and pots between posts under loft",
+   "shows": "Round windows behind the jar and sack, braced loft posts, lamp and curved pen rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Arched stall rails under wall fringe",
+   "shows": "Pen bows below wall hem",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Timber stair base beside basket",
+   "shows": "Stair post, spindles and straps",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Stray stalks and trough by shiny aisle",
+   "shows": "Basket beside open aisle",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Hay trough and dark floor shadows beside jar",
+   "shows": "Long feeder on paved floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Open jar against basket lid and gate",
-   "wrong": [
-    "Basket weave shows right through the jar mouth where its inner wall should be."
-   ],
+   "shows": "Covered hamper and jar beside gate",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Lidded basket behind banded post",
+   "shows": "Hamper behind banded post",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Rails and post above trough",
+   "shows": "Post before side rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Rope collars under fence rails",
+   "shows": "Double row of bound rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Strap hinges, pale upright boards and dangling ties",
+   "shows": "Gate strap and loose rope ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Post feet and tiled floor",
+   "shows": "Flagstone seams at posts",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Bound trough on low runners",
+   "shows": "Feeder side and timber foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Hay, rope wraps and trough end",
+   "shows": "Rim lashings and hay tips",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Gate bottom and corner of red box",
+   "shows": "Clearance under gate and box",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Loose straw in light",
+   "shows": "Lit pavers with worn joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Loose stalks beside trough",
-   "wrong": [
-    "Repeated upright arches and flat square-cut strips look planted in the stone instead of spilled."
-   ],
-   "small": []
+   "shows": "Straw scattered over stone",
+   "wrong": [],
+   "small": [
+    "Several stray stalks look like short flat strips on close inspection."
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Runner and scattered straw",
-   "wrong": [
-    "Curved stalks have a conspicuous red checker pattern and stand on end."
-   ],
+   "shows": "Second foot and spilled straw",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Pitted dark stone and grout",
+   "shows": "Slab joints in shade",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Loft underside and tied diagonal",
+   "shows": "Braced beam over window",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Plank seams and beam corner",
+   "shows": "Loft boards and corner plate",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Timber above outer window stones",
+   "shows": "Overhead beam above crown stones",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Long grain of beam and wall rib",
+   "shows": "Beam underside and wall seam",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Bright round pane and brace",
+   "shows": "Bright round pane under brace",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Post and bracket between window rings",
+   "shows": "Post with two ties between rings",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Cords on window edge and curved rail",
+   "shows": "Window rim, pier and bracket",
    "wrong": [],
-   "small": []
+   "small": [
+    "A thin line of light shows between two lower ring stones."
+   ]
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Wall seam over post",
-   "wrong": [
-    "The laced band disappears into the pale wall and breaks into floating flecks before resuming to the right."
-   ],
+   "shows": "Wavy cord seam on hide",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Sill, sack neck and basket",
+   "shows": "Studded rim and sill",
    "wrong": [],
-   "small": [
-    "Sack neck ends in a perfectly flat disk."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Basket behind post and dark recess below sill",
+   "shows": "Basket behind loft post",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Stall rail beneath right window",
-   "wrong": [
-    "Lower rails stop apart at the back corner with the stone pier showing through the joint."
-   ],
+   "shows": "Arched rail end beside sill",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Stall arch edge and wall trim",
+   "shows": "Rope-bound rails by low wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Round window rim and crossing hoops",
+   "shows": "Stone ring and crossing bows",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Arches under stitched roof panels",
+   "shows": "Bound roof seam over pen",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Cord wrapped upright behind arch",
+   "shows": "Dark upright behind arch",
    "wrong": [],
-   "small": [
-    "Tiny black point sticks through lower wall trim."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Loose ties over orange edging",
+   "shows": "Loose tails along hide seam",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Post and rails in empty pen",
-   "wrong": [
-    "Rear rails end short of each other and the corner upright disappears into the masonry."
-   ],
+   "shows": "Arched corner and lower rails",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Frayed ends on gate hinge post",
+   "shows": "Hinge post with frayed lashing",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Plank gate and small angled latch",
+   "shows": "Gate latch by wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Loop ends and ledge under wall edging",
+   "shows": "Scalloped hem over masonry",
    "wrong": [],
-   "small": [
-    "The dark stripes on the backing board look stretched."
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Bowls and hay inside trough",
+   "shows": "Dishes amid stalks in trough",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Trough end and lower gate hinge",
+   "shows": "Lower pin and gate boards",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Pale sack in front of red box",
-   "wrong": [
-    "Sack looks rigid with a flat solid neck and stacked square plates for ties."
-   ],
+   "shows": "Box and sack outside pen",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Second sack top by stonework",
-   "wrong": [
-    "Top ends in a flat polygon with no fabric gathering."
-   ],
+   "shows": "Sack top beneath stone ledge",
+   "wrong": [],
    "small": [
-    "Stone pattern streaks across the ledge."
+    "Stone grain pulls into stripes on the ledge top."
    ]
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Hanging rail across curved wall",
+   "shows": "A wooden crossbar with a projecting lamp bracket against sewn roof panels",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Two woven cloths beside lamp",
-   "wrong": [
-    "Red cloth collapses into sharp spikes with long stretched bands of pattern and a detached-looking fringe."
-   ],
-   "small": []
+   "shows": "Two striped and fringed cloths slung over a lashed pole next to a chain",
+   "wrong": [],
+   "small": [
+    "The long folds repeat at very even intervals along the red cloth."
+   ]
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Upper headboard and roof stitching",
+   "shows": "Roof stitching above headboard",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Pendant tip over bound ribs",
+   "shows": "Lamp tip and radial battens",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Rail lashings beside stone rings",
+   "shows": "Railing over window stones",
    "wrong": [],
    "small": [
-    "The large pale wraps look like a stack of angular disks."
+    "The pale wrap at the rail takes sharp polygonal turns."
    ]
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Red lamp above bedside table and rail",
+   "shows": "Caged hanging light forward of cloth fringe over the bedside table beside tied rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Pillow against headboard and pale sheet fold",
-   "wrong": [
-    "The folded sheet is a straight thick shelf with a sharp edge across the bed."
-   ],
+   "shows": "Bed head and pillows",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Loft post above lower wall",
+   "shows": "Finial and rail beside bed",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Red box on plank deck",
+   "shows": "Box against railing",
    "wrong": [],
-   "small": [
-    "Box has no obvious grip or lid seam."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Footboard and side table legs",
+   "shows": "Bed foot and table legs",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Large peach bedcover and corner post",
-   "wrong": [
-    "Entire cover looks like a solid slab with a perfectly straight vertical end, no folds or sag."
-   ],
+   "shows": "Bedding at foot corner",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "View into pen and feeder below",
+   "shows": "View down into pen",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Laced spar between bright roof panels",
+   "shows": "Wrapped rafter across pale panels",
    "wrong": [],
-   "small": [
-    "Fabric texture streaks along the spar."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Crown ring and top of lamp chain",
-   "wrong": [
-    "Chain ends against the middle of the thin covering with no visible support or fixture."
-   ],
-   "small": [
-    "Dark seam texture crosses itself on the cap."
-   ]
+   "shows": "Bosses around crown ring",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Dark sockets around roof hub",
+   "shows": "Crossbar meets spoke ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Rib lashings and bright canopy",
+   "shows": "Rafter bindings against skin",
    "wrong": [],
-   "small": [
-    "Panel texture is heavily stretched near the crown."
-   ]
+   "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Fringed seam at outer roof",
+   "shows": "Lacing and pointed fringe",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Chain and red hanging lantern",
+   "shows": "Suspended red glazed lantern",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Radial spars in dark collars",
+   "shows": "Three tapering panels",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Band and ties at spar junction",
+   "shows": "Panel lap over dark rib",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Rib bindings below ring",
+   "shows": "Thin battens beside rafter",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Pendant finial above fringe",
+   "shows": "Lamp finial and striped trim",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Bare band between fringed lengths",
+   "shows": "Bare crosspiece in fringe run",
    "wrong": [],
    "small": [
-    "Fringe stops abruptly for one full bay."
+    "One bay drops the lacing and scallops entirely."
    ]
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Dark and light spars across roof",
+   "shows": "Bound seam below crown",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Mottled wall and edge of binding",
+   "shows": "Hide edge and tied pole",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Tied junction above stair",
+   "shows": "Roof joint above stair",
    "wrong": [],
-   "small": [
-    "Thin black slit behind left rib."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Wrapped handrail and narrow balusters",
+   "shows": "Alternating wraps along rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Bolted stringer and landing above lantern",
+   "shows": "Strapped stringer at landing",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Loose ties above stone seat",
+   "shows": "Stone ledge beneath loose ties",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Capped stair post and grip",
-   "wrong": [
-    "Rope vanishes into the front post and reappears at both sides with bare wood across its face."
-   ],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B3",
-   "shows": "Stair rail and crack in side timber",
+   "shows": "Capped newel and treads",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
+   "square": "B3",
+   "shows": "Long grain split and strap",
+   "wrong": [],
+   "small": [
+    "The same long jagged split recurs between straps."
+   ]
+  },
+  {
+   "render": 7,
    "square": "B4",
-   "shows": "Basket in front of gate and latch",
+   "shows": "Latch and arched gate behind basket",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Lowest step beside stone base",
+   "shows": "Wall foot by first step",
    "wrong": [],
-   "small": [
-    "Stone texture smears along ledge."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Tread ends and base of balusters",
+   "shows": "Newel and board ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Foot of basket and scattered stems",
+   "shows": "Basket base beyond stair",
    "wrong": [],
-   "small": [
-    "Straw is cut like little planks."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Tiled floor between basket and gate",
+   "shows": "Paving to gate post",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Upper stone ring with studs",
+   "shows": "Crown blocks and bracket",
    "wrong": [],
-   "small": [
-    "Bright slit between arch blocks."
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Diagonal timber in front of masonry",
+   "shows": "Brace crossing studded ring",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Bound post and metal strip",
+   "shows": "Metal strip and post lashings",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "Cord ends on stone pier",
-   "wrong": [
-    "Loose tails stick out directly from solid stone with no anchor or loop."
-   ],
+   "shows": "Cord tails hanging from cleat",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B1",
-   "shows": "Bright pane and studded rim",
+   "shows": "Bright pane, bronze and wedges",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Second pane and thick brace wrap",
+   "shows": "Second pane under brace",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Brace foot against post and bracket",
+   "shows": "Brace foot and metal plate",
    "wrong": [],
-   "small": [
-    "Bindings are smooth and chunky compared with braided wraps above."
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Side of pier against arch blocks",
+   "shows": "Pier between two rings",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Jar lip below sill",
+   "shows": "Lower rim and vessel mouth",
    "wrong": [],
-   "small": [
-    "Stone grain stretches into stripes under the arch."
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Lower ring resting on sill",
+   "shows": "Base blocks on broad sill",
    "wrong": [],
    "small": [
-    "Pale triangular patch cuts across the front of the sill."
+    "A triangular change of texture shows on the sill face."
    ]
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Post base obscuring window",
+   "shows": "Support timber before sill",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Stone column with orange trim behind",
+   "shows": "Pier base against hide skirt",
    "wrong": [],
-   "small": [
-    "Sharp triangular sliver of light alongside the black gap."
-   ]
+   "small": []
   }
- ]
+ ],
+ "enough": "Entry, bedding straw and troughs, pen corners, gates, loft and watch bed, crown, stair and the face of the round window cover both levels."
 }

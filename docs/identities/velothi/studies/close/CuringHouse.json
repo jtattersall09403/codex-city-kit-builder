@@ -2,28 +2,28 @@
  "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
  "study_sha": "eac1c9efacefd8c5e4b17f9c8bb1c2cb45bcbc7f279379d2275b9adc993008b7",
  "renders": [
-  "yard173netch-farm-1.jpg",
-  "yard173netch-farm-2.jpg",
-  "yard173netch-farm-3.jpg",
-  "yard173netch-farm-4.jpg",
-  "yard173netch-farm-5.jpg",
-  "yard173netch-farm-6.jpg",
-  "yard173netch-farm-7.jpg",
-  "yard173netch-farm-8.jpg"
+  "yard256netch-farm-1.jpg",
+  "yard256netch-farm-2.jpg",
+  "yard256netch-farm-3.jpg",
+  "yard256netch-farm-4.jpg",
+  "yard256netch-farm-5.jpg",
+  "yard256netch-farm-6.jpg",
+  "yard256netch-farm-7.jpg",
+  "yard256netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "c72a6525ea918eff404fb7dc111823336c1b4ec4fd51b30da795696b3167b090",
-  "6ce041846324c735727bef6763f68e49b81a7e05a90997d8c48b6141d42b2413",
-  "0627b85091583c4cf84af5bcef3b5ad3e14c193507eab39bc7062fd6cfa7ba17",
-  "91d68ee1524533b939ea6fca1a81e609536ed783863be2e4801fac8771efaca8",
-  "fe823e903b504dac26be1dffa47e871b781ab65669420c29c8953741ad4675f7",
-  "851882951a47ad4bc865138fe1c54f0e484c7709b51475cea9d46e013d2b8de2",
-  "57326914531245cb79558a000de4026a7b2de97fd5ccba724ab7b2c45780b644",
-  "7ef50bb66d7bcd8600dc2e89d639625919cdff265ac238bb56d6c8db36c4b3c2"
+  "c43b1558d65eb824150b05a9bbc3258f11bd751be37b1e13e890d003a05f22f1",
+  "930dd0a8d4502b46ad1af532a9893f0589725176ea04c268a3ab9c4aa9ca1b1c",
+  "eb367357694a313cf96ad3ebe30ff9f0f6975b9e0aab80c86a6a36751673b3fe",
+  "6bd5928a0c8fa74f01f86927081634ac95217edbd31f5ec0bd6cb74ac026422c",
+  "3dc91832f1ea0e204c56ceb14c3b209ad2434f923ffbee2c69212d4fb821c02e",
+  "4ff58861dc082551d223f982775cba81457198afc75a912d3dac260dca48789e",
+  "f1eef5015f8515922ec8f93ce61d9214175a75efc67137f748838ce3e1d388d0",
+  "f6a31b6ede4dae390a8cf8f8d0b9dc7322e22249741ccd0ad7631b24f9f957b0"
  ],
  "whole": {
-  "score": 95,
-  "says": "The vault has extensive handwork at the ribs, and the tubs, stretched skins, tools and hung offcuts give the room much the same fullness. The study has finer wear at the working edges and more varied tension in its rack ties."
+  "score": 93,
+  "says": "The workshop reads clearly from the door. The study has finer tension and edge detail across the hide racks and more convincing traces of work across the vats and bench. The skins here repeat almost the same outline and broad folds, and the wear on the wood follows the grain more than the use of the piece."
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     6
    ],
    "render": 1,
-   "there": "A curved arm projects from the lower rail with a pointed cage on a ring.",
-   "says": "The study has a more substantial attachment, with a worn metal backplate and a turned collar above the cage.",
-   "score": 94
+   "there": "A red lamp in a faceted cage hangs from a crooked arm between corded uprights.",
+   "says": "The cage is intricate and the mount has depth. The study has more worn metal detail at the foot of the bracket.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Crossed cords climb the ribs and wrap the intersections of the rails over stitched strips.",
-   "says": "The added bindings at the rail and the overlapping seam sections carry as much detail as the irregular joins in the study.",
-   "score": 99
+   "there": "Wrapped hoops cross rib lashings above a row of red tabs and stitched seams.",
+   "says": "The dense crossings and separate layers at the joint match the complexity of the bound rail.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -64,8 +64,8 @@
     9
    ],
    "render": 7,
-   "there": "A chain supports a faceted lantern with open scrolls and diagonal braces under a sewn ring.",
-   "says": "The pierced ironwork and the layered hoop bindings are particularly rich here.",
+   "there": "An openwork pendant hangs on individual links below the stitched roof ring.",
+   "says": "The linked suspension and scalloped cage add as much relief as the study has in its panel joins.",
    "score": 100
   },
   {
@@ -78,9 +78,9 @@
     5.5
    ],
    "render": 1,
-   "there": "Cord spirals up bent ribs with extra binding across the horizontal rails beside raised hide seams.",
-   "says": "The depth of the crossed bindings matches the fine loops around the study panels. Closed skin is intentional.",
-   "score": 97
+   "there": "Curved ribs under successive wraps divide the closed hide with a raised seam between them.",
+   "says": "The rib wraps and pierced edging carry the detail here. The study has slightly finer puckering around stitches.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -92,9 +92,9 @@
     4
    ],
    "render": 2,
-   "there": "Individual timbers step around a thick rim with cut ends and grain down the inside.",
-   "says": "The two layers of cut and grained wood are strong, with slightly less erosion along the lip.",
-   "score": 96
+   "there": "The vat has split and staggered cap boards over deep vertical staves.",
+   "says": "The broken levels and thickness hold up. The study shows a little more abrasion at the corners.",
+   "score": 95
   },
   {
    "square": "B2",
@@ -106,9 +106,9 @@
     10
    ],
    "render": 4,
-   "there": "A ridged stretched hide with puckered reinforced holes and heavy paired cords.",
-   "says": "The study has finer small variations in tension down the edge and more broken surface markings between the folds.",
-   "score": 92
+   "there": "The dark skin has a raised backbone and taut paired cords through large eyelets.",
+   "says": "The study has much finer tension folds radiating from each tie and small variations of texture across the skin. Here the long edges between pulls are smooth.",
+   "score": 88
   },
   {
    "square": "B3",
@@ -120,9 +120,9 @@
     9
    ],
    "render": 8,
-   "there": "A second taut skin has folds radiating from eyelets anchored to a lashed frame.",
-   "says": "Strong relief around the eyelets. The study has finer tie work at the poles and more varied edge wear.",
-   "score": 94
+   "there": "A lighter skin stretches between heavy poles with bound corners and red attachment rings.",
+   "says": "The study gives each stretch a distinct contour and fine rippled margin. This repeats the other frame’s broad angular cuts and sparse ties.",
+   "score": 89
   },
   {
    "square": "B4",
@@ -134,9 +134,9 @@
     9
    ],
    "render": 5,
-   "there": "Worn planks over a thick apron with metal clamps, offcuts and small tools.",
-   "says": "The study has a more battered, stained work edge. Scuffing in ours follows the boards very evenly. Loose proxies excluded.",
-   "score": 93
+   "there": "A worktop of weathered planks has metal fastenings and hanging loops along its apron.",
+   "says": "The study shows more use along the working edge. Here the grain is worn but the leading corners are sharp and the surface lacks localized scraping and residue.",
+   "score": 91
   },
   {
    "square": "C1",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Double rope handles loop through metal eyes on a riveted band, with salt on the metal.",
-   "says": "The eyes, overlapping strands and separate stave caps give similar depth to the knot and rivets in the study.",
-   "score": 96
+   "there": "Paired twisted ropes hang from eyes on a riveted hoop below the stepped rim.",
+   "says": "Strong hardware and rope relief. The study has finer fiber separation and more varied corrosion around the rivets.",
+   "score": 93
   },
   {
    "square": "C2",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 3,
-   "there": "A bank of salt and scattered crystals below a bolted hoop with green corrosion.",
-   "says": "The study builds salt up the wood in finer irregular trails. Here a sharp line separates the mound from evenly striped staves.",
-   "score": 90
+   "there": "A continuous pale bank and scattered chips surround the bolted vat foot.",
+   "says": "The study has crystals gathering on the band and climbing unevenly up stained staves. The bank here reads as one smooth mass beneath clean boards with a few isolated flecks.",
+   "score": 82
   },
   {
    "square": "C3",
@@ -176,9 +176,9 @@
     9
    ],
    "render": 6,
-   "there": "Bound diagonal strut meets a splayed leg with a metal foot and a bolted clamp above it.",
-   "says": "The extra fittings and the joint below the rail are as richly worked as the study leg.",
-   "score": 99
+   "there": "The splayed foot has a bound diagonal brace, metal shoe and bolted top joint.",
+   "says": "The layered joint and fittings are as rich as the study’s corded support.",
+   "score": 100
   },
   {
    "square": "C4",
@@ -190,10 +190,10 @@
     10
    ],
    "render": 6,
-   "there": "Looped strips hang next to a riveted plate and rope-bound leg with a woven lid beyond.",
-   "says": "The bundled strips, clamped supports and weaving give comparable depth and occupation under the bench.",
-   "score": 96
+   "there": "Braided turns bind the leg under a bracketed apron beside a timber brace.",
+   "says": "The extra joint detail matches the study. The cord turns are slightly more uniform.",
+   "score": 97
   }
  ],
- "whole_sha": "059d4e11db166cda94079663d5dc4ddde69b2849603ac26d549c5657074b06f0"
+ "whole_sha": "31394cd0cf98b33af15cbe6a6801eb0ca9ba69aaaba55f0a4407aff096d6a9eb"
 }

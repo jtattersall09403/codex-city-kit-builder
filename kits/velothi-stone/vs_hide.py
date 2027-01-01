@@ -39,6 +39,12 @@ def _join(m,bay,split,inside,seed):
             s=across*(.092 if inside else .142)+along*(.026 if inside else .055)*(-1)**(j//2)
             c=line[j]
             depth,width,arch=(.029,.36,.069) if inside else (.146,.62,.059)
+            if not inside:
+                # A sinew pulled taut over the rolled leather, buried at both ends.
+                q=np.linspace(-1,1,5)[:,None]
+                path=c+q*s+normal*(.051-.165*q*q)
+                tube(m,ASH,path,.012,3,(1.12,.74,.39))
+                continue
             tube(m,ASH,[c-s-depth*normal,c-width*s+arch*normal,
                              c+width*s+arch*normal,c+s-depth*normal],
                  .014,4,(1.19,.88,.57) if j!=5 else (.63,.35,.17))
@@ -157,7 +163,22 @@ def _canopy(m, r, h, wall, n, inside, R):
                 angle=.41*math.sin(i*13+j*7+r)
                 c,s=math.cos(angle),math.sin(angle)
                 uv=np.stack(np.broadcast_arrays(x,y[:,None]),-1)@np.array([[c,-s],[s,c]])/2.48
-                uv+=[.37*i,.41*j+.13*i]
+                # Outdoor seams are modelled. Sample a single clear panel of
+                # the sheet between the woven borders for each piece.
+                lo_uv=uv.min(axis=(0,1))
+                span=uv.max(axis=(0,1))-lo_uv
+                uv=(uv-lo_uv)/span*[.404,.265]+[.048+.5*((i+j)%2),.034+row/3]
+            if inside and r==4.6:
+                # Project the broad farmhouse liner at constant scale. Cut
+                # the crown from a single flat piece rather than squeezing
+                # a whole strip of stitches into the narrow end of each bay.
+                if j==3:
+                    uv=skin[...,:2]*.118
+                else:
+                    depth=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(skin[:,3],axis=0),axis=1))]
+                    tangent=unit(skin[0,-1]-skin[0,0])
+                    uv=np.stack(np.broadcast_arrays(skin@tangent,depth[:,None]),2)*.26
+                uv+=np.array([.31*i,.417*j])
             tone=.84+.14*math.sin(i*11+j*4+r*3)
             if inside and j<3:
                 _puckers(m,skin,uv,shade[lo:hi+1]*tone,71*i+13*j)
@@ -430,6 +451,8 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
         m.poly(FLOOR, [(*xy, h) for xy in Q], None, .38)
     else:
         m.poly(FLOOR, [c-[0, 0, .03] for c in corners[::-1]], None, .4)
+        # Bed the uneven first course in a continuous stone fascia.
+        parts.ringstrip(m,np.array(C),h-.112,h+.072,.257,TRIM,strip("rib"),col=.78,back=.17)
     craft.member(m, ridge[0]+[0, -.2, .10], ridge[1]+[0, .2, .10], .42, .22, STONE, "a", arris=.03, col=1.1)
     for p in corners:
         r_ = ridge[0] if p[1] < 0 else ridge[1]

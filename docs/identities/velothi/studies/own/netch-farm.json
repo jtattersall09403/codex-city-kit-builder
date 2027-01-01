@@ -1,768 +1,760 @@
 {
  "renders": [
-  "yard192netch-farm-1.jpg",
-  "yard192netch-farm-2.jpg",
-  "yard192netch-farm-3.jpg",
-  "yard192netch-farm-4.jpg",
-  "yard192netch-farm-5.jpg",
-  "yard192netch-farm-6.jpg",
-  "yard192netch-farm-7.jpg",
-  "yard192netch-farm-8.jpg"
+  "yard258netch-farm-1.jpg",
+  "yard258netch-farm-2.jpg",
+  "yard258netch-farm-3.jpg",
+  "yard258netch-farm-4.jpg",
+  "yard258netch-farm-5.jpg",
+  "yard258netch-farm-6.jpg",
+  "yard258netch-farm-7.jpg",
+  "yard258netch-farm-8.jpg"
  ],
  "renders_sha": [
-  "06ffc2beb809f5d691ac536f07c2c9b94bd60d6e93b986df3ccbb8dc849c6b01",
-  "76fef3beae7609e9da48e93f3501ac86b0f7c1578debcaa131ca03ff7e0e0323",
-  "263215449ccdc8aed568858d7138df104b7a2baf1375160b0ac16e8c93ae9142",
-  "17885131cf231b18b257644345974df67f514ab17571dcd459c2e38946aaba0d",
-  "7b98497284971b9d44aa88d5953e842b5aa2e9eb96134cba7c69cfa9cd800ef8",
-  "613efe5b6cb59120dbd020c14e03f6aff17ae5c84c18fbb68ad2c47be8a71136",
-  "ad81a30a4758462b5002ca4cefce1434a40840422ea0545c0aee451aae846120",
-  "1d0263a11e90f3f84dfdfdce5081e2cc212a5c42be673e9877a20903669dc58f"
+  "eba0f1ed0f6b1d97679bb6e998e6923976c7fe7e21fa069d03d475bf18bd2629",
+  "cfe130d06927dae912efaa58d181d2d2c0904308c0b8265432fe948d6bf61a29",
+  "0714801e094959e84aa1ff241425c5518891637c727ac83b7dca878aa424622b",
+  "d9d13ce27b8b7eb9aa887c1e3fc078e1411129719f9e42a5b999f95cb179b3ca",
+  "4df1bb99a74638347fa18baabbfced3ca2926599bd0506357fcd3f7a4d297ff6",
+  "b2c7f98165dec187bb16f8ee892a462da072ab78cd78380ff027a4bc774792dc",
+  "570d85ccd91a5b30a4eac007ba70a7e60102702eaa9276a91c1ad6d83fff518f",
+  "3a9fc3088108028fca04e66e0acd3db467bdb56a977ad86c99535022e23f119c"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Individual repairs and wrapped joints read across the road, with chipped paving, wet edges and stocked work space at comparable density."
+  },
+  {
+   "render": 2,
+   "score": 94,
+   "says": "Door relief, ties and step wear hold up. The smooth streaked lamp stem and soft hide are conspicuous beside them."
+  },
+  {
+   "render": 3,
+   "score": 93,
+   "says": "The metal bands and aged vent socket are finely worked. Across the foreground the hide loses its grain and stretches."
+  },
+  {
+   "render": 4,
+   "score": 88,
+   "says": "The raised seams and repair stitches stand out but the hide itself goes blurry across most of the view and several bindings break up."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Distinct folded hides, tied eyelets, lined vats and weathered masonry carry detail from rim to feet."
+  },
+  {
+   "render": 6,
+   "score": 97,
+   "says": "The road has real splits, uneven bedding, chipped edges and individual leaves in the joints."
+  },
+  {
+   "render": 7,
+   "score": 96,
+   "says": "The work area combines a fully rigged frame, lined stone tubs, woven edging and accessible stores at comparable density."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "Carved arch, riveted straps, varied stone faces and layered cornice carry the closed front. The landing has less wear than the road."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Dark leaves above vent",
-   "wrong": [
-    "A loose leaf hangs in clear sky."
-   ],
+   "shows": "Branches framing bent vent",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Cloud bank",
+   "shows": "Clouds in pink sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Blue sky with foliage at edge",
+   "shows": "Open sky above lane",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Sunlit leaves over branch",
-   "wrong": [
-    "Entire leaf clusters float clear of the cut branch, several nearly edge-on slivers."
-   ],
+   "shows": "Overhanging green leaves",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Patched glowing dome under leaves",
+   "shows": "Patched hide dome and bands",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Two red lantern porches facing path",
+   "shows": "Lamp porch and farther doorway",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Dome behind stone tubs",
+   "shows": "Second dome behind vats",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Dark building and rack beneath leaves",
+   "shows": "Rack before gabled barn",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Reeds and forked stakes in marsh",
-   "wrong": [
-    "Parallel reeds bend in lockstep like comb teeth."
-   ],
+   "shows": "Forked markers and rice",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Plants along cracked curb",
+   "shows": "Split paving beside ditch",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Baskets above water beside paving",
+   "shows": "Basket and stool by curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Barrel and weave on stone platform",
-   "wrong": [
-    "The same rigid comb of reeds appears across the path."
-   ],
+   "shows": "Barrel behind low woven panel",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Patch and stitched straps",
-   "wrong": [
-    "Stiff wire-like stitches jut out around the patch and straps."
-   ],
-   "small": []
+   "shows": "Patch and laced strip",
+   "wrong": [],
+   "small": [
+    "Slight step midway down the brown strip."
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Lamp over entry",
+   "shows": "Lantern hanging on crook",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Orange awning and tied frame",
-   "wrong": [
-    "Awning has a paper-thin jagged edge with a dark flap cutting across the front trim."
-   ],
-   "small": []
+   "shows": "Tied beam and valance",
+   "wrong": [],
+   "small": [
+    "Hem edging makes sharp turns around the hanging folds."
+   ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Sky over trees",
+   "shows": "Tree crowns beyond roof",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Leather strips above fan trim",
-   "wrong": [
-    "Blurry oversized printed stitches run diagonally behind the sharper raised seams."
-   ],
+   "shows": "Stitches over patterned sill",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Lamp shaft and decorated jamb",
+   "shows": "Lamp shaft and carved arch",
    "wrong": [],
-   "small": [
-    "Lamp shaft has long stretched vertical streaks."
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Door ring under braced porch",
+   "shows": "Door ring and diagonal stays",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Next porch and verge",
-   "wrong": [
-    "Identical pairs of leaves repeat at regular intervals along the curb."
-   ],
+   "shows": "Far porch and tree trunks",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Leaf against stonework",
-   "wrong": [],
-   "small": [
-    "Leaves look pasted against the step."
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C2",
-   "shows": "Lamp foot and threshold",
+   "shows": "Leaves amid stepped stones",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
+   "square": "C2",
+   "shows": "Lamp plinth by threshold",
+   "wrong": [
+    "The lamp shaft has long straight stripes stretching and flaring into the foot."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "C3",
-   "shows": "Steps between posts",
+   "shows": "Staggered steps under post",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Cracked flags and post base",
+   "shows": "Split road slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Tree canopy",
+   "shows": "Trees at roof height",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "Distant vent over ribs",
+   "shows": "Distant dome with flue",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Flared pipe against grove",
+   "shows": "Patinated vent lip and trees",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Palms and scrub",
+   "shows": "Palms beyond fields",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Wet woodland behind roof",
+   "shows": "Rib ties above shrubs",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Ribs at pipe collar",
+   "shows": "Flared vent seat and ribs",
    "wrong": [],
-   "small": [
-    "Short wedges of dark metal show through at the collar edge."
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Bent pipe over porch",
+   "shows": "Pipe bend above porch",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Reeds beside path beyond roof",
+   "shows": "Roof rim overlooking lane",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Cords across dark rods",
+   "shows": "Light ties on dark ribs",
    "wrong": [],
-   "small": []
+   "small": [
+    "A few ties end in little triangles."
+   ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Rib beside printed seams",
+   "shows": "Hide panels beside wrapped rib",
    "wrong": [
-    "Cord ends stick out over the hide with no visible return. The printed seam stretches into a dark smear."
+    "Skin markings smear into long streaks toward the vent between the sharply detailed ribs."
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Radiating beams under collar",
-   "wrong": [
-    "Several ties end in midair beside the rib."
-   ],
-   "small": []
+   "shows": "Ribs converging below vent",
+   "wrong": [],
+   "small": [
+    "Mirrored grain meets in a chevron along the rib."
+   ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Bindings and hide panels",
-   "wrong": [
-    "The hide pattern pulls into streaks across the raised fold."
-   ],
+   "shows": "Alternating bindings on beams",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Straps crossing under ties",
-   "wrong": [
-    "The row of stiff right-angled hooks stands clear of the seam."
-   ],
+   "shows": "Crossing seam strips",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Patch beside wrapped joint",
-   "wrong": [
-    "Patch is a flat polygon with rigid projecting pins."
-   ],
+   "shows": "Stitched patch by wrapped joint",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Vertical strap at rail",
-   "wrong": [
-    "Vertical strip stops short of the crosspiece with a bright slit between them."
-   ],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A4",
-   "shows": "Ridged collar on dark rib",
+   "shows": "Raised seam under vertical strip",
    "wrong": [],
    "small": [
-    "Binding ridges have sharp plate-like edges."
+    "Sliver of light between strip end and cross seam."
    ]
   },
   {
    "render": 4,
-   "square": "B1",
-   "shows": "Diagonal strip with staples",
-   "wrong": [
-    "Angular loops hang loose beside the strap."
-   ],
+   "square": "A4",
+   "shows": "Lashing round right rib",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
+   "square": "B1",
+   "shows": "Sloping leather strip",
+   "wrong": [],
+   "small": [
+    "A hairline gap crosses the sloping strip."
+   ]
+  },
+  {
+   "render": 4,
    "square": "B2",
-   "shows": "Bound rib and crossing stitches",
+   "shows": "Left rib and mottled skin",
    "wrong": [
-    "Large fuzzy stitch print crosses itself behind the sharply bound rib."
+    "The broad skin has only blurry clouds of colour next to sharply grained ribs and seams."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Brown strap against hide",
+   "shows": "Upright strip and stitches",
    "wrong": [
-    "Stitches look like straight bars across a strip with a visible step in its edge."
+    "The hide lacks close grain across the central panel."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Patch behind wrapped post",
+   "shows": "Right rib beside patch",
    "wrong": [
-    "Square-ended hooks jut out of the patch."
+    "Three consecutive light bindings disappear into the front of the timber, leaving broken ends."
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Bottom rail over stone",
-   "wrong": [
-    "Lower binding sticks out in a row of open square hooks."
-   ],
+   "shows": "Bottom panel and sill",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Collar and lower belt",
-   "wrong": [
-    "Binding looks like a stack of hexagonal plates."
-   ],
-   "small": []
+   "shows": "Lower rope collar and seam",
+   "wrong": [],
+   "small": [
+    "Rope collar looks angular from above."
+   ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Strap end on belt",
-   "wrong": [
-    "Large blurry ladder pattern dwarfs the physical stitches."
-   ],
+   "shows": "Base of vertical seam",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Ties around lower rib",
+   "shows": "Right rib at bottom band",
    "wrong": [
-    "Stiff triangular loops protrude along the lower rail."
+    "The broken bindings continue down the face of the right rib."
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Vent above repaired dome",
+   "shows": "Chimney above mended dome",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Sky above gable and rack",
+   "shows": "Barn gable behind rack",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Rack beam with hanging cords",
+   "shows": "Loops on upper rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Lashing at beam end",
+   "shows": "Bound corner of rack",
    "wrong": [],
-   "small": [
-    "Crossbeam has a perfectly square cut."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Stitched hide over stone steps",
+   "shows": "Roof sill and planted wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Blue water in lined stone tub",
+   "shows": "Tub lining beneath barn",
    "wrong": [],
-   "small": [
-    "Water looks opaque and unusually blue."
-   ]
-  },
-  {
-   "render": 5,
-   "square": "B3",
-   "shows": "Two hides and middle ties",
-   "wrong": [
-    "Central vertical cord breaks off between the hides, leaving a visible gap below the beam."
-   ],
    "small": []
   },
   {
    "render": 5,
+   "square": "B3",
+   "shows": "Two hides stretched on cords",
+   "wrong": [],
+   "small": [
+    "Several edge notches come to unusually straight points."
+   ]
+  },
+  {
+   "render": 5,
    "square": "B4",
-   "shows": "Timber legs and marsh beyond",
+   "shows": "Rack post against field",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Two bound tub rims",
+   "shows": "Paired vat rims",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Masonry around vat",
+   "shows": "Stone vat courses",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Open banded jar by rack",
+   "shows": "Jar before lower rail",
    "wrong": [],
-   "small": [
-    "Light rope pattern runs inside the jar mouth."
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Second jar and frame feet",
+   "shows": "Second jar by rack feet",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Dome skirt above rushes",
+   "shows": "Domed wall over masonry",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Forked stick against stone base",
+   "shows": "Forked pole against footings",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Lamp base and porch",
+   "shows": "Lit entrance and porch post",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Lane receding under trees",
+   "shows": "Path to trees",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Broad leaf and golden reeds",
-   "wrong": [
-    "An entire row of parallel straw blades kinks at the same height. The broad leaf in front looks like a flat cutout."
-   ],
+   "shows": "Rice in flooded ditch",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Green leaves behind curb",
+   "shows": "Bank plants beside curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Broken flags beside curb",
-   "wrong": [
-    "Two neighboring slabs repeat the same zigzag crack ending in a square notch."
-   ],
+   "shows": "Split paving with shoots",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Cracks along central paving",
+   "shows": "Offset road slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C1",
-   "shows": "Leaf base behind sunlit stone",
+   "shows": "Worn curb and leaf",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C2",
-   "shows": "Sunlit mottled slab",
+   "shows": "Rough flag in sunlight",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Green sprout between blocks",
+   "shows": "Weed between paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Zigzag joint between flags",
+   "shows": "Zigzag fracture",
    "wrong": [],
    "small": [
-    "The break has very straight vertical cuts."
+    "Inner crack edges are sharper than the worn sides."
    ]
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Lantern and lane",
+   "shows": "Porch beside road",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Dome above vats",
+   "shows": "Dome and two vats",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Rack and gable",
-   "wrong": [
-    "A gap splits the central binding hanging between the hides."
-   ],
+   "shows": "Drying frame before barn",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Trees across marsh",
+   "shows": "Scattered trees beyond field",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Chest and tied sack",
+   "shows": "Small crate beside sack",
    "wrong": [],
-   "small": [
-    "Chest front is bare with no obvious catch."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Two covered baskets and sack",
-   "wrong": [
-    "The two sacks have rigid, faceted shoulders and flat circular tops despite being tied at the neck."
-   ],
+   "shows": "Lidded baskets and sack",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Table with cups and jars",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B4",
-   "shows": "Barrel behind woven screen",
+   "shows": "Mugs and knife on table between jars",
    "wrong": [
-    "Yellow and brown flecks break up whole rows where the woven screen overlaps its posts."
+    "A pale flat item hangs in midair under the left half of the table, well above the low stretcher."
    ],
    "small": []
   },
   {
    "render": 7,
+   "square": "B4",
+   "shows": "Woven hurdle before barrel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
    "square": "C1",
-   "shows": "Lane and terrace seam",
+   "shows": "Road edge and platform",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C2",
-   "shows": "Basket base and curb plants",
+   "shows": "Basket base and stool leg",
    "wrong": [],
-   "small": [
-    "Weave looks soft and enlarged by the lower edge."
-   ]
+   "small": []
   },
   {
    "render": 7,
    "square": "C3",
-   "shows": "Leaves on terrace lip",
-   "wrong": [
-    "The near leaves are flat pointed sheets with sharp folds."
-   ],
+   "shows": "Leafy curb and hurdle foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Stone edge over water",
+   "shows": "Stone platform face at water",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Tree beside gable",
-   "wrong": [
-    "Bare branch ends stop short of detached leaf clusters."
-   ],
+   "shows": "Tree by gable edge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Left slope and eaves",
-   "wrong": [
-    "Daylight and foliage show through a long gap between roof and wall."
-   ],
+   "shows": "Stepped courses and cornice",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Ridge and right eaves",
-   "wrong": [
-    "Second long opening under the roof. The gable face looks like exposed staggered slabs."
-   ],
-   "small": []
+   "shows": "Ridge cap above gable",
+   "wrong": [],
+   "small": [
+    "Repeated chip marks across adjacent gable blocks."
+   ]
   },
   {
    "render": 8,
    "square": "A4",
-   "shows": "Overhang by treetops",
+   "shows": "Eave and neighboring dome",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B1",
-   "shows": "Marsh and corner pier",
+   "shows": "Shrubs by corner pier",
    "wrong": [],
-   "small": [
-    "Tree trunk has little bark detail."
-   ]
+   "small": []
   },
   {
    "render": 8,
    "square": "B2",
-   "shows": "Wall and door arch",
+   "shows": "Masonry and arched door",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Lamp against masonry",
+   "shows": "Lantern against wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Pier beside dome",
+   "shows": "Corner beside patched dome",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Terrace edge at marsh",
+   "shows": "Raised landing by reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Paving before door",
+   "shows": "Paved threshold and ring pull",
    "wrong": [],
-   "small": []
+   "small": [
+    "Paving joints have less relief than on the lane."
+   ]
   },
   {
    "render": 8,
@@ -774,11 +766,10 @@
   {
    "render": 8,
    "square": "C4",
-   "shows": "Reeds at corner",
-   "wrong": [
-    "An evenly spaced row of bent reeds forms a wire fence silhouette."
-   ],
+   "shows": "Foundation flanked by ditch",
+   "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "The flooded approach, porch, bent smoke vent, patches and seams, rack and brine vats, split flags by the ditch, sorting station and barn front cover the farm exterior from both ends."
 }

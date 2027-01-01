@@ -164,7 +164,7 @@ def slab(L=2.4, w=1.05, h=.86, mark="ship"):
     return m
 
 
-def bowl(r=.62, h=.95):
+def bowl(r=.62, h=.95, *, rolled=False):
     """A bronze fire bowl on a stone foot. The fire's bed is at h-.14."""
     m = Mesh()
     craft.turned(m, (0, 0, 0), Z, [(0, r*.72), (.12, r*.74), (.18, r*.50), (h*.40, r*.32), (h*.56, r*.36)], STONE, "a", 8)
@@ -184,6 +184,10 @@ def bowl(r=.62, h=.95):
     for i in range(3):
         a = i*math.tau/3+.4
         P = curve([(r*.5*math.cos(a), r*.5*math.sin(a), h*.42), (r*1.0*math.cos(a), r*1.0*math.sin(a), h*.62), (r*1.12*math.cos(a), r*1.12*math.sin(a), h+.02), (r*.98*math.cos(a), r*.98*math.sin(a), h+.20)], 3)
+        if rolled:
+            tube(m,METAL,P,.033,9,1.24)
+            craft.turned(m,P[-1],unit(P[-1]-P[-2]),[(0,.039),(.021,.052),(.049,.041),(.068,.01)],BRZ,"plate",9)
+            continue
         for p, q in zip(P, P[1:]):
             craft.member(m, p, q, .05, .05, BRZ, "bar", arris=0., up=(math.cos(a), math.sin(a), .1))
     m.solid((0, 0, h*.5), (r*1.4, r*1.4, h))
@@ -692,7 +696,7 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
     # The wash frame uses thick, tarred rope. Keep it opaque all the
     # way to the timber. The cut fibre sheet breaks narrow sloping ties.
     raw=wet and not curing
-    cord=ROPE.mat if raw else FIBRE_
+    cord=ASH if wet else FIBRE_
     for x in (-w/2, w/2):
         for s in (-1, 1):
             craft.member(m, (x+R.uniform(-.05, .05), s*.62, -.2), (x, -s*.05, h+.12), .085, .085, WOOD, "beam0", arris=.012, up=(0, 1, 0))
@@ -708,14 +712,14 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
         for x0, x1, sag in ((-.48, .13, .55), (-.16, .46, .36)):
             path = [(w*(x0+(x1-x0)*u), -.05*math.sin(math.pi*u), h-4*sag*h*u*(1-u))
                     for u in np.linspace(0., 1., 17)]
-            tube(m, FIBRE_, path, .018, 6)
+            tube(m, cord, path, .018, 6)
             for x in (x0, x1):
                 craft.lashing(m, (w*x, 0, h), (1, 0, 0), .084, .084, 3, .011, ROPE)
     for i in range(0 if empty else hides):
         half = w/(2*hides)
         c = -w/2+(2*i+1)*half
         rng = rand(f"skin:{seed}:{i}")
-        count = 8+(seed+i)%3
+        count = (11+seed%4) if curing else 8+(seed+i)%3
         n = 8*count
         phase = rng.uniform(0., math.tau)
         a = np.linspace(0., math.tau, n, endpoint=False)+phase
@@ -764,7 +768,10 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
                 x=ring[...,0]-c
                 z=ring[...,2]-centre[2]
                 wave=np.sin(x*24+2*np.cos(4*z+phase))+.32*np.cos(49*x-7*z)
-                curve=.086*(1-u*u)+fold*u**6+.063*wave*(1-u**3)
+                # A scalloped fan of tension folds radiates from each eye.
+                offset=(np.arange(n)+4)%8-4
+                crease=np.cos(offset*1.68+1.4*(1-u))*u**4
+                curve=.086*(1-u*u)+fold*u**6+.063*wave*(1-u**3)+.042*crease
                 ring[...,0]+=.049*(1-u)*np.cos(z*5+phase)
                 centre[0]+=.049*np.cos(phase)
             ring+=curve[...,None]*normal
@@ -802,6 +809,14 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False, wet=False, curing=F
                 path=[end,end+.031*normal+.038*side,eye+.053*normal+.022*side,
                       eye-.048*normal+.013*side,end-.037*normal,end]
                 tube(m,cord,path,.012,5,(1.27,.87,.48))
+                # Turn twice about the head or foot rail, or the side stay.
+                horizontal=min(abs(end[2]-h),abs(end[2]-.35))<1e-5
+                axis=np.array([1.,0.,0.]) if horizontal else unit([0.,.5,h-.35])
+                bight=np.cross(normal,axis)
+                angle=np.linspace(0.,4*math.pi,25)[:,None]
+                reach=.057 if horizontal else .029
+                path=end+reach*(np.cos(angle)*normal+np.sin(angle)*bight)+axis*.004*(angle-2*math.pi)
+                tube(m,cord,path,.014,6,(1.37,.93,.53))
                 if raw:
                     # Turn the tail back through a bight under the rail.
                     knot=end+.066*normal
@@ -861,17 +876,35 @@ def vat(r=.72, h=.92, full=.8):
     xy = r*.946*t[...,None]*np.vstack([rim,rim[0]])
     x,y = xy.transpose(2,0,1)/r
     d = np.hypot(x-.31*np.sin(15*full),y+.24*np.cos(9*full))
-    wave = np.sin(d*32+3*full)*np.exp(-3*d)*(1-t)*np.minimum(1,t*6)
-    z = zf+.017*wave+.006*t**22
+    wave = (.47*np.sin(22*d+2*y)+.28*np.cos(17*y-7*x)+.25*np.cos(12*x+13*y))
+    wave *= (1-t**5)*np.minimum(1,t*4)
+    z = zf+.014*wave+.021*t**22
     G = np.dstack([xy,z])
     uv = xy*.11
     rgb = np.array([.21,.43,.84]) if full > .8 else np.array([.24,.58,.52])
-    C = np.clip(rgb+(wave*.65+t**19*(.44+.10*np.cos(x*16+y*11)))[...,None],.04,1.)
+    C = np.clip(rgb+(wave*.095+t**19*(.44+.10*np.cos(x*16+y*11)))[...,None],.04,1.)
     m.grid(ASH,G,uv,C)
     centre = np.broadcast_to([0.,0.,zf], G[-1,:-1].shape)
     end = np.stack([centre,G[-1,:-1],G[-1,1:]],1)
     m.tris(ASH,end,end[...,:2]*.11,
            np.stack([np.broadcast_to(rgb,centre.shape),C[-1,:-1],C[-1,1:]],1))
+    # Pockets of froth hug the stave ends. Sample the exact triangular
+    # surface under each small cap so the lees stay in contact.
+    rng=np.random.default_rng(round(1000*full))
+    for _ in range(21 if r>.72 else 6):
+        i=rng.integers(0,4 if rng.random()<.86 else rings-1)
+        j=rng.integers(len(rim))
+        a,b,c=G[i,j],G[i+1,j],G[i,j+1]
+        for k in range(rng.integers(2,6)):
+            u,v=rng.dirichlet([1.,1.,2.])[:2]
+            base=a+u*(b-a)+v*(c-a)
+            rad=rng.uniform(.006,.025)
+            angle=np.arange(9)*math.pi/4
+            circle=np.c_[np.cos(angle),np.sin(angle),angle*0]
+            cap=base+rad*(circle[None]*np.array([1.,.91,.59,.07])[:,None,None]+
+                          Z*np.array([-.55,.11,.44,.56])[:,None,None])
+            colour=np.array([.54,.89,.79,1.19])[:,None,None]*[.98,1.,.72]
+            m.grid(SHELL,cap,cap[...,:2]*.11,np.broadcast_to(colour,cap.shape),False)
     # A foot reaches the liquid between the staves. An enclosing box
     # would give a half-empty vat an invisible lid.
     m.hull([(q*math.cos(a),q*math.sin(a),z) for a in A[:-1]

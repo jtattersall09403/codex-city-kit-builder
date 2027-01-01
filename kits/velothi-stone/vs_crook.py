@@ -55,13 +55,13 @@ def verge(seed, count=4, pitch=.91, *, rushes=False):
                 run=rng.uniform(.066,.153)*(1-np.cos(curl))
                 q=a+np.stack([rng.uniform(-.62,.62)*run,-run,
                               .114*t+rng.uniform(.13,.26)*np.sin(curl)],1)
-                tube(m,ROPE.mat,q,.003+.014*(1-t*t),4,
+                tube(m,ASH,q,.003+.014*(1-t*t),4,
                      np.array([.58,.67,.21])*rng.uniform(.68,1.28))
         if rng.random()<.87:
             for j in range(rng.integers(3,6)):
                 root=np.array([x-pitch*.5,-width*.46,height-.025])
-                _leaf(m,rng,root,rng.uniform(-1.19,1.19),rng.uniform(.27,.61),
-                      rng.uniform(.78,1.69),j%2==0)
+                _leaf(m,rng,root,rng.uniform(-1.19,1.19),rng.uniform(.24,.56),
+                      rng.uniform(.61,1.54),True,petiole=True)
     return _basalt(m,seed)
 
 
@@ -89,22 +89,22 @@ def hood(width=2.56,reach=1.49,seed=61):
     y=.041-(reach+.134)*v-.048*fold*(t>1)
     z=2.93-.407*v-.405*np.sin(math.pi*v)*(1-u*u)
     z+=.049*fold*np.sin(math.pi*v)**.6-.064*(1-u*u)*np.sin(3*u+v)**2
-    z-=np.maximum(t-1,0)*(1.54+.61*np.cos(13*u)+rng.random(u.shape)*.63)
+    z-=np.maximum(t-1,0)*(1.54+.61*np.cos(13*u)+rng.random(u.shape)*.19)
     p=np.stack([x,y,z],2)
-    uv=np.stack([.129+.114*u,DYES.v("hide",.11+.68*t)],2)
+    uv=np.stack([.129+.114*u,DYES.v("hide",.22+.46*t)],2)
     tint=(.86+.18*fold-.21*t)[...,None]*[1.11,.72,.51]
     m.grid(CLOTH,p,uv,tint,back=True,flip=True)
     for edge in (p[:,0],p[:,-1],p[-1]):
-        tube(m,ROPE.mat,edge,.016,5,(1.21,.92,.61))
+        tube(m,ASH,edge,.022,6,(1.21,.92,.61))
     for j in range(1,40):
         t=np.linspace(0,1,6)
         fall=rng.uniform(.041,.143)
         line=p[-1,j]+np.stack([-.042*t+.013*np.sin(6*t),
                                 .031*np.sin(4*t),-fall*t],1)
-        tube(m,ROPE.mat,line,.009-.006*t,4,(1.26,.83,.48))
+        tube(m,ASH,line,.009-.006*t,4,(1.26,.83,.48))
     for j in (0,1,-2,-1):
         q=p[-3,j]
-        tube(m,ROPE.mat,[q,q+[0,-.017,-.093],(np.sign(q[0])*w,-reach,2.38)],.014,5)
+        tube(m,ASH,[q,q+[0,-.017,-.093],(np.sign(q[0])*w,-reach,2.38)],.014,5)
     return m
 
 
@@ -120,11 +120,11 @@ def stitches(r,h,wall,seed=0):
         along=unit(q-p)
         out=np.cross(along,[1.,0.,0.])
         rad=.11-.042*j/9
-        for k,u in enumerate(np.linspace(.11,.89,6)):
+        for k,u in enumerate(np.linspace(.14,.86,4)):
             c=p+u*(q-p)
-            s=np.linspace(-1.,1.,6)[:,None]
-            path=c+s*[rad*1.07,0,0]+along*s*(-1)**k*.039+out*rad*(1.15-1.43*s*s)
-            tube(m,ROPE.mat,path,.012,4,np.array([1.37,.97,.55])*rng.uniform(.74,1.32))
+            s=np.linspace(-1.,1.,5)[:,None]
+            path=c+s*[rad*.88,0,0]+along*s*(-1)**k*.039+out*rad*(1.09-.91*s*s)
+            tube(m,ASH,path,.012,4,np.array([1.37,.97,.55])*rng.uniform(.74,1.32))
         if j in (1,3,6):
             for shift in (-.093,.093):
                 craft.turned(m,p+shift*along,along,[(-.021,rad),(.0,rad+.026),(.019,rad)],
@@ -240,7 +240,7 @@ def hurdle(w=1.62,h=.59,seed=423):
         t=np.linspace(0.,1.,41)
         q=np.stack([w*(t-.5),(-1)**j*.037*np.cos(10*math.pi*t),
                     h*(j+.65)/13+.016*np.sin(6*t+.24*j)],1)
-        tube(m,ROPE.mat,q,.022,4,np.array([1.24,.82,.39])*rng.uniform(.67,1.32))
+        tube(m,ASH,q,.022,4,np.array([1.24,.82,.39])*rng.uniform(.67,1.32))
     for x in posts[::5]:
         craft.bind(m,[x,0,h-.026],Z,.053,4,ROPE,rope=.011,sides=6)
     return m
@@ -274,7 +274,8 @@ def welts(r,h,wall,index):
             for s in (.21,.69):
                 c=(1-s)*p[i]+s*p[i+1]
                 d=.107*along+(.042 if s<.5 else -.042)*unit(p[i+1]-p[i])
-                tube(m,ROPE.mat,[c-d-.102*n,c-.61*d+.053*n,c+.61*d+.053*n,c+d-.102*n],
+                v=np.linspace(-1,1,5)[:,None]
+                tube(m,ASH,c+d*v+n*(.046-.179*v*v),
                      .014,3,(1.38,.96,.53))
     return m
 
@@ -309,10 +310,10 @@ def paddy_mark(seed):
     tip=np.array([rng.uniform(-.091,.091),.027,rng.uniform(1.31,1.53)])
     craft.member(m,-.25*Z,tip,.058,.042,WOOD,"board0",arris=.005)
     for t in (.62,.72,.94):
-        tube(m,ROPE.mat,[tip*t,tip*t+.042*Z],.039,7,(1.49,.42,.25))
+        tube(m,ASH,[tip*t,tip*t+.042*Z],.039,7,(1.49,.42,.25))
     for j in (-1,1):
         a=tip+.016*j*Z
-        tube(m,ROPE.mat,[a-.08*Z,a,a+[j*.056,0,.103]],[.017,.016,.004],5)
+        tube(m,ASH,[a-.08*Z,a,a+[j*.056,0,.103]],[.017,.016,.004],5)
     return m
 
 
@@ -366,7 +367,8 @@ def renewals(r,h,wall,seed):
         m.poly(ASH,ring[0,:-1],uv[0,:-1],tint)
         for p in edge[:-1:2]:
             d=unit(p-centre)*.076
-            tube(m,ASH,[p-d-n*.085,p-d*.68+n*.047,p+d*.69+n*.041,p+d-n*.085],
+            q=np.linspace(-1,1,5)[:,None]
+            tube(m,ASH,p+q*d+n*(.037-.107*q*q),
                  .009,4,(1.24,.95,.61))
     return m
 
@@ -384,5 +386,5 @@ def bed_edge(seed):
     for i in range(4):
         path=np.stack([(-1)**i*.055*np.cos(4*math.pi*t),2.68*t,
                        slope*t+.217+.064*i+.025*np.sin(t*8+i*.2)],1)
-        tube(m,ROPE.mat,path,.034,4,(1.18,.81,.43))
+        tube(m,ASH,path,.034,4,(1.18,.81,.43))
     return m
