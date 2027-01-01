@@ -12,3 +12,7 @@
 - **Opening the burrow showed that its furniture was in the way**: two stools on the path. `furnish/check.py` asks only for ways that the bare room has, so a shut room passes it. Run the walk first.
 - **No new export of red-clay is pushed from here.** `solved.py` now holds the lane to the surfaces lane's cures, which are the lane's own work. The models were built without that gate to be walked, and only to be walked.
 - **What may be meant:** a ruin's stair into nothing, a drop, a ladder's end, by a row in `layout.json` with its reason. Never a low head, a narrow way or a loose frame.
+- **What is told and what is not.** Judged by eye against the real shapes, kind by kind, until each line left was true: inner doors stand open; lily pads and what swims are at rest; a cap whose hidden underside was never made sits on its post; coils and hoops are no frames; a tomb's top, an oven or a tiered plinth is no storey and no stair; what a visitor cannot see from the walk is not told; a roof that is reached by a door from the storey below is reached.
+- A gap is told from 8 cm for what hangs, and from 4.5 cm for a frame: smaller ones nobody sees from a walk.
+- **Ladders join floors**, since the game has FreeClimb. They are found by their rungs, whatever the piece is called.
+- Red-clay's furniture check still says that three beds lie in the flame of a niche lamp (PotterHouse, WallRoom). That was so before this lane and is the red-clay lane's to settle.
