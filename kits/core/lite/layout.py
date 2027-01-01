@@ -89,6 +89,12 @@ class Stands:
         if water is not None and len(self.c):       # a swimmer goes up and down as well as along
             wet = self.z < water(*K.at(self.c).T)-1.1
             for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)): i, j = self.near(np.flatnonzero(wet), x, y, 4.); ok = wet[j]; A.append(i[ok]); B.append(j[ok])
+            for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):          # over the lip between a passage and a deeper or a higher bed: up first, then across, where a body has room
+                for m in (2, 3, 4, 5, 6, 7):
+                    i, j = self.near(np.flatnonzero(wet), m*x, m*y, 4.); up = wet[j] & (self.z[j] > self.z[i]+KNEE); i, j = i[up], j[up]; ok = np.ones(len(i), bool)
+                    for q in range(m): ok &= K.body(self.c[i]+(x*ny+y)*q, self.z[j], tall, wide)[0] if len(i) else True
+                    A.append(i[ok]); B.append(j[ok])
+            o = np.lexsort((self.z, self.run)); i, j = o[:-1], o[1:]; ok = (self.run[i] == self.run[j]) & (K.clear[self.run[i]] > self.z[j]-self.z[i]); A.append(i[ok]); B.append(j[ok])          # from the bed straight up to the air, however deep, where no ledge lies between
         if least is None and len(self.c):           # a body strides over a gap narrower than itself: between a deck and the first tread, between two boards
             for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 i = np.setdiff1d(np.arange(len(self.c)), self.near(np.arange(len(self.c)), x, y)[0], assume_unique=True)
@@ -360,6 +366,7 @@ class Ways:
         self.W = Stands(self.K, water=s['water']); self.T = Stands(self.K, 1., .2, water=s['water']); self.B = Stands(self.K, least=.65); self.found = []; W, T = self.W, self.T; self.climb()
         self.start = next((i for i in (W.find(p) for p in s['start']) if i >= 0), -1); self.main = W.part == W.part[self.start] if self.start >= 0 else np.zeros(len(W.c), bool)
         k = [T.find(p, .6) for p in s['start']]; k = [i for i in k if i >= 0]; self.thin = np.isin(T.part, T.part[k]) if k else np.zeros(len(T.c), bool); self.tree = cKDTree(W.P[self.main]) if self.main.any() else None
+        k = [T.find(d['arrival'], .6) for d in s['doors'] if d['arrival'] is not None]; k = [i for i in k if i >= 0]; self.trod = self.thin | np.isin(T.part, T.part[k]) if k else self.thin          # and from every door: a roof or a deck may be come to from inside alone
         held = np.array([bool(r.get('held')) for r in s['rows']]+[False]); self.floor = ~held[self.K.top[W.run]] if len(W.c) else np.zeros(0, bool); self.same = self.match(T); self.leaves = {d.get('key') for d in s['doors']}
 
     def climb(self):
@@ -442,7 +449,7 @@ class Ways:
         return hit/n
 
     def stairs(self):
-        W, B, K = self.W, self.B, self.K; all_ = cKDTree(W.P) if len(W.c) else None; thin = cKDTree(self.T.P[self.thin]) if self.thin.any() else None; self.flights = []; self.cuts = []
+        W, B, K = self.W, self.B, self.K; all_ = cKDTree(W.P) if len(W.c) else None; thin = cKDTree(self.T.P[self.trod]) if self.trod.any() else None; self.flights = []; self.cuts = []
         if thin is None: return
         for f in flights(B):
             owner = np.bincount(K.top[B.run[f['spots']]]).argmax(); row = self.s['rows'][owner]; f['name'] = row['name']; self.cuts += [f] if f['flat'] > .6 and not row.get('held') and len(f['spots']) > 80 else []; P = B.P[f['spots']]; lo, hi = B.z[f['low']].mean(), B.z[f['high']].mean()
@@ -451,12 +458,15 @@ class Ways:
             if not dry.all():                                                # what lies deep under water is swum: the flight begins where one stands
                 if dry.sum() < 60 or np.ptp(P[dry][:, 2]) < .6: continue
                 f['spots'] = f['spots'][dry]; P = P[dry]; z = P[:, 2]; f['low'] = f['spots'][z < z.min()+.24]; f['high'] = f['spots'][z > z.max()-.24]; f['foot'] = B.P[f['low']].mean(0); f['swum'] = True; lo, hi = z.min(), hi
-            if not re.search('stair|step|flight|ramp', row['name'], re.I):      # blocks heaped like steps, an oven or a tiered plinth, lead up to no floor
+            if not re.search('stair|step|flight|ramp', row['name'], re.I) and not self.door_by(f['head'], 1.3):      # blocks heaped like steps, an oven or a tiered plinth, lead up to no floor
                 b = B.P; k = (np.abs(b[:, 2]-hi) < .25) & (np.hypot(*(b[:, :2]-f['head'][:2]).T) < 1.3); k[f['spots']] = False
                 if k.sum()*GRID**2 < .6: continue
             touch = lambda k: thin.query(B.P[k]*1., distance_upper_bound=.55)[0].min() < .55
             low, high = touch(f['low']), touch(f['high'])
-            if not (low or high): continue                                    # the back of a vault, a cornice: nobody comes near it
+            if not (low or high):                                            # a run of ledges, the back of a vault: no stair, unless its maker calls it one or a door stands at its end
+                if (re.search('stair|steps|flight', row['name'], re.I) or self.door_by(f['head'], 1.3) or self.door_by(f['foot'], 1.3)) and f['steps'] >= 4:
+                    self.say('flight cut off', f['foot'], f"a flight of {row['name']}, {f['steps']} steps from {spot(f['foot'])} to {spot(f['head'])}: nobody gets to either end of it", 'join its foot to the floor below and its head to the floor above, or take it away', hi-lo)
+                continue
             # the body, no farther than a pace from the flight
             at = cKDTree(P*[1, 1, .5]); near = np.flatnonzero((W.P[:, 2] > lo-.35) & (W.P[:, 2] < hi+.35)); near = near[np.isfinite(at.query(W.P[near]*[1, 1, .5], distance_upper_bound=.7)[0])] if len(near) else near; on = np.zeros(len(W.c), bool); on[near] = True; part = W.parts(on[W.a] & on[W.b])
             foot, head = near[W.z[near] < lo+.28], near[W.z[near] > hi-.28]; both = np.intersect1d(part[foot], part[head]); f.update(name=row['name'], passes=len(both) > 0, lo=lo, hi=hi); self.flights.append(f); what = f"a flight of {row['name']}, {f['steps']} steps from {spot(f['foot'])} to {spot(f['head'])}"
@@ -480,7 +490,7 @@ class Ways:
 
     def knock(self):
         """Flights that run into one another: where they cross, one has no room over the other."""
-        t = cKDTree(self.T.P[self.thin]) if self.thin.any() else None; F = [f for f in self.cuts if t is not None and t.query(self.B.P[f['spots']])[0].min() < 1.1]          # not the back of a vault
+        t = cKDTree(self.T.P[self.trod]) if self.trod.any() else None; F = [f for f in self.cuts if t is not None and t.query(self.B.P[f['spots']])[0].min() < 1.1]          # not the back of a vault
         for i, f in enumerate(F):
             A = self.B.P[f['spots']]; t = cKDTree(A[:, :2])
             for g in F[:i]:
@@ -788,7 +798,7 @@ def meant(folder):
     return (read(Path(folder)/'layout.json', {}) or {}).get('meant', [])
 
 
-MEANT = ('leads nowhere', 'flight ends', 'no way', 'ladder ends')
+MEANT = ('leads nowhere', 'flight ends', 'flight cut off', 'no way', 'ladder ends')
 
 
 def faults(folder, only=None, again=False):
