@@ -42,3 +42,4 @@ Decisions, each with its reason.
 - The skull opening regression used a retired single sheet. Decode both overlapping UV ranges before testing the same five cutouts and original tolerances. Passed at all three grid sizes. No shape change.
 - Resolve the stilt house test by kit path because Thorn has its own house module. Tested in the failing order with Thorn first, four passed. The actual HullHouse hearth in the existing cost record has 4,704, 2,400, 4,368 and 2,504 triangles across four models.
 - The cold room check and painter both began baking the same bust, so serialize each carving by sheet and reuse a complete set. Three concurrent requests in a temporary cache ran the test baker once. Missing normal and explicit repaint each ran it again.
+- Painted all 50 sheets (748 MiB of ignored working files). Repeat paint requested no work. Using the full model build now for far cuts and a clean export when a reader passes a scene.
