@@ -44,3 +44,7 @@ Decisions, with their reasons. Newest last.
 | 17:50 | Round 14: LampTower 94/95.9, 94/95.3, 92/92.9 (middle 94); GateBarracks 96/94.9, 95/93.9, 93/94.0 (middle 95, squares short); GateRoom 80/78.2, so its strongroom was built another way: a vaulted way goes on behind it (`stone.passage`) | The study has an arch behind an arch behind an arch; a shallow room cannot give that |
 | 18:05 | Round 15: LampTower 95/95.6, 94/94.8, 93/95.3 (middle 94); GateBarracks 95/96.8, 95/94.3, 93/92.7. Two whole scores are equal there, so the lower mean of the two counts: short. GateRoom 85/82.4 | The order says never the best of three |
 | 18:20 | Cures: arch stones with a sheet that follows their sides and corners cut by hand, one carved corbel in place of five slabs, floors of unlike boards with nails, a slot with cut sides, fire dogs, sprigs in the joints | Two or more readers named each |
+| 18:30 | LampTower passed on round 16: 96, 95, 94 for the whole; the middle one, 95/96.3, is kept | |
+| 18:35 | Bricks were never laid on a wall that had no stone: cured in `stone.faced`, with a test | The beast pit's brick had stayed painted for five rounds |
+| 18:50 | GateBarracks passed on round 17: 96/97.5, 95/95.4, 95/95.0; the middle one is kept. VillaRooms 95/92.8 (middle), GateRoom 91/90.8, BeastPit 88/85.3 | |
+| 18:55 | Paused by the order of 18:45Z: export pushed from 3abda4ef, handover written | The owner's word |
