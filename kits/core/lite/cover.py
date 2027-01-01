@@ -122,12 +122,13 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     return D
 
 
-def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0.):
+def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0., shag=0.):
     """Thatch as it is seen from the room under it: one thick coat with the bundles standing out of it, each course come down over the head of the next with a rounded, closed foot, and a few
     stalks that have worked loose. No card and no gap: whoever looks along it sees straw. S and normal: as `thatch` hands them to its `under`.
 
     cuts: where the laths run, as shares of the way from eave to ridge, 0 and 1 included. stock: row `under` (sheets/strand.py). hang + belly: how far it comes down, less than the laths before it stand
-    off. loose: stalks a metre of course. age: 0 to 1, the smoke and the years on it: each bundle its own brown, blacker behind the laths and up towards the ridge. About 85 triangles a square metre."""
+    off. loose: stalks a metre of course. age: 0 to 1, the smoke and the years on it: each bundle its own brown, blacker behind the laths and up towards the ridge. shag: 1 hangs
+    tufts of loose straw out of every course and its foot, which is the depth a room sees; 4 triangles a tuft, where a loose stalk is 12, so take loose down to .2. Row `tuft`. About 85 triangles a square metre."""
     g = np.random.default_rng(seed+15)
     shade = (lambda p: 1.) if tint is None else tint
     T = np.array([0., .40, .82, 1., 1.])
@@ -167,6 +168,15 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
             C *= (1-age*(.18+.72*own+h.uniform(-.14, .14, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.55, .10, 0., .10, .4])[:, None, None])
         out = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ N[0] > 0
         m.grid(stock.mat, P, uv, C, True, flip=not out)
+        if shag:
+            h = np.random.default_rng([abs(int(seed)), k, 11]); ends = stock.v('tuft', .02), stock.v('tuft', .98); width = stock.tall('tuft')
+            for r_, lift, each in ((2, .030, .5), (3, .014, .36))[:1 if not k else 2]:          # some half way down a course, more along its foot, none at the foot that meets the wall
+                s_ = h.uniform(0, each)
+                while s_ < foot-.10:
+                    w_ = min(width, foot-s_)*h.uniform(.75, 1.); ia, ib = (min(n-1, max(0, int(np.searchsorted(x, q)))) for q in (s_, s_+w_)); ib = max(ib, ia+1); n_ = N[(ia+ib)//2]; long = h.uniform(.24, .38); lean = unit(P[r_, ib]-P[r_, ia])*h.normal(0, .18)
+                    A, B = P[r_, ia], P[r_, ib]; d_ = unit(unit(fall[(ia+ib)//2])+lean); z0 = int(h.integers(4))*.25+.004; f_ = -h.uniform(.25, .45)
+                    Q = np.array([[q+d_*long*e+n_*o for q in (A, B)] for e, o in ((f_, -.020), (f_+.5, lift*h.uniform(.7, 1.3)), (f_+1., lift*h.uniform(.5, 2.2)))]); va, vb = ends if h.random() < .5 else ends[::-1]
+                    U_ = [[(z0+.235*(1-min(1., long/.47)*(1-e)), v) for v in (va, vb)] for e in (0, .5, 1.)]; tone = C[r_, [ia, ib]]*h.uniform(.75, 1.25); m.grid(stock.mat, Q, U_, np.array([.80, 1.04, 1.16])[:, None, None]*tone[None], True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ n_ < 0)); s_ += w_+h.exponential(each/shag*.6)
         for _ in range(int(loose*(wide+foot)/2*g.uniform(.7, 1.3))):
             i = int(g.integers(0, n)); f = g.random(); r = int(g.integers(1, 3))
             p = P[r, i]*(1-f)+P[r, i+1]*f
@@ -628,10 +638,10 @@ def woven(m, P, stock, row="cane", col=1., fine=1.8, thick=.012, bands=None, hem
 
 
 # ---------------------------------------------------------------- bent-pole houses: bundled reed, one skin on any curve, shell scales
-def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None):
+def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None, turns=2):
     """Reed bound into a pole along any path: an arch, a raft's edge, a rail, a mast. It swells between its ties and is drawn in under each.
     r: one radius or one a point. brush: loose ends spread at the start, at the end. taper: what is left of r at the end. over: only this arc of its
-    round is made, (from, to) in turns with 0 up, for what lies half in something. About 14 triangles a tie and side, and 32 a tie for its rope."""
+    round is made, (from, to) in turns with 0 up, for what lies half in something. turns: how often its rope goes round at each tie: five read as a lashing near the eye. About 14 triangles a tie and side, and 32 a tie for its rope."""
     P = np.asarray(path, float)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     g = np.random.default_rng(seed+31)
@@ -661,7 +671,7 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
         for i in range(1, N, 2) if bound else ():
-            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
+            craft.bind(m, C[i], way[i], R[i]*.96, turns, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]
         tip = C[k]+way[k]*sg*R[k]*.4
