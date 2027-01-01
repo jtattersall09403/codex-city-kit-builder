@@ -267,7 +267,11 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
     for i in walls:                                 # the walls are solid, and a doorway that is open is open
         j = (i+1) % 4; a, e = np.array(c[i]), np.array(c[j]); L = np.hypot(*(e-a)); u = (e-a)/L; n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); s = 0.
         for q in sorted((q[1]*L for q in doors if q[0] == i)) if open_doors else []: m.solid((*(a+u*(s+q-.62)/2-n*(deep/2-b*.5)), h/2), (q-.62-s, deep+b, h), y); m.solid((*(a+u*q-n*(deep/2-b*.5)), (h+DOOR[1])/2), (1.24, deep+b, h-DOOR[1]), y); s = q+.62
-        m.solid((*(a+u*(s+L)/2-n*(deep/2-b*.5)), h/2), (L-s, deep+b, h), y); m.solid((*(a+u*L/2-n*.1), roof+(parapet+.1)/2), (L+.3, .5, parapet+.1), y)
+        m.solid((*(a+u*(s+L)/2-n*(deep/2-b*.5)), h/2), (L-s, deep+b, h), y); inset = flat and len(walls) == 3
+        # On terrace houses the parapet sits behind the cornice, not
+        # over the whole projection of the roof below it.
+        m.solid((*(a+u*L/2-n*(.20 if inset else .1)), roof+(parapet+.1)/2),
+                (L if inset else L+.3, .42 if inset else .5, parapet+.1), y)
     if flat: m.solid((0, 0, roof-.3), (w, d, .6))
     return weather(m, green=.42 if who == 'old' else .28)
 
@@ -483,7 +487,7 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.07*hang[k]), y-.02*hang[k]-abs(fold(x, k))*(1 if y < .1 else -1)-.010, z+(.035*math.sin(4*x+ph[1])+.012*math.sin(11*x))*hang[k]) for x in X] for k, (_, y, z) in enumerate(line)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(line), n, 3))*np.array([[1+6*fold(x, k) for x in X] for k in range(len(line))])[..., None]; m.grid('XanCloth', P, UV, C); return m
 
 
-def weeds(w=3., d=1.6, n=16, seed=1):
+def weeds(w=3., d=1.6, n=16, seed=1, broad=False):
     """What comes up between flags that are walked on: low tufts of grass and rosettes, a hand high at most, in lines as the joints run. The origin is the middle. No solid."""
     m = Mesh(); g = np.random.default_rng(seed); F = look.REED
     for i in range(n):
@@ -491,6 +495,16 @@ def weeds(w=3., d=1.6, n=16, seed=1):
         x, y = cx+g.normal(0, .10), cy+g.normal(0, .035); flat = g.random() < .35; k = int(g.integers(5, 7)); tone = np.array((.34, .46, .18))*g.uniform(.65, 1.15)*(1, 1, g.uniform(.7, 1.4))
         for j in range(k):
             t = math.tau*j/k+g.normal(0, .3); l = g.uniform(.05, .10) if flat else g.uniform(.06, .17); o = np.array((math.cos(t), math.sin(t), 0)); c = np.array((x, y, 0))+o*.008
+            if broad:
+                t_ = np.linspace(0.,1.,6)
+                side = np.array((-o[1],o[0],0.))
+                mid = c+o*l*t_[:,None]+side*g.uniform(-.026,.026)*t_[:,None]**2
+                mid[:,2] += l*(np.sin(t_*2.55)*(.36 if flat else .78)+.18*t_)-.009
+                r = (.001+.17*l*np.sin(math.pi*t_)**.72)[:,None]*side
+                face = np.stack((mid-r,mid+(0,0,.006),mid+r),axis=1)
+                uv = np.stack(np.meshgrid([.2,.21,.22],F.v('thatch',.15+.62*t_)),axis=-1)
+                m.grid(F.mat,face,uv,tone*1.7,back=True)
+                continue
             pts = [c, c+o*l*.55+(0, 0, l*.35), c+o*l+(0, 0, l*.12)] if flat else [c, c+o*l*.22+(0, 0, l*.62), c+o*l*(.45+.3*g.random())+(0, 0, l*g.uniform(.75, 1.))]; craft.bent(m, pts, .016 if flat else .008, .003, F, 'thatch', col=tone*g.uniform(.8, 1.2))
     return m
 

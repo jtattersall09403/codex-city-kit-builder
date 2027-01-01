@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street cooking and roof edge mats in street.py and furnishing.py now carry goods. Next oven, flags, bed edges and collision.
+**In hand** — Middle street in street.py and outside.py. Tiled walk and narrower parapet collision ready. Next oven frame, wall growth, drying bed and full outdoor walk.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
