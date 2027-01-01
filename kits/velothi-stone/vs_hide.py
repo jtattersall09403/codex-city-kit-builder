@@ -33,7 +33,7 @@ def _join(m,bay,split,inside,seed):
         shade=np.array([.31,.61,.47,.76,.36])[:,None,None]*[.93,.46,.19]
         m.grid(ASH,lap,uv,np.repeat(shade,len(t),axis=1),flip=not inside)
         for j in range(1,7,2):
-            s=across*.092+along*.026*(-1)**(j//2)
+            s=across*(.092 if inside else .142)+along*(.026 if inside else .071)*(-1)**(j//2)
             c=line[j]
             tube(m,ASH,[c-s-.029*normal,c-.36*s+.069*normal,
                              c+.36*s+.069*normal,c+s-.029*normal],
@@ -93,6 +93,13 @@ def _canopy(m, r, h, wall, n, inside, R):
         sag = R.uniform(.055, .115)*np.sin(2*t)[:, None]*np.sin(math.pi*u)
         bay -= sag[..., None]*radial[6*i:6*i+7]
         bay[0] = np.linspace(bay[0, 0], bay[0, -1], 7)
+        if not inside:
+            # Tension peaks at the laces. Carry the same distortion through
+            # the patch, folded seam and skin by moving their shared stations.
+            phase=np.sin(11*t[:,None]+i+3*r+u*9)
+            pull=np.sin(math.pi*u)*np.sin(t[:,None]*2)
+            bay+=pull[...,None]*(.081*phase[...,None]*radial[6*i:6*i+7]
+                                +.074*np.cos(16*u+i+t[:,None]*4)[...,None]*T.Z_)
         start = 3 if i == 0 else 0
         # Courses meet the folded laps at the hoop stations. Take a
         # different pair of skins and reverse the grain in alternate bays.
@@ -123,11 +130,21 @@ def _canopy(m, r, h, wall, n, inside, R):
             row=(first+j)%3
             uv=np.stack(np.broadcast_arrays(across,(row+(1-v if reverse else v))/3),-1)
             skin=bay[lo:hi+1]
+            if not inside:
+                # Cut the skins inside the scraped selvedge. The real
+                # raised seams and lashings cover the unprinted margins.
+                crop=.024+.023*math.sin(5*i+7*j)**2
+                uv[...,1]=(row+crop+(1-2*crop)*(uv[...,1]*3-row))/3
+                uv[...,0]=.02+.96*uv[...,0]
+                uv[...,0]+=.022*np.sin(u*11+i)*np.sin(v*5+j)
             tone=.84+.14*math.sin(i*11+j*4+r*3)
             if inside and j<3:
                 _puckers(m,skin,uv,shade[lo:hi+1]*tone,71*i+13*j)
             else:
-                m.grid(HIDE,skin,uv,shade[lo:hi+1]*tone,back=inside)
+                colour=shade[lo:hi+1]*tone
+                if not inside:
+                    colour=colour*np.array([1.,.85+.24*math.cos(i*7+j),.92+.31*math.sin(i+3*j)])
+                m.grid(HIDE,skin,uv,colour,back=inside)
 
     # Take the spars, lashings and spreaders from the actual hide stations.
     for i in range(0, 6*n, 6):

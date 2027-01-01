@@ -36,18 +36,21 @@ def verge(seed, count=4, pitch=.91):
                          rng.uniform(.65,1.13),seed*7+i)
         # Strands of water weed are trapped in the open bed between
         # stones. Anchor each strand separately within the joint.
-        if rng.random()<.75:
-            for k in range(rng.integers(4,9)):
-                a=np.array([x-pitch*.5,rng.uniform(-.13,.12),height-.101])
-                b=a+[rng.uniform(-.018,.018),-.024,rng.uniform(.073,.156)]
-                c=b+[rng.uniform(-.063,.077),-.084,rng.uniform(-.034,.023)]
-                tube(m,ROPE.mat,[a,b,c,c+[.035,-.051,-.087]],
-                     [.013,.017,.014,.004],4,(.41,.58,.18))
-        if rng.random()<.76:
+        if rng.random()<.61:
+            t=np.linspace(0.,1.,8)
+            for k in range(rng.integers(2,5)):
+                a=np.array([x-pitch*.5,rng.uniform(-.16,-.05),height-.121])
+                curl=t*rng.uniform(2.1,4.1)
+                run=rng.uniform(.066,.153)*(1-np.cos(curl))
+                q=a+np.stack([rng.uniform(-.62,.62)*run,-run,
+                              .114*t+rng.uniform(.13,.26)*np.sin(curl)],1)
+                tube(m,ROPE.mat,q,.003+.014*(1-t*t),4,
+                     np.array([.58,.67,.21])*rng.uniform(.68,1.28))
+        if rng.random()<.87:
             for j in range(rng.integers(3,6)):
                 root=np.array([x-pitch*.5,-width*.46,height-.025])
-                _leaf(m,rng,root,rng.uniform(-1.19,1.19),rng.uniform(.15,.38),
-                      rng.uniform(.65,1.53),j%2==0)
+                _leaf(m,rng,root,rng.uniform(-1.19,1.19),rng.uniform(.27,.61),
+                      rng.uniform(.78,1.69),j%2==0)
     return _basalt(m,seed)
 
 
@@ -259,9 +262,9 @@ def welts(r,h,wall,index):
             along=unit(b[i]-a[i])
             for s in (.21,.69):
                 c=(1-s)*p[i]+s*p[i+1]
-                d=.062*along+.011*unit(p[i+1]-p[i])
+                d=.107*along+(.042 if s<.5 else -.042)*unit(p[i+1]-p[i])
                 tube(m,ROPE.mat,[c-d-.018*n,c-.38*d+.058*n,c+.38*d+.058*n,c+d-.018*n],
-                     .009,3,(1.42,1.08,.71))
+                     .014,3,(1.38,.96,.53))
     return m
 
 
@@ -332,8 +335,8 @@ def renewals(r,h,wall,seed):
         t=np.linspace(0,math.tau,17)
         rad=rng.uniform(.71,1.,len(t))
         rad[-1]=rad[0]
-        u=1+rad*np.cos(t)*.94
-        v=.5+rad*np.sin(t)*rng.uniform(.25,.47)
+        u=1+rad*np.cos(t)*rng.uniform(.56,.97)
+        v=.5+rad*np.sin(t+.23*np.cos(j))*rng.uniform(.21,.48)
         col=np.minimum(1,u.astype(int))
         f=(u-col)[:,None]
         edge=(1-v[:,None])*(a[col]*(1-f)+a[col+1]*f)+v[:,None]*(b[col]*(1-f)+b[col+1]*f)
@@ -343,12 +346,32 @@ def renewals(r,h,wall,seed):
                        edge+.022*n,centre+1.045*(edge-centre)-.028*n])
         ring[1]+=rng.uniform(-.012,.012,(len(t),1))*n
         ring[:,-1]=ring[:,0]
-        uv=np.stack([u,v],1)*.33
+        # Project the whole patch once. Reusing the rim UV on the inner
+        # rings collapsed every radial strip into a single line.
+        axes=np.stack([unit(a[2]-a[0]),unit(b[1]-a[1])],1)
+        uv=(ring-centre)@axes*.71+rng.random(2)
         tint=np.array([1.,.56,.24])*rng.uniform(.66,1.12)
-        m.grid(ASH,ring,np.broadcast_to(uv,(4,len(t),2)),tint,flip=True)
-        m.poly(ASH,ring[0,:-1],None,tint)
+        m.grid(ASH,ring,uv,tint,flip=True)
+        m.poly(ASH,ring[0,:-1],uv[0,:-1],tint)
         for p in edge[:-1:2]:
-            d=unit(p-centre)*.053
+            d=unit(p-centre)*.076
             tube(m,ASH,[p-d,p-d*.68+n*.047,p+d*.69+n*.041,p+d-n*.026],
                  .009,4,(1.24,.95,.61))
+    return m
+
+
+def bed_edge(seed):
+    """Low osierwork that keeps the nursery mud from washing out."""
+    rng=np.random.default_rng(seed)
+    m=Mesh()
+    t=np.linspace(0.,1.,9)
+    slope=(-.41,-.14)[seed]
+    for u in t[::2]:
+        a=np.array([0.,2.68*u,slope*u])
+        tube(m,DARK.mat,[a-.34*Z,a+Z*rng.uniform(.39,.54)],
+             [.039,.027],5,(1.13,.83,.57),cap=True)
+    for i in range(4):
+        path=np.stack([(-1)**i*.055*np.cos(4*math.pi*t),2.68*t,
+                       slope*t+.217+.064*i+.025*np.sin(t*8+i*.2)],1)
+        tube(m,ROPE.mat,path,.034,4,(1.18,.81,.43))
     return m

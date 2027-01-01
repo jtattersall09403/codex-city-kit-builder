@@ -112,6 +112,12 @@ def fields(pad):
             if pad.distance(LineString([(x,y),(x,y+2.91)]))<.56:
                 continue
             s.put("BedStake"+str(j%2),lambda j=j:C.paddy_mark(47+j%2),x,y-.08,0.,s.g(x,y))
+            # The first length falls with the bank. Leave a sluice gap
+            # before the next length and keep the channel by the road clear.
+            edge=x+(-.58 if x< -6 else .58)
+            if pad.distance(LineString([(edge,y),(edge,y+2.68)]))>.31:
+                s.put("RiceWattle"+str(j==0),lambda j=j:C.bed_edge(min(j,1)),
+                      edge,y,0.,s.g(edge,y))
             # Three distinct hills of transplanted seedlings between
             # markers. Preserve an open channel alongside every row.
             for k in range(3):
@@ -167,7 +173,7 @@ s.info=dict(title="Crooked Causeway",peoples=["velothi"],review=True,water=.04,r
             stands_for=["farm-m1-m64"],covers=[q[0] for q in requirements.R if len(q)>1 and "farm" in q[3].split()])
 s.hour="dusk"
 s.hours={"the washing place":"day","around the hook":"day"}
-s.views={"the three skins":((-6.87,-25.44,2.28),(-4.,-5.,2.85),17),
+s.views={"the three skins":((-6.,-31.,3.37),(-5.2,-5.,3.32),19),
          "the washing place":((-4.,-20.74,2.18),(.37,-17.47,1.56),17),
          "around the hook":((9.8,22.,2.18),(12.,3.,2.4),22),
          "back across the rice":((13.74,8.32,2.18),(-10.,-4.,3.06),22)}

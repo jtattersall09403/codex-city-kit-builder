@@ -577,3 +577,9 @@ CalfShed passed at 95 whole and 95.8 in the squares. Linked the window arches to
 Owner allowance handover for review. I estimated remaining time from the reported 17% at 19:08 UTC and the more conservative earlier rate. Kept time for an isolated Explorer refresh and clean import. All five exteriors and twelve rooms are built, with 271 standing or hanging pieces and 711 loose placements in the preview. All four farm rooms passed this sitting. The exterior now has stitched repairs at the bent ribs, drawn-in laps and separate hills of saltrice. All 13 planting spaces passed. The yard reading fell to 90 whole and 94.3 in detail. The grass substitute obscures the planting, the surface looks flat from the road and the repair edges need varied tension. Begin there next. Silk Courts and FeedingPit still have their earlier low readings. No full art sign-off. The lead can refresh all five from the latest verified pair on PR 28.
 
 14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
+
+### 01 January 2027 at 01:18 UTC
+
+Owner reported 9% remaining at 00:47 UTC. Corrected the collapsed radial UVs on the mends, curled the weeds and wove retaining edges to distinguish the rice beds even with grass stand-ins. First reading 90/93.5. Moved the view back along the road, pulled the outer skins and alternated the stitch direction. The 95/95.9 version exceeded the detachable seam envelope by 13 mm. Reduced vertical pull to 74 mm and tested the corrected version. Its reader gave 94/96.3. Keep the original material dates and record why the ash, silk, shell and hide sheets fit these specific models after the date check stopped the build. Next work the drying rack and variation in the lower panels.
+
+14 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 3 short readings block handover.
