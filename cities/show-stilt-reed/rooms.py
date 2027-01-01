@@ -234,7 +234,7 @@ def cellar(r=2.7, high=2.3):
     pool = lambda x, y: sum(math.exp(-(math.hypot(x-px+.05*math.sin(14*y), (y-py)*1.3+.05*math.sin(11*x))/w2)**4) for px, py, w2 in ((-.75, -.15, .26), (.25, .45, .22), (-.25, -1.25, .30), (.75, 1.3, .24), (1.65, .1, .20)))
     G = np.array([[V(q*math.cos(a), q*math.sin(a), min(.004, .013*lump(q*math.cos(a), q*math.sin(a))-.006)) for a in Al] for q in Qf])
     C = np.array([[np.array([.52, .48, .42])*np.clip((1-.72*wet(p[0], p[1])-.38*min(1, math.hypot(p[0], p[1])/r)**5)*(1+.20*lump(p[0], p[1]))*(1-.68*min(1, pool(p[0], p[1]))), .12, 1.1) for p in g] for g in G])
-    m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
+    m.grid("SrMud", G, G[..., :2]/3.1+.5, np.clip(C*(2.1, 1.62, 1.30), 0, 1.1), True, flip=True)          # trodden earth, its clods and prints in the sheet
     m.solid((0, 0, -.1), (2*r, 2*r, .2))
     for x in (-.5, .5):          # its posts of black bone, and the one across their heads
         beasts.bone(m, [V(x*1.24, -2.43, -.1), V(x*1.20, -2.37, .9), V(x*1.20, -2.24, 1.42), V(x*1.20, -1.98, 2.0)], [.115, .095, .095, .105], BEAST, "black", 10, knob=(None, 1.3))
