@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
+All 17 inherited passes stand. 22 of 25 have passed, with the lake exterior, ReedHouse and PearlHouse still short.
 
-In hand, The full build has 3602950 triangles across 1325 near models. The revised six room sets are drawn. All inherited door walks except Two Harbours passed. Next verify the two arrival changes and the seven new doors, then check the exterior.
+In hand, The loft guard, rail bindings and chart at SailHouse passed at 96 with 96.1 across ten squares. PearlHouse and ReedHouse still need the long loft wall and tread ends in lake.py. Next export SailHouse, check the changed areas in earlier passes and fit both remaining shops.
 
 ## For the lead
 
@@ -39,6 +39,8 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
 | Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
 | Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
+| Sail loft | SailHouse | 96 / 96.1 | guard and chart clearance passed |
+| Salt shop | SaltHouse | 96 / 95.7 | stair and desk recheck pending |
 | Ink shop | InkHouse | 95 / 95.75 | newel and chart revision pending |
 | Crane house | CraneHouse | 95 / 95.8 | return chain adjustment pending |
 | Bone post | skull | **97 / 97.0, passed** | none |

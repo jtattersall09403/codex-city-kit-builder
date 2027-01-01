@@ -1,0 +1,567 @@
+{
+ "renders": [
+  "PearlHouse.jpg",
+  "PearlHouse-room-counter.jpg",
+  "PearlHouse-room-above.jpg",
+  "PearlHouse-left.jpg",
+  "PearlHouse-right.jpg",
+  "PearlHouse-room-desk.jpg"
+ ],
+ "renders_sha": [
+  "159a66e0e55707d97470e5194ab335b39bb5a98550b1a17dd410ad941fb5c2db",
+  "22b5ac0aa9abedfda4e269b6bf545e691a482f70835d8e2bef36f9c565535062",
+  "8259d1f392c2fe893be61c550cf506dfa98b31a46312fed9e0d9d91bb77915bf",
+  "d13cfeaf9e561e9a6e99be4a8016915c6d500abe8109435f88067c248d332519",
+  "ae85da25674d44e7728d246948011565b464c36076c102cd25f7a394eb0e1231",
+  "680392c7f1b99ddeed03fc8d012612e5b44823743fa348f0ef622defb4edc602"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Pinned map, working blind, hanging tools, bound joints and frayed runner give the counter room the depth and small signs of use of the lakeside workshop."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "The backs of the stairs and counter hold up close. Visible rope turns, pegged braces, door hardware, lantern cage and broken plaster carry detail across the view."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "Individual roof boards, bound trusses, bracketed shelf and fringes give the sleeping loft comparable layers of construction and wear. The landing rail is plainer."
+  },
+  {
+   "render": 4,
+   "score": 98,
+   "says": "Layered chart edges and pins, separate tools, suspension links, slat cords and mottled plaster hold detail from the near wall to the window."
+  },
+  {
+   "render": 5,
+   "score": 93,
+   "says": "The stairs dominate this view. The uniform square noses and long plain rail between sparse ties lack the worn edges and worked post ends of the study. The weighted line and blind hold up."
+  },
+  {
+   "render": 6,
+   "score": 91,
+   "says": "There is little between the loft roof and floor along the long wall except a narrow stud and plaster losses. The plain cut posts and thin rails add little craft at eye height. A worked landing rail with capped and bound uprights and a decorated plaster border would bring this up to the richness of the lake frontage."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Beam and plaster seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Bound brace below crossing joists",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Stairwell opening with doubled header",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Joist end beside stud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Pinned chart with rolled border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Tools, caged lamp and counter goods",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Blind cords, urn and rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Tread tips beside plaster",
+   "wrong": [],
+   "small": [
+    "Tread tips look uniformly square."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Plaster lost at floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Fringed runner by counter foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Walkway beside bound newel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stringer meets worn boards",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Coiled bindings at upper stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Chain and cage above steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Pinned corner brace at door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Dark wall plate and stud",
+   "wrong": [],
+   "small": [
+    "The wall plate reads as a black strip at the corner."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Exposed tread ends and timber grain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Lower rail, rope loops and counter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Board door with iron ring and window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Chart bowed away from wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Worn wall beneath stringer",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Back shelf support and planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Lit worktop with vessels below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Counter corner near wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Lashing above split plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Roof beam and hanging chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Fan of roof ribs and board seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Thick binding over pegged strut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Scattered plaster losses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Vessels on shelf above bed",
+   "wrong": [],
+   "small": [
+    "Some plaster chips have very similar outlines."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bed, hanging and drawers by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Corner beyond stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Skirting and desk edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Books and goods by candle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Woven runner and landing rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Open steps along wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Chart corner and worn support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Pegged brace and tool rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Pendant cage below bound joint",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Blind loops below lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Map border with fastener",
+   "wrong": [],
+   "small": [
+    "Chart border bends at distinct angles."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Chart edge and suspended mallet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Niche stock behind cups and candles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Slat cords and pull weights",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Hairline cracks below chart",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Exposed brick by stud and counter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Framed counter front",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Right leg and boards beside urn",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Lantern in front of shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Header and handrail tie",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Treads against sloping support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Hank hung over wall peg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Rolled stock and mugs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Window sill and urn rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Rail ties and open stairs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Braided loops on plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Counter edge and patterned panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Pot base beside clear passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Bound newel and bottom steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Weight suspended near stud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Roof boards at wall plate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Tied crossbeam above lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Pinned brace against rafters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Close plaster fissures and strut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Rail against aged plaster",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Chest and stool beside lit desk",
+   "wrong": [],
+   "small": [
+    "A few board joints read as dark slots under the desk."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Bracket shelf, blind and bare brick",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Shelf end fastened by stud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Rope and rail at stair opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Runner between bed and stool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Bed alongside wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Plaster grain near bed",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The entrance and reverse take in the counter, door and both sides of the stairs. The two side views enlarge the chart, working gear, window and rope. Opposing loft views show the roof, landing, desk, shelf and sleeping area."
+}

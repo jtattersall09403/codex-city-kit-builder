@@ -1,0 +1,180 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "SailHouse.jpg",
+  "SailHouse-room-counter.jpg",
+  "SailHouse-room-above.jpg",
+  "SailHouse-left.jpg",
+  "SailHouse-right.jpg",
+  "SailHouse-room-desk.jpg"
+ ],
+ "renders_sha": [
+  "bf2bb589a4df228f85a90fd936362c3904e5cf84f26baf314deebb9e4a04e195",
+  "85c823b1ab1f004249b69ca92c525720f958662b315692dfabb7917903aa3502",
+  "2f8e18e900c8d177599679d20203abe592ebc9533667ee4b8f1d7f82dc6baf4c",
+  "0f0416875ab2181a28b6c9f00b16666ee5eea7a723c0920ccc60dda5c833ee5e",
+  "54515150c2b64621601ddfe29efb269d332eae46e0ec4d9f1250258767459ac4",
+  "8cc1233cd70f908a6a77b74cc037705d0cd1fde817b5935f499c03dafca716a2"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The chart, tools, lamp fittings, plaster breaks, bound frame and reedwork give this interior the working detail of the quay. Rails and weighted cord have fewer distinct parts. Held goods judged for placement only."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Roof ribs under a tiled overhang, projecting ends and tied corners",
+   "ours": [
+    1,
+    0,
+    8,
+    3
+   ],
+   "render": 6,
+   "there": "Roof underside with radiating rafters and tied plate",
+   "says": "The layered timbers and grain carry the roof structure well. The quay has more edge relief.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Painted plaster between shuttered windows with reed shades",
+   "ours": [
+    4,
+    2,
+    7,
+    6
+   ],
+   "render": 6,
+   "there": "Striped curtain, blind, framed opening, chain and broken plaster",
+   "says": "Cloth folds and iron links supply comparable layering to shutters and painted bands.",
+   "score": 97
+  },
+  {
+   "square": "A3",
+   "shows": "Louvered opening and suspended blind over a weathered band of painted wall",
+   "ours": [
+    1,
+    1,
+    4,
+    6
+   ],
+   "render": 5,
+   "there": "Reed blind with rings, weighted cords, timber sill and lintel",
+   "says": "Cord threading is finer indoors. The outer shade has a more ragged hem and deeper slats.",
+   "score": 95
+  },
+  {
+   "square": "A4",
+   "shows": "Rigging over timber hut, lines, pulley and timber boom",
+   "ours": [
+    8,
+    1,
+    10,
+    8
+   ],
+   "render": 5,
+   "there": "Weighted hank on peg against broken plaster",
+   "says": "Good twisted strands and hanging weight, though the pulley has more distinct fittings and overlapping turns.",
+   "score": 93
+  },
+  {
+   "square": "B1",
+   "shows": "Shop opening with lanterns, decorated wall and working fittings",
+   "ours": [
+    0,
+    0,
+    8,
+    7
+   ],
+   "render": 4,
+   "there": "Curled coastal chart, hung tools and caged lamp over work area",
+   "says": "Chart lines, individual pegs and small implements equal the painted wall and lamp detail.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Stair flight with slim balusters, thick stringer and tied posts",
+   "ours": [
+    0,
+    0,
+    4,
+    7
+   ],
+   "render": 2,
+   "there": "Open stair in profile with bound posts and projecting tread ends",
+   "says": "The quay has more individual rail joints and greater variation at the tread ends.",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "Triangulated supports under deck, ropes and lamps",
+   "ours": [
+    1,
+    0,
+    5,
+    5
+   ],
+   "render": 3,
+   "there": "Pinned roof brace, binding and suspended cage",
+   "says": "Joinery and layered metalwork match the depth of the braces and lamps.",
+   "score": 99
+  },
+  {
+   "square": "B4",
+   "shows": "Bound post and angled bracket, hanging metal lamps and rope",
+   "ours": [
+    4,
+    0,
+    7,
+    5
+   ],
+   "render": 4,
+   "there": "Rope over pegged joint and tools on rail below it",
+   "says": "Fastenings and tool loops give comparable relief. The outer post has more rugged grain.",
+   "score": 98
+  },
+  {
+   "square": "C1",
+   "shows": "Root flares in water and lily pads",
+   "ours": null,
+   "render": 1,
+   "there": "No shoreline inside",
+   "says": "Open water and landscape are excluded.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Lower stairs with plank landing and bound newels",
+   "ours": [
+    6,
+    4,
+    8,
+    9
+   ],
+   "render": 1,
+   "there": "Bound foot post, dark handrail, treads and floorboards",
+   "says": "The landing joints and grain read clearly. The quay has slightly more wear along the nosings.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Moored canoe and bow in open water among roots",
+   "ours": null,
+   "render": 1,
+   "there": "No boating area indoors",
+   "says": "The lake landscape and boats on the water are outside the room comparison.",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "Flared roots surrounded by pads on water",
+   "ours": null,
+   "render": 1,
+   "there": "No waterline inside",
+   "says": "Open water and landscape are excluded.",
+   "score": null
+  }
+ ],
+ "whole_sha": "5522ef91cb28579c98119d45f3affa2b7f1258cfcce9920c28b553b9f6a278df"
+}
