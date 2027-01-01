@@ -79,15 +79,20 @@ def _rim(m, line, rope, r=.009, col=1., corks=None, every=.28, g=None, lead=None
             craft.turned(m, p-d*l/2, d, [(0, w*.62), (.008, w*.95), (l*.5, w), (l-.008, w*.95), (l, w*.62)], corks, 'end' if 'end' in corks.rows else next(iter(corks.rows)), 9, np.array([1., .80, .58])*g.uniform(.8, 1.15))
 
 
-def slung(m, hooks, S, drop=1.5, rope=None, slack=1.30, col=1., seed=0, floor=None, wall=None, corks=None, cell=.085, two=True, dense=1.3):
+def slung(m, hooks, S, drop=1.5, rope=None, slack=1.55, col=1., seed=0, floor=None, wall=None, corks=None, cell=.085, two=True, dense=1.3):
     """A net hung by its head from two hooks or more: it necks under each and swags between them. slack: how much longer its head is than the way from hook to hook. wall: (point, way out): a wall it
     hangs before and never goes into. Returns its knots."""
     g = np.random.default_rng([abs(int(seed)), 201]); K = np.asarray(hooks, float); s = np.r_[0, np.linalg.norm(np.diff(K, axis=0), axis=1).cumsum()]; W = s[-1]*slack; b, a = max(6, round(W/cell)), max(5, round(drop/cell)); t = np.linspace(0, s[-1], b+1)
     head = np.stack([np.interp(t, s, K[:, k]) for k in range(3)], -1); out = unit(np.cross(unit((K[-1]-K[0])*[1, 1, 0]), [0, 0, 1])) if wall is None else unit(wall[1]); P = np.array([head-[0, 0, drop*i/a*.8]+out*(.10*np.sin(np.linspace(0, W*9, b+1)+seed+i*.12)[:, None]+.03)*min(1, i/3) for i in range(a+1)]); P[1:] += g.normal(0, .006, P[1:].shape)
-    pin = np.zeros((a+1, b+1), bool); at = [int(round(x/s[-1]*b)) for x in s]; pin[0, at] = True; f = floor; P = settle(P, (drop/a, W/b), pin, f)
+    pin = np.zeros((a+1, b+1), bool); at = [int(round(x/s[-1]*b)) for x in s]; f = floor; h_ = max(1, round(.13*b/len(K)))          # a handful of it is tied to each hook: folds run down from there
+    for j, q in zip(at, K):
+        for e in range(-h_, h_+1):
+            if 0 <= j+e <= b: pin[0, j+e] = True; P[0, j+e] = q+[0, 0, -.006*abs(e)]+out*.016*(e % 2)+unit((K[-1]-K[0])*[1, 1, 0])*.007*e
+    for i in range(1, a+1): P[i] += (P[0]-P[i])*[1, 1, 0]*max(0., .55-.5*i/a)
+    P = settle(P, (drop/a, W/b), pin, f)
     if wall is not None: d = (P-np.asarray(wall[0], float)) @ out; P = P+np.maximum(.015-d, 0)[..., None]*out
     lay(m, P, S, col, dense, two, (W, drop))
-    if rope is not None: _rim(m, P[0]+[0, 0, .004], rope, col=col, corks=corks, g=g); [craft.bind(m, K[i], [0, 0, 1], .012, 2, rope, .007, 6) for i in range(len(K))]; _rim(m, P[-1], rope, .005, np.asarray(col)*.9)
+    if rope is not None: _rim(m, P[0]+[0, 0, .004], rope, col=col, corks=corks, g=g); [craft.bind(m, K[i], [0, 0, 1], .012, 2, rope, .007, 6) for i in range(len(K))]; _rim(m, P[-1], rope, .006, np.asarray(col)*.9); [_rim(m, P[:, j], rope, .005, np.asarray(col)*.9) for j in (0, -1)]
     return P
 
 
@@ -118,7 +123,7 @@ def heap(m, at, w, d, S, high=.24, yaw=0., rope=None, corks=None, col=1., seed=0
     g = np.random.default_rng([abs(int(seed)), 211]); at = np.asarray(at, float); f = (lambda x, y: np.zeros(np.shape(x))) if floor is None else floor; L = 2.6*math.sqrt(w*d); n = r = max(16, round(L/cell)); u, v = np.meshgrid(np.linspace(-1, 1, n+1), np.linspace(-1, 1, r+1))
     q = np.hypot(u, v)+1e-9; a = np.arctan2(v, u); k = g.uniform(0, 6.3, 4); e = .30+.70*q**1.4; fan = a+.30*np.sin(3*a+k[0])+.20*np.sin(5*a+k[1]+2*q); R = e*(.55+.16*np.sin(6*a+k[2])+.10*np.sin(11*a+k[3]))*min(1., 1.)
     X, Y = R*np.cos(fan)*w*.62, R*np.sin(fan)*d*.62; Z = .9*high*(1-np.clip(q, 0, 1.2)/1.2)*5*(.4+.6*gaussian_filter(g.random(u.shape), 2)*2)+.25; P = np.stack([X, Y, Z+f(X, Y)], -1); P = settle(P, (L/r, L/n), np.zeros(u.shape, bool), f, steps=170, turns=5, shear=.02, grip=.75)
-    lift = high*np.exp(-((P[..., 0]/(w*.36))**2+(P[..., 1]/(d*.36))**2)**1.3); rough = gaussian_filter(g.standard_normal(u.shape), 1.3)*.9; P[..., 2] += lift*(.55+.45*(.5+.5*np.tanh(rough*3)))+.018*np.maximum(0, rough)*3*(q < 1.2); P = pile(P, f, .006); c, s = math.cos(yaw), math.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at
+    P[..., :2] = gaussian_filter(P[..., :2], (.6, .6, 0)); lift = high*.62*np.exp(-((P[..., 0]/(w*.44))**2+(P[..., 1]/(d*.44))**2)**1.7); rough = gaussian_filter(g.standard_normal(u.shape), 1.3)*.9; P[..., 2] += lift*(.55+.45*(.5+.5*np.tanh(rough*3)))+.018*np.maximum(0, rough)*3*(q < 1.2); P = pile(P, f, .011); P[..., 2] = np.maximum(gaussian_filter(P[..., 2], .7), f(P[..., 0], P[..., 1])+.006); c, s = math.cos(yaw), math.sin(yaw); P = P @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])+at
     lay(m, P, S, col, dense, True, (L, L))
     if rope is not None: _rim(m, P[0]+[0, 0, .008], rope, .009, col, corks, .22, g)
     return P
