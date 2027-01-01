@@ -41,6 +41,8 @@ class Stock:
     metres: float = 2.
     kind: str = 'wood'
     whole: tuple = ()           # rows that carry their own two edges: laid across a piece from edge to edge
+    hewn: float = 0.            # timber alone: 0 planed bars; 1 hewn by hand, with worn arrises, bowed faces and split boards (lite/joinery.py). .5 is good house work, 1.5 a wreck
+    coat: bool = False          # straw alone: True and cover.thatch lays round bundles that wander, lite/reed.py, in place of ruled steps
 
     def v(self, row, t):
         a, b = self.rows[row]
@@ -72,7 +74,11 @@ def _chance(seed, p):
 
 
 def member(m, a, b, w, h, stock, row, end='end', arris=None, up=(0, 0, 1), col=1., seed=0, taper=1., ends=(True, True)):
-    """A squared timber or a dressed stone bar. w across, h along `up`. arris=0 for what is never seen close: 12 triangles."""
+    """A squared timber or a dressed stone bar. w across, h along `up`. arris=0 for what is never seen close: 12 triangles.
+    A stock that says `hewn` has its timbers of more than 4.5 cm by half a metre hewn: joinery.beam."""
+    if stock.hewn and arris != 0 and min(w, h) >= .045 and math.dist(a, b) >= .5 and row not in stock.whole:
+        from . import joinery
+        return joinery.beam(m, a, b, w, h, stock, row, end, up, col, seed, taper, ends, stock.hewn)
     a, b = np.asarray(a, float), np.asarray(b, float)
     f, r, q = frame(a, b, up)
     L = np.linalg.norm(b - a)
