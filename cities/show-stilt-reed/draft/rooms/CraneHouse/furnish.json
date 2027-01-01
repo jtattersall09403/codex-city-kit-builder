@@ -7,8 +7,13 @@
  "fixed": {
   "ARGSrdDCraneHouseClerk": "dressing, part of the building: a lamp 1, tied, sewn or pegged where it is",
   "ARGSrdDCraneHouseTools": "dressing, part of the building: tools 2, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseHanks": "dressing, part of the building: hanks 3, tied, sewn or pegged where it is",
-  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 4, tied, sewn or pegged where it is"
+  "ARGSrdDCraneHouseFan": "dressing, part of the building: fan 3, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHousePanel": "dressing, part of the building: panel 4, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseMat": "dressing, part of the building: mat 5, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseCords": "dressing, part of the building: cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseCurtain": "dressing, part of the building: curtain 7, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseTally": "dressing, part of the building: tally 8, tied, sewn or pegged where it is",
+  "ARGSrdDCraneHouseChart": "dressing, part of the building: chart 9, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -44,8 +49,8 @@
    },
    "why": "spare falls",
    "pose": [
-    1.891,
-    0.187,
+    1.889,
+    0.007,
     1.359,
     4.712
    ],
@@ -106,5 +111,12 @@
    "why": "a ledger of unclaimed cargo"
   }
  ],
- "left_free": []
+ "left_free": [
+  {
+   "id": "sling",
+   "at": "zone:A",
+   "why": "the door and clear swing for loads through the hatch",
+   "wall": "s"
+  }
+ ]
 }

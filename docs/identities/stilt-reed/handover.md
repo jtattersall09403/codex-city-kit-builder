@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-16 inherited passes stand. HullHouse is reopened for a collision in the close views. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
+All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, CraneHouse scored 81 to 88. The new lakerooms.py adds bound tools, a trimmed well, woven panels and a window fan. AleHouse and HullHouse have passing inspections with comparisons pending. Next verify the crane and tied tool rails, rebuild before exporting the new passes.
+In hand, HullHouse scored 96 with 96.25 across the squares and AleHouse 96 with 96.2. CraneHouse placement passes. Testing the new shelf wall in lakerooms.py. Next rebuild the lake and send both export receipts.
 
 ## For the lead
 
@@ -37,7 +37,8 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Rose house | RoseHouse | **97 / 96.8, passed** | none |
 | Roof house | RoofHouse | **96 / 96.9, passed** | none |
 | Weir house, inside | WeirHouse | **97 / 96.9, passed** | none |
-| Hull house | HullHouse | 96 / 95.8 | line moved off the meal, awaits zoom check |
+| Hull house | HullHouse | 96 / 96.25 | line moved off the meal, both zooms passed |
+| Lake taproom | AleHouse | 96 / 96.2 | both angles and zooms passed |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 

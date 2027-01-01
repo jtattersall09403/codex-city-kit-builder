@@ -54,7 +54,7 @@ def make(k):
         r.free("rise","zone:B","the stair head",wall="e")
         r.free("chart","zone:A","a fixed lake chart and the tools on their lath",wall="w")
         r.free("shelf","zone:B","a fixed shelf above the washstand",wall="w")
-        r.held("case","narrow tall book shelves","store",W("w",.6),"the old bills")
+        r.held("case","narrow tall book shelves","store",W("n",.15),"the old bills")
         r.goods("records",dict(on="case"),"papers",["book","chart","ink","pen","certificate","book"],"debts and contracts")
         r.held("stool","stool","seat",A("counter","back",.12,slide=-.5),"the seller's",user=owner)
         r.held("jar","painted urn","store",W("n",.79),"drinking water")
@@ -85,6 +85,7 @@ def make(k):
     else:
         length,pos,yaw = 1.35,(-1.53,-.34,0),math.pi/2
         r.rec["water"] = -6.
+        r.free("sling","zone:A","the door and clear swing for loads through the hatch",wall="s")
         r.shell("HatchFrame",lambda:lake.hatch_frame(h.hatch))
         r.shell("LakeTackle",lambda:finery.beamhoist(4.2,2.,belay=(-1.93,0,-1.36)),(0,.64,2.86))
         r.held("safe","small chest","container",W("n",.88),"uncalled pledges",contents="valuables",lock=3,owner=owner)

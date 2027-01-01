@@ -1,0 +1,181 @@
+{
+ "leave": "Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "AleHouse.jpg",
+  "AleHouse-left.jpg",
+  "AleHouse-right.jpg",
+  "AleHouse-room-snug.jpg"
+ ],
+ "renders_sha": [
+  "c32b96a0cd6d3c2ccccffa1af03072226a295eb8a71cc588da51cb677454b736",
+  "e59493d1621c55f7e512aa7d2404d5ec93ad9405abdc6bb986d04b82fbf62cb5",
+  "b98dc4e77bcb8afa3c3f554fa03da1bbd9540f7e75700d5c21e42ce5e73a245e",
+  "7367f4084896ed87b6fe51d178ba8cb37b55edce28f274ead56795d7f02fcdeb"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The roof layers, lantern fixings, blind cords and plaster breaks sustain the workmanship of the frontage. The bar and trestles are stocked in useful clusters with room to walk between them. The regular coils and even plank edges are the main shortfalls. Held objects count for position alone."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "The low roof layers uneven tile courses above exposed rafter ends and stout eaves.",
+   "ours": [
+    2,
+    0,
+    7,
+    3
+   ],
+   "render": 1,
+   "there": "Roof lining in three planes with narrower rafters and deep beams below.",
+   "says": "The overlapping layers and grain are convincing. Board seams have less relief and variation than the courses outside.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Woven roll shade over slatted wood with weathered lintel, ties and ragged bottom.",
+   "ours": [
+    2,
+    1,
+    5,
+    5
+   ],
+   "render": 2,
+   "there": "Blind slats strung between rolls in a projecting timber frame.",
+   "says": "The upper lashings, loose lower loops and individual weights match the intricacy of the weave. A little less edge wear.",
+   "score": 98
+  },
+  {
+   "square": "A3",
+   "shows": "Flaking plaster with colored ornament framing a finely fringed window hanging.",
+   "ours": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "render": 3,
+   "there": "Pleated cloth against cracked plaster broken through to red brick.",
+   "says": "Scattered chips and branching cracks match the weathering. Floral bands, rings and frayed hem sustain the fine ornament.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Braced timber carries suspended metal tackle on wrapped joints and a narrow line.",
+   "ours": [
+    5,
+    0,
+    7,
+    3.4
+   ],
+   "render": 2,
+   "there": "Lashed timber knee with a cross peg and chain on a plate.",
+   "says": "The joinery shows how the load is carried with almost as much layering as the block and tackle.",
+   "score": 97
+  },
+  {
+   "square": "B1",
+   "shows": "Serving opening with a patterned apron, hanging lamps and small goods on shelves.",
+   "ours": [
+    3,
+    3.4,
+    6,
+    7
+   ],
+   "render": 4,
+   "there": "Woven bar facing with hanging supplies, caged light and shelf behind.",
+   "says": "Separate supports, interrupted sightlines and dense overhead stores equal the working depth of the open stall. Vessel spacing leaves a serving area.",
+   "score": 99
+  },
+  {
+   "square": "B2",
+   "shows": "Built woodwork by the stair, trestles carrying dishes and pots above layered boards.",
+   "ours": [
+    4.5,
+    4.5,
+    8,
+    9
+   ],
+   "render": 2,
+   "there": "Crossed supports, stretcher and strapped plank top set with drinks between benches.",
+   "says": "End grain and layered braces compare well with the outdoor joinery. Bench edges show less local wear than the rails.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "Long planked service surface with vessels in groups, cloth, baskets and wrapped edges.",
+   "ours": [
+    5.4,
+    4.8,
+    9.5,
+    9
+   ],
+   "render": 1,
+   "there": "Planks above patterned weaving with dishes arranged in front of the taps.",
+   "says": "The counter has a rounded lip and distinct boards, with as much accessible stock as outside. Weave is more uniform than the baskets.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Suspended lamps with a metal cage around the core and short chain under the beam.",
+   "ours": [
+    6.7,
+    0,
+    8.2,
+    4.3
+   ],
+   "render": 1,
+   "there": "Cage under individual links, metal cap and ringed base.",
+   "says": "Fine wear on the overlapping bars and visible attachment points equal the suspended fittings outside.",
+   "score": 99
+  },
+  {
+   "square": "C1",
+   "shows": "Roots spreading into water with pads and small white flowers.",
+   "ours": null,
+   "render": 1,
+   "there": "No interior counterpart.",
+   "says": "Water and landscape are outside this room comparison.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Landing of separate worn planks with a woven load resting beside the steps.",
+   "ours": [
+    4.8,
+    6.3,
+    7.6,
+    8.2
+   ],
+   "render": 4,
+   "there": "A planked walk with a ribbed mat and twisted strands along its end.",
+   "says": "Clear wood pores, seams and lifted fibres carry the detail of the landing. Less edge variation between planks.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "Lines around posts and hanging in a shallow arc along the edge of the moored craft.",
+   "ours": [
+    2.6,
+    1.8,
+    4.5,
+    4.4
+   ],
+   "render": 3,
+   "there": "Coiled lines on a rail with bound necks and dangling ends.",
+   "says": "Twist is visible but the bottoms turn sharply and repeat. The mooring lines drape more naturally and show clearer contact at the turns.",
+   "score": 89
+  },
+  {
+   "square": "C4",
+   "shows": "Moss-covered roots, lily pads and ripples beyond the landing.",
+   "ours": null,
+   "render": 1,
+   "there": "No indoor landscape.",
+   "says": "Only roots and open water are prominent here, excluded by the room brief.",
+   "score": null
+  }
+ ],
+ "whole_sha": "6f040fd74c62880250bd5fac00ea50d208dbf288d9e0090b86a3970a83f9cdb6"
+}

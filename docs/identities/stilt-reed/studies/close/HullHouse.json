@@ -7,13 +7,13 @@
   "HullHouse-right.jpg"
  ],
  "renders_sha": [
-  "00c1673ccadf0667d6a495888169a5a66fc3956d8e76a2439327bb6570b907e4",
-  "13c01c8ebf2b79f98b6ace69afa9de0967d6144676a5b77f6c452281868ca1ae",
-  "ede904378b9875b36279297dbeb5ff19cd6e05e5e635c198f995b350aa07fbb2"
+  "f69f3eb2868d7802ce0ec728796a2926c5909041cde02196f6f375a1fdb46c3b",
+  "04d14fd7b558b15a93194ba3c281799b1cf11f925705af613bb37dee1ad667e5",
+  "8bd35d1d921da39eae3646548ec25d8b94ba4a70be4871ca7302bae6ee1d45a0"
  ],
  "whole": {
-  "score": 96,
-  "says": "Ribbed hull, drying lines, heavily repaired screens and woven hammock give the room comparable depth and fullness. The largest remaining difference is surface wear at the hearth, especially the flue and mortar."
+  "says": "Layered hull timber, hanging supplies, patched screens and a bound woven sling give the cabin comparable fullness and workmanship. The flue has less varied corrosion and the stove lacks soot in the joints.",
+  "score": 96
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.9
    ],
    "render": 1,
-   "there": "Broad curved timber in front of a seamed elbow with raised collars and fasteners.",
-   "says": "Comparable depth and more fasteners here. The study has finer pitting and wear on the pipe and a clearer roof joint.",
+   "there": "Elbow with raised bands, fasteners and seams behind the rib",
+   "says": "Good joint detail. The study has finer oxidation and a clearer collar where metal meets the roof.",
    "score": 93
   },
   {
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Knotted twine gathered above distinct fruits pressing against open mesh.",
-   "says": "Both have credible weight and openwork. Ours has particularly clear rope ends and the net conforms to individual contents.",
-   "score": 100
+   "there": "Two mesh bags stretched around fruit, gathered and bound overhead",
+   "says": "Ours has a more open mesh with a convincing pull on each strand. The finer net in the study bunches more at the bottom.",
+   "score": 98
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Knotted herbs, fish, two strings of bulbs and curling strips along a suspended pole.",
-   "says": "Fuller rack and clearer ties here. The study has finer papery skin and more irregular wrinkles in the strips. The fish here have abrupt seams.",
-   "score": 94
+   "there": "Tied fish, herbs, red strips and bulbs on a slung pole",
+   "says": "The ties and herbs are exceptionally legible. Bulbs and strips have less wrinkling.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     2.9
    ],
    "render": 1,
-   "there": "Deep rib over bevelled boards with pegs and scattered paint flakes.",
-   "says": "Comparable grain, depth and finish. The study has more fine splitting in the strakes.",
+   "there": "Grained curved rib over pegged boards with flakes of green",
+   "says": "The pegs and chipped paint add relief. The grain in the study has more fine splits.",
    "score": 97
   },
   {
@@ -82,9 +82,9 @@
     8.6
    ],
    "render": 2,
-   "there": "Flared pipe base above uneven bricks, rusty streaks down from several elbow rings.",
-   "says": "The bands and flange are convincing. Rust stretches vertically down the long pipe and looks smoother than the pitted iron in the study.",
-   "score": 90
+   "there": "Joint rings above a streaked upright with a flared foot on brick",
+   "says": "Lower rust streaks look stretched. The base lacks the deep soot stain and speckled corrosion in the study.",
+   "score": 89
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.9
    ],
    "render": 2,
-   "there": "Pegged folded shirts and trousers, stitched torn patches, gridded port and crockery shelves.",
-   "says": "Both feel occupied. Individual hems, stitches and pegs are clearer here, although the study has softer folds and less regular fabric.",
-   "score": 96
+   "there": "Checked shirts with hems and pegs, folded screen, port rim and shelves with retaining lines",
+   "says": "Stitching and shelf fittings add detail. The clothing is a little stiffer along the sleeves.",
+   "score": 99
   },
   {
    "square": "B3",
@@ -110,8 +110,8 @@
     6.8
    ],
    "render": 3,
-   "there": "Bound woven cradle, lashed posts, patches sewn to pleated fabric, barrel edge.",
-   "says": "The weave, edge binding and individual repair stitches give at least as much detail as the study. Bench run excluded.",
+   "there": "Patterned sling tied to posts and screen with individual stitches, loops and ragged patches",
+   "says": "Our weave and edge binding stand out even at a distance and the repairs follow the folds.",
    "score": 100
   },
   {
@@ -124,8 +124,8 @@
     6.9
    ],
    "render": 3,
-   "there": "Pegs, worn paint and grain across several ribs with coils on a rail.",
-   "says": "Similar timber depth and differentiation of planks with more intricate ropework here.",
+   "there": "Heavy ribs and pegged strakes under a rack of bound line",
+   "says": "Deep seams, knots, wear and additional peg and rope relief fully match the study.",
    "score": 100
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "Staggered red brickwork, recessed mortar, separate capstones and glowing split fuel.",
-   "says": "Comparable depth and detailed fire. The study has gritty mortar, crumbling edges and soot where ours has smooth joints and blurry patches of colour.",
-   "score": 89
+   "there": "Rounded brick edges, pale mortar and individual coals under a trivet",
+   "says": "The hearth has excellent depth but the mortar is clean and smooth and the caps lack chips.",
+   "score": 92
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "Irregular cobbles, chips and straw next to stacked wood and the stone kerb.",
-   "says": "Ours shows more separate debris and similar floor depth. Study has sharper stone grain and dirt worked into the boards.",
+   "there": "Uneven flagging, grit and straw running up to the floorboards",
+   "says": "Individual fragments are clear. The study has finer dusty transitions at the edges.",
    "score": 96
   },
   {
@@ -166,8 +166,8 @@
     10
    ],
    "render": 1,
-   "there": "Pegged staggered boards on braced legs, rusted strip and bound runner.",
-   "says": "Comparable joinery and textile detail. The study has a little more variation in the weave. Loose tools excluded.",
+   "there": "Nailed boards over a braced trestle and bound mat",
+   "says": "Well shaped board ends and corroded strap. The weave is slightly more uniform.",
    "score": 98
   },
   {
@@ -180,10 +180,10 @@
     9.8
    ],
    "render": 3,
-   "there": "Rib end at the foot rail with pegged boards and vertical lining above chest.",
-   "says": "Similar depth and timber joints. Slightly more worn grain in the study. Chest and coils excluded.",
+   "there": "Broad rib meeting dark vertical lining with a rail behind the chest",
+   "says": "Comparable timber joints and varied grain. The foot is cut a little cleanly. Chest and loose rope are game pieces.",
    "score": 97
   }
  ],
- "whole_sha": "d13a36991265c3d824295fc4b976daf2446e06087f7410d10c63b14dfc0ff068"
+ "whole_sha": "38f0703a61ccb448a3310353dc5c33d0359258da4dab9e222e89becbc2c0d9df"
 }
