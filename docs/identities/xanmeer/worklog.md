@@ -52,3 +52,4 @@
 - Resumed after the pause. Keeping the inherited build intact for review so its last stonework changes can be judged.
 - Took main into the lane for the updated review rules. Counted seven passes from the table and will leave those alone. Fresh agents only read pictures, as required for independent scores.
 - Verified the inherited export from 7a31f992. Only lessons changed in the kit and scene directories afterwards, so the explorer can draw that export for the baseline. Use the full 2560 px viewport and include the underwater passage beyond the gallery preview limit.
+- The browser took over five minutes without a frame. Use the kit renderer for comparisons at 2560 by 1600 and draw the existing outdoor furniture outlines at their scene-local poses for visibility. The explorer still owns the door walk.

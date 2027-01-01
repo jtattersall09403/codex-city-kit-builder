@@ -1,4 +1,4 @@
-"""python cities/show-xanmeer/see.py OUT place [view ...] [--quick]     Pictures of a scene or a room from its own views. place: see PLACES."""
+"""python cities/show-xanmeer/see.py OUT place [view ...] [--quick|--review]     Pictures of a scene or a room from its own views. place: see PLACES."""
 import sys
 import warnings
 from pathlib import Path
@@ -49,11 +49,16 @@ def shaded(P):
 
 def main(argv):
     import scenes
-    out, name, *want = argv; quick = '--quick' in want; want = [w for w in want if w != '--quick']; P, room, hour, folder = scenes.get(name); shaded(P); S = stage(P, room, hour, folder); Path(out).mkdir(parents=True, exist_ok=True)
+    out, name, *want = argv; quick = '--quick' in want; review = '--review' in want; want = [w for w in want if w not in ('--quick', '--review')]; P, room, hour, folder = scenes.get(name); shaded(P); S = stage(P, room, hour, folder); Path(out).mkdir(parents=True, exist_ok=True)
+    if not room:
+        # Outdoor furnishing poses are local to the parent scene, before export offsets.
+        for space, (parent, _) in scenes.SPACES.items():
+            if parent == name:
+                Inside.furnish(S, scenes.HERE/'draft/outdoors'/space)
     from lite.show import Stage as Plain
     for v, (eye, aim, lens) in P.views.items():
         if want and v not in want: continue
-        Plain.shoot(S, Path(out)/f"{name}-{v.replace(' ', '-').replace(chr(39), '')}.jpg", eye, aim, lens, (900, 560) if quick else (1300, 800), 12 if quick else 32, .6 if room else 0.)
+        Plain.shoot(S, Path(out)/f"{name}-{v.replace(' ', '-').replace(chr(39), '')}.jpg", eye, aim, lens, (2560, 1600) if review else (900, 560) if quick else (1300, 800), 12 if quick else 32, .6 if room else 0.)
 
 
 if __name__ == '__main__': main(sys.argv[1:])

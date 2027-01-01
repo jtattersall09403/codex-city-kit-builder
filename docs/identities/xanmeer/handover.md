@@ -2,6 +2,8 @@
 
 **In hand** — Drawing the inherited WaterHall, QuarryCave and middle-street in cities/show-xanmeer/{temple,pit,street}.py for fresh readings before edits. Seven of twelve rows have passed. Next, cure WaterHall first.
 
+Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/before WaterHall --review`. Use QuarryCave and street "the middle street" next. The outdoor furnishing preview is being tested.
+
 The inherited export at 7a31f992 matches all 1,263 file hashes. Restore with `python tools/export.py take show-xanmeer 7a31f992` in a fresh checkout before editing. Review WaterHall from drowned-temple views 5–8 and 14–16, QuarryCave from idol-pit views 5 and 11, and middle-street from stair-street view 5.
 
 The last build holds cures that no reader has seen (see "Unread"). It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
