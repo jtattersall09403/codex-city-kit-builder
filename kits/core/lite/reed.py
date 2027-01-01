@@ -11,6 +11,7 @@ drop, swell, age and tone; the lip wanders along the roof; loose ends lie on the
 Ages: `age` 0 is this year's straw and 1 grey and sunken; `patch` is how much was mended since. `moss` greens what lies in the wet. They are vertex colour, so one sheet serves
 a whole town. Metres."""
 import math
+from dataclasses import replace
 
 import numpy as np
 
@@ -132,7 +133,7 @@ def roll(m, path, stock, r=.13, col=1., seed=0, every=.6, sides=8, brush=True):
     for c, t, q in zip(C, T, R): x = unit(x-t*(x @ t)); y = np.cross(t, x); G.append(c+q*lump[:, None]*(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y))
     G = np.array(G); v = va+(vb-va)*np.abs(A/math.pi-1); flip = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-C[0]) < 0
     m.grid(stock.mat, G, np.stack(np.broadcast_arrays((s/stock.metres)[:, None], v[None]), -1), np.where(np.arange(2*k+1) % 2 == 0, 1., .62)[:, None, None]*np.broadcast_to(np.asarray(col, float), 3)*np.ones(G.shape), True, flip=bool(flip))
-    for i in range(1, 2*k, 2): craft.bind(m, C[i], T[i], R[i]*.97, 2, stock, .015, 6)
+    for i in range(1, 2*k, 2): craft.bind(m, C[i], T[i], R[i]*.97, 2, replace(stock, coat=False), .015, 6)          # high up, where no one sees a knot
     for i, sg in ((0, -1), (-1, 1)):
         o = T[i]*sg; q = G[i, :-1]; q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ o > 0 else q[::-1]; m.poly(stock.mat, q+o*.02, [(.02*math.cos(a), (va+vb)/2+.02*math.sin(a)) for a in A[:-1]], .34)
         if brush:
