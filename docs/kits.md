@@ -26,8 +26,10 @@ The latest score of each, written into its row by the tool that made the reading
 | Velothi stone | 95.4 | 17 of 17 | 2027-01-01 |  |
 | Tsonac, inside | 95 | Tsonac's own figures, the lower one: rooms 95 | 2026-12-26 |  |
 | Thorn, outside | 94, under the bar | Thorn's own figures, the lower one: outside 94 | 2026-12-28 |  |
-| Xanmeer stone | 93, under the bar | 7 of 11 | 2027-01-01 | WaterHall 84.3, drowned-temple 89, IdolHall 89, QuarryCave 90 |
+| Xanmeer stone: towns that are lived in | 93, under the bar | 7 of 11 | 2027-01-01 | WaterHall 84.3, drowned-temple 89, IdolHall 89, QuarryCave 90 |
 | Thorn, inside | 93, under the bar | Thorn's own figures, the lower one: rooms 93 | 2026-12-28 |  |
+| Woven reed | 91.6, under the bar | 7 of 17 | 2027-01-01 | reed-island 82, LanternRoom 83.1, TowerHall 86, ShellRoom 86 |
+| Floating villages | 91.6, under the bar | 7 of 17 | 2027-01-01 | reed-island 82, LanternRoom 83.1, TowerHall 86, ShellRoom 86 |
 | Imperial frontier (the Gideon kit) | 90, under the bar | Gideon's own figures, the lower one: outside 90, rooms 98 | 2026-12-28 |  |
 | Gideon | 90, under the bar | Gideon's own figures, the lower one: outside 90, rooms 98 | 2026-12-28 |  |
 | Giovesse | 90, under the bar | Castle Giovesse's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
@@ -40,7 +42,7 @@ The latest score of each, written into its row by the tool that made the reading
 | Marshgate Watch | 90, under the bar | Marshgate Watch's own figures, the lower one: outside 90, rooms 90 | 2026-12-26 |  |
 | Water that falls, runs and stands | 47.5, under the bar | 0 of 2 | 2027-01-01 | spring-quarry 44.2, SpringHall 50.8 |
 
-Never scored: Argonian stilt and reed, Red-clay mound, Kothringi stone, Lilmothiit den, Root and Sap (the Root-Roads), Drowned Xanmeer, Kothringi Deep, Imperial Workings, Wild Deep, Spore Tree, Woven reed, Canopy and hung rooms, Floating villages, Wreck timber, Ayleid white stone, Room furnishing, Town ware, Outdoor and half-open dressing, Imperial roads and bridges, Tracks, boardwalks and root roads, Tsonac river and hill rock, Chixathe Mesa: chalk under a hard cap, Mud banks of the mangroves and the bights, Black coast headlands, River banks and falls, Root banks of the old jungle, Red clay rises, Grey ridges with tilted beds, Posed bodies, The pieces rooms and streets still lack, The pieces every place needs.
+Never scored: Argonian stilt and reed, Red-clay mound, Kothringi stone, Lilmothiit den, Root and Sap (the Root-Roads), Drowned Xanmeer, Kothringi Deep, Imperial Workings, Wild Deep, Spore Tree, Canopy and hung rooms, Wreck timber, Ayleid white stone, Room furnishing, Town ware, Outdoor and half-open dressing, Imperial roads and bridges, Tracks, boardwalks and root roads, Tsonac river and hill rock, Chixathe Mesa: chalk under a hard cap, Mud banks of the mangroves and the bights, Black coast headlands, River banks and falls, Root banks of the old jungle, Red clay rises, Grey ridges with tilted beds, Posed bodies, The pieces rooms and streets still lack, The pieces every place needs, Xanmeer ruin: wild and broken places.
 
 ## Families of buildings
 
@@ -49,21 +51,22 @@ Never scored: Argonian stilt and reed, Red-clay mound, Kothringi stone, Lilmothi
 | ![Imperial frontier (the Gideon kit)](images/kits/imperial-frontier.jpg)<br>**Imperial frontier (the Gideon kit)** | Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls | taken in | 48 | an Imperial city that has given up on the marsh |
 | ![Argonian stilt and reed](images/kits/argonian-stilt-reed.jpg)<br>**Argonian stilt and reed** | Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights | planned | 69 | a town that is never on the ground |
 | ![Red-clay mound](images/kits/red-clay-mound.jpg)<br>**Red-clay mound** | Red clay houses shaped out of terraced mounds, bright against the green marsh | planned | 19 | buildings made from the ground they stand on |
-| ![Xanmeer stone](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone** | Stepped pyramids and terraces of pale weathered stone with carved bands, moss and creepers | in work, `build/tsonac-exterior` | 19 | stepped pyramids that the Argonians built themselves |
+| ![Xanmeer stone: towns that are lived in](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone: towns that are lived in** | Flat-roofed houses of pale squared stone with red clay joints and red and jade bands, each roof the street of the row above, on stepped terraces | exported, `kits/id-xanmeer` | 14 | stepped towns whose roofs are streets; the stone, tier, stair, paving and carved bands that all three xanmeer kits stand on |
 | ![Kothringi stone](images/kits/kothringi-stone.jpg)<br>**Kothringi stone** | Round fieldstone towers, rings and ship halls hung with chimes | planned | 19 | a ruined town that is an instrument |
 | ![Lilmothiit den](images/kits/lilmothiit-den.jpg)<br>**Lilmothiit den** | Low turf domes, spirals and leaf roofs over dug warrens | planned | 10 | rooms for a people smaller than the player |
 | ![Root and Sap (the Root-Roads)](images/kits/root-and-sap.jpg)<br>**Root and Sap (the Root-Roads)** | Living and dead root tunnels, root arches and knots, amber sap | planned | 13 | a dungeon that is alive |
-| ![Drowned Xanmeer](images/kits/drowned-xanmeer.jpg)<br>**Drowned Xanmeer** | Xanmeer halls under water, with stairs going down into the dark and rooms of trapped air | planned | 8 | a dungeon that is mostly swum |
+| ![Drowned Xanmeer](images/kits/drowned-xanmeer.jpg)<br>**Drowned Xanmeer** | Xanmeer halls under green water: a stair going down into it, ledges with urns, drowned doorways, silt and egg niches, one shaft of day | exported, `kits/id-xanmeer` | 13 | a dungeon that is mostly swum |
 | ![Kothringi Deep](images/kits/kothringi-deep.jpg)<br>**Kothringi Deep** | Fieldstone galleries wrapped round older white Ayleid halls, cairn vaults glittering with beads | planned | 8 | the building of two peoples in one wall |
 | ![Imperial Workings](images/kits/imperial-workings.jpg)<br>**Imperial Workings** | Timbered mine drifts, brick vaults and cells with roots and water breaking in | planned | 20 | Imperial work losing to the marsh as you watch |
-| ![Wild Deep](images/kits/wild-deep.jpg)<br>**Wild Deep** | Sinkholes, underground rivers, root cliffs, glowing fungus and fire veins | planned | 25 | a jungle under the ground, not grey rock |
+| ![Wild Deep](images/kits/wild-deep.jpg)<br>**Wild Deep** | Sinkholes, underground rivers, root cliffs, glowing fungus and fire veins | in work, `kits/id-wild-deep` | 25 | a jungle under the ground, not grey rock |
 | ![Spore Tree](images/kits/spore-tree.jpg)<br>**Spore Tree** | Halls and shelf stairs inside a tree as tall as a hill | planned | 1: outpost-2-m96 | a living tree that lets people in |
-| ![Woven reed](images/kits/woven-reed.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | planned | 28 | buildings as large as a hall and as light as a basket |
+| ![Woven reed](images/kits/woven-reed-built.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | in work, `kits/id-woven-floating` | 28 | buildings as large as a hall and as light as a basket |
 | ![Canopy and hung rooms](images/kits/canopy.jpg)<br>**Canopy and hung rooms** | Decks in the crowns of trees, hung ball and basket rooms, rope bridges, stick nests | planned | 13 | a village with nothing on the ground |
-| ![Floating villages](images/kits/floating.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | planned | 12 | a village that floats |
+| ![Floating villages](images/kits/floating-built.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | in work, `kits/id-woven-floating` | 12 | a village that floats |
 | ![Wreck timber](images/kits/wreck-timber.jpg)<br>**Wreck timber** | Upturned hulls, ship sterns and ribs lived in as houses, patched with sailcloth and reed | planned | 26 | houses that were ships |
 | ![Velothi stone](images/kits/velothi-stone.jpg)<br>**Velothi stone** | Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen | exported, `kits/id-velothi` | 17 | the claws that close over a roof; the egg-headed way; the carved web, ship and names |
 | ![Ayleid white stone](images/kits/ayleid-white.jpg)<br>**Ayleid white stone** | White arches, broken colonnades, curved seats and light wells | planned | 9 | an amphitheatre and a sunken court in white stone |
+| **Xanmeer ruin: wild and broken places** | Battered stepped tiers of bleached stone torn open by roots, beast heads and leaning gods, high stepped vaults with one shaft of light | exported, `kits/id-xanmeer` | 18 | great heads and seated gods in carved hide; tiers that have fallen in |
 
 ## Cities
 
@@ -122,15 +125,20 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Xanmeer stone: towns that are lived in | mesh | none | cloth, embers, fibre, glass, goods, leaf, masonry, metal, trim, weave, wood | basketry, climber, cover, craft, drape, hearth, parts, wares, works | noise (1); timber (1); weather (2) |
+| Drowned Xanmeer | dds, inside, mesh, nif, shade, show | none | cloth, embers, fibre, field, glass, goods, leaf, masonry, metal, moss, root, stone, trim, weave, wood | fire, parts, plants, wares, water, works | cloth (1); stone (1); openings (1) |
+| Wild Deep | dds, mesh, nif, show | none | cliff, fibre, field, leaf, metal, moss, wood | cliff, cost, cover, craft, fire, hoist, hollow, ironwork, plants, sculpt, walked, wares, works | leaves (1); stone (1); tiles (1); timber (1); openings (1) |
+| Woven reed | collide, dds, inside, mesh, nif, shade, show | none | beast, cliff, cloth, embers, fibre, field, glass, goods, hide, hung, metal, moss, net, painted, pelt, plaster, root, soft, soil, strand, strewn, tide, vellum, weave, wild, wood | basketry, beasts, carving, cover, craft, drape, fire, hand, hearth, netting, plants, reed, sculpt, tideline, wares, weather, works | fibre (1); glass (1); stone (1); timber (1); joinery (1); openings (2); weather (1) |
+| Floating villages | collide, mesh | none | strewn | cover, craft, tideline, wares, works | nothing |
 | Velothi stone | collide, dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, soil, wild, wood | cliff, climber, cost, cover, craft, faces, fire, grown, parts, readback, rooms, strand, walked, wares, works | cloth (1); glass (1); leaves (1); noise (1); stone (2); timber (1); gear (2); joinery (2); openings (2); weather (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
 | Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, join, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
-| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms, shelved | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
-| Ysan | collide, dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (3); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
-| Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
-| Teel-Fen | dds, inside, mesh, nif, shade, show | none | field, moss | cover, dressed, faces, plants, weather | leaves (1); joinery (1); roofs (1) |
+| Thorn, inside | none | none | none | none | nothing |
+| Ysan | none | none | none | none | nothing |
+| Highwater | none | none | none | none | nothing |
+| Teel-Fen | none | none | none | none | nothing |
 | Tsonac river and hill rock | collide | none | none | none | nothing |
 | Chixathe Mesa: chalk under a hard cap | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Mud banks of the mangroves and the bights | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
@@ -139,12 +147,13 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Root banks of the old jungle | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Red clay rises | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Grey ridges with tilted beds | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
-| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, cover, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen, walked | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
-| Coldbrine Mine | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field, glass, masonry, metal, wood | cover, craft, faces, fire, hoist, ironwork, leaves, rock, unseen, walked | fibre (1); leaves (1); stone (2); openings (2); weather (1) |
-| Marshgate Watch | none | none | cliff, field, leaf | cover | fibre (1); leaves (1); joinery (1) |
+| Fort Thornmoth | none | none | none | none | nothing |
+| Coldbrine Mine | none | none | none | none | nothing |
+| Marshgate Watch | none | none | none | none | nothing |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 | The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
 | Water that falls, runs and stands | dds, mesh, nif, shade | none | fibre, field, leaf, masonry, metal, moss, stone, trim, wood | cliff, water, water_own | nothing |
+| Xanmeer ruin: wild and broken places | mesh | none | trim | carving, craft, grown, sculpt, works | stone (1) |
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
