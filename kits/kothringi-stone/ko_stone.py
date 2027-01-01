@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import box, Polygon
 
-from ko_base import (BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
+from ko_base import (TILES, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
 from lite import cover
 
@@ -190,30 +190,70 @@ def disc(m, r, z=0., mat=PAVE, hole=0., a0=0., a1=360., seed=0, cell=1.1, thick=
     return m
 
 
-def way(line, wide, ground, seed=0, lift=.035, ragged=.35, mat=PAVE):
-    """A paved way laid on the land along points (x, y): it follows ground(x, y), its edges run out among the grass, a kerb stone here and there. Foot: the scene's own height."""
+def cobbled(c, wide, ragged, g, size=(.34, .27)):
+    """Where the cobbles of a way lie: rows across it, each row with its own stones, the edge frayed and some long gone. Gives middles [n, 2] and (length, width, turn) [n, 3]."""
+    X, T = [], []
+    s = 0.
+    while s < c.length:
+        row = size[1]*g.uniform(.78, 1.25)
+        p, q = (np.array(c.interpolate(v).coords[0]) for v in (max(0, s-.1), min(c.length, s+.1)))
+        d = (q-p)/max(np.linalg.norm(q-p), 1e-9)
+        o, mid, w = np.array([-d[1], d[0]]), (p+q)/2, wide/2
+        x = -w+g.uniform(-ragged, ragged*.7)
+        end = w+g.uniform(-ragged*.7, ragged)
+        while x < end:
+            l = size[0]*g.uniform(.62, 1.35)
+            if g.random() > .02+.5*max(0., (abs(x+l/2)-w*.80)/(w*.4)):
+                X.append(mid+o*(x+l/2)+d*g.uniform(-.03, .03))
+                T.append((l*1.10, row*1.10, math.atan2(o[1], o[0])+g.normal(0, .07)))
+            x += l
+        s += row
+    return np.array(X), np.array(T)
+
+
+def cobbles(m, X, T, gz, g, lift=.035, mat=STONE, col=None):
+    """Cobbles bedded in the ground: each a low worn cushion of seven sides, no two alike, mossed down its flanks. 21 triangles each."""
+    n, k = len(X), 7
+    A = np.linspace(0, math.tau, k+1)[:-1]+g.uniform(0, 1, (n, 1))
+    R = g.uniform(.86, 1.06, (n, k))
+    sq = lambda v: np.sign(v)*np.abs(v)**.72                        # nearer a worn block than an egg
+    u, v = sq(np.cos(A))*R*T[:, :1]/2, sq(np.sin(A))*R*T[:, 1:2]/2
+    c, s = np.cos(T[:, 2:]), np.sin(T[:, 2:])
+    z0 = gz(X[:, 0], X[:, 1])+lift+g.normal(0, .010, n)
+    lean = g.normal(0, .05, (n, 2))
+    def ring(q, h):
+        a, b = u*q, v*q
+        return np.stack([X[:, :1]+c*a-s*b, X[:, 1:]+s*a+c*b, z0[:, None]+h+a*lean[:, :1]+b*lean[:, 1:]], -1)
+    O, I = ring(1.02, -.075), ring(.84, .0)
+    M = np.stack([X[:, 0], X[:, 1], z0+.016], -1)
+    tone_ = tone(g, n, .62, .96)*np.array([.98, 1., .93]) if col is None else np.broadcast_to(np.asarray(col, float), (n, 3))
+    off, kt = g.random((n, 1, 2))*3, TILES.get(mat, 1.)
+    uv = lambda P: P[..., :2]/kt+off
+    I2, O2 = np.roll(I, -1, 1), np.roll(O, -1, 1)
+    up = np.array([0, 0, 1.])
+    def nrm(P):
+        d = P-M[:, None]
+        d[..., 2] = 0
+        d = d/np.maximum(np.linalg.norm(d, axis=-1, keepdims=True), 1e-9)
+        return d
+    Ni, No = nrm(I)*.45+up, nrm(O)+up*.45
+    Ni, No = (q/np.linalg.norm(q, axis=-1, keepdims=True) for q in (Ni, No))
+    Ni2, No2 = np.roll(Ni, -1, 1), np.roll(No, -1, 1)
+    Mm, Un = np.repeat(M[:, None], k, 1), np.broadcast_to(up, I.shape)
+    t = tone_[:, None]
+    wet = t*np.array([.40, .46, .26])
+    full = lambda q: np.broadcast_to(q, I.shape)
+    for P, N, C in (((Mm, I, I2), (Un, Ni, Ni2), (t*1.04, t*.96, t*.96)), ((I, O, O2), (Ni, No, No2), (t*.96, wet, wet)), ((I, O2, I2), (Ni, No2, Ni2), (t*.96, wet, t*.96))):
+        m.tris(mat, np.stack(P, 2).reshape(-1, 3, 3), np.stack([uv(q) for q in P], 2).reshape(-1, 3, 2), np.clip(np.stack([full(q) for q in C], 2), 0, 1).reshape(-1, 3, 3), np.stack(N, 2).reshape(-1, 3, 3))
+
+
+def way(line, wide, ground, seed=0, lift=.035, ragged=.35):
+    """A cobbled way laid on the land along points (x, y): it follows ground(x, y), and its edges run out among the grass stone by stone. Foot: the scene's own height."""
     m, g = Mesh(), np.random.default_rng(seed)
     c = sh.LineString(np.asarray(line, float))
-    n = max(12, int(c.length/.8))
-    L, R = [], []
-    for i in range(n+1):
-        t = i/n
-        p, q = (np.array(c.interpolate(v, normalized=True).coords[0]) for v in (max(0, t-.01), min(1, t+.01)))
-        d = (q-p)/max(np.linalg.norm(q-p), 1e-9)
-        o, mid = np.array([-d[1], d[0]]), (p+q)/2
-        L.append(mid+o*(wide/2+g.uniform(-ragged, ragged*.6)))
-        R.append(mid-o*(wide/2+g.uniform(-ragged, ragged*.6)))
-    shape = Polygon(np.concatenate([L, R[::-1]])).buffer(0)
     gz = np.vectorize(lambda x, y: float(ground(x, y)))
-    skin(m, mat, shape, lambda x, y: np.stack([x, y, gz(x, y)+lift+.02*wave(np.stack([x, y, 0*x], -1), .9, seed)], -1), .8, tint=lambda P, s, v: (.84+.14*wave(P, 1.9, seed))[:, None]*np.array([1., 1.0, .94]))
-    C = []
-    for S in (L, R):
-        for i in range(0, len(S)-1):
-            if g.random() < .55:
-                p = (S[i]+S[i+1])/2
-                a = math.atan2(*(S[i+1]-S[i])[::-1])
-                C.append(cuboid((*p, float(ground(*p))-.10), (g.uniform(.3, .62), g.uniform(.18, .30), g.uniform(.15, .24)), a+g.uniform(-.2, .2), top=.88))
-    stones(m, C, STONE, tone(g, len(C), .66, .95)*np.array([.95, 1., .85]), .045, .02, g, skip=(0,))
+    X_, T_ = cobbled(c, wide, ragged, g)
+    cobbles(m, X_, T_, gz, g, lift)
     return m
 
 
@@ -753,20 +793,23 @@ def disc_cut(m, at, n, size, cell, up=(0, 0, 1), col=.95, square=False):
 
 
 def boulder(r, seed=0, squash=.7, carve=None, mat=ROCK):
-    """A lump of living rock, turned to show a carved face when asked."""
-    m = Mesh()
-    a, b = np.linspace(0, math.tau, 13), np.linspace(-.5, math.pi/2, 7)
-    A, B = np.meshgrid(a, b)
-    d = np.stack([np.cos(A)*np.cos(B), np.sin(A)*np.cos(B), np.sin(B)*squash], -1)
-    P = d*r*(1+.17*wave(d*2.2, 1., seed)[..., None])
-    P[:, -1] = P[:, 0]
-    P[-1] = P[-1].mean(0)
-    m.grid(mat, P, np.stack([A*r/6, P[..., 2]/6+.1*seed], -1), np.clip(.92-.4*np.clip(wave(P, 1., seed+1), 0, 1)[..., None]*np.array([.6, .3, 1.]), 0, 1))
+    """A lump of living rock, r its half width: a few worn blocks grown together (lite/rock.py), its picture laid on it from three sides, moss on its back. carve: turned to show that sign in its face."""
+    from lite import rock
+    g, m = np.random.default_rng(seed+3), Mesh()
+    lobes = [((0, 0, r*squash*.25), (r*.92, r*.80, r*squash*.85)), ((r*g.uniform(-.5, .5), r*.25, 0), (r*.6, r*.6, r*squash*.6))]
+    q = rock.carve(seed+50, lobes, int(260+340*r), worn=.16, sides=13, beds=(.38*r, .05*r, (g.uniform(-.25, .25), g.uniform(-.2, .2))), joints=[((1, .3, .1), .2*r, .035, .2*r)] if r > .7 else [], rough=.03*r, moss=0., depth=.25*r, grid=56)
+    for P, _, C, N in (p for v in q.parts.values() for p in v):
+        n = np.abs(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])).argmax(1)[:, None, None]
+        uv = np.stack([np.take_along_axis(P, np.array([1, 0, 0])[n].repeat(3, 1), 2)[..., 0], np.take_along_axis(P, np.array([2, 2, 1])[n].repeat(3, 1), 2)[..., 0]], -1)/2.8+.13*seed
+        lum = np.asarray(C).mean(-1, keepdims=True)
+        lum = np.clip(.45+.55*lum/max(float(np.percentile(lum, 80)), 1e-6), .3, 1.)
+        k = np.clip(N[..., 2:]*1.3-.35+.5*wave(P, .8*max(r, .5), seed)[..., None], 0, 1)
+        m.tris(mat, P, uv, np.clip(lum*(1-k*np.array([.42, .22, .66])), 0, 1), N)
+    P = np.concatenate([p[0].reshape(-1, 3) for v in m.parts.values() for p in v])
     if carve:
-        i = int(np.argmin(np.abs(a-1.5*math.pi)))
-        p = P[2, i]
-        disc_cut(m, p*[1.03, 1.05, 1], (0, -1, .25), r*.95, carve)
-    m.hull(P[::2, ::2].reshape(-1, 3))
+        f = P[(np.abs(P[:, 0]) < .3*r) & (P[:, 2] > .05*r) & (P[:, 2] < r*squash*.8)]
+        disc_cut(m, np.array([0, float(np.percentile(f[:, 1], 3))-.02, r*squash*.38]), (0, -1, .18), r*.95, carve)
+    m.hull(P[::7])
     return m
 
 

@@ -170,16 +170,19 @@ def wires(only):
     return m
 
 
+GATE = [(.85-.52, .3, .85+.52, 3.5), (5.55-.52, .3, 5.55+.52, 3.5), (2.7, 3.4, 3.7, 4.5), (1.75, 0, 4.65, 3.6)]          # the signs and the arch, which the ivy leaves free
+
+
 def gate():
     m = K.wall(6.4, 4.4, 1.1, [dict(x=0, w=2.4, h=3.3)], top=lambda x: 4.5-np.floor(np.abs(np.asarray(x))/.8)*.34, seed=8, moss=.5)
     for s in (-1, 1):
         for i, c in enumerate(("tri0", "wave1", "tri2")):
             K.disc_cut(m, (s*2.35, -.74, .85+1.05*i), (0, -1, 0), .92, c)
     K.disc_cut(m, (0, -.76, 3.92), (0, -1, 0), .8, "tri1")
-    L.flat(m, (-3.2, -.68), (3.2, -.68), 0, 3.4, root=.55, high=3.3, wide=1.1, seed=5)
+    L.flat(m, (-3.2, -.68), (3.2, -.68), 0, 3.4, root=1.52, high=3.1, wide=.55, seed=5, holes=GATE)
     f = L.Face((-3.2, -.68, 0), (3.2, -.68, 0), (-3.2, -.68, 3.0), (3.2, -.68, 3.0))
-    L.climber.climb(m, f, 5.7, L.LOOK, high=2.8, wide=1.5, seed=9)
-    L.climber.spill(m, f, 5.0, 6.3, L.LOOK, drop=.8, seed=8)
+    L.climber.climb(m, f, 6.25, L.LOOK, high=2.8, wide=.7, seed=9, holes=GATE)
+    L.climber.spill(m, f, 1.35, 2.5, L.LOOK, drop=.6, seed=8)
     return m
 
 

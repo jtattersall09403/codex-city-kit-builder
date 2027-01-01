@@ -45,7 +45,7 @@ def piece(key, make, **meta):
     """One model of the kit, made once however often it is placed. make: a Mesh, or a function that gives one."""
     if key not in PIECES:
         m = make() if callable(make) else make
-        n, built = m.count, sum(len(P[0]) for k in ("KoField", "KoStone", "KoRock", "KoReed", "KoFibre") for P in m.parts.get(k, ()))
+        n, built = m.count, sum(len(P[0]) for k in ("KoField", "KoStone", "KoRock", "KoReed", "KoFibre", "KoGuard", "KoFigures", "KoCaptain") for P in m.parts.get(k, ()))
         if n > 6000 and built > .25*n or key.startswith("Line"):                        # a wall, a tower, a roof or a cave's side: stones and straw in relief are what it is made of
             meta = {**meta, "big": True}
         if n > 40000:                                        # a whole house with its roof, or a hall

@@ -215,14 +215,8 @@ def bank():
         b = K.boulder(r, i+23, .8)                           # rock of every size breaks out of the slope, moss on its back
         b.shade(lambda P, N: np.where(N[:, 2:] > .35, np.array([.62, .80, .42]), .9))
         m.add(b, (x, y, h(x, y)-r*.45), g.uniform(0, 6))
-    for i, x in enumerate((-13.6, -11.9, -8.9, -6.5, -5.1, 4.9, 6.2, 9.0, 12.2, 14.2)):          # the great roots of the trees on the brow, hugging the slope, each forking as it goes
-        for q in range(3):
-            P, u = [], x
-            for t in np.linspace(0, 1, 9):
-                u = x+(q-1)*.95*t**1.4+.16*math.sin(t*9+i+q*2)
-                y = 5.3-(3.6-.5*q)*t
-                P.append((u, y, h(u, y)+.05*(1-t)))
-            L.limb(m, P, .17-.03*q, .03, i*3+q, 7, (.80, .70, .54))
+    for i, (x0, w) in enumerate(((-15.4, 3.4), (-12.2, 3.6), (-8.8, 3.0), (-6.4, 2.4), (4.2, 2.6), (6.6, 3.2), (9.6, 3.4), (12.8, 3.0))):      # the great roots of the trees on the brow, gripping the slope, each forking as it goes
+        L.over(m, Slope(x0, w), w*g.uniform(.3, .7), g.uniform(3.2, 4.6), (.17, .11, .20, .13)[i % 4], i*3+2, back=.5, fork=3, moss=.45, bounds=(-1.5, w+1.5, .0, 4.4))
     class Brow(Slope):                                       # over the wall's head, from the brow down to its coping
         def at(self, s, up, d=0.):
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
@@ -234,7 +228,7 @@ def bank():
             x, y = self.x0+s, 2.72+2.1*up/self.H
             return np.stack([x, y-d*.75, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.6], -1)
     for i in range(6):
-        L.climber.climb(m, Behind(-5.2+1.75*i, 2.0), 1.0, L.LOOK, high=4.0-.4*(i % 2), wide=1.9, seed=i+110)
+        L.climber.climb(m, Behind(-5.2+1.75*i, 2.0), 1.0, L.LOOK, high=2.3-.3*(i % 2), wide=1.9, seed=i+110)
     for i in range(16):                                      # stones that hold it
         x = -4.6+.62*i
         y = 3.0+.5*(i % 3)
