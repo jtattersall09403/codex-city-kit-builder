@@ -676,6 +676,26 @@
   "shadow": false
  },
  {
+  "id": "velothi/silk-courts/watch-recess",
+  "kind": "lantern",
+  "at": [
+   36050.0,
+   7634.2,
+   421.4
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage14",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the same bracket lights the pier and the recess",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
   "id": "velothi/silk-courts/watch",
   "kind": "lantern",
   "at": [

@@ -597,3 +597,9 @@ Owner allowance handover for review. All five scenes and twelve rooms are includ
 15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
 
 The register read the Reed Gate prefix on shutters and paving as a modelled reed. Named the masonry and joinery for the Webspinner and identified the growth attached to the rib walls as a wall climber. No change to geometry, furnishings or plant rows. The complete rebuild returned zero register faults, 125 tests passed, and only the two Silk Courts readings remain short.
+
+### 01 January 2027 at 11:24 UTC
+
+The owner resumed the lane after the allowance reset. The last browser staging run had been interrupted after the Ash Street walks. Reworked the silk over the reed path to meet its cross threads and raised a lamp recess behind the archer. The first reader gave 94/94.2. Added carved rib facings, corroded gate rings and fine shoots to the tread joints. When I opened up the canopy to expose the lamp, the long span became too fragmentary. Latest reading 92/92.1. Next sew the overhead veil continuously along its length and lead the awning corners through real ties. Keep the four passed scenes intact.
+
+15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
