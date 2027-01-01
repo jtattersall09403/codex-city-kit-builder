@@ -149,7 +149,6 @@ def outdoors():
         P.put(outside.bed, (x_, y_, z), math.pi/2, L=L_, w=.80, h=.42, seed=q_)
         for k_ in range(int(L_*2.6)): P.plants.append(dict(id=f'well-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'shrub', 'leafy')[(k_+q_) % 4], at=[round(x_+r.uniform(-.14, .14), 2), round(y_-L_/2+.3+(k_+.5)*(L_-.6)/int(L_*2.6), 2), round(z+.34, 2)], tall=round(r.uniform(.45, .85), 2)))
     for x_, y_, a_, L_, q_ in ((-5.98*U-.03, Y1+5.2, -math.pi/2, 2.2, 1), (-5.98*U-.03, Y1+2.6, -math.pi/2, 2.0, 2), (-3.42*U+.04, Y1+2.4, math.pi/2, 2.4, 3)): P.put(outside.wall_creeper, (x_, y_, z-.04), a_, L=L_, h=.68, seed=q_, full=.7)
-    P.put(outside.flue, (-7.55*U, Y2-4.15, z), .08, seed=3) if 'seed' in outside.flue.__code__.co_varnames else P.put(outside.flue, (-7.55*U, Y2-4.15, z), .08)
     P.put(fittings.garments, (-2.9*U, Y2-.20, z+2.0), 0., L=1.5, seed=91); P.put(fittings.hung_tools, (.35*U, Y2-.20, z+2.0), 0., L=1.4, what=('rope', 'pick', 'hammer', 'rope', 'mallet'), seed=92); P.put(fittings.stock, (-3.95*U, Y2-.42, z+.01), 0., kind='wood', n=4, seed=93); P.put(fittings.stock, (2.35*U, Y2-.50, z+.01), 0., kind='bales', n=3, seed=94)
     for x_, k_, n_, a_, q_ in ((5.15, 'bales', 3, 0., 95),): P.put(fittings.stock, (x_*U, Y1+(1.7 if k_ == 'crates' else 3.6), Q+.02), a_, kind=k_, n=n_, seed=q_)
     P.put(fittings.drying_line, (6.3*U, Y1+.50, Q+2.70), 0., L=2.9, n=11, seed=88)
