@@ -57,3 +57,4 @@
 - QuarryCave baseline 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
 - WaterHall baseline 86 / 87.8. Close roof slits, carry roots over the coping, seat serpent tails and wear the submerged passage.
 - middle-street baseline 84 / 86.2. Dress the mat, break up paving joints and mend the bare garden edge.
+- The 3 cm setback of the backing stone left a gap above each facing. Took the riser to the soffit joint. In vault_check.py, 893 and 550 rays escaped outside the light well before, zero on both sizes after. The shaft stays open and the triangle counts stay 7100 and 4256.

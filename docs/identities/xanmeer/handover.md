@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — All three inherited changes have fresh readings. Cure WaterHall first in kits/xanmeer-ruin/halls.py (roof and passage), ruins.py (roots), carved.py (coils) and cities/show-xanmeer/temple.py. Then QuarryCave, drowned-temple, IdolHall and middle-street. Seven passes.
+**In hand** — All three inherited changes have fresh readings. WaterHall vault risers meet both soffits (kits/xanmeer-ruin/halls.py). Next, join growth over the coping in ruins.py and temple.py, then serpent coils, passage and fresh views. Seven passes.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
