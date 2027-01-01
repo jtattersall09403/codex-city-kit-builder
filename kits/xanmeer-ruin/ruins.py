@@ -336,20 +336,35 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
                           (reach+.22, y+.68*side, z-.51)])
             strand(knots, r, .023, i, 7)
             continue
-        y = .93*math.sin(angle+.7)
+        y = 1.05*math.sin(angle+.7)
         drift = rng.uniform(-.48, .54)
         nose = -width-r*.31
         fall = drop*rng.uniform(.52, 1.17)
-        knots += [(-width*.29, y*.51, lip+.108), (-width*.72, y*.91, lip+r*.25),
+        knots += [(-width*.46, y*.39, lip+.19), (-width*.75, y*.83, lip+r*.36),
                   (nose, y, lip+.047), (nose-.07, y+drift*.66, lip*.6),
                   (nose, y+drift, -.055), (-width*.51, y+drift*.66, -.13),
                   (-.021, y+drift*.45, -.27), (-.056, y+.12, -fall*.63),
                   (.095, y-.24, -fall)]
-        strand(knots, r, .008, i, 9 if r > .15 else 6)
+        strand(knots, r, .008, i, 8 if r > .15 else 6)
         for j in range(1+i%3):
             u = rng.uniform(.19,.59)*(-1)**j
             v = y+drift+u
-            tips = knots[12:14]+[(nose, v-u*.62, -.02), (-width*.92, v, -.12),
-                                (-width*.45, v+u*.33, -.21), (.08, v+u, -fall*.63)]
+            tips = knots[13:15]+[(-width*.76, v-u*.62, -.16), (-width*.31, v, -.27),
+                                (-.092, v+u*.33, -.51), (-.055, v+u, -fall*.79),
+                                (.044, v+u*.81, -fall*.97)]
             strand(tips, r*.31, .002, 40+i*3+j, 4)
+    # Fluted skirt of a strangler. Longitudinal ridges thicken into
+    # buttresses above the parapet and fold down over its projecting face.
+    t, a = np.meshgrid(np.linspace(0,1,15),np.linspace(0,math.tau,33),indexing='ij')
+    flute = np.cos(7*a+1.6*t+.45*np.sin(3*a))
+    foot = t**3*(.78+.22*flute)
+    spread = .145+.09*t+.61*foot
+    depth = .147+.06*t+.33*foot
+    shape = 1+.086*flute+.08*np.cos(4*a-1.7*t)
+    x = -width*(.21+.26*t*t)+depth*np.cos(a)*shape
+    y = .034+.093*np.sin(4*t)+spread*np.sin(a)*shape
+    z = lip+1.68*(1-t)**1.43-.12*t**6
+    uv = np.stack([(1-t)*.77+.025*np.sin(5*a), look.BARK.v('bark', a/math.tau*.93+.036)],-1)
+    shade = (.81+.12*flute-.19*foot)[...,None]*(.98,.96,.81)
+    m.grid(look.BARK.mat,np.stack([x,y,z],-1),uv,shade,flip=True)
     return m

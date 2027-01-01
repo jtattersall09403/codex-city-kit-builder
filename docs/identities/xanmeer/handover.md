@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — New serpent_stack in carved.py for WaterHall. Build the flared root and crack the landing next.
+**In hand** — WaterHall fluted buttress in ruins.py. Next fit fractures and joint staining to the landing and redraw.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
