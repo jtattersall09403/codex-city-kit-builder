@@ -141,3 +141,4 @@
 - Build stopped at the material register. Declare the new fitted sheet and why XanGods cannot follow the new UV islands. Warning traced to Inside.furnish drawing a stand-in, recorded for the lead.
 - The first review saw repeated and floating chips, stiff hanging roots, thin sled bedding and too little detail at the focal statue. Give the path unique stones with chips seated on their own faces, vary the fallen figures and fill the apron.
 - Give the offering figure a curved collar with individual beads and a rounded vessel fluted up to its lip. Crown ends now project in stone. The assembled figure is finite at 21872 triangles.
+- Make all twenty steps distinct and keep chips inside the planar top, clear of the chamfer. The fallen seats now lie at different angles. Set small offerings on the apron and side shelves and add rope and chips around the workers.

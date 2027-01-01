@@ -217,9 +217,23 @@ def curtain(L=2.4, drop=1.0, y=-.30, seed=1, tone=1.):
     return m
 
 
-def lianas(L=3.6, drop=2.6, n=9, seed=1):
+def lianas(L=3.6, drop=2.6, n=9, seed=1, curling=False):
     """Roots that have come through a roof and hang: along x from the origin, from z 0 down, each with the hair it has put out to find water."""
     m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}'); S = look.BARK; tips = []
+    if curling:
+        for i in range(n):
+            x, d = L*(i+.5)/n, drop*R.uniform(.34,1.)
+            a = R.uniform(0,6.28)
+            path = np.array([(x+.117*math.sin(7*t+a),.109*math.cos(6*t+a),.16-d*t)
+                             for t in np.linspace(0,1,22)])
+            grown.root(m,path,R.uniform(.022,.044),.001,S,seed=41*seed+i,moss=.36)
+            for j in (4,9,15):
+                fork = np.array([path[j]+(.14*math.sin(3*t)*(-1)**j,.14*math.sin(t*4),-d*.31*t)
+                                 for t in np.linspace(0,1,10)])
+                grown.root(m,fork,.013,.001,S,seed=i*17+j)
+                tips.append(fork[5])
+        grown.hang(m,tips,S,long=.33,seed=seed,each=2)
+        return m
     for i in range(n):
         x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); w = lambda t: (x+q*.6*t+.10*math.sin(5*t+i*2.1), y+q*.4*t+.09*math.sin(4.3*t+i*1.3), -d*t); grown.root(m, [(x, y, .3), *[w(t) for t in np.linspace(.1, 1, 9)]], R.uniform(.030, .062), .005, S, seed=seed*31+i, col=np.array((1., .95, .88))*R.uniform(.8, 1.1), sides=7)
         for k in range(2): t = R.uniform(.25, .7); c = np.array(w(t)); a = R.uniform(0, 6.28); e = d*R.uniform(.15, .35); grown.root(m, [c, c+(.09*math.cos(a), .09*math.sin(a), -.30*e), c+(.14*math.cos(a+.5), .14*math.sin(a+.5), -.7*e), c+(.11*math.cos(a+.9), .11*math.sin(a+.9), -e)], .016, .003, S, seed=i*7+k, sides=5)
