@@ -36,8 +36,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [BookTunnels](studies/close/BookTunnels.json) | 96 | 95.7 | All 18 views clear. Keep the vault grain, fallen blocks and bindings. The capitals, page tears and mushroom caps have minor regularities. |
 | [gemin](studies/close/gemin.json) | 93 | 91.82 | The shelf and wet ledges clear. Both returns show streaks in grazing light. Close the gap on the leaning bed. |
 | [VaultsOfGemin](studies/close/VaultsOfGemin.json) | 95 | 95.83 | Passed both checks after the grip, rail and bed changes. The guide nicks and channel grain remain minor details. |
-| arches | — | — | Ten of 24 clear on the second trial. Recheck the weathered tile repairs, tackle, stair planting and occupied porch. |
-| ArchHouse | — | — | First inspection complete. Recheck the cellar, kitchen, shelf goods, stairs, jambs, walls and hung furnishings. |
+| arches | — | — | 15 of 24 clear. The new causeway carving, net, kitchen, drawn shades and rooted growth are in review. |
+| ArchHouse | — | — | 20 of 30 clear. Check the hearth, window hanging, cupboard racks, arch trim and sorting table against the current bearings. |
 
 The combined build includes the sixth crossing, new banks, revised pillar heads and seat roots, opened tomb footing, shared materials and ArchHouse hearth. The 22 bath views include two names for the same wide view. Keep one in the comparison. The latest joint build includes contact fixes, Gemin shelf, rain roots, new niche figures, silver work and coffer. The new rear column, shorter theatre roots and passage trials follow it. The last Gemin study reading preceded the trial shelf correction. Individual inspections below refer to the latest trials, which may run ahead of the published pair. Pull before pushing. At every new scene check the orders and lead comments, merge origin/main and run `python tools/register.py uptake ayleid-white`.
 
@@ -94,7 +94,7 @@ These are inspection records, including earlier results for spaces that have pas
 
 | Space | Clear views | Lowest score | Findings at last inspection |
 | --- | ---: | ---: | --- |
-| [ArchHouse](studies/own/ArchHouse.json) | 5 / 30 | 84 | at the fire irons, beneath the west light, the beds to let, the blanket chest, the cellar arch, the cellar grate, the cellar threshold, the cheese press, the common room, the cradle wall, the dish rails, the east niche, the elves' cellar, the gallery door, the kitchen arch, the kitchen, the kneading board, the landing shelf, the loft, the stair, the stone descent, the store wall, the upper flight, the wedding star, through the high pier |
+| [ArchHouse](studies/own/ArchHouse.json) | 20 / 30 | 90 | at the fire irons, the beds to let, the cellar threshold, the common room, the dish rails, the east niche, the gallery door, the kitchen arch, the stair, the store wall |
 | [BathHalls](studies/own/BathHalls.json) | 20 / 22 | 90 | rolled silver, worked silver |
 | [BookTunnels](studies/own/BookTunnels.json) | 18 / 18 | 95 | Clear |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
@@ -102,7 +102,7 @@ These are inspection records, including earlier results for spaces that have pas
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [arches](studies/own/arches.json) | 15 / 24 | 88 | along the loft eaves, at the door, at the spring, at the west shutters, at the yard fire, from the creek, from the yard, under the mat, up the flight |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
-| [gemin](studies/own/gemin.json) | 12 / 16 | 91 | at the cleft, the way out, the cords, leaning bed |
+| [gemin](studies/own/gemin.json) | 11 / 16 | 89 | at the cleft, marks on the tread, the cords, the wash, leaning bed |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
