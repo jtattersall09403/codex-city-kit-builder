@@ -17,6 +17,10 @@ Then **cure the shared pieces**: a stair call whose well, headroom and landings 
 
 Run it over all twelve kits' branches and write each lane's list to `docs/identities/layout/<lane>.md`. Cure red-clay's yourself, on your own branch, as the proof. The other lanes cure their own.
 
+## What you leave alone
+
+The places already taken into the game (Gideon, Thorn, Tsonac, Ysan, Fort Thornmoth, Coldbrine and Marshgate, Teel-Fen, Highwater, Helstrom) stay exactly as they are: you read them and borrow from them. A cure in shared code comes in under a new call or a new argument whose default gives what it gave before, so that none of their models changes. Your check is for the twelve new kits alone, and fails only what stops or squeezes a player, or is plainly broken to the eye. Every measure is from the real triangles in their real pose. The Velothi and Ayleid kits are built in Codex: write their lists, and do not touch their branches.
+
 ## Bar
 
 The check finds every fault named above, each false finding is understood and gone, red-clay is clean by it, and twelve lists are written. Send the check to main by `tools/shared.py` as soon as it is sound, and the shared stair next. Push hourly, run `python tools/spent.py layout`, generate no picture and no sculpt, and end with the comment `Finished: nothing owed`.

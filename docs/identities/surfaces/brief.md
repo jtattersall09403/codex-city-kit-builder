@@ -24,6 +24,10 @@ Then lay each cure into two kits' scenes, draw them, and have a fresh reader hol
 
 Costs stay at Skyrim's own by [cost](../../cost.md). Generate no picture and no sculpt.
 
+## What you leave alone
+
+The places already taken into the game (Gideon, Thorn, Tsonac, Ysan, Fort Thornmoth, Coldbrine and Marshgate, Teel-Fen, Highwater, Helstrom) stay exactly as they are: you read them and borrow from them. A cure in shared code comes in under a new call or a new argument whose default gives what it gave before, so that none of their models changes. The Velothi and Ayleid kits are built in Codex: list in `take.md` what they should take, and do not touch their branches.
+
 ## Order and bar
 
 The materials that most kits wear come first: **thatch, boards and joinery, roots and overgrowth, sacking and cloth**. Send each to main by `tools/shared.py` the hour it works, never all at the end: nine kit sessions start as these arrive. The bar for each material: the fresh reader ranks the library's call first or level with the best, and both trial scenes have risen. Push hourly, run `python tools/spent.py surfaces`, and end with the comment `Finished: nothing owed`.
