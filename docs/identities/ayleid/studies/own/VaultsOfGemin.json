@@ -1,1680 +1,1426 @@
 {
  "renders": [
-  "at-the-turn.jpg",
-  "falling-water.jpg",
-  "from-the-drop.jpg",
-  "grooved.jpg",
-  "listening.jpg",
-  "the-bend.jpg",
-  "the-cistern.jpg",
-  "the-cup.jpg",
-  "the-foot-rings.jpg",
-  "the-guide.jpg",
-  "the-hollows.jpg",
   "the-listening-room.jpg",
+  "falling-water.jpg",
   "the-low-hum.jpg",
+  "the-cistern.jpg",
+  "the-vault-at-the-foot.jpg",
+  "at-the-turn.jpg",
+  "the-guide.jpg",
+  "thumb-groove.jpg",
+  "the-bend.jpg",
   "the-pipes.jpg",
   "the-rest.jpg",
-  "the-vault-at-the-foot.jpg",
   "the-warning.jpg",
-  "thumb-groove.jpg",
-  "turning.jpg"
+  "the-foot-rings.jpg",
+  "the-hollows.jpg",
+  "the-cup.jpg"
  ],
  "renders_sha": [
-  "848a543e394832fdc9039d19cff9a387f1ac2d220b8ee62bc95464d7babfc593",
-  "a0a7607bf48d45366647752adf1291a5ab99d33301e8480bfe74ee62e9978e44",
-  "a13c9234c43513662b989626bb2cccc08e31f53c4ee04a7611221b27ea3e481a",
-  "2b0bd9131879d8b95a6ecbc59a581a8df8f3006bb4811dc76c2a1016253f7ee4",
-  "405d8111ed2595ec8a890b5b6863a15d64d30963d108024fb49c30c64ad53b25",
-  "bc0e6641d36a309da6cb5e53bcfc39091d2d8dd8f62d4165542dda65776ba42a",
-  "2063e70f8ecc548663af4971439542bb7335d9bfa1cbeec7c1e07c9272bfa896",
-  "517e4b6d462e5a6dd15fa4502c78672e9e1ecf5ad2b0956394aecf90f1cde95d",
-  "3f89304626f7ef0865243bb7a41ba61548653d2f8a317b05eb45db5225a1a30c",
-  "8a047de023b37ae9d035d89448279ef9b6c9147233e58cc6b4b0bfa6f5e3ae73",
-  "325e3b362bf300f1b3c2bbdb99c1860c4e24e1444afcc98bd1dfa26147c7e14d",
-  "a7c566b4255892cb9259c016e3611a791e2d80d1b3a20de518aeb2b8864d125d",
-  "f5a51660ede6d7ab6915ccf323b505e8bde6c97830e2ec4cca4ba93f71bc74ec",
-  "6893a7e18d71fdb85b8a5a19363f7ea41503dcd59a32b0858e30b98dd9995aec",
-  "d4ab06f8946906ee5b2c50c82fecda98cf4ef1404d1786c396fdb6fc472ef1d2",
-  "905039ca9be2b956c2ca3a792d9522f8fa7ee73d2c4911d1d8cc6cf3186b7257",
-  "3be4e3a365af5e44ac8ad2170c9005332fb2f5fbfd070826662805bc2dd55c1c",
-  "3e18425c5daaa02f88b17c1a407e24f5187bb7cbffcc807d1540fb3768b9b56e",
-  "3bd46e718c245fc858191f87ef286739cd13fa1bc5313bdac1dc8ab178f1b0c4"
+  "2cb419b3c1d2c7c70732d13d9dbccf63dbbc2a0a32282d74917d5fe20a61a658",
+  "b6de2c8c8d027bdd2186108ceade7826da6d0605b5da9255a2a07ccc6571d2ca",
+  "2d2b4206e6ceef932b926e7f9d177bf2bf1cbe2b33e84d6c7b456ba582590c1a",
+  "f9b466cf15c3994f5b2700ae733d733202126179025672c067d57e033cd21a93",
+  "86bfed04385a55cc006a2d5b163e27776dc82be7c72993bc8d7510ae052a463c",
+  "ef8bfed2e94f275198ffcfebfffec9dbd1be08276061c758319745e7e06c5e78",
+  "6e547d5bb2148820a7473df2ca5a1b49307d62fa04687dd25a5721f59d97de8c",
+  "bd4742a0816da0a2d7b45eed255a384b748999571964a5caa87fbc25b566331b",
+  "ec5efed09c599f4ad170ebbdbf5860aa58557e632cb25d64b80fd2020ca77e6d",
+  "7241189143b8929c0697cb8d254e261667b10f2109c34e497d4d37ceb33826dd",
+  "cf859fc554997d7cbad940841c17d426c35362e000e9a54bcb4e3b201aca8677",
+  "4f65d22f20d630fa24a79615b78d30e880859f63a2e106277417d749634564fc",
+  "a370b5e4a3e382a689687a9e1454530b791806a040f3328ba331eb421cd7d588",
+  "b19e49d2028d287ca550e11fcfe95a78dc7df1e78984ec3ada86b8ab9802343a",
+  "8afcb40378f3622af650d0c75417bf0af2b96afd246c277241149d8c93f6559c"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 94,
+   "says": "Streaked stone on the near return falls short of the worn carved channel, though the ring detail holds up."
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "The table bevel is very regular and the long grain on the seat lacks the varied wear on the study bench."
+  },
+  {
+   "render": 3,
+   "score": 94,
+   "says": "Pipe collars and radial flutes are rich but the broken handrail joint is conspicuous."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Tapered clusters and a ragged shelf give depth around the cut stair."
+  },
+  {
+   "render": 5,
+   "score": 96,
+   "says": "Layered rings, curved seating and the deep opening sustain detail across the room."
+  },
+  {
+   "render": 6,
+   "score": 98,
+   "says": "Recesses of varied depth, graduated pipes and fluting carry the carving across the view."
+  },
+  {
+   "render": 7,
+   "score": 94,
+   "says": "The near groove has pinched grain and less convincing polish than the study."
+  },
+  {
+   "render": 8,
+   "score": 90,
+   "says": "The groove distorts the wall pattern and the abrupt rail junction interrupts the curve."
+  },
+  {
+   "render": 9,
+   "score": 96,
+   "says": "Curved seat with a worn rim, deep holes and closely fitted pipe base hold up."
+  },
+  {
+   "render": 10,
+   "score": 97,
+   "says": "Collars, tabs and shaped niche add enough relief to offset the uniform shafts."
+  },
+  {
+   "render": 11,
+   "score": 95,
+   "says": "The scooped seat and irregular front edge have convincing thickness and wear."
+  },
+  {
+   "render": 12,
+   "score": 97,
+   "says": "Rounded warning studs, rails and individual ribs articulate the drop clearly."
+  },
+  {
+   "render": 13,
+   "score": 97,
+   "says": "The fluted border adds fine relief around the broader foot rings."
+  },
+  {
+   "render": 14,
+   "score": 93,
+   "says": "The hollows have depth but the ceiling seam and chopped rail interrupt the carving."
+  },
+  {
+   "render": 15,
+   "score": 95,
+   "says": "The ringed neck and marked guide rail hold up despite little variation on the belly."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Dark rock above recesses",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "Rough vaulted roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A3",
-   "shows": "Roof above niches",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "Angular wall junction",
-   "wrong": [],
-   "small": [
-    "Straight seam in rock"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "Openings over jug",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "Stepped pipe rank",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "Bench below cavities",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B4",
-   "shows": "Jug lip near pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "Ribbed approach",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "Concentric floor rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "Border of track",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C4",
-   "shows": "Round jar on floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A1",
-   "shows": "Pocked wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A2",
-   "shows": "Vertical wall ridges",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "Rock with seams",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "Brown rock wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "Ledge above jar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "Left shelf end",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B3",
-   "shows": "Right shelf end",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "B4",
-   "shows": "Narrow wall shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "C1",
-   "shows": "Tilted orange dish and jar",
-   "wrong": [],
-   "small": [
-    "Faceted paper-thin dish edge"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "C2",
-   "shows": "Three small balls",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "C3",
-   "shows": "Floor beside oval slab",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "C4",
-   "shows": "Oval slab top",
-   "wrong": [],
-   "small": [
-    "Grain stretches along top"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "A1",
-   "shows": "Bright arch lip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A2",
-   "shows": "Shadowed vault",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A3",
-   "shows": "Brown ceiling",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "A4",
-   "shows": "Vault meets wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B1",
-   "shows": "Bright ledge turn",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B2",
-   "shows": "Graded pipes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B3",
-   "shows": "Pedestal at opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "Jar below shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C1",
-   "shows": "Ledge and jar",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C2",
-   "shows": "Jar base and floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C3",
-   "shows": "Track and disk",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C4",
-   "shows": "Side track",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A1",
-   "shows": "Jar by wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A2",
-   "shows": "Pipe feet on base",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A3",
-   "shows": "End of bench",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "A4",
-   "shows": "Bench and plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B1",
-   "shows": "Left ribbed rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B2",
-   "shows": "Raised inner circles",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B3",
-   "shows": "Curving steps",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "B4",
-   "shows": "Rim against floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C1",
-   "shows": "Outer rim and floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C2",
-   "shows": "Track below border",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C3",
-   "shows": "Right track rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 4,
-   "square": "C4",
-   "shows": "Brown floor texture",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A1",
-   "shows": "Ceiling above opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A2",
-   "shows": "Granular ceiling",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A3",
-   "shows": "Crown of vault",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "A4",
-   "shows": "Ceiling and side wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B1",
-   "shows": "Deep round hole",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B2",
-   "shows": "Seven rising tubes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B3",
-   "shows": "Three holes and shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "B4",
-   "shows": "Wide dark alcove",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C1",
-   "shows": "Jar at left",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C2",
-   "shows": "Pipe base and rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C3",
-   "shows": "Bench and disk",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 5,
-   "square": "C4",
-   "shows": "Table below alcove",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A1",
-   "shows": "Tallest tube",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A2",
-   "shows": "Round cavity",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A3",
-   "shows": "Paired cavities",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "A4",
-   "shows": "Rock divider",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B1",
-   "shows": "Tube foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B2",
-   "shows": "Back of bench",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B3",
-   "shows": "Upturned seat end",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "B4",
-   "shows": "Slab corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C1",
-   "shows": "Gap beside seat",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C2",
-   "shows": "Bench base and rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C3",
-   "shows": "Floor beneath seat",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
-   "square": "C4",
-   "shows": "Gap by table",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "A1",
-   "shows": "Rock face and rib",
-   "wrong": [],
-   "small": [
-    "Horizontal texture seam"
-   ]
-  },
-  {
-   "render": 7,
-   "square": "A2",
-   "shows": "Short pale drops",
+   "shows": "Pale arch beside vault",
    "wrong": [
-    "Two pale strands start abruptly halfway down the wall with blunt cut tops"
+    "Stone grain pulls into a sharp V across the reveal"
    ],
    "small": []
   },
   {
-   "render": 7,
+   "render": 1,
+   "square": "A2",
+   "shows": "Mottled dark dome",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "A3",
-   "shows": "Broken pale strands",
+   "shows": "Ceiling above niches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Rough curved corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Arch and first hole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Holes jar and pipes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Pipe ends above bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Large mouth and jar neck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Bright curved moulding",
    "wrong": [
-    "Wall interrupts the strands leaving isolated pointed fragments"
+    "Long black streaks drag along the return"
    ],
    "small": []
   },
   {
-   "render": 7,
+   "render": 1,
+   "square": "C2",
+   "shows": "Ribbed circle edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Ladder strip meets ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Pot foot on floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Brown wall surface",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Raised rock fold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Banding across fold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "A4",
-   "shows": "Streaked stone",
+   "shows": "Pitted wall texture",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Jug below rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Rail into rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Opposing rail end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Undulating shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Orange dish before jug",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Small pieces on slab",
    "wrong": [],
    "small": [
-    "Dark vein abruptly offsets at joint"
+    "Very regular bevel on the front corner"
    ]
   },
   {
-   "render": 7,
-   "square": "B1",
-   "shows": "Wall at waterline",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B2",
-   "shows": "Pale strips above pool",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B3",
-   "shows": "Short spurs on ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "B4",
-   "shows": "Bright stone lip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C1",
-   "shows": "First steps",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
-   "square": "C2",
-   "shows": "Steps under water",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
+   "render": 2,
    "square": "C3",
-   "shows": "Dark stair bottom",
+   "shows": "Floor at bench end",
    "wrong": [],
    "small": []
   },
   {
-   "render": 7,
+   "render": 2,
    "square": "C4",
-   "shows": "Pale wall edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A1",
-   "shows": "Shelf meets pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A2",
-   "shows": "Lumpy stone ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A3",
-   "shows": "Pits over ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A4",
-   "shows": "Shelf curves away",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B1",
-   "shows": "Scratched wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B2",
-   "shows": "Jar mouth and rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B3",
-   "shows": "Neck shadow",
-   "wrong": [],
-   "small": [
-    "Very sharp black shadow"
-   ]
-  },
-  {
-   "render": 8,
-   "square": "B4",
-   "shows": "Pitted rock face",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C1",
-   "shows": "Wall foot",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C2",
-   "shows": "Pale jar body",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C3",
-   "shows": "Jar shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "C4",
-   "shows": "Floor along wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A1",
-   "shows": "Pebbles at track end",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A2",
-   "shows": "Vessel by wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A3",
-   "shows": "Collared pipe feet",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "A4",
-   "shows": "Pipe block end",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B1",
-   "shows": "Track meets rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B2",
-   "shows": "Rings around center",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B3",
-   "shows": "Inside curves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "B4",
-   "shows": "Edge of radial ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C1",
-   "shows": "Rounded ridges",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C2",
-   "shows": "Bright center curve",
-   "wrong": [],
-   "small": [
-    "Angular inner edge"
-   ]
-  },
-  {
-   "render": 9,
-   "square": "C3",
-   "shows": "Ring grooves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 9,
-   "square": "C4",
-   "shows": "Outer ring grooves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A1",
-   "shows": "Niche over pipes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A2",
-   "shows": "Small hollows",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A3",
-   "shows": "Bright wall bend",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "A4",
-   "shows": "Fold in wall",
+   "shows": "Oval seat against wall",
    "wrong": [
-    "Stone grain pulls into long zigzag streaks over the bend"
+    "Grain smeared lengthwise over seat"
    ],
    "small": []
   },
   {
-   "render": 10,
-   "square": "B1",
-   "shows": "Pipe row and disk",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B2",
-   "shows": "Bench and shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B3",
-   "shows": "Black flecks on ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "B4",
-   "shows": "Bright streaked wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C1",
-   "shows": "Curving track",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C2",
-   "shows": "Floor by pier",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C3",
-   "shows": "Rail over wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 10,
-   "square": "C4",
-   "shows": "Speckled rail joint",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
+   "render": 3,
    "square": "A1",
-   "shows": "Stone over pipe recess",
+   "shows": "Small hole over pipes",
    "wrong": [],
-   "small": [
-    "Straight texture seam crosses rock"
-   ]
+   "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "A2",
-   "shows": "Upper small opening",
+   "shows": "Vault above opening",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "A3",
-   "shows": "Rock between holes",
+   "shows": "Dark stone folds",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "A4",
-   "shows": "Deep hollow lip",
+   "shows": "Ceiling at curve",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "B1",
-   "shows": "Tall pipe end",
+   "shows": "Stepped bank of pipes",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "B2",
-   "shows": "Central hollow",
+   "shows": "Round jar below holes",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "B3",
-   "shows": "Little lower hole",
+   "shows": "Cup on pedestal beside seat",
    "wrong": [],
    "small": []
   },
   {
-   "render": 11,
+   "render": 3,
    "square": "B4",
-   "shows": "Floor of large hollow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C1",
-   "shows": "Shelf start",
-   "wrong": [],
-   "small": [
-    "Abrupt square end"
-   ]
-  },
-  {
-   "render": 11,
-   "square": "C2",
-   "shows": "Worn stone shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C3",
-   "shows": "Spot on shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 11,
-   "square": "C4",
-   "shows": "Shelf below opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A1",
-   "shows": "Bright arch edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A2",
-   "shows": "Dark domed roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A3",
-   "shows": "Vault crown",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "A4",
-   "shows": "Curved wall junction",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B1",
-   "shows": "Near wall and niche",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B2",
-   "shows": "Jug and pipes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B3",
-   "shows": "Bench under hollows",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "B4",
-   "shows": "Recess above table",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C1",
-   "shows": "Pale curved ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C2",
-   "shows": "Disk and floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C3",
-   "shows": "Ribbed path",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 12,
-   "square": "C4",
-   "shows": "Jug foot and shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A1",
-   "shows": "Niche and ceiling",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A2",
-   "shows": "Roof above openings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A3",
-   "shows": "Low stone roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "A4",
-   "shows": "Wall curves to roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B1",
-   "shows": "Pipes in profile",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B2",
-   "shows": "Pot below shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B3",
-   "shows": "Cup on slab and seat",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "B4",
-   "shows": "Shelf turns downhill",
-   "wrong": [],
-   "small": [
-    "Small step between rail segments"
-   ]
-  },
-  {
-   "render": 13,
-   "square": "C1",
-   "shows": "Stone pipe block",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C2",
-   "shows": "Radial teeth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C3",
-   "shows": "Center rings",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 13,
-   "square": "C4",
-   "shows": "Track to wall edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A1",
-   "shows": "Deep oval cavity",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A2",
-   "shows": "Tall arch rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A3",
-   "shows": "Pale pipe tops",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "A4",
-   "shows": "Arch and wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B1",
-   "shows": "Ledge below hole",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B2",
-   "shows": "Shorter pipes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B3",
-   "shows": "Parallel shafts",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "B4",
-   "shows": "Shelf start",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C1",
-   "shows": "Floor by plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C2",
-   "shows": "Three collared feet",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C3",
-   "shows": "Notched base and collars",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 14,
-   "square": "C4",
-   "shows": "Wall behind pipe",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A1",
-   "shows": "Lower niche rim",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A2",
-   "shows": "Uneven holes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A3",
-   "shows": "Hollow above ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "A4",
-   "shows": "Corner of rock",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B1",
-   "shows": "Shelf by seat",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B2",
-   "shows": "Bench back shadow",
-   "wrong": [],
-   "small": [
-    "Solid black strip outlines seat"
-   ]
-  },
-  {
-   "render": 15,
-   "square": "B3",
-   "shows": "Scooped seat back",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "B4",
-   "shows": "Right end shadow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C1",
-   "shows": "Rounded front corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C2",
-   "shows": "Stone apron",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C3",
-   "shows": "Curved lower face",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 15,
-   "square": "C4",
-   "shows": "Foot of bench",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A1",
-   "shows": "Wall meets vault",
-   "wrong": [],
-   "small": [
-    "Straight join cuts through rock"
-   ]
-  },
-  {
-   "render": 16,
-   "square": "A2",
-   "shows": "Dim vaulted roof",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A3",
-   "shows": "Ceiling above holes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "A4",
-   "shows": "Roof at right",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B1",
-   "shows": "Niche and shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B2",
-   "shows": "Yellow and brown vessels by chest",
-   "wrong": [],
-   "small": [
-    "Yellow pot looks faceted and much smoother than its neighbour"
-   ]
-  },
-  {
-   "render": 16,
-   "square": "B3",
-   "shows": "Latch and bench",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "B4",
-   "shows": "Slab below recess",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C1",
-   "shows": "Yellow rods by wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C2",
-   "shows": "Outer rim and floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C3",
-   "shows": "Radial border",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 16,
-   "square": "C4",
-   "shows": "Floor by plinth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A1",
-   "shows": "Rail by opening",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A2",
-   "shows": "Ribs above water",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A3",
-   "shows": "Far water edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A4",
-   "shows": "Opposite rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B1",
-   "shows": "Left stair wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B2",
-   "shows": "Rounded bumps at drop",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B3",
-   "shows": "Bumps beside path",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B4",
-   "shows": "End of landing",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C1",
-   "shows": "Pale pitted floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C2",
-   "shows": "Left track edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C3",
-   "shows": "Right track edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C4",
-   "shows": "Wall meets floor",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A1",
-   "shows": "Bright angled groove",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A2",
-   "shows": "Dark streaks around fold",
-   "wrong": [],
-   "small": [
-    "Rock pattern stretches around corner"
-   ]
-  },
-  {
-   "render": 18,
-   "square": "A3",
-   "shows": "Shadowed wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A4",
-   "shows": "Round apertures",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B1",
-   "shows": "Pitted inner wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B2",
-   "shows": "Black streaks at ledge",
+   "shows": "Sloped and level rails",
    "wrong": [
-    "Stone markings smear into long stripes where the wall rolls onto the ledge"
+    "A blunt end projects across the descending rail"
    ],
    "small": []
   },
   {
-   "render": 18,
-   "square": "B3",
-   "shows": "Sloping rail junction",
+   "render": 3,
+   "square": "C1",
+   "shows": "Pipe collars in base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Fluted circle border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Rounded floor rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Strip beside rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Rock beside pendants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Cluster of thin points",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Tapered hanging spurs",
    "wrong": [],
    "small": [
-    "End face shows where rail changes slope"
+    "Very similar kinks on neighboring shafts"
    ]
   },
   {
-   "render": 18,
-   "square": "B4",
-   "shows": "Pot beneath rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C1",
-   "shows": "Near rail surface",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C2",
-   "shows": "Underside of lip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C3",
-   "shows": "Floor and track",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C4",
-   "shows": "Disk and path",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A1",
-   "shows": "Pipe and hollow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A2",
-   "shows": "Bench below holes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A3",
-   "shows": "Wide recess and slab",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
+   "render": 4,
    "square": "A4",
-   "shows": "Pot neck below shelf",
+   "shows": "Pendants by white edge",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "B1",
-   "shows": "Pipe block edge",
+   "shows": "Streaked stone wall",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "B2",
-   "shows": "Bench and rim",
+   "shows": "Tips over pool",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "B3",
-   "shows": "Pedestal and disk",
+   "shows": "Broken shelf above water",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "B4",
-   "shows": "Pot beside rim",
+   "shows": "Bright rim beside wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "Black wedge behind rim may be shadow"
+   ]
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "C1",
-   "shows": "Raised border ribs",
+   "shows": "Start of steps",
    "wrong": [],
-   "small": []
+   "small": [
+    "Hairline vertical wall seam"
+   ]
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "C2",
-   "shows": "Left rings",
+   "shows": "Descending green treads",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "C3",
-   "shows": "Center of disk",
+   "shows": "Dark stair foot",
    "wrong": [],
    "small": []
   },
   {
-   "render": 19,
+   "render": 4,
    "square": "C4",
-   "shows": "Right rings",
+   "shows": "Pale stair side",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Dome over curved wall",
+   "wrong": [],
+   "small": [
+    "Straight texture break at springing"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Vault above chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Mottled ceiling center",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Stone above hollow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Ledge beside niche",
+   "wrong": [],
+   "small": [
+    "Flat pale cut at ledge end"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Two pots and chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Curved bench below holes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Block under opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Small gold object edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Outer floor flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Raised rings and edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Bare floor by block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Vault over holes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Rough dome center",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "High rock curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Ceiling wall junction",
+   "wrong": [],
+   "small": [
+    "Diagonal break in grain"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Jug beneath ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Seven rising pipes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Bench beneath cavities",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Vessel neck by opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Side ribbed path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Circle and front strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Flared strip edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Jar at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Cavity over pipes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Round dark holes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Pale recessed corner",
+   "wrong": [],
+   "small": [
+    "Grain pinches along inner crease"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Pale mottled stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Pipe feet and rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Bench past pale rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Light rail against wall",
+   "wrong": [],
+   "small": [
+    "Paired triangular marks look like lifted flakes"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Pitted light wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Floor strip to rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Floor beside pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Stone under rail",
+   "wrong": [],
+   "small": [
+    "Abrupt vertical texture boundary"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Rail and wall seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Pale upper channel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Inside corner of groove",
+   "wrong": [
+    "Stone pattern bends into a pinched chevron at the turn"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Shadow and wall join",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Two hollows and small hole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Stone above lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Dark grain over ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Dark ramp meets rail",
+   "wrong": [
+    "Square bright cut on rail where it meets darker slope"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Jar below ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Rounded pale rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Marks above stone crease",
+   "wrong": [],
+   "small": [
+    "Tiny triangular marks are hard to distinguish from blemishes"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Shadow beside floor path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Circle flutes and path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Pipe by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Deep cup in wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Two more hollows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Corner beside recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Pipe foot beside rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Curved seat under ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Raised seat end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Ledge meets pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Base and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Bench base and floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Stone seat foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Pedestal corner",
+   "wrong": [],
+   "small": [
+    "Very straight sharp lower edges"
+   ]
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Recess interior",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Arch over pipe tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Stepped pipe tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Tall pipe at edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Rail below hole",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Short pipes in row",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Long pale shafts",
+   "wrong": [],
+   "small": [
+    "Little wear variation across pipes"
+   ]
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Wall beside pipes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Floor and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Collars and key slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Key ends between pipes",
+   "wrong": [],
+   "small": [
+    "Square tabs sit almost flush and blend with base"
+   ]
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Stone wall by plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Socket lower lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Smaller wall cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Base of right hollow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Stone corner seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Rail and bench tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Worn seat back",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Seat trough under rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "Rounded seat end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Seat at floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Seat slab over base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Curved base front",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Right foot in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Rail with triangular marks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Hanging spikes over pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Tapered tips and ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Right rail to pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Stone wall at lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Domed studs over ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Studs at stair edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Wall curving down",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Pitted flat floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Strip left edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Strip right edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Floor by right wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Studs near side wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Round upright jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Pipe collars above block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Space between block and seat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Strip meets flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Left raised circles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Right raised circles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Outer fan of ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Curved rib slopes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "Inside circle edge",
+   "wrong": [],
+   "small": [
+    "Slight flat spots round inside edge"
+   ]
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Curved central ridges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Shallow channels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "Ceiling over pipe arch",
+   "wrong": [
+    "Straight cutoff in rock grain follows ceiling joint"
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "Small cavity under ceiling",
+   "wrong": [],
+   "small": [
+    "Grain break continues across wall"
+   ]
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "Wall over recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "Deep right lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "Pipe beside recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "Large central hollow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "Hollow and smaller cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "Dark cavity base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "Rail beside arch",
+   "wrong": [
+    "Rail ends with a straight vertical cut in open wall"
+   ],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "Indented guide rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "Rail beneath cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "Rail along curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "Rail at wall seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "Marked rail surface",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "Slight hump on rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "Rail below pits",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "Stone wall corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "Ridged vessel neck",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "Shoulder and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "Pocked wall surface",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "Wall at floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "Pale vessel belly",
+   "wrong": [],
+   "small": [
+    "Very even fine grain over entire vessel"
+   ]
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "Vessel against floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "Mottled floor plane",
    "wrong": [],
    "small": []
   }
- ]
+ ],
+ "enough": "Room views follow the ribbed paths into the round chambers and show how the seats, pedestals and vessels sit. Closer views cover both guide turns, the pipe collars, hollows, bench, rings, warning studs, stairs and hanging stone at the pool."
 }

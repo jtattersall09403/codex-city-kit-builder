@@ -84,6 +84,10 @@ python prove.py $names
 
 Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Record the matching source and export on PR 26 for each review delivery. Leave the lane open until cleared.
 
+## Separate inspections after 11:30 UTC
+
+The nine earlier passes in the table are study comparisons only. The new scored inspection is separate and remains open. The [vault](studies/own/VaultsOfGemin.json) has 9 of 15 views at the bar, with work on the grip, ceiling seam, rail crossing and bed. The [bath exterior](studies/own/bath.json) has 20 of 22, with two plants cutting through stone. Recheck the changed squares after each repair. Use the updated DRESSED previews for the loose items and judge the plain stand-ins by their position. Do not publish a final clearance until both checks pass in each space.
+
 ## Refreshing the owner's page
 
 From the review checkout with its normal environment active, run the following to follow the newest published export. It fetches both refs, reads the exact source commit from the manifest and unpacks into a new folder under `work/scratch`. It leaves the current draft alone. The explorer writes to `work/explore/show-ayleid`. Use the same six scene and room IDs when replacing those assets on the page.

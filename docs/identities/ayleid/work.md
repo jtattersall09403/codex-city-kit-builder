@@ -823,3 +823,9 @@ Four inspections recorded so far. The guide rails, bed fringe and outlying fern 
 Cast rays through the lamp plate at the workshop. The face of a blind arch is recessed by 200 mm, a niche by 420 mm and the broken wall behind the silver-work lamp by about 300 mm. Matched each recessed wall type after the bays are chosen, using a deeper stem only where it is needed. Left the light and the socket at their intended locations. The older set of 154 tests passed and all 26 targeted tests for Gemin, the mounts and the new seat cascade passed.
 
 Reworked the seat roots so the thick runners bridge the nosings before dropping fingers into the joints. At Gemin, traced the apparent floating fern to the outer boulder. Buried its crown, scaled it down and broke up the two wide mats above the wash. Changed the polished splits and the extreme folds in the stone grain. The two spurs at the throat belonged to the first pits. Stopped their rims short of the opening. Both collision hulls are unchanged. Merged the lead’s updated review process. The old inspections retain their findings but need view scores and another look after the fixes.
+
+### 11:56 UTC · Independent views
+
+Reviewed the revised Gemin exterior at full size and replaced the crossing gallery shots. The warden’s bench shows the measured positions of the cup and roll using Explorer stand-ins. The lead confirmed the rule for those pieces in PR 26. Judgment of the appearance of a stand-in alone belongs under small. Any defect in position remains a fault.
+
+The full route checks for the first five pairs passed. In the first scored inspection 9 of 15 vault views met 95, with the rail junction, folded grain, ceiling spring and oval bed still below. A separate repair is in preview. In the bath exterior 20 of 22 meet the new bar. Two views show ivy or a fern cutting through the stone. Retain the old study comparisons as history until the new individual inspections pass and a new comparison is kept.

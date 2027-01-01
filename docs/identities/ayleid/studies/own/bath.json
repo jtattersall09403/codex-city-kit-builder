@@ -1,0 +1,2033 @@
+{
+ "renders": [
+  "a-gift-of-silver.jpg",
+  "at-the-altar.jpg",
+  "beneath-the-blades.jpg",
+  "beside-the-ring.jpg",
+  "carved-waterline.jpg",
+  "drowned-flutes.jpg",
+  "on-the-inner-step.jpg",
+  "over-the-basin.jpg",
+  "over-the-scales.jpg",
+  "over-the-wet-stair.jpg",
+  "the-brim.jpg",
+  "the-hooded-stair.jpg",
+  "the-leaf-stair.jpg",
+  "the-leaning-bud.jpg",
+  "the-magic-stone.jpg",
+  "the-rim-path.jpg",
+  "the-rising-ribs.jpg",
+  "the-silted-gate.jpg",
+  "the-wood-on-arches.jpg",
+  "trunk-over-water.jpg",
+  "under-a-rib.jpg",
+  "under-the-hood.jpg"
+ ],
+ "renders_sha": [
+  "c6d2355950cee4264e9696860d8868f3c81494f489a38721b446f5ed2e51b08d",
+  "8bcaa675a33e64553279748aed28c6fc28c9995384efa9e9e7f7e2badee2979a",
+  "02910d382986d3e8a82f0929c347d72170fe6a754f7b66a2908404494f98e620",
+  "0c29a58e92662f3995fd9a2951dee6fd6e0e181ca287f00bf196fbe620dac9cc",
+  "9299d64e0d1ca392ea4dcf3a9e737a5319eae7f1bdea0d23b383011b5f6b725e",
+  "54d18491f539d82eba534860fab1293fe0840b6b6c0990ed8ae8a6d2ce975612",
+  "d5516037bd85b35fe9917c0eceddcebe2f49406ee7c6a34bccbe172419fb1059",
+  "3a525cce08deb9476ee1a93e99ee6e58b4de630aa4459af18131aa0f55931877",
+  "e015395bdd4b8926f0dccc65dd2aa932a7426ed87f1b7bcff2f8e36f2da83794",
+  "9c28242846de52d4d1213d61ce65e12086bb2cd23694461b035b02c74a53dbdc",
+  "3b31da30a0226f7d43ab2f0e6325ce14f116cb72e415b30920dd1df0fa687f11",
+  "03f1af07061908620bffcd8a4c7c40b12cceab7e79d111173b14129d35ea5840",
+  "e332c894951a545effa5068b148a29516b88ce42754065d2e4bb2c2ef0f1ad42",
+  "f70a78be05892caba19dcd24f32466ffde328b9064062cfac2ea3354e3b51539",
+  "c090b840075404445f31b4664f2a8e7a52444ea1d35e24554d2cbbe423c8714e",
+  "54e8ac93c009a90e75b5c9f23e6babfd15a059d5f86ddff9a2010cca5f78468f",
+  "58e86adf877628d23fbb30ef15eddcf74715d8f53cf352d6affa7208b38bd422",
+  "bd2fa1977a1e75d5d94f10c65e467aef28d4fbab390ea4694bccc625dd3e7799",
+  "4cb042bf7d265a24b519a59904bfaa4bceb1839e9e2a691de689dffaab6ac0fb",
+  "a5a41a013584637f328d53fd1e615c3618b104a8ca7cf1cf59c01bca5df0e64e",
+  "0bd05488b357c98984b3f8c636ff54c4141e84e5919112f37d5b8d86ce2e0042",
+  "3c664ab383b11c85f4a0d89143d5de2db8fa4bcb796e00113e09c2d29759c391"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Deeply carved plinths and a veined floor, with a fairly plain foot course."
+  },
+  {
+   "render": 2,
+   "score": 97,
+   "says": "Weathered path, broken outer growth and fine pierced spire carry the detail."
+  },
+  {
+   "render": 3,
+   "score": 97,
+   "says": "Layered, recessed blades and mineral veins hold up close."
+  },
+  {
+   "render": 4,
+   "score": 97,
+   "says": "Both stair relief and pool shafts retain depth across the scene."
+  },
+  {
+   "render": 5,
+   "score": 95,
+   "says": "Stone bevels and variegated growth carry the view despite similar leaf sprays."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Fins, stain and ivy read well, roots branch less."
+  },
+  {
+   "render": 7,
+   "score": 96,
+   "says": "Wet tread wear and undercut branches match the carved stair."
+  },
+  {
+   "render": 8,
+   "score": 97,
+   "says": "Carving and growth extend from foreground rubble to the portico."
+  },
+  {
+   "render": 9,
+   "score": 94,
+   "says": "The layered stone scales hold up, but a frond cuts through the coping."
+  },
+  {
+   "render": 10,
+   "score": 97,
+   "says": "Rich stair and parapet detail around the pool and worn pillars."
+  },
+  {
+   "render": 11,
+   "score": 97,
+   "says": "Ornate border, rising buds and ivy across several depths."
+  },
+  {
+   "render": 12,
+   "score": 96,
+   "says": "Inscription, carved capitals and strapped door compensate for plain rail ends."
+  },
+  {
+   "render": 13,
+   "score": 95,
+   "says": "Fine rope lay and deep rail relief, repeated damage on the paving."
+  },
+  {
+   "render": 14,
+   "score": 97,
+   "says": "Layered bud with a sharply recessed core and worn ridges."
+  },
+  {
+   "render": 15,
+   "score": 96,
+   "says": "Faceted crystal, shaped socket and incised band hold fine detail."
+  },
+  {
+   "render": 16,
+   "score": 95,
+   "says": "Paving has less leaf carving but convincing mottling and double braid."
+  },
+  {
+   "render": 17,
+   "score": 90,
+   "says": "Deeply shaped branches, but sharply clipped greenery interrupts two panels."
+  },
+  {
+   "render": 18,
+   "score": 96,
+   "says": "Gate wheel relief, carved lintel and scattered masonry add convincing depth."
+  },
+  {
+   "render": 19,
+   "score": 95,
+   "says": "Pier fluting and tangled roots carry the span, with fewer small hanging branches."
+  },
+  {
+   "render": 20,
+   "score": 95,
+   "says": "Strong bark and interwoven trunks, less fine branching in the canopy."
+  },
+  {
+   "render": 21,
+   "score": 95,
+   "says": "Recessed stone courses and branching pier relief, some straight root strands."
+  },
+  {
+   "render": 22,
+   "score": 96,
+   "says": "Fluted shafts, interlace, doorway and hanging growth carry the porch."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "clear mauve sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "empty upper sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "crystal points rising",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "open pink sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "sea horizon",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "short carved plinth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "petal cup and altar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "low brush behind platform",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "shore reeds and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "hanging fronds over arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "slabs beside inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "dark joint on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "clear pink sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "rib tips from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "pointed openings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "reedy promontory",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "paired plinths and crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "curving rim and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "bundled ribs at pond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "shore ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "wet path between plants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "water beside coping",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "roots around shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "left stone petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "folded tips and blades",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "empty sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "dusk sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "pointed nested carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "right rising blade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "second stone flower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "cracked light stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "shadowed vertical ridges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "fern tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "tall bud overhead",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "fern tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "altar beyond ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "leaning shafts in pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "broken and leaning shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "wall above rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "hanging greenery on relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "lashed post and rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "descending steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "scroll rail by post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "interlaced fern leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "fronds and ivy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "bent stem over pavement",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "tall fern fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "coping joint behind leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "single sweeping frond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "twin drooping fronds",
+   "wrong": [],
+   "small": [
+    "The adjacent fronds repeat the same bend."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "large hanging leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "dark ivy and scales",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "scale tip and vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "chipped scallop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "leaves at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "broken column in pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "leaning fluted pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "broad stone face",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "arched wall and pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "water ripples",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "base fins and root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "ferns by flute",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "pillar reflected",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "broken reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "roots in water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "roots in bunches",
+   "wrong": [],
+   "small": [
+    "Three roots bend in parallel like wires."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "rippled column reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "broken spires across pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "carved rail point",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "rounded rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "rope and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "wet upper step",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "ivy beside step",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "pointed leaf panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "shiny rail edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "worn riser",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "wet tread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "vine at stair corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "pointed relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "tall fin tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "treetops and roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "blue crystal altar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "stumps and distant gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "leaning pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "arched shelter and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "brush and fallen shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "lashed stake and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "post and stair foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "paved approach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "stumps behind fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "reeds and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "post beyond pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "small fern below stump",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "ivy beside coping seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "hanging palm leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "worn molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "fern on carved band",
+   "wrong": [
+    "The little fern grows from intact knotwork and its frond pokes back out below the stone lip."
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "two scallop rows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "vine beside scales",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "scales above recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "stone points and base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "tall fin tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "treetops and roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "blue crystal altar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "stumps and distant gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "leaning pillars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "arched shelter and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "brush and fallen shaft",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "lashed stake and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "rosettes beside post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "paved approach",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "bud tip and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "tall carved crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "sky by petal edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "roof and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "ribs rising from water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "gate behind broken shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "ruined wall and stumps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "portico beside path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "wet stone and border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "fronds over rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "curved paving and vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "post and stair rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "vine at hood edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "capital under vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "sky gap above lintel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "trailing ivy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "marsh grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "fluted column beside door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "arched strapped door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "water horizon",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "fern beside handrail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "steps to doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "right rail end",
+   "wrong": [],
+   "small": [
+    "The rail end is a broad flat cut."
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "reeds by porch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "carved stake and lash",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "leaning spire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "tree and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "roof and inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "frayed rope ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "steps to pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "carved side rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "reeds against columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "post beside railing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "bottom tread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "chipped approach slabs",
+   "wrong": [],
+   "small": [
+    "The same pair of edge chips recurs on the neighboring slabs."
+   ]
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "more chipped paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "blade tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "curved stone leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "pink sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "left split rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "inset pointed bud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "second crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "slender raised border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "trees and stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "leaning canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "blue crystal facets",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "narrow crystal spike",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "side pedestal and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "dark petal and inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "bright petal edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "horizon and marsh",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "pedestal on paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "nested arch carvings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "carved inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "paved edge and reeds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "tree behind rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "gable and vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "roof end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "rib and stump",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "paved curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "post by handrail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "ferns beyond railing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "dark reflections",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "steps into pool",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "band and slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "fronds on path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "layered stone leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "ivy below rail",
+   "wrong": [
+    "A patch of ivy is sliced into straight triangles by the solid face of the rail."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "rail edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "rope ends and post",
+   "wrong": [],
+   "small": [
+    "Several frayed strands have square blunt cuts."
+   ]
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "vine on wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "joining stone branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "trailing greenery",
+   "wrong": [
+    "The second ivy clump also cuts through the rail right under the cap."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "rail in shadow",
+   "wrong": [
+    "The clipped leaves end in a geometric point on the blank wall."
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "dark leafy strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "weathered wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "curve of relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "leaf under branch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "trees and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "inscribed lintel end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "lintel over gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "marsh by tall wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "stakes and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "disc in slotted gate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "pool behind mound",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "reeds at shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "broken stones in silt",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "cracked mound",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "ground plants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "fronds atop parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "leafy crowns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "foliage and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "forked trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "arched stone course",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "rooted pier",
+   "wrong": [],
+   "small": [
+    "Several narrow roots hang almost ruler straight."
+   ]
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "double arch springing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "end pier roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "arch at shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "roots above water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "pier reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "outer arch foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "palm canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "root crown and trunk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "dark fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "sunlit treetop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "ivy at arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "root over flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "thick root bundle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "bough above parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "trailing thin vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "pier behind roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "roots over arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "plant at carved springing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "crossing roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "ivy on pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "root across parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "ferns above span",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "roots and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "kinked root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "block arch underside",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "pier carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "marsh through arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "growth at pier foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "submerged arch base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "vertical fins and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "trees and roof vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "capitals and inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "ivy on capitals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "clear sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "arches beyond rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "door ring and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "banded columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "distant sea",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "interlaced band and steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "square rail end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "column feet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "marsh clumps",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The overviews cover both approaches and the ring. Near views follow the coping inside and out, both faces of the stairs, rope markers, submerged steps, shaft bases and crowns, altar, buried gate, hooded doorway and the arcade from roots to canopy."
+}
