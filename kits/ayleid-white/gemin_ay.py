@@ -61,7 +61,7 @@ def fold(sign,band,pits=False):
     for j in range(6):
         n=j+6*band
         x0=1.27+.178*n
-        height=(8.85 if sign>0 else 8.52)-.084*n+g.uniform(-.47,.21)
+        height=(8.28 if sign>0 else 7.82)-.087*n+g.uniform(-.47,.21)
         width=g.uniform(.112,.211)
         length=g.uniform(.17,.59)
         slant=g.uniform(.112,.221)
@@ -69,7 +69,7 @@ def fold(sign,band,pits=False):
         z=height*t-.31*(1.-t)
         x=x0-z*(.169+slant*(n/18)*t)+.055*np.sin(8*t+n)
         x=np.maximum(x,1.085-.162*z+width)
-        y=4.32-1.02*t**2+.15*np.sin(n*2.48+3*t)
+        y=4.32-1.59*t**3+.15*np.sin(n*2.48+3*t)
         # Mineral lines continue across local breakage instead of turning
         # up around the chips. Water darkens the backs of the splits.
         offsets=np.array([[-1.,-.93],[-.91,.16],[-.61,.66],[-.23,.87],
@@ -96,7 +96,7 @@ def fold(sign,band,pits=False):
             roots._ivy(m,g,a,np.array([0.,1.,0.]),g.uniform(.094,.25),g.uniform(.19,.58))
     if pits:
         return pocks(sign,band,anchors)
-    return m
+    return rock_grain(m)
 
 
 def slab(sign=1, high=9.4):
@@ -113,6 +113,10 @@ def slab(sign=1, high=9.4):
         a = (1.22-.167*h)+1.72*(1-.45*f**3)*(1+sign*x*r)
         b = 1.88+(2.68-.9*f**2)*y*r+cut-.21*h/high
         z = h+.13*x+g.uniform(-.058,.058,n)-f**5*(.53*y+.46*sign*x)
+        # Blunt the exposed crown. Pull its lip back into the upper bed.
+        a=a*(1.-.21*f**18)+.12*f**18
+        b=b-(.17+.29*y)*f**15
+        z=z-.36*f**16*(1.-sign*x)
         rings.append(np.stack((sign*a,b,z),axis=1))
         shadow = np.clip((a-.7)*.23+(b-2.6)*.49,.085,.52)
         tones.append(shadow*np.clip(.88+cut+g.uniform(-.15,.25,n),.28,1.14))
@@ -121,7 +125,7 @@ def slab(sign=1, high=9.4):
     m.hull(p[::10,::5].reshape(-1,3))
     for i,j in [(38,12),(33,7),(23,16),(19,11),(12,5),(8,21)]:
         _veil(m,p[i,j:j+3][abs(p[i,j:j+3,0])>1.58],g,5,g.uniform(.6,2.25))
-    return m
+    return rock_grain(m)
 
 
 def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12, lip=False):
@@ -152,7 +156,7 @@ def strata(seed=0, wide=3., deep=2., high=1.3, tilt=.12, lip=False):
     for i in (11,6):
         j = g.integers(4,11)
         _veil(m,p[i,j:j+5],g,11,g.uniform(.65,1.36)*min(high,1.4))
-    return m
+    return rock_grain(m)
 
 
 def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
@@ -331,7 +335,7 @@ def apron(width=6.2,depth=6.):
             roots._ivy(m,g,plate[3,4],out,g.uniform(.16,.37),g.uniform(.18,.41))
         if j%3==0:
             roots._rosette(cover,g,plate[3,3],g.uniform(.26,.52))
-    return m
+    return rock_grain(m)
 
 def cap():
     """The inner seam of an overhanging bed at the apex of the cleft."""
@@ -348,7 +352,7 @@ def overhang(p,seed,high):
     cover=bays.m_cover(m)
     g=bays.rng(f"parting {seed}")
     for i in (2,6,11):
-        for j in range(3,15):
+        for j in range(4,14):
             a,b=p[i,j:j+2]
             if i==2 and j%3==0:
                 continue
@@ -358,7 +362,7 @@ def overhang(p,seed,high):
             up=np.array([0.,0.,min(high,.92)])
             reach=g.uniform(.12,.36)*np.sin(np.linspace(.16,2.97,9))[:,None]**.35
             edge=line+out*(reach+g.uniform(-.09,.06,s.shape))+up*g.uniform(-.051,.047,s.shape)
-            thick=up*g.uniform(.053,.172,s.shape)
+            thick=up*g.uniform(.126,.239,s.shape)
             plate=np.array([line-out*.41-thick*2.1,edge-out*.066-thick,
                             edge,edge-out*.061+thick*.21,line-out*.52+up*.146])
             uv=np.stack([plate[...,0]-.57*plate[...,1],plate[...,2]-.63*plate[...,1]],2)
@@ -372,7 +376,7 @@ def overhang(p,seed,high):
             if i>2 and g.random()<.63:
                 roots._ivy(m,g,anchor,out,g.uniform(.14,.35),g.uniform(.28,1.21)*min(high,1.3))
                 _veil(m,edge[3:6],g,g.integers(1,5),g.uniform(.22,1.67)*min(high,1.3))
-    return m
+    return rock_grain(m)
 
 
 def water_roots(soil,sign,band):
@@ -433,7 +437,7 @@ def pocks(sign,band,anchors):
             m.poly(ORT,p[-1,-2::-1],col=.033)
             if k%3==0 and abs(at[0])>1.3:
                 roots._ivy(m,g,p[3,4],np.array([0.,1.,0.]),g.uniform(.11,.3),h*4.)
-    return m
+    return rock_grain(m)
 
 
 def hanging(p,seed,high):
@@ -481,7 +485,7 @@ def shale(p,seed,high):
     cover=bays.m_cover(m)
     g=bays.rng(f"fractured shingle {seed}")
     for i in (12,13,14):
-        for j in range(2,16):
+        for j in range(4,15):
             a,b=p[i,j:j+2]
             out=roots.direction((j+.5)*math.tau/36)
             up=np.array([0.,0.,min(.98,high)])
@@ -492,9 +496,9 @@ def shale(p,seed,high):
             split=g.uniform(-.12,.06,s.shape)
             reach=g.uniform(.13,.36)*np.sin(np.linspace(.16,2.97,len(s)))[:,None]**.45
             edge=hinge+out*(reach+split)+up*g.uniform(-.078,.047,s.shape)
-            thick=up*g.uniform(.063,.164,s.shape)
+            thick=up*g.uniform(.126,.226,s.shape)
             bed=np.array([hinge-.25*out-.31*up,edge-.052*out-thick*.82,
-                          edge,edge-.105*out+thick*.27,hinge-.43*out+up*.037,hinge-.56*out-.24*up])
+                          edge,edge-.105*out+thick*.27,hinge-.43*out+up*.037,hinge-.72*out-.39*up])
             uv=np.stack((bed[...,0]+.39*bed[...,1],bed[...,1]-.81*bed[...,2]),2)
             tint=g.uniform(.63,1.11,bed.shape[:2])*np.array([.15,.28,.54,.57,.37,.18])[:,None]
             m.grid(FLOOD if (j+i)%3!=1 else ORT,bed,uv/3.2,tint,smooth=False)
@@ -505,7 +509,7 @@ def shale(p,seed,high):
                 roots._ivy(m,g,anchor,out,g.uniform(.105,.33),g.uniform(.16,.42))
             if g.random()<.25:
                 roots._rosette(cover,g,anchor,g.uniform(.21,.46))
-    return m
+    return rock_grain(m)
 
 
 def _ford_grit(m,g,x,y,z,r,moss):
@@ -619,3 +623,49 @@ def dress_ford(P,soil):
         for band in (0,1):
             P.put(f"AyGeminShoal{side}{band}",lambda s=sign,b=band: _ford_toe(soil,s,b),0,0)
         P.put(f"AyGeminSilt{side}",lambda s=sign: _cord_silt(s),0,0)
+
+
+def rock_grain(m):
+    """Preserve scale on steep returns and undercuts, where projecting the
+    whole bed from one side would stretch the grain down a thin edge."""
+    from stock import FLOOD
+    for mat in (ORT,FLOOD):
+        for p,uv,_,_ in m.parts.get(mat,()):
+            normal=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+            dominant=np.abs(normal).argmax(1)
+            for axis,coords in ((0,(1,2)),(1,(0,2)),(2,(0,1))):
+                mask=dominant==axis
+                uv[mask]=p[mask][:,:,coords]/3.2
+    return m
+
+
+def outcrop(sign,foot=False):
+    """Broken blocks pin the crest and fill the deep joint at the bluff end."""
+    import roots_ay as roots
+    m=Mesh()
+    g=bays.rng(f"broken outcrop {sign} {foot}")
+    cover=bays.m_cover(m)
+    x,y=_outline(12,3.4)
+    for j in range(21):
+        if foot:
+            q=j%7
+            anchor=np.array([sign*(12.76+.156*q),2.03+q*.69,2.74+j//7*1.87-.21*q])
+            size=g.uniform(1.34,1.76)
+        else:
+            anchor=np.array([sign*(.04+.229*(j%7)),2.04+j//7*.53,8.92-.24*(j%7)-j//7*.17])
+            size=g.uniform(.43,.78)
+            if sign<0:
+                anchor[2]-=.23
+        rings=[]
+        for h,t in ((-1.46,.69),(-.73,.95),(-.28,1.),(.11,.91),(.49,.72),(.59,.45)):
+            r=size*t*g.uniform(.87,1.14,len(x))
+            p=np.stack((x*r-.31*sign*h*size,y*r,h*size-.26*sign*x*r+g.uniform(-.15,.11,len(x))*size),1)
+            rings.append(p+anchor)
+        p=np.array(rings)
+        tone=g.uniform(.58,1.16,p.shape[:2])*np.array([.14,.18,.25,.37,.46,.38])[:,None]
+        _skin(m,p,tone)
+        if j%3==0:
+            roots._ivy(m,g,p[4,3],np.array([0.,1.,0.]),size*.37,size*1.22)
+        if j%4==0:
+            roots._canopy(cover,g,p[4,2],size*.77)
+    return rock_grain(m)

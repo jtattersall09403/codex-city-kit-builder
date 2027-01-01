@@ -1469,18 +1469,96 @@ def echo_jar(s=1.):
 
 
 def ringing_stones(n=7):
-    """Bars of stone laid on two soft ridges, from the longest to the shortest: struck by hand, each says which way is which. 2.2 m long, 0.9 high."""
-    from stock import WORN
+    """Stone bars on two ridges. The deep stones have the longer sounding cups."""
+    from stock import ORT, WORN
     m = Mesh()
     g = rng("ring")
-    for q in (-1, 1):
-        craft.bent(m, [np.array((-1.1, q*.18, .62)), np.array((0, q*.15, .66)), np.array((1.1, q*.10, .62))], .10, .10, craft.Stock(WORN, {"r": (.1, .16), "end": (.1, .16)}, 3.2), "r", arris=.03)
-        for x in (-.95, .95):
-            craft.member(m, (x, q*.17, 0), (x, q*.15, .62), .16, .16, craft.Stock(WORN, {"r": (.2, .28), "end": (.2, .28)}, 3.2), "r", arris=.05, taper=.75)
+    rock = craft.Stock(ORT, {"r": (.1,.39), "end": (.4,.56)}, 3.2)
+    rubbed = craft.Stock(WORN, {"r": (.4,.58), "end": (.2,.35)}, 3.2)
+    for q in (-1,1):
+        craft.bent(m,[(-1.1,q*.18,.62),(0,q*.15,.66),(1.1,q*.10,.62)],
+                   .10,.10,rock,"r",arris=.03,col=.72)
+        for x in (-.95,.95):
+            # A flared foot and a neck cut back below the rail socket.
+            craft.member(m,(x,q*.17,0),(x,q*.15,.62),.16,.16,rock,"r",
+                         arris=.05,taper=.75,col=.75)
+            craft.turned(m,(x,q*.17,0),(0,0,1),
+                         [(0,.121),(.035,.135),(.072,.127),(.096,.104),(.16,.087)],
+                         rock,"r",10,.67)
+            craft.turned(m,(x,q*.167,0),(0,0,1),
+                         [(.427,.072),(.456,.092),(.48,.088),(.494,.079),
+                          (.535,.087),(.568,.101),(.60,.092)],rubbed,"r",10,.54)
+
+    # Each cup hangs from two short stone tenons under its note.
+    # Its open mouth faces the underside of the bar, clear of the blow.
     for i in range(n):
-        x, L = -.9+i*1.8/(n-1), .98-.085*i
-        craft.member(m, (x, -L/2, .73), (x, L/2, .73), .17, .085, craft.Stock(WORN, {"r": (.4+.04*i, .5+.04*i), "end": (.4, .5)}, 3.2), "r", arris=.03, col=1.1+g.uniform(-.1, .2))
-    m.solid((0, 0, .39), (2.2, .9, .78))
+        x,L = -.9+i*1.8/(n-1),.98-.085*i
+        seat = .62+.04*(1-abs(x)/1.1)
+        rail = .15+(.03 if x<0 else -.05)*abs(x)/1.1
+        # A narrower oval fits between the two collars at either end.
+        oval = .56 if i in (0,n-1) else 1.
+        for q in (-1,1):
+            # Stop each tenon inside the lip, leaving the throat open.
+            a,b = sorted([q*.073*oval,q*rail])
+            slab(m,ORT,x-.043,a,x+.043,b,seat-.083,seat-.038,.007,.65,under=True)
+        h = seat-.043
+        low = h-.438+.288*i/(n-1)
+        profile = [(0,low),(.064,low+.006),(.086,low+.033),(.092,low+.065),
+                   (.077,h-.062),(.065,h-.04),(.103,h-.024),(.107,h+.008),
+                   (.085,h+.024),(.055,h+.022),(.049,h-.043),(0,low+.045)]
+        r,z = np.array(profile).T[:,:,None]
+        a = np.linspace(0,math.tau,max(7,min(9,56//n+1)))
+        P = np.stack(np.broadcast_arrays(x+r*np.cos(a),oval*r*np.sin(a),z),-1)
+        P[:,-1] = P[:,0]
+        uv = np.stack(np.broadcast_arrays(.09*a+.33*i,z+.61*i),-1)/3.2
+        tint = np.array([.41,.63,.86,.90,.83,.64,.86,.95,.8,.33,.14,.07])
+        m.grid(ORT,P,uv,np.broadcast_to(tint[:,None],P.shape[:2]))
+
+        # The soft bearing stands proud of each rail. Leave an air gap
+        # around the thinned centre instead of bedding that into the frame.
+        for q in (-1,1):
+            slab(m,WORN,x-.059,q*rail-.04,x+.059,q*rail+.04,
+                 seat+.021,.716,.012,.36,under=True)
+
+        # Rounded, chipped ends and broad, shallow strike hollows. A
+        # pair of thumb grooves marks the limits of the striking area.
+        half = [.277,.308,.35,.466,.5]
+        if n<=8:
+            half.insert(0,.17)
+        t = np.r_[-np.array(half[::-1]),0.,half][:,None]
+        X,Z = np.array([(-.99,-.39),(-.73,-1.),(.7,-1.),(.99,-.43),
+                        (1.,.49),(.7,.93),(0,1.),(-.73,.88),(-1.,.42),(-.99,-.39)]).T
+        groove = np.exp(-((abs(t)-.308)/.016)**2)
+        end = (2*abs(t))**22
+        mid = np.exp(-(t/.18)**2)
+        grain = g.uniform(-.045,.045,(len(t),len(X)))
+        wid = .085*np.minimum(1.,1.-.48*end-.19*groove-.08*mid+grain)
+        thick = .0425*(1.-.32*end-.21*groove+grain)
+        sockets = np.exp(-((abs(t)*L-rail)/.07)**4)
+        top = np.minimum(.7725,.73+thick*Z-.006*mid*Z)
+        bottom = .686+.027*sockets
+        P = np.stack(np.broadcast_arrays(x+wid*X,L*t,np.maximum(top,bottom)), -1)
+        P[:,-1] = P[:,0]
+        u = np.r_[0,np.cumsum(np.hypot(.085*np.diff(X),.0425*np.diff(Z)))]
+        uv = np.stack(np.broadcast_arrays(u+.47*i,L*t+.36*i),-1)/3.2
+        shade = (.74+.12*Z-.55*groove+.11*mid+grain)*g.uniform(.54,1.)
+        # Rubbed centre, rough cut ends. Share the normals across the joint.
+        skin = Mesh()
+        skin.grid(ORT,P,uv,shade,back=True)
+        faces,maps,tint,normals = skin.parts[ORT][0]
+        touch = np.abs(faces[...,1].mean(1))<.308*L
+        for mat,mask in ((WORN,touch),(ORT,~touch)):
+            m.tris(mat,faces[mask],maps[mask],tint[mask],normals[mask])
+        for j in (0,-1):
+            cap = P[j,:-1]
+            m.poly(ORT,cap if j==0 else cap[::-1],col=.68)
+    # The stock rails compute arris corners twice, once from each face.
+    # Reuse the same position at cap seams without changing split normals.
+    for mat,(p,uv,c,normals) in m.merged().items():
+        points = p.reshape(-1,3)
+        _,first,index = np.unique(points.round(10),axis=0,return_index=True,return_inverse=True)
+        m.parts[mat] = [(points[first[index]].reshape(p.shape),uv,c,normals)]
+    m.solid((0,0,.39),(2.2,.9,.78))
     return m
 
 

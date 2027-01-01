@@ -35,7 +35,10 @@ def outside():
         (4.73,4.2,.036,2.25,1.53,.58,-.18,.22),(2.9,5.21,.06,1.21,.66,.35,-.03,-.38),
         (-3.92,10.6,.16,1.83,1.35,.41,-.064,-.37),
         (-4.88,5.44,2.15,1.98,1.33,.59,-.11,-.17),(-4.35,6.35,1.42,1.62,1.43,.41,-.06,-.38),
-        (-3.54,6.91,.79,1.29,1.34,.44,-.052,-.11),(-5.28,8.13,1.08,2.95,1.46,.39,-.047,.19))):
+        (-3.54,6.91,.79,1.29,1.34,.44,-.052,-.11),(-5.28,8.13,1.08,2.95,1.46,.39,-.047,.19),
+        (-12.48,3.25,1.31,2.81,3.09,2.59,.34,-.63),(-11.92,1.27,3.22,2.06,2.91,2.48,.37,-.48),
+        (-8.52,.52,5.27,2.68,3.24,2.34,.26,-.44),(7.69,1.22,1.07,3.32,2.84,1.47,-.28,.07),
+        (7.05,-1.08,2.01,2.97,2.48,1.69,-.32,-.23))):
         P.put(f"AyGeminBeds{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t),x,y,z,a)
         P.put(f"AyGeminLips{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="edge"),x,y,z,a)
         P.put(f"AyGeminScales{i}",lambda i=i,w=w,d=d,h=h,t=t: G.strata(i,w,d,h,t,lip="top"),x,y,z,a)
@@ -48,6 +51,9 @@ def outside():
               .127*math.sin(i*2.24),
               i*1.32,.014*math.sin(i*1.44),.13*math.cos(i*.91))
     for sign,side in ((-1,"West"),(1,"East")):
+        P.put(f"AyGeminOutcrop{side}",lambda s=sign:G.outcrop(s),0,0)
+        if sign<0:
+            P.put("AyGeminBluff",lambda:G.outcrop(-1,True),0,0)
         for band in range(3):
             if sign<0 or band==0:
                 P.put(f"AyGeminRoots{side}{band}",lambda s=sign,b=band:G.water_roots(soil,s,b),0,0)

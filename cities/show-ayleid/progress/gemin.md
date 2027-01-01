@@ -10,6 +10,12 @@ Paired bands on each stone guide mark a place to step. A spur leads towards the 
 
 ![The last dry step between the slabs](gemin-under-the-slabs.jpg)
 
+![The warden’s station below the broken ridge](gemin-ridge.jpg)
+
+Seven stone bars lie across two supports. Each has a sounding cup underneath. The warden can signal to people below without stepping into the cleft.
+
+![The warden’s ringing stones and seat](gemin-chimes.jpg)
+
 ## The listening room
 
 The Orma left no lamps. These views follow a visitor carrying a light. One hand can follow the worn ledge. Underfoot the ridges change at the listening rings. The comb opposite the entrance has a different number of raised bands on each group of pipes.

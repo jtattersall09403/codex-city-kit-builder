@@ -1147,3 +1147,29 @@ def test_gemin_ford_silt_stays_clear_of_the_crossing(kit,sign):
             assert np.min(sign*p[...,0])>.84
             if sign>0:
                 assert np.min(abs(p[...,1]-10.56))>.7
+
+
+def test_gemin_stone_grain_keeps_scale_on_the_steepest_faces(kit):
+    import gemin_ay as g
+    from stock import FLOOD
+    for m in [g.slab(),g.fold(-1,1),g.strata(5,3.,2.,1.4,-.54,lip="top"),
+              g.outcrop(-1,True),g.outcrop(1),g.apron()]:
+        assert m.count<=5200
+        for mat,(p,uv,_,_) in m.merged().items():
+            if mat not in (g.ORT,FLOOD):
+                continue
+            physical=np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)
+            a,b=((uv[:,1:]-uv[:,:1])*3.2).transpose(1,0,2)
+            projected=np.abs(a[:,0]*b[:,1]-a[:,1]*b[:,0])
+            assert np.all(projected>=physical*.57)
+            assert np.all(projected<=physical*1.001)
+
+
+@pytest.mark.parametrize("notes",[6,7,8,9])
+def test_warden_stone_chimes_fit_the_measured_stand(kit,notes):
+    _,works=kit
+    m=works.ringing_stones(notes)
+    assert 0<m.count<=4932 and len(m.boxes)==1
+    lo,hi=m.bounds()
+    assert np.allclose(lo,[-1.1,-.49,0.],atol=.004)
+    assert np.allclose(hi,[1.1,.49,.7725],atol=.004)

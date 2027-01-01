@@ -761,3 +761,7 @@ Read the twelve sheets. The independent whole and square scores now pass for bot
 ### 02:05 UTC · Verified walk at the listening room
 
 All 1,149 models, 119 distant versions and 62 maps accounted for. The export walks passed 10,047 outdoor and 8,199 indoor samples. Publishing the present six-scene state while work continues on the oblique bank. The walk-up finding remains open on this checkpoint.
+
+### 02:10 UTC · The crest from the bank
+
+Published the first 1,330-file Gemin build and checked each downloaded hash. The lead has the source and export commits. Corrected the oblique projection using the broadest face of each triangle and tested that projected area never falls below 57 percent of the actual area at the texture's scale. Pulled back the crown, filled out the two sides, thickened plate edges and added collars, sockets and graduated sounding cups to the ringing stones. The 132 tests, measured tops, both walks and the four swims passed. Fresh blind review changed broken to basic. It still finds thin left ledges, repeating hollows and abrupt growth ends. Kept this reading in full with its predecessor. The free plants are placeholders.
