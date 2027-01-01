@@ -147,11 +147,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x1.nif",
   "sig": "STAT",
   "obnd": [
-   -95,
-   -92,
+   -75,
+   -90,
    -211,
-   98,
-   99,
+   125,
+   100,
    382
   ]
  },
@@ -171,11 +171,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x0.nif",
   "sig": "STAT",
   "obnd": [
-   -90,
    -96,
+   -122,
    -211,
-   99,
-   96,
+   92,
+   90,
    382
   ]
  },
@@ -183,11 +183,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x3.nif",
   "sig": "STAT",
   "obnd": [
-   -98,
-   -96,
+   -120,
+   -74,
    -211,
-   90,
-   97,
+   84,
+   101,
    382
   ]
  },
@@ -195,11 +195,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg60x2.nif",
   "sig": "STAT",
   "obnd": [
+   -106,
    -99,
-   -93,
    -211,
-   95,
-   99,
+   93,
+   103,
    382
   ]
  },
@@ -303,11 +303,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdLakeLeg33x0.nif",
   "sig": "STAT",
   "obnd": [
-   -90,
    -96,
+   -122,
    -211,
-   99,
-   96,
+   92,
+   90,
    193
   ]
  },
@@ -681,6 +681,66 @@
    16,
    1,
    13
+  ]
+ },
+ "ARGSrdLakeParcel": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeParcel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -22,
+   -1,
+   31,
+   22,
+   40
+  ]
+ },
+ "ARGSrdLakeCargo": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeCargo.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -23,
+   0,
+   30,
+   21,
+   47
+  ]
+ },
+ "ARGSrdLakeNetDry": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeNetDry.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
+   -10,
+   28,
+   47,
+   1,
+   141
+  ]
+ },
+ "ARGSrdLakeNetPack": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeNetPack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -33,
+   -2,
+   38,
+   32,
+   25
+  ]
+ },
+ "ARGSrdLakeBaleShop": {
+  "model": "Argonia\\StiltReed\\ARGSrdLakeBaleShop.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -27,
+   -1,
+   37,
+   27,
+   44
   ]
  },
  "ARGSrdLakeMarketShade": {
@@ -15527,6 +15587,18 @@
    4
   ]
  },
+ "ARGSrdBumpers": {
+  "model": "Argonia\\StiltReed\\ARGSrdBumpers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -148,
+   -148,
+   1,
+   148,
+   148,
+   148
+  ]
+ },
  "ARGSrdLakeTackle": {
   "model": "Argonia\\StiltReed\\ARGSrdLakeTackle.nif",
   "sig": "STAT",
@@ -15599,6 +15671,18 @@
    15
   ]
  },
+ "ARGSrdDCraneHouseNet": {
+  "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -10,
+   52,
+   38,
+   1,
+   141
+  ]
+ },
  "ARGSrdDCraneHouseMat": {
   "model": "Argonia\\StiltReed\\ARGSrdDCraneHouseMat.nif",
   "sig": "STAT",
@@ -15629,9 +15713,9 @@
   "obnd": [
    -71,
    -5,
-   -95,
+   -86,
    71,
-   6,
+   7,
    2
   ]
  },
