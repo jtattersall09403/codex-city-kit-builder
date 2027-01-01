@@ -95,7 +95,8 @@ def _hollow(m, f, x, z, w, high, deep, R):
     zeta = (.046+.018*noise(np.dstack([xy*13,xy[...,0]*0]),1.).reshape(xy.shape[:2]))*(1-rings[...,0])
     shell = np.array([[f.at(x+u,z+v,-deep-e) for (u,v),e in zip(row,dents)] for row,dents in zip(xy,zeta)])
     m.grid('XanCave',shell,xy/4+o,(.54,.52,.46))
-    block(m, f.at(x, z-.095, -deep/2+.055), (w*1.06+.10, deep+.11, .10), rot(f.yaw()), .022, 'd', 'XanDry', .92, R, .16)
+    block(m, f.at(x, z-.095, -deep/2-.018), (w*1.06+.13, deep+.285, .10),
+          rot(f.yaw()), .018, 'd', 'XanDry', .92, R, .042)
     return [(x+u, z+v) for u, v in out]
 
 

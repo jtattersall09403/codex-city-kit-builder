@@ -33,5 +33,19 @@ def check(w, d, h):
         assert not missed.any()
 
 
+def check_niche(w, high, deep):
+    wall = inside.wall(L=3., h=2.9, kind='rock', niches=((1.5,1.,w,high,deep),), band=None)
+    triangles = np.concatenate([part[0] for part in wall.merged().values()])
+    mesh = trimesh.Trimesh(triangles.reshape(-1,3),np.arange(triangles.size//3).reshape(-1,3),process=False)
+    ray = RayMeshIntersector(mesh)
+    eyes = np.random.default_rng(1).uniform([1,-1.5,1.3],[2.,-.5,1.8],(50000,3))
+    targets = np.random.default_rng(2).uniform([1.5-w/2,deep,.95],[1.5+w/2,deep,1+high],eyes.shape)
+    missed = ~ray.intersects_any(eyes, targets-eyes)
+    print(f'{missed.sum()} of {len(eyes)} through the {w} m niche')
+    assert not missed.any()
+
+
 if __name__ == '__main__':
+    check_niche(1.,.8,.4)
+    check_niche(.55,.6,.3)
     check(5*U,3.2*U,2.9)
