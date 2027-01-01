@@ -1,12 +1,12 @@
 # Stilt-reed in progress
 
-16 of 17 passed. HullHouse passed at 96 / 95.8. Exports in progress.
-Seven rooms and sixteen yards gave zero furnishing faults. Cost passed. Fixed missing trove registration in paint.py, 54 sheets total. All nine sets drawn with wide.py.
-Full rebuild in place.py completed with 1,154 models and 116 far cuts. Queue cleared. Access probes clear and all changed spaces furnished with zero faults. Next draw two-harbours with wide.py --both harbour once repacked and check layout.py on the written models.
+16 of 17 passed. All eight new passes exported and logged. The full build has 1,154 models, 116 far cuts and 54 sheets. Zero layout findings. The isolated build and tests passed at c2bd85e0d with the CC0 download available. Run them again at completion.
+
+In hand, two-harbours from wide.py --both harbour. The changed quay, sledge, haul rope and arcade in harbour.py, extra.py and old.py are packed and the remaining views are drawing. Next fresh inspection and comparison, then USE.md for the new lake scene.
 
 ## For the lead
 
-Share tools/export.py (skip downloading old build on push), tests/test_export.py, clone_lane.sh, README.md and .gitignore with the other builders after review.
+Share clone_lane.sh, README.md and .gitignore after review. For the export improvement, take only tools/export.py and tests/test_export.py from c41f17d050698ad6fcd0214e152470088093eccf. It requests only the old trees and commit on push. Six successive exports passed. I restored the shared files to main’s version on the lane because handover requires shared changes on main and the owner reserved that step.
 Export branches alone took 4.33 GB packed. Ordinary fetches can skip them because
 export.py fetches its own snapshot. For bounded server storage, move future export
 payloads to versioned artifact storage, keep their manifests in Git, and retain

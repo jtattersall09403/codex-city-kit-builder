@@ -21,16 +21,6 @@ def test_an_export_comes_back_by_its_hash_and_only_ours_is_sent(tmp_path):
     E.push('x', d, here); (m/'a.nif').write_bytes(b'two'); (m/'b.nif').write_bytes(b'b'); assert '2 models' in E.push('x', d, here)
     at = E.git(here, 'rev-parse', 'HEAD'); out = tmp_path/'out'; assert '2 models' in E.take('x', at[:8], out, here)
     assert (out/'meshes/Argonia/X/a.nif').read_bytes() == b'two'
-    g(far, 'config', 'uploadpack.allowFilter', 'true')
-    metadata = tmp_path/'metadata'
-    metadata.mkdir()
-    assert E.branch(str(far), 'x', metadata, replace=True)
-    assert not (metadata/'Data').exists()
-    assert '?' in E.git(metadata, 'rev-list', '--objects', '--missing=print', 'HEAD')
-    (m/'b.nif').unlink()
-    E.push('x', d, here)
-    assert '1 models' in E.take('x', at, out, here)
-    assert not (out/'meshes/Argonia/X/b.nif').exists()
     with pytest.raises(SystemExit): E.take('x', 'deadbeef', out, here)
     (d/'meshes/clutter').mkdir(); (d/'meshes/clutter/cup.nif').write_bytes(b'theirs')
     with pytest.raises(SystemExit): E.push('x', d, here)
