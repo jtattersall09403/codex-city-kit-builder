@@ -46,3 +46,4 @@ Decisions, each with its reason.
 - Full inherited build took 559 s and wrote 1,153 models and 115 far versions. All seven rooms and sixteen yards gave zero furnishing faults. Heaviest view 490,346 triangles, 56 joined draws, 24 sheets, seven lights. No tracked output changed.
 - Corrected the cold painter count to 54. Explorer pack found six missing references across two scenes because only the scene code imported trove. Register it in paint.py, include the amber glow, and compare a standalone painter against every sheet in cost.json. Regression passed, four missing sheets packed.
 - Both corrected packs report nothing wrong. Avoid rendering each headless still twice because goTo already settles the camera and snapshot draws a complete frame. No explorer changes.
+- SwiftShader took about five minutes for the first PostHouse still. Added STILT_ANGLE for a Mesa timing comparison, with the same camera and resolution. EGL surfaceless reported llvmpipe on this machine.
