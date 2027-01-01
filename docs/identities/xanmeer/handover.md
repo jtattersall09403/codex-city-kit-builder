@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — IdolHall records solve. Draw five views of pit.py hall and run layout before inspection.
+**In hand** — IdolHall in pit.py, review images being cut. Rebuild with the new materials.json row and verify layout.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -106,6 +106,7 @@ python tools/handover.py check show-xanmeer
 - **A piece that stands has no underside.** One that is thrown down needs it closed.
 
 ## For the lead
+- A warning in the IdolHall preview comes from kits/core/lite/inside.py:42 drawing a zero-area side on a measured furnishing stand-in. The hall meshes have finite coordinates. Skip degenerate sides in the shared preview when convenient.
 
 Merge is reserved for the lead. WaterHall, QuarryCave and the temple passed. Two original rows remain. The previous headline counted one extra pass.
 

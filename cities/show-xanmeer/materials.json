@@ -65,6 +65,12 @@
  "XanCarve": {
   "by": "stone.hide"
  },
+ "XanVotive": {
+  "new": "the offering figure in a folded kilt, carved and baked by lite/carving.py",
+  "tried": "XanGods maps the straight kilt and old collar. The new folds, pendant and breast change the surface and its UV islands. A tiling stone sheet would run scales across the eyes and teeth.",
+  "since": "2027-01-01",
+  "only_here": "the sheet fits only the god_votive sculpt. The baker and carving tools are shared."
+ },
  "XanGods": {
   "new": "the carved skin of the two seated gods, baked with its own shape by lite/carving.py",
   "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
