@@ -308,7 +308,7 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
     for s in (-1, 1):
         craft.member(m, (-w/2-.016, s*(d/2+.004), h-.060), (w/2+.016, s*(d/2+.004), h-.060), .056, .020, wood, "beam0", up=(0, s, 0), arris=.004, col=col*.95)
         craft.member(m, (s*(w/2+.006), -d/2, h-.060), (s*(w/2+.006), d/2, h-.060), .056, .020, wood, "beam0", up=(s, 0, 0), arris=.004, col=col*.95)
-    iron = lambda a, b, up, wd=.058: craft.member(m, a, b, wd, .010, IRON, "plate", arris=0, up=up, col=.72)
+    iron = lambda a, b, up, wd=.066, t=.014: craft.member(m, a, b, wd, t, IRON, "worn" if t < .014 else "plate", arris=.0025, up=up, col=.95 if t >= .014 else .62)
     for x in (-w*.30, w*.30):
         f, b = -d/2-.016, d/2+.016
         iron((x, f+.013, .02), (x, f+.013, lid-.002), (0, -1, 0))
@@ -316,23 +316,32 @@ def trunk(w=.95, d=.52, h=.50, seed=0, wood=WOOD, col=.86):
         iron((x, f, h+.003), (x, b, h+.003), (0, 0, 1))
         for z in np.linspace(.05, lid-.04, 4):          # two rivets abreast, all the way
             for e in (-.016, .016):
-                rivet(m, V(x+e, f+.007, z), (0, -1, 0), .0085, .95)
+                rivet(m, V(x+e, f+.006, z), (0, -1, 0), .0105, 1.15)
         for y in np.linspace(f+.04, b-.04, 5):
             for e in (-.016, .016):
-                rivet(m, V(x+e, y, h+.008), Z, .0085, .95)
+                rivet(m, V(x+e, y, h+.010), Z, .0105, 1.15)
     for s in (-1, 1):          # corners
-        for z in (.060, lid-.050):
-            iron((s*(w/2-.080), -d/2-.003, z), (s*(w/2+.003), -d/2-.003, z), (0, -1, 0), .085)
-            iron((s*(w/2+.003), -d/2-.003, z), (s*(w/2+.003), -d/2+.08, z), (s, 0, 0), .085)
-            for e, q in ((.022, -.024), (.022, .024), (.062, 0)):
-                rivet(m, V(s*(w/2-e), -d/2-.008, z+q), (0, -1, 0), .0085, .95)
-                rivet(m, V(s*(w/2+.008), -d/2+e, z+q), (s, 0, 0), .0085, .95)
+        iron((s*(w/2-.024), -d/2-.004, .004), (s*(w/2-.024), -d/2-.004, lid-.002), (0, -1, 0), .056)          # an angle up each corner, and a foot to it
+        iron((s*(w/2+.004), -d/2+.024, .004), (s*(w/2+.004), -d/2+.024, lid-.002), (s, 0, 0), .056)
+        for z in (.046,):
+            iron((s*(w/2-.125), -d/2-.007, z), (s*(w/2+.006), -d/2-.007, z), (0, -1, 0), .084, .0139)
+            iron((s*(w/2+.007), -d/2-.007, z), (s*(w/2+.007), -d/2+.125, z), (s, 0, 0), .084, .0139)
+        iron((s*(w/2-.10), -d/2-.016, h-.055), (s*(w/2+.024), -d/2-.016, h-.055), (0, -1, 0), .070, .0139)          # and one on the lid's own corner
+        iron((s*(w/2+.020), -d/2-.018, h-.055), (s*(w/2+.020), -d/2+.09, h-.055), (s, 0, 0), .070, .0139)
+        for e, z in ((.024, .30), (.024, .18), (.024, .032), (.066, .060), (.105, .034)):
+            rivet(m, V(s*(w/2-e), -d/2-(.013 if z < .08 else .010), z), (0, -1, 0), .0100, 1.15)
+            rivet(m, V(s*(w/2+(.013 if z < .08 else .010)), -d/2+e, z), (s, 0, 0), .0100, 1.15)
+        for e in (.016, .075):
+            rivet(m, V(s*(w/2-e), -d/2-.022, h-.055), (0, -1, 0), .0095, 1.15)
         craft.rope(m, [V(s*(w/2+o), y, h*z) for y, z, o in ((-.10, .62, .0), (-.09, .56, .035), (0, .47, .055), (.09, .56, .035), (.10, .62, .0))], .013, REED, sides=6, col=.9)
-    nail_plate(m, (0, -d/2-.002, lid-.085), (0, -1, 0), Z, .165, .135, .008, 0, .60)          # the lock's plate, its keyhole, the hasp that comes down over it, staple and ring
-    for x in (-.050, .050):
-        for z in (-.060, .060):
-            rivet(m, V(x, -d/2-.010, lid-.085+z), (0, -1, 0), .0075, .95)
-    iron((0, -d/2-.026, h-.02), (0, -d/2-.018, lid-.100), (0, -1, 0), .050)
+    nail_plate(m, (0, -d/2-.002, lid-.085), (0, -1, 0), Z, .185, .170, .010, 0, 1.)          # the lock's plate, its keyhole, the hasp that comes down over it, staple and ring
+    for x in (-.066, .066):
+        for z in (-.062, .062):
+            rivet(m, V(x, -d/2-.012, lid-.085+z), (0, -1, 0), .0095, 1.15)
+    iron((0, -d/2-.019, h+.006), (0, -d/2-.020, h-.075), (0, -1, 0), .092)          # the hasp's own plate on the lid, then the hasp
+    for x in (-.032, .032):
+        rivet(m, V(x, -d/2-.027, h-.050), (0, -1, 0), .0095, 1.15)
+    iron((0, -d/2-.033, h-.03), (0, -d/2-.022, lid-.110), (0, -1, 0), .054)
     craft.turned(m, (0, -d/2-.020, lid-.100), (0, -1, 0), [(0, .030), (.008, .030), (.009, .004)], IRON, "plate", 12, .8)
     for z in (h-.035, lid+.012):
         rivet(m, V(0, -d/2-.030, z), (0, -1, 0), .009, .95)
@@ -701,7 +710,7 @@ def nail_plate(m, at, out, along, l, w, t=.010, bolts=2, col=.62):
     k = w*.22
     O = [(-l/2+k, -w/2), (l/2-k, -w/2), (l/2, -w/2+k), (l/2, w/2-k), (l/2-k, w/2), (-l/2+k, w/2), (-l/2, w/2-k), (-l/2, -w/2+k)]
     P = lambda x, y, z, f=1.: at+a*x*f+b*y*f+n*z
-    uv = lambda x, y: (x/IRON.metres+.37, float(IRON.v("plate", .5+.8*y/max(w, .05)/2)))
+    uv = lambda x, y: (x/IRON.metres+.64, float(IRON.v("plate", .5+.8*y/max(w, .05)/2)))
     top, rim = [P(x, y, t, .95) for x, y in O], [P(x, y, 0) for x, y in O]
     m.poly(IRON.mat, top, [uv(x, y) for x, y in O], col)
     for i in range(8):
@@ -718,7 +727,7 @@ def brace(m, foot, head, out, w=.12, wood=WOOD, curve=.16, plates=True, col=.9, 
     o = V(*out)
     n = 7
     P = [a+(b-a)*t+(V(*[(b-a)[0], (b-a)[1], 0])*-1+Z*0)*curve*math.sin(math.pi*t) for t in np.linspace(0, 1, n)]
-    craft.bent(m, P, w, w*1.1, wood, "beam0", up=o, arris=.018, col=col)
+    craft.bent(m, P, w, w*1.1, wood, "beam0", up=o, arris=.018, col=col, fine=True)
     if plates:
         for p, q in ((P[0], P[1]), (P[-1], P[-2])):
             d = unit(q-p)

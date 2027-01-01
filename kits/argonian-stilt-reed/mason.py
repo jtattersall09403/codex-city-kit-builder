@@ -594,7 +594,9 @@ def stones(m, path, out, wide, deep, long=.34, col=1., seed=0, n=3, gap=.006, **
 def aedicule(w=.62, h=1.05, up=1.05, d=.26, seed=0, frame=.15, col=(.80, .74, .63)):
     """A niche out of a drowned villa set into a plaster wall: a round-headed hollow lined with stone, jambs of long worn blocks, a ring of wedges over them, and one thick sill with its edges gone.
     Back at y = 0, its sill's top at z = up. 3,400 triangles."""
+    import trove
     m = Mesh()
+    S = trove.PITTED
     r, c = w/2, np.array(col)
     zs = up+h-r-frame
     A = np.linspace(0, math.pi, 15)
@@ -608,13 +610,13 @@ def aedicule(w=.62, h=1.05, up=1.05, d=.26, seed=0, frame=.15, col=(.80, .74, .6
     m.poly("SrBrick", B, [(p[0]/4+.2, p[2]/4+.1) for p in B], (.52, .44, .40))
     for q in (-1, 1):
         x = q*(r+frame/2)
-        stones(m, [V(x, 0, up), V(x, 0, zs)], (0, -1, 0), frame, d+.035, .30, c, seed+q+3, 4)
+        stones(m, [V(x, 0, up), V(x, 0, zs)], (0, -1, 0), frame, d+.035, .30, c, seed+q+3, 4, gap=.010, rough=.030, round_=20., stock=S)
     n = 9
     for i in range(n):
         a = math.pi*(i+.5)/n
         o = V(-math.cos(a), 0, math.sin(a))
         L = (r+frame/2)*math.pi/n+.003
-        dressed(m, V(0, -(d+.035)/2, zs)+o*(r+frame/2), np.cross(o, V(0, -1, 0)), o, (0, -1, 0), (L-.005, frame, d+.035), frame/2/(r+frame/2), c, seed*31+i+50, 4, 22., .012)
-    dressed(m, V(0, -(d+.12)/2, up-.055), V(1, 0, 0), Z, V(0, -1, 0), (w+2*frame+.13, .11, d+.12), 0, c*.96, seed+77, 9, 16., .022)
+        dressed(m, V(0, -(d+.035)/2, zs)+o*(r+frame/2), np.cross(o, V(0, -1, 0)), o, (0, -1, 0), (L-.005, frame, d+.035), frame/2/(r+frame/2), c, seed*31+i+50, 4, 22., .020, S, chips=1)
+    dressed(m, V(0, -(d+.12)/2, up-.055), V(1, 0, 0), Z, V(0, -1, 0), (w+2*frame+.13, .11, d+.12), 0, c*.96, seed+77, 7, 16., .026, S, chips=2)
     m.solid((0, -d/2, up+h/2), (w+2*frame, d, h))
     return m

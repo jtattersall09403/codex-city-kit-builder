@@ -51,3 +51,10 @@
 | Green leaf cards for damp on brick | `mason.stain`: the wall's own colour goes dark and green from its foot up; a few low tufts besides |
 | A bust's curls and folds vanished at four paces | Cut deeper than true, darkened in their hollows (`marble(deep=)`), and the bust a third larger than life |
 | Two lamps of our own beside the game's hung lamps lit a cook eight times | Our lamp takes the held one's place: count what reaches each fire with `rooms.py` |
+| A net shaped by a formula over what lay under it, and a heap of folded cloths, both read as wire or a veil | `lite/netting.py`: let go and settled (`thrown` over the boards and each shell, nothing past the edge; `heap`; `trove.floats` tied at eight points under a roof, or it bellies to half its width) |
+| A lantern's hide from a sheet of many pieces read as painted squiggles | `SrAmber`: one round of hide, clouds and three laced seams, the lamp's own light in the sheet |
+| Frames of plain brass moulding with leaves stuck on were bent bars | `SrGilt` with `finery.gilt`: the carving is in the sheet, the profile in the moulding, a leaf over each mitre |
+| A rolled carpet drawn as a cylinder was a printed tube | `finery.roll`: the last turn lifted with its fringe, drawn in at its cords, pale warp ends and dark gaps in the spiral |
+| Straw on cards was a yellow cloth | `trove.straw`: 250 crossed stalks, dark at the bottom, over a dark bed |
+| Pitted stone with black pits was spotted like a leopard at six metres | Pits half as dark and deep in the relief: the light draws them |
+| The chamfer of a bent timber drew one hair of grain across its whole width | `craft.bent(fine=True)` |

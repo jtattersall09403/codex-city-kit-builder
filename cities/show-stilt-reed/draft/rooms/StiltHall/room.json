@@ -1632,28 +1632,28 @@
    "slot": null,
    "position": [
     -1.35,
-    -2.1543,
+    -2.1835,
     2.99
    ],
-   "yaw": 1.671631,
+   "yaw": 3.95389,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: herb 0"
   },
   {
-   "id": "stilt-reed/104c852a6d4ed3d8",
-   "mesh": "ARGSrdHungGarlic1",
+   "id": "stilt-reed/f3b03e18b621e5e5",
+   "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.9954,
+    -1.9521,
     2.99
    ],
-   "yaw": 5.543546,
+   "yaw": 3.575679,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs, floats and onions 33: garlic 1"
+   "what": "StiltHall: herbs, floats and onions 33: onion 1"
   },
   {
    "id": "stilt-reed/817a8bfad03dd55f",
@@ -1662,10 +1662,10 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.8508,
+    -1.8045,
     2.99
    ],
-   "yaw": 2.475719,
+   "yaw": 3.201673,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: rush 2"
@@ -1677,10 +1677,10 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.6685,
+    -1.6568,
     2.99
    ],
-   "yaw": 6.431417,
+   "yaw": 4.120164,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: poppy 3"
@@ -1692,28 +1692,28 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.4979,
+    -1.4271,
     2.99
    ],
-   "yaw": 5.051289,
+   "yaw": 5.755309,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: herb 4"
   },
   {
-   "id": "stilt-reed/34e734bd2165f381",
-   "mesh": "ARGSrdHungGarlic1",
+   "id": "stilt-reed/a2332058ddecba1e",
+   "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.35,
-    -1.3011,
+    -1.3256,
     2.99
    ],
-   "yaw": 4.625605,
+   "yaw": 3.755789,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs, floats and onions 33: garlic 5"
+   "what": "StiltHall: herbs, floats and onions 33: onion 5"
   },
   {
    "id": "stilt-reed/75be833a8749e333",
@@ -1722,10 +1722,10 @@
    "slot": null,
    "position": [
     -1.35,
-    -1.0765,
+    -1.0992,
     2.99
    ],
-   "yaw": 2.573906,
+   "yaw": 3.322497,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: rush 6"
@@ -1737,10 +1737,10 @@
    "slot": null,
    "position": [
     -1.35,
-    -0.9435,
+    -0.9579,
     2.99
    ],
-   "yaw": 6.539742,
+   "yaw": 6.569624,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: herbs, floats and onions 33: poppy 7"
@@ -1946,11 +1946,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.4021,
-    -0.8204,
+    -0.3995,
+    -0.8202,
     2.94
    ],
-   "yaw": 5.195768,
+   "yaw": 1.962568,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: fish 0"
@@ -1961,11 +1961,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.2757,
-    -0.8078,
+    -0.3092,
+    -0.8111,
     2.94
    ],
-   "yaw": 3.922494,
+   "yaw": 1.04418,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: poppy 1"
@@ -1976,29 +1976,29 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.1603,
-    -0.7962,
+    -0.1479,
+    -0.7949,
     2.94
    ],
-   "yaw": 2.485148,
+   "yaw": 3.38128,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: fish 2"
   },
   {
-   "id": "stilt-reed/69b03bdc92462526",
-   "mesh": "ARGSrdHungGarlic1",
+   "id": "stilt-reed/880deafaf3f0ed8b",
+   "mesh": "ARGSrdHungRush1",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.002,
-    -0.7799,
+    -0.0014,
+    -0.7802,
     2.94
    ],
-   "yaw": 6.310913,
+   "yaw": 4.059297,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 37: garlic 3"
+   "what": "StiltHall: fish over the long table 37: rush 3"
   },
   {
    "id": "stilt-reed/3ba116ee2d9d7d39",
@@ -2006,11 +2006,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.1761,
-    -0.7624,
+    0.1377,
+    -0.7663,
     2.94
    ],
-   "yaw": 0.781284,
+   "yaw": 6.27009,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: herb 4"
@@ -2021,11 +2021,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.2806,
-    -0.7519,
+    0.2923,
+    -0.7508,
     2.94
    ],
-   "yaw": 2.9238,
+   "yaw": 1.71526,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: fish 5"
@@ -2036,11 +2036,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.4628,
-    -0.7337,
+    0.4412,
+    -0.7358,
     2.94
    ],
-   "yaw": 3.435523,
+   "yaw": 2.71317,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: poppy 6"
@@ -2051,29 +2051,29 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.617,
-    -0.7182,
+    0.5758,
+    -0.7223,
     2.94
    ],
-   "yaw": 1.508529,
+   "yaw": 4.464463,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: fish 7"
   },
   {
-   "id": "stilt-reed/ae8883c398b5aa23",
-   "mesh": "ARGSrdHungGarlic0",
+   "id": "stilt-reed/321f9eaa97c7eb63",
+   "mesh": "ARGSrdHungRush0",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.7415,
-    -0.7057,
+    0.7253,
+    -0.7073,
     2.94
    ],
-   "yaw": 4.435679,
+   "yaw": 5.228029,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 37: garlic 8"
+   "what": "StiltHall: fish over the long table 37: rush 8"
   },
   {
    "id": "stilt-reed/e9afbd7e93729598",
@@ -2081,11 +2081,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.9021,
-    -0.6896,
+    0.8503,
+    -0.6948,
     2.94
    ],
-   "yaw": 1.742481,
+   "yaw": 1.580766,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: herb 9"
@@ -2096,11 +2096,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.0511,
-    -0.6746,
+    1.0078,
+    -0.679,
     2.94
    ],
-   "yaw": 0.605994,
+   "yaw": 5.992668,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
    "what": "StiltHall: fish over the long table 37: fish 10"

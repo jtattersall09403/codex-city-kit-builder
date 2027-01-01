@@ -107,7 +107,7 @@
    "position": [
     -0.6,
     2.42,
-    0.13,
+    0.10500000000000001,
     3.141592653589793
    ],
    "extent": [
@@ -123,7 +123,7 @@
    "position": [
     -0.6,
     2.42,
-    0.505,
+    0.53125,
     3.141592653589793
    ],
    "extent": [
@@ -139,7 +139,7 @@
    "position": [
     -0.6,
     2.42,
-    0.88,
+    0.9575,
     3.141592653589793
    ],
    "extent": [
@@ -155,7 +155,7 @@
    "position": [
     -0.6,
     2.42,
-    1.255,
+    1.38375,
     3.141592653589793
    ],
    "extent": [
@@ -171,7 +171,7 @@
    "position": [
     -0.6,
     2.42,
-    1.63,
+    1.81,
     3.141592653589793
    ],
    "extent": [
@@ -225,6 +225,22 @@
    "extent": [
     1.0899999999999999,
     0.27999999999999997,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "in-tray",
+   "role": "top",
+   "position": [
+    -0.86,
+    0.72,
+    0.9359999999999999,
+    3.201592653589793
+   ],
+   "extent": [
+    0.33,
+    0.22,
     0.03
    ],
    "built": true
@@ -672,7 +688,7 @@
    "what": "RoseHouse: a shelf: vases with the weed still on 2"
   },
   {
-   "id": "stilt-reed/f57a6e53a45119f2",
+   "id": "stilt-reed/9d8cc812899e6931",
    "mesh": "ARGSrdDRoseHouseRack",
    "type": "STAT",
    "slot": null,
@@ -684,7 +700,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a rack: what the water gave back, for sale 3"
+   "what": "RoseHouse: a dealer's bookcase: what the water gave back, for sale 3"
   },
   {
    "id": "stilt-reed/690f334fb07aad8a",
@@ -1002,7 +1018,22 @@
    "what": "RoseHouse: scales for gold, screwed to the counter 20"
   },
   {
-   "id": "stilt-reed/0dff0c390a9544d4",
+   "id": "stilt-reed/88340e2705ed4a2d",
+   "mesh": "ARGSrdDRoseHouseTray",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.86,
+    0.72,
+    0.95
+   ],
+   "yaw": 0.06,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: a sorting tray 21"
+  },
+  {
+   "id": "stilt-reed/1796479a7e0a07d3",
    "mesh": "ARGSrdDRoseHouseHangB",
    "type": "STAT",
    "slot": null,
@@ -1014,10 +1045,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a cloth over her stock 21"
+   "what": "RoseHouse: a cloth over her stock 22"
   },
   {
-   "id": "stilt-reed/df6b071500eadc3e",
+   "id": "stilt-reed/51b91b51355cf3d0",
    "mesh": "ARGSrdDRoseHouseLineB",
    "type": "STAT",
    "slot": null,
@@ -1029,7 +1060,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: shells 22"
+   "what": "RoseHouse: shells 23"
   }
  ]
 }

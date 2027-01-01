@@ -4,7 +4,6 @@
     trove.mattress(1.96, .88, .19)           # striped tick over reed: it swallows a held pallet that lies inside it
     trove.throw(1.1, .84, .30)               # a blanket kicked down a bed, over its edge at -y
     trove.lining(1.2, 4.1, .72)              # boards round a stair hole, wet to a line, weed on them
-    trove.netheap(1.0, .8, .34)              # a net dropped: cloths in folds and the thick gathers between them
     PITTED                                   # a stock of old limestone for mason.dressed / stones (stock=)
 
 Sheets: SrAmber (a round of hide with a lamp behind it), SrPitted (a metre of worn limestone), SrTick (half a metre of striped ticking)."""
@@ -26,7 +25,7 @@ def amber(n=1024):
     """One round of scraped hide for a lantern, u once round it: clouds of thick and thin, three laced seams, smoke at its top and foot, and the lamp low behind it."""
     nz = lambda s, lo, hi, be=1.5: field.noise(s, lo, hi, be, shape=(n, n))
     y, x = (np.mgrid[0:n, 0:n]+.5)/n
-    c, h, thick, v = hide._skin(hide.Hide(base=(190, 146, 92), dark=(92, 54, 30), veins=0., smoke=.25, seed=61), n, (n, n))
+    c, h, thick, v = hide._skin(hide.Hide(base=(168, 116, 62), dark=(80, 44, 22), veins=0., smoke=.25, seed=61), n, (n, n))
     cloud = sm(nz(5, 1, 7)+.45*nz(6, 6, 26), -1.3, 1.7)
     fine = nz(7, 30, 160, .8)
     s = np.abs((x*3+.5+.012*nz(8, 1, 6)) % 1-.5)/3          # how far from a seam
@@ -38,7 +37,7 @@ def amber(n=1024):
     lamp = np.exp(-((y-.60)/.34)**2)*.78+.22
     t = np.clip(lamp*(.50+.55*cloud+.05*fine)*(1-.85*dark)*(1-.8*seam), 0, 1)
     t = np.where(thong, t*.35, t)
-    glow = np.stack([t*1.0, t**1.45*.56, t**2.3*.20], -1)
+    glow = np.stack([t*1.0, t**1.6*.50, t**2.7*.13], -1)
     c = mix(c, lin((70, 42, 24)), dark)
     return c.clip(0, 1).astype('f4'), (h*.6+.0016*edge-.002*seam+.003*thong+.0012*crease).astype('f4'), np.full((n, n), .22, 'f4'), 1., None, glow.clip(0, 1).astype('f4')
 
@@ -48,17 +47,17 @@ def pitted(n=1024):
     nz = lambda s, lo, hi, be=1.5: field.noise(s, lo, hi, be, shape=(n, n))
     big, mid, fine = nz(31, 1, 6), nz(32, 5, 30), nz(33, 40, 300, .6)
     many = sm(nz(34, 2, 9), -.9, 1.2)                         # the rock is sounder in some places
-    deep = sm(nz(35, 9, 42, .9), .75, 1.7)*many
+    deep = sm(nz(35, 9, 42, .9), .95, 2.0)*many
     small = sm(nz(36, 40, 130, .5), 1.15, 2.1)*(.35+.65*many)
     pin = sm(nz(37, 120, 400, .2), 1.9, 2.8)
     vein = np.exp(-(nz(38, 2, 14, 1.5)/.022)**2)*sm(nz(39, 1, 6), .0, 1.2)
     h = .006*big+.0035*mid+.0007*fine-.0130*deep-.0055*small-.0016*pin-.0060*vein
-    c = mix(np.broadcast_to(lin((168, 156, 130)), (n, n, 3)), lin((196, 184, 158)), sm(mid+.5*fine, -1., 1.6))
+    c = mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((186, 178, 160)), sm(mid+.5*fine, -1., 1.6))
     c = mix(c, lin((126, 116, 98)), .65*sm(big+.3*mid, .2, 1.8))
     c = mix(c, lin((150, 118, 76)), .45*sm(nz(40, 2, 10), .8, 2.1))
     c = mix(c, lin((112, 120, 84)), .50*sm(nz(41, 3, 24)+.4*fine, 1.2, 2.2))
     c = c*(1+.12*fine)[..., None]
-    c = mix(c, lin((54, 46, 36)), np.clip(.80*deep+.62*small+.45*pin+.55*vein, 0, .88))
+    c = mix(c, lin((54, 46, 36)), np.clip(.46*deep+.34*small+.25*pin+.28*vein, 0, .55))
     return *field.develop(c.clip(0, 1), h.astype('f4'), np.full((n, n), .16, 'f4'), 1., 'plaster', 1.), 1.
 
 
@@ -282,7 +281,7 @@ def weedbed(r=1.4, tall=(.5, 1.5), n=70, seed=0, col=(.24, .36, .15)):
     return m
 
 
-def moss(a, b, out, n=34, seed=0, long=(.16, .55), col=(.34, .48, .18)):
+def moss(a, b, out, n=34, seed=0, long=(.16, .55), col=(.34, .48, .18), wide=(.018, .042), seg=6):
     """Soft weed over the edge of a stone from a to b: fronds that lie back on its top, turn over the edge and hang with a bend, in tufts of three to six. 4,000 triangles."""
     m = Mesh()
     R = chance(("moss", seed))
@@ -291,8 +290,36 @@ def moss(a, b, out, n=34, seed=0, long=(.16, .55), col=(.34, .48, .18)):
         p, k = a+(b-a)*R.random(), R.randrange(3, 7)
         for _ in range(k):
             q = p+unit(b-a)*R.gauss(0, .07)
-            frond(m, q-o*.05+Z*.012, o*1.1+Z*.1+unit(b-a)*R.uniform(-.4, .4), R.uniform(*long), R.uniform(.018, .042), o+Z*.8, R, np.array(col)*R.uniform(.6, 1.35), 6, fall=.34)
+            frond(m, q-o*.05+Z*.012, o*1.1+Z*.1+unit(b-a)*R.uniform(-.4, .4), R.uniform(*long), R.uniform(*wide), o+Z*.8, R, np.array(col)*R.uniform(.6, 1.35), seg, fall=.34*6/seg)
         n -= k
+    return m
+
+
+# ------------------------------------------------------------------------------------------------------------- nets
+def floats(w=2.6, d=1.7, sag=.6, seed=0, balls=((.40, .42, .12), (.66, .60, .10)), cell=.11):
+    """A net slung under a roof by its corners at z = 0 with glass floats lying in its belly, each sunk where it pulls the twine down. balls: (u, v, how big). 3,500 triangles."""
+    import finery
+    import hang
+    m = Mesh()
+    R = chance(("floats", seed))
+    nt, k = finery.netting, 1+1.5*(sag/max(min(w, d), .3))**2          # netting.hammock by its four corners bellies to half its width: this one is tied at the middle of each side as well
+    n, r_ = round(w*k/cell)//2*2, round(d*k/cell)//2*2
+    u, v = np.meshgrid(np.linspace(-.5, .5, n+1), np.linspace(-.5, .5, r_+1))
+    P = np.stack([u*w, v*d, -.3*sag*np.cos(math.pi*u)*np.cos(math.pi*v)], -1)+np.array([[[R.gauss(0, .006) for _ in range(3)] for _ in range(n+1)] for _ in range(r_+1)])
+    pin = np.zeros(P.shape[:2], bool)
+    for i, j in ((0, 0), (0, n//2), (0, n), (r_//2, 0), (r_//2, n), (r_, 0), (r_, n//2), (r_, n)):
+        pin[i, j] = True
+        P[i, j] = V(u[i, j]*w, v[i, j]*d, R.uniform(-.05, .05))
+        craft.rope(m, [P[i, j], P[i, j]+Z*.14], .008, REED, sides=4, tail=False)
+    P = nt.settle(P, (d*k/r_, w*k/n), pin)
+    for u_, v_, r in balls:
+        P[..., 2] -= r*.9*np.exp(-(((u+.5-u_)*w)**2+((v+.5-v_)*d)**2)/(r*1.5)**2)*~pin
+    nt.lay(m, P, finery.TWINE, 1., 1.2, False, (w*k, d*k))
+    for q in (P[0], P[-1], P[:, 0], P[:, -1]):
+        craft.rope(m, list(q[::2]), .007, REED, sides=4, tail=False)
+    for u, v, r in balls:
+        q = P[round(v*(P.shape[0]-1)), round(u*(P.shape[1]-1))]
+        hang.glassball(m, q+Z*r*.92, r, R.choice([(.40, .95, .70), (.45, .80, .95), (.55, .95, .62)]), True)
     return m
 
 
@@ -327,82 +354,129 @@ def garlic(m, q, R, s=1.):
     for k in range(11):
         a, r = k*2.2, R.uniform(.022, .030)*s
         o = V(math.cos(a), math.sin(a), 0)*.010*s
-        craft.turned(m, q+o-Z*(.05+.033*k)*s, unit(o/(.010*s)-Z*.9), [(0, r*.18), (r*.4, r*.35), (r*.9, r*.92), (r*1.5, r), (r*1.9, r*.6), (r*2.02, .002)], BEAST, "bone", 8, np.array([.80, .68, .54])*R.uniform(.7, 1.05))
+        craft.turned(m, q+o-Z*(.05+.033*k)*s, unit(o/(.010*s)-Z*.9), [(0, r*.18), (r*.4, r*.35), (r*.9, r*.92), (r*1.5, r), (r*1.9, r*.6), (r*2.02, .002)], BEAST, "bone", 8, np.array([.66, .48, .36])*R.uniform(.55, 1.05))
 
 
 DRY = dict(poppy=(poppies,), rush=(rushes,), garlic=(garlic,))          # hang.HARVEST counts their shapes, hang.AS names the item each is
 
 
-# ------------------------------------------------------------------------------------------------------------- nets
-def bunched(m, P, r=.035, col=1., seed=0, dense=.8):
-    """Net gathered in the hand and let go: a thick soft roll of it along a path, puckered lengthwise, no two hands of it as thick."""
-    import finery
-    P = np.asarray(P, float)
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    n = max(5, round(s[-1]/.055))
-    T = np.linspace(0, s[-1], n)
-    Q = np.stack([np.interp(T, s, P[:, i]) for i in range(3)], 1)
-    D = np.gradient(Q, axis=0)
-    D /= np.linalg.norm(D, axis=1)[:, None]
-    X = np.cross(D, Z)
-    X /= np.maximum(np.linalg.norm(X, axis=1), 1e-6)[:, None]
-    Y = np.cross(X, D)
-    A = np.linspace(0, math.tau, 10)
-    R_ = r*(1+.22*np.sin(T*23+seed)+.16*np.sin(T*41+2*seed))*np.clip(np.minimum(T, s[-1]-T)/.06+.35, .35, 1)
-    k = 1+.26*np.sin(4*A[None]+T[:, None]*6+seed)
-    G = Q[:, None]+(R_[:, None]*k)[..., None]*(np.cos(A)[None, :, None]*X[:, None]+.72*np.sin(A)[None, :, None]*Y[:, None])
-    C = (.50+.60*(k-.74)/.52)*(.62+.40*np.sin(A)[None])
-    f = finery._up
-    o = G[n//2, 2]-Q[n//2]
-    a, b = _run(G)
-    fl = bool(np.cross(G[n//2, 3]-G[n//2, 2], G[n//2+1, 2]-G[n//2, 2]) @ o < 0)
-    m.grid(finery.NET, G, np.stack([(a+b)*2*dense*.7, (b-a)*2*dense*.7], -1), C.clip(.2, 1.2)[..., None]*np.ones(3)*col, True, flip=fl)
+# ------------------------------------------------------------------------------------------------------------- a dealer's room
+def gilding(n=1024):
+    """A quarter of a metre of carved and gilded moulding, laid out flat. Upper half, across the run from the sight to the back: pearls, a hollow of leaves, a torus of laid leaf bound with ribbon, a plain back. Lower half: plain leaf-gold.
+    The gold is worn to its red ground where it stands proud and holds dirt where it is deep."""
+    nz = lambda s, lo, hi, be=1.5: field.noise(s, lo, hi, be, shape=(n, n))
+    v, u = (np.mgrid[0:n, 0:n]+.5)/n          # v down: 0 is the top of the sheet
+    t = 1-v*2                                 # over the upper half: 1 at the top, 0 at its foot
+    h, dark = np.zeros((n, n)), np.zeros((n, n))
+    inside = lambda a, b: sm(t, a, a+.012)*(1-sm(t, b-.012, b))
+    k = (u*20) % 1-.5                          # pearls
+    q = np.hypot(k*.0125, (t-.085)*.125)/.0060
+    w = inside(.02, .15)
+    h += w*.0042*np.sqrt(np.clip(1-q*q, 0, 1))
+    dark += w*np.clip(q-.55, 0, 1)
+    x = (u*8) % 1-.5                           # leaves standing in the hollow, each with its rib and lobes, a dart between
+    y = np.clip((t-.26)/.34, 0, 1)
+    half = .47*np.sqrt(np.clip(1-((y-.36)/.66)**2, 0, 1))*(1+.13*np.cos(y*math.pi*2*3.5))
+    e = np.abs(x)/np.maximum(half, 1e-3)
+    w = inside(.25, .62)
+    body = np.sqrt(np.clip(1-e**2.2, 0, 1))
+    rib = np.exp(-(x/.035)**2)
+    vein = np.cos((y*3.5+np.abs(x)*1.9)*math.pi*2)*np.clip(1-e, 0, 1)
+    h += w*(.0038*body-.0016*rib*(y < .9)+.0007*vein*body)
+    dark += w*(np.clip(e-.72, 0, .5)*1.9+.55*rib*(y < .9)+.25*np.clip(-vein, 0, 1)*body)
+    d_ = np.abs((u*8) % 1-np.round((u*8) % 1))
+    h += w*.0024*np.clip(1-d_/.07, 0, 1)*sm(y, .45, .7)
+    y = (t-.78)/.12                            # a torus of leaves laid along it, a ribbon round it
+    z = (u*10+.42*np.abs(y)) % 1
+    w = inside(.66, .91)
+    lap = z*np.clip(1.15-np.abs(y)**3, 0, 1)
+    h += w*(.0030*lap-.0012*np.exp(-(y/.10)**2))
+    dark += w*(.9*np.exp(-(z/.13)**2)+.45*np.exp(-(y/.09)**2)+.5*np.clip(np.abs(y)-.85, 0, .5))
+    r = (u*2+.10*y) % 1
+    rib = w*np.exp(-((r-.5)/.045)**6)
+    h, dark = h*(1-rib)+rib*(.0040+.0006*np.cos(r*math.pi*2*40)), dark*(1-rib)+rib*.05
+    dark += .8*sum(np.exp(-((t-a)/.010)**2) for a in (.155, .245, .63, .655, .915))*(v < .5)
+    h, dark = np.where(v < .5, h, 0), np.where(v < .5, dark, .05)
+    proud = np.clip((h-field.blur(h, 9))/.0012, 0, 1)
+    wear = sm(nz(11, 3, 26)+.5*nz(12, 30, 160, .8), .35, 1.5)
+    c = mix(np.broadcast_to(lin((196, 144, 58)), (n, n, 3)), lin((224, 180, 92)), sm(nz(13, 2, 16), -.8, 1.4))
+    c = mix(c, lin((134, 58, 34)), np.clip(wear*(.30+.75*proud), 0, .85))          # bole
+    c = mix(c, lin((96, 72, 48)), .5*sm(nz(14, 20, 120, .9), 1.5, 2.3))
+    c = mix(c, lin((38, 24, 12)), np.clip(dark*.95, 0, .93))
+    c = c*(1+.10*nz(15, 60, 300, .5))[..., None]
+    gleam = np.clip(.62-.5*wear-.5*dark, .06, .7)
+    return c.clip(0, 1).astype('f4'), (h+.00025*nz(16, 30, 200, .8)).astype('f4'), gleam.astype('f4'), .25
 
 
-def netheap(w=1.0, d=.8, h=.34, seed=0, corks=7, col=1., dense=.72):
-    """A wet net where it was let fall. Its heap is one cloth in folds that lean and double over, a dark one close under it; thick gathers of it lie across and run out on the boards; the head rope with its corks is over all.
-    5,500 triangles."""
+GILT = craft.Stock("SrGilt", dict(mould=(0., .5), plain=(.52, .98)), .25, "wood")
+stock.PAINT["SrGilt"], stock.SIZE["SrGilt"], stock.LOOKS["SrGilt"] = (gilding, .25), 1024, dict(gloss=70, spec=.9, solid="wood")
+stock.mesh.TILE["SrGilt"] = .25
+
+
+def straw(m, w, d, z, swell=.07, seed=0, n=250, col=(1., .84, .50)):
+    """Packing straw in a box of w by d: a dark bed, then whole stalks crossed over each other with the dark between them, bent, a few standing out over the edge. 12 triangles a stalk."""
+    R = chance(("straw", seed))
+    u, v = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 7))
+    bump = lambda x, y: z+swell*max(0., 1-abs(2*x/w)**2.6)*max(0., 1-abs(2*y/d)**2.6)+.012*math.sin(17*x+seed)*math.sin(19*y)
+    G = np.array([[(x, y, bump(x, y)-.022) for x in np.linspace(-w/2, w/2, 9)] for y in np.linspace(-d/2, d/2, 7)])
+    _faced(m, "SrFine", G, _fine("straw", .2+.6*u, .2+.6*v), (.44, .34, .19), Z)
+    for k in range(n):
+        q = k/n
+        x, y, a, L = R.uniform(-.47, .47)*w, R.uniform(-.47, .47)*d, R.uniform(0, math.tau), R.uniform(.10, .26)
+        e = V(math.cos(a), math.sin(a), 0)*L/2
+        out = q > .86
+        lift = -.016+.034*q
+        P = [V(x, y, 0)+e*t for t in (-1, 0, 1)]
+        for i, p in enumerate(P):
+            if not out:
+                p[0], p[1] = np.clip(p[0], -w*.49, w*.49), np.clip(p[1], -d*.49, d*.49)
+            p[2] = bump(np.clip(p[0], -w/2, w/2), np.clip(p[1], -d/2, d/2))+lift+R.uniform(-.006, .010)+(.045*R.random() if out and i == 2 else 0)
+        craft.rope(m, P, R.uniform(.0017, .0029), REED, "cane", sides=3, tail=False, col=np.array(col)*(.60+.62*q)*R.uniform(.8, 1.15))
+
+
+def _fine(cell, a, b):
     import finery
+    return finery.uv(cell, a, b)
+
+
+def case(w=1.30, d=.36, h=1.66, n=5, seed=0, W=WOOD, col=.80):
+    """A dealer's open bookcase against a wall at y = 0: two boarded sides, a shelf to each level with a moulded edge, a plaited back in a frame, a plinth and a cornice whose top is a shelf as well.
+    Its levels are levels(h, n), the last one the top of its cornice; empty: what stands there is laid by goods rows."""
+    import house
     m = Mesh()
-    R = chance(("netheap", seed))
-    p = [R.uniform(0, 6.28) for _ in range(8)]
-    n = 41
-    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n))
-    # square to round, so that no row of it closes to a point
-    a, b = u*np.sqrt(1-v*v/2), v*np.sqrt(1-u*u/2)
-    rr = np.hypot(a, b)
-    an = np.arctan2(b, a)
-    out = 1+.13*np.sin(2*an+p[0])+.10*np.sin(3*an+p[1])+.06*np.sin(7*an+p[2])
-    X, Y = a*out*w/2, b*out*d/2
-    def high(X, Y, r_):
-        wx, wy = X+.06*np.sin(Y*9+p[3]), Y+.05*np.sin(X*8+p[4])
-        f = 1-np.abs(np.sin(wx*13+5*wy+p[5]+1.2*np.sin(wy*7)))          # sharp-backed folds, broad between
-        g = 1-np.abs(np.sin(wy*17-6*wx+p[6]))
-        hump = np.clip(1-r_**1.7, 0, 1)
-        two = .75+.25*np.sin(X*7+p[7])*np.cos(Y*6+p[1])
-        return .006+h*hump*two*(.62+.34*f**1.4)+.055*f**1.6*np.clip(1.12-r_, 0, 1)+.030*g**2*np.clip(1.1-r_, 0, 1), f, g
-    H, f, g = high(X, Y, rr)
-    lean = .030*np.sin(wob := X*13+5*Y+p[5])
-    under = np.stack([X*.95, Y*.95, np.maximum(H-.018, .003)], -1)
-    a_, b_ = _run(under[::2, ::2])
-    m.grid(finery.NET, under[::2, ::2], np.stack([a_*2*2.6, b_*2*2.6], -1), .30*col*np.ones(3), True, flip=finery._up(under))
-    top = np.stack([X+lean*(rr < .95), Y+.6*lean*(rr < .95), H], -1)
-    tone = np.clip(.42+.55*f**1.2+.24*g**2+.25*(H/h-.4), .25, 1.2)
-    a_, b_ = _run(top)
-    m.grid(finery.NET, top, np.stack([(a_+b_)*2*dense*.7, (b_-a_)*2*dense*.7], -1), tone[..., None]*np.ones(3)*col, True, flip=finery._up(top))
-    at = lambda x, y: float(high(np.array(x), np.array(y), np.array(math.hypot(x/(w/2), y/(d/2))))[0])
-    for k in range(4):          # the gathers
-        t0, L = R.uniform(0, 6.28), R.uniform(.55, .85)
-        q = [V(w*.5*(.15+.95*t)*math.cos(t0+L*2.2*t+k*1.6), d*.5*(.15+.95*t)*math.sin(t0+L*2.2*t+k*1.6), 0) for t in np.linspace(0, 1, 12)]
-        bunched(m, [V(x[0], x[1], at(x[0], x[1])+.018) for x in q], R.uniform(.026, .040), col*R.uniform(.8, 1.05), seed+k, dense)
-    P = []
-    for i, b0 in enumerate(np.linspace(.6, .6+3.1*math.pi, 52)):          # the head rope
-        r0 = .24+.72*i/51+.08*math.sin(2.3*b0+seed)
-        x, y = w/2*r0*math.cos(b0), d/2*r0*math.sin(b0)
-        P.append(V(x, y, at(x, y)+.016+.02*abs(math.sin(i*.7))))
-    craft.rope(m, P, .0095, REED, sides=5, tail=False, col=(.70, .58, .42))
-    for k in range(corks):
-        i = 2+int((k+.5)*47/corks)
-        finery.cork(m, P[i]+Z*.012, P[i+1]-P[i-1], .023, .060, R.uniform(.55, .9))
-    m.solid((0, 0, h*.3), (w*.7, d*.7, h*.6))
+    Ls = levels(h, n)
+    R = chance(("case", seed))
+    for s in (-1, 1):
+        for k, (y0, y1) in enumerate(((-.004, -d*.52), (-d*.52-.003, -d+.012))):
+            joinery.plank(m, V(s*(w/2-.016), (y0+y1)/2, .0), V(s*(w/2-.016), (y0+y1)/2, h-.03), abs(y1-y0), .030, W, up=(s, 0, 0), col=col*R.uniform(.86, 1.02), seed=seed+k+5*s, nails=0, split=0)
+        joinery.beam(m, V(s*(w/2-.020), -d+.004, 0), V(s*(w/2-.020), -d+.004, h-.03), .054, .026, W, "beam1", up=(0, -1, 0), col=col*1.08, seed=seed+40+s, hewn=.3)          # a stile on its edge
+    house.facing(m, (-w/2+.03, -.012), (w/2-.03, -.012), .10, h-.19, "mat", stock.COAST, seed=seed)
+    for i, z in enumerate(Ls[:-1]):
+        for k in range(2):
+            joinery.plank(m, V(-w/2+.03, -d*(.25+.48*k)-.012, z-.014), V(w/2-.03, -d*(.25+.48*k)-.012, z-.014), d*.48-.006, .028, W, col=col*R.uniform(.9, 1.12), seed=seed+i*2+k+60, nails=0, split=0)
+        joinery.moulding(m, [V(-w/2+.045, -d+.014, z-.026), V(w/2-.045, -d+.014, z-.026)], W, "cove", .024, (0, -1, 0), "beam1", col*1.1)
+    top = Ls[-1]
+    joinery.plank(m, V(-w/2-.03, -d/2-.010, top-.014), V(w/2+.03, -d/2-.010, top-.014), d+.05, .028, W, col=col*1.05, seed=seed+90, nails=0, split=0)
+    path = [V(-w/2, -.01, top-.070), V(-w/2, -d, top-.070), V(w/2, -d, top-.070), V(w/2, -.01, top-.070)]
+    joinery.moulding(m, path, W, "cove", .050, None, "beam1", col*1.1)
+    joinery.beam(m, V(-w/2+.02, -d+.012, .055), V(w/2-.02, -d+.012, .055), .110, .026, W, "beam0", up=(0, -1, 0), col=col, seed=seed+91, hewn=.4)
+    m.solid((0, -d/2, h/2), (w, d, h))
+    return m
+
+
+def levels(h=1.66, n=5):
+    """The top of each shelf of case(), from the lowest up, the last its own top."""
+    return [.135+(h-.135)*i/(n-1) for i in range(n)]
+
+
+def tray(w=.36, d=.26, seed=0, W=WOOD, col=.62):
+    """A dealer's sorting tray: a board, four low rims mitred and rounded, two bars across, a cloth in its foot. Coins and stones are laid in it by goods rows, .016 over its foot."""
+    m = Mesh()
+    joinery.plank(m, V(-w/2+.01, 0, .006), V(w/2-.01, 0, .006), d-.02, .012, W, col=col*.8, seed=seed, nails=0, split=0)
+    for s in (-1, 1):
+        joinery.beam(m, V(-w/2, s*(d/2-.008), .020), V(w/2, s*(d/2-.008), .020), .016, .040, W, "beam1", col=col*1.1, seed=seed+s, hewn=.3)
+        joinery.beam(m, V(s*(w/2-.008), -d/2+.016, .020), V(s*(w/2-.008), d/2-.016, .020), .016, .038, W, "beam1", col=col*1.05, seed=seed+s+5, hewn=.3)
+    u, v = np.meshgrid(np.linspace(0, 1, 7), np.linspace(0, 1, 5))
+    G = np.stack([(u-.5)*(w-.03), (v-.5)*(d-.03), .0145+.0015*np.sin(9*u)*np.sin(7*v)], -1)
+    _faced(m, "SrFine", G, _fine("velvet", .2+.5*u, .38+.24*v), (.9, .8, .75), Z)
     return m

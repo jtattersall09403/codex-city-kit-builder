@@ -244,9 +244,10 @@ def turned(m, at, axis, profile, stock, row, sides=10, col=1., cap=True):
                 m.tris(stock.mat, [ring[0], ring[j], ring[j + 1]], [uv[0], uv[j], uv[j + 1]], col)
 
 
-def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., seed=0, edge=1.1):
+def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., seed=0, edge=1.1, fine=False):
     """A steamed or grown timber: a squared section carried along a curve, the grain following it. 16 triangles a step, 12 for the
-    ends. w across, h in the plane of the bend. taper: how much of the section is left at the far end."""
+    ends. w across, h in the plane of the bend. taper: how much of the section is left at the far end.
+    fine: the chamfer keeps the grain at its own width instead of drawing a hair of it across."""
     P = np.asarray(path, float)
     d = np.diff(P, axis=0)
     s = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
@@ -275,7 +276,8 @@ def bent(m, path, w, h, stock, row, up=(0, 0, 1), arris=.012, taper=1., col=1., 
             j = i + 1
             _quad(m, stock.mat, [at(i, *(a + t * e)), at(j, *(a + t * e)), at(j, *(b - t * e)), at(i, *(b - t * e))], [(u[i] + .37 * z, va), (u[j] + .37 * z, va), (u[j] + .37 * z, vb), (u[i] + .37 * z, vb)], col, [nn(i, n), nn(j, n), nn(j, n), nn(i, n)])
             q = b - n * e
-            _quad(m, stock.mat, [at(i, *(b - t * e)), at(j, *(b - t * e)), at(j, *q), at(i, *q)], [(u[i] + .37 * z, vb), (u[j] + .37 * z, vb), (u[j] + .37 * z, vb + .003), (u[i] + .37 * z, vb + .003)], np.asarray(col) * edge, [nn(i, n), nn(j, n), nn(j, n2), nn(i, n2)])
+            vc = vb - math.copysign(1.4 * e / k, vb - va) if fine else vb + .003
+            _quad(m, stock.mat, [at(i, *(b - t * e)), at(j, *(b - t * e)), at(j, *q), at(i, *q)], [(u[i] + .37 * z, vb), (u[j] + .37 * z, vb), (u[j] + .37 * z, vc), (u[i] + .37 * z, vc)], np.asarray(col) * edge, [nn(i, n), nn(j, n), nn(j, n2), nn(i, n2)])
     if 'end' in stock.rows:
         big = stock.tall('end') / k
         for i, sg in ((0, -1), (len(P) - 1, 1)):

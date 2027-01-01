@@ -856,9 +856,10 @@ def chart(w=.95, h=.7, up=1.6, seed=0):
     return m
 
 
-def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11):
+def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11, key=None, gaps=.13):
     """A painted band of stepped frets along a wall from a to b, the room on its left as inside() faces: two lines and between them the step and its answer.
     ground: the colour of a lime wash under it, laid on the whole stone's sheet so that the band stands clear of the wall; then it is worn, gapped and flaked as old paint is.
+    key: your own unit of the band, rectangles (x0, x1, y0, y1, which of cols) in shares of it, 1.3 heights long; gaps: how often a stroke has a piece out.
     wall: (P, UV) triangles of the wall that is there: the paint then lies in that wall's own plaster, with its cracks and hollows, and is lost where the plaster is; piece: how finely it follows them."""
     a, b = V(*a[:2], z), V(*b[:2], z)
     L = np.linalg.norm(b-a)
@@ -915,7 +916,7 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     def stroke(s0, s1, h0, h1, c):
         """One stroke of the brush: whole, or with a piece gone out of it."""
         c = np.asarray(c)*(R.uniform(.82, 1.) if worn else 1.)
-        if worn and R.random() < .13:
+        if worn and R.random() < gaps:
             t = R.uniform(.25, .75)
             e = R.uniform(.05, .16)
             for p, q in ((0, t-e), (t+e, 1)):
@@ -934,6 +935,10 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     w = L/k
     for i in range(k):
         s = i*w
+        if key is not None:
+            for x0, x1, y0, y1, c in key:
+                stroke(s+w*x0, s+w*x1, h*y0, h*y1, cols[c])
+            continue
         for x0, x1, y0, y1 in ((.04, .84, .20, .32), (.04, .16, .20, .80), (.04, .66, .68, .80), (.54, .66, .44, .80), (.30, .66, .44, .56)):
             if worn and R.random() < .03:
                 continue

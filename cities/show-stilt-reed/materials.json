@@ -84,10 +84,7 @@
   "only_here": "the plaited lining of this coast's better rooms, laid by finery.twill; other walls keep the kit's battens and wattle"
  },
  "SrNet": {
-  "new": "half a metre of knotted twine net, cut out",
-  "tried": "craft.rope cords in a grid: too many triangles for a heap, and it read as stiff wire",
-  "since": "2027-01-01",
-  "only_here": "finery.net lays it for the nets of these fishing people; a hung net with few cords stays craft.rope"
+  "by": "net.fine"
  },
  "SrFloat": {
   "new": "a blown glass float laid out once round and up, its light gathered in its foot",
@@ -115,6 +112,12 @@
   "tried": "weave.cloth in one colour: an orange slab; stripes as coloured cells of a grid were stepped",
   "since": "2027-01-01",
   "only_here": "bedding and bolsters"
+ },
+ "SrGilt": {
+  "new": "a quarter of a metre of carved gilt moulding laid flat: pearls, a hollow of leaves, a bound torus; worn to its red ground",
+  "tried": "SrMetal's brass on a plain moulding with leaves stuck on: thin bent bars",
+  "since": "2027-01-01",
+  "only_here": "picture frames (finery.gilt); a stock for any moulding"
  },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {

@@ -169,7 +169,7 @@ def steps(s, g):
             def mossy(p=p, q=q, o=o, top=top, i=i, k=k):
                 m = Mesh()
                 for e in (-1, 1):
-                    m.add(trove.moss(p+o*e*.30+Z*top, q+o*e*.30+Z*top, o*e, 44, i*9+k*3+e), (0, 0, 0))
+                    m.add(trove.moss(p+o*e*.30+Z*top, q+o*e*.30+Z*top, o*e, 84, i*9+k*3+e, (.05, .32), (.50, .62, .28), (.020, .046), 4), (0, 0, 0))
                 return m
             s.put(f"Y_Moss{i}{k}", mossy, (x, y, 0), a, f"weed on its ledges {i} {k}")
 
@@ -243,7 +243,7 @@ def steps(s, g):
         return m
     s.put("Y_StepsW", watersteps, (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
-    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-10.0, -10.6, -1.10, .62))):
+    for i, (x, y, z, a) in enumerate(((-6.9, -10.2, -1.05, .12), (-11.6, -7.6, -1.85, 2.4))):
         s.put(f"Y_Statue{i}", lambda i=i: carved.figure(Mesh(), tall=2.9, col=(.62, .70, .52)) if i else carved.figure(Mesh(), tall=2.9, col=(.72, .74, .60)), (x, y, z), a, f"a statue of the drowned street {i}")
         s.put("Y_Plinth", lambda: base.many([lambda m: [m.box("SrWhite", (0, 0, -1.9), (1.2, 1.2, 1.95), col=(.55, .66, .52)), m.solid((0, 0, -.95), (1.2, 1.2, 1.9))]]), (x, y, z), a, f"its plinth {i}")
 

@@ -27,8 +27,9 @@
   "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 18, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 19, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 20, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 21, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 22, tied, sewn or pegged where it is"
+  "ARGSrdDRoseHouseTray": "dressing, part of the building: a sorting tray 21, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 22, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 23, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -398,12 +399,12 @@
    },
    "goods": "for sale",
    "owner": "the antiquary",
-   "amount": "some",
+   "amount": "full",
    "items": [
-    "_ResourcePack.esl:000118",
     "Skyrim.esm:0B9BCC",
-    "Skyrim.esm:0C5348",
-    "Journey to Baan Malur.esp:07DC85"
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0318FA",
+    "_ResourcePack.esl:00011A"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -415,14 +416,15 @@
    },
    "goods": "for sale",
    "owner": "the antiquary",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:01ACB9",
     "Skyrim.esm:01ACB9",
-    "Skyrim.esm:03AD68",
+    "King of the Murkmire.esp:0B7A9B",
     "Skyrim.esm:098620",
-    "ArgonianLakeHouse.esl:00000C",
-    "King of the Murkmire.esp:0B7A9B"
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:05ACE3",
+    "King of the Murkmire.esp:19DFC9"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -434,13 +436,14 @@
    },
    "goods": "for sale",
    "owner": "the antiquary",
-   "amount": "some",
+   "amount": "full",
    "items": [
+    "Skyrim.esm:0F2012",
     "ArgonianLakeHouse.esl:000009",
     "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:0319E4",
-    "Skyrim.esm:0B9BCC",
-    "ArgonianLakeHouse.esl:00000B"
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0B9BCC"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -452,14 +455,15 @@
    },
    "goods": "for sale",
    "owner": "the antiquary",
-   "amount": "some",
+   "amount": "full",
    "items": [
-    "Skyrim.esm:0F2012",
-    "Skyrim.esm:0F2014",
-    "Skyrim.esm:0C5348",
     "Skyrim.esm:01ACB9",
-    "Journey to Baan Malur.esp:0DB1A8",
-    "_ResourcePack.esl:000118"
+    "Skyrim.esm:098620",
+    "Skyrim.esm:01ACB9",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:06BC02"
    ],
    "why": "what the water gave back, for sale"
   },
@@ -471,12 +475,12 @@
    },
    "goods": "for sale",
    "owner": "the antiquary",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "Skyrim.esm:0C5348",
-    "Skyrim.esm:0F2013",
-    "Skyrim.esm:0B9BCC",
-    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0B9BD2",
+    "Skyrim.esm:0C5348",
+    "_ResourcePack.esl:000119",
     "Skyrim.esm:0F2014"
    ],
    "why": "what the water gave back, for sale"
@@ -525,6 +529,26 @@
     "Skyrim.esm:0F2014"
    ],
    "why": "vases with the weed still on"
+  },
+  {
+   "id": "in-tray-goods",
+   "role": "goods",
+   "put": {
+    "on": "in-tray"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:063B45",
+    "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:063B43",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:06BC04"
+   ],
+   "why": "what came up this week, not priced yet"
   }
  ],
  "left_free": [
