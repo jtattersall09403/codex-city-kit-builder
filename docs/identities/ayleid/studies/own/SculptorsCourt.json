@@ -30,25 +30,25 @@
  "renders_sha": [
   "cdb16dc064e5fbe83c0fff34fec7e4b8c4e848b848cd6f0e3859246793bfebd2",
   "79b2ae73865f9c0b25b6a98ba593776b79958d96a42bcf541bdd10351cec1839",
-  "eb065c659f985cdcf3b8c87a17ba228b056c2248a469003283ccf1abc5003d87",
+  "1c5b164e321bee2d4be6d53a08d9fde47c88fe6f464eb1fe8576fc17ae6161b2",
   "4c3e05e5c37e6b984db4f7782536412248c3d139bbcbf9be8dc707c5f3eb99f5",
   "27eec5e0a13b1de57d44c66b956ab41c84661e568b58fee9d577b7710df709b8",
   "48fda0b3f66c133ea37561a52adcfcf23da37f82cdc41b1cef2d7395c8ed0931",
-  "cbbee7ed9cbba0c0e17e78ce523c6fc3fb87a42da92d3964f6e3c95d31985675",
+  "46b2617712209d58b0b03149e16bb99c8e9443d040d3b69292759a8dc8b378af",
   "7d1331e62f5a9f985ef703e2365dfde5c1237146e232f017ad8e2514f2b6e3f6",
-  "f7fdafa2e78cde6e700f9707c9ed1c017a760dfdde6f6816022bbd92ff52a6b6",
+  "e317ee1039a43f644aa3259cb04ac3af1cc2e3755d3aac7535a69eba03063ce4",
   "850723c183a15823e63778961422e06a0b6200a9a2ce9213b27de62c36472960",
   "876ffc73d350f6d4d9e37ffd45ff4ee4bbd5d937fcb0933a9fd20bacf1521748",
   "dcb51087adc70a4f680e9c3b5bc183958530bad55cd1935fc866ecab0f147411",
   "e080309a3ee3c0b261b20e26f35d5d65fc0248ecd69fec5c4029823977e80c38",
-  "e59f9a0474dff539ade8b8946d99cc794c5c7f6ab15699214a1b42de1685e76d",
-  "db83c9eb10a710c776b3aca19f6906b83fa7cb901471c1596cd78b1bd06d3fe9",
+  "2dbe3613602bc49311815a8a38f4a9496b116d378144a5bcd8e0645aae4a14b8",
+  "ecfafa52cfe44d14447acfa16dc1e73c7d022ca1d2834d90b68afc7937ea37ed",
   "0c78f8a7c0595c0b78b71947c80c28e52a0ace8e10b92765c02ace0d5fdfd6be",
   "e3aec845d0d7634389d79c25564ca4200af5b3a85991124e60ad10c3636f726a",
-  "df7b81ad5c9fce5fb73502cebfcba61d848a95a84ccf20710e6e2f4e6d050f09",
+  "67a7ef40f854f1a89919605f68b39a384b8235ac51ddc518e6745b48b7d344d2",
   "2a4d631c34821db104723dcbe19863a259f0c0cd56c3a401241516fb4a0d791b",
   "443ecba3cb49ec0e5beaa7d4b689c65a204a0c8b4d9b8898ed4df8813e58c358",
-  "104cf0be0879e7c40437473df72fe2a8559117ca80d917d69371db509fe0ead1",
+  "81951fd1f2debe904376350f066f7fe996f593e262fda1e75b8d8c422d75a2b3",
   "9d7a7ffd96163d9aba4744b07f06054c62c7fa001fda8d73554d509f06ef9815",
   "0a1155380cc41f795f5f2b8ea96ff4b970ba3f01f1efa8a51151ec8897198699",
   "11bbd7b745026fe83d5fe9c67e274156ee3e1fd42c225ea8dd1589a2f23d9b57",
@@ -68,8 +68,8 @@
   },
   {
    "render": 3,
-   "score": 95,
-   "says": "Rusty collars, paired sockets and a receding sequence of alcoves hold their detail across the gallery."
+   "score": 96,
+   "says": "Pairs of weathered rods, a broken ceiling and deep column flutes hold detail along the entire aisle."
   },
   {
    "render": 4,
@@ -88,8 +88,8 @@
   },
   {
    "render": 7,
-   "score": 92,
-   "says": "Layered ribs and spread fingers read well, but the protruding round eyes dominate both reliefs."
+   "score": 96,
+   "says": "The eye hollows sit under the brow, and fingers and ribs stay distinct against the rough niche lining."
   },
   {
    "render": 8,
@@ -123,8 +123,8 @@
   },
   {
    "render": 14,
-   "score": 88,
-   "says": "The projecting eye cylinders interrupt an otherwise convincing carved skull. The layered hands and spine now hold up."
+   "score": 95,
+   "says": "Recessed sockets, individual fangs and fingers over ribs read clearly. The jaw tip is coarser than the fine bone ends in the study."
   },
   {
    "render": 15,
@@ -144,7 +144,7 @@
   {
    "render": 18,
    "score": 96,
-   "says": "Pitted poles and patinated mounts hold their own against chipped raised stone leaves."
+   "says": "Worked cuffs and turned sockets sit on chipped blocks, with even the distant skull legible through the arch."
   },
   {
    "render": 19,
@@ -361,7 +361,7 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "tips of rusted rods under the hood",
+   "shows": "Petal capital, rusted points and a cap on a projecting stone leaf",
    "wrong": [],
    "small": []
   },
@@ -389,7 +389,7 @@
   {
    "render": 3,
    "square": "B1",
-   "shows": "twin shaft collars and crystal bowl",
+   "shows": "Rod collars, edge of a rib cage and crystals in a bowl",
    "wrong": [],
    "small": []
   },
@@ -734,16 +734,14 @@
   {
    "render": 7,
    "square": "B2",
-   "shows": "horned relief with raised hands",
-   "wrong": [
-    "Dark faceted discs stand proud of separate bright socket rings above the muzzle, giving the skull a pair of goggles."
-   ],
+   "shows": "Horned skull with deep eye hollows and two raised hands",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "second niche and crystal sconce",
+   "shows": "Second relief between flutes beside a wall crystal",
    "wrong": [],
    "small": []
   },
@@ -1291,23 +1289,23 @@
   {
    "render": 14,
    "square": "A1",
-   "shows": "distant skull beside fluted pier",
+   "shows": "Distant horned head in a pointed arch",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "A2",
-   "shows": "horned skull and curved hands",
-   "wrong": [
-    "Dark faceted discs stand proud of separate bright socket rings above the muzzle, giving the skull a pair of goggles."
-   ],
-   "small": []
+   "shows": "Near hollow brow, split muzzle and fingers on ribs",
+   "wrong": [],
+   "small": [
+    "The end of the lower jaw is cut quite square in close view."
+   ]
   },
   {
    "render": 14,
    "square": "A3",
-   "shows": "horn under projecting stone",
+   "shows": "Horn, shoulder joint and stone backing under the arch",
    "wrong": [],
    "small": []
   },
@@ -1321,7 +1319,7 @@
   {
    "render": 14,
    "square": "B1",
-   "shows": "second relief in shadow",
+   "shows": "Bent arm and hip of the farther carving beside a braided column band",
    "wrong": [],
    "small": []
   },
@@ -1650,7 +1648,7 @@
   {
    "render": 18,
    "square": "A4",
-   "shows": "skull glimpsed past column",
+   "shows": "Pale pillar framing a distant horned relief through the opening",
    "wrong": [],
    "small": []
   },
@@ -2387,5 +2385,5 @@
    "small": []
   }
  ],
- "enough": "The court from both thresholds and floor level is supplemented by close views of the restraints, fractures, foliage, drain and capitals. Gallery, niche, workbench, tomb, lock and shaft views cover the remaining rooms and their fittings."
+ "enough": "Court views cover the stands, floor, drain and capitals from above and below. Gallery and niche views show the carvings and fittings up close, with separate views of the workshop, tools, tomb, lock and shaft."
 }

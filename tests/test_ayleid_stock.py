@@ -1912,3 +1912,43 @@ def test_court_tomb_replaces_the_chest_instead_of_layering_it(kit):
     assert carved.boxes == open_tomb.boxes
     assert carved.count < 4600
     assert all(p[..., 2].max() < .6 for p, *_ in base.parts[works.WHITE])
+
+
+def test_gallery_books_have_a_heel_and_a_stop(kit):
+    import library_ay as library
+    stock,_=kit
+    hands=set()
+    for seed in (0,1,3,4,5,6,7,8,9):
+        w,h,clear=(3.28,2.78,(2,)) if seed<5 else (2.93,2.48,())
+        books=library.codices(w,h,5,seed,clear)
+        assert books.count<6000
+        rows={}
+        # One batch per binding, including its projecting spine and cords.
+        for points,*_ in books.parts[stock.CODEX]:
+            p=points.reshape(-1,3)
+            z=p[:,2].min()
+            j=round((z-.16)*5/(h-.36))
+            assert j not in clear and np.isclose(z,.16+j*(h-.36)/5)
+            assert p[:,2].max()<=z+(h-.36)/5-.05
+            assert abs(p[:,0]).max()<w/2-.14
+            assert .04<p[:,1].min()<p[:,1].max()<.47
+            rows.setdefault(j,[]).append(p)
+        for row in rows.values():
+            row.sort(key=lambda p:p[:,0].min())
+            for a,b in zip(row,row[1:]):
+                assert a[:,0].max()<=b[:,0].min()+1e-7
+            for i,p in enumerate(row):
+                heel=p[np.isclose(p[:,2],p[:,2].min()),0]
+                if np.ptp(heel)>.03:
+                    continue
+                hand=1 if p[p[:,2].argmax(),0]>heel.mean() else -1
+                hands.add(hand)
+                assert 0<=i+hand<len(row)
+                neighbour=row[i+hand]
+                x=(hand*p[:,0]).max()
+                head=p[np.isclose(hand*p[:,0],x)]
+                side=neighbour[np.isclose(hand*neighbour[:,0],x)]
+                assert len(side) and side[:,2].max()>=head[:,2].max()
+                assert np.ptp(side[:,2])>.2
+                assert min(head[:,1].max(),side[:,1].max())-max(head[:,1].min(),side[:,1].min())>.14
+    assert hands=={-1,1}

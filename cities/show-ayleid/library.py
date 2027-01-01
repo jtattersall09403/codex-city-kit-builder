@@ -34,7 +34,11 @@ def heap(x, y):
         return 5.*(1.-ease((math.hypot(x,y)-8.18)/.54))
     front = ease(1.+y/16.75)
     width = 8.18-.23*y
-    fade = 1.-ease((abs(x)-width)/(.54-.22*y))
+    # Let the east shoulder run out in talus below the blind arch.
+    # The reading floor and the jamb keep their original datums.
+    toe = ease((x-7.9)/1.6)*ease(-y/1.25)*ease((y+11.)/4.)
+    run = .54-.22*y+toe*(2.12+.48*math.sin(2.*y)+.24*math.sin(4.*x+y))
+    fade = 1.-ease((abs(x)-width)/run)
     shoulder = ease(abs(x-L.trail(y))/1.43)
     wave = .23+.086*math.sin(2.23*x-y)+.13*math.cos(.85*y+.51*x)
     level = 5.*front+wave*shoulder*math.sin(math.pi*front)
@@ -137,9 +141,18 @@ def outside():
 
     # Remains of an outlying walk. The western break is low enough to
     # read the silhouette of the shell behind it from the island shore.
+    def remnant(h,i):
+        m=W.column(5.6,.36,h,i,.5 if i==0 else 0,torn=True)
+        for rows in m.parts.values():
+            for p,_,c,_ in rows:
+                x,y,z=p.transpose(2,0,1)
+                drip=.5+.5*np.sin(12*x+3*y+i+z*.4)
+                wet=(.39+.53*drip)*(.42+.54*np.exp(-z/.74))
+                c*=1.-wet[...,None]*[.88,.72,.92]
+        return m
     for i,(x,y,h,t) in enumerate(((-11.6,1.4,3.1,.4),(-12.8,-5.3,1.65,1.3),
                                   (12.2,1.5,3.3,2.2),(-10.4,5.2,1.4,3.),(11.4,7.4,0.,.1))):
-        P.put(f"AyLibraryColumn{i}",lambda h=h,i=i: W.column(5.6,.36,h,i,.5 if i==0 else 0),
+        P.put(f"AyLibraryColumn{i}",lambda h=h,i=i: remnant(h,i),
               x,y,soil(x,y)-.11,t)
     for i,a in ((1,.86),(2,1.98)):
         P.put(f"AyLibraryRoot{i}",lambda i=i: W.drape(5,i,(2.6,6.5),.85),
@@ -404,7 +417,7 @@ CLOSE["outside"].update({
     "the-hem": ((-5.6,-4.3,8.29),(-6.23,1.2,11.9),29),
     "ribs-of-the-shell": ((10.23,-1.69,7.07),(7.21,1.59,10.21),25),
     "the-western-shoulder": ((-12.,-4.27,6.83),(-6.92,.2,9.7),24),
-    "where-the-rib-fell": ((-4.67,-13.1,2.41),(-3.74,-9.31,3.3),23),
+    "where-the-rib-fell": ((-4.67,-13.1,4.94),(-3.43,-9.78,3.36),23),
     "the-banks": ((-.02,-16.53,1.86),(1.62,-12.47,1.41),26),
     "along-the-worn-edge": ((.46,-14.94,2.19),(-2.,-11.68,2.02),28),
     "eastern-shore": ((-2.27,-20.99,1.71),(.87,-9.,4.21),22),

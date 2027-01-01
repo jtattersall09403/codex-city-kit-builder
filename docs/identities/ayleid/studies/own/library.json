@@ -1,0 +1,2384 @@
+{
+ "renders": [
+  "above-the-breach.jpg",
+  "across-the-press.jpg",
+  "along-the-wall.jpg",
+  "along-the-worn-edge.jpg",
+  "at-the-arch.jpg",
+  "at-the-sill.jpg",
+  "both-banks.jpg",
+  "broken-rind.jpg",
+  "crossing-ribs.jpg",
+  "from-the-split.jpg",
+  "in-the-drift.jpg",
+  "over-the-buttress.jpg",
+  "over-the-key.jpg",
+  "silt-and-shingle.jpg",
+  "the-earthen-path.jpg",
+  "the-east-return.jpg",
+  "the-galleries.jpg",
+  "the-hem.jpg",
+  "the-open-flowers.jpg",
+  "the-rib.jpg",
+  "the-western-shoulder.jpg",
+  "under-the-roots.jpg",
+  "under-the-vault.jpg",
+  "upper-press.jpg",
+  "where-the-rib-fell.jpg"
+ ],
+ "renders_sha": [
+  "9a9a5b0bc0e41b46f525cc8de96785516a8f9173f1e974d3c97badc47d18eff4",
+  "0f3f46a421b490007c5420ae9f9c770f17e805b487b5f086b1c50b5b26d5b631",
+  "cef69240d61168aa7f6e91520630ad51d0220682d8a5ce3be198f87f2135d007",
+  "0c9e5287f1a0acdbc03b399ca6b3185fef0f6474f843be8cf5c5d877c8d3b7e0",
+  "19a254b33d0d88590ef418d3a1bb8969b7d8ade17912e88d7fa136fd595f45c3",
+  "045c34750dde39744700772e513377264b85646ffc8d242b1b8cc28c9c634e6a",
+  "30bc13b9f1147223c27847d8cbaad00658972f0d80922e3a9ffc650cb6e6673e",
+  "eec5d7c2b9bef9a685bc2e852c49b1010d4d97f0caddc561635cd2aa929153fe",
+  "b3f16ab3fabcfea5be05ef55100389243e7a853cdb4577a672679d805cfecca0",
+  "07295eaaee4612503f768b4cb22f90cac6eedd6f850d97ddef069a4bee2e790d",
+  "0f1df0c721bb04cd23219863fe9c1cd9065cb3e2643274d7cb5018ca628e6973",
+  "fdf0f63c7850fa25b5dcf6be276d1311de55a4ae1543a6985df31b666cdc47d8",
+  "b42b4c24b9ee77d0b30d3f17983295393d69a2fdba8274ce524975c2ccb8f7d4",
+  "a1a7d859867f76d158a1f14bc7d05568a571cbfc4d183d52d46e2588e9c5d336",
+  "8d9fe7c1759d42e1c19e02ee873ec6529094b0ebff12678ed1f8b804fa700a8f",
+  "6756f185ad577eaec7b1dbe453dc64f48922a6c81380b305858b324c2180d67a",
+  "79db462fdf48fd45ed32fffa7bc4c643a7a17860196f3b312bc6fe8b90405eb9",
+  "7f6c7579d7dca094e136c3589df1db3544617a300ddce26534a61cf167b81863",
+  "44a8bd5427b0f0ca33917ec21027456752b813ec11f3ccf1c31886956c69b758",
+  "4a08499e451f86767b9f4dccde3708bfea5ed5c803576bc9f2df63d53fac464a",
+  "7414a94594ce8d0194a150d32e341339556c9d237ac633610036ed58dc0b3ef3",
+  "520c5fe387c8ed7ca932b5f9e0de66e8d4516cb11885e6583d5424fb6ad66e36",
+  "766ab3ca570cf5d8968dcc1e1edc3304c8011e97dc45114f34b65df3a5dd6874",
+  "1192fb71512190b016f7babd2ecfef8d397ec21bd09b31c27147d519593a091e",
+  "6a8b50603244916c1083555af4242964e0203ffdc4cb091e4f61b9dff105f5eb"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 96,
+   "says": "Shattered crown, pendant greenery and openwork gallery have comparable depth and edge detail."
+  },
+  {
+   "render": 2,
+   "score": 96,
+   "says": "Carved capitals, paired inscription bands and gold outlines give the rail and press full relief."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The winding path has chips and roots right up to its transition into the two galleries, although the door is simpler."
+  },
+  {
+   "render": 4,
+   "score": 94,
+   "says": "Scattered stone and soil cracks hold up, but the nearest rubble shows flat facets and abrupt crossings with greenery."
+  },
+  {
+   "render": 5,
+   "score": 94,
+   "says": "Fluted jambs and vine growth are rich, but the broad smooth arch and plain door braces lose the study's recessed layers of metal."
+  },
+  {
+   "render": 6,
+   "score": 88,
+   "says": "The near sill lacks the study's convincing worn ground transition. Broad blank plinths and a straight texture seam stand out against the petal insets."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The stepped banks read as individual fallen pieces, and the vault retains fine divisions even at this distance."
+  },
+  {
+   "render": 8,
+   "score": 95,
+   "says": "Deep rosettes, chipped stone borders and forked roots carry the outer skin despite some repeated wear marks."
+  },
+  {
+   "render": 9,
+   "score": 97,
+   "says": "A full network of raised ribs, sculpted fans, vines, inscriptions and metal lined balusters."
+  },
+  {
+   "render": 10,
+   "score": 93,
+   "says": "Rich arch crown but sharp cuts through the plants at the fallen rail and broad plain wall patches weaken this side."
+  },
+  {
+   "render": 11,
+   "score": 95,
+   "says": "Visible shelf edges are convincingly layered and weathered. Little architecture shows between the game items."
+  },
+  {
+   "render": 12,
+   "score": 93,
+   "says": "Good root branching and relief above, but smooth lower wall panels and the regular saw cut on the shaft lose the study's broken surfaces."
+  },
+  {
+   "render": 13,
+   "score": 83,
+   "says": "The fracture fills much of the view with large triangular spikes and smeared stone grain. The carving and growth below are much richer."
+  },
+  {
+   "render": 14,
+   "score": 95,
+   "says": "Gradation from gravel to silt, fine cracking and exposed roots keep the bank varied."
+  },
+  {
+   "render": 15,
+   "score": 95,
+   "says": "Clear worn route bordered by stonework at multiple scales. Finer wear fades a little in the centre."
+  },
+  {
+   "render": 16,
+   "score": 89,
+   "says": "The bare angular soil wall below the relief and the regular pointed column break are much cruder than the rubble at the front."
+  },
+  {
+   "render": 17,
+   "score": 97,
+   "says": "Deep curved rail, rib supports, carved furniture, tiled floor and furnished bays bring the room to the study's density."
+  },
+  {
+   "render": 18,
+   "score": 96,
+   "says": "Tracery and damaged rim have genuine depth, with slender roots draped between them."
+  },
+  {
+   "render": 19,
+   "score": 95,
+   "says": "Relief has chipped petals, cracked frames and inset centres, though the neighboring ribs repeat surface marks."
+  },
+  {
+   "render": 20,
+   "score": 87,
+   "says": "Exaggerated streaks of green and stiff strands across the nearest fragment undermine otherwise rich stone and bark."
+  },
+  {
+   "render": 21,
+   "score": 96,
+   "says": "Broad twisting roots, carved supports and the broken upper rim work at both distances."
+  },
+  {
+   "render": 22,
+   "score": 95,
+   "says": "Dense vine growth and layered carved bands offset the simpler metal treatment of the door."
+  },
+  {
+   "render": 23,
+   "score": 97,
+   "says": "Broken openings, ornamented rib junctions, trailing roots and the gallery edge have depth and fine detail."
+  },
+  {
+   "render": 24,
+   "score": 96,
+   "says": "Fine lettering, flared columns, layered shelves and individually framed leaf shapes hold up close."
+  },
+  {
+   "render": 25,
+   "score": 95,
+   "says": "The visible vault, shelves and damaged stone retain fine detail. A near plant obscures most of the fallen rib so this angle cannot verify its finish."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Stone point in sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Broken crown blocks",
+   "wrong": [],
+   "small": [
+    "Sharp triangular glints on cut faces"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Twin pale cornice bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Distant green rise",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Split vault stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Vines across fan carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Gold arcs and bookcase",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Jagged arch flank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Gold trim beside shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Gallery rail and shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Leaf rail and pendant vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Carved lintel and volumes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Fern ledge over capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Radiating wall carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Twining dark branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Packed shelf beside flutes",
+   "wrong": [],
+   "small": [
+    "Purple leaner overlaps the red spine in projection"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Books right of column",
+   "wrong": [
+    "Tan page edge leans right over a gap without touching the shorter red book"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Books left of capital",
+   "wrong": [
+    "Purple volume leans right with daylight between it and the next cover"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Vines over shelf rows",
+   "wrong": [],
+   "small": [
+    "Brown leaning spine overlaps red binding"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Gold framed stone leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Rail before gallery floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Creepers under gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Flat book below gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Clear blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Ruined arch against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Broken open dome",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Leaf tips above door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Fern covered slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Path up to gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Ferns beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Carved doorway and creepers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Stones on slanted path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Book on carved stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Reeds below rock bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Door foot and fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Fronds on skyline",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Pale sloping trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Fern crowns in rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Shelves beyond slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Root curling over stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Small fern at rock",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Palm between rocks",
+   "wrong": [],
+   "small": [
+    "Base disappears into the white chip"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Loose chips on soil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Earth below palm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Fern over white stone",
+   "wrong": [
+    "A frond emerges midway out of the solid white stone face, disconnected from its crown"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Root across gravel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Pebbles in cracked soil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Distant gallery behind ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Vines above left capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Right capital and lettering",
+   "wrong": [],
+   "small": [
+    "Small slivers of leaf poke through carving"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Sky beside vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Rock garden beside entry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Left arch and gold bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Right arch and flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Root on high boulder",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Fronds draped down rocks",
+   "wrong": [],
+   "small": [
+    "Several fern tips appear separately on rock faces"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Ring on timber door",
+   "wrong": [],
+   "small": [
+    "Facets visible on small bronze ring"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Gold branch and collar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Two palms on dark slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Fluted left jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Gold slash across timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Leaf on door brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Inlaid right jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Plinth beside rubble",
+   "wrong": [],
+   "small": [
+    "Outer lip extends past the sill"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Bronze petals at threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Worn stone and petals",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Right plinth corner",
+   "wrong": [],
+   "small": [
+    "Block face peculiarly blurry next to paving"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Dark ground below sill",
+   "wrong": [
+    "A ruler-straight boundary cuts from smooth black earth to coarse green grain beside the left sill"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Ground and ragged sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Scalloped paving edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Ground below right corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Open sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Arc breaking skyline",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Upper rib tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Bare blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Stone bank on left",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Ferns below gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Path beside arched door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Rocks right of door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Bush on dark soil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Grass beside track",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Grass in front of block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Clumps below door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Curved masonry ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Cracked leaf relief",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Forked wooden root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Stone jutting past rim",
+   "wrong": [],
+   "small": [
+    "Pale blocks end in very clean flat faces among the shards"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Crossbar on bare panel",
+   "wrong": [],
+   "small": [
+    "Moss patches identical across narrow ribs"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Rosettes in diamond frames",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Root and leafy flank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Secondary vine and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Base of tall ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Leaf carving and band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Cracked panel behind roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Entwined roots at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "Sky through broken ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "Vines between gilded ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "Knotted roots and ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "Broken vault opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "Fan relief and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "Trailing greenery over fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "Gold arch junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "Plants at cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "Books behind rail",
+   "wrong": [
+    "Three separate slanting books at upper right have nothing to rest against"
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "Brightly lit shelves",
+   "wrong": [
+    "Orange volume low left leans over a large empty space"
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "Shelves between columns",
+   "wrong": [
+    "Top row has two isolated tilted books several inches from a support"
+   ],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "Ivy and shadowed shelves",
+   "wrong": [
+    "Lower purple book leans away from its neighbors into a gap"
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "Books beyond stone curve",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "Dark straps and stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "Roof edge and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "Pale empty sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "Ferns beside fallen rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "Rockfall beside wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "Pale bands and masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "Leaf covered arch apex",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "Fern on pale railing",
+   "wrong": [
+    "Isolated tips come directly through the top of solid coping"
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "Palm across coping",
+   "wrong": [
+    "A row of leaflets pokes up through the white rail without its stem"
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "Shadowed masonry and root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "Doorway from above",
+   "wrong": [],
+   "small": [
+    "Short black slot in stone to left of gold arch"
+   ]
+  },
+  {
+   "render": 11,
+   "square": "A1",
+   "shows": "Two short stacks high up",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A2",
+   "shows": "Shelf underside and bindings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A3",
+   "shows": "Wall over book tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "A4",
+   "shows": "Tall blue book",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B1",
+   "shows": "Green volume slanting right",
+   "wrong": [
+    "Its whole right edge is clear of the shorter books, nothing catches its weight"
+   ],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B2",
+   "shows": "Packed bindings and book tops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B3",
+   "shows": "Tipped purple between two books",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "B4",
+   "shows": "Gold edged book and blue pair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C1",
+   "shows": "Stack beside open gap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C2",
+   "shows": "Book feet and seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C3",
+   "shows": "Two books lying crosswise",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 11,
+   "square": "C4",
+   "shows": "Books near ledge end",
+   "wrong": [],
+   "small": [
+    "Patch of sharp blue flecks on sill under reversed book"
+   ]
+  },
+  {
+   "render": 12,
+   "square": "A1",
+   "shows": "Empty blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A2",
+   "shows": "Rounded dome and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A3",
+   "shows": "Broken masonry crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "A4",
+   "shows": "Sky and stone tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B1",
+   "shows": "Open pale sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B2",
+   "shows": "Outside wall and medallions",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B3",
+   "shows": "Roots climbing stone bays",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "B4",
+   "shows": "Ferns on ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C1",
+   "shows": "Distant marsh and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C2",
+   "shows": "Inscription and roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 12,
+   "square": "C3",
+   "shows": "Broken fluted shaft",
+   "wrong": [],
+   "small": [
+    "Clean zigzag across shaft looks freshly sawn"
+   ]
+  },
+  {
+   "render": 12,
+   "square": "C4",
+   "shows": "Dark embankment",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A1",
+   "shows": "Detail of broken slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A2",
+   "shows": "Angular piece of pale rubble",
+   "wrong": [
+    "Large perfect triangular planes with blurry grain and knife edges at the top break"
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A3",
+   "shows": "Thin ridge of shard",
+   "wrong": [
+    "Stone grain pulls out to streaks along the blade shaped piece"
+   ],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "A4",
+   "shows": "Underside of broken rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B1",
+   "shows": "Mossy block and upright chip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B2",
+   "shows": "Narrow broken bands",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B3",
+   "shows": "Hanging root and vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "B4",
+   "shows": "Gilded ribs beyond break",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C1",
+   "shows": "Sharp green stained edge",
+   "wrong": [],
+   "small": [
+    "Green face runs to a paper thin point"
+   ]
+  },
+  {
+   "render": 13,
+   "square": "C2",
+   "shows": "White ornament among gold ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C3",
+   "shows": "Vine and side shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 13,
+   "square": "C4",
+   "shows": "Twin columns and books",
+   "wrong": [],
+   "small": [
+    "Tilted books overlap the next spines from above"
+   ]
+  },
+  {
+   "render": 14,
+   "square": "A1",
+   "shows": "Carved block beside path",
+   "wrong": [],
+   "small": [
+    "Trailing shoot turns straight up against the carving"
+   ]
+  },
+  {
+   "render": 14,
+   "square": "A2",
+   "shows": "Pebble strewn soil",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A3",
+   "shows": "Large stones and root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "A4",
+   "shows": "Upper doorway beyond bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B1",
+   "shows": "Ferns on pale rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B2",
+   "shows": "Dark root and soil",
+   "wrong": [],
+   "small": [
+    "Long unbranched root makes two sharp corners"
+   ]
+  },
+  {
+   "render": 14,
+   "square": "B3",
+   "shows": "Worn earth among chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "B4",
+   "shows": "Door foot below path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C1",
+   "shows": "Rock point and fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C2",
+   "shows": "Gravel and root tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "Cracked earth along path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 14,
+   "square": "C4",
+   "shows": "Rocky lip above ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A1",
+   "shows": "Cloudless sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A2",
+   "shows": "Rim over white fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A3",
+   "shows": "Vines on broken crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "A4",
+   "shows": "Sky over roof tip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B1",
+   "shows": "Ferns among toppled stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B2",
+   "shows": "Gallery high over slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B3",
+   "shows": "Path rising to gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "B4",
+   "shows": "Arch crown with vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C1",
+   "shows": "Pale stones among ferns",
+   "wrong": [
+    "Detached looking frond comes out of the face of the low rock beside the path"
+   ],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C2",
+   "shows": "Pebbles and long root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C3",
+   "shows": "Book on stone beside track",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 15,
+   "square": "C4",
+   "shows": "Grass before wooden door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A1",
+   "shows": "Far side of opened dome",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A2",
+   "shows": "Gallery seen over buttress",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A3",
+   "shows": "Straps and woody roots",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "A4",
+   "shows": "Freestanding capital",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B1",
+   "shows": "Approach path and rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B2",
+   "shows": "Root across inscribed ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B3",
+   "shows": "Vines down outer wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "B4",
+   "shows": "Two white columns",
+   "wrong": [],
+   "small": [
+    "Broken shaft ends in evenly spaced spikes"
+   ]
+  },
+  {
+   "render": 16,
+   "square": "C1",
+   "shows": "Ferns among fallen stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C2",
+   "shows": "Relief against earthen bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C3",
+   "shows": "Steep edge by grass",
+   "wrong": [
+    "Earth bank ends in sheer triangular fins with stretched dirt and a sharp straight join to the grass"
+   ],
+   "small": []
+  },
+  {
+   "render": 16,
+   "square": "C4",
+   "shows": "Column base among plants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A1",
+   "shows": "Rail and high rows",
+   "wrong": [
+    "Separated books tipped over with no support in top row"
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A2",
+   "shows": "Fans and shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A3",
+   "shows": "Plant shelf below fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "A4",
+   "shows": "Creepers above rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B1",
+   "shows": "Vault brace over shelves",
+   "wrong": [
+    "Purple spine balanced on one corner beneath arch"
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B2",
+   "shows": "Grille and pedestal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B3",
+   "shows": "Vines on gallery rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "B4",
+   "shows": "Ivy above shaded shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C1",
+   "shows": "Carved chest and books",
+   "wrong": [
+    "Several sloping books with empty space to either side on left shelves"
+   ],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C2",
+   "shows": "Table edge and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 17,
+   "square": "C3",
+   "shows": "Bench beside table and urn",
+   "wrong": [],
+   "small": [
+    "Thin end panels and plain seat stand out beside carved table"
+   ]
+  },
+  {
+   "render": 17,
+   "square": "C4",
+   "shows": "Stacks in front of shelves",
+   "wrong": [
+    "Last purple spine leans away from all others into empty space"
+   ],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A1",
+   "shows": "Blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A2",
+   "shows": "Stone corner and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A3",
+   "shows": "Rubble on arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "A4",
+   "shows": "Plant trails and gilded ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B1",
+   "shows": "Sky over ruin",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B2",
+   "shows": "Broken stone outcrop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B3",
+   "shows": "Gold openwork and fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "B4",
+   "shows": "Tapering root on vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C1",
+   "shows": "Broken beam above sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C2",
+   "shows": "Ferns by rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C3",
+   "shows": "Column beside shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 18,
+   "square": "C4",
+   "shows": "Books and broken rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A1",
+   "shows": "Paired ribs and crossbar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A2",
+   "shows": "Chipped diamond frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A3",
+   "shows": "Small branch and crack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "A4",
+   "shows": "Woody root and trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B1",
+   "shows": "Stem and leaf carving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B2",
+   "shows": "Leaf against panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B3",
+   "shows": "Carved sprig between ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "B4",
+   "shows": "Bark and foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C1",
+   "shows": "Flower and flanking ribs",
+   "wrong": [],
+   "small": [
+    "Identical scars and moss patches on adjacent ribs"
+   ]
+  },
+  {
+   "render": 19,
+   "square": "C2",
+   "shows": "Petal tips by smooth band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C3",
+   "shows": "Broken flower and jewel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 19,
+   "square": "C4",
+   "shows": "Root alongside flower frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A1",
+   "shows": "Open blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A2",
+   "shows": "Fractured arch silhouette",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A3",
+   "shows": "Vault peak and hanging vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "A4",
+   "shows": "Sky and right rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B1",
+   "shows": "Fern under pale slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B2",
+   "shows": "Rail and rocky slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B3",
+   "shows": "Gallery above path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "B4",
+   "shows": "Curved cracked wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C1",
+   "shows": "Moss on fallen carving",
+   "wrong": [
+    "Green patches stretch to straight pointed strips across white molding"
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C2",
+   "shows": "Moss and round ornaments",
+   "wrong": [
+    "Moss turns a sharp right angle and ends in an unnaturally straight streak over the carving"
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C3",
+   "shows": "Crossing roots and moss",
+   "wrong": [
+    "Green tuft hangs in a single stiff parallel sheet with a straight cut patch behind it"
+   ],
+   "small": []
+  },
+  {
+   "render": 20,
+   "square": "C4",
+   "shows": "Fronds and stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A1",
+   "shows": "Bare blue sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A2",
+   "shows": "Pointed stone break",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A3",
+   "shows": "Broken vault lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "A4",
+   "shows": "Sky and fragment",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B1",
+   "shows": "Root silhouette",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B2",
+   "shows": "Root below projecting chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B3",
+   "shows": "Open ribs and pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "B4",
+   "shows": "Arch edge and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C1",
+   "shows": "Curved outer wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C2",
+   "shows": "Root and carved column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C3",
+   "shows": "Gallery and reading space",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 21,
+   "square": "C4",
+   "shows": "End of gallery and slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A1",
+   "shows": "Upper shelves above arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A2",
+   "shows": "Creepers and pale clusters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "A3",
+   "shows": "Vine over right capital",
+   "wrong": [],
+   "small": [
+    "A few detached triangles of leaf in the recesses"
+   ]
+  },
+  {
+   "render": 22,
+   "square": "A4",
+   "shows": "Sky beside foliage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B1",
+   "shows": "Rock bank and root",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B2",
+   "shows": "Gold arc beneath vine",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B3",
+   "shows": "Inscription and fluting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "B4",
+   "shows": "Root against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C1",
+   "shows": "Vine along column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C2",
+   "shows": "Left door and brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C3",
+   "shows": "Right inlaid jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 22,
+   "square": "C4",
+   "shows": "Sloping ground beside column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A1",
+   "shows": "Sky in rib opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A2",
+   "shows": "Vines caught in vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A3",
+   "shows": "Rib lines and tendrils",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "A4",
+   "shows": "Gold fork on stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B1",
+   "shows": "Open fan and fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B2",
+   "shows": "Hanging roots over fan",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B3",
+   "shows": "Pointed vault panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "B4",
+   "shows": "Carving behind shelf plants",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C1",
+   "shows": "Volumes behind column and rail",
+   "wrong": [
+    "Red angled book on high shelf misses the next upright"
+   ],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C2",
+   "shows": "Lighted upper rows",
+   "wrong": [
+    "Tall tan book tips toward a gap above and left of shorter bindings"
+   ],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C3",
+   "shows": "Top shelf under carving",
+   "wrong": [
+    "Separated volumes balanced on corners along the top row"
+   ],
+   "small": []
+  },
+  {
+   "render": 23,
+   "square": "C4",
+   "shows": "Leaf railing and vine tips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A1",
+   "shows": "Carved fan over letters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A2",
+   "shows": "Gold fork and inscription",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A3",
+   "shows": "Capital and painted ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "A4",
+   "shows": "Trailing vine over shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B1",
+   "shows": "Books in direct sun",
+   "wrong": [
+    "Reversed tan book at top leans right with daylight to next volume"
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B2",
+   "shows": "Pair of fluted columns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B3",
+   "shows": "Dark shelves and pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "B4",
+   "shows": "Trailing shoot above books",
+   "wrong": [
+    "Reversed brown book tips right into an open gap"
+   ],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C1",
+   "shows": "Leaves in rail openings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C2",
+   "shows": "White marble and gold rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C3",
+   "shows": "Leaf shapes before shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 24,
+   "square": "C4",
+   "shows": "Leaf tip against bindings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A1",
+   "shows": "Leaf directly at eye",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A2",
+   "shows": "Few slits through plant",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A3",
+   "shows": "Gallery between leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "A4",
+   "shows": "Sky above broken wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B1",
+   "shows": "Base of fern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B2",
+   "shows": "Near leaf obscuring slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B3",
+   "shows": "Plant tips and distant rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "B4",
+   "shows": "Small fern amid rubble",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C1",
+   "shows": "Stone under fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C2",
+   "shows": "Leaves crossing slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C3",
+   "shows": "Leaf filling view",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 25,
+   "square": "C4",
+   "shows": "Mossy block edge",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "The approach and opposite banks show the earthen slide and its fallen shell. The door, both returns, each rib type, broken edges, exposed roots, two shelf levels and high and low faces of the dome each have a close view."
+}

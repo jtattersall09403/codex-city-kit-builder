@@ -132,17 +132,10 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             # both lips. Use the dressed surface itself as the support.
             moss=bays.rng(f"wet arris {j}")
             for a,b in ((k-1,k+1),(k+1,k+3)):
-                # Follow the actual dressed arris with short tongues
-                # of lichen. Taper the distal edge back into the stone.
-                bed=ring[a:b,9:0:-1]
-                along=np.linspace(0.,1.,6)[:,None,None]
-                reach=moss.uniform(.27,.93,(1,9,1))
-                f=along*reach
-                if a<k:
-                    f=1.-f
-                patch=bed[0]*(1.-f)+bed[1]*f
-                patch-=out[start+a]*(.014*along**8+.004*(1.-along)**5)
-                _seam_moss(m,moss,patch if a>k else patch[::-1],out[start+a])
+                # Transposing keeps the stone's diagonal and reverses
+                # the winding. A resampled strip cuts across the folds.
+                bed=ring[a:b,1:10].transpose(1,0,2)
+                _seam_moss(m,moss,bed,out[start+a])
                 tint[a:b,1:10]*=.75
             for i in (k,k+1):
                 for q in (2,8):
@@ -181,16 +174,27 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             bloom.folio(m,root,tip,out,depth*.088,.089,.044,n=6)
     cover = bays.m_cover(m)
     for i in (1+seed%2,count//2-1,count-5):
-        # Spread each patch across one face. Crossing the narrow bevel
-        # with the same UV spacing squeezes the moss to a bright stripe.
+        # Two smaller stains, each on one actual triangular facet.
+        # Stay beneath the lip, away from the open field of the carving.
         start=g.uniform(.07,.51)
-        f=np.linspace(start,.98,5)[None,:,None]
-        edge=web[i:i+3,2:4]
-        patch=edge[:,:1]*(1-f)+edge[:,1:]*f
-        _seam_moss(m,g,patch,front[i])
+        for j in (i,i+1):
+            corner=web[j,3]
+            along=web[j+1,3]-corner
+            low=web[j,2]-corner
+            u=np.array([.05,.54])[:,None,None]
+            v=np.array([.02,.33+.16*start])[None,:,None]
+            patch=corner+along*u+low*v
+            _seam_moss(m,g if j==i else bays.rng(f"rib moss {seed} {i}"),patch,front[j])
         a,b = web[i,4],web[i+1,4]
-        roots.lock(cover,a,b,front[i]*.17-up[i]*g.uniform(.32,.68),
-                   'beard',bow=.04,N=front[i])
+        # Separate locks spring from different points along the lip.
+        # The shorter ends fan out to either side of the long one.
+        drop=g.uniform(.32,.68)
+        for f,rake,reach in ((.18,-.23,.54),(.43,.07,.89),(.76,.31,.39)):
+            root=a+f*(b-a)
+            width=.21*(b-a)
+            down=front[i]*(.092+.12*reach)-up[i]*drop*reach+rake*(b-a)
+            roots.lock(cover,root-width,root+width,down,'beard',
+                       bow=.036+.03*f,N=front[i])
         roots._rosette(cover,g,(a+b)*.5,g.uniform(.14,.31))
     if seed%3!=2:
         # Where the raised fillet survives, the climber must cross its
@@ -454,9 +458,8 @@ def _abutment(grid,y,sign):
 
 
 def _verge(grid):
-    """Loose chips and young ferns just above the west edge of the tread."""
+    """Loose chips above the west edge of the tread. Leave the faces bare."""
     m,g = Mesh(),bays.rng("verge-chips")
-    cover = bays.m_cover(m)
     for y in (-14.7,-13.1,-12.3,-10.7,-9.75,-8.28,-6.34,-4.45,-2.66):
         for i in range(8):
             v = y+g.uniform(-.64,.64)
@@ -469,7 +472,6 @@ def _verge(grid):
             if i<2:
                 normal = unit([g.uniform(-.21,.24),g.uniform(-.76,-.1),1.])
                 _slab(m,g,at,size,unit(np.cross(normal,(0.,1.,0.))),normal,False)
-                roots._canopy(cover,g,at+size*.19*normal,size*.65)
             else:
                 L.shingle(m,grid,g,u,v,size,FLOOD,g.uniform(.45,.84))
     return m

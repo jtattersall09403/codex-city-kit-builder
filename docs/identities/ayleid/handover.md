@@ -6,7 +6,7 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `7bdaa86fa47941eec20ca21c22ccc8eab6c9cdce` and export `cad2bcb666b55b0cd45e976fa253eb1a1715ad72`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**Verified for review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The newer socket, passage, shaft, jar and hook changes are in source and need another build after review.
+**Verified for review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The pinned refresh exited successfully with 24 packs, six scenes, six rooms, 60 cameras and 14 door directions. The newer socket, passage, shaft, library, jar and hook changes are in source and need another build after review.
 
 The latest joint build produced 1236 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 413,743 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 406,639 built triangles and 13,285 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,819 outdoor and 8,191 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -27,7 +27,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 | [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Shorter roots cleared the seats. 12 of 13 clear. Revise the sharp base and isolated moss in the rear view. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 96 | 96.00 | All 13 views passed. The weakest square is C4 at 89. Check the moss attachment on the fallen pier. |
 | [sculptor](studies/close/sculptor.json) | 97 | 96.80 | All 19 individual views clear. Fine pitting and angular chips in A2 and A3 reached 95. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 97 | 96.92 | Recessed sockets clear. All 26 views pass. A3 at 92 for the angular underside of the well rim, A1 at 94 for a green tip at the collar. |
 | [bath](studies/close/bath.json) | 96 | 96.33 | Passed both inspections. The altar paving has quite regular joints, and the column roots still have angular bends. |
 | [BathHalls](studies/close/BathHalls.json) | 95 | 95.55 | Tenth reading. Passed. B2 at 88 for repeated lilies on the silver. A1 at 90 for thin trails below the wheel. |
 | [library](studies/close/library.json) | 96 | 96.375 | Passed. Keep the stair hood, raised courses, exposed roots and carved banks. Door metalwork (92) and path centre (94) are the remaining weak points. |
@@ -94,10 +94,11 @@ Each new reading replaces the previous result in the table above. Each space mus
 | --- | ---: | ---: | --- |
 | [BathHalls](studies/own/BathHalls.json) | 16 / 22 | 87 | high on the eye, rolled silver, the arched dive, the cold bath, the sluice, worked silver |
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
-| [SculptorsCourt](studies/own/SculptorsCourt.json) | 24 / 26 | 88 | at the runnel, in the niche |
+| [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 14 / 16 | 90 | the way out, under the slabs |
+| [library](studies/own/library.json) | 10 / 25 | 83 | across the press, along the worn edge, at the arch, at the sill, crossing ribs, from the split, in the drift, over the buttress, over the key, the earthen path, the east return, the galleries, the rib, under the vault, upper press |
 | [sculptor](studies/own/sculptor.json) | 19 / 19 | 95 | Clear |
 | [theatre](studies/own/theatre.json) | 12 / 13 | 91 | from behind |
 

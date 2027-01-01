@@ -538,6 +538,21 @@ def throat():
     slab(m,WHITE,-1.52,-2.5,1.52,-1.95,-.44,3.18,.04,.83)
     m.solid((0.,-2.2,1.38),(3.,.5,3.6))
     m.add(W.tusk_arch(1.87,3.19,.34,.44,drop=False),(0.,.09,0.))
+    # Follow both edges of the swept front fillet. The inlay fades
+    # under the key and disappears into the top of each socket.
+    arc=bays.bone(2.21,3.36,11)[1:13]
+    u=np.sin(np.linspace(0.,math.pi/2,12))
+    width=np.interp(u,[0,.12,.5,1.],[1.18,.92,.98,1.12])
+    for sign in (-1,1):
+        line=np.column_stack([sign*arc[:,0],.086+.22*width,arc[:,1]])
+        edge=unit(np.cross(np.gradient(line,axis=0),[0.,1.,0.]))
+        for hand in (-1,1):
+            W._rib(m,line+edge*(hand*.058*width[:,None]),(0.,1.,0.),.034,.021)
+        x=sign*arc[0,0]
+        for h in (-1,1):
+            strap=[(x+.17*t,.403,.142+h*.072*math.sin(t*math.pi))
+                   for t in np.linspace(-1.,1.,11)]
+            W._rib(m,strap,(0.,1.,0.),.032,.018)
     return m
 def east_respond():
     """Blind opening around the corner from the working door. Same local origin."""
@@ -841,18 +856,40 @@ def codices(w,h,n,seed,clear=(),rows=None):
         if j in clear or (rows is not None and j not in rows):
             continue
         z=.16+pitch*j
-        x=.17-w/2
-        while x<w/2-.34:
+        # Fill from either end. Only a square upright can take the next
+        # head edge along its full shared depth.
+        hand=g.choice((-1,1))
+        edge=.17-w/2
+        support=0.
+        while edge<w/2-.22:
             thick=g.uniform(.057,.118)
-            tilt=g.uniform(-.10,.10)
-            if g.random()<.104:
-                x+=g.uniform(.05,.24)
-                tilt=-g.uniform(.17,.48)
-            if x+thick>w/2-.18:
+            depth=g.uniform(.204,.274)
+            height=g.uniform(.247,pitch-.071)
+            tilt=yaw=0.
+            if support and g.random()<.21:
+                # Tip the centre of mass past the heel. The lower corner
+                # of the head must still meet leather below the top.
+                tilt=g.uniform(math.atan(thick/min(height,support-.003))+.02,.56)
+                height=min(height,(support-.003)/math.cos(tilt))
+                reach=height*math.sin(tilt)
+                half=thick*math.cos(tilt)/2
+                foot=edge+reach+half
+                edge=foot+half
+            else:
+                if support:
+                    edge+=g.uniform(.003,.011)
+                if g.random()<.28:
+                    yaw=g.uniform(-.064,.064)
+                half=(thick*math.cos(yaw)+(depth+.028)*abs(math.sin(yaw)))/2
+                foot=edge+half
+                edge=foot+half
+            if edge>w/2-.17:
                 break
-            volume(m,g,(x+thick/2,g.uniform(.266,.335),z),thick,g.uniform(.204,.274),
-                   g.uniform(.247,pitch-.071),lean=tilt,yaw=g.uniform(-.064,.064),pages=g.random()<.073)
-            x+=thick+.008
+            volume(m,g,(hand*foot,g.uniform(.266,.315),z),thick,depth,height,
+                   lean=-hand*tilt,yaw=yaw,pages=g.random()<.073)
+            support=height if not (tilt or yaw) else 0.
+            if not support:
+                edge+=g.uniform(.004,.019)
     return m
 
 
@@ -992,6 +1029,20 @@ def verge(grid,seed=21):
         z=height_at(grid,x,y)
         r=g.uniform(.018,.078)
         shingle(m,grid,g,x,y,r,WHITE if j%3==0 else SILT,g.uniform(.49,.78))
+    # At the door the coarse island meets the steep clay cut. Carry
+    # a fan of wet alluvium across their seam, below the flag tops.
+    across=np.array([math.cos(.55),-math.sin(.55)])
+    out=np.array([-math.sin(.55),-math.cos(.55)])
+    u=np.linspace(-2.04,2.07,23)
+    t=np.linspace(0.,1.,8)[:,None]
+    lip=2.21+.17*np.cos(5*u)+g.uniform(-.19,.19,len(u))
+    xy=[7.1,-8.]+u[:,None]*across+((t*lip-.18)[...,None]*out)
+    edge=np.clip(2.06-abs(u),0.,.33)/.33
+    z=-.009+edge*(.019+.017*t)*np.sin(math.pi*t)**.31
+    z+=.002*np.sin(13*xy[...,0]+7*xy[...,1])
+    z=np.minimum(z,.009+.06*np.maximum(0.,abs(u)-1.34)+.067*np.maximum(0.,t*lip-1.54))
+    c=(.46+.14*np.sin(6*u)+.06*np.cos(t*16))[...,None]*[.61,.54,.39]
+    m.grid(SILT,np.dstack([xy,z]),xy/4,c,flip=True)
     return m
 
 
