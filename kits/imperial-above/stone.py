@@ -248,11 +248,12 @@ def steps(high, wide=1.3, run=.30, seed=0, side='l', wall_=True, rail=False, foo
     return m
 
 
-def gatehouse(w=8.4, d=7.4, high=10.2, seed=0, gate=(2.9, 3.9), lift=1.9, back=True, windows=True, niche=None):
+def gatehouse(w=8.4, d=7.4, high=10.2, seed=0, gate=(2.9, 3.9), lift=1.9, back=True, windows=True, niche=None, side_door=None):
     """A square gatehouse: a round passage from front (south) to back, a portcullis hung in it `lift` metres off the ground, two storeys of rooms over it, its door inside the passage. `niche`: 'e' or 'w' of the gate, a shrine."""
     gw, gh = gate; c = w/2; side = [hole(c-2.9, 'slit', 1.5), hole(c+2.9, 'slit', 1.5)] if niche is None else [hole(c+(2.9 if niche == 'w' else -2.9), 'slit', 1.5)]
     front = [hole(c, 'gate', 0., gw, gh), *side, hole(c-2.0, 'window', 5.9), hole(c+2.0, 'window', 5.9), hole(c, 'slit', 6.0)]; rear = [hole(c, 'gate', 0., gw, gh), hole(c-2.1, 'window', 5.7), hole(c+2.1, 'window', 5.7)]
-    m = tower(w, d, high, dict(s=front, n=rear, e=[hole(d*.5, 'window', 5.9), hole(d*.5, 'slit', 1.5)], w=[hole(d*.5, 'window', 5.9), hole(d*.5, 'slit', 1.5)]), seed=seed, band=(4.55, 8.6), floors=(0., 5.), thick=1.15)
+    E_ = {k: [hole(d*.5, 'door', 5.22, glass=False, dark=True) if k == side_door else hole(d*.5, 'window', 5.9), hole(d*.5, 'slit', 1.5)] for k in 'ew'}
+    m = tower(w, d, high, dict(s=front, n=rear, **E_), seed=seed, band=(4.55, 8.6), floors=(0., 5.), thick=1.15)
     a = gw/2; r = a; s = gh-min(a, gh*.55); r = min(a, gh*.55); y0, y1 = -d/2+1.15, d/2-1.15; n = 10; V = np.linspace(0, math.pi, n+1); g = rnd(seed, 111)          # the passage's sides and its vault of brick, with two ribs
     for q in (-1, 1): T.facing(m, 'iwstone', [(q*a, y0, FOOT), (q*a, y1, FOOT), (q*a, y1, s), (q*a, y0, s)], (-q, 0, 0), None, .80); m.solid((q*(a+.3), 0, s/2), (.6, d-2.3, s+1.))
     for v0, v1 in zip(V, V[1:]): p = [(a*math.cos(v), s+r*math.sin(v)) for v in (v0, v1)]; m_ = (v0+v1)/2; m.quad('iwbrick', *[(x, y, z) for (x, z), y in ((p[1], y0), (p[1], y1), (p[0], y1), (p[0], y0))], [(u/BAY, v*1.4/BAY) for v, u in ((v1, y0), (v1, y1), (v0, y1), (v0, y0))], .66, [(-math.cos(m_), 0, -math.sin(m_))]*4) if False else T.facing(m, 'iwbrick', [(p[0][0], y0, p[0][1]), (p[1][0], y0, p[1][1]), (p[1][0], y1, p[1][1]), (p[0][0], y1, p[0][1])], (-math.cos(m_), 0, -math.sin(m_)), [(y0/BAY, v0*1.4/BAY), (y0/BAY, v1*1.4/BAY), (y1/BAY, v1*1.4/BAY), (y1/BAY, v0*1.4/BAY)], .62)

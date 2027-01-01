@@ -9,7 +9,7 @@ from PIL import Image
 
 
 def main(a):
-    import importlib; ns = {n: importlib.import_module(n) for n in ('stone', 'watch', 'light', 'villa', 'tower', 'dress') if (looks.ROOT/f'kits/imperial-above/{n}.py').exists() or (looks.ROOT/f'kits/imperial-workings/{n}.py').exists()}
+    import importlib; ns = {n: importlib.import_module(n) for n in ('stone', 'watch', 'light', 'villa', 'home', 'tower', 'dress') if (looks.ROOT/f'kits/imperial-above/{n}.py').exists() or (looks.ROOT/f'kits/imperial-workings/{n}.py').exists()}
     out = looks.ROOT/'work/imperial-above'; s = Stage(looks.skins(), looks.CUT, looks.MAPS, sun=(40, 215), sky=.9); g = Mesh(); g.grid('iwearth', [[(x, y, 0) for x in (-400, 400)] for y in (-60, 60)], [[(x/4.2, y/4.2) for x in (-400, 400)] for y in (-60, 60)], .9); s.piece('_g', g.merged()); s.place('_g'); pics = []
     for i, e in enumerate(a):
         e, _, view = e.partition('@'); m = eval(e, ns); lo, hi = m.bounds(); print(e[:60], m.count, 'triangles', np.round(hi-lo, 1).tolist()); k = f'p{i}'; s.piece(k, m.merged()); x = (i-len(a)/2)*60; s.place(k, (x, 0, 0)); c = (lo+hi)/2; r = float(np.linalg.norm(hi-lo)); az, el, far = (list(map(float, view.split(','))) if view else (-60, .25, 1.05)); d = np.array([np.cos(np.radians(az)), np.sin(np.radians(az)), el])

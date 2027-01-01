@@ -1,0 +1,135 @@
+"""The flooded fort: one tall green gatehouse between low walls, a square yard that has turned to a lake, the barracks on its bank with their doors at the water, the forge on an island."""
+import math
+import numpy as np
+from scenekit import Mesh, Space, held
+from lite import climber, cover, craft, drape, grown, hearth, works
+import dress, home, land, sets, stone, tower, vault                                      # noqa: F401
+from looks import BAY, DYES, E, F, I, R, W, WV
+Q = math.pi/2; WATER = -.45; GY = -14.; hole = stone.hole
+GW, GD = 8.4, 7.4; CURT = 5.2
+
+
+def shape(X, Y):
+    """The land outside, the moat of reeds, the sunk yard with its bank along the barracks and its island."""
+    z = .18*np.sin(X*.21+1)*np.sin(Y*.19)+.12*np.sin(X*.47)*np.cos(Y*.41); out = np.maximum(np.maximum(np.abs(X)-20.5, np.abs(Y-2)-20.), 0); z = z+.12+1.5*np.clip((out-14)/16, 0, 1)-.95*np.exp(-((Y+22.5)/2.6)**2)*np.clip((26-np.abs(X))/6, 0, 1)-1.1*np.clip((X-22)/8, 0, 1)*np.clip((Y+30)/10, 0, 1)
+    yard = np.clip(1.4-np.maximum(np.abs(X)-12.6, np.abs(Y-.2)-8.6)/1.3, 0, 1); z = z*(1-yard)-1.35*yard; z = np.maximum(z, .02-1.3*np.clip((6.9-Y)/2.6, 0, 1)) if False else np.where((np.abs(X) < 15) & (Y > 4.2) & (Y < 20), np.maximum(z, .04-1.4*np.clip((7.4-Y-.6*np.sin(X*.5))/2.4, 0, 1)), z)
+    isl = np.hypot((X+9.4)/3.7, (Y-.4)/3.3); z = np.maximum(z, .06-1.5*np.clip((isl-1)/.45, 0, 1)); w = np.clip(1.5-np.maximum(np.abs(X+13.2)-1.6, np.abs(Y+1)-10.5)/1., 0, 1); z = z*(1-w)+.06*w
+    gate = np.clip(1.3-np.maximum(np.abs(X)-1.5, np.abs(Y+14)-7.)/.8, 0, 1); return z*(1-gate)-1.05*gate
+
+
+def outside():
+    d = Space('fort-yard', 'The flooded yard', 'works', 'the garrison', 'a cold Legion forge with its anvil on the island, iron under the fallen roof, and the way up to the captain\'s room', outside=True); d.shape = shape; h = lambda x, y: float(shape(np.array([[x]]), np.array([[y]]))[0, 0])
+    gate = d.put(stone.gatehouse, (0, GY, 0), w=GW, d=GD, high=10.6, gate=(3.0, 4.1), lift=2.5, niche='e', side_door='w', seed=3)
+    # the curtains, their walks at 5.2, the two corner towers: one whole, one torn open to its floors
+    FY = GY-GD/2+1.0; d.put(stone.curtain, (-GW/2-10.5, FY, 0), long=10.5, high=CURT, seed=5, holes=[hole(3.1, 'slit', 1.4), hole(7.4, 'slit', 1.4)]); d.put(stone.curtain, (GW/2, FY, 0), long=10.5, high=CURT, seed=6, state='broken', holes=[hole(2.1, 'slit', 1.4)])
+    d.put(stone.tower, (-GW/2-10.5-3.15+.1, FY+2.6, 0), w=6.3, d=6.3, high=9.0, seed=7, band=(4.1,), floors=(0., 4.2)); d.put(stone.tower, (GW/2+10.5+3.0, FY+2.6, 0), w=6.3, d=6.3, high=10.4, seed=8, state='torn', low='sw', floors=(0., 4.2, 8.0))
+    wx = -15.7; d.put(stone.curtain, (wx, FY+5.7+14.7, 0), -Q, long=14.7, high=CURT, seed=9, holes=[hole(4., 'slit', 1.4), hole(10.5, 'slit', 1.4)]); d.put(stone.curtain, (17.2, FY+5.7, 0), Q, long=16.8, high=CURT, seed=10, state='stump')
+    # up to the walk, along the inner face of the front wall, and over it to the captain's door
+    iy = FY+1.7; d.put(stone.steps, (-GW/2-1.3, iy+1.34, 0), math.pi, high=CURT, wide=1.34, run=.29, both=True, seed=2) if False else d.put(stone.steps, (-GW/2-1.25-26*.29, iy+1.34, 0), 0., high=CURT, wide=1.34, run=.29, seed=2)
+    m = Mesh(); x0, x1 = -GW/2-1.28, -GW/2-.02; m.quad('iwflag', (x0, iy-.06, CURT), (x1, iy-.06, CURT), (x1, iy+1.34, CURT), (x0, iy+1.34, CURT)); m.quad('iwstone', (x1, iy+1.34, -1.4), (x0, iy+1.34, -1.4), (x0, iy+1.34, CURT), (x1, iy+1.34, CURT)); m.solid(((x0+x1)/2, iy+.65, CURT/2-.6), (x1-x0, 1.4, CURT+1.2)); d.own('FortStairHead', stone.weathered(m))
+    d.put(stone.rail, (0, 0, 0), pts=((-GW/2-10.2, FY+1.66, CURT), (-GW/2-1.35, FY+1.66, CURT)), name='FortWalkRail', section='iron')
+    dx = -GW/2-.02; dy = GY; d.put(vault.leaf_wood, (dx+.42, dy+.59, 5.24), -Q, w=1.18, h=2.12, head=.2, name='DoorGateRoom', section='door', id='fort-yard/gateroom'); d.door('gateroom', (dx+.1, dy, 5.24), 90, 'GateRoom', 'ARGImpDoorGateRoom')
+    # the barracks along the back, half their slates in the water; the keep that was the strongroom, one thick block
+    bx, by = -2.2, 15.2; d.put(stone.range_, (bx, by, .06), w=16.8, d=6.6, high=3.6, doors=(4.6, 12.4), windows=(1.7, 7.2, 9.8, 15.0), fallen=.24, chimney=3.2, seed=11, rise=2.7, back=(hole(3.0, 'window', 1.2), hole(8.4, 'window', 1.2), hole(13.6, 'window', 1.2)))
+    for k, x in enumerate((4.6, 12.4)): X = bx-8.4+x; d.put(vault.leaf_wood, (X-.59, by-3.3+.42, .08), 0, w=1.18, h=2.12, head=.2, name='DoorBarracks', section='door', id=f'fort-yard/barracks-{k}') if k == 0 else d.put(vault.leaf_wood, (X-.59, by-3.3+.42, .08), .0, w=1.18, h=2.12, head=.2, name='LeafBarredShut', section='fixed')
+    X = bx-8.4+4.6; d.door('barracks', (X, by-3.2, .08), 0, 'GateBarracks', 'ARGImpDoorBarracks'); d.refs[-2]['id'] = 'fort-yard/barracks'; m = Mesh(); X2 = bx-8.4+12.4; [craft.member(m, (X2-.85, by-3.42, z), (X2+.85, by-3.42, z+t), .06, .22, W, f'board{i}', seed=i, col=.8) for i, (z, t) in enumerate(((.75, .1), (1.5, -.14)))]; d.own('FortNailed', m, section='mending')
+    d.put(stone.tower, (11.4, 13.9, 0), w=7.6, d=7.4, high=7.6, seed=12, band=(4.1,), floors=(0., 4.2), thick=1.5, holes=dict(s=[hole(3.8, 'slit', 4.9)], w=[hole(2.4, 'slit', 4.9), hole(5.2, 'slit', 1.5)], e=[hole(3.7, 'slit', 4.9)], n=[]))
+    # the forge on its island: a lean-to against the stub of an old wall, its hearth cold, its chimney standing
+    ix, iz = -9.4, .06; d.put(stone.curtain, (ix-3.2, 2.1, 0), long=6.3, high=3.6, seed=13, thick=.9, walk=False, buttress=False, tear=STUB, name='ForgeWall'); d.put(stone.leanto, (ix+.2, 2.05, iz), w=5.0, d=3.1, high=2.45, seed=3, rise=1.1); d.put(stone.stack, (ix-1.3, 2.6, 0), high=6.3, seed=2)
+    m = Mesh(); vault.block(m, (0, -.55, 0), (1.5, 1.1, .78), arris=.05, skip='b', jag=.014, col=.8); [vault.block(m, (x, -.55, .78), (.24, 1.1, .16), arris=.03, skip='', seed=i, col=.7) for i, x in enumerate((-.63, .63))]; hearth.fire(m, (0, -.52, .80), .42, E, None, lit=False, seed=3); K = np.linspace(0, 1, 5)
+    for a, b in zip(K, K[1:]):                                              # a hood over it, into the stack
+        p, q = [(.86-.42*t, 1.16-.62*t, 1.62+1.05*t) for t in (a, b)]; tower.facing(m, 'iwbrick', [(-p[0], -p[1], p[2]), (p[0], -p[1], p[2]), (q[0], -q[1], q[2]), (-q[0], -q[1], q[2])], (0, -1, .5), None, .55); [tower.facing(m, 'iwbrick', [(s*p[0], -p[1], p[2]), (s*p[0], 0, p[2]), (s*q[0], 0, q[2]), (s*q[0], -q[1], q[2])], (s, 0, .5), None, .5) for s in (-1, 1)]
+    for s in (-1, 1): craft.member(m, (s*.80, -1.08, .9), (s*.80, -1.08, 1.66), .10, .10, W, 'beam0', col=.5)
+    craft.member(m, (-.95, -1.12, 1.62), (.95, -1.12, 1.62), .14, .16, W, 'beam1', col=.5); m.solid((0, -.55, .42), (1.5, 1.1, .9)); m.solid((0, -.4, 2.1), (1.4, .9, 1.0)); d.own('ForgeHearth', m, (ix-1.3, 2.05, iz))
+    # planks from the bank through the gate, on trestles, to the barracks' shore and the island
+    g1 = ((-.2, -23.4, .22), (-.3, -17.6, -.14), (-.3, -10.2, -.14), (.6, 5.9, .04)); [d.own(f'FortPlank{i}', dress.gangway(a, b, 1.25, seed=i+2, rail=i == 2, foot=-1.5), section='mending') for i, (a, b) in enumerate(zip(g1, g1[1:]))]; d.own('FortPlankIsle', dress.gangway((-.1, .2, -.06), (-6.6, -.2, .02), 1.0, seed=7, rail=False, foot=-1.5), section='mending')
+    # what has come down, what floats, what has been put up
+    import drift
+    for i, (x, y, hh) in enumerate(((13.2, -9.4, (1.8, 1.4, 1.2)), (15.4, -2.2, (1.5, 1.8, .9)), (6.4, 9.8, (1.3, .8, .7)))): d.put(drift.fall, (x, y, h(x, y)-.1), i*1.1, seed=i+20, half=hh, n=26, mats=('iwstone', 'iwdress', 'iwstone'), section='fallen')
+    m = Mesh(); [craft.member(m, a, b, .16, .20, W, 'beam0', seed=i, col=.5) for i, (a, b) in enumerate((((3.0, 9.3, .35), (6.8, 12.0, 2.9)), ((4.4, 8.9, .1), (4.9, 12., 3.0)), ((6.4, 9.0, .05), (2.9, 10.7, .9)), ((9.0, -6.0, WATER+.02), (11.6, -4.6, WATER+.05))))]; d.own('FortRafters', m, section='fallen')
+    d.put(stone.leanto, (-13.9, -4.6, .06), Q, w=4.6, d=2.5, high=2.3, seed=6, cover='iwslate', rise=.9); d.own('FortWash', (lambda m: (dress.line(m, (-7.2, 11.5, 2.7), (-.6, 11.3, 2.5), 7, 5, sag=.3), m)[1])(Mesh()), section='mending')
+    d.own('FortBoat', works.boat(4.4, 1.3, .5, W, 'smooth', F, seed=3), (4.6, 4.9, WATER-.12), 2.5, section='landing')
+    for i, (x, y) in enumerate(((-5.2, 10.9), (4.0, 7.4))): d.lamp(f'bank{i}', (x, y, h(x, y)), .3+i, hang='post', high=2.6)
+    d.lamp('gate', (-2.75, GY-GD/2-.02, 2.5)); d.fire('bank-fire', 'hearth', (-8.4, 9.2, .10), 1.0)
+    # the green that has the gate: roots over the parapet, leaf on everything they reach
+    S = d.shell(); fy = GY-GD/2
+    C = [((-3.0, fy, .1), (0, -1, 0), 4.4, 10.2), ((3.1, fy, .1), (0, -1, 0), 4.4, 10.4), ((-.2, fy, 5.4), (0, -1, 0), 4.6, 5.2), ((-7.6, FY, .1), (0, -1, 0), 5.4, 5.4), ((-12.0, FY, .1), (0, -1, 0), 5.2, 5.3), ((6.4, FY, .1), (0, -1, 0), 5.2, 5.2), ((10.4, FY, .1), (0, -1, 0), 4.8, 3.6), ((4.2, GY+1, .1), (1, 0, 0), 4.2, 8.0), ((-17.8, FY+2.6-3.15, .1), (0, -1, 0), 3.6, 6.4), ((-2.6, GY+GD/2, .1), (0, 1, 0), 3.0, 8.6), ((17.7, FY+2.6-3.15, .1), (0, -1, 0), 3.4, 3.8), ((11.4, 10.2, .1), (0, -1, 0), 3.4, 5.6)]
+    for i, (p, o, w_, hh) in enumerate(C): d.own(f'FortCreeper{i}', dress.creeper(S, p, o, w_, hh, seed=i+3), section='green')
+    for i, (x0, y, x1, z1, o, full) in enumerate(((-3.9, fy-.02, -1.9, 9.9, (0, -1, 0), 1.), (1.9, fy-.02, 4.0, 9.9, (0, -1, 0), 1.), (-12.5, FY-.02, -9.2, 5.0, (0, -1, 0), .9), (5.0, FY-.02, 7.4, 4.9, (0, -1, 0), .8))): m = Mesh(); grown.overgrow(m, grown.wall((x0, y, 0), (1, 0, 0), o), (0, x1-x0), (.2, z1), R, seed=i, r=.10, every=.8, full=full, moss=.5); d.own(f'FortRoots{i}', m, section='green')
+    for i, (x, y, z) in enumerate(((-3.2, fy+.5, 10.62), (2.8, fy+.6, 10.62), (-9, FY+.9, CURT), (9.6, FY+.8, 3.2), (16.4, FY+1.0, 3.9), (-16.5, FY+2, 9.02))): d.put(dress.reeds, (x, y, z), seed=i % 3, wide=1.8, n=20, high=.8, section='green')
+    for i, (x, y) in enumerate(((3, -4), (7, 1), (-3, 3.4), (10, -7), (9, 5), (-6.5, -6), (5, -23), (-7, -22.6), (11, -22.5))): d.put(dress.pads, (x, y, WATER), i*1.2, seed=i % 3, section='green')
+    d.pool([(-15, -23.8), (28, -23.8), (28, 9), (-15, 9)], WATER); d.pool([(-15., -26), (15., -26), (15., -23.8), (-15., -23.8)], WATER)
+    # the shore as people use it
+    d.zone('B', (-9.6, 8.2, .06), (.4, 11.5, 3.4), 'the bank before the barracks', 's', slab=.0); d.zone('I', (-12.4, -1.9, .06), (-6.6, 1.9, 2.6), 'the forge', 's', slab=.0); O = 'the garrison'; t = lambda *a, **k: d.stand(*a, **k)
+    m = Mesh(); d.put(dress.hearthring, (-8.4, 9.2, .05), 0, seed=1, section='camp')
+    t('b-seat', 'bench', (-8.4, 10.5, .06), 0, 'seat', 'the long seat, its back to the wall', user=O); t('b-stool', 'stool', (-9.3, 8.7, .06), 1.2, 'seat', 'the cook\'s', user=O); t('b-wood', 'firewood', (-5.9, 11.3, .06), 0, 'store', 'rafters, split'); t('b-cask', 'stack of small casks', (-1.0, 11.3, .06), 0, 'store', 'tar for the boat'); t('b-frame', 'hide frame', (-3.9, 9.6, .06), .3, 'store', 'a crocodile, in time'); t('b-basket', 'net basket', (-6.6, 8.9, .06), .5, 'store', 'crabs out of the gate'); t('b-net', 'rope and net on a post', (-.2, 9.4, .06), .9, 'store', 'set across the gate at night'); t('b-crate', 'stack of crates', (-7.0, 11.35, .06), 0, 'store', 'Legion nails, all rust')
+    t('i-anvil', 'anvil', (ix+.3, -.1, .06), .4, 'station', 'the Legion\'s own, its stamp still on it', user='the smith'); t('i-grind', 'grindstone', (ix+2.3, -1.1, .06), .5, 'station', 'turned by whoever is in trouble', user='the smith'); t('i-barrel', 'store barrel', (ix+.2, 1.4, .06), 0, 'container', 'to quench in', owner=O, contents='food'); t('i-board', 'armour bench', (ix+2.0, 1.0, .06), 0, 'station', 'straps and rivets', user='the smith'); t('i-crate', 'crate', (ix-2.5, -.9, .06), .5, 'store', 'scrap: helms, half a gate'); t('i-wood', 'short firewood', (ix-2.6, .6, .06), Q, 'store', 'to start it')
+    d.reserve('scrap', 'top', (ix-.6, -1.4, .06), .3, (1.1, .5, .02)); d.goods('scrap-on', {'on': 'scrap'}, ['ingot iron', 'hammer', 'tong', 'ingot iron', 'charcoal'], 'a hammer, tongs and two ingots', O, 'tools', 'some'); d.reserve('catch', 'top', (-7.4, 8.5, .06), .2, (.8, .5, .02)); d.goods('catch-on', {'on': 'catch'}, ['crab', 'argonia mullet', 'bucket', 'iron dagger'], 'a crab, two mullet and the knife', O, 'kitchen', 'some')
+    for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'open to the yard', wall=s) for z in 'BI']
+    V = SCENE['views']; keep = ((-21, -21, 21, 20, 0), (-3, -36, 3, -20, .5)); land.green(d, shape, 120, 42, 9, views=V, wet=(-.75, .9), min_r=0, tall=(.6, 1.7), clear=keep, kinds=('reed', 'reed', 'fern', 'leafy', 'reed', 'shrub'))
+    land.wood(d, shape, [(-24, -20), (-27, -8), (-25, 6), (-22, 20), (-8, 23), (4, 24), (16, 22), (24, 12), (26, -1), (24, -24), (-14, -32), (13, -33), *land.ring_of_trees(54, 27, 74, 12, lambda x, y: not (abs(x) < 7 and y < 0), 4.4)], 9, (14, 22), .85, V)
+    return d
+
+
+def STUB(x): return 3.6 if 1.2 < x < 5.2 else 2.0+.8*math.sin(x*2.1)
+
+
+def gateroom():
+    d = Space('GateRoom', 'The room over the gate', 'office', 'the captain', 'Legion iron and whole shields behind the strongroom\'s grille; the wheel that lifts the gate', )
+    w, dd, hh = 10.4, 6.2, 3.7; HO = dict(w=[hole(3.1, 'door', glass=False)], s=[hole(w-1.9, 'window', 1.15, 1.0, 1.35), hole(w-6.1, 'window', 1.15, 1.0, 1.35), hole(w-8.9, 'slit', 1.3, glass=True)], n=[hole(1.7, 'window', 1.15, 1.0, 1.35), hole(9.1, 'slit', 1.3, glass=True)], e=[hole(3.1, 'niche', .95, .9, 1.2, glass=False)])
+    d.put(stone.room, (0, 0, 0), w=w, d=dd, h=hh, holes=HO, finish='brick', floor='boards', seed=4, dado=1.05)
+    m = stone.wall(dd, hh+.1, .42, [hole(1.6, 'doorway', 0., 1.5, 2.55, glass=False), hole(4.3, 'window', 1.2, 1.3, 1.3, glass=False)], 'brick', inside='brick', seed=6, foot=-.1, clip=False, dado=1.05, proud=.1, cracks=.6); d.own('GateStrongWall', m, (7.5, dd, 0), -Q)
+    import watch
+    d.put(watch.pengate, (7.72, dd-1.6, .02), -Q, w=1.44, h=2.02, state='shut', section='iron', seed=2)
+    f, row = stone.fireplace(1.5, hh, 2, 'brick'); at = (4.6, dd-.02, 0); d.own('GateHearth', f, at); d.fires.append(dict(row, at=[row['at'][0]+at[0], row['at'][1]+at[1], row['at'][2]], light=True))
+    d.put(home.gatewinch, (4.2, 1.0, 0), 0, section='fixed', w=2.5, high=2.95)
+    d.put(vault.leaf_wood, (.10, 3.1-.59, .02), Q, w=1.18, h=2.12, head=.2, name='DoorGateRoomIn', section='door', id='GateRoom/gateroom'); d.door('gateroom', (.06, 3.1, 0), 90, 'outside', 'ARGImpDoorGateRoomIn')
+    d.put(home.cot, (1.35, dd-.66, 0), Q, seed=2, col=(.30, .20, .16), stripe=(.70, .62, .44), section='fixed')
+    for i, (a, b) in enumerate((((6.2, dd-.1, 0), 0.), ((2.95, .1, 0), math.pi))): d.put(dress.wallroots, a, b, seed=i, n=8, high=3.5, section='marsh')
+    S = d.shell(); d.own('GateIvy', dress.creeper(S, (8.9, dd, 1.2), (0, -1, 0), 1.7, 2.3, seed=4), section='marsh')
+    for id, at, yaw in (('door', (.06, 4.3, 2.35), Q), ('desk', (2.5, .06, 2.4), math.pi), ('hearth', (6.5, dd-.06, 2.4), 0.), ('strong', (w-.06, 1.3, 2.4), -Q)): d.lamp(id, at, yaw)
+    for x in (w-1.9, w-6.1, 1.7): s = x == 1.7; X = (x if s else w-x); d.glow((X, dd-.5 if s else .5, 1.9), (.66, .80, .88), 4.5, watts=46.)
+    d.ambient = (.072, .068, .060); d.put(dress.keyboard, (7.06, 3.05, 0), -Q, section='fixed') if False else None
+    d.zone('A', (.0, .0, 0), (2.9, dd, 3.4), 'the captain\'s own end', 'w'); d.zone('B', (2.9, .0, 0), (7.48, dd, 3.4), 'the wheel and the hearth', 'w'); d.zone('S', (7.94, .0, 0), (w, dd, 3.4), 'the strongroom', 'w')
+    C = 'the captain'; t = lambda *a, **k: d.stand(*a, **k)
+    t('desk', 'desk', (1.55, .62, 0), math.pi, 'table', 'the watch rota, a map and a cold cup', items=['book:Brief History of the Empire, v1', 'ink', 'pen', 'candle', 'chart', 'beaker', 'coin'], user=C); t('desk-chair', 'chair', (1.55, 1.42, 0), math.pi+math.pi, 'seat', 'his', user=C)
+    H = dict(held=held, owner=C); L = lambda *a, **k: sets.lay(d, *a, **{**H, **k}); L('A', 'captain', 3, .8, walls='ns', user=C)
+    for k, (pc, x, y, yaw, rl, why, it, q) in enumerate((('strongbox', 9.9, 5.4, 0, 'container', 'the garrison\'s pay, such as it was', None, dict(owner=C, contents='treasure', lock=4)), ('household chest', 8.5, 5.75, 0, 'container', 'seals and deeds', None, dict(owner=C, contents='stock', lock=3)), ('shield stand', 9.5, 1.0, math.pi, 'store', 'whole shields, five of them', None, {}), ('weapon rack', 8.15, .35, math.pi, 'store', 'swords, greased and never given out', ['iron dagger', 'axe'], {}), ('rough open shelf', 9.95, 3.0, -Q, 'store', 'iron by the bar', ['ingot iron', 'ingot steel', 'ingot iron', 'leather strips', 'hammer', 'lockpick', 'ingot steel'], {}))): t(f'strong{k}', pc, (x, y, 0), yaw, rl, why, items=it, **q)
+    t('round', 'round table', (5.5, 3.5, 0), 0, 'table', 'where two can eat and nobody is over the wheel', items=['bread', 'cheese', 'bowl', 'candle', 'beaker', 'food wine bottle'], user=C); t('round-a', 'chair', (5.5, 4.35, 0), 0, 'seat', 'its back to the fire', user=C); t('round-b', 'stool', (6.35, 3.3, 0), -Q, 'seat', 'for the sergeant', user='the sergeant'); t('logs', 'small firewood stack', (3.1, 5.85, 0), 0, 'store', 'rafters, split small'); t('rug', 'woven rug', (2.5, 3.3, 0), Q, 'dressing', 'red once')
+    d.leave('wheel', 'zone:B', 'two men walk round the wheel here')
+    for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'the lamp, the hearth, the wheel and the roots are its dressing', wall=s) for z in 'ABS']
+    return d
+
+
+def barracks():
+    d = Space('GateBarracks', 'The barracks on the bank', 'guard', 'the garrison', 'a bunk, a hot meal at the long table, and dice with the watch')
+    w, dd, hh = 15.4, 5.6, 3.9; ax = 7.9; W_ = lambda x: w-x; HO = dict(s=[hole(W_(3.9), 'door', glass=False), hole(W_(1.0), 'window', 1.15), hole(W_(6.5), 'window', 1.15), hole(W_(9.1), 'window', 1.15), hole(W_(11.7), 'niche', .9, 1.24, 1.5, glass=False), hole(W_(14.3), 'window', 1.15)], n=[hole(4.4, 'window', 1.2), hole(10.4, 'window', 1.2)])
+    d.put(stone.room, (0, 0, 0), w=w, d=dd, h=hh, holes=HO, finish='brick', floor='iwflag', seed=9, dado=1.15, step=1.2)
+    m = stone.wall(dd, hh+.1, .55, [hole(dd/2, 'gate', 0., 3.3, 3.25, glass=False)], 'brick', inside='brick', seed=12, foot=-.1, clip=False, dado=1.15, proud=.1); d.own('BarracksArch', m, (ax+.27, dd, 0), -Q)
+    f, row = stone.fireplace(1.9, hh, 5, 'brick'); at = np.array([.02, dd/2, 0]); d.own('BarracksHearth', f, at, Q); p = row['at']; d.fires.append(dict(row, at=[float(at[0]-p[1]), float(at[1]+p[0]), p[2]], light=True))
+    d.put(vault.leaf_wood, (3.9-.59, .10, .02), 0, w=1.18, h=2.12, head=.2, name='DoorBarracksIn', section='door', id='GateBarracks/barracks') if False else d.put(vault.leaf_wood, (3.9+.59, .10, .02), math.pi, w=1.18, h=2.12, head=.2, name='DoorBarracksIn', section='door', id='GateBarracks/barracks'); d.door('barracks', (3.9, .06, 0), 0, 'outside', 'ARGImpDoorBarracksIn')
+    d.put(home.mess, (4.1, 3.15, 0), 0, long=3.5, seed=1, section='fixed'); d.reserve('mess', 'top', (4.1, 3.15, 0), 0, (3.3, .76, .775)); d.goods('mess-on', {'on': 'mess'}, ['bowl', 'bread', 'bowl#2', 'beaker', 'candle', 'cheese', 'ale', 'food bread a', 'beaker#2', 'kettle', 'apple', 'coin', 'iron dagger'], 'bowls, bread, cheese and a game of coins left off', 'the garrison', 'kitchen', 'full')
+    for i, x in enumerate((9.5, 11.9, 14.25)): d.put(home.bunkbed, (x, dd-.03, 0), 0, seed=i, section='fixed')
+    d.put(home.bunkbed, (w-.03, 1.25, 0), -Q, seed=3, section='fixed')
+    for i, x in enumerate((10.7, 13.08)): d.put(dress.pegrail, (x, dd-.02, 0), 0, seed=i, wide=.8, z=1.75, hang=(2, 3)[i], section='fixed') if False else None
+    for i, (x, h_) in enumerate(((10.4, 1), (12.95, 2))): d.put(dress.pegrail, (x, .02, 0), math.pi, seed=i, wide=1.4, z=1.9, hang=h_, section='fixed')
+    d.put(dress.armsrack, (5.35, .03, 0), math.pi, wide=1.5, section='fixed'); d.put(dress.shelf, (2.2, dd-.02, 0), 0, wide=1.7, high=1.5, boards=2, seed=1, section='fixed')
+    for b in range(2): d.reserve(f'shelf{b}', 'top', (2.2, dd-.16, 0), 0, (1.6, .24, 1.5+.42*b)); d.goods(f'shelf{b}-on', {'on': f'shelf{b}'}, [['crock', 'bowl', 'ewer', 'pot', 'crock#2'], ['bottle', 'candle', 'salt', 'food wine bottle', 'glazed pot']][b], ('crocks, a bowl and a ewer', 'bottles, a candle and the salt')[b], 'the garrison', 'kitchen', 'full')
+    m = Mesh(); dress.line(m, (12.9, .5, 3.0), (13.1, 4.6, 3.0), 5, 11, sag=.2); dress.line(m, (.7, 4.6, 3.0), (2.9, 5.1, 3.0), 4, 12, sag=.15, long=(.3, .5), wide=(.25, .4)); d.own('BarracksWash', m, section='mending')
+    for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.), ((15.35, 3.9, 0), -Q))): d.put(dress.wallroots, at_, yaw, seed=i+1, n=8, high=3.6, section='marsh')
+    for i, (x, y) in enumerate(((3.9, 1.0), (6.5, 1.5), (11.2, 2.4), (13.4, 1.6))): d.put(dress.litter, (x, y, .005), i, seed=i % 3, r=.9, n=110, section='mending')
+    for id, at_, yaw in (('door', (2.5, .06, 2.5), math.pi), ('mess', (5.9, dd-.06, 2.5), 0.), ('arch', (ax+.62, 4.9, 2.5), Q), ('far', (11.05, .06, 2.55), math.pi)): d.lamp(id, at_, yaw)
+    for x, s in ((1., 0), (6.5, 0), (9.1, 0), (14.3, 0), (4.4, 1), (10.4, 1)): d.glow((x, dd-.5 if s else .5, 1.9), (.66, .80, .88), 4.2, watts=38.)
+    d.ambient = (.072, .068, .060); d.zone('A', (.0, .0, 0), (7.6, dd, 3.5), 'the mess', 's'); d.zone('B', (8.2, .0, 0), (w, dd, 3.5), 'the bunks', 'w'); O = 'the garrison'; t = lambda *a, **k: d.stand(*a, **k)
+    t('beer', 'wide barrel stand', (6.75, .42, 0), math.pi, 'store', 'small beer, two days old'); t('cup', 'cupboard', (6.35, dd-.45, 0), 0, 'container', 'tin plates, one to a man', owner=O, contents='household') if False else t('cup', 'dresser', (5.6, dd-.45, 0), 0, 'container', 'tin plates, one to a man', owner=O, contents='household', items=['bowl', 'glazed bowl', 'ewer', 'candle']); t('wood', 'firewood', (.3, 1.15, 0), Q, 'store', 'slates off, rafters in'); t('sack', 'tied sack', (.4, 5.2, 0), .3, 'store', 'rice'); t('pot', 'store barrel', (.45, 4.5, 0), Q, 'container', 'water', owner=O, contents='food'); t('stool-m', 'stool', (1.5, 2.3, 0), 1.9, 'seat', 'nearest the fire', user=O)
+    for k, (pc, x, y, yaw, rl, why, it) in enumerate((('small chest', 9.5, 4.1, 0, 'container', 'two share this one', None), ('small chest', 11.9, 4.1, 0, 'container', 'a soldier\'s whole goods', None), ('small chest', 14.2, 4.1, 0, 'container', 'locked, and the key is round his neck', None), ('small table', 11.5, 1.7, .3, 'table', 'cards, and what was bet on them', ['coin', 'beaker', 'candle', 'coin#1', 'bottle', 'apple']), ('straw post', 9.0, .55, math.pi, 'store', 'hacked at every morning', None), ('washstand', 13.9, .5, math.pi, 'station', 'one basin for the row', ['bowl', 'soap']))): t(f'sl{k}', pc, (x, y, 0), yaw, rl, why, items=it, **(dict(owner=O, contents='clothes', lock=k == 2 and 2 or 0) if rl == 'container' else {}))
+    t('card-a', 'stool', (11.4, 2.55, 0), .2, 'seat', 'losing', user=O); t('card-b', 'stool', (11.9, .85, 0), 3.3, 'seat', 'winning', user=O); t('rug', 'rush rug', (9.6, 2.9, 0), 0, 'dressing', 'something dry to stand on')
+    for i, x in enumerate((10.68, 13.05)): d.reserve(f'by{i}', 'top', (x, 5.2, 0), 0, (.34, .5, .02)); d.goods(f'by{i}-on', {'on': f'by{i}'}, [['boot', 'candle'], ['boot#2', 'lantern']][i], ('boots and a candle', 'boots and a lantern')[i], O, 'household', 'some')
+    for s in 'nesw': [d.leave(f'bare-{z}{s}', f'zone:{z}', 'the bunks, the pegs, the lamps and the roots are its dressing', wall=s) for z in 'AB']
+    return d
+
+
+SCENE = dict(id='flooded-fort', title='The fort that became a lake', outside=outside, rooms=[gateroom, barracks], hour='day', review=True, start=(0, -31, 0), radius=40,
+             line='The drains of this Legion fort were blocked when the Legion marched out, and its yard filled; whoever holds it now goes in by plank or by boat, and sleeps on the one dry bank.',
+             views=[('from the track', None, (-6.5, -35.5, 1.9), (.8, -14, 5.2), 24), ('at the gate', None, (3.4, -26.0, 1.5), (-1.0, -15, 4.2), 20), ('the yard from the planks', None, (4.5, -8.6, 1.6), (-4.6, 9, 2.3), 20), ('back from the bank', None, (5.2, 9.4, 1.7), (-5, -11, 4.2), 20), ('the torn tower', None, (1.2, 3.2, 1.55), (17, -11, 4.6), 26), ('the captain\'s room', 'GateRoom', (.5, 1.0, 1.65), (7.2, 5.2, 1.2), 17), ('the strongroom', 'GateRoom', (4.4, 2.6, 1.65), (9.6, 4.2, 1.2), 20), ('the long table', 'GateBarracks', (7.3, .6, 1.65), (.5, 4.3, 1.15), 17), ('the bunks', 'GateBarracks', (7.2, 2.0, 1.65), (15, 4.2, 1.0), 18)],
+             stands_for=['imperial-ruin-m23-m103', 'fort-rustmoth', 'fort-willowmoth', 'fort-silvermoth', 'fort-gysilla', 'rainbreaker-keep', 'southwatch-keep', 'fort-shellmoth', 'imperial-ruin-2-m109', 'imperial-ruin-22-m105', 'imperial-ruin-14-m109', 'fort-swiftmoth', 'fort-reedmoth'])

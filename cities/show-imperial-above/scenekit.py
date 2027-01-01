@@ -19,6 +19,11 @@ D = HERE/'draft'; TABLE_ = json.loads((ROOT/'kits/core/furnish/table.json').read
 class Space(Dig):
     """A room, or a yard: a Dig that also says what its parts are called and who is there."""
     def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None; self.ambient = (.078, .072, .060); self.fog = None; self.bounds = None
+    def put(self, maker, *a, **k):
+        m = super().put(maker, *a, **k)
+        for old, new in (('iwchalk', 'iwdress'), ('iwtrod', 'iwflag')):                # the workings' chalk is their own: here it is our cut stone
+            if old in m.parts: m.parts[new] = [*m.parts.get(new, []), *m.parts.pop(old)]
+        return m
     def zone(self, letter, lo, hi, use='', way='s', slab=3.5):
         """way: the side it is come into from."""
         self.zones.append(dict(zone=letter, way=way, lo=[round(float(v), 3) for v in lo], hi=[round(float(v), 3) for v in hi], use=use)); self.slabs = {**getattr(self, 'slabs', {}), letter: slab}          # slab: how far the land runs on past the zone; None: it stands on something built

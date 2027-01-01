@@ -3,22 +3,10 @@ import math
 import numpy as np
 from scenekit import Mesh, Space, held
 from lite import cover, craft, drape, hearth, wares, works
-import dress, land, sets, stone, tower, vault, watch                                      # noqa: F401
+import dress, home, land, sets, stone, tower, vault, watch                                      # noqa: F401
 from looks import BAY, DYES, E, F, I, W, WV
 P = tower.polar; UP = 2.9; Q = math.pi/2; SPIN = -Q; BED = [-.98+k*.62 for k in range(8)]
 WA = math.radians(210)+.13; WU = np.array([-math.sin(WA), math.cos(WA), 0]); WC = P(WA, 3.40, 0)          # the well of the stair: its middle line, and the way it falls
-
-
-def blanket(seed=0, col=(.34, .33, .30), stripe=(.52, .20, .14)):
-    """A made-up cot: a frame of hewn rails on turned feet, its tick, sheet and army blanket with a red stripe."""
-    from lite import joinery
-    m = Mesh(); w, l = .92, 2.02
-    for x in (-w/2+.05, w/2-.05):
-        craft.member(m, (x, -l/2+.05, .30), (x, l/2-.05, .30), .07, .13, W, 'beam1', seed=seed, col=.8)
-        for y in (-l/2+.06, l/2-.06): joinery.turn(m, (x, y, 0), (0, 0, 1), joinery.FINIALS['stack'], W, r=.055, h=.26, sides=8); joinery.finial(m, (x, y, .36), (0, 0, 1), W, 'knob', r=.05, h=.30 if y > 0 else .12)
-    for y in (-l/2+.06, l/2-.06): craft.member(m, (-w/2, y, .31), (w/2, y, .31), .06, .12, W, 'beam0', seed=seed+1, col=.8)
-    for z in (.50, .62): craft.member(m, (-w/2+.05, l/2-.06, z), (w/2-.05, l/2-.06, z), .03, .08, W, 'board1', seed=seed+2, col=.85)
-    drape.bed(m, (0, 0, .34), l-.16, w-.14, WV, col=col, seed=seed, stripes=[(.12, .17, stripe), (.20, .22, stripe)]); m.solid((0, 0, .26), (w, l, .52)); return m
 
 
 def pit():
@@ -75,7 +63,7 @@ def outside():
     R = lambda s, t: tuple(float(v) for v in np.round(c0+WU*s+out*t+[0, 0, UP], 3)); d.put(stone.rail, (0, 0, 0), pts=(R(.3, -.72), R(L, -.72), R(L, .72), R(.3, .72)), name='WellRail', section='iron')
     # seven bunks by the bars, heads out; the hearth on its slab, with the kettle
     beds = [math.radians(v) for v in (-48, -20, 8, 36, 64, 92, 120)]
-    for i, a in enumerate(beds): d.put(blanket, P(a, 3.95, UP), a-Q, seed=i % 4, section='fixed'); d.reserve(f'bunk{i}', 'bed', P(a, 3.95, UP), a-Q, (.94, 2.04, .55))
+    for i, a in enumerate(beds): d.put(home.cot, P(a, 3.95, UP), a-Q, seed=i % 4, section='fixed'); d.reserve(f'bunk{i}', 'bed', P(a, 3.95, UP), a-Q, (.94, 2.04, .55))
     m = Mesh(); vault.block(m, (0, 0, 0), (1.9, 1.5, .10), arris=.03, skip='b', jag=.02); f = hearth.ring(m, (0, 0, .10), .58, E, W, 'iwdress', id='cage-hearth', seed=4); hearth.crane(m, (-.78, .1, .1), I, high=1.25, reach=.76); m.solid((0, 0, .2), (1.3, 1.3, .4)); ha = math.radians(168); at = P(ha, 3.5, UP); d.own('CageHearth', m, at, .3); d.fires.append(dict(f, at=[float(at[0]), float(at[1]), float(UP+.16)]))
     d.fires += [dict(id='great-lamp', kind='lantern', at=[0., 0., UP+6.25], width=.3, light=True, fixture='built in', high_up=True)]; m, b = wares.lantern('cage', 'rope', I, __import__('looks').GLASS, F, s=1.7, drop=.3); d.own('CageLamp', m, (0, 0, UP+6.9), section='lamp')
     # the scaffold beside it, its pen and its tent
