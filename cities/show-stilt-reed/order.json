@@ -138,5 +138,50 @@
   "space": "UpperGallery",
   "made_by": "yards.py:UpperGallery",
   "for": "the upper street"
+ },
+ {
+  "space": "AleHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "a meeting corner at the stair turn"
+ },
+ {
+  "space": "CraneHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "the council winch over the water"
+ },
+ {
+  "space": "SaltHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "salt and metal"
+ },
+ {
+  "space": "InkHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "debts and charts"
+ },
+ {
+  "space": "SailHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "sail repairs"
+ },
+ {
+  "space": "ReedHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "herbs from the lake"
+ },
+ {
+  "space": "PearlHouse",
+  "made_by": "lakerooms.py:make",
+  "for": "pearls and shell work"
+ },
+ {
+  "space": "LakeQuay",
+  "made_by": "yards.py:LakeQuay",
+  "for": "the ferry landing"
+ },
+ {
+  "space": "LakeMarket",
+  "made_by": "yards.py:LakeMarket",
+  "for": "trade at the shop doors"
  }
 ]

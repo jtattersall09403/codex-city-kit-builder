@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, hand.py can refresh selected images without drawing the same camera twice. First nine pictures updated. Next draw the missing underwater view and refresh the harbour, then inspect the new lake build.
+In hand, order.json now lists the room and yard producers that the export check could not find. Next write the preview and check its layout.
 
 ## For the lead
 
