@@ -61,3 +61,4 @@
 - The retaining wall and the coping project by different amounts. Added a root crown following the back joint, nose, underside and wall with forks from actual stem points. All five variants cost 3504 triangles each.
 - Seated each serpent tail in the plinth and shaft and mapped scales by shared vertices so adjacent triangles agree. Both pier variants produced finite data at 6860 triangles each.
 - The submerged passage scored 68 from below. Faced both corbels with worn overlapping stone, added a carved course and wore the stair by its tread centres. Two passage lengths built at 958 and 1408 triangles.
+- WaterHall records built with zero faults. Run the full writer as well because room records alone do not check packed models or their costs.
