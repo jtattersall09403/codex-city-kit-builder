@@ -100,3 +100,7 @@ The owner, today, of the order to go over every view: "they don't need to redo o
 - If you are in the middle of such a pass, stop it and go to what has not passed yet.
 - Look again only at what you change. What has not passed is still gone over square by square, as `docs/studies.md` says.
 - Your list in `docs/identities/layout/` still stands: stairs, headroom and loose fittings are cured wherever they are. Look only at the spot you cured.
+
+## 1 January 2027, 17:40Z: bring the sub-branches together and push an export
+
+Your last export is of 30 December, so the owner's page shows none of today's work. Merge what stands on the house, stone, ship and bone branches into yours now, passed or not, check that it builds, and push an export. Then do so again whenever a scene passes, or at least every four hours. Nothing is read again for this.
