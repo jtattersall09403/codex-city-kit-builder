@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "verge_ay", "guard_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay","gemin_ay","vaults_ay")
+    names = ("spans_ay","lime_ay","stock", "bays", "works_ay", "verge_ay", "guard_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay","bath_ay","bathhall_ay","aisles_ay","fall_ay","gemin_ay","vaults_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -1304,14 +1304,27 @@ def test_gemin_ford_silt_stays_clear_of_the_crossing(kit,sign):
                 assert np.min(abs(p[...,1]-10.56))>.7
 
 
+@pytest.mark.parametrize("sign", [-1,1])
+def test_gemin_whole_splinters_keep_one_finish(kit,sign):
+    import gemin_ay as g
+    rock=g.fold(sign,0).merged()
+    # Nested uprights have separate vertices. Sharing a position between
+    # the two finishes would put a change of grain inside a single blade.
+    def points(material):
+        return set(map(tuple,rock[material][0].reshape(-1,3)))
+    assert points(kit[0].SLATE).isdisjoint(points(g.ORT))
+
+
 def test_gemin_inner_returns_keep_pores_round(kit):
     import gemin_ay as g
     # Area alone misses skew on the fractured returns beside the ford.
     for m in (g.fold(-1,0),g.fold(1,0),g.slab(-1,8.8),g.slab(),g.recess()):
-        p,uv,_,_=m.merged()[g.ORT]
-        jac=np.linalg.pinv(p[:,1:]-p[:,:1])@(uv[:,1:]-uv[:,:1])*3.2
-        scale=np.linalg.svd(jac,compute_uv=False)
-        assert scale.min()>=.57 and scale.max()<=1.001
+        for mat,(p,uv,_,_) in m.merged().items():
+            if mat not in (g.ORT,kit[0].SLATE):
+                continue
+            jac=np.linalg.pinv(p[:,1:]-p[:,:1])@(uv[:,1:]-uv[:,:1])*3.2
+            scale=np.linalg.svd(jac,compute_uv=False)
+            assert scale.min()>=.57 and scale.max()<=1.001
 
 
 def test_gemin_stone_grain_keeps_scale_on_the_steepest_faces(kit):
@@ -2007,3 +2020,56 @@ def test_gallery_books_have_a_heel_and_a_stop(kit):
                 assert np.ptp(side[:,2])>.2
                 assert min(head[:,1].max(),side[:,1].max())-max(head[:,1].min(),side[:,1].min())>.14
     assert hands=={-1,1}
+
+
+def test_laundry_follows_cord_between_posts(kit):
+    import arches_ay as a
+    rope=np.array(a.craft.sag((-.8,0,1.75),(5.2,0,1.75),.216,36))
+    sheets=a.washing().parts[kit[0].CLOTH]
+    assert len(sheets)==5
+    for xyz,*_ in sheets:
+        points=np.unique(xyz.reshape(-1,3),axis=0)
+        x,y,z=points.T
+        above=z-np.interp(x,rope[:,0],rope[:,2])
+        # The cloth clears the twelve millimetre cord, turns over
+        # it and hangs down again behind, rather than meeting a chord.
+        crest=above>.0139
+        assert crest.sum()==16
+        np.testing.assert_allclose(above[crest],.014,atol=.0001)
+        for side in (-1,1):
+            assert np.min(above[side*y>.015])<-.23
+
+
+@pytest.mark.parametrize("seed",(-1,1))
+def test_occupied_road_masonry(kit,seed):
+    import spans_ay as s
+    import arches_ay as a
+    for make in (s.breach,s.broken_ribs,s.mantle,s.retaining,s.stringer,s.wall_vine,s.soffit):
+        m=make(seed)
+        assert 0<m.count<=6000 and len(m.parts)<=9
+        assert all(np.isfinite(x).all() for part in m.merged().values() for x in part)
+    for m in (a.bend(seed),a.lane(2.1,5.69,77),a.apron(),a.stair()):
+        assert kit[0].PAVE not in m.parts
+        assert m.count<=6000
+
+
+def test_porch_barrel_channels_run_downhill(kit):
+    import arches_ay as a
+    p,uv,_,n=a.porch().merged()[a.TILE]
+    upper=(n[...,2]>.65).all(1)
+    assert upper.sum()>=7*24*2
+    # The ridges run in V, so at constant x a pan keeps the same U.
+    np.testing.assert_allclose(uv[upper,:,0],p[upper,:,0]/(5.44/24*18),atol=1e-6)
+    assert np.all(np.ptp(uv[upper,:,1],axis=1)>.08)
+
+
+def test_occupied_road_fittings(kit):
+    import arches_ay as a
+    import dock_ay as d
+    import porch_ay as p
+    import underroad_ay as u
+    for m in (d.rack(),d.pot(),a.repairs(1),a.repairs(-1),p.threshold(),
+              p.line(-1),p.line(1),u.cellar_portal(),u.flight(),u.baluster(3.74)):
+        assert 0<m.count<=5200 and len(m.parts)<=7
+        for rows in m.merged().values():
+            assert all(np.isfinite(arr).all() for arr in rows)

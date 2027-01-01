@@ -6,7 +6,9 @@ Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comm
 
 The latest matching source and export are in the [PR 26 handover](https://github.com/jtattersall09403/codex-city-kit-builder/pull/26) and the published export manifest. Use the refresh script below to select them automatically. An earlier verified pair for rollback is source `7bdaa86fa47941eec20ca21c22ccc8eab6c9cdce` and export `cad2bcb666b55b0cd45e976fa253eb1a1715ad72`. Pin the export with the script. The ordinary take command only follows the current export head.
 
-**Verified for review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The pinned refresh exited successfully with 24 packs, six scenes, six rooms, 60 cameras and 14 door directions. The newer socket, passage, shaft, library, jar and hook changes are in source and need another build after review.
+**Verified for review on 1 January, 17:35 UTC.** Source `f6b472207ca9ee97725b7e6d504e3ae83383acd8` and export `2bb711f608f8f463d6ba11550e81fe3180e044a4` matched all 1,421 files by hash on download. The 330 MB build was sent to the lead on PR 26. The current branch adds the occupied porch and cellar, clay pan repairs, Gemin slate and deposits, library slope, silver vessels and theatre verge. Use the matching published source until the next export.
+
+**Prior review on 1 January, 15:16 UTC.** Source `fd82e65782a94bf5e64a57168593353181197c20` and export `ba4f81ba3dbc9e46f55f177ee3ee74ad18eef7b5` matched all 1,417 hashes on download. The 330 MB build was sent to the lead on PR 26. The pinned refresh exited successfully with 24 packs, six scenes, six rooms, 60 cameras and 14 door directions.
 
 The latest joint build produced 1240 models, 116 distant versions and 65 texture maps from 31 sheets. The worst view used 410,040 triangles, 47 joined draws, 14 sheets and 3 lights. The heaviest group of squares used 413,779 built triangles and 5,043 for furnishings. All 1,004 exterior and 3,084 interior placements match the model set. All seven door pairs, 9,892 outdoor and 8,187 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
@@ -46,7 +48,7 @@ From the repository root run `bash tools/codex_setup.sh` and use its final line 
 ```bash
 export OPENBLAS_NUM_THREADS=1
 python kits/ayleid-white/sheets_ay.py
-python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyRain AyShed AyLocks AyWash
+python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyRain AyShed AyLocks AyWash AySlate AyChased
 python -m pytest -q tests/test_ayleid_stock.py
 cd cities/show-ayleid
 python plan.py
@@ -98,7 +100,7 @@ These are inspection records, including earlier results for spaces that have pas
 | [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [SculptorsCourt](studies/own/SculptorsCourt.json) | 26 / 26 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
-| [arches](studies/own/arches.json) | 10 / 24 | 78 | above the chimney, along the loft eaves, at the door, at the loft landing, at the west shutters, at the yard fire, beside the punt, from the creek, from the stair, from the yard, on the creek bend, over the porch tiles, under the mat, up the flight |
+| [arches](studies/own/arches.json) | 15 / 24 | 88 | along the loft eaves, at the door, at the spring, at the west shutters, at the yard fire, from the creek, from the yard, under the mat, up the flight |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 12 / 16 | 91 | at the cleft, the way out, the cords, leaning bed |
 | [library](studies/own/library.json) | 19 / 25 | 85 | along the worn edge, from the split, over the key, the east return, the rib, where the rib fell |

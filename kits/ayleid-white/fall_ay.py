@@ -128,15 +128,10 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                         b=ring[row+1,5+2*sign]-n*.006
                         bloom.folio(m,a,b,n,.04,.043,.009,FLOOD,.77,n=5,shallow=True)
         if seed==3 and j in (0,2):
-            # Above the reed bed, lichen stays in the broken grooves on
-            # both lips. Use the dressed surface itself as the support.
+            # Dark damp stone on the split itself. A flat moss stamp
+            # cannot turn over the alternating ridges of this profile.
+            tint[k-1:k+3,1:10]*=.75
             moss=bays.rng(f"wet arris {j}")
-            for a,b in ((k-1,k+1),(k+1,k+3)):
-                # Transposing keeps the stone's diagonal and reverses
-                # the winding. A resampled strip cuts across the folds.
-                bed=ring[a:b,1:10].transpose(1,0,2)
-                _seam_moss(m,moss,bed,out[start+a])
-                tint[a:b,1:10]*=.75
             for i in (k,k+1):
                 for q in (2,8):
                     n=out[start+i]
@@ -150,6 +145,17 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
                     for h in range(6):
                         m.quad(FLOOD,bed[h-1],bed[h],chip[h],chip[h-1],col=.48)
                     jag(m,RAIN,chip,n,moss,.017,.71)
+        if j==2:
+            # Keep epiphytes on the convex crest, clear of the carved
+            # field. Root each spray in the actual chipped stone. Choose
+            # the high shoulder on each side of the break so the next
+            # bead cannot cut through the spreading outer fronds.
+            growth=bays.rng(f"rib crest {seed}")
+            for lip in (ring[:k+1],ring[k+1:]):
+                crown=lip[:,3:8]
+                at=crown.reshape(-1,3)[crown[...,2].argmax()]
+                roots._rosette(bays.m_cover(m),growth,at-(0.,0.,.012),
+                               growth.uniform(.14,.25))
         spans=(slice(None,k+1),slice(k+1,None)) if j in (0,2) else (slice(None),)
         for part in spans:
             m.grid(FLOOD if j==2 else TRIM,ring[part],uv[part],tint[part],smooth=False,back=True)
@@ -173,29 +179,6 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             tip = centre[i+2]+front[i+2]*.285+sign*depth*.307*up[i+2]
             bloom.folio(m,root,tip,out,depth*.088,.089,.044,n=6)
     cover = bays.m_cover(m)
-    for i in (1+seed%2,count//2-1,count-5):
-        # Two smaller stains, each on one actual triangular facet.
-        # Stay beneath the lip, away from the open field of the carving.
-        start=g.uniform(.07,.51)
-        for j in (i,i+1):
-            corner=web[j,3]
-            along=web[j+1,3]-corner
-            low=web[j,2]-corner
-            u=np.array([.05,.54])[:,None,None]
-            v=np.array([.02,.33+.16*start])[None,:,None]
-            patch=corner+along*u+low*v
-            _seam_moss(m,g if j==i else bays.rng(f"rib moss {seed} {i}"),patch,front[j])
-        a,b = web[i,4],web[i+1,4]
-        # Separate locks spring from different points along the lip.
-        # The shorter ends fan out to either side of the long one.
-        drop=g.uniform(.32,.68)
-        for f,rake,reach in ((.18,-.23,.54),(.43,.07,.89),(.76,.31,.39)):
-            root=a+f*(b-a)
-            width=.21*(b-a)
-            down=front[i]*(.092+.12*reach)-up[i]*drop*reach+rake*(b-a)
-            roots.lock(cover,root-width,root+width,down,'beard',
-                       bow=.036+.03*f,N=front[i])
-        roots._rosette(cover,g,(a+b)*.5,g.uniform(.14,.31))
     if seed%3!=2:
         # Where the raised fillet survives, the climber must cross its
         # full 170 mm relief before diving back onto the recessed web.
@@ -214,15 +197,6 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
         roots._root(cover,branch,np.linspace(.044,.006,16),6,pitch,1.12)
         for k in (1,4,7,9):
             roots._ivy(m,g,path[k],front[i],g.uniform(.12,.29),g.uniform(.16,.48))
-    # Fern litter collects in the channel beneath the raised lip.
-    for j in range(4):
-        i=g.integers(1,count-2)
-        roots._wash(cover,g,web[i,4],unit(web[i+1,4]-web[i,4]),-front[i],.27,.124)
-        for k in range(4):
-            a=g.uniform(.04,.91)
-            at=web[i,4]*(1.-a)+a*web[i+1,4]+up[i]*.009
-            roots._fallen(m,g,at,up[i],g.uniform(.041,.134))
-
     def damp(p,n):
         # Water gathers at the underside of the arch and rises in streaks.
         x,y,z = p.T
@@ -477,6 +451,26 @@ def _verge(grid):
     return m
 
 
+def _talus(grid):
+    """Short tongues of fallen masonry below the east springing.
+    Sample the steep facet itself so the lowest edges disappear in clay."""
+    m,g=Mesh(),bays.rng("east slip")
+    h=lambda x,y:L.height_at(grid,x,y)
+    for i in range(47):
+        t=i%5
+        y=-.4-i//5*.93+g.uniform(-.51,.37)
+        x=8.96-.23*y+t*.52+g.uniform(-.43,.23)
+        at=np.array([x,y,h(x,y)])
+        if at[2]<.02:
+            continue
+        normal=unit(np.array([h(x-.16,y)-h(x+.16,y),
+                              h(x,y-.16)-h(x,y+.16),.32]))
+        along=unit(np.cross(normal,[1.,g.uniform(-.51,.19),-.67]))
+        size=g.uniform(.64,1.25) if t in (0,3) else g.uniform(.14,.52)
+        _slab(m,g,at,size,along,normal,False)
+    return m
+
+
 def scatter(P,grid,ground=.95):
     """Gandranen's fallen shell, measured from the island datum."""
     for i,(x,y,length,turn,pitch,roll,depth,lift) in enumerate((
@@ -498,4 +492,5 @@ def scatter(P,grid,ground=.95):
         P.put(f"AyCutBed{i}",lambda i=i:_bank(grid,i),0.,0.,ground)
     for i,(y,s) in enumerate([(-13.,1),(-9.,-1),(-4.,1)]):
         P.put(f"AyLostFoot{i}",lambda y=y,s=s:_abutment(grid,y,s),0.,0.,ground)
+    P.put("AyEastSlide",lambda:_talus(grid),0.,0.,ground)
     P.put("AySlideVerge",lambda:_verge(grid),0.,0.,ground)

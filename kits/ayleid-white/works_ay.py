@@ -1764,7 +1764,15 @@ def infill(kind="window", w=5.2, t=4.6, seed=0, inner=False):
     from shapely import Polygon, box as sbox, get_parts, orient_polygons
     hole = {"door": sbox(w/2-.62, 0, w/2+.62, 2.25), "window": sbox(w/2-.62, 1.35, w/2+.62, 2.55), "plain": Polygon()}[kind]
     whole = Polygon(o)
-    for mat, part, c in ((BRICK, whole & sbox(0, 0, w, 1.12), .85), (PLASTER, whole & sbox(0, 1.12, w, t), 1.)):
+    courses = [(BRICK, whole & sbox(0, 0, w, 1.12), .85)]
+    weathered = not inner and kind != "door"
+    if not weathered:
+        courses.append((PLASTER, whole & sbox(0, 1.12, w, t), 1.))
+    else:
+        import lime_ay
+        window = kind == "window"
+        lime_ay.lime(m,f,[hole.exterior.coords] if window else [],seed,1.27 if window else None,rear=o)
+    for mat, part, c in courses:
         for p in get_parts(part-hole):
             if p.geom_type != "Polygon" or p.area < .01:
                 continue
@@ -1777,8 +1785,10 @@ def infill(kind="window", w=5.2, t=4.6, seed=0, inner=False):
     O(p3(w/2-half(2.72)+.05, 2.72), p3(w/2+half(2.72)-.05, 2.72), .16, .12, "beam1")
     for x in (-1.45, -.75, .75, 1.45):
         zt = float(np.interp(abs(x), o[1:11][::-1, 0]-w/2, o[1:11][::-1, 1]))
-        O(p3(w/2+x, 1.2), p3(w/2+x, zt-.05), .15, .11)
-    O(p3(w/2-1.45, 1.3), p3(w/2-half(2.6)+.15, 2.6), .13, .09, "beam1"), O(p3(w/2+1.45, 1.3), p3(w/2+half(2.6)-.15, 2.6), .13, .09, "beam1")
+        O(p3(w/2+x, 1.2), p3(w/2+x, zt+(.07 if weathered else -.05)), .15, .11)
+    high = 2.68 if weathered else 2.6
+    for side in (-1,1):
+        O(p3(w/2+side*1.45, 1.3), p3(w/2+side*half(2.6)-side*.15, high), .13, .09, "beam1")
     if kind == "window":
         q = [(w/2-.62, 1.35), (w/2+.62, 1.35), (w/2+.62, 2.55), (w/2-.62, 2.55)]
         for i in range(4):
@@ -1792,9 +1802,9 @@ def infill(kind="window", w=5.2, t=4.6, seed=0, inner=False):
             for q_ in (-1, 1):                               # shutters laid back
                 for b in range(3):
                     x = w/2+q_*(.72+b*.19)
-                    craft.member(m, p3(x, 1.4, .07), p3(x, 2.52, .07), .18, .035, OAK, f"board{b}", up=f.out, col=.9, arris=0.)
+                    craft.member(m, p3(x, 1.4, .102), p3(x, 2.52, .102), .18, .035, OAK, f"board{b}", up=f.out, col=.9, arris=0.)
                 for z in (1.6, 2.3):
-                    craft.member(m, p3(w/2+q_*.64, z, .10), p3(w/2+q_*1.2, z, .10), .09, .03, OAK, "board3", up=f.out, arris=0.)
+                    craft.member(m, p3(w/2+q_*.64, z, .133), p3(w/2+q_*1.2, z, .133), .09, .03, OAK, "board3", up=f.out, arris=0.)
     elif kind == "door":
         for x in (-.70, .70):
             O(p3(w/2+x, 0, .02), p3(w/2+x, 2.35, .02), .18, .20)
@@ -1803,6 +1813,8 @@ def infill(kind="window", w=5.2, t=4.6, seed=0, inner=False):
             q = [(w/2-.62, 0), (w/2+.62, 0), (w/2+.62, 2.25), (w/2-.62, 2.25)]
             a, b = q[i], q[(i+1) % 4]
             toward(m, OAK.mat, [f.at(*a), f.at(*b), f.at(*b, -.26), f.at(*a, -.26)], f.at(w/2, 1., 2.), .6)
+    if weathered:
+        lime_ay.pegs(m,f,window)
     if not inner:
         if kind == "door":
             for q in (-1, 1):

@@ -181,6 +181,19 @@ def outside():
     # Two silt pockets either side of the fallen rib. Leave room for the
     # full arch of the fronds on both sides of the coping.
     pockets={60:(1.30,-4.10),68:(1.76,-4.19),90:(2.02,-7.38),64:(3.81,-7.98)}
+    # Test the full frond radius against each fallen rib in its local
+    # frame. A fern rooted under a rib can otherwise reappear in several
+    # disconnected pieces across the moulding.
+    ribs=[(x,y,math.cos(a),math.sin(a),*P.PIECES[key].bounds())
+          for key,x,y,z,a in P.refs if key.startswith("AyTornRib")]
+
+    def clear(x,y,r):
+        for u,v,c,s,lo,hi in ribs:
+            dx,dy=(x-u)*c+(y-v)*s,(y-v)*c-(x-u)*s
+            if math.hypot(max(lo[0]-dx,0.,dx-hi[0]),max(lo[1]-dy,0.,dy-hi[1]))<r:
+                return False
+        return True
+
     for i in range(115):
         y = g.uniform(-15.6,-.65)
         x = L.trail(y)+(-1 if i%2 else 1)*g.uniform(1.7,7.78)
@@ -191,8 +204,26 @@ def outside():
         h = L.height_at(grid,x,y)
         if h < .055:
             continue
+        tall=round(g.uniform(.51,.91),2)
+        if not clear(x,y,1.25*tall):
+            # Search outward in the same strip of wet silt. Keep the
+            # original random stream for the rest of the island.
+            for j in range(1,33):
+                a=(i+j)*2.4
+                r=.36*math.sqrt(j)
+                u,v=x+r*math.cos(a),y+r*math.sin(a)
+                if not (-15.6<v<-.65 and 1.7<abs(u-L.trail(v))<7.78):
+                    continue
+                side,out=L.passage(u,v)
+                if abs(side)<2.45 and out> -1.9:
+                    continue
+                if L.height_at(grid,u,v)>=.055 and clear(u,v,1.25*tall):
+                    x,y,h=u,v,L.height_at(grid,u,v)
+                    break
+            else:
+                continue
         P.plants.append(dict(id=f"slide-{i}",kind="fern",at=[x,y,G+h],
-                             tall=round(g.uniform(.51,.91),2),wide=1.36,
+                             tall=tall,wide=1.36,
                              fixture="joint",why="Wet silt between the blocks catches spores."))
     for i in range(355):
         a,r = g.uniform(.05,math.pi),g.uniform(24.,53.)

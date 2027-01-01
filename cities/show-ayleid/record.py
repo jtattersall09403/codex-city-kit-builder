@@ -130,7 +130,8 @@ def furniture(P):
 
 
 def record(scene, P, name, kind, outdoor=None, pieces=None):
-    zones = [z for z in P.zones if not outdoor or z["zone"] == outdoor]
+    zones = [z for z in P.zones if not outdoor or z["zone"] == outdoor
+             or (outdoor=="yard" and z["zone"].startswith("porch-"))]
     Z = [dict(zone=z["zone"], lo=r4(z["lo"]), hi=r4(z["hi"]), floor=round((z["hi"][0]-z["lo"][0])*(z["hi"][1]-z["lo"][1]), 1), headroom=round(z["hi"][2]-z["lo"][2], 2)) for z in zones]
     T = P.world() if not outdoor else np.array([z["lo"] for z in zones]+[z["hi"] for z in zones])[:, None]
     lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)

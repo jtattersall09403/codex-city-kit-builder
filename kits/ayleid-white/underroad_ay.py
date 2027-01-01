@@ -20,7 +20,7 @@ def point(x,w,t,spring=1.74,base=0.):
 
 def rim(m,f,o,wide=.23,deep=.062):
     path=np.roll(o,-1,axis=0)
-    parts.band(m,f,path,wide,deep,TRIM,bays.band("knots"))
+    parts.band(m,f,o,wide,deep,TRIM,bays.band("knots"))
     for width,depth in ((.03,deep+.023),(wide-.032,deep+.014)):
         a=np.gradient(path,axis=0)
         normals=a[:,::-1]*[1,-1]/np.linalg.norm(a,axis=1)[:,None]
@@ -70,6 +70,9 @@ def panel(w=6.3,t=3.65,windows=(),door=None,arch=None,weather=1,loft=False):
     g=bays.rng(weather)
     bare=[]
     for x,z,r in ((.59,.42,.37),(w-.34,.29,.39),(w*.32,2.28,.46),(w*.78,t-.24,.36)):
+        x=np.clip(x+g.uniform(-.71,.58),.25,w-.25)
+        r*=g.uniform(.43,1.31)
+        z+=g.uniform(-.21,.17)
         bare.append([(x+math.cos(a)*g.uniform(.61,1.18)*r,z+math.sin(a)*g.uniform(.62,1.)*r)
                      for a in np.arange(0,6.27,.37)])
     parts.walled(m,f,PLASTER,holes,cuts=(.24,.88,1.97,t-.27),bare=bare,under=BRICK,
@@ -81,6 +84,10 @@ def panel(w=6.3,t=3.65,windows=(),door=None,arch=None,weather=1,loft=False):
     timber(m,(-w/2,-.05,t-.09),(w/2,-.05,t-.09),.17,.18)
     a=-w/2
     for b,c,z in gaps+[(w/2,w/2,t)]:
+        # Bridge the foot of the exposed brick reveals. Return the
+        # skirting into the posts without crossing a door or arch.
+        if b-a>.08:
+            timber(m,(a,-.026,.064),(b,-.026,.064),.152,.082,"edge",.58)
         m.solid(((a+b)/2,.075,t/2),(b-a,.15,t))
         if c>b:
             m.solid(((c+b)/2,.075,(t+z)/2),(c-b,.15,t-z))
@@ -127,6 +134,12 @@ def joists(w=6.3,d=5.1):
     return m
 
 
+def _newel(m,x,y,z):
+    timber(m,(x,y,z-.118),(x,y,z+.142),.127,.13,"edge")
+    m.lathe(BRONZE.mat,(x,y,z),[(.093,.131),(.091,.16),(.062,.17),
+             (.043,.197),(.064,.228),(.057,.263),(.013,.302),(0.,.304)],10,.82)
+
+
 def flight(rise=2.775,run=2.56,w=1.22,n=15):
     m=Mesh()
     a,b=run/n,rise/n
@@ -140,6 +153,7 @@ def flight(rise=2.775,run=2.56,w=1.22,n=15):
         timber(m,(x,0,0),(x,run,rise),.09,.24,up=(0,0,1))
         for i in range(0,n+1,3):
             timber(m,(x,i*a,i*b),(x,i*a,i*b+1.),.085,.09)
+        _newel(m,x,run,rise+.973)
         timber(m,(x,0,1.),(x,run,rise+1.),.11,.1,"edge",up=(0,0,1))
     return m
 
@@ -154,8 +168,15 @@ def boards(w,d):
 
 def baluster(length):
     m=Mesh()
-    for x in np.linspace(0,length,round(length/.34)+1):
-        timber(m,(x,0,0),(x,0,.96),.085,.085)
+    # House the post ends in a continuous lower rail over the stairwell.
+    timber(m,(0,0,.072),(length,0,.072),.133,.122,"edge")
+    for x in np.linspace(.055,length-.055,round(length/.34)+1):
+        timber(m,(x,0,.093),(x,0,.96),.085,.085)
+        for z in (.24,.81):
+            timber(m,(x,0,z-.043),(x,0,z+.043),.113,.105,"edge",.62)
+        craft.pin(m,(x,-.071,.963),(x,.071,.963),.016,BRONZE,"bar")
+    for x in (.055,length-.055):
+        _newel(m,x,0,.916)
     timber(m,(0,0,.96),(length,0,.96),.11,.14,"edge")
     m.solid((length/2,0,.5),(length,.1,1.))
     return m
@@ -253,6 +274,23 @@ def hearth(flames=None):
     row=hearth.fire(m,(0,-.45,.32),.20,embers.stock(EMBER),W,seed=4,
                     kind="hearth",fixture="AyHomeHearth",id="road-fire")
     hearth.trivet(m,(.39,-.49,.312),BRONZE,r=.132,high=.21)
+    # Short, darkened courses catch the rising soot under the pointed hood.
+    from stock import FLOOD
+    for sign in (-1,1):
+        x=sign*.943
+        for i in range(3):
+            z=.339+.204*i
+            slab(m,FLOOD,x-.258,-1.024,x+.258,-.963,z,z+.198,.013,.48+.11*i)
+        slab(m,WHITE,x-.277,-1.03,x+.277,-.735,.924,1.016,.019,.73)
+    for i in range(3):
+        z=3.22+i*.126
+        slab(m,FLOOD,-1.165,-.872,1.165,-.783,z,z+.123,.018,.51+.12*i)
+    for mat in (PLASTER,BRICK,WHITE,TRIM,FLOOD):
+        for pts,_,c,_ in m.parts.get(mat,()):
+            x,y,h=pts.transpose(2,0,1)
+            stain=np.exp(-((x+.084*np.cos(7*h))/.77)**2-((h-1.48)/1.07)**2)
+            ash=np.clip(stain*(.92+.073*np.sin(15*x-3*h)),0.,.93)
+            c*=1.-ash[...,None]*[.92,.98,1.]
     if flames is not None:
         row.update(width=1.14,at=[0.,2.10,.38],light_at=[0.,1.51,.99],shadow=True)
         flames.append(row)
@@ -343,10 +381,70 @@ def lights(h,glass):
     return reach_ay.fit(h)
 
 
+def cellar_flags(w,d,offset=0):
+    """One uninterrupted tile grid, including across the arch to the landing."""
+    m=Mesh()
+    x,y=np.meshgrid(np.linspace(-w/2,w/2,round(w/1.5)+1),
+                    np.linspace(-d/2,d/2,round(d/1.5)+1))
+    pts=np.stack((x,y,0*x),axis=-1)
+    m.grid(PAVE,pts,(pts[...,:2]+[0,offset])/bays.TILE[PAVE],.78+.16*np.cos(x*.35)*np.cos(y*.4))
+    m.solid((0,0,-.25),(w,d,.5))
+    return m
+
+
+def cellar_portal():
+    """Dressed voussoirs line the passage. The older plain return fills their joints."""
+    m=bays.wall("wide",segments=14)
+    for _,uv,_,_ in m.parts[TRIM]:
+        if np.allclose([uv[...,1].min(),uv[...,1].max()],bays.band("script")):
+            uv[...,1]=np.interp(uv[...,1],bays.band("script"),bays.band("knots"))
+    p=np.roll(bays.bone(2.42,3.55,14),-1,axis=0)
+    path=np.column_stack((p[:,0],np.full(len(p),-bays.T/2),p[:,1]))
+    g=bays.rng("cellar voussoirs")
+    for a,b in zip(path,path[1:]):
+        v=(b-a)/np.linalg.norm(b-a)
+        depth=g.uniform(.324,.339)
+        wear=g.uniform(.016,.034)
+        ring=[(-.032,-depth+wear),(-.032+wear,-depth),(.093,-depth),
+              (.12,-.29),(.12,.29),(.093,depth),(-.012,depth),(-.032,depth-.02)]
+        sweep(m,WHITE,[a+.006*v,b-.006*v],ring,up=(0,-1,0),
+              uv0=g.uniform(0,4),col=g.uniform(.77,1.),caps=(True,True))
+    return m
+
+
+def lay_cellar(c):
+    """Keep the generated wall and lamp choices. Rebed only the occupied floor."""
+    c.refs=[r for r in c.refs if not r[0].startswith("AyFloor")]
+    for key,x,y,z,t in list(c.refs):
+        if key=="AyWallWide":
+            c.refs.remove((key,x,y,z,t))
+            c.put("AyCellarPortal",cellar_portal,x,y,z,t)
+        if key=="AyStair":
+            c.refs.remove((key,x,y,z,t))
+            c.put("AyStairWorn",lambda:bays.stair(worn=True),x,y,z,t)
+    c.put("AyCellarFlags",lambda:cellar_flags(9,9),0,12,-3)
+    c.put("AyCellarLanding",lambda:cellar_flags(3,3,-6),0,6,-3)
+    return c
+
+
+def cheese_press():
+    """Removable oak boards laid over the four stone beds of the old press."""
+    import works_ay
+    m=works_ay.cabinet(h=2.4,d=.74)
+    m.parts[WHITE].extend(m.parts.pop(PAVE))
+    for i in range(4):
+        z=.16+.51*i
+        for j in range(3):
+            y=.143+.22*j
+            timber(m,(-.76,y,z+.015),(.76,y,z+.015),.218,.03,
+                   "board"+str((i+j)%2),.86,(0,0,1))
+        m.solid((0,.363,z+.015),(1.52,.66,.03))
+    return m
+
+
 def furnish(h,room,x,y,z=0,*,seed=None):
     """One domestic group, centred on its room. Cellar uses the hall builder's named zone."""
     import sets as S
-    import works_ay
     p=math.pi
     first = len(h.loose)
     owner="the family"
@@ -369,12 +467,11 @@ def furnish(h,room,x,y,z=0,*,seed=None):
             wall.update(against=side)
         h.goods(wall,ids,why,role,"some",owner,wide=w)
     strips=[S.STRAPS,"Skyrim.esm:0DB5D2",S.STRAPS,"Dragonborn.esm:01CD7C"]
-    veg=["Skyrim.esm:034D22","Skyrim.esm:064B40"]*2
     tools=["Skyrim.esm:02F2F4","Skyrim.esm:05CAE1","Skyrim.esm:0F5D0A",S.CHISEL]
     if room=="common":
         hang("cloak","cloak pegs","s",.16,"Capes left to dry.")
         hang("tokens","narrow rail for tokens and cords","w",.81,"Tokens for the two beds.")
-        hang("map","small wall map","e",.19,"A sketch of the remaining road.")
+        hang("map","small wall map","e",.09,"A sketch of the remaining road.")
 
         h.thing("table","AyTrestleSet",board,x-1.77,y-1.48,z,0,role="table",
                 top=(.68,1.48,.79),size=(1.49,1.54,.799),owner=owner,why="Breakfast with the lodgers.",
@@ -389,13 +486,14 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("water","wide jar","store","s",.22,"The last of the settled water.")
         along("wood","short firewood","store","e",.82,"Split wood kept away from sparks.")
     elif room=="kitchen":
-        hang("cups","cup rack","s",.36,"Clay cups.")
-        hang("plates","plate rail","s",.73,"Dry dishes.")
+        hang("cups","cup rack","s",.25,"Clay cups.")
+        hang("plates","plate rail","s",.78,"Dry dishes.")
         hang("twine","spools of twine on a rail","n",.18,"Lengths for bundling roots.")
         hang("pan","short cloak pegs","s",.93,"A pair of hooks for aprons.")
-        hang("herbs","flat basket","n",.84,"Hang the herb basket up to dry.")
+        along("herbs","flat basket","store","n",.15,"Herbs awaiting sorting.")
+        hang("drying","short cloak pegs","n",.83,"For the cook’s wet apron.")
         hang("cord","rope coils on a rail","e",.13,"Ties for smoked meat.")
-        hang("hooks","net and snare rail","e",.86,"The creek nets.")
+        hang("hooks","net and snare rail","e",.79,"The creek nets.")
         along("butter","small lidded basket","store","s",.12,"Cool butter.")
         along("scoop","wide basket","store","s",.96,"For carrying water jars.")
 
@@ -411,7 +509,7 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("water-jar","tall jar","store","n",.88,"Unsettled creek water.")
         along("baking","open sack stand","store","s",.83,"Saltrice flour.")
         along("spice","stack of jars","store","w",.36,"Keep the spice sealed.")
-        along("brooms","broom, bucket and basket on a board","store","w",.81,"Washing at the back.")
+        along("brooms","broom, bucket and basket on a board","store","w",.93,"Washing at the back.")
     elif room=="store":
         run("e",.5,3.55,tools+strips,"Tools for repairing the landing and scraps for binding.","tools",1.69)
         along("spare","small crate","store","e",.94,"Spare metal fittings.")
@@ -421,7 +519,7 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("crates","stack of crates","store","e",.32,"Packed stone chips for the mason in Gideon.")
     elif room=="family":
         hang("heirloom","woven star","s",.45,"The mother's wedding star.")
-        hang("cloth","shelf of folded cloth","s",.76,"Clothes above the chest.")
+        hang("cloth","shelf of folded cloth","s",.87,"Clothes beside the window.")
         hang("mirror","mirror","n",.54,"Looking glass by the cradle.")
         hang("tokens-2","narrow rail for tokens and cords","n",.86,"Keys and charms.")
         along("work","unfinished basket","store","s",.76,"Reeds for weaving.")
@@ -437,7 +535,7 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("basket","lidded basket","store","s",.28,"Rushes for mending.")
     elif room=="landing":
         hang("price-list","narrow rail for tokens and cords","n",.82,"Twine for tags.")
-        hang("packing","flat basket","s",.12,"A basket for packing small stones.")
+        along("packing","flat basket","store","s",.34,"A basket for packing small stones.")
         hang("washing","clothes line with washing","s",.62,"Washing above the blanket chest.")
         hang("trades","small wall map","n",.44,"Paths to the creek.")
 
@@ -462,7 +560,13 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         h.held("night","narrow night table","table",where,"For the lodgers.",owner="free")
         goods("night",[S.CANDLE,S.CUP],"A candle and a cup.","household","free")
     elif room=="cellar":
-        run("e",.87,1.22,veg,"Vegetables drying in bunches.","kitchen",1.78)
+        hang("chisel-board","mason's tool board","e",.84,"Chisels above the stone offcuts.",2.19)
+        h.thing("sorting","AyCellarBench",lambda:board(1.74,.78,.82,False),x+3.7,y,z,0,
+                role="table",top=(.72,1.66,.82),size=(.78,1.74,.82),owner=owner,
+                why="Sort roots under the east niche.",
+                tried="The kitchen board is too long for the space between the piers.")
+        goods("sorting",["Skyrim.esm:034D22","Skyrim.esm:064B40","Skyrim.esm:064B41",
+                         "Skyrim.esm:03199A","Skyrim.esm:064B3F"],"Garlic, roots and cabbage for pickling.")
         run("n",.18,.91,tools,"The stoneworker's tools.","tools",1.66)
         along("cool","stack of small casks","store","s",.81,"The hogsheads last tapped.")
         along("pail","store barrel","store","w",.17,"Water drawn for washing the jars.")
@@ -472,13 +576,24 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         along("carton","small crate","store","e",.77,"Tied parcels ready for the next boat.")
         along("reserve","stack of crates","store","n",.8,"Sealed rations.")
 
-        h.thing("rack","AyCabinet",works_ay.cabinet,x-3.82,y-.68,z,-p/2,role="store",top=(1.48,.4,.595),
-                size=(1.8,.55,2.1),why="Cheese goes on the old press.",tried="The press came with the cellar.")
-        goods("rack",["HearthFires.esm:00353C","Skyrim.esm:03199A",S.CLAY],"Butter, a bowl and a crock of clay.","stores")
+        # Each board has a separate bearing and headroom for the loose stock.
+        h.put("AyCellarPress",cheese_press,x-3.95,y-.1,z,-p/2)
+        if not hasattr(h,"shelf_tops"):
+            h.shelf_tops=[]
+        for i,(items,why) in enumerate((
+            (["Skyrim.esm:064B3F","Skyrim.esm:064B41","Skyrim.esm:034D22"],"The last winter vegetables."),
+            (["Skyrim.esm:064B33","Skyrim.esm:064B31","HearthFires.esm:00353C","Skyrim.esm:074A19"],"Cheese, butter and salt."),
+            (["Skyrim.esm:03133B","Skyrim.esm:02C35A",S.CUP,S.BEAKER],"Wine and mead with cups for tasting."),
+            (["Skyrim.esm:03199A","Skyrim.esm:064B2E","Skyrim.esm:064B2F"],"Apples and the small serving bowl."))):
+            key=f"shelf-press-{i}"
+            height=.19+i*.51
+            h.shelf_tops.append(dict(id=key,role="top",position=[x-3.95+.363,y-.1,z,-p/2],
+                                     extent=[1.46,.61,height],top=height,head=.43,built=True))
+            h.goods(key,items,why,"stores","full",owner)
         along("barrels","narrow barrel stand","store","e",.18,"Beer kept cool against the stone.")
         along("roots","stack of jars","store","s",.12,"Pickled roots.")
         along("sacks","tied sack","store","n",.18,"Dry saltrice.")
-        h.goods({"against":"w","in":"zone:cellar","along":.84},[S.LINEN,S.CUP],"Old linen and a cracked cup.","stores","few",owner,wide=.85)
+        along("cloths","deep basket","store","w",.84,"Cheesecloth for the next batch.")
     else:
         raise KeyError(room)
     if seed is not None:

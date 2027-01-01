@@ -274,7 +274,7 @@ def tufa(n=1024):
     return c.clip(.006,.92).astype('f4'),(height+dome).astype('f4'),(shine+.17*rims).clip(0,1).astype('f4'),1.
 
 
-def chased_silver(n=512):
+def chased_silver(n=1024):
     """A pair of folded lilies per turn of the sheet, with a rubbed shoulder and tarnished foot."""
     y,x=np.mgrid[:n,:n].astype('f4')/n
     z=1-y
@@ -303,7 +303,7 @@ def chased_silver(n=512):
     bosses=np.hypot(u*1.4,z-.47)
     relief=.0019*band+.0021*lobe+.0014*scroll+.0015*tool(bosses-.037)
     relief+=.0043*np.exp(-((u/.14)**2))*mask
-    tarnish=np.clip(.32+.095*scale+.052*hammer+.018*pit-.24*band-.29*lobe+.47*np.exp(-8*z),0,1)
+    tarnish=np.clip(.32+.095*scale+.052*hammer+.018*pit-.31*band-.39*lobe+.47*np.exp(-8*z),0,1)
     rubbed=np.clip(1.-tarnish,0,1)
     C=field.mix(np.array((.042,.052,.043),'f4'),np.array((.68,.66,.56),'f4'),rubbed**1.6)
     C+=np.maximum(0.,scroll)[...,None]*[.21,.104,.022]
@@ -516,6 +516,10 @@ ALL = dict(
     AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,
     AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
     AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),
+    AySlate=lambda: plain(cliff.face(cliff.Face(scans=(("rock_01",1.),("rock_05",.41)),
+        ramp=((.031,.032,.03),(.136,.128,.112),(.26,.267,.239)), beds=4, bed=.135,
+        runs=.15, run=(.051,.054,.043), shine=.082, contrast=.58, deep=.0036,
+        fine=.85, dust=.035, seed=379))),
     AyOrma=lambda: plain(cliff.face(cliff.Face(scans=(("rock_05", 1.), ("rock_01", .38)),
         ramp=((.025,.024,.022),(.117,.116,.107),(.235,.235,.22)), beds=0, runs=.65,
         run=(.028,.033,.030), shine=.32, contrast=.26, deep=.006, fine=.39, seed=62))),

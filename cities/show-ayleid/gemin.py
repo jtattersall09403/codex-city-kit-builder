@@ -70,6 +70,9 @@ def outside():
                 if band<2:
                     P.put(f"AyGeminOverhang{side}{band}",lambda s=sign,b=band:G.shade_ferns(soil,s,b),0,0)
             P.put(f"AyGeminFold{side}{band}",lambda s=sign,b=band:G.fold(s,b),0,0,0)
+            if not band:
+                face=P.PIECES[f"AyGeminFold{side}{band}"]
+                P.put("AySplitScale"+side,lambda:G.cleft_weather(face,sign,7),0,0)
             P.put(f"AyGeminPits{side}{band}",lambda s=sign,b=band:G.fold(s,b,pits=True),0,0,0)
         for j in range(2):
             P.put(f"AyGeminThreads{side}{j}",lambda j=j,sign=sign: G.ribs(sign,2.5+7*j,9.5+7*j),0,0)

@@ -6,7 +6,7 @@ import bays
 import works_ay as W
 from lite import craft, works, parts, cliff
 from lite.mesh import Mesh, Face
-from stock import BRICK, BRONZE, F, PANE, PLASTER, TILE, TRIM, WHITE, W as OAK, PAVE, slab, sweep, unit
+from stock import FLOOD, BRICK, BRONZE, F, PANE, PLASTER, TILE, TRIM, WHITE, W as OAK, PAVE, slab, sweep, unit
 
 
 def oak_leaf():
@@ -70,16 +70,35 @@ def loft():
     return m
 
 
+# The first plane interpolates between the eave and the first roof band.
+LOFT_RUN = LY+.55
+FIRST_BAND = LOFT_RUN*.33
+
+
+def _rise(d):
+    return 1.02*d+.05*max(0, .7-d)
+
+
 def roof():
     """Gables above the old road. Add edge() on either eave for broken courses."""
     m,g = Mesh(),bays.rng("roof")
     ring = [(-LX,-LY),(LX,-LY),(LX,LY),(-LX,LY)]
-    sec = lambda d: 1.02*d+.05*max(0, .7-d)
-    parts.roof(m, ring, LH, sec, TILE, over=.55, gables=(1, 3), thick=.12, soffit=OAK.mat, wall=PLASTER, tails=.7, lift=.0, verge=(OAK.mat, .02, .13))
-    z = LH+sec(LY+.55)
+    parts.roof(m, ring, LH, _rise, TILE, bands=(0., FIRST_BAND, 2*FIRST_BAND, LOFT_RUN+1.), over=.55, gables=(1, 3), thick=.12, soffit=OAK.mat, wall=PLASTER, tails=.7, lift=.0, verge=(OAK.mat, .02, .13))
+    z = LH+_rise(LOFT_RUN)
+    # Turn the skirts into both slopes without lifting the crown.
+    A = np.linspace(0, math.pi, 6)
+    h = -.09+.16*np.sin(A)
+    h[[0,-1]] = _rise(LOFT_RUN-.17)-_rise(LOFT_RUN)-.006
     for k, x in enumerate(np.arange(-LX-.3, LX+.0, .42)):    # ridge tiles
-        A = np.linspace(0, math.pi, 6)
-        P = np.array([[(x+e, .17*math.cos(a), z-.09+.16*math.sin(a)) for a in A] for e in (0, .45)])
+        # Set the skirt in the roof, but allow the cover to tilt and
+        # spall. The next cap beds beneath the wider leading lip.
+        lift=g.uniform(.024,.114)
+        skew=g.uniform(-.056,.056)
+        P = np.array([[(x+e+skew*math.cos(a), .17*math.cos(a),
+                        z+b+(lift-.052*e)*math.sin(a)) for a,b in zip(A,h)] for e in (0, .46)])
+        if k%6==3:
+            P[1,2:4,0]-=.108
+            P[1,2:4,2]-=.073
         m.grid(TILE, P, np.stack([P[..., 1]*.8+.1*k, P[..., 0]/4], -1), g.uniform(.8, 1.05), True)
         if m.parts[TILE][-1][3][..., 2].mean() < 0:
             m.parts[TILE].pop()
@@ -90,11 +109,45 @@ def roof():
     return m
 
 
+def repairs(side):
+    """Raised replacement pans over the cracked courses near the ridge.
+    The edges turn under the original roof. Each patch follows its slope."""
+    m,g=Mesh(),bays.rng("kiln ends")
+    for u,v,n in ((-8,1.36,3),(-6.3,2.86,7),(-3.,2.,4),(-.8,1.19,2),
+                  (.43,2.85,10),(3.15,2.35,7),(6.5,1.39,5),(8.1,2.84,5)):
+        for j in range(n):
+            x=u+.222*j
+            for k in range(g.integers(1,4)):
+                low=v-.235*k+g.uniform(-.064,.019)
+                run=g.uniform(.29,.36)
+                shift=g.uniform(-.024,.024)
+                tone=g.uniform(.59,1.07)
+                section=np.linspace(-1,1,6)
+                # Turn the outer lip back through the bearing plane.
+                rows=[]
+                for t,h in ((0.,-.018),(.009,.083),(run-.047,.022),(run,-.018)):
+                    d=low+t
+                    rows.append([[x+.118*a+shift*t/run,side*(LOFT_RUN-d),
+                                  _rise(d)+LH-.011+(h+.011)*(1-a*a)**.5]
+                                 for a in section])
+                q=np.array(rows)
+                q[0,:,2]-=.024
+                q[-1,:,2]-=.027
+                # Use distance over the lip, preserving the broken
+                # grain on its brow even when the clay turns vertical.
+                uv=np.stack(np.broadcast_arrays((section+1)/36+j/18,
+                                  np.array([-.19,-.10,.24,.31])[:,None]/4+k/12),2)
+                m.grid(TILE,q,uv,tone,back=side>0)
+    return m
+
+
 def chimney():
     m = Mesh()
-    from stock import slab
-    for x0, y0, x1, y1, z0, z1 in ((-.75, -.5, .75, .5, 0, 4.6), (-.55, -.42, .55, .42, 4.6, 9.7), (-.66, -.53, .66, .53, 9.7, 9.95), (-.55, -.42, .55, .42, 9.95, 10.2)):
-        slab(m, BRICK, x0, y0, x1, y1, z0, z1, .05)
+    slab(m, BRICK, -.75, -.50, .75, .50, 0, 4.6, .05)
+    slab(m, BRICK, -.55, -.42, .55, .42, 4.6, 9.7, .05)
+    # The overhanging corbel is visible from below on the downhill side.
+    slab(m, BRICK, -.66, -.53, .66, .53, 9.7, 9.95, .05, under=True)
+    slab(m, BRICK, -.55, -.42, .55, .42, 9.95, 10.2, .05)
     for q in (-1, 1):
         m.lathe(TILE, (q*.26, 0, 10.18), [(.17, 0), (.14, .1), (.13, .42), (.16, .46), (.11, .46), (.10, .2)], 9, .9)
     m.solid((0, 0, 5.1), (1.4, .95, 10.2))
@@ -102,21 +155,46 @@ def chimney():
 
 
 def washing():
-    m = Mesh()
+    """Fold wet cloth over the sagging cord. The two hems hang separately."""
     from stock import CLOTH
-    craft.rope(m, craft.sag((-.8, 0, 1.75), (5.2, 0, 1.75), .16, 8), .012, F, sides=4)
-    for x in (-.8, 5.2):
-        works.pole(m, (x, 0, -.25), (x, 0, 1.85), .035, OAK, seed=int(x*4)+9)
-    g = bays.rng("wash")
-    x = .1
-    for i in range(5):
-        w, h = g.uniform(.55, .95), g.uniform(.6, 1.0)
-        X, Z = np.linspace(0, w, 5), np.linspace(0, -h, 4)
-        z0 = 1.75-.16*(1-((x+w/2-2.2)/3.)**2)
-        P = np.array([[(x+a, .05*math.sin(a*9+i)*(-b/h), z0+b) for a in X] for b in Z])
-        v = (.60, .86, .36)[i % 3]
-        m.grid(CLOTH, P, np.stack([P[..., 0]/4+i*.2, v-.12*(z0-P[..., 2])/h], -1), .95, True)
-        x += w+g.uniform(.12, .35)
+    m=Mesh()
+    rope=np.array(craft.sag((-.8,0,1.75),(5.2,0,1.75),.216,36))
+    craft.rope(m,rope,.012,F,sides=6)
+    for x in (-.8,5.2):
+        works.pole(m,(x,0,-.25),(x,0,1.85),.035,OAK,seed=int(x*4)+9)
+        craft.bind(m,(x,0,1.748),(0,0,1),.04,3,F,.008,4)
+    for i,(x,w,h) in enumerate(((-.44,.84,.87),(.61,.64,.61),(1.44,1.04,1.09),
+                                 (2.77,.78,.74),(3.78,.92,.96))):
+        u=np.linspace(0.,1.,16)
+        X=x+w*u
+        top=np.interp(X,rope[:,0],rope[:,2])
+        wave=.024*np.sin(18*u+i)+.013*np.cos(29*u-2*i)
+        points=[]
+        lengths=[]
+        for t in np.linspace(.44,.025,5):
+            points.append(np.stack([X+.04*t,-.016+t*(wave-.046),top-h*t],1))
+            lengths.append(-t)
+        for a in np.linspace(math.pi,0,5):
+            points.append(np.stack([X,u*0+.014*math.cos(a),top+.014*math.sin(a)],1))
+            lengths.append((math.pi-a)*.014/h)
+        for t in np.linspace(.037,1.,9):
+            billow=.096+.047*np.cos(7*u+i)+.029*np.sin(12*u+t)
+            y=.015+t**.74*(.14+wave*2)+billow*math.sin(math.pi*t)
+            z=top-h*t+t**2*(.036*np.sin(8*u+i)+.73*wave)
+            points.append(np.stack([X+t*(.112+.023*np.sin(6*u+i)),y,z],1))
+            lengths.append(t+.044/h)
+        v=(.60,.86,.36)[i%3]
+        uv=np.stack(np.meshgrid(X/4+i*.2,v-.116*np.array(lengths)),2)
+        shade=(.72+.18*np.sin(18*u+i)+.11*np.sin(7*u-i))
+        tint=(.85+.12*np.sin(np.array(lengths)*math.pi))[:,None]*shade[None]
+        m.grid(CLOTH,np.stack(points),uv,tint)
+        for j in (1,-2):
+            a=np.array([X[j],0.,top[j]])
+            for hand in (-1,1):
+                craft.member(m,a+[.009,.024*hand,.061],a+[-.012,.018*hand,-.056],
+                             .021,.014,OAK,"board1",up=(0,1,0),arris=.002)
+            craft.member(m,a+[.008,-.032,.044],a+[.008,.032,.044],.021,.018,
+                         OAK,"board1",up=(1,0,0),arris=.002)
     return m
 
 
@@ -187,9 +265,34 @@ def apron(w=5.32):
         y = -.02 if z>.2 else -2.44
         for i in range(4):
             x = -width/2+i*width/4
-            slab(m,PAVE,x,lo,x+width/4,y,-.22,z,.024,.85+.05*(i%3))
+            slab(m,FLOOD,x,lo,x+width/4,y,-.22,z,.024,.85+.05*(i%3))
         m.solid((0,(y+lo)/2,(z-.22)/2),(width,y-lo,z+.22))
     return m
+
+
+def _tread(m,g,width,y,d,z,step):
+    """A worn lane between the cheeks, and an arris knocked back
+    where boots catch it. The tail still beds under the next stone."""
+    x=np.linspace(-width/2,width/2,11)
+    x[1:-1]+=g.uniform(-.038,.038,len(x)-2)
+    wear=np.clip(1.-(x/.77)**2,0.,1.)
+    nick=g.uniform(.002,.009,len(x))
+    nick[g.integers(1,len(x)-1)]+=.026
+    dip=.013*wear+nick*.3
+    rows=[]
+    for ahead,height in ((0.,-step-.031),(0.,-.064),(nick,-.027),
+                         (nick+.023,-dip),(.146,-.6*dip),(d+.009,0.)):
+        rows.append(np.stack([x,x*0+y+ahead,x*0+z+height],1))
+    p=np.stack(rows)
+    u=x/4+g.random()
+    v=g.random()+np.array([-.22,-.064,-.027,.012,.146,d])/4
+    c=np.outer([.33,.57,.78,1.,.94,.61],(.49+.37*wear)*g.uniform(.84,1.09))
+    c*=g.uniform(.85,1.06,c.shape)
+    m.grid(FLOOD,p,np.stack(np.meshgrid(u,v),2),c)
+    # Close the mass below the tread. Both sides bed into the copings.
+    if z>step+.01:
+        m.quad(FLOOD,(-width/2,y,-.28),(width/2,y,-.28),
+               (width/2,y,z-step-.031),(-width/2,y,z-step-.031),col=.34)
 
 
 def stair(rise=5.83, run=9.25, w=1.72):
@@ -198,11 +301,12 @@ def stair(rise=5.83, run=9.25, w=1.72):
     n = 32
     for i in range(n):
         z,y = rise*(i+1)/n, -run+run*i/n
-        slab(m,PAVE,-w/2,y,w/2,y+run/n,-.28,z,.017,g.uniform(.73,1.))
+        _tread(m,g,w,y,run/n,z,rise/n)
         m.solid((0,y+.5*run/n,(z-.28)/2),(w,run/n,z+.28))
         for sign in (-1,1):
             x = sign*(w/2+.13)
-            slab(m,WHITE,x-.135,y,x+.135,y+run/n,-.33,z+.14,.023,.77)
+            cap=z+g.uniform(.115,.162)
+            slab(m,FLOOD,x-.135,y,x+.135,y+run/n,-.33,cap,g.uniform(.016,.042),g.uniform(.42,.81))
             m.solid((x,y+.5*run/n,(z-.19)/2),(.27,run/n,z+.47))
     return m
 
@@ -219,15 +323,32 @@ def porch():
     for x in np.linspace(-2.58,2.58,11):
         craft.member(m,(x,-2.55,2.35),(x,.02,3.01),.108,.13,OAK,"beam1")
     craft.member(m,(-2.69,-2.43,2.35),(2.69,-2.43,2.35),.16,.21,OAK,"beam1")
+    # The barrel sheet has eighteen ribs to four metres. Seat one crest
+    # on each rib, run it down the slope and lap the foot over the head
+    # of the next pan. A short slip changes the lip, never the drainage.
+    pitch=5.44/24
     for i in range(7):
-        y = -.36*(i+1)
-        z = 3.07+y*.26
-        for j in range(16):
-            x = -2.72+.34*j
-            d = g.uniform(-.054,.04)
-            craft.member(m,(x+.17,y+d,z),(x+.17,y+.45,z+.148),.348,.074,
-                         craft.Stock(TILE,{"clay":(.14,.25),"end":(.01,.03)},4.),"clay",
-                         col=g.uniform(.68,1.21),arris=.009)
+        y=-.36*(i+1)
+        for j in range(24):
+            x=pitch*(j-11.5)
+            d=g.uniform(-.042,.032)
+            tone=g.uniform(.64,1.08)
+            ends=[]
+            for v in (y+d,y+.45):
+                z=3.07+.26*v-.088*(v-y)
+                ring=np.array([[x+pitch*a,v,z+h] for a,h in
+                               ((-.505,-.038),(.505,-.038),(.505,.003),
+                                (.20,.051),(-.20,.051),(-.505,.003))])
+                ends.append(ring)
+            a,b=ends
+            m.poly(TILE,a,col=.76*tone)
+            m.poly(TILE,b[::-1],col=.49*tone)
+            for k in range(6):
+                q=np.stack([a[k-1],b[k-1],b[k],a[k]])
+                uv=None
+                if k in (3,4,5):
+                    uv=np.stack([q[:,0]/pitch/18,q[:,1]/.36/12],axis=1)
+                m.quad(TILE,*q,uv,tone if uv is not None else .62*tone)
     m.hull([(x,y,z) for x in (-2.72,2.72) for y in (-2.52,0)
             for z in (2.96+y*.26,3.19+y*.26)])
     return m
@@ -240,15 +361,88 @@ def footing(w=1.1,d=5.6):
     return m
 
 
+def _flag(m,g,a,b,lo,hi,base,verge=False):
+    """A split limestone flag. Broken corners, a low lip and a bearing crown."""
+    from stock import FLOOD
+    w,d = b-a,hi-lo
+    center = np.array([(a+b)*.5,(lo+hi)*.5])
+    # Two cuts per corner, sometimes with a deeper spall along the long edge.
+    points = []
+    for x,y,s in ((a,lo,1),(b,lo,1),(b,hi,-1),(a,hi,-1)):
+        dx = 1 if x==a else -1
+        cut = g.uniform(.04,.14) if g.random()>.18 else g.uniform(.16,.32)
+        pair = [(x,y+s*d*cut),(x+dx*w*cut*g.uniform(.63,1.14),y)]
+        points.extend(pair if dx==s else pair[::-1])
+        if dx==s:
+            points.append((x+dx*w*g.uniform(.4,.6),y+s*g.uniform(.002,.048)))
+    outline = np.asarray(points)
+    n = len(points)
+    edge = outline-center
+    # Pull individual chips into the face, preserving the order around the crown.
+    chip = g.random(n)**5
+    top = center+edge*(1.-(.012+.038*chip[:,None])/np.linalg.norm(edge,axis=1)[:,None])
+    z = g.uniform(.045,.068)-(.009 if verge else 0.)
+    lip = z-.006-chip*.014+g.uniform(-.004,.004,n)
+    rings = np.array([np.c_[outline,np.full(n,base)],
+                      np.c_[outline,lip-g.uniform(.009,.022,n)],np.c_[top,lip]])
+    tint = g.uniform(.66,.98)*np.array([1.,g.uniform(.93,1.),g.uniform(.83,1.)])
+    colour = np.array([np.full(n,.29),g.uniform(.46,.76,n),.95-.23*chip])
+    uv = g.random(2)+rings[:,:,:2]/3.45
+    # Unroll the buried face so the normal map continues down the edge.
+    uv[0] += edge*.16
+    m.grid(FLOOD,rings[:,np.r_[:n,0]],uv[:,np.r_[:n,0]],
+           colour[:,np.r_[:n,0],None]*tint,smooth=False)
+    vertices = np.vstack([rings[2],[*center,z]])
+    idx = np.array([np.arange(n),np.roll(np.arange(n),-1),np.full(n,n)]).T
+    crown_uv = np.vstack([uv[2],uv[2,0]-top[0]/3.45+center/3.45])
+    m.tris(FLOOD,vertices[idx],crown_uv[idx],np.r_[colour[2],1.][idx,None]*tint)
+
+
+def _wash(m,g,x,y,rx,ry,count):
+    """A lens of silt and the gravel left when the water recedes."""
+    from stock import TRACK, FLOOD
+    def mound(mat,x,y,w,d,z,col):
+        angle = np.arange(8)*math.pi/4+g.uniform(-.18,.18,8)
+        rim = np.c_[x+w*np.cos(angle),y+d*np.sin(angle),np.full(8,-.012)]
+        pts = np.vstack([rim,[x,y,z]])
+        idx = np.array([np.arange(8),np.roll(np.arange(8),-1),np.full(8,8)]).T
+        m.tris(mat,pts[idx],pts[idx,:2]/2.8,col)
+    mound(TRACK,x,y,rx,ry,.023,.69)
+    for _ in range(count):
+        r = g.uniform(.019,.076)
+        mound(FLOOD,x+rx*g.uniform(-.85,.85),y+ry*g.uniform(-.85,.85),
+              r,r*g.uniform(.46,1.),.016+.52*r,g.uniform(.35,.82))
+
+
 def lane(w=2.1,d=5.,seed=0):
     m,g = Mesh(),bays.rng(f"path{seed}")
     n = max(2,round(d/.55))
     for i in range(n):
-        joints = np.r_[0,np.arange(.36+.36*(i%2),w-.15,.78),w]
+        lo,hi = i*d/n,(i+1)*d/n
+        joints = np.r_[0,np.arange(.36+.36*(i%2),w-.25,.78),w]
+        joints[1:-1] += g.uniform(-.067,.067,len(joints)-2)
         for a,b in zip(joints[:-1],joints[1:]):
-            slab(m,PAVE,a+.004,i*d/n,b-.004,(i+1)*d/n,-.11,g.uniform(.029,.064),.021,g.uniform(.68,1.))
+            _flag(m,g,a+.007,b-.007,lo+.008,hi-.006,-.11,a==0 or b==w)
+            if g.random()<.52:
+                _wash(m,g,a,lo,.17,.13,4)
+        _wash(m,g,g.choice([0.,w]),(lo+hi)/2,.24,.41,6)
     m.solid((w/2,d/2,-.032),(w,d,.15))
     return m
+
+
+def _on_way(P,x,y,radius):
+    """Keep the bases of spreading plants clear of the placed walk and jetty."""
+    for key,u,v,_,yaw in P.refs:
+        if not (key.startswith("AyYardWay") or key in ("AyCreekWay","AyQuayWay","AyCreekJetty")):
+            continue
+        c,s = math.cos(yaw),math.sin(yaw)
+        a,b = c*(x-u)+s*(y-v),c*(y-v)-s*(x-u)
+        for px,py,_,w,d,_,turn in P.PIECES[key].boxes:
+            c,s = math.cos(turn),math.sin(turn)
+            if (abs(c*(a-px)+s*(b-py))<w/2+radius and
+                    abs(c*(b-py)-s*(a-px))<d/2+radius):
+                return True
+    return False
 
 
 def banks(P,soil):
@@ -266,6 +460,8 @@ def banks(P,soil):
             kind = ("fern","leafy","shrub","tree","fern")[i%5]
         t = KINDS[kind]
         h = round(g.uniform(t["least"],t["most"]),2)
+        if _on_way(P,x,y,.29+.48*h*t["spread"]):
+            continue
         P.plants.append(dict(id=f"shore-{i}",kind=kind,tall=h,wide=round(h*t["spread"],2),at=[x,y,z]))
 
 
@@ -318,12 +514,38 @@ def front(door=False,seed=0):
         m.solid((0,.1,2.31),(5.2,.2,4.62))
         for s in (-1,1):
             shutter(m,.71*s,1.04,.61,1.36,s,g.uniform(.22,.81))
-    bare = []
-    for x,z,r in ((.47,.6,.81),(4.55,.57,.93),(.98,2.56,.78),(3.78,3.66,.91),(2.35,.26,.37)):
-        bare.append([(x+math.cos(a)*b,z+math.sin(a)*b)
-                     for a,b in zip(np.arange(0,6.24,.23),r*g.uniform(.56,1.22,28))])
-    parts.walled(m,f,PLASTER,holes,bare=bare,under=BRICK,deep=.034,cuts=(.31,.94,2.8,3.4),
-                 tint=lambda p: np.interp(p[:,2],[0.,.82,3.88,4.63],[.52,1.,1.,.54])[:,None]*[1.,1.,.98])
+    import lime_ay
+    sill = 3.31 if door else 1.03
+    lime_ay.lime(m,f,holes,seed,sill-.115)
+    if not door:
+        lime_ay.ledge(m,sill)
+        # Creepers leave the recessed brick bed, grip the lime and turn
+        # onto the sill. Every side shoot starts on a stem node.
+        c = bays.m_cover(m)
+        side = -1 if seed%4<2 else 1
+        for sign,span,height in ((side,1.48,1.),(-side,2.49,g.uniform(1.12,1.65)),
+                                 (side,2.39,g.uniform(.48,.85))):
+            path = [(sign*span,.069,.045)]
+            for j in range(11):
+                t = j/10
+                x = span-.95*t if height==1 else span-.29*math.sin(4*t)
+                path.append((sign*(x+g.uniform(-.064,.064)),-g.uniform(.021,.053),.09+t*height*.81))
+            if height==1:
+                path.extend([(sign*.53,-.169,.915),(sign*.42,-.206,1.01),
+                             (sign*.23,-.174,1.04)])
+            bays.root(m,path,.031,.92,4)
+            for j in range(2,len(path)-1,2):
+                node = np.array(path[j])
+                x = (-1 if j%4 else 1)*g.uniform(.13,.32)
+                spur = [node,node+(x*.5,-.037,.051),node+(x,-.015,.18)]
+                bays.root(m,spur,.013,.84,3)
+                for k,foot in enumerate(spur[:2]):
+                    rise = np.array((x*(.52+k*.4),-g.uniform(.09,.24),g.uniform(.17,.41)))
+                    half = np.array((g.uniform(.12,.23),g.uniform(-.033,.033),0))
+                    tip = foot+rise
+                    cliff.card(c,tip+half,tip-half,-rise,("fern","fern2")[k],
+                               bow=-.039,N=(0,-.8,.6))
+    lime_ay.relieving_arch(m,holes[-1],seed)
     return m
 
 
@@ -346,15 +568,18 @@ def upper():
 def edge(seed=0):
     """Split pan tiles project beyond the fascia in two uneven courses."""
     m,g = Mesh(),bays.rng(f"eaves{seed}")
+    pitch = (_rise(FIRST_BAND)-_rise(0))/FIRST_BAND
     for j in range(2):
         for i in range(67):
             if g.random() < .072:
                 continue
-            x,y = -9.96+.298*i-.099*j,.32*j+g.uniform(-.13,-.02)
+            # Keep both staggered courses inside the verge, bedding their
+            # feet 4 mm into the plane even at the front of each pan.
+            x,y = .294*(i-33)+.0495*(1-2*j),.32*j+g.uniform(-.13,-.02)
             p = np.arange(6)*math.pi/5
             cols = g.uniform(.63,1.18)
-            a = np.array([[x+.148+.151*math.cos(k),y+t,
-                           .079+1.02*(y+t)+.067*math.sin(k)-.026*t/.44]
+            a = np.array([[x+.149*math.cos(k),y+t,
+                           _rise(0)-.004+pitch*(y+t)+.067*math.sin(k)-.016*t/.44]
                           for t in (0.,.44) for k in p]).reshape(2,6,3)
             m.grid(TILE,a,np.stack((a[...,0],a[...,1]),axis=2)/4,cols,back=True)
             if not j:
@@ -364,38 +589,86 @@ def edge(seed=0):
 
 
 def verge(seed=0):
-    """Tufts and curtains of hanging growth rooted along a single span."""
+    """Uneven fans flanking the roots. Keep gaps between the mats."""
     m,g = Mesh(),bays.rng(f"road moss{seed}")
     c = bays.m_cover(m)
-    for i in range(34):
-        x = g.uniform(-3.18,3.18)
-        w = g.uniform(.14,.44)
-        q = np.array([x-w,-.084,.022])
-        r = q+[w*2,0,0]
-        cliff.card(c,q,r,(0,.29,-.035),"moss",N=(0,-.21,.98))
-        cliff.card(c,r,q,(g.uniform(-.09,.09),-.117,-g.uniform(.25,1.51)),
-                   "beard" if i%3 else "moss",bow=.066,N=(0,-.82,.57))
-        if i%2:
-            cliff.card(c,q,r,(.147,-.275,g.uniform(.23,.51)),
-                       "fern" if i%3 else "fern2",N=(0,-.83,.56))
+    sites = bays.rng(f"lip{seed}")
+    for x,count in zip(sites.uniform([-2.51,-1.77,-.3,1.12],[-2.02,-.82,.77,2.58]),
+                       sites.permutation([2,4,7,10])):
+        length = g.uniform(.13,.46)+.14*count
+        for j in range(count):
+            offset = (j-(count-1)/2)*.151
+            centre = x+offset+g.uniform(-.057,.057)
+            w = g.uniform(.14,.32)
+            a = np.array((centre-w,.046,-g.uniform(.029,.086)))
+            b = a+(2*w,0,0)
+            edge = np.array((0,-.115,-.031))
+            if j%2==0:
+                cliff.card(c,a+edge,b+edge,(0,.35,-a[2]),"moss",bow=-.103,N=(0,-.54,.84))
+            drop = length*g.uniform(.49,1.22)/(1+abs(offset))
+            trail = np.array((g.uniform(-.23,.23),-g.uniform(.21,.38),-drop))
+            if g.random()<.41:
+                cliff.card(c,b,a,trail,"beard",bow=-.07,N=(0,-.96,.28))
+            else:
+                cliff.card(c,a+trail,b+trail,-trail,"fern",bow=-.058,N=(0,-.96,.28))
+            if g.random()<.29:
+                continue
+            foot = (a+b)/2
+            rise = np.array((g.uniform(-.25,.25),g.uniform(-.35,-.18),g.uniform(.22,.51)+count*.016))
+            half = np.array((g.uniform(.18,.34),g.uniform(-.04,.04),0))
+            tip = foot+rise
+            cliff.card(c,tip+half,tip-half,-rise,("fern","fern2")[j%2],
+                       bow=-.035,N=(0,-.8,.6))
+    return m
+
+
+def verge_roots(seed=0):
+    """Roots hooked over the same lip, branching below the stone."""
+    m,g = Mesh(),bays.rng(f"road roots{seed}")
+    sites = bays.rng(f"lip{seed}")
+    for i,x in enumerate(sites.uniform([-2.51,-1.77,-.3,1.12],[-2.02,-.82,.77,2.58])):
+        length = g.uniform(.84,1.94)
+        phase,lean = g.uniform(0,math.tau),g.uniform(-.26,.26)
+        path = [(x,.16,-.076),(x,.021,-.052),(x,-.033,.024),
+                (x,-.09,-.012),(x,-.121,-.09)]
+        for t in np.linspace(0,1,12)[1:]:
+            sway = .065*(math.sin(phase+6*t)-math.sin(phase))
+            path.append((x+t*lean+sway,-.121-.048*math.sin(4*t)**2,-.09-t*length))
+        bays.root(m,path,g.uniform(.036,.055),.85,5)
+        for j in range(1+(i+seed)%2):
+            fork = np.asarray(path[g.integers(6,11)])
+            reach = g.choice((-1,1))*g.uniform(.12,.27)
+            drop = g.uniform(.31,.65)
+            twig = [fork+(reach*(2*t-t*t),-.046*math.sin(math.pi*t),-drop*t)
+                    for t in np.linspace(0,1,6)]
+            bays.root(m,twig,.017,.82,4)
+            start = twig[g.integers(1,4)]
+            hair = [start+(-reach*.48*t,-.03*math.sin(math.pi*t),-drop*t*.69)
+                    for t in np.linspace(0,1,4)]
+            bays.root(m,hair,.009,.75,3)
     return m
 
 
 def bend(seed=1):
     """The path from the creek turns across the traveller's line of sight."""
     m,g = Mesh(),bays.rng(f"curve {seed}")
-    # Eight metre dogleg at the end of the approach.
     for j in range(16):
         d = j*.55
         x = .26*math.sin(.77*d)
-        joints = np.r_[0,np.arange(.54+(j%2)*.36,3.22,.9),3.48]
+        # Stop the angled course at the straight walk's western edge.
+        stop = min(3.48,(6.19-1.26-(d+.55)*math.sin(.47))/math.cos(.47)-x)
+        joints = np.r_[0,np.arange(.54+(j%2)*.36,stop-.29,.9),stop]
+        joints[1:-1] += g.uniform(-.086,.086,len(joints)-2)
         for k,(a,b) in enumerate(zip(joints[:-1],joints[1:])):
-            if k==0 or k==len(joints)-2:
-                if g.random()<.22:
-                    continue
-            lo,hi = d+g.uniform(.01,.039),d+.54
-            slab(m,PAVE,x+a,lo,x+b-.015,hi,-.36,g.uniform(.032,.071),
-                 min(.032,.18*(b-a)),g.uniform(.55,.96))
+            verge = a==0 or b==stop
+            if verge and g.random()<.24:
+                _wash(m,g,x+(a+b)/2,d+.27,(b-a)*.71,.47,14)
+                continue
+            _flag(m,g,x+a+.011,x+b-.009,d+.012,d+.54,-.36,verge)
+            if verge:
+                _wash(m,g,x+(a if k==0 else b),d+.27,.31,.46,8)
+            elif g.random()<.64:
+                _wash(m,g,x+a,d,.18,.17,4)
         m.solid((x+1.74,d+.275,-.16),(3.,.54,.37))
     return m
 
@@ -430,4 +703,6 @@ def riverside(P,soil):
             continue
         t = KINDS[kind]
         h = round(g.uniform(.82,1.)*t["most"] if i<88 else g.uniform(t["least"],1.25 if kind!="tree" else 12.),2)
+        if _on_way(P,x,y,.29+.48*h*t["spread"]):
+            continue
         P.plants.append(dict(id=f"gardens-{i}",kind=kind,tall=h,wide=round(h*t["spread"],2),at=[x,y,z]))

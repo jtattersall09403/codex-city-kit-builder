@@ -159,6 +159,17 @@ def slope(high, step=.625):
         i,j=np.rint((p[...,:2]-grid[0,0,:2])/step).astype(int).transpose(2,0,1)
         n[:]=normals[i,j]
         x,y=p[...,0],p[...,1]
+        if x.min()>8 and y.max()<=0:
+            # Carry one slanting plane across the falling east shoulder.
+            # The door cut and its steep transverse facets retain true scale.
+            z=p[...,2]
+            axis=np.array([.6,0.,.8])
+            face=unit(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]))
+            use=face@axis>.65
+            uv[use]=np.stack([.8*x-.6*z,y],axis=-1)[use]/4.
+            wet=np.clip(.55-.46*z+.17*np.sin(4*y-2*x),0.,1.)
+            c[:]=(.39+.06*np.sin(5*y+3*x)+.035*np.cos(7*z-3*x))[...,None]*[.71,.83,.54]
+            c*=1.-wet[...,None]*[.52,.43,.4]
         damp=.46+.34*np.sin(2*x+.5*y)+.16*np.sin(3.2*y-x)
         c*=1.-damp[...,None]*[.24,.16,.29]
     # Subdivide only the walk. Test shared edges by their midpoints so
@@ -1601,7 +1612,7 @@ def fractured_lip(hand,seed=103):
     """Chipped stone beneath the torn crown. Vary gaps along the sloping seam."""
     import roots_ay as roots
     from stock import FLOOD
-    from lite.mesh import planar
+    from lite.mesh import TILE, planar
     m=Mesh()
     g=bays.rng(f"split lip {hand} {seed}")
     cover=bays.m_cover(m)
@@ -1633,30 +1644,38 @@ def fractured_lip(hand,seed=103):
         rise=(.31,.95,.41,.23,.57,.98,.73,.27) if hand==1 else (.24,.13,.92,.64,.22,.33,.27,.98)
         lift=rise[j]
         rake=chip.uniform(-.21,.21)
-        # Parallel bedding planes keep a full section even where the
-        # fracture rises steeply. Clip the nose before breaking its face.
+        # The fracture cuts broad blocks. Sink the heels into the rib
+        # and overlap successive beds through the depth of their bevels.
         across=unit(along+rake*n)
         normal=unit(n-rake*along)
-        for layer in range(5):
-            f=layer/4
-            height=.08+f*(.29+lift*.67)
-            reach=(.36+.43*lift)*chip.uniform(.65,1.06)
-            half=chip.uniform(.25,.49)*(1.-.14*f)
-            thick=chip.uniform(.076,.125)
-            heel=axis+(.08+.34*height)*n-.065*side
+        count=3 if lift>.52 else 2
+        pitch=(.47+lift*.67)/count
+        for layer in range(count):
+            height=.015+pitch*(layer+.5)
+            reach=(.36+.43*lift)*chip.uniform(.72,1.04)
+            half=chip.uniform(.27,.49)
+            thick=pitch*chip.uniform(.59,.67)
+            heel=axis+(.034+.37*height)*n-.095*side
             nose=axis+height*n+reach*side+rake*height*along
-            profile=((-1,-.54),(-.78,1),(.67,1),(1,.42),(.85,-1),(-.62,-1))
+            profile=((-1,-.38),(-.77,.79),(-.19,1),(.63,.92),(1,.35),
+                     (.91,-.56),(.45,-1),(-.64,-.9))
             offsets=np.array([half*u*across+thick*v*normal for u,v in profile[::-hand]])
-            shear=chip.uniform(-.22,.22)
+            shear=chip.uniform(-.24,.24)
             root=heel+offsets
             shoulder=nose+offsets+((offsets@across)*shear)[:,None]*side
-            tip=nose+.057*side+.76*(shoulder-nose)+chip.uniform(-.014,.014,(6,1))*side
+            tip=nose+.081*side+.77*(shoulder-nose)
             for front,back in ((root,shoulder),(shoulder,tip)):
                 for k in range(len(profile)):
-                    shade=chip.uniform(.58,.93)
-                    for tri in ((front[k-1],front[k],back[k]),(back[k],back[k-1],front[k-1])):
-                        m.tris(FLOOD,tri,planar(tri,FLOOD),shade)
-            jag(m,FLOOD,tip,side,chip,.033,.75)
+                    m.quad(FLOOD,front[k-1],front[k],back[k],back[k-1],col=chip.uniform(.64,.93))
+            # One stone grain across the whole exposed face. The fan
+            # drops back into a shallow hollow inside the chipped rim.
+            centre=tip.mean(0)-.018*side
+            mid=centre+.56*(tip-centre)+chip.uniform(-.012,.017,(8,1))*side
+            axes=np.stack((across,normal),axis=1)
+            for k in range(len(profile)):
+                for tri in ((tip[k-1],tip[k],mid[k]),(mid[k],mid[k-1],tip[k-1]),
+                            (mid[k-1],mid[k],centre)):
+                    m.tris(FLOOD,tri,np.asarray(tri)@axes/TILE[FLOOD],.79)
             m.poly(FLOOD,root[::-1],col=.55)
         if j%3==1:
             continue
@@ -1703,7 +1722,15 @@ def outwash(grid):
         surface=np.stack(surface).transpose(1,0,2)
         colour=np.array([.12,.17,.28,.47,.53,.3,.14])[:,None]
         tone=colour*g.uniform(.8,1.04,surface.shape[:2])
-        m.grid(SILT,surface,surface[:,:,:2]/4,tone[...,None]*[.63,.56,.43])
+        if np.min(np.linalg.norm(surface[:,:,:2]-[-.96,-13.55],axis=-1))<.38:
+            # At the grassy margin the last fans have broken into a line
+            # of damp crumbs. Keep the unbroken crust on the packed path.
+            crumbs=bays.rng(f"scattered silt {j}")
+            for x,y,_ in surface[3,1:-1:2]:
+                shingle(m,grid,crumbs,x,y,crumbs.uniform(.046,.117),
+                        SILT,crumbs.uniform(.23,.45))
+        else:
+            m.grid(SILT,surface,surface[:,:,:2]/4,tone[...,None]*[.63,.56,.43])
         shingle(m,grid,g,x0+g.uniform(-.13,.14),y0-width,g.uniform(.018,.056),
                 FLOOD if j%4==0 else SILT,g.uniform(.26,.47))
     return m

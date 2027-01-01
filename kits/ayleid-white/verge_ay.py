@@ -65,15 +65,15 @@ def walk(seed):
         patch=p[:3,:1]+(p[:3,1:]-p[:3,:1])*np.array([[0.,width]]).T
         patch[0]=patch[0]*.38+patch[1]*.62
         _mark(m,patch+.005*(e+UP),g.choice(['moss','moss-2']),.63)
-        q=p[2,0]
-        for j in range(g.integers(1,3)):
-            w=g.uniform(.042,.151)*along
-            start=q+d*(chip+.011)+along*g.uniform(-.13,.19)
-            roots.lock(bays.m_cover(m),start-w,start+w,-UP*g.uniform(.14,.37),'moss',
-                       col=g.uniform(.98,1.76),bow=-.037,N=d)
-            cliff.card(bays.m_cover(m),start-w,start+w,-d*.29+.009*UP,'moss',col=1.21,N=UP)
-        if g.random()<.7:
-            _fronds(m,g,18.24*d-.05*UP,g.uniform(.39,.76),4)
+        # Staining extends over the arris, following the stone down
+        # instead of folding a hanging strip through the bank.
+        if g.random()<.64:
+            smear=p[1:4].copy()
+            smear[1:,0]+=.18*(smear[1:,1]-smear[1:,0])
+            smear[:,1]+=.35*(smear[:,0]-smear[:,1])
+            _mark(m,smear+.005*(d+UP),'moss',.94)
+        if g.random()<.52:
+            _fronds(m,g,18.24*d-.05*UP,g.uniform(.31,.59),4)
     return m
 
 
@@ -122,18 +122,9 @@ def column(height,seed):
             # stain here reads as a flat leaf at the rear camera.
             run=.29*np.exp(-abs(z-1.16)*6)*(.5+.5*np.sin(7*a+seed))
             c*=1.-run[...,None]*[.91,.74,.93]
-    for z,r in ((.34,.33),(1.52,.326)):
-        a=g.uniform(-.76,.28)+(.87 if height else -.19)*seed
-        for j in range(4 if height else 3):
-            d=roots.direction(a+g.uniform(-.58,.55))
-            w=np.cross(UP,d)*g.uniform(.039,.123)
-            p=d*r+UP*z
-            roots.lock(bays.m_cover(m),p-w,p+w,-UP*g.uniform(.17,.39)+d*(.16 if z<1 else -.018),
-                       'moss',col=g.uniform(1.04,1.78),bow=-.043,N=d)
-        # Upright weeds grow only on the projecting knot collar.
-        # The foot slopes away under them and leaves their roots exposed.
-        if z>1:
-            _fronds(m,g,roots.direction(a)*r+UP*(z-.015),.16+.026*seed,4 if height else 3)
+    # A small fern rooted behind the carved lip, clear of the foot.
+    a=g.uniform(-.76,.28)+(.87 if height else -.19)*seed
+    _fronds(m,g,roots.direction(a)*.315+UP*1.514,.152+.022*seed,4 if height else 3)
     return m
 
 

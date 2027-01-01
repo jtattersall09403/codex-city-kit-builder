@@ -32,6 +32,8 @@ def outside():
     P.put("AyOakLeaf",A.oak_leaf,0,-2.53,base,math.pi)
     P.put("AyLoft",A.loft,0,0,TOP)
     P.put("AyLoftRoof",A.roof,0,0,TOP)
+    for hand in (-1,1):
+        P.put("AyNewPans"+("N" if hand>0 else "S"),lambda:A.repairs(hand),0,0,TOP)
     P.put("AyLoftShutters",A.upper,0,-2.75,TOP)
     for i in range(2):
         P.put(f"AyLoftTiles{i}",lambda i=i: A.edge(i),0,(-1 if i==0 else 1)*3.3,TOP+2.35,i*math.pi)
@@ -40,6 +42,11 @@ def outside():
     P.put("AyOakLeaf",A.oak_leaf,9.62,0,TOP,-math.pi/2)
     P.put("AyPorchSteps",A.apron,0,-2.38,G)
     P.put("AyTiledPorch",A.porch,0,-2.65,base)
+    import porch_ay
+    porch_ay.fit(P,base)
+    porch_ay.footing(P,G)
+    P.put("AyBootScrape",porch_ay.threshold,9.6,0,TOP)
+    P.put("AyDoorBrake",lambda:porch_ay.greens([(.09,-1.94,-.006,.38),(.23,1.78,-.006,.31),(.37,1.99,-.006,.44),(.08,-2.43,-.006,.21)]),9.6,0,TOP)
     m,f = wares.lantern("box","bracket",BRONZE,wares_glass(),F,OAK)
     craft.member(m,(0,.063,-.36),(0,.063,.15),.15,.13,OAK,"beam1",up=(0,-1,0))
     for i,x in enumerate((-1.02,1.02)):
@@ -57,12 +64,18 @@ def outside():
     P.put("AyCreekJetty",lambda: works.jetty([(0,0),(-5.8,0)],1.7,OAK,F,z=G,foot=-2.2,start=True),-9.,-5.2)
     P.put("AyPunt",lambda: works.boat(4.4,1.15,.46,OAK,"smooth",F),-13.41,-8.5,.02,1.53)
     P.put("AyPuntLine",A.mooring,-13.32,-6.28)
+    import dock_ay
+    dock_ay.fit(P)
     P.put("AyClothesLine",A.washing,-2.2,4.44,G)
+    over,height = A.bays.CORNICE[-1]
+    lip = (-2.8-over,TOP-.42+height)
     for i,x in enumerate((-12.6,-6.3,0,6.3)):
-        P.put(f"AyRoadMoss{i%2}",lambda i=i: A.verge(i%2),x,-2.94,TOP-.08)
-        P.put(f"AyRoadRoots{i%2}",lambda i=i: W.drape(5,i%2,(.66,1.88),2.97),x,-2.98,TOP-.18)
+        P.put(f"AyRoadMoss{i}",lambda i=i: A.verge(i),x,*lip)
+        P.put(f"AyRoadRoots{i}",lambda i=i: A.verge_roots(i),x,*lip)
     A.banks(P,ground.sampler("arches"))
     A.riverside(P,ground.sampler("arches"))
+    import spans_ay
+    spans_ay.fit(P,base)
     P.zones.append(dict(zone="yard", lo=[2.8, -9.2, G+.045], hi=[10.4, -3., G+2.6]))
     P.doors.append(dict(slot="ayleid/arches", base="AyOakLeaf", at=[0,-2.53,base], turn=math.pi, to="ArchHouse", says="into the house in the arches"))
     P.doors.append(dict(slot="ayleid/arches/loft", base="AyOakLeaf", at=[9.62,0,TOP], turn=-math.pi/2, to="ArchHouse", says="into the loft"))
@@ -105,7 +118,7 @@ def vault_bay():
     C.lamp((-1,3),"s")
     C.lamp((1,5),"e")
     C.lamp((0,1),"w",z=3.1,watts=80.)
-    h.add(C.finish(),(8.05,4.05,0.))
+    h.add(U.lay_cellar(C.finish()),(8.05,4.05,0.))
     h.kind="home"
     return h
 

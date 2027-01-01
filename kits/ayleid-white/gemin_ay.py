@@ -151,7 +151,12 @@ def _fold_return(p,colour,sign,n):
     wear=.5+.5*np.cos(phase+.65*np.sin(i*1.61))
     q[:,:,2]+=.032*np.sin(1.3*phase)
     if n==0:
-        q[:,:,0]+=sign*(.104*wear+.015+.034*np.sin(j*2.8))
+        relief=.104*wear+.015+.034*np.sin(j*2.8)
+        if sign<0:
+            # Shallow the flutes as the west overhang turns under.
+            # Deep cuts here fold back on themselves when seen from below.
+            relief*=1-.75*np.clip((a[:,2:3]-4.55)/.68,0.,1.)
+        q[:,:,0]+=sign*relief
     else:
         q[:,:,0]-=sign*(.014+.024*wear)
         q[:,:,1]+=.012+.029*wear
@@ -159,6 +164,87 @@ def _fold_return(p,colour,sign,n):
     c*=.78+.35*(1-wear if n==0 else wear)
     return (np.concatenate((p[:,:edge+1],q,p[:,edge+1:]),axis=1),
             np.concatenate((colour[:,:edge+1],c,colour[:,edge+1:]),axis=1))
+
+
+def _sheltered(m,cheek=None):
+    """Inside the rift the slate is dry. Use the dull, finely bedded face
+    instead of the reflective marsh stone. Keep the same measured grain."""
+    from stock import SLATE
+    kept=[]
+    for index,row in enumerate(m.parts[ORT]):
+        p,uv,c,n=row
+        # Carry the seam to a real arris. Splitting by proximity used to
+        # expose diagonal steps between wet and dry on the leaning bed.
+        if cheek is None:
+            # Keep the three hooked returns dry, including both end cuts.
+            mask=np.full(len(p),index<9)
+        else:
+            mask=np.zeros(len(p),bool)
+            if index==0:
+                mask.reshape(cheek.shape[0],-1,2)[:,:cheek.shape[1]]=True
+        if mask.any():
+            q=p[mask]
+            # Dark joints run across the vertical cleavage at a dip.
+            level=q[...,2]+.37*q[...,1]+.17*q[...,0]
+            seam=.77+.19*np.sin(13*level+.54*np.cos(4*level))
+            m.tris(SLATE,q,uv[mask],c[mask]*seam[...,None]*1.93,n[mask])
+        if not mask.all():
+            kept.append(tuple(a[~mask] for a in row))
+    m.parts[ORT]=kept
+
+
+def cleft_weather(skin, sign, seed, chips=49, trails=6, clearance=.94):
+    """Scales breaking from a roofed stone face. Supply the actual rock
+    mesh in passage coordinates. Leave the centre open above the walker."""
+    from stock import SLATE,unit
+    m,g=Mesh(),bays.rng(f"rift flakes {sign} {seed}")
+    p=np.concatenate([t for mat in (SLATE,ORT) for t,*_ in skin.parts[mat]])
+    x,y,z=p.mean(1).T
+    n=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+    area=np.linalg.norm(n,axis=1)
+    n=unit(n)
+    # Weight the outward arrises where rain beads on the cut.
+    score=np.maximum(n[:,1],-sign*n[:,0]*.62)*area
+    good=(score>0)&(y>1.6)&(z>.4)&(z<6.2)&(abs(x)>clearance+.13)&(abs(x)<2.18)
+    idx=np.flatnonzero(good)
+    if not len(idx):
+        return m
+    order=g.choice(idx,min(len(idx),chips),replace=False,p=score[idx]/score[idx].sum())
+    left=trails
+    for j,i in enumerate(order):
+        at=g.dirichlet([2,2,2])@p[i]
+        if abs(at[0])<clearance+.1:
+            continue
+        normal=n[i]
+        up=unit([.13*sign,.08,1.])
+        side=unit(np.cross(up,normal))
+        across=unit(np.cross(normal,side))
+        turn=g.uniform(-.62,.62)
+        cut=side*math.cos(turn)+across*math.sin(turn)
+        vein=np.cross(normal,cut)
+        # The bottom vertex is behind the bearing triangle. The thin
+        # elliptical break carries the same grain all the way to its tip.
+        r=g.uniform(.021,.082)
+        t=np.arange(6)*math.pi/3+g.uniform(-.18,.18,6)
+        edge=at+r*(np.cos(t[:,None])*cut*.67+np.sin(t[:,None])*vein*1.39+
+                   g.uniform(-.32,.24,(6,1))*normal)
+        points=np.vstack((edge,at+r*(normal*.59+vein*.31),at-r*normal))
+        k=np.arange(6)
+        faces=np.vstack([np.stack([k,(k+1)%6,k*0+6],1),
+                         np.stack([(k+1)%6,k,k*0+7],1)])
+        q=points[faces]
+        c=np.r_[g.uniform(.29,.62,6),.8,.09]
+        m.tris(SLATE,q,q@np.stack([cut,vein],1)/3.2,c[faces,None]*[.83,.89,.93])
+        if left and normal[1]>.42 and at[1]>4.03 and abs(at[0])>clearance+.36:
+            out=unit([normal[0],normal[1],0.])
+            _spill(m,g,at,out,g.uniform(.18,.34),g.uniform(.41,.93))
+            left-=1
+        elif j%3==0:
+            for d in (-1,1):
+                tip=(normal*.52+d*.72*cut-.86*vein)*r
+                cliff.card(bays.m_cover(m),at-.43*r*cut,at+.43*r*cut,
+                           tip,"moss",bow=.09*r,col=.62,N=normal)
+    return m
 
 
 def _cleft_grain(p,sign):
@@ -197,6 +283,16 @@ def fold(sign,band,pits=False):
         U=x[:,None]+offsets[:,0]*width+g.uniform(-.026,.026,d.shape)
         V=y[:,None]+offsets[:,1]*length+d
         Z=z[:,None]+g.uniform(-.06,.06,d.shape)+.092*offsets[:,0]
+        if n==0:
+            # The exposed ridge has no pocks. Round the rain cuts into
+            # the nose, tapering off before the fixed passage return.
+            lip=V[:,2:6]
+            lip[1:-1]+=np.array([.21,.34,.28,.16])*(lip[:-2]+lip[2:]-2*lip[1:-1])
+            if sign<0:
+                # Turn the high return into the bearing slab at the crown.
+                seat=np.clip((z-4.55)/.68,0.,1.)
+                V[:,0]-=.51*seat
+                U[:,0]+=.26*seat
         p=np.stack([sign*U,V,Z],2)
         grain=(.68+.18*np.cos(13*U+Z*1.21)+.086*np.sin(53*U+Z*7))
         colour=np.clip(grain+.38*d-.46*(t[:,None]<.11),.14,.89)*(.38+.19*np.cos(13*U+Z*2))
@@ -213,8 +309,13 @@ def fold(sign,band,pits=False):
             # mineral seam across the flutes, even at their arrises.
             faces,uv,_,_=m.parts[ORT][-1]
             span=4 if n==0 else 1
-            cheek=faces.reshape(len(p)-1,p.shape[1]-1,2,3,3)[:,:span]
-            uv.reshape(len(p)-1,p.shape[1]-1,2,3,2)[:,:span]=_cleft_grain(cheek,sign)
+            side=faces.reshape(len(p)-1,p.shape[1]-1,2,3,3)
+            grain=uv.reshape(len(p)-1,p.shape[1]-1,2,3,2)
+            grain[:,:span]=_cleft_grain(side[:,:span],sign)
+            if n==0:
+                # Keep each side of the sharp crest on one plane.
+                grain[:,5]=side[:,5,...,1:]/3.2
+                grain[:,6]=side[:,6][...,[0,2]]/3.2
         # Leave the rain cuts legible across the long, rounded seam.
         _break_gloss(m.parts[ORT][-1],.21)
         for i in (0,-1):
@@ -245,6 +346,8 @@ def fold(sign,band,pits=False):
         for axis,coords in enumerate(((1,2),(0,2),(0,1))):
             mask=stretch&(face==axis)
             uv[mask]=tri[mask][:,:,coords]/3.2
+    if band==0:
+        _sheltered(m)
     return m
 
 
@@ -314,6 +417,7 @@ def slab(sign=1, high=9.4):
     normal=np.cross(b-a,c-a)
     wall=np.abs(normal[...,0])>.58*np.linalg.norm(normal,axis=-1)
     grain[wall]=_cleft_grain(inner[wall],sign)
+    _sheltered(m,inner)
     return m
 
 
@@ -458,13 +562,14 @@ def roundstone(seed=1, width=.88, depth=.79, height=.14, seat=False):
     return m
 
 
-def ribs(sign, start, end):
+def ribs(sign, start, end, *, chips=40, lichen=20):
     """Three worn guides, with paired raised bands abreast of each stone."""
     m = Mesh()
     c = bays.m_cover(m)
     g = bays.rng(f"guide {sign} {start}")
-    a = np.arange(10)*math.tau/10
-    ring = np.column_stack((.067*np.cos(a),.09*np.sin(a)))
+    wear = bays.rng(f"cord flakes {sign} {start}")
+    azimuth = np.arange(10)*math.tau/10
+    ring = np.column_stack((.067*np.cos(azimuth),.09*np.sin(azimuth)))
     for i in range(3):
         # Sample the same wave at the join of the two reaches.
         marks = np.arange(2,13)*1.32+.08*(i-1)
@@ -496,20 +601,62 @@ def ribs(sign, start, end):
             cut[k,j+1] += g.uniform(.02,.11)
         cut[(sign*rib[:,:,0]).min(1)<.85] = 0.
         rib -= cut[:,:,None]*(rib-path[:,None])
-        colours = tone[:,None]*(1.-1.37*cut)
+        # Break the regular collars on exposed shoulders only. Damp follows
+        # seams lengthwise, with independent losses on either side of a band.
+        shoulder = (cut>0)&(ring[:,1]>.01)
+        wear_depth = wear.uniform(-.038,.095,cut.shape)+rise[:,None]*wear.uniform(0,.17,cut.shape)
+        rib -= (shoulder*wear_depth)[:,:,None]*(rib-path[:,None])
+        rib[:,:,1] += shoulder*wear.uniform(-.013,.013,cut.shape)
+        stain = .25+.043*np.sin(5*y[:,None]+3*azimuth+phase)+wear.uniform(-.059,.059,cut.shape)
+        colours = np.where(shoulder,stain,tone[:,None])*(1.-1.37*cut)
         rim = np.concatenate((rib,rib[:,:1]),1)
-        m.grid(ORT,rim,rim[:,:,:2]/3.2,
-               np.column_stack((colours,colours[:,0]))[:,:,None]*(1.,.94,.66),back=True)
+        skin = Mesh()
+        skin.grid(ORT,rim,rim[:,:,:2]/3.2,
+                  np.column_stack((colours,colours[:,0]))[:,:,None]*(1.,.94,.66),back=True)
+        p,uv,tint,norm = skin.merged()[ORT]
+        # Sink a sharp flake inside the larger exposed faces. Leave the
+        # perimeter intact to keep a seamless join to the smooth skin.
+        d,t = p[:,1]-p[:,0],p[:,2]-p[:,0]
+        normal = np.cross(d,t)
+        area = np.linalg.norm(normal,axis=1)
+        eligible = (normal[:,2]>.18*area)&((sign*p[:,:,0]).min(1)>.95)&(area>.002)
+        eligible &= (p[:,:,1].min(1)>max(4.6,start+.21))&(p[:,:,1].max(1)<end-.21)
+        if sign>0:
+            eligible &= (abs(p[:,:,1]-10.56)>1.08).all(1)
+        rows = np.flatnonzero(active&(sign*rib[:,:,0]>.93).all(1))
+        weight = cut[rows].max(1)/tone[rows]
+        pockets = g.choice(rows,min(16,len(rows)),replace=False,p=weight/weight.sum()) if len(rows) else rows
+        # Keep every face bearing grit intact.
+        for k in pockets:
+            eligible &= ~(p==rib[k,cut[k].argmax()]).all(2).any(1)
+        ids = np.flatnonzero(eligible)
+        split = np.zeros(len(p),bool)
+        if len(ids):
+            ids = wear.choice(ids,min(chips,len(ids)),replace=False,p=area[ids]/area[ids].sum())
+            split[ids] = True
+        m.tris(ORT,p[~split],uv[~split],tint[~split],norm[~split])
+        for q,k in enumerate(ids):
+            n = normal[k]/area[k]
+            w = .19+.43*wear.dirichlet([2,2,2])
+            anchor = w@p[k]
+            depth = wear.uniform(.005,.015)
+            pit = anchor-depth*n
+            triangles = np.stack((p[k],np.roll(p[k],-1,0),np.tile(pit,(3,1))),1)
+            shade = np.stack((tint[k],np.roll(tint[k],-1,0),np.tile(.52*(w@tint[k]),(3,1))),1)
+            m.tris(ORT,triangles,triangles[:,:,:2]/3.2,shade)
+            if q<lichen:
+                across = d[k]/np.linalg.norm(d[k])
+                length = wear.uniform(.033,.076)
+                e = across*length*wear.uniform(.23,.51)
+                v = length*np.cross(n,across)+n*(depth+.011)
+                root = pit-.04*v
+                cliff.card(c,root-e,root+e,v,"moss",col=wear.uniform(.55,.94),N=n)
         for k in (0,-1):
             m.poly(ORT,rib[k] if k else rib[k,::-1],col=tone[k]*.78)
 
         # Broken crusts follow the pockets along the wet edge. Root each
         # tuft and flake on a face of the chipped stone.
-        rows = np.flatnonzero(active&(sign*rib[:,:,0]>.93).all(1))
-        weight = cut[rows].max(1)/tone[rows]
-        if not len(rows):
-            continue
-        for k in g.choice(rows,min(16,len(rows)),replace=False,p=weight/weight.sum()):
+        for k in pockets:
             j = cut[k].argmax()
             side = 1 if j<3 else -1
             a = rib[k,j]
@@ -551,11 +698,15 @@ def recess():
     bed=.5+.27*np.sin(17*fold)+.13*np.cos(33*fold+2*z)
     bed+=.1*np.sin(17*lip)
     split=np.clip((abs(joint)-.096)/.38,0.,1.)
-    y=-.26+fade*split*(.265+.37*bed)
+    # Frame the dark doorway with broken overlapping stone on each
+    # shoulder. The central split stays clear for the activation ray.
+    shoulder=np.clip((abs(joint)-.15)/.64,0.,1.)
+    y=-.26+fade*split*(.31+.43*bed)
+    y+=fade*shoulder*(.26+.18*np.sin(7*lip+.34*np.cos(x*7)))
     # Above the plug the rift narrows into an unbroken lintel.
     y+=fade*(1-split)*np.clip(z-2.84,0.,1.)*(.25+.28*bed)
     p=np.stack((x,y,z),2)
-    tone=.008+fade*(.074+.48*bed**2)*split
+    tone=.008+fade*(.11+.74*bed**2)*split
     m.grid(ORT,p,p[:,:,(0,2)]/3.2,tone,back=True)
     _break_gloss(m.parts[ORT][-1],.53)
     rock_grain(m)

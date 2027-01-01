@@ -191,6 +191,15 @@ def oil_jar(scale=1., pattern="lily"):
     wear=bays.rng(f"oil {scale} {pattern}").uniform(-1,1,angle.shape)
     wear[:,-1]=wear[:,0]
     radius=r+bulge*(.052*fold-.015+.0024*wear)
+    if pattern=="lily":
+        # Raise each folded leaf from the wall of the bowl. The sheet
+        # carries two flowers, with the bronze midrib down either centre.
+        phase=np.abs((a*lobes/math.tau)%1-.5)
+        leaf=np.clip((.14+.68*t-.279)/.394,0.,1.)
+        opening=np.sin(math.pi*leaf)**.68
+        margin=phase-.368*opening
+        radius+=opening*(.021*np.exp(-(margin/.084)**2)
+                         -.009*np.exp(-((margin-.095)/.063)**2))
     p=np.stack([radius*np.cos(angle),radius*np.sin(angle),z+.002*wear*bulge],2)
     # Darken the channels and let the tarnish collect in broken patches near the foot.
     oxide=np.clip(.31+.24*np.sin(3*angle+7*z)+.23*wear+.39*np.exp(-6*t),0,1)
@@ -199,12 +208,12 @@ def oil_jar(scale=1., pattern="lily"):
         uv=np.stack(np.broadcast_arrays(lobes*a/(2*math.tau),.14+.68*t),2)
         m.grid(CHASED,p*scale,uv,tint)
     else:
-        # Short courses of hammered plate, each turned on a rubbed seam.
+        # Turn the grain back at the edge of the hammered row. A single
+        # surface keeps both the normals and the tarnish across the belly.
         metal=SILVER if pattern=="spiral" else BRONZE
-        for i in range(0,16,4):
-            v=metal.v("plate",np.linspace(.99,.01,5))
-            uv=np.stack(np.meshgrid(3*a/math.tau+.17*i,v),2)
-            m.grid(metal.mat,p[i:i+5]*scale,uv,tint[i:i+5])
+        v=metal.v("plate",.05+.90*np.abs(1.-(t[:,0]*4)%2))
+        uv=np.stack(np.meshgrid(4*a/math.tau,v),2)
+        m.grid(metal.mat,p*scale,uv,tint)
 
     # Carry the file across the roll, even where two stations share a height.
     # Use the actual length of the section rather than projecting by height.
@@ -216,12 +225,16 @@ def oil_jar(scale=1., pattern="lily"):
         uv=np.stack(np.meshgrid(repeats*a/math.tau,v),2)
         m.grid(metal.mat,q*scale,uv,np.broadcast_to(shade[:,None],q.shape[:2]))
 
-    turned([(0.,0.,.29),(.196,0.,.35),(.245,.059,.83),(.244,.077,1.),(.213,.104,.47)],
-           a,BRONZE,"strap",3)
+    # The underside does not consume most of the narrow foot strip.
+    # Project it in its own plane, then wrap the moulding lip to lip.
+    sole=.196*np.stack([np.cos(a[:-1]),np.sin(a[:-1]),np.zeros_like(a[:-1])],1)[::-1]
+    m.poly(BRONZE.mat,sole*scale,np.stack([sole[:,0],BRONZE.v("plate",.5+2*sole[:,1])],1),.29)
+    turned([(.196,0.,.35),(.245,.059,.83),(.244,.077,1.),(.213,.104,.47)],
+           a,BRONZE,"plate",3)
     neck=radii[-1]
     lip=neck+.05
-    turned([(neck,.686,.43),(neck,.709,.55),(lip-.009,.72,.86),(lip,.737,1.),
-            (lip-.013,.754,.64),(lip,.779,.91),(lip-.003,.8,1.),(neck+.009,.8,.82)],
+    turned([(neck,.686,.43),(neck,.709,.55),(lip-.009,.72,.86),(lip,.729,1.),(lip-.004,.737,.7),
+            (lip-.013,.754,.48),(lip-.009,.771,.82),(lip,.779,.91),(lip-.003,.8,1.),(neck+.009,.8,.82)],
            a+twist,SILVER,"plate",2)
     turned([(neck+.009,.8,.82),(neck-.022,.696,.45),(radii[4]-.071,.52,.26),
             (.266,.31,.24),(.155,.109,.13),(0.,.098,.1)],a+twist,SILVER,"plate",2)
