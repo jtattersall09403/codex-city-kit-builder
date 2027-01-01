@@ -32,6 +32,7 @@ class Strand:
     rod: tuple = (.0055, .0100)             # half the thickness of a withy, metres
     depth: float = 1.
     seed: int = 1
+    twig: float = 0.                        # the straw seen from below: 0 fine and even, 1 as thick as a pencil, crossed and tumbled, with black between
 
 
 def rows():
@@ -165,11 +166,13 @@ def wattle(look=Strand(), n=2048):
             c, h = _finish(b, n, look)
             G[y:y+t] = .12+.10*ease(h, 0, .02)
         elif k == 'under':
-            _straw(b, g, look, n, 3000, (.16, .55), (1.7, 4.3), .13)
-            c, h = _finish(b, n, look)
+            w = look.twig
+            _straw(b, g, look, n, round(3000*(1-.66*w)), (.16, .55), (1.7+1.5*w, 4.3+3.6*w), .13+.22*w)
+            c, h = _finish(b, n, look, 1+.8*w)
+            if w: low = np.clip((h-np.percentile(h, 4))/max(np.ptp(np.percentile(h, (4, 80))), 1e-6), 0, 1); c = c*(1-w*.78*(1-low)**1.3)[..., None]          # what lies deep lies in the dark
         else:
             for q in range(4):
-                _straw(b, g, look, n, 270, (.14, .43), (2.2, 4.8), .14, tips=q*n//4)
+                _straw(b, g, look, n, round(270*(1-.5*look.twig)), (.14, .43), (2.2+1.2*look.twig, 4.8+2.6*look.twig), .14+.12*look.twig, tips=q*n//4)
             c, h = _finish(b, n, look)
             m = ndi.maximum_filter(b.C, (3, 3, 1))          # colour under the cut edge, or a dark line shows round each stem
             c = np.where(b.A[..., None] > 0, c, m*.7)
