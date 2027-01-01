@@ -76,7 +76,7 @@ def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, fron
         n = max(2, round(L/3.0)) if k in 'sn' else max(2, round(L/3.4)); X = [(i+.5)*L/n for i in range(n)]; H_ = []; mid = n//2
         for i, x in enumerate(X):
             if door == k and i == mid: H_.append(hole(x, 'door', up, glass=False)); continue
-            H_.append(hole(x, 'casement', up+.72, 1.02, 1.72, lit=.5+.5*(g.random() < .4)))
+            H_.append(hole(x, 'casement', up+.72, 1.02, 1.72, lit=.5+.5*(g.random() < .4), **({} if roof else dict(glass=False))))          # nobody lights a house without a roof
             if x-w < 99: H_.append(hole(x, 'arch' if k == 's' and front != 'plain' else 'window', -down+.15 if k == 's' and front != 'plain' else -down+1.0, 1.7 if k == 's' and front != 'plain' else .95, down-.55 if k == 's' and front != 'plain' else 1.3, dark=True, bars=False, glass=False, bare=True))
         tp = None
         if torn == k: tp = lambda x, L=L: z1+.01 if x < L*.18 or x > L*.9 else up+.35+1.1*abs(math.sin(1.3*x+seed))+.4*math.sin(4*x)
@@ -155,7 +155,7 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
         tube(p, q, 0, L-.45, seed=i, col=lambda zz: np.array([.62, .84, .76]) if zz+foot < 1.0 else np.array([.92, 1., .96]) if (zz+foot) % 3.1 < 1.3 else np.array([1., .98, .90])); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q*1.02), (.06, q*1.14), (.12, q*1.03), (.34, q*1.05), (.44, q*1.20), (.5, q*1.18)], B, 'plate', 16, np.array([.96, 1., .95]))
         A = np.linspace(0, math.tau, 15); [T.facing(p, 'iwearth', [(q*1.05*math.cos(a), q*1.05*math.sin(a), L-.02), (q*1.05*math.cos(b), q*1.05*math.sin(b), L-.02), (0, 0, L-.3)], (0, 0, 1), None, .08) for a, b in zip(A, A[1:])]
         zm = 3.4-foot*.0+1.2; w = q*.95                                     # its mouth: a cut with a lip over it, turned to the sea
-        T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .06, .05, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .07, .06, B, 'bar', col=green(1))
+        T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .13, .10, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .14, .12, B, 'bar', col=green(1))
         for zc, kk in ((-foot+2.55, 0), (L*.62, 1), (L-1.05, 2)):            # three cast collars: a rope, a row of studs, a wreath of leaves
             if zc > L-.7: continue
             p.lathe('iwmetal', (0, 0, zc), [(q*1.0, -.16), (q*1.14, -.14), (q*1.17, -.10), (q*1.10, -.07), (q*1.10, .07), (q*1.17, .10), (q*1.14, .14), (q*1.0, .16)], 14, np.array([1.02, 1., .84])*g.uniform(.85, 1.1), vscale=8., wraps=2); ns = 10
