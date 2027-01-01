@@ -201,6 +201,14 @@ def hoodmould(m, at, half, over, y, f, g, n=17, stops=True):
         cx = x+q*(a+over+.07); [block(m, (cx, y-f*(.055+.012*j), s-.075*(j+1)), (w_, .13+.024*j, .078), arris=.018, seed=j, skip='', col=(.98-.05*j)*WARM) for j, w_ in enumerate((.17, .20, .15))]; craft.turned(m, (cx, y-f*.10, s-.335), (0, 0, 1), [(0, .010), (.03, .045), (.07, .060), (.10, .052), (.115, .03)], craft.Stock('iwdress', {'a': (0., .5)}, BAY, 'stone'), 'a', 9, .95)
 
 
+def knotwork(m, at, half, over, y, f, seed=0, turns=9, col=1.):
+    """Carving on the face of an arch's ring: two cords that pass over and under one another between two fillets, cut from the same stone. over: how wide the ring is."""
+    (x, s), (a, r) = at, half; S_ = craft.Stock('iwdress', {k: (0., .5) for k in W.rows}, BAY, 'stone'); n = turns*6; V = np.linspace(.03, math.pi-.03, n+1); mid, amp = over*.50, over*.20; Q = lambda v, q, d: np.array([x+(a+q)*math.cos(v), y-f*(.088+d), s+(r+q)*math.sin(v)])
+    for ph in (0., math.pi):
+        P = [Q(v, mid+amp*math.sin(turns*v*2*math.pi/math.pi+ph), .010+.010*math.cos(turns*v*2+ph*.5+.6)) for v in V]; craft.bent(m, P, over*.11, .030, S_, 'beam0', up=(0, -f, 0), arris=.008, col=1.06*col*WARM, seed=seed)
+    for q in (over*.14, over*.86): craft.bent(m, [Q(v, q, .002) for v in V[::3]], over*.075, .026, S_, 'beam1', up=(0, -f, 0), arris=.007, col=1.02*col*WARM, seed=seed+2)
+
+
 def dentils(m, long, z, holes=(), seed=0):
     """A string course on a wall at y = 0: bricks set end on with gaps between, a stone moulding over them. Left out over what reaches so high."""
     g = rnd(seed, 59)
@@ -277,7 +285,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
                 if k != 'arch':
                     N_v = 15 if big else 11; VV = np.linspace(0, math.pi, N_v+1)
                     for i, (v0, v1) in enumerate(zip(VV, VV[1:])): voussoir(m, (x, s), (a, r), v0+e/a, v1-e/a, oo+g.uniform(-.02, .04)+(.09 if i == N_v//2 else 0), y, f, .05+g.uniform(0, .025)+(.02 if i == N_v//2 else 0), g.uniform(.78, 1.10)*WARM, g.uniform(0, 1))
-                    (k == 'gate' or ((not both or t <= .45) and k in ('doorway', 'window'))) and hoodmould(m, (x, s), (a, r), o, y, f, g)
+                    (k == 'gate' or ((not both or t <= .45) and k in ('doorway', 'window'))) and (hoodmould(m, (x, s), (a, r), o, y, f, g), h.get('carved') and knotwork(m, (x, s), (a, r), o, y, f, seed))
                     continue
                 for i, (v0, v1) in enumerate(zip(TT, TT[1:])):
                     parts = 1 if k != 'arch' else 3
@@ -307,7 +315,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
     if k == 'slit': m.quad('iwearth', (x-a-.02, t*.62, z0), (x+a+.02, t*.62, z0), (x+a+.02, t*.62, z1), (x-a-.02, t*.62, z1), None, .05)
     if k == 'window' and h.get('bars', True):
         for i in range(1, 4): q = -a+w*i/4; rod(m, (x+q, .16, z0-.02), (x+q, .16, top_+(math.sqrt(max(a*a-q*q, 0))*(z1-top_)/a if h['round'] else 0)+.02), .019, I, 'bar', sides=5, heads=(False, False))
-        for z in (z0+.36, z0+.80): m.beam('iwmetal', (x-a-.03, .16, z), (x+a+.03, .16, z), .045, .022, uvrow=(I.v('strap', 0), I.v('strap', 1)))
+        for z in (z0+.36, z0+.80): m.beam('iwmetal', (x-a-.10, .16, z), (x+a+.10, .16, z), .045, .022, uvrow=(I.v('strap', 0), I.v('strap', 1)))
     if k == 'window' and h.get('bars', True):
         for i in range(1, 4):
             for z in (z0+.36, z0+.80): q = -a+w*i/4; craft.turned(m, (x+q, .16, z-.035), (0, 0, 1), [(0, .022), (.012, .034), (.035, .040), (.058, .034), (.07, .022)], I, 'worn', 7)
@@ -580,12 +588,12 @@ def leanto(w=4.2, d=2.9, high=2.7, seed=0, cover='iwslate', posts=3, rise=1.3):
     for i, x in enumerate(np.linspace(-w/2, w/2, max(3, round(w/.75)))): craft.member(m, S_(x, 0)-nn*.07, S_(x, 1)-nn*.07, .11, .13, W, 'beam0', seed=i, col=.66, up=nn)
     n, q = max(3, round(w/.6)), 5; k = 2. if cover == 'iwslate' else 4.
     if cover == 'iwslate':                                                   # each slate by itself, in courses, a few slipped and a few gone
-        rows = max(5, round((d+.4)*1.1/.27)); cols = max(6, round((w+.4)/.33)); sl = np.linalg.norm(S_(0, 1)-S_(0, 0)); ax = np.array([1., 0, 0]); dn = craft.unit(S_(0, 1)-S_(0, 0)); m.quad('iwwood', *[S_(x_, t_)+nn*.005 for x_, t_ in ((-w/2-.2, 0), (-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0))], None, .40); m.quad('iwwood', *[S_(x_, t_)+nn*.03 for x_, t_ in ((-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0), (-w/2-.2, 0))], None, .34)
+        rows = max(5, round((d+.4)*1.1/.34)); cols = max(6, round((w+.4)/.42)); sl = np.linalg.norm(S_(0, 1)-S_(0, 0)); ax = np.array([1., 0, 0]); dn = craft.unit(S_(0, 1)-S_(0, 0)); m.quad('iwwood', *[S_(x_, t_)+nn*.005 for x_, t_ in ((-w/2-.2, 0), (-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0))], None, .40); m.quad('iwwood', *[S_(x_, t_)+nn*.03 for x_, t_ in ((-w/2-.2, 1), (w/2+.2, 1), (w/2+.2, 0), (-w/2-.2, 0))], None, .34)
         for j in range(rows):
             for i in range(cols+1):
                 ww = (w+.4)/cols; x = -w/2-.2+(i+.5*(j % 2)-.0)*ww; x0_, x1_ = max(x, -w/2-.2), min(x+ww, w/2+.2)
                 if x1_-x0_ < .08 or g.random() < .035: continue
-                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .088+g.uniform(0, .026); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.046, A_[3]-nn*.046], dn, None, c*.34)
+                t0, t1 = j/rows, min(1.02, (j+1.55)/rows); sk = g.uniform(-.012, .012); dr = g.uniform(-.01, .02)+(.08 if g.random() < .05 else 0); l0, l1 = .035, .105+g.uniform(0, .045); e = .006; A_ = [S_(0, t0)+ax*(x0_+e)+nn*l0+dn*dr, S_(0, t0)+ax*(x1_-e)+nn*l0+dn*dr, S_(0, t1)+ax*(x1_-e+sk)+nn*l1+dn*dr, S_(0, t1)+ax*(x0_+e+sk)+nn*l1+dn*dr]; c = g.uniform(.62, 1.08); u0, v0 = g.uniform(0, 1, 2); T.facing(m, 'iwdress', A_, nn, [(u0, v0), (u0+ww/BAY, v0), (u0+ww/BAY, v0+.1), (u0, v0+.1)], c*np.array([.60, .63, .68])); T.facing(m, 'iwdress', [A_[3], A_[2], A_[2]-nn*.060, A_[3]-nn*.060], dn, None, c*.34)
         n = 0
     for i in range(n):
         for j in range(q):
@@ -675,7 +683,7 @@ def fireplace(w=1.5, high=3.4, seed=0, hood='stone', kettle=True, id='hearth', g
         T.facing(m, 'iwdress', [(q*(a+.34), -o+.02, lin-.1), (q*(a+.34), 0, lin-.1), (q*(a+.34), 0, lin+.40), (q*(a+.34), -o+.02, lin+.40)], (q, 0, 0), None, .8)
     block(m, (0, -o/2-.10, lin+.38), (w+1.06, o+.30, .10), arris=.035, seed=7, skip=''); block(m, (0, -.62, -.06), (w+1.3, 1.2, .12), arris=.04, seed=8, skip='b', jag=.01, col=.9)
     soot = lambda z: np.array([.42, .38, .34])*(.75+.25*min(1, z)); m.quad('iwbrick', (-a, -.02, .0), (a, -.02, .0), (a, -.02, lin), (-a, -.02, lin), None, np.array([.34, .30, .28])); [T.facing(m, 'iwbrick', [(q*a, -o, 0), (q*a, 0, 0), (q*a, 0, lin), (q*a, -o, lin)], (-q, 0, 0), None, np.array([.44, .38, .34])) for q in (-1, 1)]
-    hoodmould(m, (0, sp), (a, rise), .30, -o, 1, g, n=19)
+    hoodmould(m, (0, sp), (a, rise), .30, -o, 1, g, n=19); knotwork(m, (0, sp), (a, rise), .28, -o, 1, seed)
     for i in range(max(7, round((w+1.0)/.20))): n_ = max(7, round((w+1.0)/.20)); block(m, ((i-(n_-1)/2)*(w+.96)/n_, -o-.115, lin+.285), (.095, .13, .095), arris=.014, seed=i % 5, skip='', col=.98*WARM)          # teeth under the shelf
     roundel(m, (0, -o*.80-.03, lin+.48+(high-lin-.48)*.30), (0, -1, .12), min(.27, a*.36), g)
     for i, (k_, L_) in enumerate((('poker', .92), ('shovel', .86), ('tongs', .88))):          # the irons, stood against the jamb

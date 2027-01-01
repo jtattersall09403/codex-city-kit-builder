@@ -6,12 +6,12 @@
   "flooded-fort-7.jpg"
  ],
  "renders_sha": [
-  "7dfb75560fd9e8e5d94ba26bc323723387f0a688ca4af9c61cd01a98c0ad4c9d",
-  "e985f001602082cccfe6882e4f919edad8fade65e46dd24a5a910335f90f030c"
+  "0d5d1b5b119358154a68c32bb5282324e5108a42f9187a89e9e515b06310f0d1",
+  "6ff822981e61bfddb68d9be0ee92b83a8fea4e789491e84309b6488c08f5f7ad"
  ],
  "whole": {
-  "score": 76,
-  "says": "Study richer: carving on arches and hood, deep joinery, woven and soft surfaces, full shelves. Ours has good stone and brick, but plain beams with a repeating grain, a flat printed rug, bare cell and wall stretches, thin plain ironwork."
+  "says": "Ours is a well-built soldier's room: ashlar chimney, brick, voussoired arches, windlass frame. The study is richer in timber shaping, mouldings and carving, and in edges and wear; our beams, posts and floor read as flat boxes with a repeating grain.",
+  "score": 76
  },
  "squares": [
   {
@@ -24,23 +24,23 @@
     5.2
    ],
    "render": 1,
-   "there": "plank ceiling, beams with corbel brace, lantern, voussoir arch with label stops",
-   "says": "Study richer: knotwork carved into the arch and a heavy braced frame; our beams show a repeating stepped grain and soft edges.",
-   "score": 78
+   "there": "joists, a corbel, brick, a lantern and a round voussoir arch with a hood mould",
+   "says": "Study richer: adzed joists with a brace and knotwork arch; ours has boxy beams with a tiled diamond grain and a plain arch",
+   "score": 68
   },
   {
    "square": "A2",
    "shows": "closely spaced dark beams, a post and brace, broken plaster over brick, a shelf niche with pots",
    "ours": [
-    2.6,
+    2.8,
     0,
-    8,
-    3.6
+    7.8,
+    4.6
    ],
    "render": 1,
-   "there": "ceiling beams and boards over brick wall with a corbel course, post at right",
-   "says": "Study richer in depth: close joists, post, brace, niche, broken plaster; ours is three wide beams with a tiled grain over an even wall.",
-   "score": 79
+   "there": "beams, boarded ceiling, brick wall, two stone arches, lantern and shelf",
+   "says": "Study richer in close joists, post and brace and broken plaster; ours has fewer flat beams with repeating grain, brick is good",
+   "score": 72
   },
   {
    "square": "A3",
@@ -52,22 +52,22 @@
     4.6
    ],
    "render": 1,
-   "there": "stepped ashlar chimney breast with a ledge, lantern shelf beside",
-   "says": "Study richer in form: two moulded carved orders; ours is a stack of plain blocks stepping in, no moulding or carving.",
-   "score": 77
+   "there": "stepped ashlar chimney hood with a mantel course, beams, lantern",
+   "says": "Study richer: two-order moulded and carved hood; ours is stacked rough blocks of one character, no moulding or relief",
+   "score": 65
   },
   {
    "square": "A4",
    "shows": "arched lattice window in a deep reveal, timber stair and brace, candle bracket",
    "ours": [
-    6.1,
-    0.1,
+    5.7,
+    0,
     10,
-    6.3
+    6
    ],
-   "render": 2,
-   "there": "voussoir arched opening with an iron grille, lantern and shield beyond",
-   "says": "Study richer: fine leaded lattice, deep reveal, stair joinery, candle bracket; ours has smooth featureless rods as a grille.",
+   "render": 1,
+   "there": "windlass frame with pulleys and chains, arched barred windows",
+   "says": "Rich assembly; posts sharp square with a pale tiled grain, pulley wheels read as rope-wrapped straw discs, window grid plainer than the lattice",
    "score": 76
   },
   {
@@ -80,23 +80,23 @@
     8.3
    ],
    "render": 2,
-   "there": "arch with open iron gate into a small brick cell with plank floor",
-   "says": "Study far richer: a fitted-out passage with shelves, pans, lanterns, tables; the room beyond our arch is bare.",
-   "score": 62
+   "there": "voussoir arch, iron gate, shallow brick room with a chest and two bare shelf brackets",
+   "says": "Study richer in depth and fittings; ours arch and gate are good but the room behind is shallow and bare",
+   "score": 68
   },
   {
    "square": "B2",
    "shows": "plastered wall with bracketed shelves, trailing plant, stone seat with cushions, laid table",
    "ours": [
     0,
-    1.2,
-    3.4,
-    7.8
+    1.6,
+    4,
+    10
    ],
    "render": 2,
-   "there": "bracket shelves with pots, plank-backed stone bench with flat cushions, arch jamb",
-   "says": "Study richer: plaster, plant, moulded shelves, plump cushions; our cushions are flat slabs, the bench back a plain board, the shelves thin planks.",
-   "score": 66
+   "there": "wall shelves on brackets, stone bench, arch and gate, table goods",
+   "says": "Study richer: moulded shelves, worn plaster, stone seat with shaped supports; ours has plain plank shelves and a muddy plank seat",
+   "score": 70
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.6
    ],
    "render": 1,
-   "there": "voussoir arched hearth, stone kerb, fire, logs, a bar across",
-   "says": "Study richer: carved surround, hung pot on chain, firedogs, tools; ours has no pot, no tools and a crude cross bar for irons.",
-   "score": 77
+   "there": "voussoir fire arch, stone hearth slab, logs, pot on cords",
+   "says": "Arch and kerb well made; shallow firebox, pot on thin cords not chain, no firedogs or irons, blocks blown out and flat",
+   "score": 76
   },
   {
    "square": "B4",
@@ -122,22 +122,22 @@
     9.8
    ],
    "render": 1,
-   "there": "windlass with chains, pulleys, toothed wheels, grating over a water channel",
-   "says": "Near in fullness; ours weaker in material: posts tiled like scales, wheel rims in flat stripes, a flat rusty strap stuck across the post.",
-   "score": 82
+   "there": "windlass drum, grating, strapped posts",
+   "says": "Rich timber and iron work; drum ends are striped, posts unshaped square with stretched grain, little wear",
+   "score": 75
   },
   {
    "square": "C1",
    "shows": "large woven basket, fringed woven rug on irregular flags, bench",
    "ours": [
-    2.1,
-    7.6,
-    5.4,
+    1.8,
+    7.2,
+    5.6,
     10
    ],
    "render": 1,
-   "there": "flat striped rug on planks beside the hearth kerb",
-   "says": "Study richer: braided rug with relief and edge; ours is a flat printed sheet with no thickness.",
+   "there": "plank floor, hearth slab edge (the rug is a stand-in)",
+   "says": "Study richer: irregular worn flags with deep joints; ours is even planks with ruled grooves and a repeating grain",
    "score": 68
   },
   {
@@ -150,23 +150,23 @@
     7.4
    ],
    "render": 1,
-   "there": "round table, chair and stool",
-   "says": "Not counted: plain stand-ins for the game furniture.",
+   "there": "a round table, chair and stool (furniture stand-ins)",
+   "says": "Furniture is not counted; nothing built stands in the square",
    "score": null
   },
   {
    "square": "C3",
    "shows": "worn irregular stone flags, mossy carved plinths at the wall foot, fringed rug, bench",
    "ours": [
-    4.4,
-    6,
+    4.2,
+    5.8,
     7.6,
-    9.4
+    10
    ],
    "render": 1,
-   "there": "plank floor with pegs, rug corner, channel kerb",
-   "says": "Study richer: worn irregular flags, plinths, moss, fringe; ours is even planks with a hard-edged dark patch across them.",
-   "score": 74
+   "there": "plank floor and ashlar wall foot",
+   "says": "Study richer: flags with broken edges and carved mossy plinths; ours has even planks, a hard tonal band and a plain wall foot",
+   "score": 66
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "iron grating, water channel, stone kerb, post and chain",
-   "says": "Near: kerb and water have depth; study stair joinery has finer wear and jointing than our flat rust-brown bars.",
-   "score": 84
+   "there": "stone-kerbed water slot with iron grating and timber post",
+   "says": "As built a thing as the stair and nearly as rich; bars and post are plain square stock with little wear",
+   "score": 82
   }
  ],
- "whole_sha": "01b427690d738a7b655b05357529fbad2c17b6e199e76ae40f8120af2b8f7a15"
+ "whole_sha": "80b65f9594f8c86b8facc37d0d230b978c88931c69d0b528920e5e7cc7e69d14"
 }

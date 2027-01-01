@@ -57,7 +57,7 @@ def gatewinch(w=2.7, high=3.1, seed=0):
     block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
     for z in (.30, .58): m.beam('iwmetal', (-w/2+.1, -.02, z), (w/2-.1, -.02, z), .08, .026, uvrow=v, up=(0, 1, 0), ends=True)
-    for s in (-1, 1): x = s*w*.32; craft.turned(m, (x-.07, 0, high-.28), (1, 0, 0), [(0, .05), (.01, .20), (.035, .21), (.05, .165), (.09, .165), (.105, .21), (.13, .20), (.14, .05)], W, 'edge', 14, .78); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); [craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .165), (.20, .165)], F, 'rope' if 'rope' in F.rows else list(F.rows)[0], 10)]
+    for s in (-1, 1): x = s*w*.32; wheel(m, (x, 0, high-.28), .215); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .150), (.20, .150)], W, 'beam0', 12, .6); craft.turns(m, (x, -.06, 1.06), (1, 0, 0), .31, .31, 7, .014, F)
     craft.turned(m, (-w/2-.05, -.06, 1.06), (1, 0, 0), [(0, .13), (.10, .15), (.14, .13), (w-.04, .13), (w, .15), (w+.1, .13)], W, 'beam1', 12, .8)
     for s in (-1, 1):
         for k in range(4): a = k*math.pi/2+.35; x = s*(w/2-.22); craft.turned(m, (x, -.06+.12*math.cos(a), 1.06+.12*math.sin(a)), (0, math.cos(a), math.sin(a)), [(0, .030), (.24, .026), (.36, .034), (.40, .02)], W, 'edge', 7)
@@ -121,6 +121,13 @@ def hungcage(r=.44, h=1.25, drop=.8, seed=0, tilt=.0):
         for z in (z0+.03, z0+h*.38, z1-.30): craft.turned(m, D*(r+.016)+[0, 0, z], D, [(0, .017), (.010, .013), (.014, .003)], I, 'worn', 6)
     for z, w in ((z0+.03, .07), (z0+h*.38, .05), (z1-.30, .06)): strap(m, [(math.cos(a)*(r+.014), math.sin(a)*(r+.014), z) for a in np.linspace(0, math.tau, 21)], w, .013, rad, g.uniform(.8, 1.))
     craft.turned(m, (0, 0, z0-.01), (0, 0, 1), [(0, r*.98), (.02, r*1.01), (.03, r*.98)], I, 'plate', 20, .8); m.solid((0, 0, (z0+z1)/2), (r*1.5, r*1.5, h)); return m
+
+
+def wheel(m, at, R=.22, wide=.10, stock=None):
+    """A chain wheel on an axle along x: two rims with a groove between them, six spokes, a boss with a pinned axle."""
+    st = stock or I; x, y, z = at; craft.turned(m, (x-wide/2, y, z), (1, 0, 0), [(0, R*.84), (.002, R), (.020, R*1.02), (.034, R*.88), (wide-.034, R*.88), (wide-.020, R*1.02), (wide-.002, R), (wide, R*.84), (wide-.012, R*.80), (.012, R*.80), (0, R*.84)], st, 'plate', 22, .92)
+    for k in range(6): v = math.tau*k/6+.3; craft.member(m, (x, y, z), (x, y+math.cos(v)*R*.84, z+math.sin(v)*R*.84), .022, .046, st, 'bar', arris=.005, col=.9)
+    craft.turned(m, (x-wide*.72, y, z), (1, 0, 0), [(0, .012), (.01, .030), (.03, .034), (.045, .058), (wide*1.44-.045, .058), (wide*1.44-.03, .034), (wide*1.44-.01, .030), (wide*1.44, .012)], st, 'worn', 12)
 
 
 def pulley(reach=.62, seed=0):

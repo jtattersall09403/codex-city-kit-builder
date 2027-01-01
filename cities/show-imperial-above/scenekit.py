@@ -19,11 +19,18 @@ from lite.mesh import Mesh                                                      
 D = HERE/'draft'; TABLE_ = json.loads((ROOT/'kits/core/furnish/table.json').read_text())['pieces']; HELD = json.loads((ROOT/'kits/core/furnish/held.json').read_text())['things']
 
 
+def near(U):
+    """The same texture read from its first repeat: a model keeps its coordinates in half precision, and ten repeats along a wall the steps are four texels wide, which smears a thin side."""
+    S = U.shape; q = U.reshape(-1, 3, 2); return (q-np.floor(q.min(1, keepdims=True))).reshape(S)
+
+
 def finer(m):
     """Dressed stone, earth and sand carry their sheet twice as fine as it is painted: a stone at arm's length is sharp."""
     if m is not None and not getattr(m, 'fine_', False):
         for n in ('iwdress', 'iwearth', 'iwsand'):
-            if n in m.parts: m.parts[n] = [(P, np.asarray(U)*2., C, N) for P, U, C, N in m.parts[n]]
+            if n in m.parts: m.parts[n] = [(P, near(np.asarray(U, float)*2.), C, N) for P, U, C, N in m.parts[n]]
+        for n in ('iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwwood', 'iwrose', 'iwlime', 'iwslate', 'iwtile', 'iwbark'):
+            if n in m.parts: m.parts[n] = [(P, near(U) if np.asarray(U).size and np.abs(U).max() > 2 else U, C, N) for P, U, C, N in m.parts[n]]
         m.fine_ = True
     return m
 
