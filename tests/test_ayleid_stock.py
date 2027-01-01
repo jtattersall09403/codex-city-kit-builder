@@ -2068,7 +2068,7 @@ def test_occupied_road_fittings(kit):
     import dock_ay as d
     import porch_ay as p
     import underroad_ay as u
-    for m in (d.rack(),d.pot(),a.repairs(1),a.repairs(-1),p.threshold(),
+    for m in (a.arch(),p.shade(1),p.shade(-1),d.rack(),d.pot(),a.repairs(1),a.repairs(-1),p.threshold(),
               p.line(-1),p.line(1),u.cellar_portal(),u.flight(),u.baluster(3.74)):
         assert 0<m.count<=5200 and len(m.parts)<=7
         for rows in m.merged().values():

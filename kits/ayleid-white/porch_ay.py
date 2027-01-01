@@ -42,6 +42,8 @@ def line(hand):
 def fit(p,z):
     """A seated repair place west of the door, dry fuel on the east."""
     for hand in (-1,1):
+        p.put("AyDrawnShade"+("E" if hand>0 else "W"),
+              lambda:shade(hand,drop=1.61+.11*hand,seed=5+hand),hand*1.61,-4.54,z+2.42)
         p.put("AyHanks"+("E" if hand>0 else "W"),lambda:line(hand),0,-2.65,z)
     for name,word,role,x,y,w,d,why in (
             ("mender","short street bench","seat",-1.98,-3.54,.8,1.39,"A dry seat to splice the broken nets."),
@@ -80,6 +82,13 @@ def footing(p,z):
         x=.99*(-1 if j%3 else 1)
         steps.append((x,-9.25+9.25*(j+.65)/32,5.83*(j+1)/32+.105,.098+.023*(j%4)))
     p.put("AyStairBrake",lambda:greens(steps),11.68,-2.8,z)
+    for hand in (-1,1):
+        drift=[]
+        for j in ((5,6,14,15,24,25) if hand>0 else (7,8,12,18,20,28)):
+            drift.append((hand*1.026,-9.25+9.25*(j+.39)/32,
+                          5.83*(j+1)/32+.106,.22+.024*(j%4)))
+        p.put("AyStairTufts"+("E" if hand>0 else "W"),
+              lambda:greens(drift),11.68,-2.8,z)
     # Along the verge of the bend the path flags stand 36–68 mm high.
     verge=[]
     for j in (1,2,4,8,9,11,13):
@@ -107,4 +116,46 @@ def threshold():
         for x in (.11,.38):
             craft.member(m,(x,y,.166),(x,y,.345),.034,.048,BRONZE,"bar",up=(1,0,0))
         craft.member(m,(.089,y,.324),(.41,y,.324),.054,.051,BRONZE,"bar")
+    return m
+
+
+def shade(hand, width=1.12, drop=1.63, draw=.51, seed=7):
+    """A reed-dyed rain curtain gathered to a post. Origin at beam centre.
+
+    Face the yard along -Y. Draw is the distance from the centre of
+    the open curtain to the tie, positive towards the outer post.
+    """
+    from stock import CLOTH
+    m=Mesh()
+    u=np.linspace(-.5,.5,37)
+    rows=[]
+    for v in np.linspace(0,1,23):
+        bunch=min(v/.68,1.)
+        gather=bunch*bunch*(3.-2.*bunch)
+        flare=max(0,v-.68)/.32
+        reach=width*(1.-.84*gather+.17*flare)
+        fold=np.sin(36*u+seed+v*1.43)+.27*np.cos(61*u+seed-v)
+        x=hand*(draw*gather-.061*flare)+reach*u
+        y=-.146+(.048-.021*gather)*fold-.081*np.sin(math.pi*bunch)
+        z=-drop*v-.093*flare*(.5-hand*u)+.021*np.sin(16*u+seed)*flare
+        rows.append(np.stack((x,y,z),1))
+    uv=np.stack(np.meshgrid(.38+width*u/4,np.linspace(.01,.24,len(rows))),2)
+    tone=np.tile(.84+.13*np.sin(36*u+seed),(len(rows),1))
+    tone[[-5,-3,1]]*=.56
+    for back in (True,False):
+        m.grid(CLOTH,rows,uv,tone,back=back)
+    for j in (0,-1):
+        craft.rope(m,[row[j] for row in rows],.009,F,sides=4)
+    for j in range(0,len(u),6):
+        x,y,z=rows[0][j]
+        craft.rope(m,[(x,y,-.025),(x,-.125,.105),(x,.105,.115),
+                      (x,.111,-.113),(x,-.118,-.111),(x,y,-.025)],.013,F,sides=5)
+    tie=(hand*draw,-.146,-drop*.68)
+    craft.lashing(m,tie,(0,0,1),width*.195,.098,4,.012,F,up=(0,1,0))
+    for i in range(2):
+        x,y,z=tie
+        x+=hand*(.046+.034*i)
+        craft.rope(m,[(x,y-.044,z),(x+.048,y-.09,z-.07),
+                      (x+.026,y-.112,z-.16-i*.15)],.013,F,sides=6)
+        craft.bind(m,(x+.026,y-.112,z-.16-i*.15),(0,0,1),.019,3,F,.009,6)
     return m

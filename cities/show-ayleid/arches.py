@@ -72,6 +72,8 @@ def outside():
     for i,x in enumerate((-12.6,-6.3,0,6.3)):
         P.put(f"AyRoadMoss{i}",lambda i=i: A.verge(i),x,*lip)
         P.put(f"AyRoadRoots{i}",lambda i=i: A.verge_roots(i),x,*lip)
+    import arbor_ay
+    arbor_ay.fit(P,base)
     A.banks(P,ground.sampler("arches"))
     A.riverside(P,ground.sampler("arches"))
     import spans_ay

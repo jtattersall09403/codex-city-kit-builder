@@ -981,3 +981,7 @@ The combined build has 1,240 bases, 116 distant versions, 65 maps and all seven 
 ### 17:35 UTC · Publication and next source
 
 Published the six pairs from f6b472207 to export 2bb711f60 and verified every one of the 1,421 downloaded files. Sent the pinned refresh command to the lead. Preserve that pair while the next assembly runs. The third exterior house reading clears 15 of 24. The yard still needs more cooking equipment and the piers need longer growth. Under the corrected order retain the trial changes to the jar and the library that were already made, inspecting the actual repaired spots only. Both the fern through the rib and the silt arc are gone. The 235 stock tests passed before the additional mineral flakes and moss along Gemin’s ford.
+
+### 17:41 UTC · House in the arches
+
+Seat the old relief in the carved band. Its earlier flat leaves started 15 mm clear of the stone. Draw the family’s two rain curtains back from the centre of the porch and let them hang from the actual crossbeam. The yard has a riveted boiler, tools, pegged towels, ash and an additional measured fuel stack so a family can use the hearth away from the house. Use the post and roof bearings for the new growth, keeping the foot of the stair clear after the earlier obstruction there. Increase the seine density by adding true knots on the existing draped surface. The last published review pair stays pinned through assembly.

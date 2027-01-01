@@ -246,15 +246,32 @@ def arch():
     v = np.stack((p,q),axis=1)
     d = np.cumsum(np.r_[0.,np.linalg.norm(np.diff(path,axis=0),axis=1)])/2.4
     m.grid(TRIM,v,np.stack(np.broadcast_arrays(d[:,None],bays.band("knots")),axis=2),.86)
+    # Cut paired leaves from the same bed as the plait. The flanks
+    # die below the face and the raised midrib catches grazing light.
     for i in range(3,len(path)-4):
-        mid = .5*(path[i]+path[i+1])+.20*out[i]+(0,-.015,0)
+        axis=unit(path[i+1]-path[i])
+        normal=unit(out[i]+out[i+1])
+        center=.5*(path[i]+path[i+1])+.199*normal
+        half=.48*np.linalg.norm(path[i+1]-path[i])
         for sign in (-1,1):
-            a,b = mid-.12*t[i],mid+.105*t[i]+.135*sign*out[i]
-            c = (a+b)/2
-            e = .057*out[i]-.048*sign*t[i]
-            for u in (c+e,c-e):
-                bays.toward(m,WHITE,[a,u,c+(0,-.045,0)],mid+[0,-1,0],1.)
-                bays.toward(m,WHITE,[b,u,c+(0,-.045,0)],mid+[0,-1,0],1.)
+            last=None
+            for u,width,height in ((-.94,.008,.024),(-.43,.041,.078),
+                                   (.14,.058,.098),(.68,.034,.062),(.99,.005,.015)):
+                origin=center+axis*(half*u)+normal*sign*(.052+.061*u+.011*u*u)
+                row=[origin+normal*sign*width*f+(0,-h,0)
+                     for f,h in ((-1,-.014),(-.74,height*.59),(0,height),
+                                 (.68,height*.49),(1,-.014))]
+                if last:
+                    for j in range(4):
+                        bays.toward(m,WHITE,[last[j],row[j],row[j+1],last[j+1]],
+                                    origin+[0,-2,0],(.73,.98,.91,.65)[j])
+                else:
+                    bays.toward(m,WHITE,row[:3],origin-axis,.76)
+                    bays.toward(m,WHITE,[row[0],row[2],row[4]],origin-axis,.76)
+                    bays.toward(m,WHITE,row[2:],origin-axis,.76)
+                last=row
+            for j in (1,2,3):
+                bays.toward(m,WHITE,[row[0],row[j],row[j+1]],origin+axis,.81)
     return m
 
 

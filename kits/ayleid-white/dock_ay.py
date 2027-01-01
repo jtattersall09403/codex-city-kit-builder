@@ -5,7 +5,7 @@ from lite.mesh import Mesh
 from stock import W as OAK, F
 
 
-def rack(span=1.72):
+def rack(span=1.72, diamonds=10, rows=11):
     """A corked seine hung to dry. The bent foot line pulls the mesh sideways."""
     m = Mesh()
     for s in (-1, 1):
@@ -23,31 +23,33 @@ def rack(span=1.72):
         craft.rope(m,[(x,-.06,1.10+.02*s),(x,-.13,1.08+.02*s),
                       (x,-.07,.98+.02*s),(x,.045,1.10+.02*s)],.014,F,sides=4)
 
+    cols = diamonds*2
+
     def knot(i,j):
-        u, v = i/10, j/6
+        u, v = i/cols, j/rows
         belly = 4*u*(1-u)
         return ((u-.5)*span*(1-.16*v)+.046*v,
                 -.072-.062*belly*math.sin(v*math.pi)+.027*math.sin(9*u)*v,
                 1.06+.04*u-.72*v-belly*(.18+.052*v)+.04*v*math.sin(7*u))
 
-    for j,r in ((0,.017),(6,.013)):
-        craft.rope(m,[knot(i,j) for i in range(11)],r,F,sides=5)
-    for i in (0,10):
-        craft.rope(m,[knot(i,j) for j in range(7)],.012,F,sides=4)
-    for i in range(0,11,2):
+    for j,r in ((0,.017),(rows,.013)):
+        craft.rope(m,[knot(i,j) for i in range(cols+1)],r,F,sides=5)
+    for i in (0,cols):
+        craft.rope(m,[knot(i,j) for j in range(rows+1)],.012,F,sides=4)
+    for i in range(0,cols+1,2):
         for direction in (-1,1):
-            if not 0 <= i+direction <= 10:
+            if not 0 <= i+direction <= cols:
                 continue
             path = [knot(i,0)]
             k = i
-            for j in range(1,7):
-                if not 0 <= k+direction <= 10:
+            for j in range(1,rows+1):
+                if not 0 <= k+direction <= cols:
                     direction *= -1
                 k += direction
                 path.append(knot(k,j))
-            craft.rope(m,path,.007,F,sides=3,tail=False,col=.83)
+            craft.rope(m,path,.005,F,sides=3,tail=False,col=.83)
     for i in (1,3,5,7,9):
-        x,y,z = knot(i,0)
+        x,y,z = knot(i*cols/10,0)
         dz = (i-5)*.0042+.001
         works.pole(m,(x-.05,y,z-dz),(x+.05,y,z+dz),.039,OAK,
                    seed=i,sides=5,col=1.19)
