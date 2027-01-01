@@ -1,0 +1,90 @@
+"""Cut openings, stair rails, covered platforms and quays for vertical ruins."""
+import math
+import random
+
+import numpy as np
+from lite.mesh import Mesh
+from fittings import _band
+from stones import SLAB, block, course, rot, weather
+
+
+def iris(w=7.6,r=1.62,d=1.1,n=48):
+    """A cylindrical walk-through in a rectangular lintel. Origin at pupil centre."""
+    m = Mesh()
+    # Keep the four corners in the fan so the head never loses a corner.
+    h = r+.41
+    a = math.atan2(h,w*.5)
+    angles = sorted(set([*np.linspace(0,math.tau,n+1),a,math.pi-a,math.pi+a,math.tau-a]))
+    for i,(t,u) in enumerate(zip(angles,angles[1:])):
+        def loop(v):
+            x,z = math.cos(v),math.sin(v)
+            outer = min(w*.5/max(abs(x),1e-5),h/max(abs(z),1e-5))
+            return [(k*x,y,k*z) for k,y in ((r,d),(r,0),(r+.09,-.12),(r+.22,-.12),
+                    (r+.27,0),(outer,0),(outer,d),(r,d))]
+        p,q = loop(t),loop(u)
+        for j in range(len(p)-1):
+            tint = (.49,.74,.96,.66,.79,.71,.52)[j]*(1+.079*math.sin(i*8.4))
+            m.quad(SLAB,p[j],p[j+1],q[j+1],q[j],None,tint)
+        m.hull([(x,y,z) for x,_,z in (p[0],p[5],q[5],q[0]) for y in (0,d)])
+    for s in (-1,1):
+        for k in range(2):
+            col = np.array((.98,.37,.19) if k else (.91,.83,.65))
+            for j in range(24):
+                def span(u):
+                    x = w*(u-.5)
+                    z = s*(.08+(r+.10)*math.sin(math.pi*u)+k*.15)
+                    return np.array((x,-.09,z))
+                p,q = span(j/24),span((j+1)/24)
+                A = rot(pitch=math.atan2(q[2]-p[2],q[0]-p[0]))
+                block(m,(p+q)/2-A[:,2]*.071,(np.linalg.norm(q-p)-.003,.182,.144),
+                      A,.018,'k',tone=col)
+    return weather(m,damp=.16)
+
+
+def deck(w=4.,d=3.,thick=.48,seed=4):
+    """Supported landing from lower left. Carved edge on all four sides."""
+    m = Mesh()
+    rng = random.Random(seed)
+    for j in range(max(1,round(d/1.18))):
+        dy = d/max(1,round(d/1.18))
+        course(m,(0,j*dy),(w,j*dy),-thick,thick,0,dy,rng,1.47,.036,'',.003,rough=.035)
+    for i,(x,y,L) in enumerate(((0,0,w),(w,0,d),(w,d,w),(0,d,d))):
+        A = rot(i*math.pi/2)
+        block(m,np.array((x,y,-thick)) + A @ (L/2,0,.02),(L,.103,.105),A,.022,tone=.64)
+    m.solid((w/2,d/2,-thick/2),(w,d,thick))
+    return weather(m,damp=.23,green=.12)
+
+
+def rail(L=5.4,rise=0.,h=.84,seed=2):
+    """Along x from the low end of the flight. Set y on the inner edge."""
+    m = Mesh()
+    pitch = math.atan2(rise,L)
+    A = rot(pitch=pitch)
+    n = max(1,round(L/2.25))
+    for i in range(n+1):
+        x = L*i/n
+        z = rise*i/n
+        block(m,(x,0,z-.2),(.31,.34,h+.22),ch=.041)
+        block(m,(x,0,z+h),(.405,.40,.134),ch=.032)
+        block(m,(x,0,z+h+.12),(.25,.245,.113),ch=.024)
+        _band(m,'glyph',x-.142,x+.142,z+h-.265,.18,-.173)
+    for i in range(n):
+        v = (i+.5)/n
+        for z in (.008,h-.192):
+            block(m,(L*v,0,rise*v+z),(math.hypot(L,rise)/n,.245,.19),A,.032)
+        for j in range(1,5):
+            x = L*(i+j/5)/n
+            block(m,(x,0,x*rise/L+.139),(.14,.175,h-.294),ch=.023)
+    m.hull([(x,y,rise*x/L+z) for x in (0,L) for y in (-.135,.135) for z in (-.06,h)])
+    return weather(m,damp=.18,green=.15)
+
+
+def stair(w=2.4,h=3.66,run=5.4,seed=1):
+    """Free-standing flight. Its foot is (0,0,0), its head (0,run,h)."""
+    import outside
+    n = round(h/.203)
+    flight = outside.flight(w=w,h=h,going=run/n,cheeks=0,dish=.023,cracked=True,seed=seed)
+    m = Mesh()
+    m.add(flight,(0,run,0))
+    m.steps = [(x,y+run,z,a,b,c,r) for x,y,z,a,b,c,r in flight.steps]
+    return m

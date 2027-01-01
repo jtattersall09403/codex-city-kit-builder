@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Moving pieces, waterworks and pose instructions in engines.py, hydraulics.py and USE.md. Next the reservoir scene in cities/show-xanmeer/reservoir.py. Handover camp and quarry repairs pending.
+**In hand** — Entrance iris, flights and guards in wells.py pass mesh checks. Build reservoir.py on these next, then check the exterior and two rooms. Two handover repairs outstanding.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
