@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall changed tree construction in ruins.py. Next redraw the hall and seal with the new scale sheet, then detailed check.
+**In hand** — WaterHall seventh room record clean. Full build, four changed views, then fresh inspection.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

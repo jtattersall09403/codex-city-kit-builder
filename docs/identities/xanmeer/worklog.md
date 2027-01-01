@@ -90,3 +90,4 @@
 - Whole readings 94, 95, 94. Kept the first of two tied middle readings in review order. All three agree on visible scale seams and a trunk that disappears into paving. Two rounds show the need for a different construction. Layout zero findings.
 - Confirmed that stone.hide cuts metre-wide masonry joints straight across the scales. Made a continuous wrapping scale sheet with wider underside plates and integral repeats. Generated at 2048 square.
 - A strand now runs from the wall head over the walk and down the coping in one mesh. The path has 3.01 m headroom across the middle 1.33 m. Mesh finite at 4676 triangles.
+- Recorded the two changes of method in lessons.md. The new tree leaves all furnishing checks clear.
