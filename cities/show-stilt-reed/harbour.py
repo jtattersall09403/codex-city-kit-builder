@@ -513,34 +513,34 @@ def fluted(high=3., r=.32, broken=True, seed=0):
     for k, (q, z, h) in enumerate(((3.1, -.35, .47), (2.65, .12, .16))):
         mason.rock(m, (0, 0, z), (r*q, r*q, h), g.uniform(-.06, .06), (0, 0), np.array([1., .94, .84])*(.72, .95)[k], seed*5+k, 4, 14., .05)
     n, z0 = max(1, round(high/.85)), .27
-    A = np.linspace(0, math.tau, 49)
+    A = np.linspace(0, math.tau, 33)
     for k in range(n):
         h = high/n
         off = g.uniform(-.018, .018, 2)
         twist, w, last = g.uniform(0, .12), r*(1-.10*k/n), k == n-1
         bites = [(g.uniform(0, math.tau), g.choice((0., 1.)), g.uniform(.25, .6), g.uniform(.10, .30), g.uniform(.03, .09)) for _ in range(4)]
-        T = np.array([0., .03, .12, .3, .5, .7, .88, .97, 1.])
+        T = np.array([0., .04, .3, .62, .95, 1.])
         worn = .5+.5*np.sin(A*2+g.uniform(0, 6))*np.sin(A*3+g.uniform(0, 6))
-        flute = (np.arange(49) % 3 == 1)*.030*(1-.75*np.clip(worn*1.6-.7, 0, 1))
-        P, C = np.zeros((9, 49, 3)), np.zeros((9, 49, 3))
+        flute = (np.arange(33) % 2 == 1)*.030*(1-.75*np.clip(worn*1.6-.7, 0, 1))
+        P, C = np.zeros((6, 33, 3)), np.zeros((6, 33, 3))
         for i, t in enumerate(T):
-            bite = np.zeros(49)
+            bite = np.zeros(33)
             for a, e, wide, deep, b in bites:
                 d = np.abs((A-a+math.pi) % math.tau-math.pi)
                 bite = np.maximum(bite, b*np.clip(1-(d/wide)**2-(abs(t-e)/deep)**2, 0, 1)**.6)
-            q = w*(1-.05*(i in (0, 8)))-flute-bite
+            q = w*(1-.05*(i in (0, 5)))-flute-bite
             z = z0+h*(k+t)
             if last and broken:
                 z = z-(t > .3)*(t-.3)/.7*h*(.34+.34*np.cos(A-1.1)+.10*np.sin(5*A))
             P[i] = np.stack([off[0]+q*np.cos(A+twist), off[1]+q*np.sin(A+twist), np.broadcast_to(z, A.shape)], -1)
             stain = 1-.30*np.clip(np.sin(7*A+seed+k)*np.sin(3*A+2*t), 0, 1)-.25*np.exp(-(z-z0)/.5)
-            tone = np.array([1.1, 1.0, .86])*(1-.42*(flute > .012)-.15*(i in (0, 8)))[:, None]*np.broadcast_to(stain, A.shape)[:, None]
+            tone = np.array([1.1, 1.0, .86])*(1-.42*(flute > .012)-.15*(i in (0, 5)))[:, None]*np.broadcast_to(stain, A.shape)[:, None]
             C[i] = np.where((bite > .012)[:, None], tone*np.array([.72, .68, .60]), tone)*(.9+.1*g.random())
         s = A*w
         up = np.abs((T*h/.40+g.random()) % 2-1)[:, None]          # the one stretch of the sheet that is stone without a joint
-        m.grid(WHITE, P, np.stack(np.broadcast_arrays(s[None]/4+g.random(), .010+.105*up), -1), C, True, flip=bool(np.cross(P[4, 1]-P[4, 0], P[5, 0]-P[4, 0]) @ V(1, 0, 0) < 0))
+        m.grid(WHITE, P, np.stack(np.broadcast_arrays(s[None]/4+g.random(), .010+.105*up), -1), C, True, flip=bool(np.cross(P[3, 1]-P[3, 0], P[4, 0]-P[3, 0]) @ V(1, 0, 0) < 0))
         c = P[-1].mean(0)+V(0, 0, .01)
-        for i in range(48):
+        for i in range(32):
             m.tris(WHITE, [c, P[-1, i], P[-1, i+1]], [(.3+p[0]/4, .062+p[1]/8) for p in (c, P[-1, i], P[-1, i+1])], np.array([1., .93, .80])*(1.05 if last else .5))
     m.hull([V(x, y, z) for x in (-r, r) for y in (-r, r) for z in (-.3, z0+high*.9)])
     return m

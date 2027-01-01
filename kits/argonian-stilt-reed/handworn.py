@@ -552,7 +552,7 @@ def shirt(m, at, w=.46, h=.56, col=SAIL, seed=0):
     stain = 1-.25*np.clip((np.array(T)-.5)/.5, 0, 1)[:, None]*(1+.5*np.sin(3*A+p[0]))[None]
     drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.8, shade=stain)
     for q in (P[0], P[-2]):          # its neck and its hem, turned and sewn
-        craft.rope(m, list(q[::2]+(q[::2]-q.mean(0))*(.03, .10, 0)), .0050, YARN, "linen", sides=4, tail=False, col=col*.70)
+        craft.rope(m, list(q[::3]+(q[::3]-q.mean(0))*(.03, .10, 0)), .0050, YARN, "linen", sides=3, tail=False, col=col*.70)
     drape._fray(m, P[-1], -Z, YARN, col*.7, g, .035)
     for s in (-1, 1):
         _limb(m, at+V(s*w*.395, 0, -.045), at+V(s*(w*.70+g.uniform(0, .05)), g.uniform(-.03, .03), -h*g.uniform(.66, .84)), .074, .050, col*.94, g)
@@ -567,7 +567,7 @@ def breeches(m, at, w=.36, h=.62, col=(.42, .46, .50), seed=0):
     p = g.uniform(0, 6.3, 2)
     P = np.array([[at+V(w/2*(1+.06*t)*math.cos(a), .036*math.sin(a)*(1+.4*math.sin(3*a+p[0]))+.042*(crest(7*math.cos(a)+p[1]+t)-.4)+.012*math.sin(15*t+5*math.cos(a)+p[0]), .010-h*.36*t-.045*max(0, 1-(math.cos(a)/.8)**2)*math.exp(-3*t)) for a in A] for t in (0, .12, .5, 1.)])
     drape._lay(m, P, YARN, "linen", col, None, wrap=True, two=True, deep=1.8, shade=np.array([.7, 1., 1., .95])[:, None])
-    craft.rope(m, list(P[1]+(P[1]-P[1].mean(0))*(.02, .10, 0)), .0065, YARN, "linen", sides=4, tail=False, col=col*.62)
+    craft.rope(m, list(P[1]+(P[1]-P[1].mean(0))*(.02, .10, 0)), .0065, YARN, "linen", sides=3, tail=False, col=col*.62)
     for s in (-1, 1):
         _limb(m, at+V(s*w*.25, 0, -h*.30), at+V(s*(w*.27+g.uniform(0, .03)), g.uniform(-.02, .02), -h*g.uniform(.90, 1.04)), w*.265, w*.19, col*g.uniform(.9, 1.), g, 7)
 

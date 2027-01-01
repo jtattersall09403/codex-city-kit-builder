@@ -415,7 +415,7 @@
     2.0
    ],
    "radius": 5.0,
-   "strength": 1.2,
+   "strength": 0.5,
    "colour": [
     1.0,
     0.84,
@@ -433,7 +433,7 @@
     2.0
    ],
    "radius": 5.0,
-   "strength": 1.2,
+   "strength": 0.5,
    "colour": [
     1.0,
     0.84,
@@ -676,112 +676,97 @@
    "what": "HullHouse: supper for a month 1"
   },
   {
-   "id": "stilt-reed/71af6e6a54f2550b",
-   "mesh": "ARGSrdHungFish0",
+   "id": "stilt-reed/95bb5cf665e1ee9d",
+   "mesh": "ARGSrdHungLean0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.4643,
-    -1.1196,
+    -0.4133,
+    -1.1016,
     2.54
    ],
-   "yaw": 4.00075,
+   "yaw": 2.512098,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: fish 0"
+   "what": "HullHouse: supper for a month 1: lean 0"
   },
   {
-   "id": "stilt-reed/791db2a1c28e772b",
-   "mesh": "ARGSrdHungOnion1",
+   "id": "stilt-reed/174c1a0eeabca70e",
+   "mesh": "ARGSrdHungBulb1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.2752,
-    -1.0527,
+    -0.2146,
+    -1.0313,
     2.54
    ],
-   "yaw": 5.342736,
+   "yaw": 3.518343,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: onion 1"
+   "what": "HullHouse: supper for a month 1: bulb 1"
   },
   {
-   "id": "stilt-reed/63d171551cf0848b",
-   "mesh": "ARGSrdHungOnion0",
+   "id": "stilt-reed/de0a3e9beffa0de2",
+   "mesh": "ARGSrdHungBiltong0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.0863,
-    -0.9859,
+    -0.0144,
+    -0.9605,
     2.54
    ],
-   "yaw": 3.094213,
+   "yaw": 6.192469,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: onion 2"
+   "what": "HullHouse: supper for a month 1: biltong 2"
   },
   {
-   "id": "stilt-reed/c9c4c91e50d1bbc1",
-   "mesh": "ARGSrdHungHerb0",
+   "id": "stilt-reed/c57060f1a77725b5",
+   "mesh": "ARGSrdHungOnionpale1",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.0714,
-    -0.9301,
+    0.201,
+    -0.8843,
     2.54
    ],
-   "yaw": 5.633916,
+   "yaw": 2.796667,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: herb 3"
+   "what": "HullHouse: supper for a month 1: onionpale 3"
   },
   {
-   "id": "stilt-reed/d91f77b93a4a161e",
-   "mesh": "ARGSrdHungFish4",
+   "id": "stilt-reed/eb262429336a4fb8",
+   "mesh": "ARGSrdHungHerb4",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.251,
-    -0.8666,
+    0.3732,
+    -0.8234,
     2.54
    ],
-   "yaw": 2.71837,
+   "yaw": 4.428575,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: fish 4"
+   "what": "HullHouse: supper for a month 1: herb 4"
   },
   {
-   "id": "stilt-reed/49d6964883eec808",
-   "mesh": "ARGSrdHungOnion1",
+   "id": "stilt-reed/a828472cabdf2b54",
+   "mesh": "ARGSrdHungLean1",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.4519,
-    -0.7955,
+    0.6182,
+    -0.7367,
     2.54
    ],
-   "yaw": 0.769072,
+   "yaw": 5.192822,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: onion 5"
+   "what": "HullHouse: supper for a month 1: lean 5"
   },
   {
-   "id": "stilt-reed/4aa14b1d45d1a9e1",
-   "mesh": "ARGSrdHungFish1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.6112,
-    -0.7392,
-    2.54
-   ],
-   "yaw": 1.988831,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: supper for a month 1: fish 6"
-  },
-  {
-   "id": "stilt-reed/eac0a597a3d63699",
+   "id": "stilt-reed/acbcd206ccd07360",
    "mesh": "ARGSrdDHullHouseLineCords",
    "type": "STAT",
    "slot": null,
@@ -796,7 +781,7 @@
    "what": "HullHouse: its cords 2"
   },
   {
-   "id": "stilt-reed/a48fb6d0c0131eca",
+   "id": "stilt-reed/e69c93673856b611",
    "mesh": "ARGSrdDHullHouseCoilH",
    "type": "STAT",
    "slot": null,
@@ -811,7 +796,7 @@
    "what": "HullHouse: lines on a bar, one for each job 3"
   },
   {
-   "id": "stilt-reed/dd5232d17c64bacf",
+   "id": "stilt-reed/aacb72df36447ed1",
    "mesh": "ARGSrdDHullHouseCoilK",
    "type": "STAT",
    "slot": null,
@@ -826,7 +811,7 @@
    "what": "HullHouse: hauling cable 4"
   },
   {
-   "id": "stilt-reed/b608310f1a08acb2",
+   "id": "stilt-reed/945b26bf0c28b6af",
    "mesh": "ARGSrdDHullHouseBagA",
    "type": "STAT",
    "slot": null,
@@ -838,10 +823,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a bag of floats 5"
+   "what": "HullHouse: gourds and onions in a net 5"
   },
   {
-   "id": "stilt-reed/48992d899d6a5fb4",
+   "id": "stilt-reed/7971b0633b7cfae4",
    "mesh": "ARGSrdDHullHouseBagB",
    "type": "STAT",
    "slot": null,
@@ -853,10 +838,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a bag of floats 6"
+   "what": "HullHouse: a net of what keeps 6"
   },
   {
-   "id": "stilt-reed/adc82dd0ac0e459d",
+   "id": "stilt-reed/fc14cc82aa572587",
    "mesh": "ARGSrdDHullHouseStove",
    "type": "STAT",
    "slot": null,
@@ -871,7 +856,37 @@
    "what": "HullHouse: the ship's galley hearth, bricked in again 7"
   },
   {
-   "id": "stilt-reed/d7d833b25fde8dea",
+   "id": "stilt-reed/00a6a205601836be",
+   "mesh": "ARGSrdDHullHouseStoveIron",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    1.72,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: its kerb, its irons and its wood 8"
+  },
+  {
+   "id": "stilt-reed/cd0eee4098a7baac",
+   "mesh": "ARGSrdDHullHouseStovePipe",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    1.72,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: its pipe, out through her planks 9"
+  },
+  {
+   "id": "stilt-reed/748aeb8ca7de4607",
    "mesh": "ARGSrdDHullHouseStoveCoals",
    "type": "STAT",
    "slot": null,
@@ -883,10 +898,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: its coals 8"
+   "what": "HullHouse: its coals 10"
   },
   {
-   "id": "stilt-reed/3dd3cbce9162f2b9",
+   "id": "stilt-reed/efb524e87a0e6ef3",
    "mesh": "ARGSrdDHullHouseWash",
    "type": "STAT",
    "slot": null,
@@ -898,10 +913,10 @@
    "yaw": -0.72,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: washing over the stove's warmth 9"
+   "what": "HullHouse: washing over the stove's warmth 11"
   },
   {
-   "id": "stilt-reed/5b7135479d4dd0ed",
+   "id": "stilt-reed/af6460947babaa8b",
    "mesh": "ARGSrdDHullHouseWashCords",
    "type": "STAT",
    "slot": null,
@@ -913,10 +928,10 @@
    "yaw": -0.72,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the cords it hangs by, from her ribs 10"
+   "what": "HullHouse: the cords it hangs by, from her ribs 12"
   },
   {
-   "id": "stilt-reed/6c5d042bc0a3e4a1",
+   "id": "stilt-reed/03b1d12078fbcdb7",
    "mesh": "ARGSrdDHullHouseNetA",
    "type": "STAT",
    "slot": null,
@@ -928,10 +943,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the long net, hauled up out of the way with its corks in it 11"
+   "what": "HullHouse: the long net, hauled up out of the way with its corks in it 13"
   },
   {
-   "id": "stilt-reed/43da89c47ca372ea",
+   "id": "stilt-reed/49857866a01a6a0c",
    "mesh": "ARGSrdDHullHouseOnions",
    "type": "STAT",
    "slot": null,
@@ -943,100 +958,70 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12"
+   "what": "HullHouse: onions and fish, out of the rats' reach 14"
   },
   {
-   "id": "stilt-reed/06e9d83adb149b53",
-   "mesh": "ARGSrdHungFish0",
+   "id": "stilt-reed/d99db018ddd7e61f",
+   "mesh": "ARGSrdHungLean0",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.6859,
-    -0.3966,
+    1.7647,
+    -0.3887,
     2.71
    ],
-   "yaw": 1.827678,
+   "yaw": 2.103065,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: fish 0"
+   "what": "HullHouse: onions and fish, out of the rats' reach 14: lean 0"
   },
   {
-   "id": "stilt-reed/18467f56260a3f87",
-   "mesh": "ARGSrdHungHerb1",
+   "id": "stilt-reed/30618045b884d02b",
+   "mesh": "ARGSrdHungOnionpale1",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.8973,
-    -0.3754,
+    2.0542,
+    -0.3596,
     2.71
    ],
-   "yaw": 4.869021,
+   "yaw": 5.186563,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: herb 1"
+   "what": "HullHouse: onions and fish, out of the rats' reach 14: onionpale 1"
   },
   {
-   "id": "stilt-reed/4a54034638a728db",
-   "mesh": "ARGSrdHungOnion0",
+   "id": "stilt-reed/4e952091b6333247",
+   "mesh": "ARGSrdHungBiltong0",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.0731,
-    -0.3577,
+    2.3395,
+    -0.331,
     2.71
    ],
-   "yaw": 5.380684,
+   "yaw": 0.537906,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: onion 2"
+   "what": "HullHouse: onions and fish, out of the rats' reach 14: biltong 2"
   },
   {
-   "id": "stilt-reed/1d77aa434b3501a0",
-   "mesh": "ARGSrdHungGourd1",
+   "id": "stilt-reed/37d5d1831ff9a84b",
+   "mesh": "ARGSrdHungHerb3",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.2551,
-    -0.3395,
+    2.5144,
+    -0.3134,
     2.71
    ],
-   "yaw": 2.283136,
+   "yaw": 3.267299,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: gourd 3"
+   "what": "HullHouse: onions and fish, out of the rats' reach 14: herb 3"
   },
   {
-   "id": "stilt-reed/b53e51d6ed054f91",
-   "mesh": "ARGSrdHungFish4",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.4206,
-    -0.3228,
-    2.71
-   ],
-   "yaw": 4.802283,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: fish 4"
-  },
-  {
-   "id": "stilt-reed/c4e130032f1994ca",
-   "mesh": "ARGSrdHungHerb0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.6445,
-    -0.3004,
-    2.71
-   ],
-   "yaw": 5.655026,
-   "scale": 1.0,
-   "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: onions and fish, out of the rats' reach 12: herb 5"
-  },
-  {
-   "id": "stilt-reed/45acbf609741efbd",
+   "id": "stilt-reed/51abece6e905caf3",
    "mesh": "ARGSrdDHullHouseOnionCords",
    "type": "STAT",
    "slot": null,
@@ -1048,10 +1033,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: its cords 13"
+   "what": "HullHouse: its cords 15"
   },
   {
-   "id": "stilt-reed/4faece9db16024ef",
+   "id": "stilt-reed/d73e1a6ca0a0caf7",
    "mesh": "ARGSrdDHullHouseCurtain",
    "type": "STAT",
    "slot": null,
@@ -1063,10 +1048,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: sailcloth between the berth and the bow 14"
+   "what": "HullHouse: sailcloth between the berth and the bow 16"
   },
   {
-   "id": "stilt-reed/911c4816d48fae12",
+   "id": "stilt-reed/97e2a3a37d7477bf",
    "mesh": "ARGSrdDHullHouseCurtain2",
    "type": "STAT",
    "slot": null,
@@ -1078,10 +1063,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the same 15"
+   "what": "HullHouse: the same 17"
   },
   {
-   "id": "stilt-reed/90ce8367ad8864a2",
+   "id": "stilt-reed/1ac0b96b26601a24",
    "mesh": "ARGSrdDHullHouseBlank",
    "type": "STAT",
    "slot": null,
@@ -1093,10 +1078,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the hauler's bed: a straw tick, a pillow, a brown blanket pushed back 16"
+   "what": "HullHouse: the hauler's bed: a straw tick, a pillow, a brown blanket pushed back 18"
   },
   {
-   "id": "stilt-reed/3486770a875559af",
+   "id": "stilt-reed/8b4ab062d26d85db",
    "mesh": "ARGSrdDHullHouseLowBed",
    "type": "STAT",
    "slot": null,
@@ -1108,10 +1093,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the grandmother's, on boards by the warm end 17"
+   "what": "HullHouse: the grandmother's, on boards by the warm end 19"
   },
   {
-   "id": "stilt-reed/52d253875fe1794c",
+   "id": "stilt-reed/13cd2934114a77a6",
    "mesh": "ARGSrdDHullHouseMatA",
    "type": "STAT",
    "slot": null,
@@ -1123,10 +1108,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a mat 18"
+   "what": "HullHouse: a mat 20"
   },
   {
-   "id": "stilt-reed/02f5ee48bc4a6697",
+   "id": "stilt-reed/7b1b02b101e9a072",
    "mesh": "ARGSrdDHullHouseMatCobbles",
    "type": "STAT",
    "slot": null,
@@ -1138,10 +1123,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a floor of flat stones where sparks fall 19"
+   "what": "HullHouse: a floor of flat stones where sparks fall 21"
   },
   {
-   "id": "stilt-reed/b3b2afe93581980c",
+   "id": "stilt-reed/49dfe813fcde6268",
    "mesh": "ARGSrdDHullHouseMatCrumbs",
    "type": "STAT",
    "slot": null,
@@ -1153,10 +1138,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: what falls from a basket of kindling 20"
+   "what": "HullHouse: what falls from a basket of kindling 22"
   },
   {
-   "id": "stilt-reed/78e3a6362eeb3c6c",
+   "id": "stilt-reed/08ea40e61d288c1c",
    "mesh": "ARGSrdDHullHouseMatB",
    "type": "STAT",
    "slot": null,
@@ -1168,10 +1153,25 @@
    "yaw": 0.04,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a mat 21"
+   "what": "HullHouse: a mat 23"
   },
   {
-   "id": "stilt-reed/864732b257dfa762",
+   "id": "stilt-reed/41784544367ec2b5",
+   "mesh": "ARGSrdDHullHouseCask",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.72,
+    -1.22,
+    0.0
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: salt fish, behind the post 24"
+  },
+  {
+   "id": "stilt-reed/5e642080cec5a137",
    "mesh": "ARGSrdDHullHouseCoilA",
    "type": "STAT",
    "slot": null,
@@ -1183,10 +1183,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: hauling cable, by the chest 22"
+   "what": "HullHouse: hauling cable, by the chest 25"
   },
   {
-   "id": "stilt-reed/408bd59ba02cb891",
+   "id": "stilt-reed/64d4ff312356577e",
    "mesh": "ARGSrdDHullHouseCoilT",
    "type": "STAT",
    "slot": null,
@@ -1198,10 +1198,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: the line that is being spliced 23"
+   "what": "HullHouse: the line that is being spliced 26"
   },
   {
-   "id": "stilt-reed/26f3e6a1de7d8276",
+   "id": "stilt-reed/f555b647522bd667",
    "mesh": "ARGSrdDHullHouseCoilU",
    "type": "STAT",
    "slot": null,
@@ -1213,10 +1213,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: cable under the table 24"
+   "what": "HullHouse: cable under the table 27"
   },
   {
-   "id": "stilt-reed/7378a5391b06c9c6",
+   "id": "stilt-reed/74175eae6e292d06",
    "mesh": "ARGSrdDHullHouseHanks",
    "type": "STAT",
    "slot": null,
@@ -1228,10 +1228,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: small stuff, made up 25"
+   "what": "HullHouse: small stuff, made up 28"
   },
   {
-   "id": "stilt-reed/07098bdfaa568248",
+   "id": "stilt-reed/6b189768b19f85f1",
    "mesh": "ARGSrdDHullHousePort",
    "type": "STAT",
    "slot": null,
@@ -1243,10 +1243,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a round light from her stern 26"
+   "what": "HullHouse: a round light from her stern 29"
   },
   {
-   "id": "stilt-reed/136b28ce73276431",
+   "id": "stilt-reed/97eafae46d62df71",
    "mesh": "ARGSrdDHullHouseBulkhead",
    "type": "STAT",
    "slot": null,
@@ -1258,10 +1258,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: her bow boarded off, with the shelves her master had 27"
+   "what": "HullHouse: her bow boarded off, with the shelves her master had 30"
   },
   {
-   "id": "stilt-reed/19589f2d37d2333d",
+   "id": "stilt-reed/e9c6d9b5d93062c1",
    "mesh": "ARGSrdDHullHouseLady",
    "type": "STAT",
    "slot": null,
@@ -1273,10 +1273,10 @@
    "yaw": 2.641593,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: her figurehead, brought in out of the rain 28"
+   "what": "HullHouse: her figurehead, brought in out of the rain 31"
   },
   {
-   "id": "stilt-reed/02bf87a156d7ac2e",
+   "id": "stilt-reed/6b46789db1ab1d4a",
    "mesh": "ARGSrdDHullHouseBoat",
    "type": "STAT",
    "slot": null,
@@ -1288,10 +1288,10 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: floats 29"
+   "what": "HullHouse: floats 32"
   },
   {
-   "id": "stilt-reed/b6d9dc6f73ab47dd",
+   "id": "stilt-reed/71c31c086f059d8c",
    "mesh": "ARGSrdDHullHouseFloatCords",
    "type": "STAT",
    "slot": null,
@@ -1303,7 +1303,7 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: their cords 30"
+   "what": "HullHouse: their cords 33"
   }
  ]
 }

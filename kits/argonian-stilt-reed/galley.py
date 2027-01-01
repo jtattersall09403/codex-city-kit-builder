@@ -18,7 +18,7 @@ from sheets import hung as dried
 from stock import *  # noqa: F403
 from stock import REED, WOOD, Mesh, V, Z, chance, craft, math, mesh, np, unit
 
-HIDE = handworn.SKINNED          # skin of any kind: fine pores, no grain
+HIDE = handworn.SKINNED          # its row of horn: what has grown in layers, as an onion and dried meat have
 ONION = (np.array([1.02, .62, .34]), np.array([.72, .26, .24]))
 
 
@@ -95,7 +95,7 @@ def netload(r=.2, h=.6, seed=0, full=.55, neck=.16, n=14, rows=14, stuff=7, big=
             th = np.linspace(.06, math.pi-.03, 8)
             G = np.array([[V(x, y, z)+(f*math.cos(t)*.92+(e1*math.cos(a)+e2*math.sin(a))*math.sin(t)*(1-.07*(j % 2)))*q for j, a in enumerate(A_)] for t in th])
             tone = (np.array([1.10, .62, .26]), np.array([.66, .70, .34]))[kind // 3]*g.uniform(.8, 1.1)
-            m.grid(HIDE.mat, G, np.stack(np.broadcast_arrays((th*q)[:, None]+g.random(), HIDE.v("scraped", np.abs((A_/math.tau*4) % 2-1)*.8+.1)[None]), -1), tone*np.where(np.arange(13) % 2, .62, 1.05)[None, :, None]*np.ones((8, 1, 1)), True, flip=_in(G))
+            m.grid(HIDE.mat, G, np.stack(np.broadcast_arrays((th*q)[:, None]+g.random(), HIDE.v("horn", np.abs((A_/math.tau*4) % 2-1)*.8+.1)[None]), -1), tone*np.where(np.arange(13) % 2, .62, 1.05)[None, :, None]*np.ones((8, 1, 1)), True, flip=_in(G))
             craft.rope(m, [V(x, y, z)+f*q*.86, V(x, y, z)+f*q*1.16+e1*q*.12], q*.10, REED, sides=5, tail=False, col=(.52, .42, .28))
     cord = dict(sides=5, tail=False, col=.95)
     if spread:
@@ -114,7 +114,7 @@ def netload(r=.2, h=.6, seed=0, full=.55, neck=.16, n=14, rows=14, stuff=7, big=
     return m
 
 
-def slung(a, b, deep=1.9, sag=.75, seed=0, cell=.23, twine=.0085, col=(.80, .70, .54)):
+def slung(a, b, deep=1.9, sag=.75, seed=0, cell=.29, twine=.0085, col=(.80, .70, .54)):
     """A seine slung between two masts to dry, its meshes big enough to see the sky through: made fast at both ends, its head rope dipping with corks on it, its foot hanging lower in a belly."""
     m = Mesh()
     g = np.random.default_rng([121, abs(int(seed))])
@@ -146,7 +146,7 @@ def slung(a, b, deep=1.9, sag=.75, seed=0, cell=.23, twine=.0085, col=(.80, .70,
 
 
 def seine(w=2., d=1.5, h=.62, seed=0, col=(.84, .74, .58)):
-    """A wet net where it was let go: a body of its own folds, its meshes lying over them in real twine, the cork line wound on top and trailing off. 4,500 triangles."""
+    """A wet net where it was let go: a body of its own folds, its meshes lying over them in real twine, the cork line wound on top and trailing off. 2,200 triangles."""
     m = Mesh()
     g = np.random.default_rng([122, abs(int(seed))])
     p, col = g.uniform(0, 6.3, 6), np.asarray(col, float)
@@ -155,22 +155,22 @@ def seine(w=2., d=1.5, h=.62, seed=0, col=(.84, .74, .58)):
         fold = .17*math.sin(7*a+3.2*q+p[2])*math.sin(math.pi*min(1, q*1.1))+.06*math.sin(12*a-5*q+p[3])*q*(1.1-q)*2
         z = h*((1-q**1.7)*(1+.16*math.sin(3*a+p[4])*q)+fold)
         return V(w/2*out*math.cos(a), d/2*out*math.sin(a), max(.006, z)+up)
-    Q = np.array([0., .12, .26, .42, .58, .74, .88, 1.])
-    A = np.linspace(0, math.tau, 31)
+    Q = np.array([0., .22, .46, .70, .88, 1.])
+    A = np.linspace(0, math.tau, 25)
     G = np.array([[at(a, q) for a in A] for q in Q])
-    deep = np.array([[.30+.9*max(0, G[i, j, 2]-h*(1-q**1.7))/h for j in range(31)] for i, q in enumerate(Q)])
+    deep = np.array([[.30+.9*max(0, G[i, j, 2]-h*(1-q**1.7))/h for j in range(25)] for i, q in enumerate(Q)])
     m.grid("SrSeine", G, np.stack([G[..., 0]*1.4+.2, G[..., 1]*1.4+G[..., 2]], -1), np.clip(deep, .2, .8)[..., None]*col*.55, True, flip=_up(G))
     m.grid(REED.mat, G-Z*.012, np.stack([np.broadcast_to(A[None]/math.tau*3, G.shape[:2]), np.asarray(REED.v("bark", np.broadcast_to((Q*.8+.1)[:, None], G.shape[:2])))], -1), np.clip(deep, .2, .8)[..., None]*col*.34, True, flip=_up(G))
-    n, K = 30, 9
+    n, K = 20, 5
     for s in (1, -1):
         for j in range(n):
-            craft.rope(m, [at((j+s*i*.5)*math.tau/n, .10+.90*i/K, .010+.004*g.random()) for i in range(K+1)], .0062, REED, sides=3, tail=False, col=col*g.uniform(.66, 1.08))
-    way = [at(.9+6.9*t, .16+.52*t+.10*math.sin(9*t+p[5]), .034) for t in np.linspace(0, 1, 30)]
+            craft.rope(m, [at((j+s*i*.5)*math.tau/n, .10+.90*i/K, .010+.004*g.random()) for i in range(K+1)], .0075, REED, sides=3, tail=False, col=col*g.uniform(.66, 1.08))
+    way = [at(.9+6.9*t, .16+.52*t+.10*math.sin(9*t+p[5]), .034) for t in np.linspace(0, 1, 17)]
     way += [way[-1]*(1+.22*k, 1+.22*k, 0)+Z*.03 for k in (1, 2, 3)]
-    craft.rope(m, way, .014, REED, sides=5, tail=True, col=col)
+    craft.rope(m, way, .014, REED, sides=3, tail=False, col=col)
     for i in range(2, len(way)-1, 2):
         f = craft.unit(way[i+1]-way[i])
-        craft.turned(m, way[i]-f*.05, f, [(0, .024), (.014, .050), (.085, .050), (.10, .024)], handworn.CORK, "all", 7, np.array([.95, .70, .46])*g.uniform(.6, 1.05))
+        craft.turned(m, way[i]-f*.05, f, [(0, .034), (.022, .052), (.085, .046), (.10, .022)], handworn.CORK, "all", 6, np.array([.95, .70, .46])*g.uniform(.6, 1.05))
     m.solid((0, 0, h*.4), (w*.75, d*.75, h*.8))
     return m
 
@@ -197,7 +197,7 @@ def bulb(m, neck, f, r, col, seed=0):
     p = g.uniform(0, 6.3, 2)
     G = np.array([[neck+f*z+(x*math.cos(a)+y*math.sin(a))*q*(1+.025*math.sin(3*a+p[0])+.018*(k % 2)) for k, a in enumerate(A)] for z, q in prof])
     run = np.r_[0, np.hypot(*np.diff(prof, axis=0).T).cumsum()]
-    v = HIDE.v("scraped", np.abs((A/math.tau*4) % 2-1)*.6+.2)
+    v = HIDE.v("horn", np.abs((A/math.tau*4) % 2-1)*.6+.2)
     shade = np.array([.55, .62, .80, .95, 1.05, 1.08, 1., .90, .62, .5])[:, None]*(1+.05*np.sin(5*A+p[1])-.34*(np.arange(13) % 2)-.12*(np.arange(13) % 4 == 0))[None]
     m.grid(HIDE.mat, G, np.stack(np.broadcast_arrays((run*.8+g.random())[:, None], v[None]), -1), np.asarray(col)*shade[..., None], True, flip=_in(G))
     for k in range(4):
@@ -247,7 +247,7 @@ def biltong(m, p, n=3, L=.34, seed=0):
         fat = np.array([1.2, 1.05, .78])
         lean_ = np.array([.46, .17, .11])*g.uniform(.75, 1.15)
         C = np.array([[fat*g.uniform(.8, 1.) if s > .9 else lean_*1.35 if s > .5 else lean_*(.45+.75*g.random()) for s in S] for t in T])
-        v = HIDE.v("scraped", np.linspace(.1, .9, 6))
+        v = HIDE.v("horn", np.linspace(.1, .9, 6))
         uv = np.stack(np.broadcast_arrays((T*l*.9+g.random())[:, None], np.asarray(v)[None]), -1)
         for side in (1, -1):
             G = np.array([[at(t, s, side) for s in S] for t in T])
