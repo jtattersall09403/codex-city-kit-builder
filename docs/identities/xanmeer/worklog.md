@@ -71,3 +71,4 @@
 - WaterHall second read left two roots at 94. Covered open backs of host jambs visible through the passage. The capstone test hit stone under all 1582 moss triangles and the largest height above it fell from 10 to 4.5 cm.
 - Used two rounds of corner cutting to round root bends without overshooting the coping. Reduced the swollen heads emerging through the parapet and separated branches at the stair.
 - The new threshold hides both open jamb backs. All four affected views redrawn. The full build wrote 13 changed models with no furnishing faults.
+- Each complete rebuild was reordering the same 110 distant models. Sorted the model keys and verified identical entries by name. Layout reports zero findings on the third revision.

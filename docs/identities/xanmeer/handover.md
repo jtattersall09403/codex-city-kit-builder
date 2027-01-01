@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall round three built. Review changed squares with ownlook.py and then compare to drowned-hall-inside.jpg when clear.
+**In hand** — WaterHall layout clean. Fresh check of changed squares under way, then study comparison if clear. build.py now writes a stable far model list.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
