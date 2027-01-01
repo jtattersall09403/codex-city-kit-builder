@@ -107,7 +107,7 @@ def spike(s, g):
         return m
     s.put("Y_Boulder", boulder, (16.5, -12.25, g(16.5, -12.25)+.06), .4, "a stone with moss on it, by the way from the jaw")
     s.put("Y_MireLitter", lambda: mire.litter(g, 11., -18., 20.6, -6.5, 4), (0, 0, 0), 0, "stones, sticks and roots in the mud")
-    for i, (x, y, k, h) in enumerate(((12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
+    for i, (x, y, k, h) in enumerate(((15.55, -13.75, "fern", .62), (15.95, -13.1, "fern", .5), (18.3, -17.1, "fern", .5), (12.9, -15.4, "fern", .9), (13.5, -14.9, "fern", .7), (12.3, -14.5, "fern", .8), (17.9, -19.3, "fern", .8), (22.4, -19.4, "leafy", .8))):
         s.plant(k, (x, y, g(x, y)-.03), h, "it grows where nobody treads", i*1.7)
     for key, make, x, y, a, what in (
             ("Y_CampTable", lambda: gear.table(1.5, .7, .70, NAGA, "bone"), 26.8, -2.6, math.pi/2, "the band's table"),

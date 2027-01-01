@@ -99,12 +99,12 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     at, f = np.asarray(at, float), unit(axis)
     tint = np.asarray(col, float)*np.array(PLAIN.get(name, (1., 1., 1.)))
     p = R.uniform(0, 6.3)
-    k, fine_ = ((22, 14) if r > .055 else (19, 14)) if NEAR[0] else (11, 6)          # what is looked at close is round
+    k, fine_ = ((24, 14) if r > .055 else (21, 15)) if NEAR[0] else (11, 6)          # what is looked at close is round
     A = np.linspace(0, 2*math.pi, k)
     a0 = -.9
-    S = np.array([-.5, -.33, -.27, -.21, 0., .21, .27, .33, .5]) if NEAR[0] else np.linspace(-.5, .5, 5)          # a line of it at each tie, and one on either side: it is drawn in there
+    S = np.array([-.5, -.33, -.27, -.21, .21, .27, .33, .5]) if NEAR[0] else np.linspace(-.5, .5, 5)          # a line of it at each tie, and one on either side: it is drawn in there
     t = r/turns*.92
-    lump = lambda s, a: 1+.035*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
+    lump = lambda s, a: 1+.012*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
     ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.92)*q
     G = np.array([[ring(s, a, (r-t*(1-a/(2*math.pi)))*lump(s, a)) for a in A] for s in S])
     if stock is REED:

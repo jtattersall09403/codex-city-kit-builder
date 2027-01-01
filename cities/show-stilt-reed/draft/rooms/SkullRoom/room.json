@@ -557,7 +557,37 @@
    "what": "SkullRoom: a face of green stone, taken from somebody's wall 4"
   },
   {
-   "id": "stilt-reed/32120e31e6bcc4f7",
+   "id": "stilt-reed/251d5dc9c446856a",
+   "mesh": "ARGSrdDSkullRoomTrophyHelm",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.915,
+    0.61,
+    1.63
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: a beaten soldier's helmet, riveted to its cord 5"
+  },
+  {
+   "id": "stilt-reed/e8b4947460836d55",
+   "mesh": "ARGSrdDSkullRoomTrophyHelm",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.915,
+    -0.7,
+    1.67
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/SkullRoom",
+   "what": "SkullRoom: a beaten soldier's helmet, riveted to its cord 6"
+  },
+  {
+   "id": "stilt-reed/7c15dfb6bb50817d",
    "mesh": "ARGSrdDSkullRoomMatC",
    "type": "STAT",
    "slot": null,
@@ -569,7 +599,7 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat under the table and the seat 5"
+   "what": "SkullRoom: a mat under the table and the seat 7"
   }
  ]
 }

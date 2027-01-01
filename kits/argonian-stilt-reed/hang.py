@@ -66,11 +66,11 @@ def _one(m, kind, p, R, s=1.):
             weave.skull(m, q, R.uniform(.045, .062)*s, a, R.uniform(.88, 1.04), R.uniform(.6, 1.3))
     elif kind in ("feather", "crow"):          # crow: black ones only
         light = R.random() < .35 and kind == "feather"
-        for k in range((6 if s < 1.3 else 4) if weave.NEAR[0] else 3):          # a bunch, spread by its tie
+        for k in range(((9 if kind == "crow" else 6) if s < 1.3 else 4) if weave.NEAR[0] else 3):          # a bunch, spread by its tie
             b = a+k*2.4
             e = V(math.cos(b), math.sin(b), 0)
             L = R.uniform(.26, .46)*min(s, 1.5)
-            weave.feather(m, q-Z*.005*k+e*.006, unit(e*R.uniform(.10, .34)-Z), L, L*R.uniform(.15, .20), (.86, .80, .68) if light else np.array([.95, .98, 1.])*R.uniform(.7, 1.), "horn" if light else "black", R.uniform(-.12, .20), b+R.uniform(-.7, .7), R.randrange(99), k % 2 if light else 0)
+            weave.feather(m, q-Z*.005*k+e*.006, unit(e*R.uniform(.10, .34)-Z), L, L*(R.uniform(.20, .27) if kind == "crow" else R.uniform(.15, .20)), (.86, .80, .68) if light else np.array([.95, .98, 1.])*R.uniform(.7, 1.), "horn" if light else "black", R.uniform(-.12, .20), b+R.uniform(-.7, .7), R.randrange(99), k % 2 if light else 0)
         weave.lash(m, q-Z*.02, Z, .012*s, 4, .004, 0, per=7, sides=3)
     elif kind in ("onion", "gourd", "float"):
         n = 5 if kind == "onion" else 1
@@ -139,7 +139,7 @@ def pouch(r=.07, h=.19, seed=0, col=(.84, .76, .68)):
     k = 9
     fold_ = lambda a, t: .6*math.sin(k*a+p+.5*math.sin(3*a))+.4*math.sin((k+5)*a+p2)
     G = np.array([[V(math.cos(a), .80*math.sin(a), 0)*q*(1+c*fold_(a, t)+.07*math.sin(2*a+p+3*t)+.05*math.sin(3*a+p2-5*t)*(t > .3))+V(.12*r*math.sin(4*t+p), 0, -h*t+(.10*r*math.sin(3*a+p) if t < .1 else 0)-.10*r*math.sin(2*a+p2)*(t > .9)*(t < 1)) for a in A] for t, q, c in zip(S, r_, ruck)])
-    c = np.array([[(1-.55*(.5-.5*fold_(a, t))*min(1, q*5))*(.55 if .14 < t < .25 else 1.)*(1.02-.30*t) for a in A] for t, q in zip(S, ruck)])
+    c = np.array([[(1-.55*(.5-.5*fold_(a, t))*min(1, q*5))*(.55 if .14 < t < .25 else 1.)*(1.02-.30*t)*(1-.16*max(0, math.sin(13*a+2*math.sin(3*a+6*t)+p))**3)*(1+.10*math.sin(3*a+7*t+p2)) for a in A] for t, q in zip(S, ruck)])
     weave.tube(m, G, pelt.PELT, "tan", lambda q: q-V(0, 0, -h*.7), np.clip(c, .1, 1)[..., None]*np.asarray(col, float))
     weave.lash(m, V(.12*r*math.sin(.8+p), 0, -h*.20), Z, r*.22, 4, .0042, 0, per=8, sides=3)
     if near:          # the seam down its side, where it is seen
@@ -279,9 +279,9 @@ def sheet(col=AMBER, L=1.2, w=.5, seed=0):
     wave = lambda a, u: math.sin(k*a*1.6+1.1*u+p[0])+.55*math.sin(k*3.1*a-1.7*u+p[1])*(.3+.7*u)
     peg = lambda a: abs(math.sin(a*1.5*math.pi+math.pi/2))          # it is held at four places and slack between them
     foot = lambda a: 1+.050*math.sin(2.3*a+p[2])+.012*math.sin(7*a+p[3])
-    P = np.array([[V(a*w/2*(1-.20*u**.7+.05*math.sin(5*u+p[4])), -.085-(.012+.085*min(1, u*2.2))*(1+wave(a, u))*.42-.06*max(0, u-.84)**1.5*6*(.6+.4*math.sin(2.5*a+p[5])), -L*u*foot(a)-.030*(1-u)**6*(1-peg(a))) for a in A] for u in S])
+    P = np.array([[V(a*w/2*(1-.20*u**.7+.05*math.sin(5*u+p[4])), -.085-(.012+.115*min(1, u*2.2))*(1+wave(a, u))*.46-.06*max(0, u-.84)**1.5*6*(.6+.4*math.sin(2.5*a+p[5])), -L*u*foot(a)-.030*(1-u)**6*(1-peg(a))) for a in A] for u in S])
     run_ = lambda a, u: max(0, math.sin(9*a+p[1]+.6*math.sin(3*u+p[2])))**6*min(1, 2.2*u)
-    tone = np.array([[np.clip((.36+.64*np.clip(.5+.36*wave(a, u), 0, 1))*(1-.28*u)*(1-.30*run_(a, u))*(1-.35*max(0, abs(a)-.86)/.14)*(1+.14*math.sin(3.3*a+5*u+p[3])*math.sin(7*u-2*a+p[5])), .12, 1) for a in A] for u in S])
+    tone = np.array([[np.clip((.24+.76*np.clip(.5+.40*wave(a, u), 0, 1))*(1-.28*u)*(1-.30*run_(a, u))*(1-.35*max(0, abs(a)-.86)/.14)*(1+.14*math.sin(3.3*a+5*u+p[3])*math.sin(7*u-2*a+p[5])), .12, 1) for a in A] for u in S])
     col = np.asarray(col, float)
     row = "tan" if col.max() > .5 else "dark"
     c = np.clip(col*(1.1 if row == "tan" else 2.4), 0, 1)
@@ -420,7 +420,7 @@ def drum(r=.27, h=.55, seed=0):
     S = np.array([0, .04, .09, .15, .23, .32, .42, .53, .65, .78, .90, 1.])
     q_ = chance(("stump", seed))
     ph = [q_.uniform(0, 6.3) for _ in range(6)]
-    root_ = [(k*2*math.pi/5+q_.uniform(-.3, .3), q_.uniform(.35, .62), q_.uniform(.20, .30)) for k in range(5)]
+    root_ = [(k*2*math.pi/5+q_.uniform(-.3, .3), q_.uniform(.18, .36), q_.uniform(.24, .36)) for k in range(5)]
     dist = lambda a, b: abs(math.atan2(math.sin(a-b), math.cos(a-b)))
 
     def bark_(a, t):          # long plates with deep furrows between, that fork and close again as they climb
@@ -435,13 +435,13 @@ def drum(r=.27, h=.55, seed=0):
     G = np.stack([R_*np.cos(A)[None], R_*np.sin(A)[None], np.broadcast_to((h*S)[:, None], R_.shape)], -1)
     v = np.asarray(WOOD.v("board0", .05+.9*np.abs((np.arange(n+1)/n*6) % 2-1)))
     moss = np.clip(1-S*3.2, 0, 1)[:, None]*.6
-    c = (.20+.80*B**1.5)[..., None]*np.array([.36, .28, .215])*(1-moss[..., None]*np.array([.35, .12, .45]))*np.interp(S, [0, .08], [.55, 1.])[:, None, None]
+    c = (.10+.90*B**2)[..., None]*np.array([.29, .215, .16])*(1-moss[..., None]*np.array([.35, .12, .45]))*np.interp(S, [0, .08], [.55, 1.])[:, None, None]
     m.grid(WOOD.mat, G, np.stack(np.broadcast_arrays((S*h/WOOD.metres)[:, None], v[None]), -1), np.clip(c, 0, 1), True)
     n = 48
     A = np.linspace(0, 2*math.pi, n+1)
     P = [(-.115, 1.05), (-.10, 1.085), (-.02, 1.07), (.004, 1.045), (.012, .98), (.006, .5), (.004, .0)]
-    G = np.array([[V(math.cos(a)*r*q, math.sin(a)*r*q, h+z-(.012*(math.sin(12*a) > 0) if z < -.09 else 0)) for a in A] for z, q in P])
-    beasts.skin(m, G, BEAST, "scraped", out=lambda p: p-V(0, 0, h-.2), tone=np.array([.45, .62, .75, .85, .95, .80, .72])[:, None, None]*np.array([1., .92, .80])*np.ones((len(P), n+1, 3)))
+    G = np.array([[V(math.cos(a)*r*q, math.sin(a)*r*q, h+z-(.030*(.5+.5*math.sin(12*a+math.pi/2)) if z < -.09 else 0)) for a in A] for z, q in P])
+    beasts.skin(m, G, BEAST, "scraped", out=lambda p: p-V(0, 0, h-.2), tone=np.array([.45, .62, .75, .85, .95, .80, .72])[:, None, None]*np.array([.86, .88, .84])*np.array([[1+.16*math.sin(3*a+9*i)*math.sin(5*a-4*i) for a in A] for i in range(len(P))])[..., None])
     for k in range(12):
         a, b = k*math.pi/6, (k+.5)*math.pi/6
         for z0, z1, p, q in ((h-.09, h*.56, a, b), (h*.56, h-.09, b, a+math.pi/6)):
@@ -1222,7 +1222,7 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
             y_ = np.cross(d, x_)
             for f in (-1, 1):
                 P = np.array([[b+d*(.01+LL*t)+x_*k*w_+y_*f*.010*(1-abs(k))*(w_ > .002) for k in (-1, -.5, 0, .5, 1)] for t, w_ in ((0, .011), (.16, .012), (.30, .030), (.42, .036), (.60, .028), (.80, .016), (1., .001))])
-                fl = bool(np.cross(P[2, 1]-P[2, 2], P[3, 2]-P[2, 2]) @ y_*f < 0)
+                fl = bool(np.cross(P[2, 1]-P[2, 2], P[3, 2]-P[2, 2]) @ y_*f > 0)
                 m.grid(IRON.mat, P, np.array([[(t*.5+.1*i, float(IRON.v("strap", .1+.2*k))) for k in range(5)] for t in np.linspace(0, 1, 7)]), np.array([.62, .58, .54])*np.ones((7, 5, 3))*np.array([.8, 1, .9, 1, .8])[None, :, None], True, flip=fl)
         elif i % 2 == 0:
             craft.rope(m, [b-d*.08, b+d*.10, b+d*.20+V(.04, -.02, 0), b+d*.18+V(.12, -.03, 0), b+d*.06+V(.14, -.03, 0), b+d*.10+V(.10, -.03, 0)], .017, IRON, "bar", sides=5, tail=False, col=.7)
@@ -1391,9 +1391,9 @@ def benchwork(l=.62, d=.50, seed=0):
     m = Mesh()
     R = chance(("bench", seed))
     n = weave.NEAR[0]
-    for k, (x, y, r, L) in enumerate(((-.22, .34, .038, .62), (.26, .30, .030, .44))):
-        z = r
-        a = R.uniform(-.28, .28)
+    for k, (x, y, r, L) in enumerate(((-.16, .36, .044, .70), (.22, .20, .034, .50), (-.10, .33, .036, .52))):
+        z = r if k < 2 else .110
+        a = R.uniform(-.28, .28)*(k != 2)
         weave.roll(m, V(x*l, y*d, z), L*l*.9, r, np.clip(np.array([(.95, .80, .62), (.80, .68, .55), (1., .92, .78), (.9, .8, .7), (1., .84, .66)][k]), 0, 1), "", V(1, a, 0), 2.6, 2 if n else 0, seed+k, stock=pelt.PELT, row="dark" if k else "tan", fine=1.)
     a = V(-.44*l, -.36*d, .030)          # a brush of split reed
     works.pole(m, a+V(.20, .05, 0), a+V(.44, .11, 0), .011, DARK, sides=7)
@@ -1724,3 +1724,32 @@ def broken(m, at, r=.25, seed=0):
         f_ = bool(np.cross(D[3, 6]-D[3, 7], D[4, 6]-D[3, 6])[1] < 0)
         m.grid(IRON.mat, D, np.stack(np.broadcast_arrays((A*.05)[None]+.2, v[:, None]), -1), np.clip(np.array([.60, .60, .58, .52, .36, .50])[:, None, None]*np.ones((1, 13, 3)), 0, 1), True, flip=f_)
 
+
+def helmet(m, p, r=.10, col=.6):
+    """A beaten soldier's helmet hung by its crown at p, looking at -y: a raised bowl with a ridge over it and a band, a nose guard, holes for the eyes, two cheek plates that hang open. It is riveted shut on its cord: a trophy, not a thing to wear."""
+    p = np.asarray(p, float)
+    n = 28
+    A = np.linspace(0, 2*math.pi, n+1)
+    prof = [(0, .02), (.05, .34), (.16, .62), (.34, .86), (.60, 1.0), (.86, 1.04), (.88, 1.10), (1.0, 1.10), (1.02, 1.04), (1.42, 1.02)]
+    G, C = [], []
+    for z, q in prof:
+        g, c = [], []
+        for a in A:
+            front = math.atan2(math.sin(a+math.pi/2), math.cos(a+math.pi/2))
+            zz = z-(.42*max(0, 1-abs(front)/1.15)**.5*.9 if z > 1.1 and abs(front) < 1.15 else 0)          # open at the face
+            k = q*(1+.05*math.exp(-(front/.10)**2)*(z < .88)+.012*math.sin(5*a+9*z))
+            g.append(p+V(r*.90*k*math.cos(a), r*1.06*k*math.sin(a), -r*zz*1.15))
+            c.append((.62 if .86 < z < 1.01 else 1.-.25*z)*(.85+.15*math.sin(4*a+5*z)*math.sin(7*a-3*z)))
+        G.append(g)
+        C.append(c)
+    G, C = np.array(G), np.array(C)[..., None]*np.array([1., .97, .90])*col
+    for f, k in ((1, 1.), (-1, .22)):
+        beasts.skin(m, G*(1, 1, 1), IRON, "plate", out=lambda v, f=f: f*(v-p+V(0, 0, r*.6)), tone=np.clip(C*k, 0, 1))
+    craft.member(m, p+V(0, -r*1.10, -r*.95), p+V(0, -r*1.13, -r*1.72), .020, .006, IRON, "strap", up=(0, -1, 0), arris=0, col=col)
+    for s in (-1, 1):          # a brow over each eye, and the cheek plates
+        craft.rope(m, [p+V(s*r*.10, -r*1.14, -r*1.18), p+V(s*r*.48, -r*1.02, -r*1.10), p+V(s*r*.84, -r*.60, -r*1.18)], .0055, IRON, "bar", sides=5, tail=False, col=col*1.2)
+        P = np.array([[p+V(s*r*(.96-.05*j-.20*u), -r*(.42+.14*j-.0*u)*(1-.10*u), -r*(1.40+.95*u+.10*j*(1-u))) for j in range(4)] for u in (0, .35, .7, 1.)])
+        for f in (1, -1):
+            beasts.skin(m, P, IRON, "plate", out=(s*f, -.4*f, 0), tone=col*(1. if f > 0 else .3))
+        for k in range(5):
+            weave.lump(m, p+V(r*1.0*math.cos(-math.pi/2+s*(k*.3+.1)), r*1.17*math.sin(-math.pi/2+s*(k*.3+.1)), -r*1.08), .0042, IRON, "bar", (col*1.3,)*3, k, 5, 4, .7, .0)

@@ -299,7 +299,7 @@ def HutHigh(r):
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
     d.lay("snails", (-.66, 1.22, .06), 0., .22, .22, "kitchen", ["snail meat", "snail meat#2"], "snails for the watch", amount="full")
-    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, True, .48), (1.66, -.02, 0), P2, "a box under his bed")
+    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, True, np.array([.62, .50, .42])), (1.66, -.02, 0), P2, "a box under his bed")
     d("Drum", lambda: hang.drum(.23, .60, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
@@ -330,8 +330,8 @@ def HutHigh(r):
                 m.grid(WOOD.mat, P, np.array([[(.05*i, float(WOOD.v("beam0", .3+.1*j))) for j in (0, 1)] for i in range(n_)]), np.array([1., .90, .70])*q.uniform(.75, 1.), True, flip=f)
         return m
     d("Stake", stake, (.55, 1.0, 0), -.6, "a stake he is carving, and the shavings")
-    d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.60, .46, .31)), (.12, -1.02, 0), .05, "a mat at the door")
-    d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.60, .48, .33), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
+    d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.60, .46, .31), .14), (.12, -1.02, 0), .05, "a mat at the door")
+    d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.60, .48, .33), .13), (-.90, .10, 0), P2+.06, "a long mat by his bed")
     _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.66, .58, .48))
     d("Eggs", lambda: gear.bowl(.17, .12, None, 3), (-1.02, -.86, 0), 0, "a bowl for what they take from the nests")
     d.lay("nest-eggs", (-1.02, -.86, .095), 0., .26, .26, "kitchen", ["bird egg", "hackwing egg", "bird egg#2"], "eggs out of the hedge", amount="full")
@@ -377,6 +377,8 @@ def SkullRoom(r):
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
     d("TrophyMask", lambda: base.many([lambda m: [m.add(hang.mask(.20, .29, "plain", "black", 5), tint=np.array([.26, .58, .36])), m.add(hang.cords(.26, 0), (0, -.02, .14))]]), (.90, -.50, 1.14), E, "a face of green stone, taken from somebody's wall")
+    for y, z in ((.61, 1.63), (-.70, 1.67)):
+        d("TrophyHelm", lambda: base.many([lambda m: hang.helmet(m, (0, 0, 0), .098, .55)]), (.915, y, z), E, "a beaten soldier's helmet, riveted to its cord")
     d("MatC", lambda: bone.rushmat(1.35, .84, 10), (-.62, -.72, 0), .10, "a mat under the table and the seat")
 
 

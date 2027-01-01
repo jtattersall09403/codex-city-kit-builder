@@ -55,8 +55,9 @@ def forms(s, u):
     d -= .07*bell(u-.52, .10)*bell(s-.115, .035)
     d -= .075*bell(u-.17, .055)*np.interp(s, [.10, .20, .38, .46], [0, 1, 1, 0])
     jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])
-    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.075*roots(s)-.022)
+    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.135*roots(s)-.042)
     d += (.085*bell(u-.965, .045)-.06*bell(u-.875, .035))*np.interp(s, [.05, .14, .38, .50], [0, 1, 1, 0])          # the cheek bone's rolled edge, the groove over it
+    d += (.020*np.sin(61*s+4*np.sin(9*u))*np.sin(23*u+9*s)+.016*np.sin(97*s-5*u)*np.sin(41*u))*np.interp(u, [.55, .75, 1.0, 1.1], [0, 1, 1, .3])*np.interp(s, [.45, .6, .97], [0, 1, 1])          # knuckled over the roots
     d += .030*np.sin(9*s+5*u)*np.sin(7*u-4*s)+.012*np.sin(37*s+3*u)*np.sin(19*u+6*s)
     return d
 
@@ -108,7 +109,9 @@ def paint(n=2048):
     dark = .85*fc+.60*fs+.22*(l1+l2)
     # foramina: a row over the roots, more about the nose, a few by the eye
     pits = [(q+g.normal(0, .010), g.normal(.845, .028), g.uniform(.009, .026)) for q in np.linspace(.46, .97, 34)]+[(g.uniform(.76, .97), g.uniform(.30, .92), g.uniform(.007, .019)) for _ in range(60)]+[(g.uniform(.40, .62), g.uniform(.84, .97), g.uniform(.006, .015)) for _ in range(26)]+[(g.uniform(.03, .45), g.uniform(.08, .95), g.uniform(.006, .015)) for _ in range(40)]
-    pits += [(g.uniform(.02, .985), g.uniform(.03, 1.10), g.uniform(.0035, .0085)) for _ in range(900)]+[(g.normal(q, .022), g.normal(r, .03), g.uniform(.005, .014)) for q, r in ((.42, .90), (.60, .80), (.74, .72), (.93, .60), (.95, .85), (.30, .80), (.14, .50), (.66, .92), (.82, .88)) for _ in range(16)]          # and it is worm-eaten all over, here and there in crowds
+    pits += [(g.normal(.775, .030), g.normal(.70, .060), g.uniform(.006, .015)) for _ in range(150)]          # the bone before the nostril is all holes, as coral is
+    pits += [(q+g.normal(0, .007), g.uniform(.86, 1.0), g.uniform(.012, .034)) for q, _ in TEETH for _ in range(4)]          # and eaten out over each root
+    pits += [(g.uniform(.02, .985), g.uniform(.03, 1.10), g.uniform(.0035, .0085)) for _ in range(330)]+[(g.normal(q, .022), g.normal(r, .03), g.uniform(.005, .014)) for q, r in ((.42, .90), (.60, .80), (.74, .72), (.93, .60), (.95, .85), (.30, .80), (.14, .50), (.66, .92), (.82, .88)) for _ in range(16)]          # and it is worm-eaten all over, here and there in crowds
     for q, r, a in pits:
         x, y = at(q, r)
         k = int(a*px*3.2)+3
@@ -119,7 +122,7 @@ def paint(n=2048):
         e = np.hypot((X-x)/1.25, (Y-y)*(ROUND/WRAP*WRAP/h*px))/(a*px)
         b = np.exp(-(e/.85)**4)
         z[y0:y1, x0:x1] -= 1.1*a*b-.25*a*np.exp(-((e-1.35)/.35)**2)
-        dark[y0:y1, x0:x1] = np.maximum(dark[y0:y1, x0:x1], .92*b)
+        dark[y0:y1, x0:x1] = np.maximum(dark[y0:y1, x0:x1], (.92 if a > .0075 else .66)*b)
     # the bone runs up from each root in ribs, and radiates from the openings
     N = lambda i_, lo, hi, b, st: field.noise(700+i_, lo, hi, b, stretch=st, shape=(n, n))[:h]
     up = N(1, 30, 420, .8, 9.)
@@ -133,6 +136,8 @@ def paint(n=2048):
     rim = np.max([bell(np.hypot((s-q)*LONG, (u-1.075)*1.9)/(.095+.085*L)-1.35, .22) for q, L in TEETH], axis=0)
     z += .012*rim-.03*socket
     dark += .55*gum*(1-.45*rt)*(.8+.35*broad)+.8*socket
+    gap_ = (1-np.clip(rt, 0, 1))*bell(u-.955, .065)*np.interp(s, [.44, .50], [0, 1])*ease(N(7, 20, 300, .8, .16), -.5, .9)          # black runs down between the roots
+    dark += .62*gap_
     c = mix(c, c*np.array([.56, .42, .30], 'f4'), np.clip(.95*gum+.75*rim+.35*np.interp(u, [.62, .95], [0, 1])*ease(broad, -.2, 1.3), 0, 1))
     runs = N(3, 10, 260, .9, .12)          # rain has run down it
     run = ease(runs, .4, 1.8)*np.interp(u, [.1, .4, .9], [.3, 1, .6])
@@ -152,7 +157,7 @@ def paint(n=2048):
     z += .0035*moss*leaf
     f = forms(s, u)
     high = field.blur(np.tile(f, (2, 1)).astype('f4'), 34)[:h]
-    c = c*(1+np.clip((f-high)*4.5, -.38, .30))[..., None]          # hollows keep their dirt, ridges bleach
+    c = c*(1+np.clip((f-high)*6.5, -.46, .34))[..., None]          # hollows keep their dirt, ridges bleach
     c = c*np.clip(1-dark, .05, 1.2)[..., None]
     C[i:j], H[i:j], S[i:j] = c, z*(4./LONG)*2.1, sh*(1-.5*np.clip(dark, 0, 1))          # its pixels are twice as wide as the other rows', and the sheet has one scale
     i, j = cut["old"]

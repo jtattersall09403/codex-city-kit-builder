@@ -734,7 +734,7 @@ def case(w=.9, d=.6, h=.5, seed=0, cord=True, col=1.):
     for k in range(n):
         z = (k+.5)*h/n
         for a, b, o in (((-w/2, -d/2), (w/2, -d/2), (0, -1, 0)), ((w/2, d/2), (-w/2, d/2), (0, 1, 0)), ((-w/2, d/2), (-w/2, -d/2), (-1, 0, 0)), ((w/2, -d/2), (w/2, d/2), (1, 0, 0))):
-            craft.member(m, (*a, z), (*b, z+R.uniform(-.004, .004)), h/n-.012, .022, WOOD, "board%d" % R.randrange(4), arris=0, up=o, col=tone(), seed=R.randrange(999))
+            craft.member(m, (*a, z), (*b, z+R.uniform(-.004, .004)), h/n-.004, .022, WOOD, "board%d" % R.randrange(4), arris=0, up=o, col=tone(), seed=R.randrange(999))
     for k in range(max(2, round(d/.2))):
         q = max(2, round(d/.2))
         craft.member(m, (-w/2-.012, -d/2+(k+.5)*d/q, h), (w/2+.012, -d/2+(k+.5)*d/q, h), d/q-.010, .024, WOOD, "board%d" % (k % 4), arris=0, col=tone(), seed=k+seed)

@@ -4997,7 +4997,7 @@
   "obnd": [
    -40,
    -25,
-   0,
+   -1,
    109,
    29,
    75
@@ -5009,7 +5009,7 @@
   "obnd": [
    -38,
    -25,
-   0,
+   -1,
    102,
    26,
    45
@@ -7203,12 +7203,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdSeatBlock.nif",
   "sig": "STAT",
   "obnd": [
-   -18,
-   -21,
+   -20,
+   -23,
    0,
-   29,
-   19,
-   31
+   32,
+   22,
+   30
   ]
  },
  "ARGSrdStoolBone": {
@@ -7291,7 +7291,7 @@
    -13,
    -58,
    39,
-   7,
+   8,
    1
   ]
  },
@@ -7315,7 +7315,7 @@
    -10,
    -55,
    39,
-   9,
+   10,
    1
   ]
  },
@@ -7335,10 +7335,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutLowFeather0.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
-   -11,
-   -40,
-   16,
+   -18,
+   -10,
+   -41,
+   21,
    13,
    2
   ]
@@ -7359,9 +7359,9 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutLowFeather1.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
-   -9,
-   -42,
+   -23,
+   -11,
+   -44,
    17,
    12,
    2
@@ -7384,9 +7384,9 @@
   "sig": "STAT",
   "obnd": [
    -17,
-   -8,
-   -41,
-   14,
+   -10,
+   -40,
+   18,
    10,
    2
   ]
@@ -7456,7 +7456,7 @@
   "sig": "STAT",
   "obnd": [
    -20,
-   -14,
+   -17,
    -78,
    20,
    0,
@@ -7468,7 +7468,7 @@
   "sig": "STAT",
   "obnd": [
    -20,
-   -15,
+   -18,
    -89,
    20,
    0,
@@ -7480,7 +7480,7 @@
   "sig": "STAT",
   "obnd": [
    -20,
-   -15,
+   -18,
    -100,
    20,
    0,
@@ -7492,7 +7492,7 @@
   "sig": "STAT",
   "obnd": [
    -20,
-   -15,
+   -18,
    -78,
    20,
    0,
@@ -7611,12 +7611,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutLowBench.nif",
   "sig": "STAT",
   "obnd": [
-   -23,
+   -22,
    -20,
    -1,
    26,
-   19,
-   6
+   21,
+   11
   ]
  },
  "ARGSrdDHutLowScatter": {
@@ -7635,12 +7635,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutLowBench2.nif",
   "sig": "STAT",
   "obnd": [
-   -23,
+   -29,
    -21,
    -1,
-   27,
-   18,
-   6
+   25,
+   20,
+   11
   ]
  },
  "ARGSrdDHutLowMend0": {
@@ -7695,11 +7695,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdCoalsStone.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -32,
+   -34,
+   -30,
    -1,
-   35,
-   31,
+   33,
+   30,
    18
   ]
  },
@@ -7771,7 +7771,7 @@
    -13,
    -58,
    39,
-   7,
+   8,
    1
   ]
  },
@@ -7795,7 +7795,7 @@
    -10,
    -55,
    39,
-   9,
+   10,
    1
   ]
  },
@@ -7815,10 +7815,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather0.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
-   -11,
-   -40,
-   16,
+   -18,
+   -10,
+   -41,
+   21,
    13,
    2
   ]
@@ -7839,9 +7839,9 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighFeather1.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
-   -9,
-   -42,
+   -23,
+   -11,
+   -44,
    17,
    12,
    2
@@ -7864,9 +7864,9 @@
   "sig": "STAT",
   "obnd": [
    -17,
-   -8,
-   -41,
-   14,
+   -10,
+   -40,
+   18,
    10,
    2
   ]
@@ -7937,7 +7937,7 @@
   "obnd": [
    -23,
    -16,
-   0,
+   -1,
    23,
    16,
    22
@@ -7947,11 +7947,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighDrum.nif",
   "sig": "STAT",
   "obnd": [
+   -21,
    -24,
-   -28,
    0,
-   25,
-   27,
+   22,
+   23,
    47
   ]
  },
@@ -7996,7 +7996,7 @@
   "sig": "STAT",
   "obnd": [
    -29,
-   -14,
+   -17,
    -26,
    29,
    0,
@@ -8008,7 +8008,7 @@
   "sig": "STAT",
   "obnd": [
    -29,
-   -13,
+   -16,
    -23,
    29,
    0,
@@ -8151,10 +8151,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighMat.nif",
   "sig": "STAT",
   "obnd": [
-   -61,
-   -31,
+   -64,
+   -32,
    0,
-   60,
+   63,
    32,
    4
   ]
@@ -8163,11 +8163,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighMatG.nif",
   "sig": "STAT",
   "obnd": [
-   -50,
+   -54,
    -23,
    0,
-   49,
-   23,
+   53,
+   24,
    4
   ]
  },
@@ -8488,10 +8488,10 @@
   "sig": "STAT",
   "obnd": [
    -16,
-   -15,
+   -14,
    0,
-   16,
-   16,
+   14,
+   17,
    31
   ]
  },
@@ -8553,6 +8553,18 @@
    8,
    2,
    28
+  ]
+ },
+ "ARGSrdDSkullRoomTrophyHelm": {
+  "model": "Argonia\\StiltReed\\ARGSrdDSkullRoomTrophyHelm.nif",
+  "sig": "STAT",
+  "obnd": [
+   -7,
+   -9,
+   -17,
+   7,
+   8,
+   0
   ]
  },
  "ARGSrdDSkullRoomMatC": {

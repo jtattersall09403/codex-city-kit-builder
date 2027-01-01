@@ -124,10 +124,10 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", s
         nz, fz = field.noise(91+seed, 2, 12, 1.1, shape=(128, 128)), field.noise(92+seed, 2, 34, 1., shape=(128, 128))
         pk = lambda f, a, i: float(f[int(a/(2*math.pi)*127.9) % 128, int(i*9) % 128])
         mid_ = V(0, 0, .10)
-        knock = np.array([[(.030*pk(nz, a, i)+.012*pk(fz, a, i)) for a in A[:-1]] for i in range(len(prof))])*np.array([.5, 1, 1, 1, 1, .8, .7, .7, .5, .2, 0])[:, None]
+        knock = np.array([[(.0085*pk(nz, a, i*.5)+.0045*pk(fz, a, i)) for a in A[:-1]] for i in range(len(prof))])*np.array([.5, 1, 1, 1, 1, .8, .7, .7, .5, .2, 0])[:, None]
         knock = np.c_[knock, knock[:, :1]]
         G = G+knock[..., None]*np.array([[unit((g-mid_)*(1, 1, .6)+V(1e-9, 0, 0)) for g in row_] for row_ in G])
-        t_ = np.clip((.50+9*knock)*np.array([.55, .8, .95, 1., 1.15, 1.3, 1.25, .95, .6, .35, .2])[:, None], .08, 1)
+        t_ = np.clip((.50+14*knock)*np.array([.55, .8, .95, 1., 1.15, 1.3, 1.25, .95, .6, .35, .2])[:, None], .08, 1)
         v_ = 1-np.abs((run_/FIELD.metres/.11+.15) % 2-1)
         m.grid(FIELD.mat, G, np.stack(np.broadcast_arrays((A*(w+d)/4/FIELD.metres*1.6)[None], (.010+.106*v_)[:, None]), -1), np.clip(t_[..., None]*np.array([.60, .50, .41]), 0, 1), True)
     else:
@@ -353,7 +353,7 @@ def matfloor(w=2.0, l=1.4, seed=0, who=RIVER, row="mat", fine=1., col=None, frin
     return m
 
 
-def bowl(r=.24, h=.15, fill=(.86, .56, .26), seed=0, row="sack"):
+def bowl(r=.24, h=.15, fill=(.60, .36, .17), seed=0, row="sack"):
     """A great bowl of turned wood or clay on the floor, thick in its wall, with sap or paste in it and the stick that stirs it. fill: its colour, None for an empty one."""
     from stock import GOODS
     m = Mesh()
@@ -376,8 +376,8 @@ def bowl(r=.24, h=.15, fill=(.86, .56, .26), seed=0, row="sack"):
     swirl = lambda a, q: math.sin(26*q-2*a+1.2*math.sin(3*a+4*q))*min(1., 4*q)          # stirred, and slow to settle: folds that turn about the stick
     skin_ = lambda a, q: math.exp(-((q-.93)/.06)**2)
     wake = lambda a, q: math.exp(-(((q-.34)/.10)**2+(math.atan2(math.sin(a-b0), math.cos(a-b0))*q/.20)**2))
-    weave.disc(m, lambda a, q: V(r*.885*q*math.cos(a), r*.885*q*math.sin(a), h*.78+.0065*swirl(a, q)*(1-q)**.4+.010*q**8+.012*wake(a, q)-.004*math.exp(-(q/.2)**2)), GOODS, "sack",
-               lambda a, q: np.clip(f*(.62+.20*swirl(a, q)-.24*skin_(a, q)+.12*math.sin(5*a+9*q)), 0, 1), 27 if weave.NEAR[0] else 11)
+    weave.disc(m, lambda a, q: V(r*.885*q*math.cos(a), r*.885*q*math.sin(a), h*.78+.0035*swirl(a, q)*(1-q)**.4+.010*q**8+.012*wake(a, q)-.004*math.exp(-(q/.2)**2)), GOODS, "sack",
+               lambda a, q: np.clip(f*(.60+.07*swirl(a, q)-.24*skin_(a, q)+.12*math.sin(5*a+9*q)), 0, 1), 27 if weave.NEAR[0] else 11)
     works.pole(m, (r*.25, r*.1, h*.62), (r*1.35, r*.55, h*1.9), .012, WOOD, sides=8, col=np.array([.62, .48, .34]))
     m.solid((0, 0, h/2), (r*2, r*2, h))
     return m

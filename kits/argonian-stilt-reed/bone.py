@@ -432,8 +432,8 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True, part
         if teeth:
             for i, (q, L) in enumerate(F.TEETH):
                 p = F.place(q, s*1.07, float(F.forms(q, 1.0))*.45, l, w, h)
-                r = .046+.074*L
-                beasts.fang(m, p+Z*.10, V(.05*math.sin(i*2.1), s*.10*math.cos(i*1.7), -1), .10+L*.74, r, old, "tenth", bend=V(-.22*L*(1+.4*math.sin(i*1.3)), -s*.10*L, 0), blunt={4: .22}.get(i, 0.), seed=i, sides=10, rings=9, flat=.74, foot=(.30, .18, .10), body=(1., .95, .82), tip=(1., .97, .88))          # no collar: the jaw's own stained edge is its gum
+                r = .050+.078*L
+                beasts.fang(m, p+Z*.10, V(.05*math.sin(i*2.1), s*.10*math.cos(i*1.7), -1), .10+L*.74, r, BEAST, "bone", bend=V(-.22*L*(1+.4*math.sin(i*1.3)), -s*.10*L, 0), blunt={4: .22}.get(i, 0.), seed=i, sides=12, rings=9, flat=.74, foot=(.24, .15, .09), body=(.78, .72, .60), tip=(.90, .86, .76))          # no collar: the jaw's own stained edge is its gum
     def arch(p):          # the cheek bone springs clear of the ground from the first tooth back to the jaw's hinge
         b = np.interp(p[..., 0]/l+.42, [.07, .16, .33, .465], [0, 1, .92, 0])
         b = b*b*(3-2*b)
@@ -495,7 +495,7 @@ def _within(l, w, h, door=True):
     low = field.blur(np.tile(R, (3, 1)).astype('f4'), 5)[len(R):2*len(R)]
     c = np.clip(.56+1.7*(R-R.mean())+4.2*(R-low), .07, .95)*np.interp(np.abs(T), [0, .5, .85, 1.], [.95, .9, .75, .45])[None]
     smoke = np.array([[pick(lump, a*1.7+.2, abs(b)*1.9+(.4 if b > 0 else 0)) for b in T] for a in S])+.6*np.array([[pick(fold_, a*3.1, abs(b)*3.7+(.7 if b > 0 else 0)) for b in T] for a in S])
-    c = np.clip(c*(1+.13*smoke), .05, .95)          # mottled by smoke and by what seeped through it
+    c = np.clip(c*(1+.24*smoke), .05, .95)          # mottled by smoke and by what seeped through it
     beasts.skin(m, P, old, "old", out=lambda p: V(0, 0, 1.2)-p*(0, 1, 1), tone=c[..., None]*np.array([.70, .585, .45])*(1-np.clip(.5-c, 0, .4)[..., None]*np.array([0, .30, .55])))
     # the wall at the end: the bone that closed the brain off from the snout, with a hollow in it
     W6, H6 = _skull(END, l, w, h)
@@ -517,7 +517,7 @@ def _within(l, w, h, door=True):
             e.append(np.clip((.62-2.2*r0)*(1-.90*c0)+.2*math.exp(-((ring_-1.0)/.10)**2), .035, .85))
         G.append(g)
         C.append(e)
-    beasts.skin(m, np.array(G), old, "old", out=(-1, 0, 0), tone=.50*np.array(C)[..., None]*np.array([.92, .80, .66]))
+    beasts.skin(m, np.array(G), old, "old", out=(-1, 0, 0), tone=.34*np.array(C)[..., None]*np.array([.92, .80, .66]))
     m.solid((l*(END-.42)+.06, 0, H6/2), (.12, 2*W6, H6))
     blotch = field.noise(79, 2, 60, 1.15, shape=(256, 256))
     from scipy.ndimage import gaussian_filter, maximum_filter
@@ -545,17 +545,17 @@ def _within(l, w, h, door=True):
         skins = dict(A=((.055, e0), (.292, e1), (.284, .640), (.060, .640)), B=((.060, .640), (.284, .640), (.345, .385), (.085, .345)), C=((.284, .640), (.466, .715), (.462, .435), (.345, .385)),
                      E=((.292, e2), (.470, e3), (.466, .790), (.284, .640)), D=((.470, e3), (.580, e4), (.577, .49), (.462, .435)))
         hue = dict(A=(.66, .50, .42), B=(.80, .66, .56), C=(.54, .44, .37), E=(.50, .40, .33), D=(.62, .50, .42))
-        fan = dict(A=((0, 1, -.75, .050), (1, 1, -2.4, .022)), B=((0, 0, .70, .055), (1, 1, -2.5, .030), (.5, 1, -1.57, .018)), C=((1, 1, -2.4, .034), (0, 0, .7, .018)), E=((1, 1, -2.4, .030), (0, 0, .6, .016)), D=((0, .5, 0., .020), (1, 1, -2.3, .026)))          # where the skin was hauled tight and gathers
+        fan = dict(A=((0, 1, -.75, .085), (1, 1, -2.4, .037)), B=((0, 0, .70, .094), (1, 1, -2.5, .051), (.5, 1, -1.57, .031)), C=((1, 1, -2.4, .058), (0, 0, .7, .031)), E=((1, 1, -2.4, .051), (0, 0, .6, .027)), D=((0, .5, 0., .034), (1, 1, -2.3, .044)))          # where the skin was hauled tight and gathers
         made = {}
         for i, (name, K) in enumerate(skins.items()):
             def tone(p, i=i, s=s):
                 at_ = lambda f, k, o: f[(np.asarray(p[:, 0]*k+o+i*37+s*11)).astype(int) % 256, (np.asarray(p[:, 2]*k+p[:, 1]*k*.6+o*3+i*19)).astype(int) % 256]
                 a, c2, f2 = at_(blotch, 26, 0), at_(blotch, 70, 50), at_(blotch, 150, 90)
-                blood = np.clip(.9*a+.5*c2+.25*f2-.75, 0, 1)          # old blood that soaked in and dried at its edge
+                blood = np.clip(.9*a+.5*c2+.25*f2-.95, 0, 1)          # old blood that soaked in and dried at its edge
                 pale = np.clip(-.8*a-.5*c2-.7, 0, 1)          # and places scraped thin
                 c0 = np.array([.345, .375, .46])*(1+.14*c2+.07*f2)[:, None]+pale[:, None]*np.array([.16, .17, .18])
                 return np.clip(c0*(1-blood[:, None]*np.array([.36, .70, .72])), .05, 1)
-            made[name] = beasts.pelt(far, g, K, out, old, "raw", (7, 7, 7, 7), sag=.018, pull=0., fold=.007, thick=.012, cell=.052, eyes=False, hem=False, fans=fan[name], col=np.array(hue[name]), tone=tone, seed=i*3+s+20, down=(0, -s*.9, -.2), calm=.05)
+            made[name] = beasts.pelt(far, g, K, out, old, "raw", (7, 7, 7, 7), sag=.030, pull=0., fold=.014, thick=.012, cell=.052, eyes=False, hem=False, fans=fan[name], col=np.array(hue[name]), tone=tone, seed=i*3+s+20, down=(0, -s*.9, -.2), calm=.05)
 
         def along(a0, a1, n_=40):          # a seam's own line, a finger over the skins
             Q = [np.array(a0)*(1-t)+np.array(a1)*t for t in np.linspace(.012, .988, n_)]
@@ -568,7 +568,7 @@ def _within(l, w, h, door=True):
                                                          (sk["A"][0], sk["A"][1], .060, .036, .0086), (sk["E"][0], sk["E"][1], .060, .036, .0086), (sk["D"][0], sk["D"][1], .060, .036, .0086),
                                                          (sk["B"][3], sk["B"][2], .062, .044, .0086), (sk["C"][3], sk["C"][2], .062, .044, .0086), (sk["D"][3], sk["D"][2], .062, .044, .0086), (sk["D"][1], sk["D"][2], .066, .044, .0086), (sk["A"][0], sk["A"][3], .070, .044, .0086), (sk["B"][0], sk["B"][3], .070, .044, .0086))):
             L_, N_ = along(a0, a1)
-            worked.seam(far, L_, L_, N_, r_, every, across, np.array([.62, .46, .32])*(1. if j < 5 else .85), j+s*7)
+            worked.seam(far, L_, L_, N_, r_, every, across, np.array([1., .78, .56])*(1. if j < 5 else .85), j+s*7)
         L0, N0 = along(sk["E"][3], sk["E"][2])          # one seam gave: what is left of it is webbed over the hole
         L1, _ = along(sk["C"][0], sk["C"][1])
         pick_ = np.linspace(7, 38, 9).round().astype(int)
@@ -579,7 +579,7 @@ def _within(l, w, h, door=True):
         for q3, z in ((.305, .0), (.472, .02)):          # a stub of bone where a bar was broken off, a cord's end round it
             b = at(q3, s*.70, -.05)
             d = V(.10, -s*.42, -.05)
-            beasts.fang(m, b, d, .60, .078, old, "fifth", bend=(.07, 0, .04), blunt=.10, seed=int(q3*90), foot=(.34, .26, .19), body=(.62, .53, .40), tip=(.50, .41, .30))
+            beasts.fang(m, b, d, .60, .078, BEAST, "bone", bend=(.07, 0, .04), blunt=.10, seed=int(q3*90), foot=(.34, .26, .19), body=(.62, .53, .40), tip=(.50, .41, .30), rings=12, sides=14)
     _crown(m, at, -.42*l+.25, l*(END-.42)-.05, l)
     back = [p*(1, .985, .985) for p in P[1]]
     _door(m, back, door, .9, True)
@@ -1267,24 +1267,26 @@ def block(r=.21, high=.42, seed=0):
     n = 72
     A = np.linspace(0, 2*math.pi, n+1)
     wide = 1+.10*np.sin(2*A+ph[0])+.055*np.sin(3*A+ph[1])+.03*np.sin(7*A+ph[2])+.018*np.sin(17*A+ph[3])
-    splits = [(R.uniform(0, 6.3), R.uniform(.45, 1.1), R.uniform(.02, .05)) for _ in range(10)]
+    splits = [(R.uniform(0, 6.3), R.uniform(.45, 1.1), R.uniform(.007, .016)) for _ in range(5)]
     gap = np.array([[max(math.exp(-((math.atan2(math.sin(a-b-.10*math.sin(7*q+b)), math.cos(a-b-.10*math.sin(7*q+b)))*q)/w)**2)*min(1, max(0, (far-q)*6))*min(1, q*6) for b, far, w in splits) for a in A] for q in np.linspace(.02, 1, 17)])
     Q = np.linspace(.02, 1, 17)
     lip = lambda q: -.012*max(0, q-.90)/.10
     tilt = lambda x, y: .05*x+.03*y
-    G = np.array([[V(r*q*wide[j]*math.cos(a), r*q*wide[j]*math.sin(a), high+tilt(r*q*math.cos(a), r*q*math.sin(a))+lip(q)-.016*gap[i, j]+.0016*math.sin(70*q+1.5*math.sin(3*a+ph[4]))) for j, a in enumerate(A)] for i, q in enumerate(Q)])
+    G = np.array([[V(r*q*wide[j]*math.cos(a), r*q*wide[j]*math.sin(a), high+tilt(r*q*math.cos(a), r*q*math.sin(a))+lip(q)-.016*gap[i, j]+.0035*math.sin(3*a+5*q+ph[4])*q) for j, a in enumerate(A)] for i, q in enumerate(Q)])
     ring_ = .5+.5*np.sin(70*Q[:, None]+1.5*np.sin(3*A+ph[4])[None])
-    tone = (.62+.16*ring_+.12*np.sin(2*A+ph[5])[None])*(1-.80*gap)*np.interp(Q, [0, .1, .85, 1], [.7, 1., .95, .62])[:, None]
+    tone = (.70+.05*ring_+.12*np.sin(2*A+ph[5])[None])*(1-.80*gap)*np.interp(Q, [0, .1, .85, 1], [.7, 1., .95, .62])[:, None]
     top = WOOD
+    up_ = bool(np.cross(G[8, 1]-G[8, 0], G[9, 0]-G[8, 0])[2] < 0)
     v = top.v("board0", .5+.44*np.sin(A)[None]*Q[:, None])
-    m.grid(top.mat, G, np.stack([(.4+r*Q[:, None]*np.cos(A)[None])/top.metres, np.asarray(v)], -1), np.clip(tone[..., None]*np.array([.62, .54, .46]), 0, 1), True, flip=True)
+    m.grid(top.mat, G, np.stack([(.4+r*Q[:, None]*np.cos(A)[None])/top.metres, np.asarray(v)], -1), np.clip(tone[..., None]*np.array([.46, .39, .32]), 0, 1), True, flip=up_)
     z = np.r_[high, high*.97, high*.85, high*.62, high*.38, high*.16, 0]
     flare = np.array([1., 1.015, .99, .96, .97, 1.04, 1.12])
     furrow = np.abs(np.sin(9*A+ph[0]+.6*np.sin(4*A)))**.5
     S = np.array([[V(r*wide[j]*f*(1+.035*(furrow[j]-.6)*(i > 0)+.02*math.sin(5*a+4*h_+ph[1]))*math.cos(a), r*wide[j]*f*(1+.035*(furrow[j]-.6)*(i > 0)+.02*math.sin(5*a+4*h_+ph[1]))*math.sin(a), h_+(tilt(r*math.cos(a), r*math.sin(a))+lip(1) if i < 2 else 0)) for j, a in enumerate(A)] for i, (h_, f) in enumerate(zip(z, flare))])
+    out_ = bool(np.cross(S[3, 1]-S[3, 0], S[4, 0]-S[3, 0]) @ (S[3, 0]*(1, 1, 0)) < 0)
     vv = top.v("board1", .04+.92*np.abs((np.arange(n+1)/n*4) % 2-1))
     c = (.30+.55*furrow)[None]*np.array([.9, 1., 1., .95, .85, .7, .45])[:, None]
-    m.grid(top.mat, S, np.stack(np.broadcast_arrays((z/top.metres)[:, None], np.asarray(vv)[None]), -1), np.clip(c[..., None]*np.array([.66, .52, .40]), 0, 1), True)
+    m.grid(top.mat, S, np.stack(np.broadcast_arrays((z/top.metres)[:, None], np.asarray(vv)[None]), -1), np.clip(c[..., None]*np.array([.66, .52, .40]), 0, 1), True, flip=out_)
     a = ph[2]
     o = V(math.cos(a), math.sin(a), 0)
     works.pole(m, o*r*.75+Z*high*.80, o*r*1.85+Z*high*.96, .026, WOOD, sides=9, seed=seed, col=.62, taper=.7)
@@ -1305,8 +1307,10 @@ def spoils(w=1.7, high=2.0, seed=0, who=NAGA):
     works.pole(m, (-w/2-.20, -.06, high-.03), (w/2+.20, -.06, high-.02), .034, who.wood, seed=seed, sides=10, col=.85)
     bar = high-.03
     drop = lambda x, z, y=-.085: (craft.bind(m, V(x, -.06, bar), V(1, 0, 0), .036, 2, REED, .006, sides=6, col=.6), craft.rope(m, [V(x, -.095, bar), V(x+.004, y, (bar+z)/2), V(x, y, z)], .0052, REED, sides=4, tail=False, col=.70))
-    for x, z, kind, s2 in ((-.60, bar-.42, "cat", .22), (.36, bar-.30, "lizard", .23), (.70, bar-.38, "cat", .21)):
+    for x, z, kind, s2 in ((-.61, bar-.34, "helm", .098), (.30, bar-.26, "lizard", .22), (.70, bar-.30, "helm", .094)):
         drop(x, z)
+        if kind == "helm":
+            continue          # it is a model of its own: hang.helmet at the cord's end
         beastskull(m, V(x, -.07, z), V(.10*math.sin(x*9), -.40, -1), V(0, -1, .3), s2, kind, int(x*10)+20, .56, teeth=True, fine=.40)
     for x0 in (-.675, -.545):          # claws on a cord, in a ladder
         P = [V(x0+.012*math.sin(q*7+x0*9), -.085, bar-.56-.46*q) for q in np.linspace(0, 1, 9)]
@@ -1337,9 +1341,9 @@ def spoils(w=1.7, high=2.0, seed=0, who=NAGA):
     return m
 
 
-def drumseat(r=.20, high=.44, seed=2):
+def drumseat(r=.175, high=.44, seed=2):
     """A joint of a great backbone stood on its end to sit on: a smooth drum with a waist, a thick rim at head and foot, three blunt wings swelling out of it, its top dished by use."""
     m = Mesh()
-    joint(m, V(0, 0, high/2), Z, r, high, (0, 1, 0), ((90, .46, 21, .10, .78), (205, .40, 24, -.05, .72), (322, .44, 20, .05, .80)), 40, 18, np.array([.66, .58, .45]), seed, .05, "fifth", .30)
+    joint(m, V(0, 0, high/2), Z, r, high, (0, 1, 0), ((84, .70, 13, .55, .36), (150, .52, 12, -.60, .34), (205, .66, 14, .40, .40), (268, .40, 11, -.55, .34), (322, .74, 13, .15, .60)), 44, 22, np.array([.66, .58, .45]), seed, .06, "fifth", .44)
     m.solid((0, 0, high/2), (r*2.2, r*2.2, high))
     return m
