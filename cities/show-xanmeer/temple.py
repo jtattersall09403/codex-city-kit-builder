@@ -100,7 +100,9 @@ POOL = 4.1                       # how long its pool is, from its east wall
 
 def hall():
     P = Place('WaterHall', water=0.); h = 4.6; low = FL-DEEP; e = 2.5*U
-    P.put(outside.flags, (-W2, 0, FL), 0., w=round(8*U, 4), d=round(2*U, 4), size=1.3); P.put(outside.flags, (-W2, 9*U, FL), 0., w=round(8*U, 4), d=round(3*U, 4), size=1.19, seed=2, worn=1.45, joint=.016)
+    P.put(outside.flags, (-W2, 0, FL), 0., w=round(8*U, 4), d=round(2*U, 4), size=1.3)
+    for i in range(2):
+        P.put(ruins.split_flags, (-W2+i*4*U, 9*U, FL), w=round(4*U, 4), d=round(3*U, 4), seed=2+i)
     for y_ in (1.55*U, 9*U-.08): P.put(outside.paving, (-e-.3, y_, FL-.07), 0., w=round(5*U+.6, 4), d=round(.45*U+.08, 4), seed=7)      # under the joint of kerb, stair and floor
     for g in (-1, 1): P.put(outside.flags, (-W2 if g < 0 else e, 2*U, FL), 0., w=round(1.5*U, 4), d=round(7*U, 4), seed=3+g)
     P.put(outside.paving, (-e, 2*U, DEEP), 0., w=round(5*U, 4), d=round(7*U, 4), seed=5)

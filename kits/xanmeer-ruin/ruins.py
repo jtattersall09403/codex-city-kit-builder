@@ -368,3 +368,37 @@ def strangler(height=4.6, reach=2.74, lip=.46, width=.64, drop=1.8, seed=1):
     shade = (.81+.12*flute-.19*foot)[...,None]*(.98,.96,.81)
     m.grid(look.BARK.mat,np.stack([x,y,z],-1),uv,shade,flip=True)
     return m
+
+
+def split_flags(w=4*U, d=3*U, seed=1, size=1.15):
+    """Landing flags with moss in the bed and fissures from the arrises.
+    Each radial triangle fan in outside.flags is the top of one stone."""
+    from outside import flags
+    m = flags(w=w, d=d, size=size, seed=seed, worn=1.18, joint=.009,
+              earth=(.21,.24,.103))
+    rng = np.random.default_rng(seed)
+    for p, uv, colour, n in m.parts['XanTread']:
+        if not np.allclose(n[...,2], 1.):
+            continue
+        # Stain the perimeter. Carry a narrow jogged line from one edge
+        # towards the centre entirely on its own stone's plane.
+        edge = p[:,0]
+        centre = p[0,2]
+        growth = np.clip(.39+noise(p,6,seed)+noise(p,16,seed+2)*.46,0,1)
+        colour[:,:2] *= 1-growth.reshape(p.shape[:2])[:,:2,None]*(.56,.23,.69)
+        if rng.random() < .37:
+            continue
+        j = rng.integers(len(edge))
+        a,b = edge[j], edge[(j+1)%len(edge)]
+        q = np.linspace(0,1,10)
+        across = np.clip(.5+rng.normal(0,.16,len(q)),.07,.93)
+        base = a+(b-a)*across[:,None]
+        line = base+(centre-base)*q[:,None]
+        line[:,2] += .001
+        delta = np.gradient(line, axis=0)
+        normal = np.stack([-delta[:,1],delta[:,0],0*q],1)
+        normal /= np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1e-7)
+        rim = normal*(.001+.008*(1-q)**1.45)[:,None]
+        face = np.stack([line-rim,line+rim],1)
+        m.grid(SLAB,face,face[...,:2]/4, (.18,.19,.115),flip=True)
+    return m
