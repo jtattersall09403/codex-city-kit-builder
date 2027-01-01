@@ -163,7 +163,7 @@ def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick"
         i, j = k % 3, k//3
         a = V(w/2+.13+.115*i+.05*j, y0+.04+R.uniform(0, .05), .055+.092*j)
         b = a+V(R.uniform(-.02, .02), d-.14-R.uniform(0, .08), 0)
-        c = np.array([1., .90, .74])*R.uniform(.72, 1.)
+        c = np.array([1., .90, .74])*R.uniform(.68, .93)
         craft.member(m, a, b, .10, .085, WOOD, "beam%d" % (k % 2), arris=.022, up=unit(V(R.uniform(-.7, .7), 0, 1)), col=c, seed=k)
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, y0+.11, foot+.10], width=.22, light=True, fixture="the stove's fire mouth", light_at=[0, y0-.30, .45])]
@@ -241,7 +241,7 @@ def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, thr
     craft.member(m, (ha-.05, y0+.03, top-.105), (hb+.05, y0+.03, top-.105), .07, .022, IRON, "strap", arris=.003, col=RUST)
     for k in range(7):
         x, z = ha+.055+(k % 4)*.095+(.045 if k > 3 else 0), .048+.082*(k//4)
-        craft.member(m, V(x, y0-.02-R.uniform(0, .07), z), V(x+R.uniform(-.02, .02), ym-.08, z), .080, .072, WOOD, "beam0", arris=.016, up=unit(V(R.uniform(-.7, .7), 0, 1)), col=np.array([1., .86, .68])*R.uniform(.7, 1.), seed=k)
+        craft.member(m, V(x, y0-.02-R.uniform(0, .07), z), V(x+R.uniform(-.02, .02), ym-.08, z), .080, .072, WOOD, "beam0", arris=.016, up=unit(V(R.uniform(-.7, .7), 0, 1)), col=np.array([1., .86, .68])*R.uniform(.66, .93), seed=k)
     # kerb and ledge: cut stones, no two of a length
     pale = np.array([.56, .51, .46])
     ash = lambda P: np.clip(1-.55*glow(P), .25, 1)*pale

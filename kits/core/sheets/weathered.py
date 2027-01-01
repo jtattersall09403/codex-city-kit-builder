@@ -68,7 +68,7 @@ def blind(n=2048, seed=71, cane=.0068, tie=.060):
     t = np.abs(v % 1*2-1)          # the middle of a cane is 0, its edge 1
     thick = g.uniform(.80, .98, k)[j]
     round_ = np.sqrt(np.clip(1-(t/thick)**2, 0, 1))
-    hue = np.array([masonry.lin(a) for a in ((176, 138, 88), (150, 110, 66), (122, 86, 52), (196, 160, 108), (98, 70, 46))], "f4")[g.choice(5, k, p=(.36, .28, .14, .14, .08))]*g.uniform(.8, 1.15, (k, 1))
+    hue = np.array([masonry.lin(a) for a in ((166, 138, 100), (146, 116, 80), (120, 92, 64), (184, 158, 118), (98, 76, 54))], "f4")[g.choice(5, k, p=(.36, .28, .14, .14, .08))]*g.uniform(.8, 1.15, (k, 1))
     c = hue[j]*(1+.20*fine+.12*big)[..., None]
     knot = np.full((n, n), 9., "f4")
     at = g.uniform(0, 1, (k, 4))
