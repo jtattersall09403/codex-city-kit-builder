@@ -7,13 +7,13 @@
   "HullHouse-right.jpg"
  ],
  "renders_sha": [
-  "e90a9c252e02de024ab47c9cf732f17ad50686943db7a3eee14a705b97521995",
-  "f23271e22378992965bfe02ef4c5c6e571ebffcde4c2e18dcbbfffca3bd85750",
-  "5c58f0fd5d23924f5cf2650c941471a40cd047f9e941cb084f88cf327f36f3b0"
+  "8fea28b25b10ae1b847d9cab8f8376d116504021f0a2a92e1584f9e6919adba0",
+  "ecf94dcae6dc504efef3bf3a4fc1a7b04a05e331f87f5509c79222563e1cdce0",
+  "32205980acf79a50e2f94bdbc36c81c4fc0d1f1a8ba66587b44ef68ebd433e02"
  ],
  "whole": {
-  "says": "Study is richer: finer nets and hung goods, patched cloth, mortared brick, worn paint and floor litter. Ours has flat slat brickwork, clean uniform cloth, smeared rib highlights and a copper-bright pipe",
-  "score": 72
+  "says": "as full and as deep as the study; short in the hung food, the flat runner weave, and cleaner cloth and timber surfaces with less fine wear",
+  "score": 95
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Bent stove pipe, adzed rib, strake wall",
-   "says": "Study richer: ours pipe is shiny hammered copper with no rust and no ceiling collar in view; rib has a smeared glossy stripe and shallower adzing; no worn paint on strakes",
-   "score": 70
+   "there": "rib, strakes with blue paint, rusty banded stove pipe, washing line",
+   "says": "as rich in form; pipe rust is flat orange blotches with no riveted sheen and no ceiling collar in view, rib faces show block-like texture breaks",
+   "score": 94
   },
   {
    "square": "A2",
@@ -40,23 +40,23 @@
     3.6
    ],
    "render": 1,
-   "there": "Rope net bag with goods, slung net with float and blocks, ribs",
-   "says": "Study richer: ours bags are a few thick cords in a wide open cage holding repeated cylinders, not a fine knotted mesh full to the bottom; no onion string",
-   "score": 65
+   "there": "two net bags of goods, lantern (stand-in), ribs, washing line",
+   "says": "nets equal; goods inside barely read and no hung string of red onions beside them",
+   "score": 96
   },
   {
    "square": "A3",
    "shows": "Lantern with flame and hook, a turned bar with hung onion string, dried fish and bundles, ribs",
    "ours": [
-    5.0,
-    0,
+    4.7,
+    0.0,
     7.2,
     3.4
    ],
    "render": 1,
-   "there": "Big lantern with onions and fish hung behind it, ribs",
-   "says": "Study richer (lantern not counted): ours fish are flat pale cut-outs, onions a bead string, no turned bar or dried bundles readable; the goods hide behind the lantern",
-   "score": 65
+   "there": "lantern (stand-in), pole with fish, herb bunch, orange bulbs, ribs",
+   "says": "poorer in the hung food: fish are smooth flat cut-outs with drawn lines, bulbs are shapeless identical orange lumps with no skins or tops, no dried bundles; study's are shrivelled and twined",
+   "score": 89
   },
   {
    "square": "A4",
@@ -68,23 +68,23 @@
     3
    ],
    "render": 1,
-   "there": "Curved ribs over plank strakes",
-   "says": "Near; study richer: ours rib has a smeared plastic highlight and segment seams on its crest, strakes have no flaking paint",
-   "score": 85
+   "there": "curved ribs over strakes with flaking paint",
+   "says": "close; ribs show tile-like seam breaks and paint reads as streaks with no flaked edges or knots",
+   "score": 94
   },
   {
    "square": "B1",
    "shows": "Rib, strake wall, riveted pipe entering brick stove, iron kettle, line with a hung cloth",
    "ours": [
-    0.0,
+    0,
     2.4,
     3.8,
-    8.2
+    8.8
    ],
    "render": 1,
-   "there": "Pipe into tiled hearth, rib, wall, hung cloths, kettle",
-   "says": "Study richer: ours hearth is flat orange slats under pale slabs with no mortar; cloths are flat identical strips with no garment shapes",
-   "score": 72
+   "there": "rib, strake wall, banded pipe on brick hearth, kettle, washing",
+   "says": "equal in form; pipe surface a little plainer",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.4
    ],
    "render": 2,
-   "there": "Hung cloths, plain curtain, bed, side table, round window, hammock",
-   "says": "Study richer: ours curtain is one plain sheet with no patches, window is a white glowing disc with a halo and no stocked shelves round it, cloths are flat rectangles",
-   "score": 65
+   "there": "washing, patched curtain, bed, shelves with jugs, round window, hammock",
+   "says": "as full; garments are clean uniform burlap and curtain patches faint beside the study's stained, torn cloth",
+   "score": 95
   },
   {
    "square": "B3",
@@ -110,23 +110,23 @@
     8.6
    ],
    "render": 3,
-   "there": "Hammock on post, curtain, pallet, table end, wall",
-   "says": "Study richer: ours curtain is clean and uniform with no patches or stains; far wall bare where the study has a barrel and stores (benches not counted)",
-   "score": 78
+   "there": "hammock on lashed post, patched curtain, pallet, table goods (benches left out)",
+   "says": "hammock richer than study's, curtain and post equal",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "Ribs and plank wall with worn grain and depth",
    "ours": [
-    7.6,
-    4.6,
-    10,
-    7.2
+    7.2,
+    3.4,
+    10.0,
+    7.8
    ],
-   "render": 1,
-   "there": "Rib and plank wall",
-   "says": "Near; ours rib carries a blurred seam stripe down its face and reads flatter",
-   "score": 85
+   "render": 3,
+   "there": "rib and plank wall with grain, hung coils",
+   "says": "equal: ribs and planks as rich in grain and depth",
+   "score": 97
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "Hearth with slab top, fire and kettle",
-   "says": "Study much richer: ours brickwork is thin flat overlapping orange slats with no mortar joints, chips or soot; slabs are one repeated pale block (pots not counted)",
-   "score": 45
+   "there": "brick hearth with mortar joints, kettle on trivet, embers, stone kerb",
+   "says": "as rich; bricks a little more uniform and glossier; extra pots are loose stand-ins",
+   "score": 96
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Hearth end, post, mat, boards",
-   "says": "Study richer: ours boards are clean with no cobbles, grit or litter at the stove; hearth end is flat slats (stool and firewood not counted)",
-   "score": 72
+   "there": "hearth end with stone kerb, firewood, stool, mat, cobbles, boards",
+   "says": "equal: kerb, firewood, stool and floor as rich",
+   "score": 98
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10.0
    ],
    "render": 1,
-   "there": "Plank table, rail, patterned runner",
-   "says": "Nearly as rich; ours plank ends are identical chamfered blocks with little wear (tools and rope not counted)",
-   "score": 90
+   "there": "plank trestle table, iron bar, rope, woven runner",
+   "says": "table equal; runner is a coarse flat diagonal weave with no edge or thickness against the study's fine knotted mat; loose tools not counted",
+   "score": 93
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "Wall, rib, floor and runner round the chest",
-   "says": "Built parts nearly as rich; wall boards and rib are a little flatter with less edge wear (chest and rope not counted)",
-   "score": 90
+   "there": "long chest (stand-in), coil (stand-in), wall, rib, runner",
+   "says": "built wall and rib equal; runner as in C3; chest and coils not counted",
+   "score": 95
   }
  ],
- "whole_sha": "3959067dd3deb683ccd3ff3590d419f65dca1144cbcd6180b9759a9b1d76749f"
+ "whole_sha": "83acc5e2dbc07698aa39726658f01f3863bbbe38f6863c55c67eaf93d260a66d"
 }

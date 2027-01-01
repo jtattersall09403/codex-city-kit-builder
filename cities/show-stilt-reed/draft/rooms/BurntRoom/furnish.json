@@ -6,22 +6,29 @@
  "narrow": [],
  "fixed": {
   "ARGSrdDBurntRoomTools": "dressing, part of the building: the splitter's tools 1, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 2, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a straw tick, a pillow and a rust-red blanket 2, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 3, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, and chips 7, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomMat": "dressing, part of the building: a mat 8, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomSticks": "dressing, part of the building: split props tied for the fire 9, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomTub": "dressing, part of the building: the quenching tub 10, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 11, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
-  "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainL": "dressing, part of the building: the chain out of the mine 7, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainLCords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainR": "dressing, part of the building: the chain out of the mine 9, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainRCords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainE": "dressing, part of the building: the chain out of the mine 11, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainECords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, and chips 13, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomSticks": "dressing, part of the building: split props tied for the fire 14, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomTub": "dressing, part of the building: the quenching tub 15, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 16, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 0, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion1": "dressing, part of the building: onion 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 13, tied, sewn or pegged where it is"
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion0": "dressing, part of the building: onion 4, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 17, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomApron": "dressing, part of the building: his apron, on its nail 18, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 19, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -38,8 +45,8 @@
    "owner": "the smith's family",
    "lock": 1,
    "pose": [
-    -0.32,
-    -1.413,
+    -0.334,
+    -1.433,
     0.0,
     3.185
    ],
@@ -56,8 +63,8 @@
    },
    "why": "one bowl each",
    "pose": [
-    -1.821,
-    0.328,
+    -1.831,
+    0.358,
     0.0,
     1.571
    ],
@@ -75,8 +82,8 @@
    "why": "his",
    "user": "the glass-splitter",
    "pose": [
-    -1.059,
-    0.328,
+    -1.069,
+    0.358,
     0.0,
     1.571
    ],
@@ -94,7 +101,7 @@
    "why": "water: a hot flake goes in it",
    "pose": [
     1.387,
-    1.479,
+    1.495,
     0.0,
     0.0
    ],
@@ -114,31 +121,12 @@
    },
    "why": "over the table",
    "pose": [
-    0.489,
+    0.678,
     -0.24,
     1.95,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "board",
-   "piece": "smith's tool board",
-   "role": "dressing",
-   "put": {
-    "hung": "e",
-    "in": "zone:A",
-    "along": 0.28,
-    "height": 1.55
-   },
-   "why": "tongs and wedges",
-   "pose": [
-    2.158,
-    0.922,
-    1.242,
-    4.712
-   ],
-   "form": "ArgoniaOwn.esp:0F70F2"
   },
   {
    "id": "wood",
@@ -171,7 +159,7 @@
    "why": "a cord for each who went down",
    "pose": [
     1.48,
-    -1.66,
+    -1.667,
     1.375,
     3.142
    ],
@@ -212,23 +200,6 @@
     "Skyrim.esm:05CAE0"
    ],
    "why": "chowder and a beaker, and the tongs he forgot"
-  },
-  {
-   "id": "pallet-1",
-   "piece": "sleeping pallet",
-   "role": "bed",
-   "put": {
-    "fills": "berth"
-   },
-   "why": "the family sleeps in turns",
-   "user": "the glass-splitter",
-   "pose": [
-    1.15,
-    -1.25,
-    0.279,
-    4.712
-   ],
-   "form": "ware:ReedPallet"
   },
   {
    "id": "knives-goods",

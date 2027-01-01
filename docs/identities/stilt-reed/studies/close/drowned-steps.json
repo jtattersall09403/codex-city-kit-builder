@@ -1,19 +1,21 @@
 {
- "leave": "glowing shapes under the water",
+ "leave": "glowing shapes under the water; what lies under the water: the explorer's water hides it, it is judged in the picture from below",
  "study_sha": "041bc7f8a82cb99e247c5621bf7ba72b17ac5b30dd9b8be7d398e1ec853dc97e",
  "renders": [
   "steps.jpg",
   "steps-left.jpg",
-  "steps-right.jpg"
+  "steps-right.jpg",
+  "steps-under.jpg"
  ],
  "renders_sha": [
-  "b7721de02ea458c4f27d1076d09e283f3732a261f7913aaf52dad5e6f5aeacf2",
-  "444ce4d521f07581e3db3fc5b19929aafb7acf2a8cbafaf7ed3d1a2af9072ca8",
-  "c626b1d362ffeac77aa63ed8eebcc4929513dc3fdaedbfe1f52aba93c16d5860"
+  "4af54d3efccd9c71991bd2f9c86b560578cdc7f246ef3d9c0329cf84259e36d4",
+  "3aacb0983e6005f3c6309268891f241ac025376ec55fcc848ad72c4379703da1",
+  "54d05f471f1981c04da09aba766080bace696c2a7bb84e0b65503bffb3fa9d19",
+  "3039ce73cf841050f208b4fa03aacd856835345c7a2d3d7209d4331d2c097d53"
  ],
  "whole": {
-  "says": "buildings, stilts and stall are as rich as the study; the foreground ruins are floating comb-toothed slab rows and smooth lumps where the study has laid foundation walls",
-  "score": 85
+  "says": "Buildings, stilts, stall, boats and statues equal the study. Poorer: the foreground stone blocks are plain, like-shaped cuboids against irregular rocks, and the drowned ruin from below is bare of rubble and varied growth.",
+  "score": 95
  },
  "squares": [
   {
@@ -26,8 +28,8 @@
     2.2
    ],
    "render": 2,
-   "there": "tower thatch eave, wall, window awning",
-   "says": "ours richer in thatch, soffit and awning",
+   "there": "tower thatch eave, soffit, plaster wall, shutter",
+   "says": "Thatch courses, soffit and plaster as rich as the study or richer. Sky not counted.",
    "score": 100
   },
   {
@@ -36,13 +38,13 @@
    "ours": [
     2.2,
     1.4,
-    5.0,
+    5.2,
     4.2
    ],
    "render": 1,
-   "there": "tower roof, windows, second cone",
-   "says": "thatch and windows equal; our tower finial is a jumble of small pale parts, less crisp",
-   "score": 97
+   "there": "tower thatch roof, finials, shuttered window, second cone",
+   "says": "Stepped thatch, finials, shutter and plaster equal or richer.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -55,16 +57,16 @@
    ],
    "render": 1,
    "there": "thatch cone with finial",
-   "says": "thatch layering equal or richer",
-   "score": 98
+   "says": "Layered fringed thatch and finial as rich as the study.",
+   "score": 99
   },
   {
    "square": "A4",
    "shows": "sky and far tree tops",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "sky and far trees only",
+   "there": "no pair",
+   "says": "Only sky and far tree tops: not counted.",
    "score": null
   },
   {
@@ -77,8 +79,8 @@
     9.2
    ],
    "render": 2,
-   "there": "deck corner with jars, lattice, stilts, mooring post",
-   "says": "ours as rich: patterned jars, lattice, lashed stilts",
+   "there": "deck with patterned jars, rail, netting, stilts, mooring post",
+   "says": "Deck pieces equal, jars painted and netting present; tree and bank not counted.",
    "score": 100
   },
   {
@@ -86,14 +88,14 @@
    "shows": "tower, stilted deck with braces, lamp, lit hut wall and door, brick ruin with arch",
    "ours": [
     4.2,
-    1.2,
-    9.8,
+    1.0,
+    9.9,
     9.4
    ],
    "render": 2,
-   "there": "tower, deck, braces, lit hut, brick ruin",
-   "says": "structure equal; our ruin carries a flat blank plaster slab and the lit reed wall burns out flat by the lamp",
-   "score": 92
+   "there": "tower, stilted deck, braces, hut wall and door, brick ruin with round opening",
+   "says": "Equal: same depth of timber, cloths, plaster and brick; light not counted.",
+   "score": 99
   },
   {
    "square": "B3",
@@ -105,80 +107,80 @@
     9.8
    ],
    "render": 3,
-   "there": "deck with cloths, stair, column, ruin",
-   "says": "equal dressing; our column capital has a black wavy slit as if loose, and the quoin blocks behind stand as a detached stack",
-   "score": 93
+   "there": "deck with cloths and pots, carved post, stair, stone column, ruin",
+   "says": "Ours as rich; post and column carving a little richer than the study.",
+   "score": 100
   },
   {
    "square": "B4",
    "shows": "market stall with awning, woven counter, baskets, drying rack, pink ruin",
    "ours": [
     4.6,
-    5.0,
+    4.9,
     9.8,
     8.4
    ],
    "render": 3,
-   "there": "stall with awning, woven counter, drying fish, baskets",
-   "says": "as full and detailed; the heap beside the basket is a dark shapeless lump",
-   "score": 96
+   "there": "stall with awning, woven counter, baskets, fish drying rack, lamps, pink ruin",
+   "says": "Ours as full or fuller than the study stall and rack.",
+   "score": 100
   },
   {
    "square": "C1",
    "shows": "water with sunken stones seen through it, post stumps",
    "ours": [
     0,
-    6.0,
-    3.0,
-    9.8
+    1.0,
+    4.2,
+    8.0
    ],
-   "render": 1,
-   "there": "statues, stacked slabs, boulders in water",
-   "says": "study's stones lie sunk and bedded; ours are smooth repeated lumps and slabs with a comb-toothed dark underside that seem to float",
-   "score": 65
+   "render": 4,
+   "there": "submerged masonry wall with capstones and hanging weed blades, seen from below",
+   "says": "Ours has coursed blocks with pitted faces; poorer in what lies about: one kind of flat black leaf blade in rows, no stones or plants on the bed, which is lost in murk.",
+   "score": 90
   },
   {
    "square": "C2",
    "shows": "sunken stone foundation walls with slabs and rubble, post stumps",
    "ours": [
-    0.0,
-    6.4,
-    5.6,
-    9.6
+    3.8,
+    1.2,
+    9.4,
+    8.6
    ],
-   "render": 1,
-   "there": "rows of slabs and boulders, post stump",
-   "says": "study has a fitted foundation wall with worn joints, rubble and weed; ours are disconnected floating rows with comb teeth",
-   "score": 55
+   "render": 4,
+   "there": "submerged coursed walls with capstones, weed blades, dim rubble below",
+   "says": "Study has slabs, loose rocks, weed clumps and silt bed in view; ours is sheer repeated block courses, flat black blade tufts at one height, rubble barely seen, no post stumps or slabs.",
+   "score": 87
   },
   {
    "square": "C3",
    "shows": "moored rowing boat with ropes, stone column, sunken stones",
    "ours": [
-    5.1,
+    1.3,
     5.5,
-    7.7,
-    9.6
+    5.1,
+    10
    ],
-   "render": 1,
-   "there": "column, moored boat with rope, open water",
-   "says": "boat and column equal; no sunken stones or weed beneath, the lower half is bare",
-   "score": 86
+   "render": 3,
+   "there": "stone column, carved post, moored boat with rope",
+   "says": "Boat, column and rope equal or richer; the sunken stones are judged from below.",
+   "score": 100
   },
   {
    "square": "C4",
    "shows": "plank steps into water, long boat, rocks, dock posts",
    "ours": [
     6.3,
-    7.6,
+    7.4,
     10.0,
-    9.8
+    10.0
    ],
    "render": 3,
-   "there": "plank steps, dock posts, end of long boat",
-   "says": "our treads are thin identical slats with no wear or growth at the waterline, the long boat barely shows and there are no rocks",
-   "score": 86
+   "there": "plank steps into water, long boat, dock posts",
+   "says": "Steps, boat and posts equal in grain and wear; sunken rocks judged from below.",
+   "score": 100
   }
  ],
- "whole_sha": "929a7a7576aa4718916fcbc1ac0beb7baa0ecfa2f3c196d27a687545aa0ff902"
+ "whole_sha": "674dae320e3c881bbe7a2350290b5fb21cfbe6692e16aee55efbbc079871571c"
 }

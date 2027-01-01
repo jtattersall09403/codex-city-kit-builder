@@ -71,6 +71,15 @@ class City:
         if p is None: self.wrong.append(f'{key}: placed, but no model of that name is in draft/Data'); return []
         return readback.dressed(p)
 
+    def mine(self):
+        """The loose things that the city's kits made themselves (kits/<kit>/items.json), by the id a room's goods give."""
+        out = {}
+        for f in [self.at/'items.json', *sorted((self.at.parents[1]/'kits').glob('*/items.json'))]:
+            for q in load(f, []):
+                stem = Path(str(q.get('model') or '').replace('\\', '/')).stem
+                if self.file(stem): out[f"{f.parent.name}:{q['id']}"] = dict(name=q['name'].lower(), kind=q.get('kind', 'misc'), size=q['size'], stem=stem.lower(), shapes=lambda stem=stem: self.shapes(stem))
+        return out
+
     def _solid(self, key): p = self.file(key); return readback.model(p)['solid'] if p else np.zeros((0, 3, 3))
 
 
@@ -89,6 +98,29 @@ class Space:
             for s in S:
                 if s['cut'] is None and s['glow'] == 0. or s['cut'] is not None and key.startswith('plant:tree'): T.append(move(M, s['P'])[s['I']]); C.append(s['C'][s['I']].mean(1))
         return (np.concatenate(T).astype('f4'), np.concatenate(C)) if T else (np.zeros((0, 3, 3), 'f4'), np.zeros((0, 3)))
+
+
+def under_pots(space):
+    """A flame ends at what hangs over it, a pot above all: its height is brought down to the lowest thing over its middle that stands clear of the wood
+    and is as broad as a pot."""
+    F = [f for f in space.fires if f['kind'] not in ('candle', 'lantern', 'torch', 'smoke', 'brazier', 'coals') and f['high'] > .2]
+    for f in F:
+        at = np.array(f['at'], float); r = .1; over = [9.]*5
+        for key, S, M in space.parts:
+            for s in S:
+                if 'charred' in key or re.search(r'wood|char|\\effects\\', s['sheet']): continue       # the wood of the fire itself
+                P = move(M, s['P']); lo, hi = P.min(0), P.max(0)
+                if (lo[:2] > at[:2]+r).any() or (hi[:2] < at[:2]-r).any() or lo[2] > at[2]+f['high'] or hi[2] < at[2]+.15: continue
+                T = P[s['I']]; a, e, g = T[:, 0], T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; d = e[:, 0]*g[:, 1]-e[:, 1]*g[:, 0]; ok = np.abs(d) > 1e-9; a, e, g, d = a[ok], e[ok], g[ok], d[ok]
+                for n, (x, y) in enumerate(((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))):
+                    q = at[:2]+(x, y)-a[:, :2]; u = (q[:, 0]*g[:, 1]-q[:, 1]*g[:, 0])/d; v = (e[:, 0]*q[:, 1]-e[:, 1]*q[:, 0])/d; z = (a[:, 2]+u*e[:, 2]+v*g[:, 2])[(u >= 0) & (v >= 0) & (u+v <= 1)]-at[2]; z = z[z > .15]
+                    if len(z): over[n] = min(over[n], float(z.min()))
+        if max(over) >= f['high']: continue
+        f['high'] = round(max(.15, min(over)), 3)
+        for n, (key, S, M) in enumerate(space.parts):                                   # and the wood lies lower, under the pot
+            if not any('\\effects\\' in s['sheet'] for s in S) or np.hypot(*(M[:2, 3]-at[:2])) > .3: continue
+            top = max(float(move(M, s['P'])[:, 2].max()) for s in S)-at[2]
+            if top > min(over)-.02: space.parts[n] = (key, S, np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, (min(over)-.02)/top, at[2]*(1-(min(over)-.02)/top)], [0, 0, 0, 1.]])@M)
 
 
 def mirrored(M): return np.linalg.det(M[:3, :3]) < 0
@@ -121,7 +153,7 @@ def pack(space, mats):
                 loose.setdefault((mat(s), *c), []).append((P, s['UV'], N, s['C'], I))
     for (m, *_), L in loose.items():
         o = np.cumsum([0]+[len(q[0]) for q in L]); mesh(m, *(np.concatenate([q[j] for q in L]) for j in range(4)), np.concatenate([q[4]+a for q, a in zip(L, o)]))
-    out = dict(name=space.name, meshes=rows, triangles=tris, lights=space.lights, fires=space.fires, **space.extra)
+    under_pots(space); out = dict(name=space.name, meshes=rows, triangles=tris, lights=space.lights, fires=space.fires, **space.extra)
     if space.walls:
         W = np.concatenate(space.walls); a = np.linalg.norm(np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]), axis=1); W = W[a > 1e-5]; P, I = np.unique(np.round(W.reshape(-1, 3), 3), axis=0, return_inverse=True); out['solid'] = dict(v=put(P.astype('<f4')), nv=len(P), i=put(I.ravel().astype('<u4')), ni=int(I.size))
     if out.get('land') and out['land'].get('foot'): out['land']['foot']['at'] = put(out['land']['foot']['at'])
@@ -129,7 +161,7 @@ def pack(space, mats):
         if k in out and out[k]:
             for q, a in list(out[k].items()):
                 if isinstance(a, np.ndarray): out[k][q] = put(a)
-    return gzip.compress(buf.getvalue(), 6), out
+    return gzip.compress(buf.getvalue(), 6, mtime=0), out
 
 
 # ---- light ------------------------------------------------------------------------------------------------------------------------
@@ -314,6 +346,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
 def logs(shop, space, fires, metres):
     """The wood on a hearth: the game's own flame brings its logs, so here ours lie under it."""
     for n, f in enumerate(fires):
+        if f.get('kind') == 'hearth' and not f.get('own_logs') and shop.library and (k := shop.library.key('piece', 'hearth logs')): s = float(f.get('width') or 1.37)/1.37; shop.made.setdefault(k, shop.library.shapes(k)); space.add(k, shop.made[k], turn(f.get('yaw') or 0., metres(f['at']))@np.diag((s, s, s, 1.))); continue          # the bed of the flame's own model is 1.37 m wide
         if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('charred', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
 
 
@@ -330,7 +363,7 @@ def moved(S):
 def scene(city, S, out, shop=None):
     """Packs one row of scenes.json. Returns its scene.json."""
     S = moved(S)
-    out = Path(out)/S['id']; out.mkdir(parents=True, exist_ok=True); [p.unlink() for p in out.glob('*.bin')]; d = city.draft; centre = np.array(S['centre'][:2], float); radius = float(S['radius']); O = np.array([*centre, 0.]); make = S.get('props') or guess(city, S); shop = props.Shop(make); mats = {}
+    out = Path(out)/S['id']; out.mkdir(parents=True, exist_ok=True); [p.unlink() for p in out.glob('*.bin')]; d = city.draft; centre = np.array(S['centre'][:2], float); radius = float(S['radius']); O = np.array([*centre, 0.]); make = S.get('props') or guess(city, S); shop = props.Shop(make); shop.mine = city.mine(); mats = {}
     local = lambda p: (np.asarray(p, float)-O).round(3).tolist(); world = lambda p: (city.metres(p)-O).round(3).tolist()
     W = Space('world'); reach = {}; seen = 0
     for r in city.refs:
@@ -423,7 +456,7 @@ def unit(rec):
 def room(city, shop, name, S):
     f = city.draft/'rooms'/name; rec = load(f/'room.json', {})
     if not rec: city.wrong.append(f"{S['id']}: rooms/{name}/room.json is not there"); return None, 0
-    R = Space(name); each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
+    R = Space(name); shop.standing = {str(r.get('mesh')).lower() for r in rec.get('refs') or []}; each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
     for r in rec.get('refs') or []:
         if not r.get('mesh'): continue
         R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.)*(1 if each == 1 else -1), np.array(r['position'][:3], float)/each, float(r.get('scale') or 1.)), city.solid(r['mesh']))

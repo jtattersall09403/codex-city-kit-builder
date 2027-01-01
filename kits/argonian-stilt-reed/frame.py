@@ -285,7 +285,7 @@ def mooring(high=1.3, foot=-3., who=RIVER, seed=0):
     """A mooring post with its rope and, for a people that has one, its mark at the head. z = 0 is the deck it stands by."""
     m = Mesh()
     b = pile(m, 0, 0, high, foot, .15, who, foot+2., seed=seed)
-    craft.bind(m, (0, 0, high-.35), Z, .15, 5, REED, .022)
+    craft.bind(m, (0, 0, high-.32), Z, .140, 5, REED, .014, sides=10)
     head(m, b, .15, who, seed)
     return m
 

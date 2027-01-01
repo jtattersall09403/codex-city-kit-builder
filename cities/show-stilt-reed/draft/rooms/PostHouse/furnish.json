@@ -5,16 +5,18 @@
  "whose": "the gar-hunters",
  "narrow": [],
  "fixed": {
-  "ARGSrdDPostHouseMatFloor": "dressing, part of the building: a mat for cold feet 1, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseBlankHam": "dressing, part of the building: a blanket left in the net bed 2, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 3, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: two eel creels 5, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 6, tied, sewn or pegged where it is",
-  "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
-  "ARGSrdHungFish1": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
-  "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseFishCords": "dressing, part of the building: its cords 7, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseRibs0": "dressing, part of the building: the withies of the walls 1, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseRibs1": "dressing, part of the building: the withies of the walls 2, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseMatFloor": "dressing, part of the building: a rug for cold feet 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 4, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 5, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: two eel creels 6, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 7, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 0, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
+  "ARGSrdHungFish2": "dressing, part of the building: fish 2, tied, sewn or pegged where it is",
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungFish4": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseGourds": "dressing, part of the building: cork wheels on their line 8, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseCoil": "dressing, part of the building: a line made up on its peg 9, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseShelfE": "dressing, part of the building: all they want within reach 10, tied, sewn or pegged where it is",
@@ -24,9 +26,10 @@
   "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 14, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 15, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 16, tied, sewn or pegged where it is",
-  "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb3": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 17, tied, sewn or pegged where it is",
   "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 18, tied, sewn or pegged where it is"
  },
@@ -45,10 +48,10 @@
    "lock": 3,
    "owner": "the gar-hunters",
    "pose": [
-    -1.492,
-    0.102,
+    -1.472,
+    0.067,
     0.0,
-    1.532
+    1.571
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -64,10 +67,10 @@
    "why": "where the watch is kept",
    "user": "the elder brother",
    "pose": [
-    -0.533,
-    0.064,
+    -0.512,
+    0.067,
     0.0,
-    1.532
+    1.571
    ],
    "form": "King of the Murkmire.esp:08EAD4"
   },
@@ -103,10 +106,10 @@
    },
    "why": "water",
    "pose": [
-    -1.581,
-    0.818,
+    -1.572,
+    0.837,
     0.0,
-    1.571
+    1.493
    ],
    "form": "King of the Murkmire.esp:0A3261"
   },
@@ -148,7 +151,7 @@
    "wide": 0.6,
    "pose": [
     1.203,
-    -1.02,
+    -0.84,
     0.0,
     4.7124
    ]
@@ -161,8 +164,9 @@
    },
    "goods": "tools",
    "owner": "the gar-hunters",
-   "amount": "some",
+   "amount": "full",
    "items": [
+    "Skyrim.esm:0319E3",
     "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
     "Skyrim.esm:0800E4",
     "King of the Murkmire.esp:080CB0",

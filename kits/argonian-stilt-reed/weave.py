@@ -264,16 +264,18 @@ def coal(m, p, r, hot=.6, seed=0, ash=.3):
     m.poly(DARK.mat, hi, None, grey)
 
 
-def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
+def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.), low=False):
     """A bed of live coals under ash, w by d across, its foot at z, with `logs` burnt through laid into it: lite/hearth.py, drawn out to the tray it lies in."""
-    from stock import COAL
+    from stock import ASHES, COAL
     from lite import hearth
     f, k = Mesh(), min(w, d)
-    hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
-    lo, hi = sorted(float(COAL.v("coals", q)) for q in (0, 1))
-    for rows in f.parts.values():
-        rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.40, .165, .065]), .22), N) for P, uv, c, N in rows]
-    m.add(f, (*at, z), 0., (w/k, d/k, 1.), tint=.34)          # its own light falls on it from a hand away: ash as pale as ash reads as snow
+    stk = ASHES if low else COAL
+    hearth.fire(f, (0, 0, 0), k/2/1.14, stk, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
+    if low:          # a fire that has sunk, in a dark hut: its own light falls on it from a hand away, and ash as pale as ash reads as snow
+        lo, hi = sorted(float(stk.v("coals", q)) for q in (0, 1))
+        for rows in f.parts.values():
+            rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.40, .165, .065]), .22), N) for P, uv, c, N in rows]
+    m.add(f, (*at, z), 0., (w/k, d/k, 1.), **(dict(tint=.34) if low else {}))
 
 
 def billet(m, a, b, r, seed=0, col=(1., .84, .62), stock=None):

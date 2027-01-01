@@ -2,7 +2,7 @@
 
 *Written by `python tools/register.py page` from `kits/register.json` and from each branch. Change those, not this page.*
 
-A kit is one set of parts that builds a place, a family of places, their furnishing or their roads. Before you start one, or make anything for one, read what is already shared here. Then follow "Starting a kit" in [the light kit](light-kit.md).
+A kit is one set of parts that combines into many places. It may be made for one place first, a great city above all, and is never made for that place alone. Before you start one, or make anything for one, read what is already shared here. Then follow "Starting a kit" in [the light kit](light-kit.md).
 
 ## What is shared, and how far
 
@@ -12,8 +12,8 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | b. Recipes | Timber, stone, plaster, metal, straw and rope, tiles, glass, cloth, leaves: `kits/core/sheets` | Every kit uses them with its own settings, so no two walls match |
 | b. Solved coverings | Thatch, reed walls, mats, wattle, boards, shingles, rope, moss and the rest of [solved materials](solved-materials.md): one call each | Call it first, for every surface. A covering laid by hand fails the check |
 | c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |
-| d. Family | Parts shared inside one family of kits | Only by the kits of that family |
-| e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |
+| d. Lent | Parts of one kit that other places share: a family's, or a city's (its `parts` and `lends`) | By every place that shares that identity, material or way of building, in new combinations |
+| e. Own | The finished landmark, the plan and the emblems that give a place its outline and character | Never copied whole. What they are put together from is lent like any other part |
 | f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |
 
 ## Families of buildings
@@ -21,7 +21,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | Kit | Look | State | Places | Its own |
 | --- | --- | --- | --- | --- |
 | ![Imperial frontier (the Gideon kit)](images/kits/imperial-frontier.jpg)<br>**Imperial frontier (the Gideon kit)** | Brick, ashlar and ochre plaster patched with reed; drains everywhere; an Argonian water district leaning on the walls | taken in | 48 | an Imperial city that has given up on the marsh |
-| ![Argonian stilt and reed](images/kits/argonian-stilt-reed.jpg)<br>**Argonian stilt and reed** | Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights | planned | 69 | a town that is never on the ground |
+| ![Argonian stilt and reed](images/kits/argonian-stilt-reed.jpg)<br>**Argonian stilt and reed** | Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights | in work, `kits/id-stilt-reed` | 69 | a town that is never on the ground |
 | ![Red-clay mound](images/kits/red-clay-mound.jpg)<br>**Red-clay mound** | Red clay houses shaped out of terraced mounds, bright against the green marsh | planned | 19 | buildings made from the ground they stand on |
 | ![Xanmeer stone](images/kits/xanmeer-stone.jpg)<br>**Xanmeer stone** | Stepped pyramids and terraces of pale weathered stone with carved bands, moss and creepers | in work, `build/tsonac-exterior` | 19 | stepped pyramids that the Argonians built themselves |
 | ![Kothringi stone](images/kits/kothringi-stone.jpg)<br>**Kothringi stone** | Round fieldstone towers, rings and ship halls hung with chimes | planned | 19 | a ruined town that is an instrument |
@@ -93,6 +93,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
+| Argonian stilt and reed | dds, mesh, nif, shade, show | none | beast, chart, cloth, embers, fibre, field, glass, goods, hide, hung, masonry, metal, net, plaster, roof, soil, strand, weathered, weave, wild, wood | beasts, carving, cost, cover, craft, drape, fire, grown, hearth, hoist, hollow, ironwork, joinery, netting, parts, plants, sculpt, tideline, wares, works | cloth (1); fibre (1); glass (1); leaves (4); stone (5); tiles (2); timber (2); gear (4); openings (3); roofs (1); weather (2) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
@@ -115,7 +116,22 @@ Any place may use these. Look here first. Make a new one only where none looks r
 
 The last column counts functions whose names say they do a job a shared file does. `python tools/register.py uptake <kit>` lists them with their lines and the file to use.
 
-## What is each kit's own, and never used elsewhere
+## What each city lends to other places
+
+* **Argonian stilt and reed**: houses on piles, walks, ladders, jetties and water gear, for every people that lives over water; sunken villas and the arcaded brick quay, for drowned Imperial coast towns and river stores; burnt galleries and headframes, for mines and towns that burnt; hull houses and slips, for wreckers, pirates and boat builders; bone posts, skull rooms and sewn hides, for Naga camps and hunters of great beasts; trodden mud, shore litter and worn household things, for any poor or wet place.
+* **Gideon**: Imperial town building for every place of the Empire or its heirs: brick, ashlar and plaster walls, arches, gates, towers, joinery with turned finials, drains, quays; the reed water district's patched and leaning fronts, for any poor quarter against a wall.
+* **Giovesse**: castle walls, hall and undercroft, whole and breached, for Imperial keeps and ruins.
+* **Gideon South Watch**: the signal tower, its landing and its cellar, straight or leaning, for Imperial watches and lighthouses.
+* **Tsonac, outside**: terraces, tiers, stairs, paving, carved and painted bands and creepers, for every Stone-Sleeper town and any xanmeer that is lived in; the carvers’ quay and its gear, for quarries and stone landings.
+* **Tsonac, inside**: stone rooms, light wells, smoked ceilings, carved bands and corner heads, for the rooms of any xanmeer town.
+* **Thorn, outside**: pale walls, flared roofs, gilded towers, banners and covered streets, for places authored to share Thorn’s style or a part of it; the reed stilt row, for reed quarters on a shore.
+* **Thorn, inside**: limewashed rooms, dark red timber, fretwork screens, bronze lamps and woven reed, for the rooms of places that share Thorn’s style and for Dunmer households of the border.
+* **Ysan**: carved giant stonework, a last arch and its scaffold, for broken statues and unfinished work in xanmeer country.
+* **Highwater**: great leaves on stalks, plank links and hanging moss, for other places built on or under giant plants.
+* **Teel-Fen**: living root shaped into figures, shells and hollow bodies, for places of root and Hist that went wrong.
+* **Fort Thornmoth**: tiled towers, battlements and a river stair, with their reed mending, for broken Imperial forts held by Argonians.
+
+## What is each kit's own, and never copied whole
 
 * **Gideon**: its cranes and boats; the carved lotus arch and water spouts of the castle gate; the arena; the East Bridge; its 21 sign emblems and banners.
 * **Giovesse**: the breached keep and its undercroft.

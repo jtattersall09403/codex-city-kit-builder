@@ -12,8 +12,8 @@
   "e07c015de1bd10491b19664a050139c8a5bcbcb1f16c6d5c0188bdeba9207da1"
  ],
  "whole": {
-  "says": "Ours is as crowded and well built. The study has more fine goods on the table, heavier worn surfaces and better modelled small things. Ours has flat hung hides and smooth props.",
-  "score": 87
+  "says": "as rich and detailed a hut as the study",
+  "score": 98
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "ring pole and rafter with paint, rope binding, stitched hide, tooth string, tool rail",
-   "says": "Equal, slightly fuller in ours; painted bands are thinner and flatter.",
-   "score": 93
+   "there": "rafter, painted ring pole, rope binding, scale hide with stitches, peg rail, window",
+   "says": "equal in scale-hide depth, timber, rope and stitching; our painted marks are a little fainter",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "posts, rope strings with bones and skulls, feather bundles",
-   "says": "As full. Feathers are flat hard blades and the posts have less paint.",
-   "score": 92
+   "there": "posts, pole, feather bundles, bone, skull and tooth strings",
+   "says": "ours is as rich or richer: feather bundles, skulls, bones and tooth strings with more depth than the study's",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4
    ],
    "render": 1,
-   "there": "feather bundles, skull and tooth strings, horned mask, cords",
-   "says": "As full. Feathers are flat; the mask has shallower carving.",
-   "score": 90
+   "there": "feather bundles, bone string, horned mask, cords, posts",
+   "says": "nearly equal: feathers, bones and mask are as full; our cord charms are a little thinner in form",
+   "score": 97
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter joint, painted poles, rope, stitched hide, tooth string",
-   "says": "Equal structure; paint bands and hide seams are a little thinner.",
-   "score": 93
+   "there": "rafter joint, painted pole, rope, stitched hide, tooth string, hung goods",
+   "says": "equal: rafter joint, painted poles, rope and stitched hide match; ours adds tooth string and gourds",
+   "score": 98
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "tool rail, painted post, window with blind, stitched wall, table end",
-   "says": "About as rich. The post's paint bands sit crooked like stuck strips.",
-   "score": 86
+   "there": "scale wall, painted post, tool rail, window, table end",
+   "says": "ours is as rich or richer: scale wall and post equal, with a tool rail, blind and pinned hide added",
+   "score": 99
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     9.2
    ],
    "render": 2,
-   "there": "tool table, hung hides, glove rail, pot, plate",
-   "says": "The study's table is much fuller of small goods. Ours has hides like flat orange curtains, toy-like gloves and bare floor.",
-   "score": 74
+   "there": "work table with rolls and tools, hanging hides, glove rail, pot, window",
+   "says": "hides are four near-identical flat sheets, gloves six small stiff copies; table goods a little less heaped; coats, boots and baskets not counted",
+   "score": 94
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8
    ],
    "render": 3,
-   "there": "mask, cords, glove rail, pot, jar, lidded basket, stool, laced cot",
-   "says": "As full. Gloves are small repeated shapes and the mask is shallower than the study's.",
-   "score": 86
+   "there": "horned mask, cords, glove rail, pot, needle jar, basket, stool, laced cot",
+   "says": "mask a flat plate with shallow painted lines where the study's is carved in deep relief",
+   "score": 94
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7
    ],
    "render": 3,
-   "there": "window, painted post, stitched wall, hung gourds, cot edge",
-   "says": "As rich, with more hung things; wall seams are slightly thinner.",
-   "score": 92
+   "there": "window with blind, painted post, stitched wall, hung gourds, cot edge",
+   "says": "equal: scale wall relief, stitched seams, painted post and window carpentry match in depth and wear",
+   "score": 98
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "planks, stump block, table leg with rope",
-   "says": "Nearly equal; the stump's grain is streaked and softer than the study's cracked top.",
-   "score": 91
+   "there": "plank floor, wall foot rail, stump block, table leg",
+   "says": "equal: plank grain and gaps, foot rail, stump bark and end grain and roped table leg are as detailed",
+   "score": 97
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, stump with peg, spotted rug, table leg",
-   "says": "Ours has a smooth rim with drawn cracks, flat embers and a rug with painted-on dots and no pelt depth.",
-   "score": 80
+   "there": "hearth with stones and embers, stump, spotted hide rug, table leg",
+   "says": "hide rug one even nap with repeated white flecks, edge and markings less varied",
+   "score": 95
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, shallow dish with stick, rug, cot rail, stool",
-   "says": "Floor and rail near equal. The dish reads as empty wood with a bare stick, and the hearth and rug are flatter.",
-   "score": 80
+   "there": "hearth, bone stool, cot rail, spotted hide; bowl not counted",
+   "says": "equal: hearth form and embers, bone stool, cot rail and floor wear are as rich; bowl not counted",
+   "score": 96
   },
   {
    "square": "C4",
@@ -180,9 +180,9 @@
     10
    ],
    "render": 3,
-   "there": "cot end with bed roll and rope lashings",
-   "says": "Lashings are good. The roll is a uniform cylinder, and the hide bed's big repeated scales look moulded.",
-   "score": 80
+   "there": "cot end with rope lashings and rolled bedding",
+   "says": "rich and near equal in posts, rope lashings and weave; our roll is a plainer perfect cylinder",
+   "score": 96
   }
  ],
  "whole_sha": "3689b594effdf8dbbe9815ab9bc8e140ead5335cc0d85d6dcbce1f6e9ae592f9"

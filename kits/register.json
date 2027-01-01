@@ -184,7 +184,7 @@
     "yulca"
    ],
    "by": "Stilt-reed cloud session, pull request 25",
-   "updated": "2026-12-30",
+   "updated": "2027-01-01",
    "evidence": "docs/design/kits-audit.md section 3",
    "repo": "kits",
    "branch": "kits/id-stilt-reed",
@@ -194,6 +194,14 @@
    ],
    "models": [
     "show-stilt-reed:ARGSrd"
+   ],
+   "lends": [
+    "houses on piles, walks, ladders, jetties and water gear, for every people that lives over water",
+    "sunken villas and the arcaded brick quay, for drowned Imperial coast towns and river stores",
+    "burnt galleries and headframes, for mines and towns that burnt",
+    "hull houses and slips, for wreckers, pirates and boat builders",
+    "bone posts, skull rooms and sewn hides, for Naga camps and hunters of great beasts",
+    "trodden mud, shore litter and worn household things, for any poor or wet place"
    ]
   },
   {
@@ -801,6 +809,10 @@
     "the East Bridge",
     "its 21 sign emblems and banners"
    ],
+   "lends": [
+    "Imperial town building for every place of the Empire or its heirs: brick, ashlar and plaster walls, arches, gates, towers, joinery with turned finials, drains, quays",
+    "the reed water district's patched and leaning fronts, for any poor quarter against a wall"
+   ],
    "models": [
     "gideon:"
    ],
@@ -834,6 +846,9 @@
    "cost": "counted with Gideon",
    "own": [
     "the breached keep and its undercroft"
+   ],
+   "lends": [
+    "castle walls, hall and undercroft, whole and breached, for Imperial keeps and ruins"
    ]
   },
   {
@@ -859,6 +874,9 @@
    "cost": "counted with Gideon",
    "own": [
     "the lean of the tower and its bell"
+   ],
+   "lends": [
+    "the signal tower, its landing and its cellar, straight or leaning, for Imperial watches and lighthouses"
    ]
   },
   {
@@ -895,6 +913,10 @@
     "the twelve carved months",
     "the masons’ crane",
     "the great steps and the council entrance"
+   ],
+   "lends": [
+    "terraces, tiers, stairs, paving, carved and painted bands and creepers, for every Stone-Sleeper town and any xanmeer that is lived in",
+    "the carvers’ quay and its gear, for quarries and stone landings"
    ],
    "owed": [
     {
@@ -959,6 +981,9 @@
     "the carved room bands and corner heads",
     "the forge vault"
    ],
+   "lends": [
+    "stone rooms, light wells, smoked ceilings, carved bands and corner heads, for the rooms of any xanmeer town"
+   ],
    "owed": [
     {
      "what": "viewer",
@@ -1005,6 +1030,10 @@
     "the Saltrice Queen",
     "the hall of dark carved stone on the quay"
    ],
+   "lends": [
+    "pale walls, flared roofs, gilded towers, banners and covered streets, for places authored to share Thorn’s style or a part of it",
+    "the reed stilt row, for reed quarters on a shore"
+   ],
    "owed": [],
    "models": [
     "thorn:"
@@ -1044,6 +1073,9 @@
     "the fretwork screens",
     "the bronze lamps",
     "the house signs"
+   ],
+   "lends": [
+    "limewashed rooms, dark red timber, fretwork screens, bronze lamps and woven reed, for the rooms of places that share Thorn’s style and for Dunmer households of the border"
    ],
    "models": [
     "thorn:ARGThoIn"
@@ -1186,6 +1218,9 @@
    "own": [
     "the giant, his head and his hand"
    ],
+   "lends": [
+    "carved giant stonework, a last arch and its scaffold, for broken statues and unfinished work in xanmeer country"
+   ],
    "by": "Ysan cloud sessions, pull requests 10 and 11",
    "repo": "kits",
    "updated": "2026-12-24",
@@ -1220,6 +1255,9 @@
    "own": [
     "the leaves in the air and the flower"
    ],
+   "lends": [
+    "great leaves on stalks, plank links and hanging moss, for other places built on or under giant plants"
+   ],
    "by": "Highwater cloud session, pull request 12",
    "repo": "kits",
    "updated": "2026-12-24",
@@ -1250,6 +1288,9 @@
    ],
    "own": [
     "the figures, the egg and the beast"
+   ],
+   "lends": [
+    "living root shaped into figures, shells and hollow bodies, for places of root and Hist that went wrong"
    ],
    "by": "Teel-Fen cloud session, pull request 13",
    "repo": "kits",
@@ -1531,6 +1572,9 @@
    ],
    "own": [
     "the bluff, the tiled wall stone, the four towers and the river stair"
+   ],
+   "lends": [
+    "tiled towers, battlements and a river stair, with their reed mending, for broken Imperial forts held by Argonians"
    ],
    "held": [
     "every Hist tree",

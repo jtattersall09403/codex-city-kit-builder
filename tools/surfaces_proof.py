@@ -47,7 +47,7 @@ def built(branch, *models):
         ref, m = 'origin/'+branch, mesh.Mesh()
         for w in models:
             p = OUT/'nif'/f'{w}.nif'; p.parent.mkdir(exist_ok=True)
-            if not p.exists(): p.write_bytes(git('show', f"{ref}:{tree(ref)['arg'+w.lower()+'.nif']}"))
+            if not p.exists(): p.write_bytes(git('show', f"{ref}:{tree(ref)[('' if w.lower().startswith('gid') else 'arg')+w.lower()+'.nif']}"))
             for s in readback.dressed(p):
                 k = branch.split('/')[-1]+'_'+(s['sheet'].split('\\')[-1] or 'none'); picture(ref, s['sheet'], k); SKINS[k] = (1., (.5, .45, .4), s['gloss'], s['spec'])
                 if s['cut'] is not None: CUT.add(k)

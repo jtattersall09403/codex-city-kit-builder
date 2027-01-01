@@ -14,7 +14,7 @@ import shapely
 from shapely.geometry import Polygon
 
 from stock import *  # noqa: F403
-from stock import BEAST, CHAR, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, WATTLE, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
+from stock import BEAST, chart, CHAR, CHECKED, DARK, GLASS, HOURS, IRON, PLASTER, REED, RIVER, SEAR, WATTLE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, dataclass, math, mesh, np, parts, unit, works
 import frame
 
 SKINS = ("scraped", "scale", "croc", "eel", "shell")
@@ -75,7 +75,11 @@ class House:
     seed: int = 0
     boards: str = "x"
     ground: bool = False              # its lowest wall stands in the wet
+    tread: object = None              # the wood of its floors within, where feet have kept it paler than the frame
     sky: str = "day"                  # what its windows show from within: a strip of SrDay, day or dusk
+    coat: float = 1.                  # how thick its thatch is: each course stands so much prouder of the one under it
+    drawn: bool = False               # its blinds hang to the sill
+    lining: str = None                # what its walls are faced with inside, when that is not what stands outside: "twill"
     gables: tuple = ()                # edges whose wall goes up to the roof: a round-backed house's two ends, where its doors are
 
     @property
@@ -114,6 +118,24 @@ def planks(m, a, b, z0, high, stock, seed=0, col=.95, ragged=.03, wide=.24):
         craft.member(m, p+Z*(z0-R.uniform(0, ragged)), p+Z*(z0+high+R.uniform(-ragged, ragged)), e-s-R.uniform(.004, .018), .034, stock, R.choice(works.BOARDS), arris=0, up=o, col=np.clip(np.asarray(col)*R.uniform(.72, 1.12), 0, 1.2), seed=R.randrange(999), ends=(False, ragged > .05))
 
 
+def wicker(m, a, b, z0, high, col=1., seed=0):
+    """A wall of broad splints over and under, a hand long and two fingers deep (the lower band of sheets/chart.py), in pieces sewn edge to edge, each a tone of its own, both faces."""
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    L, R = np.hypot(*(b-a)), chance(("wicker", seed, round(z0, 2), round(np.hypot(*(b-a)), 2)))
+    n, k, u = max(1, round(L/1.3)), max(1, math.ceil(high/chart.BAND-.05)), (b-a)/L
+    run = [R.random() for _ in range(k)]
+    for i in range(n):
+        c = np.asarray(col, float)*R.uniform(.95, 1.03)
+        for j in range(k):
+            f = run[j]+L/n*i          # its picture runs on from piece to piece: cut, its stains end in straight edges
+            lo, hi = z0+chart.BAND*j, z0+min(high, chart.BAND*(j+1))
+            P = [V(*(a+u*L*s), z) for s, z in ((i/n, lo), (min(1, (i+1)/n+.003), lo), (min(1, (i+1)/n+.003), hi), (i/n, hi))]
+            v0, v1 = 1-chart.LOW+.0005, 1-chart.LOW+(hi-lo)
+            q = [(f, v0), (f+L/n, v0), (f+L/n, v1), (f, v1)]
+            m.quad("SrChart", *P, q, c)
+            m.quad("SrChart", *[p+V(-u[1], u[0], 0)*.012 for p in P[::-1]], q[::-1], c*.72)          # a splint's thickness behind: in one plane the two faces show through each other in squares
+
+
 def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
     """A wall of broad splints, over and under: the sheet's plain weave drawn `big` times its size, in pieces sewn edge to edge, each a tone of its own, both faces."""
     a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
@@ -130,7 +152,7 @@ def plait(m, a, b, z0, high, col=1., seed=0, big=2.3):
             va, vb = (float(REED.v("cane", v0)), float(REED.v("cane", v1)))[::-1 if j % 2 else 1]
             q = [(f, va), (f+L/n/REED.metres/big, va), (f+L/n/REED.metres/big, vb), (f, vb)]
             m.quad(REED.mat, *P, q, c)
-            m.quad(REED.mat, *P[::-1], q[::-1], c*.72)
+            m.quad(REED.mat, *[p+V(-u[1], u[0], 0)*.012 for p in P[::-1]], q[::-1], c*.72)          # a splint's thickness behind: in one plane the two faces show through each other in squares
 
 
 def _sewn(m, seed):
@@ -151,6 +173,9 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
     wash = np.asarray(wash, float)
     if wall == "reed":
         cover.reed_wall(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed, ragged=ragged, ties=(.10, .52, .92) if high > 1.2 else (.5,))
+    elif wall == "twill":
+        import finery
+        finery.twill(m, a, b, z0, high, -o if inside else o, who.wood, np.asarray(who.tint)*wash, seed)
     elif wall == "mat":
         cover.mat(m, a, b, z0, high, REED, col=np.asarray(who.tint)*wash, seed=seed)
     elif wall == "wattle":
@@ -161,10 +186,10 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             side = -o if inside else o
             r_ = .032 if inside else .038
             if inside:
-                works.pole(m, p+side*.026-Z*.02, p+side*.026+Z*high, r_, who.wood, seed=i+seed+7, sides=6, col=.80, caps=(False, False))
+                works.pole(m, p+side*.026-Z*.02, p+side*.026+Z*high, r_, who.wood, seed=i+seed+7, sides=5, col=.80, caps=(False, False))
                 if high > 1.2 and 0 < i < n:
                     for t in (.24, .70):
-                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 2, REED, .012, sides=6, col=.85)
+                        craft.bind(m, p+side*.026+Z*(high*t+.05*math.sin(i*2.3+seed)), Z, r_, 2, REED, .012, sides=5, col=.85)
             else:
                 works.pole(m, p+side*.034-Z*.05, p+side*.034+Z*(high+.02), r_, who.wood, seed=i+seed, sides=5, col=.85, caps=(False, False))
         R_ = chance(("withy", seed, round(L, 2), inside))
@@ -181,7 +206,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
             lo, hi = max(z0, z1), min(z0+high, z2)
             if hi-lo > .02:
                 if r_ == "cane":
-                    plait(m, a, b, lo, hi-lo, np.asarray(who.tint)*wash*1.12, seed)
+                    wicker(m, a, b, lo, hi-lo, np.asarray(who.tint)*wash, seed)
                 else:
                     cover.mat(m, a, b, lo, hi-lo, REED, col=np.asarray(who.tint)*wash*.95, seed=seed, row=r_)
                 if z2 < 9 and hi == z2:
@@ -190,23 +215,26 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
     elif wall == "charred":          # burnt props side by side, and reed between them where there were not enough
         n = max(1, round(L/.56))
         R_ = chance(("char", seed, round(L, 2)))
+        if inside:          # no light comes between two boards
+            q_ = [V(*a, z0)+o*.06, V(*b, z0)+o*.06, V(*b, z0+high)+o*.06, V(*a, z0+high)+o*.06]
+            m.quad(DARK.mat, *(q_ if mesh.normal(q_) @ o < 0 else q_[::-1]), [(0, .1), (L/2, .1), (L/2, .12), (0, .12)], .10)
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
             if (k+seed) % 2 or n == 1 or high < .9 or (k*3+seed) % 7 == 0:
                 nb = max(1, round(np.hypot(*(q-p))/.21))
                 for b_ in range(nb):          # props split and set side by side, some burnt to coal, some only smoked, each proud of the next or behind it
                     c_ = p+(q-p)*(b_+.5)/nb
-                    top_ = high-R_.uniform(0, .05)
-                    burnt_ = R_.random() < .66
-                    out_ = V(*o[:2], 0)*R_.uniform(-.018, .018)*(1. if foot else .2)
+                    top_ = high+.05 if inside else high-R_.uniform(0, .05)          # seen from the room they run up behind the wall plate
+                    burnt_ = R_.random() < .5
+                    out_ = V(*o[:2], 0)*(R_.uniform(-.018, .018)*(1. if foot else .2)+(.022 if inside else 0))
                     w_ = np.hypot(*(q-p))/nb
-                    craft.member(m, V(*c_, z0)+out_, V(*(c_+(q-p)/nb*R_.uniform(-.05, .05)), z0+top_)+out_, w_*R_.uniform(.90, 1.0), R_.uniform(.085, .115), CHAR if burnt_ else DARK, R_.choice(works.BOARDS), up=(*o[:2], 0), arris=.018, col=R_.uniform(.8, 1.) if burnt_ else np.array([.98, .84, .72])*R_.uniform(.75, 1.), seed=seed+k*7+b_, ends=(False, high-top_ > .02))
+                    craft.member(m, V(*c_, z0)+out_, V(*(c_+(q-p)/nb*R_.uniform(-.05, .05)), z0+top_)+out_, w_*R_.uniform(.90, 1.0), R_.uniform(.085, .115), (CHECKED if inside else CHAR if R_.random() < .85 else SEAR) if burnt_ else DARK, R_.choice(works.BOARDS), up=(*o[:2], 0), arris=.018, col=R_.uniform(.8, 1.) if burnt_ else np.array([1.5, 1.22, .98])*R_.uniform(.72, 1.15), seed=seed+k*7+b_, ends=(False, high-top_ > .02))
             else:
-                cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k)
-                for z_ in np.arange(.16, high-.05, .23) if inside else ():          # thicker withies in and out of it
-                    e_ = R_.uniform(.010, .026)
-                    P_ = [V(*(p+(q-p)*t_), z0+z_+R_.uniform(-.015, .015))-V(*o[:2], 0)*d_ for t_, d_ in ((0, .012), (.33, .012+e_), (.66, .012+.026-e_), (1, .012))]
-                    craft.rope(m, P_, R_.uniform(.010, .014), REED, "bark", sides=3, tail=False, col=np.asarray(who.tint)*R_.uniform(.62, 1.05))
+                if inside:          # lined with stitched cane: it is looked at from two steps away
+                    import handworn
+                    handworn.lining(m, p, q, z0, z0+high, o, col=np.asarray(who.tint)*wash*(.96, .97, 1.02), seed=seed*9+k, sprung=0)
+                else:
+                    cover.withy(m, p, q, z0, z0+high, WATTLE, col=np.asarray(who.tint)*wash*(1.12, .98, .84), seed=seed+k, true=True)
                 for z_ in (.10, .5, .92):          # the lath that holds it, tied at both ends
                     d_ = o*(-.022 if inside else .022)
                     works.pole(m, V(*(p-u*.03), z0+high*z_)+d_, V(*(q+u*.03), z0+high*z_)+d_, .014, who.wood, sides=5, col=.9, seed=seed+k, taper=1., caps=(False, False))
@@ -237,7 +265,7 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
 
 def weave(m, a, b, z0, high, col=1., seed=0, close=False, both=True, foot=None):
     """The kit's own withies from a to b (cover.withy)."""
-    cover.withy(m, a, b, z0, z0+high, WATTLE, col=col, seed=seed, close=close, both=both, foot=foot)
+    cover.withy(m, a, b, z0, z0+high, WATTLE, col=col, seed=seed, close=close, both=both, foot=foot, true=True)
 
 
 def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
@@ -248,7 +276,7 @@ def wall(m, h, i, z0, high, inside=False, floor=0, low=0.):
     who, wash = h.who, h.wash or h.who.wash
     P = lambda s: a+u*s
     O = sorted([o for o in h.openings if o.edge % len(h.plan) == i and o.floor == floor], key=lambda o: o.at)
-    kw = dict(wall=h.stuff, who=who, wash=wash, inside=inside)
+    kw = dict(wall=h.lining if inside and h.lining else h.stuff, who=who, wash=wash, inside=inside)
     at = 0.
     for k, o in enumerate(O):
         s, e = o.at-o.wide/2, o.at+o.wide/2
@@ -280,15 +308,18 @@ PANE = np.array([.80, .66, .46])          # light through a reed blind, seen fro
 def blind(m, p, u, n, w, t, foot, wood, R):
     """A blind of split reed before a window, seen from the room: rolled part up on its head, sewn with cords, its last lath hanging `foot` over the sill, the cords' ends weighted."""
     k, z = 0, foot
-    step = .0165
+    step = .0195
     d = -n*.045
     sway = R.uniform(-.012, .012)
     N = int((t-.05-foot)/step)
+    worn = [R.uniform(0, 6.3) for _ in range(3)]
     for k in range(N):
         z = foot+(k+.5)*step
         tilt = sway*(1-k/N)
-        r = .0074*R.uniform(.85, 1.1)
-        c = np.array([1., .90, .72])*R.uniform(.62, 1.)
+        r = .0092*R.uniform(.82, 1.1)
+        c = np.array(R.choice(((1., .88, .66), (.94, .86, .70), (.80, .76, .68), (1.04, .84, .56))))*R.uniform(.50, 1.02)*(.90+.14*math.sin(.35*k+worn[0]))
+        if R.random() < .06:          # one is gone, or has slipped
+            tilt += R.choice((-1, 1))*R.uniform(.004, .012)
         a, b = p-u*(w/2-.03-R.uniform(0, .012))+d+Z*(z-tilt), p+u*(w/2-.03-R.uniform(0, .012))+d+Z*(z+tilt)
         f = R.random()
         q = [(Z*.95-n*.3)*r, -n*r*1.15, (-Z*.95-n*.3)*r]
@@ -307,12 +338,24 @@ def blind(m, p, u, n, w, t, foot, wood, R):
     for s in (-1, 1):
         craft.turned(m, c+u*s*half, u*s, [(0, r0*.95), (.001, r0*.5), (-.004, r0*.3), (-.004, .001)], REED, "bark", sides=11, col=(.62, .55, .42))
     for x in ((-w*.34, 0, w*.34) if w > .7 else (-w*.28, w*.28)):          # looped up on cord, and the loop's end tied down
-        craft.bind(m, c+u*x, u, r0*1.05, 1, REED, .011, sides=8, col=.8)
-        craft.rope(m, [c+u*x+Z*r0, c+u*x-d*.5+Z*(r0+.03)], .006, REED, sides=4, tail=False, col=.7)
-    works.pole(m, p-u*(w/2-.005)+d*1.1+Z*(foot-.008-sway), p+u*(w/2-.005)+d*1.1+Z*(foot-.008+sway), .014, wood, sides=6, col=.95, taper=1.)
+        for j, sl in ((-1, .010), (1, -.006)):          # two turns of cord, each askew: round, or from below they read as tabs
+            craft.rope(m, [c+u*(x+j*.006+sl*math.cos(a))+(o*math.cos(a)+Z*math.sin(a))*(r0+.007) for a in np.linspace(0, math.tau, 11)], .0050, REED, sides=3, tail=False, col=.72)
+        craft.rope(m, [c+u*x+o*(r0+.008), c+u*(x+.012)+o*(r0+.014)-Z*.05, c+u*(x+.004)+o*(r0+.006)-Z*.10], .0042, REED, sides=3, tail=False, col=.7)
+    q0, rf = p+d*1.25+Z*(foot-.014), .030          # its foot: the last splints rolled round a rod, tied in, a loop of cord at each tie to lift it by
+    ring = [(o*math.cos(a)+Z*math.sin(a))*rf*(1.07 if j % 2 else .90) for j, a in enumerate(A)]
+    G = np.array([[q0+u*x+Z*sway*2*x/w+q for q in ring] for x in (-half-.015, 0, half+.015)])
+    m.grid(REED.mat, G, np.array([[(f+.3+x, v) for v in vs] for x in (0, w/2/REED.metres, w/REED.metres)]), np.broadcast_to(np.roll(tone, 3)[None, :, None]*np.array([.98, .84, .62]), (3, 2*k+1, 3)), True, flip=bool(np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-q0) < 0))
+    for s in (-1, 1):
+        e_ = q0+u*s*(half+.015)+Z*sway*s
+        craft.turned(m, e_, u*s, [(0, rf*.95), (.001, rf*.6), (-.004, rf*.5), (-.004, .001)], REED, "bark", sides=11, col=(.50, .43, .32))
+        works.pole(m, e_-u*s*.02, e_+u*s*.035, .010, wood, sides=6, col=1., taper=1.)
     X = (-w*.36, -w*.12, w*.12, w*.36) if w > .7 else (-w*.30, w*.30)
     for i, x in enumerate(X):
-        end = foot-.012 if i % 3 else foot-min(foot-.03, R.uniform(.10, .17))
+        for j, sl in ((0, .008),):          # a turn round the rolled foot
+            craft.rope(m, [q0+Z*sway*2*x/w+u*(x+j*.006+sl*math.cos(a))+(o*math.cos(a)+Z*math.sin(a))*(rf+.006) for a in np.linspace(0, math.tau, 9)], .0052, REED, sides=3, tail=False, col=.70)
+        if i % 3:
+            craft.rope(m, [q0+u*(x+.022*math.sin(a))-n*(rf+.006)-Z*(.030-.030*math.cos(a)) for a in np.linspace(0, math.tau, 7)], .0036, REED, sides=3, tail=False, col=.75)
+        end = foot-.046 if i % 3 else foot-min(foot-.03, R.uniform(.13, .20))
         craft.rope(m, [p+u*x+d*1.32+Z*(t-.02), p+u*x+d*1.32+Z*foot, p+u*x+d*1.2+Z*end], .0038, REED, sides=3, tail=False, col=.55)
         if not i % 3:
             craft.turned(m, p+u*x+d*1.2+Z*(end+.012), -Z, [(0, .006), (.012, .015), (.040, .013), (.052, .004)], BEAST, "scraped", sides=6, col=(.80, .42, .22))
@@ -323,7 +366,7 @@ def slats(m, p, u, n, w, t, R):
     step = .066
     for k in range(int(t/step)):
         z, a_ = (k+.5)*step, R.uniform(-.008, .008)
-        craft.member(m, p-u*(w/2-.02)-n*.045+Z*(z-a_), p+u*(w/2-.02)-n*.045+Z*(z+a_), .016, step*R.uniform(.62, .86), CHAR if R.random() < .4 else DARK, R.choice(works.BOARDS), up=unit(Z-n*.35), arris=.004, col=R.uniform(.75, 1.)*np.array([1., .86, .72]), seed=R.randrange(999), ends=(False, False))
+        craft.member(m, p-u*(w/2-.02)-n*.045+Z*(z-a_), p+u*(w/2-.02)-n*.045+Z*(z+a_), .016, step*R.uniform(.62, .86), CHAR if R.random() < .15 else DARK, R.choice(works.BOARDS), up=unit(Z-n*.35), arris=.004, col=R.uniform(.9, 1.3)*np.array([1., .86, .72]), seed=R.randrange(999), ends=(False, False))
     for x in (-w*.34, 0, w*.34):
         craft.rope(m, [p+u*x-n*(.062+.010*(i % 2))+Z*z for i, z in enumerate(np.linspace(t-.01, .01, 9))], .010, REED, sides=5, tail=False, col=.7)
 
@@ -357,7 +400,7 @@ def frame_(m, h, p, u, o, inside):
             if burnt:
                 slats(m, p, u, n, w, t, R)
             else:
-                blind(m, p, u, n, w, t, t*(.20+.26*((o.at*7+o.edge*3) % 1)), wood, R)
+                blind(m, p, u, n, w, t, .012 if h.drawn else t*(.20+.26*((o.at*7+o.edge*3) % 1)), wood, R)
         if not inside and o.prop:          # a mat on a frame, propped out from its head
             A = p+Z*(t+.10)+n*(thick/2+.03)
             d = unit(n*.80-Z*.62)
@@ -445,20 +488,27 @@ def roof(m, h, z, inside=False, seed=0):
     laths = max(2, round(np.hypot(D0-h.over, f0(D0)-f0(h.over))/.66))          # rows of withy between wall and ridge
     lines = [k/laths for k in range(1, laths)]
 
-    soot = np.array([.50, .47, .43])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
+    big_ = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45
+    wide_ = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62          # a hall: its roof is farther off, and there is more of it
+    soot = np.array([.50, .48, .46])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
 
     def lining(m, S, normal):
         if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
-            cover.sarking(m, S, normal, CHAR, (0., .999), col=.80, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
+            g_ = np.array([[S(u, d)+normal(u, d)*.006 for u in np.linspace(0, 1, 5)] for d in np.linspace(0, .999, 9)])          # black behind the butts, where the day came through
+            f_ = np.cross(g_[4, 3]-g_[4, 2], g_[5, 2]-g_[4, 2]) @ -normal(.5, .5) > 0
+            m.grid(PLASTER, g_, np.stack(np.broadcast_arrays(np.linspace(0, 2, 5)[None], np.linspace(0, 1, 9)[:, None]), -1), np.full((9, 5, 3), .02), False, flip=not f_)
+            cover.sarking(m, S, normal, DARK, (0., .999), board=.085, col=np.array([.92, .80, .68]), seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
             return
-        cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone, **(dict(step=.20, loose=1.2) if np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62 else {}))
-    peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
+        cuts, s_ = [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13))
+        big = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 45          # a bigger roof is farther off: broader locks, fewer
+        cover.combed(m, S, normal, WATTLE, cuts, **(dict(wide=.95, pitch=.50, long=.68, slack=.1, across=1) if wide_ else dict(wide=.62, pitch=.45, long=.62, across=1) if big else dict(wide=.36, pitch=.27)), bays=True, straws=2. if wide_ else 2.5 if big_ else 6., root=.34, feet=(.90, .60), coat=.62, col=tint_*soot*(np.array([1.05, .96, .88]) if h.stuff == "wattle" else np.array([1.3, 1.16, 1.04])), seed=s_, tint=tone)
+    peak = cover.thatch_roof(m, p, base, sec, REED if not inside else of(REED, coat=False), over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15*h.coat, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)          # from a room only its lining is seen
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
     if G:
         gable(m, h, z, base, f0, inside)
     if not inside:
         for q, r_ in top:
-            crown(m, q, who, h.seed)
+            crown(m, q+Z*.42*(h.coat-1), who, h.seed, len(top) == 1, 1+.5*(h.coat-1))
         m.hull([V(*(c+(q-c)*1.02), z) for q in p]+[q for q, _ in top])
         o = parts.inset(p, [-(.55 if i in G else h.over+.12) for i in range(len(p))])          # the eaves, which a deck above may be stepped off onto
         for i in range(len(p)):
@@ -467,19 +517,18 @@ def roof(m, h, z, inside=False, seed=0):
                 m.hull([V(*q, base+dz) for q in (o[i], o[j]) for dz in (-.02, .10)]+[V(*q, z+dz) for q in (p[i], p[j]) for dz in (-.05, .10)])
     else:          # rafters to the crown, laths behind them, and a lashing wherever two cross
         burnt = h.stuff == "charred"
-        wood = CHAR if burnt else who.wood
+        wood = DARK if burnt else who.wood
         K = [q-Z*.17 for q, _ in top]
         n = len(p)
         r0 = .066 if burnt else .058
         dark_ = .76
-        wide_ = np.ptp(p[:, 0])*np.ptp(p[:, 1]) > 62          # a hall: its roof is farther off, and there is more of it
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
             L = np.hypot(*(b-a))
             if i in G:
                 continue
             fan = []
-            for s in [*(np.linspace(0, 1, max(1, round(L/.95))+1))]:
+            for s in [*(np.linspace(0, 1, max(1, round(L/(.72 if burnt else .95)))+1))]:
                 q = V(*(a+(b-a)*s), z)
                 k = min(K, key=lambda k: np.hypot(*(k-q)[:2]))
                 if 0 < s < 1 and len(K) > 1 and abs(np.dot(unit((K[1]-K[0])[:2]), unit(b-a))) > .7:          # a common rafter meets the ridge square
@@ -489,25 +538,34 @@ def roof(m, h, z, inside=False, seed=0):
                 for w in path[1:-1]:
                     dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
                     w[2] = base+f0(h.over+dd*(D0-h.over))-.165
-                path[0] = q-Z*.06
+                path[0] = q+V(*(unit((a+b)/2-c)*.12), -.13) if burnt else q-Z*.06          # a burnt room's rafters are let into the plate
                 fan.append(path)
                 if s < 1:
                     r_ = r0*(1.12 if not s else R.uniform(.86, 1.04))
-                    if burnt:
-                        for w0, w1 in zip(path, path[1:]):
-                            craft.member(m, w0-unit(w1-w0)*.02, w1+unit(w1-w0)*.02, 2*r_, 2.2*r_, wood, "beam0", col=.95, seed=i+int(s*9), arris=.016, ends=(False, False))
-                    else:
-                        limb(m, path, r_, wood, 7, dark_, i*7+int(s*9))
+                    coal_ = burnt and (i*7+int(s*9)) % 4 == 1          # one in four went deep
+                    if burnt:          # it follows the boards' own bend down to the plate, or they would swallow its foot
+                        low = [q+(k-q)*(lines[0]*e_) for e_ in (.12, .40, .70)]
+                        for w in low:
+                            dd = np.hypot(*(w-q)[:2])/max(np.hypot(*(k-q)[:2]), 1e-6)
+                            w[2] = base+f0(h.over+dd*(D0-h.over))-.14
+                        path = [path[0], *low, *path[1:]]
+                    limb(m, path, r_, CHECKED if coal_ else wood, 8 if burnt else 6 if wide_ else 7, 1. if coal_ else np.array([1.25, 1.06, .88]) if burnt else dark_, i*7+int(s*9))
             inward = unit(V(*(c-(a+b)/2), 0)*.6-Z)
+            if burnt:          # the plate the rafters' feet are let into, proud of the wall: no foot ends in the air
+                n_ = V(*unit(c-(a+b)/2), 0)*.07
+                craft.member(m, V(*a, z-.19)+n_, V(*b, z-.19)+n_, .16, .19, DARK, f"beam{i % 2}", up=Z, arris=.02, col=np.array([1.25, 1.06, .88]), seed=i+31)
             for t in range(1, len(lines)+1):
-                line = [f[t]-inward*(r0+.030) for f in fan]
+                line = [f[t]+inward*(r0+.030)*(1 if burnt else -1) for f in fan]          # boarded, the pole runs under the rafters; thatched, the thatch lies on it
                 line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)
                 if np.linalg.norm(line[-1]-line[0]) < .25:
                     continue
-                limb(m, line, R.uniform(.034, .041), who.wood, 6, dark_*.95, i*5+t)
+                limb(m, line, R.uniform(.034, .041)*(1.15 if burnt else 1.), WOOD if burnt else who.wood, 5 if wide_ else 6, np.array([.62, .53, .44]) if burnt else dark_*.95, i*5+t)
                 for e, f in enumerate(fan[:-1]):
-                    if np.linalg.norm(line[min(e+1, len(line)-1)]-line[max(e-1, 0)]) > .30:
-                        cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=("near" if t == 1 and e % 2 else t <= 2) if not wide_ else (False if t <= 2 else None))
+                    if np.linalg.norm(line[min(e+1, len(line)-1)]-line[max(e-1, 0)]) > .30 and not (wide_ and t > 1 and (e+t) % 2):          # high in a hall only every other tie is made: the rest nobody can make out
+                        if burnt:
+                            cross(m, line[e], V(*(b-a), 0), f[t+1]-f[t-1], inward, .040, REED, seed=e+t, fine="near" if t == 1 else True, back=r0+.02)
+                        else:
+                            cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=None if wide_ or (big_ and t > 1) else "near" if t == 1 and e % 2 and not big_ else t <= 1)
         for q in K:
             craft.bind(m, q-Z*.02, Z if len(K) == 1 else K[1]-K[0], r0*2.1, 5, REED, .016, sides=9, col=.85)
         if len(K) > 1:
@@ -516,22 +574,36 @@ def roof(m, h, z, inside=False, seed=0):
 
 
 def cross(m, at, a, b, see, r, stock, seed=0, rope=.0105, col=.9, fine=True, back=.038):
-    """Two poles that cross, tied: `craft.wrap` over the crossing both ways, cornerwise, drawn round the pole on top and the one behind it. a, b: how the two run; the one along b lies
-    behind. see: the side that is seen. r, back: their radii. fine: "near" five turns, 160 triangles; True three, 96; False two, 64; None one turn, 32."""
-    a, b, see = unit(a), unit(b), unit(see)
-    turns = {"near": (3, 2), True: (2, 1), None: (1, 0)}.get(fine, (1, 1))
-    for k, d in enumerate((unit(a+b), unit(a-b))):
-        if not turns[k]:
-            continue
-        d = unit(d-see*(d @ see))
-        w = 2*min(r/max(np.linalg.norm(np.cross(d, a)), .5), r*1.5)
-        craft.wrap(m, at-see*(back-k*.004), np.cross(d, see), w+k*.012, 2*(r+back)+k*.014, turns[k], stock, rope*1.2, up=see, col=col, seed=seed+k)
+    """Two poles that cross, tied: `craft.crossing`, turn by turn round the one and behind the other. at: the middle of the pole in front, which runs along a; the one along b lies behind it. see:
+    the side that is seen. r, back: their radii. fine: "near" five turns, 160 triangles; True four, 130; False three, 96; None one each way, 64."""
+    see = unit(see)
+    craft.crossing(m, np.asarray(at, float)-see*(r-.004), a, b, see, r, back, stock, {"near": (3, 2), True: (2, 2), None: (1, 1)}.get(fine, (2, 1)), rope*1.25, col, seed)
+
+
+def lash(m, at, r, turns, rope=.03, col=.9, seed=0, steps=12, wander=.5, d=None):
+    """A rope wound round an upright trunk: one line, round and round, each turn a little off the last and pressed into it, its two ends tucked under. r: the trunk's radius, or a function of the way
+    round. at: the middle of the binding. About 6 triangles a step at three sides seen."""
+    g = np.random.default_rng([41, abs(int(seed))])
+    on = r if callable(r) else (lambda a: r)
+    n = round(turns*steps)
+    f = g.uniform(0, 6.3, 3)
+    P = []
+    for i in range(n+1):
+        a = math.tau*i/steps
+        z = (i/n-.5)*turns*rope*1.84+wander*rope*(.5*math.sin(a+f[0])+.3*math.sin(.37*a+f[1]))
+        P.append(np.asarray(at, float)+V(math.cos(a), math.sin(a), 0)*(on(a)/math.cos(math.pi/steps)+rope*(.62+.22*math.sin(2.3*a+f[2])))+Z*z)
+    a = math.tau*n/steps
+    P.append(P[-1]+V(-math.sin(a), math.cos(a), 0)*rope*3-Z*rope*4+V(math.cos(a), math.sin(a), 0)*rope*.6)
+    craft.rope(m, P, rope, REED, sides=6, tail=False, col=col)
 
 
 def limb(m, path, r, stock, sides=7, col=.8, seed=0):
     """A bare pole that bends along a path, its bark and its knots in the picture: 2 triangles a side a step, no ends."""
     g = np.random.default_rng([abs(int(seed)), len(path)])
     P = np.array(path, float)
+    if 2 < len(P) < 7 and max(1-unit(b-a) @ unit(c-b) for a, b, c in zip(P, P[1:], P[2:])) > .004:          # a pole bends, it has no corners: two steps between its points, on a curve through them
+        Q = np.r_[[2*P[0]-P[1]], P, [2*P[-1]-P[-2]]]
+        P = np.array([w for i in range(1, len(Q)-2) for w in (Q[i], (-Q[i-1]+9*Q[i]+9*Q[i+1]-Q[i+2])/16)]+[P[-1]])
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     P[1:-1] += g.uniform(-.14, .14, P[1:-1].shape)*r
     T = np.gradient(P, axis=0)
@@ -544,7 +616,7 @@ def limb(m, path, r, stock, sides=7, col=.8, seed=0):
         G.append(q+(np.cos(A)[:, None]*x+np.sin(A)[:, None]*y)*r*k)
     half = (sides+1)//2
     i = np.arange(sides+1)
-    v = stock.v(f"beam{int(g.integers(2))}", .06+.88*np.where(i <= half, i/half, (sides-i)/(sides-half)))
+    v = stock.v(stock.pole[int(g.integers(97)) % len(stock.pole)] if stock.pole else f"beam{int(g.integers(2))}", .06+.88*np.where(i <= half, i/half, (sides-i)/(sides-half)))
     m.grid(stock.mat, np.array(G), np.stack(np.broadcast_arrays((g.random()+L/stock.metres)[:, None], v[None]), -1), col*g.uniform(.86, 1.08), True)
 
 
@@ -614,8 +686,8 @@ def peaks(p, over, f, base):
     return [(V(*a, base+f(D)), b-a), (V(*b, base+f(D)), a-b)]
 
 
-def crown(m, at, who, seed=0):
-    """What a people sets at a ridge's end or a cone's point. Never boards that cross."""
+def crown(m, at, who, seed=0, full=True, hood=1.):
+    """What a people sets at a ridge's end or a cone's point. Never boards that cross. full: the one point of a roof; a ridge has two, and each costs a third of it. hood: how wide its skirt is, over a thick coat."""
     R = chance(("crown", seed, round(at[0], 1)))
     at = at+Z*.16
     if who.trim == "spike":
@@ -624,13 +696,33 @@ def crown(m, at, who, seed=0):
             beasts.bone(m, [at-Z*.4, at+V(math.cos(a)*.10, math.sin(a)*.10, .35), at+V(math.cos(a)*.42, math.sin(a)*.42, R.uniform(.9, 1.4))], [.07, .055, .006], BEAST, "black", sides=6)
     elif who.trim == "shell":
         craft.turned(m, at-Z*.20, Z, [(0, .34), (.10, .36), (.26, .22), (.32, .10), (.50, .055), (.62, .12), (.72, .05), (.78, .01)], BEAST, "shell", sides=9)
-    else:          # reed drawn together, bound, and its ends left to spread
-        craft.turned(m, at-Z*.30, Z, [(0, .30), (.18, .20), (.34, .10), (.44, .09), (.62, .17), (.66, .02)], REED, "cane", sides=9, col=np.asarray(who.tint)*.95)
-        craft.bind(m, at+Z*.08, Z, .10, 4, REED, .018)
+    else:          # reed drawn together over the peak like a hood, bound twice round a knob, and out of its top a few horns of split cane
+        s = np.asarray(who.tint)*.95
+        craft.turned(m, at-Z*.62, Z, [(-.10*(hood > 1), .50*hood), (.03, .455*hood), (.10, .415*hood), (.28, .27*hood), (.44, .165), (.56, .122), (.64, .112), (.70, .125), (.77, .168), (.85, .172), (.93, .125), (.99, .088), (1.06, .082), (1.12, .088)], REED, "cane", sides=12 if full else 6, col=s, cap=False)
+        for k in range(18 if full else 0):          # the hood's hem, uneven
+            a = k*math.tau/18+R.uniform(-.06, .06)
+            e = V(math.cos(a), math.sin(a), 0)
+            craft.rope(m, [at-Z*.50+e*.395*hood, at-Z*.62+e*.462*hood, at-Z*(.62+.1*(hood > 1)+R.uniform(.04, .12))+e*R.uniform(.50, .54)*hood], .016, REED, "cane", sides=3, tail=False, col=s*R.uniform(.55, .95))
+        if full and hood > 1:          # the straw it is drawn together from, laid down over it: bare, it is a turned bell
+            for k in range(54):
+                a, d = k*2.399+R.uniform(-.1, .1), R.uniform(-.04, .04)
+                E = [V(math.cos(a+d*q), math.sin(a+d*q), 0) for q in (0, 1, 2, 3)]
+                top_ = R.choice((-.02, -.10, -.22))
+                prof = lambda z: float(np.interp(z, (-.72, -.59, -.52, -.34, -.18, -.06, .02), (.50*hood, .455*hood, .415*hood, .27*hood, .165, .122, .112)))
+                zs = [top_+(-.70-R.uniform(0, .10)-top_)*q/3 for q in range(4)]
+                craft.rope(m, [at+Z*z_+e*(prof(z_)+R.uniform(.006, .020)) for z_, e in zip(zs, E)], R.uniform(.009, .017), REED, "cane", sides=3, tail=False, col=s*np.array([1., .95, .82])*R.uniform(.50, 1.05))
+        for z, r_, n_, q_ in ((.01, .112, 5, .019), (.40, .082, 4, .016)):
+            craft.coils(m, at+Z*z, r_, n_, REED, q_, sides=9, col=.95, seed=seed+n_) if full else craft.wrap(m, at+Z*(z+.03), Z, 2*r_+.03, 2*r_+.03, 1, REED, .030, up=(1, 0, 0))
+        for k in range(6 if full else 3):
+            a = k*math.tau/(6 if full else 3)+R.uniform(-.15, .15)
+            e = V(math.cos(a), math.sin(a), 0)*(1 if k else .15)
+            L = R.uniform(.20, .30)*(1 if k else 1.35)
+            beasts.bone(m, [at+Z*.44+e*.030, at+Z*(.44+L*.55)+e*.075, at+Z*(.44+L)+e*(.10+L*.42)], [.034, .027, .004], who.wood, "beam0", sides=5 if full else 3)
         if who.trim == "copper":
-            for k in range(4):
-                a = k*1.57+R.random()
-                frame.tube(m, at+V(.26*math.cos(a), .26*math.sin(a), .22), R.uniform(.2, .4), R)
+            craft.turned(m, at+Z*.205, Z, [(0, .168), (.004, .178), (.040, .178), (.044, .168)], COPPER, "strap", sides=8, cap=False)
+            for k in range(3):          # its chimes lie in under the knob
+                a = k*2.1+R.random()
+                frame.tube(m, at+V(.165*math.cos(a), .165*math.sin(a), .20), R.uniform(.12, .22), R, .011)
 
 
 def smokecap(who, s=1., seed=0):
@@ -650,7 +742,7 @@ def posts(m, h, z0, z1, inside, seed=0):
     p = np.asarray(h.plan, float)
     n = len(p)
     c = p.mean(0)
-    wood = CHAR if h.stuff == "charred" else h.who.wood
+    wood = DARK if h.stuff == "charred" else h.who.wood
     for i in range(n):
         a, b = p[i], p[(i+1) % n]
         L = np.hypot(*(b-a))
@@ -665,7 +757,7 @@ def posts(m, h, z0, z1, inside, seed=0):
             works.pole(m, q+Z*(z0-.12), q+Z*(z1+.02), .095 if not s else .075, wood, seed=i*9+int(s*5), sides=8, col=.92, taper=.95, caps=(False, False))
             if not s:
                 for t in (z0+.28, z1-.30):
-                    craft.bind(m, q+Z*t, Z, .095, 4, REED, .015, sides=7)
+                    craft.coils(m, q+Z*t, .095, 3, REED, .021, 8, 1., i) if n < 7 and inside and L < 6 and h.who.trim != "spike" else craft.bind(m, q+Z*t, Z, .095, 3 if h.who.trim == "spike" and inside else 4, REED, .015, sides=5 if h.who.trim == "spike" and inside else 7)
                 if h.who.trim == "spike" and h.who.dark and not (inside and h.wash):          # rings of white paint, in threes
                     for t, r_ in ((z0+.60, .034), (z0+.67, .018), (z0+.72, .010), (z1-.62, .034), (z1-.69, .018), (z1-.74, .010)):
                         craft.turned(m, q+Z*(t-r_), Z, [(0, .101), (2*r_, .101)], BEAST, "bone", sides=8, col=1.25, cap=False)
@@ -729,7 +821,7 @@ def inside(h, floor=True):
         if hole:
             q = q-shapely.box(*hole)
         if f or floor:
-            cover.boards_over(m, q, (1, 0) if h.boards == "x" else (0, 1), z, h.who.wood, .24, .05, .92, (0, .02), seed=h.seed+f)
+            cover.boards_over(m, q, (1, 0) if h.boards == "x" else (0, 1), z, DARK if h.wall == "charred" else h.tread or h.who.wood, .24, .05, 1.25 if h.wall == "charred" else .92, (0, .02), seed=h.seed+f)
             for c in shapely.get_parts(shapely.constrained_delaunay_triangles(q)):
                 m.hull([(*k, z+d) for k in np.array(c.exterior.coords)[:-1] for d in (-.16, 0)])
         if hole:
@@ -749,12 +841,60 @@ def inside(h, floor=True):
     roof(m, h, top, inside=True)
     if h.wall == "charred":          # everything of wood here has been through a fire, and the smoke still hangs under the roof
         top_ = top+.2
-        for k, f in (("SrDark", .52), ("SrWood", np.array([.24, .22, .22]))):
+        for k, f in (("SrDark", np.array([.66, .46, .34])), ("SrWood", np.array([.24, .22, .22]))):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*f, N) for P, U, C, N in m.parts[k]]
-        for k, lost in (("SrReed", .62), ("SrWattle", .50)):
+        for k, lost in (("SrReed", .62), ("SrWattle", .50), ("SrBlind", .30)):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*np.clip(.98-lost*P[..., 2:3]/top_, .16, 1.), N) for P, U, C, N in m.parts[k]]
+    return m
+
+
+def ribs(h, edges, step=.118, r=.0095, lo=.10, hi=.12, seed=0):
+    """Round withies on a wattle house's walls as they are seen from within, for a room whose walls stand near the eye: each goes before one upright of `facing` and behind the next, has its own shade,
+    thickness and length, and ends tucked in behind one, short of the posts. A model of its own, set where the house stands. edges: which walls. 12 triangles between two uprights, about 200 a square metre."""
+    m = Mesh()
+    g = np.random.default_rng([37, abs(int(seed))])
+    tint = np.asarray(h.who.tint, float)*np.asarray(h.wash or h.who.wash, float)
+
+    def piece(a, b, z0, high):
+        L = np.hypot(*(b-a))
+        if L < .25 or high < .2:
+            return
+        u = (b-a)/L
+        n = max(1, round(L/.62))
+        side = V(-u[1], u[0], 0)
+        z, i = z0+step*g.uniform(.3, .9), 0
+        while z < z0+high-.03:
+            j = -int(g.integers(0, 3))
+            while j < n:
+                k = int(g.integers(2, 6))
+                j0, j1 = max(0, j), min(n, j+k)
+                if j1 > j0 and g.random() < .93:
+                    q_, lean, P = r*g.uniform(.66, 1.35), g.normal(0, .006), []
+                    for q in np.arange(2*j0, 2*j1+1)/2:
+                        on = q == int(q)
+                        out = (.060+q_*.7 if (int(q)+i) % 2 == 0 else .010) if on else .036
+                        P.append(V(*(a+u*min(max(L*q/n, .11), L-.11)), z+lean*(q-j0)+.006*math.sin(2.3*q+i))+side*out)
+                    for e in (0, -1):          # each end tucked in behind its upright: one that stands out reads as a loose rod
+                        P[e] = P[e]-side*.022
+                    craft.rope(m, P, q_, REED, "bark", sides=3, tail=False, col=tint*np.array(((.98, .93, .82), (.98, .88, .72), (.84, .82, .78), (.90, .80, .66)))[g.integers(4)]*g.uniform(.50, .98))
+                j += k
+            z += step*g.uniform(.66, 1.4)
+            i += 1
+    for i in edges:
+        a, b = h.edge(i)
+        L = np.hypot(*(b-a))
+        u = (b-a)/L
+        at = 0.
+        for o in sorted([o for o in h.openings if o.edge % len(h.plan) == i % len(h.plan) and o.floor == 0], key=lambda o: o.at):
+            s, e = o.at-o.wide/2, o.at+o.wide/2
+            y0 = 0. if isinstance(o, Door) else o.sill
+            piece(a+u*at, a+u*s, lo, h.high-lo-hi)
+            if y0:
+                piece(a+u*s, a+u*e, lo, y0-lo-.10)
+            at = e
+        piece(a+u*at, b, lo, h.high-lo-hi)
     return m
 
 

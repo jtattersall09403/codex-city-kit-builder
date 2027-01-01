@@ -12,8 +12,8 @@
   "746fd2710d4696f633c5c7866fd3b23ab066a6d7ce1993d9b229523dffb52fb5"
  ],
  "whole": {
-  "says": "Ours is as full and deep in layout. The study is richer in materials: cloth wear and folds, timber and clay grain. Ours has smooth pouches and hide, a uniform bed roll and a flat hearth rim.",
-  "score": 85
+  "says": "as rich and full a hut as the study",
+  "score": 98
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafters, rope binding, tooth string, pouch rail, skull",
-   "says": "Ours is about as full. Rope binding has a broken pale end and the teeth are smooth.",
-   "score": 90
+   "there": "rafter, post, rope binding, cell wall with stitched seams, tooth string, pouch rail",
+   "says": "equal: rafter and post timber, rope binding, cell wall depth and stitched seams match; ours hangs as much",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "posts, rope, skull and bone string, shield, spear heads",
-   "says": "Ours is richer in hung things; structure and wall are equal.",
-   "score": 98
+   "there": "rafters, posts, string of skulls and long bones, painted shield, spear heads, stitched wall",
+   "says": "ours is as rich or richer: long bones and skulls on twisted rope, painted shield and spear rack against equal wall",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.8
    ],
    "render": 1,
-   "there": "posts, skull and bone strings, shield, cord rail",
-   "says": "Ours is richer in hung things; wall and posts are equal.",
-   "score": 98
+   "there": "posts, bone and skull string, shield, wall",
+   "says": "ours is richer in hangings: skulls, bones and teeth, shield and goods rail; wall and posts equal in depth",
+   "score": 100
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter joint, rope binding, stitched hide, tooth string, pouch rail",
-   "says": "Equal structure. Ours has a ragged rope wrap and a stiff stitch strip.",
-   "score": 90
+   "there": "rafter joint, rope binding, tooth string, pouch rail, wall",
+   "says": "equal: rafter joint, timber grain, rope coil and cell wall match; ours adds tooth string and pouch rail",
+   "score": 98
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "window, post, rail with pouches, hide slab, skull",
-   "says": "As full, but the hide and pouches are smooth and plasticky with little crease or edge.",
-   "score": 84
+   "there": "window, leaning post, pouches and hide on a rail, cot end",
+   "says": "equal in wall, post and window carpentry; our hung pouches are a little smoother in leather than the study's",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.2
    ],
    "render": 2,
-   "there": "cot end with roll and cloth, chest, bowl, spear rack, shield",
-   "says": "Spear rack is equal. The study has richer cloth drape and weave and a filled bowl; ours is barer on the floor.",
-   "score": 85
+   "there": "cot with roll and throw, chest (stand-in), bowl, spear rack, painted shield",
+   "says": "equal: cot, roll, spear rack, painted shield and wall match in form and material; food bowls are not counted",
+   "score": 97
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.6
    ],
    "render": 3,
-   "there": "two shields, drum, stake and shavings, cot, pouches",
-   "says": "Shields equal. Ours has a plain drum skin, a straw-like stump, flat paper-like shavings and a thinner cot cloth.",
-   "score": 82
+   "there": "shields, drum, stake and shavings, cot with rumpled cloth, hung goods",
+   "says": "nearly equal: shields, drum and stake as rich; our cloth heap has fewer folds and shavings are flatter",
+   "score": 96
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.5
    ],
    "render": 3,
-   "there": "window with blind, posts, stitched wall, hung rolls and pouches, cot",
-   "says": "About as rich. The window has a slat blind for the hide flap; pouches and hide are smooth.",
-   "score": 90
+   "there": "window with slat blind, rail of pouches and hide, posts, patches, stitched wall",
+   "says": "equal: wall cells and stitching, posts and window frame match; ours adds slat blind, patches and hung goods",
+   "score": 97
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "cot with folded cloth, rope-lashed joint, laced edge",
-   "says": "The study's blanket is thicker with soft folds and wear, and its timber is deeper. Ours is a flat, stiff sheet.",
-   "score": 80
+   "there": "cot with folded blanket, lashed joint, game board edge; bowl of food not counted",
+   "says": "folded blanket is flat thin slabs with sharp edges and a fine even weave; study's has soft thick folds",
+   "score": 93
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "game board with pieces on mat, hearth with stones",
-   "says": "Study has varied pieces, gritty clay and deep embers. Ours has repeated pawns, a smooth leathery rim and flat white-hot embers.",
-   "score": 80
+   "there": "mat with game board and bone pieces, hearth with stones and embers, bowl",
+   "says": "equal: mat weave and fringe, game board and bone pieces, hearth stones and embers are as detailed",
+   "score": 97
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, shavings, pouch, roped box under cot, mat edge, planks",
-   "says": "Floor equal. Ours has a smooth pouch, a streaky box texture and flat shavings.",
-   "score": 84
+   "there": "hearth, shavings, stake, hung bag, box under cot, mat, planks",
+   "says": "equal: plank grain and gaps, hearth, shavings, hung bag and roped box are as rich in form and wear",
+   "score": 97
   },
   {
    "square": "C4",
@@ -180,9 +180,9 @@
     10
    ],
    "render": 3,
-   "there": "cot end with bed roll and rope lashings",
-   "says": "Lashings are as good or better. The roll is a perfect uniform cylinder and the timber is flat grey.",
-   "score": 82
+   "there": "cot end with rolled blanket, lashed posts",
+   "says": "rich and near equal in posts, lashings and weave; our roll is a plainer perfect cylinder with less slump",
+   "score": 96
   }
  ],
  "whole_sha": "ec0f5aedf4be2d47e35ee4e5a5d62bcccdcd4a379acc3767daed650bd0e54fe0"

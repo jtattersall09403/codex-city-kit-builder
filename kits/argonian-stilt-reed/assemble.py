@@ -35,7 +35,7 @@ class Site:
         for kind, p, a, i in getattr(m, "hung", ()):          # each hung fish, herb and gourd is an item by itself
             import hang
             k = i % hang.HARVEST[kind]
-            self.put(f"Hung{kind.title()}{k}", lambda: hang.bunch(kind, k), self.to(at, yaw, p, scale), yaw+a, f"{what or key}: {kind} {i}", item=f"argonian-stilt-reed:hung-{kind}", **({"dressing": "hangs"} if more.get("dressing") else {}))
+            self.put(f"Hung{kind.title()}{k}", lambda: hang.bunch(kind, k), self.to(at, yaw, p, scale), yaw+a, f"{what or key}: {kind} {i}", item=f"argonian-stilt-reed:hung-{hang.AS.get(kind, kind)}", **({"dressing": "hangs"} if more.get("dressing") else {}))
         return row
 
     def door(self, slot, room, key, make, at, yaw, what, partner=None, out=1.4):

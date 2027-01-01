@@ -80,7 +80,7 @@ def build():
         s.put(key, make, (x, y, g(x, y)), a, what)
     cx, cy = -18.4, -11.4
     s.put("CellarLid", cellarhead, (cx, cy, g(cx, cy)), .2, "the clay head of the cellar")
-    s.door("spike/cellar", "ClayCellar", "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3), turned3((0, -1.02), .2, (cx, cy), g(cx, cy)-.02), .2, "the cellar's door", out=1.2)
+    s.door("spike/cellar", "ClayCellar", "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.92, "plank", 3), turned3((0, -1.02), .2, (cx, cy), g(cx, cy)-.02), .2, "the cellar's door", out=1.2)
     s.put("LandWest", lambda: works.jetty([(0, 0), (4.6, 0)], 1.8, DARK, REED, z=.9, foot=-2.6), (-7.6, 5.2, 0), 0, "the Hutan-Tzel's landing")
     s.put("Canoe3", lambda: water.boat(5.0, 1.1, .44, DARK, "smooth", seats=2, seed=5), (-4.4, 3.4, -.06), .1, "a bark canoe")
     naga(s, g)
@@ -99,7 +99,7 @@ def cellarhead():
     m = Mesh()
     n = 16
     A = np.linspace(0, 2*math.pi, n+1)
-    P = np.array([[V(r*math.cos(a), r*math.sin(a)*.95, z) for a in A] for r, z in ((2.0, -.3), (1.86, .5), (1.55, 1.25), (1.0, 1.75), (.35, 1.98), (.0, 2.0))])
+    P = np.array([[V(r*math.cos(a), r*math.sin(a)*.95, z) for a in A] for r, z in ((2.0, -.3), (1.88, .6), (1.60, 1.45), (1.05, 2.02), (.36, 2.24), (.0, 2.26))])
     keep = np.ones((5, n), bool)
     for j in range(n):
         if abs((((A[j]+A[j+1])/2+math.pi/2+math.pi) % (2*math.pi))-math.pi) < .28:
@@ -111,16 +111,16 @@ def cellarhead():
                 c = .52+.10*(i % 2)
                 m.quad("SrClay", *q, [(A[j]*.4, i*.2), (A[j+1]*.4, i*.2), (A[j+1]*.4, i*.2+.2), (A[j]*.4, i*.2+.2)], np.array([1., .92, .85])*c)
                 m.hull(q+[p*(.86, .86, .9) for p in q])
-    for z, r in ((.12, 1.96), (.62, 1.86), (1.20, 1.62)):          # the rings it was coiled in
+    for z, r in ((.12, 1.96), (.64, 1.88), (1.36, 1.64)):          # the rings it was coiled in
         S = [a for a in np.linspace(-math.pi/2+.36, 1.5*math.pi-.36, 15)]
         craft.rope(m, [V(r*math.cos(a), r*math.sin(a)*.95, z) for a in S], .07, craft.Stock("SrClay", dict(all=(.0, .06)), 4., "stone"), "all", sides=5, col=.45, tail=False)
     for x in (-.55, .55):
-        beasts.bone(m, [V(x, -1.05, -.2), V(x, -1.0, 1.78)], [.12, .11], BEAST, "black", 7, knob=(None, 1.3))
-        for z0, z1 in ((0, 1.7),):
+        beasts.bone(m, [V(x, -1.05, -.2), V(x, -1.0, 1.98)], [.12, .11], BEAST, "black", 7, knob=(None, 1.3))
+        for z0, z1 in ((0, 1.92),):
             q = [V(x*1.05, -1.0, z0), V(x*1.3, -1.72, z0), V(x*1.25, -1.45, z1), V(x*1.05, -1.0, z1)]
             for f in (1, -1):
                 m.poly("SrClay", q[::f], None, .40)
-    beasts.bone(m, [V(-.8, -1.05, 1.80), V(.8, -1.05, 1.82)], [.11, .11], BEAST, "black", 7, knob=(1.3, 1.3), seed=4)
+    beasts.bone(m, [V(-.8, -1.05, 2.02), V(.8, -1.05, 2.04)], [.11, .11], BEAST, "black", 7, knob=(1.3, 1.3), seed=4)
     return m
 
 
@@ -150,8 +150,8 @@ def naga(s, g):
     s.put("Jaw", lambda: bone.jaw(6.4, 3.4), (13.4, -11.5, .22), math.pi+.35, "the jaw, their landing")
     for i in range(5):          # the street: planks on the mire
         s.put(f"Street{i % 2}", lambda i=i: frame.deck(2.4, 3.0, who=NAGA, seed=20+i, beams=False), (RIBS, -6.2+2.95*i, z0+.32-.01*(i % 2)), 0, f"the street under the spine {i}")
-    import mire
-    s.put("JawWalk", lambda: mire.boardwalk(7.3, 2.9, 3), (15.05, -9.97, z0+.12), .322, "planks from the jaw")
+    import slough
+    s.put("JawWalk", lambda: slough.boardwalk(7.3, 2.9, 3), (15.05, -9.97, z0+.12), .322, "planks from the jaw")
     for i in range(n-1):          # hides laced from rib to rib: whole on the weather side, three on the other
         y = -7.2+2.76*i
         if i < 4:

@@ -7,13 +7,13 @@
   "StiltHall-right.jpg"
  ],
  "renders_sha": [
-  "d78cf5f1b0c4ea6901e7b139a4bca4c78fa505cae578eb8b6363e518f8e0c6ed",
-  "0f4cecc545fea21e40b837e25d63ad90f48ab91e534e3b958bbe9ba174cd5232",
-  "0ffbc105fa806b6ae29c611119d511b7481bf96c7f3e18a722887529ec801ada"
+  "6be1be3933e6d4afe97da491049d31c8e54c2e4543da88a717d2482d7fbb923b",
+  "a6d9546cd407c29933ac58af776e7278a175ac062989e0df8c76b858a60fd71f",
+  "09b414802f6fa266e7189305da4e1d2354529b458e8d156eac4a16f876c4fc01"
  ],
  "whole": {
-  "says": "Both are very full; the study has finer weave, carving, statue and crockery, and ours shows flat fish, plain pots and jars and a smooth counter front.",
-  "score": 92
+  "says": "as full and as detailed as theirs; only the stair well and the wrapped post read poorer",
+  "score": 97
  },
  "squares": [
   {
@@ -22,41 +22,41 @@
    "ours": [
     0,
     0,
-    2.6,
-    3.0
+    2.8,
+    3.3
    ],
    "render": 1,
-   "there": "lantern (game stand-in, not counted), hung fish, net, rafters and thatch",
-   "says": "Our fish are flat pale cut-outs with hard painted outlines and one shape repeated, the carved post top is not seen and dried herbs are absent from this corner.",
-   "score": 89
+   "there": "paper lantern, rafters with lashings, thatch, net, herbs",
+   "says": "as full and as deep as theirs",
+   "score": 96
   },
   {
    "square": "A2",
    "shows": "knotted nets, glass floats, chains, hood",
    "ours": [
-    2.2,
+    2.4,
     0,
-    5.0,
-    3.3
+    5.8,
+    3.4
    ],
    "render": 1,
-   "there": "fish, glass float in cord, nets, wicker trap, hanging fish and lavender, hood",
-   "says": "Nets and floats are as full; the fish are the same outlined copies and the float glass is a dull solid ball with no gleam.",
-   "score": 91
+   "there": "netting, netted floats, ropes, chains, hung fish and herbs, lantern, hood",
+   "says": "ours richer in depth, material and fullness of what hangs",
+   "score": 100
   },
   {
    "square": "A3",
    "shows": "lantern, hung fish, herbs, float, rafters",
    "ours": [
-    4.8,
+    5.0,
     0,
-    7.2,
+    7.4,
     3.4
    ],
    "render": 1,
-   "there": "nets, hung fish and herbs, wicker trap, rafters, lantern",
-   "says": "As full; the fish are flat and identical where the study has several kinds and dried bunches.",
-   "score": 93
+   "there": "lantern, hung fish, herbs, floats, rafters, net",
+   "says": "ours richer in form and fullness of what hangs",
+   "score": 98
   },
   {
    "square": "A4",
@@ -65,68 +65,68 @@
     7.2,
     0,
     10,
-    3.6
+    3.8
    ],
    "render": 1,
-   "there": "glass float, herb bunches, thatch, shell frieze, reed wall, rafters",
-   "says": "Nearly equal; the float reads as an opaque dark ball and the wall is a straight reed print against the study's woven herringbone.",
-   "score": 94
+   "there": "netted floats, herb bunches, thatch, shell frieze, woven wall, wrapped post",
+   "says": "as rich; frieze a little flatter than their set shells",
+   "score": 96
   },
   {
    "square": "B1",
    "shows": "bunk beds with bedding, patterned curtains, blind",
    "ours": [
     0,
-    2,
-    3.5,
-    8.5
+    1.8,
+    3.8,
+    8.8
    ],
    "render": 2,
-   "there": "bunk beds with bedding, curtains on rings, window blind",
-   "says": "Study's curtains are patterned with folds and hem; ours are flat coarse sacking in one tone, the upper bedding a lumpy heap without a pillow form, and the side hanging is absent here.",
-   "score": 90
+   "there": "bunks with bedding and curtains, woven wall, rope rail",
+   "says": "curtains and frame equal; bedding is hard flat striped slabs with no pillow or folds, post wrapping reads as stacked discs",
+   "score": 93
   },
   {
    "square": "B2",
    "shows": "carved statue, rope rail, stacked wood, barrels seat, tall jar, cauldron",
    "ours": [
-    3,
-    2.8,
-    8.6,
-    8
+    3.2,
+    1.8,
+    8.8,
+    8.6
    ],
    "render": 2,
-   "there": "statue on a hanging, rope rail posts, barrels, stacked wood, tall jar, cauldron",
-   "says": "Study far richer in the statue (deep drapery and rope); ours is a soft low-detail figure with a blurred surface, and the cauldron glow burns out its shape.",
-   "score": 88
+   "there": "statue, rope rail, stacked logs, casks, jar, hearth and cauldron, carved counter",
+   "says": "as rich or richer",
+   "score": 98
   },
   {
    "square": "B3",
    "shows": "carved counter, shelves of jars, blind, rope coils on pegs, cupboard",
    "ours": [
     0,
-    3,
-    6.2,
-    8
+    2.2,
+    6.4,
+    9.2
    ],
    "render": 3,
-   "there": "counter with jars and shelves, blind, cloth hangings, rope coils, cupboard, basket",
-   "says": "Study's counter front is deeply carved with mouldings; ours is a flat white honeycomb print in a plain box, the bottles are smooth two-tone lathe shapes and the rope coils are tiny.",
-   "score": 87
+   "there": "carved counter, shelves, blinds, hangings, coils, cupboard; table goods are stand-ins",
+   "says": "as rich or richer",
+   "score": 97
   },
   {
    "square": "B4",
    "shows": "woven wall with shell frieze, sideboard with food, candles, baskets, jugs",
    "ours": [
-    5.2,
-    1.2,
+    5.3,
+    1.3,
     10,
-    8.5
+    8.8
    ],
    "render": 3,
-   "there": "reed wall with shell frieze, hanging, shelf, sideboard with food and candles, table with bottle and roll",
-   "says": "Study richer in the food and vessels (wicker-cased jugs, baskets, gourds); ours are plain smooth shapes, a red disc-like gourd and a blank white roll.",
-   "score": 91
+   "there": "woven wall, shell frieze, hanging, shelf, sideboard; goods are stand-ins",
+   "says": "as rich or richer",
+   "score": 97
   },
   {
    "square": "C1",
@@ -134,56 +134,56 @@
    "ours": [
     0,
     6,
-    4,
+    4.2,
     10
    ],
    "render": 2,
-   "there": "bunk foot with curtains, mattress, planks, stair well",
-   "says": "Nearly equal; mattress is a flat orange slab and the curtain cloth plainer.",
-   "score": 93
+   "there": "bunk foot, curtains, planks, stair well, post foot",
+   "says": "theirs shows a stair with clear treads; ours well shows no readable treads and a pale flat slab below; post foot collar carries flat faceted pyramid points",
+   "score": 88
   },
   {
    "square": "C2",
    "shows": "stool, mosaic floor, planks",
    "ours": [
     2.6,
-    6.5,
-    5.2,
+    6.4,
+    5.6,
     10
    ],
    "render": 1,
-   "there": "stool, cobble mosaic, planks, log stack",
-   "says": "Equal in relief and wear.",
-   "score": 95
+   "there": "stool, planks, mosaic",
+   "says": "equal in form, depth, material and wear",
+   "score": 97
   },
   {
    "square": "C3",
    "shows": "table foot, stools, mosaic",
    "ours": [
-    4.7,
-    6.2,
+    4.6,
+    6.3,
     7.4,
     10
    ],
    "render": 1,
-   "there": "round table foot, stools, cobble mosaic",
-   "says": "Equal; cobbles have good relief.",
-   "score": 95
+   "there": "table foot, stools, mosaic with border",
+   "says": "equal in form, edges, material and wear",
+   "score": 98
   },
   {
    "square": "C4",
    "shows": "trestle table, stool, baskets beneath",
    "ours": [
-    7,
-    5.8,
+    7.0,
+    6.2,
     10,
     10
    ],
    "render": 1,
-   "there": "trestle table, stool, cupboard",
-   "says": "Nearly equal; ours lacks the baskets stowed beneath the table.",
-   "score": 94
+   "there": "trestle table, stool, baskets beneath",
+   "says": "equal in form, depth, material and wear",
+   "score": 100
   }
  ],
- "whole_sha": "96118734fcfb359f2ab0fa16f9365e0d6b4e3b71d1e2155ee402bd8f667b9b45"
+ "whole_sha": "696997531b972bfb7e54fa45f7c1dc248dc459147aaa1d3466c96f8533fd7361"
 }

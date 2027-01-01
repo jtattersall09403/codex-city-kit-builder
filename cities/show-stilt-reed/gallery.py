@@ -1,6 +1,7 @@
 """Scene 5: a street of the Mine-Burners' galleries, two high, from charred mine props with reed between them; a shaft with a fire over it, a casing with a stair in it."""
 import base  # noqa: F401
 from base import *  # noqa: F403
+import handworn
 
 BURNT = House(BURNER, square(4.8, 3.6), [Door(2, 2.4), Win(0, 1.4), Win(1, 1.8)], roof="flare", over=.55, pitch=.75, high=2.35, wall="charred", wash=(1.05, .98, .92), seed=41, sky="dusk")
 B, U = burnt.BAY, burnt.UP
@@ -20,7 +21,7 @@ def build():
     F = .95
     for i in range(5):          # the long arm
         side = ("panel" if i in (0, 3) else "rail", "plank" if i != 2 else "panel")
-        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(3 if i in (1, 2, 3) else 2, side, ("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
+        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(3 if i in (1, 2, 3) else 2, side, gates={1: [(1, 1.2), (2, 1.2)], 2: [(0, 1.2)]}.get(i, ()), roof="eave" if i == 2 else True, ends=("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
     s.put("GalTurn", lambda: burnt.gallery(2, ("rail", "plank"), (None, "panel"), seed=9), (B*5+.3, Y0, F), 0, "gallery, its turn", kind="building")
     for i in range(3):          # the short arm, turned
         s.put(f"GalT{i}", lambda i=i: burnt.gallery(1 if i == 2 else 2, ("panel" if i == 1 else "rail", "panel" if i != 1 else "rail"), (None, None), seed=12+i, last=True), (B*5+.3+1.2, -1.8-B*i, F), -math.pi/2, f"gallery, the short arm {i}", kind="building")
@@ -34,16 +35,34 @@ def build():
     d = BURNT.doors()[0][1]
     s.door("gallery/room", "BurntRoom", "LeafBurnt", lambda: leaf(BURNER, 1.1), (hx-d[0], hy-d[1]-.12, F+.01), 0., "the door off the gallery", out=1.2)
     s.put("Headframe", lambda: burnt.headframe(7.4, 5.0), (9.6, -9.0, g(9.6, -5.5)), 0, "the headframe over the shaft", kind="building")
-    s.put("Basket", lambda: burnt.firebasket(2.6, .5), (9.6, -9.0, g(9.6, -5.5)+7.3), 0, "the basket of fire")
+    s.put("Basket", lambda: burnt.firebasket(2.6, .5), (9.6+.54, -9.0, g(9.6, -5.5)+7.3), 0, "the basket of fire")
     s.put("ShaftRim", rim, (9.6, -9.0, g(9.6, -5.5)), 0, "the rim of the shaft", kind="building")
     for i in range(9):          # the fence of burnt stakes along the water
         a, b = -8.+3.2*i, -8.+3.2*(i+1)
         if i != 3:
             s.put(f"Burnt{i}", lambda a=a, b=b, i=i: burnt.pales([(x, y, g(x, y)) for x, y in ((b, -15.2+.5*math.sin(b*.5)), ((a+b)/2, -15.2+.5*math.sin((a+b)*.25)), (a, -15.2+.5*math.sin(a*.5)))], 1.8, seed=i, every=.34), (0, 0, 0), 0, f"burnt stakes {i}")
-    s.put("JettyB", lambda: works.jetty([(0, 0), (0, -5.6)], 1.8, DARK, REED, z=.75, start=False, foot=-2.2), (3.2, -14.6, 0), 0, "the landing")
-    s.put("CanoeB", lambda: water.boat(4.8, 1.15, .50, WOOD, "lapped", seats=2, seed=8, deep=.12), (5.0, -18.6, -.02), 1.5, "a canoe")
+    s.put("JettyB", lambda: works.jetty([(0, 0), (0, -5.6)], 1.8, burnt.SEAR, REED, z=.75, start=False, foot=-2.2, post=burnt.pile), (3.2, -14.6, 0), 0, "the landing")
+    def ramp():          # from the landing's boards down to the yard: two bearers let into a sill on the ground, planks across them with a foot-batten nailed to every other
+        m, low = Mesh(), g(3.2, -12.5)
+        a, b = V(0, -.06, .70), V(0, 2.1, low+.06)
+        n = unit(np.cross(V(1, 0, 0), b-a))
+        craft.member(m, V(-1.15, 2.12, low-.02), V(1.15, 2.12, low-.02), .24, .20, burnt.SEAR, "beam0", arris=.02, col=.85)
+        craft.member(m, V(-1.0, .10, low+.02), V(1.0, .10, low+.02), .22, .18, burnt.SEAR, "beam1", arris=.02, col=.8)
+        for x in (-.70, .70):
+            craft.member(m, a+V(x, 0, -.10), b+V(x, 0, -.02), .13, .15, burnt.SEAR, "beam1", arris=.012, col=.85, seed=int(x*9))
+            craft.member(m, V(x, .10, low), V(x, .10, .62), .15, .15, burnt.SEAR, "beam0", arris=.012, col=.85)
+        k = 11
+        for i in range(k):
+            p = a+(b-a)*(i+.5)/k+n*.02
+            craft.member(m, p+V(-.90+.05*(i*3 % 4)*.5, 0, 0), p+V(.90-.05*(i*5 % 3)*.5, 0, 0), .185, .045, WOOD, works.BOARDS[i % 4], arris=.007, up=n, col=np.array([.60, .44, .31])*(.75+.13*(i*7 % 4)), seed=i)
+            if i % 2:
+                craft.member(m, p+V(-.6, .03, .03), p+V(.6, .03, .03), .05, .035, WOOD, "beam0", arris=.004, up=n, col=.5)
+        m.hull([a+V(x, 0, z) for x in (-.9, .9) for z in (-.2, .04)]+[b+V(x, 0, z) for x in (-.9, .9) for z in (-.2, .04)])
+        return m
+    s.put("RampB", ramp, (3.2, -14.6, 0), 0, "the landing's ramp down to the yard")
+    s.put("CanoeB", lambda: handworn.dim(water.boat(4.8, 1.15, .50, WOOD, "lapped", seats=2, seed=8, deep=.12), (1.05, .70, .47), ("SrWood",)), (5.0, -18.6, -.02), 1.5, "a canoe")
     for i, (x, y) in enumerate(((-1.6, -7.4), (-.4, -8.0), (.8, -7.2))):
-        s.put(f"GraveB{i}", lambda i=i: bone.totem((2.2, 2.7, 1.9)[i], .15, BURNER, "stake", i+2, paint=False), (x, y, g(x, y)), i, f"a burnt grave-post {i}")
+        s.put(f"GraveB{i}", lambda i=i: burnt.marker((2.3, 2.8, 2.0)[i], .15, i+2), (x, y, g(x, y)), i, f"a burnt grave-post {i}")
     s.put("LampB", lambda: gear.lamp(BURNER, "post"), (4.7, -13.6, g(4.7, -13.6)), 0, "lamp at the landing")
     s.put("HearthB", lambda: gear.hearth(1.5, 1.2, BURNER, seed=5), (3.4, -5.8, g(3.4, -5.8)), 0, "the street's fire")
     s.put("SeatB", lambda: gear.seat(1.8, .36, .44, BURNER, "plank"), (3.4, -4.5, g(3.4, -4.5)), 0, "a plank to sit on")

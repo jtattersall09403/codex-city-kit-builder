@@ -7,13 +7,13 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "fe94af28fe18184a00ae649e63996319317efbedb437d03973c3f1f97e388be1",
-  "788a4b70a88f068b86ba6ea6616c0d9d89aa24a2d53c2331218b435cebaa36bd",
-  "d554e74aa6a2fd4f011a3b3f939aff6fbdef88221cce4b93d53b68b21ecfb81e"
+  "f00f231ddc8fef23018d1a0369ece6d114bd89081480a6751f49803b22f06d4d",
+  "b7bb9d1dbf73053019e06166aa3c66ab76ce11661b06ccd5176150e29072462e",
+  "20ceeeb4ebf352c252306dadf8e79611afe5c709b812bdacae03ece41723ef27"
  ],
  "whole": {
-  "says": "Vault brick and arch match the study. Ours is poorer in the wet-worn grit of the floor, the flat inner rib and pilaster, pale blurry timber, stiff wire nets, a bare desk without scales, and stray marks: the pale disc and shadow stripe.",
-  "score": 88
+  "says": "ours as well built and furnished; floor is flatter and cleaner, net flat, wall foot without damp grime, brick joints shallower",
+  "score": 92
  },
  "squares": [
   {
@@ -23,40 +23,40 @@
     0,
     0,
     2.6,
-    3.0
+    3.2
    ],
    "render": 1,
-   "there": "pitted stone outer arch and brick barrel vault, a hard shadow stripe across it",
-   "says": "Near equal. Study has deeper mortar, pitted brick edges and a beam end; ours reads flatter.",
-   "score": 93
+   "there": "stone outer arch and brick vault",
+   "says": "theirs deeper mortar joints, rougher bricks and darker pitted arch stone; ours bricks sit nearly flush and no beam end in the crop",
+   "score": 90
   },
   {
    "square": "A2",
    "shows": "iron-strapped timber beam, hanging chain, barred iron lantern with flame on a chain, brick vault",
    "ours": [
-    2.4,
+    2.6,
     0,
-    5.0,
-    4.4
+    5.2,
+    4.3
    ],
    "render": 1,
-   "there": "roped striped shade lantern, pale beam with iron straps, brick vault, pulley chains (lantern not counted per the notes)",
-   "says": "Study richer: dark squared beam with forged strap and hook work. Ours' beam is pale with stretched blurry grain and thin flat strip straps.",
-   "score": 86
+   "there": "iron-strapped beam, chain, barred lantern, brick vault",
+   "says": "ours as full: strapped beam, chain, pulley; lantern light is a flat bright block with a plain candle, bars thinner",
+   "score": 93
   },
   {
    "square": "A3",
    "shows": "brick vault, stone inner arch rib, iron rod rail, far lantern",
    "ours": [
-    5.0,
+    4.9,
     0,
     7.4,
-    4.2
+    4.4
    ],
    "render": 1,
-   "there": "brick vault with moss, inner stone rib, iron rod rail, strapped beam, far lantern",
-   "says": "Vault as rich as study's. Inner rib is a thin flat pale strip without jointed depth; the beam's grain is stretched.",
-   "score": 92
+   "there": "brick vault, inner arch rib, rod rail, far lantern, strapped beam",
+   "says": "equal or richer",
+   "score": 95
   },
   {
    "square": "A4",
@@ -65,12 +65,12 @@
     7.4,
     0,
     10,
-    3.0
+    3.3
    ],
    "render": 1,
-   "there": "brick vault meeting pitted stone outer arch",
-   "says": "Equal in form and material; mortar a little shallower.",
-   "score": 95
+   "there": "brick vault meeting dressed outer arch",
+   "says": "theirs has deeper joints, chipped brick edges and a patch; ours bricks softer and flatter",
+   "score": 90
   },
   {
    "square": "B1",
@@ -79,54 +79,54 @@
     0,
     3.0,
     2.8,
-    7.2
+    7.4
    ],
    "render": 1,
-   "there": "stone jamb, mossed brick wall, woven crate and stick basket",
-   "says": "Wall matches. Ours' jamb has a flat black slash for a crack and a torn white patch stuck on the brick.",
-   "score": 91
+   "there": "brick wall, stone jamb blocks, mossed bricks, crate and basket",
+   "says": "equal wall with jamb and moss; the lime patch is cured in C1",
+   "score": 95
   },
   {
    "square": "B2",
    "shows": "iron hook on chain, stone pilaster, clay pots on a shelf, lit water hatch with ladder and timber frame",
    "ours": [
-    3.6,
-    0.8,
+    3.2,
+    1.8,
     8.0,
-    8.6
+    8.8
    ],
    "render": 2,
-   "there": "pulley chains and hooks, flat pilaster strip, jars on shelf, hatch with ladder and frame",
-   "says": "Hooks, jars and ladder are good. Study's pilaster is a worn stone rib that springs into the arch; ours is a thin flat post ending blind.",
-   "score": 88
+   "there": "pilaster, pots on shelf, hatch with ladder, hooks and chains",
+   "says": "equal: pots, frame, ladder, mossed wall",
+   "score": 95
   },
   {
    "square": "B3",
    "shows": "barred lantern, barrel, stacked kegs, stool, table with brass scales, ledger, oil lamp and stamps, coiled cords on pegs",
    "ours": [
-    2.0,
-    1.8,
-    7.4,
-    9.2
+    2.3,
+    1.3,
+    7.2,
+    9.4
    ],
    "render": 3,
-   "there": "barrel, kegs, stool, slat-topped desk with two books and a lantern, hung cords, brick and rib",
-   "says": "Study richer: brass scales, ledger, oil lamp and stamps on a worn plank table. Ours has no scales or stamps, a flat striped desk top and faint streaked wood on barrel and legs.",
-   "score": 82
+   "there": "lantern, barrel, kegs, stool, table with scales and goods, coils on pegs",
+   "says": "equal: shelf, scales, coils, table",
+   "score": 95
   },
   {
    "square": "B4",
    "shows": "tally board with chalk marks, rope coil, rough brick wall with lime patches",
    "ours": [
-    5.8,
-    2.6,
+    5.9,
+    1.8,
     10,
-    9.4
+    9.8
    ],
    "render": 3,
-   "there": "tally board, hung rope coils, rope coil on bench, brick wall, stone jamb",
-   "says": "Board and rope are as good. Study's wall has raised lime patches and spalled brick; ours is evenly laid with none.",
-   "score": 92
+   "there": "chalk tally board, coils, brick wall, stone jamb",
+   "says": "board richer than theirs; wall lacks their lime efflorescence and pitting and is flatter",
+   "score": 93
   },
   {
    "square": "C1",
@@ -134,27 +134,27 @@
    "ours": [
     0,
     6.4,
-    4.0,
+    3.8,
     10
    ],
    "render": 2,
-   "there": "stone jamb foot with black slash, brick wall, torn pale patch; crates and basket are stand-ins",
-   "says": "Study's wall foot is sound pitted stone and dirty brick; ours' jamb is a flat slab with a painted-looking gash.",
+   "there": "crates, baskets (stand-ins), stone jamb, brick wall foot, lime patch",
+   "says": "counting the built wall only: lime patch is a flat torn-edged slab stuck on the bricks, not broken render",
    "score": 88
   },
   {
    "square": "C2",
    "shows": "wet worn plank floor with nails and grit, hatch glow, pots and crate",
    "ours": [
-    1.6,
-    6.0,
-    5.4,
+    2.0,
+    5.8,
+    5.6,
     10
    ],
    "render": 1,
-   "there": "plank floor, jars, crates, hatch edge, a round pale spot on the boards",
-   "says": "Study richer: split uneven boards with nails and grit. Ours' boards repeat one streaked grain with no grit, and a hard-edged pale disc sits on them.",
-   "score": 86
+   "there": "plank floor, pots, hatch edge",
+   "says": "theirs has split worn plank ends, gaps, nails, grit and dirt along joints; ours uniform streaked boards",
+   "score": 88
   },
   {
    "square": "C3",
@@ -166,24 +166,24 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, stiff wire net on floor and bench, rope coil, smooth shells",
-   "says": "Study richer: soft heaped twine net draping over the bench, grit on boards. Ours' nets are rigid wire cages and the floor clean.",
-   "score": 78
+   "there": "plank floor, net on floor, bench with rope coil and netted shellfish (stand-ins)",
+   "says": "ours net is a flat faint thread mat with no heap or folds; floor has no grit or litter; rope coil equal",
+   "score": 83
   },
   {
    "square": "C4",
    "shows": "bench end with net and shellfish, brick wall with damp green foot, stone jamb",
    "ours": [
+    7.2,
     6.8,
-    7.0,
     10,
     10
    ],
    "render": 1,
-   "there": "bench end with wire net and smooth lumps, rope coil, brick wall, stone jamb",
-   "says": "Study richer: draped fine net, damp green staining up the wall foot. Ours has a stiff wire grid, pebble-like lumps and a dry uniform wall foot.",
-   "score": 80
+   "there": "bench end with net, brick wall, stone jamb",
+   "says": "theirs has a damp green-black foot to the wall with grime; ours wall meets bench and floor clean",
+   "score": 88
   }
  ],
- "whole_sha": "485885a69c560de3d6d244d2e4c06e96aa7fca6f8a1654a6d2a8f63a091b0ecc"
+ "whole_sha": "6d132a41a33b61c87b9761c1e75a6bcf2e9212a67bdd27f1d910108a651da46a"
 }

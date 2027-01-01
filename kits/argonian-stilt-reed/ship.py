@@ -16,6 +16,37 @@ def lines(l, b, d):
     return at
 
 
+def rib(m, path, w=.15, h=.16, wood=DARK, col=1., seed=0):
+    """A grown frame along a curve over an arch, seen from inside it: its face hewn across with an adze, its edges worn round by hands and heads, the grain running unbroken round it. 24 triangles a hand's length."""
+    g = np.random.default_rng([71, abs(int(seed))])
+    P = np.asarray(path, float)
+    s = np.r_[0, np.linalg.norm(np.diff(P, axis=0), axis=1).cumsum()]
+    n = max(6, round(s[-1]/.105))
+    S = np.linspace(0, s[-1], n+1)
+    P = np.stack([np.interp(S, s, np.convolve(np.pad(P[:, k], 1, mode="edge"), (.18, .64, .18), "valid") if len(P) > 4 else P[:, k]) for k in range(3)], -1)
+    for _ in range(2):
+        P[1:-1] = .5*P[1:-1]+.25*(P[:-2]+P[2:])
+    F = np.gradient(P, axis=0)
+    F /= np.linalg.norm(F, axis=1)[:, None]
+    X = np.array([1., 0, 0])
+    mid = P.mean(0)
+    O = np.array([np.cross(f, X) for f in F])
+    O *= np.where(((mid-P)*O).sum(1) > 0, 1., -1.)[:, None]          # towards the room
+    sec = [(-.5, -.50), (-.5, .24), (-.33, .47), (.30, .50), (.5, .28), (.5, -.50)]          # two flanks, two worn arrises, one broad face
+    bow = np.interp(S, np.linspace(0, s[-1], 5), g.uniform(-.011, .011, 5))
+    bite = g.uniform(-.0075, .0045, (n+1, 2))          # where the adze went in
+    wide = 1+g.normal(0, .020, n+1)
+    G = np.array([[P[i]+X*(a*w*wide[i]+bow[i])+O[i]*(b*h+(bite[i, int(a > 0)] if b > 0 else 0)) for a, b in sec] for i in range(n+1)])
+    col = np.asarray(col)*np.ones(3)
+    for k, (row, v0, v1, t) in enumerate((("beam1", .04, .60, .62), ("edge", .1, .6, 1.10), ("beam0", .06, .78, 1.), ("edge", .3, .8, 1.14), ("beam1", .4, .96, .62))):          # each flat by itself: the light breaks at every edge
+        Q = G[:, k:k+2]
+        v = np.asarray(wood.v(row, np.array([v0, v1])))
+        c = np.clip(t*(1+g.normal(0, .06, (n+1, 1)))*np.array([[.72 if k == 0 else 1., .72 if k == 4 else 1.]]), 0, 1.3)[..., None]*col
+        m_ = np.cross(Q[1, 0]-Q[0, 0], Q[0, 1]-Q[0, 0])
+        out = Q[0].mean(0)-(P[0]-O[0]*h*.1)
+        m.grid(wood.mat, Q, np.stack(np.broadcast_arrays((g.random()+S/wood.metres)[:, None], v[None]), -1), c, k not in (1, 2, 3), flip=bool(m_ @ out > 0))
+
+
 def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0, post=.55, cut=None, enddoor=None, skirt=True, end=True, lights=(), strakes=14):
     """A hull upside down along x, its rail at z = post, its keel at post + d: strakes, a tarred keel, patches of plank and lead. inside: the same from within, with its ribs. door: (side, s0, s1) cut in its flank with a framed way out
     standing square to it; wins: [(side, s)] small ports. cut: only from this share of its length (a hull sawn in two). enddoor: a door's middle (y) in the boarded end. A low plank wall closes it from the floor (z = 0) to its rail; skirt=False leaves it open on its posts, end=False leaves the sawn end open.
@@ -87,13 +118,13 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                             rows, shade_ = [(T[j]+.004*w, -.007), (T[j]+.055*w, .004+sag_), (T[j+1]-.055*w, .004-sag_), (T[j+1]-.004*w, -.007)], (.46, 1., 1., .46)
                             vs = (.03, .10, .90, .97)
                         else:
-                            rows, shade_ = [(T[j]-.01*w, .004), (T[j]+.30*w, .020+sag_), (T[j+1]-.10*w, .046+sag_), (T[j+1]+.02*w, .040+sag_)], (.50, .92, 1., 1.06)
+                            rows, shade_ = [(T[j]-.01*w, .004), (T[j]+.30*w, .026+sag_), (T[j+1]-.10*w, .066+sag_), (T[j+1]+.02*w, .060+sag_)], (.42, .90, 1., 1.10)
                             vs = (.03, .33, .90, .97)
                         uv = np.stack(np.broadcast_arrays(U[None], np.array([float(wood.v(row, v)) for v in vs])[:, None]), -1)
                         C = np.array(shade_)[:, None, None]*c*np.ones((4, len(ss), 1))*np.array([R.uniform(.95, 1.04) for _ in ss])[None, :, None]
                         lay(rows, ss, wood.mat, uv, C)
                         if not inside:          # the under edge of the lap, in its own shadow
-                            e = [(T[j+1]+.02*w, .040+sag_), (T[j+1]+.03*w, .002)]
+                            e = [(T[j+1]+.02*w, .060+sag_), (T[j+1]+.03*w, .002)]
                             lay(e, ss, wood.mat, uv[2:], np.array([.5, .28])[:, None, None]*c*np.ones((2, len(ss), 1)), False)
                         elif k:          # its nails, two at a rib
                             for s in ss[1:-1:2]:
@@ -103,7 +134,17 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                                     q = [q-a-b_, q+a-b_, q+a+b_, q-a+b_]
                                     f_ = np.cross(q[1]-q[0], q[2]-q[0]) @ (P(s, T[j]+t*w, .1)-P(s, T[j]+t*w, 0)) < 0
                                     m.quad(IRON.mat, *(q[::-1] if f_ else q), [(.1, .93), (.12, .93), (.12, .95), (.1, .95)], .30)
-                        if old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
+                        if inside and R.random() < (.45 if j in (5, 9) else .05 if j > 2 else 0):          # what is left of her paint, in rags along the grain
+                            import handworn
+                            span = (ss[-1]-ss[0])*l
+                            X = np.linspace(ss[0]+.001, ss[-1]-.001, max(3, len(ss)))
+                            Q = np.array([[P(x, T[j]+q*w, .0068+sag_*(1-2*q)) for x in X] for q in (.94, .06)])
+                            o = P(X[0], T[j]+.5*w, .1)-P(X[0], T[j]+.5*w, 0)
+                            if np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0:
+                                Q = Q[:, ::-1]
+                            if span > .3:
+                                handworn.flakes(m, Q, R.randrange(4), np.array([.66, .76, .72])*R.uniform(.38, .66), R.random())
+                        elif old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
                             for _ in range(max(2, round((ss[-1]-ss[0])*l*(2.6 if inside else 1.5)))):          # thin rags of it along the grain, many of them, none as wide as the plank
                                 a = R.uniform(ss[0], ss[-1])
                                 L_ = min(R.uniform(.20, 1.3)/l, ss[-1]-a-.002)
@@ -115,7 +156,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                                 X = a+L_*np.sort(np.r_[0, [R.random() for _ in range(q_-2)], 1])
                                 hi = np.array([mid-hh*R.uniform(.25, 1.)*(0 < n_ < q_-1) for n_ in range(q_)])
                                 lo_ = np.array([mid+hh*R.uniform(.25, 1.)*(0 < n_ < q_-1)+.006 for n_ in range(q_)])
-                                D = (lambda t: .0058+sag_*(1-2*t)) if inside else (lambda t: float(np.interp(t, [0, .3, .9], [.004, .020, .046]))+sag_+.004)
+                                D = (lambda t: .0058+sag_*(1-2*t)) if inside else (lambda t: float(np.interp(t, [0, .3, .9], [.004, .026, .066]))+sag_+.004)
                                 Q = np.array([[P(x, T[j]+q[n_]*w, D(q[n_])) for n_, x in enumerate(X)] for q in (hi, lo_)])
                                 o = P(X[0], T[j]+mid*w, .1)-P(X[0], T[j]+mid*w, 0)
                                 f_ = np.cross(Q[0, q_//2]-Q[0, q_//2-1], Q[1, q_//2-1]-Q[0, q_//2-1]) @ o < 0
@@ -156,7 +197,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
                     continue
                 q = [flip(at(s, t))*(1, side*.90, 1) for t in np.linspace(.03, 1, 10)]
                 q = [V(p[0], p[1], post+(p[2]-post)*.945) for p in q]
-                craft.bent(m, q, .14, .15, wood, "beam1", up=(1, 0, 0), arris=.022, col=R.uniform(.84, 1.02), seed=int(s*50))
+                rib(m, q, .25, .23, wood, np.array([1.5, 1.22, .92])*R.uniform(.86, 1.02), int(s*50))
     keel = [flip(at(s, 0))+Z*.08 for s in np.linspace(cut or 0, 1, 9)]
     if not inside:
         craft.bent(m, keel, .16, .30, wood, "beam0", up=(0, 0, 1), col=.75, seed=seed)
@@ -281,6 +322,63 @@ def mast(high=11., r=.20, lean=0., yard=None, foot=-.6, who=SOUL, seed=0, name=T
             craft.rope(m, [c+V(s*L*.45, -.2, .06), t-Z*.3], .014, REED, sides=4, tail=False)
         craft.bind(m, c, t-f, r*1.05, 6, REED, .022)
     m.hull([f+V(x, y, .5) for x in (-r, r) for y in (-r, r)]+[f+(t-f)*.6+V(x, y, 0) for x in (-r, r) for y in (-r, r)])
+    return m
+
+
+def patched(l=11., b=4.6, d=2.5, post=.55, spots=(), ports=(), seed=0):
+    """What has been nailed over a hull since she was turned over, in her own measure, to lay on hull(): spots [(side, s, t, long, wide, kind)], kind `plank` (new boards across her own), `lead` (a beaten
+    sheet), `hatch` (a shut hatch in a frame, strapped); ports [(side, s, t, r)] round windows with a light behind them, each under a little hood."""
+    m = Mesh()
+    R = chance(("patched", seed))
+    at = lines(l, b, d)
+
+    def frame_(side, s, t):          # the middle of a patch on her skin: along her, up her, out from her
+        f = lambda s_, t_: (lambda p: V(p[0], p[1]*side, post+d-p[2]))(at(min(1, s_), min(1, max(0, t_))))
+        p, u, v = f(s, t), unit(f(s+.02, t)-f(s-.02, t)), unit(f(s, t-.03)-f(s, t+.03))
+        n = unit(np.cross(u, v))
+        n = -n if n[1]*side+n[2]*.5 < 0 else n
+        return p+n*.082, u, v, n, f
+    for side, s, t, long, wide, kind in spots:
+        p, u, v, n, f = frame_(side, s, t)
+        if kind == "plank":
+            k = max(2, round(wide/.19))
+            for i in range(k):
+                q = p+v*wide*((i+.5)/k-.5)+n*(.008*(i % 2)-.022*abs((i+.5)/k-.5)*wide*2)
+                a, c = R.uniform(-.09, .09), np.array([1., .84, .64])*R.choice((.5, .72, 1.2, 1.4))*R.uniform(.9, 1.1)
+                e = u+v*R.uniform(-.03, .03)
+                craft.member(m, q-e*(long/2+a), q+e*(long/2-a+R.uniform(0, .1)), wide/k*.93, .034, WOOD, works.BOARDS[(i+seed) % 4], up=n, arris=.006, col=c, seed=i)
+                for z in (-.44, .44):
+                    craft.turned(m, q+u*long*z+n*.016, n, [(0, .014), (.006, .009)], IRON, "bar", sides=5, col=.55)
+        elif kind == "lead":
+            import handworn
+            S, T = np.linspace(-.5, .5, 6), np.linspace(-.5, .5, 5)
+            G = np.array([[p+u*long*x*(1+.03*math.sin(9*y))+v*wide*y*(1+.04*math.sin(7*x))+n*(.004+.006*math.sin(8*x+y*5+seed)-.05*(2*y)**2*wide) for x in S] for y in T])
+            uv = np.stack([np.broadcast_to(S[None]*long/.5, (5, 6)), np.broadcast_to(np.asarray(handworn.RUSTY.v("plate", T+.5))[:, None], (5, 6))], -1)
+            up = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ n > 0
+            m.grid(handworn.RUSTY.mat, G if up else G[::-1], uv if up else uv[::-1], np.array([.80, .84, .86])*R.uniform(.7, 1.), True)
+            for x in np.linspace(-.46, .46, 7):
+                for y in (-.44, .44):
+                    craft.turned(m, p+u*long*x+v*wide*y+n*(.008-.05*(2*y)**2*wide), n, [(0, .013), (.007, .008)], IRON, "bar", sides=5, col=.7)
+        else:
+            for i in range(4):
+                q = p+u*long*((i+.5)/4-.5)+n*.01
+                craft.member(m, q-v*wide/2, q+v*wide/2, long/4*.95, .04, WOOD, works.BOARDS[i % 4], up=n, arris=.006, col=np.array([.86, .78, .66])*R.uniform(.7, 1.05), seed=i)
+            for e in (-1, 1):
+                craft.member(m, p+u*e*(long/2+.05)-v*(wide/2+.10), p+u*e*(long/2+.05)+v*(wide/2+.10), .10, .09, DARK, "beam0", up=n, arris=.012, col=.95)
+                craft.member(m, p+v*e*(wide/2+.05)-u*(long/2+.12), p+v*e*(wide/2+.05)+u*(long/2+.12), .10, .10, DARK, "beam1", up=n, arris=.012, col=.95)
+                craft.member(m, p+v*e*wide*.28+n*.036-u*long*.46, p+v*e*wide*.28+n*.036+u*long*.40, .07, .012, IRON, "strap", up=n, arris=0, col=.8)
+            craft.rope(m, [p+u*long*.36+n*.06+(u*math.cos(a)+v*math.sin(a))*.055 for a in np.linspace(0, math.tau, 10)], .009, IRON, "bar", sides=4, tail=False, col=.8)
+    for side, s, t, r in ports:
+        p, u, v, n, f = frame_(side, s, t)
+        A = np.linspace(0, math.tau, 15)
+        ring = [p+(u*math.cos(a)+v*math.sin(a))*r+n*.02 for a in A]
+        poly = ring[:-1] if np.cross(ring[1]-ring[0], ring[2]-ring[1]) @ n > 0 else ring[:-1][::-1]
+        m.poly("SrGlass", poly, [(.5+.3*math.cos(a), .3+.2*math.sin(a)) for a in A[:-1]], (1., .70, .40))
+        craft.rope(m, [q+n*.014 for q in ring], .034, WOOD, "beam0", sides=6, tail=False, col=(.80, .68, .52))
+        for e in (u, v):
+            craft.member(m, p-e*r+n*.032, p+e*r+n*.032, .022, .022, DARK, "beam1", up=n, arris=0, col=.8)
+        for e in (-1, 1):          # its hood
+            craft.member(m, p+v*(r+.16)+n*.04, p+v*(r+.02)+u*e*(r+.13)+n*.09, .17, .024, WOOD, "board1", up=unit(v+u*e*.5), arris=.004, col=.8)
     return m
 
 

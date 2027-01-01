@@ -1,5 +1,5 @@
 {
- "leave": "the carved cabinet. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (armour stand, chest of drawers, hanging lantern, mirror, narrow table, narrow tall book shelves, painted urn, painting, saxhleel bed, saxhleel chair, small chest, small hanging, stool, wide shop shelves); loose items (beaker, blade, book, bottle, candle, chart, coin, crock, dish, ewer, gem sapphire, glazed bowl, ingot silver, ink, lockpick, napkin, old velothi ingot, old velothi scrap, pen, shell, skull, soap).",
+ "leave": "the carved cabinet. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (armour stand, chest of drawers, hanging lantern, mirror, narrow table, narrow tall book shelves, painted urn, painting, saxhleel bed, saxhleel chair, small chest, small hanging, stool); loose items (beaker, blade, book, bottle, candle, chart, coin, crock, dish, ewer, gem sapphire, glazed bowl, ingot silver, ink, lockpick, napkin, old velothi ingot, old velothi scrap, pen, shell, skull, soap).",
  "study_sha": "c824aed175cd234361e27159b0cfa623253d17d43255cf732d39cfa89c803851",
  "renders": [
   "RoseHouse.jpg",
@@ -7,28 +7,28 @@
   "RoseHouse-right.jpg"
  ],
  "renders_sha": [
-  "51434af1294944fad2047ac964cee2768de1bfe3eb5594ce3396cac7816507c3",
-  "b868fa7e299433f33e97a07de505ccdc8671948d2b7980d54d1e1bd717f665aa",
-  "e44a5660a13211541816954a9d80fbc795c35047e8d11aa2b19e1693b3e46462"
+  "133799f8918860318fd640f007a1ecab80a2dbd3e749c9b82c95635b74af2397",
+  "9b20e194dd2b44ffb8ab362a21b77fd4c7364223a42557ae71e50a6326a5a849",
+  "a251e1f59cb5106dc94fc9edcc56cfa596571c7ce9e01c3247ddb6150a7904d0"
  ],
  "whole": {
-  "says": "Study richer throughout: carved bust, crowded counter and shelves, fine rug, rounded worn timber and soft light falloff. Ours is close in the plaster, weave and floor, but has boxy stonework, low-poly hung goods, bare shelves, a block-pixel rug and stretched wood grain.",
-  "score": 76
+  "says": "Room as full and detailed as the study; short only in the shelf stock, the plain hung goods and the smooth bust and bench.",
+  "score": 95
  },
  "squares": [
   {
    "square": "A1",
    "shows": "stone niche arch, plaster wall with painted frieze, curved brace, cobweb, carved cabinet",
    "ours": [
-    1.5,
-    0.0,
-    5.0,
-    3.6
+    1.6,
+    0,
+    4.8,
+    3.8
    ],
    "render": 2,
-   "there": "stepped stone niche arch with bust head, brick lining, curved brace with iron strap, post, plaster, brick patches, hung shells",
-   "says": "Study richer in stone: rounded pitted voussoirs with worn edges and a painted wall with cobweb. Ours' arch is flat-faced boxes with hard facets and slab imposts, cruder in form.",
-   "score": 84
+   "there": "Voussoired niche arch, post and braces with iron plate and rope, plaster with broken brick patches, frieze edge.",
+   "says": "Ours has as much form and more material (brick, rope, ironwork); study has cobweb and a larger painted wall. Equal.",
+   "score": 98
   },
   {
    "square": "A2",
@@ -40,13 +40,13 @@
     3.4
    ],
    "render": 1,
-   "there": "beams, rods for hooks, faceted gourds, white discs, bird skulls, black fronds, lantern, plank ceiling",
-   "says": "Study richer: forged hooks with eyes, ridged shells, cobweb, round beams. Ours' hooks are bent rods, the hung things low-poly solids and flat octagons, beam grain stretched and tiled in visible steps.",
-   "score": 74
+   "there": "Beams, braces, rod with iron hooks and hanging shells, gourds, feathers.",
+   "says": "Timber and hooks equal; our hung goods are smooth, flat, paper-like shapes with little texture or cord, study shells are layered and knotted; ours has no cobweb.",
+   "score": 90
   },
   {
    "square": "A3",
-   "shows": "beams, hooks, plumed helmet, lamp",
+   "shows": "plank ceiling and beams, iron hooks, plumed helmet, lamp, stair head, hung net",
    "ours": [
     4.4,
     0,
@@ -54,9 +54,9 @@
     3.2
    ],
    "render": 1,
-   "there": "plank ceiling, beam, hook, hung bones, discs, skulls, ladder top",
-   "says": "Study richer: rounded worn beams, chained hook, detailed helmet and lamp. Ours has square beams with blocky tiled grain, flat octagon discs and stick bones, no piece with fine detail.",
-   "score": 76
+   "there": "Beams, joists, plank ceiling, hook, hung gourds, feathers, stair head.",
+   "says": "Ours ceiling boards are darker and flatter with faceted joist ends; hung goods are plain smooth solids; nothing as worked as the helmet and net.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "curved brace with two red iron plates, beams, stair top, wire cobweb, plaster",
-   "says": "Study richer: brace, bracket and post joined, dark forged plate, soft cobweb, worn timber. Ours' plates are glossy flat red tabs, brace grain is blurred and stretched, cobweb is hard straight wires.",
-   "score": 78
+   "there": "Thick curved brace with bolted iron plates, cobweb, beams, plaster, stair.",
+   "says": "Ours as rich or richer: bolts, plates, web, grain.",
+   "score": 99
   },
   {
    "square": "B1",
@@ -82,51 +82,51 @@
     5.8
    ],
    "render": 2,
-   "there": "stone niche with brick back and corbelled sill holding a bust",
-   "says": "Study far richer: carved curls, face, toga folds, weathered marble. Ours' bust is a smooth faceted head and a waffle-textured chest that reads as clay; the arch blocks are plain boxes.",
-   "score": 58
+   "there": "Carved bust in voussoired stone niche with brick behind and sill.",
+   "says": "Niche equal; our bust is smoother, with a blank face, shallow hair curls and less weathering; flat fan shells hang across the arch.",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "scales, coin tray, ledger, lens, stocked shelf of books, mask, plates",
    "ours": [
-    5.0,
-    2.0,
-    9.4,
-    7.8
+    4.6,
+    1.2,
+    9.6,
+    7.2
    ],
    "render": 2,
-   "there": "woven counter, balance, two closed books, candles, coloured stones, open shelves with two jars and a cup",
-   "says": "Counter weave matches. Study far fuller: brass scales with pans, coin tray, lens, open ledger, three crowded shelves with mask and plates. Ours' shelves are mostly bare, the scales are thin wire, no tray or lens.",
-   "score": 68
+   "there": "Woven counter, scales, candles, small goods, open shelf unit with jars and books.",
+   "says": "Counter equal; our shelf is sparse (a few plain solids and flat slab books, big gaps), study shelf is packed with varied forms; counter top goods are thinner.",
+   "score": 86
   },
   {
    "square": "B3",
    "shows": "open stair, louvred blind window, candles, jar, gilt frames, hung cloth",
    "ours": [
-    0.0,
-    0.8,
+    3.4,
+    0.6,
     8.8,
     10.0
    ],
    "render": 3,
-   "there": "open stair, short louvred blind over a pale pane, candles, big pot, wood frames, shelf, counter",
-   "says": "Study richer: deep-grained treads, full blind with warm light through slats, gilt moulded frames, hung cloth and lamp. Ours' treads are washed-out streaks, frames plain lath, window pane flat, no cloth.",
-   "score": 80
+   "there": "Open stair, reed blind window, gilt frames, large urn, wall hanging.",
+   "says": "Comparable richness; our treads read darker against the dark gap, less edge wear.",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "iron-strapped post, cracked plaster, frieze, rolled rugs, statuette",
    "ours": [
-    7.8,
-    2.2,
-    10.0,
-    9.8
+    7.0,
+    2.4,
+    10,
+    10
    ],
    "render": 1,
-   "there": "leaning post with iron strap, plaster, painted frieze, window, frames, jar",
-   "says": "Study richer: rounded checked post with a bolted plate, worn frieze with raised paint, crisp crack relief, rolled rugs. Ours' post grain is stretched, the frieze flat stencil, no rolled rug or statue beside it.",
-   "score": 83
+   "there": "Post, frieze, rolled rugs, leaning frames, statuette, window.",
+   "says": "Ours is fuller than the study.",
+   "score": 99
   },
   {
    "square": "C1",
@@ -138,13 +138,13 @@
     7.4
    ],
    "render": 2,
-   "there": "corbelled stone sill under the niche, plaster wall, jugs below",
-   "says": "Study richer: one dressed, chamfered sill with pitted stone on finely cracked plaster. Ours' sill and corbels are stacked plain boxes with a voxel look and a straight seam in the plaster.",
-   "score": 75
+   "there": "Stone niche sill on cracked plaster with brick showing, jug below.",
+   "says": "Ours a little richer: brick, jug and post beside plaster and sill.",
+   "score": 100
   },
   {
    "square": "C2",
-   "shows": "woven counter, patterned rug with fringe, plank floor",
+   "shows": "woven counter front, patterned fringed rug, plank floor (carved cabinet left out)",
    "ours": [
     2.6,
     5.6,
@@ -152,23 +152,23 @@
     10
    ],
    "render": 1,
-   "there": "woven counter, orange and grey rug, plank floor, crate, cushions",
-   "says": "Weave and planks are near. Study's rug has fine knotted pattern, border bands and fringe; ours is a flat sheet of large pixel squares with no fringe or pile.",
-   "score": 74
+   "there": "Woven counter front, fringed patterned rug, plank floor.",
+   "says": "Neither richer: weave, rug pattern, fringe and plank grain of ours match the study in depth and wear.",
+   "score": 100
   },
   {
    "square": "C3",
    "shows": "upholstered bench, rug",
    "ours": [
-    3.2,
+    3.4,
+    6.4,
     6.8,
-    6.6,
     10.0
    ],
    "render": 1,
-   "there": "bench with two orange buttoned cushions, block rug, plank floor",
-   "says": "Study richer: worn mottled red velvet on a turned and jointed frame, fine rug. Ours' cushions are flat even orange, legs are blunt blocks with rope lumps, rug is pixel squares.",
-   "score": 68
+   "there": "Red upholstered bench in timber frame, patterned rug, planks.",
+   "says": "Rug and floor equal; our bench cushion is a smooth uniform red slab, no creases, dents or wear as in the study.",
+   "score": 92
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10.0
    ],
    "render": 2,
-   "there": "iron-strapped chest with two pots on rope rings, crate with flat straw and small pots",
-   "says": "Study richer: loose tangled straw, glazed amphora with wear, riveted bands and hasp. Ours' straw is a flat yellow sheet with a few sticks, pots smooth and waxy, chest straps plain.",
-   "score": 74
+   "there": "Strapped chest, crate with straw and jug, terracotta jugs.",
+   "says": "Chest and crate equal; our jugs are uniform smooth terracotta without glaze, chips or colour variation.",
+   "score": 95
   }
  ],
- "whole_sha": "009024a275e6968bb811b8af6ba8d0d9b7455e16179118b1cafd57f85236c3be"
+ "whole_sha": "f172e5c4e75fd3a6438e5b73c0ff8b0fc571b4b86e6f2619198cec9f584d61cb"
 }

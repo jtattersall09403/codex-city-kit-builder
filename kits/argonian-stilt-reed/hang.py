@@ -17,42 +17,61 @@ AMBER, TAR, CHALK = np.array([.98, .60, .22]), np.array([.30, .27, .25]), np.arr
 STONE = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 POT = craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.02, .98)), 1., "glass")
+SPARK = craft.Stock("SrDay", dict(all=(.93, .97)), 2., "glass")          # the bright sky at the head of its sheet: tint it blue for lightning
 Y_ = V(0, 1, 0)
+DRY = np.array([1., .80, .74])          # over a bunch of herbs: days under the roof take the green out of them
 CHARGE = craft.Stock("SrDay", dict(all=(.06, .18)), 2., "glass")          # the bright of the sky: what a struck bone gives
 CLOTHS = ("rose", "indigo", "sail", "blood", "sack")          # what a cloth can be called: weave.DYE
 
 
-HARVEST = dict(fish=3, herb=3, onion=2, gourd=2)          # what is hung to be eaten or brewed, and how many shapes each has
+HARVEST = dict(fish=5, herb=5, onion=2, gourd=2, poppy=2, rush=2, garlic=2)          # what is hung to be eaten or brewed, and how many shapes each has
+AS = dict(poppy="herb", rush="herb", garlic="onion")          # the item that a shape of trove.DRY is harvested as
 
 
 def bunch(kind, k=0):
     """One hung fish, bunch of herbs, string of onions or gourd, its zero at the hook."""
     m = Mesh()
     with weave.seen(True):          # one model serves the rooms and the street
-        _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)))
+        if kind == "herb" and k > 2:          # a long trailing bunch, and a short full one in seed
+            p, L = V(0, 0, 0), (.66, .25)[k-3]
+            craft.rope(m, [p, p-Z*.06], .006, REED, sides=3, tail=False)
+            dried.bunch(m, "SrHung", p-Z*.03, L, 40+k, (2, 3)[k-3], (.9, 1.25)[k-3])
+            dried.bunch(m, "SrHung", p-Z*.03, L*.72, 50+k, (1, 2)[k-3], .9, 2)
+            weave.lash(m, p-Z*.095, Z, (.015, .021)[k-3], 4, .0045, 0, per=7, sides=3)
+            return m
+        _one(m, kind, V(0, 0, 0), chance(("bunch", kind, k)), k=k)
     return m
 
 
-def _one(m, kind, p, R, s=1.):
+CATCH = ((0, .36, (1., 1., 1.)), (1, .33, (1.20, .90, .74)), (1, .38, (.86, .74, .66)), (0, .29, (.72, .78, .82)), (1, .35, (1.05, .72, .60)))          # a string is never one fish many times: which, how long, over its colour
+
+
+def _one(m, kind, p, R, s=1., k=None):
     """One thing on its cord, its top at p."""
     drop = R.uniform(.03, .12)
     q = p-Z*drop
+    if kind in AS:
+        import trove
+        craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
+        return trove.DRY[kind][0](m, q, R, s)
     if kind != "teeth":
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
     a = R.uniform(0, 6.28)
     d = V(math.cos(a), math.sin(a), 0)
     if kind == "fish":          # some fresh and silver, some brown from the smoke, some split and held open
-        L, w = R.uniform(.34, .46)*s, R.random()
-        if w > .82:
+        w, L, c = CATCH[(R.randrange(5) if k is None else k) % 5]
+        L = L*R.uniform(.95, 1.05)*s
+        if w == 2:
             dried.split(m, "SrHung", q+Z*.02, L*1.05, a)
         else:
-            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, int(w > .5))
+            dried.fish(m, "SrHung", q+Z*.02, L*1.1, a, w, np.array(c), dried.Hung.slim, 9, .66, .34, 1.25, .66)
         weave.lash(m, q-Z*L*.13, Z, L*.022, 2, .0045, 0, per=6, sides=3)
     elif kind == "herb":
         L = R.uniform(.36, .52)*s
-        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), 1.)
+        dry = DRY*np.array([1., .70, .46]) if k == 2 else DRY          # one in three has hung since last year
+        dried.bunch(m, "SrHung", q+Z*.03, L, R.randrange(99), R.choice((0, 0, 1, 0, 2, 3)), dry)
         if R.random() < .5:          # two tied as one
-            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9, 2)
+            dried.bunch(m, "SrHung", q+Z*.03, L*.8, R.randrange(99), 0, .9*dry, 2)
         weave.lash(m, q-Z*.035, Z, .015*s, 3, .0045, 0, per=7, sides=3)
     elif kind == "teeth":
         L = R.uniform(.05, .11)*s
@@ -72,6 +91,9 @@ def _one(m, kind, p, R, s=1.):
             L = R.uniform(.26, .46)*min(s, 1.5)
             weave.feather(m, q-Z*.005*k+e*.006, unit(e*R.uniform(.10, .34)-Z), L, L*(R.uniform(.20, .27) if kind == "crow" else R.uniform(.15, .20)), (.86, .80, .68) if light else np.array([.95, .98, 1.])*R.uniform(.7, 1.), "horn" if light else "black", R.uniform(-.12, .20), b+R.uniform(-.7, .7), R.randrange(99), k % 2 if light else 0)
         weave.lash(m, q-Z*.02, Z, .012*s, 4, .004, 0, per=7, sides=3)
+    elif kind == "onion":
+        import handworn
+        handworn.onions(m, q+Z*.01, R.randrange(9, 12), .037*s, R.randrange(99)+100*(k or 0), ((.94, .66, .42), (.66, .36, .36))[(R.randrange(2) if k is None else k) % 2])
     elif kind in ("onion", "gourd", "float"):
         n = 5 if kind == "onion" else 1
         for k in range(n):
@@ -86,9 +108,10 @@ def _one(m, kind, p, R, s=1.):
             else:
                 craft.turned(m, o, -Z, [(0, r*.25), (r*.5, r*.85), (r*1.3, r), (r*2.1, r*.6), (r*2.3, .004)], WOOD, "beam0", sides=9, col=c)
     elif kind == "shell":
-        for k in range(3):
-            r = R.uniform(.03, .05)*s
-            craft.turned(m, q-Z*k*.10, d, [(0, r), (r*.35, r*.8), (r*.55, r*.2)], BEAST, "shell", sides=7, col=R.uniform(.85, 1.15))
+        for k in range(3):          # whole shells, ribbed, turned each its own way
+            r = R.uniform(.026, .038)*s
+            o = V(math.cos(a+k*1.9), math.sin(a+k*1.9), .15)
+            scallop(m, q-Z*(.02+k*.095)+o*.006, o, r, R.uniform(.72, 1.05), 5 if weave.NEAR[0] else 3, R.uniform(-.4, .4)+math.pi)
         craft.rope(m, [q, q-Z*.26], .005, REED, sides=3, tail=False)
     elif kind == "joint":
         beasts.bone(m, (lambda h_: [q, q-Z*h_*.5+d*.010*s, q-Z*h_])(R.uniform(.14, .30)*s), [.017*s, .0095*s, .015*s], BEAST, "bone", 8 if weave.NEAR[0] else 5, knob=(1.85, 1.75), step=.05 if weave.NEAR[0] else .3, col=np.array([.92, .84, .68])*R.uniform(.8, 1.05), seed=R.randrange(9))
@@ -530,14 +553,15 @@ def fold(w=.5, d=.36, h=.10, row="indigo", col=1., n=3, seed=0, soft=1.):
     return m
 
 
-def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0):
-    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on."""
+def cushion(w=.5, d=.4, h=.13, row="rose", col=1., stock=None, seed=0, full=.42):
+    """A stuffed cushion, a pillow or a mattress: full in the middle, its corners drawn out, a corded seam round it and dents where it has been lain on.
+    full: .42 thins to its edges as a pillow does; .15 keeps its height to them, a mattress."""
     m = Mesh()
     R = chance(("cushion", seed, round(w, 2)))
     p = R.uniform(0, 6)
     nx, ny = max(9, min(21, round(w/.055)))|1, max(9, min(15, round(d/.055)))|1
     U, W = np.sin(np.linspace(-1, 1, nx)*math.pi/2), np.sin(np.linspace(-1, 1, ny)*math.pi/2)
-    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**.42 if max(abs(u), abs(v)) < 1 else 0.
+    f = lambda u, v: ((1-abs(u)**(2+w*3))*(1-abs(v)**(2+d*3)))**full if max(abs(u), abs(v)) < 1 else 0.
     dent = weave.creases(R, w, d, 5, .13*h, .05)
     pull = lambda u, v: 1-.05*(1-abs(v)**3)*(abs(u) > .9)-.05*(1-abs(u)**3)*(abs(v) > .9)
     name = row if row in weave.PLAIN else "sail"
@@ -746,7 +770,7 @@ def scorch(r=.7, n=7, seed=0, up=False):
             p, a, L, w = q, a+R.uniform(-.5, .5), L-.12, w*.78
     for k in range(n):
         a = 2*math.pi*k/n+R.uniform(-.3, .3)
-        fork(V(math.cos(a), math.sin(a), 0)*.22, a, r*R.uniform(.5, 1.1), .024)
+        fork(V(math.cos(a), math.sin(a), 0)*.30, a, r*R.uniform(.5, 1.1)*.8, .010)
     return m
 
 
@@ -924,9 +948,10 @@ def chart(w=.95, h=.7, up=1.6, seed=0):
     return m
 
 
-def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11):
+def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11, key=None, gaps=.13):
     """A painted band of stepped frets along a wall from a to b, the room on its left as inside() faces: two lines and between them the step and its answer.
     ground: the colour of a lime wash under it, laid on the whole stone's sheet so that the band stands clear of the wall; then it is worn, gapped and flaked as old paint is.
+    key: your own unit of the band, rectangles (x0, x1, y0, y1, which of cols) in shares of it, 1.3 heights long; gaps: how often a stroke has a piece out.
     wall: (P, UV) triangles of the wall that is there: the paint then lies in that wall's own plaster, with its cracks and hollows, and is lost where the plaster is; piece: how finely it follows them."""
     a, b = V(*a[:2], z), V(*b[:2], z)
     L = np.linalg.norm(b-a)
@@ -983,7 +1008,7 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     def stroke(s0, s1, h0, h1, c):
         """One stroke of the brush: whole, or with a piece gone out of it."""
         c = np.asarray(c)*(R.uniform(.82, 1.) if worn else 1.)
-        if worn and R.random() < .13:
+        if worn and R.random() < gaps:
             t = R.uniform(.25, .75)
             e = R.uniform(.05, .16)
             for p, q in ((0, t-e), (t+e, 1)):
@@ -1002,6 +1027,10 @@ def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46))
     w = L/k
     for i in range(k):
         s = i*w
+        if key is not None:
+            for x0, x1, y0, y1, c in key:
+                stroke(s+w*x0, s+w*x1, h*y0, h*y1, cols[c])
+            continue
         for x0, x1, y0, y1 in ((.04, .84, .20, .32), (.04, .16, .20, .80), (.04, .66, .68, .80), (.54, .66, .44, .80), (.30, .66, .44, .56)):
             if worn and R.random() < .03:
                 continue
@@ -1143,9 +1172,9 @@ def glassball(m, p, r=.11, col=(.40, .95, .70), near=True):
     c = p-Z*r
     A, B = np.linspace(0, 2*math.pi, 17 if near else 10), np.linspace(0, math.pi, 10 if near else 7)
     G = np.array([[c+r*V(math.sin(b)*math.cos(a), math.sin(b)*math.sin(a), -math.cos(b)) for a in A] for b in B])
-    k = (.42+.58*np.clip(1-B/math.pi*1.15, 0, 1)**1.2)[:, None, None]*(1+.12*np.sin(A*2+r*90)[None, :, None])          # the light that goes in at its shoulder gathers in its foot
-    uv = np.stack(np.broadcast_arrays(.1+r*A[None]/4, (.02+.05*B/math.pi)[:, None]), -1)          # a pale smooth ground, so that the green is seen: the glass sheet is dark but where it is lit
-    m.grid(STONE.mat, G, uv, np.clip(k*np.asarray(col, float)*np.array([.62, .92, .95]), 0, 1), True)
+    import finery  # noqa: F401  (its sheet SrFloat: blown glass laid out round and up)
+    uv = np.stack(np.broadcast_arrays(A[None]/(2*math.pi)+r*7 % 1, np.clip(B/math.pi, .004, .996)[:, None]), -1)
+    m.grid("SrFloat", G, uv, np.broadcast_to(.40+.60*np.asarray(col, float), G.shape), True)
     q, n = r*(1.045 if near else 1.09), 6 if near else 3
     for i in range(n):          # the net it lies in: diamonds that close at both ends
         for s in (-1, 1):
@@ -1163,6 +1192,10 @@ def netdrape(w=2.4, d=1.6, sag=.5, seed=0, balls=3, cell=.24):
     R = chance(("drape", seed))
     for k in range(balls):
         p = V(R.uniform(-.4, .4)*w, R.uniform(-.4, .4)*d, -.02)
+        u_, v_ = p[0]/w+.5, p[1]/d+.5
+        p[2] = -sag*(4*u_*(1-u_)*.5+4*v_*(1-v_)*.5+4*u_*(1-u_)*v_*(1-v_)*.4)          # tied to the net where the net hangs, by a twine through two of its meshes
+        for e in (V(cell*.75, 0, 0), V(0, cell*.75, 0)):
+            craft.rope(m, [p-e+Z*.02, p, p+e+Z*.02], .006, REED, sides=3, tail=False)
         q = p-Z*R.uniform(.15, .45)
         craft.rope(m, [p, q], .006, REED, sides=3, tail=False)
         glassball(m, q, R.uniform(.08, .13), R.choice([(.40, .95, .70), (.45, .80, .95), (.8, .95, .5)]), w*d < 6)
@@ -1211,6 +1244,10 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
     """Hooked poles and eel rakes leaned in a rack on a wall: tools of the boats, tied in by their necks."""
     m = Mesh()
     R = chance(("gaffs", seed))
+    for z, y in ((l*.74, -.112), (.22, -.176)):          # the rack: a bar on two blocks, top and foot
+        craft.member(m, (-w/2-.04, y, z), (w/2+.04, y, z), .05, .05, WOOD, "beam1", arris=.006, col=.8, seed=seed)
+        for s in (-1, 1):
+            craft.member(m, (s*(w/2-.02), 0, z), (s*(w/2-.02), y, z), .05, .045, WOOD, "beam1", arris=.004, col=.7)
     for i in range(n):
         x, L = ((i+.5)/n-.5)*w, l*R.uniform(.84, 1.)
         a, b = V(x+.03, -.22, .10), V(x, -.13, L)
@@ -1277,22 +1314,32 @@ def coil(r=.26, n=5, t=.022, seed=0, col=1.):
     return m
 
 
-def hung_coil(r=.18, n=4, t=.012, col=1., seed=0):
-    """A line coiled and hung on a peg at z = 0, on a wall: long loops of several lengths, a turn round their neck, an end that hangs."""
-    m = Mesh()
-    R = chance(("hung", seed))
-    k = 14
-    P = []
-    L = [R.uniform(.90, 1.16) for _ in range(n+1)]
+def loop(m, at, long=.5, r=.10, n=6, t=.012, col=1., seed=0, tie=True, tail=.25):
+    """Line made up for a peg at `at`: turns of their own length and width, each hung over the peg and lying on the last, a few round their neck, an end that hangs. Nothing in it is a ring."""
+    R = chance(("loop", seed))
+    at, P = V(*at), []
+    p, k = R.uniform(0, 6), 12
+    L = [long*R.uniform(.86, 1.10) for _ in range(n+1)]
+    W = [r*R.uniform(.72, 1.15) for _ in range(n+1)]
+    D = [R.uniform(-.018, .018) for _ in range(n+1)]
     for i in range(k*n+1):
-        a = 2*math.pi*i/k
-        q = np.interp(i/k, np.arange(n+1), L)
-        s, c = math.sin(a), math.cos(a)
-        P.append(V(r*.62*s*(1-.42*max(0, c))*q+.010*math.sin(i*.31+seed), -.032-.045*(i/(k*n))-.010*abs(s), -r*1.15*q+r*1.17*q*c+.012))
-    e = P[-1]
-    P += [e+V(.012, -.012, -.04), e+V(.018, -.010, -r*1.5), e+V(.035, -.004, -r*2.7)]
-    craft.rope(m, P, t, REED, sides=5, tail=False, col=col)
-    weave.lash(m, V(0, -.055, -.075-t), Z, .030+t*.9, 3, t*.75, 0, per=9, sides=4, col=np.asarray(col)*.9)
+        a, q = math.tau*i/k, i/k
+        l, b, e = (np.interp(q, np.arange(n+1), z) for z in (L, W, D))
+        s, c = math.sin(a), (1-math.cos(a))/2
+        P.append(at+V(b*s*(.55+.60*c)+e*c+.004*math.sin(5*a+p), -.012-.040*q/n-.012*abs(s)-.006*math.sin(3*a+p), -l*c+t*.9*(1-c)))
+    craft.rope(m, P, t, REED, sides=5 if t > .008 else 4, tail=False, col=col)
+    if tie:
+        q = at-Z*long*.30+V(0, -.034, 0)
+        weave.lash(m, q, Z, r*.44, 4, t*.85, 0, per=10, sides=4, col=np.asarray(col)*.92)
+    if tail:
+        x = R.uniform(-.03, .03)
+        craft.rope(m, [at+V(r*.2, -.05, -long*.28), at+V(r*.35+x, -.055, -long*.7), at+V(r*.25-x, -.045, -long-tail)], t*.95, REED, sides=4, col=np.asarray(col)*.95)
+
+
+def hung_coil(r=.18, n=4, t=.012, col=1., seed=0):
+    """A line made up and hung on a peg at z = 0, on a wall (`loop`)."""
+    m = Mesh()
+    loop(m, V(0, -.050, .010), r*2.3, r*.58, n, t, col, seed, True, r*1.1)
     craft.turned(m, (0, 0, 0), (0, -1, .2), [(0, .014), (.13, .012), (.135, .003)], WOOD, "beam0", sides=7)
     return m
 
@@ -1441,7 +1488,7 @@ def pegrail(w=.7, n=3, seed=0, sinkers=True):
     return m
 
 
-def modelboat(l=.34, seed=0, col=(.30, .46, .40)):
+def modelboat(l=.34, seed=0, col=(.36, .66, .52)):
     """A child's boat, its keel along x at z = 0: planked, painted, pointed at both ends, a thwart and a mast in it."""
     m = Mesh()
     S, A = np.linspace(-1, 1, 15), np.linspace(-1, 1, 11)
@@ -1593,18 +1640,18 @@ def woodstack(w=.42, long=.40, rows=3, seed=0):
 def fireirons(h=.62, seed=0):
     """A shovel and tongs that hang from a hook at z = 0, their backs to a wall at y = 0."""
     m = Mesh()
-    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .008, IRON, "bar", sides=6, tail=False, col=.6)
+    craft.rope(m, [V(-.09, -.01, 0), V(.09, -.01, 0)], .010, IRON, "bar", sides=6, tail=False, col=.6)
     for s in (-1, 1):
-        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .006, IRON, "bar", sides=5, tail=False, col=.6)
+        craft.rope(m, [V(s*.05, -.01, 0), V(s*.05, -.045, -.004), V(s*.05, -.045, .022)], .008, IRON, "bar", sides=5, tail=False, col=.6)
     x = -.05
-    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .004, IRON, "bar", sides=5, tail=False, col=.6)
-    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0065, IRON, "bar", sides=6, tail=False, col=.62)
+    craft.rope(m, [V(x+.018*math.sin(a), -.036, -.004+.022*math.cos(a)) for a in np.linspace(0, 2*math.pi, 9)], .006, IRON, "bar", sides=5, tail=False, col=.6)
+    craft.rope(m, [V(x, -.036, -.026), V(x, -.034, -h*.5), V(x, -.040, -h*.76)], .0092, IRON, "bar", sides=6, tail=False, col=.62)
     U, T = np.linspace(-1, 1, 7), np.linspace(0, 1, 5)
     G = np.array([[V(x+u*(.040+.016*t)*(1 if t < .9 else .94), -.034-.026*(1-abs(u)**2.2)*(1-.4*t), -h*.74-.17*h/.62*t-.010*(1-u*u)*(t > .9)) for u in U] for t in T])
     for f in (1, -1):
-        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), .55 if f > 0 else .35, True, flip=f < 0)
+        m.grid(IRON.mat, G+V(0, -.002*f, 0), np.stack([G[..., 0], np.asarray(IRON.v("plate", .5))+G[..., 2]*.1], -1), 1.1 if f > 0 else .45, True, flip=f > 0)
     for s in (-1, 1):          # the tongs
-        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0058, IRON, "bar", sides=6, tail=False, col=.62)
+        craft.rope(m, [V(.05+.004*s, -.036, .004), V(.05+s*.020, -.036, -h*.12), V(.05+s*.024, -.036, -h*.62), V(.05+s*.010, -.036, -h*.86), V(.05+s*.014, -.036, -h*.90)], .0080, IRON, "bar", sides=6, tail=False, col=.62)
     return m
 
 
@@ -1649,7 +1696,7 @@ def sparks(r=.24, high=1.9, n=4, seed=0):
             P.append(V((r+R.uniform(0, .035))*math.cos(a), (r+R.uniform(0, .035))*math.sin(a), z))
             a += R.uniform(-.5, .6)
             z += R.uniform(.04, .13)
-        craft.rope(m, P, .0045, GLOW, "all", sides=3, tail=False, col=np.array([.55, .85, 1.5]))
+        craft.rope(m, P, .0030, SPARK, "all", sides=3, tail=False, col=np.array([.26, .56, 1.]))
     return m
 
 

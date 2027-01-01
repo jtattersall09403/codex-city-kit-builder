@@ -152,7 +152,7 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", s
             weave.rock(m, sq(a, .655)+Z*(.13+r*.50), (r*1.20, r*R.uniform(.95, 1.1), r*.98), FIELD, "all", np.array([.27, .205, .155])*R.uniform(.70, 1.2), i+seed*20, cut=0, n=6 if weave.NEAR[0] else 4, rough=.045)
             continue
         weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.30, .27, .245])*R.uniform(.55, 1.2) if R.random() < .6 else np.array([.34, .255, .19])*R.uniform(.7, 1.15), i+seed*20, cut=2, n=6 if k_ < 13 and weave.NEAR[0] else 4, rough=.07)
-    weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0)
+    weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0, low=who in (SPIKE, NAGA))
     if kind == "coals":          # a few burnt lumps one can count on the live bed
         for i in range(13 if weave.NEAR[0] else 4):
             a, q = i*2.4+R.uniform(-.3, .3), math.sqrt((i+.4)/13)
@@ -225,8 +225,10 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
             for x in (-l*.38, l*.38):
                 craft.member(m, (x, -d/2-.03, high+.012), (x, d/2+.03, high+.012), .06, .012, IRON, "strap", arris=0)
                 craft.member(m, (x, -d*.46, high-.09), (x, d*.46, high-.09), .08, .09, who.wood, "beam1")
+                craft.member(m, (x, -d*.33, .32), (x, d*.33, .32), .05, .07, who.wood, "beam1")          # what the long rail is let into
                 for s in (-1, 1):
                     craft.member(m, (x, s*d*.52, 0), (x, s*d*.10, high-.12), .06, .07, who.wood, "beam0", seed=s)
+                craft.member(m, (x, -d*.36, .32), (x, d*.36, .32), .05, .06, who.wood, "beam0", seed=3)          # what the long bar is let into
             craft.member(m, (-l*.38, 0, .32), (l*.38, 0, .32), .05, .09, who.wood, "beam1")
         else:
             b = "black" if who.trim == "spike" else "bone"

@@ -1,5 +1,5 @@
 {
- "leave": "cobwebs. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, murk jar, small chest, small wide basket, stool); loose items (beaker, bucket, kettle, leather strips, lizard tooth, resin).",
+ "leave": "cobwebs. The brothers' chest is the game's own, its handles with it: the plain dark hoops are its stand-in. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, murk jar, small chest, small wide basket, stool); loose items (beaker, bucket, kettle, leather strips, lizard tooth, resin).",
  "study_sha": "7c746a9a083cf89bc76926df9478ab1d397c55fd8972ba161993b6285d866b3b",
  "renders": [
   "PostHouse.jpg",
@@ -7,13 +7,13 @@
   "PostHouse-right.jpg"
  ],
  "renders_sha": [
-  "ab98c066a00c55dd655f2753f6caa47c89944bbc4a75f0bab16e60bd66eaac7b",
-  "cbba0932ea668437f707019bd681b052d24866dab87bef70e4ae32bf698be50a",
-  "51dba816668045c8326b7fddfb9319a10188e13f371723d87877104fb9dddb90"
+  "1ea250dbee6198d9c486cac476195709732a6e08f0aa285255cebeb25211bdcf",
+  "c9fd0fed582ce051dc1fe31792b90f70685504cc95c5050844f7fcea7655e115",
+  "dad46374dbacf732942421472163538f2738fd905dea0fc505cb857be3fd4843"
  ],
  "whole": {
-  "says": "Both full and well built; the study is richer in shaggy thatch, knotted hammock netting and worn, shadowed material, ours is flatter and cleaner.",
-  "score": 91
+  "says": "Ours is as full as the study and in places fuller, with equal timber, windows, hammock and mat. Study still richer in the thatch depth, the stitched weave of the walls, the blanket and the forged gaff heads.",
+  "score": 94
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "woven wall, posts, window head, blind top, rafters, thatch, tooth string",
-   "says": "Ours: the blind hangs from pale flat chevron tabs that read as broken geometry, the thatch is a flat printed sheet and the beam has faceted texture seams.",
-   "score": 86
+   "there": "wall of rods, posts with rope lashing, window head and rolled blind, rafters, thatch",
+   "says": "Timbers, lashings and window head are equal. Study richer in the wall, woven and stitched with upright twine, where ours is straight rods with loose stubs poking through, and in the deeper tufted thatch.",
+   "score": 92
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, rafters, pulley block, ropes, window head",
-   "says": "Study far deeper thatch with loose straw; ours is a flat straw print, and the pulley is a plain slatted disc with no groove or iron strap of the same finish.",
-   "score": 86
+   "there": "thatch, rafters and lashings, rope pulley block, window head, wall, string of teeth",
+   "says": "Rafters, pulley and ropes are equal or richer in ours. Study clearly richer in the thatch: thick hanging tufts with shadow between them against our thin flat combed strands.",
+   "score": 91
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "rafters, hanging fish, net float, shelf with cup, herbs, floats",
-   "says": "Thatch flat; the fish are one pale copy repeated with painted-on black patches, poorer than the study's varied fish.",
-   "score": 87
+   "there": "rafter corner with lashings, fish on a line, net bag, shelf with cup, coils, hanging herbs",
+   "says": "Hung goods and lashings are as full as the study. Study richer in the thatch: clumped straw with depth, ours an even flat sheet of strands.",
+   "score": 93
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.6
    ],
    "render": 1,
-   "there": "thatch, wall plate, woven wall, window head, spear heads",
-   "says": "Study richer: tufted thatch in depth and twisted weave binding; ours thatch is flat strokes and the rafter lashing is a stiff flat cross.",
-   "score": 87
+   "there": "thatch, rafters, wall plate, window head, gaff heads",
+   "says": "Study richer in the gaff heads (forged barbed points with sockets against our flat triangular plates), in the tufted thatch and in the stitched weave of the wall.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.8
    ],
    "render": 1,
-   "there": "window with blind and pull weights, sill, posts, woven wall, cord hank",
-   "says": "Study's blind has a rolled bottom bar, cords and loops; ours is a plain slat card with bent pale tabs on top and a blank flat pane.",
-   "score": 88
+   "there": "window with rolled blind, weights and deep sill, posts, woven wall",
+   "says": "Equal: blind slats, cords, sill and posts are as well made. Study a little richer in the wear and colour variation of the slats and window post.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -96,23 +96,23 @@
     6.4
    ],
    "render": 1,
-   "there": "woven hammock with pillow, blanket beneath, window with blind, fish, tooth string",
-   "says": "Hammock weave is rich but a smooth rigid shell with no sag creases; the cloth below is a flat slab clipping under it, poorer than the study's knotted net and draped sacking.",
-   "score": 90
+   "there": "hammock with blanket on lashed post, window with blind, wall, fish line, string of teeth",
+   "says": "Hammock net, lashings and window are equal and ours has more hung goods. Study richer in the blanket, coarse cloth folded over with a fringe, where ours is a stiff rippled sheet with a printed check.",
+   "score": 94
   },
   {
    "square": "B3",
    "shows": "hammock end, two creels, shelf, hooks, rope coil, chime",
    "ours": [
-    2.2,
+    1.8,
     0.8,
-    6.4,
+    6.6,
     8
    ],
    "render": 3,
-   "there": "hammock end, two creels, shelf, hooks, rope coil, chimes",
-   "says": "Study richer: open knotted net and wound coils with more rope strands; our rope coil is a stiff flat loop, shelf bare, chime a few loose tubes.",
-   "score": 90
+   "there": "hammock end, two creels, corner post, shelf with cup, hooks, rope coil, herbs, chime, window",
+   "says": "Equal in fullness. Study only slightly richer in the creels (closer ribs and woven rims) and in the hooks under the shelf, which in ours are thin and hard to see.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     8.2
    ],
    "render": 1,
-   "there": "window with blind, chime, gaffs and spears in a rack",
-   "says": "Nearly equal; study heads are more varied hooks with binding and our pane is a blank card.",
-   "score": 94
+   "there": "window with blind and chime, rack of gaffs and hooks with rope bindings",
+   "says": "Window and shaft bindings are equal. Study richer in the gaff heads and rail: barbed forged iron with sockets and a solid cross rail, against our flat plate points and plain bent rod.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "sill, woven wall, chest with strap handles, jar",
-   "says": "Nearly equal; the chest handles are smooth faceted bars where the study has twisted rope.",
-   "score": 93
+   "there": "deep sill, woven wall below, chest with hoop handles and jar (stand-ins)",
+   "says": "Sill and posts are equal. Study richer in the wall below the sill: a close regular weave with stitched uprights, ours slanting loose straws that read as a heap of sticks.",
+   "score": 91
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "chest, jar, small basket, stool, mat, floor hatch, boards",
-   "says": "Near equal; chest handles plain faceted bars, and the basket is hidden behind the stool.",
-   "score": 93
+   "there": "floor boards, patterned mat, floor hatch, post foot, with stand-in chest, jar, basket and stool",
+   "says": "Equal: boards, post, hatch framing and mat are as rich, the mat pattern richer in ours.",
+   "score": 99
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "stool, woven mat, boards, hatch",
-   "says": "Equal: the mat weave and fringe and the boards are as rich.",
-   "score": 95
+   "there": "patterned floor mat with fringe, floor boards, wall foot, hatch",
+   "says": "Equal: ours has the richer mat pattern and ribbed weave; the study fringe is a little denser.",
+   "score": 99
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "rack foot with rail, shafts, bindings, boards, woven wall",
-   "says": "Equal in form, grain and binding.",
+   "there": "gaff rack foot rail with blocks, shafts, floor boards, wall",
+   "says": "Shafts, boards and rope bindings are as rich. Study slightly richer in the pegged blocks on the foot rail, where ours is a plain beam.",
    "score": 95
   }
  ],
- "whole_sha": "725c6b1ebeddcf9c0cbb2e47ff6b357919100cff6e8a362879c4bc80d38a3260"
+ "whole_sha": "8da1a278ca62cf92d97835dc061782b8ca45936c6fea55b4f25e5c8153bfe922"
 }

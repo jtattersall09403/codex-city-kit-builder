@@ -53,8 +53,14 @@
  "SrWattle": {
   "by": "strand.wattle"
  },
+ "SrNet": {
+  "by": "net.fine"
+ },
  "SrChar": {
-  "by": "strand.char"
+  "by": "weathered.burned"
+ },
+ "SrMud": {
+  "by": "soil.trodden"
  },
  "SrHung": {
   "by": "hung.hung"
@@ -65,18 +71,19 @@
  "SrEmber": {
   "by": "embers.embers"
  },
- "SrPelt": {
-  "new": "worked skins: a spotted fur, tanned leather, and leather gone dark with use, for bags, rugs, mends and rolled hides",
-  "tried": "beast.beast's scraped row: one even orange with a printed vein, and every bag and rug read as plastic; soft.soft has one grey fur and no leather",
+ "SrChart": {
+  "new": "a pilot's chart on old skin: coasts with bays within bays, hachures, soundings, courses from two roses, stains, folds and a torn edge",
+  "tried": "strips of ink as triangles over beast.beast's scraped hide: from a pace away a few drawn lines",
   "since": "2027-01-01",
-  "then": "beast.pelt"
- },
- "SrMire": {
-  "by": "soil.trodden"
+  "only_here": "it is one drawing, hung once: sheets/chart.py paints others from another seed; the band of broad wicker under it is house.wicker's and may be used anywhere"
  },
  "strips": {
   "kits/argonian-stilt-reed/burnt.py": {
    "hearth with embers": "a bank of peat alight, 2.4 m by 1.6 and no hearth: the coal strip drawn large over a heap of our own shape"
+  },
+  "kits/argonian-stilt-reed/handworn.py": {
+   "hearth with embers": "a tray of broken charcoal 0.7 m by 0.5 in a clay rim: no logs, no ring; hearth.fire draws a round bed of logs",
+   "hide in bands": "an apron cut to a pattern, with a bib and straps: beasts.hide draws a whole skin with its legs"
   },
   "kits/argonian-stilt-reed/bone.py": {
    "boards": "no boards: the grey, split top of a round of a log and the side of it, where the plank's grain and cracks are the nearest the sheet has"
@@ -87,6 +94,99 @@
   "kits/argonian-stilt-reed/weave.py": {
    "hearth with embers": "hearth.fire lays it: the strip is only asked for, to tell its dead coals from its live ones and darken them"
   }
+ },
+ "SrCarved": {
+  "new": "a marble bust, a robed figure and a carved counter front, each with its own fine cut, shade and weed baked from its solid",
+  "tried": "mason's pressed grid with the library's plaster over it: faces and folds stayed smooth lumps",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of these three carvings, laid out on their own forms by the library's lite/carving.bake"
+ },
+ "SrFine": {
+  "new": "a knotted carpet, worn velvet, two figured curtains, a torn web, lime, damp, grit and straw, each cut out of one sheet",
+  "tried": "cloth.cloth and weave.weave: their repeats hold no medallion, border or torn edge, and coloured quads showed as blocks",
+  "since": "2027-01-01",
+  "only_here": "one-off cloths and stains at their true size; a repeat is the library's"
+ },
+ "SrTwill": {
+  "new": "a metre of wall matting plaited of broad split cane, over three and under three, its slant turning back every six",
+  "tried": "house.battens and the house's split-cane wall: read as flat slats in a big room; weave.weave is fine cloth, its strands too narrow",
+  "since": "2027-01-01",
+  "only_here": "the plaited lining of this coast's better rooms, laid by finery.twill; other walls keep the kit's battens and wattle"
+ },
+ "SrFloat": {
+  "new": "a blown glass float laid out once round and up, its light gathered in its foot",
+  "tried": "glass.window and a tinted plaster: a flat pane wrapped on a ball showed bars, and the tint a painted ball",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of one ball, its lamps on its shoulder"
+ },
+ "SrOak": {
+  "by": "wood.timber"
+ },
+ "SrAmber": {
+  "new": "one round of oiled hide with a lamp behind it, three laced seams, smoked at its ends",
+  "tried": "SrLit (sheets/hide.panels): its many pieces, veins and creases read as painted squiggles at a lantern's size",
+  "since": "2027-01-01",
+  "only_here": "it is laid out as one round of trove.hidelamp"
+ },
+ "SrPitted": {
+  "new": "a metre of soft limestone eaten into pits and hollows, one stone all over",
+  "tried": "SrWhite's fine-grained places (mason.calm): flat and clean at two metres",
+  "since": "2027-01-01",
+  "only_here": "the old town's stone; a stock for mason.dressed and mason.stones"
+ },
+ "SrTick": {
+  "new": "half a metre of coarse striped ticking",
+  "tried": "weave.cloth in one colour: an orange slab; stripes as coloured cells of a grid were stepped",
+  "since": "2027-01-01",
+  "only_here": "bedding and bolsters"
+ },
+ "SrGilt": {
+  "new": "a quarter of a metre of carved gilt moulding laid flat: pearls, a hollow of leaves, a bound torus; worn to its red ground",
+  "tried": "SrMetal's brass on a plain moulding with leaves stuck on: thin bent bars",
+  "since": "2027-01-01",
+  "only_here": "picture frames (finery.gilt); a stock for any moulding"
+ },
+ "SrMire": {
+  "by": "soil.trodden"
+ },
+ "SrSilt": {
+  "by": "soil.dug"
+ },
+ "SrCoal": {
+  "by": "strand.char"
+ },
+ "SrSear": {
+  "by": "weathered.burned"
+ },
+ "SrBlind": {
+  "by": "weathered.blind"
+ },
+ "SrHearth": {
+  "by": "masonry.stone"
+ },
+ "SrRust": {
+  "by": "metal.metal"
+ },
+ "SrSeine": {
+  "by": "net.fine"
+ },
+ "SrFlake": {
+  "by": "weathered.flaked"
+ },
+ "SrCoals": {
+  "by": "embers.embers"
+ },
+ "SrQuay": {
+  "by": "masonry.stone"
+ },
+ "SrRiver": {
+  "by": "wild.river_stone"
+ },
+ "SrPelt": {
+  "new": "worked skins: a spotted fur, tanned leather, and leather gone dark with use, for bags, rugs, mends and rolled hides",
+  "tried": "beast.beast's scraped row: one even orange with a printed vein, and every bag and rug read as plastic; soft.soft has one grey fur and no leather",
+  "since": "2027-01-01",
+  "then": "beast.pelt"
  },
  "SrHeadA": {
   "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
@@ -99,5 +199,11 @@
   "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
   "since": "2027-01-01",
   "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrSlough": {
+  "by": "soil.trodden"
+ },
+ "SrAshes": {
+  "by": "embers.embers"
  }
 }

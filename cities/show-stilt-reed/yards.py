@@ -275,6 +275,8 @@ def PearlRoof():
     r.at("line", "drying line between posts", "store", -6.6, 5.3, 180, "the pilot's washing", size=(2.2, .6))
     r.at("urn", "tall jar", "store", -9.6, 1.0, 0, "rain")
     r.at("basket", "net basket", "store", -9.4, 3.1, 180, "waste shell, for the makers of lime")
+    for i, (x, y, w) in enumerate(((-4.9, .85, "deep basket"), (-4.05, .8, "net basket"), (-3.25, .9, "deep basket"))):
+        r.at(f"roof-{i}", w, "store", x, y, 180, "washing and dried fish, brought up by the roof road")
     r.goods("pearls", dict(on="counter"), "for sale", ["shell", "ingot silver", "oyster meat", "gem amethyst", "napkin"], "pearl shell, silver wire and an amethyst on a napkin", "full")
     return r
 
@@ -308,6 +310,8 @@ def ShipYard():
     r.at("jar", "murk jar", "store", 20.2, 6.7, 0, "tar")
     r.at("crate", "crate", "store", 21.6, 3.0, 20, "sheaves")
     r.goods("meal", dict(on="table"), "kitchen", ["bread", "red snapper meat cooked", "ale", "food cabbage", "bowl"], "snapper, cabbage and bread", "full")
+    for i, (x, y, w) in enumerate(((20.6, 2.7, "deep basket"), (22.2, 4.3, "net basket"))):
+        r.at(f"stack-{i}", w, "store", x, y, -90, "the haulers' goods, off the boat and not yet sold")
     return r
 
 
