@@ -141,7 +141,7 @@ def ragged(L=3.6, seed=1, mat='XanInner'):
         w = R.uniform(.22, .62); d = .12+.52*R.random()**1.7; t = R.uniform(.20, .38); block(m, (x+w/2, .20-d/2, -.06-.10*R.random()), (w*1.04, d+.5, t), rot(R.uniform(-.16, .16), R.uniform(-.13, .05), R.uniform(-.07, .07)), .05, '', SLAB, R.uniform(.55, .85), R, .46)
         if R.random() < .55: e = R.uniform(.12, .26); block(m, (x+w*R.uniform(.2, .8), -d*.55-.05, -.12-e*.4), (e*1.5, e, e*.8), rot(R.uniform(0, 6), R.uniform(-.5, .5)), e*.16, '', SLAB, .6, R, .5)
         x += w
-    return weather(m, damp=0., green=.5)
+    return weather(m, damp=.01, green=.5)
 
 
 def claw(h=3.7, lean=1.35, r=.46, seed=1):

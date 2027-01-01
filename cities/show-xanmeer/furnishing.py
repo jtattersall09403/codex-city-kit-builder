@@ -271,3 +271,7 @@ VOTIVE = (('glazed pot', 'bowl:2', 'bottle:3', 'shell'), ('pot:2', 'beaker:3', '
 for i_ in range(1, 21):
     if f'niche-{i_}' not in have_: full('WaterHall', f'niche-{i_}', 'free', 'jars and bowls of the last offering, as the priests left them', *VOTIVE[i_ % 5], kind='offerings')
     elif i_ < 16: more('WaterHall', next(r['id'] for r in ROOMS['WaterHall']['things'] if r.get('put', {}).get('on') == f'niche-{i_}'), *VOTIVE[(i_+2) % 5][:2])
+gone('IdolHall', 'urn-5')
+full('QuarryCave', 'mend', 'the quarry family', 'where tools are put right: a pick head, wedges, a pot of grease and what is left of his drink', 'hammer', 'chisel', 'nail', 'hinge', 'beaker:3', 'chisel', 'leather strips', 'bowl:2', 'nail', 'candle', 'saw', 'bottle:3', 'salt', kind='tools')
+next(r for r in ROOMS['QuarryYard']['things'] if r['id'] == 'wood')['put']['along'] = .80
+gone('QuarryYard', 'jar')

@@ -89,7 +89,7 @@ def workpiece(L=.78, seed=1):
     """A head half out of its block, on two bearers, with chips under it and on it: one side is cut to the scales, the other still shows the rows of the point. Its front is -y."""
     import carved
     m = Mesh(); R = random.Random(f'work{seed}'); [block(m, (g*.26, -.02, 0), (.17, L*1.12, .26), None, .03, 'd', R=R, rough=.12) for g in (-1, 1)]; carved.laid(m, 'half', L, (0, L*.50, .26+.105*L))
-    for i in range(46):
+    for i in range(30):
         a = R.uniform(0, math.tau); r = R.uniform(.30, .95); s = .018+.075*R.random()**2.5; block(m, (r*math.cos(a), r*math.sin(a)*1.15, 0), (s*1.7, s, s*.6), rot(a*3, R.uniform(-.2, .2)), s*.2, 'd', R=R, rough=.45, tone=1.22)
     for i in range(12): s = R.uniform(.015, .045); block(m, (R.uniform(-.33, .05)*L*1.2, R.uniform(-.55, -.40)*L, .26+.145*L-.10*L), (s*1.6, s, s*.6), rot(i), s*.2, 'd', R=R, rough=.4, tone=1.2)
     m.solid((0, 0, .45), (.80, 1.0, .90)); return m

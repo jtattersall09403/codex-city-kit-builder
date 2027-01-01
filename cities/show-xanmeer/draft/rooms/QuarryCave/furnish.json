@@ -455,6 +455,32 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "mend-all",
+   "role": "goods",
+   "put": {
+    "on": "mend"
+   },
+   "goods": "tools",
+   "owner": "the quarry family",
+   "amount": "full",
+   "why": "where tools are put right: a pick head, wedges, a pot of grease and what is left of his drink",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "HearthFires.esm:00300F",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:098620",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4",
+    "Skyrim.esm:03199A",
+    "HearthFires.esm:00300F",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:0F5D0A",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:074A19"
+   ]
   }
  ],
  "left_free": [

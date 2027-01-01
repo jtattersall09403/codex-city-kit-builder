@@ -93,5 +93,20 @@
   "kits/xanmeer-stone/fittings.py": {
    "woven mat": "matting pressed round a bale of wool and bent in two directions at its corners, never a mat on a floor or a wall"
   }
+ },
+ "XanKneeling": {
+  "new": "the carved skin of the two seated gods, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanWorks": {
+  "new": "the carved skin of the feathered head, the cobra, the half-cut head and the bronze sun, baked with its own shape by lite/carving.py",
+  "tried": "stone.hide (XanCarve) and stone.rock laid by the metre over the same shapes: scales ran across eyes, teeth and joints and a cold reader called them boxes in a printed skin",
+  "since": "2026-12-30",
+  "only_here": "the sheet is laid out for these shapes alone and fits no other; the tool that makes such a sheet is shared (kits/core/lite/carving.py)"
+ },
+ "XanSnake": {
+  "by": "stone.hide"
  }
 }

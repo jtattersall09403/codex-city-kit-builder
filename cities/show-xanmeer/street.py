@@ -106,7 +106,7 @@ def outdoors():
         for k in range(int(n*3.1)): P.plants.append(dict(id=f'roof-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'leafy', 'shrub')[(i+k) % 4], at=[round(x*U+(k+.5-int(n*3.1)/2)*U/3.1, 2), round(y+r.uniform(-.12, .12), 2), round(zz+.36, 2)], tall=round(r.uniform(.66, 1.05), 2)))
     for i, (x, y, zz, n) in enumerate(beds):
         if zz != z: continue
-        for g_ in (-1, 1): P.put(outside.wall_creeper, (x*U+g_*n/2*U, y+g_*(.475-.20), zz), 0. if g_ < 0 else math.pi, L=u(n*.92), h=.50, seed=i+3*(g_ > 0), full=.8)       # ivy over the rims
+        for g_ in (-1, 1): P.put(outside.wall_creeper, (x*U+g_*n/2*U, y+g_*(.475-.20), zz), 0. if g_ < 0 else math.pi, L=u(n*.92), h=.50, seed=i+3*(g_ > 0), full=.45)       # ivy over the rims
     for x, y, zz in ((-8.4, Y1+3.9, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
     for x, y, zz, w_, l_, dye, q in ((9.0, Y1+3.6, z, 3.4, 2.6, 'red', 1), (-3.6, Y2+3.4, z3, 3.4, 2.6, 'jade', 2), (-3.0, Y3+5.0, z3, 4.0, 3.0, 'straw', 3)): P.put(shade, (x*U, y, zz), .0, w=w_, l=l_, dye=dye, seed=q)
     P.put(outside.wall_creeper, (-10.4*U, Y3+3*U+.1, z3+.5), math.pi, L=3.2, h=S, seed=4, full=.8) if False else None; P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
