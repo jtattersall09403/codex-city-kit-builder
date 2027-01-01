@@ -1,0 +1,126 @@
+{
+ "renders": [
+  "street-the-middle-street.jpg"
+ ],
+ "renders_sha": [
+  "6ecf3ab988c3d1e01e9657a826202133b5e12b61a36a410197d6c7e3b3851a19"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 89,
+   "says": "The carved piers, painted roof edge, trailing vines and stocked fire bay hold up well. The near paving falls furthest short. Its straight open seams and isolated angular tufts lack the worn edges and varied growth around joints and bases in the study. The square shaft and low walls have simpler masonry and little growth down their faces. The bare mat also leaves the near bay less occupied."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Trailing vines over a painted red serpent band and the top of a stepped pier.",
+   "wrong": [],
+   "small": [
+    "Daylight shows in a thin slit between the upper stone course and the painted band."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Long roof edge hung with greenery and two striped lengths of cloth.",
+   "wrong": [],
+   "small": [
+    "The hanging vines end at much the same height along most of the middle stretch."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Open sky and the tip of a distant tree.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Open sky.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Stone frame in front of a carved pier, a brick recess with hanging bundles, part of a table and baskets.",
+   "wrong": [],
+   "small": [
+    "The same seated figure appears twice on adjacent faces of the nearest pier."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Fire and baskets behind decorated piers, a mat, vessels and an awning beside the lane.",
+   "wrong": [
+    "The large mat beside the fire is bare across its full length. The objects are all pushed to either end or beside it, so it reads as unused."
+   ],
+   "small": [
+    "The far wall under the awning has a fairly empty stretch above the jars."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Awnings on poles beside a line of low stone beds, with a square opening in stone at the near end.",
+   "wrong": [],
+   "small": [
+    "The row of small raised end stones looks very evenly spaced and shaped."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Tops of planted beds, a few stone ends and the horizon.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Near stone upright, pier foot and grassy seams in the paving.",
+   "wrong": [
+    "The paving has a wide straight dark trench across it. Along the pier foot the grass looks like short angular wire loops with flat dark patches between them."
+   ],
+   "small": [
+    "The surface on the close upright is blurry beside the finer pitting on the pier."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Broad flagstones with clumps of grass and the near end of the mat.",
+   "wrong": [
+    "The exposed slab edges look very thin and ruler straight. The grass repeats in isolated spiky tufts with little rooted growth connecting them."
+   ],
+   "small": [
+    "The mat edge seems to disappear into the raised flags in places."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Square stone shaft with a projecting rim, weeds and the narrow passage beside the beds.",
+   "wrong": [
+    "The shaft has an uninterrupted box face and an abrupt bare join with the ground. There is a conspicuous black rectangle and a ragged dark strip on the paving just right of its foot."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Projecting stone cap in front of a planted bed and the side of a low wall.",
+   "wrong": [],
+   "small": [
+    "A sharp triangular change in the edge of the cap looks like two bevels meeting unevenly."
+   ]
+  }
+ ],
+ "enough": "The one longitudinal view shows the whole cook frontage, hearth, awning, garden, kerb and paved walk at eye level."
+}

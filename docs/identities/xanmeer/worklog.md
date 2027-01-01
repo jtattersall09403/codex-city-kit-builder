@@ -55,3 +55,5 @@
 - The browser took over five minutes without a frame. Use the kit renderer for comparisons at 2560 by 1600 and draw the existing outdoor furniture outlines at their scene-local poses for visibility. The explorer still owns the door walk.
 - The first independent cave reader found empty shelves (86 and 89). The renderer had omitted loose things, though the export places them. Reused explorer goods.lay and the workshop models in see.py. Checked 49 groups of triangles in QuarryCave, 87 in WaterHall, 40 in CookRow. First WaterHall reading found open roof seams, blunt roots and flat growth. Redraw with goods before changing the kits.
 - QuarryCave baseline 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
+- WaterHall baseline 86 / 87.8. Close roof slits, carry roots over the coping, seat serpent tails and wear the submerged passage.
+- middle-street baseline 84 / 86.2. Dress the mat, break up paving joints and mend the bare garden edge.

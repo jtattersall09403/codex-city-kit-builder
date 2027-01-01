@@ -1,12 +1,12 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave in pit.py is read. Finish WaterHall and middle-street baseline readings in temple.py and street.py before curing WaterHall. Seven of twelve rows have passed.
+**In hand** — All three inherited changes have fresh readings. Cure WaterHall first in kits/xanmeer-ruin/halls.py (roof and passage), ruins.py (roots), carved.py (coils) and cities/show-xanmeer/temple.py. Then QuarryCave, drowned-temple, IdolHall and middle-street. Seven passes.
 
-Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too. First readings exposed missing loose goods in see.py. Redrawing with explorer goods before holding the views against the studies.
+Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
 The inherited export at 7a31f992 matches all 1,263 file hashes. Restore with `python tools/export.py take show-xanmeer 7a31f992` in a fresh checkout before editing. Review WaterHall from drowned-temple views 5–8 and 14–16, QuarryCave from idol-pit views 5 and 11, and middle-street from stair-street view 5.
 
-The last build holds cures that no reader has seen (see "Unread"). It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
+The inherited build has now been read. It builds, every model is within its cost, the layout check has 0 findings and every room walks with 0 faults.
 
 ## What there is
 
@@ -29,21 +29,21 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | SleepersHouse | 96 / 97.8 | passed 1 January (97, 96) |
 | ElderHouse | 95 / 97.2 | passed 1 January (96, 95). Two readings, no third: one under 95 would leave it at 95 |
 | LampRooms | 97 / 96.5 | passed 1 January (97, 97), cured after two readings of 94 |
-| middle-street | 90 / 90.5 | **short**, changed since |
+| middle-street | 84 / 86.2 | **short**, fresh baseline |
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
 | QuarryCave | 89 / 91.2 | **short**, fresh baseline |
-| WaterHall | 84 / 83.7 | **short**, built another way, changed since |
+| WaterHall | 86 / 87.8 | **short**, fresh baseline |
 
-`tools/scores.py` counts 7 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 90 is missing from the register's `short`.
+`tools/scores.py` counts 7 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
 
 Two fresh readers of one unchanged picture differ by up to 5 points. So within three points of the bar take three readings and keep the middle one.
 
-## Unread: what changed after the last reading
+## Fresh readings
 
 - **QuarryCave** reviewed at 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
-- **WaterHall**: coping and sill laid straight, moss with a thinning edge, calmer and fuller roof courses, one stout trunk among the roots, snakes that grip the shaft and end in a thin tail, the vakka stone in facets, darker risers.
-- **middle-street**: flagstones before the cooks, moss and weeds round the oven, ivy on the beds, the oven moved a metre and a half west, a view from further back.
+- **WaterHall** Close roof slits, carry roots over the coping, seat serpent tails and wear the submerged passage.
+- **middle-street** Dress the mat, break up paving joints and mend the bare garden edge.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.
 
 ## What is left, worst first

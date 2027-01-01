@@ -2,188 +2,186 @@
  "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
  "study_sha": "10f6560095ec3efa54fa214869954bac2c87b0e5d6393e54e4546caad7fced1d",
  "renders": [
-  "drowned-temple-5.jpg",
-  "drowned-temple-6.jpg",
-  "drowned-temple-7.jpg"
+  "WaterHall-from-the-door.jpg",
+  "WaterHall-from-the-west-ledge.jpg"
  ],
  "renders_sha": [
-  "bb8622099e15158e3e8da0e1f14a6e1fe4aecb4ab102f475e42a9bb14ae66697",
-  "0be0220da886816442677fe4406012e3ef3e78ffe48d559f3757a8a43b3e3c3f",
-  "cb839c447d05b537cb5d538cea64d72b2c5abfe2fd074d6650af89bbc2028d52"
+  "6c9291c10f3c66bd431fffdb655717deb3f245cbe284499ba79d7fc732e6214f",
+  "9a7d47a4008c5549ca44e46f101c9cd0e5a4bdde5106e8af5ca65b71293ed0a4"
  ],
  "whole": {
-  "score": 84,
-  "says": "carving, serpents and sun disc match well; study is richer in heavy weathered masonry, moss and roots and a continuous vault, ours is cleaner with repeated ceiling bars"
+  "score": 86,
+  "says": "The sun, offerings, reliefs and deep niches give the hall convincing fullness. The repeated roof edges and identical coil endings carry across the room, while roots vanish at the walk and moss forms stripes along it. The study has more continuous weathering and stronger contact between sculpture, growth and masonry."
  },
  "squares": [
   {
    "square": "A1",
-   "shows": "carved serpent with scaled body and open jaws on a corbelled column capital with carved band, deep niche beside, coursed wall",
+   "shows": "Carved serpent bends out from a layered capital, with distinct scales, open jaws and incised stone band.",
    "ours": [
-    0.8,
-    0.1,
-    3.4,
-    5.0
+    0,
+    1,
+    2,
+    4
    ],
    "render": 1,
-   "there": "left serpent columns, capitals, carved band, corbels",
-   "says": "study has chipped weathered stone and a deeper niche; ours serpents are smoother plain hoops",
-   "score": 88
+   "there": "Open fanged mouth on a scaled neck below stepped moldings and a fret band.",
+   "says": "Comparable carving, but an abrupt diagonal change in scale and angle at the neck weakens the turn.",
+   "score": 94
   },
   {
    "square": "A2",
-   "shows": "stepped corbel vault, square skylight shaft with cut stone lining, top of the sun disc on the coursed end wall",
+   "shows": "Masonry well through a ribbed vault, block joints visible inside and around the opening.",
    "ours": [
-    3.3,
-    0.0,
-    6.7,
-    3.9
+    3,
+    0,
+    7,
+    2.8
    ],
    "render": 1,
-   "there": "vault courses, skylight shaft, top of the sun frame",
-   "says": "study has massive continuous courses; ours are one rounded bar repeated with dark slots, and a flat shaft",
-   "score": 84
-  },
-  {
-   "square": "A3",
-   "shows": "stepped corbel courses with chipped edges and moss, column capital with serpent head, hanging roots",
-   "ours": [
-    5.4,
-    0.4,
-    8.2,
-    4.4
-   ],
-   "render": 2,
-   "there": "corbel courses, capital with cobra, root at the pillar",
-   "says": "study courses are heavy, cracked and mossed; ours thin gappy bars and a root of stiff sticks",
-   "score": 83
-  },
-  {
-   "square": "A4",
-   "shows": "corbel courses, carved capital band, reared cobra with fangs and belly plates, niche",
-   "ours": [
-    7.6,
-    0.8,
-    10,
-    5.2
-   ],
-   "render": 2,
-   "there": "corbels, carved band, front-facing cobra, niche",
-   "says": "study cobra head and stone have deeper edges and more wear; ours smoother",
+   "there": "Deep block-lined opening between rows of projecting roof slabs.",
+   "says": "Comparable well depth. Study has more continuous stone courses and less regular joints toward the crown.",
    "score": 90
   },
   {
-   "square": "B1",
-   "shows": "serpent-wound carved columns on moulded bases, mossy ledge with a banded jar, roots over the edge",
+   "square": "A3",
+   "shows": "Deep overhanging courses of long blocks with staggered seams, eroded edges and mottled faces.",
    "ours": [
-    0.0,
-    3.4,
-    3.2,
-    7.0
+    4.6,
+    0,
+    8.6,
+    2.8
+   ],
+   "render": 2,
+   "there": "Repeated short projecting lips form parallel rows above a painted frieze.",
+   "says": "The study shows substantial continuous faces with individual edge losses. Ours reads as ranks of separated tabs, with very little variation in wear.",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "Raised serpent head and breast under carved capital, fangs and overlapping wide belly plates.",
+   "ours": [
+    7.9,
+    1.7,
+    10,
+    4.5
    ],
    "render": 1,
-   "there": "serpent columns, mossy ledge, jar",
-   "says": "study has a heavy chipped ledge thick with moss and roots over the edge; ours has no roots there and flat moss",
-   "score": 81
+   "there": "Fangs, broad hood, sculpted scales and tiered capital over a smooth shaft.",
+   "says": "Study has a more articulated throat and coherent transition to the neck. Here a hard diagonal cuts across the breast.",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "Graded coils settle on a mossy plinth above a weathered ledge and intermittent pots.",
+   "ours": [
+    1.3,
+    3.5,
+    3.1,
+    6.5
+   ],
+   "render": 1,
+   "there": "Large textured coils with a lengthwise seam and pointed tips suspended above plain stepped bases. A pot sits beyond.",
+   "says": "Study has weight where progressively smaller coils rest on worn plinths. Here repeated tips stick out against the empty shaft and the moss stops at the walk.",
+   "score": 75
   },
   {
    "square": "B2",
-   "shows": "great bronze and verdigris sun disc in a framed wall bay, branching stairs with balustrades and landing",
+   "shows": "Sun with raised boss, concentric fine rings, patinated ground and tapering rays on recessed masonry.",
    "ours": [
-    3.4,
-    3.0,
-    6.6,
-    6.7
+    1.7,
+    0.4,
+    4.7,
+    5
    ],
-   "render": 1,
-   "there": "sun disc in framed bay, altar, stair",
-   "says": "near equal in carving; ours disc and stone a little flatter and newer (side stairs left out)",
-   "score": 93
+   "render": 2,
+   "there": "Relief face, alternating faceted rays, verdigris and concentric glyphs inside a stepped inscribed stone surround.",
+   "says": "Ours has richer carved relief and fine perimeter work.",
+   "score": 100
   },
   {
    "square": "B3",
-   "shows": "serpent columns, deep niches with jars, a great root trunk down the wall, stair, mossy ledge and lower doorway",
+   "shows": "Root trunk splits over a ledge between niche and serpent, thinning to fine forks against lower stonework.",
    "ours": [
-    6.2,
-    2.4,
-    9.9,
-    7.0
+    5.9,
+    2,
+    8.4,
+    7.5
    ],
    "render": 2,
-   "there": "serpent columns, niches, root, wall to the water",
-   "says": "study has one great root trunk splaying over a grown wall; ours a stick bundle and cleaner ledge",
-   "score": 81
+   "there": "Thick ridged trunk with blunt side forks narrows to the walk. Another thick trunk emerges underneath farther right.",
+   "says": "The study carries a single flaring root mass over the lip into fine branching strands. The visible disconnect and abrupt ends lose that interaction.",
+   "score": 68
   },
   {
    "square": "B4",
-   "shows": "deep canted niche holding two pots, coiled serpent column, jars on a mossy corbelled ledge, root",
+   "shows": "Deep battered niche framed by rough blocks with pots both on the sill and along mossy coping.",
    "ours": [
     7.5,
-    3.4,
-    10,
-    6.6
+    3.3,
+    9.4,
+    6.4
    ],
    "render": 2,
-   "there": "canted niche, coiled column, ledge",
-   "says": "study niche and ledge are cracked, mossed and rooted; ours smooth and clean, niche bare behind the jar",
-   "score": 85
+   "there": "Recess with canted jambs, painted lintel, projecting sill and clustered offerings with one large vessel below.",
+   "says": "Ours has richer molding, depth and comparable fullness.",
+   "score": 98
   },
   {
    "square": "C1",
-   "shows": "mossy wall face with roots, sunken doorway and drowned stepped block seen through clear water",
+   "shows": "Pier courses and recessed opening below ledge, thin roots trailing across heavily moss-stained block faces.",
    "ours": [
-    6.2,
+    6.3,
     5.4,
-    9.6,
-    8.4
+    9.9,
+    8.1
    ],
    "render": 2,
-   "there": "wall foot at the water with opening and roots",
-   "says": "study has hanging rootlets and moss-streaked stone; ours smooth ribbon roots and plain blocks",
-   "score": 82
+   "there": "Carved header, large smooth piers and thick roots with a dark band of growth beneath the coping.",
+   "says": "Study has finer trailing roots and broken patches of growth descending across joints. Ours has an abrupt horizontal growth boundary.",
+   "score": 83
   },
   {
    "square": "C2",
-   "shows": "stair running down into clear water, drowned flagged floor and a sunken doorway, broken parapet",
+   "shows": "Above-water stair with narrow worn noses and continuous angled cheek stones.",
    "ours": [
     3.5,
-    5.6,
-    6.5,
-    9.4
+    5.4,
+    7.3,
+    8.9
    ],
-   "render": 1,
-   "there": "stair into the pool",
-   "says": "study treads are worn and uneven; ours even, with pale glowing slits under the treads",
-   "score": 87
+   "render": 2,
+   "there": "Jointed steps with rounded edges, graded staining, heavy side trim and relief posts.",
+   "says": "Ours has comparable wear and richer visible stone division and terminals.",
+   "score": 97
   },
   {
    "square": "C3",
-   "shows": "drowned side stairs and floor under clear water behind a worn stone parapet and steps",
+   "shows": "Landing edge meeting stair trim at an angle, worn coping, small square stop and moss at joints.",
    "ours": [
-    5.6,
-    6.8,
-    8.6,
-    10.0
+    6.2,
+    6.7,
+    10,
+    10
    ],
    "render": 1,
-   "there": "near parapet coping over the pool",
-   "says": "study parapet is a worn jointed cracked stone run; ours a few smooth alike slabs laid askew with gaps",
-   "score": 72
+   "there": "Pitted cap and serpent relief at the stair edge, wide gap between adjacent coping stones.",
+   "says": "Ours adds carving, but the broad empty joint and clean slab edges lose the close fit and accumulated growth of the study.",
+   "score": 91
   },
   {
    "square": "C4",
-   "shows": "broad cracked flagstones with moss, a raised stone curb and large coursed wall blocks",
+   "shows": "Landing paving and returned border with long fractures, sunken joints and patchy growth.",
    "ours": [
-    0,
-    4.4,
-    3.6,
-    8.2
+    0.9,
+    5.4,
+    3.7,
+    6.9
    ],
    "render": 2,
-   "there": "flagged floor, kerb and coursed wall",
-   "says": "study has large cracked flags and a fitted kerb; ours small broken tiles, loose blocks and flat moss mats",
-   "score": 78
+   "there": "Uneven paving, staggered cap stones, carved end block and concentrated moss at front edge.",
+   "says": "Study has more convincing hairline breaks within slabs and growth following joints. Ours has broad seams and abrupt patches.",
+   "score": 89
   }
  ],
- "whole_sha": "d040a3f5fd93ea339ee8d09ce6845a200e999080a173ccdb21df254e19d6ddaa"
+ "whole_sha": "79291378d31a880cf6e5b77405b1d9527edbe47c65d151486d715ed685dde355"
 }
