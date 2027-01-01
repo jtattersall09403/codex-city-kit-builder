@@ -153,7 +153,7 @@ def ringpit(r=7.0, high=4.05, pens=((math.pi*.5, 1.9, 2.3), (math.pi*.02, 1.9, 2
         while z < h-.05: hh = min(g.uniform(.30, .46), h-z); hh = h-z if h-z-hh < .18 else hh; [block(m, d*(rr+.02)+t*q*(w/2+(.20 if j % 2 else .14))+[0, 0, z], (.40 if j % 2 else .28, .36, hh-.01), yaw=y, seed=int(g.integers(99)), arris=.035, jag=.01, skip='', col=g.uniform(.8, 1.1)*WARM) for q in (-1, 1)]; z += hh; j += 1
         n = 7; lean_ = .06
         for i in range(n): x = (i-(n-1)/2)/n*(w+.62); ww = (w+.62)/n-.01; block(m, d*(rr+.02)+t*x+[0, 0, h+.01], (ww, .38+.04*(i == n//2), .42+(.10 if i == n//2 else 0)), yaw=y, seed=i, arris=.035, jag=.012, skip='', col=g.uniform(.8, 1.1)*WARM)
-    A = np.linspace(0, TAU, 53); Rr = np.array([sand+.20, 5.9, r+.1]); G = np.array([[P(a, q, 0) for a in A] for q in Rr]); m.grid('iwflag', G[:, ::-1], G[:, ::-1][..., :2]/BAY, .9, False)
+    A = np.linspace(0, TAU, 53); import shapely as sh; from stone import flagged; flagged(m, sh.Point(0, 0).buffer(r+.08, 24).difference(sh.Point(0, 0).buffer(sand+.22, 24)), 0., lambda P_, a_, b_: .66+.32*np.clip((r-np.hypot(a_, b_))/.8, 0, 1))
     Q = np.array([[P(a, q, -.10+.035*math.sin(3*a+q*2.2)*math.sin(2.1*q)+.03*math.sin(7*a+q)) for a in A] for q in (.05, 1.1, 2.2, 3.3, 4.2, sand)]); rub = .84+.16*np.sin(3*A[None]+np.arange(6)[:, None]*1.7); m.grid('iwsand', Q[:, ::-1], Q[:, ::-1][..., :2]/2.1, (np.array([1.06, .96, .80])*rub[..., None])[:, ::-1], True)
     n = 30
     for i in range(n): a = TAU*(i+.5)/n; block(m, P(a, sand+.12, -.16), (TAU*(sand+.12)/n-.012, .34, .24+g.uniform(-.01, .02)), yaw=a+math.pi/2, seed=i, arris=.045, jag=.014, skip='b', col=g.uniform(.8, 1.1)*WARM)

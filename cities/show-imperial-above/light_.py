@@ -21,7 +21,7 @@ def outside():
     d.put(tower.drum, (0, 0, 0), high=HT, r=RT, slits=6, door=-Q, seed=5, taper=.955, cornice=True, proud=110, cracks=6, foot=0.); q = -Q; d.put(vault.leaf_wood, P(q, RT-.40, .03)+[-.59, 0, 0], 0, w=1.18, h=2.10, head=.2, name='DoorLamp', section='door', id='reef/lamp'); d.door('lamp', P(q, RT-.12, .03), 180, 'LampTower', 'ARGIaDoorLamp')
     s = d.put(light.outerstair, (0, 0, 0), r=RT-.02, z1=HT+.03, a0=-.98, seed=2, loose=(11, 23), wide=1.2); _, ea = s.ends
     # the deck on its top, a broken parapet, the lamp under the sail
-    m = Mesh(); rt = RT*.955; A = np.linspace(0, math.tau, 41); G = np.array([[P(a, r, HT+.02) for a in A] for r in (.02, 1.5, 3.0, rt+.10)]); m.grid('iwflag', G[:, ::-1], G[:, ::-1][..., :2]/BAY, .92, False); g = np.random.default_rng(5); [m.hull([P(a, r, z) for a in (A[i], A[i+5]) for r in (0, rt+.1) for z in (HT-.3, HT+.02)]) for i in range(0, 40, 5)]; mouth = -2.5
+    m = Mesh(); rt = RT*.955; A = np.linspace(0, math.tau, 41); G = np.array([[P(a, r, HT+.02) for a in A] for r in (.02, 1.5, 3.0, rt+.10)]); stone.flagged(m, [tuple(P(a, rt+.10, 0)[:2]) for a in A[:-1]], HT+.02, None, .96); g = np.random.default_rng(5); [m.hull([P(a, r, z) for a in (A[i], A[i+5]) for r in (0, rt+.1) for z in (HT-.3, HT+.02)]) for i in range(0, 40, 5)]; mouth = -2.5
     for i in range(22):
         a = math.tau*i/22
         if abs((a-ea+math.pi) % math.tau-math.pi) < .22: continue

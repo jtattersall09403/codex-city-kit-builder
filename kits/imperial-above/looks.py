@@ -73,6 +73,13 @@ def main():
     MAPS.mkdir(parents=True, exist_ok=True); todo = [k for k in PAINT if not (MAPS/f'{k}.key').exists() or (MAPS/f'{k}.key').read_text() != mark(k)]
     if todo:
         with ProcessPoolExecutor(3) as ex: print(*ex.map(one, todo), sep='\n')
+    flags()
+
+
+def flags():
+    """The paving in relief: every flag a face of its own, out of its joints, for floors people stand on (lite/relief.py). Made once, then read."""
+    from lite import relief
+    return relief.tile(FLAG, MAPS.parent/'flags.npz')
 
 
 if __name__ == '__main__': main()

@@ -24,6 +24,16 @@ def weathered(m, foot=0., sills=(), **k):
     return weather.apply(m, T.CLIMATE, KINDS, foot=foot, sills=sills, **k)
 
 
+_T = []
+def flagged(m, region, z=0., tint=None, col=.95, mat='iwflag'):
+    """A paved floor at height z over a flat outline (shapely, or a list of corners): flags that stand out of their joints, each worn its own way. Its solid is yours: a level block."""
+    import shapely as sh
+    from lite import relief
+    if not _T: import looks; _T.append(looks.flags())
+    region = region if hasattr(region, 'bounds') else sh.Polygon(region)
+    for q in relief.lay(_T[0], region, lambda s, t: np.column_stack((s, t, np.full(len(s), z))), metres=BAY, tint=tint, col=col, joint=.34, sink=.016): m.tris(mat, *q)
+
+
 def hole(x, kind='slit', foot=None, wide=None, high=None, **k):
     """An opening: x its middle along the wall. kinds: slit, window (framed and barred), casement (tall, for a house), door, arch (round, of brick), gate (round, of stone), niche."""
     w, h, z, rnd_ = dict(slit=(.20, 1.25, 1.4, False), window=(.92, 1.25, 1.3, True), casement=(1.05, 1.75, 1.0, False), door=(1.24, 2.16, 0., False), doorway=(1.30, 2.45, 0., True), arch=(2.6, 2.2, -1.6, True), gate=(2.8, 3.7, 0., True), niche=(.9, 1.5, 1.0, True))[kind]
@@ -64,7 +74,7 @@ def wall(long, high, thick=1.1, holes=(), finish='stone', inside='brick', top=No
             if free(x, z, w, h) and full(x, z, w/2, h+.05): block(m, (x, .11-g.uniform(.0, .065), z), (w, .30, h), seed=int(g.integers(999)), skip='b' if z < .1 else '', jag=.018, arris=.045, col=g.uniform(.74, 1.10)*WARM)
     else:                                                                    # where the coat has come off, its broken lip stands out from the brick
         pass
-    for _ in range(int(long*high*.016/.35*cracks*3)):                       # it opens along its joints
+    for _ in range(int(long*high*.016/.35*cracks*3) if finish in ('stone', 'brick') else 0):                       # it opens along its joints
         x, z = g.uniform(.4, long-.4), high*g.uniform(.70, .97); w = g.uniform(.016, .034)
         while z > high*.10 and free(x, z-.5, .3, .6) and full(x, z-.5, .15, .5):
             h = g.uniform(.25, .42); b = float(np.clip(x+g.uniform(-.42, .42), .2, long-.2)); e = lambda q, v: (q, -.006, v); m.quad('iwearth', e(x-w/2, z-h), e(x+w/2, z-h), e(x+w*.3, z), e(x-w*.3, z), None, .26); lo, hi = sorted((x, b)); m.quad('iwearth', e(lo-w/2, z-h-w*.6), e(hi+w/2, z-h-w*.6), e(hi+w/2, z-h+w*.3), e(lo-w/2, z-h+w*.3), None, .26); x, z, w = b, z-h, w*.9
@@ -360,11 +370,9 @@ def room(w, d, h, holes=None, finish='rose', seed=0, floor='iwflag', ceiling='be
         m.add(q, (*at, 0), yaw)
     X = np.array(sorted({0., w, *np.arange(.7, w-.3, .7), *([well[0], well[2]] if well else [])})); Y = np.array(sorted({0., d, *np.arange(.7, d-.3, .7), *([well[1], well[3]] if well else [])})); inwell = lambda x, y: well and well[0] < x < well[2] and well[1] < y < well[3]
     if floor == 'boards': boarded(m, w, d, well, seed, lay)
-    for i in range(len(X)-1):
-        for j in range(len(Y)-1):
-            x, y = (X[i]+X[i+1])/2, (Y[j]+Y[j+1])/2
-            if inwell(x, y): continue
-            if floor != 'boards': e = min(x, w-x, y, d-y); m.quad(floor, (X[i], Y[j], 0), (X[i+1], Y[j], 0), (X[i+1], Y[j+1], 0), (X[i], Y[j+1], 0), None, [(.66+.34*min(1, min(a, w-a, b, d-b)/.7)+.05*math.sin(a*2.1+b*1.7)) for a, b in ((X[i], Y[j]), (X[i+1], Y[j]), (X[i+1], Y[j+1]), (X[i], Y[j+1]))])
+    if floor != 'boards':
+        import shapely as sh
+        region = sh.box(0, 0, w, d).difference(sh.box(*well)) if well else sh.box(0, 0, w, d); flagged(m, region, 0., lambda P, a, b: .66+.34*np.minimum(1, np.minimum(np.minimum(a, w-a), np.minimum(b, d-b))/.7)+.05*np.sin(a*2.1+b*1.7), 1., floor)
     for a, b, c, e in ([(0, 0, w, d)] if not well else [(0, 0, w, well[1]), (0, well[3], w, d), (0, well[1], well[0], well[3]), (well[2], well[1], w, well[3])]):
         if c-a > .05 and e-b > .05: m.solid(((a+c)/2, (b+e)/2, -.15), (c-a, e-b, .3))
     if ceiling: beams(m, w, d, h, step, seed)
