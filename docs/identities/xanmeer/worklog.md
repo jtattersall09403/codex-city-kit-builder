@@ -184,3 +184,4 @@
 - Write the interchangeable parts as unplaced stock in draft/alternates.json. Showing both states at once would hide one and double the collision. The model writer accepted all 27, including three ways to omit one bearer and the two tablet finishes.
 - A pin only draws two heads because it assumes the shank is buried. The layout check found all four wheel grips free. Added exposed bronze shafts throughout. Replace the cut end of the quay cheek with full newels and lead the painter visibly from a turn about the post to the stern.
 - The first tank reading found open mitres. A chord only meets its neighbour at one edge. Bed the whole corner behind it, return the corbels through the swim entrance and support the wheel in front of the moving gate.
+- Narrow strokes had only a bevel and were buried in the underlying field. Step each pigment forward by more than one bevel and use the extra depth for scales, feathers, leaf veins and side roots.
