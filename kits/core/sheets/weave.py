@@ -19,10 +19,10 @@ ROWS = dict(sacking=.62, linen=.50, wool=.62, torn=.26)
 
 @dataclass(frozen=True)
 class Weave:
-    sacking: tuple = (226, 196, 150)
+    sacking: tuple = (208, 184, 148)
     linen: tuple = (208, 196, 170)
     wool: tuple = (200, 188, 166)
-    yarn: tuple = (.0052, .0031, .0068)          # how wide a yarn is: sacking, linen, wool
+    yarn: tuple = (.0066, .0031, .0068)          # how wide a yarn is: sacking, linen, wool
     worn: float = 0.                             # thin and open places with holes in them, 0 to 1: for a wreck's sails and a beggar's roof, not for a sack
     stain: float = .35
     seed: int = 1
