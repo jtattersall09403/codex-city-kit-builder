@@ -112,3 +112,4 @@
 - Nested pottery, folded linen and a tied cross rail fit the board depth and ceiling timbers. Each model under 1700 triangles. Hand-held goods stay in the room data.
 - Four rails cross the joists with six held hanging groups and two drying lines. Kept 1.44 m per lower shelf for loose goods between the stacks. Zero room faults.
 - No openings found along either joint in 160000 rays on a closed sample in cave_check.py. Reader found no wrong squares in the room. Full build wrote 15 near models.
+- Three readers returned 95, 94, 94. Kept the tied middle with lower mean 94.83. All flagged C1 and C2 paving and a niche. Layout had zero findings. Added the reusable placement dimensions to the stone kit.

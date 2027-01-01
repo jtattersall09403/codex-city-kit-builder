@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave first repair passed ownlook at 96 and 95. Compare both views with quarry-cave.jpg next.
+**In hand** — QuarryCave now 94. Replace straight paving with chipped and split flags, add recessed stone surround and extra hanging stores. Draw closer to the niche.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
@@ -32,7 +32,7 @@ Whole picture / mean of the squares, the latest kept reading (`studies/close/*.j
 | middle-street | 84 / 86.2 | **short**, fresh baseline |
 | drowned-temple | 89 / 89.6 | **short** |
 | IdolHall | 89 / 90.1 | **short** |
-| QuarryCave | 89 / 91.2 | **short**, fresh baseline |
+| QuarryCave | 94 / 94.83 | **short**, readings 95, 94, 94 |
 | WaterHall | 97 / 97.25 | passed 1 January, middle of three (96, 98, 97) |
 
 `tools/scores.py` counts 8 of 11: it knows scenes and rooms by their ids, and `middle-street` is a part of the stair street. Its 84 is missing from the register's `short`.
@@ -41,7 +41,7 @@ Two fresh readers of one unchanged picture differ by up to 5 points. So within t
 
 ## Fresh readings
 
-- **QuarryCave** reviewed at 89 / 91.2. The shelves are occupied. Group goods higher on the lower shelves, separate hanging stores from the ceiling, deepen niche returns and close the seams at wall foot and roof.
+- **QuarryCave** rock joints sealed and shelves restocked. Next tackle slab wear and recess edges, then add a close view.
 - **WaterHall** Roof sealed, roots carried over the coping, serpent tails seated and submerged passage faced. All seven views cleared ownlook and the ninth revision passed closeup.
 - **middle-street** Dress the mat, break up paving joints and mend the bare garden edge.
 - **Passed rows that the same shared parts touch**, looked at by the builder only in part: the lamp rooms (a hoist rope that reaches its load, a chain that meets its slab; looked at, no fault seen), the stair street (the flags, the oven and the moss lie in its views; its picture 1 was drawn and not studied), and any room with a `drying_line`, whose gourds, pods and feathers are fuller.

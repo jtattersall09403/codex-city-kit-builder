@@ -22,6 +22,10 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 
 `cities/show-xanmeer/street.py` is the worked example; `place.py` there has the helpers a scene needs (`put`, `chamber`, `door`, `seam` for what grows at a wall's foot, `jungle` for the forest round it).
 
+A rock chamber returns its walls 8 cm into the flag bedding. Use `inside.rock_roof` at the wall height less 3 cm. Its outer edge lies below the wall head while the interior keeps the uneven cut of the rock.
+
+For fixed stores, centre `fittings.shelf_stack(kind="bowls", count=4)` or `kind="cloth"` on the shelf surface. Allow 36 cm of shelf width and 38 cm of depth. Shorten the area reserved for loose goods where these stand. A `drying_rail(L)` runs along local x between joist centres at their underside. Place the bunches under that rail and check the lowest tips against the walking route.
+
 ## Six outlines
 
 1. **Tselan**: `house` and `loggia` rows, each on the roof of the last, and `crane` on the `quay`: one broad stair with a crane against the sky.
