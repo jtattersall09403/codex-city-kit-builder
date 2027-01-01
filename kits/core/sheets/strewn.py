@@ -23,6 +23,9 @@ CELL = dict(wisp=(0, 0), scatter=(1, 0), thick=(0, 1), drift=(1, 1))
 class Strewn:
     straw: tuple = ((196, 166, 104), (168, 136, 82), (132, 104, 62), (98, 78, 50), (212, 188, 132))
     dust: tuple = (74, 58, 40)
+    stem: tuple = (2.0, 5.6)            # how thick a stem is, pixels of a cell of 1024: 4 to 10 for reed
+    long: float = 1.                    # how long: 1 for chopped straw, 2.6 for reed as it was pulled
+    many: float = 1.                    # how many: fewer where they are long and thick
     seed: int = 1
 
 
@@ -35,6 +38,7 @@ def strewn(look=Strewn(), n=1024):
     yy, xx = np.mgrid[:h2, :h2]/h2
     for name, (cx, cy) in CELL.items():
         count = dict(wisp=34, scatter=230, thick=900, drift=760)[name]
+        count = max(9, round(count*look.many))
         for i in range(count):
             f = i/count
             if name == "drift":
@@ -42,7 +46,7 @@ def strewn(look=Strewn(), n=1024):
             else:
                 r, b = dict(wisp=.17, scatter=.25, thick=.19)[name]*abs(g.normal(0, 1)), g.uniform(0, math.tau)
                 x, y, a = .5+r*math.cos(b), .5+r*math.sin(b), g.uniform(0, math.tau) if name != "wisp" else g.normal(.6, .5)
-            L, w = g.uniform(.05, .20)*(1.5 if name == "wisp" else 1), g.uniform(2.0, 5.6)*N/2048
+            L, w = min(.80, g.uniform(.05, .20)*(1.5 if name == "wisp" else 1)*look.long*(1 if g.random() < .6 else .45)), g.uniform(*look.stem)*N/2048
             bend = g.normal(0, .07)*L
             t = np.linspace(-.5, .5, 7)
             X, Y = x+L*t*math.cos(a)-bend*(1-4*t*t)*math.sin(a), y+L*t*math.sin(a)+bend*(1-4*t*t)*math.cos(a)

@@ -84,3 +84,11 @@ def test_a_drop_ring_shows_its_outside():
     """It was drawn from within until these pieces were looked at from every side."""
     from lite import ironwork, mesh
     m = mesh.Mesh(); ironwork.ring(m, (0, 0, 0), (0, -1, 0), .05, .008, proof.T.METAL); T = np.concatenate([q[0] for q in m.merged().values()]); assert (np.cross(T[:, 0], T[:, 1])*T[:, 2]).sum() > 0
+
+
+def test_a_caged_lamps_hoops_lie_on_its_bars():
+    """Turned with six sides a hoop had its corners half a pane round from the bars, and ran through the glass: dashes in every pane."""
+    I = craft.Stock('I', metal.rows(0), metal.METRES, 'metal', metal.EDGED); G = craft.Stock('G', {'pane': (0., 1.)}, 1., 'glass'); m = wares.lantern('cage', 'rope', I, G, None)[0]; P = {k: np.concatenate([np.asarray(r[0]).reshape(-1, 3) for r in R]) for k, R in m.parts.items()}
+    g = P['G']; z0, z1 = g[:, 2].min(), g[:, 2].max(); r = lambda z: np.interp(z, (z0, z1), (np.hypot(*g[g[:, 2] < z0+.01][:, :2].T).max(), np.hypot(*g[g[:, 2] > z1-.01][:, :2].T).max()))
+    v = P['I']; v = v[(v[:, 2] > z0+.05) & (v[:, 2] < z1-.03)]; q = np.hypot(*v[:, :2].T); a = np.abs((np.degrees(np.arctan2(v[:, 1], v[:, 0]))+30) % 60-30); hoop = v[q > .9*r(v[:, 2])]
+    assert len(hoop) and (a[q > .9*r(v[:, 2])] < 8).all()

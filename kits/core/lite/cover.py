@@ -122,12 +122,13 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     return D
 
 
-def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0.):
+def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., seed=0, tint=None, loose=2.2, step=.12, lip=.055, age=0., shag=0.):
     """Thatch as it is seen from the room under it: one thick coat with the bundles standing out of it, each course come down over the head of the next with a rounded, closed foot, and a few
     stalks that have worked loose. No card and no gap: whoever looks along it sees straw. S and normal: as `thatch` hands them to its `under`.
 
     cuts: where the laths run, as shares of the way from eave to ridge, 0 and 1 included. stock: row `under` (sheets/strand.py). hang + belly: how far it comes down, less than the laths before it stand
-    off. loose: stalks a metre of course. age: 0 to 1, the smoke and the years on it: each bundle its own brown, blacker behind the laths and up towards the ridge. About 85 triangles a square metre."""
+    off. loose: stalks a metre of course. age: 0 to 1, the smoke and the years on it: each bundle its own brown, blacker behind the laths and up towards the ridge. shag: 1 hangs
+    tufts of loose straw out of every course and its foot, which is the depth a room sees; 4 triangles a tuft, where a loose stalk is 12, so take loose down to .2. Row `tuft`. About 85 triangles a square metre."""
     g = np.random.default_rng(seed+15)
     shade = (lambda p: 1.) if tint is None else tint
     T = np.array([0., .40, .82, 1., 1.])
@@ -164,9 +165,18 @@ def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.030, belly=.024, col=1., 
         C = np.array([[np.asarray(col, float)*np.broadcast_to(np.asarray(shade(P[1, i]), float), 3)*a*(.70+.34*min(1., round_[i]))*g.uniform(.93, 1.05) for i in range(n+1)] for a in (.34, .86, 1., .82, .22)])
         if age:          # its own numbers, so that age 0 lays what it always laid
             h = np.random.default_rng([abs(int(seed)), k, 7]); own = h.uniform(0, 1, len(at))[j]**1.3; up = (d0+d1)/2; brown = np.array([.40, .33, .27])
-            C *= (1-age*(.18+.72*own+h.uniform(-.14, .14, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.55, .10, 0., .10, .4])[:, None, None])
+            C *= (1-age*(.30+.34*own+h.uniform(-.10, .10, n+1)).clip(0, 1)[None, :, None]*(1-brown))*(1-age*.34*up)*(1-age*np.array([.86, .34, 0., -.08, .6])[:, None, None])
         out = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ N[0] > 0
         m.grid(stock.mat, P, uv, C, True, flip=not out)
+        if shag:
+            h = np.random.default_rng([abs(int(seed)), k, 11]); ends = stock.v('tuft', .02), stock.v('tuft', .98); width = stock.tall('tuft')
+            for r_, lift, each in ((2, .030, .5), (3, .014, .36))[:1 if not k else 2]:          # some half way down a course, more along its foot, none at the foot that meets the wall
+                s_ = h.uniform(0, each)
+                while s_ < foot-.10:
+                    w_ = min(width, foot-s_)*h.uniform(.75, 1.); ia, ib = (min(n-1, max(0, int(np.searchsorted(x, q)))) for q in (s_, s_+w_)); ib = max(ib, ia+1); n_ = N[(ia+ib)//2]; long = h.uniform(.24, .38); lean = unit(P[r_, ib]-P[r_, ia])*h.normal(0, .18)
+                    A, B = P[r_, ia], P[r_, ib]; d_ = unit(unit(fall[(ia+ib)//2])+lean); z0 = int(h.integers(4))*.25+.004; f_ = -h.uniform(.25, .45)
+                    Q = np.array([[q+d_*long*e+n_*o for q in (A, B)] for e, o in ((f_, -.020), (f_+.5, lift*h.uniform(.7, 1.3)), (f_+1., lift*h.uniform(.5, 2.2)))]); va, vb = ends if h.random() < .5 else ends[::-1]
+                    U_ = [[(z0+.235*(1-min(1., long/.47)*(1-e)), v) for v in (va, vb)] for e in (0, .5, 1.)]; tone = C[r_, [ia, ib]]*h.uniform(.75, 1.25); m.grid(stock.mat, Q, U_, np.array([.80, 1.04, 1.16])[:, None, None]*tone[None], True, flip=bool(np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ n_ < 0)); s_ += w_+h.exponential(each/shag*.6)
         for _ in range(int(loose*(wide+foot)/2*g.uniform(.7, 1.3))):
             i = int(g.integers(0, n)); f = g.random(); r = int(g.integers(1, 3))
             p = P[r, i]*(1-f)+P[r, i+1]*f
@@ -628,10 +638,10 @@ def woven(m, P, stock, row="cane", col=1., fine=1.8, thick=.012, bands=None, hem
 
 
 # ---------------------------------------------------------------- bent-pole houses: bundled reed, one skin on any curve, shell scales
-def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None):
+def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=(False, False), row='thatch', taper=1., rope=.014, over=None, turns=2):
     """Reed bound into a pole along any path: an arch, a raft's edge, a rail, a mast. It swells between its ties and is drawn in under each.
     r: one radius or one a point. brush: loose ends spread at the start, at the end. taper: what is left of r at the end. over: only this arc of its
-    round is made, (from, to) in turns with 0 up, for what lies half in something. About 14 triangles a tie and side, and 32 a tie for its rope."""
+    round is made, (from, to) in turns with 0 up, for what lies half in something. turns: how often its rope goes round at each tie: five read as a lashing near the eye. About 14 triangles a tie and side, and 32 a tie for its rope."""
     P = np.asarray(path, float)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     g = np.random.default_rng(seed+31)
@@ -661,7 +671,7 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
         for i in range(1, N, 2) if bound else ():
-            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
+            craft.bind(m, C[i], way[i], R[i]*.96, turns, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]
         tip = C[k]+way[k]*sg*R[k]*.4
@@ -719,10 +729,19 @@ def skin(m, surface, stock, row, out, wide=.8, high=None, col=1., along='u', see
         m.grid(stock.mat, P-N*.012, UV, C*.62, True, flip=bool(d < 0), back=True)
 
 
-def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, out=(0, 0, 1), lift=.05, under=None):
+def _valve(m, mat, a, x, y, o, k, h, hinge, q0, cells, va, vb, tone):
+    """One shell of `scales` near the eye: a fan of ten whose belly stands out and whose rim is scalloped."""
+    A = np.linspace(-1, 1, 11); rim = np.stack([.52*np.sin(A*1.46)/math.sin(1.46), .44-.47*np.cos(A*1.46)/1.-.02*(np.arange(11) % 2)+.0*A], 1); rim[:, 1] = np.clip(rim[:, 1], -.06, .42); uv = lambda q, r: ((q0+.5+q*.92)/cells, va+(vb-va)*(1-(r+.05)/.90))
+    P, U, C = [], [], []
+    for t, lift, sh in ((1., 1., .62), (.94, 1.15, 1.), (.62, 1.9, 1.06), (.26, 1.35, .92), (.0, .0, .60)):          # rim, its thickness, the belly, the shoulder, the hinge
+        w = rim*[t, 1]; w = np.stack([rim[:, 0]*(t if t > .2 else .13/.52), rim[:, 1]*t+.80*(1-t)], 1); b = h*lift*(1-.30*np.abs(A)**2)+.05*k*(lift-1)*2*(1-A*A); P.append([a+x*p*k+y*r*k+o*(e if t else .012) for (p, r), e in zip(w, b)]); U.append([uv(p, r) for p, r in w]); C.append(np.ones(11)*sh*(1-.16*np.abs(A)**3))
+    P, C = np.array(P), np.array(C)[..., None]*tone; f = bool(np.cross(P[2, 5]-P[2, 4], P[3, 4]-P[2, 4]) @ o < 0); m.grid(mat, P, np.array(U), C, True, flip=f)
+
+
+def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, out=(0, 0, 1), lift=.05, under=None, fine=False):
     """Shells laid as scales, lapping, on any curved face: each a fan of six, bellied, its rim off the one below. surface and out as in `thatch`.
     row: a row of the sheet holding `cells` shells side by side, hinge up. under: the tone of the bed they lie in, or None. About 90 triangles a
-    square metre at .4: for a small dome or a door, or give a larger size to what is far."""
+    square metre at .4: for a small dome or a door, or give a larger size to what is far. fine: seen from a stride away, its rim round and its belly domed, for three times as many."""
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
     g, T, U = np.random.default_rng(seed+13), np.linspace(0, 1, 61), np.linspace(0, 1, 49)
@@ -751,6 +770,8 @@ def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, ou
             hinge = a+y*k*.80+o*.012
             rim = [(-.50, .42), (-.44, .16), (-.22, .02), (0., -.03), (.22, .02), (.44, .16), (.50, .42)]
             mid = a+y*k*.30+o*(h+.045*k/.4)
+            if fine:
+                _valve(m, stock.mat, a, x, y, o, k, h, hinge, int(g.integers(cells)), cells, va, vb, np.asarray(col, float)*np.ones(3)*g.uniform(.66, 1.08)*np.array([1, g.uniform(.94, 1.02), g.uniform(.86, 1.04)])); continue
             R = [a+x*q*k+y*r*k+o*h*(1.-.35*abs(q)) for q, r in rim]
             q0 = int(g.integers(cells))
             uv = lambda q, r: ((q0+.5+q*.94)/cells, va+(vb-va)*(1-(r+.05)/.90))
@@ -800,3 +821,10 @@ def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=N
             c = c*(1-q)+c*q*np.array([.30, .40, .24])
         for d in (1, -1) if both else (1,):
             m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0)
+
+
+def mire(m, at, w, d, stock, yaw=0., seed=0, high=.016, col=1., n=9):
+    """Mud trodden over a floor (sheets/mire.py): a low crust w by d that sinks into the boards at its edge and has none of its own. 160 triangles. Lay two or three over each other, turned, and never one
+    alone in the middle of a floor: it comes from a door, a hatch or a bank."""
+    g = np.random.default_rng([abs(int(seed)), 109]); at = np.asarray(at, float); t = np.linspace(-1, 1, n+1); X, Y = np.meshgrid(t, t); far = np.clip(np.hypot(X, Y), 0, 1); p = g.uniform(0, 6.3, 3); H = .004+high*(1-far**2)*(.7+.3*np.sin(3*X+p[0])*np.cos(4*Y+p[1])); c, s = math.cos(yaw), math.sin(yaw); x, y = X*w/2, Y*d/2
+    P = np.stack([at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+H], -1); U, V = (X*g.choice([-1, 1])+1)/2, (Y*g.choice([-1, 1])+1)/2; row = next(iter(stock.rows)); m.grid(stock.mat, P, np.stack([.004+.992*U, np.asarray(stock.v(row, .004+.992*V))], -1), np.asarray(col, float)*np.ones((n+1, n+1, 3)), True)
