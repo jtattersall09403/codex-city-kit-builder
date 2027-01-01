@@ -586,7 +586,7 @@ def pad_(M, p, r, g, col=(1., 1., 1.), high=.30):
     rk.sheet(M, rk.PADS, X, X[..., :2]/.7+g.random(2), N, np.array([.42, .72, .92, 1., 1.])[:, None, None]*np.array(col)*g.uniform(.7, 1.08)*np.ones((1, 11, 1)))
 
 
-def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None, foot=1.2, high=.28, seed=1, col=(1., 1., 1.), keep=None, into=None, drift_=.45, off=(0, 0, 0)):
+def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None, foot=1.2, high=.28, seed=1, col=(1., 1., 1.), keep=None, into=None, drift_=.45, off=(0, 0, 0), fine=False):
     """Moss that stands off the bark: n cushions grown together in drifts, each moulded to what is under it, thick in its middle, its edge let into the wood.
     up: the least its ground may face the sky; low: a height near which it grows on every side. into: another model they are laid in (its place from M's: off). About 70 triangles each."""
     from scipy.spatial import cKDTree
@@ -608,8 +608,10 @@ def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None
     if w.sum() <= 0:
         return M
     D = M if into is None else into
-    A = np.linspace(0, 2*math.pi, 11)
-    R = np.array([1.06, .90, .62, .30, 0.])
+    n_ = 19 if fine else 11          # fine: for an eye an arm's length off
+    A = np.linspace(0, 2*math.pi, n_)
+    R, H_ = (np.array([1.06, .97, .84, .64, .36, 0.]), np.array([-.16, .16, .50, .80, .97, 1.02])) if fine else (np.array([1.06, .90, .62, .30, 0.]), np.array([-.16, .34, .78, .97, 1.02]))
+    L_ = np.interp(H_, [-.16, .34, .78, 1.], [.42, .72, .92, 1.])
     for c in g.choice(len(V), n, p=w/w.sum()):
         p, o = V[c], O[c]
         r = g.uniform(*size) if g.random() < .6 else size[0]*g.uniform(.7, 1.6)
@@ -625,8 +627,8 @@ def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None
         h = np.einsum("...k,...k->...", Q-v, m)
         X = Q-m*np.clip(h, -.5*r, .5*r)[..., None]
         m = unit(m.mean((0, 1))*.5+m*.5+1e-9)
-        t = high*r*np.array([-.16, .34, .78, .97, 1.02])*g.uniform(.7, 1.2)
-        X = X+m*(t[:, None]*(1+.16*np.sin(5*A+c)*(R[:, None] > .2)))[..., None]
+        t = high*r*H_*g.uniform(.7, 1.2)
+        X = X+m*(t[:, None]*(1+.16*np.sin(5*A+c)*(R[:, None] > .2)+.07*np.sin(9*A+R[:, None]*11+c)*(R[:, None] > .2)))[..., None]
         X[:, -1], X[-1] = X[:, 0], X[-1].mean(0)
         N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+m*1e-6)
         N = np.where((N*m).sum(-1, keepdims=True) < 0, -N, N)
@@ -635,7 +637,7 @@ def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None
         N[:, -1] = N[:, 0]
         q = g.random(2)
         U = np.stack([(X-p) @ t1/.7+q[0], (X-p) @ t2/.7+q[1]], -1)
-        k = np.array([.42, .72, .92, 1., 1.])[:, None, None]*np.array(col)*g.uniform(.70, 1.08)*np.ones((1, 11, 1))
+        k = L_[:, None, None]*np.array(col)*g.uniform(.70, 1.08)*np.ones((1, n_, 1))
         rk.sheet(D, rk.PADS, X+np.asarray(off, float), U, N, k)
     return M
 

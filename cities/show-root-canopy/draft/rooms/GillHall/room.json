@@ -277,6 +277,24 @@
  "fires": [],
  "lights": [
   {
+   "id": "beyond",
+   "kind": "glow",
+   "at": [
+    3.406,
+    19.161,
+    1.4
+   ],
+   "radius": 5.5,
+   "colour": [
+    1.0,
+    0.7,
+    0.38
+   ],
+   "strength": 0.95,
+   "shadow": false,
+   "why": "a lamp that still burns in the closed room"
+  },
+  {
    "id": "caps-0",
    "kind": "glow",
    "at": [
@@ -733,7 +751,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/0a79fdbb329c6e37",
+   "id": "show-root-canopy/f96efc899ce3f381",
+   "key": "ARGRcnHallFrame",
+   "mesh": "ARGRcnHallFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/1393b939e711adc7",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",

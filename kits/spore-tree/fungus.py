@@ -197,7 +197,7 @@ def threads(M, spots, seed=1, n=7, long=1.2):
             b = a+w*q+.12*np.sin(q*7+i)
             P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.004+.010*(1-q)], 1)
             t = g.uniform(.006, .013)
-            tube(M, P, [t*1.4, t, t*.3], 3, FLESH, 1., flat=.6, up=(0, 0, 1.))
+            tube(M, P, [t*2.1, t*1.5, t*.5], 3, FLESH, 1.25, flat=.6, up=(0, 0, 1.))
             for k in (4, 7):
                 h = b[k]+g.choice([-1, 1])*g.uniform(.5, .9)
                 m = l*g.uniform(.2, .45)
@@ -295,7 +295,7 @@ def twigs(M, spots, seed=1, n=9, long=.7, col=(1.0, .98, .92)):
             p = np.array([x, y, z])+d*g.uniform(0, .3)+e*g.uniform(-.2, .2)
             t = g.uniform(.006, .013)
             P = np.stack([p, p+d*l*.35+e*.05*l+(0, 0, .10*l), p+d*l*.7-e*.04*l+(0, 0, .16*l*g.random()), p+d*l+(0, 0, .02)])
-            tube(M, P, [t, t*.9, t*.6, t*.25], 3, rk.GILL, np.array(col)*g.uniform(.6, 1.), tip=True)
+            tube(M, P, [t, t*.9, t*.6, t*.25], 3, FLESH, np.array(col)*1.3*g.uniform(.7, 1.), tip=True)
             for k in (1, 2):
                 for v in (-1, 1):
                     h = unit(d+e*v*g.uniform(.6, 1.3)+(0, 0, g.uniform(-.1, .5)))

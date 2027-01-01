@@ -74,7 +74,7 @@ class Basket:
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="bark", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, getattr(s, 'step', .043) if inside else .124 if door else .19)
+        s.withies(s.weave, A, inside, door, dh, getattr(s, 'step', .038) if inside else .124 if door else .19)
         s.seams = mesh.Mesh() if inside else M
         s.stitches(s.seams, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
@@ -132,7 +132,7 @@ class Basket:
             hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & ((np.floor(z/BAND)*BAND+BAND/2 > .24*s.h) & (np.floor(z/BAND)*BAND+BAND/2 < .80*s.h))
             way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(m, bool)
             on = ~(hide | way)
-            w = step*g.uniform(.26, .56)
+            w = step*g.uniform(.24, .46)
             zz = z+.018*np.sin(a*3+j*1.7)+.010*np.sin(a*11+j)
             zz[-1] = zz[0]
             bow = .021*np.where((np.arange(m+1)+j) % 2, 1, -1)+.006
@@ -142,7 +142,7 @@ class Basket:
             moss = np.clip(np.sin(a*2+z*1.3+1)*np.sin(a*5-z*2.9)*1.6-.30+.25*np.sin(a*19+z*23), 0, .9)          # a green damp that has crept into it from outside
             tone = s.wick*s.tint*g.uniform(.62, 1.18)*(.88 if inside else 1.)*np.array([1.18, 1.06, .92])
             U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.06, .30, .54])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
-            k = np.array([.34, 1.22, .66])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.02, .86)*(1+.13*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
+            k = np.array([.20, 1.22, .50])[:, None, None]*(np.where((np.arange(m+1)+j) % 2, 1.02, .86)*(1+.13*np.sin(a*g.uniform(5, 13)+j*2.1)))[None, :, None]*np.ones((3, m+1, 1))*tone*(1-moss[None, :, None]*np.array([.45, .16, .55]))
             if g.random() < .6:          # a withy ends, and its cut end stands out of the wall
                 on = on & (np.arange(m) != int(g.integers(m)))
             i = 0

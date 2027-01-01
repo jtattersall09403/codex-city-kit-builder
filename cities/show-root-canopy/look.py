@@ -19,6 +19,16 @@ import place
 from place import CITY, D, HERE, PRE, ROOT, check
 
 
+def as_exported(pack):
+    """Draw with the sheets as they are exported, 2048 where they are 2048. A page that is sent has to be small, so the explorer halves every sheet of a scene until it fits; a picture need not."""
+    if getattr(pack, "whole_sheets", False):
+        return pack
+    lay = pack.sheets
+    pack.sheets = lambda city, mats, out, room_, files, make, lib=None: lay(city, mats, out, 10**9, 40, make, lib)
+    pack.whole_sheets = True
+    return pack
+
+
 AT = [q[5:] for q in sys.argv[1:] if q.startswith("--at=")]
 
 
@@ -28,7 +38,7 @@ def one(name, views):
     from lite import nif, shade
     import rootkit as rk
     sys.path.insert(0, str(ROOT/"viewer/explorer"))
-    pack = importlib.import_module("pack")          # the explorer's, viewer/explorer/pack.py
+    pack = as_exported(importlib.import_module("pack"))          # the explorer's, viewer/explorer/pack.py
     t = time.time()
     r = getattr(rooms, name)().write()
     build.WORK.mkdir(parents=True, exist_ok=True)
@@ -63,7 +73,7 @@ def one(name, views):
 def scene(name, views):
     """An outdoor scene as build.py last wrote it, only the views asked for."""
     sys.path.insert(0, str(ROOT/"viewer/explorer"))
-    pack = importlib.import_module("pack")          # the explorer's, viewer/explorer/pack.py
+    pack = as_exported(importlib.import_module("pack"))          # the explorer's, viewer/explorer/pack.py
     S = next(s for s in json.loads((HERE/"scenes.json").read_text())["scenes"] if s["id"] == name)
     V = [v for v in S["views"] if not v.get("room")]
     V = [V[i] for i in views] if views else V

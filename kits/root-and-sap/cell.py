@@ -15,6 +15,7 @@ import rootkit as rk
 from lite import craft, mesh, strand
 from rootkit import FLESH, HEART, HIDE, LIVE, STOREY, STRAND, WOOD, loft, sheet, spline, tube, unit
 import decks
+import hang
 
 E8 = rk.EIGHTH
 
@@ -218,8 +219,10 @@ class Cell:
         A = np.linspace(a0, a1, 15)
         R = np.stack([(s.ri-.02)*np.cos(A), (s.ri-.02)*np.sin(A), l*STOREY+STOREY*(A-a0)/(a1-a0)+.10], 1)
         for i in range(0, 15, 3):
-            decks.pole(M, R[i]-(0, 0, .1), R[i]+(0, 0, .95), .042, .75, 5)
-        tube(M, R+(0, 0, .90), [.045, .038], 5, STRAND, LIVE*.95, tip=False)
+            decks.pole(M, R[i]-(0, 0, .1), R[i]+(0, 0, .97), .054, .75, 7)
+            hang.bound(M, R[i]+(0, 0, .90), (0, 0, 1.), .060, 3, .012, .8, 8)
+        rk.wand(M, R+(0, 0, .48), .016, row="rope", sides=5, col=.8)
+        tube(M, R+(0, 0, .90), [.056, .050, .058, .048], 7, STRAND, LIVE*.95, tip=False)
         s.routes = getattr(s, "routes", {})
         s.routes[f"stair {l}"] = [np.round([(s.ri+s.a)/2*math.cos(q), (s.ri+s.a)/2*math.sin(q), l*STOREY+STOREY*(q-a0)/(a1-a0)], 3).tolist() for q in np.linspace(a0, a1, 6)]
 

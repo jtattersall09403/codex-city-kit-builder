@@ -4,7 +4,7 @@ from sheets import root
 
 def flesh():
     """Pale flesh in long threads that flow up the stem, split and lifted in slivers, bruised brown in its clefts."""
-    return root.sinew(2048, 2., 101, ((104, 90, 68), (194, 182, 154), (230, 222, 200)), 0., 0., .5, 9)
+    return root.sinew(2048, 2., 101, ((134, 122, 98), (196, 186, 160), (226, 219, 198)), 0., 0., .34, 9)
 
 
 def gill():

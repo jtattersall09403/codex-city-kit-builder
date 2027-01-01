@@ -149,7 +149,8 @@ class Throat:
         q = .5+.5*np.sin(x*2.3+f*3+s.ph[5])*np.sin(f*5-x*1.7+s.ph[1])+.25*np.sin(x*9+f*13)          # moss keeps to the clefts and the feet
         q = np.clip((q-.62)*3+1.2*np.clip(.5-np.sin(np.clip(f, 0, math.pi)), 0, 1), 0, 1)*moss*np.clip(1.4-1.0*b, .3, 1)
         col = col*(1-q[..., None])+np.clip(k*1.05, .25, 1)[..., None]*np.array([.52, .66, .22])*q[..., None]
-        sheet(M, rk.BARK, P, np.stack([f*2.35/1.9+.05*np.sin(x*7), x/1.9], -1), N, col)
+        q_ = (x+1.1*b*.30+.5*(H-b*.25))/1.35          # measured up the face of each ring as well as along the way, or the steep faces are smeared
+        sheet(M, rk.BARK, P, np.stack([f*2.6/1.5+.04*np.sin(x*2), q_], -1), N, col)
         for c, w, h, lean, wan, p0, p1, p2 in s.R:          # every ridge goes to ground as a root: out over the floor, forked, and under
             for side in (0, 1):
                 if s.g.random() < .4:

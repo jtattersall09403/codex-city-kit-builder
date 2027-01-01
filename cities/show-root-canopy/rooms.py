@@ -434,9 +434,9 @@ def root_road():
     th_.build(TM, .8)
     hang.mossy(TM, .9, low=float(hk[2]), seed=8, foot=1.1, sides=.22)
     MP = r.deco['KnotMossPads'] = mesh.Mesh()          # moss that stands off the wood, thick at the feet and on every ledge
-    hang.cushions(TM, 210, (.05, .17), up=.30, low=float(hk[2]), foot=.6, seed=3, into=MP, col=(1.25, 1.2, 1.))
+    hang.cushions(TM, 230, (.05, .20), up=.10, fine=True, low=float(hk[2]), foot=.9, seed=3, into=MP, col=(1.25, 1.2, 1.))
     RW = r.deco["RoadDownWall"] = mesh.Mesh()          # what the eye meets on the walls one stands beside where the hall opens
-    road.near_wall(RW, th_.skin, th_.inward, (((1.5, 5.0), (.10, 1.25)), ((1.5, 5.0), (math.pi-1.25, math.pi-.10))), 71, rk.LIVE*np.array([.70, .64, .54]), 9, 0, 0)
+    road.near_wall(RW, th_.skin, th_.inward, (((1.5, 5.0), (.10, 1.25)), ((1.5, 5.0), (math.pi-1.25, math.pi-.10))), 71, rk.LIVE*np.array([.70, .64, .54]), 6, 0, 0)
     g9 = rk.rng(91)
     for x_, f_, l_ in ((1.3, 1.02, .9), (2.1, .88, .8), (3.0, 1.15, .7), (3.9, 1.0, .6), (1.5, 2.15, .9), (2.4, 2.3, .8), (3.3, 2.0, .6), (4.1, 2.2, .55), (2.0, 1.45, .35), (3.6, 1.75, .35)):
         road.dangle(RW, th_.skin(x_+1., f_), l_, rk.LIVE*np.array([.62, .56, .46]), g9, g9.uniform(.016, .030), th_.inward(x_+1., f_)*(1, 1, 0), True)
@@ -452,7 +452,8 @@ def root_road():
         hang.mossy(cm, .9, low=0., seed=6+i, foot=1.0, sides=.1)
         BR.add(cm, tuple(kn), 0.)
     r.sol += solids_of(BR)
-    hang.cushions(BR, 110, (.05, .18), up=.40, low=float(kn[2]), foot=.6, seed=4, into=MP, col=(1.2, 1.15, 1.))
+    MB = r.deco['KnotMossFeet'] = mesh.Mesh()
+    hang.cushions(BR, 110, (.05, .18), up=.40, low=float(kn[2]), foot=.6, seed=4, into=MB, col=(1.2, 1.15, 1.))
     SM = mesh.Mesh()          # the sap, and what creeps over the wall: a model of their own
     sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
     sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .035)
@@ -815,7 +816,7 @@ def minder_ball():
 def minder_lodge():
     r = Room("MinderLodge", "The egg-minders' woven room", "home", "the egg-minder", "A woman who minds the eggs and the hunter who feeds her share one round woven room, held to the bank by living roots.", "egg-bank")
     b = minder_ball()
-    b.step = .052          # the widest of the woven rooms: its withies a little stouter
+    b.step = .046          # the widest of the woven rooms: its withies a little stouter
     M = b.inside()
     r.deco["MinderWeave"] = b.weave
     r.deco["MinderSeams"] = b.seams
@@ -1048,6 +1049,12 @@ def stem_lodging():
         rk.wand(CL, P_*(.965, .965, 1), [.020, .014, .010], row="bark", sides=5, col=.7)
         hang.green(CL, P_, np.full(9, .10), 50, 170+i_, .40, ("trails", "ivy", "trails"), 1.0, (.62, .78, .46), k0=0)
     hang.netbag(X, (-1.5, 1.35, 2.9), .14, 3, 4, .6)
+    hang.hammock(X, (-2.1, 1.9, 2.72), (.9, 2.3, 2.70), .9, .34, 33, "straw")          # the boats' net, slung under the beams out of the way
+    for i_, (y_, r_, h_, f_) in enumerate(((.42, .21, .34, "moss"), (-.02, .17, .28, "none"))):          # what is pushed under the still
+        trade.creel(F, (-2.52, y_, 0), r_, h_, f_, 64+i_, (.95, .84, .62))
+    for i_, (x_, z_) in enumerate(((-2.70, .08), (-2.50, .08), (-2.60, .235))):
+        hang.rolled(F, (x_, -.95, z_), (x_, -.30, z_), .078, ("brown", "straw", "straw")[i_])
+    hang.sheaf(F, (-2.25, 1.12, 0), .95, .12, "straw", 88)
     for k, l, a_, b_, z, sd in ((2, 0, .70, .22, 1.85, 31), (0, 1, .75, .3, 1.8, 35)):
         q_ = c.face(k, l)
         p0, p1 = (q_(u, z/3.1)[0]+q_(u, z/3.1)[1]*.04 for u in (a_, b_))
@@ -1142,6 +1149,7 @@ def gill_hall():
     hang.stained(M, (rk.FLESH,), .55, 6, low=0., foot=1.2)
     r.add("GillHall", M, c, 0, "the white hall")
     r.caps = X
+    r.glow("beyond", nc+(0, 0, 1.9), 5.5, [1., .70, .38], .95, "a lamp that still burns in the closed room")
     for i, (x, y) in enumerate(((-2.7, -1.2), (.6, -3.0), (3.1, 1.6), (-1.0, 3.1), (-3.2, 1.5), (2.7, -1.9))):          # the ones that can be picked stand among those that are part of the floor
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
@@ -1155,6 +1163,13 @@ def gill_hall():
     s_ = fungus.shut(2.7, 2.7, True, 5)
     r.add("ShutDoor", s_, e-de*.2, 1.2-S, "a doorway that had healed, sawn through")
     r.add("ClosedRoom", n.M, nc, 0, "the bedroom behind it")
+    FD = r.deco["HallFrame"] = mesh.Mesh()          # the way on, framed as its lodgers left it: two posts and a lintel of root, bound
+    w_ = np.array([-de[1], de[0], 0])
+    o_ = c+de*4.72
+    for k in (-1, 1):
+        rk.tube(FD, rk.spline([o_+w_*k*1.50-(0, 0, .2), o_+w_*k*1.44+(0, 0, 1.2), o_+w_*k*1.28+(0, 0, 2.25), o_+w_*k*.70+(0, 0, 2.78), o_-w_*k*.25+(0, 0, 2.95)], 19), [.20, .15, .13, .12, .07], 10, rk.STRAND, rk.LIVE*np.array([.80, .68, .54]), tip=True)
+        for z_ in (.7, 1.5, 2.1):
+            hang.bound(FD, o_+w_*k*float(np.interp(z_, [0, 1.2, 2.25], [1.5, 1.44, 1.28]))+(0, 0, z_), (0, 0, 1.), .155, 4, .014, .8, 10)
     for m, at in ((q.M, (0, 0, 0)), (M, c), (n.M, nc)):
         r.sol += solids_of(m, I3, np.asarray(at, float))
     A = r.zone(-.5, c[0]-5, c[1]-5, c[0]+5, c[1]+5, 4.6, 80)
@@ -1247,6 +1262,9 @@ def trunk_hall():
     F = r.deco["TrunkHallFit"] = mesh.Mesh()
     r.res += [trade.bench(F, "bench-1", (2.0, W-.10, 0), (0, -1.), 1.9, .66, .80, 3, 1), trade.bench(F, "bench-2", (4.65, W-.10, 0), (0, -1.), 1.9, .66, .82, 8, -1), *trade.cased(F, "case", (4.75, -W+.05, 0), (0, 1.), 1.75, 1.32, .44, seed=5)]
     trade.tools(F, (4.10, -W+.09, 1.22), (5.50, -W+.09, 1.22), 33, ("knife", "chisel", "gouge", "awl"), .05)          # the best of them, inside the case
+    for i_ in range(5):          # withies tied in a bundle on the second bench, against the wall
+        hang.rolled(F, (4.05, W-.19+.03*math.sin(i_*2), .875+.02*(i_ % 2)+.045*(i_ > 2)), (5.05, W-.20+.03*math.cos(i_*2), .875+.02*(i_ % 2)+.045*(i_ > 2)), .030, ("straw", "brown")[i_ % 2])
+    hang.bound(F, (4.5, W-.19, .895), (1., 0, 0), .078, 4, .012, .8, 10)
     for x_, n_, l_ in ((4.35, (4, 3), .36), (5.05, (3, 2), .44)):
         trade.blanks(F, (x_, -W+.27, .10), (1, 0, 0), n_, l_, .075, int(x_*9))
     for x_, z_, n_ in ((5.42, .48, (2, 1)), (4.12, .86, (2, 1)), (4.10, .48, (3, 2)), (5.40, .86, (3, 2)), (4.72, .48, (2, 1))):          # offcuts kept because the grain was good

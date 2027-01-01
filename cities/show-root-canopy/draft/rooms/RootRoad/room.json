@@ -1215,7 +1215,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/b1f0a311ed79a48b",
+   "id": "show-root-canopy/0b4df2a90fde1ed9",
+   "key": "ARGRcnKnotMossFeet",
+   "mesh": "ARGRcnKnotMossFeet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/6559cb5f7b0bfc36",
    "key": "ARGRcnKnotSap",
    "mesh": "ARGRcnKnotSap",
    "type": "STAT",
@@ -1237,7 +1259,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/b19bdb89f00654df",
+   "id": "show-root-canopy/0ebf690a0c9f9daa",
    "key": "ARGRcnKnotFit",
    "mesh": "ARGRcnKnotFit",
    "type": "STAT",
@@ -1259,7 +1281,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/7fd33b932b86c29b",
+   "id": "show-root-canopy/3adcc4d2ccc74342",
    "key": "ARGRcnKnotHair",
    "mesh": "ARGRcnKnotHair",
    "type": "STAT",
@@ -1281,7 +1303,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/8081e77525357702",
+   "id": "show-root-canopy/cdecc31c34903767",
    "key": "ARGRcnKnotMoss",
    "mesh": "ARGRcnKnotMoss",
    "type": "STAT",
@@ -1303,7 +1325,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/f954637f4353a419",
+   "id": "show-root-canopy/97c7d98237c117a4",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -1325,7 +1347,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/91a914391e4c8c28",
+   "id": "show-root-canopy/30fe854384e83cae",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1347,7 +1369,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/30fe854384e83cae",
+   "id": "show-root-canopy/1704a5ab81dead36",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1369,7 +1391,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/1704a5ab81dead36",
+   "id": "show-root-canopy/98310f4ae1605700",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
