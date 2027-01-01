@@ -121,9 +121,19 @@ def outside():
     F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
     A_, r_ = roots.great(F, [(4.8, -9.4, .42), (7.2, -8.8, .62), (9.8, -7.6, .30), (12.0, -6.4, -.5)], [.62, .58, .48, .34], rk.DEAD, sides=14, plies=2, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
     hang.green(F, A_, r_, 150, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
-    for k_, (a_, l_) in enumerate(((.6, 1.6), (-.4, 1.2), (1.5, 1.0))):
-        p_ = A_[len(A_)*(k_+1)//4]
-        rk.tube(F, [p_, p_+(l_*.4*math.cos(a_), l_*.4*math.sin(a_), l_*.5), p_+(l_*math.cos(a_), l_*math.sin(a_), l_*.8)], [.16, .10, .03], 6, rk.STRAND, rk.DEAD*.85)
+    gl = rk.rng(64)
+    for k_, (i_, a_, l_, w_) in enumerate(((.18, .5, 2.6, .20), (.34, -.9, 2.0, .15), (.50, 1.4, 3.0, .22), (.62, -.3, 2.4, .16), (.80, .7, 3.4, .20))):          # limbs it broke off as it fell, grey and forked
+        p_, d_ = A_[int(len(A_)*i_)], np.array([math.cos(a_), math.sin(a_), .75])
+        t_ = np.linspace(0, 1, 9)
+        L_ = p_+d_*l_*t_[:, None]+np.stack([.14*np.sin(t_*7+k_), .14*np.cos(t_*6+k_), .30*np.sin(t_*5+k_)*t_], 1)*l_*.5
+        rk.tube(F, rk.spline(L_, 13), [w_*1.4, w_, w_*.7, w_*.4, w_*.12], 8, rk.STRAND, rk.DEAD*.85)
+        for q_ in (3, 4, 5, 6, 7):
+            e_ = rk.unit(d_*.5+gl.normal(0, .6, 3)+(0, 0, .15))*l_*gl.uniform(.2, .5)
+            rk.tube(F, rk.spline([L_[q_], L_[q_]+e_*.5+(0, 0, .06), L_[q_]+e_+gl.normal(0, .08, 3)], 6), [w_*.45, w_*.28, w_*.05], 6, rk.STRAND, rk.DEAD*gl.uniform(.65, .95))
+    for k_ in range(9):
+        i_ = int(gl.integers(3, len(A_)-5))
+        a_ = gl.choice([-1.9, -1.4, 1.5])+gl.normal(0, .25)
+        fungus.shelf(F, A_[i_]+np.array([math.cos(a_), math.sin(a_), 0])*r_[i_]*.9+(0, 0, gl.uniform(-.1, .3)), a_, gl.uniform(.18, .4), gl.uniform(.3, .6), 640+k_, thick=.07, top_=rk.FLESH)
     for x, y, r_h, h_, f_ in ((-3.4, -4.6, .24, .5, "none"), (-2.6, -4.3, .22, .55, "withies"), (-4.6, -5.6, .26, .6, "mats")):
         trade.creel(F, (x, y, G(x, y)-.02), r_h, h_, f_, int(-x*9)+50)
     hang.billets(F, (.9, -4.9, G(.9, -4.9)), (1, .3, 0), (4, 3, 2), .75, .075, 58)

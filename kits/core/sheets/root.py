@@ -356,8 +356,8 @@ def cap(N=1024, metres=3., seed=111):
         a = np.minimum(a, d)
     gap = 1-ease(b-a, 3, 15)
     fine, mid = noise(seed+3, 30, 400, .7, shape=s), noise(seed+4, 4, 40, 1.2, shape=s)
-    C = mix(lin(104, 46, 32), lin(58, 30, 28), ease(mid, -1, 1.2))
-    C = mix(C, lin(136, 66, 40), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
+    C = mix(lin(92, 46, 33), lin(46, 27, 24), ease(mid, -1, 1.2))
+    C = mix(C, lin(122, 68, 44), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
     C = mix(C, lin(120, 78, 54), gap*.45)*(1-.35*np.exp(-((b-a-20)/9)**2))[..., None]
     h = -.0095*gap+.0030*ease(b-a, 15, 60)+.0022*mid+.0004*fine
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.42-.3*gap+.08*mid, 0, 1).astype("f4"), metres, "stone", .7)
@@ -370,6 +370,6 @@ def glow(N=512, seed=121):
     ray = noise(seed, 5, 160, .9, stretch=.10, shape=s)
     spot, soft = np.clip(noise(seed+1, 10, 90, 1., shape=s)-1.1, 0, 1), noise(seed+2, 1, 8, 1.5, shape=s)
     k = np.clip(.50+.22*soft+.24*ray, .03, 1)
-    C = mix(lin(48, 84, 82), lin(168, 206, 178), k)
-    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.16+.60*k+.8*spot)[..., None]
+    C = mix(lin(26, 64, 66), lin(112, 172, 156), k)
+    G = mix(lin(10, 66, 60), lin(120, 226, 178), k**1.5)*(.05+.36*k+.6*spot)[..., None]
     return np.clip(C, 0, 1).astype("f4"), (.0012*ray+.002*spot).astype("f4"), np.full(s, .35, "f4"), 1., None, np.clip(G, 0, 1).astype("f4")

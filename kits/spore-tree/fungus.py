@@ -64,7 +64,7 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
         sheet(M, FLESH, Y[:, i:i+2], UV_[:, i:i+2], np.broadcast_to(n_[:, None], (len(p), 2, 3)), col[:, i:i+2])
     tc = np.linspace(0, 2*math.pi, n*5+1)          # what is left of the veil: a torn hem of flesh round the rim
     wl, wd = np.interp(tc, a, lip), np.interp(tc, a, drop)
-    l = R*.026*(.25+.5*np.abs(np.sin(tc*5+ph[0]))**2+1.5*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.55*np.abs(np.sin(tc*29))*np.abs(np.sin(tc*17+1)))
+    l = R*.040*(.25+.5*np.abs(np.sin(tc*5+ph[0]))**2+1.5*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.55*np.abs(np.sin(tc*29))*np.abs(np.sin(tc*17+1)))
     l[-1] = l[0]
     H = np.stack([np.stack([c[0]+k_*wl*R*np.cos(tc), c[1]+k_*wl*R*np.sin(tc), c[2]-.24*h+wd-sag-v_*l], -1) for k_, v_ in ((.992, -.4), (.985, .35), (.965, 1.))])
     rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
@@ -138,7 +138,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
         l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.025*np.sin(t*24+i*2))
-        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.03*g.random(len(q)))          # torn along its hem
+        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.010*g.random(len(q)))          # torn along its hem
         l = np.minimum(l, np.maximum(zt-under, .10))
         T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))

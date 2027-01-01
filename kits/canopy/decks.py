@@ -256,16 +256,18 @@ def winder(t, z0, z1, a0=0., way=1, wide=1.15, kind="plank", rise=.21, going=.36
         a += da
     if rails:
         P = np.array(H)
-        T = []
-        for i in range(0, n, 4):
-            pole(M, P[i]-(0, 0, .25), P[i]+(0, 0, 1.05), .045, .75, 5)
-            T.append(P[i]+(0, 0, .98))
-        T.append(P[-1]+(0, 0, .98))
-        pole(M, P[-1]-(0, 0, .25), P[-1]+(0, 0, 1.05), .045, .75, 5)
+        T, e_ = [], [*range(0, n, 3)]
+        for i in e_+([n-1] if n-1-e_[-1] > 1 else []):
+            h = P[i]+(g.uniform(-.05, .05), g.uniform(-.05, .05), .98*g.uniform(.95, 1.05))
+            tube(M, spline([P[i]-(0, 0, .30), P[i]+(g.uniform(-.03, .03), g.uniform(-.03, .03), .45), h+(0, 0, .09)], 6), [.062, .050, .042], 7, STRAND, LIVE*g.uniform(.66, .88), tip=True, round_=.2)
+            craft.bind(M, h-(0, 0, .01), (0, 0, 1.), .050, 3, FIBRE, .012)
+            T.append(h)
         if len(T) > 1:
-            Q = spline(T, 4*len(T))
-            tube(M, Q, [.042, .036, .042], 5, STRAND, LIVE*.9, tip=False)
-            rk.wand(M, Q-(0, 0, .42), .015, row="rope", sides=4, col=.8)
+            m_ = 6*len(T)
+            Q = spline(T, m_)+np.array([0, 0, 1.])*(.024*np.sin(np.arange(m_)*1.3+seed))[:, None]
+            tube(M, Q, [.054, .044, .052, .042, .050], 8, STRAND, LIVE*.9, tip=True)
+            for dz in (.36, .64):
+                rk.wand(M, spline(np.array(T)-(0, 0, dz), m_), .020, row="rope", sides=5, col=.8)
         for u, v in zip(P, P[1:]):
             M.hull(np.array([q+(0, 0, h) for q in (u, v) for h in (0, 1.)]+[q*np.array([1.01, 1.01, 1])+(0, 0, h) for q in (u, v) for h in (0, 1.)]))
     return M, a
