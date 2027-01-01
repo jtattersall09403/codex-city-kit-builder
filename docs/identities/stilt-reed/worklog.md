@@ -39,3 +39,4 @@ Decisions, each with its reason.
 - Put clone_lane.sh beside README.md so it can be downloaded before tools exist. Tested a filtered clone against a local Git server with an export branch, read the checked-out file and resolved the main merge base.
 - Read all 76 records including the two marked built. Retain eight passes, draw the other nine from the inherited geometry before changing anything. Truowa needs a quay tavern halfway up the stair and the council trapdoor above the harbour.
 - Playwright lacks its bundled Chromium here, so shots.js uses system Chromium when available. Make round.sh stop on build or pack failures to prevent scoring stale images, and start fresh forms without copying prior opinions. System Chromium launched and the surface check passed.
+- The skull opening regression used a retired single sheet. Decode both overlapping UV ranges before testing the same five cutouts and original tolerances. Passed at all three grid sizes. No shape change.

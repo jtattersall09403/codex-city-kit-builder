@@ -64,9 +64,17 @@ def test_an_opening_is_cut_on_a_clean_curve_however_coarse_the_grid():
     for ns, nt in ((60, 30), (98, 42), (75, 37)):
         m = Mesh()
         bone._shell(m, 5., 3.6, 2.4, ns, nt)
-        P, UV = sound(m)
-        v0, v1 = float(F.HEAD.v("head", 0.)), float(F.HEAD.v("head", 1.))
-        u = (UV[..., 1]-v0)/(v1-v0)*F.WRAP
+        sound(m)
+        # Decode both overlapping sheets into the same neck-to-nose coordinates
+        # before finding boundary edges. The join must not count as a hole.
+        halves = []
+        for mat, start in (("SrHeadA", 0.), ("SrHeadB", 1-F.HALF)):
+            xyz, uv = faces(m, mat)
+            uv[..., 0] = start + F.HALF*uv[..., 0]
+            uv[..., 1] = (1-uv[..., 1]-.004)/.992*F.WRAP
+            halves.append((xyz, uv))
+        P, UV = (np.concatenate(pair) for pair in zip(*halves))
+        u = UV[..., 1]
         for o in F.HOLES:
             assert F.ring(UV[..., 0], u, o).min() > .97          # no cell reaches into it
         k, i = np.unique(np.round(P.reshape(-1, 3), 5), axis=0, return_inverse=True)          # and no notch is left out of its edge
