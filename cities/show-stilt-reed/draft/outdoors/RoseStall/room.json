@@ -1,0 +1,175 @@
+{
+ "shell": "RoseStall",
+ "slot": "outdoors/RoseStall",
+ "title": "The merchant's deck",
+ "turn": 0,
+ "about": "the things that are too large for the shop, or too dull",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the antiquary"
+ },
+ "operator": "the antiquary",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -6.0,
+    -1.1,
+    0.0,
+    1.312025434831199
+   ],
+   "arrival": [
+    -6.0,
+    -1.1,
+    0.0,
+    1.312025434831199
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -12.4,
+    -1.1,
+    0.0
+   ],
+   "hi": [
+    -5.4,
+    1.3,
+    3.6
+   ],
+   "floor": 16.800000000000004,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "stall",
+   "role": "top",
+   "position": [
+    -7.0,
+    0.8,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.0,
+    0.65,
+    0.95
+   ],
+   "built": true
+  },
+  {
+   "id": "spot-urn",
+   "role": "store",
+   "position": [
+    -9.3,
+    1.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-urn-2",
+   "role": "store",
+   "position": [
+    -11.95,
+    0.35,
+    0.0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-bench",
+   "role": "store",
+   "position": [
+    -10.0,
+    -0.75,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.2,
+    0.6,
+    3.5
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "the antiquary's boy",
+   "at": "stall",
+   "side": "back",
+   "does": "calls out"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  140000.0,
+  154000.0,
+  420.0
+ ],
+ "arrival": [
+  -6.0,
+  -1.1,
+  0.0,
+  1.312025434831199
+ ],
+ "bounds": {
+  "lo": [
+   -13.4,
+   -2.1,
+   -0.2
+  ],
+  "hi": [
+   -4.4,
+   2.3,
+   5.0
+  ]
+ }
+}

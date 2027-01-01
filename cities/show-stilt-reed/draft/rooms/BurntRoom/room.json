@@ -1,0 +1,816 @@
+{
+ "shell": "BurntRoom",
+ "slot": "gallery/room",
+ "title": "A room off the gallery",
+ "turn": 0,
+ "about": "One charred room off the covered street, its own coals in the middle of the wall. A smith who splits black glass lives here.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the smith's family"
+ },
+ "operator": "the smith's family",
+ "doors": [
+  {
+   "slot": "BurntRoom/1",
+   "base": "LeafBurnt",
+   "kind": "entry",
+   "partner": "gallery/room",
+   "position": [
+    5.000444502911705e-13,
+    1.8,
+    0.0,
+    3.141592653589793
+   ],
+   "arrival": [
+    4.998913694412771e-13,
+    0.55,
+    0.0,
+    3.141592653589793
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.3,
+    -1.7,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    1.7,
+    2.7
+   ],
+   "floor": 15.639999999999999,
+   "headroom": 2.7
+  }
+ ],
+ "uses": [
+  {
+   "use": "cook",
+   "at": [
+    -1.55,
+    -1.15,
+    0.0
+   ],
+   "size": [
+    1.1,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "berth",
+   "role": "berth",
+   "position": [
+    1.15,
+    -1.25,
+    0.28,
+    6.283185307179586
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    0.28
+   ],
+   "built": true
+  },
+  {
+   "id": "hearth",
+   "role": "hearth",
+   "position": [
+    -1.55,
+    -1.15,
+    0.0,
+    6.283185307179586
+   ],
+   "extent": [
+    1.1,
+    0.85,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "bench",
+   "role": "top",
+   "position": [
+    1.95,
+    0.75,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.84
+   ],
+   "built": true
+  },
+  {
+   "id": "knives",
+   "role": "top",
+   "position": [
+    -2.12,
+    -0.1,
+    -0.03,
+    4.71238898038469
+   ],
+   "extent": [
+    0.8,
+    0.4,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "offerings",
+   "role": "top",
+   "position": [
+    -1.05,
+    1.18,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "chest-top",
+   "role": "top",
+   "position": [
+    -0.32,
+    -1.42,
+    0.395,
+    6.283185307179586
+   ],
+   "extent": [
+    0.6,
+    0.3,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "on-shelfs",
+   "role": "top",
+   "position": [
+    0.62,
+    -1.59,
+    1.49,
+    6.283185307179586
+   ],
+   "extent": [
+    0.99,
+    0.27999999999999997,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-end",
+   "role": "top",
+   "position": [
+    1.98,
+    0.36,
+    0.8099999999999999,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.42,
+    0.44,
+    0.03
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    -1.0000000000002918,
+    -1.8,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.4,
+    -5.000444502911705e-13,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    -1.0000000000002918,
+    -1.4500000000000002,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    0.52,
+    0.64,
+    0.92
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    2.05,
+    -5.000230189721854e-13,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    0.52,
+    0.64,
+    0.92
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [
+  {
+   "id": "hearth-1",
+   "kind": "coals",
+   "at": [
+    -1.55,
+    -1.15,
+    0.15
+   ],
+   "width": 0.425,
+   "light": true,
+   "fixture": "the clay hearth",
+   "light_at": [
+    -1.55,
+    -1.15,
+    1.15
+   ]
+  }
+ ],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    -0.3,
+    1.5,
+    1.7
+   ],
+   [
+    0.3,
+    -1.4,
+    0.8
+   ],
+   13
+  ],
+  "corner": [
+   [
+    2.0,
+    1.45,
+    1.7
+   ],
+   [
+    -1.6,
+    -1.2,
+    0.7
+   ],
+   13
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the glass-splitter",
+   "at": "bench",
+   "side": "front",
+   "does": "splits black glass"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "arrowheads and knives of black glass"
+  },
+  {
+   "kind": "treasure",
+   "what": "an Imperial pay-box under the bunk, still sealed"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  4.998913694412771e-13,
+  0.55,
+  0.0,
+  3.141592653589793
+ ],
+ "bounds": {
+  "lo": [
+   -2.592,
+   -1.992,
+   -0.12
+  ],
+  "hi": [
+   2.592,
+   1.992,
+   4.133
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/e3a8ae97312dee0a",
+   "mesh": "ARGSrdInBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: InBurnt"
+  },
+  {
+   "id": "stilt-reed/f5af298e9ba73eee",
+   "mesh": "ARGSrdLeafBurnt",
+   "type": "DOOR",
+   "slot": "gallery/room",
+   "position": [
+    0.0,
+    1.8,
+    0.0
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the leaf of gallery/room"
+  },
+  {
+   "id": "stilt-reed/f7877c172a561536",
+   "mesh": "ARGSrdBunkBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.15,
+    -1.25,
+    0.0
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: berth"
+  },
+  {
+   "id": "stilt-reed/70036617f302ff63",
+   "mesh": "ARGSrdHearthBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    -1.15,
+    0.0
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: hearth"
+  },
+  {
+   "id": "stilt-reed/724fc443991287a7",
+   "mesh": "ARGSrdBenchGlass",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.95,
+    0.75,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: bench"
+  },
+  {
+   "id": "stilt-reed/f9b09ecc626c2691",
+   "mesh": "ARGSrdDBurntRoomTools",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.32,
+    0.72,
+    1.95
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the splitter's tools 1"
+  },
+  {
+   "id": "stilt-reed/c1f30e5fd9fce9a6",
+   "mesh": "ARGSrdDBurntRoomBlanket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.15,
+    -1.25,
+    0.285
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a straw tick, a pillow and a rust-red blanket 2"
+  },
+  {
+   "id": "stilt-reed/cfe898e6207b13a8",
+   "mesh": "ARGSrdDBurntRoomShelfS",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.62,
+    -1.74,
+    1.5
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a shelf: clay cups 3"
+  },
+  {
+   "id": "stilt-reed/8d852d6180d7b707",
+   "mesh": "ARGSrdDBurntRoomShrine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a burnt stake, for the mine they came out of 4"
+  },
+  {
+   "id": "stilt-reed/71168fa93f68343e",
+   "mesh": "ARGSrdDBurntRoomChain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: a rail and a chain out of the mine 5"
+  },
+  {
+   "id": "stilt-reed/00116f4b0f7ca8c9",
+   "mesh": "ARGSrdDBurntRoomChainCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 6"
+  },
+  {
+   "id": "stilt-reed/396bab88992de034",
+   "mesh": "ARGSrdDBurntRoomChainL",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the chain out of the mine 7"
+  },
+  {
+   "id": "stilt-reed/56d479a52eb171bd",
+   "mesh": "ARGSrdDBurntRoomChainLCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 8"
+  },
+  {
+   "id": "stilt-reed/abdce9d6f47a1fbd",
+   "mesh": "ARGSrdDBurntRoomChainR",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the chain out of the mine 9"
+  },
+  {
+   "id": "stilt-reed/2a332c158fb24442",
+   "mesh": "ARGSrdDBurntRoomChainRCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 10"
+  },
+  {
+   "id": "stilt-reed/c625ba2e3de81c0a",
+   "mesh": "ARGSrdDBurntRoomChainE",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the chain out of the mine 11"
+  },
+  {
+   "id": "stilt-reed/2689b7c37d6eea55",
+   "mesh": "ARGSrdDBurntRoomChainECords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.72,
+    2.3
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 12"
+  },
+  {
+   "id": "stilt-reed/bbec71e97d4d5041",
+   "mesh": "ARGSrdDBurntRoomBlock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.95,
+    1.12,
+    0.84
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the splitting block, and chips 13"
+  },
+  {
+   "id": "stilt-reed/1c3a4194182a63f8",
+   "mesh": "ARGSrdDBurntRoomSticks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.88,
+    -1.63,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: split props tied for the fire 14"
+  },
+  {
+   "id": "stilt-reed/0dfbe99652dda027",
+   "mesh": "ARGSrdDBurntRoomTub",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.02,
+    -0.42,
+    0.0
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the quenching tub 15"
+  },
+  {
+   "id": "stilt-reed/ae05df92a7587316",
+   "mesh": "ARGSrdDBurntRoomHerbs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.15,
+    2.25
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16"
+  },
+  {
+   "id": "stilt-reed/7959526a831f9225",
+   "mesh": "ARGSrdHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9926,
+    0.0394,
+    2.24
+   ],
+   "yaw": 1.096971,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16: fish 0"
+  },
+  {
+   "id": "stilt-reed/de3344f29516575c",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.1612,
+    0.0916,
+    2.24
+   ],
+   "yaw": 2.565237,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16: onion 1"
+  },
+  {
+   "id": "stilt-reed/442b22ecf8adbd04",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3785,
+    0.1588,
+    2.24
+   ],
+   "yaw": 0.364315,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16: herb 2"
+  },
+  {
+   "id": "stilt-reed/dda242f6a78fa85f",
+   "mesh": "ARGSrdHungFish3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4947,
+    0.1948,
+    2.24
+   ],
+   "yaw": 6.22929,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16: fish 3"
+  },
+  {
+   "id": "stilt-reed/4c53284545b83414",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6641,
+    0.2472,
+    2.24
+   ],
+   "yaw": 1.355424,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: herbs 16: onion 4"
+  },
+  {
+   "id": "stilt-reed/63d9fd898177c08d",
+   "mesh": "ARGSrdDBurntRoomHerbsCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.15,
+    2.25
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: its cords 17"
+  },
+  {
+   "id": "stilt-reed/11cd6b816c2be8c8",
+   "mesh": "ARGSrdDBurntRoomApron",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.28,
+    -1.76,
+    1.62
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: his apron, on its nail 18"
+  },
+  {
+   "id": "stilt-reed/e7ca658b064e9fbd",
+   "mesh": "ARGSrdDBurntRoomOre",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    -1.15,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: black glass warming in the coals 19"
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "room": "WeirHouse",
+ "kind": "home",
+ "about": "One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.",
+ "whose": "the weir-keepers",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDWeirHouseRibs0": "dressing, part of the building: the withies of the walls 1, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseRibs1": "dressing, part of the building: the withies of the walls 2, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolCoil": "dressing, part of the building: a wet line over the ledge 3, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolGaffs": "dressing, part of the building: gaffs and a rake for the pool 4, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolBag": "dressing, part of the building: floats over the pool 5, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolBag2": "dressing, part of the building: a keep-net 6, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolTrap": "dressing, part of the building: gar traps, drying 7, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePoolLine": "dressing, part of the building: floats on the wall 8, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagA": "dressing, part of the building: a bag of floats 9, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagACords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagB": "dressing, part of the building: a bag of floats 11, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagBCords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilD": "dressing, part of the building: a wet line 13, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilE": "dressing, part of the building: a mending line 14, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 15, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 0, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
+  "ARGSrdHungFish2": "dressing, part of the building: fish 2, tied, sewn or pegged where it is",
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungFish4": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 16, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 17, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 18, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePot": "dressing, part of the building: the pot on its chain 19, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseNetFrame": "dressing, part of the building: a net that is being mended 20, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfN": "dressing, part of the building: her pots 21, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: bowls 22, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankN": "dressing, part of the building: her blanket 23, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 24, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatDoor": "dressing, part of the building: a mat by the door 25, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatMud": "dressing, part of the building: mud trodden up from the pool 26, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatMudS": "dressing, part of the building: mud at the ladder's head 27, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatHole": "dressing, part of the building: a reed mat at the water hole 28, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatHoleS": "dressing, part of the building: another, half in the mud 29, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 30, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatBed": "dressing, part of the building: a mat by her bed 31, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampChain": "dressing, part of the building: the lantern's chain 32, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel creels 33, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTray": "dressing, part of the building: a tray of split reed, for drying 34, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTrayCords": "dressing, part of the building: its cords 35, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloatHeap": "dressing, part of the building: floats off a net 36, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloatLine": "dressing, part of the building: cork wheels on their line 37, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 38, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHanksB": "dressing, part of the building: lines and bridles, more of them 39, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTableCoil2": "dressing, part of the building: and the metal one 40, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTableCoil": "dressing, part of the building: the cord she is mending with 41, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 42, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 43, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 44, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 45, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 46, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 47, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseStore": "dressing, part of the building: what they sell, and what they keep 48, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBaskets": "dressing, part of the building: two open baskets by the bed 49, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 50, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "the family's clothes and silver, by the grandmother's head",
+   "owner": "the weir-keepers",
+   "contents": "household",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    -2.618,
+    -1.291,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.86
+   },
+   "why": "salt for the catch",
+   "owner": "the weir-keepers",
+   "contents": "stores",
+   "pose": [
+    2.363,
+    -2.515,
+    0.0,
+    4.712
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "barrel",
+    "side": "left",
+    "gap": 0.1
+   },
+   "why": "fish oil for the lamp",
+   "pose": [
+    2.363,
+    -1.8,
+    0.0,
+    4.712
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "hearth",
+    "side": "left",
+    "gap": 0.2
+   },
+   "why": "driftwood, dry",
+   "pose": [
+    0.25,
+    0.396,
+    0.0,
+    1.571
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "over the table, where the mending is done",
+   "pose": [
+    0.9,
+    -1.1,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "star",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.55
+   },
+   "why": "she wove it the year her son was hatched",
+   "pose": [
+    -2.706,
+    2.075,
+    1.214,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
+  },
+  {
+   "id": "basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "why": "the morning's catch goes in it",
+   "pose": [
+    -2.41,
+    -2.693,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "basket",
+    "side": "front",
+    "gap": 0.12
+   },
+   "why": "a line for the trap",
+   "pose": [
+    -1.662,
+    -2.693,
+    0.0,
+    1.571
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "supper",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Journey to Baan Malur.esp:1E4816",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0AEBF4",
+    "Skyrim.esm:01397E",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "Skyrim.esm:03199A",
+    "ccBGSSSE001-Fish.esm:000EFE",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "rice, eel and a beaker for each, and what the boat brought"
+  },
+  {
+   "id": "bed-n",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.64
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:012FE8"
+   ],
+   "why": "her flute and her basket",
+   "wide": 0.7,
+   "pose": [
+    2.594,
+    -0.983,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "tools",
+   "role": "goods",
+   "put": {
+    "on": "bench-e"
+   },
+   "goods": "tools",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "resin for the seams, a knife"
+  },
+  {
+   "id": "pallet-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-n"
+   },
+   "why": "her place, warmest by the wall",
+   "user": "the grandmother",
+   "pose": [
+    0.0,
+    4.22,
+    0.28,
+    1.571
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "pallet-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "berth-w"
+   },
+   "why": "his and his wife's",
+   "user": "the gar-keeper",
+   "pose": [
+    2.38,
+    1.75,
+    0.28,
+    0.0
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "lamp-pool",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "ledge-spot"
+   },
+   "why": "feed for the gars",
+   "pose": [
+    -2.45,
+    -2.4,
+    -2.043,
+    1.572
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "on-shelfn-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfn"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:9849CB",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:098620"
+   ],
+   "why": "her pots"
+  },
+  {
+   "id": "on-shelfne-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfne"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "bowls"
+  },
+  {
+   "id": "on-store-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-store-1"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:012FE8",
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE9"
+   ],
+   "why": "what they sell, and what they keep"
+  },
+  {
+   "id": "on-store-2-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-store-2"
+   },
+   "goods": "for sale",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:440027",
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:440027"
+   ],
+   "why": "what they sell, and what they keep"
+  },
+  {
+   "id": "on-store-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-store-3"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:098620",
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:03199A"
+   ],
+   "why": "what they sell, and what they keep"
+  },
+  {
+   "id": "on-store-4-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-store-4"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0F2014",
+    "King of the Murkmire.esp:9849CB",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0800E4",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "what they sell, and what they keep"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "weir-s",
+   "at": "zone:A",
+   "why": "the door and the light through it",
+   "wall": "s"
+  },
+  {
+   "id": "pool-ledge",
+   "at": "zone:P",
+   "why": "the ledge is walked wet: nothing stands on it but what is wanted now",
+   "wall": "e"
+  },
+  {
+   "id": "pool-wall",
+   "at": "zone:P",
+   "why": "a wall of wattle over the water",
+   "wall": "w"
+  }
+ ]
+}

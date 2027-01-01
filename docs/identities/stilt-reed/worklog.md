@@ -1,0 +1,36 @@
+# Work log
+
+Decisions, each with its reason.
+
+- **Five scenes, two peoples to a scene.** The brief asks for the fewest. Side by side, two peoples of one lane can be told apart at a glance.
+- **A set for the Mine-Burners.** They are not in the lane's list, but `places.md` asks for their galleries. Their scene is not marked for the owner.
+- **The show stands at a made-up spot, (140000, 140000).** The explorer cannot place outdoor spaces whose anchor is 0.
+- **Bone and hide joined the solved library** (`beast.beast`). Nothing there served either.
+- **`tools/solved.py` also reads a city's kit folders** named in its register row. Before that it saw only `cities/`.
+- **Topal's shore has overturned skiffs, racks and log piles**, because it read as empty with ship walls alone.
+- **Two flames nearer than 8.5 m share one light** (`place.py`). The cost limit is 8.4 m. The larger fire keeps its light and the other is only drawn.
+- **Every second lamp stone and peat bank gives light**, for the same limit.
+- **The second session made the studies**, 18 pictures for $0.97, each from our own render of the view with `google/nano-banana-3/edit`. They are in [studies](studies/README.md). ClayCellar was made twice: the first copied a fault of our lighting.
+- **Everything built before its study was held to it in six rounds**, judged by a fresh reader each time: 0, then 2, then 3 pairs of 17 equal, and the last count in `studies.json`. What moved the verdicts most: reed blinds before every inside window, straw ends under the roofs, smooth light on bone and hide (`beasts.skin`), and things hung in groups.
+- **A dressing layer of its own** (`hang.py`, `dress.py`, `extra.py`), so that the measured furnishing is not disturbed.
+- **Loose things are items.** Modelled coats, boots, blades, bowls and pots were taken out, and goods rows laid in their place. Hung fish, herbs, bulbs and gourds are models of their own that a player harvests.
+- **The spear rails hold gaffs and eel rakes.** They are tools and may be part of the room; weapons are laid as held items.
+- **The vault's stair was closed by the brick of the lower vault.** A well is cut through it now, lined with brick.
+- **The skull was remade**: roots, pits, five openings, seams and laced hides.
+- **`harbour/vault-under` keeps its four lines in the door walk.** It is a door on the harbour floor, and the explorer's walker cannot dive.
+- **`tools/furnished.py` now reads every takeable id.** `faults()` still asked the old short list and refused the kit's own items and held weapons.
+- **Four lanes worked side by side from about 18:10 UTC** (bone, cloth, houses, stone and ships), each in its own worktree with its own files and scenes. Each had two or three readings; all are merged here. The branches `kits/id-stilt-reed-bone`, `-cloth`, `-house` and `-stone` hold nothing that this branch does not.
+- **Nothing was generated after Fal's credit ran out.** All 17 studies were made before.
+- **`craft.cross` left the shared code**, because main had `craft.wrap` for the same work by then. The kit keeps its own `house.cross` over it.
+- **The last build is not read.** The lead asked for no new reading after 20:32 UTC, so the cures of the last round have no score. The handover says which.
+- **Earlier counts of the heaviest 25 squares were too low** where `place.py --quick` had kept old models. Delete `draft/maps/written.json` before a count that is to be believed.
+
+## 1 January 2027
+
+- **The shared surfaces are on every model**: hewn timber (`hewn=.8` and `.9`), the combed thatch (`coat=True`), live coals (`SrEmber`, `weave.embers` over `hearth.fire`), dyed wool (`SrYarn`: blankets and curtains through `drape`), roots through `grown`. Two sheets more, one painter of our own (coals) gone.
+- **The thatch over a room is the plain one** (`of(REED, coat=False)`): from inside only its lining is seen, and the combed coat cost 2,400 triangles for nothing.
+- **The stilt hall's inside counts as a hall**, not a room: it covers 69 square metres.
+- **The bank of burning peat is no hearth**: it wears the coal strip drawn large, and says so in `materials.json`.
+- **`place.py` builds sites and shade side by side** and asks the cost of every model before the long part: 75 seconds where it took four minutes. `round.sh` is one whole round.
+- **Read again, all seventeen**: the clay cellar is equal (96 / 96.4); then weir house 93, stilt hall 92, post house 91; the lowest are the hull house 72 and the rose house 76. Two fell only because a stricter reader saw them, four to six points.
+- **Four lanes from about 13:00 UTC** (bone, house, stone, ship), each in a worktree with its own files and branch.

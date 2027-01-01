@@ -1,0 +1,299 @@
+{
+ "room": "BurntRoom",
+ "kind": "home",
+ "about": "One charred room off the covered street, its own coals in the middle of the wall. A smith who splits black glass lives here.",
+ "whose": "the smith's family",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDBurntRoomTools": "dressing, part of the building: the splitter's tools 1, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a straw tick, a pillow and a rust-red blanket 2, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 3, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainL": "dressing, part of the building: the chain out of the mine 7, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainLCords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainR": "dressing, part of the building: the chain out of the mine 9, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainRCords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainE": "dressing, part of the building: the chain out of the mine 11, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomChainECords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, and chips 13, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomSticks": "dressing, part of the building: split props tied for the fire 14, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomTub": "dressing, part of the building: the quenching tub 15, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 16, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 0, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion1": "dressing, part of the building: onion 1, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion0": "dressing, part of the building: onion 4, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 17, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomApron": "dressing, part of the building: his apron, on its nail 18, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 19, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "the family's",
+   "contents": "household",
+   "owner": "the smith's family",
+   "lock": 1,
+   "pose": [
+    -0.334,
+    -1.433,
+    0.0,
+    3.185
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "one bowl each",
+   "pose": [
+    -1.831,
+    0.358,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "his",
+   "user": "the glass-splitter",
+   "pose": [
+    -1.069,
+    0.358,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "water: a hot flake goes in it",
+   "pose": [
+    1.387,
+    1.495,
+    0.0,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "over the table",
+   "pose": [
+    0.678,
+    -0.24,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.92
+   },
+   "why": "mine props, the last of them",
+   "pose": [
+    -2.112,
+    1.143,
+    0.0,
+    1.571
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "token",
+   "piece": "narrow rail for tokens and cords",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.6
+   },
+   "why": "a cord for each who went down",
+   "pose": [
+    1.48,
+    -1.667,
+    1.375,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70EB"
+  },
+  {
+   "id": "glass",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:05CAE1",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:033760",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "black glass, a hammer to split it, a blade and leather to bind it"
+  },
+  {
+   "id": "bowls",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:805D0E",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:05CAE0"
+   ],
+   "why": "chowder and a beaker, and the tongs he forgot"
+  },
+  {
+   "id": "knives-goods",
+   "role": "goods",
+   "put": {
+    "on": "knives"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0139A6",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
+   ],
+   "why": "a knife of black glass, and the stone it came from"
+  },
+  {
+   "id": "offerings-goods",
+   "role": "goods",
+   "put": {
+    "on": "offerings"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:06BC04"
+   ],
+   "why": "a cup and a tooth for the mine"
+  },
+  {
+   "id": "chest-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "chest-top"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0319E3",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
+   ],
+   "why": "a bowl, a cup and a piece of black glass"
+  },
+  {
+   "id": "on-shelfs-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfs"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:A98EB6",
+    "King of the Murkmire.esp:9849B9",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:0F2014"
+   ],
+   "why": "clay cups"
+  },
+  {
+   "id": "bench-end-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench-end"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:033760"
+   ],
+   "why": "flakes sorted by size, and the blade they go on"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "burnt-w",
+   "at": "zone:A",
+   "why": "the table and the smoke",
+   "wall": "w"
+  },
+  {
+   "id": "burnt-n",
+   "at": "zone:A",
+   "why": "the door, and the gallery beyond it",
+   "wall": "n"
+  }
+ ]
+}

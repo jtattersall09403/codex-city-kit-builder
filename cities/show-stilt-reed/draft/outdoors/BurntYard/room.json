@@ -1,0 +1,239 @@
+{
+ "shell": "BurntYard",
+ "slot": "outdoors/BurntYard",
+ "title": "The yard by the shaft",
+ "turn": 0,
+ "about": "the street's families cook here and nobody lets the fire go out",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the elders"
+ },
+ "operator": "the elders",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    3.2,
+    -10.0,
+    0.0,
+    -0.3514447940035517
+   ],
+   "arrival": [
+    3.2,
+    -10.0,
+    0.0,
+    -0.3514447940035517
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.0,
+    -8.5,
+    0.0
+   ],
+   "hi": [
+    6.8,
+    -3.4,
+    3.6
+   ],
+   "floor": 39.779999999999994,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    5.4,
+    -6.6,
+    -0.037202074061509216,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar",
+   "role": "store",
+   "position": [
+    5.2,
+    -7.6,
+    -0.04874895969199278,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-ore",
+   "role": "store",
+   "position": [
+    0.2,
+    -4.4,
+    0.011541324714527845,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-ore-2",
+   "role": "store",
+   "position": [
+    0.2,
+    -5.8,
+    -0.009923256504020483,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-basket",
+   "role": "store",
+   "position": [
+    1.6,
+    -7.6,
+    -0.03032166137695369,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-rack",
+   "role": "store",
+   "position": [
+    1.0,
+    -3.7,
+    0.014317216892690388,
+    3.141592653589793
+   ],
+   "extent": [
+    2.2,
+    0.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-iron",
+   "role": "store",
+   "position": [
+    1.2,
+    -4.6,
+    0.009262114794960752,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-pot",
+   "role": "store",
+   "position": [
+    2.6,
+    -7.0,
+    -0.01098711611729386,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "the tender of the fire",
+   "at": "spot-wood",
+   "side": "front",
+   "does": "feeds the fire"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  168000.0,
+  140000.0,
+  48.35
+ ],
+ "arrival": [
+  3.2,
+  -10.0,
+  0.0,
+  -0.3514447940035517
+ ],
+ "bounds": {
+  "lo": [
+   -2.0,
+   -9.5,
+   -0.2
+  ],
+  "hi": [
+   7.8,
+   -2.4,
+   5.0
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "room": "MendRoof",
+ "kind": "works",
+ "about": "nets are mended here, out of the rain, and whoever waits for a boat lies in the net bed",
+ "whose": "the weir-keepers",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "stool",
+   "piece": "mending seat",
+   "role": "seat",
+   "put": {
+    "fills": "spot-stool"
+   },
+   "why": "she sits here from the first light",
+   "user": "the grandmother's sister",
+   "pose": [
+    11.0,
+    -1.4,
+    0.0,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70D4"
+  },
+  {
+   "id": "net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-net"
+   },
+   "why": "nets that wait",
+   "pose": [
+    10.4,
+    -0.4,
+    0.0,
+    3.142
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "rope",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "fills": "spot-rope"
+   },
+   "why": "what is mended",
+   "pose": [
+    13.6,
+    -2.4,
+    -0.003,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "box",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-box"
+   },
+   "why": "floats and lead",
+   "pose": [
+    13.7,
+    -1.2,
+    -0.004,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "pitch",
+   "pose": [
+    10.3,
+    0.6,
+    -0.001,
+    3.142
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "tools",
+   "role": "goods",
+   "put": {
+    "on": "floor-tools"
+   },
+   "goods": "tools",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4",
+    "King of the Murkmire.esp:080CB0"
+   ],
+   "why": "a needle's worth of cord and resin"
+  },
+  {
+   "id": "sit",
+   "role": "goods",
+   "put": {
+    "on": "floor-sit"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:012FE9",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98"
+   ],
+   "why": "a basket, a beaker and the end of a loaf"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

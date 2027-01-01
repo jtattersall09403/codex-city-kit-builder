@@ -1,0 +1,179 @@
+{
+ "leave": "smoke in the sky",
+ "study_sha": "81b11bba8885d9b9b7b2802f44f60040ff1dfbad4f2fb857ede57cf46e9d1399",
+ "renders": [
+  "gallery.jpg",
+  "gallery-left.jpg",
+  "gallery-right.jpg"
+ ],
+ "renders_sha": [
+  "bb41100c85c76ab1dbb2377dc5b46d202fc906094c4d8727460d45dce183a3da",
+  "613713bd456125a025978078c9728caaaeb99da6f0a25f90664e412ac85cc873",
+  "17d022c58bf2fac06c7da53e8b2342efa061abda7f5fad0b6a705ee039f4a2d2"
+ ],
+ "whole": {
+  "says": "As full and as detailed: tower, derrick, jetty, boat and palisade hold up; the shore's mud and driftwood and the thin pales are a little plainer than the study.",
+  "score": 96
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky and tree crowns only",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing paired.",
+   "says": "Not counted: sky and free-standing tree crowns.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "shingled silo roof, top of the watch tower with lit opening (smoke not counted)",
+   "ours": [
+    2.3,
+    0.6,
+    5.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "Thatched watch tower top with lantern and rails, banner, shingled silo cap.",
+   "says": "Ours is richer: layered thatch, rails, lantern, shingles.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "tower lookout with fire, derrick head with wheel, chain and fire basket",
+   "ours": [
+    4.2,
+    0.8,
+    7.6,
+    4.4
+   ],
+   "render": 1,
+   "there": "Thatched lookout with light, derrick with spoked wheel, chain and fire basket, lashings.",
+   "says": "Ours is as rich or richer in form and parts; smoke not counted.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "sky, a tree and a sliver of a beam",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing paired.",
+   "says": "Not counted: sky, a free-standing tree and a sliver of beam.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "lashed sharpened palisade before jungle, silo edge (trees not counted)",
+   "ours": [
+    0,
+    3.5,
+    5.2,
+    9.5
+   ],
+   "render": 2,
+   "there": "Lashed sharpened palisade with rails, cart on a track and fire behind, silo edge.",
+   "says": "Equal: pales are a little thinner but the rope lashing and what stands behind are as rich.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "plank silo with iron hoops and shingle cap, carved posts, tower with woven lattice screens, lit windows, hearth, jar, palisade",
+   "ours": [
+    4.4,
+    1.4,
+    10,
+    8.6
+   ],
+   "render": 2,
+   "there": "Shingled plank silo with hoops, carved posts, woven screens, ladder, washing, hung goods, hearth, jar.",
+   "says": "Ours is as full; the study's silo staves and hoops have a little more depth.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "tower wall with ladders, derrick legs, fire basket, hanging bowl lamp on post, barrel, brick chimney, palisade",
+   "ours": [
+    0,
+    0.6,
+    5.8,
+    9
+   ],
+   "render": 3,
+   "there": "Tower wall with ladder and screens, derrick legs, fire basket, hanging bowl lamp, jar, brick chimney, palisade.",
+   "says": "Equal in parts; ours brick reads a little weaker.",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "derrick side galleries, plank wall, sharpened palisade, jungle",
+   "ours": [
+    4.4,
+    2,
+    9.6,
+    9.5
+   ],
+   "render": 3,
+   "there": "Derrick side galleries, plank wall, brick, sharpened palisade with rails and braces.",
+   "says": "Near; ours pales are thin regular sticks with small flat-shaded tips, the study's are stouter faceted stakes varied in height and lean.",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "palisade foot, reeds, driftwood and lily pads at the water",
+   "ours": [
+    0.0,
+    5.8,
+    3.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "Palisade foot, reeds, a forked fallen branch, mud tufts with dry straw, stones.",
+   "says": "Study a little richer: ours branch is smooth straight rods with little bark or breakage, the mud tufts are a flat brown plate and a smooth dome.",
+   "score": 92
+  },
+  {
+   "square": "C2",
+   "shows": "jetty post with rope lashing, deck end, palisade, reeds",
+   "ours": [
+    3.0,
+    6.0,
+    5.8,
+    9.4
+   ],
+   "render": 1,
+   "there": "Jetty post with rope cross lashing, deck boards and joists, palisade, mud tuft.",
+   "says": "Equal in post, rope and deck; the mud tuft is a flat brown plate.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "plank jetty with lashed posts and a clinker rowboat, reeds",
+   "ours": [
+    4.3,
+    6.6,
+    7.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "Plank jetty on lashed posts, clinker rowboat with ribs and thwarts.",
+   "says": "Equal: boat planks, ribs and deck are as detailed.",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "palisade foot, reeds, fallen sticks, lilies, water",
+   "ours": [
+    7.0,
+    6.2,
+    10.0,
+    9.2
+   ],
+   "render": 1,
+   "there": "Palisade foot, dry reeds, thin sticks, lily pads, boat end, flat mud patch.",
+   "says": "Near; ours mud patch is a flat brown cut-out, sticks are thin straight strips, no half-sunk debris with any body.",
+   "score": 93
+  }
+ ],
+ "whole_sha": "adbfa2bc8d144e97e7c27f3380322a894e1c752d706ff434d806178746d58218"
+}

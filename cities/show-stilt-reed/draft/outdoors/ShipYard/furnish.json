@@ -1,0 +1,168 @@
+{
+ "room": "ShipYard",
+ "kind": "works",
+ "about": "the haulers eat here, out of the dark of the hull",
+ "whose": "the haulers' family",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "ribs",
+   "pose": [
+    22.3,
+    5.6,
+    -0.006,
+    4.189
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-rope"
+   },
+   "why": "cable",
+   "pose": [
+    22.4,
+    3.4,
+    0.006,
+    4.189
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "spot-barrel"
+   },
+   "why": "water",
+   "contents": "stores",
+   "owner": "the haulers' family",
+   "pose": [
+    19.2,
+    5.2,
+    -0.008,
+    3.665
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "tar",
+   "pose": [
+    20.2,
+    6.7,
+    -0.009,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate"
+   },
+   "why": "sheaves",
+   "pose": [
+    21.6,
+    3.0,
+    0.013,
+    3.491
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "Skyrim.esm:034C5E",
+    "Skyrim.esm:064B3F",
+    "ArgonianLakeHouse.esl:00000C"
+   ],
+   "why": "snapper, cabbage and bread"
+  },
+  {
+   "id": "stack-0",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-stack-0"
+   },
+   "why": "the haulers' goods, off the boat and not yet sold",
+   "pose": [
+    20.6,
+    2.7,
+    0.002,
+    1.571
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "stack-1",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-stack-1"
+   },
+   "why": "the haulers' goods, off the boat and not yet sold",
+   "pose": [
+    22.2,
+    4.3,
+    0.007,
+    1.571
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

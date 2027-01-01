@@ -1,0 +1,401 @@
+{
+ "room": "Vault",
+ "kind": "store",
+ "about": "Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
+ "whose": "the factor",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDVaultHoistB": "dressing, part of the building: the beam and hook that lift from the quay door 1, tied, sewn or pegged where it is",
+  "ARGSrdDVaultHoist": "dressing, part of the building: the hoist over the hatch 2, tied, sewn or pegged where it is",
+  "ARGSrdDVaultChain": "dressing, part of the building: a sling for the hoist 3, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoils": "dressing, part of the building: a line 4, tied, sewn or pegged where it is",
+  "ARGSrdDVaultTally": "dressing, part of the building: what has come up, in fives 5, tied, sewn or pegged where it is",
+  "ARGSrdDVaultBaleA": "dressing, part of the building: raw cloth 6, tied, sewn or pegged where it is",
+  "ARGSrdDVaultBaleB": "dressing, part of the building: raw cloth 7, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCatch": "dressing, part of the building: this morning's shell under its net 8, tied, sewn or pegged where it is",
+  "ARGSrdDVaultNetHeap": "dressing, part of the building: a wet net where it was dropped 9, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 10, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampA": "dressing, part of the building: a ship's lantern in its cage 11, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampB": "dressing, part of the building: a ship's lantern in its cage 12, tied, sewn or pegged where it is",
+  "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
+  "ARGSrdDVaultWetGrime": "dressing, part of the building: damp up the wall's foot, lime that lifts 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultShelfDesk": "dressing, part of the building: what the factor writes with 15, tied, sewn or pegged where it is",
+  "ARGSrdDVaultScales": "dressing, part of the building: the Company's scales, screwed to her shelf 16, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 17, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "where it is all written down",
+   "pose": [
+    1.515,
+    0.171,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "seat",
+   "piece": "high stool",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "the factor's",
+   "user": "the factor",
+   "pose": [
+    0.784,
+    0.171,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:074EC6"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "blades, in straw",
+   "pose": [
+    -1.755,
+    -2.705,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "crates-2",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.26
+   },
+   "why": "sealed for Stormhold",
+   "pose": [
+    -1.844,
+    -1.73,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.45
+   },
+   "why": "oil",
+   "pose": [
+    -1.885,
+    -0.363,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.88
+   },
+   "why": "rum with the pirate's mark burnt off",
+   "pose": [
+    0.768,
+    3.969,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.46
+   },
+   "why": "nails and hooks",
+   "contents": "stores",
+   "owner": "the factor",
+   "pose": [
+    -0.135,
+    3.835,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.28,
+    "height": 1.5
+   },
+   "why": "for the hoist",
+   "pose": [
+    1.966,
+    1.571,
+    1.299,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "jar-u",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:U",
+    "along": 0.1
+   },
+   "why": "sealed with wax: water does it no harm",
+   "pose": [
+    -1.819,
+    -3.055,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-u2",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "jar-u",
+    "side": "left",
+    "gap": 0.08
+   },
+   "why": "the same",
+   "pose": [
+    -1.819,
+    -3.677,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-u3",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:U",
+    "along": 0.32
+   },
+   "why": "live clams, with a stone on the lid",
+   "pose": [
+    -1.83,
+    -1.38,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "basket-u",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:U",
+    "along": 0.55
+   },
+   "why": "crabs, not for long",
+   "pose": [
+    0.175,
+    3.9,
+    -4.2,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "basket-u2",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:U",
+    "along": 0.86
+   },
+   "why": "clams by the hundred",
+   "pose": [
+    1.604,
+    -2.632,
+    -4.2,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "papers",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "papers",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:332E49",
+    "King of the Murkmire.esp:2E5CCD",
+    "Skyrim.esm:0318EC",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8"
+   ],
+   "why": "a ledger, a lamp, ink and a letter of marque"
+  },
+  {
+   "id": "prizes",
+   "role": "goods",
+   "put": {
+    "on": "rack"
+   },
+   "goods": "for sale",
+   "owner": "the factor",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:06BC02",
+    "Journey to Baan Malur.esp:23631B",
+    "Journey to Baan Malur.esp:000A1A",
+    "HearthFires.esm:00303F"
+   ],
+   "why": "a dagger, a horn, shein and greef from a Dunmer hold"
+  },
+  {
+   "id": "wet",
+   "role": "goods",
+   "put": {
+    "on": "rack-u"
+   },
+   "goods": "stores",
+   "owner": "the factor",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "Skyrim.esm:05ACE4",
+    "Skyrim.esm:05ACE5",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"
+   ],
+   "why": "oysters, shell and iron that waits for the smith"
+  },
+  {
+   "id": "arms-goods",
+   "role": "goods",
+   "put": {
+    "on": "arms"
+   },
+   "goods": "for sale",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0135B8",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "blades off three ships"
+  },
+  {
+   "id": "on-shelfdesk-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfdesk"
+   },
+   "goods": "papers",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:01ACB9"
+   ],
+   "why": "what the factor writes with"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "vault-An",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "n"
+  },
+  {
+   "id": "vault-Aw",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "w"
+  },
+  {
+   "id": "vault-Ae",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "e"
+  },
+  {
+   "id": "vault-As",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "s"
+  },
+  {
+   "id": "vault-Un",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "n"
+  },
+  {
+   "id": "vault-Uw",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "w"
+  },
+  {
+   "id": "vault-Ue",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "e"
+  },
+  {
+   "id": "vault-Us",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "s"
+  }
+ ]
+}

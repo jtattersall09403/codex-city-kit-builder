@@ -1,0 +1,142 @@
+{
+ "room": "SkullRoom",
+ "kind": "home",
+ "about": "The brain-case of a leviathan, floored with planks. The leader of the band sleeps where the beast thought.",
+ "whose": "the band's leader",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdLeafSkull": "hung in its doorway from the lintel, on cords that go through the frame",
+  "ARGSrdDSkullRoomBlanket": "dressing, part of the building: a Legion cloak for a blanket 1, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomMatA": "dressing, part of the building: a mat by the bed 2, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomMatB": "dressing, part of the building: a mat by the way in 3, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomTrophyMask": "dressing, part of the building: a face of green stone, taken from somebody's wall 4, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomTrophyHelm": "dressing, part of the building: a beaten soldier's helmet, riveted to its cord 6, tied, sewn or pegged where it is",
+  "ARGSrdDSkullRoomMatC": "dressing, part of the building: a mat under the table and the seat 7, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "s-1"
+   },
+   "why": "what was taken this season",
+   "contents": "valuables",
+   "lock": 3,
+   "owner": "the band's leader",
+   "must": true,
+   "pose": [
+    0.62,
+    -1.22,
+    0.0,
+    3.142
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "lamp",
+   "piece": "table candle",
+   "role": "light",
+   "put": {
+    "on": "table",
+    "where": [
+     0.12,
+     0.5
+    ]
+   },
+   "why": "from a chapel",
+   "pose": [
+    -0.171,
+    -1.45,
+    0.725,
+    3.142
+   ],
+   "form": "Skyrim.esm:0C56C4"
+  },
+  {
+   "id": "basket",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "at": "table",
+    "side": "right",
+    "gap": 0.12
+   },
+   "why": "teeth, sorted",
+   "pose": [
+    -1.533,
+    -1.45,
+    0.0,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "spoils",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "household",
+   "owner": "the band's leader",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0B91D7",
+    "Skyrim.esm:0C5348",
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:01397E",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:03199A"
+   ],
+   "why": "her supper, among coins and a dagger with another man's mark"
+  },
+  {
+   "id": "taken-goods",
+   "role": "goods",
+   "put": {
+    "on": "taken"
+   },
+   "goods": "stores",
+   "owner": "the band's leader",
+   "amount": "some",
+   "items": [
+    "Dragonborn.esm:02B04E",
+    "Skyrim.esm:0135B8",
+    "Skyrim.esm:013982",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "what the beaten carried, in a heap, waiting to be shared out"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "skull-n",
+   "at": "zone:A",
+   "why": "bare bone, and it leans in: nothing will hang on it",
+   "wall": "n"
+  },
+  {
+   "id": "skull-s",
+   "at": "zone:A",
+   "why": "bare bone, and it leans in: nothing will hang on it",
+   "wall": "s"
+  },
+  {
+   "id": "skull-e",
+   "at": "zone:A",
+   "why": "bare bone, and it leans in: nothing will hang on it",
+   "wall": "e"
+  },
+  {
+   "id": "skull-w",
+   "at": "zone:A",
+   "why": "bare bone, and it leans in: nothing will hang on it",
+   "wall": "w"
+  }
+ ]
+}

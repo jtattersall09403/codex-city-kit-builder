@@ -1,0 +1,346 @@
+{
+ "shell": "SquatVilla",
+ "slot": "outdoors/SquatVilla",
+ "title": "The squatters' villa",
+ "turn": 0,
+ "about": "salvagers without a licence live in the one upstairs that is dry",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the squatters"
+ },
+ "operator": "the squatters",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    10.2,
+    5.4,
+    0.0,
+    -0.661043168850687
+   ],
+   "arrival": [
+    10.2,
+    5.4,
+    0.0,
+    -0.661043168850687
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    8.6,
+    5.2,
+    0.0
+   ],
+   "hi": [
+    16.0,
+    11.6,
+    3.6
+   ],
+   "floor": 47.36,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "table",
+   "role": "top",
+   "position": [
+    9.6,
+    10.3,
+    0.0,
+    3.241592653589793
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    0.76
+   ],
+   "built": true
+  },
+  {
+   "id": "spot-bed",
+   "role": "store",
+   "position": [
+    14.4,
+    6.5,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.95,
+    2.1,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-stool",
+   "role": "store",
+   "position": [
+    9.4,
+    7.4,
+    0.0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crate",
+   "role": "store",
+   "position": [
+    15.2,
+    8.3,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-casks",
+   "role": "store",
+   "position": [
+    14.9,
+    11.0,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    13.0,
+    9.4,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sack",
+   "role": "store",
+   "position": [
+    9.0,
+    8.8,
+    0.0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-barrel",
+   "role": "store",
+   "position": [
+    15.3,
+    5.7,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crates",
+   "role": "store",
+   "position": [
+    11.2,
+    11.1,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-coil",
+   "role": "store",
+   "position": [
+    13.9,
+    10.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-urn",
+   "role": "store",
+   "position": [
+    13.0,
+    11.2,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-pot",
+   "role": "store",
+   "position": [
+    11.6,
+    9.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-clothes",
+   "role": "store",
+   "position": [
+    13.2,
+    6.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    0.02
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-salvage",
+   "role": "store",
+   "position": [
+    15.2,
+    9.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "a squatter",
+   "at": "spot-stool",
+   "side": "front",
+   "does": "watches the door"
+  },
+  {
+   "who": "a squatter",
+   "at": "spot-bed",
+   "side": "front",
+   "does": "sleeps off the night"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "a diver's bag behind the hatch-cover table, with a merchant's seal in it"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  140000.0,
+  154000.0,
+  84.0
+ ],
+ "arrival": [
+  10.2,
+  5.4,
+  0.0,
+  -0.661043168850687
+ ],
+ "bounds": {
+  "lo": [
+   7.6,
+   4.2,
+   -0.2
+  ],
+  "hi": [
+   17.0,
+   12.6,
+   5.0
+  ]
+ }
+}

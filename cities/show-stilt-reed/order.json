@@ -1,0 +1,142 @@
+[
+ {
+  "space": "WeirHouse",
+  "made_by": "rooms.py:WeirHouse",
+  "for": "the weir-keepers' house and the pool under it"
+ },
+ {
+  "space": "PostHouse",
+  "made_by": "rooms.py:PostHouse",
+  "for": "the brothers who watch the maze"
+ },
+ {
+  "space": "WeirDeck",
+  "made_by": "yards.py:WeirDeck",
+  "for": "the catch is cut here"
+ },
+ {
+  "space": "MendRoof",
+  "made_by": "yards.py:MendRoof",
+  "for": "nets are mended here"
+ },
+ {
+  "space": "WeirLanding",
+  "made_by": "yards.py:WeirLanding",
+  "for": "boats and traps"
+ },
+ {
+  "space": "HutLow",
+  "made_by": "rooms.py:HutLow",
+  "for": "the naheesh's hut"
+ },
+ {
+  "space": "HutHigh",
+  "made_by": "rooms.py:HutHigh",
+  "for": "the guards"
+ },
+ {
+  "space": "ClayCellar",
+  "made_by": "rooms.py:ClayCellar",
+  "for": "where the bone posts end"
+ },
+ {
+  "space": "SpikeYard",
+  "made_by": "yards.py:SpikeYard",
+  "for": "the post's fire and its hides"
+ },
+ {
+  "space": "BoneTable",
+  "made_by": "yards.py:BoneTable",
+  "for": "bone is cut here"
+ },
+ {
+  "space": "SkullRoom",
+  "made_by": "rooms.py:SkullRoom",
+  "for": "the band's leader"
+ },
+ {
+  "space": "RibStreet",
+  "made_by": "yards.py:RibStreet",
+  "for": "the Naga band"
+ },
+ {
+  "space": "StiltHall",
+  "made_by": "rooms.py:StiltHall",
+  "for": "the tavern and the wet room under it"
+ },
+ {
+  "space": "RoseHouse",
+  "made_by": "rooms.py:RoseHouse",
+  "for": "the antiquary's shop and bedroom"
+ },
+ {
+  "space": "HallSquare",
+  "made_by": "yards.py:HallSquare",
+  "for": "the square before the tavern"
+ },
+ {
+  "space": "ShellStall",
+  "made_by": "yards.py:ShellStall",
+  "for": "the shell-seller"
+ },
+ {
+  "space": "RoseStall",
+  "made_by": "yards.py:RoseStall",
+  "for": "the merchant's deck"
+ },
+ {
+  "space": "SquatVilla",
+  "made_by": "yards.py:SquatVilla",
+  "for": "squatters"
+ },
+ {
+  "space": "Vault",
+  "made_by": "rooms.py:Vault",
+  "for": "a warehouse, dry above and flooded below"
+ },
+ {
+  "space": "RoofHouse",
+  "made_by": "rooms.py:RoofHouse",
+  "for": "a pilot's house on the roof"
+ },
+ {
+  "space": "QuaySide",
+  "made_by": "yards.py:Quay",
+  "for": "the quay"
+ },
+ {
+  "space": "PearlRoof",
+  "made_by": "yards.py:PearlRoof",
+  "for": "the pearl-seller"
+ },
+ {
+  "space": "HullHouse",
+  "made_by": "rooms.py:HullHouse",
+  "for": "half a ship for a house"
+ },
+ {
+  "space": "ShipSmithy",
+  "made_by": "yards.py:ShipSmithy",
+  "for": "the smith under the other half"
+ },
+ {
+  "space": "ShipYard",
+  "made_by": "yards.py:ShipYard",
+  "for": "the haulers eat here"
+ },
+ {
+  "space": "BurntRoom",
+  "made_by": "rooms.py:BurntRoom",
+  "for": "a glass-splitter's room"
+ },
+ {
+  "space": "BurntYard",
+  "made_by": "yards.py:BurntYard",
+  "for": "the yard by the shaft"
+ },
+ {
+  "space": "UpperGallery",
+  "made_by": "yards.py:UpperGallery",
+  "for": "the upper street"
+ }
+]

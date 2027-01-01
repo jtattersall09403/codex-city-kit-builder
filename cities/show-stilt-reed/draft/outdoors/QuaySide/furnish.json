@@ -1,0 +1,180 @@
+{
+ "room": "QuaySide",
+ "kind": "works",
+ "about": "goods wait here for the hoist or the stair",
+ "whose": "the dockers",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "spot-crates"
+   },
+   "why": "Thorn's mark",
+   "pose": [
+    -24.9,
+    -0.75,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "spot-casks"
+   },
+   "why": "greef",
+   "pose": [
+    -21.3,
+    -0.7,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate"
+   },
+   "why": "for the hoist",
+   "pose": [
+    -18.2,
+    -3.4,
+    0.0,
+    3.142
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "cart",
+   "piece": "handcart on its legs",
+   "role": "store",
+   "put": {
+    "fills": "spot-cart"
+   },
+   "why": "the dockers'",
+   "pose": [
+    -27.9,
+    -1.0,
+    -0.02,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C6"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack"
+   },
+   "why": "rice",
+   "pose": [
+    -20.0,
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-rope"
+   },
+   "why": "a stern line",
+   "pose": [
+    -22.9,
+    -3.5,
+    0.0,
+    3.142
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-net"
+   },
+   "why": "crabs, live",
+   "pose": [
+    -28.6,
+    -3.6,
+    -0.02,
+    3.142
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "on",
+   "role": "goods",
+   "put": {
+    "on": "floor-on"
+   },
+   "goods": "stores",
+   "owner": "the dockers",
+   "amount": "some",
+   "items": [
+    "HearthFires.esm:00303F",
+    "King of the Murkmire.esp:03611A",
+    "Journey to Baan Malur.esp:23631B"
+   ],
+   "why": "a bill, a horn and a jar of shein"
+  },
+  {
+   "id": "idle",
+   "role": "goods",
+   "put": {
+    "on": "floor-idle"
+   },
+   "goods": "household",
+   "owner": "the dockers",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:065C98",
+    "King of the Murkmire.esp:098ECC"
+   ],
+   "why": "a docker's bread and his flute"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

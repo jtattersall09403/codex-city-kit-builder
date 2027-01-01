@@ -1,0 +1,1188 @@
+{
+ "spaces": [
+  {
+   "id": "WeirDeck",
+   "name": "The cutting deck",
+   "use": "yard",
+   "for": "the catch is gutted, split and hung in the smoke here",
+   "holder": "the weir-keepers",
+   "outline": [
+    [
+     139258.0,
+     139538.0
+    ],
+    [
+     139762.0,
+     139538.0
+    ],
+    [
+     139762.0,
+     139867.0
+    ],
+    [
+     139258.0,
+     139867.0
+    ]
+   ],
+   "ground": 154.0,
+   "ways_in": [
+    {
+     "at": [
+      139314.0,
+      139706.0,
+      154.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139314.0,
+       139706.0,
+       154.0
+      ],
+      [
+       139762.0,
+       139706.0,
+       154.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      139314.0,
+      139706.0,
+      274.4
+     ],
+     "target": [
+      139510.0,
+      139702.5,
+      224.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MendRoof",
+   "name": "The mending roof",
+   "use": "yard",
+   "for": "nets are mended here, out of the rain, and whoever waits for a boat lies in the net bed",
+   "holder": "the weir-keepers",
+   "outline": [
+    [
+     140686.0,
+     139790.0
+    ],
+    [
+     140994.0,
+     139790.0
+    ],
+    [
+     140994.0,
+     140091.0
+    ],
+    [
+     140686.0,
+     140091.0
+    ]
+   ],
+   "ground": 154.0,
+   "ways_in": [
+    {
+     "at": [
+      140840.0,
+      139762.0,
+      154.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       140840.0,
+       139762.0,
+       154.0
+      ],
+      [
+       140840.0,
+       139930.0,
+       154.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      140840.0,
+      139762.0,
+      274.4
+     ],
+     "target": [
+      140840.0,
+      139940.5,
+      224.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WeirLanding",
+   "name": "The weir's landing",
+   "use": "quay",
+   "for": "boats tie up here; traps wait to go down",
+   "holder": "the weir-keepers",
+   "outline": [
+    [
+     139433.0,
+     139069.0
+    ],
+    [
+     139566.0,
+     139069.0
+    ],
+    [
+     139566.0,
+     139426.0
+    ],
+    [
+     139433.0,
+     139426.0
+    ]
+   ],
+   "ground": 70.0,
+   "ways_in": [
+    {
+     "at": [
+      139482.0,
+      139090.0,
+      70.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139482.0,
+       139090.0,
+       70.0
+      ],
+      [
+       139482.0,
+       139398.0,
+       70.0
+      ]
+     ],
+     "wide": 1.0,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      139482.0,
+      139090.0,
+      190.4
+     ],
+     "target": [
+      139499.5,
+      139247.5,
+      140.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SpikeYard",
+   "name": "The post's yard",
+   "use": "yard",
+   "for": "hides are cured, bone is cut and the fire is watched under the mast",
+   "holder": "the Hutan-Tzel",
+   "outline": [
+    [
+     152320.0,
+     139482.0
+    ],
+    [
+     152936.0,
+     139482.0
+    ],
+    [
+     152936.0,
+     139986.0
+    ],
+    [
+     152320.0,
+     139986.0
+    ]
+   ],
+   "ground": 99.6,
+   "ways_in": [
+    {
+     "at": [
+      152642.0,
+      139972.0,
+      99.6
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       152642.0,
+       139972.0,
+       99.6
+      ],
+      [
+       152656.0,
+       139636.0,
+       99.6
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      152642.0,
+      139972.0,
+      220.0
+     ],
+     "target": [
+      152628.0,
+      139734.0,
+      169.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BoneTable",
+   "name": "The bone-cutter's shelter",
+   "use": "yard",
+   "for": "wamasu bone is cut here into knives that still sting",
+   "holder": "the Hutan-Tzel",
+   "outline": [
+    [
+     152040.0,
+     140280.0
+    ],
+    [
+     152418.0,
+     140280.0
+    ],
+    [
+     152418.0,
+     140665.0
+    ],
+    [
+     152040.0,
+     140665.0
+    ]
+   ],
+   "ground": 104.5,
+   "ways_in": [
+    {
+     "at": [
+      152404.0,
+      140252.0,
+      104.5
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       152404.0,
+       140252.0,
+       104.5
+      ],
+      [
+       152320.0,
+       140322.0,
+       104.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      152404.0,
+      140252.0,
+      224.9
+     ],
+     "target": [
+      152229.0,
+      140472.5,
+      174.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RibStreet",
+   "name": "The street under the spine",
+   "use": "street",
+   "for": "the band eats, sleeps and quarrels here",
+   "holder": "the band's leader",
+   "outline": [
+    [
+     155442.0,
+     139468.0
+    ],
+    [
+     155918.0,
+     139468.0
+    ],
+    [
+     155918.0,
+     140448.0
+    ],
+    [
+     155442.0,
+     140448.0
+    ]
+   ],
+   "ground": 38.9,
+   "ways_in": [
+    {
+     "at": [
+      155680.0,
+      140434.0,
+      38.9
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       155680.0,
+       140434.0,
+       38.9
+      ],
+      [
+       155680.0,
+       140224.0,
+       38.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      155680.0,
+      140434.0,
+      159.2
+     ],
+     "target": [
+      155680.0,
+      139958.0,
+      108.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HallSquare",
+   "name": "The square before the tavern",
+   "use": "court",
+   "for": "people wait here for the tavern, the stair and each other",
+   "holder": "the tavern-keeper",
+   "outline": [
+    [
+     139678.0,
+     153342.0
+    ],
+    [
+     140322.0,
+     153342.0
+    ],
+    [
+     140322.0,
+     153650.0
+    ],
+    [
+     139678.0,
+     153650.0
+    ]
+   ],
+   "ground": 252.0,
+   "ways_in": [
+    {
+     "at": [
+      139692.0,
+      153496.0,
+      252.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139692.0,
+       153496.0,
+       252.0
+      ],
+      [
+       140308.0,
+       153496.0,
+       252.0
+      ]
+     ],
+     "wide": 1.8,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      139692.0,
+      153496.0,
+      372.4
+     ],
+     "target": [
+      140000.0,
+      153496.0,
+      322.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShellStall",
+   "name": "The shell-seller's boards",
+   "use": "market",
+   "for": "whatever divers bring up is sold here before it is dry",
+   "holder": "the shell-seller",
+   "outline": [
+    [
+     140518.0,
+     153342.0
+    ],
+    [
+     140994.0,
+     153342.0
+    ],
+    [
+     140994.0,
+     153650.0
+    ],
+    [
+     140518.0,
+     153650.0
+    ]
+   ],
+   "ground": 84.0,
+   "ways_in": [
+    {
+     "at": [
+      140518.0,
+      153468.0,
+      84.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       140518.0,
+       153468.0,
+       84.0
+      ],
+      [
+       140728.0,
+       153636.0,
+       84.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      140518.0,
+      153468.0,
+      204.4
+     ],
+     "target": [
+      140756.0,
+      153496.0,
+      154.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RoseStall",
+   "name": "The merchant's deck",
+   "use": "yard",
+   "for": "the things that are too large for the shop, or too dull",
+   "holder": "the antiquary",
+   "outline": [
+    [
+     139132.0,
+     153923.0
+    ],
+    [
+     139622.0,
+     153923.0
+    ],
+    [
+     139622.0,
+     154091.0
+    ],
+    [
+     139132.0,
+     154091.0
+    ]
+   ],
+   "ground": 420.0,
+   "ways_in": [
+    {
+     "at": [
+      139580.0,
+      153923.0,
+      420.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       139580.0,
+       153923.0,
+       420.0
+      ],
+      [
+       139342.0,
+       153986.0,
+       420.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      139580.0,
+      153923.0,
+      540.4
+     ],
+     "target": [
+      139377.0,
+      154007.0,
+      490.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SquatVilla",
+   "name": "The squatters' villa",
+   "use": "yard",
+   "for": "salvagers without a licence live in the one upstairs that is dry",
+   "holder": "the squatters",
+   "outline": [
+    [
+     140602.0,
+     154364.0
+    ],
+    [
+     141120.0,
+     154364.0
+    ],
+    [
+     141120.0,
+     154812.0
+    ],
+    [
+     140602.0,
+     154812.0
+    ]
+   ],
+   "ground": 84.0,
+   "ways_in": [
+    {
+     "at": [
+      140714.0,
+      154378.0,
+      84.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       140714.0,
+       154378.0,
+       84.0
+      ],
+      [
+       140812.0,
+       154504.0,
+       84.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      140714.0,
+      154378.0,
+      204.4
+     ],
+     "target": [
+      140861.0,
+      154588.0,
+      154.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "QuaySide",
+   "name": "The quay before the arcade",
+   "use": "quay",
+   "for": "goods wait here for the hoist or the stair",
+   "holder": "the dockers",
+   "outline": [
+    [
+     151858.0,
+     153706.0
+    ],
+    [
+     152838.0,
+     153706.0
+    ],
+    [
+     152838.0,
+     153979.0
+    ],
+    [
+     151858.0,
+     153979.0
+    ]
+   ],
+   "ground": 84.0,
+   "ways_in": [
+    {
+     "at": [
+      151886.0,
+      153832.0,
+      84.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       151886.0,
+       153832.0,
+       84.0
+      ],
+      [
+       152824.0,
+       153832.0,
+       84.0
+      ]
+     ],
+     "wide": 1.8,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      151886.0,
+      153832.0,
+      204.4
+     ],
+     "target": [
+      152348.0,
+      153842.5,
+      154.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PearlRoof",
+   "name": "The roof road",
+   "use": "market",
+   "for": "a jeweller works here in the light and sells pearls to ships' officers",
+   "holder": "the pearl-seller",
+   "outline": [
+    [
+     153258.0,
+     154021.0
+    ],
+    [
+     153832.0,
+     154021.0
+    ],
+    [
+     153832.0,
+     154392.0
+    ],
+    [
+     153258.0,
+     154392.0
+    ]
+   ],
+   "ground": 308.0,
+   "ways_in": [
+    {
+     "at": [
+      153272.0,
+      154322.0,
+      308.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       153272.0,
+       154322.0,
+       308.0
+      ],
+      [
+       153650.0,
+       154308.0,
+       308.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      153272.0,
+      154322.0,
+      428.4
+     ],
+     "target": [
+      153545.0,
+      154206.5,
+      378.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShipSmithy",
+   "name": "The smith under the hull",
+   "use": "yard",
+   "for": "chains, hooks and foreign blades are mended under half a ship",
+   "holder": "the smith",
+   "outline": [
+    [
+     155666.0,
+     154392.0
+    ],
+    [
+     156016.0,
+     154392.0
+    ],
+    [
+     156016.0,
+     154882.0
+    ],
+    [
+     155666.0,
+     154882.0
+    ]
+   ],
+   "ground": 72.1,
+   "ways_in": [
+    {
+     "at": [
+      155778.0,
+      154322.0,
+      72.1
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       155778.0,
+       154322.0,
+       72.1
+      ],
+      [
+       155820.0,
+       154462.0,
+       72.1
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      155778.0,
+      154322.0,
+      192.5
+     ],
+     "target": [
+      155841.0,
+      154637.0,
+      142.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShipYard",
+   "name": "The haulers' yard",
+   "use": "yard",
+   "for": "the haulers eat here, out of the dark of the hull",
+   "holder": "the haulers' family",
+   "outline": [
+    [
+     155232.0,
+     154168.0
+    ],
+    [
+     155582.0,
+     154168.0
+    ],
+    [
+     155582.0,
+     154490.0
+    ],
+    [
+     155232.0,
+     154490.0
+    ]
+   ],
+   "ground": 70.9,
+   "ways_in": [
+    {
+     "at": [
+      155190.0,
+      154112.0,
+      70.9
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       155190.0,
+       154112.0,
+       70.9
+      ],
+      [
+       155358.0,
+       154266.0,
+       70.9
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      155190.0,
+      154112.0,
+      191.3
+     ],
+     "target": [
+      155407.0,
+      154329.0,
+      140.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BurntYard",
+   "name": "The yard by the shaft",
+   "use": "yard",
+   "for": "the street's families cook here and nobody lets the fire go out",
+   "holder": "the elders",
+   "outline": [
+    [
+     167930.0,
+     139405.0
+    ],
+    [
+     168476.0,
+     139405.0
+    ],
+    [
+     168476.0,
+     139762.0
+    ],
+    [
+     167930.0,
+     139762.0
+    ]
+   ],
+   "ground": 48.4,
+   "ways_in": [
+    {
+     "at": [
+      168224.0,
+      139300.0,
+      48.4
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       168224.0,
+       139300.0,
+       48.4
+      ],
+      [
+       168378.0,
+       139720.0,
+       48.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      168224.0,
+      139300.0,
+      168.8
+     ],
+     "target": [
+      168203.0,
+      139583.5,
+      118.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UpperGallery",
+   "name": "The upper gallery",
+   "use": "street",
+   "for": "families put out here what has no room indoors",
+   "holder": "the smith's family",
+   "outline": [
+    [
+     168028.0,
+     139916.0
+    ],
+    [
+     168812.0,
+     139916.0
+    ],
+    [
+     168812.0,
+     140084.0
+    ],
+    [
+     168028.0,
+     140084.0
+    ]
+   ],
+   "ground": 248.5,
+   "ways_in": [
+    {
+     "at": [
+      168042.0,
+      139958.0,
+      248.5
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       168042.0,
+       139958.0,
+       248.5
+      ],
+      [
+       168798.0,
+       139958.0,
+       248.5
+      ]
+     ],
+     "wide": 1.0,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      168042.0,
+      139958.0,
+      368.9
+     ],
+     "target": [
+      168420.0,
+      140000.0,
+      318.5
+     ]
+    }
+   ]
+  }
+ ]
+}

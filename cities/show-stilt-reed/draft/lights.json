@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "glow",
+  "id": "steps/drownlamp",
+  "at": [
+   140273.0,
+   153118.0,
+   -166.7
+  ],
+  "colour": [
+   0.45,
+   0.95,
+   0.85
+  ],
+  "radius": 350,
+  "strength": 0.9,
+  "shadow": false,
+  "fixture": "the drowned lamp"
+ },
+ {
+  "kind": "glow",
+  "id": "harbour/lampstone2",
+  "at": [
+   153083.0,
+   153723.5,
+   -147.0
+  ],
+  "colour": [
+   0.72,
+   0.95,
+   0.72
+  ],
+  "radius": 77,
+  "strength": 1.1,
+  "shadow": false,
+  "fixture": "the lamp stone"
+ },
+ {
+  "kind": "glow",
+  "id": "harbour/lampstone4",
+  "at": [
+   153755.0,
+   153723.5,
+   -147.0
+  ],
+  "colour": [
+   0.72,
+   0.95,
+   0.72
+  ],
+  "radius": 77,
+  "strength": 1.1,
+  "shadow": false,
+  "fixture": "the lamp stone"
+ },
+ {
+  "kind": "glow",
+  "id": "harbour/embers0",
+  "at": [
+   155582.0,
+   153902.0,
+   127.0
+  ],
+  "colour": [
+   1.0,
+   0.36,
+   0.12
+  ],
+  "radius": 420,
+  "strength": 1.3,
+  "shadow": false,
+  "fixture": "the burning peat"
+ },
+ {
+  "kind": "glow",
+  "id": "harbour/embers2",
+  "at": [
+   156205.0,
+   154840.0,
+   128.5
+  ],
+  "colour": [
+   1.0,
+   0.36,
+   0.12
+  ],
+  "radius": 420,
+  "strength": 1.3,
+  "shadow": false,
+  "fixture": "the burning peat"
+ },
+ {
+  "kind": "glow",
+  "id": "gallery/peat",
+  "at": [
+   167538.0,
+   139580.0,
+   97.4
+  ],
+  "colour": [
+   1.0,
+   0.42,
+   0.14
+  ],
+  "radius": 420,
+  "strength": 1.2,
+  "shadow": false,
+  "fixture": "peat that has burned since the rising"
+ }
+]

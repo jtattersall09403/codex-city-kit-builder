@@ -1,0 +1,271 @@
+{
+ "shell": "ShipSmithy",
+ "slot": "outdoors/ShipSmithy",
+ "title": "The smith under the hull",
+ "turn": 0,
+ "about": "chains, hooks and foreign blades are mended under half a ship",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the smith"
+ },
+ "operator": "the smith",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    25.4,
+    4.6,
+    0.0,
+    -0.29145679447786776
+   ],
+   "arrival": [
+    25.4,
+    4.6,
+    0.0,
+    -0.29145679447786776
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    23.8,
+    5.6,
+    0.0
+   ],
+   "hi": [
+    28.8,
+    12.6,
+    3.6
+   ],
+   "floor": 35.0,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-anvil",
+   "role": "store",
+   "position": [
+    26.2,
+    8.2,
+    -0.012589936513944133,
+    0.3490658503988659
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-bench",
+   "role": "store",
+   "position": [
+    27.0,
+    11.0,
+    0.006477180647693093,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wheel",
+   "role": "store",
+   "position": [
+    24.6,
+    9.4,
+    -0.021321726194948987,
+    -1.2217304763960306
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-fire",
+   "role": "store",
+   "position": [
+    25.0,
+    7.4,
+    -0.0008733984817606011,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-tub",
+   "role": "store",
+   "position": [
+    28.2,
+    6.6,
+    -0.013155347302416631,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    24.0,
+    12.8,
+    -0.007563642771255985,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-pile",
+   "role": "store",
+   "position": [
+    27.8,
+    9.2,
+    0.00035764356615763937,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-scrap",
+   "role": "store",
+   "position": [
+    25.4,
+    12.0,
+    -0.012486799077898958,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crate",
+   "role": "store",
+   "position": [
+    28.6,
+    12.6,
+    -0.004452196172150424,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-iron",
+   "role": "store",
+   "position": [
+    26.4,
+    9.4,
+    0.001537498416262828,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "the smith",
+   "at": "spot-anvil",
+   "side": "front",
+   "does": "hammers a hook"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  154000.0,
+  154000.0,
+  72.11
+ ],
+ "arrival": [
+  25.4,
+  4.6,
+  0.0,
+  -0.29145679447786776
+ ],
+ "bounds": {
+  "lo": [
+   22.8,
+   4.6,
+   -0.2
+  ],
+  "hi": [
+   29.8,
+   13.6,
+   5.0
+  ]
+ }
+}

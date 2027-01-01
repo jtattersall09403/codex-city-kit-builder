@@ -1,0 +1,207 @@
+{
+ "shell": "HallSquare",
+ "slot": "outdoors/HallSquare",
+ "title": "The square before the tavern",
+ "turn": 0,
+ "about": "people wait here for the tavern, the stair and each other",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the tavern-keeper"
+ },
+ "operator": "the tavern-keeper",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -4.4,
+    -7.2,
+    0.0,
+    -1.5707963267948966
+   ],
+   "arrival": [
+    -4.4,
+    -7.2,
+    0.0,
+    -1.5707963267948966
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.6,
+    -9.4,
+    0.0
+   ],
+   "hi": [
+    4.6,
+    -5.0,
+    3.6
+   ],
+   "floor": 40.48,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-bench",
+   "role": "store",
+   "position": [
+    -3.6,
+    -8.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    0.8,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-casks",
+   "role": "store",
+   "position": [
+    3.7,
+    -5.5,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crates",
+   "role": "store",
+   "position": [
+    -3.7,
+    -5.6,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-line",
+   "role": "store",
+   "position": [
+    3.2,
+    -8.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.2,
+    0.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar",
+   "role": "store",
+   "position": [
+    2.9,
+    -5.4,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-cups",
+   "role": "store",
+   "position": [
+    -2.0,
+    -8.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "a lighter-man",
+   "at": "spot-bench",
+   "side": "front",
+   "does": "waits for a fare"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  140000.0,
+  154000.0,
+  252.0
+ ],
+ "arrival": [
+  -4.4,
+  -7.2,
+  0.0,
+  -1.5707963267948966
+ ],
+ "bounds": {
+  "lo": [
+   -5.6,
+   -10.4,
+   -0.2
+  ],
+  "hi": [
+   5.6,
+   -4.0,
+   5.0
+  ]
+ }
+}

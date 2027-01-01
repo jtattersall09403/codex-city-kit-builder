@@ -1,0 +1,223 @@
+{
+ "shell": "WeirDeck",
+ "slot": "outdoors/WeirDeck",
+ "title": "The cutting deck",
+ "turn": 0,
+ "about": "the catch is gutted, split and hung in the smoke here",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the weir-keepers"
+ },
+ "operator": "the weir-keepers",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -9.8,
+    -4.2,
+    0.0,
+    -1.5707963267948966
+   ],
+   "arrival": [
+    -9.8,
+    -4.2,
+    0.0,
+    -1.5707963267948966
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -10.6,
+    -6.6,
+    0.0
+   ],
+   "hi": [
+    -3.4,
+    -1.9,
+    3.6
+   ],
+   "floor": 33.83999999999999,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "bench",
+   "role": "top",
+   "position": [
+    -4.4,
+    -5.6,
+    0.0,
+    4.71238898038469
+   ],
+   "extent": [
+    1.9,
+    0.65,
+    0.86
+   ],
+   "built": true
+  },
+  {
+   "id": "spot-tub",
+   "role": "store",
+   "position": [
+    -5.6,
+    -6.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-basket",
+   "role": "store",
+   "position": [
+    -5.2,
+    -2.6,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    -10.1,
+    -3.0,
+    0.0,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar",
+   "role": "store",
+   "position": [
+    -6.5,
+    -6.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-rope",
+   "role": "store",
+   "position": [
+    -7.9,
+    -2.5,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-pail",
+   "role": "store",
+   "position": [
+    -4.0,
+    -4.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "the gar-keeper's wife",
+   "at": "spot-tub",
+   "side": "front",
+   "does": "splits fish"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  140000.0,
+  140000.0,
+  154.0
+ ],
+ "arrival": [
+  -9.8,
+  -4.2,
+  0.0,
+  -1.5707963267948966
+ ],
+ "bounds": {
+  "lo": [
+   -11.6,
+   -7.6,
+   -0.2
+  ],
+  "hi": [
+   -2.4,
+   -0.8999999999999999,
+   5.0
+  ]
+ }
+}

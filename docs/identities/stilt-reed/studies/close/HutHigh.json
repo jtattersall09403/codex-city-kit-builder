@@ -1,0 +1,189 @@
+{
+ "leave": "spears, a bow and a quiver as part of the room. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (lidded basket, small chest, small wide basket); loose items (bird egg, bowl, claw, hackwing egg, saxhleel bone spear, saxhleel metal pot, snail meat, snail meat cooked).",
+ "study_sha": "2e5fc80271363e570c6289d3cc1676e1de3bcd94bd56d4873d2771f85690b184",
+ "renders": [
+  "HutHigh.jpg",
+  "HutHigh-left.jpg",
+  "HutHigh-right.jpg"
+ ],
+ "renders_sha": [
+  "bb8fe7791d247da0aa69e961c6e10fe09ae521b2b2bf9a45ca2e02429eda7279",
+  "0a3389c8ceee596048b8ad7ecbf52ab5a0259e8167216fee658aad17119ece81",
+  "746fd2710d4696f633c5c7866fd3b23ab066a6d7ce1993d9b229523dffb52fb5"
+ ],
+ "whole": {
+  "says": "as rich and full a hut as the study",
+  "score": 98
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "rafters, pole, rope binding, hide cells with stitches, hung stick with cords and teeth",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter, post, rope binding, cell wall with stitched seams, tooth string, pouch rail",
+   "says": "equal: rafter and post timber, rope binding, cell wall depth and stitched seams match; ours hangs as much",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "posts, tooth string, spear heads, stitched wall",
+   "ours": [
+    2.6,
+    0,
+    5.2,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafters, posts, string of skulls and long bones, painted shield, spear heads, stitched wall",
+   "says": "ours is as rich or richer: long bones and skulls on twisted rope, painted shield and spear rack against equal wall",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "skull string, posts, wall",
+   "ours": [
+    4.8,
+    0,
+    7.3,
+    3.8
+   ],
+   "render": 1,
+   "there": "posts, bone and skull string, shield, wall",
+   "says": "ours is richer in hangings: skulls, bones and teeth, shield and goods rail; wall and posts equal in depth",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "rafter joint, rope binding, window lintel, stick with cords",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter joint, rope binding, tooth string, pouch rail, wall",
+   "says": "equal: rafter joint, timber grain, rope coil and cell wall match; ours adds tooth string and pouch rail",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "window, post, hung leather pouches, cot head",
+   "ours": [
+    0,
+    0,
+    3,
+    7
+   ],
+   "render": 2,
+   "there": "window, leaning post, pouches and hide on a rail, cot end",
+   "says": "equal in wall, post and window carpentry; our hung pouches are a little smoother in leather than the study's",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "cot with roll and throw, lidded basket, bowls with food, spear rack, painted shield; bow left out",
+   "ours": [
+    2.8,
+    0.8,
+    8.8,
+    8.2
+   ],
+   "render": 2,
+   "there": "cot with roll and throw, chest (stand-in), bowl, spear rack, painted shield",
+   "says": "equal: cot, roll, spear rack, painted shield and wall match in form and material; food bowls are not counted",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "two painted shields, hide drum, carved stake and shavings, cot with rumpled cloth; bow and quiver left out",
+   "ours": [
+    2.4,
+    0.5,
+    8.8,
+    9.6
+   ],
+   "render": 3,
+   "there": "shields, drum, stake and shavings, cot with rumpled cloth, hung goods",
+   "says": "nearly equal: shields, drum and stake as rich; our cloth heap has fewer folds and shavings are flatter",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "window with hide flap, post, stitched wall, hung rolls",
+   "ours": [
+    4.6,
+    0.5,
+    10,
+    6.5
+   ],
+   "render": 3,
+   "there": "window with slat blind, rail of pouches and hide, posts, patches, stitched wall",
+   "says": "equal: wall cells and stitching, posts and window frame match; ours adds slat blind, patches and hung goods",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "cot with folded blanket, wrapped joint, bowl of nuts",
+   "ours": [
+    0,
+    5.8,
+    3.4,
+    10
+   ],
+   "render": 1,
+   "there": "cot with folded blanket, lashed joint, game board edge; bowl of food not counted",
+   "says": "folded blanket is flat thin slabs with sharp edges and a fine even weave; study's has soft thick folds",
+   "score": 93
+  },
+  {
+   "square": "C2",
+   "shows": "game board with bone pieces on woven mat, hearth with stones and embers",
+   "ours": [
+    2.2,
+    6.2,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "mat with game board and bone pieces, hearth with stones and embers, bowl",
+   "says": "equal: mat weave and fringe, game board and bone pieces, hearth stones and embers are as detailed",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "hearth, shavings, hung water skin, box under cot, woven mat",
+   "ours": [
+    4.8,
+    6.2,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, shavings, stake, hung bag, box under cot, mat, planks",
+   "says": "equal: plank grain and gaps, hearth, shavings, hung bag and roped box are as rich in form and wear",
+   "score": 97
+  },
+  {
+   "square": "C4",
+   "shows": "cot end with rolled blanket, lashed joints",
+   "ours": [
+    6.5,
+    6,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "cot end with rolled blanket, lashed posts",
+   "says": "rich and near equal in posts, lashings and weave; our roll is a plainer perfect cylinder with less slump",
+   "score": 96
+  }
+ ],
+ "whole_sha": "ec0f5aedf4be2d47e35ee4e5a5d62bcccdcd4a379acc3767daed650bd0e54fe0"
+}

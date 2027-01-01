@@ -1,0 +1,2874 @@
+{
+ "shell": "StiltHall",
+ "slot": "steps/hall",
+ "title": "The stilt-hall tavern",
+ "turn": 0,
+ "about": "A tavern laid on the walls of a drowned villa. A stair behind the counter goes down into the villa's own room, where the water comes to the waist and thieves keep their goods on the dry ledge.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the tavern-keeper"
+ },
+ "operator": "the tavern-keeper",
+ "doors": [
+  {
+   "slot": "StiltHall/1",
+   "base": "LeafHall",
+   "kind": "entry",
+   "partner": "steps/hall",
+   "position": [
+    -5.000444502911705e-13,
+    -4.8,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -5.000444502911705e-13,
+    -3.55,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.5,
+    -4.7,
+    0.0
+   ],
+   "hi": [
+    3.5,
+    4.7,
+    3.4
+   ],
+   "floor": 65.8,
+   "headroom": 3.4
+  },
+  {
+   "zone": "L",
+   "lo": [
+    -3.35,
+    -4.55,
+    -3.3
+   ],
+   "hi": [
+    3.35,
+    -3.15,
+    -0.5
+   ],
+   "floor": 9.379999999999999,
+   "headroom": 2.8
+  }
+ ],
+ "uses": [
+  {
+   "use": "cook",
+   "at": [
+    0.2,
+    0.7,
+    0.0
+   ],
+   "size": [
+    1.6,
+    1.3
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "hearth",
+   "role": "hearth",
+   "position": [
+    0.2,
+    0.7,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.6,
+    1.3,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    1.5,
+    2.7,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    3.0,
+    0.7,
+    0.95
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    -3.0,
+    -0.95,
+    0.28,
+    4.71238898038469
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    0.28
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-2",
+   "role": "berth",
+   "position": [
+    -3.0,
+    -3.25,
+    0.28,
+    4.71238898038469
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    0.28
+   ],
+   "built": true
+  },
+  {
+   "id": "ledge",
+   "role": "top",
+   "position": [
+    -1.9,
+    -4.0,
+    -3.3,
+    6.283185307179586
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "t-2",
+   "role": "table",
+   "position": [
+    2.2,
+    -2.75,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.4,
+    1.4,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "under-trestle",
+   "role": "top",
+   "position": [
+    2.35,
+    -2.75,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "on-shelfe",
+   "role": "top",
+   "position": [
+    3.31,
+    0.25,
+    1.61,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.44,
+    0.27999999999999997,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "on-mugs",
+   "role": "top",
+   "position": [
+    0.3,
+    4.51,
+    1.85,
+    3.141592653589793
+   ],
+   "extent": [
+    1.64,
+    0.27999999999999997,
+    0.03
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    3.6,
+    -2.800000000000208,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    3.6,
+    2.7999999999992085,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -3.6,
+    2.350000000000255,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -3.6,
+    -2.3499999999992562,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    1.6000000000002779,
+    4.8,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -1.5499999999992853,
+    4.8,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    3.25,
+    -2.800000000000208,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    -3.25,
+    2.350000000000255,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "glow",
+   "id": "green",
+   "at": [
+    -0.6,
+    0.6,
+    -2.4
+   ],
+   "radius": 6.0,
+   "strength": 1.0,
+   "colour": [
+    0.35,
+    0.85,
+    0.7
+   ],
+   "shadow": false,
+   "fixture": "the lamps of the old street through the boards"
+  },
+  {
+   "kind": "glow",
+   "id": "stairhole",
+   "at": [
+    -2.8,
+    3.0,
+    -2.1
+   ],
+   "radius": 3.0,
+   "strength": 0.7,
+   "colour": [
+    0.35,
+    0.85,
+    0.7
+   ],
+   "shadow": false,
+   "fixture": "green light up the stair"
+  }
+ ],
+ "fires": [
+  {
+   "id": "hearth-1",
+   "kind": "cook",
+   "at": [
+    0.2,
+    0.7,
+    0.15
+   ],
+   "width": 0.7150000000000001,
+   "light": true,
+   "fixture": "the clay hearth",
+   "light_at": [
+    0.2,
+    0.7,
+    0.95
+   ]
+  },
+  {
+   "id": "hide0-1",
+   "kind": "lantern",
+   "at": [
+    -2.0,
+    -2.35,
+    2.207
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -2.0,
+    -2.35,
+    1.257
+   ]
+  },
+  {
+   "id": "hide1-1",
+   "kind": "lantern",
+   "at": [
+    0.55,
+    -1.05,
+    2.707
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.55,
+    -1.05,
+    1.757
+   ]
+  },
+  {
+   "id": "hide2-1",
+   "kind": "lantern",
+   "at": [
+    0.9,
+    1.95,
+    2.257
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.9,
+    1.95,
+    1.3070000000000002
+   ]
+  },
+  {
+   "id": "bar-candles",
+   "kind": "candle",
+   "at": [
+    2.45,
+    2.62,
+    1.12
+   ],
+   "light": true,
+   "fixture": "held: the candle on the counter",
+   "light_at": [
+    2.45,
+    2.4,
+    1.35
+   ]
+  }
+ ],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    -0.6,
+    -4.4,
+    1.7
+   ],
+   [
+    0.6,
+    1.6,
+    1.1
+   ],
+   15
+  ],
+  "counter": [
+   [
+    2.9,
+    3.9,
+    1.75
+   ],
+   [
+    -1.8,
+    -2.6,
+    0.9
+   ],
+   15
+  ],
+  "bunks": [
+   [
+    2.6,
+    -3.9,
+    1.75
+   ],
+   [
+    -2.6,
+    0.8,
+    0.9
+   ],
+   15
+  ],
+  "wet": [
+   [
+    2.7,
+    3.9,
+    -2.3
+   ],
+   [
+    -1.4,
+    -3.6,
+    -3.2
+   ],
+   15
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the tavern-keeper",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  },
+  {
+   "who": "a diver",
+   "at": "table-1",
+   "side": "front",
+   "does": "drinks"
+  },
+  {
+   "who": "the cook",
+   "at": "hearth",
+   "side": "back",
+   "does": "cooks"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "fish, rice, ale and swamp spirits"
+  },
+  {
+   "kind": "bed",
+   "what": "a bunk for the night"
+  },
+  {
+   "kind": "trade",
+   "what": "a fence on the ledge below, who buys what was stolen"
+  },
+  {
+   "kind": "treasure",
+   "what": "an heirloom chest under the water, at the foot of the broken column"
+  }
+ ],
+ "spots": [
+  {
+   "id": "heirloom",
+   "kind": "container",
+   "at": [
+    1.1,
+    2.2,
+    -4.2
+   ],
+   "turn": 0.4,
+   "for": "the villa's own chest, under water by the column"
+  }
+ ],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "water": -3.6,
+ "arrival": [
+  -5.000444502911705e-13,
+  -3.55,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -3.84,
+   -5.04,
+   -4.436
+  ],
+  "hi": [
+   3.84,
+   5.034,
+   7.443
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/a3f51fc36ebc1b85",
+   "mesh": "ARGSrdInHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: InHall"
+  },
+  {
+   "id": "stilt-reed/f0a603c2579c8642",
+   "mesh": "ARGSrdInWet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: InWet"
+  },
+  {
+   "id": "stilt-reed/eff6c02797df85e6",
+   "mesh": "ARGSrdStairWet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.8,
+    4.25,
+    -4.22
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: StairWet"
+  },
+  {
+   "id": "stilt-reed/670437fe7c0f1bac",
+   "mesh": "ARGSrdLeafHall",
+   "type": "DOOR",
+   "slot": "steps/hall",
+   "position": [
+    -0.0,
+    -4.8,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the leaf of steps/hall"
+  },
+  {
+   "id": "stilt-reed/65cc0bc570f01754",
+   "mesh": "ARGSrdHearthHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2,
+    0.7,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: hearth"
+  },
+  {
+   "id": "stilt-reed/18fcfe9e19171e39",
+   "mesh": "ARGSrdCounterHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.5,
+    2.7,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: counter"
+  },
+  {
+   "id": "stilt-reed/8ac356fb17c02d0d",
+   "mesh": "ARGSrdBunkHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -0.95,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: berth-1"
+  },
+  {
+   "id": "stilt-reed/dbab1cb8840aebf8",
+   "mesh": "ARGSrdBunkHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -3.25,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: berth-2"
+  },
+  {
+   "id": "stilt-reed/56a5ab6558d98ead",
+   "mesh": "ARGSrdFenceBox",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.9,
+    -4.0,
+    -3.3
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: ledge"
+  },
+  {
+   "id": "stilt-reed/4f50923802ef51f4",
+   "mesh": "ARGSrdDStiltHallWetNet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6,
+    -1.6,
+    -0.45
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net hung to dry over the water 1"
+  },
+  {
+   "id": "stilt-reed/ef9befa1e453078f",
+   "mesh": "ARGSrdDStiltHallWetBag",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2,
+    -2.0,
+    -0.45
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a keep-net 2"
+  },
+  {
+   "id": "stilt-reed/becc0966c8c7e293",
+   "mesh": "ARGSrdDStiltHallWetCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.3,
+    0.2,
+    -1.55
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mooring line 3"
+  },
+  {
+   "id": "stilt-reed/4d419dc6bbcdc11d",
+   "mesh": "ARGSrdDStiltHallWetGaffs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    -1.4,
+    -3.3
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: gaffs, for what floats in 4"
+  },
+  {
+   "id": "stilt-reed/405137019852ab37",
+   "mesh": "ARGSrdDStiltHallWetShells",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.9,
+    -1.35
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5"
+  },
+  {
+   "id": "stilt-reed/dd46075d82cadc59",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    2.4055,
+    -1.4627
+   ],
+   "yaw": 3.510488,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 2"
+  },
+  {
+   "id": "stilt-reed/a2f56e27c658912e",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.7191,
+    -1.5039
+   ],
+   "yaw": 2.99164,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 6"
+  },
+  {
+   "id": "stilt-reed/94c907e3085210c9",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.1083,
+    -1.3939
+   ],
+   "yaw": 2.430301,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 10"
+  },
+  {
+   "id": "stilt-reed/a4e9b95b1a35f21c",
+   "mesh": "ARGSrdDStiltHallStatueS",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0,
+    -4.16,
+    0.0
+   ],
+   "yaw": -0.7,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: somebody's ancestor 6"
+  },
+  {
+   "id": "stilt-reed/5fc62bee482020c3",
+   "mesh": "ARGSrdDStiltHallRopeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.62,
+    2.66,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a rope rail at the stair 7"
+  },
+  {
+   "id": "stilt-reed/7ecf3d23835b936e",
+   "mesh": "ARGSrdDStiltHallRopeEnd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.72,
+    0.28,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the rail's end, before the stair's head 8"
+  },
+  {
+   "id": "stilt-reed/67c9805595fa099a",
+   "mesh": "ARGSrdDStiltHallHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    -0.5,
+    2.85
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9"
+  },
+  {
+   "id": "stilt-reed/ffd577dc376bdea6",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2109,
+    -0.7913,
+    2.84
+   ],
+   "yaw": 4.857031,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: herb 0"
+  },
+  {
+   "id": "stilt-reed/de404ab3ca3c677d",
+   "mesh": "ARGSrdHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3155,
+    -0.7471,
+    2.84
+   ],
+   "yaw": 4.555613,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: fish 1"
+  },
+  {
+   "id": "stilt-reed/29834e1b1a9d55f8",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.4647,
+    -0.684,
+    2.84
+   ],
+   "yaw": 2.869614,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: onion 2"
+  },
+  {
+   "id": "stilt-reed/a06e17a192d1ddcd",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.5677,
+    -0.6405,
+    2.84
+   ],
+   "yaw": 5.837162,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: poppy 3"
+  },
+  {
+   "id": "stilt-reed/70a76fce8ef8ba04",
+   "mesh": "ARGSrdHungFish4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6502,
+    -0.6056,
+    2.84
+   ],
+   "yaw": 6.023139,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: fish 4"
+  },
+  {
+   "id": "stilt-reed/62eabc9c5f29f52d",
+   "mesh": "ARGSrdHungRush1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.7803,
+    -0.5506,
+    2.84
+   ],
+   "yaw": 5.079556,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: rush 5"
+  },
+  {
+   "id": "stilt-reed/243270ec9340a85c",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9208,
+    -0.4912,
+    2.84
+   ],
+   "yaw": 6.253614,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: herb 6"
+  },
+  {
+   "id": "stilt-reed/cf7f1d3654e2e02d",
+   "mesh": "ARGSrdHungFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0155,
+    -0.4512,
+    2.84
+   ],
+   "yaw": 6.663839,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: fish 7"
+  },
+  {
+   "id": "stilt-reed/331900b59058092f",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.1175,
+    -0.408,
+    2.84
+   ],
+   "yaw": 6.514324,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: onion 8"
+  },
+  {
+   "id": "stilt-reed/7184a3e2f08327e6",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2354,
+    -0.3582,
+    2.84
+   ],
+   "yaw": 4.145993,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: poppy 9"
+  },
+  {
+   "id": "stilt-reed/cb6b9a37acdd89c7",
+   "mesh": "ARGSrdHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3592,
+    -0.3058,
+    2.84
+   ],
+   "yaw": 2.180465,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: fish 10"
+  },
+  {
+   "id": "stilt-reed/9ada1b897b757f44",
+   "mesh": "ARGSrdHungRush1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4668,
+    -0.2604,
+    2.84
+   ],
+   "yaw": 3.262156,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: rush 11"
+  },
+  {
+   "id": "stilt-reed/1697ea7442ec953a",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.5828,
+    -0.2113,
+    2.84
+   ],
+   "yaw": 5.999712,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and fish 9: herb 12"
+  },
+  {
+   "id": "stilt-reed/7eddbf7a582dd986",
+   "mesh": "ARGSrdDStiltHallHerb3Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    -0.5,
+    2.85
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 10"
+  },
+  {
+   "id": "stilt-reed/b91feff294b533bc",
+   "mesh": "ARGSrdDStiltHallBagA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.9,
+    -0.9,
+    2.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats in a bag 11"
+  },
+  {
+   "id": "stilt-reed/641d34d5cae17d32",
+   "mesh": "ARGSrdDStiltHallBagACords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.9,
+    -0.9,
+    2.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 12"
+  },
+  {
+   "id": "stilt-reed/cafff0704571cfd6",
+   "mesh": "ARGSrdDStiltHallBagB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    -0.6,
+    2.8
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats in a bag 13"
+  },
+  {
+   "id": "stilt-reed/2798f282f14d28e9",
+   "mesh": "ARGSrdDStiltHallBagBCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    -0.6,
+    2.8
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 14"
+  },
+  {
+   "id": "stilt-reed/c8a5566d0732c17b",
+   "mesh": "ARGSrdDStiltHallBand0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a band of shells along a wall of the hall 15"
+  },
+  {
+   "id": "stilt-reed/83f2278fb029586b",
+   "mesh": "ARGSrdDStiltHallBand1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a band of shells along a wall of the hall 16"
+  },
+  {
+   "id": "stilt-reed/110d97eab639fae9",
+   "mesh": "ARGSrdDStiltHallBand2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a band of shells along a wall of the hall 17"
+  },
+  {
+   "id": "stilt-reed/49d350a7da1a54a9",
+   "mesh": "ARGSrdDStiltHallBand3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a band of shells along a wall of the hall 18"
+  },
+  {
+   "id": "stilt-reed/081422b41f400de0",
+   "mesh": "ARGSrdDStiltHallNetA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    -2.05,
+    3.35
+   ],
+   "yaw": 0.15,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net with its glass floats 19"
+  },
+  {
+   "id": "stilt-reed/60ab59fe3ba039ee",
+   "mesh": "ARGSrdDStiltHallNetACords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    -2.05,
+    3.35
+   ],
+   "yaw": 0.15,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 20"
+  },
+  {
+   "id": "stilt-reed/39d1bc606e9d883a",
+   "mesh": "ARGSrdDStiltHallNetB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.75,
+    1.0,
+    3.25
+   ],
+   "yaw": 1.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net with its glass floats 21"
+  },
+  {
+   "id": "stilt-reed/d936f5146f45c315",
+   "mesh": "ARGSrdDStiltHallNetBCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.75,
+    1.0,
+    3.25
+   ],
+   "yaw": 1.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 22"
+  },
+  {
+   "id": "stilt-reed/e4f36ac44d25cff8",
+   "mesh": "ARGSrdDStiltHallGlobe0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    -1.75,
+    2.95
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net-maker's float 23"
+  },
+  {
+   "id": "stilt-reed/ce5575aa2a6636c7",
+   "mesh": "ARGSrdDStiltHallGlobe0Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.05,
+    -1.75,
+    2.95
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 24"
+  },
+  {
+   "id": "stilt-reed/2550a0df410babd0",
+   "mesh": "ARGSrdDStiltHallGlobe1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.55,
+    -2.35,
+    2.95
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net-maker's float 25"
+  },
+  {
+   "id": "stilt-reed/bcfafb67dca71632",
+   "mesh": "ARGSrdDStiltHallGlobe1Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.55,
+    -2.35,
+    2.95
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 26"
+  },
+  {
+   "id": "stilt-reed/54dfb6f9820295e6",
+   "mesh": "ARGSrdDStiltHallGlobe2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.25,
+    0.55,
+    2.95
+   ],
+   "yaw": 0.8,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net-maker's float 27"
+  },
+  {
+   "id": "stilt-reed/68dac6f1d6743d25",
+   "mesh": "ARGSrdDStiltHallGlobe2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.25,
+    0.55,
+    2.95
+   ],
+   "yaw": 0.8,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 28"
+  },
+  {
+   "id": "stilt-reed/040ba2454b81c6f1",
+   "mesh": "ARGSrdDStiltHallGlobe3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.55,
+    2.9
+   ],
+   "yaw": 1.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net-maker's float 29"
+  },
+  {
+   "id": "stilt-reed/bf93f9d02a7d53a4",
+   "mesh": "ARGSrdDStiltHallGlobe3Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.35,
+    0.55,
+    2.9
+   ],
+   "yaw": 1.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 30"
+  },
+  {
+   "id": "stilt-reed/b0d2d9b93dca8218",
+   "mesh": "ARGSrdDStiltHallHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.3,
+    2.75
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31"
+  },
+  {
+   "id": "stilt-reed/dc0df02cd5b0ca4e",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.9884,
+    2.74
+   ],
+   "yaw": 7.47805,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: rush 0"
+  },
+  {
+   "id": "stilt-reed/50ea25d26166b014",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.8093,
+    2.74
+   ],
+   "yaw": 5.612393,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: herb 1"
+  },
+  {
+   "id": "stilt-reed/06a2342d11e4cdf7",
+   "mesh": "ARGSrdHungGarlic0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.6165,
+    2.74
+   ],
+   "yaw": 5.636827,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: garlic 2"
+  },
+  {
+   "id": "stilt-reed/ec961cc147772145",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.4103,
+    2.74
+   ],
+   "yaw": 5.500616,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: poppy 3"
+  },
+  {
+   "id": "stilt-reed/0b8a88bf1c6f63e9",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.1806,
+    2.74
+   ],
+   "yaw": 6.062936,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: rush 4"
+  },
+  {
+   "id": "stilt-reed/42e2228f5e157d98",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.0034,
+    2.74
+   ],
+   "yaw": 7.630306,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: herb 5"
+  },
+  {
+   "id": "stilt-reed/8150bea1ae0f6021",
+   "mesh": "ARGSrdHungGarlic0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -0.8435,
+    2.74
+   ],
+   "yaw": 3.756136,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: garlic 6"
+  },
+  {
+   "id": "stilt-reed/860162011a12013c",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -0.6323,
+    2.74
+   ],
+   "yaw": 2.012208,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs drying over the food 31: poppy 7"
+  },
+  {
+   "id": "stilt-reed/0fd7db76067fc784",
+   "mesh": "ARGSrdDStiltHallHerb4Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.45,
+    -1.3,
+    2.75
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 32"
+  },
+  {
+   "id": "stilt-reed/8e93bffc3d85a9ce",
+   "mesh": "ARGSrdDStiltHallFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.55,
+    3.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33"
+  },
+  {
+   "id": "stilt-reed/0936e6778d7e8546",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -2.1835,
+    2.99
+   ],
+   "yaw": 3.95389,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: herb 0"
+  },
+  {
+   "id": "stilt-reed/f3b03e18b621e5e5",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.9521,
+    2.99
+   ],
+   "yaw": 3.575679,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: onion 1"
+  },
+  {
+   "id": "stilt-reed/817a8bfad03dd55f",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.8045,
+    2.99
+   ],
+   "yaw": 3.201673,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: rush 2"
+  },
+  {
+   "id": "stilt-reed/ead560abc3ad45b1",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.6568,
+    2.99
+   ],
+   "yaw": 4.120164,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: poppy 3"
+  },
+  {
+   "id": "stilt-reed/51f8cea44bd7826e",
+   "mesh": "ARGSrdHungHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.4271,
+    2.99
+   ],
+   "yaw": 5.755309,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: herb 4"
+  },
+  {
+   "id": "stilt-reed/a2332058ddecba1e",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.3256,
+    2.99
+   ],
+   "yaw": 3.755789,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: onion 5"
+  },
+  {
+   "id": "stilt-reed/75be833a8749e333",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.0992,
+    2.99
+   ],
+   "yaw": 3.322497,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: rush 6"
+  },
+  {
+   "id": "stilt-reed/d6ca415d6a0dd219",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -0.9579,
+    2.99
+   ],
+   "yaw": 6.569624,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs, floats and onions 33: poppy 7"
+  },
+  {
+   "id": "stilt-reed/528015723df3cc25",
+   "mesh": "ARGSrdDStiltHallFishCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.35,
+    -1.55,
+    3.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 34"
+  },
+  {
+   "id": "stilt-reed/5ab7401965e197d3",
+   "mesh": "ARGSrdDStiltHallHerbs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.9,
+    0.9,
+    2.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35"
+  },
+  {
+   "id": "stilt-reed/38f5685569ce3ba5",
+   "mesh": "ARGSrdHungPoppy0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2509,
+    0.9,
+    2.89
+   ],
+   "yaw": 3.162998,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: poppy 0"
+  },
+  {
+   "id": "stilt-reed/869561e188e19fc3",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4283,
+    0.9,
+    2.89
+   ],
+   "yaw": 3.471409,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: herb 1"
+  },
+  {
+   "id": "stilt-reed/9cd9552fe7bb3c97",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.5868,
+    0.9,
+    2.89
+   ],
+   "yaw": 3.941901,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: rush 2"
+  },
+  {
+   "id": "stilt-reed/2469bbff31413747",
+   "mesh": "ARGSrdHungGarlic1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.7133,
+    0.9,
+    2.89
+   ],
+   "yaw": 4.706849,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: garlic 3"
+  },
+  {
+   "id": "stilt-reed/29fd95a693a6288f",
+   "mesh": "ARGSrdHungHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.8851,
+    0.9,
+    2.89
+   ],
+   "yaw": 4.61021,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: herb 4"
+  },
+  {
+   "id": "stilt-reed/c9fac5303aebaa2b",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.0326,
+    0.9,
+    2.89
+   ],
+   "yaw": 5.146016,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: poppy 5"
+  },
+  {
+   "id": "stilt-reed/23573f370d611cd2",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2679,
+    0.9,
+    2.89
+   ],
+   "yaw": 4.695318,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: herb 6"
+  },
+  {
+   "id": "stilt-reed/222a39951df5df9c",
+   "mesh": "ARGSrdHungRush1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4084,
+    0.9,
+    2.89
+   ],
+   "yaw": 4.922072,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: rush 7"
+  },
+  {
+   "id": "stilt-reed/c1697b5595fde040",
+   "mesh": "ARGSrdHungGarlic0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.585,
+    0.9,
+    2.89
+   ],
+   "yaw": 4.935605,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs over the counter 35: garlic 8"
+  },
+  {
+   "id": "stilt-reed/253042985bd10eb5",
+   "mesh": "ARGSrdDStiltHallHerbsCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.9,
+    0.9,
+    2.9
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 36"
+  },
+  {
+   "id": "stilt-reed/d973da23e76d2dc4",
+   "mesh": "ARGSrdDStiltHallFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    -0.75,
+    2.95
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37"
+  },
+  {
+   "id": "stilt-reed/83cfda7e14583fa9",
+   "mesh": "ARGSrdHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3995,
+    -0.8202,
+    2.94
+   ],
+   "yaw": 1.962568,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: fish 0"
+  },
+  {
+   "id": "stilt-reed/301115bb8d55d54d",
+   "mesh": "ARGSrdHungPoppy1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3092,
+    -0.8111,
+    2.94
+   ],
+   "yaw": 1.04418,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: poppy 1"
+  },
+  {
+   "id": "stilt-reed/8fcccb1d187080e2",
+   "mesh": "ARGSrdHungFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.1479,
+    -0.7949,
+    2.94
+   ],
+   "yaw": 3.38128,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: fish 2"
+  },
+  {
+   "id": "stilt-reed/880deafaf3f0ed8b",
+   "mesh": "ARGSrdHungRush1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0014,
+    -0.7802,
+    2.94
+   ],
+   "yaw": 4.059297,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: rush 3"
+  },
+  {
+   "id": "stilt-reed/3ba116ee2d9d7d39",
+   "mesh": "ARGSrdHungHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1377,
+    -0.7663,
+    2.94
+   ],
+   "yaw": 6.27009,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: herb 4"
+  },
+  {
+   "id": "stilt-reed/73b60dae2774326e",
+   "mesh": "ARGSrdHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2923,
+    -0.7508,
+    2.94
+   ],
+   "yaw": 1.71526,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: fish 5"
+  },
+  {
+   "id": "stilt-reed/cee1a97646f9cfc1",
+   "mesh": "ARGSrdHungPoppy0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.4412,
+    -0.7358,
+    2.94
+   ],
+   "yaw": 2.71317,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: poppy 6"
+  },
+  {
+   "id": "stilt-reed/c811bddf7c9f77ad",
+   "mesh": "ARGSrdHungFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.5758,
+    -0.7223,
+    2.94
+   ],
+   "yaw": 4.464463,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: fish 7"
+  },
+  {
+   "id": "stilt-reed/321f9eaa97c7eb63",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.7253,
+    -0.7073,
+    2.94
+   ],
+   "yaw": 5.228029,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: rush 8"
+  },
+  {
+   "id": "stilt-reed/e9afbd7e93729598",
+   "mesh": "ARGSrdHungHerb4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.8503,
+    -0.6948,
+    2.94
+   ],
+   "yaw": 1.580766,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: herb 9"
+  },
+  {
+   "id": "stilt-reed/4635292fd000b9aa",
+   "mesh": "ARGSrdHungFish0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0078,
+    -0.679,
+    2.94
+   ],
+   "yaw": 5.992668,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: fish over the long table 37: fish 10"
+  },
+  {
+   "id": "stilt-reed/c9b3de3958b54c7b",
+   "mesh": "ARGSrdDStiltHallFish2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    -0.75,
+    2.95
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 38"
+  },
+  {
+   "id": "stilt-reed/e08dafd2837ec39c",
+   "mesh": "ARGSrdDStiltHallHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    2.2,
+    2.9
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39"
+  },
+  {
+   "id": "stilt-reed/6c7e097117e3f386",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2115,
+    2.0108,
+    2.89
+   ],
+   "yaw": 3.63277,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: rush 0"
+  },
+  {
+   "id": "stilt-reed/f4dbd6d6b5b228c4",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.0396,
+    2.064,
+    2.89
+   ],
+   "yaw": 1.846143,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: onion 1"
+  },
+  {
+   "id": "stilt-reed/80678eb25812cc18",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.8428,
+    2.1249,
+    2.89
+   ],
+   "yaw": 0.466049,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: herb 2"
+  },
+  {
+   "id": "stilt-reed/fb79ea16ffb6493d",
+   "mesh": "ARGSrdHungRush1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6639,
+    2.1802,
+    2.89
+   ],
+   "yaw": 3.884526,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: rush 3"
+  },
+  {
+   "id": "stilt-reed/0acc4b9674264fc7",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.492,
+    2.2334,
+    2.89
+   ],
+   "yaw": 1.845594,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: onion 4"
+  },
+  {
+   "id": "stilt-reed/dd07ad297bf74666",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3738,
+    2.27,
+    2.89
+   ],
+   "yaw": 0.323829,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: herb 5"
+  },
+  {
+   "id": "stilt-reed/c030a1cb1a090f5c",
+   "mesh": "ARGSrdHungRush0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.2045,
+    2.3223,
+    2.89
+   ],
+   "yaw": 3.140539,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: rush 6"
+  },
+  {
+   "id": "stilt-reed/7e7c5416b9e9b51f",
+   "mesh": "ARGSrdHungOnion1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.008,
+    2.3831,
+    2.89
+   ],
+   "yaw": 2.927314,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: herbs and onions 39: onion 7"
+  },
+  {
+   "id": "stilt-reed/eecbe65a832efc05",
+   "mesh": "ARGSrdDStiltHallHerb2Cords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    2.2,
+    2.9
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: its cords 40"
+  },
+  {
+   "id": "stilt-reed/0cc688c2ed70d0c3",
+   "mesh": "ARGSrdDStiltHallPot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2,
+    0.7,
+    1.14
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the stew 41"
+  },
+  {
+   "id": "stilt-reed/7e7ffcd99955909c",
+   "mesh": "ARGSrdDStiltHallCurtainL0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.5,
+    -0.95,
+    1.4
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a curtain for whoever sleeps 42"
+  },
+  {
+   "id": "stilt-reed/607a1ba3625fa58b",
+   "mesh": "ARGSrdDStiltHallCurtainR0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.5,
+    -0.95,
+    1.4
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the curtain's other half 43"
+  },
+  {
+   "id": "stilt-reed/a05ad12760a07126",
+   "mesh": "ARGSrdDStiltHallBlankT0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -0.95,
+    0.282
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mattress of ticking, slept flat 44"
+  },
+  {
+   "id": "stilt-reed/8a182ac58b136b28",
+   "mesh": "ARGSrdDStiltHallBlankL0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -1.29,
+    0.462
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a blanket, kicked down 45"
+  },
+  {
+   "id": "stilt-reed/ce789b5ecdbc8184",
+   "mesh": "ARGSrdDStiltHallBlankQ0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -0.25,
+    0.455
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a pillow in the lower berth 46"
+  },
+  {
+   "id": "stilt-reed/5090a46035b7683a",
+   "mesh": "ARGSrdDStiltHallBlankM0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -0.95,
+    1.53
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mattress stuffed with reed 47"
+  },
+  {
+   "id": "stilt-reed/3ec855f48c34dc6f",
+   "mesh": "ARGSrdDStiltHallBlankU0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -1.21,
+    1.648
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a blanket on the upper berth 48"
+  },
+  {
+   "id": "stilt-reed/355c2ea3af953abc",
+   "mesh": "ARGSrdDStiltHallBlankP0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -0.25,
+    1.645
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a pillow 49"
+  },
+  {
+   "id": "stilt-reed/dddeed3a56afae22",
+   "mesh": "ARGSrdDStiltHallCurtainL1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.5,
+    -3.25,
+    1.4
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a curtain for whoever sleeps 50"
+  },
+  {
+   "id": "stilt-reed/4e8df7d2f6fa32e6",
+   "mesh": "ARGSrdDStiltHallCurtainR1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.5,
+    -3.25,
+    1.4
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the curtain's other half 51"
+  },
+  {
+   "id": "stilt-reed/972a43e888fec0ce",
+   "mesh": "ARGSrdDStiltHallBlankT1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -3.25,
+    0.282
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mattress of ticking, slept flat 52"
+  },
+  {
+   "id": "stilt-reed/e807879872b9cff6",
+   "mesh": "ARGSrdDStiltHallBlankL1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -3.59,
+    0.462
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a blanket, kicked down 53"
+  },
+  {
+   "id": "stilt-reed/6bc17b2c48d33cfb",
+   "mesh": "ARGSrdDStiltHallBlankQ1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -2.55,
+    0.455
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a pillow in the lower berth 54"
+  },
+  {
+   "id": "stilt-reed/820ff8597ba3c0db",
+   "mesh": "ARGSrdDStiltHallBlankM1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -3.25,
+    1.53
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mattress stuffed with reed 55"
+  },
+  {
+   "id": "stilt-reed/db505a8061593a8e",
+   "mesh": "ARGSrdDStiltHallBlankU1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -3.51,
+    1.648
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a blanket on the upper berth 56"
+  },
+  {
+   "id": "stilt-reed/53c5a229da0ff0d5",
+   "mesh": "ARGSrdDStiltHallBlankP1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -2.55,
+    1.645
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a pillow 57"
+  },
+  {
+   "id": "stilt-reed/870b1789ea841c15",
+   "mesh": "ARGSrdDStiltHallWellSide",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.8,
+    2.25,
+    -0.05
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: boards round the stair hole, and how high the flood came 58"
+  },
+  {
+   "id": "stilt-reed/dfc15a6ee5d2cca4",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.375,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 59"
+  },
+  {
+   "id": "stilt-reed/906125d385e542d7",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.125,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 60"
+  },
+  {
+   "id": "stilt-reed/880cb21f59896876",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.875,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 61"
+  },
+  {
+   "id": "stilt-reed/793e80844a32713e",
+   "mesh": "ARGSrdDStiltHallCarving",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.625,
+    2.295,
+    0.03
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved stone off a villa's court, set into the counter's front 62"
+  },
+  {
+   "id": "stilt-reed/697bd2fd2e6a577c",
+   "mesh": "ARGSrdDStiltHallHoodChains",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: chains that carry the hood 63"
+  },
+  {
+   "id": "stilt-reed/0c21e2c40a5fa25d",
+   "mesh": "ARGSrdDStiltHallCarvedPost",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.44,
+    -2.1,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved post of the hall 0 64"
+  },
+  {
+   "id": "stilt-reed/c56458049255860a",
+   "mesh": "ARGSrdDStiltHallCarvedPost",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.28,
+    -2.02,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a carved post of the hall 1 65"
+  },
+  {
+   "id": "stilt-reed/3d890904713f0ef7",
+   "mesh": "ARGSrdDStiltHallHide0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.0,
+    -2.35,
+    3.05
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a lantern of hide in the hall 66"
+  },
+  {
+   "id": "stilt-reed/339d9388d2299e98",
+   "mesh": "ARGSrdDStiltHallHideCord0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.0,
+    -2.35,
+    3.05
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the cord it hangs by 67"
+  },
+  {
+   "id": "stilt-reed/1afadc068b44dc05",
+   "mesh": "ARGSrdDStiltHallHide1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    -1.05,
+    3.55
+   ],
+   "yaw": 0.2,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a lantern of hide in the hall 68"
+  },
+  {
+   "id": "stilt-reed/89f9a1ae51babb52",
+   "mesh": "ARGSrdDStiltHallHideCord1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    -1.05,
+    3.55
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the cord it hangs by 69"
+  },
+  {
+   "id": "stilt-reed/5217b7ca0df4db0e",
+   "mesh": "ARGSrdDStiltHallHide2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    1.95,
+    3.1
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a lantern of hide in the hall 70"
+  },
+  {
+   "id": "stilt-reed/b02ec45d552aa518",
+   "mesh": "ARGSrdDStiltHallHideCord2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    1.95,
+    3.1
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: the cord it hangs by 71"
+  },
+  {
+   "id": "stilt-reed/838bcf26f4ebc800",
+   "mesh": "ARGSrdDStiltHallHangN2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.35,
+    4.66,
+    2.1
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: blue cloth behind the ancestor 72"
+  },
+  {
+   "id": "stilt-reed/58e68ac60b2c402e",
+   "mesh": "ARGSrdDStiltHallStatueS",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.55,
+    4.22,
+    0.0
+   ],
+   "yaw": 0.35,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: somebody's ancestor 73"
+  },
+  {
+   "id": "stilt-reed/556db6c6c287e8be",
+   "mesh": "ARGSrdDStiltHallMosaic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    -1.35,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a piece of a villa's floor 74"
+  },
+  {
+   "id": "stilt-reed/d4a380c035bd1999",
+   "mesh": "ARGSrdDStiltHallHangN",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.1,
+    4.66,
+    2.02
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: rose cloth of the coast 75"
+  },
+  {
+   "id": "stilt-reed/b2524c85c9592602",
+   "mesh": "ARGSrdDStiltHallHangE",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.46,
+    -1.15,
+    2.02
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: blue cloth of the coast 76"
+  },
+  {
+   "id": "stilt-reed/3440847ede63a3ac",
+   "mesh": "ARGSrdDStiltHallHangE2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.46,
+    1.45,
+    2.02
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a cloth given for a debt 77"
+  },
+  {
+   "id": "stilt-reed/904bb2051043ca44",
+   "mesh": "ARGSrdDStiltHallShelfE",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.46,
+    0.25,
+    1.62
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a shelf: gourds and jugs 78"
+  },
+  {
+   "id": "stilt-reed/da7a2d906cec61b4",
+   "mesh": "ARGSrdDStiltHallMugs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    4.66,
+    1.86
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a shelf: cups 79"
+  },
+  {
+   "id": "stilt-reed/04b3561c2c27572d",
+   "mesh": "ARGSrdDStiltHallCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    -4.25,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a diver's line 80"
+  }
+ ]
+}

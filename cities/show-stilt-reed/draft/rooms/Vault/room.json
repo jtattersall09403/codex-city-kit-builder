@@ -1,0 +1,743 @@
+{
+ "shell": "Vault",
+ "slot": "harbour/vault",
+ "title": "A warehouse of the arcade",
+ "turn": 0,
+ "about": "Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the factor"
+ },
+ "operator": "the factor",
+ "doors": [
+  {
+   "slot": "Vault/1",
+   "base": "LeafVault",
+   "kind": "entry",
+   "partner": "harbour/vault",
+   "position": [
+    0.0,
+    -4.17,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.92,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  },
+  {
+   "slot": "Vault/2",
+   "base": "LeafUnder",
+   "kind": "entry",
+   "partner": "harbour/vault-under",
+   "position": [
+    0.0,
+    -4.17,
+    -4.2,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.57,
+    -4.2,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out to the harbour floor"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.05,
+    -4.1,
+    0.0
+   ],
+   "hi": [
+    2.05,
+    4.1,
+    2.6
+   ],
+   "floor": 33.62,
+   "headroom": 2.6
+  },
+  {
+   "zone": "U",
+   "lo": [
+    -2.05,
+    -4.1,
+    -4.2
+   ],
+   "hi": [
+    2.05,
+    4.1,
+    -0.6
+   ],
+   "floor": 33.62,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "rack",
+   "role": "top",
+   "position": [
+    1.7,
+    2.6,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.2,
+    0.6,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "rack-u",
+   "role": "top",
+   "position": [
+    1.65,
+    0.6,
+    -4.2,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.0,
+    0.6,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "arms",
+   "role": "top",
+   "position": [
+    1.62,
+    3.72,
+    -0.03,
+    3.141592653589793
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    0.03
+   ],
+   "built": true
+  },
+  {
+   "id": "on-shelfdesk",
+   "role": "top",
+   "position": [
+    1.92,
+    -7.960204194457797e-18,
+    1.35,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.8899999999999999,
+    0.24000000000000002,
+    0.03
+   ],
+   "built": true
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "fanlight",
+   "at": [
+    0,
+    -3.6,
+    2.35
+   ],
+   "radius": 6.0,
+   "strength": 1.1,
+   "colour": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "shadow": false,
+   "fixture": "the gap over the quay door"
+  },
+  {
+   "kind": "glow",
+   "id": "arch",
+   "at": [
+    0.0,
+    -3.4,
+    -2.6
+   ],
+   "radius": 7.0,
+   "strength": 1.3,
+   "colour": [
+    0.42,
+    0.88,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "the lamp stones outside, through the slats"
+  },
+  {
+   "kind": "glow",
+   "id": "arch-2",
+   "at": [
+    0.4,
+    1.8,
+    -2.0
+   ],
+   "radius": 6.0,
+   "strength": 0.9,
+   "colour": [
+    0.4,
+    0.8,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "light that has come in along the water"
+  },
+  {
+   "kind": "glow",
+   "id": "hatchlight",
+   "at": [
+    -1.4,
+    2.1,
+    -0.45
+   ],
+   "radius": 3.4,
+   "strength": 1.9,
+   "colour": [
+    0.34,
+    0.86,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the harbour's light, up through the hatch"
+  }
+ ],
+ "fires": [
+  {
+   "id": "lampa-1",
+   "kind": "candle",
+   "at": [
+    -0.23400000000000004,
+    -1.964,
+    1.9196923076923078
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    -0.23400000000000004,
+    -1.964,
+    1.2596923076923079
+   ]
+  },
+  {
+   "id": "lampa-2",
+   "kind": "candle",
+   "at": [
+    -0.33,
+    -1.932,
+    1.9923846153846156
+   ],
+   "light": false,
+   "fixture": "built in"
+  },
+  {
+   "id": "lampb-1",
+   "kind": "candle",
+   "at": [
+    0.5960000000000001,
+    0.826,
+    1.898923076923077
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.5960000000000001,
+    0.826,
+    1.278923076923077
+   ]
+  },
+  {
+   "id": "lampb-2",
+   "kind": "candle",
+   "at": [
+    0.5,
+    0.858,
+    1.9608461538461537
+   ],
+   "light": false,
+   "fixture": "built in"
+  }
+ ],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    0.9,
+    -3.8,
+    1.7
+   ],
+   [
+    -0.6,
+    2.6,
+    0.9
+   ],
+   14
+  ],
+  "stair": [
+   [
+    0.4,
+    3.7,
+    1.7
+   ],
+   [
+    -0.6,
+    -3.2,
+    0.4
+   ],
+   14
+  ],
+  "flooded": [
+   [
+    0.9,
+    3.4,
+    -2.3
+   ],
+   [
+    -0.4,
+    -3.6,
+    -2.9
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the factor",
+   "at": "desk",
+   "side": "front",
+   "does": "writes down what comes up"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "prizes from captured ships, one of each"
+  },
+  {
+   "kind": "treasure",
+   "what": "a sealed crate at the back of the flooded store"
+  },
+  {
+   "kind": "way",
+   "what": "a door under the harbour, open at all hours"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.57,
+   0.475,
+   0.39899999999999997
+  ],
+  "down": [
+   0.285,
+   0.2375,
+   0.19949999999999998
+  ],
+  "sides": [
+   0.42749999999999994,
+   0.35624999999999996,
+   0.29924999999999996
+  ]
+ },
+ "water": -1.2,
+ "arrival": [
+  0.0,
+  -2.92,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.311,
+   -4.287,
+   -4.421
+  ],
+  "hi": [
+   2.129,
+   4.2,
+   2.998
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/ac16d3baa29eef6d",
+   "mesh": "ARGSrdInVault",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: InVault"
+  },
+  {
+   "id": "stilt-reed/d161bd993f01ae3a",
+   "mesh": "ARGSrdStairVault",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.42,
+    0.22,
+    -4.2
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: StairVault"
+  },
+  {
+   "id": "stilt-reed/2ee251ee9c72fa70",
+   "mesh": "ARGSrdLeafVault",
+   "type": "DOOR",
+   "slot": "harbour/vault",
+   "position": [
+    0.0,
+    -4.17,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the leaf of harbour/vault"
+  },
+  {
+   "id": "stilt-reed/9f8420db6eb1605d",
+   "mesh": "ARGSrdLeafUnder",
+   "type": "DOOR",
+   "slot": "harbour/vault-under",
+   "position": [
+    0.0,
+    -4.17,
+    -4.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the leaf of harbour/vault-under"
+  },
+  {
+   "id": "stilt-reed/ba2cfbceed62c958",
+   "mesh": "ARGSrdRackVault",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.7,
+    2.6,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: rack"
+  },
+  {
+   "id": "stilt-reed/e78b82c386c713f9",
+   "mesh": "ARGSrdRackUnder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.65,
+    0.6,
+    -4.2
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: rack-u"
+  },
+  {
+   "id": "stilt-reed/9983b3d421dfd850",
+   "mesh": "ARGSrdDVaultHoistB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.05,
+    2.42
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the beam and hook that lift from the quay door 1"
+  },
+  {
+   "id": "stilt-reed/c0afa6eccb3cf0b2",
+   "mesh": "ARGSrdDVaultHoist",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.0,
+    1.0,
+    2.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the hoist over the hatch 2"
+  },
+  {
+   "id": "stilt-reed/2c01543ecf908e12",
+   "mesh": "ARGSrdDVaultChain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.03,
+    -0.62,
+    1.62
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a sling for the hoist 3"
+  },
+  {
+   "id": "stilt-reed/73bbbf7b51a1d03f",
+   "mesh": "ARGSrdDVaultCoils",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.03,
+    -0.95,
+    1.62
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a line 4"
+  },
+  {
+   "id": "stilt-reed/c6af9ec4676ab68a",
+   "mesh": "ARGSrdDVaultTally",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -1.62,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: what has come up, in fives 5"
+  },
+  {
+   "id": "stilt-reed/d8c063c7cd9a9663",
+   "mesh": "ARGSrdDVaultBaleA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.66,
+    -3.55,
+    0.0
+   ],
+   "yaw": 0.08,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: raw cloth 6"
+  },
+  {
+   "id": "stilt-reed/f5bcc8062520f345",
+   "mesh": "ARGSrdDVaultBaleB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.68,
+    -3.5,
+    0.47
+   ],
+   "yaw": -0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: raw cloth 7"
+  },
+  {
+   "id": "stilt-reed/c5503bdaf882c37a",
+   "mesh": "ARGSrdDVaultCatch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.72,
+    -2.1,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: this morning's shell under its net 8"
+  },
+  {
+   "id": "stilt-reed/d82b61118da76b41",
+   "mesh": "ARGSrdDVaultNetHeap",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.24,
+    -0.93,
+    0.0
+   ],
+   "yaw": 0.9,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a wet net where it was dropped 9"
+  },
+  {
+   "id": "stilt-reed/40894cbc32ecd049",
+   "mesh": "ARGSrdDVaultCoilF",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.05,
+    -3.35,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a cable 10"
+  },
+  {
+   "id": "stilt-reed/22d93ffe8c9fc6ae",
+   "mesh": "ARGSrdDVaultLampA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.28,
+    -1.95,
+    2.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a ship's lantern in its cage 11"
+  },
+  {
+   "id": "stilt-reed/0fc940f05056ef7b",
+   "mesh": "ARGSrdDVaultLampB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    0.84,
+    2.44
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a ship's lantern in its cage 12"
+  },
+  {
+   "id": "stilt-reed/7f4f79d546b81183",
+   "mesh": "ARGSrdDVaultRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.84,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a rail for lamps and slings 13"
+  },
+  {
+   "id": "stilt-reed/d2f7d2189803a4a4",
+   "mesh": "ARGSrdDVaultWetGrime",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: damp up the wall's foot, lime that lifts 14"
+  },
+  {
+   "id": "stilt-reed/791638fe2a596d21",
+   "mesh": "ARGSrdDVaultShelfDesk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    0.0,
+    1.36
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a shelf: what the factor writes with 15"
+  },
+  {
+   "id": "stilt-reed/934f1ddbaa26e46e",
+   "mesh": "ARGSrdDVaultScales",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.9,
+    -0.34,
+    1.385
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the Company's scales, screwed to her shelf 16"
+  },
+  {
+   "id": "stilt-reed/88c3c1ae875ccfb8",
+   "mesh": "ARGSrdDVaultMossA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    1.5,
+    -0.42
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: weed under the floor 17"
+  }
+ ]
+}

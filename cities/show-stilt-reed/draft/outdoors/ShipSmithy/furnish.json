@@ -1,0 +1,202 @@
+{
+ "room": "ShipSmithy",
+ "kind": "works",
+ "about": "chains, hooks and foreign blades are mended under half a ship",
+ "whose": "the smith",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "anvil",
+   "piece": "anvil",
+   "role": "station",
+   "put": {
+    "fills": "spot-anvil"
+   },
+   "why": "it is what he works at",
+   "user": "the smith",
+   "pose": [
+    26.2,
+    8.2,
+    -0.013,
+    3.491
+   ],
+   "form": "Skyrim.esm:01A2AD"
+  },
+  {
+   "id": "bench",
+   "piece": "armour bench",
+   "role": "station",
+   "put": {
+    "fills": "spot-bench"
+   },
+   "why": "for foreign mail",
+   "user": "the smith",
+   "pose": [
+    27.0,
+    11.0,
+    0.006,
+    0.0
+   ],
+   "form": "Skyrim.esm:0D932F"
+  },
+  {
+   "id": "wheel",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "fills": "spot-wheel"
+   },
+   "why": "a boat's wheel turns it",
+   "user": "the smith",
+   "pose": [
+    24.6,
+    9.4,
+    -0.021,
+    1.92
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "fire",
+   "piece": "brazier",
+   "role": "light",
+   "put": {
+    "fills": "spot-fire"
+   },
+   "why": "the sea's own coal",
+   "pose": [
+    25.0,
+    7.4,
+    -0.001,
+    3.142
+   ],
+   "form": "Skyrim.esm:05F227"
+  },
+  {
+   "id": "tub",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "spot-tub"
+   },
+   "why": "water",
+   "contents": "stores",
+   "owner": "the smith",
+   "pose": [
+    28.2,
+    6.6,
+    -0.013,
+    3.142
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "charred on purpose",
+   "pose": [
+    24.0,
+    12.8,
+    -0.008,
+    0.0
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "pile",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-pile"
+   },
+   "why": "sand for the mail",
+   "pose": [
+    27.8,
+    9.2,
+    0.0,
+    4.712
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "scrap",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-scrap"
+   },
+   "why": "nails drawn out of planks",
+   "pose": [
+    25.4,
+    12.0,
+    -0.012,
+    0.0
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate"
+   },
+   "why": "hooks",
+   "pose": [
+    28.6,
+    12.6,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "iron",
+   "role": "goods",
+   "put": {
+    "on": "floor-iron"
+   },
+   "goods": "for sale",
+   "owner": "the smith",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:05ACE4",
+    "Skyrim.esm:05ACE5",
+    "Skyrim.esm:05CAE0",
+    "Skyrim.esm:05CAE1"
+   ],
+   "why": "iron, steel, tongs and a hammer"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

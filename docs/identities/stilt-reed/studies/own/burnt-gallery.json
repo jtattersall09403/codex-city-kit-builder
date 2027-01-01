@@ -1,0 +1,1030 @@
+{
+ "renders": [
+  "gallery-own-1.jpg",
+  "gallery-own-2.jpg",
+  "gallery-own-3.jpg",
+  "gallery-own-4.jpg",
+  "gallery-own-5.jpg",
+  "gallery-own-6.jpg",
+  "gallery-own-7.jpg",
+  "gallery-own-8.jpg",
+  "gallery-own-9.jpg",
+  "gallery-own-10.jpg"
+ ],
+ "renders_sha": [
+  "c48e2919c51155e15d1c6472dc8a1837b5a8a1e652139278f62b72ce19781f2a",
+  "cb1277f81cabcaf16271399c8544acdb87fd7a6a9172770ca353cb517a472c46",
+  "0ff385e1e94add81eb289314acf038a870a9f12a6abb374ba551e5ddc069aca8",
+  "b3715721f492eae2383a77930a087001f2a81bc26ab967197913838454e28a52",
+  "c180356f6461419279bbc29abf9780b8b5a6544108780223b0dd363681289b35",
+  "787bd3b100221a8cdbed25ddf12cf4ea2e6211ab67da33b277476eb033a9558d",
+  "be782d66413ec24544f6877dbfd3ab8346c241d7f78130f111908d7cbe14cb0d",
+  "296c0d891fd7be1af9dc176205f235847c1af51754234c1525adf446835c139e",
+  "bc6601be2cd849d436df7fee45e98d7b7d9948c67eb7f4ffae18cd3c45e7774e",
+  "420de291fad3ac88dc71f4420df37204366c70ff0ae9f72e1a35bc2210585ba7"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 88,
+   "says": "short: rail stub with fern-filled cart, shaft collar a flat dark disc, slab footings"
+  },
+  {
+   "render": 2,
+   "score": 80,
+   "says": "short: carved posts are blocky stacks with sticks through them and open shell feet"
+  },
+  {
+   "render": 3,
+   "score": 91,
+   "says": "short: hung fish oversized, rail lashing a stiff strip, reed and timber repeat"
+  },
+  {
+   "render": 4,
+   "score": 92,
+   "says": "near level; lit windows are flat glowing striped panels"
+  },
+  {
+   "render": 5,
+   "score": 83,
+   "says": "short: rope ties are flat shards off the joints, footing slabs are plain boxes"
+  },
+  {
+   "render": 6,
+   "score": 80,
+   "says": "short: ember mound reads as lava, rail stub goes nowhere, carved posts blocky"
+  },
+  {
+   "render": 7,
+   "score": 70,
+   "says": "short: back wall is one blank plank mass with see-through slits, chimney a plain brick column, roofs thin flat slabs"
+  },
+  {
+   "render": 8,
+   "score": 86,
+   "says": "short: jetty's landward end in the air, flat brown cut patches on the water, collar a low trough"
+  },
+  {
+   "render": 9,
+   "score": 93,
+   "says": "short: flat lit panels, plain chimney top"
+  },
+  {
+   "render": 10,
+   "score": 80,
+   "says": "short: broken black strips off the silo top, slit through the silo wall, thin slab roofs"
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "tree canopy with leaning timbers at left",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "canopy, watch tower roof, deck and lit screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "tower with hanging lantern, headframe wheel, trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "tree canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "forest edge, palm, lamp, mine cart full of fern",
+   "wrong": [],
+   "small": [
+    "a fern grows out of the ore cart"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "silo, house front, washing line, posts, fire pit, pots",
+   "wrong": [],
+   "small": [
+    "silo's boards are plain"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "headframe legs with hung lantern over dark shaft, house behind",
+   "wrong": [],
+   "small": [
+    "shaft side is a near-black flat mass"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "platform corner and trees over ground",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "ore cart on a short rail, pointed fence with chain",
+   "wrong": [],
+   "small": [
+    "rail is a short stub that starts and ends on bare ground"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "gap in fence with plank walk, lamp post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "shaft collar and headframe feet behind fence",
+   "wrong": [],
+   "small": [
+    "collar is a flat dark disc with little detail",
+    "feet sit on plain grey blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "pointed fence on grass and gravel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "silo roof, thatch eaves, house corner, canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "upper house with hung rugs, ladder, roof lantern, open frame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "headframe with pulley and hung lantern against trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "tree canopy and branches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "silo with doorway, carved post, washing line",
+   "wrong": [
+    "the carved post is blocky facets with square sticks stuck through it at random"
+   ],
+   "small": [
+    "cloth hangs flat and stiff"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "two carved posts, washing, fire pit, basket, bench",
+   "wrong": [
+    "carved posts are stacked angular blocks with loose sticks poking through them"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "headframe over shaft collar, jar, log stack",
+   "wrong": [],
+   "small": [
+    "shaft collar is a dark low ring with little detail"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "lamp post, shaft edge, palisade, forest and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "foot of carved post on bare ground",
+   "wrong": [
+    "the carved post ends in a thin open shell with an arched cut edge, not set in the ground"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "post feet, tub, basket, log stack",
+   "wrong": [
+    "post feet are open thin shells with arched bottom edges that do not meet the ground"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "grass tufts on ground by shaft",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "grass tufts and post foot",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "thatch underside, beam and reed wall in a dark gallery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "thatch underside and beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "dark beams, hanging rope, rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "beam ends framing headframe leg and sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "reed screen wall and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "gallery wall, hanging peppers and herbs, lamp, crate",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "hung fish and herb bunches",
+   "wrong": [],
+   "small": [
+    "hung fish are very large for their rail"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "headframe, beams, palisade and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "handrail on reed wall with rope lashing",
+   "wrong": [],
+   "small": [
+    "rope lashing is a stiff bent strip hanging off the rail end"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "dark deck and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "deck boards, posts and rope edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "rail, rope, tied reed bundles below",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "roof underside and beam ends against canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "dark beams and joists",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "beams, hung lamp, lit lattice window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "braces and plank wall against leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "shore palisade, trees, water, posts and cart",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "leaning posts, wattle screen, gallery with hung produce",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "gallery with hammock, lamp, jar, hung fish, lit window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "lit slatted window with crossed bracing",
+   "wrong": [],
+   "small": [
+    "lit window is one flat evenly glowing striped panel"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "yard from above with fire pit, basket, jar, palisade, rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "dark gallery floor and wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "post and plank floor under hammock",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "lit slatted window above bench",
+   "wrong": [],
+   "small": [
+    "lit window is one flat evenly glowing striped panel"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "post and beam joint with rope tie, washing behind",
+   "wrong": [
+    "rope tie at the joint is flat striped shards standing off the beam, not wound round it"
+   ],
+   "small": [
+    "cloth hangs flat"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "beam across house front",
+   "wrong": [
+    "rope tie on the post is a flat striped scrap stuck on the beam"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "beam, thatch shelf, lit window",
+   "wrong": [
+    "rope tie is a flat scrap stuck on",
+    "thatch is flat layered cards with ragged strip ends"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "post and beam joint with rope tie",
+   "wrong": [
+    "rope tie is flat striped shards sticking out in the air"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "yard with fire pit, mat, cup, log stack, headframe leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "shaft curb logs and post on slab",
+   "wrong": [],
+   "small": [
+    "post footing is a plain thin grey slab"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "shaft curb, post foot, rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "headframe posts and reed wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "post foot on stone slab on plank deck",
+   "wrong": [],
+   "small": [
+    "slab is a flat box with a painted crack"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "shaft curb log corner",
+   "wrong": [],
+   "small": [
+    "log corners overlap roughly"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "shaft curb log corner",
+   "wrong": [],
+   "small": [
+    "log corners overlap roughly"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "post foot on stone slab",
+   "wrong": [],
+   "small": [
+    "slab is a flat box with a painted crack"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "tree canopy and a bare branch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "silo shingle roof against canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "watch tower with thatch roof, lantern, rugs, ladder",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "headframe with pulley and lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "forest floor, palms, shrubs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "silo with open doorway and inner steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "yard with carved posts, washing, fire pit, jars, logs",
+   "wrong": [
+    "carved posts are blocky faceted stacks"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "headframe over shaft collar, jar, lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "grass, path, shrub",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "glowing mound of rocks, ore cart on a short rail",
+   "wrong": [
+    "the mound reads as a blob of lava with a flat streaked glow, not a fire or peat heap",
+    "the rail is a two-sleeper stub going nowhere"
+   ],
+   "small": [
+    "fern planted in the ore cart"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "ore cart full of fern on rail stub",
+   "wrong": [
+    "the rail ends in bare ground just past the cart, so the cart can go nowhere"
+   ],
+   "small": [
+    "fern planted in the ore cart"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "grass tufts on ground",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "brick chimney and back corner of house",
+   "wrong": [],
+   "small": [
+    "chimney is a plain square brick column with flat bands"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "roof boards and dark plank back wall",
+   "wrong": [
+    "the back wall is one blank flat run of planks and the eaves above are thin flat slabs"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "back corner with stacked flat shelf roofs and canopy",
+   "wrong": [
+    "the upper roofs are thin flat slabs stuck out from the wall like shelves"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "tree canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "chimney and reed wall panels",
+   "wrong": [
+    "slits with straight sharp edges between the wall panels show sky and water through the house"
+   ],
+   "small": [
+    "chimney is a plain square brick column"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "plank back wall and beam",
+   "wrong": [
+    "large blank plank wall with see-through slits along the beam"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "dark wall and round thatched hut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "hut with shutter, forest path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "foot of chimney and wall, grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "foot of back wall, grass and fern",
+   "wrong": [],
+   "small": [
+    "wall meets the ground in a hard straight line with nothing along it"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "grass tufts",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "grass, ferns, hut foot",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "forest canopy and trunks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "canopy with silo roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "silo, house front with ladder, rugs, lit windows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "headframe and hung lantern before house",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "palisade by water, reeds, jetty, forest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "jetty deck through palisade gap, cart, mound, posts",
+   "wrong": [
+    "the jetty's landward end stops in the air above the ground with no step or bearer under it"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "lamp post, fire pit, jar, shaft collar behind palisade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "shaft collar and house behind stakes",
+   "wrong": [],
+   "small": [
+    "shaft collar reads as a plain low trough"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "jetty post with rope, boat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "boat moored by jetty",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "reeds and debris at water's edge",
+   "wrong": [
+    "two flat brown straight-edged patches lie on the water like cut card"
+   ],
+   "small": [
+    "dead reeds are stiff jointed sticks"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "palisade feet and litter on shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A1",
+   "shows": "tree canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A2",
+   "shows": "watch roof thatch, posts, rope rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A3",
+   "shows": "watch roof with lanterns and rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "A4",
+   "shows": "tree canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B1",
+   "shows": "trees and palms beyond a roof edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B2",
+   "shows": "upper house with lit window, hung rug, ladder",
+   "wrong": [],
+   "small": [
+    "lit window is a flat striped glowing panel"
+   ]
+  },
+  {
+   "render": 9,
+   "square": "B3",
+   "shows": "lit window, screens, thatch shelf roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "B4",
+   "shows": "thatch roof with chimney top against trees",
+   "wrong": [],
+   "small": [
+    "chimney top is a plain brick block with a box on it"
+   ]
+  },
+  {
+   "render": 9,
+   "square": "C1",
+   "shows": "thatch roof corner and shingle roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C2",
+   "shows": "thatch roof, rug, ladder, goods on deck",
+   "wrong": [],
+   "small": [
+    "rug's foot sinks into the thatch below it"
+   ]
+  },
+  {
+   "render": 9,
+   "square": "C3",
+   "shows": "galleries with hammock and screens from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 9,
+   "square": "C4",
+   "shows": "gallery decks, screens and thatch edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A1",
+   "shows": "tree canopy and palm fronds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A2",
+   "shows": "back of tower with shelf roofs against trees",
+   "wrong": [],
+   "small": [
+    "upper shelf roofs are thin flat slabs"
+   ]
+  },
+  {
+   "render": 10,
+   "square": "A3",
+   "shows": "back of tower and silo top",
+   "wrong": [
+    "thin broken black strips curve off the silo's top into the air beside a flat slab"
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "A4",
+   "shows": "silo wall with iron hoops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B1",
+   "shows": "forest behind hut",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B2",
+   "shows": "round thatched hut with propped shutters",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B3",
+   "shows": "dark wall between hut and silo",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "B4",
+   "shows": "silo wall with hoops",
+   "wrong": [
+    "a see-through slit in the silo wall shows sky right through it"
+   ],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C1",
+   "shows": "grass and path",
+   "wrong": [],
+   "small": [
+    "grass tufts sit on flat star-edged patches"
+   ]
+  },
+  {
+   "render": 10,
+   "square": "C2",
+   "shows": "hut foot, grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C3",
+   "shows": "path between hut and silo",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 10,
+   "square": "C4",
+   "shows": "silo foot with hoop",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "ten pictures show the front, the yard, both streets, the headframe and shaft, the peat and silo, the back from both ends, the jetty and palisade and the watch roof: everything built there"
+}

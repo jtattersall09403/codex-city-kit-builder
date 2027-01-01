@@ -1,0 +1,325 @@
+{
+ "shell": "RibStreet",
+ "slot": "outdoors/RibStreet",
+ "title": "The street under the spine",
+ "turn": 0,
+ "about": "the band eats, sleeps and quarrels here",
+ "units": "metres, the refs too",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the band's leader"
+ },
+ "operator": "the band's leader",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    24.0,
+    6.2,
+    0.0,
+    -3.141592653589793
+   ],
+   "arrival": [
+    24.0,
+    6.2,
+    0.0,
+    -3.141592653589793
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    20.6,
+    -7.6,
+    0.0
+   ],
+   "hi": [
+    27.4,
+    6.4,
+    3.6
+   ],
+   "floor": 95.19999999999996,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-cask",
+   "role": "store",
+   "position": [
+    26.6,
+    4.6,
+    -0.018380130434110353,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sack",
+   "role": "store",
+   "position": [
+    21.6,
+    3.2,
+    -0.012491818240573771,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-chest",
+   "role": "store",
+   "position": [
+    26.5,
+    2.0,
+    -0.0027587996065578935,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    21.4,
+    1.4,
+    0.004189734931582367,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-pallet",
+   "role": "store",
+   "position": [
+    22.1,
+    -1.6,
+    -0.004186313341889902,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar",
+   "role": "store",
+   "position": [
+    26.8,
+    -0.4,
+    -0.018372446950222554,
+    1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-basket",
+   "role": "store",
+   "position": [
+    21.2,
+    4.6,
+    -0.013752093678483068,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-wood-2",
+   "role": "store",
+   "position": [
+    21.2,
+    0.2,
+    -0.004920962550371666,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-cask-2",
+   "role": "store",
+   "position": [
+    21.5,
+    -5.6,
+    -0.005071324294124935,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-sack-2",
+   "role": "store",
+   "position": [
+    21.4,
+    -3.85,
+    0.0106755816158568,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar-2",
+   "role": "store",
+   "position": [
+    21.7,
+    -2.98,
+    0.0012811649552514348,
+    -1.5707963267948966
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-meal",
+   "role": "store",
+   "position": [
+    22.9,
+    3.3,
+    0.006399565322500633,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.02
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-loot",
+   "role": "store",
+   "position": [
+    25.7,
+    -1.2,
+    -0.005042109824916485,
+    0.0
+   ],
+   "extent": [
+    1.2,
+    0.6,
+    0.02
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "a raider",
+   "at": "spot-cask",
+   "side": "front",
+   "does": "drinks"
+  },
+  {
+   "who": "a raider",
+   "at": "spot-sack",
+   "side": "front",
+   "does": "sharpens a spear"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  154000.0,
+  140000.0,
+  38.85
+ ],
+ "arrival": [
+  24.0,
+  6.2,
+  0.0,
+  -3.141592653589793
+ ],
+ "bounds": {
+  "lo": [
+   19.6,
+   -8.6,
+   -0.2
+  ],
+  "hi": [
+   28.4,
+   7.4,
+   5.0
+  ]
+ }
+}

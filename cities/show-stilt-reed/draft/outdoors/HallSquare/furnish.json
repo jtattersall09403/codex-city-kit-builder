@@ -1,0 +1,133 @@
+{
+ "room": "HallSquare",
+ "kind": "works",
+ "about": "people wait here for the tavern, the stair and each other",
+ "whose": "the tavern-keeper",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "bench",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "spot-bench"
+   },
+   "why": "it has the sun until dusk",
+   "user": "a lighter-man",
+   "pose": [
+    -3.6,
+    -8.8,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "spot-casks"
+   },
+   "why": "empty: they go down with the morning boat",
+   "pose": [
+    3.7,
+    -5.5,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "spot-crates"
+   },
+   "why": "bottles",
+   "pose": [
+    -3.7,
+    -5.6,
+    -0.001,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "fills": "spot-line"
+   },
+   "why": "the tavern's cloths",
+   "pose": [
+    3.2,
+    -8.9,
+    0.0,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "rain",
+   "pose": [
+    2.9,
+    -5.4,
+    -0.002,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cups",
+   "role": "goods",
+   "put": {
+    "on": "floor-cups"
+   },
+   "goods": "household",
+   "owner": "the tavern-keeper",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2012",
+    "King of the Murkmire.esp:098ECC"
+   ],
+   "why": "a beaker, a bottle and somebody's flute"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "room": "PostHouse",
+ "kind": "home",
+ "about": "One small room over the heart of the maze. Two brothers sleep here in turn and watch the lane: when a fish has gone in, one of them drops the gate.",
+ "whose": "the gar-hunters",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDPostHouseRibs0": "dressing, part of the building: the withies of the walls 1, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseRibs1": "dressing, part of the building: the withies of the walls 2, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseMatFloor": "dressing, part of the building: a rug for cold feet 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 4, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 5, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: two eel creels 6, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 7, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 0, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
+  "ARGSrdHungFish2": "dressing, part of the building: fish 2, tied, sewn or pegged where it is",
+  "ARGSrdHungFish3": "dressing, part of the building: fish 3, tied, sewn or pegged where it is",
+  "ARGSrdHungFish4": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGourds": "dressing, part of the building: cork wheels on their line 8, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil": "dressing, part of the building: a line made up on its peg 9, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseShelfE": "dressing, part of the building: all they want within reach 10, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseHooks": "dressing, part of the building: hooks for the big ones 11, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil2": "dressing, part of the building: metal rope 12, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGate": "dressing, part of the building: the rope that drops the gate 13, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 14, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 15, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 16, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb3": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 17, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 18, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "box",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.52
+   },
+   "why": "their own box",
+   "contents": "household",
+   "lock": 3,
+   "owner": "the gar-hunters",
+   "pose": [
+    -1.472,
+    0.067,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "box",
+    "side": "front",
+    "gap": 0.45
+   },
+   "why": "where the watch is kept",
+   "user": "the elder brother",
+   "pose": [
+    -0.512,
+    0.067,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.4,
+     0.2
+    ],
+    "foot": 1.95
+   },
+   "why": "covered when the lane is watched",
+   "pose": [
+    -0.601,
+    -1.47,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.86
+   },
+   "why": "water",
+   "pose": [
+    -1.572,
+    0.837,
+    0.0,
+    1.493
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "basket",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "at": "net-bed",
+    "side": "front",
+    "gap": 0.12,
+    "slide": 0.6
+   },
+   "why": "bait",
+   "pose": [
+    -0.612,
+    0.726,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "floor",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "goods": "household",
+   "owner": "the gar-hunters",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE6"
+   ],
+   "why": "a bucket and a kettle",
+   "wide": 0.6,
+   "pose": [
+    1.203,
+    -0.84,
+    0.0,
+    4.7124
+   ]
+  },
+  {
+   "id": "on-shelfe-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfe"
+   },
+   "goods": "tools",
+   "owner": "the gar-hunters",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0319E3",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Skyrim.esm:0800E4",
+    "King of the Murkmire.esp:080CB0",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "all they want within reach"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "post-s",
+   "at": "zone:A",
+   "why": "the door",
+   "wall": "s"
+  },
+  {
+   "id": "post-n",
+   "at": "zone:A",
+   "why": "the net bed hangs across it",
+   "wall": "n"
+  }
+ ]
+}

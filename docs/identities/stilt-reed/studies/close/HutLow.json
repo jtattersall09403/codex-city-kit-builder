@@ -1,0 +1,189 @@
+{
+ "leave": "coats and boots: no clothes are modelled. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (deep basket, lidded basket, small wide basket); loose items (boot, bowl, claw, gwar hide, leather, leather strips, resin, ripper eel scales, saxhleel bone flute, snail meat cooked, swamp rat hide).",
+ "study_sha": "7cc48a1a569cf7bd78f5d4acd2ad2299099f95a6cb08afe32771b663ad8268d4",
+ "renders": [
+  "HutLow.jpg",
+  "HutLow-left.jpg",
+  "HutLow-right.jpg"
+ ],
+ "renders_sha": [
+  "c99ac034ad4feb45005a6fca16829984430eef2e119d52797b3e5197a19f1bf5",
+  "363a4574bbcc320fd58d5d4dbce6c9e781f12954e8b721b9a13329b20c1c767a",
+  "e07c015de1bd10491b19664a050139c8a5bcbcb1f16c6d5c0188bdeba9207da1"
+ ],
+ "whole": {
+  "says": "as rich and detailed a hut as the study",
+  "score": 98
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "rafter and ring pole with painted chevrons, rope binding, stitched scale hide, window head",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter, painted ring pole, rope binding, scale hide with stitches, peg rail, window",
+   "says": "equal in scale-hide depth, timber, rope and stitching; our painted marks are a little fainter",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "posts and pole, dark feather bundle, vertebra and tooth strings",
+   "ours": [
+    2.6,
+    0,
+    5,
+    3.2
+   ],
+   "render": 1,
+   "there": "posts, pole, feather bundles, bone, skull and tooth strings",
+   "says": "ours is as rich or richer: feather bundles, skulls, bones and tooth strings with more depth than the study's",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "feather and fang charms, posts, carved mask top, cords",
+   "ours": [
+    4.6,
+    0,
+    7.2,
+    4
+   ],
+   "render": 1,
+   "there": "feather bundles, bone string, horned mask, cords, posts",
+   "says": "nearly equal: feathers, bones and mask are as full; our cord charms are a little thinner in form",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "rafter joint, painted pole, rope, stitched hide",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "there": "rafter joint, painted pole, rope, stitched hide, tooth string, hung goods",
+   "says": "equal: rafter joint, painted poles, rope and stitched hide match; ours adds tooth string and gourds",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "stitched scale wall, painted post, window, bench end",
+   "ours": [
+    0,
+    0.8,
+    3.8,
+    7
+   ],
+   "render": 2,
+   "there": "scale wall, painted post, tool rail, window, table end",
+   "says": "ours is as rich or richer: scale wall and post equal, with a tool rail, blind and pinned hide added",
+   "score": 99
+  },
+  {
+   "square": "B2",
+   "shows": "tool table full of goods, two lidded baskets, stool; coats and boots left out",
+   "ours": [
+    2,
+    1.2,
+    8.6,
+    9.2
+   ],
+   "render": 2,
+   "there": "work table with rolls and tools, hanging hides, glove rail, pot, window",
+   "says": "hides are four near-identical flat sheets, gloves six small stiff copies; table goods a little less heaped; coats, boots and baskets not counted",
+   "score": 94
+  },
+  {
+   "square": "B3",
+   "shows": "carved mask, hung cords, glove rail, pot, glowing jar, stool, laced cot",
+   "ours": [
+    1.1,
+    0.8,
+    7.8,
+    8
+   ],
+   "render": 3,
+   "there": "horned mask, cords, glove rail, pot, needle jar, basket, stool, laced cot",
+   "says": "mask a flat plate with shallow painted lines where the study's is carved in deep relief",
+   "score": 94
+  },
+  {
+   "square": "B4",
+   "shows": "window, painted post, stitched wall, cot edge",
+   "ours": [
+    5.6,
+    0.5,
+    10,
+    7
+   ],
+   "render": 3,
+   "there": "window with blind, painted post, stitched wall, hung gourds, cot edge",
+   "says": "equal: scale wall relief, stitched seams, painted post and window carpentry match in depth and wear",
+   "score": 98
+  },
+  {
+   "square": "C1",
+   "shows": "plank floor, stump block, table leg",
+   "ours": [
+    0,
+    6.2,
+    3.6,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor, wall foot rail, stump block, table leg",
+   "says": "equal: plank grain and gaps, foot rail, stump bark and end grain and roped table leg are as detailed",
+   "score": 97
+  },
+  {
+   "square": "C2",
+   "shows": "hearth with stones and embers, bone stool, spotted hide rug",
+   "ours": [
+    2.5,
+    6.3,
+    6,
+    10
+   ],
+   "render": 1,
+   "there": "hearth with stones and embers, stump, spotted hide rug, table leg",
+   "says": "hide rug one even nap with repeated white flecks, edge and markings less varied",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "hearth, bowl of paste, bone stool, cot rail",
+   "ours": [
+    4.4,
+    5.8,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, bone stool, cot rail, spotted hide; bowl not counted",
+   "says": "equal: hearth form and embers, bone stool, cot rail and floor wear are as rich; bowl not counted",
+   "score": 96
+  },
+  {
+   "square": "C4",
+   "shows": "cot end with rope lashings and rolled hide",
+   "ours": [
+    6,
+    6,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "cot end with rope lashings and rolled bedding",
+   "says": "rich and near equal in posts, rope lashings and weave; our roll is a plainer perfect cylinder",
+   "score": 96
+  }
+ ],
+ "whole_sha": "3689b594effdf8dbbe9815ab9bc8e140ead5335cc0d85d6dcbce1f6e9ae592f9"
+}

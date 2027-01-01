@@ -1,0 +1,67 @@
+{
+ "room": "WeirLanding",
+ "kind": "works",
+ "about": "boats tie up here; traps wait to go down",
+ "whose": "the weir-keepers",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate"
+   },
+   "why": "for Umpholo",
+   "pose": [
+    -6.6,
+    -9.1,
+    -0.008,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "on",
+   "role": "goods",
+   "put": {
+    "on": "floor-on"
+   },
+   "goods": "stores",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:10D666"
+   ],
+   "why": "a mullet and a gourd for the journey"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

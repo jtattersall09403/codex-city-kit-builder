@@ -1,0 +1,283 @@
+{
+ "room": "RoofHouse",
+ "kind": "home",
+ "about": "A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
+ "whose": "the pilot",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdDRoofHouseShelfE": "dressing, part of the building: what she trades for 1, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseToolsS": "dressing, part of the building: for mending a boat 2, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoilS": "dressing, part of the building: a sounding line 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBagR": "dressing, part of the building: a bag of floats 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseLineR": "dressing, part of the building: fish and herbs from the harbour 5, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
+  "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
+  "ARGSrdHungOnion0": "dressing, part of the building: onion 6, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb3": "dressing, part of the building: herb 8, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb4": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
+  "ARGSrdHungFish0": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
+  "ARGSrdHungHerb2": "dressing, part of the building: herb 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePegRail": "dressing, part of the building: sounding lines, and the leads that take them down 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePotN0": "dressing, part of the building: a pot of earth on the sill over her bed, planted 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePotN1": "dressing, part of the building: a pot of earth on the sill over her bed, planted 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePotN2": "dressing, part of the building: a pot of earth on the sill over her bed, planted 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBoat": "dressing, part of the building: the boat the hatchling is making 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseWood": "dressing, part of the building: split wood for the stove 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKindling": "dressing, part of the building: kindling, dropped where it is wanted 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseIrons": "dressing, part of the building: her shovel and tongs 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 18, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 19, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 20, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 21, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 22, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 23, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "bed",
+   "piece": "saxhleel bed",
+   "role": "bed",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.58
+   },
+   "why": "her own bed",
+   "user": "the pilot",
+   "must": true,
+   "pose": [
+    0.145,
+    1.509,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:0259DB"
+  },
+  {
+   "id": "table",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "by the window that looks on the harbour",
+   "pose": [
+    1.757,
+    -0.171,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:02EC1F"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "hers",
+   "user": "the pilot",
+   "pose": [
+    0.87,
+    -0.171,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.52
+   },
+   "why": "clothes, a brass glass and a pilot's licence",
+   "contents": "household",
+   "owner": "the pilot",
+   "lock": 1,
+   "pose": [
+    -2.053,
+    0.069,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.06
+   },
+   "why": "sweet water, carried up",
+   "pose": [
+    -2.081,
+    -1.777,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.42,
+     0.45
+    ],
+    "foot": 1.95
+   },
+   "why": "it is seen from the bar",
+   "pose": [
+    -0.619,
+    -0.11,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "breakfast",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the pilot",
+   "amount": "full",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:10D666",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0AEBF4",
+    "Skyrim.esm:05CAE1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "snapper, a gourd, one beaker, and what she was mending with"
+  },
+  {
+   "id": "votive",
+   "role": "goods",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.27
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:19DFC9"
+   ],
+   "why": "a votive bowl with a shell in it, and a doll",
+   "wide": 0.5,
+   "pose": [
+    -2.105,
+    -0.938,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "stove-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "stove-top"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0B9BD4"
+   ],
+   "why": "her pot, always warm"
+  },
+  {
+   "id": "on-shelfe-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfe"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:0319E3",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "what she trades for"
+  },
+  {
+   "id": "on-shelfn-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfn"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:9849C0",
+    "King of the Murkmire.esp:9849BD",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2013"
+   ],
+   "why": "her jars"
+  },
+  {
+   "id": "egg-goods",
+   "role": "goods",
+   "put": {
+    "on": "egg"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:023D6F"
+   ],
+   "why": "an egg that did not hatch"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "roof-s",
+   "at": "zone:A",
+   "why": "the door and her other window",
+   "wall": "s"
+  },
+  {
+   "id": "roof-w",
+   "at": "zone:A",
+   "why": "two windows' worth of harbour",
+   "wall": "w"
+  }
+ ]
+}

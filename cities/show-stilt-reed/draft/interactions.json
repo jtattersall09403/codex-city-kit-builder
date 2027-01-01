@@ -1,0 +1,704 @@
+[
+ {
+  "id": "weir/house",
+  "slot": "weir/house",
+  "building": "weir",
+  "kind": "entry",
+  "key": "ARGSrdLeafRiver",
+  "leads_to": "rooms/WeirHouse",
+  "pos": [
+   139510.0,
+   139874.0,
+   154.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   139510.0,
+   139874.0,
+   224.7
+  ],
+  "arrival": [
+   139510.0,
+   139776.0,
+   154.7
+  ],
+  "facing": -3.141593,
+  "what": "the weir-keepers' door",
+  "partner": "WeirHouse/1"
+ },
+ {
+  "id": "WeirHouse/1",
+  "slot": "WeirHouse/1",
+  "building": "WeirHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafRiver",
+  "room": "rooms/WeirHouse",
+  "pos": [
+   -0.0,
+   -336.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -0.0,
+   -336.0,
+   70.0
+  ],
+  "arrival": [
+   -0.0,
+   -248.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "weir/house"
+ },
+ {
+  "id": "weir/post",
+  "slot": "weir/post",
+  "building": "weir",
+  "kind": "entry",
+  "key": "ARGSrdLeafRiver",
+  "leads_to": "rooms/PostHouse",
+  "pos": [
+   140126.0,
+   140070.0,
+   322.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   140126.0,
+   140070.0,
+   392.7
+  ],
+  "arrival": [
+   140126.0,
+   140003.5,
+   322.7
+  ],
+  "facing": -3.141593,
+  "what": "the door of the house on the post",
+  "partner": "PostHouse/1"
+ },
+ {
+  "id": "PostHouse/1",
+  "slot": "PostHouse/1",
+  "building": "PostHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafRiver",
+  "room": "rooms/PostHouse",
+  "pos": [
+   -0.0,
+   -147.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -0.0,
+   -147.0,
+   70.0
+  ],
+  "arrival": [
+   -0.0,
+   -59.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "weir/post"
+ },
+ {
+  "id": "spike/low",
+  "slot": "spike/low",
+  "building": "spike",
+  "kind": "entry",
+  "key": "ARGSrdLeafHideLow",
+  "leads_to": "rooms/HutLow",
+  "pos": [
+   153150.5,
+   139319.4,
+   238.7
+  ],
+  "turn": -0.55,
+  "middle": [
+   153150.5,
+   139319.4,
+   308.7
+  ],
+  "arrival": [
+   153177.9,
+   139274.6,
+   238.7
+  ],
+  "facing": -3.691593,
+  "what": "the low hut's hide",
+  "partner": "HutLow/1"
+ },
+ {
+  "id": "HutLow/1",
+  "slot": "HutLow/1",
+  "building": "HutLow",
+  "kind": "entry",
+  "key": "ARGSrdLeafHideLow",
+  "room": "rooms/HutLow",
+  "pos": [
+   0.1,
+   -182.6,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.1,
+   -182.6,
+   70.0
+  ],
+  "arrival": [
+   0.1,
+   -95.1,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "spike/low"
+ },
+ {
+  "id": "spike/high",
+  "slot": "spike/high",
+  "building": "spike",
+  "kind": "entry",
+  "key": "ARGSrdLeafHideHigh",
+  "leads_to": "rooms/HutHigh",
+  "pos": [
+   153115.4,
+   140820.7,
+   406.7
+  ],
+  "turn": -2.591593,
+  "middle": [
+   153115.4,
+   140820.7,
+   476.7
+  ],
+  "arrival": [
+   153142.8,
+   140865.4,
+   406.7
+  ],
+  "facing": -5.733185,
+  "what": "the high hut's hide",
+  "partner": "HutHigh/1"
+ },
+ {
+  "id": "HutHigh/1",
+  "slot": "HutHigh/1",
+  "building": "HutHigh",
+  "kind": "entry",
+  "key": "ARGSrdLeafHideHigh",
+  "room": "rooms/HutHigh",
+  "pos": [
+   0.1,
+   -182.6,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.1,
+   -182.6,
+   70.0
+  ],
+  "arrival": [
+   0.1,
+   -95.1,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "spike/high"
+ },
+ {
+  "id": "spike/cellar",
+  "slot": "spike/cellar",
+  "building": "spike",
+  "kind": "entry",
+  "key": "ARGSrdLeafCellar",
+  "leads_to": "rooms/ClayCellar",
+  "pos": [
+   152726.2,
+   139132.0,
+   96.2
+  ],
+  "turn": -0.2,
+  "middle": [
+   152726.2,
+   139132.0,
+   166.2
+  ],
+  "arrival": [
+   152742.9,
+   139049.7,
+   96.2
+  ],
+  "facing": -3.341593,
+  "what": "the cellar's door",
+  "partner": "ClayCellar/1"
+ },
+ {
+  "id": "ClayCellar/1",
+  "slot": "ClayCellar/1",
+  "building": "ClayCellar",
+  "kind": "entry",
+  "key": "ARGSrdLeafCellar",
+  "room": "rooms/ClayCellar",
+  "pos": [
+   0.0,
+   -245.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -245.0,
+   70.0
+  ],
+  "arrival": [
+   0.0,
+   -157.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "spike/cellar"
+ },
+ {
+  "id": "spike/skull",
+  "slot": "spike/skull",
+  "building": "spike",
+  "kind": "entry",
+  "key": "ARGSrdLeafSkull",
+  "leads_to": "rooms/SkullRoom",
+  "pos": [
+   155680.0,
+   139376.2,
+   59.5
+  ],
+  "turn": -3.141593,
+  "middle": [
+   155680.0,
+   139376.2,
+   129.5
+  ],
+  "arrival": [
+   155680.0,
+   139460.2,
+   59.5
+  ],
+  "facing": -6.283185,
+  "what": "the hide at the back of the skull",
+  "partner": "SkullRoom/1"
+ },
+ {
+  "id": "SkullRoom/1",
+  "slot": "SkullRoom/1",
+  "building": "SkullRoom",
+  "kind": "entry",
+  "key": "ARGSrdLeafSkull",
+  "room": "rooms/SkullRoom",
+  "pos": [
+   -244.2,
+   0.0,
+   0.0
+  ],
+  "turn": 1.570796,
+  "middle": [
+   -244.2,
+   0.0,
+   70.0
+  ],
+  "arrival": [
+   -156.7,
+   0.0,
+   0.0
+  ],
+  "facing": 1.570796,
+  "what": "out",
+  "partner": "spike/skull"
+ },
+ {
+  "id": "steps/hall",
+  "slot": "steps/hall",
+  "building": "steps",
+  "kind": "entry",
+  "key": "ARGSrdLeafHall",
+  "leads_to": "rooms/StiltHall",
+  "pos": [
+   140000.0,
+   153664.0,
+   252.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   140000.0,
+   153664.0,
+   322.7
+  ],
+  "arrival": [
+   140000.0,
+   153566.0,
+   252.7
+  ],
+  "facing": -3.141593,
+  "what": "the tavern's door",
+  "partner": "StiltHall/1"
+ },
+ {
+  "id": "StiltHall/1",
+  "slot": "StiltHall/1",
+  "building": "StiltHall",
+  "kind": "entry",
+  "key": "ARGSrdLeafHall",
+  "room": "rooms/StiltHall",
+  "pos": [
+   -0.0,
+   -336.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -0.0,
+   -336.0,
+   70.0
+  ],
+  "arrival": [
+   -0.0,
+   -248.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "steps/hall"
+ },
+ {
+  "id": "steps/rose",
+  "slot": "steps/rose",
+  "building": "steps",
+  "kind": "entry",
+  "key": "ARGSrdLeafPlank",
+  "leads_to": "rooms/RoseHouse",
+  "pos": [
+   139230.0,
+   154105.0,
+   422.1
+  ],
+  "turn": -0.0,
+  "middle": [
+   139230.0,
+   154105.0,
+   492.1
+  ],
+  "arrival": [
+   139230.0,
+   154021.0,
+   422.1
+  ],
+  "facing": -3.141593,
+  "what": "the merchant's door",
+  "partner": "RoseHouse/1"
+ },
+ {
+  "id": "RoseHouse/1",
+  "slot": "RoseHouse/1",
+  "building": "RoseHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafPlank",
+  "room": "rooms/RoseHouse",
+  "pos": [
+   -56.0,
+   -189.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -56.0,
+   -189.0,
+   70.0
+  ],
+  "arrival": [
+   -56.0,
+   -101.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "steps/rose"
+ },
+ {
+  "id": "harbour/vault",
+  "slot": "harbour/vault",
+  "building": "harbour",
+  "kind": "entry",
+  "key": "ARGSrdLeafVault",
+  "leads_to": "rooms/Vault",
+  "pos": [
+   153020.0,
+   154060.9,
+   84.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   153020.0,
+   154060.9,
+   154.7
+  ],
+  "arrival": [
+   153020.0,
+   153941.9,
+   84.7
+  ],
+  "facing": -3.141593,
+  "what": "the warehouse's upper door",
+  "partner": "Vault/1"
+ },
+ {
+  "id": "Vault/1",
+  "slot": "Vault/1",
+  "building": "Vault",
+  "kind": "entry",
+  "key": "ARGSrdLeafVault",
+  "room": "rooms/Vault",
+  "pos": [
+   0.0,
+   -291.9,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -291.9,
+   70.0
+  ],
+  "arrival": [
+   0.0,
+   -204.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "harbour/vault"
+ },
+ {
+  "id": "harbour/vault-under",
+  "slot": "harbour/vault-under",
+  "building": "harbour",
+  "kind": "entry",
+  "key": "ARGSrdLeafUnder",
+  "leads_to": "rooms/Vault",
+  "pos": [
+   153020.0,
+   154060.2,
+   -210.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   153020.0,
+   154060.2,
+   -140.0
+  ],
+  "arrival": [
+   153020.0,
+   153892.2,
+   -210.0
+  ],
+  "facing": -3.141593,
+  "what": "the warehouse's door under the water",
+  "partner": "Vault/2"
+ },
+ {
+  "id": "Vault/2",
+  "slot": "Vault/2",
+  "building": "Vault",
+  "kind": "entry",
+  "key": "ARGSrdLeafUnder",
+  "room": "rooms/Vault",
+  "pos": [
+   0.0,
+   -291.9,
+   -294.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -291.9,
+   -224.0
+  ],
+  "arrival": [
+   0.0,
+   -179.9,
+   -294.0
+  ],
+  "facing": -0.0,
+  "what": "out to the harbour floor",
+  "partner": "harbour/vault-under"
+ },
+ {
+  "id": "harbour/roof",
+  "slot": "harbour/roof",
+  "building": "harbour",
+  "kind": "entry",
+  "key": "ARGSrdLeafMat",
+  "leads_to": "rooms/RoofHouse",
+  "pos": [
+   152875.8,
+   154126.0,
+   392.7
+  ],
+  "turn": -0.0,
+  "middle": [
+   152875.8,
+   154126.0,
+   462.7
+  ],
+  "arrival": [
+   152875.8,
+   154073.5,
+   392.7
+  ],
+  "facing": -3.141593,
+  "what": "the roof house's door",
+  "partner": "RoofHouse/1"
+ },
+ {
+  "id": "RoofHouse/1",
+  "slot": "RoofHouse/1",
+  "building": "RoofHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafMat",
+  "room": "rooms/RoofHouse",
+  "pos": [
+   -77.0,
+   -168.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   -77.0,
+   -168.0,
+   70.0
+  ],
+  "arrival": [
+   -77.0,
+   -80.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out",
+  "partner": "harbour/roof"
+ },
+ {
+  "id": "harbour/hull",
+  "slot": "harbour/hull",
+  "building": "harbour",
+  "kind": "entry",
+  "key": "ARGSrdLeafShip",
+  "leads_to": "rooms/HullHouse",
+  "pos": [
+   155427.4,
+   154723.5,
+   91.7
+  ],
+  "turn": -1.990796,
+  "middle": [
+   155427.4,
+   154723.5,
+   161.7
+  ],
+  "arrival": [
+   155510.5,
+   154760.6,
+   91.7
+  ],
+  "facing": -5.132389,
+  "what": "the door in the sawn end",
+  "partner": "HullHouse/1"
+ },
+ {
+  "id": "HullHouse/1",
+  "slot": "HullHouse/1",
+  "building": "HullHouse",
+  "kind": "entry",
+  "key": "ARGSrdLeafShip",
+  "room": "rooms/HullHouse",
+  "pos": [
+   -229.3,
+   0.0,
+   0.0
+  ],
+  "turn": 1.570796,
+  "middle": [
+   -229.3,
+   0.0,
+   70.0
+  ],
+  "arrival": [
+   -141.8,
+   0.0,
+   0.0
+  ],
+  "facing": 1.570796,
+  "what": "out",
+  "partner": "harbour/hull"
+ },
+ {
+  "id": "gallery/room",
+  "slot": "gallery/room",
+  "building": "gallery",
+  "kind": "entry",
+  "key": "ARGSrdLeafBurnt",
+  "leads_to": "rooms/BurntRoom",
+  "pos": [
+   168252.0,
+   140100.1,
+   67.2
+  ],
+  "turn": -0.0,
+  "middle": [
+   168252.0,
+   140100.1,
+   137.2
+  ],
+  "arrival": [
+   168252.0,
+   140016.1,
+   67.2
+  ],
+  "facing": -3.141593,
+  "what": "the door off the gallery",
+  "partner": "BurntRoom/1"
+ },
+ {
+  "id": "BurntRoom/1",
+  "slot": "BurntRoom/1",
+  "building": "BurntRoom",
+  "kind": "entry",
+  "key": "ARGSrdLeafBurnt",
+  "room": "rooms/BurntRoom",
+  "pos": [
+   0.0,
+   126.0,
+   0.0
+  ],
+  "turn": -3.141593,
+  "middle": [
+   0.0,
+   126.0,
+   70.0
+  ],
+  "arrival": [
+   0.0,
+   38.5,
+   0.0
+  ],
+  "facing": -3.141593,
+  "what": "out",
+  "partner": "gallery/room"
+ }
+]

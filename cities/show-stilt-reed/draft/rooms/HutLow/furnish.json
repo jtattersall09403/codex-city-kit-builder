@@ -1,0 +1,179 @@
+{
+ "room": "HutLow",
+ "kind": "home",
+ "about": "A round room of black hide on a bone post. The naheesh lives here, sells rubber, and keeps a bed for strangers.",
+ "whose": "the Hutan-Tzel",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdLeafHideLow": "hung in its doorway from the lintel, on cords that go through the frame",
+  "ARGSrdDHutLowLine0": "dressing, part of the building: teeth and joints on a cord 1, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine0Cords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine1": "dressing, part of the building: teeth and joints on a cord 3, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine1Cords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine2": "dressing, part of the building: teeth and joints on a cord 5, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine2Cords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine3": "dressing, part of the building: teeth and joints on a cord 7, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowLine3Cords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather0": "dressing, part of the building: hackwing feathers, one bunch for each storm 9, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather0Cords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather1": "dressing, part of the building: hackwing feathers, one bunch for each storm 11, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather1Cords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather2": "dressing, part of the building: hackwing feathers, one bunch for each storm 13, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowFeather2Cords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowTools": "dressing, part of the building: what she cuts and stitches with 15, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBags": "dressing, part of the building: gourds and bones over the bed 16, tied, sewn or pegged where it is",
+  "ARGSrdHungGourd0": "dressing, part of the building: gourd 4, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBagsPegs": "dressing, part of the building: its pegs 17, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSap": "dressing, part of the building: sap she is thickening by the fire, and its stick 18, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet0": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 19, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet1": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 20, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet2": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 21, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet3": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 22, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowGloves": "dressing, part of the building: the wooden hands she dips, on their pegs 23, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out, cut in the post's own wood 24, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face, cut in the post 25, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowHide": "dressing, part of the building: a spotted hide for whoever has come to buy 26, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCordsA": "dressing, part of the building: the storms of her life, a knot for each 27, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCordsB": "dressing, part of the building: the storms of her mother's 28, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowPaint": "dressing, part of the building: her mother's marks, painted on the posts 29, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowPaintedPot": "dressing, part of the building: water from the hedge 30, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 31, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBench": "dressing, part of the building: hides rolled and tied, her awls and her scraps 32, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowScatter": "dressing, part of the building: scales, chips and parings, where they fell 33, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowBench2": "dressing, part of the building: scales to be sewn and bones to sew with 34, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend0": "dressing, part of the building: a mend in the wall 35, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend1": "dressing, part of the building: a mend in the wall 36, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMend2": "dressing, part of the building: a mend in the wall 37, tied, sewn or pegged where it is"
+ },
+ "things": [
+  {
+   "id": "basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "nook-1"
+   },
+   "why": "smoked meat",
+   "pose": [
+    1.15,
+    1.75,
+    -0.001,
+    5.542
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "offcuts",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "fills": "nook-4"
+   },
+   "why": "feathers, one for each storm they have lived through",
+   "pose": [
+    1.75,
+    -1.25,
+    -0.005,
+    4.242
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "sorter",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "nook-3"
+   },
+   "why": "gloves, sorted by the hand",
+   "pose": [
+    -1.35,
+    -1.55,
+    -0.003,
+    2.442
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "food",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.78
+   },
+   "goods": "household",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:0009B4",
+    "Skyrim.esm:06BC02"
+   ],
+   "why": "a bowl of snails and a claw with a hole in it",
+   "wide": 0.5,
+   "pose": [
+    -0.05,
+    1.918,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rubber-goods",
+   "role": "goods",
+   "put": {
+    "on": "rubber"
+   },
+   "goods": "for sale",
+   "owner": "the Hutan-Tzel",
+   "amount": "full",
+   "items": [
+    "argonian-stilt-reed:raw-rubber"
+   ],
+   "why": "sheets of raw rubber"
+  },
+  {
+   "id": "boots-goods",
+   "role": "goods",
+   "put": {
+    "on": "boots"
+   },
+   "goods": "for sale",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "Skyrim.esm:0D1921",
+    "Skyrim.esm:0E80A8"
+   ],
+   "why": "boots that she has dipped"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "hut-n",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "n"
+  },
+  {
+   "id": "hut-s",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "s"
+  },
+  {
+   "id": "hut-e",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "e"
+  },
+  {
+   "id": "hut-w",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "w"
+  }
+ ]
+}

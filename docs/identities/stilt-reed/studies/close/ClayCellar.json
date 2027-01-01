@@ -1,0 +1,189 @@
+{
+ "leave": "still water drawn on the floor: the water lane has it. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (small chest, tall jar, tied sack, wide jar); loose items (bone meal, bucket, resin, skull, snail slime ingredient).",
+ "study_sha": "c68e9f08ad6782b52eed38109876488fe18e62a627181c23c51f2e98c0f674f1",
+ "renders": [
+  "ClayCellar.jpg",
+  "ClayCellar-left.jpg",
+  "ClayCellar-right.jpg"
+ ],
+ "renders_sha": [
+  "35167e2ba0a3ec2779bf8976604e60bda07c09abd35faec4a9e8fd7cecd582e1",
+  "d8056b52d66e597ecefd675848da08611afbbf6c622ce2378f5eb30edfc27d56",
+  "b306350d5c394e24051a8d3a549630f9908deba1a39c4937254ec151d589923f"
+ ],
+ "whole": {
+  "score": 97,
+  "says": "Ours is as rich or richer in roots, ropes, chest and pot paint, and equal in walls, ceiling and jars. The study is richer in the floor's relief and cracks, the clay collars at the post feet and the frayed cords on the posts."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plaster ceiling with streaked, damp grain and a curved lumpy clay-covered rib",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.2
+   ],
+   "render": 1,
+   "there": "plaster ceiling with a lumpy clay rib, fine cracks and lichen-like stains",
+   "says": "Ours is richer in cracks and stain patches; the study is richer in streaked damp grain and speckled sheen. The rib is the same in form and wear.",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "ceiling crown, dry root mats and thin roots over the post heads",
+   "ours": [
+    2.6,
+    0,
+    5.4,
+    3.8
+   ],
+   "render": 1,
+   "there": "ceiling crown over two post heads with branched hanging root clumps and cracked plaster",
+   "says": "Ours is richer: full branched root clumps with fine hairs and a cracked crown, against thin straight stalks and flat root smudges.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling with root mats and crooked roots breaking through",
+   "ours": [
+    5.5,
+    0,
+    8.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "ceiling with two large forked root masses breaking through above a post head",
+   "says": "Ours is much richer in the roots (thick, forked, hairy) against bare bent rods. A few small loose dark slivers on the plaster are a slight blemish.",
+   "score": 100
+  },
+  {
+   "square": "A4",
+   "shows": "thick bent clay rib on the ceiling, crooked roots",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "thick bent clay rib, a forked root, stained plaster",
+   "says": "Ours roots are richer; the study rib is a little richer, with a knotted bend and sharper grain where ours is smoother and its stains softer.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "rack of dipped hands on wooden boards, grain pots, stone slab on the bench",
+   "ours": [
+    0,
+    1.4,
+    4.2,
+    7.6
+   ],
+   "render": 2,
+   "there": "rack of clay hands on boards with hooks and lashings, grain pots, stone slab, candle",
+   "says": "Ours is as rich in form, with rounder hands, hooks and lashed posts; the study hands are a little richer in surface, with pale flecks and dipped sheen, where ours are one even clay.",
+   "score": 97
+  },
+  {
+   "square": "B2",
+   "shows": "roped double post, sack, strapped chest, candle",
+   "ours": [
+    2.6,
+    3.8,
+    6.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "roped double post, sack, strapped chest with brass latch, candle, bucket",
+   "says": "Ours has the crisper rope and a richer chest; the study is richer in the loose frayed cords trailing down the post.",
+   "score": 97
+  },
+  {
+   "square": "B3",
+   "shows": "two roped posts, stave tub, log wall",
+   "ours": [
+    3.2,
+    2.8,
+    5.8,
+    7
+   ],
+   "render": 1,
+   "there": "two roped double posts, stave tub with handle, log wall",
+   "says": "Ours has fine bark and braided rope; the study is richer in the frayed cord ends at the lashings, the splits in the posts and the clay collars at their feet.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "clay-daubed log courses, cracked, and a big jar mouth",
+   "ours": [
+    6.6,
+    3,
+    10,
+    7.8
+   ],
+   "render": 3,
+   "there": "clay-daubed log courses, cracked, and a big jar with a rim and a row of holes",
+   "says": "Equal: the same cracked logs, stains and jar, as sharp and as deep.",
+   "score": 100
+  },
+  {
+   "square": "C1",
+   "shows": "bench underside and leg, cracked clay floor",
+   "ours": [
+    0,
+    6.4,
+    3.2,
+    10
+   ],
+   "render": 1,
+   "there": "bench underside and legs, dirt floor with pebbles, log foot of the wall",
+   "says": "Bench equal. Ours floor is richer in grain, the study's in cracks and lumpy relief.",
+   "score": 96
+  },
+  {
+   "square": "C2",
+   "shows": "cracked, lumpy clay floor with damp stains and post base roots",
+   "ours": [
+    2.6,
+    6.4,
+    5.8,
+    10
+   ],
+   "render": 1,
+   "there": "dirt floor with pebbles and dark blotches, thin roots from a post foot",
+   "says": "The study is richer in form: a lumpy, cracked clay floor with a raised clay collar and dark roots at the post. Ours has fine grain but lies flat, its pebbles read as pale printed dots, the post foot is barely mounded and the roots are faint strands.",
+   "score": 92
+  },
+  {
+   "square": "C3",
+   "shows": "toppled painted pot, post foot mound, cracked floor",
+   "ours": [
+    5.6,
+    6,
+    8.2,
+    9
+   ],
+   "render": 1,
+   "there": "fallen pot with ribbed coils, painted bands and zigzag, shards, post foot",
+   "says": "Ours pot is richer in coil and paint. The shards are flat, single-colour faceted plates with no broken thickness, the post foot has hardly any mound and the floor is flatter than the study's.",
+   "score": 94
+  },
+  {
+   "square": "C4",
+   "shows": "two large banded storage jars on the floor",
+   "ours": [
+    7.8,
+    5.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "two large banded storage jars on the floor by the log wall",
+   "says": "Equal, ours with a little more at the rim (holes and lip).",
+   "score": 100
+  }
+ ],
+ "whole_sha": "af783d6ab07a91b6ead591d915c71eff1899ea9442f0785d7ef692620a4f71bd"
+}

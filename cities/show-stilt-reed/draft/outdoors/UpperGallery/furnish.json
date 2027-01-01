@@ -1,0 +1,149 @@
+{
+ "room": "UpperGallery",
+ "kind": "home",
+ "about": "families put out here what has no room indoors",
+ "whose": "the smith's family",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "box",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-box"
+   },
+   "why": "numbered tags, a child's",
+   "pose": [
+    3.4,
+    0.95,
+    -0.005,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "water",
+   "pose": [
+    4.4,
+    0.95,
+    -0.002,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "basket",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "reed for the panels",
+   "pose": [
+    5.4,
+    0.95,
+    -0.002,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "spot-bench"
+   },
+   "why": "over the yard",
+   "user": "the smith's family",
+   "pose": [
+    10.6,
+    0.9,
+    -0.003,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "shelf",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "spot-shelf"
+   },
+   "why": "oil",
+   "pose": [
+    1.4,
+    0.9,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "for the wet months",
+   "pose": [
+    4.9,
+    0.95,
+    -0.007,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "toys",
+   "role": "goods",
+   "put": {
+    "on": "floor-toys"
+   },
+   "goods": "household",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:0A3268",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:033760"
+   ],
+   "why": "a doll, a tag and charcoal"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

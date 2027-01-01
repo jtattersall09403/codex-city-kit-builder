@@ -1,0 +1,184 @@
+{
+ "leave": "the jungle's height and moss: the game's own trees",
+ "study_sha": "56957db3c0be02733628cfd9a4b1e49aeb7131afd936bd90d997820dc0a149ec",
+ "renders": [
+  "weir.jpg",
+  "weir-left.jpg",
+  "weir-right.jpg"
+ ],
+ "renders_sha": [
+  "1a09d4aa6fdb59c331539f9c190e4948ef0de2bcc05e72d27251d970498e8f66",
+  "1f69b009d358359db5c31d169e3be107540a522a68a9c6eaabcbfd8cfda8e26d",
+  "922c8719829cfaa0b9efa76e94781922420a2a7caf394d32a800c975c2373679"
+ ],
+ "whole": {
+  "says": "Equal in what is built: thatch, joinery, wicker pens, boats and hung goods are as detailed and as full as the study; the study gains only in jungle, mist and water, which are not counted.",
+  "score": 97
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Only the game trees behind the weir",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Not counted: free-standing trees and haze only.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Game trees; the tip of the hut turned finial",
+   "ours": [
+    6.6,
+    1.2,
+    8.0,
+    2.8
+   ],
+   "render": 2,
+   "there": "the hut finial and top thatch cap",
+   "says": "Ours is the richer finial, with turned collars, cord bands and horns over a ragged thatch cap; the trees are not counted.",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "Tower thatch roof in layered tiers, turned finial with horns",
+   "ours": [
+    5.1,
+    1.4,
+    7.1,
+    3.4
+   ],
+   "render": 1,
+   "there": "the tower roof and finial",
+   "says": "Equal: our tiers are as deep and as ragged, and the finial is fuller; only the small top cap reads a little smooth and faceted.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Game tree with hanging moss; tip of the pavilion finial and thatch",
+   "ours": [
+    7.4,
+    1.5,
+    9.4,
+    3.2
+   ],
+   "render": 3,
+   "there": "the pavilion finial and thatch",
+   "says": "Ours is as rich or richer in the turned finial and tiered thatch; the tree and moss are the game own and not counted.",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "Drying rack of gourd traps, rope-bound posts, creel trap, stair, crate",
+   "ours": [
+    0.5,
+    2.8,
+    5.6,
+    9
+   ],
+   "render": 2,
+   "there": "rack, posts, creel, coil, stair and crate",
+   "says": "Equal: our rack carries gourds and split fish on two bars with lashings, creel, rope coil, crate and stair; the study hung traps are fatter and banded, ours a little thinner.",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Hut with layered thatch, barrel, pot, wicker traps, woven walls under the deck",
+   "ours": [
+    4.6,
+    1.6,
+    9.6,
+    8.7
+   ],
+   "render": 2,
+   "there": "the hut with its deck goods and wicker walls",
+   "says": "Equal nearly throughout: thatch, finials, barrel, traps and woven walls match; the study eaves are a little shaggier and its traps denser.",
+   "score": 96
+  },
+  {
+   "square": "B3",
+   "shows": "Tower cabin, stair, railed deck, braces, wicker pens, rope lashings",
+   "ours": [
+    0,
+    1.7,
+    4.6,
+    9
+   ],
+   "render": 3,
+   "there": "the tower, stair, braces and pens",
+   "says": "Equal, with ours a touch fuller in cloths and hung traps over as much joinery, lashing and weave.",
+   "score": 98
+  },
+  {
+   "square": "B4",
+   "shows": "Open pavilion with thatch, strung net, hammock, towel on rail, pot, pen wall",
+   "ours": [
+    5.2,
+    2,
+    10,
+    8.8
+   ],
+   "render": 3,
+   "there": "the pavilion with net, hammock, cloths and pot",
+   "says": "Thatch, rails, hung goods and pen wall are as rich; the study net is a clear knotted mesh and its hammock reads well, while our net is a few hair-thin lines and the hammock is lost in the dark.",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "Jetty, mossy barnacled piles with rope ties, two boats, weed",
+   "ours": [
+    0,
+    6.2,
+    3.2,
+    8.8
+   ],
+   "render": 1,
+   "there": "jetty, piles, boats and weed",
+   "says": "Equal: barnacled mossy piles, rope ties, plank boats and jetty joinery are as detailed; the study weed has leaves where ours is flat flecks.",
+   "score": 98
+  },
+  {
+   "square": "C2",
+   "shows": "Boat, floats, water plants, pile",
+   "ours": [
+    1.7,
+    6.6,
+    4.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "the boat, floats and pile",
+   "says": "Equal in the boat, floats and pile; the study water plants are a little leafier.",
+   "score": 97
+  },
+  {
+   "square": "C3",
+   "shows": "Woven pen wall, braced piles, weed at the pile foot",
+   "ours": [
+    0,
+    6.2,
+    5,
+    9.6
+   ],
+   "render": 3,
+   "there": "the pen wall and braced piles",
+   "says": "Equal or richer: ours has a two-tier woven pen, crossed braces with rope wraps and mossed pile feet.",
+   "score": 99
+  },
+  {
+   "square": "C4",
+   "shows": "Pen wall, floats, water hyacinth, reeds, floating sticks",
+   "ours": [
+    5.4,
+    7.0,
+    10,
+    10
+   ],
+   "render": 3,
+   "there": "the pen wall, floats, reeds and sticks",
+   "says": "Equal in the pen wall, floats and reeds; the study clump of hyacinth and tangle of sticks are fuller than our sparse ones.",
+   "score": 96
+  }
+ ],
+ "whole_sha": "ee45f4dadb639511b2e18df6fb2cb5ac75cec013b0cc61c5cc2a8071123e9b12"
+}
