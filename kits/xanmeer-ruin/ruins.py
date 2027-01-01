@@ -436,3 +436,38 @@ def _quarry_wear(m,w,d):
             chips = np.clip(np.cos(x*13+y*5)+np.sin(y*21-x*5)-.65,0,1)
             q[:,2] -= .013*chips*mask*np.clip((z+.02)/.02,0,1)
             colour *= (1-.29*chips.reshape(p.shape[:2]+(1,)))
+
+
+def niche_arch(w=1., high=.8, seed=1):
+    """Dressed voussoirs around a picked niche, looking down -y.
+    Origin at the middle of the sill. Match the width and height of the cut."""
+    m = Mesh()
+    R = random.Random(seed)
+    r = min(w/2, high*.62)
+    spring = high-r
+    width = min(.14, w*.166)
+    n = 9 if w>.75 else 7
+    for i in range(n):
+        a,b = i*math.pi/n+.009,(i+1)*math.pi/n-.009
+        out = width*(1.3 if i==n//2 else R.uniform(.94,1.06))
+        nose = R.uniform(.068,.094)
+        path = [(.006,.04), (.005,-nose+.024),(.029,-nose),
+                (out-.018,-nose),(out,-nose+.022),(out,.04)]
+        def point(angle, offset, y):
+            return np.array([-(w/2+offset)*math.cos(angle),y,
+                             spring+(r+offset)*math.sin(angle)])
+        A = np.linspace(a,b,5)
+        p = np.array([[point(t,d,y) for d,y in path] for t in A])
+        p[1:-1,:,1] += np.array([R.uniform(-.007,.007) for _ in range(3)])[:,None]
+        uv = np.stack(np.broadcast_arrays(A[:,None]*r/4+R.random(),
+                       np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]/4),-1)
+        m.grid('XanDry',p,uv,R.uniform(.73,1.02),flip=True)
+        for edge in (p[0],p[-1]):
+            if np.cross(edge[1]-edge[0],edge[2]-edge[0]) @ (edge.mean(0)-p.mean((0,1)))<0:
+                edge = edge[::-1]
+            m.poly('XanDry',edge,col=.59)
+    for g in (-1,1):
+        for i in range(2):
+            block(m,(g*(w+width)/2,-.02,i*spring/2),(width,.13,spring/2-.003),
+                  None,.018,'k','XanDry',.9,R,.11)
+    return m

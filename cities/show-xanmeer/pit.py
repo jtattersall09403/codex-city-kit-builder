@@ -118,6 +118,10 @@ def cave():
     """The family's cave: one long room cut in the rock of the second bench."""
     P = Place('QuarryCave'); P.lived = True; h = 2.9
     P.chamber('Cave', CW, CD, h, 'rock', at=(0, 0), seed=71, band=None, floor=False, roof='none', s=dict(doors=((round(CW/2, 3),),)), n=dict(niches=((1.7, 1.0, 1.0, .8, .4), (CW-1.7, 1.0, 1.0, .8, .4))), e=dict(niches=((round(CD-3.6, 3), 1.0, .55, .60, .3),)), wst=dict(niches=((3.6, 1.0, .55, .60, .3),)), beams=0); P.zone('A', (0, 0, 0), (CW, CD), h)
+    for i,x in enumerate((1.7,CW-1.7)):
+        P.put(ruins.niche_arch, (x,CD,1.), seed=i+1)
+    for i,x in enumerate((0.,CW)):
+        P.put(ruins.niche_arch, (x,3.6,1.), (1-2*i)*math.pi/2, w=.55, high=.60, seed=i+3)
     P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge')
     P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth')
     P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth')
@@ -148,7 +152,7 @@ def cave():
         P.put(fittings.drying_rail, ((a+b)/2,CD*.90,2.74), L=round(b-a,4), seed=seed)
         if seed in (1,4):
             P.put(fittings.drying_line, ((a+b)/2, CD*.90, 2.683),
-                  L=round(b-a-.08,4), n=5, drop=.047, seed=seed)
+                  L=round(b-a-.08,4), n=7, drop=.047, seed=seed)
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (3.15, 4.45, 0), (.9, .9), 'supper'); P.reserve('dine', (4.55, 4.45, 0), 0., role='seat', extent=[1.25, .85, .80]); P.use('enter', (CW/2, 2.5, 0), (2.0, 1.0), 'way in'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
     P.put(fittings.oil_lamp, (-.02, 3.6, 1.0), math.pi/2)
@@ -161,7 +165,7 @@ def cave():
     from lamp import oil; P.put(outside.newel, (1.95, CD-.46, 0), .1, w=.44, h=.34, seed=5); P.put(oil, (1.95, CD-.46, .34), .7, h=.86, seed=4)      # the water jar on its stone
     for k_, x_, a_, s_ in (('figure', CW-1.95, .2, 1.1), ('headlet', CW-1.62, -.3, .9), ('figure', 1.50, .3, .9), ('turtle', 2.02, -.5, .8)): P.item(k_, (x_, CD+.24, 1.005), a_, k=s_)
     P.hook(4.572, 3.511, 2.858); P.put(fittings.leaning, (CW-.12, 1.55, 0), -math.pi/2, n=4, seed=5); P.put(fittings.leaning, (.12, 1.3, 0), math.pi/2, n=3, seed=6); P.put(fittings.garments, (.13, 2.0, 2.0), math.pi/2, L=1.1, what=(('dun', .9), ('straw', .75)), seed=36); P.put(fittings.oil_lamp, (CW+.02, 3.6, 1.0), -math.pi/2); P.put(fittings.oil_lamp, (1.38, CD-.02, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD-.02, 1.0), 0.); P.put(fittings.stock, (8.1, 5.35, 0), -math.pi/2, kind='crates', n=2, seed=12); P.put(fittings.stock, (.50, 5.40, 0), math.pi/2, kind='jars', n=2, seed=13); P.put(ruins.grit, (1.2, 1.2, 0), 0., w=1.8, d=1.4, n=50, seed=4); P.put(ruins.grit, (CW-1.4, 2.0, 0), 1., w=1.6, d=1.4, n=40, seed=5)
-    P.views = {'in the cave': ((5.6, .8, 1.65), (2.9, 5.6, 1.0), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
+    P.views = {'in the cave': ((5.6, .8, 1.65), (2.9, 5.6, 1.0), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16), 'the bedside niche': ((1.85, 3.19, 1.53), (0., 3.6, 1.27), 32)}; return P
 
 
 HW, HD = 7*U, 8*U

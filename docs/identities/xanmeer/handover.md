@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — QuarryCave paving rebuilt in ruins.py and pit.py. Next frame the recesses and add a close view.
+**In hand** — QuarryCave second record clean. Draw both diagonals and the bedside niche. Review all changed squares.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
