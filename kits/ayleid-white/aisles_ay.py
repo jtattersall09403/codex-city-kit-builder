@@ -80,6 +80,8 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
     inset=w-g.uniform(.004,.007)
     # Local wear must never change the sequence used to place the next book.
     wear=np.random.default_rng(int(1e10*inset))
+    flat=abs(axes[0,2])>.9
+    exposed=axes[1,1]<0
     rim=[(.02,.025),(.98,.025),(.98,.06),(.02,.06)]
     for hand in (-1,1):
         # Each corner is worn back separately. A narrow inner lip casts
@@ -99,9 +101,25 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
             if outline[j,0]==outline[j-1,0]==d:
                 continue
             tint=hue*g.uniform(.64,1.34)
-            if np.all(outline[[j-1,j],0]<0):
+            fore_edge=max(outline[j-1,0],outline[j,0])<0
+            if fore_edge:
                 tint=tint*.56+np.array([.58,.37,.21])
-            panel([inner[j-1],inner[j],outer[j],outer[j-1]],cover,tint,rim)
+            # A folded dog-ear turns inwards. Only the thin, abraded tip
+            # bends, leaving the broad board and its bearing plane intact.
+            if detailed and (flat or exposed) and fore_edge and outline[j,0]!=outline[j-1,0]:
+                tip=(outer[j-1]+outer[j])*.5
+                corner=[-d,h if tip[2]>h/2 else 0.]
+                tip[1:]+=wear.uniform(.35,.81)*(corner-tip[1:])
+                tip[0]-=hand*wear.uniform(.001,.004)
+                back=tip.copy()
+                back[0]-=hand*(w-inset)*.44
+                mark=.022+.956*(tip[1:]+[d,0])/[2*d,h]
+                panel([outer[j-1],tip,outer[j]],cover,tint,[uv[j-1],mark,uv[j]])
+                panel([inner[j],back,inner[j-1]],cover,hue*.56,[uv[j],mark,uv[j-1]])
+                panel([inner[j-1],back,tip,outer[j-1]],cover,tint*1.38,rim)
+                panel([back,inner[j],outer[j],tip],cover,tint*.72,rim)
+            else:
+                panel([inner[j-1],inner[j],outer[j],outer[j-1]],cover,tint,rim)
 
     # Folded sections extend unevenly past one another at the cut edge.
     steps=5 if w>.04 else 4
@@ -160,54 +178,52 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
                 panel(points,1,tint,uv)
         prev,last=edge,u
 
-    # The endcaps enclose a convex back. Two raised sewing supports follow
-    # its arc, wearing through on the crown before the shoulders.
-    if detailed and (axes[1,1] < 0 or abs(axes[0,2])>.9):
-        # A few thin leaves lift free from the signatures. Interpolate
-        # the neighbouring section depths so their roots stay buried.
-        for j in range(7):
-            k=wear.integers(0,steps)
-            x,cut,lo,hi,_=sections[k]
+    if detailed and exposed:
+        # Slit leaves at different depths in the gathering. Set both ends
+        # back into the paper. A narrow nick divides the two loose tips.
+        for j in range(6):
+            k=wear.integers(steps)
+            x,cut,*_=sections[k]
             x1,cut1,*_=sections[k+1]
-            x=.5*(x+x1)
-            z=wear.uniform(.09,.73)*h
-            size=wear.uniform(.066,.18)*h
-            # Set a frayed triangle into the fold. Only the fine outer
-            # rim lifts into the light, tapering towards its broken corner.
+            x+=(x1-x)*wear.uniform(.21,.79)
             y=min(cut,cut1)
-            side=(-1)**j
-            root=np.array([x,y+.013,z])
-            end=root+[0.,0.,size]
-            tip=np.array([x+.0008*side,y-wear.uniform(.002,.007),
-                          z+size*wear.uniform(.23,.85)])
-            bend=(tip+end)*.5+[.00048*side,-.003,.001]
-            for a in ([root,tip,bend],[root,bend,end]):
-                uv=[(.36,.22),(.371,.35),(.38,.72)]
-                panel(a,1,paper*wear.uniform(.91,1.24),uv)
-                panel(a[::-1],1,paper*.85,uv[::-1])
-        # On flat stacks the head and tail are visible as well. Separate
-        # leaves there too, with one corner dog-eared under the next.
-        if abs(axes[0,2])>.9:
-            for i in range(1,steps,2):
-                x,cut,lo,hi,_=sections[i]
-                for sign in (-1,1):
-                    lip_z=hi if sign>0 else lo
-                    length=wear.uniform(.047,.133)
-                    start=cut+wear.uniform(.008,.046)
-                    rise=wear.uniform(.002,.007)
-                    for j in range(4):
-                        u=.024+.952*j/4
-                        v=.024+.952*(j+1)/4
-                        def edge(t,free):
-                            y=start+t*length
-                            if not free:
-                                return [x,y,lip_z-sign*.016]
-                            curl=.002*math.sin(t*math.pi)
-                            return [x+curl*sign,y,lip_z+sign*(rise+curl-.016*t**4)]
-                        face=[edge(u,False),edge(v,False),edge(v,True),edge(u,True)]
-                        uv=[(.371,u),(.371,v),(.378,v),(.378,u)]
-                        panel(face,1,paper*1.07,uv)
+            z=wear.uniform(.09,.62)*h
+            length=wear.uniform(.14,.32)*h
+            rise=wear.uniform(.0015,.005)
+            drift=wear.uniform(.0006,.0018)*(-1)**j
+            notch=wear.uniform(.31,.66)
+            profile=[(0.,.017,0.),(notch-.19,-rise,.6),
+                     (notch,-rise*.25,.24),(notch+.09,-rise*.78,1.),(1.,.017,0.)]
+            edge=np.array([[x+drift*f,y+offset,z+t*length] for t,offset,f in profile])
+            uv=np.column_stack((.35+edge[:,1]-y,.034+.926*edge[:,2]/h))
+            for ids in ([0,1,2],[0,2,4],[2,3,4]):
+                panel(edge[ids],1,paper*wear.uniform(.91,1.28),uv[ids])
+                panel(edge[ids[::-1]],1,paper*.75,uv[ids[::-1]])
+    if detailed and flat:
+        # The head and tail show in the stack even with the fore-edge
+        # hidden. Stagger the free tips and curl them into the next leaf.
+        for i in range(1,steps,2):
+            x,cut,lo,hi,_=sections[i]
+            for sign in (-1,1):
+                lip_z=hi if sign>0 else lo
+                length=wear.uniform(.047,.133)
+                start=cut+wear.uniform(.008,.046)
+                rise=min(wear.uniform(.002,.007),h-hi if sign>0 else lo)
+                split=wear.uniform(.18,.52)
+                curl=wear.uniform(.001,.003)*sign
+                for t,f in ((0.,-.5),(split,1.),(split+.12,.34),(1.,-.76)):
+                    y=start+t*length
+                    u=.024+.952*t
+                    root=[x,y,lip_z-sign*.016]
+                    tip=[x+curl*f,y,lip_z+sign*rise*f]
+                    if t:
+                        face=[base,root,tip,last_tip]
+                        uv=[(.371,v),(.371,u),(.378,u),(.378,v)]
+                        panel(face,1,paper*1.11,uv)
                         panel(face[::-1],1,paper*.68,uv[::-1])
+                    base,last_tip,v=root,tip,u
+
+    # The endcaps enclose a convex back.
     arc=np.array([[w,d,0],[w*.65,d+.011,0],[0,d+.015,0],[-w*.65,d+.011,0],[-w,d,0]])
     panel([arc[4],arc[0],arc[0]+[0,0,h],arc[4]+[0,0,h]],0,hue*.54,rim)
     for z,order in ((0,[4,3,2,1,0]),(h,[0,1,2,3,4])):
@@ -221,13 +237,33 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
     tint=hue*wear.uniform(.74,1.19)
     if wear.random()<.39:
         top,bottom=bottom,top
+    # Repeat the board die in shorter fields on long, narrow backs.
+    # A mirrored pair can meet at the tooling line without a texture seam.
+    fields=[(0.,h,bottom,top)]
+    if detailed and not exposed:
+        # The centres of neighbouring flat volumes lie 58–93 mm apart.
+        # Each crosses one or two divisions of the three-die cycle.
+        die=int(foot[2]//.056)%3 if flat else wear.integers(3)
+        if die==2:
+            stamp=wear.choice([2,3])
+            split=h*wear.uniform(.41,.59)
+            fields=[(0.,split,.033,.953),(split,h,.953,.033)]
+        elif die==1:
+            stamp=wear.choice([2,3])
+            fields=[(0.,h,.035,.965)]
+        else:
+            stamp=0
     for j in range(4):
         a,b=arc[j:j+2]
         lo=.022+.239*j
         hi=lo+.239
-        panel([a,b,b+[0,0,h],a+[0,0,h]],stamp,tint,[(lo,bottom),(hi,bottom),(hi,top),(lo,top)])
+        for start,end,v0,v1 in fields:
+            panel([a+[0,0,start],b+[0,0,start],b+[0,0,end],a+[0,0,end]],
+                  stamp,tint,[(lo,v0),(hi,v0),(hi,v1),(lo,v1)])
     for z in g.choice([.13,.32,.69,.86],size=2 if w>.035 else 1,replace=False):
         # Leather sewing bands retain different amounts of leaf.
+        if detailed:
+            z+=wear.uniform(-.047,.047)
         width=wear.uniform(.003,.006)
         gilding=wear.uniform(.22,.92)
         gold=np.array([1.25,.89,.39])*gilding+hue*(1-gilding)
@@ -238,7 +274,11 @@ def _binding(m,g,foot,axes,w,d,h,row,cover,hue,paper, *, detailed=False):
             a,b=arc[j:j+2]+[0,0,z*h]
             c,e=ridge[j:j+2]
             panel([a-[0,0,width],b-[0,0,width],e,c],0,hue*.71,rim)
-            panel([c,e,b+[0,0,width],a+[0,0,width]],1,gold,
+            foil=gold
+            if detailed:
+                loss=wear.uniform(.18,.71) if j in (1,2) else wear.uniform(.03,.24)
+                foil=gold*(1-loss)+hue*.48*loss
+            panel([c,e,b+[0,0,width],a+[0,0,width]],1,foil,
                   [(.38,.4),(.62,.4),(.62,.43),(.38,.43)])
     m.tris(CODEX,np.asarray(faces)@axes+foot,np.asarray(maps),np.asarray(tones))
 

@@ -424,12 +424,62 @@ def crown(w=3.05, h=3.10):
     return m
 
 
+def _sill(m):
+    """The surviving centre flags carry the walking line across a broken sill."""
+    from stock import FLOOD
+    import bloom_ay as B
+    g=bays.rng("reed doorstep")
+    # The split runs through the outer nosing only. The centre still bears
+    # on the flat solid and stands at the old door datum.
+    for j,(lo,hi) in enumerate(zip((-1.34,-.82,-.24,.41,.89),(-.82,-.24,.41,.89,1.34))):
+        x=np.linspace(lo+.003,hi-.003,10)
+        y=1.38-.31*(abs(x)/1.34)**3-.046*np.sin(7*x)
+        y-=g.uniform(.0,.045,len(x))
+        y[g.integers(1,9)]-=g.uniform(.044,.162)
+        if j in (0,4):
+            y-=.118
+        height=.017-.004*np.sin(11*x)-g.uniform(0,.002,len(x))
+        deck=[]
+        for d,z in ((-.67,0),(.39,.001),(.66,.001)):
+            deck.append(np.stack([x,0*x+d,height+z],1))
+        for d,z in ((-.07,-.001),(-.019,-.004),(0.,-.02),(.005,-.051),(-.028,-.082),(-.01,-.31)):
+            deck.append(np.stack([x,y+d,height+z],1))
+        p=np.stack(deck)
+        distance=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=2).mean(1))]
+        uv=np.stack(np.meshgrid(x/4+j*.3,distance/4),2)
+        shade=np.outer([.44,.68,.72,.76,.84,.65,.53,.33,.24],g.uniform(.89,1.,len(x)))
+        shade[:,[0,-1]]*=.61
+        m.grid(FLOOD,p,uv,shade)
+        for i in (0,-1):
+            q=p[:,i,:]
+            m.poly(FLOOD,np.vstack((q,[x[i],-.67,-.29]))[::1 if i==0 else -1],col=.39)
+        reach=y.mean()
+        m.solid(((lo+hi)/2,(reach-.67)/2,-.13),(hi-lo,.67+reach,.296))
+        # Broken line of bronze rosettes under the arch.
+        if j in (1,2,3):
+            centre=np.array([(lo+hi)/2,.485,np.interp((lo+hi)/2,x,height)+.001])
+            a=np.arange(10)*math.tau/10
+            rim=centre+np.stack([.038*np.cos(a),.038*np.sin(a),.006+0*a],1)
+            for i in range(10):
+                m.quad(BRONZE.mat,rim[i-1]-[0,0,.018],rim[i]-[0,0,.018],
+                       rim[i],rim[i-1],col=.64)
+            m.poly(BRONZE.mat,rim,col=.85)
+            for k in range(6):
+                a=k*math.pi/3
+                if j==3 and k in (0,5):
+                    continue
+                tip=centre+[.18*math.cos(a),.118*math.sin(a),0.]
+                B.folio(m,centre,tip,[0,0,1],.033,.013,.002,BRONZE.mat,.78,n=5,shallow=True)
+    # A buried bed closes the narrow joints.
+    slab(m,PAVE,-1.33,-.67,1.33,.742,-.28,-.012,.01,.35)
+
+
+
 def throat():
     """Stone surround for a tunnel cut into the mound. The entrance faces +Y."""
     m = bays.wall("door")
     slab(m,TRIM,-1.79,-.8,1.79,.1,4.44,4.73,.082,row=bays.band("script"),under=True)
-    slab(m,PAVE,-1.34,-.67,1.34,1.38,-.28,.018,.036)
-    m.solid((0.,.355,-.13),(2.68,2.05,.296))
+    _sill(m)
     # Deep haunches keep the stone gateway tied back into the fallen dome.
     for sign in (-1,1):
         x,y = sorted((sign*1.45,sign*1.96))
@@ -863,7 +913,12 @@ def shingle(m, grid, g, x, y, size, mat, tone):
     for i in range(n):
         j=(i+1)%n
         a,b,c=rings
-        m.quad(SILT,a[i],a[j],b[j],b[i],col=damp)
+        # At pebble scale the lower bevel is buried. Carry its dark
+        # contact colour on a single sloping face instead.
+        if size<.138:
+            b=a
+        else:
+            m.quad(SILT,a[i],a[j],b[j],b[i],col=damp)
         m.quad(mat,b[i],b[j],c[j],c[i],col=tone*np.array([.37,.37,.74,.84]))
         m.poly(mat,[c[i],c[j],top],col=tone*g.uniform(.72,1.01))
 
@@ -1044,17 +1099,20 @@ def shell_roots(hand, seed=71, *, index=0):
     cover=bays.m_cover(m)
     g=bays.rng(f"split root {seed} {hand}")
     step=math.pi/20
-    def point(a,z,r):
+    def point(a,z,r,lift=0.):
         # Offset the wood from the chord of the nearest gore.
         angle=a*step
         span=math.cos(.5*step)/math.cos((a%1-.5)*step)
         h=max(0,z-6.65)
         rad=8.7*math.sqrt(max(0.,1-(h/7.743)**2))*span
         rise=max(math.exp(-((z-b)/.32)**4) for b in (2.45,6.51))
-        seam=math.exp(-(math.sin(math.pi*a)*3.)**2)
+        seam=math.exp(-(math.sin(math.pi*a)*1.86)**4)
         d=roots.direction(angle)
         d[0]*=hand
-        return d*(rad+.094+.119*rise+.082*seam+.62*r)+[0,0,z]
+        # On the dome the tallest leaves sit in the middle of the
+        # stone panels. Allow for the increasing pitch towards the hem.
+        leaf=min(1.,h/.47)*(1.+.056*h)*math.sin(math.pi*a)**2
+        return d*(rad+.132+.102*rise+.092*seam+.094*leaf+.62*r+lift)+[0,0,z]
     i=index
     a,row,t,u,z,radii=_root_path(hand,i)
     trunk=np.stack([point(x,h,r) for x,h,r in zip(u,z,radii)])
@@ -1069,38 +1127,54 @@ def shell_roots(hand, seed=71, *, index=0):
     for handoff in (0,1):
         # Young roots cling to either side of the parent, then seek a
         # mortar joint on their own. Each thins into the paving.
-        v=u+(.139+.123*np.sin(10*t+i))*(-1)**handoff*np.minimum(1.,4*t)
+        drift=.127+.186*np.sin(15*t+i+handoff)+.059*np.sin(28*t+hand)
+        v=u+drift*(-1)**handoff*np.minimum(1.,6*t)
         v=np.maximum(.03,v)
         r=(.061-.017*handoff)*(1.-.94*t)
-        runner=np.stack([point(x,h,w) for x,h,w in zip(v,z,r)])
-        runner[0]=trunk[1]
+        lift=.118*np.exp(-(drift/.105)**2)
+        runner=np.stack([point(x,h,w,b) for x,h,w,b in zip(v,z,r,lift)])
+        runner[0]=trunk[0]
         roots._root(cover,runner,r,6,1.7*i+handoff,1.52)
+    def lateral(origin,course,level,radius,f,phase):
+        # Rise over the high parts of the carving, then tuck the hairline
+        # tip into the stone. Leave a little daylight at crossing points.
+        lift=.053+.042*np.sin(8*f+phase)-.334*f**9
+        path=np.stack([point(x,h,w,b) for x,h,w,b in zip(course,level,radius,lift)])
+        path[0]=origin
+        return path
+    forks=bays.rng(f"shell forks {hand} {seed} {i}")
     for j,k in enumerate((1,8,14,21,28,34,40)):
-        f=np.linspace(0.,1.,14)
+        f=np.linspace(0.,.69,6)
         side=(-1)**(i+j)
-        v=np.maximum(.038,u[k]+side*f*g.uniform(.43,1.13)+.077*np.sin(10*f))
+        phase=a+j*2.39
+        reach=g.uniform(.43,1.13)
+        if u[k]<.45:
+            side=1
+        bend=.103*np.sin(7*f+phase)-.029*np.sin(13*f)
+        v=np.maximum(.038,u[k]+side*(f*reach+bend*np.minimum(1.,4*f)))
         heights=z[k]-f*g.uniform(1.17,2.45)+.096*np.sin(8*f)
-        r=.078*(1-.94*f)
-        branch=np.stack([point(x,h,w) for x,h,w in zip(v,heights,r)])
-        branch[0]=trunk[k]
-        roots._root(cover,branch,r,6,a+j,1.27)
-        twig=np.stack([point(x,h,w) for x,h,w in zip(
-            np.maximum(.015,v[6]-side*.51*f),heights[6]-.94*f,.037*(1-.95*f))])
-        twig[0]=branch[6]
-        roots._root(cover,twig,.037*(1-.95*f),5,j+hand,1.18)
+        r=.078*(1-.96*f)**1.23
+        branch=lateral(trunk[k],v,heights,r,f,phase)
+        # Keep all six rings on this crotch. Attach the offshoots at
+        # the centres of the eased bark rings so they never float free.
+        joints=roots._root(cover,branch,r,6,a+j,1.27).mean(axis=1)
         out=unit(trunk[k]*[1,1,0])
-        for q in (1,4,6):
-            roots._ivy(m,g,branch[q]+.039*out,out,g.uniform(.23,.47),g.uniform(.26,.94))
-        if j in (1,3,5):
-            # Fine lateral roots seek another crack below this fork.
-            for direction in (-1,1):
-                w=np.linspace(0.,1.,9)
-                uu=np.maximum(.028,v[8]+direction*(.28*w+.051*np.sin(7*w)))
-                zz=heights[8]-.84*w+.087*np.sin(w*7+direction)
-                rr=.022*(1.-.91*w)
-                finger=np.stack([point(x,h,r) for x,h,r in zip(uu,zz,rr)])
-                finger[0]=branch[8]
-                roots._root(cover,finger,rr,5,a+j+direction,.87)
+        for q in (1,2,3):
+            roots._ivy(m,g,joints[q]+.039*out,out,g.uniform(.23,.47),g.uniform(.26,.94))
+        # A returning shoot crosses behind the main fork. Two finer
+        # strands split away at different heights and wind back into it.
+        shoots=((2,-side,.041,16),(3,side,.025,10),(4,-side,.021,8),(5,side,.019,8))
+        for q,direction,size,steps in shoots:
+            w=np.linspace(0.,1.,steps)
+            turn=forks.uniform(-math.pi,math.pi)
+            length=forks.uniform(.68,1.47)*(size/.034)**.5
+            wave=.087*(np.sin(6*w+turn)-math.sin(turn))+.021*np.sin(12*w)
+            uu=np.maximum(.019,v[q]+direction*(forks.uniform(.14,.56)*w+wave))
+            zz=heights[q]-length*w+.049*np.sin(7*w)
+            rr=size*(1.-.96*w)**1.06+.001
+            origin=joints[q] if q<5 else .91*joints[5]+.09*joints[4]
+            finger=lateral(origin,uu,zz,rr,w,turn)
+            roots._root(cover,finger,rr,4,phase+q,1.17)
     return m
 
 
@@ -1246,31 +1320,64 @@ def carved_web(index, height=6.65):
         pattern=(index*3+j)%5
         skew=.043*math.sin(index+j*4)
         origin=point(.5+skew,.085,.014)
-        for sign in (-1,1):
-            for slot in range(2):
-                clipped=(pattern==0 and sign<0 and slot==1) or (pattern==3 and sign>0)
-                if pattern==3 and slot==1 and sign>0:
-                    continue
-                v=(.29 if clipped else .41+.31*slot)+.043*math.sin(sign*index+j)
-                tip=point(.5+sign*(.31-.12*slot)+skew,v,.053)
-                bloom.folio(m,origin,tip,outward,.122,.13,.065,FLOOD,g.uniform(.77,.91),6)
-            # A second cut sits within the first pointed frame.
-            extent={(2,1):.65,(3,1):.34,(0,-1):.57}.get((pattern,sign),1.)
-            t=np.linspace(0.,extent,10)
-            arc=np.stack([point(.5+sign*.354*math.sin(math.pi*q**.89),.08+.79*q,.034) for q in t])
-            bloom.bead(m,arc,.032,FLOOD,outward,.74,n=5)
-        if pattern in (0,2,3):
-            # Flecks of stone on the scar where the short branch broke.
-            hand=-1 if pattern==0 else 1
-            for k in range(2):
-                q={0:.57,2:.65,3:.34}[pattern]+g.uniform(-.074,.087)
-                position=point(.5+hand*.354*math.sin(math.pi*q**.89),.08+.79*q,.005)
-                bays.block(m,position,g,g.uniform(.047,.129),FLOOD,g.uniform(.42,.83))
         if pattern in (1,4):
-            for sign in (-1,1):
-                bloom.folio(m,origin,point(.5+sign*.071,.798,.039),outward,.083,.164,.042,n=7)
+            # Alternate the tall reed with a cupped, open flower. A ring
+            # of paired petals catches light on opposite sides of its eye.
+            centre=point(.5,.52,.068)
+            phase=.47*index+1.12*j
+            for k in range(8):
+                a=phase+k*math.pi/4
+                if pattern==4 and k in (1,2):
+                    continue
+                scale=1. if k%2 else .76
+                tip=point(.5+.313*scale*math.sin(a),.52+.34*scale*math.cos(a),.018)
+                bloom.folio(m,centre-.045*outward,tip,outward,.091 if k%2 else .072,
+                            .14*scale,.045,FLOOD,g.uniform(.72,.99),n=6,shallow=True)
+            a=np.linspace(0.,math.tau,13)
+            bead=np.stack([point(.5+.072*math.sin(q),.52+.073*math.cos(q),.139) for q in a])
+            bloom.bead(m,bead,.045,FLOOD,outward,.81,n=6)
+            # Bed the eye back through the tips. Its centre is a shallow
+            # cup with an undercut wall, chipped around the rim.
+            bed=bead-.224*outward
+            for k in range(12):
+                bays.toward(m,FLOOD,[bed[k],bed[k+1],bead[k+1],bead[k]],
+                            bead[k]+bead[k+1]-centre,.61)
+            jag(m,FLOOD,bead[:-1],outward,g,.047,.71)
+            for hand in (-1,1):
+                t=np.linspace(0.,1.,11)
+                strand=np.stack([point(.5+hand*.36*math.sin(v*math.pi),.071+.857*v,.013) for v in t])
+                bloom.bead(m,strand,.045 if pattern==1 else .028,FLOOD,outward,.69,n=5)
         else:
+            for sign in (-1,1):
+                for slot in range(2):
+                    clipped=(pattern==0 and sign<0 and slot==1) or (pattern==3 and sign>0)
+                    if pattern==3 and slot==1 and sign>0:
+                        continue
+                    v=(.29 if clipped else .41+.31*slot)+.043*math.sin(sign*index+j)
+                    tip=point(.5+sign*(.31-.12*slot)+skew,v,.053)
+                    bloom.folio(m,origin,tip,outward,.122,.13,.065,FLOOD,g.uniform(.77,.91),6)
+                # A second cut sits within the first pointed frame.
+                extent={(2,1):.65,(3,1):.34,(0,-1):.57}.get((pattern,sign),1.)
+                t=np.linspace(0.,extent,10)
+                arc=np.stack([point(.5+sign*.354*math.sin(math.pi*q**.89),.08+.79*q,.034) for q in t])
+                bloom.bead(m,arc,.032,FLOOD,outward,.74,n=5)
+            if pattern in (0,2,3):
+                # Flecks of stone on the scar where the short branch broke.
+                hand=-1 if pattern==0 else 1
+                for k in range(2):
+                    q={0:.57,2:.65,3:.34}[pattern]+g.uniform(-.074,.087)
+                    position=point(.5+hand*.354*math.sin(math.pi*q**.89),.08+.79*q,.005)
+                    bays.block(m,position,g,g.uniform(.047,.129),FLOOD,g.uniform(.42,.83))
             bloom.folio(m,origin,point(.5,.867,.038),outward,.105,.183,.056,n=7)
+        if pattern in (0,3):
+            # A fracture in the field branches into the moulding.
+            # Keep most of its length buried. The chipped bed shows
+            # through only between the raised leaves.
+            cut=bays.rng(f"fissure {index} {j}")
+            sign=1 if pattern==3 else -1
+            path=np.stack([point(.5+sign*(.47-.34*t+cut.uniform(-.044,.044)),
+                                 .982-.57*t,.006+cut.uniform(-.011,.008)) for t in np.linspace(0,1,12)])
+            bloom.bead(m,path,.018,FLOOD,outward,.27,n=4,taper=np.linspace(1.,.21,12))
         if j==last-1:
             for k in range(4):
                 u=g.uniform(.15,.85)

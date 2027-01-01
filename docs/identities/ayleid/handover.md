@@ -16,6 +16,8 @@ The clean build and full test suite passed on the current geometry at 20857d745.
 
 **Review status.** The earlier 2,352 px tests of the current geometry passed both Gandranen spaces. The lead requested 2,560 px. New readers assessed the renders at that width, marking both short. Use the current readings below. The change is in the comparison and reader, with the same models and placements.
 
+**1 January work in progress.** New dome carving, roots, sill and bindings are under review. The previous verified source and scores below remain the review baseline until the next export. All 111 stock tests and both routes passed.
+
 ## Independent readings
 
 Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre, Aransel and Vanua Nen pairs pass.

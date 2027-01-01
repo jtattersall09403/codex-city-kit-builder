@@ -132,7 +132,17 @@ def rib(length=4.6, depth=.82, pitch=.15, roll=.27, radius=7.7, seed=0):
             # both lips. Use the dressed surface itself as the support.
             moss=bays.rng(f"wet arris {j}")
             for a,b in ((k-1,k+1),(k+1,k+3)):
-                _seam_moss(m,moss,ring[a:b,10::-1],out[start+a])
+                # Follow the actual dressed arris with short tongues
+                # of lichen. Taper the distal edge back into the stone.
+                bed=ring[a:b,9:0:-1]
+                along=np.linspace(0.,1.,6)[:,None,None]
+                reach=moss.uniform(.27,.93,(1,9,1))
+                f=along*reach
+                if a<k:
+                    f=1.-f
+                patch=bed[0]*(1.-f)+bed[1]*f
+                patch-=out[start+a]*(.014*along**8+.004*(1.-along)**5)
+                _seam_moss(m,moss,patch if a>k else patch[::-1],out[start+a])
                 tint[a:b,1:10]*=.75
             for i in (k,k+1):
                 for q in (2,8):

@@ -1028,3 +1028,31 @@ def test_path_toe_follows_the_actual_bank(kit):
     height=[z-library.height_at(grid,x,y) for x,y,z in unique]
     assert -.04<min(height)<0<max(height)<.075
     assert not toe.boxes
+
+
+def test_gandranen_sill_retains_door_datum(kit):
+    import library_ay as library
+    from stock import FLOOD
+    m=library.Mesh()
+    library._sill(m)
+    assert len(m.boxes)==5
+    for x,y,z,w,d,h,_ in m.boxes:
+        assert z+h*.5==pytest.approx(.018)
+        assert y-d*.5==pytest.approx(-.67)
+        assert .84<y+d*.5<1.4
+    p=m.merged()[FLOOD][0]
+    # The five flags stay within a centimetre of the support. Their
+    # eroded nosing falls away only after the door's walkable centre.
+    deck=p[np.all(p[...,2]>.008,axis=1) & (np.ptp(p[...,0],axis=1)>0)]
+    assert len(deck)>=5*9*2*3
+    assert abs(deck[...,2]-.018).max()<.01
+    assert np.all(np.cross(deck[:,1]-deck[:,0],deck[:,2]-deck[:,0])[:,2]>0.)
+
+
+@pytest.mark.parametrize("bay",[0,1,2,3,4,15,16,17,18,19])
+def test_raised_web_relief_fits_single_model(kit,bay):
+    import library_ay as library
+    m=library.carved_web(bay)
+    assert 0<m.count<5600
+    for p,uv,tint,_ in m.merged().values():
+        assert all(np.isfinite(q).all() for q in (p,uv,tint))
