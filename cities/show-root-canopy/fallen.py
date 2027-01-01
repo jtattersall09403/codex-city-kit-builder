@@ -43,7 +43,7 @@ def outside():
     for x_, k_ in PORTS:          # the same knot-holes as the hall has inside
         c_ = np.array([x_, 1.0+k_*.1, z0+.75])
         o_ = rk.unit(np.array([0, k_, .30]))
-        T = np.concatenate([np.asarray(p[0]) for p in M.parts[rk.STRAND][:1]])
+        T = np.concatenate([np.asarray(p[0]) for p in (M.parts.get(rk.BARK) or M.parts[rk.STRAND])[:1]])
         near = np.linalg.norm((T.reshape(-1, 3)-c_)*(1, 0, 0), axis=1) < 1.6
         V = T.reshape(-1, 3)[near]
         d_ = (V-c_) @ o_

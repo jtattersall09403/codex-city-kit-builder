@@ -18,8 +18,8 @@ BONE = np.array([1.5, 1.42, 1.20])
 def blob(x, y, r, seed=1, long=1., turn=0.):
     """The outline of a pool: round, drawn out `long` times along `turn`, with bays in it."""
     p = rk.rng(seed).uniform(0, 6.28, 3)
-    a = np.linspace(0, 2*math.pi, 57)[:-1]
-    k = r*(1+.16*np.sin(2*a+p[0])+.10*np.sin(3*a+p[1])+.06*np.sin(5*a+p[2]))
+    a = np.linspace(0, 2*math.pi, 73)[:-1]
+    k = r*(1+.16*np.sin(2*a+p[0])+.10*np.sin(3*a+p[1])+.06*np.sin(5*a+p[2])+.055*np.sin(8*a+p[0]*2)+.035*np.sin(13*a+p[1]*3))
     X, Y = k*np.cos(a)*long, k*np.sin(a)
     return np.column_stack([x+X*math.cos(turn)-Y*math.sin(turn), y+X*math.sin(turn)+Y*math.cos(turn)])
 
@@ -49,7 +49,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[0, :, :2] = 1.6*unit(P-c)
     N[1, :, :2] = .9*unit(P-c)
     N[2, :, :2] = .35*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([.46, .38, .27, .22, .19, .17, .16])[:, None], n, 1)[..., None], 3, -1)
+    c_ = np.repeat(np.repeat(np.array([.50, .40, .26, .17, .12, .10, .09])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 

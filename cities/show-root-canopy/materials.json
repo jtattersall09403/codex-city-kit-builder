@@ -18,7 +18,7 @@
   "by": "goods.goods"
  },
  "RooStrand": {
-  "by": "root.strand"
+  "by": "root.sinew"
  },
  "RooMud": {
   "by": "root.mud"
@@ -58,5 +58,11 @@
  },
  "RooStone": {
   "by": "stone.rock"
+ },
+ "RooFur": {
+  "by": "fur.fur"
+ },
+ "RooBark": {
+  "by": "root.sinew"
  }
 }

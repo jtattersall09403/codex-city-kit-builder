@@ -111,7 +111,7 @@ def outside():
             return np.array([x, y, float(g(x, y))]), n_
         return f
     hang.rootlets(BF, bank(-14.5, -2.7), 34, 61, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.10)
-    hang.rootlets(BF, bank(2.7, 16.5), 37, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
+    hang.rootlets(BF, bank(2.7, 16.5), 34, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
     P.put("BankFace", 0, 0, 0, 0, "fine roots over the cut of the bank", BF, True)
     P.put("BankLip", 0, 0, 0, 0, "turf over the cut bank, and the roots that hang from under it", LIP, True)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)

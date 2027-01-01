@@ -50,16 +50,18 @@ def rail(M, P, high=1.0, every=1.7, seed=1, gaps=(), lash_=True):
             p = at(q)
             h = high*g.uniform(.96, 1.10)
             t = p+(g.uniform(-.04, .04), g.uniform(-.04, .04), h)
-            pole(M, p-(0, 0, .30), t+(0, 0, .10), .050, g.uniform(.65, .9), 5)
+            pole(M, p-(0, 0, .30), t+(0, 0, .10), g.uniform(.050, .066), g.uniform(.65, .9), 7)
+            if lash_:
+                craft.bind(M, t-(0, 0, .01), (0, 0, 1.), .062, 3, FIBRE, .013)
             T.append(t)
-        for dz, r, w in ((0, .042, 0), (-.40, .017, 1)):
+        for dz, r, w in ((0, .046, 0), (-.40, .021, 1), (-.68, .019, 1)):
             Q = [T[0]+(0, 0, dz)]
             for u, v in zip(T, T[1:]):
                 Q += [(u+v)/2+(0, 0, dz-.05-.04*w), v+(0, 0, dz)]
             if w:
-                rk.wand(M, spline(Q, len(Q)*2), r, row="rope", sides=4, col=.8)
+                rk.wand(M, spline(Q, len(Q)*2), r, row="rope", sides=5, col=.8)
             else:
-                tube(M, spline(Q, len(Q)*2), [r, r*.9, r], 5, STRAND, LIVE*.9, tip=False)
+                tube(M, spline(Q, len(Q)*3)+np.array([0, 0, 1.])*(.018*np.sin(np.arange(len(Q)*3)*1.9+seed))[:, None], [r, r*.85, r*1.1, r*.9, r], 7, STRAND, LIVE*.9, tip=False)
         for u, v in zip(T, T[1:]):
             m, d = (u+v)/2, v-u
             M.solid((m[0], m[1], m[2]-high/2+.05), (np.hypot(*d[:2]), .10, high+abs(d[2])), math.atan2(d[1], d[0]))
@@ -196,13 +198,16 @@ def bridge(a, b, wide=1.15, sag=None, seed=1, cut=None, high=1.0):
     m = max(6, n//3)
     Q = line(np.linspace(0, 1, m+1))
     for k in (-1, 1):
-        rk.wand(M, Q+s*k*(wide/2-.10)-(0, 0, .065), .028, row="rope", sides=5, col=.75)
+        rk.wand(M, Q+s*k*(wide/2-.10)-(0, 0, .070), .034, row="rope", sides=6, col=.75)
         h = high*(1-.12*np.sin(np.linspace(0, math.pi, m+1)))[:, None]
         H = Q+s*k*(wide/2+.10)+np.array([0, 0, 1.])*h
-        rk.wand(M, H, .026, row="rope", sides=5, col=.85)
-        rk.wand(M, Q+s*k*(wide/2+.06)+np.array([0, 0, 1.])*h*.5, .015, row="rope", sides=4, col=.75)
+        rk.wand(M, H, .036, row="rope", sides=6, col=.85)
+        rk.wand(M, Q+s*k*(wide/2+.06)+np.array([0, 0, 1.])*h*.5, .020, row="rope", sides=5, col=.75)
         for i in range(m+1):
-            rk.wand(M, [Q[i]+s*k*(wide/2-.10)-(0, 0, .08), H[i]], .013, row="rope", sides=3, col=.8)
+            rk.wand(M, [Q[i]+s*k*(wide/2-.10)-(0, 0, .09), (Q[i]+H[i])/2+s*k*(wide/4-.01+g.uniform(-.02, .03)), H[i]+(0, 0, .02)], .017, row="rope", sides=4, col=.8)
+            if 0 < i < m:          # knotted round the hand rope
+                f_ = unit(H[min(i+1, m)]-H[i-1])
+                craft.bind(M, H[i], f_, .038, 2, FIBRE, .012)
         for e in (0, -1):          # the posts it is tied to
             if cut and e:
                 continue

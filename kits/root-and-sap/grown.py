@@ -479,10 +479,10 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]*flat
     k = 1/math.cos(math.pi/sides)**.5       # as thick as the round it stands for
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    if mat in (STRAND, "SpoFlesh") and sides >= 7 and len(P) > 4:          # sinews that wind along it and knots where it was hurt: a smooth pipe is no root
+    if mat in (STRAND, "RooBark", "SpoFlesh") and sides >= 7 and len(P) > 4:          # sinews that wind along it and knots where it was hurt: a smooth pipe is no root
         q_ = s[:, None]/max(float(R.max()), .03)
         p_ = P[0]@(3.1, 1.7, 2.3)
-        w_ = .11*np.sin(2*th[None]+.22*q_+p_)+.075*np.sin(3*th[None]-.31*q_+2*p_)+.06*np.sin(.55*q_+p_)*np.cos(th[None]+p_)
+        w_ = .13*np.sin(2*th[None]+.22*q_+p_)+.10*np.sin(3*th[None]-.31*q_+2*p_)+.07*np.sin(.55*q_+p_)*np.cos(th[None]+p_)+.05*np.sin(.9*q_+2*p_)
         w_[:, -1] = w_[:, 0]
         c_ = np.asarray(col, float)
         c_ = c_ if c_.ndim == 2 and len(c_) == len(P) else np.broadcast_to(c_, (len(P), 3) if c_.ndim else (len(P), 3))
@@ -497,6 +497,12 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     if mat in UPRIGHT:
         UV = UV[..., ::-1]
     N = unit(A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]/flat)
+    if mat in (STRAND, "RooBark") and sides >= 7 and len(P) > 4:          # lit by the lobes it has, not as the pipe it would be without them
+        dv = np.roll(X[:, :-1], -1, 1)-np.roll(X[:, :-1], 1, 1)
+        F = unit(np.cross(np.gradient(X, axis=0)[:, :-1], dv)+1e-12)
+        F = np.where((F*N[:, :-1]).sum(-1, keepdims=True) < 0, -F, F)
+        N[:, :-1] = unit(F+.25*N[:, :-1])
+        N[:, -1] = N[:, 0]
     sheet(M, mat, X, UV, N, col)
     if ENDS is not None:
         ENDS.extend((M, mat, len(M.parts[mat])-1, P[e], float(R[e]), w) for e, w in ((0, "first"),)+(() if tip else ((-1, "last"),)))

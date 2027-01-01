@@ -73,12 +73,12 @@
   "lo": [
    -18.668,
    -0.018,
-   -4.595
+   -4.449
   ],
   "hi": [
-   15.416,
-   49.877,
-   5.052
+   15.45,
+   50.032,
+   4.685
   ]
  },
  "headroom": 2.6,
@@ -194,16 +194,16 @@
   ],
   "the hall of the braid": [
    [
-    -3.1500000000000004,
-    25.300000000000004,
-    -1.9000000000000001
+    -2.68,
+    24.300000000000004,
+    -1.74
    ],
    [
-    -6.7,
-    33.400000000000006,
-    -1.7000000000000002
+    -6.4,
+    33.2,
+    -1.85
    ],
-   16
+   17
   ],
   "things in the wall of sap": [
    [
@@ -782,8 +782,8 @@
    "form": "Skyrim.esm:01397E",
    "want": "the first tap, a bronze spike driven into the braid",
    "at": [
-    -5.15,
-    31.25,
+    -5.26,
+    30.67,
     -2.25
    ],
    "turn": 0.8,
@@ -1073,7 +1073,29 @@
    "what": "a lamp of hide"
   },
   {
-   "id": "show-root-canopy/a7071868555c0b4d",
+   "id": "show-root-canopy/c5afd3a18a267760",
+   "key": "ARGRcnKnotBraid",
+   "mesh": "ARGRcnKnotBraid",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/ea8531a044a1338c",
    "key": "ARGRcnKnotSap",
    "mesh": "ARGRcnKnotSap",
    "type": "STAT",
@@ -1095,7 +1117,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/afbbf49d7fa6e2a8",
+   "id": "show-root-canopy/17b6f2b9231a910c",
    "key": "ARGRcnKnotFit",
    "mesh": "ARGRcnKnotFit",
    "type": "STAT",
@@ -1117,7 +1139,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/fedb9a813eb337b4",
+   "id": "show-root-canopy/a58b43b1f964dffc",
    "key": "ARGRcnKnotHair",
    "mesh": "ARGRcnKnotHair",
    "type": "STAT",
@@ -1139,7 +1161,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/2012284bf9a8b007",
+   "id": "show-root-canopy/c4646c6aa4d493f8",
    "key": "ARGRcnKnotMoss",
    "mesh": "ARGRcnKnotMoss",
    "type": "STAT",
@@ -1161,7 +1183,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/32b3fb09df668257",
+   "id": "show-root-canopy/4e9313aedbe933e5",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -1183,7 +1205,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/cfcb5e004e29a246",
+   "id": "show-root-canopy/6ea64e55bab2d1b5",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1205,7 +1227,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/6ea64e55bab2d1b5",
+   "id": "show-root-canopy/fa55709e81943671",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",
@@ -1227,7 +1249,7 @@
    "what": "a skin of sap hung to thicken"
   },
   {
-   "id": "show-root-canopy/fa55709e81943671",
+   "id": "show-root-canopy/0f54cbef451f91c7",
    "key": "ARGRcnHungSapSkin",
    "mesh": "ARGRcnHungSapSkin",
    "type": "STAT",

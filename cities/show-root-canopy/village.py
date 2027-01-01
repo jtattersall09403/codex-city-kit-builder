@@ -81,7 +81,7 @@ def outside():
     a, b = rim(HOUSE, 6.35, .36, DECK), rim(EAST, 3.95, math.pi-.15, 4.9)
     P.put("BridgeEast", *mid(a, b), 0, 0, "a rope bridge", recentre(decks.bridge(a, b, seed=5), mid(a, b)))
     a, b = np.array([-3.2, -15.6, .55]), rim(HOUSE, 6.30, -S-.62, DECK)
-    P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3), mid(a, b)), .95, seed=9), True)
+    P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3, arched=1), mid(a, b)), .95, seed=9), True)
     # hung rooms
     for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
         b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.70, .71, .57), (.88, .74, .63))[seed-1])

@@ -13,6 +13,7 @@ import numpy as np
 
 import hang
 import rootkit as rk
+from lite import craft
 from rootkit import HEART, LIVE, MUD, STRAND, frames, mesh, sheet, spline, tube, unit
 
 
@@ -158,17 +159,7 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
         c = spline(np.stack([x[1:-1]*1.10, y[1:-1], np.r_[.12, z[2:-2]+.10, .12]], 1), 60)
         T = treads(M, c, wide, seed)
         if rail:
-            for q in (-1, 1):          # young roots led along on forked withies, as a hand rail
-                H = []
-                for i, (p, f) in enumerate(T):
-                    if i % 4 == 0 or i == len(T)-1:
-                        s = np.array([-f[1], f[0], 0])
-                        b = p+s*q*(wide/2-.02)
-                        h = b+(0, 0, .95)+s*q*.10
-                        rk.wand(M, [b-(0, 0, .35), b+(0, 0, .4)+s*q*.05, h], [.045, .036, .030], row="bark", sides=5, col=.8)
-                        H.append(h)
-                tube(M, spline(H, len(H)*3), [.05, .04, .045], 5, STRAND, state*.95, tip=False)
-                tube(M, spline(np.array(H)-(0, 0, .42), len(H)*2), [.028, .024], 4, STRAND, state*.8, tip=False)
+            led(M, T, wide, state, seed)
     for i in range(0 if grown else 5):          # hair roots under the crown
         q = g.uniform(-.3, .3)*span
         p = np.array([q, g.uniform(-.4, .4), top(q)-2*r+.1])
@@ -176,8 +167,33 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
     return M, top
 
 
-def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True):
-    """A root that comes out of the ground at a and leads up to a deck's edge at b, treads pared along its back. a and b: walked points."""
+def led(M, T, wide, state=LIVE, seed=1):
+    """Hand rails by a stair pared in a root: young roots led along over forked withies, a second wound about each, a cord below. T: what `treads` gave."""
+    g = rk.rng(seed+40)
+    for q in (-1, 1):
+        H = []
+        for i, (p, f) in enumerate(T):
+            if i % 3 == 0 or i == len(T)-1:
+                e = np.array([-f[1], f[0], 0])
+                c = p+e*q*(wide/2-.02)
+                h = c+(0, 0, .95*g.uniform(.94, 1.06))+e*q*g.uniform(.06, .15)+f*g.uniform(-.07, .07)
+                tube(M, spline([c-(0, 0, .35), c+(0, 0, .4)+e*q*.06+f*g.uniform(-.05, .05), h+(0, 0, .05)], 6), [.056, .042, .034], 7, STRAND, state*g.uniform(.66, .9), tip=True)
+                rk.gripping.hang(M, [c+(0, 0, .02)], rk.ROOT_, .25, .008, i, each=2)
+                H.append(h)
+                craft.bind(M, h-(0, 0, .02), (0, 0, 1.), .044, 3, rk.FIBRE, .011)
+        n = len(H)*5
+        Q = spline(H, n)
+        t = np.arange(n)
+        Q = Q+np.array([0, 0, 1.])*(.030*np.sin(t*1.1+q)+.014*np.sin(t*2.7))[:, None]
+        tube(M, Q, [.060, .050, .058, .046, .055], 8, STRAND, state*.95, tip=True)
+        S = np.cross(unit(np.gradient(Q, axis=0)), (0, 0, 1.))
+        w = t*1.25+seed
+        tube(M, Q+(S*np.cos(w)[:, None]+np.array([0, 0, 1.])*np.sin(w)[:, None])*.062, [.014, .026, .022, .012], 6, STRAND, state*.78, tip=True)
+        rk.wand(M, spline(np.array(H)-(0, 0, .44), n), .018, row="rope", sides=5, col=.8)
+
+
+def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True, arched=0):
+    """A root that comes out of the ground at a and leads up to a deck's edge at b, treads pared along its back. a and b: walked points. arched: 1 or -1, the side a second root leaps from, over the way; 0 none."""
     M = mesh.Mesh()
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit((b-a)*(1, 1, 0))
@@ -190,17 +206,13 @@ def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True):
     great(M, [a-f*1.6+s*1.3-(0, 0, 1.4), a+(b-a)*.25+s*1.1-(0, 0, r*1.5), m-s*.2-(0, 0, 2.2*r), a+(b-a)*.75-s*.9-(0, 0, 1.6*r), b+f*.8-s*.7-(0, 0, 2.*r)], [r*.6, r*.5, r*.45, r*.4, r*.3], state, seed=seed+5, plies=2, twist=.5, strands=2, sides=10, solid=False)
     T = treads(M, [a, a*.72+b*.28+s*.2, m, a*.22+b*.78+s*.2, b-f*.05], wide, seed, rise=.22)
     if rail:
-        for q in (-1, 1):
-            H = []
-            for i, (p, g) in enumerate(T):
-                if i % 4 == 0 or i == len(T)-1:
-                    e = np.array([-g[1], g[0], 0])
-                    c = p+e*q*(wide/2-.02)
-                    h = c+(0, 0, .95)+e*q*.10
-                    rk.wand(M, [c-(0, 0, .35), c+(0, 0, .4)+e*q*.05, h], [.045, .036, .030], row="bark", sides=5, col=.8)
-                    H.append(h)
-            tube(M, spline(H, len(H)*3), [.05, .04, .045], 5, STRAND, state*.95, tip=False)
-            tube(M, spline(np.array(H)-(0, 0, .42), len(H)*2), [.028, .024], 4, STRAND, state*.8, tip=False)
+        led(M, T, wide, state, seed)
+    if arched:          # a second root that leaps over the way up, as high as two men over it, and goes down by the deck
+        o = -s*(wide/2+r*.75)*arched
+        h = [a-f*1.9+o*1.5-(0, 0, 1.2), a+f*.1+o*1.35+(0, 0, 1.3), a*.72+b*.28+o*1.15+(0, 0, 3.3), m+o*.55+(0, 0, 4.1), a*.26+b*.74-o*.55+(0, 0, 3.75), b-o*1.35-f*.25+(0, 0, 1.7), b-o*1.75-f*.1-(0, 0, 1.2), b-o*1.5-f*.4-(0, 0, 3.4)]
+        C, w_ = great(M, h, [r*.74, r*.66, r*.56, r*.50, r*.48, r*.46, r*.44, r*.40], state, seed=seed+9, plies=3, twist=.5, strands=7, sides=16, n=34, solid=False, moss=.8)
+        hang.hair(M, C[8:-10], w_[8:-10], 30, 1.0, seed+2, state, floor=min(a[2], b[2])+2.3)
+        hang.green(M, C, w_, 60, seed+3, .8, ("fern", "fern", "ivy", "trails", "mat"), 1.1, (.85, 1., .7), k0=3, k1=len(C)-6)
     return M
 
 

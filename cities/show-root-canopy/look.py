@@ -35,6 +35,12 @@ def one(name, views):
     shade.place({k: v for k, v in r.P.items() if k not in build.BLADES}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k in r.P and k not in build.BLADES], low=.42, reach=1.8, skip=build.SKIP, store=build.WORK/f"{r.name}.shade")
     check.main([str(D/"rooms"/r.name)])
     P = {**{k: m for k, m in r.P.items() if k not in place.SHARED}, **{k: m for k, m in place.shared().items() if any(q[0] == k for q in r.refs)}}
+    for k, m in P.items():          # said, and drawn all the same: build.py is the one that refuses
+        if m.count > 40000:
+            print(f"OVER its cost: {k} {m.count:,} triangles")
+    from lite import cost
+    for k in ("building", "room"):
+        cost.LIMITS[k] = dict(cost.LIMITS[k], triangles=90000)
     nif.write([dict(path=D/"Data/meshes/Argonia/RootCanopy"/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k not in place.SHARED) for k, m in P.items()], build.TEX, rk.LOOKS)
     build.sheets()
     B = json.loads((D/"bases.json").read_text())

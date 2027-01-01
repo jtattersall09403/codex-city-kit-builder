@@ -19,7 +19,7 @@ import math
 import numpy as np
 
 import rootkit as rk
-from lite import cover, strand
+from lite import cover, pelt as furs, strand
 from rootkit import FIBRE, HEART, LIVE, STRAND, WICK, sheet, spline, tube, unit
 
 DYE = dict(green=(.50, .66, .34), straw=(1.05, .95, .68), black=(.20, .18, .16), red=(.90, .44, .28), amber=(1.1, .78, .36), brown=(.70, .56, .40))
@@ -257,7 +257,7 @@ def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75
         for i in range(m):
             p, o = face(U[i], V[i])
             X.append(np.asarray(p, float)+np.asarray(o, float)*h[i])
-        if np.linalg.norm(np.diff(X, axis=0), axis=1).max() > .28*max(1., np.linalg.norm(X[-1]-X[0])):          # it would leap over a doorway
+        if np.linalg.norm(np.diff(X, axis=0), axis=1).max() > .14+.17*max(1., np.linalg.norm(X[-1]-X[0])):          # it would leap over a doorway
             return
         rk.wand(M, spline(np.array(X), round(1.6*m)), [t, t*.75, t*.25], None, "bark", 4 if deep == 0 else 3, np.asarray(col)*g.uniform(.65, 1.25))
         if deep < 2:
@@ -378,7 +378,7 @@ def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8, wan
         U = np.clip(u+w*t+.035*wander*np.sin(t*9+i), .02, .98)
         V = np.clip(top-t*l, .01, 1.)
         P = np.array([face(a, b)[0]+face(a, b)[1]*R*.45 for a, b in zip(U, V)])
-        if np.linalg.norm(np.diff(P, axis=0), axis=1).max() > .28*max(1., np.linalg.norm(P[-1]-P[0])):          # it would leap from one side of a doorway to the other
+        if np.linalg.norm(np.diff(P, axis=0), axis=1).max() > .14+.17*max(1., np.linalg.norm(P[-1]-P[0])):          # it would leap from one side of a doorway to the other
             continue
         P[0] -= face(U[0], V[0])[1]*R*2
         tube(M, P, [R*1.2, R, R*.75, R*.25], 5, STRAND, col*g.uniform(.6, .95), tip=True)
@@ -493,7 +493,7 @@ def drift(P, seed=1):
     return np.clip(.5+.42*v, 0, 1)
 
 
-def mossy(M, amount=.9, mats=(STRAND,), low=None, seed=1, tint=(.56, .86, .30), foot=1.6, sides=.05):
+def mossy(M, amount=.9, mats=(STRAND, rk.BARK), low=None, seed=1, tint=(.56, .86, .30), foot=1.6, sides=.05):
     """Moss as a colour of the bark itself, thick on what looks up and, with low=, on every side near that height; sides: how far it hangs down over the flanks. Cards alone lie on it like leaves that fell. No triangle is added."""
     t = np.array(tint)
     for k in mats:
@@ -559,7 +559,7 @@ def tuft(M, p, h=.3, n=6, g=None, col=(.62, .80, .36), up=(0, 0, 1.), spread=.55
         d = a*math.cos(t)+b*math.sin(t)
         l, s = h*g.uniform(.6, 1.15), spread*g.uniform(.3, 1.2)
         q = p+d*.03*(i % 3)
-        straw(M, [q-up*.03, q+up*l*.42+d*l*s*.12, q+up*l*(.80-.08*s)+d*l*s*.48, q+up*l*(1-.35*s)+d*l*s], [w, w*.95, w*.65, w*.08], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.25), both=True)
+        straw(M, [q-up*.03, q+up*l*.42+d*l*s*.12, q+up*l*(.80-.08*s)+d*l*s*.48, q+up*l*(1-.35*s)+d*l*s], [w, w*.95, w*.65, w*.08], np.asarray(col)*.62*g.uniform(.6, 1.25), up=unit(up+d*.25), both=True)
 
 
 def pad(M, p, r, g, col=(.34, .56, .26)):
@@ -587,8 +587,11 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
         elif -1.3 < z < -.30 and k > .55 and g.random() < .5:
             for i in range(int(g.integers(3, 8))):
                 pad(R, (x+g.normal(0, .5), y+g.normal(0, .5), .006), g.uniform(.10, .24), g)
-        elif z >= .04 and g.random() < k*(1. if z < .5 else .55):
-            tuft(G_, (x, y, z), g.uniform(.14, .38), 5, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
+        elif z >= .04 and g.random() < k*(1. if z < .5 else .55)*.42:
+            dry = g.random() > .82
+            for _ in range(3 if k > .6 else 2):          # a tuft is a clump: single blades all over read as stubble
+                u, v = x+g.normal(0, .09), y+g.normal(0, .09)
+                tuft(G_, (u, v, float(ground(u, v))), g.uniform(.16, .36), 5, g, (1., .84, .52) if dry else (.52, .78, .30), spread=.75, w=.022)
             if g.random() < .5:
                 a = g.uniform(0, 6.28)
                 d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.06, .16)
@@ -598,38 +601,24 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
     return R, G_
 
 
-def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=6500):
-    """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Hair by hair, paler down its back.
-    It is part of the bed, too heavy for a bag."""
+def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), pale=None):
+    """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Too heavy for a bag: part of the bed.
+    w: how deep the top is; l: how long the skin is along it. drop 0: it lies on a floor."""
     g = rk.rng(seed)
-    at = np.asarray(at, float)
+    at, ph = np.asarray(at, float), g.uniform(0, 6.28, 4)
     f, e, up = np.array([-math.sin(yaw), math.cos(yaw), 0]), np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([0, 0, 1.])
-    ph = g.uniform(0, 6.28, 4)
-    U, V = np.meshgrid(np.linspace(-1, 1, 11), np.linspace(0, 1, 12))
+    turn = g.uniform(-.16, .16)
+    c, s_ = math.cos(turn), math.sin(turn)
+    col = np.asarray(col, float)
 
-    def face(u, v):          # v from the wall to the hem
-        edge = 1+.10*np.sin(u*5+ph[0])+.07*np.sin(u*11+ph[1])          # the skin's own outline: legs and flanks
-        s = v*(w+drop)*edge
-        out = np.minimum(s, w)-w/2
-        d = np.clip(s-w, 0, None)
-        h = .030+.022*np.sin(u*4+ph[2])*np.sin(v*7+ph[3])-.05*np.clip(abs(out)/(w/2)-.75, 0, 1)
-        side = u*l/2*(1+.10*np.sin(v*6+ph[1])+.12*np.clip(np.sin(v*math.pi*2+1.2), 0, 1))
-        return at+e*side[..., None]+f*(out+.05*np.clip(d/.1, 0, 1))[..., None]+up*(h-d)[..., None]
-    X = face(U, V)
-    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
-    N = np.where((N@(up+f*.6))[..., None] < 0, -N, N)
-    tone = lambda u, v: np.clip(.62+.75*np.exp(-(u/.22)**2)*(1-.4*v)+.16*np.sin(u*9+v*5+ph[0]), .4, 1.5)
-    v0, v1 = strand.rise(FIBRE, "bark")
-    sheet(M, FIBRE.mat, X, np.stack([V*.6, v0+(v1-v0)*(U*.5+.5)], -1), N, (tone(U, V)*.8)[..., None]*np.asarray(col))
-    for _ in range(n):
-        u, v = g.uniform(-1, 1), g.uniform(0, 1)
-        i, j = (u+1)*5, v*11
-        a, b = min(int(j), 10), min(int(i), 9)
-        o = N[a, b]
-        p = face(np.array(u), np.array(v))
-        d = unit(face(np.array(np.clip(u+.06*np.sign(u)+g.normal(0, .05), -1.2, 1.2)), np.array(min(v+.07, 1.1)))-p)
-        q = g.uniform(.025, .045)
-        straw(M, [p-o*.004, p+d*q+o*.007], [.013, .002], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), row="bark", up=o)
+    def face(x, y):
+        a, b = x*c-y*s_, x*s_+y*c+drop*.45
+        q = min(b, w/2)
+        d = max(0., b-w/2)
+        h = .012+(.018+.016*math.sin(a*6+ph[2])*math.sin(b*8+ph[3]))*(1. if drop else .35)
+        k = min(d, .05)          # it bends over the edge, and hangs a little away from it
+        return at+e*(a+.03*math.sin(b*7+ph[0])*(d > 0))+f*(q+.06*(1-math.exp(-d/.04)))+up*(h-.3*k-max(0., d-.03))
+    furs.pelt(M, face, rk.FUR, (l/1.16, (w+drop)/1.05), col, np.minimum(col*1.7+.12, 1.) if pale is None else pale, seed, up+f*.3)
 
 
 def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):

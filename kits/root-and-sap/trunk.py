@@ -18,7 +18,7 @@ from rootkit import AMBER, HEART, HIDE, STRAND, loft, mesh, sheet, spline, tube,
 
 
 class Trunk:
-    def __init__(s, r=3.4, h=16., seed=1, flare=.8, foot=2.2, lobes=8, taper=.20, flute=.17, lean=(0., 0.), curve=0., top="broken", jag=2., clear=(), mat=STRAND, tint=(1., 1., 1.), around=None, twist=.05, inner=HEART, ridge=1.):
+    def __init__(s, r=3.4, h=16., seed=1, flare=.8, foot=2.2, lobes=8, taper=.20, flute=.17, lean=(0., 0.), curve=0., top="broken", jag=2., clear=(), mat=rk.BARK, tint=(1., 1., 1.), around=None, twist=.05, inner=HEART, ridge=1.):
         g = s.g = rk.rng(seed)
         s.r, s.h, s.flare, s.foot, s.taper, s.flute, s.lean, s.curve, s.top, s.jag, s.mat, s.twist, s.inner = r, h, flare, foot, taper, flute, np.array(lean, float), curve, top, jag, mat, twist, inner
         s.tint = np.array(tint, float)

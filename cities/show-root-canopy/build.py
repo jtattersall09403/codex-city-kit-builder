@@ -6,6 +6,7 @@
 import hashlib
 import json
 import math
+import os
 import pickle
 import sys
 import time
@@ -19,7 +20,7 @@ from lite import mesh, shade
 
 SCENES = ("village", "rootroad", "eggbank", "caps", "fallen")
 WORK = ROOT/"work/root-canopy"
-BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip", "HallTwigs", "KnotMoss", "NestMoss", "TrunkFurs"          # a blade's foot stands in the mud: shaded like a solid it goes black
+BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip", "HallTwigs", "KnotMoss", "NestMoss", "NestRings", "TrunkFurs"          # a blade's foot stands in the mud: shaded like a solid it goes black
 SKIP = (rk.LEAF, rk.MOSS, rk.HIDE, rk.AMBER, rk.GLOW)
 TEX = r"Argonia\RootAndSap"
 
@@ -186,6 +187,12 @@ def main(a):
         if f.stem[len(PRE):] not in P:
             f.unlink()
     fresh = {k for k in P if not (at/f"{PRE}{k}.nif").exists()} | {ren(q, k) for q in NEW for k in W[q]["P"]} | {k for q in NEW for r in W[q]["rooms"] for k in r["P"]}
+    if os.environ.get("LOOSE"):          # for a look: what is over its cost is said and drawn all the same
+        from lite import cost
+        for k, m in P.items():
+            if m.count > 40000:
+                print(f"OVER its cost: {k} {m.count:,} triangles")
+        cost.LIMITS["building"] = dict(cost.LIMITS["building"], triangles=90000)
     n = nif.write([dict(path=at/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big) for k, m in P.items() if k in fresh], TEX, rk.LOOKS)
     B = {}
     for k, m in P.items():

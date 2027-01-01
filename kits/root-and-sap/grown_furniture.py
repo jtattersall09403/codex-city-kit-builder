@@ -119,9 +119,13 @@ def nest(M, at, r=.62, seed=1, h=.30):
         p = at+(r*k*math.cos(b), r*k*math.sin(b), np.interp(k, q, z)+.02)
         d = np.array([-math.sin(b), math.cos(b), g.uniform(-.15, .2)])*g.uniform(.12, .30)*g.choice([-1, 1])
         tube(M, [p-d, p+(0, 0, .03), p+d], [.012, .016, .006], 3, STRAND, LIVE*g.uniform(.7, 1.1))
-    for i in range(14):
-        b = g.uniform(0, 6.28)
+    import hang
+    for i in range(330):          # moss and sedge pressed down in a ring, each blade bent over the rim
+        b, k = g.uniform(0, 6.28), g.uniform(.50, 1.18)
         e = np.array([math.cos(b), math.sin(b), 0])
-        rk.card(M, at+e*r*.75+(0, 0, h*.8), np.array([-e[1], e[0], 0])*.34, e*.30-(0, 0, .12), "mat", np.array([.95, 1., .7]), out=(0, 0, 1.))
+        s_ = np.array([-e[1], e[0], 0])*g.choice([-1, 1])
+        p = at+e*r*k+(0, 0, np.interp(k, q, z)+.012)
+        d = unit(s_+e*g.uniform(-.5, .7))*g.uniform(.05, .13)
+        hang.straw(M, [p-d-(0, 0, .012), p+(0, 0, g.uniform(.006, .030)), p+d+(0, 0, np.interp(k+float(d @ e)/r, q, z)-np.interp(k, q, z)+.008)], [.008, .013, .003], np.array([(.42, .48, .20), (.62, .58, .28), (.30, .36, .15)][i % 3])*g.uniform(.55, 1.15), up=unit(e*.3+(0, 0, 1.)))
     M.hull(np.array([(at[0]+r*1.05*math.cos(t), at[1]+r*1.05*math.sin(t), at[2]+v) for t in np.arange(8)*rk.EIGHTH for v in (0, .16)]))
     return dict(id=f"nest-{seed}", role="top", position=[round(float(at[0]), 3), round(float(at[1]), 3), round(float(at[2])+.16, 3), 0.], extent=[r*1.2, r*1.2, .6], built=True)

@@ -20,7 +20,7 @@ import roots
 import sap
 import trade
 import trunk
-from lite import mesh
+from lite import cover, drape, mesh
 import village
 import caps as caps_
 
@@ -172,8 +172,8 @@ def trunk_house():
     trade.mat(F, (-1.75, -1.35, .002), .75, .95, 1.6, "brown", 5, "red")
     trade.mat(F, (0, .1, 3.202), .0, 1.1, 2.0, "straw", 8)
     FU = r.deco["TrunkFurs"] = mesh.Mesh()          # the furs: a model of their own
-    hang.pelt(FU, (1.75, .55, .012), .5, 1.25, 1.7, .10, 51, (.60, .46, .33), 5200)
-    hang.pelt(FU, (-.15, -.75, .012), 1.7, .95, 1.3, .06, 52, (.44, .36, .29), 4200)
+    hang.pelt(FU, (1.75, .55, .012), .5, 1.25, 1.7, .0, 51, (.56, .40, .27))
+    hang.pelt(FU, (-.15, -.75, .012), 1.7, .95, 1.3, .0, 52, (.40, .32, .25))
     trade.mat(F, (0, .2, 6.402), .4, 1.6, 2.3, "straw", 9, "green")
     def rail(f, k, l, u0, u1, z, *a_, **kw):
         q_ = c.face(k, l)
@@ -389,7 +389,7 @@ def root_road():
     s1 = e1+np.array([math.cos(ang), math.sin(ang), 0])*3.4
     q = road.road([e1, e1+(s1-e1)*.5, s1], 5, rk.LIVE, n=6, hair=3)
     Q.append(("RoadShort", q.M, (0, 0, 0)))
-    cell_ = road.chamber(3.3, 3.8, (ang+math.pi,), 8, rk.LIVE*np.array([.56, .50, .42]), z=0., out=4.0, roots=16)
+    cell_ = road.chamber(3.3, 3.8, (ang+math.pi,), 8, rk.LIVE*np.array([.56, .50, .42]), z=0., out=4.0, roots=16, clear=[(2.35*math.cos(ang+t_), 2.35*math.sin(ang+t_), .6) for t_ in (-1., -.45, .36, .62)])
     cc = s1+np.array([math.cos(ang), math.sin(ang), 0])*4.0
     Q.append(("SapHollow", cell_.M, cc))
     # two: the climb down to the knot
@@ -399,74 +399,80 @@ def root_road():
     k0 = e2+db*3.4+np.array([.4, 2.2, 0])*0+np.array([0, 0, -1.7])
     kn = np.array([-6.2, 32.2, -3.6])
     ka = [-1.15, 2.6, (.75, 1.7)]
-    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.70, .58, .44]), out=7.6, roots=21, hair=8)
+    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.84, .72, .58]), out=7.6, roots=21, hair=8, mouths=13, bare=[(1.5, 2.3)], clear=[(4.7*math.cos(t_), 4.7*math.sin(t_), .6) for t_ in (-1.95, -2.22, -2.58, 1.56, 1.75, 1.35)])
     hk = kn+H.ends[0][0]
     q = road.road([e2, e2+db*2.2+(0, 0, -.5), (e2+hk)/2+(-.4, .3, .15), hk-np.array([math.cos(-1.15), math.sin(-1.15), 0])*-2.0+(0, 0, .35), hk], 7, rk.LIVE, n=16)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
     M = H.M
-    for i in range(3):
-        a = i*2.1+.9
-        roots.great(M, [(2.3*math.cos(a), 2.3*math.sin(a), -.6), (1.5*math.cos(a+.5), 1.5*math.sin(a+.5), 2.2), (1.4*math.cos(a+1.2), 1.4*math.sin(a+1.2), 4.8), (2.1*math.cos(a+1.8), 2.1*math.sin(a+1.8), 8.2)], [.95, .60, .55, 1.15], rk.LIVE*np.array([.82, .70, .54]), plies=4, twist=.95, seed=i, strands=9, sides=26, n=26, moss=.3)
+    COL = [(1.46, -1.43, .34, 1), (-1.63, -.50, .31, 2), (.37, 2.35, .30, 3)]          # the three that braid, each wound of its own roots
+    hall_floor = lambda x, y: .018*math.sin(x*2.7)*math.sin(y*2.2)
+    BR = r.deco["KnotBraid"] = mesh.Mesh()
+    for x, y, w_, i in COL:
+        cm = mesh.Mesh()
+        road.column(cm, (x, y, 0), (x*.8, y*.8, 7.75), H.skin, 9, w_, 1.30, i, rk.LIVE*np.array([.92, .80, .66]), .19, (1.0, 2.2), floor=hall_floor)
+        hang.mossy(cm, .9, low=0., seed=6+i, foot=1.0, sides=.1)
+        BR.add(cm, tuple(kn), 0.)
+    r.sol += solids_of(BR)
     SM = mesh.Mesh()          # the sap, and what creeps over the wall: a model of their own
     sap.pool(SM, sap.blob(3.6, -2.2, 1.5, 3, 1.3, .4), .035)
     sap.pool(SM, sap.blob(-2.6, 3.7, .9, 5), .035)
-    sap.drips(M, [(.8, -1.0, 4.4), (-1.0, .6, 4.4), (2.2, 2.0, 4.0), (3.4, -1.6, 4.5), (3.9, -2.6, 4.5), (-2.6, 3.6, 4.0), (-1.9, 2.6, 4.2)], 2, 1.9, .085)
+    sap.drips(M, [(2.2, 2.0, 4.0), (3.4, -1.6, 4.5), (3.9, -2.6, 4.5), (-2.6, 3.6, 4.0), (-1.9, 2.6, 4.2)], 2, 1.9, .085)
+    sap.drips(M, [(.1, -3.4, 3.2), (-.9, -2.2, 3.4), (2.6, -3.0, 3.2), (.5, .6, 3.6), (-3.2, -1.4, 3.0), (-.3, 1.6, 3.8)], 5, 2.6, .075)
     stuck = sap.glaze(SM, H.skin, 1.55, 2.25, .03, .42, H.inward, .55, 3)
-    sap.glaze(SM, H.skin, -.35, .30, .04, .36, H.inward, .45, 6)
     W_ = clear_of(ka, .40)          # what creeps over the wall goes round the ways, never over them
     hang.creepers(SM, lambda u, v: (H.skin(W_(u), .10+v*.8), H.inward(W_(u), .10+v*.8)), 30, 21, (.02, .08), rk.LIVE*np.array([.62, .54, .44]), 1., .9, .2)
     Q.append(("Knot", M, kn))
     r.deco["KnotSap"] = mesh.Mesh().add(SM, tuple(kn), 0.)
     F = r.deco["KnotFit"] = mesh.Mesh()
+    gb = rk.rng(61)
     G_ = mesh.Mesh()          # moss where the sap's warmth keeps the wood wet, on the roots of the braid and over the floor
-    for i in range(3):
-        a = i*2.1+.9
-        hang.green(G_, [(2.3*math.cos(a), 2.3*math.sin(a), -.6), (1.5*math.cos(a+.5), 1.5*math.sin(a+.5), 2.2), (1.4*math.cos(a+1.2), 1.4*math.sin(a+1.2), 4.8)], [1.0, .66, .6], 44, 30+i, .55, ("mat", "mat", "mat", "trails"), 1.5, (.80, .86, .46), k0=1, k1=3)
-    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), 1.3, 34) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.80, .84, .46), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
+    hang.undergrowth(G_, lambda x, y: .07, [(2.6*math.cos(t), 2.6*math.sin(t), 1.3, 34) for t in np.arange(7)*.9]+[(5.2*math.cos(t), 5.2*math.sin(t), .8, 10) for t in np.arange(9)*.7], 12, (.44, .47, .26), .55, keep=lambda x, y: math.hypot(x-3.6, y+2.2) > 2.3 and math.hypot(x+2.6, y-3.7) > 1.3)
     HR = r.deco["KnotHair"] = mesh.Mesh()
     hr = mesh.Mesh()
     g7 = rk.rng(77)
-    for i in range(3):          # the braid stands on roots of its own: they leave its foot thick, fork, and go under the floor
-        a = i*2.1+.9
-        for j in range(5):
-            b_ = a+(j-2)*.62+g7.uniform(-.15, .15)
-            t_ = np.linspace(0, 1, 14)
-            l_ = g7.uniform(1.3, 2.5)
-            th = b_+.35*np.sin(t_*5+j)*t_
-            P_ = np.stack([2.2*math.cos(a+.1)+(.10+(l_+.7)*t_)*np.cos(th), 2.2*math.sin(a+.1)+(.10+(l_+.7)*t_)*np.sin(th), .62*(1-t_)**2.6+.05*(1-t_)+.03*np.sin(t_*13)-.06*t_], 1)
-            R_ = g7.uniform(.13, .24)
-            rk.tube(hr, P_, [R_*1.5, R_, R_*.7, R_*.4, R_*.15], 9, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*g7.uniform(.75, 1.05), tip=True)
-            for k_ in (6, 9):
-                e_ = np.array([math.cos(th[k_]+.8*(-1)**k_), math.sin(th[k_]+.8*(-1)**k_), 0])
-                q_ = P_[k_]+e_*np.linspace(0, .8, 7)[:, None]
-                q_[:, 2] = np.linspace(P_[k_][2], -.02, 7)
-                rk.tube(hr, q_, [R_*.45, R_*.3, R_*.1], 6, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*.9, tip=True)
     hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 52, 24, (.014, .040), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    rk.gripping.hang(hr, [H.skin(a_, v_)+H.inward(a_, v_)*.05 for a_, v_ in zip(np.linspace(-3.1, 3.1, 70), .45+.5*abs(np.sin(np.arange(70)*2.4)))], rk.ROOT_, .9, .011, 3, col=(.7, .58, .44), each=2, sway=.16)
     J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
-    hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "mat", "mat", "trails"), 1.3, (.78, .84, .44))
+    hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "trails", "trails", "fern"), 1.3, (.46, .50, .27))
     g8 = rk.rng(88)
     for i in range(150):
         u_, v_ = g8.random(), g8.uniform(.02, .62)**1.3
         p_, o_ = H.skin(W_(u_), v_), H.inward(W_(u_), v_)
         s_ = rk.unit(np.cross((0, 0, 1.), o_))
         t_ = g8.uniform(.4, .95)
-        rk.card(hr, p_+o_*.05-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.74, .82, .42))*g8.uniform(.6, 1.05), bend=.05, out=o_)
+        rk.card(hr, p_+o_*.05-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.50, .54, .28))*g8.uniform(.6, 1.05), bend=.05, out=o_)
     MS = mesh.Mesh()          # moss over the floor, thick at the feet of the roots and in the lee of the wall, worn through where one walks
-    for i in range(530):
+    for i in range(400):
         q_, b_ = 6.0*math.sqrt(g8.random()), g8.uniform(0, 6.28)
         x_, y_ = q_*math.cos(b_), q_*math.sin(b_)
-        foot = min(math.hypot(x_-2.3*math.cos(k*2.1+.9), y_-2.3*math.sin(k*2.1+.9)) for k in range(3))
+        foot = min(math.hypot(x_-q[0], y_-q[1]) for q in COL)
         if math.hypot(x_-3.6, y_+2.2) < 2.0 or math.hypot(x_+2.6, y_-3.7) < 1.2 or g8.random() > math.exp(-((foot-1.)/1.1)**2)+math.exp(-((6.2-q_)/1.3)**2)+.12:
             continue
         for k in range(2):
-            hang.tuft(MS, (x_+g8.normal(0, .12), y_+g8.normal(0, .12), .012), g8.uniform(.05, .11), 5, g8, (.40, .50, .19), spread=1.7, w=.030)
+            hang.tuft(MS, (x_+g8.normal(0, .12), y_+g8.normal(0, .12), .012), g8.uniform(.035, .075), 6, g8, (.27, .31, .13), spread=1.9, w=.026)
     r.deco["KnotMoss"] = mesh.Mesh().add(MS, tuple(kn), 0.)
     HR.add(hr, tuple(kn), 0.)
     hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 80, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
-    for i, (t, w_) in enumerate(((2.15, 1.8),)):          # the gatherers' screens still stand
-        p, e_ = np.array([4.7*math.cos(t), 4.7*math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
-        hang.zigzag(G_, p-e_*w_/2, p+e_*w_/2, .10, 1.72, ("straw", "brown", "straw", "brown"), .07, 7, 3+i)
-        r.sol.append(axis_box((*(kn[:2]+p), kn[2]+.9), (w_, .16, 1.8), t+S))
+    for i, (t, w_, side_) in enumerate(((3.42, 1.35, 1), (-.02, 1.35, -1))):          # the gatherers' bays still stand against the wall: a hurdle, a hide drawn aside, a bed of moss behind
+        q_, e_ = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])*side_
+        bm = mesh.Mesh()
+        c_ = q_*4.45
+        A_, B_, C_ = c_-e_*(w_+.15), c_, c_+e_*1.25
+        for p_ in (A_, B_, C_):
+            decks.pole(bm, p_-(0, 0, .3), p_+(0, 0, 2.28), .045, .7, 7)
+            decks.lash(bm, p_+(0, 0, 2.12), (0, 0, 1.), .050, 5)
+        decks.pole(bm, A_-e_*.25+(0, 0, 2.14)-q_*.05, C_+e_*.25+(0, 0, 2.10)-q_*.05, .040, .7, 7)
+        decks.pole(bm, A_+(0, 0, .26)-q_*.04, B_+(0, 0, .24)-q_*.04, .024, .7, 6)
+        cover.wattle(bm, tuple(A_[:2]+e_[:2]*.06), tuple(B_[:2]-e_[:2]*.06), .05, 1.92, rk.FIBRE, rk.WOOD, .24, .8, 5+i, .10)
+        drape.curtain(bm, B_+e_*.05+(0, 0, 2.06)-q_*.05, C_-e_*.05+(0, 0, 2.06)-q_*.05, 1.96, rk.WEAVE, (.62, .40, .26), 6., .06, .50, 3+i, "sacking", rk.FIBRE, gather=.62)
+        for k_ in range(26):          # the bed: rushes and moss heaped on poles
+            u_, v_ = gb.uniform(-.55, .55), gb.uniform(-.28, .28)
+            rk.card(bm, c_+e_*(.60+u_)+q_*(.95+v_)+(0, 0, .22+.10*(1-abs(u_)*1.4)), e_*.42, q_*.34+(0, 0, .03), "mat", np.array((.70, .76, .40))*gb.uniform(.6, 1.05), bend=.12, out=(0, 0, 1.))
+        for k_ in (-.30, -.1, .1, .30):
+            decks.pole(bm, c_+e_*-.05+q_*(.95+k_)+(0, 0, .16), c_+e_*1.25+q_*(.95+k_)+(0, 0, .16), .045, .6, 6)
+        G_.add(bm)
+        m_ = (A_+B_)/2
+        r.sol.append(axis_box((*(kn[:2]+m_[:2]), kn[2]+1.), (w_, .14, 2.0), t+S))
     for i, (x, y) in enumerate(((1.75, -2.35), (-.35, -2.85), (2.85, 1.0), (4.9, -3.7))):          # cups set where it falls
         r.stand(f"cup-{i}", held("bowl")[0], "a bowl set where the sap falls", np.array([x, y, .04])+kn, i*1.3, "the gatherers' own, to be taken")
     for i, (x, y, r_) in enumerate(((2.3, -3.6, .42), (1.4, -4.6, .30), (4.9, -.9, .36), (-.6, -3.9, .34), (-3.9, -1.6, .38), (.2, 4.9, .34), (3.3, 3.6, .30))):          # where it has dripped and gathered, a pool in every hollow of the floor
@@ -527,7 +533,7 @@ def root_road():
             d.group("sleep", berth="berth-1", who=who, without=()))
     for i, (u, v, name, want) in enumerate(((.30, .42, "iron dagger", "a dagger set fast in the sap"), (.55, .60, "basket", "a gatherer's basket set fast in the sap"), (.72, .38, "skull", "a skull behind the sap"), (.45, .25, "lantern", "a lantern that went under"))):
         r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, -.05)+kn, i*1.2, "things set fast in the wall of sap")
-    r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.05, -.95, 1.35])+kn, .8, "what the leader came for")
+    r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.46-.52, -1.43-.10, 1.35])+kn, .8, "what the leader came for")
     for i, (p, rad, st) in enumerate((((2.9, -1.4, 3.2), 8.0, .95), ((-2.4, 3.2, 3.0), 6.5, .75), ((-2.0, 3.0, 2.6), 5.0, .45), ((3.6, 1.2, 2.4), 5.5, .4), ((.2, -.2, 5.6), 6.0, .55))):
         r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .72, .36], st*.85, "light in the sap itself")
     sap.pool(f.M, sap.blob(.9, -1.0, .55, 8), .03)
@@ -543,7 +549,7 @@ def root_road():
     r.door("RootRoad", (0, 0, 0), 0., (0, 1.2, 0, 0.), False, "out to the gatherers' yard", 2.6, 2.6)
     r.gives = [dict(kind="container", what="the gatherers' chest, locked", at=["chest"]), dict(kind="loot", what="a dagger, a basket and a lantern to be cut out of the sap", at=["stuck-0"]), dict(kind="boss", what="a hall eight metres high round three braided roots", at=["zone:B"])]
     r.checks = {"fork": (fc).round(2).tolist(), "hollow": (cc-(np.array([math.cos(ang), math.sin(ang), 0])*1.0)).round(2).tolist(), "knot": (kn+(2.6, -4.2, 0)).round(2).tolist(), "den": (dc+(0, -1.6, 0)).round(2).tolist()}
-    r.views = {"down the living road": [[.1, 1.2, 1.62], [1.3, 9.0, .6], 19], "where the road forks": [[1.5, 12.0, .45], [2.6, 17.4, -.2], 17], "the gatherers' hollow": [(cc-np.array([math.cos(ang)*2.6, math.sin(ang)*2.6, -1.6])).tolist(), (cc+(1.2, .9, .8)).tolist(), 17], "the hall of the braid": [(kn+(3.05, -6.9, 1.70)).tolist(), (kn+(-.5, 1.2, 1.9)).tolist(), 16], "things in the wall of sap": [(kn+(-.4, 2.6, 1.6)).tolist(), (kn+(-2.6, 6.0, 1.6)).tolist(), 24] if False else [(kn+(3.4, 2.6, 1.7)).tolist(), (kn+(-2.2, 5.6, 1.5)).tolist(), 22], "the dead road": [[-2.2, 47.4, -.6], [2.8, 45.4, -.7], 19]}
+    r.views = {"down the living road": [[.1, 1.2, 1.62], [1.3, 9.0, .6], 19], "where the road forks": [[1.5, 12.0, .45], [2.6, 17.4, -.2], 17], "the gatherers' hollow": [(cc-np.array([math.cos(ang)*2.6, math.sin(ang)*2.6, -1.6])).tolist(), (cc+(1.2, .9, .8)).tolist(), 17], "the hall of the braid": [(kn+(3.52, -7.9, 1.86)).tolist(), (kn+(-.2, 1.0, 1.75)).tolist(), 17], "things in the wall of sap": [(kn+(-.4, 2.6, 1.6)).tolist(), (kn+(-2.6, 6.0, 1.6)).tolist(), 24] if False else [(kn+(3.4, 2.6, 1.7)).tolist(), (kn+(-2.2, 5.6, 1.5)).tolist(), 22], "the dead road": [[-2.2, 47.4, -.6], [2.8, 45.4, -.7], 19]}
     r.free = [dict(id="hall", at="zone:B", why="a fight wants its floor"), dict(id="den", at="zone:C", why="something large slept here")]
     r.uses = [dict(use="store", at=cc.round(2).tolist(), size=[4., 4.])]
     return r
@@ -582,16 +588,17 @@ def egg_gallery():
     d = dress.Dress("root-folk", 31)
     half = lambda q: (0*q+1.75-.25*np.sin(np.clip(q/9, 0, 1)*math.pi), 0*q+3.05-.35*np.sin(np.clip(q/9, 0, 1)*math.pi))
     q = road.road([(0, 0, 0), (0, 3.5, 0), (-1.6, 7.2, -.35), (-2.4, 10.0, -.6)], 21, rk.LIVE, half=half, n=26, hair=26)
-    roots.great(q.M, [(1.9, -.5, .5), (1.55, 3.4, .55), (.05, 7.4, .2), (-.95, 10.2, -.1), (-.72, 12.3, -.32)], [.62, .6, .58, .56, .42], rk.LIVE, seed=22, strands=3, sides=14, moss=.1)
+    roots.great(q.M, [(1.9, -.5, .5), (1.55, 3.4, .55), (.05, 7.4, .2), (-.95, 10.2, -.1), (-.72, 12.3, -.32), (-.5, 13.4, -1.5)], [.62, .6, .58, .56, .42, .2], rk.LIVE, seed=22, strands=3, sides=14, moss=.1)
     r.add("Gallery", q.M, what="the passage between the rootlets")
     r.sol += solids_of(q.M)
     c = np.array([-2.75, 14.55, -.6])
-    n = road.chamber(3.9, 4.0, (-S+.08,), 24, rk.LIVE*np.array([.17, .135, .105]), out=4.6, roots=0, hair=30)
+    n = road.chamber(3.9, 4.0, (-S+.08,), 24, rk.LIVE*np.array([.17, .135, .105]), out=4.6, roots=0, hair=30, mouths=7)
     M = n.M
     roots.great(M, [(1.4, -5.2, .1), (2.1, -2.2, .35), (2.7, .6, .45), (1.7, 2.9, .6), (-.6, 3.9, 1.4), (-2.6, 3.4, 2.8)], [.6, .62, .66, .62, .55, .5], rk.LIVE*np.array([.72, .58, .44]), seed=26, strands=4, sides=14, moss=.1)
+    NR = mesh.Mesh()          # the nests, a model of their own
     eggs = ("King of the Murkmire.esp:1655ED", "King of the Murkmire.esp:1655EE", "King of the Murkmire.esp:1655EF", "King of the Murkmire.esp:1655EC")
     for i, (x, y, rr, k) in enumerate(((.75, 1.35, .74, 4), (-.75, 2.25, .60, 3), (-1.55, 1.05, .50, 2))):
-        gf.nest(M, (x, y, 0), rr, 30+i)
+        gf.nest(NR, (x, y, 0), rr, 30+i)
         for j in range(k):
             t = j*2*math.pi/k+i
             r.stand(f"egg-{i}-{j}", eggs[(i+j) % 4], "an unhatched egg", np.array([x+rr*.36*math.cos(t), y+rr*.36*math.sin(t), .10+.13])+c, t, "it lies on its broad end in the moss")
@@ -601,7 +608,7 @@ def egg_gallery():
             trade.stone(M, (x+rr*(1.42+.1*math.sin(j*5))*math.cos(t), y+rr*(1.42+.1*math.sin(j*5))*math.sin(t), .02), g_.uniform(.045, .085), g_, np.array([[1.7, 1.6, 1.45], [1.1, 1.05, 1.], [1.5, 1.2, .95]])[int(g_.integers(3))])
     sap.pool(M, sap.blob(.15, -.95, .45, 6), .03)
     sap.drips(M, [(.9, 2.2, 2.4), (-1.5, 2.6, 2.4), (1.9, -.6, 2.4), (-2.2, -.6, 2.4), (.1, -.9, 2.4), (-.4, 1.2, 2.4)], 5, .9, .055)
-    hang.creepers(M, lambda u, v: (n.skin((u*2-1)*math.pi, .05+v*.80), n.inward((u*2-1)*math.pi, .05+v*.80)), 40, 3, (.010, .045), rk.LIVE*np.array([.80, .70, .58]), 1., .9, .14)
+    hang.creepers(M, lambda u, v: (n.skin((u*2-1)*math.pi, .05+v*.80), n.inward((u*2-1)*math.pi, .05+v*.80)), 40, 3, (.014, .050), rk.LIVE*np.array([.80, .70, .58]), 1., .9, .10)
     g3, ROOTS = rk.rng(303), mesh.Mesh()
     for i in range(24):          # roots that came through the clay: each stands off it, bends of its own, forks, and goes on into the floor
         b_, w_ = g3.uniform(-3.1, 3.1), g3.uniform(-.34, .34)
@@ -661,21 +668,28 @@ def egg_gallery():
         t = g_.uniform(0, 6.28)
         q_ = g_.uniform(2.6, 3.5)
         trade.stone(F, F2(q_*math.cos(t), q_*math.sin(t), .02), g_.uniform(.03, .07), g_, (1.1, 1., .85))
-    M2 = mesh.Mesh()
-    hang.creepers(M2, lambda u, v: (n.skin((u*2-1)*math.pi, .03+v*.86), n.inward((u*2-1)*math.pi, .03+v*.86)), 110, 41, (.005, .014), rk.LIVE*np.array([.74, .60, .46]), 1., .7, .22)
-    F.add(M2, tuple(c), 0.)
     for i in range(5):          # what has run from the pool and set
         a_ = i*1.3+.4
         sap.run(M, [(.15+.40*math.cos(a_), -.95+.40*math.sin(a_), .045), (.15+.6*math.cos(a_+.2), -.95+.6*math.sin(a_+.2), .02), (.15+.8*math.cos(a_+.1), -.95+.8*math.sin(a_+.1), .012)], .014, i)
     HAIR = mesh.Mesh()
-    hang.rootlets(HAIR, lambda u, v: (n.skin((u*2-1)*math.pi, .02+v*.92), n.inward((u*2-1)*math.pi, .02+v*.92)), 58, 88, (.007, .022), .50, rk.LIVE*np.array([1.2, .88, .62]), .95, top=.74, across=.35)
+    wall_ = lambda a_, h_: (n.skin(a_/3.9, np.clip(h_/5.2, .0, .99)), n.inward(a_/3.9, np.clip(h_/5.2, .0, .99)))          # the clay as a face: along it, up it
+    g5 = rk.rng(515)
+    for i in range(26):          # finer ones between the great, that grip the clay, fork and thin to hair
+        a_ = -12.2+24.4*(i+g5.uniform(.2, .8))/26
+        if abs((a_/3.9+S-.08+math.pi) % (2*math.pi)-math.pi) < .60:
+            continue
+        rk.gripping.grip(HAIR, wall_, (a_, g5.uniform(2.6, 4.2)), rk.ROOT_, g5.uniform(.016, .046), g5.uniform(1.6, 3.4), seed=300+i, forks=3, depth=1, wander=.34, grip=.25, col=rk.LIVE*np.array([.92, .72, .52])*g5.uniform(.7, 1.1), hair=i % 2 == 0)
+    earth_ = lambda x_, y_: (np.array([x_, y_, .018*math.sin(x_*2.7)*math.sin(y_*2.2)]), np.array([0, 0, 1.]))
+    for i in range(22):          # and over the floor, trodden into it
+        b_ = i*2.4
+        rk.gripping.grip(HAIR, earth_, (3.3*math.cos(b_), 3.3*math.sin(b_)), rk.ROOT_, g5.uniform(.008, .020), g5.uniform(1.2, 2.8), (-math.cos(b_+.6), -math.sin(b_+.6)), (-.3*math.cos(b_), -.3*math.sin(b_)), 400+i, 2, 1, .30, .9, col=rk.LIVE*np.array([.86, .68, .48])*g5.uniform(.6, 1.), hair=False)
     g9, NM = rk.rng(909), mesh.Mesh()
-    for i in range(230):          # moss that has taken the clay between the roots, and leaves that blew in
+    for i in range(70):          # moss that has taken the clay between the roots, and leaves that blew in
         u_, v_ = g9.uniform(-3.1, 3.1), g9.uniform(.02, .70)
         p_, o_ = n.skin(u_, v_), n.inward(u_, v_)
         s_ = rk.unit(np.cross((0, 0, 1.), o_))
         t_ = g9.uniform(.18, .55)
-        rk.card(NM, p_+o_*.03-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.80, .86, .50))*g9.uniform(.55, 1.05), bend=.05, out=o_)
+        rk.card(NM, p_+o_*.03-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.30, .33, .17))*g9.uniform(.55, 1.05), bend=.05, out=o_)
     for i in range(420):
         q_, b_ = 3.6*math.sqrt(g9.random()), g9.uniform(0, 6.28)
         x_, y_, h_ = q_*math.cos(b_), q_*math.sin(b_), g9.uniform(0, 6.28)
@@ -683,10 +697,11 @@ def egg_gallery():
             continue
         d_ = np.array([math.cos(h_), math.sin(h_), 0])*g9.uniform(.03, .075)
         hang.straw(NM, [np.array([x_, y_, .008])-d_, np.array([x_, y_, .020]), np.array([x_, y_, .010])+d_], [.008, .034, .004], np.array([(1.0, .66, .36), (.80, .58, .34), (.58, .62, .30)][i % 3])*g9.uniform(.5, 1.), row="bark")
+    r.deco["NestRings"] = mesh.Mesh().add(NR, tuple(c), 0.)
+    r.sol += solids_of(r.deco["NestRings"])
     r.deco["NestMoss"] = mesh.Mesh().add(NM, tuple(c), 0.)
     r.deco["NestHair"] = mesh.Mesh().add(HAIR, tuple(c), 0.)
     r.deco["NestRoots"] = mesh.Mesh().add(ROOTS, tuple(c), 0.)
-    hang.green(F, [F2(1.4, -5.2, .1), F2(2.1, -2.2, .35), F2(2.7, .6, .45), F2(1.7, 2.9, .6), F2(-.6, 3.9, 1.4)], .60, 60, 5, .55, ("mat", "mat", "mat", "fern"), .8, (.62, .72, .42))
     r.door("EggGallery", (0, 0, 0), 0., (0, 1.2, 0, 0.), False, "out to the bank", 2.6, 2.6)
     r.gives = [dict(kind="gift", what="the Egg-Minder's thanks for clearing the passage", at=["seat"]), dict(kind="container", what="a small box of hatching gifts", at=["gifts"])]
     r.checks = {"nests": (c+(-.2, -.2, 0)).round(2).tolist(), "passage": [-1.6, 7.2, -.35]}
@@ -944,11 +959,11 @@ def gill_hall():
     road.STRAND = rk.FLESH          # the same operator, cut in flesh
     try:
         q = road.road([(0, 0, 0), (0, 2.2, 0), (0, 4.4, -.5)], 61, rk.LIVE*np.array([1., 1., .98]), n=3, hair=0, floor=rk.FLESH)
-        h = road.chamber(5.2, 5.6, (-S, 1.2), 64, fungus.PALE*.62, out=6.0, roots=0, hair=0, floor=rk.FLESH, vault=.5)
+        h = road.chamber(5.2, 5.6, (-S, 1.2), 64, fungus.PALE*.62, out=6.0, roots=0, hair=0, floor=rk.FLESH, vault=.5, mouths=3)
         c = np.array([0, 10.4, -.5])
         e = c+h.ends[1][0]
         de = np.array([math.cos(1.2), math.sin(1.2), 0])
-        n = road.chamber(2.7, 3.4, (1.2+math.pi,), 67, fungus.PALE*.66, out=3.4, roots=0, hair=0, floor=rk.FLESH, vault=.5)
+        n = road.chamber(2.7, 3.4, (1.2+math.pi,), 67, fungus.PALE*.66, out=3.4, roots=0, hair=0, floor=rk.FLESH, vault=.5, mouths=4, clear=[(-.4*de[0]-1.75*de[1], -.4*de[1]+1.75*de[0], .6)])
         nc = e+de*3.4
     finally:
         road.STRAND = old

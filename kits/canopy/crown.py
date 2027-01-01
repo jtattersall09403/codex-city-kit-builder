@@ -23,7 +23,10 @@ def boughs(t, rows, fork=2, thick=.26, seed=3, sides=8, droop=.0):
         p = t.point(a, z, -r*1.1)
         k = g.uniform(-1, 1)
         P = spline([p, p+d*(r*2.2)+(0, 0, r*.5), p+d*L*.38+s*k*L*.06+(0, 0, rise*.45), p+d*L*.7+s*k*L*.02+(0, 0, rise*.95-droop*.3), p+d*L-s*k*L*.10+(0, 0, rise-droop)], 13)
-        tube(M, P, [r*1.35, r, r*.72, r*.5, r*.28], sides, t.mat, t.tint*.9, tip=True)
+        q_ = np.linspace(0, 1, 13)          # a limb turns at each place where it once lost a branch
+        P = spline(P+(s*(.035*L*np.sin(q_*9+k*7))[:, None]+np.array([0, 0, 1.])*(.030*L*np.sin(q_*11+k*5))[:, None])*np.sin(q_*math.pi)[:, None]**.5, 22)
+        tube(M, P, [r*1.35, r, r*.80, r*.70, r*.5, r*.28], sides, t.mat, t.tint*.9, tip=True)
+        P = P[np.linspace(0, 21, 13).round().astype(int)]
         ends.append((P[-1], unit(P[-1]-P[-3])))
         for f in range(fork):
             i = int(g.integers(4, 10))
@@ -99,30 +102,55 @@ def beards(M, t, rows, n=5, seed=9, long=1.7):
 
 
 def climb(M, t, n=30, z0=.2, z1=7., seed=4, tint=(.8, .95, .65), kinds=("ivy", "trails", "ivy", "fern"), size=1.):
-    """Ivy, trailers and ferns that have taken a trunk's bark, most of them low and on one side."""
+    """Creepers on a trunk's bark: each a stem that feels its way up and forks, leaf lapping leaf along it; ferns where one has its foot. n: how many leaves' breadths in all."""
     g = rk.rng(seed)
-    a0 = g.uniform(-3, 3)
-    for i in range(n):
-        a, z = a0+g.normal(0, .9), z0+(z1-z0)*g.random()**1.7
-        if any(abs((a-c+math.pi) % (2*math.pi)-math.pi) < da+.6/t.r and zz-.8 < z < zt+.4 for c, da, zz, zt in t.cuts):
-            continue
-        o = np.array([math.cos(a), math.sin(a), 0])
-        s = np.array([-o[1], o[0], 0])
-        p, S, k = t.point(a, z, .02), size*g.uniform(.5, 1.05), kinds[int(g.integers(len(kinds)))]
-        c = np.array(tint)*g.uniform(.6, 1.05)
-        if k == "fern":
-            for q in (-.8, 0, .8):
-                rk.card(M, p-o*.08, s*S*.5, unit(o*.7+s*q+(0, 0, .55))*S*.75, "fern", c, out=unit(o+(0, 0, .8)), both=True)
-        else:
-            e = unit((0, 0, 1.)+s*g.uniform(-.5, .5))
-            rk.card(M, p-e*S*.5, np.cross(e, o)*S*.8, e*S, k, c, out=o)
+    a0, m = g.uniform(-3, 3), max(2, round(n/11))
+    free = lambda a, z: not any(abs((a-c+math.pi) % (2*math.pi)-math.pi) < da+.35/t.r and zz-.4 < z < zt+.35 for c, da, zz, zt in t.cuts)
+
+    def stem(a, z, top, w, left):
+        L = []
+        drift = g.uniform(-.10, .10)
+        while z < top:
+            if not free(a, z):
+                break
+            L.append((a, z))
+            z += .16*size
+            drift = .8*drift+g.normal(0, .05)
+            a += drift*.5/max(t.r, .6)*1.6
+        if len(L) < 4:
+            return
+        P = np.array([t.point(a_, z_, w*.5) for a_, z_ in L])
+        tube(M, spline(P, max(6, len(P)//2)), [w*1.2, w, w*.6, w*.25], 5, STRAND, np.array([.70, .62, .50]), tip=True)
+        for i, ((a_, z_), p) in enumerate(zip(L, P)):
+            o = unit(np.array([math.cos(a_), math.sin(a_), 0]))
+            s = np.array([-o[1], o[0], 0])
+            q = i/len(L)
+            for k in range(2 if i % 2 else 1):
+                S = size*g.uniform(.34, .58)*(1-.45*q)
+                e = unit((0, 0, 1.)+s*g.uniform(-1.1, 1.1)-(0, 0, 1.5*(g.random() < .35)))
+                r = unit(np.cross(e, o))
+                rk.card(M, p+o*g.uniform(.02, .07)-e*S*.45+r*g.uniform(-.16, .16)*size, r*S*.85, e*S+o*S*.10, kinds[0] if kinds[0] != "fern" else "ivy", np.array(tint)*g.uniform(.55, 1.1), out=unit(o+(0, 0, .35)), bend=.16)
+        if left and len(L) > 9:
+            for k in range(left):
+                j = int(g.integers(2, len(L)*2//3))
+                stem(L[j][0]+g.choice([-1, 1])*.10/t.r, L[j][1], L[j][1]+(top-L[j][1])*g.uniform(.4, .8), w*.6, 0)
+    for i in range(m):
+        a = a0+g.normal(0, 1.0)
+        stem(a, z0-.5, z0+(z1-z0)*g.uniform(.45, 1.), g.uniform(.022, .045), 2)
+        if "fern" in kinds:
+            o = np.array([math.cos(a), math.sin(a), 0])
+            s = np.array([-o[1], o[0], 0])
+            p = t.point(a+g.uniform(-.2, .2), z0+g.uniform(.0, .8), .02)
+            for q in (-1., -.5, 0, .5, 1.):
+                S = size*g.uniform(.45, .8)
+                rk.card(M, p-o*.06, s*S*.42, unit(o*.8+s*q+(0, 0, .5))*S, "fern", np.array(tint)*g.uniform(.6, 1.05), out=unit(o+(0, 0, .8)), both=True)
 
 
 def mossed(M, t, n=60, z0=-.1, z1=6., seed=6, tint=(.66, .74, .36), side=None, size=1.):
     """Moss that lies on the bark itself, in drifts that thin out as they climb; the ridges of the foot are thickest with it."""
     g = rk.rng(seed)
     a0 = g.uniform(-3, 3) if side is None else side
-    for i in range(n):
+    for i in range(round(n*.25)):          # the bark's own colour carries most of it (hang.mossy)
         z = z0+(z1-z0)*g.random()**1.9
         a = a0+g.normal(0, .95+1.6*math.exp(-max(z, 0)/1.2))
         if any(abs((a-c+math.pi) % (2*math.pi)-math.pi) < da+.25/t.r and zz-.3 < z < zt+.3 for c, da, zz, zt in t.cuts):
@@ -134,7 +162,7 @@ def mossed(M, t, n=60, z0=-.1, z1=6., seed=6, tint=(.66, .74, .36), side=None, s
         o = o if o @ (math.cos(a), math.sin(a), 0) > 0 else -o
         h = g.uniform(0, 6.28)
         f, s = u*math.cos(h)+v*math.sin(h), v*math.cos(h)-u*math.sin(h)
-        rk.card(M, p-f*S*.45, s*S*.85, f*S*.9, "mat", np.array(tint)*g.uniform(.55, 1.1), bend=.06, out=o)
+        rk.card(M, p-f*S*.45, s*S*.85, f*S*.9, "mat", np.array(tint)*.72*g.uniform(.55, 1.1), bend=.06, out=o)
 
 
 def vines(M, P, n=1, long=1.4, seed=7, tint=(.62, .74, .42), kinds=("trails", "curtain", "beard", "trails")):
