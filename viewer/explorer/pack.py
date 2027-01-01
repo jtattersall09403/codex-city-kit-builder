@@ -161,7 +161,7 @@ def pack(space, mats):
         if k in out and out[k]:
             for q, a in list(out[k].items()):
                 if isinstance(a, np.ndarray): out[k][q] = put(a)
-    return gzip.compress(buf.getvalue(), 6), out
+    return gzip.compress(buf.getvalue(), 6, mtime=0), out
 
 
 # ---- light ------------------------------------------------------------------------------------------------------------------------
