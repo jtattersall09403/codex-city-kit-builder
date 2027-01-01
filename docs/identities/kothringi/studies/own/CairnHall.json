@@ -4,130 +4,127 @@
   "deep-8.jpg"
  ],
  "renders_sha": [
-  "3ce3724049f5df69d2eb79d4a4cc3735e37af3d79f6515e7b019d9806ded64f7",
-  "3a2b6bd1c1df9e6ed9be11173c0799fcac2faccd42e7e187c79df8fdd681cdda"
+  "4be2c50e0f9a14f49808d3a14983e923acee1d81f6a18c0f52fe001febcf48a0",
+  "9f65e2b6b4d07f6b4ead42bee1a87a349082e395ebc9b4c8d7a4fcafa917dbe0"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 48,
-   "says": "wall blocks float, statue crude and smeared, rock wall blurred"
+   "score": 58,
+   "says": "seated figure is smeared plaster; wall torn card shards"
   },
   {
    "render": 2,
-   "score": 85,
-   "says": "close to study; water flat grey, few offerings, no rubble, dot gems, plain blue breach"
+   "score": 83,
+   "says": "rich hall; breach flat sheet, hovering cairn, dotted beads"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "gate arch, bead strings, rock wall",
-   "wrong": [
-    "bead strings hang from nothing above the arch"
-   ],
+   "shows": "gate arch top, bead strings",
+   "wrong": [],
    "small": [
-    "wall texture stretched and blurred"
+    "bead strings pass in front of arch from above frame, unhung"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "rock wall, floating block, statue backing",
+   "shows": "rock wall, statue's slab, hand",
    "wrong": [
-    "stone blocks hang in mid-air in front of the wall, touching nothing"
+    "rock wall is overlapping card shards with paper-cut edges"
    ],
    "small": [
-    "statue backing a smeared striped slab"
+    "statue slab striped like corrugated card"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "floating block, statue head and hand",
+   "shows": "rock wall, statue head and hand",
    "wrong": [
-    "stone blocks hang in mid-air in front of the wall, touching nothing",
-    "statue hand and head crude, claw fingers, no face"
+    "rock wall is overlapping card shards with paper-cut edges",
+    "statue hand is a mangled stump, fingers fused"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rock wall, broken shards",
+   "shows": "rock wall",
    "wrong": [
-    "rock shards hang in the air off the wall"
+    "rock wall is overlapping card shards with paper-cut edges"
    ],
    "small": [
-    "wall a blurred flat smear"
+    "texture smeared where shards meet"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barred gate with scroll, beads, jamb",
-   "wrong": [
-    "behind the gate plain black, no passage"
-   ],
+   "shows": "barred gate, scrolls, chimes",
+   "wrong": [],
    "small": [
-    "scroll ironwork bent wire, not joined to bars"
+    "gate scroll is bent tube, ends loose"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "statue body, jamb, wall",
+   "shows": "statue torso, arm, rock",
    "wrong": [
-    "statue a lumpy low-poly shape, drapery smeared stripes"
+    "rock wall is overlapping card shards with paper-cut edges",
+    "statue is a smeared white lump, arms stuck-on tubes"
    ],
-   "small": [
-    "wall stretched texture"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "statue arm, backing slab, wall",
+   "shows": "statue arm and back slab",
    "wrong": [
-    "arm is a bare bent tube joined to a slab"
+    "statue back slab is blurred, formless, texture smeared"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "large rock block, wall",
+   "shows": "rock wall",
    "wrong": [
-    "stone blocks hang in mid-air in front of the wall, touching nothing"
+    "rock wall is overlapping card shards with paper-cut edges"
    ],
-   "small": []
+   "small": [
+    "flat patches with blurred texture"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "gate foot, jamb, floor",
+   "shows": "gate foot, floor",
    "wrong": [],
    "small": [
-    "floor flat, cracks only painted"
+    "floor is a flat painted rock sheet"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "floor, statue plinth",
+   "shows": "statue base, floor, pot",
    "wrong": [
-    "statue base a ridged blob, reads as melted wax"
+    "statue base is a ribbed white sheet, reads as plaster cloth"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "jar, plinth, dark wall",
+   "shows": "statue base, pot, floor, dark wall",
    "wrong": [],
    "small": [
-    "wall foot meets floor with a straight hard seam"
+    "stand-in: pot stands against statue hiding base"
    ]
   },
   {
@@ -136,116 +133,118 @@
    "shows": "dark floor and wall",
    "wrong": [],
    "small": [
-    "floor meets wall in a straight line, no rubble",
-    "floating block edge above"
+    "floor and wall meet with no rubble, dark flat"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "vault rock",
-   "wrong": [
-    "slabs stuck on the vault stand off it, floating look"
-   ],
+   "shows": "rock vault",
+   "wrong": [],
    "small": [
-    "texture gridded and repeated"
+    "rock texture streaked, grid-like cracks"
    ]
   },
   {
    "render": 2,
    "square": "A2",
    "shows": "vault, stalactites, roots",
-   "wrong": [],
-   "small": [
-    "stalactites thin identical spikes"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "skylight, roots, stalactites",
-   "wrong": [],
-   "small": [
-    "skylight rim blocks loose boxes",
-    "moss flat pale strips"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "vault face",
    "wrong": [
-    "loose blocks hang off the vault, not bedded in it"
+    "stalactites are thin flat spikes stuck on the rock"
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B1",
-   "shows": "breached wall with lit blue face",
+   "square": "A3",
+   "shows": "skylight, roots, stalactites, cord",
    "wrong": [
-    "behind the breach a flat blue sheet with two drawn lines"
+    "skylight rim is loose blocks floating against sky",
+    "stalactites are flat cones, no root into vault"
    ],
    "small": [
-    "broken edge blocks stick out like shelves"
+    "lamp cord is one straight line"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "rock vault",
+   "wrong": [],
+   "small": [
+    "texture stretched and blurred in patches"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "breach in fieldstone wall",
+   "wrong": [
+    "breach shows a flat blue sheet with ruled lines, no depth"
+   ],
+   "small": [
+    "breach edge blocks stick out like shelves, no rubble"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "cairn, jar, bells on cord, torch",
-   "wrong": [],
+   "shows": "cairn, jar, bell cord, torch glare",
+   "wrong": [
+    "beads are unstrung dots stuck on stones"
+   ],
    "small": [
-    "cairn gems are dots",
-    "bells tiny and few"
+    "bells hang a little under their cord, plain cones"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "gate, torch, hanging lamp, bells, statue, cairn",
-   "wrong": [],
-   "small": [
-    "bell cord a straight thin line, ends in rock"
-   ]
+   "shows": "gate, statue, hung lamp, cairn",
+   "wrong": [
+    "beads are unstrung dots stuck on stones"
+   ],
+   "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "rock wall, statue, cairn",
+   "shows": "wall, seated statue, cairn",
    "wrong": [],
    "small": [
-    "slab stones stand proud of rock",
-    "statue smeared white"
+    "statue is smooth blurred white, no carving"
    ]
   },
   {
    "render": 2,
    "square": "C1",
    "shows": "near cairn, floor, pool edge",
-   "wrong": [],
+   "wrong": [
+    "beads are unstrung dots stuck on stones"
+   ],
    "small": [
-    "gems stuck on as plastic studs"
+    "floor slabs end in thin flat edges"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "middle cairn in pool, floor slabs",
+   "shows": "cairn in pool, floor slabs",
    "wrong": [
-    "cairn foot seems to hover over the water"
+    "central cairn hovers over the water, ragged base clear of it",
+    "beads are unstrung dots stuck on stones"
    ],
    "small": [
-    "pool edge is floor slabs with thin card sides"
+    "pool is flat grey sheet"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "tomb chest, pool, slabs, bed head",
+   "shows": "pool, altar chest, floor, bed",
    "wrong": [],
    "small": [
-    "floor slabs tilt with open gaps at the pool"
+    "floor slabs are repeated plates with gaps"
    ]
   },
   {
@@ -254,7 +253,8 @@
    "shows": "bed, jar, statue, candles",
    "wrong": [],
    "small": [
-    "statue base a white blob"
+    "seated statue base a smeared white lump",
+    "stand-in: bedding"
    ]
   }
  ],

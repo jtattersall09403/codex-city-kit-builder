@@ -4,252 +4,257 @@
   "seam-7.jpg"
  ],
  "renders_sha": [
-  "44be5862d17060b2685caf0915251270a746ff315ab3597979c4fca552ea1eeb",
-  "0429ecda1e6e1ef870b9b6c7b1381f9ec056cd838acef6ffc8d5da0fe43ca133"
+  "e9f5a21b54b24ae081686a9e6d093fea46325336b8ededd11f2678dd9c67ce50",
+  "13d551559c1e09bf0d607898cd498c72538dfe62db1eb830e9ad941248088b2d"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 81,
-   "says": "Well filled; bed, rugs, bench and roof poorer than study"
+   "score": 80,
+   "says": "Rich and full; wall rock reads as paper shards, no floor rugs, embers flat."
   },
   {
    "render": 2,
-   "score": 74,
-   "says": "Smeared near post, plain bells, card chimes, flat fire"
+   "score": 64,
+   "says": "Door a printed sheet, wall painted paving, rock shattered, side sparse."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "hanging copper dish on chains, cave roof",
+   "shows": "hanging copper bowl, chains, rock vault",
    "wrong": [
-    "a short brown stick floats beside the chains"
+    "loose red-brown plank floats on the vault by the chain",
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
    ],
-   "small": [
-    "dish is faceted, no rim detail"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "lashed beam, curtain rail, cave roof",
-   "wrong": [],
+   "shows": "beam, curtain rod, rock vault",
+   "wrong": [
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
+   ],
    "small": [
-    "roof rock is flat painted cracks"
+    "curtain hangs from straight pegs"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "drying herbs on a rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "cave roof and hanging rail",
+   "shows": "drying herbs on a bar, vault",
    "wrong": [
-    "empty rail hangs on one rope against the wall, holds nothing"
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
    ],
    "small": [
-    "roof texture stretched and smeared"
+    "herbs are flat cards"
    ]
   },
   {
    "render": 1,
+   "square": "A4",
+   "shows": "vault, hung rod",
+   "wrong": [
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "B1",
-   "shows": "stone table with pots, wall shelf",
-   "wrong": [],
+   "shows": "shelf, pot, table end",
+   "wrong": [
+    "wall shelf is a thin slat with sticks, hard to read"
+   ],
    "small": [
-    "shelf pieces are flat green sticks, unreadable"
+    "stand-in: pot, bowl"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "red curtain, shelves, bells, bed",
-   "wrong": [
-    "small bells under the shelves hang from nothing"
-   ],
+   "shows": "red curtain, shelves of bells and jugs, bed",
+   "wrong": [],
    "small": [
-    "pillow and bedding are smooth bare shapes"
+    "stand-in: bed, jugs, books",
+    "shelves thin plain slabs"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "chime pipes, pot hanger, blue curtain, basket",
+   "shows": "copper chimes, post, pot crane, lidded basket",
    "wrong": [],
    "small": [
-    "chime pipes are plain straight tubes"
+    "stand-in: basket"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "bare cave wall",
-   "wrong": [],
-   "small": [
-    "wall is empty and flat"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "table legs, stool, flagstones",
-   "wrong": [],
+   "shows": "bare rock wall",
+   "wrong": [
+    "wall is flat crumpled sheet, nothing on it",
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
+   ],
    "small": []
   },
   {
    "render": 1,
+   "square": "C1",
+   "shows": "stone table, stool, flags",
+   "wrong": [],
+   "small": [
+    "stand-in: stool"
+   ]
+  },
+  {
+   "render": 1,
    "square": "C2",
-   "shows": "curtain foot, bed, straw",
+   "shows": "curtain foot, bed, strewn straw, flags",
    "wrong": [
-    "loose straw reads as scattered needles, flat sticks"
+    "straw strewn is crossed stiff wires on the floor"
    ],
    "small": [
-    "curtain ends are hard flat folds",
-    "bed cover is a smooth wooden-looking slab"
+    "curtain hem ends in flat fan blades",
+    "stand-in: bed"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire ring, pot",
-   "wrong": [],
-   "small": [
-    "embers are a flat bright pink-white texture"
-   ]
+   "shows": "fire ring, logs, cauldron",
+   "wrong": [
+    "ember bed is a flat painted white-orange sheet"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stone bench with mat",
-   "wrong": [],
+   "shows": "stone bench with woven top, folded mats",
+   "wrong": [
+    "folded mats are flat green slabs"
+   ],
    "small": [
-    "mat is a stiff flat board",
-    "green stack is thin flat cards"
+    "stand-in: jar"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "post, beam, chimes",
-   "wrong": [],
+   "shows": "hanging herbs, rock",
+   "wrong": [
+    "rock wall is crumpled paper shards, sharp overlapping flakes"
+   ],
    "small": [
-    "lashing is a flat wrapped texture"
+    "herbs flat leaf cards"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "pipes and herbs on rail",
-   "wrong": [],
+   "shows": "herbs, rock corner meeting built wall",
+   "wrong": [
+    "dark ragged gap where rock meets the masonry wall"
+   ],
    "small": [
-    "near pipes plain, edges square cut",
-    "herb bunches are flat cards"
+    "herbs flat leaf cards"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "red curtain, bell rods, beads",
+   "shows": "flagstone-pattern wall, arch edge",
    "wrong": [
-    "bells hang on stiff straight rods, not cords"
-   ],
-   "small": [
-    "curtain top is flat, pinned stiffly"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "curtain, beads, near post",
-   "wrong": [
-    "two beads are plain glowing hexagons",
-    "near post is a smeared stretched texture"
+    "wall is flat painted crazy paving with black outlines"
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B1",
-   "shows": "posts, chimes, basket",
-   "wrong": [
-    "chime tubes overlap the post and wall like cards"
-   ],
+   "square": "A4",
+   "shows": "door arch stones",
+   "wrong": [],
    "small": [
-    "post grain has repeated tile joints"
+    "black gap between door and arch",
+    "voussoirs plain slabs"
    ]
   },
   {
    "render": 2,
+   "square": "B1",
+   "shows": "rock wall behind pot rail",
+   "wrong": [
+    "wall is shattered floating triangles with see-through-looking holes"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
    "square": "B2",
-   "shows": "bench, pot, jars, books",
+   "shows": "window, ledge, jar, sack, mats",
    "wrong": [],
    "small": [
-    "jars smooth and plain"
+    "stand-in: jar, sack, mats"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "bells, curtain, bead strings",
-   "wrong": [
-    "bells are plain smooth cups, no clapper or ornament",
-    "blue bead is a plain glossy ball"
-   ],
+   "shows": "wall, crane end, door jamb",
+   "wrong": [],
    "small": [
-    "bead strings are identical balls on a stick"
+    "crane rail ends stop in open stubs, loosely joined"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "near post, curtain",
+   "shows": "reed door and jamb",
    "wrong": [
-    "near post surface is blurred and streaked"
+    "door is one blurred striped sheet, no handle or hinges",
+    "black open slot between door and stone frame"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "post feet, basket",
+   "shows": "lidded basket, bench, crane leg",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: basket"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "fire ring",
-   "wrong": [
-    "fire has no flame, only a flat pink-white bed"
-   ],
+   "shows": "cauldron over fire",
+   "wrong": [],
    "small": [
-    "ring stones identical lumps"
+    "cauldron and hearth stones visibly faceted"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "stool, rug, straw",
+   "shows": "floor flags, green mat, stool",
    "wrong": [
-    "straw is thin stiff sticks scattered flat"
+    "green mat is a flat printed rectangle, no weave or edge"
    ],
    "small": [
-    "rug is a flat smooth print, no weave edge"
+    "stand-in: stool"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "near post",
+   "shows": "door foot, jamb, floor",
    "wrong": [
-    "huge post with repeated knots, smeared, dominates"
+    "door hangs short and askew of its frame, dark gap"
    ],
    "small": []
   }

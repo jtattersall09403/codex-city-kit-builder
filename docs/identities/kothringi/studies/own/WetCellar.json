@@ -3,129 +3,123 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "9157df6d2c6643ac65884ece66abc55b0eb81edb842145d85bab9f3379822e7b"
+  "486899739fed988714d44ffe842b3f2e0e135f7c16bacd2f91294a562d9c4775"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 78,
-   "says": "Wall flatter, weed card-like, moss in dotted rows, no net or pots by the water, window blank."
+   "score": 86,
+   "says": "stonework, basket, barrel and pen near level; moss lumps, stick roots, thinner stores and flat window fall short"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "stone wall with two ledge courses, a weed tuft and a rope peg",
+   "shows": "stone courses and ledge",
+   "wrong": [],
+   "small": [
+    "stone joints are flat black outlines"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "wall, hanging root tufts, lamp chain",
    "wrong": [
-    "wall stones are a flat painted pattern with black lines, no relief"
+    "root tufts are bare stick bundles stuck to the wall, no stem from any crack"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "A2",
-   "shows": "wall with hanging weed and the lamp chain",
-   "wrong": [
-    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks"
-   ],
-   "small": [
-    "chain links are smooth and bright"
-   ]
-  },
-  {
-   "render": 1,
    "square": "A3",
-   "shows": "wall, lamp chains, weed and roots",
+   "shows": "wall, root tufts, lamp",
    "wrong": [
-    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks"
+    "root tufts read as pasted-on brooms"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "wall with weed, a hooked branch and a hanging trap",
-   "wrong": [
-    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks",
-    "thin green stick runs up through the ledge from the trap"
-   ],
-   "small": []
+   "shows": "roots, hung trap on rope",
+   "wrong": [],
+   "small": [
+    "trap cord runs up a straight green rod to nowhere"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barrel, woven lidded basket, rope coils on a peg",
+   "shows": "barrel, woven basket, rope coils on wall",
    "wrong": [],
    "small": [
-    "rope coils on the peg float against the wall"
+    "barrel staves are a smeared stripe texture"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "water pool, woven pen, basket, coiled rope",
-   "wrong": [
-    "woven pen is thin flat strips that hang in the water with no frame below"
-   ],
+   "shows": "pool, basket, wicker pen",
+   "wrong": [],
    "small": [
-    "rim ties are short rope stubs"
+    "pool water is flat and opaque",
+    "wicker pen has no floor or posts into water"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "pen, small barred arch window, lidded basket",
+   "shows": "pen, basket, barred window",
    "wrong": [
-    "window arch is a blank white cut-out with bars"
+    "barred window is a flat white panel where a water arch would be"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "hanging eel trap, net on the wall, clay pot",
-   "wrong": [
-    "net is a thin flat grid over the wall, hung from nothing at the right"
-   ],
-   "small": []
+   "shows": "hung trap, net, pot, rubble block",
+   "wrong": [],
+   "small": [
+    "net is a thin flat sheet"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "plank floor, coiled rope, moss chips",
+   "shows": "plank floor, rope, moss bits",
    "wrong": [
-    "floor moss is rows of separate green pebble chips in straight lines on the boards"
+    "moss is scattered faceted green lumps in rows, reads as dropped pebbles"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "planks with moss rows and rope",
+   "shows": "plank floor, rope, moss bits",
    "wrong": [
-    "floor moss is rows of separate green pebble chips in straight lines on the boards"
+    "green faceted lumps float in lines on the planks"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "planks, moss line, basket foot",
-   "wrong": [
-    "floor moss is rows of separate green pebble chips in straight lines on the boards"
-   ],
+   "shows": "planks and basket foot",
+   "wrong": [],
    "small": [
-    "plank joints are single black lines"
+    "plank end joints are thin drawn black lines"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "planks and clay pots",
+   "shows": "planks and pots",
    "wrong": [],
    "small": [
-    "planks are a flat wood print with no gaps or wear"
+    "pots are smooth with no cord or lid"
    ]
   }
  ],

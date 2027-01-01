@@ -187,6 +187,7 @@ def fishpen():
     A = np.linspace(0, math.tau, n+1)
     for i in range(n):
         cover.wattle(m, (1.15*math.cos(A[i]), 1.15*math.sin(A[i])), (1.15*math.cos(A[i+1]), 1.15*math.sin(A[i+1])), -1.3, .40+.05*math.sin(i*2.1), NEW, TIMBER, gap=.32, seed=i)
+        if i % 2 == 0: craft.member(m, (1.22*math.cos(A[i]), 1.22*math.sin(A[i]), -1.9), (1.25*math.cos(A[i]), 1.25*math.sin(A[i]), .78+.16*math.sin(i*3.1)), .085, .085, TIMBER, "beam0", arris=.014, seed=i); cord(m, (1.22*math.cos(A[i]), 1.22*math.sin(A[i]), .30), (0, 0, 1), .10, .10, 4, .012)
         craft.rope(m, [(1.17*math.cos(a), 1.17*math.sin(a), .41+.05*math.sin(i*2.1)) for a in np.linspace(A[i], A[i+1], 4)], .022, NEW, sides=5, tail=False)
     return m
 
@@ -360,6 +361,7 @@ def shop(S):
     R.spot("shelfA", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), .90, 52*D+math.pi/2, (2.2, .30, .44), True); R.spot("shelfB", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), 1.40, 52*D+math.pi/2, (2.2, .30, .44), True)
     R.round("WorkBench", 4.30, 91, 0, "his bench"); R.spot("bench", "top", 0, 3.93, .88, math.pi, (1.7, .6, .8), True)
     R.put("Screen", -2.55, .75, 0, 1.05, "a screen of reed before the bed")
+    piece("ScreenLow", lambda: works.screen(1.5, 1.35, NEW, TIMBER, "weave", broken=.02, seed=4).add(X.hanging_cloth(1.2, .95, "red", 31), (0, -.03, 1.36))); R.put("ScreenLow", 3.0, -.55, 0, -1.25, "a screen with a red cloth on it, between the shop's front and the racks")
     for i, a in ((1, 160),):
         R.spot(f"rackf{i}", "top", 4.22*math.cos(a*D), 4.22*math.sin(a*D), .10, a*D+math.pi/2, (1.5, .26, 1.3), True)
         R.goods(f"arms{i}", f"rackf{i}", "for sale", "restored shields, stood on their rims" if i == 0 else "corroded blades still to be cleaned, and a wheel shield", "kothringi wheel shield|kothringi heavy shield|kothringi bone shield" if i == 0 else "corroded sword blade|kothringi wheel shield|corroded sword hilt|kothringi heavy shield|corroded sword blade", "full")
@@ -460,6 +462,7 @@ def guest(S):
     R = Space(S, "GuestHouse", "The guest-house", "a round room of mats and red cloth round one fire, where a traveller gets eel stew, sap-wine and a bed", "inn", "the guest-house keeper", by="Chime-Keepers", ambient=.075, tall=3.2)
     R.put("GuestIn"); R.put("GuestRoof"); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("BenchG", lambda: K.bench(Mesh(), 4.46, 96, 150, seed=9)); piece("ShelfG", lambda: G.curved_shelf(4.5, -13, 13, (.9, 1.4)))
     R.door("guest/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorFlap", partner="pool/guest/out")
+    piece("ScreenTwo", lambda: works.screen(1.25, 1.55, NEW, TIMBER, "cane", seed=6).add(works.screen(1.25, 1.55, NEW, TIMBER, "cane", seed=7), (1.15, -.42, 0), -.72)); R.put("ScreenTwo", -3.55, -.35, 0, .25, "a folding screen that stands between two guests' mats")
     R.put("HearthG", 0, .1, 0, .5); R.put("BenchG"); R.put("ShelfG", 0, 0, 0, 20*D)
     R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthG", at=[0, .1, .12], width=.62, light=True, why="stew all day"))
     R.it("pot", "cooking pot", "station", "eel stew", user="the guest-house keeper", on="hearth") if False else None

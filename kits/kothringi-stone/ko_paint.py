@@ -12,7 +12,7 @@ from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 
 S = masonry.Stone
 GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(124, 115, 95), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
-FIELD = S(**{**GREY, "joint": (44, 39, 30)}, grain="rock_08", lay="slabs", slabs=225, flat=1.7, even=1, gap=.012, deep=.060, proud=.045, tilt=.045, rough=.008, corner=.010, crooked=.003, chips=.8, vary=.65, belly=.045, moss=.16, stain=.45, seed=61, depth=1.)
+FIELD = S(**{**GREY, "joint": (84, 73, 56)}, grain="rock_08", lay="slabs", slabs=225, flat=1.7, even=1, gap=.009, deep=.060, proud=.045, tilt=.055, rough=.008, corner=.016, crooked=.003, chips=.9, vary=.75, belly=.065, moss=.16, stain=.45, seed=61, depth=1.)
 CRAG = S(lay="slabs", slabs=44, flat=1.35, even=0, deep=.055, proud=.045, tilt=.038, rough=.007, crooked=.010, seed=67)          # where living rock breaks: shape alone, never painted (lite/relief.py, sheet=False)
 PLAIN = S(base=(176, 172, 160), pale=(216, 211, 198), joint=(176, 172, 160), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0085, chips=.0, pits=1., vary=.1, belly=.0, moss=.14, stain=.55, seed=62, depth=.85)
 PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.42, belly=.012, seed=63, depth=.9)
@@ -175,11 +175,11 @@ def daylight(n=512):
     """What stands behind a window or the eye of a roof, seen from a dim room: pale haze over blurred leaves. It gives light and has no edge in it."""
     y = 1-(np.mgrid[0:n, 0:n][0].astype("f4")+.5)/n
     a, b = (noise(k, 2, hi, 1.4, shape=(n, n)) for k, hi in ((5, 9), (6, 24)))
-    c = mix(np.array([.62, .74, .62], "f4"), np.array([.20, .34, .12], "f4"), ease(.42-y+.24*a, .0, .6))
+    c = mix(np.array([.40, .47, .42], "f4"), np.array([.07, .13, .045], "f4"), ease(.66-y+.34*a, .0, .5))
     c = c*(1+.16*b)[..., None]
     c = np.stack([blur(c[..., i], 5) for i in range(3)], -1).clip(0, 1)
     z = np.zeros((n, n), "f4")
-    return c, z, z, 1., c*.9
+    return c, z, z, 1., c*.5
 
 
 def lamplight(n=256):

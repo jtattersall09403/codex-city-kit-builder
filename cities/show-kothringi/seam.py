@@ -12,7 +12,7 @@ import ko_gear as G
 import ko_metal as T
 import ko_stone as K
 from ko_base import CLAY, COPPER, FIELD, IRON, METAL, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, reveal, skin, stick, stones, tone, wave
-from lite import cover, works
+from lite import cover, rockwall, works
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
 CL, CH = 34., 14.                                          # the cliff's length and height
@@ -403,8 +403,8 @@ def rockroom():
         c = .62+.16*wave(P_, 1.5, 2)
         g = np.clip(wave(P_, 1.6, 9)*.9-.1, 0, 1)[:, None]*(1-lime)
         return np.stack([c]*3, 1)*(1-g*np.array([.55, .05, .28]))*(1-lime)+lime*np.array([1., .97, .90])*(.92+.06*wave(P_, .7, 1))[:, None]
-    skin(m, ROCK, box(0, 0, L.length, V-.02), f, .62, flip=True, tint=shade, level=.75)
-    Q.rocky(m, f, 0, L.length, (0., 2.1), 12, col=.9, flip=True, tint=lambda P_, s, v: np.clip(shade(P_, s, v)*1.1, 0, 1), inset=.17)
+    skin(m, ROCK, box(0, 0, L.length, V-.02), lambda s, v, d=0.: f(s, v, np.asarray(d)+.13*np.clip((4.9-np.asarray(v, float))/.7, 0, 1)), .62, flip=True, tint=shade, level=.75, near=False)          # behind the carved rock, for the slits at its edges
+    rockwall.over(m, f, 0, L.length, ROCK, (0., 2.1), 12, col=.9, tint=lambda P_, s, v: np.clip(shade(P_, s, v)*1.25, 0, 1), inset=.11)
     K_ = Polygon(P)
     skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
     m.hull([(x, y, z) for x, y in np.array(K_.buffer(.3).exterior.coords)[:-1] for z in (-.3, 0.)])

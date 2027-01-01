@@ -3,124 +3,117 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "bf3c9c0b30ac6ca69b5bc0ae9da55c6d336a3d4e4f38fc61fd38851f277a59af"
+  "f08549ca726685f495a6b1eaeb41ddd7b87a85d5870b3a2d1f9bdf4019f73361"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 86,
-   "says": "Near level; coils stiff hoops, fibre and baskets scant, no window, flatter floor."
+   "score": 83,
+   "says": "ropes, hearth and shelves rich; bench work, mats, bedding and loom thinner than study"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "dome, wall plate, stone band, rail with red hanging",
-   "wrong": [
-    "the rail above the red hanging does not hold it; cloth hangs below it in air"
-   ],
+   "shows": "wall plate, thatch, hanging top",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "herb rail and short rope hanks tied to the plate",
+   "shows": "herb rack and rope hanks on beam",
    "wrong": [],
    "small": [
-    "hanks are alike, evenly spaced, cut off square"
+    "rope hanks are straight flat strands"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "bell chime, hanks on the beam, herbs",
+   "shows": "bell chime, rope hanks",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rope lying along the beam with hanks",
+   "shows": "rope hanks on beam, leaves",
    "wrong": [],
-   "small": [
-    "rope on top of the plate ends bluntly"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "woven red hanging and a rack with coils",
-   "wrong": [
-    "rope coils are stiff perfect hoops stuck over one another, no sag or wraps"
-   ],
-   "small": [
-    "hanging's top edge meets no rod"
-   ]
+   "shows": "fringed hanging, hoop rack",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "rack of rods, pots by the wall, fire frame",
+   "shows": "loom frame, jars, shelf",
    "wrong": [],
    "small": [
-    "rack is thin straight rods, nothing being made on it"
+    "loom frame carries bare rods, no work on it"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stone shelves, reed bundle, bench with fibre roll",
+   "shows": "shelves, reeds, table with white bundle",
    "wrong": [
-    "white fibre roll on the bench is a smooth lumpy plaster shape, reads as bone"
+    "white bundle on table is a lumpy smooth shape that reads as a bone, not fibre"
+   ],
+   "small": [
+    "table is nearly bare of tools"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "coils on wall, table end",
+   "wrong": [
+    "two flat pink and purple chips on the table read as paper cut-outs"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "B4",
-   "shows": "rope hoops on a rail, bare wall",
-   "wrong": [
-    "rope coils are stiff perfect hoops stuck over one another, no sag or wraps"
-   ],
-   "small": [
-    "large bare wall with only a shadow"
-   ]
-  },
-  {
-   "render": 1,
    "square": "C1",
-   "shows": "low bed on two logs",
+   "shows": "bed on log frame",
    "wrong": [],
    "small": [
-    "floor slabs are flat painted paving"
+    "bed cover is a smooth slab, no folds"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "bed end, patterned mat, fire stones",
-   "wrong": [
-    "mat is a flat card of pattern with sharp edges and no fringe"
-   ],
-   "small": []
+   "shows": "bed end, mat, hearth",
+   "wrong": [],
+   "small": [
+    "mat has no thickness or fringe"
+   ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire ring, mat, bench legs with scattered fibre",
-   "wrong": [
-    "scattered fibre is thin straight black lines drawn on the floor"
-   ],
-   "small": []
+   "shows": "hearth, mat, table legs with straw",
+   "wrong": [],
+   "small": [
+    "straw scraps are thin lines on floor"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "wooden boxes, coil of rope, floor",
+   "shows": "chests and rope on floor",
    "wrong": [],
    "small": [
-    "boxes are plain with stretched wood print"
+    "chests are plain plank boxes",
+    "floor joints flat black"
    ]
   }
  ],

@@ -22,7 +22,13 @@ def captain(P):
     head = V._head(np.stack([P[..., 1],   .195-P[..., 2], -.795-P[..., 0]], -1), (0, 0, 0), 1.20, hair=None)
     coif = cv.cut(cv.egg(P, (-.80, 0, .165), (.165, .132, .135)), cv.egg(P, (-.790, 0, .345), (.118, .086, .160)), k=.016)
     coif = j(coif, cv.rod(P, (-.72, 0, .12), (-.52, 0, .12), .125, .20)*.9, k=.06)
-    d = np.minimum(j(head, cv.egg(P, (-.80, 0, .13), (.11, .10, .08)), k=.02), coif)
+    bowl = cv.egg(P, (-.805, 0, .165), (.158, .122, .158))                   # he wears his burial mask: a closed face of bronze, cut in stone, brow and nose standing out, two slits for his eyes
+    plate = np.maximum(cv.egg(P, (-.785, 0, .185), (.135, .104, .168)), -(P[..., 2]-.13))
+    plate = j(plate, cv.rod(Y, (-.838, .000, .342), (-.826, .078, .305), .016, .013), cv.rod(P, (-.838, 0, .345), (-.752, 0, .362), .013, .021), cv.rod(Y, (-.712, .000, .318), (-.716, .040, .305), .012, .009), k=.010)
+    for a in (cv.box(Y, (-.806, .046, .335), (.019, .056, .09), .006), cv.box(P, (-.727, 0, .340), (.008, .070, .07), .003)): plate = np.maximum(plate, -a)
+    crest = np.maximum(cv.egg(P, (-.86, 0, .20), (.135, .020, .175)), P[..., 0]+.845)
+    d = j(np.minimum(j(bowl, plate, k=.008), crest), np.maximum(coif, P[..., 0]+0*P[..., 0]-9), k=.01)
+    d = np.minimum(d, np.maximum(coif, -(P[..., 0]+.705)))
     body = j(cv.egg(P, (-.36, 0, .135), (.30, .225, .125)), cv.box(P, (-.20, 0, .125), (.56, .36, .20), .085), cv.box(P, (.22, 0, .115), (.60, .43, .175), .08), k=.08)
     legs = j(cv.rod(Y, (.15, .105, .115), (.47, .108, .120), .082, .066), cv.egg(Y, (.50, .108, .155), (.055, .056, .050)), cv.rod(Y, (.53, .108, .110), (.86, .100, .085), .064, .044), k=.03)
     feet = j(cv.rod(Y, (.875, .100, .070), (.925, .118, .225), .046, .030), cv.egg(Y, (.885, .100, .075), (.055, .047, .055)), k=.03)
@@ -53,7 +59,7 @@ def _rings(u, v, s=.0135):
 def knight(P, k):
     x, y, z = P.T; n = k['n']; side = np.where(np.abs(n[:, 2]) > .6, y, z); a = np.abs(y); f = np.zeros(len(P), 'f4')
     sword = (a < .045) & (z > .225-.075*cv.ease(x, .15, .80)) & (x > -.06) & (x < .82) | (z > .262) & (a < .2) & (x > -.42) & (x < -.03)
-    face = (x < -.66) & (z > .215) & (np.hypot((x+.785)/.108, a/.085) < 1.02)
+    face = (x < -.655) & (z > .09)
     pillow = (x < -.64) & (z < .09) & ((a > .125) | (x < -.96))
     arm = (a > .185) & (x < -.10) & (x > -.60) | (z > .16) & (x > -.28) & (x < -.12) & (a > .05)
     mail = (arm & ~((z > .262) & (a < .11)) | (x < -.50+.06*np.sin(a*9)) & ~face & ~pillow | (x > .50) & (x < .60) & (z > .02)) & ~sword
@@ -64,7 +70,7 @@ def knight(P, k):
     f += np.where(coat, .0095*np.exp(-((x-.488)/.014)**2)+.0035*(np.abs(((x-.455)**2+((y*1. % .05)-.025)**2)**.5-.014) < .0032), 0)
     belt = np.exp(-((x+.045)/.020)**4)*coat; f = f*(1-belt)+belt*(.0075+.003*((y*1 % .034) < .012))
     greave = (x > .60) & (x < .90); w = ((x+.35*a) % .050)/.050; f += np.where(greave, .0085*(1-w)**.7*(z > .02)-.004, 0)          # shins bound in cloth, each turn over the last
-    f += np.where(face, .0004*N3(P), 0); f += np.where(pillow, .0024*np.sin((x+y)*150)*np.sin((x-y)*150), 0)
+    f += np.where(face, .0004*N3(P)+.0035*(np.abs(np.hypot((x+.785)/.118, a/.092)-1.) < .05), 0); f += np.where(pillow, .0024*np.sin((x+y)*150)*np.sin((x-y)*150), 0)
     f += np.where(sword & (a < .006) & (x > -.05), -.0026, 0)+np.where((a < .03) & (z > .262) & (x > -.34) & (x < -.08), .0016*np.sin(x*420), 0)
     return f+.0011*N2(P)+.0006*N3(P)-.0035*np.clip(N2(P*.55)-.75, 0, 1)
 

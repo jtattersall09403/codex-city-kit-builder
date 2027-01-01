@@ -6,12 +6,12 @@
   "deep-2.jpg"
  ],
  "renders_sha": [
-  "1b116d01d93b1229a8c7582e4876b5eeed667af70b6aa731da555971d787f259",
-  "19b1291c30f2a8ec70a9297e601ecc6afe1841308450207231ec7e823643d88b"
+  "a2ced07aee259005da9198ed34f00c1ff2149dabe46dfb3e60deb22e167deb8d",
+  "1e2d4e6d4e7d6effaf31ad4173b642c61dae503133816389fda845097f9506fb"
  ],
  "whole": {
-  "says": "study richer: great roots over wall, mossed ledges, boulders; ours smooth bank, loose blocks",
-  "score": 76
+  "says": "close in layout and stones; lacks great roots and mossed boulders, bank is bare mud with stuck blocks",
+  "score": 80
  },
  "squares": [
   {
@@ -24,17 +24,17 @@
     6.2
    ],
    "render": 1,
-   "there": "standing stone top with carved waves before creeper",
-   "says": "carving and rock as good; study's other things are woods",
-   "score": 95
+   "there": "carved standing stone top before creeper",
+   "says": "built part is the stone: ours carved as well; trees not counted",
+   "score": 92
   },
   {
    "square": "A2",
    "shows": "free-standing great trees hung with creeper, far rocks",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "only free trees and far rocks: not counted",
+   "there": "no pair",
+   "says": "only free trees and far rocks; not counted",
    "score": null
   },
   {
@@ -47,17 +47,17 @@
     3.0
    ],
    "render": 1,
-   "there": "timber hoist with pulley, hook, beaded guy lines",
-   "says": "level; ours pulley head plainer, no cairn top beside",
-   "score": 94
+   "there": "timber hoist, pulley, hook, bead strings",
+   "says": "study pulley and head metal crisper; ours beams as good, pulley a flat disc",
+   "score": 90
   },
   {
    "square": "A4",
    "shows": "free-standing tree and hanging moss against sky",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "free tree and sky: not counted",
+   "there": "no pair",
+   "says": "free tree and sky; not counted",
    "score": null
   },
   {
@@ -70,9 +70,9 @@
     6.3
    ],
    "render": 1,
-   "there": "standing stones, cairn edge, creeper bank",
-   "says": "study richer: mossed boulder shelf, layered ferns, bank relief",
-   "score": 82
+   "there": "standing stones, creeper cards, dim bank rocks",
+   "says": "study has one great mossed boulder shelf and layered ferns; ours bank is creeper cards and smeared rock",
+   "score": 80
   },
   {
    "square": "B2",
@@ -84,9 +84,9 @@
     8.0
    ],
    "render": 2,
-   "there": "tomb wall left, disc, arch, door, creeper, jar",
-   "says": "study richer: great roots over the top, barred depth",
-   "score": 74
+   "there": "tomb wall, disc, arch, door, creeper",
+   "says": "study richer: great roots gripping the bank, wall stones in relief; ours flat cell wall, no roots",
+   "score": 80
   },
   {
    "square": "B3",
@@ -98,9 +98,9 @@
     8.0
    ],
    "render": 2,
-   "there": "tomb wall right, disc, creeper, beads, bare dirt top",
-   "says": "study richer: gripping roots, mossed ledge; ours bare dirt, floating blocks",
-   "score": 66
+   "there": "tomb wall, disc, basket, loose blocks on mud",
+   "says": "study richer: roots over the steps, mossed ledge; ours floating blocks, bare mud, unstrung beads",
+   "score": 72
   },
   {
    "square": "B4",
@@ -112,8 +112,8 @@
     7.4
    ],
    "render": 1,
-   "there": "standing stone, small beaded cairn, rock pillar, creeper",
-   "says": "study richer: mossed ledge, roots, fern depth; cairn level",
+   "there": "standing stone, beaded cairn, stone, creeper",
+   "says": "study has mossed ledge with hanging roots and rooted bank; ours flat creeper curtain, dotted beads",
    "score": 76
   },
   {
@@ -126,9 +126,9 @@
     8.5
    ],
    "render": 1,
-   "there": "beaded cairn foot, ground, grass",
-   "says": "study richer: tumbled stones heaped at the cairn foot",
-   "score": 82
+   "there": "beaded cairn foot, standing stone, bare earth",
+   "says": "study cairn has tumbled stones round its foot; ours meets clean earth",
+   "score": 80
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.6
    ],
    "render": 2,
-   "there": "paving, jars, box, candles, wall foot",
-   "says": "ours paving as full or fuller; candle bowls absent",
-   "score": 96
+   "there": "jars, box, candles, cobble path",
+   "says": "paving as rich and deeper than study; candles bare stubs without bowls",
+   "score": 93
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     10
    ],
    "render": 2,
-   "there": "basket, loose blocks, shrub, pot",
-   "says": "study rubble more broken and heaped; ours like bevelled bricks",
-   "score": 80
+   "there": "basket, fallen blocks, path edge",
+   "says": "study rubble is broken, varied, piled; ours same smooth block laid apart",
+   "score": 82
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     8.8
    ],
    "render": 1,
-   "there": "stone foot, cairn edge, grass, dirt",
-   "says": "study richer: rubble at the foot; ground not counted",
-   "score": 85
+   "there": "standing stone foot, cairn, earth, grass",
+   "says": "study stone foot has rubble piled by it; ours bare foot",
+   "score": 82
   }
  ],
- "whole_sha": "cf6478125171697ce4091132691dc13f75f3bbd6046459e9df5ffb9514b87dec"
+ "whole_sha": "0311f45d717ac87fb86c5beb4fb2f16ca41ab19086632369f69efa0b533dabe0"
 }

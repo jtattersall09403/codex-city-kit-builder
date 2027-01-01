@@ -3,123 +3,120 @@
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "d3608eff710cf9665f2cab078f91d2b75c6be0e2b93adaff5415efdbe81ae491"
+  "08eee0ea4d5e4d745c1bda049875513c802b0ba11d7873f1a257ee73156a504a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 83,
-   "says": "Room and roof near the study; floor flatter and barer, few mats, plainer shelves and rack."
+   "score": 80,
+   "says": "roof, table, screen and shelves well made; study far richer in relics, bench tools, scales, grindstone, mats and rack fittings"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "woven thatch dome with poles, chime tubes, chain lamp, stone band",
+   "shows": "thatched dome, ribs and ties, chimes, lamp chain",
    "wrong": [],
-   "small": [
-    "chime tubes hang very low and dark in the foreground"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "lashed dome poles and a rail of hung herb bunches",
+   "shows": "dome ribs, herb bundles on stick",
    "wrong": [],
    "small": [
-    "herb rail hangs on long hair-thin strings"
+    "herb bundles are flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "dome with two chain lamps and a copper chime",
+   "shows": "hanging bowl lamp and chimes",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "dome lattice, red lashings and wall plate",
+   "shows": "dome ribs, wall plate",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "plaster wall, arched niche, screen post, lamp",
+   "shows": "arched niche window, plaster wall, screen post",
    "wrong": [
-    "arched niche is a black hole filled with loose dark rock shapes"
-   ],
-   "small": [
-    "stone band above plaster is a flat painted pattern"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "woven screen, rope coils on pegs, bench end",
-   "wrong": [],
-   "small": [
-    "screen weave is smeared and soft across the middle"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "small window, trestle shelf, jars, stone shelves, basket",
-   "wrong": [],
-   "small": [
-    "window is a flat white cut-out behind bars"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B4",
-   "shows": "stone shelves and spear rack against the wall",
-   "wrong": [],
-   "small": [
-    "spear heads are flat thin blades"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "sleeping mat on logs, woven basket, flagged floor",
-   "wrong": [],
-   "small": [
-    "floor slabs are a flat painted crazy paving with black lines"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "bed end, bench leg with carving, floor mat",
-   "wrong": [
-    "floor mat is a flat sheet of pattern with no edge or weave depth, cut at a slant"
+    "window opening is filled with smooth dark lumps, reads as broken"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "bench front mat, carved stone leg, floor",
-   "wrong": [
-    "bench front mat stops short of the floor with hair-like strands hanging"
-   ],
+   "square": "B2",
+   "shows": "woven screen, rings on pegs, work top",
+   "wrong": [],
    "small": [
-    "floor is flat paving pattern"
+    "weave strands are smeared flat bands",
+    "dark box hole behind screen is unreadable"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "stone shelves, table, window, basket, jars",
+   "wrong": [],
+   "small": [
+    "tools on table are flat blocks",
+    "bench is sparse"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "shelves and spear rack",
+   "wrong": [
+    "spear rack is nearly bare: flat paper-thin blades, no hung relics or metalwork where a smith would have them"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "bed frame, basket, flag floor",
+   "wrong": [],
+   "small": [
+    "mattress is a smooth plain slab with no folds"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "floor flags, mat, table leg",
+   "wrong": [],
+   "small": [
+    "floor rug is a flat card with no edge thickness",
+    "floor joints painted black and flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "table front with woven panel and carved post",
+   "wrong": [],
+   "small": [
+    "floor joints flat and painted"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bare flagged floor and rack foot",
-   "wrong": [],
-   "small": [
-    "floor slabs flat and bare, no clutter or mats"
-   ]
+   "shows": "flag floor, rack foot",
+   "wrong": [
+    "floor to the right of the bench is bare, no work gear or stores"
+   ],
+   "small": []
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

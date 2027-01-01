@@ -717,7 +717,21 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/9-HatchRim",
+   "id": "show-kothringi/RelicSmith/9-ScreenLow",
+   "mesh": "ARGKoScreenLow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0,
+    -0.55,
+    0.0
+   ],
+   "yaw": -1.25,
+   "scale": 1.0,
+   "section": "show-kothringi/RelicSmith"
+  },
+  {
+   "id": "show-kothringi/RelicSmith/10-HatchRim",
    "mesh": "ARGKoHatchRim",
    "type": "STAT",
    "slot": null,
@@ -731,7 +745,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/10-LampR",
+   "id": "show-kothringi/RelicSmith/11-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -745,7 +759,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/11-LampR",
+   "id": "show-kothringi/RelicSmith/12-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -759,7 +773,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/12-LampR",
+   "id": "show-kothringi/RelicSmith/13-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,
@@ -773,7 +787,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/13-HerbBunch2",
+   "id": "show-kothringi/RelicSmith/14-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -787,7 +801,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/14-HerbBunch1",
+   "id": "show-kothringi/RelicSmith/15-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -801,7 +815,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/15-HerbBunch2",
+   "id": "show-kothringi/RelicSmith/16-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -815,7 +829,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/16-HerbBunch0",
+   "id": "show-kothringi/RelicSmith/17-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -829,7 +843,7 @@
    "section": "show-kothringi/RelicSmith"
   },
   {
-   "id": "show-kothringi/RelicSmith/17-HerbBunch2",
+   "id": "show-kothringi/RelicSmith/18-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,

@@ -3,122 +3,120 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "1751e25e6b72603203b588f7617c9e83d98a772ddc9cf434cae4cf73e6072999"
+  "3bd7888b58f75f43354f1b6b6b7a48e0631cfe86ff6562899c4a7218d3a4c38d"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 85,
-   "says": "Shell and fittings near; plain card mats, fewer wall goods, plainer shelves, flatter floor."
+   "score": 82,
+   "says": "dome, hearth and shelves near level; study richer in woven screens, fringed mats, bedding folds and painted frieze"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "dome lattice and bunches of hung herbs",
+   "shows": "herb bunches on rod under thatch dome",
    "wrong": [],
    "small": [
-    "herb bunches are flat leaf cards"
+    "leaf bunches are flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "dome, copper wind chimes, lamp chain",
+   "shows": "chimes, thatch ribs and ties",
    "wrong": [],
-   "small": [
-    "near chime hangs low and dark in front of the view"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "dome, herb rails and chime",
+   "shows": "herb rods and chime",
    "wrong": [],
    "small": [
-    "herb rails hang on long thin strings"
+    "rods hang on hair-thin cords"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "dome, herb rail and a big hanging bowl lamp",
+   "shows": "hanging bowl lamp, chain, herbs",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "hung blue woven cloth, plaster wall, chest",
-   "wrong": [
-    "blue hanging floats off the wall with no rod or peg at its top"
-   ],
-   "small": [
-    "stone band is a flat painted pattern"
-   ]
+   "shows": "wall hanging, plaster, chest",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "stone bench, round table, stools, red hanging",
-   "wrong": [
-    "red hanging has no rod or pegs; it is stuck on the wall"
-   ],
+   "shows": "bench, table, stools, hanging cloth",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "small barred window, pot on a fire frame, bed",
+   "shows": "window with shutter, pot crane",
    "wrong": [],
    "small": [
-    "window is a flat white cut-out"
+    "shutter is a flat board beside the window, no hinge",
+    "frieze band is a blurred smear"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "stone shelves with jugs under hung herbs, tall pot",
+   "shows": "shelves, jars, hanging herbs",
    "wrong": [],
-   "small": []
+   "small": [
+    "jars are smooth and plain"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "low bed on logs and an orange mat",
+   "shows": "bed mat on log frame, rug",
    "wrong": [
-    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+    "bed pad is a smooth flat slab, no folds or stitching"
    ],
-   "small": []
+   "small": [
+    "rug corner floats as a thin card"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "two plain floor mats and the fire ring",
+   "shows": "two rugs, hearth stones",
    "wrong": [
-    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+    "floor rugs are flat painted cards, hard edges, no weave, fringe or thickness"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire ring, stool, patterned mat",
+   "shows": "hearth, stool, mats",
    "wrong": [
-    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+    "front green rug is a blank flat sheet with one stripe"
    ],
    "small": [
-    "fire has glowing ground but no flames"
+    "logs share one bumpy texture"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "flagged floor and bed corner",
+   "shows": "flag floor, bed corner",
    "wrong": [],
    "small": [
-    "floor slabs are a flat painted crazy paving"
+    "floor joints are flat black lines",
+    "bed pads at corner are smooth lumps"
    ]
   }
  ],

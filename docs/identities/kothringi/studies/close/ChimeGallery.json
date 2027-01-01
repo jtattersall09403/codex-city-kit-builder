@@ -6,12 +6,12 @@
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "d21b35b979ab2f6e60f09bea9f7c89969988f034438bc2849e1d733f03e1b51f",
-  "67cb756baf43678bc7acffa2c80e262aa87f4755633a7acf3ce613dfa6ab70fa"
+  "f81fca8d376f46e7638bbaeb6a565257fc75609adfec781c649a03ce9b491821",
+  "735489a5d7e0f913dcd6ec5621a47d597758aabab7f123f7112b1c8dbd273772"
  ],
  "whole": {
-  "says": "study far richer: stone depth, grit, carved hands, niches full, iron chimes; ours flat painted wall",
-  "score": 66
+  "says": "same plan and chimes; walls are flat cell paint, arches thin plates, niches shallow and bare",
+  "score": 73
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "flat painted wall stones, black lines, folded loose wedge slabs",
-   "says": "study stones stand out with broken faces, mortar, grit; ours smeared",
-   "score": 45
+   "there": "near wall of stones and plate arch stones",
+   "says": "study stones broken, deep joints; ours flat cells, smeared",
+   "score": 66
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.2
    ],
    "render": 2,
-   "there": "arch stones and painted vault, chime rail",
-   "says": "study deeper dressed arch, hanging roots; ours flat vault pattern",
-   "score": 62
+   "there": "rib arch, flat cell vault, chimes, far arch",
+   "says": "study arch bonded, rough, rooted; ours plain slabs over painted cells, no roots",
+   "score": 70
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "pipes on rings from rusty rail, beads",
-   "says": "study chain links, verdigris depth; ours plain tubes, bright toy beads",
-   "score": 74
+   "there": "chime row, beads, arch behind",
+   "says": "study chained verdigris pipes, dense beads; ours close, beads sparser toys",
+   "score": 86
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "pipes, rings, bead strings",
-   "says": "as A3: beads uniform balls, pipes smooth streaked",
-   "score": 74
+   "there": "near chimes, beads, wall",
+   "says": "study bead strings of uneven stones; ours round bright balls on threads",
+   "score": 83
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "pointed window of loose slabs, dark painted wall behind",
-   "says": "study fitted voussoirs, second window beyond; ours gapped slabs",
-   "score": 52
+   "there": "window of voussoirs, dim second wall",
+   "says": "study has dressed rounded arch and a window beyond; ours plate stones, blank recess",
+   "score": 68
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.2
    ],
    "render": 2,
-   "there": "window arch, jamb, passage with chimes",
-   "says": "study round shafts, clean joints; ours slit seam, thin jambs",
-   "score": 60
+   "there": "pier, arch, passage with niches and chimes",
+   "says": "study pier bonded, second window; ours smeared slab pier, ragged seam",
+   "score": 73
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.8
    ],
    "render": 2,
-   "there": "shelf tombs, ribbed discs, lamp, candles",
-   "says": "study carved hands, framed niches, skulls, arched lamp recess; ours shallow",
-   "score": 68
+   "there": "grave niches, carved rounds, candle lamps",
+   "says": "study deeper niches, dressed frames, lamp niche, bone; ours long shelf beams, thinner",
+   "score": 76
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "shelf tomb with disc, candle",
-   "says": "study clean relief hands, solid frame; ours unreadable disc, noisy speckle",
-   "score": 60
+   "there": "carved slab with shelf and candle",
+   "says": "study crisp cut hands in bonded frames; ours speckled blurry slab, soft carving",
+   "score": 72
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9
    ],
    "render": 1,
-   "there": "sill slab, jamb blocks, wall",
-   "says": "study worn bedded blocks; ours floating-looking jamb stones, painted wall",
-   "score": 58
+   "there": "window jamb and sill",
+   "says": "study jamb blocks seated; ours tilted jamb blocks, open gaps, one slab sill",
+   "score": 70
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "sill bench, wall foot, fern, flags",
-   "says": "study coursed pier and grit drift; ours flat wall, little grit",
-   "score": 58
+   "there": "sill, pier foot, floor edge",
+   "says": "study bonded pier with grit; ours one slab, flat wall, little grit",
+   "score": 70
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "flagged floor, pebbles, leaf squares",
-   "says": "study relief joints, gravel; ours painted joints, floating flat litter",
-   "score": 68
+   "there": "flagged floor, litter, wall foot",
+   "says": "study deep joints, gritty spill; ours flat slabs, painted joints, gold flakes",
+   "score": 75
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "niche under shelf, candle, plain stone block",
-   "says": "study bones, beads, neat niche courses; ours dark and nearly empty",
-   "score": 58
+   "there": "niche pier, basket, candle, dish",
+   "says": "study deep framed niches with skull and urn; ours dim gap, crooked pier",
+   "score": 66
   }
  ],
- "whole_sha": "150f44d8ee906705f7ef16f841d96427e6c590702f1b88848d3cafc610ae0545"
+ "whole_sha": "e1de3549b4a86c380c9829b97250330c7b613cee880b09127cd93749c4ff025a"
 }

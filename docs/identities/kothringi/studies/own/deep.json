@@ -6,142 +6,146 @@
   "deep-4.jpg"
  ],
  "renders_sha": [
-  "1b116d01d93b1229a8c7582e4876b5eeed667af70b6aa731da555971d787f259",
-  "19b1291c30f2a8ec70a9297e601ecc6afe1841308450207231ec7e823643d88b",
-  "e2c2a52129b3084271c68f9122dac997b57d70d55cabb8d2200ced294d71c967",
-  "c5ce6035954e1138a59fcd8096ba31bea7169b458040795fb1533eb388780919"
+  "a2ced07aee259005da9198ed34f00c1ff2149dabe46dfb3e60deb22e167deb8d",
+  "1e2d4e6d4e7d6effaf31ad4173b642c61dae503133816389fda845097f9506fb",
+  "24c7312f2675d56bb8f52abd56f80b2796c13c2ca6abe8298b2ced42b964e484",
+  "0cc272a82fe73ee743a41467c536c140a4a930161ed0adfd7475e90ab0da87f7"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 76,
-   "says": "study's great roots over the wall missing; bank bare; blocks float; beads loose"
+   "score": 82,
+   "says": "bank flat mud, floating blocks, no great roots, beads unstrung"
   },
   {
    "render": 2,
-   "score": 74,
-   "says": "close up: flat painted wall stones, thin iron door, loose bead dots, smooth bank, floating blocks"
+   "score": 82,
+   "says": "carved discs and stones good; flat painted wall, dotted beads, floating blocks"
   },
   {
    "render": 3,
-   "score": 66,
-   "says": "side shows wall as a stuck-out slab, bank smooth and unbuilt, loose blocks in a row"
+   "score": 70,
+   "says": "side shows slab wall, stair-like coping, blocks floating on mud"
   },
   {
    "render": 4,
-   "score": 74,
-   "says": "cairn gems glued studs, boulder texture stretched, smooth earth bank, no roots"
+   "score": 79,
+   "says": "cairn and stones good; beads pinned dots, boulders smeared shells"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "free trees, shrubs on the bank top",
+   "shows": "trees and ferns on the bank",
    "wrong": [],
    "small": [
-    "leaves flat cards"
+    "stand-in: trees are stiff, flat-carded"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "free trees, ferns, coping stones of the bank",
+   "shows": "trees, ferns, top edge of bank",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: fern bank edge reads as one even hedge"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "timber hoist with pulley, hook, beaded guy lines",
-   "wrong": [
-    "beaded guy lines run off into leaves, tied to nothing seen"
-   ],
+   "shows": "timber hoist, pulley, hook, bead strings",
+   "wrong": [],
    "small": [
-    "pulley head a plain brown block"
+    "pulley a flat dark disc, beams plain square-cut",
+    "bead string ends in the foliage, tied to nothing seen"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "free trees, a cairn top behind the bank",
+   "shows": "trees, a small stone cairn on the bank",
    "wrong": [],
    "small": [
-    "cairn top sticks up among leaves with no foot seen"
+    "far cairn reads as a lump among leaves"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "standing stones, cairn edge, creeper bank",
-   "wrong": [],
+   "shows": "carved standing stones before creeper bank, cairn edge",
+   "wrong": [
+    "beads are loose dots stuck on stone, no cord holds them"
+   ],
    "small": [
-    "cairn gems are dots with no cord",
-    "bank behind is smooth soft earth"
+    "bank behind is flat mud between creeper cards"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "tomb wall left half, disc, door, stone, jars",
+   "shows": "standing stone, tomb wall, disc, door, jars, candles",
    "wrong": [
-    "block stuck alone on smooth dirt above the wall"
+    "loose blocks stuck on the bare earth bank, floating",
+    "bank face is smooth flat brown mud, no roots or rock"
    ],
    "small": [
-    "iron on door thin as wire",
-    "wall stones flat with black painted joints"
+    "door is a flat plank face with thin iron scroll",
+    "bead arc by arch floats"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "tomb wall right half, disc, creeper, bank",
+   "shows": "tomb wall, door, disc, basket, right-hand bank",
    "wrong": [
-    "two loose blocks float on the smooth dirt face",
-    "bead dots hang in air with no cord or hook"
+    "loose blocks stuck on the bare earth bank, floating",
+    "bank face is smooth flat brown mud, no roots or rock",
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "wall end breaks off into bare smooth earth"
+    "stepped coping blocks jut with nothing under"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "standing stone, small cairn with dark mouth, creeper",
+   "shows": "standing stone and beaded cairn before creeper",
    "wrong": [
-    "cairn gems are bright dots stuck on, no cord"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "grass, ground, a fern, cairn foot",
+   "shows": "bare ground, grass tufts, fern, cairn foot",
    "wrong": [],
    "small": [
-    "fern frond flat card"
+    "stand-in: fern leaves are stiff blades"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "stone paving, jars and box at the wall",
+   "shows": "cobble path, jars, candles",
    "wrong": [],
    "small": [
-    "paving stones sit on the dirt like loose slabs"
+    "path stones lie on the soil with hard edges"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "paving edge, dirt, grass, tipped pot",
+   "shows": "cobble path, ground, tipped pot",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "grass, ground, stone feet",
+   "shows": "grass, ground, standing stone feet",
    "wrong": [],
    "small": []
   },
@@ -150,127 +154,123 @@
    "square": "A1",
    "shows": "trees and creeper on the bank",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: foliage flat-carded"
+   ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "stepped top of the tomb wall, hand disc",
+   "shows": "stepped wall shoulder, hand disc, ferns",
    "wrong": [],
    "small": [
-    "coping blocks plain cubes set in a stair",
-    "wall face flat, stones painted with black joints"
+    "coping is a row of separate boxes, corners in air",
+    "wall face is a flat painted cobble pattern"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "wall coping, creeper, bead loop",
+   "shows": "wall top, disc, creeper, bead loops",
    "wrong": [
-    "bead dots hang in air with no cord or hook"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "coping blocks overhang with gaps under them"
+    "coping boxes overhang without bearing"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "smooth earth bank, loose blocks, creeper",
+   "shows": "bank face, loose blocks, creeper",
    "wrong": [
-    "three blocks float on a smooth dirt face, holding to nothing",
-    "bank is bare smooth brown, no stones or roots gripping"
+    "loose blocks stuck on the bare earth bank, floating",
+    "bank face is smooth flat brown mud, no roots or rock"
    ],
    "small": [
-    "block textures smeared"
+    "wall stones end ragged, jutting over nothing"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "standing stone, jar, creeper bank, mossed rocks",
-   "wrong": [
-    "mossed rock blocks hang in the earth face unsupported"
-   ],
+   "shows": "standing stone, creeper bank, jar",
+   "wrong": [],
    "small": [
-    "soft smooth dirt"
+    "bank rocks are smeared, half-hidden lumps"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "disc, arch jamb, lit wall, door edge",
+   "shows": "disc, arch, door",
    "wrong": [
-    "bead dots hang in air with no cord or hook"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "dark slot between arch stones and door leaf"
+    "creeper is flat leaf cards stuck to wall"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "door with iron scroll, disc, arch stones",
+   "shows": "door, arch, disc",
    "wrong": [
-    "bead dots hang in air with no cord or hook"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "door a flat plank board with wire-thin ironwork",
-    "disc laid flat on the stones, not built in"
+    "door is flat planking with a thin wire scroll",
+    "disc relief soft and shallow"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "wall's right end against the bank",
-   "wrong": [
-    "wall ends as a thin straight slab edge against smooth earth"
-   ],
-   "small": []
+   "shows": "wall end and creeper",
+   "wrong": [],
+   "small": [
+    "wall end is a thin slab edge against mud"
+   ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "dirt floor, jar, crate, paving edge",
+   "shows": "ground, jar, box, path edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "paving, jar, candles, arch foot",
+   "shows": "jar, candles, cobbles",
    "wrong": [],
-   "small": [
-    "paving is loose flat pads on dirt"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "basket, fallen blocks, paving, pot",
+   "shows": "basket, fallen stones, bowl on a lit pot",
    "wrong": [],
    "small": [
-    "fallen blocks plain bevelled bricks"
+    "stand-in: lit pot under a bowl reads oddly"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "fallen blocks, shrub, fern",
-   "wrong": [
-    "one small block seems to hover above the ground"
-   ],
+   "shows": "fallen stones, flowers, fern",
+   "wrong": [],
    "small": [
-    "rubble is a few identical bevelled bricks"
+    "fallen stones are same smooth block repeated, sit on top of soil"
    ]
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "near leaves, distant trees",
+   "shows": "near foliage and far trees",
    "wrong": [],
    "small": [
-    "big flat leaf cards in the foreground"
+    "stand-in: huge flat leaves fill the corner"
    ]
   },
   {
@@ -283,206 +283,213 @@
   {
    "render": 3,
    "square": "A3",
-   "shows": "bank top shrubs, hoist legs",
-   "wrong": [],
+   "shows": "bank top, hoist legs, ferns",
+   "wrong": [
+    "loose blocks stuck on the bare earth bank, floating"
+   ],
    "small": [
-    "hoist foot lost in shrubs"
+    "ferns planted in a row like a hedge"
    ]
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "bank top, beaded line, cairn top",
-   "wrong": [
-    "beaded line starts and stops in mid air"
-   ],
-   "small": []
+   "shows": "hoist, bead string, cairn top",
+   "wrong": [],
+   "small": [
+    "bead string hangs into bushes, ties to nothing",
+    "stand-in: plants"
+   ]
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "small cairn, standing stones, far slope",
+   "shows": "far cairn, standing stone, slope",
    "wrong": [],
    "small": [
-    "cairn gems float as dots"
+    "beads on the far cairn are unstrung dots"
    ]
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "tomb wall seen aslant, stair coping, discs",
+   "shows": "tomb wall from the side, jar, candles",
    "wrong": [
-    "wall is a thin slab standing out of the bank, its stepped top a loose stair"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "discs stick proud like plates"
+    "wall reads as a thin stepped slab set before the bank"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "coping stair, bank, creeper, mossed rock",
+   "shows": "stepped wall end, bank, mossed rocks",
    "wrong": [
-    "loose blocks stuck in a row on smooth dirt",
-    "stair coping ends in air, bank not built up to it"
-   ],
-   "small": [
-    "mossed rock has stretched texture"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "bank face with creeper strings, rock",
-   "wrong": [
-    "bank is a smooth brown wall speckled, plainly unmade"
+    "loose blocks stuck on the bare earth bank, floating",
+    "wall's stepped end is blocks stacked free of the bank, a stair to nowhere",
+    "bank face is smooth flat brown mud, no roots or rock"
    ],
    "small": []
   },
   {
    "render": 3,
+   "square": "B4",
+   "shows": "bank with creeper and mossed rock",
+   "wrong": [
+    "bank face is smooth flat brown mud, no roots or rock"
+   ],
+   "small": [
+    "rock texture smeared, creeper hangs as flat strips"
+   ]
+  },
+  {
+   "render": 3,
    "square": "C1",
-   "shows": "paving strip, ground, grass",
+   "shows": "path and ground from above",
    "wrong": [],
    "small": [
-    "paving a thin flat strip laid on top"
+    "path ends in a straight raw edge"
    ]
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "standing stones, jar, basket, chest",
+   "shows": "standing stones from above, chest, basket",
    "wrong": [],
    "small": [
-    "standing stone tops end flat and plain"
+    "standing stone tops are smeared streaks"
    ]
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "beaded cairn, fern, creeper",
+   "shows": "beaded cairn from above",
    "wrong": [
-    "gems are coloured cubes floating off the cairn, no cord"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "cairn a stack of like lumps"
+    "cairn blocks are one rounded lump repeated"
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "creeper over a mossed rock",
+   "shows": "mossed rocks and creeper",
    "wrong": [],
    "small": [
-    "rock texture stretched and striped, moss a flat green wash"
+    "rocks are smooth shells with painted cracks"
    ]
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "ferns and shrubs on the bank",
+   "shows": "bank foliage",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: fronds are stiff ribbed blades"
+   ]
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "bank top, rocks, beaded lines, hoist leg",
+   "shows": "bank top, roots, rocks, beads",
    "wrong": [],
    "small": [
-    "beaded lines end in leaves"
+    "bead strings run into leaves, ends unseen"
    ]
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "hoist, hook, tree, wall top",
+   "shows": "hoist arm, hook, tree",
    "wrong": [],
    "small": [
-    "hook rope a bare straight rod"
+    "hook rope is one thin straight line"
    ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "sky and free trees",
+   "shows": "sky and leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "big mossed boulder in creeper",
+   "shows": "big mossed boulder in the bank",
    "wrong": [
-    "boulder texture stretched into stripes, moss a smeared green cap"
+    "boulder is a smooth shell with stretched painted cracks"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "standing stone, creeper bank, wall",
+   "shows": "standing stone, creeper, wall",
    "wrong": [],
    "small": [
-    "standing stone bears no carving on this face"
+    "stone texture blotched, no carving this side"
    ]
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "standing stone, wall, cairn with gems",
+   "shows": "wall, disc, standing stone, cairn",
    "wrong": [
-    "cairn gems are plastic studs stuck on the faces"
-   ],
-   "small": [
-    "standing stone right against the door hides it"
-   ]
-  },
-  {
-   "render": 4,
-   "square": "B4",
-   "shows": "cairn top, gem, distant trees",
-   "wrong": [
-    "top stones of cairn perch loose at odd angles"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": []
   },
   {
    "render": 4,
-   "square": "C1",
-   "shows": "bank foot, fern, dirt",
-   "wrong": [],
+   "square": "B4",
+   "shows": "cairn top and great trees",
+   "wrong": [
+    "beads are loose dots stuck on stone, no cord holds them"
+   ],
    "small": [
-    "bank is smooth speckled earth"
+    "cairn top stone perched alone"
    ]
   },
   {
    "render": 4,
+   "square": "C1",
+   "shows": "fern at bank foot",
+   "wrong": [
+    "bank face is smooth flat brown mud, no roots or rock"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
    "square": "C2",
-   "shows": "standing stone foot on dirt",
+   "shows": "standing stone foot",
    "wrong": [],
    "small": [
-    "stone meets ground in a hard line, no packing or growth"
+    "stone meets ground with a clean hard line, no packing"
    ]
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "cairn side with gems, path to candles",
+   "shows": "beaded cairn side, path to mouth",
    "wrong": [
-    "gems half sunk or hanging off stone edges, no cord"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "cairn blocks close up with gems",
+   "shows": "beaded cairn close",
    "wrong": [
-    "coloured hexagon studs glued on stones, read as toy pieces"
+    "beads are loose dots stuck on stone, no cord holds them"
    ],
    "small": [
-    "blocks share one blurred speckle texture"
+    "faceted bead pellets read as coloured pins",
+    "block texture is blurred speckle"
    ]
   }
  ],

@@ -7,13 +7,13 @@
   "hill-7.jpg"
  ],
  "renders_sha": [
-  "d0dd7818cabfc6464772aec4baa9453c91c0de63e16f66a50fd3f333e8ee8687",
-  "98b4428c843d7ef3ba1282ff96869927bab65b13b88bf5a79d67d8fed9aa8120",
-  "fbadbbd0dd4bd1c195bdf1336d37e5a608e0d946cfb0acc6d93985987c07f27b"
+  "4eb67fe1aa412e1c6a6d93cfb325ad0cc252472ffc14b389730ab14c2e0d97e2",
+  "da7d2e0f904042b6f45756d43e05da8deae9405b0f1d8ef72b8906739dbea046",
+  "53076711db59fc315462827c029c76ce5ad00b2f7cf5aa87be1be81093009155"
  ],
  "whole": {
-  "says": "Study is richer: stepped capped front wall with ivy, mossed and shaded stone, tight cobbles, rubble and litter. Ours has good thatch, discs, chimes, but walls are one fine cobble pattern with lumpy tops and bare edges.",
-  "score": 73
+  "says": "study richer in vine, moss, wear, litter and thick thatch; gate, pillars and chimes are close",
+  "score": 77
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     4.5
    ],
    "render": 1,
-   "there": "leaves and bare branches of a free-standing tree",
-   "says": "Only a free-standing tree; not counted.",
+   "there": "a free-standing tree with flat leaf blades",
+   "says": "not counted: only a free-standing tree and sky",
    "score": null
   },
   {
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "pillar head with angled iron arms, ringed tube chimes, line, bead string",
-   "says": "Chimes and beads as full as the study; ours arms are flat angular strips, cap stones plainer.",
-   "score": 91
+   "there": "tower cap, iron arms, tube chimes on rings, cord and bead string",
+   "says": "ours has more chimes, level with study; arms are square bars, cap a little blocky",
+   "score": 92
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     2.4
    ],
    "render": 1,
-   "there": "pillar, iron arms, tube chimes, line with bead string",
-   "says": "Near level; arms kinked and flat, capital simpler.",
-   "score": 91
+   "there": "tower head with arms, chimes, cord and beads",
+   "says": "as rich: rings, beads, mossed fieldstone shaft; arms angular, stones flat",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     1.6
    ],
    "render": 1,
-   "there": "pillar head with arms and chimes",
-   "says": "Study cap has collar and aged green band; ours cap is rough blocks, arms flat strips.",
-   "score": 89
+   "there": "tower head with arms and chimes",
+   "says": "crisp and full; capital and cap stepped and blocky, arms plain bars",
+   "score": 88
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "lumpy boundary wall, pillar, ribbed roof behind trees, thatched houses",
-   "says": "Study richer: stepped broken wall with capping, ivy drapes, ribbed dome clear; ours wall top ragged lumps, little growth.",
-   "score": 74
+   "there": "tower stub, ribbed dome and thatch behind broken wall, tree in front",
+   "says": "study richer: stepped coursed break, ivy curtains, moss; ours lumpy crest, little ivy, ribs hidden",
+   "score": 70
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.1
    ],
    "render": 1,
-   "there": "two thatched domes, chimney, terrace and front walls",
-   "says": "Thatch and chimney level; ours front wall plain and unbroken, stone small and flat, little ivy.",
-   "score": 80
+   "there": "thatched house with chimney, great dome, terrace and wall",
+   "says": "study thatch is thick, rounded and deep; ours ragged flat bands, crown frame a dark patch, wall lacks broken steps and ivy",
+   "score": 74
   },
   {
    "square": "B3",
@@ -110,8 +110,8 @@
     9.0
    ],
    "render": 3,
-   "there": "great dome, standing stones, terrace wall, stair",
-   "says": "Dome, carved stones and stair are good; study richer in ivy, earth bank, wear and layering.",
+   "there": "thatched dome, standing stones with discs, terrace and stair",
+   "says": "stones and stair as rich; thatch banded with torn pixel edges, little ivy or earth bank, frame thin",
    "score": 82
   },
   {
@@ -124,9 +124,9 @@
     9.7
    ],
    "render": 2,
-   "there": "gate arch with six carved discs, quoins, stair through",
-   "says": "Discs and arch as well made; study has trailing ivy and moss, ours one leaf clump and outlined fill.",
-   "score": 84
+   "there": "gate arch of wedge stones with carved discs, stair beyond",
+   "says": "discs and stonework as good or richer; growth only one leaf clump, coping is spaced boxes, no vines",
+   "score": 87
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "wall foot meeting flat sandy ground with grass",
-   "says": "Built part is the wall foot only: study has stones and rubble bedded there; ours none.",
-   "score": 74
+   "there": "wall foot behind tufts on bare ground",
+   "says": "study foot has kerb rocks, litter and growth at the join; ours meets sand with almost nothing",
+   "score": 68
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "path of loose rounded slabs on sand",
-   "says": "Study set tight with moss in joints and litter at edges; ours gapped stones lying on sand.",
-   "score": 68
+   "there": "paving of set stones running to the gate",
+   "says": "study setts are tight, mossed, worn into earth; ours pale lumpy slabs loose on sand",
+   "score": 66
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     8.6
    ],
    "render": 1,
-   "there": "mossed mound with carved disc",
-   "says": "Study boulder has facets and loose kerb stones and litter around; ours soft lump with painted moss, nothing around.",
-   "score": 70
+   "there": "mossed fallen stone with carved disc, vessels by wall",
+   "says": "boulder is soft and smooth, no loose kerb stones or litter round it",
+   "score": 68
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.0
    ],
    "render": 1,
-   "there": "carved disc set in the mound, paving",
-   "says": "Disc relief is crisp; study disc leans free with depth, ours fused into the lump.",
-   "score": 80
+   "there": "leaning carved disc on mound, paving beside",
+   "says": "disc well carved; no litter or broken pieces, mound smooth, paving edge ragged",
+   "score": 70
   }
  ],
- "whole_sha": "7b46f7acf59f7fdc4f02fcf9c7c1ca95d679ec73233bbfcca4e8a37c00b96a46"
+ "whole_sha": "04868829e88b717f3e9f05c841b9f3823170ed06fe46fc6104cb20527a7ad602"
 }

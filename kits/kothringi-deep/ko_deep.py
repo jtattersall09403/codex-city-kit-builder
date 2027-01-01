@@ -10,6 +10,7 @@ from shapely.geometry import Polygon, box
 
 from ko_base import (BEAD, CLAY, COPPER, FIELD, IRON, MOON, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, reveal, skin, stick, stones, surround, tone, wave)  # noqa: F401
 import ko_stone as K
+from lite import rockwall
 
 SECTION = dict(crawl=(1.3, 1.0), run=(2.4, 1.5), broad=(3.6, 1.8), hall=(5.4, 2.0))        # width, height of the straight wall: the vault above is half a circle
 
@@ -250,96 +251,15 @@ def shaft(r, h, holes=(), seed=0, ledge=0., mat=FIELD, wet=None, rings=4.5, moss
     return m
 
 
-def beds(m, path, w, wall, s0, s1, seed=0, dip=.30, keep=(), mat=ROCK, col=.66, tall=2.1, top=.30, rough=.24, wall_seed=0):
-    """Broken beds of rock along both sides of a cut gallery: slabs that dip with the strata, each with its own face, edges sharp, steps and hollows between them. keep: (side, s0, s1) left bare for a niche or a mouth. 44 triangles a slab.
-    rough, wall_seed: the gallery's own `rough` and `seed`, so that a slab stands out from the wall where the wall really is."""
-    g, C, K_ = np.random.default_rng([abs(int(seed)), 5]), [], []
+def rockface(m, path, w, wall, s0, s1, seed=0, keep=(), mat=ROCK, col=.74, rough=.24, wall_seed=0):
+    """The two sides of a cut gallery as the picks left them (lite/rockwall.py), bent to the way. keep: (side, s0, s1) left bare for a niche or a mouth. rough, wall_seed: the gallery's own."""
     R = w/2
     for side in (-1, 1):
-        for k in range(-int((s1-s0)*dip/top)-2, int(tall/top)+int((s1-s0)*dip/top)+3):
-            s, out = s0+g.uniform(-.4, 0), 0.
-            while s < s1:
-                L, h = g.uniform(.45, 1.25), top*g.uniform(.72, 1.02)
-                z = k*top+(s+L/2-s0)*dip*side
-                if g.random() < .80 and -.15 < z < tall and s+L < s1+.1 and not any(q == side and a-.1 < s+L and s < b+.1 for q, a, b in keep):
-                    out = g.uniform(.07, .27)*(1. if z < wall else .7)
-                    def at(q, v, d):
-                        p, t = path.at(np.array(np.clip(q, 0, path.L))); x = R if v < wall else math.sqrt(max(R*R-(v-wall)**2, .05)); n = np.array([t[1], -t[0]])*side; x = x+rough*float(wave(np.array([[p[0]-n[0]*R, p[1]-n[1]*R, p[2]+v]], float), 1.7, wall_seed)[0])
-                        return [*(np.asarray(p)[:2]+n*(x-d)), float(p[2])+v]
-                    e, sl = L/2, dip*side
-                    j = g.uniform(-.06, .06, 4)
-                    f = lambda q, v, d: at(s+e+q, z+v+q*sl, d)
-                    C.append([f(-e+j[0], -h/2, out+.02), f(e+j[1], -h/2, out-.01), f(e, -h/2, -.34), f(-e, -h/2, -.34), f(-e+j[2], h/2, out-.02-.05*g.random()), f(e+j[3], h/2, out-.03), f(e, h/2, -.34), f(-e, h/2, -.34)]); K_.append(g.uniform(.72, 1.15))
-                s += L+g.uniform(.0, .10)
-    stones(m, C, mat, np.array(K_)[:, None]*col*np.array([1., .95, .88]), .045, .030, g)
-    return m
-
-
-_FACES = {}
-
-
-def _square(g):                                           # it breaks along its beds and joints: blocks with worn corners, not pebbles
-    D = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1), (.7, .7, 0), (-.7, .7, 0), (0, .7, .7), (0, .7, -.7)], float)+g.normal(0, .13, (10, 3))
-    return D/np.linalg.norm(D, axis=1, keepdims=True), np.r_[g.uniform(.84, 1.04, 6), g.uniform(1.0, 1.22, 4)]
-def _face(k, tris=1500):
-    if k not in _FACES:
-        g = np.random.default_rng(k+70); L = [((0, -.42, .95), (1.75, .44, 1.75))]
-        for j in range(9): L.append(((-1.25+.5*(j % 6)+g.uniform(-.2, .2), -.20, .1+.62*(j*7 % 4)+g.uniform(-.1, .1)), (g.uniform(.34, .70), g.uniform(.22, .44), g.uniform(.20, .36))))
-        from lite import rock
-        q = rock.carve(k+310, L, tris, worn=.10, beds=(.34, .085, (.30, .04)), joints=[((1, .2, .25), g.uniform(-.9, .9), .03, .16), ((1, -.2, -.3), g.uniform(-.9, .9), .025, .12)], rough=.05, moss=0., depth=.30, grid=84, planes=_square)
-        _FACES[k] = [np.concatenate([np.asarray(c[i]) for v in q.parts.values() for c in v]) for i in (0, 2, 3)]
-    return _FACES[k]
-
-
-def rocky(m, f, s0, s1, rows=(0.,), seed=0, holes=(), mat=ROCK, col=.74, long=2.3, flip=False, tint=None, inset=.03):
-    """The same carved lengths laid on any face f(s, v, d), d metres out of the room: a cavern's wall, a cave behind a house. rows: the height each row of lengths stands at. holes: shapely outlines left open. inset: metres it is set back, where things stand against it. flip: f looks out of the room as s and v run."""
-    from shapely import contains_xy
-    g = np.random.default_rng([abs(int(seed)), 19])
-    for r_, v0 in enumerate(rows):
-        for n_, s in enumerate(np.arange(s0+long*(.45+.5*(r_ % 2)), s1+long*.2, long)):
-            P, C, N = _face(int(g.integers(5))); turn_ = -1. if g.random() < .5 else 1.
-            q, v, y = s+P[..., 0]*turn_, v0+P[..., 2], P[..., 1]
-            ok = (N[..., 1].mean(1) > -.25) & (y.max(1) > -.34) & (q.min(1) > s0-.3) & (q.max(1) < s1+.3) & (v.max(1) > .0)
-            for h in holes: ok &= ~contains_xy(h.buffer(.12), q, v).any(1)
-            if not ok.any(): continue
-            q, v, y, P0, c0, n0 = q[ok], np.maximum(v[ok], -.2), y[ok], P[ok], C[ok], N[ok]
-            at = lambda a, b, d=0.: np.asarray(f(a.ravel(), b.ravel(), np.broadcast_to(d, a.shape).ravel())).reshape(*a.shape, 3)
-            W = at(q, v, inset-.06-y); ts, tv = at(q+.04, v)-at(q-.04, v), at(q, v+.04)-at(q, v-.04); ts /= np.maximum(np.linalg.norm(ts, axis=-1, keepdims=True), 1e-9); tv /= np.maximum(np.linalg.norm(tv, axis=-1, keepdims=True), 1e-9); out = np.cross(ts, tv)*(-1. if flip else 1.)
-            NW = ts*(n0[..., 0]*turn_)[..., None]+tv*n0[..., 2:]+out*n0[..., 1:2]; NW /= np.maximum(np.linalg.norm(NW, axis=-1, keepdims=True), 1e-9)
-            k = np.abs(np.cross(P0[:, 1]-P0[:, 0], P0[:, 2]-P0[:, 0])).argmax(1)[:, None, None]
-            uv = np.stack([np.take_along_axis(P0, np.array([1, 0, 0])[k].repeat(3, 1), 2)[..., 0], np.take_along_axis(P0, np.array([2, 2, 1])[k].repeat(3, 1), 2)[..., 0]], -1)/2.6+[.37*n_+.5*r_, .21*n_]
-            lum = c0.mean(-1, keepdims=True); lum = np.clip(.30+.70*lum/max(float(np.percentile(lum, 85)), 1e-6), .22, 1.); c = lum*col*np.array([1., .97, .92])*(1+.12*wave(W, 1.3, 7))[..., None]
-            if tint is not None: c = c*np.asarray(tint(W.reshape(-1, 3), q.ravel(), v.ravel())).reshape(*q.shape, -1)
-            e = np.einsum("ij,ij->i", np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]), NW.mean(1))
-            if np.median(e) < 0: W, uv, c, NW = W[:, ::-1], uv[:, ::-1], c[:, ::-1], NW[:, ::-1]
-            m.tris(mat, W, uv, np.clip(c, 0, 1), NW)
-    return m
-
-
-def rockface(m, path, w, wall, s0, s1, seed=0, keep=(), mat=ROCK, col=.74, rough=.24, wall_seed=0, long=2.3, tris=1500):
-    """The sides of a cut gallery as the picks left them: lengths of bedded rock carved as solids (lite/rock.py), split along joints, and bent to the gallery. One of five carved lengths after another, turned about so that none is known again.
-    keep: (side, s0, s1) left bare for a niche or a mouth. rough, wall_seed: the gallery's own. 650 triangles a metre of wall."""
-    face = _face
-    R, g = w/2, np.random.default_rng([abs(int(seed)), 15])
-    for side in (-1, 1):
-        for n_, s in enumerate(np.arange(s0+long*.45, s1, long)):
-            P, C, N = face((n_*2+(side > 0)+seed) % 5); turn_ = -1. if g.random() < .5 else 1.
-            x, y, z = P[..., 0]*turn_, P[..., 1], P[..., 2]; q = s+x
-            t_ok = (N[..., 1].mean(1) > -.25) & (y.max(1) > -.34) & (z.max(1) > -.25) & (q.min(1) > s0-.2) & (q.max(1) < s1+.2)
-            for d_, a, b in keep:
-                if d_ == side: t_ok &= ~((q.max(1) > a-.05) & (q.min(1) < b+.05))
-            if not t_ok.any(): continue
-            x, y, z, q, c0, P0 = x[t_ok], y[t_ok], z[t_ok], q[t_ok], C[t_ok], P[t_ok]
-            p, t = path.at(np.clip(q, 0, path.L)); p = np.asarray(p); t = np.asarray(t); nrm = np.stack([t[..., 1], -t[..., 0]], -1)*side
-            X = np.where(z < wall, R, np.sqrt(np.maximum(R*R-np.maximum(z-wall, 0)**2, .05))); X = X+rough*wave(np.stack([p[..., 0]-nrm[..., 0]*R, p[..., 1]-nrm[..., 1]*R, p[..., 2]+z], -1), 1.7, wall_seed)
-            W = np.concatenate([p[..., :2]+nrm*(X-y-.04)[..., None], (p[..., 2]+z)[..., None]], -1)
-            e = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]); mid = nrm.mean(1); inward = -(e[:, 0]*mid[:, 0]+e[:, 1]*mid[:, 1]); NP = np.einsum("ijk->ijk", N[t_ok]); flip = bool(np.median(inward) < 0)
-            NW = np.concatenate([(t[..., :2]*(NP[..., 0]*turn_)[..., None]-nrm*NP[..., 1][..., None]), NP[..., 2:]], -1); NW = NW/np.maximum(np.linalg.norm(NW, axis=-1, keepdims=True), 1e-9)
-            k = np.abs(np.cross(P0[:, 1]-P0[:, 0], P0[:, 2]-P0[:, 0])).argmax(1)[:, None, None]
-            uv = np.stack([np.take_along_axis(P0, np.array([1, 0, 0])[k].repeat(3, 1), 2)[..., 0], np.take_along_axis(P0, np.array([2, 2, 1])[k].repeat(3, 1), 2)[..., 0]], -1)/2.6+[.37*n_+.5*(side > 0), .21*n_]
-            lum = c0.mean(-1, keepdims=True); lum = np.clip(.30+.70*lum/max(float(np.percentile(lum, 85)), 1e-6), .22, 1.); C_ = np.clip(lum*col*np.array([1., .95, .88])*(1+.12*wave(W, 1.3, 7))[..., None], 0, 1)
-            if flip: W, uv, C_, NW = W[:, ::-1], uv[:, ::-1], C_[:, ::-1], NW[:, ::-1]
-            m.tris(mat, W, uv, C_, NW)
+        def f(s, v, d=0., side=side):
+            p, t = path.at(np.clip(np.asarray(s, float), 0, path.L)); p, v = np.asarray(p), np.asarray(v, float); n = np.stack([t[..., 1], -t[..., 0]], -1)*side
+            x = np.where(v < wall, R, np.sqrt(np.maximum(R*R-np.maximum(v-wall, 0)**2, .05)))+rough*wave(np.stack([p[..., 0]-n[..., 0]*R, p[..., 1]-n[..., 1]*R, p[..., 2]+v], -1), 1.7, wall_seed)+d
+            return np.concatenate([p[..., :2]+n*x[..., None], (p[..., 2]+v)[..., None]], -1)
+        rockwall.over(m, f, s0, s1, mat, seed=seed*2+(side > 0), keep=[(a, b) for q, a, b in keep if q == side], col=col, tint=lambda P, s, v: 1+.12*wave(P, 1.3, 7))
     return m
 
 
@@ -378,12 +298,12 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         c = .62+.30*np.clip(P[:, 2]/1.5, 0, 1)*np.clip(1.3-P[:, 2]/h, 0, 1)
         c = c*(1+.22*wave(P, 1.6, seed+2))
         return np.stack([c*.98, c, c*.97], 1)
-    skin(m, mat, region, f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72, grain=.55, near="far", slabs=math.tau*r/max(1, round(math.tau*r/9.)))
+    skin(m, mat, region, (lambda s, v, d=0.: f(s, v, np.asarray(d)+.20*np.clip((float(L[-1])*.62-np.asarray(v, float))/1., 0, 1))) if mat == ROCK else f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72, grain=.55, near="far", slabs=math.tau*r/max(1, round(math.tau*r/9.)))
     for q_, o in O:
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)
     if mat == ROCK:
-        rocky(m, f, 0, math.tau*r, (0., 2.1, 4.3) if h > 6 else (0.,), seed+5, [Polygon(o).buffer(.30) for _, o in O], col=.84, flip=True, tint=lambda P, s, v: np.clip(shade(P, s, v)*1.25, 0, 1))
+        rockwall.over(m, f, 0, math.tau*r, mat, (0., 2.1, 4.3) if h > 6 else (0.,), seed+5, [Polygon(o).buffer(.30) for _, o in O], col=.84, tint=lambda P, s, v: np.clip(shade(P, s, v)*1.25, 0, 1))
     if beads:
         K.bead_on(m, (mat,), beads, seed, (.026, .048), lambda P, N: (P[:, 2] > 1.) & (P[:, 2] < 3.7) & (wave(P, 1.5, seed+9) > .12), .2)      # in drifts, as stars lie
     for a in np.linspace(0, math.tau, 25)[:-1]:

@@ -153,7 +153,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
                 q = r+(k+.5)*t/n+(batter*(h-z)*.6)*k/n
                 if ruin and g.random() < .14:
                     continue
-                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-(.34 if ruin else .22)-g.uniform(0, .10)), (t/n*g.uniform(1., 1.25), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.36, .52) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
+                C.append(cuboid((q*math.cos(c/R), q*math.sin(c/R), z-(.34 if ruin else .22)-g.uniform(0, .10)), (t/n*(g.uniform(.84, .98) if ruin else g.uniform(1., 1.25)), L*g.uniform(.98, 1.08)*q/R, (g.uniform(.36, .52) if ruin else g.uniform(.30, .46))+up), c/R+(g.normal(0, .22) if ruin else 0), lean=tuple(g.normal(0, .035, 2)) if ruin else (0, 0), top=g.uniform(.70, .9) if ruin else .9))
             s += L
         C, K = np.array(C), tone(g, len(C), .62 if ruin else .70, .98)*(1-moss*.25*np.array([.5, .3, .9]))
         if not near[0]:                                      # of a wall that is one of many: every third stone keeps its arris, the rest slope a little more
@@ -579,7 +579,7 @@ def pillar(h, r=1.5, lean=(2.2, 0.), stair=True, a0=180., turns=1.15, seed=0, wi
             p = np.array([c[0]+q*math.cos(a), c[1]+q*math.sin(a), z])
             step = max(.40, q*turns*math.tau/n*1.22)
             C.append(cuboid(p-[0, 0, .20], (wide+.2, step, .20), a))
-            K.append(cuboid(p-[0, 0, .52]-[.36*math.cos(a), .36*math.sin(a), 0], (.55, step*.7, .34), a, top=1.15))
+            K.append(cuboid(p-[0, 0, .66]-[.22*math.cos(a), .22*math.sin(a), 0], (.86, step*.92, .48), a, top=1.10))          # each tread lies on a great stone let into the pillar
             m.solid(p-[0, 0, .16], (wide+.2, step, .32), a)
             line.append((p, a, q))
         stones(m, C, STONE, tone(g, len(C), .8, 1.), .025, .008, g)
@@ -1059,6 +1059,16 @@ def leaf(w, h, kind="plank", seed=0):
     o = Polygon(arch(w/2, 0, w-.03, h-.02, 8))
     st = TIMBER if kind == "plank" else NEW
     n, gap = max(3, round(w/.24)), .004 if kind == "plank" else 0.
+    if kind != "plank":                                      # a mat of reed in bands, each woven on to the one below
+        b_ = max(1, round(h/.22))
+        for i in range(b_):
+            for p in sh.get_parts(o & rect(0, i*h/b_, w, (i+1)*h/b_)):
+                if p.geom_type != "Polygon" or p.area < .003: continue
+                V = np.array(sh.orient_polygons(p).exterior.coords)[:-1]; a, b = st.v("mat", .05), st.v("mat", .95); uv = [(x/st.metres+.37*i, a+(b-a)*np.clip(z*b_/h-i, 0, 1)) for x, z in V]; c = g.uniform(.80, 1.)
+                m.poly(st.mat, [(x, -.03, z) for x, z in V], uv, c); m.poly(st.mat, [(x, .03, z) for x, z in V][::-1], uv[::-1], c*.9)
+        V = np.array(o.exterior.coords)
+        craft.rope(m, [(x, 0, z) for x, z in V], .034, NEW, sides=5, tail=False)
+        n = 0
     for i in range(n):
         q = o & rect(i*w/n+gap, 0, (i+1)*w/n-gap, h)
         for p in sh.get_parts(q):
