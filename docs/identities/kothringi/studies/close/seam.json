@@ -8,14 +8,14 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "f7c2a709326823d2a6d83ea7d354478ae265f396150f84bbb8e234340f7d5b0a",
-  "80f8bf17af8504c641f6cf42d4be44d3fe9f95cfcafb2e846e4f3a1d15f0b585",
-  "0954683510eacde31f6cb988730a1f7445b663c4f3eb5cce9fb2c35b35813c03",
-  "d854b86fbdfb8c413a98157b0d3d2c53a7003e194b319b7c81f5e23a60255aba"
+  "b79d483635b4cc454c03d3e4b1ed6d136dfee2f70cbea8973811eb8bbfc0790b",
+  "a9e2014566acb7470c81f23cd0c1ea4842faa9f560c2cd51d245486ed2f29f06",
+  "05229fe1ba4de7e05545132ed260b8990bb1c823849935b6394f321be3c0654c",
+  "95d75d93be4a30f8fabe363924edfd59e685a4223308c9c9dfc0aeb1446f01dd"
  ],
  "whole": {
-  "says": "same composition and rich stone; short in kiln mouths and fire, forge interior, ivy mass, awnings, yard clutter",
-  "score": 74
+  "says": "Same rich composition; study richer in kiln making, leafy ivy, awnings, yard clutter",
+  "score": 86
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cliff corner with roots, vines and trees",
-   "says": "near level: rock fine; ivy in study is dense leaf mass, ours thin straight strips",
-   "score": 78
+   "there": "Cliff face, roots, hanging vines, trees",
+   "says": "Study richer: leafy ivy masses; ours flat strip vines, stick roots",
+   "score": 86
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cliff top, vine curtains, root mass, rust-stained rock",
-   "says": "study richer: thick clumped ivy, ferns, pale root fan; ours combed flat ribbons and a shelf patch",
-   "score": 70
+   "there": "Cliff top, strip vines, roots, moss tufts",
+   "says": "Study richer: dense leafy curtain, pale root mass, fern lip",
+   "score": 82
   },
   {
    "square": "A3",
@@ -56,17 +56,17 @@
     3.8
    ],
    "render": 1,
-   "there": "cliff crown, ferns, plank screen with red awning",
-   "says": "study richer: both awnings, ferns, root curtain; ours bare plank panel, one awning",
-   "score": 74
+   "there": "Cliff, roots, plank screen, red awning",
+   "says": "Study richer: two sagging awnings, lit screen, ferns; ours flat boards",
+   "score": 82
   },
   {
    "square": "A4",
    "shows": "sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "sky and trees",
-   "says": "free-standing trees and sky, not counted",
+   "there": "Not paired",
+   "says": "Sky and free-standing trees, not counted",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "cliff flank, plank mine door, lamp niche, pillar",
-   "says": "study richer: framed arched mouth with hangings, deep ledge, ivy; ours flat plank frame, black hole",
-   "score": 72
+   "there": "Cliff, plank shed door, lamp, pillar",
+   "says": "Study richer: arched timbered mouth with hangings, awning; ours plank leaf",
+   "score": 82
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     6.8
    ],
    "render": 1,
-   "there": "forge recess, hood, awnings, block stair and rail",
-   "says": "study richer: fitted shelves in recess, riveted hood, roped posts, lantern; ours smooth box, paper-shade hood",
-   "score": 70
+   "there": "Lit forge recess, hood, awning, stair, kiln tops",
+   "says": "Near level; study richer in lantern, shelves, rope rail, steam",
+   "score": 88
   },
   {
    "square": "B3",
@@ -107,9 +107,9 @@
     7.2
    ],
    "render": 1,
-   "there": "pillar, upper door, rail, bell on frame, wall",
-   "says": "close; study has carved lit stone arch, rope lashing, banded bell; ours smoother bell, dim door",
-   "score": 85
+   "there": "Capped pillar, bell on frames, rubble wall, arched door",
+   "says": "Near level; study has dressed lit arch; ours bell smoother",
+   "score": 93
   },
   {
    "square": "B4",
@@ -121,9 +121,9 @@
     7.4
    ],
    "render": 1,
-   "there": "chime racks in trees",
-   "says": "ours level: posts, lashings and hung chimes as full",
-   "score": 92
+   "there": "Timber racks hung with strips among trunks",
+   "says": "Study richer: chimes with cords and patina; ours flat slats",
+   "score": 86
   },
   {
    "square": "C1",
@@ -135,9 +135,9 @@
     8
    ],
    "render": 1,
-   "there": "mine door foot, wall, pillar, grass",
-   "says": "study richer: stacked woodpile, ferns, layered ground; ours plank door and bare floor",
-   "score": 70
+   "there": "Shed door foot, pillar, wall foot, shrubs",
+   "says": "Study richer: woodpile, stepped stone; ours bare foot",
+   "score": 82
   },
   {
    "square": "C2",
@@ -149,9 +149,9 @@
     8.4
    ],
    "render": 1,
-   "there": "two kilns on stone drums, no fire",
-   "says": "study far richer: arched stone stoke mouth with fire, woodpile, cart; ours lidded lumps, stray jambs",
-   "score": 40
+   "there": "Two dome kilns with arch mouth, fire",
+   "says": "Study richer: textured domes, dressed arch, firewood, cart; ours smooth, white fire",
+   "score": 72
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     8.4
    ],
    "render": 1,
-   "there": "pot, pillar, stone ring, frame feet, paving",
-   "says": "near level: ring and paving good; fewer tools and clutter at kiln foot",
-   "score": 88
+   "there": "Stone ring, bell frame feet, pillar, jar",
+   "says": "Near level; study has tool and jar clutter at wall",
+   "score": 90
   },
   {
    "square": "C4",
@@ -177,10 +177,10 @@
     8.4
    ],
    "render": 1,
-   "there": "ring, frame post, woven screen, hand cart, grass",
-   "says": "near level: same cart, screen and posts; ground flatter, fewer rocks",
-   "score": 86
+   "there": "Ring, posts, woven stall, cart, racks",
+   "says": "Near level in built things",
+   "score": 92
   }
  ],
- "whole_sha": "94791cbf7b54341fd143c5dba351bfd40afe39a64e7c05cb8e60496e147f4153"
+ "whole_sha": "d33de6f37f0913b4abb61493bbd5e972fde3fdd15103079bb3c8675b44c6316e"
 }

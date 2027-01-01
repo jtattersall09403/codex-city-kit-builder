@@ -3,20 +3,20 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "b3d44e33f2ffa4a8cebb463f2282dda6746eca1c30a53d13ee315aa9856101c6"
+  "1751e25e6b72603203b588f7617c9e83d98a772ddc9cf434cae4cf73e6072999"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 87,
-   "says": "roof flatter than study's reed bundles, herbs flat cards, bare hearth and window; mats and left-out screens not counted"
+   "score": 85,
+   "says": "Shell and fittings near; plain card mats, fewer wall goods, plainer shelves, flatter floor."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "roof, hung herbs, painted band",
+   "shows": "dome lattice and bunches of hung herbs",
    "wrong": [],
    "small": [
     "herb bunches are flat leaf cards"
@@ -25,96 +25,100 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "roof, chimes",
+   "shows": "dome, copper wind chimes, lamp chain",
    "wrong": [],
    "small": [
-    "chime tubes plain; lump behind"
+    "near chime hangs low and dark in front of the view"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "roof, herb racks, chime",
+   "shows": "dome, herb rails and chime",
    "wrong": [],
    "small": [
-    "herb racks hang on long threads from nothing visible"
+    "herb rails hang on long thin strings"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "roof, lamp dish",
+   "shows": "dome, herb rail and a big hanging bowl lamp",
    "wrong": [],
-   "small": [
-    "lamp dish smooth and blown out on one side"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wall hanging, plaster, chest",
-   "wrong": [],
+   "shows": "hung blue woven cloth, plaster wall, chest",
+   "wrong": [
+    "blue hanging floats off the wall with no rod or peg at its top"
+   ],
    "small": [
-    "crack decals repeat; large bare wall"
+    "stone band is a flat painted pattern"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "bench, table, hanging",
-   "wrong": [],
-   "small": [
-    "chest handles are thin loops"
-   ]
+   "shows": "stone bench, round table, stools, red hanging",
+   "wrong": [
+    "red hanging has no rod or pegs; it is stuck on the wall"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "window, cauldron, beds",
+   "shows": "small barred window, pot on a fire frame, bed",
    "wrong": [],
    "small": [
-    "window is flat white"
+    "window is a flat white cut-out"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "shelves, jars, herbs",
+   "shows": "stone shelves with jugs under hung herbs, tall pot",
    "wrong": [],
-   "small": [
-    "herbs hang in front of jars; shelf sparse"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed, mat",
-   "wrong": [],
+   "shows": "low bed on logs and an orange mat",
+   "wrong": [
+    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "two mats, hearth",
-   "wrong": [],
+   "shows": "two plain floor mats and the fire ring",
+   "wrong": [
+    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+   ],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth, stool, mat",
-   "wrong": [],
+   "shows": "fire ring, stool, patterned mat",
+   "wrong": [
+    "floor mats are flat plain-coloured card sheets with sharp paper edges, no weave or fringe"
+   ],
    "small": [
-    "hearth is a bare stone ring with logs, no grill"
+    "fire has glowing ground but no flames"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "floor, bed corner",
+   "shows": "flagged floor and bed corner",
    "wrong": [],
    "small": [
-    "bare flag floor; flags flat cell pattern"
+    "floor slabs are a flat painted crazy paving"
    ]
   }
  ],

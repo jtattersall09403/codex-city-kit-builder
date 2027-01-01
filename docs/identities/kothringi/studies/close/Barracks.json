@@ -6,12 +6,12 @@
   "knights-7.jpg"
  ],
  "renders_sha": [
-  "81af0525841ed56748b5dd2068eb57b0c6018b33bbe4fba5b21ccc16d4cd3265",
-  "b6e541219acea7694fc7ef36068ad3de41e140d79aedd80a7b139dd3c879c29b"
+  "d1598476bc9d9bb8446a396106a523fb2c5aa208ceff4264f8698312fe3d0e42",
+  "be477738024275fdd4508302baaa9983d0786cda57ba4b7e231091dfc084bfac"
  ],
  "whole": {
-  "says": "vault and furnishing close; smeared stone, thin floor litter, ragged window reveals, bare walls",
-  "score": 87
+  "score": 76,
+  "says": "Vault, floor and benches are close, but study is far fuller: shields, mail, helmets, webs, straw, worn cloth and leaves."
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     4
    ],
    "render": 1,
-   "there": "vault rubble and rib edge; no window head or cobweb in crop",
-   "says": "stones as large and deep, slanted and stretched; no window head or web",
+   "there": "Vault of irregular stones and an arch rib",
+   "says": "Study stones are deeply rounded with a cobwebbed window; ours stones stretch and smear near the front.",
    "score": 86
   },
   {
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "vault of small stones, dressed rib, lamp on chain",
-   "says": "near level; coursing more random, stones torn at patch joins, lamp thin",
-   "score": 90
+   "there": "Vault of small stones, dressed rib and hanging bowl",
+   "says": "Level: same density of stone and rib blocks; ours hanging chain is fainter.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.5
    ],
    "render": 1,
-   "there": "vault courses, dressed rib, lamp edge",
-   "says": "near level; study stones more rounded in ordered courses",
-   "score": 91
+   "there": "Vault courses with dressed rib and bowl",
+   "says": "Level: ours stone relief and rib blocks are as rich as the study.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.3
    ],
    "render": 1,
-   "there": "near vault rubble",
-   "says": "study stones have rounded relief and moss; ours flat faces, no growth",
+   "there": "Near vault of large stones",
+   "says": "Study stones bulge with moss in joints; ours are flatter smoother faces with thin joints.",
    "score": 86
   },
   {
@@ -80,9 +80,9 @@
     6.8
    ],
    "render": 1,
-   "there": "window reveal, rubble wall, bench end",
-   "says": "reveal jagged, ragged edges, stray stone knob; wall good; shield and helmet not counted",
-   "score": 86
+   "there": "Window reveal, bench end and rubble wall",
+   "says": "Study wall carries weathered rack and dressed reveal; ours has a blank window, a floating stone stub, bare wall.",
+   "score": 70
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "stone bunks, rack, wall down left side",
-   "says": "rack and bunks comparably built; study rubble deeper, fallen debris and wear at foot",
-   "score": 86
+   "there": "Wooden peg rack, stone benches and wall down the left",
+   "says": "Rack is well made; study has worn debris and drapery, ours cloths are stiff boards and benches plain.",
+   "score": 82
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.3
    ],
    "render": 1,
-   "there": "far door, rack, wall, cots",
-   "says": "door a flat slab with dim disc against planked iron-strapped door; wall near level",
-   "score": 89
+   "there": "Far door, rack, benches and table goods",
+   "says": "Door and wall good; study has hung shields, webs and wear, ours right side is thinner.",
+   "score": 87
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.5
    ],
    "render": 1,
-   "there": "window reveal with iron cross",
-   "says": "study chunky bevelled dressed blocks and cobweb; ours ragged jagged blocks, flat white pane",
-   "score": 79
+   "there": "Window reveal blocks and crooked window bars",
+   "says": "Study niche is chunky with webs and a peg rack with mail; ours is blank white pane, rusty bent bars.",
+   "score": 70
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "stone bunk ends on flags",
-   "says": "bunk stone near level; no straw, leaf drift or fallen matter",
-   "score": 86
+   "there": "Stone bench ends with mat and floor",
+   "says": "Stone is comparable; study has draped blanket, straw heaps and drifted leaves, ours nearly bare.",
+   "score": 78
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.8
    ],
    "render": 1,
-   "there": "cane cot on flags, thin needle straw",
-   "says": "flags near level; no leaf litter or straw drift, needles read as wire; bedding not counted",
-   "score": 85
+   "there": "Flag floor round the pallet with thin straw",
+   "says": "Flags close; study has matted straw, worn wet relief; ours straw is separate needles.",
+   "score": 90
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.5
    ],
    "render": 1,
-   "there": "table on flags with needles and few leaf chips",
-   "says": "flags level; study thick leaf litter, ours needle lines and three chips",
-   "score": 83
+   "there": "Floor, table frame and bench end with floating straw",
+   "says": "Study floor is strewn with leaves and cloth on the bench; ours few flat chips and straw hanging in air.",
+   "score": 80
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bunk end with carved disc",
-   "says": "stone block as crisp with ornament; straw and helmet not counted, ledge rolls missing",
-   "score": 90
+   "there": "Carved bench end with mat, sill and sack",
+   "says": "Carved roundel is good; study has straw bed and wear, ours faceted sack and clean slabs.",
+   "score": 80
   }
  ],
- "whole_sha": "aa0693cb7be0319a3ddabf8a0fce83986ee0774529787114fb69370aa0c34b4e"
+ "whole_sha": "e0c6f79ebe3c36f96719e60e870d0e6aeffac2c52470ffd8852145245c83ef6f"
 }

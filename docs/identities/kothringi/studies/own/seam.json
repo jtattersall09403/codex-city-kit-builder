@@ -6,65 +6,62 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "f7c2a709326823d2a6d83ea7d354478ae265f396150f84bbb8e234340f7d5b0a",
-  "80f8bf17af8504c641f6cf42d4be44d3fe9f95cfcafb2e846e4f3a1d15f0b585",
-  "0954683510eacde31f6cb988730a1f7445b663c4f3eb5cce9fb2c35b35813c03",
-  "d854b86fbdfb8c413a98157b0d3d2c53a7003e194b319b7c81f5e23a60255aba"
+  "b79d483635b4cc454c03d3e4b1ed6d136dfee2f70cbea8973811eb8bbfc0790b",
+  "a9e2014566acb7470c81f23cd0c1ea4842faa9f560c2cd51d245486ed2f29f06",
+  "05229fe1ba4de7e05545132ed260b8990bb1c823849935b6394f321be3c0654c",
+  "95d75d93be4a30f8fabe363924edfd59e685a4223308c9c9dfc0aeb1446f01dd"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 68,
-   "says": "cliff and wall read well but kilns have no fire mouths, forge recess is a smooth box, ivy flat, yard thin of made things"
+   "score": 86,
+   "says": "Rich cliff and walls; oven domes bare, vines flat, no working clutter"
   },
   {
    "render": 2,
-   "score": 70,
-   "says": "rich steps, but parapet is loose cubes, awnings flat and passing into stone, shelf unsupported"
+   "score": 82,
+   "says": "Good stair mass; flat awnings, reed screens, painted wall, plain rail"
   },
   {
    "render": 3,
-   "score": 48,
-   "says": "flat slab cave with ruled edges, copied half logs, bare hearth pan, almost no furnishing or depth"
+   "score": 70,
+   "says": "Wall is flat sheet with stuck blocks, paper edges, smeared post"
   },
   {
    "render": 4,
-   "score": 68,
-   "says": "bell frame good; wall one flat cobble sheet, kilns smooth lumps, cart and hide crude"
+   "score": 81,
+   "says": "Bell frame good; smooth ovens, board awning, bare yard dressing"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "cliff top, trees, hanging roots and vines",
+   "shows": "palms, hanging roots over cliff",
    "wrong": [],
    "small": [
-    "vines are flat leaf strips",
-    "root cords thin and uniform"
+    "roots read as thin flat sticks laid on rock"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "cliff face with hanging ivy curtains",
+   "shows": "cliff face with hanging vines",
    "wrong": [
-    "ivy hangs as flat straight ribbons, combed and even"
+    "hanging vines are flat straight strips, curtain-like"
    ],
    "small": [
-    "ivy ledge patch reads as a flat green shelf"
+    "green tufts sit on rock like stickers"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "cliff crown, trees, plank screen below",
+   "shows": "cliff top, trees, plank balcony",
    "wrong": [
-    "upper plank screen is a flat fence panel stuck to the rock"
+    "upper plank screen is a flat board wall stuck on rock"
    ],
-   "small": [
-    "rock texture stretched on the face"
-   ]
+   "small": []
   },
   {
    "render": 1,
@@ -76,115 +73,101 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "cliff flank, mine doorway, lamp niche",
+   "shows": "cliff, plank shed door, lamp, pillar",
    "wrong": [
-    "mine doorway is a flat plank frame round a black hole"
+    "shed doorway is bare planks on posts, no depth or fittings"
    ],
-   "small": [
-    "ivy in lamp niche is a hard-edged flat cut-out"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "forge alcove, awnings, block stair, kiln tops",
-   "wrong": [
-    "forge recess is a hard-edged box of smooth yellow slabs",
-    "stair parapet is a row of separate square cubes"
-   ],
+   "shows": "stair, lit forge alcove, awning, ovens",
+   "wrong": [],
    "small": [
-    "hood reads as a paper lampshade",
-    "awnings are flat stiff sheets"
+    "stair coping is identical square blocks"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stone pillar, upper door, rail, bell on frame",
+   "shows": "stone pillar, arched door, bell frame",
    "wrong": [],
    "small": [
-    "one cobble pattern over wall and pillar",
-    "bell surface smooth, no casting detail",
-    "rail is bare thin rod"
+    "bell is smooth, one colour, no cast ornament"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "chime racks among trees",
+   "shows": "trees, drying racks, bell post",
    "wrong": [],
    "small": [
-    "chime racks are thin plain posts and slats"
+    "drying rack hangings are thin flat strips"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "grass, mine door foot, pillar base",
+   "shows": "grass, shed door, pillar foot",
    "wrong": [],
    "small": [
-    "grass tufts are identical cards on flat ground"
+    "ground flat, no litter"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "kiln bases and domes behind grass",
+   "shows": "two dome ovens, fire, grass",
    "wrong": [
-    "kilns have no fire mouth, only stray stone jambs poking up over the domes",
-    "kiln domes are smooth plain lumps on a drum"
+    "oven domes are smooth featureless caps, no bricks or cracks",
+    "furnace mouth is a flat white glow, logs look pasted"
    ],
-   "small": [
-    "dome edge overhangs the base like a loose lid"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "paving, pot, pillar, ring kerb",
+   "shows": "paving, pot, pillar, bell kerb",
    "wrong": [],
    "small": [
-    "paving stones are loose slabs with no bedding edge"
+    "paving stones sit on dirt with hard edges"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "paving edge, ground, cart",
+   "shows": "paving edge, cart, grass",
    "wrong": [],
-   "small": [
-    "bare flat ground"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "overhanging cliff above a reed screen",
-   "wrong": [],
+   "shows": "cliff overhang, reed wall",
+   "wrong": [
+    "reed wall top cuts into rock in a jagged straight edge"
+   ],
    "small": [
-    "reed screen is a flat panel with stepped square top",
-    "rock texture smeared"
+    "rock texture stretched, painted crack lines"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "cliff overhang, forge cave, awning, herbs",
+   "shows": "overhang, forge mouth, awning, herbs",
    "wrong": [
-    "rock has a smeared, stretched spike over the cave mouth"
+    "rock lip above forge is a stretched glassy facet like crumpled paper"
    ],
-   "small": [
-    "awning is a stiff flat sheet",
-    "cave wall stretched and flat"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "sky, awning, rail tops",
+   "shows": "awning, rails against sky",
    "wrong": [],
    "small": [
-    "awning and posts are thin bare sticks"
+    "awning is a taut flat sheet"
    ]
   },
   {
@@ -197,34 +180,30 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "reed screen, block wall top, shelf, awning rods",
+   "shows": "reed wall, mat shelf, awning poles",
    "wrong": [
-    "parapet blocks are loose tilted cubes with gaps, not a built wall",
-    "woven shelf on a slanted stick hangs on nothing",
-    "awning rods end in air"
+    "mat shelf is a flat slab on one stick, awning poles join nothing"
    ],
-   "small": []
+   "small": [
+    "reed screen is flat repeated stripes"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "forge, awning over stair",
-   "wrong": [
-    "red awning runs into the stair blocks"
-   ],
+   "shows": "forge, red cloth, stair",
+   "wrong": [],
    "small": [
-    "awning edge cut dead straight"
+    "cloth is a stiff flat slab"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "stair, rail, parapet end",
-   "wrong": [
-    "stair side blocks are separate cubes of uneven height, ragged"
-   ],
+   "shows": "stair, rail posts, tree",
+   "wrong": [],
    "small": [
-    "rail posts are flat square bars, pale and plain"
+    "rail posts are plain square sticks, unnaturally bright"
    ]
   },
   {
@@ -237,35 +216,29 @@
   {
    "render": 2,
    "square": "C1",
-   "shows": "cobble wall with small niche",
+   "shows": "fieldstone wall, niche",
    "wrong": [
-    "a pale flat peg stands bare in the niche, looks like an error"
+    "pale square stick stands in the niche, reads as stray geometry"
    ],
    "small": [
-    "cobbles repeat, mortar a black line",
-    "niche frame is loose blocks"
+    "wall stones are painted flat, little relief"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "stone steps and copper rail",
+   "shows": "steps and rail",
    "wrong": [],
    "small": [
-    "rail posts are plain square bars",
-    "steps share one speckled texture"
+    "rail posts plain square bars, steps near identical"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "wall end under the stair, plants",
-   "wrong": [
-    "stair wall is a thin shell with a ragged open slot behind it"
-   ],
-   "small": [
-    "facing stones stand off as flat shards"
-   ]
+   "shows": "stair side wall, ferns",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
@@ -279,217 +252,201 @@
   {
    "render": 3,
    "square": "A1",
-   "shows": "cave ceiling and wall junction",
+   "shows": "cave mouth edge, ceiling and back wall",
    "wrong": [
-    "cave is flat slabs meeting in ruled straight edges, like a cardboard box"
+    "cave lining edge is cut like paper against outer rock",
+    "ceiling meets wall in one hard straight seam"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "hanging herbs, hood flue",
+   "shows": "hanging herbs, copper hood",
    "wrong": [],
    "small": [
-    "hood is thin smooth glowing film",
-    "flue is a plain brown tube"
+    "hood is a smooth flat cone"
    ]
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "cave wall, herb rail",
+   "shows": "herbs, beam, back wall edge",
    "wrong": [
-    "cave wall is one stretched flat rock sheet with a cut paper edge"
+    "loose beam floats by the ceiling, carried by nothing",
+    "back wall ends in a thin curved card edge"
    ],
-   "small": [
-    "herb rail end hangs past its cord"
-   ]
+   "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "awning, ledge, thick post",
-   "wrong": [],
+   "shows": "big post, ledge, pipes",
+   "wrong": [
+    "near post is a smeared stretched plank"
+   ],
    "small": [
-    "post texture blurred and smeared"
+    "awning underside is flat cloth"
    ]
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "cave back wall",
+   "shows": "cave wall",
    "wrong": [
-    "back wall flat, stretched repeated crack texture"
+    "rock blocks are stuck on a flat wall like loose bricks"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "stone hearth and fire under hood",
-   "wrong": [
-    "fire burns on a smooth flat disc, no coals or fuel",
-    "hearth is loose blocks with gaps, unfinished"
-   ],
+   "shows": "forge hearth, hood, fire",
+   "wrong": [],
    "small": [
-    "flame is a flat card with a straight top line"
+    "hearth stones are few, gappy boxes"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "cave wall, trough block",
+   "shows": "wall, stone trough",
    "wrong": [
-    "wall edge at right is a torn flat sheet with a gap behind"
-   ],
-   "small": [
-    "trough is a plain box"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "B4",
-   "shows": "post near the eye, cliff behind",
-   "wrong": [],
-   "small": [
-    "post is a plain smeared plank"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "C1",
-   "shows": "row of half logs on the floor",
-   "wrong": [
-    "identical half-round logs laid in a row on the floor, no use, look like pipes",
-    "floor is the wall texture stretched"
-   ],
-   "small": [
-    "wall face at left is a flat slanted sheet"
-   ]
-  },
-  {
-   "render": 3,
-   "square": "C2",
-   "shows": "logs and hearth foot",
-   "wrong": [
-    "logs are clipped hexagonal half tubes with flat caps, copied"
+    "boxy stones float on the flat wall",
+    "wall edge stops as a paper cutout"
    ],
    "small": []
   },
   {
    "render": 3,
-   "square": "C3",
-   "shows": "flagged floor",
+   "square": "B4",
+   "shows": "post, outer rock",
+   "wrong": [
+    "post texture smeared, square-ended"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "clay pots on tray, plank wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "pots, stone kerb",
    "wrong": [],
    "small": [
-    "flags are equal squares with ruled joints"
+    "pots are same clay with identical cords",
+    "kerb blocks identical"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "flagstone floor",
+   "wrong": [],
+   "small": [
+    "flags are large identical squares, bare floor"
    ]
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "post and stake by the floor edge",
-   "wrong": [],
+   "shows": "post, floor, pole",
+   "wrong": [
+    "near post is a smeared flat slab"
+   ],
    "small": [
-    "post plain and smeared",
-    "green-stained stake leans on nothing"
+    "leaning pole has no use shown"
    ]
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "tree crowns and pillar cap",
+   "shows": "trees and chimney pillar",
    "wrong": [],
-   "small": [
-    "pillar cap is rough stacked blocks"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "trees, beam end, rock",
+   "shows": "trees, bell beam, cliff",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "bell hanger, beam, rock, wall",
+   "shows": "bell hanger, beam, cliff",
    "wrong": [],
    "small": [
-    "bell hanger is three thin wire hooks, flimsy for the bell",
-    "beam is plain, no joint to the post but rope"
+    "bell hooks are thin wire loops for its weight"
    ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "high cobble wall with rail",
-   "wrong": [
-    "great wall is one flat repeated cobble sheet, no courses, buttress or growth"
-   ],
+   "shows": "high fieldstone wall, rail",
+   "wrong": [],
    "small": [
-    "rail is bare rods",
-    "slot opening at left shows a thin wall"
+    "large wall is one repeated stone texture, flat"
    ]
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "kiln, pillar, forest",
+   "shows": "oven, pillar, trees",
    "wrong": [],
    "small": [
-    "kiln is a smooth lump on a drum"
+    "oven dome smooth and plain"
    ]
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "kiln, hide on trestle, woodpile, frame",
+   "shows": "oven, disc on trestle, bell frame",
    "wrong": [
-    "hide on the trestle is a smooth inflated cushion",
-    "kiln has no mouth, fire or soot"
+    "oven dome is a smooth featureless block",
+    "flat oval disc on crossed sticks reads as nothing"
    ],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "bell, wall, barrel",
+   "shows": "bell lip, barrel, stool, frame leg",
    "wrong": [
-    "bell clapper rod runs down into the barrel line, no clapper reads"
-   ],
-   "small": [
-    "bell surface is flat streaked paint, no bands or lip detail"
-   ]
-  },
-  {
-   "render": 4,
-   "square": "B4",
-   "shows": "bench with awning against wall",
-   "wrong": [
-    "awning is a flat board-like slab on one bent stick"
+    "thin stick runs from bell mouth down into the barrel"
    ],
    "small": []
   },
   {
    "render": 4,
-   "square": "C1",
-   "shows": "grass and paving",
-   "wrong": [],
+   "square": "B4",
+   "shows": "awning stall, woven screen, jar",
+   "wrong": [
+    "awning is a flat rigid board on a bent stick"
+   ],
    "small": [
-    "flat ground, repeated grass tufts"
+    "stall counter is bare"
    ]
   },
   {
    "render": 4,
-   "square": "C2",
-   "shows": "grass, kerb, cart wheel",
+   "square": "C1",
+   "shows": "grass, paving",
    "wrong": [],
-   "small": [
-    "grass stands on faceted flat patches"
-   ]
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "grass, kerb ring, cart wheel",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 4,
@@ -505,10 +462,10 @@
   {
    "render": 4,
    "square": "C4",
-   "shows": "crate, pot, woven screen, grass",
+   "shows": "crate, jar, woven screen, grass",
    "wrong": [],
    "small": [
-    "grass cards repeat"
+    "screen pattern is flat print"
    ]
   }
  ],

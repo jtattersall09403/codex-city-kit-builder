@@ -7,13 +7,13 @@
   "knights-3.jpg"
  ],
  "renders_sha": [
-  "db86e8f54b2967f1604c1a675dd5585ec4429dff90be8d91d2f725969bfc1b53",
-  "0d804a80d3df3c3e10234ea96504244da4ab30234f1b770a5e330cf3bf702431",
-  "192970538ad47086934cb58b0075226d134ac230bf42101eaca38d9a6f6c2931"
+  "d3015bec91c4e5901edc83debdf33880d70487c224e31f92d1ca70bc797c956e",
+  "b0043e80f9fe8514ee7dd1c21154e8f17ba9b588a4a45032fda981f1f9578b70",
+  "17e5e9eed54d69da8d0a54998b412b05acc00317e8a1dd8a83ba2dde06fbd2f4"
  ],
  "whole": {
-  "says": "close in layout and rib masonry; brackets flat, mouldings and moss missing, ground bare and clean",
-  "score": 85
+  "score": 85,
+  "says": "Study is richer: deeper carved crossguards, moss on the stone, thicker fallen blocks; ours bands and ivy are flat."
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "same great rib of pitted blocks, seen close",
-   "says": "study richer: raised mouldings, deep joints, moss; ours shallow ruled grooves, sliver blocks, no green",
-   "score": 85
+   "there": "Great curved rib of pitted jointed blocks close up",
+   "says": "Near level; study has raised mouldings, darker weathering and a fitted band; ours face is flatter.",
+   "score": 88
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.6
    ],
    "render": 1,
-   "there": "curved banded ribs and broken stump",
-   "says": "blocks and bands near; no raised mouldings, no moss, stump break flat",
-   "score": 88
+   "there": "Curved banded ribs, broken stump and hanging chime",
+   "says": "Close; ours bands read as flat rusty strips and the broken stump is cut cleanly.",
+   "score": 91
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "three banded ribs with hanging strips",
-   "says": "near level; mouldings replaced by shallow grooves, bands flat strips",
-   "score": 88
+   "there": "Three banded ribs and the hanging chime",
+   "says": "Close; study ribs have crisper mouldings and solid bands; ours bands are thin painted strips.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "close rib of pitted blocks",
-   "says": "study has proud fluted mouldings and chamfers; ours flat faced slivers, no moss or stain",
-   "score": 83
+   "there": "Near rib shaft of pitted blocks",
+   "says": "Study blocks have deeper bevels, mossy mottling and raised ridges; ours joints are shallow and uniform.",
+   "score": 87
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 1,
-   "there": "pier with carved spiral bracket, ivy",
-   "says": "study bracket grows out of pier; ours a flat plate with thin shelf stuck on, ivy is leaf sheet",
-   "score": 80
+   "there": "Rib foot with carved crossguard and ivy",
+   "says": "Study carving is deeper with crisp spirals and moss; ours crossguard is a thin shelf, shallow carving, flat ivy sheets.",
+   "score": 78
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 1,
-   "there": "row of piers with brackets and ivy",
-   "says": "ours ledges thin and colliding, no neck banding, ivy sheets bury carving",
-   "score": 77
+   "there": "Row of ribs with carved crossguards and ivy",
+   "says": "Study pillars show carved capitals and banded colonnettes; ours are mostly hidden in flat ivy, shelves thin.",
+   "score": 76
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.4
    ],
    "render": 3,
-   "there": "gabled stone hall with arched plank door, roundels",
-   "says": "ours as rich or richer in gable and rubble; roundels stuck on, little depth of roof",
-   "score": 93
+   "there": "Rubble gabled hall with arched plank door and medallions",
+   "says": "Ours gable is as rich or richer in stonework and medallions; door and lower discs a little plain.",
+   "score": 96
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.0
    ],
    "render": 1,
-   "there": "close pier bracket with ivy",
-   "says": "study crisp triskele, moulded ledge, banded colonnette; ours faint carving, plank-thin ledge",
-   "score": 74
+   "there": "Near rib with carved crossguard and ivy clump",
+   "says": "Study capital is a thick deeply carved piece; ours is a thin jutting plate with faint washed carving.",
+   "score": 72
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.8
    ],
    "render": 1,
-   "there": "kerb, grass, pier foot, ferns",
-   "says": "kerb and paving good; pier foot a plain block on bare earth, thin planting, no rubble or moss",
-   "score": 80
+   "there": "Stone kerb, paving and mossed rib foot",
+   "says": "Kerb and paving level; study rib foot has moss, ivy and colonnette, ours foot is a plain block.",
+   "score": 82
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "broken flag paving and kerb",
-   "says": "paving near level; even and clean, no moss, water or broken flags",
+   "there": "Flag paving with kerb and stool",
+   "says": "Nearly level; study has wet gloss, puddle and deeper worn joints.",
    "score": 91
   },
   {
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "frame, cauldron, fire, mossed low wall",
-   "says": "low wall of like blocks and thin tube frame against squared timber and deeper stone",
-   "score": 86
+   "there": "Pot frame, fire stones and mossy low wall",
+   "says": "Wall level; study frame is hewn timber with joints and charred logs, ours is thin smooth rod and faceted stones.",
+   "score": 83
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "fallen blocks by pier foot",
-   "says": "ours fewer, smaller, duller fallen blocks, no lichen or settling into earth",
-   "score": 78
+   "there": "Fallen blocks on earth by a rib foot",
+   "says": "Study blocks are larger, heaped, chipped and mossed; ours sit sparse and small with plainer faces.",
+   "score": 80
   }
  ],
- "whole_sha": "098149f3ed7d0ef21b017d494d8909f9bad792b49626db1467c211142b0eb92c"
+ "whole_sha": "fca3bbccb84bc6d69a427a1194f1f5456870f02531e2e6a873b6cfb47ac37175"
 }

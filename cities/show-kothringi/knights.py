@@ -125,7 +125,7 @@ def models():
             q = 2.9*math.sqrt(max(0, 1-((z-2.35)/1.85*.985)**2.1))-.05; A = np.linspace(0, math.tau, n+1)
             for i, (a, b) in enumerate(zip(A, A[1:])):
                 p, r_ = (np.array([q*math.cos(t), q*math.sin(t), z]) for t in (a, b)); craft.member(m, p*[1.06, 1.06, 1], p*[.985, .985, 1], .03, .03, TIMBER, "beam0", arris=.004)
-                T.string(m, p, r_*1., dip, .13, i+int(z*9), (.012, .021), .004)
+                T.string(m, p, r_*1., dip, .13, i+int(z*9), (.011, .019), .004, dull=True)
         return m
     piece("TombDome", tombdome, big=True)
     piece("TombDoor", lambda: tombdoor())
@@ -205,7 +205,7 @@ def tombdress():
     T.targe(m, (0, 2.79, 1.98), (0, -1, 0), .44)
     for s in (-1, 1):                                        # two copper dishes on their chains beside the coffin
         m.add(T.lamp(5+s, .9)[0], (s*1.55, .9, 3.0)); T.wire(m, [(s*1.55, .9, 3.0), (s*1.55, .9, 3.72)], .009, sides=3)
-    X.litter(m, (0, -.55, .012), 2.2, .7, 60, 12); X.litter(m, (0, -.05, .17), 1.9, .25, 40, 13)
+    X.litter(m, (0, -.55, .012), 2.6, .8, 45, 12); X.litter(m, (0, -.05, .17), 1.9, .25, 40, 13)
     for i in range(7): X.bunch(m, (-.62+.2*i+.03*math.sin(i*5), -.04, .30), .16, .07, i, .9) if i % 3 == 1 else None
     return m
 
@@ -223,12 +223,12 @@ def barracksdress():
     from ko_base import DYE, WOOL
     for s, j, y, c, q in ((1, 0, 1.75, "hide", .62), (-1, 1, 4.95, "red", .55), (1, 1, 4.95, "blue", .5), (-1, 3, 10.0, "hide", .6), (1, 2, 7.15, "red", .46), (1, 4, 13.5, "hide", .6)):      # a cloak or a rag thrown over the bunk's head by whoever lay down there last
         x, yh = s*(W/2-.51), y-s*1.13
-        DP.over(m, (x-.26, yh, .965), (x+.24, yh, .965), q, WOOL, np.array(DYE[c])*.55, j*3+int(s > 0), r=.135, folds=6., fringe=.07)
+        DP.over(m, (x-.26, yh, .965), (x+.24, yh, .965), q, WOOL, np.array(DYE[c])*.55, j*3+int(s > 0), r=.135, folds=11., uneven=.45, fringe=.07)
     for s, y, c, k in ((1, 5.5, "hide", 1), (-1, 5.6, "blue", 2), (1, 14.5, "hide", 3), (-1, 10.6, "red", 4)):                    # cloaks on pegs between the windows
         x = s*(W/2-.03)
         craft.member(m, (x-s*.03, y-.34, 1.72), (x-s*.03, y+.34, 1.72), .05, .11, TIMBER, "beam1", arris=.01)
         for q in (-.2, .2): craft.member(m, (x-s*.05, y+q, 1.72), (x-s*.17, y+q, 1.76), .032, .032, TIMBER, "beam0", arris=.006)
-        DP.curtain(m, (x-s*.14, y-.27, 1.745), (x-s*.14, y+.05, 1.745), 1.0, WOOL, np.array(DYE[c])*.5, folds=9., deep=.05, seed=k, gather=.06, out=(-s, 0, 0))
+        DP.curtain(m, (x-s*.14, y-.27, 1.745), (x-s*.14, y+.05, 1.745), 1.05, WOOL, np.array(DYE[c])*.5, folds=13., deep=.075, seed=k, gather=.10, out=(-s, 0, 0))
     for s in (-1, 1):
         for y, z in ((.28, 2.5), (3.95, 2.1), (9.0, 2.0), (15.3, 2.4)): X.web(m, (s*(W/2+.05), y, z), (0, 1 if y < 9 else -1, .1), (-s*.5, .2, -.9), .55, int(y*3)+s+1)
     for y in (2.6, 7.8, 13.0):

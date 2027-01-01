@@ -4,259 +4,272 @@
   "deep-7.jpg"
  ],
  "renders_sha": [
-  "666fdb828b1c927cb4b407849fc6bcee6d2292122819a7737f72e46bb986571b",
-  "206b62175c2ac4369dc3de5d975730c36dd8e9b093dec0a30399f30d4da7831a"
+  "67cb756baf43678bc7acffa2c80e262aa87f4755633a7acf3ce613dfa6ab70fa",
+  "d21b35b979ab2f6e60f09bea9f7c89969988f034438bc2849e1d733f03e1b51f"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 73,
-   "says": "Niches and arches are built, but the near jamb is stretched smeared blocks, walling is a flat cell pattern and the big tubes hang from nothing."
+   "score": 64,
+   "says": "flat smeared walls close to, plastic pipes, floating litter, no hands, bones or roots"
   },
   {
    "render": 2,
-   "score": 71,
-   "says": "Good chime rack and shelf; the window is broken shards, the vault has open slits and walling is flat cells where the study has deep dressed arches."
+   "score": 68,
+   "says": "window arch loose slabs, wall seams split, niches bare, shallow relief"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Close jamb block and wall stones.",
+   "shows": "near pier blocks and wall",
    "wrong": [
-    "Stone texture is stretched and smeared on the near block faces."
+    "wall face stretched and blurred, black joints painted on flat"
    ],
    "small": [
-    "Wall stones are flat cells with painted joints."
+    "pier block a plain slab with bevel"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Jamb blocks, wall, two tube ends.",
+   "shows": "arch stones and vault",
    "wrong": [
-    "Small blocks pass into each other in a jagged stack."
+    "arch stones meet the vault in overlapping slabs with sharp folds"
    ],
    "small": [
-    "Stone texture is stretched and smeared on the near block faces."
+    "wall stones flat paint with black lines, smeared close to"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Open chime tube ends, arch, far chime rack.",
+   "shows": "chime pipe mouths, arch, far chime row",
    "wrong": [
-    "Big chime tubes hang at head height with no rail or cord in sight; cut ends are faceted, thick shells."
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "Two tube ends over the arch stones.",
-   "wrong": [
-    "Big chime tubes hang at head height with no rail or cord in sight; cut ends are faceted, thick shells."
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "Wall stones and a jamb block close up.",
-   "wrong": [
-    "Stone texture is stretched and smeared on the near block faces."
+    "near chime pipes smooth orange-yellow tubes, faceted mouths, read as plastic"
    ],
    "small": [
-    "Jamb blocks meet with a ragged lip."
+    "far row hangs on thin flat bar"
    ]
   },
   {
    "render": 1,
-   "square": "B2",
-   "shows": "Jamb block, recess and arch stones.",
-   "wrong": [],
+   "square": "A4",
+   "shows": "two chime pipes over arch stones",
+   "wrong": [
+    "near chime pipes smooth orange-yellow tubes, faceted mouths, read as plastic"
+   ],
    "small": [
-    "Stone texture is stretched and smeared on the near block faces.",
-    "Arch stones are thin slabs."
+    "arch stones overlap unevenly"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "pier and painted wall",
+   "wrong": [
+    "wall stones stretched smears, jagged pixel joints"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "pier block and arch jamb",
+   "wrong": [
+    "big pier block a smooth blurred slab with no edge wear"
+   ],
+   "small": [
+    "jamb stones thin cards"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Burial niches, carved discs, lamp, chimes.",
+   "shows": "chimes, burial shelves, candles",
    "wrong": [],
    "small": [
-    "Bead dots hang among tubes with no clear string."
+    "beads are bright dots",
+    "grave discs shallow, no hands or bodies to read"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Niche shelves and a pier.",
+   "shows": "shelf, disc, pier",
    "wrong": [],
    "small": [
-    "Stone texture is stretched and smeared on the near block faces."
+    "blocks share one speckle texture"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Wall stones with one pebble and a jamb block.",
+   "shows": "stone nub, wall, pier foot",
    "wrong": [
-    "A lone faceted stone sticks out of the wall face like a pasted lump.",
-    "Stone texture is stretched and smeared on the near block faces."
+    "lone eight-sided stone disc sticks out of the wall, floating look"
    ],
-   "small": []
+   "small": [
+    "wall joints jagged"
+   ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Sill ledge and jamb.",
-   "wrong": [
-    "Stone texture is stretched and smeared on the near block faces."
-   ],
+   "shows": "stone bench under the window, fern",
+   "wrong": [],
    "small": [
-    "Ledge is a plain slab."
+    "fern sprouts from the flags",
+    "bench blurred speckle"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Flag floor, pebbles and leaf bits.",
+   "shows": "flagged floor, pebbles, leaves",
    "wrong": [
-    "A dark pebble hovers above the floor over its shadow."
+    "pebbles and flat leaf diamonds hover above the floor"
    ],
    "small": [
-    "Leaf bits are flat diamonds, some tilted in the air."
+    "floor joints painted flat"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Niche pier and a lamp dome.",
+   "shows": "pier and shelf foot, a red shape close to",
    "wrong": [],
    "small": [
-    "Stone texture is stretched and smeared on the near block faces."
+    "blocks dark, one speckle texture"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Wall and top of the window surround.",
+   "shows": "window head stones over wall",
    "wrong": [
-    "The window surround is a heap of overlapping flat shards with paper-thin corners that stick out."
+    "window arch stones are loose slabs, gaps and overlaps, not an arch"
    ],
    "small": [
-    "Wall stones are flat, smeared cells."
+    "wall stones flat paint with black lines, smeared close to"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Window arch stones and vault.",
+   "shows": "window arch and curved wall",
    "wrong": [
-    "The window surround is a heap of overlapping flat shards with paper-thin corners that stick out.",
-    "The vault shell is split: black slits where the wall pieces do not meet."
+    "wall panels do not meet: folds and black slits down the seam",
+    "arch stones overlap like cards"
    ],
-   "small": []
+   "small": [
+    "wall stones flat paint with black lines, smeared close to"
+   ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Hanging chime rack with tubes and beads over the arch.",
+   "shows": "chimes on a rail under a vault",
    "wrong": [],
    "small": [
-    "Rack hangers are thin bare rods.",
-    "Arch behind has no dressed ring in places."
+    "rail hung by two bare rods",
+    "pipes short and few, no chain links"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Vault walling.",
+   "shows": "vault face",
    "wrong": [
-    "The vault shell is split: black slits where the wall pieces do not meet."
+    "open black crack where two wall panels part"
    ],
    "small": [
-    "The same cell pattern repeats over all the vault."
+    "stone pattern changes scale at the seam"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Left side of window surround.",
+   "shows": "window jamb and wall",
    "wrong": [
-    "The window surround is a heap of overlapping flat shards with paper-thin corners that stick out.",
-    "Stone texture is stretched and smeared on the near block faces."
+    "jamb stones stand off the wall, offset and gapped"
    ],
-   "small": []
+   "small": [
+    "wall stones flat paint with black lines, smeared close to"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Window jamb and pier.",
+   "shows": "window pier",
    "wrong": [],
    "small": [
-    "Jamb edge stones are thin overlapping plates."
+    "pier face one blurred slab",
+    "thin jamb stones with hair gaps"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Far niches, candle, pier.",
+   "shows": "burial niches, pier, candle",
    "wrong": [],
    "small": [
-    "Far niches are dim and plain."
+    "niches dark and near empty"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Carved shelf niche and wall.",
-   "wrong": [],
+   "shows": "shelf tomb with carved disc",
+   "wrong": [
+    "wall panel beside it splits open along a straight seam"
+   ],
    "small": [
-    "Stone texture is stretched and smeared on the near block faces.",
-    "Stones at the right corner overlap in ragged plates."
+    "carving a ribbed disc, reads as nothing"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Wall under the window with a protruding stone.",
+   "shows": "wall under window, stone nub",
    "wrong": [
-    "A lone faceted stone sticks out of the wall face like a pasted lump.",
-    "The window surround is a heap of overlapping flat shards with paper-thin corners that stick out."
+    "faceted stone lump stuck on the wall face, hanging"
    ],
-   "small": []
+   "small": [
+    "jamb's last stone overhangs the sill"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Sill, base wall, fern, floor.",
+   "shows": "sill bench, wall foot, fern",
    "wrong": [],
    "small": [
-    "Wall foot meets the floor with a dark gap."
+    "sill a flat slab on the wall",
+    "pebbles dotted on flags"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Flag floor, rubble, leaf bits, crate.",
-   "wrong": [],
+   "shows": "floor, pebbles, leaf litter, basket",
+   "wrong": [
+    "pebbles and yellow leaf squares float over the floor"
+   ],
    "small": [
-    "Leaf bits are flat yellow diamonds."
+    "flat square litter"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Crate on a block and the wall corner.",
+   "shows": "pier, shelf foot, wall",
    "wrong": [
-    "The vault shell is split: black slits where the wall pieces do not meet."
+    "wall and shelf slabs pass through each other at hard angles"
    ],
    "small": [
-    "Corner stones are flat plates crossing one another."
+    "stretched speckle texture"
    ]
   }
  ],

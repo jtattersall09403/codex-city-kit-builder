@@ -4,189 +4,183 @@
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "4f39b5f9f0d071a2605847362aae1d6efcb169127461397f0592534d50cfaf17",
-  "47caed86d4e2a9d8429e26c1426eac6eefa71b9c595a5a4abeb6ac0718b0982b"
+  "2f32db3f34375e23f737acb74238c0d41df9dafe3dc7d892cce3bde439f0ea79",
+  "b4cbed328b2b669ef4d61c34ca95dd3b526e3886bb1cf7125d1c28e90dfe05cf"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 76,
-   "says": "full and coherent; walls flatter and warped, table smeared, shelves and ware sparser than study"
+   "score": 78,
+   "says": "full and coherent; wall flat and busy, roof a reed texture, table smeared, shelves sparser than study"
   },
   {
    "render": 2,
-   "score": 72,
-   "says": "good door, window, crane; smeared warped wall, sheet stacks, floating beads, little clutter"
+   "score": 73,
+   "says": "good door, window, crane; smeared wall, sheet stacks, loose beads, blurred floor, little clutter"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "reed roof, wall plate, wall",
-   "wrong": [],
+   "shows": "reed roof, wall plate, stone wall",
+   "wrong": [
+    "wall reads as flat crazy paving with thick dark joints, stones smeared and slivered where it curves"
+   ],
    "small": [
-    "wall is flat crazy paving with drawn joints, warped at places",
-    "plate beam in butted lengths"
+    "plate beam joins show as slanted cuts"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "hung herbs on rod, roof",
+   "shows": "hung herb bunches, roof lattice",
    "wrong": [],
    "small": [
-    "herb bunches flat cards"
+    "herb bunches thin flat cards"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "roof lattice, roots, chime",
-   "wrong": [],
-   "small": [
-    "hanging roots a thin card"
-   ]
+   "shows": "roof lattice, hanging green strip, bells",
+   "wrong": [
+    "a thin green strip hangs from the dark smoke hole and reads as a flat card"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "chime, roof, wall",
-   "wrong": [
-    "chime hangs as a few flat plain strips, no sky-lit bells or fine cord"
-   ],
+   "shows": "chime of clay bells, roof, wall",
+   "wrong": [],
    "small": [
-    "wall is flat crazy paving with drawn joints, warped at places"
+    "bells identical"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wall, stone bench end",
+   "shows": "wall, stone bench end, plank stacks",
    "wrong": [
-    "wall is flat crazy paving with drawn joints, warped at places and repeats large over the whole room"
+    "wall reads as flat crazy paving with thick dark joints, stones smeared and slivered where it curves"
    ],
-   "small": [
-    "plank stack odd"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "niche idol, shelves, jars, candle",
+   "shows": "niche figure, shelf vessels, jar, candle",
    "wrong": [],
    "small": [
-    "idol crude and tiny",
-    "wall is flat crazy paving with drawn joints, warped at places"
+    "niche figure thin and tiny"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "shelves, cauldron, chest",
+   "shows": "shelves, crane and cauldron, chest",
    "wrong": [],
    "small": [
-    "shelves sparse",
-    "vessels repeat plain shapes",
-    "chest flat box"
+    "shelves half bare",
+    "chest plain box"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "wall behind stand-in",
+   "shows": "stone wall behind bench",
    "wrong": [
-    "stone pattern smears and zigzags on the curved wall"
+    "wall reads as flat crazy paving with thick dark joints, stones smeared and slivered where it curves"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "table, bowl, mugs, plank stacks",
+   "shows": "table, bowl, mugs, plank stacks, mat",
    "wrong": [
-    "table top is a blurred smear with no planks",
-    "the brown plank stacks on the bench read as nothing usable"
+    "table top is a blurred brown smear with no planks",
+    "thin sheet stacks with air between them read as nothing usable"
    ],
    "small": [
-    "mugs polygonal"
+    "mugs and plate polygonal"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "table, mat, hearth",
+   "shows": "table, plate, hearth stones, mat",
    "wrong": [
-    "round mat on the table is a faceted flat polygon"
+    "table top blurred smear"
    ],
    "small": [
-    "leaves flat yellow triangles"
+    "leaves flat yellow chips"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth ring, floor, rug",
+   "shows": "hearth ring with logs, flags, mat",
    "wrong": [],
    "small": [
-    "fallen leaves flat bright triangles",
-    "floor joints soft and blurred"
+    "leaves flat chips",
+    "floor joints soft dark bands"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stone bench",
+   "shows": "stone bench with mat",
    "wrong": [],
    "small": [
-    "bench mat is a flat tiled texture"
+    "mat a flat tiled texture"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "plate beam, wall, door arch",
+   "shows": "wall beam, door arch, beads",
    "wrong": [
-    "red and blue beads float on bare wall, no cord or setting"
+    "red and blue beads float on the bare wall with no cord or setting",
+    "wall reads as flat crazy paving with thick dark joints, stones smeared and slivered where it curves"
    ],
-   "small": [
-    "wall is flat crazy paving with drawn joints, warped at places"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "door arch, wall",
+   "shows": "door arch and wall",
    "wrong": [],
    "small": [
-    "wall is flat crazy paving with drawn joints, warped at places",
-    "door top hides behind arch ring"
+    "wall stones flat",
+    "door top tucked behind arch"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "wall, window",
+   "shows": "wall, small window",
    "wrong": [],
    "small": [
-    "wall is flat crazy paving with drawn joints, warped at places"
+    "wall flat, pattern busy"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "wall and beam",
+   "shows": "wall below beam",
    "wrong": [
-    "wall texture stretched and warped into smears"
+    "wall stones stretched and torn into slivers"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "wall, door jamb, beads",
+   "shows": "wall, beads, door jamb",
    "wrong": [
-    "red and blue beads float on bare wall, no cord or setting",
+    "red and blue beads float on the bare wall with no cord or setting",
     "wall stones ripple and smear beside the door"
    ],
    "small": []
@@ -194,61 +188,59 @@
   {
    "render": 2,
    "square": "B2",
-   "shows": "door, corner bench, stool",
+   "shows": "door, corner bench, stool, table",
    "wrong": [],
    "small": [
-    "door flat planks with thin hardware",
-    "wall is flat crazy paving with drawn joints, warped at places"
+    "door flat planks, little hardware"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "table, crane arm, bench",
+   "shows": "table, crane arm, bench with stacks",
    "wrong": [
-    "brown stacks on bench are flat sheets with air between"
+    "thin brown sheet stacks with air gaps read as unfinished"
    ],
    "small": [
-    "wall is flat crazy paving with drawn joints, warped at places"
+    "crane arm smooth tube"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "bench, stacks, wall",
+   "shows": "bench with stacks, wall",
    "wrong": [
-    "wall stones torn into zigzag smears",
-    "brown sheet stacks read as unfinished blocks"
+    "sheet stacks read as unfinished blocks",
+    "wall stones torn into zigzag slivers"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "floor, lidded basket",
+   "shows": "floor flags, lidded basket",
    "wrong": [],
    "small": [
-    "floor slabs soft, joints a blurred dark band"
+    "joints blurred dark bands"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "rug, floor, leaves",
+   "shows": "mat, stool legs, leaves",
    "wrong": [],
    "small": [
-    "rug perfectly flat, no fringe",
-    "leaves flat triangles"
+    "mat perfectly flat, no fringe",
+    "leaves flat chips"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "cauldron and fire",
+   "shows": "cauldron over fire stones",
    "wrong": [],
    "small": [
-    "cauldron rim faceted",
-    "stones polygonal"
+    "cauldron rim and stones faceted"
    ]
   },
   {
@@ -257,8 +249,8 @@
    "shows": "bench foot, floor, jar",
    "wrong": [],
    "small": [
-    "bench parts intersect roughly",
-    "floor blurred"
+    "bench parts meet roughly",
+    "floor blurred close up"
    ]
   }
  ],

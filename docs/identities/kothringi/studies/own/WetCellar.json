@@ -3,134 +3,130 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "f752b3a9b3bf3b9fc1f4dd83e651dc5a7b32631e07e2d11a76cfa24eea734330"
+  "9157df6d2c6643ac65884ece66abc55b0eb81edb842145d85bab9f3379822e7b"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 76,
-   "says": "pen, lamp, planks close; card weed, plate-like stones, decal floor weed, no water arch, fewer goods"
+   "score": 78,
+   "says": "Wall flatter, weed card-like, moss in dotted rows, no net or pots by the water, window blank."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "vault stones and ledges",
-   "wrong": [],
-   "small": [
-    "wall stones are thin wavy-edged plates with black gaps"
-   ]
+   "shows": "stone wall with two ledge courses, a weed tuft and a rope peg",
+   "wrong": [
+    "wall stones are a flat painted pattern with black lines, no relief"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "wall, weed tufts, lamp chains",
+   "shows": "wall with hanging weed and the lamp chain",
    "wrong": [
-    "wall weed tufts are flat green card strips with straight cut ends"
+    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks"
    ],
    "small": [
-    "wall stones look like warped paper plates"
+    "chain links are smooth and bright"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "wall, weed, lamp",
+   "shows": "wall, lamp chains, weed and roots",
    "wrong": [
-    "wall weed tufts are flat green card strips with straight cut ends",
-    "lower weed and roots hang in front of wall with nothing holding them"
+    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "eel trap hung, weed, roots",
+   "shows": "wall with weed, a hooked branch and a hanging trap",
    "wrong": [
-    "wall weed tufts are flat green card strips with straight cut ends"
+    "hanging weed is flat square-ended green cards stuck to the wall with wiry sticks",
+    "thin green stick runs up through the ledge from the trap"
    ],
-   "small": [
-    "thin bare stick runs up through the ledge"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "barrel, basket, rope coils",
+   "shows": "barrel, woven lidded basket, rope coils on a peg",
    "wrong": [],
    "small": [
-    "rope coils on wall hang without peg"
+    "rope coils on the peg float against the wall"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pool with wicker pen",
+   "shows": "water pool, woven pen, basket, coiled rope",
    "wrong": [
-    "pen reflection and far wall of pen render as a pale see-through ghost"
+    "woven pen is thin flat strips that hang in the water with no frame below"
    ],
    "small": [
-    "water dead flat; rope ties on rim stiff"
+    "rim ties are short rope stubs"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "pen, window, basket",
+   "shows": "pen, small barred arch window, lidded basket",
    "wrong": [
-    "window is a flat white cut-out where water should run through"
+    "window arch is a blank white cut-out with bars"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "eel trap, net, pots",
-   "wrong": [],
-   "small": [
-    "net is a faint flat grid"
-   ]
+   "shows": "hanging eel trap, net on the wall, clay pot",
+   "wrong": [
+    "net is a thin flat grid over the wall, hung from nothing at the right"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "planks, rope, floor weed",
+   "shows": "plank floor, coiled rope, moss chips",
    "wrong": [
-    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+    "floor moss is rows of separate green pebble chips in straight lines on the boards"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "planks, rope, floor weed",
+   "shows": "planks with moss rows and rope",
    "wrong": [
-    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+    "floor moss is rows of separate green pebble chips in straight lines on the boards"
    ],
-   "small": [
-    "plank seams are drawn black lines"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "planks, basket foot",
+   "shows": "planks, moss line, basket foot",
    "wrong": [
-    "floor weed is rows of flat leaf decals in dead straight lines along planks"
+    "floor moss is rows of separate green pebble chips in straight lines on the boards"
    ],
    "small": [
-    "end joints are thin drawn lines"
+    "plank joints are single black lines"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "planks, pots",
-   "wrong": [
-    "floor weed is rows of flat leaf decals in dead straight lines along planks"
-   ],
-   "small": []
+   "shows": "planks and clay pots",
+   "wrong": [],
+   "small": [
+    "planks are a flat wood print with no gaps or wear"
+   ]
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

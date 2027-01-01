@@ -1,0 +1,456 @@
+{
+ "renders": [
+  "knights-1.jpg",
+  "knights-2.jpg",
+  "knights-3.jpg",
+  "knights-4.jpg"
+ ],
+ "renders_sha": [
+  "b0043e80f9fe8514ee7dd1c21154e8f17ba9b588a4a45032fda981f1f9578b70",
+  "d3015bec91c4e5901edc83debdf33880d70487c224e31f92d1ca70bc797c956e",
+  "17e5e9eed54d69da8d0a54998b412b05acc00317e8a1dd8a83ba2dde06fbd2f4",
+  "d4fe29539cd89ae7c9adf9e617caf39bccdb9e205a4998627258e70c0662bf8b"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 78,
+   "says": "Ribs and crossguards well formed; study has deeper carving, moss and broken stone; ivy here is flat mats."
+  },
+  {
+   "render": 2,
+   "score": 84,
+   "says": "Close to study: arches, paving and camp rich; carving shallower, bands flat, no blocks tumbled thickly."
+  },
+  {
+   "render": 3,
+   "score": 88,
+   "says": "Rubble gable richly modelled; door and lower medallions plainer than the study stonework."
+  },
+  {
+   "render": 4,
+   "score": 80,
+   "says": "Layout reads well from above; ribs repeat one block, paving edge ruler straight, little ruin or rubble."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Sky and tree crowns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Sky, tree crown and the flank of the stone rib cluster with metal bands",
+   "wrong": [],
+   "small": [
+    "Metal bands stand proud of the stone like flat strips"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Top of the great arch with rail, hanging rods and chime",
+   "wrong": [
+    "The tallest rib overshoots the apex, its pointed tip hanging past the joint"
+   ],
+   "small": [
+    "Hanging rods are thin flat identical slats"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Arch side and two palm trees against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Broadleaf trees and ferns behind the site",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Flank of stacked ribs with crossguards and ivy",
+   "wrong": [
+    "Ivy on the column is a flat leafy sheet pasted to the stone"
+   ],
+   "small": [
+    "Stacked ribs read as flat overlapping panels of one repeated block"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Row of ribs with carved crossguards and one broken rib",
+   "wrong": [
+    "Broken rib ends in a clean flat cut, not a break"
+   ],
+   "small": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Right rib foot with carved crossguard and tree trunks",
+   "wrong": [],
+   "small": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Grass tufts, bushes and ferns on bare ground",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Grass, bushes and the foot of a column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Camp on the paving: bed, jug, fire, pot and stool",
+   "wrong": [],
+   "small": [
+    "Paving is a thin flat slab with a straight sharp edge on bare earth"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Grass, ferns, paving corner and a log stack",
+   "wrong": [],
+   "small": [
+    "Paving corner ends in a dead straight rectangle"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Near rib shaft of large stone blocks",
+   "wrong": [],
+   "small": [
+    "Rib blocks repeat one grooved face, no chips or growth"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Ribs with metal bands and the chime hanger seen end on",
+   "wrong": [],
+   "small": [
+    "Metal bands are flat strips overhanging the rib edges",
+    "Chime hanger reads as a box stuck in the sky"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Ribs converging on the chime hanger",
+   "wrong": [],
+   "small": [
+    "Metal bands are flat painted strips that overshoot the stone"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Near right rib shaft with leaves behind",
+   "wrong": [],
+   "small": [
+    "Rib face is the same block repeated with no weathering"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Near left crossguard with spiral carving and ivy",
+   "wrong": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column",
+    "Ivy on the column is a flat leafy sheet pasted to the stone"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Left column feet, ivy and the tomb front",
+   "wrong": [
+    "Ivy on the column is a flat leafy sheet pasted to the stone"
+   ],
+   "small": [
+    "Wall medallions look like discs pressed onto the rubble"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Tomb front, door and right column feet",
+   "wrong": [],
+   "small": [
+    "Door is a plain dark plank leaf with no ironwork"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Near right crossguard with spiral carving and ivy",
+   "wrong": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column"
+   ],
+   "small": [
+    "Ivy clump sits as a flat mat against the foot"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Column foot, bare earth, grass and paving kerb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Paved way with kerb and a small bronze object",
+   "wrong": [],
+   "small": [
+    "Small green bronze frame on the kerb is unreadable"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Cooking frame, chained pot, stool and fire stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Chest, loose stones, column foot and ferns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Underside of a rib block, sky and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Stepped gable coping and wave medallion",
+   "wrong": [
+    "Dark slit opens between the coping steps and the rubble wall"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right half of the stepped gable and sky",
+   "wrong": [],
+   "small": [
+    "Gable is a thin screen with nothing of a roof showing behind"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Rib column and tree crown",
+   "wrong": [],
+   "small": [
+    "Column block faces repeat the same surface"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Crossguard end, left wall of the tomb front and plants",
+   "wrong": [
+    "Crossguard end is two thin slabs stacked with open gap between"
+   ],
+   "small": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Rubble wall, two medallions and the arched door",
+   "wrong": [
+    "Lower medallion carving is a dark illegible smudge"
+   ],
+   "small": [
+    "Door is flat plain planks with two thin strips and no handle"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Rubble wall, two medallions and ivy",
+   "wrong": [
+    "Lower right medallion reads as a blank dark disc"
+   ],
+   "small": [
+    "Medallions sit on the rubble like pinned-on coins"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Right column with its crossguard and a tree",
+   "wrong": [],
+   "small": [
+    "Crossguard shelf is a thin plate jutting unsupported past the column"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Ferns and a column edge in shade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Door foot, rubble wall, kerb and paving",
+   "wrong": [
+    "Rusty stubs beside the door hold nothing and read as leftovers"
+   ],
+   "small": [
+    "Door bands are short flat painted strips"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Log beside the door, flowers, wall and paving",
+   "wrong": [
+    "Log by the door is a smooth square-ended cylinder"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Paving kerb, fern and column foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Tree crowns seen from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Trees and the top of the far arch from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Trees and the ridge beam from above",
+   "wrong": [],
+   "small": [
+    "Ridge beam is a row of identical blocks laid end to end"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Tree and palm crowns from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Dense broadleaf crown from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Tomb front, paved way and one broken rib",
+   "wrong": [],
+   "small": [
+    "Tomb front shows little depth or roof behind it"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Arches with ridge beam and hanging slats",
+   "wrong": [],
+   "small": [
+    "Hanging slats are thin identical flat strips",
+    "Broken rib ends flat as a sawn post"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Arch end, palm trunks and forest floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Tree crown and trunk from above",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Ferns, grass and bare ground",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Camp fire, paving and two arch feet",
+   "wrong": [],
+   "small": [
+    "Arch feet stand on bare earth with no base stones"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Paving end, grass and a trunk",
+   "wrong": [
+    "Paving stops in a ruler straight rectangle with no ragged edge"
+   ],
+   "small": []
+  }
+ ],
+ "enough": "every wall, roof and fitting of it stands large in one of these views"
+}

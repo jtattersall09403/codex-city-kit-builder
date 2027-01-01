@@ -340,7 +340,7 @@ def gallery(S):
     R.put("Shaft", 0, 0, -10.); R.put("ShaftTop", 0, 0, -10.); R.put("ShaftFloor", 0, 0, -9.9)
     for i in range(9):
         p, a = PATH.frame(2.4+i*(PATH.L-4)/9)
-        R.put("ChimeRail", *(p+[0, 0, 2.52]), a+math.pi/2+(math.pi if i % 2 else 0), "chimes hung across the way")
+        R.put("ChimeRail", *(p+[0, 0, 2.74]), a+math.pi/2+(math.pi if i % 2 else 0), "chimes hung across the way")
     for k in range(3):
         R.put(f"ChimeFall{k}")
     R.water = [-3.9, -3.9, 3.9, 3.9, -10.05]

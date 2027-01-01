@@ -404,6 +404,7 @@ def rockroom():
         g = np.clip(wave(P_, 1.6, 9)*.9-.1, 0, 1)[:, None]*(1-lime)
         return np.stack([c]*3, 1)*(1-g*np.array([.55, .05, .28]))*(1-lime)+lime*np.array([1., .97, .90])*(.92+.06*wave(P_, .7, 1))[:, None]
     skin(m, ROCK, box(0, 0, L.length, V-.02), f, .62, flip=True, tint=shade, level=.75)
+    Q.rocky(m, f, 0, L.length, (0., 2.1), 12, col=.9, flip=True, tint=lambda P_, s, v: np.clip(shade(P_, s, v)*1.1, 0, 1), inset=.17)
     K_ = Polygon(P)
     skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
     m.hull([(x, y, z) for x, y in np.array(K_.buffer(.3).exterior.coords)[:-1] for z in (-.3, 0.)])
@@ -435,7 +436,7 @@ def house(S):
     R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl|tong|wax|candle|crock|ingot silver", "full"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish|pot|ewer|beaker|bowl|crock", "full"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book: Chimes of Silver|book: Songs of the Stone-Nest People|glazed bowl|bottle|crock", "full"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
     R.gives = [dict(kind="service", what="teaches smithing at the forge"), dict(kind="treasure", what="his chest")]
     R.left += [dict(id=f"w{q}", at="zone:A", wall=q, why="living rock, hung and shelved where it is flat") for q in "nesw"]
-    R.view("from the door", (-.7, .5, 1.7), (.4, 4.2, 1.1), 15); R.view("from the back", (-1.0, 4.3, 1.75), (1.3, .6, 1.0), 15)
+    R.view("from the door", (-.7, .5, 1.7), (.4, 4.2, 1.1), 15); R.view("from the back", (-.45, 3.2, 1.75), (1.1, .3, 1.0), 15)
 
 
 def founderdress():
@@ -494,7 +495,7 @@ def mine(S):
     piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
     [site_dark(k) for k in ("MineA", "MineB", "MineEnd")]; piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, True)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
-    piece("MineBeds", lambda: Q.beds(Q.beds(Q.beds(Mesh(), A, 2.7, 1.35, .25, 10.4, 3, keep=((1, 4.3, 6.1),), wall_seed=5), A, 2.7, 1.35, 13.4, 21.2, 5, keep=((-1, 19.2, 21.2),), wall_seed=5), B2, 2.5, 1.35, 1.2, B2.L-.5, 7, keep=((1, 3.5, 5.3),), wall_seed=9), big=True)
+    piece("MineBeds", lambda: Q.rockface(Q.rockface(Q.rockface(Mesh(), A, 2.7, 1.35, .25, 10.4, 3, keep=((1, 4.3, 6.1),), wall_seed=5), A, 2.7, 1.35, 13.4, 21.2, 5, keep=((-1, 19.2, 21.2),), wall_seed=5), B2, 2.5, 1.35, 1.2, B2.L-.5, 7, keep=((1, 3.5, 5.3),), wall_seed=9), big=True)
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], near=True, seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
     piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineBeds"); R.put("MineMouth", 0, .05, 0, math.pi)
@@ -546,7 +547,7 @@ def mine(S):
         q, y = P.frame(s); n = np.array([-math.sin(y), math.cos(y)])*sd; d = np.array([math.cos(y), math.sin(y)])
         for j in range(7):
             o = (-.55+.18*j); zz = 1.02+.30*math.sin(j*2.1+i); c = q[:2]+d*o+n*(1.38-.02*(j % 3))
-            stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .56, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.34, .78, .58])*g_.uniform(.75, 1.05), .025, .02, g_)
+            stones(w, [cuboid((*c, zz-.07), (.17+.05*(j % 3), .56, .10+.05*(j % 2)), y, lean=(g_.uniform(-.03, .03), g_.uniform(-.03, .03)))], ROCK, np.array([.36, .52, .41])*g_.uniform(.75, 1.05), .025, .02, g_)
     for s, sd in ((1.5, 1), (4.0, -1), (7.6, 1), (14.2, -1)):                                 # webs between the props and their lintels
         q, y = A.frame(s); n = np.array([-math.sin(y), math.cos(y), 0])*sd
         DR.web(w, q+n*.86+[0, 0, 2.06], -n, (0, 0, -1), .55, int(s*7))
@@ -594,5 +595,5 @@ def vein():
     m, g = Mesh(), np.random.default_rng(6)
     C = [cuboid((g.uniform(-.62, .62), .05+.12*g.random(), g.uniform(-.42, .30)), (g.uniform(.14, .34), .26, g.uniform(.10, .26)), 0, lean=(g.uniform(-.05, .05), g.uniform(-.06, 0))) for _ in range(20)]
     k = g.random(20)[:, None] < .6
-    stones(m, C, ROCK, np.where(k, np.array([[.30, .78, .58]]), np.array([[.62, .60, .56]]))*g.uniform(.8, 1.1, 20)[:, None], .03, .03, g)
+    stones(m, C, ROCK, np.where(k, np.array([[.34, .50, .38]]), np.array([[.62, .60, .56]]))*g.uniform(.8, 1.1, 20)[:, None], .03, .03, g)
     return m

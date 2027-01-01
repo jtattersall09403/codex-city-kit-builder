@@ -6,12 +6,12 @@
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "4f39b5f9f0d071a2605847362aae1d6efcb169127461397f0592534d50cfaf17",
-  "47caed86d4e2a9d8429e26c1426eac6eefa71b9c595a5a4abeb6ac0718b0982b"
+  "2f32db3f34375e23f737acb74238c0d41df9dafe3dc7d892cce3bde439f0ea79",
+  "b4cbed328b2b669ef4d61c34ca95dd3b526e3886bb1cf7125d1c28e90dfe05cf"
  ],
  "whole": {
-  "says": "near in layout; study richer in wall depth, roof sticks, wear, shelf ware, light; ours flatter, cleaner",
-  "score": 78
+  "says": "Layout and furnishing near level. Study has deeper bevelled wall stones, round roof sticks, mossed floor, beads, a fuller shelf; ours wall reads flat and busy, roof is a reed texture.",
+  "score": 80
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.6
    ],
    "render": 1,
-   "there": "roof reed and poles, wall plate, stone wall",
-   "says": "study stones deeper, sticks modelled; ours reed flat texture",
+   "there": "reed roof with lashed poles, timber plate, stone wall",
+   "says": "Lashed poles are good; study roof sticks and stones have more depth.",
    "score": 83
   },
   {
@@ -39,7 +39,7 @@
    ],
    "render": 1,
    "there": "roof lattice, herb rod, wall",
-   "says": "study roof of round sticks and roots; ours flat reed; herbs add fullness",
+   "says": "Herbs add fullness; roof infill flat texture, stones shallow.",
    "score": 83
   },
   {
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof lattice, green hanging cord, wall",
-   "says": "study pale branching roots, deeper sticks; ours flat cord and reed",
-   "score": 74
+   "there": "roof lattice, hanging green cord, wall",
+   "says": "Study has fine branching roots and round stick infill; ours a flat strip and flat reed.",
+   "score": 75
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "chime of flat slabs, roof, wall",
-   "says": "study chime has many cast bells on cords; ours three plain slabs",
-   "score": 55
+   "there": "chime of many bells on ring, roof, wall",
+   "says": "Chime as full as study; roof and stones flatter.",
+   "score": 86
   },
   {
    "square": "B1",
@@ -81,8 +81,8 @@
    ],
    "render": 1,
    "there": "wall, carved seat end, plank stacks, candle",
-   "says": "study stones rounded, set beads; ours smeared, beads absent here",
-   "score": 70
+   "says": "Seat end good; study stones rounded with set beads; ours flat, no beads here, stacks read as loose boards.",
+   "score": 74
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "niche idol, shelves, jars, cauldron",
-   "says": "study idol carved, shelves full; ours small crude idol, sparse",
-   "score": 78
+   "there": "niche figure, shelves with bottles, jar, cauldron on crane",
+   "says": "Study figure fuller and carved, shelves laden; ours thin small figure, sparse shelves.",
+   "score": 77
   },
   {
    "square": "B3",
@@ -109,8 +109,8 @@
    ],
    "render": 1,
    "there": "shelves, crane, cauldron, chest",
-   "says": "study mask and deeper wall; ours sparse shelves, warped stones",
-   "score": 73
+   "says": "Study has mask, many pots, deeper wall; ours shelves half bare, no focal piece.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.4
    ],
    "render": 1,
-   "there": "stone wall over chest and bench",
-   "says": "study stones bevelled with beads; ours shallow, smeared, uniform",
+   "there": "stone wall over chest and bench end",
+   "says": "Wall only counted: study bevelled and shaded with beads; ours shallow, small stones, dark outline joints.",
    "score": 72
   },
   {
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "bench with tiled mat, table, ware",
-   "says": "table and ware stand-ins; study fringed cloth, worn slab; ours flat mat",
-   "score": 65
+   "there": "stone bench with woven mat, table and ware",
+   "says": "Table and ware are stand-ins; study bench slab worn and thick; ours edge plain, floor joints soft.",
+   "score": 76
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.4
    ],
    "render": 1,
-   "there": "table, placemat, hearth ring, floor",
-   "says": "hearth and floor judged: ours stones polygonal, floor joints soft",
+   "there": "table edge, hearth stones, flag floor",
+   "says": "Hearth level; floor joints soft dark bands, no moss or litter in them.",
    "score": 82
   },
   {
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring with logs, flags, rug",
-   "says": "near level; study mossed joints, ash heap; ours flags softer",
-   "score": 88
+   "there": "hearth ring with logs and embers, flags, rug",
+   "says": "Hearth as rich; study floor has moss and broken edges, ours smoother.",
+   "score": 86
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench on legs with flat mat",
-   "says": "study slab weathered, thick; ours thin edge, tiled mat; lump not counted",
-   "score": 80
+   "there": "stone slab bench on block legs with mat",
+   "says": "Study slab thick, pitted and jointed; ours slab thinner, edge uniform; mat and lumps not counted.",
+   "score": 83
   }
  ],
- "whole_sha": "330070b2ff9790b637d7202fa30ddd75677bfa66df5dfe53abde6dc2e6eb38d3"
+ "whole_sha": "2d161905933dc530aba2c35260aa55e5bd0797f8e0d745d8021ebbe2a2cb5411"
 }

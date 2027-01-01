@@ -4,252 +4,238 @@
   "knights-8.jpg"
  ],
  "renders_sha": [
-  "d3095e20b270442b824fa3e5300ae3f042ecc4013f537d8852f6eff81dfddaa9",
-  "edc1384248cb02f2f24b2d977edad164012c2bbf82b3827f32abac1fa2027ae4"
+  "7bacd0a7e9b888df67f3143c3cc2bef9976b0398d0ed2cbe2b095f65ae1c4404",
+  "4a8a1fe3d53a91574008216da7a37ef3dc7c770a5b952c1f72580a1363d65bd5"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "rich carved chest and glow; effigy crude, shelves bare, beads float, no mask or helmet"
+   "score": 70,
+   "says": "Tomb chest and walls strong; bead lights, toy effigy, no helmet, mask or shelf goods."
   },
   {
    "render": 2,
-   "score": 74,
-   "says": "effigy close is a lumpy doll, bare slab bench, smeared rubble, floating beads"
+   "score": 62,
+   "says": "Blank blob effigy fills the view; party-light beads; door carving faint beside study richness."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "wall rubble, ledges, beads",
+   "shows": "Wall, stone ledge and coloured bead string",
    "wrong": [
-    "coloured beads float on the wall with no wire or cord"
+    "Bead strings in bright red, blue and yellow look like party lights"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "wall, lamp on chains, beads",
+   "shows": "Hanging bowl lamp, ledges and bead strings",
    "wrong": [
-    "coloured beads float on the wall with no wire or cord"
+    "Bead strings in bright red, blue and yellow look like party lights"
+   ],
+   "small": [
+    "Lamp glow is a flat square haze on the wall"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Ledges, bead strings, shield and lamp",
+   "wrong": [
+    "Bead strings in bright red, blue and yellow look like party lights",
+    "Round shield is glossy plastic red with smeared green streaks"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "A3",
-   "shows": "wall, shield, lamp, beads",
-   "wrong": [
-    "stone ledge cuts through the top of the shield",
-    "coloured beads float on the wall with no wire or cord"
-   ],
-   "small": [
-    "shield is a glossy lathed disc"
-   ]
-  },
-  {
-   "render": 1,
    "square": "A4",
-   "shows": "wall, ledge, lamp",
+   "shows": "Lamp chains, ledge and beads",
    "wrong": [
-    "rubble stones smeared and torn into streaks",
-    "coloured beads float on the wall with no wire or cord"
+    "Same coloured bead string runs along the ledge like modern fairy lights"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wall and big jar",
-   "wrong": [
-    "rubble stones smeared and torn into streaks"
-   ],
+   "shows": "Wall and large terracotta jar",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "effigy on tomb, candles",
+   "shows": "Stone effigy on the tomb chest with candles",
    "wrong": [
-    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
-    "sword on the effigy is knobbed sticks"
+    "Effigy head is a lumpy blank with no readable face"
    ],
    "small": [
-    "tomb frieze is one repeated disc"
+    "Effigy arms wear a pebbled skin texture, not mail"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "effigy legs, shelves, candles",
+   "shows": "Effigy legs, candle shelves and wall",
    "wrong": [
-    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
-    "shelves stand nearly empty: candles only"
+    "Effigy legs are smooth ringed tubes like a toy mannequin",
+    "Dark block hangs loose under the upper candle shelf"
    ],
-   "small": [
-    "effigy legs are ringed tubes"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "wall and plain block bench",
-   "wrong": [
-    "bench of big plain slabs with nothing on it reads as grey boxes"
-   ],
+   "shows": "Wall and stone bench blocks in shadow",
+   "wrong": [],
    "small": [
-    "rubble stones smeared and torn into streaks"
+    "Bench blocks are plain square slabs"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "floor, jar, clay lamp",
+   "shows": "Floor flags, jar foot and small dish",
    "wrong": [],
-   "small": [
-    "kerb ring is broken flat strips"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "tomb front, candles, leaves",
+   "shows": "Tomb front with candles, hand roundel and litter",
    "wrong": [],
    "small": [
-    "debris is flat leaf chips and straight needles"
+    "Litter on the floor is flat yellow chips and grey sticks",
+    "Roundel carving is washed out by candle glare"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "tomb front, step, candles",
-   "wrong": [],
-   "small": [
-    "straight sticks crossed on the floor"
-   ]
+   "shows": "Tomb front panel, candles and crossed sticks",
+   "wrong": [
+    "Bare grey rods lie crossed on the floor like dropped nails"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "chest and floor",
+   "shows": "Long wooden chest on the floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "wall, lamp, beads",
+   "shows": "Hanging lamp, ledge and bead string",
    "wrong": [
-    "coloured beads float on the wall with no wire or cord"
+    "Bead strings in bright red, blue and yellow look like party lights"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "wall, ledges, beads",
+   "shows": "Upper wall, two ledges and bead strings",
    "wrong": [
-    "coloured beads float on the wall with no wire or cord"
+    "Same coloured bead string runs along the ledge like modern fairy lights"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "wall, ledges, door head",
+   "shows": "Ledges, beads and the top of the door arch",
    "wrong": [
-    "coloured beads float on the wall with no wire or cord"
+    "Same coloured bead string runs along the ledge like modern fairy lights"
    ],
-   "small": [
-    "ledge blocks step and gap at joints"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "wall and ledge",
+   "shows": "Near wall, ledge and beads",
    "wrong": [
-    "rubble stones smeared and torn into streaks",
-    "coloured beads float on the wall with no wire or cord"
+    "Bead strings in bright red, blue and yellow look like party lights"
    ],
-   "small": []
+   "small": [
+    "Wall stone texture is stretched and blurry here"
+   ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "wall and block bench",
-   "wrong": [
-    "plain slab bench, a black box in shade"
-   ],
-   "small": []
+   "shows": "Stone bench and wall in shadow",
+   "wrong": [],
+   "small": [
+    "Bench is two long plain slabs"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "bench, effigy legs, jar",
+   "shows": "Effigy legs and sword, jar and wall",
    "wrong": [
-    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs",
-    "sword on the effigy is knobbed sticks"
+    "Effigy is a smooth blotched dummy with knob-ended sword"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "stone door in arch",
+   "shows": "Stone door with triple spiral and ring pull",
    "wrong": [],
    "small": [
-    "door ornament is a flat stain, weak carving",
-    "ring pull is a thin hoop"
+    "Door slab carving is faint and painted green"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "wall and jar rim",
-   "wrong": [
-    "rubble stones smeared and torn into streaks"
-   ],
+   "shows": "Wall rubble and jar rim",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "floor beside tomb, chest",
+   "shows": "Dark floor, chest end, tomb base and candle clump",
    "wrong": [],
    "small": [
-    "small object on floor is an unreadable yellow lump"
+    "Burnt candle clump reads as a brown lump"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "tomb side and effigy",
+   "shows": "Tomb chest side, roundels and effigy arm",
    "wrong": [
-    "effigy is a smooth lumpy clay doll: no face, no hands, blotched legs"
+    "Effigy elbow is a smooth rounded sausage with no sculpted form"
    ],
-   "small": [
-    "frieze discs dark and flat"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "effigy head on pillow",
+   "shows": "Effigy head on a pillow at the tomb end",
    "wrong": [
-    "head is a featureless ball on a padded cushion"
+    "Effigy head is a featureless lump on a checked cushion"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "floor, weeds, jar",
+   "shows": "Jar, floor flags and small weeds",
    "wrong": [],
-   "small": []
+   "small": [
+    "Jar facets show as hard flat sides"
+   ]
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

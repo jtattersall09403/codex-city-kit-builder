@@ -77,7 +77,7 @@ def models():
     piece("SmallHouse", lambda: keepers(3.3, 2.4, [dict(a=-90, w=1.05, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)], 53, None, 2.9), big=True)
     def openhouse():                                    # a mended house with no leaf in its doorway: a net store, open to whoever passes
         h = [dict(a=-90, w=1.5, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)]
-        m = K.drum(3.3, 2.4, holes=h, side="both", seed=57, moss=.12, cap=False, near=(False, False)).add(K.mend(4.35, 2.32, 2.9, 57)).add(K.disc(Mesh(), 3.42, .03, seed=5))
+        m = K.drum(3.3, 2.4, holes=h, side="both", seed=57, moss=.12, cap=False, near=(False, False)).add(K.mend(4.35, 2.32, 2.9, 57, fine=False)).add(K.disc(Mesh(), 3.42, .03, seed=5))
         m.shade(lambda P, N: np.where(np.hypot(P[:, 0], P[:, 1]) < 3.36, .40, 1.))          # under its roof it is dim
         return K.bench(m, 3.27, 30, 150, seed=4)
     piece("OpenHouse", openhouse, big=True)
@@ -286,7 +286,7 @@ def build():
         S.fire(f"lamp{i}", "candle", (x+.6*math.cos(a), y+.6*math.sin(a), LEVEL+2.77-.50), None, "LampPost", what="an oil lamp")
     for i, t in enumerate((ta, tb)):
         S.fire(f"top{i}", "candle", (t[0], t[1], t[2]+1.9), None, "PillarTop", what="a lamp under the sunshade")
-    piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7)); S.put("SunkRing", -3.9, -8.9, -1.62, 1.1, "the ring of a drowned house")
+    piece("SunkRing", lambda: K.drum(2.5, 2.25, .72, top=K.broken(4, 2.25, .8, 30, 170), seed=14, moss=.7, wet=1.7, near=("afar", "afar"))); S.put("SunkRing", -3.9, -8.9, -1.62, 1.1, "the ring of a drowned house")
     piece("Mooring", mooring, big=True); S.put("Mooring", 0, 0, 0, 0, "mooring posts and what is tied to them")
     S.put("Boat", 8.7, 9.6, 0, -.72, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")
@@ -575,7 +575,7 @@ def cellardress():
         y, x, l = g.integers(-11, 9)*.26+.13, g.uniform(-2.6, 1.6), g.uniform(.3, 1.5)
         q = [o*(x+l*v)+t*y for v in (0, .5, 1)]
         if all(math.hypot(*p) < 3.05 and (math.hypot(p[0]+1.75, p[1]-1.45) > 2.05) and not (p[0] < -1.6 and p[1] > .6) for p in q):
-            X.mossy(m, [(*p, .782) for p in q], i, round(34*l), .040, .045)
+            X.mossy(m, [(*p, .782) for p in q], i, round(12*l), .040, .055, (.17, .20, .08))
     for a0, z0 in ((72, 1.55), (131, 1.5), (22, 1.5)):       # salt that the wet has drawn out of a joint and let run down the stone
         for j in range(9):
             a, L0, q = (a0+g.normal(0, 2.2))*D, g.uniform(.15, .75), g.uniform(.007, .017)

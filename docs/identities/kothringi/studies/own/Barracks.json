@@ -4,252 +4,238 @@
   "knights-7.jpg"
  ],
  "renders_sha": [
-  "81af0525841ed56748b5dd2068eb57b0c6018b33bbe4fba5b21ccc16d4cd3265",
-  "b6e541219acea7694fc7ef36068ad3de41e140d79aedd80a7b139dd3c879c29b"
+  "d1598476bc9d9bb8446a396106a523fb2c5aa208ceff4264f8698312fe3d0e42",
+  "be477738024275fdd4508302baaa9983d0786cda57ba4b7e231091dfc084bfac"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 84,
-   "says": "rich vault and furniture; smeared stone, no shields or mail on walls, needle straw, plain bunks"
+   "score": 74,
+   "says": "Vault and floor match; study has wall shields, mail, helmets, straw heaps, webs and worn cloth."
   },
   {
    "render": 2,
-   "score": 80,
-   "says": "smeared torn rubble on right wall and vault; bare rack, jutting peg, stiff cloth"
+   "score": 74,
+   "says": "Well built vault; walls bare of the shields and gear, cloths stiff, straw and wear thin."
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "vault rubble close and rib edge",
-   "wrong": [],
-   "small": [
-    "stones stretched long and slanting"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "vault rubble, rib arch, lamp",
-   "wrong": [],
-   "small": [
-    "same cell pattern everywhere"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A3",
-   "shows": "vault rubble, rib, lamp chain",
-   "wrong": [],
-   "small": [
-    "same cell pattern everywhere"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A4",
-   "shows": "near vault rubble",
+   "shows": "Near vault of irregular stones and an arch rib",
    "wrong": [
-    "stone faces soft and smeared, joints torn where patches meet"
-   ],
-   "small": [
-    "no moss, cobweb or wear"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B1",
-   "shows": "window reveal, rubble wall, bench end",
-   "wrong": [
-    "window reveal is jagged offset blocks with ragged edges",
-    "a lone rounded stone sticks out of the wall on nothing"
-   ],
-   "small": [
-    "window is a flat white pane with thin iron cross"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "bunks, rack, jars, hung cloth",
-   "wrong": [
-    "hung and draped cloth is a stiff flat card or a folded prism"
-   ],
-   "small": [
-    "rack is empty; wall has nothing hung of value"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "far door, rack, table goods",
-   "wrong": [],
-   "small": [
-    "wall roundel is dim and flat"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "B4",
-   "shows": "window reveal and wall",
-   "wrong": [
-    "reveal blocks are jagged and broken-edged, frame does not meet the opening"
-   ],
-   "small": [
-    "thin web lines read as scratches"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "stone bunk ends",
-   "wrong": [],
-   "small": [
-    "straw is thin black needles lying like loose wire",
-    "bunks have no bedding depth or straw"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "cane bed on flags",
-   "wrong": [],
-   "small": [
-    "straw is thin black needles lying like loose wire"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "table, stool, flags",
-   "wrong": [
-    "straw is thin black needles lying like loose wire"
+    "Vault stones are stretched long and smeared near the front of the ceiling"
    ],
    "small": []
   },
   {
    "render": 1,
-   "square": "C4",
-   "shows": "stone bunk end with carved disc",
+   "square": "A2",
+   "shows": "Vault stones with rib and hanging bowl",
    "wrong": [],
    "small": [
-    "carved disc is a flat stamp"
+    "Same stone pattern repeats over the whole vault at changing scales"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Vault, ribs and hanging bowl",
+   "wrong": [],
+   "small": [
+    "Rib stones are plain smooth blocks beside busy rubble"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Lit near vault stones, large",
+   "wrong": [
+    "Stone texture turns huge and soft beside the window, unlike further back"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Window reveal, sill, candles, bench end and wall",
+   "wrong": [
+    "Lone rounded stone floats off the wall with no bracket"
+   ],
+   "small": [
+    "Window is a blank white card with rusty bars"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rack, cloths, body form and stone benches",
+   "wrong": [],
+   "small": [
+    "Hung red cloth is a stiff folded box shape",
+    "Blue cloth hangs as a flat strip"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Far door, medallion, table pots and racks",
+   "wrong": [],
+   "small": [
+    "Red cloth on the bench stands up stiff like a board"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Right window reveal and rubble wall",
+   "wrong": [
+    "Rusty window bars cross the opening crooked and run into the stone head"
+   ],
+   "small": [
+    "Window is a flat white pane"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Stone bench ends, mat and floor",
+   "wrong": [],
+   "small": [
+    "Bench slabs are plain square blocks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Sleeping pallet on a woven frame on flag floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Table with legs, stool and floor litter",
+   "wrong": [
+    "Straw twigs hang in mid air under the table top"
+   ],
+   "small": [
+    "Fallen leaves are flat yellow chips"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Carved bench end with mat and a sack",
+   "wrong": [],
+   "small": [
+    "Faceted pale sack in the corner is sharp cornered"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "vault rubble close",
+   "shows": "Near vault stones and rib",
    "wrong": [
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault"
+    "Vault stones are stretched long and smeared near the front of the ceiling"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "vault rubble and lamp",
-   "wrong": [
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault"
-   ],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "vault rubble, ribs and lamps",
+   "shows": "Vault with hanging bowl and rib",
    "wrong": [],
    "small": [
-    "stones torn along patch edges"
+    "Stone size swings from large to pebble within one vault"
    ]
   },
   {
    "render": 2,
-   "square": "A4",
-   "shows": "near vault rubble",
-   "wrong": [
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault"
-   ],
+   "square": "A3",
+   "shows": "Vault, ribs and two hanging bowls",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "B1",
-   "shows": "wall, pier and weapon rack",
-   "wrong": [
-    "pier stands through the rack; rack and pier occupy the same space"
-   ],
+   "square": "A4",
+   "shows": "Large near vault stones and rib",
+   "wrong": [],
    "small": [
-    "green strips on post tops float as painted tags",
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault"
+    "Stones here are far larger than those further along"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Wooden rack against the wall and pilaster",
+   "wrong": [],
+   "small": [
+    "Rack post tops are square sawn ends with painted bronze strips"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "window, stone bunks, cots",
+   "shows": "Window, long stone bench and pallet",
    "wrong": [],
    "small": [
-    "bunks are plain slabs in a line"
+    "Window is blank white with bent bars"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "far door, cots, bunks, rack",
-   "wrong": [
-    "hung and draped cloth is a stiff flat card or a folded prism"
-   ],
-   "small": []
+   "shows": "Far plank door, body form, cloths and pallet",
+   "wrong": [],
+   "small": [
+    "Hung cloths are flat stiff slabs"
+   ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "near right wall, peg, hung cloth",
+   "shows": "Wall with pegs, red cloth and stone stubs",
    "wrong": [
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault",
-    "bare wooden block juts from the wall with nothing on it",
-    "a lone rounded stone sticks out of the wall on nothing",
-    "hung and draped cloth is a stiff flat card or a folded prism"
+    "Lone rounded stone floats off the wall with no bracket",
+    "Red cloth hangs beside its peg block, held by nothing"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "chest, rack, stool",
+   "shows": "Chest by the rack, bench end and stool",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "flags, stool, cot",
+   "shows": "Flag floor with leaves, stool and pallet",
    "wrong": [],
    "small": [
-    "fallen leaves are flat yellow chips"
+    "Leaf litter is tiny flat chips evenly sprinkled"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "flags, cot, bunk",
+   "shows": "Floor with straw beside a bench",
    "wrong": [
-    "straw is thin black needles lying like loose wire"
+    "Straw is a scatter of separate thin needles crossing in the air"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "barrel behind stone bunk end",
-   "wrong": [
-    "rubble stones smeared into long streaks and torn zigzags on the wall and vault"
-   ],
+   "shows": "Carved bench end with a barrel behind",
+   "wrong": [],
    "small": [
-    "carved disc is a flat stamp"
+    "Bench top is a sharp square slab"
    ]
   }
  ],

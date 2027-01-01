@@ -4,137 +4,165 @@
   "seam-8.jpg"
  ],
  "renders_sha": [
-  "29459cd930bd3f2a4cfe4ee31c26885153f8ae17b224f152fb4507fdff935583",
-  "103148ee4ebd8f84ce361fd35b85c93bc034a88c623c03cb2a5d222ee089cacb"
+  "f2653d945f82a99404b526c90082f9cebffdf83a8868349a1d0f5d1bcd37cc64",
+  "603fc30a7bcad3c65cee5a523012db002818b1b50980597c7f3ecb6deae4983d"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 76,
-   "says": "good props and beams, but flat overlapping slab plates, smeared rock, no lamp, little mining litter"
+   "score": 68,
+   "says": "Timbering fair; rock is slab shards, no lamp, ore or tools"
   },
   {
    "render": 2,
    "score": 56,
-   "says": "blade-like ledges, pasted floor plane, polygon opening, bare floor, almost no working gear"
+   "says": "Cave reads as paper shards and sheets; bare, unworked"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "rock vault, beam end, rope lashing",
+   "shows": "cave roof, beam end, rope lashing",
    "wrong": [],
    "small": [
-    "lashing is stacked zig-zag chevrons",
-    "rock plates overlap faintly"
+    "lashing is flat ribbed wedges"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "vault, cap beam, hung tubes",
+   "shows": "beam with hanging pipes",
    "wrong": [],
    "small": [
-    "beam face is one tiled plank texture"
+    "beam grain shows repeated diamond tiles"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "beam, post head, web, vault",
+   "shows": "beam, rope, web, roof",
    "wrong": [],
    "small": [
-    "web is straight ruled lines"
+    "web is ruled straight lines"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "upper right rock wall",
+   "shows": "roof rock and slab ledges",
    "wrong": [
-    "flat knife-edged rock plates jut out and overlap"
+    "slab ledges are thin card-edged planks stuck on wall"
    ],
    "small": [
-    "smeared blurry rock texture"
+    "rock texture blurred"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "rock ledges and prop post",
+   "shows": "left wall of stacked slabs",
    "wrong": [
-    "ledge slabs are flat boxes passing through each other"
+    "wall is parallel flat slabs with see-through seams, not rock"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "tubes, posts, crate, wall beds",
+   "shows": "pipes, post, crate, slab wall",
+   "wrong": [],
+   "small": [
+    "pipes are plain tubes with clipped ends"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "post, barrel, web, passage",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "B3",
-   "shows": "barrel, posts, web, far tube",
-   "wrong": [],
-   "small": [
-    "post bark is repeated chevron tiles"
-   ]
-  },
-  {
-   "render": 1,
    "square": "B4",
-   "shows": "right wall slabs close up",
+   "shows": "right wall rock shards",
    "wrong": [
-    "flat angular slabs float over the wall with paper-sharp edges"
+    "angular flat shards with straight paper edges jut out"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "glowing blocks on a ledge, post",
+   "shows": "glowing green block and slabs, post",
    "wrong": [
-    "lamp is a glowing pale slab with no lamp or flame"
+    "glowing block reads as a plastic slab, no lamp"
    ],
    "small": [
-    "slab ledges cut square"
+    "slabs overlap through each other"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "rope coil, floor, steps of rock",
+   "shows": "floor, rope coil, slab wall foot",
+   "wrong": [],
+   "small": [
+    "floor is flat painted cracks"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "barrel, post, big basket lid",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "barrel, hamper lid, post foot",
-   "wrong": [],
-   "small": [
-    "post has no footing"
-   ]
-  },
-  {
-   "render": 1,
    "square": "C4",
-   "shows": "right wall near the floor",
+   "shows": "right wall slab",
    "wrong": [
-    "straight ramp-like plank of rock with hard ruled edges and a gap"
+    "smooth flat slab with knife edges floats off the wall"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "near wall and roof",
+   "shows": "roof slab close",
    "wrong": [
-    "thin flat rock blades with dead straight edges cross the wall"
+    "long slab with razor edge juts across roof"
+   ],
+   "small": [
+    "texture smeared"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "roof rock",
+   "wrong": [],
+   "small": [
+    "flat facets, blurred texture"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "tunnel arch roof",
+   "wrong": [
+    "arch is a thin shell with ragged sheet edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "roof rock",
+   "wrong": [
+    "seams between rock sheets show straight breaks"
    ],
    "small": [
     "blurred texture"
@@ -142,56 +170,30 @@
   },
   {
    "render": 2,
-   "square": "A2",
-   "shows": "vault rock",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 2,
-   "square": "A3",
-   "shows": "tunnel vault",
-   "wrong": [],
-   "small": [
-    "fine faceted noise stretched on the vault"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A4",
-   "shows": "vault rock",
-   "wrong": [],
-   "small": [
-    "texture smeared"
-   ]
-  },
-  {
-   "render": 2,
    "square": "B1",
-   "shows": "wall with thin ledges",
+   "shows": "left wall ledges",
    "wrong": [
-    "thin flat blades stick out of the wall like boards, floating"
+    "ledges are floating flat blades with paper edges"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "opening to side chamber, post, jar",
+   "shows": "side opening, leaning slab, post",
    "wrong": [
-    "leaning rock slab is a smooth flat cut-out with ruled edges",
-    "opening outline is a straight-sided polygon"
+    "big leaning slab is one flat sheet standing on nothing",
+    "opening cut like paper in a thin wall"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "propped chamber with tubes and fallen stones",
+   "shows": "timber frame, pipes, stacked stone, rope",
    "wrong": [],
    "small": [
-    "fallen stones are similar boxes",
-    "tubes are plain dark rods"
+    "stones are repeated blocks in neat rows"
    ]
   },
   {
@@ -200,42 +202,46 @@
    "shows": "right wall bulge",
    "wrong": [],
    "small": [
-    "stretched texture streaks"
+    "smooth stretched rock, no depth"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "layered ledges on left wall",
+   "shows": "left wall slab close",
    "wrong": [
-    "ledges are flat thin sheets with gaps, edges like cut card"
+    "slab is a hollow-edged plank with see-through rim"
    ],
-   "small": []
+   "small": [
+    "texture blurred"
+   ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "floor patch beside opening",
+   "shows": "floor at opening",
    "wrong": [
-    "a glossy flat rectangle of different stone lies on the floor, a pasted plane"
+    "a smooth dark floor patch with straight edges, different stuff"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "tunnel floor",
+   "shows": "stone floor, jars",
    "wrong": [],
    "small": [
-    "floor flat, no rubble or track wear"
+    "floor flat, no rubble or ore"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "lower right wall",
+   "shows": "right wall",
    "wrong": [],
-   "small": []
+   "small": [
+    "wall is blurred brick-like texture"
+   ]
   }
  ],
  "enough": "every wall, roof and fitting of it stands large in one of these views"

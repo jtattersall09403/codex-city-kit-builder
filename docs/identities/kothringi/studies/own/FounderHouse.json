@@ -4,250 +4,252 @@
   "seam-7.jpg"
  ],
  "renders_sha": [
-  "3db41121ad15ecf0f5ed9434b5c6a8a709ec6c4041c6cf5e96c736399a797410",
-  "0c52538ed9ccfaef87a943fb6f36160c900c610d0eae8f7015bd66356dc9574e"
+  "44be5862d17060b2685caf0915251270a746ff315ab3597979c4fca552ea1eeb",
+  "0429ecda1e6e1ef870b9b6c7b1381f9ec056cd838acef6ffc8d5da0fe43ca133"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 86,
-   "says": "near the study in fittings; vault and wall texture smeared, fewer tools, rugs and bench wares, overbright fire"
+   "score": 81,
+   "says": "Well filled; bed, rugs, bench and roof poorer than study"
   },
   {
    "render": 2,
-   "score": 68,
-   "says": "toy-bright giant beads, plain smooth bells and pipes, tiled post bark, washed-out glare"
+   "score": 74,
+   "says": "Smeared near post, plain bells, card chimes, flat fire"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "chained copper bowl lamp, green-lit rock",
+   "shows": "hanging copper dish on chains, cave roof",
    "wrong": [
-    "a loose brown slat floats by the chain"
+    "a short brown stick floats beside the chains"
    ],
    "small": [
-    "bowl lamp shows no flame",
-    "rock texture stretched"
+    "dish is faceted, no rim detail"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "vault, timber beam, curtain head",
+   "shows": "lashed beam, curtain rail, cave roof",
    "wrong": [],
    "small": [
-    "beam ends and lashings plain"
+    "roof rock is flat painted cracks"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "herb bunches on a rod, vault",
+   "shows": "drying herbs on a rail",
    "wrong": [],
-   "small": [
-    "leaves are flat cards"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "rock vault, rod on rope",
+   "shows": "cave roof and hanging rail",
    "wrong": [
-    "vault texture smeared into long brush streaks"
+    "empty rail hangs on one rope against the wall, holds nothing"
    ],
    "small": [
-    "rod hangs with nothing on it"
+    "roof texture stretched and smeared"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "wall shelf, workbench, pot, dish",
+   "shows": "stone table with pots, wall shelf",
    "wrong": [],
    "small": [
-    "shelf pegs and tools too slight to read"
+    "shelf pieces are flat green sticks, unreadable"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "tied red curtain, bell shelves, bed",
-   "wrong": [],
+   "shows": "red curtain, shelves, bells, bed",
+   "wrong": [
+    "small bells under the shelves hang from nothing"
+   ],
    "small": [
-    "bells on shelves tiny and identical"
+    "pillow and bedding are smooth bare shapes"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "copper pipes, beads, post, hamper, pot frame",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B4",
-   "shows": "bare rock wall",
-   "wrong": [
-    "wall is one flat sheet with zig-zag stretched cracks, empty"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "stone table leg, stool, flags",
+   "shows": "chime pipes, pot hanger, blue curtain, basket",
    "wrong": [],
    "small": [
-    "table braces are thin slats, peg block crude"
+    "chime pipes are plain straight tubes"
    ]
   },
   {
    "render": 1,
+   "square": "B4",
+   "shows": "bare cave wall",
+   "wrong": [],
+   "small": [
+    "wall is empty and flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "table legs, stool, flagstones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "C2",
-   "shows": "curtain foot, bed, floor",
+   "shows": "curtain foot, bed, straw",
    "wrong": [
-    "thin sticks strewn on the floor read as dropped needles, floating lines"
+    "loose straw reads as scattered needles, flat sticks"
    ],
    "small": [
-    "curtain hem is stiff flat folds"
+    "curtain ends are hard flat folds",
+    "bed cover is a smooth wooden-looking slab"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "fire ring, cauldron",
+   "shows": "fire ring, pot",
    "wrong": [],
    "small": [
-    "fire glare washes out the embers"
+    "embers are a flat bright pink-white texture"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stone bench, mat, stones",
+   "shows": "stone bench with mat",
    "wrong": [],
    "small": [
-    "folded mats are flat green plates"
+    "mat is a stiff flat board",
+    "green stack is thin flat cards"
    ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "post, beam, hung pipes",
+   "shows": "post, beam, chimes",
    "wrong": [],
    "small": [
-    "post lashing is a flat mesh patch"
+    "lashing is a flat wrapped texture"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "pipes, herbs, beam",
-   "wrong": [
-    "a large pipe hangs by nothing at the eye, plain tube"
-   ],
+   "shows": "pipes and herbs on rail",
+   "wrong": [],
    "small": [
-    "herbs are flat cards"
+    "near pipes plain, edges square cut",
+    "herb bunches are flat cards"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "red hanging, beads, rods",
+   "shows": "red curtain, bell rods, beads",
    "wrong": [
-    "beads are huge bright faceted plastic gems on sticks"
+    "bells hang on stiff straight rods, not cords"
    ],
    "small": [
-    "bells hang on straight green rods"
+    "curtain top is flat, pinned stiffly"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "beads and post",
+   "shows": "curtain, beads, near post",
    "wrong": [
-    "beads are toy-bright identical solids"
-   ],
-   "small": [
-    "post bark smeared"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B1",
-   "shows": "posts, pipes, hamper",
-   "wrong": [],
-   "small": [
-    "post bark shows repeated tiles",
-    "pipes are plain tubes"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B2",
-   "shows": "bench, pot frame, jugs, wall",
-   "wrong": [],
-   "small": [
-    "folded mats are flat green plates"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "B3",
-   "shows": "bells, beads, curtain",
-   "wrong": [
-    "bells are plain smooth cones on stiff rods",
-    "beads are toy gems"
+    "two beads are plain glowing hexagons",
+    "near post is a smeared stretched texture"
    ],
    "small": []
   },
   {
    "render": 2,
-   "square": "B4",
-   "shows": "near post and beads",
+   "square": "B1",
+   "shows": "posts, chimes, basket",
    "wrong": [
-    "post fills the view with smeared repeated bark"
+    "chime tubes overlap the post and wall like cards"
+   ],
+   "small": [
+    "post grain has repeated tile joints"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "bench, pot, jars, books",
+   "wrong": [],
+   "small": [
+    "jars smooth and plain"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "bells, curtain, bead strings",
+   "wrong": [
+    "bells are plain smooth cups, no clapper or ornament",
+    "blue bead is a plain glossy ball"
+   ],
+   "small": [
+    "bead strings are identical balls on a stick"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "near post, curtain",
+   "wrong": [
+    "near post surface is blurred and streaked"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "post feet, hamper",
+   "shows": "post feet, basket",
    "wrong": [],
-   "small": [
-    "posts sit on floor with no footing"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C2",
    "shows": "fire ring",
-   "wrong": [],
+   "wrong": [
+    "fire has no flame, only a flat pink-white bed"
+   ],
    "small": [
-    "ring stones are same rounded lump copied",
-    "fire washed out"
+    "ring stones identical lumps"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "stool, mat, curtain hem",
-   "wrong": [],
+   "shows": "stool, rug, straw",
+   "wrong": [
+    "straw is thin stiff sticks scattered flat"
+   ],
    "small": [
-    "mat is a flat printed sheet",
-    "strewn sticks read as litter lines"
+    "rug is a flat smooth print, no weave edge"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "near post with knots",
+   "shows": "near post",
    "wrong": [
-    "post has a printed cluster of identical round knots"
+    "huge post with repeated knots, smeared, dominates"
    ],
    "small": []
   }

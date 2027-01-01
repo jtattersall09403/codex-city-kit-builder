@@ -5,11 +5,11 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "0fcb742e883160a09653accfaf3278b0a24a1925a41d424e9a454b7cca0faaa8"
+  "bf3c9c0b30ac6ca69b5bc0ae9da55c6d336a3d4e4f38fc61fd38851f277a59af"
  ],
  "whole": {
-  "says": "good rope trade; flat straw roof, repeated hanks, plain window-less wall, sparse worktable",
-  "score": 81
+  "says": "Near as full; thatch flatter, rope hoops stiff, no window or baskets, mats card-like.",
+  "score": 86
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, wall plate, stone band, hanging rod",
-   "says": "study reed strands and great coil in relief; ours flat straw picture",
-   "score": 78
+   "there": "thatch, poles, wall plate beam, stone band, hanging rod",
+   "says": "Study reed thatch deeper, thick coil and window jamb; ours flat print, no coil.",
+   "score": 80
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof, herb rack, rope hanks on beam",
-   "says": "study varied coils on sagging line; ours identical stiff tassels, no window",
-   "score": 80
+   "there": "thatch, herb rail, rope hanks tied to plate",
+   "says": "Hanks plentiful; study sagging line and deep stone window, neither present.",
+   "score": 84
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof, chime, hanks on beam",
-   "says": "study fibre sheaves, twisted coil; ours flat repeated tassels",
-   "score": 78
+   "there": "thatch, bell chime, hanks on plate",
+   "says": "Ours rich in hanks and chime; thatch flatter, hanks stiff.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "roof, beam, hanks, coil rings",
-   "says": "ropes near; study knotted hanks richer, roof deeper",
-   "score": 84
+   "there": "thatch, plate with rope, long hanks, coil rail",
+   "says": "As full as study; thatch flatter, hanks cut square.",
+   "score": 92
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "woven hanging, plaster, loom frame corner",
-   "says": "hanging rich; no lamp niche or stone window",
-   "score": 88
+   "there": "orange hanging on rail, rope hoops, plaster wall",
+   "says": "Hanging rich; no lamp bracket or window; rail not holding cloth.",
+   "score": 86
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "frame with rods, coils, jars, plaster",
-   "says": "study pegged wound loom; ours frame near but bare rods with hoops stuck over",
-   "score": 87
+   "there": "rod frame with rope hoops, jars, plaster wall",
+   "says": "Frame bare rods; study loom has pegs, shelves and window beside.",
+   "score": 83
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves with few jars, cauldron, table",
-   "says": "study full shelves, cane baskets, herbs, spools; ours bare wall, plain table",
-   "score": 68
+   "there": "stone shelves, jugs, cane bundle, bench end, cauldron",
+   "says": "Study baskets, spools, tools crowd the bench; ours shelves sparse, no cord.",
+   "score": 78
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "coil rail, table with fleece and discs",
-   "says": "coil rail near; fleece a white lump, flat coloured discs",
-   "score": 80
+   "there": "rope hoops on rail, bench with fibre roll, wall",
+   "says": "Hoops stiff identical rings; white roll reads as plaster bone.",
+   "score": 78
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.8
    ],
    "render": 1,
-   "there": "pallet, flags",
-   "says": "flags level; pallet and mat not counted",
-   "score": 94
+   "there": "pole bed with mat and cover, flags",
+   "says": "Study rope-strung turned cot and fringed rug; ours smooth cover, no rug.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     9.4
    ],
    "render": 1,
-   "there": "hearth stones, logs, flags, pallet end",
-   "says": "stones and logs near; no embers, white glare",
+   "there": "bed end, fire ring, patterned mat",
+   "says": "Fire richer; mat a flat card with no fringe.",
    "score": 90
   },
   {
@@ -162,8 +162,8 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring, table legs, thin straw lines",
-   "says": "study dark rounded stones, embers; straw scratches float",
+   "there": "fire ring, logs, mat, bench legs, straw strands",
+   "says": "Fire rich; mat flat, strands read as drawn lines.",
    "score": 86
   },
   {
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "flags, plank box, chest",
-   "says": "flags level; crates and stool not counted",
+   "there": "flags and wall judged; chests not counted",
+   "says": "Flags and wall as good, less relief.",
    "score": 92
   }
  ],
- "whole_sha": "5f9483fd9e0eaac956ea41ae4447d6208793078ef48a3595b1c9a4eb9be3d2b4"
+ "whole_sha": "2372f8d484fa6f8fb61f323316844999976e97e4355028cdc0dff6eb2351c516"
 }

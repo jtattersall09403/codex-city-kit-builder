@@ -7,13 +7,13 @@
   "pool-4.jpg"
  ],
  "renders_sha": [
-  "279e19b00a17b8e10516107d3d9d9554ce5f9e34d4e3b1d89befe7231ce7d1cb",
-  "ef2df4010d21990552c962316e421093826729a7eb83348d8119363235cdc3e6",
-  "43bf1015a91384231c2b7232edbc2cbb017d5f31bdbe51a17e466a8921169163"
+  "18c829b05f1b34190443fe6874e282243a5413cb8eb74c613eb9bbd68e9b4ac0",
+  "47dcf924f53f60c1211e46316ce59df91c4e4d27127e54e0f7de59d9d60c4651",
+  "33be2d69b96b5218771c91669143719b3a0614f9b1c17f2effeeca676d4f3e5f"
  ],
  "whole": {
-  "says": "towers, bridge, huts well made; thatch shaggy not tiered, few hung goods, flat cloths, painted-looking stones",
-  "score": 76
+  "says": "Layout and towers rich; study denser in hung goods, clutter, mossy stone, lily life and warm depth; ours ring wall and bank barer.",
+  "score": 82
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lookout kiosk, shaggy thatch, posts, lamp, bridge rail",
-   "says": "study has banded tiers and red binding; ours one fuzzy mop, ragged patches on top",
-   "score": 84
+   "there": "thatched kiosk on posts with lamp, ragged layered thatch, rail and cloth",
+   "says": "Near level; study has crisp banded tiers and red bindings, ours thatch edge ragged flat.",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "bridge railing with rope swags and flat towels",
-   "says": "study railing and draped cloth crisper; ours bare rods, stiff square towels",
-   "score": 76
+   "there": "rope bridge with rails, rope hand lines and hung cloths",
+   "says": "Ours bridge is as rich as the study railing, with ropes and cloths.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.1
    ],
    "render": 1,
-   "there": "bridge deck, rails, flat towels",
-   "says": "study has hung pot and draped cloth; ours thin rods and cards",
-   "score": 76
+   "there": "rope bridge with rails and hung cloths",
+   "says": "Bridge equal; study adds a hung pot, ours cloths are flat cards.",
+   "score": 95
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "right kiosk, cap stones, stair, rail",
-   "says": "near level; ours lacks red bands and layered tiers, thatch edge ragged",
-   "score": 85
+   "there": "thatched kiosk on stone tower top with stair and rail",
+   "says": "Study roof has neater tiers and red band, cap stones; ours close but plainer.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "round house, arch door, boat, tower stair, rope line",
-   "says": "study richer: washing, house goods, traps, stair with solid mass; ours stair slabs, empty line",
-   "score": 78
+   "there": "round house, quay wall, boat, trap posts, tower stair, washing rope",
+   "says": "Study richer: coloured washing, goods by door, fire clutter, reeds; ours house front bare.",
+   "score": 80
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.8
    ],
    "render": 1,
-   "there": "huts, bridge, washing, stall, stilt hut",
-   "says": "study has hung pots and tools, doors, lamps, layered thatch; ours flat cloths, plainer fronts",
-   "score": 74
+   "there": "bridge, hanging reed hut, round houses, washing, quay and stairs",
+   "says": "Study richer in hung pots and gear, stall, jars, lamps; ours quay sparse.",
+   "score": 80
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     6.9
    ],
    "render": 1,
-   "there": "bridge, dome hut, steps, stilt hut",
-   "says": "study has layered thatch, lattice door, hung lantern basket; ours shaggy thatch, little hung",
-   "score": 76
+   "there": "bridge, hanging reed hut, house behind, steps, tower stair",
+   "says": "Study has door, boat, trap, pots, lanterns; ours hut hides a barer quay.",
+   "score": 80
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.1
    ],
    "render": 1,
-   "there": "tower, cantilever stair, arched house",
-   "says": "study green bands, porch charms, cloth; ours stair floating slabs, plain house",
-   "score": 78
+   "there": "tower with corbelled stair, rail, arched house, quay",
+   "says": "Stonework as rich; study adds bands, hung charms, big jars and reeds.",
+   "score": 86
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "stone ring, posts, creel frame, boat",
-   "says": "study stacked individual stones, lilies, domed trap; ours painted stone band, plain posts",
-   "score": 70
+   "there": "boat, posts with trap frame, ring wall of lumps over painted band",
+   "says": "Ring wall poorly made: painted band with stuck lumps; study has real stacked stones, lilies.",
+   "score": 65
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.2
    ],
    "render": 2,
-   "there": "broken ring of stones in water",
-   "says": "study ring of separate rounded mossy stones; ours boxy dark blocks, glitched faces",
-   "score": 66
+   "there": "broken stone ring in the water with fallen pieces",
+   "says": "Study stones rounded, mossy, individually stacked; ours dark flat blocks and stick ladder.",
+   "score": 68
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7
    ],
    "render": 1,
-   "there": "woven pen, boat, steps, stilt hut foot",
-   "says": "built parts near; study traps finer open weave, ours flat strap weave",
-   "score": 80
+   "there": "low woven box by a hanging reed hut, stair wall behind",
+   "says": "Study trap and boat finely woven; ours woven pen is small flat strips.",
+   "score": 75
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     7.6
    ],
    "render": 1,
-   "there": "steps with rail, quay wall, creel posts",
-   "says": "steps and wall near level; quay ends in smooth sand sheet",
-   "score": 80
+   "there": "stone steps with rail into water, quay wall, posts with baskets",
+   "says": "Steps and wall equal; study has lily weed and reed edge, ours posts plain.",
+   "score": 90
   }
  ],
- "whole_sha": "c41c7f53dcfab1bd63456e5d79805823dec8b16b03ddb6cd495663035017af34"
+ "whole_sha": "7d6ad27b9816e94781f42fd6336b4b9b2b218085adc05b5ca21785c356b726de"
 }

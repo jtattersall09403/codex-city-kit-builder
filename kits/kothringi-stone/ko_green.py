@@ -86,4 +86,4 @@ def mass(m, face, s, drop, seed=0, r=.035):
     g = np.random.default_rng(seed+9)
     Q = np.array([np.asarray(face.at(s+x, face.H-.02-abs(x)*.3, .05)).reshape(3) for x in g.normal(0, .16, 5)])
     grown.hang(m, Q, ROOTS, drop*.7, .007, seed, col=(.92, .80, .64), each=5, sway=.12, out=p-np.asarray(face.at(s, face.H-.02, 0.)).reshape(3))
-    cover.moss(m, Q[:3], "KoMoss", seed, long=(drop*.3, drop*.75), wide=(.16, .34), col=np.array([.50, .62, .36]))
+    grown.hang(m, Q+np.array([0, 0, .02]), ROOTS, drop*.55, .005, seed+3, col=(.34, .44, .20), each=8, sway=.10, out=p-np.asarray(face.at(s, face.H-.02, 0.)).reshape(3))          # water weed among them, in threads
