@@ -96,7 +96,7 @@ def STUB(x): return 3.6 if 1.2 < x < 5.2 else 2.0+.8*math.sin(x*2.1)
 def gateroom():
     d = Space('GateRoom', 'The room over the gate', 'office', 'the captain', 'Legion iron and whole shields behind the strongroom\'s grille; the wheel that lifts the gate', )
     w, dd, hh = 10.4, 6.2, 3.7; HO = dict(w=[hole(3.1, 'door', glass=False)], s=[hole(w-1.9, 'window', 1.15, 1.0, 1.35), hole(w-6.1, 'window', 1.15, 1.0, 1.35), hole(w-8.9, 'slit', 1.3, glass=True)], n=[hole(1.7, 'window', 1.15, 1.0, 1.35), hole(9.1, 'slit', 1.3, glass=True)], e=[hole(1.6, 'doorway', 0., 1.5, 2.50, glass=False, carved=True), hole(3.3, 'niche', .95, .8, 1.15, glass=False)])
-    d.put(stone.room, (0, 0, 0), w=w, d=dd, h=hh, holes=HO, finish='brick', floor='boards', seed=4, dado=1.05)
+    d.put(stone.room, (0, 0, 0), w=w, d=dd, h=hh, holes=HO, finish='brick', floor='boards', seed=4, dado=1.05, well=(2.96, .75, 5.44, 1.25))
     m = stone.wall(dd, hh+.1, .42, [hole(1.6, 'doorway', 0., 1.5, 2.55, glass=False, carved=True), hole(4.3, 'window', 1.2, 1.3, 1.3, glass=False, carved=True)], 'brick', inside='brick', seed=6, foot=-.1, clip=False, dado=1.05, proud=.1, cracks=.6); stone.skirting(m, dd, .42, [hole(1.6, 'doorway', 0., 1.5, 2.55), hole(4.3, 'window', 1.2)], 3); d.own('GateStrongWall', m, (7.5, dd, 0), -Q)
     import watch
     d.put(watch.cagegate, (7.99, dd-1.6-.74, .03), -.95, w=1.40, h=2.06, section='swing', seed=2)          # it stands open, for who has the key
@@ -142,7 +142,7 @@ def barracks():
     for b in range(3): d.reserve(f'shelf{b}', 'top', (2.2, dd-.16, 0), 0, (1.8, .24, 1.22+.42*b)); d.goods(f'shelf{b}-on', {'on': f'shelf{b}'}, [['crock', 'bowl', 'ewer', 'pot', 'crock#2', 'bowl#2', 'glazed pot'], ['bottle', 'candle', 'salt', 'food wine bottle', 'glazed pot', 'beaker', 'bottle#2', 'crock'], ['pot', 'dish', 'bowl', 'crock', 'ewer', 'beaker#2']][b], ('crocks, a bowl and a ewer', 'bottles, a candle and the salt', 'what the cook saves for feast days')[b], 'the garrison', 'kitchen', 'full')
     d.put(stone.arcade, (w, dd, 0), -Q, long=dd, spring=1.95, bays=2, seed=3, rise=1.08, deep=.30); [d.put(home.banner, (w-.03, y_, 2.80), -Q, w=.8, drop=1.2, seed=i+30, col=c_, section='mending') for i, (y_, c_) in enumerate(((1.485, (.42, .10, .08)), (4.115, (.14, .22, .24))))]
     for i, (at_, yaw) in enumerate((((7.0, dd-.05, 0), 0.),)): d.put(growth.roots, at_, yaw, seed=i+1, wide=1.5, high=3.75, section='marsh')
-    for i, (x, y) in enumerate(((3.9, 1.0), (6.5, 1.5), (11.2, 2.4), (13.4, 1.6))): d.put(dress.litter, (x, y, .005), i, seed=i % 3, r=.8, n=36, section='mending')
+    [d.own(f'BarracksSprigs{i}', growth.tufts([(x_+(da if o_[1] else 0), y_+(0 if o_[1] else da), z_+dz) for da, dz in ((0, 0), (.21, -.11), (-.14, .20), (.05, .43), (-.3, -.07))], o_, i+5, (.10, .26), 3), section='marsh') for i, (x_, y_, z_, o_) in enumerate(((w-.02, 4.95, 3.0, (-1, 0, 0)), (w-.02, .7, 2.9, (-1, 0, 0)), (1.0, dd-.02, 2.7, (0, -1, 0)), (12.3, dd-.02, 2.9, (0, -1, 0))))]
     for id, at_, yaw in (('door', (2.5, .06, 2.5), math.pi), ('mess', (5.9, dd-.06, 2.5), 0.), ('arch', (ax+.62, 4.9, 2.5), Q), ('far', (13.0, .06, 2.55), math.pi)): d.lamp(id, at_, yaw)
     for x, s in ((1., 0), (6.5, 0), (9.1, 0), (14.3, 0), (4.4, 1), (11.2, 1)): d.glow((x, dd-.5 if s else .5, 1.9), (.74, .82, .86), 4.0, watts=18.)
     d.ambient = (.072, .068, .060); d.zone('A', (.0, .0, 0), (7.6, dd, 3.5), 'the mess', 's'); d.zone('B', (8.2, .0, 0), (w, dd, 3.5), 'the bunks', 'w'); O = 'the garrison'; t = lambda *a, **k: d.stand(*a, **k)

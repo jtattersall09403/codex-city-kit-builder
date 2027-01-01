@@ -51,13 +51,17 @@ def seabed(seed=0, w=1.15, l=2.1, col=SEA, stripe=(.80, .72, .55)):
 
 def gatewinch(w=2.7, high=3.1, seed=0):
     """What lifts the portcullis, in the room over it: a slot in the floor with the grille's head in it, two posts and a beam with grooved wheels, chains down to the grille, and a drum between the posts with its handspikes."""
+    from tower import facing
     m = Mesh(); v = (I.v('strap', 0), I.v('strap', 1))
     for s in (-1, 1): x = s*(w/2+.22); craft.member(m, (x, 0, 0), (x, 0, high), .28, .30, W, 'beam0', seed=s+4, col=.70); block(m, (x, 0, -.02), (.50, .56, .20), arris=.04, seed=s+2, skip='b'); [joinery.bracket(m, (x-s*.14, 0, high-.02), (-s, 0, 0), W, .55, .60, thick=.16, kind='ogee', col=.66)]; m.solid((x, 0, high/2), (.3, .3, high))
     craft.member(m, (-w/2-.5, 0, high+.14), (w/2+.5, 0, high+.14), .30, .32, W, 'beam1', seed=6, col=.68)
-    block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
+    [block(m, (-w/2+(i+.5)*w/5, s_*.35, -.05), (w/5-.008, .22, .18), arris=.032, jag=.006, seed=i+7*(s_ > 0), skip='b', col=(.82+.05*((i*3+s_) % 5))) for i in range(5) for s_ in (-1, 1)]; [block(m, (s_*(w/2+.06), 0, -.05), (.14, .50, .18), arris=.032, seed=17+s_, skip='b') for s_ in (-1, 1)]
+    for s_ in (-1, 1):                                                       # the slot goes down between two faces of cut stone, dark at the foot
+        q_ = Mesh(); facing(q_, 'iwstone', [(-w/2, 0, -1.5), (w/2, 0, -1.5), (w/2, 0, .02), (-w/2, 0, .02)], (0, -1, 0), None, .5); __import__('stone').faced(q_, lambda P: (P[:, 0], P[:, 2], -P[:, 1]), lambda s, z, d: np.column_stack((s, -np.asarray(d), z)), 31+s_, tol=.01, col=.62, proud=(.008, .020)); m.add(q_, (0, s_*.26, 0), 0 if s_ > 0 else math.pi)
+    m.quad('iwearth', (-w/2, -.27, -1.5), (w/2, -.27, -1.5), (w/2, .27, -1.5), (-w/2, .27, -1.5), None, .04); [facing(m, 'iwstone', [(s_*w/2, -.27, -1.5), (s_*w/2, .27, -1.5), (s_*w/2, .27, .02), (s_*w/2, -.27, .02)], (-s_, 0, 0), None, .3) for s_ in (-1, 1)]; [craft.hoop(m, (s_*(w/2+.22), 0, z_), (0, 0, 1), .28, .30, .06, I, 'strap', col=.9) for s_ in (-1, 1) for z_ in (.34, 1.52)]; m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
     for z in (.30, .58): m.beam('iwmetal', (-w/2+.1, -.02, z), (w/2-.1, -.02, z), .08, .026, uvrow=v, up=(0, 1, 0), ends=True)
-    [craft.turned(m, (-w/2+.15+(w-.3)*i/8, -.034, z), (0, -1, 0), [(0, .022), (.012, .018), (.018, .004)], I, 'worn', 7) for i in range(9) for z in (.30, .58)]; [craft.turned(m, (-w/2+.15+(w-.3)*i/8, 0, .62), (0, 0, 1), [(0, .030), (.03, .042), (.13, .003)], I, 'worn', 6) for i in range(9)]
+    [craft.turned(m, (-w/2+.15+(w-.3)*i/8, -.034, z), (0, -1, 0), [(0, .022), (.012, .018), (.018, .004)], I, 'worn', 7) for i in range(9) for z in (.30, .58)]; [craft.turned(m, (-w/2+.15+(w-.3)*i/8, 0, .61), (0, 0, 1), [(0, .046), (.016, .050), (.034, .046), (.045, .02)], I, 'plate', 8, .9) for i in range(9)]
     for s in (-1, 1): x = s*w*.32; wheel(m, (x, 0, high-.28), .215); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [*[(x, .19, z) for z in np.linspace(.60, high-.28, 14)], *[(x, .19*math.cos(v), high-.28+.19*math.sin(v)) for v in np.linspace(.4, math.pi-.4, 5)], *[(x, -.19, z) for z in np.linspace(high-.28, 1.20, 11)]], I, 'bar', .12, .015); craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .150), (.20, .150)], W, 'beam0', 12, .6); craft.turns(m, (x, -.06, 1.06), (1, 0, 0), .31, .31, 7, .019, F)
     craft.turned(m, (-w/2-.05, -.06, 1.06), (1, 0, 0), [(0, .13), (.10, .15), (.14, .13), (w-.04, .13), (w, .15), (w+.1, .13)], W, 'beam1', 12, .8)
     for s in (-1, 1):
@@ -216,7 +220,7 @@ def shelf(wide=1.2, deep=.28, high=1.45, seed=0, boards=1):
     m = Mesh(); g = rnd(seed, 691)
     for b in range(boards):
         z = high+.42*b; c = g.uniform(.78, .98); joinery.plank(m, (-wide/2, -deep/2-.01, z-.027), (wide/2, -deep/2-.01, z-.027), deep, .054, W, seed=seed+b, col=c); craft.member(m, (-wide/2-.012, -deep-.014, z-.030), (wide/2+.012, -deep-.014, z-.030), .030, .070, WH, 'beam1', seed=seed+b+3, col=c*.82, arris=.010); craft.member(m, (-wide/2, -.018, z-.115), (wide/2, -.018, z-.115), .034, .085, WH, 'beam0', seed=seed+b+5, col=c*.8); m.solid((0, -deep/2, z-.02), (wide, deep, .04))
-        for s in np.linspace(-1, 1, 2 if wide < 1.5 else 3): joinery.bracket(m, (s*(wide/2-.15), -.02, z-.054), (0, -1, 0), WH, deep*.90, .30, thick=.050, kind='scroll', col=c*.86)
+        for s in np.linspace(-1, 1, 2 if wide < 1.5 else 3): joinery.bracket(m, (s*(wide/2-.15), -.02, z-.054), (0, -1, 0), WH, deep*.94, .33, thick=.078, kind='scroll', col=c*.86)
     return m
 
 

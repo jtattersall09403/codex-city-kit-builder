@@ -54,7 +54,7 @@ def outerstair(r=5.3, z0=0., z1=8.4, a0=-1.9, wide=1.15, turn=1, seed=0, loose=(
 
 def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, well=None, mat='iwbrick', thick=.95, last=False, hearth=None):
     """A round room from inside, its floor at z = 0. holes: (angle, kind) with kind door, window or slit. stair: (angle at its foot, angle at its head): treads let into the wall up to the next floor at `high`+.3. well: (a0, a1) of floor that is open for the stair below. last: its ceiling is whole."""
-    from stone import TONES
+    from stone import TONES, corbel
     m = Mesh(); g = rnd(seed, 411); K = dict(niche=(.36, 1.15, 2.02), door=(.60, 0., 2.12), window=(.42, 1.05, 2.15), slit=(.14, 1.1, 2.3), hearth=(.72, 0., 1.35)); ho = [(a, *K[k]) for a, k in holes]; n = 48; wide = 1.02
     T.ringwall(m, r, .9, high+.3, mat, True, holes=[h for h in ho if h[3] > .9], n=n, rows=2, col=.96); T.ringwall(m, r-.06, 0, .9, 'iwstone', True, holes=[(a, w, z, min(h, .91)) for a, w, z, h in ho if z < .9], n=n, col=.92)
     from stone import faced_round; faced_round(m, r-.06, -1, seed+5, tol=.03); mat == 'iwbrick' and faced_round(m, r, -1, seed+6, tol=.03, brick=True)
@@ -67,7 +67,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
         if k == 'niche': rb = r+thick*.34; T.facing(m, 'iwdress', [d*rb+t*q+[0, 0, z] for q, z in ((-w-.3, lo-.1), (w+.3, lo-.1), (w+.3, hi+.2), (-w-.3, hi+.2))], -d, [(q/BAY, z/BAY) for q, z in ((-w-.3, lo-.1), (w+.3, lo-.1), (w+.3, hi+.2), (-w-.3, hi+.2))], .40)
         if k == 'window': [m.beam('iwmetal', d*(r+.5)+t*q*w+[0, 0, lo], d*(r+.5)+t*q*w+[0, 0, hi], .03, .03, uvrow=(I.v('bar', 0), I.v('bar', 1))) for q in (-.5, 0, .5)]
         z = lo; j = 0
-        while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r+(.08 if k == 'door' else -.03))+t*q*(w+.10+.05*(j % 2)-.065*(k == 'door'))+[0, 0, z], (.22+.10*(j % 2), .46 if k == 'door' else .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.78, 1.06)*(np.array([.80, .96, .60]) if g.random() < .28 else 1)) for q in (-1, 1)]; z += hh; j += 1
+        while z < hi-.05: hh = min(g.uniform(.26, .40), hi-z); hh = hi-z if hi-z-hh < .15 else hh; [block(m, d*(r+(.08 if k == 'door' else -.03))+t*q*(w+.10+.05*(j % 2)-.065*(k == 'door'))+[0, 0, z], (.22+.10*(j % 2), .46 if k == 'door' else .24, hh-.008), yaw=y, seed=j, arris=.03, jag=.008, skip='', col=np.array(TONES[int(g.integers(5))][0])*g.uniform(.78, 1.06)) for q in (-1, 1)]; z += hh; j += 1
         if k in ('door', 'niche'):
             from stone import seghead; q_ = Mesh(); seghead(q_, 0, hi, w-(.06 if k == 'door' else 0), 0., 1, g, rise=.22 if k == 'door' else w*.9); m.add(q_, P(a, r-.07, 0), a-math.pi/2)
         else: block(m, d*(r-.03)+[0, 0, hi], (2*w+.62, .26, .26), yaw=y, seed=5, arris=.035, skip='', jag=.01)
@@ -99,7 +99,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
     if well:                                                                 # a rail at the edge of the well
         a0, a1 = sorted(well); A_ = np.linspace(a0, a1, 7); pts = [P(a, r-wide-.10, 0) for a in A_]; [joinery.turn(m, p, (0, 0, 1), joinery.BALUSTERS['spindle'], WH, r=.045, h=.90, sides=8) for p in pts]; [craft.member(m, p+[0, 0, .93], q+[0, 0, .93], .09, .07, WH, 'beam1', seed=i, col=.8) for i, (p, q) in enumerate(zip(pts, pts[1:]))]; [m.solid((p+q)/2+[0, 0, .5], (.1, float(np.linalg.norm(q-p)), 1.), (a+b)/2) for p, q, a, b in zip(pts, pts[1:], A_, A_[1:])]
     if last:
-        for k, x in enumerate(np.arange(-r+.4, r, .85)): y = math.sqrt(max(.01, r*r-x*x)); e_ = .10+min(.5, .13*abs(x)/y); [block(m, (x, s_*(y-.05), high-.40), (.30, .34+.16*min(1.6, abs(x)/y), .17), arris=.035, seed=k+20*(s_ > 0), skip='', jag=.006, col=g.uniform(.84, 1.04)*WARM) for s_ in (-1, 1)]; craft.member(m, (x, -y-e_, high-.12), (x, y+e_, high-.12), .18, .22, W, f'beam{k % 2}', seed=k, col=.6)
+        for k, x in enumerate(np.arange(-r+.4, r, .85)): y = math.sqrt(max(.01, r*r-x*x)); e_ = .10+min(.5, .13*abs(x)/y); [m.add(corbel(.32, .30+.16*min(1.6, abs(x)/y), .30, k+20*(s_ > 0)), (x, s_*(y+.06), high-.235), 0 if s_ > 0 else math.pi) for s_ in (-1, 1)]; craft.member(m, (x, -y-e_, high-.12), (x, y+e_, high-.12), .18, .22, W, f'beam{k % 2}', seed=k, col=.6)
         y = -r
         while y < r: b = g.uniform(.24, .33); x = math.sqrt(max(.01, r*r-min(abs(y), abs(y+b))**2)); v = f'board{int(g.integers(4))}'; u = g.uniform(0, 1); T.facing(m, 'iwwood', [(-x, y, high), (x, y, high), (x, y+b-.01, high), (-x, y+b-.01, high)], (0, 0, -1), [(u, W.v(v, 0)), (u+x, W.v(v, 0)), (u+x, W.v(v, 1)), (u, W.v(v, 1))], g.uniform(.4, .6)); y += b
         m.solid((0, 0, high+.1), (2*r, 2*r, .2))
@@ -114,6 +114,7 @@ def roundroom(r=3.7, high=3.5, holes=(), seed=0, floor='iwflag', stair=None, wel
 
 def roundboards(m, r, ri, inside, seed=0):
     """Boards and joists for a round floor with a well in its rim: its top is z = 0, its underside is the ceiling of the room below."""
+    from stone import corbel
     g = rnd(seed, 421); y = -r
     def spans(y0, y1):
         ym = (y0+y1)/2; xs = np.arange(-r+.05, r, .12); ok = [math.hypot(x, max(abs(y0), abs(y1))) < (ri if inside and inside(math.atan2(ym, x) % TAU) else r+.05) for x in xs]; out = []; a = None
@@ -132,7 +133,7 @@ def roundboards(m, r, ri, inside, seed=0):
         ys = np.arange(-r, r, .1); ok = [math.hypot(x, v) < (ri+.1 if inside and inside(math.atan2(v, x) % TAU) else r+.1) for v in ys]; seg = [v for v, o in zip(ys, ok) if o]
         for v_, s_ in (((seg[0], -1), (seg[-1], 1)) if seg else ()):          # a stone in the wall bears each end
             yr = math.sqrt(max(r*r-x*x, 0))
-            if abs(v_) > yr-.25: block(m, (x, s_*(yr-.05), -.46), (.29, .34+.16*min(1.6, abs(x)/max(.3, yr)), .17), arris=.035, seed=k+20*(s_ > 0), skip='', jag=.006, col=WARM*.94)
+            if abs(v_) > yr-.25: m.add(corbel(.31, .30+.16*min(1.6, abs(x)/max(.3, yr)), .30, k+20*(s_ > 0)), (x, s_*(yr+.06), -.295), 0 if s_ > 0 else math.pi)
         if seg: craft.member(m, (x, seg[0]-(.22+min(.5, .14*abs(x)/max(.3, math.sqrt(max(.01, r*r-x*x)))) if abs(seg[0]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), (x, seg[-1]+(.22+min(.5, .14*abs(x)/max(.3, math.sqrt(max(.01, r*r-x*x)))) if abs(seg[-1]) > math.sqrt(max(r*r-x*x, 0))-.25 else 0), -.18), .17, .22, W, f'beam{k % 2}', seed=k, col=.58)
 
 

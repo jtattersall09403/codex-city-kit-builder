@@ -264,16 +264,16 @@
      "name": "the strongroom",
      "room": "GateRoom",
      "eye": [
-      4.4,
-      2.6,
-      1.65
+      4.85,
+      4.42,
+      1.62
      ],
      "look": [
       9.6,
-      4.2,
-      1.2
+      4.32,
+      1.26
      ],
-     "lens": 20
+     "lens": 18
     },
     {
      "name": "the long table",
@@ -294,14 +294,14 @@
      "name": "the bunks",
      "room": "GateBarracks",
      "eye": [
-      9.15,
-      1.0,
-      1.65
+      8.75,
+      2.15,
+      1.62
      ],
      "look": [
       15,
-      4.4,
-      1.0
+      3.35,
+      1.12
      ],
      "lens": 16
     }
