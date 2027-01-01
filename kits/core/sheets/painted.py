@@ -29,6 +29,7 @@ class Painted:
     green: tuple = (52, 110, 82)
     dark: tuple = (44, 32, 30)
     flaked: float = .22
+    wall: tuple = ()                    # the wall's own colour: what has flaked is then painted so, and the frieze has no holes in it. () cuts them out
     seed: int = 1
 
 
@@ -248,7 +249,9 @@ def painted(look=Painted(), n=2048):
     wood = lin((118, 88, 58))*(1+.25*N(9, 2, 400, .7, stretch=.06))[..., None]
     c = mix(c, wood, flake*(1-walls)*.9)
     c = mix(c, lin(look.dark)*.6, (.40*soot+.55*crack).clip(0, .8))
-    A = A*np.where(walls > 0, 1-flake, 1)
+    if look.wall:
+        soft = ease(N(4, 5, 120, 1.0)+.16*N(5, 40, 400, .6), 1.0-1.4*look.flaked, 1.95-1.4*look.flaked); c = mix(c, lin(look.wall)*(1+.12*wash+.06*fine)[..., None]*.8, walls*(.38*soft+.50*flake)); flake = flake*.5
+    else: A = A*np.where(walls > 0, 1-flake, 1)
     slope = lambda a, d: np.clip((a-np.roll(a, d, 0))*150, -.45, .45)
     c = c*(1+slope(H, 3)+.12*(np.roll(flake, 2, 0)-flake))[..., None]*(1-.55*ease(-H, .004, .012))[..., None]
     return c.clip(0, 1).astype("f4"), (H+.0004*brush-.0008*flake-.0010*crack).astype("f4"), np.full((n, n), .16, "f4"), METRES, A.clip(0, 1).astype("f4")

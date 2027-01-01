@@ -10,6 +10,7 @@
 Noise stretched along one way reads as a smear at arm's length: there is no stem in it to follow. Here each stem is a round thing with two ends,
 laid over the ones before it, and the light, the relief and the dark between come from that. EVERY STEM RUNS ALONG U.
 """
+import math
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -34,6 +35,12 @@ class Strand:
     rod: tuple = (.0055, .0100)             # half the thickness of a withy, metres
     depth: float = 1.
     seed: int = 1
+    stalk: tuple = (1.7, 4.3)               # half a stalk's thickness in `under`, in pixels of a sheet of 2048: about (2.6, 6.6) where the roof is near the eye, or it reads as needles
+    stalks: int = 3000                      # and how many of them
+    lock: float = 1.                        # how far the sheaves differ, pale against dark
+    tuft: tuple = (270, (.14, .43), (2.2, 4.8), (.07, .21))          # a loose fringe: how many stalks, how long, half how thick, and how far from its root it is closed straw with no gap
+    seam: float = .62                       # how dark it is between two withies
+    packed: tuple = None                    # `under` and `tuft` as combed thatch packed close, seen from a few paces: (layers, (half a stem's thickness, least and most, in pixels), how far stems lean from one another). None: loose straw on the dark
     twig: float = 0.                        # the straw seen from below: 0 fine and even, 1 as thick as a pencil, crossed and tumbled, with black between
 
 
@@ -53,8 +60,8 @@ class Bed:
         self.A = np.zeros((tall, n), 'f4')
         self.t, self.n = tall, n
 
-    def stem(self, g, x0, line, r, z, col, end=.6, wrap=False):
-        """line: the stem's middle in pixels across, one a pixel along; r: half its thickness in pixels; z: how high its middle lies, a number or one a pixel."""
+    def stem(self, g, x0, line, r, z, col, end=.6, wrap=False, side=.42):
+        """side: how light a stem still is at its edge. line: the stem's middle in pixels across, one a pixel along; r: half its thickness in pixels; z: how high its middle lies, a number or one a pixel."""
         L = len(line)
         R = int(np.ceil(r))+1
         x = np.arange(L)
@@ -70,7 +77,7 @@ class Bed:
             ok = (np.abs(d) < 1) & (y >= 0) & (y < self.t)
             ok[ok] = h[ok] > self.H[y[ok], j[ok]]
             if ok.any():
-                k = (.42+.58*q[ok])*(1+.10*np.sin(3.1*o+x[ok]*.02+line[0]))
+                k = (side+(1-side)*q[ok])*(1+.10*np.sin(3.1*o+x[ok]*.02+line[0]))
                 self.H[y[ok], j[ok]], self.C[y[ok], j[ok]], self.A[y[ok], j[ok]] = h[ok], (np.asarray(col)[ok] if np.ndim(col) == 2 else np.asarray(col))*k[:, None], 1.
 
 
@@ -84,7 +91,7 @@ def _wave(g, L, size, step):
     return np.interp(np.arange(L), np.linspace(0, L, k), g.normal(0, size, k))
 
 
-def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None):
+def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None, vary=.22, lock=1.):
     """Straw over a bed. tips: (x of the root in pixels, longest) for a fringe, whose stems all start together and end where they like."""
     ppm = n/METRES
     base = lin(np.array(look.straw))
@@ -97,9 +104,53 @@ def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=Non
         q = np.arange(L)
         lump = float(clump[int(np.clip(y0, 0, b.t-1)), int(x0+L*.4) % n])
         line = y0+lean*q+g.normal(0, .10)*q*q/max(L, 1)+_wave(g, L, .8, 60)
-        c = base*np.clip(g.normal(1+.22*lump, .22), .35, 1.7)*(np.array((1, .93, .78)) if g.random() < .3 else 1)
+        c = base*np.clip(g.normal(1+.22*lock*lump, vary*(1+.3*(lock-1))), .35, 1.7+2*(vary-.22))*(np.array((1, .93, .78)) if g.random() < .3 else 1)
         c = _pale(c, g.uniform(0, .45))
         b.stem(g, x0, line, g.uniform(*r)*n/2048, (g.uniform(0, 7)+4.*lump+i/count*6)*n/2048, c)
+
+
+def _packed(b, g, look, n, tips=None):
+    """Thatch as it is seen from the room, a few paces off: layer on layer of stems over near black, each later layer lighter, every stem of its own tone and hue (brown, grey, pale straw), round, and
+    lying as it fell: most within `lean` of the fall, one in eight across the rest. Sheaves of a few fingers' width lie a little higher or lower, paler or darker. tips: where the roots of a loose end are;
+    its stems end where they like in the last hand's width."""
+    layers, r, lean = look.packed
+    k, ppm, w = n/2048, n/METRES, n//4
+    base = lin(np.array(look.straw))
+    hues = np.array([(1.08, 1., .84), (1., 1., 1.), (.98, 1., 1.06), (1.08, .88, .66), (1.12, 1.06, .92)])
+    even = b.t+b.t % 2
+    sheaf = noise(int(g.integers(9999)), 6, 40, .9, stretch=.14, shape=(even, n))[:b.t]
+    comb = noise(int(g.integers(9999)), 3, 9, 1.2, stretch=.6, shape=(even, n))[:b.t]          # which way the comb went
+    x0, x1 = (0, n) if tips is None else (tips, tips+w-5)
+    b.C[:, x0:x1] = base*.05
+    for l in range(layers):
+        z0, tone = l*2.4*k, (.20, .48, .80, 1.0, 1.12)[min(4, l+5-layers)]
+        pitch = 2*np.mean(r)*k*(.95, 1.0, 1.35, 1.9, 2.6)[l]
+        for y0 in np.arange(-.05*b.t, 1.05*b.t, pitch):
+            x = g.uniform(-.3, 0)*ppm if tips is None else g.uniform(0, (.006, .03, .10, .18, .22)[l])*ppm
+            once = True
+            while x < n if tips is None else once:
+                once = False
+                wild = g.random() < .125*(l > 0)
+                if tips is None:
+                    L = int(g.uniform(.16, .50)*ppm*(.55 if wild else 1))
+                else:
+                    reach = .385+.045*float(np.clip(comb[int(np.clip(y0, 0, b.t-1)), tips], -1.6, 1.4))+.012*l
+                    L = int((reach+min(.035, abs(g.normal(0, .022)))-g.exponential(.03))*ppm-x)
+                    if wild:
+                        x += g.uniform(0, .5)*L
+                        L = int(L*g.uniform(.3, .5))
+                    L = min(L, int(w-6*k-x))
+                if L > 20:
+                    at, y = int(x0+x), y0+g.normal(0, .5*pitch)
+                    i = int(np.clip(y, 0, b.t-1)), int(at+L*.4) % n
+                    q = np.arange(L)
+                    lay = .10*float(comb[i])+g.normal(0, lean) if not wild else g.choice((-1, 1))*math.tan(math.radians(g.uniform(22, 52)))
+                    line = y+lay*(q-L*.4)+g.normal(0, .10)*q*(q-L)/L+_wave(g, L, .9*k, 80*k)
+                    s = float(np.clip(sheaf[i], -2, 2))
+                    c = _pale(base*hues[g.integers(5)], g.uniform(0, .35))*(.9+.2*np.sin(q/L*g.uniform(1, 9)+g.uniform(0, 6)))[:, None]
+                    R = g.uniform(*r)*k*(1.1 if wild else 1)
+                    b.stem(g, at, line, R, z0+(g.uniform(0, 2.2)+1.8*s+1.5*wild)*k, c*tone*np.clip(g.normal(.92+.16*s, .26), .45, 1.45), side=.34)
+                x += L*g.uniform(.86, 1.05)
 
 
 def _root(g, t, n, cells, reach):
@@ -112,12 +163,12 @@ def _root(g, t, n, cells, reach):
     return out
 
 
-def _finish(b, n, look, deep=1.):
+def _finish(b, n, look, deep=1., dark=.62):
     """The dark that lies between stems. Height comes back in metres."""
     ppm = n/METRES
     k = n/2048
     low = ease(-(b.H-blur(b.H, 5*k)), -.5*k, 5*k)+.6*ease(-(b.H-blur(b.H, 16*k)), -.5*k, 8*k)
-    c = b.C*np.clip(1-.62*low, .10, 1)[..., None]
+    c = b.C*np.clip(1-dark*low, .10, 1)[..., None]
     return c, b.H/ppm*deep
 
 
@@ -165,20 +216,29 @@ def wattle(look=Strand(), n=2048):
                         break
                 v += r*.86
                 i += 1
-            c, h = _finish(b, n, look)
+            c, h = _finish(b, n, look, dark=look.seam)
             G[y:y+t] = .12+.10*ease(h, 0, .02)
         elif k == 'under':
             w = look.twig
-            _straw(b, g, look, n, round(3000*(1-.66*w)), (.16, .55), (1.7+1.5*w, 4.3+3.6*w), .13+.22*w)
-            c, h = _finish(b, n, look, 1+.8*w)
+            if look.packed:
+                _packed(b, g, look, n)
+            else:
+                _straw(b, g, look, n, round(look.stalks*(1-.66*w)), (.16, .55), (look.stalk[0]+1.5*w, look.stalk[1]+3.6*w), .13+.16*w, vary=.22+.20*w, lock=look.lock)
+            c, h = _finish(b, n, look, 1+.8*w, dark=.80 if look.packed else .62)
             if w: low = np.clip((h-np.percentile(h, 4))/max(np.ptp(np.percentile(h, (4, 80))), 1e-6), 0, 1); c = c*(1-w*.78*(1-low)**1.3)[..., None]          # what lies deep lies in the dark
         else:
+            w = look.twig
             for q in range(4):
-                _straw(b, g, look, n, round(270*(1-.5*look.twig)), (.14, .43), (2.2+1.2*look.twig, 4.8+2.6*look.twig), .14+.12*look.twig, tips=q*n//4)
-            c, h = _finish(b, n, look)
+                if look.packed:
+                    _packed(b, g, look, n, q*n//4)
+                else:
+                    _straw(b, g, look, n, round(look.tuft[0]*(1-.5*w)), look.tuft[1], (look.tuft[2][0]+1.2*w, look.tuft[2][1]+2.6*w), .14+.12*w, tips=q*n//4)
+            c, h = _finish(b, n, look, dark=.80 if look.packed else .62)
             m = ndi.maximum_filter(b.C, (3, 3, 1))          # colour under the cut edge, or a dark line shows round each stem
             c = np.where(b.A[..., None] > 0, c, m*.7)
-            A[y:y+t] = np.maximum(b.A, _root(g, t, n, 4, (.07, .21)))
+            A[y:y+t] = np.maximum(b.A, _root(g, t, n, 4, look.tuft[3]))
+            if look.packed:          # a soft edge, or far tips turn to scraps
+                A[y:y+t] = np.clip(1.5*blur(A[y:y+t].astype('f4'), .8*n/2048), 0, 1)
         C[y:y+t], H[y:y+t] = c, h
         y += t
     c, h, s = develop(C.clip(0, 1), H, G, METRES, 'fibre', look.depth)
@@ -274,6 +334,30 @@ def reeds(c, h, s, cane, seed=1, at=.62, tall=.36, across=(.0068, .0112), stain=
     cc, hh, _ = develop(cc.clip(0, 1).astype('f4'), hh.astype('f4'), np.full(hh.shape, .12, 'f4'), METRES, 'fibre', 1.)
     c[lo:hi], h[lo:hi] = cc*np.clip(level/max(float(np.median(cc.mean(-1))), 1e-4), .5, 1.6), hh
     return c.clip(0, 1), h, s
+
+
+def plaited(c, h, s, straw, dye=(), seed=1, at=.98, tall=.44, splint=.0183, turn=12, wear=.5):
+    """The woven row of a fibre.sheet laid again splint by splint, over two and under two, the slant turned back every `turn` of them: a herringbone with a body. Each splint is split cane of its own
+    width and tone that arches over its two neighbours and dives under the next two, pinched and dark where it goes down, its grain along it, its edges worn pale; a few are split, a few have slipped
+    and show the dark. at, tall: where the row is, metres. dye: the colour of those that run across, or none. Use in place of the painted weave; `trodden` over it for a floor of some years."""
+    n = c.shape[0]; ppm, g = n/METRES, np.random.default_rng(seed+190); lo, hi = round(at*ppm), round((at+tall)*ppm); T = hi-lo; rows_ = 4*max(1, round(tall/splint/4)); cols = 2*turn*max(1, round(METRES/splint/2/turn)); S = (n, n)
+    hair = noise(seed+191, 30, 900, .5, stretch=.03, shape=S)[:T]; hair2 = noise(seed+192, 30, 900, .5, stretch=.03, shape=S).T[:T]; cloud = noise(seed+193, 1, 9, 1.4, shape=S)[:T]; wob = noise(seed+194, 2, 30, 1.2, shape=S)[:T]
+    X, Y = np.broadcast_to((np.arange(n)+.5)/n*cols, (T, n)), np.broadcast_to(((np.arange(T)+.5)/T*rows_)[:, None], (T, n)); X, Y = (X+.10*wob) % cols, np.clip(Y+.10*np.roll(wob, 137, 1)*np.clip(np.minimum(Y, rows_-Y), 0, 1), 0, rows_-1e-3)
+    i, j = X.astype(int) % cols, Y.astype(int); fu, fv = X % 1, Y % 1; slant = np.where((i//turn) % 2 == 0, 1, -1); k = (slant*i+j) % 4; over = k < 2
+    I, J = np.meshgrid(np.arange(cols), np.arange(rows_)); up = (np.where((I//turn) % 2 == 0, I, -I)+J) % 4 < 2          # each float measured whole, the long ones at the turn too
+    def runs(a):                                               # along the last axis, closed on itself: where in its run each cell stands, and how long that is
+        m = a.shape[1]; b = np.concatenate([a]*3, 1); t = np.zeros(b.shape, int); e = np.zeros(b.shape, int)
+        for q in range(1, 3*m): t[:, q] = np.where(b[:, q] & b[:, q-1], t[:, q-1]+1, 0)
+        for q in range(3*m-2, -1, -1): e[:, q] = np.where(b[:, q] & b[:, q+1], e[:, q+1]+1, 0)
+        return t[:, m:2*m], (t+e+1)[:, m:2*m]
+    (ta, la), (tb, lb) = runs(up), (q.T for q in runs(~up.T)); p = np.where(over, (ta[j, i]+fu)/la[j, i], (tb[j, i]+fv)/lb[j, i])          # how far along its float: 0 where it comes up, 1 where it goes down
+    who = np.where(over, j, 1000+i); rnd = lambda q, a, b: np.random.default_rng(seed+q).uniform(a, b, 1000+cols)[who]
+    wide, off = rnd(1, .80, 1.0), rnd(2, -.07, .07); q = (np.where(over, fv, fu)-.5-off)/(wide*.5)*(1+.10*(1-np.sin(math.pi*p))); on = np.abs(q) < 1
+    arch = np.sin(math.pi*np.clip(p, 0, 1))**.75; dome = np.clip(1-np.abs(q)**3.2, 0, 1)**.6; z = np.where(on, .0004+.0046*arch+.0012*dome+.0004*q*rnd(3, -1, 1), -.0012)
+    run = np.where(over, hair, hair2); split = (np.abs(q-rnd(4, -.5, .5)) < .07) & (rnd(5, 0, 1) < .10) & on; z = z-.0010*split; base = np.where(over[..., None], lin(straw), lin(dye) if len(dye) else lin(straw)*.86)
+    long_ = np.sin(np.where(over, X, Y)*rnd(6, .10, .32)+rnd(7, 0, 6.3)); tone = rnd(8, .72, 1.20)*(1+.10*long_)*(1+.15*run+.06*cloud)*(.12+.70*arch+.26*dome)*np.where(on, 1, .08)*np.where(split, .4, 1)
+    worn = ease(noise(seed+195, 2, 16, 1.2, shape=S)[:T], .1, 1.7)*wear; C = base*tone[..., None]; C = mix(C, lin(straw)*.80*tone[..., None], .50*worn); rub = np.clip(arch-.80, 0, .2)*5*dome*on*worn; C = C*(1+.35*rub[..., None]); warm = (rnd(9, -.06, .06))[..., None]*np.array([1., .1, -1.]); C = C*(1+warm)
+    c[lo:hi], h[lo:hi], s[lo:hi] = np.clip(C, 0, 1), z, .10+.10*arch*on; return c, h
 
 
 def trodden(c, h, seed=1, at=.98, tall=.44, strand=.0183, wear=.6):
