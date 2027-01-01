@@ -334,10 +334,10 @@ def mask(w=.34, h=.52, kind="beast", row="black", seed=0, up=0.):
         k = np.interp(v, [-1, -.88, -.62, -.2, .5, .85, 1], [.20, .42, .60, .88, 1, .82, .50])
         for i, u in enumerate(X):
             z, p, e = _face(u, v, kind)
-            G[j, i] = V(u*k*w/2, -.015-.10*(1-abs(u)**2.4)**.6-.120*z+.0025*math.sin(31*u+9*v)*math.sin(4*v), up+v*h/2)
+            G[j, i] = V(u*k*w/2, -.015-.10*(1-abs(u)**2.4)**.6-.165*z+.0025*math.sin(31*u+9*v)*math.sin(4*v), up+v*h/2)
             if kind == "beast":          # limed white, its cuts left dark
                 ring = max(0, math.cos(26*math.hypot(abs(u)-.52, (v+.20)*1.25)))**5*(math.hypot(abs(u)-.52, (v+.20)*1.25) < .30)
-                C[j, i] = np.array([.98, .96, .88])*(1-.90*min(1, max(e*1.35, .85*ring)))*(.62+.38*min(1, max(0, z+.06)*2.2))*(.90+.10*math.sin(23*v+6*u)*math.sin(17*u-5*v))
+                C[j, i] = np.array([.98, .96, .88])*(1-.95*min(1, max(e*1.6, .9*ring)))*(.62+.38*min(1, max(0, z+.06)*2.2))*(.90+.10*math.sin(23*v+6*u)*math.sin(17*u-5*v))
             else:
                 C[j, i] = (np.array([1., .98, .90]) if p else np.array([.62, .50, .38]))*(1-.86*min(1, e*1.3))
     beasts.skin(m, G, BEAST, "bone", out=(0, -1, 0), tone=C)
@@ -519,7 +519,7 @@ def fold(w=.5, d=.36, h=.10, row="indigo", col=1., n=3, seed=0, soft=1.):
             G.append(row_)
         G = np.array(G)
         c = np.clip(np.asarray(col, float)*R.uniform(.82, 1.05), 0, 1)*np.array(weave.PLAIN[row])
-        weave.cloth(m, G, c, "cane", 3.4, max(.008, .22*e), None, hem="lr", out=(0, -1, 0), under=.4)
+        weave.cloth(m, G, c, "cane", 2.3, max(.006, .13*e), None, hem="lr", out=(0, -1, 0), under=.4)
         for s in (0, -1):          # the thickness seen at its sides: the folded edges pressed together
             E = G[:, s]
             c_ = E.mean(0)
@@ -1332,27 +1332,27 @@ def game(seed=0):
     m = Mesh()
     R = chance(("game", seed))
     w, d = .56, .46
-    cover.boards(m, (-w/2, -d/2), (1, 0), (0, 1), w, d, .030, WOOD, wide=.16, thick=.018, seed=seed, col=np.array([1., .80, .58]))
+    craft.member(m, (-w/2, 0, .017), (w/2, 0, .017), d, .026, WOOD, works.BOARDS[1], arris=0, col=np.array([.62, .48, .34]))
     for k in range(7):
-        x, y = -w/2+.03+k*(w-.06)/6, -d/2+.02+k*(d-.04)/6
-        weave.ink(m, [V(x, -d/2+.02, .030), V(x, 0, .030), V(x, d/2-.02, .030)], .004, DARK, "beam0", (.20, .14, .10), (0, 0, .0012))
-        weave.ink(m, [V(-w/2+.03, y, .030), V(0, y, .030), V(w/2-.03, y, .030)], .004, DARK, "beam0", (.20, .14, .10), (0, 0, .0012))
+        x, y = -w/2+.03+k*(w-.06)/6, -d/2+.03+k*(d-.06)/6
+        weave.ink(m, [V(x, -d/2+.03, .030), V(x, 0, .030), V(x, d/2-.03, .030)], .0055, DARK, "beam0", (.12, .08, .06), (0, 0, .0016))
+        weave.ink(m, [V(-w/2+.03, y, .030), V(0, y, .030), V(w/2-.03, y, .030)], .0055, DARK, "beam0", (.12, .08, .06), (0, 0, .0016))
 
     def man(p, way, L, dark):
         f = unit(way)
         kind = R.randrange(3)
         if kind and f[2] > .5:          # a man with a head, or a low one, turned
-            c = (np.array([.50, .27, .17]) if dark else np.array([.90, .80, .62]))*R.uniform(.85, 1.)
+            c = (np.array([.60, .47, .33]) if dark else np.array([.90, .80, .62]))*R.uniform(.85, 1.)
             H = L*(1.15 if kind == 1 else .70)
             craft.turned(m, p-Z*.008, f, [(0, L*.25), (H*.12, L*.27), (H*.24, L*.15), (H*.55, L*.12), (H*.64, L*.18), (H*.72, L*.10), (H*.86, L*.17), (H*.97, L*.10), (H, .001)], BEAST, "bone", sides=8, col=c)
             return
-        c = np.array([.62, .36, .24]) if dark else np.array([.96, .88, .72])*R.uniform(.85, 1.)
+        c = np.array([.66, .54, .40]) if dark else np.array([.96, .88, .72])*R.uniform(.85, 1.)
         beasts.bone(m, [p, p+f*L*.5, p+f*L], [L*.17, L*.12, L*.16], BEAST, "bone", 8, knob=(1.75, 1.65), step=L*.22, col=c, seed=R.randrange(99))
     S = [(i, j) for i in range(6) for j in range(6) if (j < 2 or j > 3)]
     R.shuffle(S)
     for n, (i, j) in enumerate(S[:15]):
-        man(V(-w/2+.03+(i+.5)*(w-.06)/6+R.uniform(-.01, .01), -d/2+.02+(j+.5)*(d-.04)/6+R.uniform(-.01, .01), .038), V(R.uniform(-.08, .08), R.uniform(-.08, .08), 1), R.uniform(.058, .076), j > 3)
-    for n in range(6):
+        man(V(-w/2+.03+(i+.5)*(w-.06)/6+R.uniform(-.01, .01), -d/2+.03+(j+.5)*(d-.06)/6+R.uniform(-.01, .01), .038), V(R.uniform(-.08, .08), R.uniform(-.08, .08), 1), R.uniform(.058, .076), j > 3)
+    for n in range(4):
         a = R.uniform(0, 6.3)
         man(V(R.choice((-1, 1))*(w/2+R.uniform(.05, .12)), R.uniform(-.2, .2), .014), V(math.cos(a), math.sin(a), .02), .070, n % 2)
     return m

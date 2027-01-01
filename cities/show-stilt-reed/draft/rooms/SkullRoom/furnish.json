@@ -82,29 +82,18 @@
    "owner": "the band's leader",
    "amount": "full",
    "items": [
-    "King of the Murkmire.esp:19DFC8",
-    "Skyrim.esm:063B45",
-    "Skyrim.esm:01397E",
     "Skyrim.esm:0B91D7",
-    "King of the Murkmire.esp:000867"
+    "Skyrim.esm:0C5348",
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E3",
+    "Skyrim.esm:01397E",
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:03199A"
    ],
-   "why": "coins, a garnet, a dagger with another man's mark and brandy"
-  },
-  {
-   "id": "armour",
-   "role": "goods",
-   "put": {
-    "on": "table"
-   },
-   "goods": "stores",
-   "owner": "the band's leader",
-   "amount": "some",
-   "items": [
-    "Skyrim.esm:016FFF",
-    "Dragonborn.esm:02B04E",
-    "Skyrim.esm:10CFE4"
-   ],
-   "why": "boots, a plate and a cloak that did not fit anyone"
+   "why": "her supper, among coins and a dagger with another man's mark"
   },
   {
    "id": "taken-goods",
@@ -112,10 +101,11 @@
    "put": {
     "on": "taken"
    },
-   "goods": "tools",
+   "goods": "stores",
    "owner": "the band's leader",
    "amount": "some",
    "items": [
+    "Dragonborn.esm:02B04E",
     "Skyrim.esm:0135B8",
     "Skyrim.esm:013982",
     "Skyrim.esm:01397E"

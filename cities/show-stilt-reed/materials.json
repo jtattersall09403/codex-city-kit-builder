@@ -39,7 +39,7 @@
   "by": "glass.window"
  },
  "SrSkull": {
-  "new": "weathered bone with its sutures, cracks, pits and gum stain where the great skull has them, and creased raw hide",
+  "new": "weathered bone for walls, ribs and joints, and creased raw hide",
   "tried": "beast.beast's bone row over beasts.skin: a row 0.4 m high repeats over an 8 m head and read as soft clay",
   "since": "2026-12-30",
   "only_here": "it is the picture of this one skull, laid out on its own form; the bone and the hide in it are the library's, beast.old_bone and beast.rawhide"
@@ -87,5 +87,17 @@
   "kits/argonian-stilt-reed/weave.py": {
    "hearth with embers": "hearth.fire lays it: the strip is only asked for, to tell its dead coals from its live ones and darken them"
   }
+ },
+ "SrHeadA": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
+ },
+ "SrHeadB": {
+  "new": "weathered bone with its sutures, cracks, pits, moss and gum stain where the great skull has them, 2 mm to a pixel",
+  "tried": "one sheet for the whole head (4 mm to a pixel): soft beside the study",
+  "since": "2027-01-01",
+  "only_here": "it is the picture of this one skull, laid out on its own form; the bone in it is the library's, beast.old_bone"
  }
 }

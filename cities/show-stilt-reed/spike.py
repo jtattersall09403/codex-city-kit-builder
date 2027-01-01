@@ -142,6 +142,8 @@ def naga(s, g):
         s.put(f"Tail{i}", lambda i=i, e=e, flat=flat: bone.spine(math.hypot(flat, e[2])+.10, (.40, .32, .24)[i], 9+i, walk=False, down=math.atan2(-e[2], flat)), tuple(a), math.atan2(e[1], e[0]), f"tail bone {i}")
     zs = z0+.40
     s.put("Skull", lambda: bone.skull(), (*SKULL, zs), -math.pi/2, "the leviathan's skull", kind="building")
+    for a, side in (("E", 1), ("W", -1)):
+        s.put("SkullTeeth"+a, lambda side=side: bone.skull(part="teeth", seed=side), (*SKULL, zs), -math.pi/2, "the skull's teeth", kind="building")
     p = (SKULL[0], SKULL[1]+8.4*.42-.04)
     s.door("spike/skull", "SkullRoom", "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5), (*p, zs), math.pi, "the hide at the back of the skull", out=1.2)
     s.put("SkullStep", lambda: frame.deck(2.4, 1.2, who=NAGA, seed=8), (p[0], p[1]+.75, zs-.02), 0, "step before the skull")

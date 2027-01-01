@@ -228,11 +228,12 @@ def _paint(h):
         f = weave.unit(w-q)
         q = q+f*.03
         s_ = np.cross(Z, f)
-        for z, up in ((1.17, 1), (1.24, 1), (1.31, 1), (.94, -1), (.87, -1)):
-            for lo, hi in ((-1.15, 0.), (0., 1.15)):
-                P = [q+Z*(z+up*.055*(1-abs(a)/1.15)+q_.uniform(-.002, .002))+(f*math.cos(a)+s_*math.sin(a))*.0935 for a in np.linspace(lo, hi, 7)]
-                a = (lo+hi)/2
-                ink(P, .021, (f*math.cos(a)+s_*math.sin(a))*.0012)
+        for z, up in ((1.16, 1), (1.235, 1), (1.31, 1), (.96, -1), (.885, -1), (.50, 0), (.43, 0), (.36, 0), (1.44, 0), (1.66, 0), (1.73, 0)):          # chevrons, and bands that go right round
+            A_ = np.linspace(-1.5, 1.5, 15)
+            P = [q+Z*(z+up*.085*(1-abs(a)/1.5)+.0015*math.sin(9*a+z*40))+(f*math.cos(a)+s_*math.sin(a))*.0950 for a in A_]
+            T = np.array([[[q_.uniform(.80, 1.)]*3 for _ in (0, 1)] for _ in A_])*np.array([.74, .69, .58])
+            G_ = np.array([[p+Z*k*.0145 for k in (-1, 1)] for p in P])+np.array([f*math.cos(a)+s_*math.sin(a) for a in A_])[:, None]*.0015
+            m.grid(hang.STONE.mat, G_, np.array([[(.30+a*.03, float(hang.STONE.v("all", .4+.1*k))) for k in (0, 1)] for a in A_]), T, True, flip=bool(np.cross(G_[7, 1]-G_[7, 0], G_[8, 0]-G_[7, 0]) @ f < 0))
         for k in range(3):          # a row of finger ends between them
             a = (k-1)*.55
             u = f*math.cos(a)+s_*math.sin(a)
@@ -312,20 +313,22 @@ def HutHigh(r):
     d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         d.pegged(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "teeth", "pouch", "skull", "pouch"], 5, i+7, s=1.2), a, 1.78, 1.0, .17, "each guard's own things over his bed")
-    d("BlankA", lambda: hang.blanket(1.7, .74, "sack", .44, .16, (.30, .27, .25), 4, plain=True), (1.75, .42, .435), E, "a blanket")
-    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.72, .78, .47), .2, "a cloth thrown over it")
-    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .80, .445), -.3, "a cloth thrown over his bed")
-    d("BlankF", lambda: hang.fold(.50, .42, .15, "sack", (.21, .195, .19), 3, 6, 1.6), (-1.72, -.12, .425), -1.25, "a blanket folded")
-    d("Skin", lambda: hang.pouch(.095, .34, 7, (.90, .74, .60)), (1.29, .02, .44), .4, "a water skin, slung from the bed")
+    over = lambda: bone.cloak(.62, .86, .34, seed=5, col=(1., 1., 1.), dye=(.150, .118, .088), fringe=.055)
+    d("OverA", over, (1.75, .98, .475), E, "a cloth hung over the end of his bed")
+    d("OverA", None, (-1.75, .98, .475), P2, "a cloth hung over the end of his bed")
+    d("ThrownA", lambda: hang.thrown(.62, .92, .13, "sack", (.20, .19, .185), 4), (1.74, .84, .505), .2, "a cloth thrown over it")
+    d("BlankB", lambda: hang.thrown(.74, .80, .10, "sack", (.20, .185, .18), 9), (-1.74, .84, .505), -.3, "a cloth thrown over his bed")
+    d("BlankF", lambda: hang.fold(.50, .42, .115, "sack", (.19, .18, .18), 3, 6, .9), (-1.72, -.12, .425), -1.25, "a blanket folded")
+    d("Skin", lambda: hang.pouch(.125, .40, 7, (.90, .74, .60)), (1.27, .02, .44), .4, "a water skin, slung from the bed")
 
     def stake():
         m = Mesh()
         craft.turned(m, (-.45, 0, .062), (1, 0, 0), [(0, .052), (.02, .058), (.62, .056), (.70, .052), (.86, .026), (.96, .003)], WOOD, "beam0", sides=9, col=np.array([1., .88, .70]))
         q = chance("shavings")
-        for k in range(30):          # each curls as the blade left it
-            a, r_, t = q.uniform(0, 6.3), q.uniform(.010, .019), q.uniform(3.6, 8.5)
-            p, u, w = V(q.uniform(-.15, .80), q.uniform(-.28, .28), .003), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*q.uniform(.007, .013)
-            n_ = 10
+        for k in range(58):          # each curls as the blade left it
+            a, r_, t = q.uniform(0, 6.3), q.uniform(.012, .026), q.uniform(3.6, 8.5)
+            p, u, w = V(q.uniform(-.15, .80), q.uniform(-.28, .28), .003), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*q.uniform(.008, .017)
+            n_ = 9
             P = np.array([[p+u*(r_*math.sin(b_)+.006*b_)+w*(.5*b_)+Z*(r_*(1-math.cos(b_)))+w*s_ for s_ in (-1, 1)] for b_ in np.linspace(0, t, n_)])
             for f in (False, True):
                 m.grid(WOOD.mat, P, np.array([[(.05*i, float(WOOD.v("beam0", .3+.1*j))) for j in (0, 1)] for i in range(n_)]), np.array([1., .90, .70])*q.uniform(.75, 1.), True, flip=f)
@@ -373,7 +376,7 @@ def ClayCellar(r):
 
 def SkullRoom(r):
     d = D(r)
-    d.lay("taken", (-2.95, -1.15, 0), .5, 1.2, .7, "tools", ["Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
+    d.lay("taken", (.66, -.52, 0), -1.5, .7, .5, "stores", ["chitin plate", "Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
     d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")

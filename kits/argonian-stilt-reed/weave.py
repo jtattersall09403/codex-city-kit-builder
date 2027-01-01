@@ -99,13 +99,13 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
     at, f = np.asarray(at, float), unit(axis)
     tint = np.asarray(col, float)*np.array(PLAIN.get(name, (1., 1., 1.)))
     p = R.uniform(0, 6.3)
-    k, fine_ = ((24, 14) if r > .055 else (21, 15)) if NEAR[0] else (11, 6)          # what is looked at close is round
+    k, fine_ = ((26, 20) if r > .055 else (23, 18)) if NEAR[0] else (11, 6)          # what is looked at close is round
     A = np.linspace(0, 2*math.pi, k)
     a0 = -.9
     S = np.array([-.5, -.33, -.27, -.21, .21, .27, .33, .5]) if NEAR[0] else np.linspace(-.5, .5, 5)          # a line of it at each tie, and one on either side: it is drawn in there
     t = r/turns*.92
     lump = lambda s, a: 1+.012*math.sin(3*a+p)+.03*math.sin(9*s+2*a+p)-.13*sum(math.exp(-((s-q)/.045)**2) for q in ((-.27, .27) if ties else ()))
-    ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.92)*q
+    ring = lambda s, a, q: at+f*(s*w+.012*math.sin(4*a+p)*(abs(s) > .45))+(x*math.cos(a+a0)+y*math.sin(a+a0)*.90)*q
     G = np.array([[ring(s, a, (r-t*(1-a/(2*math.pi)))*lump(s, a)) for a in A] for s in S])
     if stock is REED:
         cloth(m, G.transpose(1, 0, 2), tint, row, fine, 0., hem=False, under=None, out=G[len(S)//2, k//2]-at, stock=stock)
@@ -118,12 +118,12 @@ def roll(m, at, w=.5, r=.09, col=1., name="sack", axis=(0, 1, 0), turns=2.4, tie
         s = e*.5
         O = np.array([ring(s, a, rad(a)*lump(s, a if a > 0 else 0)) for a in B])
         tele = np.array([(.030*(1-rad(a)/r)+.006*math.sin(2.3*a+p))*r/.1*(a < 0) for a in B])[:, None]*f*e*(stock is not REED)          # each turn stands out past the one round it
-        I = np.array([ring(s, a, max(.003, rad(a)-t*.50)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.010+tele
+        I = np.array([ring(s, a, max(.003, rad(a)-t*.72)*lump(s, a if a > 0 else 0)) for a in B])-f*e*.010+tele
         O = O+tele
         L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(O, axis=0), axis=1))]*fine/stock.metres
         G2 = np.array([I, (I+O)/2+f*e*.006, O])
         uv = np.stack(np.broadcast_arrays(L[None], np.array([v-.012, v, v+.012])[:, None]), -1)
-        c = np.array([.45, 1., .85])[:, None, None]*tint*np.ones((3, len(B), 3))
+        c = np.array([.50, 1., .95])[:, None, None]*tint*np.ones((3, len(B), 3))
         m.grid(stock.mat, G2, uv, np.clip(c, 0, 1), True, flip=bool(np.cross(G2[0, 1]-G2[0, 0], G2[1, 0]-G2[0, 0]) @ f*e < 0))
         D = [ring(s, a, r*.94)-f*e*.022 for a in A[:-1]]
         m.poly(stock.mat, D if np.cross(D[1]-D[0], D[2]-D[1]) @ f*e > 0 else D[::-1], [(.1, v)]*len(D), tint*.16)
@@ -242,7 +242,7 @@ def embers(m, w, d, z, seed=0, logs=0, stock=None, lit=True, at=(0., 0.)):
     hearth.fire(f, (0, 0, 0), k/2/1.08, COAL, stock or WOOD, logs=logs if NEAR[0] else min(logs, 3), seed=seed, lit=lit)
     lo, hi = sorted(float(COAL.v("coals", q)) for q in (0, 1))
     for rows in f.parts.values():
-        rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.62, .30, .13]), .26), N) for P, uv, c, N in rows]
+        rows[:] = [(P, uv, np.asarray(c, float)*np.where((np.asarray(uv)[..., 1:] >= lo) & (np.asarray(uv)[..., 1:] <= hi), np.array([.40, .165, .065]), .22), N) for P, uv, c, N in rows]
     m.add(f, (*at, z), 0., (w/k, d/k, 1.), tint=.34)          # its own light falls on it from a hand away: ash as pale as ash reads as snow
 
 

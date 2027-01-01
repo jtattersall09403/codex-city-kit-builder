@@ -27,6 +27,11 @@ def paint(n=2048):
     if c.dtype == np.uint8:          # developed already: wet it as it stands
         wet = ease(f(1, 2, 12, 1.2), -.4, 1.1)[..., None]
         c = (c*(1-.42*wet*np.array([.9, 1., 1.05]))).clip(0, 255).astype(np.uint8)
+    run = ease(f(1, 2, 12, 1.2)+.25*f(5, 20, 200, .8), -.1, .9)          # water stands in the skin of it, in channels
+    top = 255 if np.asarray(s).dtype == np.uint8 else 1.
+    s = np.asarray(s, 'f4')/top
+    s = (s+(.92-s)*run*.85)
+    s = (s*top).astype(np.uint8) if top > 1 else s
     film = f(2, 2, 40, 1.3)
     z = np.zeros((k, k), 'f4')+.0006*f(3, 4, 60, 1.)
     w = np.broadcast_to(np.array([.050, .052, .050], 'f4'), (k, k, 3))*(1+.35*film)[..., None]
@@ -86,7 +91,7 @@ def _form(whole, trails, seed):
             press = np.maximum(press, np.where(near, np.exp(-r**4), 0))
             rim = np.maximum(rim, np.where(near, np.exp(-((r-1.35)/.28)**2), 0))
         z = z-.062*press+.024*rim*(1-press)
-        level = -.020
+        level = -.032
         out = np.minimum.reduce([(x-x0), (x1-x), (y-y0), (y1-y)])+.45*pick(M, x+40, y-13, 11)
         edge = np.clip(out/.9, 0, 1)
         edge = edge*edge*(3-2*edge)
@@ -95,7 +100,7 @@ def _form(whole, trails, seed):
     return at
 
 
-def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
+def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.104):
     """One piece, in the world's own x and y; height(x, y) is the ground it lies on. Under 6,000 triangles for 5 by 4 m."""
     m = Mesh()
     f = _form(whole or (x0, y0, x1, y1), trails, seed)
@@ -132,7 +137,7 @@ def tile(height, x0, y0, x1, y1, trails=(), seed=0, whole=None, cell=.115):
         k = np.floor(y.mean(1)/long)[:, None]
         r = y/long-k
         r = np.where(k % 2 == 1, 1-r, r)
-        m.tris(MUD.mat, q, np.stack([q[..., 0]/METRES, np.asarray(MUD.v("wet", np.clip(.02+.96*r, .004, .996)))], -1), np.ones(q.shape), np.broadcast_to(Z, q.shape).copy())
+        m.tris(MUD.mat, q, np.stack([q[..., 0]/METRES, np.asarray(MUD.v("wet", np.clip(.02+.96*r, .004, .996)))], -1), np.interp(deep[w[..., 0], w[..., 1]], [0, .03], [1., .62])[..., None]*np.array([1., .93, .82]), np.broadcast_to(Z, q.shape).copy())
     return m
 
 
@@ -175,7 +180,7 @@ def tufts(height, spots, seed=0, blades=36, col=(.34, .50, .20)):
         for k in range(blades):
             a, lean, L = R.uniform(0, 6.3), R.uniform(.10, .75), h*R.uniform(.55, 1.15)
             d, s = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*R.uniform(.005, .011)
-            o = p+d*R.uniform(0, .22*h)+s*R.uniform(-4, 4)
+            o = p+d*h*.62*math.sqrt(R.random())+s*R.uniform(-4, 4)
             b, c, e = o+d*lean*L*.30+Z*L*.55, o+d*lean*L*.68+Z*L*.88, o+d*lean*L*1.12+Z*L*R.uniform(.80, 1.)
             v = float(REED.v("bark", R.uniform(.2, .8)))
             C0 = np.array(col)*R.uniform(.55, 1.15)*(np.array([1.5, 1.05, .9]) if R.random() < .14 else 1.)

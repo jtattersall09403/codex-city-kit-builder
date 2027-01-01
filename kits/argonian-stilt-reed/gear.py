@@ -33,19 +33,20 @@ def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
     return m
 
 
-def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
+def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None, frame=None):
     """A bed for people who keep no metal: a hide, or a cloth (row: a name of weave.DYE), laced turn by turn over a frame of bone, sagging where it is lain in. Head at +x, with a roll for it."""
     m = Mesh()
     row = row or "scraped"
     woven = row in weave.DYE
     import pelt
-    bone_ = "black" if who.trim == "spike" else "bone"
+    bone_ = "black" if who.trim == "spike" and frame is None else "bone"          # frame: a colour for pale bone, whoever the people are
+    fr = dict(col=np.asarray(frame, float)) if frame is not None else {}
     for s in (-1, 1):
-        beasts.bone(m, [V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], [.044, .038, .044], BEAST, bone_, 8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(6.5 if weave.NEAR[0] else 3)))
-        beasts.bone(m, [V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], [.038, .038], BEAST, bone_, 8, knob=(1.3, 1.3), seed=s+4, step=.3)
+        beasts.bone(m, **fr, path=[V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], radii=[.044, .038, .044], stock=BEAST, row=bone_, sides=8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(5 if weave.NEAR[0] else 3)))
+        beasts.bone(m, **fr, path=[V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], radii=[.038, .038], stock=BEAST, row=bone_, sides=8, knob=(1.3, 1.3), seed=s+4, step=.3)
         for q in (-1, 1):
-            beasts.bone(m, [V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], [.052, .042, .046], BEAST, bone_, *((10,) if weave.NEAR[0] else (7,)), knob=(1.25, 1.22), seed=s+q+7, step=.15 if weave.NEAR[0] else .3)
-            weave.lash(m, (s*l/2, q*w/2, .455), Z, .066, 3, .0125, 2, turn=.6*s*q, per=7, sides=3)
+            beasts.bone(m, **fr, path=[V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], radii=[.052, .042, .046], stock=BEAST, row=bone_, sides=10 if weave.NEAR[0] else 7, knob=(1.25, 1.50 if frame is not None else 1.22), seed=s+q+7, step=.15 if weave.NEAR[0] else .3)
+            weave.lash(m, (s*l/2, q*w/2, .455), Z, .066, 3, .0125, 2, turn=.6*s*q, per=6, sides=3)
     n = 12 if weave.NEAR[0] else 5                                   # laces a side
     nx, ny = 2*n+1, 9 if weave.NEAR[0] else 6
     pull = lambda t: math.sin(math.pi*t)**2                          # between two laces the edge draws in
@@ -142,12 +143,12 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook", s
         weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.30, .27, .245])*R.uniform(.55, 1.2) if R.random() < .6 else np.array([.34, .255, .19])*R.uniform(.7, 1.15), i+seed*20, cut=2, n=6 if k_ < 13 and weave.NEAR[0] else 4, rough=.07)
     weave.embers(m, w*.68, d*.68, .112, seed, 4 if kind == "cook" else 0)
     if kind == "coals":          # a few burnt lumps one can count on the live bed
-        for i in range(9 if weave.NEAR[0] else 4):
-            a, q = i*2.4+R.uniform(-.3, .3), math.sqrt((i+.4)/9)
-            L = R.uniform(.030, .052)
-            weave.rock(m, V(q*math.cos(a)*w*.21, q*math.sin(a)*d*.21, .135), (L*1.5, L*.85, L*.62), FIELD, "all", np.array([.040, .030, .026])*R.uniform(.7, 1.6), i+seed*50, cut=3, n=4, rough=.10)
+        for i in range(13 if weave.NEAR[0] else 4):
+            a, q = i*2.4+R.uniform(-.3, .3), math.sqrt((i+.4)/13)
+            L = R.uniform(.022, .046)
+            weave.rock(m, V(q*math.cos(a)*w*.21, q*math.sin(a)*d*.21, .135), (L*1.5, L*.85, L*.62), FIELD, "all", np.array([.040, .030, .026])*R.uniform(.7, 1.6), i+seed*50, cut=2, n=3, rough=.10)
     m.solid((0, 0, .10), (w, d, .20))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=.085 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=.055 if kind == "coals" else min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
         fire_.spit(m, (0, 0, .12), who.wood, IRON, wide=w*.94, high=1.03, seed=seed)
         craft.rope(m, [(0, 0, 1.15), (0, 0, .98)], .010, IRON, "bar", sides=4, tail=False)
@@ -187,6 +188,7 @@ def counter(l=2.4, d=.7, who=COAST, seed=0, front="reed", high=.95):
 
 def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
     """A table: `hatch`, a ship's hatch cover on trestles; `bone`, a slab on crossed bones; `split`, half a log with its bark on."""
+    import bone
     m = Mesh()
     if kind == "split":
         craft.turned(m, (-l/2, 0, high-.02), (1, 0, 0), [(0, d*.44), (l, d*.42)], who.wood, "beam0", sides=12, col=.8)
@@ -220,7 +222,7 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
             for x in (-l*.36, l*.36):
                 for s in (-1, 1):
                     beasts.bone(m, [V(x+s*.02, s*d*.46, 0), V(x+s*.03, 0, high*.52), V(x+s*.02, -s*d*.42, high-.05)], [.052, .040, .052], BEAST, b, 13, knob=(1.3, 1.3), seed=s+3, step=.09)
-                weave.lash(m, (x, 0, high*.52), Z, .078, 5, .014, 3, per=12, sides=5)
+                bone.wound(m, (x, 0, high*.52), Z, .074, 6, .0105, .62, seed=round(x*10), sides=5, step=14, loose=.10)
     m.solid((0, 0, high-.10), (l, d, .20))
     for x in (-l*.36, l*.36):
         m.solid((x, 0, (high-.2)/2), (.14, d*.8, high-.2))
@@ -411,13 +413,13 @@ def hiderug(l=1.5, w=1.05, row="fur", col=(1., 1., 1.), spots=None, seed=0):
         o = np.cross(E2[0, 1]-E2[0, 0], E2[1, 0]-E2[0, 0])
         m.grid(pelt.PELT.mat, E2, uv2, np.clip(c2, 0, 1), True, flip=bool(o @ (E2[0, 0]*(1, 1, 0)) < 0))
     m.grid(pelt.PELT.mat, G-Z*.011, uv, np.clip(T*.4, 0, 1), True, flip=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] > 0))
-    for k in range(520 if weave.NEAR[0] else 0):          # hair that stands over its edge
+    for k in range(1000 if weave.NEAR[0] else 0):          # hair that stands over its edge
         i = R.randrange(n)
         t = R.random()
-        q = R.uniform(.90, 1.0)
+        q = R.uniform(.84, 1.0)
         o = at(i, q)*(1-t)+at(i+1, q)*t
         out_ = unit(o*(1, 1, 0))
-        e = unit(out_+V(R.uniform(-.7, .7), R.uniform(-.7, .7), R.uniform(.05, .5)))*R.uniform(.014, .034)
+        e = unit(out_+V(R.uniform(-.7, .7), R.uniform(-.7, .7), R.uniform(.05, .5)))*R.uniform(.016, .046)
         s = unit(np.cross(Z, e))*R.uniform(.0022, .0045)
         v = float(pelt.PELT.v(row, .98-.98*min(1, abs(o[1])/(w*.70))))
         u = .3+o[0]/pelt.METRES
