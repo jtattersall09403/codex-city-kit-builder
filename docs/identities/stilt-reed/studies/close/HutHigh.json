@@ -7,13 +7,13 @@
   "HutHigh-right.jpg"
  ],
  "renders_sha": [
-  "245c0c8f80974a9e0ded7db753e8afe7da131c9c8c527f07debc6930a2fb89d5",
-  "280e5e868f580c6eb419b00d949b4cdeb6863d7253a5254dd78bb8e9f1cd0866",
-  "7bc4f83ca90c08b5f009d1688a1bc595d66bd323f16ae3fd499413b87db3e90c"
+  "1b73dfbc62cf7954853700f6fc177b1fda6f73df125ce0d4d73b55f35b456e74",
+  "d6f006017284dc032d1d6c5a6d6ecf19520496955bb800a42b033aea8516996d",
+  "a2426ccb9b711553c70e6f104dd53afd902f8ccf52d8d0cf59426dc8f72cd544"
  ],
  "whole": {
-  "says": "Study richer in cloth, leather and wear: rumpled bedding, soft pouches, barked drum, sewn wall patches; ours is close on wall cells and timber but has smooth pouches and spear poles and flat cloth.",
-  "score": 88
+  "says": "as full and more varied than the study, with sound timber, wall and cots; behind it in soft goods (cloth, bedrolls, hide, pouches), embers and drum, which look smooth, flat or faceted; light not counted",
+  "score": 80
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafters, pole, rope binding, hide cells, tooth garland, hung pouches",
-   "says": "Study richer: a second lashed stick with wrapped cords and stitched seams stand proud; our seams are fainter.",
-   "score": 92
+   "there": "rafter, ring pole, rope binding, stitched hide cells, tooth garland, rail of pouches",
+   "says": "ours as rich or richer in hung work; wood, rope and stitching match; the hide cells are softer than the study's crisp relief",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "posts, bone and feather strings, painted disc, spear rack top",
-   "says": "Study richer in stitched seams and spear heads; our white lumps are faceted blocks and the bones smooth pegs.",
-   "score": 92
+   "there": "posts, ring pole, feather bundles, bone and skull garland, painted mask, drying rack",
+   "says": "ours much fuller; the feathers are flat cards and the roof cells soft, with smeared shadow blotches",
+   "score": 90
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.8
    ],
    "render": 1,
-   "there": "bone and tooth garland, feathers, posts, painted disc, hung rolls",
-   "says": "Study richer: its skulls have sockets and jaws; our bones, beaks and teeth are smooth plain shapes.",
-   "score": 89
+   "there": "feathers, tooth and bone garland, skulls, posts, painted mask, hung rolls",
+   "says": "ours fuller; skulls and bones are smooth and pale, less carved than the study's skulls",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter joint, rope binding, window lintel, tooth string",
-   "says": "Study richer in sewn seams; ours shows a straight texture break down the wall panel and fainter stitches.",
-   "score": 92
+   "there": "rafter joint, rope binding, tooth garland, stitched hide, rail of pouches",
+   "says": "joint and rope equal; our hide has a thin dark slit at a panel seam and the stitches read as separate hooks, not a sewn line",
+   "score": 85
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "window with blind, post, hung pouches and herbs, cot head",
-   "says": "Study richer: gathered soft leather pouches and a sewn patch seam; our pouches are glossy smooth bulbs and the wall has a bare straight panel join.",
-   "score": 86
+   "there": "window with sill, post, rail of pouches, skull, herbs, cot rail",
+   "says": "fuller in goods; pouches are faceted and glossy like clay, the hide behind them a flat blob; post and sill are good",
+   "score": 84
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.2
    ],
    "render": 2,
-   "there": "cot with roll and cloth, chest, bowl, spear rack, painted disc",
-   "says": "Study richer: spears have bound shafts and clear heads and the cot cloth drapes; our spears read as pale smooth dowels and the bedding lies flat.",
-   "score": 85
+   "there": "cot head with roll, small chest, bowl, spear rack with hung gourds and herbs, mask, posts",
+   "says": "rack and posts well made; floor by the wall bare, head roll a crude lumpy stick, spear shafts plain rods with no visible heads; chest and bowl not counted",
+   "score": 75
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.6
    ],
    "render": 3,
-   "there": "two painted discs, drum, carved stake with shavings, cot with cloth",
-   "says": "Study richer: drum on a barked stump and deeply rumpled cloth; our drum base is a smooth dark cylinder, the cloth flat slabs, the stake a plain textured tube.",
-   "score": 85
+   "there": "two painted masks, hide drum, carved stake and shavings, cot with rumpled cloth",
+   "says": "masks match; drum stump is a smooth flared skirt, not bark; stake a pale streaked cylinder; cloth is stiff flat cut-outs with a pink patch and no folds or weight",
+   "score": 70
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.5
    ],
    "render": 3,
-   "there": "window with blind, post, hung rolls and pouches, patches",
-   "says": "Study richer: a stitched hide flap over the window and sewn wall patches; our patches are small smooth orange squares and the wall panels meet in straight lines.",
-   "score": 87
+   "there": "window with rolled blind, post, stitched wall, rail of hung hide, pouches, herbs",
+   "says": "as full; hung hide is a flat wavy slab, patches look stuck on, the wall's long stitched seams are weaker than the study's",
+   "score": 84
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "cot with folded blanket, lashed post, game mat edge",
-   "says": "Study richer in worn, sagging cloth and stitched cot cover; our blanket and cover are one crisp uniform weave.",
-   "score": 91
+   "there": "cot with folded blanket, lashed corner post, game mat",
+   "says": "blanket is a stack of flat slabs with sharp edges and uniform weave; lashing and post good; cot cloth flat, without the study's wear and sag",
+   "score": 78
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "game board with pieces on woven mat, hearth with stones",
-   "says": "Study richer in glowing coals and a pitted stone rim with fringed mat; our fire is a white blow-out and the rim smooth clay.",
-   "score": 91
+   "there": "game board with pegs on woven mat, fire trough with stones and embers",
+   "says": "board and mat close; pegs are identical repeated pins; trough is smooth waxy clay with drawn cracks; embers are flat pale chips in a white glare",
+   "score": 75
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, shavings, hung pouch, slatted board under cot, mat edge",
-   "says": "Study richer: a stitched water skin and a bound wooden box; our pouch is a plain bag and the box a flat thin slatted board, floor less scuffed.",
-   "score": 85
+   "there": "fire trough, stake and shavings, hung pouch, slat box under cot, mat edge, plank floor",
+   "says": "floor good; the box under the cot is a thin flat textured panel; trough and embers weak; pouch faceted",
+   "score": 72
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "cot end with rolled mat, lashed joints",
-   "says": "Study richer in soft folded roll and worn wood; our roll has hard hexagonal ends and the cot cover a uniform weave.",
-   "score": 90
+   "there": "cot end with lashings and a tied bedroll",
+   "says": "lashed frame good; bedroll is a low-polygon shell with a faceted spiral end and rope hoops standing off it in the air",
+   "score": 62
   }
  ],
- "whole_sha": "54592c4912508172ff7157ddf9f43f9b5564a46308e48d37fa05c9ec5b5a35f8"
+ "whole_sha": "bb835129c7f3a79b47f56c0172469ba2c72fa5b73041f159e1bbd6705d5e7914"
 }

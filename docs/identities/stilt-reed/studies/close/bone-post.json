@@ -7,13 +7,13 @@
   "skull-right.jpg"
  ],
  "renders_sha": [
-  "e55ce0ce1978eb55e828aed3b2022975d23555b3bce6f2636bcfbab55ba66a26",
-  "8975bd05d6a49e816f2b1e53d07ca5c573935b157dad81108ee27523b02f7983",
-  "bcbd2fa699b59df784c207466f41d91654be07956e0cf79c2fa9bf059faa1b88"
+  "59d85add7a9adf716a483cb7aad991e88d7fdc4500ce76f5df5b99325f4485e6",
+  "424611d8f1a9e03b839069d183210b6702c2bcf76f37677fa35419819f2421b7",
+  "1f3fcd9eca8962562bf9698a974b4bb6acc06839b765dbdf984547371b16aad9"
  ],
  "whole": {
-  "says": "Study richer: bone has depth and weathering, hide screens and clutter fuller, ground is wet trodden mud; ours ground is flat sand, bone and hide smoother and flatter.",
-  "score": 78
+  "says": "The skull, rib hall and camp are all there with good mass. The study has more relief and weathering in the bone, laced hides in the sockets, pointed teeth and a wet, broken ground; ours is smoother, with peg teeth and dry plain earth.",
+  "score": 72
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4.5
    ],
    "render": 1,
-   "there": "rib arches with rope lashings, spine and hung bone charms",
-   "says": "Ours has as many ribs and more hung pieces; bone is a smoother tube with drawn crack lines, less weathered grain.",
-   "score": 92
+   "there": "rib arches, lashings, spine spikes, hung charms",
+   "says": "About level in form and fullness. Study's lashings are real cords with trailing ends; ours are flat striped bands and the bone is blotchier.",
+   "score": 88
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.5
    ],
    "render": 1,
-   "there": "spine vertebrae with spikes, sawn end, lashed ribs, horns",
-   "says": "Study richer: ours vertebrae are flat faceted blocks with blunt knobs and a blank sawn end.",
-   "score": 80
+   "there": "vertebrae with spikes, blunt end, ribs, horns",
+   "says": "Study richer: each vertebra is knobbed and separate, the end has grain, the spikes are ridged. Ours is a blocky faceted bar with plain cones.",
+   "score": 70
   },
   {
    "square": "A3",
@@ -54,17 +54,17 @@
     4.5
    ],
    "render": 1,
-   "there": "crown of skull with horns, sockets with hide, cracks",
-   "says": "Study richer: ours horns are smooth unbanded cones and the crown has streaked, stretched texture with faint cracks.",
-   "score": 83
+   "there": "skull crown, brow ridges, horns",
+   "says": "Crown has form and cracks. Study's horns are banded; ours are smooth orange cones, and the crown edges are faceted.",
+   "score": 68
   },
   {
    "square": "A4",
    "shows": "trees only",
    "ours": null,
    "render": 1,
-   "there": "trees only",
-   "says": "not counted: free-standing trees",
+   "there": "",
+   "says": "Only free-standing trees, which are not counted.",
    "score": null
   },
   {
@@ -77,9 +77,9 @@
     8.8
    ],
    "render": 2,
-   "there": "ribs, weapon rack with banners and hide, brazier post, fire, sack",
-   "says": "Near equal in fittings; study has deeper wear on posts and hide, drying rack and stacked fire pit; ours flat hides and bare ground.",
-   "score": 87
+   "there": "rack with spears and banners, brazier post, fire pit, hide screen, ribs",
+   "says": "Nearly as full. Study's banners, logs and ground litter have more wear; ours banners are flat cut shapes and the ground bare.",
+   "score": 85
   },
   {
    "square": "B2",
@@ -91,9 +91,9 @@
     8.8
    ],
    "render": 2,
-   "there": "hide screens, one jar, bench, skull muzzle with spikes",
-   "says": "Study richer: ours has one jar and a bench against a table, casks, rolls and ropes; screens plain, muzzle spikes smooth cones.",
-   "score": 78
+   "there": "hide screens, cask, jar, bundles, table, muzzle with spikes",
+   "says": "Study richer in seams on the screens, small goods and a deeply layered muzzle. Ours bundles are soft blocks, spikes are smooth dark blades.",
+   "score": 72
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     8.2
    ],
    "render": 3,
-   "there": "great socket with laced hide patches, small hole, cracked bone",
-   "says": "Study far richer: ours hide is flat even orange with ruler-straight lacing, shallow, and a smooth lip; study has layered stained patches, depth and deep cracks.",
-   "score": 72
+   "there": "socket with hide strips laced over light, pitted bone",
+   "says": "Study richer: sewn patchwork, branching cracks, a second hollow and a crisp lip. Ours hides are flat dark sheets, the bone texture soft.",
+   "score": 64
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     7.8
    ],
    "render": 3,
-   "there": "snout with two nostril holes, cracks, pits",
-   "says": "Study richer: ours nostrils are shallow cups not open through, cracks painted on, speckle repeats, little moss.",
-   "score": 80
+   "there": "snout with two holes, cracks and pores",
+   "says": "Study has relief: ridged porous surface, open nostril with a bridge of bone, moss. Ours is a smooth slab with painted dots and lines and closed black holes.",
+   "score": 63
   },
   {
    "square": "C1",
@@ -133,9 +133,9 @@
     10
    ],
    "render": 1,
-   "there": "plank walk, mossy stone/bone lump, ground",
-   "says": "Study far richer: ours lump is a blurred blocky shape, ground flat pale sand with no wet or stones, planks with little grain.",
-   "score": 60
+   "there": "plank walk, a mossy bone end, mud, grass",
+   "says": "Study's planks show separate worn boards and wet ground. Ours planks are dim and flat, the bone end is crude with a smeared moss cap. Fern not counted.",
+   "score": 62
   },
   {
    "square": "C2",
@@ -147,9 +147,9 @@
     9.6
    ],
    "render": 1,
-   "there": "plank walk, jaw-end root, ground with grass",
-   "says": "Study far richer: ours ground is blank smooth sand, no mud, footprints or stones; only grass tufts.",
-   "score": 55
+   "there": "mud with pits and pebbles, grass, jaw end, planks",
+   "says": "Study's mud has footprints and thick tufts. Ours is grainy dry earth with sparse thin grass. Water not counted.",
+   "score": 68
   },
   {
    "square": "C3",
@@ -161,9 +161,9 @@
     10
    ],
    "render": 3,
-   "there": "teeth along jaw edge, grass",
-   "says": "Study richer: ours jaw underside is a blurred stretched texture, teeth plain cones stuck in with no gum sockets or stain.",
-   "score": 72
+   "there": "row of teeth under the jaw, a few tufts",
+   "says": "Study's teeth are sharp, curved and enamelled. Ours are stubby square-ended pegs with collars, in the same matte texture as the jaw; little grass.",
+   "score": 48
   },
   {
    "square": "C4",
@@ -175,10 +175,10 @@
     10
    ],
    "render": 3,
-   "there": "teeth along jaw edge, grass",
-   "says": "Study somewhat richer: ours teeth are well cracked but uniform pale cones, jaw texture blurred; no reeds.",
-   "score": 80
+   "there": "teeth under the jaw, bare earth",
+   "says": "Study's teeth taper to points from a defined gum line, with reeds. Ours are blunt pegs that look stuck on, over bare ground.",
+   "score": 52
   }
  ],
- "whole_sha": "b3214e17d1d28e6e642200f9715eb5dadcae5d02bd5ec51de379ed1b9c9b6477"
+ "whole_sha": "2b4b2c623bb49f486810f58a4726ba7b5011008feea2e19a06cc272380443037"
 }
