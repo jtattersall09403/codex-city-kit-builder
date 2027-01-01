@@ -140,12 +140,12 @@ def fibre(look=Fibre(), n=1024):
 FRINGE = .60                        # the thatch row's share that stays whole; below it, five tufts of loose ends
 
 
-def stock(mat):
-    """The sheet's rows for lite/cover.py and lite/craft.py."""
+def stock(mat, coat=False):
+    """The sheet's rows for lite/cover.py and lite/craft.py. coat=True: its thatch is laid by lite/reed.py, in round bundles whose lips wander."""
     from lite import craft
     r = rows()
     a, b = r['thatch']
-    return craft.Stock(mat, {**r, 'thatch': (a, a + (b - a) * (FRINGE - .015)), 'fringe': (a + (b - a) * (FRINGE + .002), b)}, METRES, 'fibre')
+    return craft.Stock(mat, {**r, 'thatch': (a, a + (b - a) * (FRINGE - .015)), 'fringe': (a + (b - a) * (FRINGE + .002), b)}, METRES, 'fibre', coat=coat)
 
 
 def sheet(look=Fibre(), n=1024):
