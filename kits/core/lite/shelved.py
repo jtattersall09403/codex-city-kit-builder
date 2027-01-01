@@ -17,7 +17,7 @@ import numpy as np
 CLEAR, WIDE, AREA, HIGH = .15, .12, .02, 2.3   # m over a top, m across it, m2 of it, m: over that nobody lays or takes anything
 SKIN = .03                                     # m a solid top may stand off the drawn one
 PITCH, BOARD, THIN = .02, .04, .03             # m: the grid, how thick a board is made, the thinnest slab worth a solid
-GOODS = re.compile(r'(?i)niche|window|light(?!er|house)|shel(f|ves)|sill|(?<!s)ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
+GOODS = re.compile(r'(?i)niche|window|(?<!f)light(?!er|house)|shel(f|ves)|sill|(?<!s)ledge|plinth|tray|basket|hangboard|cupboard|rack(?!et)|dresser|counter|table|desk|bench|stand(?!ard)|crate|stall|pier(?!ce)|banker|offering|altar|bin(?![a-z])|cart(?![a-z])|slab(?![a-z])')
 NEVER = re.compile(r'(?i)stair|step|ramp|rock|cliff|roof|floor|terrace|street|road|deck|vault|lod')
 
 
