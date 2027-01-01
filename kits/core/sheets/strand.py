@@ -84,7 +84,7 @@ def _wave(g, L, size, step):
     return np.interp(np.arange(L), np.linspace(0, L, k), g.normal(0, size, k))
 
 
-def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None):
+def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=None, tips=None, vary=.22):
     """Straw over a bed. tips: (x of the root in pixels, longest) for a fringe, whose stems all start together and end where they like."""
     ppm = n/METRES
     base = lin(np.array(look.straw))
@@ -97,7 +97,7 @@ def _straw(b, g, look, n, count, long=(.16, .5), r=(.9, 2.4), wild=.16, cell=Non
         q = np.arange(L)
         lump = float(clump[int(np.clip(y0, 0, b.t-1)), int(x0+L*.4) % n])
         line = y0+lean*q+g.normal(0, .10)*q*q/max(L, 1)+_wave(g, L, .8, 60)
-        c = base*np.clip(g.normal(1+.22*lump, .22), .35, 1.7)*(np.array((1, .93, .78)) if g.random() < .3 else 1)
+        c = base*np.clip(g.normal(1+.22*lump, vary), .35, 1.7+2*(vary-.22))*(np.array((1, .93, .78)) if g.random() < .3 else 1)
         c = _pale(c, g.uniform(0, .45))
         b.stem(g, x0, line, g.uniform(*r)*n/2048, (g.uniform(0, 7)+4.*lump+i/count*6)*n/2048, c)
 
@@ -169,7 +169,7 @@ def wattle(look=Strand(), n=2048):
             G[y:y+t] = .12+.10*ease(h, 0, .02)
         elif k == 'under':
             w = look.twig
-            _straw(b, g, look, n, round(3000*(1-.66*w)), (.16, .55), (1.7+1.5*w, 4.3+3.6*w), .13+.22*w)
+            _straw(b, g, look, n, round(3000*(1-.66*w)), (.16, .55), (1.7+1.5*w, 4.3+3.6*w), .13+.16*w, vary=.22+.20*w)
             c, h = _finish(b, n, look, 1+.8*w)
             if w: low = np.clip((h-np.percentile(h, 4))/max(np.ptp(np.percentile(h, (4, 80))), 1e-6), 0, 1); c = c*(1-w*.78*(1-low)**1.3)[..., None]          # what lies deep lies in the dark
         else:
