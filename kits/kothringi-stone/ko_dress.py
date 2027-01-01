@@ -297,15 +297,39 @@ def hanks(a, b, n=6, seed=0, L=.62):
     return m
 
 
+def woodpile(w=1.6, h=.8, seed=0, L=.62):
+    """Split billets stacked between two stakes, their cut ends toward -y, with bark and chips fallen before them. 30 triangles a billet."""
+    from lite import hearth as fires
+    from lite.grown import root
+    m, g = Mesh(), np.random.default_rng(seed)
+    z, k = .07, 0
+    while z < h:
+        x = -w/2+.07+(k % 2)*.06
+        while x < w/2-.05:
+            r = g.uniform(.050, .085)
+            y0, y1 = g.normal(0, .03), L+g.normal(0, .03)
+            a, b = np.array([x+r, y0, z+g.normal(0, .010)]), np.array([x+r+g.normal(0, .015), y1, z+g.normal(0, .012)])
+            root(m, [a, (a+b)/2+[0, 0, g.normal(0, .006)], b], r, r*.96, TIMBER, "beam0", None, np.array([.66, .56, .46])*g.uniform(.75, 1.1), seed=int(g.integers(1 << 30)), sides=6)
+            fires._butt(m, a, np.array([0, -1., 0]), r, TIMBER, 1.25*g.uniform(.8, 1.1))
+            x += 2*r*.97
+        z += .125
+        k += 1
+    for s in (-1, 1):
+        craft.member(m, (s*(w/2+.06), .12, -.2), (s*(w/2+.09), .12, h+.18), .07, .07, TIMBER, "beam1", arris=.012)
+    litter(m, (0, -.22, .008), w*1.1, .5, 34, seed)
+    m.solid((0, L/2, h/2), (w+.2, L, h))
+    return m
+
+
 def creel(L=.95, r=.17, seed=0):
     """A long fish trap of withies: its mouth at the origin, its tail hanging down."""
     m = Mesh()
     f = lambda t: r*(1.05-.35*t if t < .7 else .805-2.4*(t-.7))
-    for i in range(12):
-        a = i*math.tau/12
+    for i in range(15):
+        a = i*math.tau/15
         craft.rope(m, [(f(t)*math.cos(a+.5*t), f(t)*math.sin(a+.5*t), -L*t) for t in (0, .2, .45, .7, .9, 1.)], .008, OLD if i % 3 else NEW, sides=3, tail=False)
-    for t in (.01, .15, .3, .45, .6, .75, .88):
-        craft.rope(m, [(f(t)*math.cos(a), f(t)*math.sin(a), -L*t) for a in np.linspace(0, math.tau, 13)], .009, NEW, sides=3, tail=False)
+    for k, t in enumerate(np.r_[.0, .02, .04, np.arange(.10, .92, .058), .93, .95]):          # withies woven round the stakes, before one and behind the next
+        craft.rope(m, [((f(t)+.008*(-1)**(j+k))*math.cos(j*math.tau/30), (f(t)+.008*(-1)**(j+k))*math.sin(j*math.tau/30), -L*t+.004*math.sin(j)) for j in range(31)], .0075, NEW if k % 4 else OLD, sides=3, col=.72+.07*(k*7 % 5), tail=False)
     craft.rope(m, [(r, 0, 0), (0, 0, .26), (-r, 0, 0)], .008, NEW, sides=3, tail=False)
     return m
 

@@ -74,8 +74,8 @@ def cliff():
         g = np.clip(np.maximum(g, .7*np.exp(-np.clip(seamline(s)-z, 0, 9)/2.4)*(z < seamline(s))*np.clip(wave(P*[2.4, 1, .25], 1.4, 6)+.25, 0, 1)), 0, 1)[:, None]
         return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
     skin(m, ROCK, region, face, .62, tint=shade, grain=.5, near="far", slabs=10.)
-    stick(m, region.buffer(-.2), face, .30, False, shade, 7, ROCK, (.6, 2.2), (.10, .42))         # ledges and split blocks, large and small
-    stick(m, region.buffer(-.2), face, .55, False, shade, 8, ROCK, (.22, .7), (.05, .20))
+    stick(m, region.buffer(-.2), face, .11, False, shade, 7, ROCK, (.6, 1.9), (.08, .30))         # ledges and split blocks, large and small
+    stick(m, region.buffer(-.2), face, .25, False, shade, 8, ROCK, (.22, .6), (.04, .14))
     for h in holes:
         o = np.array(h.exterior.coords)[:-1]
         if Polygon(o).exterior.is_ccw is False:
@@ -173,6 +173,13 @@ def cliffgreen():
         top = float(topz(x0+w/2))-.1 if top == CH else top
         r = Rock(x0, w, max(top-7, .2), top-max(top-7, .2))
         L_.climber.spill(m, r, .1, w-.1, L_.LOOK, drop=drop, seed=i+3)
+        if i % 2 == 0 and w > 3:                             # thickest where the water comes down: a second fall of it, narrower and longer, in front of the first
+            L_.climber.spill(m, r, w*.22, w*.66, L_.LOOK, drop=min(drop*1.35, 6.6), seed=i+53)
+    g3 = np.random.default_rng(17)
+    for x in np.arange(-16.2, 16.3, .62):                    # ferns along the brow, leaning out over the drop
+        x = x+g3.normal(0, .2)
+        p = face(np.array(x), np.array(float(topz(x))-.05), .05)
+        DR.sprout(m, tuple(np.asarray(p).reshape(3)), g3.uniform(.45, .95), int(g3.integers(99)), (0, -.5), "fern")
     for i, (x0, high) in enumerate(((-16.2, 5.0), (11.2, 4.6), (-10.8, 3.0), (14.0, 6.0))):
         L_.climber.climb(m, Rock(x0, 3.4, 0, 8), 1.7, L_.LOOK, high=high, wide=2.6, seed=i+21)
     for i, (x0, drop) in enumerate(((-13.0, 5.5), (-7.2, 4.0), (-1.4, 4.6), (4.6, 3.8), (10.4, 5.0), (14.2, 6.5))):
@@ -262,6 +269,21 @@ def bellframe():
     return m
 
 
+def mineleaf():
+    """The old door of the mine: five hewn planks on two ledges and a brace, its hinge at the origin, standing open. It hangs by wire."""
+    m = Mesh()
+    for i in range(5):
+        x = .17+.335*i
+        craft.member(m, (x, 0, .06+.02*(i % 2)), (x, .0, 2.18-.03*(i % 3)), .325, .05, TIMBER, f"board{i % 4}", up=(0, 1, 0), seed=i, col=.72+.06*(i % 3))
+    for z in (.42, 1.72):
+        craft.member(m, (.02, -.055, z), (1.66, -.055, z), .15, .05, TIMBER, "beam1", up=(0, 1, 0), arris=.01, seed=3)
+        T.tie(m, (.03, 0, z), (0, 0, 1), .06, 3, .012)
+    craft.member(m, (.16, -.06, .50), (1.55, -.06, 1.62), .13, .045, TIMBER, "beam1", up=(0, 1, 0), arris=.01, seed=5)
+    craft.member(m, (-.02, 0, -.1), (-.02, 0, 2.4), .13, .13, TIMBER, "beam0", arris=.02, seed=7)
+    m.solid((.83, 0, 1.1), (1.7, .1, 2.2))
+    return m
+
+
 def props():
     """A huddle of old pit props stood on the turf and hung with every chime cast this year."""
     m, g = Mesh(), np.random.default_rng(12)
@@ -298,6 +320,8 @@ def build():
     S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.5, 1.0, BASE+z+.04, .1, "clay moulds")
     S.fire("forge", "forge", (x+.3, 1.7, BASE+z+.82), .85, "Forge", what="the casting fire")
     S.put("PropDoor", -13., -.55, BASE, 0, "the mine's mouth")
+    piece("MineLeaf", mineleaf); S.put("MineLeaf", -13.95, -.30, BASE, 1.15, "the mine's door, left open")
+    piece("WoodPile", lambda: DR.woodpile(1.7, .85, 3)); S.put("WoodPile", -16.0, -1.3, BASE, .10, "wood for the kilns"); S.put("WoodPile", -2.9, -8.3, BASE, .5, "wood for the kilns")
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
     S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
     S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("KilnCold", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")

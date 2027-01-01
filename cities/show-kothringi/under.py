@@ -135,7 +135,7 @@ def carved(name, scale=1.25):
     """A figure of ko_sculpt.py at the size of those who cut it, a quarter over life."""
     import ko_sculpt
     m = Mesh()
-    ko_sculpt.put(m, name, tall=None)
+    ko_sculpt.put(m, name, tall=None, col=np.array([.66, .68, .64]))
     for k, L in m.parts.items():
         m.parts[k] = [(P*scale, U, C, N) for P, U, C, N in L]
     m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])

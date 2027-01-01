@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import box, Polygon
 
-from ko_base import (TILES, UNDER, chips, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
+from ko_base import (COAL, TILES, UNDER, chips, BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
 from lite import cover
 
@@ -1024,6 +1024,8 @@ def kiln(r=1.25, seed=0, lit=False):
     L_ = np.array([[((r+q)*math.cos(a), (r+q)*math.sin(a), .75+z+.025*math.sin(a*7+seed)) for a in A] for q, z in ((.33, -.10), (.42, -.05), (.42, .05), (.34, .13), (.27, .17))])
     m.grid(CLAY, L_, np.stack(np.broadcast_arrays(np.linspace(0, 2., 33)[None], np.linspace(0, .1, 5)[:, None]), -1), .95)
     if lit:                                                  # the fire is deep in: its bed glows through the mouth
+        from lite import hearth as fires
+        fires.fire(m, (0, -r*.72, .04), .27, COAL, TIMBER, seed=seed, logs=3)
         m.quad("KoLamp", (-.62, -r*.62, .03), (.62, -r*.62, .03), (.55, -r*.5, .62), (-.55, -r*.5, .62), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (1., .55, .25))
     P_ = m.parts[CLAY]
     m.parts[CLAY] = [(P, U, np.clip(np.asarray(C)*np.array([.74, .54, .40]), 0, 1), N) for P, U, C, N in P_]
