@@ -183,7 +183,9 @@ def idol(h=5.2, pose='knees', lean=0., roll=0.):
     m = Mesh(); k = h/4.02; laid(m, 'god_bowl' if pose == 'bowl' else 'god_knees', k, below=.640 if pose == 'broken' else None)
     if pose == 'broken': R = random.Random(int(h*10)); block(m, (0, .26*k, 2.36*k), (.92*k, .80*k, .30*k), None, .05, 'd', R=R, rough=.45); block(m, (.08*k, .22*k, 2.62*k), (.60*k, .52*k, .20*k), rot(.3, .12), .05, 'd', R=R, rough=.6)          # what is left of the neck
     if abs(lean) > .5 or abs(roll) > .5:          # thrown down, it shows the underside of its block: that is cut with a guardian too
-        x0, y0, x1, y1 = look.PANEL[('keeper', 'serpent', 'tree')[int(h*10) % 3]]; lo, hi = m.bounds(); c_ = (lo[1]+hi[1])/2; w_, d_ = .80*(hi[0]-lo[0])/2*.92, .80*(hi[1]-lo[1])/2; m.quad('XanRelief', *[(sx*w_, c_+sy*d_, lo[2]-.012) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
+        x0, y0, x1, y1 = look.PANEL[('keeper', 'serpent', 'tree')[int(h*10) % 3]]; lo, hi = m.bounds(); c_ = (lo[1]+hi[1])/2; w_, d_ = .80*(hi[0]-lo[0])/2*.92, .80*(hi[1]-lo[1])/2; names = ('keeper', 'serpent', 'tree', 'maze'); gap = .025
+        for q_, (ax, ay) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
+            x0, y0, x1, y1 = look.PANEL[names[(q_+int(h*10)) % 4]]; X_ = sorted((ax*gap, ax*w_)); Y_ = sorted((ay*gap, ay*d_)); m.quad('XanRelief', *[(x, c_+y, lo[2]-.012) for x, y in ((X_[0], Y_[1]), (X_[1], Y_[1]), (X_[1], Y_[0]), (X_[0], Y_[0]))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .9)
     A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     for rows in m.parts.values():
         for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P @ A.T, UV, C, N @ A.T)

@@ -6,12 +6,12 @@
   "stair-street-1.jpg"
  ],
  "renders_sha": [
-  "b8fec072c476a74f6d7e1f8f182b0ca9fb4bda673a94da6a9d93be7c1965c936",
-  "3fbbbdbf853d9f2948ba35a8a8f7b183a35193cad4054a76ebd1da013ed51216"
+  "d919036bcca7332ec936d73dde12453870352079f297f7a124f05129af9de3ca",
+  "17989be33f34cc4aad3e10a1cc9cc1d2b60a8d7972570bcb14c9b17eaf65fd8a"
  ],
  "whole": {
-  "says": "arcade, frieze, vines and paving are near the study; near bays emptier, garden side is pale jumbled blocks with leaf cards instead of built beds",
-  "score": 86
+  "says": "arcade, frieze, creepers and paving are near the study; the garden side is pale loose block walls with gaps and an empty slot, and the near bays are thinner",
+  "score": 85
  },
  "squares": [
   {
@@ -20,13 +20,13 @@
    "ours": [
     0,
     0,
-    3.6,
-    2.8
+    4,
+    3
    ],
    "render": 1,
-   "there": "roof edge, coping, painted serpent frieze, trailing vines",
-   "says": "frieze, coping and vines as rich as the study, vines a little stringier",
-   "score": 95
+   "there": "coping, serpent frieze and long creeper over the edge",
+   "says": "level: deep coping, painted frieze, moss and hanging strands",
+   "score": 96
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     3.2
    ],
    "render": 1,
-   "there": "coping, frieze, striped cloth over the parapet, thick creeper, palm behind",
-   "says": "as full as the study; green awning absent but cloth and creeper stand for it",
+   "there": "parapet, frieze, striped cloth over the coping, thick creeper",
+   "says": "level: as layered as the study; no pole rail but a cloth instead",
    "score": 95
   },
   {
@@ -47,8 +47,8 @@
    "shows": "Only sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "only sky and trees",
+   "there": "nothing built",
+   "says": "only sky and free-standing trees, not counted",
    "score": null
   },
   {
@@ -56,51 +56,51 @@
    "shows": "Only sky and far trees",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "only sky and trees",
+   "there": "nothing built",
+   "says": "only sky and free-standing trees, not counted",
    "score": null
   },
   {
    "square": "B1",
    "shows": "Cooking bay: hung herb bunches, trestle table with crockery, benches, carved pillar, cauldron on a tripod over a stone-ringed fire with steam",
    "ours": [
-    0.9,
-    4.4,
-    3.4,
-    6.6
+    0.7,
+    3.0,
+    3.9,
+    7.4
    ],
-   "render": 2,
-   "there": "arcade with pillars, fire hearth, hung cloths, jars, table in shade",
-   "says": "study has a readable cooking bay, trestle table with crockery, cauldron on tripod over a stone ring; ours a plain hearth and sparse floor goods, thin clutter",
-   "score": 82
+   "render": 1,
+   "there": "cooking bay: pillar, hung gourds, barrel, sacks, fruit baskets, fire with a pan on a stem",
+   "says": "study richer in the hearth: a built stone ring and tripod against our pan on a single stem with a dark slab in front; pillar and wall level",
+   "score": 87
   },
   {
    "square": "B2",
    "shows": "Arcade: strings of peppers and herbs, hung baskets, two pillars, stacked firewood, woven baskets, jars, drying mat with fish, leaning loom frame, door",
    "ours": [
-    1.9,
-    2.8,
-    5.2,
-    8.4
+    3.4,
+    3.2,
+    5.6,
+    7.2
    ],
    "render": 1,
-   "there": "pillars, arcade, jars, a basket, firewood end, mat with fish, pole awning, ferns; loom far down",
-   "says": "study packs herbs, wall baskets, stacked logs, leaning loom and door at the front; ours near wall is bare and big ferns stand in the walkway",
-   "score": 80
+   "there": "pillar, plain ashlar wall, awning on poles, basket, jars far off",
+   "says": "study richer in fullness: stacked firewood, wall baskets, leaning frame and door close by; our near wall is bare behind an awning",
+   "score": 84
   },
   {
    "square": "B3",
    "shows": "Red awning with cloths, pole frame, stone planters full of broadleaf crops and gourds",
    "ours": [
-    4.0,
+    4.2,
     3.4,
-    8.0,
-    7.0
+    8.2,
+    6.8
    ],
    "render": 1,
-   "there": "pole awnings, stone planters, lamp post, plants, paving",
-   "says": "study has cloths hung to dry and full planted beds; ours planters are mostly bare pale blocks with a dark gap, no cloths",
-   "score": 78
+   "there": "awning on poles, rows of low stone block walls with ferns, palms",
+   "says": "study richer: full built beds and cloths drying; ours is mostly bare pale blocks, set askew, with an empty slot",
+   "score": 77
   },
   {
    "square": "B4",
@@ -108,55 +108,55 @@
    "ours": [
     6.6,
     4.8,
-    9.4,
-    7.0
+    9.6,
+    7.2
    ],
    "render": 1,
-   "there": "stone planter blocks, shrubs, grass, water",
-   "says": "ours blocks are pale loose boxes with a see-through dark slot and no trailing leaves over them",
-   "score": 82
+   "there": "block walls with ferns and grass, water beyond",
+   "says": "study richer: trailing leaves over shaped stone ends; ours loose pale blocks with a dark see-through slot",
+   "score": 77
   },
   {
    "square": "C1",
    "shows": "Flagstones with mossy joints, long slat mat with fish and bread, plant tufts, pillar base with ferns, indoor mat",
    "ours": [
-    0.4,
-    6.4,
-    4.3,
-    9.6
+    0.8,
+    6.2,
+    4.4,
+    9.2
    ],
    "render": 1,
-   "there": "flagstones with mossy joints, patterned mat with fish, pot, carved pillar base",
-   "says": "paving and moss equal; study has a fuller mat and weeds and ferns at the pillar base",
-   "score": 92
+   "there": "flagstones with mossy joints, woven mat with fish, firewood, pillar base, fern",
+   "says": "near level: paving and mat good; study has more weeds in joints and at the pillar base",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "Flagstones with moss and weeds in joints (puddles left out), a stone block fitting with ledge (the pitted cube, left out)",
    "ours": [
-    3.6,
-    5.8,
-    6.6,
-    9.6
+    3.8,
+    6.2,
+    7.2,
+    10
    ],
    "render": 1,
-   "there": "broad flagstones, moss in joints, ferns standing in the path",
-   "says": "paving is good but flatter and more even than the study worn wet slabs; few low weeds, no stone fitting",
-   "score": 90
+   "there": "flagstones, a large fern in the walk, a block wall end",
+   "says": "study paving is more worn and uneven, with low weeds; ours flatter and one big fern stands in place of the small growth",
+   "score": 91
   },
   {
    "square": "C3",
    "shows": "Low stone planter walls with stepped block ends, ferns in the gaps, mat with onions and leaves, ivy",
    "ours": [
-    5.9,
-    5.9,
-    8.7,
+    5.6,
+    5.8,
+    8.8,
     8.8
    ],
    "render": 1,
-   "there": "lamp post, fallen pale block, leaf cushions",
-   "says": "study has neat stepped planter walls, ferns in gaps and a mat of produce; ours is jumbled pale blocks and flat leaf cards",
-   "score": 74
+   "there": "jumbled long blocks, a slot showing frieze, planter corner",
+   "says": "study richer: neat stepped walls with ferns in the gaps; ours tilted blocks that gape and float, little growth between",
+   "score": 71
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     10
    ],
    "render": 1,
-   "there": "creeper mats and palm fronds over a stone rim",
-   "says": "study has a clear soil trough with rounded rim and distinct plants; ours no soil bed readable, flat leaf cards cover the stone",
-   "score": 72
+   "there": "planter with soil, shrub, grass and leaves, mossy rim",
+   "says": "near: soil and distinct plants read; study rim is thicker and better jointed, with ivy over it",
+   "score": 89
   }
  ],
- "whole_sha": "cd034f48f70100a105033fd7953b7079a91c6ee4d2b0158abf3a9decf6747669"
+ "whole_sha": "fccc2fd713e20430f6954063d89725430dcd0aebf68f6b5f08fad1d70496340f"
 }

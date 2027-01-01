@@ -4,163 +4,183 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "49caf779473d986384e2cf200d7f8b832344578594eeadc2962729fa48fad91c",
-  "b4eb333a92e306d9bcbe8815228cfb287f3054aba84ea6b21400a6631cde1468"
+  "4ff6674a8505b3d7ca61aa97646df107216081b6170b3e2c7087b693ef62df97",
+  "a619df4b81bde32c419f72b1db1869b9120e5a5832982a5161297dd35f8a2b5a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 91,
-   "says": "stone, frieze, niche and tub equal; fewer figures, jars and plants than the study, niche sparser"
+   "score": 86,
+   "says": "rich shell, niche, hearth and gourd line; study has thicker hung bunches, carved chest and chair, more goods and greenery"
   },
   {
    "render": 2,
-   "score": 89,
-   "says": "surfaces equal; big jar floats, far end thin, near ledge bare"
+   "score": 81,
+   "says": "full room, but flat feathers and gourds, a floating jar and thinner detail at the far end"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "frieze, hung line with gourd and jar, bunches",
-   "wrong": [],
+   "shows": "frieze, gourd line, hung slabs",
+   "wrong": [
+    "gourds on the line are smooth eggs with a speckle print and hard green and orange halves, and the feathers are stiff flat spikes"
+   ],
    "small": [
-    "stand-in: hung herbs and seed heads are flat dark slats and blades standing off their cords"
+    "stand-in: hanging bunches are flat blades and brown slabs on stiff string frames"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "ceiling, hung line with gourds, jar, bunches",
-   "wrong": [],
+   "shows": "gourd line with feathers and bottles",
+   "wrong": [
+    "gourds on the line are smooth eggs with a speckle print and hard green and orange halves, and the feathers are stiff flat spikes"
+   ],
    "small": [
-    "stand-in: hung herbs and seed heads are flat dark slats and blades standing off their cords"
+    "stand-in: hanging bunches are flat blades and brown slabs on stiff string frames"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "ceiling beam, tall basket hung, line of gourds",
+   "shows": "ceiling, hung basket, gourd line",
    "wrong": [],
    "small": [
-    "stand-in: hung herbs and seed heads are flat dark slats and blades standing off their cords"
+    "stand-in: hanging bunches are flat blades and brown slabs on stiff string frames"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "ceiling, frieze, line end on a peg, side wall",
+   "shows": "ceiling corner, cord end, right wall head",
    "wrong": [],
-   "small": []
+   "small": [
+    "wall texture smears along the right wall"
+   ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "ashlar and niche jamb",
+   "shows": "coursed wall and niche jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "niche with masks and turtle, woven hanging, chair, jar, shelves",
-   "wrong": [],
+   "shows": "niche with masks and candles, hanging, jar, chair",
+   "wrong": [
+    "the masks are cartoon green faces with ball eyes pinned on square plates, reading as toys rather than carved masks"
+   ],
    "small": [
-    "the three mask plaques are square tiles bolted flat, evenly spaced",
-    "stand-in: chair reads as a slatted park bench"
+    "woven hanging is flat as card",
+    "stand-in: chair is plain slats"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "shelves of wares, tub, plant box, window, hanging",
+   "shows": "far wall: shelves, trough, planter, window, hanging",
    "wrong": [],
    "small": [
-    "stand-in: pale bone-shaped things on the shelf read as dog bones",
-    "stand-in: ferns are flat bright blades"
+    "window is a flat grid of plain squares",
+    "stand-in: ferns are flat leaves"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "jars by the window wall, side wall",
+   "shows": "jars, window side wall, hanging",
    "wrong": [],
-   "small": []
+   "small": [
+    "hanging lies across the window reveal",
+    "wall texture smears at this angle"
+   ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "long chest against wall and mat",
+   "shows": "chest against wall",
    "wrong": [],
    "small": [
-    "stand-in: chest is a plain box with two hoops and a square tab"
+    "stand-in: chest is a long plain plank box with wire handles and a blank square for a lock"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "hearth kerb, posts, mat, chair legs",
-   "wrong": [
-    "the long pole across the hearth hangs over the fire with its free end resting on nothing one can see"
-   ],
+   "shows": "chest end, bench, mat, hearth stones",
+   "wrong": [],
    "small": [
-    "stand-in: pan is a plain disc, no ember bed under it"
+    "hearth stones are plain loose blocks with gaps",
+    "mat is a rigid flat slab"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "hearth kerb, mat, bed foot",
+   "shows": "hearth kerb, mats, bed foot",
    "wrong": [],
-   "small": []
+   "small": [
+    "kerb stones are identical plain blocks"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "wall foot kerb, mat, bed foot",
+   "shows": "wall foot, kerb, mat, pot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "frieze, line of hung things, hanging",
-   "wrong": [],
+   "shows": "frieze, gourd line, hanging top",
+   "wrong": [
+    "gourds on the line are smooth eggs with a speckle print and hard green and orange halves, and the feathers are stiff flat spikes"
+   ],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "line of gourds and jars, beam",
-   "wrong": [],
+   "shows": "gourd line with feathers and bottles",
+   "wrong": [
+    "gourds on the line are smooth eggs with a speckle print and hard green and orange halves, and the feathers are stiff flat spikes"
+   ],
    "small": [
-    "stand-in: hung herbs and seed heads are flat dark slats and blades standing off their cords"
+    "stand-in: hanging bunches are flat blades and brown slabs on stiff string frames"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "tall hung basket, hung bunches, ceiling",
-   "wrong": [],
+   "shows": "gourd line, hung basket, bunches",
+   "wrong": [
+    "gourds on the line are smooth eggs with a speckle print and hard green and orange halves, and the feathers are stiff flat spikes"
+   ],
    "small": [
-    "stand-in: hung herbs and seed heads are flat dark slats and blades standing off their cords"
+    "stand-in: hanging bunches are flat blades and brown slabs on stiff string frames"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "frieze and ashlar",
+   "shows": "wall head and frieze",
    "wrong": [],
-   "small": []
+   "small": [
+    "frieze and wall stretched at this angle"
+   ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "window surround and woven hanging",
+   "shows": "window with jamb blocks, woven hanging",
    "wrong": [],
    "small": [
-    "window jambs lean and do not sit square under the lintel"
+    "jamb blocks lean out of true and look loose"
    ]
   },
   {
@@ -168,65 +188,60 @@
    "square": "B2",
    "shows": "doorway, baskets, jar, mats",
    "wrong": [],
-   "small": [
-    "a flat strap-like thing lies on the floor by the door and cannot be read"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "far end: shelf with candles, bed, table, chair",
+   "shows": "far end: shelf, bed, chairs, windows",
    "wrong": [],
    "small": [
-    "far wall is thinly dressed"
+    "far wall shelf goods tiny and few"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "stone shelf with three large pots",
+   "shows": "pots on stone shelf",
    "wrong": [],
    "small": [
-    "stand-in: jars and pots are plain ringed solids"
+    "stand-in: pots are faceted with hard corners"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "pallet on a log frame",
+   "shows": "bed on log frame",
    "wrong": [],
    "small": [
-    "stand-in: sleeping pallets are flat stiff lozenges with no folds"
+    "stand-in: bedding is smooth flat pads"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "flags, mats, table leg",
+   "shows": "floor, mat, bench leg",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "low table, big jar, small jar, bundle",
+   "shows": "bench, big jar, small jar, kindling",
    "wrong": [
-    "the big jar hangs clear of the floor, no contact or shadow under its base"
+    "the big jar by the right wall hangs above the floor with nothing under it and no contact shadow"
    ],
-   "small": [
-    "stand-in: jars and pots are plain ringed solids"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "stone ledge with a blue gem and a wrapped thing",
+   "shows": "ledge with small things",
    "wrong": [],
    "small": [
-    "stand-in: gem is a flat blue chip, the wrapped thing a plain lump",
-    "ledge nearly bare"
+    "stand-in: a flat blue hexagon and a pale disc lie on the ledge"
    ]
   }
  ],
- "enough": "Two views from opposite ends show all four walls, ceiling, floor, niche, shelves, hearth, beds and hung lines large."
+ "enough": "The two views from opposite ends show all four walls, ceiling lines, niche, hearth, beds, shelves and floor large; the shell is strong, gourd line, masks and one jar fall short."
 }

@@ -116,7 +116,7 @@ def roots(h=2.44, wide=3.4, trunk=True, thick=1., foot=True, near=True, over=.10
         for i in range(n): x = wide*((i+.5)/n-.5)+R.uniform(-.12, .12); near = 1-abs(x)/(wide/2)*.6; grown.grip(m, F, (x, h-.02), S, r=(.055+.075*near)*thick, long=h*R.uniform(.95, 1.25), way=(.5*x/wide, -1), pull=(.15*x/wide, -1), seed=seed*17+i, forks=3, wander=.34, grip=.62, col=col, moss=.25, bounds=(-wide/2-.3, wide/2+.3, -.05, h+.1), head=.55+.25*near)
         m.solid((0, .7, h+1.), (.7, .7, 2.1))
     else:
-        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.42, grip=.45, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
+        for i, (x, r, q) in enumerate(((0., .15, 0), (.20, .09, 1), (-.26, .075, 2), (.52, .05, 3))): grown.grip(m, F, (x*(1 if seed % 2 else -1), h-.01), S, r=r*thick, long=h*1.12, way=(R.uniform(-.35, .35), -1), pull=(R.uniform(-.12, .12), -1), seed=seed*13+q, forks=4 if r > .08 else 2, wander=.30, grip=.12, col=col, moss=.15, bounds=(-wide/2, wide/2, .0, h+.05), head=over, near=near, hair=near)
         if foot: grown.spread(m, (R.uniform(-.1, .1), -.10, .02), S, r=.11*thick, n=4, long=min(1.3, wide*.45), ground=lambda x, y: 0., trunk=.08, seed=seed+3, col=col, facing=(-math.pi/2, 1.25))
         grown.hang(m, [(x, -.06, h-.05-R.uniform(0, .3)) for x in np.linspace(-wide*.32, wide*.32, 9)], S, long=.55, seed=seed, out=(0, -1, 0))
     return m

@@ -287,3 +287,4 @@ gone('CookEdge', 'jar'); gone('LampRooms', 'barrels-a'); next(r for r in ROOMS['
 gone('LampRooms', 'bed-3', 'sack-w', 'sack-b', 'casks', 'sacks'); next(r for r in ROOMS['LampRooms']['things'] if r['id'] == 'table')['put']['along'] = .52
 gone('WaterHall', 'ledge-urn-2')
 gone('IdolHall', 'bed')          # the gods lie where the leader slept
+gone('QuarryYard', 'grind')

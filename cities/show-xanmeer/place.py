@@ -129,7 +129,7 @@ class Place:
             a, b, c = T[:, 0], T[:, 1], T[:, 2]; e = (b[:, 1]-c[:, 1])*(a[:, 0]-c[:, 0])+(c[:, 0]-b[:, 0])*(a[:, 1]-c[:, 1]); k = abs(e) > 1e-9; a, b, c, e = a[k], b[k], c[k], e[k]; u = ((b[:, 1]-c[:, 1])*(px-c[:, 0])+(c[:, 0]-b[:, 0])*(py-c[:, 1]))/e; v = ((c[:, 1]-a[:, 1])*(px-c[:, 0])+(a[:, 0]-c[:, 0])*(py-c[:, 1]))/e; k = (u >= 0) & (v >= 0) & (u+v <= 1); z = (u*a[:, 2]+v*b[:, 2]+(1-u-v)*c[:, 2])[k]; z = z[z < below]; return float(z.max()) if len(z) else None
         for i in range(n):
             s = big*(1.05-.6*i/max(n-1, 1)); a, q = r.uniform(0, math.tau), r.random()**.6; px, py = x+q*w/2*math.cos(a), y+q*d/2*math.sin(a); Z = [z for z in (drop(px+ox*s, py+oy*s, under) for ox, oy in ((0, 0), (.3, 0), (-.3, 0), (0, .25), (0, -.25))) if z is not None]
-            if len(Z) < 4 or any(math.hypot(px-wx, py-wy) < .75+.7*s for wx, wy in way): continue
+            if len(Z) < 4 or max(Z)-min(Z) > .30*s+.05 or any(math.hypot(px-wx, py-wy) < .75+.7*s for wx, wy in way): continue
             self.put(ruins.fallen, (px, py, round(float(np.median(Z)), 3)), float(r.uniform(0, math.tau)), size=round(s, 2), seed=int(r.integers(1, 7))); k, at, yaw = self.refs[-1][:3]; c, s_ = math.cos(yaw), math.sin(yaw); M = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.]]); under = np.concatenate([under, *[row[0].reshape(-1, 3, 3) @ M.T+at for rows in MADE[k].parts.values() for row in rows]])
 
     def triangles(self, skip=()):

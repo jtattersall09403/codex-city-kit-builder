@@ -7,37 +7,37 @@
   "crocodile-light-10.jpg"
  ],
  "renders_sha": [
-  "b452dfa8fb6f4537708e3062f618e1212e46c6435cfda3bf468f489f0c8d2f16",
-  "6ff28c9be2469447b33987b49348a52c607d4237e59a8f6167ca82d362b823bd",
-  "8c4c9347175b1650a395d8110eddd2b9c1a85bb49b3843cd69e60893877289a7",
-  "fd44e23b8c4c8c3588caf2d9b2a3bcfaa55951e6a64f5537485796f286c8622d",
-  "f24a857f7020e656ddb03008a463a4738fa64706d71ee01b8eceae2f2d81068e"
+  "a088c17965781b12d6b5187e4f3728996100442460d30b28918996d3f4af1c43",
+  "7a5fa50bc3e84969f622db694ac731adea745031e77a219c99b24598dbd592c1",
+  "ee811dff5b3a4e31252929c55948bb98f8c3618f22df2bb6bb29771c677f50e1",
+  "27c1ca378c8734e2f01aeb71ad5af93de00e74ce094802c93b75a65db5053eea",
+  "b9f3eb88b10e21e7e6bdd38f9415cd1a9e921b3521b9e41c1efecb0a3d6720b2"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 82,
-   "says": "rich head and stairs; flat-card teeth and weed, plain balustrades, floating post caps"
+   "score": 87,
+   "says": "rich scaled head, friezes and steps; the study has cargo, lamp and more broken worn stone on the landing, and the teeth up close are flat"
   },
   {
    "render": 2,
-   "score": 85,
-   "says": "near the study; fewer goods and boats at the stair, head blocks less strongly jointed"
+   "score": 92,
+   "says": "same view, nearly as rich; study has more stacked cargo and lamp, boats with ribs and mooring ropes, fallen blocks on the ruin"
   },
   {
    "render": 3,
-   "score": 55,
-   "says": "inside the mouth is bare: smeared scale texture, card teeth, flat door"
+   "score": 68,
+   "says": "scaled tongue and throat masonry are fair; the palate is smooth stretched tubes and the teeth flat shards, far under the carving elsewhere"
   },
   {
    "render": 4,
-   "score": 80,
-   "says": "carved bands and teeth good at distance; undercroft flat, little dressing"
+   "score": 90,
+   "says": "scales, frieze, creeper and boat are good; little cargo or wear on the terrace"
   },
   {
    "render": 5,
-   "score": 62,
-   "says": "the back is a blank ashlar box"
+   "score": 91,
+   "says": "back tower is richly framed and coursed; terrace plain, the root weak"
   }
  ],
  "squares": [
@@ -51,17 +51,17 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "left eye mound and brow of the stone head",
+   "shows": "brow knob and snout of the stone head",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "snout top with scale carving",
+   "shows": "scaled snout end with nostril slits",
    "wrong": [],
    "small": [
-    "smooth lumpy outline, scales are a printed pattern"
+    "nostrils are thin flat slits"
    ]
   },
   {
@@ -74,74 +74,64 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "far shore, ferns and a fallen block",
-   "wrong": [
-    "fallen slab sits tilted on fern leaves with nothing under it"
-   ],
+   "shows": "sky, far shore, plants on the terrace",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "pillar, lower teeth, jaw side",
-   "wrong": [
-    "stone cap floats over its post: a strip of sky shows between cap and shaft"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "upper jaw, brazier, stair into mouth, turret, jars",
-   "wrong": [
-    "hanging weed under the upper jaw is a flat ragged card, cut like paper"
-   ],
+   "shows": "jaws with teeth, a stone post with a cap",
+   "wrong": [],
    "small": [
-    "bright white patch on the mouth ceiling with no visible lamp"
+    "teeth are flat-faced spikes"
    ]
   },
   {
    "render": 1,
+   "square": "B3",
+   "shows": "stair into the mouth, fire bowl, round tower, jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "B4",
-   "shows": "turret, two posts with caps",
-   "wrong": [
-    "stone cap floats over its post: a strip of sky shows between cap and shaft (right-hand block)"
-   ],
+   "shows": "tower, posts and far shore",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "carved quay edge, creepers, boat timber",
+   "shows": "water and the carved terrace rim with creepers",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "landing with hanging moss and a boat below",
+   "shows": "landing with hanging weed, a boat below",
    "wrong": [
-    "boat prow runs into the stonework under the landing"
+    "the hanging weed is a flat sheet of thin wavy strings, like torn netting stuck on the landing face"
    ],
-   "small": [
-    "moss is thin wiry strings in flat sheets"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "front stair and balustrade",
+   "shows": "landing steps and side slab",
    "wrong": [],
-   "small": [
-    "balustrade is a plain smooth plank of stone, its lower block offset with a gap"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "front stair and balustrade",
+   "shows": "landing steps and side slab",
    "wrong": [],
-   "small": []
+   "small": [
+    "one step edge has a loose sliver lifted from it"
+   ]
   },
   {
    "render": 2,
@@ -153,14 +143,14 @@
   {
    "render": 2,
    "square": "A2",
-   "shows": "top of the head",
+   "shows": "top of the head against the sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "snout tips",
+   "shows": "top of the head against the sky",
    "wrong": [],
    "small": []
   },
@@ -174,171 +164,161 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "ruined pier and fallen blocks",
-   "wrong": [
-    "loose block at the top of the ruined tower hangs off the coping with nothing under it",
-    "fallen blocks jut out over the water with no support"
-   ],
+   "shows": "ruined stub with plants, far shore",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "head, jaws, tower behind, planted quay",
+   "shows": "the head from the water, terrace with plants",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "snout, brazier, stair, turret, landing",
+   "shows": "head, tower, stairs, jars, boats",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "boat, far bank, low ruin",
+   "shows": "far shore, boat end, low ring in the water",
+   "wrong": [],
+   "small": [
+    "the low ring in the water is a very thin plain disc",
+    "stand-in: far shore is a flat brown band"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "ruined round base hung with creeper",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
-   "square": "C1",
-   "shows": "ruin edge with creeper",
-   "wrong": [],
-   "small": [
-    "creeper is identical leaf cards"
-   ]
-  },
-  {
-   "render": 2,
    "square": "C2",
-   "shows": "water and reflections",
+   "shows": "water reflection",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "water and reflections",
+   "shows": "water reflection, stair foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "water and reflections",
+   "shows": "open water",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "roof of the mouth, corner",
+   "shows": "underside of the upper jaw as stacked rounded bars",
    "wrong": [
-    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+    "the roof of the mouth is a few long smooth tubes with one blurred stretched surface: no palate ridges, scales or joints, reads as pipes or dough"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "roof of the mouth",
+   "shows": "underside of the upper jaw as stacked rounded bars",
    "wrong": [
-    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+    "the roof of the mouth is a few long smooth tubes with one blurred stretched surface: no palate ridges, scales or joints, reads as pipes or dough"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "roof of the mouth, corner",
+   "shows": "underside of the upper jaw as stacked rounded bars",
    "wrong": [
-    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes"
+    "the roof of the mouth is a few long smooth tubes with one blurred stretched surface: no palate ridges, scales or joints, reads as pipes or dough"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "roof of the mouth and tooth roots",
+   "shows": "jaw underside, a crack and tooth roots",
    "wrong": [
-    "scale texture smeared and stretched on the roof of the mouth, with hard straight seams between planes",
-    "tooth roots are bare overlapping flat planes poking through each other"
+    "smooth blurred slabs with razor-cut edges and an open slot between them over the teeth roots"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "upper teeth from inside",
+   "shows": "upper teeth over water",
    "wrong": [
-    "teeth are faceted flat slabs, like folded card, with knife edges and no root in the gum"
+    "upper teeth are hollow-looking flat prisms with paper-sharp edges and a second plane crossing them; they are not set in any gum"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "jaw hinge wall and door",
-   "wrong": [
-    "door is a flat dark brown panel, no planks, frame ironwork or handle to be read"
-   ],
-   "small": []
+   "shows": "throat wall and door",
+   "wrong": [],
+   "small": [
+    "throat wall sides are plain"
+   ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "door and jaw hinge wall",
-   "wrong": [
-    "door is a flat dark brown panel, no planks or handle",
-    "the mouth is bare: no goods, seats, offerings or lamps where people would go in"
-   ],
+   "shows": "throat wall and door",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "upper teeth from inside",
+   "shows": "upper teeth over water",
    "wrong": [
-    "teeth are faceted flat slabs, like folded card, with knife edges and no root in the gum"
+    "teeth are flat-faced shards that cross one another, cut like folded card"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "lower teeth, fern, paving",
+   "shows": "two lower teeth, ferns, paving",
    "wrong": [
-    "lower teeth are flat-faced shards standing on the paving, one with an open sliver at its foot"
+    "lower teeth are thin faceted shards with a loose flap at the foot, standing on the paving with no gum or socket"
    ],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "scaled tongue floor",
-   "wrong": [
-    "tongue and floor are a flat repeated scale print"
-   ],
+   "shows": "scaled tongue floor and throat wall foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "scaled floor and wall",
-   "wrong": [
-    "floor and wall are the same flat repeated scale print"
-   ],
+   "shows": "scaled tongue floor and wall foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "lower teeth, ferns, paving edge",
+   "shows": "lower teeth, ferns, paving",
    "wrong": [
-    "lower teeth are plain faceted cones with blunt cut tips"
+    "lower teeth are plain faceted cones stuck on the floor, mismatched planes showing at their edges"
    ],
    "small": []
   },
@@ -352,89 +332,85 @@
   {
    "render": 4,
    "square": "A2",
-   "shows": "snout tip and brow",
+   "shows": "snout against the sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "crown of the head",
+   "shows": "brow and crown of the head",
    "wrong": [],
-   "small": []
+   "small": [
+    "crown outline is jagged polygons"
+   ]
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "open sky and cloud",
+   "shows": "sky and the back tower top",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "posts on the landing",
+   "shows": "far shore and posts on the landing",
    "wrong": [],
-   "small": [
-    "posts stand alone with nothing between them"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "jaws, brazier, jars",
+   "shows": "open jaws from the side, fire bowl, jars",
    "wrong": [],
-   "small": [
-    "teeth read as flat triangles in profile"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "jaw hinge and rear tower",
-   "wrong": [
-    "plants at the foot of the wall are flat dark triangles"
-   ],
-   "small": []
+   "shows": "jaw hinge and side of the head, tower",
+   "wrong": [],
+   "small": [
+    "jaw hinge is a smooth curved tube"
+   ]
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "tower and far cliff",
+   "shows": "back tower edge and a far block in the water",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: far shore is a plain flat slab with vertical streaks"
+   ]
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "boat against the undercroft",
-   "wrong": [
-    "carved wall under the landing reads as a flat painted picture"
-   ],
+   "shows": "moored boat under the landing with hanging weed",
+   "wrong": [],
    "small": [
-    "boat has no mooring line"
+    "boat shows its whole hull to the keel and seems to rest on top of the water"
    ]
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "boat and carved quay band",
+   "shows": "terrace rim, boat bow, creeper",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "carved quay band",
+   "shows": "terrace rim and sun on water",
    "wrong": [],
-   "small": [
-    "glyph band is a repeated flat print"
-   ]
+   "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "quay end and creeper",
+   "shows": "terrace end and water",
    "wrong": [],
    "small": []
   },
@@ -448,7 +424,7 @@
   {
    "render": 5,
    "square": "A2",
-   "shows": "tower top and head crown",
+   "shows": "back tower cornice and crown of the head",
    "wrong": [],
    "small": []
   },
@@ -469,65 +445,61 @@
   {
    "render": 5,
    "square": "B1",
-   "shows": "far bank",
+   "shows": "far shore and water",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "back of the head: a square ashlar tower",
+   "shows": "back tower with a framed sun disc and a root",
    "wrong": [
-    "the whole back is one blank stone block wall, no relief, opening or growth: reads as a box, not a crocodile head"
+    "the root on the tower corner is a short flat dark clump stuck below the cornice, growing from nothing and gripping nothing"
    ],
-   "small": [
-    "stone texture is strongly blotched and repeats"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "side of jaws, landing with ferns and cask",
+   "shows": "side of head, terrace with ferns",
    "wrong": [],
-   "small": [
-    "stand-in: ferns sit on paving"
-   ]
+   "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "boat tip and low ruin",
+   "shows": "far shore, boat end, ring base",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "water and reflections",
+   "shows": "open water",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "quay band and reflection",
+   "shows": "terrace rim and reflection",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "quay band and reflection",
+   "shows": "terrace rim and reflection",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "water and reflections",
+   "shows": "open water",
    "wrong": [],
    "small": []
   }
  ],
- "enough": "Approach stair, water view from the study side, inside the mouth, the far side and the back show every face of the head and its landing."
+ "enough": "Five eyes from the stair, the water, inside the mouth, the side and the back show every face of the head, the mouth, the tower, the terrace and the landing."
 }

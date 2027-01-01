@@ -110,8 +110,9 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     if load == 'face':
         A = rot(.3, .04); q = block(m, end-(0, 0, .95), (.95, .34, .72), A, .04, '', R=R, rough=.12); hull(m, q); v0, v1, tall = look.BAND['glyph']; f = lambda x, z_, y=-.178: end+(0, 0, -.95)+A @ np.array((x, y, z_)); m.quad('XanTrim', f(-.42, .40), f(.42, .40), f(.42, .62), f(-.42, .62), [(.2, v0), (.2+.84*tall/.22/4, v0), (.2+.84*tall/.22/4, v1), (.2, v1)], .95)
         for s in (-1, 1):
-            for j in range(2): x = s*.27+.028*j; craft.rope(m, [f(x, -.022, 0.), f(x, -.02, -.19), f(x, .36, -.196), f(x, .735, -.185), f(x*.96, .752, 0.), f(x, .735, .185), f(x, .36, .196), f(x, -.02, .19), f(x, -.022, 0.)], .014, look.REED, sides=6, tail=False)
-            craft.rope(m, [f(s*.27, .752, 0.), (end+f(s*.27, .752, 0.))/2+(0, 0, .02), end+(0, 0, .02)], .016, look.REED, sides=6)
+            for j in range(2): x = s*.27+.036*j; craft.rope(m, craft.smooth_path([f(x, .0, 0.), f(x, .0, -.165), f(x, .03, -.182), f(x, .69, -.182), f(x, .727, -.16), f(x*.97, .735, 0.), f(x, .727, .16), f(x, .69, .182), f(x, .03, .182), f(x, .0, .165), f(x, .0, 0.)], .14), .019, look.REED, sides=6, tail=False)
+            craft.rope(m, [f(s*.27, .742, 0.), (end+f(s*.27, .752, 0.))/2+(0, 0, .02), end+(0, 0, .02)], .016, look.REED, sides=6)
+        for z_ in (.20, .235): craft.rope(m, craft.smooth_path([f(-.484, z_, -.10), f(-.46, z_, -.186), f(.46, z_, -.186), f(.484, z_, -.10), f(.484, z_, .10), f(.46, z_, .186), f(-.46, z_, .186), f(-.484, z_, .10), f(-.484, z_, -.10)], .16), .017, look.REED, sides=6, tail=False)
         craft.lashing(m, end-(0, 0, .01), (0, 0, 1), .05, .05, 3, .013, look.REED)
     if load == 'net':
         c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
@@ -155,13 +156,15 @@ def rubble(w=3.4, d=2.4, h=.55, n=190, seed=1):
     """What lies between great stones that fell from a height: a bank of broken stone in its own dust, deep in the middle, with pieces of every size bedded in it. Its foot is the floor; a man can walk over it."""
     from stones import noise
     from lite.hearth import lump
-    G_ = np.random.default_rng(seed); m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); nx, ny = max(6, round(w/.30)), max(6, round(d/.30)); X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx+1), np.linspace(-d/2, d/2, ny+1)); q = np.stack([X, Y, 0*X+seed], -1); r = np.sqrt((X/(w/2))**2+(Y/(d/2))**2); Z = h*np.clip(1-r, 0, 1)**.8*(1+.35*noise(q, 1.1).reshape(X.shape))+.05*noise(q, 3.5).reshape(X.shape)*(r < .95)-.02*(r >= 1); z = lambda x, y: float(np.interp(y, Y[:, 0], [np.interp(x, X[0], row) for row in Z]))
+    G_ = np.random.default_rng(seed); m = Mesh(); R = random.Random(f'rubble{w}{d}{h}{seed}'); nx, ny = max(8, round(w/.20)), max(8, round(d/.20)); X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx+1), np.linspace(-d/2, d/2, ny+1)); q = np.stack([X, Y, 0*X+seed], -1); r = np.sqrt((X/(w/2))**2+(Y/(d/2))**2); Z = h*np.clip(1-r, 0, 1)**.8*(1+.35*noise(q, 1.1).reshape(X.shape))+(.07*noise(q, 3.5).reshape(X.shape)+.06*noise(q, 8.).reshape(X.shape))*np.clip((1-r)*6, 0, 1)-.06*np.clip((r-.90)*8, 0, 1); z = lambda x, y: float(np.interp(y, Y[:, 0], [np.interp(x, X[0], row) for row in Z]))
     c = (.62+.25*noise(q, 2.).reshape(X.shape))[..., None]*np.array([.80, .74, .62]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X/1.1, Y/1.1], -1), np.clip(c, .1, 1), True)
     for i in range(n):
         a, k = R.uniform(0, math.tau), R.random()**.6*.97; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = .07+.42*R.random()**3.2*(1.1-.5*k)
         if s < .17: lump(m, np.array((x, y, z(x, y)+s*.15)), (s*R.uniform(.5, .8), s*R.uniform(.4, .6), s*.36), SLAB, None, G_, R.uniform(.55, 1.), 6); continue
         block(m, (x, y, z(x, y)-s*.16), (s*R.uniform(.9, 1.7), s*R.uniform(.7, 1.1), s*R.uniform(.45, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.10, 'd' if s < .2 else '', SLAB if R.random() < .75 else 'XanRock', R.uniform(.68, 1.08), R, .42)
-    hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.30)
+    for i in range(int(w*d*26)):                                # the small stuff, sharp and of every size, over all of it and out past its edge
+        a, k = R.uniform(0, math.tau), R.random()**.5*1.06; x, y = k*w/2*math.cos(a), k*d/2*math.sin(a); s = R.uniform(.03, .11); block(m, (x, y, max(z(x, y), 0)-s*.2), (s*R.uniform(.8, 1.9), s*R.uniform(.6, 1.1), s*R.uniform(.4, .8)), rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)), s*.16, 'kd', SLAB if R.random() < .5 else 'XanRock', R.uniform(.5, 1.05), None, .0)
+    hull(m, [(x*w/2, y*d/2, 0) for x in (-.8, .8) for y in (-.8, .8)]+[(x*w/2, y*d/2, h*.62) for x in (-.35, .35) for y in (-.35, .35)]); return weather(m, damp=.4, green=.06)
 
 
 def sledge(L=1.9, w=.85, load=True, seed=1):
@@ -174,8 +177,8 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
         q = block(m, (.01, .04, .30), (.66, 1.04, .36), rot(.03), .035, '', R=R, rough=.14, tone=.92); hull(m, q); q = block(m, (-.02, .0, .655), (.58, .76, .28), rot(-.05), .045, '', R=R, rough=.24, tone=1.02); hull(m, q); v0, v1, tall = look.BAND['glyph']
         for g in (-1, 1): k = tall/.26/4; m.quad('XanTrim', *[(.01+g*.338, .04-g*(-y_)*.44, z_) for y_, z_ in ((-1, .35), (1, .35), (1, .61), (-1, .61))], [(.1, v0), (.1+.88*k, v0), (.1+.88*k, v1), (.1, v1)], .95)
         k = tall/.24/4; m.quad('XanTrim', (-.27, -.487, .36), (.29, -.487, .36), (.29, -.487, .60), (-.27, -.487, .60), [(.4, v0), (.4+.56*k, v0), (.4+.56*k, v1), (.4, v1)], .95)
-        for i in range(84): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.16, .30); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .022, .012, look.REED, 'thatch', col=R.uniform(.8, 1.1))      # the straw it is bedded in
-        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.37, y, .36), (-.355, y, .64), (-.33, y+.02, .90), (-.24, y, .955), (0, y, .96), (.24, y, .955), (.31, y-.02, .90), (.36, y, .64), (.375, y, .36), (.43, y, .17)], .2), .017, look.REED, tail=False)
+        for i in range(170): x, y = R.uniform(-.44, .44), R.uniform(-.62, .66); a = R.uniform(-.5, .5)+(math.pi/2 if R.random() < .5 else 0); l = R.uniform(.07, .16); z_ = .205+.07*R.random()*(1-abs(x)); craft.bent(m, [(x-l*math.cos(a), y-l*math.sin(a), z_-.02), (x, y, z_+.025), (x+l*math.cos(a), y+l*math.sin(a), z_-.03-.05*R.random())], .011, .007, look.REED, 'thatch', col=np.array((1.15, 1.0, .62))*R.uniform(.75, 1.15))      # the straw it is bedded in
+        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.43, y, .17), (-.342, y, .315), (-.338, y, .645), (-.322, y, .675), (-.328, y, .915), (-.300, y, .948), (.255, y, .948), (.284, y, .915), (.292, y, .675), (.348, y, .645), (.358, y, .315), (.43, y, .17)], .12), .017, look.REED, tail=False)
     return m
 
 

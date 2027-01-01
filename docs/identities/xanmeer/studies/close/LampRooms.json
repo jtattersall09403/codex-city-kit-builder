@@ -6,182 +6,182 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "8cb84e7fc076c31a88142471aa7effe49823a16bc4884ab9841b09bdd4e1cba1",
-  "4a82d02e3427ae5ca9e84243a1d1f0faf822548146dcb75a0f5ef9fd6ef53e9e"
+  "479e8f032b7d1c856177a6926127b6b0264ef9075fc19c1368cbf0377b72cdae",
+  "f87427cc5c742d218c977bba66db6b0a20097fa1c428a6c32739203615f83337"
  ],
  "whole": {
-  "score": 35,
-  "says": "the render is taken from behind a near surface that fills some 70 per cent of the frame; no shaft, hoist, net or table can be seen"
+  "says": "Walls and frieze are fully the study equal; the room is barer (left wall and floor, niche, bench without cloth or bundles), ceiling and bowl stand plainer",
+  "score": 89
  },
  "squares": [
   {
    "square": "A1",
    "shows": "hanging lantern on a hook, painted glyph frieze with moulding, ashlar blocks",
    "ours": [
-    0,
-    0.8,
-    2.8,
-    3.5
+    2.6,
+    1.2,
+    5,
+    3.4
    ],
-   "render": 2,
-   "there": "stepped frieze and ashlar",
-   "says": "study's glyph tiles are in deeper relief and varied; ours is a flat repeated zigzag band",
-   "score": 90
+   "render": 1,
+   "there": "glyph frieze, hung lantern, blocks, beam, net",
+   "says": "frieze deeper cut and as rich; lantern is a stand-in",
+   "score": 98
   },
   {
    "square": "A2",
    "shows": "dark ceiling slab, glyph frieze, niche lintel, timber hoist beam and rope",
    "ours": [
-    5.8,
-    0,
-    8.6,
-    3.4
+    3.3,
+    1.4,
+    6.4,
+    3.6
    ],
-   "render": 2,
-   "there": "ceiling beam, slab, frieze, hung lantern",
-   "says": "no timber hoist beam and rope here; frieze is a thin repeated zigzag and the ceiling broad and plain",
-   "score": 88
+   "render": 1,
+   "there": "ceiling, frieze, niche lintel, net, lantern",
+   "says": "frieze and lintel equal; ceiling slab a little plainer and more uniform",
+   "score": 95
   },
   {
    "square": "A3",
    "shows": "hoist pulley with lashing and rope, shaft opening, frieze, wall",
    "ours": [
-    3.6,
+    3.2,
     0,
-    6.4,
-    3
+    6.8,
+    2.8
    ],
-   "render": 2,
-   "there": "carved slab hung on two blocks, chain, stair",
-   "says": "carving is rich, but no pulley, lashing or rope: the slab hangs on plain brown blocks",
-   "score": 82
+   "render": 1,
+   "there": "beam with lashing, slung net of cargo, frieze",
+   "says": "another hoist, as well made; no pulley wheel readable",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "glyph frieze large with colour, ceiling, big wall blocks",
    "ours": [
     7.1,
-    0.7,
+    0.4,
     10,
     3.4
    ],
    "render": 1,
-   "there": "glyph frieze, ceiling, big ashlar",
-   "says": "level: same frieze and wall; ours shows a faint tile grid",
-   "score": 97
+   "there": "large painted glyph frieze and big blocks",
+   "says": "equal: relief, paint and joints",
+   "score": 99
   },
   {
    "square": "B1",
    "shows": "laid table with bottles and dishes, stool, net, barrel, crate of straw, pinned papers",
    "ours": [
-    0,
-    2.2,
-    3,
-    5.4
+    2.8,
+    3.9,
+    4.9,
+    6.6
    ],
-   "render": 2,
-   "there": "ashlar wall and stair",
-   "says": "wall as good; table, crate and net are stand-ins or the game's own",
-   "score": 96
+   "render": 1,
+   "there": "niche sill, table, stools, wall (wares are stand-ins)",
+   "says": "wall masonry equal; table and wares not counted; no papers or net beside it",
+   "score": 95
   },
   {
    "square": "B2",
    "shows": "niche of statuettes and cups, maps, blades and cloak, lantern on crate, casks on rack, basket, hammock, mats",
    "ours": [
-    7.3,
     3,
-    9.4,
-    5.6
+    3,
+    6,
+    6.2
    ],
-   "render": 2,
-   "there": "niche frame with pots on a wall",
-   "says": "niche frame is plain blocks set askew, without the study's clean mouldings; its contents not counted",
-   "score": 90
+   "render": 1,
+   "there": "carved niche, peg board, rope, barrels",
+   "says": "niche frame richer; niche holds little and its back is blank",
+   "score": 94
   },
   {
    "square": "B3",
    "shows": "cargo net on rope full of goods, bench with cloth, tied bundles, rolled matting, fire bowl",
    "ours": [
-    7,
-    4.2,
-    9.6,
-    7.4
+    5.6,
+    4.9,
+    8.6,
+    8
    ],
    "render": 1,
-   "there": "brazier, wall and plinth ledge",
-   "says": "no cargo net, no bench with cloth, no bundles: the wall stands over bare floor",
-   "score": 40
+   "there": "sacks and bales on a long stone bench, fire bowl",
+   "says": "sacks equal; bench is rounded soft blocks with no cloth or crisp edge, less than the study coursed bench",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "fire bowl on pedestal, ashlar wall, cask, bundle",
    "ours": [
-    7,
-    3,
+    7.4,
+    4.2,
     10,
-    7
+    9.2
    ],
    "render": 1,
-   "there": "brazier on pedestal, ashlar wall",
-   "says": "level; cask not counted",
-   "score": 97
+   "there": "fire bowl on a stack of slabs, wall",
+   "says": "wall equal; the bowl stand is a skewed slab on plain faceted blocks, bowl coarser than the study turned bowl on a squared pedestal",
+   "score": 82
   },
   {
    "square": "C1",
    "shows": "roped bale, coil of rope, crate, net, flagstones",
    "ours": [
     0,
-    6.6,
+    6.4,
     3,
     10
    ],
-   "render": 2,
-   "there": "mossed flagstones and stair foot",
-   "says": "floor is level; bale, coil and crate not counted",
-   "score": 97
+   "render": 1,
+   "there": "floor flags, reed mat, wall foot",
+   "says": "flags as deep and worn; the mat is a flat mesh sheet",
+   "score": 93
   },
   {
    "square": "C2",
    "shows": "shaft curb and worn flagstones",
    "ours": [
-    2.4,
-    6.6,
-    5.4,
+    1.6,
+    6.4,
+    4.6,
     10
    ],
-   "render": 2,
-   "there": "flagstones and fallen stones",
-   "says": "floor level, but no shaft curb in view and the fallen stones are soft plain bricks",
-   "score": 93
+   "render": 1,
+   "there": "shaft curb, mat, flags, boards poking from the shaft",
+   "says": "curb as good but the mat overlaps it and stray boards and a post stick into the opening",
+   "score": 88
   },
   {
    "square": "C3",
    "shows": "shaft curb, flagstones with moss in the joints, wet shine",
    "ours": [
-    5.2,
+    5.4,
     6.4,
     8.2,
-    9.8
+    10
    ],
-   "render": 2,
-   "there": "wet worn flagstones",
-   "says": "floor level; no shaft curb in view",
-   "score": 95
+   "render": 1,
+   "there": "curb, ladder, sacks, flags with moss",
+   "says": "flags flatter, even moss carpet, no wet shine or broken relief of the study",
+   "score": 91
   },
   {
    "square": "C4",
    "shows": "bed with woven cover and bolster, cask, chair back, flagstones",
    "ours": [
-    7.1,
-    6.6,
-    10,
-    10
+    6.2,
+    6,
+    9,
+    9
    ],
    "render": 1,
-   "there": "flagstones and pallet",
-   "says": "level; bedding is a stand-in",
-   "score": 100
+   "there": "sacks, bowl stand, flags",
+   "says": "floor shows less broken relief than the study; bedding not counted",
+   "score": 92
   }
  ],
- "whole_sha": "cfb1ca6fe9f229b15e54050fc4e0aba974b0695f2f291ed1a4d36472da6e8815"
+ "whole_sha": "d2c227f767e1ce44a7b4c2bc4802056ef4ee04a1564da811ace9c6d9f4b88226"
 }

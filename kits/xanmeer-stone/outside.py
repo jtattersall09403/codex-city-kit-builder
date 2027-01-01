@@ -367,7 +367,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .5)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .74)
-        m.quad('XanRock', *[(*(a+d*x-nn*.05), zz) for x, zz in ((-.2, -.05), (Q+.2, -.05), (Q+.2, h), (-.2, h))], None, .40)      # what is behind the joints
+        m.quad('XanRock', *[(*(a+d*x-nn*.05), zz) for x, zz in ((-.2, -.05), (Q+.2, -.05), (Q+.2, h), (-.2, h))], None, .78)      # what is behind the joints
         if wedges:
             x0 = R.uniform(.3, .5)*Q
             for w in range(6):
