@@ -8,14 +8,14 @@
   "steps-under.jpg"
  ],
  "renders_sha": [
-  "fd724c588d46d00cee61a23038b1c1d7541146502f1f17b5e2bc44526055b320",
-  "54c4fe664ce5d11507e93ef1551a5d3ce672e994dda56c1369bef79971e4b99c",
-  "f3031032c2b10ee238cf8ce5a8d9cbf570f0cef0108fedfbef51981b095c8ace",
-  "2dc33f8c655540fd1e8c3b6ed488aa481e55d504dfdcc1d801920e2af6087d30"
+  "4af54d3efccd9c71991bd2f9c86b560578cdc7f246ef3d9c0329cf84259e36d4",
+  "3aacb0983e6005f3c6309268891f241ac025376ec55fcc848ad72c4379703da1",
+  "54d05f471f1981c04da09aba766080bace696c2a7bb84e0b65503bffb3fa9d19",
+  "3039ce73cf841050f208b4fa03aacd856835345c7a2d3d7209d4331d2c097d53"
  ],
  "whole": {
-  "says": "Buildings, stilts, stall and boats equal the study. Short: the drowned torso statues are lumpy wavy-ribbed blobs, the foreground blocks are plain smooth cuboids, and the drowned walls from below are flat and bare.",
-  "score": 93
+  "says": "Buildings, stilts, stall, boats and statues equal the study. Poorer: the foreground stone blocks are plain, like-shaped cuboids against irregular rocks, and the drowned ruin from below is bare of rubble and varied growth.",
+  "score": 95
  },
  "squares": [
   {
@@ -28,8 +28,8 @@
     2.2
    ],
    "render": 2,
-   "there": "tower thatch eave, wall, shutter",
-   "says": "Thatch courses, soffit and plaster fully equal. Sky not counted.",
+   "there": "tower thatch eave, soffit, plaster wall, shutter",
+   "says": "Thatch courses, soffit and plaster as rich as the study or richer. Sky not counted.",
    "score": 100
   },
   {
@@ -57,7 +57,7 @@
    ],
    "render": 1,
    "there": "thatch cone with finial",
-   "says": "Layered fringed thatch as rich; finial reads the same.",
+   "says": "Layered fringed thatch and finial as rich as the study.",
    "score": 99
   },
   {
@@ -79,9 +79,9 @@
     9.2
    ],
    "render": 2,
-   "there": "deck edge with patterned jars, rail, netting, stilts, mooring post",
-   "says": "Jars, rail, net and lashed stilts equal. Tree and far bank not counted.",
-   "score": 98
+   "there": "deck with patterned jars, rail, netting, stilts, mooring post",
+   "says": "Deck pieces equal, jars painted and netting present; tree and bank not counted.",
+   "score": 100
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     9.4
    ],
    "render": 2,
-   "there": "tower, stilted deck with braces and laundry, reed hut wall and door, brick ruin",
-   "says": "Stilts, deck and tower equal. Ours brick ruin is a straighter block with a plain round hole and square opening, less broken edge and plaster than the study's arched ruin; the hut wall is an even reed sheet. Lamp glow not counted.",
-   "score": 95
+   "there": "tower, stilted deck, braces, hut wall and door, brick ruin with round opening",
+   "says": "Equal: same depth of timber, cloths, plaster and brick; light not counted.",
+   "score": 99
   },
   {
    "square": "B3",
@@ -107,9 +107,9 @@
     9.8
    ],
    "render": 3,
-   "there": "deck with hung cloths, pots, carved post, stair, stone column, ruin",
-   "says": "Carved post, column, stair and deck equal or richer.",
-   "score": 97
+   "there": "deck with cloths and pots, carved post, stair, stone column, ruin",
+   "says": "Ours as rich; post and column carving a little richer than the study.",
+   "score": 100
   },
   {
    "square": "B4",
@@ -121,9 +121,9 @@
     8.4
    ],
    "render": 3,
-   "there": "awning stall, woven counter, baskets, fish drying rack, posts, pink ruin",
-   "says": "Stall, counter, baskets and posts equal. Ours fish are one silver shape repeated in flat rows against the study's varied clustered catch.",
-   "score": 95
+   "there": "stall with awning, woven counter, baskets, fish drying rack, lamps, pink ruin",
+   "says": "Ours as full or fuller than the study stall and rack.",
+   "score": 100
   },
   {
    "square": "C1",
@@ -135,9 +135,9 @@
     8.0
    ],
    "render": 4,
-   "there": "drowned ashlar wall top, fallen blocks, weeds, seen from below",
-   "says": "Study has mossy slabs, a boulder and weed tufts with soft worn edges. Ours is a sheer wall of even blocks, lower courses nearly blank; weeds are flat dark triangle cards and the left broken stone looks like folded sheets.",
-   "score": 74
+   "there": "submerged masonry wall with capstones and hanging weed blades, seen from below",
+   "says": "Ours has coursed blocks with pitted faces; poorer in what lies about: one kind of flat black leaf blade in rows, no stones or plants on the bed, which is lost in murk.",
+   "score": 90
   },
   {
    "square": "C2",
@@ -149,9 +149,9 @@
     8.6
    ],
    "render": 4,
-   "there": "drowned walls of coursed blocks with weeds, seen from below",
-   "says": "Study has slab-topped foundation walls, rubble, moss and grass on a pebbled bed. Ours upper blocks are good but the faces below are flat with thin scored joints, no rubble, moss or bed detail; weeds are thin flat blades.",
-   "score": 76
+   "there": "submerged coursed walls with capstones, weed blades, dim rubble below",
+   "says": "Study has slabs, loose rocks, weed clumps and silt bed in view; ours is sheer repeated block courses, flat black blade tufts at one height, rubble barely seen, no post stumps or slabs.",
+   "score": 87
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     10
    ],
    "render": 3,
-   "there": "moored rowing boat, rope, stone column, carved post",
-   "says": "Boat, rope and column equal. Drowned stones are judged in C1 and C2.",
-   "score": 99
+   "there": "stone column, carved post, moored boat with rope",
+   "says": "Boat, column and rope equal or richer; the sunken stones are judged from below.",
+   "score": 100
   },
   {
    "square": "C4",
@@ -178,9 +178,9 @@
    ],
    "render": 3,
    "there": "plank steps into water, long boat, dock posts",
-   "says": "Steps, boat and posts equal. Drowned rocks not counted here.",
-   "score": 98
+   "says": "Steps, boat and posts equal in grain and wear; sunken rocks judged from below.",
+   "score": 100
   }
  ],
- "whole_sha": "3352eef0f3f0e335a47218460b49a16210ef87e34a41cecb25bea2fc62afcfed"
+ "whole_sha": "674dae320e3c881bbe7a2350290b5fb21cfbe6692e16aee55efbbc079871571c"
 }
