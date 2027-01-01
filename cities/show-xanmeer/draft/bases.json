@@ -3119,19 +3119,6 @@
   ],
   "piece": "flags"
  },
- "ARGXanFlags8038": {
-  "model": "Argonia\\Xanmeer\\ARGXanFlags8038.nif",
-  "sig": "STAT",
-  "obnd": [
-   -3,
-   -3,
-   -4,
-   1027,
-   387,
-   1
-  ],
-  "piece": "flags"
- },
  "ARGXanFlagsDCA4": {
   "model": "Argonia\\Xanmeer\\ARGXanFlagsDCA4.nif",
   "sig": "STAT",
@@ -9125,31 +9112,31 @@
   ],
   "piece": "scree"
  },
- "ARGXanSerpent0943": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpent0943.nif",
+ "ARGXanSerpentStack068F": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStack068F.nif",
   "sig": "STAT",
   "obnd": [
-   -54,
+   -55,
    -113,
    0,
    54,
-   53,
+   55,
    322
   ],
-  "piece": "serpent"
+  "piece": "serpent_stack"
  },
- "ARGXanSerpent76D4": {
-  "model": "Argonia\\Xanmeer\\ARGXanSerpent76D4.nif",
+ "ARGXanSerpentStackCBAB": {
+  "model": "Argonia\\Xanmeer\\ARGXanSerpentStackCBAB.nif",
   "sig": "STAT",
   "obnd": [
    -54,
    -113,
    0,
-   54,
-   52,
+   55,
+   55,
    322
   ],
-  "piece": "serpent"
+  "piece": "serpent_stack"
  },
  "ARGXanShade0273": {
   "model": "Argonia\\Xanmeer\\ARGXanShade0273.nif",
@@ -9527,6 +9514,32 @@
    27
   ],
   "piece": "sledge"
+ },
+ "ARGXanSplitFlags363E": {
+  "model": "Argonia\\Xanmeer\\ARGXanSplitFlags363E.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   515,
+   387,
+   1
+  ],
+  "piece": "split_flags"
+ },
+ "ARGXanSplitFlagsC422": {
+  "model": "Argonia\\Xanmeer\\ARGXanSplitFlagsC422.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -3,
+   -4,
+   515,
+   387,
+   1
+  ],
+  "piece": "split_flags"
  },
  "ARGXanStarTableA712": {
   "model": "Argonia\\Xanmeer\\ARGXanStarTableA712.nif",
@@ -11014,12 +11027,12 @@
   "model": "Argonia\\Xanmeer\\ARGXanStrangler5E56.nif",
   "sig": "STAT",
   "obnd": [
-   -57,
-   -67,
+   -63,
+   -74,
    -140,
    219,
-   122,
-   363
+   126,
+   364
   ],
   "piece": "strangler"
  },

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall eighth room record clear with two landing solids. Build, inspect changed pictures, then compare.
+**In hand** — WaterHall eighth build written. Fresh review under way for four changed views. Next compare to the study if clear.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
