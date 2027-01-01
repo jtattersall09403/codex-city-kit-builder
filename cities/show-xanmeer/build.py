@@ -5,6 +5,7 @@ NIFLY names nifly's folder. Scenes lie OFFSET metres apart on one ground; one me
 import hashlib
 import json
 import math
+import multiprocessing as mp
 import shutil
 import sys
 
@@ -58,14 +59,16 @@ def lay(P, name, folder, o=None):
     (folder/'room.json').write_text(json.dumps(r, separators=(',', ':')).replace('},{', '},\n{')+'\n'); return bad
 
 
+def _one(name):
+    """A room or an open space laid and checked, by a worker of its own."""
+    return name, lay(scenes.get(name)[0], name, D/'rooms'/name) if name in scenes.ROOM else lay(scenes.space(name), name, D/'outdoors'/name, OFFSET[scenes.SPACES[name][0]])
+
+
 def main(argv):
-    only = [a for a in argv if a != 'records']; n = 0
-    for name in scenes.ROOM:
-        if only and name not in only: continue
-        bad = lay(scenes.get(name)[0], name, D/'rooms'/name); n += len(bad); print(f'{name}: {len(bad)} faults'); [print('  ', b[:230]) for b in bad]
-    for name, sc in scenes.SPACES.items():
-        if only and name not in only: continue
-        S = scenes.space(name); bad = lay(S, name, D/'outdoors'/name, OFFSET[sc[0]]); n += len(bad); print(f'{name}: {len(bad)} faults'); [print('  ', b[:230]) for b in bad]
+    only = [a for a in argv if a != 'records']; n = 0; want = [k for k in (*scenes.ROOM, *scenes.SPACES) if not only or k in only]
+    for s in {scenes.SPACES[k][0] for k in want if k in scenes.SPACES}: scenes.get(s)      # made here once, so that the workers below share them
+    with mp.get_context('fork').Pool(4) as q:
+        for name, bad in q.imap(_one, want, 1): n += len(bad); print(f'{name}: {len(bad)} faults', flush=True); [print('  ', b[:230]) for b in bad]
     if 'records' in argv or only: return n
     from see import shaded
     P = {s: scenes.get(s)[0] for s in [*scenes.OUT, *scenes.ROOM]}; [shaded(q) for q in P.values()]; used = {k for q in P.values() for k in q.pieces}; mesh = D/'Data/meshes/Argonia/Xanmeer'; shutil.rmtree(D/'Data/meshes', ignore_errors=True); shutil.rmtree(D/'Data/LOD', ignore_errors=True); (D/'cost.json').unlink(missing_ok=True)
