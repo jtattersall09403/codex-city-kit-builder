@@ -2,7 +2,7 @@
 
 17 inherited scenes and rooms passed. Two Harbours scored 96 / 97.4. Export of 846ebbe96 pushed, 1,270 models and 115 other files.
 
-In hand, lake.py has sound and wormed piles, a snapped log and braced bays. Next tile roofs and five fronts in lake.py.
+In hand, lake.py and house.py generate matching tiled roofs and carved shell rails. Next lay the street, crane and split stair in lakefront.py.
 
 ## For the lead
 

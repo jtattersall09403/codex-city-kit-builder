@@ -458,6 +458,9 @@ def section(kind, reach, pitch):
 def roof(m, h, z, inside=False, seed=0):
     """The roof over a plan whose walls end at z. Returns the height of its ridge."""
     p, who, R = np.asarray(h.plan, float), h.who, chance((h.seed, "roof"))
+    if h.roof in ("tile", "striped"):
+        import lake
+        return lake.tiles(m, h, z, inside)
     tint_ = np.asarray(who.tint, float)
     c = p.mean(0)
     if h.roof == "flat":
@@ -625,6 +628,9 @@ def under(h, x, y):
     z = h.floors*h.high
     G = tuple(h.gables)
     p = np.asarray(h.plan, float)
+    if h.roof in ("tile", "striped"):
+        import lake
+        return lake.tile_height(h, x, y)-.13
     if h.roof == "flat":
         return z-.2
     if h.roof == "tent":

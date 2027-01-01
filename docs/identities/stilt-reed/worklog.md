@@ -90,3 +90,4 @@ two-harbours passed at 96 / 97.4. All five angles passed. The hanging net still 
 - The lake row calls for one exterior and its rooms. Use the existing frames, room shells, lamp stock and waterside gear. Make the trunk structure, tiled fronts and floor openings reusable. Retain the public bar on the stair landing to follow the description of Truowa.
 - Export of 846ebbe96 succeeded. Kept lake.jpg on the first try, generated here with no price reported. Use this one picture throughout as ordered. Match the interiors to its materials and visible uses.
 - Build three trunk states and open floor sections. lake.py has sound and wormed piles, a snapped log and braced bays. Next tile roofs and five fronts in lake.py.
+- Build tiled hip roofs and five shopfronts with shared room measurements. lake.py and house.py generate matching tiled roofs and carved shell rails. Next lay the street, crane and split stair in lakefront.py.

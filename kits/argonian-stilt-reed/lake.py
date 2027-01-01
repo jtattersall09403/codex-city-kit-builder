@@ -72,3 +72,87 @@ def bay(span=4.8, depth=4.8, opening=None, seed=0, edges=""):
                 x,y,z = np.array(a)*f+np.array(b)*(1-f)
                 works.pole(m,(x,y-.13,z),(x,y+.13,z),.042,DARK,sides=8)
     return m
+
+
+def narrow(front, w=4.2, depth=5.4, seed=0):
+    """Five shopfronts on one stair and joist layout, with room for a rear bed."""
+    from house import House, square, Win, Door
+    if not 0 <= front < 5 or w < 4.2 or depth < 5.4:
+        raise ValueError((front,w,depth))
+    left = front in (0,2,4)
+    door = 1.3 if left else w-1.3
+    wins = [Win(0,w-door,wide=(.8,1.04,.94,1.12,.85)[front]),
+            Win(2,w/2,1),Win(2,w/2,0)]
+    if front in (1,4):
+        wins.extend(Win(0,x,1,.76,1.12,.81) for x in (1.18,w-1.18))
+    else:
+        wins.append(Win(0,w/2+(.0,.0,-.26,.28,.0)[front],1,1.5+.09*front,1.06,.88))
+    return House(COAST,square(w,depth),[Door(0,door),*wins],high=2.6,floors=2,
+                 roof="tile",over=.18,pitch=(.88,1.04,.92,1.11,.96)[front],
+                 wall="white" if front in (1,2,4) else "plaster",seed=seed,
+                 drawn=front in (1,3),up=(w/2-1.2,-.12,w/2-.15,1.94))
+
+
+def tile_height(h,x,y):
+    w,d = np.ptp(h.plan,axis=0)/2+h.over
+    u = min(w-abs(x),d-abs(y))
+    return h.high*h.floors+.06+h.pitch*u*(.38+.46*u/min(w,d))
+
+
+def tiles(m,h,z,inside=False):
+    """A flared hip on a rectangular plan. The two skins use the same rafter lines."""
+    from stock import TILE, WHITE
+    w,d = np.ptp(h.plan,axis=0)/2+h.over
+    r = min(w,d)
+    peak = tile_height(h,0,0)
+    loops = np.linspace(0,r,max(5,round(r/.24))+1)
+    def corners(t):
+        return [V(a*(w-t),b*(d-t),tile_height(h,w-t,d-t)) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    for k in range(4):
+        n = round((w if k%2==0 else d)*3)
+        for i,(t,T) in enumerate(zip(loops,loops[1:])):
+            a,b = corners(t)[k],corners(t)[(k+1)%4]
+            c,e = corners(T)[k],corners(T)[(k+1)%4]
+            for j in range(n):
+                p,q = j/n,(j+1)/n
+                A,B,C,D = a+(b-a)*p,a+(b-a)*q,c+(e-c)*q,c+(e-c)*p
+                pale = h.roof=="striped" and j%2
+                mat = WHITE if pale else TILE
+                low = Z*(.09 if i==0 else .026)
+                if not inside:
+                    uv = [(v[k%2]*(-1 if k>1 else 1)/3,u/3) for v,u in ((A,t),(B,t),(C,T),(D,T))]
+                    m.quad(mat,A,B,C-Z*.026,D-Z*.026,uv,.87+.04*((j+i)%4))
+                    m.quad(mat,A-low,B-low,B,A,col=.68)
+                m.quad(WOOD.mat,D-Z*.09,C-Z*.09,B-Z*.09,A-Z*.09,
+                       [(T/2,WOOD.v("board1",.05)),(T/2,WOOD.v("board1",.95)),(t/2,WOOD.v("board1",.95)),(t/2,WOOD.v("board1",.05))],.8)
+            for f in (0,.25,.5,.75):
+                x,y = a+(b-a)*f,c+(e-c)*f
+                if not f and not inside:
+                    works.pole(m,x,y,.095,WOOD,sides=9,seed=i)
+                craft.member(m,x-Z*.13,y-Z*.13,.105,.12,WOOD,"beam0",seed=i)
+        a,b = corners(0)[k],corners(0)[(k+1)%4]
+        craft.member(m,a-Z*.09,b-Z*.09,.14,.17,DARK,"beam1",seed=k)
+    A,B = corners(r)[0],corners(r)[2]
+    if np.linalg.norm(B-A)>.01:
+        works.pole(m,A,B,.13,WOOD,sides=10)
+    if not inside:
+        for s in (-1,1):
+            p = (A+B)/2
+            grown.root(m,[p+V(s*x,0,h_) for x,h_ in ((0,0),(.23,.07),(.4,.19),(.49,.4),(.45,.55),(.39,.58))],
+                       .113,.022,WOOD,row="board2",seed=h.seed)
+    return peak
+
+
+def fan(width=2.6,seed=0):
+    """Carved shell with two streams. Origin at the lower centre of its rail."""
+    m = Mesh()
+    craft.member(m,(-width/2,0,.18),(width/2,0,.18),.072,.39,WOOD,"board1",col=1.14,seed=seed)
+    for a in np.linspace(-1.18,1.18,9):
+        craft.member(m,(.09*math.sin(a),-.049,.015+.07*math.cos(a)),
+                     (.44*math.sin(a),-.051,.02+.33*math.cos(a)),.081,.038,
+                     WOOD,"board2",up=(0,-1,0),col=(1.46,.86,.32),taper=1.21)
+    for s in (-1,1):
+        for t in (0,.098):
+            P = [V(s*x,-.055,.14+t-.071*math.cos((x-.32)*8)) for x in np.linspace(.32,width/2-.04,21)]
+            grown.root(m,P,.045,.016,WOOD,row="board0",col=(.26,.91,1.11),seed=seed)
+    return m
