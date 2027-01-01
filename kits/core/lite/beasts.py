@@ -62,9 +62,10 @@ def bone(m, path, radii, stock, row='bone', sides=8, flat=1., knob=(None, None),
     return C, r
 
 
-def hide(m, surface, stock, row='scraped', out=(0, 0, 1), col=1., back=.55, seed=0, wide=.5, bands=None, thick=.012, tint=None, vary=.12):
+def hide(m, surface, stock, row='scraped', out=(0, 0, 1), col=1., back=.55, seed=0, wide=.5, bands=None, thick=.012, tint=None, vary=.12, sewn=None, fine=1):
     """Skins sewn edge to edge over a frame. surface(u, t): a point, u 0 to 1 along the skins, t 0 to 1 up them, each a band of the sheet's row.
-    back: how dark its inner side is, None for none. tint(points): a colour. 4 triangles for each half metre of a band, inner side in it."""
+    back: how dark its inner side is, None for none. tint(points): a colour. 4 triangles for each half metre of a band, inner side in it.
+    sewn(A, B, N): called for each seam between two skins with the points along both its edges and the way out, to lay real stitches on it. fine: into how many strips each band is cut, so that it bellies and lies slack."""
     S = lambda u, t: np.asarray(surface(float(u), float(t)), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
     U0 = np.linspace(0, 1, 25)
@@ -75,22 +76,24 @@ def hide(m, surface, stock, row='scraped', out=(0, 0, 1), col=1., back=.55, seed
     U = np.linspace(0, 1, n+1)
     g = np.random.default_rng(abs(int(seed)))
     for b in range(k):
-        t = np.linspace(b/k, (b+1)/k, 3)
+        t = np.linspace(b/k, (b+1)/k, 2*fine+1)
         P = np.array([[S(u, q) for u in U] for q in t])
         W = np.array([[way(u, q) for u in U] for q in t])
         N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
         N *= np.where((N*W).sum(-1) < 0, -1, 1)[..., None]
         N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
-        P = P+N*(np.array([.4, 1.2, .4])[:, None]*thick)[..., None]          # each skin bellies a little between its seams
+        P = P+N*((np.array([.4, 1.2, .4]) if fine == 1 else .4+.8*np.sin(np.linspace(0, np.pi, 2*fine+1))**.6)[:, None]*thick*(1 if fine == 1 else 1+.5*np.sin(U*long*5.3+b*2+seed)*np.sin(np.linspace(0, np.pi, 2*fine+1))[:, None]))[..., None]          # each skin bellies a little between its seams
         w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[1], axis=0), axis=1))]
-        UV = np.stack(np.broadcast_arrays((w/stock.metres+g.random())[None], np.asarray(stock.v(row, np.array([.985, .5, .015])))[:, None]), -1)
-        C = g.uniform(1-1.3*vary, 1+.7*vary)*np.asarray(col, float)*np.ones(3)*np.ones((3, n+1, 1))
+        UV = np.stack(np.broadcast_arrays((w/stock.metres+g.random())[None], np.asarray(stock.v(row, np.linspace(.985, .015, 2*fine+1)))[:, None]), -1)
+        C = g.uniform(1-1.3*vary, 1+.7*vary)*np.asarray(col, float)*np.ones(3)*np.ones((2*fine+1, n+1, 1))
         if tint is not None:
-            C = C*np.asarray(tint(P.reshape(-1, 3)), float).reshape(3, n+1, -1)
+            C = C*np.asarray(tint(P.reshape(-1, 3)), float).reshape(2*fine+1, n+1, -1)
         f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ W[0, 0] < 0
         m.grid(stock.mat, P, UV, np.clip(C, 0, 1), True, flip=bool(f))
         if back is not None:
             m.grid(stock.mat, P-N*thick*1.6, UV, np.clip(C*back, 0, 1), True, flip=not f)
+        if sewn is not None and b+1 < k:
+            sewn(P[-1], P[-1], N[-1])
 
 
 def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1., tone=None):
@@ -209,13 +212,14 @@ def lace(m, A, B, N, stock, r=.010, row='rope', zigzag=True, high=None, col=.7, 
             stitch(B[i], A[i+1], N[i], high*g.uniform(.7, 1.))
 
 
-def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=.05, pull=.05, fold=.020, thick=.014, cell=.06, col=1., tone=None, seed=0, back=None, hem=True, eyes=True, down=None, span=(.03, .97), fans=()):
+def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=.05, pull=.05, fold=.020, thick=.014, cell=.06, col=1., tone=None, seed=0, back=None, hem=True, eyes=True, down=None, span=(.03, .97), fans=(), calm=0.):
     """One skin made fast at its edge and hanging of its own weight: between two holes the edge draws back in a bow, folds run from each hole into the skin, the middle bellies, and the
     edge is a cut edge with its thickness showing.
 
     surface(a, b): a point; corners: four (a, b) in order round it; pins: how many holes on each side, corner 0 to 1 first; out: which way the seen face looks, a vector or a function
     of a point. sag, pull, fold, thick: metres. tone(P): a colour for each point. down: which way it bellies, else inward. pull may be four, one a side. hem: the edge rolls up a little. span: how much of the row's height it may show (a cloth's
     row ends in its fringe). fans: gathers, each (u, t, the way it runs in radians across the skin, how high): long folds that spread from where it was hauled tight.
+    calm: metres in from its edge over which every fold dies out, so that two skins that share an edge lie close along it.
     Gives for each of the four sides its holes [n, 3], and for each hole the way out [n, 3]: hand them to `lace`."""
     g = np.random.default_rng(abs(int(seed)))
     K = np.asarray(corners, float)
@@ -266,6 +270,9 @@ def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=
         dx, dy = (U-a)*w, (T-b)*h
         r, th = np.hypot(dx, dy), (np.arctan2(dy, dx)-way+np.pi) % (2*np.pi)-np.pi
         z += tall*np.cos(th*13+1.1*np.sin(r*4+a+b)+g.uniform(0, 6))*np.exp(-(r/(.62*min(w, h)+.10))**2)*np.exp(-(th/1.0)**4)*(1-np.exp(-(r/.16)**2))
+    if calm:
+        q = np.clip(np.min([T*h, (1-U)*w, (1-T)*h, U*w], axis=0)/calm, 0, 1)
+        z = z*q*q*(3-2*q)
     belly = sag*(16*U*(1-U)*T*(1-T))**.7
     P = P+N*z[..., None]+(N*-belly[..., None] if down is None else np.asarray(down, float)*belly[..., None])+N*thick
     N = normals(P)
@@ -325,9 +332,9 @@ def pelt(m, surface, corners, out, stock, row='scraped', pins=(5, 5, 5, 5), sag=
     return [np.array(q).reshape(-1, 3) for q in H], [np.array(q).reshape(-1, 3) for q in W]
 
 
-def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, rings=12, col=1., seed=0, ridge=.07):
+def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, rings=12, col=1., seed=0, ridge=.07, band=.62):
     """A horn with its rings of growth standing out, dark at the root and rubbed pale at the point, bent upward by `rise` of its length. p: its root; way: the straight to its point,
-    in metres. snap: broken at two thirds. ridge: how far its rings stand out, as a share of its radius. 2 x sides x rings triangles."""
+    in metres. snap: broken at two thirds. ridge: how far its rings stand out, as a share of its radius; band: how dark the groove between two is. 2 x sides x rings triangles."""
     t = np.linspace(0, .62 if snap else 1., rings)
     way, odd = np.asarray(way, float), np.arange(rings) % 2
     w = craft.unit(way)
@@ -338,7 +345,7 @@ def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, r
     R = r*(1-t)**.8*np.where(odd, 1+ridge, 1-ridge)*(1+.12*np.exp(-t/.08))+.004
     A = np.linspace(0, 2*np.pi, sides+1)
     G = C[:, None]+R[:, None, None]*(np.cos(A)[None, :, None]*x+np.sin(A)[None, :, None]*y)
-    c = np.stack([np.interp(t, [0, .15, .7, 1], q) for q in ((.42, .62, .85, 1.), (.36, .55, .78, .95), (.28, .46, .68, .86))], -1)*np.where(odd, 1., .62)[:, None]*np.asarray(col, float)
+    c = np.stack([np.interp(t, [0, .15, .7, 1], q) for q in ((.42, .62, .85, 1.), (.36, .55, .78, .95), (.28, .46, .68, .86))], -1)*np.where(odd, 1., band)[:, None]*np.asarray(col, float)
     v = np.asarray(stock.v(row, .05+.9*np.abs((np.arange(sides+1)/sides*2) % 2-1)))
     f = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (G[0, 0]-C[0]) < 0
     m.grid(stock.mat, G, np.stack(np.broadcast_arrays((t*long/stock.metres+.13*seed)[:, None], v[None]), -1), np.broadcast_to(c[:, None], G.shape).copy(), True, flip=bool(f))
