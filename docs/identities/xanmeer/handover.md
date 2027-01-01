@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — WaterHall layout clean. Fresh check of changed squares under way, then study comparison if clear. build.py now writes a stable far model list.
+**In hand** — WaterHall third read left west ledge at 93. New surface in ruins.py and temple.py. Rebuild records and redraw the three pool views.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 

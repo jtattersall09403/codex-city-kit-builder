@@ -269,34 +269,38 @@ def coping_roots(width=.58, height=.46, drop=1.4, spread=1.6, seed=0, colour=(.8
                        col=np.array(colour)*.78, moss=.25, seed=seed+i*9+j)
     return m
 
-def stair_moss(w, h, cheek=.5, seed=1, **flight_options):
-    """Growth following the individual dressed capstones of an outside.flight.
-    Pass the same flight options including its seed. Seed here also varies the growth."""
-    from outside import flight
-    stair = flight(w=w, h=h, cheeks=cheek, seed=seed, **flight_options)
-    m = Mesh()
-    # A cap is the only block with a sloping planar top and horizontal
-    # cross section beyond the ends of the treads. Measure the dressed face
-    # after wear, so neither raised nor sunken stones cut across a patch.
-    index = 0
-    for points, _, _, normals in stair.parts.get(SLAB, []):
-        if abs(points[..., 0].mean()) <= w/2:
-            continue
-        top = (normals[..., 2] > .1) & (normals[..., 1] < -.01)
-        surface = top.all(axis=1)
-        if not surface.any():
-            continue
-        up = normals[surface][0, 0]
-        across = np.array([1., 0., 0.])
-        basis = np.stack([np.cross(across, up), across, up], 1)
-        face = points[surface].reshape(-1, 3) @ basis
-        lo, hi = face.min(axis=0), face.max(axis=0)
-        width = hi[1]-lo[1]
-        skin = moss_skin([(width, -.014), (width/2, .004), (0, -.014)],
-                         L=hi[0]-lo[0], much=.19, seed=seed*17+index,
-                         thick=.039, ragged=True)
-        for mat, rows in skin.parts.items():
-            for xyz, uv, colour, normal in rows:
-                m._put(mat, (xyz+lo) @ basis.T, uv, colour, normal @ basis.T)
-        index += 1
+def _lichen(m, seed):
+    """Stain exposed stone in place. Preserve the exact faces and UVs,
+    sampling at a finer spacing on the broad tops where moisture gathers."""
+    rows = m.parts[SLAB]
+    def quarter(v):
+        a, b, c = v.transpose(1, 0, 2)
+        d, e, f = (a+b)/2, (b+c)/2, (c+a)/2
+        return np.concatenate([np.stack(tri, 1) for tri in
+                               ((a, d, f), (b, e, d), (c, f, e), (d, e, f))])
+    for i, row in enumerate(rows):
+        p, uv, colour, n = row
+        area = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=1)/2
+        top = (n[:, :, 2].min(axis=1) > .67) & (area > .095)
+        if top.any():
+            fine = [v[top] for v in row]
+            for _ in range(3):
+                fine = [quarter(v) for v in fine]
+            p, uv, colour, n = [np.concatenate([v[~top], f]) for v, f in zip(row, fine)]
+        # Use the same field over joints, right down the bevel into the bed.
+        wet = .39 + noise(p, 3., seed)*.91 + noise(p, 10., seed+4)*.54 + noise(p, 26., seed)*.42
+        wet = np.clip(wet.reshape(p.shape[:2]), 0., 1.) * np.clip(n[..., 2]+.36, .22, 1.)
+        rows[i] = p, uv, colour*(1-wet[..., None]*(.66, .37, .76)), n
     return m
+
+
+def flight_damp(seed=1, **options):
+    """An outside.flight stained with lichen. Same arguments and collision."""
+    from outside import flight
+    return _lichen(flight(seed=seed, **options), seed)
+
+
+def parapet_damp(seed=1, **options):
+    """An outside.parapet with lichen growing into the coping."""
+    from outside import parapet
+    return _lichen(parapet(seed=seed, **options), seed)

@@ -107,12 +107,9 @@ def hall():
     # the faces that hold the ledges up, with the drowned doorway to the west
     y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band=None, bays=tuple(round(v*U, 3) for v in (.35, 2.1, 3.95, 5.25, 6.65)), niches=((round(1.2*U, 3), 1.45, 1.1, 1.45, .8), (round(3.05*U, 3), 1.45, 1.1, 1.45, .8)), doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 5.5*U), DEEP, low, band=None, plinth=False, bays=(.6, round(2.9*U, 3)), niches=((round(1.75*U, 3), 1.45, 1.2, 1.5, .8),)); P.wall((e, 5.5*U), (e, 2*U), DEEP, low, band=None, plinth=False, bays=(.5, round(1.9*U, 3), 5.9), niches=((round(1.1*U, 3), 1.45, 1.2, 1.5, .8), (round(2.6*U, 3), 1.45, 1.1, 1.5, .8)))
     P.wall((e, 2*U), (-e, 2*U), DEEP, low, band=None, plinth=False, seed=2); P.wall((-e, 9*U), (e, 9*U), DEEP, low, band=None, plinth=False, seed=3)
-    w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn', dish=.035); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2, dish=.035)
-    for y, yaw, seed in ((2*U, math.pi, 1), (9*U, 0., 2)):
-        P.put(ruins.stair_moss, (0, y, DEEP), yaw, w=w, h=round(low, 4),
-              dish=.035, state="worn", seed=seed)
+    w = round(2*U, 4); P.put(ruins.flight_damp, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn', dish=.035); P.put(ruins.flight_damp, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2, dish=.035)
     for g in (-1, 1):
-        P.put(outside.parapet, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.12); P.put(halls.architrave, (g*(W2-.66), 1.95*U, FL+4.59), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
+        P.put(ruins.parapet_damp, (g*e, 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.46, w=.58, who='old', seed=2+g, gone=.12); P.put(halls.architrave, (g*(W2-.66), 1.95*U, FL+4.59), math.pi/2, L=round(7.1*U, 3), h=.66, seed=5+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.parapet, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.44, w=.56, who='old', seed=3, gone=.12)
         for i in range(4): P.put(carved.serpent, (g*(W2-.66), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=4.60, w=.85, coils=2.25, seed=1+i % 2, rear=1.15, thick=1.68, low=1.30)
     for g in (-1, 1):
@@ -163,12 +160,9 @@ def hall():
     for x, y, a, q in ((-W2-.62, 3.6*U, math.pi/2, 1), (W2+.62, 5.5*U, -math.pi/2, 2), (W2+.62, 3.6*U, -math.pi/2, 3), (W2+.62, 11.1*U, -math.pi/2, 4), (W2+.62, 1.4*U, -math.pi/2, 5), (W2-6.4*U, -.62, math.pi, 6)):      # and the oil and grain that the others were kept full of
         c_, s_ = math.cos(a), math.sin(a)
         for i_, (u_, h_) in enumerate(((-.30, .74), (.24, .56)) if q % 2 else ((.28, .78), (-.22, .60))): P.put(oil, (x+c_*u_-s_*(-.10*i_), y+s_*u_+c_*(-.10*i_), FL+.80), q+i_*1.7, h=h_, seed=q*2+i_)
-    LIP = [(.46, .455), (.10, .462), (.012, .452), (-.012, .40), (-.006, .31), (.05, .29), (.07, .16)]      # the coping of the pit, from its top over its lip
     for g in (-1, 1):
-        x_ = g*(e-.58-.06)
         for y_, width_, seed_ in ((3.5, .92, 4), (6.55, 1.86, 11)) if g < 0 else ((5.35, .78, 8), (8.62, 2.04, 6)):
             P.put(ruins.coping_roots, (g*e, y_*U, FL), -g*math.pi/2, spread=width_, seed=seed_)
-        for k_, (y_, l_, mu, q) in enumerate(((2.1, 2.9, .05, 1), (3.9, 3.4, .30, 2), (5.9, 2.6, -.05, 3), (7.35, 2.9, .25, 4))): P.put(ruins.moss_skin, (x_, (y_*U if g < 0 else y_*U+l_), FL), -g*math.pi/2, way=LIP, ragged=True, fringe=.22, L=l_, much=mu-.06*(g > 0), thick=.030, seed=q+10*(g > 0))
         for y_, l_, hi, q in ((2.3, 3.2, 1.5, 5), (4.6, 2.8, 1.2, 6), (6.9, 3.4, 1.6, 7)): P.put(ruins.moss_skin, (g*(e-.012), (y_*U if g < 0 else y_*U+l_), FL-.02), -g*math.pi/2, way=[(0, 0), (-.004, -hi/2), (0, -hi)], L=l_, ragged=True, much=.12, thick=.028, seed=q+10*(g > 0))
         for i in range(4): P.put(ruins.moss_skin, (g*(W2-.66)-.60, (2.7+1.86*i)*U-.64, FL+.30), 0., way=[(.16, .002), (.0, .002), (-.03, -.05), (-.02, -.29)], L=1.16, much=.15, thick=.04, seed=21+i+4*(g > 0)) if i < 2 else None
     for x_, y_, w_, d_, q in ((-3.4, 1.9, 2.6, 1.0, 1), (2.6, 2.6, 2.4, 1.2, 2), (-W2+.15, 4.5*U, 1.6, 1.4, 3), (W2-2.1, 7.1*U, 1.8, 1.3, 4), (2.2, 17.2, 2.6, 1.1, 5)): P.put(ruins.moss_skin, (x_, y_, FL+.004), 0., way=[(d_, 0), (0, 0)], L=w_, much=-.12, thick=.028, seed=40+q)      # in the joints of the floor, where the drip falls
