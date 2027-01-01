@@ -1,8 +1,8 @@
 # Stilt-reed in progress
 
-All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. Check the guard in CraneHouse before handover.
+All 19 rooms and five inherited exteriors have passed. The new lake-table exterior remains at 83 to 95, awaiting the new draw. CraneHouse passed again with the guard.
 
-In hand, The 3615832 triangle build is in draft with the new root and net geometry and measured cost in kits/register.json. Next send ReedHouse and PearlHouse exports and check the guard and exterior.
+In hand, The guard passed from four angles in studies/close/CraneHouse.json. Exterior draws and the door walk are running. Next publish PearlHouse and the updated guard and read the lake.
 
 ## For the lead
 
@@ -44,7 +44,7 @@ Whole, then the mean of the counted squares, each from a fresh reader on 1 Janua
 | Sail loft | SailHouse | 96 / 96.1 | guard and chart clearance passed |
 | Salt shop | SaltHouse | 96 / 96 | stair and desk checked |
 | Ink shop | InkHouse | 95 / 95.7 | newel and chart checked |
-| Crane house | CraneHouse | 95 / 95.8 | changed chain checked |
+| Crane house | CraneHouse | 96 / 95.8 | guarded hatch checked |
 | Bone post | skull | **97 / 97.0, passed** | none |
 | Skull room | SkullRoom | **97 / 97.2, passed** | none |
 
