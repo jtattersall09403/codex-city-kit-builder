@@ -5,54 +5,54 @@
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "9bf36ec38785920eac42f60e5f867fe833b1d275ccdb0f5bcdc79e7204a6a2f3"
+  "c651d64e6f7c95c6cac0e166a2446926c1ffb05106156798586fed331f73101f"
  ],
  "whole": {
-  "says": "Ours has the full hall: fluted pillars with flaring feet, tiers of gills, brackets, cap beds and threads. The study is richer in veined gill sheets with clean hems, smooth brackets with fine under-gills, crowded cap beds and a wet cracked floor; ours gills are jagged leaf-like flaps with a wood grain, brackets end in square cut stumps and the room is darker and browner.",
-  "score": 76
+  "says": "Ours has well grained pillars and walls, a good arch and good caps. The study is richer in the gills (ridged, layered curtains and thick funnel brackets against flat leaf cards and thin blades), in the cap beds, pale thread mats and wet cracked floor; the flat slab at the right is a plain fault.",
+  "score": 74
  },
  "squares": [
   {
    "square": "A1",
    "shows": "long pointed gill curtains with fine branching veins, fluted cap behind",
    "ours": [
-    0,
     0.5,
-    2.6,
-    4.2
+    0,
+    2.8,
+    3.8
    ],
    "render": 1,
-   "there": "gill tiers beside the wall at upper left",
-   "says": "study richer in long hanging pointed sheets with branching veins and a fan bracket behind; ours sheets carry a streaked wood grain with no gill veins and their ends are cut in straight polygons. A branching gill texture and longer tapered hems would raise it",
-   "score": 70
+   "there": "upper left: hanging gill sheets against the wall",
+   "says": "Study has long tapering curtains with fine branching grain and a fluted ridged cap behind. Ours is flat ragged leaf-like cards with a few drawn white lines, nearly black backs, no cap behind.",
+   "score": 66
   },
   {
    "square": "A2",
    "shows": "layered gill curtains in stacked tiers round a pillar, torn hems",
    "ours": [
-    1.8,
-    1,
-    4.4,
-    4.6
+    2.3,
+    0.6,
+    4.7,
+    4.2
    ],
    "render": 1,
-   "there": "gill tiers round the left pillar",
-   "says": "study richer in stacked sheets with fine veins and torn hems, clean layering; ours tiers are many droopy flaps that read as palm leaves, striped like bark. Continuous folded gill sheets with veining would raise it",
-   "score": 70
+   "there": "hanging gill curtains in layers round a pillar",
+   "says": "Study's stacked, ridged tiers have depth and torn hems. Ours is many overlapping flat rounded blades like foliage, painted veins, no ridged gill relief or tiered build.",
+   "score": 64
   },
   {
    "square": "A3",
    "shows": "veined gills, fluted bracket on a ridged pillar",
    "ours": [
-    4,
-    0.8,
-    6.2,
-    4.6
+    5,
+    0.6,
+    7.4,
+    4.4
    ],
    "render": 1,
-   "there": "gills round the middle pillar with a bracket",
-   "says": "study richer in large veined gill lobes and one fluted bracket clear on a ridged pillar; ours is a crowd of small jagged flaps hiding the pillar, bracket edge a flat band. Fewer larger veined lobes and a fluted bracket would raise it",
-   "score": 68
+   "there": "gill sheets, a bracket on a pillar",
+   "says": "Pillar bark is good. Bracket is a thin flat funnel with sparse lines and no fluted thickness or rim; gills behind are small flat cards.",
+   "score": 70
   },
   {
    "square": "A4",
@@ -61,11 +61,11 @@
     7.4,
     0,
     10,
-    4.3
+    3.8
    ],
    "render": 1,
-   "there": "gill canopy at upper right",
-   "says": "study richer by far in even rows of long veined sheets; ours is ragged dark shards crossing each other with sharp polygon tips, little vein detail and near black hollows. Ordered rows of veined sheets with rounded hems and some light on them would raise it",
+   "there": "upper right gill sheets",
+   "says": "Study has large ordered curved sheets with fine vein networks and a bright fluted cap. Ours is a dark jumble of flat cards with straight-cut edges and scratch lines; no bright cap.",
    "score": 60
   },
   {
@@ -73,14 +73,14 @@
    "shows": "pale fibrous wall, white thread tuft, chair",
    "ours": [
     0,
-    3.2,
+    3.4,
     2.4,
-    6.8
+    7.8
    ],
    "render": 1,
-   "there": "pale fibrous wall with a bracket",
-   "says": "study shows plain streaked wall, thread tuft and a chair (furniture not counted); ours wall grain is as rich and it adds a fluted bracket, but the bracket's foot is sawn off flat and there is no thread tuft. A tapering bracket foot and a white thread tuft would raise it",
-   "score": 88
+   "there": "left wall of the hall, pale fibrous surface, with a bracket",
+   "says": "Ours wall grain is as fine or finer and has relief. Thread tuft is there lower down; the wall reads more as plain wood plank and has less mottled variation; the bracket floats flat with a hard shadow patch.",
+   "score": 86
   },
   {
    "square": "B2",
@@ -88,98 +88,98 @@
    "ours": [
     2.2,
     3.6,
-    4.4,
-    7
+    4.8,
+    7.4
    ],
    "render": 1,
-   "there": "brackets on a pillar, caps, wall",
-   "says": "study richer in smooth funnel brackets with fine radiating gills; ours brackets include a flat brown slab with a skirt that looks like a sawn stump, and cones with cut ends, dim. Rounded rims, tapering funnels and gills under every bracket would raise it",
-   "score": 70
+   "there": "funnel brackets on pillars, wall, bench and caps",
+   "says": "Brackets are thin flat sheets with few veins against thick finely gilled funnels. Wall and pillars are rich. (Furniture not counted.)",
+   "score": 74
   },
   {
    "square": "B3",
    "shows": "ridged pillar, dark framed arch to a lit room",
    "ours": [
-    5,
-    3.2,
-    7.2,
-    7.2
+    5.2,
+    3.6,
+    7.4,
+    7.8
    ],
    "render": 1,
-   "there": "pillar and framed arch",
-   "says": "study richer in the lit room through the arch and deep gouged pillar bark; ours arch is well framed but dark with nothing seen beyond, pillar grain is flatter. A warm light behind the arch and deeper pillar ridges would raise it",
-   "score": 82
+   "there": "ridged pillar and the framed arch beyond",
+   "says": "Pillar grain and timber-ringed arch are well made. Pillar lacks the study's deep pitted ridges; the flanking brackets are flat dark slivers.",
+   "score": 88
   },
   {
    "square": "B4",
    "shows": "fibrous wall, bracket, pillar, white threads",
    "ours": [
     7.6,
-    3.6,
+    3.4,
     10,
-    7.2
+    7.4
    ],
    "render": 1,
-   "there": "fibrous wall with pillar, bracket and caps",
-   "says": "study slightly richer in soft white threads and a vertical fold of gills; ours wall has good grain and relief, bracket pieces are sawn-off and threads nearly absent here. Pale thread tufts at the wall foot would raise it",
-   "score": 86
+   "there": "right wall, pillar, bracket, white thread tufts",
+   "says": "Wall is richly grained with flutes. Fewer thread tufts, the bracket is a thin blade and a flat slab cuts across the foot.",
+   "score": 82
   },
   {
    "square": "C1",
    "shows": "dense bed of domed caps on stems, white thread mats, stones, cracked floor",
    "ours": [
     0,
-    6.4,
+    6.8,
     2.8,
     10
    ],
    "render": 1,
-   "there": "cap bed by left pillar foot, thread mats",
-   "says": "study richer in a dense bed of big and small domed caps, fine white thread mats, stones and a cracked floor; ours has a thin cluster, coarse grey sticks for threads, faceted caps and no stones. Twice the caps in graded sizes, finer branching threads and a few stones would raise it",
-   "score": 68
+   "there": "left floor: bed of domed caps, white thread mats, stones, cracked floor",
+   "says": "Study has a full tiered bed of caps, dense pale threads and stones. Ours is mostly bare speckled floor with a few sparse sticks, a thin row of caps and one near clump; no stones.",
+   "score": 66
   },
   {
    "square": "C2",
    "shows": "caps round a pillar foot, thread mats, cracked earth, wet pool",
    "ours": [
-    2.6,
+    2,
     6.2,
-    5.2,
-    9.6
+    4.8,
+    9.4
    ],
    "render": 1,
-   "there": "floor with caps round a pillar foot",
-   "says": "study richer in long rows of caps, branching threads, cracked earth and a wet pool; ours has one small clump, straight sticks and an even straw-brown floor with no pool. More caps round the foot, cracked pale earth and a pool would raise it",
-   "score": 68
+   "there": "caps round a pillar foot on the floor",
+   "says": "Caps and pillar foot are good. Thread mats are thinner straight sticks, floor is a grainy speckle without cracks or wet patch, the foot ends in a polygonal edge on the floor.",
+   "score": 80
   },
   {
    "square": "C3",
    "shows": "ridged glossy pillar foot, caps, threads",
    "ours": [
     5.6,
-    6,
-    8.8,
+    6.4,
+    8.6,
     10
    ],
    "render": 1,
-   "there": "pillar foot with caps",
-   "says": "study richer in a thick bed of textured caps, white branching threads and wet gloss; ours pillar foot is well flared and grained but caps are few, small and smooth, threads are straight rods. A crowded cap bed and branched threads against the foot would raise it",
+   "there": "near right pillar foot with caps and threads",
+   "says": "Pillar grain is rich. Foot has no dense cap bed or white thread brush around it, and the flat slab beside it reads as a sheet of board.",
    "score": 76
   },
   {
    "square": "C4",
    "shows": "two rich cap beds, wet pool, litter, threads",
    "ours": [
-    7.8,
-    6.4,
+    7.6,
+    6.6,
     10,
     10
    ],
    "render": 1,
-   "there": "cap beds at right with litter",
-   "says": "study richer in two full cap beds, a glossy pool and threads; ours has one scattered bed with glassy faceted caps, dark ones, stick litter and no pool. A denser second bed, a wet pool and matte textured caps would raise it",
-   "score": 70
+   "there": "right floor beside the near pillar",
+   "says": "Study has two full cap beds, wet pool and litter. Ours is filled by a large flat slab-like bracket over bare crossed sticks, a few small caps and an odd yellow sprig; no pool.",
+   "score": 50
   }
  ],
- "whole_sha": "59fd7a35c79eddabbe4ecad44f6c52da146447b6ee0d1a3605de42defc5e0950"
+ "whole_sha": "ff1ee19322ce2f8065e82a7187326f7222d841115f82c0186c36ed33dd1db730"
 }

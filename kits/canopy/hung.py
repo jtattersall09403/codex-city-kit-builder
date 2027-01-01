@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 import rootkit as rk
-from lite import mesh, strand
+from lite import cover, mesh, strand
 from rootkit import FIBRE, HIDE, LIVE, STRAND, WICK, loft, sheet, spline, tube, unit
 import decks
 import hang
@@ -120,6 +120,19 @@ class Basket:
 
     def withies(s, M, A, inside, door, dh, step=.066):
         """The weave itself: every withy a bent rod that goes before one stake and behind the next, none quite level, of its own thickness and age."""
+        if inside:          # the library's: loose bunches of thin withies with real gaps, a third lighter than a rod at a time
+            m = s.ribs*6
+            a = A[0]+np.arange(m+1)*2*math.pi/m
+
+            def skip(x, z):
+                d = (x+math.pi/2+math.pi) % (2*math.pi)-math.pi
+                rib = np.floor((x-A[0])/(2*math.pi/s.ribs)).astype(int) % s.ribs
+                band = np.floor(z/BAND)*BAND+BAND/2
+                hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & (band > .24*s.h) & (band < .80*s.h)
+                way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(np.shape(x), bool)
+                return hide | way
+            cover.osiers(M, lambda x, z, o: s.at(x, z, -o-.03), a, .10*s.h, s.h*.97, rk.OSIER, lambda x: -np.stack([np.cos(x), np.sin(x), 0*x], -1), col=np.clip(s.wick*s.tint*np.array([1.5, 1.35, 1.15]), 0, 1.4), seed=s.ribs*31, skip=skip, stakes=(FIBRE, s.wick*s.tint*.9), closed=True)
+            return
         g, m = rk.rng(s.ribs*31+int(inside)), s.ribs*6
         a = A[0]+np.arange(m+1)*2*math.pi/m
         mid = (a[:-1]+a[1:])/2

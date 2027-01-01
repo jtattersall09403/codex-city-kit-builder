@@ -1545,7 +1545,7 @@
 "big": true
 },
 "ARGRcnHallCaps": {
-"triangles": 45527,
+"triangles": 35012,
 "sheets": [
 "SpoCap",
 "SpoFlesh",
@@ -1561,18 +1561,18 @@
 "big": true
 },
 "ARGRcnHallCapsFar": {
-"triangles": 62715,
+"triangles": 37469,
 "sheets": [
 "SpoFlesh",
 "SpoGlow",
 "SpoVein"
 ],
 "middle": [
-10.7,
-728.7,
--15.5
+11.4,
+729.7,
+-16.9
 ],
-"radius": 420.7,
+"radius": 422.6,
 "big": true
 },
 "ARGRcnHallFrame": {
@@ -1630,7 +1630,7 @@
 "big": true
 },
 "ARGRcnHallRuffs": {
-"triangles": 52920,
+"triangles": 26040,
 "sheets": [
 "SpoVein"
 ],
@@ -1872,16 +1872,17 @@
 "big": true
 },
 "ARGRcnHungGuestWeave": {
-"triangles": 34396,
+"triangles": 25642,
 "sheets": [
-"RooFibre"
+"RooFibre",
+"RooOsier"
 ],
 "middle": [
 -2.0,
 3.6,
-110.9
+111.4
 ],
-"radius": 329.3,
+"radius": 329.7,
 "big": true
 },
 "ARGRcnHungHackle": {

@@ -5,11 +5,11 @@
   "root-inside.jpg"
  ],
  "renders_sha": [
-  "34ec9ac1fea1ab058cf2d0d7641031609a15ebb77a16796048c72a6b4a079361"
+  "719f28059a342c0e32733869114ec3b62af8f216f33996f04d11f28bdd19155e"
  ],
  "whole": {
-  "says": "study richer in surface and growth: wet cracked bark in deep relief, moss and hair roots everywhere, poured sap, glossy pools, vessels. Ours has a sound ribbed way and two good braided roots, but the near walls and arches, most of the picture, are one repeated printed grain, dry and bare; sap reads as solid orange pegs and the pools as flat patches",
-  "score": 62
+  "says": "Ours has a deep ribbed way with good twisted pillars and full relief. The study is richer in material and growth: wet gloss, moss mats, forked hanging roots and thick glowing sap against our streaked stretched bark, straight rod vines, flat moss cut-outs and flat matte pools.",
+  "score": 73
  },
  "squares": [
   {
@@ -22,51 +22,51 @@
     3.4
    ],
    "render": 1,
-   "there": "bark wall and vault edge at top left: two big slabs with a deep slot",
-   "says": "study richer: layered ribs, moss, wet gloss, forked roots in relief; ours is a printed grain on flat slabs with one patch stepped like a pasted card, no hanging roots, no moss",
-   "score": 52
+   "there": "upper left wall and vault of the ribbed way, furrowed bark with thin roots",
+   "says": "Study richer in form and growth: rounded ribs, wet gloss, moss and forked roots hanging clear. Ours has broad lumps with smeared, streaked bark and a few straight thin sticks lying flat; no moss, no gloss.",
+   "score": 72
   },
   {
    "square": "A2",
    "shows": "arched bark ribs with moss, thick sap curtain with long strings from a wound, hair roots",
    "ours": [
     3.3,
-    0.9,
-    6.1,
-    4.3
+    1.4,
+    5.8,
+    4.9
    ],
    "render": 1,
-   "there": "the arch ribs overhead with sap strings and thin twigs",
-   "says": "study richer: ribs stacked in depth with moss and gloss, one poured sap curtain from a wound; ours has smooth striped bands, sap as separate stiff rods and paddles that join to no wound, twigs as thin sticks",
-   "score": 55
+   "there": "ribbed arches of the way with twigs, a moss patch and hanging sap at its far end",
+   "says": "Arch ribs are good in form. Sap is flat matte orange sheets and thin tapered strips against the study's thick glassy curtain; the moss is one flat dark cut-out; twigs are wiry lines.",
+   "score": 68
   },
   {
    "square": "A3",
    "shows": "crotch where arches branch, cracked bark, fine roots, sap drips",
    "ours": [
-    5.8,
-    0,
-    8.4,
-    3.4
+    5.4,
+    0.6,
+    8,
+    4
    ],
    "render": 1,
-   "there": "shoulder of the arches at upper right with one large drip and hair twigs",
-   "says": "study richer: a branching crotch of roots with cracked bark and fine roots; ours is two smooth bands with no branching, a plain solid drop hanging close to the eye",
-   "score": 50
+   "there": "upper right arches where ribs meet, bark, thin green vines",
+   "says": "Study has a branching crotch with deep cracked bark. Ours has nested ribs but one smooth band of stretched streaks, no branching joint, vines like straight rods.",
+   "score": 72
   },
   {
    "square": "A4",
    "shows": "angled ribbed bough, mossy wet bark, hanging roots",
    "ours": [
-    7.4,
+    7.3,
     0,
     10,
     3.4
    ],
    "render": 1,
-   "there": "the right hand wall and bough at top right",
-   "says": "study richer: angled ribbed bough with ledges, moss, wet highlights, hanging roots; ours is a near flat wavy grain with faint relief and a few ruler-straight sticks",
-   "score": 48
+   "there": "upper right wall, furrowed bark with vines",
+   "says": "Study has a strong angled bough with deep grooves, moss and hanging roots. Ours is a busy flat-lying furrow texture with stretched patches and straight green rods; little big form, no hanging roots.",
+   "score": 72
   },
   {
    "square": "B1",
@@ -74,112 +74,112 @@
    "ours": [
     1.4,
     2.8,
-    4,
+    3.9,
     6.8
    ],
    "render": 1,
-   "there": "left wall and lip of the way",
-   "says": "study richer: deep furrows, mossy creeping vines, worn rounded lip, hair roots; ours has broad folds but a streaked uniform grain, no vines or moss, a ragged slab edge",
-   "score": 57
+   "there": "left wall of the way and its lip, furrowed twisted bark",
+   "says": "Relief and folds are nearly as rich. Bark is streaked and stretched, creepers are straight rods, moss is a hex-like stuck patch, no wet gloss or branching creeper.",
+   "score": 74
   },
   {
    "square": "B2",
    "shows": "twisted braided root pillar, wattle screen, jars, sap drips",
    "ours": [
-    3.4,
-    3.1,
-    5,
-    6.6
+    3.5,
+    3.3,
+    5.1,
+    6.8
    ],
    "render": 1,
-   "there": "the left braided root pillar",
-   "says": "close in form: a well twisted pillar with spreading foot; study has finer bark fissures, sap runs on the trunk and moss; screen and jars are left out on purpose",
-   "score": 84
+   "there": "left twisted root pillar seen through the arch, sap drips",
+   "says": "Pillar twist is well made. Sap is flat matte strips and sheets, the back wall is a smeared orange plane; dim with little fine growth. (Screen and curtain left out.)",
+   "score": 72
   },
   {
    "square": "B3",
    "shows": "two braided roots wound tight, moss, sap seam, woven screen, moss bed",
    "ours": [
-    4.8,
-    3.1,
+    4.9,
+    3.3,
     6.6,
-    6.9
+    7
    ],
    "render": 1,
-   "there": "the right braided root pillar and steps beside it",
-   "says": "well formed twist and foot; study has cracked rough bark, a sap seam in the groove and more moss; ours is smooth and glossy with a few small moss tufts",
-   "score": 82
+   "there": "right braided root pillar, its foot and the log steps behind",
+   "says": "The braid is richly formed, close to the study. Moss, sap seam and drips are weak or flat and the bark is smoother with less fine fibre.",
+   "score": 84
   },
   {
    "square": "B4",
    "shows": "gnarled ribbed wall with sap seeping down a wound, hanging roots",
    "ours": [
     6.4,
-    2.8,
+    3,
     8.9,
-    6.8
+    7
    ],
    "render": 1,
-   "there": "right wall of the way",
-   "says": "study richer: gnarled ribs, a glowing sap wound running down, hanging roots, moss; ours has folds of plain grain, no sap, straight stick twigs",
-   "score": 54
+   "there": "right wall of the way with vines, twigs and moss patches",
+   "says": "Study has a deep folded lip, a glowing sap wound and hanging roots. Ours is flat-looking smeared bark crossed by straight rods and sticks, flat polygon moss pads, no sap wound.",
+   "score": 64
   },
   {
    "square": "C1",
    "shows": "thick buttress foot, wet mossy furrowed bark spreading into roots",
    "ours": [
-    1.6,
-    6.6,
+    1.4,
+    6.4,
     4.4,
     10
    ],
    "render": 1,
-   "there": "left buttress foot of the near wall",
-   "says": "study richer: furrowed wet bark flowing into many roots with moss and rootlets; ours is a straight column of printed grain, a few stubby roots, moss as separate lumps beside it",
-   "score": 60
+   "there": "left buttress foot spreading into floor roots",
+   "says": "Foot and toes have good relief. No wet gloss or bedded moss; moss is separate blobs and a stuck patch, thin straight sticks cross the trunk, roots end in smooth cones.",
+   "score": 72
   },
   {
    "square": "C2",
    "shows": "floor of moss and earth, roots crossing, sap pools in worn rims, bowl under drip",
    "ours": [
-    3.5,
-    6.2,
-    5.5,
-    9
+    3.4,
+    6.3,
+    5.8,
+    9.4
    ],
    "render": 1,
-   "there": "the floor with pools, crossing root and flat discs",
-   "says": "study richer: wet glossy pools in sunk rims, many crossing roots, moss carpet and twigs; ours is flat matte orange patches, even straw texture, moss as round cushions, one main root",
-   "score": 58
+   "there": "floor with root, moss clumps, sap pools",
+   "says": "Study floor is layered with many roots, moss carpet, twigs and glossy pools with worn rims. Ours is mostly one flat grainy earth, few roots, flat-edged matte pools, moss in isolated lumps.",
+   "score": 66
   },
   {
    "square": "C3",
    "shows": "pillar foot gripping floor, bowl under a sap drip, wet pools, twigs",
    "ours": [
-    4,
-    5.7,
+    4.4,
+    5.6,
     6.6,
-    8.2
+    8.1
    ],
    "render": 1,
-   "there": "right pillar foot, pools and a thin flat disc",
-   "says": "pillar roots grip the floor well; no vessel with depth under a drip and no drip, pools flat and matte with cut-out edges, few twigs",
-   "score": 64
+   "there": "foot of the braided pillar with sap pools in the floor",
+   "says": "Twisted foot is well formed and pools have rims. Pools are dull flat brown-orange, no drip into the bowl, no fine roots, twigs or moss mat gripping the floor.",
+   "score": 74
   },
   {
    "square": "C4",
    "shows": "mossy buttress root sweeping down into floor, wet gloss",
    "ours": [
     6,
-    6.6,
+    6.4,
     8.8,
     10
    ],
    "render": 1,
-   "there": "right buttress foot of the near wall",
-   "says": "study richer: a long sweeping mossy root into the floor with wet gloss; ours drops nearly upright with short knuckle roots, plain grain, no moss or wet on it",
-   "score": 57
+   "there": "right buttress foot at the near right",
+   "says": "Study has one powerful root sweeping into the floor with wet moss. Ours is a jumbled stretched bark mass with straight sticks and moss pads; no sweeping buttress or clear join to floor.",
+   "score": 66
   }
  ],
- "whole_sha": "ea40bd5c87327a6cdd5a3b8ddc370783f8598e8e4711e82be87c027ef76e5e22"
+ "whole_sha": "f5960f57aa7b020c49f6e27d5038b74c04910c67b207466ab44ada7a8455cd32"
 }
