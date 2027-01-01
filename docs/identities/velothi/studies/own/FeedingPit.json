@@ -1,0 +1,746 @@
+{
+ "renders": [
+  "yard204silk-courts-1.jpg",
+  "yard204silk-courts-2.jpg",
+  "yard204silk-courts-3.jpg",
+  "yard204silk-courts-4.jpg",
+  "yard204silk-courts-5.jpg",
+  "yard204silk-courts-6.jpg",
+  "yard204silk-courts-7.jpg",
+  "yard204silk-courts-8.jpg"
+ ],
+ "renders_sha": [
+  "0ddfc4411454e1f7606ca6f2835abdb37868ea1006e2f8e1205ea041138c4ab0",
+  "af8d2af65603bf804fef03492ba4d777a35dc20cbfde98cf9ae3deff70f28f49",
+  "2e5ad06f0243583142e80af313fcea9aa0c0725b61efbbd0ab65ed2eb7183f15",
+  "7fb4bcffdcf85bb0236003aa2cff1c3ef5f404c0c2e3c6474ed576f984e28e9e",
+  "454b2a4154c3784ab4da7e4f42c7b9d9fbb830b00c7694c22f4aaf83530b8df0",
+  "3a51e2ffab703dfd00eea62605d21b0306b21ce1409baf1b215b48efa501c11b",
+  "051d35f57c05c8e02de806013633a9a8af58a007a097c89a8b37b86e14e65615",
+  "39c6c146708c4889ccaebd821224dda1033e08b0b5772173d3f10760c662d8ce"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Lamp in oval niche beside grey stonework",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Cups on sill behind chain and toothed wheel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Web plaque between lit niches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Red-lit winch over spider plaque",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Masonry beneath shelf rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Barred cage hanging beside rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Chain above ringed inner wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Narrow sloping ledge under shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Bronze strip over web border",
+   "wrong": [],
+   "small": [
+    "Strip ends abruptly beyond lip without fastening"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Web trim above jars and fire",
+   "wrong": [],
+   "small": [
+    "Tile joint cuts through motif"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Open cage above bed and rug beside table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Two courses of metal rings and curved ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Silk crossing beam against ceiling",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Web strands above timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Iron hanger under stone ribs",
+   "wrong": [],
+   "small": [
+    "No bolt visible at top of long upright"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Beam beneath dark ribbed roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Timber underside over web",
+   "wrong": [],
+   "small": [
+    "Regular pale saw marks repeat"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Braced pulley over silk",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Uprights beside pulley",
+   "wrong": [
+    "Two angled braces stick up into empty air with blunt cut ends."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Beam above decorated frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "White web hub casting shadow",
+   "wrong": [],
+   "small": [
+    "Tiny white spikes hang below hub"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Chain falling from pulley",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Crank drum and metal arms",
+   "wrong": [],
+   "small": [
+    "Chain edges look pointed at joins"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Shadow on stones over arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Spotted masonry over plaque",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Shadows above left of arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Web border and shadowed stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Dark rays on right wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Metal spider over white web",
+   "wrong": [],
+   "small": [
+    "Rod legs end squarely"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Left jamb beside glowing pendant",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Right arch with linked webs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Matching spider on polygonal plaque",
+   "wrong": [],
+   "small": [
+    "Backing web looks blurred beside metalwork"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Brown and blue stones below plaque",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Left shelf support with ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Wood bowl on bracketed ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Dark shadow below right plaque",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Orange lantern in webbed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Spider plaque beside cage chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Spider between two niches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Pale bundles and dark pot below lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Bowl and metal ring on shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Arched bars against stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Cage hoop before slanted rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Second chain meeting domed cage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Stone path against curved wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Cage floor over counter and cups",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Bedroll beside pale sack and red rug",
+   "wrong": [],
+   "small": [
+    "Cover looks uniformly taut"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Open cage door above fire and jars",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Strands over stone ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Bright ceiling beneath web",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Crossing threads above timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Ribs in red light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Bracket bolted to timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Upper web hub over beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Strands across beam face",
+   "wrong": [],
+   "small": [
+    "Pale underside has repetitive hatch pattern"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Pulley mount in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Left chain beside timber drum",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Crank handle beside white silk",
+   "wrong": [
+    "Paired diagonal iron struts terminate in midair just above crank."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Lower web crossing stone courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Chain at right drum",
+   "wrong": [
+    "Last link sinks straight into bare wood with its cut tip exposed and no winding visible."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Bars in front of spider",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Two rings below arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Pale projecting end on stepped corbel",
+   "wrong": [],
+   "small": [
+    "Smooth grey cap stands apart from dark rough stone"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Underside of gallery in deep shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Cage floor near gallery rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Soffit between stepped corbels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Corbel meeting wall in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Lower face of bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Stacked bracket against lit wall",
+   "wrong": [],
+   "small": [
+    "Texture smears down side faces"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Bottom steps of next corbel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Lit wall with vertical shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Shaded stone courses below ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Sloped moulding in front of masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Lamp shelf above ringed ramp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Rings over stepped supports",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Bracket at wall under path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Fire beside two brown vessels",
+   "wrong": [],
+   "small": [
+    "Flame washes out to solid white"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Webbed counter and dishes between fires",
+   "wrong": [],
+   "small": [
+    "Back panel repeats the same large web three times"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Chest and cot beneath bare wall",
+   "wrong": [
+    "Bedcover and pillow look like rigid stacked pads with no folds or sag."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Tied bag beside brazier",
+   "wrong": [],
+   "small": [
+    "Bag has a stiff flared neck and no gathers below tie"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Banded vessel and foot of brazier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Floor in front of dais",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Diamond patterned rug under cot",
+   "wrong": [
+    "Rug looks like a flat rectangular board with perfectly straight cut edges and no hem."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Basket and sack by fire stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Webbed ramp edge against wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Straps over moulding above ring",
+   "wrong": [],
+   "small": [
+    "Strap ends stand proud of walking surface"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Two rows of rings above corbel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Ring and dark stepped support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Near strip above rim",
+   "wrong": [],
+   "small": [
+    "Square end stands up like a loose tab"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Ramp face over counter and flame",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Two cups and bowl between fires",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Pillow and covers along wall",
+   "wrong": [],
+   "small": [
+    "Pillow edges come to hard points"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Large ring under close trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Cinch cord inside small vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Wide neck with rope inside",
+   "wrong": [],
+   "small": [
+    "Rim is very thin and polygonal"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Cot rail over rug",
+   "wrong": [
+    "Rug bridges uneven flagstones as a stiff straight sheet."
+   ],
+   "small": []
+  }
+ ]
+}

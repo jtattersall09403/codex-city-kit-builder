@@ -1,0 +1,720 @@
+{
+ "renders": [
+  "yard181netch-farm-1.jpg",
+  "yard181netch-farm-2.jpg",
+  "yard181netch-farm-3.jpg",
+  "yard181netch-farm-4.jpg",
+  "yard181netch-farm-5.jpg",
+  "yard181netch-farm-6.jpg",
+  "yard181netch-farm-7.jpg",
+  "yard181netch-farm-8.jpg"
+ ],
+ "renders_sha": [
+  "f36f241b99d0446dd2d154faf8475f749fb274c60fe81a8683f77d7ba10ce83d",
+  "d866dee1790114bc412f2aa05d4a92dee1cb3f9daff0e079c01794e165142d1c",
+  "acb4d064c405b8f42e91c9dfb71a294dd9cbced9b9b366789c67d50a9977fe16",
+  "244080144237cde8cd0975214e05cd540068764d96ab2d66a8ae1b88c188d139",
+  "b7dd30d21f33b759e8714b0a5b9b3fe3b06d638f4caf11517f1a8c1837df18c1",
+  "fef7c331db106b418e255725d579b50557d1e342bddb974465089319968e08b2",
+  "da7e9f869316ca3ca0bc087c87ee4c34803c4bc4aa1551614c4d5f6fe30d1ec5",
+  "ccf87516a36361fe5633f25b8d6c7f149a96668cc73140bc96ac4a778c0a9ad2"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Bright opening beside left upright",
+   "wrong": [],
+   "small": [
+    "Tiny bright specks along the bottom of the overhead beam."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Left roof slope and angled brace",
+   "wrong": [
+    "The long roof timber tapers to scraps where the stone cuts across it."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Right roof slope with dark strip of wood",
+   "wrong": [
+    "The matching timber on the right disappears into the roof in a jagged line."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right high window and post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Bare wooden rack left of post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Rear pier and end of rope rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Coils and shadowed right pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Two coils and short bare rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Left post foot against low curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Empty rows of rough paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Far wall and bare floor slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Right post foot and stone skirting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Greenish overhead stone joints",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Metal strap on pale left brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Right strap with green patina",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Stone courses over the rafter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Shadow across beam below slope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Left pegs beside central metal band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Right pegs and bolt heads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Sunlit grain on beam end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Braced beam on left stone stack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Metal tie above four rope coils",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Rear right pier below opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Brace beside bright window ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Overlapping ceiling blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Light planks reinforcing left brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Right brace crossing roof timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Sloping rafter below stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Beam edge above brick courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Main clamp with bolts and peg",
+   "wrong": [],
+   "small": [
+    "A dotted light line shows under the beam."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Beam face with thin wood strip behind",
+   "wrong": [
+    "The timber behind the brace narrows to a sliver in the stone."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Post meeting roof above opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Back wall under second beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lit metal band casting long shadows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Short diagonal over corner pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Beam joint obscuring sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Timber span above dark wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Bolted splice against bright opening",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Green stone sill and jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Metal shoe under brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Shadowed brown wall courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Masonry stack under diagonal",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Side of stack and wall shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Light boards on dark upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Empty peg rail on wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Rail end and pale band on pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Pier edge in corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Post against narrow wall courses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Brace and metal band overhead",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Bright roof line over vertical timber",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Angled joints in ceiling stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Brown wood strip amongst ceiling stones",
+   "wrong": [
+    "Stone corners bury most of the beam, leaving a thin sawtooth strip of wood."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Cracked timber surface under brick",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Strapped center post and left brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Right diagonal meeting rafter",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Window head below slabs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Dark wall below beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Yellow stain across masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Fastened end of beam near pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Bright rectangular window and sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Sunlit sill edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Straps around joint above brace",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Window reveal beside post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Wood splice beneath wall blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Tied coils on pegs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Large upright and lamp bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Glowing hanging lamp by pier cap",
+   "wrong": [],
+   "small": [
+    "The metal band vanishes in patches across the rough pier cap."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Suspended basket and pail handles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Rope ends above short rail",
+   "wrong": [],
+   "small": [
+    "The short ends of the ropes have very straight cuts."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Lower post in lamplight",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Chunky stone pier and lamp bottom",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Woven basket and wooden bucket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Empty rail by dark upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Two short rails flanking next upright",
+   "wrong": [
+    "The many unused short racks and entirely bare floor leave the long side of the room looking unfurnished."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Bare mounts by corner pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Four hanging rope coils over curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Deep joint by upright foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Offset paving edges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Brown pitted floor stones",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Curb above crooked slab seams",
+   "wrong": [],
+   "small": [
+    "Texture streaks down the exposed slab edges."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Speckled surface of one slab",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Small rubble at crossing of seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Rounded edges at slab junction",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Mossy stone around tiny chips",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Beam above basket rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Broom hook and left arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Crown of arch under beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Bolted wood on stone support",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Bucket and basket in warm light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Hanging broom beside green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Door pull and four rope coils",
+   "wrong": [],
+   "small": [
+    "The same small and large coils repeat in pairs on several walls."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Right corner pier by curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Metal foot band beside floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Door foot and raised threshold",
+   "wrong": [],
+   "small": [
+    "The raised floor stones hide part of the lower door trim."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Right jamb at stone threshold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Shadowed floor around pier",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

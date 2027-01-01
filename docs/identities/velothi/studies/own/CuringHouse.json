@@ -1,0 +1,796 @@
+{
+ "renders": [
+  "yard173netch-farm-1.jpg",
+  "yard173netch-farm-2.jpg",
+  "yard173netch-farm-3.jpg",
+  "yard173netch-farm-4.jpg",
+  "yard173netch-farm-5.jpg",
+  "yard173netch-farm-6.jpg",
+  "yard173netch-farm-7.jpg",
+  "yard173netch-farm-8.jpg"
+ ],
+ "renders_sha": [
+  "c72a6525ea918eff404fb7dc111823336c1b4ec4fd51b30da795696b3167b090",
+  "6ce041846324c735727bef6763f68e49b81a7e05a90997d8c48b6141d42b2413",
+  "0627b85091583c4cf84af5bcef3b5ad3e14c193507eab39bc7062fd6cfa7ba17",
+  "91d68ee1524533b939ea6fca1a81e609536ed783863be2e4801fac8771efaca8",
+  "fe823e903b504dac26be1dffa47e871b781ab65669420c29c8953741ad4675f7",
+  "851882951a47ad4bc865138fe1c54f0e484c7709b51475cea9d46e013d2b8de2",
+  "57326914531245cb79558a000de4026a7b2de97fd5ccba724ab7b2c45780b644",
+  "7ef50bb66d7bcd8600dc2e89d639625919cdff265ac238bb56d6c8db36c4b3c2"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Bright roof skin and lashing over hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Ribs, chain and lamp against amber roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Roof seams, lamp and wall joint",
+   "wrong": [],
+   "small": [
+    "Small black wedge beside right rib at hoop"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Bright stitched panels with narrow ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Lamp bracket above shelf with bottle and rag",
+   "wrong": [],
+   "small": [
+    "Bottle has broad blank faces"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Hide frame, vat and tall jar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Second hide, spare ropes and bottle on side stand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Bowls along edge of plank bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Blue surface within tub lip",
+   "wrong": [
+    "Blurred spiral looks painted onto a solid disc"
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Rope handle on studded hoop beside spill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Paving and hanging leather beneath bench",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Tool and cut skins above braced leg",
+   "wrong": [],
+   "small": [
+    "Skin edges almost disappear into planks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Two cups on red shelves beneath towel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Segmented wooden lip against masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Vat back and lower hide attachment",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Hide foot and paired cords to rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Gap between vat rims and shelf foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Green spiral inside tub",
+   "wrong": [
+    "Blurry painted swirl on a flat opaque sheet with an angular shoreline"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Shadow over green vat surface",
+   "wrong": [
+    "Speckled flat fill has no visible depth or wet highlights"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Rim joint and tie at rack base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Salt on adjoining hoops and floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Wood, hoop and handle socket",
+   "wrong": [],
+   "small": [
+    "Wood has much coarser grain than rim"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Front rim joint above metal band",
+   "wrong": [],
+   "small": [
+    "Dark wedge between cap ends"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Rope meeting ring above scattered grains",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Near vat stave",
+   "wrong": [
+    "Grain breaks up into large blurry vertical pixels"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Two broad staves with dark joint",
+   "wrong": [
+    "Stretched fuzzy grain fills both sides of joint"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Cup and towel glimpsed between vats",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Right tub wall",
+   "wrong": [],
+   "small": [
+    "Coarse vertical streaks"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Salt above lower band",
+   "wrong": [
+    "Isolated angular grains appear suspended above metal"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Riveted strip with scattered crystals",
+   "wrong": [
+    "Loose diamonds appear to hover off the plank"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Gap between vats leading to shelf",
+   "wrong": [
+    "Repeated upright pyramids across aisle"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Salt above and below right hoop",
+   "wrong": [
+    "Detached-looking grains scattered over vertical wood"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Loose grains and mound beneath band",
+   "wrong": [
+    "Boxy grains look suspended between hoop and mound"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Salt ridge round vertical strip",
+   "wrong": [
+    "Flat sharply cut tabs extend from the mound across the paving"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "White spill on dark tiles",
+   "wrong": [
+    "Spill ends in overlapping straight-edged patches among identical pyramids"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Floor between pale banks",
+   "wrong": [
+    "Scattered grains are conspicuously repeated upright pyramids"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Lamp hook under wall stitches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Upper hide eyelet and roof lacing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Twin cords from eyelet to post",
+   "wrong": [
+    "Rod-straight ties end against the timber with no credible fastening"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Mottled panel at seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Red lamp and left upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Left hide attachment below wall binding",
+   "wrong": [],
+   "small": [
+    "Eyelet looks cut where cords enter"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Right eyelet and wall rail behind",
+   "wrong": [
+    "Rail disappears before the post leaving suspended X stitches"
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Laced wall strip and lower panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Tub lip at foot of left upright",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Lower eyelet on folded hide",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Hide corner between rack legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Jar mouth against stone",
+   "wrong": [],
+   "small": [
+    "Extremely thin lip"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Hide tied along right side",
+   "wrong": [],
+   "small": [
+    "Ties have blunt bar ends"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Cross rail between ribs above jar",
+   "wrong": [
+    "Rail vanishes short of both posts leaving unsupported bindings"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Rib under interrupted horizontal lacing",
+   "wrong": [
+    "Loose hoops hanging in empty gaps on both sides of wall bay"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Metal foot on lashed wall rib",
+   "wrong": [],
+   "small": [
+    "Cord ends stop on front of rib"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Pots on adjoining tables and hanging loops",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Lidded jars above thin handled tool",
+   "wrong": [],
+   "small": [
+    "Jar bodies have conspicuous stepped facets"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Three bowls and pale spread on planks",
+   "wrong": [
+    "Pale sheets repeat the same peaked fold and paper-thin polygon edges"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Tool beside far spread and staggered planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Loops beside bound leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Front bolt and leather strip",
+   "wrong": [],
+   "small": [
+    "Strip appears to emerge from bracket face"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Orange fold with hooks and straps",
+   "wrong": [
+    "Pointed strap ends poke straight through the orange folds"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Wrapped tool grip at table corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Rack below upper roof hoop",
+   "wrong": [
+    "Black triangular hole opens beside rib above rack"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Wall seam between bound ribs",
+   "wrong": [
+    "Horizontal beam breaks off before rib with lashings hanging in gap"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Binding against rib over workbench",
+   "wrong": [
+    "Loose ends bridge a missing span of rail"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Stitched wall and metal shoe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Hanging strips and bolts over cross braces",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Orange folds between brackets",
+   "wrong": [
+    "Straps pierce folds at sharp points and left strap grows out of metal plate"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Plank undersides and several legs",
+   "wrong": [],
+   "small": [
+    "Near leg grain much blurrier than braces"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Pail handle against wall",
+   "wrong": [],
+   "small": [
+    "Handle forms a sharp peak"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Bound bench foot over paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Leather loops above tiles",
+   "wrong": [],
+   "small": [
+    "Loops cross with sharp triangular tips"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Front pail beneath bench",
+   "wrong": [
+    "Large blurry wood streaks and handle ending flat on outer face without a pivot"
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Bucket interior against woven lid",
+   "wrong": [
+    "Bucket grain smeared badly beside sharp wicker"
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Upper roof joint and small red tabs",
+   "wrong": [],
+   "small": [
+    "Short square ends stick out of rib"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Chain against radial roof member",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Lashed roof ribbon and rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Wrapped joint and patterned fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Pale panel flanked by stitched seams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Red lantern and diagonal cage bars",
+   "wrong": [],
+   "small": [
+    "Upper diagonal bar appears to stop short of outer frame"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Lamp edge and rib crossing ring",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Brown seam with individual ties",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Lower roof hoop and hanging trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Point of lamp over roof hoop",
+   "wrong": [],
+   "small": [
+    "Straight shading seam across panel to left of lamp"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Roof panels meeting bound hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Bright seam and decorative strip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Brown seam over horizontal wall band",
+   "wrong": [],
+   "small": [
+    "Black angular sliver at lower right of seam"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Frame with upper and side ties",
+   "wrong": [
+    "Cords appear to end inside wood without looping round the post"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Two upper eyelets and beam",
+   "wrong": [],
+   "small": [
+    "Upper cord reads as a stiff dowel"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Stitching above laced band",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Lower bright panel and molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Left hide ring against leg",
+   "wrong": [
+    "Parallel ties terminate abruptly in timber"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Right side ropes above bottle",
+   "wrong": [
+    "Tie ends sink straight into post without visible fastening"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Seam between two lower panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Masonry beside rack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Small pot below skin edge",
+   "wrong": [],
+   "small": [
+    "Lid grain stretches toward a single point"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Large pale stoppered bottle and two jars",
+   "wrong": [
+    "Blank flat faces and a hard stripe down the shoulder make the bottle look unfinished"
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Pot behind bottle on plank edge",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "renders": [
+  "flutehigh-doors-1.jpg",
+  "flutehigh-doors-2.jpg",
+  "flutehigh-doors-3.jpg",
+  "flutehigh-doors-4.jpg"
+ ],
+ "renders_sha": [
+  "181b58129ab525372543f2cfe26889c919f9e5c3c9a761874a0070a21eec12f3",
+  "bac6e93b081afa7ed86a77b954620013130b771cf8308173a0670976092e51cb",
+  "866dafd1807057335a893b59dff3eaef3739188dbedcd9ea5ced9ef6a8674e29",
+  "3dfd61319604bafa0286b9321cea16cf8f243b6d08b3957e5c06c558b80ea712"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Window arch and fluting meeting beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Ceiling and hanging light over shelf arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Metal straps under beams above rail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Studs above sloping stonework",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Pitcher and roll beside window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Cups and bundle on high shelves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Rail post beside jar in lower recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Dark stair underside against planks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Tall floor jar and basket beside chair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Five drinking vessels and two blades on round table",
+   "wrong": [],
+   "small": [
+    "Five cups for two chairs are crowded along the seated side, leaving little room to eat."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Rug corner and stair foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Floor along paneled wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Stair ends and top of wall arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Long blocks above entry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Chain hung lantern and beams",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Window surround below cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Tread ends against empty arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Blind arch and decorated door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Door ring and chair backed by arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Pair of wall rings between arch and window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Stair brace and arch base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Small chest on floor by door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Table pedestal on rug and near chair back",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Seat facing out beside window",
+   "wrong": [
+    "The near chair has its back tight against the dining table. Anyone sitting there faces away from the food and cups."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Door carving and corner flutes",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Crowning fan below cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Masonry by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Rounded panes and bars under stone arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Door border and column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Empty arch behind table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Two hanging rings on brick",
+   "wrong": [],
+   "small": [
+    "The left ring grazes the raised arch trim while the right one just clears the window."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Orange glass in rows",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Lower carved door jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Mugs in front of ladder back",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Pale scratches above chairs",
+   "wrong": [],
+   "small": [
+    "Two bright star scratches look pasted across the mortar below the rings."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Window bars meeting stone sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Wall boards below stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Strap across handrail",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "High steps and posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Studs on stair edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Wooden grip over planking",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Post cap under handrail and tread",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Bright post base beside studded trim",
+   "wrong": [],
+   "small": [
+    "One square post foot catches such a bright highlight that it looks white beside the other bronze feet."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Diagonal cut across stone beside column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Dark boards beside lower steps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Post foot and tread cap",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Masonry below edging",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Fluted corner by baseboard",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

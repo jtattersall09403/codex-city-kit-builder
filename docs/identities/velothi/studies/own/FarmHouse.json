@@ -1,0 +1,768 @@
+{
+ "renders": [
+  "yard172netch-farm-1.jpg",
+  "yard172netch-farm-2.jpg",
+  "yard172netch-farm-3.jpg",
+  "yard172netch-farm-4.jpg",
+  "yard172netch-farm-5.jpg",
+  "yard172netch-farm-6.jpg",
+  "yard172netch-farm-7.jpg",
+  "yard172netch-farm-8.jpg"
+ ],
+ "renders_sha": [
+  "d6f0e498a0b3b17f9b4a68c6f0b1d2eb69cbabf8002f78f8f9d4e1c4f81f4327",
+  "28e92fffa2def6ee63ce66e16e1654f5b23615a33fb93abcd3be22f872bff666",
+  "d9ac950ee7d6576856031a499c1818d9d3129624c7cab0caefb8dbcc02a0c080",
+  "bad9e8cbbbd512eca86cb7a4d050ca4ff9c12a8a95c133630fe440d85d6b361b",
+  "a4abcd89d5d020df95a284e0f9a9df42234d743fb5d91e3d297b70be9bfe6d91",
+  "9d14c1c84c9059c9707b89ac97694f40b8dd4caeed865093a2f4af7786606705",
+  "72591cbda672830c5a1f4671b7797ae849b9215c043b487fa6a7a73938594e60",
+  "5aa33f44d5e6edada7406be9f4774717a91ab951e987caf906b25fc7bb6a0f60"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Laced rafters and luminous covering",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Chain hung from tied hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Hoops, chain and red lamp",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Arched sticks above spindles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Shelving and tableware",
+   "wrong": [],
+   "small": [
+    "Upper rack is empty and crossed by wall rope"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Bed with draped cover and chair back",
+   "wrong": [],
+   "small": [
+    "Cover hangs like a flat flap"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Matching canopies, hearth and beds",
+   "wrong": [],
+   "small": [
+    "Twin bed covers have identical angular drops"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Warp strings and hanging hanks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Table bracing and stools",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Bench and carpet corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Floor between grate and chair",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Open and lidded jars by chair",
+   "wrong": [],
+   "small": [
+    "Polygonal lip on jar"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Rope at intersection of ribs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Hook rack, shelf with bowls",
+   "wrong": [],
+   "small": [
+    "Every hook is bare"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Tasseled canopy at wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Bright round pane in stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Post socket on masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Mugs and bowls on table",
+   "wrong": [
+    "Both dark bowls have grain stretched into heavy vertical stripes inside and out"
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Cup, red disc and slatted chairs",
+   "wrong": [],
+   "small": [
+    "Handles are angular sticks"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Bottle and tumbler at bed foot",
+   "wrong": [],
+   "small": [
+    "Bottle has sharply divided smooth bands"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Basket and wood pile",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Stool behind table stretcher",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Chair post against table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Seat by hearth",
+   "wrong": [],
+   "small": [
+    "Seat grain is blurred at close range"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Fringed bed canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lamp and tripod by window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Chain through cauldron loop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Stone ring around glowing pane",
+   "wrong": [],
+   "small": [
+    "Thin light leaks between stones"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Pillow and covers",
+   "wrong": [],
+   "small": [
+    "Mattress and duvet have hard corners"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Pot and shiny tripod leg",
+   "wrong": [],
+   "small": [
+    "Highlight runs in a straight stripe down the whole leg"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Pot handle alongside tripod",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Bottle under sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Flagstones and blanket hem",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Grate and brass upstand",
+   "wrong": [
+    "Front prong has a visible wedge gap at the bend and a blunt square end"
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Rim studs and coals",
+   "wrong": [],
+   "small": [
+    "Coal lumps have stretched vertical sides"
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Bed foot beside fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Window and tied beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Canopy with pointed trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Upper arc of window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Twin canopy and cords",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Bottle below stone ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Curtain over bare bed end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Jug and bedside stand",
+   "wrong": [],
+   "small": [
+    "Jug appears almost untextured"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Pillow under fringe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Nightstand legs and cup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Bedding beside tall board",
+   "wrong": [
+    "Middle bed is reversed with the tall headboard in the aisle and the pillow end away from the canopy. Blanket looks like a solid slab on top with a paper thin piece tacked to its side."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Tall planks facing aisle",
+   "wrong": [],
+   "small": [
+    "Repeating blue wood strips"
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Adjacent bed and blanket",
+   "wrong": [
+    "Cover cuts off in sharp angular folds over a square mattress"
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Lantern over window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Tied hoops against wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Spools and loom posts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Laced horizontal beam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Pillow beside bottle",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Cupboard beside loom",
+   "wrong": [
+    "Three long shelves look bare beside a workspace with little room for supplies."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Loom, table and fabric rolls",
+   "wrong": [
+    "Table blocks the lower fabric rolls and the working side of the loom. Woven panel is a perfectly flat blank rectangle."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Rack end and rib",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Bed feet and stone floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Chair and table braces",
+   "wrong": [],
+   "small": [
+    "Same blurred knot as dining chair"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Jar under worktable",
+   "wrong": [],
+   "small": [
+    "Tiny black pinhole on cover"
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Woven hamper",
+   "wrong": [],
+   "small": [
+    "Weave stretches at lid knob"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Rafter with diagonal bindings",
+   "wrong": [],
+   "small": [
+    "Small break between lengths of binding rail"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Two rafters near crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Dark poles and bright wedges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Laced rafter under hide",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Hoop edge and roof panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Bronze rim and sockets",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Lattice in roof centre",
+   "wrong": [],
+   "small": [
+    "Roof material appears continuous behind grille, unclear how smoke gets out"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Two tied beams",
+   "wrong": [],
+   "small": [
+    "Small breaks along thin side rails"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Squared tabs on lower hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Mottled roof and lashings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Ribs tapering toward vent",
+   "wrong": [],
+   "small": [
+    "Cover texture streaks radially"
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Hoop and roof panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Pots and two hampers",
+   "wrong": [],
+   "small": [
+    "Basket weave changes scale with basket size"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Masonry beside door",
+   "wrong": [],
+   "small": [
+    "Sliver of light by post"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Ring on reinforced green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Wall and socket beside door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Plank stacked on jars",
+   "wrong": [],
+   "small": [
+    "Lower left jar has a dark vertical seam"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Two rug borders",
+   "wrong": [
+    "Both braided borders break into speckles and disappear into the floor where the two rugs nearly meet."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Diamond woven mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Small handled basket by wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Braid and grey stripe",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Diamonds on orange carpet",
+   "wrong": [],
+   "small": [
+    "Motifs look flat and stamped"
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Carpet corner and cord",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Chair corner by mat",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Rafter wrapped in ties",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Curved support and straps",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Overhead joint and red trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Laced rib pair",
+   "wrong": [],
+   "small": [
+    "Short gaps in thin side cords"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Brown pole on roof skin",
+   "wrong": [],
+   "small": [
+    "Hide texture blurred at this range"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Laced rafter and brown poles",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Lantern chain and roof seam",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Chain and stained bright roof",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Laced hoop with red tabs",
+   "wrong": [],
+   "small": [
+    "Red tabs have paper thin edges"
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Joint wrapped with rope",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Tied rafter and lower hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Chain against dark streaks",
+   "wrong": [],
+   "small": [
+    "Break in the binding rail along the right rafter"
+   ]
+  }
+ ]
+}

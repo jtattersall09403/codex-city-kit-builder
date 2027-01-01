@@ -1,0 +1,792 @@
+{
+ "renders": [
+  "surf136sea-tombs-1.jpg",
+  "surf136sea-tombs-2.jpg",
+  "surf136sea-tombs-3.jpg",
+  "surf136sea-tombs-4.jpg",
+  "surf136sea-tombs-5.jpg",
+  "surf136sea-tombs-6.jpg",
+  "surf136sea-tombs-7.jpg",
+  "surf136sea-tombs-8.jpg"
+ ],
+ "renders_sha": [
+  "1fffba2cd5da31e3d1056d102db67eb8f147f52535b734b6c9a0e0ed999ff396",
+  "ebe2e2256502d7bce80af0108e2b5005961ca9c4c6d7813f65329f2fb2e7566b",
+  "e32657316fe3879e44352d24a3542e3d6249b02dacf5c425c34653710ae654d3",
+  "6e48591ac25e354b16f9f39c4eecefbb77aba5a95754fd97fcc5af7d9e4fd02a",
+  "faa67c2058437f823b0eb1243379b0bb9bdabab597558c75cabd5f6efff1b731",
+  "94b6546babd3cb1468467bb2e42fe291bb23649cc3485113f6c0b523b5b7fcc9",
+  "cb694fe5bc88f0a342b5c88bb33d5892a997e02c8d9f6c8a37286d30018a049c",
+  "a28815792dbc262774fb74555bd6df11321f11ab9dfa8f1c94306c332412659e"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Sky beside a curved stone point and red window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Upper bridge door and two tower crowns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Clouds and tip of a bronze spire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Blue sky below clouds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Far shore and stepped foot of tallest tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Two arched crossings above blind niches and stained foundations",
+   "wrong": [],
+   "small": [
+    "The same orange blotches recur on successive tower feet."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Low tower with one red window and a horned parapet",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Green canopy over a timber crosspiece and stone gate",
+   "wrong": [
+    "The hanging fronds look like identical combs with thick square tips."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Water at foot of high tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Two foundations reflected in water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Reflected low tower and sandy bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Boulders around island and reflected trees",
+   "wrong": [],
+   "small": [
+    "Several boulders share the same pointed crown and moss patch."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Pink evening sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Sunlit clouds above finial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Upper towers against mauve sky",
+   "wrong": [],
+   "small": [
+    "Two corner horns line up as a fork in this view."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Outer roof point against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Distant shoreline behind gatepost and fire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Backlit fronds hanging before red window",
+   "wrong": [
+    "Broad blunt leaflets repeat in rows like rigid straps and obscure much of the entrance tower."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Lit doorways and narrow bridges",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Stepped buttress against hazy bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Short shore bridge, sagging lattice and earth bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Rocks below leaves and sun on water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Red reflections below stained plinths",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Outer corner and rippling water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Frond curving over broken wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Vines along gate crown and tower horn",
+   "wrong": [],
+   "small": [
+    "Two matching root forks emerge from rectangular green pads on the coping."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Niche over a bright window beside the canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Outer sprays against sky",
+   "wrong": [
+    "The leaflets end in abrupt straight cuts, with hairline slivers extending past some tips."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Plants below projecting mossy blocks",
+   "wrong": [],
+   "small": [
+    "The two wall plants and moss pads repeat at equal height."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Inscribed arch framing jars and fire",
+   "wrong": [],
+   "small": [
+    "Moss repeats as little shelves halfway down the block faces."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Tower door behind rope posts and baskets",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Low branches over shrubs and shore",
+   "wrong": [
+    "Large fronds have unnaturally squared ends and some blades disappear edge-on into thin lines."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Bridge curb beside bank",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Worn flagstones with growth in cracks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Broken curb against ridge of rock",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Leaf clusters on gray rocks",
+   "wrong": [],
+   "small": [
+    "The leaves look pasted to the bare slopes, with no visible stems or crevice."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Spider silhouette over a canopy beneath nearer leaves",
+   "wrong": [
+    "Near yellow leaf has a ruler-straight slice through its end."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Green leaf tips above tower corner",
+   "wrong": [
+    "Flat diagonal cuts truncate the leaves across their full width."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Hanging fronds over red glass and niche",
+   "wrong": [
+    "Blurry green strips end in hard cuts beside bare straight rods."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Foreground blade in front of lit masonry",
+   "wrong": [
+    "A huge jagged green strip blocks the view of the masonry."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Flowering shrubs beside paved walk",
+   "wrong": [],
+   "small": [
+    "The smaller fronds fold into sharp repeated zigzags."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Orange-stained footing and ribbed corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Recessed plaque beside a projecting pier",
+   "wrong": [],
+   "small": [
+    "A cropped blade hangs beside the arch."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Broad leaves screening the water and next tower",
+   "wrong": [
+    "The foreground leaf abruptly stops at a long straight line across the water, exposing its flat outline."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Sand and small grass patches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Sloped earth beside boulder",
+   "wrong": [],
+   "small": [
+    "Isolated grass tufts have conspicuously straight bases."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Rock and inner face of waterline ledge",
+   "wrong": [],
+   "small": [
+    "A small white wedge breaks the dark trim."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Pale mossy footing and water",
+   "wrong": [],
+   "small": [
+    "The white staining stretches into parallel streaks over the curve."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Fronds behind left post",
+   "wrong": [],
+   "small": [
+    "Nearest leaves have blurry stair-stepped edges."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Overhanging leaves above net floats",
+   "wrong": [
+    "Multiple leaflets are cut across at different sharp angles against the sky."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Right rope binding under flat post cap",
+   "wrong": [],
+   "small": [
+    "Straight cut across a leaf at left."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Sky and distant shore",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Inscribed open stone box beside post",
+   "wrong": [],
+   "small": [
+    "A leaf appears to go down inside the open box."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Sagging mesh with wooden floats",
+   "wrong": [],
+   "small": [
+    "The folded middle has broken-looking flecks along two strands."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Laced basket rim before rope binding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Sloping beach beside water",
+   "wrong": [],
+   "small": [
+    "Outer rock looks like a sawn block with an upright end."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Dark paving in dappled light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Paving below tilted loose block",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Woven open basket against stone",
+   "wrong": [
+    "Several courses of weave break into disconnected flecks on the lower right of the basket."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Edge of paved platform beside sand",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Shore rocks at water level",
+   "wrong": [],
+   "small": [
+    "Sharp triangular facets catch light like cut stone."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Ridges of rock with leaves under shrubs",
+   "wrong": [
+    "Parallel rock slabs have straight sawn faces with little folded green pieces resting on bare tops."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Fire above bridge support",
+   "wrong": [
+    "A pale horizontal strip with sharply angled ends cuts across the dark pier."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Masonry bridge and arch underside",
+   "wrong": [],
+   "small": [
+    "Small black rectangular tabs jut from the upper course."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Water reflecting clouds",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Side of a tilted pair of encrusted blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Orange and white stains on upper block",
+   "wrong": [],
+   "small": [
+    "A few orange spots have straight square edges."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Near bridge support by water",
+   "wrong": [
+    "A large flat gray polygon cuts across the corner of the pier above the waterline."
+   ],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Dark water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Reflected edge of green stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Mossy projecting base and reflection",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Water around the dark pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Masonry between corner and niche",
+   "wrong": [],
+   "small": [
+    "The brick courses jog abruptly along a vertical seam."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Small red pane in large blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Dark wall returning around a corner",
+   "wrong": [],
+   "small": [
+    "Two flecks of bright window red show through a horizontal masonry joint."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Rows of projecting gray and yellowed stones",
+   "wrong": [],
+   "small": [
+    "The surface on the underside stretches into straight streaks."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Shell frieze above leaves and pale stone",
+   "wrong": [],
+   "small": [
+    "Orange growth has sharp polygonal edges across the carving."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Stained blocks below repeating carved band",
+   "wrong": [],
+   "small": [
+    "The gray knobs look stuck onto the vertical face in a line."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Decorated footing ending in shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Orange projections and white waterline stones",
+   "wrong": [
+    "The side faces and undercuts smear into long stripes, especially the white and green row at the bottom."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Left end of foundation at waterline",
+   "wrong": [
+    "The pale middle course stops short, leaving a rectangular opening with a gray strip across it."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Sunlight reflected by base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Ripples below inside corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Water meeting projecting base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Hazy opposite bank and water",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Leafy wall above rocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Archway and fire before glowing tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Large canopy above sandy point",
+   "wrong": [
+    "Several low leaves end in a shared horizontal cut, with stick-thin lines hanging between them."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Low curb above shining water",
+   "wrong": [],
+   "small": [
+    "Fine triangular lines jut into the water at left."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Broken parapet blocks beside walkway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Stump of parapet beside detached piers",
+   "wrong": [],
+   "small": [
+    "Short square tabs project at intervals from the deck edge."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Paired stacks of stained blocks and bare bank",
+   "wrong": [],
+   "small": [
+    "A gray band stops abruptly on the dark pier."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Slabs in low sunlight",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Cracks and yellow leaf tips",
+   "wrong": [],
+   "small": [
+    "Isolated green tips appear to break through the paving surface."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Outer course and face of nearest pier",
+   "wrong": [],
+   "small": [
+    "Small striped blocks poke from below the coping."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Dark pier over water",
+   "wrong": [],
+   "small": [
+    "A pale triangular patch cuts into the lowest visible course."
+   ]
+  }
+ ]
+}

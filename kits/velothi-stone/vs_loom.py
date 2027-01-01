@@ -25,16 +25,31 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
     scallop=(.096+.061*np.cos(23*u+phase))*pull*v**4
     pleat=pull*(.084*fold+.25*sag*np.sin(math.pi*v))
     p=top+y*(foot-top)-(fall+scallop)[...,None]*Z+pleat[...,None]*normal
+    # The taut edge ropes carry a smooth catenary even where the
+    # spider cloth itself bunches into folds under them.
+    for k,left,right,depth in ((0,a,b,.82),(-1,d,c,1.28)):
+        r=x[k]
+        cord=left+(right-left)*r-Z*sag*depth*(4*r*(1-r))
+        q=np.linspace(0.,1.,4)[:,None,None]
+        rows=slice(0,4) if k==0 else slice(-1,-5,-1)
+        p[rows]+=(1-q)**2*(cord-p[k])
     length=np.linalg.norm(b-a)
     uv=np.stack([u*length/4.8+.13*seed,(.49-.47*v)+(.5 if heavy else 0)],2)
     radius=np.hypot((u-.62)*1.2,v-.55)+.027*np.sin(61*u-23*v)
-    # Tear on cell boundaries so the thread ends meet the actual cut.
+    # Let the cutout silk carry the little holes. For the burned
+    # opening relax the rim toward an ellipse before binding the cut.
     keep=np.ones((16,n),bool)
-    for j in range(14 if length>6 else 6):
-        s,t=rng.uniform(.12,.88,2)
-        keep&=np.hypot(u[:-1,:-1]-s,.46*(v[:-1,:-1]-t))>rng.uniform(.033,.083)
     if burnt:
-        keep&=radius[:-1,:-1]>.205
+        keep=(radius[:-1,:-1]+radius[1:,:-1]+radius[:-1,1:]+radius[1:,1:])>.86
+        cells=np.pad(keep,1,constant_values=True).astype(int)
+        around=cells[1:,1:]+cells[:-1,1:]+cells[1:,:-1]+cells[:-1,:-1]
+        rim=(around>0)&(around<4)
+        for j in range(3):
+            # Smooth along the boundary, never across an open cell.
+            mask=rim.astype(float)[...,None]
+            adjacent=sum(np.roll(mask,shift,axis=axis) for axis in (0,1) for shift in (-1,1))
+            total=sum(np.roll(p*mask,shift,axis=axis) for axis in (0,1) for shift in (-1,1))
+            p[rim]=((total+p*2)/(adjacent+2))[rim]
     colour=(1.35+.27*fold+.2*np.cos(13*u+phase))
     if burnt:
         colour*=np.clip(6*(radius-.17),.14,1.)
@@ -61,9 +76,19 @@ def veil(outline,sag,seed,heavy=False,burnt=False):
             root=p[i,j]
             direction=unit(p[i,2 if j==0 else -3]-root)
             craft.bind(m,root,direction,.048,4,ROPE,rope=.012,sides=6)
-    for j in rng.choice(np.arange(3,n-2),7,replace=False):
+    # Small skeins below the main hem pull between neighbouring knots.
+    # Vary their lengths with the spacing and the load on each knot.
+    for j in rng.choice(np.arange(3,n-4),4,replace=False):
         t=np.linspace(0,1,7)[:,None]
-        spin(p[-1,j]+t*(p[-1,j+2]-p[-1,j])-.13*np.sin(math.pi*t)*Z,.006)
+        width=rng.integers(1,5)
+        spin(p[-1,j]+t*(p[-1,j+width]-p[-1,j])-rng.uniform(.03,.126)*np.sin(math.pi*t)*Z,.004)
+    for index in (0,-1):
+        # Twist three carrying threads into each end of the header.
+        for offset in (2,4,6):
+            t=np.linspace(0.,1.,15)[:,None]
+            anchor=p[0,index]
+            eye=p[offset,offset if index==0 else -1-offset]
+            spin((1-t)*anchor+t*eye-.053*Z*np.sin(math.pi*t),.007)
     return m
 
 
@@ -83,21 +108,31 @@ def rib_shell(index,side):
     t=np.linspace(0,1,len(path))
     width=.6*(1.2-.65*t)
     depth=.62*(1.15-.6*t)
+    # Carry one uninterrupted backing under the carved stones. Join
+    # the springer and crown on the exact stations of the parent rib.
+    front=path+(depth[:,None]-.29)*out
+    sweep(m,TRIM,front-.07*out,width+.047,.199,out,.69,band="plain")
+    for sign in (-1,1):
+        side_axis=np.array([0.,sign,0.])
+        face=path+side_axis*width[:,None]*.4+(depth[:,None]*.45-.2)*out
+        sweep(m,TRIM,face,.36,.135,side_axis,.79)
     for j in range(0,len(path)-1,3):
         sl=slice(j,j+4)
-        axis=path[sl]+(depth[sl,None]-.29)*out[sl]
-        axis[0]+=.013*unit(tangent[j])
-        axis[-1]-=.013*unit(tangent[j+3])
-        sweep(m,TRIM,axis,width[sl]+rng.uniform(.03,.1,4),rng.uniform(.127,.219,4),out[sl],
-              rng.uniform(.56,1.03),band="scallop")
-        for sign in (-1,1):
-            face=axis+np.array([0.,sign,0.])*width[sl,None]*.47-.22*out[sl]
-            sweep(m,TRIM,face,.29,.085,np.array([0.,sign,0.]),rng.uniform(.59,1.05))
-        base=axis[1]+[0.,-width[j+1]*.5,0.]
-        _cushion(m,rng,base,rng.uniform(.17,.28))
-        _moss(m,rng,base,np.array([0.,-1.,0.]),.46,rng.uniform(.12,.43))
-        for k in range(3):
-            _leaf(m,rng,base,rng.uniform(-.94,.94),rng.uniform(.14,.35),rng.uniform(-.75,.36),False)
+        axis=front[sl].copy()
+        axis[0]+=.005*unit(tangent[j])
+        axis[-1]-=.005*unit(tangent[j+3])
+        sweep(m,TRIM,axis,width[sl]+rng.uniform(.034,.089,4),rng.uniform(.163,.22,4),out[sl],
+              rng.uniform(.69,1.09),band="scallop")
+        base=axis[0]+[0.,-width[j]*.5-.049,0.]
+        if j and rng.random()<.72:
+            _cushion(m,rng,base,rng.uniform(.17,.28))
+            _moss(m,rng,base,np.array([0.,-1.,0.]),.43,rng.uniform(.12,.47))
+            t=np.linspace(0.,1.,10)
+            trail=base+np.stack([.046*np.sin(5*t),-.14*np.sin(t*1.98),-.49*t],1)
+            tube(m,ASH,trail,.014-.009*t,5,(.32,.41,.08))
+            for k in (2,4,6,8):
+                _leaf(m,rng,trail[k],(-1)**(k//2)*rng.uniform(.72,1.32),
+                      rng.uniform(.081,.172),rng.uniform(-.57,.38),False)
     return m
 
 
@@ -146,4 +181,51 @@ def joints(seed):
                      np.array([.32,.45,.126])*rng.uniform(.68,1.37))
             for k in range(7):
                 _shale(m,rng,c+[rng.uniform(-.22,.22),rng.uniform(-.11,.11),0],rng.uniform(.027,.065))
+    return m
+
+
+def watch_stay():
+    """A short knee against the watch post carries the chain beyond the silk."""
+    from vs_stock import BRZ, DARK
+    m=Mesh()
+    craft.member(m,(0,.18,.13),(0,-.57,.13),.107,.115,DARK,"beam0",arris=.012)
+    craft.member(m,(0,-.13,-.31),(0,-.45,.1),.074,.079,DARK,"beam1",arris=.01)
+    for y in (-.485,-.17,.098):
+        craft.bind(m,(0,y,.13),(0,1,0),.083,4,ROPE,rope=.012,sides=7)
+    craft.turned(m,(0,-.49,.046),Z,[(0,.041),(.029,.058),(.051,.047)],BRZ,"plate",8)
+    return m
+
+
+def watch_cap():
+    from vs_tomb import STONE
+    m=Mesh()
+    for j in range(3):
+        y=.08+j*.52
+        craft.member(m,(-1.34,y,0),(1.34,y,0),.548,.178,STONE,"a",arris=.023)
+    return m
+
+
+def tie_post():
+    from vs_stock import BRZ, FE
+    m=Mesh()
+    for z in (-.29,-.08,.02):
+        for x in (-.174,.174):
+            craft.member(m,(x,-.213,z),(x,.213,z),.035,.059,BRZ,"strap",arris=.005)
+        for y in (-.19,.19):
+            craft.member(m,(-.17,y,z),(.17,y,z),.036,.057,BRZ,"strap",arris=.006)
+        craft.turned(m,(0,-.179,z),(0,-1,0),[(0,.071),(.063,.065),(.091,.038)],FE,"plate",9)
+    for j in range(4):
+        t=np.linspace(0,math.tau,33)
+        shape=np.sign(np.cos(t))*np.abs(np.cos(t))**.34
+        path=np.stack([.207*shape,.216*np.roll(shape,8),-.216+.028*j+.009*np.cos(t)],1)
+        tube(m,ROPE.mat,path,.014,5,(1.25,.89,.46))
+    return m
+
+
+def coping():
+    from vs_tomb import STONE
+    m=Mesh()
+    for j in range(16):
+        x=(j-8)*1.25
+        craft.member(m,(x,0,0),(x+1.25,0,0),.48,.29,STONE,"rib",arris=.024)
     return m

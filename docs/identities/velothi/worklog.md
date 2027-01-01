@@ -603,3 +603,9 @@ The register read the Reed Gate prefix on shutters and paving as a modelled reed
 The owner resumed the lane after the allowance reset. The last browser staging run had been interrupted after the Ash Street walks. Reworked the silk over the reed path to meet its cross threads and raised a lamp recess behind the archer. The first reader gave 94/94.2. Added carved rib facings, corroded gate rings and fine shoots to the tread joints. When I opened up the canopy to expose the lamp, the long span became too fragmentary. Latest reading 92/92.1. Next sew the overhead veil continuously along its length and lead the awning corners through real ties. Keep the four passed scenes intact.
 
 15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
+
+### 01 January 2027 at 11:53 UTC
+
+I recovered the earlier comparison views by hash and had fresh readers inspect all 17 spaces under the 1 January orders. In the courts I put stone behind the carved ribs, closed the cut canopy edges and lashed the cloth to its supports. In the pit I added a stone wheel and return chain, hinged wickets and sliding bolts so the cages can be used. The new views still show braces ending short of the beam, uncovered drum ends and repeated green shelves. These come next. The lead confirmed that a plain preview body is judged on placement, size and reach. Future readers receive each room’s list of measured pieces to distinguish appearance from a faulty pose.
+
+15 of 17 last study readings reached 95 on both measures. All 125 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. Repeat any comparison after correcting its findings.

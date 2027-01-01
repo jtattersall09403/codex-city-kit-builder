@@ -255,7 +255,12 @@ def ribs(L=9., w=6., h=5.2, n=5, roof=None, seed=0, down=()):
             d = np.gradient(P, axis=0)
             O = unit(np.stack([s*d[:, 2], 0*d[:, 0], -s*d[:, 0]], 1))
             q = np.linspace(0, 1, len(P))
-            sweep(m, TRIM, P-O*.2, .60*(1.2-.65*q), .62*(1.15-.6*q), O, .75+.3*q)
+            rib=sweep(m, TRIM, P-O*.2, .60*(1.2-.65*q), .62*(1.15-.6*q), O, .75+.3*q)
+            # Both faces of the bare arches are exposed. Close the
+            # underside along the two original spring lines.
+            arc=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
+            uv=np.stack(np.broadcast_arrays(arc[:,None]/2,[row("plain",.06),row("plain",.94)]),2)
+            m.grid(TRIM,rib[:,[5,0]],uv,.74)
             for a, b in ((0, len(P)//3), (len(P)//3, 2*len(P)//3), (2*len(P)//3, len(P)-1)):
                 m.hull([P[t]+[0, e, 0]+O[t]*g for t in (a, b) for e in (-.25, .25) for g in (-.25, .3)])
     for s in (-1, 1):                                       # the sill they stand on, and what is left of the walls between

@@ -1,0 +1,736 @@
+{
+ "renders": [
+  "yard140high-doors-1.jpg",
+  "yard140high-doors-2.jpg",
+  "yard140high-doors-3.jpg",
+  "yard140high-doors-4.jpg",
+  "yard140high-doors-5.jpg",
+  "yard140high-doors-6.jpg",
+  "yard140high-doors-7.jpg",
+  "yard140high-doors-8.jpg"
+ ],
+ "renders_sha": [
+  "b2a3c88517404f356228344db929d4e33ded9fddd7ebcd586782a903150a52f5",
+  "04f0609d21fbd1b8bddfdd9b5c478aaa405d76fb76517bd3b9d7de67bed7414b",
+  "75b21df19a2fd0fd47505cb86a2e820b7fe9d884217b917cef800b8fad3ba7a8",
+  "a38ddbef51407f29eda601d5dd502f3fe535ae2a584d6806f452d1c2ecb8d091",
+  "329a7583cfef81b58922f63aabb1c6960a0d89b625fbbac9c51fd3bbba331db4",
+  "b38fe9b383aefe9e58610ed4bfc4cc885fb05e625c5aa4c99cc166808a2e39e0",
+  "93cad58973cfed7217f1c87cd7fb4ff409b778a2349933d86486f700878c9263",
+  "39172c5048b21556d8bf9d06073fa036f76274eada09561ab3fecfbb8b52f7b1"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Round window with lamp and broken gable by palm",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Torn banners beside three pointed tower corners",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Domed tower and red window between horns",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Palm crowns against sky",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Narrow red window under banner ends",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Tower gap with bridge to lit door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Bridge over lamp beside low wing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Broken parapet and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Low wall, boxes and curved foot of tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Hanging seat, roll, sacks and brazier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Muddy tracks to stairs beside fallen blocks",
+   "wrong": [],
+   "small": [
+    "The loose stones have exceptionally smooth broad faces beside the rough paving."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stepped masonry with hanging greenery",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Flowers beside low stone wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Timber frame, suspension straps and clay pot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Metal edging on hide seat and timber leg",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Fire bowl, staircase and sack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Plant by raised paving corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Buckled straps, seat panel and stirrup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Seat underside and far stirrup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Lashed roll, stool and basket",
+   "wrong": [],
+   "small": [
+    "The two strap tails hold the same stiff arc away from the roll."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Sand and grass beside curb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Pavement seam beneath stirrup",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Banded leg and end of roll",
+   "wrong": [
+    "A horizontal sheet slices straight across the spiral at the end of the roll, cutting several turns in half."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Loose strap, baskets and sack",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Palm through gap beside red window",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lamp-lit door by rope railing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Bridge underside and rope ties",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Upper lamp, cloth and fluted corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Shaded facade and trees",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Stone steps between carved posts",
+   "wrong": [],
+   "small": [
+    "The stone grain stretches vertically on the post side."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Red lantern against vine-covered stepped wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Banner and lamp between buttresses",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Stair foot and carved left post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Mossy curb and right post",
+   "wrong": [],
+   "small": [
+    "The moss on the curb ends with two sharp triangular points."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Lamp base and lower wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Rosette and plant bed",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Lantern chain against masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Left copper arch and web motif",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Right copper arch and web motif",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Lamp and red cloth tied to crossbar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Lit wall below lantern",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Studded metal lattice and green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Ring handle beside patterned arch",
+   "wrong": [],
+   "small": [
+    "The ring appears laid across the grille with no clear hinge."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Holes in hanging red fabric",
+   "wrong": [
+    "The red hanging has rectangular cutouts with stiff square tabs projecting sideways. The smooth surfaces look like cut plastic."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Wall and fan molding",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Left rope post and threshold",
+   "wrong": [],
+   "small": [
+    "The rope loop flattens into the landing at its lowest point."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Deck strap beside right rope post",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Banner tails beyond railing",
+   "wrong": [
+    "Two broad angular flaps jut sideways from the thin tails, almost detached."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Sky and end of stone bracket",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Hooked roof corner on damaged tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Roof fans and narrow red light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Two tower tops and spire",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Canopy and distant horizon",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Torn hanging beside lamp and slit window",
+   "wrong": [],
+   "small": [
+    "The crossbar attachment is hard to distinguish against the window surround."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Blind niche on bright facade",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Red glazing above doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Grassy plain beyond tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Two banner ends beside red grille",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Stacked windows and carved belt",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Plank bridge meeting lit landing",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A1",
+   "shows": "Sky and leaves",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A2",
+   "shows": "Window sill and leafy ledge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "A3",
+   "shows": "Broad leaves under sill",
+   "wrong": [],
+   "small": [
+    "The broad leaves all fold into stiff planar triangles, with almost no variation in surface."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "A4",
+   "shows": "Fluted corner beside dark window",
+   "wrong": [],
+   "small": [
+    "Several thin strands start abruptly along a perfectly straight line across the dark leaf."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B1",
+   "shows": "Grass and upright plant beyond tree",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B2",
+   "shows": "Hanging roots beside blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "B3",
+   "shows": "Trailing vines over blocks",
+   "wrong": [],
+   "small": [
+    "Hanging roots descend in straight parallel lengths like rods, with very little taper toward the ends."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "B4",
+   "shows": "Side arch and vines",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "Tree shadow at buttress foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C2",
+   "shows": "Plinth beneath inset plaque",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C3",
+   "shows": "Root tips and masonry",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 6,
+   "square": "C4",
+   "shows": "Shadowed recess behind fluting",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A1",
+   "shows": "Table and casks before stairs",
+   "wrong": [],
+   "small": [
+    "Casks occupy the middle of the lowest step approach, forcing a detour around the stack."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "A2",
+   "shows": "Street lamp, plants and debris",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A3",
+   "shows": "Loose blocks below arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "A4",
+   "shows": "Fern bed along stepped wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B1",
+   "shows": "Sack neck, barrel and table legs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B2",
+   "shows": "Crate top and rutted road",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B3",
+   "shows": "Tracks across paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "B4",
+   "shows": "Soil and fern border",
+   "wrong": [],
+   "small": [
+    "The soil under the fern bed stops in sharp straight segments."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C1",
+   "shows": "Sack base and paving",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "Crate corner at soil margin",
+   "wrong": [
+    "The dirt patch ends in conspicuous straight polygon edges flush against the paving."
+   ],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C3",
+   "shows": "Pebbles in rut beside stone lip",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 7,
+   "square": "C4",
+   "shows": "Scattered gravel and dirt",
+   "wrong": [],
+   "small": [
+    "Several stones are pointed pyramids."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "A1",
+   "shows": "Palm and ledge corner",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A2",
+   "shows": "Circular sill above arch and cloth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A3",
+   "shows": "Torn red panel beside fluting",
+   "wrong": [
+    "Broad flat red tabs stick straight out at right angles across the torn strips."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "A4",
+   "shows": "Striped cloth and side cornice",
+   "wrong": [],
+   "small": [
+    "The band of color across the cloth is very blurred up close."
+   ]
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "Tree canopy beside tower",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B2",
+   "shows": "Inset panel behind streamers",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B3",
+   "shows": "Lateral cloth strips and corner stone",
+   "wrong": [
+    "The glossy orange panels end in straight crosscuts and triangular spikes between the vertical folds."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B4",
+   "shows": "Long hanging beside dark recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C1",
+   "shows": "Tree bases and grass",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C2",
+   "shows": "Stone sill and narrow threads",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C3",
+   "shows": "Fluted corner framed by ribbons",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "C4",
+   "shows": "Tower gap and flower bed",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

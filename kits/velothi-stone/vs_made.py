@@ -279,10 +279,19 @@ def grille(w=2.2, h=3.4, gate=True):
     return m
 
 
-def cage(w=1.15, h=1.7, drop=2.5, open_=True):
+def cage(w=1.15, h=1.7, drop=2.5, open_=True, *, forged=False):
     """An iron cage on a chain from z = 0: its floor at -drop-h."""
     m = Mesh()
-    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.1)], FE, "bar", link=.20, bar=.033, col=1.24)
+    if forged:
+        count=round((drop-.1)/.153)
+        pitch=(drop-.1)/count
+        angle=np.linspace(0.,math.tau,17)
+        for j in range(count):
+            side=np.eye(3)[j%2]
+            path=(.106*np.cos(angle)-(j+.5)*pitch)[:,None]*Z+.059*np.sin(angle)[:,None]*side
+            tube(m,METAL,path,.021,5,(1.32,.94,.62))
+    else:
+        craft.chain(m, [(0, 0, 0), (0, 0, -drop+.1)], FE, "bar", link=.20, bar=.033, col=1.24)
     z1, z0 = -drop, -drop-h
     n = 10
     for i in range(n):
@@ -294,7 +303,9 @@ def cage(w=1.15, h=1.7, drop=2.5, open_=True):
             craft.member(m, p, q, .044, .044, FE, "bar", arris=0., up=(math.cos(a), math.sin(a), .1))
     for z in (z1-.46, z0+h*.42, z0+.03):
         R_ = [np.array([w/2*math.cos(a), w/2*math.sin(a), z]) for a in np.arange(n+1)*math.tau/n]
-        for p, q in zip(R_, R_[1:]):
+        for i,(p, q) in enumerate(zip(R_, R_[1:])):
+            if forged and i in (9,0,1) and z==z0+h*.42:
+                continue
             craft.member(m, p, q, .046, .083, FE, "strap", arris=.006)
             normal = unit(p-[0, 0, z])
             craft.pin(m, p-.028*normal, p+.035*normal, .019, BRZ, "plate", heads=(False, True))

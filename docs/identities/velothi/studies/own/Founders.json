@@ -1,0 +1,478 @@
+{
+ "renders": [
+  "Founders-pass96-1.jpg",
+  "Founders-pass96-2.jpg",
+  "Founders-pass96-3.jpg",
+  "Founders-pass96-4.jpg",
+  "Founders-pass96-5.jpg"
+ ],
+ "renders_sha": [
+  "c2f884c1ddf878a7ab135c279cb4411327d617ce76b782c072c61aa50c505a54",
+  "3b3ccadd49287f50fcc10d334384989af91831055776027c3c8ed63e8d23eca5",
+  "3bded5f4679316f0dc29cde91be475bfcff508e4ea8e9d0aab3aa615ce0ccb33",
+  "a14a8f5c3bca38f9f72048dbe01cdd02e755b261697c1f9dba25a8bad0130890",
+  "53e59d933069257d3db4d54bf1076b860a4c8c9b3a7de50796079617c6d481c4"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Arch crown and green frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Vault rib, scalloped bands and lantern chain",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Red star pendant and upper brick rings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Right arch crown below metal trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Urns and mugs behind bound stalks",
+   "wrong": [
+    "Small bundles sit on edge with the stalks projecting sideways above the shelf."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Left shelf, lamp and nearest cups",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Right shelves, lamp and carved screens",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "White discs and roll by lidded jars",
+   "wrong": [],
+   "small": [
+    "White round objects have matching flat faces and angular outlines."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Wooden chests beside bright spilled objects",
+   "wrong": [
+    "Two thin iron hoops rise clear of the chest lid. Its flat front shows no opening at the latch."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Helmet and circular paving by table foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Fringed cloth above circular inlay",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Mug and food on low stone sill",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Fan capital with striped shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Web-carved door surround below frieze",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Star point above central niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Brickwork and right arch crown",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Shelf hide and left door jamb",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Ring pull on webbed green door",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Paired pale objects and jars behind bowl",
+   "wrong": [],
+   "small": [
+    "White pairs repeat exactly across the two levels."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Paired jars above large handled vase",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Dark aisle beside raised paving rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Bound stalks, small bowls and mug",
+   "wrong": [
+    "A bundle balances on its upright tie with the stalks held out horizontally in midair."
+   ],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Stoppered pots and rods above inlaid table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Bound wooden box and rusty helmet",
+   "wrong": [
+    "The box side is a blurred stretch of wood grain, with no visible lid joint or boards."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Lidded urn beneath metal shelf trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Tall vase beneath hanging hide",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Small dark jars, mug and fruit",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Broad vase beside pillar and screen",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Mug and bound green stalks before jars",
+   "wrong": [
+    "The stalks hang sideways off a vertical strand above the sill."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Arched iron strap over wooden chest",
+   "wrong": [
+    "The iron band arches over empty space above the flat chest top and disappears into the wood."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Pale strapped box resting by helmet",
+   "wrong": [
+    "The bound box has a smeared grain and a solid square end with no visible joinery."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Stone floor between plinth and round border",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Pitted paving and side of chest",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Chest latch and spikes of red fabric",
+   "wrong": [
+    "The red fabric stands in sharp upright fins on the floor beside the chest."
+   ],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Red gems and white discs beside fabric",
+   "wrong": [],
+   "small": [
+    "Bright coral stones look unusually flat against the floor."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Fan border and inner stone floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Mug under recessed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Single urn under arch in light and shadow",
+   "wrong": [],
+   "small": [
+    "A hard diagonal light boundary cuts across the back wall."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Red lantern and ragged canopy",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Lit column between lamp and arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Box over red fabric beside table",
+   "wrong": [
+    "The fabric under the box rises in a row of stiff triangular points."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Two cups beside bundle and bowl",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Tied scrolls in front of carved panels",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Large shallow bowl beside small dish",
+   "wrong": [],
+   "small": [
+    "Wood grain on the large bowl gets blurry close up."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Spill beside circular floor rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Long orange fringe over dark paving",
+   "wrong": [],
+   "small": [
+    "Long fringe strands have ruler-straight sides and blunt ends."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Torn hem beside inlaid arches",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Beveled end of stone table",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Web motifs on left column",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Urn with green stain and tied stems",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Matching stained urn with mug",
+   "wrong": [],
+   "small": [
+    "Both urns have the same vertical green streak facing forward."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Striped arch edge and right shafts",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Shelf bracket next to carved pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Mug and stalks above pale shelf covering",
+   "wrong": [
+    "Several bundles stand on the edge of their ties with stems suspended horizontally."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Hide and vase lid beneath shelf trim",
+   "wrong": [],
+   "small": [
+    "The top of the vase looks cramped against the shelf ornament."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Hide edge over shelf bracket",
+   "wrong": [],
+   "small": [
+    "The pale covering ends in a straight vertical cut."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Pillar base and iron hoop",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Bound greens by mug and bowl",
+   "wrong": [
+    "Green stalks balance above the shelf on one upright loop of cord."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Foot ring around tall vessel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Arch molding and grooved shafts",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

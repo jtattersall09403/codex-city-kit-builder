@@ -96,7 +96,7 @@ def _ramp(m, r, depth, width, R):
     uv = np.stack(np.broadcast_arrays(run[:, None], [0, width]), -1)/4
     m.grid(FLOOR, floor, uv, .95)
     m.grid(WALL, floor-.52*Z, uv, .57, back=True)
-    m.grid(WALL, np.stack([inner_edge-.52*Z, inner_edge], 1),
+    m.grid(FLOOR, np.stack([inner_edge-.52*Z, inner_edge], 1),
            np.stack(np.broadcast_arrays(run[:, None], [0, .52]), -1)/4, .82)
     for j, (a, b) in enumerate(zip(floor, floor[1:])):
         # Each convex hull has the same four bearing points as its paving.
@@ -216,7 +216,7 @@ def hoist(r, y, stations):
 
 
 def captive(drop, h, open_):
-    m = made.cage(1.09, h, drop, open_)
+    m = made.cage(1.09, h, drop, True, forged=True)
     # The shared chain finishes above the ribs. Link its last eye through
     # the crown ferrule with a forged shackle.
     craft.turned(m, (0,0,-drop-.052), Z, [(0,.125),(.07,.118),(.12,.054),(.23,.036)], FE, "bar", 8)
@@ -251,15 +251,16 @@ def brackets(index):
     m=Mesh()
     for i in range(4):
         j=index*4+i
-        a,b=ray(j-.5),ray(j+.5)
         c=ray(j)
         h=6.6*min(1.,(13.5-j)/13)
-        if h<1.27 or j==10:  # Standing clearance for the first keeper’s urn.
+        if h<1.27 or j in (8,10):  # Clear the altar back and the first keeper’s urn.
             continue
-        for k in range(3):
-            x=4.48+.37*k
-            craft.member(m,a*x+(h-.67)*Z,b*x+(h-.42)*Z,.29,.25,
-                         made.STONE,"rib",arris=.027,col=.77+.1*k)
+        # One stone rising from the bracket to the underside of the
+        # walk. Its head bears on the soffit, its tail inside the wall.
+        craft.member(m,c*5.98+(h-.81)*Z,c*4.08+(h-.57)*Z,
+                     .45,.27,made.STONE,"a",arris=.043,col=.86)
+        craft.member(m,c*5.34+(h-1.)*Z,c*4.51+(h-.616)*Z,
+                     .29,.187,made.STONE,"rib",arris=.034,col=.76)
         for k in range(4):
             vs_wall._spalled(m,c*(5.74-.16*k)+(h-1.35+.195*k)*Z,
                              (.51+.082*k,.94+.31*k,.265),j*STEP,0.,.75+.09*k,88+j*7+k)
@@ -293,14 +294,121 @@ def gossamer(corners,sag,seed):
             rim.append((1-t)*p+t*q-.19*math.sin(t*math.pi)*Z)
     rim=np.array(rim)
     mid=rim.mean(axis=0)-Z*sag
-    q=np.linspace(.025,1.,10)[:,None,None]
+    q=np.linspace(.012,1.,12)[:,None,None]
     grid=mid+(rim-mid)*q-Z*np.sin(math.pi*q)*rng.uniform(.07,.41,(1,len(rim),1))
     for line in grid.transpose(1,0,2):
-        tube(m,made.ASH,line,rng.uniform(.004,.012),3,(1.65,1.61,1.49))
+        tube(m,made.ASH,line,rng.uniform(.0028,.0072),3,(1.65,1.61,1.49))
     for j,line in enumerate(grid):
         for p,v in zip(line,np.roll(line,-1,axis=0)):
-            if j!=9 and rng.random()<.34:
+            if j!=len(grid)-1 and rng.random()<.46:
                 continue
             tube(m,made.ASH,[p,(p+v)*.5-Z*rng.uniform(.012,.076),v],
-                 .013 if j==9 else .005,3,(1.49,1.46,1.38))
+                 .008 if j==len(grid)-1 else .0035,3,(1.49,1.46,1.38))
+    return m
+
+
+def tread(section):
+    """Worn trapezoidal stones seated in the sloping bed, split across its width."""
+    m=Mesh()
+    rng=np.random.default_rng(520+section)
+    steps=np.linspace(-.5,13.5,57)
+    for j in range(14*section,14*(section+1)):
+        a,b=steps[j:j+2]
+        level=6.6*np.minimum(1.,(13.5-steps[j:j+2])/13)
+        split=rng.uniform(4.87,5.46)
+        for r0,r1 in ((4.234,split),(split,6.16)):
+            loop=[]
+            for i,r in ((0,r0),(0,r1),(1,r1),(1,r0)):
+                v=(a,b)[i]
+                loop.append(r*ray(v)+Z*level[i])
+            outline=np.array(loop)
+            centre=outline.mean(0)
+            # A separate chip on each shoulder, with a continuous grout bed.
+            edge=[]
+            for i in range(4):
+                prev,cur,nxt=outline[i-1],outline[i],outline[(i+1)%4]
+                edge.extend([cur+unit(neighbour-cur)*rng.uniform(.012,.062)
+                             for neighbour in (prev,nxt)])
+            edge=np.array(edge)
+            rim=edge+.023*(centre-edge)
+            top=edge+.078*(centre-edge)+Z*rng.uniform(.009,.021,(8,1))
+            tiers=np.stack([rim-.026*Z,rim+.005*Z,top])[:,np.r_[0:8,0]]
+            col=rng.uniform(.68,1.03)
+            m.grid(FLOOR,tiers,tiers[...,:2]/2.8,col*.67,False)
+            m.poly(FLOOR,top,top[:,:2]/2.8,col)
+    return m
+
+
+def collars(drop,h,opened):
+    """Forge separate collars on each bar where it joins the shoulder and floor."""
+    m=Mesh()
+    for i in range(10):
+        if i<2:
+            continue
+        a=i*math.tau/10
+        d=np.array([math.cos(a),math.sin(a),0.])
+        for dz in (.46,h-.03):
+            p=.545*d-(drop+dz)*Z
+            craft.turned(m,p-.088*Z,Z,[(0,.041),(.024,.05),(.036,.041),
+                         (.14,.041),(.152,.05),(.176,.041)],BRZ,"plate",7)
+            craft.turned(m,p+.034*d,d,[(0,.025),(.031,.029),(.044,.016)],BRZ,"plate",7)
+        tube(m,METAL,[.12*d-drop*Z,.29*d-(drop+.077)*Z,
+                      .44*d-(drop+.21)*Z,.545*d-(drop+.44)*Z],.024,6)
+    return m
+
+
+def windlass():
+    """Return from the high wheel to a ratcheted drum at the end of its beam."""
+    m=Mesh()
+    x=np.array([1.,0.,0.])
+    y=np.array([0.,1.,0.])
+    t=np.linspace(math.pi,0.,12)
+    path=[.37*(math.cos(a)*x+math.sin(a)*Z) for a in t]
+    path.extend([.37*x-.38*Z,.37*x-.84*Z])
+    craft.chain(m,path,FE,"bar",link=.195,bar=.029)
+    centre=.548*x-.84*Z
+    for side in (-1,1):
+        p=centre+side*.27*y
+        craft.member(m,p-.09*Z,p+1.65*Z,.09,.099,BRZ,"strap",arris=.008)
+        craft.member(m,p+.31*Z,p+.76*Z+.46*x,.08,.09,BRZ,"strap",arris=.008)
+    craft.turned(m,centre-.24*y,y,[(0,.236),(.043,.243),(.071,.185),(.401,.185),
+                 (.443,.243),(.48,.236)],BRZ,"plate",16)
+    craft.turned(m,centre-.43*y,y,[(0,.061),(.083,.069),(.77,.069),(.82,.096)],FE,"bar",10)
+    crank=centre-.385*y
+    craft.member(m,crank,crank+.37*x-.12*Z,.078,.064,BRZ,"strap",arris=.008)
+    craft.turned(m,crank+.37*x-.12*Z,-y,[(0,.041),(.06,.051),(.211,.053),(.23,.068)],WOOD,"beam1",9)
+    for j in range(14):
+        a=j*math.tau/14
+        d=x*math.cos(a)+Z*math.sin(a)
+        craft.member(m,centre+.189*y+.222*d,centre+.189*y+.277*d,.065,.072,FE,"bar",arris=.006)
+    return m
+
+
+def wicket(drop,h,opened):
+    """Two bay-wide door stiles on pin hinges, with a captive sliding bolt."""
+    m=Mesh()
+    point=lambda i:.556*ray(4+1.6*i)
+    hinge=point(-1)
+    reach=point(2)-hinge
+    span=np.linalg.norm(reach)
+    across=unit(reach)
+    if opened:
+        across=across*.61+np.cross(across,Z)*.793
+    end=hinge+span*across
+    normal=np.cross(across,Z)
+    floor=-drop-h+.095
+    top=-drop-.528
+    for i in range(5):
+        p=hinge+across*span*i/4
+        craft.member(m,p+floor*Z,p+top*Z,.054,.057,BRZ,"bar",arris=.007)
+    for z in (floor,top,(top+floor)/2):
+        craft.member(m,hinge+z*Z,end+z*Z,.057,.085,BRZ,"strap",arris=.01)
+        craft.turned(m,hinge+(z-.068)*Z,Z,[(0,.055),(.03,.072),(.116,.068),(.136,.051)],FE,"plate",10)
+        for t in (.24,.51,.76):
+            p=hinge+across*span*t+z*Z
+            craft.turned(m,p+.025*normal,normal,[(0,.023),(.03,.029),(.045,.017)],FE,"plate",7)
+    centre=end+Z*(top+floor)/2+normal*.065
+    craft.member(m,centre-.267*across,centre+.115*across,.066,.061,FE,"bar",arris=.009)
+    craft.turned(m,centre-.12*across,normal,[(0,.034),(.074,.038),(.1,.055)],BRZ,"plate",9)
+    _ring(m,centre-.13*across-.108*Z,normal,.092)
     return m

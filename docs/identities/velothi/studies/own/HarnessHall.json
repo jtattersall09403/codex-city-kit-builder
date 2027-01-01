@@ -1,0 +1,452 @@
+{
+ "renders": [
+  "HarnessHall-flute65-1.jpg",
+  "HarnessHall-flute65-3.jpg",
+  "HarnessHall-flute65-4.jpg",
+  "HarnessHall-flute65-5.jpg",
+  "HarnessHall-flute65-6.jpg"
+ ],
+ "renders_sha": [
+  "d3b03cd85b0afdc1164b37a97bde095e52c28d49da09c18d89f76ecd4a5c5941",
+  "90d159dbe2580ca2ae66dc36c4f7a7f2ce8877dbd20ee5bcadb024d1d53e1469",
+  "b14cb49c0efafe7c33ec2802fde0554aee11d620f68bf5ce57a2ee43fcd9cbf2",
+  "1ada61ee73f01870258d0ffc34506cb880352b68b29c53f24a16966a7984aec6",
+  "f0693370ba27b17cc10194da5e89bf5c383593be58a7557cc0ca7694b2cd0370"
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Suspension straps and rib shadow on vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Overhead rail, sling stays and red light",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Vault ribs, lantern and wall cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Pier and lip of recessed arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Bronze framed sling with rippled end panel",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Two hanging slings, stirrups, overhead light and distant doorway",
+   "wrong": [
+    "A square-ended bar pokes out through the near sling fabric below the suspension strap. It has no visible attachment or edging around the hole."
+   ],
+   "small": [
+    "Lower right of the left red lantern burns out to a solid white triangle."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Rack, sacks and barrels lining passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Dark recess and grooved arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Sling belly and shadow on stone",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Stirrups over worn sandy path",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Loaded rack shelf beside crate and sacks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Stone pier foot and arch surround",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Sling stays silhouetted on vault",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Chain and lantern by crescent and carved leaf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Right horn against vault trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Stone vault and side cornice",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Sling rail across wall niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Stepped ledge, bracket and web ornament",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Right corbel above webbed doorway",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Corner pier and wall blocks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Folded sling under metal band and two knobs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Left webbed jamb and passage",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Right webbed jamb with counter beyond",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Side niche beside cabinet edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Stone rib and top of blind arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Rack corner and chipped pillar",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Nailed planks and cap rail under blockwork",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Pointed metal finial beside cracked stone",
+   "wrong": [],
+   "small": [
+    "Thin doubled black outlines follow the chipped edge of the pier."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Recess behind chest lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Hanging straps on upturned hooks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Peg rail with three pale straps",
+   "wrong": [],
+   "small": [
+    "A short black line cuts across several straps at different heights."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Metal end bracket against pier",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Chest, sack and crate on floor",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Lower pegs and hat on shelf",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Buckled loops above empty hooks",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Rack upright beside pier base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Shadow across folded fabric below metal edge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Fabric gathered below greenish rim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Light along ridge in dark cloth",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Close view of coarse brown fibres",
+   "wrong": [],
+   "small": [
+    "The camera is so close to the lining that the right half of the shot loses texture definition."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Diagonal folds near curved end",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Vertical folds in lining",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Deep shadow and narrow bright fold",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Grain in lit fabric ridge",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Wooden seat against lining",
+   "wrong": [],
+   "small": [
+    "The seat edge meets the fabric without a visible seam or support from this angle."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "End of plank at fabric wall",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Brown folds below seat height",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Blurred weave and shadow",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Row of vault ribs and wall mouldings",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Top board and bronze finial",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Broken ridge on pier beside arch",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Shadowed inner curve of niche",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Two racks with chests between",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Side view of straps on hooks",
+   "wrong": [],
+   "small": [
+    "The same transverse dark marks are visible on the pale loops from the side."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Pier, masonry and arch trim",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Dark brick backing of recess",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Crate and sack facing chest beside rack foot",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "Hat and pair of mitts on shelf below pegs",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Low arch trim beside pier base",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Pitted stone and horizontal joint",
+   "wrong": [],
+   "small": []
+  }
+ ]
+}

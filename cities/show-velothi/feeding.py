@@ -21,6 +21,8 @@ def pit(s):
     r.put("WebWell", lambda: well.well(radius, depth, 2.25, 58), big=True)
     for j in range(3):
         r.put(f"WellCorbels{j}",lambda j=j:well.brackets(j),big=True)
+    for j in range(4):
+        r.put(f"PitTread{j}",lambda j=j:well.tread(j))
     r.zone("A", (-7., -7., 0.), (7., 7., depth))
     r.zone("lip", (-7., -7., depth), (7., 7., depth+4.48))
     r.door("velothi/pit/in", 0., -radius-.16, depth, math.pi, "back to the inner court", "velothi/pit")
@@ -28,9 +30,14 @@ def pit(s):
     xs = (-1.84, 2.14)
     r.put("FeedingBeam", lambda: well.hoist(radius, y, xs), z=z)
     for j, (drop, height) in enumerate(((2.38, 1.92), (3.56, 1.68))):
+        r.put("WinchReturn",well.windlass,xs[j]+.37,y,0,z)
+        r.put("CageDoor"+str(j),lambda d=drop,h=height,j=j:well.wicket(d,h,j==1),
+              xs[j],y,-1.61-.75*j,z)
         r.put("WinchBearing",well.bearing,xs[j]+.37,y,0,z)
+        r.put("CageCollars"+str(j),lambda d=drop,h=height,j=j:well.collars(d,h,j==1),
+              xs[j],y,-1.61-.75*j,z)
         r.put("FeedingCage"+str(j), lambda d=drop, h=height, j=j: well.captive(d, h, j == 1),
-              xs[j], y, -1.58*j, z)
+              xs[j], y, -1.61-.75*j, z,big=True)
 
     # Two webs gathered to the upper timber, a third spanning the cold throat above them.
     spans = [
@@ -60,7 +67,7 @@ def pit(s):
     r.top("vow", -.23, 4.42, .98, math.pi, (1.93,.74,.78),
           "glazed bowl|nightshade|ash salts|coin|gem ruby|beaker|glazed pot",
           "offerings", "a cup for the last of the household and a ruby for Mephala", amount="full")
-    for i, (x, yy) in enumerate(((-1.94, 3.69), (1.34, 4.23), (4.85, 1.12))):
+    for i, (x, yy) in enumerate(((-1.98, 3.02), (1.34, 4.23), (4.85, 1.12))):
         r.put("FeedingBrazier", lambda: M.bowl(.36, .87), x, yy)
         r.fire(f"offering-{i}", "brazier", (x, yy, .73), .59, "FeedingBrazier",
                light=i != 1, colour=(1.,.54,.19),

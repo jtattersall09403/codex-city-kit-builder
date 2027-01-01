@@ -584,8 +584,8 @@
    "id": "offering-0",
    "kind": "brazier",
    "at": [
-    -1.94,
-    3.69,
+    -1.98,
+    3.02,
     0.73
    ],
    "light": true,
@@ -718,6 +718,62 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/b0c59602d29c1898",
+   "mesh": "ARGVsPitTread0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/e12e306f7faa1ed9",
+   "mesh": "ARGVsPitTread1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/63c8d0e8bfb345d4",
+   "mesh": "ARGVsPitTread2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/a78edd32b0f69c47",
+   "mesh": "ARGVsPitTread3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/a14d19b8384d8988",
    "mesh": "ARGVsLeaf",
    "type": "DOOR",
@@ -746,6 +802,34 @@
    "section": "velothi/FeedingPit"
   },
   {
+   "id": "velothi/a82eb51a326a9d23",
+   "mesh": "ARGVsWinchReturn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.47,
+    0.08,
+    8.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/47a033e80c5cf01e",
+   "mesh": "ARGVsCageDoor0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.84,
+    0.08,
+    8.94
+   ],
+   "yaw": -1.61,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
    "id": "velothi/d0143d7352f8ce1a",
    "mesh": "ARGVsWinchBearing",
    "type": "STAT",
@@ -760,7 +844,21 @@
    "section": "velothi/FeedingPit"
   },
   {
-   "id": "velothi/a68067b1ccd27d36",
+   "id": "velothi/6b9d7423741aa00d",
+   "mesh": "ARGVsCageCollars0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.84,
+    0.08,
+    8.94
+   ],
+   "yaw": -1.61,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/4a31cd7cc9c8d14b",
    "mesh": "ARGVsFeedingCage0",
    "type": "STAT",
    "slot": null,
@@ -769,7 +867,35 @@
     0.08,
     8.94
    ],
-   "yaw": -0.0,
+   "yaw": -1.61,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/97a776e7ccfe099b",
+   "mesh": "ARGVsWinchReturn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.51,
+    0.08,
+    8.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/456384dc7604cc86",
+   "mesh": "ARGVsCageDoor1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.14,
+    0.08,
+    8.94
+   ],
+   "yaw": -2.36,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },
@@ -788,7 +914,21 @@
    "section": "velothi/FeedingPit"
   },
   {
-   "id": "velothi/c2743a2e1d94c489",
+   "id": "velothi/91e501ae653705a9",
+   "mesh": "ARGVsCageCollars1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.14,
+    0.08,
+    8.94
+   ],
+   "yaw": -2.36,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/b8ecfb3b66b4293b",
    "mesh": "ARGVsFeedingCage1",
    "type": "STAT",
    "slot": null,
@@ -797,7 +937,7 @@
     0.08,
     8.94
    ],
-   "yaw": -1.58,
+   "yaw": -2.36,
    "scale": 1.0,
    "section": "velothi/FeedingPit"
   },
@@ -1054,13 +1194,13 @@
    "section": "velothi/FeedingPit"
   },
   {
-   "id": "velothi/0b20be7d294db3ff",
+   "id": "velothi/dd294e83f94478cf",
    "mesh": "ARGVsFeedingBrazier",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.94,
-    3.69,
+    -1.98,
+    3.02,
     0.0
    ],
    "yaw": 0.0,

@@ -1,32 +1,36 @@
 # Handover of the Velothi lane
 
-## Current sitting, 01 January 2027 at 11:24 UTC
+## Current sitting, 01 January 2027 at 11:53 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1006 files of the earlier eee95aaf snapshot at export 35410df9. Main is merged through ee4c24dc. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 1031 files of the earlier 28315d02 snapshot at export 64cf85df. Main is merged through f16de46e. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
-| high-doors | 95 | 95.25 | 12 | equal | Keep the approved build. |
-| HighHome | 96 | 95.75 | 12 | equal | Keep the approved build. |
-| HarnessHall | 95 | 95.42 | 12 | equal | Keep the approved build. |
-| sea-tombs | 95 | 96.82 | 11 | equal | Keep the approved build. |
-| FirstTomb | 95 | 95.25 | 12 | equal | Keep the approved build. |
-| SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
-| BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
-| ash-street | 96 | 96.08 | 12 | equal | Keep the approved build. |
-| AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
-| Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
-| netch-farm | 95 | 95.82 | 11 | equal | Keep the approved build. |
-| FarmHouse | 95 | 96.25 | 12 | equal | Keep the approved build. |
-| CalfShed | 95 | 95.82 | 11 | equal | Keep the approved build. |
-| StoneBarn | 96 | 96.42 | 12 | equal | Keep the approved build. |
-| CuringHouse | 95 | 95.50 | 12 | equal | Keep the approved build. |
+| high-doors | 95 | 95.25 | 12 | equal | Passed the study comparison. |
+| HighHome | 96 | 95.75 | 12 | equal | Passed the study comparison. |
+| HarnessHall | 95 | 95.42 | 12 | equal | Passed the study comparison. |
+| sea-tombs | 95 | 96.82 | 11 | equal | Passed the study comparison. |
+| FirstTomb | 95 | 95.25 | 12 | equal | Passed the study comparison. |
+| SecondTomb | 95 | 95.75 | 12 | equal | Passed the study comparison. |
+| BarredHall | 95 | 95.33 | 12 | equal | Passed the study comparison. |
+| ash-street | 96 | 96.08 | 12 | equal | Passed the study comparison. |
+| AshWalk | 95 | 95.82 | 11 | equal | Passed the study comparison. |
+| Founders | 95 | 95.50 | 12 | equal | Passed the study comparison. |
+| netch-farm | 95 | 95.82 | 11 | equal | Passed the study comparison. |
+| FarmHouse | 95 | 96.25 | 12 | equal | Passed the study comparison. |
+| CalfShed | 95 | 95.82 | 11 | equal | Passed the study comparison. |
+| StoneBarn | 96 | 96.42 | 12 | equal | Passed the study comparison. |
+| CuringHouse | 95 | 95.50 | 12 | equal | Passed the study comparison. |
 | silk-courts | 92 | 92.10 | 10 | short | A3 · The study has a hanging belly of connected fabric. Threads gather into the anchors and follow rounded tears. Here the outline steps sharply and the fragments scarcely join. |
 | FeedingPit | 88 | 87.92 | 12 | short | C4 · The study has distinctly broken slab outlines, granular wear and deep losses along the joints. The ramp surface has little relief. |
 
+### Blind inspection findings by space
+
+AshWalk 14, BarredHall 8, CalfShed 14, CuringHouse 29, FarmHouse 7, FeedingPit 6 (new pictures), FirstTomb 18, Founders 11, HarnessHall 1, HighHome 1, SecondTomb 0, StoneBarn 5, ash-street 15, high-doors 6, netch-farm 33, sea-tombs 17, silk-courts 21 (new pictures). Numbers count reports by square, so one issue may appear several times. New pictures await a fresh comparison.
+
 ### Continue here
 
-Keep the passed builds. Revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
+The table reports the last study comparisons. The new blind inspection also applies to the previously passed builds. Resolve its findings before accepting a space. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
 Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
@@ -108,13 +112,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint on 01 January 2027 at 11:24 UTC
+## Checkpoint on 01 January 2027 at 11:53 UTC
 
-The owner resumed the lane after the allowance reset. The last browser staging run had been interrupted after the Ash Street walks. Reworked the silk over the reed path to meet its cross threads and raised a lamp recess behind the archer. The first reader gave 94/94.2. Added carved rib facings, corroded gate rings and fine shoots to the tread joints. When I opened up the canopy to expose the lamp, the long span became too fragmentary. Latest reading 92/92.1. Next sew the overhead veil continuously along its length and lead the awning corners through real ties. Keep the four passed scenes intact.
+I recovered the earlier comparison views by hash and had fresh readers inspect all 17 spaces under the 1 January orders. In the courts I put stone behind the carved ribs, closed the cut canopy edges and lashed the cloth to its supports. In the pit I added a stone wheel and return chain, hinged wickets and sliding bolts so the cages can be used. The new views still show braces ending short of the beam, uncovered drum ends and repeated green shelves. These come next. The lead confirmed that a plain preview body is judged on placement, size and reach. Future readers receive each room’s list of measured pieces to distinguish appearance from a faulty pose.
 
-15 of 17 pass. All 125 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 2 short readings block handover.
+15 of 17 last study readings reached 95 on both measures. All 125 tests passed. The walks returned zero faults with the nonfinite subtraction warning in walked.py. The latest blind inspections cover 17 of 17 spaces. Repeat any comparison after correcting its findings.
 
-There are 857 models, 136 far models and 38 textures. The heaviest block contains 403,529 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,529 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
+There are 870 models, 137 far models and 38 textures. The heaviest block contains 403,501 triangles, 20 joined draws, 13 sheets and 4 lights across 25 squares. The heaviest scene view has 403,501 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

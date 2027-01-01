@@ -23,7 +23,7 @@ def _basalt(m,seed):
     return m
 
 
-def verge(seed, count=4, pitch=.91):
+def verge(seed, count=4, pitch=.91, *, rushes=False):
     """Short run of independently settled kerbstones. Water lies at local -Y."""
     m=Mesh()
     rng=np.random.default_rng(seed)
@@ -36,6 +36,17 @@ def verge(seed, count=4, pitch=.91):
                          rng.uniform(.65,1.13),seed*7+i)
         # Strands of water weed are trapped in the open bed between
         # stones. Anchor each strand separately within the joint.
+        if rushes:
+            root=np.array([x-pitch*.5,-width*.41,height-.081])
+            t=np.linspace(0.,1.,8)
+            for j in range(rng.integers(3,8)):
+                reach=rng.uniform(.118,.31)
+                d=np.array([rng.uniform(-.116,.116),rng.uniform(-.22,-.086),0.])
+                stem=root+np.outer(t**2,d)+np.outer(t*(1-.32*t),Z*reach)
+                tube(m,ASH,stem,.003+.011*(1-t),5,(.33,.49,.12))
+                _leaf(m,rng,stem[4],rng.uniform(-1.32,1.32),rng.uniform(.107,.25),
+                      rng.uniform(.25,1.26),True)
+            continue
         if rng.random()<.61:
             t=np.linspace(0.,1.,8)
             for k in range(rng.integers(2,5)):
