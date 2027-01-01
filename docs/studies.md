@@ -55,6 +55,16 @@ The owner has ruled this several times, last on 30 December 2026: the judging is
 
 **It need not look like the study.** The owner, the same day: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%". So another shape, colour or arrangement that is as well made and as rich scores full. What is odd or impossible in the study (books laid like masonry right round a ceiling, a stair to nowhere), and what you leave out on purpose, goes under "leave" in its row, is given to the reader, and is not counted.
 
+## Look closely at your own
+
+The owner, 1 January 2027: "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward". The study only judges what it shows. So in every round, for every view of the scene or room and with no study beside it, a fresh reader goes over your own pictures square by square:
+
+1. Draw each view 2560 pixels wide, and a closer one of whatever is small or far off in all of them, until everything you made has been seen large once.
+2. Start a fresh reader with this alone: "Go over RENDERS by `python tools/ownlook.py --help`, in the folder DIR, for NAME in STUDIES.json. Open every sheet. You are told nothing of what it should be. Return only what is wrong, worst first."
+3. Cure all that is wrong, in the shared code where others could have the same fault, draw again and look again. Do this before the reading against the study: a fault found here costs less than a round there.
+
+It holds for whatever is made, a kit, a place, a room, a shared piece or a surface. `tools/studied.py check`, and with it every hand-over, refuses a scene or room that was not gone over so, or in which something is still wrong.
+
 ## What is kept
 
 The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. The list beside them, `studies.json`, has a row for each ([its form](../tools/studied.py)).

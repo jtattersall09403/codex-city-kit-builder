@@ -20,7 +20,7 @@ For each of **thatch, sacking, cloth and bedding, hides, boards and beams, turne
 - its row in `kits/core/solved.json` and the page made again;
 - a check in `tools/solved.py check` that fails a kit for the fault you found (a plain box where a joint or a finial belongs, sacking without folds, thatch without loose ends), so that it cannot come back.
 
-Then lay each cure into two kits' scenes, draw them, and have a fresh reader hold them against their studies, before and after. Write how each lane takes it, in one short list: `docs/identities/surfaces/take.md`.
+Then lay each cure into two kits' scenes, draw them, and have a fresh reader hold them against their studies, before and after, whole and in the twelve squares (`tools/closeup.py`), to 95 per cent. For each material, take as its bar the studies of any lane that show it best, and name them in `take.md`. Write how each lane takes it, in one short list: `docs/identities/surfaces/take.md`.
 
 Costs stay at Skyrim's own by [cost](../../cost.md). Generate no picture and no sculpt.
 

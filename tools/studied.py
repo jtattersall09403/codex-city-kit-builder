@@ -9,6 +9,7 @@ The list is docs/identities/<lane>/studies/studies.json, one row a study:
    "against", "close", "verdict", "says"}        written by `tools/closeup.py keep`, from what a fresh reader found in the whole picture and
                                                  in each of its twelve squares; never by hand
 For a place, the list is cities/<place>/studies/studies.json, a row for each kept picture there; the kits made before 30 December 2026 have none.
+Beside it, own/<scene or room>.json: our own pictures gone over square by square for what is wrong in them (tools/ownlook.py).
 A study dropped after three tries: {"of": [...], "dropped": "why", "against": the study its part was held against instead, "verdict": ...}.
 """
 import json
@@ -26,11 +27,15 @@ BEFORE = {'fort-thornmoth', 'gideon', 'highwater', 'teel-fen', 'thorn', 'tsonac'
 def check(city, root=ROOT):
     if city in BEFORE: return []
     import closeup
+    import ownlook
+    views = {}
     if city.startswith('show-'):
         d = root/'docs/identities'/city.removeprefix('show-')/'studies'; f = root/'cities'/city/'scenes.json'
         if not f.exists(): return ['no scenes.json']
         scenes = json.loads(f.read_text(encoding='utf-8'))['scenes']
         need = {s['id']: 'the outside of a scene' for s in scenes} | {r: 'a room' for s in scenes for r in s.get('rooms', ())}
+        for s in scenes:
+            for v in s.get('views', ()): k = v.get('room') or s['id']; views[k] = views.get(k, 0)+1
     else:
         d = root/'cities'/city/'studies'; need = {p.stem: 'a kept study' for p in sorted(d.glob('*.jpg'))}
         if not need: return ['it has no study: docs/studies.md']
@@ -43,6 +48,7 @@ def check(city, root=ROOT):
         if not r.get('against') or not (root/r['against']).exists(): out.append(f'{name}: never set side by side with your own render')
         elif r.get('verdict') != 'equal': out.append(f"{name}: still short of its study: {r.get('says', '')}")
         else: out += [f'{name}: {w}' for w in closeup.faults(r, d, root)]
+        out += [f'{o}: {w}' for o in r['of'] if o in need for w in ownlook.faults(o, d, r, views.get(o, 1))]
     return [f'{n}: {k} without a study in the list' for n, k in need.items() if n not in had] + out
 
 
