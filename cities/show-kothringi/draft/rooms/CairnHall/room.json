@@ -935,7 +935,35 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/6-Cairn0",
+   "id": "show-kothringi/CairnHall/6-Rubble",
+   "mesh": "ARGKoRubble",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.7,
+    0.9,
+    -0.02
+   ],
+   "yaw": 0.6,
+   "scale": 1.0,
+   "section": "show-kothringi/CairnHall"
+  },
+  {
+   "id": "show-kothringi/CairnHall/7-Rubble",
+   "mesh": "ARGKoRubble",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.5,
+    -1.5,
+    -0.06
+   ],
+   "yaw": 2.3,
+   "scale": 1.0,
+   "section": "show-kothringi/CairnHall"
+  },
+  {
+   "id": "show-kothringi/CairnHall/8-Cairn0",
    "mesh": "ARGKoCairn0",
    "type": "STAT",
    "slot": null,
@@ -949,7 +977,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/7-Cairn1",
+   "id": "show-kothringi/CairnHall/9-Cairn1",
    "mesh": "ARGKoCairn1",
    "type": "STAT",
    "slot": null,
@@ -963,7 +991,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/8-Cairn2",
+   "id": "show-kothringi/CairnHall/10-Cairn2",
    "mesh": "ARGKoCairn2",
    "type": "STAT",
    "slot": null,
@@ -977,7 +1005,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/9-Cairn3",
+   "id": "show-kothringi/CairnHall/11-Cairn3",
    "mesh": "ARGKoCairn3",
    "type": "STAT",
    "slot": null,
@@ -991,7 +1019,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/10-Cairn4",
+   "id": "show-kothringi/CairnHall/12-Cairn4",
    "mesh": "ARGKoCairn4",
    "type": "STAT",
    "slot": null,
@@ -1005,7 +1033,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/11-Cairn2",
+   "id": "show-kothringi/CairnHall/13-Cairn2",
    "mesh": "ARGKoCairn2",
    "type": "STAT",
    "slot": null,
@@ -1019,7 +1047,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/12-Cairn1",
+   "id": "show-kothringi/CairnHall/14-Cairn1",
    "mesh": "ARGKoCairn1",
    "type": "STAT",
    "slot": null,
@@ -1033,7 +1061,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/13-Figure0",
+   "id": "show-kothringi/CairnHall/15-Figure0",
    "mesh": "ARGKoFigure0",
    "type": "STAT",
    "slot": null,
@@ -1047,7 +1075,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/14-Figure1",
+   "id": "show-kothringi/CairnHall/16-Figure1",
    "mesh": "ARGKoFigure1",
    "type": "STAT",
    "slot": null,
@@ -1061,7 +1089,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/15-Figure2",
+   "id": "show-kothringi/CairnHall/17-Figure2",
    "mesh": "ARGKoFigure2",
    "type": "STAT",
    "slot": null,
@@ -1075,7 +1103,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/16-Figure3",
+   "id": "show-kothringi/CairnHall/18-Figure3",
    "mesh": "ARGKoFigure3",
    "type": "STAT",
    "slot": null,
@@ -1089,7 +1117,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/17-Reader",
+   "id": "show-kothringi/CairnHall/19-Reader",
    "mesh": "ARGKoReader",
    "type": "STAT",
    "slot": null,
@@ -1103,7 +1131,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/18-Bier",
+   "id": "show-kothringi/CairnHall/20-Bier",
    "mesh": "ARGKoBier",
    "type": "STAT",
    "slot": null,
@@ -1117,7 +1145,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/19-BierShut",
+   "id": "show-kothringi/CairnHall/21-BierShut",
    "mesh": "ARGKoBierShut",
    "type": "STAT",
    "slot": null,
@@ -1131,7 +1159,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/20-LampWire",
+   "id": "show-kothringi/CairnHall/22-LampWire",
    "mesh": "ARGKoLampWire",
    "type": "STAT",
    "slot": null,
@@ -1145,7 +1173,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/21-Lamp",
+   "id": "show-kothringi/CairnHall/23-Lamp",
    "mesh": "ARGKoLamp",
    "type": "STAT",
    "slot": null,
@@ -1159,7 +1187,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/22-Strings2",
+   "id": "show-kothringi/CairnHall/24-Strings2",
    "mesh": "ARGKoStrings2",
    "type": "STAT",
    "slot": null,
@@ -1173,7 +1201,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/23-ChimeDoor",
+   "id": "show-kothringi/CairnHall/25-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
    "slot": "show-kothringi/deep/mouth/in",
@@ -1187,7 +1215,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/24-Behind",
+   "id": "show-kothringi/CairnHall/26-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
@@ -1201,7 +1229,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/25-ChimeDoor",
+   "id": "show-kothringi/CairnHall/27-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
    "slot": "show-kothringi/deep/cairns/in",
@@ -1215,7 +1243,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/26-Behind",
+   "id": "show-kothringi/CairnHall/28-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,

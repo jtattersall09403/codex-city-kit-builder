@@ -575,7 +575,7 @@ def cellardress():
         y, x, l = g.integers(-11, 9)*.26+.13, g.uniform(-2.6, 1.6), g.uniform(.3, 1.5)
         q = [o*(x+l*v)+t*y for v in (0, .5, 1)]
         if all(math.hypot(*p) < 3.05 and (math.hypot(p[0]+1.75, p[1]-1.45) > 2.05) and not (p[0] < -1.6 and p[1] > .6) for p in q):
-            X.mossy(m, [(*p, .782) for p in q], i, round(26*l), .035, .030)
+            X.mossy(m, [(*p, .782) for p in q], i, round(34*l), .040, .045)
     for a0, z0 in ((72, 1.55), (131, 1.5), (22, 1.5)):       # salt that the wet has drawn out of a joint and let run down the stone
         for j in range(9):
             a, L0, q = (a0+g.normal(0, 2.2))*D, g.uniform(.15, .75), g.uniform(.007, .017)
@@ -625,7 +625,12 @@ def weaverdress():
         X.hang(m, X.herbs(1.1, 5, i+11, .44, K.under(4.35, 2.52, 2.9, x, y)-z), (x, y, z), a)
     q = Mesh().add(X.hanging_cloth(1.1, 1.0, "red", 5), (0, 0, 2.05))
     around(m, q, 3.24, 222)
-    X.hung(m, T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3), K.under(4.35, 2.52, 2.9, .9, 1.5))
+    X.hung(m, T.belltree(seed=21), (.9, 1.5, 3.3), K.under(4.35, 2.52, 2.9, .9, 1.5))
+    for a, h, r, k in ((62, 1.45, .12, 3), (57, 1.15, .10, 4), (52, 1.3, .09, 5)):           # canes and withies stood by the bench for the next creel
+        X.sheaf(m, (3.02*math.cos(a*D), 3.02*math.sin(a*D), 0), 15, h, r, k, (.15*math.cos(a*D), .15*math.sin(a*D)))
+    for a in (46, 67):                                                                      # and herbs on the wall beside the shelves
+        for i in range(4): X.bunch(m, (3.20*math.cos((a+3.4*i)*D), 3.20*math.sin((a+3.4*i)*D), 1.98-.03*(i % 2)), .36, .2, a+i, .7)
+        craft.member(m, (3.235*math.cos((a-2)*D), 3.235*math.sin((a-2)*D), 2.03), (3.235*math.cos((a+12)*D), 3.235*math.sin((a+12)*D), 2.03), .035, .035, TIMBER, "beam0", arris=.005)
     return m
 
 

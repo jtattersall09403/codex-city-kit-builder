@@ -92,7 +92,7 @@ def shell(inside):
 
 
 def front():
-    m = K.wall(W+3.4, 6.2, 1., [dict(x=0, w=1.5, h=2.5)], top=lambda x: np.maximum(2.6, 6.2-np.floor((np.abs(np.asarray(x))/.6)**1.25)*.42), seed=15, moss=.4)
+    m = K.wall(W+3.4, 6.2, 1., [dict(x=0, w=1.5, h=2.5)], top=lambda x: np.maximum(2.6, 6.2-np.floor((np.abs(np.asarray(x))/.6)**1.25)*.42), near=True, seed=15, moss=.4)
     for x, z, c, s in ((-1.55, 3.6, "wind", 1.1), (0, 4.5, "wave1", 1.3), (1.55, 3.6, "wind", 1.1), (-2.6, 1.6, "tri0", .9), (2.6, 1.6, "tri2", .9)):
         K.disc_cut(m, (x, -.71, z), (0, -1, 0), s, c)
     L_.flat(m, (-4.4, -.62), (4.4, -.62), 0, 2.9, root=1.2, high=2.8, wide=1.8, seed=3)
@@ -172,8 +172,8 @@ def ends():
     """The two end walls of the hall's inside: the door scored with marks, and the captain's door of stone."""
     m = Mesh()
     top = lambda x: WALL+np.sqrt(np.maximum((W/2+.1)**2-np.asarray(x)**2, .01))
-    m.add(K.wall(W+.1, 4.8, .5, [dict(x=0, w=1.5, h=2.5)], top=top, seed=5, side="out", moss=.02, cap=False, ends=False), (0, -.0, 0), math.pi)
-    m.add(K.wall(W+.1, 4.8, .5, [dict(x=0, w=1.2, h=2.05)], top=top, seed=6, side="out", moss=.02, cap=False, ends=False), (0, L, 0), 0)
+    m.add(K.wall(W+.1, 4.8, .5, [dict(x=0, w=1.5, h=2.5)], top=top, near=True, seed=5, side="out", moss=.02, cap=False, ends=False), (0, -.0, 0), math.pi)
+    m.add(K.wall(W+.1, 4.8, .5, [dict(x=0, w=1.2, h=2.05)], top=top, near=True, seed=6, side="out", moss=.02, cap=False, ends=False), (0, L, 0), 0)
     K.disc_cut(m, (0, L-.36, 3.1), (0, -1, 0), 1.2, "wind")
     return m
 

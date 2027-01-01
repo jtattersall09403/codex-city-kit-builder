@@ -179,7 +179,7 @@ def ringwall():
 
 
 def front():
-    m = K.wall(8.4, 4.6, 1., [dict(x=0, w=1.7, h=2.6)], top=lambda x: 4.7-np.floor(np.abs(np.asarray(x))/.7)*.42, seed=12, bow=.5, moss=.55, glass=[(-3.7, 3.7, 1.5, 4.0, 110, 5)], off=[(-1.95, 1.75, .62), (1.95, 1.75, .62), (0, 3.45, .58)])
+    m = K.wall(8.4, 4.6, 1., [dict(x=0, w=1.7, h=2.6)], top=lambda x: 4.7-np.floor(np.abs(np.asarray(x))/.7)*.42, seed=12, near=True, bow=.5, moss=.55, glass=[(-3.7, 3.7, 1.5, 4.0, 110, 5)], off=[(-1.95, 1.75, .62), (1.95, 1.75, .62), (0, 3.45, .58)])
     for s, c in ((-1, "tri0"), (1, "tri2")):
         K.disc_cut(m, (s*1.95, -1.06, 1.75), (0, -1, 0), 1.0, c)
     K.disc_cut(m, (0, -1.12, 3.45), (0, -1, 0), .9, "hand")
@@ -225,6 +225,11 @@ def bank():
         lip = [(x+u*r*.72, y-r*.74*math.sqrt(max(0., 1-(u*.8)**2)), z_+r*.16) for u in np.linspace(-1, 1, 5)+g.normal(0, .06, 5)]
         L.hanging(m, lip, (.25, .8), .016, i+5, 4)
         X.foot(m, [(x-r, y-r*.55), (x, y-r*.95), (x+r, y-r*.55)][::-1], i+11, z=h, big=.20)
+    for i, x0 in enumerate(np.arange(-16.4, 15.5, 2.0)):     # low growth over the whole bank, so that no bare earth is left between the rocks
+        if -6.2 < x0 < 4.0: continue
+        L.climber.climb(m, Slope(x0, 2.6), 1.3, L.LOOK, high=2.4+.9*(i % 2), wide=2.5, seed=i+170)
+        L.climber.spill(m, Slope(x0, 2.6), .05, 2.5, L.LOOK, drop=3.4-.8*(i % 2), seed=i+190, back=.5)
+    for i, (x0, L_, r) in enumerate(((-13.9, 5.2, .25), (-8.1, 4.8, .28), (5.6, 5.0, .27), (11.2, 5.2, .24))): L.over(m, Slope(x0, 3.0), 1.5, L_, r, i*7+61, back=.6, fork=4, moss=.5, bounds=(-1.8, 4.8, .0, 4.4))
     class Brow(Slope):                                       # over the wall's head, from the brow down to its coping
         def at(self, s, up, d=0.):
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
@@ -434,7 +439,7 @@ def site_size(p):
 def cairns(S):
     R = Space(S, "CairnHall", "The cairn hall", "a cavern of bead-set cairns round a black pool, with singers of pale stone leaning out of its walls", "ring", "the dead", ambient=.075, tone=(.70, .88, 1.), tall=6., exposure=1., zone=(-8.6, -8.6, 8.6, 8.6))
     R.put("Cavern"); R.put("CavernDress"); R.put("CavernFloor"); R.put("Joint", -9.6, 0, 0, math.pi/2); R.put("OldWall", -10.6, 0, 0, math.pi/2)
-    R.put("RingWall")
+    R.put("RingWall"); R.put("Rubble", -8.7, .9, -.02, .6, "what fell when the wall split"); R.put("Rubble", -8.5, -1.5, -.06, 2.3, "what fell when the wall split")
     R.water = [-6.2, -4.8, 2.2, 3.6, -.12]
     for k, x, y, a in (("Cairn0", -2.0, -.6, .4), ("Cairn1", 4.6, 3.6, 0), ("Cairn2", -5.6, 5.0, 1.), ("Cairn3", 5.2, -4.2, .8), ("Cairn4", 5.4, 5.6, 2.4), ("Cairn2", -6.0, -5.2, 2.), ("Cairn1", -2.4, -7.0, 1.)):
         R.put(k, x, y, -.55 if k == "Cairn0" else -.02, a, "a cairn")

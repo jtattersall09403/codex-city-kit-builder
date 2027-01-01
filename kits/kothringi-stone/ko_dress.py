@@ -311,16 +311,13 @@ def mossy(m, line, seed=0, n=40, wide=.05, size=.045, col=(.27, .35, .15)):
     """Moss that has grown along a joint, a kerb or a wall's foot: small close tufts, never a strip. line: points [x, y, z]."""
     g, L = np.random.default_rng(seed+5), np.asarray(line, float)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
-    u0, v0, u1, v1 = CELL["mat"]
-    size, n = size*.55, round(n*2.2)
+    A = np.linspace(0, math.tau, 7)[:-1]
     for q in np.sort(g.beta(.8, .8, n))*s[-1]:
-        p = np.array([np.interp(q, s, L[:, k]) for k in range(3)])+[g.normal(0, wide/2), g.normal(0, wide/2), .004]
-        a, r = g.uniform(0, 6.3), size*g.uniform(.5, 1.5)
-        d, e = np.array([math.cos(a), math.sin(a), 0])*r*1.5, np.array([-math.sin(a), math.cos(a), 0])*r
-        cu, cv = u0+(u1-u0)*g.uniform(.3, .7), 1-(v0+(v1-v0)*g.uniform(.3, .7))
-        P = np.array([[p-d-e, p-e+[0, 0, r*.35], p+d-e], [p-d+[0, 0, r*.3], p+[0, 0, r*.7], p+d+[0, 0, r*.3]], [p-d+e, p+e+[0, 0, r*.35], p+d+e]])
-        k = .055
-        m.grid(LEAF, P, np.array([[(cu+x*k, cv+y*k) for x in (-1, 0, 1)] for y in (-1, 0, 1)]), np.array(col)*g.uniform(.6, 1.15))
+        p = np.array([np.interp(q, s, L[:, k]) for k in range(3)])+[g.normal(0, wide*.7), g.normal(0, wide*.7), -.002]
+        r, t = size*g.uniform(.25, .85), g.uniform(0, 6.3); R_ = r*g.uniform(.7, 1.3, 6)          # a cushion of six sides, no thicker than a finger
+        O = np.stack([p[0]+R_*np.cos(A+t), p[1]+R_*np.sin(A+t), np.full(6, p[2])], -1); I = p+(O-p)*.55+[0, 0, r*.42]; c = np.array(col)*g.uniform(.45, 1.1); uv = lambda X: X[..., :2]*2.3+X[..., 2:]
+        W = np.stack([np.r_[O, O[:1]], np.r_[I, I[:1]]]); m.grid(STONE, W, uv(W), np.array([.55, .95])[:, None, None]*c*np.ones((2, 7, 3)), True); m.poly(STONE, I, uv(I), c*1.1)
+
 
 
 def woodpile(w=1.6, h=.8, seed=0, L=.62):
@@ -358,6 +355,15 @@ def creel(L=.95, r=.17, seed=0):
         craft.rope(m, [((f(t)+.008*(-1)**(j+k))*math.cos(j*math.tau/30), (f(t)+.008*(-1)**(j+k))*math.sin(j*math.tau/30), -L*t+.004*math.sin(j)) for j in range(31)], .0075, NEW if k % 4 else OLD, sides=3, col=.72+.07*(k*7 % 5), tail=False)
     craft.rope(m, [(r, 0, 0), (0, 0, .26), (-r, 0, 0)], .008, NEW, sides=3, tail=False)
     return m
+
+
+def sheaf(m, at, n=16, h=1.35, r=.11, seed=0, lean=(0., .16)):
+    """Canes or withies stood in a corner, tied twice: what a weaver works from. at: their foot."""
+    g, at = np.random.default_rng(seed), np.asarray(at, float)
+    for i in range(n):
+        a, q, k = g.uniform(0, 6.3), r*math.sqrt(g.random()), h*g.uniform(.78, 1.08); b = np.array([q*math.cos(a), q*math.sin(a), 0])
+        craft.rope(m, [at+b*1.1, at+b*.62+np.array([lean[0]*.5, lean[1]*.5, k*.5]), at+b*1.35+np.array([lean[0], lean[1], k])], g.uniform(.006, .011), NEW if i % 3 else TIMBER_, sides=4, col=g.uniform(.65, 1.05), tail=False)
+    for t in (.3, .62): cord(m, at+[lean[0]*t, lean[1]*t, h*t], (0, 0, 1), r*.86, r*.86, 4, .009)
 
 
 def net(w=1.3, h=1.1, seed=0, sag=.16):

@@ -122,7 +122,7 @@ def housefront(x, z0, w, seed, doorx, winx):
     g = gapshape(0, 0, w)
     from shapely import affinity
     H = 2.75
-    m.add(K.wall(w+.3, H, .55, [dict(x=doorx, w=1.05, h=2.05), dict(x=winx, w=.62, h=.72, z=1.15)], top=lambda s: H-.55+.35*np.sin(np.asarray(s)*1.7+seed), seed=seed, moss=.14, bow=.25, cap=True, ends=False))
+    m.add(K.wall(w+.3, H, .55, [dict(x=doorx, w=1.05, h=2.05), dict(x=winx, w=.62, h=.72, z=1.15)], top=lambda s: H-.55+.35*np.sin(np.asarray(s)*1.7+seed), near=True, seed=seed, moss=.14, bow=.25, cap=True, ends=False))
     X = np.linspace(-w/2-.1, w/2+.1, 7)
     for i, (a, b) in enumerate(zip(X, X[1:])):
         lo = H-.62+.35*math.sin((a+b)/2*1.7+seed)
@@ -227,7 +227,7 @@ def ledge():
             for j in (-1, 0, 1):
                 C.append(cuboid((x-(w+1.4)/2+(w+1.4)*(i+.5)/n, -.55-1.0*j, z-.24-.02*(j < 0)), ((w+1.4)/n-.012, .99, .26+g.uniform(0, .015)), 0))
         m.solid((x, -1.05, z-.13), (w+1.4, 2.0, .28))
-        k = K.wall(w+1.4, z-.2, .6, seed=int(z*3)+2, moss=.2, cap=False, side="out") if z > 1 else None
+        k = K.wall(w+1.4, z-.2, .6, near=True, seed=int(z*3)+2, moss=.2, cap=False, side="out") if z > 1 else None
         if k:
             m.add(k, (x, -1.72, 0))
             T.wire(m, [(x-(w+1.4)/2+.1, -1.95, z+.95), (x, -1.95, z+.90), (x+(w+1.4)/2-.1-(1.5 if x < 3 else 0), -1.95, z+.95)], .018)
@@ -247,11 +247,11 @@ def ledge():
         for q in np.linspace(.15, L-.15, 5):
             T.tie(m, (x1-L+q, -3.30, za+q/L*(zb-za)+1.10), (L, 0, zb-za), .045, 3, .010)
         T.wire(m, [(x1-L+.15, -3.30, za+1.12), (x1-L/2, -3.30, (za+zb)/2+1.12), (x1-.15, -3.30, zb+1.12)], .020)
-        w = K.wall(L, 1, .6, seed=n, moss=.2, cap=False, side="out", top=lambda s, L=L, za=za, zb=zb: np.maximum(.3, za-.15+(np.asarray(s)+L/2)/L*(zb-za)))
+        w = K.wall(L, 1, .6, near=True, seed=n, moss=.2, cap=False, side="out", top=lambda s, L=L, za=za, zb=zb: np.maximum(.3, za-.15+(np.asarray(s)+L/2)/L*(zb-za)))
         m.add(w, (x1-L/2, -3.30, 0))
         m.solid((x1-L-.7, -2.4, za-.13), (1.6, 2.2, .28))
         stones(m, [cuboid((x1-L-.7, -2.4, za-.24), (1.7, 2.2, .26), 0)], STONE, .9, .03, .01)
-        m.add(K.wall(1.7, max(za-.2, .3), .6, seed=n+3, moss=.2, cap=False, side="out"), (x1-L-.7, -3.3, 0))
+        m.add(K.wall(1.7, max(za-.2, .3), .6, near=True, seed=n+3, moss=.2, cap=False, side="out"), (x1-L-.7, -3.3, 0))
     st = stair(3, 2.2, .17)
     m.add(st, (-7.5-.9, -3.1, 0), 0)
     return m
@@ -417,7 +417,7 @@ def rockroom():
 
 def house(S):
     piece("RockRoom", rockroom, big=True)
-    piece("FrontIn", lambda: K.wall(6.0, 3.3, .55, [dict(x=.9, w=1.05, h=2.05), dict(x=-1.5, w=.62, h=.72, z=1.15)], seed=3, side="out", moss=0, lime=0, cap=False, ends=False))
+    piece("FrontIn", lambda: K.wall(6.0, 3.3, .55, [dict(x=.9, w=1.05, h=2.05), dict(x=-1.5, w=.62, h=.72, z=1.15)], near=True, seed=3, side="out", moss=0, lime=0, cap=False, ends=False))
     piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("ShelfS2", lambda: G.shelf(1.9, (.9, 1.38))); piece("WorkBench", lambda: G.workbench(1.9)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("PropIn", lambda: G.prop(2.35, 2.6, 4))
     R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.07, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
     R.put("RockRoom"); piece("FounderDress", founderdress, big=True); R.put("FounderDress"); R.lights.append(dict(id="roof", kind="glow", at=[.3, 2.6, 2.0], radius=4.5, strength=.45, colour=[1., .72, .42], shadow=False, fixture="firelight thrown back by the rock")); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
@@ -495,7 +495,7 @@ def mine(S):
     [site_dark(k) for k in ("MineA", "MineB", "MineEnd")]; piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, True)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
     piece("MineBeds", lambda: Q.beds(Q.beds(Q.beds(Mesh(), A, 2.7, 1.35, .25, 10.4, 3, keep=((1, 4.3, 6.1),), wall_seed=5), A, 2.7, 1.35, 13.4, 21.2, 5, keep=((-1, 19.2, 21.2),), wall_seed=5), B2, 2.5, 1.35, 1.2, B2.L-.5, 7, keep=((1, 3.5, 5.3),), wall_seed=9), big=True)
-    piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
+    piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], near=True, seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
     piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineBeds"); R.put("MineMouth", 0, .05, 0, math.pi)
     p, a = A.frame(A.L)

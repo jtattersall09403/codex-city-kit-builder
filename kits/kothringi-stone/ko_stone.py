@@ -723,7 +723,7 @@ def steps(n, wide, rise=.18, going=.36, seed=0, curve=0., cheeks=True, moss=.3, 
     return m
 
 
-def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, side="both", lime=0., frames=True, wet=None, ends=True, glass=(), off=()):
+def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, side="both", lime=0., frames=True, wet=None, ends=True, glass=(), off=(), near="afar"):
     """A length of wall along x with its outer face toward -y: a house front that closes a gap in rock, a gate, a barracks. bow: how far its middle stands out."""
     m, g = Mesh(), np.random.default_rng(seed+13)
     top = top or (lambda x: np.full(np.shape(x), float(h)))
@@ -747,7 +747,7 @@ def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, s
         return c*(1-np.clip((wet-z)/.25, 0, 1)[:, None]*np.array([.5, .42, .48])) if wet is not None else c
     hot = lambda P, s, z: shade(P, s, z)*(1-lime)+lime*np.array([1., .98, .93])*(.90+.08*wave(P, 1.7, seed+8))[:, None] if lime else shade(P, s, z)
     if side != "in":
-        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed, near="afar")
+        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed, near=near)
     if side != "out":
         skin(m, FIELD, region, fi, .85, flip=True, tint=hot, uv0=(1.3, .7), proud=0 if lime else .8, seed=seed+1)
     for x0, x1, z0, z1, n, sd in glass:                      # beads in the outer face, off its edges, its openings and what is carved on it (off: x, z, radius)

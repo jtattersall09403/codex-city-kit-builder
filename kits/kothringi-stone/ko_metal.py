@@ -112,6 +112,20 @@ def cluster(n=5, L=1.1, r=.17, seed=0, high=False):
     return m
 
 
+def belltree(r=.16, L=.62, n=7, seed=0, new=False):
+    """Small bells on knotted cords under a ring of wire, three to a cord and no two cords of one length: what a household hangs under its roof. Hung at the origin."""
+    m, g = Mesh(), np.random.default_rng(seed); A = np.linspace(0, math.tau, 13)
+    wire(m, [(r*math.cos(a), r*math.sin(a), -.26) for a in A], .010, sides=4)
+    for a in (0, 2.09, 4.19): craft.rope(m, [(0, 0, 0), (r*math.cos(a), r*math.sin(a), -.26)], .005, OLD, sides=3, tail=False)
+    for i in range(n):
+        a, k = i*math.tau/n, L*g.uniform(.55, 1.); x, y = r*math.cos(a), r*math.sin(a)
+        craft.rope(m, [(x, y, -.25), (x+.004, y, -.26-k*.5), (x, y, -.26-k)], .0045, OLD, sides=3, tail=False)
+        for t in (.42, .72, 1.):
+            z = -.26-k*t+g.uniform(-.02, .02); m.add(bell(g.uniform(.030, .046), seed=i, clapper=False, new=new), (x+.022*(-1)**i*(t < 1), y, z))
+            craft.rope(m, [(x, y, z+.016), (x, y, z+.030)], .009, OLD, sides=4, tail=False)
+    return m
+
+
 def rail(w, L=(.45, 1.3), n=None, seed=0, wood=True, beads=False, new=False):
     """A row of chimes under a bar, long to short, like the pipes of an organ. The bar is z = 0 and runs along x."""
     m, g = Mesh(), np.random.default_rng(seed)
@@ -171,7 +185,7 @@ def curtain(w, h, n=None, seed=0, torn=0.):
     for i in range(n):
         x = -w/2+w*(i+.5)/n
         k = h*g.uniform(.86, 1.)*(g.uniform(.25, .6) if g.random() < torn else 1.)
-        string(m, (x, 0, -.02), (x+g.uniform(-.03, .03), 0, -k), 0., .13, seed*31+i)
+        string(m, (x, 0, -.02), (x+g.uniform(-.03, .03), 0, -k), 0., .060, seed*31+i, (.010, .019), .004, dull=True)
     return m
 
 

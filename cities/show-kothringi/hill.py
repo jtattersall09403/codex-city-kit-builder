@@ -342,7 +342,7 @@ def housedress():
     for i, a in enumerate((48, 62, 116, 128, 152, 24, -8)):
         X.sprout(m, (3.12*math.cos(a*D), 3.12*math.sin(a*D), 0), .34+.05*(i % 3), i, (-math.cos(a*D), -math.sin(a*D)), ("fern", "broad")[i % 3 == 2])
     X.hang(m, X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
-    X.hung(m, T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
+    X.hung(m, T.belltree(seed=8, new=True), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
     return m
 
 
