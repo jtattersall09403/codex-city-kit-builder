@@ -35,7 +35,17 @@ def drawing(name):
                 pen('bone',4,(50,y),(50+s*10,y+7),(x-s*6,y+8),(x,y+15))
                 pen('bone',2,(x-s*8,y+8),(x-s*13,y+16))
                 for dx,dy in ((0,15),(-13,16),(-6,4)):
-                    oval('bone',x+s*dx,y+dy,3.4,2.9)
+                    u,v = x+s*dx,y+dy
+                    pen('bone',0,(u-s*2.5,v-2),(u+s*1.4,v-2.4),(u+s*4.1,v),
+                        (u+s*4.7,v+3.2),(u,v+2.6),(u-s*2.8,v+.6))
+                    pen('ochre',.98,(u-s*2.1,v-1.4),(u+s*2.9,v+1.9))
+                pen('bone',1.55,(x-s*16,y+8),(x-s*21,y+12),(x-s*20,y+15))
+                oval('bone',x-s*20,y+15,2.65,1.83)
+                pen('ochre',.98,(50+s*2,y-1),(50+s*11,y+6),(x-s*6,y+7))
+            for j in range(3):
+                x = 50+s*(12+j*8)
+                pen('ochre',1,(50,25),(x,17),(x,9),(x+s*4,9),(x+s*4,5))
+        pen('ochre',1.3,(48,23),(49,35),(50,77),(52,41),(52,27))
     elif name == 'serpent':
         for y in (9,18):
             pen('jade',4,*[(x,y+3*math.sin(x*.31)) for x in range(5,97,3)])
@@ -95,7 +105,7 @@ def cut(m, subject, w, h, y, wet=True, course=0, count=1, invert=False, mirror=F
     for j,(pigment,regions) in enumerate(layers.items()):
         region = sh.union_all(regions).simplify(.18)
         if region.area < .01: continue
-        col = np.array(PIGMENT[pigment] if wet else (.83,.82,.74))
+        col = np.array(PIGMENT[pigment] if wet else ((.53,.48,.38) if subject=="tree" and pigment=="ochre" else (.89,.85,.75)))
         relief = depth*(1+.095*j)
         def xyz(points,d):
             x,z = np.moveaxis(points,-1,0)

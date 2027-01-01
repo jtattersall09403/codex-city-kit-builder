@@ -167,7 +167,16 @@ def well():
     P.door('tank',(0,0,0.),PI,'to the sluice')
     for i in range(4):
         P.put(pictures.tablet,(0,15.19,.24+i*2.62),subject='tree',w=6.7,h=10.48,
-              count=4,course=i,wet=False,seed=21)
+              count=4,course=i,wet=False,seed=22)
+    for s in (-1,1):
+        for z in (1.04,H+1.46,2*H+1.05):
+            P.put(wells.ribbon,(-7.98 if s<0 else 3.4,15.32,z),L=4.58)
+            P.put(wells.ribbon,(s*7.92,0. if s<0 else 15.4,z),-s*PI/2,L=15.4)
+        P.put(ruins.lianas,(s*2.5-1.24,11.04,3*H-.21),L=2.48,drop=2.49,n=6,seed=18+s,curling=True)
+        P.put(wells.ribbon,(s*3.7-.44,10.48,H-.88),L=.88)
+        P.put(wells.ribbon,(s*3.7+.44,4.96,2*H-.88),PI,L=.88)
+    for z,y in ((H-.41,10.35),(2*H-.41,5.06)):
+        P.put(wells.ribbon,(-3.28 if y>6 else 3.28,y,z),0 if y>6 else PI,L=6.56)
     # The two stair flights do not share the same projection.
     for x,y,z,yaw in ((-6.,5.,0.,0.),(6.,10.4,H,PI)):
         P.put(wells.stair,(x,y,z),yaw,w=2.76,h=H)
