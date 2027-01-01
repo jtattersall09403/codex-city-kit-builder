@@ -879,3 +879,9 @@ All 21 distinct views of the bath exterior reached at least 95, with no blocking
 ### 13:13 UTC · Gemin and Loriasel
 
 Keep the improved bank profile. All sixteen pictures now pass individually, but the study reading at 93 and 91.82 still shows where the moss starts in squares and roots end abruptly. Changed the theatre seat wear and drew leaf growth nearer the ends of the roots to cover exposed blunt tips. Test those changes at full size. The layout check found the stepped tops of the two archive walls and vault above the stair. The closest is 2.64 m from the reachable network. Send that evidence to the lead before considering a change to the shared checker.
+
+### 13:32 UTC · Loriasel, second inspection
+
+All thirteen views inside passed, up from eight. The guard hall stone and the urn leaves remain minor details. Outside, the stage, seating, crown and south roots are short. The dark triangles are stems on the leaf mat mapped flat on the gutters. Use the loose reed part of the sheet. Broaden the visible bearing at the seam and turn the fine shoots at the cheek. The first trial raised the runner to 1,632 triangles. Keep the old maximum shoulder and broaden the heel lower down instead. All seven runner tests then passed.
+
+The next build will take the contact repairs at the stage, cave, book tunnels and baths. The altered Gemin shelf now passes a 90 cm route through the western beds at x = −4.1. Measured rise 0.279 m on the drawn surface and 0.199 m on collision. Moved the four epiphytes with the shelf and shortened the easternmost overhang after a clearance test caught ten centimetres of encroachment. Keep these changes separate until the current export is verified.

@@ -12,7 +12,7 @@ The last published joint build produced 1178 models, 120 distant versions and 62
 
 Earlier routes, furnishings, water and pickup checks passed. The updated shared material check now requires hewn wood, a bare fibre declaration, shared roots and a shared hearth. The combined source now passes this material check. The two half piers changed reference IDs at export. Recomputed both reviewed sight lines from their original cameras against the new bases and kept the reader's findings. Both Vanua walk-up views passed. The arcade reader saw light at several joints. All three meshes passed the added edge check.
 
-The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. The handover check reports three outstanding comparisons and the new separate visual checks for all twelve spaces. Resume at Gemin.
+The clean build and full test suite passed at 612cf7b2f after the ledge name correction. All 14 browser door directions passed across serial walks. Both library directions passed in Chromium on 127a6880d. The final refresh of 7cef6a1c5 verified both Gemin directions in Chromium with zero faults and produced 24 pack files, six scenes, six rooms and 60 cameras. The packer writes Gemin and exits 1 because VaultsOfGemin uses a visitor’s lamp and has no fixed light. Keep that room in the review. The earlier 60-view picture pass found a dark frame at the falling water. Its revised camera passed separately. See the tables below for outstanding inspections. Resume at the theatre roots and Gemin bank.
 
 **1 January 01:26 UTC.** Both Gandranen spaces now pass at 2,560 px. The new vault, returning side arch and higher broken courses connect the entrance and dome. All 112 tests and both routes passed. The six-scene build passed its walker with the new arch. The verified build is posted above.
 
@@ -24,7 +24,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. All 13 individual views passed. The stage reader found roots that appear to float, similar tips and upright heaps of leaves. |
+| [theatre](studies/close/theatre.json) | 94 | 94.25 | Reopened. Four individual views need work on the root contacts, branch angles, litter and fronds. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | [sculptor](studies/close/sculptor.json) | 95 | 95.70 | Passed. The exposed rib needs minor chips and the left petal seams could hold more moss. |
 | [SculptorsCourt](studies/close/SculptorsCourt.json) | 96 | 96.00 | Fourteenth reading. Passed. B1 at 91 for dull highlights on the cuff feet and rods. Keep the reviewed finish, measured bench, wet floor and hanging fringe. |
@@ -92,12 +92,12 @@ Each new reading replaces the previous result in the table above. Each space mus
 
 | Space | Clear views | Lowest score | Revisit |
 | --- | ---: | ---: | --- |
-| [KeystoneHall](studies/own/KeystoneHall.json) | 8 / 13 | 84 | down the stair, in the guard hall, at the tomb, at the last stone, the split yoke |
+| [KeystoneHall](studies/own/KeystoneHall.json) | 13 / 13 | 95 | Clear |
 | [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 15 / 15 | 95 | Clear |
 | [bath](studies/own/bath.json) | 22 / 22 | 95 | Clear |
 | [gemin](studies/own/gemin.json) | 16 / 16 | 95 | Clear |
 | [sculptor](studies/own/sculptor.json) | 18 / 19 | 91 | the pillar heads |
-| [theatre](studies/own/theatre.json) | 13 / 13 | 95 | Clear |
+| [theatre](studies/own/theatre.json) | 9 / 13 | 91 | from the stage, along the seats, at the crown, under the roots |
 
 ## Refreshing the owner's page
 
