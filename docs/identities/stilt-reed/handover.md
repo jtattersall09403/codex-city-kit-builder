@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, All six revised rooms in draft/rooms pass placement. The north wall puts the shelves behind the counter with space to stand. Next full build then export HullHouse and AleHouse and inspect the new renders.
+In hand, hand.py has recorded all inherited rooms and large pieces including drowned-steps-10. The new lake build is running from 51ea0bc7d. Next verify model costs, export both passes and redraw lake-table.
 
 ## For the lead
 
