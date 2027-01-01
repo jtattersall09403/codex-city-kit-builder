@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from fittings import _pole, _tie, creel
-from lite import basketry, beasts, cover, craft, drape, sculpt, wares, works
+from lite import basketry, beasts, cover, craft, drape, netting, sculpt, wares, works
 from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
@@ -95,7 +95,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     if shaggy:                                               # long hair, for what lies where one sleeps or sits (drape.fur)
         t = np.asarray(tone, float)
-        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.40+V(.055, .045, .030)), seed=seed, long=.085, n=36, lift=.008)
+        drape.fur(m, lambda x, y: at(y, x), P.pelt, (l, w*.95), col=tuple(t*.19), rim=tuple(t*.40+V(.055, .045, .030)), seed=seed, long=.085, n=32, lift=.008, near=True)
         return m
     at_ = _cell("skin")
     t = np.asarray(tone, float)
@@ -266,18 +266,10 @@ def pegs(P, l=1.8, what=("coil", "bag", "teeth"), seed=0):
 
 
 def _small_net(P, seed=0):
+    """A casting net hung from its peg by the middle of its head, gathered, its corks among the folds."""
     m = Mesh()
-    g = np.random.default_rng(seed)
-    for i in range(9):
-        a = i/8-.5
-        craft.rope(m, [V(0, -.02, 0), V(a*.16, -.05, -.25), V(a*.26, -.06-.03*math.cos(a*5), -.60), V(a*.22+g.uniform(-.02, .02), -.05, -.86)], .006, P.fibre, sides=3, col=g.uniform(.55, .9), tail=False)
-    for z, w in ((-.25, .16), (-.42, .22), (-.60, .26), (-.76, .24)):
-        craft.rope(m, [V((u-.5)*w, -.055-.03*math.cos((u-.5)*5), z-.03*math.sin(math.pi*u)) for u in np.linspace(0, 1, 7)], .005, P.fibre, sides=3, col=.7, tail=False)
-    for u in (-.4, 0, .4):
-        craft.turned(m, V(u*.24-.04, -.06, -.88), V(1, 0, 0), [(0, .02), (.02, .035), (.07, .035), (.09, .02)], P.wood, "beam1", sides=6, col=1.1)
+    netting.slung(m, [V(-.13, -.05, -.02), V(0, -.07, 0), V(.13, -.05, -.02)], P.net, .86, P.fibre, slack=2.3, seed=seed, corks=P.wood, cell=.075, wall=(V(0, 0, 0), V(0, -1, 0)))
     return m
-
-
 
 
 def loose_end(m, p, way):
@@ -378,38 +370,17 @@ def _leaf(m, P, p, yaw, seed):
 
 
 def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
-    """A net gathered over two pegs a and b: it hangs in a belly, its floats along its lip."""
-    if on:                                                  # the cords it hangs by, run on into what is behind it
-        a_, b_ = np.asarray(a, float), np.asarray(b, float)
-        o = unit(((a_+b_)/2)*[1, 1, 0])
-        for p in (a_, b_):
+    """A net hung by its head over two pegs a and b, let go and settled (lite/netting.py), its corks along its head. on: how far its cords run on to what is behind it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    o = unit(((a+b)/2)*[1, 1, 0]+[1e-9, 0, 0])
+    if on:
+        for p in (a, b):
             craft.rope(m, [p, p+o*on+Z*.18*on], .012, P.fibre, sides=4, tail=False)
-    a, b, g = np.asarray(a, float), np.asarray(b, float), np.random.default_rng(seed)
     f = unit(b-a)
     for p, d in ((a, -f), (b, f)):
-        o = unit(((a+b)/2)*[1, 1, 0]) if on else d
-        loose_end(m, p+(o*on+Z*.18*on if on else 0), o)
-    n_ = unit(np.cross(f, Z))
-    L = np.linalg.norm(b-a)
-    X = lambda u, t: a+(b-a)*u-Z*(drop*(.22+.78*t)*math.sin(math.pi*u)**.8)+n_*(wide*.25*math.sin(math.pi*u)*math.sin(math.pi*t))+f*.0
-    k, n = 5, max(8, round(L/.16))
-    for i in range(-k, n+1):
-        for s in (1, -1):
-            q = []
-            for j in range(k+1):
-                u = (i+j)/n if s > 0 else 1-(i+j)/n
-                if -.001 <= u <= 1.001:
-                    q.append(X(min(1, max(0, u)), j/k))
-            if len(q) > 1:
-                craft.rope(m, q, .0055, P.fibre, sides=3, col=.62, tail=False)
-    for t, r in ((0, .013), (1, .010)):
-        craft.rope(m, [X(u, t) for u in np.linspace(0, 1, 11)], r, P.fibre, sides=4, tail=False)
-    if floats:
-        for u in np.linspace(.12, .88, max(3, round(L/.34))):
-            p = X(u, 0)
-            craft.turned(m, p-f*.06, f, [(0, .025), (.03, .050), (.09, .050), (.12, .025)], P.wood, "beam1", sides=6, col=1.15)
-    for p in (a, b):
-        craft.bind(m, p, f, .03, 3, P.fibre, .011)
+        loose_end(m, p+(o*on+Z*.18*on if on else 0), o if on else d)
+    n = max(1, round(np.linalg.norm(b-a)/.9))
+    netting.slung(m, [a+(b-a)*i/n for i in range(n+1)], P.net, drop+.25*wide, P.fibre, slack=1.22, seed=seed, corks=P.wood if floats else None, cell=.10)
     return m
 
 

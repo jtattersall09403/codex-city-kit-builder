@@ -3,128 +3,128 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "0221b6807d2e84d501399e224543e11cacad6b7ac0187b742e7746bec223461a"
+  "f24206d6f58c6e68e47006a32670ed555628766bc8d5308058bb4682232b8b8a"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 94,
-   "says": "rich round room; jagged flat frieze, mat without fringe, torn backing and a loose stick at the shut mouth"
+   "score": 95,
+   "says": "frieze, hatch, mat, lanterns and shelving are as rich as the study; short only in a ragged rail edge and loose cord ends, shelf goods being the game's own"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "painted frieze, clay mouldings, shelf top",
+   "shows": "painted frieze of boats, birds and figures between two round rails, shelf top below",
    "wrong": [
-    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks"
    ],
    "small": [
-    "paint lies flat and bright"
+    "stand-in: books are plain flat blocks"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "frieze, hide lantern, cracked dome",
-   "wrong": [
-    "the frieze edge is a ragged stair-stepped cut, like torn pixels",
-    "a thin dark stick stands on the bare wall, held by nothing"
-   ],
-   "small": []
+   "shows": "frieze and a lit hanging lantern over a cracked clay wall",
+   "wrong": [],
+   "small": [
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks"
+   ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "frieze between two lanterns",
-   "wrong": [
-    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
-   ],
-   "small": []
+   "shows": "frieze between two lanterns, shelf tops with books",
+   "wrong": [],
+   "small": [
+    "the painted band meets its wooden rail in a ragged stair-stepped edge with dark flecks",
+    "stand-in: books are plain flat blocks"
+   ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "frieze, lantern on rope, shelf tops",
+   "shows": "lantern on a rope, frieze and the top shelf of books held by cords",
    "wrong": [
-    "the frieze edge is a ragged stair-stepped cut, like torn pixels"
+    "the cords across the standing books stop in the air, tied to no post"
    ],
    "small": [
-    "stand-in: book stacks are plain blocks"
+    "stand-in: books are plain flat blocks"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "shelf unit with books beside the round lashed mouth",
+   "shows": "pole shelf of books beside a round roped hatch door",
    "wrong": [],
    "small": [
-    "stand-in: books are plain blocks"
+    "stand-in: books are plain flat blocks",
+    "books stand behind cords that end short of the posts"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "right half of the lashed mouth, wall, back shelf, chair back",
-   "wrong": [
-    "mat backing behind the lashed mouth has a ragged torn edge that shows wall through",
-    "a thin dark stick hangs on the bare wall, held by nothing"
-   ],
-   "small": []
+   "shows": "round hatch door with roped spokes, cracked wall and a far shelf",
+   "wrong": [],
+   "small": [
+    "dark wall stains read as flat decals pasted on the clay"
+   ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "desk with a candle, back shelf and wall",
+   "shows": "candle on a writing table behind a chair, shelves of books",
    "wrong": [],
    "small": [
-    "stand-in: pen and cup are tiny on the desk and there is no open book"
+    "stand-in: chair, candle and books"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "right shelf unit filled with book stacks",
-   "wrong": [],
+   "shows": "near pole shelves with stacked and standing books",
+   "wrong": [
+    "the cords holding the standing books end in mid air beside the posts"
+   ],
    "small": [
-    "stand-in: book stacks are identical blocks, some overhanging the shelf edge",
-    "lower shelves are thin in goods"
+    "stand-in: books are plain flat blocks"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "shelf foot, mouth foot, mat on clay floor",
-   "wrong": [],
-   "small": [
-    "mat edge is a plain piping with no fringe",
-    "shelf lashings are open hooks standing off the poles"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "woven mat and chair leg",
-   "wrong": [],
-   "small": [
-    "mat has no fringe"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C3",
-   "shows": "chair, mat, shelf foot",
+   "shows": "foot of a pole shelf, the round mat's edge on the earth floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C4",
-   "shows": "low shelves and mat edge",
+   "square": "C2",
+   "shows": "round woven mat and chair leg",
    "wrong": [],
    "small": [
-    "lower shelves are nearly empty and dark"
+    "stand-in: chair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "woven mat, chair and table legs, shelf feet",
+   "wrong": [],
+   "small": [
+    "stand-in: chair"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "mat edge and the lower boards of the pole shelf",
+   "wrong": [],
+   "small": [
+    "stand-in: books are plain flat blocks"
    ]
   }
  ],

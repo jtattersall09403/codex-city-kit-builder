@@ -5,11 +5,11 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "57e70567b779cbdc82d512f07a65405d731217f249565dbfbb3b5feb45635f28"
+  "d45f0375c7818ee5dce6ccafd3940808efab139bc85fe4338fc4714437a512b0"
  ],
  "whole": {
-  "score": 91,
-  "says": "as full a room, with more hung goods; study richer in thick lashed posts and beams, fringed frayed floor mats, layered folded weaves on the beds and soot on the wall foot"
+  "says": "as full and warm a room with more hung goods; study richer in thick lashed posts and beams, frayed floor mats, layered folded weaves and soot on the wall foot",
+  "score": 91
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.4
    ],
    "render": 1,
-   "there": "reed wall, fish and leaf bundles, window frame top",
-   "says": "study richer: thick timber post and beam with rope lashings; ours a busy row of flat cut-out fish and leaves hiding a thin rail and the frame",
-   "score": 88
+   "there": "fish and herbs on a cord before the window, thin rail",
+   "says": "study richer: thick lashed post and beam; ours a busy row, two flat leaf-shaped cards among the fish, a thin rail and no post",
+   "score": 89
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4
    ],
    "render": 1,
-   "there": "fish, reed sheaf, faceted lamp, thin rail",
-   "says": "study richer: timber post, lashed rails, net and shell hanging; ours has no thick post here and a pixelled sheaf head",
-   "score": 89
+   "there": "hung fish, reed sheaf, float trap, gourd, faceted lantern, cord",
+   "says": "study richer: thick post, lashed rails, net and shell hanging; ours no thick post here, pixel-tufted sheaf head",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.4
    ],
    "render": 1,
-   "there": "shelf with candle and dish, herb bunches on a cord",
-   "says": "study richer: crossing lashed beam and posts; ours full herbs but thin rods and cord only",
+   "there": "candle shelf, herb bunches on a cord, rails",
+   "says": "study richer: crossing lashed beam and thick posts; ours herbs full but only thin rods and cord",
    "score": 90
   },
   {
@@ -64,8 +64,8 @@
     3.6
    ],
    "render": 1,
-   "there": "herb bunches on a cord over the window frame",
-   "says": "near level: herbs and frame as rich; study has a thick lashed rail",
+   "there": "herb and leaf bunches on a cord before a lashed window frame",
+   "says": "near level: herbs and frame as rich; study has a thick lashed rail; ours leaf bunch is stiff blades",
    "score": 93
   },
   {
@@ -78,9 +78,9 @@
     6.4
    ],
    "render": 1,
-   "there": "window frame, rails, rolled mat, blanket",
-   "says": "study richer: thick pegged post, hung woven case, sooted wall foot, folded blankets; ours plain thin rails",
-   "score": 90
+   "there": "window frame, two thin wall rails, rolled mat, red blanket",
+   "says": "study richer: thick pegged post, hung woven case, sooted wall foot, layered cloths; ours two thin offset rails and a clean wall",
+   "score": 89
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.4
    ],
    "render": 1,
-   "there": "trap, gourd, chest, post, small bed",
-   "says": "about as full; study richer in the net, thick post and soot; ours darker and the post thin",
+   "there": "float trap, chest, gourd, bound post, small bed with mat roll and fur",
+   "says": "about as full; study richer in the draped net, thick posts and soot; ours darker",
    "score": 92
   },
   {
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "small bed, pots, satchel, shelf above",
-   "says": "as full; study richer in the rope-hung shelf and thick posts",
-   "score": 93
+   "there": "small fur bed, jars, shells, leather bag, wall shelf",
+   "says": "as full; study richer in the rope-hung shelf and thick posts; ours shells are three flat fans",
+   "score": 92
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "window frame, rail, fringed rolled mat, bed",
-   "says": "level: frame, lashings and fringed roll as rich as the study",
-   "score": 95
+   "there": "lashed window frame, rail, fringed mat roll on pegs, bed",
+   "says": "near level: frame and roll as rich; study wall has wear and a pegged pole with case",
+   "score": 94
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "bed, end roll, blanket, floor, straw",
-   "says": "study richer: folded frayed cloth and long loose reeds; ours a flat blanket and a card tuft",
+   "there": "bed with rolled mat, red blanket, woven floor",
+   "says": "study richer: two draped creased frayed cloths and long loose reeds; ours one thin clean blanket and little litter",
    "score": 88
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "layered mats, straw, low table",
-   "says": "study richer: fringed frayed mat edges and fine woven table top; ours a slat top and a wiry straw patch",
-   "score": 87
+   "there": "layered mats and low lashed table",
+   "says": "study richer: fringed frayed mat edges and fine woven top; ours mats read as one busy hard zigzag with few edges",
+   "score": 90
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "table, cups, mats, straw, bed foot",
-   "says": "study richer: mats with loose fringes laid over each other; ours thick sawn-edged slabs and pale card straw",
-   "score": 84
+   "there": "table edge, cups, overlapping mats by the green bed",
+   "says": "study richer: soft frayed fringes and woven mats; ours stiff sawn-edged slabs with a black wavy cord and torn pixel fringe",
+   "score": 83
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bed with green blanket, mats, straw",
-   "says": "study richer: two draped creased cloths, leg joinery, frayed hems; ours one smooth blanket that hides the frame",
+   "there": "bed under a dark green bordered blanket",
+   "says": "study richer: folded layered cloth with frayed hems and leg joinery; ours one smooth sheet hiding the frame",
    "score": 86
   }
  ],
- "whole_sha": "fc7571e9f0630498fb0d79d9712de752dfe59d12543c2f355327ef33d0a0f601"
+ "whole_sha": "ab1eb1f83990072cdca1aaba698ebb25f504fc15a093041835fefbb9ee9b2bce"
 }

@@ -6,12 +6,12 @@
   "leviathan-camp-6.jpg"
  ],
  "renders_sha": [
-  "a58a33c99c2e09f76dd107792e1dbb87ce9b78a752fdbaba15ed1fdcb3787688",
-  "c4d67502854d8cb30c2f9dd435e57cc4c575a7c14462e7200fb4921914f35852"
+  "a3d5e66d70f872f2f239c6a3af9d31121d0031ed9ee0d34496d9c41585e90f33",
+  "ec61407808d77996ee32ce3d66352adba1e6b12bd73bd0d346ded1aa7f50bb33"
  ],
  "whole": {
-  "score": 84,
-  "says": "ours is as full, warm and well furnished, more hanging; the study is finer in surface: ours hide walls and roof are smeared shard-patched sheets, bed cloths single and flat, pouches blank"
+  "says": "long full hall, well lit; study richer in wall and roof surface, lashed joints and pelts",
+  "score": 85
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.0
    ],
    "render": 1,
-   "there": "rib, rail, hung fish and herbs against hide",
-   "says": "hangings as rich; study richer in roof framing and post binding, ours hide above is shard patches and fish are flat leaf shapes",
-   "score": 86
+   "there": "rib arch and poles on hide, hung fish and herbs",
+   "says": "study richer in the built roof: close thatch, lashed posts and joints; ours smeared hide, poles butted without lashing",
+   "score": 80
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 2,
-   "there": "hung herbs, netted ham, fish and the big lamp",
-   "says": "study richer: riveted banded lamp and modelled fish; ours lamp panes blank, foot a black blob, ham a faceted egg",
-   "score": 80
+   "there": "lamps, spine under the roof, hung ham, fish and herbs",
+   "says": "about level; herbs and leaves flatter cards",
+   "score": 93
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "roof ribs, spine end, hung herbs and fish on a cord",
-   "says": "as full; study roof of poles over reed is deeper, ours roof is smeared sheet with angular patches",
+   "there": "rib, poles and cord of hung fish and leaves on hide",
+   "says": "study richer in rafters, lashings and window head; ours flat patches, faceted ribs",
    "score": 84
   },
   {
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "rib, hung herbs and fish, hide wall",
-   "says": "herbs fuller in ours; study post head and framing richer, ours hide smeared with scattered dashes",
-   "score": 84
+   "there": "rib, pole, cord of fish and leaves, herb bunch",
+   "says": "study richer: post head lashed, rafters and thatch with depth; ours rib through smooth hide",
+   "score": 80
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.6
    ],
    "render": 1,
-   "there": "hide wall with post, pouch handle and dark patch",
-   "says": "study richer: lashed post, rail and fine reed; ours a blurred smeared sheet with flat dark patches",
-   "score": 72
+   "there": "wall of stretched hide beside a rib, bag on a cord",
+   "says": "study richer: fine reed by reed with rail and lashed post; ours blotchy hide with saw-tooth edge",
+   "score": 70
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.0
    ],
    "render": 2,
-   "there": "trap, coil, slung mat, window and baskets on hide wall",
-   "says": "as rich or nearly: gear is modelled and full; wall surface behind is flatter than the study's reed",
-   "score": 94
+   "there": "fish trap, rope coil, slung mat, basket, window",
+   "says": "level: as much gear and as well made, wall weaker",
+   "score": 92
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     9.4
    ],
    "render": 1,
-   "there": "hide on a leaning frame and a hung pouch",
-   "says": "frame near; ours pouch is a featureless faceted lump for the buckled bag, no tooth string, hide flat with card edge",
+   "there": "hide on a frame, bag, rib",
+   "says": "study richer: laced hide with shape, buckled satchel; ours flat toothed sheet, block bag",
    "score": 76
   },
   {
@@ -122,9 +122,9 @@
     6.0
    ],
    "render": 1,
-   "there": "barred round window between two ribs",
-   "says": "window as well made; study post lashing and rail richer, ours wall a smeared hide with dashes",
-   "score": 90
+   "there": "framed window on hide wall between ribs",
+   "says": "nearly as good; frame faceted, wall smeared, pane blank",
+   "score": 86
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 2,
-   "there": "bed with sacking shape, trap, baskets",
-   "says": "study richer: tight rolled mat and folded burlap on patterned weave; ours cloth is a stiff lizard-like shape on a flat cover",
-   "score": 70
+   "there": "bed with fur and cloth, basket, trap floats",
+   "says": "study richer in the draped cloth and roll; ours stiff layered sheets with a jutting flap",
+   "score": 85
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.4
    ],
    "render": 1,
-   "there": "low table, floor mats, straw and hearth rim",
-   "says": "floor mats good; study has torn burlap, mud and cane detail and a lashed table, ours table plain plank and straw thin",
+   "there": "bench, mat floor, hearth",
+   "says": "study richer in worn mats with frayed edges, dirt and litter; ours clean flat mat sheets",
    "score": 86
   },
   {
@@ -164,9 +164,9 @@
     8.8
    ],
    "render": 1,
-   "there": "bed with rug, jar, floor mats",
-   "says": "near; study richer in folded burlap, litter and worn matting; ours bed cloth one flat sheet",
-   "score": 85
+   "there": "bed with fur, mat floor, hearth",
+   "says": "well made; study floor richer in layers and wear",
+   "score": 86
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     8.0
    ],
    "render": 2,
-   "there": "bed with one cover and rolled mat",
-   "says": "study richer: shaded ragged pelt over folded burlap; ours a single flat brown cloth",
-   "score": 74
+   "there": "beds with fur and rolled mat",
+   "says": "study richer: a pelt with colour, thickness and curled edges; ours one-tone flat sheets with comb edges",
+   "score": 80
   }
  ],
- "whole_sha": "decbdc0c835739ae17b7ca3f9ab99d4375287459fae0341bcc8022dee0eb144b"
+ "whole_sha": "76c7ffe2bccf98531bff7b3475218a6ae9b70dfc8de94f44515b935c93487a7e"
 }

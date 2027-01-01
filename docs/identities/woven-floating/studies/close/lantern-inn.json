@@ -6,12 +6,12 @@
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "b2ebed99fbb66396e648eb61cd465d56f049cb126c3b2f8405d932cdf3a4e7ca",
-  "ca11b1768b655af130921a75c8d3517d9f7b6fb3d55f9326e4547404cb0d17f1"
+  "645d9e6f39d69c82816ccd1f4942d48a597d6ab5d081cf811a6529c531ddb954",
+  "75b0bf87d3413e7288438722708fc991d613a7c16cb1703f280d88259fa7aa27"
  ],
  "whole": {
-  "says": "same lantern house on its raft with jetty, boats, banner and lamp, close in form and fullness; short in sharp stitching on the hides, wet moss and weed, and gear on the raft",
-  "score": 90
+  "says": "same rich lantern house, raft, landing and boats; ours short in the door, in hide stitching and hung pelts, and in moss, weed and wear at the waterline",
+  "score": 89
  },
  "squares": [
   {
@@ -19,8 +19,8 @@
    "shows": "sky and a far tree",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: sky only",
+   "there": "none",
+   "says": "not counted: the study square holds only sky and a far tree",
    "score": null
   },
   {
@@ -33,9 +33,9 @@
     3.4
    ],
    "render": 1,
-   "there": "ring finial, dark brass cap and rim, hide panels with ribs",
-   "says": "about level; study a little richer in aged metal and a faceted moulded rim",
-   "score": 93
+   "there": "ring finial, brass cap, rim and hide panels",
+   "says": "study richer: riveted rim, stepped cap and worn metal with stitched seams below; ours a smooth dark cap and rim (its colour is on purpose)",
+   "score": 90
   },
   {
    "square": "A3",
@@ -47,17 +47,17 @@
     3.4
    ],
    "render": 1,
-   "there": "ring finial, cap, rim with fixings, hide panels",
-   "says": "study a little richer in rim moulding and rivets; ours cap is plain dark and smooth",
-   "score": 91
+   "there": "ring finial, cap rim and hide panels",
+   "says": "study richer: banded rim, turned finial and wear; ours smooth dark metal with little edge or rivet",
+   "score": 89
   },
   {
    "square": "A4",
    "shows": "sky with thin cloud only",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: sky only",
+   "there": "none",
+   "says": "not counted: the study square holds only sky and cloud",
    "score": null
   },
   {
@@ -65,8 +65,8 @@
    "shows": "far trees and mist",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: far trees and mist only",
+   "there": "none",
+   "says": "not counted: the study square holds only far trees and mist",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.0
    ],
    "render": 1,
-   "there": "ribs, painted hides, thatch bundle on a post, arched door",
-   "says": "study richer: sharp cross stitching, hung pelts and a plank door; ours seams are soft wavy dashes and the door a dim panel",
-   "score": 86
+   "there": "hide lantern wall with ribs, straw hood on a crook, arched door",
+   "says": "study richer: taut hides with fine stitching, strong painted fish, hung pelts and a boarded door with iron; ours soft patches, thick wavy seams and a door that is a dim hide on rods",
+   "score": 85
   },
   {
    "square": "B3",
@@ -93,9 +93,9 @@
     7.3
    ],
    "render": 1,
-   "there": "lamp post with lantern, painted hides, heron banner, jars",
-   "says": "study richer in crisp stitching, ship painting and torn banner; ours seams smeared and banner a clean flat panel",
-   "score": 88
+   "there": "wall with serpent painting, lamp post and lantern, heron banner",
+   "says": "study richer: crackled hide, crisp stitching, iron-capped lantern, weathered banner; ours as full but hides flatter and banner a square of the same hide",
+   "score": 90
   },
   {
    "square": "B4",
@@ -107,9 +107,9 @@
     7.1
    ],
    "render": 1,
-   "there": "wicker trap, post and floating lamp on a log raft among reeds",
-   "says": "level for what is built: trap and lamp raft as well made; trees and water not counted",
-   "score": 95
+   "there": "woven fish trap and a float lamp on water",
+   "says": "trap and lamp as well made; study's float lamp has a finer frame and a reflection",
+   "score": 93
   },
   {
    "square": "C1",
@@ -121,9 +121,9 @@
     10
    ],
    "render": 1,
-   "there": "reed boat with bindings and woven mat, reed tufts, lilies",
-   "says": "about level; study a little richer in smooth bundled reed and rope binding; ours straw is noisier and bindings angular",
-   "score": 94
+   "there": "reed boat with lashings and woven mat, reeds, raft edge",
+   "says": "nearly level: study's bundles are tighter, rounder and fuller with rope lashings; ours dry straw with flat dark straps",
+   "score": 92
   },
   {
    "square": "C2",
@@ -135,9 +135,9 @@
     10
    ],
    "render": 1,
-   "there": "plank jetty, post with rope coil, three sacks, reed raft edge",
-   "says": "study richer: moss, weed, wet boards and raft gear; ours dry uniform planks and a bare post",
-   "score": 87
+   "there": "landing boards, post, raft edge, sacks",
+   "says": "study richer: wet worn boards, moss and weed, coils, bench, hanging growth; ours clean even planks and a bare raft edge (sacks not counted)",
+   "score": 86
   },
   {
    "square": "C3",
@@ -149,9 +149,9 @@
     10
    ],
    "render": 1,
-   "there": "rope-bound post, wooden rowboat, reed raft edge, crate and jars",
-   "says": "study richer: weed on post and raft, coiled rope and paddles; ours boat is close, growth absent",
-   "score": 89
+   "there": "rope-wound post, rowing boat, raft edge with jars",
+   "says": "boat as good; study richer in moss and hanging weed on post and raft and loose coils; ours post rope is a stack of rings",
+   "score": 88
   },
   {
    "square": "C4",
@@ -163,10 +163,10 @@
     10
    ],
    "render": 1,
-   "there": "rowboat stern, two rope-bound posts, floating lamp, lily pads",
-   "says": "boat level; study richer in moss and barnacled posts and soft rope; ours rope is a stiff faceted stack of rings",
+   "there": "boat bow, two posts, lily pads, float lamp",
+   "says": "study richer: tied mooring rope, barnacled mossy post, reeds at its foot; ours boat untied and posts clean",
    "score": 89
   }
  ],
- "whole_sha": "7f94fc4e9d109abda2d69eca745fa18def6299e1ba0bd0c17d6576b0b199055d"
+ "whole_sha": "da4ced1a15304d01a19b22f264d92845d4a8b6bf06017c218d68d2e3deb75881"
 }

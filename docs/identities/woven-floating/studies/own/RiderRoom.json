@@ -4,28 +4,30 @@
   "book-bells-8.jpg"
  ],
  "renders_sha": [
-  "fb8b104bad42b26a4761bdf1bde97e67fa7a7bb4a02ce1ff531915d5a4a3d06f",
-  "bc62f5c9760629afde0b31344c72b1b0156deaba56b2347145a151a41627af3a"
+  "2775cf9879c693a6b3b2647b026237856cec5295d5fcffbe576a8aefc4c2afe3",
+  "45d491c7d056f16bce9f023ad3932569e74cc81d9b757c0e0aa625e4c6b23697"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 92,
-   "says": "tall, full and rich; toy masks, thin table, one blotched board grain, smooth fire basin, stray strip on the mat"
+   "score": 95,
+   "says": "stair, loft, boards, masks, hides, hearth and stores are as full and made as the study; bells and hung cloth are its plainest"
   },
   {
    "render": 2,
-   "score": 89,
-   "says": "floor and loft full; near bells plain cones, loft floor stretched and faceted, jutting pole, ropes repeat"
+   "score": 92,
+   "says": "full from above; short in plain faceted bells, the hard twisted rail rope, black straw scribbles and a smooth hearth bowl"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "underside of the loft: joists, braces, rim log, rope rail",
+   "shows": "underside of the loft floor with its struts, bound rim beam and rope rail",
    "wrong": [],
-   "small": []
+   "small": [
+    "some strut poles cross and stop with no joint or lashing"
+   ]
   },
   {
    "render": 1,
@@ -40,212 +42,198 @@
   {
    "render": 1,
    "square": "A3",
-   "shows": "bells on cords, painted boards, masks",
-   "wrong": [
-    "the masks read as painted toy pods with stuck-on eyes and beaks",
-    "a small red and white scrap sticks out beside a board, joined to nothing"
-   ],
+   "shows": "strings of clay bells, carved masks and painted boards high on the wall",
+   "wrong": [],
    "small": [
-    "bells are faceted cones",
-    "boards share one blotched grain"
+    "bells are plain faceted cones",
+    "masks hang with no cord or peg",
+    "short rods lie across the boards tied to nothing"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "painted board, rafters, thatch",
+   "shows": "painted board, roof poles and thatch high on the right",
    "wrong": [],
    "small": [
-    "two thin wall poles meet offset"
+    "short rail poles end in the air on the thatch",
+    "a thin rod sticks out past the board's edge"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "sheets pegged on a line under the loft",
+   "shows": "written and painted hides pegged on a cord",
    "wrong": [],
-   "small": [
-    "painted boards behind look smeared"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "loft edge, stair head, sheets, boards",
+   "shows": "loft edge, hide line, stair head and painted boards behind",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "stair with rope handline, painted boards, masks",
-   "wrong": [
-    "the masks read as painted toy pods with stuck-on eyes and beaks"
-   ],
-   "small": []
+   "shows": "open stair with rope rail before painted boards and masks",
+   "wrong": [],
+   "small": [
+    "cross sticks poke through the rail posts"
+   ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "a mask, board points, thatch wall",
-   "wrong": [
-    "the masks read as painted toy pods with stuck-on eyes and beaks"
-   ],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "C1",
-   "shows": "hide panel, post, bed with fringed blanket",
+   "shows": "one mask, thatch wall, a pole rail and board ends",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C2",
-   "shows": "plank table on trestles with plate and cup, mat",
-   "wrong": [
-    "a black jagged strip lies across the mat like a crack or stray mesh"
-   ],
+   "square": "C1",
+   "shows": "banded hanging cloth on a post, and a bed with a fringed blanket",
+   "wrong": [],
    "small": [
-    "table is one thin warped plank",
+    "hung cloth is dead flat"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "trestle table with plate and cup, hung satchel, hearth tripod and pot",
+   "wrong": [],
+   "small": [
     "stand-in: plate and cup"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "tripod, pot, fire basin, jars, sacks",
-   "wrong": [
-    "the fire basin is a smooth glowing disc with clean pale logs and no stones or ash"
-   ],
+   "shows": "tripod cauldron over the fire, jars and tied sacks under the stair",
+   "wrong": [],
    "small": [
-    "the pot is flat black"
+    "stand-in: jars and sacks"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "stair, rope rail, lattice crate",
+   "shows": "lower stair treads on their stringer with a lattice chest beneath",
    "wrong": [],
-   "small": [
-    "the crate is a flat lattice"
-   ]
-  },
-  {
-   "render": 2,
-   "square": "A1",
-   "shows": "two masks and a mask part on a red board",
-   "wrong": [
-    "the masks read as painted toy pods with stuck-on eyes and beaks"
-   ],
    "small": []
   },
   {
    "render": 2,
-   "square": "A2",
-   "shows": "painted boards on the thatch wall, hanging bell",
+   "square": "A1",
+   "shows": "carved creature masks on painted boards over thatch",
    "wrong": [],
    "small": [
-    "bells are faceted cones"
+    "a short rope bar lies across the board tied to nothing"
+   ]
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "painted boards standing against the thatch wall, a hung bell",
+   "wrong": [],
+   "small": [
+    "bell is a plain faceted cone"
    ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "bells hung before the loft rim, boards",
+   "shows": "large hung bells before painted boards and the loft rim",
    "wrong": [
-    "seen close from the loft the bells are plain faceted cones with stretched grain"
+    "the bells seen close from the loft are plain closed faceted cones with no lip or mouth, like lampshades"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "loft floor of reed, posts and rope rail",
+   "shows": "loft floor of split reed with bound rim, posts and rope rail",
    "wrong": [],
    "small": [
-    "loft floor texture is stretched and bent in straight facets"
+    "the rail rope is a thick angular run with a hard repeated twist"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "stair from above with rope rail, sacks",
+   "shows": "the stair seen from above with rope rail and tied sacks below",
    "wrong": [],
    "small": [
-    "treads carry a blurred matted texture"
+    "stand-in: sacks"
    ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "floor mat, bundled rolls, straw",
+   "shows": "stacked rolls and poles on the floor mat, a pot by the hearth",
    "wrong": [],
    "small": [
-    "rolls are smooth cylinders",
-    "straw litter is flat dark patches",
-    "stand-in: pot with two sticks"
+    "loose straw tufts on the mat read as black wire scribble",
+    "stand-in: pot"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "floor mat, baskets, jar, straw",
+   "shows": "patterned lidded baskets, jar and reed bundle on the mat",
    "wrong": [],
    "small": [
-    "straw litter is flat dark patches"
+    "loose straw tufts on the mat read as black wire scribble",
+    "stand-in: baskets and jar"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "painted panel in an arch, loft rim and floor",
-   "wrong": [
-    "a cut pole juts from the loft rail with its end in the air"
-   ],
-   "small": [
-    "loft floor reed bends in hard facets"
-   ]
+   "shows": "the painted door in its reed arch beside the loft rim",
+   "wrong": [],
+   "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "loft rail ropes over jars and floor edge",
-   "wrong": [
-    "the loft floor at the near corner is a stretched smeared texture"
-   ],
+   "shows": "rope rails over jars under the stair and the loft floor edge",
+   "wrong": [],
    "small": [
-    "rope grain repeats as a hard stripe"
+    "the rail rope is a thick angular run with a hard repeated twist",
+    "loft floor planks close to the eye are blurred and stretched",
+    "stand-in: jars"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "rail post and ropes above the fire",
+   "shows": "stone-ringed hearth with tripod pot, seen past the rope rail and post",
    "wrong": [],
    "small": [
-    "rope grain repeats"
+    "hearth bowl is a smooth glowing orange disc",
+    "the rail rope is a thick angular run with a hard repeated twist"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "rope rails over the floor mat",
+   "shows": "floor mat past the two rail ropes",
    "wrong": [],
    "small": [
-    "rope grain repeats"
+    "the rail rope is a thick angular run with a hard repeated twist",
+    "loose straw tufts on the mat read as black wire scribble"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "loft floor and rope rail",
-   "wrong": [
-    "the loft floor is a stretched reed texture kinked in straight facets"
-   ],
+   "shows": "rope rail and split reed loft floor",
+   "wrong": [],
    "small": [
-    "ropes bend at sharp corners"
+    "the rail rope is a thick angular run with a hard repeated twist"
    ]
   }
  ],

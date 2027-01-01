@@ -3,35 +3,32 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "d710b05124808687ce9d7a5a9e216e14c5cc95c58664684f9ceee6a0123facb5"
+  "61c45b625e3909ac9c55c45de9df5dfa1e3abef651ad19a184c9bd95cf04557c"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 90,
-   "says": "as full and well framed as the study; short in wall moss and cloth patches as flat cut cards, angular faceted rope coils, smooth round-section rolls, and cleaner paler timber with fewer splits and fittings"
+   "score": 88,
+   "says": "a full, warm, well made hold; short in flat green moss cards, paper-edged sacking patches, stiff straw and rope, and hides hung as flat sheets where the study's are stitched and draped"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "deck planks, ribs, poles and two hung rope loops",
+   "shows": "ceiling planks, ribs and two rope rings",
    "wrong": [
-    "the rope loops overhead are stiff angular hexagons of thick sawtoothed rope, tied round nothing"
+    "the rope rings are stiff many-sided hoops that stick out under the poles with nothing to hold them"
    ],
-   "small": [
-    "rib surfaces show segment joins"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "deck planks, beam, three poles with rope ties",
+   "shows": "roof planks, ridge beam and three poles lashed with rope",
    "wrong": [],
    "small": [
-    "rope ties are stiff rings",
-    "planks end in saw-cut points short of the beam"
+    "ridge beam has streaked stretched grain"
    ]
   },
   {
@@ -44,96 +41,99 @@
   {
    "render": 1,
    "square": "A4",
-   "shows": "ribs, burlap patches, lantern rope and a square block",
+   "shows": "curved rib, sacking on the ceiling, hanging lamp rope and block",
    "wrong": [
-    "burlap patches are flat cut-out sheets with ragged polygon edges hanging under the ribs, fixed by nothing"
+    "the sacking patches are flat pale cards with torn-paper edges laid across ribs and planks"
    ],
    "small": [
-    "square block on the lantern rope reads as a blank wooden frame"
+    "the lamp's wooden block is a plain open square"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "hull planks, ribs, net on pegs, mat, moss, burlap patch",
+   "shows": "hanging net, mat, ribs and plank wall with moss",
    "wrong": [
-    "moss is flat olive cards with comb-cut lower edges stuck on the planks"
+    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing",
+    "the sacking patches are flat pale cards with torn-paper edges laid across ribs and planks"
    ],
-   "small": [
-    "burlap patch is a flat card"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "lanterns, rope coils, small net, barrel on stand, jars, painted panel",
+   "shows": "lamp, rope coils, hanging net, painted screen, barrel on a stand, jars on a bench",
    "wrong": [],
    "small": [
-    "painted panel is faint and smeared at the top",
-    "stand-in: jars, cauldron, bottle, pot"
+    "the screen is a flat lit panel with a blurred heron",
+    "stand-in: jars and pot"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "row of hides on a rail, crate, cage, sacks",
-   "wrong": [
-    "hides are flat boards of one orange fur texture with sawtooth edges, hanging dead straight with no lacing or fold"
-   ],
+   "shows": "hides hung on a rail, a post, crate, cage and sacks",
+   "wrong": [],
    "small": [
+    "the hides are flat sheets with no stretch, ties or fold",
     "stand-in: sacks"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "rope coils on pegs, woven patch, lantern, ribs",
+   "shows": "lamp before three rope coils and a mat on the wall",
    "wrong": [
-    "rope coils are stiff faceted rings with a pale block pushed through each, so they hang on nothing a person would use"
+    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing"
    ],
    "small": [
-    "woven mat patch is a flat stepped card"
+    "the coils swell into odd knots and hang from no visible peg"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "cauldron on the bench, net floats, two tall jars",
-   "wrong": [],
+   "shows": "pot on a bench, jars, net end, wall",
+   "wrong": [
+    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing"
+   ],
    "small": [
-    "stand-in: cauldron and jars fair",
-    "bench top is a fine stripe texture unlike planks"
+    "stand-in: cooking pot, angular",
+    "stand-in: jars"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "benches, deck planks, straw tufts",
+   "shows": "benches, plank floor with straw",
    "wrong": [
-    "straw tufts are flat crossed cards lying on the planks"
+    "the loose straw is single stiff sticks lying like dropped wire"
    ],
    "small": [
-    "stand-in: small pots, pink disc reads as a toy"
+    "the bench tops are a fine repeated stripe"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "deck planks, three rolled bundles, barrel, post",
-   "wrong": [],
+   "shows": "floor, rolled mats, barrel of grain, a post",
+   "wrong": [
+    "the loose straw is single stiff sticks lying like dropped wire"
+   ],
    "small": [
-    "rolls are smooth orange cylinders with polygon ends, reading as logs or sausages",
-    "straw tuft is a card"
+    "the rolls are smooth orange logs with a spiral painted on the end"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "barrels of grain, netted crate, lidded basket",
-   "wrong": [],
+   "shows": "grain barrels, a net over a crate, moss on the wall",
+   "wrong": [
+    "the moss is flat bright green cut-outs stuck on the planks, hanging from nothing",
+    "the net over the crate is a stiff grid with bare ends jutting into the air past the crate's edge"
+   ],
    "small": [
-    "barrel rims and hoops are angular",
-    "stand-in: lidded basket and grain"
+    "barrel staves are a streaked picture with no gaps"
    ]
   }
  ],

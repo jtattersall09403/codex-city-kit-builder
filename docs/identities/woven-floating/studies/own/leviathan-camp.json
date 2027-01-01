@@ -4,261 +4,248 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "cbc5863c5fef9b9574449218514b83cd79a2796d068903f86d6a3dd7f5bc5c97",
-  "c952e944ed54e04a65c34c0fd7fae2d29d61c4bac06fce337fa519df6544a63c"
+  "59d2a6f0cf05d88dc0ce33b21ab6e027a7969aee41b06e1050983e68e1dbcc3f",
+  "6bb15bec179214011854eb9e9fa04f4e59cb609ecadf5c17747706f16e6a91a0"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 74,
-   "says": "short of the study in skull and jaw (streaked facets, no sockets), hide wall (flat polygons, scattered dashes), bone strings (dowels) and ground (flat straw mats, smooth lumps); racks and trap are level"
+   "score": 80,
+   "says": "short: skull and jaw smeared and thin where the study has deep modelled bone; hides flat and clean, no sag or lacing; mud foot is pointed cones; ground dry and even"
   },
   {
    "render": 2,
-   "score": 71,
-   "says": "the side the study does not show is barer and flatter: smooth orange sheets with polygon patches, clean cream ribs with flat cut feet, glued splinter tips, empty ground"
+   "score": 77,
+   "says": "short: hide patches flat with hard cut edges and dashes for stitches, mud foot faceted lumps, smooth bone poles and repeated hams, long bare dirt"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "drying rack poles with lashings, hung meat, a tree",
+   "shows": "rack poles with lashings, hung meat, tree",
    "wrong": [],
-   "small": [
-    "rack lashings are hard faceted collars"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "A2",
-   "shows": "rack, tree, hide roof with white edge rib, pale spikes, bound hoop",
-   "wrong": [
-    "spikes on the white rib are loose identical cones stuck on the surface, not grown from bone"
-   ],
    "small": []
   },
   {
    "render": 1,
+   "square": "A2",
+   "shows": "rack end, house roof with bone spikes and thatch rim",
+   "wrong": [],
+   "small": [
+    "stand-in: tree"
+   ]
+  },
+  {
+   "render": 1,
    "square": "A3",
-   "shows": "spiked bone crest on top of the house over the bound hoop, hanging cords",
+   "shows": "spine crest and bone knot on the roof over the door arch",
    "wrong": [
-    "the crest is a heap of identical cones piled together, reads as no spine or head",
-    "the big white bone passes through the bound hoop of the door arch"
+    "the crest bones are a jumbled heap of cones poking through one another, no spine reads"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "drying racks and trees against sky",
+   "shows": "sky, rack tops, trees",
    "wrong": [],
-   "small": [
-    "rack joints are alike"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "hide on a frame at left, the front of the beast's snout, racks behind",
+   "shows": "hide on the left frame and the skull snout",
    "wrong": [
-    "stretched hide is one flat card with clean cut edges and no lacing to its frame",
-    "snout is flat angular facets, plainly low-poly up close"
+    "the left hide is a thick flat brown slab with stepped cut edges, not laced or hung from anything, reads as a card",
+    "snout top is a smooth faceted block with stretched smeared bone texture"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "the skull with horns and spikes beside the door post",
+   "shows": "skull back, horns, neck spines, thatch post",
    "wrong": [
-    "skull bone is a streaked stretched surface with no eye or nostril hollow, reads as driftwood"
+    "skull and jaw bone texture smeared into streaks; horns and spines are plain cones stuck through one another"
    ],
    "small": [
-    "spikes along the neck are identical cones"
+    "stiff identical neck spines"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "hide door in a bound arch, strings of small bones, great wrapped tusk",
-   "wrong": [
-    "stitches are short black dashes scattered over the hide, many joining no seam",
-    "hanging bones are smooth dowel sticks threaded on cords, reads as ladder rungs"
-   ],
+   "shows": "hide end wall, arched door, toggle strings, bone brace",
+   "wrong": [],
    "small": [
-    "door hardly told from the wall, no clear latch"
+    "door leaf has no latch or handle that shows it opens",
+    "hide patches flat with stitches as dashes"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "tusk, hung hide, fish trap, baskets and pots, smoky lean-to with net",
+   "shows": "goods by the net shelter: trap, baskets, jars, smoke",
    "wrong": [
-    "hide flap beside the tusk stands stiff with nothing holding it"
+    "a small hide beside the big bone stands on edge with nothing holding it",
+    "smoke rises with no fire or source seen"
    ],
    "small": [
-    "stand-in: baskets and pots are plain bodies",
-    "lean-to roof is a flat slab"
+    "stand-in: jars and baskets"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "lower jaw lying on the ground by the hide frame",
+   "shows": "lower jaw on the ground beside the rope frame",
    "wrong": [
-    "jaw front is a thin flat angular ribbon with cone teeth, reads as folded paper",
-    "frame rail runs straight into the ground"
+    "lower jaw is a thin flat loop with teeth lying on the dirt like a cut-out, ends square"
    ],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "trodden ground, jaw bone, small bones",
-   "wrong": [],
+   "shows": "dirt, jaw, stones, straw, mud heaps at the wall foot",
+   "wrong": [
+    "mud heaps at the post feet are sharp pointed faceted cones stuck on the ground"
+   ],
    "small": [
-    "jaw end shows a pale flat cap at the post",
-    "small bones are smooth dumbbell shapes"
+    "straws are straight even sticks"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "ground with straw patches, loose bones, brown lumps",
-   "wrong": [
-    "straw lies in flat separate square mats of crossed sticks, reads as decals",
-    "brown lumps are smooth half-balls on the ground, no telling what they are",
-    "loose bones are smooth identical knobbed rods"
-   ],
-   "small": []
+   "shows": "litter: straw, dry grass mats, bones, stone",
+   "wrong": [],
+   "small": [
+    "grass mats read as flat crossed lines",
+    "bones identical dumbbells"
+   ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "ground with straw, bone, brown lumps, shadow",
-   "wrong": [
-    "straw patches are flat repeated mats of sticks",
-    "smooth brown half-ball lumps on the ground"
-   ],
-   "small": []
+   "shows": "dirt with straw and bones, basket foot",
+   "wrong": [],
+   "small": [
+    "ground bare and evenly strewn"
+   ]
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "sewn hide wall, rib with rope wrapping",
-   "wrong": [
-    "hide patches are flat polygons with jagged straight-cut edges, no overlap or thickness",
-    "stitches are black dashes floating across and beside the seams"
-   ],
+   "shows": "stitched hide wall, bone rib, rope coil",
+   "wrong": [],
    "small": [
-    "rope wrap is a stack of stiff angular rings"
+    "rope coil is stacked rings with open hard ends",
+    "stitches are even black dashes"
    ]
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "hide roof, white ribs, spine spikes, dark thatch at top",
+   "shows": "hide roof with bone ribs and spine spikes",
    "wrong": [
-    "dark thatch at the top is a blotched pixelled patch",
-    "roof hides are smooth flat sheets with polygon patches"
+    "at the ridge top left a dark blocky pixelated lump sits on the roof"
    ],
-   "small": []
+   "small": [
+    "hide patches flat, edges cut like paper"
+   ]
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "roof edge with a row of pale spikes, tree",
+   "shows": "roof ridge spikes running back, tree",
    "wrong": [],
    "small": [
-    "spine spikes are a perfectly regular row of one cone"
+    "spikes identical and evenly spaced"
    ]
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "drying rack full of netted hams",
+   "shows": "drying rack with netted hams",
    "wrong": [],
    "small": [
-    "hams are one netted oval repeated"
+    "hams one shape and one net repeated"
    ]
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "great rib with thick rope band, thin rib, hide",
+   "shows": "bone rib and post against hide",
    "wrong": [
-    "a short pole stub juts from the hide wall at left and ends in mid air"
+    "a short cut wooden stub juts from the left edge with nothing carrying it (rack end poking at the wall)"
    ],
-   "small": [
-    "ribs are clean cream with faint hairline cracks"
-   ]
+   "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "broken rib with rope band, thin ribs, patched hide",
+   "shows": "braced bones, broken stub with splinters, hide patches",
    "wrong": [
-    "broken rib ends are three clean pencil points glued on a flat cut",
-    "dark patches read as holes with jagged paper edges"
+    "dark hide patches are hard-edged rectangles and steps that read as holes or paper cut-outs",
+    "splinters on the broken bone are flat blades like paper"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "cook fire with tripod and pot beside the row of ribs and spine",
-   "wrong": [
-    "ribs and stubs stand on flat ground with no banked mud or growth at their feet"
-   ],
+   "shows": "fire with pot on tripod among bone braces",
+   "wrong": [],
    "small": [
-    "fire ring is a smooth clay rim"
+    "fire ring a smooth clay torus"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "rack legs and hams, far spine on struts, bundle on the ground",
+   "shows": "ham rack, tail bones, water behind",
    "wrong": [],
    "small": [
-    "far spine struts repeat evenly"
+    "hams repeated"
    ]
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "foot of the hide wall with a reed roll, posts",
+   "shows": "foot of wall: post, mud bank, bone",
    "wrong": [
-    "posts end as flat cut tubes set on the reed roll and ground, not sunk or lashed",
-    "stitch dashes hang beside the hide's edge, not through it"
+    "mud bank is folded flat sheets with sharp edges and streaked texture; a dark void gapes between hide and ground"
    ],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "feet of the ribs on the ground",
+   "shows": "mud lumps round the bone feet",
    "wrong": [
-    "rib feet are flat-cut polygon tubes resting on the ground with a hard edge"
+    "mud lumps are angular faceted rocks piled, edges overhanging with gaps under them, not worked mud"
    ],
-   "small": []
+   "small": [
+    "bone foot cut flat and faceted"
+   ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "bare trodden ground and a bound reed roll",
+   "shows": "dirt, straw, reed bundle",
    "wrong": [],
    "small": [
-    "broad stretch of empty ground with only pebbles"
+    "bundle ends are flat frayed cards"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "bare trodden ground and the end of a reed roll",
+   "shows": "bare dirt, straw, bundle end",
    "wrong": [],
    "small": [
-    "broad stretch of empty ground"
+    "wide bare dirt"
    ]
   }
  ],

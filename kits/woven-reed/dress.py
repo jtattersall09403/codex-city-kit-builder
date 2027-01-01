@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 from lite import cover, craft, wares, works, basketry, drape
+from lite import netting as N_
 from lite.mesh import Mesh
 from fittings import _pole
 
@@ -176,23 +177,11 @@ def sacks(P):
 
 
 def netting(P):
-    """A net hung in a bunch from two pegs with its floats and a gourd in it. The pegs are z = 0."""
-    import lived as L
-    m, g = Mesh(), np.random.default_rng(12)
+    """A net hung in a bunch from two pegs, settled, its corks and two stones in its foot. The pegs are z = 0."""
+    m = Mesh()
     for s in (-1, 1):
         _pole(m, P, (s*.42, .03, 0), (s*.42, -.14, .03), .017, s+4)
-    n, k = 13, 11
-    X = np.array([[V((u-.5)*.86*(1-.25*math.sin(math.pi*t)), -.07-.10*math.sin(math.pi*u)*math.sin(math.pi*min(1, t*1.1))-.03*math.sin(u*19)*t, .02-.16*math.sin(math.pi*u)*(1-t)-t*(.62+.42*math.sin(math.pi*u))) for u in np.linspace(0, 1, n)] for t in np.linspace(0, 1, k)])
-    for j in range(k-1):                                    # its meshes
-        for i in range(n-1):
-            a, b = (X[j, i], X[j+1, i+1]) if (i+j) % 2 else (X[j, i+1], X[j+1, i])
-            _cord(m, P, [a, (a+b)/2-V(0, .006, .012), b], .0055, .62+.2*(j % 2))
-    for e, r in ((X[0], .013), (X[-1], .012)):
-        _cord(m, P, list(e), r)
-    for i in range(1, n, 2):                                # floats of bark along its head, stones at its foot
-        cover.bundle(m, [X[0, i]-V(.045, .02, 0), X[0, i]+V(.045, -.02, 0)], .026, P.wood if False else P.fibre, tie=9, sides=8, row="bark", rope=0, col=P.age(.2)*.9, pinch=1.)
-        p = X[-1, i]-Z*.03
-        m.lathe(P.earth, p-Z*.025, [(.004, 0), (.026, .012), (.030, .028), (.018, .046), (.004, .050)], n=7, col=(.42, .42, .40))
+    N_.slung(m, [V(-.42, -.10, .03), V(-.05, -.09, -.06), V(.42, -.10, .03)], P.net, 1.05, P.fibre, slack=1.5, seed=12, corks=P.wood, cell=.08, wall=(V(0, 0, 0), V(0, -1, 0)))
     return m
 
 

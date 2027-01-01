@@ -6,12 +6,12 @@
   "tower-and-shell-3.jpg"
  ],
  "renders_sha": [
-  "5c2ce96d168a1b52302a5bf5f9059c0458bd72bc3b86587aa6f9a4a7d21200db",
-  "8f1a7d7053715084dc015ce919bcf7f6e7d2c2e95e8e794e682afc9507497046"
+  "a4b0168e2a959065c7be4b7a8f91cad631db562be7efbfe6b5b577f8b0cd1280",
+  "073e12fa8c99898963235f7ff1333564c61b5e5595283904dadefd6a49bb29de"
  ],
  "whole": {
-  "says": "Same village with every main piece built. Study is much richer in the foreground (nets, traps, baskets, jetty, draped weed, barnacles) and in deep layered thatch; ours has flat weed strips, angular lily pads and faceted shells.",
-  "score": 79
+  "says": "same village with every main piece; study richer in the gear at the water (nets, traps, baskets, jetty), draped weed and barnacles, layered tower thatch and crisp shells; ours has flat weed strips, angular pads and a bare frame",
+  "score": 82
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.4
    ],
    "render": 1,
-   "there": "wicker dome top with ribs and barred window",
-   "says": "study slightly richer in deeper weave relief; ours reads flatter and more tiled",
-   "score": 92
+   "there": "dome top, window, ribs, patch",
+   "says": "about level; ours window and weave as rich, loose black twigs on the skin",
+   "score": 93
   },
   {
    "square": "A2",
@@ -38,17 +38,17 @@
     3.8
    ],
    "render": 1,
-   "there": "dome crown, finial and tower cap",
-   "says": "study richer in crisp layered tower cap; ours lumpy flakes",
-   "score": 89
+   "there": "dome crown with finial and thatch tower top",
+   "says": "near level; study tower cap is crisper layered thatch, ours lumpier with stray spikes on the dome",
+   "score": 93
   },
   {
    "square": "A3",
    "shows": "sky, a scrap of rail",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "sky with a scrap of rail: not counted",
+   "there": "nothing placed",
+   "says": "sky and a scrap of far rail, not counted",
    "score": null
   },
   {
@@ -61,9 +61,9 @@
     4.4
    ],
    "render": 1,
-   "there": "shell dome finial and pole frame",
-   "says": "as rich; study frame is jointed over the crown, ours stands beside it",
-   "score": 93
+   "there": "shell dome top with finial and rib frame",
+   "says": "finial as rich; study frame is jointed over the crown, ours stands beside it over an even shell coat",
+   "score": 92
   },
   {
    "square": "B1",
@@ -75,9 +75,9 @@
     7.2
    ],
    "render": 1,
-   "there": "dome side, patch, float ring, grass",
-   "says": "study richer: woven-in patch, net and fish trap, deep weave; ours a flat cross-hatch disc and no gear",
-   "score": 74
+   "there": "dome side, patch, float ring, reeds, a little fence",
+   "says": "study richer: nets and a fish trap on the fence, barnacled stilt, raised woven-in patch; ours patch a flat grid disc and no gear",
+   "score": 76
   },
   {
    "square": "B2",
@@ -89,9 +89,9 @@
     7.0
    ],
    "render": 1,
-   "there": "dome side, window, float ring, stilts, tower",
-   "says": "study richer: barnacled stilts, baskets, jetty, layered tower thatch; ours dark smeared underside",
-   "score": 80
+   "there": "dome side, window, stilts, tower and hung net",
+   "says": "study richer: barnacled stilts, baskets, jetty, crisp layered tower thatch; ours dark smeared underside",
+   "score": 82
   },
   {
    "square": "B3",
@@ -103,9 +103,9 @@
     7.0
    ],
    "render": 1,
-   "there": "rack, reed boat, float lamp, posts, stair",
-   "says": "nearly as rich; ours thatch flat",
-   "score": 90
+   "there": "tower stair, rack of hides, boat, float lamp, posts",
+   "says": "nearly as rich; study boat has neat reed bundles and rack fine strips, ours hides are flat orange discs",
+   "score": 89
   },
   {
    "square": "B4",
@@ -117,8 +117,8 @@
     7.6
    ],
    "render": 1,
-   "there": "shell dome, frame, window",
-   "says": "study richer: frame lies on the dome, laths and wattle; ours separate cage, flat weed cards, blotched window (wattle hole left out on purpose)",
+   "there": "shell dome behind a pole frame with window and weed cards",
+   "says": "study richer: frame lies on the dome with laths and wattle behind, crisp ribbed shells; ours separate cage, flat weed cards, blurred window (wattle hole left out on purpose)",
    "score": 78
   },
   {
@@ -131,9 +131,9 @@
     9.8
    ],
    "render": 1,
-   "there": "wattle fence with weed cards, reeds",
-   "says": "study richer: net and fish trap behind, rough rods; ours flat weed rectangles and no gear (grass not counted)",
-   "score": 70
+   "there": "wattle fence with weed rectangles and reeds",
+   "says": "study richer: hung net and trap behind, rough round rods; ours regular flat weave, flat weed, no gear (grass not counted)",
+   "score": 73
   },
   {
    "square": "C2",
@@ -145,9 +145,9 @@
     9.6
    ],
    "render": 1,
-   "there": "wattle fence with weed cards, lily pads",
-   "says": "study richer: draped trailing weed and net with depth, jetty and baskets; ours flat green strips and polygon pads",
-   "score": 63
+   "there": "fence with flat weed and angular lily pads",
+   "says": "study richer: tangled weed and net draped over the fence, round dense pads with duckweed; ours flat strips and polygons",
+   "score": 70
   },
   {
    "square": "C3",
@@ -159,8 +159,8 @@
     8.6
    ],
    "render": 1,
-   "there": "fence end and lilies",
-   "says": "study richer: tangled weed on the fence, duckweed and dense pads; ours sparse flat polygons",
+   "there": "fence end with weed strips and pads",
+   "says": "study richer: rough lashed rods with trailing weed, dense pads; ours flat weed and a few polygons",
    "score": 72
   },
   {
@@ -173,10 +173,10 @@
     8.8
    ],
    "render": 1,
-   "there": "shell heap on reed ring, poles",
-   "says": "study richer: crisp ribbed shells, weed and barnacles along the ring; ours faceted coarse lumps, bare ring",
-   "score": 68
+   "there": "big shells on a reed raft ring, reeds before it",
+   "says": "study richer: crisp ribbed shells, weed and barnacles along the ring; ours faceted smeared lumps and a bare ring",
+   "score": 65
   }
  ],
- "whole_sha": "70f488b4cba030fb5ad4a0a60ad44aa944ae32db6560c1ae681d3ff425e93898"
+ "whole_sha": "ec7f0539e12f5217db97f1ce9e6a0619a3d672409f400512ecf201e32c52763a"
 }

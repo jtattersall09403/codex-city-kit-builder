@@ -6,12 +6,12 @@
   "lantern-inn-6.jpg"
  ],
  "renders_sha": [
-  "89a9af94dbcd600a9e3d40ca6036df696940727971f4929e8d9bde95618ab9ca",
-  "5037aeeca88004f2a536d6871e9391b766ee07d43f64ad3a9514cee904a211f7"
+  "c3dbbd73c989ec0e2a19cc2d6ef6cbfa7ea02dd71a81768fecc3ec19deba01da",
+  "14cebd79799b6e35bfb4e889b0ad949fb765ecfde6c0a2acd11a6cff25596c13"
  ],
  "whole": {
-  "says": "as full a room with lamp, gallery, stair and seating; short chiefly in the hide walls, whose seams and paintings are soft smears where the study has sharp raised stitching, and in the thinner counter side",
-  "score": 86
+  "says": "same tall round room with gallery, caged fire and mats, well filled; ours short in the smeared hide wall with no stitched relief or painted shadows, thinner benches and counter, and a shapeless hung lump",
+  "score": 87
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "dark leaf mass and post in front, gallery edge, hung cloth, hide wall",
-   "says": "study richer: raised stitched seams and clear gallery lashings; ours smeared painted seams behind a black flat leaf clump",
-   "score": 79
+   "there": "near post, hung herbs, gallery with striped cloth, net with floats, rails",
+   "says": "gallery as full; study richer in crisp stitched seams, cast shadow figure and lashed bamboo; ours wall smeared and near post streaked",
+   "score": 87
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch roof with rafters, hide wall, posts, rail with cloth",
-   "says": "study richer: crisp thonged seams and mottled hide with relief; ours a soft blurred flat wall; roof about level",
-   "score": 80
+   "there": "thatch roof cone, hide wall, rail with red cloths",
+   "says": "roof as good or better; study much richer on the wall: sharp stitched seams, two hide tones, shadows; ours a soft blurred picture",
+   "score": 84
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch roof, hide wall, posts, rail with cloth",
-   "says": "study much richer: sharp stitching, shadows of plant and fish, a knotted net; ours low-sharpness smears",
-   "score": 74
+   "there": "thatch roof, hide wall, rail with cloth",
+   "says": "study richer: stitched hides, plant and fish shadows, hung net; ours bare smeared wall",
+   "score": 83
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "posts and rails before the hide wall",
-   "says": "study richer: stitched hides with grain; ours a blurred pale wall with dashed smears for seams",
-   "score": 74
+   "there": "hide wall with painted sail, wall poles, stair rail",
+   "says": "study richer: stitched seams with relief; ours stretched blurred patches and bare poles",
+   "score": 83
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.7
    ],
    "render": 1,
-   "there": "big hide bag by the post, hung gourds, gallery beam, hide wall",
-   "says": "study richer in sharp seams and hide colour; ours wall is blurred and the big bag a faceted smooth lump",
-   "score": 80
+   "there": "near post, large hung hide lump, gourds on a rail",
+   "says": "study richer: taut stitched hide and fish shadow; ours a faceted lump that reads as nothing before a smeared wall",
+   "score": 82
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.4
    ],
    "render": 2,
-   "there": "table on reed legs with jugs, hung gourds, herbs, rope, gallery beam",
-   "says": "study richer: a panelled counter, keg, rows of bottles and ladles; ours a sparse plank table and bare wall behind",
-   "score": 86
+   "there": "low slat bench on bundle legs with jugs, hung gourds, bags and herbs",
+   "says": "study richer: a built counter of reeds, a shelf of bottles and a keg; ours a plain plank bench with three jugs (the hung goods are as full)",
+   "score": 87
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     6.7
    ],
    "render": 1,
-   "there": "lamp cage and shade, gallery beam, hung gourds and coil, jars",
-   "says": "lamp level; study richer in seams, net and shelves, ours wall smeared and gourds alike",
+   "there": "lantern hood and cage, gallery beam, peg rail with gourds and rope",
+   "says": "cage as good; study richer in hung net, corner shelf and sharp wall behind; ours smeared wall",
    "score": 89
   },
   {
@@ -122,8 +122,8 @@
     6.7
    ],
    "render": 1,
-   "there": "open stair with treads, posts and rope rail, painted hide wall",
-   "says": "stair level or better; study richer in the shelf of pots and crisp seams; ours painting is speckled and soft",
+   "there": "open stair with rope rail before the painted wall",
+   "says": "stair as rich or richer; study has a shelf of pots and coils under it and a crisp wall; ours bare under the stair",
    "score": 90
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "low benches with rolled mat and cloth, mats, plank floor",
-   "says": "study richer: furs with ragged edges, carved bench rails, cushions; ours plain cloth slabs on plain benches",
-   "score": 87
+   "there": "post, bench with rolled mat and cloth, woven floor mats",
+   "says": "study richer: pale fur hide, turned bench ends, cushions under; ours dull flat cloths, mats good",
+   "score": 86
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "woven stools, round table, clay hearth ring, lamp bowl, mat",
-   "says": "about level; study richer in woven stool relief and aged table; ours hearth foot is dark and smooth",
-   "score": 92
+   "there": "hearth clay ring and bowl, low table, basket stools, mats",
+   "says": "nearly as rich: study's clay ring is warmer with cracks and wear; ours ring near black and smooth",
+   "score": 91
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     10
    ],
    "render": 1,
-   "there": "hearth ring, table, stools, pot, jars, patterned mat",
-   "says": "study a little richer in woven relief and worn clay; ours full and close",
+   "there": "fire bowl, pot, round table, stools, jars, mats",
+   "says": "nearly level: mats and stools good; study's clay ring shows more wear",
    "score": 92
   },
   {
@@ -178,10 +178,10 @@
     8.0
    ],
    "render": 1,
-   "there": "bench with rolled mat and draped cloth, post, mat floor",
-   "says": "study richer: hide with ragged edge on a carved bench; ours stiff sacking slab with the post coming up through it",
-   "score": 83
+   "there": "bench piled with cloth and hide, floor mats",
+   "says": "study richer: a clean cane bench with a spotted hide and bedroll; ours a ragged mass of cloth with the wall post running up through it",
+   "score": 81
   }
  ],
- "whole_sha": "e359f7bbfbef7d1b926953c28f042ee2bece4f7a47efea196159e9b502dc4362"
+ "whole_sha": "62cc7ce4d04c7bf9ee5f976a335c916603953125b36914dc8e0baaf10a1d4618"
 }

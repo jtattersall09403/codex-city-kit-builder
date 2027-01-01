@@ -3,141 +3,123 @@
   "reed-island-8.jpg"
  ],
  "renders_sha": [
-  "57e70567b779cbdc82d512f07a65405d731217f249565dbfbb3b5feb45635f28"
+  "d45f0375c7818ee5dce6ccafd3940808efab139bc85fe4338fc4714437a512b0"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 89,
-   "says": "as full or fuller than the study; short in thin reed-bundle posts where the study has thick lashed timber, floor mats as flat slabs with sawn scalloped edges, straw as crossed card tufts, smooth slab blankets"
+   "score": 91,
+   "says": "as full and warm as the study; short in thin wall rails with no thick lashed posts, floor mats as stiff sheets with torn fringes, smooth blankets and paper shells"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "line of hung fish and leaf bundles over a window",
+   "shows": "dried fish, leaf-like fillets and a lavender bunch on a line before a window",
    "wrong": [
-    "the hung leaf-shaped pieces are flat cards, cut flat against the fish"
+    "two of the hung things are flat ridged leaf shapes that read as feathers or card, not fish"
    ],
-   "small": [
-    "stand-in: fish size fair"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "striped and silver fish on a line, reed sheaf, amber lamp",
+   "shows": "hung fish, a reed sheaf, rope coil and the amber lantern",
    "wrong": [],
    "small": [
-    "stand-in: fish size fair",
-    "sheaf head is a blocky pixelled card",
-    "lamp shows a hard dark diamond"
+    "sheaf head is a blocky pixel tuft"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lamp edge, candle and dish on a shelf, three hung herb bunches, a second shelf behind them",
+   "shows": "wall shelf with candle and lidded dish, herb bunches on a line",
    "wrong": [],
    "small": [
-    "stand-in: candle and dish fair",
-    "lower shelf runs into the hanging herbs",
-    "the two wall rods above stop short and overlap with a step"
+    "stand-in: dish on the shelf"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "hung herbs before a window",
+   "shows": "herb and leaf bunches before a barred window",
    "wrong": [],
    "small": [
-    "one dark leaf bundle reads as a flat black fan"
+    "leaf bunch is a few stiff flat blades"
    ]
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "cane wall, window with lashed rim, two rails, rolled mat, red blanket",
+   "shows": "window frame, wall rails and a bed with a red blanket",
    "wrong": [],
    "small": [
-    "rail pieces overlap end to end with a visible step",
-    "coil of rope hung over the window rim"
+    "the two wall rails are thin poles offset end to end, lashed only at one end"
    ]
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "hung fish trap, gourd, lattice chest, post, small bed with mat roll and fleece",
+   "shows": "rolled mat on the rail, hung float trap, chest, gourd and a bed",
    "wrong": [],
    "small": [
-    "red blanket runs into the chest side",
-    "trap floats run into the mat roll",
-    "corner post is a thin smooth reed bundle"
+    "stand-in: chest stands hard against the blanket"
    ]
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "fleece bed, big and small pots, hung satchel, shell string, mat rolls",
-   "wrong": [],
-   "small": [
-    "stand-in: pots and satchel fair",
-    "shell string reads as paper fans"
-   ]
+   "shows": "fur-covered bed, jars, hung shells and a leather bag",
+   "wrong": [
+    "hung shells are three flat paper fans on threads"
+   ],
+   "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "oval window, rail with fringed mat rolled under it, bed end",
+   "shows": "window, rolled fringed mat on the rail and bed below",
    "wrong": [],
    "small": [
-    "rail ends in a stub past its join"
+    "rail pole ends stick out unfixed at the right"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "bed with woven top, end roll, red blanket, woven floor, straw tuft",
-   "wrong": [
-    "straw on the floor is a square mat of crossed thin cards, not loose reeds"
-   ],
+   "shows": "bed frame with rolled mat, red blanket and floor matting",
+   "wrong": [],
    "small": [
-    "blanket is a stiff slab with no folds at its hem"
+    "blanket edge is one thin clean sheet"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "woven floor, straw patch, low slatted table with flat leaf dish",
-   "wrong": [
-    "straw patch reads as a ball of wire laid on the mat"
-   ],
+   "shows": "floor mats, round low table and a flat loaf",
+   "wrong": [],
    "small": [
-    "dark crooked streak across the floor reads as a stray cable or a hard shadow of nothing seen",
-    "stand-in: leaf dish"
+    "stand-in: loaf on the table",
+    "dark wavy shadow or cord across the floor by the table"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "table with two cups, layered mats, straw under their edges",
+   "shows": "cups on the round table and overlapping floor mats",
    "wrong": [
-    "floor mats are flat slabs with thick sawn wavy edges, no fringe or fray"
+    "floor mat is a stiff flat sheet with a thick black wavy cord for an edge and a fringe of torn pixels"
    ],
-   "small": [
-    "straw between the mats is a pale flat card patch with pixel edges",
-    "stand-in: cups fair"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "bed with green blanket, mats and straw at its foot",
+   "shows": "bed with a dark green blanket",
    "wrong": [],
    "small": [
-    "blanket is one smooth heavy slab over the whole bed, hiding the bed frame",
-    "straw at the foot is thin crossed cards"
+    "blanket is one smooth draped sheet hiding the whole bed frame"
    ]
   }
  ],

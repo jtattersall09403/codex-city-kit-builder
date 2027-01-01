@@ -5,11 +5,11 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "e4b98a2a3e884a78eb167781a8348038a74d0fbde1f14141570792f6e5128439"
+  "d7d5b3bc94ea2f5d9be08919578b060da1efe62b56ffcef101023d82f5357587"
  ],
  "whole": {
-  "says": "full warm well made room; short in the bare shelf on its loose pole, chip-like paint spots, plain rods and a wall with no grime or patch",
-  "score": 94
+  "says": "the same room, as full in walls, windows, screen, mat and hides; study richer only in the laden shelf and desk",
+  "score": 96
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "oval lattice window in a lashed reed frame, rail, herb bunches, reed wall",
-   "says": "level: as rich, herbs added (their leaves are flat cards)",
-   "score": 96
+   "there": "oval lashed lattice window with screen rail and herb bunches before it",
+   "says": "level in frame, lashing and rail; ours herbs add depth but their leaves are flat cards",
+   "score": 97
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "plank shelf on two ropes from a loose pole, candle, one white scroll shape",
-   "says": "study richer: doubled knotted ropes, full shelf; ours pole is fixed to neither post and the shelf is nearly bare (goods are stand-ins)",
-   "score": 89
+   "there": "rope-hung shelf on the reed wall with a few pots, books and a pale white thing",
+   "says": "study richer: laden shelf with herbs and stacked ends; ours nearly bare board and a blank white shape",
+   "score": 91
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.3
    ],
    "render": 1,
-   "there": "oval lattice window with lashings, rope coil and charms below",
-   "says": "level: window frame, lattice, lashings and hung rope as rich",
+   "there": "oval lashed lattice window with rope coil and teeth hung below",
+   "says": "level or richer than the study",
    "score": 100
   },
   {
@@ -64,9 +64,9 @@
     3.9
    ],
    "render": 1,
-   "there": "pegged line with written sheets and a drawing, post, reed wall",
-   "says": "as rich; writing adds detail; study post head lashing is finer",
-   "score": 97
+   "there": "line of pegged written hides before a lashed post",
+   "says": "level: ours torn hides, writing and pegs as rich; study adds one painted hide",
+   "score": 98
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.0
    ],
    "render": 1,
-   "there": "painted screen on its frame",
-   "says": "level: painted screen and frame as well made",
-   "score": 100
+   "there": "painted cloth screen laced to its pole and frame",
+   "says": "level: same screen, laced as finely",
+   "score": 99
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.9
    ],
    "render": 1,
-   "there": "reed wall, rails, mat-topped bench with rolled mat and woven blanket, post with rope",
-   "says": "as rich: blanket and roll make up for the study wall patch; ours wall has no grime",
-   "score": 96
+   "there": "reed wall, post, mat bench with rolled mat and folded blanket",
+   "says": "level or richer; study has one stitched patch on the wall",
+   "score": 98
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     8.1
    ],
    "render": 1,
-   "there": "trestle table with cups, pot and a flat slab book, reed wall",
-   "says": "study richer in the worked sloped desk and open book; ours table is plain joinery (goods are stand-ins)",
-   "score": 94
+   "there": "low trestle table with cups, pot and a board",
+   "says": "study richer: sloped plank desk with open book and smoking lamp; ours plainer flat plank table (goods are stand-ins)",
+   "score": 95
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "post with rope wrap, rail, reed wall",
-   "says": "level; study foot of wall is stained, ours clean",
-   "score": 96
+   "there": "reed wall with roped post and rail",
+   "says": "level: rope wraps and rail as made",
+   "score": 99
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.2
    ],
    "render": 1,
-   "there": "screen foot, bench end and legs, bolster, mat, straw",
-   "says": "level: screen foot, bench, bolster and mat as rich in joinery",
-   "score": 97
+   "there": "screen foot, mat bench leg and rolled mat on woven floor",
+   "says": "level: screen foot, bench leg and mat are as made",
+   "score": 98
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     8.3
    ],
    "render": 1,
-   "there": "bench, diamond floor mat, round woven hatch lid with lashings",
-   "says": "hatch as rich; study mat diamonds bolder (ladder left out on purpose)",
-   "score": 95
+   "there": "mat bench, diamond floor mat and round rush hatch lid with rope bindings",
+   "says": "level: our lid is as well made as the study's hatch rim",
+   "score": 97
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "diamond floor mat, hatch edge, basket; small flat colour polygons",
-   "says": "study richer: soaked paint splashes; ours paint spots are hard flat chips",
-   "score": 91
+   "there": "woven floor mat",
+   "says": "study a little richer in paint stains and a crisper pattern; ours one even repeat",
+   "score": 96
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "patterned lidded basket, basket of plain rods, table legs, mat",
-   "says": "basket as rich; rods are bare faceted dowels with pointed ends, not rolled sheets; wall foot unstained",
-   "score": 90
+   "there": "patterned lidded basket and tub of rolls on the mat",
+   "says": "level in basket; study has more small things, which are the game's own; ours straw reads as black wire",
+   "score": 95
   }
  ],
- "whole_sha": "ab7a0c96b0cdca198d82f1f9ff40d4929e8e04ec1c06e4873ea2008dab4fe523"
+ "whole_sha": "7cbfc6006c3dcb7316fafbeaba9b42c8a209d9748c4f2e6e3c2b1da4eb4c7aa3"
 }

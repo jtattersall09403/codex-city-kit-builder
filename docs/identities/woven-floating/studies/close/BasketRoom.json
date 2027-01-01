@@ -5,11 +5,11 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "5d3e42c3909e6bc14576c3f8ddb40cfc02e7a22a0a95aa8bcac0f3429ae71262"
+  "b0095a3b9818ba569c3481b4d507274f8de6d9b6a513d15e4e959e30c49867b0"
  ],
  "whole": {
-  "score": 91,
-  "says": "as handsome a hall, woven wall, posts and windows level; study richer in hung nets and a loaded shelf, fur and patched covers, a smoking fire, and a tight split-reed floor"
+  "says": "as handsome a round hall, woven wall, ribs, windows and well level; study richer in draped nets, a loaded rope shelf, pots, fur and patched covers and a smoking fire",
+  "score": 89
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.0
    ],
    "render": 1,
-   "there": "woven wall, post, rail, lamp, pelt top",
-   "says": "study richer: a draped knotted net with cork floats; ours wall and post equal but nothing netted",
-   "score": 90
+   "there": "woven wall, rib, lashings, lantern, top of a pegged hide",
+   "says": "study richer: a draped knotted net with floats; ours wall and rib equal but nothing netted",
+   "score": 89
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.6
    ],
    "render": 1,
-   "there": "pelt, posts, wall",
-   "says": "study richer: fur pelt with legs and depth, net beside; ours flat brown cut-out with sawtooth edge",
-   "score": 86
+   "there": "pegged hide on woven wall between ribs",
+   "says": "study richer: fur with legs, tufts and shading, net beside; ours flat brown cut-out with saw edge",
+   "score": 85
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.0
    ],
    "render": 1,
-   "there": "window, post, herbs, floats, thin net",
-   "says": "near level: ours window, herbs and floats as rich; study net and lashings read clearer",
+   "there": "window, herb line, float string, ribs",
+   "says": "near level: herbs and floats as rich; study net hangs in knotted depth",
    "score": 93
   },
   {
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lamp, curved lashed post, wall",
-   "says": "level: weave, post lashings and rail as good as the study",
-   "score": 97
+   "there": "rib with rope lashings, woven wall, rail, lantern",
+   "says": "level: rib, lashings and weave as fine as the study",
+   "score": 96
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "window, wall, rail, gourd, bed edge",
-   "says": "level in window and weave, ours with more hung; the slat across the panes is a little crude",
-   "score": 95
+   "there": "barred window with rail, flask, tooth string over a bed end",
+   "says": "near level; ours has more on it, but grey lumps read as blobs on the pane",
+   "score": 93
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "fish rack, tub, beds, pelt",
-   "says": "study richer: a fire with smoke and coal pot, patchwork cover; ours rack over a plain tub, pods for fish",
-   "score": 86
+   "there": "fish rack over a bowl beside a bed and rib",
+   "says": "study richer: lit fire with smoke, pot, split fish of varied colour, patchwork; ours identical pods over a plain bowl",
+   "score": 84
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "bed, baskets, ladder head, poles",
-   "says": "study richer: pelt on the bed, many pots, hung baskets and a loaded rope shelf; ours fewer built fittings, no shelf",
-   "score": 88
+   "there": "bed with red blanket, basket, poles, rope, bag and flask",
+   "says": "study richer: pelt on bed, many turned pots, loaded rope shelf; ours one basket and fewer fittings, no shelf",
+   "score": 87
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "curved post, rail, wall, window",
-   "says": "near level: post and weave as good; study has notched post joints and the shelf",
-   "score": 95
+   "there": "curved rib, rail and window over a bed end",
+   "says": "study richer: forged spears and a shelf with horns; ours rib and weave equal, wall barer",
+   "score": 90
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.4
    ],
    "render": 1,
-   "there": "baskets, bed, table edge, mat",
-   "says": "about as full; study richer in a tight wicker creel and neat split-reed floor; ours card straw at the edges",
-   "score": 91
+   "there": "baskets, split reed, rolled mat and bed beside the table",
+   "says": "about level; ours baskets as rich, corner darker, study lidded creel tighter",
+   "score": 93
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "round table, mat, floor",
-   "says": "study richer: woven table top and fine laid reed floor; ours gappy slats and loose straw cards",
-   "score": 87
+   "there": "round woven table on a straw foot over a round mat",
+   "says": "table and mat as fine; study floor is denser split reed, ours loose strands and a flat disc dish",
+   "score": 91
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "well bundles, ladder, shaft",
-   "says": "about level: ours ropes and straw full; study bundles are neater with cut ends and the shaft has depth",
+   "there": "well ringed by lashed straw roll with ladder posts",
+   "says": "near level: ropes full; study roll has neat cut reed and a clear water surface, ours green staves",
    "score": 92
   },
   {
@@ -176,10 +176,10 @@
     9.6
    ],
    "render": 1,
-   "there": "bed with blanket and throw, floor",
-   "says": "study richer: patched fur cover, basket under the bed, laid reed floor; ours comb-edged strip and smooth blanket",
-   "score": 83
+   "there": "bed with green blanket and grey pelt beside the well",
+   "says": "study richer: patched fur, basket beneath, laid floor; ours comb-edged flat pelt and smooth blanket",
+   "score": 84
   }
  ],
- "whole_sha": "5624c21b90e19abb2f1a0de5cd15405c32269cdac717194698a91f498b3d2b07"
+ "whole_sha": "05284bfeffe1fb989e06edd15da00f98622cd60d27f6b6a65418445117581178"
 }

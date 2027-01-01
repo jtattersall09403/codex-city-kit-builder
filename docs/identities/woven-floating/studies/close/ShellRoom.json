@@ -5,11 +5,11 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "b41dd37335369e2952651ff009a40c95ee7052776a61ed22ae5b7a58d9f3cab0"
+  "7238a50b0ce06c0fc4c67e1e75bf3e6d96d5be90443930914996d990a54113ff"
  ],
  "whole": {
-  "says": "Same round room with pool, ladder, tables, bed, windows and hung shells, fully furnished. Study is richer in the water, inlaid shell band, shell heaps and rope lashings; ours shows comb lashings, paper shells and dark flat floor.",
-  "score": 80
+  "says": "same round room with pool, ladder, benches, cot, windows and shell band, richly woven wall; study richer in inlaid shells, shell heaps, reed matting, rope lashings and trailing weed; ours shows paper fans, stick-on band shells and a bare dry green pit floor",
+  "score": 81
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.4
    ],
    "render": 1,
-   "there": "post, rail, ropes, window, lamp",
-   "says": "as rich; ropes add fullness, but coils knot through the wood",
+   "there": "window, lantern, post, rope coils",
+   "says": "as rich: window, lantern and weave level, coils add; coils sit round floating stub bundles",
    "score": 93
   },
   {
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "window, lamp, bag, net, shells",
-   "says": "as full; study hung shells ribbed and patterned, ours bag smooth and plain",
+   "there": "lantern, window, pouch, coil, net and hung shells",
+   "says": "as full; study hung shells ribbed and patterned, ours pouch smooth and shells thin slivers",
    "score": 90
   },
   {
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "net, shell basket, hung shell strings",
-   "says": "study richer: net bags with shells on a rope; ours shells flat fans, strings stiff rods",
-   "score": 84
+   "there": "net cradle, shell strings, hung net on wall",
+   "says": "study richer: ribbed hung shells and neat net bags; ours strings of flat white scraps and a cradle of broken shards",
+   "score": 82
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.8
    ],
    "render": 1,
-   "there": "window and band",
-   "says": "window as rich; study has a hung net bag, ours paper shells on the band",
+   "there": "barred window in bound frame with shell band",
+   "says": "window as rich; study has a net bag of shells, ours stick-on shells on the band",
    "score": 92
   },
   {
@@ -78,9 +78,9 @@
     7.4
    ],
    "render": 1,
-   "there": "shell heap, table, basket",
-   "says": "study much richer: cupped pearly shells and worked goods; ours crumpled paper fans and a dark floor (jar shelf left out, table goods not counted)",
-   "score": 62
+   "there": "bench, shell basket, paper shell heap, band",
+   "says": "study much richer: cupped pearly shells with depth and colour; ours crumpled paper fans (jar shelf left out, goods not counted)",
+   "score": 64
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "table, bed, rim and floor",
-   "says": "study richer: laid reed matting, inlaid band, rope ladder; ours gauzy mats, dark floor, comb lashings",
-   "score": 73
+   "there": "bench end, cot with blanket, mats, well rim and ladder",
+   "says": "study richer: laid reed matting over the floor, inlaid band; ours gauzy patch mats on dark planks",
+   "score": 76
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "bed, baskets, rim",
-   "says": "study richer in rope lashings, planks with wear and inlay; ours toothed blocks (baskets rich)",
-   "score": 78
+   "there": "cot, baskets, well rim with rope lashings",
+   "says": "baskets rich; study has wear and wet stains on planks and neat knotted lashings, ours toothed rope blocks",
+   "score": 81
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "table, basket, band, shells",
-   "says": "study richer: pearl inlay, strung pearls, worn table and reed mats; ours paper shells on band and floor (table goods not counted)",
-   "score": 72
+   "there": "bench, basket, shell heap, band above",
+   "says": "study richer: inlaid pearl band, strung pearls, woven floor; ours paper shells on the band and floor (goods not counted)",
+   "score": 73
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "mat, floor and rim",
-   "says": "study richer: laid reed mat with wet stain, round rope lashings; ours straw scatter and blocky lashings",
-   "score": 73
+   "there": "floor mat, shells, basket, straw tuft, well rim",
+   "says": "study richer: laid reed mat with wet stain, twisted lashings; ours flat straw cross and blocky lashings",
+   "score": 74
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "rim, posts, ladder, water",
-   "says": "study much richer: clear water with depth, net baskets on a line, trailing weed; ours dark floor with hexagon chips",
-   "score": 60
+   "there": "posts, rope ladder, pit below",
+   "says": "study richer: trailing weed on the wall, jointed posts, knotted rope ladder; ours bare wall and flat pit floor (water not counted)",
+   "score": 73
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "hung baskets over the well",
-   "says": "baskets good; study has water surface and trailing weed, ours flat hexagon chips and black wall",
-   "score": 64
+   "there": "hung baskets of shells on posts over the pit",
+   "says": "baskets about as rich; study has trailing weed and a line between posts, ours bare dark wall",
+   "score": 78
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, posts, mat, shells",
-   "says": "study richer: fine reed matting, wet planks; ours plain planks and paper fans",
-   "score": 70
+   "there": "plank floor, mat, rim posts, paper shells",
+   "says": "study richer: fine reed matting, cracked wet planks, knotted rim ties; ours even planks and paper fans",
+   "score": 74
   }
  ],
- "whole_sha": "3bef09f4cb0159fb9d0b1a71b3d56b7529a1324cd18170a53f1d82586ac3a19d"
+ "whole_sha": "15202bcde7aff9e678103142dbcd72f2fe47d5ba1c295d31b90803781ec10f38"
 }

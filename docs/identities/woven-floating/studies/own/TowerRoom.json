@@ -3,121 +3,119 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "e4b98a2a3e884a78eb167781a8348038a74d0fbde1f14141570792f6e5128439"
+  "d7d5b3bc94ea2f5d9be08919578b060da1efe62b56ffcef101023d82f5357587"
  ],
  "levels": [
   {
    "render": 1,
    "score": 94,
-   "says": "warm and full; bare shelf, plain rods, chip-like paint spots, wall without grime or patch"
+   "says": "walls, windows, screen, mat, hides and lid are as rich; a little short in the sparse shelf, the blank white thing and no hung cloth on the wall"
   }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "oval window behind hung herb bunches and the screen rail",
+   "shows": "dried herb bunches before a latticed oval window, screen rail below",
    "wrong": [],
    "small": [
-    "window behind is a blank white glow"
+    "herb leaves read as flat dotted cards",
+    "stand-in: herb bunches"
    ]
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "shelf on two ropes from a pole, candle, one white scroll, reed wall",
+   "shows": "reed wall with post, rail and a shelf hung on ropes holding jars, books and a white thing",
    "wrong": [
-    "the hanging shelf is nearly bare"
+    "the white thing on the shelf is a blank pale shape nobody can name"
    ],
    "small": [
-    "the shelf pole is tied to no post",
-    "stand-in: the scroll is a smooth white blob"
+    "stand-in: jars and books, and the shelf holds very little",
+    "the rail over the shelf stops short of the next post"
    ]
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "lattice window, rope coils and a tooth string, bells above",
+   "shows": "reed wall, hung clay bells and an oval lattice window with rope and pouch below",
    "wrong": [],
    "small": [
-    "bells are faceted cones"
+    "bells are plain faceted cones"
    ]
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "written sheets pegged on a line before a post",
+   "shows": "written hides pegged on a cord before a post",
    "wrong": [],
-   "small": [
-    "bells above are faceted cones"
-   ]
+   "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "laced screen of painted triangles",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B2",
-   "shows": "screen edge, bench with rolled mat and blanket",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 1,
-   "square": "B3",
-   "shows": "pouch, rope and teeth on a rail, round hatch lid",
+   "shows": "painted cloth screen in triangles laced to a pole",
    "wrong": [],
    "small": [
-    "pouch is smooth with one toggle"
+    "cloth is dead flat"
    ]
   },
   {
    "render": 1,
-   "square": "B4",
-   "shows": "post with rope wrap, table with cups and a flat book",
+   "square": "B2",
+   "shows": "bench with rolled mat and folded blanket against the reed wall",
    "wrong": [],
    "small": [
-    "stand-in: the book is a flat slab"
+    "thin loose straw by the bench reads as wire scribble"
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "post and rail, hung satchel, rope coil and tooth string above a round lid",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "roped post, rail and the end of a low table with cups",
+   "wrong": [],
+   "small": [
+    "stand-in: cups and pots"
    ]
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "painted screen on its frame",
-   "wrong": [],
-   "small": [
-    "panels are smooth and unworn"
-   ]
-  },
-  {
-   "render": 1,
-   "square": "C2",
-   "shows": "woven floor mat, screen foot",
+   "shows": "slanted pole and foot of the painted screen on the woven floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
-   "square": "C3",
-   "shows": "round hatch lid with rope lashings on the mat",
+   "square": "C2",
+   "shows": "woven twill floor mat under the screen and bench",
    "wrong": [],
    "small": [
-    "stand-in: basket at the edge"
+    "one floor weave repeats loudly over the whole room"
    ]
   },
   {
    "render": 1,
+   "square": "C3",
+   "shows": "round rush hatch lid with rope bindings and a bar across",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
    "square": "C4",
-   "shows": "table, lidded basket, basket of rods, paint spots",
-   "wrong": [
-    "the rods in the basket are bare faceted dowels with pointed ends, not scrolls or anything usable"
-   ],
+   "shows": "low table with cups, lidded basket and a tub of rolled scrolls",
+   "wrong": [],
    "small": [
-    "paint spots are hard flat chips"
+    "thin loose straw under the table reads as a tangle of black wire",
+    "stand-in: cups and lidded basket"
    ]
   }
  ],

@@ -6,12 +6,12 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "cbc5863c5fef9b9574449218514b83cd79a2796d068903f86d6a3dd7f5bc5c97",
-  "c952e944ed54e04a65c34c0fd7fae2d29d61c4bac06fce337fa519df6544a63c"
+  "59d2a6f0cf05d88dc0ce33b21ab6e027a7969aee41b06e1050983e68e1dbcc3f",
+  "6bb15bec179214011854eb9e9fa04f4e59cb609ecadf5c17747706f16e6a91a0"
  ],
  "whole": {
-  "score": 76,
-  "says": "ours is as full in racks and goods; study richer in the hide wall, skull and jaw, bone strings, straw hoop colour and worked ground; ours is flatter and cleaner"
+  "says": "well composed and full; study richer in skull, sewn hides and worked mud",
+  "score": 80
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.0
    ],
    "render": 1,
-   "there": "lashed drying rack hung with netted meat, a hide corner",
-   "says": "study a little richer: rope-wound joints, coil and separate split fish; ours has hard hexagonal collars and one netted oval repeated",
-   "score": 88
+   "there": "drying rack with lashed posts and poles, netted hams and strips",
+   "says": "about level; study has fish of varied shape and a coil, ours hams of one net",
+   "score": 90
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     5.0
    ],
    "render": 1,
-   "there": "white rib edge with loose cones, orange hide roof, coarse hoop, spikes of the neck",
-   "says": "study richer: lashed jointed vertebrae and rib, sewn overlapping hides; ours has cones stuck on a smooth rib and flat orange sheets",
-   "score": 72
+   "there": "roof of hide with a bone rim and nubs, straw hoop, neck spines",
+   "says": "study richer: sewn hide panels, lashed rib and shaped vertebrae; ours smooth hide and plain cones",
+   "score": 80
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.0
    ],
    "render": 1,
-   "there": "heap of spiked bone on the lashed hoop, rail with bone strings",
-   "says": "study richer: one readable spine with sockets and fishbone strings; ours crest is a pile of like cones and the strings are sparse dowels",
-   "score": 80
+   "there": "spine and spikes piled on the straw hoop, rail with bone strings",
+   "says": "study richer: one clear spine and dense fishbone strings; ours a jumble of cones, thin strings, straw as wire",
+   "score": 79
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.1
    ],
    "render": 1,
-   "there": "far drying rack heavy with netted meat",
-   "says": "near level: ours is fuller; joints are identical hex collars and meat one shape",
-   "score": 93
+   "there": "drying rack with hams and lashings",
+   "says": "level: as well made and fuller",
+   "score": 96
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.2
    ],
    "render": 1,
-   "there": "rack of netted ovals behind the snout and neck spikes",
-   "says": "study richer: hams creased and each its own shape, reeds under; ours repeats one netted oval and flat strips",
-   "score": 80
+   "there": "rack of netted hams and strips behind the snout and horn",
+   "says": "study richer: creased hams of many shapes; ours one net repeated and flat card strips",
+   "score": 84
   },
   {
    "square": "B2",
@@ -94,8 +94,8 @@
     6.9
    ],
    "render": 1,
-   "there": "skull, horns and neck spikes beside the straw post and hide",
-   "says": "study richer: modelled sockets, teeth, vertebrae, ribs, ragged stitched skins; ours is a streaked lumpy log shape and plain hide",
+   "there": "skull back, horns, spines, lashed straw post, hide",
+   "says": "study richer: deep sockets, teeth, knobbed vertebrae, ragged stitched patches; ours smeared bone, cones, flat hide",
    "score": 68
   },
   {
@@ -108,9 +108,9 @@
     7.0
    ],
    "render": 1,
-   "there": "hide door in the double arch with bone strings",
-   "says": "study richer: layered stitched skins with grime, fish skeletons, tooth necklace, handle; ours flat patches, scattered dashes, smooth dowels",
-   "score": 68
+   "there": "hide door in a double lashed arch with toggle strings",
+   "says": "study richer: ragged overlapping hides with cord stitches, fishbones, necklace, handle; ours flat shapes with dash stitches",
+   "score": 72
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.0
    ],
    "render": 1,
-   "there": "straw post, wrapped tusk, meat racks, trap, baskets, pots, lean-to",
-   "says": "nearly as full; study has the laced hide frame and soot, ours tusk is clean smooth cream and no frame on this side",
-   "score": 90
+   "there": "post, great lashed bone, small hide, rack, fish trap, baskets and jars",
+   "says": "well filled; study richer in the straw post and the hide laced in its frame; ours small hide stands unlaced",
+   "score": 86
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.9
    ],
    "render": 1,
-   "there": "lower jaw with cone teeth lying on dry dirt by the frame foot",
-   "says": "study richer: curved fanged teeth, modelled jaw; ours is a thin flat angular ribbon with faceted cones",
-   "score": 66
+   "there": "lower jaw lying on dry dirt beside a rope frame",
+   "says": "study richer: massive skull jaw with rows of teeth on wet worked mud; ours a thin loop with tooth tufts",
+   "score": 63
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     7.6
    ],
    "render": 1,
-   "there": "jaw ends and straw post foot on flat dirt",
-   "says": "study richer: ribs leaning in, bound reed sill, mud banked at the foot; ours post goes into flat ground and jaw ends are capped",
+   "there": "jaw, straw post, mud cones, hide",
+   "says": "study richer: leaning ribs, bound sill, banked wet mud; ours angular mud cones and no sill or ribs there",
    "score": 66
   },
   {
@@ -164,8 +164,8 @@
     7.6
    ],
    "render": 1,
-   "there": "door foot: flat hide, posts and straw mats",
-   "says": "study richer: footprints, splashed and worn hide foot; ours hide is clean to the ground and straw lies as square stick mats",
+   "there": "door posts and rail at the foot, mud cones, straw and bones",
+   "says": "study richer: trodden mud with footprints and splashed hide; ours even dirt, pointed cones, straight straws",
    "score": 70
   },
   {
@@ -178,10 +178,10 @@
     7.8
    ],
    "render": 1,
-   "there": "post foot, tusk, trap, baskets, pots, bones, straw",
-   "says": "goods richer in ours; ground litter plainer: smooth knob bones, flat straw, brown half-balls, no banked muck",
-   "score": 88
+   "there": "post foot, fish trap, baskets, jars, bones, stones",
+   "says": "nearly as full; ground flat and dry where the study is worked",
+   "score": 86
   }
  ],
- "whole_sha": "c0d0e5c37d19d04ffe8a88db6f6dcaac3f23f94e0f6fac0b4cdcf21e4ac9ef7b"
+ "whole_sha": "242a1b6b8233bcaf6817dc3a3d6bef0a5bc6047b5e3859e5fd7210a4451e726f"
 }

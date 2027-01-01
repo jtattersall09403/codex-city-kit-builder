@@ -6,11 +6,11 @@
   "reed-island-7.jpg"
  ],
  "renders_sha": [
-  "7d6ae5f53718cef482997a4dc6e5fcb0adf6fdb5644d03fac99b3beb5ef11800",
-  "1edabb5bc02fd2573b8cb55623f3d83c73a5306a913f326cb01149f22b5077a3"
+  "7bb15c54fd0056f3591219bdd4afd6d084549269b80eed9f096265b494591d96",
+  "9ff1694268d2137b0a5ee861b54816fe6273f13e89a76b0c53d0e88d7b381f19"
  ],
  "whole": {
-  "says": "as full as the study or fuller, vault and columns nearly level; short in ragged straw patches on the bolsters, floor mats as flat overlapping sheets, a plain even lattice and flat hung shells",
+  "says": "as full as the study or fuller, vault and columns nearly level; short in torn-looking straw patches on the bolsters, floor mats as flat overlapping sheets, one even lattice and flat hung shells",
   "score": 92
  },
  "squares": [
@@ -24,8 +24,8 @@
     3.2
    ],
    "render": 1,
-   "there": "mat vault, two poles, a lashed reed rib, a hung fish",
-   "says": "study a little richer: ribs rounder with rope standing proud and a deeper twill; ours flat broad bands and a loud two-tone mat",
+   "there": "mat vault with cross poles and a thick lashed rib",
+   "says": "study a little richer: ribs round with rope standing proud and a deeper twill; ours flat broad lashing bands and a loud two-tone mat",
    "score": 93
   },
   {
@@ -38,8 +38,8 @@
     3.4
    ],
    "render": 1,
-   "there": "vault, receding lashed ribs, cross poles, lamp, lattice head",
-   "says": "study a little richer in round bundles with single knotted ties; ours ribs read as flat belts on a barrel",
+   "there": "receding lashed ribs, mat vault, lantern, lattice head",
+   "says": "study a little richer: slim knotted ties on round bundles; ours ribs read as belts on a barrel, lamp pane shows a hard dark triangle",
    "score": 93
   },
   {
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "vault, lashed ribs, lattice, hung shells in a wire basket",
-   "says": "study richer in round ribs and clear cross poles; ours shells are small flat paper shapes",
+   "there": "lashed ribs, cross poles, hung shells and a basket of shells",
+   "says": "study richer in round ribs and clear cross poles; ours shells are flat fans and pale pebbles",
    "score": 92
   },
   {
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "big lashed rib, two wall poles, knotted cord, mat vault, shell basket",
-   "says": "about level; ours has a louder, flatter mat, study a hung net",
-   "score": 94
+   "there": "big lashed rib, mat wall, two poles, cord and shell basket",
+   "says": "about level; ours mat is louder and flatter, study a hung net",
+   "score": 95
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6.2
    ],
    "render": 2,
-   "there": "thick reed columns with rope lashings, pole, net on pegs, hung herbs",
-   "says": "study richer: bulging net of floats and thick hanging cord; ours net is thin wire line on a bare wall",
+   "there": "rope-lashed ribs, mat wall, peg rail with thin nets, herbs",
+   "says": "study richer: bulging net of floats and thick hanging cord; ours nets are thin line",
    "score": 92
   },
   {
@@ -94,8 +94,8 @@
     6.1
    ],
    "render": 1,
-   "there": "lattice end wall, posts, two lamps, shelves on cords, tripod",
-   "says": "study richer: lattice with round panes, layered frame and laid table; ours one even diamond grid over a flat glow",
+   "there": "diamond lattice end wall with lamps, side shelves, tripod and bench",
+   "says": "study richer: layered frame with round panes and a laid table; ours one even diamond grid over a flat glow",
    "score": 88
   },
   {
@@ -108,7 +108,7 @@
     7
    ],
    "render": 1,
-   "there": "lashed ribs, hung shell basket, herbs, shelves, net pegs",
+   "there": "lashed ribs with shell basket, hung fish, herbs, net rail, shelves",
    "says": "study richer in the post of cords and shells and the leaning rack; ours hung things are flat and small",
    "score": 93
   },
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "lashed column, rope coils on a rail before a window, herbs",
-   "says": "level: coils, rail and window frame are as full as the spear rack and baskets",
-   "score": 95
+   "there": "lashed rib, coils of rope on a rail across a window, herbs",
+   "says": "about level, both well worked; ours coils look alike and crowd the window",
+   "score": 94
   },
   {
    "square": "C1",
@@ -136,17 +136,17 @@
     10
    ],
    "render": 1,
-   "there": "reed bolsters with rope lashings on trestles, mat floor, column foot",
-   "says": "study richer: packed coiled ends, round bundle and deep litter; ours see-through pale straw patches laid on the bolsters",
-   "score": 88
+   "there": "roll bolsters on legs along the mat wall, lashed rib",
+   "says": "study richer: packed coiled cut end and deep litter; ours pale straw patches laid on the bolsters like torn paper",
+   "score": 87
   },
   {
    "square": "C2",
    "shows": "rush litter floor boards with a pool rim and ferns (floor boards, ferns, water are left out)",
    "ours": null,
    "render": 1,
-   "there": "ours has none",
-   "says": "not counted: floor boards, pool water and ferns are left out by the notes",
+   "there": "",
+   "says": "not counted: sky, far trees, water, reeds or a thing left out",
    "score": null
   },
   {
@@ -159,9 +159,9 @@
     9
    ],
    "render": 1,
-   "there": "clay hearth ring with logs, embers, tripod and pot",
-   "says": "study richer: a lashed reed kerb with knots; ours a smooth faceted clay ring with a square-jointed side",
-   "score": 91
+   "there": "clay fire ring with logs, embers, pot on a tripod",
+   "says": "study a little richer: a lashed reed kerb with knots; ours a smooth faceted clay ring, logs and embers good",
+   "score": 92
   },
   {
    "square": "C4",
@@ -173,10 +173,10 @@
     10
    ],
    "render": 1,
-   "there": "long reed bolsters, column foot, mat wall and floor, basket",
+   "there": "long bolsters, basket and cup, rib and mat wall",
    "says": "study richer in neat coiled ends and crisp binding; ours straw patches read as torn paint and mats as flat sheets",
-   "score": 89
+   "score": 88
   }
  ],
- "whole_sha": "029c1cef2e701cf65609fa2a3135b6a4215a99d41c6f21abd389dec4b470b9e1"
+ "whole_sha": "3a431f45dec82631dc6eb74b7322ba76d053814b93e0b2862364c92159f6c2dc"
 }

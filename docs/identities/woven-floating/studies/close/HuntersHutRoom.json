@@ -5,11 +5,11 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "21a0ab777aed94fc1d3014d60c869d2ff9010c81608da7037da4df8011cf34f1"
+  "163ec6b852820942516d8658a93aea815eed182279c107a5945bac5962ba09b1"
  ],
  "whole": {
-  "score": 87,
-  "says": "as full a hut with more hung goods; study richer in a real roof of purlins and rafters over reed, pelts with fur and shaped edges, creased frayed cloth and a worn floor of cane matting, mud and litter"
+  "says": "full, well lit room close to the study; floor litter and pelts the weak parts",
+  "score": 93
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "leaf and herb bunches, cords, rafter, post",
-   "says": "study richer: thatch courses on purlins and a forked bound post head; ours busy herbs over a roofless stretched reed sheet",
-   "score": 82
+   "there": "roof rafters, hung bunches on a line, lashed post, pelt",
+   "says": "nearly level: ours fuller; roof reads as the same pleated strips as the wall",
+   "score": 92
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rafter, pelt top, fish, lamp",
-   "says": "study richer: roof frame of purlins and rafters, banded riveted lamp; ours rafter ends loose and roof is plain",
-   "score": 85
+   "there": "fish, leaf, lamp on a line under the roof",
+   "says": "study richer in roof battens and lashed rafters; ours as good in the hung things",
+   "score": 92
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lamp, bunches, rafter, window top",
-   "says": "study richer: layered roof timbers with lashings; ours bunches as rich, roof flat",
-   "score": 85
+   "there": "lamp, hung bunches, rafters",
+   "says": "study richer in layered roof; ours bunches and lamp level, leaf cards flat",
+   "score": 92
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rafter into roped post, window frame",
-   "says": "study richer: purlins, forked post head and thatch; ours one rafter and an angular strap",
-   "score": 84
+   "there": "lashed post, rafter, window head",
+   "says": "study richer in slatted roof depth; ours faceted pleats",
+   "score": 90
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.4
    ],
    "render": 1,
-   "there": "herbs, hide, rail, roped post",
-   "says": "about as full: ours richer in goods; study richer in the split timber post and hide lacing; ours pelt is flat",
-   "score": 90
+   "there": "reed wall with pelt, hung herbs, rails, coils",
+   "says": "level or fuller; pelt edge pixelled",
+   "score": 96
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "coil, trap, baskets, rail, fleece",
-   "says": "as full; study richer in mud banked at the wall and pelt on the bed",
-   "score": 92
+   "there": "fish trap, coil, baskets, teeth string, fur",
+   "says": "level: as full and as well made",
+   "score": 95
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "satchel, gourd, framed hide",
-   "says": "study richer: stitched leather bag, fine rawhide lacing, fur hide; ours flatter hide and plain bag",
-   "score": 88
+   "there": "bag, gourd, hide on a frame, mat roll",
+   "says": "level: well made; hide a flat sheet",
+   "score": 95
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "window frame, roped post, rail",
-   "says": "near level: frame and post well made; study has more split-wood grain and grime",
-   "score": 93
+   "there": "window with bound reed frame, lashed post",
+   "says": "level: window frame and lashed post as rich in form and material",
+   "score": 96
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.6
    ],
    "render": 1,
-   "there": "bed end, mat roll, blanket, straw",
-   "says": "study richer: tight round mat roll, folded burlap with creases, mud and long straw; ours angular roll and smooth slab",
-   "score": 84
+   "there": "bed with rolled mat, cloth and fur",
+   "says": "level: as rich",
+   "score": 95
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed edge, floor straw, basket, table",
-   "says": "study richer: torn cane and burlap matting, mud; ours flat brown ground and card straw",
-   "score": 80
+   "there": "floor mats, straw, low table, bed edge",
+   "says": "study richer in layered worn mats; ours hard-edged hexagon mats and crossed straw cards",
+   "score": 86
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "table, floor, second bed",
-   "says": "study richer: layered frayed matting with litter, draped burlap; ours hard-edged patches",
-   "score": 80
+   "there": "table, jar, bed, straw litter",
+   "says": "study richer in floor wear; ours straw as flat lines and blurred card",
+   "score": 85
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "second bed with blanket and throw",
-   "says": "study richer: a real pelt with fur, legs and torn burlap over woven top; ours a slab and a comb-edged strip",
-   "score": 77
+   "there": "bed with sacking and fur",
+   "says": "study richer pelt colour and edge; ours one-tone fur with comb edge",
+   "score": 88
   }
  ],
- "whole_sha": "efdee2a17a5b63e3c08723e4121521fb49feaa6a8e4424c0e29fbabc74a243e3"
+ "whole_sha": "0ef56e70c41622cdc6da2156fbba7847b027d0b6f7cf908719ab9901a91dd14f"
 }

@@ -6,12 +6,12 @@
   "tower-and-shell-8.jpg"
  ],
  "renders_sha": [
-  "335f0440947ea10481c226081015f3dc7bd7302367c8b30a48f700490ab875bf",
-  "5b2d1e6d02f1bb0a4f2095bd9da4b4a91f9bc79c4db0830c703de8dd51180193"
+  "4c9202ae9e6de3c85aa104230ccec4a7a8c290a58389485ead13ca5266f5776c",
+  "fd49543d1b4596506efc31931c0fa57617c410fc538f49c99af7e1c9f8224182"
  ],
  "whole": {
-  "says": "Same tall tower room, well made. Study is much fuller around walls and floor (bunks, hung goods, baskets, herbs, struts); ours shows repeated pole wall, bare plaster, sawtooth lashings.",
-  "score": 80
+  "says": "same tall tower room with gallery, stair, hung boat and hearth, well made; study much fuller on walls and floor (hung goods, baskets, herbs, struts, ring braces) and finer in reed; ours shows broad stretches of one fat repeated pole, blade-like lashings and smeared straw",
+  "score": 79
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     5.4
    ],
    "render": 1,
-   "there": "shelf edge log, pots, lashing, underside",
-   "says": "study richer: crisp chevron reed underside, net and herbs; ours noisy straw smear and sawtoothed lashings",
+   "there": "gallery edge, jars, rope rails and post from below",
+   "says": "study richer: crisp chevron reed underside, net and herbs; ours noisy straw smear and curled lashing loops",
    "score": 76
   },
   {
@@ -38,9 +38,9 @@
     2.8
    ],
    "render": 1,
-   "there": "hung reed boat, herbs, fish",
-   "says": "study richer: curved ring with struts and boat on visible slings; ours boat scratchy, no ring struts behind",
-   "score": 82
+   "there": "hung reed boat, herbs, rope rails",
+   "says": "study richer: curved ring with struts, boat on knotted slings; ours boat a straw smear with no clear sling and no struts",
+   "score": 78
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "ring collar, bunches, reed sheaf",
-   "says": "study richer: gallery edge, braces and net; ours bunches good but wall plain and poles end in air",
-   "score": 78
+   "there": "ceiling disc, herb bunch and pale sheaf on the wall",
+   "says": "study much richer: braces under a curved ring, net, several bunches; ours flat faceted disc with pole stubs hanging in air",
+   "score": 70
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.2
    ],
    "render": 1,
-   "there": "bare pole wall, rail",
-   "says": "study much richer: lashed beam joint, rope, herbs; ours repeated pole wall only",
-   "score": 70
+   "there": "repeated pole wall with one post and a thin rail",
+   "says": "study much richer: lashed beam joint, rope, herbs on fine reed; ours bare poles",
+   "score": 66
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.8
    ],
    "render": 1,
-   "there": "post, lantern, net, hung shells",
-   "says": "study richer: sacks, strings, herbs and baskets; ours few hung goods, smeared wall",
-   "score": 76
+   "there": "lantern, post, net, shell tokens under the gallery",
+   "says": "study richer: sacks, strings, herbs and baskets; ours few things, paper tokens, smeared wall",
+   "score": 74
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.4
    ],
    "render": 1,
-   "there": "gallery, rail, ladder, blankets, ropes",
-   "says": "nearly as rich; fewer hung goods",
-   "score": 88
+   "there": "gallery with rail, bedding, ladder and rope coils",
+   "says": "nearly as rich; study gallery edge is neat bound reed and hung goods more varied",
+   "score": 86
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.4
    ],
    "render": 1,
-   "there": "window, stair head, shelves",
-   "says": "window half cut by the landing, seams on planks, wall plainer",
-   "score": 80
+   "there": "stair landing of loose slabs over the half window",
+   "says": "study cleaner stair and full window; ours landing slabs overlap and cut the window, wall plainer",
+   "score": 78
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.8
    ],
    "render": 1,
-   "there": "rail and rope before pole wall",
-   "says": "study richer: fine reed with battens and wear; ours fat repeated poles with noisy straw",
-   "score": 80
+   "there": "pole wall with rope rail and post",
+   "says": "study richer: fine reed with battens, ties and wear; ours fat repeated poles with noisy straw",
+   "score": 72
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "net, shells, sacks, plaster",
-   "says": "study much richer: bunk shelves with woven mats, patterned baskets; ours bare plaster and a hanging post end (low bunk ring left out on purpose)",
-   "score": 58
+   "there": "hung net, post, clay flood wall and sacks",
+   "says": "study richer: textured plaster, split grained posts (low bunks left out on purpose); ours flat orange clay and plain wall",
+   "score": 74
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.4
    ],
    "render": 2,
-   "there": "ladder, shelves, bench, reed bundles, hearth edge",
-   "says": "study richer: bunks with bedding, second ladder, hung strings; ours shelves and ladder good but thinner",
-   "score": 76
+   "there": "ladder, shelves, rope coils, reed kerb, tripod",
+   "says": "study richer: lashed joints, bedding, hung strings; ours shelves and ladder good but thinner with toothed lashings",
+   "score": 79
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.8
    ],
    "render": 2,
-   "there": "tripod, cauldron, fire, hearth, mats",
-   "says": "nearly as rich at the hearth; study fuller behind with bunks, sacks, baskets; ours logs hollow tubes",
-   "score": 83
+   "there": "tripod, pot, clay hearth with logs on woven floor",
+   "says": "nearly as rich at the hearth; study fuller behind with bunks, sacks, baskets; ours pot faceted and log through the rim",
+   "score": 85
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stair underside, plaster, post end",
-   "says": "study richer: cracked plaster, bench with bowls, sack and jars; ours bare plaster and a spike post end",
-   "score": 66
+   "there": "stair underside over clay wall foot, rolled mats",
+   "says": "study richer: cracked plaster with depth, worn treads, bench; ours flat clay and square slab treads (goods not counted)",
+   "score": 80
   }
  ],
- "whole_sha": "d8812f611200e024fc8a43df2d1d1ee7fffd6ca82ba0a7df1bf9445f4c90e087"
+ "whole_sha": "26fc23ff14f126b7981eeca3bab57e5e555501f0cd6f64810655db53bb6ab014"
 }

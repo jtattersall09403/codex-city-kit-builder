@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from lite import cover, craft, drape, wares, works
+from lite import cover, craft, drape, netting, wares, works
 from lite import hearth as fire
 from lite.mesh import Mesh
 
@@ -502,28 +502,13 @@ def float_lamp(P, seed=0):
 
 
 def net(P, w=2.6, h=1.7, seed=0, floats=True, posts=True):
-    """A net hung out to dry between two poles, along x: a sagging mesh of cords with floats of bark along its head."""
+    """A net hung out to dry between two poles, along x: let go and settled (lite/netting.py), a rope drawn from pole to pole along its head, corks on it."""
     m, g = Mesh(), np.random.default_rng(seed)
     if posts:
         for x in (-w/2-.05, w/2+.05):
             _pole(m, P, (x, 0, -.35), (x+g.uniform(-.04, .04), 0, h+.18), .042, seed+int(x*3))
-    X = lambda u, t: V((u-.5)*w, .16*math.sin(math.pi*u)*(1-t)+.05*math.sin(9*u+6*t), h*(t-.0)-.42*math.sin(math.pi*u)*t**2+.12)
-    n, k = round(w/.17), round(h/.17)
-    for i in range(-k, n+1):
-        for s in (1, -1):
-            L = []
-            for j in range(0, k+1, 2):
-                u = (i+j)/n if s > 0 else 1-(i+j)/n
-                if -.001 <= u <= 1.001:
-                    L.append(X(np.clip(u, 0, 1), j/k))
-            if len(L) > 1:
-                craft.rope(m, L, .005, P.fibre, sides=3, col=.7, tail=False)
-    craft.rope(m, [X(u, 1) for u in np.linspace(0, 1, 11)], .015, P.fibre, sides=4)
-    craft.rope(m, [X(u, 0) for u in np.linspace(0, 1, 9)], .012, P.fibre, sides=3)
-    if floats:
-        for u in np.linspace(.06, .94, 7):
-            p = X(u, 1)
-            craft.turned(m, p-V(.07, 0, 0), (1, 0, 0), [(0, .03), (.03, .055), (.11, .055), (.14, .03)], P.wood, "beam1", sides=6, col=1.1)
+    n = max(2, round(w/.65))
+    netting.slung(m, [V((i/n-.5)*w, 0, h+.10-.10*math.sin(math.pi*i/n)) for i in range(n+1)], P.net, h*.86, P.fibre, slack=1.25, seed=seed, corks=P.wood if floats else None, cell=.11, floor=lambda x, y: np.zeros(np.shape(x))+.01)
     return m
 
 

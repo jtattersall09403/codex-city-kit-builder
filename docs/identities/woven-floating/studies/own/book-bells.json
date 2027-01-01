@@ -5,25 +5,25 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "be766b3c559eb0277169bfc00df1ab85890f4e1925a354df136effd86ccb59fe",
-  "b725f934f170f31b84a29c83bae5e2f546647282514b9d14a6f882f90a6c19dc",
-  "77c7ac29b8304a7eadaeac3f965276368d4b1f0dc84f9fd5494e17e5f080cc9f"
+  "91f9d12a72d5c8716a4a4119aabcf8544acad6d2bcc095cd85d14eb90f90c3a6",
+  "db50c2ab8d2a2dde9230a6be4d59d246b0234804a430f23690e95ec6aa836f0a",
+  "5b326fc735a8ceb71787e076714f33d19abac9d0081405449104bd282a976fb9"
  ],
  "levels": [
   {
    "render": 1,
-   "score": 93,
-   "says": "full and well made; short in the clean flat grey patch, even hide grain, square tabs under the rafts with no hanging straw"
+   "score": 91,
+   "says": "full and well made; short in the clean flat grey patch, even hide grain and raft tabs with no hanging straw"
   },
   {
    "render": 2,
-   "score": 93,
-   "says": "door, deck and awning rich; stitch pegs off the hide edges, stiff flags, plain bells"
+   "score": 94,
+   "says": "door arch, deck, awning and counter are rich; a little short in faceted bells, stiff flags and card tufts"
   },
   {
    "render": 3,
-   "score": 90,
-   "says": "cone and screens rich; sky through the cone planks, a rail ending in air, flat cloth, flat painted boat"
+   "score": 91,
+   "says": "cone, screens and door rich; sky through the cone planks, dead flat cloth, flat painted boat, rail ending in air"
   }
  ],
  "squares": [
@@ -37,7 +37,7 @@
   {
    "render": 1,
    "square": "A2",
-   "shows": "painted plank cone with pole finial, edge of the tall hide tower",
+   "shows": "painted plank cone with pole finial, edge of the tall hide tower's flared top",
    "wrong": [],
    "small": []
   },
@@ -64,7 +64,7 @@
   {
    "render": 1,
    "square": "B1",
-   "shows": "tree, the painted cone on its raft, pots, mooring post and lamp float",
+   "shows": "tree, mooring post, lamp float and the painted cone's raft with pots",
    "wrong": [],
    "small": [
     "stand-in: tree and pots"
@@ -73,7 +73,7 @@
   {
    "render": 1,
    "square": "B2",
-   "shows": "front of the painted cone: boards, harlequin screens, thatch door arch, flag line, lamp post",
+   "shows": "painted plank cone: screens, reed door arch, flag line, lamp post",
    "wrong": [],
    "small": [
     "flags are flat stiff squares"
@@ -82,22 +82,20 @@
   {
    "render": 1,
    "square": "B3",
-   "shows": "middle tower of patched hides, lattice window, thatch lean-to, crates with hides",
+   "shows": "middle tower of patched hides, lattice window, thatch lean-to, crates under hides",
    "wrong": [],
    "small": [
-    "grey hide patch is flat and reads as clay",
-    "crate hides are stiff flat cut-outs with ragged edges",
-    "thatch tufts are flat cards"
+    "grey hide patch is one flat grey and reads as clay",
+    "lean-to thatch is flat cut cards"
    ]
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "patched hide tower with ladder and bell line on a raft",
+   "shows": "patched hide tower with ladder and bell line on its raft",
    "wrong": [],
    "small": [
-    "hide patches are one even bumpy grain",
-    "bells are plain faceted cups"
+    "hide grain is one even bumpy surface on every patch"
    ]
   },
   {
@@ -106,41 +104,35 @@
    "shows": "reeds, lily pads and a lamp float",
    "wrong": [],
    "small": [
-    "stand-in: reeds are thin separate straws, pads flat"
+    "stand-in: reeds are thin separate straws and pads flat"
    ]
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "open water, lilies, raft edge of reed bundles",
-   "wrong": [
-    "the raft bundles stand on small square wooden tabs with gaps, showing at the waterline"
-   ],
+   "shows": "open water, lily pads and the edge of a reed bundle raft",
+   "wrong": [],
    "small": [
-    "stand-in: lilies"
+    "raft stands on short square tabs with gaps, no straw hanging to the water"
    ]
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "front raft of lashed bundles with post and stiff hides, lilies",
-   "wrong": [
-    "the raft bundles stand on small square wooden tabs with gaps, showing at the waterline",
-    "a green blocky stub hangs under the front bundle"
-   ],
+   "shows": "front of the middle raft: curved reed hull, crates, rope coil on a post",
+   "wrong": [],
    "small": [
-    "stand-in: lilies"
+    "a green block-like stub hangs under the reed hull at the waterline",
+    "hides over the crates are stiff flat cut-outs"
    ]
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "reeds, lilies, raft edges and a lamp float",
-   "wrong": [
-    "the raft bundles stand on small square wooden tabs with gaps, showing at the waterline"
-   ],
+   "shows": "reeds and lily pads, lamp float behind",
+   "wrong": [],
    "small": [
-    "stand-in: reeds and lilies"
+    "stand-in: reeds are thin separate straws"
    ]
   },
   {
@@ -172,10 +164,8 @@
   {
    "render": 2,
    "square": "A4",
-   "shows": "bell line before the painted cone and pole finial",
-   "wrong": [
-    "sky shows through between the cone planks near the top"
-   ],
+   "shows": "painted cone top with a line of clay bells across it",
+   "wrong": [],
    "small": [
     "bells are plain faceted cups"
    ]
@@ -183,74 +173,71 @@
   {
    "render": 2,
    "square": "B1",
-   "shows": "water, far shore, the edge of the thatch arch",
+   "shows": "open water, far bank, trees and the side of a reed door arch",
    "wrong": [],
-   "small": []
+   "small": [
+    "stand-in: trees and reeds"
+   ]
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "thatch arch round the coloured door, mat awning on poles",
+   "shows": "reed-bound door arch with painted door and a mat awning",
    "wrong": [],
    "small": [
-    "straw frill at the arch is flat cards"
+    "thatch tufts on the arch are flat ragged cards"
    ]
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "under the mat awning: lamp on a bracket, harlequin screen",
+   "shows": "underside of the mat awning on poles, hung lamp, painted screen beyond",
    "wrong": [],
    "small": [
-    "awning weave is a hard flat checker"
+    "awning weave is one loud repeat that shimmers"
    ]
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "cone of painted planks with round thatch door",
+   "shows": "painted cone with its arched door and a plank board leaning at it",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "plank deck, fish trap, crate, reed raft rim",
+   "shows": "plank deck with a woven fish trap, rope-bound reed rim and mooring post",
    "wrong": [],
    "small": [
-    "bundle ends are faceted"
+    "thin dark needles stand up out of the reed rim"
    ]
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "coloured door, reed posts, table with flat books",
+   "shows": "painted door, reed posts, deck planks and a counter of reed bundles",
    "wrong": [],
    "small": [
-    "stand-in: books are thin slabs"
+    "stand-in: books on the counter"
    ]
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "counter on reed bundles, gangway plank, raft rim",
-   "wrong": [
-    "the raft bundles stand on small square wooden tabs with gaps, showing at the waterline"
-   ],
+   "shows": "counter of bound reed bundles, tall jar, plank gangway over the raft rim",
+   "wrong": [],
    "small": [
-    "stand-in: books and jars",
-    "counter bundles are identical and flat-cut"
+    "stand-in: jar and books"
    ]
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "raft edge and open water",
-   "wrong": [
-    "the raft bundles stand on small square wooden tabs with gaps, showing at the waterline"
-   ],
+   "shows": "edge of the far raft and open water",
+   "wrong": [],
    "small": [
-    "a faint lamp shape shows through the water"
+    "a faint drop-shaped outline shows in the water below the raft"
    ]
   },
   {
@@ -295,17 +282,16 @@
   {
    "render": 3,
    "square": "B2",
-   "shows": "cone planks with pole hoop, dark inner wall",
+   "shows": "painted planks of the cone with pole hoop, screen corner and door arch thatch",
    "wrong": [],
    "small": [
-    "inner wall is a smooth streaked texture, stretched",
-    "thatch tuft by the arch is flat cards"
+    "thatch tuft beside the arch is a flat ragged card"
    ]
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "thatch door arch, painted planks, upright painted board",
+   "shows": "reed door arch, painted planks and a standing painted board",
    "wrong": [],
    "small": []
   },
@@ -328,31 +314,27 @@
   {
    "render": 3,
    "square": "C2",
-   "shows": "screen post, free rail, hanging painted plank, arch post",
-   "wrong": [
-    "the rail runs out to a free end in mid-air, on no post"
-   ],
-   "small": []
-  },
-  {
-   "render": 3,
-   "square": "C3",
-   "shows": "barred coloured door in the thatch arch, painted planks",
+   "shows": "painted planks, a pole rail ending short of the door arch, screen edge",
    "wrong": [],
    "small": [
-    "dark hollow under the planks right of the door"
+    "the pole rail ends in the air beside the door arch"
    ]
   },
   {
    "render": 3,
+   "square": "C3",
+   "shows": "painted door with bar rails in its reed arch, standing board at right",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
    "square": "C4",
-   "shows": "raft corner with a fish trap, plank bridge, a painted boat on the water",
-   "wrong": [
-    "the painted boat reads as a flat plank on the water with a brown lump on it",
-    "a small square wooden piece sticks out of the raft edge over the water"
-   ],
+   "shows": "rail posts, a woven trap on the deck, plank gangway and a flat painted boat",
+   "wrong": [],
    "small": [
-    "the trap is a plain hexagonal hoop cage"
+    "flat painted boat is a plank with no hull",
+    "stand-in: brown shape lying on the boat is a plain faceted block"
    ]
   }
  ],
