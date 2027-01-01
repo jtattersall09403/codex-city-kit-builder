@@ -1,0 +1,141 @@
+import subprocess
+def ed(f,P):
+    s=open(f).read()
+    for a,b in P:
+        assert s.count(a)>=1,(f,a[:90],s.count(a)); s=s.replace(a,b,1)
+    open(f,'w').write(s)
+K='kits/argonian-stilt-reed/'
+# ---- sheets
+ed('kits/core/sheets/beast.py',[
+("def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6):\n    \"\"\"A scraped skin seen close: creased, veined, mottled amber to raw red, thin places paler, with nicks from the knife. (colour, height, shine)\"\"\"",
+ "def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6, grain=0.):\n    \"\"\"A scraped skin seen close: creased, veined, mottled amber to raw red, thin places paler, with nicks from the knife. (colour, height, shine)\n    grain: 1 for the skin's own grain besides, hair holes and the net of creases between them, 2 to 5 mm.\"\"\""),
+("    z = .0006*mid+.0013*vein-.0050*soft+.0004*fine+.0035*broad\n    return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)",
+ """    z = .0006*mid+.0013*vein-.0050*soft+.0004*fine+.0035*broad
+    if grain:
+        hole = ease(N(31, 110, 250, .1), .9, 1.9)*(.45+.55*ease(N(32, 1.5, 9, 1.1), -.6, .9))
+        net = np.maximum(lines(33, 22, 90, .0016, .5), .8*lines(34, 40, 150, .0012, .4))*ease(N(35, 1., 7, 1.1), -.9, .8)
+        c = c*(1+grain*(.10*N(36, 90, 250, .3)-.34*hole-.30*net))[..., None].clip(.3, 1.5)
+        z = z-grain*(.0007*hole+.0008*net)
+    return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)"""),
+])
+s=open(K+'leviathan.py').read()
+i=s.index("def calm_bone("); j=s.index("def paint(n=2048)")
+s=s[:i]+'''def scarred(c, z, px, seed=3, cracks=9):
+    """What age adds to a sheet of old bone: pores in crowds and clean bone between, and a few cracks that go deep and fork, one lip of each in the light. (colour, height)"""
+    h, w = z.shape
+    k = w/px
+    N = lambda i, lo, hi, b=1.: field.noise(seed*173+i, lo*k, hi*k, b, shape=(w, w))[:h]
+    g = np.random.default_rng(seed*173)
+    crowd = ease(N(5, 1.2, 8, 1.1), .55, 1.5)
+    pit = ease(N(6, 22, 80, .3), .95, 2.0)*crowd
+    crack, lip = beast.fissures((h, w), [(g.uniform(0, w), g.uniform(.1, .9)*h, g.normal(0, .5)+math.pi*g.integers(0, 2), g.uniform(.6, 1.5)*px, g.uniform(.006, .010)*px) for _ in range(cracks)], seed+9, True, px)
+    lit = np.clip(lip-np.roll(lip, 3, 0)*.5, 0, 1)
+    return c*(1-.55*pit-.82*crack)[..., None]*(1+.30*lit)[..., None], z-.006*pit-.020*crack+.003*lip
+
+
+'''+s[j:]
+open(K+'leviathan.py','w').write(s)
+ed(K+'leviathan.py',[
+("calm_bone((j-i, n), n/4.)","beast.old_bone((j-i, n), n/4., seed=15, cracks=34)\n    C[i:j], H[i:j] = scarred(C[i:j], H[i:j], n/4.)"),
+("seed=9, cracks=30, grain=.35)","seed=9, cracks=30)"),
+("beast.rawhide((j-i, n), n/4., seed=6)","beast.rawhide((j-i, n), n/4., seed=6, grain=1.)"),
+# flutes over the roots
+("    jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])","    jaw = np.interp(u, [.70, .90, 1.02, WRAP], [0, 1., 1.1, .7])"),
+("(.105*roots(s)-.030)","(.125*roots(s)-.040)"),
+# cracks
+("    line, split = ([(*q[:-1], q[-1]*1.7) for q in Q] for Q in (line, split))\n","    line, split = ([(*q[:-1], q[-1]*a) for q in Q] for Q, a in ((line, 1.25), (split, 1.05)))\n    split += [(*at(g.uniform(.02, .98), g.uniform(.03, 1.)), g.uniform(0, 6.3), g.uniform(.25, .9)*px, g.uniform(1.5, 2.7)) for _ in range(46)]          # and hair cracks everywhere, that fork\n"),
+("    dark = .85*fc+.60*fs+.22*(l1+l2)\n","    dark = .80*fc+.60*fs\n    lit = np.clip((l1+l2)-.6*np.roll(l1+l2, 5, 0), 0, 1)          # one lip of each in the light\n"),
+])
+s=open(K+'leviathan.py').read()
+i=s.index("    pits = [(q+g.normal(0, .010)"); j=s.index("    # the bone runs up from each root in ribs")
+s=s[:i]+'''    #   holes of five sizes in crowds, none round, most of them shallow and brown with a worn rim: bone between the crowds is whole
+    SIZE = np.array([.0035, .006, .010, .016, .026])
+    crowds = [(.775, .66, .030, .070, 62), (.800, .78, .022, .035, 30), (.905, .66, .020, .060, 34), (.94, .84, .022, .050, 30), (.70, .78, .016, .030, 16), (.47, .875, .030, .022, 24), (.56, .90, .025, .025, 18), (.645, .90, .030, .022, 18), (.74, .93, .025, .022, 16),
+              (.84, .93, .030, .024, 24), (.42, .88, .020, .030, 16), (.30, .80, .018, .030, 12), (.14, .50, .020, .040, 14), (.60, .30, .030, .030, 10), (.33, .17, .030, .030, 10)]
+    pits = [(g.normal(q, a), g.normal(r, b), SIZE[g.choice(5, p=(.36, .30, .19, .11, .04))]*g.uniform(.8, 1.25)) for q, r, a, b, n_ in crowds for _ in range(n_)]
+    pits += [(q+g.normal(0, .009), g.uniform(.88, 1.0), g.uniform(.010, .024)) for q, _ in TEETH for _ in range(2)]+[(g.uniform(.02, .98), g.uniform(.05, 1.05), SIZE[g.choice(3)]) for _ in range(46)]
+    stain = np.zeros((h, n), 'f4')
+    for q, r, a in pits:
+        x, y = at(q, r)
+        k = int(a*px*3.6)+4
+        y0, y1, x0, x1 = max(0, int(y)-k), min(h, int(y)+k), max(0, int(x)-k), min(n, int(x)+k)
+        if y1 <= y0 or x1 <= x0:
+            continue
+        Y, X = np.mgrid[y0:y1, x0:x1]
+        X, Y = (X-x)/(a*px), (Y-y)*(ROUND/h*px)/(a*px)
+        w, e1, e2, e3, tip = g.uniform(0, 3.14), g.uniform(.70, 1.), g.uniform(0, 6.3), g.uniform(0, 6.3), g.uniform(-.3, .3)
+        X, Y = X*math.cos(w)+Y*math.sin(w), (Y*math.cos(w)-X*math.sin(w))/e1
+        t = np.arctan2(Y, X)
+        e = np.hypot(X, Y)*(1+.17*np.sin(2*t+e2)+.13*np.sin(3*t+e3)+.07*np.sin(5*t+e2*2))
+        b = np.clip(1-e**2, 0, 1)**.7*(1+tip*X).clip(.4, 1.6)          # a bowl, deeper to one side
+        deep = g.random() < (.06 if a < .009 else .24)
+        z[y0:y1, x0:x1] -= (1.0 if deep else .42)*a*b-.14*a*np.exp(-((e-1.2)/.30)**2)
+        if deep:
+            dark[y0:y1, x0:x1] = np.maximum(dark[y0:y1, x0:x1], .86*b.clip(0, 1)**.6)
+        stain[y0:y1, x0:x1] = np.maximum(stain[y0:y1, x0:x1], g.uniform(.45, .85)*np.exp(-(e/1.05)**3))
+        lit[y0:y1, x0:x1] = np.maximum(lit[y0:y1, x0:x1], .55*np.exp(-((e-1.25)/.22)**2)*(Y > 0))
+    c = mix(c, c*np.array([.46, .34, .23], 'f4'), stain)*(1+.42*lit)[..., None]
+'''+s[j:]
+open(K+'leviathan.py','w').write(s)
+ed(K+'leviathan.py',[
+("    z += .0009*up*face\n    dark += .04*ease(-up, .3, 1.6)*face","    z += .0016*up*face\n    dark += .12*ease(-up, .2, 1.6)*face"),
+("    moss = ease(broad+.8*N(4, 14, 320, .9, 1.), .55, 1.7)*np.clip(.25+.8*np.interp(u, [0, .25, .7, 1.], [.9, .35, .25, .9]), 0, 1)",
+ "    under = bell(s-.835, .055)*bell(u-.76, .13)+.8*bell(s-.47, .05)*bell(u-.86, .07)          # green where water drips from the nostril and from the eye\n    moss = np.clip(ease(broad+.8*N(4, 14, 320, .9, 1.), .55, 1.7)*np.clip(.25+.8*np.interp(u, [0, .25, .7, 1.], [1.1, .40, .25, .9]), 0, 1)+.9*under*ease(N(11, 10, 260, .9, 2.)+.5*broad, -.5, 1.1), 0, 1)"),
+])
+# ---- pelt fans
+ed('kits/core/lite/beasts.py',[
+("    for a, b, way, tall in fans:\n","    for a, b, way, tall, *more in fans:          # more: how far it runs in metres, how many folds to a round\n        far_, folds = (*more, 13)[:2] if more else (.62*min(w, h)+.10, 13)\n"),
+("np.cos(th*13+1.1*np.sin(r*4+a+b)+g.uniform(0, 6))*np.exp(-(r/(.62*min(w, h)+.10))**2)","np.cos(th*folds+1.1*np.sin(r*4+a+b)+g.uniform(0, 6))*np.exp(-(r/far_)**2)"),
+("(1-np.exp(-(r/.16)**2))\n    if calm","(1-np.exp(-(r/(.16 if not more else .05))**2))\n    if calm"),
+("faces=(True, True), size=1.):\n    \"\"\"One joint of a great","faces=(True, True), size=1., sharp=.30):\n    \"\"\"One joint of a great"),
+("deep=r*.22, dark=.72, sharp=.30, seed=seed, size=size)","deep=r*.22, dark=.72, sharp=sharp, seed=seed, size=size)"),
+])
+# ---- bone.py: back to the walls, seams and hides that stood at 94
+old=subprocess.check_output(['git','show','20913c758:'+K+'bone.py'],text=True)
+line=lambda t,src: next(l for l in src.split('\n') if t in l)
+ed(K+'bone.py',[
+(line("    smoke = np.array([[pick(lump",open(K+'bone.py').read()),line("    smoke = np.array([[pick(lump",old)),
+('beasts.skin(m, P, old, "wide", even=True, out','beasts.skin(m, P, old, "wide", out'),
+('beasts.skin(m, np.array(G), old, "wide", even=True, out=(-1','beasts.skin(m, np.array(G), old, "old", out=(-1'),
+('beasts.skin(m, np.array(P), leviathan.OLD, "wide", even=True, up=.5, out','beasts.skin(m, np.array(P), leviathan.OLD, "old", out'),
+("""            from lite import drape          # a lip where two skins meet, drawn in at each stitch, and thongs over it
+            drape.seam(far, L_, N_, REED, every*1.15, across*2.3, r_*1.15, .014, np.array([.66, .46, .30])*(1. if j < 5 else .85), .30, seed=j+s*7+20)
+""",line("            worked.seam(far, L_, L_, N_",old)+"\n"),
+# a dark line low down, where damp climbs
+("    beasts.skin(m, P, old, \"wide\", out","    wet = np.clip((.95-P[..., 2])/.75+.35*smoke, 0, 1)[..., None]          # damp climbs it from the floor\n    beasts.skin(m, P, old, \"wide\", out"),
+("tone=c[..., None]*np.array([.58, .485, .375])*(1-np","tone=(1-wet*np.array([.42, .50, .58]))*c[..., None]*np.array([.58, .485, .375])*(1-np"),
+# hides
+("sag=.034, pull=0., fold=.019, thick=.012, cell=.052, eyes=False, hem=False, fans=fan[name]","sag=.030, pull=0., fold=.014, thick=.018, cell=.046, eyes=False, hem=False, fans=fan[name]+tuple(gather(i, s))"),
+("        made = {}\n        for i, (name, K) in enumerate(skins.items()):\n            def tone(p, i=i, s=s):","""        made = {}
+
+        def gather(i, s):          # short folds that run in from the lashings
+            e = chance(("gather", i, s))
+            for side, n_ in enumerate((4, 3, 4, 3)):
+                for j in range(n_):
+                    q_ = (j+e.uniform(.25, .75))/n_
+                    a_, b_ = ((q_, 0), (1, q_), (1-q_, 1), (0, 1-q_))[side]
+                    yield a_, b_, (1.57, 3.14, -1.57, 0.)[side]+e.uniform(-.5, .5), e.uniform(.022, .040), e.uniform(.20, .38), e.choice((8, 9, 10))
+        for i, (name, K) in enumerate(skins.items()):
+            def tone(p, i=i, s=s):"""),
+# loose corner
+("        L0, N0 = along(sk[\"E\"][3], sk[\"E\"][2])          # one seam gave","""        la, _n = along(sk["C"][0], sk["C"][1])          # and its corner has come off its thongs: it hangs, curled, its cut edge to the room
+        la = la[26:]
+        flap = lambda a, b, s=s: la[int(round(a*(len(la)-1)))]*1.+V(.05*b*b, -s*(.035+.10*math.sin(b*2.4)+.03*b*math.sin(7*a+2)), -(.05+.20*a)*b*(1+.15*math.sin(9*a)))
+        beasts.pelt(far, flap, ((0, 0), (1, 0), (1, 1), (.25, 1)), V(0, -s, -.1), old, "raw", (0, 0, 0, 0), sag=0., pull=0., fold=.010, thick=.014, cell=.05, col=np.array([.40, .32, .27]), seed=s+71, eyes=False, back=.55)
+        L0, N0 = along(sk["E"][3], sk["E"][2])          # one seam gave"""),
+# crown: rims and turns
+("    fat = np.array([.60, .97, 1.07, 1.10, 1.0, .90, .85, .84, .86, .80])","    fat = np.array([.60, 1.02, 1.17, 1.19, 1.03, .88, .82, .82, .90, .84])"),
+("    dark = np.array([.10, .55, .95, 1., .92, .80, .66, .46, .24, .10])","    dark = np.array([.08, .50, .95, 1., .80, .62, .56, .46, .30, .10])"),
+("range((4, 2, 3, 3)[i % 4])","range((7, 4, 6, 5)[i % 4])"),
+("            sag = e.uniform(.02, .09)\n            lean_ = e.uniform(-.06, .06)","            sag = e.uniform(.02, .07)+.045*(j % 3)\n            lean_ = e.uniform(-.13, .13)"),
+("V(x-L*(.52-.10*j)+lean_*t, k*1.26*math.sin(t*1.5), roof(x-L*.5)+.0-k*1.17*","V(x-L*(.56-.085*j)+lean_*t, k*1.34*math.sin(t*1.5), roof(x-L*.5)+.0-k*1.25*"),
+("for t in T], .0205, REED, sides=5","for t in T], .0175, REED, sides=4"),
+# mats
+("    d = pitch or max(.0235, math.sqrt(4*w*l/(4700 if near else 1500)))","    d = pitch or max(.0210, math.sqrt(4*w*l/(5250 if near else 1500)))"),
+("a, b = .012+g.gamma(1.6, .018), .012+g.gamma(1.6, .018)","a, b = .016+g.gamma(1.5, .034), .016+g.gamma(1.5, .034)"),
+("        half = d*g.uniform(.33, .43)*np","        half = d*g.uniform(.25, .49)*np"),
+("*worn(x, y)*g.uniform(.66, 1.25)","*worn(x, y)*g.uniform(.52, 1.38)"),
+# spine
+('V(x, 0, 0), (1, .03*math.sin(i*2.3+seed), .04*math.sin(i*1.7+seed)), Z, r*.86, l/n*.86, 905,','V(x, 0, 0), (1, .03*math.sin(i*2.3+seed), .04*math.sin(i*1.7+seed)), Z, r*.90, l/n*.84, 905 if part == "all" else 1420,'),
+("def spine(l=4.8, r=.42, seed=0, spikes=True, walk=True, down=0.):","def spine(l=4.8, r=.42, seed=0, spikes=True, walk=True, down=0., part=\"all\"):"),
+])
