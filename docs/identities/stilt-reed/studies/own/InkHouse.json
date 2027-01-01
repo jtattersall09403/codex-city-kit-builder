@@ -1,0 +1,498 @@
+{
+ "renders": [
+  "InkHouse.jpg",
+  "InkHouse-room-counter.jpg",
+  "InkHouse-room-above.jpg",
+  "InkHouse-left.jpg",
+  "InkHouse-right.jpg"
+ ],
+ "renders_sha": [
+  "6930a861cd967d9cb05829d38092fcbc88444d3bc4b2b6bf7b4ccad0c0389923",
+  "78bec6480e7bd3d6915b02b5cff5269bc1c09c80aae25e286e258610ebb98dd4",
+  "beccb12c99a69b383b26575fddc7e0f76ceb862e9fff2b2ea30c873b63ce8a5a",
+  "a40330e0d99185065aea7482f69da0427dba69073e8edb3a30be886abcb188ac",
+  "538288ad4bebf7aa198c92976242d2d3377a06c7d3092c38d38f6f11c86083ee"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 88,
+   "says": "Fine chart marks, pegged braces, lamp and mat fringe carry much of the study's craft. Broken pattern across the largest work surface facing the customer and uniformly cut stair edges fall below its worn, layered carpentry."
+  },
+  {
+   "render": 2,
+   "score": 91,
+   "says": "Convincing iron links, door fittings, slat cords and tread end grain. Broad bare shelf and wall under the stair and thin angular hanks give less sense of working stock than the study's loaded tables and coiled lines."
+  },
+  {
+   "render": 3,
+   "score": 94,
+   "says": "Roof ribs, lashings, lamp chain, bedside blind, rug and well-spaced writing goods give depth throughout. Shelf pottery repeats a few simple profiles and the wall around it has less worked surface detail than the study's decorated plaster."
+  },
+  {
+   "render": 4,
+   "score": 88,
+   "says": "Pinned chart, mallet ties, lamp cage and individually bound blind stand up close. The offset flat panel pattern across most of the foreground undermines the crafted edges and joints expected of a working counter."
+  },
+  {
+   "render": 5,
+   "score": 86,
+   "says": "Slats, lamp and rope binding above the stair show layered construction. The coarse angles of the hanging lines, cut pattern on the counter and little variation in tread edges are especially exposed here."
+  }
+ ],
+ "squares": [
+  {
+   "render": 1,
+   "square": "A1",
+   "shows": "Diagonal timber, slim upright, pegged top of chart against plaster.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A2",
+   "shows": "Ceiling boards above bound beam, pegged brace and chain.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A3",
+   "shows": "Stair opening trimmed in timber with visible end grain and lashing.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "A4",
+   "shows": "Joist crossing the right wall plate over a cracked plaster bay.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B1",
+   "shows": "Turned-out chart, fine coastal marks and compass lines near exposed brick.",
+   "wrong": [],
+   "small": [
+    "Binding makes hard bends near bottom corner."
+   ]
+  },
+  {
+   "render": 1,
+   "square": "B2",
+   "shows": "Hanging tools, iron lamp, patterned case and rolls spread across counter.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B3",
+   "shows": "Corded slats over window, urn beside open steps, second roll and pot.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "B4",
+   "shows": "Tread ends beside cracked wall and edge of hanging cord.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C1",
+   "shows": "Weathered plaster worn down to brick beside floor planks.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C2",
+   "shows": "Mat fringe on dark boards facing broad cream counter front.",
+   "wrong": [
+    "Hexagons cut off and restart across the middle of the front, like mismatched wallpaper."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C3",
+   "shows": "Right edge of counter, clear boards to stair and striped mat.",
+   "wrong": [
+    "Pattern jumps at the horizontal join all the way to the end."
+   ],
+   "small": []
+  },
+  {
+   "render": 1,
+   "square": "C4",
+   "shows": "Two stair treads meeting right stringer, post at wall base.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A1",
+   "shows": "Lashing at stair head, tread ends with growth rings.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A2",
+   "shows": "Linked rings and pitted metal cap above lantern ribs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A3",
+   "shows": "Joists and pegged diagonal with wraps at beam.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "A4",
+   "shows": "Dark wall plate above edge of map and a vertical timber.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B1",
+   "shows": "Stair side showing grain on rungs and sloping rail.",
+   "wrong": [],
+   "small": [
+    "Very similar end grain on successive steps."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "B2",
+   "shows": "Coils on pegs near door, lamp bottom and tied roll by stair.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B3",
+   "shows": "Braced plank door with iron pull, framed blind and large roll.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "B4",
+   "shows": "Chart standing proud of wall beside flaked plaster and wood strip.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C1",
+   "shows": "Separated dark floorboards, worn wall base and sliver of orange jar.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C2",
+   "shows": "Open counter shelf spanning to left post at stair foot.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 2,
+   "square": "C3",
+   "shows": "Roll band meets wood top over long bare return shelf.",
+   "wrong": [],
+   "small": [
+    "Shelf has little sign of use."
+   ]
+  },
+  {
+   "render": 2,
+   "square": "C4",
+   "shows": "Counter end at plaster, vertical wood trim and floor.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A1",
+   "shows": "Roof boards against plate, rope at post, two pottery necks.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A2",
+   "shows": "Lantern hung from round metal fitting by individual links.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A3",
+   "shows": "Fanning rafters on horizontal beam above patterned hanging.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "A4",
+   "shows": "Rope turns around joined beams with dark pegs in brace.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B1",
+   "shows": "Pair of yellow flasks and red pot on bracket shelf above plaster.",
+   "wrong": [],
+   "small": [
+    "Matching flask silhouettes look scaled from one model."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "B2",
+   "shows": "Bed foot below lantern with wall shelf holding bowls.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B3",
+   "shows": "Bed against end wall, hanging above, cupboard beside blind with dish.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "B4",
+   "shows": "Cupboard end under large worn patches on two walls.",
+   "wrong": [],
+   "small": [
+    "Similar brick patches align around corner."
+   ]
+  },
+  {
+   "render": 3,
+   "square": "C1",
+   "shows": "Skirting at floor beside lit table edge and thin stick.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C2",
+   "shows": "Two bound rolls set apart with small vessels along far desk edge.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C3",
+   "shows": "Candle dish supported on desk corner next to woven mat.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 3,
+   "square": "C4",
+   "shows": "Open stair head beside table and visible bound joint below.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A1",
+   "shows": "Pinned chart with marked coastline and worn margins.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A2",
+   "shows": "Bare plaster between slim post and brace above rack.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A3",
+   "shows": "Lamp chain anchored to cross member, lashing and tool loops nearby.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "A4",
+   "shows": "Cracked plaster and exposed spot above window and hanging loops.",
+   "wrong": [],
+   "small": [
+    "Abrupt vertical cut on right edge of brown chip."
+   ]
+  },
+  {
+   "render": 4,
+   "square": "B1",
+   "shows": "Fine radial lines and checked scale above curling chart hem.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B2",
+   "shows": "Chart corner by exposed brick, mallet and tongs over counter end.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B3",
+   "shows": "Tool tips, roll and inkwell in front of patterned storage.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "B4",
+   "shows": "Bound reed slats and projecting sill over small roll and pointed stick.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C1",
+   "shows": "Cracks in plaster beneath chart.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C2",
+   "shows": "Post foot near brickwork, narrow space at counter side.",
+   "wrong": [
+    "Counter pattern breaks partway down."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C3",
+   "shows": "Pale polygon pattern below worktop fills view.",
+   "wrong": [
+    "Clean straight seam cuts diagonally in perspective across rows of cells with offset outlines."
+   ],
+   "small": []
+  },
+  {
+   "render": 4,
+   "square": "C4",
+   "shows": "Overhanging timber top, right panel end and planks toward urn.",
+   "wrong": [
+    "Mismatch continues to the right edge of the counter."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A1",
+   "shows": "Lantern cage with rings in front of woven case.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A2",
+   "shows": "Beam ends above crack and blind header by top steps.",
+   "wrong": [],
+   "small": [
+    "Chip above window has conspicuously straight right edge."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "A3",
+   "shows": "Bound joint and pegged brace next to upper rungs.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "A4",
+   "shows": "Cord loops draped over pegs by wall upright.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B1",
+   "shows": "Rolls and little pot before shelves with patterned backing.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B2",
+   "shows": "Slat ties and weathered sill above worktop end and urn shoulder.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "B3",
+   "shows": "Open stair with broad treads across two stringers.",
+   "wrong": [],
+   "small": [
+    "Front edges have little tread wear."
+   ]
+  },
+  {
+   "render": 5,
+   "square": "B4",
+   "shows": "Two rope hanks with dangling ends against plaster.",
+   "wrong": [
+    "Coils bend in sharp straight segments to points like wire frames."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C1",
+   "shows": "Close view of pale cells on counter beneath plank top.",
+   "wrong": [
+    "Cell outlines cut off abruptly across the lower portion."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C2",
+   "shows": "End of counter and urn base on wide floorboards.",
+   "wrong": [
+    "Broken alignment continues to end panel."
+   ],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C3",
+   "shows": "Lower treads in stringers with plaster visible through gaps.",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 5,
+   "square": "C4",
+   "shows": "Ends of steps at cracked plaster bay and upright.",
+   "wrong": [],
+   "small": []
+  }
+ ],
+ "enough": "Entry covers the lower room, floor and stair feet. Reverse counter view covers door, hanks and shelf. Upstairs shows roof framing, bed, shelf, desk and landing. Left and right approaches enlarge chart, tools, lamp, blind, counter face, stair joints and urn."
+}

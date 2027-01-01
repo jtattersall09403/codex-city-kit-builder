@@ -39,7 +39,7 @@ def make(k):
     r.zone("A",(-w+.1,-d+.1,0),(w-.1,d-.1,h.high-.15))
     r.windows(h)
     if shop:
-        r.shell("LakeTread",lambda:frame.stair(2.6,2.06,.9,COAST,"",seed=9),(1.42,-.14,0),math.pi/2)
+        r.shell("LakeTread",lake.shop_stair,(1.42,-.14,0),math.pi/2)
         r.zone("B",(-2.,-2.6,2.6),(2.,2.6,5.3))
         r.held("bed","saxhleel bed","bed",W("w",.68,"B"),"above the stock",user=owner,must=True)
         r.held("strong","small chest","container",W("e",.81 if i==0 else .67,"B"),"the day's takings",contents="valuables",lock=3,owner=owner)
@@ -61,6 +61,7 @@ def make(k):
         r.view("door",(.15,-2.33,1.66),(-.32,1.27,1.18),14)
         r.view("counter",(-1.4,2.13,1.66),(.66,-1.86,1.02),14)
         r.view("above",(1.45,-2.24,4.3),(-1.4,1.1,3.42),14)
+        r.view("desk",(-1.55,2.05,4.18),(.07,-1.95,3.67),15)
         length,pos,yaw = 1.7,(-.75,.55,0),0.
     elif inn:
         length,pos,yaw = 3.2,(.86,.93,0),0.
@@ -94,7 +95,7 @@ def make(k):
         r.held("rope","rope coil","store",W("e",.25),"a short line")
         r.view("door",(.02,-1.83,1.65),(-.1,.86,1.15),13)
         r.view("gear",(1.45,1.56,1.65),(-.68,-.62,.95),14)
-    r.built("counter","top","LakeBar"+str(i),lambda:gear.counter(length,.62,COAST,i,("mat","shell","plank")[i%3]),pos,yaw,(length,.62,.95))
+    r.built("counter","top","LakeBar"+str(i),lambda:lake.shop_counter(i) if shop else gear.counter(length,.62,COAST,i,("mat","shell","plank")[i%3]),pos,yaw,(length,.62,.95))
     r.goods("wares",dict(on="counter"),"kitchen" if inn else "for sale",items,wares,amount="full")
     return r
 
@@ -123,7 +124,7 @@ def dress_room(r):
         d("Curtain",lambda:finery.curtain(1.66,1.34,seed=i),(0,-2.51,4.78),math.pi)
         d("MatTop",lambda:lodge.canemat(1.12,1.93,i),(.12,.16,2.615))
         d("Shelf",lambda:hang.shelf(1.2,i,COAST),(-1.97,-1.21,4.28),math.pi/2)
-        d("Hanks",lambda:lodge.hanks(seed=i),(1.97,-1.07,1.85),-math.pi/2)
+        d("Hanks",lambda:lodge.hanks(n=4,seed=i,segments=23,sinkers=1,long=(.35,.72)),(1.97,-1.07,1.85),-math.pi/2)
     elif i==6:
         d("Mat",lambda:lodge.rug(2.42,1.18,21),(.44,-.53,.015))
         d("Chart",lambda:lodge.chart(1.42,seed=31),(0,2.57,0))

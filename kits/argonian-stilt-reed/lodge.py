@@ -267,7 +267,7 @@ def chart(w=.95, h=None, up=1.55, seed=0):
     return m
 
 
-def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0, thick=1.):
+def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0, thick=1., segments=12):
     """A rail of pegs, and on them what a river house has most of: lines made up in hanks, tarred and bare, thick and thin, close enough to touch. sinkers: how many carry a lead."""
     m = Mesh()
     R = chance(("hanks", seed))
@@ -279,7 +279,7 @@ def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0, thick=1.):
         c = np.array(R.choice(((.95, .80, .56), (.72, .58, .40), (.46, .36, .28), (.86, .66, .44))))*R.uniform(.8, 1.05)
         if thick != 1:          # stout lines are new ones, pale
             c = np.array([1.05, 1., .88])*(.72+.28*(i % 3)/2)
-        hang.loop(m, V(x, -.040, up+.006), L, min(w/n*.46, .075), 5 if t < .008 else 4, t, c, seed*11+i, True, R.uniform(.05, .22))
+        hang.loop(m, V(x, -.040, up+.006), L, min(w/n*.46, .075), 5 if t < .008 else 4, t, c, seed*11+i, True, R.uniform(.05, .22), segments)
         if i < sinkers:
             q = V(x+R.uniform(-.02, .02), -.085, up-L-R.uniform(.08, .16))
             craft.rope(m, [V(x, -.085, up-L*.8), q], .0035, REED, sides=3, tail=False)

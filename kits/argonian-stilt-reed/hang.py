@@ -1321,11 +1321,11 @@ def coil(r=.26, n=5, t=.022, seed=0, col=1.):
     return m
 
 
-def loop(m, at, long=.5, r=.10, n=6, t=.012, col=1., seed=0, tie=True, tail=.25):
+def loop(m, at, long=.5, r=.10, n=6, t=.012, col=1., seed=0, tie=True, tail=.25, segments=12):
     """Line made up for a peg at `at`: turns of their own length and width, each hung over the peg and lying on the last, a few round their neck, an end that hangs. Nothing in it is a ring."""
     R = chance(("loop", seed))
     at, P = V(*at), []
-    p, k = R.uniform(0, 6), 12
+    p, k = R.uniform(0, 6), segments
     L = [long*R.uniform(.86, 1.10) for _ in range(n+1)]
     W = [r*R.uniform(.72, 1.15) for _ in range(n+1)]
     D = [R.uniform(-.018, .018) for _ in range(n+1)]

@@ -2,7 +2,7 @@
 
 All 17 inherited passes stand. HullHouse passed again after the line moved. AleHouse passed the new lake study.
 
-In hand, The 460 MB snapshot is on export/show-stilt-reed. SaltHouse has five new views from the full build. The shelf-only change to CraneHouse is rebuilding. Next read shop views and redraw CraneHouse after verifying support.
+In hand, SaltHouse scored 96 and 95.7 but is reopened for the beam seen at SailHouse. InkHouse scored 86 to 94 and SailHouse 90 to 96. lake.py now frames the counters and stair. Five placement checks and the CraneHouse layout pass. Next full build to export the shared correction, redraw the new desk angles and crane, read outside.
 
 ## For the lead
 

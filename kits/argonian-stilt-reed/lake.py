@@ -255,9 +255,18 @@ def lintels(h):
         level = (floor+1)*h.high
         for a,b in zip(h.plan,h.plan[1:]+h.plan[:1]):
             craft.member(m,V(*a,level-.08),V(*b,level-.08),.33,.27,DARK,"beam1",seed=floor)
+        # Carry the cut tie on a trimmer just west of the open stair.
+        opening = h.up if floor==0 and h.floors>1 else None
+        if opening:
+            west,lo,east,hi = opening
+            craft.member(m,(west-.08,-d,level-.12),(west-.08,d,level-.12),.16,.23,DARK,"beam0")
         for y in (-d*.46,d*.46):
-            craft.member(m,(-w,y,level-.12),(w,y,level-.12),.17,.21,WOOD,"beam0",seed=floor)
-            for sign in (-1,1):
+            cut = opening and lo-.1 < y < hi+.1
+            stop = west-.08 if cut else w
+            craft.member(m,(-w,y,level-.12),(stop,y,level-.12),.17,.21,WOOD,"beam0",seed=floor)
+            if cut:
+                weave.lash(m,(stop,y,level-.12),(0,1,0),.143,n=4,rope=.011)
+            for sign in ((-1,) if cut else (-1,1)):
                 p = V(sign*(w-.07),y,level-.83)
                 q = V(sign*(w-.76),y,level-.12)
                 craft.member(m,p,q,.14,.16,WOOD,"beam1",seed=floor)
@@ -297,4 +306,38 @@ def hatch_frame(hole):
             craft.member(m,(*p,-.19),(*p,-1.63),.085,.096,DARK,"beam1",seed=i)
             craft.member(m,(*p,.045),(*p,-.34),.082,.14,WOOD,"beam1",seed=i)
             weave.lash(m,(*p,-.46),Z,.069,n=5,rope=.013)
+    return m
+
+
+def shop_stair():
+    """Pin the treads to the strings. One handhold on the open side of the stair."""
+    run,rise=2.06,2.6
+    m = frame.stair(rise,run,.9,COAST,"n",seed=9,nosing=True)
+    n=round(rise/.24)
+    for i in range(1,n):
+        x,z=run*(i-.5)/n+.04,rise*i/n
+        for y in (-.4,.4):
+            works.pole(m,(x,y,z-.085),(x,y,z+.012),.018,DARK,sides=7)
+    return m
+
+
+def shop_counter(i):
+    """A split timber frame holding the panels, a rail across the skin join and stock on the inside."""
+    import gear, hang
+    m = gear.counter(1.7,.62,COAST,i,("mat","shell","plank")[i%3])
+    for x in (-.826,.826):
+        craft.member(m,(x,-.33,.012),(x,-.33,.91),.068,.074,DARK,"beam1",seed=i)
+    for z in (.072,.455,.858):
+        # Follow the bow of two sewn skins under the middle binding.
+        for a,b in zip((-.84,-.42,0,.42),(-.42,0,.42,.84)):
+            def edge(x):
+                return V(x,-.332-(.032*(1-(x/.85)**2) if i%3==1 and z==.455 else 0),z)
+            craft.member(m,edge(a),edge(b),.06,.061,WOOD,"beam1",seed=i)
+        for x in (-.827,.827):
+            works.pole(m,(x,-.34,z),(x,-.375,z),.016,DARK,sides=7)
+        if i%3==1:
+            for side in (-1,1):
+                craft.member(m,(side*.879,-.33,z),(side*.879,.31,z),.071,.061,WOOD,"beam0",seed=i)
+    for j,k in enumerate(("stack","cup","jar","gourd")):
+        m.add(hang.pot(k,.073,i*11+j),(-.57+.225*j,.12,.472))
     return m

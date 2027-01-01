@@ -1,0 +1,183 @@
+{
+ "leave": "The distant jungle, water surface and boat carrying the eye. Vary the matching shop fronts and connect the stair to the tavern. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only. Open water and landscape. Held furniture and goods use measurement proxies, judged for placement only.",
+ "study_sha": "197e6859fd803894e30ad46b6ff6e31f15b41283bf5d7fb7c9df00b523b2ddfb",
+ "renders": [
+  "SaltHouse.jpg",
+  "SaltHouse-left.jpg",
+  "SaltHouse-right.jpg",
+  "SaltHouse-room-counter.jpg",
+  "SaltHouse-room-above.jpg"
+ ],
+ "renders_sha": [
+  "94e23dccf3fb898183f8ea4dfb2a84a6662dd2afc8b7f7dc90ca7c0602b2a55b",
+  "723a99b5defe6aea848bd6820028ab5721a63de708102c6633e2ad7c78907411",
+  "5b3336d054f9662cccbdc54d6971c41b942fa4c9c20c37702bbfd1f6342d9e20",
+  "20e92c2b71e3f363fd028a458fc57c77acd2f9af3f0fbc8f8b250039584a4b60",
+  "f2abe3915e82eb5ffd5f80c2cba5d0f30f76685237fa312c40237367825d20dc"
+ ],
+ "whole": {
+  "score": 96,
+  "says": "The chart, hanging tools, linked lamps, blind cords and bound frame match the quay in workmanship. The loft has a well-stocked desk and shelf. The stair is simpler and rope loops more angular."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Low pitched roof with tile courses, ridge finial and projecting timbers",
+   "ours": [
+    4,
+    0,
+    10,
+    3
+   ],
+   "render": 5,
+   "there": "Radiating rafters meet rope-bound beam under pitched planking",
+   "says": "Fine joint depth and board courses carry the roof. Tile edges have more varied relief.",
+   "score": 95
+  },
+  {
+   "square": "A2",
+   "shows": "Aged plaster and painted shell bands around shuttered windows",
+   "ours": [
+    0,
+    1,
+    4,
+    9
+   ],
+   "render": 2,
+   "there": "Torn chart on cracked ochre wall with exposed masonry",
+   "says": "Fine line work, curved pinned edge and pits through plaster equal the painted wall in detail.",
+   "score": 99
+  },
+  {
+   "square": "A3",
+   "shows": "Half-drawn woven shades within layered timber window trim",
+   "ours": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "render": 3,
+   "there": "Separate canes with loops and two weighted pulls inside worn frame",
+   "says": "Excellent cord detail and depth. Outer edges of reedwork are tidier and more regular.",
+   "score": 98
+  },
+  {
+   "square": "A4",
+   "shows": "Diagonal crane timbers with bound pivots and hanging iron gear",
+   "ours": [
+    4,
+    0,
+    6,
+    5
+   ],
+   "render": 2,
+   "there": "Pegged diagonal, tight lashings and a rack of individually suspended tools",
+   "says": "Tool ties supply the small detail of the pulley work. A few metal edges are straighter.",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "Caged lamps hung under richly dressed shop opening",
+   "ours": [
+    3,
+    0,
+    5,
+    5
+   ],
+   "render": 4,
+   "there": "Iron cage with linked suspension, peaked cap and inner upright",
+   "says": "Metal reflections, separate bands and linked support fully match the pierced lit cages.",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "Sloped stair with posts, rail, steps and landing beams",
+   "ours": [
+    0,
+    0,
+    4,
+    8
+   ],
+   "render": 4,
+   "there": "Open stair in profile showing split ends over thick inclined stringers",
+   "says": "End grain is convincing. The uninterrupted stringer lacks the secondary joinery and edge variation of the landing rail.",
+   "score": 89
+  },
+  {
+   "square": "B3",
+   "shows": "Trading table, jars and goods over heavy plank decking",
+   "ours": [
+    2,
+    4,
+    7,
+    10
+   ],
+   "render": 1,
+   "there": "Counter with separated goods above plank floor and fringed runner",
+   "says": "Clear working surface and convincing wear and fiber detail. Goods are more sparsely grouped than on the quay.",
+   "score": 95
+  },
+  {
+   "square": "B4",
+   "shows": "Splayed braces pegged into beam and rope-bound pier beside lamps",
+   "ours": [
+    7,
+    0,
+    10,
+    4
+   ],
+   "render": 5,
+   "there": "Two dark pegs through diagonal knee beneath rope-wrapped beam",
+   "says": "Strong overlaps, strand twist and readable fastening match the pier brace closely.",
+   "score": 99
+  },
+  {
+   "square": "C1",
+   "shows": "Forest of root feet with moss and floating lily pads",
+   "ours": null,
+   "render": 1,
+   "there": "Landscape only",
+   "says": "Water and free root growth outside the building are excluded.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Landing edge with steps, mooring posts and large basket",
+   "ours": [
+    3,
+    4,
+    8,
+    10
+   ],
+   "render": 3,
+   "there": "Stair foot and deck with large urn off the walking line",
+   "says": "Clear placement and worn plank joints. Tread noses have less irregular wear than the landing.",
+   "score": 94
+  },
+  {
+   "square": "C3",
+   "shows": "Tether line looped from canoe to small landing post",
+   "ours": [
+    3,
+    3,
+    4,
+    6
+   ],
+   "render": 4,
+   "there": "Different lengths of coiled line hanging from wall pegs",
+   "says": "Individual windings are readable but lower loops bend more sharply than the weighted mooring line.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "Mossy root feet in lake among lily pads",
+   "ours": null,
+   "render": 1,
+   "there": "Landscape only",
+   "says": "Open water and distant wetland trees are excluded.",
+   "score": null
+  }
+ ],
+ "whole_sha": "f4a22b60fb496e26ea1dd2da89b8c1507808c46a37adcb4ab1654ac8901e7a4f"
+}
