@@ -665,7 +665,7 @@ def RoseHouse(r):
     d("Tray", lambda: trove.tray(.38, .27, 2), (-.86, .72, .95), .06, "a sorting tray")
     d.lay("in-tray", (-.86, .72, .966), .06, .33, .22, "for sale", ["coin", "gem garnet", "coin leg", "coin", "gem emerald", "coin", "teeth"], "what came up this week, not priced yet", "full")
 
-    d("HangB", lambda: hang.hanging(.8, 1.2, "rose", 1.1, 5), (-1.98, -1.35, 2.6+1.88), W, "a cloth over her stock")
+    d("HangB", lambda: hang.hanging(.8, 1.2, "rose", 1.1, 5), (-1.98, -1.99, 2.6+1.88), W, "a cloth over her stock")
     d("LineB", lambda: hang.line(1.4, ["joint", "feather"], 4, 8, False, .1), (.2, 2.62, 2.6+2.25), N, "shells")
 
 
@@ -740,6 +740,10 @@ def Vault(r):
     d("MossA", lambda: hang.roots(1.6, 12, .5, 7), (0, 1.5, -.42), 0, "weed under the floor")
 
 
+# Turn the flue into the space between the first two laths, clear of the hip.
+ROOF_STOVE = lodge.parted(lambda: lodge.range_(.85, .58, .70, 3.1, (-.25, -.40), 3), ("SrBrick", "SrClay"))
+
+
 def RoofHouse(r):
     d = D(r, harbour.ROOF_IN)
     d("Straw0", lambda: house.straw(harbour.ROOF_IN, 14., lambda p: True), (0, 0, 0), 0, "straws that have worked loose overhead")
@@ -775,7 +779,7 @@ def RoofHouse(r):
     for i, (x, y) in enumerate(((2.22, .27), (-.24, 2.33), (.01, 2.33), (.27, 2.33))):
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.04], tall=(.40, .36, .30, .38)[i], turn=i*1.3, why="what grows on a pilot's sill"))
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-b{i}", at=[x+.02, y-.01, 1.03], tall=(.28, .25, .34, .26)[i], turn=i*1.3+2.1, why="and more of it in the same pot"))
-    d("StoveBrick", lodge.parted(lambda: lodge.range_(.85, .58, .70, 3.1, (0, -.15), 3), ("SrBrick", "SrClay"))[1], (1.86, -1.86, 0), -P2, "the brick it stands in")
+    d("StoveBrick", ROOF_STOVE[1], (1.86, -1.86, 0), -P2, "the brick it stands in")
     d("Boat", lambda: hang.sailboat(.50, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
     d("Wood", lambda: lodge.splitlogs(.46, .40, 3, 4), (2.02, -1.14, 0), E, "split wood for the stove")
     d("Kindling", lambda: lodge.kindling(.42, 26, 2), (1.34, -1.36, 0), .5, "kindling, dropped where it is wanted")

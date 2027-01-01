@@ -514,7 +514,7 @@ def RoofHouse():
     r.held("table", "round table", "table", W("e", .55), "by the window that looks on the harbour")
     r.held("stool-1", "stool", "seat", A("table", "front", .06), "hers", user="the pilot")
     r.held("chest", "household chest", "container", W("w", .52), "clothes, a brass glass and a pilot's licence", contents="household", owner="the pilot", lock=1)
-    r.built("burner", "hearth", "StoveRoof", lodge.parted(lambda: lodge.range_(.85, .58, .70, 3.1, (0, -.15), 3), ("SrBrick", "SrClay"))[0], (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
+    r.built("burner", "hearth", "StoveRoof", dress.ROOF_STOVE[0], (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
     r.held("jar", "tall jar", "store", W("w", .06), "sweet water, carried up")
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd", "bowl", "fork", "hammer", "chisel", "beaker#2", "leather strips", "iron dagger", "nail", "hinge"], "snapper, a gourd, one beaker, and what she was mending with", amount="full")
