@@ -15,13 +15,13 @@ import numpy as np
 import shapely as sh
 
 
-def tile(look, store=None, fine=True, n=2048, sheet=True):
+def tile(look, store=None, fine=True, n=2048, sheet=True, coarse=1.):
     """The mesh of one repeat of a sheet of stones: {x [n,2] 0 to 1 across and up, d metres out, lit 0 to 1, t triangles}.
     sheet=False: the look gives the cracks alone, and the face wears a sheet that has none (a rock scan): living rock, broken along its joints into slabs that stand and lean (`proud`, `tilt`, `deep`)."""
     p = Path(store) if store else None
     if p and p.exists():
         q = np.load(p)
-        if str(q['look']) == repr((look, fine, sheet, 5)): return {k: q[k] for k in ('x', 'd', 'lit', 't')}
+        if str(q['look']) == repr((look, fine, sheet, 9)+((coarse,) if coarse != 1 else ())): return {k: q[k] for k in ('x', 'd', 'lit', 't')}
     from scipy.ndimage import gaussian_filter
     from scipy.spatial import Delaunay, cKDTree
     from sheets import masonry
@@ -46,27 +46,29 @@ def tile(look, store=None, fine=True, n=2048, sheet=True):
                 j = T.query_ball_point(q[i] % 1, near/M); keep[j] = False; keep[i] = True
         return q[keep]
     px = lambda w: (np.argwhere(w)[:, ::-1]+1.)/n
-    J = spread(px(kinds >= 3), .04 if fine else .09); E = spread(px(kinds == 2), .105 if fine and sheet else .19 if fine else .30, J); joints = np.concatenate([J, E]); X.append(joints); K.append(np.zeros(len(joints)))
+    J = spread(px(kinds >= 3), .035 if fine else .08*coarse); E = spread(px(kinds == 2), (.095 if fine and sheet else .19 if fine else .30)*coarse, J); joints = np.concatenate([J, E]); X.append(joints); K.append(np.zeros(len(joints)))
     # each stone: a ring where its face begins to fall, and its middle
     own = [(np.argwhere(I == i), i) for i in range(count)]
     for w, i in own:
         if not len(w): continue
         w = w.astype(float); w = (w-w[0]+n/2) % n-n/2+w[0]; c = w.mean(0); deep = D[(w[:, 0] % n).astype(int), (w[:, 1] % n).astype(int)]; area = len(w)*(M/n)**2; ring = min(.030 if sheet else .038, .45*deep.max()); q = w[np.abs(deep-ring) < .0022]
         if area < .004 or len(q) < 8: X.append(c[None, ::-1]/n); K.append(np.ones(1)); continue
-        a = np.arctan2(*(q-c).T); k = (9 if area > .09 else 7 if area > .04 else 5) if fine else (5 if area > .05 else 4); order = np.argsort(a); q, a = q[order], a[order]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1).clip(0, 12))]; k = k if sheet else max(k, round(L[-1]*M/n/(.19 if fine else .32))); b = q[np.searchsorted(L, L[-1]*(np.arange(k)+g.uniform(0, 1))/k).clip(0, len(q)-1)]; X.append(b[:, ::-1]/n); K.append(np.full(k, 1.))
+        def round_(q, step, least):                             # points round the stone, evenly along its edge (.55: read pixel by pixel it is nearly twice as long as it is): a corner too few is a tooth against the light
+            a = np.arctan2(*(q-c).T); q = q[np.argsort(a)]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1).clip(0, 12))]; k = max(least, round(.55*L[-1]*M/n/step)); return q[np.searchsorted(L, L[-1]*(np.arange(k)+g.uniform(0, 1))/k).clip(0, len(q)-1)]
+        b = round_(q, (.10 if sheet else .16) if fine else (.19 if sheet else .32)*coarse, 6 if fine else 4); X.append(b[:, ::-1]/n); K.append(np.full(len(b), 1.))
         inner = w[deep > ring+.06] if area > .16 else w[:0]; inner = spread(inner[:, ::-1]/n, .24 if fine else .40) if len(inner) > 20 else inner
         if len(inner): X.append(inner); K.append(np.ones(len(inner)))          # a slab is more than a cushion: its face has its own hollows
         elif fine or area > .12: X.append(c[None, ::-1]/n); K.append(np.ones(1))
-    X, K = np.concatenate(X) % 1, np.concatenate(K); top = at(H, X); low = np.minimum(at(gaussian_filter(H, 3, mode='wrap'), X), -.35*look.deep)-.25*look.deep; d = np.where(K > 0, top, low)
+    X, K = np.concatenate(X) % 1, np.concatenate(K); top = at(H, X); low = np.clip(at(gaussian_filter(H, 3, mode='wrap'), X), -1.15*look.deep, -.75*look.deep); d = np.where(K > .7, top, np.where(K > 0, low+(top-low)*.55, low))
     Y = np.concatenate([X+[i, j] for i in (-1, 0, 1) for j in (-1, 0, 1)]); who = np.tile(np.arange(len(X)), 9); ok = (Y > -.25).all(1) & (Y < 1.25).all(1); Y, who = Y[ok], who[ok]; T = Delaunay(Y).simplices; c = Y[T].mean(1); T = T[(c >= 0).all(1) & (c < 1).all(1)]
     w = Y[T]; e1, e2 = w[:, 1]-w[:, 0], w[:, 2]-w[:, 0]; area = e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0]; T = np.where((area > 0)[:, None], T[:, ::-1], T)[np.abs(area) > 1e-9]          # the picture runs down: turned so, it runs round the right way with y up
-    out = dict(x=np.column_stack((Y[:, 0], 1-Y[:, 1])), d=d[who], lit=np.where(K > 0, 1., 0.)[who], t=T)
+    out = dict(x=np.column_stack((Y[:, 0], 1-Y[:, 1])), d=d[who], lit=np.where(K > .7, 1., K)[who], t=T)
     used, back = np.unique(out['t'], return_inverse=True); out = dict(x=out['x'][used], d=out['d'][used], lit=out['lit'][used], t=back.reshape(-1, 3))
-    if p: p.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(p, look=repr((look, fine, sheet, 5)), **out)
+    if p: p.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(p, look=repr((look, fine, sheet, 9)+((coarse,) if coarse != 1 else ())), **out)
     return out
 
 
-def lay(T, region, f, metres=4., uv0=(0., 0.), flip=False, tint=None, col=1., round_=.35, joint=.40, edge=.07, sink=.012, scale=None, free=(), wears=None):
+def lay(T, region, f, metres=4., uv0=(0., 0.), flip=False, tint=None, col=1., round_=.35, joint=.34, edge=.07, sink=.012, scale=None, free=(), wears=None):
     """The tile laid over a face and cut to an outline. metres: how many of the face one repeat covers. flip: the face looks the other way than ds x dz. tint(P, s, z) -> shade, as in `skin`.
     joint: how dark the bottom of a joint is. edge: within so much of a cut it comes back to the face, so that what frames an opening still meets it. sink: how far the faces lie behind the plan. wears: metres one repeat of the sheet covers, where that is not the tile's own.
     free: heights at which a cut is no edge, because another tile runs on from there."""
