@@ -48,7 +48,7 @@ stock.PAINT.update({
     "SrSear": (lambda: weathered.burned(seed=67, burnt=.40, deep=.30, ash=.06), 2.),
     "SrBlind": (lambda: weathered.blind(cane=.0115, tie=.078, deep=1.9), 1.),
     "SrHearth": (lambda: masonry.stone(OLD, 2048), 2.),
-    "SrRust": (lambda: metal.metal(metal.Metal(base=(58, 50, 47), bright=(112, 98, 90), skin=(40, 33, 31), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.36, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
+    "SrRust": (lambda: metal.metal(metal.Metal(base=(52, 54, 58), bright=(108, 110, 112), skin=(35, 36, 39), blows=0., dents=.5, drawn=.15, pits=.9, skinned=.7, rub=.15, rust=.27, grain=1., rusty=(98, 62, 42), gloss=.42, seed=33)), metal.METRES),
     "SrNet": (net.fine, 1.),
     "SrSeine": (lambda: net.fine(1024, 9, thick=.0092, mesh=.07), 1.),          # the same net for what hangs far off: thin twine is gone from a small picture of it
     "SrFlake": (lambda: weathered.flaked(rim=1.), 2.),

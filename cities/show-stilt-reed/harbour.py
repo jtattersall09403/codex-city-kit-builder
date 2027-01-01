@@ -82,7 +82,7 @@ def build():
         if i != 2:
             s.put("LeafUnder", under, (X0+BAYW*i+2.4, .86, -3.0), 0, f"a store's door under the water {i}")
         s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i+3.3, -3.9, -3.0), i, f"lamp stone on the harbour floor {i}")
-        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i+3.3, -3.95, -2.1), (.72, .95, .72), 1.1, 1.1, "the lamp stone")
+        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i+3.3, -3.95, -2.1), (.80, .95, .72), .55, .9, "the lamp stone")
     s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
     s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
     s.put("StairRoof", lambda: frame.stair(4.0, 4.0, 1.2, ARCHON, "ns"), (X0-4.2, -1.2, QZ), 0, "stair to the roof road, as high as its parapet")
@@ -135,7 +135,7 @@ def quayfront(seed=0, w=4.8, deep=2.8, half=1.3, spring=-.34, rise=1.0, low=-3.)
     at = lambda x: spring+rise*math.sqrt(max(0., 1-((x-w/2)/half)**2)) if abs(x-w/2) < half else low
     X = np.unique(np.r_[np.linspace(0, w/2-half, 4), w/2-half*np.cos(np.linspace(0, math.pi, 19)), np.linspace(w/2+half, w, 4)])
     top = QZ-.03
-    moss = lambda P: np.clip(old._weather(P, .22)*(.72+.20*np.clip(np.asarray(P).reshape(-1, 3)[:, 2:3], 0, 1))*np.array([.80, .84, .66]), 0, 1)
+    moss = lambda P: np.clip(old._weather(P, .22)*(.50+.20*np.clip(np.asarray(P).reshape(-1, 3)[:, 2:3], 0, 1))*np.array([.80, .84, .66]), 0, 1)
     def panel(P, uv, look, n):
         P = np.array(P)
         q = mesh.normal(P) @ np.asarray(n, float) > 0
@@ -174,7 +174,7 @@ def quayfront(seed=0, w=4.8, deep=2.8, half=1.3, spring=-.34, rise=1.0, low=-3.)
     while x < w-.01:
         l = min(R.uniform(.78, 1.15), w-x)
         l = w-x if w-x-l < .5 else l
-        craft.member(m, V(x+.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), V(x+l-.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), .62, .22, old.STONE, "all", arris=.035, col=np.array([1.02, .96, .84])*R.uniform(.84, 1.04), seed=int(x*31)+seed)
+        craft.member(m, V(x+.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), V(x+l-.008, -deep+.21, QZ-.05+R.uniform(-.008, .008)), .62, .22, old.STONE, "all", arris=.035, col=np.array([1.2, 1.15, 1.04])*R.uniform(.88, 1.04), seed=int(x*31)+seed)
         x += l
     for i in range(6):          # the paving
         for j in range(3):
@@ -199,7 +199,7 @@ def quaystair(w=1.9, low=-3.):
     n, run = round((QZ-low)/.20), .36
     for i in range(n):
         h = QZ-(i+1)*(QZ-low)/n
-        pale = np.array([1.06, 1.0, .88])*R.uniform(.84, 1.) if h > .2 else np.array([.54, .60, .44]) if h > -.3 else np.array([.56, .62, .50])
+        pale = np.array([1.2, 1.15, 1.04])*R.uniform(.88, 1.) if h > .2 else np.array([.54, .60, .44]) if h > -.3 else np.array([.56, .62, .50])
         for k in range(2):          # two stones to a step, their noses worn
             a, b = ((-w/2, .1), (.115, w/2))[k] if i % 2 else ((-w/2, -.25), (-.235, w/2))[k]
             craft.member(m, V(run*(i+.5), a, h-.10), V(run*(i+.5), b, h-.10), run+.05, .20, old.STONE, "all", arris=.03, ends=(True, True), col=pale*R.uniform(.9, 1.05), seed=i*2+k)
@@ -210,7 +210,7 @@ def quaystair(w=1.9, low=-3.):
                 if z1-z0 < .05:
                     continue
                 P = np.array([(run*i, y, z0), (run*(i+1), y, z0), (run*(i+1), y, z1), (run*i, y, z1)])
-                c = np.clip(old._weather(P, .22)*.80*np.array([.80, .84, .66]), 0, 1)
+                c = np.clip(old._weather(P, .22)*.62*np.array([.80, .84, .66]), 0, 1)
                 uv = [(p[0]/4+.1, p[2]/4) for p in P]
                 m.quad(WHITE, *(P if s < 0 else P[::-1]), uv if s < 0 else uv[::-1], c if s < 0 else c[::-1])
     return m

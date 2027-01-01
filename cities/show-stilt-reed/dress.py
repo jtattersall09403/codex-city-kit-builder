@@ -596,8 +596,8 @@ def RoofHouse(r):
 
 def HullHouse(r):
     d = D(r)
-    d("LineC", lambda: hang.line(1.35, ["onion", "fish", "herb", "fish", "onion"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
-    d("LineCords", lambda: hang.cords(.34, 1.1), (.10, -.92, 2.55), .34, "its cords")
+    d("LineC", lambda: hang.line(1.35, ["fish", "onion", "herb", "onion", "fish", "onion", "fish"], 7, 21), (.10, -.92, 2.55), .34, "supper for a month")
+    d("LineCords", lambda: hang.cords(.56, 1.1), (.10, -.92, 2.55), .34, "its cords")
     d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .20, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: handworn.netsack(.20, .58, 6, .8), (.02, 1.02, 2.80), 0, "a bag of floats")

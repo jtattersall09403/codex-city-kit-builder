@@ -296,7 +296,7 @@ def harbour(s, g):
     s.put("Y_Moor", moor, (0, 0, 0), 0, "a boat's line")
     for i, (x, y, t) in enumerate(((-1.7, 2.2, 1.2), (-1.3, 4.0, 1.4), (-.9, 6.0, 1.2), (8.6, -7.2, 1.2), (8.9, -10.4, 1.3), (9.0, .9, 1.))):
         s.plant(("leafy", "reed", "leafy", "reed", "reed", "reed")[i], (x, y, max(g(x, y), -.5)-.03), t, "the bank grows over", i*1.7)
-    for i, (x, y, k, a) in enumerate(((-1.35, 1.0, 1.25, .4), (9.9, -7.0, .9, 1.9), (6.5, -14.7, 1.15, 3.1), (9.7, 5.4, 1., 4.4))):          # the bank's own growth, where the tide has washed the mud from it
+    for i, (x, y, k, a) in enumerate(((-1.35, 1.0, 1.25, .4), (9.9, -7.0, .9, 1.9), (8.0, -14.9, 1.15, 3.1), (9.7, 5.4, 1., 4.4))):          # the bank's own growth, where the tide has washed the mud from it
         s.put(f"Y_Props{i}", lambda i=i, k=k: fittings.proproots(8+i % 3, 1.45*k, 1.35*k, i+5), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots at the water's edge {i}")
     for i, (x, y) in enumerate(((13.6, -9.9), (17.6, 3.4), (12.9, 8.2))):
         s.put(f"Y_Stake{i % 2}", lambda i=i: bone.totem(2.3+.3*(i % 2), .19, SOUL, "stake", i+3), (x, y, g(x, y)-.1), i*1.3, f"a carved post on the shore {i}")
@@ -337,7 +337,7 @@ def harbour(s, g):
     for i in range(3):
         for j in range(5):
             q = (2.4+12.8*i/3, -22.4+23.2*j/5, 2.4+12.8*(i+1)/3, -22.4+23.2*(j+1)/5)
-            s.put(f"Y_Mire{i}{j}", lambda q=q: mire.bank(clods, *q, ways, 3, whole, .125), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
+            s.put(f"Y_Mire{i}{j}", lambda q=q: handworn.dim(mire.bank(clods, *q, ways, 3, whole, .125), (.70, .72, .74)), (0, 0, 0), 0, f"mud trodden on the haulers' landing {i} {j}")
     s.put("Y_MireLitter", lambda: mire.litter(g, 7.0, -15., 14.3, -.6, 4, 100, 34, 3), (0, 0, 0), 0, "stones, sticks and roots in the mud")
     s.put("Y_MireEdge", lambda: handworn.dim(mire.litter(g, 8.4, -14.8, 12.6, -8.2, 9, 64, 16, 2), 1.5, ("SrWhite",)), (0, 0, 0), 0, "stones and roots the river has washed out of the bank")
     s.put("Y_MireSpit", lambda: mire.litter(g, 3.6, -19.5, 9.4, -12.4, 12, 66, 26, 2), (0, 0, 0), 0, "stones, sticks and roots on the spit")
@@ -355,7 +355,7 @@ def harbour(s, g):
     for k in range(4):
         s.put(f"Y_Rocks{k}", lambda k=k: rocks(k), (0, 0, 0), 0, f"stones at the water's edge {k}")
     # the haulers' gear, where it was let go
-    for i, (x, y, a) in enumerate(((11.9, -14.4, 2.2), (16.9, -7.6, .9), (10.9, -2.0, 1.2))):
+    for i, (x, y, a) in enumerate(((11.9, -14.4, 2.2), (13.3, -7.5, .9), (10.9, -2.0, 1.2))):
         s.put("Y_NetHeap", None, (x, y, g(x, y)-.03), a, f"a seine thrown down by the boats {i}")
     s.put("Y_Sledge", harbour_.sledge, (13.6, -10.9, g(13.6, -10.9)+.02), .35, "the sledge that nets and wood are dragged up on")
     s.put("Y_Sledge", None, (9.8, 1.6, g(9.8, 1.6)+.02), 2.1, "a second sledge by the first mast")
