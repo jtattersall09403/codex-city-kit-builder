@@ -1,0 +1,187 @@
+{
+ "leave": "its vaults: this is a range with a timber ceiling",
+ "study_sha": "5e9455be73529450df10170ee321ba9ec414defe5497f8abb4f4a169206efcdc",
+ "renders": [
+  "flooded-fort-8.jpg",
+  "flooded-fort-9.jpg"
+ ],
+ "renders_sha": [
+  "2683bf720698f822806b912f1fa9fc86407005f50bf7c5c27057ff2359454757",
+  "c7942bad2fc45ce46fe3c42689c075f5b68d23c1215c977f02a6e1fe09ea7dc9"
+ ],
+ "whole": {
+  "says": "The study is somewhat richer: vaults, ribs, massive piers and full walls give depth everywhere; ours has good flags, hearth, beams and arched windows but a plain box shape, and broken jamb stones and black stepped lines on the walls.",
+  "score": 76
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "near pier of large dressed blocks with deep dark joints, chamfered arris, brick and stone band beyond",
+   "ours": [
+    0,
+    0,
+    1.6,
+    5.5
+   ],
+   "render": 2,
+   "there": "arch jamb stones at the frame edge, brick and a bunk beyond",
+   "says": "Study much richer: solid chamfered blocks with deep joints; ours jamb is overlapping thin slabs with triangular shards and saw-tooth edges, reading as broken geometry.",
+   "score": 40
+  },
+  {
+   "square": "A2",
+   "shows": "brick groin vaults with stone ribs, hanging roots, barred arched window in the end wall",
+   "ours": [
+    1.8,
+    0,
+    7.6,
+    3.2
+   ],
+   "render": 1,
+   "there": "timber ceiling on beams over the brick end wall with the chimney hood",
+   "says": "Study richer: ribs, groins and roots give depth (vaults left out on purpose); ours beams and boards are sound but uniform, with no brackets, joints or growth above.",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "brick vault, stone arch, niche window, a line hung with onions and fish, a hanging cloth",
+   "ours": [
+    5,
+    1.6,
+    7.8,
+    4.8
+   ],
+   "render": 1,
+   "there": "brick wall with a line of cloths, a bracketed shelf, arched window ring",
+   "says": "Study richer: layered arches and niches against the brick; ours is one flat brick plane, though shelf, line and window ring are well made.",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "pier capital with springing arch stones, moss, stone string course on brick",
+   "ours": [
+    6.8,
+    0.5,
+    9.6,
+    3
+   ],
+   "render": 1,
+   "there": "brick wall under the beams, a stone corbel block, window head, thin dark stepped lines",
+   "says": "Study much richer: moulded capital and springing stones with string course; ours corbel is a bare cube and the dark stepped lines on the brick look like stray wire.",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "massive ashlar pier close up with an iron-worn ring of stone, brick beyond",
+   "ours": [
+    0.4,
+    0.7,
+    2.4,
+    5.6
+   ],
+   "render": 1,
+   "there": "stone door surround with a plank door, bracket lantern",
+   "says": "Study richer in mass: huge weathered blocks with a ring; ours surround is good dressed stone but shallower with even faces.",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "cooking alcove: cauldron hung on a crane over a stone fire ring, lantern, casks, laid table",
+   "ours": [
+    2.8,
+    1.7,
+    5.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "stone hearth and braced brick hood with fire, cask, table end",
+   "says": "Study a little richer: crane, cauldron, sooted wall, stone fire ring; ours hearth is well built with hood and fire but the hood ribs are flat strips and the firebox is bare.",
+   "score": 78
+  },
+  {
+   "square": "B3",
+   "shows": "bracketed shelves of crocks, a rack of casks, hung coats, lantern",
+   "ours": [
+    5.7,
+    3.4,
+    8,
+    6.8
+   ],
+   "render": 1,
+   "there": "two bracketed shelves with jugs, a cask, dado and window sill",
+   "says": "Study richer and fuller: cask rack, hung coats, sacks (loose things not counted); ours shelves, dado and sill are well made but the wall is thinly fitted.",
+   "score": 75
+  },
+  {
+   "square": "B4",
+   "shows": "bunk frame against brick with chalk tallies, lantern, stone pier",
+   "ours": [
+    0.6,
+    0.6,
+    3.2,
+    4.4
+   ],
+   "render": 2,
+   "there": "brick wall with moss, arched latticed window, corbel, bunk posts",
+   "says": "Comparable brick and a good window; study has pier and tally marks, ours has a black stepped line across the upper wall that reads as a fault.",
+   "score": 72
+  },
+  {
+   "square": "C1",
+   "shows": "ashlar pier foot with chamfered plinth and curb",
+   "ours": [
+    8,
+    4,
+    10,
+    7.6
+   ],
+   "render": 2,
+   "there": "ashlar dado with ledge and a jamb of broken slabs, boots, table edge",
+   "says": "Study richer: solid pier foot with chamfered plinth; ours ledge is fair but the jamb above has triangular shards and misaligned slabs.",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "irregular flags with deep joints and a wet patch, stone plinth, bench",
+   "ours": [
+    2.2,
+    6.4,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "irregular flags with deep joints and loose straw, bench",
+   "says": "As rich: similar relief and colour variety; study adds a wet patch and plinth.",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "irregular flags with deep joints, trestle table and bench, sacks",
+   "ours": [
+    3.6,
+    6.2,
+    7.4,
+    10
+   ],
+   "render": 2,
+   "there": "irregular flags, stool and table legs, a pale rug stand-in",
+   "says": "Floor as rich as the study, relief and joints well made; the rug is a stand-in and not counted.",
+   "score": 92
+  },
+  {
+   "square": "C4",
+   "shows": "bunk with straw, pillow and sacking blanket on flags",
+   "ours": [
+    0.5,
+    6,
+    3.1,
+    9.2
+   ],
+   "render": 2,
+   "there": "bunk with blankets and chest",
+   "says": "Furniture in ours is a plain stand-in for the game own; not counted.",
+   "score": null
+  }
+ ],
+ "whole_sha": "a1b858ea452e7148c4e746d5d6d58030847fbf96be340e3a2bb9ed39fa3b3fdd"
+}

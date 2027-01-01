@@ -1,0 +1,193 @@
+{
+ "leave": "the lean of the whole: this fort stands straight and has filled",
+ "study_sha": "8e8ffd820fe84ad17a4c2377d0452317d5b7b81e52fd02397c86e122cbf8f14c",
+ "renders": [
+  "flooded-fort-2.jpg",
+  "flooded-fort-3.jpg",
+  "flooded-fort-4.jpg",
+  "flooded-fort-5.jpg",
+  "flooded-fort-1.jpg"
+ ],
+ "renders_sha": [
+  "e1ef4d53d3723935310ddb92c92b048241c2ef6f634ef6946b39b3a498269226",
+  "e6c1d26b6fbc457c7aa54394ae73c07944f5c3acc9680923aaeb6a00ae49cae8",
+  "b768ecdad252085b4ac9d562932eb70a0d74030e150eaf39b83cd1bad98ad088",
+  "3043d147bf80c96a0061f4eb2d8eb2f0a7720d97ecb231a397a1fee17fb4b1c9",
+  "0859ba7b9818d4c04561e4a1370f96103f5eb461a20e59d0ed6bc62a31b39f0b"
+ ],
+ "whole": {
+  "says": "Near. Ours has rich coursed masonry, machicolations, arches, portcullis and vines. The study still has more: timber hoarding on struts, individual broken slates and rafters, moss and weeds grading the stone into the water, and growth rooted on the ruin.",
+  "score": 87
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Swamp trees with hanging moss behind a corner of slate roof with exposed rafter",
+   "ours": [
+    0.5,
+    3.8,
+    3.2,
+    4.9
+   ],
+   "render": 2,
+   "there": "Lean-to shed roof with slate texture, rafter ends and posts",
+   "says": "Study richer: separate lifting slates, bare rafter and fern; ours is one flat sheet with a printed slate pattern",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "Broken slate roof with individual slates, snapped rafters and braces, a tree rooted on it with ferns and vines",
+   "ours": [
+    6,
+    3,
+    8.7,
+    4.5
+   ],
+   "render": 2,
+   "there": "Hall roof broken open to its rafters and battens",
+   "says": "Study much richer: single slates, snapped and sagging timbers, braces, ivy and roots; our holes are square cut-outs in a flat sheet over a regular grid",
+   "score": 62
+  },
+  {
+   "square": "A3",
+   "shows": "Ruined gable stumps and broken roof timbers, loose blocks on the wall head, fern and tree growing from them",
+   "ours": [
+    7.3,
+    3.5,
+    9.6,
+    5.5
+   ],
+   "render": 5,
+   "there": "Broken gable with brick inner face, ragged wall head and fallen floor timbers",
+   "says": "Near in masonry; the study adds loose blocks, split timber ends and plants growing on the wall head, ours is bare and its planks are plain slabs",
+   "score": 75
+  },
+  {
+   "square": "A4",
+   "shows": "Broken chimney-like wall stump with loose blocks, timber boards and wattle on the wall head",
+   "ours": [
+    7,
+    3.8,
+    10,
+    6.8
+   ],
+   "render": 4,
+   "there": "Stepped broken wall head of coursed blocks",
+   "says": "Study richer: tumbled blocks, boards, wattle and ivy at the break; our break is a neat staircase on a flat wall",
+   "score": 62
+  },
+  {
+   "square": "B1",
+   "shows": "Turret corner under slate eave, ivy, slit windows, brick corbel arcade",
+   "ours": [
+    3.3,
+    0,
+    5.6,
+    3.4
+   ],
+   "render": 5,
+   "there": "Tower top with corbelled battlement, brick band and vines",
+   "says": "Near equal: our machicolation has as much depth as the arcade and eave; the leaf cards are flatter than the study's trailing ivy",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Deep voussoir arch with portcullis, capped buttresses, brick corbel arcade, collapsed gable and vines",
+   "ours": [
+    3.5,
+    3.4,
+    6.6,
+    8.4
+   ],
+   "render": 1,
+   "there": "Gate arch with voussoirs, portcullis, vines",
+   "says": "Study a little richer: two arch orders, capped buttresses, corbel arcade and broken gable with roots; our one arch ring is good but plainer",
+   "score": 82
+  },
+  {
+   "square": "B3",
+   "shows": "Timber and wattle hoarding on struts, brick bands, capped buttress, slit windows, arch heads",
+   "ours": [
+    0,
+    3.5,
+    3.9,
+    7.6
+   ],
+   "render": 5,
+   "there": "Corbelled crenellated wall with buttresses, brick band and vines",
+   "says": "Study richer: hoarding with struts and wattle gives a second layer of depth, slits in dressed frames; ours has good corbels and buttresses, vines hide much",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "Raked buttresses and hoarding end, brick arch and band; misty trees",
+   "ours": [
+    0.2,
+    4.4,
+    3,
+    8.8
+   ],
+   "render": 1,
+   "there": "Two raked buttresses with weathered caps under the corbels, vines",
+   "says": "Near equal: our buttresses are solid and weathered; the study adds struts, brick arch and mossed caps",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "Wall foot standing in water with brick arch edge; great tree roots, reeds, lilies",
+   "ours": [
+    0,
+    5.8,
+    3.6,
+    8.6
+   ],
+   "render": 5,
+   "there": "Wall foot with buttresses standing in water, vine",
+   "says": "Study richer at the water line: moss, reeds, lilies and damp staining on the stone; our wall meets the water as a clean straight cut",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "Water gate: dressed arch rings, portcullis, brick and stone buttresses running into weedy water",
+   "ours": [
+    3.8,
+    4.9,
+    6.8,
+    8.4
+   ],
+   "render": 5,
+   "there": "Gate arch with portcullis, lantern, shrine niche, footbridge and plinth blocks",
+   "says": "Near equal: ours has the niche, lantern and plinth courses; the weed and stain at the water line are weaker",
+   "score": 93
+  },
+  {
+   "square": "C3",
+   "shows": "Brick voussoir culvert arch with dark vault over green water, mossed buttresses, reeds",
+   "ours": [
+    2.6,
+    4.7,
+    5.2,
+    7.2
+   ],
+   "render": 3,
+   "there": "Rear gate arch with portcullis and brick soffit, vine, footbridge",
+   "says": "Study richer: a fine brick voussoir ring, dark vault depth and mossed jambs; our arch is a dull one-colour surround that hardly stands out of the wall",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "Wall corner, fallen masonry and timber, rotten stump, reeds and lilies in water",
+   "ours": [
+    7.8,
+    6,
+    10,
+    8.2
+   ],
+   "render": 5,
+   "there": "Ruin wall foot with fallen blocks at the water, vines and reeds",
+   "says": "Fallen masonry is a good answer to the wall corner and wrack, but the heap floats on a smeared brown skirt and the stone above is clean to the water",
+   "score": 75
+  }
+ ],
+ "whole_sha": "fdcccad6fd8c3a89fdf32c6c4b19bd7a2fbff1e0939238917556ad6fbd823a11"
+}

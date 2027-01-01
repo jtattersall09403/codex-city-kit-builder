@@ -1,0 +1,183 @@
+{
+ "leave": "its curtain, its second drum and its water: this is one drum by a road",
+ "study_sha": "aa5dbb99b81f3ee2cef51b2448f851cf98df262c83fdce34b5724606cd528870",
+ "renders": [
+  "cage-watch-1.jpg",
+  "cage-watch-2.jpg",
+  "cage-watch-3.jpg",
+  "cage-watch-4.jpg",
+  "cage-watch-5.jpg"
+ ],
+ "renders_sha": [
+  "5905f54a91100b02614686191176cdc8a53940220e7818c37d064d2959bbc6fa",
+  "1e1e08128754cdbcdc41ec95d86fc4070aacdc872f1c9401e1ab97635e8b85b9",
+  "0943e5ae807fb3f2cc308cf53d2e67704273d661146f9b346cc31071dfbd918e",
+  "eb7f86e1abdb3b4fae69f4e9d83eaecf54a709bd28c00bcf9aee3f908fb722dd",
+  "a043a5c909d5326d62ecc30889081ebdf5332e781fe1b355b9740f5a24527c8f"
+ ],
+ "whole": {
+  "says": "The study is richer: merlons and corbels on two drums, red brick bands, buttresses, timber galleries and a crane, moss-dark varied stone. Our iron dome is a strong silhouette, but the drum under it is one plain brown wall with a single coping, and the cage iron is flat strip with mottled rust.",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Crown of the near drum: merlons, projecting corbel stones under the parapet, iron braziers, a red brick band in coursed stone",
+   "ours": [
+    2.2,
+    5.4,
+    5.8,
+    7.6
+   ],
+   "render": 3,
+   "there": "Top of the drum base: one course of coping slabs over coursed stone, ivy, cage bars above",
+   "says": "Study richer in form and depth: merlons, corbels, braziers and a brick band against one flat coping course",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "Timber gallery on raked struts round the far drum, with rail, boarding and plank deck; red banded stone",
+   "ours": [
+    0,
+    0,
+    4,
+    4.5
+   ],
+   "render": 5,
+   "there": "Timber watch platform on posts with ladder, lashings, plank deck, rail and pitched roof",
+   "says": "Close: ours has posts, ladder and lashings; the roof is one flat woven sheet and the raking struts and boarding of the study are richer",
+   "score": 82
+  },
+  {
+   "square": "A3",
+   "shows": "Banded stone drum with a timber crane jib, rope and hook, and a braced platform with a brazier",
+   "ours": [
+    5.7,
+    0.8,
+    8.6,
+    4
+   ],
+   "render": 5,
+   "there": "Iron dome of ribs and rings with a hung lantern on a chain",
+   "says": "Study richer in material and depth: the dome is a fine form but its members are thin flat strips with one blotchy rust paint, no bolted straps' relief, and nothing juts from it",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "Tall free-standing swamp trees hung with moss",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Not counted: free-standing trees",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "Drum wall of varied coursed blocks with a deep arrow slit, red brick band and hung cloths",
+   "ours": [
+    4,
+    6.5,
+    6.5,
+    9.4
+   ],
+   "render": 5,
+   "there": "Curved drum wall of coursed blocks with a bricked arched niche, dressed stone arch and plinth",
+   "says": "Study a little richer: block colour and size vary more, with a brick band and a deep slit; our arch adds form but the stone is one murky brown",
+   "score": 75
+  },
+  {
+   "square": "B2",
+   "shows": "Curtain wall with stepped buttresses, brick band, crenel course, slits and a lantern",
+   "ours": [
+    5,
+    5.8,
+    8,
+    9
+   ],
+   "render": 3,
+   "there": "Curved drum wall under a coping with a few proud blocks and ivy",
+   "says": "Study much richer: stepped buttresses, brick band, crenel course, slits and lamps against a smooth repeating wall with two stuck-on slabs",
+   "score": 50
+  },
+  {
+   "square": "B3",
+   "shows": "Curtain wall with a pilaster buttress, corbelled top course, brick band, brick arch and timber hoarding",
+   "ours": [
+    5.8,
+    6,
+    9.6,
+    9.5
+   ],
+   "render": 5,
+   "there": "Drum wall with coping, a shrub and proud blocks, edge of an arch",
+   "says": "Study much richer in depth and colour: pilaster, corbelled top course, brick band and framed door against one flat run of blocks",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "Stepped stone flight wall with a brazier pier, lantern post, plank deck and washing lines",
+   "ours": [
+    1.2,
+    5.6,
+    4.8,
+    10
+   ],
+   "render": 2,
+   "there": "Stone stair with worn treads, iron handrails and coursed flank wall",
+   "says": "Near in material: our treads are well worn and rails add depth; the study's stepped pier, deck and rail posts give more layers",
+   "score": 82
+  },
+  {
+   "square": "C1",
+   "shows": "Timber jetty with mooring posts, boats and cattails on water",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "Not counted: a jetty, boats and cattails belong to the water that the builder's note leaves out",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "Stone causeway of large irregular flags with a raised kerb, broken edge and laid planks; boat and fish rack",
+   "ours": [
+    5.8,
+    8.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Road flags and kerb stones laid loose on sand beside the foot of the stair",
+   "says": "Study much richer: fitted irregular flags with a raised kerb and broken edge; ours is thin slabs strewn on bare sand with wide gaps and no bed or edge",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "Boarded arched door in a brick and stone surround at the end of the flagged causeway, boat and rubble",
+   "ours": [
+    4.8,
+    7.3,
+    6.4,
+    9.5
+   ],
+   "render": 5,
+   "there": "Arched niche with dressed stone surround and brick reveal, filled with flat blocks",
+   "says": "Study richer: a boarded door with ironwork in a deep brick and stone surround; our arch is blind and its infill is dim and flat",
+   "score": 60
+  },
+  {
+   "square": "C4",
+   "shows": "Wall foot with a brick relieving arch, roots growing on the stone, fallen rubble and reeds",
+   "ours": [
+    2.4,
+    6,
+    4.6,
+    9.6
+   ],
+   "render": 3,
+   "there": "Drum wall with a stone arch overgrown by a climbing plant",
+   "says": "Near: arch and growth are good; the study adds brick relieving arch, roots gripping the stone and fallen rubble. The plant reads as a leaf card curtain",
+   "score": 75
+  }
+ ],
+ "whole_sha": "1ae8a9dc1928a36d48264b744c02ad6b0b4e9411caec4faebc278beea283e65d"
+}

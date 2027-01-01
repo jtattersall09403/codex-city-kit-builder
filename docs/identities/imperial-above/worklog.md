@@ -17,3 +17,7 @@ Decisions, with their reasons. Newest last.
 | 13:20 | Lamps thinned to one in 8.4 m | The register's check on lamps, and Skyrim's own limit on lights that reach one spot |
 | 13:25 | A shutter's slats (rungs under 0.15 m apart) are no ladder to the walk check; cured in the shared `lite/layout.py` with a test | No foot goes between them; every shuttered house would be reported |
 | 13:40 | `cities/show-imperial-workings` taken off this branch | It is another lane's to land; only its kit code is called |
+| 14:05 | Round 3 was read by three fresh readers: levels 45 to 82. Their faults were cured in the makers, not in the scenes: arch stones shaped singly (`stone.voussoir`), bars and rungs drawn whole (`stone.rod`; `craft.pin` draws only a pin's heads), merlons bedded, hoods with one worked corner and mouldings, bricks creeping as bricks, old panes of several tints | One cure in a maker reaches every place it is used |
+| 14:05 | The lamp tower's outer stair now ends at the open side of the sail, over the door | It ended against the sail, where nobody could go on |
+| 14:05 | The bronze pipes stand in the plinth of their sunken shrine, between its two piers | A reader could not tell what they were for; the place's own words call them the shrine's |
+| 14:05 | Cloak pegs, tool board and drying net of the held list are not used | The kit's own pegs and net are there, and the plain stand-ins read as broken walls |

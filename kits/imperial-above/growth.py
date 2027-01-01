@@ -26,3 +26,13 @@ def creeper(T, foot, out, wide=3., high=4., seed=0, loose=1.):
         else: h = g.uniform(.22, .44); a = g.uniform(-1.2, 1.2); d = t*math.sin(a)+up*math.cos(a)*.7+o*g.uniform(.45, .9); d /= np.linalg.norm(d); s = np.cross(d, o); s /= np.linalg.norm(s); card(p, d*h, s*h*.34, 'bush', 1., .0, k, n)
     m.parts['iwleaf'] = [(P, U, np.clip(C*np.array([.80, .86, .70]), 0, 1), N) for P, U, C, N in m.parts['iwleaf']]          # Skyrim's ivy is dark: a bright even green reads as plastic
     return m
+
+
+def roots(wide=2.2, high=3.4, seed=0, r=.085, every=.55, round_=None, low=.05):
+    """Living roots that have come through at the wall's head and grip it down to the floor: thick ones few, fine ones many, moss on their backs. On a wall at y = 0 that looks to -y; round_: the radius of a round room, whose wall bends toward the eye at both sides."""
+    from lite import grown; from lite.mesh import Mesh; from looks import R; import math, numpy as np
+    m = Mesh(); R_ = round_
+    def F(s, h):
+        if not R_: return np.array([s, -.01, h]), np.array([0., -1., 0.])
+        a = s/R_; return np.array([R_*math.sin(a), -R_*(1-math.cos(a))-.01, h]), np.array([-math.sin(a), -math.cos(a), 0.])
+    grown.overgrow(m, F, (-wide/2, wide/2), (low, high), R, seed=seed, r=r, every=every, moss=.45); return m

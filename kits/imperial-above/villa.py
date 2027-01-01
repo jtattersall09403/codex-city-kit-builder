@@ -42,13 +42,13 @@ def shutter(w=.5, h=1.7, seed=0, paint=(.44, .58, .54)):
     return m
 
 
-def shutters(m, x, z, w, h, seed=0, spread=(2.90, 2.86), paint=(.44, .58, .54)):
+def shutters(m, x, z, w, h, seed=0, spread=(3.25, 3.23), paint=(.44, .58, .54)):
     """A pair on a wall at y = 0 with a window `w` wide at x, folded back; now and then one is gone, or hangs by one hinge."""
     g = rnd(seed, 521); q = (w+.60)/2
     for s, a in ((-1, spread[0]), (1, spread[1])):
         r = g.random()
         if r < .16: continue
-        lf = shutter(w/2+.06, h, seed+s, paint); a += g.uniform(-.06, .07)
+        lf = shutter(w/2+.06, h, seed+s, paint); a += g.uniform(-.05, .03)
         if s < 0: m.add(lf, (x-q+.24, -.10, z), -a)
         else: m.add(lf, (x+q-.24, -.10, z), a-math.pi) if False else m.add(lf, (x+q-.24, -.10, z), math.pi+a)
 
@@ -157,15 +157,15 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
         k = round((x1-x0)/1.1); [block(m, (x0+(x1-x0)*(i+.5)/k, y0, -1.0), ((x1-x0)/k-.01, 2.1, 1.30), arris=.07, seed=i, jag=.02, skip='b', col=TIDE*g.uniform(.9, 1.3)) for i in range(k)]
         [block(m, (x0+(x1-x0)*(i+.5)/k, y0, .30), ((x1-x0)/k-.01, 1.84, .30), arris=.06, seed=i+30, jag=.02, skip='', col=g.uniform(.72, 1.0)) for i in range(k) if i not in (3, 8)]; m.solid((0, y0, -.35), (x1-x0, 2.1, 1.3))
         for s, hh in ((-1, 7), (1, 4)):                                      # the piers of the shrine's front, one of them broken off; the bars run into them
-            xp = s*(X[-1]+1.35); [block(m, (xp+g.uniform(-.015, .015), y0, -1.0+.62*j), (1.20, 1.5, .61), arris=.05, seed=j*2+s+5, jag=.02, skip='', col=TIDE*1.2 if j < 2 else g.uniform(.76, 1.04)) for j in range(hh+3)]; zt = -1.0+.62*(hh+3); m.solid((xp, y0, zt/2-.5), (1.2, 1.5, zt+1))
+            xp = s*(X[-1]+1.35); [block(m, (xp+g.uniform(-.015, .015), y0, -1.0+.62*j), (1.20, 1.5, .632), arris=.05, seed=j*2+s+5, jag=.02, skip='', col=TIDE*1.2 if j < 2 else g.uniform(.76, 1.04)) for j in range(hh+3)]; zt = -1.0+.62*(hh+3); m.solid((xp, y0, zt/2-.5), (1.2, 1.5, zt+1))
             if s < 0: block(m, (xp, y0, zt), (1.46, 1.76, .16), arris=.04, seed=2, skip=''); block(m, (xp, y0, zt+.16), (1.62, 1.92, .20), arris=.05, seed=3, skip=''); block(m, (xp, y0, zt+.36), (1.1, 1.4, .30), arris=.10, seed=4, skip='')
             else: block(m, (xp-.16, .1, zt), (.74, .9, .34), yaw=.12, arris=.08, seed=6, skip='', jag=.05)
     return m
 
 
-def downstair(fall=3.3, wide=1.25, seed=0, lost=()):
+def downstair(fall=3.3, wide=1.25, seed=0, lost=(), run=.29):
     """A stone flight down through a floor: its head at the origin at z = 0, falling to +x, its back on the wall at y = 0, `wide` to -y. The treads lowest down are slick and green. lost: treads that have gone."""
-    m = Mesh(); g = rnd(seed, 561); n = round(fall/.20); r = fall/n; run = .29
+    m = Mesh(); g = rnd(seed, 561); n = round(fall/.20); r = fall/n
     for i in range(n):
         if i in lost: continue
         x, z = i*run, -i*r-r; c = (TIDE*1.1 if z < -.75 else WARM)*g.uniform(.82, 1.08); block(m, (x+run/2, -wide/2, z-r), (run+.05, wide+g.uniform(0, .03), r), arris=.03, jag=.009, seed=int(g.integers(999)), skip='', col=c); m.solid((x+run/2, -wide/2, z-.3), (run, wide, .6))

@@ -12,7 +12,7 @@ WA = math.radians(210)+.13; WU = np.array([-math.sin(WA), math.cos(WA), 0]); WC 
 def pit():
     d = Space('BeastPit', 'The pit under the cage', 'ring', 'the garrison', 'a purse for whoever goes down onto the sand and wins; bets on the beasts; an iron goad on the back wall of the burst pen')
     pens = ((Q, 1.9, 2.3), (.07, 1.9, 2.3), (math.pi-.07, 1.9, 2.3), (.82, 2.5, 3.15)); R_ = 7.0
-    d.put(watch.ringpit, pens=pens, r=R_); d.put(watch.roofbeams, r=R_, posts=8, rp=5.05)
+    d.put(watch.ringpit, pens=pens, r=R_, lit=(math.radians(-42), math.radians(222))); d.put(watch.roofbeams, r=R_, posts=8, rp=5.05)
     for i, (a, w, h) in enumerate(pens):
         at = P(a, R_-.0, 0); d.put(watch.pen, at+P(a, .10, 0), a-Q, w=w, h=h, deep=3.3 if i < 3 else 4.0, seed=i, scorched=i == 3); d.put(watch.pengate, at, a-Q+math.pi, w=w, h=h, state=('shut', 'shut', 'shut', 'burst')[i], seed=i, section='iron')
     for k, (a, b) in enumerate(((math.radians(-68), math.radians(-16)), (math.radians(196), math.radians(248)), (math.radians(110), math.radians(158)))): d.put(watch.bench, (0, 0, 0), a0=round(a, 3), a1=round(b, 3), r=5.42, seed=k, section='fixed')
@@ -28,12 +28,14 @@ def pit():
     d.own('PitFloorLitter', m, section='mending')
     # what hangs and lies about
     for i, a in enumerate((math.radians(-112), math.radians(-67.5), math.radians(157.5), math.radians(22.5))): d.lamp(f'post{i}', P(a if i else math.radians(-112.5), 4.76, 2.35), a+Q if i else math.radians(-112.5)+Q)
-    for i, a in enumerate((math.radians(-42), math.radians(222), math.radians(134))): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
+    for i, a in enumerate((math.radians(134),)): d.put(dress.pegrail, P(a, R_-.14, 0), a-Q, seed=i, wide=1.5, z=2.3, hang=(2, 7, 1)[i], section='fixed')
     m = Mesh(); g = np.random.default_rng(3)
-    for a0, a1, k in ((-1.15, -.42, 0), (2.02, 2.68, 1)): dress.line(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, sag=.2, long=(.35, .6), wide=(.3, .5))
+    for a0, a1, k in ((-1.15, -.42, 0), (2.02, 2.68, 1)): home.washing(m, P(a0, 5.2, 3.25), P(a1, 5.2, 3.2), 5, 30+k, sag=.2, long=(.35, .6), wide=(.3, .5))
     d.own('PitLines', m, section='mending')
     for i, (a, r) in enumerate(((-1.25, 5.9), (2.9, 6.3), (1.2, 6.2), (-.1, 5.9), (3.5, 6.0))): d.put(dress.litter, P(a, r, .0), a, seed=i % 3, r=.9, n=120, section='mending')
-    for i, a in enumerate((math.radians(67), math.radians(112), math.radians(-157))): d.put(dress.wallroots, P(a, R_-.06, 0), a-Q, seed=i, n=7, high=3.6, section='marsh')
+    for i, a in enumerate((math.radians(67), math.radians(112), math.radians(-157))): d.put(growth.roots, P(a, R_-.06, 0), a-Q, seed=i, wide=1.7, high=3.75, round_=R_, section='marsh')
+    for i, a in enumerate((math.radians(-24), math.radians(-60), math.radians(204), math.radians(240), math.radians(148))): d.put(home.banner, P(a, R_-.03, 3.55), a-Q, w=.8, drop=1.5, seed=i, **(dict(col=(.14, .22, .24)) if i % 2 else {}), section='mending')
+    for i, a in enumerate((math.radians(-42), math.radians(222))): d.reserve(f'niche{i}', 'top', P(a, R_+.12, 1.985), a-Q, (.6, .24, .02)); d.goods(f'niche{i}-on', {'on': f'niche{i}'}, [['candle', 'bottle', 'candle#1'], ['candle', 'skull', 'candle#1']][i], ('two candles and a bottle', 'two candles and a skull')[i], 'the garrison', 'household', 'some'); d.glow(P(a, R_-.15, 2.35), (1., .66, .34), 3.2, kind='lamp glow', watts=22.)
     for i, a in enumerate((math.radians(25), math.radians(160))): d.put(dress.shackles, P(a, R_-.14, 0), a-Q, seed=i, section='fixed')
     d.glow((0, 0, 3.6), (.78, .88, .92), 9., watts=330.); d.glow((0, 0, 1.5), (.72, .84, .86), 7., watts=90.); [d.glow(P(a, 5.3, 2.2), (1., .74, .44), 5., kind='lamp glow', watts=34.) for a in (-.75, 2.35, 3.9)]; d.glow(P(.82, 8.6, 1.6), (.9, .5, .3), 3.5, kind='ember glow', watts=6.); d.ambient = (.080, .074, .064)
     d.bounds = ((-R_, -R_, -.1), (R_, R_, 4.05))
@@ -77,12 +79,12 @@ def outside():
     d.put(watch.scaffold, (-10.2, 2.4, h(-10.2, 2.4)), .35, high=4.9, section='timber')
     d.own('CageWalk', dress.gangway((-8.9, 1.9, 4.9), P(math.radians(165), 6.0, 4.9), .9, seed=5, rail=True, foot=3.9), section='timber') if False else None
     # the road with its chain, the milestone, the well
-    X = np.arange(-34, 35, 3.4); d.own('CageRoad', stone.paving(line=tuple((float(x), float(road(x))) for x in X), wide=3.0, height=h), section='ground')
+    X = np.arange(-34, 35, 3.4); d.own('CageRoad', stone.paving(line=tuple((float(x), float(road(x))) for x in X), wide=3.0, height=h, lost=.05, bed=True), section='ground')
     d.put(watch.roadchain, (4.6, road(4.6), h(4.6, road(4.6))), Q-.09, wide=4.6, section='ground'); d.put(stone.milestone, (-5.2, -10.1, h(-5.2, -10.1)), .2, section='ground'); m = tower.wellhead(1); d.own('CageWellhead', stone.weathered(m), (10.6, -6.2, h(10.6, -6.2)), .4)
     m = Mesh(); [m.add(vault.block(Mesh(), (0, 0, 0), (1.1, .8, .55), arris=.06, jag=.03, seed=i), p, y) for i, (p, y) in enumerate((((0, 0, -.1), .2), ((1.0, .5, -.1), .9), ((.3, .1, .44), .5)))]; d.own('CageBlocks', stone.weathered(m), (8.4, 3.2, h(8.4, 3.2)))
     for i, (x, y) in enumerate(((-7.2, -6.6), (7.0, -7.4))): d.lamp(f'yard{i}', (x, y, h(x, y)-.05), .5-i*1.3, hang='post', high=2.7)
     S = d.shell(); [d.own(f'CageClimber{i}', growth.creeper(S, P(a, 6.3, .1), P(a, 1, 0), w_, 2.9, seed=i+2), section='green') for i, (a, w_) in enumerate(((math.radians(38), 2.6), (math.radians(100), 2.2), (math.radians(200), 2.8), (math.radians(-35), 2.0)))]
-    d.own('CageWash', (lambda m: (dress.line(m, P(math.radians(64), 5.3, UP+2.15), P(math.radians(120), 5.3, UP+2.1), 6, 4, sag=.25), m)[1])(Mesh()), section='mending')
+    d.own('CageWash', (lambda m: (home.washing(m, P(math.radians(64), 5.3, UP+2.15), P(math.radians(120), 5.3, UP+2.1), 6, 4, sag=.25), m)[1])(Mesh()), section='mending')
     # furniture
     d.zone('A', (-4.3, -4.9, UP), (4.3, 4.3, UP+3.0), 'the sleeping floor behind the bars', 's', slab=None); d.zone('Y', (6.4, -9.2, 0), (13.4, -4.2, 3.4), 'the well', 's', slab=1.)
     st = lambda id, pc, deg, r, *a, turn=None, **k: d.stand(id, pc, P(math.radians(deg), r, UP), math.radians(deg)-Q if turn is None else turn, *a, **k); O = 'the garrison'

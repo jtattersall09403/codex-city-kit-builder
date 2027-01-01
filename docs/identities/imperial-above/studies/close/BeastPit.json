@@ -1,0 +1,189 @@
+{
+ "leave": "its ramp, webs, red lanterns and round niches, which are Velothi; ours is brick over stone, with benches and pens",
+ "study_sha": "4cdfc80b3b59e76a2ec8d4ee99e2dfbb2826421095bcbf257cc3c68c0b507ceb",
+ "renders": [
+  "cage-watch-6.jpg",
+  "cage-watch-7.jpg",
+  "cage-watch-8.jpg"
+ ],
+ "renders_sha": [
+  "2429e4205cdaeeec022458c7c1eb01f9d023e546201fdd7cadd34d0d42fa835e",
+  "02afdae2d12c5d69025c0008d707eacb1def79c92188df7f06ec8b6c43be5fe9",
+  "05d7d62a37ee91b06fe6616f89e82b9fbbd0303e2895bb70c08b01566da91129"
+ ],
+ "whole": {
+  "says": "The study is richer in depth and built detail: tiers, ramp, voussoired niches, forged ironwork, moss and grain. Ours has good timber roof, grate, pillars and barred pens, but is one flat ring of wall under the roof, its stone and brick reading as painted flats and its brackets as cut-out planks.",
+  "score": 75
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Round niche with a thick dressed voussoir ring, deep reveal, red lantern on a chain and vessels, mossed ashlar, trailing plant",
+   "ours": [
+    3.6,
+    1.4,
+    6.6,
+    7
+   ],
+   "render": 2,
+   "there": "Barred pen opening with dressed jambs and lintel blocks, bent bars and trailing roots",
+   "says": "Study richer in depth: a voussoir ring and deep curved reveal; our surround is one shallow row of near-equal blocks. Bent bars and roots are good",
+   "score": 78
+  },
+  {
+   "square": "A2",
+   "shows": "Heavy forged chain and ring before a niche in curved ashlar wall, cobwebs and light shaft",
+   "ours": [
+    2.6,
+    0,
+    6.2,
+    1.8
+   ],
+   "render": 1,
+   "there": "Round ceiling hatch: iron grate in a collar ring with studs of stone and radiating beams",
+   "says": "Near in structure; study richer in material: forged links with worn edges against flat square bars with an even orange rust",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "Verdigris pulley wheel with forked iron bracket on a stepped stone corbel, chain, cobwebs",
+   "ours": [
+    2.2,
+    0,
+    4.6,
+    2.4
+   ],
+   "render": 2,
+   "there": "Pillar capital with two shaped timber corbel brackets under the ring beam",
+   "says": "Study much richer: pulley with spokes, straps, bolts and patina on a stepped stone corbel; our brackets are thin flat cut-outs with stretched grain, the pillar blocks crudely stacked",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "Round niche with dressed ring, lantern and urn, angled ashlar and a stone buttress",
+   "ours": [
+    7.8,
+    1.8,
+    10,
+    6.2
+   ],
+   "render": 3,
+   "there": "Barred pen with stone surround in the brick wall",
+   "says": "Study richer: deep round reveal and dressed ring; our opening is near black behind an even grid and the jamb blocks are crude",
+   "score": 72
+  },
+  {
+   "square": "B1",
+   "shows": "Curved ledge courses of dark stone with moss, niche sill with vessels and a cloth",
+   "ours": [
+    3.2,
+    3.2,
+    6.6,
+    6.8
+   ],
+   "render": 3,
+   "there": "Two stone benches stepped along a coursed wall, capstones, brick above",
+   "says": "Study richer: weathered edges, moss and many courses; our bench slabs are thin boards with open gaps and the block faces look flat photo tiles",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "Hanging iron cage of strap hoops, rivets and domed top",
+   "ours": [
+    4,
+    2.4,
+    6.2,
+    7
+   ],
+   "render": 2,
+   "there": "Pen gate of iron bars with bent and broken lower ends, roots, dark cell",
+   "says": "Study richer in ironwork: riveted straps, hoops and a domed head; our bars are plain thin rods with no joints or fixings",
+   "score": 62
+  },
+  {
+   "square": "B3",
+   "shows": "Smaller hanging cage on a chain before tiered curved stone courses",
+   "ours": [
+    8.2,
+    3.3,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "Barred pen in a block surround with a visible cell and stone shelf behind",
+   "says": "Study a little richer: rivets, ring and chain; ours has real depth and a good surround, bars plain",
+   "score": 78
+  },
+  {
+   "square": "B4",
+   "shows": "Curving ramp of wet flags with a heavy coped parapet and iron ring mounts",
+   "ours": [
+    3,
+    6.6,
+    8,
+    8.6
+   ],
+   "render": 2,
+   "there": "Raised flagged walk with a kerb of large blocks round the dirt floor",
+   "says": "Study richer: tall coped parapet, ring mounts and a wet fitted walk against a low kerb and ragged slabs with black gaps",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "Tall curved ashlar wall with mossed ledges, arched recess and a curved low wall",
+   "ours": [
+    0,
+    0,
+    3.4,
+    7.2
+   ],
+   "render": 3,
+   "there": "Brick over coursed blocks with a stacked stone pillar and stone bench end",
+   "says": "Study much richer in depth: battered curved wall with ledges, arched recess and moss; ours is a flat two-texture wall",
+   "score": 60
+  },
+  {
+   "square": "C2",
+   "shows": "Flagged sunken floor with a stone altar slab, lamps on stands and wall discs",
+   "ours": [
+    3.4,
+    4.4,
+    6.8,
+    6.8
+   ],
+   "render": 3,
+   "there": "Stone benches stepped along the wall with a pot, cup and fruit (stand-ins)",
+   "says": "Near: broad stone platforms with chipped edges; the study's fitted floor and solid altar block read heavier than our thin slabs",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "Massive coping blocks with grain, moss and a verdigris ring mount; bedding below",
+   "ours": [
+    6.2,
+    5.8,
+    10,
+    8.4
+   ],
+   "render": 1,
+   "there": "Low kerb of blocks between the dirt floor and the flagged walk",
+   "says": "Study much richer: massive coping with grain, moss and a forged ring; ours is a small repeating kerb with pitted blobs",
+   "score": 60
+  },
+  {
+   "square": "C4",
+   "shows": "Large irregular wet flagstones with pooled water and a ring",
+   "ours": [
+    0,
+    6.8,
+    3.8,
+    9.6
+   ],
+   "render": 2,
+   "there": "Irregular flags behind a kerb by a pen gate",
+   "says": "Study richer: tight large flags with crisp edges and wear; ours are warped lumps with wide dark voids",
+   "score": 65
+  }
+ ],
+ "whole_sha": "5cc74ee43ad48622a980ab0f2775068eb8471ecd4635afdc9cf20851636dc790"
+}

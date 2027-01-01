@@ -1,0 +1,145 @@
+{
+ "leave": "its thatched hall and its ships, which are another kit's; the far bank",
+ "study_sha": "88afebd00928bd97ba2736863614208ba99439954b847ab2004782122d4203e3",
+ "renders": [
+  "drowned-street-2.jpg",
+  "drowned-street-1.jpg",
+  "drowned-street-3.jpg",
+  "drowned-street-4.jpg",
+  "drowned-street-5.jpg",
+  "drowned-street-6.jpg"
+ ],
+ "renders_sha": [
+  "0d4f3cf612587bc9a3fcb8b3dcfd5d7b62bb21921c403f0829abec157965174e",
+  "3c9a9cb16f6b2ae578342df73dac43841b5790132e69092e08c7b4defef30eac",
+  "f230176e7057b595e286a8243bf674a17576c5e847cf54669c4e713f9262489c",
+  "6c5f687bf57c33dfe403507d4ea326115482caebcc80e931127cf0fb6b2440d6",
+  "c84664db71a4c6e76f0f339f4f5b98b27e51b29f85b8e697c37125cfa03a8d0e",
+  "1f80d541065184d0872f07bbecf89dc680b60ef4bd9e8f49c75d6dba971438e1"
+ ],
+ "whole": {
+  "score": 90,
+  "says": "Near house fronts are as rich as the study's quay: columns, balusters, shutters, tile roofs. Weaker: laundry is flat rigid rectangles, under-deck supports are stubs, farther houses are plain."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free-standing tree and thatched hall roof",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "tree tops and sky",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "sky, trees, a ship mast",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "big tree, masts",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: sky, free-standing trees, and the thatched hall or ship masts of another kit",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "brick quay front with stone voussoir arches, pilasters, iron grate and plank door, crane, water arches",
+   "ours": [
+    0,
+    2.5,
+    4,
+    8.2
+   ],
+   "render": 1,
+   "there": "colonnaded house front with balusters, shutters, lantern, on a deck over water",
+   "says": "As rich above the deck. Below it, short stub piers and plain posts fall well short of the arched water wall.",
+   "score": 90
+  },
+  {
+   "square": "B2",
+   "shows": "brick quay with arched door, awning, laundry on posts, lamp post, stone steps to the water",
+   "ours": [
+    5.5,
+    1.8,
+    10,
+    8
+   ],
+   "render": 2,
+   "there": "house fronts on a boardwalk with awning frame, ladder, windows",
+   "says": "As rich in walls and openings. No steps to the water; the awning is a thin flat sheet and the walk is bare of goods.",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "far bank, hull hut and slipway",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: the far bank and ships, left out",
+   "score": null
+  },
+  {
+   "square": "B4",
+   "shows": "far bank camp, hull hut, racks, pillars, wheel",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: the far bank and ships, left out",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "water and reflections",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: water, plants and the far bank",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "water and reflections",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: water, plants and the far bank",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "water surface, lily pad edge, shallow bed",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: water, plants and the far bank",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "water, lily pads, far bank mud and roots",
+   "ours": null,
+   "render": 1,
+   "there": "nothing held",
+   "says": "not counted: water, plants and the far bank",
+   "score": null
+  }
+ ],
+ "whole_sha": "c0aee45be0f38b66d5abc052599b5903cdf2f450996155869fb9d0e8f73f54e5"
+}

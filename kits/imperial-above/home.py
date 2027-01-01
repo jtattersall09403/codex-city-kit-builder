@@ -57,10 +57,10 @@ def gatewinch(w=2.7, high=3.1, seed=0):
     block(m, (0, .34, 0), (w, .16, .13), arris=.03, seed=7, skip='b'); block(m, (0, -.34, 0), (w, .16, .13), arris=.03, seed=8, skip='b'); m.quad('iwearth', (-w/2+.05, -.26, .01), (w/2-.05, -.26, .01), (w/2-.05, .26, .01), (-w/2+.05, .26, .01), None, .05); m.solid((0, 0, .06), (w, .84, .13))
     for i in range(9): x = -w/2+.15+(w-.3)*i/8; m.beam('iwmetal', (x, 0, .0), (x, 0, .62), .07, .024, uvrow=v, up=(0, 1, 0))
     for z in (.30, .58): m.beam('iwmetal', (-w/2+.1, -.02, z), (w/2-.1, -.02, z), .08, .026, uvrow=v, up=(0, 1, 0), ends=True)
-    for s in (-1, 1): x = s*w*.32; hoist.sheave(m, (x, 0, high-.28), (1, 0, 0), .20, .09, I, 'bar'); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [(x, .20, z) for z in np.linspace(high-.28, .62, 14)], I, 'bar', .11, .012); craft.chain(m, [(x, -.20, z) for z in np.linspace(high-.28, 1.22, 11)], I, 'bar', .11, .012); [craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .20), (.20, .20)], I, 'bar', 10)]
+    for s in (-1, 1): x = s*w*.32; craft.turned(m, (x-.07, 0, high-.28), (1, 0, 0), [(0, .05), (.01, .20), (.035, .21), (.05, .165), (.09, .165), (.105, .21), (.13, .20), (.14, .05)], W, 'edge', 14, .78); [craft.member(m, (x+q*.09, 0, high-.30), (x+q*.09, 0, high+.02), .03, .12, I, 'strap', arris=.004) for q in (-1, 1)]; craft.chain(m, [(x, .20, z) for z in np.linspace(high-.28, .62, 14)], I, 'bar', .11, .012); craft.chain(m, [(x, -.20, z) for z in np.linspace(high-.28, 1.22, 11)], I, 'bar', .11, .012); [craft.turned(m, (x-.10, -.06, 1.08), (1, 0, 0), [(0, .165), (.20, .165)], F, 'rope' if 'rope' in F.rows else list(F.rows)[0], 10)]
     craft.turned(m, (-w/2-.05, -.06, 1.06), (1, 0, 0), [(0, .13), (.10, .15), (.14, .13), (w-.04, .13), (w, .15), (w+.1, .13)], W, 'beam1', 12, .8)
     for s in (-1, 1):
-        for k in range(4): a = k*math.pi/2+.35; x = s*(w/2-.22); craft.turned(m, (x, -.06+.12*math.cos(a), 1.06+.12*math.sin(a)), (0, math.cos(a), math.sin(a)), [(0, .030), (.45, .026), (.62, .034), (.66, .02)], W, 'edge', 7)
+        for k in range(4): a = k*math.pi/2+.35; x = s*(w/2-.22); craft.turned(m, (x, -.06+.12*math.cos(a), 1.06+.12*math.sin(a)), (0, math.cos(a), math.sin(a)), [(0, .030), (.24, .026), (.36, .034), (.40, .02)], W, 'edge', 7)
     m.solid((0, -.06, 1.06), (w-.2, .5, .5)); return m
 
 
@@ -74,4 +74,59 @@ def mess(long=3.4, seed=0):
     craft.member(m, (-long/2+.30, 0, .36), (long/2-.30, 0, .36), .07, .11, W, 'beam1', seed=7, col=.72); m.solid((0, 0, .39), (long, W_, .77))
     for s in (-1, 1):
         y = s*(W_/2+.38); joinery.plank(m, (-long/2+.12, y, .42), (long/2-.12, y, .42), .29, .06, W, seed=s+9, col=.84); [joinery.plank(m, (x, y, 0), (x, y, .39), .24, .05, W, up=(1, 0, 0), seed=int(x*3)+20, col=.74) for x in (-long/2+.5, long/2-.5)]; m.solid((0, y, .23), (long-.2, .29, .46))
+    return m
+
+
+CLOTHS = ((.86, .80, .66), (.80, .74, .62), (.34, .44, .50), (.56, .26, .18), (.46, .46, .28), (.72, .62, .44))
+
+
+def washing(m, a, b, n=5, seed=0, sag=.22, long=(.5, .95), wide=(.45, .85), ends=True):
+    """Washing on a rope from a to b: each cloth hangs in its own folds from two pegs or three, some with a worn border. ends: an iron eye where the rope is made fast."""
+    g = rnd(seed, 54); a, b = np.asarray(a, float), np.asarray(b, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; at = lambda t: a+(b-a)*t-[0, 0, sag*4*t*(1-t)]; craft.rope(m, craft.sag(a, b, sag, 9), .010, F); t = .07; i = 0
+    if ends: [rod(m, p-u*s*.10, p+u*s*.05, .013) for p, s in ((a, 1), (b, -1))]
+    while i < n and t < .92:
+        w = g.uniform(*wide)/L; e = min(t+w, .97); c = np.array(CLOTHS[int(g.integers(6))])*g.uniform(.8, 1.1); band = np.array(CLOTHS[int(g.integers(6))])*.8 if g.random() < .45 else None; p, q = at(t)-[0, 0, .012], at(e)-[0, 0, .012]
+        drape.curtain(m, p, q, g.uniform(*long), WV, col=tuple(c), folds=g.uniform(2.6, 4.2), deep=.035, seed=int(g.integers(999)), row='linen' if g.random() < .6 else 'wool', band=None if band is None else tuple(band)); k = 3 if w*L > .6 else 2
+        for j in range(k): x = p+(q-p)*(.03+.94*j/(k-1)); craft.member(m, x+[0, 0, .045], x-[0, 0, .055], .020, .026, W, 'edge', seed=j, col=1.05)
+        t = e+g.uniform(.04, .16)/L+max(0, (.90-e)/max(1, n-i)-w); i += 1
+    return m
+
+
+def rug(w=1.3, l=2.1, seed=0, col=(.46, .17, .12), stripes=((.05, .10, (.70, .58, .36)), (.13, .18, (.14, .20, .22)), (.21, .25, (.70, .58, .36)), (.28, .38, (.58, .30, .14)), (.41, .45, (.70, .58, .36)), (.48, .53, (.14, .20, .22)), (.72, .76, (.70, .58, .36)), (.80, .90, (.14, .20, .22)), (.95, 1.01, (.70, .58, .36)))):
+    """A woven rug on a floor, its stripes at both ends, its warp knotted in a fringe, rucked here and there. Long in y; its middle is the origin."""
+    m = Mesh(); g = rnd(seed, 631); nx, ny = 11, 61; X, Y = np.meshgrid(np.linspace(-w/2, w/2, nx), np.linspace(-l/2, l/2, ny)); Z_ = .016+.007*np.sin(3.1*Y+1.3*X+seed)+.006*np.sin(7*X+2*Y+seed*2); k = g.uniform(-.3, .3)*l; Z_ += .030*np.exp(-((Y-k-.25*X)/.07)**2)*np.clip(X/w+.5, 0, 1)
+    P = np.stack((X+.012*np.sin(5*Y+seed), Y, Z_), -1); tint = np.broadcast_to(np.array(col), (ny, 3)).copy(); d = l/2-np.abs(Y[:, 0])
+    for a, b, c in stripes: tint[(d >= a*l*.5) & (d <= b*l*.5)] = c
+    edge = np.where((np.arange(nx) < 1) | (np.arange(nx) > nx-2), .7, 1.)*(1-.14*np.exp(-(X[0]/(.3*w))**2)); v = np.abs(((X/w+.5)*2 % 2)-1); m.grid('iwweave', P, np.stack((Y/2., WV.v('wool', .05+.9*v)), -1), np.clip(tint[:, None]*edge[None, :, None], 0, 1.1), True)
+    for s in (0, -1): drape._fray(m, P[s], np.array([0, -1. if s == 0 else 1., -.05]), WV, np.array([.74, .66, .48]), g, .11, out=np.array([0, 0, 1.]))
+    for s in (0, -1): Q = P[:, s]; m.grid('iwweave', np.stack((Q, Q*[1, 1, 0])), np.stack((np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .1))), -1), np.stack((Y[:, 0]/2, np.full(ny, WV.v('wool', .14))), -1))), .35, True)
+    return m
+
+
+def banner(w=.95, drop=1.75, seed=0, col=(.42, .10, .08), band=(.66, .52, .26)):
+    """A garrison's old colours on a turned staff, held off the wall at y = 0 by two irons: heavy wool gone dull, a gold border, its foot in rags."""
+    m = Mesh(); y = -.12; craft.turned(m, (-w/2-.16, y, 0), (1, 0, 0), [(0, .01), (.03, .038), (.07, .022), (.10, .020), (w+.22, .020), (w+.25, .022), (w+.29, .038), (w+.32, .01)], W, 'beam1', 8, .9); [rod(m, (x, .03, .02), (x, y, .0), .012) for x in (-w/2-.02, w/2+.02)]
+    drape.curtain(m, (-w/2, y, -.03), (w/2, y, -.03), drop, WV, col=col, folds=2.6, deep=.03, seed=seed, band=band, rings=F, out=(0, -1, 0)); return m
+
+
+def hungnet(seed=0, w=2.2, d=1.3, drop=.55):
+    """A net slung from four hooks under a ceiling, its belly heavy with floats: z = 0 is the beams' underside."""
+    m = Mesh(); g = rnd(seed, 641); n, k = 13, 8; U, V = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, k)); Z_ = -.06-drop*(1-U**2)**.8*(1-.55*V**2)-.10*(1-U**2); P = np.stack((U*w/2*(1-.06*(1-V**2)), V*d/2*(1-.25*(1-U**2)), Z_+.03*np.sin(5*U+3*V+seed)), -1)
+    for i in range(-k+1, n):
+        for f in (1, -1):
+            c = [P[v, i+v if f > 0 else n-1-i-v] for v in range(k) if 0 <= i+v < n]
+            if len(c) > 1: craft.rope(m, c, .0075, F, sides=3, col=g.uniform(.8, 1.2), tail=False)
+    for v in (0, -1): craft.rope(m, list(P[v]), .012, F)
+    for u in (0, -1):
+        for v in (0, -1): craft.rope(m, [P[v, u], P[v, u]+[0, 0, .10]], .010, F, tail=False); rod(m, P[v, u]+[0, 0, .05], P[v, u]+[0, 0, .14], .010)
+    for _ in range(7): p = P[int(g.integers(2, k-2)), int(g.integers(3, n-3))]; craft.turned(m, p-[0, 0, .05], (g.uniform(-.3, .3), g.uniform(-.3, .3), 1), [(0, .02), (.03, .055), (.08, .055), (.11, .02)], W, 'edge', 7, g.uniform(.8, 1.2))
+    return m
+
+
+def boat(l, b, d, *a, **k):
+    """`works.boat` with its bottom boards laid, so that no water shows in it: an oval floor a hand over the keel."""
+    from lite import works
+    m = works.boat(l, b, d, *a, **k); z = .17; n = 5
+    for i in range(n):
+        y0, y1 = (-.5+i/n)*b*.74, (-.5+(i+1)/n)*b*.74; L_ = lambda y: l*.43*math.sqrt(max(.05, 1-(y/(b*.44))**2)); e = .006; v0, v1 = W.v(f'board{i % 4}', .04), W.v(f'board{i % 4}', .96); P_ = [(-L_(y0), y0+e, z), (L_(y0), y0+e, z), (L_(y1), y1-e, z), (-L_(y1), y1-e, z)]; m.quad('iwwood', *P_, [(p[0]/2.4, v0 if j < 2 else v1) for j, p in enumerate(P_)], .55+.06*(i % 3))
     return m

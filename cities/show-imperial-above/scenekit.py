@@ -9,6 +9,9 @@ for p in (ROOT/'tools', ROOT/'kits/core', ROOT/'kits/imperial-workings', ROOT/'k
 import looks, view                                                             # noqa: E402,F401
 import types                                                                            # noqa: E402
 dig = types.ModuleType('dig'); dig.__file__ = str(ROOT/'kits/imperial-workings/dig.py'); sys.modules['dig'] = dig; exec(compile((ROOT/'kits/imperial-workings/dig.py').read_text().replace("'ARGWrk", "'ARGIa"), dig.__file__, 'exec'), dig.__dict__)          # the workings' space, with this kit's own names on its models: one name is one model in the game
+import dress as _dress, stone as _stone                                                   # noqa: E402
+_c = types.SimpleNamespace(**{k: getattr(_dress.craft, k) for k in dir(_dress.craft) if not k.startswith('__')}); _pin = _dress.craft.pin
+_c.pin = lambda m, a, b, r, stock, row, sides=6, **k: (_stone.rod(m, a, b, r, stock, row, sides), _pin(m, a, b, r, stock, row, sides, **k))[1]; _dress.craft = _c          # a peg is seen whole
 from dig import Dig                                                                     # noqa: E402
 from furnish import check as fc                                                         # noqa: E402
 from lite import craft, fire                                                            # noqa: E402,F401

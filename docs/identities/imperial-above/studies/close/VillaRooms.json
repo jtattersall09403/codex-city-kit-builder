@@ -1,0 +1,189 @@
+{
+ "leave": "the ladder stair, the patterned counter, the busts: figures are not loose things of ours",
+ "study_sha": "c824aed175cd234361e27159b0cfa623253d17d43255cf732d39cfa89c803851",
+ "renders": [
+  "drowned-street-7.jpg",
+  "drowned-street-8.jpg",
+  "drowned-street-9.jpg"
+ ],
+ "renders_sha": [
+  "48cd45bffa65a300283958960b41006239950a995720d4d2d9387177c37f7503",
+  "d880459ed63ebb869c55e5b060575ea4349782501227b86e03c526cd2d58cde2",
+  "91a48d1a585f1c4aa08f27b0bcf4416bcd0277c40007c5979f9fed2e43e91897"
+ ],
+ "whole": {
+  "score": 82,
+  "says": "Window and fireplace stonework and the dentil cornice are rich. The study is richer in timber (braces, posts), hung goods and crisp painted frieze; ours frieze is ragged and plaster damage reads as decals."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plaster wall with painted frieze, stone arch head, timber post and curved braces",
+   "ours": [
+    0,
+    0,
+    3,
+    4.5
+   ],
+   "render": 3,
+   "there": "stone arch, thick post, lantern on bracket",
+   "says": "Study clearly better. Ours arch stones are stepped jagged blocks with streaked stretched texture, and the post is a plain box with smeared grain.",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "beamed plank ceiling with braces, iron hooks with hanging strings, lantern, cobweb",
+   "ours": [
+    2.5,
+    0,
+    6,
+    2.5
+   ],
+   "render": 1,
+   "there": "plank ceiling on straight beams over stone cornice",
+   "says": "Study has curved braces, hooks, strings, cobweb; ours straight beams only, grain repeats in blocks.",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "beamed plank ceiling, hooks, hung helmet, stair head",
+   "ours": [
+    5,
+    0,
+    8,
+    2.2
+   ],
+   "render": 1,
+   "there": "plank ceiling on straight beams",
+   "says": "Study warmer grain and hung things; ours plain repeated beams, very dark planks.",
+   "score": 73
+  },
+  {
+   "square": "A4",
+   "shows": "beams and planks, post with curved brace and iron strap, cracked plaster",
+   "ours": [
+    6.2,
+    0,
+    10,
+    3.2
+   ],
+   "render": 1,
+   "there": "beams on stone cornice, painted frieze",
+   "says": "Study has post, curved brace, iron strap. Ours beam ends meet the cornice with no bracket, one on a lone stone lump.",
+   "score": 72
+  },
+  {
+   "square": "B1",
+   "shows": "stone arched niche with a bust, painted meander frieze",
+   "ours": [
+    0.8,
+    1.3,
+    3.2,
+    6.6
+   ],
+   "render": 1,
+   "there": "stone-framed leaded window",
+   "says": "Well made stonework; no carved depth to match niche and frieze, glass is flat.",
+   "score": 82
+  },
+  {
+   "square": "B2",
+   "shows": "painted frieze wall, shelves of goods, counter with scales and book",
+   "ours": [
+    4.2,
+    2.4,
+    7.2,
+    5.2
+   ],
+   "render": 1,
+   "there": "plaster wall with meander frieze, window, woven hanging",
+   "says": "Wall and frame good; frieze breaks off raggedly and is thinner than the study's, brick patches are flat.",
+   "score": 74
+  },
+  {
+   "square": "B3",
+   "shows": "ladder stair, window with slatted blind in timber frame, frieze",
+   "ours": [
+    6.9,
+    2.3,
+    8.7,
+    5.8
+   ],
+   "render": 1,
+   "there": "stone-framed leaded window",
+   "says": "Near equal; flat glowing panes, less timber detail than the blind and frame.",
+   "score": 88
+  },
+  {
+   "square": "B4",
+   "shows": "painted meander frieze, timber post, cracked plaster",
+   "ours": [
+    8.6,
+    1.6,
+    10,
+    6.2
+   ],
+   "render": 1,
+   "there": "narrow wall with frieze scrap, cracked plaster, brick patches",
+   "says": "Study richer: full frieze and heavy post. Ours frieze stops after one key and plaster patches are flat decals with hard edges.",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "niche sill on a plaster wall with cracks and stains",
+   "ours": [
+    5.5,
+    0.5,
+    9.5,
+    5.8
+   ],
+   "render": 2,
+   "there": "window sill, stone dado, cracked plaster",
+   "says": "As rich, with more wear.",
+   "score": 92
+  },
+  {
+   "square": "C2",
+   "shows": "carved cabinet side, patterned counter foot, rug on board floor",
+   "ours": [
+    1.8,
+    7.2,
+    5.5,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor and a plain flat rug",
+   "says": "Floor near equal though grey; rug is a flat slab with a few pale shapes against a woven, fringed, many-banded one.",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "bench, rug, board floor",
+   "ours": [
+    3,
+    6.4,
+    7.5,
+    10
+   ],
+   "render": 2,
+   "there": "plank floor and stone steps into the water well",
+   "says": "Planks have streaked stretched grain, dead straight gaps and little bevel.",
+   "score": 85
+  },
+  {
+   "square": "C4",
+   "shows": "crate, amphora, iron-bound chest on board floor",
+   "ours": [
+    0,
+    6.8,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "plank floor by the stone wall base",
+   "says": "Near equal; grain is greyer and more repetitive, joins are hairline drawn.",
+   "score": 86
+  }
+ ],
+ "whole_sha": "5e0ac995c66020c47b9b309068df995e435f84f7a2c7c06ab6c3ead89f712d6a"
+}

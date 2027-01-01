@@ -99,8 +99,8 @@
      "name": "on the sand",
      "room": "BeastPit",
      "eye": [
-      -0.3,
-      -6.2,
+      -0.5,
+      -4.75,
       1.68
      ],
      "look": [
@@ -249,13 +249,13 @@
      "name": "the captain's room",
      "room": "GateRoom",
      "eye": [
-      0.5,
-      1.0,
+      0.55,
+      2.35,
       1.65
      ],
      "look": [
       7.2,
-      5.2,
+      4.0,
       1.2
      ],
      "lens": 17
@@ -365,17 +365,17 @@
     {
      "name": "up the stair",
      "eye": [
-      412.8,
-      -6.6,
-      1.3
+      389.4,
+      -6.4,
+      1.5
      ],
      "look": [
-      399.8,
-      0.4,
-      4.4
+      399.4,
+      0.6,
+      4.5
      ],
-     "lens": 23,
-     "hour": "morning"
+     "lens": 21,
+     "hour": "dusk"
     },
     {
      "name": "from the water",
@@ -622,16 +622,16 @@
      "name": "the back room",
      "room": "VillaRooms",
      "eye": [
-      8.1,
-      0.9,
+      9.25,
+      0.8,
       1.65
      ],
      "look": [
-      9.2,
-      6.8,
-      1.0
+      8.35,
+      6.6,
+      1.05
      ],
-     "lens": 16
+     "lens": 17
     }
    ],
    "stands_for": [

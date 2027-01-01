@@ -1,0 +1,189 @@
+{
+ "leave": "the arch on the well shaft: these rooms have none",
+ "study_sha": "4d4dab64355473423f50ae070bb4063ecc237794dffb0b45c4a6089a3901c462",
+ "renders": [
+  "reef-light-6.jpg",
+  "reef-light-7.jpg",
+  "reef-light-8.jpg"
+ ],
+ "renders_sha": [
+  "ca13bf25163c7f5f2ed44dc00e22e248923196462522dec2d85c975586830a86",
+  "5a9de517a12c13814898bfdfcf3d560f1a9780ff97f7eef9c9a251eec695e4b0",
+  "92e0794b6dfc98fd64ed4be7cdb2937328b521521175ae6c38fbeb19a19c3b7e"
+ ],
+ "whole": {
+  "score": 82,
+  "says": "Brick, flagstones and beams are as good as the study's. The study is richer in form and depth: voussoired arches, roots, deeper stone relief, nets and hanging goods. Ours has flat rigid cloths, boxy door stones and thin stair slabs."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "big dressed stones with pitted faces and moss, voussoirs of an arch with deep joints",
+   "ours": [
+    1.0,
+    2.8,
+    3.2,
+    5.0
+   ],
+   "render": 1,
+   "there": "door surround: flat box stones, one slab lintel, boarded door with rounded head",
+   "says": "Study richer: curved voussoirs, deep pitted relief, moss. Ours is boxy, and a black gap shows between the rounded door head and the flat lintel.",
+   "score": 68
+  },
+  {
+   "square": "A2",
+   "shows": "plank ceiling on squared beams, laundry line with hanging cloths, net, narrow brick window",
+   "ours": [
+    0,
+    0,
+    5,
+    3.8
+   ],
+   "render": 1,
+   "there": "plank ceiling on beams, brick wall, rope line with cloths",
+   "says": "Ceiling is its equal. The cloths are stiff flat sheets with no folds or pegs, overlapping the door lintel; no net.",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "brick wall with window niche and brick jambs, corbel, hanging net and fish",
+   "ours": [
+    6.4,
+    2.4,
+    10,
+    5.8
+   ],
+   "render": 2,
+   "there": "brick wall, stone-framed leaded window, lantern, net, hung cloth",
+   "says": "Near as rich. Net passes flat behind the lantern, and the blue cloth above is a crumpled faceted sheet.",
+   "score": 86
+  },
+  {
+   "square": "A4",
+   "shows": "plain brick wall, uneven courses, colour variation, a tuft of moss",
+   "ours": [
+    2.8,
+    2.2,
+    5.6,
+    5.2
+   ],
+   "render": 2,
+   "there": "brick wall with moss patches and rope handrail",
+   "says": "Same richness; ours bricks are a little shallower and the moss is a flat stain with no tuft.",
+   "score": 92
+  },
+  {
+   "square": "B1",
+   "shows": "dressed stone jambs of the arch and well stonework, rope and bucket",
+   "ours": [
+    1.1,
+    3.5,
+    3.4,
+    7.2
+   ],
+   "render": 1,
+   "there": "stone jambs around the plank door, stone dado",
+   "says": "Study richer in depth and wear. Ours jamb stones are separate flat boxes with gaps, standing like stickers on the wall.",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "roots over brick, candle niche, shield, table with bread, barrel, sacks, stool",
+   "ours": [
+    3.2,
+    3.8,
+    4.4,
+    6.8
+   ],
+   "render": 1,
+   "there": "wall with rope coils and tools on a rail over a stone dado",
+   "says": "Study has a lit niche and roots breaking the wall; ours is a plain wall with hung tools.",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "stone fireplace with voussoir arch over brick firebox, cauldron, fire irons, logs, swords",
+   "ours": [
+    3.9,
+    3.7,
+    6.3,
+    7.2
+   ],
+   "render": 1,
+   "there": "stone fireplace with square opening, chimney frame, fire",
+   "says": "Study richer: voussoir arch, deeper coursed jambs, cauldron. Ours blocks are plain and blocky; chimney hood is an open thin frame.",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "brick wall with banner, shield, sword, candle bracket and ivy",
+   "ours": [
+    6.5,
+    3.6,
+    8.4,
+    5.6
+   ],
+   "render": 1,
+   "there": "brick wall with rope coils on a peg rail",
+   "says": "Well made, but one small thing on the wall against banner, shield, sword, candle bracket and ivy.",
+   "score": 85
+  },
+  {
+   "square": "C1",
+   "shows": "stone jambs, stair going down, iron rail with scrolls",
+   "ours": [
+    0,
+    3,
+    4.5,
+    7.8
+   ],
+   "render": 2,
+   "there": "stone stair climbing the wall, rope handrail",
+   "says": "Study richer. Ours cantilever treads are thin flat slabs, upper ones with no visible bearing, lower steps plain boxes with stretched texture, thin rail posts.",
+   "score": 62
+  },
+  {
+   "square": "C2",
+   "shows": "crates and barrels on large flagstones, rush mat",
+   "ours": [
+    2.8,
+    6.5,
+    6.5,
+    10
+   ],
+   "render": 1,
+   "there": "large irregular flagstones, mat edge, straw",
+   "says": "Equal: deep joints, varied stone.",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "straw pallets with cloth, stool, logs, rush mat on flagstones",
+   "ours": [
+    1.8,
+    7.2,
+    5,
+    10
+   ],
+   "render": 2,
+   "there": "flagstones with a flat mat",
+   "says": "Floor is equal; the mat is a flat printed sheet with no canes or thickness, and a flagstone pokes through it.",
+   "score": 72
+  },
+  {
+   "square": "C4",
+   "shows": "stone dado course with capping below brick wall, pallet ends",
+   "ours": [
+    0,
+    5.6,
+    2.6,
+    7.8
+   ],
+   "render": 2,
+   "there": "stone dado course with capping under brick",
+   "says": "Nearly equal; capping blocks a little smooth and straight.",
+   "score": 90
+  }
+ ],
+ "whole_sha": "66d8541727164a57c30428f7d4d376c44ee2aa8b1f61de984590db8efde30a92"
+}
