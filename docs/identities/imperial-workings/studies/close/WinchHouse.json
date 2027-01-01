@@ -1,0 +1,180 @@
+{
+ "leave": "the hats",
+ "study_sha": "6f28d2607e5c8c1c82b2ea8213f0d69f8e6af15823f7b31822a355c6192e5c09",
+ "renders": [
+  "burnt-gold-mine-8.jpg"
+ ],
+ "renders_sha": [
+  "169f4a71340b16cb76fd93a2252de23fe92ed87b09a30187acecf44c386ab023"
+ ],
+ "whole": {
+  "says": "same hut: roof framing, plank walls, window, stove, winch, shelves; framing and floor as rich; study richer in the wall fittings, tool rails, pulley wheel and net",
+  "score": 87
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "plank wall with beam rail and rafters",
+   "ours": [
+    0,
+    1,
+    2.6,
+    4
+   ],
+   "render": 1,
+   "there": "plank wall with rails, rafters and tie beam",
+   "says": "as rich; study has slightly stronger tone variation between boards",
+   "score": 94
+  },
+  {
+   "square": "A2",
+   "shows": "rafters, roof boards, lantern rope and pulley block, stove pipe",
+   "ours": [
+    3,
+    1.4,
+    5.2,
+    4.6
+   ],
+   "render": 1,
+   "there": "rafters, roof boards, lantern on rope and block, stove pipe",
+   "says": "as rich in framing; study pulley block chunkier with a knot, pipe duller with more age, a hung sack cloth on the wall",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "post, braces, wall plate, roof boards",
+   "ours": [
+    4.8,
+    1.8,
+    7,
+    4.4
+   ],
+   "render": 1,
+   "there": "braces, wall plate, roof boards, shelf brackets, coiled ropes",
+   "says": "framing comparable; study full-height post joint and hanging chains are a little richer",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "iron pulley wheel, hoist rope, rafters, braces",
+   "ours": [
+    6.6,
+    0,
+    8.8,
+    3
+   ],
+   "render": 1,
+   "there": "two hoist ropes running up behind a rafter, braces, boards",
+   "says": "study richer: a grooved iron pulley wheel carries the rope; ours has no wheel, the ropes just end at the beam",
+   "score": 65
+  },
+  {
+   "square": "B1",
+   "shows": "leaded window with sill, coiled ropes on a peg rail",
+   "ours": [
+    2.2,
+    3.7,
+    3.4,
+    5.3
+   ],
+   "render": 1,
+   "there": "leaded window with frame and sill",
+   "says": "window as rich but blown pale by the light; study sill is deeper and the peg rail of coiled ropes sits beside it",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "lantern, iron stove with pipe, firewood, hanging coats",
+   "ours": [
+    3.8,
+    3.4,
+    5.6,
+    6.2
+   ],
+   "render": 1,
+   "there": "lantern, iron stove with pipe, firewood, chair",
+   "says": "study richer: stove with door, hinges, rim and pots, coats and a sack; ours stove is a smooth banded drum with no door visible, wall by it bare",
+   "score": 75
+  },
+  {
+   "square": "B3",
+   "shows": "tool rack with picks and shovel, shelf, hats, rope on post",
+   "ours": [
+    6.2,
+    3.6,
+    8,
+    6.2
+   ],
+   "render": 1,
+   "there": "peg rail with coiled ropes, shovel and one mallet, shelf",
+   "says": "study richer: two rails full of picks and tools, a stout post; ours rail is sparse and thin",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "shelves on brackets with goods, rail, net, hoist rope",
+   "ours": [
+    7.8,
+    3,
+    10,
+    5.8
+   ],
+   "render": 1,
+   "there": "two bare shelves on brackets with candles and a jar",
+   "says": "study richer: fuller shelves, a draped net, a wire coil and the hoist rail; ours is mostly bare wall",
+   "score": 60
+  },
+  {
+   "square": "C1",
+   "shows": "bed with quilt, chest, rug, plank floor: furniture not counted, floor judged",
+   "ours": [
+    0,
+    6,
+    3,
+    9
+   ],
+   "render": 1,
+   "there": "plank floor, rug, bed legs, straw strands",
+   "says": "floor judged: boards good with gaps and grain; straw reads as thin black wires lying on the floor; rug is a flat pale strip",
+   "score": 80
+  },
+  {
+   "square": "C2",
+   "shows": "plank floor, rug, chair with coat: floor judged",
+   "ours": [
+    1,
+    6.4,
+    4.6,
+    9.4
+   ],
+   "render": 1,
+   "there": "plank floor, rug, table legs, straw strands",
+   "says": "boards comparable; study has warmer wear; ours straw strands read as scratches or wires",
+   "score": 82
+  },
+  {
+   "square": "C3",
+   "shows": "table of loose goods: furniture and loose things, stand-ins",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "not counted: table of furniture and loose goods, stand-ins",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "rope winch drum with plank flanges and rail",
+   "ours": [
+    4.4,
+    5.4,
+    8.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "rope winch drum on an A-frame with round flanges",
+   "says": "well made and rich; study rope is thicker and fills the drum, flange more weathered",
+   "score": 90
+  }
+ ],
+ "whole_sha": "bea1b177ddd5ea45bf723ec08f83f866e95da6be108d89ae3401786bdf28c044"
+}

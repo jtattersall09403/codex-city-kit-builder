@@ -1,0 +1,174 @@
+{
+ "leave": "the second trestle",
+ "study_sha": "aa37445bf2b35c7a5e75403b3a30d7af8501f69ee490b14f42af306081cc3b6a",
+ "renders": [
+  "burnt-gold-mine-1.jpg",
+  "burnt-gold-mine-3.jpg",
+  "burnt-gold-mine-2.jpg"
+ ],
+ "renders_sha": [
+  "05c5f66758fa41700153c4173b35c6e91bc77b108ced4e2becc3f1abc963e9ab",
+  "3b2d71f634724ed0dd58193ebacf38ced2d883c006b08a91cba75f265ad02c18",
+  "7f02a00cbb902e36afdc056def0b32c575de26cdcbc589a5885e73bf7906f970"
+ ],
+ "whole": {
+  "says": "same scene and every main building is there; study richer in rock relief, spoil, trestle framing, trailing growth and worn wet detail; ours cliffs read as smooth textured mounds and the yard as flat and tidy",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free-standing mossy tree, ferns on the bank: game's own plants",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "not counted: the game's own free-standing tree and ferns",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "two large mossy trees and ferns over the hut roof: game's own trees",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "not counted: the game's own trees",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "headframe top: iron wheel, chain, rope, pegged timbers, crate",
+   "ours": [
+    4.9,
+    1.2,
+    6.2,
+    3.6
+   ],
+   "render": 1,
+   "there": "headframe top: iron wheel, one rope, pegged timbers and braces",
+   "says": "study richer: it has two hanging chains, a heavier cap joint and a crate at the deck; ours is one rope and thin evenly textured timbers",
+   "score": 75
+  },
+  {
+   "square": "A4",
+   "shows": "sky and far trees",
+   "ours": null,
+   "render": 1,
+   "there": "nothing paired",
+   "says": "not counted: sky and far trees",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "terraced bank with vines, red rock face, adit frame, lantern on post, ore cart",
+   "ours": [
+    1.7,
+    1.6,
+    6.6,
+    6.7
+   ],
+   "render": 2,
+   "there": "terraced stone bank with leaf clumps, plank-sided adit shed, lantern on post, ramp",
+   "says": "study richer: a carved rock face with deep shadow, long trailing ivy, rubble on the terraces and a dark adit with a loaded cart; ours is flat textured rock, leaf-card clumps, a smooth bare mound behind and an open shed with no dark mouth",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "plank hut: shingle roof, window, lantern, door, stair, railed porch, carved post, cable reel",
+   "ours": [
+    2.3,
+    3,
+    5.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "plank hut with shingle roof, window, lantern, door, porch with rope rail",
+   "says": "same hut; study richer: a stair, a timber balustrade, a carved post, a cable reel, mossed shingles and deeper boards; ours has no stair up to the porch here, a thin rope rail, seedling tufts as planting and flat walls",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "headframe legs, braced trestle, wooden chute, rock face, spoil",
+   "ours": [
+    4.6,
+    3.8,
+    7.3,
+    6.9
+   ],
+   "render": 1,
+   "there": "headframe legs, plank chute, cart on the bank, cliff, red awning",
+   "says": "study richer: a braced trestle behind, chains, a chute with a hopper box, broken rock and spoil; ours has a smooth cliff with streaked stretched texture and bare flat chute, no spoil against it",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "braced trestle on tall bents, broken end, rock abutment",
+   "ours": [
+    5.8,
+    3.2,
+    10,
+    8.2
+   ],
+   "render": 3,
+   "there": "long trestle on tall braced bents beside a rock mound",
+   "says": "the second trestle is left out on purpose; study still richer: close bents with cross bracing, a rubble abutment and growth; ours has few wide-spaced bents and a smooth tapered rock mound as abutment",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "rock heap, rutted wet mud, rail, ore cart",
+   "ours": [
+    0,
+    4.2,
+    4.8,
+    10
+   ],
+   "render": 2,
+   "there": "rails on sleepers, rope winch, flat earth",
+   "says": "study richer: a heap of broken rock, an ore cart at the adit and ruts; ours has good rail and winch but no rock heap in this corner and an even flat ground",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "broken wooden cart with rusted wheels, spoil heap, chained post, rails, puddle",
+   "ours": [
+    5.6,
+    5,
+    10,
+    9.6
+   ],
+   "render": 2,
+   "there": "a whole ore cart on rails with a rock pile behind",
+   "says": "cart well made with boards, straps and wheels; study richer: a broken cart with loose rusted wheels, a spoil heap, a chain on the post and puddles; ours rock pile is flat faceted slabs",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "black posts with chain, mat bed, table, fire ring, tent, wet mud",
+   "ours": [
+    4.2,
+    6,
+    7,
+    8.8
+   ],
+   "render": 1,
+   "there": "posts joined by ropes, fire, table and bench, awning, rubble pile",
+   "says": "posts and ropes comparable; study richer: a ring of fire stones, a canvas tent with folds, chain and ring; ours has a flat red awning and a heap of crumpled flat slabs with hard facets",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "black posts, crate, dense ferns and grass",
+   "ours": [
+    6.8,
+    6,
+    10,
+    9.2
+   ],
+   "render": 1,
+   "there": "four posts, a log, grass tufts and a rock heap behind",
+   "says": "posts plainer and no crate or chain; the dense ferns are loose plants and are not counted",
+   "score": 75
+  }
+ ],
+ "whole_sha": "5f20a695b323e60d645ecb2551ef20252421262753aaa06e4efcfe45b16fa28f"
+}

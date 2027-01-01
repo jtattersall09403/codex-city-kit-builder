@@ -123,9 +123,9 @@ def sailhood(r=4.3, high=4.2, mouth=-.6, seed=0, spars=7, span=2.15, col=(.20, .
 
 def _sail(m, S, c, g, spars):
     """Strips of sailcloth a hand over each other, sewn up and down, patches on them."""
-    n = (spars-1)*6; U = np.linspace(0, 1, n+1); V = np.linspace(0, 1, 11); G = np.array([[S(u, t) for u in U] for t in V]); v0, v1 = WV.v('linen', 0), WV.v('linen', 1); per = 2
+    n = (spars-1)*6; U = np.linspace(0, 1, n+1); V = np.linspace(0, 1, 11); G = np.array([[S(u, t) for u in U] for t in V]); v0, v1 = WV.v('linen', 0), WV.v('linen', 1); per = 1                     # a strip of cloth is half a metre wide, so its yarns keep their size
     for i in range(0, n, per):
-        k = g.uniform(.78, 1.2); q = G[:, i:i+per+1]; uu = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, 0], axis=0), axis=1))]/2+g.uniform(0, 1); uv = np.stack((np.broadcast_to(uu[:, None], (len(V), per+1)), np.broadcast_to(np.linspace(v0, v1, per+1), (len(V), per+1))), -1); shade = (1.-.22*V)[:, None, None]*np.ones((1, per+1, 1)); m.grid('iwweave', q, uv, (c*k)[None, None]*shade, True)
+        k = g.uniform(.78, 1.2); q = G[:, i:i+per+1]; uu = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, 0], axis=0), axis=1))]/2+g.uniform(0, 1); uv = np.stack((np.broadcast_to(uu[:, None], (len(V), per+1)), np.broadcast_to(np.linspace(v0, v1, per+1), (len(V), per+1))), -1); shade = (1.-.22*V)[:, None, None]*np.ones((1, per+1, 1)); m.grid('iwweave', q, uv, (c*k)[None, None]*shade, True); e_ = G[:, i]; out_ = [craft.unit([*p[:2], 2.]) for p in e_]; [T.facing(m, 'iwweave', [p+a*.012-b*.02, p+a*.012+b*.02, q+a2*.012+b*.02, q+a2*.012-b*.02], s*a, [(0, WV.v('linen', .1)), (.02, WV.v('linen', .1)), (.02, WV.v('linen', .5)), (0, WV.v('linen', .5))], c*.55) for p, q, a, a2 in zip(e_, e_[1:], out_, out_[1:]) for b in (craft.unit(np.cross(q-p, a)),) for s in (1, -1)]          # the sewn lap
     for _ in range(7):
         u, t = g.uniform(.05, .9), g.uniform(.15, .8); w, h = .035, .09; q = np.array([[S(a, b)+craft.unit([*S(a, b)[:2], 2.])*.025 for a in np.linspace(u, u+w, 3)] for b in np.linspace(t, t+h, 3)]); m.grid('iwweave', q, np.stack(np.meshgrid(np.linspace(0, .35, 3), np.linspace(WV.v('sacking', .2), WV.v('sacking', .8), 3)), -1), np.array([.42, .36, .28])*g.uniform(.7, 1.2), True)
 

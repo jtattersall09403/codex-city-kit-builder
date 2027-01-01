@@ -1,0 +1,116 @@
+[
+ {
+  "scene": "flooded-fort",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   200,
+   -2,
+   -0.45
+  ],
+  "foot": [
+   200,
+   -2,
+   -1.35
+  ],
+  "wide": 26,
+  "deep": 0.9,
+  "colour": "green brown, still, leaf on it",
+  "why": "the Legion's drains ran into the yard and were blocked: the yard is a lake"
+ },
+ {
+  "scene": "flooded-fort",
+  "room": null,
+  "kind": "channel",
+  "top": [
+   200,
+   -22.5,
+   -0.45
+  ],
+  "foot": [
+   200,
+   -14,
+   -1.05
+  ],
+  "wide": 3,
+  "deep": 0.6,
+  "colour": "green brown",
+  "why": "the moat and the gate passage are one water with the yard; a body can swim through"
+ },
+ {
+  "scene": "reef-light",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   400,
+   0,
+   -0.35
+  ],
+  "foot": [
+   400,
+   0,
+   -3.2
+  ],
+  "wide": 152,
+  "deep": 2.9,
+  "colour": "grey green, never still",
+  "why": "open sea over the reef's foot"
+ },
+ {
+  "scene": "drowned-street",
+  "room": null,
+  "kind": "channel",
+  "top": [
+   600,
+   0,
+   0
+  ],
+  "foot": [
+   600,
+   0,
+   -3.35
+  ],
+  "wide": 152,
+  "deep": 3.35,
+  "colour": "green, clear enough to see a floor",
+  "why": "the tide stands in the street to the upper sills"
+ },
+ {
+  "scene": "drowned-street",
+  "room": "VillaRooms",
+  "kind": "flooded",
+  "top": [
+   3.2,
+   3.6,
+   -0.75
+  ],
+  "foot": [
+   3.2,
+   3.6,
+   -4.05
+  ],
+  "wide": 6.35,
+  "deep": 3.3,
+  "colour": "green, lit from its windows",
+  "why": "the lower rooms are full to a step under the salon's floor; a stair goes down into them"
+ },
+ {
+  "scene": "cage-watch",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   10.6,
+   -6.2,
+   -1.2
+  ],
+  "foot": [
+   10.6,
+   -6.2,
+   -3
+  ],
+  "wide": 1.6,
+  "deep": 1.8,
+  "colour": "black",
+  "why": "the well by the road"
+ }
+]

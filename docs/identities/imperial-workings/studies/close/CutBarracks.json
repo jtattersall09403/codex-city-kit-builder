@@ -1,0 +1,187 @@
+{
+ "leave": "the wheel on its rack",
+ "study_sha": "9dfe238692c73bc24ff7783254928c181e80a6b0050bd0791e2f6f188db6e677",
+ "renders": [
+  "cut-fort-4.jpg",
+  "cut-fort-5.jpg"
+ ],
+ "renders_sha": [
+  "6103fa8cba30653065396f2ea70ad9fc76e3ee068a8341d40fdcd5c0fd5de006",
+  "58422db79e7bf11aad382212a4568f535973acd5ab7f419f5d0750853aa512a4"
+ ],
+ "whole": {
+  "says": "Study richer. Our hewn ceiling, walls and floor carry as much or more rock detail, but the pier caps and feet are overlapping flat shards, there is no splayed window or rock-cut niches, the hearth is a shallow slab front, and washing and cloaks are flat sheets.",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tooled rock ceiling with grooves and cracks rounding into the wall over a window head",
+   "ours": [
+    0,
+    0,
+    2.8,
+    4
+   ],
+   "render": 2,
+   "there": "rock ceiling turning into a broken wall face",
+   "says": "Depth and cracks as strong as the study's; turn from ceiling to wall is a hard ragged edge rather than a worked round, and there is no window head.",
+   "score": 80
+  },
+  {
+   "square": "A2",
+   "shows": "tooled ceiling with chisel fans, flared pier head, cut tally mark on the wall",
+   "ours": [
+    1,
+    0,
+    4.6,
+    3
+   ],
+   "render": 1,
+   "there": "ceiling with a flared pier head",
+   "says": "Ceiling rich. The pier cap is flat flaps laid over one another with straight polygon edges and stretched grain; no tool fans or tally mark.",
+   "score": 60
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling with cracks and tool strokes, two flared pier heads",
+   "ours": [
+    4,
+    0,
+    7.6,
+    3
+   ],
+   "render": 1,
+   "there": "cracked rock ceiling and one flared pier head",
+   "says": "Ceiling rich and deep; flare reads well with slight smearing of the grain.",
+   "score": 85
+  },
+  {
+   "square": "A4",
+   "shows": "ceiling rolling into wall, soot stain from the hearth",
+   "ours": [
+    7.4,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "ceiling rolling down to the hearth recess, dark with smoke",
+   "says": "Ceiling and roll as rich; soot shows as shadowed rock.",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "deep splayed window reveal with moss on the sill, arched candle niche with wax runs, bunk niche edges",
+   "ours": [
+    0,
+    3,
+    3.8,
+    6.2
+   ],
+   "render": 2,
+   "there": "rock wall with a small candle niche, a flat lattice pane at the far left edge",
+   "says": "Study far richer: deep splayed reveal, sill with moss, arched niche with wax runs, bunk niches. Our window is a flat pane cut by wall facets; niche is a plain dark hole with no wax.",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "two rock-cut bunk niches with bedding and tally marks, hung cloaks, weapon rack, pier",
+   "ours": [
+    0.4,
+    3,
+    3.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "timber-framed double bunk against the rock wall, striped blankets, pier",
+   "says": "Frame and planks fine but the bed stands in a flat shallow bay, not cut into the rock; no tally marks, hung cloaks or depth of niche; upper blanket hangs as a flat sheet.",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "plank door with iron straps in a stepped rock surround, pier, stone bench, niche",
+   "ours": [
+    3.4,
+    3,
+    6.4,
+    6.5
+   ],
+   "render": 1,
+   "there": "plank door with iron straps in a rock gap, washing line, candle niche, lantern",
+   "says": "Door is good. Surround is a ragged gap with no stepped frame or head; no bench; washing is flat stiff sheets hung across the door.",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "rock hearth with shaped hood, iron crane and pot, fire, soot, candle niche, barrel",
+   "ours": [
+    7.3,
+    2.6,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "hearth with iron crane, pot, fire, smoke-dark rock above, barrel",
+   "says": "Crane, pot and soot fine. Hearth is a thin pale slab front with little recess, hood or ledge; fire glow washes it flat; no niche beside it.",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "damp wall foot with moss, flowing into a floor with a puddle; bucket",
+   "ours": [
+    0,
+    5.4,
+    2.8,
+    9
+   ],
+   "render": 1,
+   "there": "cracked rock floor running to a mossy wall foot, pier base",
+   "says": "Floor as rich. Wall foot has only a thin green strip, no damp streaks up the wall; pier base ends in flat shards. Puddle not counted.",
+   "score": 60
+  },
+  {
+   "square": "C2",
+   "shows": "cracked rock floor, woven mat, pier foot, weapon rack",
+   "ours": [
+    1.8,
+    6.6,
+    4.6,
+    9.6
+   ],
+   "render": 1,
+   "there": "pier foot on cracked floor",
+   "says": "Floor rich. The foot is a skirt of separate triangles and flaps standing off the floor. Rack and mat not counted.",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "woven rush mat, cracked floor, rock bench end, boots, trestle table",
+   "ours": [
+    4,
+    6,
+    7.8,
+    9.8
+   ],
+   "render": 1,
+   "there": "cracked floor, flat woven mat, stool and table",
+   "says": "Floor richer than the study's; no rock bench end at the wall; mat and table are stand-ins.",
+   "score": 78
+  },
+  {
+   "square": "C4",
+   "shows": "rock-cut bench along the wall with damp foot, hearth ledge, barrel, basket",
+   "ours": [
+    7,
+    5.5,
+    8.8,
+    8
+   ],
+   "render": 2,
+   "there": "short rock block by the door leaf",
+   "says": "Study has a long bench with a worn top, damp foot and hearth ledge; ours is one short block, no ledge run.",
+   "score": 55
+  }
+ ],
+ "whole_sha": "890fe2316f488acc97bcdb04b52f8ec710747a5e8b01da8be15c3b39e7d06557"
+}

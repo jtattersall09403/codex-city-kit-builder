@@ -3,7 +3,7 @@ import math
 import numpy as np
 from scenekit import Mesh, Space, held
 from lite import craft, drape, hearth, hollow, works
-import dress, drift, home, land, light, sets, stone, tower, vault                          # noqa: F401
+import dress, growth, drift, home, land, light, sets, stone, tower, vault                          # noqa: F401
 from looks import BAY, DYES, E, F, I, W, WH, WV
 Q = math.pi/2; P = tower.polar; WATER = -.35; RT = 4.75; HT = 7.7; LA = -2.25; hole = stone.hole
 
@@ -18,7 +18,7 @@ def outside():
     d = Space('reef', 'The reef and the lamp', 'works', 'the keeper', 'the keeper marks a wreck on your chart; torches, rope and potions for sale; mussels on the rocks', outside=True); d.shape = shape; h = lambda x, y: float(shape(np.array([[x]]), np.array([[y]]))[0, 0])
     tint = lambda P_, N: np.clip((np.array([1.0, 1.02, .98])*np.clip(.78+.16*P_[:, 2:3], .45, 1.25))*(1-.35*np.clip((-.1-P_[:, 2:3])/.5, 0, 1))+np.array([.02, .07, .0])*np.clip(1-np.abs(P_[:, 2:3]+.15)/.35, 0, 1), 0, 1.3)
     d.own('ReefRock', drift.terraces(shape, (23., 15.), 1.6, -3.0, .46, 3, 26000, mat='iwrock', at=(-3, 2), rough=.24, floors='iwrock', tint=tint), section='hill')
-    d.put(tower.drum, (0, 0, 0), high=HT, r=RT, slits=6, door=-Q, seed=5, taper=.955, cornice=True, proud=110, cracks=6, foot=0.); q = -Q; d.put(vault.leaf_wood, P(q, RT-.40, .03)+[-.59, 0, 0], 0, w=1.18, h=2.10, head=.2, name='DoorLamp', section='door', id='reef/lamp'); d.door('lamp', P(q, RT-.12, .03), 0, 'LampTower', 'ARGIaDoorLamp')
+    d.put(tower.drum, (0, 0, 0), high=HT, r=RT, slits=6, door=-Q, seed=5, taper=.955, cornice=True, proud=110, cracks=6, foot=0.); q = -Q; d.put(vault.leaf_wood, P(q, RT-.40, .03)+[-.59, 0, 0], 0, w=1.18, h=2.10, head=.2, name='DoorLamp', section='door', id='reef/lamp'); d.door('lamp', P(q, RT-.12, .03), 180, 'LampTower', 'ARGIaDoorLamp')
     s = d.put(light.outerstair, (0, 0, 0), r=RT-.02, z1=HT+.03, a0=-.98, seed=2, loose=(11, 23), wide=1.2); _, ea = s.ends
     # the deck on its top, a broken parapet, the lamp under the sail
     m = Mesh(); rt = RT*.955; A = np.linspace(0, math.tau, 41); G = np.array([[P(a, r, HT+.02) for a in A] for r in (.02, 1.5, 3.0, rt+.10)]); m.grid('iwflag', G[:, ::-1], G[:, ::-1][..., :2]/BAY, .92, False); g = np.random.default_rng(5); [m.hull([P(a, r, z) for a in (A[i], A[i+5]) for r in (0, rt+.1) for z in (HT-.3, HT+.02)]) for i in range(0, 40, 5)]; mouth = -2.5
@@ -39,7 +39,7 @@ def outside():
     m = Mesh(); craft.rope(m, craft.sag((-6.15, -11.2, 1.2), (-6.9, -10.1, .2), .25, 6), .014, F); d.own('BoatLine', m, section='landing')
     d.own('ReefWash', (lambda m: (dress.line(m, P(.1, RT+.1, 2.6), (7.6, 3.6, 2.5), 6, 8, sag=.35), m)[1])(Mesh()), section='mending'); d.lamp('mole', (-3.2, -13.8, .5), -.4, hang='post', high=2.6); d.lamp('door', P(-Q-.34, RT+.02, 2.5), -Q-.34+Q)
     for i, (a, r) in enumerate(((-2.5, 5.6), (2.6, 5.4), (.9, 7.6), (-.2, 7.9))): d.put(dress.reeds, P(a, r, h(*P(a, r, 0)[:2])-.05), a, seed=i % 3, wide=1.3, n=16, high=.7, section='green')
-    S = d.shell(); d.own('ShedClimber', dress.creeper(S, (sx-1.6, sy-2.3, .1), (0, -1, 0), 2.6, 2.8, seed=4), section='green'); d.own('RuinClimber', dress.creeper(S, (rx-1.2, ry-2.7, .1), (-.4, -.9, 0), 2.6, 3.8, seed=6), section='green')
+    S = d.shell(); d.own('ShedClimber', growth.creeper(S, (sx-1.6, sy-2.3, .1), (0, -1, 0), 2.6, 2.8, seed=4), section='green'); d.own('RuinClimber', growth.creeper(S, (rx-1.2, ry-2.7, .1), (-.4, -.9, 0), 2.6, 3.8, seed=6), section='green')
     d.pool([(-76, -76), (76, -76), (76, 76), (-76, 76)], WATER)
     d.zone('L', (-6.4, -9.2, .10), (3.2, -5.9, 3.), 'the flat of the reef before the door', 's', slab=0.); d.zone('D', (-2.9, -2.9, HT+.02), (2.9, 2.9, HT+3.), 'under the sail', 'e', slab=None); K = 'the keeper'; t = lambda *a, **k: d.stand(*a, **k)
     t('pots', 'net basket', (-5.6, -8.6, .10), .4, 'store', 'crab pots, one with a hole'); t('pots2', 'fish basket', (-5.5, -7.2, .10), 1.3, 'store', 'mussels, still shut'); t('dry', 'drying net', (1.2, -8.8, .10), .05, 'store', 'mended twice this week'); t('bench', 'short street bench', (2.3, -6.2, .10), 0., 'seat', 'where the tender sits to watch the sea', user=K); t('rope', 'rope and net on a post', (-6.2, -6.4, .10), 1.2, 'store', 'for throwing'); t('wood', 'firewood', (-1.2, -9.0, .10), math.pi, 'store', 'ship\'s timber, sawn'); t('cask', 'stack of small casks', (-2.6, -8.8, .10), math.pi, 'store', 'off the last wreck')
@@ -74,7 +74,7 @@ def tower_room():
     return d
 
 
-SCENE = dict(id='reef-light', title='The light on the reef', outside=outside, rooms=[tower_room], hour='dusk', review=True, start=(-4.6, -14.2, 10), radius=36,
+SCENE = dict(id='reef-light', land=lambda X, Y: shape(X, Y)-.45, title='The light on the reef', outside=outside, rooms=[tower_room], hour='dusk', review=True, start=(-4.6, -14.2, 10), radius=36,
              line='The Company left this lighthouse two floors high, so its keeper roofed the top with a tarred sail; on the next rock somebody has put a second lamp where no light ought to be.',
-             views=[('from the landing', None, (-6.6, -19.5, 1.6), (-.6, 0, 5.2), 22), ('up the stair', None, (12.8, -6.6, 1.3), (-.2, .4, 4.4), 23), ('from the water', None, (-25, -11.5, 1.2), (-5, 4, 4.4), 26), ('under the sail', None, (-2.9, -2.5, HT+1.65), (1.2, 1.2, HT+1.35), 16), ('the shed and the sea side', None, (17.5, -3.5, 1.5), (3, 3.5, 4.2), 24), ('the kitchen', 'LampTower', (-.3, -3.1, 1.65), (-.9, 3.4, 1.25), 15), ('by the stair', 'LampTower', (-2.3, -1.3, 1.65), (3.4, 1.6, 1.5), 16), ('where they sleep', 'LampTower', (-2.2, 1.9, H2U := 3.6+1.65), (1.9, -2.2, 3.6+.9), 16)],
+             views=[('from the landing', None, (-6.6, -19.5, 1.6), (-.6, 0, 5.2), 22), ('up the stair', None, (12.8, -6.6, 1.3), (-.2, .4, 4.4), 23), ('from the water', None, (-25, -11.5, 1.2), (-5, 4, 4.4), 26), ('under the sail', None, (-2.9, -2.5, HT+1.65), (1.2, 1.2, HT+1.35), 16), ('the shed and the sea side', None, (17.5, -3.5, 1.5), (3, 3.5, 4.2), 24), ('the kitchen', 'LampTower', (2.1, 2.3, 1.68), (-2.6, -2.1, 1.25), 16), ('by the stair', 'LampTower', (-2.3, -1.3, 1.65), (3.4, 1.6, 1.5), 16), ('where they sleep', 'LampTower', (-2.2, 1.9, H2U := 3.6+1.65), (1.9, -2.2, 3.6+.9), 16)],
              stands_for=['seafalls-lighthouse', 'imperial-ruin-m34-m96', 'lighthouse-9-m114', 'imperial-ruin-m17-m113', 'imperial-ruin-18-m112', 'imperial-ruin-m19-m74', 'aphon-belvedere', 'agia-nero', 'rainbreaker-keep'])

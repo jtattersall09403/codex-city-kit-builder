@@ -24,12 +24,12 @@ def column(high=3.0, r=.19, seed=0, broken=None):
 
 def cornice(m, a, b, z, out, seed=0, deep=.34, dentils=True):
     """A run of moulded stone along a wall's head from a to b (2D): a bead, dentils, a broad crown."""
-    a, b, o = np.array(a, float), np.array(b, float), np.array(out, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; y = math.atan2(u[1], u[0]); P = lambda s, d, h: (*(a+u*s+o*d), z+h); g = rnd(seed, 501); n = max(1, round(L/1.2))
+    a, b, o = np.array(a, float), np.array(b, float), np.array(out, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; y = math.atan2(u[1], u[0]); P = lambda s, d, h: (*(a+u*s+o*d), z+h); g = rnd(seed, 501); n = max(1, round(L/1.9))
     for i in range(n):
         s, w = (i+.5)*L/n, L/n-.008; c = g.uniform(.84, 1.06)*WARM; block(m, P(s, .04, 0), (w, .24, .10), yaw=y, arris=.02, seed=i, skip='', col=c)
         if g.random() > .05: block(m, P(s, deep*.5-.10, .24), (w, deep+.20, .09), yaw=y, arris=.02, seed=i+1, skip='', col=c); block(m, P(s, deep*.5-.06, .33), (w, deep+.32, .12), yaw=y, arris=.04, seed=i+2, skip='', jag=.006, col=c)
         block(m, P(s, -.02, .10), (w, .26, .15), yaw=y, arris=.01, seed=i+3, skip='', col=c*.9)
-    if dentils: k = round(L/.34); [block(m, P((i+.5)*L/k, .17, .11), (.16, .20, .12), yaw=y, arris=.015, seed=i % 7, skip='b', col=.95) for i in range(k) if g.random() > .07]
+    if dentils: k = round(L/.34); [m.box('iwdress', P((i+.5)*L/k, .17, .11), (.16, .20, .12), y, .95, skip='tn') for i in range(k) if g.random() > .07]
 
 
 def shutter(w=.5, h=1.7, seed=0, paint=(.44, .58, .54)):
@@ -74,7 +74,7 @@ def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, fron
         for i, x in enumerate(X):
             if door == k and i == mid: H_.append(hole(x, 'door', up, glass=False)); continue
             H_.append(hole(x, 'casement', up+.72, 1.02, 1.72, lit=.5+.5*(g.random() < .4)))
-            if x-w < 99: H_.append(hole(x, 'arch' if k == 's' and front != 'plain' else 'window', -down+.15 if k == 's' and front != 'plain' else -down+1.0, 1.7 if k == 's' and front != 'plain' else .95, down-.55 if k == 's' and front != 'plain' else 1.3, dark=True, bars=False, glass=False))
+            if x-w < 99: H_.append(hole(x, 'arch' if k == 's' and front != 'plain' else 'window', -down+.15 if k == 's' and front != 'plain' else -down+1.0, 1.7 if k == 's' and front != 'plain' else .95, down-.55 if k == 's' and front != 'plain' else 1.3, dark=True, bars=False, glass=False, bare=True))
         tp = None
         if torn == k: tp = lambda x, L=L: z1+.01 if x < L*.18 or x > L*.9 else up+.35+1.1*abs(math.sin(1.3*x+seed))+.4*math.sin(4*x)
         q = S.wall(L, z1, t, H_, finish, top=tp, seed=seed*11+ord(k), inside='rose' if finish != 'lime' else 'lime', foot=foot, cell=.9, proud=0, inner=torn is not None, dado=None)
@@ -92,8 +92,8 @@ def villa(w=11.2, d=8.4, up=.75, down=3.3, high=3.5, finish='rose', seed=0, fron
     if front == 'loggia':                                                   # a gallery on columns out of the water, before the whole front
         n = max(3, round(w/2.7)); dl = 2.3; y = -d/2-dl
         for i in range(n+1): x = -w/2+.25+(w-.5)*i/n; lower = column(down+up-.25, .24, seed+i); m.add(lower, (x, y, -down)); m.add(column(high-1.10, .165, seed+i+9), (x, y, up+.02)); m.boxes[-1:] = m.boxes[-1:]
-        for i in range(n): x0, x1 = -w/2+.25+(w-.5)*i/n, -w/2+.25+(w-.5)*(i+1)/n; joinery.balustrade(m, (x0+.18, y, up+.02), (x1-.18, y, up+.02), STONE, 'vase', high=.84, every=.21, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid(((x0+x1)/2, y, up+.45), (x1-x0, .2, .9)); block(m, ((x0+x1)/2, y, up-.26), (x1-x0-.01, .46, .27), arris=.04, seed=i, skip='', jag=.008); block(m, ((x0+x1)/2, y, z1-1.08), (x1-x0-.01, .36, .26), arris=.035, seed=i+2, skip='', jag=.008)
-        for s in (-1, 1): joinery.balustrade(m, (s*(w/2-.25), y+.15, up+.02), (s*(w/2-.25), -d/2-.1, up+.02), STONE, 'vase', high=.84, every=.21, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid((s*(w/2-.25), y/2-d/4, up+.45), (.2, dl, .9)); block(m, (s*(w/2-.25), y/2-d/4, up-.26), (.42, dl-.2, .27), arris=.04, seed=7, skip='', jag=.008); block(m, (s*(w/2-.25), y/2-d/4, z1-1.08), (.34, dl-.1, .26), arris=.035, seed=8, skip='')
+        for i in range(n): x0, x1 = -w/2+.25+(w-.5)*i/n, -w/2+.25+(w-.5)*(i+1)/n; joinery.balustrade(m, (x0+.18, y, up+.02), (x1-.18, y, up+.02), STONE, 'vase', high=.84, every=.25, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid(((x0+x1)/2, y, up+.45), (x1-x0, .2, .9)); block(m, ((x0+x1)/2, y, up-.26), (x1-x0-.01, .46, .27), arris=.04, seed=i, skip='', jag=.008); block(m, ((x0+x1)/2, y, z1-1.08), (x1-x0-.01, .36, .26), arris=.035, seed=i+2, skip='', jag=.008)
+        for s in (-1, 1): joinery.balustrade(m, (s*(w/2-.25), y+.15, up+.02), (s*(w/2-.25), -d/2-.1, up+.02), STONE, 'vase', high=.84, every=.25, r=.058, newel=.12, rail=.12, ends=(False, False)); m.solid((s*(w/2-.25), y/2-d/4, up+.45), (.2, dl, .9)); block(m, (s*(w/2-.25), y/2-d/4, up-.26), (.42, dl-.2, .27), arris=.04, seed=7, skip='', jag=.008); block(m, (s*(w/2-.25), y/2-d/4, z1-1.08), (.34, dl-.1, .26), arris=.035, seed=8, skip='')
         T.facing(m, 'iwflag', [(-w/2, y-.1, up), (w/2, y-.1, up), (w/2, -d/2, up), (-w/2, -d/2, up)], (0, 0, 1)); T.facing(m, 'iwwood', [(-w/2, y-.1, up-.28), (w/2, y-.1, up-.28), (w/2, -d/2, up-.28), (-w/2, -d/2, up-.28)], (0, 0, -1), None, .45); m.solid((0, y/2-d/4, up-.14), (w, dl+.2, .28))
         lean_ = S.leanto(w+.2, dl+.25, z1-.34-.10, seed=seed, cover=cover, posts=2, rise=.55) if False else _pent(w+.5, dl+.55, z1-.24, .62, cover, seed); m.add(lean_, (0, -d/2, 0))
     elif front == 'bow':
@@ -136,11 +136,11 @@ def _pent(w, d, z, fall, cover, seed=0):
     return m
 
 
-def tube(m, r, z0, z1, n=16, col=lambda z: 1., seed=0, step=.9):
+def tube(m, r, z0, z1, n=12, col=lambda z: 1., seed=0, step=1.3):
     """A tube of beaten bronze in lengths: the plate runs round it and up it, folded back and forth so that no join shows, darker under each collar and streaked below it."""
     g = rnd(seed, 571); A = np.linspace(0, math.tau, n+1); Z = np.array(sorted({z0, z1, *np.arange(z0, z1, step)})); v0, v1 = B.v('plate', .03), B.v('plate', .97); k = max(2, 2*round(math.tau*r/(2*.45))); f = np.abs(((A/math.tau*k) % 2)-1); V = v0+(v1-v0)*f; u0 = g.uniform(0, 1)
     P = np.array([[T.polar(a, r*(1+.006*math.sin(3*a+z)), z) for a in A] for z in Z]); C = np.array([[np.asarray(col(z), float)*(.86+.16*math.sin(2*a+1.3*z+seed)*math.sin(5*a+seed)+.10*math.sin(z*3.1+a)) for a in A] for z in Z]); m.grid('iwmetal', P, np.stack((np.broadcast_to((u0+Z/2.)[:, None], P.shape[:2]), np.broadcast_to(V[None], P.shape[:2])), -1), C, True)
-    for z in np.arange(z0+1.6, z1-.6, 2.1): craft.hoop(m, (0, 0, z), (0, 0, 1), 2*r*.94, 2*r*.94, .12, B, 'strap') if False else m.lathe('iwmetal', (0, 0, z), [(r, 0), (r*1.09, .025), (r*1.11, .07), (r*1.09, .115), (r, .14)], n, .95*np.array([.62, .84, .76]), vscale=8., wraps=2)
+    for z in np.arange(z0+1.6, z1-.6, 2.1): craft.hoop(m, (0, 0, z), (0, 0, 1), 2*r*.94, 2*r*.94, .12, B, 'strap') if False else m.lathe('iwmetal', (0, 0, z), [(r, 0), (r*1.09, .025), (r*1.11, .07), (r*1.09, .115), (r, .14)], n, np.array([.92, .96, .88]), vscale=8., wraps=2)
 
 
 def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
@@ -148,7 +148,7 @@ def pipes(n=11, r=(.20, .34), high=(6.5, 11.5), seed=0, foot=-3.4):
     m = Mesh(); g = rnd(seed, 551); gap = .92; X = [(i-(n-1)/2)*gap for i in range(n)]; v = (B.v('plate', 0), B.v('plate', 1)) if 'plate' in B.rows else (0, .3)
     for i, x in enumerate(X):
         k = 1-abs(x)/(X[-1]+.01); h = high[0]+(high[1]-high[0])*k**.8+g.uniform(-.25, .25); q = r[0]+(r[1]-r[0])*k; y = .42*math.cos(i*math.pi)+.0; p = Mesh(); green = lambda z: np.array([.42, .78, .74]) if z < 1.2 else np.array([.56, .84, .76])*g.uniform(.9, 1.1); L = h-foot
-        tube(p, q, 0, L-.45, seed=i, col=lambda zz: np.array([.40, .74, .66]) if zz+foot < 1.0 else np.array([.60, .86, .76]) if (zz+foot) % 3.1 < 1.3 else np.array([.78, .84, .66])); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q*1.02), (.06, q*1.14), (.12, q*1.03), (.34, q*1.05), (.44, q*1.20), (.5, q*1.18)], B, 'plate', 16, np.array([.66, .84, .72]))
+        tube(p, q, 0, L-.45, seed=i, col=lambda zz: np.array([.62, .84, .76]) if zz+foot < 1.0 else np.array([.92, 1., .96]) if (zz+foot) % 3.1 < 1.3 else np.array([1., .98, .90])); craft.turned(p, (0, 0, L-.5), (0, 0, 1), [(0, q*1.02), (.06, q*1.14), (.12, q*1.03), (.34, q*1.05), (.44, q*1.20), (.5, q*1.18)], B, 'plate', 16, np.array([.96, 1., .95]))
         A = np.linspace(0, math.tau, 15); [T.facing(p, 'iwearth', [(q*1.05*math.cos(a), q*1.05*math.sin(a), L-.02), (q*1.05*math.cos(b), q*1.05*math.sin(b), L-.02), (0, 0, L-.3)], (0, 0, 1), None, .08) for a, b in zip(A, A[1:])]
         zm = 3.4-foot*.0+1.2; w = q*.95                                     # its mouth: a cut with a lip over it, turned to the sea
         T.facing(p, 'iwearth', [(-w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.0), (w*.8, -q*1.005, -foot+1.42), (0, -q*1.005, -foot+1.75), (-w*.8, -q*1.005, -foot+1.42)], (0, -1, 0), None, .05); craft.bent(p, [(-w*.85, -q*.92, -foot+1.42), (0, -q*1.20, -foot+1.80), (w*.85, -q*.92, -foot+1.42)], .06, .05, B, 'bar', col=green(2)); craft.bent(p, [(-w*.85, -q*.92, -foot+.98), (0, -q*1.18, -foot+.95), (w*.85, -q*.92, -foot+.98)], .07, .06, B, 'bar', col=green(1))
@@ -179,7 +179,7 @@ def wetroom(w, d, deep=3.2, water=-.9, seed=0, well=None, finish='rose'):
     _tide(m, 0, water+.25); return m
 
 
-def fret(m, a, b, z, out, seed=0, high=.34, col=(.34, .46, .33), line=(.62, .50, .30), lost=.16, mat='iwlime'):
+def fret(m, a, b, z, out, seed=0, high=.34, col=(.30, .42, .31), line=(.62, .46, .24), lost=.06, mat='iwlime'):
     """A painted border along an inside wall from a to b (2D) at height z: a key pattern between two lines, in green gone pale, flaked away where the wall has sweated. It lies two millimetres off the coat. out: the way the wall looks."""
     g = rnd(seed, 581); a, b, o = np.array(a, float), np.array(b, float), np.array(out, float); L = float(np.linalg.norm(b-a)); u = (b-a)/L; n = max(1, round(L/(high*1.28))); w = L/n; e = high/9; k = w/8; P = lambda s, h: (*(a+u*s+o*.004), z+h); bare = [(g.uniform(0, L), g.uniform(.25, .8)) for _ in range(max(1, round(L*lost)))]
     def bar(s0, h0, s1, h1, c):

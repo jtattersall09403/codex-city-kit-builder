@@ -134,7 +134,7 @@ def bench(a0, a1, r=5.0, tiers=2, rise=.44, deep=.62, seed=0):
     for k in range(tiers):
         q, z = r+k*deep, (k+1)*rise; n = max(2, round((a1-a0)*q/1.15)); A = np.linspace(a0, a1, n+1); T.ringwall(m, q+.06, 0 if k == 0 else k*rise-.02, z-.10, 'iwstone', True, a0, a1, n=44, col=.86)
         for a, b in zip(A, A[1:]):
-            e = .006/q; S_ = np.linspace(a+e, b-e, 5); c = g.uniform(.80, 1.10)*WARM; w_ = g.uniform(.008, .028); dz = g.uniform(-.008, .008); G = np.array([[P(s, rr, z+dz-w_*math.sin((j/4)*math.pi)*(1. if i == 1 else .5 if i == 0 else 0.)) for j, s in enumerate(S_)] for i, rr in enumerate((q+.015, q+.26, q+deep+.05))]); m.grid('iwdress', G[:, ::-1], G[:, ::-1][..., :2]/BAY+g.uniform(0, 1, 2), c, True)
+            e = .006/q; S_ = np.linspace(a+e, b-e, 5); c = g.uniform(1.0, 1.28)*WARM; w_ = g.uniform(.010, .034); dz = g.uniform(-.008, .008); G = np.array([[P(s, rr, z+dz-w_*math.sin((j/4)*math.pi)*(1. if i == 1 else .5 if i == 0 else 0.)) for j, s in enumerate(S_)] for i, rr in enumerate((q+.015, q+.26, q+deep+.05))]); m.grid('iwdress', G[:, ::-1], G[:, ::-1][..., :2]/BAY+g.uniform(0, 1, 2), c, True)
             lip = np.array([[P(s, rr, zz) for s in S_] for rr, zz in ((q-.01, z+dz-.11), (q-.012, z+dz-.03), (q+.015, z+dz-.005))]); m.grid('iwdress', lip[:, ::-1], np.stack((np.broadcast_to(S_*q/BAY, (3, 5)), np.broadcast_to([[0], [.02], [.03]], (3, 5))), -1)[:, ::-1]+g.uniform(0, 1), c*.9, True); u = np.array([[P(s, rr, z+dz-.11) for s in S_] for rr in (q-.01, q+.10)]); m.grid('iwdress', u, u[..., :2]/BAY, c*.5, False)
         for a, f in ((a0, -1), (a1, 1)): d = np.array([-math.sin(a), math.cos(a), 0])*f; T.facing(m, 'iwstone', [P(a, q, 0), P(a, q+deep+.05, 0), P(a, q+deep+.05, z-.02), P(a, q, z-.02)], d, None, .8)
         h = max(2, round((a1-a0)*q/.45)); AA = np.linspace(a0, a1, h+1); [m.hull([P(a, rr, zz) for a in (p, s) for rr in (q, q+deep+.07) for zz in (0, z)]) for p, s in zip(AA, AA[1:])]
@@ -205,6 +205,16 @@ def roofbeams(r=7.0, hole_=1.6, high=4.05, seed=0, posts=8, rp=5.75):
     for k in range(-5, 6):
         x = k*hole_/5.6; y = math.sqrt(max(hole_**2-x*x, 0)); [m.beam('iwmetal', p, q_, .05, .035, uvrow=(I.v('strap', 0), I.v('strap', 1)), col=.8) for p, q_ in (((x, -y, high-.02), (x, y, high-.02)), ((-y, x, high+.02), (y, x, high+.02)))]
     return m
+
+
+def ringpost(high=2.1, seed=0):
+    """The post in the middle of a beast ring: a hewn trunk in an iron shoe, scored by claws to the height of a man, rings let into it and a length of chain that ends in an open collar."""
+    from lite import hollow                                                            # noqa: F401
+    m = Mesh(); g = rnd(seed, 291); craft.member(m, (0, 0, -.5), (0, 0, high), .34, .34, W, 'beam0', seed=seed, col=.74); block(m, (0, 0, -.12), (.86, .86, .24), arris=.07, jag=.02, seed=seed, skip='b')
+    for z, t in ((.16, .12), (high-.14, .10)): craft.hoop(m, (0, 0, z), (0, 0, 1), .34, .34, t, I, 'strap')
+    for a, z in ((0., 1.25), (math.pi/2, .95), (math.pi, 1.45)): d = P(a, 1, 0); craft.pin(m, d*.15+[0, 0, z], d*.22+[0, 0, z], .030, I, 'worn'); craft.hoop(m, d*.235+[0, 0, z-.07], d, .15, .15, .022, I, 'bar')
+    for k in range(7): a = k*math.pi/2+g.uniform(-.1, .1); z = g.uniform(.6, 1.5); d = P(round(a/(math.pi/2))*math.pi/2, 1, 0); t = np.array([-d[1], d[0], 0]); x = g.uniform(-.1, .02); [T.facing(m, 'iwwood', [d*.174+t*(x+c*.035)+[0, 0, z], d*.174+t*(x+c*.035+.012)+[0, 0, z], d*.174+t*(x+c*.035+.05)+[0, 0, z+.36], d*.174+t*(x+c*.035+.042)+[0, 0, z+.36]], d, [(0, W.v('end', .4)), (.02, W.v('end', .4)), (.02, W.v('end', .6)), (0, W.v('end', .6))], 1.15) for c in range(4)]
+    q = [(.24, 0, 1.12), (.34, .05, .60), (.52, .12, .12), (.80, .25, .03), (1.10, .18, .03), (1.35, .38, .03)]; craft.chain(m, craft.smooth_path([np.array(p) for p in q], .1) if hasattr(craft, 'smooth_path') else q, I, 'bar', .09, .012); craft.hoop(m, (1.50, .46, .03), (0, 0, 1), .30, .30, .05, I, 'strap'); m.solid((0, 0, high/2), (.38, .38, high)); return m
 
 
 def roadchain(wide=5.0, seed=0):

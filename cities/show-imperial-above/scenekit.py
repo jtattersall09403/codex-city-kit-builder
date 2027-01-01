@@ -88,6 +88,11 @@ class Space(Dig):
     def write(self, reason=None):
         """The three files of a space, and the furnishing worked out: what does not fit is moved or left out (sets.settle). Prints every fault that stays."""
         import sets
+        if self.outside:                                                  # outdoors a lamp throws light only where no other does within 8.4 m; the rest burn and do not
+            lit = []
+            for f in sorted((f for f in self.fires if f.get('light')), key=lambda f: f['kind'] not in ('hearth', 'brazier')):
+                if any(math.dist(f['at'], q) < 8.5 for q in lit): f.update(light=False, why='another stands within 8.4 m and lights the place for both')
+                else: lit.append(f['at'])
         d = D/('outdoors' if self.outside else 'rooms')/self.name; d.mkdir(parents=True, exist_ok=True); rec = self.record(); (d/'room.json').write_text(json.dumps(rec, separators=(',', ':'))); fc.write_solids(d/'solids.json', self.solids()); W_ = fc.read_solids(d/'solids.json'); np.save(d/'shell.npy', self.shell()); keep = {}
         def check():
             f = dict(room=self.name, kind=self.kind, whose=self.whose, things=json.loads(json.dumps(self.things)), left_free=self.free); keep['f'] = f; F, keep['room'] = fc.check(rec, f, W_); return F

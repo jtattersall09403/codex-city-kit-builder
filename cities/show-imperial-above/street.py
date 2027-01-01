@@ -3,7 +3,7 @@ import math
 import numpy as np
 from scenekit import Mesh, Space, held
 from lite import basketry, cover, craft, drape, grown, works
-import dress, home, land, sets, stone, tower, vault, villa                                # noqa: F401
+import dress, growth, home, land, sets, stone, tower, vault, villa                                # noqa: F401
 from looks import BAY, DYES, F, I, R, W, WH, WV
 Q = math.pi/2; UP = .75; hole = stone.hole
 A_ = dict(at=(-11.5, 10.5), w=11.2, d=8.4); SAL = (9.96, 7.16)
@@ -17,7 +17,7 @@ def outside():
     V(*A_['at'], w=A_['w'], d=A_['d'], up=UP, front='loggia', seed=1, door='s', tower_='nw'); V(2.6, 11.6, w=8.8, d=7.4, up=UP, front='plain', finish='lime', fallen=.34, cover='iwslate', seed=2, door='e', paint=(.50, .42, .30)); V(15.8, 10.6, w=10.2, d=8.2, up=UP, front='bow', seed=3, torn='e')
     V(7.6, -11.2, yaw=math.pi, w=10.6, d=8., up=UP, front='loggia', finish='lime', seed=4, door='n', paint=(.52, .30, .24)); V(-8.2, -12.0, yaw=math.pi, w=9.4, d=7.6, up=UP, front='plain', seed=5, roof=False, torn='s'); d.put(villa.pipes, (-29.5, .5, 0), Q, n=11, high=(5.0, 9.6))
     # the door into the salvagers' house, in the middle of its gallery
-    ax, ay = A_['at']; x = ax-A_['w']/2+7.0; y = ay-A_['d']/2; d.put(vault.leaf_wood, (x-.59, y+.34, UP+.03), 0, w=1.18, h=2.12, head=.2, name='DoorVilla', section='door', id='drowned-street/villa'); d.door('villa', (x, y+.04, UP+.03), 0, 'VillaRooms', 'ARGIaDoorVilla')
+    ax, ay = A_['at']; x = ax-A_['w']/2+7.0; y = ay-A_['d']/2; d.put(vault.leaf_wood, (x-.59, y+.34, UP+.03), 0, w=1.18, h=2.12, head=.2, name='DoorVilla', section='door', id='drowned-street/villa'); d.door('villa', (x, y+.04, UP+.03), 180, 'VillaRooms', 'ARGIaDoorVilla')
     # walks: along the fronts, across the canal, over the roofs on posts
     gy = y-2.3; J = lambda k, line, w=1.5, z=UP+.02, **q: d.own(f'Walk{k}', works.jetty(line, w, W, F, z=z, water=0., foot=-3.4, seed=k, **q), section='walks')
     J(0, [(ax+A_['w']/2-1.9, gy-.95), (1.2, 5.9), (8.2, 5.7)], 1.7, end=False); J(1, [(8.2, 5.9), (11.2, 4.6), (19.5, 4.6)], 1.6); J(2, [(1.4, 5.2), (1.9, -.6), (5.0, -4.3)], 1.5, end=False); J(3, [(5.6, -5.0), (-2.0, -5.9), (-11.6, -6.0)], 1.5); J(4, [(ax-1.2, gy-1.0), (-19.6, 3.1), (-23.6, 1.2)], 1.5)
@@ -31,7 +31,7 @@ def outside():
     for id, p, a in (('walk', (2.3, 6.75, UP), .2), ('cross', (1.1, -1.3, UP), 1.6), ('far', (-20.4, 2.2, UP), .8), ('east', (18.9, 5.5, UP), -.2)): d.lamp(id, p, a, hang='post', high=2.5)
     # growth: creeper on the plaster, roots over the torn walls, weed at the tide
     S = d.shell()
-    for i, (p, o, w_, hh) in enumerate((((-5.88, 10., .3), (1, 0, 0), 3.6, 4.0), ((.2, 7.88, .3), (0, -1, 0), 2.6, 3.8), ((11.8, 6.5, .3), (0, -1, 0), 2.6, 4.2), ((-5.2, -8.2, .2), (0, 1, 0), 3.6, 4.2), ((-11.3, -8.2, .2), (0, 1, 0), 3.0, 4.0), ((-3.5, -12, .2), (1, 0, 0), 3.4, 4.0), ((7.0, 12.0, .3), (1, 0, 0), 3.0, 4.))): d.own(f'StreetClimber{i}', dress.creeper(S, p, o, w_, hh, seed=i+2), section='green')
+    for i, (p, o, w_, hh) in enumerate((((-5.88, 10., .3), (1, 0, 0), 3.6, 4.0), ((.2, 7.88, .3), (0, -1, 0), 2.6, 3.8), ((11.8, 6.5, .3), (0, -1, 0), 2.6, 4.2), ((-5.2, -8.2, .2), (0, 1, 0), 3.6, 4.2), ((-11.3, -8.2, .2), (0, 1, 0), 3.0, 4.0), ((-3.5, -12, .2), (1, 0, 0), 3.4, 4.0), ((7.0, 12.0, .3), (1, 0, 0), 3.0, 4.))): d.own(f'StreetClimber{i}', growth.creeper(S, p, o, w_, hh, seed=i+2), section='green')
     for i, (x0, y0, x1, o) in enumerate(((-12.6, -8.18, -9.6, (0, 1, 0)), (-7.2, -8.18, -4.0, (0, 1, 0)))): m = Mesh(); grown.overgrow(m, grown.wall((x0, y0, 0), (1, 0, 0), o), (0, x1-x0), (.2, 4.2), R, seed=i+6, r=.11, every=.7, moss=.5); d.own(f'StreetRoots{i}', m, section='green')
     for i, (x_, y_) in enumerate(((-8, 3.8), (6, 2.4), (13, -3), (-3, -3.2), (-17, -8), (21, 0), (-13, 1.2), (3.8, 9 - 7.4))): d.put(dress.pads, (x_, y_, 0.), i*1.3, seed=i % 3, section='green')
     for i, (x_, y_) in enumerate(((-12.4, -15.8), (-4.6, -10.0), (19.2, 8.6), (20.6, 12.2))): d.put(dress.reeds, (x_, y_, UP+.1 if i < 2 else .0), i, seed=i % 3, wide=1.7, n=20, high=1.1, section='green')
@@ -63,7 +63,7 @@ def rooms():
     xd = X(7.0); dx = w-xd; d.put(vault.leaf_wood, (dx+.59 if False else (7.0-.62)+.59, .10, .02), math.pi, w=1.18, h=2.12, head=.2, name='DoorVillaIn', section='door', id='VillaRooms/villa'); d.door('villa', (7.0-.62, .06, 0), 0, 'outside', 'ARGIaDoorVillaIn')
     # bright cloth at the windows, a stained ceiling cloth, growth at the panes
     for i, x in enumerate((1.4-.62, 4.2-.62)): m = Mesh(); [drape.curtain(m, (x+s*.58, .22, 2.72), (x+s*.96, .22, 2.72), 2.1, WV, col=(.40, .16, .13), rings=F, folds=4., seed=i*2+(s > 0), band=(.76, .66, .42), out=(0, 1, 0)) for s in (-1, 1)]; craft.turned(m, (x-1.05, .22, 2.76), (1, 0, 0), [(0, .035), (.04, .045), (.08, .018), (2.02, .018), (2.06, .045), (2.10, .035)], WH, 'beam1', 8); d.own(f'VillaCurtain{i}', m, section='mending')
-    S = d.shell(); d.own('VillaClimber', dress.creeper(S, (w, 2.1, .7), (-1, 0, 0), 2.2, 2.6, seed=3), section='marsh'); d.put(dress.wallroots, (w-.3, dd-.02, 0), 0, seed=1, n=7, high=3.3, section='marsh'); m = Mesh(); dress.line(m, (px+.5, 1.2, 2.55), (w-.1, 4.6, 2.5), 5, 15, sag=.2, long=(.4, .7), wide=(.35, .5)); d.own('VillaWash', m, section='mending')
+    S = d.shell(); d.own('VillaClimber', growth.creeper(S, (w, 2.1, .7), (-1, 0, 0), 2.2, 2.6, seed=3), section='marsh'); d.put(dress.wallroots, (w-.3, dd-.02, 0), 0, seed=1, n=7, high=3.3, section='marsh'); m = Mesh(); dress.line(m, (px+.5, 1.2, 2.55), (w-.1, 4.6, 2.5), 5, 15, sag=.2, long=(.4, .7), wide=(.35, .5)); d.own('VillaWash', m, section='mending')
     for i, (x, y) in enumerate(((3.1, 3.2), (5.5, 1.1), (8.4, 2.0))): d.put(dress.litter, (x, y, .005), i, seed=i % 3, r=.7, n=60, section='mending')
     d.put(home.seabed, (w-.62, dd-1.25, 0), 0, seed=4, section='fixed'); d.put(home.cot, (px+.9, dd-1.15, 0), 0, seed=3, col=(.22, .33, .30), stripe=(.78, .68, .46), section='fixed')
     for id, at_, yaw in (('salon', (px-.06, 1.5, 2.45), -Q), ('stair', (5.5, dd-.06, 2.45), 0.), ('hearth', (.06, 1.55, 2.4), Q), ('bed', (px+.40, 4.9-2.4, 2.4), Q)): d.lamp(id, at_, yaw)
@@ -83,5 +83,5 @@ def rooms():
 
 SCENE = dict(id='drowned-street', title='The drowned street', outside=outside, rooms=[rooms], hour='morning', review=True, start=(1.3, 6.0, 250), radius=40,
              line='The governors\' street went under when the sea came in, and salvagers live in its upper rooms, walking from gallery to gallery and selling what they bring up from the floors below.',
-             views=[('down the canal', None, (22.5, -1.6, 1.9), (-8, 3.2, 3.0), 24), ('from a boat', None, (-20, -4.2, 1.1), (-4, 7.5, 3.2), 24), ('on the crossing', None, (2.3, -3.2, UP+1.66), (-9.5, 9, 3.0), 20), ('the gallery', None, (ax_ := -16.6, 4.7, UP+1.65), (-5.5, 6.2, UP+1.2), 17), ('the pipes', None, (-17.6, 4.4, UP+1.7), (-29.5, .2, 4.4), 26), ('across to the ruin', None, (-3.4, 4.6, UP+1.66), (-8, -11, 2.4), 22), ('the salon', 'VillaRooms', (5.9, .6, 1.65), (.6, 5.6, 1.2), 17), ('the stair into the water', 'VillaRooms', (5.9, 4.3, 1.7), (1.0, 7.0, -1.1), 18), ('the back room', 'VillaRooms', (7.1, .5, 1.65), (9.2, 6.8, 1.1), 17)],
+             views=[('down the canal', None, (22.5, -1.6, 1.9), (-8, 3.2, 3.0), 24), ('from a boat', None, (-20, -4.2, 1.1), (-4, 7.5, 3.2), 24), ('on the crossing', None, (2.3, -3.2, UP+1.66), (-9.5, 9, 3.0), 20), ('the gallery', None, (ax_ := -16.6, 4.7, UP+1.65), (-5.5, 6.2, UP+1.2), 17), ('the pipes', None, (-17.6, 4.4, UP+1.7), (-29.5, .2, 4.4), 26), ('across to the ruin', None, (-3.4, 4.6, UP+1.66), (-8, -11, 2.4), 22), ('the salon', 'VillaRooms', (5.2, .75, 1.66), (.7, 5.4, 1.15), 17), ('the stair into the water', 'VillaRooms', (5.62, 5.62, 1.72), (.9, 6.75, -1.5), 18), ('the back room', 'VillaRooms', (7.6, .55, 1.65), (8.9, 6.8, 1.1), 17)],
              stands_for=['lilmoth', 'aphon-belvedere'])

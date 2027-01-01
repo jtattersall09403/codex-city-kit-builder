@@ -60,7 +60,7 @@ def far(m):
 
 def main(a):
     t0 = time.time(); names = [n for n in AT if (HERE/f'{n}.py').exists()]; todo = [n for n in a if not n.startswith('-')] or names; looks.main(); bad = []; todo = [] if '--kept' in a else todo
-    with ProcessPoolExecutor(2) as ex:
+    with ProcessPoolExecutor(4) as ex:
         for n, b in ex.map(spaces, todo): print(f'{n}: {len(b)} faults in its furnishing, {time.time()-t0:.0f} s', flush=True); bad += b
     S = {n: pickle.loads((KEEP/f'{n}.pkl').read_bytes()) for n in names if (KEEP/f'{n}.pkl').exists()}; P = {}; [P.update(s['pieces']) for s in S.values()]
     B, R, FI, LI, PL, WA, DO, SC, TR = {}, [], [], [], [], [], [], [], []; w = lambda p, o: [round((p[0]+o[0])*U, 1), round((p[1]+o[1])*U, 1), round(p[2]*U, 1)]; near, away, outdoors = [], [], set()
@@ -75,9 +75,9 @@ def main(a):
         i = np.rint((s['x']+o[0]-X[0])/1.5).astype(int); H[:, i] = s['z'][:len(Y)]
         e = s['scene']; SC.append(dict(id=e['id'], title=e['title'], peoples=PEOPLE, review=e['review'], line=e['line'], centre=list(o), radius=e['radius'], rooms=[v['name'] for v in s['rooms']], start=[e['start'][0]+o[0], e['start'][1]+o[1], round(float(s['z'][int(np.argmin(np.abs(s['x']-e['start'][1]))), int(np.argmin(np.abs(s['x']-e['start'][0])))]), 2)+.05, e['start'][2]], hour=e['hour'],
                   views=[dict(name=v[0], **({'room': v[1]} if v[1] else {}), eye=list(v[2]) if v[1] else [v[2][0]+o[0], v[2][1]+o[1], v[2][2]], look=list(v[3]) if v[1] else [v[3][0]+o[0], v[3][1]+o[1], v[3][2]], lens=v[4]) for v in e['views']], stands_for=e['stands_for'], covers=e.get('covers', []), props='imp'))
-    for k, m in P.items():
+    for k, m in P.items():                                                # a wall with a window in its name is no shelf: nobody lays goods on what is longer than 4.6 m
         lo, hi = m.bounds(); big = m.count > 6000; kind = 'hall' if m.count > 40000 else 'building' if big else None; path = D/f'Data/meshes/Argonia/ImperialAbove/{k}.nif'
-        near.append(dict(path=path, parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({'kind': kind} if kind else {}), **({'big': True} if big else {}))); B[k] = dict(model=f'{FOLDER}\\{k}.nif', sig='DOOR' if 'Door' in k else 'STAT', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
+        near.append(dict(path=path, parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **({'kind': kind} if kind else {}), **({'big': True} if big else {}), **({'goods': False} if float((hi-lo).max()) > 4.6 else {}))); B[k] = dict(model=f'{FOLDER}\\{k}.nif', sig='DOOR' if 'Door' in k else 'STAT', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
         if k in outdoors and float((hi-lo).max()) > 7.: away.append(dict(path=D/f'Data/LOD/meshes/Argonia/ImperialAbove/{k}_lod_0.nif', name=f'{k}_lod_0', far=True, parts=far(m)))
     if '--no-models' not in a:
         made = {q['path'] for q in near+away}; [f.unlink() for f in (*(D/'Data/meshes/Argonia/ImperialAbove').glob('*.nif'), *(D/'Data/LOD/meshes/Argonia/ImperialAbove').glob('*.nif')) if f not in made]
@@ -88,7 +88,7 @@ def main(a):
             if Q: nif.write(Q, 'Argonia', looks.LOOKS); print(len(Q), 'models written', f'{time.time()-t0:.0f} s')
         stamp.write_text(json.dumps(new)); print(len(near), 'models', sum(len(v[0]) for q in near for v in q['parts'].values()), 'triangles')
         t = D/'Data/textures/Argonia/ImperialAbove'; want = [k for k in looks.PAINT if not (t/f'{k}.dds').exists() or (t/f'{k}.dds').stat().st_mtime < (looks.MAPS/f'{k}.png').stat().st_mtime]
-        if want: dds.pack(looks.MAPS, t, want, {k: 2048 if k in ('iwdress', 'iwstone', 'iwbrick', 'iwflag', 'iwrock', 'iwchalk', 'iwtrod', 'iwearth') else 1024 for k in want}, 3)
+        if want: dds.pack(looks.MAPS, t, want, {k: 2048 if k in looks.BIG else 1024 for k in want}, 3)
     dump = lambda f, v: (D/f).write_text(json.dumps(v, separators=(',', ':'))); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in R)); dump('bases.json', B); dump('fires.json', FI); dump('lights.json', LI); dump('plants.json', PL); dump('trees.json', TR); dump('water.json', WA); dump('interactions.json', DO); dump('reservations.json', []); dump('counts.json', dict(anchor=[0, 0], placed=len(R), models=len(B), rooms=sum(len(s['rooms']) for s in S.values()), doors=len(DO)))
     np.savez_compressed(D/'land.npz', x=X*U, y=Y*U, height=(H*U).astype('f4'), weight=np.ones(H.shape, 'u1')); (HERE/'scenes.json').write_text(json.dumps(dict(kit='imperial-above', scenes=SC), indent=1)); print(*bad, sep='\n'); print(f'{len(R)} placed outside, {time.time()-t0:.0f} s')
 

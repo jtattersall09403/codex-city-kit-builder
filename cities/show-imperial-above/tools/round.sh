@@ -1,6 +1,6 @@
 #!/bin/bash
 # round.sh "modules" scene...: build these modules, pack the scenes, draw them 2560 wide into work/wide/show/pictures, a sheet of each in work/w-<scene>.jpg. Modules: cage cage-watch, fort flooded-fort, light_ reef-light, street drowned-street. WALK=1 opens the doors too.
-set -uo pipefail; cd "$(git rev-parse --show-toplevel)"; M=$1; shift; export NIFLY=${NIFLY:-$PWD/work/scratch/nifly}; C=show-imperial-above
+set -uo pipefail; cd "$(git rev-parse --show-toplevel)"; M=$1; shift; rm -f work/explore-*.log work/wide/*.log; export NIFLY=${NIFLY:-$PWD/work/scratch/nifly}; C=show-imperial-above
 .venv-bpy/bin/python cities/$C/build.py $M > work/build.log 2>&1 || { grep -v Warn work/build.log | tail -5; echo BUILD STOPPED; exit 1; }
 grep "[1-9] faults$\|models\|lays" work/build.log | cut -c1-200
 for s in "$@"; do python3 tools/explore.py $C --scenes $s ${WALK:+--walk} > work/explore-$s.log 2>&1 & done; wait; grep -h "WRONG\|walked\|triangles in" work/explore-*.log | cut -c1-220

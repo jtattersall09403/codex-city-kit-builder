@@ -57,7 +57,7 @@ def wall(long, high, thick=1.1, holes=(), finish='stone', inside='brick', top=No
         for x0, x1 in _runs(lambda x: all(abs(x-h['x']) > h['w']/2+.30 or not h['z0']-.2 < dado < h['z1']+.2 for h in H_), long):
             n = max(1, round((x1-x0)/.95)); [block(m, (x0+(x1-x0)*(i+.5)/n, .03, dado-.07), ((x1-x0)/n-.008, .22, .15), arris=.03, jag=.008, skip='', seed=i+seed, col=g.uniform(.84, 1.08)*WARM) for i in range(n)]
     full = lambda x, z, w=0, h=0: all(at(int(np.searchsorted(X, u)-1), int(np.searchsorted(Z, v)-1)) for u in (x-w, x, x+w) for v in (z, z+h)); free = lambda x, z, w, h: all(abs(x-q['x']) > q['w']/2+w/2+.34 or z > q['z1']+.45 or z+h < q['z0']-.3 for q in H_)
-    for h in H_: opening(m, h, t, seed=seed, mat=A, inn=N_, dress=dress, plain=top is not None and top(h['x']) < h['z1']+.3)
+    for h in H_: opening(m, h, t, seed=seed, mat=A, inn=N_, dress=dress and not h.get('bare'), both=inner, plain=top is not None and top(h['x']) < h['z1']+.3)
     if finish in ('stone', 'brick'):
         for _ in range(int(long*(high+.3)*proud)):                          # stones that have crept out of line
             w, h, x = g.uniform(.34, .92), g.uniform(.20, .40), g.uniform(.5, max(.6, long-.5)); z = g.uniform(-.2, high-.5)
@@ -98,11 +98,11 @@ def _solid(m, X, Z, K, t):
         i = k+1
 
 
-def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=False):
+def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=False, both=True):
     """What dresses an opening on both faces of a wall, its round head filled and its bars or its glass set."""
     x, w, z0, z1, k = h['x'], h['w'], h['z0'], h['z1'], h['kind']; g = rnd(seed, int(x*37)); a = w/2; house = mat in ('iwrose', 'iwlime'); S_ = 'iwdress'
     if plain: return
-    faces = ((0, 1, mat), (t, -1, inn)); V = lambda px, y, z: (px, y, z); big = k in ('gate', 'arch')
+    faces = ((0, 1, mat), (t, -1, inn))[:2 if both else 1]; V = lambda px, y, z: (px, y, z); big = k in ('gate', 'arch')
     if h['round']:
         r = min(a, h['h']*.55); s = z1-r; n = 14 if big else 9; TT = np.linspace(0, math.pi, n+1); C = [(x+a*math.cos(v), s+r*math.sin(v)) for v in TT]
         for y, f, mt in faces:                                              # the two corners the round head leaves
@@ -122,7 +122,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
                         for v, sg in ((u0+ee, -1), (u1-ee, 1)): T.facing(m, mt, [R(v, base, yy), R(v, base+over, yy), R(v, base+over, y+f*.02), R(v, base, y+f*.02)], np.array([-math.sin(mid), 0, math.cos(mid)])*sg, None, col*.6)
         top_ = s
     else: top_ = z1
-    if dress:
+    if dress:                                                               # both=False: nobody gets behind this wall, so its back is left plain
         for y, f, _ in faces if k != 'slit' else faces[:1]:
             yb = y-f*.05 if f > 0 else y+.05; d = .22; yy = y+(.05 if f > 0 else -.05); z = max(z0, FOOT); j = 0
             while z < top_-.05:                                             # jambs, long and short
@@ -138,7 +138,7 @@ def opening(m, h, t, seed=0, mat='iwstone', inn='iwbrick', dress=True, plain=Fal
         for z in (z0+.36, z0+.80): m.beam('iwmetal', (x-a-.03, .16, z), (x+a+.03, .16, z), .035, .012, uvrow=(I.v('strap', 0), I.v('strap', 1)))
     if h.get('glass', k in ('window', 'casement')):
         y = .34; P = [(x-a, y, z0), (x+a, y, z0), (x+a, y, z1), (x-a, y, z1)]; m.quad('iwglass', *P, [(0, 0), (1, 0), (1, 1), (0, 1)], h.get('lit', .55))
-        if k == 'casement': [craft.member(m, (x+q, y-.02, z0), (x+q, y-.02, z1), .06, .07, WH, 'beam1', seed=int(q*9)+4, col=.7) for q in (-a+.03, 0, a-.03)]; [craft.member(m, (x-a, y-.02, z), (x+a, y-.02, z), .06, .06, WH, 'beam1', seed=int(z*5), col=.7) for z in (z0+.03, z0+h['h']*.62, z1-.03)]
+        if k == 'casement': [m.beam('iwwood', p_, q_, .065, .07, uvrow=(WH.v('beam1', .1), WH.v('beam1', .9)), col=.72) for p_, q_ in (*[((x+q, y-.02, z0), (x+q, y-.02, z1)) for q in (-a+.03, 0, a-.03)], *[((x-a, y-.02, z), (x+a, y-.02, z)) for z in (z0+.03, z0+h['h']*.62, z1-.03)])]
     elif h.get('dark'): m.quad('iwearth', (x-a, t-.05, z0), (x+a, t-.05, z0), (x+a, t-.05, z1), (x-a, t-.05, z1), None, .05)
 
 
