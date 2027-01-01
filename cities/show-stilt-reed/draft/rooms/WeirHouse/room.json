@@ -292,7 +292,7 @@
    "position": [
     2.6799999999999997,
     0.09999999999999999,
-    0.52,
+    0.65,
     1.5707963267948966
    ],
    "extent": [
@@ -308,7 +308,7 @@
    "position": [
     2.6799999999999997,
     0.09999999999999999,
-    0.91,
+    1.17,
     1.5707963267948966
    ],
    "extent": [
@@ -324,23 +324,7 @@
    "position": [
     2.6799999999999997,
     0.09999999999999999,
-    1.2999999999999998,
-    1.5707963267948966
-   ],
-   "extent": [
-    1.0,
-    0.3,
-    0.03
-   ],
-   "built": true
-  },
-  {
-   "id": "on-store-5",
-   "role": "top",
-   "position": [
-    2.6799999999999997,
-    0.09999999999999999,
-    1.69,
+    1.6899999999999997,
     1.5707963267948966
    ],
    "extent": [
@@ -1506,7 +1490,7 @@
    "what": "WeirHouse: a shelf: her pots 25"
   },
   {
-   "id": "stilt-reed/389cb7b7a352680d",
+   "id": "stilt-reed/ecb3d170716133dc",
    "mesh": "ARGSrdDWeirHouseShelfNE",
    "type": "STAT",
    "slot": null,
@@ -1518,7 +1502,7 @@
    "yaw": -0.785398,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: a shelf: bowls 26"
+   "what": "WeirHouse: a shelf: baskets and bowls 26"
   },
   {
    "id": "stilt-reed/98a8ba18d869b95c",

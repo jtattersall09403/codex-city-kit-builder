@@ -87,9 +87,9 @@ def nethammock(l=2.6, w=.80, who=RIVER, seed=0, cloth="sack", posts=True):
             y0 = -w*.5*.84
             q = S(.5+x/(2*xb), .5+max(y, y0)/(w*.84))
             e = max(0., y0-y)
-            return V(x, q[1]-.030*min(1, e/.04)-.012*math.sin(9*x)*min(1, e*6), q[2]+.034+.018*math.sin(7*x+2)*math.cos(6*y)-e*.96)
-        for k, (size, at_, turn, c) in enumerate((((1.0, .78), (-.04, -.13), .08, (.47, .39, .30)), ((.62, .50), (.12, -.06), -.20, (.41, .33, .25)))):
-            drape.throw(m, lambda x, y: face(x+at_[0], y+at_[1])+Z*(.040*k), YARN, size, c, turn, "sacking", seed+3*k, .024, [(.06, .11, np.array(c)*.45), (.15, .18, np.array(c)*.5), (.84, .90, np.array(c)*.45)], .016, .085, (16, 18) if not k else (12, 12))
+            return V(x, q[1]-.030*min(1, e/.04)-.012*math.sin(9*x)*min(1, e*6), q[2]+.034+.026*(1+math.sin(15*x+8*y+2*math.sin(5*y+1)))*(1-.5*min(1, e/.1))-e*.96)
+        for k, (size, at_, turn, c) in enumerate((((1.0, .78), (-.04, -.13), .10, (.42, .36, .29)), ((.60, .46), (.12, -.05), .34, (.37, .31, .25)))):
+            drape.throw(m, lambda x, y: face(x+at_[0], y+at_[1])+Z*(.014*k), YARN, size, c, turn, "sacking", seed+3*k, .014, [(.06, .11, np.array(c)*.45), (.15, .18, np.array(c)*.5), (.84, .90, np.array(c)*.45)], .016, .085, (22, 15) if not k else (14, 11))
     elif cloth:          # thrown in: sacking that has slumped into the belly in thick folds, with one end of it hung out over the near side
         heap = weave.creases(R, 1.0, .6, 17, .085, .050)
         p_, q_ = R.uniform(0, 6), R.uniform(0, 6)
@@ -261,7 +261,7 @@ def chart(w=.95, h=None, up=1.55, seed=0):
     P = [i_(u, t)+V((.5-u)*.012, -.004-.006*R.random(), (t-.5)*.012) for u, t in edge]
     for a, b in ((0, 14), (14, 24), (24, 38), (38, 48)):
         for q0, q1, r in ((a, (a+b)//2+1, R.uniform(.012, .016)), ((a+b)//2, b, R.uniform(.010, .018))):
-            craft.rope(m, P[q0:q1+1], r, BEAST, "scraped", sides=6, tail=False, col=np.array([.86, .66, .44])*R.uniform(.85, 1.1))
+            craft.rope(m, P[q0:q1+1], r, BEAST, "scraped", sides=6, tail=False, col=np.array([.62, .54, .44])*R.uniform(.85, 1.1))
     for u, t in ((.045, .06), (.95, .05), (.06, .93), (.5, .035), (.55, .955)):
         craft.turned(m, V((u-.5)*w, -.018, up+(.5-t)*h), (0, -1, 0), [(0, .012), (.018, .014), (.024, .003)], craft.Stock(WOOD.mat, WOOD.rows, 2., "stone"), "end", sides=7, col=(.55, .40, .28))
     return m
@@ -276,7 +276,9 @@ def hanks(w=1.2, n=7, seed=0, long=(.34, .62), up=0., sinkers=0, thick=1.):
         x = -w/2+w*(i+.5)/n
         craft.turned(m, V(x, -.02, up), (0, -1, .22), [(0, .012), (.095, .010), (.10, .003)], WOOD, "beam0", sides=6, col=.8)
         L, t = R.uniform(*long), R.choice((.0032, .0042, .0042, .0055, .0075))*thick
-        c = np.array(R.choice(((.95, .80, .56), (.72, .58, .40), (.46, .36, .28), (.86, .66, .44))))*R.uniform(.8, 1.05)*(1. if thick == 1 else 1.3)
+        c = np.array(R.choice(((.95, .80, .56), (.72, .58, .40), (.46, .36, .28), (.86, .66, .44))))*R.uniform(.8, 1.05)
+        if thick != 1:          # stout lines are new ones, pale
+            c = np.array([1.05, 1., .88])*(.72+.28*(i % 3)/2)
         hang.loop(m, V(x, -.040, up+.006), L, min(w/n*.46, .075), 5 if t < .008 else 4, t, c, seed*11+i, True, R.uniform(.05, .22))
         if i < sinkers:
             q = V(x+R.uniform(-.02, .02), -.085, up-L-R.uniform(.08, .16))

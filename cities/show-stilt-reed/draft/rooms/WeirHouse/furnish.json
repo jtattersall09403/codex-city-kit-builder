@@ -35,7 +35,7 @@
   "ARGSrdDWeirHousePot": "dressing, part of the building: the pot on its chain 23, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseNetFrame": "dressing, part of the building: a net that is being mended 24, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseShelfN": "dressing, part of the building: her pots 25, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: bowls 26, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: baskets and bowls 26, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseBlankN": "dressing, part of the building: her blanket 27, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 28, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseThrowN": "dressing, part of the building: a second blanket, thrown off in the night 29, tied, sewn or pegged where it is",
@@ -374,12 +374,13 @@
    "owner": "the weir-keepers",
    "amount": "some",
    "items": [
-    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:012FE8",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:012FE9",
     "Skyrim.esm:0319E3",
-    "Skyrim.esm:0F2012",
-    "Skyrim.esm:0C5348"
+    "Skyrim.esm:0F2012"
    ],
-   "why": "bowls"
+   "why": "baskets and bowls"
   },
   {
    "id": "on-store-1-goods",
@@ -403,22 +404,6 @@
    "put": {
     "on": "on-store-2"
    },
-   "goods": "household",
-   "owner": "the weir-keepers",
-   "amount": "full",
-   "items": [
-    "Skyrim.esm:012FE8",
-    "Skyrim.esm:0318FA",
-    "Skyrim.esm:012FE9"
-   ],
-   "why": "what they sell, and what they keep"
-  },
-  {
-   "id": "on-store-3-goods",
-   "role": "goods",
-   "put": {
-    "on": "on-store-3"
-   },
    "goods": "for sale",
    "owner": "the weir-keepers",
    "amount": "full",
@@ -429,6 +414,23 @@
     "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
     "King of the Murkmire.esp:0FD88D",
     "Here There Be Monsters - Curse of Cipactli.esp:440027"
+   ],
+   "why": "what they sell, and what they keep"
+  },
+  {
+   "id": "on-store-3-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-store-3"
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:012FE8",
+    "Skyrim.esm:0318FA",
+    "Skyrim.esm:012FE9",
+    "ArgonianLakeHouse.esl:00000C"
    ],
    "why": "what they sell, and what they keep"
   },
@@ -445,29 +447,10 @@
     "Skyrim.esm:0C5348",
     "ArgonianLakeHouse.esl:00000B",
     "Skyrim.esm:0F2012",
-    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:9849CB",
     "Skyrim.esm:098620",
     "Skyrim.esm:0F2013",
     "Skyrim.esm:03199A"
-   ],
-   "why": "what they sell, and what they keep"
-  },
-  {
-   "id": "on-store-5-goods",
-   "role": "goods",
-   "put": {
-    "on": "on-store-5"
-   },
-   "goods": "household",
-   "owner": "the weir-keepers",
-   "amount": "full",
-   "items": [
-    "Skyrim.esm:0F2014",
-    "King of the Murkmire.esp:9849CB",
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0800E4",
-    "King of the Murkmire.esp:080CB0",
-    "Skyrim.esm:0C5348"
    ],
    "why": "what they sell, and what they keep"
   }

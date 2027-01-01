@@ -349,7 +349,7 @@ def forged(m, b, d, s, l=.34, kind="barbed", col=1.):
         up = [0, .0034, .0052, .0125, .0052, .0034, 0]
         Gd = np.array([[b+d*l*(t0+(1-t0)*t)+s*x*w+o*f*h_*(1-.75*t) for x, h_ in zip(X, up)] for t, w in zip(T, W)])
         C = np.array([1.5, 1.22, .62, 1.12, .62, 1.22, 1.5])[None, :, None]*c*np.linspace(.9, 1.1, 7)[:, None, None]
-        uv = np.stack(np.broadcast_arrays((T*l/IRON.metres)[:, None], np.asarray(IRON.v("plate", .5+.4*np.array(X)))[None]), -1)
+        uv = np.stack(np.broadcast_arrays((T*l/IRON.metres)[:, None], np.asarray(IRON.v("bar", .5+.4*np.array(X)))[None]), -1)
         m.grid(IRON.mat, Gd, uv, C, False, flip=bool(np.cross(Gd[4, 3]-Gd[4, 2], Gd[5, 2]-Gd[4, 2]) @ (o*f) < 0))
     if kind != "leaf":          # barbs, drawn out of the blade's shoulders and bent away from it
         for t, k in (((.34, 1.),) if kind == "barbed" else ((.34, 1.), (.56, .78))):
