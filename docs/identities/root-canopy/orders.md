@@ -64,3 +64,14 @@ The budget the owner set is nearly used. Start no new round and no new reading. 
 3. Write `docs/identities/<lane>/handover.md` whole, for somebody who starts cold: how far it is (say plainly that it is not finished, and never call it so); a table of every scene and room with its first and last score, whole and mean of squares; what was changed after the last reading; the commands to build, draw and read it; what is left, worst first, by scene and square, with the cure you would try and what already failed; what another lane or the intake owes. The one root-canopy wrote is a good pattern: `git show origin/kits/id-root-canopy:docs/identities/root-canopy/handover.md`.
 4. Every study and sculpt source of your own making pushed. Your rows in the register of kits true (`in work`, with what they hold). `spent.json` up to date.
 5. Last comment on the pull request, starting with `Handed over at <time>`, then the commit and one line on how far it is. Then stop: wait for nothing, merge nothing of your branch into main.
+
+## 1 January 2027, 12:15Z: go on to the end
+
+This order comes before every older one that says to wrap up or hand over. Merge main, then read `docs/identities/owner-2027-01-01.md`: he walked the kits and was happy with the direction, and found thatch, sacking, wood, joinery, roots and plants basic and blocky, stairs without headroom, and fittings that float off their walls.
+
+1. **Take the shared surfaces first**, by `docs/identities/surfaces/take.md`: a word or a line each, and `python tools/solved.py check show-root-canopy` names every place that still lacks one. Keep your people's own colours and shapes. Then draw every scene and room, and read: this may lift many at once.
+2. **Each round** begins with your own pictures gone over square by square (`tools/ownlook.py`: enough pictures to show everything built, and no more), then the reading against the study (`tools/closeup.py`). The studies that exist are the bar, at 95. Generate nothing.
+3. **Walk your stairs, doors and passages** for headroom, and seat every frame and fitting on its wall. The shared check comes to main today (`docs/identities/layout/`): take it with the next merge.
+4. **Furnish and dress every room and outdoor space completely.**
+5. You have no export: push one as soon as the surfaces are in. The root road is the farthest from its study: after the shared roots are in, take it by itself.
+6. Finish what is nearest to 95 first, one scene or room at a time. Push a new export whenever a scene passes, or twice a day, so that the owner's page shows it. He sees the game's real furniture there, at your poses.
