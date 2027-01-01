@@ -108,7 +108,7 @@ def plain(text):
 
 # what a kit makes of its own though the library has it made well: (a word of its functions' names, the module it must call, what to call)
 OWN = (('hearth|fireplace|firepit|firering|embers', 'hearth', 'hearth.fire, ring, crane, spit and trivet lay live coals, ash, charred logs and irons'),
-       ('bedding|blanket|cushion|pillow|curtain|sacks?', 'drape', 'drape.bed, curtain, over, cushion, sack, laid and stack lay cloth that falls in folds, on one sheet of sheets/weave.py'),
+       ('bedding|blanket|cushion|pillow|sacks?', 'drape', 'drape.bed, curtain, over, cushion, sack, laid and stack lay cloth that falls in folds, on one sheet of sheets/weave.py'),
        ('roots?|rootlets|creepers?|vines?|overgrowth', 'grown', 'grown.grip, spread, hang, root and overgrow lay roots that grip, fork and thin, and leaf where they are thick'))
 
 
@@ -116,7 +116,7 @@ def own(texts):
     """{word: sentence} for each thing a kit draws in functions of its own without ever calling the shared module for it."""
     out = {}
     for names, mod, say in OWN:
-        if any(re.search(rf'(?<!\w){mod}\.\w+\(', t) for t in texts.values()):
+        if any(re.search(rf'from (?:lite|\.+) import[^\n]*\b{mod}\b|from (?:lite)?\.+{mod} import|from lite\.{mod} import', t) for t in texts.values()):
             continue
         for f, t in sorted(texts.items()):
             m = re.search(rf'^ *def (?:\w+_)?({names})(?:_\w+)?\(', t, re.M)

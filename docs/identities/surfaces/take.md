@@ -11,6 +11,8 @@ Merge main, make the changes below, paint the sheets again, build, draw. Most ar
 | **Beds, blankets, curtains, throws, cushions** | Functions of your own, slabs | `drape.bed`, `curtain`, `over`, `cushion`, in your people's dyes (`col=`, `stripes=`). It is the same sheet as the sacks: one draw |
 | **Hides** | A rectangle | `drape.hide` with a row of `sheets/beast.py`; `beasts.hide` stays right for a wall of bands |
 | **Roots, creepers, overgrowth** | Tubes laid on a wall, `hand.root_mass` | `grown.overgrow` for a stretch of wall, `grip` for one root, `spread` for a tree's foot, `hang` under a roof. Bark is `root.strand()`; `climber.Look(deep=.55)` keeps leaf close to the stone |
+| **Baskets** | `wares.basket`, lathed cones | `basketry.basket` in one of five forms, with `wares.heap` in it |
+| **Ropes and ties** | `craft.bind`, as sleeves | Nothing to change: with `coat=True` on the rope's stock each tie slants, rides up and ends in a knot |
 | **Hearths** | A ring of your own, no embers, no irons | `hearth.fire` or `ring`, then `crane`, `spit` or `trivet`, and `hearth.soot` for the hood and the wall. What they return is the row for `fire.py` |
 
 **What it costs.** A hut's roof of 41 square metres goes from about 1,400 to 9,700 triangles, a beam from 28 to about 80, a board from 10 to about 25, a made bed is about 2,000. Count the view afterwards (`python kits/core/lite/cost.py show-<lane>`), and turn far roofs to `fine=False` first.

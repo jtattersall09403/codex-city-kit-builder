@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'kits/core'), str(ROOT/'tools')]
 import solved as S  # noqa: E402
-from lite import craft, drape as D, fire, grown as G, hearth as H, mesh  # noqa: E402
+from lite import basketry as K, craft, drape as D, fire, grown as G, hearth as H, mesh  # noqa: E402
 from sheets import beast, embers, fibre, weave, wood  # noqa: E402
 
 C, F, W, E, R = weave.stock('c'), fibre.stock('f'), craft.Stock('w', wood.rows(), 2., hewn=1.), embers.stock('e'), craft.Stock('r', G.ROWS, 2.4)
@@ -67,5 +67,15 @@ def test_irons_reach_over_the_fire():
 
 
 def test_a_kit_that_makes_its_own_hearth_is_told():
-    code = {'kits/x/a.py': 'def hearth(w):\n    return 1\n'}; assert list(S.own(code)) == ['hearth'] and not S.own({**code, 'kits/x/b.py': 'hearth.ring(m, at, .5, E, W, S)'}) and len(S.faults('show-x', code, {}, ())) == 1
+    code = {'kits/x/a.py': 'def hearth(w):\n    return 1\n'}; assert list(S.own(code)) == ['hearth'] and not S.own({**code, 'kits/x/b.py': 'from lite import cover, hearth\nhearth.ring(m, at, .5, E, W, S)'}) and len(S.faults('show-x', code, {}, ())) == 1
     assert not S.faults('show-x', code, {'plain': {'hearth': 'a kiln, not a fire: no such shape is shared'}}, ())
+
+
+@pytest.mark.parametrize('form', K.FORMS)
+def test_a_basket_is_woven_closed_below_and_open_above(form):
+    m, top = made(K.basket, (1, 0, 0), F, .24, .32, form=form, ears=False, worn=0); T = tris(m)-[1, 0, 0]; r = np.hypot(T[..., 0], T[..., 1]); assert abs(top-.32) < 1e-9 and r.max() < .27 and -.02 < T[..., 2].min() and len(T) < 2228
+    n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); c = T.mean(1); side = (abs(n[:, 2]) < .5*np.linalg.norm(n, axis=1)) & (r.mean(1) > .96*np.interp(c[:, 2]/.32, *np.array(K.FORMS[form]).T)*.24) & (c[:, 2] < .28); assert ((n[:, :2]*c[:, :2]).sum(1)[side] > 0).mean() > .95
+
+
+def test_a_tie_is_a_sleeve_until_its_rope_says_by_hand():
+    a, b = (made(craft.bind, (0, 0, 1), (0, 0, 1), .05, 3, fibre.stock('f', c), .012)[0] for c in (False, True)); A, B = tris(a), tris(b); assert len(A) == 72 and 120 < len(B) < 260 and np.hypot(B[..., 0], B[..., 1]).max() < .16 and abs(np.hypot(A[..., 0], A[..., 1]).max()-.0757) < .004
