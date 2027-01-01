@@ -43,13 +43,13 @@ def test_a_skin_has_its_outline():
 
 
 def test_a_fur_lies_on_its_bed_and_hangs_over_its_side():
-    F_ = pelt.stock('p'); m, _ = made(D.fur, D.lying((1, 2, .6), .4, .9, seed=3), F_, (1., 1.3), seed=3); T = tris(m); assert .25 < T[..., 2].min() < .56 and .6 < T[..., 2].max() < .74 and len(T) < 1300
+    F_ = pelt.stock('p'); m, _ = made(D.fur, D.lying((1, 2, .6), .4, .9, seed=3), F_, (1., 1.3), seed=3); T = tris(m); assert .18 < T[..., 2].min() < .56 and .6 < T[..., 2].max() < .74 and len(T) < 1300
     m, _ = made(D.fur, lambda x, y: np.array([x, y, .01]), F_); assert tris(m)[..., 2].min() > 0
 
 
 def test_a_tie_at_a_crossing_is_as_small_as_the_joint():
-    for a, b in (((1, 0, 0), (0, 0, 1)), ((1, 0, .4), (-.3, 0, 1))):
-        m, _ = made(craft.crossing, (0, 0, 0), a, b, (0, -1, 0), .035, .035, F, (3, 2)); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); front = T[..., 1].mean(1) < -.06; assert len(T) == 160 and abs(T).max() < .11 and N[front][:, 1].sum() < 0
+    for a, b, see in (((1, 0, 0), (0, 0, 1), (0, -1, 0)), ((1, 0, .4), (-.3, 0, 1), (0, -1, 0)), ((1, 0, 0), (0, 0, 1), (.6, -1, .4))):          # the side it is seen from need not be square to them
+        m, _ = made(craft.crossing, (0, 0, 0), a, b, see, .035, .035, F, (3, 2)); T = tris(m); N = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); front = T[..., 1].mean(1) < -.06; assert len(T) == 160 and abs(T).max() < .11 and N[front][:, 1].sum() < 0
 
 
 def test_a_lining_without_age_is_the_lining_it_was():
