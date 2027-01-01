@@ -111,10 +111,10 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
     N = unit(np.stack([d+(0, 0, .1), d-(0, 0, .6), d*.4-(0, 0, 1.), d*.4-(0, 0, 1.), d*.7-(0, 0, .8), d-(0, 0, .5), d-(0, 0, .3)]))
     c = np.array([1.15, 1.05, .92, .80, .66, .60, .62])[:, None, None]*np.ones((1, n, 3))
     rows = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bot[:, n//2], axis=0), axis=1))]
-    for i, j, mat in ([(0, 7, FLESH)] if plain else ((0, 2, GLOW), (1, 6, rk.GILL), (5, 7, FLESH)) if lit else ((0, 2, FLESH), (1, 6, rk.GILL), (5, 7, FLESH))):
+    for i, j, mat in ([(0, 7, FLESH)] if plain else ((0, 2, GLOW), (1, 7, rk.GILL)) if lit else ((0, 2, FLESH), (1, 7, rk.GILL))):
         t = 1. if mat == GLOW else 2.
         if mat == rk.GILL:          # leaves of flesh from its foot to its rim, a real one every hand's breadth
-            sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/1., bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/1., bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.2, 1.38, 1.4]) if lit else np.array([1.12, 1.0, .84])), 0, 1))
+            sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/1., bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/1., bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.0, 1.20, 1.22]) if lit else np.array([1.12, 1.06, .96])), 0, 1))
             m_ = int(np.clip(round(s1[-1]/.045), 12, 34)) if wide > .35 else 0
             for h_ in np.linspace(.06, .94, m_):
                 L_ = np.stack([[np.interp(h_*s1[-1], s1, bot[q, :, w]) for w in range(3)] for q in range(1, 6)])
@@ -158,7 +158,32 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         U = np.stack([np.stack([0*l, l*.45, l*.82, l])/2+i*.13, np.broadcast_to(d[None]/2., X.shape[:2])+i*.29], -1)
         k = np.array([[.10, .11, .105], [.24, .27, .26], [.42, .49, .47], [.60, .74, .70]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
         for u in (1, -1):
-            sheet(M, rk.GILL, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], np.stack([U[..., 1]*2., U[..., 0]*2.], -1), np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
+            sheet(M, rk.GILL, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], np.stack([U[..., 1]*1.1, U[..., 0]*1.1], -1), np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
+
+
+def ruff(M, x, y, top, r=.36, tiers=6, each=5, long=.75, drop=.34, seed=1, lit=.0, tone=(.74, .86, .84)):
+    """Gills that closed round a pillar where it met the roof: cupped leaves of flesh in tiers, one over another as on an old oyster shell, veined from root to hem, the hem thin, waved and torn.
+    top: the height of the highest tier; each: leaves in a tier. About 180 triangles a leaf."""
+    g = rk.rng(seed)
+    u, v = np.meshgrid(np.linspace(-1, 1, 12), np.array([0, .22, .52, .84, 1.]), indexing="ij")
+    for t in range(tiers):
+        R = r*(1+.10*(tiers-t))
+        for k in range(each):
+            a = (k+.5*(t % 2)+g.uniform(-.12, .12))*2*math.pi/each
+            L, D = long*(1-.09*t)*g.uniform(.75, 1.12), g.uniform(.45, .9)*long
+            w = math.pi/each*g.uniform(1.05, 1.45)
+            hem = 1+.07*np.sin(u*9+t+k)+.05*np.sin(u*19+k*2)-.07*np.clip(np.sin(u*6+k*3), 0, 1)**4-.22*np.abs(u)**4
+            q = v*hem
+            b = a+u*w*(1-.25*v**2)
+            rad = R+L*np.sin(q*1.35)/np.sin(1.35)*(1-.28*u*u)
+            z = top-t*drop-D*(1-np.cos(q*1.35))/(1-math.cos(1.35))*.75+.05*np.sin(u*8+k)*v**2+.10*u*u*v
+            X = np.stack([x+rad*np.cos(b), y+rad*np.sin(b), z], -1)
+            N = unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1))+1e-9)
+            N = np.where(N[..., 2:] < 0, -N, N)
+            c = np.interp(v, [0, .3, .8, 1.], [.30, .70, 1.05, 1.2])[..., None]*np.array(tone)*g.uniform(.78, 1.05)
+            U = np.stack([u*w*(R+L*.5)*1.0+t*.21, q*L*.9+k*.37], -1)          # veined from root to hem
+            for e in (1, -1):
+                sheet(M, rk.GILL, X+N*e*np.interp(v, [0, 1], [.018, .004])[..., None], U, N*e, np.clip(c*(1. if e < 0 else .62), 0, 1))
 
 
 def threads(M, spots, seed=1, n=7, long=1.2):
@@ -237,7 +262,7 @@ def toad(M, at, r=.12, h=.22, lit=True, lean=(0, 0), n=8, seed=0, small=False):
     q, z = np.array([0, .42, .76, 1., .60, .15]), np.array([.62, .54, .32, -.02, .10, .06])*r*1.5
     X = np.stack([top[0]+q[:, None]*r*np.cos(a), top[1]+q[:, None]*r*np.sin(a), np.broadcast_to(top[2]+z[:, None], (6, n+1))], -1)
     N = unit(np.stack([q[:, None]*np.cos(a), q[:, None]*np.sin(a), np.broadcast_to(np.array([1, .9, .3, -.3, -1, -1])[:, None], (6, n+1))], -1))
-    U = np.stack([np.broadcast_to(a/6.28*.22+seed*.13, (6, n+1)), np.broadcast_to(q[:, None]*.10+seed*.17, (6, n+1))], -1)
+    U = np.stack([np.broadcast_to(a/6.28*.05+seed*.13, (6, n+1)), np.broadcast_to(q[:, None]*.025+seed*.17, (6, n+1))], -1)
     sheet(M, GLOW if lit else CAP, X[:4], U[:4], N[:4], np.array([.34, .36, .46, .95])[:, None, None]*np.array([.74, 1., 1.04])*np.ones((1, n+1, 1))*(.84+.05*(seed*7 % 5)))
     if not small:
         sheet(M, GLOW if lit else FLESH, X[3:], U[3:], N[3:], .8)
@@ -256,7 +281,7 @@ def bed(M, spots, seed=1, size=1., every=9):
                 b, d = i*2.4+g.uniform(-.3, .3), R*.74*math.sqrt(i)
                 r = R*(1. if i == 0 else g.uniform(.50, .80) if i < 4 else g.uniform(.26, .52))
                 h = r*g.uniform(1.3, 2.3)*(1.35 if i == 0 else 1.)
-                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, i % 3 != 1, (.22*d*math.cos(b), .22*d*math.sin(b)), 10 if i == 0 else 8 if i < 5 else 5, i+j*7, small=i >= 5)
+                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, i % 3 != 1, (.22*d*math.cos(b), .22*d*math.sin(b)), 14 if i == 0 else 11 if i < 5 else 7, i+j*7, small=i >= 5)
 
 
 def twigs(M, spots, seed=1, n=9, long=.7, col=(1.0, .98, .92)):

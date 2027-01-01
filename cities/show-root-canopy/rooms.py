@@ -754,6 +754,8 @@ def egg_gallery():
     g_ = rk.rng(77)
     for i in range(150):          # river stones and pale shell that the bank holds between its roots
         u, v = g_.uniform(-3.1, 3.1), g_.uniform(.03, .62)
+        if abs((u+S-.08+math.pi) % (2*math.pi)-math.pi) < .62:          # not where the way comes in
+            continue
         trade.stone(F, n.skin(u, v)+n.inward(u, v)*.02+c, g_.uniform(.03, .11), g_, np.array([(1.25, 1.12, .95), (.80, .74, .66), (1.05, .78, .58), (.62, .62, .60)])[i % 4])
     for i in range(26):
         t = g_.uniform(0, 6.28)
@@ -1116,16 +1118,24 @@ def gill_hall():
     X, Y = mesh.Mesh(), r.deco.setdefault('ClosedRoom', mesh.Mesh())
     RF = mesh.Mesh()          # the gills of its roof, a model of their own
     fungus.ceiling(RF, 5.1, 5.6, 26, 1.9, 7, under=2.35, r0=.62)
+    RU = mesh.Mesh()
+    for i in range(4):          # where a pillar meets the roof its gills have closed round it, tier under tier
+        a = i*S+.35
+        fungus.ruff(RU, 2.9*math.cos(a), 2.9*math.sin(a), 4.25, .36, 6, 5, .80, .27, 70+i)
+    for i, b_ in enumerate((-2.3, -.2, .9, 2.35, 3.0)):          # and against the wall
+        p_ = h.skin(b_, .66)
+        fungus.ruff(RU, p_[0]*1.02, p_[1]*1.02, p_[2]+.2, .22, 4, 4, .70, .24, 90+i)
     t_ = 2.75          # a lodger's bunk that the caps have taken
     gf.bunk(M, 'old-bunk', np.array([4.35*math.cos(t_), 4.35*math.sin(t_), 0]), -np.array([math.cos(t_), math.sin(t_)]), 2.0, .9, .40, 9)
     fungus.bed(X, [(3.9*math.cos(t_+.12), 3.9*math.sin(t_+.12), .42, .26), (3.9*math.cos(t_-.14), 3.9*math.sin(t_-.14), .42, .22), (3.2*math.cos(t_+.2), 3.2*math.sin(t_+.2), .02, .3)], 15, .8, 7)
     beds = [(-3.4, -.8, .02, .8), (1.0, -3.6, .02, .8), (3.8, 1.2, .02, .7), (-1.6, 3.6, .02, .9), (.3, .5, .02, .45), (-2.0, -3.4, .02, .6), (3.4, -2.2, .02, .6), (-3.9, 1.0, .02, .7), (-3.6, 2.2, .02, .6), (.4, 4.1, .02, .7), (4.0, -.5, .02, .6)]
     beds += [(2.9*math.cos(i*S+.35)+.62*math.cos(q), 2.9*math.sin(i*S+.35)+.62*math.sin(q), .02, .38) for i in range(4) for q in (i*S+.35+math.pi,)]          # and round the foot of each pillar
-    fungus.bed(X, beds[:7], 5, 1.15, 13)
+    fungus.bed(X, beds[:7], 5, .92, 13)
     r.deco["HallGills"] = mesh.Mesh().add(RF, tuple(c), 0.)
+    r.deco["HallRuffs"] = mesh.Mesh().add(RU, tuple(c), 0.)
     X2 = r.deco["HallCapsFar"] = mesh.Mesh()
     X3 = mesh.Mesh()
-    fungus.bed(X3, beds[7:], 6, 1.15, 13)
+    fungus.bed(X3, beds[7:], 6, .92, 13)
     X2.add(X3, tuple(c), 0.)
     V = r.deco['HallThreads'] = mesh.Mesh()
     r.add("HallWay", q.M, what="the way in, sawn open")

@@ -619,6 +619,8 @@ def cushions(M, n=120, size=(.10, .34), mats=(STRAND, rk.BARK), up=.25, low=None
         a, b = g.uniform(.8, 1.35), g.uniform(.7, 1.)
         Q = p+(R[:, None]*r*e)[..., None]*(np.cos(A)[None, :, None]*t1*a+np.sin(A)[None, :, None]*t2*b)
         d, j = T.query(Q.reshape(-1, 3))
+        if d.max() > .45*r+.07 or np.abs(np.einsum("...k,...k->...", Q.reshape(-1, 3)-V[j], O[j])).max() > .5*r:          # past the edge of what it would lie on
+            continue
         v, m = V[j].reshape(Q.shape), O[j].reshape(Q.shape)
         h = np.einsum("...k,...k->...", Q-v, m)
         X = Q-m*np.clip(h, -.5*r, .5*r)[..., None]
