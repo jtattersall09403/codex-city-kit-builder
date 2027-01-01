@@ -86,7 +86,15 @@ Refresh the register, proof counts, page pictures and [seen.json](../../../citie
 
 ## Separate inspections after 11:30 UTC
 
-The nine earlier passes in the table are study comparisons only. The new scored inspection is separate and remains open. The [vault](studies/own/VaultsOfGemin.json) has 9 of 15 views at the bar, with work on the grip, ceiling seam, rail crossing and bed. The [bath exterior](studies/own/bath.json) has 20 of 22, with two plants cutting through stone. Recheck the changed squares after each repair. Use the updated DRESSED previews for the loose items and judge the plain stand-ins by their position. Do not publish a final clearance until both checks pass in each space.
+The nine earlier passes in the table are study comparisons only. The separate check below counts views at 95 or better with no faults. Remaining spaces await inspection. Recheck changed squares after each repair with DRESSED previews. The game supplies the appearance of loose items. Their size, reach and position count here. Both checks must pass in each space.
+
+| Space | Clear views | Lowest score | Revisit |
+| --- | ---: | ---: | --- |
+| [VaultsOfGemin](studies/own/VaultsOfGemin.json) | 9 / 15 | 90 | the listening room, falling water, the low hum, the guide, thumb groove, the hollows |
+| [bath](studies/own/bath.json) | 20 / 22 | 90 | over the scales, the rising ribs |
+| [gemin](studies/own/gemin.json) | 14 / 16 | 89 | root hairs, the crust |
+| [sculptor](studies/own/sculptor.json) | 13 / 19 | 84 | beneath the arch, eye of the ward, into the well, the pillar heads, under the petals, untwisted end |
+| [theatre](studies/own/theatre.json) | 5 / 13 | 85 | from the fens, from behind, along the seats, at the crown, at the bronze, inside the throat, under the roots, at the pier foot |
 
 ## Refreshing the owner's page
 

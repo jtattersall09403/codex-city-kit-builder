@@ -829,3 +829,9 @@ Reworked the seat roots so the thick runners bridge the nosings before dropping 
 Reviewed the revised Gemin exterior at full size and replaced the crossing gallery shots. The warden’s bench shows the measured positions of the cup and roll using Explorer stand-ins. The lead confirmed the rule for those pieces in PR 26. Judgment of the appearance of a stand-in alone belongs under small. Any defect in position remains a fault.
 
 The full route checks for the first five pairs passed. In the first scored inspection 9 of 15 vault views met 95, with the rail junction, folded grain, ceiling spring and oval bed still below. A separate repair is in preview. In the bath exterior 20 of 22 meet the new bar. Two views show ivy or a fern cutting through the stone. Retain the old study comparisons as history until the new individual inspections pass and a new comparison is kept.
+
+### 12:08 UTC · Corners and fittings
+
+The outside readings found moss crossing a ledge and scales breaking the bank at Gemin, six faults in views around the sculptor's courtyard, and eight theatre views short. Reworked the bank in preview, splitting broad cushions into different lengths, keeping fine strands above the lower bed and shifting the scale hinge onto the slope. In the vault a new reading follows repairs to the rail, grip, seam and bed.
+
+The shared material check now calls for four changes to this branch. Tried hewing at house scale, bare fibre stock, branching roots and the live coal bed in scratch while the six-scene build runs. The hewing took the two presses over budget. Slimming the bronze stud tessellation kept the timber and brought both back under. The four failed tests passed on rerun. Keep this separate from the current export until the full set is rebuilt.

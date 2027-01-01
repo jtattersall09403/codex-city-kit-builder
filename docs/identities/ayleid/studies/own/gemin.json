@@ -1,2416 +1,1489 @@
 {
  "renders": [
-  "above-the-guides.jpg",
-  "among-the-ferns.jpg",
   "at-the-cleft.jpg",
-  "at-the-water.jpg",
   "below-the-bank.jpg",
   "leaning-bed.jpg",
   "marks-on-the-tread.jpg",
   "root-hairs.jpg",
   "sound-the-stones.jpg",
-  "the-carved-bank.jpg",
   "the-cords.jpg",
   "the-crust.jpg",
-  "the-loose-stones.jpg",
   "the-right-shelf.jpg",
-  "the-rims.jpg",
-  "the-runoff.jpg",
-  "the-stone-teeth.jpg",
   "the-warden's-bank.jpg",
   "the-wardens-rest.jpg",
   "the-wash.jpg",
   "the-way-out.jpg",
-  "the-wet-flank.jpg",
   "tilted-courses.jpg",
   "two-slabs-on-the-marsh.jpg",
-  "under-the-slabs.jpg",
-  "waterline.jpg"
+  "under-the-slabs.jpg"
  ],
  "renders_sha": [
-  "8028f28c7f988d26eb8b429326701bf5b25e2e141d3c2512269daec221b9b0e8",
-  "77c2129fe87f04a2205c792f3a11b19c135e980bfd3b7ac138866ba958caff07",
-  "0c4bc16f5a946fb059f435ae1c90a724de0b94b26c493f0ec158d08c07942f10",
-  "943a2c781fbb65844ee81e9b9fa78428387ed547aa8bc055c6fe718089329cf1",
-  "fd26cadeeaa3e52a046819c3da003883a22e9ebe0af5adaeceb75ef6b1dcc24b",
-  "15d86c83698cb452b3f747321da2c57610534a4d82b52b97a3edd0b4cc6338fd",
-  "cb7eb40a55107ca1ae1af75de5a391033ed8ff2d5c2838d7e844794ee19a453f",
-  "b28c7a91c61b12d63d0605983858ce2f7057a1cb8350a145cbf2d7850cb33a4d",
-  "7ed0e4199ee8e14c6677c840c57111b2ada8ad724909b3b08801937b03677ad2",
-  "ad78e2a5b5920a95bd3321da14c80d5e7f9b354ce862c7bd267753b0242f7812",
-  "c592f66eadd314bb92286e795acf8fc3877e850b5b5f070ba50d859ac43baff7",
-  "64928316584c5c6f9a714b4e5988e9c86dc5362c6b142f0ca97036276f758a03",
-  "1629c5d4c3fce91033da747541342ae45809433c5fecd8096187501d8834c3e1",
-  "ffab9712f51a76c37f1218d944c693c7c17d5df28f57a1ab24f534c385363d6e",
-  "a2e640e55836f10cb421bcb2344e4c70bb4cd7877f24313f61f8230ac1fe24dc",
-  "f4647c709683ab3515055e5122f4be5b7f75ffabece9515c903ec9a9ccf3895d",
-  "4328a02c32f7de692042c462ca7896742ac94973964e48f3e1670b751aa494b2",
-  "85c4fd431ee88d17f1b4b0598dcf6641e8c6825970eec1a8a4e3a080ca633e3a",
-  "f88f3502984cac380ceeaa6cc49f1e9570780740f69d5c21d191068ab522857d",
-  "6583cceadbd8b413669edd16d5a7d6d7bc31c26603af48a25840c6c18b1c06f0",
-  "4cc2510824fd4079a9a2768fd09a1494a0d347ffc9feb07ad3b9b1bb255e584c",
-  "0b02e2d6ab0362847b872de36f840167a6481149920bec5db0e6dcb20c790488",
-  "f6e19dc38d493b441a18f1a5dc1952a2a1dee9975fee8519675f808913a20d8b",
-  "66bfc5a6ef4ebc8046510f7a27cc81deeb606ce47414a2e209c7272659d80df3",
-  "c194ff1f7f5cf8b95e6fe968dc23a745f3ee4abc32175e0681cdb337863f5bcb",
-  "c26952941dd4e38602003a10d16796e5a7105cc8bab280ba85b319df27b6c4b2"
+  "d810fc4264cca42cf88eabfe5a549ebf61c6c39fc0452d78c4c0301c0ff4b936",
+  "aea8e6b873aa5b8e9b65ef790e1c02b6b7defde143e24bbf423a2259b13e850d",
+  "540726dc136d380c84245c9aa2150e81b81b3a29ceaccdda918b8fe4b438e160",
+  "57acd1a56d372f5ebab977ec98fcccb8d1707fb649111e7e283e12678a478a8f",
+  "0d6a712868c585389010dcfde4c5b328158d95dc873bab3055b2035ff015b7b8",
+  "8a41b34bb0686fa17f829a9aa18857929ae878d17a58ef175c40c4453449e485",
+  "f123f20abf1daf8044586ef6a236073f7b1b04be783983a3d135a953076e926a",
+  "64dd6c1ce1ccfd69beb142f5955a53f543671bc2ef72472655b6d9384c4893f3",
+  "74c0f4dd4c3938f46ded548da95d8d0d2bd2d9890eb897abd7a9b62b9d0882b5",
+  "a0d80c2136ffcd4979458a5e2e4cec0e53729a440aa3480d8704311ca50f629d",
+  "4b441b1d2f84ffdebae3e9f90b33605a5d01dea014bc88397d5543723a589ebc",
+  "c0ea5704905f0bdf79d0ced54b90d3de48b6a75aac1ede87cdc5c4930a389a76",
+  "862563b344f8b3a5a3d0448be5858105a5d4d082faeb80f54443771ca1990180",
+  "18650deec6408408bb6fd7312056139c204b79990aa5244acc3caf9c08afb28f",
+  "e0a060a44ec20e12d59fbc6554681c07afb2f562e267abdea97e00052965de76",
+  "e63d254c4ba1e3f1b79deaba555f2db44268986a848180d69fdac2905078f344"
+ ],
+ "levels": [
+  {
+   "render": 1,
+   "score": 95,
+   "says": "Recessed ribs, knots, tangled seams and a chipped, moss-fringed crossing carry detail through the approach."
+  },
+  {
+   "render": 2,
+   "score": 95,
+   "says": "Layered cracks, woody stems and leafy tips break up the bank down to its foot."
+  },
+  {
+   "render": 3,
+   "score": 95,
+   "says": "The nested folds, hollows and growth between them hold up from below."
+  },
+  {
+   "render": 4,
+   "score": 95,
+   "says": "Worn streaks and blue pits run to layered broken rims with individual trailing leaves."
+  },
+  {
+   "render": 5,
+   "score": 89,
+   "says": "The close edge breaks into thin spikes and the dangling growth has blunt contacts instead of fine tapering trails."
+  },
+  {
+   "render": 6,
+   "score": 95,
+   "says": "Distinct chipped key ends, graduated pendants, collared shafts and rubbed surfaces give the rack comparable detail."
+  },
+  {
+   "render": 7,
+   "score": 95,
+   "says": "The ridges vary in wear and thickness and collect individual stones and shoots in the channels."
+  },
+  {
+   "render": 8,
+   "score": 89,
+   "says": "A flat lid of leaves above the rocks loses the depth and interwoven growth of the study."
+  },
+  {
+   "render": 9,
+   "score": 95,
+   "says": "Overlapping fronds, several lengths of trailing growth and deeply undercut courses fill the bank."
+  },
+  {
+   "render": 10,
+   "score": 95,
+   "says": "The worn platform, worked rack and overgrown broken terraces read clearly at different distances."
+  },
+  {
+   "render": 11,
+   "score": 95,
+   "says": "The rest has a rubbed face, broken corners and small leaf colonies running down the front."
+  },
+  {
+   "render": 12,
+   "score": 95,
+   "says": "Pebbles ranging to grit, stranded branches, silt and small leaf clumps collect between the ribs."
+  },
+  {
+   "render": 13,
+   "score": 95,
+   "says": "Eroded wall relief frames a well detailed run of irregular slabs, rails and plants."
+  },
+  {
+   "render": 14,
+   "score": 95,
+   "says": "Branches winding through layered overhangs and pockets of shoots match the density of the bank."
+  },
+  {
+   "render": 15,
+   "score": 95,
+   "says": "The ribs retain deep cavities at distance and the uneven stepped courses carry distinct stands of growth."
+  },
+  {
+   "render": 16,
+   "score": 95,
+   "says": "Scoured folds, dark pits and broken fringes of the steps continue into the narrow space."
+  }
  ],
  "squares": [
   {
    "render": 1,
    "square": "A1",
-   "shows": "Parallel poles in water",
+   "shows": "green ridge under sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A2",
-   "shows": "Leafy shore gravel",
+   "shows": "knotted ribs left",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A3",
-   "shows": "Branch across pale rock",
+   "shows": "narrow dark slit",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "A4",
-   "shows": "Large green points",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "layered ledges and palm",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B1",
-   "shows": "Water beside pole",
+   "shows": "trailing bank plants",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B2",
-   "shows": "Nodes between poles",
+   "shows": "left carved jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B3",
-   "shows": "Leaves on cut boulders",
+   "shows": "right jamb and opening",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "B4",
-   "shows": "Leaves over bank",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "fern shelves",
+   "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C1",
-   "shows": "Dark ripples",
+   "shows": "ferns by beach",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C2",
-   "shows": "Two parallel poles",
+   "shows": "parallel curb and water",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C3",
-   "shows": "Mud and low shrubs",
+   "shows": "mossy steps and right curb",
    "wrong": [],
    "small": []
   },
   {
    "render": 1,
    "square": "C4",
-   "shows": "Bent wood on rocks",
+   "shows": "rubble and fern",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A1",
-   "shows": "Reeds and pool",
+   "shows": "sky over sprout",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A2",
-   "shows": "Backwater and slope",
+   "shows": "crown blocks and shoots",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A3",
-   "shows": "Hanging foliage and palm",
+   "shows": "roots below lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "A4",
-   "shows": "Hollow rock projection",
+   "shows": "branch and stone folds",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B1",
-   "shows": "Post on paving",
+   "shows": "thicket before wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B2",
-   "shows": "Tall tiered plant",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "drooping palm leaves",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B3",
-   "shows": "Palm over shelf",
+   "shows": "wall streamers",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "B4",
-   "shows": "Slanted rock ribs",
+   "shows": "short leafy runner",
    "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C1",
-   "shows": "Slab edge and leaves",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "branches above wet land",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C2",
-   "shows": "Broad rosette",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "fern heart",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C3",
-   "shows": "Moss on ledges",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "leaves over white ledge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 2,
    "square": "C4",
-   "shows": "Fern above drape",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "sprout on ledge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A1",
-   "shows": "Sky and ledges",
+   "shows": "open sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A2",
-   "shows": "High notched ribs",
+   "shows": "clear sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A3",
-   "shows": "Right rib tips",
+   "shows": "sprouts along crest",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "A4",
-   "shows": "Tiered rocks and palm",
+   "shows": "round marks on cap",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B1",
-   "shows": "Ferns on shelves",
+   "shows": "clear sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B2",
-   "shows": "Left entrance jamb",
+   "shows": "sky at slope",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B3",
-   "shows": "Right entrance jamb",
+   "shows": "pitted ribs and leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "B4",
-   "shows": "Leafy white terraces",
+   "shows": "smooth inner fold",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C1",
-   "shows": "Rosettes by stones",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "open sky",
+   "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C2",
-   "shows": "Poles beside path",
+   "shows": "vine over arris",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C3",
-   "shows": "Gaps in stone path",
+   "shows": "curled stone spur",
    "wrong": [],
    "small": []
   },
   {
    "render": 3,
    "square": "C4",
-   "shows": "Bank rosette",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
+   "shows": "striated rib faces",
+   "wrong": [],
+   "small": [
+    "Fine transverse streaks stretch along the rib."
+   ]
   },
   {
    "render": 4,
    "square": "A1",
-   "shows": "Dark overhang",
+   "shows": "tuft over slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A2",
-   "shows": "Small leaves on shelf",
+   "shows": "layered slab tip",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A3",
-   "shows": "Angular grey ledge",
+   "shows": "rail and pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "A4",
-   "shows": "Folded green curtain",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "rubble beside channel",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B1",
-   "shows": "Low stone beam",
+   "shows": "scratched tread",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B2",
-   "shows": "Beam over rock",
+   "shows": "mottled tread top",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B3",
-   "shows": "Leaves at water",
+   "shows": "scalloped slab edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "B4",
-   "shows": "Pale leaf over water",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "parallel stone bars",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C1",
-   "shows": "Submerged rubble",
+   "shows": "moss over water",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C2",
-   "shows": "Blue streaks on mud",
+   "shows": "plants between slabs",
    "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C3",
-   "shows": "Streaked boulder",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
+   "shows": "patches on next slab",
+   "wrong": [],
    "small": []
   },
   {
    "render": 4,
    "square": "C4",
-   "shows": "Upright root in water",
+   "shows": "rounded step by pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A1",
-   "shows": "Sky over cliff",
+   "shows": "small palms in cleft",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A2",
-   "shows": "Crown and branches",
+   "shows": "pale lip and frond",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A3",
-   "shows": "Trailing vines",
+   "shows": "palm over blocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "A4",
-   "shows": "Rib edges in shade",
+   "shows": "runners over broken ledges",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B1",
-   "shows": "Tiered pale leaves",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "trailing green strands",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B2",
-   "shows": "Palms among vines",
+   "shows": "shadow under ledge",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B3",
-   "shows": "Dark cleft and roots",
+   "shows": "root among fronds",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "B4",
-   "shows": "Ivy and stone ribs",
+   "shows": "forked trunk",
    "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C1",
-   "shows": "Large leaves by ferns",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "shoots hanging at stone",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C2",
-   "shows": "Cropped rosette",
+   "shows": "tuft and branch at floor",
    "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
+    "Several hanging runners end flush in the solid shelf like cut posts, with no turn or crack."
    ],
    "small": []
   },
   {
    "render": 5,
    "square": "C3",
-   "shows": "Palm and hanging moss",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "tips at shelf top",
+   "wrong": [],
    "small": []
   },
   {
    "render": 5,
    "square": "C4",
-   "shows": "Fern over moss",
+   "shows": "split shelf rim",
    "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
+    "The shelf lip splinters into intersecting paper-thin triangular points."
    ],
    "small": []
   },
   {
    "render": 6,
    "square": "A1",
-   "shows": "Clear sky",
+   "shows": "broad leaves by bar",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A2",
-   "shows": "Blue sky gradient",
+   "shows": "reeds behind keys",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A3",
-   "shows": "Shrubs on crest",
+   "shows": "wetland beyond rack",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "A4",
-   "shows": "Shiny upper arch",
-   "wrong": [
-    "Hard continuous white highlight gives the rib a chrome finish."
-   ],
+   "shows": "bush near boulder",
+   "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B1",
-   "shows": "Blue sky field",
+   "shows": "outer key on rail",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B2",
-   "shows": "Sky and rock edge",
+   "shows": "long hanging cylinders",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B3",
-   "shows": "Leafy rib sockets",
+   "shows": "shorter cylinders under keys",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "B4",
-   "shows": "Dark socket on light rib",
+   "shows": "right leg collar and rail",
+   "wrong": [],
+   "small": [
+    "The collar has a very straight dark strip where the rail enters it."
+   ]
+  },
+  {
+   "render": 6,
+   "square": "C1",
+   "shows": "left foot on stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
-   "square": "C1",
-   "shows": "Pale skyline",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 6,
    "square": "C2",
-   "shows": "Socket and ivy",
+   "shows": "rack shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C3",
-   "shows": "Tall shaded ribs",
+   "shows": "scuffed paving",
    "wrong": [],
    "small": []
   },
   {
    "render": 6,
    "square": "C4",
-   "shows": "Polished white rib",
-   "wrong": [
-    "Hard continuous white highlight gives the rib a chrome finish."
-   ],
+   "shows": "foot and striated floor",
+   "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A1",
-   "shows": "Marked stone and moss",
+   "shows": "fern base and rocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A2",
-   "shows": "Broken step edges",
+   "shows": "twig among boulders",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A3",
-   "shows": "Rail over water",
+   "shows": "stacked ledges by channel",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "A4",
-   "shows": "Bank rocks and poles",
+   "shows": "rib ends at wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B1",
-   "shows": "Blue pits on slab",
+   "shows": "plants behind rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B2",
-   "shows": "Circular surface mark",
+   "shows": "pebbles in trough",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B3",
-   "shows": "Jagged slab corner",
+   "shows": "lumpy bar over pool",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "B4",
-   "shows": "Mossy thin rail",
+   "shows": "dark reflections",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C1",
-   "shows": "Moss at water",
+   "shows": "channel between bars",
+   "wrong": [],
+   "small": [
+    "The near curb has broad flat facets beside the more eroded upper sections."
+   ]
+  },
+  {
+   "render": 7,
+   "square": "C2",
+   "shows": "rail against ripples",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
-   "square": "C2",
-   "shows": "Leafy joint",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 7,
    "square": "C3",
-   "shows": "Pale pitted tread",
+   "shows": "water beside greenery",
    "wrong": [],
    "small": []
   },
   {
    "render": 7,
    "square": "C4",
-   "shows": "Green rock lip",
+   "shows": "stone and moss edge",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A1",
-   "shows": "Fern amid rocks",
+   "shows": "frond and fallen wood",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A2",
-   "shows": "Fronds over slabs",
+   "shows": "branch and leaf tassels",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "A3",
-   "shows": "Palm crown",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "A4",
-   "shows": "High shelf and vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 8,
-   "square": "B1",
-   "shows": "Long green strips",
+   "shows": "leaf mat edge",
    "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
+    "The projecting leaf cover forms a ruler-flat horizontal sheet, conspicuous edge-on above the rocks."
    ],
    "small": []
   },
   {
    "render": 8,
+   "square": "A4",
+   "shows": "low leafy canopy",
+   "wrong": [
+    "The same flat leaf canopy extends across the square with a horizontal cut edge."
+   ],
+   "small": []
+  },
+  {
+   "render": 8,
+   "square": "B1",
+   "shows": "twig above mud",
+   "wrong": [],
+   "small": []
+  },
+  {
+   "render": 8,
    "square": "B2",
-   "shows": "Palm below ledge",
+   "shows": "ledge with hanging tufts",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B3",
-   "shows": "Thin roots and vines",
+   "shows": "rock amid leaf cover",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "B4",
-   "shows": "Bent woody stem",
+   "shows": "block above greenery",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C1",
-   "shows": "Flat tails against rock",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "mud around stones",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C2",
-   "shows": "Drape below fern",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "chips along shore",
+   "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C3",
-   "shows": "Rocky floor",
+   "shows": "stone and trailing leaf",
    "wrong": [],
    "small": []
   },
   {
    "render": 8,
    "square": "C4",
-   "shows": "Spikes near steps",
+   "shows": "nearby palm blades",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A1",
-   "shows": "Rosette and rushes",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "roots by jamb",
+   "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A2",
-   "shows": "Backwater plants",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "sprouts and inclined ledges",
+   "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A3",
-   "shows": "Pool and reeds",
+   "shows": "broken crest",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "A4",
-   "shows": "Tiered leaves",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "sky over right crest",
+   "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B1",
-   "shows": "Bar over post",
+   "shows": "palm and dangling growth",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "B2",
-   "shows": "Hanging stone drums",
+   "shows": "palm crown on ledge",
    "wrong": [],
-   "small": [
-    "Heavy drums appear stuck directly under the beam with little visible fastening."
-   ]
+   "small": []
   },
   {
    "render": 9,
    "square": "B3",
-   "shows": "Short drums and beam",
+   "shows": "arching fronds",
    "wrong": [],
-   "small": [
-    "Heavy drums appear stuck directly under the beam with little visible fastening."
-   ]
+   "small": []
   },
   {
    "render": 9,
    "square": "B4",
-   "shows": "Post with high peg",
+   "shows": "dark undercuts",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C1",
-   "shows": "Flared column foot",
+   "shows": "tiered overhangs",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C2",
-   "shows": "Shadow on paving",
+   "shows": "chipped projecting lip",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C3",
-   "shows": "Worn ring on ground",
+   "shows": "mixed low foliage",
    "wrong": [],
    "small": []
   },
   {
    "render": 9,
    "square": "C4",
-   "shows": "Ground by right foot",
+   "shows": "foreground leaves",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A1",
-   "shows": "Dark socket",
+   "shows": "sky above distant bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A2",
-   "shows": "Ivy between ribs",
+   "shows": "marsh grass skyline",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A3",
-   "shows": "Overhang and palm",
+   "shows": "sky above slope",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "A4",
-   "shows": "Skyline with ferns",
+   "shows": "pale stepped bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B1",
-   "shows": "Pale cracked ribs",
+   "shows": "cup rim by reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B2",
-   "shows": "Weathered grooves",
+   "shows": "rack end and marsh",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B3",
-   "shows": "Fronds among vines",
+   "shows": "rack legs and pendants",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "B4",
-   "shows": "Palm close up",
+   "shows": "plants at bank foot",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C1",
-   "shows": "Peeling pale surface",
+   "shows": "cup and tied roll on slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C2",
-   "shows": "Hole beside vine",
+   "shows": "roll tip and slab end",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C3",
-   "shows": "Dark stone steps",
+   "shows": "mottled floor",
    "wrong": [],
    "small": []
   },
   {
    "render": 10,
    "square": "C4",
-   "shows": "Green streamers",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "open stone platform",
+   "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A1",
-   "shows": "Rosette base",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "fern over water edge",
+   "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A2",
-   "shows": "Broad leaves and moss",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "cup mouth under bank",
+   "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A3",
-   "shows": "Shelf above pool",
+   "shows": "low tufts at rim",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "A4",
-   "shows": "Three low rails",
+   "shows": "reeds beyond slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B1",
-   "shows": "Moss and rails",
+   "shows": "worn slab corner",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B2",
-   "shows": "Rocks between poles",
+   "shows": "cup and bound roll",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B3",
-   "shows": "Poles and water",
+   "shows": "scroll end and shadow",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "B4",
-   "shows": "Wavy reflections",
+   "shows": "right shoulder of slab",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C1",
-   "shows": "Angular pole joints",
+   "shows": "moss on slab flank",
    "wrong": [],
-   "small": [
-    "Hard straight segments give the outline a polygonal edge."
-   ]
+   "small": []
   },
   {
    "render": 11,
    "square": "C2",
-   "shows": "Pole over pool",
+   "shows": "dark stone front",
    "wrong": [],
    "small": []
   },
   {
    "render": 11,
    "square": "C3",
-   "shows": "Water by moss",
+   "shows": "front edge with shoots",
    "wrong": [],
-   "small": []
+   "small": [
+    "A hard straight boundary separates the rubbed top from the darker front."
+   ]
   },
   {
    "render": 11,
    "square": "C4",
-   "shows": "Greenish slab corner",
+   "shows": "rounded stone end",
    "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
+   "small": []
   },
   {
    "render": 12,
    "square": "A1",
-   "shows": "Broad leaf across branch",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "mud and pebbles",
+   "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "A2",
-   "shows": "Trailing leafy sprig",
+   "shows": "fronds behind rocks",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "A3",
-   "shows": "Striped folded growth",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "loose palm over stone",
+   "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "A4",
-   "shows": "Folded green patches",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "fronds shading stone",
+   "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B1",
-   "shows": "Shore and root",
+   "shows": "rocks in grooves",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B2",
-   "shows": "Block with vines",
+   "shows": "grit between clumps",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "B3",
-   "shows": "Wavy shelf surface",
+   "shows": "branches among blocks",
    "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
+   "small": []
   },
   {
    "render": 12,
    "square": "B4",
-   "shows": "Dark ledge and moss",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "small broken stones",
+   "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C1",
-   "shows": "Stones in mud",
+   "shows": "wet rib joints",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C2",
-   "shows": "Green ripples near mud",
+   "shows": "mud inside channel",
    "wrong": [],
    "small": []
   },
   {
    "render": 12,
    "square": "C3",
-   "shows": "Boulder under leaves",
+   "shows": "pool under boulder",
    "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
+   "small": []
   },
   {
    "render": 12,
    "square": "C4",
-   "shows": "Dangling patch",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
+   "shows": "mud and leaf clumps",
+   "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A1",
-   "shows": "Ivy by mud",
+   "shows": "left inner wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A2",
-   "shows": "Woody bends among leaves",
+   "shows": "lit jamb against sky",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "A3",
-   "shows": "Small leafy patch on rock",
+   "shows": "sky and right jamb",
    "wrong": [],
    "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
+    "Slight vertical stretching on the right inner wall."
    ]
   },
   {
    "render": 13,
    "square": "A4",
-   "shows": "White slab and pebble",
+   "shows": "dark recessed fold",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B1",
-   "shows": "Leafy bank",
+   "shows": "inward curve",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B2",
-   "shows": "Bare mud and rubble",
+   "shows": "steps toward marsh",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B3",
-   "shows": "Mud under lip",
+   "shows": "side slab and reeds",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "B4",
-   "shows": "Leaves on branch tip",
+   "shows": "shadowed inner wall",
    "wrong": [],
-   "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
-   ]
+   "small": []
   },
   {
    "render": 13,
    "square": "C1",
-   "shows": "Long ridged pole",
+   "shows": "base of left jamb",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "C2",
-   "shows": "Angular mud shore",
+   "shows": "three rails and steps",
    "wrong": [],
-   "small": [
-    "Hard straight segments give the outline a polygonal edge."
-   ]
+   "small": []
   },
   {
    "render": 13,
    "square": "C3",
-   "shows": "Pebbles over water",
+   "shows": "right flooded rails",
    "wrong": [],
    "small": []
   },
   {
    "render": 13,
    "square": "C4",
-   "shows": "Rock under ivy",
+   "shows": "shadow on right return",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "A1",
-   "shows": "Vines and fronds",
+   "shows": "jamb and top ledges",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "A2",
-   "shows": "High ledge roots",
+   "shows": "root on crest",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "A3",
-   "shows": "Rock skyline",
+   "shows": "upper broken course",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "A4",
-   "shows": "Ferns at edge",
+   "shows": "sky and ridge end",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "B1",
-   "shows": "Palm with drapes",
+   "shows": "fluted stone face",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "B2",
-   "shows": "Green crown",
+   "shows": "undercut ledge and palm",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "B3",
-   "shows": "Arching fronds",
+   "shows": "roots between tiers",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "B4",
-   "shows": "Dark shelf with roots",
+   "shows": "ledge at round boulder",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "C1",
-   "shows": "Low dark shelves",
+   "shows": "scrollwork and palm",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
    "square": "C2",
-   "shows": "Jagged ledge lip",
+   "shows": "runners down to shelf",
+   "wrong": [],
+   "small": [
+    "The abruptly ending runners seen close in 5 are less clear here."
+   ]
+  },
+  {
+   "render": 14,
+   "square": "C3",
+   "shows": "forked trunk and shelf",
    "wrong": [],
    "small": []
   },
   {
    "render": 14,
-   "square": "C3",
-   "shows": "Green curtain folds",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
-   "small": []
-  },
-  {
-   "render": 14,
    "square": "C4",
-   "shows": "Fern and lower tiers",
+   "shows": "branch against stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "A1",
-   "shows": "Rosettes over pool",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "open sky",
+   "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "A2",
-   "shows": "Slabs and rail",
+   "shows": "upper stone spine",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "A3",
-   "shows": "Ribs by path",
+   "shows": "crest and plant tips",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "A4",
-   "shows": "Dark end of path",
+   "shows": "sky over slope",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B1",
-   "shows": "Moss in groove",
+   "shows": "left terraces",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B2",
-   "shows": "Blue worn mark",
+   "shows": "tier ends at spine",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B3",
-   "shows": "Pits near edge",
+   "shows": "dark cleft and shelves",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "B4",
-   "shows": "Moss along next step",
+   "shows": "rounded right bank",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "C1",
-   "shows": "Streaked slab edge",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
+   "shows": "foreground leaves by slab",
+   "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "C2",
-   "shows": "Chipped lip",
+   "shows": "rack from rear",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "C3",
-   "shows": "Green between stones",
+   "shows": "cup and roll before cleft",
    "wrong": [],
    "small": []
   },
   {
    "render": 15,
    "square": "C4",
-   "shows": "Slab edge streaks",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
+   "shows": "ferns at path foot",
+   "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A1",
-   "shows": "Bright sky",
+   "shows": "stained inner wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A2",
-   "shows": "Palm against sky",
+   "shows": "lit interior ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A3",
-   "shows": "Drapes high on cliff",
+   "shows": "right inner ridge",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "A4",
-   "shows": "Ribs with hollow tips",
+   "shows": "scars on stone",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B1",
-   "shows": "Reeds near inlet",
+   "shows": "dark rock flank",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B2",
-   "shows": "Palms and ledges",
+   "shows": "left fold at back",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B3",
-   "shows": "Trunk with moss",
+   "shows": "right fold at back",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "B4",
-   "shows": "Socket on rib",
+   "shows": "pitted side wall",
    "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "C1",
-   "shows": "Rosette by paving",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "wall by water",
+   "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "C2",
-   "shows": "Tiered leaf stems",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "slabs and left channel",
+   "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "C3",
-   "shows": "Broad rosette and palm",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
+   "shows": "steps and right channel",
+   "wrong": [],
    "small": []
   },
   {
    "render": 16,
    "square": "C4",
-   "shows": "Fern with green tails",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A1",
-   "shows": "Ribs with vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A2",
-   "shows": "Holes beside peeling wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A3",
-   "shows": "Dark back surface",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "A4",
-   "shows": "Pale and grey ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B1",
-   "shows": "Slabs by dark pool",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B2",
-   "shows": "Rail and treads",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B3",
-   "shows": "Path to rear wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "B4",
-   "shows": "Sloped green bank",
+   "shows": "angular rock seam",
    "wrong": [],
    "small": [
-    "Hard straight segments give the outline a polygonal edge."
-   ]
-  },
-  {
-   "render": 17,
-   "square": "C1",
-   "shows": "Pitted slab by water",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C2",
-   "shows": "Moss in joint",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C3",
-   "shows": "Moss trailing into pool",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 17,
-   "square": "C4",
-   "shows": "Cluster of poles",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A1",
-   "shows": "Low horizon",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A2",
-   "shows": "Reeds on horizon",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A3",
-   "shows": "Slope and distant bank",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "A4",
-   "shows": "Ferns on rock tiers",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B1",
-   "shows": "Broad leaf near mug",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B2",
-   "shows": "Posts by pool",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B3",
-   "shows": "Stone bars and legs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "B4",
-   "shows": "Drooping cliff plants",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C1",
-   "shows": "Cup and tied roll",
-   "wrong": [],
-   "small": [
-    "Cord wraps around the roll with square corners and visible daylight above it. The mug handle is a thin angular strip."
-   ]
-  },
-  {
-   "render": 18,
-   "square": "C2",
-   "shows": "Flat rock and vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 18,
-   "square": "C3",
-   "shows": "Blue paving marks",
-   "wrong": [],
-   "small": [
-    "Similar blue pit clusters repeat across the flat clearing."
-   ]
-  },
-  {
-   "render": 18,
-   "square": "C4",
-   "shows": "More blue paving marks",
-   "wrong": [],
-   "small": [
-    "Similar blue pit clusters repeat across the flat clearing."
-   ]
-  },
-  {
-   "render": 19,
-   "square": "A1",
-   "shows": "Rosette and groundcover",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A2",
-   "shows": "Cup rim and fern",
-   "wrong": [],
-   "small": [
-    "Hard straight segments give the outline a polygonal edge."
-   ]
-  },
-  {
-   "render": 19,
-   "square": "A3",
-   "shows": "Reeds above paving",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "A4",
-   "shows": "Plant base",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B1",
-   "shows": "Stone corner",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B2",
-   "shows": "Cup and tied roll",
-   "wrong": [
-    "Cord wraps around the roll with square corners and visible daylight above it. The mug handle is a thin angular strip."
-   ],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "B3",
-   "shows": "Plain roll end",
-   "wrong": [],
-   "small": [
-    "The roll has a featureless tube end with no visible paper layers."
-   ]
-  },
-  {
-   "render": 19,
-   "square": "B4",
-   "shows": "Pitted paving",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C1",
-   "shows": "Leaves on rock side",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C2",
-   "shows": "Rounded stone edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 19,
-   "square": "C3",
-   "shows": "Leaf strip on rock",
-   "wrong": [],
-   "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
-   ]
-  },
-  {
-   "render": 19,
-   "square": "C4",
-   "shows": "Rock corner and leaves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A1",
-   "shows": "Wet stones on mud",
-   "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
-  },
-  {
-   "render": 20,
-   "square": "A2",
-   "shows": "Angular leaves",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A3",
-   "shows": "Crossed broad foliage",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "A4",
-   "shows": "Leaf cluster",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B1",
-   "shows": "Rocks among rails",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B2",
-   "shows": "Gravel and mud",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B3",
-   "shows": "Branch and ivy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "B4",
-   "shows": "Leaf patches on slab",
-   "wrong": [],
-   "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
-   ]
-  },
-  {
-   "render": 20,
-   "square": "C1",
-   "shows": "Long poles with nodes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C2",
-   "shows": "Mud between rails",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C3",
-   "shows": "Boulder on water edge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 20,
-   "square": "C4",
-   "shows": "Small muddy hollow",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A1",
-   "shows": "Shaded wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A2",
-   "shows": "Pale jamb and sky",
-   "wrong": [
-    "A paper-thin pointed sliver protrudes from the wall edge."
-   ],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A3",
-   "shows": "Sky and right jamb",
-   "wrong": [
-    "A paper-thin pointed sliver protrudes from the wall edge."
-   ],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "A4",
-   "shows": "Dark hollow in wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B1",
-   "shows": "Weathered left wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B2",
-   "shows": "Poles leading to reeds",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B3",
-   "shows": "Steps to shore",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "B4",
-   "shows": "Dark rib side",
-   "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
-  },
-  {
-   "render": 21,
-   "square": "C1",
-   "shows": "Marked rock face",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C2",
-   "shows": "Rails flanking slabs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C3",
-   "shows": "Water beside path",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 21,
-   "square": "C4",
-   "shows": "Wavy stone texture",
-   "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ]
-  },
-  {
-   "render": 22,
-   "square": "A1",
-   "shows": "Pale sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A2",
-   "shows": "Crest at right",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A3",
-   "shows": "Fern and dripping growth",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "A4",
-   "shows": "Pale rib with ivy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B1",
-   "shows": "Distant rushes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B2",
-   "shows": "Young ferns on ledges",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "B3",
-   "shows": "Moss over shelves",
-   "wrong": [],
-   "small": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ]
-  },
-  {
-   "render": 22,
-   "square": "B4",
-   "shows": "Socket and leafy vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C1",
-   "shows": "Ferns and stems",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C2",
-   "shows": "Palm under long strips",
-   "wrong": [
-    "Hanging growth forms solid striped ribbons, with stiff bends and blunt ends."
-   ],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C3",
-   "shows": "Woody root and moss",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 22,
-   "square": "C4",
-   "shows": "Hollow projection",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A1",
-   "shows": "High rib and crown",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A2",
-   "shows": "High terraces with vines",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A3",
-   "shows": "Ridge top",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "A4",
-   "shows": "Sky and fern tip",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B1",
-   "shows": "Notched flutes",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B2",
-   "shows": "Palms below ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B3",
-   "shows": "Roots below terrace",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "B4",
-   "shows": "Fern on outer lip",
-   "wrong": [
-    "The fern at far right hangs above the outer rock corner with sky beneath its base."
-   ],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C1",
-   "shows": "Low holes and ivy",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C2",
-   "shows": "Path under fronds",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C3",
-   "shows": "Vines beside shelf",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 23,
-   "square": "C4",
-   "shows": "Bent stem on ledge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A1",
-   "shows": "Clear grey sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A2",
-   "shows": "Peak with small shrubs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A3",
-   "shows": "Upper ridge",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "A4",
-   "shows": "Open sky",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B1",
-   "shows": "Sloping ledges",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B2",
-   "shows": "Vines and tall rock",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B3",
-   "shows": "Pale vertical ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "B4",
-   "shows": "Fern on skyline",
-   "wrong": [
-    "The fern at far right hangs above the outer rock corner with sky beneath its base."
-   ],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C1",
-   "shows": "Big leaves by paving",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C2",
-   "shows": "Stone rack",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C3",
-   "shows": "Rosettes before ribs",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 24,
-   "square": "C4",
-   "shows": "Leaf clusters by shelf",
-   "wrong": [
-    "Broad leaves look like plain polygon cutouts with abrupt folds and no veins."
-   ],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A1",
-   "shows": "Flaking left wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A2",
-   "shows": "Rippling left edge",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A3",
-   "shows": "Rippling right edge",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "A4",
-   "shows": "White crust on stone",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B1",
-   "shows": "Scored dark rock",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B2",
-   "shows": "Grooves by rear wall",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B3",
-   "shows": "Grooves by rear wall",
-   "wrong": [
-    "Surface grain pulls into long smeared streaks across the rock face."
-   ],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "B4",
-   "shows": "Scored brown rock",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C1",
-   "shows": "Crust on shadowed wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 25,
-   "square": "C2",
-   "shows": "Steps against rear corner",
-   "wrong": [],
-   "small": [
-    "An abrupt rectangular patch of patterned green meets the rear wall at water level."
-   ]
-  },
-  {
-   "render": 25,
-   "square": "C3",
-   "shows": "Water near rear corner",
-   "wrong": [],
-   "small": [
-    "An abrupt rectangular patch of patterned green meets the rear wall at water level."
-   ]
-  },
-  {
-   "render": 25,
-   "square": "C4",
-   "shows": "Thin dark wedge",
-   "wrong": [],
-   "small": [
-    "A paper-thin pointed sliver protrudes from the wall edge."
-   ]
-  },
-  {
-   "render": 26,
-   "square": "A1",
-   "shows": "Tall pointed ribs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A2",
-   "shows": "Crusted wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A3",
-   "shows": "Dark pitted backdrop",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "A4",
-   "shows": "Edge of right wall",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B1",
-   "shows": "Water below shelves",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B2",
-   "shows": "Moss by rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B3",
-   "shows": "Stepping slabs",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "B4",
-   "shows": "Water at right rail",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C1",
-   "shows": "Leaf patch in stone",
-   "wrong": [],
-   "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
-   ]
-  },
-  {
-   "render": 26,
-   "square": "C2",
-   "shows": "Blurred blue mark",
-   "wrong": [],
-   "small": []
-  },
-  {
-   "render": 26,
-   "square": "C3",
-   "shows": "Leaves through tread",
-   "wrong": [],
-   "small": [
-    "Foliage appears as a flat patch cut off at the stone surface."
-   ]
-  },
-  {
-   "render": 26,
-   "square": "C4",
-   "shows": "Streaky stone lip",
-   "wrong": [],
-   "small": [
-    "Surface grain pulls into long smeared streaks across the rock face."
+    "A straight wedge stands out from the otherwise rounded wall."
    ]
   }
- ]
+ ],
+ "enough": "Approach, reverse and inside views cover both jambs and crossing. Low and side views inspect each bank, roots, rails, tread and debris. The platform and rack are seen from both sides and close above."
 }
