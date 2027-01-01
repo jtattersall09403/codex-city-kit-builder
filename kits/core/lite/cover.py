@@ -595,8 +595,9 @@ def boards(m, corner, along, across, length, width, z, stock, wide=.24, thick=.0
             craft._quad(m, stock.mat, [a-W-H, b-W-H, b+W-H, a+W-H], [(u0, va), (u0+L, va), (u0+L, vb), (u0, vb)], t*.42, [-q]*4)
 
 
-def boards_over(m, g, u, z, stock, w=.24, thick=.05, col=.92, over=(.0, .07), gap=.013, seed=0, under=True, new=.08):
-    """The boards of `boards` over any shapely outline: split boards laid along u over any outline g (metres, flat), top at z: no two of one width, tone or length, the odd one new, cut to the outline where it is not square to them."""
+def boards_over(m, g, u, z, stock, w=.24, thick=.05, col=.92, over=(.0, .07), gap=.013, seed=0, under=True, new=.08, close=0.):
+    """The boards of `boards` over any shapely outline: split boards laid along u over any outline g (metres, flat), top at z: no two of one width, tone or length, the odd one new, cut to the outline where it is not square to them.
+    close: 1 for a floor laid tight (joinery.plank): give it gap=.006 and a lower w with it."""
     import shapely
     from shapely.geometry import box
     r = np.random.default_rng(seed); u = craft.unit(np.r_[u, 0.][:2]); v = np.array([-u[1], u[0]]); R = np.stack([u, v]); q = shapely.transform(g, lambda P: P @ R.T); x0, y0, x1, y1 = q.bounds; n = max(1, round((y1-y0)/w)); c = r.uniform(.78, 1.24, n); c = y0+np.r_[0, np.cumsum(c)]/c.sum()*(y1-y0)
@@ -609,7 +610,7 @@ def boards_over(m, g, u, z, stock, w=.24, thick=.05, col=.92, over=(.0, .07), ga
             if stock.hewn and square and hi-lo > .04 and b-a > .3:
                 from . import joinery
                 e = [np.r_[np.array([x, (lo+hi)/2]) @ R, z+r.uniform(-.005, .005)] for x in (P[0, 0], P[1, 0])]
-                joinery.plank(m, *e, hi-lo, thick, stock, col=np.asarray(col)*(r.uniform(.72, 1.03) if r.random() > new else 1.18), seed=seed+i, hewn=stock.hewn, under=under)
+                joinery.plank(m, *e, hi-lo, thick, stock, col=np.asarray(col)*(r.uniform(.72, 1.03) if r.random() > new else 1.18), seed=seed+i, hewn=stock.hewn, under=under, close=close)
                 continue
             h = z+r.uniform(-.006, .006); tilt = r.uniform(-.004, .004, 2); H = h+tilt[0]*(P[:, 0]-a)/max(b-a, 1e-6)+tilt[1]*(P[:, 1]-lo)/(hi-lo); T = np.column_stack((P @ R, H)); B = T-[0, 0, thick]; k = col*(r.uniform(.72, 1.03) if r.random() > new else 1.26); row = f'board{int(r.integers(4))}'; u0 = r.random(); k0 = r.uniform(0, max(.001, .94-min(.94, (hi-lo)/stock.tall(row)))); s = min(.94, (hi-lo)/stock.tall(row)); uv = np.column_stack((u0+P[:, 0]/stock.metres, stock.v(row, .03+k0+s*(P[:, 1]-lo)/(hi-lo))))
             m.poly(stock.mat, T, uv, k)

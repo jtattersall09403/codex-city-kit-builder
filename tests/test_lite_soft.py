@@ -209,3 +209,10 @@ def test_mud_stops_at_a_hatch_and_lies_whole_beside_it():
 def test_no_tuft_of_a_pelt_is_lit_from_behind():
     m, _ = made(D.fur, lambda x, y: np.array([x, y, .5-.9*max(0., abs(y)-.35)]), pelt.stock('p'), (1.1, 1.1), near=True); N = np.concatenate([p[3] for v in m.parts.values() for p in v]); T = tris(m); edge = np.hypot(*(T.mean(1)[:, :2].T)) > .45
     assert (N[edge][..., 2] > 0).mean() > .97
+
+
+def test_a_floor_laid_tight_has_narrow_worn_edges_in_their_own_grain_for_the_same_cost():
+    from lite import joinery
+    H = craft.Stock('h', wood.rows(), 2., hewn=.8); lay = lambda **k: made(joinery.plank, (0, 0, 0), (2, 0, 0), .24, .05, H, seed=3, **k)[0]; a, b = lay(), lay(close=1.)
+    def worn(m): P, UV = (np.concatenate([p[i] for v in m.parts.values() for p in v]) for i in (0, 1)); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]; k = (n[:, 2] > .3) & (n[:, 2] < .95); return np.ptp(P[k][..., 1], axis=1).max(), np.ptp(UV[k][..., 1], axis=1).max()*2.
+    (wa, ua), (wb, ub) = worn(a), worn(b); assert len(tris(a)) == len(tris(b)) and wb < .5*wa and ua < .5*wa and .7 < ub/wb < 1.6
