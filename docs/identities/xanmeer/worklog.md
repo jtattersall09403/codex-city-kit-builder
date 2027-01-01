@@ -156,3 +156,4 @@
 - The cornice collision covered air outside the parapets of the two terrace houses. Match the coping instead and bridge the bare tier top at the upper channel with paving. Break up the road with staggered worn flags and use folded leaves in place of wire-like weeds. Move the lamp to the end of the row, with the eye on the walk between drying mats.
 - Give the oven sides three courses and painted binding stones. A broad coping on the bed gives gourds a support of their own. Lay the garden goods through the normal loose goods system, with growth over the outside edge.
 - The new shelf occupied the old gourd basket position. Placing that basket 40 cm beyond the mat puts it on a level flag and keeps the drying space clear. Sixteen loose shapes now show on the roof edge, including the ledge goods.
+- Recorded the weed blade strip in materials.json because the folded leaves use a narrow cut from the reed sheet.

@@ -1,6 +1,6 @@
 # Handover: xanmeer
 
-**In hand** — Middle street first revision. All four records solve. Draw and check the new walk from the exported street.
+**In hand** — Middle street in street.py. First revision drawn. Check the exported walk and the fresh reading next.
 
 Review command after paint.py is `QUICK=1 python cities/show-xanmeer/see.py /tmp/full WaterHall --review`. Use QuarryCave and street "the middle street" too.
 
